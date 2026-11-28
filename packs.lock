@@ -1,10 +1,10 @@
 # Written by `citypack publish`; read by `citypack pull` and `metro sync`. Do not edit by hand.
 packs:
     moscow:
-        version: 5e385ba662e4
-        tag: pack-moscow-5e385ba662e4
-        asset: moscow-5e385ba662e4.tar.gz
-        sha256: 5e385ba662e443ef46d50acbd53e8ad8c94f3087d60c35240d81236ee87c62c6
+        version: 2447e29ddc84
+        tag: pack-moscow-2447e29ddc84
+        asset: moscow-2447e29ddc84.tar.gz
+        sha256: 2447e29ddc84b0fbfc0de007a2d7009c3ee3220ae96e1b38dacd8af647d32e9c
         overture_release: 2026-11-18.0
     nyc:
         version: 4db656f34300

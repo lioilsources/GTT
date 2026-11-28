@@ -363,3 +363,69 @@ přestavěný současnou pipeline: kromě `models.pb` a manifestu se liší chun
 změny). Krok `buildings` na NYC padal (GEOS TopologyException v FL0: uzávěr minus sjednocení mimo
 mřížku 1 cm); sjednocení se teď také zaokrouhlí na 1 cm (`buildings.go`). Na Tokiu je oprava
 neutrální (79 507 hmot místo 79 504, uzavřené mezery 20 773 místo 20 763).
+
+## H6 – Moskva, ruční modely (specs/models.md v7, 2026-11-28)
+
+**Zdroj a licence.** Otevřený úřední 3D model Moskvy **není**: data.mos.ru 3D modely budov nevydává,
+městský digitální dvojník a modely AGR (portál pro stavebníky) otevřená data nejsou. Otevřený 3D
+zdroj jsou jen části budov OSM (`building:part`, `roof:shape` včetně `onion`, `min_height`,
+`roof:colour`) ve vrstvě Overture `building_part`, ODbL 1.0: kolem Rudého náměstí 687 částí. Kvalita
+kolísá (Vasil Blažený = 231 částí, kupole poskládané z 0,5m disků; GUM a muzeum hrubé bloky),
+proto podle plánu (H6, K7) ruční popis, šest památek. ODbL: balíček už je odvozená databáze pod
+ODbL; ruční modely berou z OSM půdorysy (`from`), polohy a výšky a jsou její součástí (atribuce
+„© OpenStreetMap contributors“ v manifestu, `NOTICE`). V gitu jen id Overture a změřená čísla.
+
+**Ruční modely (v7, formát beze změny).** `models.yaml` `source: manual`: části (každá stojí na
+terénu sama) z tvarů `prism` (i komolý, s dvory `holes`), `pyramid` (stan, jehlan, špice),
+`lathe` (cibule, kupole, přilba; `stripes` = role se střídají po stranách), `gable`, `hip`
+(`across` = štít portiku). Půdorys `from` (prstenec Overture), `sides` + `r`, `size` + `rot` nebo
+`ring`; výška `z` … `z + h`. Pipeline z nich udělá polygony Ground/Wall/Roof a dál jako CityGML
+(svaření, triangulace, pata, střešní plán, `replaces`, validate). Oprava střešního plánu: slučují se
+jen polygony, jejichž společná hrana má opačný směr (štít pasáže GUM nad fasádou dřív rozbil
+prstenec a polovinu střechy ztratil).
+
+| Památka | Tvary (výšky podle OSM a veřejných údajů) | Barvy (`color.city.moscow.model*`) | Trojúhelníky |
+|---|---|---|---|
+| `st_basils` | galerie z půdorysu OSM 9 m, centrální osmiboký chrám 29,7 m s kokošníkovým patrem, stanem do 54,6 m a zlatou cibulkou (61 m), 4 velké a 4 malé sloupové chrámy s cibulemi, zvonice se zeleným stanem, kaple sv. Vasila | cihla, bílé kokošníky; kupole pruhované zeleno-zlatá, červeno-zelená, bílo-červená, zeleno-bílá, zlato-červená …; zlaté špice | 2 077 |
+| `spasskaya_tower` | Spasská věž (základ z OSM 28,5 m, tři osmiboká patra, zelený stan do 67 m, špice 71 m, bílé fiály), Carská, Nabatnaja, Konstantino-Jeleninská (s předbraním), Senátní, Nikolská věž; pět úseků zdi 12 m mezi nimi (11 částí) | cihla, bílé kamenné patro a fiály, zelené stany | 627 |
+| `upper_trading_rows` | blok GUM z půdorysu OSM 16 m, 19m bloky do ulic, pět sedlových střech pasáží, centrální kupole, vstupní blok s valbou a dvěma věžemi, nárožní věže | krémová omítka (`glass`), tmavé střechy | 837 |
+| `historical_museum` | cihlový blok s dvory (12 m), křídla 20–30 m se sedlovými a valbovými střechami, dvě přední věže 57 m, boční a zadní věže se stany | cihla, tmavé střechy | 826 |
+| `bolshoi` | sál pod sedlovou střechou (37 m), křídla, jevištní blok, osm bílých sloupů portiku se štítem (`across`), litinové stříšky bočních vchodů | krémová omítka, bílé sloupy, tmavé střechy | 345 |
+| `christ_saviour` | stylobat 10 m (a terasy komplexu 5 m), křížový korpus do 46 m, střední blok 55 m, buben 82 m, zlatá přilbová kupole s lucernou do 106 m, čtyři zvonice se zlatými kupolemi, pavilony schodišť na stylobatu | bílý mramor (`stone`), zlato | 1 716 |
+
+Celkem **6 modelů, 6 428 trojúhelníků** (limit města 120 000), `models.pb` **52,6 kB** po gzipu,
+žádná výjimka z `max_tris`. Velký kremelský palác není v `landmarks.yaml` a MSU (Vorobjovy hory,
+lon 37,530) leží mimo oblast balíčku (37,56–37,664); body se nepřidávaly. Kremelské věže
+Beklemiševská a Nárožní Arsenalská zůstávají hranoly Overture (330 a 420 m od Spasské).
+
+**Poloha a výběr.** Proti vlastním půdorysům Overture (`lmpb/fit_own.py`, rastr 0,5 m) posun
+**0 m** u všech (IoU 0,76–0,98; Spasská 0,76 = zdi a věže jsou užší než pásy Overture, muzeum 0,81 =
+model kryje i dvorní křídla). `replaces`: každá skrytá budova je modelem pokrytá aspoň z 60 %;
+budovy památky (`Building.landmark`) kontrolované zvlášť – žádná nezůstala nepokrytá (doplněné
+19m bloky GUM, dvory muzea, stříšky divadla, terasy a pavilony chrámu Krista Spasitele,
+předbraní Spasské). Sousední domy se neskrývají. Validate: žádná pata nevisí ani není zahrabaná
+nad toleranci.
+
+**Snímky** (šikmý pohled, auto stojí, `scratchpad/shots/msshoot.sh`, `msall.sh`; jednotně před i po
+kamera výška 45 m, vzdálenost 70 m, FOV 50°, `flow.rescue` vypnutý, aby auto po teleportu
+nepřeskočilo na silnici): „před“ z nasazeného webu (balíček `5e385ba662e4`), „po“ z produkčního
+buildu webu s vydaným balíčkem `2447e29ddc84` (stejný kód jako main + tokeny tohoto PR). Vasil
+Blažený z Vasiljevského svahu (224, −251), Spasská z Rudého náměstí (138, −82), GUM z Iljinky
+(198, 39), muzeum z Mochovaje (−373, 312), divadlo z Divadelního průjezdu (−120, 527), chrám Krista
+Spasitele z Volchonky (−1095, −1000). Před: červené hranoly a stohy částí OSM; po: modely na místě,
+sousední domy beze změny.
+
+**Čas snímku** (headless Chromium se SwiftShaderem, tedy CPU – jen poměr; výchozí kamera hry, dvě
+kola model zapnutý / vypnutý, po 8 s):
+
+| Místo | zapnuto p50 / p90 | vypnuto p50 / p90 | trojúhelníky scény |
+|---|---|---|---|
+| Vasiljevský svah (224, −251): Vasil Blažený, Spasská, GUM | 89,3 / 94,0 a 93,4 / 98,1 ms | 88,2 / 94,2 a 89,1 / 98,7 ms | +2,1 tis., +1–2 draw cally |
+| Volchonka (−1095, −1000): chrám Krista Spasitele | 48,1 / 53,8 a 49,3 / 54,5 ms | 48,6 / 52,8 a 49,9 / 54,8 ms | +0,3 tis., −4 draw cally |
+
+Na Rudém náměstí +1 až +5 % p50 (v rozpočtu +10 %), u chrámu v šumu. Na telefonech měří Ol1n
+(`plans/verify.yaml` M7-H6).
+
+**Balíček.** `pack-moscow-2447e29ddc84` (3,9 MB tar.gz). Proti `5e385ba662e4` přestavěný
+současnou pipeline: kromě `models.pb` a manifestu se liší i chunky (úprava `buildings` z H5,
+zaokrouhlení sjednocení na 1 cm).

@@ -45,6 +45,10 @@ Data sources used by the city packs
   seven landmark buildings selected, simplified (weld, small faces dropped, a construction-era
   annex of One World Trade Center removed), heights converted from US survey feet, recoloured
   by surface; used for the landmark models of New York (models.pb, specs/models.md).
+- Moscow landmark models (models.pb, specs/models.md v7) are hand-built parametric shapes after
+  public dimensions; their footprints, positions and heights come from OpenStreetMap building
+  parts through the Overture Maps buildings layer, (c) OpenStreetMap contributors, ODbL 1.0, and
+  are part of the city pack's derived database. No third-party 3D models were used.
 - NYC Parks, 2015 Street Tree Census, NYC Open Data (dataset uvpi-gqnh),
   NYC Open Data terms of use, https://opendata.cityofnewyork.us/overview/#termsofuse .
 

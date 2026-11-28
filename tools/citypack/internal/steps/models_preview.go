@@ -19,6 +19,7 @@ var previewRole = map[pb.ModelRole][3]float64{
 	pb.ModelRole_ROLE_STONE:  {0.70, 0.68, 0.64},
 	pb.ModelRole_ROLE_GLASS:  {0.55, 0.70, 0.80},
 	pb.ModelRole_ROLE_GOLD:   {0.85, 0.70, 0.30},
+	pb.ModelRole_ROLE_SLATE:  {0.30, 0.32, 0.36},
 }
 
 // previewModel writes preview/models/<id>.png: the roof plan from above (left) and the model
