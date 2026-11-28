@@ -109,6 +109,11 @@ abstract final class Tokens {
   static const int colorCityMoscowRoof = 0xFFDCCFB2;
   static const int colorCityMoscowRoofEdge = 0xFF1D1A1A;
   static const int colorCityMoscowCastShadow = 0x8C1D1A1A;
+  static const int colorCityMoscowModelWall = 0xFFA8432F;
+  static const int colorCityMoscowModelStone = 0xFFECE6D8;
+  static const int colorCityMoscowModelCopper = 0xFF2F6E54;
+  static const int colorCityMoscowModelGold = 0xFFD9A83A;
+  static const int colorCityMoscowModelGlass = 0xFFE4D2A6;
   static const int colorWorldDayLand = 0xFFE9E1D2;
   static const int colorWorldDayWater = 0xFF4F8CC9;
   static const int colorWorldDayPark = 0xFF79B35F;

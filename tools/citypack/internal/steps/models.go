@@ -44,6 +44,10 @@ var modelSources = map[string]struct {
 	"nyc_3d": {pb.ModelSource_MODEL_SOURCE_NYC_3D,
 		"3D model: NYC 3-D Building Massing Model, NYC OTI (NYC Open Data tnru-abg2, 2014 survey, published 2016-04-18), simplified and recoloured",
 		"EPSG:2263", false, 2, usFootM},
+	// v7: hand-built parametric shapes (models_manual.go); no source files. Footprints and
+	// positions come from OSM through Overture (ODbL, like the pack's buildings).
+	"manual": {pb.ModelSource_MODEL_SOURCE_MANUAL,
+		"3D model: hand-built shapes after public dimensions; footprints © OpenStreetMap contributors (ODbL) via Overture Maps", "", false, 0, 0},
 }
 
 // usFootM is one US survey foot in metres (1200/3937).
@@ -120,10 +124,6 @@ func Models(e *Env) error {
 	if !ok {
 		return fmt.Errorf("models.yaml: unsupported source %q", mf.Source)
 	}
-	masses, err := e.LoadMasses()
-	if err != nil {
-		return err
-	}
 	tg, elev, err := e.LoadTerrain()
 	if err != nil {
 		return err
@@ -133,54 +133,13 @@ func Models(e *Env) error {
 		ids = append(ids, id)
 	}
 	sort.Strings(ids)
-	sels := make([]*modelSelection, len(ids))
-	for i, id := range ids {
-		if sels[i], err = e.selection(id, mf.Models[id], masses); err != nil {
+	var picked [][]*srcBuilding
+	if mf.Source == "manual" {
+		if picked, err = e.pickManual(mf, ids); err != nil {
 			return err
 		}
-	}
-	files := mf.Files
-	if len(files) == 0 {
-		files, _ = filepath.Glob(filepath.Join(e.Work, "raw", "models", "*.gml"))
-	} else {
-		for i, f := range files {
-			files[i] = filepath.Join(e.Work, "raw", "models", f)
-		}
-	}
-	if len(files) == 0 {
-		return fmt.Errorf("models: no source files in %s (see docs/citypack.md, IPR Praha 3D model)", filepath.Join(e.Work, "raw", "models"))
-	}
-	picked := make([][]*srcBuilding, len(ids))
-	// v3 "Mosty": bridges come from their own shapefile; the selection box grows over them so
-	// `include` reaches buildings at the far end (the towers of a bridge).
-	for i, id := range ids {
-		bs, err := e.readBridges(mf.Models[id], src.srs)
-		if err != nil {
-			return fmt.Errorf("models %s: %w", id, err)
-		}
-		for _, b := range bs {
-			for _, p := range b.Polys {
-				for _, v := range p.Rings[0] {
-					s := sels[i]
-					s.minX, s.maxX = math.Min(s.minX, v.X), math.Max(s.maxX, v.X)
-					s.minY, s.maxY = math.Min(s.minY, v.Y), math.Max(s.maxY, v.Y)
-				}
-			}
-		}
-		picked[i] = append(picked[i], bs...)
-	}
-	for _, f := range files {
-		bs, err := e.readSource(f, src.srs, src.latLon, src.lod, src.zScale, sels)
-		if err != nil {
-			return err
-		}
-		for _, b := range bs {
-			for i, s := range sels {
-				if s.wants(b) {
-					picked[i] = append(picked[i], b)
-				}
-			}
-		}
+	} else if picked, err = e.pickSource(mf, ids, src.srs, src.latLon, src.lod, src.zScale); err != nil {
+		return err
 	}
 	mt := e.C.Tuning.Models
 	exag := 1.0
@@ -247,6 +206,90 @@ func Models(e *Env) error {
 	return writePB(out, res, false)
 }
 
+// pickManual builds the source buildings of every model from its models.yaml `manual` block (v7).
+func (e *Env) pickManual(mf *config.ModelsFile, ids []string) ([][]*srcBuilding, error) {
+	from, err := e.manualFootprints(mf)
+	if err != nil {
+		return nil, err
+	}
+	picked := make([][]*srcBuilding, len(ids))
+	for i, id := range ids {
+		mc := mf.Models[id]
+		if mc.Manual == nil {
+			return nil, fmt.Errorf("models.yaml %s: source manual needs a manual block", id)
+		}
+		found := false
+		for _, l := range e.C.Landmarks {
+			found = found || l.ID == id
+		}
+		if !found {
+			return nil, fmt.Errorf("models.yaml: %s is not in landmarks.yaml", id)
+		}
+		if picked[i], err = manualBuildings(id, mc.Manual, e.Proj, from); err != nil {
+			return nil, err
+		}
+	}
+	return picked, nil
+}
+
+// pickSource selects the source buildings of every model from the CityGML files (and bridges).
+func (e *Env) pickSource(mf *config.ModelsFile, ids []string, srs string, latLon bool, lod int, zScale float64) ([][]*srcBuilding, error) {
+	masses, err := e.LoadMasses()
+	if err != nil {
+		return nil, err
+	}
+	sels := make([]*modelSelection, len(ids))
+	for i, id := range ids {
+		if sels[i], err = e.selection(id, mf.Models[id], masses); err != nil {
+			return nil, err
+		}
+	}
+	files := mf.Files
+	if len(files) == 0 {
+		files, _ = filepath.Glob(filepath.Join(e.Work, "raw", "models", "*.gml"))
+	} else {
+		for i, f := range files {
+			files[i] = filepath.Join(e.Work, "raw", "models", f)
+		}
+	}
+	if len(files) == 0 {
+		return nil, fmt.Errorf("models: no source files in %s (see docs/citypack.md, IPR Praha 3D model)", filepath.Join(e.Work, "raw", "models"))
+	}
+	picked := make([][]*srcBuilding, len(ids))
+	// v3 "Mosty": bridges come from their own shapefile; the selection box grows over them so
+	// `include` reaches buildings at the far end (the towers of a bridge).
+	for i, id := range ids {
+		bs, err := e.readBridges(mf.Models[id], srs)
+		if err != nil {
+			return nil, fmt.Errorf("models %s: %w", id, err)
+		}
+		for _, b := range bs {
+			for _, p := range b.Polys {
+				for _, v := range p.Rings[0] {
+					s := sels[i]
+					s.minX, s.maxX = math.Min(s.minX, v.X), math.Max(s.maxX, v.X)
+					s.minY, s.maxY = math.Min(s.minY, v.Y), math.Max(s.maxY, v.Y)
+				}
+			}
+		}
+		picked[i] = append(picked[i], bs...)
+	}
+	for _, f := range files {
+		bs, err := e.readSource(f, srs, latLon, lod, zScale, sels)
+		if err != nil {
+			return nil, err
+		}
+		for _, b := range bs {
+			for i, s := range sels {
+				if s.wants(b) {
+					picked[i] = append(picked[i], b)
+				}
+			}
+		}
+	}
+	return picked, nil
+}
+
 // dropPolys removes the source polygons whose vertex mean lies inside a models.yaml `drop` ring
 // (v6; a wall shared with the kept building lies on the ring's edge and stays). The
 // buildings are copied: another model may hold the same source building.
@@ -261,13 +304,16 @@ func (e *Env) dropPolys(id string, bs []*srcBuilding, drop [][][2]float64) []*sr
 	n := 0
 	for _, b := range bs {
 		c := *b
-		c.Polys = make([]citygml.Poly, 0, len(b.Polys))
-		for _, p := range b.Polys {
+		c.Polys, c.Roles = make([]citygml.Poly, 0, len(b.Polys)), nil
+		for k, p := range b.Polys {
 			if polyInside(p, rings) {
 				n++
 				continue
 			}
 			c.Polys = append(c.Polys, p)
+			if k < len(b.Roles) {
+				c.Roles = append(c.Roles, b.Roles[k])
+			}
 		}
 		out = append(out, &c)
 	}
@@ -294,6 +340,7 @@ type srcBuilding struct {
 	ID     string
 	Groups []citygml.Group
 	Polys  []citygml.Poly // local metres, z real
+	Roles  []int8         // v7 manual: role per polygon (−1 = by the rules), nil for CityGML
 	C      geo.Pt         // centroid of the ground footprint (all vertices without one)
 }
 
@@ -805,7 +852,7 @@ func buildPart(b *srcBuilding, mc config.ModelConfig, cu copperRule, detail, wel
 		return i, w
 	}
 	var plan []planSrc
-	for _, p := range b.Polys {
+	for pi, p := range b.Polys {
 		if p.Kind == citygml.Ground || !keepGroup[p.Group] {
 			continue
 		}
@@ -833,6 +880,9 @@ func buildPart(b *srcBuilding, mc config.ModelConfig, cu copperRule, detail, wel
 			if r, ok := roleNames[over]; ok {
 				role = r
 			}
+		}
+		if pi < len(b.Roles) && b.Roles[pi] >= 0 {
+			role = pb.ModelRole(b.Roles[pi]) // v7 manual: the shape's own material wins
 		}
 		surface := pb.ModelSurface_SURFACE_WALL
 		if p.Kind == citygml.Roof {
@@ -1106,20 +1156,29 @@ func roofPlan(src []planSrc, baseZ int32, simplify float64, coarse int) []*pb.Pl
 			}
 			return x
 		}
-		seenEdge := map[[2]key]int{}
+		// v7: only an edge run in opposite directions joins two roofs side by side; the same
+		// direction means one lies on top of the other along that edge (a gable end over the
+		// facade of a lower block), and merging them would trace a broken ring.
+		type seen struct {
+			poly int
+			fwd  bool
+		}
+		seenEdge := map[[2]key][]seen{}
 		for pi, pe := range polyEdges {
 			for _, e := range pe {
-				u := e
+				u, fwd := e, true
 				if u[1][0] < u[0][0] || (u[1][0] == u[0][0] && u[1][1] < u[0][1]) {
-					u = [2]key{u[1], u[0]}
+					u, fwd = [2]key{u[1], u[0]}, false
 				}
-				if o, ok := seenEdge[u]; ok {
-					if ra, rb := find(o), find(pi); ra != rb {
+				for _, o := range seenEdge[u] {
+					if o.fwd == fwd {
+						continue
+					}
+					if ra, rb := find(o.poly), find(pi); ra != rb {
 						parent[max(ra, rb)] = min(ra, rb)
 					}
-				} else {
-					seenEdge[u] = pi
 				}
+				seenEdge[u] = append(seenEdge[u], seen{pi, fwd})
 			}
 		}
 		var comps [][]int

@@ -1,0 +1,299 @@
+# Landmark models (specs/models.md v7 "Ruční modely", plans/M7_PAMATKY.md "H6 – Moskva").
+# No open official 3-D city model of Moscow exists (data.mos.ru has none; the city's digital twin
+# is not open data), so the six landmarks of plan K7 are hand-built from parametric low-poly shapes
+# (`source: manual`). Sizes and heights follow public dimensions; positions, footprints (`from`)
+# and heights were measured on the OSM building parts that Overture carries (building /
+# building_part, ODbL, the same layers as the pack's buildings, NOTICE). No third-party 3-D
+# models were used. Only Overture ids and a few measured numbers are kept here; the rings are read
+# from the raw Overture layers at build time and end up in the pack (ODbL, like its buildings).
+#
+# Shapes (all metres): `origin` is the landmark point (lon, lat), x east, y north. `at` centre;
+# `sides` + `r` regular polygon (first vertex at `rot` degrees), `size` [w, d] rectangle turned
+# `rot`, `from` an Overture footprint (`scale` about its centroid, `simplify` tolerance);
+# `z` bottom above the part's foot, `h` height; `walls` / `roof` / `stripes` roles.
+# Kinds: prism (`top` = frustum), pyramid (tent roof, spire), lathe (onion, dome, helmet), gable,
+# hip (`ridge` above z + h, `across` = ridge along the short side). Every part stands on the
+# terrain by itself, so a shape above z = 0 must rest on another one of its part.
+#
+# Colours (design/tokens.json color.city.moscow.model<Role>, by day): wall = Kremlin red brick,
+# stone = white limestone and marble, copper = green tent roofs, gold = gilded domes,
+# glass = cream stucco (Bolshoi, GUM, Historical Museum trims), slate = dark metal roofs.
+# No signs, letters, logos or emblems (R10).
+source: manual
+models:
+  st_basils:
+    # Cathedral of the Intercession on the Moat (1555–61): the central tent church (with the cross
+    # 65 m), four large pillar churches with onions on the axes, four small ones between them, the
+    # bell tower (south-east) and the chapel of St Basil (north-east), all on the gallery podium.
+    manual:
+      origin: [37.62310, 55.75250]
+      parts:
+        - id: cathedral
+          shapes:
+            - {kind: prism, from: 6c4452d6-6895-4981-86e5-4db32be97e22, simplify: 0.4, h: 9, walls: wall, roof: slate}
+            # central church: octagon, kokoshnik tier, tent, gilded onion
+            - {kind: prism, at: [-1.8, -1.0], sides: 8, r: 6.6, rot: 22.5, h: 29.7, walls: wall, roof: slate}
+            - {kind: prism, at: [-1.8, -1.0], sides: 8, r: 4.6, rot: 22.5, z: 29.7, h: 10.5, walls: stone, roof: slate}
+            - {kind: pyramid, at: [-1.8, -1.0], sides: 8, r: 4.6, rot: 22.5, z: 40.2, h: 14.4, stripes: [wall, stone]}
+            - {kind: prism, at: [-1.8, -1.0], sides: 8, r: 1.1, rot: 22.5, z: 54.4, h: 2.2, walls: gold, roof: gold}
+            - {kind: lathe, at: [-1.8, -1.0], sides: 8, r: 1.8, rot: 22.5, z: 56.5, h: 4.5, profile: onion, roof: gold}
+            # four large pillar churches (west one the tallest)
+            - {kind: prism, at: [-15.6, -9.0], sides: 8, r: 4.4, rot: 22.5, h: 20, walls: wall, roof: slate}
+            - {kind: prism, at: [-15.6, -9.0], sides: 8, r: 2.9, rot: 22.5, z: 20, h: 8.3, walls: wall, roof: slate}
+            - {kind: lathe, at: [-15.6, -9.0], sides: 12, r: 4.5, z: 28.3, h: 12, profile: onion, stripes: [gold, copper]}
+            - {kind: pyramid, at: [-15.6, -9.0], sides: 4, r: 0.9, z: 40.3, h: 3.5, roof: gold}
+            - {kind: prism, at: [-8.4, 10.1], sides: 8, r: 4.0, rot: 22.5, h: 19.7, walls: wall, roof: slate}
+            - {kind: prism, at: [-8.4, 10.1], sides: 8, r: 3.0, rot: 22.5, z: 19.7, h: 7.3, walls: wall, roof: slate}
+            - {kind: lathe, at: [-8.4, 10.1], sides: 12, r: 4.5, z: 27, h: 11, profile: onion, stripes: [wall, copper]}
+            - {kind: pyramid, at: [-8.4, 10.1], sides: 4, r: 0.9, z: 38, h: 3.5, roof: gold}
+            - {kind: prism, at: [10.2, 4.4], sides: 8, r: 4.0, rot: 22.5, h: 19.7, walls: wall, roof: slate}
+            - {kind: prism, at: [10.2, 4.4], sides: 8, r: 3.0, rot: 22.5, z: 19.7, h: 7.3, walls: wall, roof: slate}
+            - {kind: lathe, at: [10.2, 4.4], sides: 12, r: 4.5, z: 27, h: 11, profile: onion, stripes: [stone, wall]}
+            - {kind: pyramid, at: [10.2, 4.4], sides: 4, r: 0.9, z: 38, h: 3.5, roof: gold}
+            - {kind: prism, at: [3.9, -14.4], sides: 8, r: 4.0, rot: 22.5, h: 19.7, walls: wall, roof: slate}
+            - {kind: prism, at: [3.9, -14.4], sides: 8, r: 3.0, rot: 22.5, z: 19.7, h: 7.3, walls: wall, roof: slate}
+            - {kind: lathe, at: [3.9, -14.4], sides: 12, r: 4.5, z: 27, h: 11, profile: onion, stripes: [copper, stone]}
+            - {kind: pyramid, at: [3.9, -14.4], sides: 4, r: 0.9, z: 38, h: 3.5, roof: gold}
+            # four small churches on the diagonals
+            - {kind: prism, at: [-6.5, -12.4], sides: 8, r: 3.0, rot: 22.5, h: 22, walls: wall, roof: slate}
+            - {kind: lathe, at: [-6.5, -12.4], sides: 10, r: 3.0, z: 22, h: 8.5, profile: onion, stripes: [gold, wall]}
+            - {kind: prism, at: [-13.4, 0.8], sides: 8, r: 3.0, rot: 22.5, h: 22, walls: wall, roof: slate}
+            - {kind: lathe, at: [-13.4, 0.8], sides: 10, r: 3.0, z: 22, h: 8.5, profile: onion, stripes: [copper, gold]}
+            - {kind: prism, at: [8.6, -4.6], sides: 8, r: 3.0, rot: 22.5, h: 22, walls: wall, roof: slate}
+            - {kind: lathe, at: [8.6, -4.6], sides: 10, r: 3.0, z: 22, h: 8.5, profile: onion, stripes: [wall, stone]}
+            - {kind: prism, at: [1.8, 8.6], sides: 8, r: 3.0, rot: 22.5, h: 22, walls: wall, roof: slate}
+            - {kind: lathe, at: [1.8, 8.6], sides: 10, r: 3.0, z: 22, h: 8.5, profile: onion, stripes: [copper, wall]}
+            # bell tower: square base, open belfry, green tent, gilded onion
+            - {kind: prism, at: [22.5, -4.5], sides: 4, r: 5.0, rot: 45, h: 14, walls: wall, roof: slate}
+            - {kind: prism, at: [22.5, -4.5], sides: 8, r: 3.7, rot: 22.5, z: 14, h: 7, walls: stone, roof: slate}
+            - {kind: pyramid, at: [22.5, -4.5], sides: 8, r: 3.7, rot: 22.5, z: 21, h: 9.5, roof: copper}
+            - {kind: lathe, at: [22.5, -4.5], sides: 8, r: 1.4, rot: 22.5, z: 30.5, h: 3.4, profile: onion, roof: gold}
+            # chapel of St Basil
+            - {kind: prism, at: [9.9, 11.8], sides: 8, r: 3.8, rot: 22.5, h: 16, walls: wall, roof: slate}
+            - {kind: prism, at: [9.9, 11.8], sides: 8, r: 2.1, rot: 22.5, z: 16, h: 3, walls: wall, roof: slate}
+            - {kind: lathe, at: [9.9, 11.8], sides: 10, r: 2.7, z: 19, h: 6.5, profile: onion, stripes: [gold, copper]}
+  spasskaya_tower:
+    # The Red Square front of the Kremlin: Spasskaya (71 m with the star) and the Tsar, Alarm,
+    # Konstantino-Yeleninskaya, Senate and Nikolskaya towers with the walls between them (12 m).
+    # Red brick, white stone trims, green tent roofs. The far corners (Beklemishevskaya, Corner
+    # Arsenal) stay Overture prisms. Senate tower to Konstantino-Yeleninskaya is 280 m.
+    max_offset_m: 250
+    manual:
+      origin: [37.62140, 55.75250]
+      parts:
+        - id: spasskaya
+          shapes:
+            - {kind: prism, from: fd07e8cd-d778-4147-b720-abf8d1a59b7c, simplify: 0.4, h: 14.8, walls: wall, roof: wall}
+            - {kind: prism, from: a95fc596-76ca-307a-baa0-5ea5833468df, simplify: 0.4, h: 28.5, walls: wall, roof: wall}
+            - {kind: prism, at: [-2.1, 2.8], sides: 8, r: 5.0, rot: 25, z: 28.5, h: 6.5, walls: wall, roof: slate}
+            - {kind: prism, at: [-2.1, 2.8], sides: 8, r: 4.5, rot: 25, z: 35, h: 6, walls: stone, roof: slate}
+            - {kind: prism, at: [-2.1, 2.8], sides: 8, r: 4.1, rot: 25, z: 41, h: 9, walls: wall, roof: slate}
+            - {kind: pyramid, at: [-2.1, 2.8], sides: 8, r: 3.3, rot: 25, z: 50, h: 17, roof: copper}
+            - {kind: pyramid, at: [-2.1, 2.8], sides: 4, r: 1.0, z: 67, h: 4, roof: wall}
+            - {kind: pyramid, at: [-1.7, -9.7], sides: 4, r: 1.1, z: 28.5, h: 8, roof: stone}
+            - {kind: pyramid, at: [-13.6, 0.8], sides: 4, r: 1.1, z: 28.5, h: 8, roof: stone}
+            - {kind: pyramid, at: [8.0, 1.0], sides: 4, r: 1.1, z: 28.5, h: 8, roof: stone}
+            - {kind: pyramid, at: [-3.9, 11.7], sides: 4, r: 1.1, z: 28.5, h: 8, roof: stone}
+        - id: tsarskaya
+          shapes:
+            - {kind: prism, from: 54ff22f0-085e-40d9-9892-fb5bb5c9ebb0, h: 12, walls: wall, roof: wall}
+            - {kind: pyramid, from: 54ff22f0-085e-40d9-9892-fb5bb5c9ebb0, z: 12, h: 4.7, roof: copper}
+        - id: nabatnaya
+          shapes:
+            - {kind: prism, from: 4446eba3-2fa2-4424-8196-1960782f7962, h: 17, walls: wall, roof: copper}
+            - {kind: prism, from: 4446eba3-2fa2-4424-8196-1960782f7962, scale: 0.65, z: 17, h: 6, walls: stone, roof: slate}
+            - {kind: pyramid, from: 4446eba3-2fa2-4424-8196-1960782f7962, scale: 0.6, z: 23, h: 8, roof: copper}
+            - {kind: pyramid, at: [26.4, -76.1], sides: 4, r: 0.9, z: 31, h: 5, roof: copper}
+        - id: konstantino_yeleninskaya
+          shapes:
+            - {kind: prism, from: 907afd08-0e46-4401-9add-8bb30823f777, h: 18, walls: wall, roof: copper}
+            - {kind: prism, from: 907afd08-0e46-4401-9add-8bb30823f777, scale: 0.6, z: 18, h: 8.5, walls: wall, roof: copper}
+            - {kind: pyramid, from: 907afd08-0e46-4401-9add-8bb30823f777, scale: 0.45, z: 26.5, h: 10.5, roof: copper}
+            - {kind: prism, from: baf92f6d-4558-4d8f-b2c7-a03511faa028, h: 14.8, walls: wall, roof: copper}
+        - id: senatskaya
+          shapes:
+            - {kind: prism, from: 259d78b6-1e33-45c9-ab28-1deb130b0fd3, h: 16, walls: wall, roof: wall}
+            - {kind: prism, from: 259d78b6-1e33-45c9-ab28-1deb130b0fd3, scale: 0.62, z: 16, h: 4, walls: wall, roof: slate}
+            - {kind: pyramid, from: 259d78b6-1e33-45c9-ab28-1deb130b0fd3, scale: 0.55, z: 20, h: 12, roof: copper}
+        - id: nikolskaya
+          shapes:
+            - {kind: prism, from: 981c11ff-344b-406e-95ae-ffc294ec5815, simplify: 0.4, h: 18, walls: wall, roof: copper}
+            - {kind: prism, from: 105cba69-db21-3f9c-b98a-1f5353973289, simplify: 0.4, h: 23, walls: wall, roof: copper}
+            - {kind: prism, at: [-226.9, 221.6], sides: 8, r: 4.7, rot: 22.5, z: 23, h: 14, walls: stone, roof: slate}
+            - {kind: prism, at: [-226.9, 221.6], sides: 8, r: 3.8, rot: 22.5, z: 37, h: 13, walls: wall, roof: slate}
+            - {kind: pyramid, at: [-226.9, 221.6], sides: 8, r: 3.0, rot: 22.5, z: 50, h: 20, roof: copper}
+            - {kind: pyramid, at: [-219.4, 221.0], sides: 4, r: 1.1, z: 23, h: 7, roof: stone}
+            - {kind: pyramid, at: [-227.6, 229.4], sides: 4, r: 1.1, z: 23, h: 7, roof: stone}
+            - {kind: pyramid, at: [-235.5, 221.4], sides: 4, r: 1.1, z: 23, h: 7, roof: stone}
+            - {kind: pyramid, at: [-227.3, 213.2], sides: 4, r: 1.1, z: 23, h: 7, roof: stone}
+        # the walls (Overture footprints, 12 m with the merlons)
+        - id: wall_spasskaya_tsarskaya
+          shapes: [{kind: prism, from: 36469540-dffa-4cf7-be8f-207a2c277db9, h: 12, walls: wall, roof: wall}]
+        - id: wall_tsarskaya_nabatnaya
+          shapes: [{kind: prism, from: d81f8617-264e-4abe-9e31-7c0a74205d54, h: 12, walls: wall, roof: wall}]
+        - id: wall_nabatnaya_konstantino
+          shapes: [{kind: prism, from: d348c7a9-265f-409b-9644-c3cf8dd4bf28, h: 12, walls: wall, roof: wall}]
+        - id: wall_spasskaya_senate
+          shapes: [{kind: prism, from: e2295b90-3f2f-4fb0-8940-9345473b7b49, h: 12, walls: wall, roof: wall}]
+        - id: wall_senate_nikolskaya
+          shapes: [{kind: prism, from: 62f7d15f-69fd-4bb2-a28f-cc7ac8261ad2, h: 12, walls: wall, roof: wall}]
+  upper_trading_rows:
+    # Upper Trading Rows (1890–93), named by the place, no store brand (R10): the three-storey
+    # block on Red Square with its three glass-vaulted arcades, the central dome and the towers of
+    # the Red Square front. Cream stucco and grey stone, dark roofs.
+    manual:
+      origin: [37.62150, 55.75470]
+      parts:
+        - id: rows
+          shapes:
+            - {kind: prism, from: 3f202392-a88a-4356-905d-ab7d44455408, holes: true, simplify: 0.6, h: 16, walls: glass, roof: slate}
+            # the taller blocks along the streets (19 m)
+            - {kind: prism, from: 3eff5808-e992-3b27-883d-72a80997f88f, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: 3836c078-842d-3b3c-b9d4-7bdfe65b31c4, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: 9b764306-d54f-3d08-9cae-5692d5114d68, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: 1a09afba-5c1d-39f3-83c1-efa19fa33491, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: 8b5d4021-ce83-38e9-b69d-6e7acbb76809, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: fc704dd6-a052-3b49-8fc3-0b603f5ff7eb, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: cd78a79b-9c65-3bf8-8378-dfbe9ff3edc9, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: 117ef14a-99b5-34e4-b0d2-31412d906d78, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: 40e798c4-c85b-3efb-9f0d-9314ee64dd52, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: 01eb1201-91b5-3f84-b746-f1879829fab1, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: ed4c63c2-8e48-3efe-a273-0548cea30f51, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: 31f6f532-599a-3781-b625-496714fc7c1e, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: 920eb1a6-fc01-341e-b021-bddb8d2ac85a, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: 180748ec-8f84-3ca1-a468-14da9d3b8718, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: prism, from: f9277259-9b10-36b8-b385-c191e365f515, simplify: 0.3, h: 19, walls: glass, roof: slate}
+            - {kind: pyramid, from: f9277259-9b10-36b8-b385-c191e365f515, simplify: 0.3, z: 19, h: 3, top: 0.4, roof: slate}
+            - {kind: gable, at: [13.0, 16.9], size: [243.4, 15.4], rot: 138.7, z: 16, h: 0.4, ridge: 4.6, walls: slate, roof: slate}
+            - {kind: gable, at: [-66.8, 25.9], size: [112.5, 15.9], rot: 138.4, z: 16, h: 0.4, ridge: 4.6, walls: slate, roof: slate}
+            - {kind: gable, at: [25.3, -55.9], size: [106.9, 16.0], rot: 138.4, z: 16, h: 0.4, ridge: 4.6, walls: slate, roof: slate}
+            - {kind: gable, at: [43.3, -40.8], size: [109.7, 13.5], rot: 138.6, z: 16, h: 0.4, ridge: 4.6, walls: slate, roof: slate}
+            - {kind: gable, at: [-52.2, 43.6], size: [110.6, 13.3], rot: 138.5, z: 16, h: 0.4, ridge: 4.6, walls: slate, roof: slate}
+            - {kind: lathe, from: 626c6d34-2325-3d17-847f-9620c8a5c667, z: 16, h: 9, profile: dome, roof: slate}
+            # the central entrance on Red Square with its two towers, the corner towers
+            - {kind: prism, from: 926bc63c-8492-37a7-9c0e-39f473392df2, simplify: 0.4, h: 21, walls: glass, roof: slate}
+            - {kind: hip, at: [-22.8, -20.3], size: [38.0, 15.7], rot: 138.3, z: 21, h: 0.4, ridge: 3.6, walls: glass, roof: slate}
+            - {kind: prism, at: [-42.0, -23.1], sides: 4, r: 3.4, rot: 183.6, h: 29, walls: glass, roof: slate}
+            - {kind: pyramid, at: [-42.0, -23.1], sides: 4, r: 3.4, rot: 183.6, z: 29, h: 9, roof: slate}
+            - {kind: prism, at: [-23.5, -38.3], sides: 4, r: 3.4, rot: 183.6, h: 29, walls: glass, roof: slate}
+            - {kind: pyramid, at: [-23.5, -38.3], sides: 4, r: 3.4, rot: 183.6, z: 29, h: 9, roof: slate}
+            - {kind: prism, from: e947333a-8bee-35b0-84a5-513fee4c06f9, simplify: 0.3, h: 22, walls: glass, roof: slate}
+            - {kind: pyramid, from: e947333a-8bee-35b0-84a5-513fee4c06f9, simplify: 0.3, z: 22, h: 7, roof: slate}
+            - {kind: prism, from: 3da356a5-315c-31a1-bf4c-093771841953, simplify: 0.3, h: 22, walls: glass, roof: slate}
+            - {kind: pyramid, from: 3da356a5-315c-31a1-bf4c-093771841953, simplify: 0.3, z: 22, h: 7, roof: slate}
+  historical_museum:
+    # State Historical Museum (1875–81), Russian Revival in red brick: the blocks of the Overture
+    # parts with their hipped and gabled roofs, the two tall front towers (57 m) towards Red
+    # Square, the side and rear towers with tent roofs. Dark roofs.
+    manual:
+      origin: [37.61780, 55.75530]
+      parts:
+        - id: museum
+          shapes:
+            - {kind: prism, from: 3dfd8136-b5ef-4c42-8677-ee3a996ef31b, holes: true, simplify: 0.3, h: 12, walls: wall, roof: slate}
+            - {kind: prism, from: bbb3fbd6-44ac-3834-a46b-b0439f200cc9, simplify: 0.3, h: 20.5, walls: wall, roof: slate}
+            - {kind: hip, at: [-18.7, -10.7], size: [24.6, 8.8], rot: 135.6, z: 20.5, h: 0.3, ridge: 11, walls: wall, roof: slate}
+            - {kind: gable, at: [-3.6, 2.2], size: [29.0, 25.8], rot: 45.7, h: 25, ridge: 5, walls: wall, roof: slate}
+            - {kind: hip, at: [11.7, 13.7], size: [64.8, 12.0], rot: 135.7, h: 18, ridge: 2, walls: wall, roof: slate}
+            - {kind: prism, from: 997da30a-900e-3ce0-961d-9adb867ba78d, simplify: 0.3, h: 26, walls: wall, roof: slate}
+            - {kind: gable, at: [23.2, -24.2], size: [20.7, 16.0], rot: 46.0, z: 26, h: 0.5, ridge: 3.5, walls: wall, roof: slate}
+            - {kind: prism, from: 3628bf7a-32c4-36ec-90f1-cc97d001d3ca, simplify: 0.3, h: 26, walls: wall, roof: slate}
+            - {kind: hip, at: [-37.2, 34.6], size: [24.5, 16.4], rot: 46.0, z: 26, h: 0.5, ridge: 7.5, walls: wall, roof: slate}
+            - {kind: prism, from: fe7b9fbc-01ca-3e7a-9872-7bea73c9e586, h: 24, walls: wall, roof: slate}
+            - {kind: hip, at: [-16.3, 42.8], size: [13.9, 12.4], rot: 135.8, z: 24, h: 0.5, ridge: 5.5, walls: wall, roof: slate}
+            - {kind: prism, from: f93ef4b1-9e11-3477-bc41-90c300727414, h: 24, walls: wall, roof: slate}
+            - {kind: hip, at: [-43.0, 13.3], size: [15.9, 10.3], rot: 136.5, z: 24, h: 0.5, ridge: 3.5, walls: wall, roof: slate}
+            - {kind: gable, at: [31.7, -32.5], size: [20.6, 7.9], rot: 45.9, h: 30, ridge: 3, walls: wall, roof: slate}
+            # the central front tower and the two tall towers beside it
+            - {kind: prism, at: [33.7, -33.6], sides: 4, r: 6.0, rot: 91, h: 33, walls: wall, roof: slate}
+            - {kind: pyramid, at: [33.7, -33.6], sides: 4, r: 6.4, rot: 91, z: 33, h: 7, roof: slate}
+            - {kind: prism, at: [22.1, -42.8], sides: 8, r: 2.4, rot: 22.5, h: 43, walls: wall, roof: slate}
+            - {kind: pyramid, at: [22.1, -42.8], sides: 8, r: 2.0, rot: 22.5, z: 43, h: 14, roof: slate}
+            - {kind: prism, at: [41.6, -22.9], sides: 8, r: 2.4, rot: 22.5, h: 43, walls: wall, roof: slate}
+            - {kind: pyramid, at: [41.6, -22.9], sides: 8, r: 2.0, rot: 22.5, z: 43, h: 14, roof: slate}
+            - {kind: prism, at: [17.0, -49.2], sides: 8, r: 2.8, rot: 22.5, h: 26, walls: wall, roof: slate}
+            - {kind: pyramid, at: [17.0, -49.2], sides: 8, r: 2.4, rot: 22.5, z: 26, h: 5, roof: slate}
+            - {kind: prism, at: [47.7, -17.5], sides: 8, r: 2.8, rot: 22.5, h: 26, walls: wall, roof: slate}
+            - {kind: pyramid, at: [47.7, -17.5], sides: 8, r: 2.4, rot: 22.5, z: 26, h: 5, roof: slate}
+            - {kind: prism, at: [37.3, -6.6], sides: 4, r: 6.0, rot: 91, h: 18, walls: wall, roof: slate}
+            - {kind: pyramid, at: [37.3, -6.6], sides: 4, r: 6.0, rot: 91, z: 18, h: 2.5, roof: slate}
+            - {kind: prism, at: [16.3, 18.5], sides: 8, r: 3.5, rot: 22.5, h: 18, walls: wall, roof: slate}
+            - {kind: prism, at: [37.5, -37.8], sides: 8, r: 3.8, rot: 22.5, h: 17, walls: wall, roof: slate}
+            - {kind: pyramid, at: [37.5, -37.8], sides: 8, r: 2.6, rot: 22.5, z: 17, h: 8, roof: slate}
+            # side towers
+            - {kind: prism, at: [-32.6, 0.9], sides: 4, r: 5.4, rot: 91, h: 22, walls: wall, roof: slate}
+            - {kind: pyramid, at: [-32.6, 0.9], sides: 4, r: 5.0, rot: 91, z: 22, h: 10, roof: slate}
+            - {kind: prism, at: [-6.1, -24.6], sides: 4, r: 5.4, rot: 91, h: 22, walls: wall, roof: slate}
+            - {kind: pyramid, at: [-6.1, -24.6], sides: 4, r: 5.0, rot: 91, z: 22, h: 10, roof: slate}
+            # rear towers towards Manezhnaya Square
+            - {kind: prism, at: [-27.5, 52.3], sides: 8, r: 5.1, rot: 22.5, h: 19, walls: wall, roof: slate}
+            - {kind: prism, at: [-27.5, 52.3], sides: 8, r: 4.3, rot: 22.5, z: 19, h: 9, walls: wall, roof: slate}
+            - {kind: prism, at: [-27.5, 52.3], sides: 8, r: 3.6, rot: 22.5, z: 28, h: 6, walls: glass, roof: slate}
+            - {kind: pyramid, at: [-27.5, 52.3], sides: 8, r: 3.1, rot: 22.5, z: 34, h: 12, roof: slate}
+            - {kind: prism, at: [-54.7, 24.1], sides: 8, r: 5.1, rot: 22.5, h: 19, walls: wall, roof: slate}
+            - {kind: prism, at: [-54.7, 24.1], sides: 8, r: 4.3, rot: 22.5, z: 19, h: 9, walls: wall, roof: slate}
+            - {kind: prism, at: [-54.7, 24.1], sides: 8, r: 3.6, rot: 22.5, z: 28, h: 6, walls: glass, roof: slate}
+            - {kind: pyramid, at: [-54.7, 24.1], sides: 8, r: 3.1, rot: 22.5, z: 34, h: 12, roof: slate}
+            - {kind: prism, at: [-44.6, 41.6], sides: 8, r: 4.4, rot: 22.5, h: 23, walls: wall, roof: slate}
+            - {kind: pyramid, at: [-44.6, 41.6], sides: 8, r: 2.8, rot: 22.5, z: 23, h: 7, roof: slate}
+  bolshoi:
+    # Bolshoi Theatre (Bove 1825, Cavos 1856): the main hall under its gable roof, the side wings,
+    # the stage block to the north, the eight-column portico with its pediment towards Theatre
+    # Square. Cream stucco, white columns, dark roofs; no quadriga (below the detail).
+    manual:
+      origin: [37.61860, 55.76010]
+      parts:
+        - id: theatre
+          shapes:
+            - {kind: gable, at: [1.3, 4.4], size: [79.5, 44.9], rot: 107.3, h: 31, ridge: 6.2, walls: glass, roof: slate}
+            - {kind: prism, from: ffbfe557-e6c5-3cec-b41c-6471bd92c5e1, h: 21.2, walls: glass, roof: slate}
+            - {kind: prism, from: 606f77ee-b40e-36e2-8cb0-c0dda124ed62, h: 21.2, walls: glass, roof: slate}
+            - {kind: gable, at: [-15.7, 58.2], size: [36.0, 33.3], rot: 17.3, h: 21, ridge: 5, walls: glass, roof: slate}
+            - {kind: prism, from: 96d16382-7aae-3117-8787-a0edf2675b30, h: 17, walls: glass, roof: slate}
+            - {kind: prism, from: e38638a8-531a-3844-a6d5-6c13ee0c42b4, h: 17, walls: glass, roof: slate}
+            - {kind: gable, at: [-4.9, 23.6], size: [22.5, 9.2], rot: 107.3, z: 35, h: 3.7, ridge: 2, walls: glass, roof: slate}
+            # cast-iron canopies over the side entrances (on the wing walls)
+            - {kind: prism, from: 9a772690-6496-3010-ab3c-5d836d79fa63, z: 4.9, h: 1.3, walls: glass, roof: slate}
+            - {kind: prism, from: 706dd250-b086-32e3-bb28-ad06b139d9fd, z: 4.9, h: 1.3, walls: glass, roof: slate}
+            # portico: eight columns, entablature and pediment
+            - {kind: prism, at: [-4.7, -45.8], sides: 8, r: 1.1, h: 15.8, walls: stone, roof: stone}
+            - {kind: prism, at: [0.9, -44.1], sides: 8, r: 1.1, h: 15.8, walls: stone, roof: stone}
+            - {kind: prism, at: [6.5, -42.4], sides: 8, r: 1.1, h: 15.8, walls: stone, roof: stone}
+            - {kind: prism, at: [12.2, -40.6], sides: 8, r: 1.1, h: 15.8, walls: stone, roof: stone}
+            - {kind: prism, at: [17.7, -38.9], sides: 8, r: 1.1, h: 15.8, walls: stone, roof: stone}
+            - {kind: prism, at: [23.4, -37.1], sides: 8, r: 1.1, h: 15.8, walls: stone, roof: stone}
+            - {kind: prism, at: [29.0, -35.4], sides: 8, r: 1.1, h: 15.8, walls: stone, roof: stone}
+            - {kind: prism, at: [34.6, -33.5], sides: 8, r: 1.1, h: 15.8, walls: stone, roof: stone}
+            - {kind: gable, at: [14.3, -37.5], size: [44.9, 8.3], rot: 17.3, z: 15.8, h: 3.2, ridge: 5.5, across: true, walls: stone, roof: slate}
+  christ_saviour:
+    # Cathedral of Christ the Saviour (rebuilt 1995–2000, 103 m): on its 10 m stylobate the white
+    # cross-shaped body, the central block and drum under the large gilded helmet dome with its
+    # lantern, and the four corner belfries with gilded domes.
+    manual:
+      origin: [37.60550, 55.74460]
+      parts:
+        - id: cathedral
+          shapes:
+            - {kind: prism, from: 53ba22d3-d350-4e86-b111-2fe85e6e0d63, holes: true, simplify: 0.5, h: 5, walls: stone, roof: slate}
+            - {kind: prism, from: 1708f117-b444-344a-a589-dc69069fa20f, simplify: 0.8, h: 10, walls: stone, roof: slate}
+            # stair pavilions on the stylobate (10 to 14.5 m)
+            - {kind: prism, from: 51296219-5629-4c20-bb57-92781068774a, z: 10, h: 4.5, walls: stone, roof: slate}
+            - {kind: prism, from: fc6176c4-b365-48c5-abd5-48324c33ad39, z: 10, h: 4.5, walls: stone, roof: slate}
+            - {kind: prism, from: 51039331-1c4e-4d39-8b11-06732a5f0bf3, z: 10, h: 4.5, walls: stone, roof: slate}
+            - {kind: prism, from: f03a6b60-8174-4354-9661-f76d1ac0ce61, z: 10, h: 3, walls: stone, roof: slate}
+            - {kind: prism, from: 0cc32ed2-1caa-43cf-a9e5-d91cea45ac71, z: 10, h: 4.5, walls: stone, roof: slate}
+            - {kind: prism, from: 01b925b3-ad65-4c0d-93e9-85a75b9ad0ce, z: 10, h: 4.5, walls: stone, roof: slate}
+            - {kind: prism, from: 4e689610-3e5f-3f6a-8c71-80ced80a8753, simplify: 0.5, z: 10, h: 36, walls: stone, roof: slate}
+            - {kind: prism, from: 49c1a269-98b8-3b6a-86cd-e7ea5b8fd76d, z: 10, h: 45, walls: stone, roof: slate}
+            - {kind: prism, at: [-3.0, -0.9], sides: 16, r: 16.5, z: 55, h: 27, walls: stone, roof: slate}
+            - {kind: lathe, at: [-3.0, -0.9], sides: 16, r: 16.8, z: 82, h: 16, profile: helmet, roof: gold}
+            - {kind: prism, at: [-3.0, -0.9], sides: 8, r: 2.6, rot: 22.5, z: 97, h: 3.5, walls: gold, roof: gold}
+            - {kind: lathe, at: [-3.0, -0.9], sides: 8, r: 2.4, rot: 22.5, z: 100.5, h: 5.5, profile: onion, roof: gold}
+            - {kind: prism, at: [-33.0, 19.5], sides: 8, r: 3.8, rot: 22.5, z: 10, h: 40, walls: stone, roof: slate}
+            - {kind: lathe, at: [-33.0, 19.5], sides: 12, r: 3.6, z: 50, h: 6.3, profile: helmet, roof: gold}
+            - {kind: prism, at: [28.0, -21.7], sides: 8, r: 3.8, rot: 22.5, z: 10, h: 40, walls: stone, roof: slate}
+            - {kind: lathe, at: [28.0, -21.7], sides: 12, r: 3.6, z: 50, h: 6.3, profile: helmet, roof: gold}
+            - {kind: prism, at: [18.2, 29.3], sides: 8, r: 3.8, rot: 22.5, z: 10, h: 40, walls: stone, roof: slate}
+            - {kind: lathe, at: [18.2, 29.3], sides: 12, r: 3.6, z: 50, h: 6.3, profile: helmet, roof: gold}
+            - {kind: prism, at: [-23.1, -31.6], sides: 8, r: 3.8, rot: 22.5, z: 10, h: 40, walls: stone, roof: slate}
+            - {kind: lathe, at: [-23.1, -31.6], sides: 12, r: 3.6, z: 50, h: 6.3, profile: helmet, roof: gold}
