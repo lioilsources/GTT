@@ -429,3 +429,29 @@ Na Rudém náměstí +1 až +5 % p50 (v rozpočtu +10 %), u chrámu v šumu. Na 
 **Balíček.** `pack-moscow-2447e29ddc84` (3,9 MB tar.gz). Proti `5e385ba662e4` přestavěný
 současnou pipeline: kromě `models.pb` a manifestu se liší i chunky (úprava `buildings` z H5,
 zaokrouhlení sjednocení na 1 cm).
+
+## Limit modelů naráz (`models.max_full` 3 → 8, specs/models.md v8)
+
+Na Rudém náměstí jsou do `near_m` (600 m) čtyři až pět modelů (GUM, kremelská fronta, Historické
+muzeum, Vasil Blažený, u muzea i Velké divadlo); se třemi zůstal Vasil Blažený při jízdě od muzea
+krabicí, protože vyhrály GUM, Kreml a muzeum za kamerou. Na Staroměstském náměstí (0, 0) je jich
+sedm (radnice, Týn, Klementinum, Staronová synagoga, Obecní dům, Rudolfinum, Karlův most s věží),
+nejvíc v Praze osm, v New Yorku pět, v Moskvě pět (mřížka po 20 m, `near_m + hysteresis_m`).
+Limit 8 tedy kreslí všechny blízké modely ve všech městech; trojúhelníky drží `max_tris` na model
+(blízko je nejvýš 14 tis.). Rozpočet trojúhelníků místo počtu by měnil pravidlo bez potřeby.
+
+**Čas snímku** (nasazený web, headless Chromium se SwiftShaderem, tedy CPU – jen poměr; výchozí
+kamera hry, auto stojí, limit přepnutý za běhu `tuning.models.maxFull`, dvě kola vypnuto / 3 / 6 / 8
+po 12 s; trojúhelníky a draw cally průměr za běh):
+
+| Místo | vypnuto p50 / p90 | 3 | 6 | 8 | trojúhelníky / draw cally (vyp. → 3 → 8) |
+|---|---|---|---|---|---|
+| Rudé náměstí (−90, 90) k Vasilu Blaženému, 430 × 860, dva běhy | 65,0 / 72,6 a 68,1 / 78,6 ms | 66,2 / 80,7 a 70,5 / 87,1 | 65,1 / 74,5 a 68,4 / 76,1 | 66,4 / 80,8 a 69,3 / 80,7 | 118,2 → 120,4 → 121,2 tis. / 74 → 71 → 73; modelů 0 → 3 → 5 |
+| Staroměstské náměstí (−20, −60) k Týnu, 258 × 516 | 86,7 / 93,2 ms | 87,5 / 95,2 | 89,4 / 97,3 | 88,4 / 96,7 | 198,7 → 200,6 → 203,8 tis. / 77 → 84 → 84; modelů 0 → 3 → 7 |
+| U Karlova mostu (−560, −80), nejvíc modelů v Praze, 258 × 516 | 63,3 / 100 ms | 63,1 / 71,8 | 63,4 / 72,8 | 64,2 / 72,7 | 171,1 → 172,6 → 172,9 tis. / 72; modelů 0 → 3 → 6 |
+
+Limit 8 proti vypnutým modelům: p50 +0,3 a +1,8 % (Rudé), +2,0 % (Staroměstské), +1,4 % (most);
+p90 kolísá mezi běhy víc než mezi limity (Rudé 8: +11 a +3 %, limit 3: +11 a +11 %). Proti limitu 3 je 8 v
+šumu (p50 ±1 %). Staroměstské v 430 × 860 drží SwiftShader u stropu 100 ms (p50 95 / 95 / 99 / 100),
+proto menší okno. p99 je saturované (SwiftShader drží snímek u stropu 100 ms) – rozpočet p99 +10 %
+ověří Ol1n na telefonech (`plans/verify.yaml` M7-H6, `?debug` na Rudém a Staroměstském náměstí).
