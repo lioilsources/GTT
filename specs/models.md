@@ -1,6 +1,6 @@
 # Modely památek
 
-**version: 7** · P2 (vzhled), data v citypacku · plán `Prompts/06-METROPOLE_LANDMARKS3D_PLAN.md` ·
+**version: 8** · P2 (vzhled), data v citypacku · plán `Prompts/06-METROPOLE_LANDMARKS3D_PLAN.md` ·
 pod-plán `plans/M7_PAMATKY.md` · parita F-085 · bez vektorů
 
 ## Účel
@@ -34,7 +34,8 @@ V5 také ne (`models_version` 2): zdroj PLATEAU (Tokio), výběr LOD, `max_offse
 podle `include` (viz „Pipeline“). V6 také ne (`models_version` 2): zdroj `nyc_3d` (New York, výšky
 ve stopách) a `drop` v `models.yaml` (viz „Pipeline“). V7 také ne (`models_version` 2): zdroj
 `manual` (Moskva, ruční parametrické tvary, viz „Ruční modely“; enum `MODEL_SOURCE_MANUAL` už
-v protobufu je) a pravidlo slučování střešního plánu (krok 5). Části jsou seřazené podle vzdálenosti kotvy od bodu památky (první je
+v protobufu je) a pravidlo slučování střešního plánu (krok 5). V8 formát ani pipeline
+nemění: jen limit `models.max_full` v šikmém pohledu W (3 → 8). Části jsou seřazené podle vzdálenosti kotvy od bodu památky (první je
 nejblíž; klient staví sítě s chunkem první části). Část mostu má `source_id` = `bridge:<ID_BUD>`.
 
 ## Pravidla
@@ -102,7 +103,9 @@ nejvýš +10 % proti pohledu bez modelu.
 
 **Šikmý pohled (W).** Model se kreslí, když je auto blíž než `models.near_m` k nejbližšímu bodu
 střešního plánu; zpátky na půdorysy až za `near_m + hysteresis_m` (bez probliknutí). Naráz nejvýš
-`models.max_full` modelů, vyhrají nejbližší. Při kresleném modelu se budovy z `replaces` nekreslí
+`models.max_full` modelů, vyhrají nejbližší. V8: limit 8 místo 3 (v7 nechala na Rudém náměstí
+Vasila Blaženého krabicí za GUM, Kremlem a muzeem; na Staroměstském náměstí je do `near_m` sedm
+modelů, nejvíc v Praze osm); trojúhelníky hlídá `max_tris` na model, rozpočet času snímku platí dál. Při kresleném modelu se budovy z `replaces` nekreslí
 (kolize zůstávají) a nevrhají stín; stín vrhají polygony střešního plánu jako hranoly do `height_m`
 (stejný postup jako budovy, `specs/style.md` „Vržené stíny“). Síť se staví, když je načtený chunk
 s kotvou první části, a uvolní se s ním. Model má materiál budov: zprůhledňuje se mezi kamerou a

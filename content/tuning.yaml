@@ -1113,7 +1113,7 @@ models:
   detail_step_m: 0.5
   near_m: 600.0                 # W chase view: model within this of the car, footprints beyond
   hysteresis_m: 50.0            # switch back to footprints only beyond near_m + this
-  max_full: 3                   # W: models drawn at once, the nearest win
+  max_full: 8                   # W: models drawn at once, the nearest win (v8: every model near Old Town Square)
   roof_plan_max_polys: 400
   weld_m: 0.1                   # citypack: vertex weld
   plan_simplify_m: 0.3          # citypack: roof plan simplification
