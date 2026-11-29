@@ -1,10 +1,11 @@
 # Spolu – hraní s dalšími lidmi
 
-**version: 2** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
+**version: 3** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
 otisk stavu (`vectors/coop.json`) · P1 prokládání poloh cizích aut (`scenarios/coop/`) · P2 duch,
 kroužek, jmenovka, šipky, tečky na mapě, kolo signálů · plán `Prompts/07-METROPOLE_COOP_PLAN.md`
 (rozhodnutí C1–C13, defaulty K1–K10) · milník M8 · parita F-086…F-089 · v2 (S1): klient W
-(kapitola „Klient“), op `unwrap`; kódování zpráv beze změny proti v1
+(kapitola „Klient“), op `unwrap`; v3: meze dopočtu podle četnosti poloh peera (vzdálení
+peeři po `far_hz`); kódování zpráv beze změny proti v1
 
 ## Účel
 Ve městě jezdí další lidé. Hráč je vidí, dá jim signál bez psaní, pozve je na minihru a potká je
@@ -112,11 +113,14 @@ přišla mimo pořadí). Vektory: op `unwrap`.
   dá `off = příchod − U`. Kreslí se čas odesílatele `r = teď − off − interp_ms`.
 - Fronta drží polohy seřazené podle `U` (nejvýš `queue_max`, starší pryč); poloha se stejným `U`
   jako už uložená se zahodí.
+- Rozestup poloh peera (v3): `iv` = klouzavý průměr kladných rozdílů `U` sousedních poloh
+  v pořadí příchodu (váha nové `0.2`, první rozdíl ho nastaví). Dopočet smí do
+  `E = max(extrapolate_ms, 1.25 · iv)`, zmizení od `F = max(fade_after_ms, 2.5 · iv)`. Peer daleko
+  v okruhu chodí po `far_hz` (1× za sekundu): bez toho by každou sekundu zprůhledněl.
 - `r` mezi dvěma polohami: lineárně poloha, směr nejkratší cestou, rychlost. `r` za poslední polohou:
-  posun o `min(r − U_last, extrapolate_ms)` ze směru a rychlosti poslední polohy. `r` před první:
-  první poloha.
-- Průhlednost podle mezery `g = r − U_last`: `1` do `extrapolate_ms`, pak `faded_alpha` (auto stojí
-  na konci dopočtu), od `fade_after_ms` auto zmizí (do další polohy).
+  posun o `min(r − U_last, E)` ze směru a rychlosti poslední polohy. `r` před první: první poloha.
+- Průhlednost podle mezery `g = r − U_last`: `1` do `E`, pak `faded_alpha` (auto stojí na konci
+  dopočtu), od `F` auto zmizí (do další polohy).
 - Vyhlazení oprav: kreslí se `cíl + e`, kde `e` je rozdíl mezi minule nakresleným a novým cílem
   při skoku cíle; `e` klesá exponenciálně (`correct_rate`, 1/s). Skok cíle nad `snap_m` (přesun,
   metro, respawn) se nevyhlazuje.

@@ -1,7 +1,7 @@
 {
  "module": "coop",
- "specVersion": 2,
- "$comment": "specs/coop.md v2. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+ "specVersion": 3,
+ "$comment": "specs/coop.md v3. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
  "cases": [
   {
    "name": "encode client hello, join, look",

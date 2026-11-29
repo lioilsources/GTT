@@ -58,7 +58,7 @@ func Cases() *File {
 	return &File{
 		Module:      "coop",
 		SpecVersion: SpecVersion,
-		Comment:     "specs/coop.md v2. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+		Comment:     "specs/coop.md v3. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
 		Cases: []Case{
 			{Name: "encode client hello, join, look", Config: obj{}, Steps: steps(
 				client(obj{"hello": obj{"protocol": 1, "id": b64(16, 1), "key": b64(32, 3), "name": obj{"adj": 3, "noun": 7, "num": 42}, "look": obj{"car": 2, "paint": 1, "wheels": 0, "decal": 5}}}),

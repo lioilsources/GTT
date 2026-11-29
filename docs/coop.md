@@ -65,10 +65,62 @@ Default K2: domácí server za Cloudflare Tunnelem, VPS až při potížích s l
    spustit `docker compose --profile tunnel up -d --build`. WebSockety Cloudflare propouští na
    všech plánech.
 4. Adresa serveru jde do buildu klientů jako konfigurace (C12), ne do `tuning.yaml`.
-5. Před prvním zveřejněním: přepsat `web/public/privacy.html` (obě řeči) podle toho, co server
-   opravdu zpracovává (níže), a obrazovku O hře (C13).
+5. Před prvním zveřejněním: zásady ochrany soukromí `web/public/privacy.html` (obě řeči) a
+   obrazovka O hře (C13) – připravené v samostatném PR, sloučit až s nasazením.
 
 Přestěhování na VPS je změna jedné adresy: stejný `compose.yaml`, port za reverzní proxy s TLS.
+
+### Domácí server s Ubuntu (K2, stroj doma) – návod pro Ol1na
+
+Nic z toho není v repu nastavené ani spuštěné; adresy, tunel a token zůstávají jen v `.env` na
+stroji a v účtu Cloudflare.
+
+**Na stroji (Ubuntu 24.04 nebo novější):**
+1. Docker Engine a plugin compose z oficiálního repozitáře Dockeru (`docker-ce`,
+   `docker-compose-plugin`), uživatel ve skupině `docker`; `docker compose version` musí projít.
+2. `git clone https://github.com/lioilsources/GTT.git` (nebo `git pull` v existující kopii),
+   `cd GTT/server/coop/deploy && cp .env.example .env`.
+3. V `.env`: `COOP_ORIGINS=lioilsources.github.io` (hostitel stránky hry, bez cesty; případně
+   další oddělené čárkou), `COOP_IP_HEADER=CF-Connecting-IP`, `COOP_PORT=8080`, `COOP_LOG=info`.
+   `CLOUDFLARE_TUNNEL_TOKEN` vyplnit v kroku 5.
+4. Zkouška bez tunelu: `docker compose up -d --build`, pak `curl -s 127.0.0.1:8080/healthz` (`ok`)
+   a `curl -s 127.0.0.1:8080/v1/cities`. Port je jen na `127.0.0.1`, zvenku není vidět.
+5. S tunelem: token z účtu Cloudflare (níže) do `.env`, pak
+   `docker compose --profile tunnel up -d --build`; `docker compose logs -f cloudflared` má hlásit
+   registrované spojení. Kontejnery se po restartu stroje zvednou samy (`restart: unless-stopped`,
+   služba `docker` musí být `systemctl enable`).
+6. Aktualizace: `git pull && docker compose --profile tunnel up -d --build`. Záloha: svazek
+   `metropole-coop_coop-data` (SQLite `coop.db`), např. `docker run --rm -v
+   metropole-coop_coop-data:/d -v $PWD:/b alpine cp /d/coop.db /b/`.
+7. Zdraví a zátěž: `docker compose ps` (healthcheck), `docker stats` (rozpočet 150 MB, půl jádra
+   při 200 lidech). `/metrics` je jen uvnitř kontejneru na `127.0.0.1:9090`.
+
+**Ruční kroky v účtu Cloudflare (Zero Trust → Networks → Tunnels):**
+- [ ] Doména `olin.now` je v Cloudflare (DNS u Cloudflare), jinak tunel nemá kam ukázat.
+- [ ] Vytvořit tunel typu *Cloudflared* (jméno např. `metropole-coop`), zvolit prostředí *Docker*
+      a z nabídnutého příkazu zkopírovat jen token do `.env` (`CLOUDFLARE_TUNNEL_TOKEN`).
+- [ ] *Public hostname*: poddoména (default K4, např. `coop.olin.now`, rozhodne Ol1n), cesta
+      prázdná, služba `HTTP` → `coop:8080` (jméno služby v compose, ne localhost).
+- [ ] Ověřit zvenku: `curl https://<poddoména>/healthz` → `ok`, `/v1/cities` → JSON.
+      WebSockety Cloudflare propouští na všech plánech, nic se nezapíná.
+- [ ] (Volitelně) *Security → WAF → Rate limiting* na `/v1/ws` a `/v1/cities` jako druhá mez
+      vedle mezí serveru; `/metrics` ven nevede (není v tunelu).
+- [ ] Žádný *Access* (přihlášení) před tunelem: hra se připojuje bez účtu.
+
+**Zapnutí Spolu ve webu (až po zveřejnění zásad, C13):**
+- [ ] Sloučit PR se zásadami ochrany soukromí a obrazovkou O hře (je připravený, nesloučený).
+- [ ] V GitHubu (Settings → Secrets and variables → Actions → *Variables*) přidat proměnnou
+      repozitáře `VITE_COOP_SERVER=https://<poddoména>`; `web.yml` ji předává `npm run build`.
+      Bez proměnné je build bez Spolu (dnešní stav). Další push do `main` nasadí web se Spolu.
+- [ ] Brána K1: dva telefony podle `plans/verify.yaml` M8-S1.
+
+**Místní zkouška se dvěma okny** (bez Cloudflare):
+```
+COOP_ADDR=127.0.0.1:18090 COOP_DB=run/coop.db COOP_ORIGINS='localhost:*' run/bin/coop &
+(cd web && VITE_COOP_SERVER=http://127.0.0.1:18090 npm run build && npx vite preview --port 4317 &)
+(cd web && npm run smoke:coop -- --url http://localhost:4317/ --shots /tmp)          # dva prohlížeče
+(cd web && npm run smoke:coop -- --url http://localhost:4317/ --down)                # server vypnutý
+```
 
 ## Co server zpracuje a jak dlouho
 
