@@ -102,9 +102,14 @@ function joined() {
 }
 
 describe('Spolu P0 helpers (specs/coop.md v2)', () => {
-  it('spec version', () => {
+  // The implemented version must match the spec once parity says W is done (a shared PR may raise
+  // the spec first, the web PR follows; DUALSTACK order shared → W → parity).
+  const rows = parse(readFileSync(join(root, 'parity.yaml'), 'utf8')) as Array<{ id: string; spec: string; web: string }>;
+  const f086 = rows.find((r) => r.id === 'F-086');
+  it.skipIf(f086?.web !== 'done')('spec version (parity F-086 web done)', () => {
     const v = /\*\*version: (\d+)\*\*/.exec(readFileSync(join(root, 'specs', 'coop.md'), 'utf8'))![1];
     expect(COOP_SPEC_VERSION).toBe(Number(v));
+    expect(f086!.spec).toBe(`specs/coop.md@${v}`);
   });
   it('unwraps the 16-bit sender clock', () => {
     expect(unwrap16(65500, 100)).toBe(65636);
