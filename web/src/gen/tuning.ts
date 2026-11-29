@@ -183,6 +183,12 @@ export class Tuning {
    * design/tokens.json color.model.
    */
   readonly models: TuningModels;
+  /**
+   * Spolu, playing together (specs/coop.md, Prompts/07-METROPOLE_COOP_PLAN.md); colours in
+   * design/tokens.json color.coop, texts i18n coop*. The server address is build configuration,
+   * never here (C12). server/coop reads this block through metro gen (internal/shared).
+   */
+  readonly coop: TuningCoop;
 
   private constructor(r: R) {
     this.carScale = r.d('car_scale');
@@ -234,6 +240,7 @@ export class Tuning {
     this.nature = new TuningNature(r.sub('nature'));
     this.flow = new TuningFlow(r.sub('flow'));
     this.models = new TuningModels(r.sub('models'));
+    this.coop = new TuningCoop(r.sub('coop'));
   }
 
   toJson(): Record<string, unknown> {
@@ -287,6 +294,7 @@ export class Tuning {
       nature: this.nature.toJson(),
       flow: this.flow.toJson(),
       models: this.models.toJson(),
+      coop: this.coop.toJson(),
     };
   }
 
@@ -6093,6 +6101,170 @@ export class TuningModels {
       bridge_below_m: this.bridgeBelowM,
       ground_float_m: this.groundFloatM,
       part_box_slack_m: this.partBoxSlackM,
+    };
+  }
+}
+
+/**
+ * Spolu, playing together (specs/coop.md, Prompts/07-METROPOLE_COOP_PLAN.md); colours in
+ * design/tokens.json color.coop, texts i18n coop*. The server address is build configuration,
+ * never here (C12). server/coop reads this block through metro gen (internal/shared).
+ */
+export class TuningCoop {
+  /** a build without a server address has Spolu off anyway */
+  enabled: boolean;
+  /** Hello.protocol; the server refuses older clients (REFUSE_UPDATE) */
+  protocol: number;
+  /** own pose per second while moving */
+  sendHz: number;
+  /** … while standing still or paused */
+  idleSendHz: number;
+  /** peers are drawn this far in the past and interpolated */
+  interpMs: number;
+  /** a gap up to this is dead-reckoned from heading and speed */
+  extrapolateMs: number;
+  /** a longer gap makes the car translucent */
+  fadeAfterMs: number;
+  /** budget (plan ch. 9): a correction above this is a jump */
+  jumpM: number;
+  /** peers within this get each other's poses */
+  aoiM: number;
+  /** the nearest this many at send_hz, the rest of the area at far_hz */
+  aoiFull: number;
+  farHz: number;
+  /** Dots for the phone map: everyone in the room */
+  mapEveryS: number;
+  /** people in one instance of a city room */
+  roomMax: number;
+  /** a pose may be this far outside the city area box */
+  boundsMarginM: number;
+  /** a pose faster than this is dropped */
+  maxSpeedMps: number;
+  /** per connection, a token bucket of this size and rate */
+  maxMsgsPerS: number;
+  maxMsgBytes: number;
+  maxConnsPerIp: number;
+  /** the first message must arrive within this */
+  helloTimeoutS: number;
+  /** no message for this long closes the socket */
+  idleTimeoutS: number;
+  /** client ping interval */
+  pingS: number;
+  /** reconnect backoff doubles from min to max, the game goes on */
+  reconnectMinS: number;
+  reconnectMaxS: number;
+  /** one signal per this per sender */
+  signalMinMs: number;
+  /** name number 1..this */
+  nameNumMax: number;
+  /** draws of a new name per UTC day (K6) */
+  renamePerDay: number;
+  /** meetup on the hour lasts this many minutes */
+  meetMin: number;
+  /** the notice comes this many minutes before */
+  meetNoticeMin: number;
+  /** edge arrows to the nearest people (party first) */
+  arrowsMax: number;
+  arrowsRangeM: number;
+  /** W oblique view: light beam over a party member farther than this */
+  beamMinM: number;
+  /** team mode: the bonus needs this many stars together */
+  duoTeamGoalStars: number;
+  /** signs left by one player at once (S3) */
+  notesMax: number;
+  /** seconds of driving kept per trace (S3) */
+  traceS: number;
+  /** retention (plan ch. 8), purged by the server */
+  keepTraceH: number;
+  keepNoteDays: number;
+  keepChallengeDays: number;
+  keepProfileDays: number;
+  /** base32 in the invite link */
+  partyCodeBytes: number;
+
+  constructor(r: R) {
+    this.enabled = r.b('enabled');
+    this.protocol = r.i('protocol');
+    this.sendHz = r.i('send_hz');
+    this.idleSendHz = r.i('idle_send_hz');
+    this.interpMs = r.i('interp_ms');
+    this.extrapolateMs = r.i('extrapolate_ms');
+    this.fadeAfterMs = r.i('fade_after_ms');
+    this.jumpM = r.d('jump_m');
+    this.aoiM = r.d('aoi_m');
+    this.aoiFull = r.i('aoi_full');
+    this.farHz = r.i('far_hz');
+    this.mapEveryS = r.i('map_every_s');
+    this.roomMax = r.i('room_max');
+    this.boundsMarginM = r.d('bounds_margin_m');
+    this.maxSpeedMps = r.d('max_speed_mps');
+    this.maxMsgsPerS = r.i('max_msgs_per_s');
+    this.maxMsgBytes = r.i('max_msg_bytes');
+    this.maxConnsPerIp = r.i('max_conns_per_ip');
+    this.helloTimeoutS = r.i('hello_timeout_s');
+    this.idleTimeoutS = r.i('idle_timeout_s');
+    this.pingS = r.i('ping_s');
+    this.reconnectMinS = r.d('reconnect_min_s');
+    this.reconnectMaxS = r.d('reconnect_max_s');
+    this.signalMinMs = r.i('signal_min_ms');
+    this.nameNumMax = r.i('name_num_max');
+    this.renamePerDay = r.i('rename_per_day');
+    this.meetMin = r.i('meet_min');
+    this.meetNoticeMin = r.i('meet_notice_min');
+    this.arrowsMax = r.i('arrows_max');
+    this.arrowsRangeM = r.d('arrows_range_m');
+    this.beamMinM = r.d('beam_min_m');
+    this.duoTeamGoalStars = r.i('duo_team_goal_stars');
+    this.notesMax = r.i('notes_max');
+    this.traceS = r.i('trace_s');
+    this.keepTraceH = r.i('keep_trace_h');
+    this.keepNoteDays = r.i('keep_note_days');
+    this.keepChallengeDays = r.i('keep_challenge_days');
+    this.keepProfileDays = r.i('keep_profile_days');
+    this.partyCodeBytes = r.i('party_code_bytes');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      enabled: this.enabled,
+      protocol: this.protocol,
+      send_hz: this.sendHz,
+      idle_send_hz: this.idleSendHz,
+      interp_ms: this.interpMs,
+      extrapolate_ms: this.extrapolateMs,
+      fade_after_ms: this.fadeAfterMs,
+      jump_m: this.jumpM,
+      aoi_m: this.aoiM,
+      aoi_full: this.aoiFull,
+      far_hz: this.farHz,
+      map_every_s: this.mapEveryS,
+      room_max: this.roomMax,
+      bounds_margin_m: this.boundsMarginM,
+      max_speed_mps: this.maxSpeedMps,
+      max_msgs_per_s: this.maxMsgsPerS,
+      max_msg_bytes: this.maxMsgBytes,
+      max_conns_per_ip: this.maxConnsPerIp,
+      hello_timeout_s: this.helloTimeoutS,
+      idle_timeout_s: this.idleTimeoutS,
+      ping_s: this.pingS,
+      reconnect_min_s: this.reconnectMinS,
+      reconnect_max_s: this.reconnectMaxS,
+      signal_min_ms: this.signalMinMs,
+      name_num_max: this.nameNumMax,
+      rename_per_day: this.renamePerDay,
+      meet_min: this.meetMin,
+      meet_notice_min: this.meetNoticeMin,
+      arrows_max: this.arrowsMax,
+      arrows_range_m: this.arrowsRangeM,
+      beam_min_m: this.beamMinM,
+      duo_team_goal_stars: this.duoTeamGoalStars,
+      notes_max: this.notesMax,
+      trace_s: this.traceS,
+      keep_trace_h: this.keepTraceH,
+      keep_note_days: this.keepNoteDays,
+      keep_challenge_days: this.keepChallengeDays,
+      keep_profile_days: this.keepProfileDays,
+      party_code_bytes: this.partyCodeBytes,
     };
   }
 }

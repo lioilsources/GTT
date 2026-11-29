@@ -8,9 +8,25 @@ import (
 	"strings"
 )
 
+// ProtoSet is one folder of .proto files and the Go package its messages go to.
+type ProtoSet struct {
+	Dir   string // repo-relative folder with *.proto
+	GoOut string // repo-relative folder of the generated Go package
+}
+
+// Protos runs Proto for every set. Dart and TypeScript of all sets share one output folder each.
+func Protos(o *Output, sets []ProtoSet) error {
+	for _, s := range sets {
+		if err := Proto(o, s.Dir, s.GoOut); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // Proto runs protoc for Dart (shared_gen), TypeScript (web/src/gen/pb, protoc-gen-es from
-// web/node_modules) and Go (citypack). Plugin versions are pinned in docs/metro.md and CI.
-func Proto(o *Output, protoDir string) error {
+// web/node_modules) and Go (goOut). Plugin versions are pinned in docs/metro.md and CI.
+func Proto(o *Output, protoDir, goOut string) error {
 	protos, err := filepath.Glob(filepath.Join(o.Root, protoDir, "*.proto"))
 	if err != nil || len(protos) == 0 {
 		return fmt.Errorf("no .proto files in %s", protoDir)
@@ -25,7 +41,7 @@ func Proto(o *Output, protoDir string) error {
 	}{
 		{"--dart_out", "packages/shared_gen/lib/src/pb", nil},
 		{"--es_out", "web/src/gen/pb", []string{"--plugin=protoc-gen-es=" + esPlugin, "--es_opt=target=ts"}},
-		{"--go_out", "tools/citypack/internal/pb", []string{"--go_opt=paths=source_relative"}},
+		{"--go_out", goOut, []string{"--go_opt=paths=source_relative"}},
 	}
 	for _, t := range targets {
 		tmp, err := os.MkdirTemp("", "metro-proto-*")

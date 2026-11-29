@@ -116,7 +116,8 @@ class Tuning {
         slopePhysics = TuningSlopePhysics._(r.sub('slope_physics')),
         nature = TuningNature._(r.sub('nature')),
         flow = TuningFlow._(r.sub('flow')),
-        models = TuningModels._(r.sub('models'));
+        models = TuningModels._(r.sub('models')),
+        coop = TuningCoop._(r.sub('coop'));
 
   factory Tuning.fromYaml(String src) {
     final y = loadYaml(src);
@@ -271,6 +272,11 @@ class Tuning {
   /// design/tokens.json color.model.
   final TuningModels models;
 
+  /// Spolu, playing together (specs/coop.md, Prompts/07-METROPOLE_COOP_PLAN.md); colours in
+  /// design/tokens.json color.coop, texts i18n coop*. The server address is build configuration,
+  /// never here (C12). server/coop reads this block through metro gen (internal/shared).
+  final TuningCoop coop;
+
   Map<String, Object> toJson() => {
         'car_scale': carScale,
         'lane_width_m': laneWidthM,
@@ -321,6 +327,7 @@ class Tuning {
         'nature': nature.toJson(),
         'flow': flow.toJson(),
         'models': models.toJson(),
+        'coop': coop.toJson(),
       };
 
   /// Dotted YAML path → value, for diffs against the loaded file.
@@ -6491,5 +6498,202 @@ class TuningModels {
         'bridge_below_m': bridgeBelowM,
         'ground_float_m': groundFloatM,
         'part_box_slack_m': partBoxSlackM,
+      };
+}
+
+/// Spolu, playing together (specs/coop.md, Prompts/07-METROPOLE_COOP_PLAN.md); colours in
+/// design/tokens.json color.coop, texts i18n coop*. The server address is build configuration,
+/// never here (C12). server/coop reads this block through metro gen (internal/shared).
+class TuningCoop {
+  TuningCoop._(_R r)
+      : enabled = r.b('enabled'),
+        protocol = r.i('protocol'),
+        sendHz = r.i('send_hz'),
+        idleSendHz = r.i('idle_send_hz'),
+        interpMs = r.i('interp_ms'),
+        extrapolateMs = r.i('extrapolate_ms'),
+        fadeAfterMs = r.i('fade_after_ms'),
+        jumpM = r.d('jump_m'),
+        aoiM = r.d('aoi_m'),
+        aoiFull = r.i('aoi_full'),
+        farHz = r.i('far_hz'),
+        mapEveryS = r.i('map_every_s'),
+        roomMax = r.i('room_max'),
+        boundsMarginM = r.d('bounds_margin_m'),
+        maxSpeedMps = r.d('max_speed_mps'),
+        maxMsgsPerS = r.i('max_msgs_per_s'),
+        maxMsgBytes = r.i('max_msg_bytes'),
+        maxConnsPerIp = r.i('max_conns_per_ip'),
+        helloTimeoutS = r.i('hello_timeout_s'),
+        idleTimeoutS = r.i('idle_timeout_s'),
+        pingS = r.i('ping_s'),
+        reconnectMinS = r.d('reconnect_min_s'),
+        reconnectMaxS = r.d('reconnect_max_s'),
+        signalMinMs = r.i('signal_min_ms'),
+        nameNumMax = r.i('name_num_max'),
+        renamePerDay = r.i('rename_per_day'),
+        meetMin = r.i('meet_min'),
+        meetNoticeMin = r.i('meet_notice_min'),
+        arrowsMax = r.i('arrows_max'),
+        arrowsRangeM = r.d('arrows_range_m'),
+        beamMinM = r.d('beam_min_m'),
+        duoTeamGoalStars = r.i('duo_team_goal_stars'),
+        notesMax = r.i('notes_max'),
+        traceS = r.i('trace_s'),
+        keepTraceH = r.i('keep_trace_h'),
+        keepNoteDays = r.i('keep_note_days'),
+        keepChallengeDays = r.i('keep_challenge_days'),
+        keepProfileDays = r.i('keep_profile_days'),
+        partyCodeBytes = r.i('party_code_bytes');
+
+  /// a build without a server address has Spolu off anyway
+  bool enabled;
+
+  /// Hello.protocol; the server refuses older clients (REFUSE_UPDATE)
+  int protocol;
+
+  /// own pose per second while moving
+  int sendHz;
+
+  /// … while standing still or paused
+  int idleSendHz;
+
+  /// peers are drawn this far in the past and interpolated
+  int interpMs;
+
+  /// a gap up to this is dead-reckoned from heading and speed
+  int extrapolateMs;
+
+  /// a longer gap makes the car translucent
+  int fadeAfterMs;
+
+  /// budget (plan ch. 9): a correction above this is a jump
+  double jumpM;
+
+  /// peers within this get each other's poses
+  double aoiM;
+
+  /// the nearest this many at send_hz, the rest of the area at far_hz
+  int aoiFull;
+
+  int farHz;
+
+  /// Dots for the phone map: everyone in the room
+  int mapEveryS;
+
+  /// people in one instance of a city room
+  int roomMax;
+
+  /// a pose may be this far outside the city area box
+  double boundsMarginM;
+
+  /// a pose faster than this is dropped
+  double maxSpeedMps;
+
+  /// per connection, a token bucket of this size and rate
+  int maxMsgsPerS;
+
+  int maxMsgBytes;
+
+  int maxConnsPerIp;
+
+  /// the first message must arrive within this
+  int helloTimeoutS;
+
+  /// no message for this long closes the socket
+  int idleTimeoutS;
+
+  /// client ping interval
+  int pingS;
+
+  /// reconnect backoff doubles from min to max, the game goes on
+  double reconnectMinS;
+
+  double reconnectMaxS;
+
+  /// one signal per this per sender
+  int signalMinMs;
+
+  /// name number 1..this
+  int nameNumMax;
+
+  /// draws of a new name per UTC day (K6)
+  int renamePerDay;
+
+  /// meetup on the hour lasts this many minutes
+  int meetMin;
+
+  /// the notice comes this many minutes before
+  int meetNoticeMin;
+
+  /// edge arrows to the nearest people (party first)
+  int arrowsMax;
+
+  double arrowsRangeM;
+
+  /// W oblique view: light beam over a party member farther than this
+  double beamMinM;
+
+  /// team mode: the bonus needs this many stars together
+  int duoTeamGoalStars;
+
+  /// signs left by one player at once (S3)
+  int notesMax;
+
+  /// seconds of driving kept per trace (S3)
+  int traceS;
+
+  /// retention (plan ch. 8), purged by the server
+  int keepTraceH;
+
+  int keepNoteDays;
+
+  int keepChallengeDays;
+
+  int keepProfileDays;
+
+  /// base32 in the invite link
+  int partyCodeBytes;
+
+  Map<String, Object> toJson() => {
+        'enabled': enabled,
+        'protocol': protocol,
+        'send_hz': sendHz,
+        'idle_send_hz': idleSendHz,
+        'interp_ms': interpMs,
+        'extrapolate_ms': extrapolateMs,
+        'fade_after_ms': fadeAfterMs,
+        'jump_m': jumpM,
+        'aoi_m': aoiM,
+        'aoi_full': aoiFull,
+        'far_hz': farHz,
+        'map_every_s': mapEveryS,
+        'room_max': roomMax,
+        'bounds_margin_m': boundsMarginM,
+        'max_speed_mps': maxSpeedMps,
+        'max_msgs_per_s': maxMsgsPerS,
+        'max_msg_bytes': maxMsgBytes,
+        'max_conns_per_ip': maxConnsPerIp,
+        'hello_timeout_s': helloTimeoutS,
+        'idle_timeout_s': idleTimeoutS,
+        'ping_s': pingS,
+        'reconnect_min_s': reconnectMinS,
+        'reconnect_max_s': reconnectMaxS,
+        'signal_min_ms': signalMinMs,
+        'name_num_max': nameNumMax,
+        'rename_per_day': renamePerDay,
+        'meet_min': meetMin,
+        'meet_notice_min': meetNoticeMin,
+        'arrows_max': arrowsMax,
+        'arrows_range_m': arrowsRangeM,
+        'beam_min_m': beamMinM,
+        'duo_team_goal_stars': duoTeamGoalStars,
+        'notes_max': notesMax,
+        'trace_s': traceS,
+        'keep_trace_h': keepTraceH,
+        'keep_note_days': keepNoteDays,
+        'keep_challenge_days': keepChallengeDays,
+        'keep_profile_days': keepProfileDays,
+        'party_code_bytes': partyCodeBytes,
       };
 }

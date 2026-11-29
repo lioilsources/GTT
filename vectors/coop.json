@@ -1,0 +1,1600 @@
+{
+ "module": "coop",
+ "specVersion": 1,
+ "$comment": "specs/coop.md v1. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+ "cases": [
+  {
+   "name": "encode client hello, join, look",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "hello": {
+        "id": "AQgPFh0kKzI5QEdOVVxjag==",
+        "key": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw=",
+        "look": {
+         "car": 2,
+         "decal": 5,
+         "paint": 1,
+         "wheels": 0
+        },
+        "name": {
+         "adj": 3,
+         "noun": 7,
+         "num": 42
+        },
+        "protocol": 1
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "0a460801121001080f161d242b323940474e555c636a1a20030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dc220608031007182a2a06080210012005"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "join": {
+        "city": 1
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "12020801"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "join": {
+        "city": 3,
+        "party": "CRAXHiUs"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "120a080312060910171e252c"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "look": {
+        "car": 17,
+        "decal": 0,
+        "paint": 3,
+        "wheels": 2
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "2206081110031802"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "encode client poses",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "pose": {}
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "1a00"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "pose": {
+        "heading": 16384,
+        "seq": 1,
+        "speedCms": 1400,
+        "tMs": 1000,
+        "xDm": 120,
+        "yDm": 340
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "1a12080110e80718f00120a8052880800130f015"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "pose": {
+        "flags": 6,
+        "heading": 65535,
+        "layer": -1,
+        "minigame": 12,
+        "seq": 4294967295,
+        "speedCms": -250,
+        "status": "STATUS_MINIGAME",
+        "tMs": 4000000000,
+        "xDm": -123456,
+        "yDm": -7
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "1a2108ffffffff0f1080d0acf30e18ff880f200d28ffff0330f303380140064803500c"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "pose": {
+        "flags": 15,
+        "layer": 1,
+        "seq": 77,
+        "status": "STATUS_PHONE",
+        "xDm": 2147483647,
+        "yDm": -2147483648
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "1a14084d18feffffff0f20ffffffff0f3802400f4802"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "encode client signals and the rest",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "signal": {
+        "kind": "SIGNAL_HELLO"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "2a020801"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "signal": {
+        "kind": "SIGNAL_INVITE_GAME",
+        "thing": {
+         "index": 9,
+         "kind": "THING_SPOT"
+        },
+        "to": 3
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "2a0a081410031a0408011009"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "signal": {
+        "kind": "SIGNAL_INVITE_CONVOY",
+        "thing": {
+         "index": 0,
+         "kind": "THING_DISTRICT"
+        }
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "2a0608181a020803"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "signal": {
+        "kind": "SIGNAL_ACCEPT",
+        "to": 12
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "2a04081e100c"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "ping": {
+        "tMs": 99
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "32020863"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "block": {
+        "id": "KC82PURLUllgZ251fIOKkQ==",
+        "on": true
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "3a140a10282f363d444b525960676e757c838a911001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "partyNew": {}
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "4200"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "rename": {
+        "name": {
+         "adj": 31,
+         "noun": 0,
+         "num": 99
+        }
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "4a060a04081f1863"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "encode server messages",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "welcome": {
+        "name": {
+         "adj": 0,
+         "noun": 1,
+         "num": 7
+        },
+        "protocol": 1,
+        "serverMs": "1795996800123"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "0a0f080110fba881cea2341a0410011807"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "room": {
+        "city": 1,
+        "instance": 0,
+        "peers": [
+         {
+          "color": 3,
+          "id": "BQwTGiEoLzY9REtSWWBnbg==",
+          "look": {
+           "car": 1
+          },
+          "name": {
+           "adj": 4,
+           "noun": 9,
+           "num": 13
+          },
+          "party": true,
+          "slot": 1
+         }
+        ],
+        "slot": 2
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "122a08011802222408011210050c131a21282f363d444b525960676e1a0608041009180d2202080128033001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "peerLeave": {
+        "slot": 5
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "22020805"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "poses": {
+        "poses": [
+         {
+          "pose": {
+           "heading": 100,
+           "seq": 10,
+           "speedCms": 900,
+           "tMs": 5000,
+           "xDm": -500,
+           "yDm": 800
+          },
+          "slot": 1
+         },
+         {
+          "pose": {
+           "seq": 3,
+           "status": "STATUS_STOPPED",
+           "xDm": 0,
+           "yDm": 0
+          },
+          "slot": 7
+         }
+        ],
+        "serverMs": "1795996800250"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "2a2708faa981cea234121408011210080a10882718e70720c00c286430880e12080807120408034801"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "dots": {
+        "dots": [
+         {
+          "slot": 1,
+          "xDm": 10,
+          "yDm": -10
+         },
+         {
+          "slot": 2,
+          "xDm": -30000,
+          "yDm": 45000
+         }
+        ]
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "32140a060801101418130a0a080210dfd4031890bf05"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "signal": {
+        "from": 4,
+        "signal": {
+         "kind": "SIGNAL_INVITE_MEET",
+         "thing": {
+          "index": 2,
+          "kind": "THING_LANDMARK"
+         }
+        }
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "3a0c0804120808161a0408021002"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "pong": {
+        "serverMs": "1795996800999",
+        "tMs": 99
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "4209086310e7af81cea234"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "refused": {
+        "reason": "REFUSE_UPDATE"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "4a020801"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "partyCode": {
+        "code": "CRAXHiUs"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "52080a060910171e252c"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "nameSet": {
+        "name": {
+         "adj": 2,
+         "noun": 3,
+         "num": 1
+        }
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "5a080a06080210031801"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "city of the day",
+   "config": {
+    "cities": [
+     "nyc",
+     "prague",
+     "tokyo",
+     "moscow"
+    ]
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "cityOfDay",
+      "t": 0
+     },
+     "state": {
+      "city": "nyc",
+      "day": 0
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cityOfDay",
+      "t": 1795910400
+     },
+     "state": {
+      "city": "tokyo",
+      "day": 20786
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cityOfDay",
+      "t": 1795996799
+     },
+     "state": {
+      "city": "tokyo",
+      "day": 20786
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cityOfDay",
+      "t": 1795996800
+     },
+     "state": {
+      "city": "moscow",
+      "day": 20787
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cityOfDay",
+      "t": 1796126400
+     },
+     "state": {
+      "city": "nyc",
+      "day": 20788
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cityOfDay",
+      "t": 1796193000
+     },
+     "state": {
+      "city": "prague",
+      "day": 20789
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cityOfDay",
+      "t": 1798761600
+     },
+     "state": {
+      "city": "moscow",
+      "day": 20819
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetup phases in Prague",
+   "config": {
+    "city": "prague",
+    "landmarks": [
+     "prague_castle",
+     "old_town_square",
+     "old_town_hall",
+     "tyn_church",
+     "bridge_tower",
+     "st_nicholas",
+     "wenceslas_square",
+     "national_museum",
+     "national_theatre",
+     "dancing_house",
+     "powder_tower",
+     "municipal_house",
+     "rudolfinum",
+     "petrin_tower",
+     "zizkov_tower",
+     "vysehrad",
+     "main_station",
+     "old_new_synagogue",
+     "klementinum",
+     "vitkov"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1795982400
+     },
+     "state": {
+      "hour": 498884,
+      "landmark": "bridge_tower",
+      "phase": "on",
+      "startS": 1795982400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1795982999
+     },
+     "state": {
+      "hour": 498884,
+      "landmark": "bridge_tower",
+      "phase": "on",
+      "startS": 1795982400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1795983000
+     },
+     "state": {
+      "hour": 498885,
+      "landmark": "main_station",
+      "phase": "off",
+      "startS": 1795986000
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1795985699
+     },
+     "state": {
+      "hour": 498885,
+      "landmark": "main_station",
+      "phase": "off",
+      "startS": 1795986000
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1795985700
+     },
+     "state": {
+      "hour": 498885,
+      "landmark": "main_station",
+      "phase": "soon",
+      "startS": 1795986000
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1795985999
+     },
+     "state": {
+      "hour": 498885,
+      "landmark": "main_station",
+      "phase": "soon",
+      "startS": 1795986000
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1795986000
+     },
+     "state": {
+      "hour": 498885,
+      "landmark": "main_station",
+      "phase": "on",
+      "startS": 1795986000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetup over a block edge in Prague",
+   "config": {
+    "city": "prague",
+    "landmarks": [
+     "prague_castle",
+     "old_town_square",
+     "old_town_hall",
+     "tyn_church",
+     "bridge_tower",
+     "st_nicholas",
+     "wenceslas_square",
+     "national_museum",
+     "national_theatre",
+     "dancing_house",
+     "powder_tower",
+     "municipal_house",
+     "rudolfinum",
+     "petrin_tower",
+     "zizkov_tower",
+     "vysehrad",
+     "main_station",
+     "old_new_synagogue",
+     "klementinum",
+     "vitkov"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1781989200
+     },
+     "state": {
+      "hour": 494997,
+      "landmark": "rudolfinum",
+      "phase": "on",
+      "startS": 1781989200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1781992800
+     },
+     "state": {
+      "hour": 494998,
+      "landmark": "vysehrad",
+      "phase": "on",
+      "startS": 1781992800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1781996400
+     },
+     "state": {
+      "hour": 494999,
+      "landmark": "national_museum",
+      "phase": "on",
+      "startS": 1781996400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1782000000
+     },
+     "state": {
+      "hour": 495000,
+      "landmark": "wenceslas_square",
+      "phase": "on",
+      "startS": 1782000000
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1782003600
+     },
+     "state": {
+      "hour": 495001,
+      "landmark": "main_station",
+      "phase": "on",
+      "startS": 1782003600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1782007200
+     },
+     "state": {
+      "hour": 495002,
+      "landmark": "prague_castle",
+      "phase": "on",
+      "startS": 1782007200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1782068400
+     },
+     "state": {
+      "hour": 495019,
+      "landmark": "rudolfinum",
+      "phase": "on",
+      "startS": 1782068400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1782072000
+     },
+     "state": {
+      "hour": 495020,
+      "landmark": "main_station",
+      "phase": "on",
+      "startS": 1782072000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetup day in New York",
+   "config": {
+    "city": "nyc",
+    "landmarks": [
+     "empire_state",
+     "chrysler",
+     "grand_central",
+     "times_square",
+     "central_park",
+     "one_vanderbilt",
+     "rockefeller",
+     "one_bryant_park",
+     "park_432",
+     "central_park_tower",
+     "one57",
+     "park_200",
+     "eighth_620",
+     "hudson_yards_30",
+     "msg",
+     "farley",
+     "un_hq",
+     "st_patricks",
+     "nypl",
+     "carnegie_hall",
+     "one_wtc",
+     "wtc_memorial",
+     "woolworth",
+     "city_hall",
+     "federal_hall",
+     "trinity_church",
+     "flatiron",
+     "washington_arch",
+     "high_line",
+     "met_museum",
+     "amnh",
+     "guggenheim",
+     "lincoln_center",
+     "brooklyn_bridge"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798070520
+     },
+     "state": {
+      "hour": 499464,
+      "landmark": "times_square",
+      "phase": "on",
+      "startS": 1798070400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798074120
+     },
+     "state": {
+      "hour": 499465,
+      "landmark": "central_park",
+      "phase": "on",
+      "startS": 1798074000
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798077720
+     },
+     "state": {
+      "hour": 499466,
+      "landmark": "wtc_memorial",
+      "phase": "on",
+      "startS": 1798077600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798081320
+     },
+     "state": {
+      "hour": 499467,
+      "landmark": "park_200",
+      "phase": "on",
+      "startS": 1798081200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798084920
+     },
+     "state": {
+      "hour": 499468,
+      "landmark": "rockefeller",
+      "phase": "on",
+      "startS": 1798084800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798088520
+     },
+     "state": {
+      "hour": 499469,
+      "landmark": "city_hall",
+      "phase": "on",
+      "startS": 1798088400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798092120
+     },
+     "state": {
+      "hour": 499470,
+      "landmark": "one_bryant_park",
+      "phase": "on",
+      "startS": 1798092000
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798095720
+     },
+     "state": {
+      "hour": 499471,
+      "landmark": "guggenheim",
+      "phase": "on",
+      "startS": 1798095600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798099320
+     },
+     "state": {
+      "hour": 499472,
+      "landmark": "amnh",
+      "phase": "on",
+      "startS": 1798099200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798102920
+     },
+     "state": {
+      "hour": 499473,
+      "landmark": "lincoln_center",
+      "phase": "on",
+      "startS": 1798102800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798106520
+     },
+     "state": {
+      "hour": 499474,
+      "landmark": "trinity_church",
+      "phase": "on",
+      "startS": 1798106400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798110120
+     },
+     "state": {
+      "hour": 499475,
+      "landmark": "met_museum",
+      "phase": "on",
+      "startS": 1798110000
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798113720
+     },
+     "state": {
+      "hour": 499476,
+      "landmark": "msg",
+      "phase": "on",
+      "startS": 1798113600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798117320
+     },
+     "state": {
+      "hour": 499477,
+      "landmark": "empire_state",
+      "phase": "on",
+      "startS": 1798117200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798120920
+     },
+     "state": {
+      "hour": 499478,
+      "landmark": "grand_central",
+      "phase": "on",
+      "startS": 1798120800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798124520
+     },
+     "state": {
+      "hour": 499479,
+      "landmark": "un_hq",
+      "phase": "on",
+      "startS": 1798124400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798128120
+     },
+     "state": {
+      "hour": 499480,
+      "landmark": "central_park_tower",
+      "phase": "on",
+      "startS": 1798128000
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798131720
+     },
+     "state": {
+      "hour": 499481,
+      "landmark": "chrysler",
+      "phase": "on",
+      "startS": 1798131600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798135320
+     },
+     "state": {
+      "hour": 499482,
+      "landmark": "high_line",
+      "phase": "on",
+      "startS": 1798135200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798138920
+     },
+     "state": {
+      "hour": 499483,
+      "landmark": "st_patricks",
+      "phase": "on",
+      "startS": 1798138800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798142520
+     },
+     "state": {
+      "hour": 499484,
+      "landmark": "farley",
+      "phase": "on",
+      "startS": 1798142400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798146120
+     },
+     "state": {
+      "hour": 499485,
+      "landmark": "carnegie_hall",
+      "phase": "on",
+      "startS": 1798146000
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798149720
+     },
+     "state": {
+      "hour": 499486,
+      "landmark": "hudson_yards_30",
+      "phase": "on",
+      "startS": 1798149600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1798153320
+     },
+     "state": {
+      "hour": 499487,
+      "landmark": "eighth_620",
+      "phase": "on",
+      "startS": 1798153200
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "duo versus",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 60000,
+       "score": 100,
+       "stars": 3
+      },
+      "b": {
+       "aborted": false,
+       "ms": 30000,
+       "score": 900,
+       "stars": 2
+      },
+      "by": "player",
+      "op": "versus"
+     },
+     "state": {
+      "winner": "a"
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 60000,
+       "score": 100,
+       "stars": 2
+      },
+      "b": {
+       "aborted": false,
+       "ms": 90000,
+       "score": 120,
+       "stars": 2
+      },
+      "by": "player",
+      "op": "versus"
+     },
+     "state": {
+      "winner": "b"
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 50000,
+       "score": 120,
+       "stars": 2
+      },
+      "b": {
+       "aborted": false,
+       "ms": 51000,
+       "score": 120,
+       "stars": 2
+      },
+      "by": "player",
+      "op": "versus"
+     },
+     "state": {
+      "winner": "a"
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 1000,
+       "score": -5,
+       "stars": 1
+      },
+      "b": {
+       "aborted": false,
+       "ms": 1000,
+       "score": -5,
+       "stars": 1
+      },
+      "by": "player",
+      "op": "versus"
+     },
+     "state": {
+      "winner": "draw"
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": true,
+       "ms": 1,
+       "score": 999,
+       "stars": 3
+      },
+      "b": {
+       "aborted": false,
+       "ms": 600000,
+       "score": 0,
+       "stars": 0
+      },
+      "by": "player",
+      "op": "versus"
+     },
+     "state": {
+      "winner": "b"
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": true,
+       "ms": 0,
+       "score": 0,
+       "stars": 0
+      },
+      "b": {
+       "aborted": true,
+       "ms": 0,
+       "score": 0,
+       "stars": 0
+      },
+      "by": "player",
+      "op": "versus"
+     },
+     "state": {
+      "winner": "draw"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "duo team",
+   "config": {
+    "teamGoal": 4
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 1,
+       "score": 10,
+       "stars": 2
+      },
+      "b": {
+       "aborted": false,
+       "ms": 1,
+       "score": 10,
+       "stars": 2
+      },
+      "by": "player",
+      "op": "team"
+     },
+     "state": {
+      "bonus": true,
+      "stars": 4
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 1,
+       "score": 10,
+       "stars": 3
+      },
+      "b": {
+       "aborted": false,
+       "ms": 1,
+       "score": 0,
+       "stars": 0
+      },
+      "by": "player",
+      "op": "team"
+     },
+     "state": {
+      "bonus": false,
+      "stars": 3
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 1,
+       "score": 10,
+       "stars": 3
+      },
+      "b": {
+       "aborted": true,
+       "ms": 1,
+       "score": 0,
+       "stars": 3
+      },
+      "by": "player",
+      "op": "team"
+     },
+     "state": {
+      "bonus": false,
+      "stars": 3
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 1,
+       "score": 10,
+       "stars": 3
+      },
+      "b": {
+       "aborted": false,
+       "ms": 1,
+       "score": 0,
+       "stars": 2
+      },
+      "by": "player",
+      "op": "team"
+     },
+     "state": {
+      "bonus": true,
+      "stars": 5
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "state fingerprint",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "fingerprint",
+      "state": {}
+     },
+     "state": {
+      "canonical": "{}",
+      "fp": 1415952421
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "fingerprint",
+      "state": {
+       "board": [
+        0,
+        1,
+        2,
+        -1
+       ],
+       "moves": 3,
+       "turn": "player"
+      }
+     },
+     "state": {
+      "canonical": "{\"board\":[0,1,2,-1],\"moves\":3,\"turn\":\"player\"}",
+      "fp": 3697876683
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "fingerprint",
+      "state": {
+       "board": [
+        0,
+        1,
+        2,
+        -1
+       ],
+       "moves": 3,
+       "turn": "player"
+      }
+     },
+     "state": {
+      "canonical": "{\"board\":[0,1,2,-1],\"moves\":3,\"turn\":\"player\"}",
+      "fp": 3697876683
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "fingerprint",
+      "state": {
+       "a": null,
+       "b": [],
+       "c": true,
+       "d": false,
+       "e": {
+        "y": {},
+        "z": 1
+       }
+      }
+     },
+     "state": {
+      "canonical": "{\"a\":null,\"b\":[],\"c\":true,\"d\":false,\"e\":{\"y\":{},\"z\":1}}",
+      "fp": 4268289270
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "fingerprint",
+      "state": {
+       "esc": "a\"b\\c\n\t\u0001/<>&",
+       "name": "Žižkov 東京 Москва"
+      }
+     },
+     "state": {
+      "canonical": "{\"esc\":\"a\\\"b\\\\c\\n\\t\\u0001/<>&\",\"name\":\"Žižkov 東京 Москва\"}",
+      "fp": 1357870950
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "fingerprint",
+      "state": {
+       "big": 4294967295,
+       "neg": -2147483648,
+       "rng": 270369
+      }
+     },
+     "state": {
+      "canonical": "{\"big\":4294967295,\"neg\":-2147483648,\"rng\":270369}",
+      "fp": 2120079248
+     }
+    }
+   ],
+   "result": null
+  }
+ ]
+}

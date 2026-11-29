@@ -6,7 +6,9 @@ runs:
     - uses: actions/setup-go@v7
       with:
         go-version: '1.26'
-        cache-dependency-path: tools/*/go.sum
+        cache-dependency-path: |
+          tools/*/go.sum
+          server/*/go.sum
     - uses: arduino/setup-protoc@v3
       with:
         version: '36.2'

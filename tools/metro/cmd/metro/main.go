@@ -186,7 +186,10 @@ func runGen(root string, check bool) error {
 		func() error { return gen.I18n(o, repo.I18n) },
 		func() error { return gen.Ids(o, repo.Cities, repo.Cars, repo.Catalog) },
 		func() error { return gen.Schema(o, repo.Schema) },
-		func() error { return gen.Proto(o, repo.Proto) },
+		func() error {
+			return gen.Protos(o, []gen.ProtoSet{{Dir: repo.Proto, GoOut: repo.ProtoGo}, {Dir: repo.CoopProto, GoOut: repo.CoopProtoGo}})
+		},
+		func() error { return gen.Coop(o, repo.CoopShared) },
 	}
 	for _, s := range steps {
 		if err := s(); err != nil {

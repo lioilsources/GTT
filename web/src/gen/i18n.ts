@@ -802,6 +802,112 @@ export type MessageKey =
   | "appIcon_japan"
   | "appIconLater"
   | "appIconTab"
+  | "coopTitle"
+  | "coopName"
+  | "coopStatusDriving"
+  | "coopStatusStopped"
+  | "coopStatusPhone"
+  | "coopStatusPlaying"
+  | "coopTrace"
+  | "coopTraceMin"
+  | "coopDistance"
+  | "coopOnline"
+  | "coopCityOfDay"
+  | "coopMeetSoon"
+  | "coopMeetNow"
+  | "coopGo"
+  | "coopNotNow"
+  | "coopWaiting"
+  | "coopSig_hello"
+  | "coopSig_thanks"
+  | "coopSig_sorry"
+  | "coopSig_nice"
+  | "coopSig_followMe"
+  | "coopSig_wait"
+  | "coopSig_coming"
+  | "coopSig_mustGo"
+  | "coopSig_inviteGame"
+  | "coopSig_inviteRace"
+  | "coopSig_inviteMeet"
+  | "coopSig_invitePhoto"
+  | "coopSig_inviteConvoy"
+  | "coopSig_accept"
+  | "coopSig_decline"
+  | "coopSig_goodGame"
+  | "coopSig_rematch"
+  | "coopSig_oneMore"
+  | "coopMute"
+  | "coopBlock"
+  | "coopUpdate"
+  | "coopOffline"
+  | "coopSetting"
+  | "coopSettingTraces"
+  | "coopNewName"
+  | "coopFirstRun"
+  | "coopAdj_0"
+  | "coopAdj_1"
+  | "coopAdj_2"
+  | "coopAdj_3"
+  | "coopAdj_4"
+  | "coopAdj_5"
+  | "coopAdj_6"
+  | "coopAdj_7"
+  | "coopAdj_8"
+  | "coopAdj_9"
+  | "coopAdj_10"
+  | "coopAdj_11"
+  | "coopAdj_12"
+  | "coopAdj_13"
+  | "coopAdj_14"
+  | "coopAdj_15"
+  | "coopAdj_16"
+  | "coopAdj_17"
+  | "coopAdj_18"
+  | "coopAdj_19"
+  | "coopAdj_20"
+  | "coopAdj_21"
+  | "coopAdj_22"
+  | "coopAdj_23"
+  | "coopAdj_24"
+  | "coopAdj_25"
+  | "coopAdj_26"
+  | "coopAdj_27"
+  | "coopAdj_28"
+  | "coopAdj_29"
+  | "coopAdj_30"
+  | "coopAdj_31"
+  | "coopNoun_0"
+  | "coopNoun_1"
+  | "coopNoun_2"
+  | "coopNoun_3"
+  | "coopNoun_4"
+  | "coopNoun_5"
+  | "coopNoun_6"
+  | "coopNoun_7"
+  | "coopNoun_8"
+  | "coopNoun_9"
+  | "coopNoun_10"
+  | "coopNoun_11"
+  | "coopNoun_12"
+  | "coopNoun_13"
+  | "coopNoun_14"
+  | "coopNoun_15"
+  | "coopNoun_16"
+  | "coopNoun_17"
+  | "coopNoun_18"
+  | "coopNoun_19"
+  | "coopNoun_20"
+  | "coopNoun_21"
+  | "coopNoun_22"
+  | "coopNoun_23"
+  | "coopNoun_24"
+  | "coopNoun_25"
+  | "coopNoun_26"
+  | "coopNoun_27"
+  | "coopNoun_28"
+  | "coopNoun_29"
+  | "coopNoun_30"
+  | "coopNoun_31"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -1604,6 +1710,112 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     appIcon_japan: "Japonsko",
     appIconLater: "Ikona se změní, až hru opustíš",
     appIconTab: "Mění ikonu panelu prohlížeče. Nainstalovaná aplikace si nechá ikonu, se kterou se instalovala.",
+    coopTitle: "Spolu",
+    coopName: "{adj} {noun} {num}",
+    coopStatusDriving: "jede",
+    coopStatusStopped: "stojí",
+    coopStatusPhone: "v telefonu",
+    coopStatusPlaying: "hraje {game}",
+    coopTrace: "stopa · před {hours} h",
+    coopTraceMin: "stopa · před {minutes} min",
+    coopDistance: "{name} jezdí {meters} m od tebe",
+    coopOnline: "{count} jezdí",
+    coopCityOfDay: "Město dne",
+    coopMeetSoon: "Za {minutes} min sraz: {landmark}",
+    coopMeetNow: "Sraz právě běží: {landmark}",
+    coopGo: "Jedu",
+    coopNotNow: "Teď ne",
+    coopWaiting: "čeká na tebe",
+    coopSig_hello: "Ahoj",
+    coopSig_thanks: "Dík",
+    coopSig_sorry: "Promiň",
+    coopSig_nice: "Paráda",
+    coopSig_followMe: "Jeď za mnou",
+    coopSig_wait: "Počkej",
+    coopSig_coming: "Jedu za tebou",
+    coopSig_mustGo: "Musím jet",
+    coopSig_inviteGame: "Dáme {game}? Místo: {place}",
+    coopSig_inviteRace: "Závod? Cíl: {landmark}",
+    coopSig_inviteMeet: "Sraz: {landmark}",
+    coopSig_invitePhoto: "Fotka? Místo: {place}",
+    coopSig_inviteConvoy: "Konvoj? Čtvrť: {district}",
+    coopSig_accept: "Jedu",
+    coopSig_decline: "Teď ne",
+    coopSig_goodGame: "Dobrá hra",
+    coopSig_rematch: "Odveta?",
+    coopSig_oneMore: "Ještě jednu?",
+    coopMute: "Ztlumit",
+    coopBlock: "Zablokovat",
+    coopUpdate: "Spolu potřebuje novější verzi hry. Hra jede dál.",
+    coopOffline: "Spolu je teď nedostupné. Hra jede dál.",
+    coopSetting: "Spolu (vidět ostatní řidiče)",
+    coopSettingTraces: "Nahrávat stopy jízdy",
+    coopNewName: "Nové jméno",
+    coopFirstRun: "Ve městě jezdí i další lidé. Jména jsou vylosovaná, chat tu není. Vypneš v Nastavení.",
+    coopAdj_0: "Rychlý",
+    coopAdj_1: "Tichý",
+    coopAdj_2: "Veselý",
+    coopAdj_3: "Statečný",
+    coopAdj_4: "Chytrý",
+    coopAdj_5: "Bystrý",
+    coopAdj_6: "Hbitý",
+    coopAdj_7: "Klidný",
+    coopAdj_8: "Mrštný",
+    coopAdj_9: "Odvážný",
+    coopAdj_10: "Šťastný",
+    coopAdj_11: "Zlatý",
+    coopAdj_12: "Stříbrný",
+    coopAdj_13: "Modrý",
+    coopAdj_14: "Zelený",
+    coopAdj_15: "Oranžový",
+    coopAdj_16: "Noční",
+    coopAdj_17: "Ranní",
+    coopAdj_18: "Toulavý",
+    coopAdj_19: "Zvídavý",
+    coopAdj_20: "Ospalý",
+    coopAdj_21: "Divoký",
+    coopAdj_22: "Hravý",
+    coopAdj_23: "Moudrý",
+    coopAdj_24: "Pečlivý",
+    coopAdj_25: "Usměvavý",
+    coopAdj_26: "Bdělý",
+    coopAdj_27: "Vytrvalý",
+    coopAdj_28: "Nebojácný",
+    coopAdj_29: "Jarní",
+    coopAdj_30: "Mlsný",
+    coopAdj_31: "Skromný",
+    coopNoun_0: "Jezevec",
+    coopNoun_1: "Lišák",
+    coopNoun_2: "Vlk",
+    coopNoun_3: "Medvěd",
+    coopNoun_4: "Orel",
+    coopNoun_5: "Sokol",
+    coopNoun_6: "Jestřáb",
+    coopNoun_7: "Bobr",
+    coopNoun_8: "Zajíc",
+    coopNoun_9: "Ježek",
+    coopNoun_10: "Rys",
+    coopNoun_11: "Los",
+    coopNoun_12: "Jelen",
+    coopNoun_13: "Tygr",
+    coopNoun_14: "Lev",
+    coopNoun_15: "Delfín",
+    coopNoun_16: "Pštros",
+    coopNoun_17: "Tučňák",
+    coopNoun_18: "Krokodýl",
+    coopNoun_19: "Mrož",
+    coopNoun_20: "Kocour",
+    coopNoun_21: "Pes",
+    coopNoun_22: "Havran",
+    coopNoun_23: "Čáp",
+    coopNoun_24: "Holub",
+    coopNoun_25: "Datel",
+    coopNoun_26: "Sýček",
+    coopNoun_27: "Mlok",
+    coopNoun_28: "Netopýr",
+    coopNoun_29: "Mravenec",
+    coopNoun_30: "Brouk",
+    coopNoun_31: "Čmelák",
   },
   "en": {
     appTitle: "Metropole",
@@ -2404,6 +2616,112 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     appIcon_japan: "Japan",
     appIconLater: "The icon changes once you leave the game",
     appIconTab: "Changes the browser tab icon. An installed app keeps the icon it was installed with.",
+    coopTitle: "Together",
+    coopName: "{adj} {noun} {num}",
+    coopStatusDriving: "driving",
+    coopStatusStopped: "stopped",
+    coopStatusPhone: "on the phone",
+    coopStatusPlaying: "playing {game}",
+    coopTrace: "trace · {hours} h ago",
+    coopTraceMin: "trace · {minutes} min ago",
+    coopDistance: "{name} is driving {meters} m from you",
+    coopOnline: "{count} driving",
+    coopCityOfDay: "City of the day",
+    coopMeetSoon: "Meetup at {landmark} in {minutes} min",
+    coopMeetNow: "Meetup at {landmark} is on now",
+    coopGo: "On my way",
+    coopNotNow: "Not now",
+    coopWaiting: "waiting for you",
+    coopSig_hello: "Hi",
+    coopSig_thanks: "Thanks",
+    coopSig_sorry: "Sorry",
+    coopSig_nice: "Nice",
+    coopSig_followMe: "Follow me",
+    coopSig_wait: "Wait",
+    coopSig_coming: "Coming to you",
+    coopSig_mustGo: "Got to go",
+    coopSig_inviteGame: "{game} at {place}?",
+    coopSig_inviteRace: "Race to {landmark}?",
+    coopSig_inviteMeet: "Meet at {landmark}",
+    coopSig_invitePhoto: "Photo at {place}?",
+    coopSig_inviteConvoy: "Convoy to {district}?",
+    coopSig_accept: "On my way",
+    coopSig_decline: "Not now",
+    coopSig_goodGame: "Good game",
+    coopSig_rematch: "Rematch?",
+    coopSig_oneMore: "One more?",
+    coopMute: "Mute",
+    coopBlock: "Block",
+    coopUpdate: "Together needs a newer version of the game. The game goes on.",
+    coopOffline: "Together is unavailable right now. The game goes on.",
+    coopSetting: "Together (see other drivers)",
+    coopSettingTraces: "Record driving traces",
+    coopNewName: "New name",
+    coopFirstRun: "Other people drive in the city too. Names are drawn at random and there is no chat. Turn it off in Settings.",
+    coopAdj_0: "Swift",
+    coopAdj_1: "Quiet",
+    coopAdj_2: "Merry",
+    coopAdj_3: "Brave",
+    coopAdj_4: "Clever",
+    coopAdj_5: "Keen",
+    coopAdj_6: "Nimble",
+    coopAdj_7: "Calm",
+    coopAdj_8: "Agile",
+    coopAdj_9: "Bold",
+    coopAdj_10: "Lucky",
+    coopAdj_11: "Golden",
+    coopAdj_12: "Silver",
+    coopAdj_13: "Blue",
+    coopAdj_14: "Green",
+    coopAdj_15: "Orange",
+    coopAdj_16: "Night",
+    coopAdj_17: "Early",
+    coopAdj_18: "Roaming",
+    coopAdj_19: "Curious",
+    coopAdj_20: "Sleepy",
+    coopAdj_21: "Wild",
+    coopAdj_22: "Playful",
+    coopAdj_23: "Wise",
+    coopAdj_24: "Careful",
+    coopAdj_25: "Smiling",
+    coopAdj_26: "Watchful",
+    coopAdj_27: "Steady",
+    coopAdj_28: "Fearless",
+    coopAdj_29: "Spring",
+    coopAdj_30: "Hungry",
+    coopAdj_31: "Humble",
+    coopNoun_0: "Badger",
+    coopNoun_1: "Fox",
+    coopNoun_2: "Wolf",
+    coopNoun_3: "Bear",
+    coopNoun_4: "Eagle",
+    coopNoun_5: "Falcon",
+    coopNoun_6: "Hawk",
+    coopNoun_7: "Beaver",
+    coopNoun_8: "Hare",
+    coopNoun_9: "Hedgehog",
+    coopNoun_10: "Lynx",
+    coopNoun_11: "Moose",
+    coopNoun_12: "Stag",
+    coopNoun_13: "Tiger",
+    coopNoun_14: "Lion",
+    coopNoun_15: "Dolphin",
+    coopNoun_16: "Ostrich",
+    coopNoun_17: "Penguin",
+    coopNoun_18: "Crocodile",
+    coopNoun_19: "Walrus",
+    coopNoun_20: "Tomcat",
+    coopNoun_21: "Dog",
+    coopNoun_22: "Raven",
+    coopNoun_23: "Stork",
+    coopNoun_24: "Pigeon",
+    coopNoun_25: "Woodpecker",
+    coopNoun_26: "Owl",
+    coopNoun_27: "Newt",
+    coopNoun_28: "Bat",
+    coopNoun_29: "Ant",
+    coopNoun_30: "Beetle",
+    coopNoun_31: "Bumblebee",
   },
 };
 

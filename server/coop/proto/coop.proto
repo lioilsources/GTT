@@ -1,0 +1,249 @@
+// Spolu (specs/coop.md v1): the messages of one WebSocket between a client and server/coop.
+//
+// Every WebSocket frame is one binary ClientMsg (client → server) or ServerMsg (server → client).
+// Coordinates are local metres from the city origin (y north) stored as decimetres, like citypack.
+// C4: there is no string field anywhere in this file, so no text typed by a player can travel.
+// Names, signals, places and cars are indices into shared lists (specs/coop.md "Seznamy").
+// The only bytes fields are fixed-size ids and keys; server/coop/internal/schema tests both rules.
+syntax = "proto3";
+
+package coop;
+
+option go_package = "coop/internal/pb";
+
+// ---------- client → server
+
+message ClientMsg {
+  oneof body {
+    Hello hello = 1;
+    Join join = 2;
+    Pose pose = 3;
+    Look look = 4;
+    Signal signal = 5;
+    Ping ping = 6;
+    Block block = 7;
+    PartyNew party_new = 8;
+    Rename rename = 9;
+  }
+}
+
+// First message after the socket opens. protocol = tuning coop.protocol.
+message Hello {
+  uint32 protocol = 1;
+  bytes id = 2;   // 16 bytes, drawn by the device once
+  bytes key = 3;  // 32 bytes, secret; the server keeps only sha256(key)
+  Name name = 4;  // used when the id is new; a known id keeps its stored name
+  Look look = 5;
+}
+
+// Enter a city room. party = 6-byte party code (empty = none): members share an instance.
+message Join {
+  uint32 city = 1;  // index into the city list
+  bytes party = 2;
+}
+
+// Own car, coop.send_hz times a second while driving (less when it does not move).
+message Pose {
+  uint32 seq = 1;         // +1 per pose, wraps at 2^32
+  uint32 t_ms = 2;        // client clock in ms (mod 2^32), for interpolation
+  sint32 x_dm = 3;
+  sint32 y_dm = 4;
+  uint32 heading = 5;     // 0..65535 = full turn, 0 = north, clockwise
+  sint32 speed_cms = 6;   // signed speed along the heading, cm/s
+  sint32 layer = 7;       // road layer (bridges +1, tunnels -1)
+  uint32 flags = 8;       // PoseFlag bits
+  Status status = 9;
+  uint32 minigame = 10;   // catalog index while status = STATUS_MINIGAME
+}
+
+enum PoseFlag {
+  POSE_FLAG_NONE = 0;
+  POSE_FLAG_JUMP = 1;
+  POSE_FLAG_HORN = 2;
+  POSE_FLAG_LIGHTS = 4;
+  POSE_FLAG_BRAKE = 8;
+}
+
+enum Status {
+  STATUS_DRIVING = 0;
+  STATUS_STOPPED = 1;
+  STATUS_PHONE = 2;     // paused (specs/pause.md)
+  STATUS_MINIGAME = 3;
+}
+
+// Car looks; sent in Hello and again when they change. Indices into content lists.
+message Look {
+  uint32 car = 1;     // CarId order
+  uint32 paint = 2;
+  uint32 wheels = 3;
+  uint32 decal = 4;
+}
+
+// A template signal (specs/coop.md 4.4). to = peer slot, 0 = everyone around.
+message Signal {
+  SignalKind kind = 1;
+  uint32 to = 2;
+  Thing thing = 3;
+}
+
+// A thing of the game a signal points at. index is into the list of the kind in the current city.
+message Thing {
+  ThingKind kind = 1;
+  uint32 index = 2;
+}
+
+enum ThingKind {
+  THING_NONE = 0;
+  THING_SPOT = 1;       // spots.yaml order (a minigame spot implies its game)
+  THING_LANDMARK = 2;   // landmarks.yaml order
+  THING_DISTRICT = 3;   // districts.yaml order
+}
+
+enum SignalKind {
+  SIGNAL_NONE = 0;
+  // always available
+  SIGNAL_HELLO = 1;
+  SIGNAL_THANKS = 2;
+  SIGNAL_SORRY = 3;
+  SIGNAL_NICE = 4;
+  SIGNAL_FOLLOW_ME = 5;
+  SIGNAL_WAIT = 6;
+  SIGNAL_COMING = 7;
+  SIGNAL_MUST_GO = 8;
+  // invitations (Jedu / Teď ne), thing required
+  SIGNAL_INVITE_GAME = 20;    // THING_SPOT with a minigame
+  SIGNAL_INVITE_RACE = 21;    // THING_LANDMARK
+  SIGNAL_INVITE_MEET = 22;    // THING_LANDMARK
+  SIGNAL_INVITE_PHOTO = 23;   // THING_SPOT of kind photo
+  SIGNAL_INVITE_CONVOY = 24;  // THING_DISTRICT
+  SIGNAL_ACCEPT = 30;         // "Jedu" to an invitation (to = who invited)
+  SIGNAL_DECLINE = 31;        // "Teď ne"
+  // after a game
+  SIGNAL_GOOD_GAME = 40;
+  SIGNAL_REMATCH = 41;
+  SIGNAL_ONE_MORE = 42;
+}
+
+message Ping {
+  uint32 t_ms = 1;
+}
+
+// Hide a peer for this device: the server stops sending each to the other.
+message Block {
+  bytes id = 1;  // 16 bytes
+  bool on = 2;
+}
+
+// Ask for a new party; the server answers PartyCode and joins the sender.
+message PartyNew {}
+
+// Draw a new name (coop.rename_per_day per UTC day).
+message Rename {
+  Name name = 1;
+}
+
+// A name is three indices: adjective, noun (i18n coopAdj<i>, coopNoun<i>) and a number.
+message Name {
+  uint32 adj = 1;
+  uint32 noun = 2;
+  uint32 num = 3;  // 1..coop.name_num_max
+}
+
+// ---------- server → client
+
+message ServerMsg {
+  oneof body {
+    Welcome welcome = 1;
+    Room room = 2;
+    PeerJoin peer_join = 3;
+    PeerLeave peer_leave = 4;
+    Poses poses = 5;
+    Dots dots = 6;
+    SignalIn signal = 7;
+    Pong pong = 8;
+    Refused refused = 9;
+    PartyCode party_code = 10;
+    NameSet name_set = 11;
+  }
+}
+
+message Welcome {
+  uint32 protocol = 1;
+  uint64 server_ms = 2;  // server clock, ms since 1970 UTC
+  Name name = 3;         // the stored name (a known id keeps its own)
+}
+
+// Sent after Join: which room instance and who is already there.
+message Room {
+  uint32 city = 1;
+  uint32 instance = 2;
+  uint32 slot = 3;              // own peer slot in this instance (1..)
+  repeated PeerJoin peers = 4;
+}
+
+message PeerJoin {
+  uint32 slot = 1;
+  bytes id = 2;     // 16 bytes, for Block and contacts
+  Name name = 3;
+  Look look = 4;
+  uint32 color = 5; // ring colour, 0..7 (design/tokens.json color.coop.rings)
+  bool party = 6;
+}
+
+message PeerLeave {
+  uint32 slot = 1;
+}
+
+// Poses of peers within coop.aoi_m: the nearest coop.aoi_full at full rate, the rest at coop.far_hz.
+message Poses {
+  uint64 server_ms = 1;
+  repeated PeerPose poses = 2;
+}
+
+message PeerPose {
+  uint32 slot = 1;
+  Pose pose = 2;
+}
+
+// Sparse positions of everyone in the city room for the phone map, every coop.map_every_s.
+message Dots {
+  repeated Dot dots = 1;
+}
+
+message Dot {
+  uint32 slot = 1;
+  sint32 x_dm = 2;
+  sint32 y_dm = 3;
+}
+
+message SignalIn {
+  uint32 from = 1;
+  Signal signal = 2;
+}
+
+message Pong {
+  uint32 t_ms = 1;
+  uint64 server_ms = 2;
+}
+
+message Refused {
+  RefuseReason reason = 1;
+}
+
+enum RefuseReason {
+  REFUSE_NONE = 0;
+  REFUSE_UPDATE = 1;      // protocol too old: Spolu turns off, the game goes on
+  REFUSE_BAD_KEY = 2;     // id known with another key
+  REFUSE_BAD_HELLO = 3;   // malformed first message
+  REFUSE_FULL = 4;        // too many connections from one address
+  REFUSE_RATE = 5;        // too many messages
+  REFUSE_RENAME = 6;      // rename limit for today
+}
+
+message PartyCode {
+  bytes code = 1;  // 6 bytes; the link shows it in base32 (specs/coop.md)
+}
+
+message NameSet {
+  Name name = 1;
+}

@@ -102,3 +102,21 @@ func TestTokenMapGroups(t *testing.T) {
 		t.Error("non-colour map entry must be an error")
 	}
 }
+
+func TestCoopNameWordsWithoutGaps(t *testing.T) {
+	dir := t.TempDir()
+	p := filepath.Join(dir, "en.json")
+	write := func(s string) {
+		if err := os.WriteFile(p, []byte(s), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(`{"coopAdj_0": "Swift", "coopAdj_1": "Calm", "coopNoun_0": "Badger", "other": "x"}`)
+	if a, n, err := nameWords(p); err != nil || a != 2 || n != 1 {
+		t.Fatalf("got %d %d %v", a, n, err)
+	}
+	write(`{"coopAdj_0": "Swift", "coopAdj_2": "Calm", "coopNoun_0": "Badger"}`)
+	if _, _, err := nameWords(p); err == nil || !strings.Contains(err.Error(), "coopAdj_1") {
+		t.Fatalf("gap not reported: %v", err)
+	}
+}
