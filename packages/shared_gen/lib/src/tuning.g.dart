@@ -6573,7 +6573,7 @@ class TuningCoop {
   /// peers within this get each other's poses
   double aoiM;
 
-  /// the nearest this many at send_hz, the rest of the area at far_hz
+  /// the nearest this many at send_hz, the rest of the area at far_hz (data budget, plans/M8_SPOLU.md)
   int aoiFull;
 
   int farHz;

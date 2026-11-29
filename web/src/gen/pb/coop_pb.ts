@@ -169,14 +169,14 @@ export const JoinSchema: GenMessage<Join> = /*@__PURE__*/
  */
 export type Pose = Message<"coop.Pose"> & {
   /**
-   * +1 per pose, wraps at 2^32
+   * +1 per pose, wraps at 2^32; 0 in Poses (the server checks order)
    *
    * @generated from field: uint32 seq = 1;
    */
   seq: number;
 
   /**
-   * client clock in ms (mod 2^32), for interpolation
+   * client clock in ms mod 65536, for interpolation (unwrap by difference)
    *
    * @generated from field: uint32 t_ms = 2;
    */
@@ -193,7 +193,7 @@ export type Pose = Message<"coop.Pose"> & {
   yDm: number;
 
   /**
-   * 0..65535 = full turn, 0 = north, clockwise
+   * 0..1023 = full turn, 0 = north, clockwise
    *
    * @generated from field: uint32 heading = 5;
    */

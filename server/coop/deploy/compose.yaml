@@ -1,0 +1,44 @@
+# Spolu server (docs/coop.md "Nasazení"). Copy .env.example to .env and fill it in; .env stays
+# out of git. Default (plan K2): a home server behind a Cloudflare Tunnel, so the port is bound
+# to localhost only and cloudflared (profile "tunnel") is the only way in.
+#
+#   docker compose up -d --build                      # server only, http://127.0.0.1:8080/healthz
+#   docker compose --profile tunnel up -d --build     # + cloudflared with the token from .env
+name: metropole-coop
+
+services:
+  coop:
+    build:
+      context: ..
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      COOP_DB: /data/coop.db
+      COOP_ADDR: ":8080"
+    ports:
+      - "127.0.0.1:${COOP_PORT:-8080}:8080"
+    volumes:
+      - coop-data:/data
+    healthcheck:
+      test: ["CMD", "/coop", "-healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+          cpus: "1.0"
+
+  cloudflared:
+    profiles: [tunnel]
+    image: cloudflare/cloudflared:2026.11.2
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?set CLOUDFLARE_TUNNEL_TOKEN in .env}
+    depends_on:
+      - coop
+
+volumes:
+  coop-data:

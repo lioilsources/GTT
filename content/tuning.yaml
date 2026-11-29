@@ -1143,7 +1143,7 @@ coop:
   fade_after_ms: 2000           # a longer gap makes the car translucent
   jump_m: 3.0                   # budget (plan ch. 9): a correction above this is a jump
   aoi_m: 400.0                  # peers within this get each other's poses
-  aoi_full: 8                   # the nearest this many at send_hz, the rest of the area at far_hz
+  aoi_full: 6                   # the nearest this many at send_hz, the rest of the area at far_hz (data budget, plans/M8_SPOLU.md)
   far_hz: 1
   map_every_s: 5                # Dots for the phone map: everyone in the room
   room_max: 24                  # people in one instance of a city room

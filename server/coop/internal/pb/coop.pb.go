@@ -675,11 +675,11 @@ func (x *Join) GetParty() []byte {
 // Own car, coop.send_hz times a second while driving (less when it does not move).
 type Pose struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Seq           uint32                 `protobuf:"varint,1,opt,name=seq,proto3" json:"seq,omitempty"`            // +1 per pose, wraps at 2^32
-	TMs           uint32                 `protobuf:"varint,2,opt,name=t_ms,json=tMs,proto3" json:"t_ms,omitempty"` // client clock in ms (mod 2^32), for interpolation
+	Seq           uint32                 `protobuf:"varint,1,opt,name=seq,proto3" json:"seq,omitempty"`            // +1 per pose, wraps at 2^32; 0 in Poses (the server checks order)
+	TMs           uint32                 `protobuf:"varint,2,opt,name=t_ms,json=tMs,proto3" json:"t_ms,omitempty"` // client clock in ms mod 65536, for interpolation (unwrap by difference)
 	XDm           int32                  `protobuf:"zigzag32,3,opt,name=x_dm,json=xDm,proto3" json:"x_dm,omitempty"`
 	YDm           int32                  `protobuf:"zigzag32,4,opt,name=y_dm,json=yDm,proto3" json:"y_dm,omitempty"`
-	Heading       uint32                 `protobuf:"varint,5,opt,name=heading,proto3" json:"heading,omitempty"`                     // 0..65535 = full turn, 0 = north, clockwise
+	Heading       uint32                 `protobuf:"varint,5,opt,name=heading,proto3" json:"heading,omitempty"`                     // 0..1023 = full turn, 0 = north, clockwise
 	SpeedCms      int32                  `protobuf:"zigzag32,6,opt,name=speed_cms,json=speedCms,proto3" json:"speed_cms,omitempty"` // signed speed along the heading, cm/s
 	Layer         int32                  `protobuf:"zigzag32,7,opt,name=layer,proto3" json:"layer,omitempty"`                       // road layer (bridges +1, tunnels -1)
 	Flags         uint32                 `protobuf:"varint,8,opt,name=flags,proto3" json:"flags,omitempty"`                         // PoseFlag bits

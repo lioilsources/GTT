@@ -75,10 +75,13 @@ pevné délky (`Hello.id` 16, `Hello.key` 32, `Join.party` 6, `Block.id` 16, `Pe
 
 ## Poloha
 - `Pose` posílá klient `send_hz`× za sekundu, když se auto hýbe, jinak `idle_send_hz`×.
-  Souřadnice v decimetrech místní projekce města (jako citypack), `heading` 0–65535 na celou
+  Souřadnice v decimetrech místní projekce města (jako citypack), `heading` 0–1023 na celou
   otáčku (0 = sever, po směru hodin), `speed_cms` cm/s, `layer` vrstva silnice, `flags`
   (`POSE_FLAG_*`: skok, klakson, světla, brzda), `status` (jede, stojí, telefon podle
-  `specs/pause.md`, minihra s `minigame`), `seq` +1 za polohu, `t_ms` hodiny klienta.
+  `specs/pause.md`, minihra s `minigame`), `seq` +1 za polohu, `t_ms` hodiny klienta v ms mod 65536
+  (příjemce je rozbalí podle rozdílu). Malé rozsahy drží polohu v ~25 bajtech (rozpočet dat).
+  Server zahodí `heading` nad 1023 a `t_ms` nad 65535. V `Poses` server `seq` nevyplňuje
+  (pořadí už zkontroloval, příjemce řadí podle `t_ms`).
 - Server zahodí polohu mimo obdélník oblasti města zvětšený o `bounds_margin_m`, polohu, ze
   které by vyšla rychlost nad `max_speed_mps` (proti předchozí poloze a času serveru; skok po
   pauze delší než 2 s se toleruje), a starší `seq` (porovnání s přetečením).

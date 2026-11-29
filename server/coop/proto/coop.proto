@@ -44,11 +44,11 @@ message Join {
 
 // Own car, coop.send_hz times a second while driving (less when it does not move).
 message Pose {
-  uint32 seq = 1;         // +1 per pose, wraps at 2^32
-  uint32 t_ms = 2;        // client clock in ms (mod 2^32), for interpolation
+  uint32 seq = 1;         // +1 per pose, wraps at 2^32; 0 in Poses (the server checks order)
+  uint32 t_ms = 2;        // client clock in ms mod 65536, for interpolation (unwrap by difference)
   sint32 x_dm = 3;
   sint32 y_dm = 4;
-  uint32 heading = 5;     // 0..65535 = full turn, 0 = north, clockwise
+  uint32 heading = 5;     // 0..1023 = full turn, 0 = north, clockwise
   sint32 speed_cms = 6;   // signed speed along the heading, cm/s
   sint32 layer = 7;       // road layer (bridges +1, tunnels -1)
   uint32 flags = 8;       // PoseFlag bits

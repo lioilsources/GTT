@@ -68,8 +68,8 @@ func Cases() *File {
 			)},
 			{Name: "encode client poses", Config: obj{}, Steps: steps(
 				client(obj{"pose": obj{}}),
-				client(obj{"pose": obj{"seq": 1, "tMs": 1000, "xDm": 120, "yDm": 340, "heading": 16384, "speedCms": 1400}}),
-				client(obj{"pose": obj{"seq": 4294967295, "tMs": 4000000000, "xDm": -123456, "yDm": -7, "heading": 65535, "speedCms": -250, "layer": -1, "flags": 6, "status": "STATUS_MINIGAME", "minigame": 12}}),
+				client(obj{"pose": obj{"seq": 1, "tMs": 1000, "xDm": 120, "yDm": 340, "heading": 256, "speedCms": 1400}}),
+				client(obj{"pose": obj{"seq": 4294967295, "tMs": 65535, "xDm": -123456, "yDm": -7, "heading": 1023, "speedCms": -250, "layer": -1, "flags": 6, "status": "STATUS_MINIGAME", "minigame": 12}}),
 				client(obj{"pose": obj{"seq": 77, "xDm": 2147483647, "yDm": -2147483648, "layer": 1, "flags": 15, "status": "STATUS_PHONE"}}),
 			)},
 			{Name: "encode client signals and the rest", Config: obj{}, Steps: steps(
