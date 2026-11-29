@@ -844,6 +844,17 @@ export type MessageKey =
   | "coopSettingTraces"
   | "coopNewName"
   | "coopFirstRun"
+  | "coopMeters"
+  | "coopYourName"
+  | "coopRenameLimit"
+  | "coopConnected"
+  | "coopConnecting"
+  | "coopOff"
+  | "coopOtherTab"
+  | "aboutCoopTitle"
+  | "aboutCoop"
+  | "aboutPrivacy"
+  | "aboutPrivacyUrl"
   | "coopAdj_0"
   | "coopAdj_1"
   | "coopAdj_2"
@@ -1752,6 +1763,17 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     coopSettingTraces: "Nahrávat stopy jízdy",
     coopNewName: "Nové jméno",
     coopFirstRun: "Ve městě jezdí i další lidé. Jména jsou vylosovaná, chat tu není. Vypneš v Nastavení.",
+    coopMeters: "{meters} m",
+    coopYourName: "Tvoje jméno: {name}",
+    coopRenameLimit: "Nové jméno jde vylosovat jednou za den.",
+    coopConnected: "Spolu: připojeno · lidí ve městě: {count}",
+    coopConnecting: "Spolu: připojuji…",
+    coopOff: "Spolu je vypnuté.",
+    coopOtherTab: "Spolu běží v jiné kartě tohoto prohlížeče.",
+    aboutCoopTitle: "Spolu (hraní s ostatními)",
+    aboutCoop: "Když je Spolu zapnuté, hra posílá na server Metropole náhodné anonymní ID, vylosované jméno, vzhled auta a jeho polohu ve hře (nikdy skutečnou polohu telefonu). Server běží u autora doma za službou Cloudflare Tunnel; Cloudflare a server vidí tvou IP adresu, neukládá se. Polohy se neukládají vůbec. Spolu vypneš v Nastavení.",
+    aboutPrivacy: "Zásady ochrany soukromí",
+    aboutPrivacyUrl: "https://lioilsources.github.io/GTT/privacy.html",
     coopAdj_0: "Rychlý",
     coopAdj_1: "Tichý",
     coopAdj_2: "Veselý",
@@ -2658,6 +2680,17 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     coopSettingTraces: "Record driving traces",
     coopNewName: "New name",
     coopFirstRun: "Other people drive in the city too. Names are drawn at random and there is no chat. Turn it off in Settings.",
+    coopMeters: "{meters} m",
+    coopYourName: "Your name: {name}",
+    coopRenameLimit: "You can draw a new name once a day.",
+    coopConnected: "Spolu: connected · people in the city: {count}",
+    coopConnecting: "Spolu: connecting…",
+    coopOff: "Spolu is off.",
+    coopOtherTab: "Spolu runs in another tab of this browser.",
+    aboutCoopTitle: "Spolu (playing with others)",
+    aboutCoop: "When Spolu is on, the game sends the Metropole server a random anonymous ID, the drawn name, the car's looks and its position in the game (never the real location of your phone). The server runs at the author's home behind Cloudflare Tunnel; Cloudflare and the server see your IP address, it is not stored. Positions are not stored at all. Turn Spolu off in Settings.",
+    aboutPrivacy: "Privacy policy",
+    aboutPrivacyUrl: "https://lioilsources.github.io/GTT/privacy.html",
     coopAdj_0: "Swift",
     coopAdj_1: "Quiet",
     coopAdj_2: "Merry",

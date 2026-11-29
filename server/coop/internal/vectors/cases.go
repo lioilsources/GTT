@@ -58,7 +58,7 @@ func Cases() *File {
 	return &File{
 		Module:      "coop",
 		SpecVersion: SpecVersion,
-		Comment:     "specs/coop.md v1. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+		Comment:     "specs/coop.md v2. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
 		Cases: []Case{
 			{Name: "encode client hello, join, look", Config: obj{}, Steps: steps(
 				client(obj{"hello": obj{"protocol": 1, "id": b64(16, 1), "key": b64(32, 3), "name": obj{"adj": 3, "noun": 7, "num": 42}, "look": obj{"car": 2, "paint": 1, "wheels": 0, "decal": 5}}}),
@@ -142,6 +142,20 @@ func Cases() *File {
 				act("team", "a", sc(3, 10, 1, false), "b", sc(0, 0, 1, false)),
 				act("team", "a", sc(3, 10, 1, false), "b", sc(3, 0, 1, true)),
 				act("team", "a", sc(3, 10, 1, false), "b", sc(2, 0, 1, false)),
+			)},
+			{Name: "unwrap the 16-bit sender clock", Config: obj{}, Steps: steps(
+				act("unwrap", "prev", nil, "t", 1000),
+				act("unwrap", "prev", 1000, "t", 1125),
+				act("unwrap", "prev", 1125, "t", 1000),
+				act("unwrap", "prev", 65500, "t", 100),
+				act("unwrap", "prev", 65636, "t", 65500),
+				act("unwrap", "prev", 200000, "t", 3000),
+				act("unwrap", "prev", 200000, "t", 2000),
+				act("unwrap", "prev", 0, "t", 32768),
+				act("unwrap", "prev", 0, "t", 32767),
+				act("unwrap", "prev", 100, "t", 65535),
+				act("unwrap", "prev", -100, "t", 65535),
+				act("unwrap", "prev", 4294967296, "t", 7),
 			)},
 			{Name: "state fingerprint", Config: obj{}, Steps: steps(
 				act("fingerprint", "state", obj{}),

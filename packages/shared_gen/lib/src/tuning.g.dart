@@ -6544,7 +6544,24 @@ class TuningCoop {
         keepNoteDays = r.i('keep_note_days'),
         keepChallengeDays = r.i('keep_challenge_days'),
         keepProfileDays = r.i('keep_profile_days'),
-        partyCodeBytes = r.i('party_code_bytes');
+        partyCodeBytes = r.i('party_code_bytes'),
+        movingMps = r.d('moving_mps'),
+        queueMax = r.i('queue_max'),
+        driftMsPerS = r.d('drift_ms_per_s'),
+        correctRate = r.d('correct_rate'),
+        snapM = r.d('snap_m'),
+        fadedAlpha = r.d('faded_alpha'),
+        ringRadiusM = r.d('ring_radius_m'),
+        ringWidthM = r.d('ring_width_m'),
+        tagPx = r.i('tag_px'),
+        tagLiftPx = r.i('tag_lift_px'),
+        tagsMax = r.i('tags_max'),
+        tagRangeM = r.d('tag_range_m'),
+        arrowPx = r.i('arrow_px'),
+        arrowMarginPx = r.i('arrow_margin_px'),
+        pedRangeM = r.d('ped_range_m'),
+        citiesTimeoutS = r.d('cities_timeout_s'),
+        simRadiusM = r.d('sim_radius_m');
 
   /// a build without a server address has Spolu off anyway
   bool enabled;
@@ -6655,6 +6672,55 @@ class TuningCoop {
   /// base32 in the invite link
   int partyCodeBytes;
 
+  /// ---- client S1 (specs/coop.md v2 "Klient", "Prokládání")
+  /// below this the own car counts as standing (idle_send_hz, STOPPED)
+  double movingMps;
+
+  /// poses kept per peer for interpolation
+  int queueMax;
+
+  /// the clock offset estimate relaxes up by this, so a slower path is followed
+  double driftMsPerS;
+
+  /// 1/s, decay of a correction of the drawn pose
+  double correctRate;
+
+  /// a target jump above this is a move (metro, respawn): no smoothing
+  double snapM;
+
+  /// a peer past extrapolate_ms without a pose
+  double fadedAlpha;
+
+  /// ground ring under a peer car
+  double ringRadiusM;
+
+  double ringWidthM;
+
+  /// name tag font
+  int tagPx;
+
+  /// name tag above the car centre
+  int tagLiftPx;
+
+  /// name tags for the nearest peers
+  int tagsMax;
+
+  double tagRangeM;
+
+  /// edge arrow half size
+  int arrowPx;
+
+  int arrowMarginPx;
+
+  /// peers this close to the player are cars pedestrians dodge (specs/pedestrians.md v2)
+  double pedRangeM;
+
+  /// GET /v1/cities for the intro card, after the first frame
+  double citiesTimeoutS;
+
+  /// ?coopsim: made-up cars circle the start this far out (measurement only)
+  double simRadiusM;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'protocol': protocol,
@@ -6695,5 +6761,22 @@ class TuningCoop {
         'keep_challenge_days': keepChallengeDays,
         'keep_profile_days': keepProfileDays,
         'party_code_bytes': partyCodeBytes,
+        'moving_mps': movingMps,
+        'queue_max': queueMax,
+        'drift_ms_per_s': driftMsPerS,
+        'correct_rate': correctRate,
+        'snap_m': snapM,
+        'faded_alpha': fadedAlpha,
+        'ring_radius_m': ringRadiusM,
+        'ring_width_m': ringWidthM,
+        'tag_px': tagPx,
+        'tag_lift_px': tagLiftPx,
+        'tags_max': tagsMax,
+        'tag_range_m': tagRangeM,
+        'arrow_px': arrowPx,
+        'arrow_margin_px': arrowMarginPx,
+        'ped_range_m': pedRangeM,
+        'cities_timeout_s': citiesTimeoutS,
+        'sim_radius_m': simRadiusM,
       };
 }

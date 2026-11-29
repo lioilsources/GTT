@@ -1173,3 +1173,21 @@ coop:
   keep_challenge_days: 7
   keep_profile_days: 365
   party_code_bytes: 6           # base32 in the invite link
+  # ---- client S1 (specs/coop.md v2 "Klient", "Prokládání")
+  moving_mps: 0.5               # below this the own car counts as standing (idle_send_hz, STOPPED)
+  queue_max: 16                 # poses kept per peer for interpolation
+  drift_ms_per_s: 2.0           # the clock offset estimate relaxes up by this, so a slower path is followed
+  correct_rate: 6.0             # 1/s, decay of a correction of the drawn pose
+  snap_m: 30.0                  # a target jump above this is a move (metro, respawn): no smoothing
+  faded_alpha: 0.4              # a peer past extrapolate_ms without a pose
+  ring_radius_m: 3.2            # ground ring under a peer car
+  ring_width_m: 0.7
+  tag_px: 12                    # name tag font
+  tag_lift_px: 30               # name tag above the car centre
+  tags_max: 8                   # name tags for the nearest peers
+  tag_range_m: 250.0
+  arrow_px: 12                  # edge arrow half size
+  arrow_margin_px: 26
+  ped_range_m: 200.0            # peers this close to the player are cars pedestrians dodge (specs/pedestrians.md v2)
+  cities_timeout_s: 4.0         # GET /v1/cities for the intro card, after the first frame
+  sim_radius_m: 120.0           # ?coopsim: made-up cars circle the start this far out (measurement only)

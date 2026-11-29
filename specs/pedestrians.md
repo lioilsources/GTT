@@ -1,7 +1,8 @@
 # Chodci
 
-**version: 1** · P1 (uskakování, testy v obou klientech) / P2 (chůze, hustota, kreslení) ·
-plán: METROPOLE_PLAN 7.3, R7, M1 bod 3 · parita F-017
+**version: 2** · P1 (uskakování, testy v obou klientech) / P2 (chůze, hustota, kreslení) ·
+plán: METROPOLE_PLAN 7.3, R7, M1 bod 3 · parita F-017 (v1), v2 cizí auta Spolu F-087
+(`specs/coop.md` v2, C5)
 
 ## Účel
 
@@ -33,8 +34,11 @@ rekvizity). Chodit se smí jen po hranách `kept`, v přízemí (`isGround`), ne
 
 ## Auto (vstup)
 
-Každé auto, kterému se uhýbá (hráč, později provoz): střed `x, y`, `heading`, `halfLength`,
-`halfWidth` (už vynásobené `car_scale`), rychlost `vx, vy`. Poloměr chodce `r = radius_m · car_scale`.
+Každé auto, kterému se uhýbá: střed `x, y`, `heading`, `halfLength`, `halfWidth` (už vynásobené
+`car_scale`), rychlost `vx, vy`. Poloměr chodce `r = radius_m · car_scale`. Seznam aut v kroku:
+první je auto hráče (střed vzniku a zániku), za ním cizí auta Spolu do `coop.ped_range_m` od
+hráče (v2), s polohou a směrem z prokládání (`specs/coop.md`) a rychlostí
+`(cos heading, sin heading) · speed`. Provoz se do seznamu nedává (beze změny proti v1).
 
 ## Uskočení (P1, čistá funkce `dodge(px, py, auto)`)
 
@@ -123,5 +127,7 @@ nic, `byId(id)`. Použije „pokec na ulici“ a policie.
 
 - Hrana nulové délky se pro chůzi přeskočí (není pochozí).
 - `enabled = false` → svět je prázdný, nic se nekreslí.
+- Cizí auto zmizí nebo zprůhlední (výpadek, `specs/coop.md`): ze seznamu vypadne až zmizením;
+  chodec v `recover` se vrátí na cestu, jakmile auto v seznamu není.
 - Auto v tunelu nebo na mostě (vrstva ≠ 0) chodcům neuhýbá jinak – kontrola je jen v rovině; to je
   bezpečné (chodec uskočí zbytečně, nikdy ne pozdě).

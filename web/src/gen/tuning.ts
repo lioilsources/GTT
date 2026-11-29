@@ -6181,6 +6181,40 @@ export class TuningCoop {
   keepProfileDays: number;
   /** base32 in the invite link */
   partyCodeBytes: number;
+  /**
+   * ---- client S1 (specs/coop.md v2 "Klient", "Prokládání")
+   * below this the own car counts as standing (idle_send_hz, STOPPED)
+   */
+  movingMps: number;
+  /** poses kept per peer for interpolation */
+  queueMax: number;
+  /** the clock offset estimate relaxes up by this, so a slower path is followed */
+  driftMsPerS: number;
+  /** 1/s, decay of a correction of the drawn pose */
+  correctRate: number;
+  /** a target jump above this is a move (metro, respawn): no smoothing */
+  snapM: number;
+  /** a peer past extrapolate_ms without a pose */
+  fadedAlpha: number;
+  /** ground ring under a peer car */
+  ringRadiusM: number;
+  ringWidthM: number;
+  /** name tag font */
+  tagPx: number;
+  /** name tag above the car centre */
+  tagLiftPx: number;
+  /** name tags for the nearest peers */
+  tagsMax: number;
+  tagRangeM: number;
+  /** edge arrow half size */
+  arrowPx: number;
+  arrowMarginPx: number;
+  /** peers this close to the player are cars pedestrians dodge (specs/pedestrians.md v2) */
+  pedRangeM: number;
+  /** GET /v1/cities for the intro card, after the first frame */
+  citiesTimeoutS: number;
+  /** ?coopsim: made-up cars circle the start this far out (measurement only) */
+  simRadiusM: number;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
@@ -6222,6 +6256,23 @@ export class TuningCoop {
     this.keepChallengeDays = r.i('keep_challenge_days');
     this.keepProfileDays = r.i('keep_profile_days');
     this.partyCodeBytes = r.i('party_code_bytes');
+    this.movingMps = r.d('moving_mps');
+    this.queueMax = r.i('queue_max');
+    this.driftMsPerS = r.d('drift_ms_per_s');
+    this.correctRate = r.d('correct_rate');
+    this.snapM = r.d('snap_m');
+    this.fadedAlpha = r.d('faded_alpha');
+    this.ringRadiusM = r.d('ring_radius_m');
+    this.ringWidthM = r.d('ring_width_m');
+    this.tagPx = r.i('tag_px');
+    this.tagLiftPx = r.i('tag_lift_px');
+    this.tagsMax = r.i('tags_max');
+    this.tagRangeM = r.d('tag_range_m');
+    this.arrowPx = r.i('arrow_px');
+    this.arrowMarginPx = r.i('arrow_margin_px');
+    this.pedRangeM = r.d('ped_range_m');
+    this.citiesTimeoutS = r.d('cities_timeout_s');
+    this.simRadiusM = r.d('sim_radius_m');
   }
 
   toJson(): Record<string, unknown> {
@@ -6265,6 +6316,23 @@ export class TuningCoop {
       keep_challenge_days: this.keepChallengeDays,
       keep_profile_days: this.keepProfileDays,
       party_code_bytes: this.partyCodeBytes,
+      moving_mps: this.movingMps,
+      queue_max: this.queueMax,
+      drift_ms_per_s: this.driftMsPerS,
+      correct_rate: this.correctRate,
+      snap_m: this.snapM,
+      faded_alpha: this.fadedAlpha,
+      ring_radius_m: this.ringRadiusM,
+      ring_width_m: this.ringWidthM,
+      tag_px: this.tagPx,
+      tag_lift_px: this.tagLiftPx,
+      tags_max: this.tagsMax,
+      tag_range_m: this.tagRangeM,
+      arrow_px: this.arrowPx,
+      arrow_margin_px: this.arrowMarginPx,
+      ped_range_m: this.pedRangeM,
+      cities_timeout_s: this.citiesTimeoutS,
+      sim_radius_m: this.simRadiusM,
     };
   }
 }

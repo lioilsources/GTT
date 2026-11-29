@@ -1,7 +1,8 @@
 # První spuštění: postup stahování a úvodní karta
 
-**version: 1** · P2 (jen W; F až po vystřelení) · plán: `Prompts/05-METROPOLE_LAUNCH_PLAN.md` L-S7 ·
-parita F-076 · texty `loadingProgress`, `introTitle`, `introLine1`…`introLine3`, `introCity`, `introGo`
+**version: 2** · P2 (jen W; F až po vystřelení) · plán: `Prompts/05-METROPOLE_LAUNCH_PLAN.md` L-S7 ·
+parita F-076, v2 Spolu F-088 · texty `loadingProgress`, `introTitle`, `introLine1`…`introLine3`,
+`introCity`, `introGo`; v2 `coopFirstRun`, `coopOnline`, `coopCityOfDay`
 
 ## Účel
 
@@ -34,3 +35,14 @@ a kolik zbývá, a po načtení během pár vteřin pochopit, jak se jezdí a ž
 - Karta se neukáže s parametry `?bench`, `?demo`, `?gallery`, `?mg`, `?skits`, `?cars`
   ani `?nointro` (automatické testy a odkazy na konkrétní věc).
 - Karta hru pozastaví stejně jako překryvy ze `specs/pause.md` (pevný krok stojí, vstup se zahazuje).
+
+## Spolu na kartě (v2, `specs/coop.md`)
+
+Jen když je Spolu zapnuté (`specs/coop.md` „Klient“); jinak je karta stejná jako ve v1.
+- Pod řádky ovládání řádek `coopFirstRun` (ve městě jezdí další lidé, jména jsou vylosovaná,
+  chat tu není, vypíná se v Nastavení; K3: Spolu je zapnuté od prvního spuštění).
+- Město dne (`specs/coop.md` P0, čas serveru z `/v1/cities`, jinak místní) má u tlačítka značku
+  `coopCityOfDay` a obrys `color.coop.party`; počítá se hned, bez sítě.
+- Počty: po prvním snímku jedno čtení `GET /v1/cities` (limit `coop.cities_timeout_s`); město
+  s `online > 0` dostane pod jménem `coopOnline` (`{count}`). Bez odpovědi karta zůstane bez počtů,
+  žádná chyba. Odpověď, která přijde po zavření karty, se zahodí.
