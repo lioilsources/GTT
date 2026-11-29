@@ -2,7 +2,7 @@ import type { TuningCoop } from '../gen/tuning';
 import { unwrap16 } from './rules';
 
 /**
- * Interpolation of a peer car (specs/coop.md v2 "Prokládání", P1): a short queue of poses by
+ * Interpolation of a peer car (specs/coop.md v3 "Prokládání", P1): a short queue of poses by
  * the unwrapped sender clock, drawn interp_ms in the past, dead-reckoned over short gaps, faded
  * and hidden over long ones; corrections of the target are smoothed. Pure, no DOM.
  */
@@ -38,6 +38,8 @@ const wrapPi = (a: number): number => {
 export class PeerTrack {
   private readonly q: Item[] = [];
   private lastU: number | null = null;
+  /** Mean spacing of the peer's poses (ms, v3); 0 until two have come. */
+  private iv = 0;
   private off = 0;
   private offAt = 0;
   // smoothing state: last target, its velocity, the error added to it
@@ -68,6 +70,8 @@ export class PeerTrack {
   push(p: PoseIn, nowMs: number): void {
     const u = this.lastU === null ? p.t : unwrap16(this.lastU, p.t);
     const first = this.lastU === null;
+    // Spacing in arrival order (v3): a far peer comes at far_hz, its gaps must not fade it.
+    if (!first && u > this.lastU!) this.iv = this.iv === 0 ? u - this.lastU! : this.iv * 0.8 + (u - this.lastU!) * 0.2;
     this.lastU = u;
     this.received++;
     const d = nowMs - u;
@@ -92,16 +96,17 @@ export class PeerTrack {
     const r = nowMs - this.off - t.interpMs;
     let x: number, y: number, h: number, v: number, layer: number, alpha = 1;
     const last = q[q.length - 1]!;
+    const ext = Math.max(t.extrapolateMs, 1.25 * this.iv), fade = Math.max(t.fadeAfterMs, 2.5 * this.iv);
     if (r >= last.u) {
       const g = r - last.u;
-      const e = Math.min(g, t.extrapolateMs) / 1000;
+      const e = Math.min(g, ext) / 1000;
       x = last.x + Math.cos(last.h) * last.v * e;
       y = last.y + Math.sin(last.h) * last.v * e;
       h = last.h;
-      v = g > t.extrapolateMs ? 0 : last.v;
+      v = g > ext ? 0 : last.v;
       layer = last.layer;
-      if (g >= t.fadeAfterMs) alpha = 0;
-      else if (g > t.extrapolateMs) alpha = t.fadedAlpha;
+      if (g >= fade) alpha = 0;
+      else if (g > ext) alpha = t.fadedAlpha;
     } else if (r <= q[0]!.u) {
       ({ x, y, h, v, layer } = q[0]!);
     } else {
