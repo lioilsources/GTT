@@ -131,6 +131,11 @@ export class Traffic {
   parked: ReadonlyArray<ParkedPose> = [];
   /** Tram cars, obstacles ahead in any direction (set by the drive world, specs/traffic.md v3). */
   trams: ReadonlyArray<TramObstacle> = [];
+  /**
+   * Cars of other people (Spolu, specs/traffic.md v4): obstacles ahead in any direction, never
+   * bodies, never hit or pushed; set every frame by the Spolu client (empty without it).
+   */
+  peers: ReadonlyArray<TramObstacle> = [];
 
   private readonly graph: RoadGraph;
   private readonly rng: Prng;
@@ -535,7 +540,7 @@ export class Traffic {
     return n === 0 ? 0 : swerveShift(o, n, c.halfLength, c.halfWidth, t);
   }
 
-  /** Free distance to the nearest obstacle ahead: the player, a car going our way, a tram, a stop line. */
+  /** Free distance to the nearest obstacle ahead: the player, a car going our way, a tram, a peer ghost, a stop line. */
   private gapAhead(c: TrafficCar, player: Car): number {
     const t = this.tuning.traffic;
     const look = t.lookAheadM;
@@ -548,6 +553,12 @@ export class Traffic {
     }
     // Tram cars in the same layer, whatever their heading (v3); even a chasing patrol waits.
     for (const o of this.trams) {
+      if (o.layer !== c.layer) continue;
+      const g = this.gapTo(c, hc, hs, o.x, o.y, o.halfLength, o.halfWidth, look);
+      if (g < gap) gap = g;
+    }
+    // Peer ghosts in the same layer, whatever their heading (v4); traffic waits behind them.
+    for (const o of this.peers) {
       if (o.layer !== c.layer) continue;
       const g = this.gapTo(c, hc, hs, o.x, o.y, o.halfLength, o.halfWidth, look);
       if (g < gap) gap = g;

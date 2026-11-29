@@ -1,0 +1,449 @@
+import type { DriveWorld } from '../drive/driveWorld';
+import type { MessageKey } from '../gen/i18n';
+import { carIdValues, cityIdValues, minigameIdValues, type CityId, type MinigameId } from '../gen/ids';
+import { Status } from '../gen/pb/coop_pb';
+import type { CarSpec } from '../gen/schema';
+import { tokens } from '../gen/tokens';
+import type { Tuning } from '../gen/tuning';
+import type { CarPose } from '../peds/pedestrians';
+import type { PhoneApi } from '../phone';
+import { h } from '../minigames/dom';
+import { CoopView, type GhostCar } from '../render/coopView';
+import type { WorldView } from '../render/worldView';
+import type { TramObstacle } from '../traffic/traffic';
+import { CoopClient, type Peer } from './client';
+import { buildServer, citiesUrl, coopAllowed, readCoopOn, simCount, writeCoopOn, wsUrl, type KeyStore } from './config';
+import { cryptoBytes, IdentityStore, type Name } from './identity';
+import { nameText, nameWords } from './names';
+import type { PeerTrack } from './interp';
+import { cityOfDay } from './rules';
+import { SimPeers } from './sim';
+
+/**
+ * Spolu in client W (specs/coop.md v2 "Klient", M8-S1): wires the connection, the peer ghosts
+ * (rings, sprites, name tags, edge arrows, map dots), traffic and pedestrians (C5), the intro
+ * card data and the Settings section into the game. Off (no address, ?solo, ?bench, …) it does
+ * nothing at all: no socket, no fetch, no drawing.
+ */
+
+type T = (k: MessageKey, a?: Record<string, string | number>) => string;
+
+export interface CoopEnv {
+  params: URLSearchParams;
+  tuning: Tuning;
+  t: T;
+  cityId: CityId;
+  drive: DriveWorld;
+  view: WorldView;
+  phone: PhoneApi;
+  specs: ReadonlyMap<string, CarSpec>;
+  store: KeyStore | null;
+  /** Overlay pause (specs/pause.md) → status "v telefonu". */
+  paused: () => boolean;
+  /** The minigame being played, or null. */
+  playing: () => MinigameId | null;
+  night: () => boolean;
+  /** Garage looks of the driven car (specs/garage.md). */
+  look: () => { paint?: number; wheels?: number; decal?: number } | null;
+}
+
+export interface IntroCoop {
+  line: string;
+  cityOfDay: string;
+  dayLabel: string;
+  countLabel: (n: number) => string;
+  /** The card hands over its fill; counts (and the city of the day by server time) come after the first frame, or never. */
+  onCounts: (fill: (counts: Record<string, number>, cityOfDay: string) => void) => void;
+}
+
+export interface CoopApi {
+  /** Spolu may run on this page (build address, not ?solo …); the settings switch is on top. */
+  readonly allowed: boolean;
+  readonly client: CoopClient | null;
+  /** Call once the first frame is on screen: only then the socket and /v1/cities go out. */
+  firstFrame(nowMs: number): void;
+  /** Every frame (also during minigames): network, tracks, traffic obstacles, ghosts. */
+  update(nowMs: number, dt: number): void;
+  /** Peer cars pedestrians dodge (specs/pedestrians.md v2), appended after the player. */
+  pedCars(out: CarPose[]): void;
+  /** Name tags and edge arrows on the overlay canvas. */
+  draw(ctx: CanvasRenderingContext2D, w: number, h: number): void;
+  /** Data for the intro card, or null without Spolu. */
+  intro(): IntroCoop | null;
+  /** The Spolu block of the Settings app, or null without Spolu; returns its cleanup. */
+  settings(host: HTMLElement): () => void;
+  /** Ghost cars of this frame (debug, tests). */
+  readonly ghosts: readonly GhostCar[];
+}
+
+/** A made-up peer of ?coopsim (same drawing path as real ones). */
+interface Shown {
+  name: Name;
+  color: number;
+  party: boolean;
+  look: { car: number; paint: number; wheels: number; decal: number };
+  status: Status;
+  minigame: number;
+  track: PeerTrack;
+}
+
+export function installCoop(env: CoopEnv): CoopApi {
+  const { params, tuning, t, drive, view, phone } = env;
+  const ct = tuning.coop;
+  const server = buildServer();
+  const sims = simCount(params, ct.roomMax);
+  const allowed = sims === 0 && coopAllowed(params, server, ct.enabled);
+  const ghosts: GhostCar[] = [];
+  const peerObs: TramObstacle[] = [];
+  const shown: Shown[] = [];
+  const cityIndex = cityIdValues.indexOf(env.cityId);
+  const words = nameWords(ct.nameNumMax);
+
+  if (!allowed && sims === 0) {
+    return {
+      allowed: false, client: null, ghosts,
+      firstFrame: () => {}, update: () => {}, pedCars: () => {}, draw: () => {}, intro: () => null, settings: () => () => {},
+    };
+  }
+
+  const coopView = new CoopView(view.scene, tuning, env.specs);
+  coopView.terrain = env.drive.city.terrain;
+  let on = readCoopOn(env.store);
+  let lock: 'pending' | 'held' | 'other' = 'pending';
+  let started = false;
+  let firstAt = -1;
+  let sim: SimPeers | null = null;
+
+  const identity = new IdentityStore(env.store, cryptoBytes, words);
+  const client = allowed
+    ? new CoopClient({
+      url: wsUrl(server), tuning: ct, city: Math.max(0, cityIndex), identity,
+      socket: (u) => new WebSocket(u) as unknown as import('./client').SocketLike,
+      wall: () => Date.now(),
+    })
+    : null;
+
+  // One tab per device holds Spolu (specs/coop.md "Kdy je Spolu zapnuté").
+  if (client) {
+    const locks = (navigator as Navigator & { locks?: LockManager }).locks;
+    if (!locks) lock = 'held';
+    else {
+      void locks.request('metropole-coop', { ifAvailable: true }, (l) => {
+        if (!l) {
+          lock = 'other';
+          return null;
+        }
+        lock = 'held';
+        maybeStart();
+        return new Promise<void>(() => {}); // held for the life of the page
+      }).catch(() => {
+        lock = 'held';
+        maybeStart();
+      });
+    }
+    client.listeners.push((e) => {
+      if (e === 'update') phone.toast(t('coopUpdate'));
+      if (e === 'renameLimit') phone.toast(t('coopRenameLimit'));
+      refreshSettings();
+    });
+    window.addEventListener('online', () => client.retryNow());
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') client.retryNow();
+    });
+  }
+
+  function maybeStart(): void {
+    if (!client || started || !on || lock !== 'held' || firstAt < 0) return;
+    started = true;
+    client.start(firstAt);
+  }
+
+  // ---------- intro card counts (after the first frame, specs/firstrun.md v2)
+  let fillCounts: ((c: Record<string, number>, day: string) => void) | null = null;
+  let counts: Record<string, number> | null = null;
+  let dayCity = '';
+  const dayOf = (ms: number): string => cityIdValues[cityOfDay(Math.floor(ms / 1000), cityIdValues.length)]!;
+  const fetchCounts = (): void => {
+    if (!client || !on) return;
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), ct.citiesTimeoutS * 1000);
+    fetch(citiesUrl(server), { signal: ctl.signal, cache: 'no-store' })
+      .then((r) => (r.ok ? (r.json() as Promise<{ serverMs?: number; cities?: Array<{ id: string; online: number }> }>) : null))
+      .then((j) => {
+        if (!j?.cities) return;
+        counts = Object.fromEntries(j.cities.map((c) => [c.id, c.online]));
+        dayCity = dayOf(typeof j.serverMs === 'number' ? j.serverMs : Date.now());
+        fillCounts?.(counts, dayCity);
+      })
+      .catch(() => {
+        // no server: the card stays without counts, nothing in the console
+      })
+      .finally(() => clearTimeout(timer));
+  };
+
+  // ---------- ?coopsim: made-up cars around the start (measurement, specs/coop.md)
+  const simLook = (i: number): Shown['look'] => ({ car: carIdValues.indexOf(drive.car.spec.id as (typeof carIdValues)[number]) >= 0 ? carIdValues.indexOf(drive.car.spec.id as (typeof carIdValues)[number]) : 0, paint: (i % 6) + 1, wheels: 0, decal: 0 });
+
+  // ---------- per frame
+  const own = { x: 0, y: 0, heading: 0, speed: 0, layer: 0, braking: false, lights: false, airborne: false, paused: false, minigame: -1 };
+  let lastLook = '';
+  const update = (nowMs: number, dt: number): void => {
+    const c = drive.car;
+    if (sims > 0 && !sim && firstAt >= 0) {
+      sim = new SimPeers(sims, c.x, c.y, ct.simRadiusM, ct, ct.sendHz);
+      sim.tracks.forEach((track, i) => shown.push({
+        name: { adj: (i * 7) % Math.max(1, words.adjectives), noun: (i * 5) % Math.max(1, words.nouns), num: i + 1 },
+        color: i % 8, party: i === 0, look: simLook(i), status: Status.DRIVING, minigame: 0, track,
+      }));
+    }
+    sim?.update(nowMs, dt);
+    if (client && started) {
+      own.x = c.x;
+      own.y = c.y;
+      own.heading = c.heading;
+      own.speed = c.forwardSpeed;
+      own.layer = c.layer;
+      own.braking = c.braking;
+      own.lights = env.night();
+      own.airborne = drive.hop.airborne || drive.jump.airborne;
+      own.paused = env.paused();
+      const mg = env.playing();
+      own.minigame = mg ? minigameIdValues.indexOf(mg) : -1;
+      const lk = env.look();
+      const look = { car: Math.max(0, carIdValues.indexOf(c.spec.id as (typeof carIdValues)[number])), paint: lk?.paint ?? 0, wheels: lk?.wheels ?? 0, decal: lk?.decal ?? 0 };
+      const key = `${look.car},${look.paint},${look.wheels},${look.decal}`;
+      if (key !== lastLook) {
+        lastLook = key;
+        client.setLook(look);
+      }
+      client.update(nowMs, dt, own);
+      shown.length = 0;
+      for (const p of client.peers.values()) shown.push(p);
+    }
+    // Ghosts and traffic obstacles from the drawn tracks.
+    ghosts.length = 0;
+    peerObs.length = 0;
+    for (const p of shown) {
+      const tr = p.track;
+      if (!tr.visible) continue;
+      const spec = env.specs.get(carIdValues[p.look.car] ?? '');
+      const hl = ((spec?.length_m ?? tuning.traffic.carLengthM) * tuning.carScale) / 2;
+      const hw = ((spec?.width_m ?? tuning.traffic.carWidthM) * tuning.carScale) / 2;
+      ghosts.push({
+        x: tr.x, y: tr.y, heading: tr.heading, layer: tr.layer, alpha: tr.alpha, car: p.look.car, paint: p.look.paint,
+        wheels: p.look.wheels, decal: p.look.decal, color: p.color, party: p.party, braking: false,
+      });
+      peerObs.push({ x: tr.x, y: tr.y, heading: tr.heading, layer: tr.layer, halfLength: hl, halfWidth: hw });
+    }
+    if (drive.traffic) drive.traffic.peers = peerObs;
+    coopView.night = env.night();
+    coopView.sprites = view.sprites;
+    coopView.update(ghosts, c.layer);
+  };
+
+  const pedCars = (out: CarPose[]): void => {
+    const c = drive.car, r2 = ct.pedRangeM * ct.pedRangeM;
+    for (const p of shown) {
+      const tr = p.track;
+      if (!tr.visible || tr.layer !== 0) continue;
+      const dx = tr.x - c.x, dy = tr.y - c.y;
+      if (dx * dx + dy * dy > r2) continue;
+      const spec = env.specs.get(carIdValues[p.look.car] ?? '');
+      out.push({
+        x: tr.x, y: tr.y, heading: tr.heading,
+        halfLength: ((spec?.length_m ?? tuning.traffic.carLengthM) * tuning.carScale) / 2,
+        halfWidth: ((spec?.width_m ?? tuning.traffic.carWidthM) * tuning.carScale) / 2,
+        vx: Math.cos(tr.heading) * tr.speed, vy: Math.sin(tr.heading) * tr.speed,
+      });
+    }
+  };
+
+  // ---------- overlay: name tags and edge arrows
+  const statusText = (p: Shown): string => {
+    switch (p.status) {
+      case Status.STOPPED:
+        return t('coopStatusStopped');
+      case Status.PHONE:
+        return t('coopStatusPhone');
+      case Status.MINIGAME: {
+        const id = minigameIdValues[p.minigame];
+        return t('coopStatusPlaying', { game: id ? t(`mg_${id}` as MessageKey) : '' });
+      }
+      default:
+        return t('coopStatusDriving');
+    }
+  };
+  /** Where a peer is: the drawn track, else its map dot while fresh (three map periods). */
+  const where = (p: Shown, now: number): { x: number; y: number } | null => {
+    const tr = p.track;
+    if (tr.visible) return { x: tr.x, y: tr.y };
+    const dot = (p as Partial<Peer>).dot;
+    return dot && now - dot.at < ct.mapEveryS * 3000 ? dot : null;
+  };
+  const ringColour = (p: Shown): string => (p.party ? tokens.colorCoopParty : (tokens.colorCoopRings[p.color % tokens.colorCoopRings.length] ?? tokens.colorCoopRings[0]!));
+
+  const draw = (ctx: CanvasRenderingContext2D, w: number, hgt: number): void => {
+    if (shown.length === 0) return;
+    const rig = view.rig, c = drive.car;
+    // A peer out of the pose area (aoi_m) is only a map dot: its arrow points at the dot.
+    const now = performance.now();
+    const order: Array<{ p: Shown; d: number; x: number; y: number }> = [];
+    for (const p of shown) {
+      const pos = where(p, now);
+      if (pos) order.push({ p, x: pos.x, y: pos.y, d: Math.hypot(pos.x - c.x, pos.y - c.y) });
+    }
+    order.sort((a, b) => a.d - b.d);
+    const tagPx = ct.tagPx;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    let tags = 0;
+    const arrows: Array<{ p: Shown; d: number; x: number; y: number }> = [];
+    for (const o of order) {
+      const { p, d } = o, tr = p.track;
+      const q = rig.toScreen(o.x, o.y, w, hgt, tuning);
+      const onScreen = q.x >= 0 && q.y >= 0 && q.x <= w && q.y <= hgt && Number.isFinite(q.x);
+      if (!onScreen) {
+        if (d <= ct.arrowsRangeM) arrows.push(o);
+        continue;
+      }
+      if (!tr.visible || tags >= ct.tagsMax || d > ct.tagRangeM || (tr.layer < 0) !== (c.layer < 0)) continue;
+      tags++;
+      const name = nameText(t, p.name), st = statusText(p);
+      const y = q.y - ct.tagLiftPx;
+      ctx.font = `700 ${tagPx}px system-ui, sans-serif`;
+      const w1 = ctx.measureText(name).width;
+      ctx.font = `500 ${Math.round(tagPx * 0.85)}px system-ui, sans-serif`;
+      const w2 = ctx.measureText(st).width;
+      const bw = Math.max(w1, w2) + tagPx, bh = tagPx * 2.6;
+      ctx.globalAlpha = tr.alpha;
+      ctx.fillStyle = tokens.colorCoopTagBg;
+      ctx.beginPath();
+      ctx.roundRect(q.x - bw / 2, y - bh / 2, bw, bh, tagPx * 0.6);
+      ctx.fill();
+      ctx.fillStyle = ringColour(p);
+      ctx.fillRect(q.x - bw / 2 + tagPx * 0.3, y - bh / 2 + bh * 0.2, 3, bh * 0.6);
+      ctx.fillStyle = tokens.colorCoopTagInk;
+      ctx.font = `700 ${tagPx}px system-ui, sans-serif`;
+      ctx.fillText(name, q.x, y - tagPx * 0.55);
+      ctx.fillStyle = tokens.colorCoopTagMuted;
+      ctx.font = `500 ${Math.round(tagPx * 0.85)}px system-ui, sans-serif`;
+      ctx.fillText(st, q.x, y + tagPx * 0.6);
+      ctx.globalAlpha = 1;
+    }
+    // Edge arrows: party first, then by distance (specs/coop.md "Šipky").
+    arrows.sort((a, b) => Number(b.p.party) - Number(a.p.party) || a.d - b.d);
+    const cx = w * tuning.carAnchor.x, cy = hgt * tuning.carAnchor.y, m = ct.arrowMarginPx, ap = ct.arrowPx;
+    for (const { p, d, x: px, y: py } of arrows.slice(0, ct.arrowsMax)) {
+      const a = rig.screenAngle(Math.atan2(py - c.y, px - c.x));
+      const ux = Math.cos(a), uy = Math.sin(a);
+      // Ray from the car anchor to the inset screen border.
+      const sx = ux > 0 ? (w - m - cx) / ux : ux < 0 ? (m - cx) / ux : Infinity;
+      const sy = uy > 0 ? (hgt - m - cy) / uy : uy < 0 ? (m - cy) / uy : Infinity;
+      const s = Math.max(0, Math.min(sx, sy));
+      const x = cx + ux * s, y = cy + uy * s;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(a);
+      ctx.fillStyle = ringColour(p);
+      ctx.strokeStyle = tokens.colorCoopTagBg;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(ap, 0);
+      ctx.lineTo(-ap * 0.7, ap * 0.75);
+      ctx.lineTo(-ap * 0.35, 0);
+      ctx.lineTo(-ap * 0.7, -ap * 0.75);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.fill();
+      ctx.restore();
+      const label = t('coopMeters', { meters: Math.round(d / 10) * 10 });
+      ctx.font = `700 ${Math.round(tagPx * 0.9)}px system-ui, sans-serif`;
+      const lx = x - ux * ap * 2.2, ly = y - uy * ap * 2.2;
+      const lw = ctx.measureText(label).width + 8;
+      ctx.fillStyle = tokens.colorCoopTagBg;
+      ctx.beginPath();
+      ctx.roundRect(lx - lw / 2, ly - tagPx * 0.7, lw, tagPx * 1.4, tagPx * 0.5);
+      ctx.fill();
+      ctx.fillStyle = tokens.colorCoopArrow;
+      ctx.fillText(label, lx, ly + 0.5);
+    }
+  };
+
+  // ---------- map dots with names (phone Map app)
+  phone.mapPoints.push(() => {
+    const out: Array<{ x: number; y: number; color: string; label?: string }> = [];
+    const now = performance.now();
+    for (const p of shown) {
+      const pos = where(p, now);
+      if (pos) out.push({ x: pos.x, y: pos.y, color: ringColour(p), label: nameText(t, p.name) });
+    }
+    return out;
+  });
+
+  // ---------- settings
+  let refreshSettings = (): void => {};
+  const settings = (host: HTMLElement): (() => void) => {
+    if (!client) return () => {};
+    const tick = h('span.travel-name', {});
+    const status = h('p.coop-status', {});
+    const nameEl = h('p.coop-name', {});
+    const toggle = h('button.travel-row', { type: 'button', onclick: () => {
+      on = !on;
+      writeCoopOn(env.store, on);
+      if (on) {
+        if (started) client.resume(performance.now());
+        else maybeStart();
+        if (!counts) fetchCounts();
+      } else client.stop();
+      refresh();
+    } }, tick);
+    const rename = h('button.travel-row', { type: 'button', onclick: () => {
+      if (!client.rename()) phone.toast(t('coopOffline'));
+    } }, h('span.travel-name', {}, t('coopNewName')));
+    const refresh = (): void => {
+      tick.textContent = `${on ? '✓ ' : ''}${t('coopSetting')}`;
+      status.textContent = !on ? t('coopOff') : lock === 'other' ? t('coopOtherTab')
+        : client.state === 'joined' ? t('coopConnected', { count: client.peers.size + 1 })
+          : client.state === 'waiting' || client.state === 'off' ? t('coopOffline') : t('coopConnecting');
+      nameEl.textContent = t('coopYourName', { name: nameText(t, client.name) });
+      rename.hidden = !on;
+    };
+    refresh();
+    refreshSettings = refresh;
+    const timer = setInterval(refresh, 1000);
+    const box = h('div.taxi-app.coop-settings', {}, h('h3', {}, t('coopTitle')), toggle, status, nameEl, rename);
+    host.append(box);
+    return () => {
+      clearInterval(timer);
+      refreshSettings = () => {};
+      box.remove();
+    };
+  };
+
+  return {
+    allowed, client, ghosts,
+    firstFrame(nowMs) {
+      if (firstAt >= 0) return;
+      firstAt = nowMs;
+      maybeStart();
+      fetchCounts();
+    },
+    update,
+    pedCars,
+    draw,
+    intro: () => {
+      if (!client || !on) return null;
+      return {
+        line: t('coopFirstRun'),
+        cityOfDay: dayOf(Date.now()),
+        dayLabel: t('coopCityOfDay'),
+        countLabel: (k) => t('coopOnline', { count: k }),
+        onCounts: (fill) => {
+          fillCounts = fill;
+          if (counts) fill(counts, dayCity);
+        },
+      };
+    },
+    settings,
+  };
+}

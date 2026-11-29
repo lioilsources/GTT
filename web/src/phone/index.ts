@@ -74,8 +74,8 @@ export interface PhoneApi {
   acceptSpot(spotId: string, difficulty: number): boolean;
   /** Called when the player accepts a feed card (spot id). */
   onAccept: Array<(spotId: string) => void>;
-  /** Extra points on the Map app (metres, colour), e.g. a ringing booth. */
-  mapPoints: Array<() => Array<{ x: number; y: number; color: string }>>;
+  /** Extra points on the Map app (metres, colour, optional name), e.g. a ringing booth or a peer (Spolu). */
+  mapPoints: Array<() => Array<{ x: number; y: number; color: string; label?: string }>>;
   /** NPC character id hosting feed cards of a spot (bust, specs/art.md); set once NPCs load. */
   feedHost: ((spotId: string) => string | null) | null;
   feedSave(): FeedSave;
