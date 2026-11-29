@@ -19,9 +19,9 @@ Zadání: [Prompts/](Prompts/) (00–05), postup: [plans/PROGRESS.md](plans/PROG
 | Památky | 112 |
 | Skity NPC | 50 |
 | Testy | 1982 / 1997 prochází (2026-11-28T16:37) |
-| Funkce (`parity.yaml`) | 76 v obou klientech, 5 jen web, 0 jen Flutter, 3 rozpracováno |
+| Funkce (`parity.yaml`) | 76 v obou klientech, 5 jen web, 0 jen Flutter, 7 rozpracováno |
 
-_Stav k 2026-11-28, generuje `metro progress`._
+_Stav k 2026-11-29, generuje `metro progress`._
 <!-- /metro:status -->
 
 ## Parametry URL (web)
