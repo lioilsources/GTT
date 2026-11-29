@@ -22,17 +22,60 @@
 </head>
 <body>
   <h1>Zásady ochrany soukromí</h1>
-  <p class="updated">Aktualizováno: 21. listopadu 2026</p>
+  <p class="updated">Aktualizováno: 29. listopadu 2026</p>
 
   <p>Tyto zásady platí pro hru <em>Metropole</em> od Oldřicha Vořechovského (ol1n): appku pro iOS a Android
-    (<code>com.ol1n.metropole</code>) a webovou verzi na této adrese.
-    <strong>Metropole nesbírá žádné osobní údaje.</strong></p>
+    (<code>com.ol1n.metropole</code>) a webovou verzi na této adrese.</p>
+
+  <div class="box">
+    <p><strong>Krátce:</strong> Metropole nemá účty, reklamy, analytiku ani sledování. Jediná věc, která posílá data
+      na server hry, je funkce <strong>Spolu</strong> (vidět ve městě další hráče) ve webové verzi. Posílá jen
+      náhodné anonymní ID, vylosované jméno ze seznamu slov, vzhled auta a jeho polohu <em>ve hře</em> –
+      nikdy skutečnou polohu vašeho zařízení. Spolu jde vypnout v Nastavení ve hře.</p>
+  </div>
+
+  <h2>Spolu (webová verze)</h2>
+  <p>Když je Spolu zapnuté (výchozí stav, vypíná se v telefonu ve hře → Nastavení → Spolu), hra se po načtení
+    města připojí k serveru Metropole a posílá:</p>
+  <ul>
+    <li><strong>Anonymní ID</strong> (náhodné číslo vylosované v prohlížeči) a <strong>tajný klíč</strong>, který
+      prokazuje, že ID patří vašemu prohlížeči. Server klíč neukládá, jen jeho otisk (SHA-256).</li>
+    <li><strong>Jméno</strong> vylosované ze seznamu slov (například „Rychlý Jezevec 42“). Vlastní jméno ani žádný
+      text zadat nejde; ve hře není chat.</li>
+    <li><strong>Vzhled auta</strong> (model, lak, kola, polep z garáže ve hře).</li>
+    <li><strong>Polohu a pohyb auta ve hře</strong> (souřadnice na mapě hry, směr, rychlost) a stav (jede, stojí,
+      v telefonu, hraje minihru). Je to poloha auta ve hře, ne vaše skutečná poloha.</li>
+  </ul>
+  <p>Ostatní hráči ve stejném městě vidí vaše auto, jméno a stav; hráči daleko jen tečku na mapě ve hře.</p>
+
+  <h2>Kde server běží a kdo vidí vaši IP adresu</h2>
+  <ul>
+    <li>Server Metropole provozuje autor hry sám na vlastním počítači v České republice. K internetu je připojený
+      přes službu <strong>Cloudflare Tunnel</strong> společnosti Cloudflare, Inc. Cloudflare spojení přenáší
+      a při tom vidí vaši IP adresu a technické údaje spojení; řídí se
+      <a href="https://www.cloudflare.com/privacypolicy/">zásadami Cloudflare</a>.</li>
+    <li>Server vidí IP adresu jen po dobu spojení, aby omezil počet spojení z jedné adresy. IP adresa se
+      neukládá do databáze ani do záznamů serveru.</li>
+  </ul>
+
+  <h2>Co se ukládá a jak dlouho</h2>
+  <ul>
+    <li><strong>Polohy aut se neukládají vůbec</strong> – drží se jen v paměti serveru, dokud jste připojeni.</li>
+    <li>Na serveru: anonymní ID, otisk klíče, jméno, vzhled auta, čas posledního připojení a počet nových jmen za
+      den. Smaže se samo rok od posledního připojení.</li>
+    <li>V prohlížeči (místní úložiště, ne cookies): ID, klíč a jméno pro Spolu, vypínač Spolu, uložená hra a
+      nastavení. Neopouští zařízení kromě ID, klíče a jména při připojení ke Spolu.</li>
+    <li>Smazání: vymazáním dat webu v prohlížeči zmizí ID z vašeho zařízení a profil na serveru se smaže sám po
+      roce; dřív ho smažeme na požádání e-mailem níže (pošlete jméno ze hry).</li>
+  </ul>
+  <p>Až Spolu dostane další funkce (například vzkazy na místech nebo záznam jízdy), tyto zásady se předem
+    doplní o to, co přesně ukládají a jak dlouho.</p>
 
   <h2>Appka (iOS, Android)</h2>
   <ul>
     <li>Nemá účet, reklamy, analytiku, sledování ani hlášení pádů.</li>
-    <li>Nepřipojuje se k internetu: mapa města je součástí instalace.</li>
-    <li>Nic neodesílá vývojáři ani nikomu jinému.</li>
+    <li>Spolu v appce zatím není: appka se nepřipojuje k internetu, mapa města je součástí instalace.
+      Až Spolu do appky přijde, tyto zásady se předem změní.</li>
     <li>Nastavení z ladicího panelu se drží jen v paměti po dobu běhu appky.</li>
   </ul>
 
@@ -42,40 +85,65 @@
       řídí se <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">zásadami GitHubu</a>.
       Vývojář tato data nedostává.</li>
     <li>Hra nepoužívá cookies ani analytiku. Výsledek benchmarku (<code>?bench</code>) se jen zobrazí na obrazovce;
-      odešle se, jen když ho sami zkopírujete a pošlete.</li>
+      odešle se, jen když ho sami zkopírujete a pošlete. S parametrem <code>?solo</code> se Spolu nepřipojí.</li>
   </ul>
 
   <h2>Mapová data</h2>
-  <p>Mapy pocházejí z © OpenStreetMap contributors (licence ODbL) a Overture Maps Foundation.
-    Ve hře nejsou žádné údaje o vás ani o vaší poloze.</p>
+  <p>Mapy pocházejí z © OpenStreetMap contributors (licence ODbL) a Overture Maps Foundation.</p>
 
-  <h2>Děti</h2>
-  <p>Hra od nikoho, tedy ani od dětí, nesbírá osobní údaje.</p>
+  <h2>Děti a bezpečí</h2>
+  <p>Hra nesbírá jména, e-maily ani jiné osobní údaje od nikoho, tedy ani od dětí. Ve Spolu není chat ani volný
+    text: jména jsou ze seznamu slov a hráči se domlouvají jen hotovými signály.</p>
 
   <h2>Změny</h2>
-  <p>Pokud se zásady změní (například s novou funkcí, která potřebuje internet), nová verze bude na této adrese
-    s novým datem dřív, než změna vyjde.</p>
+  <p>Pokud se zásady změní (například s novou funkcí Spolu), nová verze bude na této adrese s novým datem
+    dřív, než změna vyjde.</p>
 
   <h2>Kontakt</h2>
   <p><a href="mailto:business@olin.now">business@olin.now</a></p>
 
   <h1 style="margin-top:64px" lang="en">Privacy Policy</h1>
   <div lang="en">
-  <p class="updated">Last updated: November 21, 2026</p>
+  <p class="updated">Last updated: November 29, 2026</p>
   <p>This policy covers <em>Metropole</em>, a game by Oldřich Vořechovský (ol1n): the iOS and Android app
-    (<code>com.ol1n.metropole</code>) and the web version at this address.
-    <strong>Metropole collects no personal data.</strong></p>
+    (<code>com.ol1n.metropole</code>) and the web version at this address.</p>
+  <div class="box">
+    <p><strong>In short:</strong> no accounts, ads, analytics or tracking. The only thing that sends data to the
+      game's server is <strong>Spolu</strong> (seeing other players in the city) in the web version. It sends a
+      random anonymous ID, a name drawn from a word list, the car's looks and its position <em>in the game</em> –
+      never the real location of your device. Turn Spolu off in the in-game Settings.</p>
+  </div>
   <ul>
-    <li><strong>App.</strong> No account, ads, analytics, tracking or crash reporting. It makes no internet
-      connection: the city map ships with the install. It sends nothing to the developer or anyone else.
-      Debug-panel settings live in memory only while the app runs.</li>
+    <li><strong>Spolu (web).</strong> On by default; off in the in-game phone → Settings → Spolu. When on, after the
+      city loads the game connects to the Metropole server and sends: a random anonymous ID and a secret key
+      proving the ID is yours (the server keeps only its SHA-256 hash, never the key); a name drawn from a word
+      list (no own names, no text input, no chat); the car's looks; the car's in-game position, heading, speed
+      and status (driving, stopped, in the phone, playing a minigame). Other players in the same city see your car,
+      name and status; players far away see only a dot on the in-game map.</li>
+    <li><strong>Where it runs, who sees your IP.</strong> The developer runs the server himself on his own computer
+      in the Czech Republic, connected to the internet through <strong>Cloudflare Tunnel</strong> by Cloudflare,
+      Inc., which carries the connection and sees your IP address and connection data under
+      <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>. The server sees your IP
+      only while connected, to limit connections per address; it is not stored in its database or logs.</li>
+    <li><strong>What is kept and for how long.</strong> Car positions are never stored, only held in memory while
+      you are connected. The server keeps the anonymous ID, the key hash, the name, the car looks, the last
+      connection time and the number of name draws per day, deleted automatically one year after your last
+      connection. Your browser keeps (local storage, not cookies) the Spolu ID, key and name, the Spolu switch, your
+      save and settings. Clearing the site data removes the ID from your device; the server profile then expires
+      after a year, or email us below (with your in-game name) to delete it sooner. New Spolu features will be
+      added to this policy before they ship.</li>
+    <li><strong>App.</strong> No account, ads, analytics, tracking or crash reporting. Spolu is not in the app yet:
+      it makes no internet connection, the city map ships with the install. This policy will change before Spolu
+      comes to the app. Debug-panel settings live in memory only while the app runs.</li>
     <li><strong>Web version.</strong> The page and map data are served by GitHub Pages, which sees your IP address
       like any web server, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.
       The developer does not receive it. No cookies, no analytics. A benchmark result (<code>?bench</code>) is only
-      shown on screen; it leaves your device only if you copy and send it yourself.</li>
-    <li><strong>Map data.</strong> © OpenStreetMap contributors (ODbL) and Overture Maps Foundation.
-      The game holds no data about you or your location.</li>
-    <li><strong>Children.</strong> The game collects no personal information from anyone, children included.</li>
+      shown on screen; it leaves your device only if you copy and send it yourself. With <code>?solo</code> Spolu
+      does not connect.</li>
+    <li><strong>Map data.</strong> © OpenStreetMap contributors (ODbL) and Overture Maps Foundation.</li>
+    <li><strong>Children and safety.</strong> The game collects no names, emails or other personal information
+      from anyone, children included. Spolu has no chat and no free text: names come from a word list and players
+      only use ready-made signals.</li>
     <li><strong>Changes.</strong> An updated policy will be posted here with a new date before a change ships.</li>
     <li><strong>Contact.</strong> <a href="mailto:business@olin.now">business@olin.now</a></li>
   </ul>
