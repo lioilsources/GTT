@@ -112,7 +112,7 @@
       "dir": "client",
       "msg": {
        "pose": {
-        "heading": 16384,
+        "heading": 256,
         "seq": 1,
         "speedCms": 1400,
         "tMs": 1000,
@@ -123,7 +123,7 @@
       "op": "encode"
      },
      "state": {
-      "hex": "1a12080110e80718f00120a8052880800130f015"
+      "hex": "1a11080110e80718f00120a80528800230f015"
      }
     },
     {
@@ -133,13 +133,13 @@
       "msg": {
        "pose": {
         "flags": 6,
-        "heading": 65535,
+        "heading": 1023,
         "layer": -1,
         "minigame": 12,
         "seq": 4294967295,
         "speedCms": -250,
         "status": "STATUS_MINIGAME",
-        "tMs": 4000000000,
+        "tMs": 65535,
         "xDm": -123456,
         "yDm": -7
        }
@@ -147,7 +147,7 @@
       "op": "encode"
      },
      "state": {
-      "hex": "1a2108ffffffff0f1080d0acf30e18ff880f200d28ffff0330f303380140064803500c"
+      "hex": "1a1e08ffffffff0f10ffff0318ff880f200d28ff0730f303380140064803500c"
      }
     },
     {

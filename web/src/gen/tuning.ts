@@ -6129,7 +6129,7 @@ export class TuningCoop {
   jumpM: number;
   /** peers within this get each other's poses */
   aoiM: number;
-  /** the nearest this many at send_hz, the rest of the area at far_hz */
+  /** the nearest this many at send_hz, the rest of the area at far_hz (data budget, plans/M8_SPOLU.md) */
   aoiFull: number;
   farHz: number;
   /** Dots for the phone map: everyone in the room */

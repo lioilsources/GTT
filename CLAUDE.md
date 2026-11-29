@@ -4,9 +4,9 @@
 Mobilní hra na výšku: volné ježdění po skutečných metropolích + minihry z feedu. Dva klienti:
 F (Flutter, story) a W (TypeScript + Babylon.js, GitHub Pages) nad jednou sdílenou vrstvou.
 Zadání: `Prompts/00-METROPOLE_PLAN.md`, `Prompts/01-METROPOLE_DUALSTACK_PLAN.md`, dodatky
-`Prompts/02-METROPOLE_TERRAIN_PLAN.md`, `03-METROPOLE_NATURE_PLAN.md`, `04-METROPOLE_FLOW_PLAN.md`, `05-METROPOLE_LAUNCH_PLAN.md`, `06-METROPOLE_LANDMARKS3D_PLAN.md`
-(při rozporu platí novější: 00 < 01 < 02 < 03 < 04 < 05 < 06; pod-plány `plans/M5_TEREN_PRIRODA.md`,
-`plans/L_LAUNCH.md`);
+`Prompts/02-METROPOLE_TERRAIN_PLAN.md`, `03-METROPOLE_NATURE_PLAN.md`, `04-METROPOLE_FLOW_PLAN.md`, `05-METROPOLE_LAUNCH_PLAN.md`, `06-METROPOLE_LANDMARKS3D_PLAN.md`,
+`07-METROPOLE_COOP_PLAN.md` (při rozporu platí novější: 00 < 01 < … < 07; pod-plány
+`plans/M5_TEREN_PRIRODA.md`, `plans/L_LAUNCH.md`, `plans/M8_SPOLU.md`);
 uzavřená rozhodnutí neotvírej. Stav: `docs/m0.md`, postup: `plans/PROGRESS.md`.
 
 ## Build a test
@@ -18,7 +18,7 @@ run/bin/metro gen && run/bin/metro sync
 flutter pub get && flutter analyze app packages
 for p in packages/*/ app; do [ -d $p/test ] && (cd $p && flutter test); done
 (cd web && npm ci && npm run typecheck && npm test && npm run build)
-(cd tools/metro && go test ./...); (cd tools/citypack && go test ./...)
+(cd tools/metro && go test ./...); (cd tools/citypack && go test ./...); (cd server/coop && go test ./...)
 run/bin/metro validate && run/bin/metro vectors check && run/bin/metro gen --check && run/bin/metro parity report
 run/bin/metro progress --tests   # po každé dokončené položce plans/progress.yaml (pravidla v PROGRESS.md)
 (cd app && flutter run --profile)  # lokálně vždy --profile
@@ -34,6 +34,7 @@ run/bin/metro progress --tests   # po každé dokončené položce plans/progres
 - `packages/mg_api`, `packages/mg_<id>` – kontrakt a minihry; `npc_dialogue`, `feed_hub`, `meta_progress` – dialogy, feed a navigace, Pas.
 - `web/` – klient W (Vite, Babylon.js 9, Vitest); `src/minigames`, `src/phone`, `src/traffic`, `src/peds`, `src/cars`, `src/passport`, `src/dialogue`.
 - `tools/citypack/` – pipeline map; `tools/metro/` – sdílená vrstva (docs/metro.md).
+- `server/coop/` – server Spolu (Go, SQLite, sdílená vrstva; docs/coop.md, specs/coop.md).
 - `content/`, `i18n/`, `design/`, `schema/`, `specs/`, `vectors/`, `scenarios/`, `assets/`, `parity.yaml`.
 
 ## Invarianty

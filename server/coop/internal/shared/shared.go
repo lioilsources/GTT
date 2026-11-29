@@ -23,8 +23,8 @@ const (
 	JumpM = 3.0
 	// peers within this get each other's poses
 	AoiM = 400.0
-	// the nearest this many at send_hz, the rest of the area at far_hz
-	AoiFull = 8
+	// the nearest this many at send_hz, the rest of the area at far_hz (data budget, plans/M8_SPOLU.md)
+	AoiFull = 6
 	FarHz   = 1
 	// Dots for the phone map: everyone in the room
 	MapEveryS = 5
