@@ -364,6 +364,30 @@ změny). Krok `buildings` na NYC padal (GEOS TopologyException v FL0: uzávěr m
 mřížku 1 cm); sjednocení se teď také zaokrouhlí na 1 cm (`buildings.go`). Na Tokiu je oprava
 neutrální (79 507 hmot místo 79 504, uzavřené mezery 20 773 místo 20 763).
 
+**Snímky** před / po (šikmý pohled, auto stojí, `scratchpad/shots/nyshoot.sh`): kamera hry vysoké
+věže nepobere a v kaňonech ulic vidí jen zdi, proto jednotně před i po `camera.chase` výška
+100–160 m, vzdálenost 140–200 m, FOV 40–50° a `camera.headingFollowRate` 0 (směr kamery = směr
+pruhu po teleportu, stejný před i po). „Před“ z nasazeného webu před vydáním (balíček
+`a1d309f83523`), „po“ z nasazeného webu s `4db656f34300`: ESB z 5th Avenue u 31. ulice (−51, −1166),
+Chrysler ze 42. ulice od 2nd Avenue (900, −700), Grand Central z 42. ulice u Park Avenue (655, −689),
+30 Rockefeller Plaza z 6th Avenue (433, 45), sv. Patrik z 5th Avenue u 49. ulice (700, −60),
+Flatiron z 5th Avenue u 20. ulice (−430, −1990), One WTC z West Street (−2380, −5159). U sv. Patrika
+je v tomto záběru katedrála jen na okraji, proto navíc dvojice z jedné stránky nasazeného webu
+(model zapnutý, pak `tuning.models.enabled = false`; kamera 120 / 150 m, FOV 50°). Před: zlaté
+krabice Overture (barva památky); po: modely na místě, sousední domy beze změny. Grand Central
+z této pozice zakrývá One Vanderbilt (vlastní zlatá památka Overture).
+
+**Nasazení a čas snímku** (PR #341, balíček `4db656f34300`, nasazený web, headless Chromium se
+SwiftShaderem, tedy CPU – jen poměr; výchozí kamera hry, dvě kola model zapnutý / vypnutý, po 8 s):
+
+| Místo | model zapnutý p50 / p90 | vypnutý p50 / p90 | trojúhelníky scény |
+|---|---|---|---|
+| 5th Avenue u 31. ulice k ESB (−51, −1166) | 71,4 / 90,3 a 76,2 / 93,0 ms | 89,1 / 100 a 84,1 / 100 ms | +0,5 tis., +2 draw cally |
+| 42. ulice u Lexington (Chrysler, Grand Central; 813, −793) | 100 / 100 ms (strop) | 100 / 100 ms (strop) | +0,9 tis., +2 draw cally |
+
+U ESB zapnutý model v šumu (vypnutý vyšel hůř, SwiftShader kolísá víc mezi koly než mezi stavy),
+na 42. ulici drží SwiftShader snímek na stropu 100 ms v obou stavech. Na telefonech měří Ol1n
+(`plans/verify.yaml` M7-H5).
 ## H6 – Moskva, ruční modely (specs/models.md v7, 2026-11-28)
 
 **Zdroj a licence.** Otevřený úřední 3D model Moskvy **není**: data.mos.ru 3D modely budov nevydává,
