@@ -1,6 +1,6 @@
 # Modely památek
 
-**version: 6** · P2 (vzhled), data v citypacku · plán `Prompts/06-METROPOLE_LANDMARKS3D_PLAN.md` ·
+**version: 8** · P2 (vzhled), data v citypacku · plán `Prompts/06-METROPOLE_LANDMARKS3D_PLAN.md` ·
 pod-plán `plans/M7_PAMATKY.md` · parita F-085 · bez vektorů
 
 ## Účel
@@ -32,7 +32,10 @@ V3 formát nemění (`models_version` zůstává 2): mění pipeline (mosty, př
 pořadí částí) a validate. V4 také ne (`models_version` 2): přidává jen `parts` v `models.yaml`.
 V5 také ne (`models_version` 2): zdroj PLATEAU (Tokio), výběr LOD, `max_offset_m` a výběr jen
 podle `include` (viz „Pipeline“). V6 také ne (`models_version` 2): zdroj `nyc_3d` (New York, výšky
-ve stopách) a `drop` v `models.yaml` (viz „Pipeline“). Části jsou seřazené podle vzdálenosti kotvy od bodu památky (první je
+ve stopách) a `drop` v `models.yaml` (viz „Pipeline“). V7 také ne (`models_version` 2): zdroj
+`manual` (Moskva, ruční parametrické tvary, viz „Ruční modely“; enum `MODEL_SOURCE_MANUAL` už
+v protobufu je) a pravidlo slučování střešního plánu (krok 5). V8 formát ani pipeline
+nemění: jen limit `models.max_full` v šikmém pohledu W (3 → 8). Části jsou seřazené podle vzdálenosti kotvy od bodu památky (první je
 nejblíž; klient staví sítě s chunkem první části). Část mostu má `source_id` = `bridge:<ID_BUD>`.
 
 ## Pravidla
@@ -56,7 +59,10 @@ cihla (nádraží), `modelCopper` rumělka (Sensō-ji), `modelGold` mezinárodn�
 `modelGlass` bílá ocel (Skytree); v6 New York `modelWall` indianský vápenec (Empire State, 30 Rockefeller
 Plaza, Grand Central), `modelStone` bílý mramor (sv. Patrik), `modelGold` krémová glazovaná terakota
 (175 Fifth Avenue), `modelGlass` stříbřitě modré sklo a nerez (One World Trade Center, koruna
-Chrysleru); `roof` se nepřepisuje (barva střešního plánu obou klientů). V4: `wall` teplá světlá omítka
+Chrysleru); v7 Moskva `modelWall` kremelská červená cihla (Kreml, Vasil Blažený, Historické muzeum),
+`modelStone` bílý vápenec a mramor (chrám Krista Spasitele, kokošníky, sloupy Velkého divadla),
+`modelCopper` zelené stanové střechy a kupole, `modelGold` zlacené kupole, `modelGlass` krémová
+omítka (Velké divadlo, GUM); `roof` se nepřepisuje (barva střešního plánu obou klientů). V4: `wall` teplá světlá omítka
 (#EBD6B0) a `copper` sytější patina (#5FA083), aby omítka nebyla bílá a kopule z ní vystoupila. V1 kreslila `wall` barvou `landmark`
 palety města, celý model pak byl zelený.
 Světlo po trojúhelnících jako u budov: svislá plocha `ambient + (1 − ambient) × max(0, n · slunce)`,
@@ -97,7 +103,9 @@ nejvýš +10 % proti pohledu bez modelu.
 
 **Šikmý pohled (W).** Model se kreslí, když je auto blíž než `models.near_m` k nejbližšímu bodu
 střešního plánu; zpátky na půdorysy až za `near_m + hysteresis_m` (bez probliknutí). Naráz nejvýš
-`models.max_full` modelů, vyhrají nejbližší. Při kresleném modelu se budovy z `replaces` nekreslí
+`models.max_full` modelů, vyhrají nejbližší. V8: limit 8 místo 3 (v7 nechala na Rudém náměstí
+Vasila Blaženého krabicí za GUM, Kremlem a muzeem; na Staroměstském náměstí je do `near_m` sedm
+modelů, nejvíc v Praze osm); trojúhelníky hlídá `max_tris` na model, rozpočet času snímku platí dál. Při kresleném modelu se budovy z `replaces` nekreslí
 (kolize zůstávají) a nevrhají stín; stín vrhají polygony střešního plánu jako hranoly do `height_m`
 (stejný postup jako budovy, `specs/style.md` „Vržené stíny“). Síť se staví, když je načtený chunk
 s kotvou první části, a uvolní se s ním. Model má materiál budov: zprůhledňuje se mezi kamerou a
@@ -141,9 +149,41 @@ jako hranol od `base_z` do zobrazené výšky `height_m`, střecha v barvě `roo
 4. Rozpočet: nad `max_tris` (`models.yaml` výjimka do `max_tris_exception`) zvedá `min_detail_m`
    po `detail_step_m` do `max_detail_m`, pak chyba s počtem navíc.
 5. Střešní plán: střechy s normálou nahoru, sloučené po části a odstínu; slučují se jen polygony se
-   společnou hranou (ta se zruší, T-spoje se rozdělí), překryvy v jiné výšce zůstanou zvlášť; zjednodušené na `plan_simplify_m`; přes `roof_plan_max_polys` hrubší
+   společnou hranou (ta se zruší, T-spoje se rozdělí), překryvy v jiné výšce zůstanou zvlášť
+   (v7: společná hrana musí mít v obou polygonech opačný směr; stejný směr znamená, že jeden leží
+   nad druhým – štít sedlové střechy nad fasádou nižšího bloku – a sloučení by dalo rozbitý prstenec); zjednodušené na `plan_simplify_m`; přes `roof_plan_max_polys` hrubší
    odstíny (páry, pak jeden), pak největší polygony.
 6. Výstup `models.pb`, náhled `preview/models/<id>.png` (plán shora, šikmo z jihozápadu).
+
+## Ruční modely (v7, `source: manual`)
+Pro město bez otevřeného 3D modelu (Moskva: data.mos.ru ani jiný úřední zdroj ho nevydává) popisuje
+`models.yaml` památku parametrickými low-poly tvary. Pipeline z nich udělá polygony stejného druhu,
+jaké dává čtečka CityGML (`GroundSurface`, `WallSurface`, `RoofSurface` po tvaru), a dál jde
+beze změny: svaření, triangulace, pata na terénu, rozpočet, střešní plán, `replaces`, validate.
+Klienti se nemění. Nekopírují se cizí 3D modely; rozměry jsou veřejně známé, polohy, půdorysy a
+výšky změřené na částech budov OSM v Overture (ODbL jako budovy balíčku, `NOTICE`).
+- `manual: {origin: [lon, lat], rot, parts: [{id, shapes: [...]}]}`. Souřadnice tvaru jsou metry
+  od `origin` (x na východ, y na sever) v rámu otočeném o `rot` stupňů proti směru hodinových
+  ručiček. Každá položka `parts` = jedna `ModelPart` (stojí na terénu sama, „Pata“); tvar nad
+  `z` = 0 musí stát na jiném tvaru své části (nic nevisí).
+- Půdorys tvaru (jedno z): `from` (id budovy nebo části Overture: vnější prstenec největšího
+  polygonu, `simplify` tolerance Douglas–Peucker v m, u hranolu s `holes: true` i dvory), `ring`
+  (metry), `size: [w, d]` s `rot` (obdélník), `sides` + `r` s `rot` (pravidelný n-úhelník, první
+  vrchol v `rot`); `at` střed, `scale` zmenšení kolem těžiště. Výška od `z` do `z + h` nad patou části.
+- Druhy (`kind`): `prism` (svislé stěny, rovná střecha; `top` = komolý), `pyramid` (stanová
+  střecha, jehlan, špice; `top` = useknutý), `lathe` (rotační profil po stranách půdorysu: `profile`
+  `onion` cibule, `dome` kopule, `helmet` přilba, nebo vlastní `prof` [měřítko, podíl výšky]),
+  `gable` a `hip` (obdélník, sedlová a valbová střecha `ridge` m nad `z + h`, hřeben podél delší
+  strany, s `across` podél kratší: štít portiku).
+- Plochy: stěny `prism`, `gable`, `hip` a štíty → `SURFACE_WALL`; střechy, svahy jehlanu a celý
+  `lathe` → `SURFACE_ROOF`; dno tvaru na `z` = 0 → země (pata, kotva, `foot`).
+- Role: `walls` (výchozí `wall`), `roof` (výchozí `roof`), `stripes: [role, …]` (jehlan a `lathe`:
+  role se střídají po stranách – pruhované kupole Vasila Blaženého). Role tvaru vyhrává nad všemi
+  pravidly výše (měď štíhlých částí, `roles`, `walls`, `towers`, `parts`).
+- Atribuce: „3D model: hand-built shapes after public dimensions; footprints © OpenStreetMap
+  contributors (ODbL) via Overture Maps“.
+- Chyby (krok selže): neznámý druh, role nebo profil, chybějící půdorys, `h` ≤ 0, `gable`/`hip`
+  bez obdélníku, id `from` mimo surové vrstvy Overture, památka mimo `landmarks.yaml`.
 
 ## Mosty (v3)
 Most je dopravní stavba, ale model je jen obraz: graf, zóny, kolize a hladina se nemění (Karlův
@@ -183,5 +223,6 @@ silnicí v rozsahu `bridge_below_m` … `bridge_clear_m` (zakrytí, boj o hloubk
 Žádné vektory (P2, vzhled bez pravidel; vektory `vectors/` jsou jen P0). Pravidla rolí a
 štíhlosti hlídají tabulkové testy `tools/citypack` (`TestSurfaceRole`, v3 `TestSurfaceRoleTowers`,
 mosty `TestBuildBridgePart`, `TestClipBridgeRoads`, v4 `TestBuildPartPartRoles`, `TestBuildPartFloatingGround`), UV a barvy testy W
-(`web/test/models.test.ts`). V5: čtečka `TestReadLOD` (výběr LOD, podhled jako střecha). V6: `TestDropPolys`, `TestUSFoot`. Ruční kontrola (`plans/verify.yaml`): u Hradu v šikmém pohledu je model,
+(`web/test/models.test.ts`). V5: čtečka `TestReadLOD` (výběr LOD, podhled jako střecha). V6: `TestDropPolys`, `TestUSFoot`. V7: `TestManualShapes`, `TestManualGableHip`, `TestManualHoles`,
+`TestManualErrors`, `TestRoofPlanOverlapEdge`. Ruční kontrola (`plans/verify.yaml`): u Hradu v šikmém pohledu je model,
 1 km od něj půdorys, přepnutí bez probliknutí; shora střešní plán.

@@ -89,8 +89,15 @@ describe('model ↔ footprints with hysteresis', () => {
     expect(shown.size).toBe(0);
   });
   it('at most max_full, the nearest win', () => {
-    const shown = fullModels([50, 10, 400, 20, 5], new Set(), near, hy, tuning.models.maxFull);
-    expect([...shown].sort()).toEqual([1, 3, 4].slice(0, tuning.models.maxFull).sort());
+    const shown = fullModels([50, 10, 400, 20, 5], new Set(), near, hy, 3);
+    expect([...shown].sort()).toEqual([1, 3, 4]);
+  });
+  it('the tuned max_full keeps the nearest ones when more models are near', () => {
+    const n = tuning.models.maxFull;
+    // n + 2 models within near_m, farther with the index: the first n win.
+    const dists = Array.from({ length: n + 2 }, (_, i) => 10 + i * 20);
+    const shown = fullModels(dists, new Set(), near, hy, n);
+    expect([...shown].sort((a, b) => a - b)).toEqual(Array.from({ length: n }, (_, i) => i));
   });
 });
 

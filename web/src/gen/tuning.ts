@@ -6000,7 +6000,7 @@ export class TuningModels {
   nearM: number;
   /** switch back to footprints only beyond near_m + this */
   hysteresisM: number;
-  /** W: models drawn at once, the nearest win */
+  /** W: models drawn at once, the nearest win (v8: every model near Old Town Square) */
   maxFull: number;
   roofPlanMaxPolys: number;
   /** citypack: vertex weld */

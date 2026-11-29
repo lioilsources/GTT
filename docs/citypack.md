@@ -26,7 +26,7 @@ Cache nesleduje změny konfigurace: po úpravě `city.yaml`, `tuning.yaml` (ší
 | `zones` | pěší segmenty a náměstí − koridory silnic → `zones_ground.jsonl`, `zones_barriers.jsonl` | Pěší zóny a sloupky (`specs/zones.md`): pásy `zones.street_width_m` kolem segmentů `pedestrian` a pěší náměstí, které protínají, bez koridorů silnic (+ `zones.gap_margin_m`). Hranice zóny bez hranice oblasti = zábrana (`Chunk.barriers`). |
 | `trams` | segmenty `rail`/`tram` → `trams.pb` | Koleje jako vlastní obousměrný graf (rozdělení v konektorech, ořez oblastí, největší komponenta, bez slepých vleček kratších než `trams.min_track_m`). Zastávky se generují po úsecích mezi výhybkami (`specs/trams.md`). Město bez tramvají má prázdný graf. |
 | `landmarks`, `spots` | YAML → `landmarks.pb`, `spots.pb` | Památka = nejbližší budova do 40 m od bodu (nebo `overture_id`). Spoty se přichytí na nejbližší ponechanou silnici. |
-| `models` | `models.yaml` + CityGML v `raw/models/` → `models.pb` | M7 (`specs/models.md`): budovy zdroje ve výběru památky, převod souřadnic polynomem proloženým PROJ, čištění, rozpočet trojúhelníků, části s patou na terénu, střešní plán, náhled `preview/models/<id>.png`. `pack` doplní `replaces` a atribuci, `validate` hlídá rozpočty a patu. Mosty (v3) z IPR „Mosty 3D“ (`raw/models/mosty_shp/`, `models.yaml` `bridges`); `pack` ořízne most o silnice pod ním. Tokio (v5) z PLATEAU, souřadnice JGD2011 zeměpisné bez PROJ, jen LOD2. New York (v6) z NYC OTI 3-D Building Model, EPSG:2263, výšky ze stop na metry, `drop`. Bez `models.yaml` krok nic nedělá. |
+| `models` | `models.yaml` + CityGML v `raw/models/` → `models.pb` | M7 (`specs/models.md`): budovy zdroje ve výběru památky, převod souřadnic polynomem proloženým PROJ, čištění, rozpočet trojúhelníků, části s patou na terénu, střešní plán, náhled `preview/models/<id>.png`. `pack` doplní `replaces` a atribuci, `validate` hlídá rozpočty a patu. Mosty (v3) z IPR „Mosty 3D“ (`raw/models/mosty_shp/`, `models.yaml` `bridges`); `pack` ořízne most o silnice pod ním. Tokio (v5) z PLATEAU, souřadnice JGD2011 zeměpisné bez PROJ, jen LOD2. New York (v6) z NYC OTI 3-D Building Model, EPSG:2263, výšky ze stop na metry, `drop`. Moskva (v7) ručně: `source: manual`, parametrické tvary z `models.yaml`, půdorysy `from` ze surových vrstev Overture, bez souborů v `raw/models/`. Bez `models.yaml` krok nic nedělá. |
 | `pack` | → `app/assets/cities/<city>/` | `manifest.pb`, `graph.pb`, `chunks/{x}_{y}.pb`, `landmarks.pb`, `spots.pb`; vše gzip protobuf, souřadnice v decimetrech. Střechy a země předtriangulované (earcut). Deterministický: kanonické prstence, úplné řazení, bez času buildu – stejný vstup dá stejné bajty. |
 | `validate` | hotový balíček | Souvislý graf, mosty a tunely napojené na obou koncích, trasa ze startu ke každému spotu (po ponechaných silnicích, s jednosměrkami), žádná budova na ose silnice, žádné sloupky přes osu silnice, limit velikosti chunku, každá hero památka má budovu. S terénem navíc: výšky uzlů a konců hran souhlasí, žádná hrana (mimo `stairs`) nad `terrain.max_grade` (tolerance clampu se počítá na každý úsek profilu), int16 bez saturace, mosty nad vodou a silnicí aspoň `terrain.pipeline.bridge_min_clear_m` (pod plnou světlostí `terrain.bridge.clear_*` jen varování; u nájezdu mostu, blíž než `clear_road_m / bridge.max_grade` od místa, kde most dosedá, jen varování), okraj silnice na terénu do `road_gap_max_m` u aspoň 1 − `road_gap_share` vzorků (vzorek, kde je do úhlopříčky mřížky jiná silnice v jiné výšce, se nepočítá: conform dá bod mřížky nejbližší silnici). S přírodou: stromy mimo vozovku, budovy a vodu, limit stromů na chunk, velká voda má jméno. |
 | `lod` | `terrain.bin` + budovy + zeleň → `lod/{x}_{y}.pb` | Vzdálený prstenec: terén po `terrain.lod.grid_m`, budovy sloučené po blocích, les a park jako hmoty, voda jedním povrchem; dlaždice = `terrain.lod.chunks`² chunků. |
@@ -334,3 +334,32 @@ mosty ne (Brooklyn Bridge v DA19 chybí, jen dva nízké objekty u brooklynskéh
 Svobody ano (DA19, BIN 1000002, podstavec s hvězdicí Fort Wood), ale leží mimo oblast balíčku.
 Snímkování 2014: novější stavby chybí a staveniště jsou ve stavu 2014 (u One WTC 10m objekt pod
 týmž BIN, `drop`).
+
+### Moskva – ruční modely (H6, 2026-11-28)
+
+**Zdroj:** otevřený úřední 3D model Moskvy **není**. Portál data.mos.ru 3D modely budov nevydává
+(jen registry a seznamy pod CC BY 4.0); městský „digitální dvojník“ a 3D modely AGR pro stavebníky
+(portál „StroimProsto“) otevřená data nejsou. Jediný otevřený 3D zdroj jsou **části budov OSM**
+(`building:part`, `roof:shape`, `min_height`, `roof:colour`), které Overture přebírá do vrstvy
+`building_part` (ODbL 1.0): v okolí Rudého náměstí 687 částí, tvary `onion`, `dome`, `pyramidal`,
+`hipped`, `gabled`. Kvalita kolísá: chrám Vasila Blaženého je v OSM složený z desítek 0,5m disků
+na kupoli (231 částí, jako model by přetekl rozpočet), Kreml má věže z několika pater, GUM a
+Historické muzeum hrubé bloky. Plán (kap. 4.1, H6, K7) proto platí: Overture části + ruční popis,
+nejvýš šest památek ručně.
+
+**ODbL:** balíčky jsou už teď odvozená databáze pod ODbL (`NOTICE`), protože budovy, silnice a
+voda jdou z Overture/OSM. Ruční modely z části budov přebírají půdorysy (`from`) a změřené polohy
+a výšky; jsou tedy součást téže odvozené databáze a šíří se pod ODbL s atribucí „© OpenStreetMap
+contributors“ (řádek v manifestu). Share-alike se týká databáze (balíčku), ne kódu ani her
+vykreslených z ní (Produced Work, stačí atribuce). V gitu (`models.yaml`) jsou jen id objektů
+Overture a pár desítek změřených čísel (nepodstatný výňatek); prstence se čtou při buildu ze
+surových vrstev v `run/citypack/moscow/raw/` a v gitu nejsou.
+
+V manifestu: „3D model: hand-built shapes after public dimensions; footprints © OpenStreetMap
+contributors (ODbL) via Overture Maps“.
+
+**Build:** žádné stažení navíc (`raw/building.parquet`, `raw/building_part.parquet` z kroku
+`fetch`): `run/bin/citypack -force models moscow && run/bin/citypack pack moscow && run/bin/citypack validate moscow`.
+Neznámé id v `from` je chyba kroku (Overture id se mezi vydáními mohou změnit: při novém
+`overture_release` zkontrolovat).
+

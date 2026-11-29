@@ -161,13 +161,56 @@ type ModelConfig struct {
 		File string  `yaml:"file"` // v3: IPR "Mosty 3D" shapefile (polygonZ) in raw/models/
 		IDs  []int64 `yaml:"ids"`  // ID_BUD of the bridges in the model
 	} `yaml:"bridges"`
-	Manual string `yaml:"manual"`
+	// v7: hand-built parametric shapes (source `manual`, specs/models.md "Ruční modely").
+	Manual *ManualModel `yaml:"manual"`
 	// v4: role overrides of one part of a source building (IPR parts have no gml:id): the part
 	// whose footprint box is the smallest one containing `at` (lon, lat).
 	Parts []PartRole `yaml:"parts"`
 	// v6: lon, lat rings; a source polygon whose vertex mean lies inside one is dropped (NYC buildings are
 	// one object per BIN without parts: a stale annex of the 2014 survey goes this way).
 	Drop [][][2]float64 `yaml:"drop"`
+}
+
+// ManualModel is models.yaml `manual` (specs/models.md v7): parts of parametric shapes. Shape
+// coordinates are metres from `origin` (lon, lat) in a frame turned `rot` degrees counter-clockwise
+// from east; `from` footprints are Overture rings and stay where they are.
+type ManualModel struct {
+	Origin [2]float64   `yaml:"origin"`
+	Rot    float64      `yaml:"rot"`
+	Parts  []ManualPart `yaml:"parts"`
+}
+
+// ManualPart stands on the terrain by itself (specs/models.md "Pata").
+type ManualPart struct {
+	ID     string        `yaml:"id"`
+	Shapes []ManualShape `yaml:"shapes"`
+}
+
+// ManualShape is one primitive. Footprint: `from` (Overture building or building_part id), `ring`
+// (metres), `size` (rectangle w along the frame's x turned by `rot`, d) or `sides` + `r` (regular
+// polygon, first vertex at `rot`), centred on `at`. Height: from `z` to `z` + `h` above the foot.
+type ManualShape struct {
+	Kind     string       `yaml:"kind"` // prism | pyramid | lathe | gable | hip
+	From     string       `yaml:"from"`
+	Ring     [][2]float64 `yaml:"ring"`
+	At       [2]float64   `yaml:"at"`
+	Size     [2]float64   `yaml:"size"`
+	Sides    int          `yaml:"sides"`
+	R        float64      `yaml:"r"`
+	Rot      float64      `yaml:"rot"`
+	Z        float64      `yaml:"z"`
+	H        float64      `yaml:"h"`
+	Scale    float64      `yaml:"scale"`    // footprint scale about its centroid (0 = 1)
+	Simplify float64      `yaml:"simplify"` // `from` footprint: Douglas–Peucker tolerance, metres
+	Holes    bool         `yaml:"holes"`    // `from` prism: keep the courtyards of the Overture ring
+	Top      float64      `yaml:"top"`      // prism: top ring scale (frustum); pyramid: cut at this scale
+	Across   bool         `yaml:"across"`   // gable, hip: ridge along the short side (a portico pediment)
+	Ridge    float64      `yaml:"ridge"`    // gable, hip: roof height above z + h
+	Profile  string       `yaml:"profile"`  // lathe: onion | dome | helmet
+	Prof     [][2]float64 `yaml:"prof"`     // lathe: own profile, [scale, height fraction] from the bottom up
+	Walls    string       `yaml:"walls"`    // role of the walls (default wall)
+	Roof     string       `yaml:"roof"`     // role of the roof, slopes and lathe (default roof)
+	Stripes  []string     `yaml:"stripes"`  // pyramid, lathe: roles alternating per side
 }
 
 // PartRole is one models.yaml `parts` entry (specs/models.md v4). XY is `at` in local metres,

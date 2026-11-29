@@ -6413,7 +6413,7 @@ class TuningModels {
   /// switch back to footprints only beyond near_m + this
   double hysteresisM;
 
-  /// W: models drawn at once, the nearest win
+  /// W: models drawn at once, the nearest win (v8: every model near Old Town Square)
   int maxFull;
 
   int roofPlanMaxPolys;
