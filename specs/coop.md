@@ -1,9 +1,10 @@
 # Spolu – hraní s dalšími lidmi
 
-**version: 1** · P0 kódování zpráv, město dne, sraz, výsledek dua, otisk stavu (`vectors/coop.json`) ·
-P1 prokládání poloh cizích aut (scénář v S1) · P2 kroužek, jmenovka, šipky, kolo signálů ·
-plán `Prompts/07-METROPOLE_COOP_PLAN.md` (rozhodnutí C1–C13, defaulty K1–K10) · milník M8 ·
-parita F-086…F-089
+**version: 2** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
+otisk stavu (`vectors/coop.json`) · P1 prokládání poloh cizích aut (`scenarios/coop/`) · P2 duch,
+kroužek, jmenovka, šipky, tečky na mapě, kolo signálů · plán `Prompts/07-METROPOLE_COOP_PLAN.md`
+(rozhodnutí C1–C13, defaulty K1–K10) · milník M8 · parita F-086…F-089 · v2 (S1): klient W
+(kapitola „Klient“), op `unwrap`; kódování zpráv beze změny proti v1
 
 ## Účel
 Ve městě jezdí další lidé. Hráč je vidí, dá jim signál bez psaní, pozve je na minihru a potká je
@@ -79,7 +80,7 @@ pevné délky (`Hello.id` 16, `Hello.key` 32, `Join.party` 6, `Block.id` 16, `Pe
   otáčku (0 = sever, po směru hodin), `speed_cms` cm/s, `layer` vrstva silnice, `flags`
   (`POSE_FLAG_*`: skok, klakson, světla, brzda), `status` (jede, stojí, telefon podle
   `specs/pause.md`, minihra s `minigame`), `seq` +1 za polohu, `t_ms` hodiny klienta v ms mod 65536
-  (příjemce je rozbalí podle rozdílu). Malé rozsahy drží polohu v ~25 bajtech (rozpočet dat).
+  (příjemce je rozbalí podle rozdílu, „Hodiny odesílatele“). Malé rozsahy drží polohu v ~25 bajtech (rozpočet dat).
   Server zahodí `heading` nad 1023 a `t_ms` nad 65535. V `Poses` server `seq` nevyplňuje
   (pořadí už zkontroloval, příjemce řadí podle `t_ms`).
 - Server zahodí polohu mimo obdélník oblasti města zvětšený o `bounds_margin_m`, polohu, ze
@@ -92,13 +93,40 @@ pevné délky (`Hello.id` 16, `Hello.key` 32, `Join.party` 6, `Block.id` 16, `Pe
 - Rozpočet dat hráče (plán kap. 9): nejvýš 8 MB za hodinu oběma směry. Měří `coopbots` a
   kouřový test.
 
-## Vykreslení cizího auta (P1, scénář v S1)
+## Vykreslení cizího auta (P1, `scenarios/coop/`)
 Čistá funkce: fronta posledních poloh podle `t_ms` odesílatele, kreslí se v čase
 `teď − interp_ms`, lineárně mezi dvěma sousedními polohami (směr nejkratší cestou). Mezera do
 `extrapolate_ms` se dopočítá ze směru a rychlosti, delší auto zprůhlední, po `fade_after_ms`
 zmizí až do další polohy. Skok přes `jump_m` nejvýš jednou za minutu při 150 ms kolísání a 5 %
 ztrát (rozpočet). Cizí auta jsou duchové: s hráčem se nesrážejí (C5); provoz a chodci je berou
-jako překážku (změna `specs/traffic.md` a `specs/pedestrians.md` ve vlastní verzi v S1).
+jako překážku (`specs/traffic.md` v4, `specs/pedestrians.md` v2). Tramvaje je neberou (přiznaná
+mez S1: tramvaj projede duchem jako hráčem, který stojí mimo koleje).
+
+**Hodiny odesílatele (P0):** `t_ms` je 16bitový. První poloha peera dá `U = t_ms`; každá další
+`U' = U + d`, kde `d = ((t_ms − (U mod 65536) + 32768) mod 65536) − 32768` (mod vždy nezáporný,
+přesně půl rozsahu jde dozadu). `U` je předchozí rozbalená hodnota téhož peera (i u polohy, která
+přišla mimo pořadí). Vektory: op `unwrap`.
+
+**Prokládání (P1):**
+- Odhad posunu hodin: `off = min(off + drift_ms_per_s · dt, příchod − U)` (místní ms); první poloha
+  dá `off = příchod − U`. Kreslí se čas odesílatele `r = teď − off − interp_ms`.
+- Fronta drží polohy seřazené podle `U` (nejvýš `queue_max`, starší pryč); poloha se stejným `U`
+  jako už uložená se zahodí.
+- `r` mezi dvěma polohami: lineárně poloha, směr nejkratší cestou, rychlost. `r` za poslední polohou:
+  posun o `min(r − U_last, extrapolate_ms)` ze směru a rychlosti poslední polohy. `r` před první:
+  první poloha.
+- Průhlednost podle mezery `g = r − U_last`: `1` do `extrapolate_ms`, pak `faded_alpha` (auto stojí
+  na konci dopočtu), od `fade_after_ms` auto zmizí (do další polohy).
+- Vyhlazení oprav: kreslí se `cíl + e`, kde `e` je rozdíl mezi minule nakresleným a novým cílem
+  při skoku cíle; `e` klesá exponenciálně (`correct_rate`, 1/s). Skok cíle nad `snap_m` (přesun,
+  metro, respawn) se nevyhlazuje.
+- **Skok** (rozpočet) = snímek, kdy se nakreslená poloha posune o víc než `jump_m` proti
+  `rychlost · dt`.
+
+**Scénář** `scenarios/coop/interp_jitter.json`: peer jede danou trasu (rovně, zatáčky, rozjezd,
+zastavení) 10 minut, posílá `send_hz`, zpoždění `base_ms` + rovnoměrně 0…`jitter_ms`, ztráta
+`loss` (PRNG `specs/prng.md` se `seed`), kreslí se 60× za sekundu. Metriky: skoky za minutu,
+průměrná a největší chyba nakreslené polohy proti skutečné v čase `teď − interp_ms`.
 
 ## Signály
 `Signal{kind, to, thing}`: `to` = slot příjemce, 0 = všichni do `aoi_m`. Server pustí jeden
@@ -175,16 +203,72 @@ odpověď. `op`: `encode` (`dir: "client" | "server"`, `msg`) → `{hex}`; `city
 `{day, city}`; `meet` (`t`, config `city`, `landmarks`, `meetMin`, `noticeMin`) →
 `{phase, hour, landmark, startS}`; `versus` (`a`, `b`) → `{winner}`; `team` (`a`, `b`, config
 `teamGoal`) → `{stars, bonus}`; `fingerprint` (`state`) → `{canonical, fp}`. `result` je `null`.
-V S0 nahrává referenční implementace `server/coop` (`go run ./cmd/coopvectors`, test hlídá, že je
-soubor aktuální); W je přehraje v S1, F v S6.
+`unwrap` (`prev` = předchozí rozbalená hodnota nebo `null` u první, `t`) → `{t}`. V S0 nahrává
+referenční implementace `server/coop` (`go run ./cmd/coopvectors`, test hlídá, že je soubor
+aktuální); W je přehraje v S1, F v S6.
 
-## Mimo verzi 1
+## Klient (W od S1, F v S6)
+
+**Kdy je Spolu zapnuté:** build má adresu serveru (C12; W `VITE_COOP_SERVER`, F až v S6),
+`coop.enabled`, vypínač v Nastavení (`metropole:coopOn` ≠ `0`), a stránka nemá `?solo`, `?bench`,
+`?demo`, `?gallery`, `?mg`, `?skits` ani `?cars`. Ladicí `?coopsim=N` (jen s `?bench` nebo
+`?debug`) místo serveru pustí N vymyšlených aut stejnou cestou (měření rozpočtu kap. 9).
+Na jednom zařízení drží Spolu jen jedna karta prohlížeče (W Web Locks `metropole-coop`; další
+karty jedou bez Spolu, jinak by se stejné `id` navzájem odpojovalo).
+
+**Spojení:** WebSocket `<server>/v1/ws` (`https` → `wss`) se otevře až po prvním vykresleném
+snímku. Po zavření bez `Refused` zkouší znovu s prodlevou `reconnect_min_s · 2^k` (nejvýš
+`reconnect_max_s`), `k` se nuluje po `Room`. Návrat sítě (`online`) a návrat karty do popředí
+zkusí hned. Chyba spojení se nehlásí do konzole ani na obrazovku; stav ukazuje Nastavení.
+`REFUSE_UPDATE` vypne Spolu do dalšího spuštění (`coopUpdate` jednou), `REFUSE_BAD_KEY`
+vylosuje novou totožnost a zkusí znovu, `REFUSE_FULL` a `REFUSE_RATE` čekají jako výpadek.
+
+**Totožnost:** W `localStorage` `metropole:coop` = JSON `{id, key, name: [adj, noun, num]}` (`id`,
+`key` base64), čtení i zápis v try/catch; bez úložiště nová totožnost na každé načtení (jen v
+paměti). Nové jméno se losuje z `crypto.getRandomValues` rovnoměrně (adj, noun z počtu slov
+v `i18n`, num `1..name_num_max`). Jméno z `Welcome` a `NameSet` se uloží.
+
+**Po `Welcome`:** `Join{city}` (index v `CityId`, bez party v S1). `Room` nahradí seznam peerů,
+`PeerJoin` přidá nebo přepíše slot (přejmenování, nový vzhled), `PeerLeave` ho smaže.
+`Welcome.server_ms` a `Pong.server_ms` dávají čas serveru (posun proti místním hodinám) pro město
+dne a sraz.
+
+**Vlastní poloha:** po `Room` `send_hz`× za sekundu, když `|rychlost| ≥ moving_mps` nebo se změnil
+stav, jinak `idle_send_hz`×. `x_dm`, `y_dm` = `round(m · 10)`, `heading` = `round((π/2 − h) ·
+512 / π) mod 1024` (h = směr ve hře, radiány proti směru hodin od východu), `speed_cms` = podélná
+rychlost · 100, `layer`, `flags` (`BRAKE` při brzdění, `LIGHTS` v noci, `JUMP` ve vzduchu),
+`status`: `PHONE` při pauze (`specs/pause.md`), `MINIGAME` + index při minihře, `STOPPED` pod
+`moving_mps`, jinak `DRIVING`. `t_ms` = místní ms mod 65536. `Look` (car v pořadí `CarId`, paint,
+wheels, decal z `specs/garage.md`) v `Hello` a znovu při změně. `Ping` po `ping_s`.
+
+**Kreslení (P2):**
+- Duch: auto podle `Look` (sprite svého auta s lakem, koly a polepem, není-li v atlasu města,
+  tvar provozu v barvě laku), pod ním kroužek o poloměru `ring_radius_m` v barvě
+  `color.coop.rings[color]` (člen party `color.coop.party`), průhlednost z prokládání; vidět jen
+  ve stejné úrovni jako provoz (tunel / nad zemí).
+- Jmenovka nad autem (`tag_lift_px` nad středem, písmo `tag_px`): jméno (`coopName`) a stav
+  (`coopStatusDriving|Stopped|Phone|Playing`, hra jménem z katalogu), pozadí `color.coop.tagBg`,
+  písmo `tagInk`, stav `tagMuted`. Nejvýš `tags_max` nejbližších, dál než `tag_range_m` bez jmenovky.
+- Šipky na okraji obrazovky (`color.coop.arrow`): nejvýš `arrows_max` peerů mimo obrazovku do
+  `arrows_range_m`, parta první, pak podle vzdálenosti; u šipky vzdálenost v m (`coopMeters`),
+  šipka `arrow_px`, odsazení od okraje `arrow_margin_px`.
+- Mapa v telefonu: tečky z `Dots` v barvě kroužku a jménem; peer s čerstvou polohou z prokládání.
+- Úvodní karta: `specs/firstrun.md` v2. Nastavení v telefonu: vypínač `coopSetting`, jméno
+  (`coopYourName`), `coopNewName` (`Rename`; `REFUSE_RENAME` → `coopRenameLimit`), stav
+  (`coopConnected` s počtem lidí ve městě, `coopConnecting`, `coopOffline`).
+
+**`GET /v1/cities`:** JSON `{serverMs, cityOfDay, cities: [{id, online, meet, meetStartS,
+meetPhase}]}` (CORS `*`). Klient ho čte po prvním snímku s časovým limitem `cities_timeout_s`;
+selhání = karta bez počtů, bez chyby v konzoli.
+
+## Mimo verzi 2
 Zprávy u jednoho stolu (tahy, otisk, kontumace), rekordy, výzvy, cedulky, stopy, sraz s fotkou,
 propojení zařízení a oznámení přijdou s fázemi S3–S6 jako nová pole a zprávy (zpětně
-slučitelné) a vyšší `version` této specifikace.
+slučitelné) a vyšší `version` této specifikace. Cesty (`specs/cities.md`) počty lidí zatím neukazují (S2).
 
 ## Hraniční případy
-- Server nedostupný, Spolu vypnuté, `?solo`: žádné spojení, žádná chyba v konzoli, hra stejná.
+- Server nedostupný, Spolu vypnuté, `?solo`: žádné spojení, žádná chyba v konzoli, hra stejná
+  (W: neúspěšný pokus o spojení zapíše do konzole jen prohlížeč sám jako síťové hlášení, ne hra).
 - Starší klient: `REFUSE_UPDATE`, Spolu vypnuté, hra jede.
 - Plná instance: další instance téhož města; parta drží pohromadě, dokud je místo.
 - Hodiny klienta mimo: město dne a sraz počítá klient z času serveru, jakmile ho zná.

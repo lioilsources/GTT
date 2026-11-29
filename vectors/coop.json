@@ -1,7 +1,7 @@
 {
  "module": "coop",
- "specVersion": 1,
- "$comment": "specs/coop.md v1. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+ "specVersion": 2,
+ "$comment": "specs/coop.md v2. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
  "cases": [
   {
    "name": "encode client hello, join, look",
@@ -1483,6 +1483,146 @@
      "state": {
       "bonus": true,
       "stars": 5
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "unwrap the 16-bit sender clock",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "unwrap",
+      "prev": null,
+      "t": 1000
+     },
+     "state": {
+      "t": 1000
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unwrap",
+      "prev": 1000,
+      "t": 1125
+     },
+     "state": {
+      "t": 1125
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unwrap",
+      "prev": 1125,
+      "t": 1000
+     },
+     "state": {
+      "t": 1000
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unwrap",
+      "prev": 65500,
+      "t": 100
+     },
+     "state": {
+      "t": 65636
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unwrap",
+      "prev": 65636,
+      "t": 65500
+     },
+     "state": {
+      "t": 65500
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unwrap",
+      "prev": 200000,
+      "t": 3000
+     },
+     "state": {
+      "t": 199608
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unwrap",
+      "prev": 200000,
+      "t": 2000
+     },
+     "state": {
+      "t": 198608
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unwrap",
+      "prev": 0,
+      "t": 32768
+     },
+     "state": {
+      "t": -32768
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unwrap",
+      "prev": 0,
+      "t": 32767
+     },
+     "state": {
+      "t": 32767
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unwrap",
+      "prev": 100,
+      "t": 65535
+     },
+     "state": {
+      "t": -1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unwrap",
+      "prev": -100,
+      "t": 65535
+     },
+     "state": {
+      "t": -1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unwrap",
+      "prev": 4294967296,
+      "t": 7
+     },
+     "state": {
+      "t": 4294967303
      }
     }
    ],

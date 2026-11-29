@@ -1,0 +1,19 @@
+{
+  "module": "coop",
+  "name": "interp_jitter",
+  "inputs": [
+    {"t": 0, "duration_s": 600, "loop_s": 60, "send_hz": 8, "fps": 60, "base_ms": 60, "jitter_ms": 150, "loss": 0.05, "seed": 7, "accel_mps2": 4, "speed_mps": 14, "turn_dps": 0},
+    {"t": 8, "speed_mps": 14, "turn_dps": 30},
+    {"t": 11, "speed_mps": 14, "turn_dps": 0},
+    {"t": 18, "speed_mps": 10, "turn_dps": -45},
+    {"t": 20, "speed_mps": 25, "turn_dps": 0},
+    {"t": 34, "speed_mps": 0, "turn_dps": 0},
+    {"t": 44, "speed_mps": 8, "turn_dps": 20},
+    {"t": 53, "speed_mps": 14, "turn_dps": 0}
+  ],
+  "expect": {
+    "jumps_per_min": {"value": 0, "tol": 1},
+    "mean_error_m": {"value": 0.2, "tol": 0.25},
+    "max_error_m": {"value": 0.68, "tol": 1.5}
+  }
+}

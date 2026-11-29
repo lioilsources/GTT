@@ -75,6 +75,38 @@ const (
 	KeepProfileDays   = 365
 	// base32 in the invite link
 	PartyCodeBytes = 6
+	// ---- client S1 (specs/coop.md v2 "Klient", "Prokládání")
+	// below this the own car counts as standing (idle_send_hz, STOPPED)
+	MovingMps = 0.5
+	// poses kept per peer for interpolation
+	QueueMax = 16
+	// the clock offset estimate relaxes up by this, so a slower path is followed
+	DriftMsPerS = 2.0
+	// 1/s, decay of a correction of the drawn pose
+	CorrectRate = 6.0
+	// a target jump above this is a move (metro, respawn): no smoothing
+	SnapM = 30.0
+	// a peer past extrapolate_ms without a pose
+	FadedAlpha = 0.4
+	// ground ring under a peer car
+	RingRadiusM = 3.2
+	RingWidthM  = 0.7
+	// name tag font
+	TagPx = 12
+	// name tag above the car centre
+	TagLiftPx = 30
+	// name tags for the nearest peers
+	TagsMax   = 8
+	TagRangeM = 250.0
+	// edge arrow half size
+	ArrowPx       = 12
+	ArrowMarginPx = 26
+	// peers this close to the player are cars pedestrians dodge (specs/pedestrians.md v2)
+	PedRangeM = 200.0
+	// GET /v1/cities for the intro card, after the first frame
+	CitiesTimeoutS = 4.0
+	// ?coopsim: made-up cars circle the start this far out (measurement only)
+	SimRadiusM = 120.0
 )
 
 // Cities in CityId order; Join.city and the vectors index this list.

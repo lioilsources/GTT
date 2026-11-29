@@ -1,7 +1,8 @@
 # Provoz a semafory
 
-**version: 3** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
-· plán: METROPOLE_PLAN 7.3, M1 bod 2 · parita F-016
+**version: 4** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
+· plán: METROPOLE_PLAN 7.3, M1 bod 2 · parita F-016 (v3), v4 cizí auta Spolu F-087
+(`specs/coop.md` v2, C5)
 
 ## Účel
 
@@ -69,7 +70,9 @@ Bez kandidátů: otočka zpět po `e`, když z `n` po ní lze vyjet, jinak −1 
 
 1. **Překážka vpředu:** nejbližší z (a) hráče ve stejné vrstvě, (b) AI auta ve stejné vrstvě se
    směrem do ±60° od vlastního nebo článku tramvaje ve stejné vrstvě v jakémkoli směru (v3,
-   `specs/trams.md`), (c) stop čáry na konci hrany, když je semafor červený nebo oranžový
+   `specs/trams.md`) nebo cizího auta Spolu ve stejné vrstvě v jakémkoli směru (v4, poloha
+   z prokládání `specs/coop.md`, rozměr jeho auta · `car_scale`; čeká na něj i honící hlídka),
+   (c) stop čáry na konci hrany, když je semafor červený nebo oranžový
    a auto je od čáry dál než `amber_commit_m` (při oranžové). Auto/hráč se počítá, když leží před
    autem do `look_ahead_m` a bočně do `corridor · (pološířka + pološířka)`; mezera = podélná
    vzdálenost minus poloviční délky.
@@ -123,6 +126,9 @@ nejvýš `light_draw_max`. Auta v tunelu jsou vidět jen v tunelu. Bez alokací 
 
 `traffic.cars` (poloha, natočení, rychlost, vrstva), `traffic.onHit(fn)` (auto, rychlost nárazu),
 `traffic.hits` (počet), `traffic.night`, `traffic.addCar(hrana, směr, s, pruh)` (např. policie).
+`traffic.peers` (v4): cizí auta Spolu (`x`, `y`, `heading`, `layer`, `halfLength`, `halfWidth`),
+plní je klient Spolu každý snímek; nejsou to tělesa, nenarážejí, neodstrkují a provoz je neobjíždí
+(jen za nimi čeká). Bez Spolu je seznam prázdný a provoz jede jako ve v3.
 `traffic.solid = false` udělá z hráče ducha (žádné srážky, nárazy ani čekání za ním); nastavuje ho
 autopilot měření D1 (`specs/bench.md`), který auta neobjíždí.
 
@@ -132,3 +138,6 @@ autopilot měření D1 (`specs/bench.md`), který auta neobjíždí.
 - Semafor s jedinou skupinou (všechny přístupy v ose): skupina 1 nemá přístupy, auta čekají jen svou
   červenou.
 - Hráč stojí v pruhu: auto za ním zastaví a čeká (hráče neobjíždí); hráč ho může odtlačit (krok 7).
+- Cizí auto stojí v pruhu (v4): auto za ním čeká, dokud neodjede; odtlačit ho nejde. Cizí auto
+  vjede do auta provozu: nic se nestane (duch), auto provozu jede dál, jen před sebou ho vidí jako
+  překážku.

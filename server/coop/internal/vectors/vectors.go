@@ -43,7 +43,7 @@ type Step struct {
 }
 
 // SpecVersion of specs/coop.md.
-const SpecVersion = 1
+const SpecVersion = 2
 
 // Answer computes the state of one step.
 func Answer(config, action map[string]any) (any, error) {
@@ -66,6 +66,11 @@ func Answer(config, action map[string]any) (any, error) {
 	case "team":
 		s, bonus := rules.Team(score(action["a"]), score(action["b"]), int(num(config["teamGoal"])))
 		return map[string]any{"stars": s, "bonus": bonus}, nil
+	case "unwrap":
+		if action["prev"] == nil {
+			return map[string]any{"t": num(action["t"])}, nil
+		}
+		return map[string]any{"t": rules.Unwrap16(num(action["prev"]), uint32(num(action["t"])))}, nil
 	case "fingerprint":
 		c, err := rules.Canonical(action["state"])
 		if err != nil {

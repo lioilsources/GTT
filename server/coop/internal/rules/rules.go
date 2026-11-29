@@ -63,6 +63,14 @@ func Fnv1a32(b []byte) uint32 {
 	return h
 }
 
+// Unwrap16 extends a 16-bit clock reading t (Pose.t_ms, 0..65535) next to the last unwrapped value
+// prev (specs/coop.md v2 "Hodiny odesílatele"): the nearest value congruent to t mod 65536, a tie
+// (exactly half the range) going backwards. Readings out of order stay out of order.
+func Unwrap16(prev int64, t uint32) int64 {
+	d := (int64(t)-prev%65536+65536+32768)%65536 - 32768
+	return prev + d
+}
+
 // Day is the UTC day number of unix seconds t (floor division).
 func Day(t int64) int64 { return floorDiv(t, 86400) }
 
