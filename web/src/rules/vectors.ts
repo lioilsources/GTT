@@ -50,6 +50,7 @@ import { ShopsRules } from '../shops/rules';
 import { WeatherRules } from '../weather/rules';
 import { GarageRules } from '../garage/rules';
 import { Prng } from './prng';
+import { coopReplayer } from '../coop/rules';
 
 /** One step of a P0 vector: an action and the state after it (DUALSTACK 5.4). */
 export interface VectorStep {
@@ -141,6 +142,8 @@ const rulesReplayer = (make: () => AnyRules): Replayer => (c) =>
 
 export const replayers: Record<string, Replayer> = {
   ...Object.fromEntries(Object.entries(rulesModules).map(([k, make]) => [k, rulesReplayer(make)])),
+  // Spolu (specs/coop.md): queries, not a rules module.
+  coop: (c) => coopReplayer(c),
   prng: (c) => {
     const r = new Prng(c.seed);
     return c.steps.map(({ action }) => {

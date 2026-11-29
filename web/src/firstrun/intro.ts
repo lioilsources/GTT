@@ -49,6 +49,14 @@ export interface IntroDeps {
   current: string;
   /** Called once when the card closes: null = stay, else the chosen other city. */
   onClose: (city: string | null) => void;
+  /** Spolu on this page (specs/firstrun.md v2): the line, the city of the day and late counts. */
+  coop?: {
+    line: string;
+    cityOfDay: string;
+    dayLabel: string;
+    countLabel: (n: number) => string;
+    onCounts: (fill: (counts: Record<string, number>, cityOfDay: string) => void) => void;
+  } | null;
 }
 
 /** Shows the card; returns a function that closes it as if staying. */
@@ -66,6 +74,12 @@ export function showIntro(d: IntroDeps): () => void {
     p.textContent = d.t(k);
     box.append(p);
   }
+  if (d.coop) {
+    const p = document.createElement('p');
+    p.className = 'intro-coop';
+    p.textContent = d.coop.line;
+    box.append(p);
+  }
   const ch = document.createElement('h3');
   ch.textContent = d.t('introCity');
   box.append(ch);
@@ -78,16 +92,43 @@ export function showIntro(d: IntroDeps): () => void {
     card.remove();
     d.onClose(city);
   };
+  const notes = new Map<string, HTMLElement>();
   for (const id of d.cities) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = d.names[id] ?? id;
+    const name = document.createElement('span');
+    name.textContent = d.names[id] ?? id;
+    b.append(name);
     b.dataset.city = id;
     if (id === d.current) b.classList.add('current');
+    if (d.coop) {
+      const note = document.createElement('small');
+      note.className = 'intro-note';
+      b.append(note);
+      notes.set(id, note);
+    }
     b.addEventListener('click', () => close(id === d.current ? null : id));
     row.append(b);
   }
   box.append(row);
+  if (d.coop) {
+    const c = d.coop;
+    const mark = (day: string, counts: Record<string, number>): void => {
+      for (const [id, note] of notes) {
+        const parts: string[] = [];
+        if (id === day) parts.push(c.dayLabel);
+        if ((counts[id] ?? 0) > 0) parts.push(c.countLabel(counts[id]!));
+        note.textContent = parts.join(' · ');
+        note.hidden = parts.length === 0;
+        note.parentElement?.classList.toggle('day', id === day);
+      }
+    };
+    mark(c.cityOfDay, {});
+    // Counts arrive after the first frame; once the card is closed they are dropped.
+    c.onCounts((counts, day) => {
+      if (!closed) mark(day, counts);
+    });
+  }
   const go = document.createElement('button');
   go.type = 'button';
   go.className = 'intro-go';

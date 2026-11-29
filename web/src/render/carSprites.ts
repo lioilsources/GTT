@@ -155,8 +155,9 @@ class Section {
   }
 }
 
-export type SectionId = 'player' | 'parked' | 'traffic' | 'police';
-const SECTIONS: SectionId[] = ['parked', 'traffic', 'police', 'player'];
+/** `peers` = cars of other people (Spolu, specs/coop.md). */
+export type SectionId = 'player' | 'parked' | 'traffic' | 'police' | 'peers';
+const SECTIONS: SectionId[] = ['parked', 'traffic', 'police', 'peers', 'player'];
 
 interface Entry {
   sprite: CarSprite;

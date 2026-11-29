@@ -52,3 +52,19 @@
   color: var(--color-ui-background);
   font-weight: 700;
 }
+.intro-cities button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.intro-cities .intro-note {
+  font-size: 0.75em;
+  color: var(--color-ui-text-muted);
+}
+.intro-cities button.day {
+  box-shadow: 0 0 0 2px var(--color-coop-party);
+}
+.intro-box .intro-coop {
+  color: var(--color-ui-text-muted);
+}

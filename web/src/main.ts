@@ -55,6 +55,8 @@ import { readCameraMode, TwoFingerTap, writeCameraMode, type CameraMode } from '
 import { registerPhoneApp } from './phone';
 import { h } from './minigames/dom';
 import { AppIconChoice, appIconLinks, appIconSection } from './appicon';
+import { installCoop } from './coop';
+import type { CarPose } from './peds/pedestrians';
 import './appicon/appicon.css';
 
 const params = new URLSearchParams(location.search);
@@ -315,7 +317,8 @@ async function main(): Promise<void> {
     } }, names[i]!));
     // App icon mode under the camera rows (specs/appicon.md "Výběr ve hře").
     host.append(h('div.taxi-app', {}, ...rows), appIconSection(appIcon, t));
-    return () => {};
+    // Spolu switch, name and state (specs/coop.md v2 "Klient"); nothing without Spolu.
+    return coop.settings(host);
   });
 
   const size = { w: 1, h: 1 };
@@ -422,12 +425,19 @@ async function main(): Promise<void> {
   // Weather (specs/weather.md): random seed per start, starts clear; ?weather= sets a kind.
   const weather = installWeather({ cityId, tuning, t, drive, view, hud: $('hud'), params });
   installTravel({ cityId, tuning, t, phone, tracker: passport.tracker, store: loop.store, save: () => loop.save(), onSwitch: () => booths.clear() });
-  // First run intro card (specs/firstrun.md): controls and the city choice, once per device.
   const store = introStore();
+  // Spolu (specs/coop.md v2, M8-S1): other people's cars as ghosts; off without a server address,
+  // with ?solo, ?bench, ?demo… The socket opens only after the first frame.
+  let pausedNow = false;
+  const coop = installCoop({
+    params, tuning, t, cityId, drive, view, phone, specs: cars, store,
+    paused: () => pausedNow, playing: () => loop.playing, night: () => night, look: () => view.looks?.driven() ?? null,
+  });
+  // First run intro card (specs/firstrun.md): controls and the city choice, once per device.
   if (shouldShowIntro(params, store)) {
     const release = overlays.open('intro');
     showIntro({
-      parent: document.body, t, cities: cityIdValues, names: cityIdNames, current: cityId,
+      parent: document.body, t, cities: cityIdValues, names: cityIdNames, current: cityId, coop: coop.intro(),
       onClose: (target) => {
         rememberIntro(store);
         release();
@@ -479,12 +489,18 @@ async function main(): Promise<void> {
   // Pause under overlays (specs/pause.md): the world steps with 0 while one is open.
   const gate = new PauseGate(overlays);
   let last = performance.now();
+  const pedCars: CarPose[] = [];
   engine.runRenderLoop(() => {
     const now = performance.now();
     const dt = Math.min((now - last) / 1000, 0.1);
     last = now;
+    // Spolu keeps its socket and the own pose (status "hraje …") during minigames too.
+    pausedNow = gate.paused;
+    coop.update(now, dt);
     if (loop.busy) return; // minigame up: the world neither steps nor renders (DUALSTACK 6.5)
     if (firstFrameMs === 0) firstFrameMs = now;
+    // The first frame is on screen from the previous iteration on: only now Spolu may connect.
+    else coop.firstFrame(now);
     // Paused: no step, no game clock, input dropped; on resume the controls start from zero.
     const stepDt = gate.frame(dt, pilot ? null : drive.input, () => {
       scheme = createScheme(scheme.id, tuning.controls);
@@ -524,7 +540,11 @@ async function main(): Promise<void> {
     view.chaseSuspended = framing;
     if (!framing) view.rig.follow(c.x, c.y, c.heading, c.speed, dt, tuning, c.forwardSpeed < -0.5);
     streamer.update(c.x, c.y, c.heading, now);
-    peds.update(stepDt, [carPose(c)], view.rig.visibleRadius(size.w, size.h, tuning), night);
+    // Pedestrians dodge the player and peer ghosts (specs/pedestrians.md v2).
+    pedCars.length = 0;
+    pedCars.push(carPose(c));
+    coop.pedCars(pedCars);
+    peds.update(stepDt, pedCars, view.rig.visibleRadius(size.w, size.h, tuning), night);
     pedView.update(peds);
     trafficView?.update(view.rig.x, view.rig.y, view.rig.visibleRadius(size.w, size.h, tuning), c.layer);
     tramView?.update(c.layer);
@@ -696,6 +716,8 @@ async function main(): Promise<void> {
     drift.draw(ctx, size.w, size.h);
     sprint.draw(ctx, size.w, size.h);
     drawPedBubbles(ctx, peds, rig, size, tuning, t('pedestrianBubble'));
+    // Peer name tags and edge arrows (specs/coop.md v2 "Kreslení").
+    coop.draw(ctx, size.w, size.h);
     // Camera icons, crosshair, frame and flash above the world labels (specs/photo.md).
     photo.draw(ctx, size.w, size.h);
     controlHints();
@@ -770,7 +792,7 @@ async function main(): Promise<void> {
   }
   if (import.meta.env.DEV || params.has('debug')) {
     (window as unknown as Record<string, unknown>)['metro'] = {
-      engine, view, drive, fleet, city, tuning, frameTimes, pilot, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow,
+      engine, view, drive, fleet, city, tuning, frameTimes, pilot, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop,
       timing: () => ({ firstFrameMs, loadMs }),
       setCamera,
       appIcon,

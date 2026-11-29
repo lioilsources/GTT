@@ -66,6 +66,8 @@ export interface LoopApi {
   worldGames: Partial<Record<MinigameId, WorldMinigame>>;
   /** True while a world minigame (Taxi) runs. */
   readonly inWorldGame: boolean;
+  /** The minigame being played (full-screen or in the world), or null; Spolu shows it (specs/coop.md). */
+  readonly playing: MinigameId | null;
   /** A context button with priority ("Zvednout", specs/booths.md): while true, "Hrát" hides. */
   yieldTo: (() => boolean) | null;
   /** Metro stations of the loaded save (specs/travel.md); the travel module `load`s them. */
@@ -191,6 +193,7 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
 
   // ---------- minigame
   let busy = false;
+  let playingId: MinigameId | null = null;
   const mgName = (id: string): string => t(`mg_${id}` as MessageKey);
   const inWorldGame = (): boolean => Object.values(api.worldGames).some((g) => g?.active);
 
@@ -266,7 +269,9 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
     playBtn.hidden = true;
     const host = h('div', { id: 'minigames', className: 'loop-host' });
     document.body.append(host);
+    playingId = id;
     const unmount = game.mount(host, ctx, (r: MinigameResult) => {
+      playingId = null;
       unmount();
       host.remove();
       release();
@@ -328,6 +333,11 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
     worldGames: {},
     get inWorldGame() {
       return inWorldGame();
+    },
+    get playing() {
+      if (playingId) return playingId;
+      for (const [id, g] of Object.entries(api.worldGames)) if (g?.active) return id as MinigameId;
+      return null;
     },
     yieldTo: null,
     get savedStations() {

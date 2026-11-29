@@ -13,6 +13,7 @@
     "test": "vitest run",
     "record": "tsx scripts/record.ts",
     "smoke": "tsx scripts/smoke.ts",
+    "smoke:coop": "tsx scripts/coopSmoke.ts",
     "icons": "python3 scripts/icons.py"
   },
   "dependencies": {

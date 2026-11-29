@@ -14,8 +14,8 @@ export interface MapViewEnv {
   player: () => { x: number; y: number; heading: number };
   route: () => number[];
   target: () => string | null;
-  /** Extra points (metres, colour) drawn over the spots, e.g. a ringing booth (specs/booths.md). */
-  extra?: () => Array<{ x: number; y: number; color: string }>;
+  /** Extra points (metres, colour, optional name) over the spots, e.g. a ringing booth (specs/booths.md) or a peer (specs/coop.md). */
+  extra?: () => Array<{ x: number; y: number; color: string; label?: string }>;
   /** Water, parks and their names (specs/nature.md "mapa v telefonu"); absent without nature. */
   nature?: MapNatureSource | null;
 }
@@ -182,6 +182,15 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
       ctx.beginPath();
       ctx.arc(sx(e.x), sy(e.y), env.phone.mapSpotPx * 1.6, 0, 2 * Math.PI);
       ctx.fill();
+      if (e.label) {
+        ctx.font = '600 10px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.strokeStyle = tokens.colorPhoneMapLand;
+        ctx.lineWidth = 3;
+        ctx.strokeText(e.label, sx(e.x) + env.phone.mapSpotPx * 2.2, sy(e.y));
+        ctx.fillText(e.label, sx(e.x) + env.phone.mapSpotPx * 2.2, sy(e.y));
+      }
     }
     const p = env.player(), pr = env.phone.mapPlayerPx;
     ctx.save();
