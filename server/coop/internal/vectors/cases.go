@@ -1,0 +1,156 @@
+package vectors
+
+import (
+	"encoding/base64"
+	"time"
+
+	"coop/internal/shared"
+)
+
+func act(op string, kv ...any) map[string]any {
+	m := map[string]any{"by": "player", "op": op}
+	for i := 0; i+1 < len(kv); i += 2 {
+		m[kv[i].(string)] = kv[i+1]
+	}
+	return m
+}
+
+func steps(actions ...map[string]any) []Step {
+	out := make([]Step, len(actions))
+	for i, a := range actions {
+		out[i] = Step{Action: a}
+	}
+	return out
+}
+
+func b64(n, start int) string {
+	b := make([]byte, n)
+	for i := range b {
+		b[i] = byte(start + i*7)
+	}
+	return base64.StdEncoding.EncodeToString(b)
+}
+
+func unix(y int, mo time.Month, d, h, mi, s int) int64 {
+	return time.Date(y, mo, d, h, mi, s, 0, time.UTC).Unix()
+}
+
+func client(msg map[string]any) map[string]any { return act("encode", "dir", "client", "msg", msg) }
+func server(msg map[string]any) map[string]any { return act("encode", "dir", "server", "msg", msg) }
+
+type obj = map[string]any
+type arr = []any
+
+// Cases is the input of vectors/coop.json; Record fills the states.
+func Cases() *File {
+	cities := make(arr, len(shared.Cities))
+	for i, c := range shared.Cities {
+		cities[i] = c.ID
+	}
+	sc := func(stars, score, ms int, aborted bool) obj {
+		return obj{"stars": stars, "score": score, "ms": ms, "aborted": aborted}
+	}
+	meet := func(city string) obj {
+		return obj{"city": city, "landmarks": meetCandidates(city), "meetMin": shared.MeetMin, "noticeMin": shared.MeetNoticeMin}
+	}
+	// Prague has 20 candidates: hours 20·k−1 and 20·k sit on a block edge.
+	edge := int64(495000) * 3600 // a multiple of 20 hours (2026-06-20 00:00 UTC + 0)
+	return &File{
+		Module:      "coop",
+		SpecVersion: SpecVersion,
+		Comment:     "specs/coop.md v1. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+		Cases: []Case{
+			{Name: "encode client hello, join, look", Config: obj{}, Steps: steps(
+				client(obj{"hello": obj{"protocol": 1, "id": b64(16, 1), "key": b64(32, 3), "name": obj{"adj": 3, "noun": 7, "num": 42}, "look": obj{"car": 2, "paint": 1, "wheels": 0, "decal": 5}}}),
+				client(obj{"join": obj{"city": 1}}),
+				client(obj{"join": obj{"city": 3, "party": b64(6, 9)}}),
+				client(obj{"look": obj{"car": 17, "paint": 3, "wheels": 2, "decal": 0}}),
+			)},
+			{Name: "encode client poses", Config: obj{}, Steps: steps(
+				client(obj{"pose": obj{}}),
+				client(obj{"pose": obj{"seq": 1, "tMs": 1000, "xDm": 120, "yDm": 340, "heading": 16384, "speedCms": 1400}}),
+				client(obj{"pose": obj{"seq": 4294967295, "tMs": 4000000000, "xDm": -123456, "yDm": -7, "heading": 65535, "speedCms": -250, "layer": -1, "flags": 6, "status": "STATUS_MINIGAME", "minigame": 12}}),
+				client(obj{"pose": obj{"seq": 77, "xDm": 2147483647, "yDm": -2147483648, "layer": 1, "flags": 15, "status": "STATUS_PHONE"}}),
+			)},
+			{Name: "encode client signals and the rest", Config: obj{}, Steps: steps(
+				client(obj{"signal": obj{"kind": "SIGNAL_HELLO"}}),
+				client(obj{"signal": obj{"kind": "SIGNAL_INVITE_GAME", "to": 3, "thing": obj{"kind": "THING_SPOT", "index": 9}}}),
+				client(obj{"signal": obj{"kind": "SIGNAL_INVITE_CONVOY", "thing": obj{"kind": "THING_DISTRICT", "index": 0}}}),
+				client(obj{"signal": obj{"kind": "SIGNAL_ACCEPT", "to": 12}}),
+				client(obj{"ping": obj{"tMs": 99}}),
+				client(obj{"block": obj{"id": b64(16, 40), "on": true}}),
+				client(obj{"partyNew": obj{}}),
+				client(obj{"rename": obj{"name": obj{"adj": 31, "noun": 0, "num": 99}}}),
+			)},
+			{Name: "encode server messages", Config: obj{}, Steps: steps(
+				server(obj{"welcome": obj{"protocol": 1, "serverMs": "1795996800123", "name": obj{"adj": 0, "noun": 1, "num": 7}}}),
+				server(obj{"room": obj{"city": 1, "instance": 0, "slot": 2, "peers": arr{
+					obj{"slot": 1, "id": b64(16, 5), "name": obj{"adj": 4, "noun": 9, "num": 13}, "look": obj{"car": 1}, "color": 3, "party": true},
+				}}}),
+				server(obj{"peerLeave": obj{"slot": 5}}),
+				server(obj{"poses": obj{"serverMs": "1795996800250", "poses": arr{
+					obj{"slot": 1, "pose": obj{"seq": 10, "tMs": 5000, "xDm": -500, "yDm": 800, "heading": 100, "speedCms": 900}},
+					obj{"slot": 7, "pose": obj{"seq": 3, "xDm": 0, "yDm": 0, "status": "STATUS_STOPPED"}},
+				}}}),
+				server(obj{"dots": obj{"dots": arr{obj{"slot": 1, "xDm": 10, "yDm": -10}, obj{"slot": 2, "xDm": -30000, "yDm": 45000}}}}),
+				server(obj{"signal": obj{"from": 4, "signal": obj{"kind": "SIGNAL_INVITE_MEET", "thing": obj{"kind": "THING_LANDMARK", "index": 2}}}}),
+				server(obj{"pong": obj{"tMs": 99, "serverMs": "1795996800999"}}),
+				server(obj{"refused": obj{"reason": "REFUSE_UPDATE"}}),
+				server(obj{"partyCode": obj{"code": b64(6, 9)}}),
+				server(obj{"nameSet": obj{"name": obj{"adj": 2, "noun": 3, "num": 1}}}),
+			)},
+			{Name: "city of the day", Config: obj{"cities": cities}, Steps: steps(
+				act("cityOfDay", "t", 0),
+				act("cityOfDay", "t", unix(2026, 11, 29, 0, 0, 0)),
+				act("cityOfDay", "t", unix(2026, 11, 29, 23, 59, 59)),
+				act("cityOfDay", "t", unix(2026, 11, 30, 0, 0, 0)),
+				act("cityOfDay", "t", unix(2026, 12, 1, 12, 0, 0)),
+				act("cityOfDay", "t", unix(2026, 12, 2, 6, 30, 0)),
+				act("cityOfDay", "t", unix(2027, 1, 1, 0, 0, 0)),
+			)},
+			{Name: "meetup phases in Prague", Config: meet("prague"), Steps: steps(
+				act("meet", "t", unix(2026, 11, 29, 20, 0, 0)),
+				act("meet", "t", unix(2026, 11, 29, 20, 9, 59)),
+				act("meet", "t", unix(2026, 11, 29, 20, 10, 0)),
+				act("meet", "t", unix(2026, 11, 29, 20, 54, 59)),
+				act("meet", "t", unix(2026, 11, 29, 20, 55, 0)),
+				act("meet", "t", unix(2026, 11, 29, 20, 59, 59)),
+				act("meet", "t", unix(2026, 11, 29, 21, 0, 0)),
+			)},
+			{Name: "meetup over a block edge in Prague", Config: meet("prague"), Steps: steps(
+				act("meet", "t", edge-3*3600), act("meet", "t", edge-2*3600), act("meet", "t", edge-3600),
+				act("meet", "t", edge), act("meet", "t", edge+3600), act("meet", "t", edge+2*3600),
+				act("meet", "t", edge+19*3600), act("meet", "t", edge+20*3600),
+			)},
+			{Name: "meetup day in New York", Config: meet("nyc"), Steps: func() []Step {
+				var a []map[string]any
+				for h := 0; h < 24; h++ {
+					a = append(a, act("meet", "t", unix(2026, 12, 24, h, 2, 0)))
+				}
+				return steps(a...)
+			}()},
+			{Name: "duo versus", Config: obj{}, Steps: steps(
+				act("versus", "a", sc(3, 100, 60000, false), "b", sc(2, 900, 30000, false)),
+				act("versus", "a", sc(2, 100, 60000, false), "b", sc(2, 120, 90000, false)),
+				act("versus", "a", sc(2, 120, 50000, false), "b", sc(2, 120, 51000, false)),
+				act("versus", "a", sc(1, -5, 1000, false), "b", sc(1, -5, 1000, false)),
+				act("versus", "a", sc(3, 999, 1, true), "b", sc(0, 0, 600000, false)),
+				act("versus", "a", sc(0, 0, 0, true), "b", sc(0, 0, 0, true)),
+			)},
+			{Name: "duo team", Config: obj{"teamGoal": shared.DuoTeamGoalStars}, Steps: steps(
+				act("team", "a", sc(2, 10, 1, false), "b", sc(2, 10, 1, false)),
+				act("team", "a", sc(3, 10, 1, false), "b", sc(0, 0, 1, false)),
+				act("team", "a", sc(3, 10, 1, false), "b", sc(3, 0, 1, true)),
+				act("team", "a", sc(3, 10, 1, false), "b", sc(2, 0, 1, false)),
+			)},
+			{Name: "state fingerprint", Config: obj{}, Steps: steps(
+				act("fingerprint", "state", obj{}),
+				act("fingerprint", "state", obj{"turn": "player", "board": arr{0, 1, 2, -1}, "moves": 3}),
+				act("fingerprint", "state", obj{"moves": 3, "board": arr{0, 1, 2, -1}, "turn": "player"}),
+				act("fingerprint", "state", obj{"b": arr{}, "a": nil, "c": true, "d": false, "e": obj{"z": 1, "y": obj{}}}),
+				act("fingerprint", "state", obj{"name": "Žižkov 東京 Москва", "esc": "a\"b\\c\n\t\u0001/<>&"}),
+				act("fingerprint", "state", obj{"big": 4294967295, "neg": -2147483648, "rng": 270369}),
+			)},
+		},
+	}
+}

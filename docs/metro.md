@@ -50,6 +50,8 @@ protoc 36.2, protoc_plugin 25.1.0, protoc-gen-go 1.36.12, @bufbuild/protoc-gen-e
 | `schema/{car,minigame,save}` | `CarSpec`, `Minigame*`, `Save` | `schema.ts` |
 | `schema/npc.schema.json` | `Npc*` (v `schema.g.dart`) | `Npc*` (v `schema.ts`) |
 | `tools/citypack/proto` | `citypack_pb.dart` | `pb/citypack_pb.ts` (+ Go do citypacku) |
+| `server/coop/proto` | `coop_pb.dart` | `pb/coop_pb.ts` (+ Go do `server/coop/internal/pb`) |
+| tuning `coop`, cities, catalog, cars, `i18n/en.json` (`coopAdj_*`, `coopNoun_*`) | – | – (Go `server/coop/internal/shared`, specs/coop.md „Seznamy“) |
 
 Typy v `Tuning` se odvozují z literálů: `25` = int, `25.0` = double. Skupina barev v tokenech s `"$map": true` se
 generuje jako mapa klíč → barva (`Tokens.colorCarPaint[...]`, TS `tokens.colorCarPaint[...]`); auta na ni

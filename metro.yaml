@@ -1,7 +1,8 @@
 # metro configuration (DUALSTACK 3, 5.2). Shared path; changes go through a shared/* branch.
 
 # Path ownership for `metro guard`: a branch may only touch paths of its own session.
-# Everything not listed belongs to SHARED; generated folders belong to SHARED too.
+# Everything not listed belongs to SHARED (also server/coop, the Spolu server, specs/coop.md);
+# generated folders belong to SHARED too.
 owners:
   # The root pubspec is the Flutter workspace: new packages/mg_<id> are added by flutter branches.
   flutter: [app/, packages/, pubspec.yaml, pubspec.lock]

@@ -410,7 +410,7 @@ func Render(root string, f *File, now time.Time) (string, error) {
 func RunTests(root string) (int, int, error) {
 	total, pass := 0, 0
 	add := func(t, p int) { total += t; pass += p }
-	for _, dir := range []string{"tools/metro", "tools/citypack"} {
+	for _, dir := range []string{"tools/metro", "tools/citypack", "server/coop"} {
 		t, p, err := goTests(filepath.Join(root, dir))
 		if err != nil {
 			return 0, 0, err

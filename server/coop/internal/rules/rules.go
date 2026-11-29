@@ -1,0 +1,284 @@
+// Package rules holds the P0 parts of specs/coop.md that every client computes the same way:
+// city of the day, meetup landmark, duo result and the state fingerprint. Message encoding is the
+// fifth P0 part and lives in internal/pb. vectors/coop.json is recorded from this package.
+package rules
+
+import (
+	"bytes"
+	"fmt"
+	"sort"
+	"strconv"
+	"unicode/utf8"
+)
+
+// Prng is the xorshift32 of specs/prng.md.
+type Prng struct{ x uint32 }
+
+// NewPrng seeds with seed mod 2^32; 0 becomes 0x9E3779B9.
+func NewPrng(seed uint64) *Prng {
+	x := uint32(seed)
+	if x == 0 {
+		x = 0x9E3779B9
+	}
+	return &Prng{x: x}
+}
+
+func (p *Prng) NextU32() uint32 {
+	p.x ^= p.x << 13
+	p.x ^= p.x >> 17
+	p.x ^= p.x << 5
+	return p.x
+}
+
+// NextInt draws uniformly from 0..n-1 by rejection (specs/prng.md).
+func (p *Prng) NextInt(n int) int {
+	if n < 1 {
+		panic("NextInt: n < 1")
+	}
+	limit := uint64(1<<32) / uint64(n) * uint64(n)
+	for {
+		r := uint64(p.NextU32())
+		if r < limit {
+			return int(r % uint64(n))
+		}
+	}
+}
+
+// Shuffle is Fisher–Yates from the end (specs/prng.md).
+func (p *Prng) Shuffle(a []int) []int {
+	for i := len(a) - 1; i >= 1; i-- {
+		j := p.NextInt(i + 1)
+		a[i], a[j] = a[j], a[i]
+	}
+	return a
+}
+
+// Fnv1a32 is 32-bit FNV-1a over bytes (offset 2166136261, prime 16777619).
+func Fnv1a32(b []byte) uint32 {
+	h := uint32(2166136261)
+	for _, c := range b {
+		h ^= uint32(c)
+		h *= 16777619
+	}
+	return h
+}
+
+// Day is the UTC day number of unix seconds t (floor division).
+func Day(t int64) int64 { return floorDiv(t, 86400) }
+
+func floorDiv(a, b int64) int64 {
+	q := a / b
+	if (a%b != 0) && ((a < 0) != (b < 0)) {
+		q--
+	}
+	return q
+}
+
+// CityOfDay returns the index into cities of the city of the day: day mod len(cities).
+func CityOfDay(t int64, n int) int {
+	d := Day(t) % int64(n)
+	if d < 0 {
+		d += int64(n)
+	}
+	return int(d)
+}
+
+// MeetOrder is the order of meetup candidates in block b of one city (specs/coop.md "Sraz"):
+// a shuffle of 0..n-1 seeded by b XOR fnv1a32(city); when n ≥ 3 and its first item equals the
+// last item of block b-1, the first two items swap, so no landmark repeats across a block edge.
+func MeetOrder(city string, b int64, n int) []int {
+	order := shuffled(city, b, n)
+	if n >= 3 && order[0] == shuffled(city, b-1, n)[n-1] {
+		order[0], order[1] = order[1], order[0]
+	}
+	return order
+}
+
+func shuffled(city string, b int64, n int) []int {
+	a := make([]int, n)
+	for i := range a {
+		a[i] = i
+	}
+	return NewPrng(uint64(uint32(b)) ^ uint64(Fnv1a32([]byte(city)))).Shuffle(a)
+}
+
+// MeetPick returns the candidate index for hour h (unix seconds / 3600).
+func MeetPick(city string, h int64, n int) int {
+	b := floorDiv(h, int64(n))
+	return MeetOrder(city, b, n)[int(h-b*int64(n))]
+}
+
+// Meet is the meetup state at unix seconds t.
+type Meet struct {
+	Phase  string // "on" (running), "soon" (notice before the hour), "off"
+	Hour   int64  // the hour index of the meetup this state is about
+	Pick   int    // candidate index
+	StartS int64  // Hour * 3600
+}
+
+// MeetAt: minutes 0..meetMin-1 of an hour are "on" for that hour; minutes from 60-noticeMin are
+// "soon" for the next hour; the rest is "off" with the next hour.
+func MeetAt(city string, t int64, n, meetMin, noticeMin int) Meet {
+	h := floorDiv(t, 3600)
+	m := (t - h*3600) / 60
+	var ph string
+	hh := h + 1
+	switch {
+	case m < int64(meetMin):
+		ph, hh = "on", h
+	case m >= int64(60-noticeMin):
+		ph = "soon"
+	default:
+		ph = "off"
+	}
+	return Meet{Phase: ph, Hour: hh, Pick: MeetPick(city, hh, n), StartS: hh * 3600}
+}
+
+// Score is one side of a duo on the same assignment (specs/coop.md "Stejné zadání").
+type Score struct {
+	Stars, Score, Ms int
+	Aborted          bool
+}
+
+// Versus: an aborted game loses to a finished one (both aborted = draw); then more stars, then
+// higher score, then shorter time; all equal = draw. Returns "a", "b" or "draw".
+func Versus(a, b Score) string {
+	switch {
+	case a.Aborted && b.Aborted:
+		return "draw"
+	case a.Aborted:
+		return "b"
+	case b.Aborted:
+		return "a"
+	}
+	for _, d := range []int{a.Stars - b.Stars, a.Score - b.Score, b.Ms - a.Ms} {
+		if d > 0 {
+			return "a"
+		}
+		if d < 0 {
+			return "b"
+		}
+	}
+	return "draw"
+}
+
+// Team: stars add up (an aborted side counts 0); the bonus needs goal stars and no abort.
+func Team(a, b Score, goal int) (stars int, bonus bool) {
+	sa, sb := a.Stars, b.Stars
+	if a.Aborted {
+		sa = 0
+	}
+	if b.Aborted {
+		sb = 0
+	}
+	stars = sa + sb
+	return stars, stars >= goal && !a.Aborted && !b.Aborted
+}
+
+// Canonical writes v (from encoding/json with UseNumber, or Go maps, slices, strings, bools,
+// ints, nil) as canonical JSON: keys sorted by bytes, no whitespace, integers only, strings
+// escaped like JSON.stringify (\" \\ \b \f \n \r \t, other controls as \u00xx, the rest raw).
+func Canonical(v any) ([]byte, error) {
+	var b bytes.Buffer
+	if err := canon(&b, v); err != nil {
+		return nil, err
+	}
+	return b.Bytes(), nil
+}
+
+func canon(b *bytes.Buffer, v any) error {
+	switch x := v.(type) {
+	case nil:
+		b.WriteString("null")
+	case bool:
+		b.WriteString(strconv.FormatBool(x))
+	case int:
+		b.WriteString(strconv.Itoa(x))
+	case int64:
+		b.WriteString(strconv.FormatInt(x, 10))
+	case interface{ Int64() (int64, error) }:
+		n, err := x.Int64()
+		if err != nil {
+			return fmt.Errorf("canonical: not an integer: %v", x)
+		}
+		b.WriteString(strconv.FormatInt(n, 10))
+	case float64:
+		if x != float64(int64(x)) {
+			return fmt.Errorf("canonical: not an integer: %v", x)
+		}
+		b.WriteString(strconv.FormatInt(int64(x), 10))
+	case string:
+		quote(b, x)
+	case []any:
+		b.WriteByte('[')
+		for i, e := range x {
+			if i > 0 {
+				b.WriteByte(',')
+			}
+			if err := canon(b, e); err != nil {
+				return err
+			}
+		}
+		b.WriteByte(']')
+	case map[string]any:
+		keys := make([]string, 0, len(x))
+		for k := range x {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		b.WriteByte('{')
+		for i, k := range keys {
+			if i > 0 {
+				b.WriteByte(',')
+			}
+			quote(b, k)
+			b.WriteByte(':')
+			if err := canon(b, x[k]); err != nil {
+				return err
+			}
+		}
+		b.WriteByte('}')
+	default:
+		return fmt.Errorf("canonical: unsupported %T", v)
+	}
+	return nil
+}
+
+func quote(b *bytes.Buffer, s string) {
+	b.WriteByte('"')
+	for _, r := range s {
+		switch r {
+		case '"':
+			b.WriteString(`\"`)
+		case '\\':
+			b.WriteString(`\\`)
+		case '\b':
+			b.WriteString(`\b`)
+		case '\f':
+			b.WriteString(`\f`)
+		case '\n':
+			b.WriteString(`\n`)
+		case '\r':
+			b.WriteString(`\r`)
+		case '\t':
+			b.WriteString(`\t`)
+		default:
+			if r < 0x20 {
+				fmt.Fprintf(b, `\u%04x`, r)
+			} else {
+				var buf [4]byte
+				b.Write(buf[:utf8.EncodeRune(buf[:], r)])
+			}
+		}
+	}
+	b.WriteByte('"')
+}
+
+// Fingerprint is fnv1a32 of the canonical JSON of a minigame state (specs/coop.md "Otisk stavu").
+func Fingerprint(state any) (uint32, error) {
+	c, err := Canonical(state)
+	if err != nil {
+		return 0, err
+	}
+	return Fnv1a32(c), nil
+}

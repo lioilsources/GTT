@@ -1130,3 +1130,46 @@ models:
   bridge_below_m: 0.3           # validate (v3): … nor this close below it (depth fight with the road)
   ground_float_m: 20.0          # citypack (v4): source ground this high above the lowest is an underside (Žižkov pods), not the foot
   part_box_slack_m: 0.5         # citypack (v4): models.yaml `parts` also take faces of other groups inside the picked box + this
+# Spolu, playing together (specs/coop.md, Prompts/07-METROPOLE_COOP_PLAN.md); colours in
+# design/tokens.json color.coop, texts i18n coop*. The server address is build configuration,
+# never here (C12). server/coop reads this block through metro gen (internal/shared).
+coop:
+  enabled: true                 # a build without a server address has Spolu off anyway
+  protocol: 1                   # Hello.protocol; the server refuses older clients (REFUSE_UPDATE)
+  send_hz: 8                    # own pose per second while moving
+  idle_send_hz: 1               # … while standing still or paused
+  interp_ms: 250                # peers are drawn this far in the past and interpolated
+  extrapolate_ms: 500           # a gap up to this is dead-reckoned from heading and speed
+  fade_after_ms: 2000           # a longer gap makes the car translucent
+  jump_m: 3.0                   # budget (plan ch. 9): a correction above this is a jump
+  aoi_m: 400.0                  # peers within this get each other's poses
+  aoi_full: 8                   # the nearest this many at send_hz, the rest of the area at far_hz
+  far_hz: 1
+  map_every_s: 5                # Dots for the phone map: everyone in the room
+  room_max: 24                  # people in one instance of a city room
+  bounds_margin_m: 300.0        # a pose may be this far outside the city area box
+  max_speed_mps: 80.0           # a pose faster than this is dropped
+  max_msgs_per_s: 24            # per connection, a token bucket of this size and rate
+  max_msg_bytes: 512
+  max_conns_per_ip: 8
+  hello_timeout_s: 10           # the first message must arrive within this
+  idle_timeout_s: 40            # no message for this long closes the socket
+  ping_s: 15                    # client ping interval
+  reconnect_min_s: 1.0          # reconnect backoff doubles from min to max, the game goes on
+  reconnect_max_s: 60.0
+  signal_min_ms: 2000           # one signal per this per sender
+  name_num_max: 99              # name number 1..this
+  rename_per_day: 1             # draws of a new name per UTC day (K6)
+  meet_min: 10                  # meetup on the hour lasts this many minutes
+  meet_notice_min: 5            # the notice comes this many minutes before
+  arrows_max: 3                 # edge arrows to the nearest people (party first)
+  arrows_range_m: 1500.0
+  beam_min_m: 250.0             # W oblique view: light beam over a party member farther than this
+  duo_team_goal_stars: 4        # team mode: the bonus needs this many stars together
+  notes_max: 3                  # signs left by one player at once (S3)
+  trace_s: 180                  # seconds of driving kept per trace (S3)
+  keep_trace_h: 72              # retention (plan ch. 8), purged by the server
+  keep_note_days: 7
+  keep_challenge_days: 7
+  keep_profile_days: 365
+  party_code_bytes: 6           # base32 in the invite link

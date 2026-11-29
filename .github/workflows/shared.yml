@@ -17,6 +17,7 @@ on:
       - 'README.md'
       - 'plans/progress.yaml'
       - 'tools/**'
+      - 'server/**'
       - 'packages/shared_gen/**'
       - 'web/src/gen/**'
       - '.github/**'
@@ -37,6 +38,7 @@ on:
       - 'README.md'
       - 'plans/progress.yaml'
       - 'tools/**'
+      - 'server/**'
       - 'packages/shared_gen/**'
       - 'web/src/gen/**'
       - '.github/**'
@@ -64,3 +66,21 @@ jobs:
         with:
           name: parity
           path: PARITY.md
+
+  # Spolu server (specs/coop.md, docs/coop.md): its own Go module next to tools/, pure Go.
+  coop-server:
+    runs-on: ubuntu-latest
+    env:
+      CGO_ENABLED: '0'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.26'
+          cache-dependency-path: server/*/go.sum
+      - name: vet, test, build
+        working-directory: server/coop
+        run: |
+          go vet ./...
+          go test -count=1 ./...
+          go build ./...
