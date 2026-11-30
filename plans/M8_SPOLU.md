@@ -1,7 +1,7 @@
 # M8 – Spolu (pod-plán)
 
-Plán: `Prompts/07-METROPOLE_COOP_PLAN.md` (C1–C13, defaulty K1–K10). Spec: `specs/coop.md` v4.
-Server: `server/coop`, návod `docs/coop.md`. Parita F-086–F-091 (W `done` za S0–S2, F `todo`, C11: F až v S6).
+Plán: `Prompts/07-METROPOLE_COOP_PLAN.md` (C1–C13, defaulty K1–K10). Spec: `specs/coop.md` v5.
+Server: `server/coop`, návod `docs/coop.md`. Parita F-086–F-092 (W `done` za S0–S3, F `todo`, C11: F až v S6).
 Postup v každé fázi: sdílená vrstva → W → parita, jako u M5. Server běží na JODA za Cloudflare
 Tunnelem (`docs/coop.md`), web na Pages se Spolu; nasazuje se jen na Ol1nův pokyn, zásady soukromí dřív (C13).
 
@@ -10,7 +10,7 @@ Tunnelem (`docs/coop.md`), web na Pages se Spolu; nasazuje se jen na Ol1nův pok
 | S0 | spec, schéma, tuning, barvy, texty, slova, server, coopbots, deploy, měření | hotovo (níže) |
 | S1 | vidím lidi (W), brána K1 se dvěma telefony | W hotovo (níže); čeká na nasazení serveru a bránu K1 |
 | S2 | signály a parta (W) | W hotovo, nasazeno (níže); K1 přeskočena (Ol1n 2026-11-30) |
-| S3 | město žije i o samotě (W) | todo |
+| S3 | město žije i o samotě (W) | W hotovo, nasazeno (níže) |
 | S4 | společné minihry (W), kontrakt v2 | todo |
 | S5 | srazy (W) | todo |
 | S6 | appky (F), odkaz do appky, propojení zařízení, oznámení | todo |
@@ -159,15 +159,61 @@ Data na hráče nerostou: zprávy S2 jsou řídké (signál nejvýš 1 za 2 s, s
 s otevřenou aplikací po `contacts_refresh_s`, `Where` jen při změně čtvrti), poloha se nemění.
 Server navíc drží v SQLite kontakty, souhlasy a party (desítky bajtů na řádek).
 
+## S3 – Město žije i o samotě (W)
+
+Ol1n 2026-11-30: „Pokračuj S3“. PR #364 (shared: coop v5, protokol 3, economy v3, phone v7, server,
+coopbots `-s3`), #365 (zásady soukromí, sloučené před nasazením serveru), #366 (web), tento PR
+(parita W done F-025, F-086, F-092).
+
+| OVĚŘ | Zjištění |
+|---|---|
+| Tabulky ze S0 | `records`, `challenges`, `notes`, `traces` existovaly se sloupci, které S3 stačí (jméno se bere z `players`). Přibylo jen `note_thanks`, `counters` (id cedulky se nikdy neopakuje, `rowid` SQLite by se po smazání poslední cedulky mohlo vrátit) a indexy; test otevře databázi S2 a data zůstanou. |
+| „Rozsah skóre podle katalogu“ | Katalog miniher rozsah skóre nemá (jen `target_min`). Server proto bere `target_min` · `record_ms_factor` jako strop času a obecný `record_score_max`; `metro gen` dává serveru `MinigameTargetMin`. |
+| Stopa a `max_msg_bytes` 512 | Celá stopa (180 s) by měla ~2,5 kB: posílá se po částech `TracePart` každých 15 s (~0,2 kB, rozdíly jako `repeated sint32`, žádné `bytes` – C4 test platí dál). |
+| Nasazení bez výpadku verze | `coop.protocol_min` 2: server S3 bere i klienty S2, zprávy S3 jsou nepovinné. Nasazen server první (stará karta webu hrála dál), pak sloučen web. |
+| `seed` partie | Smyčka W ho dřív nevracela: `LoopOutcome.seed/playedMs` a `LoopApi.seedFor` (výzva se hraje se stejným zadáním). |
+
+**Hotovo:** `Result` po dohrané minihře, rekord dne a místa (hláška), karty výzev nad feedem hostované
+lidmi (kontakty první), „Jedu“ hraje `seed` výzvy a řekne, jestli překonal; cedulky z kola signálů
+(6 šablon + spot s minihrou, památka, fotomísto), u silnice s autorem a stářím, dík krátkým klaksonem
+(+5 oběma přes economy v3, autorovi i později), vlastní cedulky v Nastavení; stopy: nahrávání po
+částech, přehrávání průsvitného auta se jmenovkou „stopa · před 3 h“, vypínač „Nahrávat stopy jízdy“
+(vypnutí smaže stopy na serveru). Lhůty: dotazy berou jen živé řádky, úklid každou hodinu; test
+s podstrčenými hodinami (`internal/hub` `TestAloneSeesBotDataThenItExpires`, `internal/store`).
+
+### Měření (MacBook Apple Silicon)
+
+| Co | Naměřeno | Rozpočet |
+|---|---|---|
+| `smoke:coop` místně (S1+S2+S3) | S2 beze změny; sám ve městě: 3 výzvy, 4 cedulky, 3 stopy z botů, dík +5, vlastní cedulka, vypínač stop, 0 chyb | – |
+| `smoke:coop --s3only` proti `https://lioilsources.github.io/GTT/` a JODA | 2 výzvy, 2 cedulky, 3 stopy, dík +5, 0 chyb | – |
+| Data hráče sám se stopami, jízda 60 s | místně **0,70 MB/h** (s TLS ~1,17), proti nasazenému **0,73 MB/h** (s TLS ~1,23); S2 0,6–1,1 | 8 MB/h |
+| Data dva lidé (S1/S2 část proti nasazenému) | 1,08 MB/h (s TLS ~1,85) | 8 MB/h |
+| Čas snímku p99, `?bench` NYC, Chrome s GPU (120 Hz), 2 běhy | `?coopsim=8`: 9,8 a 9,5 ms; `?coopsim=8&simtraces=3`: 10,1 a 10,3 ms (p50 8,3 ms všude); S1 bez Spolu 10,3 ms | ≤ +5 % s 8 auty |
+
+Stopy jsou 3 auta navíc k osmi lidem: +0,5 ms p99 (~+5 % proti 8 autům, v rozptylu běhů; pod
+hodnotou S1 bez Spolu). Swiftshader v kouřovém testu (8 s, stopy zapnuté / vypnuté) dal místně
+p99 133 / 50 ms a proti nasazenému 66,7 / 66,7 ms – jen kontrola, že běh projde, srovnání je z GPU.
+Server: zápis stopy jednou za 15 s na hráče (nahrazuje řádek), `Traces` nejvýš 3 × ~2,5 kB za 120 s.
+
+**Nasazení 2026-11-30:** po sloučení #364 a #365 JODA `git pull && docker compose --profile tunnel
+up -d --build` (log `coop up protocol 3`, `/healthz` ok, `/v1/cities` ok, svazek zachován), pak
+sloučen #366 a Pages nasadil web `29df816` (protokol 3). V ostré databázi zůstala data testů:
+testovací hráči kouřových testů (A, B, C a pomocné stránky c0) a dva boti (profily vyexpirují
+za rok, kontakt A–B a jejich parta s nimi), 2 výzvy a rekordy Minigolfu na Slovanském ostrově od botů (výzvy a rekord
+dne týden, rekord místa s profilem), 3 cedulky (2 botů, 1 hráče C; týden) a 1 dík, stopy botů
+a testovacích hráčů (72 h). Ručně se nemažou.
+
 ## Rizika a co zbývá
 - Rozpočet dat je těsný jen v plné místnosti na jednom místě; ověřit v kouřovém testu S1 se
   skutečným TLS (odhad +1,4 MB/h za TLS záznamy při ~17 zprávách za sekundu).
 - `/v1/cities` je veřejné a bez spojení; počty lidí po městech nejsou osobní údaj.
-- Zprávy S3–S5 (stůl, rekordy, cedulky, stopy, fotka na srazu) přijdou jako nová pole a vyšší
-  verze specifikace; tabulky v SQLite jsou připravené.
+- Zprávy S4–S5 (stůl, fotka na srazu) přijdou jako nová pole a vyšší verze specifikace.
 - Před nasazením: zásady soukromí a obrazovka O hře jsou v draft PR #352 (C13); `docs/release.md`
   pro story (S6). „Smazat moje údaje“ v Nastavení zatím není (zásady uvádějí e-mail).
 - Tramvaje cizí auta neberou.
-- F klient: parita F-086…F-091 a F-025 (economy v2) `todo` do S6 (C11).
+- F klient: parita F-086…F-092 a F-025 (economy v3) `todo` do S6 (C11).
+- Ověřit S3 na telefonu (`plans/verify.yaml` M8-S3); „Smazat moje údaje“ pořád chybí (zásady uvádějí e-mail).
+- Server nemá rozhodčího: výsledek jde podvrhnout v mezích; škoda je malá (žádné žebříčky světa).
 - Ověřit S2 na dvou telefonech (`plans/verify.yaml` M8-S2); obě auta v kouřovém testu se schématem A samy
   jedou, proto test staví B vedle A teleportem a čeká, až ho server po 2 s tolerance skoku přijme.

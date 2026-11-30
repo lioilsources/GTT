@@ -244,7 +244,8 @@ aktuální); W je přehraje v S1, F v S6.
 **Kdy je Spolu zapnuté:** build má adresu serveru (C12; W `VITE_COOP_SERVER`, F až v S6),
 `coop.enabled`, vypínač v Nastavení (`metropole:coopOn` ≠ `0`), a stránka nemá `?solo`, `?bench`,
 `?demo`, `?gallery`, `?mg`, `?skits` ani `?cars`. Ladicí `?coopsim=N` (jen s `?bench` nebo
-`?debug`) místo serveru pustí N vymyšlených aut stejnou cestou (měření rozpočtu kap. 9).
+`?debug`) místo serveru pustí N vymyšlených aut stejnou cestou (měření rozpočtu kap. 9);
+s `&simtraces=K` (v5) k nim K vymyšlených stop kolem startu (čas snímku se stopami).
 Na jednom zařízení drží Spolu jen jedna karta prohlížeče (W Web Locks `metropole-coop`; další
 karty jedou bez Spolu, jinak by se stejné `id` navzájem odpojovalo).
 
