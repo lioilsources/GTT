@@ -20,6 +20,9 @@ import { cityOfDay, meetAt } from './rules';
 import { SimPeers } from './sim';
 import { DeviceLists, hex } from './social';
 import { installSocial, type SocialApi, type SocialLoop } from './socialUi';
+import { installCity, type CityApi } from './cityUi';
+import { TracePlayer } from './city';
+import { encodeTrace, headingUnits } from './rules';
 
 /**
  * Spolu in client W (specs/coop.md v2 "Klient", M8-S1): wires the connection, the peer ghosts
@@ -89,6 +92,8 @@ export interface CoopApi {
   feedCard(): HTMLElement | null;
   /** S2 UI (debug, tests), null without Spolu. */
   readonly social: SocialApi | null;
+  /** S3 UI (records, signs, traces; debug, tests), null without Spolu. */
+  readonly city: CityApi | null;
 }
 
 /** A made-up peer of ?coopsim (same drawing path as real ones). */
@@ -116,7 +121,7 @@ export function installCoop(env: CoopEnv): CoopApi {
 
   if (!allowed && sims === 0) {
     return {
-      allowed: false, client: null, ghosts, social: null,
+      allowed: false, client: null, ghosts, social: null, city: null,
       firstFrame: () => {}, update: () => {}, pedCars: () => {}, draw: () => {}, intro: () => null, settings: () => () => {},
       tap: () => false, cityCounts: () => Promise.resolve(null), peopleSection: () => null, feedCard: () => null,
     };
@@ -129,6 +134,9 @@ export function installCoop(env: CoopEnv): CoopApi {
   let started = false;
   let firstAt = -1;
   let sim: SimPeers | null = null;
+  // ?coopsim=N&simtraces=K: K made-up traces circling the start as well (frame time with traces, S3).
+  const simTraceN = sims > 0 ? Math.max(0, Math.min(ct.tracesMax, Number.parseInt(params.get('simtraces') ?? '0', 10) || 0)) : 0;
+  const simTraces: TracePlayer[] = [];
 
   const identity = new IdentityStore(env.store, cryptoBytes, words);
   const lists = new DeviceLists(env.store, ct.partyCodeBytes);
@@ -152,6 +160,14 @@ export function installCoop(env: CoopEnv): CoopApi {
     ? installSocial({
       client, lists, tuning, t, cityIndex: Math.max(0, cityIndex), drive, phone, params, buttons: env.buttons ?? null,
       loop: env.loop ?? null, nameOf: (n) => nameText(t, n), meet: meetIndex, paused: env.paused,
+    })
+    : null;
+
+  const cityS3 = client && social
+    ? installCity({
+      client, lists, social, tuning, t, drive, phone, store: env.store, loop: env.loop ?? null, nameOf: (n) => nameText(t, n),
+      paused: env.paused, playing: () => env.playing() !== null, meet: meetIndex,
+      toScreen: (x, y, w, hgt) => view.rig.toScreen(x, y, w, hgt, tuning),
     })
     : null;
 
@@ -229,6 +245,17 @@ export function installCoop(env: CoopEnv): CoopApi {
       }));
     }
     sim?.update(nowMs, dt);
+    if (simTraceN > 0 && simTraces.length === 0 && firstAt >= 0) {
+      for (let k = 0; k < simTraceN; k++) {
+        const r = ct.simRadiusM * (0.6 + 0.2 * k), samples = [];
+        for (let i = 0; i <= ct.traceS * ct.traceHz; i++) {
+          const a = (i / (ct.traceS * ct.traceHz)) * 2 * Math.PI * 3 + k;
+          samples.push({ t: i * (10 / ct.traceHz), x: Math.round((c.x + Math.cos(a) * r) * 10), y: Math.round((c.y + Math.sin(a) * r) * 10), heading: headingUnits(a + Math.PI / 2), layer: 0 });
+        }
+        const e = encodeTrace(samples);
+        simTraces.push(new TracePlayer({ id: new Uint8Array(16), ageS: 3600 * (k + 1), ...e, look: { car: simLook(k).car, paint: k + 2, wheels: 0, decal: 0 } } as never, nowMs, ct.tracePauseS));
+      }
+    }
     if (client && started) {
       own.x = c.x;
       own.y = c.y;
@@ -251,6 +278,7 @@ export function installCoop(env: CoopEnv): CoopApi {
       }
       client.update(nowMs, dt, own);
       social?.update(nowMs, dt);
+      cityS3?.update(nowMs, dt);
       shown.length = 0;
       // A blocked person disappears everywhere, also from the map (specs/coop.md v4).
       for (const p of client.peers.values()) if (!lists.isBlocked(hex(p.id))) shown.push(p);
@@ -269,6 +297,17 @@ export function installCoop(env: CoopEnv): CoopApi {
         wheels: p.look.wheels, decal: p.look.decal, color: p.color, party: p.party, braking: false,
       });
       peerObs.push({ x: tr.x, y: tr.y, heading: tr.heading, layer: tr.layer, halfLength: hl, halfWidth: hw });
+    }
+    for (const p of simTraces) {
+      const q = p.at(nowMs), l = p.trace.look!;
+      if (q) ghosts.push({ x: q.x, y: q.y, heading: q.heading, layer: q.layer, alpha: ct.traceAlpha, car: l.car, paint: l.paint, wheels: 0, decal: 0, color: 0, party: false, braking: false, ring: false });
+    }
+    // S3 traces: translucent cars without a ring, no obstacle for traffic or pedestrians.
+    for (const g of cityS3 && client && started ? cityS3.traceGhosts : []) {
+      ghosts.push({
+        x: g.x, y: g.y, heading: g.heading, layer: g.layer, alpha: ct.traceAlpha, car: g.look.car, paint: g.look.paint,
+        wheels: g.look.wheels, decal: g.look.decal, color: 0, party: false, braking: false, ring: false,
+      });
     }
     if (drive.traffic) drive.traffic.peers = peerObs;
     coopView.night = env.night();
@@ -319,6 +358,7 @@ export function installCoop(env: CoopEnv): CoopApi {
 
   const draw = (ctx: CanvasRenderingContext2D, w: number, hgt: number): void => {
     social?.tagRects.clear();
+    cityS3?.draw(ctx, w, hgt);
     if (shown.length === 0) return;
     const rig = view.rig, c = drive.car;
     // A peer out of the pose area (aoi_m) is only a map dot: its arrow points at the dot.
@@ -466,11 +506,13 @@ export function installCoop(env: CoopEnv): CoopApi {
     const box = h('div.taxi-app.coop-settings', {}, h('h3', {}, t('coopTitle')), toggle, status, nameEl, rename);
     host.append(box);
     const unSocial = social?.settings(host) ?? (() => {});
+    const unCity = cityS3?.settings(host) ?? (() => {});
     return () => {
       clearInterval(timer);
       refreshSettings = () => {};
       box.remove();
       unSocial();
+      unCity();
     };
   };
 
@@ -496,11 +538,16 @@ export function installCoop(env: CoopEnv): CoopApi {
   };
 
   return {
-    allowed, client, ghosts, social,
+    allowed, client, ghosts, social, city: cityS3,
     tap: (x, y) => social?.tap(x, y) ?? false,
     cityCounts,
     peopleSection: () => social?.peopleSection() ?? null,
-    feedCard: () => (on ? (social?.feedCard() ?? null) : null),
+    feedCard: () => {
+      if (!on) return null;
+      // The Spolu card and the challenge cards (specs/phone.md v7) in one stack over the deck.
+      const cards = [social?.feedCard() ?? null, ...(cityS3?.feedCards() ?? [])].filter((x): x is HTMLElement => !!x);
+      return cards.length ? h('div.coop-feed-stack', {}, ...cards) : null;
+    },
     firstFrame(nowMs) {
       if (firstAt >= 0) return;
       firstAt = nowMs;

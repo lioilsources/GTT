@@ -1,8 +1,8 @@
 import { create, fromBinary, toBinary, type MessageInitShape } from '@bufbuild/protobuf';
 
 import {
-  ClientMsgSchema, RefuseReason, ServerMsgSchema, Status, PoseFlag, type ContactInfo, type Look, type ServerMsg,
-  type SignalKind, type ThingKind,
+  ClientMsgSchema, RefuseReason, ServerMsgSchema, Status, PoseFlag, type Board, type ContactInfo, type Look, type Note,
+  type NoteKind, type ServerMsg, type SignalKind, type Thank, type ThingKind, type Trace, type TracePart,
 } from '../gen/pb/coop_pb';
 import type { TuningCoop } from '../gen/tuning';
 import type { Identity, IdentityStore, Name } from './identity';
@@ -89,7 +89,9 @@ export interface CoopClientEnv {
   blocked?: () => readonly Uint8Array[];
 }
 
-export type CoopEvent = 'update' | 'renameLimit' | 'name' | 'peers' | 'signal' | 'offer' | 'contacts' | 'partyCode' | 'room' | 'partyBad';
+export type CoopEvent =
+  | 'update' | 'renameLimit' | 'name' | 'peers' | 'signal' | 'offer' | 'contacts' | 'partyCode' | 'room' | 'partyBad'
+  | 'board' | 'notes' | 'thanks' | 'traces';
 
 export class CoopClient {
   state: CoopState = 'idle';
@@ -111,6 +113,14 @@ export class CoopClient {
   partyCode: Uint8Array | null = null;
   /** The crew in effect from Room.party (empty = none). */
   roomParty: Uint8Array = new Uint8Array();
+  /** S3: records and challenges of the city (null = not asked yet). */
+  board: Board | null = null;
+  /** S3: signs around the own car (null = not asked yet). */
+  notes: Note[] | null = null;
+  /** S3: thanks not yet shown (the UI drains it on 'thanks'). */
+  readonly thanks: Thank[] = [];
+  /** S3: traces of other people near the own car. */
+  traces: Trace[] = [];
   private lastSignal = -Infinity;
   private district = -1;
 
@@ -333,6 +343,8 @@ export class CoopClient {
       }
       case 'room': {
         this.peers.clear();
+        this.notes = null;
+        this.traces = [];
         this.slot = body.value.slot;
         for (const p of body.value.peers) this.upsert(p);
         this.state = 'joined';
@@ -404,6 +416,23 @@ export class CoopClient {
         break;
       case 'refused':
         this.refused(body.value.reason);
+        break;
+      case 'board':
+        this.board = body.value;
+        this.emit('board');
+        break;
+      case 'notes':
+        this.notes = body.value.list;
+        this.emit('notes');
+        break;
+      case 'thanks':
+        this.thanks.push(...body.value.list);
+        if (this.thanks.length > 32) this.thanks.splice(0, this.thanks.length - 32);
+        this.emit('thanks');
+        break;
+      case 'traces':
+        this.traces = body.value.list;
+        this.emit('traces');
         break;
       default:
         break;
@@ -502,6 +531,68 @@ export class CoopClient {
   }
 
   private sentParty: Uint8Array | null = null;
+
+  // ---------- S3 (protocol 3, specs/coop.md v5)
+
+  /** A finished minigame at a spot (index in spots.yaml order). */
+  result(spot: number, stars: number, score: number, ms: number, seed: number): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'result', value: { spot, stars, score, ms: Math.max(1, Math.round(ms)), seed: seed >>> 0 } } });
+    return true;
+  }
+
+  boardGet(): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'boardGet', value: {} } });
+    return true;
+  }
+
+  notePut(kind: NoteKind, thing: { kind: ThingKind; index: number } | null, x: number, y: number): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'notePut', value: { kind, ...(thing ? { thing } : {}), xDm: Math.round(x * 10), yDm: Math.round(y * 10) } } });
+    return true;
+  }
+
+  notesGet(): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'notesGet', value: {} } });
+    return true;
+  }
+
+  noteThank(note: number): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'noteThank', value: { note } } });
+    return true;
+  }
+
+  noteDel(note: number): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'noteDel', value: { note } } });
+    return true;
+  }
+
+  tracePart(p: Pick<TracePart, 'gapDs' | 'xDm' | 'yDm' | 'heading' | 'layer' | 'd'>): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'tracePart', value: p } });
+    return true;
+  }
+
+  tracesGet(): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'tracesGet', value: {} } });
+    return true;
+  }
+
+  traceClear(): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'traceClear', value: {} } });
+    return true;
+  }
+
+  /** The own id (16 bytes). */
+  identityId(): Uint8Array {
+    return (this.me ?? this.env.identity.get()).id;
+  }
 
   /** The own identity's current name. */
   get name(): Name {

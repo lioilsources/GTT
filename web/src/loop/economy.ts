@@ -1,7 +1,7 @@
 import type { Tuning } from '../gen/tuning';
 import { IllegalAction, type Rules, type RulesResult } from '../minigames/rules';
 
-/** specs/economy.md, version 2: loop reward, tow fee, police fine and Spolu rewards with daily caps (P0, integers only). */
+/** specs/economy.md, version 3: loop reward, tow fee, police fine and Spolu rewards with daily caps, v3 thanks for a sign (P0, integers only). */
 export interface EconomyConfig {
   cash: number;
   base: number;
@@ -21,6 +21,8 @@ export interface EconomyConfig {
   coopDuo: number;
   coopPairCap: number;
   coopDayCap: number;
+  /** v3: thanks for a sign (missing = 0). */
+  coopThanks?: number;
   coop?: EconomyCoop;
 }
 
@@ -32,7 +34,7 @@ export interface EconomyCoop {
   duo: boolean;
 }
 
-export type CoopRewardKind = 'highfive' | 'convoy' | 'duo';
+export type CoopRewardKind = 'highfive' | 'convoy' | 'duo' | 'thanks';
 
 export interface EconomyLast {
   op: string;
@@ -95,13 +97,14 @@ export function economyConfig(t: Tuning, cash: number, coop?: EconomyCoop): Econ
     coopDuo: e.coopDuo,
     coopPairCap: e.coopPairCap,
     coopDayCap: e.coopDayCap,
+    coopThanks: e.coopThanks,
     ...(coop ? { coop } : {}),
   };
 }
 
 export class EconomyRules implements Rules<EconomyState, EconomyAction, RulesResult, EconomyConfig> {
   readonly id = 'economy';
-  readonly specVersion = 2;
+  readonly specVersion = 3;
   private cfg: EconomyConfig | null = null;
 
   init(config: EconomyConfig, _seed = 0): EconomyState {
@@ -159,7 +162,7 @@ export class EconomyRules implements Rules<EconomyState, EconomyAction, RulesRes
     return { cash: s.cash - fee, earned: s.earned, paid: s.paid + fee, last: { ...emptyLast(op), amount: fee }, coop: copyCoop(s.coop) };
   }
 
-  /** specs/economy.md v2 "apply – coop": capped per person and per UTC day. */
+  /** specs/economy.md v3 "apply – coop": capped per person and per UTC day. */
   private coopReward(s: EconomyState, a: { kind: string; peer: unknown; day: unknown }): EconomyState {
     const c = this.c;
     if (typeof a.peer !== 'string' || a.peer === '' || !isInt(a.day) || a.day < 0) throw new IllegalAction(this.id, a);
@@ -173,6 +176,9 @@ export class EconomyRules implements Rules<EconomyState, EconomyAction, RulesRes
         break;
       case 'duo':
         base = c.coopDuo;
+        break;
+      case 'thanks':
+        base = c.coopThanks ?? 0;
         break;
       default:
         throw new IllegalAction(this.id, a);

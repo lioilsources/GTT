@@ -84,6 +84,9 @@ export interface LoopOutcome {
   newBest: boolean;
   stamp: boolean;
   hasStamp: boolean;
+  /** MinigameResult.playedMs and the seed of the game, set by the loop glue (Spolu records, specs/coop.md v5). */
+  playedMs?: number;
+  seed?: number;
 }
 
 /** Best results, plays per spot and the economy of one session. */

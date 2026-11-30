@@ -84,6 +84,8 @@ export interface LoopApi {
   garage: (() => GarageSave) | null;
   /** Spots where "Hrát" never shows (bars with a minigame: the game is in the bar card, specs/shops.md). */
   noPlay: Set<string>;
+  /** The seed of the next game at a spot, or null for a random one (a Spolu challenge, specs/coop.md v5). */
+  seedFor: ((spotId: string) => number | null) | null;
 }
 
 /** Upgrade levels and looks per car as saved (specs/save.md format 5). */
@@ -198,8 +200,10 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
   const inWorldGame = (): boolean => Object.values(api.worldGames).some((g) => g?.active);
 
   /** Loop result after a minigame (full-screen or in the world). */
-  function finish(spotId: string, id: MinigameId, card: { distDm: number } | null, r: MinigameResult): void {
+  function finish(spotId: string, id: MinigameId, card: { distDm: number } | null, r: MinigameResult, seed: number): void {
     const o = book.finish({ spot: spotId, minigame: id, engine: minigameCatalog[id].engine, result: r, driveDm: card?.distDm ?? 0 }, (m) => tracker.has('minigame', m));
+    o.playedMs = r.playedMs;
+    o.seed = seed;
     for (const f of api.onOutcome) f(o);
     void save();
     busy = true;
@@ -245,14 +249,14 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
       const ctx = {
         cityId: city.id,
         difficulty: loopDifficulty(card?.difficulty ?? null, book.plays[spotId] ?? 0, tuning.feed),
-        seed: (Math.random() * 0x100000000) >>> 0,
+        seed: api.seedFor?.(spotId) ?? (Math.random() * 0x100000000) >>> 0,
         locale: env.locale,
       };
-      world.start(spotId, ctx, (r) => finish(spotId, id, card, r));
+      world.start(spotId, ctx, (r) => finish(spotId, id, card, r, ctx.seed));
       return;
     }
     if (!make) return;
-    const seed = (Math.random() * 0x100000000) >>> 0;
+    const seed = api.seedFor?.(spotId) ?? (Math.random() * 0x100000000) >>> 0;
     const chars = npc?.pack.characters ?? [];
     const oi = opponentIndex(spotId, chars.length);
     const opponentId = oi >= 0 ? chars[oi]!.id : undefined;
@@ -275,7 +279,7 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
       unmount();
       host.remove();
       release();
-      finish(spotId, id, card, r);
+      finish(spotId, id, card, r, seed);
     });
   }
 
@@ -353,6 +357,7 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
     },
     garage: null,
     noPlay: new Set(),
+    seedFor: null,
   };
 
   // ?play=<spotId> starts that spot's minigame right away (DUALSTACK 6.6 debug parameter).

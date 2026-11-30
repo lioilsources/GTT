@@ -6,12 +6,13 @@ import type { Replayer } from '../rules/vectors';
 import { badges, hex as hexOf, partyBytes, partyCode, unhex } from './social';
 
 /**
- * P0 parts of Spolu (specs/coop.md v4): the 16-bit sender clock, city of the day, meetup,
- * duo result, state fingerprint, message encoding, crew link code and People badges. Integers only; replayed by vectors/coop.json
+ * P0 parts of Spolu (specs/coop.md v5): the 16-bit sender clock, city of the day, meetup,
+ * duo result, state fingerprint, message encoding, crew link code, People badges, record order and
+ * trace samples. Integers only; replayed by vectors/coop.json
  * (reference: server/coop/internal/rules). No DOM, no network.
  */
 
-export const COOP_SPEC_VERSION = 4;
+export const COOP_SPEC_VERSION = 5;
 
 /** Non-negative a mod m. */
 const mod = (a: number, m: number): number => ((a % m) + m) % m;
@@ -84,6 +85,50 @@ export function versus(a: DuoScore, b: DuoScore): 'a' | 'b' | 'draw' {
     if (d < 0) return 'b';
   }
   return 'draw';
+}
+
+/** A result beats a record (v5): more stars, higher score, shorter time; equal does not. */
+export function beats(a: Omit<DuoScore, 'aborted'>, b: Omit<DuoScore, 'aborted'>): boolean {
+  return versus({ ...a, aborted: false }, { ...b, aborted: false }) === 'a';
+}
+
+/** One trace sample in protocol units: t in tenths of a second from the first sample. */
+export interface TraceSample {
+  t: number;
+  x: number;
+  y: number;
+  heading: number;
+  layer: number;
+}
+
+export const TRACE_STRIDE = 5;
+
+/**
+ * TracePart / Trace samples (specs/coop.md v5 "Stopy"): the first in full, then dt_ds, dx_dm,
+ * dy_dm, dheading, layer per sample; the heading wraps mod 1024. null when d is not whole samples.
+ */
+export function decodeTrace(x: number, y: number, heading: number, layer: number, d: readonly number[]): TraceSample[] | null {
+  if (d.length % TRACE_STRIDE !== 0) return null;
+  const out: TraceSample[] = [];
+  let s: TraceSample = { t: 0, x, y, heading: mod(heading, 1024), layer };
+  out.push(s);
+  for (let i = 0; i < d.length; i += TRACE_STRIDE) {
+    s = { t: s.t + d[i]!, x: s.x + d[i + 1]!, y: s.y + d[i + 2]!, heading: mod(s.heading + d[i + 3]!, 1024), layer: d[i + 4]! };
+    out.push(s);
+  }
+  return out;
+}
+
+/** The inverse of decodeTrace: dheading the shortest way (-512..511). */
+export function encodeTrace(s: readonly TraceSample[]): { xDm: number; yDm: number; heading: number; layer: number; d: number[] } {
+  const f = s[0];
+  if (!f) return { xDm: 0, yDm: 0, heading: 0, layer: 0, d: [] };
+  const d: number[] = [];
+  for (let i = 1; i < s.length; i++) {
+    const p = s[i - 1]!, q = s[i]!;
+    d.push(q.t - p.t, q.x - p.x, q.y - p.y, mod(q.heading - p.heading + 512, 1024) - 512, q.layer);
+  }
+  return { xDm: f.x, yDm: f.y, heading: f.heading, layer: f.layer, d };
 }
 
 export function team(a: DuoScore, b: DuoScore, goal: number): { stars: number; bonus: boolean } {
@@ -170,6 +215,12 @@ export const coopReplayer: Replayer = (c) =>
       }
       case 'badges':
         return badges(a['met'] as number, cfg['badges'] as number[]);
+      case 'beats':
+        return { beats: beats(a['a'] as DuoScore, a['b'] as DuoScore) };
+      case 'trace': {
+        const ss = decodeTrace(a['x'] as number, a['y'] as number, a['heading'] as number, a['layer'] as number, a['d'] as number[]);
+        return { samples: ss ? ss.map((q) => [q.t, q.x, q.y, q.heading, q.layer]) : null };
+      }
       default:
         throw new Error(`coop: unknown op ${String(a['op'])}`);
     }
