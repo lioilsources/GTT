@@ -1,7 +1,8 @@
 import { create, fromBinary, toBinary, type MessageInitShape } from '@bufbuild/protobuf';
 
 import {
-  ClientMsgSchema, RefuseReason, ServerMsgSchema, Status, PoseFlag, type Look, type ServerMsg,
+  ClientMsgSchema, RefuseReason, ServerMsgSchema, Status, PoseFlag, type ContactInfo, type Look, type ServerMsg,
+  type SignalKind, type ThingKind,
 } from '../gen/pb/coop_pb';
 import type { TuningCoop } from '../gen/tuning';
 import type { Identity, IdentityStore, Name } from './identity';
@@ -9,7 +10,7 @@ import { PeerTrack } from './interp';
 import { headingRad, headingUnits } from './rules';
 
 /**
- * The Spolu connection of one client (specs/coop.md v2 "Klient"): one WebSocket opened only
+ * The Spolu connection of one client (specs/coop.md v4 "Klient", S2 signals, crew and contacts): one WebSocket opened only
  * after the first frame, reconnect with a doubling delay, Hello → Join → Room, own poses at
  * send_hz / idle_send_hz, peers with interpolated tracks. Pure apart from the injected socket
  * and clocks: no timers, everything advances in update(); errors never reach the console.
@@ -44,6 +45,17 @@ export interface OwnPose {
   paused: boolean;
   /** Catalog index of the minigame being played, or -1. */
   minigame: number;
+  /** Honking (POSE_FLAG_HORN, specs/coop.md v4 "Klakson"). */
+  horn?: boolean;
+}
+
+/** An incoming signal (SignalIn), with the local time it came. */
+export interface Incoming {
+  from: number;
+  kind: SignalKind;
+  thing: { kind: ThingKind; index: number } | null;
+  to: number;
+  at: number;
 }
 
 export interface Peer {
@@ -58,6 +70,8 @@ export interface Peer {
   track: PeerTrack;
   /** Last map dot (metres) and when it came (local ms), or null. */
   dot: { x: number; y: number; at: number } | null;
+  /** Local ms of the last pose with POSE_FLAG_HORN (−∞ = never). */
+  hornAt: number;
 }
 
 export interface CoopClientEnv {
@@ -69,9 +83,13 @@ export interface CoopClientEnv {
   socket: (url: string) => SocketLike;
   /** Wall clock, ms since 1970 (server offset, city of the day). */
   wall: () => number;
+  /** The crew code sent in every Join (S2), or null. */
+  party?: () => Uint8Array | null;
+  /** Blocked ids, sent again after every Room (the server does not store blocks). */
+  blocked?: () => readonly Uint8Array[];
 }
 
-export type CoopEvent = 'update' | 'renameLimit' | 'name' | 'peers';
+export type CoopEvent = 'update' | 'renameLimit' | 'name' | 'peers' | 'signal' | 'offer' | 'contacts' | 'partyCode' | 'room' | 'partyBad';
 
 export class CoopClient {
   state: CoopState = 'idle';
@@ -83,6 +101,18 @@ export class CoopClient {
   /** Counters for the data budget (payload bytes, without WebSocket and TLS framing). */
   readonly stats = { msgsIn: 0, msgsOut: 0, bytesIn: 0, bytesOut: 0, connects: 0 };
   readonly listeners: Array<(e: CoopEvent) => void> = [];
+  /** Signals not yet shown (the UI drains it on 'signal'). */
+  readonly inbox: Incoming[] = [];
+  /** Contact offers not yet shown (slot, id). */
+  readonly offers: Array<{ from: number; id: Uint8Array }> = [];
+  /** The last contact list (null = not asked yet). */
+  contacts: ContactInfo[] | null = null;
+  /** The crew code from PartyCode (a new crew). */
+  partyCode: Uint8Array | null = null;
+  /** The crew in effect from Room.party (empty = none). */
+  roomParty: Uint8Array = new Uint8Array();
+  private lastSignal = -Infinity;
+  private district = -1;
 
   private ws: SocketLike | null = null;
   private attempt = 0;
@@ -179,6 +209,7 @@ export class CoopClient {
     if (o.braking) flags |= PoseFlag.BRAKE;
     if (o.lights) flags |= PoseFlag.LIGHTS;
     if (o.airborne) flags |= PoseFlag.JUMP;
+    if (o.horn) flags |= PoseFlag.HORN;
     this.send({
       body: {
         case: 'pose',
@@ -295,7 +326,9 @@ export class CoopClient {
           this.env.identity.setName(body.value.name);
           this.emit('name');
         }
-        this.send({ body: { case: 'join', value: { city: this.env.city } } });
+        const party = this.env.party?.() ?? null;
+        this.sentParty = party;
+        this.send({ body: { case: 'join', value: { city: this.env.city, ...(party ? { party } : {}) } } });
         break;
       }
       case 'room': {
@@ -306,9 +339,37 @@ export class CoopClient {
         this.attempt = 0;
         this.lastPose = -Infinity;
         this.lastStatus = null;
+        this.roomParty = body.value.party;
+        this.district = -1;
+        for (const id of this.env.blocked?.() ?? []) this.send({ body: { case: 'block', value: { id, on: true } } });
         this.emit('peers');
+        this.emit('room');
+        if (this.sentParty && this.sentParty.length > 0 && body.value.party.length === 0) this.emit('partyBad');
         break;
       }
+      case 'signal': {
+        const sg = body.value.signal;
+        if (!sg) break;
+        const th = sg.thing;
+        this.inbox.push({ from: body.value.from, kind: sg.kind, to: sg.to, thing: th && th.kind ? { kind: th.kind, index: th.index } : null, at: this.now });
+        if (this.inbox.length > 16) this.inbox.shift();
+        this.emit('signal');
+        break;
+      }
+      case 'contactOffer':
+        this.offers.push({ from: body.value.from, id: body.value.id });
+        if (this.offers.length > 8) this.offers.shift();
+        this.emit('offer');
+        break;
+      case 'contacts':
+        this.contacts = body.value.list;
+        this.emit('contacts');
+        break;
+      case 'partyCode':
+        this.partyCode = body.value.code;
+        this.roomParty = body.value.code;
+        this.emit('partyCode');
+        break;
       case 'peerJoin':
         this.upsert(body.value);
         this.emit('peers');
@@ -322,6 +383,7 @@ export class CoopClient {
           if (!peer || !p) continue;
           peer.status = p.status;
           peer.minigame = p.minigame;
+          if (p.flags & PoseFlag.HORN) peer.hornAt = this.now;
           peer.track.push({ x: p.xDm / 10, y: p.yDm / 10, heading: headingRad(p.heading), speed: p.speedCms / 100, layer: p.layer, t: p.tMs }, this.now);
         }
         break;
@@ -381,8 +443,65 @@ export class CoopClient {
       slot: p.slot, id: p.id, name: { adj: name.adj, noun: name.noun, num: name.num },
       look: { car: look.car, paint: look.paint, wheels: look.wheels, decal: look.decal },
       color: p.color, party: p.party, status: Status.DRIVING, minigame: 0, track: new PeerTrack(this.env.tuning), dot: null,
+      hornAt: -Infinity,
     });
   }
+
+  // ---------- S2 (protocol 2)
+
+  /**
+   * Sends a template signal (to = slot, 0 = everyone around). false when not joined or within
+   * signal_min_ms of the last one (the server would drop it).
+   */
+  signal(kind: SignalKind, to: number, thing: { kind: ThingKind; index: number } | null): boolean {
+    if (this.state !== 'joined' || this.now - this.lastSignal < this.env.tuning.signalMinMs) return false;
+    this.lastSignal = this.now;
+    this.send({ body: { case: 'signal', value: { kind, to, ...(thing ? { thing } : {}) } } });
+    return true;
+  }
+
+  /** ms until the next signal may go (0 = now). */
+  get signalWaitMs(): number {
+    return Math.max(0, this.env.tuning.signalMinMs - (this.now - this.lastSignal));
+  }
+
+  contact(id: Uint8Array, on: boolean): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'contact', value: { id, on } } });
+    return true;
+  }
+
+  contactsGet(): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'contactsGet', value: {} } });
+    return true;
+  }
+
+  partyNew(): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'partyNew', value: {} } });
+    return true;
+  }
+
+  partyLeave(): void {
+    this.partyCode = null;
+    this.roomParty = new Uint8Array();
+    this.sentParty = null;
+    if (this.state === 'joined') this.send({ body: { case: 'partyLeave', value: {} } });
+  }
+
+  block(id: Uint8Array, on: boolean): void {
+    if (this.state === 'joined') this.send({ body: { case: 'block', value: { id, on } } });
+  }
+
+  /** The own district (index + 1, 0 = none); sent only when it changes. */
+  where(district: number): void {
+    if (this.state !== 'joined' || district === this.district) return;
+    this.district = district;
+    this.send({ body: { case: 'where', value: { district } } });
+  }
+
+  private sentParty: Uint8Array | null = null;
 
   /** The own identity's current name. */
   get name(): Name {

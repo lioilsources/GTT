@@ -322,9 +322,13 @@ async function main(): Promise<void> {
   });
 
   const size = { w: 1, h: 1 };
+  // Spolu is installed after the loop; until then a tap never hits a name tag.
+  let coopTap = (_x: number, _y: number): boolean => false;
   const pt = (e: PointerEvent): { x: number; y: number } => ({ x: e.clientX, y: e.clientY });
   const taps = new TwoFingerTap();
   canvas.addEventListener('pointerdown', (e) => {
+    // A tap on a Spolu name tag opens the peer card (specs/coop.md v4), not the controls.
+    if (coopTap(e.clientX, e.clientY)) return;
     canvas.setPointerCapture(e.pointerId);
     scheme.down(e.pointerId, pt(e), size.w, size.h);
     if (e.pointerType === 'touch') taps.pointerDown(e.pointerId, e.clientX, e.clientY, e.timeStamp / 1000);
@@ -424,7 +428,8 @@ async function main(): Promise<void> {
   const garage = installGarage({ tuning, t, fleet, carsHud, loop, view, shops, phone });
   // Weather (specs/weather.md): random seed per start, starts clear; ?weather= sets a kind.
   const weather = installWeather({ cityId, tuning, t, drive, view, hud: $('hud'), params });
-  installTravel({ cityId, tuning, t, phone, tracker: passport.tracker, store: loop.store, save: () => loop.save(), onSwitch: () => booths.clear() });
+  const travelPeople: { counts: (() => Promise<{ counts: Record<string, number>; cityOfDay: string } | null>) | null } = { counts: null };
+  installTravel({ cityId, tuning, t, phone, tracker: passport.tracker, store: loop.store, save: () => loop.save(), onSwitch: () => booths.clear(), people: travelPeople });
   const store = introStore();
   // Spolu (specs/coop.md v2, M8-S1): other people's cars as ghosts; off without a server address,
   // with ?solo, ?bench, ?demo… The socket opens only after the first frame.
@@ -432,7 +437,13 @@ async function main(): Promise<void> {
   const coop = installCoop({
     params, tuning, t, cityId, drive, view, phone, specs: cars, store,
     paused: () => pausedNow, playing: () => loop.playing, night: () => night, look: () => view.looks?.driven() ?? null,
+    buttons: $('hud'), loop,
   });
+  // Spolu S2 (specs/coop.md v4): name tag taps, people in Trips, the People page, the feed card.
+  coopTap = (x, y) => coop.tap(x, y);
+  travelPeople.counts = () => coop.cityCounts();
+  passport.extra.push(() => coop.peopleSection());
+  phone.feedCard = () => coop.feedCard();
   // First run intro card (specs/firstrun.md): controls and the city choice, once per device.
   if (shouldShowIntro(params, store)) {
     const release = overlays.open('intro');

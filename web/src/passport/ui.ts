@@ -94,6 +94,8 @@ export interface PassportScreenOpts {
   onClose(): void;
   onAbout(): void;
   onPostcard(lm: PassportLandmark): void;
+  /** Sections after the stamps (Spolu People page). */
+  extra?: () => HTMLElement[];
 }
 
 /** The Passport screen: completion % and a stamp grid per kind. */
@@ -156,6 +158,7 @@ export function mountPassport(host: HTMLElement, env: PassportEnv, tracker: Pass
       h('h1', {}, t('passport')),
     ),
     h('div.pp-body', {}, h('p.pp-percent', {}, t('passportProgress', { city: o.cityName, percent: r.percent })), bar, ...sections,
+      ...(o.extra?.() ?? []),
       h('button.pp-link', { type: 'button', onclick: o.onAbout }, t('aboutTitle'))),
   );
   host.append(root);

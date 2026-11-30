@@ -23,6 +23,8 @@ export interface TravelEnv {
   save(): Promise<void>;
   /** Called before leaving the city (booth offer → clear, specs/booths.md). */
   onSwitch?: () => void;
+  /** Spolu: people per city and the city of the day (specs/cities.md v3); counts null = none. */
+  people?: { counts: (() => Promise<{ counts: Record<string, number>; cityOfDay: string } | null>) | null };
 }
 
 export function installTravel(env: TravelEnv): void {
@@ -45,6 +47,7 @@ export function installTravel(env: TravelEnv): void {
 
   registerPhoneApp('travel', (host) => {
     let alive = true;
+    const peopleEls = new Map<string, HTMLElement>();
     const rows = cityIdValues.map((id) => {
       const here = id === env.cityId;
       const pct = h('span.travel-pct', {});
@@ -65,7 +68,19 @@ export function installTravel(env: TravelEnv): void {
         },
       },
       h('span.travel-name', {}, cityIdNames[id], here ? h('span.travel-here', {}, t('travelHere')) : null),
-      pct);
+      pct,
+      ((): HTMLElement => {
+        const el = h('span.travel-people', {});
+        peopleEls.set(id, el);
+        return el;
+      })());
+    });
+    void env.people?.counts?.().then((r) => {
+      if (!alive || !r) return;
+      for (const [id, el] of peopleEls) {
+        const n = r.counts[id] ?? 0;
+        el.textContent = [t('coopCitiesOnline', { count: n }), r.cityOfDay === id ? t('coopCityOfDay') : ''].filter(Boolean).join(' · ');
+      }
     });
     host.append(h('div.travel', {}, h('div.travel-title', {}, t('travelTitle')), ...rows));
     return () => {

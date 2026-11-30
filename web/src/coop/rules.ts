@@ -3,14 +3,15 @@ import { fromBinary, fromJson, toBinary, type JsonValue } from '@bufbuild/protob
 import { ClientMsgSchema, ServerMsgSchema } from '../gen/pb/coop_pb';
 import { Prng } from '../rules/prng';
 import type { Replayer } from '../rules/vectors';
+import { badges, hex as hexOf, partyBytes, partyCode, unhex } from './social';
 
 /**
- * P0 parts of Spolu (specs/coop.md v3): the 16-bit sender clock, city of the day, meetup,
- * duo result, state fingerprint and message encoding. Integers only; replayed by vectors/coop.json
+ * P0 parts of Spolu (specs/coop.md v4): the 16-bit sender clock, city of the day, meetup,
+ * duo result, state fingerprint, message encoding, crew link code and People badges. Integers only; replayed by vectors/coop.json
  * (reference: server/coop/internal/rules). No DOM, no network.
  */
 
-export const COOP_SPEC_VERSION = 3;
+export const COOP_SPEC_VERSION = 4;
 
 /** Non-negative a mod m. */
 const mod = (a: number, m: number): number => ((a % m) + m) % m;
@@ -161,6 +162,14 @@ export const coopReplayer: Replayer = (c) =>
         return { t: a['prev'] === null ? (a['t'] as number) : unwrap16(a['prev'] as number, a['t'] as number) };
       case 'fingerprint':
         return fingerprint(a['state']);
+      case 'partyCode':
+        return { code: partyCode(unhex(a['hex'] as string) ?? new Uint8Array()) };
+      case 'partyBytes': {
+        const b = partyBytes(a['code'] as string, cfg['bytes'] as number);
+        return { hex: b ? hexOf(b) : '' };
+      }
+      case 'badges':
+        return badges(a['met'] as number, cfg['badges'] as number[]);
       default:
         throw new Error(`coop: unknown op ${String(a['op'])}`);
     }

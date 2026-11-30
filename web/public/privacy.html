@@ -45,8 +45,15 @@
     <li><strong>Vzhled auta</strong> (model, lak, kola, polep z garáže ve hře).</li>
     <li><strong>Polohu a pohyb auta ve hře</strong> (souřadnice na mapě hry, směr, rychlost) a stav (jede, stojí,
       v telefonu, hraje minihru). Je to poloha auta ve hře, ne vaše skutečná poloha.</li>
+    <li><strong>Čtvrť ve hře</strong>, ve které auto právě je (jen pro vaše kontakty, viz níže).</li>
+    <li><strong>Signály</strong> (pozdravy a pozvánky) jako čísla hotových šablon a místa ze hry; server je jen
+      předá hráčům poblíž nebo jednomu hráči a neukládá je.</li>
+    <li><strong>Party a kontakty:</strong> když založíte partu nebo otevřete odkaz party, kód party a že jste jejím
+      členem; když vy i druhý hráč souhlasíte s přidáním do kontaktů, tuto dvojici (do té doby váš souhlas).</li>
   </ul>
-  <p>Ostatní hráči ve stejném městě vidí vaše auto, jméno a stav; hráči daleko jen tečku na mapě ve hře.</p>
+  <p>Ostatní hráči ve stejném městě vidí vaše auto, jméno a stav; hráči daleko jen tečku na mapě ve hře. Vaše
+    kontakty navíc vidí, jestli jste online, ve kterém městě a čtvrti a kde ve hře jezdíte (aby za vámi mohli
+    dojet); hráč, který souhlas jen čeká, nevidí nic z toho. Odkaz party posíláte jen vy sami.</p>
 
   <h2>Kde server běží a kdo vidí vaši IP adresu</h2>
   <ul>
@@ -62,9 +69,13 @@
   <ul>
     <li><strong>Polohy aut se neukládají vůbec</strong> – drží se jen v paměti serveru, dokud jste připojeni.</li>
     <li>Na serveru: anonymní ID, otisk klíče, jméno, vzhled auta, čas posledního připojení a počet nových jmen za
-      den. Smaže se samo rok od posledního připojení.</li>
-    <li>V prohlížeči (místní úložiště, ne cookies): ID, klíč a jméno pro Spolu, vypínač Spolu, uložená hra a
-      nastavení. Neopouští zařízení kromě ID, klíče a jména při připojení ke Spolu.</li>
+      den; party a jejich členové; kontakty. Smaže se samo rok od posledního připojení. Čekající souhlas
+      s kontaktem se smaže sám po týdnu; kontakt můžete kdykoli odebrat v aplikaci Kontakty (zmizí u obou).</li>
+    <li>Čtvrť, poloha a signály jen v paměti serveru, dokud jste připojeni.</li>
+    <li>V prohlížeči (místní úložiště, ne cookies): ID, klíč a jméno pro Spolu, vypínač Spolu, kód party, seznam
+      ztlumených a zablokovaných hráčů, potkaní řidiči (stránka Lidé v Pasu), denní stropy odměn Spolu, uložená hra
+      a nastavení. Zablokování server neukládá: prohlížeč ho po připojení pošle znovu. Neopouští zařízení kromě ID,
+      klíče, jména, kódu party a seznamu zablokovaných při připojení ke Spolu.</li>
     <li>Smazání: vymazáním dat webu v prohlížeči zmizí ID z vašeho zařízení a profil na serveru se smaže sám po
       roce; dřív ho smažeme na požádání e-mailem níže (pošlete jméno ze hry).</li>
   </ul>
@@ -118,8 +129,13 @@
       city loads the game connects to the Metropole server and sends: a random anonymous ID and a secret key
       proving the ID is yours (the server keeps only its SHA-256 hash, never the key); a name drawn from a word
       list (no own names, no text input, no chat); the car's looks; the car's in-game position, heading, speed
-      and status (driving, stopped, in the phone, playing a minigame). Other players in the same city see your car,
-      name and status; players far away see only a dot on the in-game map.</li>
+      and status (driving, stopped, in the phone, playing a minigame); the in-game district the car is in (for your
+      contacts only); signals (greetings and invitations) as numbers of ready-made templates and places of the
+      game, passed on to players nearby or to one player and not stored; crews you start or join by a link (the
+      crew code and your membership) and contacts both of you agreed to (until then your consent). Other players in
+      the same city see your car, name and status; players far away see only a dot on the in-game map. Your contacts
+      also see whether you are online, in which city and district and where in the game you drive; a player still
+      waiting for your consent sees none of it. Only you send a crew link to anyone.</li>
     <li><strong>Where it runs, who sees your IP.</strong> The developer runs the server himself on his own computer
       in the Czech Republic, connected to the internet through <strong>Cloudflare Tunnel</strong> by Cloudflare,
       Inc., which carries the connection and sees your IP address and connection data under
@@ -127,9 +143,13 @@
       only while connected, to limit connections per address; it is not stored in its database or logs.</li>
     <li><strong>What is kept and for how long.</strong> Car positions are never stored, only held in memory while
       you are connected. The server keeps the anonymous ID, the key hash, the name, the car looks, the last
-      connection time and the number of name draws per day, deleted automatically one year after your last
-      connection. Your browser keeps (local storage, not cookies) the Spolu ID, key and name, the Spolu switch, your
-      save and settings. Clearing the site data removes the ID from your device; the server profile then expires
+      connection time and the number of name draws per day, crews and their members and contacts, deleted
+      automatically one year after your last connection; a pending contact consent is deleted after a week, and you
+      can remove a contact any time in the Contacts app (it goes for both). District, position and signals are held
+      in memory only while you are connected. Your browser keeps (local storage, not cookies) the Spolu ID, key and
+      name, the Spolu switch, the crew code, the muted and blocked players (blocks are not stored on the server; the
+      browser sends them again on connect), drivers met (People page of the Passport), the daily caps of Spolu
+      rewards, your save and settings. Clearing the site data removes the ID from your device; the server profile then expires
       after a year, or email us below (with your in-game name) to delete it sooner. New Spolu features will be
       added to this policy before they ship.</li>
     <li><strong>App.</strong> No account, ads, analytics, tracking or crash reporting. Spolu is not in the app yet:

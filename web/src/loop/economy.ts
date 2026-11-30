@@ -1,7 +1,7 @@
 import type { Tuning } from '../gen/tuning';
 import { IllegalAction, type Rules, type RulesResult } from '../minigames/rules';
 
-/** specs/economy.md, version 1: loop reward, tow fee and police fine (P0, integers only). */
+/** specs/economy.md, version 2: loop reward, tow fee, police fine and Spolu rewards with daily caps (P0, integers only). */
 export interface EconomyConfig {
   cash: number;
   base: number;
@@ -15,7 +15,24 @@ export interface EconomyConfig {
   rewardPerMin: number;
   driveDmPerS: number;
   towFee: number;
+  /** v2: Spolu rewards (economy.coop_*) and the saved caps state (missing = empty). */
+  coopHighFive: number;
+  coopConvoy: number;
+  coopDuo: number;
+  coopPairCap: number;
+  coopDayCap: number;
+  coop?: EconomyCoop;
 }
+
+/** Spolu money of one UTC day (specs/economy.md v2), kept outside the city save. */
+export interface EconomyCoop {
+  day: number;
+  total: number;
+  pairs: Record<string, number>;
+  duo: boolean;
+}
+
+export type CoopRewardKind = 'highfive' | 'convoy' | 'duo';
 
 export interface EconomyLast {
   op: string;
@@ -31,19 +48,34 @@ export interface EconomyState {
   earned: number;
   paid: number;
   last: EconomyLast;
+  coop: EconomyCoop;
 }
 
 export type EconomyAction =
   | { by: 'player'; op: 'reward'; engine: string; stars: number; score: number; first: boolean; driveDm: number; aborted: boolean }
   | { by: 'player'; op: 'tow' }
-  | { by: 'player'; op: 'fine'; amount: number };
+  | { by: 'player'; op: 'fine'; amount: number }
+  | { by: 'player'; op: 'coop'; kind: CoopRewardKind; peer: string; day: number };
 
 const idiv = (a: number, b: number): number => Math.floor(a / b);
 const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
 const emptyLast = (op = ''): EconomyLast => ({ op, amount: 0, base: 0, trip: 0, band: 0, first: 0 });
+export const emptyCoop = (): EconomyCoop => ({ day: -1, total: 0, pairs: {}, duo: false });
+const copyCoop = (c: EconomyCoop | undefined): EconomyCoop =>
+  c ? { day: c.day, total: c.total, pairs: { ...c.pairs }, duo: c.duo } : emptyCoop();
+
+/** A saved caps state read back (localStorage): anything malformed is an empty one. */
+export function readCoop(v: unknown): EconomyCoop {
+  if (!v || typeof v !== 'object') return emptyCoop();
+  const o = v as Record<string, unknown>;
+  if (!isInt(o['day']) || !isInt(o['total']) || typeof o['duo'] !== 'boolean' || !o['pairs'] || typeof o['pairs'] !== 'object') return emptyCoop();
+  const pairs: Record<string, number> = {};
+  for (const [k, n] of Object.entries(o['pairs'] as Record<string, unknown>)) if (isInt(n) && n > 0) pairs[k] = n;
+  return { day: o['day'], total: Math.max(0, o['total']), pairs, duo: o['duo'] };
+}
 
 /** Config from tuning (economy.* and the feed's trip money) with the current cash. */
-export function economyConfig(t: Tuning, cash: number): EconomyConfig {
+export function economyConfig(t: Tuning, cash: number, coop?: EconomyCoop): EconomyConfig {
   const e = t.economy, f = t.feed;
   return {
     cash,
@@ -58,17 +90,23 @@ export function economyConfig(t: Tuning, cash: number): EconomyConfig {
     rewardPerMin: f.rewardPerMin,
     driveDmPerS: f.driveDmPerS,
     towFee: e.towFee,
+    coopHighFive: e.coopHighfive,
+    coopConvoy: e.coopConvoy,
+    coopDuo: e.coopDuo,
+    coopPairCap: e.coopPairCap,
+    coopDayCap: e.coopDayCap,
+    ...(coop ? { coop } : {}),
   };
 }
 
 export class EconomyRules implements Rules<EconomyState, EconomyAction, RulesResult, EconomyConfig> {
   readonly id = 'economy';
-  readonly specVersion = 1;
+  readonly specVersion = 2;
   private cfg: EconomyConfig | null = null;
 
   init(config: EconomyConfig, _seed = 0): EconomyState {
     this.cfg = config;
-    return { cash: config.cash, earned: 0, paid: 0, last: emptyLast() };
+    return { cash: config.cash, earned: 0, paid: 0, last: emptyLast(), coop: copyCoop(config.coop) };
   }
 
   private get c(): EconomyConfig {
@@ -102,8 +140,10 @@ export class EconomyRules implements Rules<EconomyState, EconomyAction, RulesRes
           throw new IllegalAction(this.id, a);
         }
         const last = this.reward(a);
-        return { cash: s.cash + last.amount, earned: s.earned + last.amount, paid: s.paid, last };
+        return { cash: s.cash + last.amount, earned: s.earned + last.amount, paid: s.paid, last, coop: copyCoop(s.coop) };
       }
+      case 'coop':
+        return this.coopReward(s, a);
       case 'tow':
         return this.pay(s, 'tow', this.c.towFee);
       case 'fine':
@@ -116,7 +156,42 @@ export class EconomyRules implements Rules<EconomyState, EconomyAction, RulesRes
 
   private pay(s: EconomyState, op: string, amount: number): EconomyState {
     const fee = Math.min(s.cash, amount);
-    return { cash: s.cash - fee, earned: s.earned, paid: s.paid + fee, last: { ...emptyLast(op), amount: fee } };
+    return { cash: s.cash - fee, earned: s.earned, paid: s.paid + fee, last: { ...emptyLast(op), amount: fee }, coop: copyCoop(s.coop) };
+  }
+
+  /** specs/economy.md v2 "apply – coop": capped per person and per UTC day. */
+  private coopReward(s: EconomyState, a: { kind: string; peer: unknown; day: unknown }): EconomyState {
+    const c = this.c;
+    if (typeof a.peer !== 'string' || a.peer === '' || !isInt(a.day) || a.day < 0) throw new IllegalAction(this.id, a);
+    let base: number;
+    switch (a.kind) {
+      case 'highfive':
+        base = c.coopHighFive;
+        break;
+      case 'convoy':
+        base = c.coopConvoy;
+        break;
+      case 'duo':
+        base = c.coopDuo;
+        break;
+      default:
+        throw new IllegalAction(this.id, a);
+    }
+    const coop = a.day === s.coop.day ? copyCoop(s.coop) : { day: a.day, total: 0, pairs: {}, duo: false };
+    if (a.kind === 'duo') {
+      if (coop.duo) base = 0;
+      else coop.duo = true;
+    }
+    const had = Object.prototype.hasOwnProperty.call(coop.pairs, a.peer) ? coop.pairs[a.peer]! : 0;
+    const amount = Math.max(0, Math.min(base, c.coopPairCap - had, c.coopDayCap - coop.total));
+    if (amount > 0) {
+      coop.pairs[a.peer] = had + amount;
+      coop.total += amount;
+    }
+    return {
+      cash: s.cash + amount, earned: s.earned + amount, paid: s.paid,
+      last: { op: 'coop', amount, base, trip: 0, band: 0, first: 0 }, coop,
+    };
   }
 
   aiAction(): EconomyAction {

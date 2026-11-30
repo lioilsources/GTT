@@ -76,6 +76,8 @@ export interface PhoneApi {
   onAccept: Array<(spotId: string) => void>;
   /** Extra points on the Map app (metres, colour, optional name), e.g. a ringing booth or a peer (Spolu). */
   mapPoints: Array<() => Array<{ x: number; y: number; color: string; label?: string }>>;
+  /** The Spolu card over the feed (specs/phone.md v6), or null; set by Spolu. */
+  feedCard: (() => HTMLElement | null) | null;
   /** NPC character id hosting feed cards of a spot (bust, specs/art.md); set once NPCs load. */
   feedHost: ((spotId: string) => string | null) | null;
   feedSave(): FeedSave;
@@ -143,8 +145,10 @@ export function installPhone(env: PhoneEnv): PhoneApi {
   const phoneBtn = h('button.round', { type: 'button', title: t('phone'), onclick: () => phone.toggle() }, '☎');
   env.buttons.append(phoneBtn);
 
-  registerPhoneApp('feed', (host) =>
-    mountFeed(host, {
+  registerPhoneApp('feed', (host) => {
+    // Spolu card over the deck (specs/phone.md v6); the deck and its rules stay as they are.
+    const card = api.feedCard?.() ?? null;
+    const unmount = mountFeed(host, {
       t,
       phone: tuning.phone,
       nav: tuning.nav,
@@ -163,8 +167,13 @@ export function installPhone(env: PhoneEnv): PhoneApi {
         navigate(id);
         for (const f of api.onAccept) f(id);
       },
-    }),
-  );
+    });
+    if (card) host.append(card);
+    return () => {
+      card?.remove();
+      unmount();
+    };
+  });
   registerPhoneApp('map', (host) =>
     mountMap(host, {
       graph: g,
@@ -232,6 +241,7 @@ export function installPhone(env: PhoneEnv): PhoneApi {
     accepted: null,
     onAccept: [],
     mapPoints: [],
+    feedCard: null,
     feedHost: null,
     acceptSpot(id, difficulty) {
       if (!spotById.has(id)) return false;

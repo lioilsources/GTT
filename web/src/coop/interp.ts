@@ -2,7 +2,7 @@ import type { TuningCoop } from '../gen/tuning';
 import { unwrap16 } from './rules';
 
 /**
- * Interpolation of a peer car (specs/coop.md v3 "Prokládání", P1): a short queue of poses by
+ * Interpolation of a peer car (specs/coop.md v4 "Prokládání", P1): a short queue of poses by
  * the unwrapped sender clock, drawn interp_ms in the past, dead-reckoned over short gaps, faded
  * and hidden over long ones; corrections of the target are smoothed. Pure, no DOM.
  */
@@ -35,6 +35,9 @@ const wrapPi = (a: number): number => {
   return a - Math.PI;
 };
 
+/** Half the range of Pose.t_ms (ms): a longer gap in arrivals resets the track (specs/coop.md v4). */
+export const HALF_CLOCK_MS = 32767;
+
 export class PeerTrack {
   private readonly q: Item[] = [];
   private lastU: number | null = null;
@@ -42,6 +45,8 @@ export class PeerTrack {
   private iv = 0;
   private off = 0;
   private offAt = 0;
+  /** Local ms of the last arrival (v4: a gap over half the 16-bit clock starts over). */
+  private arrivedAt = 0;
   // smoothing state: last target, its velocity, the error added to it
   private tx = 0;
   private ty = 0;
@@ -68,6 +73,15 @@ export class PeerTrack {
 
   /** A pose arrived at local time nowMs. */
   push(p: PoseIn, nowMs: number): void {
+    // After more than half the range of the 16-bit sender clock without a pose (the peer was out
+    // of aoi_m), the difference no longer tells the direction: start over as with a first pose.
+    if (this.lastU !== null && nowMs - this.arrivedAt > HALF_CLOCK_MS) {
+      this.q.length = 0;
+      this.lastU = null;
+      this.iv = 0;
+      this.fresh = true;
+    }
+    this.arrivedAt = nowMs;
     const u = this.lastU === null ? p.t : unwrap16(this.lastU, p.t);
     const first = this.lastU === null;
     // Spacing in arrival order (v3): a far peer comes at far_hz, its gaps must not fade it.
