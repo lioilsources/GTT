@@ -7,6 +7,7 @@ import { overlays } from '../pause';
 import { POSTCARD_H, POSTCARD_W, postcardShapes } from './postcard';
 import { stampKinds, type StampKind } from './rules';
 import { postcardTextKey, postcardTitleKey, type PassportLandmark, type PassportTracker } from './tracker';
+import { buildServer } from '../coop/config';
 import './passport.css';
 
 export interface PassportEnv {
@@ -190,6 +191,10 @@ export function mountAbout(host: HTMLElement, env: PassportEnv, info: AboutInfo,
       p('aboutShareAlike'),
       p('aboutPostcards'),
       info.builtAt ? h('p.pp-muted', {}, t('aboutPack', { built: info.builtAt })) : null,
+      // Spolu (specs/coop.md, C13): what the server gets, only in a build with a server address.
+      buildServer() ? h('h2', {}, t('aboutCoopTitle')) : null,
+      buildServer() ? p('aboutCoop') : null,
+      h('p', {}, h('a', { href: t('aboutPrivacyUrl'), target: '_blank', rel: 'noopener' }, t('aboutPrivacy'))),
       h('p', {}, h('a', { href: url, target: '_blank', rel: 'noopener' }, `${t('aboutSource')}: ${url}`)),
     ),
   );
