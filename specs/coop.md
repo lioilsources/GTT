@@ -114,7 +114,10 @@ mez S1: tramvaj projede duchem jako hráčem, který stojí mimo koleje).
 **Hodiny odesílatele (P0):** `t_ms` je 16bitový. První poloha peera dá `U = t_ms`; každá další
 `U' = U + d`, kde `d = ((t_ms − (U mod 65536) + 32768) mod 65536) − 32768` (mod vždy nezáporný,
 přesně půl rozsahu jde dozadu). `U` je předchozí rozbalená hodnota téhož peera (i u polohy, která
-přišla mimo pořadí). Vektory: op `unwrap`.
+přišla mimo pořadí). Vektory: op `unwrap`. v4: přijde-li poloha peera víc než 32 767 ms místního
+času po předchozí (peer byl mimo `aoi_m` nebo spojení stálo), rozdíl už neříká směr: fronta se
+vyprázdní a poloha se bere jako první (`U = t_ms`, nový odhad posunu `off`). Bez toho se peer po
+návratu do okruhu mohl rozbalit o 65 536 ms dozadu a už se neukázat (chyba W v S1).
 
 **Prokládání (P1):**
 - Odhad posunu hodin: `off = min(off + drift_ms_per_s · dt, příchod − U)` (místní ms); první poloha
