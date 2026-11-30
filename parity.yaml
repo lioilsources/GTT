@@ -210,8 +210,8 @@
   vectors: vectors/economy.json
   lead: web
   flutter: todo
-  web: todo
-  checks: {flutter: pending, web: pending}
+  web: done
+  checks: {flutter: pending, web: pass}
 - id: F-026
   name: Save format v5 and migration from v1–v4
   level: P0
@@ -749,7 +749,7 @@
   vectors: vectors/coop.json
   lead: web
   flutter: todo
-  web: todo
+  web: done
 
 - id: F-087
   name: "Spolu: prokládání polohy cizího auta (scenarios/coop), duch bez srážky, překážka pro provoz (traffic.md v4) a chodce (pedestrians.md v2) (M8-S1)"
@@ -773,7 +773,7 @@
   spec: specs/coop.md@4
   lead: web
   flutter: todo
-  web: todo
+  web: done
 
 - id: F-090
   name: "Spolu: kontakty se vzájemným souhlasem, lidé v aplikaci Kontakty (online, město, čtvrť, Jedu za ním i přes Cesty), počty lidí v Cestách (cities.md v3), karta Spolu nad feedem (phone.md v6) (M8-S2)"
@@ -781,7 +781,7 @@
   spec: specs/phone.md@6
   lead: web
   flutter: todo
-  web: todo
+  web: done
 
 - id: F-091
   name: "Spolu: plácnutí, konvoj, bonus první společné minihry dne (economy.md v2), stránka Lidé v Pasu s razítky a odznaky 1/5/25 (M8-S2)"
@@ -789,4 +789,4 @@
   spec: specs/coop.md@4
   lead: web
   flutter: todo
-  web: todo
+  web: done

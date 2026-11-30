@@ -1,15 +1,15 @@
 # M8 – Spolu (pod-plán)
 
-Plán: `Prompts/07-METROPOLE_COOP_PLAN.md` (C1–C13, defaulty K1–K10). Spec: `specs/coop.md` v3.
-Server: `server/coop`, návod `docs/coop.md`. Parita F-086–F-089 (W i F `todo`, C11: F až v S6).
-Postup v každé fázi: sdílená vrstva → W → parita, jako u M5. **Nic není nasazené**; server a
-zásady soukromí až na Ol1nův pokyn (C13).
+Plán: `Prompts/07-METROPOLE_COOP_PLAN.md` (C1–C13, defaulty K1–K10). Spec: `specs/coop.md` v4.
+Server: `server/coop`, návod `docs/coop.md`. Parita F-086–F-091 (W `done` za S0–S2, F `todo`, C11: F až v S6).
+Postup v každé fázi: sdílená vrstva → W → parita, jako u M5. Server běží na JODA za Cloudflare
+Tunnelem (`docs/coop.md`), web na Pages se Spolu; nasazuje se jen na Ol1nův pokyn, zásady soukromí dřív (C13).
 
 | Fáze | Obsah | Stav |
 |---|---|---|
 | S0 | spec, schéma, tuning, barvy, texty, slova, server, coopbots, deploy, měření | hotovo (níže) |
 | S1 | vidím lidi (W), brána K1 se dvěma telefony | W hotovo (níže); čeká na nasazení serveru a bránu K1 |
-| S2 | signály a parta (W) | todo, po K1 |
+| S2 | signály a parta (W) | W hotovo, nasazeno (níže); K1 přeskočena (Ol1n 2026-11-30) |
 | S3 | město žije i o samotě (W) | todo |
 | S4 | společné minihry (W), kontrakt v2 | todo |
 | S5 | srazy (W) | todo |
@@ -116,6 +116,49 @@ v Cloudflare Zero Trust a jeho token, veřejný hostname → `coop:8080`, `docke
 tunnel up -d --build`, ověření `/healthz`; pak sloučit PR se zásadami (#352, datum), nastavit
 proměnnou repozitáře `VITE_COOP_SERVER` a večer bránu K1 se dvěma telefony (`plans/verify.yaml`).
 
+## S2 – Signály a parta (W)
+
+Ol1n 2026-11-30: S2 hned, brána K1 se přeskakuje. PR #359 (shared: coop v4, protokol 2, economy v2,
+phone v6, cities v3, server: kontakty, odchod z party, čtvrť, `Room.party`), #360 (spec: stopa peera
+po dlouhé mezeře), #361 (web), tento PR (parita W done).
+
+| OVĚŘ | Zjištění |
+|---|---|
+| Pořadí seznamů `THING_*` proti balíčku | `spots.pb` a `landmarks.pb` všech čtyř měst mají stejné pořadí jako `metro gen` (`server/coop/internal/shared`): W bere index přímo z balíčku. |
+| Klakson ve W | Žádný nebyl: přibylo tlačítko v HUD a klávesa H (`specs/coop.md` v4 „Klakson“). |
+| Aplikace Kontakty ve W | Nebyla zaregistrovaná (NPC kontakty jen v dialozích): se Spolu ji registruje `web/src/coop`. |
+| Závislost na knihovně QR | Přidání balíčku npm zamítnuto; vlastní enkodér (`web/src/coop/qr.ts`, bajtový režim, úroveň M, verze 1–10, maska podle penalizace), test RS a formátu proti normě, kouřový test ho čte `BarcodeDetector`. |
+| `metro gen` a seznam v `tuning coop` | Server bral jen skaláry; seznamy (`people_badges`) jsou jen pro klienty a server je přeskočí. |
+| Stopa peera po návratu do okruhu (chyba S1) | 16bitové hodiny po mezeře přes 32,8 s se mohly rozbalit o 65 536 ms dozadu a peer se už neukázal; od v4 se stopa po takové mezeře začne znovu (test ve W, našel kouřový test S2). |
+| Stropy odměn proti farmení | Stav stropů (`coop` v economy v2) drží zařízení mimo uložení (`metropole:coopEco`); test: dvě „okna“ za sebou dají dohromady jen `coop_day_cap`. Dva prohlížeče s různým `id` jsou dva hráči (přiznaná mez, C10). |
+
+**Hotovo:** kolo signálů (dlouhý klakson; pozdravy, pozvánky, po hře; limit `signal_min_ms` i v klientovi),
+klepnutí na jmenovku = karta člověka (signál jen jemu, ztlumit, zablokovat, přidat do kontaktů),
+pozvánky s Jedu / Teď ne a navigací oběma, blokování (zmizí i z mapy, posílá se po každém `Room`),
+parta jedním klepnutím s odkazem `?party=` (adresa z `location`) a QR, kontakty se vzájemným
+souhlasem a aplikace Kontakty (online, město, čtvrť, Jedu za ním, jiné město přes Cesty), plácnutí,
+konvoj, bonus první společné minihry dne (economy v2 se stropy na člověka a den), Pas: sekce Lidé
+s odznaky 1/5/25, karta Spolu nad feedem, počty lidí v Cestách, zásady soukromí.
+
+### Měření (MacBook Apple Silicon, místní `server/coop`, Chromium z Playwright)
+
+| Co | Naměřeno | Rozpočet |
+|---|---|---|
+| `smoke:coop` (dva prohlížeče) | signál „Ahoj“ v B; pozvánka dovede oba na `zofin_minigolf`; vzájemný kontakt („online · Praha · Nové Město“); odkaz party s QR přečteným `BarcodeDetector`; zlatý kroužek; blokování: 0 duchů a 0 teček na mapě; 0 chyb hry | – |
+| `smoke:coop --down` | stav `waiting`, 0 chyb hry, 6 síťových řádků prohlížeče | bez chyb |
+| Data přes WebSocket, dva lidé, 60 s | A stojí **0,64 MB/h** (s TLS ~1,1), B jede **0,57 MB/h** (s TLS ~1,0); S1 0,8–0,95 MB/h | 8 MB/h |
+
+**Nasazení 2026-11-30:** po sloučení #361 nasadil Pages web `d056359` (`coop.protocol` 2) a hned
+potom JODA server ze stejného commitu (`docker compose --profile tunnel up -d --build`, log `coop up
+protocol 2`, `/healthz` ok, svazek `metropole-coop_coop-data` zachován, schéma jen přibylo).
+`smoke:coop` proti `https://lioilsources.github.io/GTT/` a veřejnému serveru prošel celý (signál,
+pozvánka na `zofin_minigolf` u obou, kontakt, odkaz party s QR, zlatý kroužek, blokování, 0 chyb);
+data obou aut za jízdy 1,07 MB/h (s TLS ~1,8). V databázi zůstali dva testovací hráči ze smoke testu.
+
+Data na hráče nerostou: zprávy S2 jsou řídké (signál nejvýš 1 za 2 s, seznam kontaktů jen
+s otevřenou aplikací po `contacts_refresh_s`, `Where` jen při změně čtvrti), poloha se nemění.
+Server navíc drží v SQLite kontakty, souhlasy a party (desítky bajtů na řádek).
+
 ## Rizika a co zbývá
 - Rozpočet dat je těsný jen v plné místnosti na jednom místě; ověřit v kouřovém testu S1 se
   skutečným TLS (odhad +1,4 MB/h za TLS záznamy při ~17 zprávách za sekundu).
@@ -124,5 +167,7 @@ proměnnou repozitáře `VITE_COOP_SERVER` a večer bránu K1 se dvěma telefony
   verze specifikace; tabulky v SQLite jsou připravené.
 - Před nasazením: zásady soukromí a obrazovka O hře jsou v draft PR #352 (C13); `docs/release.md`
   pro story (S6). „Smazat moje údaje“ v Nastavení zatím není (zásady uvádějí e-mail).
-- Cesty (`specs/cities.md`) počty lidí zatím neukazují; přijde s S2. Tramvaje cizí auta neberou.
-- F klient: parita F-086…F-088 `todo` do S6 (C11).
+- Tramvaje cizí auta neberou.
+- F klient: parita F-086…F-091 a F-025 (economy v2) `todo` do S6 (C11).
+- Ověřit S2 na dvou telefonech (`plans/verify.yaml` M8-S2); obě auta v kouřovém testu se schématem A samy
+  jedou, proto test staví B vedle A teleportem a čeká, až ho server po 2 s tolerance skoku přijme.
