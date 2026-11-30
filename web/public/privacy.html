@@ -31,7 +31,8 @@
     <p><strong>Krátce:</strong> Metropole nemá účty, reklamy, analytiku ani sledování. Jediná věc, která posílá data
       na server hry, je funkce <strong>Spolu</strong> (vidět ve městě další hráče) ve webové verzi. Posílá jen
       náhodné anonymní ID, vylosované jméno ze seznamu slov, vzhled auta a jeho polohu <em>ve hře</em> –
-      nikdy skutečnou polohu vašeho zařízení. Spolu jde vypnout v Nastavení ve hře.</p>
+      nikdy skutečnou polohu vašeho zařízení – a pro ostatní hráče rekordy miniher, cedulky a krátké stopy jízdy
+      s tímto jménem (týden, stopy 72 hodin). Spolu i stopy jdou vypnout v Nastavení ve hře.</p>
   </div>
 
   <h2>Spolu (webová verze)</h2>
@@ -50,10 +51,22 @@
       předá hráčům poblíž nebo jednomu hráči a neukládá je.</li>
     <li><strong>Party a kontakty:</strong> když založíte partu nebo otevřete odkaz party, kód party a že jste jejím
       členem; když vy i druhý hráč souhlasíte s přidáním do kontaktů, tuto dvojici (do té doby váš souhlas).</li>
+    <li><strong>Výsledky miniher</strong> na místech ve městě (hvězdy, skóre, čas a číslo zadání partie) – z nich
+      server drží rekord dne a rekord místa a výzvy pro ostatní, <strong>vždy s vaším vylosovaným jménem</strong>.
+      Žebříčky celého světa nejsou.</li>
+    <li><strong>Cedulky:</strong> když necháte na místě ve hře cedulku, číslo hotové šablony (například „Hezký
+      výhled“), případně místo ze hry, a polohu ve hře; a kdo za cedulku poděkoval (zatroubením). Vlastní text
+      napsat nejde.</li>
+    <li><strong>Stopy jízdy:</strong> posledních pár minut jízdy auta ve hře (poloha, směr a vrstva silnice dvakrát
+      za sekundu) a vzhled auta. Ostatní je uvidí jako průsvitné auto s vaším jménem a časem („stopa · před 3 h“).
+      Stopy jdou vypnout zvlášť: telefon ve hře → Nastavení → Spolu → „Nahrávat stopy jízdy“; vypnutím se vaše
+      stopy na serveru hned smažou a nic se nenahrává ani neukazuje.</li>
   </ul>
   <p>Ostatní hráči ve stejném městě vidí vaše auto, jméno a stav; hráči daleko jen tečku na mapě ve hře. Vaše
     kontakty navíc vidí, jestli jste online, ve kterém městě a čtvrti a kde ve hře jezdíte (aby za vámi mohli
-    dojet); hráč, který souhlas jen čeká, nevidí nic z toho. Odkaz party posíláte jen vy sami.</p>
+    dojet); hráč, který souhlas jen čeká, nevidí nic z toho. Odkaz party posíláte jen vy sami. Rekordy, výzvy,
+    cedulky a stopy se vaším jménem vidí všichni hráči ve stejném městě, i když už nejste online; hráč, kterého
+    jste zablokovali, je nevidí a vy nevidíte jeho.</p>
 
   <h2>Kde server běží a kdo vidí vaši IP adresu</h2>
   <ul>
@@ -71,15 +84,19 @@
     <li>Na serveru: anonymní ID, otisk klíče, jméno, vzhled auta, čas posledního připojení a počet nových jmen za
       den; party a jejich členové; kontakty. Smaže se samo rok od posledního připojení. Čekající souhlas
       s kontaktem se smaže sám po týdnu; kontakt můžete kdykoli odebrat v aplikaci Kontakty (zmizí u obou).</li>
+    <li>Výsledky miniher: rekord dne a výzvy <strong>týden</strong>, rekord místa (nejlepší výsledek celkově) do
+      smazání profilu. Cedulky a poděkování za ně <strong>týden</strong> (nejvýš tři cedulky na hráče, další
+      nahradí nejstarší; sundat je jde v Nastavení). Stopy jízdy <strong>72 hodin</strong> od posledního záznamu
+      (jedna na hráče a město). Po lhůtě je server sám smaže; se smazáním profilu zmizí všechno.</li>
     <li>Čtvrť, poloha a signály jen v paměti serveru, dokud jste připojeni.</li>
     <li>V prohlížeči (místní úložiště, ne cookies): ID, klíč a jméno pro Spolu, vypínač Spolu, kód party, seznam
-      ztlumených a zablokovaných hráčů, potkaní řidiči (stránka Lidé v Pasu), denní stropy odměn Spolu, uložená hra
+      ztlumených a zablokovaných hráčů, potkaní řidiči (stránka Lidé v Pasu), denní stropy odměn Spolu, vypínač stop, uložená hra
       a nastavení. Zablokování server neukládá: prohlížeč ho po připojení pošle znovu. Neopouští zařízení kromě ID,
       klíče, jména, kódu party a seznamu zablokovaných při připojení ke Spolu.</li>
     <li>Smazání: vymazáním dat webu v prohlížeči zmizí ID z vašeho zařízení a profil na serveru se smaže sám po
       roce; dřív ho smažeme na požádání e-mailem níže (pošlete jméno ze hry).</li>
   </ul>
-  <p>Až Spolu dostane další funkce (například vzkazy na místech nebo záznam jízdy), tyto zásady se předem
+  <p>Až Spolu dostane další funkce (například společné minihry nebo srazy s fotkou), tyto zásady se předem
     doplní o to, co přesně ukládají a jak dlouho.</p>
 
   <h2>Appka (iOS, Android)</h2>
@@ -122,7 +139,8 @@
     <p><strong>In short:</strong> no accounts, ads, analytics or tracking. The only thing that sends data to the
       game's server is <strong>Spolu</strong> (seeing other players in the city) in the web version. It sends a
       random anonymous ID, a name drawn from a word list, the car's looks and its position <em>in the game</em> –
-      never the real location of your device. Turn Spolu off in the in-game Settings.</p>
+      never the real location of your device – and for other players minigame records, signs and short driving
+      traces with that name (a week, traces 72 hours). Turn Spolu or just the traces off in the in-game Settings.</p>
   </div>
   <ul>
     <li><strong>Spolu (web).</strong> On by default; off in the in-game phone → Settings → Spolu. When on, after the
@@ -132,10 +150,20 @@
       and status (driving, stopped, in the phone, playing a minigame); the in-game district the car is in (for your
       contacts only); signals (greetings and invitations) as numbers of ready-made templates and places of the
       game, passed on to players nearby or to one player and not stored; crews you start or join by a link (the
-      crew code and your membership) and contacts both of you agreed to (until then your consent). Other players in
+      crew code and your membership) and contacts both of you agreed to (until then your consent); minigame results at
+      places of the city (stars, score, time and the number of the game's setup), from which the server keeps the
+      record of the day, the all-time record of the place and challenges for others, <strong>always with your drawn
+      name</strong> (no world leaderboards); signs you leave at a place (the number of a ready-made template such as
+      “Nice view”, maybe a place of the game, and the position in the game; no own text) and who thanked for them;
+      <strong>driving traces</strong>: the last few minutes of your car's drive in the game (position, heading and
+      road layer twice a second) and the car's looks, shown to others as a translucent car with your name and the
+      time (“trace · 3 h ago”); turn traces off separately in Settings → Spolu → “Record driving traces”, which
+      deletes your traces on the server at once and records and shows nothing. Other players in
       the same city see your car, name and status; players far away see only a dot on the in-game map. Your contacts
       also see whether you are online, in which city and district and where in the game you drive; a player still
-      waiting for your consent sees none of it. Only you send a crew link to anyone.</li>
+      waiting for your consent sees none of it. Only you send a crew link to anyone. Records, challenges, signs and
+      traces with your name are seen by all players in the same city, also when you are offline; a player you
+      blocked does not see them and you do not see theirs.</li>
     <li><strong>Where it runs, who sees your IP.</strong> The developer runs the server himself on his own computer
       in the Czech Republic, connected to the internet through <strong>Cloudflare Tunnel</strong> by Cloudflare,
       Inc., which carries the connection and sees your IP address and connection data under
@@ -146,12 +174,16 @@
       connection time and the number of name draws per day, crews and their members and contacts, deleted
       automatically one year after your last connection; a pending contact consent is deleted after a week, and you
       can remove a contact any time in the Contacts app (it goes for both). District, position and signals are held
-      in memory only while you are connected. Your browser keeps (local storage, not cookies) the Spolu ID, key and
+      in memory only while you are connected. The record of the day and challenges are kept for <strong>a week</strong>,
+      the all-time record of a place until the profile is deleted; signs and thanks for them <strong>a week</strong> (at
+      most three signs per player, a new one replaces the oldest; take them down in Settings); driving traces
+      <strong>72 hours</strong> after the last sample (one per player and city). The server deletes them itself after
+      that, and everything goes with the profile. Your browser keeps (local storage, not cookies) the Spolu ID, key and
       name, the Spolu switch, the crew code, the muted and blocked players (blocks are not stored on the server; the
       browser sends them again on connect), drivers met (People page of the Passport), the daily caps of Spolu
-      rewards, your save and settings. Clearing the site data removes the ID from your device; the server profile then expires
-      after a year, or email us below (with your in-game name) to delete it sooner. New Spolu features will be
-      added to this policy before they ship.</li>
+      rewards, the traces switch, your save and settings. Clearing the site data removes the ID from your device; the server profile then expires
+      after a year, or email us below (with your in-game name) to delete it sooner. Further Spolu features
+      (such as minigames together or meetups with a photo) will be added to this policy before they ship.</li>
     <li><strong>App.</strong> No account, ads, analytics, tracking or crash reporting. Spolu is not in the app yet:
       it makes no internet connection, the city map ships with the install. This policy will change before Spolu
       comes to the app. Debug-panel settings live in memory only while the app runs.</li>
