@@ -104,3 +104,82 @@ func TestPurge(t *testing.T) {
 		}
 	}
 }
+
+// The S1 database (no contact_wants) opens with the S2 schema and keeps its rows.
+func TestSchemaForwardKeepsData(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "coop.db")
+	s, err := Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := []byte("0123456789abcdef")
+	if _, err := s.Hello(id, []byte("h"), Name{1, 2, 3}, Look{}, t0); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Exec(`DROP TABLE contact_wants`); err != nil { // as created by S1
+		t.Fatal(err)
+	}
+	s.Close()
+	s, err = Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	if n, err := s.Count("players"); err != nil || n != 1 {
+		t.Fatalf("players after reopen: %d %v", n, err)
+	}
+	if n, err := s.Count("contact_wants"); err != nil || n != 0 {
+		t.Fatalf("contact_wants after reopen: %d %v", n, err)
+	}
+}
+
+func TestContactsAndPurge(t *testing.T) {
+	s := open(t)
+	a, b := []byte("aaaaaaaaaaaaaaaa"), []byte("bbbbbbbbbbbbbbbb")
+	for _, id := range [][]byte{a, b} {
+		if _, err := s.Hello(id, []byte("h"), Name{1, 2, 3}, Look{}, t0); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if m, err := s.WantContact(a, b, t0); err != nil || m {
+		t.Fatalf("first consent: %v %v", m, err)
+	}
+	if m, err := s.WantContact(b, a, t0); err != nil || !m {
+		t.Fatalf("second consent: %v %v", m, err)
+	}
+	if m, err := s.WantContact(a, b, t0); err != nil || !m {
+		t.Fatalf("again: %v %v", m, err)
+	}
+	ca, _ := s.Contacts(a)
+	cb, _ := s.Contacts(b)
+	if len(ca) != 1 || string(ca[0].ID) != string(b) || ca[0].Pending || len(cb) != 1 || string(cb[0].ID) != string(a) {
+		t.Fatalf("contacts: %+v %+v", ca, cb)
+	}
+	if n, _ := s.Count("contact_wants"); n != 0 {
+		t.Fatalf("consents left: %d", n)
+	}
+	// a pending consent expires after keep_challenge_days
+	c := []byte("cccccccccccccccc")
+	if _, err := s.Hello(c, []byte("h"), Name{1, 2, 3}, Look{}, t0); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.WantContact(a, c, t0); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.Purge(t0.Add(8 * 24 * time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	if n, _ := s.Count("contact_wants"); n != 0 {
+		t.Fatalf("old consent kept: %d", n)
+	}
+	if n, _ := s.Count("contacts"); n != 1 {
+		t.Fatalf("contact purged too early: %d", n)
+	}
+	// a profile purged after a year takes its contacts along
+	if _, err := s.Purge(t0.Add(366 * 24 * time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	if n, _ := s.Count("contacts"); n != 0 {
+		t.Fatalf("contacts of purged profiles: %d", n)
+	}
+}

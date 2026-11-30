@@ -1,4 +1,4 @@
-// Spolu (specs/coop.md v1): the messages of one WebSocket between a client and server/coop.
+// Spolu (specs/coop.md v4, protocol 2): the messages of one WebSocket between a client and server/coop.
 //
 // Every WebSocket frame is one binary ClientMsg (client → server) or ServerMsg (server → client).
 // Coordinates are local metres from the city origin (y north) stored as decimetres, like citypack.
@@ -24,6 +24,10 @@ message ClientMsg {
     Block block = 7;
     PartyNew party_new = 8;
     Rename rename = 9;
+    Contact contact = 10;          // protocol 2 (S2)
+    ContactsGet contacts_get = 11;
+    PartyLeave party_leave = 12;
+    Where where = 13;
   }
 }
 
@@ -149,6 +153,25 @@ message Name {
   uint32 num = 3;  // 1..coop.name_num_max
 }
 
+// Consent to be contacts with a player (on) or remove the contact (off). A contact exists once
+// both have sent on; the other one, when in the same room, gets ContactOffer.
+message Contact {
+  bytes id = 1;  // 16 bytes
+  bool on = 2;
+}
+
+// Ask for the own contact list (answer: Contacts).
+message ContactsGet {}
+
+// Leave the current party (the server forgets the membership; the code stays valid for others).
+message PartyLeave {}
+
+// The district the own car is in, sent when it changes: index into districts.yaml + 1, 0 = none.
+// Only contacts see it (Contacts), never other players.
+message Where {
+  uint32 district = 1;
+}
+
 // ---------- server → client
 
 message ServerMsg {
@@ -164,6 +187,8 @@ message ServerMsg {
     Refused refused = 9;
     PartyCode party_code = 10;
     NameSet name_set = 11;
+    ContactOffer contact_offer = 12;  // protocol 2 (S2)
+    Contacts contacts = 13;
   }
 }
 
@@ -179,6 +204,7 @@ message Room {
   uint32 instance = 2;
   uint32 slot = 3;              // own peer slot in this instance (1..)
   repeated PeerJoin peers = 4;
+  bytes party = 5;              // 6-byte party code in effect (empty: none or unknown code)
 }
 
 message PeerJoin {
@@ -246,4 +272,26 @@ message PartyCode {
 
 message NameSet {
   Name name = 1;
+}
+
+// A player in the same room wants to be contacts (answer with Contact{id, on}).
+message ContactOffer {
+  uint32 from = 1;  // slot
+  bytes id = 2;     // 16 bytes
+}
+
+// The own contacts: mutual ones and those still waiting for the other's consent.
+message Contacts {
+  repeated ContactInfo list = 1;
+}
+
+message ContactInfo {
+  bytes id = 1;        // 16 bytes
+  Name name = 2;
+  bool online = 3;
+  uint32 city = 4;     // city index while online in a room
+  uint32 district = 5; // Where.district while online (0 = unknown)
+  sint32 x_dm = 6;     // last pose while online (for "Jedu za ním")
+  sint32 y_dm = 7;
+  bool pending = 8;    // only this player has consented so far
 }

@@ -58,7 +58,7 @@ func Cases() *File {
 	return &File{
 		Module:      "coop",
 		SpecVersion: SpecVersion,
-		Comment:     "specs/coop.md v3. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+		Comment:     "specs/coop.md v4. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
 		Cases: []Case{
 			{Name: "encode client hello, join, look", Config: obj{}, Steps: steps(
 				client(obj{"hello": obj{"protocol": 1, "id": b64(16, 1), "key": b64(32, 3), "name": obj{"adj": 3, "noun": 7, "num": 42}, "look": obj{"car": 2, "paint": 1, "wheels": 0, "decal": 5}}}),
@@ -98,6 +98,38 @@ func Cases() *File {
 				server(obj{"refused": obj{"reason": "REFUSE_UPDATE"}}),
 				server(obj{"partyCode": obj{"code": b64(6, 9)}}),
 				server(obj{"nameSet": obj{"name": obj{"adj": 2, "noun": 3, "num": 1}}}),
+			)},
+			{Name: "encode protocol 2: contacts, party, district", Config: obj{}, Steps: steps(
+				client(obj{"hello": obj{"protocol": 2, "id": b64(16, 1), "key": b64(32, 3), "name": obj{"adj": 3, "noun": 7, "num": 42}}}),
+				client(obj{"contact": obj{"id": b64(16, 40), "on": true}}),
+				client(obj{"contact": obj{"id": b64(16, 40)}}),
+				client(obj{"contactsGet": obj{}}),
+				client(obj{"partyLeave": obj{}}),
+				client(obj{"where": obj{"district": 4}}),
+				client(obj{"where": obj{}}),
+				server(obj{"room": obj{"city": 2, "instance": 1, "slot": 3, "party": b64(6, 9)}}),
+				server(obj{"contactOffer": obj{"from": 7, "id": b64(16, 5)}}),
+				server(obj{"contacts": obj{"list": arr{
+					obj{"id": b64(16, 5), "name": obj{"adj": 4, "noun": 9, "num": 13}, "online": true, "city": 1, "district": 6, "xDm": -1234, "yDm": 5678},
+					obj{"id": b64(16, 60), "name": obj{"adj": 0, "noun": 0, "num": 1}, "pending": true},
+				}}}),
+				server(obj{"contacts": obj{}}),
+			)},
+			{Name: "party link code", Config: obj{}, Steps: steps(
+				act("partyCode", "hex", "000000000000"),
+				act("partyCode", "hex", "ffffffffffff"),
+				act("partyCode", "hex", "0102030405fe"),
+				act("partyBytes", "code", "AEBAGBAF7Y"),
+				act("partyBytes", "code", "aebagbaf7y"),
+				act("partyBytes", "code", "AEBAGBAF7Y======"),
+				act("partyBytes", "code", "AEBAGBAF7"),
+				act("partyBytes", "code", "AEBAGBAF71"),
+				act("partyBytes", "code", "AEBAGBAF7Z"),
+				act("partyBytes", "code", ""),
+			)},
+			{Name: "people badges", Config: obj{"badges": arr{1, 5, 25}}, Steps: steps(
+				act("badges", "met", 0), act("badges", "met", 1), act("badges", "met", 4),
+				act("badges", "met", 5), act("badges", "met", 24), act("badges", "met", 25), act("badges", "met", 300),
 			)},
 			{Name: "city of the day", Config: obj{"cities": cities}, Steps: steps(
 				act("cityOfDay", "t", 0),

@@ -11,12 +11,16 @@ import (
 
 // bytesFields are the only bytes fields allowed, each with its fixed length (specs/coop.md).
 var bytesFields = map[protoreflect.FullName]int{
-	"coop.Hello.id":       16,
-	"coop.Hello.key":      32,
-	"coop.Join.party":     6,
-	"coop.Block.id":       16,
-	"coop.PeerJoin.id":    16,
-	"coop.PartyCode.code": 6,
+	"coop.Hello.id":        16,
+	"coop.Hello.key":       32,
+	"coop.Join.party":      6,
+	"coop.Block.id":        16,
+	"coop.PeerJoin.id":     16,
+	"coop.PartyCode.code":  6,
+	"coop.Room.party":      6,
+	"coop.Contact.id":      16,
+	"coop.ContactOffer.id": 16,
+	"coop.ContactInfo.id":  16,
 }
 
 // C4: no field of the protocol can carry text from a player. There is no string field at all,

@@ -1,5 +1,5 @@
 // Package store keeps the durable part of Spolu in SQLite (modernc.org/sqlite, no cgo):
-// players, parties, contacts, records and challenges, notes and traces (specs/coop.md "Data na
+// players, parties, contacts and consents, records and challenges, notes and traces (specs/coop.md "Data na
 // serveru"). Positions are never stored. Every time comes from the caller.
 package store
 
@@ -58,6 +58,12 @@ CREATE TABLE IF NOT EXISTS contacts (
   a BLOB NOT NULL, b BLOB NOT NULL, created_s INTEGER NOT NULL,
   PRIMARY KEY (a, b)
 );
+CREATE TABLE IF NOT EXISTS contact_wants (
+  a BLOB NOT NULL, b BLOB NOT NULL, created_s INTEGER NOT NULL,
+  PRIMARY KEY (a, b)
+);
+CREATE INDEX IF NOT EXISTS contact_wants_b ON contact_wants (b);
+CREATE INDEX IF NOT EXISTS contacts_b ON contacts (b);
 CREATE TABLE IF NOT EXISTS records (
   city INTEGER NOT NULL, spot INTEGER NOT NULL, day INTEGER NOT NULL,
   id BLOB NOT NULL, stars INTEGER NOT NULL, score INTEGER NOT NULL, ms INTEGER NOT NULL,
@@ -176,6 +182,130 @@ func (s *Store) JoinParty(code, id []byte, now time.Time) error {
 // ErrNoParty: unknown party code.
 var ErrNoParty = errors.New("store: unknown party")
 
+// LeaveParty forgets the membership of id in the party (the code stays valid for the others).
+func (s *Store) LeaveParty(code, id []byte) error {
+	if _, err := s.db.Exec(`DELETE FROM party_members WHERE code = ? AND id = ?`, code, id); err != nil {
+		return fmt.Errorf("store: leave party: %w", err)
+	}
+	return nil
+}
+
+// ErrNoPlayer: the other id has no profile.
+var ErrNoPlayer = errors.New("store: unknown player")
+
+// ErrContactsFull: coop.contacts_max contacts and pending consents reached.
+var ErrContactsFull = errors.New("store: too many contacts")
+
+// pair orders two ids so a contact is stored once.
+func pair(a, b []byte) ([]byte, []byte) {
+	if string(a) > string(b) {
+		return b, a
+	}
+	return a, b
+}
+
+// WantContact stores the consent of from to be contacts with to (specs/coop.md v4 "Kontakty").
+// When to has consented already the contact is made and both consents go; mutual reports a
+// contact (also one that existed before).
+func (s *Store) WantContact(from, to []byte, now time.Time) (mutual bool, err error) {
+	tx, err := s.db.Begin()
+	if err != nil {
+		return false, fmt.Errorf("store: want contact: %w", err)
+	}
+	defer tx.Rollback()
+	var n int
+	if err := tx.QueryRow(`SELECT COUNT(*) FROM players WHERE id = ?`, to).Scan(&n); err != nil {
+		return false, fmt.Errorf("store: want contact: %w", err)
+	}
+	if n == 0 {
+		return false, ErrNoPlayer
+	}
+	a, b := pair(from, to)
+	if err := tx.QueryRow(`SELECT COUNT(*) FROM contacts WHERE a = ? AND b = ?`, a, b).Scan(&n); err != nil {
+		return false, fmt.Errorf("store: want contact: %w", err)
+	}
+	if n > 0 {
+		return true, nil
+	}
+	var mine int
+	if err := tx.QueryRow(`SELECT (SELECT COUNT(*) FROM contacts WHERE a = ? OR b = ?) + (SELECT COUNT(*) FROM contact_wants WHERE a = ?)`,
+		from, from, from).Scan(&mine); err != nil {
+		return false, fmt.Errorf("store: want contact: %w", err)
+	}
+	if err := tx.QueryRow(`SELECT COUNT(*) FROM contact_wants WHERE a = ? AND b = ?`, to, from).Scan(&n); err != nil {
+		return false, fmt.Errorf("store: want contact: %w", err)
+	}
+	if n > 0 {
+		if mine >= shared.ContactsMax {
+			return false, ErrContactsFull
+		}
+		if _, err := tx.Exec(`DELETE FROM contact_wants WHERE (a = ? AND b = ?) OR (a = ? AND b = ?)`, from, to, to, from); err != nil {
+			return false, fmt.Errorf("store: want contact: %w", err)
+		}
+		if _, err := tx.Exec(`INSERT INTO contacts (a, b, created_s) VALUES (?, ?, ?)`, a, b, now.Unix()); err != nil {
+			return false, fmt.Errorf("store: want contact: %w", err)
+		}
+		return true, tx.Commit()
+	}
+	if err := tx.QueryRow(`SELECT COUNT(*) FROM contact_wants WHERE a = ? AND b = ?`, from, to).Scan(&n); err != nil {
+		return false, fmt.Errorf("store: want contact: %w", err)
+	}
+	if n == 0 && mine >= shared.ContactsMax {
+		return false, ErrContactsFull
+	}
+	if _, err := tx.Exec(`INSERT OR REPLACE INTO contact_wants (a, b, created_s) VALUES (?, ?, ?)`, from, to, now.Unix()); err != nil {
+		return false, fmt.Errorf("store: want contact: %w", err)
+	}
+	return false, tx.Commit()
+}
+
+// RemoveContact deletes the contact of a and b and the consents of both.
+func (s *Store) RemoveContact(x, y []byte) error {
+	a, b := pair(x, y)
+	if _, err := s.db.Exec(`DELETE FROM contacts WHERE a = ? AND b = ?`, a, b); err != nil {
+		return fmt.Errorf("store: remove contact: %w", err)
+	}
+	if _, err := s.db.Exec(`DELETE FROM contact_wants WHERE (a = ? AND b = ?) OR (a = ? AND b = ?)`, x, y, y, x); err != nil {
+		return fmt.Errorf("store: remove contact: %w", err)
+	}
+	return nil
+}
+
+// Contact is one row of the contact list of a player.
+type Contact struct {
+	ID      []byte
+	Name    Name
+	Pending bool // only the owner of the list has consented
+}
+
+// Contacts lists the contacts of id and its own pending consents, ordered by id.
+func (s *Store) Contacts(id []byte) ([]Contact, error) {
+	rows, err := s.db.Query(`
+		SELECT o, p.adj, p.noun, p.num, pending FROM (
+			SELECT CASE WHEN a = ? THEN b ELSE a END AS o, 0 AS pending FROM contacts WHERE a = ? OR b = ?
+			UNION ALL
+			SELECT b AS o, 1 AS pending FROM contact_wants WHERE a = ?
+		) JOIN players p ON p.id = o ORDER BY o`, id, id, id, id)
+	if err != nil {
+		return nil, fmt.Errorf("store: contacts: %w", err)
+	}
+	defer rows.Close()
+	var out []Contact
+	for rows.Next() {
+		var c Contact
+		var pend int
+		if err := rows.Scan(&c.ID, &c.Name.Adj, &c.Name.Noun, &c.Name.Num, &pend); err != nil {
+			return nil, fmt.Errorf("store: contacts: %w", err)
+		}
+		c.Pending = pend != 0
+		out = append(out, c)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("store: contacts: %w", err)
+	}
+	return out, nil
+}
+
 // Purge removes what is past its retention (specs/coop.md, tuning coop.keep_*) and returns the
 // number of rows removed.
 func (s *Store) Purge(now time.Time) (int64, error) {
@@ -190,6 +320,8 @@ func (s *Store) Purge(now time.Time) (int64, error) {
 		{`DELETE FROM records WHERE created_s < ? AND day >= 0`, t - shared.KeepChallengeDays*86400},
 		{`DELETE FROM party_members WHERE id IN (SELECT id FROM players WHERE seen_s < ?)`, t - shared.KeepProfileDays*86400},
 		{`DELETE FROM contacts WHERE a IN (SELECT id FROM players WHERE seen_s < ?) OR b IN (SELECT id FROM players WHERE seen_s < ?)`, t - shared.KeepProfileDays*86400},
+		{`DELETE FROM contact_wants WHERE a IN (SELECT id FROM players WHERE seen_s < ?) OR b IN (SELECT id FROM players WHERE seen_s < ?)`, t - shared.KeepProfileDays*86400},
+		{`DELETE FROM contact_wants WHERE created_s < ?`, t - shared.KeepChallengeDays*86400},
 		{`DELETE FROM players WHERE seen_s < ?`, t - shared.KeepProfileDays*86400},
 	}
 	var total int64

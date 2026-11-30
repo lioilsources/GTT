@@ -1,5 +1,5 @@
-// Package hub is the Spolu relay (specs/coop.md): identities, city rooms with instances, poses
-// sent to the area of interest, template signals, parties and the server limits. It knows no
+// Package hub is the Spolu relay (specs/coop.md v4): identities, city rooms with instances, poses
+// sent to the area of interest, template signals, parties, contacts and the server limits. It knows no
 // network and no clock: the web layer feeds it frames and the time, tests do the same.
 package hub
 
@@ -113,6 +113,7 @@ type Session struct {
 	sent       map[*Session]uint32
 	blocked    map[string]bool
 	lastSignal time.Time
+	district   uint32 // Where.district (v4), only for contacts
 }
 
 // Open registers a connection from ip.
@@ -220,6 +221,13 @@ func (s *Session) Handle(b []byte, now time.Time) {
 		}
 		if body.Block.On {
 			s.blocked[string(body.Block.Id)] = true
+			if err := h.store.RemoveContact(s.id, body.Block.Id); err != nil {
+				h.log.Error("block", "err", err)
+			}
+			s.sendContacts()
+			if o := h.online[string(body.Block.Id)]; o != nil {
+				o.sendContacts()
+			}
 		} else {
 			delete(s.blocked, string(body.Block.Id))
 		}
@@ -227,6 +235,18 @@ func (s *Session) Handle(b []byte, now time.Time) {
 		s.newParty(now)
 	case *pb.ClientMsg_Rename:
 		s.rename(body.Rename.GetName(), now)
+	case *pb.ClientMsg_Contact:
+		s.contact(body.Contact, now)
+	case *pb.ClientMsg_ContactsGet:
+		s.sendContacts()
+	case *pb.ClientMsg_PartyLeave:
+		s.leaveParty()
+	case *pb.ClientMsg_Where:
+		if s.room == nil || int(body.Where.District) > len(shared.Cities[s.room.city].Districts) {
+			h.drop(DropRange)
+			return
+		}
+		s.district = body.Where.District
 	default:
 		h.drop(DropOrder)
 	}
@@ -322,7 +342,7 @@ func (s *Session) leave() {
 		delete(o.sent, s)
 		o.send(&pb.ServerMsg{Body: &pb.ServerMsg_PeerLeave{PeerLeave: &pb.PeerLeave{Slot: s.slot}}})
 	}
-	s.room, s.slot, s.pose, s.sent = nil, 0, nil, map[*Session]uint32{}
+	s.room, s.slot, s.pose, s.sent, s.district = nil, 0, nil, map[*Session]uint32{}, 0
 	if len(r.members) == 0 {
 		list := s.h.rooms[r.city]
 		for i, x := range list {
@@ -388,7 +408,7 @@ func (s *Session) join(j *pb.Join, now time.Time) {
 		}
 	}
 	r.members[s.slot] = s
-	s.send(&pb.ServerMsg{Body: &pb.ServerMsg_Room{Room: &pb.Room{City: r.city, Instance: r.instance, Slot: s.slot, Peers: peers}}})
+	s.send(&pb.ServerMsg{Body: &pb.ServerMsg_Room{Room: &pb.Room{City: r.city, Instance: r.instance, Slot: s.slot, Peers: peers, Party: []byte(s.party)}}})
 	s.announce()
 }
 
@@ -571,6 +591,101 @@ func (s *Session) newParty(now time.Time) {
 	}
 	s.party = string(code)
 	s.send(&pb.ServerMsg{Body: &pb.ServerMsg_PartyCode{PartyCode: &pb.PartyCode{Code: code}}})
+	s.reannounce()
+}
+
+// leaveParty: PartyLeave (v4). The membership goes, the code stays valid for the others.
+func (s *Session) leaveParty() {
+	if s.party == "" {
+		return
+	}
+	if err := s.h.store.LeaveParty([]byte(s.party), s.id); err != nil {
+		s.h.log.Error("leave party", "err", err)
+	}
+	s.party = ""
+	s.reannounce()
+}
+
+// reannounce sends PeerJoin both ways after the own party changed (the party flag is per pair).
+func (s *Session) reannounce() {
+	if s.room == nil {
+		return
+	}
+	s.announce()
+	for _, slot := range sortedSlots(s.room) {
+		o := s.room.members[slot]
+		if o != s && !s.blocks(o) {
+			s.send(&pb.ServerMsg{Body: &pb.ServerMsg_PeerJoin{PeerJoin: s.peerJoin(o)}})
+		}
+	}
+}
+
+// contact: Contact{id, on} (specs/coop.md v4 "Kontakty").
+func (s *Session) contact(c *pb.Contact, now time.Time) {
+	h := s.h
+	if len(c.Id) != schema.BytesLen("coop.Contact.id") || string(c.Id) == string(s.id) {
+		h.drop(DropRange)
+		return
+	}
+	o := h.online[string(c.Id)]
+	if !c.On {
+		if err := h.store.RemoveContact(s.id, c.Id); err != nil {
+			h.log.Error("contact", "err", err)
+			return
+		}
+		s.sendContacts()
+		if o != nil {
+			o.sendContacts()
+		}
+		return
+	}
+	if o != nil && s.blocks(o) {
+		h.drop(DropRange)
+		return
+	}
+	mutual, err := h.store.WantContact(s.id, c.Id, now)
+	switch {
+	case errors.Is(err, store.ErrNoPlayer), errors.Is(err, store.ErrContactsFull):
+		h.drop(DropRange)
+		return
+	case err != nil:
+		h.log.Error("contact", "err", err)
+		return
+	}
+	s.sendContacts()
+	if o == nil {
+		return
+	}
+	if mutual {
+		o.sendContacts()
+	} else if o.room != nil && o.room == s.room {
+		o.send(&pb.ServerMsg{Body: &pb.ServerMsg_ContactOffer{ContactOffer: &pb.ContactOffer{From: s.slot, Id: s.id}}})
+	}
+}
+
+// sendContacts answers the contact list: presence, city, district and pose only for mutual contacts.
+func (s *Session) sendContacts() {
+	h := s.h
+	rows, err := h.store.Contacts(s.id)
+	if err != nil {
+		h.log.Error("contacts", "err", err)
+		return
+	}
+	list := make([]*pb.ContactInfo, 0, len(rows))
+	for _, r := range rows {
+		ci := &pb.ContactInfo{Id: r.ID, Name: &pb.Name{Adj: r.Name.Adj, Noun: r.Name.Noun, Num: r.Name.Num}, Pending: r.Pending}
+		if o := h.online[string(r.ID)]; o != nil && !r.Pending && !s.blocks(o) {
+			ci.Online = true
+			if o.room != nil {
+				ci.City, ci.District = o.room.city, o.district
+				if o.pose != nil {
+					ci.XDm, ci.YDm = o.pose.XDm, o.pose.YDm
+				}
+			}
+		}
+		list = append(list, ci)
+	}
+	s.send(&pb.ServerMsg{Body: &pb.ServerMsg_Contacts{Contacts: &pb.Contacts{List: list}}})
 }
 
 func (s *Session) rename(n *pb.Name, now time.Time) {

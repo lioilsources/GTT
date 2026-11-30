@@ -1,7 +1,7 @@
 {
  "module": "coop",
- "specVersion": 3,
- "$comment": "specs/coop.md v3. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+ "specVersion": 4,
+ "$comment": "specs/coop.md v4. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
  "cases": [
   {
    "name": "encode client hello, join, look",
@@ -536,6 +536,405 @@
      },
      "state": {
       "hex": "5a080a06080210031801"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "encode protocol 2: contacts, party, district",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "hello": {
+        "id": "AQgPFh0kKzI5QEdOVVxjag==",
+        "key": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw=",
+        "name": {
+         "adj": 3,
+         "noun": 7,
+         "num": 42
+        },
+        "protocol": 2
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "0a3e0802121001080f161d242b323940474e555c636a1a20030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dc220608031007182a"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "contact": {
+        "id": "KC82PURLUllgZ251fIOKkQ==",
+        "on": true
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "52140a10282f363d444b525960676e757c838a911001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "contact": {
+        "id": "KC82PURLUllgZ251fIOKkQ=="
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "52120a10282f363d444b525960676e757c838a91"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "contactsGet": {}
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "5a00"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "partyLeave": {}
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "6200"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "where": {
+        "district": 4
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "6a020804"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "where": {}
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "6a00"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "room": {
+        "city": 2,
+        "instance": 1,
+        "party": "CRAXHiUs",
+        "slot": 3
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "120e0802100118032a060910171e252c"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "contactOffer": {
+        "from": 7,
+        "id": "BQwTGiEoLzY9REtSWWBnbg=="
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "621408071210050c131a21282f363d444b525960676e"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "contacts": {
+        "list": [
+         {
+          "city": 1,
+          "district": 6,
+          "id": "BQwTGiEoLzY9REtSWWBnbg==",
+          "name": {
+           "adj": 4,
+           "noun": 9,
+           "num": 13
+          },
+          "online": true,
+          "xDm": -1234,
+          "yDm": 5678
+         },
+         {
+          "id": "PENKUVhfZm10e4KJkJeepQ==",
+          "name": {
+           "adj": 0,
+           "noun": 0,
+           "num": 1
+          },
+          "pending": true
+         }
+        ]
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "6a420a260a10050c131a21282f363d444b525960676e120608041009180d18012001280630a31338dc580a180a103c434a51585f666d747b828990979ea5120218014001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "contacts": {}
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "6a00"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "party link code",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "hex": "000000000000",
+      "op": "partyCode"
+     },
+     "state": {
+      "code": "AAAAAAAAAA"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hex": "ffffffffffff",
+      "op": "partyCode"
+     },
+     "state": {
+      "code": "7777777774"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hex": "0102030405fe",
+      "op": "partyCode"
+     },
+     "state": {
+      "code": "AEBAGBAF7Y"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "code": "AEBAGBAF7Y",
+      "op": "partyBytes"
+     },
+     "state": {
+      "hex": "0102030405fe"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "code": "aebagbaf7y",
+      "op": "partyBytes"
+     },
+     "state": {
+      "hex": "0102030405fe"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "code": "AEBAGBAF7Y======",
+      "op": "partyBytes"
+     },
+     "state": {
+      "hex": "0102030405fe"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "code": "AEBAGBAF7",
+      "op": "partyBytes"
+     },
+     "state": {
+      "hex": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "code": "AEBAGBAF71",
+      "op": "partyBytes"
+     },
+     "state": {
+      "hex": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "code": "AEBAGBAF7Z",
+      "op": "partyBytes"
+     },
+     "state": {
+      "hex": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "code": "",
+      "op": "partyBytes"
+     },
+     "state": {
+      "hex": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "people badges",
+   "config": {
+    "badges": [
+     1,
+     5,
+     25
+    ]
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "met": 0,
+      "op": "badges"
+     },
+     "state": {
+      "badges": 0,
+      "next": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "met": 1,
+      "op": "badges"
+     },
+     "state": {
+      "badges": 1,
+      "next": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "met": 4,
+      "op": "badges"
+     },
+     "state": {
+      "badges": 1,
+      "next": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "met": 5,
+      "op": "badges"
+     },
+     "state": {
+      "badges": 2,
+      "next": 25
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "met": 24,
+      "op": "badges"
+     },
+     "state": {
+      "badges": 2,
+      "next": 25
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "met": 25,
+      "op": "badges"
+     },
+     "state": {
+      "badges": 3,
+      "next": 0
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "met": 300,
+      "op": "badges"
+     },
+     "state": {
+      "badges": 3,
+      "next": 0
      }
     }
    ],

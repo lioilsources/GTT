@@ -31,6 +31,10 @@ enum ClientMsg_Body {
   block,
   partyNew,
   rename,
+  contact,
+  contactsGet,
+  partyLeave,
+  where,
   notSet
 }
 
@@ -45,6 +49,10 @@ class ClientMsg extends $pb.GeneratedMessage {
     Block? block,
     PartyNew? partyNew,
     Rename? rename,
+    Contact? contact,
+    ContactsGet? contactsGet,
+    PartyLeave? partyLeave,
+    Where? where,
   }) {
     final result = ClientMsg._();
     if (hello != null) result.hello = hello;
@@ -56,6 +64,10 @@ class ClientMsg extends $pb.GeneratedMessage {
     if (block != null) result.block = block;
     if (partyNew != null) result.partyNew = partyNew;
     if (rename != null) result.rename = rename;
+    if (contact != null) result.contact = contact;
+    if (contactsGet != null) result.contactsGet = contactsGet;
+    if (partyLeave != null) result.partyLeave = partyLeave;
+    if (where != null) result.where = where;
     return result;
   }
 
@@ -78,13 +90,17 @@ class ClientMsg extends $pb.GeneratedMessage {
     7: ClientMsg_Body.block,
     8: ClientMsg_Body.partyNew,
     9: ClientMsg_Body.rename,
+    10: ClientMsg_Body.contact,
+    11: ClientMsg_Body.contactsGet,
+    12: ClientMsg_Body.partyLeave,
+    13: ClientMsg_Body.where,
     0: ClientMsg_Body.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ClientMsg',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
       createEmptyInstance: ClientMsg.$_createMessage)
-    ..oo(0, [1, 2, 3, 4, 5, 6, 7, 8, 9])
+    ..oo(0, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
     ..aOM<Hello>(1, _omitFieldNames ? '' : 'hello',
         subBuilder: Hello.$_createMessage)
     ..aOM<Join>(2, _omitFieldNames ? '' : 'join',
@@ -103,6 +119,14 @@ class ClientMsg extends $pb.GeneratedMessage {
         subBuilder: PartyNew.$_createMessage)
     ..aOM<Rename>(9, _omitFieldNames ? '' : 'rename',
         subBuilder: Rename.$_createMessage)
+    ..aOM<Contact>(10, _omitFieldNames ? '' : 'contact',
+        subBuilder: Contact.$_createMessage)
+    ..aOM<ContactsGet>(11, _omitFieldNames ? '' : 'contactsGet',
+        subBuilder: ContactsGet.$_createMessage)
+    ..aOM<PartyLeave>(12, _omitFieldNames ? '' : 'partyLeave',
+        subBuilder: PartyLeave.$_createMessage)
+    ..aOM<Where>(13, _omitFieldNames ? '' : 'where',
+        subBuilder: Where.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -134,6 +158,10 @@ class ClientMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(7)
   @$pb.TagNumber(8)
   @$pb.TagNumber(9)
+  @$pb.TagNumber(10)
+  @$pb.TagNumber(11)
+  @$pb.TagNumber(12)
+  @$pb.TagNumber(13)
   ClientMsg_Body whichBody() => _ClientMsg_BodyByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
@@ -144,6 +172,10 @@ class ClientMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(7)
   @$pb.TagNumber(8)
   @$pb.TagNumber(9)
+  @$pb.TagNumber(10)
+  @$pb.TagNumber(11)
+  @$pb.TagNumber(12)
+  @$pb.TagNumber(13)
   void clearBody() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -244,6 +276,50 @@ class ClientMsg extends $pb.GeneratedMessage {
   void clearRename() => $_clearField(9);
   @$pb.TagNumber(9)
   Rename ensureRename() => $_ensure(8);
+
+  @$pb.TagNumber(10)
+  Contact get contact => $_getN(9);
+  @$pb.TagNumber(10)
+  set contact(Contact value) => $_setField(10, value);
+  @$pb.TagNumber(10)
+  $core.bool hasContact() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearContact() => $_clearField(10);
+  @$pb.TagNumber(10)
+  Contact ensureContact() => $_ensure(9);
+
+  @$pb.TagNumber(11)
+  ContactsGet get contactsGet => $_getN(10);
+  @$pb.TagNumber(11)
+  set contactsGet(ContactsGet value) => $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasContactsGet() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearContactsGet() => $_clearField(11);
+  @$pb.TagNumber(11)
+  ContactsGet ensureContactsGet() => $_ensure(10);
+
+  @$pb.TagNumber(12)
+  PartyLeave get partyLeave => $_getN(11);
+  @$pb.TagNumber(12)
+  set partyLeave(PartyLeave value) => $_setField(12, value);
+  @$pb.TagNumber(12)
+  $core.bool hasPartyLeave() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearPartyLeave() => $_clearField(12);
+  @$pb.TagNumber(12)
+  PartyLeave ensurePartyLeave() => $_ensure(11);
+
+  @$pb.TagNumber(13)
+  Where get where => $_getN(12);
+  @$pb.TagNumber(13)
+  set where(Where value) => $_setField(13, value);
+  @$pb.TagNumber(13)
+  $core.bool hasWhere() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearWhere() => $_clearField(13);
+  @$pb.TagNumber(13)
+  Where ensureWhere() => $_ensure(12);
 }
 
 /// First message after the socket opens. protocol = tuning coop.protocol.
@@ -1139,6 +1215,215 @@ class Name extends $pb.GeneratedMessage {
   void clearNum() => $_clearField(3);
 }
 
+/// Consent to be contacts with a player (on) or remove the contact (off). A contact exists once
+/// both have sent on; the other one, when in the same room, gets ContactOffer.
+class Contact extends $pb.GeneratedMessage {
+  factory Contact({
+    $core.List<$core.int>? id,
+    $core.bool? on,
+  }) {
+    final result = Contact._();
+    if (id != null) result.id = id;
+    if (on != null) result.on = on;
+    return result;
+  }
+
+  Contact._();
+
+  factory Contact.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Contact()..mergeFromBuffer(data, registry);
+  factory Contact.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Contact()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Contact',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Contact.$_createMessage)
+    ..a<$core.List<$core.int>>(
+        1, _omitFieldNames ? '' : 'id', $pb.PbFieldType.OY)
+    ..aOB(2, _omitFieldNames ? '' : 'on')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Contact clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Contact copyWith(void Function(Contact) updates) =>
+      super.copyWith((message) => updates(message as Contact)) as Contact;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Contact() / Contact.new instead')
+  static Contact create() => Contact._();
+  static $pb.GeneratedMessage $_createMessage() => Contact._();
+  @$core.override
+  Contact createEmptyInstance() => Contact._();
+  @$core.pragma('dart2js:noInline')
+  static Contact getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Contact>(Contact.$_createMessage);
+  static Contact? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.List<$core.int> get id => $_getN(0);
+  @$pb.TagNumber(1)
+  set id($core.List<$core.int> value) => $_setBytes(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get on => $_getBF(1);
+  @$pb.TagNumber(2)
+  set on($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasOn() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearOn() => $_clearField(2);
+}
+
+/// Ask for the own contact list (answer: Contacts).
+class ContactsGet extends $pb.GeneratedMessage {
+  factory ContactsGet() => ContactsGet._();
+
+  ContactsGet._();
+
+  factory ContactsGet.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContactsGet()..mergeFromBuffer(data, registry);
+  factory ContactsGet.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContactsGet()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ContactsGet',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: ContactsGet.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContactsGet clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContactsGet copyWith(void Function(ContactsGet) updates) =>
+      super.copyWith((message) => updates(message as ContactsGet))
+          as ContactsGet;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ContactsGet() / ContactsGet.new instead')
+  static ContactsGet create() => ContactsGet._();
+  static $pb.GeneratedMessage $_createMessage() => ContactsGet._();
+  @$core.override
+  ContactsGet createEmptyInstance() => ContactsGet._();
+  @$core.pragma('dart2js:noInline')
+  static ContactsGet getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ContactsGet>(
+          ContactsGet.$_createMessage);
+  static ContactsGet? _defaultInstance;
+}
+
+/// Leave the current party (the server forgets the membership; the code stays valid for others).
+class PartyLeave extends $pb.GeneratedMessage {
+  factory PartyLeave() => PartyLeave._();
+
+  PartyLeave._();
+
+  factory PartyLeave.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PartyLeave()..mergeFromBuffer(data, registry);
+  factory PartyLeave.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PartyLeave()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PartyLeave',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: PartyLeave.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PartyLeave clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PartyLeave copyWith(void Function(PartyLeave) updates) =>
+      super.copyWith((message) => updates(message as PartyLeave)) as PartyLeave;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PartyLeave() / PartyLeave.new instead')
+  static PartyLeave create() => PartyLeave._();
+  static $pb.GeneratedMessage $_createMessage() => PartyLeave._();
+  @$core.override
+  PartyLeave createEmptyInstance() => PartyLeave._();
+  @$core.pragma('dart2js:noInline')
+  static PartyLeave getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PartyLeave>(PartyLeave.$_createMessage);
+  static PartyLeave? _defaultInstance;
+}
+
+/// The district the own car is in, sent when it changes: index into districts.yaml + 1, 0 = none.
+/// Only contacts see it (Contacts), never other players.
+class Where extends $pb.GeneratedMessage {
+  factory Where({
+    $core.int? district,
+  }) {
+    final result = Where._();
+    if (district != null) result.district = district;
+    return result;
+  }
+
+  Where._();
+
+  factory Where.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Where()..mergeFromBuffer(data, registry);
+  factory Where.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Where()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Where',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Where.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'district', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Where clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Where copyWith(void Function(Where) updates) =>
+      super.copyWith((message) => updates(message as Where)) as Where;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Where() / Where.new instead')
+  static Where create() => Where._();
+  static $pb.GeneratedMessage $_createMessage() => Where._();
+  @$core.override
+  Where createEmptyInstance() => Where._();
+  @$core.pragma('dart2js:noInline')
+  static Where getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Where>(Where.$_createMessage);
+  static Where? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get district => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set district($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasDistrict() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearDistrict() => $_clearField(1);
+}
+
 enum ServerMsg_Body {
   welcome,
   room,
@@ -1151,6 +1436,8 @@ enum ServerMsg_Body {
   refused,
   partyCode,
   nameSet,
+  contactOffer,
+  contacts,
   notSet
 }
 
@@ -1167,6 +1454,8 @@ class ServerMsg extends $pb.GeneratedMessage {
     Refused? refused,
     PartyCode? partyCode,
     NameSet? nameSet,
+    ContactOffer? contactOffer,
+    Contacts? contacts,
   }) {
     final result = ServerMsg._();
     if (welcome != null) result.welcome = welcome;
@@ -1180,6 +1469,8 @@ class ServerMsg extends $pb.GeneratedMessage {
     if (refused != null) result.refused = refused;
     if (partyCode != null) result.partyCode = partyCode;
     if (nameSet != null) result.nameSet = nameSet;
+    if (contactOffer != null) result.contactOffer = contactOffer;
+    if (contacts != null) result.contacts = contacts;
     return result;
   }
 
@@ -1204,13 +1495,15 @@ class ServerMsg extends $pb.GeneratedMessage {
     9: ServerMsg_Body.refused,
     10: ServerMsg_Body.partyCode,
     11: ServerMsg_Body.nameSet,
+    12: ServerMsg_Body.contactOffer,
+    13: ServerMsg_Body.contacts,
     0: ServerMsg_Body.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServerMsg',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
       createEmptyInstance: ServerMsg.$_createMessage)
-    ..oo(0, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+    ..oo(0, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
     ..aOM<Welcome>(1, _omitFieldNames ? '' : 'welcome',
         subBuilder: Welcome.$_createMessage)
     ..aOM<Room>(2, _omitFieldNames ? '' : 'room',
@@ -1233,6 +1526,10 @@ class ServerMsg extends $pb.GeneratedMessage {
         subBuilder: PartyCode.$_createMessage)
     ..aOM<NameSet>(11, _omitFieldNames ? '' : 'nameSet',
         subBuilder: NameSet.$_createMessage)
+    ..aOM<ContactOffer>(12, _omitFieldNames ? '' : 'contactOffer',
+        subBuilder: ContactOffer.$_createMessage)
+    ..aOM<Contacts>(13, _omitFieldNames ? '' : 'contacts',
+        subBuilder: Contacts.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1266,6 +1563,8 @@ class ServerMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(9)
   @$pb.TagNumber(10)
   @$pb.TagNumber(11)
+  @$pb.TagNumber(12)
+  @$pb.TagNumber(13)
   ServerMsg_Body whichBody() => _ServerMsg_BodyByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
@@ -1278,6 +1577,8 @@ class ServerMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(9)
   @$pb.TagNumber(10)
   @$pb.TagNumber(11)
+  @$pb.TagNumber(12)
+  @$pb.TagNumber(13)
   void clearBody() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -1400,6 +1701,28 @@ class ServerMsg extends $pb.GeneratedMessage {
   void clearNameSet() => $_clearField(11);
   @$pb.TagNumber(11)
   NameSet ensureNameSet() => $_ensure(10);
+
+  @$pb.TagNumber(12)
+  ContactOffer get contactOffer => $_getN(11);
+  @$pb.TagNumber(12)
+  set contactOffer(ContactOffer value) => $_setField(12, value);
+  @$pb.TagNumber(12)
+  $core.bool hasContactOffer() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearContactOffer() => $_clearField(12);
+  @$pb.TagNumber(12)
+  ContactOffer ensureContactOffer() => $_ensure(11);
+
+  @$pb.TagNumber(13)
+  Contacts get contacts => $_getN(12);
+  @$pb.TagNumber(13)
+  set contacts(Contacts value) => $_setField(13, value);
+  @$pb.TagNumber(13)
+  $core.bool hasContacts() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearContacts() => $_clearField(13);
+  @$pb.TagNumber(13)
+  Contacts ensureContacts() => $_ensure(12);
 }
 
 class Welcome extends $pb.GeneratedMessage {
@@ -1493,12 +1816,14 @@ class Room extends $pb.GeneratedMessage {
     $core.int? instance,
     $core.int? slot,
     $core.Iterable<PeerJoin>? peers,
+    $core.List<$core.int>? party,
   }) {
     final result = Room._();
     if (city != null) result.city = city;
     if (instance != null) result.instance = instance;
     if (slot != null) result.slot = slot;
     if (peers != null) result.peers.addAll(peers);
+    if (party != null) result.party = party;
     return result;
   }
 
@@ -1520,6 +1845,8 @@ class Room extends $pb.GeneratedMessage {
     ..aI(3, _omitFieldNames ? '' : 'slot', fieldType: $pb.PbFieldType.OU3)
     ..pPM<PeerJoin>(4, _omitFieldNames ? '' : 'peers',
         subBuilder: PeerJoin.$_createMessage)
+    ..a<$core.List<$core.int>>(
+        5, _omitFieldNames ? '' : 'party', $pb.PbFieldType.OY)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1571,6 +1898,15 @@ class Room extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(4)
   $pb.PbList<PeerJoin> get peers => $_getList(3);
+
+  @$pb.TagNumber(5)
+  $core.List<$core.int> get party => $_getN(4);
+  @$pb.TagNumber(5)
+  set party($core.List<$core.int> value) => $_setBytes(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasParty() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearParty() => $_clearField(5);
 }
 
 class PeerJoin extends $pb.GeneratedMessage {
@@ -2322,6 +2658,273 @@ class NameSet extends $pb.GeneratedMessage {
   void clearName() => $_clearField(1);
   @$pb.TagNumber(1)
   Name ensureName() => $_ensure(0);
+}
+
+/// A player in the same room wants to be contacts (answer with Contact{id, on}).
+class ContactOffer extends $pb.GeneratedMessage {
+  factory ContactOffer({
+    $core.int? from,
+    $core.List<$core.int>? id,
+  }) {
+    final result = ContactOffer._();
+    if (from != null) result.from = from;
+    if (id != null) result.id = id;
+    return result;
+  }
+
+  ContactOffer._();
+
+  factory ContactOffer.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContactOffer()..mergeFromBuffer(data, registry);
+  factory ContactOffer.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContactOffer()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ContactOffer',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: ContactOffer.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'from', fieldType: $pb.PbFieldType.OU3)
+    ..a<$core.List<$core.int>>(
+        2, _omitFieldNames ? '' : 'id', $pb.PbFieldType.OY)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContactOffer clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContactOffer copyWith(void Function(ContactOffer) updates) =>
+      super.copyWith((message) => updates(message as ContactOffer))
+          as ContactOffer;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ContactOffer() / ContactOffer.new instead')
+  static ContactOffer create() => ContactOffer._();
+  static $pb.GeneratedMessage $_createMessage() => ContactOffer._();
+  @$core.override
+  ContactOffer createEmptyInstance() => ContactOffer._();
+  @$core.pragma('dart2js:noInline')
+  static ContactOffer getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ContactOffer>(
+          ContactOffer.$_createMessage);
+  static ContactOffer? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get from => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set from($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasFrom() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearFrom() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.List<$core.int> get id => $_getN(1);
+  @$pb.TagNumber(2)
+  set id($core.List<$core.int> value) => $_setBytes(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearId() => $_clearField(2);
+}
+
+/// The own contacts: mutual ones and those still waiting for the other's consent.
+class Contacts extends $pb.GeneratedMessage {
+  factory Contacts({
+    $core.Iterable<ContactInfo>? list,
+  }) {
+    final result = Contacts._();
+    if (list != null) result.list.addAll(list);
+    return result;
+  }
+
+  Contacts._();
+
+  factory Contacts.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Contacts()..mergeFromBuffer(data, registry);
+  factory Contacts.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Contacts()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Contacts',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Contacts.$_createMessage)
+    ..pPM<ContactInfo>(1, _omitFieldNames ? '' : 'list',
+        subBuilder: ContactInfo.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Contacts clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Contacts copyWith(void Function(Contacts) updates) =>
+      super.copyWith((message) => updates(message as Contacts)) as Contacts;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Contacts() / Contacts.new instead')
+  static Contacts create() => Contacts._();
+  static $pb.GeneratedMessage $_createMessage() => Contacts._();
+  @$core.override
+  Contacts createEmptyInstance() => Contacts._();
+  @$core.pragma('dart2js:noInline')
+  static Contacts getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Contacts>(Contacts.$_createMessage);
+  static Contacts? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<ContactInfo> get list => $_getList(0);
+}
+
+class ContactInfo extends $pb.GeneratedMessage {
+  factory ContactInfo({
+    $core.List<$core.int>? id,
+    Name? name,
+    $core.bool? online,
+    $core.int? city,
+    $core.int? district,
+    $core.int? xDm,
+    $core.int? yDm,
+    $core.bool? pending,
+  }) {
+    final result = ContactInfo._();
+    if (id != null) result.id = id;
+    if (name != null) result.name = name;
+    if (online != null) result.online = online;
+    if (city != null) result.city = city;
+    if (district != null) result.district = district;
+    if (xDm != null) result.xDm = xDm;
+    if (yDm != null) result.yDm = yDm;
+    if (pending != null) result.pending = pending;
+    return result;
+  }
+
+  ContactInfo._();
+
+  factory ContactInfo.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContactInfo()..mergeFromBuffer(data, registry);
+  factory ContactInfo.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContactInfo()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ContactInfo',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: ContactInfo.$_createMessage)
+    ..a<$core.List<$core.int>>(
+        1, _omitFieldNames ? '' : 'id', $pb.PbFieldType.OY)
+    ..aOM<Name>(2, _omitFieldNames ? '' : 'name',
+        subBuilder: Name.$_createMessage)
+    ..aOB(3, _omitFieldNames ? '' : 'online')
+    ..aI(4, _omitFieldNames ? '' : 'city', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'district', fieldType: $pb.PbFieldType.OU3)
+    ..aI(6, _omitFieldNames ? '' : 'xDm', fieldType: $pb.PbFieldType.OS3)
+    ..aI(7, _omitFieldNames ? '' : 'yDm', fieldType: $pb.PbFieldType.OS3)
+    ..aOB(8, _omitFieldNames ? '' : 'pending')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContactInfo clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContactInfo copyWith(void Function(ContactInfo) updates) =>
+      super.copyWith((message) => updates(message as ContactInfo))
+          as ContactInfo;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ContactInfo() / ContactInfo.new instead')
+  static ContactInfo create() => ContactInfo._();
+  static $pb.GeneratedMessage $_createMessage() => ContactInfo._();
+  @$core.override
+  ContactInfo createEmptyInstance() => ContactInfo._();
+  @$core.pragma('dart2js:noInline')
+  static ContactInfo getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ContactInfo>(
+          ContactInfo.$_createMessage);
+  static ContactInfo? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.List<$core.int> get id => $_getN(0);
+  @$pb.TagNumber(1)
+  set id($core.List<$core.int> value) => $_setBytes(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  Name get name => $_getN(1);
+  @$pb.TagNumber(2)
+  set name(Name value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+  @$pb.TagNumber(2)
+  Name ensureName() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $core.bool get online => $_getBF(2);
+  @$pb.TagNumber(3)
+  set online($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasOnline() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearOnline() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get city => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set city($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasCity() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearCity() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get district => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set district($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasDistrict() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearDistrict() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get xDm => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set xDm($core.int value) => $_setSignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasXDm() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearXDm() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get yDm => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set yDm($core.int value) => $_setSignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasYDm() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearYDm() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.bool get pending => $_getBF(7);
+  @$pb.TagNumber(8)
+  set pending($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasPending() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearPending() => $_clearField(8);
 }
 
 const $core.bool _omitFieldNames =

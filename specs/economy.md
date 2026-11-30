@@ -1,7 +1,8 @@
 # Ekonomika: odměna, odtah, pokuta
 
-**version: 1** · P0 · vektory `vectors/economy.json` · plán: METROPOLE_PLAN 4 („Výsledek minihry“,
-„Hotovost“, „Žádný fail state“), 7.4 (pokuta), M1 bod 11 · parita F-025
+**version: 2** · P0 · vektory `vectors/economy.json` · plán: METROPOLE_PLAN 4 („Výsledek minihry“,
+„Hotovost“, „Žádný fail state“), 7.4 (pokuta), M1 bod 11; v2: odměny Spolu se stropy
+(`Prompts/07-METROPOLE_COOP_PLAN.md` C10, `specs/coop.md` v4) · parita F-025
 
 ## Účel
 
@@ -21,18 +22,21 @@ zapíše zpět. Nákup auta v garáži jde dál přes `cars` (`buy`, cena = `pri
   cash: int,         // ≥ 0
   earned: int,       // součet všech odměn za sezení
   paid: int,         // součet zaplacených poplatků a pokut
-  last: {op, amount, base, trip, band, first}   // rozpis poslední akce (pro výsledkovou obrazovku)
+  last: {op, amount, base, trip, band, first},  // rozpis poslední akce (pro výsledkovou obrazovku)
+  coop: {day, total, pairs: {peer: int}, duo}   // v2: odměny Spolu za UTC den `day`
 }
 ```
 
-`last` po `init` je `{op: "", amount: 0, base: 0, trip: 0, band: 0, first: 0}`. U `tow` a `fine` je
+`last` po `init` je `{op: "", amount: 0, base: 0, trip: 0, band: 0, first: 0}`. `coop` po `init`
+je kopie `config.coop` (v2). U `tow` a `fine` je
 `amount` zaplacená částka a ostatní části jsou 0.
 
 ## Config
 
 ```
 {cash, base, enginePct: {engine: int}, starPct: [4 int], scoreBands: [int…], bandBonus: [int…],
- firstBonus, firstMinStars, rewardBase, rewardPerMin, driveDmPerS, towFee}
+ firstBonus, firstMinStars, rewardBase, rewardPerMin, driveDmPerS, towFee,
+ coopHighFive, coopConvoy, coopDuo, coopPairCap, coopDayCap, coop}
 ```
 
 - `cash` – hotovost na začátku (ze stavu aut).
@@ -40,6 +44,10 @@ zapíše zpět. Nákup auta v garáži jde dál přes `cars` (`buy`, cena = `pri
   z `economy.*` (camelCase). `enginePct` chybějícího enginu = 100.
 - `rewardBase`, `rewardPerMin`, `driveDmPerS` z `feed.*` (stejný vzorec jako `reward` karty feedu).
 - `scoreBands` vzestupně; `bandBonus` má o jeden prvek víc než `scoreBands`.
+- v2: `coopHighFive`, `coopConvoy`, `coopDuo`, `coopPairCap`, `coopDayCap` z `economy.coop_*`.
+  `coop` je uložený stav odměn Spolu (`{day, total, pairs, duo}`); chybí-li, je
+  `{day: -1, total: 0, pairs: {}, duo: false}`. Klient ho drží mimo uložení města (W
+  `localStorage` `metropole:coopEco`, F v S6), aby stropy platily i po znovunačtení.
 
 ## Akce
 
@@ -51,6 +59,9 @@ Všechny `{"by": "player", "op": …}`:
   přijaté karty feedu, která vedla na tenhle spot (0 = bez karty), `aborted` = hráč hru vzdal.
 - `{op: "tow"}` – odtah rozbitého auta (systém poškození zatím není; klient volá jen háček).
 - `{op: "fine", amount}` – pokuta od policie (`amount ≥ 0`, posílá policejní feature).
+- `{op: "coop", kind, peer, day}` (v2) – odměna Spolu: `kind` `highfive` (plácnutí), `convoy`
+  (úsek konvoje), `duo` (první společná minihra dne); `peer` = id druhého hráče (hex, neprázdný
+  řetězec); `day` = UTC den (`floor(t / 86400)` z času serveru, celé číslo ≥ 0).
 
 ## Pravidla
 
@@ -82,6 +93,19 @@ Nelegální: `stars` mimo 0–3, `score`, `driveDm` nebo `engine` špatného typ
 - `cash −= fee`, `paid += fee`, `last = {op, amount: fee, base: 0, trip: 0, band: 0, first: 0}`.
   Hotovost nikdy neklesne pod 0 (žádný dluh, žádný fail state).
 
+### apply – coop (v2)
+
+1. Když `day ≠ coop.day`: `coop = {day, total: 0, pairs: {}, duo: false}`.
+2. `base` = `coopHighFive` / `coopConvoy` / `coopDuo` podle `kind`; u `duo` je `base = 0`, když
+   `coop.duo` už platí; jinak se `coop.duo = true`.
+3. `amount = max(0, min(base, coopPairCap − (pairs[peer] ?? 0), coopDayCap − total))`.
+4. Když `amount > 0`: `pairs[peer] += amount` (chybějící klíč = 0), `total += amount`.
+5. `cash += amount`, `earned += amount`, `last = {op: "coop", amount, base, trip: 0, band: 0, first: 0}`.
+
+Nelegální: neznámé `kind`, `peer` není neprázdný řetězec, `day` není celé číslo ≥ 0.
+Stropy jsou na hráče a den, plácnutí i konvoj s jedním člověkem dohromady (`coopPairCap`), všechno
+dohromady (`coopDayCap`); farmení ve dvou oknech tak dá nejvýš `coopDayCap` za den.
+
 ### Ostatní
 
 - `legalActions(state)`: `[{op: "tow"}]` (odměna a pokuta závisí na světě, nevyjmenovávají se).
@@ -98,6 +122,12 @@ seznamu). Po koupi se uloží (`specs/save.md`).
 
 Vylepšení a vzhled aut (M2-S7) kupuje hráč taky v garáži, ale přes modul `garage`
 (`specs/garage.md`), ne přes ekonomiku: ta zůstává u odměny, odtahu a pokuty a nemění se.
+
+## Verze
+
+- 2 – op `coop` (odměny Spolu se stropy na dvojici a den), `coop` ve stavu a v configu. Akce v1
+  počítají stejně; stav má navíc `coop`.
+- 1 – odměna, odtah, pokuta.
 
 ## Hraniční případy
 

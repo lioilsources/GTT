@@ -207,6 +207,42 @@ const ClientMsg$json = {
       '9': 0,
       '10': 'rename'
     },
+    {
+      '1': 'contact',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.Contact',
+      '9': 0,
+      '10': 'contact'
+    },
+    {
+      '1': 'contacts_get',
+      '3': 11,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.ContactsGet',
+      '9': 0,
+      '10': 'contactsGet'
+    },
+    {
+      '1': 'party_leave',
+      '3': 12,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.PartyLeave',
+      '9': 0,
+      '10': 'partyLeave'
+    },
+    {
+      '1': 'where',
+      '3': 13,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.Where',
+      '9': 0,
+      '10': 'where'
+    },
   ],
   '8': [
     {'1': 'body'},
@@ -221,7 +257,10 @@ final $typed_data.Uint8List clientMsgDescriptor = $convert.base64Decode(
     'IMLmNvb3AuU2lnbmFsSABSBnNpZ25hbBIgCgRwaW5nGAYgASgLMgouY29vcC5QaW5nSABSBHBp'
     'bmcSIwoFYmxvY2sYByABKAsyCy5jb29wLkJsb2NrSABSBWJsb2NrEi0KCXBhcnR5X25ldxgIIA'
     'EoCzIOLmNvb3AuUGFydHlOZXdIAFIIcGFydHlOZXcSJgoGcmVuYW1lGAkgASgLMgwuY29vcC5S'
-    'ZW5hbWVIAFIGcmVuYW1lQgYKBGJvZHk=');
+    'ZW5hbWVIAFIGcmVuYW1lEikKB2NvbnRhY3QYCiABKAsyDS5jb29wLkNvbnRhY3RIAFIHY29udG'
+    'FjdBI2Cgxjb250YWN0c19nZXQYCyABKAsyES5jb29wLkNvbnRhY3RzR2V0SABSC2NvbnRhY3Rz'
+    'R2V0EjMKC3BhcnR5X2xlYXZlGAwgASgLMhAuY29vcC5QYXJ0eUxlYXZlSABSCnBhcnR5TGVhdm'
+    'USIwoFd2hlcmUYDSABKAsyCy5jb29wLldoZXJlSABSBXdoZXJlQgYKBGJvZHk=');
 
 @$core.Deprecated('Use helloDescriptor instead')
 const Hello$json = {
@@ -406,6 +445,49 @@ final $typed_data.Uint8List nameDescriptor = $convert.base64Decode(
     'CgROYW1lEhAKA2FkahgBIAEoDVIDYWRqEhIKBG5vdW4YAiABKA1SBG5vdW4SEAoDbnVtGAMgAS'
     'gNUgNudW0=');
 
+@$core.Deprecated('Use contactDescriptor instead')
+const Contact$json = {
+  '1': 'Contact',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 12, '10': 'id'},
+    {'1': 'on', '3': 2, '4': 1, '5': 8, '10': 'on'},
+  ],
+};
+
+/// Descriptor for `Contact`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List contactDescriptor = $convert
+    .base64Decode('CgdDb250YWN0Eg4KAmlkGAEgASgMUgJpZBIOCgJvbhgCIAEoCFICb24=');
+
+@$core.Deprecated('Use contactsGetDescriptor instead')
+const ContactsGet$json = {
+  '1': 'ContactsGet',
+};
+
+/// Descriptor for `ContactsGet`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List contactsGetDescriptor =
+    $convert.base64Decode('CgtDb250YWN0c0dldA==');
+
+@$core.Deprecated('Use partyLeaveDescriptor instead')
+const PartyLeave$json = {
+  '1': 'PartyLeave',
+};
+
+/// Descriptor for `PartyLeave`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List partyLeaveDescriptor =
+    $convert.base64Decode('CgpQYXJ0eUxlYXZl');
+
+@$core.Deprecated('Use whereDescriptor instead')
+const Where$json = {
+  '1': 'Where',
+  '2': [
+    {'1': 'district', '3': 1, '4': 1, '5': 13, '10': 'district'},
+  ],
+};
+
+/// Descriptor for `Where`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List whereDescriptor =
+    $convert.base64Decode('CgVXaGVyZRIaCghkaXN0cmljdBgBIAEoDVIIZGlzdHJpY3Q=');
+
 @$core.Deprecated('Use serverMsgDescriptor instead')
 const ServerMsg$json = {
   '1': 'ServerMsg',
@@ -509,6 +591,24 @@ const ServerMsg$json = {
       '9': 0,
       '10': 'nameSet'
     },
+    {
+      '1': 'contact_offer',
+      '3': 12,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.ContactOffer',
+      '9': 0,
+      '10': 'contactOffer'
+    },
+    {
+      '1': 'contacts',
+      '3': 13,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.Contacts',
+      '9': 0,
+      '10': 'contacts'
+    },
   ],
   '8': [
     {'1': 'body'},
@@ -525,7 +625,9 @@ final $typed_data.Uint8List serverMsgDescriptor = $convert.base64Decode(
     '9wLlNpZ25hbEluSABSBnNpZ25hbBIgCgRwb25nGAggASgLMgouY29vcC5Qb25nSABSBHBvbmcS'
     'KQoHcmVmdXNlZBgJIAEoCzINLmNvb3AuUmVmdXNlZEgAUgdyZWZ1c2VkEjAKCnBhcnR5X2NvZG'
     'UYCiABKAsyDy5jb29wLlBhcnR5Q29kZUgAUglwYXJ0eUNvZGUSKgoIbmFtZV9zZXQYCyABKAsy'
-    'DS5jb29wLk5hbWVTZXRIAFIHbmFtZVNldEIGCgRib2R5');
+    'DS5jb29wLk5hbWVTZXRIAFIHbmFtZVNldBI5Cg1jb250YWN0X29mZmVyGAwgASgLMhIuY29vcC'
+    '5Db250YWN0T2ZmZXJIAFIMY29udGFjdE9mZmVyEiwKCGNvbnRhY3RzGA0gASgLMg4uY29vcC5D'
+    'b250YWN0c0gAUghjb250YWN0c0IGCgRib2R5');
 
 @$core.Deprecated('Use welcomeDescriptor instead')
 const Welcome$json = {
@@ -557,6 +659,7 @@ const Room$json = {
       '6': '.coop.PeerJoin',
       '10': 'peers'
     },
+    {'1': 'party', '3': 5, '4': 1, '5': 12, '10': 'party'},
   ],
 };
 
@@ -564,7 +667,7 @@ const Room$json = {
 final $typed_data.Uint8List roomDescriptor = $convert.base64Decode(
     'CgRSb29tEhIKBGNpdHkYASABKA1SBGNpdHkSGgoIaW5zdGFuY2UYAiABKA1SCGluc3RhbmNlEh'
     'IKBHNsb3QYAyABKA1SBHNsb3QSJAoFcGVlcnMYBCADKAsyDi5jb29wLlBlZXJKb2luUgVwZWVy'
-    'cw==');
+    'cxIUCgVwYXJ0eRgFIAEoDFIFcGFydHk=');
 
 @$core.Deprecated('Use peerJoinDescriptor instead')
 const PeerJoin$json = {
@@ -735,3 +838,57 @@ const NameSet$json = {
 /// Descriptor for `NameSet`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List nameSetDescriptor = $convert
     .base64Decode('CgdOYW1lU2V0Eh4KBG5hbWUYASABKAsyCi5jb29wLk5hbWVSBG5hbWU=');
+
+@$core.Deprecated('Use contactOfferDescriptor instead')
+const ContactOffer$json = {
+  '1': 'ContactOffer',
+  '2': [
+    {'1': 'from', '3': 1, '4': 1, '5': 13, '10': 'from'},
+    {'1': 'id', '3': 2, '4': 1, '5': 12, '10': 'id'},
+  ],
+};
+
+/// Descriptor for `ContactOffer`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List contactOfferDescriptor = $convert.base64Decode(
+    'CgxDb250YWN0T2ZmZXISEgoEZnJvbRgBIAEoDVIEZnJvbRIOCgJpZBgCIAEoDFICaWQ=');
+
+@$core.Deprecated('Use contactsDescriptor instead')
+const Contacts$json = {
+  '1': 'Contacts',
+  '2': [
+    {
+      '1': 'list',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.coop.ContactInfo',
+      '10': 'list'
+    },
+  ],
+};
+
+/// Descriptor for `Contacts`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List contactsDescriptor = $convert.base64Decode(
+    'CghDb250YWN0cxIlCgRsaXN0GAEgAygLMhEuY29vcC5Db250YWN0SW5mb1IEbGlzdA==');
+
+@$core.Deprecated('Use contactInfoDescriptor instead')
+const ContactInfo$json = {
+  '1': 'ContactInfo',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 12, '10': 'id'},
+    {'1': 'name', '3': 2, '4': 1, '5': 11, '6': '.coop.Name', '10': 'name'},
+    {'1': 'online', '3': 3, '4': 1, '5': 8, '10': 'online'},
+    {'1': 'city', '3': 4, '4': 1, '5': 13, '10': 'city'},
+    {'1': 'district', '3': 5, '4': 1, '5': 13, '10': 'district'},
+    {'1': 'x_dm', '3': 6, '4': 1, '5': 17, '10': 'xDm'},
+    {'1': 'y_dm', '3': 7, '4': 1, '5': 17, '10': 'yDm'},
+    {'1': 'pending', '3': 8, '4': 1, '5': 8, '10': 'pending'},
+  ],
+};
+
+/// Descriptor for `ContactInfo`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List contactInfoDescriptor = $convert.base64Decode(
+    'CgtDb250YWN0SW5mbxIOCgJpZBgBIAEoDFICaWQSHgoEbmFtZRgCIAEoCzIKLmNvb3AuTmFtZV'
+    'IEbmFtZRIWCgZvbmxpbmUYAyABKAhSBm9ubGluZRISCgRjaXR5GAQgASgNUgRjaXR5EhoKCGRp'
+    'c3RyaWN0GAUgASgNUghkaXN0cmljdBIRCgR4X2RtGAYgASgRUgN4RG0SEQoEeV9kbRgHIAEoEV'
+    'IDeURtEhgKB3BlbmRpbmcYCCABKAhSB3BlbmRpbmc=');

@@ -7,8 +7,8 @@ package shared
 const (
 	// a build without a server address has Spolu off anyway
 	Enabled = true
-	// Hello.protocol; the server refuses older clients (REFUSE_UPDATE)
-	Protocol = 1
+	// Hello.protocol; the server refuses older clients (REFUSE_UPDATE); 2 = S2
+	Protocol = 2
 	// own pose per second while moving
 	SendHz = 8
 	// … while standing still or paused
@@ -107,6 +107,39 @@ const (
 	CitiesTimeoutS = 4.0
 	// ?coopsim: made-up cars circle the start this far out (measurement only)
 	SimRadiusM = 120.0
+	// ---- S2 (specs/coop.md v4 "Signály, parta a kontakty")
+	// contacts and pending consents per player (server)
+	ContactsMax = 100
+	// a horn press this long opens the signal wheel; shorter honks
+	WheelHoldMs = 450
+	// a signal bubble under the sender's name tag
+	SignalShowS = 4.0
+	// an invitation card with Jedu / Teď ne
+	InviteShowS = 20.0
+	// the after-game signals are offered this long after a minigame
+	AfterGameS = 120.0
+	// an invitation points at the nearest thing of its kind within this
+	InviteRangeM = 1500.0
+	// contact list asked again while the Contacts app is open
+	ContactsRefreshS = 10.0
+	// passing a person this close …
+	HighfiveM = 5.0
+	// … at this relative speed or more is a high five
+	HighfiveMinMps = 3.0
+	// one high five per person per this
+	HighfiveCooldownS = 60.0
+	// driving this close to a person …
+	ConvoyM = 35.0
+	// … both at least this fast …
+	ConvoyMinMps = 4.0
+	// … pays economy.coop_convoy every this many seconds together
+	ConvoyTickS = 10.0
+	// a person this close for the first time = a stamp on the People page
+	MeetM = 60.0
+	// feed card "X is driving N m from you" for the nearest person within this
+	FeedPeopleM = 1500.0
+	// a person playing the same minigame this close = a game together
+	DuoRangeM = 150.0
 )
 
 // Cities in CityId order; Join.city and the vectors index this list.

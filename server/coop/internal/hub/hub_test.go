@@ -471,3 +471,184 @@ func TestSlowSinkIsClosed(t *testing.T) {
 		t.Fatal("a sink that cannot take a frame must be closed")
 	}
 }
+
+func contactsOf(ms []*pb.ServerMsg) []*pb.ContactInfo {
+	var out []*pb.ContactInfo
+	seen := false
+	for _, m := range ms {
+		if c := m.GetContacts(); c != nil {
+			out, seen = c.List, true
+		}
+	}
+	if !seen {
+		return nil
+	}
+	if out == nil {
+		out = []*pb.ContactInfo{}
+	}
+	return out
+}
+
+func (c *client) contact(other *client, on bool) {
+	c.msg(&pb.ClientMsg{Body: &pb.ClientMsg_Contact{Contact: &pb.Contact{Id: other.id, On: on}}})
+}
+
+// Contacts need both consents; the other one gets an offer; presence goes only to mutual contacts.
+func TestContactsMutualConsent(t *testing.T) {
+	e := newEnv(t)
+	a := e.online("7.0.0.1", 1)
+	b := e.online("7.0.0.2", 2)
+	a.pose(10, 0)
+	b.pose(20, 0)
+	b.msg(&pb.ClientMsg{Body: &pb.ClientMsg_Where{Where: &pb.Where{District: 3}}})
+	a.sink.take()
+	b.sink.take()
+
+	a.contact(b, true)
+	la := contactsOf(a.sink.take())
+	if len(la) != 1 || !la[0].Pending || la[0].Online || la[0].XDm != 0 {
+		t.Fatalf("own pending consent without presence: %v", la)
+	}
+	var offer *pb.ContactOffer
+	for _, m := range b.sink.take() {
+		if o := m.GetContactOffer(); o != nil {
+			offer = o
+		}
+	}
+	if offer == nil || offer.From != a.s.slot || !bytes.Equal(offer.Id, a.id) {
+		t.Fatalf("offer to b: %v", offer)
+	}
+	b.contact(a, true)
+	lb := contactsOf(b.sink.take())
+	la = contactsOf(a.sink.take())
+	if len(la) != 1 || la[0].Pending || !la[0].Online || la[0].City != 0 || la[0].District != 3 || la[0].XDm != 200 {
+		t.Fatalf("a sees b as a contact with presence: %v", la)
+	}
+	if len(lb) != 1 || lb[0].Pending || !bytes.Equal(lb[0].Id, a.id) || lb[0].XDm != 100 {
+		t.Fatalf("b sees a: %v", lb)
+	}
+	// offline: no presence, the contact stays
+	b.s.Close(e.clk.Now())
+	a.msg(&pb.ClientMsg{Body: &pb.ClientMsg_ContactsGet{ContactsGet: &pb.ContactsGet{}}})
+	la = contactsOf(a.sink.take())
+	if len(la) != 1 || la[0].Online || la[0].XDm != 0 || la[0].Name.Num != 3 {
+		t.Fatalf("offline contact: %v", la)
+	}
+	// remove: gone for both (b comes back and asks)
+	a.contact(b, false)
+	if l := contactsOf(a.sink.take()); len(l) != 0 {
+		t.Fatalf("after remove: %v", l)
+	}
+	b2 := e.online("7.0.0.2", 2)
+	b2.msg(&pb.ClientMsg{Body: &pb.ClientMsg_ContactsGet{ContactsGet: &pb.ContactsGet{}}})
+	if l := contactsOf(b2.sink.take()); len(l) != 0 {
+		t.Fatalf("b after remove: %v", l)
+	}
+}
+
+func TestContactLimitsAndBlock(t *testing.T) {
+	e := newEnv(t)
+	a := e.online("8.0.0.1", 1)
+	b := e.online("8.0.0.2", 2)
+	// self and unknown ids are dropped
+	a.msg(&pb.ClientMsg{Body: &pb.ClientMsg_Contact{Contact: &pb.Contact{Id: a.id, On: true}}})
+	a.msg(&pb.ClientMsg{Body: &pb.ClientMsg_Contact{Contact: &pb.Contact{Id: bytes.Repeat([]byte{99}, 16), On: true}}})
+	a.msg(&pb.ClientMsg{Body: &pb.ClientMsg_Contact{Contact: &pb.Contact{Id: []byte{1, 2}, On: true}}})
+	if l := contactsOf(a.sink.take()); l != nil {
+		t.Fatalf("dropped consents answered: %v", l)
+	}
+	a.contact(b, true)
+	b.contact(a, true)
+	a.sink.take()
+	b.sink.take()
+	// a block removes the contact on both sides and stops offers
+	b.msg(&pb.ClientMsg{Body: &pb.ClientMsg_Block{Block: &pb.Block{Id: a.id, On: true}}})
+	if l := contactsOf(b.sink.take()); len(l) != 0 {
+		t.Fatalf("b after block: %v", l)
+	}
+	if l := contactsOf(a.sink.take()); len(l) != 0 {
+		t.Fatalf("a after block: %v", l)
+	}
+	a.contact(b, true)
+	for _, m := range b.sink.take() {
+		if m.GetContactOffer() != nil {
+			t.Fatalf("offer through a block")
+		}
+	}
+	n, err := e.h.store.Count("contact_wants")
+	if err != nil || n != 0 {
+		t.Fatalf("consent through a block stored: %d %v", n, err)
+	}
+	// contacts_max
+	c := e.online("8.0.0.3", 3)
+	for i := 0; i < shared.ContactsMax+2; i++ {
+		id := bytes.Repeat([]byte{byte(100 + i/200)}, 16)
+		id[15] = byte(i)
+		id[14] = 0xEE
+		if err := e.h.store.Exec(`INSERT INTO players (id, key_hash, adj, noun, num, created_s, seen_s) VALUES (?, x'00', 0, 0, 1, 0, 0)`, id); err != nil {
+			t.Fatal(err)
+		}
+		c.msg(&pb.ClientMsg{Body: &pb.ClientMsg_Contact{Contact: &pb.Contact{Id: id, On: true}}})
+		e.clk.Add(time.Second)
+	}
+	n, _ = e.h.store.Count("contact_wants")
+	if n != shared.ContactsMax {
+		t.Fatalf("consents capped at contacts_max: %d", n)
+	}
+}
+
+func TestPartyLeaveAndRoomParty(t *testing.T) {
+	e := newEnv(t)
+	owner := e.online("9.0.0.1", 1)
+	owner.msg(&pb.ClientMsg{Body: &pb.ClientMsg_PartyNew{PartyNew: &pb.PartyNew{}}})
+	code := owner.sink.take()[0].GetPartyCode().GetCode()
+	friend := e.connect("9.0.0.2", 2)
+	friend.hello()
+	friend.join(0, code)
+	var room *pb.Room
+	for _, m := range friend.sink.take() {
+		if m.GetRoom() != nil {
+			room = m.GetRoom()
+		}
+	}
+	if !bytes.Equal(room.GetParty(), code) {
+		t.Fatalf("Room.party %x, want %x", room.GetParty(), code)
+	}
+	owner.sink.take()
+	// a bad code: Room.party empty
+	stranger := e.connect("9.0.0.3", 3)
+	stranger.hello()
+	stranger.join(0, []byte{9, 9, 9, 9, 9, 9})
+	for _, m := range stranger.sink.take() {
+		if r := m.GetRoom(); r != nil && len(r.Party) != 0 {
+			t.Fatalf("unknown code echoed: %x", r.Party)
+		}
+	}
+	owner.sink.take()
+	friend.sink.take()
+	// leaving: both get the PeerJoin without the party flag
+	friend.msg(&pb.ClientMsg{Body: &pb.ClientMsg_PartyLeave{PartyLeave: &pb.PartyLeave{}}})
+	flag := func(ms []*pb.ServerMsg, slot uint32) (bool, bool) {
+		for _, m := range ms {
+			if p := m.GetPeerJoin(); p != nil && p.Slot == slot {
+				return p.Party, true
+			}
+		}
+		return false, false
+	}
+	if p, ok := flag(owner.sink.take(), friend.s.slot); !ok || p {
+		t.Errorf("owner sees the friend: party=%v sent=%v", p, ok)
+	}
+	if p, ok := flag(friend.sink.take(), owner.s.slot); !ok || p {
+		t.Errorf("friend sees the owner: party=%v sent=%v", p, ok)
+	}
+	n, _ := e.h.store.Count("party_members")
+	if n != 1 {
+		t.Errorf("members after leave: %d", n)
+	}
+	// where: index within the city's districts only
+	friend.msg(&pb.ClientMsg{Body: &pb.ClientMsg_Where{Where: &pb.Where{District: uint32(len(shared.Cities[0].Districts) + 1)}}})
+	if friend.s.district != 0 {
+		t.Errorf("district out of range accepted")
+	}
+}

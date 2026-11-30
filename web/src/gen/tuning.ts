@@ -4644,6 +4644,19 @@ export class TuningEconomy {
   towFee: number;
   /** debug-only "+10 000" cash button (specs/testdrive.md) */
   debugGrant: number;
+  /**
+   * Spolu rewards (economy.md v2, op coop; C10): per event, capped per person and per UTC day
+   * a high five (passing a person close, specs/coop.md v4)
+   */
+  coopHighfive: number;
+  /** each convoy_tick_s driving together */
+  coopConvoy: number;
+  /** the first minigame played together today */
+  coopDuo: number;
+  /** Spolu money from one person per day */
+  coopPairCap: number;
+  /** Spolu money per day in all */
+  coopDayCap: number;
 
   constructor(r: R) {
     this.base = r.i('base');
@@ -4655,6 +4668,11 @@ export class TuningEconomy {
     this.firstMinStars = r.i('first_min_stars');
     this.towFee = r.i('tow_fee');
     this.debugGrant = r.i('debug_grant');
+    this.coopHighfive = r.i('coop_highfive');
+    this.coopConvoy = r.i('coop_convoy');
+    this.coopDuo = r.i('coop_duo');
+    this.coopPairCap = r.i('coop_pair_cap');
+    this.coopDayCap = r.i('coop_day_cap');
   }
 
   toJson(): Record<string, unknown> {
@@ -4668,6 +4686,11 @@ export class TuningEconomy {
       first_min_stars: this.firstMinStars,
       tow_fee: this.towFee,
       debug_grant: this.debugGrant,
+      coop_highfive: this.coopHighfive,
+      coop_convoy: this.coopConvoy,
+      coop_duo: this.coopDuo,
+      coop_pair_cap: this.coopPairCap,
+      coop_day_cap: this.coopDayCap,
     };
   }
 }
@@ -6113,7 +6136,7 @@ export class TuningModels {
 export class TuningCoop {
   /** a build without a server address has Spolu off anyway */
   enabled: boolean;
-  /** Hello.protocol; the server refuses older clients (REFUSE_UPDATE) */
+  /** Hello.protocol; the server refuses older clients (REFUSE_UPDATE); 2 = S2 */
   protocol: number;
   /** own pose per second while moving */
   sendHz: number;
@@ -6215,6 +6238,43 @@ export class TuningCoop {
   citiesTimeoutS: number;
   /** ?coopsim: made-up cars circle the start this far out (measurement only) */
   simRadiusM: number;
+  /**
+   * ---- S2 (specs/coop.md v4 "Signály, parta a kontakty")
+   * contacts and pending consents per player (server)
+   */
+  contactsMax: number;
+  /** a horn press this long opens the signal wheel; shorter honks */
+  wheelHoldMs: number;
+  /** a signal bubble under the sender's name tag */
+  signalShowS: number;
+  /** an invitation card with Jedu / Teď ne */
+  inviteShowS: number;
+  /** the after-game signals are offered this long after a minigame */
+  afterGameS: number;
+  /** an invitation points at the nearest thing of its kind within this */
+  inviteRangeM: number;
+  /** contact list asked again while the Contacts app is open */
+  contactsRefreshS: number;
+  /** passing a person this close … */
+  highfiveM: number;
+  /** … at this relative speed or more is a high five */
+  highfiveMinMps: number;
+  /** one high five per person per this */
+  highfiveCooldownS: number;
+  /** driving this close to a person … */
+  convoyM: number;
+  /** … both at least this fast … */
+  convoyMinMps: number;
+  /** … pays economy.coop_convoy every this many seconds together */
+  convoyTickS: number;
+  /** a person this close for the first time = a stamp on the People page */
+  meetM: number;
+  /** People page badges (passport.md v2) */
+  peopleBadges: number[];
+  /** feed card "X is driving N m from you" for the nearest person within this */
+  feedPeopleM: number;
+  /** a person playing the same minigame this close = a game together */
+  duoRangeM: number;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
@@ -6273,6 +6333,23 @@ export class TuningCoop {
     this.pedRangeM = r.d('ped_range_m');
     this.citiesTimeoutS = r.d('cities_timeout_s');
     this.simRadiusM = r.d('sim_radius_m');
+    this.contactsMax = r.i('contacts_max');
+    this.wheelHoldMs = r.i('wheel_hold_ms');
+    this.signalShowS = r.d('signal_show_s');
+    this.inviteShowS = r.d('invite_show_s');
+    this.afterGameS = r.d('after_game_s');
+    this.inviteRangeM = r.d('invite_range_m');
+    this.contactsRefreshS = r.d('contacts_refresh_s');
+    this.highfiveM = r.d('highfive_m');
+    this.highfiveMinMps = r.d('highfive_min_mps');
+    this.highfiveCooldownS = r.d('highfive_cooldown_s');
+    this.convoyM = r.d('convoy_m');
+    this.convoyMinMps = r.d('convoy_min_mps');
+    this.convoyTickS = r.d('convoy_tick_s');
+    this.meetM = r.d('meet_m');
+    this.peopleBadges = r.il('people_badges');
+    this.feedPeopleM = r.d('feed_people_m');
+    this.duoRangeM = r.d('duo_range_m');
   }
 
   toJson(): Record<string, unknown> {
@@ -6333,6 +6410,23 @@ export class TuningCoop {
       ped_range_m: this.pedRangeM,
       cities_timeout_s: this.citiesTimeoutS,
       sim_radius_m: this.simRadiusM,
+      contacts_max: this.contactsMax,
+      wheel_hold_ms: this.wheelHoldMs,
+      signal_show_s: this.signalShowS,
+      invite_show_s: this.inviteShowS,
+      after_game_s: this.afterGameS,
+      invite_range_m: this.inviteRangeM,
+      contacts_refresh_s: this.contactsRefreshS,
+      highfive_m: this.highfiveM,
+      highfive_min_mps: this.highfiveMinMps,
+      highfive_cooldown_s: this.highfiveCooldownS,
+      convoy_m: this.convoyM,
+      convoy_min_mps: this.convoyMinMps,
+      convoy_tick_s: this.convoyTickS,
+      meet_m: this.meetM,
+      people_badges: this.peopleBadges,
+      feed_people_m: this.feedPeopleM,
+      duo_range_m: this.duoRangeM,
     };
   }
 }
