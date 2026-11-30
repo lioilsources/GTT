@@ -73,3 +73,28 @@ func TestCanonicalRejectsFractions(t *testing.T) {
 		t.Error("1.5 must be rejected (P0 states hold integers only)")
 	}
 }
+
+func TestTraceRoundTrip(t *testing.T) {
+	in := []TraceSample{{0, 10, -20, 1020, 0}, {5, 40, -19, 4, 0}, {10, 71, -21, 0, 1}, {60, 71, -21, 512, -1}, {61, -300, 400, 1023, -1}}
+	x, y, h, l, d := EncodeTrace(in)
+	out, ok := DecodeTrace(x, y, h, l, d)
+	if !ok || len(out) != len(in) {
+		t.Fatalf("decode: %v %v", ok, out)
+	}
+	for i := range in {
+		if in[i] != out[i] {
+			t.Errorf("sample %d: %v, want %v", i, out[i], in[i])
+		}
+	}
+	for i := 3; i < len(d); i += TraceStride {
+		if d[i] < -512 || d[i] > 511 {
+			t.Errorf("dheading %d out of -512..511", d[i])
+		}
+	}
+	if _, ok := DecodeTrace(0, 0, 0, 0, []int32{1, 2}); ok {
+		t.Errorf("a short tail decodes")
+	}
+	if !Beats(Score{Stars: 1, Score: 5, Ms: 9}, Score{Stars: 1, Score: 5, Ms: 10}) || Beats(Score{Stars: 1}, Score{Stars: 1}) {
+		t.Errorf("beats")
+	}
+}

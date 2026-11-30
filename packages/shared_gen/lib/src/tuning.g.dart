@@ -5113,7 +5113,8 @@ class TuningEconomy {
         coopConvoy = r.i('coop_convoy'),
         coopDuo = r.i('coop_duo'),
         coopPairCap = r.i('coop_pair_cap'),
-        coopDayCap = r.i('coop_day_cap');
+        coopDayCap = r.i('coop_day_cap'),
+        coopThanks = r.i('coop_thanks');
 
   /// game money before engine and star percentages
   int base;
@@ -5156,6 +5157,9 @@ class TuningEconomy {
   /// Spolu money per day in all
   int coopDayCap;
 
+  /// thanks for a sign, to both (specs/economy.md v3; within the pair and day caps)
+  int coopThanks;
+
   Map<String, Object> toJson() => {
         'base': base,
         'engine_pct': enginePct.toJson(),
@@ -5171,6 +5175,7 @@ class TuningEconomy {
         'coop_duo': coopDuo,
         'coop_pair_cap': coopPairCap,
         'coop_day_cap': coopDayCap,
+        'coop_thanks': coopThanks,
       };
 }
 
@@ -6534,6 +6539,7 @@ class TuningCoop {
   TuningCoop._(_R r)
       : enabled = r.b('enabled'),
         protocol = r.i('protocol'),
+        protocolMin = r.i('protocol_min'),
         sendHz = r.i('send_hz'),
         idleSendHz = r.i('idle_send_hz'),
         interpMs = r.i('interp_ms'),
@@ -6606,13 +6612,43 @@ class TuningCoop {
         meetM = r.d('meet_m'),
         peopleBadges = r.il('people_badges'),
         feedPeopleM = r.d('feed_people_m'),
-        duoRangeM = r.d('duo_range_m');
+        duoRangeM = r.d('duo_range_m'),
+        resultMinS = r.i('result_min_s'),
+        recordScoreMax = r.i('record_score_max'),
+        recordMsFactor = r.i('record_ms_factor'),
+        challengesPerSpot = r.i('challenges_per_spot'),
+        challengeCards = r.i('challenge_cards'),
+        boardRefreshS = r.d('board_refresh_s'),
+        queryMinS = r.d('query_min_s'),
+        noteMinS = r.i('note_min_s'),
+        notePlaceM = r.d('note_place_m'),
+        noteThankM = r.d('note_thank_m'),
+        noteThingM = r.d('note_thing_m'),
+        notesRangeM = r.d('notes_range_m'),
+        notesSendMax = r.i('notes_send_max'),
+        notesRefreshS = r.d('notes_refresh_s'),
+        noteShowM = r.d('note_show_m'),
+        notesShownMax = r.i('notes_shown_max'),
+        notePx = r.i('note_px'),
+        traceHz = r.i('trace_hz'),
+        tracePartS = r.i('trace_part_s'),
+        tracePartMax = r.i('trace_part_max'),
+        traceMinS = r.i('trace_min_s'),
+        traceGapS = r.i('trace_gap_s'),
+        tracesMax = r.i('traces_max'),
+        tracesRangeM = r.d('traces_range_m'),
+        tracesRefreshS = r.d('traces_refresh_s'),
+        traceAlpha = r.d('trace_alpha'),
+        tracePauseS = r.d('trace_pause_s');
 
   /// a build without a server address has Spolu off anyway
   bool enabled;
 
-  /// Hello.protocol; the server refuses older clients (REFUSE_UPDATE); 2 = S2
+  /// Hello.protocol of this client; 2 = S2, 3 = S3
   int protocol;
+
+  /// the server refuses older clients (REFUSE_UPDATE); S3 messages are optional, so 2 still works
+  int protocolMin;
 
   /// own pose per second while moving
   int sendHz;
@@ -6824,9 +6860,89 @@ class TuningCoop {
   /// a person playing the same minigame this close = a game together
   double duoRangeM;
 
+  /// ---- S3 (specs/coop.md v5 "Město žije i o samotě": records, challenges, signs, traces)
+  /// one Result per this per player (server)
+  int resultMinS;
+
+  /// |score| above this is dropped (no referee, only bounds)
+  int recordScoreMax;
+
+  /// playedMs above the catalog target_min × this many minutes is dropped
+  int recordMsFactor;
+
+  /// Board: the best results of the week per spot
+  int challengesPerSpot;
+
+  /// challenge cards over the feed (contacts first, then the nearest spot)
+  int challengeCards;
+
+  /// BoardGet at most this often (feed opened, after Room)
+  double boardRefreshS;
+
+  /// the server drops a BoardGet, NotesGet or TracesGet sooner than this after the last of its kind
+  double queryMinS;
+
+  /// one NotePut per this per player (server)
+  int noteMinS;
+
+  /// a sign goes at most this far from the own last pose (server)
+  double notePlaceM;
+
+  /// a honk this close to a sign thanks for it (client; server allows twice this)
+  double noteThankM;
+
+  /// a sign template with a thing takes the nearest one within this
+  double noteThingM;
+
+  /// NotesGet: signs within this of the own car …
+  double notesRangeM;
+
+  /// … at most this many, nearest first (own signs of the city always)
+  int notesSendMax;
+
+  double notesRefreshS;
+
+  /// signs drawn this close (client)
+  double noteShowM;
+
+  int notesShownMax;
+
+  /// sign font
+  int notePx;
+
+  /// trace samples per second while moving
+  int traceHz;
+
+  /// one TracePart per this (max_msg_bytes)
+  int tracePartS;
+
+  /// samples in one TracePart (server)
+  int tracePartMax;
+
+  /// a trace is stored once it is this long
+  int traceMinS;
+
+  /// standing longer than this ends a trace segment
+  int traceGapS;
+
+  /// TracesGet: traces of this many other people …
+  int tracesMax;
+
+  /// … that came this close to the own car
+  double tracesRangeM;
+
+  double tracesRefreshS;
+
+  /// a trace is a translucent car
+  double traceAlpha;
+
+  /// a trace replays in a loop with this pause
+  double tracePauseS;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'protocol': protocol,
+        'protocol_min': protocolMin,
         'send_hz': sendHz,
         'idle_send_hz': idleSendHz,
         'interp_ms': interpMs,
@@ -6900,5 +7016,32 @@ class TuningCoop {
         'people_badges': peopleBadges,
         'feed_people_m': feedPeopleM,
         'duo_range_m': duoRangeM,
+        'result_min_s': resultMinS,
+        'record_score_max': recordScoreMax,
+        'record_ms_factor': recordMsFactor,
+        'challenges_per_spot': challengesPerSpot,
+        'challenge_cards': challengeCards,
+        'board_refresh_s': boardRefreshS,
+        'query_min_s': queryMinS,
+        'note_min_s': noteMinS,
+        'note_place_m': notePlaceM,
+        'note_thank_m': noteThankM,
+        'note_thing_m': noteThingM,
+        'notes_range_m': notesRangeM,
+        'notes_send_max': notesSendMax,
+        'notes_refresh_s': notesRefreshS,
+        'note_show_m': noteShowM,
+        'notes_shown_max': notesShownMax,
+        'note_px': notePx,
+        'trace_hz': traceHz,
+        'trace_part_s': tracePartS,
+        'trace_part_max': tracePartMax,
+        'trace_min_s': traceMinS,
+        'trace_gap_s': traceGapS,
+        'traces_max': tracesMax,
+        'traces_range_m': tracesRangeM,
+        'traces_refresh_s': tracesRefreshS,
+        'trace_alpha': traceAlpha,
+        'trace_pause_s': tracePauseS,
       };
 }

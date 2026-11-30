@@ -48,6 +48,11 @@ func Coop(o *Output, outDir string) error {
 		return err
 	}
 	fmt.Fprintf(&b, "\n// Minigames in catalog order (Pose.minigame).\nvar Minigames = %s\n", goStrings(mg))
+	tm, err := catalogTargetMin(o.Root)
+	if err != nil {
+		return err
+	}
+	fmt.Fprintf(&b, "\n// Catalog target_min per minigame in catalog order (Result.ms bound, specs/coop.md v5).\nvar MinigameTargetMin = %#v\n", tm)
 	cars, err := filepath.Glob(filepath.Join(o.Root, repo.Cars, "*.json"))
 	if err != nil {
 		return err
@@ -334,6 +339,23 @@ func catalogIDs(root string) ([]string, error) {
 		ids[i] = m.ID
 	}
 	return ids, nil
+}
+
+// catalogTargetMin lists target_min of the catalog in catalog order.
+func catalogTargetMin(root string) ([]int, error) {
+	var cat struct {
+		Minigames []struct {
+			TargetMin int `yaml:"target_min"`
+		} `yaml:"minigames"`
+	}
+	if err := readYAML(filepath.Join(root, repo.Catalog), &cat); err != nil {
+		return nil, err
+	}
+	out := make([]int, len(cat.Minigames))
+	for i, m := range cat.Minigames {
+		out[i] = m.TargetMin
+	}
+	return out, nil
 }
 
 func readYAML(path string, v any) error {

@@ -19,6 +19,10 @@ type Bot struct {
 	id, key []byte
 	City    int
 	Cluster bool // circles the current meetup landmark instead of roaming between spots
+	// S3 (specs/coop.md v5): also leaves a result, a sign and its trace (TracePart every trace_part_s).
+	S3 bool
+	// At (metres) makes the bot circle this point (radius 60 m) instead of roaming; nil = off.
+	At *[2]float64
 
 	x, y, heading, speed float64
 	target               int
@@ -33,6 +37,16 @@ type Bot struct {
 	RxMsgs, RxBytes  int64
 	TxMsgs, TxBytes  int64
 	PosesIn          int64
+	// S3 counters
+	ResultSent, NoteSent bool
+	TraceParts           int
+	BoardsIn, NotesIn    int
+	TracesIn             int
+
+	joinedMs   int64
+	part       []rules.TraceSample // samples of the part being filled (T from the part start)
+	partAt     int64               // unix ms of the first sample of the part
+	lastSample int64               // unix ms of the last sample sent or kept (0 = none)
 }
 
 // New makes bot number n of the run.
@@ -75,12 +89,18 @@ func (b *Bot) Start() [][]byte {
 // a signal). Call it send_hz times a second.
 func (b *Bot) Step(nowMs int64, dt float64) [][]byte {
 	c := shared.Cities[b.City]
-	if b.Cluster && len(c.Meet) > 0 {
-		m := rules.MeetAt(c.ID, nowMs/1000, len(c.Meet), shared.MeetMin, shared.MeetNoticeMin)
-		lm := c.Landmarks[c.Meet[m.Pick]]
+	if b.At != nil || (b.Cluster && len(c.Meet) > 0) {
+		var cx, cy float64
+		if b.At != nil {
+			cx, cy = b.At[0], b.At[1]
+		} else {
+			m := rules.MeetAt(c.ID, nowMs/1000, len(c.Meet), shared.MeetMin, shared.MeetNoticeMin)
+			lm := c.Landmarks[c.Meet[m.Pick]]
+			cx, cy = float64(lm.XDm)/10, float64(lm.YDm)/10
+		}
 		b.phase += dt * b.speed / 60
-		nx := float64(lm.XDm)/10 + 60*math.Cos(b.phase)
-		ny := float64(lm.YDm)/10 + 60*math.Sin(b.phase)
+		nx := cx + 60*math.Cos(b.phase)
+		ny := cy + 60*math.Sin(b.phase)
 		b.heading = math.Atan2(nx-b.x, ny-b.y)
 		b.x, b.y = nx, ny
 	} else {
@@ -110,6 +130,67 @@ func (b *Bot) Step(nowMs int64, dt float64) [][]byte {
 		}
 		b.nextSignalMs = nowMs + 20000 + b.rng.Int64N(40000)
 	}
+	if b.S3 && b.Joined {
+		out = append(out, b.stepS3(nowMs, uint32(h)&1023)...)
+	}
+	return out
+}
+
+// stepS3: a result after 6 s, a sign after 3 s (at the car), trace samples at trace_hz and a
+// TracePart every trace_part_s (specs/coop.md v5).
+func (b *Bot) stepS3(nowMs int64, heading uint32) [][]byte {
+	var out [][]byte
+	c := shared.Cities[b.City]
+	if b.joinedMs == 0 {
+		b.joinedMs = nowMs
+	}
+	x, y := int32(math.Round(b.x*10)), int32(math.Round(b.y*10))
+	if !b.NoteSent && nowMs-b.joinedMs >= 3000 {
+		b.NoteSent = true
+		kinds := []pb.NoteKind{pb.NoteKind_NOTE_MEET, pb.NoteKind_NOTE_VIEW, pb.NoteKind_NOTE_TRAM, pb.NoteKind_NOTE_BUMPY}
+		out = append(out, b.frame(&pb.ClientMsg{Body: &pb.ClientMsg_NotePut{NotePut: &pb.NotePut{Kind: kinds[b.rng.IntN(len(kinds))], XDm: x, YDm: y}}}))
+	}
+	if !b.ResultSent && nowMs-b.joinedMs >= 6000 {
+		b.ResultSent = true
+		best, bd := -1, math.Inf(1)
+		for i, s := range c.Spots {
+			if s.Minigame < 0 {
+				continue
+			}
+			if d := math.Hypot(float64(s.XDm)/10-b.x, float64(s.YDm)/10-b.y); d < bd {
+				best, bd = i, d
+			}
+		}
+		if best >= 0 {
+			out = append(out, b.frame(&pb.ClientMsg{Body: &pb.ClientMsg_Result{Result: &pb.Result{
+				Spot: uint32(best), Stars: uint32(1 + b.rng.IntN(3)), Score: int32(50 + b.rng.IntN(200)), Ms: uint32(60000 + b.rng.IntN(60000)), Seed: b.rng.Uint32(),
+			}}}))
+		}
+	}
+	every := int64(1000 / shared.TraceHz)
+	if b.lastSample != 0 && nowMs-b.lastSample < every {
+		return out
+	}
+	if len(b.part) == 0 {
+		b.partAt = nowMs
+	}
+	b.part = append(b.part, rules.TraceSample{T: (nowMs - b.partAt) / 100, X: x, Y: y, Heading: heading})
+	gap := int64(0)
+	if b.lastSample != 0 && len(b.part) == 1 {
+		gap = (nowMs - b.lastSample) / 100
+	}
+	if len(b.part) == 1 {
+		b.part[0].T = -gap // remember the gap of this part in the first sample until it is sent
+	}
+	b.lastSample = nowMs
+	if nowMs-b.partAt >= shared.TracePartS*1000 || len(b.part) >= shared.TracePartMax {
+		g := -b.part[0].T
+		b.part[0].T = 0
+		px, py, ph, pl, d := rules.EncodeTrace(b.part)
+		out = append(out, b.frame(&pb.ClientMsg{Body: &pb.ClientMsg_TracePart{TracePart: &pb.TracePart{GapDs: uint32(max(0, g)), XDm: px, YDm: py, Heading: ph, Layer: pl, D: d}}}))
+		b.TraceParts++
+		b.part = b.part[:0]
+	}
 	return out
 }
 
@@ -133,6 +214,12 @@ func (b *Bot) Receive(f []byte) {
 		b.Joined, b.Slot = true, x.Room.Slot
 	case *pb.ServerMsg_Refused:
 		b.Refused = x.Refused.Reason
+	case *pb.ServerMsg_Board:
+		b.BoardsIn++
+	case *pb.ServerMsg_Notes:
+		b.NotesIn++
+	case *pb.ServerMsg_Traces:
+		b.TracesIn++
 	case *pb.ServerMsg_Poses:
 		for _, p := range x.Poses.Poses {
 			b.PeersSeen[p.Slot] = true

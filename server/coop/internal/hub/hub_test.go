@@ -155,7 +155,7 @@ func TestHelloWelcomeAndUpdate(t *testing.T) {
 		t.Errorf("server time is the injected clock")
 	}
 	old := e.connect("1.1.1.2", 2)
-	old.msg(&pb.ClientMsg{Body: &pb.ClientMsg_Hello{Hello: &pb.Hello{Protocol: shared.Protocol - 1, Id: old.id, Key: make([]byte, 32), Name: &pb.Name{Num: 1}}}})
+	old.msg(&pb.ClientMsg{Body: &pb.ClientMsg_Hello{Hello: &pb.Hello{Protocol: shared.ProtocolMin - 1, Id: old.id, Key: make([]byte, 32), Name: &pb.Name{Num: 1}}}})
 	if r := refused(old.sink.take()); r != pb.RefuseReason_REFUSE_UPDATE || !old.sink.closed {
 		t.Errorf("older protocol: %v closed=%v", r, old.sink.closed)
 	}

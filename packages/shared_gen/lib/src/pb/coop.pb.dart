@@ -35,6 +35,15 @@ enum ClientMsg_Body {
   contactsGet,
   partyLeave,
   where,
+  result,
+  boardGet,
+  notePut,
+  notesGet,
+  noteThank,
+  noteDel,
+  tracePart,
+  tracesGet,
+  traceClear,
   notSet
 }
 
@@ -53,22 +62,40 @@ class ClientMsg extends $pb.GeneratedMessage {
     ContactsGet? contactsGet,
     PartyLeave? partyLeave,
     Where? where,
+    Result? result,
+    BoardGet? boardGet,
+    NotePut? notePut,
+    NotesGet? notesGet,
+    NoteThank? noteThank,
+    NoteDel? noteDel,
+    TracePart? tracePart,
+    TracesGet? tracesGet,
+    TraceClear? traceClear,
   }) {
-    final result = ClientMsg._();
-    if (hello != null) result.hello = hello;
-    if (join != null) result.join = join;
-    if (pose != null) result.pose = pose;
-    if (look != null) result.look = look;
-    if (signal != null) result.signal = signal;
-    if (ping != null) result.ping = ping;
-    if (block != null) result.block = block;
-    if (partyNew != null) result.partyNew = partyNew;
-    if (rename != null) result.rename = rename;
-    if (contact != null) result.contact = contact;
-    if (contactsGet != null) result.contactsGet = contactsGet;
-    if (partyLeave != null) result.partyLeave = partyLeave;
-    if (where != null) result.where = where;
-    return result;
+    final result$ = ClientMsg._();
+    if (hello != null) result$.hello = hello;
+    if (join != null) result$.join = join;
+    if (pose != null) result$.pose = pose;
+    if (look != null) result$.look = look;
+    if (signal != null) result$.signal = signal;
+    if (ping != null) result$.ping = ping;
+    if (block != null) result$.block = block;
+    if (partyNew != null) result$.partyNew = partyNew;
+    if (rename != null) result$.rename = rename;
+    if (contact != null) result$.contact = contact;
+    if (contactsGet != null) result$.contactsGet = contactsGet;
+    if (partyLeave != null) result$.partyLeave = partyLeave;
+    if (where != null) result$.where = where;
+    if (result != null) result$.result = result;
+    if (boardGet != null) result$.boardGet = boardGet;
+    if (notePut != null) result$.notePut = notePut;
+    if (notesGet != null) result$.notesGet = notesGet;
+    if (noteThank != null) result$.noteThank = noteThank;
+    if (noteDel != null) result$.noteDel = noteDel;
+    if (tracePart != null) result$.tracePart = tracePart;
+    if (tracesGet != null) result$.tracesGet = tracesGet;
+    if (traceClear != null) result$.traceClear = traceClear;
+    return result$;
   }
 
   ClientMsg._();
@@ -94,13 +121,45 @@ class ClientMsg extends $pb.GeneratedMessage {
     11: ClientMsg_Body.contactsGet,
     12: ClientMsg_Body.partyLeave,
     13: ClientMsg_Body.where,
+    14: ClientMsg_Body.result,
+    15: ClientMsg_Body.boardGet,
+    16: ClientMsg_Body.notePut,
+    17: ClientMsg_Body.notesGet,
+    18: ClientMsg_Body.noteThank,
+    19: ClientMsg_Body.noteDel,
+    20: ClientMsg_Body.tracePart,
+    21: ClientMsg_Body.tracesGet,
+    22: ClientMsg_Body.traceClear,
     0: ClientMsg_Body.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ClientMsg',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
       createEmptyInstance: ClientMsg.$_createMessage)
-    ..oo(0, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
+    ..oo(0, [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ])
     ..aOM<Hello>(1, _omitFieldNames ? '' : 'hello',
         subBuilder: Hello.$_createMessage)
     ..aOM<Join>(2, _omitFieldNames ? '' : 'join',
@@ -127,6 +186,24 @@ class ClientMsg extends $pb.GeneratedMessage {
         subBuilder: PartyLeave.$_createMessage)
     ..aOM<Where>(13, _omitFieldNames ? '' : 'where',
         subBuilder: Where.$_createMessage)
+    ..aOM<Result>(14, _omitFieldNames ? '' : 'result',
+        subBuilder: Result.$_createMessage)
+    ..aOM<BoardGet>(15, _omitFieldNames ? '' : 'boardGet',
+        subBuilder: BoardGet.$_createMessage)
+    ..aOM<NotePut>(16, _omitFieldNames ? '' : 'notePut',
+        subBuilder: NotePut.$_createMessage)
+    ..aOM<NotesGet>(17, _omitFieldNames ? '' : 'notesGet',
+        subBuilder: NotesGet.$_createMessage)
+    ..aOM<NoteThank>(18, _omitFieldNames ? '' : 'noteThank',
+        subBuilder: NoteThank.$_createMessage)
+    ..aOM<NoteDel>(19, _omitFieldNames ? '' : 'noteDel',
+        subBuilder: NoteDel.$_createMessage)
+    ..aOM<TracePart>(20, _omitFieldNames ? '' : 'tracePart',
+        subBuilder: TracePart.$_createMessage)
+    ..aOM<TracesGet>(21, _omitFieldNames ? '' : 'tracesGet',
+        subBuilder: TracesGet.$_createMessage)
+    ..aOM<TraceClear>(22, _omitFieldNames ? '' : 'traceClear',
+        subBuilder: TraceClear.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -162,6 +239,15 @@ class ClientMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(11)
   @$pb.TagNumber(12)
   @$pb.TagNumber(13)
+  @$pb.TagNumber(14)
+  @$pb.TagNumber(15)
+  @$pb.TagNumber(16)
+  @$pb.TagNumber(17)
+  @$pb.TagNumber(18)
+  @$pb.TagNumber(19)
+  @$pb.TagNumber(20)
+  @$pb.TagNumber(21)
+  @$pb.TagNumber(22)
   ClientMsg_Body whichBody() => _ClientMsg_BodyByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
@@ -176,6 +262,15 @@ class ClientMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(11)
   @$pb.TagNumber(12)
   @$pb.TagNumber(13)
+  @$pb.TagNumber(14)
+  @$pb.TagNumber(15)
+  @$pb.TagNumber(16)
+  @$pb.TagNumber(17)
+  @$pb.TagNumber(18)
+  @$pb.TagNumber(19)
+  @$pb.TagNumber(20)
+  @$pb.TagNumber(21)
+  @$pb.TagNumber(22)
   void clearBody() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -320,6 +415,105 @@ class ClientMsg extends $pb.GeneratedMessage {
   void clearWhere() => $_clearField(13);
   @$pb.TagNumber(13)
   Where ensureWhere() => $_ensure(12);
+
+  @$pb.TagNumber(14)
+  Result get result => $_getN(13);
+  @$pb.TagNumber(14)
+  set result(Result value) => $_setField(14, value);
+  @$pb.TagNumber(14)
+  $core.bool hasResult() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearResult() => $_clearField(14);
+  @$pb.TagNumber(14)
+  Result ensureResult() => $_ensure(13);
+
+  @$pb.TagNumber(15)
+  BoardGet get boardGet => $_getN(14);
+  @$pb.TagNumber(15)
+  set boardGet(BoardGet value) => $_setField(15, value);
+  @$pb.TagNumber(15)
+  $core.bool hasBoardGet() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearBoardGet() => $_clearField(15);
+  @$pb.TagNumber(15)
+  BoardGet ensureBoardGet() => $_ensure(14);
+
+  @$pb.TagNumber(16)
+  NotePut get notePut => $_getN(15);
+  @$pb.TagNumber(16)
+  set notePut(NotePut value) => $_setField(16, value);
+  @$pb.TagNumber(16)
+  $core.bool hasNotePut() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearNotePut() => $_clearField(16);
+  @$pb.TagNumber(16)
+  NotePut ensureNotePut() => $_ensure(15);
+
+  @$pb.TagNumber(17)
+  NotesGet get notesGet => $_getN(16);
+  @$pb.TagNumber(17)
+  set notesGet(NotesGet value) => $_setField(17, value);
+  @$pb.TagNumber(17)
+  $core.bool hasNotesGet() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearNotesGet() => $_clearField(17);
+  @$pb.TagNumber(17)
+  NotesGet ensureNotesGet() => $_ensure(16);
+
+  @$pb.TagNumber(18)
+  NoteThank get noteThank => $_getN(17);
+  @$pb.TagNumber(18)
+  set noteThank(NoteThank value) => $_setField(18, value);
+  @$pb.TagNumber(18)
+  $core.bool hasNoteThank() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearNoteThank() => $_clearField(18);
+  @$pb.TagNumber(18)
+  NoteThank ensureNoteThank() => $_ensure(17);
+
+  @$pb.TagNumber(19)
+  NoteDel get noteDel => $_getN(18);
+  @$pb.TagNumber(19)
+  set noteDel(NoteDel value) => $_setField(19, value);
+  @$pb.TagNumber(19)
+  $core.bool hasNoteDel() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearNoteDel() => $_clearField(19);
+  @$pb.TagNumber(19)
+  NoteDel ensureNoteDel() => $_ensure(18);
+
+  @$pb.TagNumber(20)
+  TracePart get tracePart => $_getN(19);
+  @$pb.TagNumber(20)
+  set tracePart(TracePart value) => $_setField(20, value);
+  @$pb.TagNumber(20)
+  $core.bool hasTracePart() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearTracePart() => $_clearField(20);
+  @$pb.TagNumber(20)
+  TracePart ensureTracePart() => $_ensure(19);
+
+  @$pb.TagNumber(21)
+  TracesGet get tracesGet => $_getN(20);
+  @$pb.TagNumber(21)
+  set tracesGet(TracesGet value) => $_setField(21, value);
+  @$pb.TagNumber(21)
+  $core.bool hasTracesGet() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearTracesGet() => $_clearField(21);
+  @$pb.TagNumber(21)
+  TracesGet ensureTracesGet() => $_ensure(20);
+
+  @$pb.TagNumber(22)
+  TraceClear get traceClear => $_getN(21);
+  @$pb.TagNumber(22)
+  set traceClear(TraceClear value) => $_setField(22, value);
+  @$pb.TagNumber(22)
+  $core.bool hasTraceClear() => $_has(21);
+  @$pb.TagNumber(22)
+  void clearTraceClear() => $_clearField(22);
+  @$pb.TagNumber(22)
+  TraceClear ensureTraceClear() => $_ensure(21);
 }
 
 /// First message after the socket opens. protocol = tuning coop.protocol.
@@ -1424,6 +1618,590 @@ class Where extends $pb.GeneratedMessage {
   void clearDistrict() => $_clearField(1);
 }
 
+/// A finished minigame at a spot of the current city (not aborted). No referee: the server only
+/// checks the bounds (catalog, tuning) and keeps the best of the day, of all time and of the week.
+class Result extends $pb.GeneratedMessage {
+  factory Result({
+    $core.int? spot,
+    $core.int? stars,
+    $core.int? score,
+    $core.int? ms,
+    $core.int? seed,
+  }) {
+    final result = Result._();
+    if (spot != null) result.spot = spot;
+    if (stars != null) result.stars = stars;
+    if (score != null) result.score = score;
+    if (ms != null) result.ms = ms;
+    if (seed != null) result.seed = seed;
+    return result;
+  }
+
+  Result._();
+
+  factory Result.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Result()..mergeFromBuffer(data, registry);
+  factory Result.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Result()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Result',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Result.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'spot', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'stars', fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'score', fieldType: $pb.PbFieldType.OS3)
+    ..aI(4, _omitFieldNames ? '' : 'ms', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'seed', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Result clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Result copyWith(void Function(Result) updates) =>
+      super.copyWith((message) => updates(message as Result)) as Result;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Result() / Result.new instead')
+  static Result create() => Result._();
+  static $pb.GeneratedMessage $_createMessage() => Result._();
+  @$core.override
+  Result createEmptyInstance() => Result._();
+  @$core.pragma('dart2js:noInline')
+  static Result getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Result>(Result.$_createMessage);
+  static Result? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get spot => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set spot($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSpot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSpot() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get stars => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set stars($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasStars() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearStars() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get score => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set score($core.int value) => $_setSignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasScore() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearScore() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get ms => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set ms($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMs() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get seed => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set seed($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSeed() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSeed() => $_clearField(5);
+}
+
+/// Ask for the records and challenges of the current city (answer: Board).
+class BoardGet extends $pb.GeneratedMessage {
+  factory BoardGet() => BoardGet._();
+
+  BoardGet._();
+
+  factory BoardGet.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      BoardGet()..mergeFromBuffer(data, registry);
+  factory BoardGet.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      BoardGet()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'BoardGet',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: BoardGet.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BoardGet clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BoardGet copyWith(void Function(BoardGet) updates) =>
+      super.copyWith((message) => updates(message as BoardGet)) as BoardGet;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use BoardGet() / BoardGet.new instead')
+  static BoardGet create() => BoardGet._();
+  static $pb.GeneratedMessage $_createMessage() => BoardGet._();
+  @$core.override
+  BoardGet createEmptyInstance() => BoardGet._();
+  @$core.pragma('dart2js:noInline')
+  static BoardGet getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<BoardGet>(BoardGet.$_createMessage);
+  static BoardGet? _defaultInstance;
+}
+
+/// Leave a sign at a place of the current city: a template and maybe a thing of the game.
+class NotePut extends $pb.GeneratedMessage {
+  factory NotePut({
+    NoteKind? kind,
+    Thing? thing,
+    $core.int? xDm,
+    $core.int? yDm,
+  }) {
+    final result = NotePut._();
+    if (kind != null) result.kind = kind;
+    if (thing != null) result.thing = thing;
+    if (xDm != null) result.xDm = xDm;
+    if (yDm != null) result.yDm = yDm;
+    return result;
+  }
+
+  NotePut._();
+
+  factory NotePut.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NotePut()..mergeFromBuffer(data, registry);
+  factory NotePut.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NotePut()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'NotePut',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: NotePut.$_createMessage)
+    ..aE<NoteKind>(1, _omitFieldNames ? '' : 'kind',
+        enumValues: NoteKind.values)
+    ..aOM<Thing>(2, _omitFieldNames ? '' : 'thing',
+        subBuilder: Thing.$_createMessage)
+    ..aI(3, _omitFieldNames ? '' : 'xDm', fieldType: $pb.PbFieldType.OS3)
+    ..aI(4, _omitFieldNames ? '' : 'yDm', fieldType: $pb.PbFieldType.OS3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NotePut clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NotePut copyWith(void Function(NotePut) updates) =>
+      super.copyWith((message) => updates(message as NotePut)) as NotePut;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use NotePut() / NotePut.new instead')
+  static NotePut create() => NotePut._();
+  static $pb.GeneratedMessage $_createMessage() => NotePut._();
+  @$core.override
+  NotePut createEmptyInstance() => NotePut._();
+  @$core.pragma('dart2js:noInline')
+  static NotePut getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<NotePut>(NotePut.$_createMessage);
+  static NotePut? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  NoteKind get kind => $_getN(0);
+  @$pb.TagNumber(1)
+  set kind(NoteKind value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasKind() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearKind() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  Thing get thing => $_getN(1);
+  @$pb.TagNumber(2)
+  set thing(Thing value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasThing() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearThing() => $_clearField(2);
+  @$pb.TagNumber(2)
+  Thing ensureThing() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $core.int get xDm => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set xDm($core.int value) => $_setSignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasXDm() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearXDm() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get yDm => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set yDm($core.int value) => $_setSignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasYDm() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearYDm() => $_clearField(4);
+}
+
+/// Ask for the signs around the own car (answer: Notes).
+class NotesGet extends $pb.GeneratedMessage {
+  factory NotesGet() => NotesGet._();
+
+  NotesGet._();
+
+  factory NotesGet.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NotesGet()..mergeFromBuffer(data, registry);
+  factory NotesGet.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NotesGet()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'NotesGet',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: NotesGet.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NotesGet clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NotesGet copyWith(void Function(NotesGet) updates) =>
+      super.copyWith((message) => updates(message as NotesGet)) as NotesGet;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use NotesGet() / NotesGet.new instead')
+  static NotesGet create() => NotesGet._();
+  static $pb.GeneratedMessage $_createMessage() => NotesGet._();
+  @$core.override
+  NotesGet createEmptyInstance() => NotesGet._();
+  @$core.pragma('dart2js:noInline')
+  static NotesGet getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<NotesGet>(NotesGet.$_createMessage);
+  static NotesGet? _defaultInstance;
+}
+
+/// Thank for a sign (a honk close to it); both get a little cash (specs/economy.md v3).
+class NoteThank extends $pb.GeneratedMessage {
+  factory NoteThank({
+    $core.int? note,
+  }) {
+    final result = NoteThank._();
+    if (note != null) result.note = note;
+    return result;
+  }
+
+  NoteThank._();
+
+  factory NoteThank.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NoteThank()..mergeFromBuffer(data, registry);
+  factory NoteThank.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NoteThank()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'NoteThank',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: NoteThank.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'note', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NoteThank clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NoteThank copyWith(void Function(NoteThank) updates) =>
+      super.copyWith((message) => updates(message as NoteThank)) as NoteThank;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use NoteThank() / NoteThank.new instead')
+  static NoteThank create() => NoteThank._();
+  static $pb.GeneratedMessage $_createMessage() => NoteThank._();
+  @$core.override
+  NoteThank createEmptyInstance() => NoteThank._();
+  @$core.pragma('dart2js:noInline')
+  static NoteThank getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<NoteThank>(NoteThank.$_createMessage);
+  static NoteThank? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get note => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set note($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasNote() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearNote() => $_clearField(1);
+}
+
+/// Take down an own sign.
+class NoteDel extends $pb.GeneratedMessage {
+  factory NoteDel({
+    $core.int? note,
+  }) {
+    final result = NoteDel._();
+    if (note != null) result.note = note;
+    return result;
+  }
+
+  NoteDel._();
+
+  factory NoteDel.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NoteDel()..mergeFromBuffer(data, registry);
+  factory NoteDel.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NoteDel()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'NoteDel',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: NoteDel.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'note', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NoteDel clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NoteDel copyWith(void Function(NoteDel) updates) =>
+      super.copyWith((message) => updates(message as NoteDel)) as NoteDel;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use NoteDel() / NoteDel.new instead')
+  static NoteDel create() => NoteDel._();
+  static $pb.GeneratedMessage $_createMessage() => NoteDel._();
+  @$core.override
+  NoteDel createEmptyInstance() => NoteDel._();
+  @$core.pragma('dart2js:noInline')
+  static NoteDel getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<NoteDel>(NoteDel.$_createMessage);
+  static NoteDel? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get note => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set note($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasNote() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearNote() => $_clearField(1);
+}
+
+/// A piece of the own drive for the traces (specs/coop.md v5 "Stopy"): the first sample in full,
+/// then per sample five numbers in d: dt_ds (1..50), dx_dm, dy_dm, dheading (-512..511), layer.
+class TracePart extends $pb.GeneratedMessage {
+  factory TracePart({
+    $core.int? gapDs,
+    $core.int? xDm,
+    $core.int? yDm,
+    $core.int? heading,
+    $core.int? layer,
+    $core.Iterable<$core.int>? d,
+  }) {
+    final result = TracePart._();
+    if (gapDs != null) result.gapDs = gapDs;
+    if (xDm != null) result.xDm = xDm;
+    if (yDm != null) result.yDm = yDm;
+    if (heading != null) result.heading = heading;
+    if (layer != null) result.layer = layer;
+    if (d != null) result.d.addAll(d);
+    return result;
+  }
+
+  TracePart._();
+
+  factory TracePart.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TracePart()..mergeFromBuffer(data, registry);
+  factory TracePart.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TracePart()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'TracePart',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: TracePart.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'gapDs', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'xDm', fieldType: $pb.PbFieldType.OS3)
+    ..aI(3, _omitFieldNames ? '' : 'yDm', fieldType: $pb.PbFieldType.OS3)
+    ..aI(4, _omitFieldNames ? '' : 'heading', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'layer', fieldType: $pb.PbFieldType.OS3)
+    ..p<$core.int>(6, _omitFieldNames ? '' : 'd', $pb.PbFieldType.KS3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TracePart clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TracePart copyWith(void Function(TracePart) updates) =>
+      super.copyWith((message) => updates(message as TracePart)) as TracePart;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TracePart() / TracePart.new instead')
+  static TracePart create() => TracePart._();
+  static $pb.GeneratedMessage $_createMessage() => TracePart._();
+  @$core.override
+  TracePart createEmptyInstance() => TracePart._();
+  @$core.pragma('dart2js:noInline')
+  static TracePart getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<TracePart>(TracePart.$_createMessage);
+  static TracePart? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get gapDs => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set gapDs($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasGapDs() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearGapDs() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get xDm => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set xDm($core.int value) => $_setSignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasXDm() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearXDm() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get yDm => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set yDm($core.int value) => $_setSignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasYDm() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearYDm() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get heading => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set heading($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasHeading() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearHeading() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get layer => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set layer($core.int value) => $_setSignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasLayer() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearLayer() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<$core.int> get d => $_getList(5);
+}
+
+/// Ask for traces of other people near the own car (answer: Traces).
+class TracesGet extends $pb.GeneratedMessage {
+  factory TracesGet() => TracesGet._();
+
+  TracesGet._();
+
+  factory TracesGet.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TracesGet()..mergeFromBuffer(data, registry);
+  factory TracesGet.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TracesGet()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'TracesGet',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: TracesGet.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TracesGet clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TracesGet copyWith(void Function(TracesGet) updates) =>
+      super.copyWith((message) => updates(message as TracesGet)) as TracesGet;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TracesGet() / TracesGet.new instead')
+  static TracesGet create() => TracesGet._();
+  static $pb.GeneratedMessage $_createMessage() => TracesGet._();
+  @$core.override
+  TracesGet createEmptyInstance() => TracesGet._();
+  @$core.pragma('dart2js:noInline')
+  static TracesGet getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<TracesGet>(TracesGet.$_createMessage);
+  static TracesGet? _defaultInstance;
+}
+
+/// The traces switch went off: the server deletes the own traces and forgets the current one.
+class TraceClear extends $pb.GeneratedMessage {
+  factory TraceClear() => TraceClear._();
+
+  TraceClear._();
+
+  factory TraceClear.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TraceClear()..mergeFromBuffer(data, registry);
+  factory TraceClear.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TraceClear()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'TraceClear',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: TraceClear.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TraceClear clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TraceClear copyWith(void Function(TraceClear) updates) =>
+      super.copyWith((message) => updates(message as TraceClear)) as TraceClear;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TraceClear() / TraceClear.new instead')
+  static TraceClear create() => TraceClear._();
+  static $pb.GeneratedMessage $_createMessage() => TraceClear._();
+  @$core.override
+  TraceClear createEmptyInstance() => TraceClear._();
+  @$core.pragma('dart2js:noInline')
+  static TraceClear getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<TraceClear>(TraceClear.$_createMessage);
+  static TraceClear? _defaultInstance;
+}
+
 enum ServerMsg_Body {
   welcome,
   room,
@@ -1438,6 +2216,10 @@ enum ServerMsg_Body {
   nameSet,
   contactOffer,
   contacts,
+  board,
+  notes,
+  thanks,
+  traces,
   notSet
 }
 
@@ -1456,6 +2238,10 @@ class ServerMsg extends $pb.GeneratedMessage {
     NameSet? nameSet,
     ContactOffer? contactOffer,
     Contacts? contacts,
+    Board? board,
+    Notes? notes,
+    Thanks? thanks,
+    Traces? traces,
   }) {
     final result = ServerMsg._();
     if (welcome != null) result.welcome = welcome;
@@ -1471,6 +2257,10 @@ class ServerMsg extends $pb.GeneratedMessage {
     if (nameSet != null) result.nameSet = nameSet;
     if (contactOffer != null) result.contactOffer = contactOffer;
     if (contacts != null) result.contacts = contacts;
+    if (board != null) result.board = board;
+    if (notes != null) result.notes = notes;
+    if (thanks != null) result.thanks = thanks;
+    if (traces != null) result.traces = traces;
     return result;
   }
 
@@ -1497,13 +2287,17 @@ class ServerMsg extends $pb.GeneratedMessage {
     11: ServerMsg_Body.nameSet,
     12: ServerMsg_Body.contactOffer,
     13: ServerMsg_Body.contacts,
+    14: ServerMsg_Body.board,
+    15: ServerMsg_Body.notes,
+    16: ServerMsg_Body.thanks,
+    17: ServerMsg_Body.traces,
     0: ServerMsg_Body.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServerMsg',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
       createEmptyInstance: ServerMsg.$_createMessage)
-    ..oo(0, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
+    ..oo(0, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17])
     ..aOM<Welcome>(1, _omitFieldNames ? '' : 'welcome',
         subBuilder: Welcome.$_createMessage)
     ..aOM<Room>(2, _omitFieldNames ? '' : 'room',
@@ -1530,6 +2324,14 @@ class ServerMsg extends $pb.GeneratedMessage {
         subBuilder: ContactOffer.$_createMessage)
     ..aOM<Contacts>(13, _omitFieldNames ? '' : 'contacts',
         subBuilder: Contacts.$_createMessage)
+    ..aOM<Board>(14, _omitFieldNames ? '' : 'board',
+        subBuilder: Board.$_createMessage)
+    ..aOM<Notes>(15, _omitFieldNames ? '' : 'notes',
+        subBuilder: Notes.$_createMessage)
+    ..aOM<Thanks>(16, _omitFieldNames ? '' : 'thanks',
+        subBuilder: Thanks.$_createMessage)
+    ..aOM<Traces>(17, _omitFieldNames ? '' : 'traces',
+        subBuilder: Traces.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1565,6 +2367,10 @@ class ServerMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(11)
   @$pb.TagNumber(12)
   @$pb.TagNumber(13)
+  @$pb.TagNumber(14)
+  @$pb.TagNumber(15)
+  @$pb.TagNumber(16)
+  @$pb.TagNumber(17)
   ServerMsg_Body whichBody() => _ServerMsg_BodyByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
@@ -1579,6 +2385,10 @@ class ServerMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(11)
   @$pb.TagNumber(12)
   @$pb.TagNumber(13)
+  @$pb.TagNumber(14)
+  @$pb.TagNumber(15)
+  @$pb.TagNumber(16)
+  @$pb.TagNumber(17)
   void clearBody() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -1723,6 +2533,50 @@ class ServerMsg extends $pb.GeneratedMessage {
   void clearContacts() => $_clearField(13);
   @$pb.TagNumber(13)
   Contacts ensureContacts() => $_ensure(12);
+
+  @$pb.TagNumber(14)
+  Board get board => $_getN(13);
+  @$pb.TagNumber(14)
+  set board(Board value) => $_setField(14, value);
+  @$pb.TagNumber(14)
+  $core.bool hasBoard() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearBoard() => $_clearField(14);
+  @$pb.TagNumber(14)
+  Board ensureBoard() => $_ensure(13);
+
+  @$pb.TagNumber(15)
+  Notes get notes => $_getN(14);
+  @$pb.TagNumber(15)
+  set notes(Notes value) => $_setField(15, value);
+  @$pb.TagNumber(15)
+  $core.bool hasNotes() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearNotes() => $_clearField(15);
+  @$pb.TagNumber(15)
+  Notes ensureNotes() => $_ensure(14);
+
+  @$pb.TagNumber(16)
+  Thanks get thanks => $_getN(15);
+  @$pb.TagNumber(16)
+  set thanks(Thanks value) => $_setField(16, value);
+  @$pb.TagNumber(16)
+  $core.bool hasThanks() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearThanks() => $_clearField(16);
+  @$pb.TagNumber(16)
+  Thanks ensureThanks() => $_ensure(15);
+
+  @$pb.TagNumber(17)
+  Traces get traces => $_getN(16);
+  @$pb.TagNumber(17)
+  set traces(Traces value) => $_setField(17, value);
+  @$pb.TagNumber(17)
+  $core.bool hasTraces() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearTraces() => $_clearField(17);
+  @$pb.TagNumber(17)
+  Traces ensureTraces() => $_ensure(16);
 }
 
 class Welcome extends $pb.GeneratedMessage {
@@ -2925,6 +3779,948 @@ class ContactInfo extends $pb.GeneratedMessage {
   $core.bool hasPending() => $_has(7);
   @$pb.TagNumber(8)
   void clearPending() => $_clearField(8);
+}
+
+/// One result with the player's name.
+class Best extends $pb.GeneratedMessage {
+  factory Best({
+    $core.List<$core.int>? id,
+    Name? name,
+    $core.int? stars,
+    $core.int? score,
+    $core.int? ms,
+  }) {
+    final result = Best._();
+    if (id != null) result.id = id;
+    if (name != null) result.name = name;
+    if (stars != null) result.stars = stars;
+    if (score != null) result.score = score;
+    if (ms != null) result.ms = ms;
+    return result;
+  }
+
+  Best._();
+
+  factory Best.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Best()..mergeFromBuffer(data, registry);
+  factory Best.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Best()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Best',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Best.$_createMessage)
+    ..a<$core.List<$core.int>>(
+        1, _omitFieldNames ? '' : 'id', $pb.PbFieldType.OY)
+    ..aOM<Name>(2, _omitFieldNames ? '' : 'name',
+        subBuilder: Name.$_createMessage)
+    ..aI(3, _omitFieldNames ? '' : 'stars', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'score', fieldType: $pb.PbFieldType.OS3)
+    ..aI(5, _omitFieldNames ? '' : 'ms', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Best clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Best copyWith(void Function(Best) updates) =>
+      super.copyWith((message) => updates(message as Best)) as Best;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Best() / Best.new instead')
+  static Best create() => Best._();
+  static $pb.GeneratedMessage $_createMessage() => Best._();
+  @$core.override
+  Best createEmptyInstance() => Best._();
+  @$core.pragma('dart2js:noInline')
+  static Best getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Best>(Best.$_createMessage);
+  static Best? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.List<$core.int> get id => $_getN(0);
+  @$pb.TagNumber(1)
+  set id($core.List<$core.int> value) => $_setBytes(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  Name get name => $_getN(1);
+  @$pb.TagNumber(2)
+  set name(Name value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+  @$pb.TagNumber(2)
+  Name ensureName() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $core.int get stars => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set stars($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasStars() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearStars() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get score => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set score($core.int value) => $_setSignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasScore() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearScore() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get ms => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set ms($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMs() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMs() => $_clearField(5);
+}
+
+/// Records of one spot: the best of the UTC day and of all time.
+class SpotRecord extends $pb.GeneratedMessage {
+  factory SpotRecord({
+    $core.int? spot,
+    Best? day,
+    Best? all,
+  }) {
+    final result = SpotRecord._();
+    if (spot != null) result.spot = spot;
+    if (day != null) result.day = day;
+    if (all != null) result.all = all;
+    return result;
+  }
+
+  SpotRecord._();
+
+  factory SpotRecord.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SpotRecord()..mergeFromBuffer(data, registry);
+  factory SpotRecord.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SpotRecord()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SpotRecord',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: SpotRecord.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'spot', fieldType: $pb.PbFieldType.OU3)
+    ..aOM<Best>(2, _omitFieldNames ? '' : 'day',
+        subBuilder: Best.$_createMessage)
+    ..aOM<Best>(3, _omitFieldNames ? '' : 'all',
+        subBuilder: Best.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SpotRecord clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SpotRecord copyWith(void Function(SpotRecord) updates) =>
+      super.copyWith((message) => updates(message as SpotRecord)) as SpotRecord;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SpotRecord() / SpotRecord.new instead')
+  static SpotRecord create() => SpotRecord._();
+  static $pb.GeneratedMessage $_createMessage() => SpotRecord._();
+  @$core.override
+  SpotRecord createEmptyInstance() => SpotRecord._();
+  @$core.pragma('dart2js:noInline')
+  static SpotRecord getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SpotRecord>(SpotRecord.$_createMessage);
+  static SpotRecord? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get spot => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set spot($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSpot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSpot() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  Best get day => $_getN(1);
+  @$pb.TagNumber(2)
+  set day(Best value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDay() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDay() => $_clearField(2);
+  @$pb.TagNumber(2)
+  Best ensureDay() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  Best get all => $_getN(2);
+  @$pb.TagNumber(3)
+  set all(Best value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasAll() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearAll() => $_clearField(3);
+  @$pb.TagNumber(3)
+  Best ensureAll() => $_ensure(2);
+}
+
+/// A result of the last week at a spot that others can try to beat (same seed).
+class Challenge extends $pb.GeneratedMessage {
+  factory Challenge({
+    $core.int? spot,
+    Best? best,
+    $core.int? seed,
+    $core.int? ageS,
+  }) {
+    final result = Challenge._();
+    if (spot != null) result.spot = spot;
+    if (best != null) result.best = best;
+    if (seed != null) result.seed = seed;
+    if (ageS != null) result.ageS = ageS;
+    return result;
+  }
+
+  Challenge._();
+
+  factory Challenge.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Challenge()..mergeFromBuffer(data, registry);
+  factory Challenge.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Challenge()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Challenge',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Challenge.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'spot', fieldType: $pb.PbFieldType.OU3)
+    ..aOM<Best>(2, _omitFieldNames ? '' : 'best',
+        subBuilder: Best.$_createMessage)
+    ..aI(3, _omitFieldNames ? '' : 'seed', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'ageS', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Challenge clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Challenge copyWith(void Function(Challenge) updates) =>
+      super.copyWith((message) => updates(message as Challenge)) as Challenge;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Challenge() / Challenge.new instead')
+  static Challenge create() => Challenge._();
+  static $pb.GeneratedMessage $_createMessage() => Challenge._();
+  @$core.override
+  Challenge createEmptyInstance() => Challenge._();
+  @$core.pragma('dart2js:noInline')
+  static Challenge getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Challenge>(Challenge.$_createMessage);
+  static Challenge? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get spot => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set spot($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSpot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSpot() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  Best get best => $_getN(1);
+  @$pb.TagNumber(2)
+  set best(Best value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasBest() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearBest() => $_clearField(2);
+  @$pb.TagNumber(2)
+  Best ensureBest() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $core.int get seed => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set seed($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSeed() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSeed() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get ageS => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set ageS($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAgeS() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAgeS() => $_clearField(4);
+}
+
+class Board extends $pb.GeneratedMessage {
+  factory Board({
+    $core.int? city,
+    $core.Iterable<SpotRecord>? records,
+    $core.Iterable<Challenge>? challenges,
+  }) {
+    final result = Board._();
+    if (city != null) result.city = city;
+    if (records != null) result.records.addAll(records);
+    if (challenges != null) result.challenges.addAll(challenges);
+    return result;
+  }
+
+  Board._();
+
+  factory Board.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Board()..mergeFromBuffer(data, registry);
+  factory Board.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Board()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Board',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Board.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'city', fieldType: $pb.PbFieldType.OU3)
+    ..pPM<SpotRecord>(2, _omitFieldNames ? '' : 'records',
+        subBuilder: SpotRecord.$_createMessage)
+    ..pPM<Challenge>(3, _omitFieldNames ? '' : 'challenges',
+        subBuilder: Challenge.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Board clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Board copyWith(void Function(Board) updates) =>
+      super.copyWith((message) => updates(message as Board)) as Board;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Board() / Board.new instead')
+  static Board create() => Board._();
+  static $pb.GeneratedMessage $_createMessage() => Board._();
+  @$core.override
+  Board createEmptyInstance() => Board._();
+  @$core.pragma('dart2js:noInline')
+  static Board getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Board>(Board.$_createMessage);
+  static Board? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get city => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set city($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCity() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCity() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<SpotRecord> get records => $_getList(1);
+
+  @$pb.TagNumber(3)
+  $pb.PbList<Challenge> get challenges => $_getList(2);
+}
+
+class Note extends $pb.GeneratedMessage {
+  factory Note({
+    $core.int? note,
+    $core.List<$core.int>? id,
+    Name? name,
+    NoteKind? kind,
+    Thing? thing,
+    $core.int? xDm,
+    $core.int? yDm,
+    $core.int? ageS,
+    $core.int? thanks,
+    $core.bool? thanked,
+  }) {
+    final result = Note._();
+    if (note != null) result.note = note;
+    if (id != null) result.id = id;
+    if (name != null) result.name = name;
+    if (kind != null) result.kind = kind;
+    if (thing != null) result.thing = thing;
+    if (xDm != null) result.xDm = xDm;
+    if (yDm != null) result.yDm = yDm;
+    if (ageS != null) result.ageS = ageS;
+    if (thanks != null) result.thanks = thanks;
+    if (thanked != null) result.thanked = thanked;
+    return result;
+  }
+
+  Note._();
+
+  factory Note.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Note()..mergeFromBuffer(data, registry);
+  factory Note.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Note()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Note',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Note.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'note', fieldType: $pb.PbFieldType.OU3)
+    ..a<$core.List<$core.int>>(
+        2, _omitFieldNames ? '' : 'id', $pb.PbFieldType.OY)
+    ..aOM<Name>(3, _omitFieldNames ? '' : 'name',
+        subBuilder: Name.$_createMessage)
+    ..aE<NoteKind>(4, _omitFieldNames ? '' : 'kind',
+        enumValues: NoteKind.values)
+    ..aOM<Thing>(5, _omitFieldNames ? '' : 'thing',
+        subBuilder: Thing.$_createMessage)
+    ..aI(6, _omitFieldNames ? '' : 'xDm', fieldType: $pb.PbFieldType.OS3)
+    ..aI(7, _omitFieldNames ? '' : 'yDm', fieldType: $pb.PbFieldType.OS3)
+    ..aI(8, _omitFieldNames ? '' : 'ageS', fieldType: $pb.PbFieldType.OU3)
+    ..aI(9, _omitFieldNames ? '' : 'thanks', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(10, _omitFieldNames ? '' : 'thanked')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Note clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Note copyWith(void Function(Note) updates) =>
+      super.copyWith((message) => updates(message as Note)) as Note;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Note() / Note.new instead')
+  static Note create() => Note._();
+  static $pb.GeneratedMessage $_createMessage() => Note._();
+  @$core.override
+  Note createEmptyInstance() => Note._();
+  @$core.pragma('dart2js:noInline')
+  static Note getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Note>(Note.$_createMessage);
+  static Note? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get note => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set note($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasNote() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearNote() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.List<$core.int> get id => $_getN(1);
+  @$pb.TagNumber(2)
+  set id($core.List<$core.int> value) => $_setBytes(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  Name get name => $_getN(2);
+  @$pb.TagNumber(3)
+  set name(Name value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasName() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearName() => $_clearField(3);
+  @$pb.TagNumber(3)
+  Name ensureName() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  NoteKind get kind => $_getN(3);
+  @$pb.TagNumber(4)
+  set kind(NoteKind value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasKind() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearKind() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  Thing get thing => $_getN(4);
+  @$pb.TagNumber(5)
+  set thing(Thing value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasThing() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearThing() => $_clearField(5);
+  @$pb.TagNumber(5)
+  Thing ensureThing() => $_ensure(4);
+
+  @$pb.TagNumber(6)
+  $core.int get xDm => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set xDm($core.int value) => $_setSignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasXDm() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearXDm() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get yDm => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set yDm($core.int value) => $_setSignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasYDm() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearYDm() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.int get ageS => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set ageS($core.int value) => $_setUnsignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasAgeS() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearAgeS() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.int get thanks => $_getIZ(8);
+  @$pb.TagNumber(9)
+  set thanks($core.int value) => $_setUnsignedInt32(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasThanks() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearThanks() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.bool get thanked => $_getBF(9);
+  @$pb.TagNumber(10)
+  set thanked($core.bool value) => $_setBool(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasThanked() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearThanked() => $_clearField(10);
+}
+
+class Notes extends $pb.GeneratedMessage {
+  factory Notes({
+    $core.Iterable<Note>? list,
+  }) {
+    final result = Notes._();
+    if (list != null) result.list.addAll(list);
+    return result;
+  }
+
+  Notes._();
+
+  factory Notes.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Notes()..mergeFromBuffer(data, registry);
+  factory Notes.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Notes()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Notes',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Notes.$_createMessage)
+    ..pPM<Note>(1, _omitFieldNames ? '' : 'list',
+        subBuilder: Note.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Notes clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Notes copyWith(void Function(Notes) updates) =>
+      super.copyWith((message) => updates(message as Notes)) as Notes;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Notes() / Notes.new instead')
+  static Notes create() => Notes._();
+  static $pb.GeneratedMessage $_createMessage() => Notes._();
+  @$core.override
+  Notes createEmptyInstance() => Notes._();
+  @$core.pragma('dart2js:noInline')
+  static Notes getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Notes>(Notes.$_createMessage);
+  static Notes? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<Note> get list => $_getList(0);
+}
+
+/// Thanks for a sign: given = this player thanked (the confirmation), else this player's sign got
+/// thanked (also delivered later, after Join, when the author was away).
+class Thank extends $pb.GeneratedMessage {
+  factory Thank({
+    $core.int? note,
+    $core.List<$core.int>? id,
+    Name? name,
+    NoteKind? kind,
+    $core.bool? given,
+  }) {
+    final result = Thank._();
+    if (note != null) result.note = note;
+    if (id != null) result.id = id;
+    if (name != null) result.name = name;
+    if (kind != null) result.kind = kind;
+    if (given != null) result.given = given;
+    return result;
+  }
+
+  Thank._();
+
+  factory Thank.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Thank()..mergeFromBuffer(data, registry);
+  factory Thank.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Thank()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Thank',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Thank.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'note', fieldType: $pb.PbFieldType.OU3)
+    ..a<$core.List<$core.int>>(
+        2, _omitFieldNames ? '' : 'id', $pb.PbFieldType.OY)
+    ..aOM<Name>(3, _omitFieldNames ? '' : 'name',
+        subBuilder: Name.$_createMessage)
+    ..aE<NoteKind>(4, _omitFieldNames ? '' : 'kind',
+        enumValues: NoteKind.values)
+    ..aOB(5, _omitFieldNames ? '' : 'given')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Thank clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Thank copyWith(void Function(Thank) updates) =>
+      super.copyWith((message) => updates(message as Thank)) as Thank;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Thank() / Thank.new instead')
+  static Thank create() => Thank._();
+  static $pb.GeneratedMessage $_createMessage() => Thank._();
+  @$core.override
+  Thank createEmptyInstance() => Thank._();
+  @$core.pragma('dart2js:noInline')
+  static Thank getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Thank>(Thank.$_createMessage);
+  static Thank? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get note => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set note($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasNote() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearNote() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.List<$core.int> get id => $_getN(1);
+  @$pb.TagNumber(2)
+  set id($core.List<$core.int> value) => $_setBytes(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  Name get name => $_getN(2);
+  @$pb.TagNumber(3)
+  set name(Name value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasName() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearName() => $_clearField(3);
+  @$pb.TagNumber(3)
+  Name ensureName() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  NoteKind get kind => $_getN(3);
+  @$pb.TagNumber(4)
+  set kind(NoteKind value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasKind() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearKind() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get given => $_getBF(4);
+  @$pb.TagNumber(5)
+  set given($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasGiven() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearGiven() => $_clearField(5);
+}
+
+class Thanks extends $pb.GeneratedMessage {
+  factory Thanks({
+    $core.Iterable<Thank>? list,
+  }) {
+    final result = Thanks._();
+    if (list != null) result.list.addAll(list);
+    return result;
+  }
+
+  Thanks._();
+
+  factory Thanks.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Thanks()..mergeFromBuffer(data, registry);
+  factory Thanks.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Thanks()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Thanks',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Thanks.$_createMessage)
+    ..pPM<Thank>(1, _omitFieldNames ? '' : 'list',
+        subBuilder: Thank.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Thanks clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Thanks copyWith(void Function(Thanks) updates) =>
+      super.copyWith((message) => updates(message as Thanks)) as Thanks;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Thanks() / Thanks.new instead')
+  static Thanks create() => Thanks._();
+  static $pb.GeneratedMessage $_createMessage() => Thanks._();
+  @$core.override
+  Thanks createEmptyInstance() => Thanks._();
+  @$core.pragma('dart2js:noInline')
+  static Thanks getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Thanks>(Thanks.$_createMessage);
+  static Thanks? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<Thank> get list => $_getList(0);
+}
+
+/// A stored trace of someone else, encoded like TracePart (gap_ds 0).
+class Trace extends $pb.GeneratedMessage {
+  factory Trace({
+    $core.List<$core.int>? id,
+    Name? name,
+    Look? look,
+    $core.int? ageS,
+    $core.int? xDm,
+    $core.int? yDm,
+    $core.int? heading,
+    $core.int? layer,
+    $core.Iterable<$core.int>? d,
+  }) {
+    final result = Trace._();
+    if (id != null) result.id = id;
+    if (name != null) result.name = name;
+    if (look != null) result.look = look;
+    if (ageS != null) result.ageS = ageS;
+    if (xDm != null) result.xDm = xDm;
+    if (yDm != null) result.yDm = yDm;
+    if (heading != null) result.heading = heading;
+    if (layer != null) result.layer = layer;
+    if (d != null) result.d.addAll(d);
+    return result;
+  }
+
+  Trace._();
+
+  factory Trace.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Trace()..mergeFromBuffer(data, registry);
+  factory Trace.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Trace()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Trace',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Trace.$_createMessage)
+    ..a<$core.List<$core.int>>(
+        1, _omitFieldNames ? '' : 'id', $pb.PbFieldType.OY)
+    ..aOM<Name>(2, _omitFieldNames ? '' : 'name',
+        subBuilder: Name.$_createMessage)
+    ..aOM<Look>(3, _omitFieldNames ? '' : 'look',
+        subBuilder: Look.$_createMessage)
+    ..aI(4, _omitFieldNames ? '' : 'ageS', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'xDm', fieldType: $pb.PbFieldType.OS3)
+    ..aI(6, _omitFieldNames ? '' : 'yDm', fieldType: $pb.PbFieldType.OS3)
+    ..aI(7, _omitFieldNames ? '' : 'heading', fieldType: $pb.PbFieldType.OU3)
+    ..aI(8, _omitFieldNames ? '' : 'layer', fieldType: $pb.PbFieldType.OS3)
+    ..p<$core.int>(9, _omitFieldNames ? '' : 'd', $pb.PbFieldType.KS3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Trace clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Trace copyWith(void Function(Trace) updates) =>
+      super.copyWith((message) => updates(message as Trace)) as Trace;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Trace() / Trace.new instead')
+  static Trace create() => Trace._();
+  static $pb.GeneratedMessage $_createMessage() => Trace._();
+  @$core.override
+  Trace createEmptyInstance() => Trace._();
+  @$core.pragma('dart2js:noInline')
+  static Trace getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Trace>(Trace.$_createMessage);
+  static Trace? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.List<$core.int> get id => $_getN(0);
+  @$pb.TagNumber(1)
+  set id($core.List<$core.int> value) => $_setBytes(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  Name get name => $_getN(1);
+  @$pb.TagNumber(2)
+  set name(Name value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+  @$pb.TagNumber(2)
+  Name ensureName() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  Look get look => $_getN(2);
+  @$pb.TagNumber(3)
+  set look(Look value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasLook() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearLook() => $_clearField(3);
+  @$pb.TagNumber(3)
+  Look ensureLook() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  $core.int get ageS => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set ageS($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAgeS() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAgeS() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get xDm => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set xDm($core.int value) => $_setSignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasXDm() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearXDm() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get yDm => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set yDm($core.int value) => $_setSignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasYDm() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearYDm() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get heading => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set heading($core.int value) => $_setUnsignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasHeading() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearHeading() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.int get layer => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set layer($core.int value) => $_setSignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasLayer() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearLayer() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $pb.PbList<$core.int> get d => $_getList(8);
+}
+
+class Traces extends $pb.GeneratedMessage {
+  factory Traces({
+    $core.Iterable<Trace>? list,
+  }) {
+    final result = Traces._();
+    if (list != null) result.list.addAll(list);
+    return result;
+  }
+
+  Traces._();
+
+  factory Traces.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Traces()..mergeFromBuffer(data, registry);
+  factory Traces.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Traces()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Traces',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Traces.$_createMessage)
+    ..pPM<Trace>(1, _omitFieldNames ? '' : 'list',
+        subBuilder: Trace.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Traces clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Traces copyWith(void Function(Traces) updates) =>
+      super.copyWith((message) => updates(message as Traces)) as Traces;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Traces() / Traces.new instead')
+  static Traces create() => Traces._();
+  static $pb.GeneratedMessage $_createMessage() => Traces._();
+  @$core.override
+  Traces createEmptyInstance() => Traces._();
+  @$core.pragma('dart2js:noInline')
+  static Traces getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Traces>(Traces.$_createMessage);
+  static Traces? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<Trace> get list => $_getList(0);
 }
 
 const $core.bool _omitFieldNames =

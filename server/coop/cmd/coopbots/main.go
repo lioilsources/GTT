@@ -1,9 +1,12 @@
 // Command coopbots drives N test players against a coop server over real WebSockets: each bot
 // says Hello, joins a city, drives between spots or circles the meetup landmark, sends poses
 // send_hz times a second and a template signal now and then. It prints what the bots sent and
-// received (docs/coop.md "Měření"). Use it only against a server you run yourself.
+// received (docs/coop.md "Měření"). With -s3 each bot also leaves a result, a sign and its trace
+// (specs/coop.md v5); -at x,y makes them circle that point of the city (metres). Use it only against
+// a server you run yourself.
 //
 //	coopbots -url ws://127.0.0.1:8080/v1/ws -n 200 -d 10m -cluster 0.5
+//	coopbots -url ws://127.0.0.1:8080/v1/ws -n 2 -d 50s -city 0 -s3 -at 120,-40
 package main
 
 import (
@@ -14,6 +17,8 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -51,6 +56,9 @@ type result struct {
 	MBPerHourClus float64 `json:"mbPerHourClustered"`
 	PeersSeenAvg  float64 `json:"peersSeenAvg"`
 	PosesInPerS   float64 `json:"posesInPerBotPerS"`
+	S3Results     int     `json:"s3Results,omitempty"`
+	S3Notes       int     `json:"s3Notes,omitempty"`
+	S3TraceParts  int     `json:"s3TraceParts,omitempty"`
 }
 
 func main() {
@@ -62,7 +70,24 @@ func main() {
 	ipHeader := flag.String("ip-header", "CF-Connecting-IP", "header with a made-up client address per bot (the server trusts it from loopback when COOP_IP_HEADER is set)")
 	seed := flag.Uint64("seed", 1, "bot seed")
 	ramp := flag.Duration("ramp", 10*time.Second, "spread the connects over this time")
+	s3 := flag.Bool("s3", false, "S3: each bot also leaves a result, a sign and a trace")
+	at := flag.String("at", "", "x,y in metres of the city: bots circle this point")
 	flag.Parse()
+	var atXY *[2]float64
+	if *at != "" {
+		p := strings.Split(*at, ",")
+		if len(p) != 2 {
+			fmt.Fprintln(os.Stderr, "-at wants x,y")
+			os.Exit(2)
+		}
+		x, ex := strconv.ParseFloat(strings.TrimSpace(p[0]), 64)
+		y, ey := strconv.ParseFloat(strings.TrimSpace(p[1]), 64)
+		if ex != nil || ey != nil {
+			fmt.Fprintln(os.Stderr, "-at wants x,y")
+			os.Exit(2)
+		}
+		atXY = &[2]float64{x, y}
+	}
 	log := slog.New(slog.NewTextHandler(os.Stderr, nil))
 
 	ctx, cancel := context.WithTimeout(context.Background(), *d+*ramp+5*time.Second)
@@ -80,6 +105,7 @@ func main() {
 			c = i % len(shared.Cities)
 		}
 		b := bots.New(*seed, i, c, int(float64(i+1)**cluster) > int(float64(i)**cluster)) // spread evenly
+		b.S3, b.At = *s3, atXY
 		all[i] = b
 		wg.Add(1)
 		go func(i int, b *bots.Bot) {
@@ -117,6 +143,13 @@ func main() {
 			clusN++
 		}
 		r.PeersSeenAvg += float64(len(b.PeersSeen))
+		if b.ResultSent {
+			r.S3Results++
+		}
+		if b.NoteSent {
+			r.S3Notes++
+		}
+		r.S3TraceParts += b.TraceParts
 		r.PosesInPerS += float64(b.PosesIn)
 	}
 	r.MBPerHourAvg = float64(r.WireBytes) / float64(*n) / secs * 3600 / 1e6

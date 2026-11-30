@@ -166,6 +166,52 @@ class SignalKind extends $pb.ProtobufEnum {
   const SignalKind._(super.value, super.name);
 }
 
+class NoteKind extends $pb.ProtobufEnum {
+  static const NoteKind NOTE_NONE =
+      NoteKind._(0, _omitEnumNames ? '' : 'NOTE_NONE');
+
+  /// no thing
+  static const NoteKind NOTE_VIEW =
+      NoteKind._(1, _omitEnumNames ? '' : 'NOTE_VIEW');
+  static const NoteKind NOTE_BUMPY =
+      NoteKind._(2, _omitEnumNames ? '' : 'NOTE_BUMPY');
+  static const NoteKind NOTE_TRAM =
+      NoteKind._(3, _omitEnumNames ? '' : 'NOTE_TRAM');
+  static const NoteKind NOTE_MEET =
+      NoteKind._(4, _omitEnumNames ? '' : 'NOTE_MEET');
+  static const NoteKind NOTE_SLOW =
+      NoteKind._(5, _omitEnumNames ? '' : 'NOTE_SLOW');
+  static const NoteKind NOTE_SHORTCUT =
+      NoteKind._(6, _omitEnumNames ? '' : 'NOTE_SHORTCUT');
+
+  /// with a thing
+  static const NoteKind NOTE_GAME =
+      NoteKind._(20, _omitEnumNames ? '' : 'NOTE_GAME');
+  static const NoteKind NOTE_LANDMARK =
+      NoteKind._(21, _omitEnumNames ? '' : 'NOTE_LANDMARK');
+  static const NoteKind NOTE_PHOTO =
+      NoteKind._(22, _omitEnumNames ? '' : 'NOTE_PHOTO');
+
+  static const $core.List<NoteKind> values = <NoteKind>[
+    NOTE_NONE,
+    NOTE_VIEW,
+    NOTE_BUMPY,
+    NOTE_TRAM,
+    NOTE_MEET,
+    NOTE_SLOW,
+    NOTE_SHORTCUT,
+    NOTE_GAME,
+    NOTE_LANDMARK,
+    NOTE_PHOTO,
+  ];
+
+  static final $core.Map<$core.int, NoteKind> _byValue =
+      $pb.ProtobufEnum.initByValue(values);
+  static NoteKind? valueOf($core.int value) => _byValue[value];
+
+  const NoteKind._(super.value, super.name);
+}
+
 class RefuseReason extends $pb.ProtobufEnum {
   static const RefuseReason REFUSE_NONE =
       RefuseReason._(0, _omitEnumNames ? '' : 'REFUSE_NONE');

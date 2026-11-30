@@ -1,4 +1,4 @@
-// Spolu (specs/coop.md v4, protocol 2): the messages of one WebSocket between a client and server/coop.
+// Spolu (specs/coop.md v5, protocol 3): the messages of one WebSocket between a client and server/coop.
 //
 // Every WebSocket frame is one binary ClientMsg (client → server) or ServerMsg (server → client).
 // Coordinates are local metres from the city origin (y north) stored as decimetres, like citypack.
@@ -28,6 +28,15 @@ message ClientMsg {
     ContactsGet contacts_get = 11;
     PartyLeave party_leave = 12;
     Where where = 13;
+    Result result = 14;            // protocol 3 (S3)
+    BoardGet board_get = 15;
+    NotePut note_put = 16;
+    NotesGet notes_get = 17;
+    NoteThank note_thank = 18;
+    NoteDel note_del = 19;
+    TracePart trace_part = 20;
+    TracesGet traces_get = 21;
+    TraceClear trace_clear = 22;
   }
 }
 
@@ -172,6 +181,74 @@ message Where {
   uint32 district = 1;
 }
 
+// ---------- client → server, protocol 3 (S3: the city lives on its own)
+
+// A finished minigame at a spot of the current city (not aborted). No referee: the server only
+// checks the bounds (catalog, tuning) and keeps the best of the day, of all time and of the week.
+message Result {
+  uint32 spot = 1;   // spots.yaml order; the spot's own minigame
+  uint32 stars = 2;  // 0..3
+  sint32 score = 3;
+  uint32 ms = 4;     // MinigameResult.playedMs
+  uint32 seed = 5;   // the seed the game was played with (a challenge replays it)
+}
+
+// Ask for the records and challenges of the current city (answer: Board).
+message BoardGet {}
+
+// Leave a sign at a place of the current city: a template and maybe a thing of the game.
+message NotePut {
+  NoteKind kind = 1;
+  Thing thing = 2;
+  sint32 x_dm = 3;
+  sint32 y_dm = 4;
+}
+
+enum NoteKind {
+  NOTE_NONE = 0;
+  // no thing
+  NOTE_VIEW = 1;       // "Hezký výhled"
+  NOTE_BUMPY = 2;      // "Tady to skáče"
+  NOTE_TRAM = 3;       // "Pozor, tramvaj"
+  NOTE_MEET = 4;       // "Sraz bývá tady"
+  NOTE_SLOW = 5;       // "Tady opatrně"
+  NOTE_SHORTCUT = 6;   // "Tudy zkratka"
+  // with a thing
+  NOTE_GAME = 20;      // THING_SPOT with a minigame
+  NOTE_LANDMARK = 21;  // THING_LANDMARK
+  NOTE_PHOTO = 22;     // THING_SPOT of kind photo
+}
+
+// Ask for the signs around the own car (answer: Notes).
+message NotesGet {}
+
+// Thank for a sign (a honk close to it); both get a little cash (specs/economy.md v3).
+message NoteThank {
+  uint32 note = 1;  // Note.note
+}
+
+// Take down an own sign.
+message NoteDel {
+  uint32 note = 1;
+}
+
+// A piece of the own drive for the traces (specs/coop.md v5 "Stopy"): the first sample in full,
+// then per sample five numbers in d: dt_ds (1..50), dx_dm, dy_dm, dheading (-512..511), layer.
+message TracePart {
+  uint32 gap_ds = 1;  // tenths of a second since the last sample of the previous part; 0 = a new trace
+  sint32 x_dm = 2;
+  sint32 y_dm = 3;
+  uint32 heading = 4; // 0..1023 like Pose
+  sint32 layer = 5;
+  repeated sint32 d = 6;
+}
+
+// Ask for traces of other people near the own car (answer: Traces).
+message TracesGet {}
+
+// The traces switch went off: the server deletes the own traces and forgets the current one.
+message TraceClear {}
+
 // ---------- server → client
 
 message ServerMsg {
@@ -189,6 +266,10 @@ message ServerMsg {
     NameSet name_set = 11;
     ContactOffer contact_offer = 12;  // protocol 2 (S2)
     Contacts contacts = 13;
+    Board board = 14;                 // protocol 3 (S3)
+    Notes notes = 15;
+    Thanks thanks = 16;
+    Traces traces = 17;
   }
 }
 
@@ -294,4 +375,84 @@ message ContactInfo {
   sint32 x_dm = 6;     // last pose while online (for "Jedu za ním")
   sint32 y_dm = 7;
   bool pending = 8;    // only this player has consented so far
+}
+
+// ---------- server → client, protocol 3 (S3)
+
+// One result with the player's name.
+message Best {
+  bytes id = 1;     // 16 bytes
+  Name name = 2;
+  uint32 stars = 3;
+  sint32 score = 4;
+  uint32 ms = 5;
+}
+
+// Records of one spot: the best of the UTC day and of all time.
+message SpotRecord {
+  uint32 spot = 1;
+  Best day = 2;
+  Best all = 3;
+}
+
+// A result of the last week at a spot that others can try to beat (same seed).
+message Challenge {
+  uint32 spot = 1;
+  Best best = 2;
+  uint32 seed = 3;
+  uint32 age_s = 4;
+}
+
+message Board {
+  uint32 city = 1;
+  repeated SpotRecord records = 2;
+  repeated Challenge challenges = 3;  // the best coop.challenges_per_spot per spot
+}
+
+message Note {
+  uint32 note = 1;    // server id of the sign
+  bytes id = 2;       // 16 bytes, who left it
+  Name name = 3;
+  NoteKind kind = 4;
+  Thing thing = 5;
+  sint32 x_dm = 6;
+  sint32 y_dm = 7;
+  uint32 age_s = 8;
+  uint32 thanks = 9;  // how many thanked
+  bool thanked = 10;  // this player thanked already
+}
+
+message Notes {
+  repeated Note list = 1;
+}
+
+// Thanks for a sign: given = this player thanked (the confirmation), else this player's sign got
+// thanked (also delivered later, after Join, when the author was away).
+message Thank {
+  uint32 note = 1;
+  bytes id = 2;       // 16 bytes, the other player
+  Name name = 3;
+  NoteKind kind = 4;
+  bool given = 5;
+}
+
+message Thanks {
+  repeated Thank list = 1;
+}
+
+// A stored trace of someone else, encoded like TracePart (gap_ds 0).
+message Trace {
+  bytes id = 1;       // 16 bytes
+  Name name = 2;
+  Look look = 3;
+  uint32 age_s = 4;   // since the last sample
+  sint32 x_dm = 5;
+  sint32 y_dm = 6;
+  uint32 heading = 7;
+  sint32 layer = 8;
+  repeated sint32 d = 9;
+}
+
+message Traces {
+  repeated Trace list = 1;
 }

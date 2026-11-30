@@ -4657,6 +4657,8 @@ export class TuningEconomy {
   coopPairCap: number;
   /** Spolu money per day in all */
   coopDayCap: number;
+  /** thanks for a sign, to both (specs/economy.md v3; within the pair and day caps) */
+  coopThanks: number;
 
   constructor(r: R) {
     this.base = r.i('base');
@@ -4673,6 +4675,7 @@ export class TuningEconomy {
     this.coopDuo = r.i('coop_duo');
     this.coopPairCap = r.i('coop_pair_cap');
     this.coopDayCap = r.i('coop_day_cap');
+    this.coopThanks = r.i('coop_thanks');
   }
 
   toJson(): Record<string, unknown> {
@@ -4691,6 +4694,7 @@ export class TuningEconomy {
       coop_duo: this.coopDuo,
       coop_pair_cap: this.coopPairCap,
       coop_day_cap: this.coopDayCap,
+      coop_thanks: this.coopThanks,
     };
   }
 }
@@ -6136,8 +6140,10 @@ export class TuningModels {
 export class TuningCoop {
   /** a build without a server address has Spolu off anyway */
   enabled: boolean;
-  /** Hello.protocol; the server refuses older clients (REFUSE_UPDATE); 2 = S2 */
+  /** Hello.protocol of this client; 2 = S2, 3 = S3 */
   protocol: number;
+  /** the server refuses older clients (REFUSE_UPDATE); S3 messages are optional, so 2 still works */
+  protocolMin: number;
   /** own pose per second while moving */
   sendHz: number;
   /** … while standing still or paused */
@@ -6279,10 +6285,65 @@ export class TuningCoop {
   feedPeopleM: number;
   /** a person playing the same minigame this close = a game together */
   duoRangeM: number;
+  /**
+   * ---- S3 (specs/coop.md v5 "Město žije i o samotě": records, challenges, signs, traces)
+   * one Result per this per player (server)
+   */
+  resultMinS: number;
+  /** |score| above this is dropped (no referee, only bounds) */
+  recordScoreMax: number;
+  /** playedMs above the catalog target_min × this many minutes is dropped */
+  recordMsFactor: number;
+  /** Board: the best results of the week per spot */
+  challengesPerSpot: number;
+  /** challenge cards over the feed (contacts first, then the nearest spot) */
+  challengeCards: number;
+  /** BoardGet at most this often (feed opened, after Room) */
+  boardRefreshS: number;
+  /** the server drops a BoardGet, NotesGet or TracesGet sooner than this after the last of its kind */
+  queryMinS: number;
+  /** one NotePut per this per player (server) */
+  noteMinS: number;
+  /** a sign goes at most this far from the own last pose (server) */
+  notePlaceM: number;
+  /** a honk this close to a sign thanks for it (client; server allows twice this) */
+  noteThankM: number;
+  /** a sign template with a thing takes the nearest one within this */
+  noteThingM: number;
+  /** NotesGet: signs within this of the own car … */
+  notesRangeM: number;
+  /** … at most this many, nearest first (own signs of the city always) */
+  notesSendMax: number;
+  notesRefreshS: number;
+  /** signs drawn this close (client) */
+  noteShowM: number;
+  notesShownMax: number;
+  /** sign font */
+  notePx: number;
+  /** trace samples per second while moving */
+  traceHz: number;
+  /** one TracePart per this (max_msg_bytes) */
+  tracePartS: number;
+  /** samples in one TracePart (server) */
+  tracePartMax: number;
+  /** a trace is stored once it is this long */
+  traceMinS: number;
+  /** standing longer than this ends a trace segment */
+  traceGapS: number;
+  /** TracesGet: traces of this many other people … */
+  tracesMax: number;
+  /** … that came this close to the own car */
+  tracesRangeM: number;
+  tracesRefreshS: number;
+  /** a trace is a translucent car */
+  traceAlpha: number;
+  /** a trace replays in a loop with this pause */
+  tracePauseS: number;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
     this.protocol = r.i('protocol');
+    this.protocolMin = r.i('protocol_min');
     this.sendHz = r.i('send_hz');
     this.idleSendHz = r.i('idle_send_hz');
     this.interpMs = r.i('interp_ms');
@@ -6356,12 +6417,40 @@ export class TuningCoop {
     this.peopleBadges = r.il('people_badges');
     this.feedPeopleM = r.d('feed_people_m');
     this.duoRangeM = r.d('duo_range_m');
+    this.resultMinS = r.i('result_min_s');
+    this.recordScoreMax = r.i('record_score_max');
+    this.recordMsFactor = r.i('record_ms_factor');
+    this.challengesPerSpot = r.i('challenges_per_spot');
+    this.challengeCards = r.i('challenge_cards');
+    this.boardRefreshS = r.d('board_refresh_s');
+    this.queryMinS = r.d('query_min_s');
+    this.noteMinS = r.i('note_min_s');
+    this.notePlaceM = r.d('note_place_m');
+    this.noteThankM = r.d('note_thank_m');
+    this.noteThingM = r.d('note_thing_m');
+    this.notesRangeM = r.d('notes_range_m');
+    this.notesSendMax = r.i('notes_send_max');
+    this.notesRefreshS = r.d('notes_refresh_s');
+    this.noteShowM = r.d('note_show_m');
+    this.notesShownMax = r.i('notes_shown_max');
+    this.notePx = r.i('note_px');
+    this.traceHz = r.i('trace_hz');
+    this.tracePartS = r.i('trace_part_s');
+    this.tracePartMax = r.i('trace_part_max');
+    this.traceMinS = r.i('trace_min_s');
+    this.traceGapS = r.i('trace_gap_s');
+    this.tracesMax = r.i('traces_max');
+    this.tracesRangeM = r.d('traces_range_m');
+    this.tracesRefreshS = r.d('traces_refresh_s');
+    this.traceAlpha = r.d('trace_alpha');
+    this.tracePauseS = r.d('trace_pause_s');
   }
 
   toJson(): Record<string, unknown> {
     return {
       enabled: this.enabled,
       protocol: this.protocol,
+      protocol_min: this.protocolMin,
       send_hz: this.sendHz,
       idle_send_hz: this.idleSendHz,
       interp_ms: this.interpMs,
@@ -6435,6 +6524,33 @@ export class TuningCoop {
       people_badges: this.peopleBadges,
       feed_people_m: this.feedPeopleM,
       duo_range_m: this.duoRangeM,
+      result_min_s: this.resultMinS,
+      record_score_max: this.recordScoreMax,
+      record_ms_factor: this.recordMsFactor,
+      challenges_per_spot: this.challengesPerSpot,
+      challenge_cards: this.challengeCards,
+      board_refresh_s: this.boardRefreshS,
+      query_min_s: this.queryMinS,
+      note_min_s: this.noteMinS,
+      note_place_m: this.notePlaceM,
+      note_thank_m: this.noteThankM,
+      note_thing_m: this.noteThingM,
+      notes_range_m: this.notesRangeM,
+      notes_send_max: this.notesSendMax,
+      notes_refresh_s: this.notesRefreshS,
+      note_show_m: this.noteShowM,
+      notes_shown_max: this.notesShownMax,
+      note_px: this.notePx,
+      trace_hz: this.traceHz,
+      trace_part_s: this.tracePartS,
+      trace_part_max: this.tracePartMax,
+      trace_min_s: this.traceMinS,
+      trace_gap_s: this.traceGapS,
+      traces_max: this.tracesMax,
+      traces_range_m: this.tracesRangeM,
+      traces_refresh_s: this.tracesRefreshS,
+      trace_alpha: this.traceAlpha,
+      trace_pause_s: this.tracePauseS,
     };
   }
 }

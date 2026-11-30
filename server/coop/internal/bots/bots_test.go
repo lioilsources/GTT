@@ -67,3 +67,56 @@ func TestBotsAgainstHub(t *testing.T) {
 		}
 	}
 }
+
+// S3 bots (specs/coop.md v5) leave a result, a sign and a trace that the server accepts.
+func TestS3BotsLeaveData(t *testing.T) {
+	st, err := store.Open(filepath.Join(t.TempDir(), "coop.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	clk := clock.NewFake(time.Date(2026, 11, 29, 20, 1, 0, 0, time.UTC))
+	h := hub.New(st, strings.NewReader("012345"), slog.New(slog.NewTextHandler(io.Discard, nil)))
+	var bots []*Bot
+	var sess []*hub.Session
+	for i := 0; i < 4; i++ {
+		b := New(2, i, 0, false)
+		b.S3 = true
+		if i%2 == 1 {
+			b.At = &[2]float64{100, -50}
+		}
+		s, err := h.Open("10.0.1."+string(rune('a'+i)), sink{b}, clk.Now())
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, f := range b.Start() {
+			s.Handle(f, clk.Now())
+		}
+		bots, sess = append(bots, b), append(sess, s)
+	}
+	dt := time.Second / shared.SendHz
+	for k := 0; k < 50*shared.SendHz; k++ {
+		now := clk.Add(dt)
+		for i, b := range bots {
+			for _, f := range b.Step(now.UnixMilli(), dt.Seconds()) {
+				sess[i].Handle(f, now)
+			}
+		}
+		h.Tick(now)
+	}
+	for i, b := range bots {
+		if !b.NoteSent || !b.ResultSent || b.TraceParts < 3 || b.NotesIn != 1 || b.BoardsIn != 1 {
+			t.Errorf("bot %d: note=%v result=%v parts=%d notes=%d boards=%d", i, b.NoteSent, b.ResultSent, b.TraceParts, b.NotesIn, b.BoardsIn)
+		}
+	}
+	for tb, want := range map[string]int{"notes": 4, "traces": 4, "challenges": 4} {
+		if n, _ := st.Count(tb); n != want {
+			t.Errorf("%s: %d, want %d", tb, n, want)
+		}
+	}
+	for d := range h.Stats.Drops {
+		if n := h.Stats.Drops[d].Load(); n != 0 {
+			t.Errorf("%d drops for %s", n, hub.DropName(d))
+		}
+	}
+}
