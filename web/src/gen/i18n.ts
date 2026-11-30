@@ -851,6 +851,7 @@ export type MessageKey =
   | "coopConnecting"
   | "coopOff"
   | "coopOtherTab"
+  | "coopHorn"
   | "coopWheelTitle"
   | "coopWheelTo"
   | "coopWheelStanding"
@@ -1823,6 +1824,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     coopConnecting: "Spolu: připojuji…",
     coopOff: "Spolu je vypnuté.",
     coopOtherTab: "Spolu běží v jiné kartě tohoto prohlížeče.",
+    coopHorn: "Klakson (podrž: signály)",
     coopWheelTitle: "Signál",
     coopWheelTo: "Signál pro: {name}",
     coopWheelStanding: "Pozdravy",
@@ -2793,6 +2795,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     coopConnecting: "Together: connecting…",
     coopOff: "Together is off.",
     coopOtherTab: "Together runs in another tab of this browser.",
+    coopHorn: "Horn (hold: signals)",
     coopWheelTitle: "Signal",
     coopWheelTo: "Signal to: {name}",
     coopWheelStanding: "Greetings",

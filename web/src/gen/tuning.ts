@@ -6245,6 +6245,10 @@ export class TuningCoop {
   contactsMax: number;
   /** a horn press this long opens the signal wheel; shorter honks */
   wheelHoldMs: number;
+  /** a honk sets POSE_FLAG_HORN this long */
+  hornS: number;
+  /** a peer's honk is heard this close */
+  hornHearM: number;
   /** a signal bubble under the sender's name tag */
   signalShowS: number;
   /** an invitation card with Jedu / Teď ne */
@@ -6335,6 +6339,8 @@ export class TuningCoop {
     this.simRadiusM = r.d('sim_radius_m');
     this.contactsMax = r.i('contacts_max');
     this.wheelHoldMs = r.i('wheel_hold_ms');
+    this.hornS = r.d('horn_s');
+    this.hornHearM = r.d('horn_hear_m');
     this.signalShowS = r.d('signal_show_s');
     this.inviteShowS = r.d('invite_show_s');
     this.afterGameS = r.d('after_game_s');
@@ -6412,6 +6418,8 @@ export class TuningCoop {
       sim_radius_m: this.simRadiusM,
       contacts_max: this.contactsMax,
       wheel_hold_ms: this.wheelHoldMs,
+      horn_s: this.hornS,
+      horn_hear_m: this.hornHearM,
       signal_show_s: this.signalShowS,
       invite_show_s: this.inviteShowS,
       after_game_s: this.afterGameS,

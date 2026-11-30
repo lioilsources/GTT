@@ -297,8 +297,11 @@ selhání = karta bez počtů, bez chyby v konzoli.
 
 Čísla `coop.*` (S2 blok), texty `coop*`, barvy `color.coop` (`wheel`, `invite`, `party`).
 
-**Kolo signálů.** Klakson držený aspoň `wheel_hold_ms` otevře kolo signálů (kratší stisk troubí
-jako dřív). Kolo je překryv ve třech skupinách: `coopWheelStanding` (osm stálých), `coopWheelInvites`
+**Klakson.** Se Spolu má HUD kulaté tlačítko klaksonu (`coopHorn`; W i klávesa H). Krátký stisk
+troubí: zvuk v zařízení a `POSE_FLAG_HORN` v polohách na `horn_s`; klakson peera do `horn_hear_m`
+je slyšet a jeho jmenovka ukáže 📯 (P2).
+
+**Kolo signálů.** Klakson držený aspoň `wheel_hold_ms` otevře kolo signálů (kratší stisk troubí). Kolo je překryv ve třech skupinách: `coopWheelStanding` (osm stálých), `coopWheelInvites`
 (pět pozvánek) a `coopWheelAfter` (tři po hře, jen do `after_game_s` po konci minihry).
 Klepnutí pošle `Signal` a zavře kolo (`coopSignalSent`). Bez lidí v okruhu kolo ukáže
 `coopWheelNobody`. Klient sám drží limit jednoho signálu za `signal_min_ms` (`coopSignalWait`).

@@ -996,6 +996,7 @@
   "coopConnecting": "Together: connecting…",
   "coopOff": "Together is off.",
   "coopOtherTab": "Together runs in another tab of this browser.",
+  "coopHorn": "Horn (hold: signals)",
   "coopWheelTitle": "Signal",
   "coopWheelTo": "Signal to: {name}",
   "@coopWheelTo": {"placeholders":{"name":{"type":"String"}}},

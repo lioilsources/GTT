@@ -848,6 +848,7 @@
   "coopConnecting": "Spolu: připojuji…",
   "coopOff": "Spolu je vypnuté.",
   "coopOtherTab": "Spolu běží v jiné kartě tohoto prohlížeče.",
+  "coopHorn": "Klakson (podrž: signály)",
   "coopWheelTitle": "Signál",
   "coopWheelTo": "Signál pro: {name}",
   "coopWheelStanding": "Pozdravy",

@@ -6590,6 +6590,8 @@ class TuningCoop {
         simRadiusM = r.d('sim_radius_m'),
         contactsMax = r.i('contacts_max'),
         wheelHoldMs = r.i('wheel_hold_ms'),
+        hornS = r.d('horn_s'),
+        hornHearM = r.d('horn_hear_m'),
         signalShowS = r.d('signal_show_s'),
         inviteShowS = r.d('invite_show_s'),
         afterGameS = r.d('after_game_s'),
@@ -6771,6 +6773,12 @@ class TuningCoop {
   /// a horn press this long opens the signal wheel; shorter honks
   int wheelHoldMs;
 
+  /// a honk sets POSE_FLAG_HORN this long
+  double hornS;
+
+  /// a peer's honk is heard this close
+  double hornHearM;
+
   /// a signal bubble under the sender's name tag
   double signalShowS;
 
@@ -6875,6 +6883,8 @@ class TuningCoop {
         'sim_radius_m': simRadiusM,
         'contacts_max': contactsMax,
         'wheel_hold_ms': wheelHoldMs,
+        'horn_s': hornS,
+        'horn_hear_m': hornHearM,
         'signal_show_s': signalShowS,
         'invite_show_s': inviteShowS,
         'after_game_s': afterGameS,

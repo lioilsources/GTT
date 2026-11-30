@@ -112,6 +112,10 @@ const (
 	ContactsMax = 100
 	// a horn press this long opens the signal wheel; shorter honks
 	WheelHoldMs = 450
+	// a honk sets POSE_FLAG_HORN this long
+	HornS = 0.6
+	// a peer's honk is heard this close
+	HornHearM = 250.0
 	// a signal bubble under the sender's name tag
 	SignalShowS = 4.0
 	// an invitation card with Jedu / Teď ne

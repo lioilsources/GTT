@@ -1200,6 +1200,8 @@ coop:
   # ---- S2 (specs/coop.md v4 "Signály, parta a kontakty")
   contacts_max: 100             # contacts and pending consents per player (server)
   wheel_hold_ms: 450            # a horn press this long opens the signal wheel; shorter honks
+  horn_s: 0.6                   # a honk sets POSE_FLAG_HORN this long
+  horn_hear_m: 250.0            # a peer's honk is heard this close
   signal_show_s: 4.0            # a signal bubble under the sender's name tag
   invite_show_s: 20.0           # an invitation card with Jedu / Teď ne
   after_game_s: 120.0           # the after-game signals are offered this long after a minigame
