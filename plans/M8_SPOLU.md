@@ -1,6 +1,6 @@
 # M8 – Spolu (pod-plán)
 
-Plán: `Prompts/07-METROPOLE_COOP_PLAN.md` (C1–C13, defaulty K1–K10). Spec: `specs/coop.md` v1.
+Plán: `Prompts/07-METROPOLE_COOP_PLAN.md` (C1–C13, defaulty K1–K10). Spec: `specs/coop.md` v3.
 Server: `server/coop`, návod `docs/coop.md`. Parita F-086–F-089 (W i F `todo`, C11: F až v S6).
 Postup v každé fázi: sdílená vrstva → W → parita, jako u M5. **Nic není nasazené**; server a
 zásady soukromí až na Ol1nův pokyn (C13).
@@ -8,7 +8,7 @@ zásady soukromí až na Ol1nův pokyn (C13).
 | Fáze | Obsah | Stav |
 |---|---|---|
 | S0 | spec, schéma, tuning, barvy, texty, slova, server, coopbots, deploy, měření | hotovo (níže) |
-| S1 | vidím lidi (W), brána K1 se dvěma telefony | todo, po bráně L |
+| S1 | vidím lidi (W), brána K1 se dvěma telefony | W hotovo (níže); čeká na nasazení serveru a bránu K1 |
 | S2 | signály a parta (W) | todo, po K1 |
 | S3 | město žije i o samotě (W) | todo |
 | S4 | společné minihry (W), kontrakt v2 | todo |
@@ -76,10 +76,53 @@ Data jsou užitečná data WebSocketu včetně hlaviček rámců, bez TLS a TCP/
 24 botů v jedné instanci na jednom místě (`-n 24 -city 1 -cluster 1 -d 60s`): **7,2 MB/h**
 (23 lidí v okruhu, 65 cizích poloh za sekundu).
 
+## S1 – Vidím lidi (W)
+
+Ol1n 2026-11-29: S1 hned, brána L se přeskakuje (K8), server poběží doma na stroji JODA (Ubuntu)
+za Cloudflare Tunnelem (K2), doména default K4 (poddoména `olin.now`, adresa zatím není).
+PR #350 (shared: coop v2, traffic v4, pedestrians v2, firstrun v2), #351 (web), #353, #354
+(coop v3 po měření plné místnosti), #355 (web v3), zásady soukromí #352 (**draft, nesloučený**,
+C13).
+
+| OVĚŘ | Zjištění |
+|---|---|
+| Jak provoz zastavuje za tramvají | `Traffic.trams` (`TramObstacle`: x, y, heading, layer, pološířky) plní `DriveWorld`; `gapAhead` bere článek ve stejné vrstvě v jakémkoli směru přes `gapTo` (podélná mezera v koridoru). Cizí auta jdou stejnou cestou jako `Traffic.peers` (traffic v4), před kontrolou honící hlídky, takže čeká i hlídka. |
+| Co bere `peds.update` | `update(dt, cars: CarPose[], viewRadius, night)`, `cars[0]` = hráč (střed vzniku a zániku), uskakuje se všem v seznamu; dosud se předával jen hráč (provoz ne). Cizí auta do `ped_range_m` od hráče se přidávají za hráče (pedestrians v2). |
+| Konzole při nedostupném serveru | Neúspěšný WebSocket i `fetch` zapíše Chrome do konzole sám jako síťové hlášení (`WebSocket connection … failed`, `net::ERR_CONNECTION_REFUSED`); z JS to potlačit nejde. Hra sama nic nehlásí a žádná výjimka nevznikne; kouřový test hlášení prohlížeče vypisuje zvlášť. S obnovou 1, 2, 4, 8 … 60 s je to 5 řádků za prvních 15 s. |
+| Dva panely jednoho prohlížeče | Sdílejí `localStorage`, tedy `id`; server staré spojení téhož `id` zavře. Proto Web Locks `metropole-coop`: Spolu drží jen jedna karta. |
+
+### Měření (MacBook Apple Silicon, místní `server/coop`, Chromium z Playwright)
+
+| Co | Naměřeno | Rozpočet |
+|---|---|---|
+| Kouřový test, dva prohlížeče (`npm run smoke:coop`) | oba se vidí (kroužek, jmenovka, peer ve stopě), socket až po prvním snímku, 0 chyb | – |
+| Druhý běh, server vypnutý (`--down`) | hra jede, stav `waiting`, 0 chyb hry; 6 síťových řádků prohlížeče za 15 s | bez chyb |
+| Skok cizího auta přes 3 m (scénář P1, 150 ms kolísání, 5 % ztrát, 10 min) | **0 za minutu**, chyba polohy průměr 0,20 m, nejvíc 0,68 m (i při 500 ms a 20 %: 0) | ≤ 1/min |
+| Čas snímku p99, `?bench` NYC, Chrome s GPU (120 Hz) | **10,3 ms** bez Spolu (3 běhy) i s `?coopsim=8` (2 běhy), p50 8,3 ms: **+0 %** | ≤ +5 % |
+| První snímek (5 dvojic, swiftshader) | build bez adresy 808–888 ms, build se Spolu 801–868 ms | beze změny |
+| Data přes skutečný WebSocket, dva lidé | 0,8–0,95 MB/h (rámce WS), odhad s TLS 1,4–1,7 MB/h | 8 MB/h |
+| Data, plná místnost (prohlížeč + 23 botů u srazu, Tokio) | **7,0 MB/h** (rámce WS, 15,6 zpráv/s), odhad s TLS **8,2 MB/h** | 8 MB/h |
+
+Data = užitečná data a hlavičky rámců WebSocket z CDP (`Network.webSocketFrame*`); TLS odhad
++22 B na rámec (záznam TLS 1.3: hlavička 5, typ 1, tag 16), bez TCP/IP. Swiftshader (bez GPU)
+dal p99 91 ms jen jako kontrolu, že běh projde; srovnání je z běhů s GPU.
+
+**Plná místnost na jednom místě je s TLS těsně nad rozpočtem 8 MB/h** (běžně 1–4 MB/h). Po bráně
+K1 zvážit `aoi_full` 5 nebo `far_hz` 0,5 (jen čísla v `tuning.yaml`, server i klient je čtou).
+
+### Co dělá Ol1n pro nasazení na JODA
+Seznam v `docs/coop.md` „Domácí server s Ubuntu“: Docker, `.env` (`COOP_ORIGINS`), tunel
+v Cloudflare Zero Trust a jeho token, veřejný hostname → `coop:8080`, `docker compose --profile
+tunnel up -d --build`, ověření `/healthz`; pak sloučit PR se zásadami (#352, datum), nastavit
+proměnnou repozitáře `VITE_COOP_SERVER` a večer bránu K1 se dvěma telefony (`plans/verify.yaml`).
+
 ## Rizika a co zbývá
 - Rozpočet dat je těsný jen v plné místnosti na jednom místě; ověřit v kouřovém testu S1 se
   skutečným TLS (odhad +1,4 MB/h za TLS záznamy při ~17 zprávách za sekundu).
 - `/v1/cities` je veřejné a bez spojení; počty lidí po městech nejsou osobní údaj.
 - Zprávy S3–S5 (stůl, rekordy, cedulky, stopy, fotka na srazu) přijdou jako nová pole a vyšší
   verze specifikace; tabulky v SQLite jsou připravené.
-- Před nasazením: zásady soukromí, obrazovka O hře (C13), `docs/release.md` pro story (S6).
+- Před nasazením: zásady soukromí a obrazovka O hře jsou v draft PR #352 (C13); `docs/release.md`
+  pro story (S6). „Smazat moje údaje“ v Nastavení zatím není (zásady uvádějí e-mail).
+- Cesty (`specs/cities.md`) počty lidí zatím neukazují; přijde s S2. Tramvaje cizí auta neberou.
+- F klient: parita F-086…F-088 `todo` do S6 (C11).

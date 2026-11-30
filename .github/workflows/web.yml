@@ -67,6 +67,9 @@ jobs:
       - run: citypack pull all
       - run: metro sync
       - working-directory: web
+        # Spolu server address (specs/coop.md C12): a repository variable, empty = a build without Spolu.
+        env:
+          VITE_COOP_SERVER: ${{ vars.VITE_COOP_SERVER }}
         run: |
           npm run typecheck
           npm run build

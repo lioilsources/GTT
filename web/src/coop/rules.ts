@@ -5,12 +5,12 @@ import { Prng } from '../rules/prng';
 import type { Replayer } from '../rules/vectors';
 
 /**
- * P0 parts of Spolu (specs/coop.md v2): the 16-bit sender clock, city of the day, meetup,
+ * P0 parts of Spolu (specs/coop.md v3): the 16-bit sender clock, city of the day, meetup,
  * duo result, state fingerprint and message encoding. Integers only; replayed by vectors/coop.json
  * (reference: server/coop/internal/rules). No DOM, no network.
  */
 
-export const COOP_SPEC_VERSION = 2;
+export const COOP_SPEC_VERSION = 3;
 
 /** Non-negative a mod m. */
 const mod = (a: number, m: number): number => ((a % m) + m) % m;
