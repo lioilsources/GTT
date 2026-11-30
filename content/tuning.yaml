@@ -976,6 +976,7 @@ economy:
   coop_duo: 60                  # the first minigame played together today
   coop_pair_cap: 60             # Spolu money from one person per day
   coop_day_cap: 200             # Spolu money per day in all
+  coop_thanks: 5                # thanks for a sign, to both (specs/economy.md v3; within the pair and day caps)
 # Loop glue (specs/loop.md): the "Play" context button at a spot without a route.
 loop:
   spot_radius_m: 22.0           # around the spot's parking point
@@ -1141,7 +1142,8 @@ models:
 # never here (C12). server/coop reads this block through metro gen (internal/shared).
 coop:
   enabled: true                 # a build without a server address has Spolu off anyway
-  protocol: 2                   # Hello.protocol; the server refuses older clients (REFUSE_UPDATE); 2 = S2
+  protocol: 3                   # Hello.protocol of this client; 2 = S2, 3 = S3
+  protocol_min: 2               # the server refuses older clients (REFUSE_UPDATE); S3 messages are optional, so 2 still works
   send_hz: 8                    # own pose per second while moving
   idle_send_hz: 1               # … while standing still or paused
   interp_ms: 250                # peers are drawn this far in the past and interpolated
@@ -1217,3 +1219,31 @@ coop:
   people_badges: [1, 5, 25]     # People page badges (passport.md v2)
   feed_people_m: 1500.0         # feed card "X is driving N m from you" for the nearest person within this
   duo_range_m: 150.0            # a person playing the same minigame this close = a game together
+  # ---- S3 (specs/coop.md v5 "Město žije i o samotě": records, challenges, signs, traces)
+  result_min_s: 10              # one Result per this per player (server)
+  record_score_max: 1000000     # |score| above this is dropped (no referee, only bounds)
+  record_ms_factor: 6           # playedMs above the catalog target_min × this many minutes is dropped
+  challenges_per_spot: 2        # Board: the best results of the week per spot
+  challenge_cards: 2            # challenge cards over the feed (contacts first, then the nearest spot)
+  board_refresh_s: 60.0         # BoardGet at most this often (feed opened, after Room)
+  query_min_s: 2.0              # the server drops a BoardGet, NotesGet or TracesGet sooner than this after the last of its kind
+  note_min_s: 10                # one NotePut per this per player (server)
+  note_place_m: 30.0            # a sign goes at most this far from the own last pose (server)
+  note_thank_m: 60.0            # a honk this close to a sign thanks for it (client; server allows twice this)
+  note_thing_m: 400.0           # a sign template with a thing takes the nearest one within this
+  notes_range_m: 1500.0         # NotesGet: signs within this of the own car …
+  notes_send_max: 24            # … at most this many, nearest first (own signs of the city always)
+  notes_refresh_s: 30.0
+  note_show_m: 250.0            # signs drawn this close (client)
+  notes_shown_max: 6
+  note_px: 11                   # sign font
+  trace_hz: 2                   # trace samples per second while moving
+  trace_part_s: 15              # one TracePart per this (max_msg_bytes)
+  trace_part_max: 40            # samples in one TracePart (server)
+  trace_min_s: 30               # a trace is stored once it is this long
+  trace_gap_s: 5                # standing longer than this ends a trace segment
+  traces_max: 3                 # TracesGet: traces of this many other people …
+  traces_range_m: 2000.0        # … that came this close to the own car
+  traces_refresh_s: 120.0
+  trace_alpha: 0.35             # a trace is a translucent car
+  trace_pause_s: 3.0            # a trace replays in a loop with this pause

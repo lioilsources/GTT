@@ -1,7 +1,7 @@
 {
  "module": "coop",
- "specVersion": 4,
- "$comment": "specs/coop.md v4. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+ "specVersion": 5,
+ "$comment": "specs/coop.md v5. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
  "cases": [
   {
    "name": "encode client hello, join, look",
@@ -736,6 +736,683 @@
      },
      "state": {
       "hex": "6a00"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "encode protocol 3: records, signs, traces",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "hello": {
+        "id": "AQgPFh0kKzI5QEdOVVxjag==",
+        "key": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw=",
+        "name": {
+         "adj": 3,
+         "noun": 7,
+         "num": 42
+        },
+        "protocol": 3
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "0a3e0803121001080f161d242b323940474e555c636a1a20030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dc220608031007182a"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "result": {
+        "ms": 95000,
+        "score": 187,
+        "seed": 4000000000,
+        "spot": 4,
+        "stars": 3
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "72110804100318f6022098e6052880d0acf30e"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "result": {
+        "ms": 1,
+        "score": -20,
+        "spot": 0
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "720418272001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "boardGet": {}
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "7a00"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "notePut": {
+        "kind": "NOTE_TRAM",
+        "xDm": -1200,
+        "yDm": 3400
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "820108080318df12209035"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "notePut": {
+        "kind": "NOTE_GAME",
+        "thing": {
+         "index": 7,
+         "kind": "THING_SPOT"
+        },
+        "xDm": 10,
+        "yDm": -10
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "82010c081412040801100718142013"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "notesGet": {}
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "8a0100"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "noteThank": {
+        "note": 12
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "920102080c"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "noteDel": {
+        "note": 300
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "9a010308ac02"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "tracePart": {
+        "d": [
+         5,
+         30,
+         1,
+         8,
+         0,
+         5,
+         31,
+         -2,
+         -4,
+         1
+        ],
+        "heading": 1020,
+        "xDm": 1000,
+        "yDm": -2000
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "a2011510d00f189f1f20fc07320a0a3c0210000a3e030702"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "tracePart": {
+        "gapDs": 5,
+        "heading": 4,
+        "layer": 1,
+        "xDm": 1061,
+        "yDm": -2001
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "a2010c080510ca1018a11f20042802"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "tracesGet": {}
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "aa0100"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "traceClear": {}
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "b20100"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "board": {
+        "challenges": [
+         {
+          "ageS": 3600,
+          "best": {
+           "id": "BQwTGiEoLzY9REtSWWBnbg==",
+           "ms": 95000,
+           "name": {
+            "adj": 4,
+            "noun": 9,
+            "num": 13
+           },
+           "score": 187,
+           "stars": 3
+          },
+          "seed": 4000000000,
+          "spot": 4
+         }
+        ],
+        "city": 1,
+        "records": [
+         {
+          "all": {
+           "id": "PENKUVhfZm10e4KJkJeepQ==",
+           "ms": 80000,
+           "name": {
+            "num": 1
+           },
+           "score": 230,
+           "stars": 3
+          },
+          "day": {
+           "id": "BQwTGiEoLzY9REtSWWBnbg==",
+           "ms": 95000,
+           "name": {
+            "adj": 4,
+            "noun": 9,
+            "num": 13
+           },
+           "score": 187,
+           "stars": 3
+          },
+          "spot": 4
+         }
+        ]
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "727e08011248080412230a10050c131a21282f363d444b525960676e120608041009180d180320f6022898e6051a1f0a103c434a51585f666d747b828990979ea512021801180320cc032880f1041a30080412230a10050c131a21282f363d444b525960676e120608041009180d180320f6022898e6051880d0acf30e20901c"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "board": {}
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "7200"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "notes": {
+        "list": [
+         {
+          "ageS": 86399,
+          "id": "BQwTGiEoLzY9REtSWWBnbg==",
+          "kind": "NOTE_VIEW",
+          "name": {
+           "adj": 1,
+           "noun": 2,
+           "num": 3
+          },
+          "note": 12,
+          "thanked": true,
+          "thanks": 2,
+          "xDm": -1200,
+          "yDm": 3400
+         },
+         {
+          "id": "PENKUVhfZm10e4KJkJeepQ==",
+          "kind": "NOTE_LANDMARK",
+          "name": {
+           "num": 9
+          },
+          "note": 13,
+          "thing": {
+           "index": 1,
+           "kind": "THING_LANDMARK"
+          }
+         }
+        ]
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "7a500a2c080c1210050c131a21282f363d444b525960676e1a06080110021803200130df1238903540ffa205480250010a20080d12103c434a51585f666d747b828990979ea51a02180920152a0408021001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "thanks": {
+        "list": [
+         {
+          "id": "KC82PURLUllgZ251fIOKkQ==",
+          "kind": "NOTE_VIEW",
+          "name": {
+           "adj": 5,
+           "noun": 6,
+           "num": 7
+          },
+          "note": 12
+         },
+         {
+          "given": true,
+          "id": "PENKUVhfZm10e4KJkJeepQ==",
+          "kind": "NOTE_LANDMARK",
+          "name": {
+           "num": 9
+          },
+          "note": 13
+         }
+        ]
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "82013e0a1e080c1210282f363d444b525960676e757c838a911a0608051006180720010a1c080d12103c434a51585f666d747b828990979ea51a02180920152801"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "traces": {
+        "list": [
+         {
+          "ageS": 10800,
+          "d": [
+           5,
+           30,
+           1,
+           8,
+           0
+          ],
+          "heading": 1020,
+          "id": "BQwTGiEoLzY9REtSWWBnbg==",
+          "look": {
+           "car": 3,
+           "paint": 2
+          },
+          "name": {
+           "adj": 4,
+           "noun": 9,
+           "num": 13
+          },
+          "xDm": 1000,
+          "yDm": -2000
+         }
+        ]
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "8a01350a330a10050c131a21282f363d444b525960676e120608041009180d1a040803100220b05428d00f309f1f38fc074a050a3c021000"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "record beats",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 60000,
+       "score": 100,
+       "stars": 3
+      },
+      "b": {
+       "aborted": false,
+       "ms": 30000,
+       "score": 900,
+       "stars": 2
+      },
+      "by": "player",
+      "op": "beats"
+     },
+     "state": {
+      "beats": true
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 60000,
+       "score": 100,
+       "stars": 2
+      },
+      "b": {
+       "aborted": false,
+       "ms": 90000,
+       "score": 120,
+       "stars": 2
+      },
+      "by": "player",
+      "op": "beats"
+     },
+     "state": {
+      "beats": false
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 50000,
+       "score": 120,
+       "stars": 2
+      },
+      "b": {
+       "aborted": false,
+       "ms": 51000,
+       "score": 120,
+       "stars": 2
+      },
+      "by": "player",
+      "op": "beats"
+     },
+     "state": {
+      "beats": true
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 51000,
+       "score": 120,
+       "stars": 2
+      },
+      "b": {
+       "aborted": false,
+       "ms": 51000,
+       "score": 120,
+       "stars": 2
+      },
+      "by": "player",
+      "op": "beats"
+     },
+     "state": {
+      "beats": false
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 1000,
+       "score": -5,
+       "stars": 0
+      },
+      "b": {
+       "aborted": false,
+       "ms": 1000,
+       "score": -6,
+       "stars": 0
+      },
+      "by": "player",
+      "op": "beats"
+     },
+     "state": {
+      "beats": true
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "trace samples",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "d": [],
+      "heading": 1020,
+      "layer": 0,
+      "op": "trace",
+      "x": 1000,
+      "y": -2000
+     },
+     "state": {
+      "samples": [
+       [
+        0,
+        1000,
+        -2000,
+        1020,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "d": [
+       5,
+       30,
+       1,
+       8,
+       0,
+       5,
+       31,
+       -2,
+       -4,
+       1
+      ],
+      "heading": 1020,
+      "layer": 0,
+      "op": "trace",
+      "x": 1000,
+      "y": -2000
+     },
+     "state": {
+      "samples": [
+       [
+        0,
+        1000,
+        -2000,
+        1020,
+        0
+       ],
+       [
+        5,
+        1030,
+        -1999,
+        4,
+        0
+       ],
+       [
+        10,
+        1061,
+        -2001,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "d": [
+       50,
+       -400,
+       0,
+       -512,
+       -1,
+       1,
+       0,
+       0,
+       511,
+       0
+      ],
+      "heading": 0,
+      "layer": -1,
+      "op": "trace",
+      "x": 0,
+      "y": 0
+     },
+     "state": {
+      "samples": [
+       [
+        0,
+        0,
+        0,
+        0,
+        -1
+       ],
+       [
+        50,
+        -400,
+        0,
+        512,
+        -1
+       ],
+       [
+        51,
+        -400,
+        0,
+        1023,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "d": [
+       5,
+       30,
+       1
+      ],
+      "heading": 3,
+      "layer": 0,
+      "op": "trace",
+      "x": 5,
+      "y": 5
+     },
+     "state": {
+      "samples": null
      }
     }
    ],

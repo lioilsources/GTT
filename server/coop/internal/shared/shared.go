@@ -7,8 +7,10 @@ package shared
 const (
 	// a build without a server address has Spolu off anyway
 	Enabled = true
-	// Hello.protocol; the server refuses older clients (REFUSE_UPDATE); 2 = S2
-	Protocol = 2
+	// Hello.protocol of this client; 2 = S2, 3 = S3
+	Protocol = 3
+	// the server refuses older clients (REFUSE_UPDATE); S3 messages are optional, so 2 still works
+	ProtocolMin = 2
 	// own pose per second while moving
 	SendHz = 8
 	// … while standing still or paused
@@ -144,6 +146,58 @@ const (
 	FeedPeopleM = 1500.0
 	// a person playing the same minigame this close = a game together
 	DuoRangeM = 150.0
+	// ---- S3 (specs/coop.md v5 "Město žije i o samotě": records, challenges, signs, traces)
+	// one Result per this per player (server)
+	ResultMinS = 10
+	// |score| above this is dropped (no referee, only bounds)
+	RecordScoreMax = 1000000
+	// playedMs above the catalog target_min × this many minutes is dropped
+	RecordMsFactor = 6
+	// Board: the best results of the week per spot
+	ChallengesPerSpot = 2
+	// challenge cards over the feed (contacts first, then the nearest spot)
+	ChallengeCards = 2
+	// BoardGet at most this often (feed opened, after Room)
+	BoardRefreshS = 60.0
+	// the server drops a BoardGet, NotesGet or TracesGet sooner than this after the last of its kind
+	QueryMinS = 2.0
+	// one NotePut per this per player (server)
+	NoteMinS = 10
+	// a sign goes at most this far from the own last pose (server)
+	NotePlaceM = 30.0
+	// a honk this close to a sign thanks for it (client; server allows twice this)
+	NoteThankM = 60.0
+	// a sign template with a thing takes the nearest one within this
+	NoteThingM = 400.0
+	// NotesGet: signs within this of the own car …
+	NotesRangeM = 1500.0
+	// … at most this many, nearest first (own signs of the city always)
+	NotesSendMax  = 24
+	NotesRefreshS = 30.0
+	// signs drawn this close (client)
+	NoteShowM     = 250.0
+	NotesShownMax = 6
+	// sign font
+	NotePx = 11
+	// trace samples per second while moving
+	TraceHz = 2
+	// one TracePart per this (max_msg_bytes)
+	TracePartS = 15
+	// samples in one TracePart (server)
+	TracePartMax = 40
+	// a trace is stored once it is this long
+	TraceMinS = 30
+	// standing longer than this ends a trace segment
+	TraceGapS = 5
+	// TracesGet: traces of this many other people …
+	TracesMax = 3
+	// … that came this close to the own car
+	TracesRangeM   = 2000.0
+	TracesRefreshS = 120.0
+	// a trace is a translucent car
+	TraceAlpha = 0.35
+	// a trace replays in a loop with this pause
+	TracePauseS = 3.0
 )
 
 // Cities in CityId order; Join.city and the vectors index this list.
@@ -544,6 +598,9 @@ var Cities = []City{
 
 // Minigames in catalog order (Pose.minigame).
 var Minigames = []string{"sirky", "oko", "dama", "desetitisic", "sipky", "strelnice", "taxi", "koulena", "kulicky", "cara", "nohejbal", "piskvorky", "ctyri", "mlyn", "reversi", "lode", "posuvne", "kviz", "prsi", "srdce", "kostky", "prase", "kulecnik", "bowling", "minigolf", "had", "cihly", "krtek", "hokej", "drift", "sprint", "stickball", "doubledutch", "sachy", "gorodki", "durak"}
+
+// Catalog target_min per minigame in catalog order (Result.ms bound, specs/coop.md v5).
+var MinigameTargetMin = []int{5, 7, 8, 7, 6, 5, 4, 6, 5, 4, 6, 6, 4, 7, 7, 6, 4, 4, 6, 9, 8, 5, 8, 7, 7, 4, 5, 2, 5, 2, 3, 5, 3, 6, 5, 6}
 
 // Cars in CarId order (Look.car).
 var Cars = []string{"bus_city", "bus_iskra", "coupe_nova", "coupe_strada", "hatch_city", "hatch_pip", "hatch_rally", "kolo", "kolobezka", "kombi_fjord", "kombi_woody", "lidovka", "limo_grand", "limo_stretch", "m0_coupe", "micro_cruiser", "micro_scoot", "mini_bolt", "mini_dot", "mini_pebble", "muscle_brute", "muscle_bulldog", "muscle_thunder", "off_bloc", "off_ridge", "pickup_hauler", "pickup_mesa", "sedan_crown", "sedan_harbor", "sedan_regent", "sedan_sokol", "spec_grill", "spec_rickshaw", "spec_trike", "super_arrow", "super_lumen", "super_vento", "taxi_classic", "taxi_metro", "taxi_sokol", "van_box", "van_courier", "van_wander", "vega_roadster", "vet_skyliner", "vet_tourer"}

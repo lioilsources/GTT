@@ -58,7 +58,7 @@ func Cases() *File {
 	return &File{
 		Module:      "coop",
 		SpecVersion: SpecVersion,
-		Comment:     "specs/coop.md v4. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+		Comment:     "specs/coop.md v5. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
 		Cases: []Case{
 			{Name: "encode client hello, join, look", Config: obj{}, Steps: steps(
 				client(obj{"hello": obj{"protocol": 1, "id": b64(16, 1), "key": b64(32, 3), "name": obj{"adj": 3, "noun": 7, "num": 42}, "look": obj{"car": 2, "paint": 1, "wheels": 0, "decal": 5}}}),
@@ -114,6 +114,52 @@ func Cases() *File {
 					obj{"id": b64(16, 60), "name": obj{"adj": 0, "noun": 0, "num": 1}, "pending": true},
 				}}}),
 				server(obj{"contacts": obj{}}),
+			)},
+			{Name: "encode protocol 3: records, signs, traces", Config: obj{}, Steps: steps(
+				client(obj{"hello": obj{"protocol": 3, "id": b64(16, 1), "key": b64(32, 3), "name": obj{"adj": 3, "noun": 7, "num": 42}}}),
+				client(obj{"result": obj{"spot": 4, "stars": 3, "score": 187, "ms": 95000, "seed": 4000000000}}),
+				client(obj{"result": obj{"spot": 0, "score": -20, "ms": 1}}),
+				client(obj{"boardGet": obj{}}),
+				client(obj{"notePut": obj{"kind": "NOTE_TRAM", "xDm": -1200, "yDm": 3400}}),
+				client(obj{"notePut": obj{"kind": "NOTE_GAME", "thing": obj{"kind": "THING_SPOT", "index": 7}, "xDm": 10, "yDm": -10}}),
+				client(obj{"notesGet": obj{}}),
+				client(obj{"noteThank": obj{"note": 12}}),
+				client(obj{"noteDel": obj{"note": 300}}),
+				client(obj{"tracePart": obj{"xDm": 1000, "yDm": -2000, "heading": 1020, "d": arr{5, 30, 1, 8, 0, 5, 31, -2, -4, 1}}}),
+				client(obj{"tracePart": obj{"gapDs": 5, "xDm": 1061, "yDm": -2001, "heading": 4, "layer": 1}}),
+				client(obj{"tracesGet": obj{}}),
+				client(obj{"traceClear": obj{}}),
+				server(obj{"board": obj{"city": 1, "records": arr{
+					obj{"spot": 4, "day": obj{"id": b64(16, 5), "name": obj{"adj": 4, "noun": 9, "num": 13}, "stars": 3, "score": 187, "ms": 95000},
+						"all": obj{"id": b64(16, 60), "name": obj{"num": 1}, "stars": 3, "score": 230, "ms": 80000}},
+				}, "challenges": arr{
+					obj{"spot": 4, "best": obj{"id": b64(16, 5), "name": obj{"adj": 4, "noun": 9, "num": 13}, "stars": 3, "score": 187, "ms": 95000}, "seed": 4000000000, "ageS": 3600},
+				}}}),
+				server(obj{"board": obj{}}),
+				server(obj{"notes": obj{"list": arr{
+					obj{"note": 12, "id": b64(16, 5), "name": obj{"adj": 1, "noun": 2, "num": 3}, "kind": "NOTE_VIEW", "xDm": -1200, "yDm": 3400, "ageS": 86399, "thanks": 2, "thanked": true},
+					obj{"note": 13, "id": b64(16, 60), "name": obj{"num": 9}, "kind": "NOTE_LANDMARK", "thing": obj{"kind": "THING_LANDMARK", "index": 1}},
+				}}}),
+				server(obj{"thanks": obj{"list": arr{
+					obj{"note": 12, "id": b64(16, 40), "name": obj{"adj": 5, "noun": 6, "num": 7}, "kind": "NOTE_VIEW"},
+					obj{"note": 13, "id": b64(16, 60), "name": obj{"num": 9}, "kind": "NOTE_LANDMARK", "given": true},
+				}}}),
+				server(obj{"traces": obj{"list": arr{
+					obj{"id": b64(16, 5), "name": obj{"adj": 4, "noun": 9, "num": 13}, "look": obj{"car": 3, "paint": 2}, "ageS": 10800, "xDm": 1000, "yDm": -2000, "heading": 1020, "d": arr{5, 30, 1, 8, 0}},
+				}}}),
+			)},
+			{Name: "record beats", Config: obj{}, Steps: steps(
+				act("beats", "a", sc(3, 100, 60000, false), "b", sc(2, 900, 30000, false)),
+				act("beats", "a", sc(2, 100, 60000, false), "b", sc(2, 120, 90000, false)),
+				act("beats", "a", sc(2, 120, 50000, false), "b", sc(2, 120, 51000, false)),
+				act("beats", "a", sc(2, 120, 51000, false), "b", sc(2, 120, 51000, false)),
+				act("beats", "a", sc(0, -5, 1000, false), "b", sc(0, -6, 1000, false)),
+			)},
+			{Name: "trace samples", Config: obj{}, Steps: steps(
+				act("trace", "x", 1000, "y", -2000, "heading", 1020, "layer", 0, "d", arr{}),
+				act("trace", "x", 1000, "y", -2000, "heading", 1020, "layer", 0, "d", arr{5, 30, 1, 8, 0, 5, 31, -2, -4, 1}),
+				act("trace", "x", 0, "y", 0, "heading", 0, "layer", -1, "d", arr{50, -400, 0, -512, -1, 1, 0, 0, 511, 0}),
+				act("trace", "x", 5, "y", 5, "heading", 3, "layer", 0, "d", arr{5, 30, 1}),
 			)},
 			{Name: "party link code", Config: obj{"bytes": shared.PartyCodeBytes}, Steps: steps(
 				act("partyCode", "hex", "000000000000"),

@@ -1,14 +1,16 @@
 # Spolu – hraní s dalšími lidmi
 
-**version: 4** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
-otisk stavu, kód party, odznaky Lidí (`vectors/coop.json`) · P1 prokládání poloh cizích aut
+**version: 5** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
+otisk stavu, kód party, odznaky Lidí, pořadí rekordů, vzorky stopy (`vectors/coop.json`) · P1 prokládání poloh cizích aut
 (`scenarios/coop/`) · P2 duch, kroužek, jmenovka, šipky, tečky na mapě, kolo signálů, pozvánky,
-parta, kontakty, plácnutí, konvoj, stránka Lidé · plán `Prompts/07-METROPOLE_COOP_PLAN.md`
+parta, kontakty, plácnutí, konvoj, stránka Lidé, výzvy ve feedu, cedulky, stopy · plán `Prompts/07-METROPOLE_COOP_PLAN.md`
 (rozhodnutí C1–C13, defaulty K1–K10) · milník M8 · parita F-086…F-091 · v2 (S1): klient W
 (kapitola „Klient“), op `unwrap`; v3: meze dopočtu podle četnosti poloh peera (vzdálení
 peeři po `far_hz`); v4 (S2): protokol 2 (kontakty, opuštění party, čtvrť pro kontakty,
 `Room.party`), kapitola „Signály, parta a kontakty (S2)“, odměny přes `specs/economy.md` v2,
-ops `partyCode` a `badges`; zprávy v1 se kódují beze změny
+ops `partyCode` a `badges`; zprávy v1 se kódují beze změny; v5 (S3): protokol 3 (rekordy a výzvy,
+cedulky s díky, stopy), `coop.protocol_min` 2 (server bere i protokol 2), kapitola „Město žije
+i o samotě (S3)“, dík za cedulku přes `specs/economy.md` v3, ops `beats` a `trace`
 
 ## Účel
 Ve městě jezdí další lidé. Hráč je vidí, dá jim signál bez psaní, pozve je na minihru a potká je
@@ -25,9 +27,10 @@ build bez adresy má Spolu vypnuté.
   (`packages/shared_gen/lib/coop_pb.dart`) a TypeScript (`web/src/gen/pb/coop_pb.ts`).
 - Klient se připojí až po prvním vykresleném snímku, nikdy dřív. Při výpadku zkouší znovu po
   `reconnect_min_s`, prodleva se zdvojuje do `reconnect_max_s`; hra mezitím jede dál.
-- První zpráva je `Hello` do `hello_timeout_s`. `Hello.protocol` = `coop.protocol` (v4: 2). Starší
-  protokol dostane `Refused{REFUSE_UPDATE}` a spojení se zavře: klient vypne Spolu do dalšího
-  spuštění a ukáže `coopUpdate`. Server odpoví `Welcome` s časem serveru (`server_ms`) a jménem.
+- První zpráva je `Hello` do `hello_timeout_s`. `Hello.protocol` = `coop.protocol` (v5: 3). Protokol
+  starší než `coop.protocol_min` (v5: 2) dostane `Refused{REFUSE_UPDATE}` a spojení se zavře: klient
+  vypne Spolu do dalšího spuštění a ukáže `coopUpdate`. Zprávy protokolu 3 jsou nepovinné, takže
+  klient protokolu 2 se serverem v5 hraje dál (server a web se tak dají nasadit v libovolném pořadí). Server odpoví `Welcome` s časem serveru (`server_ms`) a jménem.
 - Klient posílá `Ping` každých `ping_s`; bez jakékoli zprávy po `idle_timeout_s` server spojení
   zavře.
 - Pomocné koncové body (bez WebSocketu): `GET /v1/cities` (JSON s počty lidí po městech, město
@@ -64,7 +67,9 @@ Přidat položku na konec seznamu je zpětně slučitelné; změnit pořadí zna
 ## Žádný text od hráče (C4)
 V `coop.proto` není žádné pole `string`, žádná mapa ani `Any`. Pole `bytes` jsou jen id a klíče
 pevné délky (`Hello.id` 16, `Hello.key` 32, `Join.party` 6, `Block.id` 16, `PeerJoin.id` 16,
-`PartyCode.code` 6, v4: `Room.party` 6, `Contact.id` 16, `ContactOffer.id` 16, `ContactInfo.id` 16); server jiné délky zahodí. Hlídá test `server/coop/internal/schema`.
+`PartyCode.code` 6, v4: `Room.party` 6, `Contact.id` 16, `ContactOffer.id` 16, `ContactInfo.id` 16, v5: `Best.id`,
+`Note.id`, `Thank.id`, `Trace.id` 16); server jiné délky zahodí. Cedulka je číslo šablony a věc ze
+hry, stopa jsou čísla (`repeated sint32`), žádný text. Hlídá test `server/coop/internal/schema`.
 
 ## Místnosti
 - Město → instance s nejvýš `room_max` lidmi. `Join{city, party}` dá hráče do instance, kde už
@@ -169,9 +174,14 @@ databáze neukládá.
 ## Data na serveru
 V paměti: místnosti, poslední polohy a čtvrť (neukládají se nikdy), blokování spojení. V SQLite:
 hráči (id, `sha256(key)`, jméno, vzhled, naposledy viděn, přejmenování), party a členové,
-kontakty a čekající souhlasy (v4, tabulky `contacts` a `contact_wants`), rekordy a výzvy (S3),
-cedulky (S3), stopy (S3). Schéma se mění jen dopředu (`CREATE TABLE IF NOT EXISTS`), data zůstávají. Lhůty: stopy `keep_trace_h`, cedulky `keep_note_days`, výzvy
-`keep_challenge_days`, profil `keep_profile_days` od posledního spojení. Server maže prošlé
+kontakty a čekající souhlasy (v4, tabulky `contacts` a `contact_wants`), rekordy a výzvy (v5,
+`records`: nejlepší výsledek spotu za UTC den a celkově; `challenges`: nejlepší výsledek hráče na
+spotu za týden se `seed`), cedulky (v5, `notes`, id z čítače `counters` se nikdy neopakuje) a díky
+(`note_thanks`), stopy (v5, `traces`: jedna na hráče a město, posledních `trace_s`). Schéma se mění jen dopředu (`CREATE TABLE IF NOT EXISTS`), data zůstávají. Lhůty: stopy `keep_trace_h` od posledního vzorku, cedulky `keep_note_days`, výzvy
+a rekordy dne `keep_challenge_days`, díky `keep_note_days`, profil `keep_profile_days` od
+posledního spojení; rekord místa (celkový) zmizí se smazáním profilu, se smazaným profilem
+zmizí i jeho výzvy, cedulky a stopy. Dotazy berou jen živé řádky (lhůta platí hned), úklid je
+smaže z databáze. Server maže prošlé
 záznamy sám (hodiny se v testech podstrkují).
 
 ## P0: město dne, sraz, výsledek dua, otisk stavu
@@ -220,6 +230,9 @@ odpověď. `op`: `encode` (`dir: "client" | "server"`, `msg`) → `{hex}`; `city
 `{phase, hour, landmark, startS}`; `versus` (`a`, `b`) → `{winner}`; `team` (`a`, `b`, config
 `teamGoal`) → `{stars, bonus}`; `fingerprint` (`state`) → `{canonical, fp}`. `result` je `null`.
 `unwrap` (`prev` = předchozí rozbalená hodnota nebo `null` u první, `t`) → `{t}`.
+v5: `beats` (`a`, `b` jako u `versus`, bez `aborted`) → `{beats}` (pořadí rekordů); `trace` (`x`,
+`y`, `heading`, `layer`, `d`) → `{samples: [[t, x, y, heading, layer], …]}` nebo `{samples: null}`,
+když délka `d` není násobek 5 („Stopy“).
 v4: `partyCode` (`hex` = 6 bajtů kódu) → `{code}` (base32 RFC 4648 bez doplňků, velká písmena,
 10 znaků) a zpět `partyBytes` (`code`, config `bytes` = `party_code_bytes`; malá písmena a chybějící doplněk se tolerují) → `{hex}`
 nebo `{hex: ""}` pro neplatný kód; `badges` (`met`, config `badges`) → `{badges, next}`. V S0 nahrává
@@ -374,9 +387,78 @@ tichá navigace k němu. Pravidla balíčku (`specs/feed.md`) se nemění.
 **Cesty.** Aplikace Cesty (`specs/cities.md` v3) ukáže u měst počet lidí z `GET /v1/cities`
 (`coopCitiesOnline`) a zvýrazní město dne; dotaz po otevření, nejvýš jednou za `map_every_s`.
 
-## Mimo verzi 2
-Zprávy u jednoho stolu (tahy, otisk, kontumace), rekordy, výzvy, cedulky, stopy, sraz s fotkou,
-propojení zařízení a oznámení přijdou s fázemi S3–S6 jako nová pole a zprávy (zpětně
+## Město žije i o samotě (v5, S3)
+
+Čísla `coop.*` (S3 blok), texty `coop*`, barvy `color.coop` (`note`, `noteInk`, `trace`). Server nic
+nerozhoduje (C7): jen meze a lhůty. Žebříčky světa nejsou.
+
+**Rekordy a výzvy.** Po dohrané (ne vzdané) minihře na spotu klient pošle `Result{spot, stars, score,
+ms, seed}` (`ms` = `MinigameResult.playedMs`, `seed` partie). Server ho zahodí, když spot nemá
+minihru, `stars` > 3, `|score|` > `record_score_max`, `ms` = 0 nebo `ms` > `target_min` hry
+z katalogu · `record_ms_factor` minut, nebo když od minulého `Result` neuběhlo `result_min_s`. Jinak
+drží nejlepší výsledek spotu za UTC den a celkově a nejlepší výsledek hráče na spotu za týden
+(výzva). Pořadí (P0 op `beats`): víc hvězd, pak vyšší `score`, pak kratší `ms`; shoda = starší zůstává.
+Odpověď je `Board` (jako na `BoardGet`): `records` (spoty s rekordem, `day` a `all` se jménem)
+a `challenges` (nejlepších `challenges_per_spot` výzev každého spotu se `seed` a stářím).
+- Klient se ptá `BoardGet` po `Room` a při otevření feedu, nejvýš jednou za `board_refresh_s`;
+  server dotaz kratší než `query_min_s` po minulém zahodí (i `NotesGet`, `TracesGet`).
+- **Karty výzev** nad feedem (pod kartou Spolu): nejvýš `challenge_cards` výzev cizích lidí (ne
+  vlastní, ne blokovaných), nejdřív kontaktů, pak k nejbližšímu spotu. Text `coopChallenge`
+  (`name`, `game` = `mg_<id>`, `score`), štítek `coopChallengeLabel`, u kontaktu `coopChallengeContact`;
+  kartu „hostuje“ člověk (kolečko v barvě kroužku s iniciálou místo postavy NPC, `specs/phone.md` v7).
+  `coopGo` = přijetí spotu jako karta feedu; partie se pak hraje se `seed` výzvy (stejné zadání).
+  Po hře na tom spotu: `beats(můj, výzva)` → `coopChallengeBeaten`, jinak `coopChallengeMissed`.
+- Po `Board` na vlastní `Result`: rekord dne → `coopRecordDay`, rekord místa → `coopRecordAll`.
+
+**Cedulky.** Kolo signálů má skupinu `coopWheelNotes`: šablony `NOTE_VIEW` `NOTE_BUMPY` `NOTE_TRAM`
+`NOTE_MEET` `NOTE_SLOW` `NOTE_SHORTCUT` (bez věci, texty `coopNote_<druh>`) a `NOTE_GAME`
+(nejbližší spot s minihrou), `NOTE_LANDMARK` (nejbližší památka), `NOTE_PHOTO` (nejbližší
+fotomísto), každá do `note_thing_m`, jinak šedá. Klepnutí pošle `NotePut{kind, thing, x, y}` s polohou
+auta (`coopNotePlaced`). Server: poloha do `note_place_m` od poslední polohy, věc podle druhu
+(jako pozvánky), jedna za `note_min_s`; s `notes_max` cedulkami hráče (ve všech městech) zmizí
+nejstarší. Odpověď `Notes`.
+- `NotesGet` → `Notes`: živé cedulky města do `notes_range_m` od poslední polohy, nejbližších
+  `notes_send_max` (blokovaní pryč) a k tomu všechny vlastní ve městě; `thanks` = počet díků,
+  `thanked` = tento hráč už děkoval. Klient se ptá po `Room` a každých `notes_refresh_s`.
+- Kreslí se nejvýš `notes_shown_max` nejbližších do `note_show_m`: cedulka (pozadí `color.coop.note`,
+  písmo `noteInk`, `note_px`) s textem šablony (věc jménem z dat města), pod ním `coopNoteBy`
+  (jméno, stáří `coopAgo*`) a u cizí neděkované do `note_thank_m` `coopNoteThankHint`.
+- **Dík:** krátký klakson do `note_thank_m` od cizí, ještě neděkované cedulky pošle `NoteThank`
+  pro nejbližší takovou. Server: cedulka žije, je ve městě místnosti, není vlastní ani od
+  blokovaného, poslední poloha do 2 · `note_thank_m`, jednou za hráče. Děkující dostane
+  `Thanks{given}`, autor `Thanks` hned, je-li v místnosti, jinak po příštím `Join`. Každý z nich
+  zaplatí `op: coop, kind: thanks, peer` = id toho druhého (`specs/economy.md` v3, stropy na dvojici
+  a den) a ukáže `coopNoteThanked` / `coopNoteThanksGot`.
+- Nastavení → Spolu: `coopNotesMine` se seznamem vlastních cedulek ve městě a `coopNoteRemove`
+  (`NoteDel`), `coopNotesHint`.
+
+**Stopy.** Se Spolu a zapnutým vypínačem `coopSettingTraces` (W `localStorage` `metropole:coopTraces`
+≠ `0`, výchozí zapnuto, K5) klient sbírá vlastní jízdu: vzorek `trace_hz`× za sekundu, když se auto
+hýbe (`moving_mps`) a není pauza ani minihra. Stání nebo pauza delší než `trace_gap_s` ukončí úsek.
+Každých `trace_part_s` (nebo po `trace_part_max` vzorcích) pošle `TracePart`: první vzorek celý
+(`x_dm`, `y_dm`, `heading` 0–1023, `layer`), pak za každý další vzorek pět čísel v `d`: `dt_ds`
+(desetiny sekundy, 1 … `trace_gap_s` · 10), `dx_dm`, `dy_dm`, `dheading` (nejkratší cestou,
+−512 … 511) a `layer`; `gap_ds` = desetiny od posledního vzorku předchozí části (0 = nová stopa).
+P0 op `trace`: `heading` se sčítá mod 1024, `t` od prvního vzorku.
+- Server: každý vzorek v obdélníku města, krok nejvýš `max_speed_mps` · dt + 5 m, jinak se část
+  zahodí; `gap_ds` mimo 1 … `trace_gap_s` · 10 nebo skok začne novou stopu. Drží posledních
+  `trace_s`, od `trace_min_s` ji uloží (jedna na hráče a město, nahrazuje se, se vzhledem auta).
+- `TracesGet` → `Traces`: stopy `traces_max` jiných lidí, které se přiblížily do `traces_range_m`
+  k poslední poloze (nejbližší první); ne vlastní, ne blokovaných a ne lidí, kteří jsou právě ve
+  stejném městě (jezdí živě). Klient se ptá po `Room` a každých `traces_refresh_s`.
+- Přehrání: průsvitné auto (`trace_alpha`, vzhled z `Trace.look`, bez kroužku, není překážka provozu
+  ani chodců) jede po vzorcích lineárně (směr nejkratší cestou), na konci počká `trace_pause_s`
+  a jede znovu. Jmenovka: jméno a `coopTraceTag` (`ago` = stáří `coopAgo*`), vždy označené jako stopa.
+- Vypínač vypnutý: nic se nesbírá ani neposílá, stopy se neukazují a klient pošle `TraceClear`
+  (server smaže vlastní stopy).
+- **Data:** vzorek je ~7 bajtů, `TracePart` ~0,2 kB za `trace_part_s`, `Traces` nejvýš
+  `traces_max` · ~2,5 kB za `traces_refresh_s`; měření v `plans/M8_SPOLU.md`.
+
+**Stáří** (`coopAgo*`): pod minutu `coopAgoNow`, pod hodinu minuty, pod den hodiny, jinak dny (dolů).
+
+## Mimo verzi 5
+Zprávy u jednoho stolu (tahy, otisk, kontumace), sraz s fotkou, vzkazy výsledků („překonal tvůj
+rekord“), propojení zařízení a oznámení přijdou s fázemi S4–S6 jako nová pole a zprávy (zpětně
 slučitelné) a vyšší `version` této specifikace. Cesty ukazují počty lidí od v4 (S2).
 
 ## Hraniční případy

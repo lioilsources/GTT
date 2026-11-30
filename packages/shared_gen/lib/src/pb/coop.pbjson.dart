@@ -102,6 +102,30 @@ final $typed_data.Uint8List signalKindDescriptor = $convert.base64Decode(
     'RUNMSU5FEB8SFAoQU0lHTkFMX0dPT0RfR0FNRRAoEhIKDlNJR05BTF9SRU1BVENIECkSEwoPU0'
     'lHTkFMX09ORV9NT1JFECo=');
 
+@$core.Deprecated('Use noteKindDescriptor instead')
+const NoteKind$json = {
+  '1': 'NoteKind',
+  '2': [
+    {'1': 'NOTE_NONE', '2': 0},
+    {'1': 'NOTE_VIEW', '2': 1},
+    {'1': 'NOTE_BUMPY', '2': 2},
+    {'1': 'NOTE_TRAM', '2': 3},
+    {'1': 'NOTE_MEET', '2': 4},
+    {'1': 'NOTE_SLOW', '2': 5},
+    {'1': 'NOTE_SHORTCUT', '2': 6},
+    {'1': 'NOTE_GAME', '2': 20},
+    {'1': 'NOTE_LANDMARK', '2': 21},
+    {'1': 'NOTE_PHOTO', '2': 22},
+  ],
+};
+
+/// Descriptor for `NoteKind`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List noteKindDescriptor = $convert.base64Decode(
+    'CghOb3RlS2luZBINCglOT1RFX05PTkUQABINCglOT1RFX1ZJRVcQARIOCgpOT1RFX0JVTVBZEA'
+    'ISDQoJTk9URV9UUkFNEAMSDQoJTk9URV9NRUVUEAQSDQoJTk9URV9TTE9XEAUSEQoNTk9URV9T'
+    'SE9SVENVVBAGEg0KCU5PVEVfR0FNRRAUEhEKDU5PVEVfTEFORE1BUksQFRIOCgpOT1RFX1BIT1'
+    'RPEBY=');
+
 @$core.Deprecated('Use refuseReasonDescriptor instead')
 const RefuseReason$json = {
   '1': 'RefuseReason',
@@ -243,6 +267,87 @@ const ClientMsg$json = {
       '9': 0,
       '10': 'where'
     },
+    {
+      '1': 'result',
+      '3': 14,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.Result',
+      '9': 0,
+      '10': 'result'
+    },
+    {
+      '1': 'board_get',
+      '3': 15,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.BoardGet',
+      '9': 0,
+      '10': 'boardGet'
+    },
+    {
+      '1': 'note_put',
+      '3': 16,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.NotePut',
+      '9': 0,
+      '10': 'notePut'
+    },
+    {
+      '1': 'notes_get',
+      '3': 17,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.NotesGet',
+      '9': 0,
+      '10': 'notesGet'
+    },
+    {
+      '1': 'note_thank',
+      '3': 18,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.NoteThank',
+      '9': 0,
+      '10': 'noteThank'
+    },
+    {
+      '1': 'note_del',
+      '3': 19,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.NoteDel',
+      '9': 0,
+      '10': 'noteDel'
+    },
+    {
+      '1': 'trace_part',
+      '3': 20,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.TracePart',
+      '9': 0,
+      '10': 'tracePart'
+    },
+    {
+      '1': 'traces_get',
+      '3': 21,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.TracesGet',
+      '9': 0,
+      '10': 'tracesGet'
+    },
+    {
+      '1': 'trace_clear',
+      '3': 22,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.TraceClear',
+      '9': 0,
+      '10': 'traceClear'
+    },
   ],
   '8': [
     {'1': 'body'},
@@ -260,7 +365,15 @@ final $typed_data.Uint8List clientMsgDescriptor = $convert.base64Decode(
     'ZW5hbWVIAFIGcmVuYW1lEikKB2NvbnRhY3QYCiABKAsyDS5jb29wLkNvbnRhY3RIAFIHY29udG'
     'FjdBI2Cgxjb250YWN0c19nZXQYCyABKAsyES5jb29wLkNvbnRhY3RzR2V0SABSC2NvbnRhY3Rz'
     'R2V0EjMKC3BhcnR5X2xlYXZlGAwgASgLMhAuY29vcC5QYXJ0eUxlYXZlSABSCnBhcnR5TGVhdm'
-    'USIwoFd2hlcmUYDSABKAsyCy5jb29wLldoZXJlSABSBXdoZXJlQgYKBGJvZHk=');
+    'USIwoFd2hlcmUYDSABKAsyCy5jb29wLldoZXJlSABSBXdoZXJlEiYKBnJlc3VsdBgOIAEoCzIM'
+    'LmNvb3AuUmVzdWx0SABSBnJlc3VsdBItCglib2FyZF9nZXQYDyABKAsyDi5jb29wLkJvYXJkR2'
+    'V0SABSCGJvYXJkR2V0EioKCG5vdGVfcHV0GBAgASgLMg0uY29vcC5Ob3RlUHV0SABSB25vdGVQ'
+    'dXQSLQoJbm90ZXNfZ2V0GBEgASgLMg4uY29vcC5Ob3Rlc0dldEgAUghub3Rlc0dldBIwCgpub3'
+    'RlX3RoYW5rGBIgASgLMg8uY29vcC5Ob3RlVGhhbmtIAFIJbm90ZVRoYW5rEioKCG5vdGVfZGVs'
+    'GBMgASgLMg0uY29vcC5Ob3RlRGVsSABSB25vdGVEZWwSMAoKdHJhY2VfcGFydBgUIAEoCzIPLm'
+    'Nvb3AuVHJhY2VQYXJ0SABSCXRyYWNlUGFydBIwCgp0cmFjZXNfZ2V0GBUgASgLMg8uY29vcC5U'
+    'cmFjZXNHZXRIAFIJdHJhY2VzR2V0EjMKC3RyYWNlX2NsZWFyGBYgASgLMhAuY29vcC5UcmFjZU'
+    'NsZWFySABSCnRyYWNlQ2xlYXJCBgoEYm9keQ==');
 
 @$core.Deprecated('Use helloDescriptor instead')
 const Hello$json = {
@@ -488,6 +601,119 @@ const Where$json = {
 final $typed_data.Uint8List whereDescriptor =
     $convert.base64Decode('CgVXaGVyZRIaCghkaXN0cmljdBgBIAEoDVIIZGlzdHJpY3Q=');
 
+@$core.Deprecated('Use resultDescriptor instead')
+const Result$json = {
+  '1': 'Result',
+  '2': [
+    {'1': 'spot', '3': 1, '4': 1, '5': 13, '10': 'spot'},
+    {'1': 'stars', '3': 2, '4': 1, '5': 13, '10': 'stars'},
+    {'1': 'score', '3': 3, '4': 1, '5': 17, '10': 'score'},
+    {'1': 'ms', '3': 4, '4': 1, '5': 13, '10': 'ms'},
+    {'1': 'seed', '3': 5, '4': 1, '5': 13, '10': 'seed'},
+  ],
+};
+
+/// Descriptor for `Result`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List resultDescriptor = $convert.base64Decode(
+    'CgZSZXN1bHQSEgoEc3BvdBgBIAEoDVIEc3BvdBIUCgVzdGFycxgCIAEoDVIFc3RhcnMSFAoFc2'
+    'NvcmUYAyABKBFSBXNjb3JlEg4KAm1zGAQgASgNUgJtcxISCgRzZWVkGAUgASgNUgRzZWVk');
+
+@$core.Deprecated('Use boardGetDescriptor instead')
+const BoardGet$json = {
+  '1': 'BoardGet',
+};
+
+/// Descriptor for `BoardGet`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List boardGetDescriptor =
+    $convert.base64Decode('CghCb2FyZEdldA==');
+
+@$core.Deprecated('Use notePutDescriptor instead')
+const NotePut$json = {
+  '1': 'NotePut',
+  '2': [
+    {'1': 'kind', '3': 1, '4': 1, '5': 14, '6': '.coop.NoteKind', '10': 'kind'},
+    {'1': 'thing', '3': 2, '4': 1, '5': 11, '6': '.coop.Thing', '10': 'thing'},
+    {'1': 'x_dm', '3': 3, '4': 1, '5': 17, '10': 'xDm'},
+    {'1': 'y_dm', '3': 4, '4': 1, '5': 17, '10': 'yDm'},
+  ],
+};
+
+/// Descriptor for `NotePut`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List notePutDescriptor = $convert.base64Decode(
+    'CgdOb3RlUHV0EiIKBGtpbmQYASABKA4yDi5jb29wLk5vdGVLaW5kUgRraW5kEiEKBXRoaW5nGA'
+    'IgASgLMgsuY29vcC5UaGluZ1IFdGhpbmcSEQoEeF9kbRgDIAEoEVIDeERtEhEKBHlfZG0YBCAB'
+    'KBFSA3lEbQ==');
+
+@$core.Deprecated('Use notesGetDescriptor instead')
+const NotesGet$json = {
+  '1': 'NotesGet',
+};
+
+/// Descriptor for `NotesGet`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List notesGetDescriptor =
+    $convert.base64Decode('CghOb3Rlc0dldA==');
+
+@$core.Deprecated('Use noteThankDescriptor instead')
+const NoteThank$json = {
+  '1': 'NoteThank',
+  '2': [
+    {'1': 'note', '3': 1, '4': 1, '5': 13, '10': 'note'},
+  ],
+};
+
+/// Descriptor for `NoteThank`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List noteThankDescriptor =
+    $convert.base64Decode('CglOb3RlVGhhbmsSEgoEbm90ZRgBIAEoDVIEbm90ZQ==');
+
+@$core.Deprecated('Use noteDelDescriptor instead')
+const NoteDel$json = {
+  '1': 'NoteDel',
+  '2': [
+    {'1': 'note', '3': 1, '4': 1, '5': 13, '10': 'note'},
+  ],
+};
+
+/// Descriptor for `NoteDel`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List noteDelDescriptor =
+    $convert.base64Decode('CgdOb3RlRGVsEhIKBG5vdGUYASABKA1SBG5vdGU=');
+
+@$core.Deprecated('Use tracePartDescriptor instead')
+const TracePart$json = {
+  '1': 'TracePart',
+  '2': [
+    {'1': 'gap_ds', '3': 1, '4': 1, '5': 13, '10': 'gapDs'},
+    {'1': 'x_dm', '3': 2, '4': 1, '5': 17, '10': 'xDm'},
+    {'1': 'y_dm', '3': 3, '4': 1, '5': 17, '10': 'yDm'},
+    {'1': 'heading', '3': 4, '4': 1, '5': 13, '10': 'heading'},
+    {'1': 'layer', '3': 5, '4': 1, '5': 17, '10': 'layer'},
+    {'1': 'd', '3': 6, '4': 3, '5': 17, '10': 'd'},
+  ],
+};
+
+/// Descriptor for `TracePart`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List tracePartDescriptor = $convert.base64Decode(
+    'CglUcmFjZVBhcnQSFQoGZ2FwX2RzGAEgASgNUgVnYXBEcxIRCgR4X2RtGAIgASgRUgN4RG0SEQ'
+    'oEeV9kbRgDIAEoEVIDeURtEhgKB2hlYWRpbmcYBCABKA1SB2hlYWRpbmcSFAoFbGF5ZXIYBSAB'
+    'KBFSBWxheWVyEgwKAWQYBiADKBFSAWQ=');
+
+@$core.Deprecated('Use tracesGetDescriptor instead')
+const TracesGet$json = {
+  '1': 'TracesGet',
+};
+
+/// Descriptor for `TracesGet`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List tracesGetDescriptor =
+    $convert.base64Decode('CglUcmFjZXNHZXQ=');
+
+@$core.Deprecated('Use traceClearDescriptor instead')
+const TraceClear$json = {
+  '1': 'TraceClear',
+};
+
+/// Descriptor for `TraceClear`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List traceClearDescriptor =
+    $convert.base64Decode('CgpUcmFjZUNsZWFy');
+
 @$core.Deprecated('Use serverMsgDescriptor instead')
 const ServerMsg$json = {
   '1': 'ServerMsg',
@@ -609,6 +835,42 @@ const ServerMsg$json = {
       '9': 0,
       '10': 'contacts'
     },
+    {
+      '1': 'board',
+      '3': 14,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.Board',
+      '9': 0,
+      '10': 'board'
+    },
+    {
+      '1': 'notes',
+      '3': 15,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.Notes',
+      '9': 0,
+      '10': 'notes'
+    },
+    {
+      '1': 'thanks',
+      '3': 16,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.Thanks',
+      '9': 0,
+      '10': 'thanks'
+    },
+    {
+      '1': 'traces',
+      '3': 17,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.Traces',
+      '9': 0,
+      '10': 'traces'
+    },
   ],
   '8': [
     {'1': 'body'},
@@ -627,7 +889,10 @@ final $typed_data.Uint8List serverMsgDescriptor = $convert.base64Decode(
     'UYCiABKAsyDy5jb29wLlBhcnR5Q29kZUgAUglwYXJ0eUNvZGUSKgoIbmFtZV9zZXQYCyABKAsy'
     'DS5jb29wLk5hbWVTZXRIAFIHbmFtZVNldBI5Cg1jb250YWN0X29mZmVyGAwgASgLMhIuY29vcC'
     '5Db250YWN0T2ZmZXJIAFIMY29udGFjdE9mZmVyEiwKCGNvbnRhY3RzGA0gASgLMg4uY29vcC5D'
-    'b250YWN0c0gAUghjb250YWN0c0IGCgRib2R5');
+    'b250YWN0c0gAUghjb250YWN0cxIjCgVib2FyZBgOIAEoCzILLmNvb3AuQm9hcmRIAFIFYm9hcm'
+    'QSIwoFbm90ZXMYDyABKAsyCy5jb29wLk5vdGVzSABSBW5vdGVzEiYKBnRoYW5rcxgQIAEoCzIM'
+    'LmNvb3AuVGhhbmtzSABSBnRoYW5rcxImCgZ0cmFjZXMYESABKAsyDC5jb29wLlRyYWNlc0gAUg'
+    'Z0cmFjZXNCBgoEYm9keQ==');
 
 @$core.Deprecated('Use welcomeDescriptor instead')
 const Welcome$json = {
@@ -892,3 +1157,184 @@ final $typed_data.Uint8List contactInfoDescriptor = $convert.base64Decode(
     'IEbmFtZRIWCgZvbmxpbmUYAyABKAhSBm9ubGluZRISCgRjaXR5GAQgASgNUgRjaXR5EhoKCGRp'
     'c3RyaWN0GAUgASgNUghkaXN0cmljdBIRCgR4X2RtGAYgASgRUgN4RG0SEQoEeV9kbRgHIAEoEV'
     'IDeURtEhgKB3BlbmRpbmcYCCABKAhSB3BlbmRpbmc=');
+
+@$core.Deprecated('Use bestDescriptor instead')
+const Best$json = {
+  '1': 'Best',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 12, '10': 'id'},
+    {'1': 'name', '3': 2, '4': 1, '5': 11, '6': '.coop.Name', '10': 'name'},
+    {'1': 'stars', '3': 3, '4': 1, '5': 13, '10': 'stars'},
+    {'1': 'score', '3': 4, '4': 1, '5': 17, '10': 'score'},
+    {'1': 'ms', '3': 5, '4': 1, '5': 13, '10': 'ms'},
+  ],
+};
+
+/// Descriptor for `Best`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List bestDescriptor = $convert.base64Decode(
+    'CgRCZXN0Eg4KAmlkGAEgASgMUgJpZBIeCgRuYW1lGAIgASgLMgouY29vcC5OYW1lUgRuYW1lEh'
+    'QKBXN0YXJzGAMgASgNUgVzdGFycxIUCgVzY29yZRgEIAEoEVIFc2NvcmUSDgoCbXMYBSABKA1S'
+    'Am1z');
+
+@$core.Deprecated('Use spotRecordDescriptor instead')
+const SpotRecord$json = {
+  '1': 'SpotRecord',
+  '2': [
+    {'1': 'spot', '3': 1, '4': 1, '5': 13, '10': 'spot'},
+    {'1': 'day', '3': 2, '4': 1, '5': 11, '6': '.coop.Best', '10': 'day'},
+    {'1': 'all', '3': 3, '4': 1, '5': 11, '6': '.coop.Best', '10': 'all'},
+  ],
+};
+
+/// Descriptor for `SpotRecord`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List spotRecordDescriptor = $convert.base64Decode(
+    'CgpTcG90UmVjb3JkEhIKBHNwb3QYASABKA1SBHNwb3QSHAoDZGF5GAIgASgLMgouY29vcC5CZX'
+    'N0UgNkYXkSHAoDYWxsGAMgASgLMgouY29vcC5CZXN0UgNhbGw=');
+
+@$core.Deprecated('Use challengeDescriptor instead')
+const Challenge$json = {
+  '1': 'Challenge',
+  '2': [
+    {'1': 'spot', '3': 1, '4': 1, '5': 13, '10': 'spot'},
+    {'1': 'best', '3': 2, '4': 1, '5': 11, '6': '.coop.Best', '10': 'best'},
+    {'1': 'seed', '3': 3, '4': 1, '5': 13, '10': 'seed'},
+    {'1': 'age_s', '3': 4, '4': 1, '5': 13, '10': 'ageS'},
+  ],
+};
+
+/// Descriptor for `Challenge`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List challengeDescriptor = $convert.base64Decode(
+    'CglDaGFsbGVuZ2USEgoEc3BvdBgBIAEoDVIEc3BvdBIeCgRiZXN0GAIgASgLMgouY29vcC5CZX'
+    'N0UgRiZXN0EhIKBHNlZWQYAyABKA1SBHNlZWQSEwoFYWdlX3MYBCABKA1SBGFnZVM=');
+
+@$core.Deprecated('Use boardDescriptor instead')
+const Board$json = {
+  '1': 'Board',
+  '2': [
+    {'1': 'city', '3': 1, '4': 1, '5': 13, '10': 'city'},
+    {
+      '1': 'records',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.coop.SpotRecord',
+      '10': 'records'
+    },
+    {
+      '1': 'challenges',
+      '3': 3,
+      '4': 3,
+      '5': 11,
+      '6': '.coop.Challenge',
+      '10': 'challenges'
+    },
+  ],
+};
+
+/// Descriptor for `Board`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List boardDescriptor = $convert.base64Decode(
+    'CgVCb2FyZBISCgRjaXR5GAEgASgNUgRjaXR5EioKB3JlY29yZHMYAiADKAsyEC5jb29wLlNwb3'
+    'RSZWNvcmRSB3JlY29yZHMSLwoKY2hhbGxlbmdlcxgDIAMoCzIPLmNvb3AuQ2hhbGxlbmdlUgpj'
+    'aGFsbGVuZ2Vz');
+
+@$core.Deprecated('Use noteDescriptor instead')
+const Note$json = {
+  '1': 'Note',
+  '2': [
+    {'1': 'note', '3': 1, '4': 1, '5': 13, '10': 'note'},
+    {'1': 'id', '3': 2, '4': 1, '5': 12, '10': 'id'},
+    {'1': 'name', '3': 3, '4': 1, '5': 11, '6': '.coop.Name', '10': 'name'},
+    {'1': 'kind', '3': 4, '4': 1, '5': 14, '6': '.coop.NoteKind', '10': 'kind'},
+    {'1': 'thing', '3': 5, '4': 1, '5': 11, '6': '.coop.Thing', '10': 'thing'},
+    {'1': 'x_dm', '3': 6, '4': 1, '5': 17, '10': 'xDm'},
+    {'1': 'y_dm', '3': 7, '4': 1, '5': 17, '10': 'yDm'},
+    {'1': 'age_s', '3': 8, '4': 1, '5': 13, '10': 'ageS'},
+    {'1': 'thanks', '3': 9, '4': 1, '5': 13, '10': 'thanks'},
+    {'1': 'thanked', '3': 10, '4': 1, '5': 8, '10': 'thanked'},
+  ],
+};
+
+/// Descriptor for `Note`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List noteDescriptor = $convert.base64Decode(
+    'CgROb3RlEhIKBG5vdGUYASABKA1SBG5vdGUSDgoCaWQYAiABKAxSAmlkEh4KBG5hbWUYAyABKA'
+    'syCi5jb29wLk5hbWVSBG5hbWUSIgoEa2luZBgEIAEoDjIOLmNvb3AuTm90ZUtpbmRSBGtpbmQS'
+    'IQoFdGhpbmcYBSABKAsyCy5jb29wLlRoaW5nUgV0aGluZxIRCgR4X2RtGAYgASgRUgN4RG0SEQ'
+    'oEeV9kbRgHIAEoEVIDeURtEhMKBWFnZV9zGAggASgNUgRhZ2VTEhYKBnRoYW5rcxgJIAEoDVIG'
+    'dGhhbmtzEhgKB3RoYW5rZWQYCiABKAhSB3RoYW5rZWQ=');
+
+@$core.Deprecated('Use notesDescriptor instead')
+const Notes$json = {
+  '1': 'Notes',
+  '2': [
+    {'1': 'list', '3': 1, '4': 3, '5': 11, '6': '.coop.Note', '10': 'list'},
+  ],
+};
+
+/// Descriptor for `Notes`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List notesDescriptor = $convert
+    .base64Decode('CgVOb3RlcxIeCgRsaXN0GAEgAygLMgouY29vcC5Ob3RlUgRsaXN0');
+
+@$core.Deprecated('Use thankDescriptor instead')
+const Thank$json = {
+  '1': 'Thank',
+  '2': [
+    {'1': 'note', '3': 1, '4': 1, '5': 13, '10': 'note'},
+    {'1': 'id', '3': 2, '4': 1, '5': 12, '10': 'id'},
+    {'1': 'name', '3': 3, '4': 1, '5': 11, '6': '.coop.Name', '10': 'name'},
+    {'1': 'kind', '3': 4, '4': 1, '5': 14, '6': '.coop.NoteKind', '10': 'kind'},
+    {'1': 'given', '3': 5, '4': 1, '5': 8, '10': 'given'},
+  ],
+};
+
+/// Descriptor for `Thank`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List thankDescriptor = $convert.base64Decode(
+    'CgVUaGFuaxISCgRub3RlGAEgASgNUgRub3RlEg4KAmlkGAIgASgMUgJpZBIeCgRuYW1lGAMgAS'
+    'gLMgouY29vcC5OYW1lUgRuYW1lEiIKBGtpbmQYBCABKA4yDi5jb29wLk5vdGVLaW5kUgRraW5k'
+    'EhQKBWdpdmVuGAUgASgIUgVnaXZlbg==');
+
+@$core.Deprecated('Use thanksDescriptor instead')
+const Thanks$json = {
+  '1': 'Thanks',
+  '2': [
+    {'1': 'list', '3': 1, '4': 3, '5': 11, '6': '.coop.Thank', '10': 'list'},
+  ],
+};
+
+/// Descriptor for `Thanks`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List thanksDescriptor = $convert
+    .base64Decode('CgZUaGFua3MSHwoEbGlzdBgBIAMoCzILLmNvb3AuVGhhbmtSBGxpc3Q=');
+
+@$core.Deprecated('Use traceDescriptor instead')
+const Trace$json = {
+  '1': 'Trace',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 12, '10': 'id'},
+    {'1': 'name', '3': 2, '4': 1, '5': 11, '6': '.coop.Name', '10': 'name'},
+    {'1': 'look', '3': 3, '4': 1, '5': 11, '6': '.coop.Look', '10': 'look'},
+    {'1': 'age_s', '3': 4, '4': 1, '5': 13, '10': 'ageS'},
+    {'1': 'x_dm', '3': 5, '4': 1, '5': 17, '10': 'xDm'},
+    {'1': 'y_dm', '3': 6, '4': 1, '5': 17, '10': 'yDm'},
+    {'1': 'heading', '3': 7, '4': 1, '5': 13, '10': 'heading'},
+    {'1': 'layer', '3': 8, '4': 1, '5': 17, '10': 'layer'},
+    {'1': 'd', '3': 9, '4': 3, '5': 17, '10': 'd'},
+  ],
+};
+
+/// Descriptor for `Trace`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List traceDescriptor = $convert.base64Decode(
+    'CgVUcmFjZRIOCgJpZBgBIAEoDFICaWQSHgoEbmFtZRgCIAEoCzIKLmNvb3AuTmFtZVIEbmFtZR'
+    'IeCgRsb29rGAMgASgLMgouY29vcC5Mb29rUgRsb29rEhMKBWFnZV9zGAQgASgNUgRhZ2VTEhEK'
+    'BHhfZG0YBSABKBFSA3hEbRIRCgR5X2RtGAYgASgRUgN5RG0SGAoHaGVhZGluZxgHIAEoDVIHaG'
+    'VhZGluZxIUCgVsYXllchgIIAEoEVIFbGF5ZXISDAoBZBgJIAMoEVIBZA==');
+
+@$core.Deprecated('Use tracesDescriptor instead')
+const Traces$json = {
+  '1': 'Traces',
+  '2': [
+    {'1': 'list', '3': 1, '4': 3, '5': 11, '6': '.coop.Trace', '10': 'list'},
+  ],
+};
+
+/// Descriptor for `Traces`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List tracesDescriptor = $convert
+    .base64Decode('CgZUcmFjZXMSHwoEbGlzdBgBIAMoCzILLmNvb3AuVHJhY2VSBGxpc3Q=');

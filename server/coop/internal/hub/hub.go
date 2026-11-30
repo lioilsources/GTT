@@ -1,5 +1,6 @@
-// Package hub is the Spolu relay (specs/coop.md v4): identities, city rooms with instances, poses
-// sent to the area of interest, template signals, parties, contacts and the server limits. It knows no
+// Package hub is the Spolu relay (specs/coop.md v5): identities, city rooms with instances, poses
+// sent to the area of interest, template signals, parties, contacts, records, signs, traces and
+// the server limits. It knows no
 // network and no clock: the web layer feeds it frames and the time, tests do the same.
 package hub
 
@@ -44,10 +45,11 @@ const (
 	DropSignal
 	DropRange
 	DropOrder
+	DropSoon // S3: a result, sign or query sooner than its tuning interval
 	nDrops
 )
 
-var dropNames = [nDrops]string{"size", "rate", "parse", "bounds", "speed", "seq", "signal", "range", "order"}
+var dropNames = [nDrops]string{"size", "rate", "parse", "bounds", "speed", "seq", "signal", "range", "order", "soon"}
 
 // DropName is the metric label of a drop reason.
 func DropName(i int) string { return dropNames[i] }
@@ -114,6 +116,7 @@ type Session struct {
 	blocked    map[string]bool
 	lastSignal time.Time
 	district   uint32 // Where.district (v4), only for contacts
+	s3         s3state
 }
 
 // Open registers a connection from ip.
@@ -241,6 +244,33 @@ func (s *Session) Handle(b []byte, now time.Time) {
 		s.sendContacts()
 	case *pb.ClientMsg_PartyLeave:
 		s.leaveParty()
+	case *pb.ClientMsg_Result:
+		s.result(body.Result, now)
+	case *pb.ClientMsg_BoardGet:
+		if s.soon(&s.s3.boardAt, now) {
+			return
+		}
+		s.sendBoard(now)
+	case *pb.ClientMsg_NotePut:
+		s.notePut(body.NotePut, now)
+	case *pb.ClientMsg_NotesGet:
+		if s.soon(&s.s3.notesAt, now) {
+			return
+		}
+		s.sendNotes(now)
+	case *pb.ClientMsg_NoteThank:
+		s.noteThank(body.NoteThank, now)
+	case *pb.ClientMsg_NoteDel:
+		s.noteDel(body.NoteDel, now)
+	case *pb.ClientMsg_TracePart:
+		s.tracePart(body.TracePart, now)
+	case *pb.ClientMsg_TracesGet:
+		if s.soon(&s.s3.tracesAt, now) {
+			return
+		}
+		s.sendTraces(now)
+	case *pb.ClientMsg_TraceClear:
+		s.traceClear()
 	case *pb.ClientMsg_Where:
 		if s.room == nil || int(body.Where.District) > len(shared.Cities[s.room.city].Districts) {
 			h.drop(DropRange)
@@ -267,7 +297,7 @@ func (s *Session) handleHello(m *pb.Hello, now time.Time) {
 		s.refuse(pb.RefuseReason_REFUSE_BAD_HELLO)
 		return
 	}
-	if m.Protocol < shared.Protocol {
+	if m.Protocol < shared.ProtocolMin {
 		s.refuse(pb.RefuseReason_REFUSE_UPDATE)
 		return
 	}
@@ -408,8 +438,10 @@ func (s *Session) join(j *pb.Join, now time.Time) {
 		}
 	}
 	r.members[s.slot] = s
+	s.s3.trace = nil // a trace belongs to one city
 	s.send(&pb.ServerMsg{Body: &pb.ServerMsg_Room{Room: &pb.Room{City: r.city, Instance: r.instance, Slot: s.slot, Peers: peers, Party: []byte(s.party)}}})
 	s.announce()
+	s.deliverThanks()
 }
 
 // pick: an instance with a party member and room, else the fullest with room, else a new one.

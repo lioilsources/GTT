@@ -1,6 +1,6 @@
 # Herní telefon, mapa a navigace
 
-**version: 6** · P2 · plán: METROPOLE_PLAN 8, M1 body 1 a 7 · navazuje na `specs/feed.md`, `specs/route.md`
+**version: 7** · P2 · plán: METROPOLE_PLAN 8, M1 body 1 a 7 · navazuje na `specs/feed.md`, `specs/route.md`
 
 ## Účel
 
@@ -66,6 +66,10 @@ transformace (posun, natočení, průhlednost), bez nového rozvržení, aby bě
 - **Karta Spolu (v6):** se zapnutým Spolu a viditelným peerem do `coop.feed_people_m` je nad
   balíčkem pruh `coopDistance` (štítek `coopFeedLabel`) s tlačítkem `coopGo` (tichá navigace k němu,
   telefon se zavře). Gesta balíčku a pravidla `specs/feed.md` se nemění.
+- **Karty výzev (v7):** pod kartou Spolu nejvýš `coop.challenge_cards` výzev lidí (`specs/coop.md` v5
+  „Rekordy a výzvy“): hostitelem karty je člověk (kolečko v barvě jeho kroužku s iniciálou místo
+  postavy NPC; kontakt se štítkem `coopChallengeContact` a má přednost), text `coopChallenge`,
+  `coopGo` přijme spot jako karta feedu. Balíček feedu se nemění.
 - `accept` zavře telefon a spustí navigaci ke spotu karty.
 
 ## Kontakty (v6)
@@ -130,6 +134,7 @@ parkovacího bodu je před autem), čára vede rovnou po hraně.
 
 ## Verze
 
+- 7 – Spolu: karty výzev lidí nad feedem, hostitelem je člověk (`specs/coop.md` v5).
 - 6 – Spolu: lidé v Kontaktech, karta Spolu nad feedem (`specs/coop.md` v4).
 - 5 – Feed jako TikTok: karta sleduje prst, sousední karty nad a pod ní, `prev` (`specs/feed.md` v2),
   zámek osy, guma na koncích, odlet do stran s náklonem a nápovědou.

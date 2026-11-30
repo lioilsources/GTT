@@ -322,3 +322,58 @@ func Badges(met int, thresholds []int) (badges, next int) {
 	}
 	return badges, next
 }
+
+// Beats: a result beats a record (specs/coop.md v5 "Rekordy a výzvy"): more stars, then higher
+// score, then shorter time; equal is not better (the older record stays).
+func Beats(a, b Score) bool {
+	a.Aborted, b.Aborted = false, false
+	return Versus(a, b) == "a"
+}
+
+// TraceSample is one decoded sample of a trace: t in tenths of a second from the first sample.
+type TraceSample struct {
+	T       int64
+	X, Y    int32
+	Heading uint32
+	Layer   int32
+}
+
+// TraceStride is the count of numbers per sample after the first in TracePart.d / Trace.d.
+const TraceStride = 5
+
+// DecodeTrace turns the first sample and the deltas d (dt_ds, dx_dm, dy_dm, dheading, layer per
+// sample) into absolute samples; the heading wraps mod 1024. false when len(d) is not a multiple
+// of TraceStride.
+func DecodeTrace(x, y int32, heading uint32, layer int32, d []int32) ([]TraceSample, bool) {
+	if len(d)%TraceStride != 0 {
+		return nil, false
+	}
+	out := make([]TraceSample, 0, 1+len(d)/TraceStride)
+	s := TraceSample{X: x, Y: y, Heading: heading % 1024, Layer: layer}
+	out = append(out, s)
+	for i := 0; i < len(d); i += TraceStride {
+		s.T += int64(d[i])
+		s.X += d[i+1]
+		s.Y += d[i+2]
+		s.Heading = uint32(((int64(s.Heading)+int64(d[i+3]))%1024 + 1024) % 1024)
+		s.Layer = d[i+4]
+		out = append(out, s)
+	}
+	return out, true
+}
+
+// EncodeTrace is the inverse of DecodeTrace: the first sample and the deltas, dheading the
+// shortest way (-512..511).
+func EncodeTrace(s []TraceSample) (x, y int32, heading uint32, layer int32, d []int32) {
+	if len(s) == 0 {
+		return 0, 0, 0, 0, nil
+	}
+	x, y, heading, layer = s[0].X, s[0].Y, s[0].Heading, s[0].Layer
+	d = make([]int32, 0, (len(s)-1)*TraceStride)
+	for i := 1; i < len(s); i++ {
+		p, q := s[i-1], s[i]
+		dh := ((int32(q.Heading)-int32(p.Heading))%1024 + 1024 + 512) % 1024
+		d = append(d, int32(q.T-p.T), q.X-p.X, q.Y-p.Y, dh-512, q.Layer)
+	}
+	return
+}

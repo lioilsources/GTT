@@ -43,7 +43,7 @@ type Step struct {
 }
 
 // SpecVersion of specs/coop.md.
-const SpecVersion = 4
+const SpecVersion = 5
 
 // Answer computes the state of one step.
 func Answer(config, action map[string]any) (any, error) {
@@ -90,6 +90,24 @@ func Answer(config, action map[string]any) (any, error) {
 		}
 		k, next := rules.Badges(int(num(action["met"])), th)
 		return map[string]any{"badges": k, "next": next}, nil
+	case "beats":
+		return map[string]any{"beats": rules.Beats(score(action["a"]), score(action["b"]))}, nil
+	case "trace":
+		var d []int32
+		if v, ok := action["d"].([]any); ok {
+			for _, x := range v {
+				d = append(d, int32(num(x)))
+			}
+		}
+		ss, ok := rules.DecodeTrace(int32(num(action["x"])), int32(num(action["y"])), uint32(num(action["heading"])), int32(num(action["layer"])), d)
+		if !ok {
+			return map[string]any{"samples": nil}, nil
+		}
+		out := make([]any, len(ss))
+		for i, s := range ss {
+			out[i] = []any{s.T, int64(s.X), int64(s.Y), int64(s.Heading), int64(s.Layer)}
+		}
+		return map[string]any{"samples": out}, nil
 	case "fingerprint":
 		c, err := rules.Canonical(action["state"])
 		if err != nil {

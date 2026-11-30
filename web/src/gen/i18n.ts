@@ -905,6 +905,38 @@ export type MessageKey =
   | "coopBadgeNext"
   | "coopFeedLabel"
   | "coopCitiesOnline"
+  | "coopNote_view"
+  | "coopNote_bumpy"
+  | "coopNote_tram"
+  | "coopNote_meet"
+  | "coopNote_slow"
+  | "coopNote_shortcut"
+  | "coopNote_game"
+  | "coopNote_landmark"
+  | "coopNote_photo"
+  | "coopWheelNotes"
+  | "coopNotePlaced"
+  | "coopNoteBy"
+  | "coopNoteThankHint"
+  | "coopNoteThanked"
+  | "coopNoteThanksGot"
+  | "coopNotesMine"
+  | "coopNotesNone"
+  | "coopNoteRemove"
+  | "coopNotesHint"
+  | "coopAgoNow"
+  | "coopAgoMin"
+  | "coopAgoH"
+  | "coopAgoD"
+  | "coopTraceTag"
+  | "coopTracesHint"
+  | "coopChallengeLabel"
+  | "coopChallenge"
+  | "coopChallengeContact"
+  | "coopChallengeBeaten"
+  | "coopChallengeMissed"
+  | "coopRecordDay"
+  | "coopRecordAll"
   | "aboutCoopTitle"
   | "aboutCoop"
   | "aboutPrivacy"
@@ -1878,8 +1910,40 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     coopBadgeNext: "Další odznak za {count}",
     coopFeedLabel: "Spolu",
     coopCitiesOnline: "{count} jezdí",
+    coopNote_view: "Hezký výhled",
+    coopNote_bumpy: "Tady to skáče",
+    coopNote_tram: "Pozor, tramvaj",
+    coopNote_meet: "Sraz bývá tady",
+    coopNote_slow: "Tady opatrně",
+    coopNote_shortcut: "Tudy zkratka",
+    coopNote_game: "Dobrá hra: {game}",
+    coopNote_landmark: "Kousek odtud: {landmark}",
+    coopNote_photo: "Hezká fotka: {place}",
+    coopWheelNotes: "Nechat cedulku",
+    coopNotePlaced: "Cedulka stojí: {text}",
+    coopNoteBy: "{name} · {ago}",
+    coopNoteThankHint: "📯 = dík",
+    coopNoteThanked: "Dík za cedulku: {name} +{amount}",
+    coopNoteThanksGot: "{name} děkuje za cedulku „{text}“ +{amount}",
+    coopNotesMine: "Moje cedulky",
+    coopNotesNone: "Zatím žádná. Cedulku necháš v kole signálů (podrž 📯).",
+    coopNoteRemove: "Sundat",
+    coopNotesHint: "Nejvýš {count} cedulky, každá platí týden. Další nahradí nejstarší.",
+    coopAgoNow: "teď",
+    coopAgoMin: "před {minutes} min",
+    coopAgoH: "před {hours} h",
+    coopAgoD: "před {days} d",
+    coopTraceTag: "stopa · {ago}",
+    coopTracesHint: "Posledních pár minut tvé jízdy uvidí ostatní jako průsvitné auto, 72 hodin. Vypnuto: nenahrává se ani neukazuje.",
+    coopChallengeLabel: "Výzva",
+    coopChallenge: "{name} tu dal {game} za {score}. Překonáš ho?",
+    coopChallengeContact: "kontakt",
+    coopChallengeBeaten: "Překonal jsi výzvu: {name}",
+    coopChallengeMissed: "Výzvu {name} jsi zatím nepřekonal.",
+    coopRecordDay: "Rekord dne: {place}",
+    coopRecordAll: "Rekord místa: {place}",
     aboutCoopTitle: "Spolu (hraní s ostatními)",
-    aboutCoop: "Když je Spolu zapnuté, hra posílá na server Metropole náhodné anonymní ID, vylosované jméno, vzhled auta a jeho polohu ve hře (nikdy skutečnou polohu telefonu), čtvrť ve hře (vidí ji jen tvoje kontakty), signály jako čísla šablon a tvé party a kontakty. Server běží u autora doma za službou Cloudflare Tunnel; Cloudflare a server vidí tvou IP adresu, neukládá se. Polohy se neukládají vůbec. Spolu vypneš v Nastavení.",
+    aboutCoop: "Když je Spolu zapnuté, hra posílá na server Metropole náhodné anonymní ID, vylosované jméno, vzhled auta a jeho polohu ve hře (nikdy skutečnou polohu telefonu), čtvrť ve hře (vidí ji jen tvoje kontakty), signály jako čísla šablon a tvé party a kontakty. Ukládá výsledky miniher se jménem (rekordy a výzvy, týden; rekord místa do smazání profilu), cedulky (týden) a stopy jízdy (posledních pár minut, 72 hodin; vypínač v Nastavení). Server běží u autora doma za službou Cloudflare Tunnel; Cloudflare a server vidí tvou IP adresu, neukládá se. Živé polohy se neukládají. Spolu vypneš v Nastavení.",
     aboutPrivacy: "Zásady ochrany soukromí",
     aboutPrivacyUrl: "https://lioilsources.github.io/GTT/privacy.html",
     coopAdj_0: "Rychlý",
@@ -2849,8 +2913,40 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     coopBadgeNext: "Next badge at {count}",
     coopFeedLabel: "Together",
     coopCitiesOnline: "{count} driving",
+    coopNote_view: "Nice view",
+    coopNote_bumpy: "Bumpy here",
+    coopNote_tram: "Watch out, tram",
+    coopNote_meet: "People meet here",
+    coopNote_slow: "Careful here",
+    coopNote_shortcut: "Shortcut this way",
+    coopNote_game: "Good game here: {game}",
+    coopNote_landmark: "Close by: {landmark}",
+    coopNote_photo: "Nice photo: {place}",
+    coopWheelNotes: "Leave a sign",
+    coopNotePlaced: "Sign placed: {text}",
+    coopNoteBy: "{name} · {ago}",
+    coopNoteThankHint: "📯 = thanks",
+    coopNoteThanked: "Thanks for the sign: {name} +{amount}",
+    coopNoteThanksGot: "{name} thanks you for your sign “{text}” +{amount}",
+    coopNotesMine: "My signs",
+    coopNotesNone: "None yet. Leave a sign from the signal wheel (hold 📯).",
+    coopNoteRemove: "Take down",
+    coopNotesHint: "At most {count} signs, each lasts a week. Another one replaces the oldest.",
+    coopAgoNow: "just now",
+    coopAgoMin: "{minutes} min ago",
+    coopAgoH: "{hours} h ago",
+    coopAgoD: "{days} d ago",
+    coopTraceTag: "trace · {ago}",
+    coopTracesHint: "Others see the last few minutes of your drive as a translucent car, for 72 hours. Off: nothing is recorded or shown.",
+    coopChallengeLabel: "Challenge",
+    coopChallenge: "{name} scored {score} in {game} here. Can you beat it?",
+    coopChallengeContact: "contact",
+    coopChallengeBeaten: "You beat the challenge of {name}",
+    coopChallengeMissed: "Not beaten yet: the challenge of {name}.",
+    coopRecordDay: "Record of the day: {place}",
+    coopRecordAll: "All-time record: {place}",
     aboutCoopTitle: "Together (playing with others)",
-    aboutCoop: "When Together is on, the game sends the Metropole server a random anonymous ID, the drawn name, the car's looks and its position in the game (never the real location of your phone), the district in the game (only your contacts see it), signals as template numbers, and your crews and contacts. The server runs at the author's home behind Cloudflare Tunnel; Cloudflare and the server see your IP address, it is not stored. Positions are not stored at all. Turn Together off in Settings.",
+    aboutCoop: "When Together is on, the game sends the Metropole server a random anonymous ID, the drawn name, the car's looks and its position in the game (never the real location of your phone), the district in the game (only your contacts see it), signals as template numbers, and your crews and contacts. It stores minigame results with your name (records and challenges for a week; the all-time record of a place until the profile is deleted), signs (a week) and driving traces (the last few minutes, 72 hours; switch in Settings). The server runs at the author's home behind Cloudflare Tunnel; Cloudflare and the server see your IP address, it is not stored. Live positions are not stored. Turn Together off in Settings.",
     aboutPrivacy: "Privacy policy",
     aboutPrivacyUrl: "https://lioilsources.github.io/GTT/privacy.html",
     coopAdj_0: "Swift",

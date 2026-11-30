@@ -84,6 +84,18 @@ CREATE INDEX IF NOT EXISTS traces_created ON traces (created_s);
 CREATE INDEX IF NOT EXISTS notes_created ON notes (created_s);
 CREATE INDEX IF NOT EXISTS challenges_created ON challenges (created_s);
 CREATE INDEX IF NOT EXISTS players_seen ON players (seen_s);
+CREATE TABLE IF NOT EXISTS note_thanks (
+  note INTEGER NOT NULL, author BLOB NOT NULL, thanker BLOB NOT NULL, kind INTEGER NOT NULL,
+  created_s INTEGER NOT NULL, delivered INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (note, thanker)
+);
+CREATE INDEX IF NOT EXISTS note_thanks_author ON note_thanks (author, delivered);
+CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, v INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS records_spot ON records (city, spot, day);
+CREATE INDEX IF NOT EXISTS challenges_spot ON challenges (city, spot, id);
+CREATE INDEX IF NOT EXISTS notes_city ON notes (city);
+CREATE INDEX IF NOT EXISTS notes_id ON notes (id);
+CREATE INDEX IF NOT EXISTS traces_city ON traces (city, id);
 `
 
 // Open opens (and creates) the database at path; ":memory:" works for tests.
@@ -322,6 +334,7 @@ func (s *Store) Purge(now time.Time) (int64, error) {
 		{`DELETE FROM contacts WHERE a IN (SELECT id FROM players WHERE seen_s < ?) OR b IN (SELECT id FROM players WHERE seen_s < ?)`, t - shared.KeepProfileDays*86400},
 		{`DELETE FROM contact_wants WHERE a IN (SELECT id FROM players WHERE seen_s < ?) OR b IN (SELECT id FROM players WHERE seen_s < ?)`, t - shared.KeepProfileDays*86400},
 		{`DELETE FROM contact_wants WHERE created_s < ?`, t - shared.KeepChallengeDays*86400},
+		{`DELETE FROM note_thanks WHERE created_s < ?`, t - shared.KeepNoteDays*86400},
 		{`DELETE FROM players WHERE seen_s < ?`, t - shared.KeepProfileDays*86400},
 	}
 	var total int64
@@ -331,6 +344,20 @@ func (s *Store) Purge(now time.Time) (int64, error) {
 			args = append(args, st.arg)
 		}
 		res, err := s.db.Exec(st.q, args...)
+		if err != nil {
+			return total, fmt.Errorf("store: purge: %w", err)
+		}
+		n, _ := res.RowsAffected()
+		total += n
+	}
+	// S3: what belongs to a profile that is gone (the all-time records have no own deadline).
+	for _, q := range []string{
+		`DELETE FROM records WHERE id NOT IN (SELECT id FROM players)`,
+		`DELETE FROM challenges WHERE id NOT IN (SELECT id FROM players)`,
+		`DELETE FROM notes WHERE id NOT IN (SELECT id FROM players)`,
+		`DELETE FROM traces WHERE id NOT IN (SELECT id FROM players)`,
+	} {
+		res, err := s.db.Exec(q)
 		if err != nil {
 			return total, fmt.Errorf("store: purge: %w", err)
 		}

@@ -11,6 +11,12 @@ nasazení jde až na Ol1nův pokyn a zásady ochrany soukromí se mění dřív 
 (`Where`) a `Room.party`. Server odmítá protokol 1 (`REFUSE_UPDATE`), takže server a web se
 nasazují v jednom okně: nejdřív sloučit web (Pages nasadí nový klient), hned potom server.
 
+**Protokol 3 (S3, `specs/coop.md` v5):** rekordy a výzvy (`Result`, `BoardGet` → `Board`), cedulky
+s díky (`NotePut`, `NotesGet`, `NoteThank`, `NoteDel` → `Notes`, `Thanks`), stopy (`TracePart`,
+`TracesGet`, `TraceClear` → `Traces`). Server bere i protokol 2 (`coop.protocol_min`), zprávy S3 jsou
+nepovinné: server se nasazuje první a stará karta webu hraje dál, pak se sloučí web. Schéma SQLite
+jen přibylo (`note_thanks`, `counters`, indexy), test otevírá databázi S2 a data zůstávají.
+
 ## Co v něm je
 
 | Cesta | Co |
@@ -24,7 +30,7 @@ nasazují v jednom okně: nejdřív sloučit web (Pages nasadí nový klient), h
 | `internal/store` | SQLite (`modernc.org/sqlite`, bez cgo), lhůty a mazání; schéma jen dopředu (`CREATE TABLE IF NOT EXISTS`) |
 | `internal/web` | HTTP a WebSocket (`github.com/coder/websocket`), `/metrics` |
 | `internal/clock` | jediné místo se skutečnými hodinami; testy mají `Fake` |
-| `internal/bots`, `cmd/coopbots` | testovací hráči a měření kapacity |
+| `internal/bots`, `cmd/coopbots` | testovací hráči a měření kapacity; `-s3` nechá rekord, cedulku a stopu, `-at x,y` krouží kolem bodu |
 | `cmd/coop` | server |
 | `Dockerfile`, `deploy/` | obraz (distroless, static) a `compose.yaml`, `.env.example` |
 
@@ -134,10 +140,13 @@ Anonymní `id`, `sha256` tajného klíče (klíč sám ne), indexy jména, vzhle
 hře a čtvrť (jen v paměti, neukládají se; poloha a čtvrť jdou jen ostatním v místnosti, čtvrť
 a poslední poloha jen vzájemným kontaktům), signály (čísla šablon, neukládají se), party a jejich
 členy, kontakty a čekající souhlasy (S2; souhlas se sám smaže po `keep_challenge_days`),
-později rekordy, výzvy, cedulky a stopy. Blokování server neukládá (drží ho klient a posílá po
+od S3 výsledky miniher se jménem (rekord spotu za den a výzvy týden, rekord místa do smazání
+profilu), cedulky a díky za ně (týden) a stopy (posledních `trace_s` jízdy, 72 h od posledního
+vzorku; vypínač v Nastavení je smaže hned). Blokování server neukládá (drží ho klient a posílá po
 připojení). IP adresu vidí Cloudflare a server (počítá spojení z jedné adresy), do databáze
 se neukládá. Lhůty z `content/tuning.yaml` → `coop.keep_*`: stopy 72 h, cedulky a výzvy týden,
-profil rok od posledního spojení; maže server sám každou hodinu.
+profil rok od posledního spojení; dotazy berou jen živé řádky a server prošlé maže sám každou
+hodinu (test s podstrčenými hodinami: `internal/hub` `TestAloneSeesBotDataThenItExpires`).
 
 ## Měření (`coopbots`)
 
@@ -151,3 +160,7 @@ narazilo na `max_conns_per_ip`). Polovina botů krouží kolem památky srazu, z
 spoty; každý pošle signál za 20–60 s. Výstup je JSON (spojení, zprávy a bajty oběma směry,
 MB za hodinu na bota včetně hlaviček WebSocketu, bez TLS). Paměť a CPU serveru se čtou z `ps`.
 Čísla jsou v `plans/M8_SPOLU.md`. Boty pouštěj jen proti vlastnímu serveru.
+
+S3: `coopbots -n 2 -d 50s -city 0 -s3 -at <x>,<y>` nechá u bodu města (metry) dva rekordy, dvě
+cedulky a dvě stopy (stopa se ukládá od `trace_min_s` jízdy). Proti ostrému serveru jen krátce
+a málo; data se nemažou ručně, zmizí po lhůtách (stopy 72 h, cedulky a výzvy týden).

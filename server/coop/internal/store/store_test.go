@@ -82,15 +82,15 @@ func TestPurge(t *testing.T) {
 		t.Fatal(err)
 	}
 	ins := func(q string, age time.Duration) {
-		if err := s.Exec(q, t0.Add(-age).Unix()); err != nil {
+		if err := s.Exec(q, fresh, t0.Add(-age).Unix()); err != nil {
 			t.Fatal(err)
 		}
 	}
-	ins(`INSERT INTO traces (city, id, poses, created_s) VALUES (0, x'00', x'00', ?)`, 73*time.Hour)
-	ins(`INSERT INTO traces (city, id, poses, created_s) VALUES (0, x'00', x'00', ?)`, 71*time.Hour)
-	ins(`INSERT INTO notes (city, id, template, thing_kind, thing, x_dm, y_dm, created_s) VALUES (0, x'00', 1, 0, 0, 0, 0, ?)`, 8*24*time.Hour)
-	ins(`INSERT INTO notes (city, id, template, thing_kind, thing, x_dm, y_dm, created_s) VALUES (0, x'00', 1, 0, 0, 0, 0, ?)`, 6*24*time.Hour)
-	ins(`INSERT INTO challenges (city, spot, id, seed, stars, score, ms, created_s) VALUES (0, 0, x'00', 1, 1, 1, 1, ?)`, 8*24*time.Hour)
+	ins(`INSERT INTO traces (city, id, poses, created_s) VALUES (0, ?, x'00', ?)`, 73*time.Hour)
+	ins(`INSERT INTO traces (city, id, poses, created_s) VALUES (0, ?, x'00', ?)`, 71*time.Hour)
+	ins(`INSERT INTO notes (city, id, template, thing_kind, thing, x_dm, y_dm, created_s) VALUES (0, ?, 1, 0, 0, 0, 0, ?)`, 8*24*time.Hour)
+	ins(`INSERT INTO notes (city, id, template, thing_kind, thing, x_dm, y_dm, created_s) VALUES (0, ?, 1, 0, 0, 0, 0, ?)`, 6*24*time.Hour)
+	ins(`INSERT INTO challenges (city, spot, id, seed, stars, score, ms, created_s) VALUES (0, 0, ?, 1, 1, 1, 1, ?)`, 8*24*time.Hour)
 	n, err := s.Purge(t0)
 	if err != nil {
 		t.Fatal(err)
