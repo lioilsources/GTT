@@ -282,7 +282,8 @@ items:
      evidence: "PR #347 (specs/coop.md v1, coop.proto, test C4 v server/coop/internal/schema, metro gen Go/Dart/TS, tuning coop, color.coop, i18n coop* s 32+32 slovy, vectors/coop.json 88 kroků z Go) a PR se serverem (hub, store SQLite, web, coopbots, deploy, docs/coop.md); go test ./... v server/coop bez sítě a time.Now, CI job coop-server; 200 botů 10 min: RSS max 36,7 MB, 0,13 jádra, 4,2 MB/h průměr, 7,2 MB/h plná místnost (plans/M8_SPOLU.md); nic nenasazeno"}
   - {id: M8-S1, milestone: M8, name: "vidím lidi (W): spojení, duchové, kroužek, jmenovka, šipky, mapa, počty u měst, město dne, vypínač; brána K1", size: L, status: "čeká na Ol1na", started: 2026-11-29T22:50, done: 2026-11-30T00:35,
      evidence: "PR #350 (coop v2, traffic v4, pedestrians v2, firstrun v2), #351 (web/src/coop, duchové, karta, nastavení, smoke:coop), #353, #354 (coop v3), #355; vectors/coop.json ve W, scénář P1 0 skoků/min; smoke:coop dva prohlížeče se vidí, --down 0 chyb hry; bench p99 10,3 → 10,3 ms s 8 duchy; plná místnost 7,0 MB/h (TLS odhad 8,2); zásady #352 draft nesloučený; čeká na nasazení na JODA a bránu K1 (plans/verify.yaml)"}
-  - {id: M8-S2, milestone: M8, name: "signály a parta (W): kolo signálů, pozvánky s navigací, ztlumení a blokování, parta s odkazem a QR, kontakty, plácnutí, konvoj, Pas Lidé", size: L, status: todo}
+  - {id: M8-S2, milestone: M8, name: "signály a parta (W): kolo signálů, pozvánky s navigací, ztlumení a blokování, parta s odkazem a QR, kontakty, plácnutí, konvoj, Pas Lidé", size: L, status: hotovo, started: 2026-11-30T18:00, done: 2026-11-30T19:45,
+     evidence: "PR #359 (coop v4, protokol 2, economy v2 se stropy, phone v6, cities v3, server: kontakty, odchod z party, čtvrť), #360 (stopa peera po dlouhé mezeře), #361 (web), #362 (parita W done F-025, F-086, F-089…F-091); go test ./... i -race v server/coop; npm test (stropy odměn, farmení ve dvou oknech, QR, protokol 2); smoke:coop místně i proti nasazenému webu: Ahoj v B, pozvánka dovede oba na zofin_minigolf, vzájemný kontakt, odkaz party s QR, zlatý kroužek, blokování skryje auto i tečku, 0 chyb; data 0,6–1,1 MB/h; nasazeno 2026-11-30 (web i server protokol 2); F todo do S6"}
   - {id: M8-S3, milestone: M8, name: "město žije i o samotě (W): rekordy a výzvy ve feedu, cedulky, stopy", size: M, status: todo}
   - {id: M8-S4, milestone: M8, name: "společné minihry (W): stejné zadání, u jednoho stolu (kontrakt v2), Sprint ve dvou", size: L, status: todo}
   - {id: M8-S5, milestone: M8, name: "srazy (W): sraz v celou hodinu, skupinová fotka, cíl party na týden", size: M, status: todo}
@@ -290,7 +291,7 @@ items:
 
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 2181, passing: 2181, measured: 2026-11-30T00:36}   # metro progress --tests
+  tests: {total: 2207, passing: 2207, measured: 2026-11-30T19:47}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}
