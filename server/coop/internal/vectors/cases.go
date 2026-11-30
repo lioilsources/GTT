@@ -115,7 +115,7 @@ func Cases() *File {
 				}}}),
 				server(obj{"contacts": obj{}}),
 			)},
-			{Name: "party link code", Config: obj{}, Steps: steps(
+			{Name: "party link code", Config: obj{"bytes": shared.PartyCodeBytes}, Steps: steps(
 				act("partyCode", "hex", "000000000000"),
 				act("partyCode", "hex", "ffffffffffff"),
 				act("partyCode", "hex", "0102030405fe"),

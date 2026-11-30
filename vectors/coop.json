@@ -743,7 +743,9 @@
   },
   {
    "name": "party link code",
-   "config": {},
+   "config": {
+    "bytes": 6
+   },
    "seed": 0,
    "steps": [
     {

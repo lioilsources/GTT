@@ -78,7 +78,7 @@ func Answer(config, action map[string]any) (any, error) {
 		}
 		return map[string]any{"code": rules.PartyCode(b)}, nil
 	case "partyBytes":
-		b, ok := rules.PartyBytes(fmt.Sprint(action["code"]), shared.PartyCodeBytes)
+		b, ok := rules.PartyBytes(fmt.Sprint(action["code"]), int(num(config["bytes"])))
 		if !ok {
 			return map[string]any{"hex": ""}, nil
 		}

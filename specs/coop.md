@@ -218,7 +218,7 @@ odpověď. `op`: `encode` (`dir: "client" | "server"`, `msg`) → `{hex}`; `city
 `teamGoal`) → `{stars, bonus}`; `fingerprint` (`state`) → `{canonical, fp}`. `result` je `null`.
 `unwrap` (`prev` = předchozí rozbalená hodnota nebo `null` u první, `t`) → `{t}`.
 v4: `partyCode` (`hex` = 6 bajtů kódu) → `{code}` (base32 RFC 4648 bez doplňků, velká písmena,
-10 znaků) a zpět `partyBytes` (`code`, malá písmena a chybějící doplněk se tolerují) → `{hex}`
+10 znaků) a zpět `partyBytes` (`code`, config `bytes` = `party_code_bytes`; malá písmena a chybějící doplněk se tolerují) → `{hex}`
 nebo `{hex: ""}` pro neplatný kód; `badges` (`met`, config `badges`) → `{badges, next}`. V S0 nahrává
 referenční implementace `server/coop` (`go run ./cmd/coopvectors`, test hlídá, že je soubor
 aktuální); W je přehraje v S1, F v S6.
