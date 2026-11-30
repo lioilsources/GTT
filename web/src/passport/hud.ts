@@ -11,6 +11,8 @@ export interface PassportHud {
   update(x: number, y: number): void;
   openPassport(): void;
   openAbout(): void;
+  /** Extra sections at the end of the Passport (Spolu People page, specs/coop.md v4). */
+  extra: Array<() => HTMLElement | null>;
 }
 
 export function installPassport(
@@ -25,6 +27,7 @@ export function installPassport(
   const host = document.body;
   let closePostcard: (() => void) | null = null;
   let closeScreen: (() => void) | null = null;
+  const extra: Array<() => HTMLElement | null> = [];
 
   const showPostcard = (lm: PassportTracker['landmarks'][number], autoS: number): void => {
     closePostcard?.();
@@ -48,6 +51,7 @@ export function installPassport(
       },
       onAbout: openAbout,
       onPostcard: (lm) => showPostcard(lm, 0),
+      extra: () => extra.map((f) => f()).filter((x): x is HTMLElement => !!x),
     });
   };
 
@@ -74,5 +78,6 @@ export function installPassport(
     update: (x, y) => void tracker.update(x, y, city.districtAt(x, y)),
     openPassport,
     openAbout,
+    extra,
   };
 }

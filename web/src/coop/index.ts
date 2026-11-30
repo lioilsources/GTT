@@ -16,8 +16,10 @@ import { buildServer, citiesUrl, coopAllowed, readCoopOn, simCount, writeCoopOn,
 import { cryptoBytes, IdentityStore, type Name } from './identity';
 import { nameText, nameWords } from './names';
 import type { PeerTrack } from './interp';
-import { cityOfDay } from './rules';
+import { cityOfDay, meetAt } from './rules';
 import { SimPeers } from './sim';
+import { DeviceLists, hex } from './social';
+import { installSocial, type SocialApi, type SocialLoop } from './socialUi';
 
 /**
  * Spolu in client W (specs/coop.md v2 "Klient", M8-S1): wires the connection, the peer ghosts
@@ -45,6 +47,9 @@ export interface CoopEnv {
   night: () => boolean;
   /** Garage looks of the driven car (specs/garage.md). */
   look: () => { paint?: number; wheels?: number; decal?: number } | null;
+  /** S2: HUD layer (horn button), the loop (rewards, the game together). */
+  buttons?: HTMLElement | null;
+  loop?: SocialLoop | null;
 }
 
 export interface IntroCoop {
@@ -74,6 +79,16 @@ export interface CoopApi {
   settings(host: HTMLElement): () => void;
   /** Ghost cars of this frame (debug, tests). */
   readonly ghosts: readonly GhostCar[];
+  /** S2: a tap on the game canvas (CSS px); true = it opened a peer card (the controls skip it). */
+  tap(x: number, y: number): boolean;
+  /** S2: people per city and the city of the day for Trips (specs/cities.md v3), or null. */
+  cityCounts(): Promise<{ counts: Record<string, number>; cityOfDay: string } | null>;
+  /** S2: the People section of the Passport, or null without Spolu. */
+  peopleSection(): HTMLElement | null;
+  /** S2: the Spolu card over the feed, or null. */
+  feedCard(): HTMLElement | null;
+  /** S2 UI (debug, tests), null without Spolu. */
+  readonly social: SocialApi | null;
 }
 
 /** A made-up peer of ?coopsim (same drawing path as real ones). */
@@ -101,8 +116,9 @@ export function installCoop(env: CoopEnv): CoopApi {
 
   if (!allowed && sims === 0) {
     return {
-      allowed: false, client: null, ghosts,
+      allowed: false, client: null, ghosts, social: null,
       firstFrame: () => {}, update: () => {}, pedCars: () => {}, draw: () => {}, intro: () => null, settings: () => () => {},
+      tap: () => false, cityCounts: () => Promise.resolve(null), peopleSection: () => null, feedCard: () => null,
     };
   }
 
@@ -115,11 +131,27 @@ export function installCoop(env: CoopEnv): CoopApi {
   let sim: SimPeers | null = null;
 
   const identity = new IdentityStore(env.store, cryptoBytes, words);
+  const lists = new DeviceLists(env.store, ct.partyCodeBytes);
   const client = allowed
     ? new CoopClient({
       url: wsUrl(server), tuning: ct, city: Math.max(0, cityIndex), identity,
       socket: (u) => new WebSocket(u) as unknown as import('./client').SocketLike,
       wall: () => Date.now(),
+      party: () => lists.party(),
+      blocked: () => lists.blockedIds(),
+    })
+    : null;
+  // The meetup landmark (index in the pack's landmarks) while it runs or is near (S2 invitations).
+  const heroes = drive.city.landmarks.items.map((l, i) => ({ l, i })).filter((x) => x.l.hero);
+  const meetIndex = (): number | null => {
+    if (!client || heroes.length === 0) return null;
+    const m = meetAt(env.cityId, client.nowS(), heroes.length, ct.meetMin, ct.meetNoticeMin);
+    return m.phase === 'off' ? null : (heroes[m.pick]?.i ?? null);
+  };
+  const social = client
+    ? installSocial({
+      client, lists, tuning, t, cityIndex: Math.max(0, cityIndex), drive, phone, params, buttons: env.buttons ?? null,
+      loop: env.loop ?? null, nameOf: (n) => nameText(t, n), meet: meetIndex, paused: env.paused,
     })
     : null;
 
@@ -185,7 +217,7 @@ export function installCoop(env: CoopEnv): CoopApi {
   const simLook = (i: number): Shown['look'] => ({ car: carIdValues.indexOf(drive.car.spec.id as (typeof carIdValues)[number]) >= 0 ? carIdValues.indexOf(drive.car.spec.id as (typeof carIdValues)[number]) : 0, paint: (i % 6) + 1, wheels: 0, decal: 0 });
 
   // ---------- per frame
-  const own = { x: 0, y: 0, heading: 0, speed: 0, layer: 0, braking: false, lights: false, airborne: false, paused: false, minigame: -1 };
+  const own = { x: 0, y: 0, heading: 0, speed: 0, layer: 0, braking: false, lights: false, airborne: false, paused: false, minigame: -1, horn: false };
   let lastLook = '';
   const update = (nowMs: number, dt: number): void => {
     const c = drive.car;
@@ -209,6 +241,7 @@ export function installCoop(env: CoopEnv): CoopApi {
       own.paused = env.paused();
       const mg = env.playing();
       own.minigame = mg ? minigameIdValues.indexOf(mg) : -1;
+      own.horn = social?.horn(nowMs) ?? false;
       const lk = env.look();
       const look = { car: Math.max(0, carIdValues.indexOf(c.spec.id as (typeof carIdValues)[number])), paint: lk?.paint ?? 0, wheels: lk?.wheels ?? 0, decal: lk?.decal ?? 0 };
       const key = `${look.car},${look.paint},${look.wheels},${look.decal}`;
@@ -217,8 +250,10 @@ export function installCoop(env: CoopEnv): CoopApi {
         client.setLook(look);
       }
       client.update(nowMs, dt, own);
+      social?.update(nowMs, dt);
       shown.length = 0;
-      for (const p of client.peers.values()) shown.push(p);
+      // A blocked person disappears everywhere, also from the map (specs/coop.md v4).
+      for (const p of client.peers.values()) if (!lists.isBlocked(hex(p.id))) shown.push(p);
     }
     // Ghosts and traffic obstacles from the drawn tracks.
     ghosts.length = 0;
@@ -283,6 +318,7 @@ export function installCoop(env: CoopEnv): CoopApi {
   const ringColour = (p: Shown): string => (p.party ? tokens.colorCoopParty : (tokens.colorCoopRings[p.color % tokens.colorCoopRings.length] ?? tokens.colorCoopRings[0]!));
 
   const draw = (ctx: CanvasRenderingContext2D, w: number, hgt: number): void => {
+    social?.tagRects.clear();
     if (shown.length === 0) return;
     const rig = view.rig, c = drive.car;
     // A peer out of the pose area (aoi_m) is only a map dot: its arrow points at the dot.
@@ -308,7 +344,8 @@ export function installCoop(env: CoopEnv): CoopApi {
       }
       if (!tr.visible || tags >= ct.tagsMax || d > ct.tagRangeM || (tr.layer < 0) !== (c.layer < 0)) continue;
       tags++;
-      const name = nameText(t, p.name), st = statusText(p);
+      const slot = (p as Partial<Peer>).slot ?? 0;
+      const name = nameText(t, p.name) + (slot && social?.honking(slot, now) ? ' 📯' : ''), st = statusText(p);
       const y = q.y - ct.tagLiftPx;
       ctx.font = `700 ${tagPx}px system-ui, sans-serif`;
       const w1 = ctx.measureText(name).width;
@@ -329,6 +366,21 @@ export function installCoop(env: CoopEnv): CoopApi {
       ctx.font = `500 ${Math.round(tagPx * 0.85)}px system-ui, sans-serif`;
       ctx.fillText(st, q.x, y + tagPx * 0.6);
       ctx.globalAlpha = 1;
+      if (slot && social) {
+        social.tagRects.set(slot, { x: q.x - bw / 2, y: y - bh / 2, w: bw, h: bh });
+        const bub = social.bubble(slot, now);
+        if (bub) {
+          ctx.font = `700 ${tagPx}px system-ui, sans-serif`;
+          const ww = ctx.measureText(bub).width + tagPx;
+          const by = y + bh / 2 + tagPx * 1.1;
+          ctx.fillStyle = tokens.colorCoopInvite;
+          ctx.beginPath();
+          ctx.roundRect(q.x - ww / 2, by - tagPx * 0.8, ww, tagPx * 1.6, tagPx * 0.6);
+          ctx.fill();
+          ctx.fillStyle = tokens.colorCoopNoteInk;
+          ctx.fillText(bub, q.x, by);
+        }
+      }
     }
     // Edge arrows: party first, then by distance (specs/coop.md "Šipky").
     arrows.sort((a, b) => Number(b.p.party) - Number(a.p.party) || a.d - b.d);
@@ -413,15 +465,42 @@ export function installCoop(env: CoopEnv): CoopApi {
     const timer = setInterval(refresh, 1000);
     const box = h('div.taxi-app.coop-settings', {}, h('h3', {}, t('coopTitle')), toggle, status, nameEl, rename);
     host.append(box);
+    const unSocial = social?.settings(host) ?? (() => {});
     return () => {
       clearInterval(timer);
       refreshSettings = () => {};
       box.remove();
+      unSocial();
     };
   };
 
+  // Trips: people per city (specs/cities.md v3), at most once per map_every_s.
+  let countsAt = -Infinity;
+  let countsP: Promise<{ counts: Record<string, number>; cityOfDay: string } | null> = Promise.resolve(null);
+  const cityCounts = (): Promise<{ counts: Record<string, number>; cityOfDay: string } | null> => {
+    if (!client || !on) return Promise.resolve(null);
+    const nowMs = performance.now();
+    if (nowMs - countsAt < ct.mapEveryS * 1000) return countsP;
+    countsAt = nowMs;
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), ct.citiesTimeoutS * 1000);
+    countsP = fetch(citiesUrl(server), { signal: ctl.signal, cache: 'no-store' })
+      .then((r) => (r.ok ? (r.json() as Promise<{ serverMs?: number; cities?: Array<{ id: string; online: number }> }>) : null))
+      .then((j) => (j?.cities ? {
+        counts: Object.fromEntries(j.cities.map((c) => [c.id, c.online])),
+        cityOfDay: dayOf(typeof j.serverMs === 'number' ? j.serverMs : Date.now()),
+      } : null))
+      .catch(() => null)
+      .finally(() => clearTimeout(timer));
+    return countsP;
+  };
+
   return {
-    allowed, client, ghosts,
+    allowed, client, ghosts, social,
+    tap: (x, y) => social?.tap(x, y) ?? false,
+    cityCounts,
+    peopleSection: () => social?.peopleSection() ?? null,
+    feedCard: () => (on ? (social?.feedCard() ?? null) : null),
     firstFrame(nowMs) {
       if (firstAt >= 0) return;
       firstAt = nowMs;
