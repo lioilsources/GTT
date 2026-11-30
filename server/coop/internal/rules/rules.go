@@ -5,9 +5,11 @@ package rules
 
 import (
 	"bytes"
+	"encoding/base32"
 	"fmt"
 	"sort"
 	"strconv"
+	"strings"
 	"unicode/utf8"
 )
 
@@ -289,4 +291,34 @@ func Fingerprint(state any) (uint32, error) {
 		return 0, err
 	}
 	return Fnv1a32(c), nil
+}
+
+// PartyCode is the link form of a party code (specs/coop.md v4): base32 RFC 4648, upper case,
+// without padding (6 bytes → 10 characters).
+func PartyCode(b []byte) string {
+	return base32.StdEncoding.WithPadding(base32.NoPadding).EncodeToString(b)
+}
+
+// PartyBytes reads a link code back; lower case and trailing padding are tolerated. ok is false
+// for anything that is not exactly shared.PartyCodeBytes bytes.
+func PartyBytes(code string, n int) ([]byte, bool) {
+	c := strings.TrimRight(strings.ToUpper(strings.TrimSpace(code)), "=")
+	b, err := base32.StdEncoding.WithPadding(base32.NoPadding).DecodeString(c)
+	if err != nil || len(b) != n || PartyCode(b) != c {
+		return nil, false
+	}
+	return b, true
+}
+
+// Badges of the People page (specs/coop.md v4): how many thresholds met reaches and the next one
+// (0 when all are reached). thresholds ascend.
+func Badges(met int, thresholds []int) (badges, next int) {
+	for _, t := range thresholds {
+		if met >= t {
+			badges++
+		} else if next == 0 {
+			next = t
+		}
+	}
+	return badges, next
 }

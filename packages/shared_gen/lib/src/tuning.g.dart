@@ -5108,7 +5108,12 @@ class TuningEconomy {
         firstBonus = r.i('first_bonus'),
         firstMinStars = r.i('first_min_stars'),
         towFee = r.i('tow_fee'),
-        debugGrant = r.i('debug_grant');
+        debugGrant = r.i('debug_grant'),
+        coopHighfive = r.i('coop_highfive'),
+        coopConvoy = r.i('coop_convoy'),
+        coopDuo = r.i('coop_duo'),
+        coopPairCap = r.i('coop_pair_cap'),
+        coopDayCap = r.i('coop_day_cap');
 
   /// game money before engine and star percentages
   int base;
@@ -5135,6 +5140,22 @@ class TuningEconomy {
   /// debug-only "+10 000" cash button (specs/testdrive.md)
   int debugGrant;
 
+  /// Spolu rewards (economy.md v2, op coop; C10): per event, capped per person and per UTC day
+  /// a high five (passing a person close, specs/coop.md v4)
+  int coopHighfive;
+
+  /// each convoy_tick_s driving together
+  int coopConvoy;
+
+  /// the first minigame played together today
+  int coopDuo;
+
+  /// Spolu money from one person per day
+  int coopPairCap;
+
+  /// Spolu money per day in all
+  int coopDayCap;
+
   Map<String, Object> toJson() => {
         'base': base,
         'engine_pct': enginePct.toJson(),
@@ -5145,6 +5166,11 @@ class TuningEconomy {
         'first_min_stars': firstMinStars,
         'tow_fee': towFee,
         'debug_grant': debugGrant,
+        'coop_highfive': coopHighfive,
+        'coop_convoy': coopConvoy,
+        'coop_duo': coopDuo,
+        'coop_pair_cap': coopPairCap,
+        'coop_day_cap': coopDayCap,
       };
 }
 
@@ -6561,12 +6587,31 @@ class TuningCoop {
         arrowMarginPx = r.i('arrow_margin_px'),
         pedRangeM = r.d('ped_range_m'),
         citiesTimeoutS = r.d('cities_timeout_s'),
-        simRadiusM = r.d('sim_radius_m');
+        simRadiusM = r.d('sim_radius_m'),
+        contactsMax = r.i('contacts_max'),
+        wheelHoldMs = r.i('wheel_hold_ms'),
+        hornS = r.d('horn_s'),
+        hornHearM = r.d('horn_hear_m'),
+        signalShowS = r.d('signal_show_s'),
+        inviteShowS = r.d('invite_show_s'),
+        afterGameS = r.d('after_game_s'),
+        inviteRangeM = r.d('invite_range_m'),
+        contactsRefreshS = r.d('contacts_refresh_s'),
+        highfiveM = r.d('highfive_m'),
+        highfiveMinMps = r.d('highfive_min_mps'),
+        highfiveCooldownS = r.d('highfive_cooldown_s'),
+        convoyM = r.d('convoy_m'),
+        convoyMinMps = r.d('convoy_min_mps'),
+        convoyTickS = r.d('convoy_tick_s'),
+        meetM = r.d('meet_m'),
+        peopleBadges = r.il('people_badges'),
+        feedPeopleM = r.d('feed_people_m'),
+        duoRangeM = r.d('duo_range_m');
 
   /// a build without a server address has Spolu off anyway
   bool enabled;
 
-  /// Hello.protocol; the server refuses older clients (REFUSE_UPDATE)
+  /// Hello.protocol; the server refuses older clients (REFUSE_UPDATE); 2 = S2
   int protocol;
 
   /// own pose per second while moving
@@ -6721,6 +6766,64 @@ class TuningCoop {
   /// ?coopsim: made-up cars circle the start this far out (measurement only)
   double simRadiusM;
 
+  /// ---- S2 (specs/coop.md v4 "Signály, parta a kontakty")
+  /// contacts and pending consents per player (server)
+  int contactsMax;
+
+  /// a horn press this long opens the signal wheel; shorter honks
+  int wheelHoldMs;
+
+  /// a honk sets POSE_FLAG_HORN this long
+  double hornS;
+
+  /// a peer's honk is heard this close
+  double hornHearM;
+
+  /// a signal bubble under the sender's name tag
+  double signalShowS;
+
+  /// an invitation card with Jedu / Teď ne
+  double inviteShowS;
+
+  /// the after-game signals are offered this long after a minigame
+  double afterGameS;
+
+  /// an invitation points at the nearest thing of its kind within this
+  double inviteRangeM;
+
+  /// contact list asked again while the Contacts app is open
+  double contactsRefreshS;
+
+  /// passing a person this close …
+  double highfiveM;
+
+  /// … at this relative speed or more is a high five
+  double highfiveMinMps;
+
+  /// one high five per person per this
+  double highfiveCooldownS;
+
+  /// driving this close to a person …
+  double convoyM;
+
+  /// … both at least this fast …
+  double convoyMinMps;
+
+  /// … pays economy.coop_convoy every this many seconds together
+  double convoyTickS;
+
+  /// a person this close for the first time = a stamp on the People page
+  double meetM;
+
+  /// People page badges (passport.md v2)
+  List<int> peopleBadges;
+
+  /// feed card "X is driving N m from you" for the nearest person within this
+  double feedPeopleM;
+
+  /// a person playing the same minigame this close = a game together
+  double duoRangeM;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'protocol': protocol,
@@ -6778,5 +6881,24 @@ class TuningCoop {
         'ped_range_m': pedRangeM,
         'cities_timeout_s': citiesTimeoutS,
         'sim_radius_m': simRadiusM,
+        'contacts_max': contactsMax,
+        'wheel_hold_ms': wheelHoldMs,
+        'horn_s': hornS,
+        'horn_hear_m': hornHearM,
+        'signal_show_s': signalShowS,
+        'invite_show_s': inviteShowS,
+        'after_game_s': afterGameS,
+        'invite_range_m': inviteRangeM,
+        'contacts_refresh_s': contactsRefreshS,
+        'highfive_m': highfiveM,
+        'highfive_min_mps': highfiveMinMps,
+        'highfive_cooldown_s': highfiveCooldownS,
+        'convoy_m': convoyM,
+        'convoy_min_mps': convoyMinMps,
+        'convoy_tick_s': convoyTickS,
+        'meet_m': meetM,
+        'people_badges': peopleBadges,
+        'feed_people_m': feedPeopleM,
+        'duo_range_m': duoRangeM,
       };
 }

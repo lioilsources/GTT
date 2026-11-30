@@ -6,11 +6,11 @@ import "google.golang.org/protobuf/reflect/protoreflect"
 // BytesLen is the fixed length of a bytes field of coop.proto; 0 for any other field.
 func BytesLen(n protoreflect.FullName) int {
 	switch n {
-	case "coop.Hello.id", "coop.Block.id", "coop.PeerJoin.id":
+	case "coop.Hello.id", "coop.Block.id", "coop.PeerJoin.id", "coop.Contact.id", "coop.ContactOffer.id", "coop.ContactInfo.id":
 		return 16
 	case "coop.Hello.key":
 		return 32
-	case "coop.Join.party", "coop.PartyCode.code":
+	case "coop.Join.party", "coop.PartyCode.code", "coop.Room.party":
 		return 6
 	}
 	return 0

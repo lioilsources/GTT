@@ -1,4 +1,4 @@
-// Spolu (specs/coop.md v1): the messages of one WebSocket between a client and server/coop.
+// Spolu (specs/coop.md v4, protocol 2): the messages of one WebSocket between a client and server/coop.
 //
 // Every WebSocket frame is one binary ClientMsg (client → server) or ServerMsg (server → client).
 // Coordinates are local metres from the city origin (y north) stored as decimetres, like citypack.
@@ -18,7 +18,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file coop.proto.
  */
 export const file_coop: GenFile = /*@__PURE__*/
-  fileDesc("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EhcKBGRvdHMYASADKAsyCS5jb29wLkRvdCIvCgNEb3QSDAoEc2xvdBgBIAEoDRIMCgR4X2RtGAIgASgREgwKBHlfZG0YAyABKBEiNgoIU2lnbmFsSW4SDAoEZnJvbRgBIAEoDRIcCgZzaWduYWwYAiABKAsyDC5jb29wLlNpZ25hbCInCgRQb25nEgwKBHRfbXMYASABKA0SEQoJc2VydmVyX21zGAIgASgEIi0KB1JlZnVzZWQSIgoGcmVhc29uGAEgASgOMhIuY29vcC5SZWZ1c2VSZWFzb24iGQoJUGFydHlDb2RlEgwKBGNvZGUYASABKAwiIwoHTmFtZVNldBIYCgRuYW1lGAEgASgLMgouY29vcC5OYW1lKnEKCFBvc2VGbGFnEhIKDlBPU0VfRkxBR19OT05FEAASEgoOUE9TRV9GTEFHX0pVTVAQARISCg5QT1NFX0ZMQUdfSE9SThACEhQKEFBPU0VfRkxBR19MSUdIVFMQBBITCg9QT1NFX0ZMQUdfQlJBS0UQCCpXCgZTdGF0dXMSEgoOU1RBVFVTX0RSSVZJTkcQABISCg5TVEFUVVNfU1RPUFBFRBABEhAKDFNUQVRVU19QSE9ORRACEhMKD1NUQVRVU19NSU5JR0FNRRADKlMKCVRoaW5nS2luZBIOCgpUSElOR19OT05FEAASDgoKVEhJTkdfU1BPVBABEhIKDlRISU5HX0xBTkRNQVJLEAISEgoOVEhJTkdfRElTVFJJQ1QQAyqUAwoKU2lnbmFsS2luZBIPCgtTSUdOQUxfTk9ORRAAEhAKDFNJR05BTF9IRUxMTxABEhEKDVNJR05BTF9USEFOS1MQAhIQCgxTSUdOQUxfU09SUlkQAxIPCgtTSUdOQUxfTklDRRAEEhQKEFNJR05BTF9GT0xMT1dfTUUQBRIPCgtTSUdOQUxfV0FJVBAGEhEKDVNJR05BTF9DT01JTkcQBxISCg5TSUdOQUxfTVVTVF9HTxAIEhYKElNJR05BTF9JTlZJVEVfR0FNRRAUEhYKElNJR05BTF9JTlZJVEVfUkFDRRAVEhYKElNJR05BTF9JTlZJVEVfTUVFVBAWEhcKE1NJR05BTF9JTlZJVEVfUEhPVE8QFxIYChRTSUdOQUxfSU5WSVRFX0NPTlZPWRAYEhEKDVNJR05BTF9BQ0NFUFQQHhISCg5TSUdOQUxfREVDTElORRAfEhQKEFNJR05BTF9HT09EX0dBTUUQKBISCg5TSUdOQUxfUkVNQVRDSBApEhMKD1NJR05BTF9PTkVfTU9SRRAqKpEBCgxSZWZ1c2VSZWFzb24SDwoLUkVGVVNFX05PTkUQABIRCg1SRUZVU0VfVVBEQVRFEAESEgoOUkVGVVNFX0JBRF9LRVkQAhIUChBSRUZVU0VfQkFEX0hFTExPEAMSDwoLUkVGVVNFX0ZVTEwQBBIPCgtSRUZVU0VfUkFURRAFEhEKDVJFRlVTRV9SRU5BTUUQBkISWhBjb29wL2ludGVybmFsL3BiYgZwcm90bzM");
+  fileDesc("Cgpjb29wLnByb3RvEgRjb29wIrgDCglDbGllbnRNc2cSHAoFaGVsbG8YASABKAsyCy5jb29wLkhlbGxvSAASGgoEam9pbhgCIAEoCzIKLmNvb3AuSm9pbkgAEhoKBHBvc2UYAyABKAsyCi5jb29wLlBvc2VIABIaCgRsb29rGAQgASgLMgouY29vcC5Mb29rSAASHgoGc2lnbmFsGAUgASgLMgwuY29vcC5TaWduYWxIABIaCgRwaW5nGAYgASgLMgouY29vcC5QaW5nSAASHAoFYmxvY2sYByABKAsyCy5jb29wLkJsb2NrSAASIwoJcGFydHlfbmV3GAggASgLMg4uY29vcC5QYXJ0eU5ld0gAEh4KBnJlbmFtZRgJIAEoCzIMLmNvb3AuUmVuYW1lSAASIAoHY29udGFjdBgKIAEoCzINLmNvb3AuQ29udGFjdEgAEikKDGNvbnRhY3RzX2dldBgLIAEoCzIRLmNvb3AuQ29udGFjdHNHZXRIABInCgtwYXJ0eV9sZWF2ZRgMIAEoCzIQLmNvb3AuUGFydHlMZWF2ZUgAEhwKBXdoZXJlGA0gASgLMgsuY29vcC5XaGVyZUgAQgYKBGJvZHkiZgoFSGVsbG8SEAoIcHJvdG9jb2wYASABKA0SCgoCaWQYAiABKAwSCwoDa2V5GAMgASgMEhgKBG5hbWUYBCABKAsyCi5jb29wLk5hbWUSGAoEbG9vaxgFIAEoCzIKLmNvb3AuTG9vayIjCgRKb2luEgwKBGNpdHkYASABKA0SDQoFcGFydHkYAiABKAwirwEKBFBvc2USCwoDc2VxGAEgASgNEgwKBHRfbXMYAiABKA0SDAoEeF9kbRgDIAEoERIMCgR5X2RtGAQgASgREg8KB2hlYWRpbmcYBSABKA0SEQoJc3BlZWRfY21zGAYgASgREg0KBWxheWVyGAcgASgREg0KBWZsYWdzGAggASgNEhwKBnN0YXR1cxgJIAEoDjIMLmNvb3AuU3RhdHVzEhAKCG1pbmlnYW1lGAogASgNIkEKBExvb2sSCwoDY2FyGAEgASgNEg0KBXBhaW50GAIgASgNEg4KBndoZWVscxgDIAEoDRINCgVkZWNhbBgEIAEoDSJQCgZTaWduYWwSHgoEa2luZBgBIAEoDjIQLmNvb3AuU2lnbmFsS2luZBIKCgJ0bxgCIAEoDRIaCgV0aGluZxgDIAEoCzILLmNvb3AuVGhpbmciNQoFVGhpbmcSHQoEa2luZBgBIAEoDjIPLmNvb3AuVGhpbmdLaW5kEg0KBWluZGV4GAIgASgNIhQKBFBpbmcSDAoEdF9tcxgBIAEoDSIfCgVCbG9jaxIKCgJpZBgBIAEoDBIKCgJvbhgCIAEoCCIKCghQYXJ0eU5ldyIiCgZSZW5hbWUSGAoEbmFtZRgBIAEoCzIKLmNvb3AuTmFtZSIuCgROYW1lEgsKA2FkahgBIAEoDRIMCgRub3VuGAIgASgNEgsKA251bRgDIAEoDSIhCgdDb250YWN0EgoKAmlkGAEgASgMEgoKAm9uGAIgASgIIg0KC0NvbnRhY3RzR2V0IgwKClBhcnR5TGVhdmUiGQoFV2hlcmUSEAoIZGlzdHJpY3QYASABKA0i0gMKCVNlcnZlck1zZxIgCgd3ZWxjb21lGAEgASgLMg0uY29vcC5XZWxjb21lSAASGgoEcm9vbRgCIAEoCzIKLmNvb3AuUm9vbUgAEiMKCXBlZXJfam9pbhgDIAEoCzIOLmNvb3AuUGVlckpvaW5IABIlCgpwZWVyX2xlYXZlGAQgASgLMg8uY29vcC5QZWVyTGVhdmVIABIcCgVwb3NlcxgFIAEoCzILLmNvb3AuUG9zZXNIABIaCgRkb3RzGAYgASgLMgouY29vcC5Eb3RzSAASIAoGc2lnbmFsGAcgASgLMg4uY29vcC5TaWduYWxJbkgAEhoKBHBvbmcYCCABKAsyCi5jb29wLlBvbmdIABIgCgdyZWZ1c2VkGAkgASgLMg0uY29vcC5SZWZ1c2VkSAASJQoKcGFydHlfY29kZRgKIAEoCzIPLmNvb3AuUGFydHlDb2RlSAASIQoIbmFtZV9zZXQYCyABKAsyDS5jb29wLk5hbWVTZXRIABIrCg1jb250YWN0X29mZmVyGAwgASgLMhIuY29vcC5Db250YWN0T2ZmZXJIABIiCghjb250YWN0cxgNIAEoCzIOLmNvb3AuQ29udGFjdHNIAEIGCgRib2R5IkgKB1dlbGNvbWUSEAoIcHJvdG9jb2wYASABKA0SEQoJc2VydmVyX21zGAIgASgEEhgKBG5hbWUYAyABKAsyCi5jb29wLk5hbWUiYgoEUm9vbRIMCgRjaXR5GAEgASgNEhAKCGluc3RhbmNlGAIgASgNEgwKBHNsb3QYAyABKA0SHQoFcGVlcnMYBCADKAsyDi5jb29wLlBlZXJKb2luEg0KBXBhcnR5GAUgASgMInYKCFBlZXJKb2luEgwKBHNsb3QYASABKA0SCgoCaWQYAiABKAwSGAoEbmFtZRgDIAEoCzIKLmNvb3AuTmFtZRIYCgRsb29rGAQgASgLMgouY29vcC5Mb29rEg0KBWNvbG9yGAUgASgNEg0KBXBhcnR5GAYgASgIIhkKCVBlZXJMZWF2ZRIMCgRzbG90GAEgASgNIjkKBVBvc2VzEhEKCXNlcnZlcl9tcxgBIAEoBBIdCgVwb3NlcxgCIAMoCzIOLmNvb3AuUGVlclBvc2UiMgoIUGVlclBvc2USDAoEc2xvdBgBIAEoDRIYCgRwb3NlGAIgASgLMgouY29vcC5Qb3NlIh8KBERvdHMSFwoEZG90cxgBIAMoCzIJLmNvb3AuRG90Ii8KA0RvdBIMCgRzbG90GAEgASgNEgwKBHhfZG0YAiABKBESDAoEeV9kbRgDIAEoESI2CghTaWduYWxJbhIMCgRmcm9tGAEgASgNEhwKBnNpZ25hbBgCIAEoCzIMLmNvb3AuU2lnbmFsIicKBFBvbmcSDAoEdF9tcxgBIAEoDRIRCglzZXJ2ZXJfbXMYAiABKAQiLQoHUmVmdXNlZBIiCgZyZWFzb24YASABKA4yEi5jb29wLlJlZnVzZVJlYXNvbiIZCglQYXJ0eUNvZGUSDAoEY29kZRgBIAEoDCIjCgdOYW1lU2V0EhgKBG5hbWUYASABKAsyCi5jb29wLk5hbWUiKAoMQ29udGFjdE9mZmVyEgwKBGZyb20YASABKA0SCgoCaWQYAiABKAwiKwoIQ29udGFjdHMSHwoEbGlzdBgBIAMoCzIRLmNvb3AuQ29udGFjdEluZm8ikAEKC0NvbnRhY3RJbmZvEgoKAmlkGAEgASgMEhgKBG5hbWUYAiABKAsyCi5jb29wLk5hbWUSDgoGb25saW5lGAMgASgIEgwKBGNpdHkYBCABKA0SEAoIZGlzdHJpY3QYBSABKA0SDAoEeF9kbRgGIAEoERIMCgR5X2RtGAcgASgREg8KB3BlbmRpbmcYCCABKAgqcQoIUG9zZUZsYWcSEgoOUE9TRV9GTEFHX05PTkUQABISCg5QT1NFX0ZMQUdfSlVNUBABEhIKDlBPU0VfRkxBR19IT1JOEAISFAoQUE9TRV9GTEFHX0xJR0hUUxAEEhMKD1BPU0VfRkxBR19CUkFLRRAIKlcKBlN0YXR1cxISCg5TVEFUVVNfRFJJVklORxAAEhIKDlNUQVRVU19TVE9QUEVEEAESEAoMU1RBVFVTX1BIT05FEAISEwoPU1RBVFVTX01JTklHQU1FEAMqUwoJVGhpbmdLaW5kEg4KClRISU5HX05PTkUQABIOCgpUSElOR19TUE9UEAESEgoOVEhJTkdfTEFORE1BUksQAhISCg5USElOR19ESVNUUklDVBADKpQDCgpTaWduYWxLaW5kEg8KC1NJR05BTF9OT05FEAASEAoMU0lHTkFMX0hFTExPEAESEQoNU0lHTkFMX1RIQU5LUxACEhAKDFNJR05BTF9TT1JSWRADEg8KC1NJR05BTF9OSUNFEAQSFAoQU0lHTkFMX0ZPTExPV19NRRAFEg8KC1NJR05BTF9XQUlUEAYSEQoNU0lHTkFMX0NPTUlORxAHEhIKDlNJR05BTF9NVVNUX0dPEAgSFgoSU0lHTkFMX0lOVklURV9HQU1FEBQSFgoSU0lHTkFMX0lOVklURV9SQUNFEBUSFgoSU0lHTkFMX0lOVklURV9NRUVUEBYSFwoTU0lHTkFMX0lOVklURV9QSE9UTxAXEhgKFFNJR05BTF9JTlZJVEVfQ09OVk9ZEBgSEQoNU0lHTkFMX0FDQ0VQVBAeEhIKDlNJR05BTF9ERUNMSU5FEB8SFAoQU0lHTkFMX0dPT0RfR0FNRRAoEhIKDlNJR05BTF9SRU1BVENIECkSEwoPU0lHTkFMX09ORV9NT1JFECoqkQEKDFJlZnVzZVJlYXNvbhIPCgtSRUZVU0VfTk9ORRAAEhEKDVJFRlVTRV9VUERBVEUQARISCg5SRUZVU0VfQkFEX0tFWRACEhQKEFJFRlVTRV9CQURfSEVMTE8QAxIPCgtSRUZVU0VfRlVMTBAEEg8KC1JFRlVTRV9SQVRFEAUSEQoNUkVGVVNFX1JFTkFNRRAGQhJaEGNvb3AvaW50ZXJuYWwvcGJiBnByb3RvMw");
 
 /**
  * @generated from message coop.ClientMsg
@@ -81,6 +81,32 @@ export type ClientMsg = Message<"coop.ClientMsg"> & {
      */
     value: Rename;
     case: "rename";
+  } | {
+    /**
+     * protocol 2 (S2)
+     *
+     * @generated from field: coop.Contact contact = 10;
+     */
+    value: Contact;
+    case: "contact";
+  } | {
+    /**
+     * @generated from field: coop.ContactsGet contacts_get = 11;
+     */
+    value: ContactsGet;
+    case: "contactsGet";
+  } | {
+    /**
+     * @generated from field: coop.PartyLeave party_leave = 12;
+     */
+    value: PartyLeave;
+    case: "partyLeave";
+  } | {
+    /**
+     * @generated from field: coop.Where where = 13;
+     */
+    value: Where;
+    case: "where";
   } | { case: undefined; value?: undefined };
 };
 
@@ -438,6 +464,83 @@ export const NameSchema: GenMessage<Name> = /*@__PURE__*/
   messageDesc(file_coop, 11);
 
 /**
+ * Consent to be contacts with a player (on) or remove the contact (off). A contact exists once
+ * both have sent on; the other one, when in the same room, gets ContactOffer.
+ *
+ * @generated from message coop.Contact
+ */
+export type Contact = Message<"coop.Contact"> & {
+  /**
+   * 16 bytes
+   *
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * @generated from field: bool on = 2;
+   */
+  on: boolean;
+};
+
+/**
+ * Describes the message coop.Contact.
+ * Use `create(ContactSchema)` to create a new message.
+ */
+export const ContactSchema: GenMessage<Contact> = /*@__PURE__*/
+  messageDesc(file_coop, 12);
+
+/**
+ * Ask for the own contact list (answer: Contacts).
+ *
+ * @generated from message coop.ContactsGet
+ */
+export type ContactsGet = Message<"coop.ContactsGet"> & {
+};
+
+/**
+ * Describes the message coop.ContactsGet.
+ * Use `create(ContactsGetSchema)` to create a new message.
+ */
+export const ContactsGetSchema: GenMessage<ContactsGet> = /*@__PURE__*/
+  messageDesc(file_coop, 13);
+
+/**
+ * Leave the current party (the server forgets the membership; the code stays valid for others).
+ *
+ * @generated from message coop.PartyLeave
+ */
+export type PartyLeave = Message<"coop.PartyLeave"> & {
+};
+
+/**
+ * Describes the message coop.PartyLeave.
+ * Use `create(PartyLeaveSchema)` to create a new message.
+ */
+export const PartyLeaveSchema: GenMessage<PartyLeave> = /*@__PURE__*/
+  messageDesc(file_coop, 14);
+
+/**
+ * The district the own car is in, sent when it changes: index into districts.yaml + 1, 0 = none.
+ * Only contacts see it (Contacts), never other players.
+ *
+ * @generated from message coop.Where
+ */
+export type Where = Message<"coop.Where"> & {
+  /**
+   * @generated from field: uint32 district = 1;
+   */
+  district: number;
+};
+
+/**
+ * Describes the message coop.Where.
+ * Use `create(WhereSchema)` to create a new message.
+ */
+export const WhereSchema: GenMessage<Where> = /*@__PURE__*/
+  messageDesc(file_coop, 15);
+
+/**
  * @generated from message coop.ServerMsg
  */
 export type ServerMsg = Message<"coop.ServerMsg"> & {
@@ -510,6 +613,20 @@ export type ServerMsg = Message<"coop.ServerMsg"> & {
      */
     value: NameSet;
     case: "nameSet";
+  } | {
+    /**
+     * protocol 2 (S2)
+     *
+     * @generated from field: coop.ContactOffer contact_offer = 12;
+     */
+    value: ContactOffer;
+    case: "contactOffer";
+  } | {
+    /**
+     * @generated from field: coop.Contacts contacts = 13;
+     */
+    value: Contacts;
+    case: "contacts";
   } | { case: undefined; value?: undefined };
 };
 
@@ -518,7 +635,7 @@ export type ServerMsg = Message<"coop.ServerMsg"> & {
  * Use `create(ServerMsgSchema)` to create a new message.
  */
 export const ServerMsgSchema: GenMessage<ServerMsg> = /*@__PURE__*/
-  messageDesc(file_coop, 12);
+  messageDesc(file_coop, 16);
 
 /**
  * @generated from message coop.Welcome
@@ -549,7 +666,7 @@ export type Welcome = Message<"coop.Welcome"> & {
  * Use `create(WelcomeSchema)` to create a new message.
  */
 export const WelcomeSchema: GenMessage<Welcome> = /*@__PURE__*/
-  messageDesc(file_coop, 13);
+  messageDesc(file_coop, 17);
 
 /**
  * Sent after Join: which room instance and who is already there.
@@ -578,6 +695,13 @@ export type Room = Message<"coop.Room"> & {
    * @generated from field: repeated coop.PeerJoin peers = 4;
    */
   peers: PeerJoin[];
+
+  /**
+   * 6-byte party code in effect (empty: none or unknown code)
+   *
+   * @generated from field: bytes party = 5;
+   */
+  party: Uint8Array;
 };
 
 /**
@@ -585,7 +709,7 @@ export type Room = Message<"coop.Room"> & {
  * Use `create(RoomSchema)` to create a new message.
  */
 export const RoomSchema: GenMessage<Room> = /*@__PURE__*/
-  messageDesc(file_coop, 14);
+  messageDesc(file_coop, 18);
 
 /**
  * @generated from message coop.PeerJoin
@@ -631,7 +755,7 @@ export type PeerJoin = Message<"coop.PeerJoin"> & {
  * Use `create(PeerJoinSchema)` to create a new message.
  */
 export const PeerJoinSchema: GenMessage<PeerJoin> = /*@__PURE__*/
-  messageDesc(file_coop, 15);
+  messageDesc(file_coop, 19);
 
 /**
  * @generated from message coop.PeerLeave
@@ -648,7 +772,7 @@ export type PeerLeave = Message<"coop.PeerLeave"> & {
  * Use `create(PeerLeaveSchema)` to create a new message.
  */
 export const PeerLeaveSchema: GenMessage<PeerLeave> = /*@__PURE__*/
-  messageDesc(file_coop, 16);
+  messageDesc(file_coop, 20);
 
 /**
  * Poses of peers within coop.aoi_m: the nearest coop.aoi_full at full rate, the rest at coop.far_hz.
@@ -672,7 +796,7 @@ export type Poses = Message<"coop.Poses"> & {
  * Use `create(PosesSchema)` to create a new message.
  */
 export const PosesSchema: GenMessage<Poses> = /*@__PURE__*/
-  messageDesc(file_coop, 17);
+  messageDesc(file_coop, 21);
 
 /**
  * @generated from message coop.PeerPose
@@ -694,7 +818,7 @@ export type PeerPose = Message<"coop.PeerPose"> & {
  * Use `create(PeerPoseSchema)` to create a new message.
  */
 export const PeerPoseSchema: GenMessage<PeerPose> = /*@__PURE__*/
-  messageDesc(file_coop, 18);
+  messageDesc(file_coop, 22);
 
 /**
  * Sparse positions of everyone in the city room for the phone map, every coop.map_every_s.
@@ -713,7 +837,7 @@ export type Dots = Message<"coop.Dots"> & {
  * Use `create(DotsSchema)` to create a new message.
  */
 export const DotsSchema: GenMessage<Dots> = /*@__PURE__*/
-  messageDesc(file_coop, 19);
+  messageDesc(file_coop, 23);
 
 /**
  * @generated from message coop.Dot
@@ -740,7 +864,7 @@ export type Dot = Message<"coop.Dot"> & {
  * Use `create(DotSchema)` to create a new message.
  */
 export const DotSchema: GenMessage<Dot> = /*@__PURE__*/
-  messageDesc(file_coop, 20);
+  messageDesc(file_coop, 24);
 
 /**
  * @generated from message coop.SignalIn
@@ -762,7 +886,7 @@ export type SignalIn = Message<"coop.SignalIn"> & {
  * Use `create(SignalInSchema)` to create a new message.
  */
 export const SignalInSchema: GenMessage<SignalIn> = /*@__PURE__*/
-  messageDesc(file_coop, 21);
+  messageDesc(file_coop, 25);
 
 /**
  * @generated from message coop.Pong
@@ -784,7 +908,7 @@ export type Pong = Message<"coop.Pong"> & {
  * Use `create(PongSchema)` to create a new message.
  */
 export const PongSchema: GenMessage<Pong> = /*@__PURE__*/
-  messageDesc(file_coop, 22);
+  messageDesc(file_coop, 26);
 
 /**
  * @generated from message coop.Refused
@@ -801,7 +925,7 @@ export type Refused = Message<"coop.Refused"> & {
  * Use `create(RefusedSchema)` to create a new message.
  */
 export const RefusedSchema: GenMessage<Refused> = /*@__PURE__*/
-  messageDesc(file_coop, 23);
+  messageDesc(file_coop, 27);
 
 /**
  * @generated from message coop.PartyCode
@@ -820,7 +944,7 @@ export type PartyCode = Message<"coop.PartyCode"> & {
  * Use `create(PartyCodeSchema)` to create a new message.
  */
 export const PartyCodeSchema: GenMessage<PartyCode> = /*@__PURE__*/
-  messageDesc(file_coop, 24);
+  messageDesc(file_coop, 28);
 
 /**
  * @generated from message coop.NameSet
@@ -837,7 +961,116 @@ export type NameSet = Message<"coop.NameSet"> & {
  * Use `create(NameSetSchema)` to create a new message.
  */
 export const NameSetSchema: GenMessage<NameSet> = /*@__PURE__*/
-  messageDesc(file_coop, 25);
+  messageDesc(file_coop, 29);
+
+/**
+ * A player in the same room wants to be contacts (answer with Contact{id, on}).
+ *
+ * @generated from message coop.ContactOffer
+ */
+export type ContactOffer = Message<"coop.ContactOffer"> & {
+  /**
+   * slot
+   *
+   * @generated from field: uint32 from = 1;
+   */
+  from: number;
+
+  /**
+   * 16 bytes
+   *
+   * @generated from field: bytes id = 2;
+   */
+  id: Uint8Array;
+};
+
+/**
+ * Describes the message coop.ContactOffer.
+ * Use `create(ContactOfferSchema)` to create a new message.
+ */
+export const ContactOfferSchema: GenMessage<ContactOffer> = /*@__PURE__*/
+  messageDesc(file_coop, 30);
+
+/**
+ * The own contacts: mutual ones and those still waiting for the other's consent.
+ *
+ * @generated from message coop.Contacts
+ */
+export type Contacts = Message<"coop.Contacts"> & {
+  /**
+   * @generated from field: repeated coop.ContactInfo list = 1;
+   */
+  list: ContactInfo[];
+};
+
+/**
+ * Describes the message coop.Contacts.
+ * Use `create(ContactsSchema)` to create a new message.
+ */
+export const ContactsSchema: GenMessage<Contacts> = /*@__PURE__*/
+  messageDesc(file_coop, 31);
+
+/**
+ * @generated from message coop.ContactInfo
+ */
+export type ContactInfo = Message<"coop.ContactInfo"> & {
+  /**
+   * 16 bytes
+   *
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * @generated from field: coop.Name name = 2;
+   */
+  name?: Name | undefined;
+
+  /**
+   * @generated from field: bool online = 3;
+   */
+  online: boolean;
+
+  /**
+   * city index while online in a room
+   *
+   * @generated from field: uint32 city = 4;
+   */
+  city: number;
+
+  /**
+   * Where.district while online (0 = unknown)
+   *
+   * @generated from field: uint32 district = 5;
+   */
+  district: number;
+
+  /**
+   * last pose while online (for "Jedu za ním")
+   *
+   * @generated from field: sint32 x_dm = 6;
+   */
+  xDm: number;
+
+  /**
+   * @generated from field: sint32 y_dm = 7;
+   */
+  yDm: number;
+
+  /**
+   * only this player has consented so far
+   *
+   * @generated from field: bool pending = 8;
+   */
+  pending: boolean;
+};
+
+/**
+ * Describes the message coop.ContactInfo.
+ * Use `create(ContactInfoSchema)` to create a new message.
+ */
+export const ContactInfoSchema: GenMessage<ContactInfo> = /*@__PURE__*/
+  messageDesc(file_coop, 32);
 
 /**
  * @generated from enum coop.PoseFlag

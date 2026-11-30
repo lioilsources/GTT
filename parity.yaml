@@ -204,14 +204,14 @@
   web: done
   checks: {flutter: pass, web: pass}
 - id: F-025
-  name: Loop glue (arrival → minigame → result, cash, stamp, save v2)
+  name: "Loop glue (arrival → minigame → result, cash, stamp, save v2); economy v2: Spolu rewards with caps per person and day (M8-S2, F in S6)"
   level: P0
-  spec: specs/economy.md@1
+  spec: specs/economy.md@2
   vectors: vectors/economy.json
   lead: web
-  flutter: done
-  web: done
-  checks: {flutter: pass, web: pass}
+  flutter: todo
+  web: todo
+  checks: {flutter: pending, web: pending}
 - id: F-026
   name: Save format v5 and migration from v1–v4
   level: P0
@@ -743,13 +743,13 @@
   web: done
 
 - id: F-086
-  name: "Spolu: protokol v1 (coop.proto), kódování zpráv, rozbalení hodin odesílatele (v2), město dne, sraz v celou hodinu, výsledek dua, otisk stavu (M8-S0, klienti v S1 a S6)"
+  name: "Spolu: protokol v1 a v2 (coop.proto: kontakty, opuštění party, čtvrť, Room.party), kódování zpráv, rozbalení hodin odesílatele (v2), město dne, sraz v celou hodinu, výsledek dua, otisk stavu, kód party v odkazu, odznaky Lidí (v4) (M8-S0, S2; klienti v S1, S2 a S6)"
   level: P0
-  spec: specs/coop.md@3
+  spec: specs/coop.md@4
   vectors: vectors/coop.json
   lead: web
   flutter: todo
-  web: done
+  web: todo
 
 - id: F-087
   name: "Spolu: prokládání polohy cizího auta (scenarios/coop), duch bez srážky, překážka pro provoz (traffic.md v4) a chodce (pedestrians.md v2) (M8-S1)"
@@ -768,9 +768,25 @@
   web: done
 
 - id: F-089
-  name: "Spolu: kolo signálů, pozvánky s navigací, ztlumení a blokování, parta s odkazem (M8-S2)"
+  name: "Spolu: kolo signálů (dlouhý klakson), signál jen jednomu klepnutím na jmenovku, pozvánky s Jedu / Teď ne a navigací oběma, ztlumení a blokování, parta jedním klepnutím s odkazem ?party= a QR (M8-S2)"
   level: P2
-  spec: specs/coop.md@3
+  spec: specs/coop.md@4
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-090
+  name: "Spolu: kontakty se vzájemným souhlasem, lidé v aplikaci Kontakty (online, město, čtvrť, Jedu za ním i přes Cesty), počty lidí v Cestách (cities.md v3), karta Spolu nad feedem (phone.md v6) (M8-S2)"
+  level: P2
+  spec: specs/phone.md@6
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-091
+  name: "Spolu: plácnutí, konvoj, bonus první společné minihry dne (economy.md v2), stránka Lidé v Pasu s razítky a odznaky 1/5/25 (M8-S2)"
+  level: P2
+  spec: specs/coop.md@4
   lead: web
   flutter: todo
   web: todo

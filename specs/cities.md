@@ -1,6 +1,6 @@
 # Města a přepínání mezi nimi
 
-**version: 2** · P2 (UI, kdy se přepíná, poslední město) · plán: METROPOLE_PLAN 15 (M3 „přepínání
+**version: 3** · P2 (UI, kdy se přepíná, poslední město) · plán: METROPOLE_PLAN 15 (M3 „přepínání
 měst“), `plans/M3_PRAHA.md` bod 3, `plans/M4_TOKIO.md` · parita F-028, levostranný provoz F-046
 
 ## Účel
@@ -33,6 +33,9 @@ Poslední město se zapíše při každém startu města (po načtení balíčku
 - Obrazovka: seznam měst v pořadí `CityId`. Řádek = jméno města, pod ním „Pas N %“ (procento
   dokončení Pasu z uložení toho města, `specs/passport.md`; město bez uložení = 0 %). Aktuální
   město má štítek „Tady jsi“ a nejde vybrat.
+- v3 (Spolu, `specs/coop.md` v4): se zapnutým Spolu ukáže řádek i počet lidí, kteří ve městě
+  právě jezdí (`coopCitiesOnline` z `GET /v1/cities`), a město dne štítkem `coopCityOfDay`.
+  Bez serveru řádky zůstanou bez počtu.
 - Klepnutí na jiné město: telefon se zavře, aktuální město se uloží (stejně jako při pozastavení,
   `specs/save.md`), pak se načte vybrané město od svého startu (`city.yaml` `start`) s jeho
   uložením. Rozehraná smyčka (minihra, taxi, cesta GPS) se zahodí bez výsledku.

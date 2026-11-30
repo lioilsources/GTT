@@ -2,8 +2,14 @@
 
 Plán `Prompts/07-METROPOLE_COOP_PLAN.md`, specifikace `specs/coop.md`, pod-plán a měření
 `plans/M8_SPOLU.md`. Server je přepojovač zpráv s malou databází (C7, C8): jeden program v Go,
-SQLite, docker compose. Dá se pustit kdekoli, i ve forku. **Nic z toho zatím neběží veřejně**:
-server se nasazuje a zásady ochrany soukromí se mění až na Ol1nův pokyn (C13).
+SQLite, docker compose. Dá se pustit kdekoli, i ve forku. Od S1 běží na domácím stroji Ol1na za
+Cloudflare Tunnelem (K2) a web na GitHub Pages ho má zapnutý proměnnou `VITE_COOP_SERVER`; každé
+nasazení jde až na Ol1nův pokyn a zásady ochrany soukromí se mění dřív než server (C13).
+
+**Protokol 2 (S2, `specs/coop.md` v4):** kontakty se vzájemným souhlasem (`Contact`,
+`ContactsGet`, `ContactOffer`, `Contacts`), opuštění party (`PartyLeave`), čtvrť pro kontakty
+(`Where`) a `Room.party`. Server odmítá protokol 1 (`REFUSE_UPDATE`), takže server a web se
+nasazují v jednom okně: nejdřív sloučit web (Pages nasadí nový klient), hned potom server.
 
 ## Co v něm je
 
@@ -15,7 +21,7 @@ server se nasazuje a zásady ochrany soukromí se mění až na Ol1nův pokyn (C
 | `internal/vectors`, `cmd/coopvectors` | `vectors/coop.json` a jeho přehrání |
 | `internal/schema` | test C4 (žádné textové pole) a délky polí `bytes` |
 | `internal/hub` | místnosti, polohy do okruhu, signály, parta, meze; bez sítě a bez hodin |
-| `internal/store` | SQLite (`modernc.org/sqlite`, bez cgo), lhůty a mazání |
+| `internal/store` | SQLite (`modernc.org/sqlite`, bez cgo), lhůty a mazání; schéma jen dopředu (`CREATE TABLE IF NOT EXISTS`) |
 | `internal/web` | HTTP a WebSocket (`github.com/coder/websocket`), `/metrics` |
 | `internal/clock` | jediné místo se skutečnými hodinami; testy mají `Fake` |
 | `internal/bots`, `cmd/coopbots` | testovací hráči a měření kapacity |
@@ -125,8 +131,11 @@ COOP_ADDR=127.0.0.1:18090 COOP_DB=run/coop.db COOP_ORIGINS='localhost:*' run/bin
 ## Co server zpracuje a jak dlouho
 
 Anonymní `id`, `sha256` tajného klíče (klíč sám ne), indexy jména, vzhled auta, polohu auta ve
-hře (jen v paměti, neukládá se), signály (čísla šablon), party, později kontakty, rekordy, výzvy,
-cedulky a stopy. IP adresu vidí Cloudflare a server (počítá spojení z jedné adresy), do databáze
+hře a čtvrť (jen v paměti, neukládají se; poloha a čtvrť jdou jen ostatním v místnosti, čtvrť
+a poslední poloha jen vzájemným kontaktům), signály (čísla šablon, neukládají se), party a jejich
+členy, kontakty a čekající souhlasy (S2; souhlas se sám smaže po `keep_challenge_days`),
+později rekordy, výzvy, cedulky a stopy. Blokování server neukládá (drží ho klient a posílá po
+připojení). IP adresu vidí Cloudflare a server (počítá spojení z jedné adresy), do databáze
 se neukládá. Lhůty z `content/tuning.yaml` → `coop.keep_*`: stopy 72 h, cedulky a výzvy týden,
 profil rok od posledního spojení; maže server sám každou hodinu.
 

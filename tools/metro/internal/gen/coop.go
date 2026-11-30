@@ -117,8 +117,11 @@ func coopTuning(o *Output, b *strings.Builder) error {
 	b.WriteString("\n// Tuning block coop of content/tuning.yaml.\nconst (\n")
 	for i := 0; i+1 < len(block.Content); i += 2 {
 		k, v := block.Content[i], block.Content[i+1]
+		if v.Kind == yaml.SequenceNode {
+			continue // lists (people_badges) are client-side only; the server needs scalars
+		}
 		if v.Kind != yaml.ScalarNode {
-			return fmt.Errorf("%s: coop.%s: server/coop takes scalars only", repo.Tuning, k.Value)
+			return fmt.Errorf("%s: coop.%s: server/coop takes scalars and lists only", repo.Tuning, k.Value)
 		}
 		var lit string
 		switch v.Tag {

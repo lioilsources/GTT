@@ -1,11 +1,14 @@
 # Spolu – hraní s dalšími lidmi
 
-**version: 3** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
-otisk stavu (`vectors/coop.json`) · P1 prokládání poloh cizích aut (`scenarios/coop/`) · P2 duch,
-kroužek, jmenovka, šipky, tečky na mapě, kolo signálů · plán `Prompts/07-METROPOLE_COOP_PLAN.md`
-(rozhodnutí C1–C13, defaulty K1–K10) · milník M8 · parita F-086…F-089 · v2 (S1): klient W
+**version: 4** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
+otisk stavu, kód party, odznaky Lidí (`vectors/coop.json`) · P1 prokládání poloh cizích aut
+(`scenarios/coop/`) · P2 duch, kroužek, jmenovka, šipky, tečky na mapě, kolo signálů, pozvánky,
+parta, kontakty, plácnutí, konvoj, stránka Lidé · plán `Prompts/07-METROPOLE_COOP_PLAN.md`
+(rozhodnutí C1–C13, defaulty K1–K10) · milník M8 · parita F-086…F-091 · v2 (S1): klient W
 (kapitola „Klient“), op `unwrap`; v3: meze dopočtu podle četnosti poloh peera (vzdálení
-peeři po `far_hz`); kódování zpráv beze změny proti v1
+peeři po `far_hz`); v4 (S2): protokol 2 (kontakty, opuštění party, čtvrť pro kontakty,
+`Room.party`), kapitola „Signály, parta a kontakty (S2)“, odměny přes `specs/economy.md` v2,
+ops `partyCode` a `badges`; zprávy v1 se kódují beze změny
 
 ## Účel
 Ve městě jezdí další lidé. Hráč je vidí, dá jim signál bez psaní, pozve je na minihru a potká je
@@ -22,7 +25,7 @@ build bez adresy má Spolu vypnuté.
   (`packages/shared_gen/lib/coop_pb.dart`) a TypeScript (`web/src/gen/pb/coop_pb.ts`).
 - Klient se připojí až po prvním vykresleném snímku, nikdy dřív. Při výpadku zkouší znovu po
   `reconnect_min_s`, prodleva se zdvojuje do `reconnect_max_s`; hra mezitím jede dál.
-- První zpráva je `Hello` do `hello_timeout_s`. `Hello.protocol` = `coop.protocol`. Starší
+- První zpráva je `Hello` do `hello_timeout_s`. `Hello.protocol` = `coop.protocol` (v4: 2). Starší
   protokol dostane `Refused{REFUSE_UPDATE}` a spojení se zavře: klient vypne Spolu do dalšího
   spuštění a ukáže `coopUpdate`. Server odpoví `Welcome` s časem serveru (`server_ms`) a jménem.
 - Klient posílá `Ping` každých `ping_s`; bez jakékoli zprávy po `idle_timeout_s` server spojení
@@ -61,7 +64,7 @@ Přidat položku na konec seznamu je zpětně slučitelné; změnit pořadí zna
 ## Žádný text od hráče (C4)
 V `coop.proto` není žádné pole `string`, žádná mapa ani `Any`. Pole `bytes` jsou jen id a klíče
 pevné délky (`Hello.id` 16, `Hello.key` 32, `Join.party` 6, `Block.id` 16, `PeerJoin.id` 16,
-`PartyCode.code` 6); server jiné délky zahodí. Hlídá test `server/coop/internal/schema`.
+`PartyCode.code` 6, v4: `Room.party` 6, `Contact.id` 16, `ContactOffer.id` 16, `ContactInfo.id` 16); server jiné délky zahodí. Hlídá test `server/coop/internal/schema`.
 
 ## Místnosti
 - Město → instance s nejvýš `room_max` lidmi. `Join{city, party}` dá hráče do instance, kde už
@@ -71,9 +74,14 @@ pevné délky (`Hello.id` 16, `Hello.key` 32, `Join.party` 6, `Block.id` 16, `Pe
 - Barva kroužku (`PeerJoin.color`, 0–7, `color.coop.rings`) je nejméně použitá barva v instanci
   v okamžiku vstupu, při shodě nejnižší. Člen party má kroužek `color.coop.party`.
 - Parta: `PartyNew` → `PartyCode` (6 náhodných bajtů). Odkaz pozvánky nese kód v base32 bez
-  doplňků (RFC 4648, velká písmena, 10 znaků); kdo ho otevře, posílá ho v `Join.party`. Parta je
-  trvalá (SQLite), členství vznikne prvním `Join` s kódem.
-- `Block{id, on}`: server přestane těm dvěma posílat polohy, signály a tečky navzájem.
+  doplňků (RFC 4648, velká písmena, 10 znaků, P0 op `partyCode`); kdo ho otevře, posílá ho
+  v `Join.party`. Parta je trvalá (SQLite), členství vznikne prvním `Join` s kódem.
+  `Room.party` (v4) vrací kód, který platí (prázdný = bez party nebo neznámý kód).
+  `PartyNew` i `PartyLeave` (v4: server zapomene členství, kód dál platí ostatním) pošlou znovu
+  `PeerJoin` všem v instanci a odesílateli všechny ostatní (změnil se příznak `party`).
+- `Block{id, on}`: server přestane těm dvěma posílat polohy, signály, tečky a nabídky kontaktu
+  navzájem a smaže jejich kontakt i čekající souhlasy (v4). Blokování server neukládá: klient si
+  seznam drží sám a po každém `Room` ho pošle znovu.
 
 ## Poloha
 - `Pose` posílá klient `send_hz`× za sekundu, když se auto hýbe, jinak `idle_send_hz`×.
@@ -156,9 +164,10 @@ Víc než `max_conns_per_ip` spojení z jedné adresy dostane `REFUSE_FULL`. IP 
 databáze neukládá.
 
 ## Data na serveru
-V paměti: místnosti a poslední polohy (neukládají se nikdy). V SQLite: hráči (id, `sha256(key)`,
-jméno, vzhled, naposledy viděn, přejmenování), party a členové, kontakty (S2), rekordy a výzvy
-(S3), cedulky (S3), stopy (S3). Lhůty: stopy `keep_trace_h`, cedulky `keep_note_days`, výzvy
+V paměti: místnosti, poslední polohy a čtvrť (neukládají se nikdy), blokování spojení. V SQLite:
+hráči (id, `sha256(key)`, jméno, vzhled, naposledy viděn, přejmenování), party a členové,
+kontakty a čekající souhlasy (v4, tabulky `contacts` a `contact_wants`), rekordy a výzvy (S3),
+cedulky (S3), stopy (S3). Schéma se mění jen dopředu (`CREATE TABLE IF NOT EXISTS`), data zůstávají. Lhůty: stopy `keep_trace_h`, cedulky `keep_note_days`, výzvy
 `keep_challenge_days`, profil `keep_profile_days` od posledního spojení. Server maže prošlé
 záznamy sám (hodiny se v testech podstrkují).
 
@@ -207,7 +216,10 @@ odpověď. `op`: `encode` (`dir: "client" | "server"`, `msg`) → `{hex}`; `city
 `{day, city}`; `meet` (`t`, config `city`, `landmarks`, `meetMin`, `noticeMin`) →
 `{phase, hour, landmark, startS}`; `versus` (`a`, `b`) → `{winner}`; `team` (`a`, `b`, config
 `teamGoal`) → `{stars, bonus}`; `fingerprint` (`state`) → `{canonical, fp}`. `result` je `null`.
-`unwrap` (`prev` = předchozí rozbalená hodnota nebo `null` u první, `t`) → `{t}`. V S0 nahrává
+`unwrap` (`prev` = předchozí rozbalená hodnota nebo `null` u první, `t`) → `{t}`.
+v4: `partyCode` (`hex` = 6 bajtů kódu) → `{code}` (base32 RFC 4648 bez doplňků, velká písmena,
+10 znaků) a zpět `partyBytes` (`code`, config `bytes` = `party_code_bytes`; malá písmena a chybějící doplněk se tolerují) → `{hex}`
+nebo `{hex: ""}` pro neplatný kód; `badges` (`met`, config `badges`) → `{badges, next}`. V S0 nahrává
 referenční implementace `server/coop` (`go run ./cmd/coopvectors`, test hlídá, že je soubor
 aktuální); W je přehraje v S1, F v S6.
 
@@ -265,10 +277,104 @@ wheels, decal z `specs/garage.md`) v `Hello` a znovu při změně. `Ping` po `pi
 meetPhase}]}` (CORS `*`). Klient ho čte po prvním snímku s časovým limitem `cities_timeout_s`;
 selhání = karta bez počtů, bez chyby v konzoli.
 
+## Kontakty (v4, S2)
+- `Contact{id, on: true}` = souhlas být v kontaktech s hráčem `id`. Server si ho uloží
+  (`contact_wants`); když souhlas druhé strany už leží, vznikne kontakt (`contacts`, dvojice
+  jednou), oba souhlasy se smažou a oba (jsou-li online) dostanou `Contacts`. Jinak druhý hráč,
+  je-li ve stejné instanci a neblokuje, dostane `ContactOffer{from: slot, id}`.
+- `Contact{id, on: false}` smaže kontakt i oba souhlasy; oba online dostanou `Contacts`.
+- Nejvýš `contacts_max` kontaktů a souhlasů na hráče; nad limit se `Contact` zahodí. Sám se
+  sebou ani s neznámým `id` kontakt nevznikne (zahodí se).
+- `ContactsGet` → `Contacts`: kontakty a vlastní čekající souhlasy (`pending`), seřazené podle
+  `id`. U kontaktu online v místnosti: `online`, `city`, `district` z `Where`, poslední `x_dm`,
+  `y_dm`. Čekající souhlas polohu ani čtvrť nedostane. Poloha jde jen vzájemným kontaktům.
+- `Where{district}`: index čtvrti v `districts.yaml` + 1 (0 = mimo čtvrti), klient ho pošle po
+  `Room` a při změně. Index mimo seznam se zahodí.
+- Lhůty: kontakt a souhlasy zmizí se smazáním profilu (`keep_profile_days`); souhlas starší než
+  `keep_challenge_days` se smaže sám.
+
+## Signály, parta a kontakty v klientovi (v4, S2, P2)
+
+Čísla `coop.*` (S2 blok), texty `coop*`, barvy `color.coop` (`wheel`, `invite`, `party`).
+
+**Klakson.** Se Spolu má HUD kulaté tlačítko klaksonu (`coopHorn`; W i klávesa H). Krátký stisk
+troubí: zvuk v zařízení a `POSE_FLAG_HORN` v polohách na `horn_s`; klakson peera do `horn_hear_m`
+je slyšet a jeho jmenovka ukáže 📯 (P2).
+
+**Kolo signálů.** Klakson držený aspoň `wheel_hold_ms` otevře kolo signálů (kratší stisk troubí). Kolo je překryv ve třech skupinách: `coopWheelStanding` (osm stálých), `coopWheelInvites`
+(pět pozvánek) a `coopWheelAfter` (tři po hře, jen do `after_game_s` po konci minihry).
+Klepnutí pošle `Signal` a zavře kolo (`coopSignalSent`). Bez lidí v okruhu kolo ukáže
+`coopWheelNobody`. Klient sám drží limit jednoho signálu za `signal_min_ms` (`coopSignalWait`).
+- **Věc pozvánky** (bere se kolem auta, nejbližší v pořadí vzdálenosti do `invite_range_m`):
+  `INVITE_GAME` nejbližší spot s minihrou, `INVITE_PHOTO` nejbližší fotomísto, `INVITE_RACE`
+  nejbližší památka, `INVITE_MEET` památka srazu, když právě běží nebo se blíží (`meet`), jinak
+  nejbližší památka, `INVITE_CONVOY` nejbližší jiná čtvrť (podle středu obrysu; vlastní čtvrť jen
+  když jiná není). Bez věci je pozvánka v kole šedá.
+- **Jmenovka:** klepnutí na jmenovku cizího auta otevře kartu člověka: kolo signálů jen pro něj
+  (`Signal.to` = slot, `coopWheelTo`), `coopMute`/`coopUnmute`, `coopBlock`, `coopAddContact`
+  (vidět po vzájemném signálu nebo společné hře v tomto spojení, nebo když od něj přišla nabídka).
+
+**Příjem signálu.** Bublina `coopSignalFrom` pod jmenovkou odesílatele na `signal_show_s`
+(mimo obrazovku jako krátká zpráva v HUD). Ztlumený hráč (seznam v zařízení, W `localStorage`
+`metropole:coopMuted`) se nezobrazí vůbec. Text pozvánky dosadí věc jménem z dat města (`mg_<id>`,
+jméno spotu, `lm_<id>_title` nebo `id` památky, jméno čtvrti).
+
+**Pozvánka.** Pozvánka ukáže kartu `coopInviteFrom` s textem, `coopGo` a `coopNotNow` na
+`invite_show_s`. „Jedu“ pošle `ACCEPT` (to = odesílatel) a spustí navigaci k věci; „Teď ne“ pošle
+`DECLINE`. Kdo zval, si pamatuje poslední pozvánku a po `ACCEPT` spustí navigaci k téže věci
+(`coopInviteGoing`), takže oba jedou na stejné místo. `DECLINE` ukáže `coopInviteDeclined`.
+Cíl navigace: spot = jeho hrana a parkovací bod (jako karta feedu, dojezd spustí minihru jako
+z feedu); památka a čtvrť (střed obrysu) = nejbližší ponechaná hrana do `nav.search_m · 10`,
+navigace tichá.
+
+**Blokování.** `coopBlock` přidá `id` (a jméno pro seznam) do `metropole:coopBlocked`, pošle
+`Block{id, on}`; blokovaný zmizí z místnosti, šipek, mapy i kontaktů. Seznam `coopBlockedList`
+v Nastavení s `coopUnblock`. Po každém `Room` klient pošle `Block` pro všechny ze seznamu.
+
+**Parta.** Nastavení → Spolu → `coopParty`: `coopPartyNew` (jedno klepnutí → `PartyNew`), pak kód,
+odkaz, QR kód odkazu a `coopPartyShare` (systémové sdílení, jinak schránka, `coopPartyCopied`),
+`coopPartyLeave`. Odkaz party v S2 je adresa stránky hry z `location` (bez dotazu) s
+`?party=<kód>` (žádná doména natvrdo; `/m/<kód>` a odkazy do appek až S6). Stránka otevřená
+s `?party=` si kód uloží (`metropole:coopParty`) a parametr z adresy odstraní; kód se posílá
+v každém `Join`. `Room.party` prázdné při poslaném kódu = `coopPartyBad` a kód se zapomene.
+Člen party má zlatý kroužek a šipka k němu má přednost (S1).
+
+**Kontakty v telefonu.** Aplikace Kontakty (`specs/phone.md` v6) má nahoře sekci `coopContactsTitle`:
+každý kontakt se jménem, stavem (`coopContactOnlineIn` / `coopContactOnline` / `coopContactOffline`
+/ `coopContactPending`), `coopFollow` a `coopContactRemove`. Seznam se ptá `ContactsGet` při
+otevření a každých `contacts_refresh_s`. „Jedu za ním“: ve stejném městě tichá navigace k jeho
+poslední poloze (nejbližší ponechaná hrana); v jiném městě `coopFollowCity` a otevře Cesty.
+Nabídka `ContactOffer` přijde jako karta `coopContactOffer` s `coopContactAccept` a `coopNotNow`.
+
+**Plácnutí a konvoj** (čistý detektor, vstup: vlastní poloha a rychlost, nakreslené polohy
+a rychlosti peerů, čas): plácnutí = vzdálenost k peeru klesne pod `highfive_m` při vzájemné
+rychlosti aspoň `highfive_min_mps`, nejvýš jednou za `highfive_cooldown_s` na peera. Konvoj = peer
+do `convoy_m`, obě rychlosti aspoň `convoy_min_mps`; za každých `convoy_tick_s` nepřerušeně
+spolu jedna odměna (přerušení vynuluje čas). Odměny jdou přes `specs/economy.md` v2 (`op: coop`,
+`kind: highfive | convoy`, `peer` = hex `id`, `day` = UTC den z času serveru) se stropy;
+nulová odměna (strop) se neukazuje. Peer bez polohy, v jiné vrstvě nebo ve hře se nepočítá.
+
+**Společná minihra.** Když hráč dohraje minihru a během ní byl peer do `duo_range_m` se stavem
+`MINIGAME` téže hry, je to společná hra: `op: coop, kind: duo` (bonus první společné hry dne,
+strop v economy) a `coopAddContact` se pro toho peera zpřístupní.
+
+**Stránka Lidé v Pasu.** Pas má záložku `coopPeopleTitle`: razítko za každého nového řidiče, který
+byl poprvé do `meet_m` (seznam `{id, jméno, den}` v zařízení, W `localStorage` `metropole:coopPeople`,
+mimo uložení města, `specs/passport.md` v1 se nemění), `coopPeopleCount`, odznaky podle
+`people_badges` (P0 op `badges`: `badges` = počet prahů ≤ `met`, `next` = první vyšší práh nebo 0),
+`coopBadgeNext`. Nové razítko ukáže `coopPeopleStamp`.
+
+**Karta ve feedu.** Feed (`specs/phone.md` v6) ukáže nad balíčkem kartu `coopDistance` pro
+nejbližšího viditelného peera do `feed_people_m` (vzdálenost zaokrouhlená na 10 m) s `coopGo`:
+tichá navigace k němu. Pravidla balíčku (`specs/feed.md`) se nemění.
+
+**Cesty.** Aplikace Cesty (`specs/cities.md` v3) ukáže u měst počet lidí z `GET /v1/cities`
+(`coopCitiesOnline`) a zvýrazní město dne; dotaz po otevření, nejvýš jednou za `map_every_s`.
+
 ## Mimo verzi 2
 Zprávy u jednoho stolu (tahy, otisk, kontumace), rekordy, výzvy, cedulky, stopy, sraz s fotkou,
 propojení zařízení a oznámení přijdou s fázemi S3–S6 jako nová pole a zprávy (zpětně
-slučitelné) a vyšší `version` této specifikace. Cesty (`specs/cities.md`) počty lidí zatím neukazují (S2).
+slučitelné) a vyšší `version` této specifikace. Cesty ukazují počty lidí od v4 (S2).
 
 ## Hraniční případy
 - Server nedostupný, Spolu vypnuté, `?solo`: žádné spojení, žádná chyba v konzoli, hra stejná
