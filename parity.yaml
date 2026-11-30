@@ -210,8 +210,8 @@
   vectors: vectors/economy.json
   lead: web
   flutter: todo
-  web: todo
-  checks: {flutter: pending, web: pending}
+  web: done
+  checks: {flutter: pending, web: pass}
 - id: F-026
   name: Save format v5 and migration from v1–v4
   level: P0
@@ -749,7 +749,7 @@
   vectors: vectors/coop.json
   lead: web
   flutter: todo
-  web: todo
+  web: done
 
 - id: F-087
   name: "Spolu: prokládání polohy cizího auta (scenarios/coop), duch bez srážky, překážka pro provoz (traffic.md v4) a chodce (pedestrians.md v2) (M8-S1)"
@@ -797,4 +797,4 @@
   spec: specs/coop.md@5
   lead: web
   flutter: todo
-  web: todo
+  web: done
