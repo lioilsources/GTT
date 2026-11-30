@@ -32,6 +32,8 @@ export interface SocialLoop {
   onOutcome: Array<(o: LoopOutcome) => void>;
   save(): Promise<void>;
   readonly playing: MinigameId | null;
+  /** S3: the seed of the next game at a spot (a challenge), null = random. */
+  seedFor?: ((spotId: string) => number | null) | null;
 }
 
 export interface SocialEnv {
@@ -72,6 +74,14 @@ export interface SocialApi {
   /** The feed card "X is driving N m from you", or null. */
   feedCard(): HTMLElement | null;
   openWheel(to: number): void;
+  /** S3: a short honk (thanks for a sign). */
+  onHonk: Array<() => void>;
+  /** S3: more groups at the end of the signal wheel to everyone (the signs); close shuts the wheel. */
+  wheelExtra: Array<(close: () => void) => HTMLElement[]>;
+  /** S3: the mutual contact check (challenges of contacts first). */
+  isContact(idHex: string): boolean;
+  /** S3: navigation to a spot like a feed card (index in spots.yaml order). */
+  goSpot(index: number): boolean;
 }
 
 const SIGNAL_ACCEPT = SignalKind.SIGNAL_ACCEPT, SIGNAL_DECLINE = SignalKind.SIGNAL_DECLINE;
@@ -243,7 +253,8 @@ export function installSocial(env: SocialEnv): SocialApi {
         h('button.round', { type: 'button', title: t('close'), onclick: closeSheet }, '✕')),
       ...group('coopWheelStanding', STANDING),
       ...group('coopWheelInvites', INVITES),
-      ...(after ? group('coopWheelAfter', AFTER_GAME) : [])));
+      ...(after ? group('coopWheelAfter', AFTER_GAME) : []),
+      ...(to ? [] : api.wheelExtra.flatMap((f) => f(closeSheet)))));
   };
 
   const showInvite = (p: Peer, kind: SignalKind, th: Thing, text: string): void => {
@@ -369,6 +380,7 @@ export function installSocial(env: SocialEnv): SocialApi {
   const honk = (): void => {
     hornUntil = now + ct.hornS * 1000;
     honkSound(1);
+    for (const f of api.onHonk) f();
   };
   let pressAt = -1, holdTimer = 0;
   const press = (): void => {
@@ -710,6 +722,10 @@ export function installSocial(env: SocialEnv): SocialApi {
     peopleSection,
     feedCard,
     openWheel,
+    onHonk: [],
+    wheelExtra: [],
+    isContact,
+    goSpot: (i) => goThing({ kind: ThingKind.THING_SPOT, index: i }),
   };
   return api;
 }

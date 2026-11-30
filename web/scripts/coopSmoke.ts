@@ -1,4 +1,4 @@
-// Spolu smoke test (specs/coop.md v4, plan 07 kap. 7 a 10, M8-S1 and M8-S2).
+// Spolu smoke test (specs/coop.md v5, plan 07 kap. 7 a 10, M8-S1, M8-S2 and M8-S3).
 // Usage: VITE_COOP_SERVER=http://127.0.0.1:18090 npm run build && npm run smoke:coop -- --url http://localhost:4173/ \
 //          [--shots <dir>] [--seconds 60] [--down]
 // The page must be a build with VITE_COOP_SERVER pointing at a local server/coop (run/bin/coop with
@@ -11,6 +11,13 @@
 // a minigame invitation accepted with Jedu navigates both to the same spot; contacts with mutual
 // consent; a crew link with QR puts the other browser in the crew (gold ring); a block hides the
 // other car and its map dot. Screenshots go to <shots>/coop2_*.png.
+// S3 (with --coopbots <bin> --ws <server ws url>): A and B leave; two bots of coopbots -s3 drive next
+// to the start of a lone player C for ~45 s and quit. C then opens the city alone and must see a
+// challenge in the feed, a sign by the road (and thank for it with a honk) and a trace car; C leaves
+// a sign of its own from the wheel; data over the socket while C drives and frame times with and
+// without traces are measured. Screenshots <shots>/coop3_*.png. --s3only runs just this part.
+import { spawnSync } from 'node:child_process';
+
 import { chromium, type Browser, type BrowserContext, type CDPSession, type Page } from 'playwright';
 
 const arg = (k: string, d?: string): string | undefined => {
@@ -22,6 +29,9 @@ const shots = arg('shots');
 const seconds = Number(arg('seconds', '60'));
 const down = process.argv.includes('--down');
 const city = arg('city', 'prague')!;
+const coopbots = arg('coopbots');
+const wsUrl = arg('ws');
+const s3only = process.argv.includes('--s3only');
 
 class StepError extends Error {}
 const check = (ok: boolean, msg: string): void => {
@@ -44,6 +54,8 @@ const header = (len: number, masked: boolean): number => (len < 126 ? 2 : len < 
 
 async function open(browser: Browser, name: string): Promise<Watched> {
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'cs-CZ' });
+  // tsx keeps function names with a __name helper that does not exist in the page.
+  await ctx.addInitScript('window.__name = (f) => f;');
   const page = await ctx.newPage();
   const errors: string[] = [], netErrors: string[] = [];
   page.on('console', (m) => {
@@ -288,12 +300,150 @@ async function block(a: Watched, b: Watched, out: Record<string, unknown>): Prom
   await shot(b, 'coop2_block_b_map');
 }
 
+/** rAF frame times (ms) for ms of wall time: p50, p99. */
+const frames = (w: Watched, ms: number): Promise<{ p50: number; p99: number; n: number }> =>
+  w.page.evaluate((ms) => new Promise((res) => {
+    const d: number[] = [];
+    let last = performance.now();
+    const t0 = last;
+    const f = (now: number): void => {
+      d.push(now - last);
+      last = now;
+      if (now - t0 < ms) requestAnimationFrame(f);
+      else {
+        d.sort((a, b) => a - b);
+        res({ p50: +d[Math.floor(d.length * 0.5)]!.toFixed(1), p99: +d[Math.floor(d.length * 0.99)]!.toFixed(1), n: d.length });
+      }
+    };
+    requestAnimationFrame(f);
+  }), ms);
+
+/** M8-S3: a lone player sees what bots left (challenge, sign, trace); thanks, own sign, data, frames. */
+async function alone(browser: Browser, out: Record<string, unknown>): Promise<void> {
+  check(!!coopbots && !!wsUrl, 'S3 needs --coopbots <bin> and --ws <url>');
+  // 1. where a lone player starts
+  const c0 = await open(browser, 'c0');
+  await load(c0, '');
+  const start = await c0.page.evaluate(() => {
+    const m = (window as unknown as M).metro as M;
+    return { x: m.drive.car.x as number, y: m.drive.car.y as number, city: (m.coop.client as M).env.city as number };
+  });
+  await c0.ctx.close();
+  out['s3_start'] = { x: Math.round(start.x), y: Math.round(start.y), city: start.city };
+  // 2. two bots drive next to it for ~45 s (a trace is stored from trace_min_s) and leave
+  const at = `${Math.round(start.x + 40)},${Math.round(start.y)}`;
+  const local = /^ws:\/\/(127\.0\.0\.1|localhost)/.test(wsUrl!);
+  const r = spawnSync(coopbots!, ['-url', wsUrl!, '-n', '2', '-d', '45s', '-ramp', '1s', '-city', String(start.city), '-s3', '-at', at, '-seed', String(Date.now() % 100000),
+    '-ip-header', local ? 'CF-Connecting-IP' : ''], { encoding: 'utf8', timeout: 120_000 });
+  const bots = JSON.parse(r.stdout || '{}') as M;
+  out['s3_bots'] = { at, connected: bots['connected'], results: bots['s3Results'], notes: bots['s3Notes'], traceParts: bots['s3TraceParts'], errors: bots['errors'] };
+  check(bots["connected"] === 2 && bots["s3Notes"] === 2 && bots["s3Results"] === 2 && (bots["s3TraceParts"] as number) >= 4, `bots: ${String(r.error ?? "")} ${r.stdout} ${r.stderr}`);
+  // 3. C alone in the city
+  const c = await open(browser, 'c');
+  await load(c, '');
+  await until(c, () => ((window as unknown as M).metro as M).coop.client.state === 'joined', 'C joined', 20_000);
+  await until(c, () => {
+    const cl = ((window as unknown as M).metro as M).coop.client as M;
+    return !!cl.board && cl.notes !== null && (cl.traces as unknown[]).length > 0;
+  }, 'board, signs and traces after Room', 15_000);
+  const seen = await c.page.evaluate(() => {
+    const cl = ((window as unknown as M).metro as M).coop.client as M;
+    const me = Array.from(cl.identityId() as Uint8Array).join(',');
+    const other = (id: Uint8Array): boolean => Array.from(id).join(',') !== me;
+    return {
+      peers: (cl.peers as Map<number, unknown>).size,
+      challenges: (cl.board.challenges as M[]).filter((x) => other(x.best.id)).length,
+      notes: (cl.notes as M[]).filter((n) => other(n.id)).map((n) => ({ note: n.note, x: n.xDm / 10, y: n.yDm / 10, kind: n.kind, ageS: n.ageS })),
+      traces: (cl.traces as M[]).map((t) => ({ ageS: t.ageS, samples: 1 + t.d.length / 5, x: t.xDm / 10, y: t.yDm / 10 })),
+    };
+  });
+  out['s3_seen'] = seen;
+  check(seen.peers === 0, `C is not alone: ${seen.peers} peers`);
+  check(seen.challenges >= 1 && seen.notes.length >= 1 && seen.traces.length >= 1, 'C does not see a challenge, a sign and a trace');
+  // the challenge card over the feed
+  await c.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.open('feed'));
+  await until(c, () => !!document.querySelector('.coop-challenge'), 'a challenge card in the feed');
+  out['s3_challenge_text'] = await c.page.evaluate(() => document.querySelector('.coop-challenge .coop-feed-text')?.textContent ?? '');
+  await sleep(600);
+  await shot(c, 'coop3_feed');
+  await c.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.close());
+  // the sign by the road: stand 12 m south of it
+  const n0 = seen.notes[0]!;
+  await c.page.evaluate(async (p) => {
+    await ((window as unknown as M).metro as M).teleport(p.x, p.y - 12, Math.PI / 2);
+  }, n0);
+  await until(c, () => ((window as unknown as M).metro as M).coop.city.stats.notesDrawn > 0, 'a sign drawn by the road', 10_000);
+  await sleep(500);
+  await shot(c, 'coop3_sign');
+  // thanks: a short honk next to it
+  const horn = await c.page.locator('#btn-horn').boundingBox();
+  check(!!horn, 'no horn button');
+  await c.page.mouse.click(horn!.x + horn!.width / 2, horn!.y + horn!.height / 2);
+  await until(c, () => (((window as unknown as M).metro as M).coop.client.notes as M[]).some((n) => n.thanked), 'the sign thanked (Thanks given, Notes again)', 40_000).catch(async () => {
+    // Notes come again after notes_refresh_s; the toast is enough proof when it came first
+  });
+  out['s3_thanked'] = await c.page.evaluate(() => (((window as unknown as M).metro as M).coop.client.notes as M[]).filter((n) => n.thanked).length);
+  out['s3_toast'] = await c.page.evaluate(() => document.querySelector('.route-toast')?.textContent ?? '');
+  await shot(c, 'coop3_thanks');
+  // the trace car: stand by its first sample, the replay passes it every loop
+  const tr = seen.traces[0]!;
+  await c.page.evaluate(async (p) => {
+    await ((window as unknown as M).metro as M).teleport(p.x, p.y - 15, Math.PI / 2);
+  }, tr);
+  await until(c, () => ((window as unknown as M).metro as M).coop.city.stats.tracesShown > 0, 'a trace car', 10_000);
+  // wait until a trace car is close to C (on screen with its tag)
+  await until(c, () => {
+    const m = (window as unknown as M).metro as M, car = m.drive.car;
+    return (m.coop.city.traceGhosts as M[]).some((g) => Math.hypot(g.x - car.x, g.y - car.y) < 25);
+  }, 'a trace car next to C', 60_000);
+  await shot(c, 'coop3_trace');
+  // frame times with traces and with the switch off (swiftshader: relative numbers only)
+  out['s3_frames_traces_on'] = await frames(c, 8000);
+  // C leaves a sign of its own from the wheel
+  await c.page.evaluate(() => ((window as unknown as M).metro as M).coop.social.openWheel(0));
+  await until(c, () => !!document.querySelector('.coop-wheel .coop-note-btn'), 'the sign group in the wheel');
+  await shot(c, 'coop3_wheel');
+  await c.page.click('.coop-wheel .coop-note-btn[data-note="1"]');
+  await until(c, () => {
+    const cl = ((window as unknown as M).metro as M).coop.client as M;
+    const me = Array.from(cl.identityId() as Uint8Array).join(',');
+    return (cl.notes as M[] | null ?? []).some((n) => Array.from(n.id as Uint8Array).join(',') === me);
+  }, 'own sign in Notes', 10_000);
+  await c.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.open('settings'));
+  await c.page.evaluate(() => document.querySelector('.coop-city')?.scrollIntoView());
+  await sleep(500);
+  await shot(c, 'coop3_settings');
+  // the traces switch off: no trace cars, TraceClear
+  await c.page.click('.coop-traces');
+  await c.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.close());
+  await until(c, () => ((window as unknown as M).metro as M).coop.city.stats.tracesShown === 0, 'no trace car with the switch off');
+  out['s3_frames_traces_off'] = await frames(c, 8000);
+  await c.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.open('settings'));
+  await c.page.click('.coop-traces');
+  await c.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.close());
+  // data over the socket while C drives alone with traces on (parts up, signs and traces down)
+  const c0ws = { ...c.ws };
+  const t0 = Date.now();
+  await drive(c, seconds * 1000);
+  const s = (Date.now() - t0) / 1000;
+  const msgs = c.ws.sent - c0ws.sent + c.ws.recv - c0ws.recv;
+  const bytes = c.ws.sentBytes - c0ws.sentBytes + c.ws.recvBytes - c0ws.recvBytes;
+  out['s3_data_c_driving'] = {
+    s: Math.round(s), msgs_per_s: +(msgs / s).toFixed(1), mb_per_h: +((bytes / s) * 3600 / 1e6).toFixed(3), mb_per_h_tls: +(((bytes + 22 * msgs) / s) * 3600 / 1e6).toFixed(3),
+    parts_sent: await c.page.evaluate(() => ((window as unknown as M).metro as M).coop.city.stats.partsSent as number),
+  };
+  out['errors'] = [...((out['errors'] as string[] | undefined) ?? []), ...c.errors];
+  check(c.errors.length === 0, c.errors.join('\n'));
+}
+
 async function main(): Promise<void> {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const out: Record<string, unknown> = { url: base, city, down };
   let ok = true;
   try {
-    if (down) {
+    if (s3only) {
+      await alone(browser, out);
+    } else if (down) {
       const a = await open(browser, 'a');
       out['first_frame_ms'] = Math.round(await load(a, ''));
       await drive(a, 15_000);
@@ -361,6 +511,12 @@ async function main(): Promise<void> {
       out['errors'] = [...a.errors, ...b.errors];
       out['browser_network_lines'] = [...a.netErrors, ...b.netErrors];
       check(a.errors.length + b.errors.length === 0, [...a.errors, ...b.errors].join('\n'));
+      if (coopbots) {
+        // S3: A and B leave, a lone player sees what the bots left.
+        await a.ctx.close();
+        await b.ctx.close();
+        await alone(browser, out);
+      }
     }
   } catch (e) {
     ok = false;

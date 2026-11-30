@@ -34,6 +34,8 @@ export interface GhostCar {
   color: number;
   party: boolean;
   braking: boolean;
+  /** false = no ground ring (a trace, specs/coop.md v5). */
+  ring?: boolean;
 }
 
 /**
@@ -79,7 +81,7 @@ export class CoopView {
     const body = new Tris();
     body.rect(0, 0, 0, -hl, -hw, hl, hw, 0.02, white);
     body.rect(0, 0, 0, -hl * 0.42, -hw * 0.78, hl * 0.3, hw * 0.78, 0.03, rgba(tokens.colorCarCabin));
-    const n = c.roomMax;
+    const n = c.roomMax + c.tracesMax;
     this.ring = this.mesh(scene, 'coop-rings', ring);
     this.body = this.mesh(scene, 'coop-bodies', body);
     this.ringM = new Float32Array(n * 16);
@@ -116,16 +118,19 @@ export class CoopView {
     const sp = this.sprites;
     sp?.begin('peers');
     let n = 0, nb = 0;
+    const cap = tu.coop.roomMax + tu.coop.tracesMax;
     for (const g of cars) {
-      if (g.alpha <= 0 || g.layer < 0 !== inTunnel || n >= tu.coop.roomMax) continue;
+      if (g.alpha <= 0 || g.layer < 0 !== inTunnel || n >= cap || nb >= cap) continue;
       const base = baseHeight(this.terrain, g.x, g.y, g.layer, lift);
-      // Ring on the road under the car.
-      Matrix.RotationYToRef(0, this.m);
-      this.m.setTranslationFromFloats(g.x, base + Z.props + 0.01, g.y);
-      this.m.copyToArray(this.ringM, 16 * n);
-      const rc = g.party ? this.party : (this.rings[g.color % this.rings.length] ?? this.rings[0]!);
-      this.ringC.set([rc[0], rc[1], rc[2], rc[3] * g.alpha], 4 * n);
-      n++;
+      if (g.ring !== false) {
+        // Ring on the road under the car.
+        Matrix.RotationYToRef(0, this.m);
+        this.m.setTranslationFromFloats(g.x, base + Z.props + 0.01, g.y);
+        this.m.copyToArray(this.ringM, 16 * n);
+        const rc = g.party ? this.party : (this.rings[g.color % this.rings.length] ?? this.rings[0]!);
+        this.ringC.set([rc[0], rc[1], rc[2], rc[3] * g.alpha], 4 * n);
+        n++;
+      }
       Matrix.RotationYToRef(-g.heading, this.m);
       this.m.setTranslationFromFloats(g.x, base + Z.car, g.y);
       const id = carIdValues[g.car] ?? '';
