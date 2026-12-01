@@ -3224,7 +3224,25 @@
       "day": 20788,
       "cars": 1
      },
-     "state": {}
+     "state": {
+      "cash": 0,
+      "earned": 0,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 0,
+       "base": 0,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 20788,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      }
+     }
     },
     {
      "action": {
@@ -3235,7 +3253,27 @@
       "day": 20788,
       "cars": 2
      },
-     "state": {}
+     "state": {
+      "cash": 10,
+      "earned": 10,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 10,
+       "base": 10,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 20788,
+       "total": 10,
+       "pairs": {
+        "meet:498921": 10
+       },
+       "duo": false
+      }
+     }
     },
     {
      "action": {
@@ -3246,7 +3284,28 @@
       "day": 20788,
       "cars": 4
      },
-     "state": {}
+     "state": {
+      "cash": 40,
+      "earned": 40,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 30,
+       "base": 30,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 20788,
+       "total": 40,
+       "pairs": {
+        "meet:498921": 10,
+        "meet:498922": 30
+       },
+       "duo": false
+      }
+     }
     },
     {
      "action": {
@@ -3257,7 +3316,29 @@
       "day": 20788,
       "cars": 24
      },
-     "state": {}
+     "state": {
+      "cash": 120,
+      "earned": 120,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 80,
+       "base": 80,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 20788,
+       "total": 120,
+       "pairs": {
+        "meet:498921": 10,
+        "meet:498922": 30,
+        "meet:498923": 80
+       },
+       "duo": false
+      }
+     }
     },
     {
      "action": {
@@ -3268,7 +3349,30 @@
       "day": 20788,
       "cars": 9
      },
-     "state": {}
+     "state": {
+      "cash": 200,
+      "earned": 200,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 80,
+       "base": 80,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 20788,
+       "total": 200,
+       "pairs": {
+        "meet:498921": 10,
+        "meet:498922": 30,
+        "meet:498923": 80,
+        "meet:498924": 80
+       },
+       "duo": false
+      }
+     }
     },
     {
      "action": {
@@ -3278,7 +3382,30 @@
       "peer": "bb01",
       "day": 20788
      },
-     "state": {}
+     "state": {
+      "cash": 200,
+      "earned": 200,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 0,
+       "base": 10,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 20788,
+       "total": 200,
+       "pairs": {
+        "meet:498921": 10,
+        "meet:498922": 30,
+        "meet:498923": 80,
+        "meet:498924": 80
+       },
+       "duo": false
+      }
+     }
     },
     {
      "action": {
@@ -3289,7 +3416,30 @@
       "day": 20788,
       "cars": 12
      },
-     "state": {}
+     "state": {
+      "cash": 200,
+      "earned": 200,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 0,
+       "base": 80,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 20788,
+       "total": 200,
+       "pairs": {
+        "meet:498921": 10,
+        "meet:498922": 30,
+        "meet:498923": 80,
+        "meet:498924": 80
+       },
+       "duo": false
+      }
+     }
     },
     {
      "action": {
@@ -3300,7 +3450,27 @@
       "day": 20789,
       "cars": 3
      },
-     "state": {}
+     "state": {
+      "cash": 220,
+      "earned": 220,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 20,
+       "base": 20,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 20789,
+       "total": 20,
+       "pairs": {
+        "meet:498946": 20
+       },
+       "duo": false
+      }
+     }
     }
    ],
    "result": null
@@ -3362,7 +3532,25 @@
       "day": 3,
       "cars": 5
      },
-     "state": {}
+     "state": {
+      "cash": 0,
+      "earned": 0,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 0,
+       "base": 0,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 3,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      }
+     }
     }
    ],
    "result": null
