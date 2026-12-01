@@ -1259,5 +1259,6 @@ coop:
   table_move_s: 90              # time for one move at one table, then the one to move loses (server)
   table_away_s: 60              # a player gone from a started table: wait this long, then forfeit (server)
   table_move_max: 16            # numbers in one Move (a draughts path is the longest)
+  table_resend_s: 3.0           # an own move not confirmed by then goes again (a lost frame), the server forwards it again (client)
   convoy_goal_m: 120.0          # a convoy arrives: both this close to the district centre …
   convoy_goal_s: 900            # … within this after Jedu (client)

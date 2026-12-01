@@ -212,6 +212,8 @@ const (
 	TableAwayS = 60
 	// numbers in one Move (a draughts path is the longest)
 	TableMoveMax = 16
+	// an own move not confirmed by then goes again (a lost frame), the server forwards it again (client)
+	TableResendS = 3.0
 	// a convoy arrives: both this close to the district centre …
 	ConvoyGoalM = 120.0
 	// … within this after Jedu (client)

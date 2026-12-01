@@ -222,7 +222,14 @@ func TestTableMovesAndMismatch(t *testing.T) {
 	if moveInOf(b.sink.take()) != nil {
 		t.Fatal("a move before the ack went through")
 	}
+	a.send(&pb.Move{Match: id, Ply: 1, A: []int32{21, 17}, Fp: 1001, Next: 2}) // resent: forwarded again
+	if mi := moveInOf(b.sink.take()); mi == nil || mi.Ply != 1 {
+		t.Fatalf("resent move: %v", mi)
+	}
 	b.send(&pb.MoveAck{Match: id, Ply: 1, Fp: 1001, Next: 2})
+	if p := peerOf(a.sink.take()); len(p) != 1 || p[0].State != pb.PeerState_PEER_PROGRESS || p[0].Step != 1 {
+		t.Fatalf("the mover should learn the ack: %v", p)
+	}
 	b.send(&pb.Move{Match: id, Ply: 2, A: []int32{9, 13}, Fp: 1002, Next: 1})
 	if mi := moveInOf(a.sink.take()); mi == nil || mi.Ply != 2 {
 		t.Fatalf("b's move: %v", mi)

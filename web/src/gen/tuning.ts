@@ -6370,6 +6370,8 @@ export class TuningCoop {
   tableAwayS: number;
   /** numbers in one Move (a draughts path is the longest) */
   tableMoveMax: number;
+  /** an own move not confirmed by then goes again (a lost frame), the server forwards it again (client) */
+  tableResendS: number;
   /** a convoy arrives: both this close to the district centre … */
   convoyGoalM: number;
   /** … within this after Jedu (client) */
@@ -6487,6 +6489,7 @@ export class TuningCoop {
     this.tableMoveS = r.i('table_move_s');
     this.tableAwayS = r.i('table_away_s');
     this.tableMoveMax = r.i('table_move_max');
+    this.tableResendS = r.d('table_resend_s');
     this.convoyGoalM = r.d('convoy_goal_m');
     this.convoyGoalS = r.i('convoy_goal_s');
   }
@@ -6604,6 +6607,7 @@ export class TuningCoop {
       table_move_s: this.tableMoveS,
       table_away_s: this.tableAwayS,
       table_move_max: this.tableMoveMax,
+      table_resend_s: this.tableResendS,
       convoy_goal_m: this.convoyGoalM,
       convoy_goal_s: this.convoyGoalS,
     };

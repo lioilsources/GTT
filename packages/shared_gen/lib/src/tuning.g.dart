@@ -6663,6 +6663,7 @@ class TuningCoop {
         tableMoveS = r.i('table_move_s'),
         tableAwayS = r.i('table_away_s'),
         tableMoveMax = r.i('table_move_max'),
+        tableResendS = r.d('table_resend_s'),
         convoyGoalM = r.d('convoy_goal_m'),
         convoyGoalS = r.i('convoy_goal_s');
 
@@ -6989,6 +6990,9 @@ class TuningCoop {
   /// numbers in one Move (a draughts path is the longest)
   int tableMoveMax;
 
+  /// an own move not confirmed by then goes again (a lost frame), the server forwards it again (client)
+  double tableResendS;
+
   /// a convoy arrives: both this close to the district centre …
   double convoyGoalM;
 
@@ -7107,6 +7111,7 @@ class TuningCoop {
         'table_move_s': tableMoveS,
         'table_away_s': tableAwayS,
         'table_move_max': tableMoveMax,
+        'table_resend_s': tableResendS,
         'convoy_goal_m': convoyGoalM,
         'convoy_goal_s': convoyGoalS,
       };

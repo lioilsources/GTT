@@ -512,7 +512,10 @@ tahu vlastní strany (`yourTurn`, jinak `coopTablePeerTurn`) a tahy druhé stran
   klient čísla převede na akci (`unmove`), použije `apply` a pošle `MoveAck{ply, fp, next}` se svým
   otiskem a místem na tahu (tah, který pravidla odmítnou, potvrdí s `fp` 0). Shoda `fp` i `next` =
   tah platí a na tahu je `next`; `next` 0 = `END_DONE`. Rozdíl = `END_MISMATCH`: partie je zrušená
-  bez odměn (`coopTableVoid`).
+  bez odměn (`coopTableVoid`). Po přijatém potvrzení server pošle tomu, kdo táhl, `MatchPeer{PEER_PROGRESS,
+  step = ply}`. Tah, který do `table_resend_s` potvrzení nemá (ztracený rámec, mez četnosti), klient
+  pošle znovu se stejným `ply`; server ho druhému přepošle znovu a ten potvrdí znovu (už použitý tah
+  se nepoužije podruhé).
 - **Hodiny tahu:** místo na tahu má `table_move_s` od potvrzení předchozího tahu (první tah od
   startu), jinak `END_TIMEOUT` s `loser` = místo na tahu (`coopTableTimeout`). Tah, který druhý
   připojený klient do `table_move_s` nepotvrdí, je `END_MISMATCH`. UI ukazuje

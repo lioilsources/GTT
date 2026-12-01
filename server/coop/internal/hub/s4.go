@@ -261,6 +261,12 @@ func (s *Session) move(mv *pb.Move, now time.Time) {
 	if m == nil {
 		return
 	}
+	// The same move again while it waits for the ack (the client resends after table_resend_s: a frame
+	// or the ack got lost): forward it again, the other seat acknowledges again.
+	if p := m.pending; p != nil && p.by == seat && int(mv.Ply) == len(m.moves) && slices.Equal(mv.A, m.moves[len(m.moves)-1]) {
+		h.toSeat(m, other(seat), &pb.ServerMsg{Body: &pb.ServerMsg_MoveIn{MoveIn: &pb.MoveIn{Match: m.id, Ply: mv.Ply, A: mv.A}}})
+		return
+	}
 	if m.mode != pb.MatchMode_MATCH_TABLE || !m.started() || m.turn != seat || m.pending != nil ||
 		int(mv.Ply) != len(m.moves)+1 || len(mv.A) == 0 || len(mv.A) > shared.TableMoveMax || mv.Next > 2 {
 		h.drop(DropMatch)
@@ -289,6 +295,8 @@ func (s *Session) moveAck(a *pb.MoveAck, now time.Time) {
 		return
 	}
 	m.pending, m.turn = nil, p.next
+	// the mover learns that its move holds (it stops resending): PEER_PROGRESS with step = ply
+	h.peerMsg(m, p.by, &pb.MatchPeer{State: pb.PeerState_PEER_PROGRESS, Step: a.Ply})
 	if m.turn == 0 {
 		h.endMatch(m, pb.EndReason_END_DONE, 0)
 		return
