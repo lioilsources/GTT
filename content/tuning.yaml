@@ -974,9 +974,12 @@ economy:
   coop_highfive: 10             # a high five (passing a person close, specs/coop.md v4)
   coop_convoy: 3                # each convoy_tick_s driving together
   coop_duo: 60                  # the first minigame played together today
-  coop_pair_cap: 60             # Spolu money from one person per day
+  coop_pair_cap: 120            # Spolu money from one person per day (S4: 60 → 120, else the first game together ate the cap)
   coop_day_cap: 200             # Spolu money per day in all
   coop_thanks: 5                # thanks for a sign, to both (specs/economy.md v3; within the pair and day caps)
+  coop_win: 30                  # S4 (economy.md v4): won a game together (head to head, at one table, sprint)
+  coop_team: 30                 # S4: team goal met (coop.duo_team_goal_stars), to both
+  coop_arrive: 30               # S4: a convoy reached its district together, to both
 # Loop glue (specs/loop.md): the "Play" context button at a spot without a route.
 loop:
   spot_radius_m: 22.0           # around the spot's parking point
@@ -1142,8 +1145,8 @@ models:
 # never here (C12). server/coop reads this block through metro gen (internal/shared).
 coop:
   enabled: true                 # a build without a server address has Spolu off anyway
-  protocol: 3                   # Hello.protocol of this client; 2 = S2, 3 = S3
-  protocol_min: 2               # the server refuses older clients (REFUSE_UPDATE); S3 messages are optional, so 2 still works
+  protocol: 4                   # Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4
+  protocol_min: 2               # the server refuses older clients (REFUSE_UPDATE); S3 and S4 messages are optional, so 2 still works
   send_hz: 8                    # own pose per second while moving
   idle_send_hz: 1               # … while standing still or paused
   interp_ms: 250                # peers are drawn this far in the past and interpolated
@@ -1247,3 +1250,15 @@ coop:
   traces_refresh_s: 120.0
   trace_alpha: 0.35             # a trace is a translucent car
   trace_pause_s: 3.0            # a trace replays in a loop with this pause
+  # ---- S4 (specs/coop.md v6 "Společné minihry": same task, one table, driving together)
+  table_games: [piskvorky, ctyri, reversi, dama, mlyn, sachy]  # perfect information: one game at one table (server and clients)
+  match_ready_s: 600            # a match not started by then (both at the spot) expires (server)
+  match_lead_ms: 3000           # both ready: the start is this far ahead in server time (sprint countdown ends there)
+  match_play_s: 900             # a started same-task match ends this long after the start (results so far count)
+  match_progress_s: 2.0         # own progress to the other at most this often (client)
+  table_move_s: 90              # time for one move at one table, then the one to move loses (server)
+  table_away_s: 60              # a player gone from a started table: wait this long, then forfeit (server)
+  table_move_max: 16            # numbers in one Move (a draughts path is the longest)
+  table_resend_s: 3.0           # an own move not confirmed by then goes again (a lost frame), the server forwards it again (client)
+  convoy_goal_m: 120.0          # a convoy arrives: both this close to the district centre …
+  convoy_goal_s: 900            # … within this after Jedu (client)

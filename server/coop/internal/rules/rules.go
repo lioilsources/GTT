@@ -377,3 +377,128 @@ func EncodeTrace(s []TraceSample) (x, y int32, heading uint32, layer int32, d []
 	}
 	return
 }
+
+// ---------- S4: one table (specs/coop.md v6 "Tah jako čísla", "Výsledek u stolu")
+
+// moveFields are the integer fields of a table game's action in Move.a order; "path" is the whole
+// draughts path (two squares or more).
+var moveFields = map[string][]string{
+	"piskvorky": {"cell"},
+	"ctyri":     {"col"},
+	"reversi":   {"cell"},
+	"dama":      {"path"},
+	"mlyn":      {"from", "to", "remove"},
+	"sachy":     {"from", "to"},
+}
+
+// SeatSide is the rules side of a seat: 1 (host) plays "player", 2 (guest) "ai".
+func SeatSide(seat int) string {
+	if seat == 2 {
+		return "ai"
+	}
+	return "player"
+}
+
+// MoveNumbers turns an action of a table game into the numbers of Move.a; ok false for an action
+// that is not a move (timeout, missing field, unknown game).
+func MoveNumbers(game string, action map[string]any) ([]int64, bool) {
+	fs, known := moveFields[game]
+	if !known {
+		return nil, false
+	}
+	var out []int64
+	for _, f := range fs {
+		v, has := action[f]
+		if !has {
+			return nil, false
+		}
+		if f == "path" {
+			p, isArr := v.([]any)
+			if !isArr || len(p) < 2 {
+				return nil, false
+			}
+			for _, x := range p {
+				n, isNum := intOf(x)
+				if !isNum {
+					return nil, false
+				}
+				out = append(out, n)
+			}
+			continue
+		}
+		n, isNum := intOf(v)
+		if !isNum {
+			return nil, false
+		}
+		out = append(out, n)
+	}
+	return out, true
+}
+
+// MoveAction is the action of Move.a played from a seat; ok false for a wrong count.
+func MoveAction(game string, a []int64, seat int) (map[string]any, bool) {
+	fs, known := moveFields[game]
+	if !known || (seat != 1 && seat != 2) {
+		return nil, false
+	}
+	act := map[string]any{"by": SeatSide(seat)}
+	if fs[0] == "path" {
+		if len(a) < 2 {
+			return nil, false
+		}
+		p := make([]any, len(a))
+		for i, x := range a {
+			p[i] = x
+		}
+		act["path"] = p
+		return act, true
+	}
+	if len(a) != len(fs) {
+		return nil, false
+	}
+	for i, f := range fs {
+		act[f] = a[i]
+	}
+	return act, true
+}
+
+func intOf(v any) (int64, bool) {
+	switch x := v.(type) {
+	case interface{ Int64() (int64, error) }:
+		n, err := x.Int64()
+		return n, err == nil
+	case int:
+		return int64(x), true
+	case int64:
+		return x, true
+	case float64:
+		return int64(x), x == float64(int64(x))
+	}
+	return 0, false
+}
+
+// TableOutcome is the end of a table game for one seat: end "done" takes the rules winner
+// ("player", "ai", "draw"); "left", "timeout", "forfeit" take the losing seat (0 = nobody: void);
+// "mismatch", "expired", "replaced" are void. Stars: win 3, draw 1, lose and void 0.
+func TableOutcome(seat int, end, winner string, loser int) (string, int) {
+	out := "void"
+	switch end {
+	case "done":
+		switch winner {
+		case "draw":
+			out = "draw"
+		case SeatSide(seat):
+			out = "win"
+		case "player", "ai":
+			out = "lose"
+		}
+	case "left", "timeout", "forfeit":
+		switch loser {
+		case seat:
+			out = "lose"
+		case 3 - seat:
+			out = "win"
+		}
+	}
+	return out, map[string]int{"win": 3, "draw": 1}[out]
+}

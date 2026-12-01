@@ -5114,7 +5114,10 @@ class TuningEconomy {
         coopDuo = r.i('coop_duo'),
         coopPairCap = r.i('coop_pair_cap'),
         coopDayCap = r.i('coop_day_cap'),
-        coopThanks = r.i('coop_thanks');
+        coopThanks = r.i('coop_thanks'),
+        coopWin = r.i('coop_win'),
+        coopTeam = r.i('coop_team'),
+        coopArrive = r.i('coop_arrive');
 
   /// game money before engine and star percentages
   int base;
@@ -5151,7 +5154,7 @@ class TuningEconomy {
   /// the first minigame played together today
   int coopDuo;
 
-  /// Spolu money from one person per day
+  /// Spolu money from one person per day (S4: 60 → 120, else the first game together ate the cap)
   int coopPairCap;
 
   /// Spolu money per day in all
@@ -5159,6 +5162,15 @@ class TuningEconomy {
 
   /// thanks for a sign, to both (specs/economy.md v3; within the pair and day caps)
   int coopThanks;
+
+  /// S4 (economy.md v4): won a game together (head to head, at one table, sprint)
+  int coopWin;
+
+  /// S4: team goal met (coop.duo_team_goal_stars), to both
+  int coopTeam;
+
+  /// S4: a convoy reached its district together, to both
+  int coopArrive;
 
   Map<String, Object> toJson() => {
         'base': base,
@@ -5176,6 +5188,9 @@ class TuningEconomy {
         'coop_pair_cap': coopPairCap,
         'coop_day_cap': coopDayCap,
         'coop_thanks': coopThanks,
+        'coop_win': coopWin,
+        'coop_team': coopTeam,
+        'coop_arrive': coopArrive,
       };
 }
 
@@ -6639,15 +6654,26 @@ class TuningCoop {
         tracesRangeM = r.d('traces_range_m'),
         tracesRefreshS = r.d('traces_refresh_s'),
         traceAlpha = r.d('trace_alpha'),
-        tracePauseS = r.d('trace_pause_s');
+        tracePauseS = r.d('trace_pause_s'),
+        tableGames = r.sl('table_games'),
+        matchReadyS = r.i('match_ready_s'),
+        matchLeadMs = r.i('match_lead_ms'),
+        matchPlayS = r.i('match_play_s'),
+        matchProgressS = r.d('match_progress_s'),
+        tableMoveS = r.i('table_move_s'),
+        tableAwayS = r.i('table_away_s'),
+        tableMoveMax = r.i('table_move_max'),
+        tableResendS = r.d('table_resend_s'),
+        convoyGoalM = r.d('convoy_goal_m'),
+        convoyGoalS = r.i('convoy_goal_s');
 
   /// a build without a server address has Spolu off anyway
   bool enabled;
 
-  /// Hello.protocol of this client; 2 = S2, 3 = S3
+  /// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4
   int protocol;
 
-  /// the server refuses older clients (REFUSE_UPDATE); S3 messages are optional, so 2 still works
+  /// the server refuses older clients (REFUSE_UPDATE); S3 and S4 messages are optional, so 2 still works
   int protocolMin;
 
   /// own pose per second while moving
@@ -6939,6 +6965,40 @@ class TuningCoop {
   /// a trace replays in a loop with this pause
   double tracePauseS;
 
+  /// ---- S4 (specs/coop.md v6 "Společné minihry": same task, one table, driving together)
+  /// perfect information: one game at one table (server and clients)
+  List<String> tableGames;
+
+  /// a match not started by then (both at the spot) expires (server)
+  int matchReadyS;
+
+  /// both ready: the start is this far ahead in server time (sprint countdown ends there)
+  int matchLeadMs;
+
+  /// a started same-task match ends this long after the start (results so far count)
+  int matchPlayS;
+
+  /// own progress to the other at most this often (client)
+  double matchProgressS;
+
+  /// time for one move at one table, then the one to move loses (server)
+  int tableMoveS;
+
+  /// a player gone from a started table: wait this long, then forfeit (server)
+  int tableAwayS;
+
+  /// numbers in one Move (a draughts path is the longest)
+  int tableMoveMax;
+
+  /// an own move not confirmed by then goes again (a lost frame), the server forwards it again (client)
+  double tableResendS;
+
+  /// a convoy arrives: both this close to the district centre …
+  double convoyGoalM;
+
+  /// … within this after Jedu (client)
+  int convoyGoalS;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'protocol': protocol,
@@ -7043,5 +7103,16 @@ class TuningCoop {
         'traces_refresh_s': tracesRefreshS,
         'trace_alpha': traceAlpha,
         'trace_pause_s': tracePauseS,
+        'table_games': tableGames,
+        'match_ready_s': matchReadyS,
+        'match_lead_ms': matchLeadMs,
+        'match_play_s': matchPlayS,
+        'match_progress_s': matchProgressS,
+        'table_move_s': tableMoveS,
+        'table_away_s': tableAwayS,
+        'table_move_max': tableMoveMax,
+        'table_resend_s': tableResendS,
+        'convoy_goal_m': convoyGoalM,
+        'convoy_goal_s': convoyGoalS,
       };
 }

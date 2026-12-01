@@ -170,7 +170,7 @@ func Metrics(h *hub.Hub) http.Handler {
 		runtime.ReadMemStats(&ms)
 		w.Header().Set("Content-Type", "text/plain; version=0.0.4")
 		st := &h.Stats
-		fmt.Fprintf(w, "coop_connections %d\ncoop_players %d\ncoop_rooms %d\n", st.Conns.Load(), st.Players.Load(), h.Rooms())
+		fmt.Fprintf(w, "coop_connections %d\ncoop_players %d\ncoop_rooms %d\ncoop_matches %d\n", st.Conns.Load(), st.Players.Load(), h.Rooms(), h.Matches())
 		fmt.Fprintf(w, "coop_msgs_in_total %d\ncoop_bytes_in_total %d\ncoop_msgs_out_total %d\ncoop_bytes_out_total %d\n",
 			st.MsgsIn.Load(), st.BytesIn.Load(), st.MsgsOut.Load(), st.BytesOut.Load())
 		for i := range st.Drops {

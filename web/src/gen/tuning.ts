@@ -4653,12 +4653,18 @@ export class TuningEconomy {
   coopConvoy: number;
   /** the first minigame played together today */
   coopDuo: number;
-  /** Spolu money from one person per day */
+  /** Spolu money from one person per day (S4: 60 → 120, else the first game together ate the cap) */
   coopPairCap: number;
   /** Spolu money per day in all */
   coopDayCap: number;
   /** thanks for a sign, to both (specs/economy.md v3; within the pair and day caps) */
   coopThanks: number;
+  /** S4 (economy.md v4): won a game together (head to head, at one table, sprint) */
+  coopWin: number;
+  /** S4: team goal met (coop.duo_team_goal_stars), to both */
+  coopTeam: number;
+  /** S4: a convoy reached its district together, to both */
+  coopArrive: number;
 
   constructor(r: R) {
     this.base = r.i('base');
@@ -4676,6 +4682,9 @@ export class TuningEconomy {
     this.coopPairCap = r.i('coop_pair_cap');
     this.coopDayCap = r.i('coop_day_cap');
     this.coopThanks = r.i('coop_thanks');
+    this.coopWin = r.i('coop_win');
+    this.coopTeam = r.i('coop_team');
+    this.coopArrive = r.i('coop_arrive');
   }
 
   toJson(): Record<string, unknown> {
@@ -4695,6 +4704,9 @@ export class TuningEconomy {
       coop_pair_cap: this.coopPairCap,
       coop_day_cap: this.coopDayCap,
       coop_thanks: this.coopThanks,
+      coop_win: this.coopWin,
+      coop_team: this.coopTeam,
+      coop_arrive: this.coopArrive,
     };
   }
 }
@@ -6140,9 +6152,9 @@ export class TuningModels {
 export class TuningCoop {
   /** a build without a server address has Spolu off anyway */
   enabled: boolean;
-  /** Hello.protocol of this client; 2 = S2, 3 = S3 */
+  /** Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4 */
   protocol: number;
-  /** the server refuses older clients (REFUSE_UPDATE); S3 messages are optional, so 2 still works */
+  /** the server refuses older clients (REFUSE_UPDATE); S3 and S4 messages are optional, so 2 still works */
   protocolMin: number;
   /** own pose per second while moving */
   sendHz: number;
@@ -6339,6 +6351,31 @@ export class TuningCoop {
   traceAlpha: number;
   /** a trace replays in a loop with this pause */
   tracePauseS: number;
+  /**
+   * ---- S4 (specs/coop.md v6 "Společné minihry": same task, one table, driving together)
+   * perfect information: one game at one table (server and clients)
+   */
+  tableGames: string[];
+  /** a match not started by then (both at the spot) expires (server) */
+  matchReadyS: number;
+  /** both ready: the start is this far ahead in server time (sprint countdown ends there) */
+  matchLeadMs: number;
+  /** a started same-task match ends this long after the start (results so far count) */
+  matchPlayS: number;
+  /** own progress to the other at most this often (client) */
+  matchProgressS: number;
+  /** time for one move at one table, then the one to move loses (server) */
+  tableMoveS: number;
+  /** a player gone from a started table: wait this long, then forfeit (server) */
+  tableAwayS: number;
+  /** numbers in one Move (a draughts path is the longest) */
+  tableMoveMax: number;
+  /** an own move not confirmed by then goes again (a lost frame), the server forwards it again (client) */
+  tableResendS: number;
+  /** a convoy arrives: both this close to the district centre … */
+  convoyGoalM: number;
+  /** … within this after Jedu (client) */
+  convoyGoalS: number;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
@@ -6444,6 +6481,17 @@ export class TuningCoop {
     this.tracesRefreshS = r.d('traces_refresh_s');
     this.traceAlpha = r.d('trace_alpha');
     this.tracePauseS = r.d('trace_pause_s');
+    this.tableGames = r.sl('table_games');
+    this.matchReadyS = r.i('match_ready_s');
+    this.matchLeadMs = r.i('match_lead_ms');
+    this.matchPlayS = r.i('match_play_s');
+    this.matchProgressS = r.d('match_progress_s');
+    this.tableMoveS = r.i('table_move_s');
+    this.tableAwayS = r.i('table_away_s');
+    this.tableMoveMax = r.i('table_move_max');
+    this.tableResendS = r.d('table_resend_s');
+    this.convoyGoalM = r.d('convoy_goal_m');
+    this.convoyGoalS = r.i('convoy_goal_s');
   }
 
   toJson(): Record<string, unknown> {
@@ -6551,6 +6599,17 @@ export class TuningCoop {
       traces_refresh_s: this.tracesRefreshS,
       trace_alpha: this.traceAlpha,
       trace_pause_s: this.tracePauseS,
+      table_games: this.tableGames,
+      match_ready_s: this.matchReadyS,
+      match_lead_ms: this.matchLeadMs,
+      match_play_s: this.matchPlayS,
+      match_progress_s: this.matchProgressS,
+      table_move_s: this.tableMoveS,
+      table_away_s: this.tableAwayS,
+      table_move_max: this.tableMoveMax,
+      table_resend_s: this.tableResendS,
+      convoy_goal_m: this.convoyGoalM,
+      convoy_goal_s: this.convoyGoalS,
     };
   }
 }

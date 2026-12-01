@@ -212,6 +212,29 @@ class NoteKind extends $pb.ProtobufEnum {
   const NoteKind._(super.value, super.name);
 }
 
+/// How two people play a minigame together.
+class MatchMode extends $pb.ProtobufEnum {
+  static const MatchMode MATCH_VERSUS =
+      MatchMode._(0, _omitEnumNames ? '' : 'MATCH_VERSUS');
+  static const MatchMode MATCH_TEAM =
+      MatchMode._(1, _omitEnumNames ? '' : 'MATCH_TEAM');
+  static const MatchMode MATCH_TABLE =
+      MatchMode._(2, _omitEnumNames ? '' : 'MATCH_TABLE');
+
+  static const $core.List<MatchMode> values = <MatchMode>[
+    MATCH_VERSUS,
+    MATCH_TEAM,
+    MATCH_TABLE,
+  ];
+
+  static final $core.List<MatchMode?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 2);
+  static MatchMode? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const MatchMode._(super.value, super.name);
+}
+
 class RefuseReason extends $pb.ProtobufEnum {
   static const RefuseReason REFUSE_NONE =
       RefuseReason._(0, _omitEnumNames ? '' : 'REFUSE_NONE');
@@ -244,6 +267,74 @@ class RefuseReason extends $pb.ProtobufEnum {
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
   const RefuseReason._(super.value, super.name);
+}
+
+class PeerState extends $pb.ProtobufEnum {
+  static const PeerState PEER_NONE =
+      PeerState._(0, _omitEnumNames ? '' : 'PEER_NONE');
+  static const PeerState PEER_READY =
+      PeerState._(1, _omitEnumNames ? '' : 'PEER_READY');
+  static const PeerState PEER_PROGRESS =
+      PeerState._(2, _omitEnumNames ? '' : 'PEER_PROGRESS');
+  static const PeerState PEER_DONE =
+      PeerState._(3, _omitEnumNames ? '' : 'PEER_DONE');
+  static const PeerState PEER_AWAY =
+      PeerState._(4, _omitEnumNames ? '' : 'PEER_AWAY');
+  static const PeerState PEER_BACK =
+      PeerState._(5, _omitEnumNames ? '' : 'PEER_BACK');
+
+  static const $core.List<PeerState> values = <PeerState>[
+    PEER_NONE,
+    PEER_READY,
+    PEER_PROGRESS,
+    PEER_DONE,
+    PEER_AWAY,
+    PEER_BACK,
+  ];
+
+  static final $core.List<PeerState?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 5);
+  static PeerState? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const PeerState._(super.value, super.name);
+}
+
+class EndReason extends $pb.ProtobufEnum {
+  static const EndReason END_NONE =
+      EndReason._(0, _omitEnumNames ? '' : 'END_NONE');
+  static const EndReason END_DONE =
+      EndReason._(1, _omitEnumNames ? '' : 'END_DONE');
+  static const EndReason END_LEFT =
+      EndReason._(2, _omitEnumNames ? '' : 'END_LEFT');
+  static const EndReason END_EXPIRED =
+      EndReason._(3, _omitEnumNames ? '' : 'END_EXPIRED');
+  static const EndReason END_MISMATCH =
+      EndReason._(4, _omitEnumNames ? '' : 'END_MISMATCH');
+  static const EndReason END_TIMEOUT =
+      EndReason._(5, _omitEnumNames ? '' : 'END_TIMEOUT');
+  static const EndReason END_FORFEIT =
+      EndReason._(6, _omitEnumNames ? '' : 'END_FORFEIT');
+  static const EndReason END_REPLACED =
+      EndReason._(7, _omitEnumNames ? '' : 'END_REPLACED');
+
+  static const $core.List<EndReason> values = <EndReason>[
+    END_NONE,
+    END_DONE,
+    END_LEFT,
+    END_EXPIRED,
+    END_MISMATCH,
+    END_TIMEOUT,
+    END_FORFEIT,
+    END_REPLACED,
+  ];
+
+  static final $core.List<EndReason?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 7);
+  static EndReason? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const EndReason._(super.value, super.name);
 }
 
 const $core.bool _omitEnumNames =

@@ -45,11 +45,12 @@ const (
 	DropSignal
 	DropRange
 	DropOrder
-	DropSoon // S3: a result, sign or query sooner than its tuning interval
+	DropSoon  // S3: a result, sign or query sooner than its tuning interval
+	DropMatch // S4: a match message that does not fit the match (seat, ply, state)
 	nDrops
 )
 
-var dropNames = [nDrops]string{"size", "rate", "parse", "bounds", "speed", "seq", "signal", "range", "order", "soon"}
+var dropNames = [nDrops]string{"size", "rate", "parse", "bounds", "speed", "seq", "signal", "range", "order", "soon", "match"}
 
 // DropName is the metric label of a drop reason.
 func DropName(i int) string { return dropNames[i] }
@@ -73,6 +74,7 @@ type Hub struct {
 	online map[string]*Session
 	byIP   map[string]int
 	tick   uint64
+	s4     s4hub
 }
 
 type room struct {
@@ -83,7 +85,8 @@ type room struct {
 
 // New makes a hub. rnd supplies party codes (crypto/rand.Reader in the server).
 func New(st *store.Store, rnd io.Reader, log *slog.Logger) *Hub {
-	return &Hub{store: st, rand: rnd, log: log, rooms: map[uint32][]*room{}, online: map[string]*Session{}, byIP: map[string]int{}}
+	return &Hub{store: st, rand: rnd, log: log, rooms: map[uint32][]*room{}, online: map[string]*Session{}, byIP: map[string]int{},
+		s4: s4hub{matches: map[uint32]*match{}, of: map[string]*match{}}}
 }
 
 // Session is one connection.
@@ -117,6 +120,7 @@ type Session struct {
 	lastSignal time.Time
 	district   uint32 // Where.district (v4), only for contacts
 	s3         s3state
+	protocol   uint32 // Hello.protocol (S4 messages go only to protocol 4 and later)
 }
 
 // Open registers a connection from ip.
@@ -224,6 +228,9 @@ func (s *Session) Handle(b []byte, now time.Time) {
 		}
 		if body.Block.On {
 			s.blocked[string(body.Block.Id)] = true
+			if m := h.s4.of[string(s.id)]; m != nil && m.seatOf(string(body.Block.Id)) != 0 {
+				h.endMatch(m, pb.EndReason_END_LEFT, 0) // a block ends a game together (S4)
+			}
 			if err := h.store.RemoveContact(s.id, body.Block.Id); err != nil {
 				h.log.Error("block", "err", err)
 			}
@@ -271,6 +278,20 @@ func (s *Session) Handle(b []byte, now time.Time) {
 		s.sendTraces(now)
 	case *pb.ClientMsg_TraceClear:
 		s.traceClear()
+	case *pb.ClientMsg_MatchNew:
+		s.matchNew(body.MatchNew, now)
+	case *pb.ClientMsg_MatchReady:
+		s.matchReady(body.MatchReady, now)
+	case *pb.ClientMsg_MatchProgress:
+		s.matchProgress(body.MatchProgress)
+	case *pb.ClientMsg_MatchDone:
+		s.matchDone(body.MatchDone, now)
+	case *pb.ClientMsg_MatchLeave:
+		s.matchLeave(body.MatchLeave, now)
+	case *pb.ClientMsg_Move:
+		s.move(body.Move, now)
+	case *pb.ClientMsg_MoveAck:
+		s.moveAck(body.MoveAck, now)
 	case *pb.ClientMsg_Where:
 		if s.room == nil || int(body.Where.District) > len(shared.Cities[s.room.city].Districts) {
 			h.drop(DropRange)
@@ -333,6 +354,7 @@ func (s *Session) handleHello(m *pb.Hello, now time.Time) {
 	}
 	s.hello = true
 	s.id = m.Id
+	s.protocol = m.Protocol
 	s.name = &pb.Name{Adj: p.Name.Adj, Noun: p.Name.Noun, Num: p.Name.Num}
 	s.look = m.Look
 	h.online[string(m.Id)] = s
@@ -355,6 +377,7 @@ func (s *Session) Close(now time.Time) {
 		if h.online[string(s.id)] == s {
 			delete(h.online, string(s.id))
 			h.Stats.Players.Add(-1)
+			s.matchAway(now) // a replaced session (same id again) is no absence
 		}
 		if err := h.store.Seen(s.id, now); err != nil {
 			h.log.Error("seen", "err", err)
@@ -425,7 +448,7 @@ func (s *Session) join(j *pb.Join, now time.Time) {
 		}
 	}
 	s.leave()
-	r := h.pick(j.City, s.party)
+	r := h.pick(j.City, s.party, s.matchRoom(j.City))
 	s.room = r
 	s.slot = freeSlot(r)
 	s.color = freeColor(r)
@@ -442,10 +465,15 @@ func (s *Session) join(j *pb.Join, now time.Time) {
 	s.send(&pb.ServerMsg{Body: &pb.ServerMsg_Room{Room: &pb.Room{City: r.city, Instance: r.instance, Slot: s.slot, Peers: peers, Party: []byte(s.party)}}})
 	s.announce()
 	s.deliverThanks()
+	s.matchBack(now)
 }
 
-// pick: an instance with a party member and room, else the fullest with room, else a new one.
-func (h *Hub) pick(city uint32, party string) *room {
+// pick: the instance of the match opponent (S4) or with a party member and room, else the fullest
+// with room, else a new one.
+func (h *Hub) pick(city uint32, party string, prefer *room) *room {
+	if prefer != nil && len(prefer.members) < shared.RoomMax {
+		return prefer
+	}
 	var best *room
 	for _, r := range h.rooms[city] {
 		if len(r.members) >= shared.RoomMax {
@@ -592,6 +620,12 @@ func (s *Session) signal(sig *pb.Signal, now time.Time) {
 		return
 	}
 	if !thingOK(sig.Kind, sig.Thing, int(s.room.city)) {
+		h.drop(DropRange)
+		return
+	}
+	// v6: a mode only on INVITE_GAME, a table only for a table game
+	if _, known := pb.MatchMode_name[int32(sig.Mode)]; !known || (sig.Mode != pb.MatchMode_MATCH_VERSUS && sig.Kind != pb.SignalKind_SIGNAL_INVITE_GAME) ||
+		(sig.Mode == pb.MatchMode_MATCH_TABLE && !isTable(uint32(shared.Cities[s.room.city].Spots[sig.Thing.Index].Minigame))) {
 		h.drop(DropRange)
 		return
 	}
@@ -750,6 +784,7 @@ func (h *Hub) Tick(now time.Time) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	h.tick++
+	h.matchTick(now)
 	farEvery := uint64(max(1, shared.SendHz/shared.FarHz))
 	var cs []cand
 	for _, list := range h.rooms {

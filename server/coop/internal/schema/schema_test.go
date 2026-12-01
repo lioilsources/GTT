@@ -25,6 +25,7 @@ var bytesFields = map[protoreflect.FullName]int{
 	"coop.Note.id":         16,
 	"coop.Thank.id":        16,
 	"coop.Trace.id":        16,
+	"coop.Match.peer":      16, // protocol 4 (S4)
 }
 
 // C4: no field of the protocol can carry text from a player. There is no string field at all,

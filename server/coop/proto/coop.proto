@@ -1,4 +1,4 @@
-// Spolu (specs/coop.md v5, protocol 3): the messages of one WebSocket between a client and server/coop.
+// Spolu (specs/coop.md v6, protocol 4): the messages of one WebSocket between a client and server/coop.
 //
 // Every WebSocket frame is one binary ClientMsg (client → server) or ServerMsg (server → client).
 // Coordinates are local metres from the city origin (y north) stored as decimetres, like citypack.
@@ -37,6 +37,13 @@ message ClientMsg {
     TracePart trace_part = 20;
     TracesGet traces_get = 21;
     TraceClear trace_clear = 22;
+    MatchNew match_new = 23;       // protocol 4 (S4)
+    MatchReady match_ready = 24;
+    MatchProgress match_progress = 25;
+    MatchDone match_done = 26;
+    MatchLeave match_leave = 27;
+    Move move = 28;
+    MoveAck move_ack = 29;
   }
 }
 
@@ -97,6 +104,7 @@ message Signal {
   SignalKind kind = 1;
   uint32 to = 2;
   Thing thing = 3;
+  MatchMode mode = 4;  // protocol 4: INVITE_GAME, how to play together (0 = head to head)
 }
 
 // A thing of the game a signal points at. index is into the list of the kind in the current city.
@@ -249,6 +257,68 @@ message TracesGet {}
 // The traces switch went off: the server deletes the own traces and forgets the current one.
 message TraceClear {}
 
+// ---------- client → server, protocol 4 (S4: games together, specs/coop.md v6)
+
+// How two people play a minigame together.
+enum MatchMode {
+  MATCH_VERSUS = 0;  // same task (seed, level), each own game, more stars wins
+  MATCH_TEAM = 1;    // same task, stars add up, a bonus for both at the goal
+  MATCH_TABLE = 2;   // one game at one table (coop.table_games): host = player, guest = ai
+}
+
+// After ACCEPT of INVITE_GAME the inviter opens a match with the one who accepted.
+message MatchNew {
+  uint32 to = 1;      // peer slot in the own room
+  MatchMode mode = 2;
+  uint32 spot = 3;    // spots.yaml order; the spot's own minigame
+  uint32 level = 4;   // difficulty 1..5 (the inviter's)
+}
+
+// The own car is at the spot (or the game is set up): the other sees "waiting for you".
+message MatchReady {
+  uint32 match = 1;
+  uint32 fp = 2;      // MATCH_TABLE: fingerprint of the initial state (same config and seed), else 0
+}
+
+// Live progress of the own game (same task), at most every coop.match_progress_s.
+message MatchProgress {
+  uint32 match = 1;
+  uint32 step = 2;    // the game's own counter (sprint: checkpoints passed), else seconds played
+  sint32 score = 3;
+}
+
+// The own result of a same-task match (MinigameResult).
+message MatchDone {
+  uint32 match = 1;
+  uint32 stars = 2;
+  sint32 score = 3;
+  uint32 ms = 4;
+  bool aborted = 5;
+}
+
+// Leave a match (not started: cancel; at a table: give up and lose; same task: as aborted).
+message MatchLeave {
+  uint32 match = 1;
+}
+
+// One move at a table: the action as numbers (specs/coop.md v6 "Tah jako čísla") and the
+// fingerprint of the state after it. next = seat to move after it (1 host, 2 guest, 0 game over).
+message Move {
+  uint32 match = 1;
+  uint32 ply = 2;           // 1, 2, …
+  repeated sint32 a = 3;
+  uint32 fp = 4;
+  uint32 next = 5;
+}
+
+// The other seat applied the move: its fingerprint and next seat must equal the mover's.
+message MoveAck {
+  uint32 match = 1;
+  uint32 ply = 2;
+  uint32 fp = 3;
+  uint32 next = 4;
+}
+
 // ---------- server → client
 
 message ServerMsg {
@@ -270,6 +340,11 @@ message ServerMsg {
     Notes notes = 15;
     Thanks thanks = 16;
     Traces traces = 17;
+    Match match = 18;                 // protocol 4 (S4)
+    MatchPeer match_peer = 19;
+    MatchGo match_go = 20;
+    MoveIn move_in = 21;
+    MatchEnd match_end = 22;
   }
 }
 
@@ -455,4 +530,71 @@ message Trace {
 
 message Traces {
   repeated Trace list = 1;
+}
+
+// ---------- server → client, protocol 4 (S4)
+
+// A match opened, or sent again after a reconnect (start_ms and moves tell where it is).
+message Match {
+  uint32 match = 1;
+  MatchMode mode = 2;
+  uint32 spot = 3;
+  uint32 game = 4;          // catalog index of the spot's minigame
+  uint32 seed = 5;          // drawn by the server: the same task for both
+  uint32 level = 6;
+  uint32 seat = 7;          // own seat: 1 host (who invited, rules side player), 2 guest (side ai)
+  bytes peer = 8;           // 16 bytes, the other player
+  Name peer_name = 9;
+  uint64 start_ms = 10;     // server time of the start, 0 = not started
+  repeated sint32 moves = 11; // MATCH_TABLE: every move so far, each as its length then its numbers
+  bool peer_ready = 12;     // the other is at the spot already
+}
+
+enum PeerState {
+  PEER_NONE = 0;
+  PEER_READY = 1;     // at the spot, waiting
+  PEER_PROGRESS = 2;  // step, score
+  PEER_DONE = 3;      // stars, score, ms, aborted
+  PEER_AWAY = 4;      // connection lost (a table waits coop.table_away_s)
+  PEER_BACK = 5;
+}
+
+message MatchPeer {
+  uint32 match = 1;
+  PeerState state = 2;
+  uint32 step = 3;
+  sint32 score = 4;
+  uint32 stars = 5;
+  uint32 ms = 6;
+  bool aborted = 7;
+}
+
+// Both ready: start at start_ms (server time).
+message MatchGo {
+  uint32 match = 1;
+  uint64 start_ms = 2;
+}
+
+// The other seat's move (answer with MoveAck).
+message MoveIn {
+  uint32 match = 1;
+  uint32 ply = 2;
+  repeated sint32 a = 3;
+}
+
+enum EndReason {
+  END_NONE = 0;
+  END_DONE = 1;      // both results in, or the table game is over by its rules
+  END_LEFT = 2;      // loser left (0: cancelled before the start)
+  END_EXPIRED = 3;   // not started within match_ready_s, or not done within match_play_s
+  END_MISMATCH = 4;  // fingerprints differ: the game is void, no rewards
+  END_TIMEOUT = 5;   // loser did not move within table_move_s
+  END_FORFEIT = 6;   // loser was away longer than table_away_s
+  END_REPLACED = 7;  // a new match of one of the two replaced this one
+}
+
+message MatchEnd {
+  uint32 match = 1;
+  EndReason reason = 2;
+  uint32 loser = 3;  // seat, 0 = nobody
 }

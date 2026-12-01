@@ -7,9 +7,9 @@ package shared
 const (
 	// a build without a server address has Spolu off anyway
 	Enabled = true
-	// Hello.protocol of this client; 2 = S2, 3 = S3
-	Protocol = 3
-	// the server refuses older clients (REFUSE_UPDATE); S3 messages are optional, so 2 still works
+	// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4
+	Protocol = 4
+	// the server refuses older clients (REFUSE_UPDATE); S3 and S4 messages are optional, so 2 still works
 	ProtocolMin = 2
 	// own pose per second while moving
 	SendHz = 8
@@ -198,7 +198,30 @@ const (
 	TraceAlpha = 0.35
 	// a trace replays in a loop with this pause
 	TracePauseS = 3.0
+	// a match not started by then (both at the spot) expires (server)
+	MatchReadyS = 600
+	// both ready: the start is this far ahead in server time (sprint countdown ends there)
+	MatchLeadMs = 3000
+	// a started same-task match ends this long after the start (results so far count)
+	MatchPlayS = 900
+	// own progress to the other at most this often (client)
+	MatchProgressS = 2.0
+	// time for one move at one table, then the one to move loses (server)
+	TableMoveS = 90
+	// a player gone from a started table: wait this long, then forfeit (server)
+	TableAwayS = 60
+	// numbers in one Move (a draughts path is the longest)
+	TableMoveMax = 16
+	// an own move not confirmed by then goes again (a lost frame), the server forwards it again (client)
+	TableResendS = 3.0
+	// a convoy arrives: both this close to the district centre …
+	ConvoyGoalM = 120.0
+	// … within this after Jedu (client)
+	ConvoyGoalS = 900
 )
+
+// TableGames: coop.table_games.
+var TableGames = []string{"piskvorky", "ctyri", "reversi", "dama", "mlyn", "sachy"}
 
 // Cities in CityId order; Join.city and the vectors index this list.
 var Cities = []City{

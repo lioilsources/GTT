@@ -17,16 +17,23 @@ s díky (`NotePut`, `NotesGet`, `NoteThank`, `NoteDel` → `Notes`, `Thanks`), s
 nepovinné: server se nasazuje první a stará karta webu hraje dál, pak se sloučí web. Schéma SQLite
 jen přibylo (`note_thanks`, `counters`, indexy), test otevírá databázi S2 a data zůstávají.
 
+**Protokol 4 (S4, `specs/coop.md` v6):** společné minihry. Zápas (`MatchNew` → `Match`, `MatchReady`
+→ `MatchPeer`/`MatchGo`, `MatchProgress`, `MatchDone`, `MatchLeave` → `MatchEnd`) a tahy u jednoho stolu
+(`Move` → `MoveIn`, `MoveAck`; server porovná otisky stavu, hlídá hodiny tahu a při odpojení čeká
+`table_away_s`, pak kontumace). Zápasy jsou jen v paměti (`internal/hub/s4.go`), databáze se nemění.
+Server bere protokoly 2–4 (`coop.protocol_min` 2), zápas otevře jen dvěma klientům protokolu 4:
+server se nasazuje první, web po něm.
+
 ## Co v něm je
 
 | Cesta | Co |
 |---|---|
 | `server/coop/proto/coop.proto` | zprávy (zdroj pro `metro gen`: Go, Dart, TS) |
 | `internal/pb`, `internal/shared` | generuje `metro gen`, needitovat (tuning `coop`, města, seznamy, počty slov) |
-| `internal/rules` | P0: PRNG, FNV-1a, město dne, sraz, výsledek dua, otisk stavu |
+| `internal/rules` | P0: PRNG, FNV-1a, město dne, sraz, výsledek dua, otisk stavu, tah jako čísla, výsledek u stolu |
 | `internal/vectors`, `cmd/coopvectors` | `vectors/coop.json` a jeho přehrání |
 | `internal/schema` | test C4 (žádné textové pole) a délky polí `bytes` |
-| `internal/hub` | místnosti, polohy do okruhu, signály, parta, meze; bez sítě a bez hodin |
+| `internal/hub` | místnosti, polohy do okruhu, signály, parta, meze, zápasy a stůl (S4); bez sítě a bez hodin |
 | `internal/store` | SQLite (`modernc.org/sqlite`, bez cgo), lhůty a mazání; schéma jen dopředu (`CREATE TABLE IF NOT EXISTS`) |
 | `internal/web` | HTTP a WebSocket (`github.com/coder/websocket`), `/metrics` |
 | `internal/clock` | jediné místo se skutečnými hodinami; testy mají `Fake` |
@@ -142,7 +149,8 @@ a poslední poloha jen vzájemným kontaktům), signály (čísla šablon, neukl
 členy, kontakty a čekající souhlasy (S2; souhlas se sám smaže po `keep_challenge_days`),
 od S3 výsledky miniher se jménem (rekord spotu za den a výzvy týden, rekord místa do smazání
 profilu), cedulky a díky za ně (týden) a stopy (posledních `trace_s` jízdy, 72 h od posledního
-vzorku; vypínač v Nastavení je smaže hned). Blokování server neukládá (drží ho klient a posílá po
+vzorku; vypínač v Nastavení je smaže hned), od S4 zápasy společných her (seed, výsledky, tahy
+u stolu) jen v paměti po dobu zápasu, nic z nich se neukládá. Blokování server neukládá (drží ho klient a posílá po
 připojení). IP adresu vidí Cloudflare a server (počítá spojení z jedné adresy), do databáze
 se neukládá. Lhůty z `content/tuning.yaml` → `coop.keep_*`: stopy 72 h, cedulky a výzvy týden,
 profil rok od posledního spojení; dotazy berou jen živé řádky a server prošlé maže sám každou

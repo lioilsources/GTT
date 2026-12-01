@@ -1,7 +1,7 @@
 # Spolu – hraní s dalšími lidmi
 
-**version: 5** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
-otisk stavu, kód party, odznaky Lidí, pořadí rekordů, vzorky stopy (`vectors/coop.json`) · P1 prokládání poloh cizích aut
+**version: 6** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
+otisk stavu, kód party, odznaky Lidí, pořadí rekordů, vzorky stopy, tah jako čísla, výsledek u stolu (`vectors/coop.json`) · P1 prokládání poloh cizích aut
 (`scenarios/coop/`) · P2 duch, kroužek, jmenovka, šipky, tečky na mapě, kolo signálů, pozvánky,
 parta, kontakty, plácnutí, konvoj, stránka Lidé, výzvy ve feedu, cedulky, stopy · plán `Prompts/07-METROPOLE_COOP_PLAN.md`
 (rozhodnutí C1–C13, defaulty K1–K10) · milník M8 · parita F-086…F-091 · v2 (S1): klient W
@@ -10,7 +10,10 @@ peeři po `far_hz`); v4 (S2): protokol 2 (kontakty, opuštění party, čtvrť p
 `Room.party`), kapitola „Signály, parta a kontakty (S2)“, odměny přes `specs/economy.md` v2,
 ops `partyCode` a `badges`; zprávy v1 se kódují beze změny; v5 (S3): protokol 3 (rekordy a výzvy,
 cedulky s díky, stopy), `coop.protocol_min` 2 (server bere i protokol 2), kapitola „Město žije
-i o samotě (S3)“, dík za cedulku přes `specs/economy.md` v3, ops `beats` a `trace`
+i o samotě (S3)“, dík za cedulku přes `specs/economy.md` v3, ops `beats` a `trace`; v6 (S4): protokol 4
+(společné hry: stejné zadání, u jednoho stolu, sprint a konvoj ve dvou), `coop.protocol_min` dál 2,
+kapitola „Společné minihry (S4)“, kontrakt miniher v2 (`specs/minigames/README.md`, místo u stolu),
+odměny přes `specs/economy.md` v4, ops `move`, `unmove` a `table`, `Signal.mode`
 
 ## Účel
 Ve městě jezdí další lidé. Hráč je vidí, dá jim signál bez psaní, pozve je na minihru a potká je
@@ -27,10 +30,11 @@ build bez adresy má Spolu vypnuté.
   (`packages/shared_gen/lib/coop_pb.dart`) a TypeScript (`web/src/gen/pb/coop_pb.ts`).
 - Klient se připojí až po prvním vykresleném snímku, nikdy dřív. Při výpadku zkouší znovu po
   `reconnect_min_s`, prodleva se zdvojuje do `reconnect_max_s`; hra mezitím jede dál.
-- První zpráva je `Hello` do `hello_timeout_s`. `Hello.protocol` = `coop.protocol` (v5: 3). Protokol
-  starší než `coop.protocol_min` (v5: 2) dostane `Refused{REFUSE_UPDATE}` a spojení se zavře: klient
-  vypne Spolu do dalšího spuštění a ukáže `coopUpdate`. Zprávy protokolu 3 jsou nepovinné, takže
-  klient protokolu 2 se serverem v5 hraje dál (server a web se tak dají nasadit v libovolném pořadí). Server odpoví `Welcome` s časem serveru (`server_ms`) a jménem.
+- První zpráva je `Hello` do `hello_timeout_s`. `Hello.protocol` = `coop.protocol` (v6: 4). Protokol
+  starší než `coop.protocol_min` (v6: 2) dostane `Refused{REFUSE_UPDATE}` a spojení se zavře: klient
+  vypne Spolu do dalšího spuštění a ukáže `coopUpdate`. Zprávy protokolů 3 a 4 jsou nepovinné, takže
+  klient protokolu 2 nebo 3 se serverem v6 hraje dál (společnou hru server otevře jen dvěma klientům
+  protokolu 4) (server a web se tak dají nasadit v libovolném pořadí). Server odpoví `Welcome` s časem serveru (`server_ms`) a jménem.
 - Klient posílá `Ping` každých `ping_s`; bez jakékoli zprávy po `idle_timeout_s` server spojení
   zavře.
 - Pomocné koncové body (bez WebSocketu): `GET /v1/cities` (JSON s počty lidí po městech, město
@@ -68,7 +72,7 @@ Přidat položku na konec seznamu je zpětně slučitelné; změnit pořadí zna
 V `coop.proto` není žádné pole `string`, žádná mapa ani `Any`. Pole `bytes` jsou jen id a klíče
 pevné délky (`Hello.id` 16, `Hello.key` 32, `Join.party` 6, `Block.id` 16, `PeerJoin.id` 16,
 `PartyCode.code` 6, v4: `Room.party` 6, `Contact.id` 16, `ContactOffer.id` 16, `ContactInfo.id` 16, v5: `Best.id`,
-`Note.id`, `Thank.id`, `Trace.id` 16); server jiné délky zahodí. Cedulka je číslo šablony a věc ze
+`Note.id`, `Thank.id`, `Trace.id` 16, v6: `Match.peer` 16); server jiné délky zahodí. Cedulka je číslo šablony a věc ze
 hry, stopa jsou čísla (`repeated sint32`), žádný text. Hlídá test `server/coop/internal/schema`.
 
 ## Místnosti
@@ -212,7 +216,7 @@ Každá památka přijde jednou za `n` hodin a dvě hodiny po sobě nejsou u ste
 - V týmu: hvězdy se sčítají (přerušená = 0), bonus dostanou oba, když součet ≥
   `duo_team_goal_stars` a nikdo nepřerušil. Stav `{stars, bonus}`.
 
-**Otisk stavu** (u jednoho stolu, S4): `fp = fnv1a32(canonical(stav))`. `canonical` je JSON bez
+**Otisk stavu** (u jednoho stolu, S4, „Společné minihry“): `fp = fnv1a32(canonical(stav))`. `canonical` je JSON bez
 mezer, klíče objektů seřazené podle bajtů, jen celá čísla, `true`/`false`/`null`, řetězce
 s únikem jako `JSON.stringify` (`\"`, `\\`, `\b`, `\f`, `\n`, `\r`, `\t`, ostatní řídicí znaky
 `\u00xx` malými písmeny, zbytek UTF-8 beze změny). Je to tentýž tvar, kterým vektory porovnávají
@@ -233,6 +237,9 @@ odpověď. `op`: `encode` (`dir: "client" | "server"`, `msg`) → `{hex}`; `city
 v5: `beats` (`a`, `b` jako u `versus`, bez `aborted`) → `{beats}` (pořadí rekordů); `trace` (`x`,
 `y`, `heading`, `layer`, `d`) → `{samples: [[t, x, y, heading, layer], …]}` nebo `{samples: null}`,
 když délka `d` není násobek 5 („Stopy“).
+v6: `move` (`game`, `action`) → `{a}` (čísla tahu, `null` pro akci, která tahem není); `unmove`
+(`game`, `a`, `seat`) → `{action}` (`null` pro špatný počet čísel nebo místo); `table` (`seat`, `end`,
+`winner`, `loser`) → `{outcome, stars}` („Výsledek u stolu“).
 v4: `partyCode` (`hex` = 6 bajtů kódu) → `{code}` (base32 RFC 4648 bez doplňků, velká písmena,
 10 znaků) a zpět `partyBytes` (`code`, config `bytes` = `party_code_bytes`; malá písmena a chybějící doplněk se tolerují) → `{hex}`
 nebo `{hex: ""}` pro neplatný kód; `badges` (`met`, config `badges`) → `{badges, next}`. V S0 nahrává
@@ -457,10 +464,119 @@ P0 op `trace`: `heading` se sčítá mod 1024, `t` od prvního vzorku.
 
 **Stáří** (`coopAgo*`): pod minutu `coopAgoNow`, pod hodinu minuty, pod den hodiny, jinak dny (dolů).
 
-## Mimo verzi 5
-Zprávy u jednoho stolu (tahy, otisk, kontumace), sraz s fotkou, vzkazy výsledků („překonal tvůj
-rekord“), propojení zařízení a oznámení přijdou s fázemi S4–S6 jako nová pole a zprávy (zpětně
-slučitelné) a vyšší `version` této specifikace. Cesty ukazují počty lidí od v4 (S2).
+## Společné minihry (v6, S4)
+
+Čísla `coop.*` (S4 blok), `economy.coop_win`, `coop_team`, `coop_arrive`, texty `coop*` (S4), barvy
+`color.coop`. Server nic nerozhoduje (C7): drží zápas jen v paměti, losuje `seed`, dává společný
+start, přepojuje průběh, výsledky a tahy, porovnává otisky stavu a hlídá hodiny tahu.
+
+**Zápas.** Pozvánka `INVITE_GAME` nese `Signal.mode`: `MATCH_VERSUS` (proti sobě, výchozí),
+`MATCH_TEAM` (v týmu), `MATCH_TABLE` (u jednoho stolu, jen hry `table_games`). Kolo signálů má nad
+pozvánkami volbu `coopWheelMode` (`coopMode_versus|team|table`; stůl jen u spotu s hrou z
+`table_games`), karta pozvánky ji ukáže (`coopInviteMode`). Klient zvoucího po `ACCEPT` od
+pozvaného pošle `MatchNew{to, mode, spot, level}` (`level` = obtížnost, se kterou by zvoucí na spotu
+hrál, `specs/loop.md`). Server ho zahodí, když nejsou oba v jedné instanci, blokují se, některý má
+protokol starší než 4, spot nemá minihru, `level` není 1–5 nebo stůl není pro hru z `table_games`.
+Jinak ukončí dosavadní zápasy obou (`END_REPLACED`), vylosuje `seed` (32 bitů z kryptografického
+zdroje) a oběma pošle `Match`: místo 1 = zvoucí (hostitel), 2 = pozvaný (host), `peer` a `peer_name`
+druhého. Hráč je nejvýš v jednom zápase. Klient ukáže `coopMatchOpen` a jede na spot.
+
+**Sejdeme se na spotu.** Dojezd na spot (nebo „Hrát“ u něj) zápasu místo minihry spustí čekání:
+klient pošle `MatchReady` (u stolu `fp` = otisk stavu `init(config, seed)`, jinak 0) a ukáže
+`coopMatchWaitPeer` s `coopMatchLeave`; druhý dostane `MatchPeer{PEER_READY}` a ukáže
+`coopMatchWaitsForYou`. Když jsou připraveni oba, server pošle oběma `MatchGo{start_ms}` =
+čas serveru + `match_lead_ms`; u stolu nejdřív porovná `fp` obou (různé = `END_MISMATCH`). Klient
+ukazuje `coopMatchStart` a minihru spustí v `start_ms` (místně `start_ms` minus posun hodin serveru
+z `Welcome`/`Pong`). `coopMatchLeave` = `MatchLeave`; zápas nezačatý do `match_ready_s` skončí
+`END_EXPIRED` (`coopMatchExpired`).
+
+**Krok 1 – stejné zadání** (všechny hry z katalogu, pravidla beze změny). Oba hrají vlastní partii
+proti AI se `seed` a `level` ze `Match` (smyčka je vezme místo náhodného `seed` a své obtížnosti).
+Během hry klient posílá nejvýš každých `match_progress_s` `MatchProgress{step, score}` (`step` =
+odehrané vteřiny, ve Sprintu projeté kontroly) a druhý ho vidí v pruhu nad hrou
+(`coopMatchPeerPlaying`, ve Sprintu `coopMatchPeerStep`). Po konci `MatchDone{stars, score, ms,
+aborted}` (vzdání = `aborted`); druhý dostane `MatchPeer{PEER_DONE}` (`coopMatchPeerDone`,
+`coopMatchPeerGaveUp`). Oba výsledky = `END_DONE`. Po `match_play_s` od startu `END_EXPIRED`;
+chybějící výsledek se pak bere jako přerušená hra. Kdo dohraje první, vidí `coopDuoWaitResult`.
+Vyhodnotí každý klient sám (P0 „Výsledek dua“): proti sobě `versus` (`coopDuoWin`, `coopDuoLose`,
+`coopDuoDraw`), v týmu `team` s `duo_team_goal_stars` (`coopDuoTeam`, `coopDuoTeamBonus`).
+
+**Krok 2 – u jednoho stolu** (`table_games`: piškvorky, čtyři v řadě, reversi, dáma, mlýn, šachy;
+kontrakt miniher v2, `specs/minigames/README.md`). Jedna partie `init(config, seed)` u obou:
+hostitel hraje za stranu pravidel `player`, host za `ai`, `aiAction` se nevolá. UI bere vstup jen na
+tahu vlastní strany (`yourTurn`, jinak `coopTablePeerTurn`) a tahy druhé strany kreslí z `MoveIn`.
+- **Tah:** po vlastním tahu klient pošle `Move{ply, a, fp, next}`: `a` = tah jako čísla (níže),
+  `fp` = otisk stavu po tahu, `next` = místo na tahu podle `turn` stavu (1 / 2), 0 = partie skončila
+  (`result` ≠ `null`). Server vezme jen tah místa na tahu, `ply` v pořadí (1, 2, …), 1 …
+  `table_move_max` čísel a jen po potvrzení předchozího tahu, a přepošle `MoveIn{ply, a}`. Druhý
+  klient čísla převede na akci (`unmove`), použije `apply` a pošle `MoveAck{ply, fp, next}` se svým
+  otiskem a místem na tahu (tah, který pravidla odmítnou, potvrdí s `fp` 0). Shoda `fp` i `next` =
+  tah platí a na tahu je `next`; `next` 0 = `END_DONE`. Rozdíl = `END_MISMATCH`: partie je zrušená
+  bez odměn (`coopTableVoid`). Po přijatém potvrzení server pošle tomu, kdo táhl, `MatchPeer{PEER_PROGRESS,
+  step = ply}`. Tah, který do `table_resend_s` potvrzení nemá (ztracený rámec, mez četnosti), klient
+  pošle znovu se stejným `ply`; server ho druhému přepošle znovu a ten potvrdí znovu (už použitý tah
+  se nepoužije podruhé).
+- **Hodiny tahu:** místo na tahu má `table_move_s` od potvrzení předchozího tahu (první tah od
+  startu), jinak `END_TIMEOUT` s `loser` = místo na tahu (`coopTableTimeout`). Tah, který druhý
+  připojený klient do `table_move_s` nepotvrdí, je `END_MISMATCH`. UI ukazuje
+  `coopTableMoveTime` posledních 30 s tahu. Strop minihry (`time_cap_s`) u stolu neplatí, pauza
+  hru nezastaví.
+- **Odpojení a návrat:** server pošle druhému `MatchPeer{PEER_AWAY}` (`coopMatchPeerAway`) a hodiny
+  tahu stojí. Kdo se do `table_away_s` vrátí (nové spojení se stejným `id` a `Join`), jde do
+  instance soupeře (je-li v ní místo) a po `Room` dostane znovu `Match` se všemi tahy (`moves`:
+  každý tah jako délka a čísla; tah druhého místa, který ještě nepotvrdil, přijde zvlášť jako
+  `MoveIn`), druhý dostane `PEER_BACK` (`coopMatchPeerBack`) a hodiny tahu běží znovu od návratu.
+  Klient stav složí přehráním tahů od `init(config, seed)` a hraje dál; zápas, který po `Room` do
+  2 s nepřijde, skončil (restart serveru): `coopMatchCancelled`. Kdo se nevrátí včas, prohrává
+  kontumačně (`END_FORFEIT`, `coopTableForfeit`).
+- **Odchod:** Vzdát u stolu = `MatchLeave` = `END_LEFT` s `loser` = odcházející (`coopTableGaveUp`,
+  druhému `coopMatchLeft`). Blokování ukončí zápas (`END_LEFT`, `loser` 0).
+- **Výsledek pro smyčku:** `MinigameResult` z „Výsledku u stolu“ (`stars`, `score` 0, `playedMs` od
+  startu); zrušená partie jde do smyčky jako přerušená (`aborted`, bez odměny).
+
+**Tah jako čísla (P0, op `move` / `unmove`).** Akce hry u stolu bez `by` jako čísla:
+
+| Hra | `a` |
+|---|---|
+| `piskvorky` | `[cell]` |
+| `ctyri` | `[col]` |
+| `reversi` | `[cell]` (−1 = pas) |
+| `dama` | celá `path` (aspoň 2 pole) |
+| `mlyn` | `[from, to, remove]` (−1 = žádné) |
+| `sachy` | `[from, to]` |
+
+Zpět: `by` = strana místa (1 → `player`, 2 → `ai`), pole podle tabulky. Jiný počet čísel, místo mimo
+1–2 nebo jiná hra = žádná akce; `{by: "timeout"}` tahem není.
+
+**Výsledek u stolu (P0, op `table`).** `end`: `done` (pravidla skončila; `winner` z `result`: strana
+vlastního místa = výhra, druhá = prohra, `draw` = remíza), `left` / `timeout` / `forfeit` (`loser`
+= vlastní místo = prohra, druhé = výhra, 0 = zrušeno), `mismatch` / `expired` / `replaced` =
+zrušeno. `outcome` = `win` / `lose` / `draw` / `void`, `stars`: výhra 3, remíza 1, jinak 0.
+
+**Krok 3 – jízda ve dvou.**
+- **Sprint** (`INVITE_GAME` na spot se Sprintem, režim proti sobě): stejné zadání (`seed` → týž cíl,
+  `level` → týž par) a společný start: odpočet Sprintu (`countdown_s`) skončí v `start_ms` a `go`
+  jde v prvním snímku po něm. Soupeř je vidět jako duch (S1, nesráží se), pruh ukazuje jeho
+  kontroly. Porovná se `versus` (stejný par, takže vyšší skóre = kratší čas).
+- **Konvoj do čtvrti** (`INVITE_CONVOY`): po „Jedu“ (pozvaný) a `ACCEPT` (zvoucí) mají oba do
+  `convoy_goal_s` cíl konvoje = střed čtvrti (`coopConvoyGoal`). Je-li vlastní auto do
+  `convoy_goal_m` od středu a peer přitom do `convoy_m` (nakreslená poloha, stejná vrstva), dostane
+  hráč jednou za pozvánku `op: coop, kind: arrive` (`coopConvoyArrived`). Každý klient počítá sám,
+  server se nepodílí.
+
+**Odměny** (`specs/economy.md` v4, stropy na dvojici a den, C10): po každé společné hře, která
+nebyla zrušená, `duo` (první společná hra dne, beze změny), k tomu výhra proti sobě, u stolu nebo
+ve Sprintu `win` a splněný cíl týmu `team` (oběma). Karta `coopDuo*` je nad výsledkem smyčky;
+nulová odměna (strop) se v textu neukáže.
+
+**Data:** `Match` ~40 B, tah ~15 B, potvrzení ~12 B, průběh ~10 B za `match_progress_s`; zápas je
+jen v paměti serveru a s koncem zmizí (restart serveru zápasy ukončí). Měření v `plans/M8_SPOLU.md`.
+
+## Mimo verzi 6
+Sraz s fotkou, vzkazy výsledků („překonal tvůj rekord“), propojení zařízení a oznámení přijdou s
+fázemi S5–S6 jako nová pole a zprávy (zpětně slučitelné) a vyšší `version` této specifikace. Hry
+v reálném čase a karty a kostky proti sobě u jednoho stolu tento plán nemá (K9).
+
 
 ## Hraniční případy
 - Server nedostupný, Spolu vypnuté, `?solo`: žádné spojení, žádná chyba v konzoli, hra stejná
