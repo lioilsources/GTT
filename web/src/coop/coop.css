@@ -255,3 +255,106 @@
 .mg-note {
   font-weight: 700;
 }
+
+/* Spolu S5 (specs/coop.md v7 "Srazy"): meetup pill, group photo button, crew week, postcards, Trips. */
+.coop-meet-pill {
+  position: absolute;
+  left: 50%;
+  top: calc(env(safe-area-inset-top) + 120px);
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  border: 0;
+  background: var(--color-coop-meet);
+  color: var(--color-coop-meet-ink);
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: auto;
+}
+
+.coop-meet-photo {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 200px);
+  transform: translateX(-50%);
+  padding: 0 var(--space-lg);
+  background: var(--color-coop-meet);
+  color: var(--color-coop-meet-ink);
+  font-weight: 800;
+  pointer-events: auto;
+}
+
+.coop-meet-pill[hidden],
+.coop-meet-photo[hidden],
+.travel-meet[hidden] {
+  display: none;
+}
+
+.coop-meet-card {
+  border-color: var(--color-coop-meet);
+}
+
+.coop-week-text {
+  margin: 0;
+  font-weight: 700;
+}
+
+.coop-week-bar {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ui-pill);
+  overflow: hidden;
+}
+
+.coop-week-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-coop-meet);
+}
+
+.coop-postcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-sm);
+}
+
+.coop-postcard {
+  margin: 0;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--color-passport-card);
+  border: 1px solid var(--color-passport-card-edge);
+  color: var(--color-passport-ink);
+  font-size: var(--font-faint);
+  font-weight: 700;
+}
+
+.coop-postcard-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--color-passport-sky);
+}
+
+.coop-postcard-img.empty {
+  aspect-ratio: 3 / 2;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+.coop-postcard figcaption {
+  margin-top: 4px;
+}
+
+.travel-meet {
+  font-size: var(--font-faint);
+  font-weight: 700;
+  color: var(--color-ui-text-muted);
+}
+
+.travel-meet.near {
+  color: var(--color-coop-meet);
+}

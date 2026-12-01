@@ -1,4 +1,4 @@
-// Spolu smoke test (specs/coop.md v6, plan 07 kap. 7 a 10, M8-S1 … M8-S4).
+// Spolu smoke test (specs/coop.md v7, plan 07 kap. 7 a 10, M8-S1 … M8-S5).
 // Usage: VITE_COOP_SERVER=http://127.0.0.1:18090 npm run build && npm run smoke:coop -- --url http://localhost:4173/ \
 //          [--shots <dir>] [--seconds 60] [--down]
 // The page must be a build with VITE_COOP_SERVER pointing at a local server/coop (run/bin/coop with
@@ -22,7 +22,15 @@
 // socket dropped mid-game (A sees away and back), both end with the same state fingerprint; then the
 // sprint at letna_start starts in both within a few frames to the same destination. Data during the
 // table game and the sprint. Screenshots <shots>/coop4_*.png.
-import { spawnSync } from 'node:child_process';
+// S5 (with --coopbots and --ws; --s5only runs just this part): two clients and the server agree on the
+// meetup of this hour; with ?meetshift the meetup is near: the notice card with Jedu navigates to the
+// landmark, the pill and the map point show it, Trips lists the meetups of all cities; then the meetup
+// runs: three coopbots -park stand around the landmark next to A, A presses the group photo, the
+// countdown runs and the postcard with the image and 4 cars is in the Passport (reward economy v5).
+// A makes a crew and gets PartyWeek; with --weekbots N, N crew bots drive in a convoy (-speed) until the
+// week goal is reached and the week postcard is in the Passport. With --full, A stands at the meetup
+// with 23 circling bots (a full room): data over the socket and frame times. Screenshots <shots>/coop5_*.png.
+import { spawn, spawnSync } from 'node:child_process';
 
 import { chromium, type Browser, type BrowserContext, type CDPSession, type Page } from 'playwright';
 
@@ -39,6 +47,9 @@ const coopbots = arg('coopbots');
 const wsUrl = arg('ws');
 const s3only = process.argv.includes('--s3only');
 const s4only = process.argv.includes('--s4only');
+const s5only = process.argv.includes('--s5only');
+const weekBots = Number(arg('weekbots', '0'));
+const fullRoom = process.argv.includes('--full');
 
 class StepError extends Error {}
 const check = (ok: boolean, msg: string): void => {
@@ -675,12 +686,220 @@ async function alone(browser: Browser, out: Record<string, unknown>): Promise<vo
   check(c.errors.length === 0, c.errors.join('\n'));
 }
 
+/** RFC 4648 base32 without padding, upper case (the crew code of the invite link). */
+function base32(b: Uint8Array): string {
+  const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  let bits = 0, v = 0, out = '';
+  for (const x of b) {
+    v = (v << 8) | x;
+    bits += 8;
+    while (bits >= 5) {
+      out += abc[(v >>> (bits - 5)) & 31];
+      bits -= 5;
+    }
+  }
+  if (bits > 0) out += abc[(v << (5 - bits)) & 31];
+  return out;
+}
+
+/** Runs coopbots in the background; resolves with its JSON when it ends. */
+function bots(args: string[]): Promise<Record<string, unknown>> {
+  return new Promise((resolve) => {
+    const p = spawn(coopbots!, ['-url', wsUrl!, ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let so = '';
+    p.stdout.on('data', (d: Buffer) => (so += d.toString()));
+    p.on('close', () => {
+      try {
+        resolve(JSON.parse(so) as Record<string, unknown>);
+      } catch {
+        resolve({ raw: so });
+      }
+    });
+  });
+}
+
+/** M8-S5: the meetup on the hour, the group photo with three bots, the crew week, a full meetup. */
+async function meetups(browser: Browser, out: Record<string, unknown>): Promise<void> {
+  check(!!coopbots && !!wsUrl, 'S5 needs --coopbots <bin> and --ws <url>');
+  const a = await open(browser, 'a5'), b = await open(browser, 'b5');
+  try {
+    await load(a, '');
+    await load(b, '');
+    for (const w of [a, b]) await until(w, () => ((window as unknown as M).metro as M).coop.client.state === 'joined', 'joined', 20_000);
+    // 1. two clients and the server: the same landmark for the same hour
+    const meetOf = (w: Watched): Promise<{ id: string; hour: number; phase: string; startS: number; nowS: number; city: number }> => w.page.evaluate(() => {
+      const m = (window as unknown as M).metro as M;
+      const st = m.coop.meet.meet() as { pick: number; hour: number; phase: string; startS: number };
+      const heroes = (m.city.landmarks.items as M[]).filter((l) => l.hero);
+      return { id: heroes[st.pick]!.id as string, hour: st.hour, phase: st.phase, startS: st.startS, nowS: m.coop.client.nowS() as number, city: m.coop.client.env.city as number };
+    });
+    const ma = await meetOf(a), mb = await meetOf(b);
+    const citiesUrl = wsUrl!.replace(/^ws/, 'http').replace(/\/v1\/ws$/, '/v1/cities');
+    const srv = (await (await fetch(citiesUrl)).json()) as { cities: Array<{ id: string; meet: string; meetStartS: number; meetPhase: string }> };
+    const sm = srv.cities.find((c) => c.id === city)!;
+    out['s5_meet_same'] = { a: ma, b: { id: mb.id, hour: mb.hour }, server: sm };
+    check(ma.id === mb.id && ma.hour === mb.hour, `clients differ: ${ma.id}@${ma.hour} vs ${mb.id}@${mb.hour}`);
+    check(sm.meet === ma.id && sm.meetStartS === ma.startS && sm.meetPhase === ma.phase, `server ${sm.meet}@${sm.meetStartS} vs client ${ma.id}@${ma.startS}`);
+    await b.ctx.close();
+    // 2. the meetup is near (?meetshift via the debug hook): notice card, Jedu, pill, map point, Trips
+    const h0 = Math.floor(ma.nowS / 3600);
+    const soonShift = (h0 + 2) * 3600 + 56 * 60 - ma.nowS;
+    const before = await a.page.evaluate(() => ((window as unknown as M).metro as M).coop.meet.stats.notices as number);
+    await a.page.evaluate((s) => (((window as unknown as M).metro as M).coop.meet.setShift(s)), soonShift);
+    await until(a, () => ((window as unknown as M).metro as M).coop.meet.stats.notices > 0 && !!document.querySelector('.coop-meet-card'), 'the meetup notice card', 10_000);
+    await a.page.waitForFunction((n) => ((window as unknown as M).metro as M).coop.meet.stats.notices > n, before, { timeout: 10_000 });
+    out['s5_notice'] = await a.page.evaluate(() => document.querySelector('.coop-meet-card .coop-card-title')?.textContent ?? '');
+    await sleep(1500); // the other city button may come (GET /v1/cities)
+    await shot(a, 'coop5_notice');
+    await a.page.click('.coop-meet-card .coop-go');
+    await until(a, () => String(((window as unknown as M).metro as M).phone.nav.target?.id ?? '').startsWith('coop:lm:'), 'navigation to the meetup landmark');
+    out['s5_nav'] = await a.page.evaluate(() => ((window as unknown as M).metro as M).phone.nav.target?.id as string);
+    out['s5_pill'] = await a.page.evaluate(() => {
+      const p = document.querySelector<HTMLElement>('.coop-meet-pill');
+      return p && !p.hidden ? p.textContent : null;
+    });
+    check(!!out['s5_pill'], 'no meetup pill');
+    await shot(a, 'coop5_pill');
+    await a.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.open('map'));
+    await sleep(1500);
+    await shot(a, 'coop5_map');
+    await a.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.launch('travel'));
+    await until(a, () => document.querySelectorAll('.travel-meet:not([hidden])').length >= 4, 'meetups of all cities in Trips', 15_000);
+    out['s5_trips'] = await a.page.evaluate(() => [...document.querySelectorAll('.travel-meet')].map((e) => e.textContent));
+    await shot(a, 'coop5_trips');
+    await a.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.close());
+    // 3. the meetup runs: A next to the landmark, three bots park around it, A presses the group photo
+    const onShift = (h0 + 3) * 3600 + 2 * 60 - ma.nowS;
+    const lm = await a.page.evaluate(async (s) => {
+      const m = (window as unknown as M).metro as M;
+      m.coop.meet.setShift(s);
+      const st = m.coop.meet.meet() as { pick: number; phase: string };
+      const l = (m.city.landmarks.items as M[]).filter((x) => x.hero)[st.pick]!;
+      const x = (l.x as number) / 10, y = (l.y as number) / 10;
+      const hit = m.city.graph.nearest(x, y, 1500, (e: M) => e.kept) as { x: number; y: number } | null;
+      const px = hit ? hit.x : x, py = hit ? hit.y : y;
+      await m.teleport(px, py, Math.atan2(y - py, x - px));
+      return { id: l.id as string, x, y, px, py, phase: st.phase, d: Math.hypot(px - x, py - y) };
+    }, onShift);
+    out['s5_landmark'] = lm;
+    check(lm.phase === 'on', `meetup phase ${lm.phase}`);
+    check(lm.d <= 120, `no road within meet_photo_m of ${lm.id}: ${lm.d.toFixed(0)} m`);
+    // The bots stand on a ring around A's road point (the meetup candidate nearest to it is the landmark).
+    const parked = bots(['-n', '3', '-d', '45s', '-ramp', '1s', '-city', String(ma.city), '-park', '-at', `${lm.px.toFixed(1)},${lm.py.toFixed(1)}`, '-seed', String(Date.now() % 100000)]);
+    await until(a, () => {
+      const m = (window as unknown as M).metro as M;
+      return [...(m.coop.client.peers as Map<number, M>).values()].filter((p) => p.track.visible).length >= 3;
+    }, 'three parked bots visible', 30_000);
+    await until(a, () => !(document.querySelector<HTMLElement>('.coop-meet-photo')?.hidden ?? true), 'the group photo button', 15_000);
+    await sleep(1000);
+    await shot(a, 'coop5_meet');
+    await a.page.click('.coop-meet-photo');
+    try {
+      await a.page.waitForFunction(() => !!document.querySelector('.photo-group'), undefined, { timeout: 2500 });
+      out['s5_pressed'] = 'button';
+    } catch {
+      // Scheme A drives on by itself: the button hides above meet_photo_speed_mps. Stop and press again.
+      const ok = await a.page.evaluate(async (p) => {
+        const m = (window as unknown as M).metro as M;
+        await m.teleport(p.px, p.py, Math.atan2(p.y - p.py, p.x - p.px));
+        return m.coop.meet.shoot() as boolean;
+      }, lm);
+      out['s5_pressed'] = ok ? 'hook after a stop' : 'none';
+      await until(a, () => !!document.querySelector('.photo-group'), 'the group photo view', 5000);
+    }
+    await sleep(1200);
+    await shot(a, 'coop5_countdown');
+    await until(a, () => ((window as unknown as M).metro as M).coop.meet.stats.photos >= 1, 'the group photo saved', 15_000);
+    const st = await a.page.evaluate(() => {
+      const m = (window as unknown as M).metro as M;
+      const c = (m.coop.meet.store.cards as M[])[0]!;
+      return { ...(m.coop.meet.stats as Record<string, number>), card: { kind: c.kind, cars: c.cars, landmark: c.landmark, imgBytes: (c.img as string | null)?.length ?? 0 }, toast: document.querySelector('.route-toast')?.textContent ?? '' };
+    });
+    out['s5_photo'] = st;
+    check(st.card.cars >= 4 && st.card.imgBytes > 2000, `photo: ${JSON.stringify(st.card)}`);
+    await sleep(1500);
+    await shot(a, 'coop5_after');
+    await a.page.evaluate(() => ((window as unknown as M).metro as M).passport.openPassport());
+    await sleep(800);
+    await a.page.evaluate(() => document.querySelector('.coop-cards')?.scrollIntoView());
+    await sleep(500);
+    await shot(a, 'coop5_passport');
+    await a.page.keyboard.press('Escape');
+    await a.page.evaluate(() => document.querySelector<HTMLElement>('.pp-close, .passport-close')?.click());
+    out['s5_parked_bots'] = await parked;
+    // 4. the crew week: A makes a crew and gets PartyWeek; crew bots drive in a convoy
+    await a.page.evaluate(() => ((window as unknown as M).metro as M).coop.client.partyNew());
+    await until(a, () => !!((window as unknown as M).metro as M).coop.client.partyWeek, 'PartyWeek after PartyNew', 10_000);
+    const code = base32(await a.page.evaluate(() => Array.from(((window as unknown as M).metro as M).coop.client.roomParty as Uint8Array)) as unknown as Uint8Array);
+    out['s5_week_first'] = await a.page.evaluate(() => ((window as unknown as M).metro as M).coop.client.partyWeek);
+    if (weekBots > 0) {
+      const crew = bots(['-n', String(weekBots), '-d', '150s', '-ramp', '1s', '-city', String(ma.city), '-party', code, '-speed', '70', '-at', `${(lm.x + 400).toFixed(1)},${lm.y.toFixed(1)}`, '-seed', String(Date.now() % 100000)]);
+      await until(a, () => (((window as unknown as M).metro as M).coop.client.partyWeek?.dm ?? 0) > 0, 'the crew week grows', 30_000);
+      await a.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.open('settings'));
+      await a.page.evaluate(() => document.querySelector('.coop-week')?.scrollIntoView());
+      await sleep(600);
+      await shot(a, 'coop5_week');
+      await a.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.close());
+      await until(a, () => ((window as unknown as M).metro as M).coop.meet.stats.weekCards >= 1, 'the crew week goal reached', 180_000);
+      out['s5_week_done'] = await a.page.evaluate(() => ((window as unknown as M).metro as M).coop.client.partyWeek);
+      await a.page.evaluate(() => ((window as unknown as M).metro as M).passport.openPassport());
+      await sleep(800);
+      await a.page.evaluate(() => document.querySelector('.coop-cards')?.scrollIntoView());
+      await sleep(500);
+      await shot(a, 'coop5_passport_week');
+      await a.page.keyboard.press('Escape');
+      out['s5_crew_bots'] = await crew;
+    } else {
+      await a.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.open('settings'));
+      await a.page.evaluate(() => document.querySelector('.coop-party')?.scrollIntoView());
+      await sleep(600);
+      await shot(a, 'coop5_week');
+      await a.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.close());
+    }
+    // 5. a full meetup: A and 23 bots circling the landmark (room_max), data and frame times
+    if (fullRoom) {
+      await a.page.evaluate(async (p) => {
+        const m = (window as unknown as M).metro as M;
+        await m.teleport(p.px, p.py, Math.atan2(p.y - p.py, p.x - p.px));
+      }, lm);
+      out['s5_frames_alone'] = await frames(a, 8000);
+      const full = bots(['-n', '23', '-d', '95s', '-ramp', '3s', '-city', String(ma.city), '-at', `${lm.x.toFixed(1)},${lm.y.toFixed(1)}`, '-seed', String(Date.now() % 100000)]);
+      await until(a, () => ((window as unknown as M).metro as M).coop.client.peers.size >= 23, '23 bots in the room', 30_000);
+      await sleep(5000);
+      const w0 = { ...a.ws };
+      const t0 = Date.now();
+      out['s5_frames_full'] = await frames(a, 8000);
+      await shot(a, 'coop5_full');
+      await sleep(Math.max(0, seconds * 1000 - (Date.now() - t0)));
+      const s = (Date.now() - t0) / 1000;
+      const msgs = a.ws.sent - w0.sent + a.ws.recv - w0.recv;
+      const bytes = a.ws.sentBytes - w0.sentBytes + a.ws.recvBytes - w0.recvBytes;
+      out['s5_data_full'] = {
+        s: Math.round(s), peers: await a.page.evaluate(() => ((window as unknown as M).metro as M).coop.client.peers.size as number),
+        msgs_per_s: +(msgs / s).toFixed(1), mb_per_h: +((bytes / s) * 3600 / 1e6).toFixed(2), mb_per_h_tls: +(((bytes + 22 * msgs) / s) * 3600 / 1e6).toFixed(2),
+      };
+      out['s5_full_bots'] = await full;
+    }
+  } finally {
+    out['s5_diag'] = await a.page.evaluate(() => {
+      const m = (window as unknown as M).metro as M;
+      const c = m.coop.client as M;
+      return { state: c.state, stats: c.stats, meet: m.coop.meet.stats, shots: c.meetShots.length, speed: m.drive.car.speed, btn: document.querySelector<HTMLElement>('.coop-meet-photo')?.hidden };
+    }).catch(() => null);
+    out['errors'] = [...((out['errors'] as string[] | undefined) ?? []), ...a.errors, ...b.errors];
+    out['browser_network_lines'] = [...((out['browser_network_lines'] as string[] | undefined) ?? []), ...a.netErrors, ...b.netErrors];
+  }
+  check(a.errors.length + b.errors.length === 0, [...a.errors, ...b.errors].join('\n'));
+}
+
 async function main(): Promise<void> {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const out: Record<string, unknown> = { url: base, city, down };
   let ok = true;
   try {
-    if (s3only) {
+    if (s5only) {
+      await meetups(browser, out);
+    } else if (s3only) {
       await alone(browser, out);
     } else if (s4only) {
       const a = await open(browser, 'a'), b = await open(browser, 'b');
@@ -769,6 +988,7 @@ async function main(): Promise<void> {
         await a.ctx.close();
         await b.ctx.close();
         await alone(browser, out);
+        await meetups(browser, out);
       }
     }
   } catch (e) {

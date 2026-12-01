@@ -6,13 +6,13 @@ import type { Replayer } from '../rules/vectors';
 import { badges, hex as hexOf, partyBytes, partyCode, unhex } from './social';
 
 /**
- * P0 parts of Spolu (specs/coop.md v6): the 16-bit sender clock, city of the day, meetup,
+ * P0 parts of Spolu (specs/coop.md v7): the 16-bit sender clock, city of the day, meetup, crew week,
  * duo result, state fingerprint, message encoding, crew link code, People badges, record order,
  * trace samples, a table move as numbers and the outcome at one table. Integers only; replayed by vectors/coop.json
  * (reference: server/coop/internal/rules). No DOM, no network.
  */
 
-export const COOP_SPEC_VERSION = 6;
+export const COOP_SPEC_VERSION = 7;
 
 /** Non-negative a mod m. */
 const mod = (a: number, m: number): number => ((a % m) + m) % m;
@@ -67,6 +67,13 @@ export function meetAt(city: string, t: number, n: number, meetMin: number, noti
   const phase = m < meetMin ? 'on' : m >= 60 - noticeMin ? 'soon' : 'off';
   const hour = phase === 'on' ? h : h + 1;
   return { phase, hour, pick: meetPick(city, hour, n), startS: hour * 3600 };
+}
+
+/** The UTC week of the crew goal (v7): Monday 00:00 UTC on; bounds in unix seconds. */
+export function weekOf(t: number): { week: number; startS: number; endS: number } {
+  const week = Math.floor((day(t) + 3) / 7);
+  const startS = (7 * week - 3) * 86400;
+  return { week, startS, endS: startS + 7 * 86400 };
 }
 
 export interface DuoScore {
@@ -266,6 +273,8 @@ export const coopReplayer: Replayer = (c) =>
         const m = meetAt(cfg['city'] as string, a['t'] as number, lms.length, cfg['meetMin'] as number, cfg['noticeMin'] as number);
         return { phase: m.phase, hour: m.hour, landmark: lms[m.pick]!, startS: m.startS };
       }
+      case 'week':
+        return weekOf(a['t'] as number);
       case 'versus':
         return { winner: versus(a['a'] as DuoScore, a['b'] as DuoScore) };
       case 'team':

@@ -1,7 +1,7 @@
 import type { Tuning } from '../gen/tuning';
 import { IllegalAction, type Rules, type RulesResult } from '../minigames/rules';
 
-/** specs/economy.md, version 3: loop reward, tow fee, police fine and Spolu rewards with daily caps, v3 thanks for a sign (P0, integers only). */
+/** specs/economy.md, version 5: loop reward, tow fee, police fine and Spolu rewards with daily caps, v3 thanks for a sign, v4 games together, v5 group photo at the meetup (P0, integers only). */
 export interface EconomyConfig {
   cash: number;
   base: number;
@@ -27,6 +27,9 @@ export interface EconomyConfig {
   coopWin?: number;
   coopTeam?: number;
   coopArrive?: number;
+  /** v5: group photo at the meetup, per other car and its cap (missing = 0). */
+  coopMeetPerCar?: number;
+  coopMeetCap?: number;
   coop?: EconomyCoop;
 }
 
@@ -38,7 +41,7 @@ export interface EconomyCoop {
   duo: boolean;
 }
 
-export type CoopRewardKind = 'highfive' | 'convoy' | 'duo' | 'thanks' | 'win' | 'team' | 'arrive';
+export type CoopRewardKind = 'highfive' | 'convoy' | 'duo' | 'thanks' | 'win' | 'team' | 'arrive' | 'meet';
 
 export interface EconomyLast {
   op: string;
@@ -61,7 +64,7 @@ export type EconomyAction =
   | { by: 'player'; op: 'reward'; engine: string; stars: number; score: number; first: boolean; driveDm: number; aborted: boolean }
   | { by: 'player'; op: 'tow' }
   | { by: 'player'; op: 'fine'; amount: number }
-  | { by: 'player'; op: 'coop'; kind: CoopRewardKind; peer: string; day: number };
+  | { by: 'player'; op: 'coop'; kind: CoopRewardKind; peer: string; day: number; cars?: number };
 
 const idiv = (a: number, b: number): number => Math.floor(a / b);
 const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
@@ -105,13 +108,15 @@ export function economyConfig(t: Tuning, cash: number, coop?: EconomyCoop): Econ
     coopWin: e.coopWin,
     coopTeam: e.coopTeam,
     coopArrive: e.coopArrive,
+    coopMeetPerCar: e.coopMeetPerCar,
+    coopMeetCap: e.coopMeetCap,
     ...(coop ? { coop } : {}),
   };
 }
 
 export class EconomyRules implements Rules<EconomyState, EconomyAction, RulesResult, EconomyConfig> {
   readonly id = 'economy';
-  readonly specVersion = 4;
+  readonly specVersion = 5;
   private cfg: EconomyConfig | null = null;
 
   init(config: EconomyConfig, _seed = 0): EconomyState {
@@ -169,8 +174,8 @@ export class EconomyRules implements Rules<EconomyState, EconomyAction, RulesRes
     return { cash: s.cash - fee, earned: s.earned, paid: s.paid + fee, last: { ...emptyLast(op), amount: fee }, coop: copyCoop(s.coop) };
   }
 
-  /** specs/economy.md v4 "apply – coop": capped per person and per UTC day. */
-  private coopReward(s: EconomyState, a: { kind: string; peer: unknown; day: unknown }): EconomyState {
+  /** specs/economy.md v5 "apply – coop": capped per person and per UTC day. */
+  private coopReward(s: EconomyState, a: { kind: string; peer: unknown; day: unknown; cars?: unknown }): EconomyState {
     const c = this.c;
     if (typeof a.peer !== 'string' || a.peer === '' || !isInt(a.day) || a.day < 0) throw new IllegalAction(this.id, a);
     let base: number;
@@ -195,6 +200,10 @@ export class EconomyRules implements Rules<EconomyState, EconomyAction, RulesRes
         break;
       case 'arrive':
         base = c.coopArrive ?? 0;
+        break;
+      case 'meet':
+        if (!isInt(a.cars) || a.cars < 1) throw new IllegalAction(this.id, a);
+        base = Math.min(c.coopMeetCap ?? 0, (c.coopMeetPerCar ?? 0) * (a.cars - 1));
         break;
       default:
         throw new IllegalAction(this.id, a);

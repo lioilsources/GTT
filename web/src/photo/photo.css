@@ -54,3 +54,7 @@
 .photo-app {
   padding: var(--space-md);
 }
+/* Spolu S5: the group photo view at a meetup (no frame to drag). */
+.photo-group {
+  cursor: default;
+}

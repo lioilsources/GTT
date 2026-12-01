@@ -58,10 +58,23 @@ export interface PhotoFeature {
   /** Shoots a frame between two screen corners (debug, tests); the verdict, null when not framing. */
   shoot(x0: number, y0: number, x1: number, y1: number): PhotoVerdict | null;
   close(): void;
+  /**
+   * Spolu S5 (specs/coop.md v7 "Skupinová fotka"): glides the rig over a view centred on (x, y) and
+   * viewWidth metres wide (pause kind `photo`, a hint line on top) until close(); null when photo is
+   * off or the Camera is busy.
+   */
+  group(x: number, y: number, viewWidth: number, hint: string): GroupShot | null;
+}
+
+/** An open group photo view (S5). */
+export interface GroupShot {
+  hint(text: string): void;
+  flash(): void;
+  close(): void;
 }
 
 const off: PhotoFeature = {
-  world: null, active: false, hud() {}, camera: () => false, draw() {}, open: () => false, shoot: () => null, close() {},
+  world: null, active: false, hud() {}, camera: () => false, draw() {}, open: () => false, shoot: () => null, close() {}, group: () => null,
 };
 
 const toastKey: Record<Exclude<PhotoVerdict, ''>, MessageKey> = {
@@ -97,6 +110,8 @@ export function installPhoto(env: PhotoEnv): PhotoFeature {
     layer: HTMLElement;
   }
   let mode: Mode | null = null;
+  /** S5: the group photo view (no frame, no crosshair). */
+  let group: { glide: PhotoGlide; release: () => void; layer: HTMLElement } | null = null;
   /** The glide back to the car after closing (null = the rig follows the car). */
   let back: PhotoGlide | null = null;
   let flashS = 0;
@@ -108,7 +123,7 @@ export function installPhoto(env: PhotoEnv): PhotoFeature {
   };
   // Priority: "Zvednout" (booth) > "Foťák" > "Hrát" (spec "U fotomísta").
   const prevLoop = loop.yieldTo, prevCars = env.carsHud.yieldTo;
-  const canOpen = (): boolean => !mode && !phone.phone.isOpen && blocked() === null && !prevLoop?.() && spotHere() !== null;
+  const canOpen = (): boolean => !mode && !group && !phone.phone.isOpen && blocked() === null && !prevLoop?.() && spotHere() !== null;
   loop.yieldTo = () => !!prevLoop?.() || mode !== null || canOpen();
   env.carsHud.yieldTo = () => !!prevCars?.() || mode !== null || canOpen();
 
@@ -228,7 +243,7 @@ export function installPhoto(env: PhotoEnv): PhotoFeature {
   return {
     world,
     get active() {
-      return mode !== null;
+      return mode !== null || group !== null;
     },
     hud(dt) {
       if (toastS > 0 && (toastS -= dt) <= 0) toast.hidden = true;
@@ -236,7 +251,7 @@ export function installPhoto(env: PhotoEnv): PhotoFeature {
     },
     camera(dt) {
       if (flashS > 0) flashS = Math.max(0, flashS - dt);
-      const g = mode?.glide ?? back;
+      const g = mode?.glide ?? group?.glide ?? back;
       if (!g) return false;
       g.step(dt);
       const p = g.pose();
@@ -244,7 +259,7 @@ export function installPhoto(env: PhotoEnv): PhotoFeature {
       rig.y = p.y;
       rig.heading = p.heading;
       rig.viewWidth = p.viewWidth;
-      if (!mode && g.done) back = null;
+      if (!mode && !group && g.done) back = null;
       return true;
     },
     draw(ctx, w, hgt) {
@@ -297,5 +312,39 @@ export function installPhoto(env: PhotoEnv): PhotoFeature {
     open: tryOpen,
     shoot: shootFrame,
     close,
+    group(x, y, viewWidth, hintText) {
+      if (mode || group) return null;
+      phone.phone.close();
+      back = null;
+      const release = overlays.open('photo');
+      const hint = h('div.pill.photo-hint', {}, hintText);
+      const layer = h('div.photo-layer.photo-group', {}, hint);
+      document.body.append(layer);
+      const from = pose();
+      const target = (): RigPose => {
+        const { w, h: hh } = env.size();
+        const at = rigForCentre(x, y, from.heading, viewWidth, w, hh, tuning);
+        return { x: at.x, y: at.y, heading: from.heading, viewWidth };
+      };
+      const g = { glide: new PhotoGlide(from, target, pt.zoomS), release, layer };
+      group = g;
+      openBtn.hidden = true;
+      return {
+        hint: (text) => {
+          hint.textContent = text;
+        },
+        flash: () => {
+          flashS = pt.flashS;
+        },
+        close: () => {
+          if (group !== g) return;
+          group = null;
+          g.release();
+          g.layer.remove();
+          const p0 = pose();
+          back = new PhotoGlide(p0, () => ({ x: drive.car.x, y: drive.car.y, heading: p0.heading, viewWidth: tuning.viewWidthM.slow }), pt.zoomS);
+        },
+      };
+    },
   };
 }

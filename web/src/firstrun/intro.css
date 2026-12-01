@@ -68,3 +68,7 @@
 .intro-box .intro-coop {
   color: var(--color-ui-text-muted);
 }
+.intro-box .intro-meet {
+  color: var(--color-coop-meet);
+  font-weight: 700;
+}
