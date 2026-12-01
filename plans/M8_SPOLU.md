@@ -1,7 +1,7 @@
 # M8 – Spolu (pod-plán)
 
-Plán: `Prompts/07-METROPOLE_COOP_PLAN.md` (C1–C13, defaulty K1–K10). Spec: `specs/coop.md` v6.
-Server: `server/coop`, návod `docs/coop.md`. Parita F-086–F-093 (W `done` za S0–S4, F `todo`, C11: F až v S6).
+Plán: `Prompts/07-METROPOLE_COOP_PLAN.md` (C1–C13, defaulty K1–K10). Spec: `specs/coop.md` v7.
+Server: `server/coop`, návod `docs/coop.md`. Parita F-086–F-094 (W `done` za S0–S5, F `todo`, C11: F až v S6).
 Postup v každé fázi: sdílená vrstva → W → parita, jako u M5. Server běží na JODA za Cloudflare
 Tunnelem (`docs/coop.md`), web na Pages se Spolu; nasazuje se jen na Ol1nův pokyn, zásady soukromí dřív (C13).
 
@@ -12,7 +12,7 @@ Tunnelem (`docs/coop.md`), web na Pages se Spolu; nasazuje se jen na Ol1nův pok
 | S2 | signály a parta (W) | W hotovo, nasazeno (níže); K1 přeskočena (Ol1n 2026-11-30) |
 | S3 | město žije i o samotě (W) | W hotovo, nasazeno (níže) |
 | S4 | společné minihry (W), kontrakt v2 | W hotovo, nasazeno (níže) |
-| S5 | srazy (W) | todo |
+| S5 | srazy (W) | W hotovo, nasazeno (níže) |
 | S6 | appky (F), odkaz do appky, propojení zařízení, oznámení | todo |
 
 ## S0 – OVĚŘ
@@ -250,6 +250,52 @@ testovací hráči kouřového testu (profily vyexpirují za rok) a výsledek d�
 místa (do smazání profilu); hry stejného zadání byly vzdané a Sprint ukončený, ty se neukládají. Zápasy a tahy
 byly jen v paměti. Ručně se nemaže nic.
 
+## S5 – Srazy (W)
+
+Ol1n 2026-12-01: „Pokračuj“. PR #374 (shared: coop v7, protokol 5, economy v5, firstrun v3, cities v4, server),
+#375 (zásady soukromí, sloučené před nasazením serveru), #376 (web), #377 (kouřový test proti nasazenému),
+tento PR (parita W done F-025, F-086, F-094).
+
+| OVĚŘ | Zjištění |
+|---|---|
+| Výběr památky srazu (P0 od S0) a `/v1/cities` | `rules.MeetAt` v Go i W a vektory `meet` platily; `/v1/cities` vrací `meet`, `meetStartS`, `meetPhase` z téhož pravidla. Přibyly vektory srazů 2026-12-01 9–12 h ve všech čtyřech městech se skutečnými kandidáty (Go je nahrává, W přehrává, F v S6); kouřový test porovná dva prohlížeče a server (místně i proti nasazenému). Existující texty `coopMeetSoon`, `coopMeetNow` ze S0 se použily. |
+| Skupinová fotka a `specs/photo.md` | Pravidla `photo` (P0) ani razítka Pasu se nemění: fotka srazu používá jen pohled Foťáku (pauza `photo`, nájezd kamery), proto `photo.md` a `passport.md` zůstaly v1 (vyšší verze by vynutila nové `specVersion` ve vektorech a F bez změny pravidel). Chování je v `coop.md` v7, pohlednice jsou zvláštní stránka Pasu (jako Lidé). |
+| Hodina srazu na serveru | Server ji nehlídá (C7, hlídá klient): díky tomu jde test proti nasazenému serveru bez čekání přes ladicí `?meetshift` (jen s `?debug`). Server hlídá jen kandidáta srazu, vzdálenost odesílatele a jednu fotku za `meet_shot_min_s` v instanci. |
+| Snímek obrazovky | `engine.onEndFrameObservable` + `drawImage` WebGL plátna a překryvu ve stejném snímku (bez `preserveDrawingBuffer`), zmenšeno na 288 px, JPEG ~58 kB; v zařízení nejvýš 12 fotek (`localStorage` `metropole:coopCards`), bez místa zůstane záznam bez obrázku. |
+| Kilometry party | Počítá server z přijatých poloh (klient nic neposílá navíc): člen přičte vlastní ujetou vzdálenost, když je jiný člen téže party do `convoy_m`, oba aspoň `convoy_min_mps`, stejná vrstva, poloha do 2 s. V paměti, do SQLite (`party_weeks`) každých 30 s a při vypnutí; test otevře databázi S4 a data zůstanou. |
+| Boti proti nasazenému serveru | Cloudflare odmítne klientskou hlavičku `CF-Connecting-IP` (403): boti jdou bez ní (jako v S3), pět spojení z jedné adresy je pod `max_conns_per_ip`. |
+
+**Hotovo:** sraz v celou hodinu (karta jednou za hodinu: „Za N min sraz: …“ / „Sraz právě běží: …“ s Jedu = navigace
+k památce a Teď ne; když jinde jezdí víc lidí a jejich sraz je blízko, „Jet do … · jezdí tam N“ otevře Cesty), tyrkysová
+pilulka v HUD (památka, za kolik minut / kolik zbývá, vzdálenost; klepnutí = navigace), šipka na okraji, čárkovaný kroužek
+fotozóny, bod na mapě, sraz na úvodní kartě a u všech měst v Cestách; skupinová fotka pro všechny naráz (tlačítko u památky
+během srazu, `MeetShot` → `MeetShotGo` se společným časem, kamera nad památku a auta, odpočet se jménem fotografa, záblesk,
+pohlednice v Pasu s datem a počtem aut, odměna 10 za každé další auto se stropem 80 jednou za hodinu srazu); cíl party
+na týden (30 km v konvoji, postup v Nastavení → Spolu → parta, pohlednice týdne).
+
+### Měření (MacBook Apple Silicon)
+
+| Co | Naměřeno | Rozpočet |
+|---|---|---|
+| `smoke:coop --s5only --weekbots 6 --full` místně | A, B a server stejná památka hodiny (`bridge_tower`); upozornění, Jedu → navigace `coop:lm:st_nicholas`, pilulka, mapa, Cesty se srazy čtyř měst; fotka se 3 boty: **4 auta**, obrázek 59 kB v Pasu, +30; týden party 6 botů v konvoji → 33,7 / 30 km → pohlednice týdne; 0 chyb | – |
+| `smoke:coop --s5only` proti `https://lioilsources.github.io/GTT/` a JODA | dva klienti a server `vysehrad` pro 11:00; fotka se 3 boty: 4 auta, 58 kB, +30; `PartyWeek` po založení party; 0 chyb, 0 síťových řádků | – |
+| Data, plná místnost na srazu (prohlížeč stojí u památky + 23 botů kroužících kolem, Praha) | **5,06 MB/h** (rámce WS, 9,9 zpráv/s), s TLS **~5,85 MB/h**; boti 5,7 MB/h | 8 MB/h |
+| Data, 24 botů na jednom místě (`coopbots -n 24 -cluster 1`) | `aoi_full` 6: 6,98 MB/h, s TLS **8,33**; 5: 6,33 / 7,68; **4: 5,70 / 7,06** | 8 MB/h |
+| Čas snímku, `?bench` NYC, Chrome s GPU (Metal, bez omezení snímků), 412 × 915 @2× | bez Spolu p99 5,1 ms (2 běhy), `?coopsim=8` 5,9 ms, `?coopsim=23` 7,1 a 7,4 ms (p50 1,5 / 2,2 / 3,4 ms) | 120 Hz = 8,3 ms |
+| Čas snímku v kouřovém testu (swiftshader, jen kontrola běhu) | sám p99 133 ms, s 23 boty 100 ms | – |
+
+**Úprava tuning:** plná místnost na jednom místě byla s TLS nad rozpočtem (8,33 MB/h u botů, S1 v prohlížeči 8,2), proto
+`aoi_full` 6 → 4 (nejbližší 4 auta 8× za sekundu, další v okruhu 1× za sekundu s dopočtem): boti 7,06, prohlížeč na srazu
+5,85 MB/h s TLS. Bench bez omezení snímků je citlivější než měření S1/S3 při 120 Hz: 23 cizích aut přidá ~2,3 ms p99,
+snímek ale zůstává pod 8,3 ms (8 aut +0,8 ms; měření S1 při 120 Hz dávalo +0 %).
+
+**Nasazení 2026-12-01:** po sloučení #374 a #375 JODA `git pull && docker compose --profile tunnel up -d --build` (log
+`coop up protocol 5`, `/healthz` ok, `/v1/cities` ok, svazek zachován, schéma jen přibylo: `party_weeks`), pak sloučen
+#376 a Pages nasadil web `37ae2d3` (protokol 5). Web po #374 (`138e3ad`) posílal protokol 5 se starým kódem; server ho
+bral (kontroluje jen `protocol_min`). V ostré databázi z testů zůstali čtyři noví testovací hráči kouřového testu (dva
+z běhu, kterému boti spadli na 403) a tři boti (profily vyexpirují za rok) a jedna parta testovacího hráče se členstvím
+(týden party 0, do `party_weeks` se nic nezapsalo). Fotky a povely k fotce server neukládá. Ručně se nemaže nic.
+
 ## Rizika a co zbývá
 - Rozpočet dat je těsný jen v plné místnosti na jednom místě; ověřit v kouřovém testu S1 se
   skutečným TLS (odhad +1,4 MB/h za TLS záznamy při ~17 zprávách za sekundu).
@@ -266,3 +312,5 @@ byly jen v paměti. Ručně se nemaže nic.
 - S4: ověřit na dvou telefonech (`plans/verify.yaml` M8-S4); restart serveru ukončí běžící zápasy (jsou jen
   v paměti); průběh stejného zadání ukazuje čas hry, ne skóre (hry skóre během partie nehlásí).
 - F klient: F-093 (místo u stolu, zápasy) a F-025 v4 `todo` do S6.
+- S5: ověřit na dvou telefonech (`plans/verify.yaml` M8-S5); fotka srazu na WebGPU nevyzkoušená (snímek se bere
+  na konci snímku z plátna); parkující boti mají stav „jede“ (boti, ne klient); F-094 a F-025 v5 `todo` do S6.
