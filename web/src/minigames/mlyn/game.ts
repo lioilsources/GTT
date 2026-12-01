@@ -3,7 +3,7 @@ import type { Minigame, MinigameEnv } from '../api';
 import { h, svg } from '../dom';
 import { aiPrng } from '../rules';
 import { mountShell } from '../shell';
-import { turnDriver } from '../turns';
+import { opponent, withHistory } from '../table';
 import { MILLS, MlynRules, mlynConfig, type MlynAction, type MlynState } from './rules';
 
 /** Point positions on a 7×7 grid (specs/minigames/mlyn.md "Deska"). */
@@ -33,7 +33,9 @@ export function mlyn(env: MinigameEnv): Minigame {
         start(api) {
           const rules = new MlynRules();
           const ai = aiPrng(ctx.seed);
-          let s: MlynState = rules.init(mlynConfig(tm), ctx.seed);
+          const cfg = mlynConfig(tm);
+          const apply = (st: MlynState, a: Record<string, unknown>): MlynState => rules.apply(st, a as MlynAction);
+          let s: MlynState = withHistory(env, rules.init(cfg, ctx.seed), apply);
           let legal: Move[] = [];
           let from = -1;
           /** Moves waiting for the removal choice (same from and to). */
@@ -45,15 +47,25 @@ export function mlyn(env: MinigameEnv): Minigame {
           const note = h('div.board-note');
           api.body.append(h('div.board-game', {}, info, board, note));
 
-          const driver = turnDriver({
-            api, thinkS: tm.aiThinkS,
-            aiTurn: () => !s.over && s.turn === 'ai',
-            aiMove: () => play(rules.aiAction(s, ctx.difficulty, ai) as Move),
-            result: () => rules.result(s),
+          const op = opponent({
+            api, env, thinkS: tm.aiThinkS,
+            state: () => s, snapshot: () => s, result: () => rules.result(s),
+            aiMove: () => rules.aiAction(s, ctx.difficulty, ai),
+            play: (a) => play(a as Move),
+            reset: (hist) => {
+              s = rules.init(cfg, ctx.seed);
+              for (const a of hist) s = apply(s, a);
+              taking = [];
+              from = -1;
+              refresh();
+              draw();
+            },
+            refresh: () => api.status(op.status()),
           });
+          const me = op.me;
 
           const refresh = (): void => {
-            legal = s.turn === 'player' && !s.over ? (rules.legalActions(s) as Move[]) : [];
+            legal = s.turn === me && !s.over ? (rules.legalActions(s) as Move[]) : [];
           };
 
           function draw(): void {
@@ -62,7 +74,7 @@ export function mlyn(env: MinigameEnv): Minigame {
               const [x1, y1] = px(a), [x2, y2] = px(c);
               board.append(svg('line', { x1, y1, x2, y2, class: 'mill-line' }));
             }
-            const placing = s.hand.player > 0;
+            const placing = s.hand[me] > 0;
             const targets = new Set(taking.length ? [] : legal.filter((m) => (placing ? m.from === -1 : m.from === from)).map((m) => m.to));
             const movable = new Set(placing ? [] : legal.map((m) => m.from));
             const removable = new Set(taking.map((m) => m.remove));
@@ -84,13 +96,13 @@ export function mlyn(env: MinigameEnv): Minigame {
               g.addEventListener('click', () => tap(p));
               board.append(g);
             }
-            info.textContent = t('mlynHand', { player: s.hand.player, ai: s.hand.ai });
-            api.status(s.over ? '' : s.turn === 'player' ? t('yourTurn') : t('opponentTurn'));
+            info.textContent = t('mlynHand', { player: s.hand[me], ai: s.hand[me === 'player' ? 'ai' : 'player'] });
+            api.status(op.status());
             note.textContent = taking.length ? t('mlynTake') : '';
           }
 
           function tap(p: number): void {
-            if (api.paused || s.over || s.turn !== 'player') return;
+            if (api.paused || !op.myTurn()) return;
             if (taking.length) {
               const m = taking.find((x) => x.remove === p);
               if (m) {
@@ -100,8 +112,8 @@ export function mlyn(env: MinigameEnv): Minigame {
               }
               return;
             }
-            const placing = s.hand.player > 0;
-            if (!placing && s.board[p] === 'w') {
+            const placing = s.hand[me] > 0;
+            if (!placing && s.board[p] === (me === 'player' ? 'w' : 'b')) {
               from = legal.some((m) => m.from === p) ? p : -1;
               draw();
               return;
@@ -123,19 +135,19 @@ export function mlyn(env: MinigameEnv): Minigame {
           function play(a: Move): void {
             if (s.over) return;
             s = rules.apply(s, a);
-            lastAi = a.by === 'ai' ? a : lastAi;
+            lastAi = a.by !== me ? a : lastAi;
             refresh();
             draw();
-            driver.after();
+            op.after(a);
           }
 
           refresh();
           draw();
           return {
-            stop: () => driver.stop(),
+            stop: () => op.stop(),
             timeout: () => {
-              if (s.over) return;
-              driver.stop();
+              if (s.over || op.table) return;
+              op.stop();
               s = rules.apply(s, { by: 'timeout' } as MlynAction);
               taking = [];
               legal = [];

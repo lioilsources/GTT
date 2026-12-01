@@ -3,7 +3,7 @@ import './coop.css';
 import type { DriveWorld } from '../drive/driveWorld';
 import type { MessageKey } from '../gen/i18n';
 import { cityIdNames, cityIdValues, minigameIdValues, type MinigameId } from '../gen/ids';
-import { SignalKind, Status, ThingKind, type ContactInfo } from '../gen/pb/coop_pb';
+import { MatchMode, SignalKind, Status, ThingKind, type ContactInfo } from '../gen/pb/coop_pb';
 import { tokens } from '../gen/tokens';
 import type { Tuning } from '../gen/tuning';
 import { readCoop } from '../loop/economy';
@@ -34,6 +34,22 @@ export interface SocialLoop {
   readonly playing: MinigameId | null;
   /** S3: the seed of the next game at a spot (a challenge), null = random. */
   seedFor?: ((spotId: string) => number | null) | null;
+  /** S4 hooks (specs/coop.md v6, LoopApi): hold a start, the match level, a table seat, a common start. */
+  gate?: ((spotId: string) => boolean) | null;
+  levelFor?: ((spotId: string) => number | null) | null;
+  tableFor?: ((spotId: string) => import('../minigames/api').TableSeat | null) | null;
+  worldOpts?: ((spotId: string) => import('../minigames/api').WorldStartOpts | null) | null;
+  start?: (spotId: string) => void;
+  worldGames?: Partial<Record<MinigameId, unknown>>;
+}
+
+/** S4: an accepted invitation (the inviter on ACCEPT, the invited on Jedu). */
+export interface Accepted {
+  peer: Peer;
+  kind: SignalKind;
+  thing: Thing;
+  mode: MatchMode;
+  inviter: boolean;
 }
 
 export interface SocialEnv {
@@ -82,6 +98,12 @@ export interface SocialApi {
   isContact(idHex: string): boolean;
   /** S3: navigation to a spot like a feed card (index in spots.yaml order). */
   goSpot(index: number): boolean;
+  /** S4: an invitation was accepted (games together, convoy). */
+  onAccept: Array<(a: Accepted) => void>;
+  /** S4: rewards through economy (op coop, caps); returns the amount paid. */
+  pay(kind: 'win' | 'team' | 'arrive' | 'duo', p: { id: Uint8Array }): number;
+  /** S4: a peer met in a game together (Add to contacts becomes available). */
+  playedWith(idHex: string): void;
 }
 
 const SIGNAL_ACCEPT = SignalKind.SIGNAL_ACCEPT, SIGNAL_DECLINE = SignalKind.SIGNAL_DECLINE;
@@ -214,7 +236,14 @@ export function installSocial(env: SocialEnv): SocialApi {
 
   // ---------- signals
   const sentTo = new Set<string>(), gotFrom = new Set<string>(), playedWith = new Set<string>(), offeredBy = new Set<string>();
-  let lastInvite: { thing: Thing; at: number } | null = null;
+  let lastInvite: { thing: Thing; at: number; kind: SignalKind; mode: MatchMode } | null = null;
+  // S4: how to play an INVITE_GAME together (the mode row of the wheel).
+  let inviteMode: MatchMode = MatchMode.MATCH_VERSUS;
+  const modeKey = (m: MatchMode): MessageKey => (m === MatchMode.MATCH_TEAM ? 'coopMode_team' : m === MatchMode.MATCH_TABLE ? 'coopMode_table' : 'coopMode_versus');
+  const tableAt = (th: Thing | null): boolean => {
+    const g = th && th.kind === ThingKind.THING_SPOT ? city.spots.items[th.index]?.minigame : undefined;
+    return !!g && tuning.coop.tableGames.includes(g);
+  };
   let lastGameEnd = -Infinity;
   const bubbles = new Map<number, { text: string; until: number }>();
 
@@ -224,14 +253,16 @@ export function installSocial(env: SocialEnv): SocialApi {
       phone.toast(t('coopWheelNobody'));
       return;
     }
-    if (!client.signal(k, to, th)) {
+    const mode = k === SignalKind.SIGNAL_INVITE_GAME && (inviteMode !== MatchMode.MATCH_TABLE || tableAt(th)) ? inviteMode : MatchMode.MATCH_VERSUS;
+    if (!client.signal(k, to, th, mode)) {
       phone.toast(client.state === 'joined' ? t('coopSignalWait') : t('coopOffline'));
       return;
     }
     const target = to ? client.peers.get(to) : null;
     for (const p of target ? [target] : around) sentTo.add(hex(p.id));
-    if (isInvite(k) && th) lastInvite = { thing: th, at: now };
-    phone.toast(t('coopSignalSent', { text: sigText(k, th) }));
+    if (isInvite(k) && th) lastInvite = { thing: th, at: now, kind: k, mode };
+    const text = sigText(k, th);
+    phone.toast(t('coopSignalSent', { text: k === SignalKind.SIGNAL_INVITE_GAME ? t('coopInviteMode', { text, mode: t(modeKey(mode)) }) : text }));
     closeSheet();
   };
 
@@ -247,18 +278,35 @@ export function installSocial(env: SocialEnv): SocialApi {
     };
     const group = (title: MessageKey, ks: readonly SignalKind[]): HTMLElement[] =>
       [h('div.coop-group-title', {}, t(title)), h('div.coop-grid', {}, ...ks.map(button))];
+    // S4: the mode of INVITE_GAME (at one table only at a spot of a table game).
+    const gameThing = pickThing(SignalKind.SIGNAL_INVITE_GAME, w, car.x, car.y, ct.inviteRangeM);
+    if (inviteMode === MatchMode.MATCH_TABLE && !tableAt(gameThing)) inviteMode = MatchMode.MATCH_VERSUS;
+    const modeRow = h('div.coop-row.coop-modes', {}, ...[MatchMode.MATCH_VERSUS, MatchMode.MATCH_TEAM, MatchMode.MATCH_TABLE].map((m) => {
+      const b = h('button.coop-btn.coop-mode', {
+        type: 'button', disabled: m === MatchMode.MATCH_TABLE && !tableAt(gameThing),
+        className: `coop-btn coop-mode${m === inviteMode ? ' primary' : ''}`,
+        onclick: () => {
+          inviteMode = m;
+          for (const x of modeRow.querySelectorAll<HTMLElement>('.coop-mode')) x.classList.toggle('primary', x.dataset['mode'] === String(m));
+        },
+      }, t(modeKey(m)));
+      b.dataset['mode'] = String(m);
+      return b;
+    }));
     const after = now - lastGameEnd < ct.afterGameS * 1000;
     showSheet(h('div.coop-sheet.coop-wheel', {},
       h('div.coop-sheet-head', {}, h('span', {}, peer ? t('coopWheelTo', { name: env.nameOf(peer.name) }) : t('coopWheelTitle')),
         h('button.round', { type: 'button', title: t('close'), onclick: closeSheet }, '✕')),
       ...group('coopWheelStanding', STANDING),
+      h('div.coop-group-title', {}, t('coopWheelMode')), modeRow,
       ...group('coopWheelInvites', INVITES),
       ...(after ? group('coopWheelAfter', AFTER_GAME) : []),
       ...(to ? [] : api.wheelExtra.flatMap((f) => f(closeSheet)))));
   };
 
-  const showInvite = (p: Peer, kind: SignalKind, th: Thing, text: string): void => {
+  const showInvite = (p: Peer, kind: SignalKind, th: Thing, text0: string, mode: MatchMode): void => {
     const from = p.slot, name = env.nameOf(p.name);
+    const text = kind === SignalKind.SIGNAL_INVITE_GAME ? t('coopInviteMode', { text: text0, mode: t(modeKey(mode)) }) : text0;
     let close = (): void => {};
     const el = h('div.coop-card.coop-invite', {},
       h('div.coop-card-title', {}, t('coopInviteFrom', { name })),
@@ -268,6 +316,7 @@ export function installSocial(env: SocialEnv): SocialApi {
           client.signal(SIGNAL_ACCEPT, from, null);
           playedWith.add(hex(p.id));
           goThing(th);
+          for (const f of api.onAccept) f({ peer: p, kind, thing: th, mode, inviter: false });
           close();
         } }, t('coopGo')),
         h('button.coop-btn.coop-notnow', { type: 'button', onclick: () => {
@@ -290,6 +339,7 @@ export function installSocial(env: SocialEnv): SocialApi {
         if (lastInvite && now - lastInvite.at < ct.inviteShowS * 3000) {
           goThing(lastInvite.thing);
           phone.toast(t('coopInviteGoing', { name, place: thingName(lastInvite.thing) }));
+          for (const f of api.onAccept) f({ peer: p, kind: lastInvite.kind, thing: lastInvite.thing, mode: lastInvite.mode, inviter: true });
         } else phone.toast(t('coopSignalFrom', { name, text: t('coopSig_accept') }));
         continue;
       }
@@ -300,7 +350,7 @@ export function installSocial(env: SocialEnv): SocialApi {
       const th = validThing(s.thing) ? s.thing : null;
       const text = sigText(s.kind, th);
       if (isInvite(s.kind)) {
-        if (th) showInvite(p, s.kind, th, text);
+        if (th) showInvite(p, s.kind, th, text, s.mode);
         continue;
       }
       bubbles.set(s.from, { text, until: now + ct.signalShowS * 1000 });
@@ -726,6 +776,16 @@ export function installSocial(env: SocialEnv): SocialApi {
     wheelExtra: [],
     isContact,
     goSpot: (i) => goThing({ kind: ThingKind.THING_SPOT, index: i }),
+    onAccept: [],
+    pay: (kind, p) => {
+      if (!loop) return 0;
+      const day = Math.floor(client.nowS() / 86400);
+      const last = loop.book.pay({ by: 'player', op: 'coop', kind, peer: hex(p.id), day });
+      lists.writeEco(loop.book.eco.coop);
+      void loop.save();
+      return last.amount;
+    },
+    playedWith: (k) => playedWith.add(k),
   };
   return api;
 }

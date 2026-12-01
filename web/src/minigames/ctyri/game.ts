@@ -3,8 +3,8 @@ import type { Minigame, MinigameEnv } from '../api';
 import { h, svg } from '../dom';
 import { aiPrng } from '../rules';
 import { mountShell } from '../shell';
-import { turnDriver } from '../turns';
-import { COLS, CtyriRules, ROWS, ctyriConfig, winningLine, type CtyriState } from './rules';
+import { opponent, withHistory } from '../table';
+import { COLS, CtyriRules, ROWS, ctyriConfig, winningLine, type CtyriAction, type CtyriState } from './rules';
 
 /** Čtyři v řadě, specs/minigames/ctyri.md: a tap anywhere in a column drops a disc there. */
 export function ctyri(env: MinigameEnv): Minigame {
@@ -20,18 +20,27 @@ export function ctyri(env: MinigameEnv): Minigame {
         start(api) {
           const rules = new CtyriRules();
           const ai = aiPrng(ctx.seed);
-          let s: CtyriState = rules.init(ctyriConfig(tm), ctx.seed);
+          const cfg = ctyriConfig(tm);
+          const apply = (st: CtyriState, a: Record<string, unknown>): CtyriState => rules.apply(st, a as CtyriAction);
+          let s: CtyriState = withHistory(env, rules.init(cfg, ctx.seed), apply);
           let last = -1;
 
           const board = svg('svg', { class: 'grid-board', viewBox: `0 0 ${COLS * 10} ${ROWS * 10}`, preserveAspectRatio: 'xMidYMid meet' });
           api.body.append(h('div.board-game', {}, board, h('div.board-note')));
 
-          const driver = turnDriver({
-            api, thinkS: tm.aiThinkS,
-            aiTurn: () => !s.over && s.turn === 'ai',
-            aiMove: () => play(rules.aiAction(s, ctx.difficulty, ai) as { by: 'ai'; col: number }),
-            result: () => rules.result(s),
+          const op = opponent({
+            api, env, thinkS: tm.aiThinkS,
+            state: () => s, snapshot: () => s, result: () => rules.result(s),
+            aiMove: () => rules.aiAction(s, ctx.difficulty, ai),
+            play: (a) => play(a as { by: 'player' | 'ai'; col: number }),
+            reset: (hist) => {
+              s = rules.init(cfg, ctx.seed);
+              for (const a of hist) s = apply(s, a);
+              draw();
+            },
+            refresh: () => api.status(op.status()),
           });
+          const me = op.me;
 
           function draw(): void {
             board.replaceChildren();
@@ -52,12 +61,12 @@ export function ctyri(env: MinigameEnv): Minigame {
               hit.addEventListener('click', () => tap(col));
               board.append(hit);
             }
-            api.status(s.over ? '' : s.turn === 'player' ? t('yourTurn') : t('opponentTurn'));
+            api.status(op.status());
           }
 
           function tap(col: number): void {
-            if (api.paused || s.over || s.turn !== 'player' || s.board[col] !== '.') return;
-            play({ by: 'player', col });
+            if (api.paused || !op.myTurn() || s.board[col] !== '.') return;
+            play({ by: me, col });
           }
 
           function play(a: { by: 'player' | 'ai'; col: number }): void {
@@ -65,15 +74,15 @@ export function ctyri(env: MinigameEnv): Minigame {
             last = rules.landingCell(s, a.col);
             s = rules.apply(s, a);
             draw();
-            driver.after();
+            op.after(a);
           }
 
           draw();
           return {
-            stop: () => driver.stop(),
+            stop: () => op.stop(),
             timeout: () => {
-              if (s.over) return;
-              driver.stop();
+              if (s.over || op.table) return;
+              op.stop();
               s = rules.apply(s, { by: 'timeout' });
               draw();
               api.finish(rules.result(s)!);

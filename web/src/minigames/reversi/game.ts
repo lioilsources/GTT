@@ -3,8 +3,8 @@ import type { Minigame, MinigameEnv } from '../api';
 import { h, svg } from '../dom';
 import { aiPrng } from '../rules';
 import { mountShell } from '../shell';
-import { turnDriver } from '../turns';
-import { ReversiRules, discs, reversiConfig, type ReversiState } from './rules';
+import { opponent, withHistory } from '../table';
+import { ReversiRules, discs, reversiConfig, type ReversiAction, type ReversiState } from './rules';
 
 /**
  * Reversi, specs/minigames/reversi.md: legal squares carry small dots, a tap plays. Without a legal
@@ -23,7 +23,9 @@ export function reversi(env: MinigameEnv): Minigame {
         start(api) {
           const rules = new ReversiRules();
           const ai = aiPrng(ctx.seed);
-          let s: ReversiState = rules.init(reversiConfig(tm), ctx.seed);
+          const cfg = reversiConfig(tm);
+          const apply = (st: ReversiState, a: Record<string, unknown>): ReversiState => rules.apply(st, a as ReversiAction);
+          let s: ReversiState = withHistory(env, rules.init(cfg, ctx.seed), apply);
           let last = -1;
           let passTimer = 0;
 
@@ -32,15 +34,22 @@ export function reversi(env: MinigameEnv): Minigame {
           const note = h('div.board-note');
           api.body.append(h('div.board-game', {}, info, board, note));
 
-          const driver = turnDriver({
-            api, thinkS: tm.aiThinkS,
-            aiTurn: () => !s.over && s.turn === 'ai',
-            aiMove: () => play(rules.aiAction(s, ctx.difficulty, ai) as { by: 'ai'; cell: number }),
-            result: () => rules.result(s),
+          const op = opponent({
+            api, env, thinkS: tm.aiThinkS,
+            state: () => s, snapshot: () => s, result: () => rules.result(s),
+            aiMove: () => rules.aiAction(s, ctx.difficulty, ai),
+            play: (a) => play(a as { by: 'player' | 'ai'; cell: number }),
+            reset: (hist) => {
+              s = rules.init(cfg, ctx.seed);
+              for (const a of hist) s = apply(s, a);
+              draw();
+            },
+            refresh: () => api.status(op.status()),
           });
+          const me = op.me;
 
           const legalCells = (): number[] =>
-            s.turn === 'player' && !s.over ? rules.legalActions(s).map((a) => ('cell' in a ? a.cell : -1)) : [];
+            s.turn === me && !s.over ? rules.legalActions(s).map((a) => ('cell' in a ? a.cell : -1)) : [];
 
           function draw(): void {
             board.replaceChildren();
@@ -55,13 +64,13 @@ export function reversi(env: MinigameEnv): Minigame {
               g.addEventListener('click', () => tap(i));
               board.append(g);
             }
-            info.textContent = t('reversiCount', { player: discs(s.board, 'player'), ai: discs(s.board, 'ai') });
-            api.status(s.over ? '' : s.turn === 'player' ? t('yourTurn') : t('opponentTurn'));
+            info.textContent = t('reversiCount', { player: discs(s.board, me), ai: discs(s.board, me === 'player' ? 'ai' : 'player') });
+            api.status(op.status());
           }
 
           function tap(i: number): void {
-            if (api.paused || s.over || s.turn !== 'player' || !legalCells().includes(i)) return;
-            play({ by: 'player', cell: i });
+            if (api.paused || !op.myTurn() || !legalCells().includes(i)) return;
+            play({ by: me, cell: i });
           }
 
           function play(a: { by: 'player' | 'ai'; cell: number }): void {
@@ -69,9 +78,9 @@ export function reversi(env: MinigameEnv): Minigame {
             s = rules.apply(s, a);
             if (a.cell >= 0) last = a.cell;
             draw();
-            if (driver.after()) return;
+            if (op.after(a)) return;
             // The player has only the pass: show the toast, then pass on their behalf.
-            if (s.turn === 'player' && legalCells()[0] === -1) {
+            if (s.turn === me && legalCells()[0] === -1) {
               note.textContent = t('reversiPass');
               window.clearTimeout(passTimer);
               passTimer = window.setTimeout(function tick() {
@@ -80,7 +89,7 @@ export function reversi(env: MinigameEnv): Minigame {
                   return;
                 }
                 note.textContent = '';
-                play({ by: 'player', cell: -1 });
+                play({ by: me, cell: -1 });
               }, 1200);
             }
           }
@@ -88,12 +97,12 @@ export function reversi(env: MinigameEnv): Minigame {
           draw();
           return {
             stop: () => {
-              driver.stop();
+              op.stop();
               window.clearTimeout(passTimer);
             },
             timeout: () => {
-              if (s.over) return;
-              driver.stop();
+              if (s.over || op.table) return;
+              op.stop();
               window.clearTimeout(passTimer);
               s = rules.apply(s, { by: 'timeout' });
               draw();

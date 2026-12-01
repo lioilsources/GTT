@@ -6,13 +6,13 @@ import type { Replayer } from '../rules/vectors';
 import { badges, hex as hexOf, partyBytes, partyCode, unhex } from './social';
 
 /**
- * P0 parts of Spolu (specs/coop.md v5): the 16-bit sender clock, city of the day, meetup,
- * duo result, state fingerprint, message encoding, crew link code, People badges, record order and
- * trace samples. Integers only; replayed by vectors/coop.json
+ * P0 parts of Spolu (specs/coop.md v6): the 16-bit sender clock, city of the day, meetup,
+ * duo result, state fingerprint, message encoding, crew link code, People badges, record order,
+ * trace samples, a table move as numbers and the outcome at one table. Integers only; replayed by vectors/coop.json
  * (reference: server/coop/internal/rules). No DOM, no network.
  */
 
-export const COOP_SPEC_VERSION = 5;
+export const COOP_SPEC_VERSION = 6;
 
 /** Non-negative a mod m. */
 const mod = (a: number, m: number): number => ((a % m) + m) % m;
@@ -177,6 +177,73 @@ export function encodeJson(dir: 'client' | 'server', msg: unknown): Uint8Array {
   return toBinary(schema, fromJson(schema, msg as JsonValue));
 }
 
+// ---------- S4: one table (specs/coop.md v6 "Tah jako čísla", "Výsledek u stolu")
+
+export type Side = 'player' | 'ai';
+
+/** Integer fields of each table game's action in Move.a order ("path": the whole draughts path). */
+export const MOVE_FIELDS: Readonly<Record<string, readonly string[]>> = {
+  piskvorky: ['cell'],
+  ctyri: ['col'],
+  reversi: ['cell'],
+  dama: ['path'],
+  mlyn: ['from', 'to', 'remove'],
+  sachy: ['from', 'to'],
+};
+
+/** Seat 1 (host) plays the rules side player, seat 2 (guest) ai. */
+export const seatSide = (seat: number): Side => (seat === 2 ? 'ai' : 'player');
+
+/** A table game's action as the numbers of Move.a; null when it is not a move. */
+export function moveNumbers(game: string, action: Record<string, unknown>): number[] | null {
+  const fs = MOVE_FIELDS[game];
+  if (!fs) return null;
+  const out: number[] = [];
+  for (const f of fs) {
+    const v = action[f];
+    if (f === 'path') {
+      if (!Array.isArray(v) || v.length < 2 || !v.every((x) => Number.isInteger(x))) return null;
+      out.push(...(v as number[]));
+    } else {
+      if (!Number.isInteger(v)) return null;
+      out.push(v as number);
+    }
+  }
+  return out;
+}
+
+/** The action of Move.a played from a seat; null for a wrong count, seat or game. */
+export function moveAction(game: string, a: readonly number[], seat: number): Record<string, unknown> | null {
+  const fs = MOVE_FIELDS[game];
+  if (!fs || (seat !== 1 && seat !== 2)) return null;
+  const act: Record<string, unknown> = { by: seatSide(seat) };
+  if (fs[0] === 'path') {
+    if (a.length < 2) return null;
+    act['path'] = [...a];
+    return act;
+  }
+  if (a.length !== fs.length) return null;
+  fs.forEach((f, i) => (act[f] = a[i]));
+  return act;
+}
+
+export type TableEnd = 'done' | 'left' | 'timeout' | 'forfeit' | 'mismatch' | 'expired' | 'replaced';
+export type TableOutcome = 'win' | 'lose' | 'draw' | 'void';
+
+/** The end of a table game for one seat and its stars (win 3, draw 1, else 0). */
+export function tableOutcome(seat: number, end: TableEnd, winner: string, loser: number): { outcome: TableOutcome; stars: number } {
+  let outcome: TableOutcome = 'void';
+  if (end === 'done') {
+    if (winner === 'draw') outcome = 'draw';
+    else if (winner === seatSide(seat)) outcome = 'win';
+    else if (winner === 'player' || winner === 'ai') outcome = 'lose';
+  } else if (end === 'left' || end === 'timeout' || end === 'forfeit') {
+    if (loser === seat) outcome = 'lose';
+    else if (loser === 3 - seat) outcome = 'win';
+  }
+  return { outcome, stars: outcome === 'win' ? 3 : outcome === 'draw' ? 1 : 0 };
+}
+
 /** vectors/coop.json replay (tests/vectors.test.ts): one answer per step. */
 export const coopReplayer: Replayer = (c) =>
   c.steps.map(({ action: a }) => {
@@ -221,6 +288,12 @@ export const coopReplayer: Replayer = (c) =>
         const ss = decodeTrace(a['x'] as number, a['y'] as number, a['heading'] as number, a['layer'] as number, a['d'] as number[]);
         return { samples: ss ? ss.map((q) => [q.t, q.x, q.y, q.heading, q.layer]) : null };
       }
+      case 'move':
+        return { a: moveNumbers(a['game'] as string, a['action'] as Record<string, unknown>) };
+      case 'unmove':
+        return { action: moveAction(a['game'] as string, a['a'] as number[], a['seat'] as number) };
+      case 'table':
+        return tableOutcome(a['seat'] as number, a['end'] as TableEnd, a['winner'] as string, a['loser'] as number);
       default:
         throw new Error(`coop: unknown op ${String(a['op'])}`);
     }

@@ -7,7 +7,7 @@ import type { Locale, MessageKey } from '../gen/i18n';
 import { carIdValues, minigameCatalog, type MinigameId } from '../gen/ids';
 import type { MinigameResult, NpcPack, Save } from '../gen/schema';
 import type { Tuning } from '../gen/tuning';
-import type { WorldMinigame } from '../minigames/api';
+import type { TableSeat, WorldMinigame, WorldStartOpts } from '../minigames/api';
 import { h } from '../minigames/dom';
 import { overlays } from '../pause';
 import { minigames } from '../minigames/registry';
@@ -86,6 +86,14 @@ export interface LoopApi {
   noPlay: Set<string>;
   /** The seed of the next game at a spot, or null for a random one (a Spolu challenge, specs/coop.md v5). */
   seedFor: ((spotId: string) => number | null) | null;
+  /** S4 (specs/coop.md v6): a game together holds the start at its spot (waiting for the other); true = held. */
+  gate: ((spotId: string) => boolean) | null;
+  /** S4: the difficulty of the next game at a spot (the match level), or null for the loop's own. */
+  levelFor: ((spotId: string) => number | null) | null;
+  /** S4: a seat at one table for the next game at a spot, or null. */
+  tableFor: ((spotId: string) => TableSeat | null) | null;
+  /** S4: extras for a world minigame start (the common sprint start), or null. */
+  worldOpts: ((spotId: string) => WorldStartOpts | null) | null;
 }
 
 /** Upgrade levels and looks per car as saved (specs/save.md format 5). */
@@ -220,6 +228,7 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
     const spot = spotById.get(spotId);
     const mg = chosen ?? spot?.minigame;
     if (busy || !spot || !mg || inWorldGame()) return;
+    if (!chosen && api.gate?.(spotId)) return;
     // Everything but the minigame (opponent, difficulty, plays) still follows the spot.
     const id = mg as MinigameId;
     const meta = minigameCatalog[id];
@@ -248,11 +257,11 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
       playSpot = null;
       const ctx = {
         cityId: city.id,
-        difficulty: loopDifficulty(card?.difficulty ?? null, book.plays[spotId] ?? 0, tuning.feed),
+        difficulty: api.levelFor?.(spotId) ?? loopDifficulty(card?.difficulty ?? null, book.plays[spotId] ?? 0, tuning.feed),
         seed: api.seedFor?.(spotId) ?? (Math.random() * 0x100000000) >>> 0,
         locale: env.locale,
       };
-      world.start(spotId, ctx, (r) => finish(spotId, id, card, r, ctx.seed));
+      world.start(spotId, ctx, (r) => finish(spotId, id, card, r, ctx.seed), api.worldOpts?.(spotId) ?? undefined);
       return;
     }
     if (!make) return;
@@ -262,12 +271,13 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
     const opponentId = oi >= 0 ? chars[oi]!.id : undefined;
     const ctx = {
       cityId: city.id,
-      difficulty: loopDifficulty(card?.difficulty ?? null, book.plays[spotId] ?? 0, tuning.feed),
+      difficulty: api.levelFor?.(spotId) ?? loopDifficulty(card?.difficulty ?? null, book.plays[spotId] ?? 0, tuning.feed),
       seed,
       locale: env.locale,
       ...(opponentId ? { opponentId } : {}),
     };
-    const game = make({ tuning, locale: env.locale, t, opponent: npc?.opponent(opponentId, seed, env.locale) });
+    const table = api.tableFor?.(spotId) ?? null;
+    const game = make({ tuning, locale: env.locale, t, opponent: table ? undefined : npc?.opponent(opponentId, seed, env.locale), ...(table ? { table } : {}) });
     busy = true;
     const release = overlays.open('minigame');
     playBtn.hidden = true;
@@ -358,6 +368,10 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
     garage: null,
     noPlay: new Set(),
     seedFor: null,
+    gate: null,
+    levelFor: null,
+    tableFor: null,
+    worldOpts: null,
   };
 
   // ?play=<spotId> starts that spot's minigame right away (DUALSTACK 6.6 debug parameter).

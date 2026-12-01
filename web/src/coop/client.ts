@@ -1,8 +1,9 @@
 import { create, fromBinary, toBinary, type MessageInitShape } from '@bufbuild/protobuf';
 
 import {
-  ClientMsgSchema, RefuseReason, ServerMsgSchema, Status, PoseFlag, type Board, type ContactInfo, type Look, type Note,
-  type NoteKind, type ServerMsg, type SignalKind, type Thank, type ThingKind, type Trace, type TracePart,
+  ClientMsgSchema, MatchMode, RefuseReason, ServerMsgSchema, Status, PoseFlag, type Board, type ContactInfo, type Look, type Match,
+  type MatchEnd, type MatchPeer, type Note, type NoteKind, type ServerMsg, type SignalKind, type Thank, type ThingKind, type Trace,
+  type TracePart,
 } from '../gen/pb/coop_pb';
 import type { TuningCoop } from '../gen/tuning';
 import type { Identity, IdentityStore, Name } from './identity';
@@ -56,6 +57,8 @@ export interface Incoming {
   thing: { kind: ThingKind; index: number } | null;
   to: number;
   at: number;
+  /** v6: how to play together (INVITE_GAME). */
+  mode: MatchMode;
 }
 
 export interface Peer {
@@ -91,7 +94,8 @@ export interface CoopClientEnv {
 
 export type CoopEvent =
   | 'update' | 'renameLimit' | 'name' | 'peers' | 'signal' | 'offer' | 'contacts' | 'partyCode' | 'room' | 'partyBad'
-  | 'board' | 'notes' | 'thanks' | 'traces';
+  | 'board' | 'notes' | 'thanks' | 'traces'
+  | 'match' | 'matchPeer' | 'matchGo' | 'moveIn' | 'matchEnd' | 'matchLost';
 
 export class CoopClient {
   state: CoopState = 'idle';
@@ -121,6 +125,14 @@ export class CoopClient {
   readonly thanks: Thank[] = [];
   /** S3: traces of other people near the own car. */
   traces: Trace[] = [];
+  /** S4: the match this player is in (Match, kept up to date by MatchGo), or null. */
+  match: Match | null = null;
+  /** S4: what came for the match, drained by the UI on its event. */
+  readonly matchPeers: MatchPeer[] = [];
+  readonly moveIns: Array<{ match: number; ply: number; a: number[] }> = [];
+  readonly matchEnds: MatchEnd[] = [];
+  /** Local ms until which the match must come again after Room (else it ended: server restart). */
+  private matchCheck = -1;
   private lastSignal = -Infinity;
   private district = -1;
 
@@ -197,6 +209,13 @@ export class CoopClient {
       }
     }
     for (const p of this.peers.values()) p.track.sample(nowMs, dt);
+    if (this.matchCheck >= 0 && nowMs > this.matchCheck) {
+      this.matchCheck = -1;
+      if (this.match) {
+        this.match = null;
+        this.emit('matchLost');
+      }
+    }
   }
 
   private sendPose(o: OwnPose, nowMs: number): void {
@@ -353,6 +372,8 @@ export class CoopClient {
         this.lastStatus = null;
         this.roomParty = body.value.party;
         this.district = -1;
+        // S4: a match of this player comes again right after Room; if not, the server forgot it.
+        this.matchCheck = this.match ? this.now + 2000 : -1;
         for (const id of this.env.blocked?.() ?? []) this.send({ body: { case: 'block', value: { id, on: true } } });
         this.emit('peers');
         this.emit('room');
@@ -363,7 +384,7 @@ export class CoopClient {
         const sg = body.value.signal;
         if (!sg) break;
         const th = sg.thing;
-        this.inbox.push({ from: body.value.from, kind: sg.kind, to: sg.to, thing: th && th.kind ? { kind: th.kind, index: th.index } : null, at: this.now });
+        this.inbox.push({ from: body.value.from, kind: sg.kind, to: sg.to, thing: th && th.kind ? { kind: th.kind, index: th.index } : null, at: this.now, mode: sg.mode });
         if (this.inbox.length > 16) this.inbox.shift();
         this.emit('signal');
         break;
@@ -434,6 +455,33 @@ export class CoopClient {
         this.traces = body.value.list;
         this.emit('traces');
         break;
+      case 'match':
+        this.match = body.value;
+        this.matchCheck = -1;
+        this.emit('match');
+        break;
+      case 'matchPeer':
+        if (this.match?.match !== body.value.match) break;
+        if (body.value.state === 1) this.match.peerReady = true;
+        this.matchPeers.push(body.value);
+        if (this.matchPeers.length > 16) this.matchPeers.shift();
+        this.emit('matchPeer');
+        break;
+      case 'matchGo':
+        if (this.match?.match !== body.value.match) break;
+        this.match.startMs = body.value.startMs;
+        this.emit('matchGo');
+        break;
+      case 'moveIn':
+        if (this.match?.match !== body.value.match) break;
+        this.moveIns.push({ match: body.value.match, ply: body.value.ply, a: [...body.value.a] });
+        this.emit('moveIn');
+        break;
+      case 'matchEnd':
+        if (this.match?.match === body.value.match) this.match = null;
+        this.matchEnds.push(body.value);
+        this.emit('matchEnd');
+        break;
       default:
         break;
     }
@@ -482,11 +530,73 @@ export class CoopClient {
    * Sends a template signal (to = slot, 0 = everyone around). false when not joined or within
    * signal_min_ms of the last one (the server would drop it).
    */
-  signal(kind: SignalKind, to: number, thing: { kind: ThingKind; index: number } | null): boolean {
+  signal(kind: SignalKind, to: number, thing: { kind: ThingKind; index: number } | null, mode: MatchMode = MatchMode.MATCH_VERSUS): boolean {
     if (this.state !== 'joined' || this.now - this.lastSignal < this.env.tuning.signalMinMs) return false;
     this.lastSignal = this.now;
-    this.send({ body: { case: 'signal', value: { kind, to, ...(thing ? { thing } : {}) } } });
+    this.send({ body: { case: 'signal', value: { kind, to, ...(thing ? { thing } : {}), mode } } });
     return true;
+  }
+
+  // ---------- S4 (protocol 4, specs/coop.md v6 "Společné minihry")
+
+  /** Server ms now (local wall clock with the server offset). */
+  serverNowMs(): number {
+    return this.env.wall() + (this.serverOffset ?? 0);
+  }
+
+  matchNew(to: number, mode: MatchMode, spot: number, level: number): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'matchNew', value: { to, mode, spot, level } } });
+    return true;
+  }
+
+  matchReady(match: number, fp: number): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'matchReady', value: { match, fp: fp >>> 0 } } });
+    return true;
+  }
+
+  matchProgress(match: number, step: number, score: number): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'matchProgress', value: { match, step: Math.max(0, Math.round(step)), score: Math.round(score) } } });
+    return true;
+  }
+
+  matchDone(match: number, r: { stars: number; score: number; ms: number; aborted: boolean }): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'matchDone', value: { match, stars: r.stars, score: Math.round(r.score), ms: Math.max(0, Math.round(r.ms)), aborted: r.aborted } } });
+    return true;
+  }
+
+  matchLeave(match: number): void {
+    if (this.match?.match === match) this.match = null;
+    if (this.state === 'joined') this.send({ body: { case: 'matchLeave', value: { match } } });
+  }
+
+  move(match: number, ply: number, a: readonly number[], fp: number, next: number): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'move', value: { match, ply, a: [...a], fp: fp >>> 0, next } } });
+    return true;
+  }
+
+  moveAck(match: number, ply: number, fp: number, next: number): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'moveAck', value: { match, ply, fp: fp >>> 0, next } } });
+    return true;
+  }
+
+  /** Debug and the smoke test: drops the socket as an outage would (reconnect follows). */
+  dropForTest(): void {
+    const ws = this.ws;
+    if (!ws) return;
+    this.ws = null;
+    ws.onopen = ws.onmessage = ws.onclose = ws.onerror = null;
+    try {
+      ws.close();
+    } catch {
+      // already closed
+    }
+    this.lost();
   }
 
   /** ms until the next signal may go (0 = now). */
