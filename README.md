@@ -19,7 +19,7 @@ Zadání: [Prompts/](Prompts/) (00–05), postup: [plans/PROGRESS.md](plans/PROG
 | Památky | 112 |
 | Skity NPC | 50 |
 | Testy | 2237 / 2237 prochází (2026-12-01T06:05) |
-| Funkce (`parity.yaml`) | 75 v obou klientech, 14 jen web, 0 jen Flutter, 3 rozpracováno |
+| Funkce (`parity.yaml`) | 75 v obou klientech, 12 jen web, 0 jen Flutter, 6 rozpracováno |
 
 _Stav k 2026-12-01, generuje `metro progress`._
 <!-- /metro:status -->
