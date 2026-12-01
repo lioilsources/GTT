@@ -104,6 +104,15 @@ export interface SocialApi {
   pay(kind: 'win' | 'team' | 'arrive' | 'duo', p: { id: Uint8Array }): number;
   /** S4: a peer met in a game together (Add to contacts becomes available). */
   playedWith(idHex: string): void;
+  /** S5: the group photo of a meetup hour through economy v5 (op coop, kind meet); the amount paid. */
+  payMeet(hour: number, cars: number): number;
+  /** S5: navigation to a landmark (index in landmarks.yaml order), silent. */
+  goLandmark(index: number): boolean;
+  /** S5: a card like an invitation (one at a time); returns its close. */
+  card(el: HTMLElement, seconds: number): () => void;
+  /** S5: more rows in the crew section of Settings (the crew week), and a re-render of it. */
+  crewExtra: Array<() => HTMLElement | null>;
+  refreshSettings(): void;
 }
 
 const SIGNAL_ACCEPT = SignalKind.SIGNAL_ACCEPT, SIGNAL_DECLINE = SignalKind.SIGNAL_DECLINE;
@@ -688,6 +697,7 @@ export function installSocial(env: SocialEnv): SocialApi {
           if (!client.partyNew()) phone.toast(t('coopOffline'));
         } }, h('span.travel-name', {}, t('coopPartyNew'))));
       }
+      for (const f of api.crewExtra) rows.push(f());
       rows.push(h('p.coop-muted', {}, t('coopPartyHint')));
       if (lists.blocked.length > 0) {
         rows.push(h('h3', {}, t('coopBlockedList')));
@@ -786,6 +796,18 @@ export function installSocial(env: SocialEnv): SocialApi {
       return last.amount;
     },
     playedWith: (k) => playedWith.add(k),
+    payMeet: (hour, cars) => {
+      if (!loop) return 0;
+      const day = Math.floor(client.nowS() / 86400);
+      const last = loop.book.pay({ by: 'player', op: 'coop', kind: 'meet', peer: `meet:${hour}`, day, cars });
+      lists.writeEco(loop.book.eco.coop);
+      void loop.save();
+      return last.amount;
+    },
+    goLandmark: (i) => goThing({ kind: ThingKind.THING_LANDMARK, index: i }),
+    card: showCard,
+    crewExtra: [],
+    refreshSettings: () => refreshSettings(),
   };
   return api;
 }

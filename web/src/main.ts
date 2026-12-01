@@ -428,7 +428,7 @@ async function main(): Promise<void> {
   const garage = installGarage({ tuning, t, fleet, carsHud, loop, view, shops, phone });
   // Weather (specs/weather.md): random seed per start, starts clear; ?weather= sets a kind.
   const weather = installWeather({ cityId, tuning, t, drive, view, hud: $('hud'), params });
-  const travelPeople: { counts: (() => Promise<{ counts: Record<string, number>; cityOfDay: string } | null>) | null } = { counts: null };
+  const travelPeople: { counts: (() => Promise<import('./coop/meetUi').CitiesInfo | null>) | null } = { counts: null };
   installTravel({ cityId, tuning, t, phone, tracker: passport.tracker, store: loop.store, save: () => loop.save(), onSwitch: () => booths.clear(), people: travelPeople });
   const store = introStore();
   // Spolu (specs/coop.md v2, M8-S1): other people's cars as ghosts; off without a server address,
@@ -438,11 +438,34 @@ async function main(): Promise<void> {
     params, tuning, t, cityId, drive, view, phone, specs: cars, store,
     paused: () => pausedNow, playing: () => loop.playing, night: () => night, look: () => view.looks?.driven() ?? null,
     buttons: $('hud'), loop,
+    // S5 (specs/coop.md v7): the group photo uses the Camera view; the shot is the world and the
+    // overlay at the end of a rendered frame, scaled to px wide, a JPEG that stays in the device.
+    group: (x, y, vw, hint) => photo.group(x, y, vw, hint),
+    snapshot: (px) => new Promise<string | null>((resolve) => {
+      engine.onEndFrameObservable.addOnce(() => {
+        try {
+          const src = engine.getRenderingCanvas();
+          if (!src || src.width === 0) return resolve(null);
+          const c = document.createElement('canvas');
+          c.width = px;
+          c.height = Math.round((src.height * px) / src.width);
+          const g = c.getContext('2d');
+          if (!g) return resolve(null);
+          g.drawImage(src, 0, 0, c.width, c.height);
+          g.drawImage(overlay, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.72));
+        } catch {
+          resolve(null);
+        }
+      });
+    }),
+    screen: () => size,
   });
   // Spolu S2 (specs/coop.md v4): name tag taps, people in Trips, the People page, the feed card.
   coopTap = (x, y) => coop.tap(x, y);
   travelPeople.counts = () => coop.cityCounts();
   passport.extra.push(() => coop.peopleSection());
+  passport.extra.push(() => coop.cardsSection());
   phone.feedCard = () => coop.feedCard();
   // First run intro card (specs/firstrun.md): controls and the city choice, once per device.
   if (shouldShowIntro(params, store)) {

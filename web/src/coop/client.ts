@@ -95,7 +95,8 @@ export interface CoopClientEnv {
 export type CoopEvent =
   | 'update' | 'renameLimit' | 'name' | 'peers' | 'signal' | 'offer' | 'contacts' | 'partyCode' | 'room' | 'partyBad'
   | 'board' | 'notes' | 'thanks' | 'traces'
-  | 'match' | 'matchPeer' | 'matchGo' | 'moveIn' | 'matchEnd' | 'matchLost';
+  | 'match' | 'matchPeer' | 'matchGo' | 'moveIn' | 'matchEnd' | 'matchLost'
+  | 'meetShot' | 'partyWeek';
 
 export class CoopClient {
   state: CoopState = 'idle';
@@ -131,6 +132,10 @@ export class CoopClient {
   readonly matchPeers: MatchPeer[] = [];
   readonly moveIns: Array<{ match: number; ply: number; a: number[] }> = [];
   readonly matchEnds: MatchEnd[] = [];
+  /** S5: group photos announced by the server (MeetShotGo), drained by the UI on 'meetShot'. */
+  readonly meetShots: Array<{ from: number; landmark: number; atMs: number }> = [];
+  /** S5: the own crew's week (PartyWeek), null = none yet or no crew. */
+  partyWeek: { week: number; dm: number; goalDm: number } | null = null;
   /** Local ms until which the match must come again after Room (else it ended: server restart). */
   private matchCheck = -1;
   private lastSignal = -Infinity;
@@ -371,6 +376,7 @@ export class CoopClient {
         this.lastPose = -Infinity;
         this.lastStatus = null;
         this.roomParty = body.value.party;
+        if (body.value.party.length === 0) this.partyWeek = null;
         this.district = -1;
         // S4: a match of this player comes again right after Room; if not, the server forgot it.
         this.matchCheck = this.match ? this.now + 2000 : -1;
@@ -481,6 +487,15 @@ export class CoopClient {
         if (this.match?.match === body.value.match) this.match = null;
         this.matchEnds.push(body.value);
         this.emit('matchEnd');
+        break;
+      case 'meetShotGo':
+        this.meetShots.push({ from: body.value.from, landmark: body.value.landmark, atMs: Number(body.value.atMs) });
+        if (this.meetShots.length > 4) this.meetShots.shift();
+        this.emit('meetShot');
+        break;
+      case 'partyWeek':
+        this.partyWeek = { week: body.value.week, dm: Number(body.value.dm), goalDm: Number(body.value.goalDm) };
+        this.emit('partyWeek');
         break;
       default:
         break;
@@ -624,6 +639,7 @@ export class CoopClient {
 
   partyLeave(): void {
     this.partyCode = null;
+    this.partyWeek = null;
     this.roomParty = new Uint8Array();
     this.sentParty = null;
     if (this.state === 'joined') this.send({ body: { case: 'partyLeave', value: {} } });
@@ -641,6 +657,15 @@ export class CoopClient {
   }
 
   private sentParty: Uint8Array | null = null;
+
+  // ---------- S5 (protocol 5, specs/coop.md v7 "Srazy")
+
+  /** The group photo at the meetup landmark (index in landmarks.yaml order). */
+  meetShot(landmark: number): boolean {
+    if (this.state !== 'joined') return false;
+    this.send({ body: { case: 'meetShot', value: { landmark } } });
+    return true;
+  }
 
   // ---------- S3 (protocol 3, specs/coop.md v5)
 

@@ -55,6 +55,8 @@ export interface IntroDeps {
     cityOfDay: string;
     dayLabel: string;
     countLabel: (n: number) => string;
+    /** v3: the next meetup of this city, or null. */
+    meetLine?: string | null;
     onCounts: (fill: (counts: Record<string, number>, cityOfDay: string) => void) => void;
   } | null;
 }
@@ -79,6 +81,12 @@ export function showIntro(d: IntroDeps): () => void {
     p.className = 'intro-coop';
     p.textContent = d.coop.line;
     box.append(p);
+    if (d.coop.meetLine) {
+      const m = document.createElement('p');
+      m.className = 'intro-coop intro-meet';
+      m.textContent = d.coop.meetLine;
+      box.append(m);
+    }
   }
   const ch = document.createElement('h3');
   ch.textContent = d.t('introCity');

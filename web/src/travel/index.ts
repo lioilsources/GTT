@@ -1,7 +1,7 @@
 // Travel phone app of client W (specs/cities.md "Aplikace Cesty"): city list, passport percent,
 // switching by reloading with ?city=<id>.
 import { ASSET_BASE_URL } from '../config';
-import type { MessageKey } from '../gen/i18n';
+import { messages, type MessageKey } from '../gen/i18n';
 import { cityIdNames, cityIdValues, type CityId } from '../gen/ids';
 import type { Tuning } from '../gen/tuning';
 import type { SaveStore } from '../loop/store';
@@ -23,8 +23,10 @@ export interface TravelEnv {
   save(): Promise<void>;
   /** Called before leaving the city (booth offer → clear, specs/booths.md). */
   onSwitch?: () => void;
-  /** Spolu: people per city and the city of the day (specs/cities.md v3); counts null = none. */
-  people?: { counts: (() => Promise<{ counts: Record<string, number>; cityOfDay: string } | null>) | null };
+  /** Spolu: people per city, the city of the day (specs/cities.md v3) and the meetups (v4); counts null = none. */
+  people?: {
+    counts: (() => Promise<{ counts: Record<string, number>; cityOfDay: string; meets?: Record<string, { meet: string; startS: number; phase: string }> } | null>) | null;
+  };
 }
 
 export function installTravel(env: TravelEnv): void {
@@ -48,6 +50,7 @@ export function installTravel(env: TravelEnv): void {
   registerPhoneApp('travel', (host) => {
     let alive = true;
     const peopleEls = new Map<string, HTMLElement>();
+    const meetEls = new Map<string, HTMLElement>();
     const rows = cityIdValues.map((id) => {
       const here = id === env.cityId;
       const pct = h('span.travel-pct', {});
@@ -73,6 +76,11 @@ export function installTravel(env: TravelEnv): void {
         const el = h('span.travel-people', {});
         peopleEls.set(id, el);
         return el;
+      })(),
+      ((): HTMLElement => {
+        const el = h('span.travel-meet', { hidden: true });
+        meetEls.set(id, el);
+        return el;
       })());
     });
     void env.people?.counts?.().then((r) => {
@@ -80,6 +88,18 @@ export function installTravel(env: TravelEnv): void {
       for (const [id, el] of peopleEls) {
         const n = r.counts[id] ?? 0;
         el.textContent = [t('coopCitiesOnline', { count: n }), r.cityOfDay === id ? t('coopCityOfDay') : ''].filter(Boolean).join(' · ');
+      }
+      // v4: the meetup of each city (specs/cities.md v4, specs/coop.md v7 "Srazy").
+      for (const [id, el] of meetEls) {
+        const m = r.meets?.[id];
+        if (!m) continue;
+        const k = `lm_${m.meet}_title`;
+        const landmark = k in messages.en ? t(k as MessageKey) : m.meet.replace(/_/g, ' ');
+        const d = new Date(m.startS * 1000);
+        const time = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        el.textContent = m.phase === 'on' ? t('coopCitiesMeetNow', { landmark }) : t('coopCitiesMeet', { time, landmark });
+        el.classList.toggle('near', m.phase === 'on' || m.phase === 'soon');
+        el.hidden = false;
       }
     });
     host.append(h('div.travel', {}, h('div.travel-title', {}, t('travelTitle')), ...rows));
