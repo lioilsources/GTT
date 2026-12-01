@@ -1,6 +1,6 @@
-// Package hub is the Spolu relay (specs/coop.md v5): identities, city rooms with instances, poses
-// sent to the area of interest, template signals, parties, contacts, records, signs, traces and
-// the server limits. It knows no
+// Package hub is the Spolu relay (specs/coop.md v7): identities, city rooms with instances, poses
+// sent to the area of interest, template signals, parties, contacts, records, signs, traces, games
+// together (S4), the meetup photo and crew weeks (S5) and the server limits. It knows no
 // network and no clock: the web layer feeds it frames and the time, tests do the same.
 package hub
 
@@ -75,12 +75,14 @@ type Hub struct {
 	byIP   map[string]int
 	tick   uint64
 	s4     s4hub
+	s5     s5hub
 }
 
 type room struct {
 	city, instance uint32
 	members        map[uint32]*Session // slot → session
 	lastDots       time.Time
+	shots          map[uint32]time.Time // S5: last MeetShot per landmark
 }
 
 // New makes a hub. rnd supplies party codes (crypto/rand.Reader in the server).
@@ -292,6 +294,8 @@ func (s *Session) Handle(b []byte, now time.Time) {
 		s.move(body.Move, now)
 	case *pb.ClientMsg_MoveAck:
 		s.moveAck(body.MoveAck, now)
+	case *pb.ClientMsg_MeetShot:
+		s.meetShot(body.MeetShot, now)
 	case *pb.ClientMsg_Where:
 		if s.room == nil || int(body.Where.District) > len(shared.Cities[s.room.city].Districts) {
 			h.drop(DropRange)
@@ -466,6 +470,7 @@ func (s *Session) join(j *pb.Join, now time.Time) {
 	s.announce()
 	s.deliverThanks()
 	s.matchBack(now)
+	s.sendPartyWeek(now)
 }
 
 // pick: the instance of the match opponent (S4) or with a party member and room, else the fullest
@@ -572,7 +577,9 @@ func (s *Session) acceptPose(p *pb.Pose, now time.Time) {
 		h.drop(DropSpeed)
 		return
 	}
+	q, qAt := s.pose, s.poseAt
 	s.pose, s.poseAt = p, now
+	s.convoy(q, qAt, p, now)
 	s.poseSeq++
 	// peers get the pose without seq (order by t_ms; saves bytes of the data budget)
 	fw := proto.Clone(p).(*pb.Pose)
@@ -658,6 +665,7 @@ func (s *Session) newParty(now time.Time) {
 	s.party = string(code)
 	s.send(&pb.ServerMsg{Body: &pb.ServerMsg_PartyCode{PartyCode: &pb.PartyCode{Code: code}}})
 	s.reannounce()
+	s.sendPartyWeek(now)
 }
 
 // leaveParty: PartyLeave (v4). The membership goes, the code stays valid for the others.
@@ -785,6 +793,7 @@ func (h *Hub) Tick(now time.Time) {
 	defer h.mu.Unlock()
 	h.tick++
 	h.matchTick(now)
+	h.s5Tick(now)
 	farEvery := uint64(max(1, shared.SendHz/shared.FarHz))
 	var cs []cand
 	for _, list := range h.rooms {

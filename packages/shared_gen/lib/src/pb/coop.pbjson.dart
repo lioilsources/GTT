@@ -465,6 +465,15 @@ const ClientMsg$json = {
       '9': 0,
       '10': 'moveAck'
     },
+    {
+      '1': 'meet_shot',
+      '3': 30,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.MeetShot',
+      '9': 0,
+      '10': 'meetShot'
+    },
   ],
   '8': [
     {'1': 'body'},
@@ -496,7 +505,8 @@ final $typed_data.Uint8List clientMsgDescriptor = $convert.base64Decode(
     'DW1hdGNoUHJvZ3Jlc3MSMAoKbWF0Y2hfZG9uZRgaIAEoCzIPLmNvb3AuTWF0Y2hEb25lSABSCW'
     '1hdGNoRG9uZRIzCgttYXRjaF9sZWF2ZRgbIAEoCzIQLmNvb3AuTWF0Y2hMZWF2ZUgAUgptYXRj'
     'aExlYXZlEiAKBG1vdmUYHCABKAsyCi5jb29wLk1vdmVIAFIEbW92ZRIqCghtb3ZlX2FjaxgdIA'
-    'EoCzINLmNvb3AuTW92ZUFja0gAUgdtb3ZlQWNrQgYKBGJvZHk=');
+    'EoCzINLmNvb3AuTW92ZUFja0gAUgdtb3ZlQWNrEi0KCW1lZXRfc2hvdBgeIAEoCzIOLmNvb3Au'
+    'TWVldFNob3RIAFIIbWVldFNob3RCBgoEYm9keQ==');
 
 @$core.Deprecated('Use helloDescriptor instead')
 const Hello$json = {
@@ -1162,6 +1172,24 @@ const ServerMsg$json = {
       '9': 0,
       '10': 'matchEnd'
     },
+    {
+      '1': 'meet_shot_go',
+      '3': 23,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.MeetShotGo',
+      '9': 0,
+      '10': 'meetShotGo'
+    },
+    {
+      '1': 'party_week',
+      '3': 24,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.PartyWeek',
+      '9': 0,
+      '10': 'partyWeek'
+    },
   ],
   '8': [
     {'1': 'body'},
@@ -1187,7 +1215,9 @@ final $typed_data.Uint8List serverMsgDescriptor = $convert.base64Decode(
     'ZXIYEyABKAsyDy5jb29wLk1hdGNoUGVlckgAUgltYXRjaFBlZXISKgoIbWF0Y2hfZ28YFCABKA'
     'syDS5jb29wLk1hdGNoR29IAFIHbWF0Y2hHbxInCgdtb3ZlX2luGBUgASgLMgwuY29vcC5Nb3Zl'
     'SW5IAFIGbW92ZUluEi0KCW1hdGNoX2VuZBgWIAEoCzIOLmNvb3AuTWF0Y2hFbmRIAFIIbWF0Y2'
-    'hFbmRCBgoEYm9keQ==');
+    'hFbmQSNAoMbWVldF9zaG90X2dvGBcgASgLMhAuY29vcC5NZWV0U2hvdEdvSABSCm1lZXRTaG90'
+    'R28SMAoKcGFydHlfd2VlaxgYIAEoCzIPLmNvb3AuUGFydHlXZWVrSABSCXBhcnR5V2Vla0IGCg'
+    'Rib2R5');
 
 @$core.Deprecated('Use welcomeDescriptor instead')
 const Welcome$json = {
@@ -1754,3 +1784,45 @@ const MatchEnd$json = {
 final $typed_data.Uint8List matchEndDescriptor = $convert.base64Decode(
     'CghNYXRjaEVuZBIUCgVtYXRjaBgBIAEoDVIFbWF0Y2gSJwoGcmVhc29uGAIgASgOMg8uY29vcC'
     '5FbmRSZWFzb25SBnJlYXNvbhIUCgVsb3NlchgDIAEoDVIFbG9zZXI=');
+
+@$core.Deprecated('Use meetShotDescriptor instead')
+const MeetShot$json = {
+  '1': 'MeetShot',
+  '2': [
+    {'1': 'landmark', '3': 1, '4': 1, '5': 13, '10': 'landmark'},
+  ],
+};
+
+/// Descriptor for `MeetShot`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List meetShotDescriptor = $convert
+    .base64Decode('CghNZWV0U2hvdBIaCghsYW5kbWFyaxgBIAEoDVIIbGFuZG1hcms=');
+
+@$core.Deprecated('Use meetShotGoDescriptor instead')
+const MeetShotGo$json = {
+  '1': 'MeetShotGo',
+  '2': [
+    {'1': 'from', '3': 1, '4': 1, '5': 13, '10': 'from'},
+    {'1': 'landmark', '3': 2, '4': 1, '5': 13, '10': 'landmark'},
+    {'1': 'at_ms', '3': 3, '4': 1, '5': 4, '10': 'atMs'},
+  ],
+};
+
+/// Descriptor for `MeetShotGo`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List meetShotGoDescriptor = $convert.base64Decode(
+    'CgpNZWV0U2hvdEdvEhIKBGZyb20YASABKA1SBGZyb20SGgoIbGFuZG1hcmsYAiABKA1SCGxhbm'
+    'RtYXJrEhMKBWF0X21zGAMgASgEUgRhdE1z');
+
+@$core.Deprecated('Use partyWeekDescriptor instead')
+const PartyWeek$json = {
+  '1': 'PartyWeek',
+  '2': [
+    {'1': 'week', '3': 1, '4': 1, '5': 13, '10': 'week'},
+    {'1': 'dm', '3': 2, '4': 1, '5': 4, '10': 'dm'},
+    {'1': 'goal_dm', '3': 3, '4': 1, '5': 4, '10': 'goalDm'},
+  ],
+};
+
+/// Descriptor for `PartyWeek`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List partyWeekDescriptor = $convert.base64Decode(
+    'CglQYXJ0eVdlZWsSEgoEd2VlaxgBIAEoDVIEd2VlaxIOCgJkbRgCIAEoBFICZG0SFwoHZ29hbF'
+    '9kbRgDIAEoBFIGZ29hbERt');

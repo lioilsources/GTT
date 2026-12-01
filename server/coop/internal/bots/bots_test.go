@@ -120,3 +120,66 @@ func TestS3BotsLeaveData(t *testing.T) {
 		}
 	}
 }
+
+// S5 bots (specs/coop.md v7): three bots park around the meetup landmark and bot 0 takes the group
+// photo, everyone gets MeetShotGo; two crew bots drive in a line and their week grows.
+func TestS5BotsMeetAndConvoy(t *testing.T) {
+	st, err := store.Open(filepath.Join(t.TempDir(), "coop.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	clk := clock.NewFake(time.Date(2026, 11, 29, 20, 1, 0, 0, time.UTC)) // a meetup is on
+	h := hub.New(st, strings.NewReader("012345"), slog.New(slog.NewTextHandler(io.Discard, nil)))
+	code := []byte("012345")
+	if err := st.NewParty(code, []byte("owner-0123456789"), clk.Now()); err != nil {
+		t.Fatal(err)
+	}
+	var bots []*Bot
+	var sess []*hub.Session
+	for i := 0; i < 5; i++ {
+		b := New(3, i, 1, true)
+		if i < 3 {
+			b.Park, b.Shoot = true, i == 0
+		} else {
+			b.Party, b.At, b.N = code, &[2]float64{0, 0}, i-3
+		}
+		s, err := h.Open("10.0.2."+string(rune('a'+i)), sink{b}, clk.Now())
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, f := range b.Start() {
+			s.Handle(f, clk.Now())
+		}
+		bots, sess = append(bots, b), append(sess, s)
+	}
+	dt := time.Second / shared.SendHz
+	for k := 0; k < 30*shared.SendHz; k++ {
+		now := clk.Add(dt)
+		for i, b := range bots {
+			for _, f := range b.Step(now.UnixMilli(), dt.Seconds()) {
+				sess[i].Handle(f, now)
+			}
+		}
+		h.Tick(now)
+	}
+	if !bots[0].ShotSent || bots[1].ShotSent {
+		t.Errorf("shots sent: %v %v", bots[0].ShotSent, bots[1].ShotSent)
+	}
+	for i := 0; i < 3; i++ {
+		if bots[i].ShotsIn != 1 {
+			t.Errorf("parked bot %d got %d MeetShotGo", i, bots[i].ShotsIn)
+		}
+	}
+	// 30 s at 12 m/s, two members: about 2 × 360 m; the last push is up to party_week_push_s old
+	for i := 3; i < 5; i++ {
+		if dm := bots[i].PartyWeekDm; dm < 4000 || bots[i].PartyWeeksIn < 2 {
+			t.Errorf("crew bot %d: week %d dm in %d messages", i, dm, bots[i].PartyWeeksIn)
+		}
+	}
+	for d := range h.Stats.Drops {
+		if n := h.Stats.Drops[d].Load(); n != 0 {
+			t.Errorf("%d drops for %s", n, hub.DropName(d))
+		}
+	}
+}

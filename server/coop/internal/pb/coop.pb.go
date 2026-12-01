@@ -1,4 +1,4 @@
-// Spolu (specs/coop.md v6, protocol 4): the messages of one WebSocket between a client and server/coop.
+// Spolu (specs/coop.md v7, protocol 5): the messages of one WebSocket between a client and server/coop.
 //
 // Every WebSocket frame is one binary ClientMsg (client → server) or ServerMsg (server → client).
 // Coordinates are local metres from the city origin (y north) stored as decimetres, like citypack.
@@ -625,6 +625,7 @@ type ClientMsg struct {
 	//	*ClientMsg_MatchLeave
 	//	*ClientMsg_Move
 	//	*ClientMsg_MoveAck
+	//	*ClientMsg_MeetShot
 	Body          isClientMsg_Body `protobuf_oneof:"body"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -928,6 +929,15 @@ func (x *ClientMsg) GetMoveAck() *MoveAck {
 	return nil
 }
 
+func (x *ClientMsg) GetMeetShot() *MeetShot {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_MeetShot); ok {
+			return x.MeetShot
+		}
+	}
+	return nil
+}
+
 type isClientMsg_Body interface {
 	isClientMsg_Body()
 }
@@ -1048,6 +1058,10 @@ type ClientMsg_MoveAck struct {
 	MoveAck *MoveAck `protobuf:"bytes,29,opt,name=move_ack,json=moveAck,proto3,oneof"`
 }
 
+type ClientMsg_MeetShot struct {
+	MeetShot *MeetShot `protobuf:"bytes,30,opt,name=meet_shot,json=meetShot,proto3,oneof"` // protocol 5 (S5)
+}
+
 func (*ClientMsg_Hello) isClientMsg_Body() {}
 
 func (*ClientMsg_Join) isClientMsg_Body() {}
@@ -1105,6 +1119,8 @@ func (*ClientMsg_MatchLeave) isClientMsg_Body() {}
 func (*ClientMsg_Move) isClientMsg_Body() {}
 
 func (*ClientMsg_MoveAck) isClientMsg_Body() {}
+
+func (*ClientMsg_MeetShot) isClientMsg_Body() {}
 
 // First message after the socket opens. protocol = tuning coop.protocol.
 type Hello struct {
@@ -2907,6 +2923,8 @@ type ServerMsg struct {
 	//	*ServerMsg_MatchGo
 	//	*ServerMsg_MoveIn
 	//	*ServerMsg_MatchEnd
+	//	*ServerMsg_MeetShotGo
+	//	*ServerMsg_PartyWeek
 	Body          isServerMsg_Body `protobuf_oneof:"body"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3147,6 +3165,24 @@ func (x *ServerMsg) GetMatchEnd() *MatchEnd {
 	return nil
 }
 
+func (x *ServerMsg) GetMeetShotGo() *MeetShotGo {
+	if x != nil {
+		if x, ok := x.Body.(*ServerMsg_MeetShotGo); ok {
+			return x.MeetShotGo
+		}
+	}
+	return nil
+}
+
+func (x *ServerMsg) GetPartyWeek() *PartyWeek {
+	if x != nil {
+		if x, ok := x.Body.(*ServerMsg_PartyWeek); ok {
+			return x.PartyWeek
+		}
+	}
+	return nil
+}
+
 type isServerMsg_Body interface {
 	isServerMsg_Body()
 }
@@ -3239,6 +3275,14 @@ type ServerMsg_MatchEnd struct {
 	MatchEnd *MatchEnd `protobuf:"bytes,22,opt,name=match_end,json=matchEnd,proto3,oneof"`
 }
 
+type ServerMsg_MeetShotGo struct {
+	MeetShotGo *MeetShotGo `protobuf:"bytes,23,opt,name=meet_shot_go,json=meetShotGo,proto3,oneof"` // protocol 5 (S5)
+}
+
+type ServerMsg_PartyWeek struct {
+	PartyWeek *PartyWeek `protobuf:"bytes,24,opt,name=party_week,json=partyWeek,proto3,oneof"`
+}
+
 func (*ServerMsg_Welcome) isServerMsg_Body() {}
 
 func (*ServerMsg_Room) isServerMsg_Body() {}
@@ -3282,6 +3326,10 @@ func (*ServerMsg_MatchGo) isServerMsg_Body() {}
 func (*ServerMsg_MoveIn) isServerMsg_Body() {}
 
 func (*ServerMsg_MatchEnd) isServerMsg_Body() {}
+
+func (*ServerMsg_MeetShotGo) isServerMsg_Body() {}
+
+func (*ServerMsg_PartyWeek) isServerMsg_Body() {}
 
 type Welcome struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -5293,12 +5341,182 @@ func (x *MatchEnd) GetLoser() uint32 {
 	return 0
 }
 
+// A group photo at the meetup (specs/coop.md v7 "Srazy"): the sender is within coop.meet_photo_m of
+// the landmark, a meetup candidate (hero) of the room's city. The server sends MeetShotGo to everyone
+// of the instance around the landmark; nothing is stored, the photos stay on the devices.
+type MeetShot struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Landmark      uint32                 `protobuf:"varint,1,opt,name=landmark,proto3" json:"landmark,omitempty"` // index in landmarks.yaml order
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MeetShot) Reset() {
+	*x = MeetShot{}
+	mi := &file_coop_proto_msgTypes[64]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MeetShot) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MeetShot) ProtoMessage() {}
+
+func (x *MeetShot) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[64]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MeetShot.ProtoReflect.Descriptor instead.
+func (*MeetShot) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{64}
+}
+
+func (x *MeetShot) GetLandmark() uint32 {
+	if x != nil {
+		return x.Landmark
+	}
+	return 0
+}
+
+// Everyone around the landmark takes the group photo at at_ms (server time).
+type MeetShotGo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	From          uint32                 `protobuf:"varint,1,opt,name=from,proto3" json:"from,omitempty"` // slot of who pressed it
+	Landmark      uint32                 `protobuf:"varint,2,opt,name=landmark,proto3" json:"landmark,omitempty"`
+	AtMs          uint64                 `protobuf:"varint,3,opt,name=at_ms,json=atMs,proto3" json:"at_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MeetShotGo) Reset() {
+	*x = MeetShotGo{}
+	mi := &file_coop_proto_msgTypes[65]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MeetShotGo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MeetShotGo) ProtoMessage() {}
+
+func (x *MeetShotGo) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[65]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MeetShotGo.ProtoReflect.Descriptor instead.
+func (*MeetShotGo) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{65}
+}
+
+func (x *MeetShotGo) GetFrom() uint32 {
+	if x != nil {
+		return x.From
+	}
+	return 0
+}
+
+func (x *MeetShotGo) GetLandmark() uint32 {
+	if x != nil {
+		return x.Landmark
+	}
+	return 0
+}
+
+func (x *MeetShotGo) GetAtMs() uint64 {
+	if x != nil {
+		return x.AtMs
+	}
+	return 0
+}
+
+// Progress of the own crew in this UTC week (Monday 00:00 UTC on): metres driven in a convoy by its
+// members, each counting their own distance (specs/coop.md v7 "Cíl party na týden").
+type PartyWeek struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Week          uint32                 `protobuf:"varint,1,opt,name=week,proto3" json:"week,omitempty"`                   // floor((floor(t / 86400) + 3) / 7)
+	Dm            uint64                 `protobuf:"varint,2,opt,name=dm,proto3" json:"dm,omitempty"`                       // decimetres so far
+	GoalDm        uint64                 `protobuf:"varint,3,opt,name=goal_dm,json=goalDm,proto3" json:"goal_dm,omitempty"` // coop.party_week_km in decimetres
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PartyWeek) Reset() {
+	*x = PartyWeek{}
+	mi := &file_coop_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PartyWeek) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PartyWeek) ProtoMessage() {}
+
+func (x *PartyWeek) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PartyWeek.ProtoReflect.Descriptor instead.
+func (*PartyWeek) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{66}
+}
+
+func (x *PartyWeek) GetWeek() uint32 {
+	if x != nil {
+		return x.Week
+	}
+	return 0
+}
+
+func (x *PartyWeek) GetDm() uint64 {
+	if x != nil {
+		return x.Dm
+	}
+	return 0
+}
+
+func (x *PartyWeek) GetGoalDm() uint64 {
+	if x != nil {
+		return x.GoalDm
+	}
+	return 0
+}
+
 var File_coop_proto protoreflect.FileDescriptor
 
 const file_coop_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
-	"coop.proto\x12\x04coop\"\xa1\n" +
+	"coop.proto\x12\x04coop\"\xd0\n" +
 	"\n" +
 	"\tClientMsg\x12#\n" +
 	"\x05hello\x18\x01 \x01(\v2\v.coop.HelloH\x00R\x05hello\x12 \n" +
@@ -5343,7 +5561,8 @@ const file_coop_proto_rawDesc = "" +
 	"matchLeave\x12 \n" +
 	"\x04move\x18\x1c \x01(\v2\n" +
 	".coop.MoveH\x00R\x04move\x12*\n" +
-	"\bmove_ack\x18\x1d \x01(\v2\r.coop.MoveAckH\x00R\amoveAckB\x06\n" +
+	"\bmove_ack\x18\x1d \x01(\v2\r.coop.MoveAckH\x00R\amoveAck\x12-\n" +
+	"\tmeet_shot\x18\x1e \x01(\v2\x0e.coop.MeetShotH\x00R\bmeetShotB\x06\n" +
 	"\x04body\"\x85\x01\n" +
 	"\x05Hello\x12\x1a\n" +
 	"\bprotocol\x18\x01 \x01(\rR\bprotocol\x12\x0e\n" +
@@ -5464,7 +5683,7 @@ const file_coop_proto_rawDesc = "" +
 	"\x05match\x18\x01 \x01(\rR\x05match\x12\x10\n" +
 	"\x03ply\x18\x02 \x01(\rR\x03ply\x12\x0e\n" +
 	"\x02fp\x18\x03 \x01(\rR\x02fp\x12\x12\n" +
-	"\x04next\x18\x04 \x01(\rR\x04next\"\xbb\a\n" +
+	"\x04next\x18\x04 \x01(\rR\x04next\"\xa3\b\n" +
 	"\tServerMsg\x12)\n" +
 	"\awelcome\x18\x01 \x01(\v2\r.coop.WelcomeH\x00R\awelcome\x12 \n" +
 	"\x04room\x18\x02 \x01(\v2\n" +
@@ -5494,7 +5713,11 @@ const file_coop_proto_rawDesc = "" +
 	"match_peer\x18\x13 \x01(\v2\x0f.coop.MatchPeerH\x00R\tmatchPeer\x12*\n" +
 	"\bmatch_go\x18\x14 \x01(\v2\r.coop.MatchGoH\x00R\amatchGo\x12'\n" +
 	"\amove_in\x18\x15 \x01(\v2\f.coop.MoveInH\x00R\x06moveIn\x12-\n" +
-	"\tmatch_end\x18\x16 \x01(\v2\x0e.coop.MatchEndH\x00R\bmatchEndB\x06\n" +
+	"\tmatch_end\x18\x16 \x01(\v2\x0e.coop.MatchEndH\x00R\bmatchEnd\x124\n" +
+	"\fmeet_shot_go\x18\x17 \x01(\v2\x10.coop.MeetShotGoH\x00R\n" +
+	"meetShotGo\x120\n" +
+	"\n" +
+	"party_week\x18\x18 \x01(\v2\x0f.coop.PartyWeekH\x00R\tpartyWeekB\x06\n" +
 	"\x04body\"b\n" +
 	"\aWelcome\x12\x1a\n" +
 	"\bprotocol\x18\x01 \x01(\rR\bprotocol\x12\x1b\n" +
@@ -5658,7 +5881,18 @@ const file_coop_proto_rawDesc = "" +
 	"\bMatchEnd\x12\x14\n" +
 	"\x05match\x18\x01 \x01(\rR\x05match\x12'\n" +
 	"\x06reason\x18\x02 \x01(\x0e2\x0f.coop.EndReasonR\x06reason\x12\x14\n" +
-	"\x05loser\x18\x03 \x01(\rR\x05loser*q\n" +
+	"\x05loser\x18\x03 \x01(\rR\x05loser\"&\n" +
+	"\bMeetShot\x12\x1a\n" +
+	"\blandmark\x18\x01 \x01(\rR\blandmark\"Q\n" +
+	"\n" +
+	"MeetShotGo\x12\x12\n" +
+	"\x04from\x18\x01 \x01(\rR\x04from\x12\x1a\n" +
+	"\blandmark\x18\x02 \x01(\rR\blandmark\x12\x13\n" +
+	"\x05at_ms\x18\x03 \x01(\x04R\x04atMs\"H\n" +
+	"\tPartyWeek\x12\x12\n" +
+	"\x04week\x18\x01 \x01(\rR\x04week\x12\x0e\n" +
+	"\x02dm\x18\x02 \x01(\x04R\x02dm\x12\x17\n" +
+	"\agoal_dm\x18\x03 \x01(\x04R\x06goalDm*q\n" +
 	"\bPoseFlag\x12\x12\n" +
 	"\x0ePOSE_FLAG_NONE\x10\x00\x12\x12\n" +
 	"\x0ePOSE_FLAG_JUMP\x10\x01\x12\x12\n" +
@@ -5755,7 +5989,7 @@ func file_coop_proto_rawDescGZIP() []byte {
 }
 
 var file_coop_proto_enumTypes = make([]protoimpl.EnumInfo, 9)
-var file_coop_proto_msgTypes = make([]protoimpl.MessageInfo, 64)
+var file_coop_proto_msgTypes = make([]protoimpl.MessageInfo, 67)
 var file_coop_proto_goTypes = []any{
 	(PoseFlag)(0),         // 0: coop.PoseFlag
 	(Status)(0),           // 1: coop.Status
@@ -5830,6 +6064,9 @@ var file_coop_proto_goTypes = []any{
 	(*MatchGo)(nil),       // 70: coop.MatchGo
 	(*MoveIn)(nil),        // 71: coop.MoveIn
 	(*MatchEnd)(nil),      // 72: coop.MatchEnd
+	(*MeetShot)(nil),      // 73: coop.MeetShot
+	(*MeetShotGo)(nil),    // 74: coop.MeetShotGo
+	(*PartyWeek)(nil),     // 75: coop.PartyWeek
 }
 var file_coop_proto_depIdxs = []int32{
 	10, // 0: coop.ClientMsg.hello:type_name -> coop.Hello
@@ -5861,76 +6098,79 @@ var file_coop_proto_depIdxs = []int32{
 	38, // 26: coop.ClientMsg.match_leave:type_name -> coop.MatchLeave
 	39, // 27: coop.ClientMsg.move:type_name -> coop.Move
 	40, // 28: coop.ClientMsg.move_ack:type_name -> coop.MoveAck
-	20, // 29: coop.Hello.name:type_name -> coop.Name
-	13, // 30: coop.Hello.look:type_name -> coop.Look
-	1,  // 31: coop.Pose.status:type_name -> coop.Status
-	3,  // 32: coop.Signal.kind:type_name -> coop.SignalKind
-	15, // 33: coop.Signal.thing:type_name -> coop.Thing
-	5,  // 34: coop.Signal.mode:type_name -> coop.MatchMode
-	2,  // 35: coop.Thing.kind:type_name -> coop.ThingKind
-	20, // 36: coop.Rename.name:type_name -> coop.Name
-	4,  // 37: coop.NotePut.kind:type_name -> coop.NoteKind
-	15, // 38: coop.NotePut.thing:type_name -> coop.Thing
-	5,  // 39: coop.MatchNew.mode:type_name -> coop.MatchMode
-	42, // 40: coop.ServerMsg.welcome:type_name -> coop.Welcome
-	43, // 41: coop.ServerMsg.room:type_name -> coop.Room
-	44, // 42: coop.ServerMsg.peer_join:type_name -> coop.PeerJoin
-	45, // 43: coop.ServerMsg.peer_leave:type_name -> coop.PeerLeave
-	46, // 44: coop.ServerMsg.poses:type_name -> coop.Poses
-	48, // 45: coop.ServerMsg.dots:type_name -> coop.Dots
-	50, // 46: coop.ServerMsg.signal:type_name -> coop.SignalIn
-	51, // 47: coop.ServerMsg.pong:type_name -> coop.Pong
-	52, // 48: coop.ServerMsg.refused:type_name -> coop.Refused
-	53, // 49: coop.ServerMsg.party_code:type_name -> coop.PartyCode
-	54, // 50: coop.ServerMsg.name_set:type_name -> coop.NameSet
-	55, // 51: coop.ServerMsg.contact_offer:type_name -> coop.ContactOffer
-	56, // 52: coop.ServerMsg.contacts:type_name -> coop.Contacts
-	61, // 53: coop.ServerMsg.board:type_name -> coop.Board
-	63, // 54: coop.ServerMsg.notes:type_name -> coop.Notes
-	65, // 55: coop.ServerMsg.thanks:type_name -> coop.Thanks
-	67, // 56: coop.ServerMsg.traces:type_name -> coop.Traces
-	68, // 57: coop.ServerMsg.match:type_name -> coop.Match
-	69, // 58: coop.ServerMsg.match_peer:type_name -> coop.MatchPeer
-	70, // 59: coop.ServerMsg.match_go:type_name -> coop.MatchGo
-	71, // 60: coop.ServerMsg.move_in:type_name -> coop.MoveIn
-	72, // 61: coop.ServerMsg.match_end:type_name -> coop.MatchEnd
-	20, // 62: coop.Welcome.name:type_name -> coop.Name
-	44, // 63: coop.Room.peers:type_name -> coop.PeerJoin
-	20, // 64: coop.PeerJoin.name:type_name -> coop.Name
-	13, // 65: coop.PeerJoin.look:type_name -> coop.Look
-	47, // 66: coop.Poses.poses:type_name -> coop.PeerPose
-	12, // 67: coop.PeerPose.pose:type_name -> coop.Pose
-	49, // 68: coop.Dots.dots:type_name -> coop.Dot
-	14, // 69: coop.SignalIn.signal:type_name -> coop.Signal
-	6,  // 70: coop.Refused.reason:type_name -> coop.RefuseReason
-	20, // 71: coop.NameSet.name:type_name -> coop.Name
-	57, // 72: coop.Contacts.list:type_name -> coop.ContactInfo
-	20, // 73: coop.ContactInfo.name:type_name -> coop.Name
-	20, // 74: coop.Best.name:type_name -> coop.Name
-	58, // 75: coop.SpotRecord.day:type_name -> coop.Best
-	58, // 76: coop.SpotRecord.all:type_name -> coop.Best
-	58, // 77: coop.Challenge.best:type_name -> coop.Best
-	59, // 78: coop.Board.records:type_name -> coop.SpotRecord
-	60, // 79: coop.Board.challenges:type_name -> coop.Challenge
-	20, // 80: coop.Note.name:type_name -> coop.Name
-	4,  // 81: coop.Note.kind:type_name -> coop.NoteKind
-	15, // 82: coop.Note.thing:type_name -> coop.Thing
-	62, // 83: coop.Notes.list:type_name -> coop.Note
-	20, // 84: coop.Thank.name:type_name -> coop.Name
-	4,  // 85: coop.Thank.kind:type_name -> coop.NoteKind
-	64, // 86: coop.Thanks.list:type_name -> coop.Thank
-	20, // 87: coop.Trace.name:type_name -> coop.Name
-	13, // 88: coop.Trace.look:type_name -> coop.Look
-	66, // 89: coop.Traces.list:type_name -> coop.Trace
-	5,  // 90: coop.Match.mode:type_name -> coop.MatchMode
-	20, // 91: coop.Match.peer_name:type_name -> coop.Name
-	7,  // 92: coop.MatchPeer.state:type_name -> coop.PeerState
-	8,  // 93: coop.MatchEnd.reason:type_name -> coop.EndReason
-	94, // [94:94] is the sub-list for method output_type
-	94, // [94:94] is the sub-list for method input_type
-	94, // [94:94] is the sub-list for extension type_name
-	94, // [94:94] is the sub-list for extension extendee
-	0,  // [0:94] is the sub-list for field type_name
+	73, // 29: coop.ClientMsg.meet_shot:type_name -> coop.MeetShot
+	20, // 30: coop.Hello.name:type_name -> coop.Name
+	13, // 31: coop.Hello.look:type_name -> coop.Look
+	1,  // 32: coop.Pose.status:type_name -> coop.Status
+	3,  // 33: coop.Signal.kind:type_name -> coop.SignalKind
+	15, // 34: coop.Signal.thing:type_name -> coop.Thing
+	5,  // 35: coop.Signal.mode:type_name -> coop.MatchMode
+	2,  // 36: coop.Thing.kind:type_name -> coop.ThingKind
+	20, // 37: coop.Rename.name:type_name -> coop.Name
+	4,  // 38: coop.NotePut.kind:type_name -> coop.NoteKind
+	15, // 39: coop.NotePut.thing:type_name -> coop.Thing
+	5,  // 40: coop.MatchNew.mode:type_name -> coop.MatchMode
+	42, // 41: coop.ServerMsg.welcome:type_name -> coop.Welcome
+	43, // 42: coop.ServerMsg.room:type_name -> coop.Room
+	44, // 43: coop.ServerMsg.peer_join:type_name -> coop.PeerJoin
+	45, // 44: coop.ServerMsg.peer_leave:type_name -> coop.PeerLeave
+	46, // 45: coop.ServerMsg.poses:type_name -> coop.Poses
+	48, // 46: coop.ServerMsg.dots:type_name -> coop.Dots
+	50, // 47: coop.ServerMsg.signal:type_name -> coop.SignalIn
+	51, // 48: coop.ServerMsg.pong:type_name -> coop.Pong
+	52, // 49: coop.ServerMsg.refused:type_name -> coop.Refused
+	53, // 50: coop.ServerMsg.party_code:type_name -> coop.PartyCode
+	54, // 51: coop.ServerMsg.name_set:type_name -> coop.NameSet
+	55, // 52: coop.ServerMsg.contact_offer:type_name -> coop.ContactOffer
+	56, // 53: coop.ServerMsg.contacts:type_name -> coop.Contacts
+	61, // 54: coop.ServerMsg.board:type_name -> coop.Board
+	63, // 55: coop.ServerMsg.notes:type_name -> coop.Notes
+	65, // 56: coop.ServerMsg.thanks:type_name -> coop.Thanks
+	67, // 57: coop.ServerMsg.traces:type_name -> coop.Traces
+	68, // 58: coop.ServerMsg.match:type_name -> coop.Match
+	69, // 59: coop.ServerMsg.match_peer:type_name -> coop.MatchPeer
+	70, // 60: coop.ServerMsg.match_go:type_name -> coop.MatchGo
+	71, // 61: coop.ServerMsg.move_in:type_name -> coop.MoveIn
+	72, // 62: coop.ServerMsg.match_end:type_name -> coop.MatchEnd
+	74, // 63: coop.ServerMsg.meet_shot_go:type_name -> coop.MeetShotGo
+	75, // 64: coop.ServerMsg.party_week:type_name -> coop.PartyWeek
+	20, // 65: coop.Welcome.name:type_name -> coop.Name
+	44, // 66: coop.Room.peers:type_name -> coop.PeerJoin
+	20, // 67: coop.PeerJoin.name:type_name -> coop.Name
+	13, // 68: coop.PeerJoin.look:type_name -> coop.Look
+	47, // 69: coop.Poses.poses:type_name -> coop.PeerPose
+	12, // 70: coop.PeerPose.pose:type_name -> coop.Pose
+	49, // 71: coop.Dots.dots:type_name -> coop.Dot
+	14, // 72: coop.SignalIn.signal:type_name -> coop.Signal
+	6,  // 73: coop.Refused.reason:type_name -> coop.RefuseReason
+	20, // 74: coop.NameSet.name:type_name -> coop.Name
+	57, // 75: coop.Contacts.list:type_name -> coop.ContactInfo
+	20, // 76: coop.ContactInfo.name:type_name -> coop.Name
+	20, // 77: coop.Best.name:type_name -> coop.Name
+	58, // 78: coop.SpotRecord.day:type_name -> coop.Best
+	58, // 79: coop.SpotRecord.all:type_name -> coop.Best
+	58, // 80: coop.Challenge.best:type_name -> coop.Best
+	59, // 81: coop.Board.records:type_name -> coop.SpotRecord
+	60, // 82: coop.Board.challenges:type_name -> coop.Challenge
+	20, // 83: coop.Note.name:type_name -> coop.Name
+	4,  // 84: coop.Note.kind:type_name -> coop.NoteKind
+	15, // 85: coop.Note.thing:type_name -> coop.Thing
+	62, // 86: coop.Notes.list:type_name -> coop.Note
+	20, // 87: coop.Thank.name:type_name -> coop.Name
+	4,  // 88: coop.Thank.kind:type_name -> coop.NoteKind
+	64, // 89: coop.Thanks.list:type_name -> coop.Thank
+	20, // 90: coop.Trace.name:type_name -> coop.Name
+	13, // 91: coop.Trace.look:type_name -> coop.Look
+	66, // 92: coop.Traces.list:type_name -> coop.Trace
+	5,  // 93: coop.Match.mode:type_name -> coop.MatchMode
+	20, // 94: coop.Match.peer_name:type_name -> coop.Name
+	7,  // 95: coop.MatchPeer.state:type_name -> coop.PeerState
+	8,  // 96: coop.MatchEnd.reason:type_name -> coop.EndReason
+	97, // [97:97] is the sub-list for method output_type
+	97, // [97:97] is the sub-list for method input_type
+	97, // [97:97] is the sub-list for extension type_name
+	97, // [97:97] is the sub-list for extension extendee
+	0,  // [0:97] is the sub-list for field type_name
 }
 
 func init() { file_coop_proto_init() }
@@ -5968,6 +6208,7 @@ func file_coop_proto_init() {
 		(*ClientMsg_MatchLeave)(nil),
 		(*ClientMsg_Move)(nil),
 		(*ClientMsg_MoveAck)(nil),
+		(*ClientMsg_MeetShot)(nil),
 	}
 	file_coop_proto_msgTypes[32].OneofWrappers = []any{
 		(*ServerMsg_Welcome)(nil),
@@ -5992,6 +6233,8 @@ func file_coop_proto_init() {
 		(*ServerMsg_MatchGo)(nil),
 		(*ServerMsg_MoveIn)(nil),
 		(*ServerMsg_MatchEnd)(nil),
+		(*ServerMsg_MeetShotGo)(nil),
+		(*ServerMsg_PartyWeek)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -5999,7 +6242,7 @@ func file_coop_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_coop_proto_rawDesc), len(file_coop_proto_rawDesc)),
 			NumEnums:      9,
-			NumMessages:   64,
+			NumMessages:   67,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

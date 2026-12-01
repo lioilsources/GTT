@@ -247,6 +247,8 @@ abstract final class Tokens {
   static const int colorCoopNoteInk = 0xFF2B2A33;
   static const int colorCoopWheel = 0xE615151B;
   static const int colorCoopInvite = 0xFFF4C430;
+  static const int colorCoopMeet = 0xFF3FE0C5;
+  static const int colorCoopMeetInk = 0xFF0B1F1C;
   static const int colorBoothBody = 0xFFB8202A;
   static const int colorBoothRoof = 0xFF7A1218;
   static const int colorBoothGlass = 0xFFCFE4EE;

@@ -7,9 +7,9 @@ package shared
 const (
 	// a build without a server address has Spolu off anyway
 	Enabled = true
-	// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4
-	Protocol = 4
-	// the server refuses older clients (REFUSE_UPDATE); S3 and S4 messages are optional, so 2 still works
+	// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5
+	Protocol = 5
+	// the server refuses older clients (REFUSE_UPDATE); S3–S5 messages are optional, so 2 still works
 	ProtocolMin = 2
 	// own pose per second while moving
 	SendHz = 8
@@ -25,8 +25,8 @@ const (
 	JumpM = 3.0
 	// peers within this get each other's poses
 	AoiM = 400.0
-	// the nearest this many at send_hz, the rest of the area at far_hz (data budget, plans/M8_SPOLU.md)
-	AoiFull = 6
+	// the nearest this many at send_hz, the rest of the area at far_hz (data budget, plans/M8_SPOLU.md; S5: 6 → 4, a full meetup with TLS was over 8 MB/h)
+	AoiFull = 4
 	FarHz   = 1
 	// Dots for the phone map: everyone in the room
 	MapEveryS = 5
@@ -218,6 +218,31 @@ const (
 	ConvoyGoalM = 120.0
 	// … within this after Jedu (client)
 	ConvoyGoalS = 900
+	// ---- S5 (specs/coop.md v7 "Srazy": meetup on the hour, group photo, crew goal for the week)
+	// group photo: the own car this close to the meetup landmark; peers this close count (server allows 1.5 × this)
+	MeetPhotoM = 120.0
+	// MeetShotGo: everyone shoots this far ahead in server time (countdown)
+	MeetShotLeadMs = 3000
+	// one MeetShot per instance and landmark per this (server)
+	MeetShotMinS = 30
+	// the photo view: the landmark and the cars around plus this margin …
+	MeetPhotoMarginM = 30.0
+	// … at most this wide (photo view width, metres)
+	MeetPhotoViewMaxM = 280.0
+	// saved group photo width (pixels, JPEG in the device only)
+	MeetPhotoPx = 288
+	// group photos kept in the device (the oldest goes)
+	MeetPhotosMax = 12
+	// the photo button shows below this speed
+	MeetPhotoSpeedMps = 3.0
+	// crew goal per UTC week: km in a convoy (each member counts own distance)
+	PartyWeekKm = 30.0
+	// the server sends PartyWeek at most this often while it grows
+	PartyWeekPushS = 10
+	// … and writes it to SQLite this often
+	PartyWeekFlushS = 30
+	// retention of a crew week (server)
+	KeepPartyWeekDays = 14
 )
 
 // TableGames: coop.table_games.

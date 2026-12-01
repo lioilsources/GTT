@@ -4665,6 +4665,10 @@ export class TuningEconomy {
   coopTeam: number;
   /** S4: a convoy reached its district together, to both */
   coopArrive: number;
+  /** S5 (economy.md v5): group photo at the meetup, per other car in the shot … */
+  coopMeetPerCar: number;
+  /** … at most this (within the day cap) */
+  coopMeetCap: number;
 
   constructor(r: R) {
     this.base = r.i('base');
@@ -4685,6 +4689,8 @@ export class TuningEconomy {
     this.coopWin = r.i('coop_win');
     this.coopTeam = r.i('coop_team');
     this.coopArrive = r.i('coop_arrive');
+    this.coopMeetPerCar = r.i('coop_meet_per_car');
+    this.coopMeetCap = r.i('coop_meet_cap');
   }
 
   toJson(): Record<string, unknown> {
@@ -4707,6 +4713,8 @@ export class TuningEconomy {
       coop_win: this.coopWin,
       coop_team: this.coopTeam,
       coop_arrive: this.coopArrive,
+      coop_meet_per_car: this.coopMeetPerCar,
+      coop_meet_cap: this.coopMeetCap,
     };
   }
 }
@@ -6152,9 +6160,9 @@ export class TuningModels {
 export class TuningCoop {
   /** a build without a server address has Spolu off anyway */
   enabled: boolean;
-  /** Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4 */
+  /** Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5 */
   protocol: number;
-  /** the server refuses older clients (REFUSE_UPDATE); S3 and S4 messages are optional, so 2 still works */
+  /** the server refuses older clients (REFUSE_UPDATE); S3–S5 messages are optional, so 2 still works */
   protocolMin: number;
   /** own pose per second while moving */
   sendHz: number;
@@ -6170,7 +6178,7 @@ export class TuningCoop {
   jumpM: number;
   /** peers within this get each other's poses */
   aoiM: number;
-  /** the nearest this many at send_hz, the rest of the area at far_hz (data budget, plans/M8_SPOLU.md) */
+  /** the nearest this many at send_hz, the rest of the area at far_hz (data budget, plans/M8_SPOLU.md; S5: 6 → 4, a full meetup with TLS was over 8 MB/h) */
   aoiFull: number;
   farHz: number;
   /** Dots for the phone map: everyone in the room */
@@ -6376,6 +6384,33 @@ export class TuningCoop {
   convoyGoalM: number;
   /** … within this after Jedu (client) */
   convoyGoalS: number;
+  /**
+   * ---- S5 (specs/coop.md v7 "Srazy": meetup on the hour, group photo, crew goal for the week)
+   * group photo: the own car this close to the meetup landmark; peers this close count (server allows 1.5 × this)
+   */
+  meetPhotoM: number;
+  /** MeetShotGo: everyone shoots this far ahead in server time (countdown) */
+  meetShotLeadMs: number;
+  /** one MeetShot per instance and landmark per this (server) */
+  meetShotMinS: number;
+  /** the photo view: the landmark and the cars around plus this margin … */
+  meetPhotoMarginM: number;
+  /** … at most this wide (photo view width, metres) */
+  meetPhotoViewMaxM: number;
+  /** saved group photo width (pixels, JPEG in the device only) */
+  meetPhotoPx: number;
+  /** group photos kept in the device (the oldest goes) */
+  meetPhotosMax: number;
+  /** the photo button shows below this speed */
+  meetPhotoSpeedMps: number;
+  /** crew goal per UTC week: km in a convoy (each member counts own distance) */
+  partyWeekKm: number;
+  /** the server sends PartyWeek at most this often while it grows */
+  partyWeekPushS: number;
+  /** … and writes it to SQLite this often */
+  partyWeekFlushS: number;
+  /** retention of a crew week (server) */
+  keepPartyWeekDays: number;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
@@ -6492,6 +6527,18 @@ export class TuningCoop {
     this.tableResendS = r.d('table_resend_s');
     this.convoyGoalM = r.d('convoy_goal_m');
     this.convoyGoalS = r.i('convoy_goal_s');
+    this.meetPhotoM = r.d('meet_photo_m');
+    this.meetShotLeadMs = r.i('meet_shot_lead_ms');
+    this.meetShotMinS = r.i('meet_shot_min_s');
+    this.meetPhotoMarginM = r.d('meet_photo_margin_m');
+    this.meetPhotoViewMaxM = r.d('meet_photo_view_max_m');
+    this.meetPhotoPx = r.i('meet_photo_px');
+    this.meetPhotosMax = r.i('meet_photos_max');
+    this.meetPhotoSpeedMps = r.d('meet_photo_speed_mps');
+    this.partyWeekKm = r.d('party_week_km');
+    this.partyWeekPushS = r.i('party_week_push_s');
+    this.partyWeekFlushS = r.i('party_week_flush_s');
+    this.keepPartyWeekDays = r.i('keep_party_week_days');
   }
 
   toJson(): Record<string, unknown> {
@@ -6610,6 +6657,18 @@ export class TuningCoop {
       table_resend_s: this.tableResendS,
       convoy_goal_m: this.convoyGoalM,
       convoy_goal_s: this.convoyGoalS,
+      meet_photo_m: this.meetPhotoM,
+      meet_shot_lead_ms: this.meetShotLeadMs,
+      meet_shot_min_s: this.meetShotMinS,
+      meet_photo_margin_m: this.meetPhotoMarginM,
+      meet_photo_view_max_m: this.meetPhotoViewMaxM,
+      meet_photo_px: this.meetPhotoPx,
+      meet_photos_max: this.meetPhotosMax,
+      meet_photo_speed_mps: this.meetPhotoSpeedMps,
+      party_week_km: this.partyWeekKm,
+      party_week_push_s: this.partyWeekPushS,
+      party_week_flush_s: this.partyWeekFlushS,
+      keep_party_week_days: this.keepPartyWeekDays,
     };
   }
 }

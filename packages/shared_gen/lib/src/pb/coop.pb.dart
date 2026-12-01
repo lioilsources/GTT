@@ -51,6 +51,7 @@ enum ClientMsg_Body {
   matchLeave,
   move,
   moveAck,
+  meetShot,
   notSet
 }
 
@@ -85,6 +86,7 @@ class ClientMsg extends $pb.GeneratedMessage {
     MatchLeave? matchLeave,
     Move? move,
     MoveAck? moveAck,
+    MeetShot? meetShot,
   }) {
     final result$ = ClientMsg._();
     if (hello != null) result$.hello = hello;
@@ -116,6 +118,7 @@ class ClientMsg extends $pb.GeneratedMessage {
     if (matchLeave != null) result$.matchLeave = matchLeave;
     if (move != null) result$.move = move;
     if (moveAck != null) result$.moveAck = moveAck;
+    if (meetShot != null) result$.meetShot = meetShot;
     return result$;
   }
 
@@ -158,6 +161,7 @@ class ClientMsg extends $pb.GeneratedMessage {
     27: ClientMsg_Body.matchLeave,
     28: ClientMsg_Body.move,
     29: ClientMsg_Body.moveAck,
+    30: ClientMsg_Body.meetShot,
     0: ClientMsg_Body.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -193,7 +197,8 @@ class ClientMsg extends $pb.GeneratedMessage {
       26,
       27,
       28,
-      29
+      29,
+      30
     ])
     ..aOM<Hello>(1, _omitFieldNames ? '' : 'hello',
         subBuilder: Hello.$_createMessage)
@@ -253,6 +258,8 @@ class ClientMsg extends $pb.GeneratedMessage {
         subBuilder: Move.$_createMessage)
     ..aOM<MoveAck>(29, _omitFieldNames ? '' : 'moveAck',
         subBuilder: MoveAck.$_createMessage)
+    ..aOM<MeetShot>(30, _omitFieldNames ? '' : 'meetShot',
+        subBuilder: MeetShot.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -304,6 +311,7 @@ class ClientMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(27)
   @$pb.TagNumber(28)
   @$pb.TagNumber(29)
+  @$pb.TagNumber(30)
   ClientMsg_Body whichBody() => _ClientMsg_BodyByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
@@ -334,6 +342,7 @@ class ClientMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(27)
   @$pb.TagNumber(28)
   @$pb.TagNumber(29)
+  @$pb.TagNumber(30)
   void clearBody() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -654,6 +663,17 @@ class ClientMsg extends $pb.GeneratedMessage {
   void clearMoveAck() => $_clearField(29);
   @$pb.TagNumber(29)
   MoveAck ensureMoveAck() => $_ensure(28);
+
+  @$pb.TagNumber(30)
+  MeetShot get meetShot => $_getN(29);
+  @$pb.TagNumber(30)
+  set meetShot(MeetShot value) => $_setField(30, value);
+  @$pb.TagNumber(30)
+  $core.bool hasMeetShot() => $_has(29);
+  @$pb.TagNumber(30)
+  void clearMeetShot() => $_clearField(30);
+  @$pb.TagNumber(30)
+  MeetShot ensureMeetShot() => $_ensure(29);
 }
 
 /// First message after the socket opens. protocol = tuning coop.protocol.
@@ -2972,6 +2992,8 @@ enum ServerMsg_Body {
   matchGo,
   moveIn,
   matchEnd,
+  meetShotGo,
+  partyWeek,
   notSet
 }
 
@@ -2999,6 +3021,8 @@ class ServerMsg extends $pb.GeneratedMessage {
     MatchGo? matchGo,
     MoveIn? moveIn,
     MatchEnd? matchEnd,
+    MeetShotGo? meetShotGo,
+    PartyWeek? partyWeek,
   }) {
     final result = ServerMsg._();
     if (welcome != null) result.welcome = welcome;
@@ -3023,6 +3047,8 @@ class ServerMsg extends $pb.GeneratedMessage {
     if (matchGo != null) result.matchGo = matchGo;
     if (moveIn != null) result.moveIn = moveIn;
     if (matchEnd != null) result.matchEnd = matchEnd;
+    if (meetShotGo != null) result.meetShotGo = meetShotGo;
+    if (partyWeek != null) result.partyWeek = partyWeek;
     return result;
   }
 
@@ -3058,6 +3084,8 @@ class ServerMsg extends $pb.GeneratedMessage {
     20: ServerMsg_Body.matchGo,
     21: ServerMsg_Body.moveIn,
     22: ServerMsg_Body.matchEnd,
+    23: ServerMsg_Body.meetShotGo,
+    24: ServerMsg_Body.partyWeek,
     0: ServerMsg_Body.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -3086,7 +3114,9 @@ class ServerMsg extends $pb.GeneratedMessage {
       19,
       20,
       21,
-      22
+      22,
+      23,
+      24
     ])
     ..aOM<Welcome>(1, _omitFieldNames ? '' : 'welcome',
         subBuilder: Welcome.$_createMessage)
@@ -3132,6 +3162,10 @@ class ServerMsg extends $pb.GeneratedMessage {
         subBuilder: MoveIn.$_createMessage)
     ..aOM<MatchEnd>(22, _omitFieldNames ? '' : 'matchEnd',
         subBuilder: MatchEnd.$_createMessage)
+    ..aOM<MeetShotGo>(23, _omitFieldNames ? '' : 'meetShotGo',
+        subBuilder: MeetShotGo.$_createMessage)
+    ..aOM<PartyWeek>(24, _omitFieldNames ? '' : 'partyWeek',
+        subBuilder: PartyWeek.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3176,6 +3210,8 @@ class ServerMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(20)
   @$pb.TagNumber(21)
   @$pb.TagNumber(22)
+  @$pb.TagNumber(23)
+  @$pb.TagNumber(24)
   ServerMsg_Body whichBody() => _ServerMsg_BodyByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
@@ -3199,6 +3235,8 @@ class ServerMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(20)
   @$pb.TagNumber(21)
   @$pb.TagNumber(22)
+  @$pb.TagNumber(23)
+  @$pb.TagNumber(24)
   void clearBody() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -3442,6 +3480,28 @@ class ServerMsg extends $pb.GeneratedMessage {
   void clearMatchEnd() => $_clearField(22);
   @$pb.TagNumber(22)
   MatchEnd ensureMatchEnd() => $_ensure(21);
+
+  @$pb.TagNumber(23)
+  MeetShotGo get meetShotGo => $_getN(22);
+  @$pb.TagNumber(23)
+  set meetShotGo(MeetShotGo value) => $_setField(23, value);
+  @$pb.TagNumber(23)
+  $core.bool hasMeetShotGo() => $_has(22);
+  @$pb.TagNumber(23)
+  void clearMeetShotGo() => $_clearField(23);
+  @$pb.TagNumber(23)
+  MeetShotGo ensureMeetShotGo() => $_ensure(22);
+
+  @$pb.TagNumber(24)
+  PartyWeek get partyWeek => $_getN(23);
+  @$pb.TagNumber(24)
+  set partyWeek(PartyWeek value) => $_setField(24, value);
+  @$pb.TagNumber(24)
+  $core.bool hasPartyWeek() => $_has(23);
+  @$pb.TagNumber(24)
+  void clearPartyWeek() => $_clearField(24);
+  @$pb.TagNumber(24)
+  PartyWeek ensurePartyWeek() => $_ensure(23);
 }
 
 class Welcome extends $pb.GeneratedMessage {
@@ -6126,6 +6186,228 @@ class MatchEnd extends $pb.GeneratedMessage {
   $core.bool hasLoser() => $_has(2);
   @$pb.TagNumber(3)
   void clearLoser() => $_clearField(3);
+}
+
+/// A group photo at the meetup (specs/coop.md v7 "Srazy"): the sender is within coop.meet_photo_m of
+/// the landmark, a meetup candidate (hero) of the room's city. The server sends MeetShotGo to everyone
+/// of the instance around the landmark; nothing is stored, the photos stay on the devices.
+class MeetShot extends $pb.GeneratedMessage {
+  factory MeetShot({
+    $core.int? landmark,
+  }) {
+    final result = MeetShot._();
+    if (landmark != null) result.landmark = landmark;
+    return result;
+  }
+
+  MeetShot._();
+
+  factory MeetShot.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MeetShot()..mergeFromBuffer(data, registry);
+  factory MeetShot.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MeetShot()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MeetShot',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: MeetShot.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'landmark', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MeetShot clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MeetShot copyWith(void Function(MeetShot) updates) =>
+      super.copyWith((message) => updates(message as MeetShot)) as MeetShot;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MeetShot() / MeetShot.new instead')
+  static MeetShot create() => MeetShot._();
+  static $pb.GeneratedMessage $_createMessage() => MeetShot._();
+  @$core.override
+  MeetShot createEmptyInstance() => MeetShot._();
+  @$core.pragma('dart2js:noInline')
+  static MeetShot getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MeetShot>(MeetShot.$_createMessage);
+  static MeetShot? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get landmark => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set landmark($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasLandmark() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearLandmark() => $_clearField(1);
+}
+
+/// Everyone around the landmark takes the group photo at at_ms (server time).
+class MeetShotGo extends $pb.GeneratedMessage {
+  factory MeetShotGo({
+    $core.int? from,
+    $core.int? landmark,
+    $fixnum.Int64? atMs,
+  }) {
+    final result = MeetShotGo._();
+    if (from != null) result.from = from;
+    if (landmark != null) result.landmark = landmark;
+    if (atMs != null) result.atMs = atMs;
+    return result;
+  }
+
+  MeetShotGo._();
+
+  factory MeetShotGo.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MeetShotGo()..mergeFromBuffer(data, registry);
+  factory MeetShotGo.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MeetShotGo()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MeetShotGo',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: MeetShotGo.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'from', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'landmark', fieldType: $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(3, _omitFieldNames ? '' : 'atMs', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MeetShotGo clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MeetShotGo copyWith(void Function(MeetShotGo) updates) =>
+      super.copyWith((message) => updates(message as MeetShotGo)) as MeetShotGo;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MeetShotGo() / MeetShotGo.new instead')
+  static MeetShotGo create() => MeetShotGo._();
+  static $pb.GeneratedMessage $_createMessage() => MeetShotGo._();
+  @$core.override
+  MeetShotGo createEmptyInstance() => MeetShotGo._();
+  @$core.pragma('dart2js:noInline')
+  static MeetShotGo getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MeetShotGo>(MeetShotGo.$_createMessage);
+  static MeetShotGo? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get from => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set from($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasFrom() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearFrom() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get landmark => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set landmark($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLandmark() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLandmark() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get atMs => $_getI64(2);
+  @$pb.TagNumber(3)
+  set atMs($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasAtMs() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearAtMs() => $_clearField(3);
+}
+
+/// Progress of the own crew in this UTC week (Monday 00:00 UTC on): metres driven in a convoy by its
+/// members, each counting their own distance (specs/coop.md v7 "Cíl party na týden").
+class PartyWeek extends $pb.GeneratedMessage {
+  factory PartyWeek({
+    $core.int? week,
+    $fixnum.Int64? dm,
+    $fixnum.Int64? goalDm,
+  }) {
+    final result = PartyWeek._();
+    if (week != null) result.week = week;
+    if (dm != null) result.dm = dm;
+    if (goalDm != null) result.goalDm = goalDm;
+    return result;
+  }
+
+  PartyWeek._();
+
+  factory PartyWeek.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PartyWeek()..mergeFromBuffer(data, registry);
+  factory PartyWeek.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PartyWeek()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PartyWeek',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: PartyWeek.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'week', fieldType: $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(2, _omitFieldNames ? '' : 'dm', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(3, _omitFieldNames ? '' : 'goalDm', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PartyWeek clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PartyWeek copyWith(void Function(PartyWeek) updates) =>
+      super.copyWith((message) => updates(message as PartyWeek)) as PartyWeek;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PartyWeek() / PartyWeek.new instead')
+  static PartyWeek create() => PartyWeek._();
+  static $pb.GeneratedMessage $_createMessage() => PartyWeek._();
+  @$core.override
+  PartyWeek createEmptyInstance() => PartyWeek._();
+  @$core.pragma('dart2js:noInline')
+  static PartyWeek getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PartyWeek>(PartyWeek.$_createMessage);
+  static PartyWeek? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get week => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set week($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWeek() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWeek() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get dm => $_getI64(1);
+  @$pb.TagNumber(2)
+  set dm($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDm() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDm() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get goalDm => $_getI64(2);
+  @$pb.TagNumber(3)
+  set goalDm($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasGoalDm() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearGoalDm() => $_clearField(3);
 }
 
 const $core.bool _omitFieldNames =

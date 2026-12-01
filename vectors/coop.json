@@ -1,7 +1,7 @@
 {
  "module": "coop",
- "specVersion": 6,
- "$comment": "specs/coop.md v6. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+ "specVersion": 7,
+ "$comment": "specs/coop.md v7. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
  "cases": [
   {
    "name": "encode client hello, join, look",
@@ -1660,6 +1660,130 @@
      },
      "state": {
       "hex": "b2010408071004"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "encode protocol 5: meetups",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "hello": {
+        "id": "AQgPFh0kKzI5QEdOVVxjag==",
+        "key": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw=",
+        "name": {
+         "adj": 3,
+         "noun": 7,
+         "num": 42
+        },
+        "protocol": 5
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "0a3e0805121001080f161d242b323940474e555c636a1a20030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dc220608031007182a"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "meetShot": {
+        "landmark": 7
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "f201020807"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "meetShot": {}
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "f20100"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "meetShotGo": {
+        "atMs": "1795996803000",
+        "from": 3,
+        "landmark": 7
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "ba010b0803100718b8bf81cea234"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "meetShotGo": {
+        "atMs": "1",
+        "from": 1
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "ba010408011801"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "partyWeek": {
+        "dm": "123456",
+        "goalDm": "300000",
+        "week": 2970
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "c2010b089a1710c0c40718e0a712"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "partyWeek": {
+        "goalDm": "300000",
+        "week": 2970
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "c20107089a1718e0a712"
      }
     }
    ],
@@ -3382,6 +3506,122 @@
    "result": null
   },
   {
+   "name": "crew week (Monday 00:00 UTC)",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "week",
+      "t": 0
+     },
+     "state": {
+      "endS": 345600,
+      "startS": -259200,
+      "week": 0
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "week",
+      "t": 345599
+     },
+     "state": {
+      "endS": 345600,
+      "startS": -259200,
+      "week": 0
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "week",
+      "t": 345600
+     },
+     "state": {
+      "endS": 950400,
+      "startS": 345600,
+      "week": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "week",
+      "t": 1795996799
+     },
+     "state": {
+      "endS": 1795996800,
+      "startS": 1795392000,
+      "week": 2969
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "week",
+      "t": 1795996800
+     },
+     "state": {
+      "endS": 1796601600,
+      "startS": 1795996800,
+      "week": 2970
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "week",
+      "t": 1796117400
+     },
+     "state": {
+      "endS": 1796601600,
+      "startS": 1795996800,
+      "week": 2970
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "week",
+      "t": 1796601599
+     },
+     "state": {
+      "endS": 1796601600,
+      "startS": 1795996800,
+      "week": 2970
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "week",
+      "t": 1796601600
+     },
+     "state": {
+      "endS": 1797206400,
+      "startS": 1796601600,
+      "week": 2971
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "week",
+      "t": -1
+     },
+     "state": {
+      "endS": 345600,
+      "startS": -259200,
+      "week": 0
+     }
+    }
+   ],
+   "result": null
+  },
+  {
    "name": "duo versus",
    "config": {},
    "seed": 0,
@@ -4006,6 +4246,582 @@
      "state": {
       "canonical": "{\"big\":4294967295,\"neg\":-2147483648,\"rng\":270369}",
       "fp": 2120079248
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in nyc (v7)",
+   "config": {
+    "city": "nyc",
+    "landmarks": [
+     "empire_state",
+     "chrysler",
+     "grand_central",
+     "times_square",
+     "central_park",
+     "one_vanderbilt",
+     "rockefeller",
+     "one_bryant_park",
+     "park_432",
+     "central_park_tower",
+     "one57",
+     "park_200",
+     "eighth_620",
+     "hudson_yards_30",
+     "msg",
+     "farley",
+     "un_hq",
+     "st_patricks",
+     "nypl",
+     "carnegie_hall",
+     "one_wtc",
+     "wtc_memorial",
+     "woolworth",
+     "city_hall",
+     "federal_hall",
+     "trinity_church",
+     "flatiron",
+     "washington_arch",
+     "high_line",
+     "met_museum",
+     "amnh",
+     "guggenheim",
+     "lincoln_center",
+     "brooklyn_bridge"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "grand_central",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "chrysler",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "chrysler",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "eighth_620",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "eighth_620",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "st_patricks",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "st_patricks",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "city_hall",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in prague (v7)",
+   "config": {
+    "city": "prague",
+    "landmarks": [
+     "prague_castle",
+     "old_town_square",
+     "old_town_hall",
+     "tyn_church",
+     "bridge_tower",
+     "st_nicholas",
+     "wenceslas_square",
+     "national_museum",
+     "national_theatre",
+     "dancing_house",
+     "powder_tower",
+     "municipal_house",
+     "rudolfinum",
+     "petrin_tower",
+     "zizkov_tower",
+     "vysehrad",
+     "main_station",
+     "old_new_synagogue",
+     "klementinum",
+     "vitkov"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "bridge_tower",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "vysehrad",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "vysehrad",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "prague_castle",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "prague_castle",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "st_nicholas",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "st_nicholas",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "rudolfinum",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in tokyo (v7)",
+   "config": {
+    "city": "tokyo",
+    "landmarks": [
+     "tokyo_tower",
+     "skytree",
+     "kaminarimon",
+     "nakamise",
+     "tokyo_station",
+     "nijubashi",
+     "kabukiza",
+     "tokyo_national_museum",
+     "ginza_clock",
+     "akihabara",
+     "zojoji",
+     "roppongi_hills",
+     "hamarikyu",
+     "tokyo_dome",
+     "nihonbashi",
+     "kokugikan",
+     "tsukiji_outer",
+     "sumida_river",
+     "kanda_myojin",
+     "budokan",
+     "akasaka_palace",
+     "hie_shrine",
+     "kachidoki_bridge",
+     "ameyoko",
+     "national_diet"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "zojoji",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "ameyoko",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "ameyoko",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "tsukiji_outer",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "tsukiji_outer",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "kabukiza",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "kabukiza",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "tokyo_dome",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in moscow (v7)",
+   "config": {
+    "city": "moscow",
+    "landmarks": [
+     "spasskaya_tower",
+     "borovitskaya_tower",
+     "red_square",
+     "st_basils",
+     "upper_trading_rows",
+     "historical_museum",
+     "bolshoi",
+     "christ_saviour",
+     "pushkin_museum",
+     "tretyakov",
+     "old_arbat",
+     "patriarch_ponds",
+     "gorky_park",
+     "zaryadye",
+     "kotelnicheskaya",
+     "foreign_ministry",
+     "kudrinskaya",
+     "red_gates",
+     "lubyanka_square",
+     "manege",
+     "state_library",
+     "house_on_embankment",
+     "bolshoy_kamenny",
+     "pushkin_square",
+     "komsomolskaya"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "kudrinskaya",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "foreign_ministry",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "foreign_ministry",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "state_library",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "state_library",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "patriarch_ponds",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "patriarch_ponds",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "bolshoi",
+      "phase": "soon",
+      "startS": 1796130000
      }
     }
    ],

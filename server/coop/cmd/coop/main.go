@@ -140,6 +140,8 @@ func run(log *slog.Logger) error {
 	if met != nil {
 		_ = met.Shutdown(sctx)
 	}
+	err = pub.Shutdown(sctx)
+	h.Flush() // S5: crew weeks not yet written
 	log.Info("coop down")
-	return pub.Shutdown(sctx)
+	return err
 }

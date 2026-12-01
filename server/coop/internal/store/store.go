@@ -1,5 +1,5 @@
 // Package store keeps the durable part of Spolu in SQLite (modernc.org/sqlite, no cgo):
-// players, parties, contacts and consents, records and challenges, notes and traces (specs/coop.md "Data na
+// players, parties, contacts and consents, records and challenges, notes and traces, crew weeks (specs/coop.md "Data na
 // serveru"). Positions are never stored. Every time comes from the caller.
 package store
 
@@ -96,6 +96,10 @@ CREATE INDEX IF NOT EXISTS challenges_spot ON challenges (city, spot, id);
 CREATE INDEX IF NOT EXISTS notes_city ON notes (city);
 CREATE INDEX IF NOT EXISTS notes_id ON notes (id);
 CREATE INDEX IF NOT EXISTS traces_city ON traces (city, id);
+CREATE TABLE IF NOT EXISTS party_weeks (
+  code BLOB NOT NULL, week INTEGER NOT NULL, dm INTEGER NOT NULL, start_s INTEGER NOT NULL,
+  PRIMARY KEY (code, week)
+);
 `
 
 // Open opens (and creates) the database at path; ":memory:" works for tests.
@@ -335,6 +339,7 @@ func (s *Store) Purge(now time.Time) (int64, error) {
 		{`DELETE FROM contact_wants WHERE a IN (SELECT id FROM players WHERE seen_s < ?) OR b IN (SELECT id FROM players WHERE seen_s < ?)`, t - shared.KeepProfileDays*86400},
 		{`DELETE FROM contact_wants WHERE created_s < ?`, t - shared.KeepChallengeDays*86400},
 		{`DELETE FROM note_thanks WHERE created_s < ?`, t - shared.KeepNoteDays*86400},
+		{`DELETE FROM party_weeks WHERE start_s < ?`, t - shared.KeepPartyWeekDays*86400},
 		{`DELETE FROM players WHERE seen_s < ?`, t - shared.KeepProfileDays*86400},
 	}
 	var total int64

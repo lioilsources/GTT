@@ -2,11 +2,15 @@
 // says Hello, joins a city, drives between spots or circles the meetup landmark, sends poses
 // send_hz times a second and a template signal now and then. It prints what the bots sent and
 // received (docs/coop.md "Měření"). With -s3 each bot also leaves a result, a sign and its trace
-// (specs/coop.md v5); -at x,y makes them circle that point of the city (metres). Use it only against
-// a server you run yourself.
+// (specs/coop.md v5); -at x,y makes them circle that point of the city (metres). S5 (v7): -park makes
+// them stand around the meetup landmark (or -at), -shot makes bot 0 take the group photo once parked,
+// -party <code> puts every bot in that crew and drives them in a line (a convoy for the crew week).
+// Use it only against a server you run yourself.
 //
 //	coopbots -url ws://127.0.0.1:8080/v1/ws -n 200 -d 10m -cluster 0.5
 //	coopbots -url ws://127.0.0.1:8080/v1/ws -n 2 -d 50s -city 0 -s3 -at 120,-40
+//	coopbots -url ws://127.0.0.1:8080/v1/ws -n 3 -d 90s -city 1 -park -shot -at 120,-40
+//	coopbots -url ws://127.0.0.1:8080/v1/ws -n 2 -d 60s -city 1 -party ABCDEFGHIJ -at 120,-40
 package main
 
 import (
@@ -25,6 +29,7 @@ import (
 	"github.com/coder/websocket"
 
 	"coop/internal/bots"
+	"coop/internal/rules"
 	"coop/internal/shared"
 )
 
@@ -59,6 +64,9 @@ type result struct {
 	S3Results     int     `json:"s3Results,omitempty"`
 	S3Notes       int     `json:"s3Notes,omitempty"`
 	S3TraceParts  int     `json:"s3TraceParts,omitempty"`
+	S5Shots       int     `json:"s5ShotsSent,omitempty"`
+	S5ShotsIn     int     `json:"s5ShotsIn,omitempty"`
+	S5PartyWeekDm uint64  `json:"s5PartyWeekDm,omitempty"`
 }
 
 func main() {
@@ -72,7 +80,20 @@ func main() {
 	ramp := flag.Duration("ramp", 10*time.Second, "spread the connects over this time")
 	s3 := flag.Bool("s3", false, "S3: each bot also leaves a result, a sign and a trace")
 	at := flag.String("at", "", "x,y in metres of the city: bots circle this point")
+	park := flag.Bool("park", false, "S5: bots stand around the meetup landmark (or -at) instead of driving")
+	shot := flag.Bool("shot", false, "S5: with -park, bot 0 takes the group photo (MeetShot) once parked")
+	party := flag.String("party", "", "S5: crew code (base32 from the invite link): every bot joins it and drives in a line")
+	speed := flag.Float64("speed", 12, "S5: with -party, the common speed of the crew bots (m/s, below coop.max_speed_mps)")
 	flag.Parse()
+	var partyBytes []byte
+	if *party != "" {
+		b, ok := rules.PartyBytes(*party, shared.PartyCodeBytes)
+		if !ok {
+			fmt.Fprintln(os.Stderr, "-party wants a crew code")
+			os.Exit(2)
+		}
+		partyBytes = b
+	}
 	var atXY *[2]float64
 	if *at != "" {
 		p := strings.Split(*at, ",")
@@ -106,6 +127,7 @@ func main() {
 		}
 		b := bots.New(*seed, i, c, int(float64(i+1)**cluster) > int(float64(i)**cluster)) // spread evenly
 		b.S3, b.At = *s3, atXY
+		b.Park, b.Shoot, b.Party, b.CrewSpeed = *park, *shot && i == 0, partyBytes, *speed
 		all[i] = b
 		wg.Add(1)
 		go func(i int, b *bots.Bot) {
@@ -150,6 +172,11 @@ func main() {
 			r.S3Notes++
 		}
 		r.S3TraceParts += b.TraceParts
+		if b.ShotSent {
+			r.S5Shots++
+		}
+		r.S5ShotsIn += b.ShotsIn
+		r.S5PartyWeekDm = max(r.S5PartyWeekDm, b.PartyWeekDm)
 		r.PosesInPerS += float64(b.PosesIn)
 	}
 	r.MBPerHourAvg = float64(r.WireBytes) / float64(*n) / secs * 3600 / 1e6

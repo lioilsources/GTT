@@ -55,10 +55,10 @@ func Cases() *File {
 	}
 	// Prague has 20 candidates: hours 20·k−1 and 20·k sit on a block edge.
 	edge := int64(495000) * 3600 // a multiple of 20 hours (2026-06-20 00:00 UTC + 0)
-	return &File{
+	f := &File{
 		Module:      "coop",
 		SpecVersion: SpecVersion,
-		Comment:     "specs/coop.md v6. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+		Comment:     "specs/coop.md v7. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
 		Cases: []Case{
 			{Name: "encode client hello, join, look", Config: obj{}, Steps: steps(
 				client(obj{"hello": obj{"protocol": 1, "id": b64(16, 1), "key": b64(32, 3), "name": obj{"adj": 3, "noun": 7, "num": 42}, "look": obj{"car": 2, "paint": 1, "wheels": 0, "decal": 5}}}),
@@ -178,6 +178,15 @@ func Cases() *File {
 				server(obj{"matchEnd": obj{"match": 7, "reason": "END_FORFEIT", "loser": 2}}),
 				server(obj{"matchEnd": obj{"match": 7, "reason": "END_MISMATCH"}}),
 			)},
+			{Name: "encode protocol 5: meetups", Config: obj{}, Steps: steps(
+				client(obj{"hello": obj{"protocol": 5, "id": b64(16, 1), "key": b64(32, 3), "name": obj{"adj": 3, "noun": 7, "num": 42}}}),
+				client(obj{"meetShot": obj{"landmark": 7}}),
+				client(obj{"meetShot": obj{}}),
+				server(obj{"meetShotGo": obj{"from": 3, "landmark": 7, "atMs": "1795996803000"}}),
+				server(obj{"meetShotGo": obj{"from": 1, "atMs": "1"}}),
+				server(obj{"partyWeek": obj{"week": 2970, "dm": "123456", "goalDm": "300000"}}),
+				server(obj{"partyWeek": obj{"week": 2970, "goalDm": "300000"}}),
+			)},
 			{Name: "table move as numbers", Config: obj{}, Steps: steps(
 				act("move", "game", "piskvorky", "action", obj{"by": "player", "cell": 112}),
 				act("move", "game", "ctyri", "action", obj{"by": "ai", "col": 6}),
@@ -275,6 +284,17 @@ func Cases() *File {
 				}
 				return steps(a...)
 			}()},
+			{Name: "crew week (Monday 00:00 UTC)", Config: obj{}, Steps: steps(
+				act("week", "t", 0),
+				act("week", "t", unix(1970, 1, 5, 0, 0, 0)-1),
+				act("week", "t", unix(1970, 1, 5, 0, 0, 0)),
+				act("week", "t", unix(2026, 11, 30, 0, 0, 0)-1),
+				act("week", "t", unix(2026, 11, 30, 0, 0, 0)),
+				act("week", "t", unix(2026, 12, 1, 9, 30, 0)),
+				act("week", "t", unix(2026, 12, 6, 23, 59, 59)),
+				act("week", "t", unix(2026, 12, 7, 0, 0, 0)),
+				act("week", "t", -1),
+			)},
 			{Name: "duo versus", Config: obj{}, Steps: steps(
 				act("versus", "a", sc(3, 100, 60000, false), "b", sc(2, 900, 30000, false)),
 				act("versus", "a", sc(2, 100, 60000, false), "b", sc(2, 120, 90000, false)),
@@ -320,4 +340,17 @@ func Cases() *File {
 			)},
 		},
 	}
+	// v7 (S5): the meetups of 2026-12-01 09:00–12:59 UTC in every city with its real candidates, so two
+	// clients (Go, W, F) compute the same landmark for the same hour.
+	for _, c := range shared.Cities {
+		if len(c.Meet) == 0 {
+			continue
+		}
+		var a []map[string]any
+		for h := 9; h < 13; h++ {
+			a = append(a, act("meet", "t", unix(2026, 12, 1, h, 0, 30)), act("meet", "t", unix(2026, 12, 1, h, 57, 0)))
+		}
+		f.Cases = append(f.Cases, Case{Name: "meetups of 2026-12-01 in " + c.ID + " (v7)", Config: meet(c.ID), Steps: steps(a...)})
+	}
+	return f
 }
