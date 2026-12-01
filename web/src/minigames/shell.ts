@@ -11,8 +11,8 @@ export interface ShellApi {
   body: HTMLElement;
   /** Sets the status line in the top bar. */
   status(text: string): void;
-  /** Ends the game with the rules result (stars, score). */
-  finish(r: RulesResult): void;
+  /** Ends the game with the rules result (stars, score); v2: a line under the title, a void game (aborted). */
+  finish(r: RulesResult, extra?: { note?: string; aborted?: boolean }): void;
   /** True while the pause sheet is open; games must not advance then. */
   readonly paused: boolean;
 }
@@ -80,6 +80,7 @@ export function mountShell(
   function giveUp(): void {
     if (done) return;
     done = true;
+    env.table?.leave(); // at one table giving up loses the game for this seat
     stopGame();
     onFinish({ stars: 0, score: 0, playedMs: Math.round(playedMs()), aborted: true });
   }
@@ -90,20 +91,23 @@ export function mountShell(
     game = null;
   }
 
-  function showResult(r: RulesResult): void {
+  function showResult(r: RulesResult, extra?: { note?: string; aborted?: boolean }): void {
     const ms = Math.round(playedMs());
     done = true;
     stopGame();
     const stars = h('div.mg-stars', {}, ...[0, 1, 2].map((i) => h('span', { className: i < r.stars ? 'on' : 'off' }, '★')));
     const head = r.winner === 'player' ? t('youWin') : r.winner === 'draw' ? t('draw') : t('youLose');
-    const result: MinigameResult = { stars: r.stars, score: r.score, playedMs: ms, aborted: false };
+    const aborted = !!extra?.aborted;
+    const result: MinigameResult = { stars: aborted ? 0 : r.stars, score: aborted ? 0 : r.score, playedMs: ms, aborted };
+    // At one table the game is over for both: no "again" (a new game is a new invitation).
     sheet.replaceChildren(
       h('div.mg-card', {},
         h('h2', {}, head),
         stars,
+        extra?.note ? h('p.mg-note', {}, extra.note) : null,
         h('p', {}, t('scoreValue', { score: r.score })),
-        env.opponent ? opponentBubble(env.opponent, r.winner) : null,
-        h('button.mg-btn', { type: 'button', onclick: () => { sheet.hidden = true; begin(); } }, t('playAgain')),
+        env.opponent && !env.table ? opponentBubble(env.opponent, r.winner) : null,
+        env.table ? null : h('button.mg-btn', { type: 'button', onclick: () => { sheet.hidden = true; begin(); } }, t('playAgain')),
         h('button.mg-btn.ghost', { type: 'button', onclick: () => onFinish(result) }, t('back'))),
     );
     sheet.hidden = false;
@@ -112,8 +116,9 @@ export function mountShell(
   const api: ShellApi = {
     body,
     status: (s) => (status.textContent = s),
-    finish: (r) => { if (!done) showResult(r); },
-    get paused() { return paused; },
+    finish: (r, extra) => { if (!done) showResult(r, extra); },
+    // At one table the other person keeps playing: the pause sheet covers the board but moves still come.
+    get paused() { return paused && !env.table; },
   };
 
   function begin(): void {
@@ -124,7 +129,8 @@ export function mountShell(
     status.textContent = '';
     started = performance.now();
     game = spec.start(api);
-    const cap = Math.min(spec.timeCapS, env.tuning.minigames.timeCapS) * 1000;
+    // v2: no time cap at one table (the server keeps the move clock).
+    const cap = env.table ? Infinity : Math.min(spec.timeCapS, env.tuning.minigames.timeCapS) * 1000;
     timer = window.setInterval(() => {
       if (!paused && !done && playedMs() >= cap) game?.timeout();
     }, 250);
@@ -152,7 +158,9 @@ export function mountShell(
   window.addEventListener('keydown', onKey);
   document.addEventListener('visibilitychange', onHide);
   void ctx;
-  intro(0);
+  // At one table both start together on the server's clock: no rule cards (the move clock runs).
+  if (env.table) begin();
+  else intro(0);
 
   return () => {
     stopGame();

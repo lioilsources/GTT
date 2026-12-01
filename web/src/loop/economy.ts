@@ -23,6 +23,10 @@ export interface EconomyConfig {
   coopDayCap: number;
   /** v3: thanks for a sign (missing = 0). */
   coopThanks?: number;
+  /** v4: games together (missing = 0). */
+  coopWin?: number;
+  coopTeam?: number;
+  coopArrive?: number;
   coop?: EconomyCoop;
 }
 
@@ -34,7 +38,7 @@ export interface EconomyCoop {
   duo: boolean;
 }
 
-export type CoopRewardKind = 'highfive' | 'convoy' | 'duo' | 'thanks';
+export type CoopRewardKind = 'highfive' | 'convoy' | 'duo' | 'thanks' | 'win' | 'team' | 'arrive';
 
 export interface EconomyLast {
   op: string;
@@ -98,13 +102,16 @@ export function economyConfig(t: Tuning, cash: number, coop?: EconomyCoop): Econ
     coopPairCap: e.coopPairCap,
     coopDayCap: e.coopDayCap,
     coopThanks: e.coopThanks,
+    coopWin: e.coopWin,
+    coopTeam: e.coopTeam,
+    coopArrive: e.coopArrive,
     ...(coop ? { coop } : {}),
   };
 }
 
 export class EconomyRules implements Rules<EconomyState, EconomyAction, RulesResult, EconomyConfig> {
   readonly id = 'economy';
-  readonly specVersion = 3;
+  readonly specVersion = 4;
   private cfg: EconomyConfig | null = null;
 
   init(config: EconomyConfig, _seed = 0): EconomyState {
@@ -162,7 +169,7 @@ export class EconomyRules implements Rules<EconomyState, EconomyAction, RulesRes
     return { cash: s.cash - fee, earned: s.earned, paid: s.paid + fee, last: { ...emptyLast(op), amount: fee }, coop: copyCoop(s.coop) };
   }
 
-  /** specs/economy.md v3 "apply – coop": capped per person and per UTC day. */
+  /** specs/economy.md v4 "apply – coop": capped per person and per UTC day. */
   private coopReward(s: EconomyState, a: { kind: string; peer: unknown; day: unknown }): EconomyState {
     const c = this.c;
     if (typeof a.peer !== 'string' || a.peer === '' || !isInt(a.day) || a.day < 0) throw new IllegalAction(this.id, a);
@@ -179,6 +186,15 @@ export class EconomyRules implements Rules<EconomyState, EconomyAction, RulesRes
         break;
       case 'thanks':
         base = c.coopThanks ?? 0;
+        break;
+      case 'win':
+        base = c.coopWin ?? 0;
+        break;
+      case 'team':
+        base = c.coopTeam ?? 0;
+        break;
+      case 'arrive':
+        base = c.coopArrive ?? 0;
         break;
       default:
         throw new IllegalAction(this.id, a);

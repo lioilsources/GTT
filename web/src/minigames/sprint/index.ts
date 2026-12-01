@@ -12,7 +12,7 @@ import { edgeLengthsDm, type NavTarget } from '../../phone/nav';
 import type { CameraRig } from '../../render/worldView';
 import { drunkInput } from '../../shops/shops';
 import type { City } from '../../world/model';
-import type { WorldMinigame } from '../api';
+import type { WorldMinigame, WorldStartOpts } from '../api';
 import { h } from '../dom';
 import { clockText } from '../drift';
 import { taxiDests } from '../taxi/shift';
@@ -84,6 +84,8 @@ export function installSprint(env: SprintEnv): SprintApi {
   let navFor: NavTarget | null = null;
   let renav = 0;
   let spawning = false;
+  /** S4: performance.now() ms of a common start (the countdown follows the wall clock to it), or null. */
+  let goAt: number | null = null;
 
   const navigate = (target: NavTarget | null): void => {
     navFor = target;
@@ -140,7 +142,7 @@ export function installSprint(env: SprintEnv): SprintApi {
     get race() {
       return race;
     },
-    start(spotId: string, ctx: MinigameContext, onFinish: (r: MinigameResult) => void) {
+    start(spotId: string, ctx: MinigameContext, onFinish: (r: MinigameResult) => void, opts?: WorldStartOpts) {
       if (race) return;
       const spot = city.spots.items.find((s) => s.id === spotId);
       if (!spot) return;
@@ -149,7 +151,10 @@ export function installSprint(env: SprintEnv): SprintApi {
       drive.spawn(spot.parkX / 10, spot.parkY / 10, spot.parkHeading);
       spawning = false;
       env.onCarChanged();
+      // S4: a common start with another person ends the countdown at goAt (the rules do not use it).
       race = new SprintRace(world, st, dests, ctx.difficulty, ctx.seed);
+      goAt = opts?.goAt ?? null;
+      if (goAt !== null) race.countdownS = Math.max(0, (goAt - performance.now()) / 1000);
       hits = new WorldHits(drive, st.hitMinMps);
       done = onFinish;
       box.hidden = false;
@@ -168,6 +173,8 @@ export function installSprint(env: SprintEnv): SprintApi {
       const r = race;
       if (!r) return;
       const c = drive.car;
+      // A common start goes by the wall clock (world dt is clamped on slow frames).
+      if (goAt !== null && r.state.phase === 'ready') r.countdownS = r.clock + dt + Math.max(0, (goAt - performance.now()) / 1000);
       const crash = (atMs: number): boolean => hits?.take(atMs) ?? false;
       for (const e of r.update(dt, { x: c.x, y: c.y, heading: c.heading, layer: c.layer }, crash)) onEvent(e);
       if (!race) return;

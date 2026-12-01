@@ -105,6 +105,8 @@ export class SprintRace {
   /** Every action applied, in order (debug, tests). */
   readonly log: SprintAction[] = [];
   private readonly byId: Map<string, TaxiDest>;
+  /** The countdown before go, seconds (tuning; S4: until the common start). */
+  countdownS: number;
 
   constructor(
     readonly world: SprintWorld,
@@ -114,6 +116,7 @@ export class SprintRace {
     seed: number,
   ) {
     this.byId = new Map(dests.map((d) => [d.id, d]));
+    this.countdownS = t.countdownS;
     this.state = this.rules.init(sprintConfig(t, dests.map((d) => d.id), level), seed);
   }
 
@@ -125,7 +128,7 @@ export class SprintRace {
   }
   /** Countdown left (s) while ready. */
   get countdown(): number {
-    return this.state.phase === 'ready' ? Math.max(0, this.t.countdownS - this.clock) : 0;
+    return this.state.phase === 'ready' ? Math.max(0, this.countdownS - this.clock) : 0;
   }
   /** Race time (s) since go. */
   get raceS(): number {
@@ -181,7 +184,7 @@ export class SprintRace {
     this.clock += dt;
     const st = this.state;
     if (st.phase === 'ready') {
-      if (this.clock >= this.t.countdownS) {
+      if (this.clock >= this.countdownS) {
         this.act({ by: 'player', op: 'go', atMs: this.ms, distDm: p.distDm, cps: p.gates.length });
         ev.push({ kind: 'go' });
       }

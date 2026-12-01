@@ -22,6 +22,7 @@ import { DeviceLists, hex } from './social';
 import { installSocial, type SocialApi, type SocialLoop } from './socialUi';
 import { installCity, type CityApi } from './cityUi';
 import { TracePlayer } from './city';
+import { installDuo, type DuoApi } from './duoUi';
 import { encodeTrace, headingUnits } from './rules';
 
 /**
@@ -94,6 +95,8 @@ export interface CoopApi {
   readonly social: SocialApi | null;
   /** S3 UI (records, signs, traces; debug, tests), null without Spolu. */
   readonly city: CityApi | null;
+  /** S4 games together (debug, tests), null without Spolu. */
+  readonly duo: DuoApi | null;
 }
 
 /** A made-up peer of ?coopsim (same drawing path as real ones). */
@@ -121,7 +124,7 @@ export function installCoop(env: CoopEnv): CoopApi {
 
   if (!allowed && sims === 0) {
     return {
-      allowed: false, client: null, ghosts, social: null, city: null,
+      allowed: false, client: null, ghosts, social: null, city: null, duo: null,
       firstFrame: () => {}, update: () => {}, pedCars: () => {}, draw: () => {}, intro: () => null, settings: () => () => {},
       tap: () => false, cityCounts: () => Promise.resolve(null), peopleSection: () => null, feedCard: () => null,
     };
@@ -169,6 +172,11 @@ export function installCoop(env: CoopEnv): CoopApi {
       paused: env.paused, playing: () => env.playing() !== null, meet: meetIndex,
       toScreen: (x, y, w, hgt) => view.rig.toScreen(x, y, w, hgt, tuning),
     })
+    : null;
+
+  // S4 games together (after cityUi: the match seed wraps the challenge seed).
+  const duo = client && social
+    ? installDuo({ client, social, tuning, t, drive, phone, loop: env.loop ?? null, nameOf: (n) => nameText(t, n) })
     : null;
 
   // One tab per device holds Spolu (specs/coop.md "Kdy je Spolu zapnuté").
@@ -279,6 +287,7 @@ export function installCoop(env: CoopEnv): CoopApi {
       client.update(nowMs, dt, own);
       social?.update(nowMs, dt);
       cityS3?.update(nowMs, dt);
+      duo?.update(nowMs, dt);
       shown.length = 0;
       // A blocked person disappears everywhere, also from the map (specs/coop.md v4).
       for (const p of client.peers.values()) if (!lists.isBlocked(hex(p.id))) shown.push(p);
@@ -538,7 +547,7 @@ export function installCoop(env: CoopEnv): CoopApi {
   };
 
   return {
-    allowed, client, ghosts, social, city: cityS3,
+    allowed, client, ghosts, social, city: cityS3, duo,
     tap: (x, y) => social?.tap(x, y) ?? false,
     cityCounts,
     peopleSection: () => social?.peopleSection() ?? null,

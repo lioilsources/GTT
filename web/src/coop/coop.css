@@ -215,3 +215,43 @@
 .coop-challenge .coop-feed-text {
   font-size: var(--font-faint);
 }
+
+/* S4: the bar of a game together over the game (specs/coop.md v6): the other's progress, waiting, the verdict. */
+.coop-duo-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 10px);
+  transform: translateX(-50%);
+  width: min(380px, calc(100vw - 16px));
+  z-index: 42;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 14px;
+  border: 2px solid var(--color-coop-invite);
+  background: var(--color-coop-tag-bg);
+  color: var(--color-coop-tag-ink);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 700;
+  pointer-events: auto;
+}
+
+.coop-duo-bar[hidden] {
+  display: none;
+}
+
+.coop-duo-text {
+  flex: 1;
+}
+
+.coop-duo-leave {
+  flex: 0 0 auto;
+}
+
+.coop-modes > .coop-mode {
+  font-size: var(--font-faint);
+}
+
+.mg-note {
+  font-weight: 700;
+}

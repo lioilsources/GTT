@@ -3,8 +3,8 @@ import type { Minigame, MinigameEnv } from '../api';
 import { h, svg } from '../dom';
 import { aiPrng } from '../rules';
 import { mountShell } from '../shell';
-import { turnDriver } from '../turns';
-import { PiskvorkyRules, piskvorkyConfig, winningLine, type PiskvorkyState } from './rules';
+import { opponent, withHistory } from '../table';
+import { PiskvorkyRules, piskvorkyConfig, winningLine, type PiskvorkyAction, type PiskvorkyState } from './rules';
 
 /**
  * Piškvorky, specs/minigames/piskvorky.md: the first tap selects a square, a second tap on it
@@ -25,19 +25,28 @@ export function piskvorky(env: MinigameEnv): Minigame {
           const ai = aiPrng(ctx.seed);
           const cfg = piskvorkyConfig(tm);
           const n = cfg.size;
-          let s: PiskvorkyState = rules.init(cfg, ctx.seed);
+          const apply = (st: PiskvorkyState, a: Record<string, unknown>): PiskvorkyState => rules.apply(st, a as PiskvorkyAction);
+          let s: PiskvorkyState = withHistory(env, rules.init(cfg, ctx.seed), apply);
           let sel = -1, lastAi = -1, lastCell = -1;
 
           const board = svg('svg', { class: 'grid-board', viewBox: `0 0 ${n * 10} ${n * 10}`, preserveAspectRatio: 'xMidYMid meet' });
           const note = h('div.board-note');
           api.body.append(h('div.board-game', {}, board, note));
 
-          const driver = turnDriver({
-            api, thinkS: tm.aiThinkS,
-            aiTurn: () => !s.over && s.turn === 'ai',
-            aiMove: () => play(rules.aiAction(s, ctx.difficulty, ai) as { by: 'ai'; cell: number }),
-            result: () => rules.result(s),
+          const op = opponent({
+            api, env, thinkS: tm.aiThinkS,
+            state: () => s, snapshot: () => s, result: () => rules.result(s),
+            aiMove: () => rules.aiAction(s, ctx.difficulty, ai),
+            play: (a) => play(a as { by: 'player' | 'ai'; cell: number }),
+            reset: (hist) => {
+              s = rules.init(cfg, ctx.seed);
+              for (const a of hist) s = apply(s, a);
+              sel = lastAi = lastCell = -1;
+              draw();
+            },
+            refresh: () => api.status(op.status()),
           });
+          const me = op.me;
 
           function draw(): void {
             board.replaceChildren();
@@ -60,36 +69,36 @@ export function piskvorky(env: MinigameEnv): Minigame {
               g.addEventListener('click', () => tap(i));
               board.append(g);
             }
-            api.status(s.over ? '' : s.turn === 'player' ? t('yourTurn') : t('opponentTurn'));
+            api.status(op.status());
             note.textContent = sel >= 0 ? t('piskvorkyTapAgain') : '';
           }
 
           function tap(i: number): void {
-            if (api.paused || s.over || s.turn !== 'player' || s.board[i] !== '.') return;
+            if (api.paused || !op.myTurn() || s.board[i] !== '.') return;
             if (sel !== i) {
               sel = i;
               draw();
               return;
             }
             sel = -1;
-            play({ by: 'player', cell: i });
+            play({ by: me, cell: i });
           }
 
           function play(a: { by: 'player' | 'ai'; cell: number }): void {
             if (s.over) return;
             s = rules.apply(s, a);
             lastCell = a.cell;
-            if (a.by === 'ai') lastAi = a.cell;
+            if (a.by !== me) lastAi = a.cell;
             draw();
-            driver.after();
+            op.after(a);
           }
 
           draw();
           return {
-            stop: () => driver.stop(),
+            stop: () => op.stop(),
             timeout: () => {
-              if (s.over) return;
-              driver.stop();
+              if (s.over || op.table) return;
+              op.stop();
               s = rules.apply(s, { by: 'timeout' });
               sel = -1;
               draw();

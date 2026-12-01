@@ -1,4 +1,4 @@
-// Spolu smoke test (specs/coop.md v5, plan 07 kap. 7 a 10, M8-S1, M8-S2 and M8-S3).
+// Spolu smoke test (specs/coop.md v6, plan 07 kap. 7 a 10, M8-S1 … M8-S4).
 // Usage: VITE_COOP_SERVER=http://127.0.0.1:18090 npm run build && npm run smoke:coop -- --url http://localhost:4173/ \
 //          [--shots <dir>] [--seconds 60] [--down]
 // The page must be a build with VITE_COOP_SERVER pointing at a local server/coop (run/bin/coop with
@@ -16,6 +16,12 @@
 // challenge in the feed, a sign by the road (and thank for it with a honk) and a trace car; C leaves
 // a sign of its own from the wheel; data over the socket while C drives and frame times with and
 // without traces are measured. Screenshots <shots>/coop3_*.png. --s3only runs just this part.
+// S4 (always with two browsers, --s4only skips S2/S3): at the draughts spot A invites B head to head:
+// one match with the same seed and level, A waits, B sees "waiting for you", the common start, B sees
+// A's progress, both give up = a draw; then at one table (mode 2): draughts through UI taps with B's
+// socket dropped mid-game (A sees away and back), both end with the same state fingerprint; then the
+// sprint at letna_start starts in both within a few frames to the same destination. Data during the
+// table game and the sprint. Screenshots <shots>/coop4_*.png.
 import { spawnSync } from 'node:child_process';
 
 import { chromium, type Browser, type BrowserContext, type CDPSession, type Page } from 'playwright';
@@ -32,6 +38,7 @@ const city = arg('city', 'prague')!;
 const coopbots = arg('coopbots');
 const wsUrl = arg('ws');
 const s3only = process.argv.includes('--s3only');
+const s4only = process.argv.includes('--s4only');
 
 class StepError extends Error {}
 const check = (ok: boolean, msg: string): void => {
@@ -291,13 +298,245 @@ async function block(a: Watched, b: Watched, out: Record<string, unknown>): Prom
   });
   await tapTag(b);
   await b.page.click('.coop-peer .coop-peer-block');
-  await until(b, () => ((window as unknown as M).metro as M).coop.ghosts.length === 0, 'no ghost in B after the block');
+  // Peer ghosts only: translucent traces (no ring, S3) of other people may be around from earlier runs.
+  await until(b, () => (((window as unknown as M).metro as M).coop.ghosts as Array<{ ring?: boolean }>).filter((g) => g.ring !== false).length === 0, 'no ghost in B after the block').catch(async (e: unknown) => {
+    out['diag_ghosts_b'] = await b.page.evaluate(() => {
+      const m = (window as unknown as M).metro as M;
+      return { ghosts: (m.coop.ghosts as M[]).map((g) => ({ x: Math.round(g.x), y: Math.round(g.y), ring: g.ring, alpha: g.alpha })),
+        peers: [...(m.coop.client.peers as Map<number, M>).values()].length, traces: (m.coop.client.traces as M[]).length,
+        blocked: localStorage.getItem('metropole:coopBlocked') };
+    });
+    throw e;
+  });
   await sleep(6000); // a map period: no dot either
   await b.page.evaluate(() => ((window as unknown as M).metro as M).phone.phone.open('map'));
   await sleep(1000);
   out['b_map_points_after_block'] = await b.page.evaluate(() => (((window as unknown as M).metro as M).phone.mapPoints as Array<() => unknown[]>).flatMap((f) => f()).length);
   check(out['b_map_points_after_block'] === 0, 'blocked peer still on the map');
   await shot(b, 'coop2_block_b_map');
+}
+
+/** Puts both cars at a spot's parking point (B a few metres behind) and waits until each sees the other. */
+async function atSpot(a: Watched, b: Watched, spotId: string): Promise<void> {
+  const p = await a.page.evaluate(async (id) => {
+    const m = (window as unknown as M).metro as M;
+    const s = (m.city.spots.items as M[]).find((x) => x.id === id)!;
+    const q = { x: s.parkX / 10, y: s.parkY / 10, h: s.parkHeading as number };
+    await m.teleport(q.x, q.y, q.h);
+    return q;
+  }, spotId);
+  await b.page.evaluate(async (q) => {
+    await ((window as unknown as M).metro as M).teleport(q.x - Math.cos(q.h) * 12, q.y - Math.sin(q.h) * 12, q.h);
+  }, p);
+  for (const [w, o] of [[a, 'B'], [b, 'A']] as const) {
+    await until(w, () => {
+      const m = (window as unknown as M).metro as M, c = m.drive.car;
+      return [...(m.coop.client.peers as Map<number, { track: { visible: boolean; x: number; y: number } }>).values()]
+        .some((x) => x.track.visible && Math.hypot(x.track.x - c.x, x.track.y - c.y) < 60);
+    }, `${o} drawn at the spot`, 20_000);
+  }
+}
+
+/** A invites B to the nearest game in a mode (0 versus, 1 team, 2 table); B says Jedu; both get the match. */
+async function invite(a: Watched, b: Watched, mode: number, shotName?: string): Promise<{ seed: number; level: number; game: number; spot: number }> {
+  await sleep(2200); // signal_min_ms
+  const before = await a.page.evaluate(() => (((window as unknown as M).metro as M).coop.duo.match?.match as number | undefined) ?? -1);
+  await a.page.evaluate(() => ((window as unknown as M).metro as M).coop.social.openWheel(0));
+  await until(a, () => !!document.querySelector('.coop-wheel .coop-mode'), 'the mode row in the wheel');
+  const can = await a.page.evaluate((m) => !(document.querySelector(`.coop-wheel .coop-mode[data-mode="${m}"]`) as HTMLButtonElement).disabled, mode);
+  check(can, `mode ${mode} is not offered at this spot`);
+  await a.page.click(`.coop-wheel .coop-mode[data-mode="${mode}"]`);
+  if (shotName) await shot(a, shotName);
+  await a.page.click('.coop-wheel button[data-kind="20"]');
+  await until(b, () => !!document.querySelector('.coop-invite'), 'the invitation card in B');
+  await b.page.click('.coop-invite .coop-go');
+  const m = (w: Watched): Promise<M | null> => w.page.evaluate(() => {
+    const d = ((window as unknown as M).metro as M).coop.duo;
+    return d.match ? { id: d.match.match, seed: d.match.seed, level: d.match.level, game: d.match.game, spot: d.match.spot, seat: d.match.seat, mode: d.match.mode } : null;
+  });
+  // The same new match in both (an earlier one, e.g. from the S2 invitation, is replaced).
+  let ma: M | null = null, mb: M | null = null;
+  for (let i = 0; i < 100; i++) {
+    ma = await m(a);
+    mb = await m(b);
+    if (ma && mb && ma.id === mb.id && ma.id !== before) break;
+    await sleep(100);
+  }
+  check(!!ma && !!mb, 'no match after the invitation');
+  ma = ma!;
+  mb = mb!;
+  check(ma.id === mb.id && ma.seed === mb.seed && ma.level === mb.level && ma.game === mb.game && ma.seat === 1 && mb.seat === 2 && ma.mode === mode,
+    `not the same task: ${JSON.stringify(ma)} / ${JSON.stringify(mb)}`);
+  for (const w of [a, b]) await w.page.evaluate(() => ((window as unknown as M).metro as M).phone.cancelNav());
+  return ma as { seed: number; level: number; game: number; spot: number };
+}
+
+/** Both "arrive" (the loop start at the spot): A waits, B sees "waiting for you", then the common start. */
+async function meetAndStart(a: Watched, b: Watched, spotId: string, names: [string, string]): Promise<void> {
+  await a.page.evaluate((id) => ((window as unknown as M).metro as M).loop.start(id), spotId);
+  await until(a, () => ((window as unknown as M).metro as M).coop.duo.phase === 'waiting', 'A waiting at the spot');
+  await until(b, () => /na tebe čeká/.test(document.getElementById('coop-duo-bar')?.textContent ?? ''), 'B sees "waiting for you"');
+  await shot(a, names[0]);
+  await shot(b, names[1]);
+  await b.page.evaluate((id) => ((window as unknown as M).metro as M).loop.start(id), spotId);
+}
+
+/** Leaves the loop result card (Jet dál). */
+async function closeResult(w: Watched): Promise<void> {
+  await until(w, () => !!document.querySelector('.loop-result'), 'the loop result card', 20_000);
+  await w.page.click('.loop-result .mg-btn:not(.ghost)');
+}
+
+/** Plays the table game through the UI taps: random legal moves of the own side. */
+async function tableMove(w: Watched, rnd: () => number): Promise<boolean> {
+  return w.page.evaluate((r) => {
+    const t = ((window as unknown as M).metro as M).coop.duo.table as M | null;
+    if (!t) return false;
+    const legal = t.legal() as M[];
+    if (!legal.length) return false;
+    const a = legal[Math.floor(r * legal.length)]!;
+    const cells = document.querySelectorAll('.dama-cell');
+    for (const i of a.path as number[]) cells[i]!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    return true;
+  }, rnd());
+}
+
+const turnOf = (w: Watched): Promise<{ turn: string; over: boolean; side: string; fp: number; plies: number } | null> => w.page.evaluate(() => {
+  const t = ((window as unknown as M).metro as M).coop.duo.table as M | null;
+  return t ? { ...t.turn, side: t.side, fp: t.fp, plies: t.plies } : null;
+});
+
+const duoDiag = (w: Watched): Promise<unknown> => w.page.evaluate(() => {
+  const m = (window as unknown as M).metro as M, d = m.coop.duo as M;
+  return { phase: d.phase, match: d.match ? { id: d.match.match, start: String(d.match.startMs), mode: d.match.mode } : null, busy: m.loop.busy,
+    playing: m.loop.playing, bar: document.getElementById('coop-duo-bar')?.textContent, table: d.table ? { side: d.table.side, plies: d.table.plies, fp: d.table.fp } : null };
+}).catch((e: unknown) => String(e));
+
+/** M8-S4: same task, one table (draughts with a disconnect and return), sprint with a common start. */
+async function together(a: Watched, b: Watched, out: Record<string, unknown>): Promise<void> {
+  const s4: Record<string, unknown> = {};
+  out['s4'] = s4;
+  // 1. same task (head to head) at the draughts spot: same seed and level, waiting, common start
+  await atSpot(a, b, 'karlak_chess');
+  const t1 = await invite(a, b, 0, 'coop4_wheel_modes_a');
+  s4['same_task'] = t1;
+  await meetAndStart(a, b, 'karlak_chess', ['coop4_same_wait_a', 'coop4_same_waits_b']);
+  for (const w of [a, b]) await until(w, () => !!document.getElementById('minigames'), 'the game started together', 15_000);
+  await sleep(2500); // past the rule cards' first frame; progress goes out every match_progress_s
+  await until(b, () => /hraje/.test(document.getElementById('coop-duo-bar')?.textContent ?? ''), 'B sees A playing (progress)', 10_000);
+  await shot(b, 'coop4_same_progress_b');
+  // both give up from the pause sheet: two aborted games = a draw
+  for (const w of [a, b]) {
+    await w.page.keyboard.press('Escape');
+    await until(w, () => !!document.querySelector('.mg-sheet .mg-btn.ghost'), 'the pause sheet');
+    await w.page.click('.mg-sheet .mg-btn.ghost');
+    await closeResult(w);
+  }
+  for (const w of [a, b]) await until(w, () => !!((window as unknown as M).metro as M).coop.duo.verdict, 'the verdict', 15_000);
+  s4['same_verdict'] = { a: await a.page.evaluate(() => ((window as unknown as M).metro as M).coop.duo.verdict), b: await b.page.evaluate(() => ((window as unknown as M).metro as M).coop.duo.verdict) };
+  await shot(a, 'coop4_same_verdict_a');
+
+  // 2. one table: draughts, B (guest) plays side ai on a turned board; a disconnect of B in the middle
+  const t2 = await invite(a, b, 2, 'coop4_wheel_table_a');
+  s4['table'] = t2;
+  const a0 = { ...a.ws }, b0 = { ...b.ws }, tt0 = Date.now();
+  await meetAndStart(a, b, 'karlak_chess', ['coop4_table_wait_a', 'coop4_table_waits_b']);
+  for (const w of [a, b]) await until(w, () => !!document.querySelector('.dama-board'), 'the draughts board', 15_000);
+  await shot(a, 'coop4_table_start_a');
+  await shot(b, 'coop4_table_start_b');
+  let seed = 12345;
+  const rnd = (): number => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
+  let plies = 0, dropped = false, back = false;
+  for (let guard = 0; guard < 600; guard++) {
+    const ta = await turnOf(a), tb = await turnOf(b);
+    if (!ta || !tb || ta.over || tb.over) break;
+    if (!dropped && ta.plies >= 8 && ta.turn === 'ai') {
+      // B drops its socket while it is B's turn; A sees "away"; B comes back by itself
+      await b.page.evaluate(() => ((window as unknown as M).metro as M).coop.client.dropForTest());
+      dropped = true;
+      await until(a, () => /odpojil/.test(document.getElementById('coop-duo-bar')?.textContent ?? '') || [...document.querySelectorAll('.pill')].some((x) => /odpojil/.test(x.textContent ?? '')), 'A sees B away', 10_000).catch(() => {});
+      await shot(a, 'coop4_table_away_a');
+      await until(b, () => ((window as unknown as M).metro as M).coop.client.state === 'joined', 'B back online', 20_000);
+      await until(a, () => /je zpět/.test(document.getElementById('coop-duo-bar')?.textContent ?? '') || ((window as unknown as M).metro as M).coop.client.match !== null, 'A sees B back', 10_000);
+      back = true;
+      continue;
+    }
+    const mover = ta.turn === ta.side ? a : b;
+    if (!(await tableMove(mover, rnd))) {
+      await sleep(150);
+      continue;
+    }
+    plies++;
+    // wait until both agree on the ply count (the move went over the server and back)
+    const want = (await turnOf(mover))!.plies;
+    for (let i = 0; i < 100; i++) {
+      const x = await turnOf(a), y = await turnOf(b);
+      if (x && y && x.plies >= want && y.plies >= want) break;
+      await sleep(50);
+    }
+    if (plies === 20) {
+      await shot(a, 'coop4_table_mid_a');
+      await shot(b, 'coop4_table_mid_b');
+    }
+  }
+  await sleep(1500);
+  const fa = await turnOf(a), fb = await turnOf(b);
+  s4['table_end'] = { plies, dropped, back, a: fa, b: fb };
+  check(!!fa && !!fb && fa.fp === fb.fp && fa.plies === fb.plies, `the table states differ: ${JSON.stringify(fa)} / ${JSON.stringify(fb)}`);
+  const ts = (Date.now() - tt0) / 1000;
+  const rate = (w: Watched, z: typeof a0): M => {
+    const msgs = w.ws.sent - z.sent + w.ws.recv - z.recv;
+    const bytes = w.ws.sentBytes - z.sentBytes + w.ws.recvBytes - z.recvBytes;
+    return { s: Math.round(ts), msgs_per_s: +(msgs / ts).toFixed(1), mb_per_h: +((bytes / ts) * 3600 / 1e6).toFixed(2), mb_per_h_tls: +(((bytes + 22 * msgs) / ts) * 3600 / 1e6).toFixed(2) };
+  };
+  s4['data_table'] = { a: rate(a, a0), b: rate(b, b0) };
+  for (const w of [a, b]) await until(w, () => !!document.querySelector('.mg-sheet:not([hidden]) .mg-stars'), 'the table result', 20_000);
+  await shot(a, 'coop4_table_end_a');
+  await shot(b, 'coop4_table_end_b');
+  s4['table_result'] = {
+    a: await a.page.evaluate(() => document.querySelector('.mg-sheet:not([hidden]) h2')?.textContent),
+    b: await b.page.evaluate(() => document.querySelector('.mg-sheet:not([hidden]) h2')?.textContent),
+  };
+  for (const w of [a, b]) {
+    await w.page.click('.mg-sheet:not([hidden]) .mg-btn.ghost');
+    await closeResult(w);
+  }
+
+  // 3. sprint with a common start in server time: same destination, go within a few frames
+  await atSpot(a, b, 'letna_start');
+  const t3 = await invite(a, b, 0);
+  s4['sprint'] = t3;
+  const s0a = { ...a.ws }, s0b = { ...b.ws }, st0 = Date.now();
+  const goAt = (w: Watched): Promise<number> => w.page.evaluate(() => new Promise<number>((res) => {
+    const f = (): void => {
+      const r = (((window as unknown as M).metro as M).sprint as M).race as M | null;
+      if (r && r.state.phase === 'run') res(Date.now());
+      else requestAnimationFrame(f);
+    };
+    f();
+  }));
+  await meetAndStart(a, b, 'letna_start', ['coop4_sprint_wait_a', 'coop4_sprint_waits_b']);
+  const [ga, gb] = await Promise.all([goAt(a), goAt(b)]);
+  const dest = (w: Watched): Promise<string> => w.page.evaluate(() => (((window as unknown as M).metro as M).sprint.race?.plan?.dest?.id as string) ?? '');
+  s4['sprint_go'] = { delta_ms: Math.abs(ga - gb), dest_a: await dest(a), dest_b: await dest(b) };
+  check(Math.abs(ga - gb) < 400, `sprint go differs by ${Math.abs(ga - gb)} ms`);
+  check((await dest(a)) === (await dest(b)) && (await dest(a)) !== '', 'not the same sprint destination');
+  await Promise.all([drive(a, 8000), drive(b, 8000)]);
+  await shot(a, 'coop4_sprint_a');
+  await shot(b, 'coop4_sprint_b');
+  const ss = (Date.now() - st0) / 1000;
+  const srate = (w: Watched, z: typeof s0a): M => {
+    const msgs = w.ws.sent - z.sent + w.ws.recv - z.recv;
+    const bytes = w.ws.sentBytes - z.sentBytes + w.ws.recvBytes - z.recvBytes;
+    return { s: Math.round(ss), msgs_per_s: +(msgs / ss).toFixed(1), mb_per_h: +((bytes / ss) * 3600 / 1e6).toFixed(2), mb_per_h_tls: +(((bytes + 22 * msgs) / ss) * 3600 / 1e6).toFixed(2) };
+  };
+  s4['data_sprint'] = { a: srate(a, s0a), b: srate(b, s0b) };
+  for (const w of [a, b]) {
+    await w.page.evaluate(() => ((window as unknown as M).metro as M).sprint.quit());
+    await closeResult(w);
+  }
+  for (const w of [a, b]) await until(w, () => ((window as unknown as M).metro as M).coop.duo.verdict?.kind === 'draw', 'the sprint verdict', 15_000);
+  await shot(a, 'coop4_sprint_verdict_a');
 }
 
 /** rAF frame times (ms) for ms of wall time: p50, p99. */
@@ -443,6 +682,19 @@ async function main(): Promise<void> {
   try {
     if (s3only) {
       await alone(browser, out);
+    } else if (s4only) {
+      const a = await open(browser, 'a'), b = await open(browser, 'b');
+      out['first_frame_ms'] = [Math.round(await load(a, '')), Math.round(await load(b, ''))];
+      for (const w of [a, b]) await until(w, () => ((window as unknown as M).metro as M).coop.client.state === 'joined', 'joined', 20_000);
+      try {
+        await together(a, b, out);
+        if (process.argv.includes('--block')) await block(a, b, out);
+      } finally {
+        out['errors'] = [...a.errors, ...b.errors];
+        out['browser_network_lines'] = [...a.netErrors, ...b.netErrors];
+        out['duo_state'] = { a: await duoDiag(a), b: await duoDiag(b) };
+      }
+      check(a.errors.length + b.errors.length === 0, [...a.errors, ...b.errors].join('\n'));
     } else if (down) {
       const a = await open(browser, 'a');
       out['first_frame_ms'] = Math.round(await load(a, ''));
@@ -507,6 +759,7 @@ async function main(): Promise<void> {
         await new Promise((r) => setTimeout(r, 1500));
         await a.page.screenshot({ path: `${shots}/coop1_a_map.png` });
       }
+      await together(a, b, out);
       await block(a, b, out);
       out['errors'] = [...a.errors, ...b.errors];
       out['browser_network_lines'] = [...a.netErrors, ...b.netErrors];
