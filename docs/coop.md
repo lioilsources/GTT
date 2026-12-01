@@ -24,6 +24,13 @@ jen přibylo (`note_thanks`, `counters`, indexy), test otevírá databázi S2 a 
 Server bere protokoly 2–4 (`coop.protocol_min` 2), zápas otevře jen dvěma klientům protokolu 4:
 server se nasazuje první, web po něm.
 
+**Protokol 5 (S5, `specs/coop.md` v7):** srazy. Skupinová fotka (`MeetShot` → `MeetShotGo` všem kolem
+památky srazu se společným časem; server nic neukládá, fotky zůstávají v zařízení) a cíl party na týden
+(server sčítá kilometry členů party v konvoji za UTC týden a posílá `PartyWeek`; `internal/hub/s5.go`).
+Schéma SQLite jen přibylo (`party_weeks`: kód party, týden, decimetry, začátek týdne; bez id hráče, smaže se
+po `keep_party_week_days`), test otevírá databázi S4 a data zůstávají. Server bere protokoly 2–5
+(`coop.protocol_min` 2), zprávy S5 posílá jen klientům protokolu 5: server se nasazuje první, web po něm.
+
 ## Co v něm je
 
 | Cesta | Co |
@@ -33,11 +40,11 @@ server se nasazuje první, web po něm.
 | `internal/rules` | P0: PRNG, FNV-1a, město dne, sraz, výsledek dua, otisk stavu, tah jako čísla, výsledek u stolu |
 | `internal/vectors`, `cmd/coopvectors` | `vectors/coop.json` a jeho přehrání |
 | `internal/schema` | test C4 (žádné textové pole) a délky polí `bytes` |
-| `internal/hub` | místnosti, polohy do okruhu, signály, parta, meze, zápasy a stůl (S4); bez sítě a bez hodin |
+| `internal/hub` | místnosti, polohy do okruhu, signály, parta, meze, zápasy a stůl (S4), fotka na srazu a týden party (S5); bez sítě a bez hodin |
 | `internal/store` | SQLite (`modernc.org/sqlite`, bez cgo), lhůty a mazání; schéma jen dopředu (`CREATE TABLE IF NOT EXISTS`) |
 | `internal/web` | HTTP a WebSocket (`github.com/coder/websocket`), `/metrics` |
 | `internal/clock` | jediné místo se skutečnými hodinami; testy mají `Fake` |
-| `internal/bots`, `cmd/coopbots` | testovací hráči a měření kapacity; `-s3` nechá rekord, cedulku a stopu, `-at x,y` krouží kolem bodu |
+| `internal/bots`, `cmd/coopbots` | testovací hráči a měření kapacity; `-s3` nechá rekord, cedulku a stopu, `-at x,y` krouží kolem bodu, `-park` stojí kolem památky srazu, `-shot` pořídí skupinovou fotku, `-party <kód>` jezdí v konvoji party |
 | `cmd/coop` | server |
 | `Dockerfile`, `deploy/` | obraz (distroless, static) a `compose.yaml`, `.env.example` |
 
@@ -150,7 +157,9 @@ a poslední poloha jen vzájemným kontaktům), signály (čísla šablon, neukl
 od S3 výsledky miniher se jménem (rekord spotu za den a výzvy týden, rekord místa do smazání
 profilu), cedulky a díky za ně (týden) a stopy (posledních `trace_s` jízdy, 72 h od posledního
 vzorku; vypínač v Nastavení je smaže hned), od S4 zápasy společných her (seed, výsledky, tahy
-u stolu) jen v paměti po dobu zápasu, nic z nich se neukládá. Blokování server neukládá (drží ho klient a posílá po
+u stolu) jen v paměti po dobu zápasu, nic z nich se neukládá; od S5 povel ke skupinové fotce na srazu
+(jen přepojí, fotky zůstávají v zařízení) a kilometry party v konvoji za týden (`party_weeks`: kód party,
+týden, součet; bez id hráče, dva týdny). Blokování server neukládá (drží ho klient a posílá po
 připojení). IP adresu vidí Cloudflare a server (počítá spojení z jedné adresy), do databáze
 se neukládá. Lhůty z `content/tuning.yaml` → `coop.keep_*`: stopy 72 h, cedulky a výzvy týden,
 profil rok od posledního spojení; dotazy berou jen živé řádky a server prošlé maže sám každou
@@ -172,3 +181,8 @@ MB za hodinu na bota včetně hlaviček WebSocketu, bez TLS). Paměť a CPU serv
 S3: `coopbots -n 2 -d 50s -city 0 -s3 -at <x>,<y>` nechá u bodu města (metry) dva rekordy, dvě
 cedulky a dvě stopy (stopa se ukládá od `trace_min_s` jízdy). Proti ostrému serveru jen krátce
 a málo; data se nemažou ručně, zmizí po lhůtách (stopy 72 h, cedulky a výzvy týden).
+
+S5: `coopbots -n 3 -d 90s -city 1 -park -shot -at <x>,<y>` postaví tři boty kolem památky srazu nejblíž
+bodu a bot 0 pořídí skupinovou fotku; `-party <kód z odkazu>` dá boty do party a pošle je v konvoji
+(roste týden party). Proti ostrému serveru jen krátce a málo: party a jejich týden zůstávají (týden
+zmizí po dvou týdnech, členství s profilem bota za rok).

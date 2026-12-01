@@ -980,6 +980,8 @@ economy:
   coop_win: 30                  # S4 (economy.md v4): won a game together (head to head, at one table, sprint)
   coop_team: 30                 # S4: team goal met (coop.duo_team_goal_stars), to both
   coop_arrive: 30               # S4: a convoy reached its district together, to both
+  coop_meet_per_car: 10         # S5 (economy.md v5): group photo at the meetup, per other car in the shot …
+  coop_meet_cap: 80             # … at most this (within the day cap)
 # Loop glue (specs/loop.md): the "Play" context button at a spot without a route.
 loop:
   spot_radius_m: 22.0           # around the spot's parking point
@@ -1145,8 +1147,8 @@ models:
 # never here (C12). server/coop reads this block through metro gen (internal/shared).
 coop:
   enabled: true                 # a build without a server address has Spolu off anyway
-  protocol: 4                   # Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4
-  protocol_min: 2               # the server refuses older clients (REFUSE_UPDATE); S3 and S4 messages are optional, so 2 still works
+  protocol: 5                   # Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5
+  protocol_min: 2               # the server refuses older clients (REFUSE_UPDATE); S3–S5 messages are optional, so 2 still works
   send_hz: 8                    # own pose per second while moving
   idle_send_hz: 1               # … while standing still or paused
   interp_ms: 250                # peers are drawn this far in the past and interpolated
@@ -1154,7 +1156,7 @@ coop:
   fade_after_ms: 2000           # a longer gap makes the car translucent
   jump_m: 3.0                   # budget (plan ch. 9): a correction above this is a jump
   aoi_m: 400.0                  # peers within this get each other's poses
-  aoi_full: 6                   # the nearest this many at send_hz, the rest of the area at far_hz (data budget, plans/M8_SPOLU.md)
+  aoi_full: 4                   # the nearest this many at send_hz, the rest of the area at far_hz (data budget, plans/M8_SPOLU.md; S5: 6 → 4, a full meetup with TLS was over 8 MB/h)
   far_hz: 1
   map_every_s: 5                # Dots for the phone map: everyone in the room
   room_max: 24                  # people in one instance of a city room
@@ -1262,3 +1264,16 @@ coop:
   table_resend_s: 3.0           # an own move not confirmed by then goes again (a lost frame), the server forwards it again (client)
   convoy_goal_m: 120.0          # a convoy arrives: both this close to the district centre …
   convoy_goal_s: 900            # … within this after Jedu (client)
+  # ---- S5 (specs/coop.md v7 "Srazy": meetup on the hour, group photo, crew goal for the week)
+  meet_photo_m: 120.0           # group photo: the own car this close to the meetup landmark; peers this close count (server allows 1.5 × this)
+  meet_shot_lead_ms: 3000       # MeetShotGo: everyone shoots this far ahead in server time (countdown)
+  meet_shot_min_s: 30           # one MeetShot per instance and landmark per this (server)
+  meet_photo_margin_m: 30.0     # the photo view: the landmark and the cars around plus this margin …
+  meet_photo_view_max_m: 280.0  # … at most this wide (photo view width, metres)
+  meet_photo_px: 288            # saved group photo width (pixels, JPEG in the device only)
+  meet_photos_max: 12           # group photos kept in the device (the oldest goes)
+  meet_photo_speed_mps: 3.0     # the photo button shows below this speed
+  party_week_km: 30.0           # crew goal per UTC week: km in a convoy (each member counts own distance)
+  party_week_push_s: 10         # the server sends PartyWeek at most this often while it grows
+  party_week_flush_s: 30        # … and writes it to SQLite this often
+  keep_party_week_days: 14      # retention of a crew week (server)

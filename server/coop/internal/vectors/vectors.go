@@ -43,7 +43,7 @@ type Step struct {
 }
 
 // SpecVersion of specs/coop.md.
-const SpecVersion = 6
+const SpecVersion = 7
 
 // Answer computes the state of one step.
 func Answer(config, action map[string]any) (any, error) {
@@ -61,6 +61,9 @@ func Answer(config, action map[string]any) (any, error) {
 		lms := strs(config["landmarks"])
 		m := rules.MeetAt(city, num(action["t"]), len(lms), int(num(config["meetMin"])), int(num(config["noticeMin"])))
 		return map[string]any{"phase": m.Phase, "hour": m.Hour, "landmark": lms[m.Pick], "startS": m.StartS}, nil
+	case "week":
+		w, a, b := rules.Week(num(action["t"]))
+		return map[string]any{"week": w, "startS": a, "endS": b}, nil
 	case "versus":
 		return map[string]any{"winner": rules.Versus(score(action["a"]), score(action["b"]))}, nil
 	case "team":

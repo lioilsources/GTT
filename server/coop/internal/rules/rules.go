@@ -144,6 +144,15 @@ func MeetAt(city string, t int64, n, meetMin, noticeMin int) Meet {
 	return Meet{Phase: ph, Hour: hh, Pick: MeetPick(city, hh, n), StartS: hh * 3600}
 }
 
+// Week is the UTC week of the crew goal (specs/coop.md v7 "Cíl party na týden"): week =
+// floor((day + 3) / 7), so a week starts on Monday 00:00 UTC (day 0 = Thursday 1970-01-01).
+// StartS and EndS are its bounds in unix seconds.
+func Week(t int64) (week, startS, endS int64) {
+	week = floorDiv(Day(t)+3, 7)
+	startS = (7*week - 3) * 86400
+	return week, startS, startS + 7*86400
+}
+
 // Score is one side of a duo on the same assignment (specs/coop.md "Stejné zadání").
 type Score struct {
 	Stars, Score, Ms int

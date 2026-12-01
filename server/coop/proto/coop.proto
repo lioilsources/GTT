@@ -1,4 +1,4 @@
-// Spolu (specs/coop.md v6, protocol 4): the messages of one WebSocket between a client and server/coop.
+// Spolu (specs/coop.md v7, protocol 5): the messages of one WebSocket between a client and server/coop.
 //
 // Every WebSocket frame is one binary ClientMsg (client → server) or ServerMsg (server → client).
 // Coordinates are local metres from the city origin (y north) stored as decimetres, like citypack.
@@ -44,6 +44,7 @@ message ClientMsg {
     MatchLeave match_leave = 27;
     Move move = 28;
     MoveAck move_ack = 29;
+    MeetShot meet_shot = 30;       // protocol 5 (S5)
   }
 }
 
@@ -345,6 +346,8 @@ message ServerMsg {
     MatchGo match_go = 20;
     MoveIn move_in = 21;
     MatchEnd match_end = 22;
+    MeetShotGo meet_shot_go = 23;     // protocol 5 (S5)
+    PartyWeek party_week = 24;
   }
 }
 
@@ -597,4 +600,30 @@ message MatchEnd {
   uint32 match = 1;
   EndReason reason = 2;
   uint32 loser = 3;  // seat, 0 = nobody
+}
+
+// ---------- client → server, protocol 5 (S5)
+
+// A group photo at the meetup (specs/coop.md v7 "Srazy"): the sender is within coop.meet_photo_m of
+// the landmark, a meetup candidate (hero) of the room's city. The server sends MeetShotGo to everyone
+// of the instance around the landmark; nothing is stored, the photos stay on the devices.
+message MeetShot {
+  uint32 landmark = 1;  // index in landmarks.yaml order
+}
+
+// ---------- server → client, protocol 5 (S5)
+
+// Everyone around the landmark takes the group photo at at_ms (server time).
+message MeetShotGo {
+  uint32 from = 1;      // slot of who pressed it
+  uint32 landmark = 2;
+  uint64 at_ms = 3;
+}
+
+// Progress of the own crew in this UTC week (Monday 00:00 UTC on): metres driven in a convoy by its
+// members, each counting their own distance (specs/coop.md v7 "Cíl party na týden").
+message PartyWeek {
+  uint32 week = 1;      // floor((floor(t / 86400) + 3) / 7)
+  uint64 dm = 2;        // decimetres so far
+  uint64 goal_dm = 3;   // coop.party_week_km in decimetres
 }

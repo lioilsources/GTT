@@ -246,6 +246,8 @@ export const tokens = {
   colorCoopNoteInk: "#2B2A33",
   colorCoopWheel: "#15151BE6",
   colorCoopInvite: "#F4C430",
+  colorCoopMeet: "#3FE0C5",
+  colorCoopMeetInk: "#0B1F1C",
   colorBoothBody: "#B8202A",
   colorBoothRoof: "#7A1218",
   colorBoothGlass: "#CFE4EE",

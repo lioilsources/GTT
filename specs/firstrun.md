@@ -1,8 +1,8 @@
 # První spuštění: postup stahování a úvodní karta
 
-**version: 2** · P2 (jen W; F až po vystřelení) · plán: `Prompts/05-METROPOLE_LAUNCH_PLAN.md` L-S7 ·
+**version: 3** · P2 (jen W; F až po vystřelení) · plán: `Prompts/05-METROPOLE_LAUNCH_PLAN.md` L-S7 ·
 parita F-076, v2 Spolu F-088 · texty `loadingProgress`, `introTitle`, `introLine1`…`introLine3`,
-`introCity`, `introGo`; v2 `coopFirstRun`, `coopOnline`, `coopCityOfDay`
+`introCity`, `introGo`; v2 `coopFirstRun`, `coopOnline`, `coopCityOfDay`; v3 sraz (`coopMeetIntro`, F-094)
 
 ## Účel
 
@@ -46,3 +46,6 @@ Jen když je Spolu zapnuté (`specs/coop.md` „Klient“); jinak je karta stejn
 - Počty: po prvním snímku jedno čtení `GET /v1/cities` (limit `coop.cities_timeout_s`); město
   s `online > 0` dostane pod jménem `coopOnline` (`{count}`). Bez odpovědi karta zůstane bez počtů,
   žádná chyba. Odpověď, která přijde po zavření karty, se zahodí.
+- v3 (`specs/coop.md` v7 „Srazy“): pod řádkem `coopFirstRun` řádek `coopMeetIntro` s nejbližším srazem
+  vlastního města (`time` = začátek v místním čase HH:MM, `landmark` = jméno památky); počítá se hned
+  z P0 „Sraz“ (čas serveru z `/v1/cities`, jakmile přijde). Město bez kandidátů srazu řádek nemá.

@@ -5117,7 +5117,9 @@ class TuningEconomy {
         coopThanks = r.i('coop_thanks'),
         coopWin = r.i('coop_win'),
         coopTeam = r.i('coop_team'),
-        coopArrive = r.i('coop_arrive');
+        coopArrive = r.i('coop_arrive'),
+        coopMeetPerCar = r.i('coop_meet_per_car'),
+        coopMeetCap = r.i('coop_meet_cap');
 
   /// game money before engine and star percentages
   int base;
@@ -5172,6 +5174,12 @@ class TuningEconomy {
   /// S4: a convoy reached its district together, to both
   int coopArrive;
 
+  /// S5 (economy.md v5): group photo at the meetup, per other car in the shot …
+  int coopMeetPerCar;
+
+  /// … at most this (within the day cap)
+  int coopMeetCap;
+
   Map<String, Object> toJson() => {
         'base': base,
         'engine_pct': enginePct.toJson(),
@@ -5191,6 +5199,8 @@ class TuningEconomy {
         'coop_win': coopWin,
         'coop_team': coopTeam,
         'coop_arrive': coopArrive,
+        'coop_meet_per_car': coopMeetPerCar,
+        'coop_meet_cap': coopMeetCap,
       };
 }
 
@@ -6665,15 +6675,27 @@ class TuningCoop {
         tableMoveMax = r.i('table_move_max'),
         tableResendS = r.d('table_resend_s'),
         convoyGoalM = r.d('convoy_goal_m'),
-        convoyGoalS = r.i('convoy_goal_s');
+        convoyGoalS = r.i('convoy_goal_s'),
+        meetPhotoM = r.d('meet_photo_m'),
+        meetShotLeadMs = r.i('meet_shot_lead_ms'),
+        meetShotMinS = r.i('meet_shot_min_s'),
+        meetPhotoMarginM = r.d('meet_photo_margin_m'),
+        meetPhotoViewMaxM = r.d('meet_photo_view_max_m'),
+        meetPhotoPx = r.i('meet_photo_px'),
+        meetPhotosMax = r.i('meet_photos_max'),
+        meetPhotoSpeedMps = r.d('meet_photo_speed_mps'),
+        partyWeekKm = r.d('party_week_km'),
+        partyWeekPushS = r.i('party_week_push_s'),
+        partyWeekFlushS = r.i('party_week_flush_s'),
+        keepPartyWeekDays = r.i('keep_party_week_days');
 
   /// a build without a server address has Spolu off anyway
   bool enabled;
 
-  /// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4
+  /// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5
   int protocol;
 
-  /// the server refuses older clients (REFUSE_UPDATE); S3 and S4 messages are optional, so 2 still works
+  /// the server refuses older clients (REFUSE_UPDATE); S3–S5 messages are optional, so 2 still works
   int protocolMin;
 
   /// own pose per second while moving
@@ -6697,7 +6719,7 @@ class TuningCoop {
   /// peers within this get each other's poses
   double aoiM;
 
-  /// the nearest this many at send_hz, the rest of the area at far_hz (data budget, plans/M8_SPOLU.md)
+  /// the nearest this many at send_hz, the rest of the area at far_hz (data budget, plans/M8_SPOLU.md; S5: 6 → 4, a full meetup with TLS was over 8 MB/h)
   int aoiFull;
 
   int farHz;
@@ -6999,6 +7021,43 @@ class TuningCoop {
   /// … within this after Jedu (client)
   int convoyGoalS;
 
+  /// ---- S5 (specs/coop.md v7 "Srazy": meetup on the hour, group photo, crew goal for the week)
+  /// group photo: the own car this close to the meetup landmark; peers this close count (server allows 1.5 × this)
+  double meetPhotoM;
+
+  /// MeetShotGo: everyone shoots this far ahead in server time (countdown)
+  int meetShotLeadMs;
+
+  /// one MeetShot per instance and landmark per this (server)
+  int meetShotMinS;
+
+  /// the photo view: the landmark and the cars around plus this margin …
+  double meetPhotoMarginM;
+
+  /// … at most this wide (photo view width, metres)
+  double meetPhotoViewMaxM;
+
+  /// saved group photo width (pixels, JPEG in the device only)
+  int meetPhotoPx;
+
+  /// group photos kept in the device (the oldest goes)
+  int meetPhotosMax;
+
+  /// the photo button shows below this speed
+  double meetPhotoSpeedMps;
+
+  /// crew goal per UTC week: km in a convoy (each member counts own distance)
+  double partyWeekKm;
+
+  /// the server sends PartyWeek at most this often while it grows
+  int partyWeekPushS;
+
+  /// … and writes it to SQLite this often
+  int partyWeekFlushS;
+
+  /// retention of a crew week (server)
+  int keepPartyWeekDays;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'protocol': protocol,
@@ -7114,5 +7173,17 @@ class TuningCoop {
         'table_resend_s': tableResendS,
         'convoy_goal_m': convoyGoalM,
         'convoy_goal_s': convoyGoalS,
+        'meet_photo_m': meetPhotoM,
+        'meet_shot_lead_ms': meetShotLeadMs,
+        'meet_shot_min_s': meetShotMinS,
+        'meet_photo_margin_m': meetPhotoMarginM,
+        'meet_photo_view_max_m': meetPhotoViewMaxM,
+        'meet_photo_px': meetPhotoPx,
+        'meet_photos_max': meetPhotosMax,
+        'meet_photo_speed_mps': meetPhotoSpeedMps,
+        'party_week_km': partyWeekKm,
+        'party_week_push_s': partyWeekPushS,
+        'party_week_flush_s': partyWeekFlushS,
+        'keep_party_week_days': keepPartyWeekDays,
       };
 }

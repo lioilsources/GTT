@@ -1,6 +1,6 @@
 # Spolu – hraní s dalšími lidmi
 
-**version: 6** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
+**version: 7** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
 otisk stavu, kód party, odznaky Lidí, pořadí rekordů, vzorky stopy, tah jako čísla, výsledek u stolu (`vectors/coop.json`) · P1 prokládání poloh cizích aut
 (`scenarios/coop/`) · P2 duch, kroužek, jmenovka, šipky, tečky na mapě, kolo signálů, pozvánky,
 parta, kontakty, plácnutí, konvoj, stránka Lidé, výzvy ve feedu, cedulky, stopy · plán `Prompts/07-METROPOLE_COOP_PLAN.md`
@@ -13,7 +13,10 @@ cedulky s díky, stopy), `coop.protocol_min` 2 (server bere i protokol 2), kapit
 i o samotě (S3)“, dík za cedulku přes `specs/economy.md` v3, ops `beats` a `trace`; v6 (S4): protokol 4
 (společné hry: stejné zadání, u jednoho stolu, sprint a konvoj ve dvou), `coop.protocol_min` dál 2,
 kapitola „Společné minihry (S4)“, kontrakt miniher v2 (`specs/minigames/README.md`, místo u stolu),
-odměny přes `specs/economy.md` v4, ops `move`, `unmove` a `table`, `Signal.mode`
+odměny přes `specs/economy.md` v4, ops `move`, `unmove` a `table`, `Signal.mode`; v7 (S5): protokol 5
+(skupinová fotka na srazu `MeetShot` → `MeetShotGo`, cíl party na týden `PartyWeek`), `coop.protocol_min`
+dál 2, kapitola „Srazy (S5)“ (skupinová fotka jako Foťák, `specs/photo.md` v1 se nemění), odměna přes `specs/economy.md` v5, op `week`,
+úvodní karta `specs/firstrun.md` v3, Cesty `specs/cities.md` v4
 
 ## Účel
 Ve městě jezdí další lidé. Hráč je vidí, dá jim signál bez psaní, pozve je na minihru a potká je
@@ -30,11 +33,11 @@ build bez adresy má Spolu vypnuté.
   (`packages/shared_gen/lib/coop_pb.dart`) a TypeScript (`web/src/gen/pb/coop_pb.ts`).
 - Klient se připojí až po prvním vykresleném snímku, nikdy dřív. Při výpadku zkouší znovu po
   `reconnect_min_s`, prodleva se zdvojuje do `reconnect_max_s`; hra mezitím jede dál.
-- První zpráva je `Hello` do `hello_timeout_s`. `Hello.protocol` = `coop.protocol` (v6: 4). Protokol
-  starší než `coop.protocol_min` (v6: 2) dostane `Refused{REFUSE_UPDATE}` a spojení se zavře: klient
-  vypne Spolu do dalšího spuštění a ukáže `coopUpdate`. Zprávy protokolů 3 a 4 jsou nepovinné, takže
-  klient protokolu 2 nebo 3 se serverem v6 hraje dál (společnou hru server otevře jen dvěma klientům
-  protokolu 4) (server a web se tak dají nasadit v libovolném pořadí). Server odpoví `Welcome` s časem serveru (`server_ms`) a jménem.
+- První zpráva je `Hello` do `hello_timeout_s`. `Hello.protocol` = `coop.protocol` (v7: 5). Protokol
+  starší než `coop.protocol_min` (v7: 2) dostane `Refused{REFUSE_UPDATE}` a spojení se zavře: klient
+  vypne Spolu do dalšího spuštění a ukáže `coopUpdate`. Zprávy protokolů 3 až 5 jsou nepovinné, takže
+  klient protokolu 2 až 4 se serverem v7 hraje dál (společnou hru server otevře jen dvěma klientům
+  protokolu 4 a novějším, `MeetShotGo` a `PartyWeek` posílá jen klientům protokolu 5 a novějším) (server a web se tak dají nasadit v libovolném pořadí). Server odpoví `Welcome` s časem serveru (`server_ms`) a jménem.
 - Klient posílá `Ping` každých `ping_s`; bez jakékoli zprávy po `idle_timeout_s` server spojení
   zavře.
 - Pomocné koncové body (bez WebSocketu): `GET /v1/cities` (JSON s počty lidí po městech, město
@@ -181,8 +184,10 @@ hráči (id, `sha256(key)`, jméno, vzhled, naposledy viděn, přejmenování), 
 kontakty a čekající souhlasy (v4, tabulky `contacts` a `contact_wants`), rekordy a výzvy (v5,
 `records`: nejlepší výsledek spotu za UTC den a celkově; `challenges`: nejlepší výsledek hráče na
 spotu za týden se `seed`), cedulky (v5, `notes`, id z čítače `counters` se nikdy neopakuje) a díky
-(`note_thanks`), stopy (v5, `traces`: jedna na hráče a město, posledních `trace_s`). Schéma se mění jen dopředu (`CREATE TABLE IF NOT EXISTS`), data zůstávají. Lhůty: stopy `keep_trace_h` od posledního vzorku, cedulky `keep_note_days`, výzvy
-a rekordy dne `keep_challenge_days`, díky `keep_note_days`, profil `keep_profile_days` od
+(`note_thanks`), stopy (v5, `traces`: jedna na hráče a město, posledních `trace_s`). Postup party na týden
+(v7, `party_weeks`: kód party, týden, decimetry; žádné id hráče). Schéma se mění jen dopředu (`CREATE TABLE IF NOT EXISTS`), data zůstávají. Lhůty: stopy `keep_trace_h` od posledního vzorku, cedulky `keep_note_days`, výzvy
+a rekordy dne `keep_challenge_days`, díky `keep_note_days`, týden party `keep_party_week_days` od začátku
+týdne, profil `keep_profile_days` od
 posledního spojení; rekord místa (celkový) zmizí se smazáním profilu, se smazaným profilem
 zmizí i jeho výzvy, cedulky a stopy. Dotazy berou jen živé řádky (lhůta platí hned), úklid je
 smaže z databáze. Server maže prošlé
@@ -240,6 +245,8 @@ když délka `d` není násobek 5 („Stopy“).
 v6: `move` (`game`, `action`) → `{a}` (čísla tahu, `null` pro akci, která tahem není); `unmove`
 (`game`, `a`, `seat`) → `{action}` (`null` pro špatný počet čísel nebo místo); `table` (`seat`, `end`,
 `winner`, `loser`) → `{outcome, stars}` („Výsledek u stolu“).
+v7: `week` (`t`) → `{week, startS, endS}` (týden party: `week = floor((floor(t / 86400) + 3) / 7)`,
+`startS = (7 · week − 3) · 86400` je pondělí 00:00 UTC, `endS = startS + 7 · 86400`).
 v4: `partyCode` (`hex` = 6 bajtů kódu) → `{code}` (base32 RFC 4648 bez doplňků, velká písmena,
 10 znaků) a zpět `partyBytes` (`code`, config `bytes` = `party_code_bytes`; malá písmena a chybějící doplněk se tolerují) → `{hex}`
 nebo `{hex: ""}` pro neplatný kód; `badges` (`met`, config `badges`) → `{badges, next}`. V S0 nahrává
@@ -572,9 +579,86 @@ nulová odměna (strop) se v textu neukáže.
 **Data:** `Match` ~40 B, tah ~15 B, potvrzení ~12 B, průběh ~10 B za `match_progress_s`; zápas je
 jen v paměti serveru a s koncem zmizí (restart serveru zápasy ukončí). Měření v `plans/M8_SPOLU.md`.
 
-## Mimo verzi 6
-Sraz s fotkou, vzkazy výsledků („překonal tvůj rekord“), propojení zařízení a oznámení přijdou s
-fázemi S5–S6 jako nová pole a zprávy (zpětně slučitelné) a vyšší `version` této specifikace. Hry
+## Srazy (v7, S5)
+
+Čísla `coop.*` (S5 blok), `economy.coop_meet_per_car`, `coop_meet_cap`, texty `coop*` (S5), barvy
+`color.coop` (`meet`, `meetInk`). Server nic nerozhoduje (C7): přepojí povel ke skupinové fotce a sčítá
+kilometry party v konvoji; fotky zůstávají v zařízení a na server nejdou.
+
+**Sraz v celou hodinu.** Památku a fázi počítá každý klient sám (P0 „Sraz“, kandidáti = `hero` památky
+města, čas serveru z `Welcome`/`Pong`). Ve fázi `soon` a `on`:
+- **Upozornění:** jednou za hodinu `H` karta `coopMeetSoon` (`minutes` do začátku, `landmark` = jméno
+  památky) s `coopGo` a `coopNotNow`; kdo se připojí až během srazu, dostane `coopMeetNow`
+  (`landmark`). „Jedu“ spustí tichou navigaci k památce (nejbližší
+  ponechaná hrana, jako pozvánka `INVITE_MEET`). Ukáže-li `GET /v1/cities` (čte se při upozornění)
+  jiné město, kde je víc lidí než ve vlastní místnosti a jeho sraz je taky `soon` nebo `on`, karta
+  nabídne ještě `coopMeetElsewhere` (`city`, `count`): otevře Cesty. Karta počká, dokud hráč hraje
+  minihru nebo je v zápase.
+- **Ukazatel:** pilulka v HUD `coopMeetPill` (`landmark`, `when` = `coopMeetIn` s minutami do začátku /
+  `coopMeetLeft` s minutami do konce, `meters` vzdálenost zaokrouhlená na 10 m); klepnutí = navigace.
+  Šipka na okraji obrazovky k památce (barva `color.coop.meet`, jako šipky k lidem), na mapě telefonu
+  bod památky v barvě `color.coop.meet` se štítkem `coopMeetMap` (`time`).
+- **Úvodní karta a Cesty:** `specs/firstrun.md` v3 a `specs/cities.md` v4 (`meet`, `meetStartS`,
+  `meetPhase` z `GET /v1/cities`, jméno památky `lm_<id>_title`, chybí-li, `id` s mezerami místo `_`).
+
+Ladění: `?meetshift=<s>` (jen s `?debug`) posune čas srazu v klientovi o `s` sekund (kouřový test bez
+čekání na celou hodinu; server hodinu nehlídá, proto to jde i proti nasazenému serveru beze změny).
+Vektory `meet` mají od v7 i případ se skutečnými kandidáty čtyř měst (stejná památka pro stejnou
+hodinu v Go, W a F).
+
+**Skupinová fotka (plán 4.7).** Během fáze `on`, když je vlastní auto do `meet_photo_m` od kotvy
+památky srazu, jede pomaleji než `meet_photo_speed_mps`, nehraje se minihra ani zápas a do
+`meet_photo_m` od památky je aspoň jeden viditelný peer, HUD ukáže tlačítko `coopMeetPhoto`.
+- Klepnutí pošle `MeetShot{landmark}`. Server zahodí: klienta protokolu < 5, památku mimo seznam nebo
+  mimo kandidáty srazu města místnosti, poslední polohu dál než 1,5 · `meet_photo_m` od památky a
+  druhý `MeetShot` na tutéž památku v instanci dřív než za `meet_shot_min_s` od minulého. Hodinu srazu
+  server nehlídá (hlídá ji klient; C7). Jinak pošle `MeetShotGo{from, landmark, at_ms = čas serveru +
+  meet_shot_lead_ms}` všem v instanci s protokolem ≥ 5, jejichž poslední poloha je do 1,5 ·
+  `meet_photo_m` od památky a kteří se s odesílatelem neblokují (i odesílateli).
+- Klient po `MeetShotGo` (vlastní auto do 1,5 · `meet_photo_m`, žádná minihra ani zápas, nefotí se už)
+  otevře režim fotky (jako Foťák, `specs/photo.md`; pravidla `photo` a razítka Pasu se nemění): pauza druhu `photo`, kamera najede nad
+  obdélník kolem kotvy památky, vlastního auta a viditelných peerů do `meet_photo_m` od památky
+  (+ `meet_photo_margin_m` na každou stranu, šířka pohledu nejvýš `meet_photo_view_max_m`, nejméně
+  `view_width_m.slow`), nahoře odpočet `coopMeetShotIn` (`seconds`, `name` toho, kdo fotí). V čase
+  `at_ms` (místně `at_ms` minus posun hodin serveru) se vyfotí: **počet aut** = vlastní auto + peeři,
+  jejichž nakreslená poloha je v záběru obrazovky. Záblesk, obrázek obrazovky (svět i jmenovky)
+  zmenšený na šířku `meet_photo_px` jako JPEG zůstane jen v zařízení. Režim se zavře.
+- **Pohlednice:** fotka s počtem aut ≥ 2 se uloží do Pasu jako pohlednice srazu
+  `{kind: meet, t, city, landmark, cars, img}` (W `localStorage` `metropole:coopCards`, mimo uložení
+  města, nejvýš `meet_photos_max` fotek, nejstarší pryč; bez místa v úložišti zůstane záznam bez
+  obrázku). Toast `coopMeetPhotoSaved` (`cars`). Fotka jen s vlastním autem = `coopMeetPhotoAlone`,
+  nic se neuloží.
+- **Odměna:** první pohlednice srazu v hodině `H` zaplatí `op: coop, kind: meet, peer: "meet:<H>",
+  cars` (`specs/economy.md` v5: roste s počtem aut, se stropem `coop_meet_cap`, pod denním stropem).
+  Další fotky téže hodiny jsou jen pohlednice.
+
+**Cíl party na týden (plán 4.3).** Server sčítá **kilometry party v konvoji** za UTC týden (od pondělí
+00:00 UTC, P0 op `week`): přijatá poloha člena party (protokol nerozhoduje) přičte ujetou vzdálenost
+od jeho předchozí polohy (jen při mezeře do 2 s), když je jeho rychlost aspoň `convoy_min_mps` a ve
+stejné instanci je jiný člen téže party s polohou do 2 s starou, ve stejné vrstvě, s rychlostí aspoň
+`convoy_min_mps`, do `convoy_m` a navzájem se neblokují. Každý člen tak přičítá svou vlastní
+vzdálenost. Součet drží server v paměti a do SQLite (`party_weeks`) ho zapíše každých
+`party_week_flush_s` a při vypnutí.
+- `PartyWeek{week, dm, goal_dm}` (`goal_dm` = `party_week_km` · 10 000) dostane člen party
+  s protokolem ≥ 5 po `Room` a po `PartyCode`, a během jízdy, když součet vzrostl, nejvýš jednou za
+  `party_week_push_s` (všichni členové online). Nový týden začíná od nuly.
+- Klient ukáže postup v Nastavení → Spolu → parta `coopPartyWeek` (`km` s jedním desetinným místem,
+  `goal`, `days` do konce týdne) a v kartě party. Když `dm ≥ goal_dm` poprvé v týdnu `week` pro
+  tento kód party, uloží pohlednici `{kind: week, t, week, km}` do `metropole:coopCards` a ukáže
+  `coopPartyWeekDone` (`km`). Hotovost za cíl party není (odměna je pohlednice).
+
+**Pas.** Stránka Pasu `coopCardsTitle` (pod stránkou Lidé, `specs/passport.md` v1 se nemění): pohlednice
+srazů (obrázek, `coopCardMeet` s `landmark`, `date`, `cars`) a týdnů party (`coopCardWeek` s `km`, `from`,
+`to`; obrázek kreslí klient: silnice a auta v barvách `color.coop.rings`), nejnovější nahoře;
+bez pohlednic `coopCardsNone`.
+
+**Data:** `MeetShot` 4 B, `MeetShotGo` ~12 B jednou za fotku, `PartyWeek` ~12 B nejvýš za
+`party_week_push_s` jen během konvoje party. Plná místnost na srazu (24 lidí na jednom místě) je
+nejhorší případ rozpočtu dat; od v7 `aoi_full` 4 (dřív 6), měření v `plans/M8_SPOLU.md`.
+
+## Mimo verzi 7
+Vzkazy výsledků („překonal tvůj rekord“), propojení zařízení a oznámení přijdou s
+fází S6 jako nová pole a zprávy (zpětně slučitelné) a vyšší `version` této specifikace. Hry
 v reálném čase a karty a kostky proti sobě u jednoho stolu tento plán nemá (K9).
 
 

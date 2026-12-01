@@ -1,6 +1,6 @@
 {
  "module": "economy",
- "specVersion": 4,
+ "specVersion": 5,
  "cases": [
   {
    "name": "three stars with a card, first time",
@@ -3161,6 +3161,208 @@
        "duo": false
       }
      }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "group photo at the meetup: grows with the cars, capped (v5)",
+   "config": {
+    "cash": 0,
+    "base": 60,
+    "enginePct": {
+     "cards": 100,
+     "board": 120,
+     "dice": 100,
+     "puzzle": 90,
+     "flick": 100,
+     "drive": 110
+    },
+    "starPct": [
+     0,
+     50,
+     80,
+     100
+    ],
+    "scoreBands": [
+     300,
+     700,
+     1200
+    ],
+    "bandBonus": [
+     0,
+     10,
+     25,
+     50
+    ],
+    "firstBonus": 100,
+    "firstMinStars": 1,
+    "rewardBase": 50,
+    "rewardPerMin": 20,
+    "driveDmPerS": 110,
+    "towFee": 75,
+    "coopHighFive": 10,
+    "coopConvoy": 3,
+    "coopDuo": 60,
+    "coopPairCap": 120,
+    "coopDayCap": 200,
+    "coopThanks": 5,
+    "coopWin": 30,
+    "coopTeam": 30,
+    "coopArrive": 30,
+    "coopMeetPerCar": 10,
+    "coopMeetCap": 80
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "meet",
+      "peer": "meet:498921",
+      "day": 20788,
+      "cars": 1
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "meet",
+      "peer": "meet:498921",
+      "day": 20788,
+      "cars": 2
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "meet",
+      "peer": "meet:498922",
+      "day": 20788,
+      "cars": 4
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "meet",
+      "peer": "meet:498923",
+      "day": 20788,
+      "cars": 24
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "meet",
+      "peer": "meet:498924",
+      "day": 20788,
+      "cars": 9
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "highfive",
+      "peer": "bb01",
+      "day": 20788
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "meet",
+      "peer": "meet:498925",
+      "day": 20788,
+      "cars": 12
+     },
+     "state": {}
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "meet",
+      "peer": "meet:498946",
+      "day": 20789,
+      "cars": 3
+     },
+     "state": {}
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "group photo without its config pays 0 (v5)",
+   "config": {
+    "cash": 0,
+    "base": 60,
+    "enginePct": {
+     "cards": 100,
+     "board": 120,
+     "dice": 100,
+     "puzzle": 90,
+     "flick": 100,
+     "drive": 110
+    },
+    "starPct": [
+     0,
+     50,
+     80,
+     100
+    ],
+    "scoreBands": [
+     300,
+     700,
+     1200
+    ],
+    "bandBonus": [
+     0,
+     10,
+     25,
+     50
+    ],
+    "firstBonus": 100,
+    "firstMinStars": 1,
+    "rewardBase": 50,
+    "rewardPerMin": 20,
+    "driveDmPerS": 110,
+    "towFee": 75,
+    "coopHighFive": 10,
+    "coopConvoy": 3,
+    "coopDuo": 60,
+    "coopPairCap": 120,
+    "coopDayCap": 200,
+    "coopThanks": 5,
+    "coopWin": 30,
+    "coopTeam": 30,
+    "coopArrive": 30
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "meet",
+      "peer": "meet:1",
+      "day": 3,
+      "cars": 5
+     },
+     "state": {}
     }
    ],
    "result": null
