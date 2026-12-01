@@ -1,7 +1,7 @@
 # M8 – Spolu (pod-plán)
 
-Plán: `Prompts/07-METROPOLE_COOP_PLAN.md` (C1–C13, defaulty K1–K10). Spec: `specs/coop.md` v5.
-Server: `server/coop`, návod `docs/coop.md`. Parita F-086–F-092 (W `done` za S0–S3, F `todo`, C11: F až v S6).
+Plán: `Prompts/07-METROPOLE_COOP_PLAN.md` (C1–C13, defaulty K1–K10). Spec: `specs/coop.md` v6.
+Server: `server/coop`, návod `docs/coop.md`. Parita F-086–F-093 (W `done` za S0–S4, F `todo`, C11: F až v S6).
 Postup v každé fázi: sdílená vrstva → W → parita, jako u M5. Server běží na JODA za Cloudflare
 Tunnelem (`docs/coop.md`), web na Pages se Spolu; nasazuje se jen na Ol1nův pokyn, zásady soukromí dřív (C13).
 
@@ -11,7 +11,7 @@ Tunnelem (`docs/coop.md`), web na Pages se Spolu; nasazuje se jen na Ol1nův pok
 | S1 | vidím lidi (W), brána K1 se dvěma telefony | W hotovo (níže); čeká na nasazení serveru a bránu K1 |
 | S2 | signály a parta (W) | W hotovo, nasazeno (níže); K1 přeskočena (Ol1n 2026-11-30) |
 | S3 | město žije i o samotě (W) | W hotovo, nasazeno (níže) |
-| S4 | společné minihry (W), kontrakt v2 | todo |
+| S4 | společné minihry (W), kontrakt v2 | W hotovo, nasazeno (níže) |
 | S5 | srazy (W) | todo |
 | S6 | appky (F), odkaz do appky, propojení zařízení, oznámení | todo |
 
@@ -204,11 +204,57 @@ za rok, kontakt A–B a jejich parta s nimi), 2 výzvy a rekordy Minigolfu na Sl
 dne týden, rekord místa s profilem), 3 cedulky (2 botů, 1 hráče C; týden) a 1 dík, stopy botů
 a testovacích hráčů (72 h). Ručně se nemažou.
 
+## S4 – Společné minihry (W)
+
+Ol1n 2026-12-01: „Pusť se do toho“. PR #369 (shared: coop v6, protokol 4, kontrakt miniher v2, economy v4,
+server), #370 (zásady soukromí, sloučené před nasazením serveru), #371 (web), tento PR (parita W done
+F-025, F-086, F-093).
+
+| OVĚŘ | Zjištění |
+|---|---|
+| Porovnání výsledků dua ze S0 | `versus` a `team` ve vektorech platily; přibyly okrajové případy (přerušená proti dohrané, shoda hvězd a skóre, oba přerušení v týmu). Chybějící výsledek druhého (vypršení) se bere jako přerušená hra. |
+| Jak poslat tah bez textu (C4) | Akce šesti her jsou jen celá čísla: tah = čísla polí v pevném pořadí (op `move`/`unmove`, nahrává Go). Index do `legalActions` by závisel na pořadí generátoru, proto ne. |
+| Kontrakt v2 a Dart testy vektorů | Verze kontraktu (README v2) žádný test nehlídá; nové případy `table: …` v `vectors/<hra>.json` mají vypsané tahy strany `ai` a Dart je přehraje beze změny (flutter test šesti her zelený), řádky her zůstaly F done. Kód F (místo u stolu v UI) je F-093 `todo` do S6. |
+| Kdo je na tahu | Všech šest her má ve stavu `turn` (`player`/`ai`) a začíná `player` (hostitel); reversi pasuje akcí `cell: -1`, takže tahy se vždy střídají. |
+| Ztracený rámec u stolu | Kouřový test našel zaseknutí: rychlé tahy narazily na kbelík `max_msgs_per_s` a zahozený `MoveAck`/`Move` zastavil partii. Opraveno v protokolu: tah bez potvrzení klient po `table_resend_s` pošle znovu, server ho přepošle, druhý potvrdí znovu (i když mezitím táhl), potvrzení se tahajícímu vrací jako `MatchPeer{PEER_PROGRESS}`. |
+| Společný start Sprintu | Odpočet ve světě běží v čase hry (krok se při pomalém snímku ořízne); start podle hodin ke `start_ms` dal rozdíl 294 ms → po opravě 44–98 ms (místně i proti nasazenému). |
+| Data na serveru | Zápasy jen v paměti (`internal/hub/s4.go`), databáze beze změny; restart serveru běžící zápasy ukončí (klient to pozná do 2 s po `Room`). Zásady soukromí doplněné o společné hry (#370). |
+
+**Hotovo:** volba režimu v kole signálů (proti sobě, v týmu, u jednoho stolu jen u hry z `table_games`),
+zápas po „Jedu“ (stejný `seed` a obtížnost ze serveru), čekání na spotu („Čekáš na …“ / „… na tebe čeká“),
+společný start podle času serveru, pruh s průběhem druhého (vteřiny hry, ve Sprintu kontroly), verdikt
+proti sobě a v týmu, odměny `duo`, `win`, `team`, `arrive` se stropy (pair cap 60 → 120); u jednoho stolu
+dáma, šachy, piškvorky, čtyři v řadě, reversi a mlýn s tahy přes server, otiskem po každém tahu,
+hodinami tahu (90 s), odpojením a návratem (60 s, pak kontumace), odchodem = prohra, host vidí dámu a
+šachy otočené; Sprint se společným startem a konvoj do čtvrti s odměnou za dojetí pohromadě.
+
+### Měření (MacBook Apple Silicon, Chromium z Playwright)
+
+| Co | Naměřeno | Rozpočet |
+|---|---|---|
+| `smoke:coop` místně (S1–S4) | S1–S3 beze změny; stejné zadání: jeden `seed`, čekání, společný start, průběh, verdikt (oba vzdali = remíza); dáma u stolu 40–48 tahů s odpojením B uprostřed: A vidí „odpojil“ i „je zpět“, oba skončí se stejným otiskem a opačným výsledkem; Sprint: start 44–47 ms od sebe, stejný cíl; 0 chyb | – |
+| `smoke:coop --s4only` proti `https://lioilsources.github.io/GTT/` a JODA | totéž: dáma 48 tahů se stejným otiskem, Sprint start 98 ms, cíl `powder_tower` u obou, 0 chyb, 0 síťových řádků | – |
+| Data hráče u stolu (tempo testu ~3 tahy/s) | místně 1,9–2,5 MB/h (s TLS 3,5–4,3), nasazený 1,6–2,0 MB/h (s TLS 3,0–3,4); 17–23 zpráv/s | 8 MB/h |
+| Data hráče ve Sprintu ve dvou (oba jedou) | místně 1,1–1,2 MB/h (s TLS ~1,9), nasazený 1,1 MB/h (s TLS ~1,9) | 8 MB/h |
+| Data dva lidé bez hry (S1/S2 část místně) | 0,8 MB/h (s TLS ~1,4) | 8 MB/h |
+
+Tah s potvrzením jsou čtyři zprávy po 10–20 B (Move, MoveIn, MoveAck, potvrzení), při lidském tempu
+(tah za 5–20 s) přidají k polohám pod 0,1 MB/h; čísla u stolu výše jsou zrychlená testem. Průběh stejného
+zadání je jedna zpráva ~10 B za `match_progress_s` (2 s).
+
+**Nasazení 2026-12-01:** po sloučení #369 a #370 JODA `git pull && docker compose --profile tunnel up -d --build`
+(log `coop up protocol 4`, `/healthz` ok, `/v1/cities` ok, svazek zachován, databáze beze změny), pak
+sloučen #371 a Pages nasadil web `1dfc140` (protokol 4). V ostré databázi z testů zůstali dva noví
+testovací hráči kouřového testu (profily vyexpirují za rok) a výsledek dámy u stolu na Karlově náměstí
+(`Result` S3: výhra hosta 3 ★ se skóre 0 a prohra hostitele) jako rekord dne a výzva (týden) a případně rekord
+místa (do smazání profilu); hry stejného zadání byly vzdané a Sprint ukončený, ty se neukládají. Zápasy a tahy
+byly jen v paměti. Ručně se nemaže nic.
+
 ## Rizika a co zbývá
 - Rozpočet dat je těsný jen v plné místnosti na jednom místě; ověřit v kouřovém testu S1 se
   skutečným TLS (odhad +1,4 MB/h za TLS záznamy při ~17 zprávách za sekundu).
 - `/v1/cities` je veřejné a bez spojení; počty lidí po městech nejsou osobní údaj.
-- Zprávy S4–S5 (stůl, fotka na srazu) přijdou jako nová pole a vyšší verze specifikace.
+- Zprávy S5 (fotka na srazu) přijdou jako nová pole a vyšší verze specifikace.
 - Před nasazením: zásady soukromí a obrazovka O hře jsou v draft PR #352 (C13); `docs/release.md`
   pro story (S6). „Smazat moje údaje“ v Nastavení zatím není (zásady uvádějí e-mail).
 - Tramvaje cizí auta neberou.
@@ -217,3 +263,6 @@ a testovacích hráčů (72 h). Ručně se nemažou.
 - Server nemá rozhodčího: výsledek jde podvrhnout v mezích; škoda je malá (žádné žebříčky světa).
 - Ověřit S2 na dvou telefonech (`plans/verify.yaml` M8-S2); obě auta v kouřovém testu se schématem A samy
   jedou, proto test staví B vedle A teleportem a čeká, až ho server po 2 s tolerance skoku přijme.
+- S4: ověřit na dvou telefonech (`plans/verify.yaml` M8-S4); restart serveru ukončí běžící zápasy (jsou jen
+  v paměti); průběh stejného zadání ukazuje čas hry, ne skóre (hry skóre během partie nehlásí).
+- F klient: F-093 (místo u stolu, zápasy) a F-025 v4 `todo` do S6.
