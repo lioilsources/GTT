@@ -1,7 +1,7 @@
 {
  "module": "reversi",
  "specVersion": 1,
- "$comment": "Player moves are written out (seeded random policy, or a stronger player using the AI search on its own PRNG); AI moves are {by: ai, level} and decided by aiAction (specs/minigames/README.md). States recorded by the lead client (web).",
+ "$comment": "Player moves are written out (seeded random policy, or a stronger player using the AI search on its own PRNG); AI moves are {by: ai, level} and decided by aiAction (specs/minigames/README.md). States recorded by the lead client (web). Contract v2: \"table: …\" cases write out the moves of both sides (the guest at one table plays side ai, specs/minigames/README.md).",
  "cases": [
   {
    "name": "strong-player-wins-vs-level-1",
@@ -4379,6 +4379,1013 @@
     "byCount": true,
     "player": 14,
     "ai": 10
+   }
+  },
+  {
+   "name": "table: host and guest moves written out",
+   "config": {
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     35,
+     20,
+     10,
+     5,
+     0
+    ],
+    "star3Margin": 20
+   },
+   "seed": 4000000003,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "cell": 26
+     },
+     "state": {
+      "board": "..........................xxx......xo...........................",
+      "turn": "ai",
+      "plies": 1,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 20
+     },
+     "state": {
+      "board": "....................o.....xxo......xo...........................",
+      "turn": "player",
+      "plies": 2,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 21
+     },
+     "state": {
+      "board": "....................ox....xxx......xo...........................",
+      "turn": "ai",
+      "plies": 3,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 22
+     },
+     "state": {
+      "board": "....................ooo...xxx......xo...........................",
+      "turn": "player",
+      "plies": 4,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 13
+     },
+     "state": {
+      "board": ".............x......xoo...xxx......xo...........................",
+      "turn": "ai",
+      "plies": 5,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 42
+     },
+     "state": {
+      "board": ".............x......xoo...xxo......oo.....o.....................",
+      "turn": "player",
+      "plies": 6,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 45
+     },
+     "state": {
+      "board": ".............x......xoo...xxo......ox.....o..x..................",
+      "turn": "ai",
+      "plies": 7,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 12
+     },
+     "state": {
+      "board": "............ox......ooo...xxo......ox.....o..x..................",
+      "turn": "player",
+      "plies": 8,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 43
+     },
+     "state": {
+      "board": "............ox......ooo...xxo......xx.....ox.x..................",
+      "turn": "ai",
+      "plies": 9,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 14
+     },
+     "state": {
+      "board": "............ooo.....ooo...xxo......xx.....ox.x..................",
+      "turn": "player",
+      "plies": 10,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 29
+     },
+     "state": {
+      "board": "............ooo.....ooo...xxxx.....xx.....ox.x..................",
+      "turn": "ai",
+      "plies": 11,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 37
+     },
+     "state": {
+      "board": "............ooo.....ooo...xxxo.....xxo....ox.x..................",
+      "turn": "player",
+      "plies": 12,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 38
+     },
+     "state": {
+      "board": "............ooo.....ooo...xxxo.....xxxx...ox.x..................",
+      "turn": "ai",
+      "plies": 13,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 34
+     },
+     "state": {
+      "board": "............ooo.....ooo...xoxo....oxxxx...ox.x..................",
+      "turn": "player",
+      "plies": 14,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 7
+     },
+     "state": {
+      "board": ".......x....oox.....oxo...xoxo....oxxxx...ox.x..................",
+      "turn": "ai",
+      "plies": 15,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 50
+     },
+     "state": {
+      "board": ".......x....oox.....oxo...xoxo....oxoxx...oo.x....o.............",
+      "turn": "player",
+      "plies": 16,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 4
+     },
+     "state": {
+      "board": "....x..x....xox.....xxo...xoxo....oxoxx...oo.x....o.............",
+      "turn": "ai",
+      "plies": 17,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 53
+     },
+     "state": {
+      "board": "....x..x....xox.....xxo...xoxo....oxoox...oo.o....o..o..........",
+      "turn": "player",
+      "plies": 18,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 49
+     },
+     "state": {
+      "board": "....x..x....xox.....xxo...xoxo....oxoox...xo.o...xo..o..........",
+      "turn": "ai",
+      "plies": 19,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 15
+     },
+     "state": {
+      "board": "....x..x....xooo....xxo...xoxo....oxoox...xo.o...xo..o..........",
+      "turn": "player",
+      "plies": 20,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 6
+     },
+     "state": {
+      "board": "....x.xx....xxoo....xxo...xoxo....oxoox...xo.o...xo..o..........",
+      "turn": "ai",
+      "plies": 21,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 41
+     },
+     "state": {
+      "board": "....x.xx....xxoo....xxo...xoxo....oxoox..ooo.o...xo..o..........",
+      "turn": "player",
+      "plies": 22,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 61
+     },
+     "state": {
+      "board": "....x.xx....xxoo....xxo...xoxx....oxoxx..ooo.x...xo..x.......x..",
+      "turn": "ai",
+      "plies": 23,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 54
+     },
+     "state": {
+      "board": "....x.xx....xxoo....xxo...xoxx....oxoxx..ooo.o...xo..xo......x..",
+      "turn": "player",
+      "plies": 24,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 23
+     },
+     "state": {
+      "board": "....x.xx....xxox....xxxx..xoxx....oxoxx..ooo.o...xo..xo......x..",
+      "turn": "ai",
+      "plies": 25,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 25
+     },
+     "state": {
+      "board": "....x.xx....xxox....xxxx.oooxx....oxoxx..ooo.o...xo..xo......x..",
+      "turn": "player",
+      "plies": 26,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 17
+     },
+     "state": {
+      "board": "....x.xx....xxox.x..xxxx.oxoxx....oxoxx..ooo.o...xo..xo......x..",
+      "turn": "ai",
+      "plies": 27,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 52
+     },
+     "state": {
+      "board": "....x.xx....xxox.x..xxxx.oxoxx....oxoxx..ooo.o...xo.ooo......x..",
+      "turn": "player",
+      "plies": 28,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 58
+     },
+     "state": {
+      "board": "....x.xx....xxox.x..xxxx.oxoxx....xxoxx..oxo.o...xx.ooo...x..x..",
+      "turn": "ai",
+      "plies": 29,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 9
+     },
+     "state": {
+      "board": "....x.xx.o..xxox.o..xxxx.oxoxx....xxoxx..oxo.o...xx.ooo...x..x..",
+      "turn": "player",
+      "plies": 30,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 32
+     },
+     "state": {
+      "board": "....x.xx.o..xxox.o..xxxx.oxoxx..x.xxoxx..xxo.o...xx.ooo...x..x..",
+      "turn": "ai",
+      "plies": 31,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 31
+     },
+     "state": {
+      "board": "....x.xx.o..xxox.o..xxxx.oxoxx.ox.xxoxo..xxo.o...xx.ooo...x..x..",
+      "turn": "player",
+      "plies": 32,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 51
+     },
+     "state": {
+      "board": "....x.xx.o..xxox.o..xxxx.oxoxx.ox.xxoxo..xxx.o...xxxooo...x..x..",
+      "turn": "ai",
+      "plies": 33,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 5
+     },
+     "state": {
+      "board": "....xoxx.o..xoox.o..xoxx.oxoxo.ox.xxooo..xxx.o...xxxooo...x..x..",
+      "turn": "player",
+      "plies": 34,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 47
+     },
+     "state": {
+      "board": "....xoxx.o..xoox.o..xoxx.oxoxx.ox.xxoox..xxx.o.x.xxxoox...x..x..",
+      "turn": "ai",
+      "plies": 35,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 56
+     },
+     "state": {
+      "board": "....xoxx.o..xoox.o..xoxx.oxoox.ox.xooox..xox.o.x.oxxoox.o.x..x..",
+      "turn": "player",
+      "plies": 36,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 18
+     },
+     "state": {
+      "board": "....xoxx.o..xoox.ox.xoxx.xxxox.ox.xoxox..xox.x.x.oxxoox.o.x..x..",
+      "turn": "ai",
+      "plies": 37,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 30
+     },
+     "state": {
+      "board": "....xoxx.o..xoox.ox.xoox.xxxoooox.xoxox..xox.x.x.oxxoox.o.x..x..",
+      "turn": "player",
+      "plies": 38,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 39
+     },
+     "state": {
+      "board": "....xoxx.o..xoox.ox.xxox.xxxooxxx.xoxoxx.xox.x.x.oxxoox.o.x..x..",
+      "turn": "ai",
+      "plies": 39,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 46
+     },
+     "state": {
+      "board": "....xoxx.o..xoox.ox.xxox.xxxoooxx.xoxoox.xox.xox.oxxoox.o.x..x..",
+      "turn": "player",
+      "plies": 40,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 48
+     },
+     "state": {
+      "board": "....xoxx.o..xoox.ox.xxox.xxxoooxx.xoxoox.xox.xoxxxxxoox.o.x..x..",
+      "turn": "ai",
+      "plies": 41,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 63
+     },
+     "state": {
+      "board": "....xoxx.o..xoox.oo.xxox.xxooooxx.xoooox.xox.ooxxxxxooo.o.x..x.o",
+      "turn": "player",
+      "plies": 42,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 59
+     },
+     "state": {
+      "board": "....xoxx.o..xoox.oo.xxox.xxooooxx.xoooxx.xox.xoxxxxxxoo.o.xx.x.o",
+      "turn": "ai",
+      "plies": 43,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 3
+     },
+     "state": {
+      "board": "...oooxx.o..ooox.oo.xoox.xxooooxx.xoooxx.xox.xoxxxxxxoo.o.xx.x.o",
+      "turn": "player",
+      "plies": 44,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 62
+     },
+     "state": {
+      "board": "...oooxx.o..ooox.oo.xoox.xxooooxx.xoooxx.xox.xxxxxxxxox.o.xx.xxo",
+      "turn": "ai",
+      "plies": 45,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 57
+     },
+     "state": {
+      "board": "...oooxx.o..ooox.oo.xoox.xxooooxx.xoooxx.xoo.xxxxxoxxox.ooxx.xxo",
+      "turn": "player",
+      "plies": 46,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 44
+     },
+     "state": {
+      "board": "...oooxx.o..ooox.oo.xoox.xxoxoxxx.xxxxxx.xxxxxxxxxoxxxx.ooxx.xxo",
+      "turn": "ai",
+      "plies": 47,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 33
+     },
+     "state": {
+      "board": "...oooxx.o..ooox.oo.xoox.oxoxoxxxoxxxxxx.oxxxxxxxooxxxx.ooxx.xxo",
+      "turn": "player",
+      "plies": 48,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 8
+     },
+     "state": {
+      "board": "...oooxxxo..ooox.xo.xoox.oxoxoxxxoxxxxxx.oxxxxxxxooxxxx.ooxx.xxo",
+      "turn": "ai",
+      "plies": 49,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 19
+     },
+     "state": {
+      "board": "...oooxxxo..ooox.xooooox.oooxoxxxoxxxxxx.oxxxxxxxooxxxx.ooxx.xxo",
+      "turn": "player",
+      "plies": 50,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 11
+     },
+     "state": {
+      "board": "...oooxxxo.xxxxx.xxxxoox.xoxxxxxxoxxxxxx.oxxxxxxxooxxxx.ooxx.xxo",
+      "turn": "ai",
+      "plies": 51,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 40
+     },
+     "state": {
+      "board": "...oooxxxo.xxxxx.xxxxoox.xoxxxxxxoxxxxxxooxxxxxxoooxxxx.ooxx.xxo",
+      "turn": "player",
+      "plies": 52,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 0
+     },
+     "state": {
+      "board": "x..oooxxxx.xxxxx.xxxxoox.xoxxxxxxoxxxxxxooxxxxxxoooxxxx.ooxx.xxo",
+      "turn": "ai",
+      "plies": 53,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 60
+     },
+     "state": {
+      "board": "x..oooxxxx.xoxxx.xxxooox.xoxoxxxxoxxoxxxoooxoxxxoooooxx.oooooooo",
+      "turn": "player",
+      "plies": 54,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 2
+     },
+     "state": {
+      "board": "x.xxxxxxxx.xoxxx.xxxooox.xoxoxxxxoxxoxxxoooxoxxxoooooxx.oooooooo",
+      "turn": "ai",
+      "plies": 55,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 24
+     },
+     "state": {
+      "board": "x.xxxxxxxx.xoxxx.xxxoooxoooxoxxxooxxoxxxoooxoxxxoooooxx.oooooooo",
+      "turn": "player",
+      "plies": 56,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 16
+     },
+     "state": {
+      "board": "x.xxxxxxxx.xoxxxxxxxoooxoxoxoxxxooxxoxxxoooxoxxxoooooxx.oooooooo",
+      "turn": "ai",
+      "plies": 57,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 55
+     },
+     "state": {
+      "board": "x.xxxxxxxx.xoxxxxxxxoooxoxoxoxxxooxxooxxoooxoxoxoooooooooooooooo",
+      "turn": "player",
+      "plies": 58,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": -1
+     },
+     "state": {
+      "board": "x.xxxxxxxx.xoxxxxxxxoooxoxoxoxxxooxxooxxoooxoxoxoooooooooooooooo",
+      "turn": "ai",
+      "plies": 58,
+      "passes": 1,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "cell": 1
+     },
+     "state": {
+      "board": "xoxxxxxxxo.xoxxxxoxxoooxoooxoxxxooxxooxxoooxoxoxoooooooooooooooo",
+      "turn": "player",
+      "plies": 59,
+      "passes": 0,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "cell": 10
+     },
+     "state": {
+      "board": "xoxxxxxxxxxxoxxxxoxxoooxoooxoxxxooxxooxxoooxoxoxoooooooooooooooo",
+      "turn": "ai",
+      "plies": 60,
+      "passes": 0,
+      "over": true,
+      "winner": "ai",
+      "byCount": false,
+      "rng": 4000000003
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 290,
+    "byCount": false,
+    "player": 29,
+    "ai": 35
    }
   }
  ]

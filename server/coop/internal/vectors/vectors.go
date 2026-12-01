@@ -43,7 +43,7 @@ type Step struct {
 }
 
 // SpecVersion of specs/coop.md.
-const SpecVersion = 5
+const SpecVersion = 6
 
 // Answer computes the state of one step.
 func Answer(config, action map[string]any) (any, error) {
@@ -108,6 +108,30 @@ func Answer(config, action map[string]any) (any, error) {
 			out[i] = []any{s.T, int64(s.X), int64(s.Y), int64(s.Heading), int64(s.Layer)}
 		}
 		return map[string]any{"samples": out}, nil
+	case "move":
+		a, ok := rules.MoveNumbers(fmt.Sprint(action["game"]), objOf(action["action"]))
+		if !ok {
+			return map[string]any{"a": nil}, nil
+		}
+		out := make([]any, len(a))
+		for i, x := range a {
+			out[i] = x
+		}
+		return map[string]any{"a": out}, nil
+	case "unmove":
+		var a []int64
+		for _, x := range arrOf(action["a"]) {
+			a = append(a, num(x))
+		}
+		act, ok := rules.MoveAction(fmt.Sprint(action["game"]), a, int(num(action["seat"])))
+		if !ok {
+			return map[string]any{"action": nil}, nil
+		}
+		return map[string]any{"action": act}, nil
+	case "table":
+		w, _ := action["winner"].(string)
+		out, stars := rules.TableOutcome(int(num(action["seat"])), fmt.Sprint(action["end"]), w, int(num(action["loser"])))
+		return map[string]any{"outcome": out, "stars": stars}, nil
 	case "fingerprint":
 		c, err := rules.Canonical(action["state"])
 		if err != nil {
@@ -141,6 +165,16 @@ func encode(action map[string]any) (any, error) {
 		return nil, err
 	}
 	return map[string]any{"hex": hex.EncodeToString(b)}, nil
+}
+
+func objOf(v any) map[string]any {
+	m, _ := v.(map[string]any)
+	return m
+}
+
+func arrOf(v any) []any {
+	a, _ := v.([]any)
+	return a
 }
 
 func strs(v any) []string {

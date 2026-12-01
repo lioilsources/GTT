@@ -126,6 +126,21 @@ final $typed_data.Uint8List noteKindDescriptor = $convert.base64Decode(
     'SE9SVENVVBAGEg0KCU5PVEVfR0FNRRAUEhEKDU5PVEVfTEFORE1BUksQFRIOCgpOT1RFX1BIT1'
     'RPEBY=');
 
+@$core.Deprecated('Use matchModeDescriptor instead')
+const MatchMode$json = {
+  '1': 'MatchMode',
+  '2': [
+    {'1': 'MATCH_VERSUS', '2': 0},
+    {'1': 'MATCH_TEAM', '2': 1},
+    {'1': 'MATCH_TABLE', '2': 2},
+  ],
+};
+
+/// Descriptor for `MatchMode`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List matchModeDescriptor = $convert.base64Decode(
+    'CglNYXRjaE1vZGUSEAoMTUFUQ0hfVkVSU1VTEAASDgoKTUFUQ0hfVEVBTRABEg8KC01BVENIX1'
+    'RBQkxFEAI=');
+
 @$core.Deprecated('Use refuseReasonDescriptor instead')
 const RefuseReason$json = {
   '1': 'RefuseReason',
@@ -145,6 +160,45 @@ final $typed_data.Uint8List refuseReasonDescriptor = $convert.base64Decode(
     'CgxSZWZ1c2VSZWFzb24SDwoLUkVGVVNFX05PTkUQABIRCg1SRUZVU0VfVVBEQVRFEAESEgoOUk'
     'VGVVNFX0JBRF9LRVkQAhIUChBSRUZVU0VfQkFEX0hFTExPEAMSDwoLUkVGVVNFX0ZVTEwQBBIP'
     'CgtSRUZVU0VfUkFURRAFEhEKDVJFRlVTRV9SRU5BTUUQBg==');
+
+@$core.Deprecated('Use peerStateDescriptor instead')
+const PeerState$json = {
+  '1': 'PeerState',
+  '2': [
+    {'1': 'PEER_NONE', '2': 0},
+    {'1': 'PEER_READY', '2': 1},
+    {'1': 'PEER_PROGRESS', '2': 2},
+    {'1': 'PEER_DONE', '2': 3},
+    {'1': 'PEER_AWAY', '2': 4},
+    {'1': 'PEER_BACK', '2': 5},
+  ],
+};
+
+/// Descriptor for `PeerState`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List peerStateDescriptor = $convert.base64Decode(
+    'CglQZWVyU3RhdGUSDQoJUEVFUl9OT05FEAASDgoKUEVFUl9SRUFEWRABEhEKDVBFRVJfUFJPR1'
+    'JFU1MQAhINCglQRUVSX0RPTkUQAxINCglQRUVSX0FXQVkQBBINCglQRUVSX0JBQ0sQBQ==');
+
+@$core.Deprecated('Use endReasonDescriptor instead')
+const EndReason$json = {
+  '1': 'EndReason',
+  '2': [
+    {'1': 'END_NONE', '2': 0},
+    {'1': 'END_DONE', '2': 1},
+    {'1': 'END_LEFT', '2': 2},
+    {'1': 'END_EXPIRED', '2': 3},
+    {'1': 'END_MISMATCH', '2': 4},
+    {'1': 'END_TIMEOUT', '2': 5},
+    {'1': 'END_FORFEIT', '2': 6},
+    {'1': 'END_REPLACED', '2': 7},
+  ],
+};
+
+/// Descriptor for `EndReason`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List endReasonDescriptor = $convert.base64Decode(
+    'CglFbmRSZWFzb24SDAoIRU5EX05PTkUQABIMCghFTkRfRE9ORRABEgwKCEVORF9MRUZUEAISDw'
+    'oLRU5EX0VYUElSRUQQAxIQCgxFTkRfTUlTTUFUQ0gQBBIPCgtFTkRfVElNRU9VVBAFEg8KC0VO'
+    'RF9GT1JGRUlUEAYSEAoMRU5EX1JFUExBQ0VEEAc=');
 
 @$core.Deprecated('Use clientMsgDescriptor instead')
 const ClientMsg$json = {
@@ -348,6 +402,69 @@ const ClientMsg$json = {
       '9': 0,
       '10': 'traceClear'
     },
+    {
+      '1': 'match_new',
+      '3': 23,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.MatchNew',
+      '9': 0,
+      '10': 'matchNew'
+    },
+    {
+      '1': 'match_ready',
+      '3': 24,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.MatchReady',
+      '9': 0,
+      '10': 'matchReady'
+    },
+    {
+      '1': 'match_progress',
+      '3': 25,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.MatchProgress',
+      '9': 0,
+      '10': 'matchProgress'
+    },
+    {
+      '1': 'match_done',
+      '3': 26,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.MatchDone',
+      '9': 0,
+      '10': 'matchDone'
+    },
+    {
+      '1': 'match_leave',
+      '3': 27,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.MatchLeave',
+      '9': 0,
+      '10': 'matchLeave'
+    },
+    {
+      '1': 'move',
+      '3': 28,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.Move',
+      '9': 0,
+      '10': 'move'
+    },
+    {
+      '1': 'move_ack',
+      '3': 29,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.MoveAck',
+      '9': 0,
+      '10': 'moveAck'
+    },
   ],
   '8': [
     {'1': 'body'},
@@ -373,7 +490,13 @@ final $typed_data.Uint8List clientMsgDescriptor = $convert.base64Decode(
     'GBMgASgLMg0uY29vcC5Ob3RlRGVsSABSB25vdGVEZWwSMAoKdHJhY2VfcGFydBgUIAEoCzIPLm'
     'Nvb3AuVHJhY2VQYXJ0SABSCXRyYWNlUGFydBIwCgp0cmFjZXNfZ2V0GBUgASgLMg8uY29vcC5U'
     'cmFjZXNHZXRIAFIJdHJhY2VzR2V0EjMKC3RyYWNlX2NsZWFyGBYgASgLMhAuY29vcC5UcmFjZU'
-    'NsZWFySABSCnRyYWNlQ2xlYXJCBgoEYm9keQ==');
+    'NsZWFySABSCnRyYWNlQ2xlYXISLQoJbWF0Y2hfbmV3GBcgASgLMg4uY29vcC5NYXRjaE5ld0gA'
+    'UghtYXRjaE5ldxIzCgttYXRjaF9yZWFkeRgYIAEoCzIQLmNvb3AuTWF0Y2hSZWFkeUgAUgptYX'
+    'RjaFJlYWR5EjwKDm1hdGNoX3Byb2dyZXNzGBkgASgLMhMuY29vcC5NYXRjaFByb2dyZXNzSABS'
+    'DW1hdGNoUHJvZ3Jlc3MSMAoKbWF0Y2hfZG9uZRgaIAEoCzIPLmNvb3AuTWF0Y2hEb25lSABSCW'
+    '1hdGNoRG9uZRIzCgttYXRjaF9sZWF2ZRgbIAEoCzIQLmNvb3AuTWF0Y2hMZWF2ZUgAUgptYXRj'
+    'aExlYXZlEiAKBG1vdmUYHCABKAsyCi5jb29wLk1vdmVIAFIEbW92ZRIqCghtb3ZlX2FjaxgdIA'
+    'EoCzINLmNvb3AuTW92ZUFja0gAUgdtb3ZlQWNrQgYKBGJvZHk=');
 
 @$core.Deprecated('Use helloDescriptor instead')
 const Hello$json = {
@@ -468,13 +591,22 @@ const Signal$json = {
     },
     {'1': 'to', '3': 2, '4': 1, '5': 13, '10': 'to'},
     {'1': 'thing', '3': 3, '4': 1, '5': 11, '6': '.coop.Thing', '10': 'thing'},
+    {
+      '1': 'mode',
+      '3': 4,
+      '4': 1,
+      '5': 14,
+      '6': '.coop.MatchMode',
+      '10': 'mode'
+    },
   ],
 };
 
 /// Descriptor for `Signal`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List signalDescriptor = $convert.base64Decode(
     'CgZTaWduYWwSJAoEa2luZBgBIAEoDjIQLmNvb3AuU2lnbmFsS2luZFIEa2luZBIOCgJ0bxgCIA'
-    'EoDVICdG8SIQoFdGhpbmcYAyABKAsyCy5jb29wLlRoaW5nUgV0aGluZw==');
+    'EoDVICdG8SIQoFdGhpbmcYAyABKAsyCy5jb29wLlRoaW5nUgV0aGluZxIjCgRtb2RlGAQgASgO'
+    'Mg8uY29vcC5NYXRjaE1vZGVSBG1vZGU=');
 
 @$core.Deprecated('Use thingDescriptor instead')
 const Thing$json = {
@@ -714,6 +846,120 @@ const TraceClear$json = {
 final $typed_data.Uint8List traceClearDescriptor =
     $convert.base64Decode('CgpUcmFjZUNsZWFy');
 
+@$core.Deprecated('Use matchNewDescriptor instead')
+const MatchNew$json = {
+  '1': 'MatchNew',
+  '2': [
+    {'1': 'to', '3': 1, '4': 1, '5': 13, '10': 'to'},
+    {
+      '1': 'mode',
+      '3': 2,
+      '4': 1,
+      '5': 14,
+      '6': '.coop.MatchMode',
+      '10': 'mode'
+    },
+    {'1': 'spot', '3': 3, '4': 1, '5': 13, '10': 'spot'},
+    {'1': 'level', '3': 4, '4': 1, '5': 13, '10': 'level'},
+  ],
+};
+
+/// Descriptor for `MatchNew`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List matchNewDescriptor = $convert.base64Decode(
+    'CghNYXRjaE5ldxIOCgJ0bxgBIAEoDVICdG8SIwoEbW9kZRgCIAEoDjIPLmNvb3AuTWF0Y2hNb2'
+    'RlUgRtb2RlEhIKBHNwb3QYAyABKA1SBHNwb3QSFAoFbGV2ZWwYBCABKA1SBWxldmVs');
+
+@$core.Deprecated('Use matchReadyDescriptor instead')
+const MatchReady$json = {
+  '1': 'MatchReady',
+  '2': [
+    {'1': 'match', '3': 1, '4': 1, '5': 13, '10': 'match'},
+    {'1': 'fp', '3': 2, '4': 1, '5': 13, '10': 'fp'},
+  ],
+};
+
+/// Descriptor for `MatchReady`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List matchReadyDescriptor = $convert.base64Decode(
+    'CgpNYXRjaFJlYWR5EhQKBW1hdGNoGAEgASgNUgVtYXRjaBIOCgJmcBgCIAEoDVICZnA=');
+
+@$core.Deprecated('Use matchProgressDescriptor instead')
+const MatchProgress$json = {
+  '1': 'MatchProgress',
+  '2': [
+    {'1': 'match', '3': 1, '4': 1, '5': 13, '10': 'match'},
+    {'1': 'step', '3': 2, '4': 1, '5': 13, '10': 'step'},
+    {'1': 'score', '3': 3, '4': 1, '5': 17, '10': 'score'},
+  ],
+};
+
+/// Descriptor for `MatchProgress`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List matchProgressDescriptor = $convert.base64Decode(
+    'Cg1NYXRjaFByb2dyZXNzEhQKBW1hdGNoGAEgASgNUgVtYXRjaBISCgRzdGVwGAIgASgNUgRzdG'
+    'VwEhQKBXNjb3JlGAMgASgRUgVzY29yZQ==');
+
+@$core.Deprecated('Use matchDoneDescriptor instead')
+const MatchDone$json = {
+  '1': 'MatchDone',
+  '2': [
+    {'1': 'match', '3': 1, '4': 1, '5': 13, '10': 'match'},
+    {'1': 'stars', '3': 2, '4': 1, '5': 13, '10': 'stars'},
+    {'1': 'score', '3': 3, '4': 1, '5': 17, '10': 'score'},
+    {'1': 'ms', '3': 4, '4': 1, '5': 13, '10': 'ms'},
+    {'1': 'aborted', '3': 5, '4': 1, '5': 8, '10': 'aborted'},
+  ],
+};
+
+/// Descriptor for `MatchDone`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List matchDoneDescriptor = $convert.base64Decode(
+    'CglNYXRjaERvbmUSFAoFbWF0Y2gYASABKA1SBW1hdGNoEhQKBXN0YXJzGAIgASgNUgVzdGFycx'
+    'IUCgVzY29yZRgDIAEoEVIFc2NvcmUSDgoCbXMYBCABKA1SAm1zEhgKB2Fib3J0ZWQYBSABKAhS'
+    'B2Fib3J0ZWQ=');
+
+@$core.Deprecated('Use matchLeaveDescriptor instead')
+const MatchLeave$json = {
+  '1': 'MatchLeave',
+  '2': [
+    {'1': 'match', '3': 1, '4': 1, '5': 13, '10': 'match'},
+  ],
+};
+
+/// Descriptor for `MatchLeave`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List matchLeaveDescriptor =
+    $convert.base64Decode('CgpNYXRjaExlYXZlEhQKBW1hdGNoGAEgASgNUgVtYXRjaA==');
+
+@$core.Deprecated('Use moveDescriptor instead')
+const Move$json = {
+  '1': 'Move',
+  '2': [
+    {'1': 'match', '3': 1, '4': 1, '5': 13, '10': 'match'},
+    {'1': 'ply', '3': 2, '4': 1, '5': 13, '10': 'ply'},
+    {'1': 'a', '3': 3, '4': 3, '5': 17, '10': 'a'},
+    {'1': 'fp', '3': 4, '4': 1, '5': 13, '10': 'fp'},
+    {'1': 'next', '3': 5, '4': 1, '5': 13, '10': 'next'},
+  ],
+};
+
+/// Descriptor for `Move`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List moveDescriptor = $convert.base64Decode(
+    'CgRNb3ZlEhQKBW1hdGNoGAEgASgNUgVtYXRjaBIQCgNwbHkYAiABKA1SA3BseRIMCgFhGAMgAy'
+    'gRUgFhEg4KAmZwGAQgASgNUgJmcBISCgRuZXh0GAUgASgNUgRuZXh0');
+
+@$core.Deprecated('Use moveAckDescriptor instead')
+const MoveAck$json = {
+  '1': 'MoveAck',
+  '2': [
+    {'1': 'match', '3': 1, '4': 1, '5': 13, '10': 'match'},
+    {'1': 'ply', '3': 2, '4': 1, '5': 13, '10': 'ply'},
+    {'1': 'fp', '3': 3, '4': 1, '5': 13, '10': 'fp'},
+    {'1': 'next', '3': 4, '4': 1, '5': 13, '10': 'next'},
+  ],
+};
+
+/// Descriptor for `MoveAck`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List moveAckDescriptor = $convert.base64Decode(
+    'CgdNb3ZlQWNrEhQKBW1hdGNoGAEgASgNUgVtYXRjaBIQCgNwbHkYAiABKA1SA3BseRIOCgJmcB'
+    'gDIAEoDVICZnASEgoEbmV4dBgEIAEoDVIEbmV4dA==');
+
 @$core.Deprecated('Use serverMsgDescriptor instead')
 const ServerMsg$json = {
   '1': 'ServerMsg',
@@ -871,6 +1117,51 @@ const ServerMsg$json = {
       '9': 0,
       '10': 'traces'
     },
+    {
+      '1': 'match',
+      '3': 18,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.Match',
+      '9': 0,
+      '10': 'match'
+    },
+    {
+      '1': 'match_peer',
+      '3': 19,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.MatchPeer',
+      '9': 0,
+      '10': 'matchPeer'
+    },
+    {
+      '1': 'match_go',
+      '3': 20,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.MatchGo',
+      '9': 0,
+      '10': 'matchGo'
+    },
+    {
+      '1': 'move_in',
+      '3': 21,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.MoveIn',
+      '9': 0,
+      '10': 'moveIn'
+    },
+    {
+      '1': 'match_end',
+      '3': 22,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.MatchEnd',
+      '9': 0,
+      '10': 'matchEnd'
+    },
   ],
   '8': [
     {'1': 'body'},
@@ -892,7 +1183,11 @@ final $typed_data.Uint8List serverMsgDescriptor = $convert.base64Decode(
     'b250YWN0c0gAUghjb250YWN0cxIjCgVib2FyZBgOIAEoCzILLmNvb3AuQm9hcmRIAFIFYm9hcm'
     'QSIwoFbm90ZXMYDyABKAsyCy5jb29wLk5vdGVzSABSBW5vdGVzEiYKBnRoYW5rcxgQIAEoCzIM'
     'LmNvb3AuVGhhbmtzSABSBnRoYW5rcxImCgZ0cmFjZXMYESABKAsyDC5jb29wLlRyYWNlc0gAUg'
-    'Z0cmFjZXNCBgoEYm9keQ==');
+    'Z0cmFjZXMSIwoFbWF0Y2gYEiABKAsyCy5jb29wLk1hdGNoSABSBW1hdGNoEjAKCm1hdGNoX3Bl'
+    'ZXIYEyABKAsyDy5jb29wLk1hdGNoUGVlckgAUgltYXRjaFBlZXISKgoIbWF0Y2hfZ28YFCABKA'
+    'syDS5jb29wLk1hdGNoR29IAFIHbWF0Y2hHbxInCgdtb3ZlX2luGBUgASgLMgwuY29vcC5Nb3Zl'
+    'SW5IAFIGbW92ZUluEi0KCW1hdGNoX2VuZBgWIAEoCzIOLmNvb3AuTWF0Y2hFbmRIAFIIbWF0Y2'
+    'hFbmRCBgoEYm9keQ==');
 
 @$core.Deprecated('Use welcomeDescriptor instead')
 const Welcome$json = {
@@ -1338,3 +1633,124 @@ const Traces$json = {
 /// Descriptor for `Traces`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List tracesDescriptor = $convert
     .base64Decode('CgZUcmFjZXMSHwoEbGlzdBgBIAMoCzILLmNvb3AuVHJhY2VSBGxpc3Q=');
+
+@$core.Deprecated('Use matchDescriptor instead')
+const Match$json = {
+  '1': 'Match',
+  '2': [
+    {'1': 'match', '3': 1, '4': 1, '5': 13, '10': 'match'},
+    {
+      '1': 'mode',
+      '3': 2,
+      '4': 1,
+      '5': 14,
+      '6': '.coop.MatchMode',
+      '10': 'mode'
+    },
+    {'1': 'spot', '3': 3, '4': 1, '5': 13, '10': 'spot'},
+    {'1': 'game', '3': 4, '4': 1, '5': 13, '10': 'game'},
+    {'1': 'seed', '3': 5, '4': 1, '5': 13, '10': 'seed'},
+    {'1': 'level', '3': 6, '4': 1, '5': 13, '10': 'level'},
+    {'1': 'seat', '3': 7, '4': 1, '5': 13, '10': 'seat'},
+    {'1': 'peer', '3': 8, '4': 1, '5': 12, '10': 'peer'},
+    {
+      '1': 'peer_name',
+      '3': 9,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.Name',
+      '10': 'peerName'
+    },
+    {'1': 'start_ms', '3': 10, '4': 1, '5': 4, '10': 'startMs'},
+    {'1': 'moves', '3': 11, '4': 3, '5': 17, '10': 'moves'},
+    {'1': 'peer_ready', '3': 12, '4': 1, '5': 8, '10': 'peerReady'},
+  ],
+};
+
+/// Descriptor for `Match`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List matchDescriptor = $convert.base64Decode(
+    'CgVNYXRjaBIUCgVtYXRjaBgBIAEoDVIFbWF0Y2gSIwoEbW9kZRgCIAEoDjIPLmNvb3AuTWF0Y2'
+    'hNb2RlUgRtb2RlEhIKBHNwb3QYAyABKA1SBHNwb3QSEgoEZ2FtZRgEIAEoDVIEZ2FtZRISCgRz'
+    'ZWVkGAUgASgNUgRzZWVkEhQKBWxldmVsGAYgASgNUgVsZXZlbBISCgRzZWF0GAcgASgNUgRzZW'
+    'F0EhIKBHBlZXIYCCABKAxSBHBlZXISJwoJcGVlcl9uYW1lGAkgASgLMgouY29vcC5OYW1lUghw'
+    'ZWVyTmFtZRIZCghzdGFydF9tcxgKIAEoBFIHc3RhcnRNcxIUCgVtb3ZlcxgLIAMoEVIFbW92ZX'
+    'MSHQoKcGVlcl9yZWFkeRgMIAEoCFIJcGVlclJlYWR5');
+
+@$core.Deprecated('Use matchPeerDescriptor instead')
+const MatchPeer$json = {
+  '1': 'MatchPeer',
+  '2': [
+    {'1': 'match', '3': 1, '4': 1, '5': 13, '10': 'match'},
+    {
+      '1': 'state',
+      '3': 2,
+      '4': 1,
+      '5': 14,
+      '6': '.coop.PeerState',
+      '10': 'state'
+    },
+    {'1': 'step', '3': 3, '4': 1, '5': 13, '10': 'step'},
+    {'1': 'score', '3': 4, '4': 1, '5': 17, '10': 'score'},
+    {'1': 'stars', '3': 5, '4': 1, '5': 13, '10': 'stars'},
+    {'1': 'ms', '3': 6, '4': 1, '5': 13, '10': 'ms'},
+    {'1': 'aborted', '3': 7, '4': 1, '5': 8, '10': 'aborted'},
+  ],
+};
+
+/// Descriptor for `MatchPeer`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List matchPeerDescriptor = $convert.base64Decode(
+    'CglNYXRjaFBlZXISFAoFbWF0Y2gYASABKA1SBW1hdGNoEiUKBXN0YXRlGAIgASgOMg8uY29vcC'
+    '5QZWVyU3RhdGVSBXN0YXRlEhIKBHN0ZXAYAyABKA1SBHN0ZXASFAoFc2NvcmUYBCABKBFSBXNj'
+    'b3JlEhQKBXN0YXJzGAUgASgNUgVzdGFycxIOCgJtcxgGIAEoDVICbXMSGAoHYWJvcnRlZBgHIA'
+    'EoCFIHYWJvcnRlZA==');
+
+@$core.Deprecated('Use matchGoDescriptor instead')
+const MatchGo$json = {
+  '1': 'MatchGo',
+  '2': [
+    {'1': 'match', '3': 1, '4': 1, '5': 13, '10': 'match'},
+    {'1': 'start_ms', '3': 2, '4': 1, '5': 4, '10': 'startMs'},
+  ],
+};
+
+/// Descriptor for `MatchGo`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List matchGoDescriptor = $convert.base64Decode(
+    'CgdNYXRjaEdvEhQKBW1hdGNoGAEgASgNUgVtYXRjaBIZCghzdGFydF9tcxgCIAEoBFIHc3Rhcn'
+    'RNcw==');
+
+@$core.Deprecated('Use moveInDescriptor instead')
+const MoveIn$json = {
+  '1': 'MoveIn',
+  '2': [
+    {'1': 'match', '3': 1, '4': 1, '5': 13, '10': 'match'},
+    {'1': 'ply', '3': 2, '4': 1, '5': 13, '10': 'ply'},
+    {'1': 'a', '3': 3, '4': 3, '5': 17, '10': 'a'},
+  ],
+};
+
+/// Descriptor for `MoveIn`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List moveInDescriptor = $convert.base64Decode(
+    'CgZNb3ZlSW4SFAoFbWF0Y2gYASABKA1SBW1hdGNoEhAKA3BseRgCIAEoDVIDcGx5EgwKAWEYAy'
+    'ADKBFSAWE=');
+
+@$core.Deprecated('Use matchEndDescriptor instead')
+const MatchEnd$json = {
+  '1': 'MatchEnd',
+  '2': [
+    {'1': 'match', '3': 1, '4': 1, '5': 13, '10': 'match'},
+    {
+      '1': 'reason',
+      '3': 2,
+      '4': 1,
+      '5': 14,
+      '6': '.coop.EndReason',
+      '10': 'reason'
+    },
+    {'1': 'loser', '3': 3, '4': 1, '5': 13, '10': 'loser'},
+  ],
+};
+
+/// Descriptor for `MatchEnd`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List matchEndDescriptor = $convert.base64Decode(
+    'CghNYXRjaEVuZBIUCgVtYXRjaBgBIAEoDVIFbWF0Y2gSJwoGcmVhc29uGAIgASgOMg8uY29vcC'
+    '5FbmRSZWFzb25SBnJlYXNvbhIUCgVsb3NlchgDIAEoDVIFbG9zZXI=');

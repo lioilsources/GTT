@@ -1,7 +1,7 @@
 {
  "module": "coop",
- "specVersion": 5,
- "$comment": "specs/coop.md v5. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+ "specVersion": 6,
+ "$comment": "specs/coop.md v6. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
  "cases": [
   {
    "name": "encode client hello, join, look",
@@ -1158,6 +1158,1053 @@
      },
      "state": {
       "hex": "8a01350a330a10050c131a21282f363d444b525960676e120608041009180d1a040803100220b05428d00f309f1f38fc074a050a3c021000"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "encode protocol 4: games together",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "hello": {
+        "id": "AQgPFh0kKzI5QEdOVVxjag==",
+        "key": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw=",
+        "name": {
+         "adj": 3,
+         "noun": 7,
+         "num": 42
+        },
+        "protocol": 4
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "0a3e0804121001080f161d242b323940474e555c636a1a20030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dc220608031007182a"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "signal": {
+        "kind": "SIGNAL_INVITE_GAME",
+        "mode": "MATCH_TABLE",
+        "thing": {
+         "index": 9,
+         "kind": "THING_SPOT"
+        },
+        "to": 3
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "2a0c081410031a04080110092002"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "signal": {
+        "kind": "SIGNAL_INVITE_GAME",
+        "mode": "MATCH_TEAM",
+        "thing": {
+         "index": 9,
+         "kind": "THING_SPOT"
+        }
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "2a0a08141a04080110092001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "matchNew": {
+        "level": 3,
+        "mode": "MATCH_TABLE",
+        "spot": 9,
+        "to": 3
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "ba01080803100218092003"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "matchNew": {
+        "level": 1,
+        "spot": 0,
+        "to": 1
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "ba010408012001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "matchReady": {
+        "fp": 4000000000,
+        "match": 7
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "c2010808071080d0acf30e"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "matchReady": {
+        "match": 7
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "c201020807"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "matchProgress": {
+        "match": 7,
+        "score": -40,
+        "step": 3
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "ca010608071003184f"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "matchDone": {
+        "match": 7,
+        "ms": 95000,
+        "score": 187,
+        "stars": 2
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "d2010b0807100218f6022098e605"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "matchDone": {
+        "aborted": true,
+        "match": 7
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "d2010408072801"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "matchLeave": {
+        "match": 7
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "da01020807"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "move": {
+        "a": [
+         112
+        ],
+        "fp": 2166136261,
+        "match": 7,
+        "next": 2,
+        "ply": 1
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "e20110080710011a02e00120c5bbf288082802"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "move": {
+        "a": [
+         9,
+         18,
+         27
+        ],
+        "fp": 1,
+        "match": 7,
+        "next": 0,
+        "ply": 12
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "e2010b0807100c1a031224362001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "move": {
+        "a": [
+         -1
+        ],
+        "fp": 77,
+        "match": 7,
+        "next": 1,
+        "ply": 30
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "e2010b0807101e1a0101204d2801"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "moveAck": {
+        "fp": 2166136261,
+        "match": 7,
+        "next": 2,
+        "ply": 1
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "ea010c0807100118c5bbf288082002"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "match": {
+        "game": 2,
+        "level": 3,
+        "match": 7,
+        "mode": "MATCH_TABLE",
+        "peer": "BQwTGiEoLzY9REtSWWBnbg==",
+        "peerName": {
+         "adj": 4,
+         "noun": 9,
+         "num": 13
+        },
+        "seat": 2,
+        "seed": 4000000000,
+        "spot": 9
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "92012c08071002180920022880d0acf30e300338024210050c131a21282f363d444b525960676e4a0608041009180d"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "match": {
+        "game": 30,
+        "level": 5,
+        "match": 7,
+        "moves": [
+         1,
+         112,
+         3,
+         9,
+         18,
+         27
+        ],
+        "peer": "PENKUVhfZm10e4KJkJeepQ==",
+        "peerName": {
+         "num": 1
+        },
+        "peerReady": true,
+        "seat": 1,
+        "seed": 1,
+        "spot": 1,
+        "startMs": "1795996803000"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "92013408071801201e28013005380142103c434a51585f666d747b828990979ea54a02180150b8bf81cea2345a0702e001061224366001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "matchPeer": {
+        "match": 7,
+        "state": "PEER_READY"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "9a010408071001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "matchPeer": {
+        "match": 7,
+        "score": 120,
+        "state": "PEER_PROGRESS",
+        "step": 4
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "9a010908071002180420f001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "matchPeer": {
+        "aborted": true,
+        "match": 7,
+        "ms": 95000,
+        "score": 187,
+        "stars": 3,
+        "state": "PEER_DONE"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "9a010f0807100320f60228033098e6053801"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "matchPeer": {
+        "match": 7,
+        "state": "PEER_AWAY"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "9a010408071004"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "matchGo": {
+        "match": 7,
+        "startMs": "1795996803000"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "a20109080710b8bf81cea234"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "moveIn": {
+        "a": [
+         9,
+         18
+        ],
+        "match": 7,
+        "ply": 2
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "aa0108080710021a021224"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "matchEnd": {
+        "match": 7,
+        "reason": "END_DONE"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "b2010408071001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "matchEnd": {
+        "loser": 2,
+        "match": 7,
+        "reason": "END_FORFEIT"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "b20106080710061802"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "matchEnd": {
+        "match": 7,
+        "reason": "END_MISMATCH"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "b2010408071004"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "table move as numbers",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "action": {
+       "by": "player",
+       "cell": 112
+      },
+      "by": "player",
+      "game": "piskvorky",
+      "op": "move"
+     },
+     "state": {
+      "a": [
+       112
+      ]
+     }
+    },
+    {
+     "action": {
+      "action": {
+       "by": "ai",
+       "col": 6
+      },
+      "by": "player",
+      "game": "ctyri",
+      "op": "move"
+     },
+     "state": {
+      "a": [
+       6
+      ]
+     }
+    },
+    {
+     "action": {
+      "action": {
+       "by": "ai",
+       "cell": -1
+      },
+      "by": "player",
+      "game": "reversi",
+      "op": "move"
+     },
+     "state": {
+      "a": [
+       -1
+      ]
+     }
+    },
+    {
+     "action": {
+      "action": {
+       "by": "player",
+       "path": [
+        21,
+        17
+       ]
+      },
+      "by": "player",
+      "game": "dama",
+      "op": "move"
+     },
+     "state": {
+      "a": [
+       21,
+       17
+      ]
+     }
+    },
+    {
+     "action": {
+      "action": {
+       "by": "ai",
+       "path": [
+        9,
+        18,
+        27,
+        20
+       ]
+      },
+      "by": "player",
+      "game": "dama",
+      "op": "move"
+     },
+     "state": {
+      "a": [
+       9,
+       18,
+       27,
+       20
+      ]
+     }
+    },
+    {
+     "action": {
+      "action": {
+       "by": "player",
+       "from": -1,
+       "remove": -1,
+       "to": 4
+      },
+      "by": "player",
+      "game": "mlyn",
+      "op": "move"
+     },
+     "state": {
+      "a": [
+       -1,
+       4,
+       -1
+      ]
+     }
+    },
+    {
+     "action": {
+      "action": {
+       "by": "ai",
+       "from": 3,
+       "remove": 17,
+       "to": 4
+      },
+      "by": "player",
+      "game": "mlyn",
+      "op": "move"
+     },
+     "state": {
+      "a": [
+       3,
+       4,
+       17
+      ]
+     }
+    },
+    {
+     "action": {
+      "action": {
+       "by": "player",
+       "from": 52,
+       "to": 36
+      },
+      "by": "player",
+      "game": "sachy",
+      "op": "move"
+     },
+     "state": {
+      "a": [
+       52,
+       36
+      ]
+     }
+    },
+    {
+     "action": {
+      "action": {
+       "by": "timeout"
+      },
+      "by": "player",
+      "game": "sachy",
+      "op": "move"
+     },
+     "state": {
+      "a": null
+     }
+    },
+    {
+     "action": {
+      "action": {
+       "by": "player",
+       "path": [
+        21
+       ]
+      },
+      "by": "player",
+      "game": "dama",
+      "op": "move"
+     },
+     "state": {
+      "a": null
+     }
+    },
+    {
+     "action": {
+      "action": {
+       "by": "player",
+       "cell": 1
+      },
+      "by": "player",
+      "game": "bowling",
+      "op": "move"
+     },
+     "state": {
+      "a": null
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "table numbers as a move",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "a": [
+       112
+      ],
+      "by": "player",
+      "game": "piskvorky",
+      "op": "unmove",
+      "seat": 1
+     },
+     "state": {
+      "action": {
+       "by": "player",
+       "cell": 112
+      }
+     }
+    },
+    {
+     "action": {
+      "a": [
+       6
+      ],
+      "by": "player",
+      "game": "ctyri",
+      "op": "unmove",
+      "seat": 2
+     },
+     "state": {
+      "action": {
+       "by": "ai",
+       "col": 6
+      }
+     }
+    },
+    {
+     "action": {
+      "a": [
+       -1
+      ],
+      "by": "player",
+      "game": "reversi",
+      "op": "unmove",
+      "seat": 2
+     },
+     "state": {
+      "action": {
+       "by": "ai",
+       "cell": -1
+      }
+     }
+    },
+    {
+     "action": {
+      "a": [
+       9,
+       18,
+       27,
+       20
+      ],
+      "by": "player",
+      "game": "dama",
+      "op": "unmove",
+      "seat": 2
+     },
+     "state": {
+      "action": {
+       "by": "ai",
+       "path": [
+        9,
+        18,
+        27,
+        20
+       ]
+      }
+     }
+    },
+    {
+     "action": {
+      "a": [
+       3,
+       4,
+       17
+      ],
+      "by": "player",
+      "game": "mlyn",
+      "op": "unmove",
+      "seat": 1
+     },
+     "state": {
+      "action": {
+       "by": "player",
+       "from": 3,
+       "remove": 17,
+       "to": 4
+      }
+     }
+    },
+    {
+     "action": {
+      "a": [
+       12,
+       28
+      ],
+      "by": "player",
+      "game": "sachy",
+      "op": "unmove",
+      "seat": 2
+     },
+     "state": {
+      "action": {
+       "by": "ai",
+       "from": 12,
+       "to": 28
+      }
+     }
+    },
+    {
+     "action": {
+      "a": [
+       12,
+       28,
+       1
+      ],
+      "by": "player",
+      "game": "sachy",
+      "op": "unmove",
+      "seat": 2
+     },
+     "state": {
+      "action": null
+     }
+    },
+    {
+     "action": {
+      "a": [
+       9
+      ],
+      "by": "player",
+      "game": "dama",
+      "op": "unmove",
+      "seat": 1
+     },
+     "state": {
+      "action": null
+     }
+    },
+    {
+     "action": {
+      "a": [
+       6
+      ],
+      "by": "player",
+      "game": "ctyri",
+      "op": "unmove",
+      "seat": 3
+     },
+     "state": {
+      "action": null
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "table outcome",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "end": "done",
+      "loser": 0,
+      "op": "table",
+      "seat": 1,
+      "winner": "player"
+     },
+     "state": {
+      "outcome": "win",
+      "stars": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "end": "done",
+      "loser": 0,
+      "op": "table",
+      "seat": 2,
+      "winner": "player"
+     },
+     "state": {
+      "outcome": "lose",
+      "stars": 0
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "end": "done",
+      "loser": 0,
+      "op": "table",
+      "seat": 2,
+      "winner": "ai"
+     },
+     "state": {
+      "outcome": "win",
+      "stars": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "end": "done",
+      "loser": 0,
+      "op": "table",
+      "seat": 1,
+      "winner": "draw"
+     },
+     "state": {
+      "outcome": "draw",
+      "stars": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "end": "timeout",
+      "loser": 1,
+      "op": "table",
+      "seat": 1,
+      "winner": ""
+     },
+     "state": {
+      "outcome": "lose",
+      "stars": 0
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "end": "timeout",
+      "loser": 1,
+      "op": "table",
+      "seat": 2,
+      "winner": ""
+     },
+     "state": {
+      "outcome": "win",
+      "stars": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "end": "forfeit",
+      "loser": 2,
+      "op": "table",
+      "seat": 2,
+      "winner": ""
+     },
+     "state": {
+      "outcome": "lose",
+      "stars": 0
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "end": "left",
+      "loser": 2,
+      "op": "table",
+      "seat": 1,
+      "winner": ""
+     },
+     "state": {
+      "outcome": "win",
+      "stars": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "end": "left",
+      "loser": 0,
+      "op": "table",
+      "seat": 1,
+      "winner": ""
+     },
+     "state": {
+      "outcome": "void",
+      "stars": 0
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "end": "mismatch",
+      "loser": 0,
+      "op": "table",
+      "seat": 1,
+      "winner": ""
+     },
+     "state": {
+      "outcome": "void",
+      "stars": 0
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "end": "expired",
+      "loser": 0,
+      "op": "table",
+      "seat": 2,
+      "winner": ""
+     },
+     "state": {
+      "outcome": "void",
+      "stars": 0
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "end": "replaced",
+      "loser": 0,
+      "op": "table",
+      "seat": 2,
+      "winner": ""
+     },
+     "state": {
+      "outcome": "void",
+      "stars": 0
      }
     }
    ],
@@ -2464,6 +3511,90 @@
      "state": {
       "winner": "draw"
      }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 0,
+       "score": 0,
+       "stars": 0
+      },
+      "b": {
+       "aborted": true,
+       "ms": 1,
+       "score": 999,
+       "stars": 3
+      },
+      "by": "player",
+      "op": "versus"
+     },
+     "state": {
+      "winner": "a"
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 61000,
+       "score": 300,
+       "stars": 2
+      },
+      "b": {
+       "aborted": false,
+       "ms": 200000,
+       "score": 10,
+       "stars": 3
+      },
+      "by": "player",
+      "op": "versus"
+     },
+     "state": {
+      "winner": "b"
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 61000,
+       "score": 300,
+       "stars": 2
+      },
+      "b": {
+       "aborted": false,
+       "ms": 60999,
+       "score": 300,
+       "stars": 2
+      },
+      "by": "player",
+      "op": "versus"
+     },
+     "state": {
+      "winner": "b"
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 5000,
+       "score": -10,
+       "stars": 0
+      },
+      "b": {
+       "aborted": false,
+       "ms": 4000,
+       "score": -11,
+       "stars": 0
+      },
+      "by": "player",
+      "op": "versus"
+     },
+     "state": {
+      "winner": "a"
+     }
     }
    ],
    "result": null
@@ -2561,6 +3692,72 @@
      "state": {
       "bonus": true,
       "stars": 5
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": true,
+       "ms": 1,
+       "score": 10,
+       "stars": 3
+      },
+      "b": {
+       "aborted": true,
+       "ms": 1,
+       "score": 0,
+       "stars": 3
+      },
+      "by": "player",
+      "op": "team"
+     },
+     "state": {
+      "bonus": false,
+      "stars": 0
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 1,
+       "score": 10,
+       "stars": 1
+      },
+      "b": {
+       "aborted": false,
+       "ms": 1,
+       "score": 0,
+       "stars": 2
+      },
+      "by": "player",
+      "op": "team"
+     },
+     "state": {
+      "bonus": false,
+      "stars": 3
+     }
+    },
+    {
+     "action": {
+      "a": {
+       "aborted": false,
+       "ms": 1,
+       "score": 10,
+       "stars": 3
+      },
+      "b": {
+       "aborted": false,
+       "ms": 1,
+       "score": 0,
+       "stars": 3
+      },
+      "by": "player",
+      "op": "team"
+     },
+     "state": {
+      "bonus": true,
+      "stars": 6
      }
     }
    ],

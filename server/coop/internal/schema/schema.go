@@ -7,7 +7,7 @@ import "google.golang.org/protobuf/reflect/protoreflect"
 func BytesLen(n protoreflect.FullName) int {
 	switch n {
 	case "coop.Hello.id", "coop.Block.id", "coop.PeerJoin.id", "coop.Contact.id", "coop.ContactOffer.id", "coop.ContactInfo.id",
-		"coop.Best.id", "coop.Note.id", "coop.Thank.id", "coop.Trace.id":
+		"coop.Best.id", "coop.Note.id", "coop.Thank.id", "coop.Trace.id", "coop.Match.peer":
 		return 16
 	case "coop.Hello.key":
 		return 32

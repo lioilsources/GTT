@@ -204,13 +204,13 @@
   web: done
   checks: {flutter: pass, web: pass}
 - id: F-025
-  name: "Loop glue (arrival → minigame → result, cash, stamp, save v2); economy v2: Spolu rewards with caps per person and day (M8-S2), v3: thanks for a sign (M8-S3, F in S6)"
+  name: "Loop glue (arrival → minigame → result, cash, stamp, save v2); economy v2: Spolu rewards with caps per person and day (M8-S2), v3: thanks for a sign (M8-S3), v4: games together (win, team, arrive; M8-S4; F in S6)"
   level: P0
-  spec: specs/economy.md@3
+  spec: specs/economy.md@4
   vectors: vectors/economy.json
   lead: web
   flutter: todo
-  web: done
+  web: todo
   checks: {flutter: pending, web: pass}
 - id: F-026
   name: Save format v5 and migration from v1–v4
@@ -743,13 +743,13 @@
   web: done
 
 - id: F-086
-  name: "Spolu: protokol v1 a v2 (coop.proto: kontakty, opuštění party, čtvrť, Room.party), kódování zpráv, rozbalení hodin odesílatele (v2), město dne, sraz v celou hodinu, výsledek dua, otisk stavu, kód party v odkazu, odznaky Lidí (v4), protokol 3 (rekordy, cedulky, stopy), pořadí rekordů a vzorky stopy (v5) (M8-S0, S2, S3; klienti v S1–S3 a S6)"
+  name: "Spolu: protokol v1 a v2 (coop.proto: kontakty, opuštění party, čtvrť, Room.party), kódování zpráv, rozbalení hodin odesílatele (v2), město dne, sraz v celou hodinu, výsledek dua, otisk stavu, kód party v odkazu, odznaky Lidí (v4), protokol 3 (rekordy, cedulky, stopy), pořadí rekordů a vzorky stopy (v5), protokol 4 (společné hry), tah jako čísla a výsledek u stolu (v6) (M8-S0, S2–S4; klienti v S1–S4 a S6)"
   level: P0
-  spec: specs/coop.md@5
+  spec: specs/coop.md@6
   vectors: vectors/coop.json
   lead: web
   flutter: todo
-  web: done
+  web: todo
 
 - id: F-087
   name: "Spolu: prokládání polohy cizího auta (scenarios/coop), duch bez srážky, překážka pro provoz (traffic.md v4) a chodce (pedestrians.md v2) (M8-S1)"
@@ -798,3 +798,11 @@
   lead: web
   flutter: todo
   web: done
+
+- id: F-093
+  name: "Spolu: společné minihry – stejné zadání pro všechny hry (seed a obtížnost ze serveru, čekání na spotu, společný start, průběh druhého, proti sobě a v týmu), u jednoho stolu pro šest her s úplnou informací (kontrakt miniher v2: hostitel = player, host = ai, tahy přes server, otisk po každém tahu, hodiny tahu, odpojení a návrat, kontumace), Sprint se společným startem a konvoj do čtvrti; odměny economy v4 (M8-S4)"
+  level: P0
+  spec: specs/minigames/README.md@2
+  lead: web
+  flutter: todo
+  web: todo

@@ -44,6 +44,13 @@ enum ClientMsg_Body {
   tracePart,
   tracesGet,
   traceClear,
+  matchNew,
+  matchReady,
+  matchProgress,
+  matchDone,
+  matchLeave,
+  move,
+  moveAck,
   notSet
 }
 
@@ -71,6 +78,13 @@ class ClientMsg extends $pb.GeneratedMessage {
     TracePart? tracePart,
     TracesGet? tracesGet,
     TraceClear? traceClear,
+    MatchNew? matchNew,
+    MatchReady? matchReady,
+    MatchProgress? matchProgress,
+    MatchDone? matchDone,
+    MatchLeave? matchLeave,
+    Move? move,
+    MoveAck? moveAck,
   }) {
     final result$ = ClientMsg._();
     if (hello != null) result$.hello = hello;
@@ -95,6 +109,13 @@ class ClientMsg extends $pb.GeneratedMessage {
     if (tracePart != null) result$.tracePart = tracePart;
     if (tracesGet != null) result$.tracesGet = tracesGet;
     if (traceClear != null) result$.traceClear = traceClear;
+    if (matchNew != null) result$.matchNew = matchNew;
+    if (matchReady != null) result$.matchReady = matchReady;
+    if (matchProgress != null) result$.matchProgress = matchProgress;
+    if (matchDone != null) result$.matchDone = matchDone;
+    if (matchLeave != null) result$.matchLeave = matchLeave;
+    if (move != null) result$.move = move;
+    if (moveAck != null) result$.moveAck = moveAck;
     return result$;
   }
 
@@ -130,6 +151,13 @@ class ClientMsg extends $pb.GeneratedMessage {
     20: ClientMsg_Body.tracePart,
     21: ClientMsg_Body.tracesGet,
     22: ClientMsg_Body.traceClear,
+    23: ClientMsg_Body.matchNew,
+    24: ClientMsg_Body.matchReady,
+    25: ClientMsg_Body.matchProgress,
+    26: ClientMsg_Body.matchDone,
+    27: ClientMsg_Body.matchLeave,
+    28: ClientMsg_Body.move,
+    29: ClientMsg_Body.moveAck,
     0: ClientMsg_Body.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -158,7 +186,14 @@ class ClientMsg extends $pb.GeneratedMessage {
       19,
       20,
       21,
-      22
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
     ])
     ..aOM<Hello>(1, _omitFieldNames ? '' : 'hello',
         subBuilder: Hello.$_createMessage)
@@ -204,6 +239,20 @@ class ClientMsg extends $pb.GeneratedMessage {
         subBuilder: TracesGet.$_createMessage)
     ..aOM<TraceClear>(22, _omitFieldNames ? '' : 'traceClear',
         subBuilder: TraceClear.$_createMessage)
+    ..aOM<MatchNew>(23, _omitFieldNames ? '' : 'matchNew',
+        subBuilder: MatchNew.$_createMessage)
+    ..aOM<MatchReady>(24, _omitFieldNames ? '' : 'matchReady',
+        subBuilder: MatchReady.$_createMessage)
+    ..aOM<MatchProgress>(25, _omitFieldNames ? '' : 'matchProgress',
+        subBuilder: MatchProgress.$_createMessage)
+    ..aOM<MatchDone>(26, _omitFieldNames ? '' : 'matchDone',
+        subBuilder: MatchDone.$_createMessage)
+    ..aOM<MatchLeave>(27, _omitFieldNames ? '' : 'matchLeave',
+        subBuilder: MatchLeave.$_createMessage)
+    ..aOM<Move>(28, _omitFieldNames ? '' : 'move',
+        subBuilder: Move.$_createMessage)
+    ..aOM<MoveAck>(29, _omitFieldNames ? '' : 'moveAck',
+        subBuilder: MoveAck.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -248,6 +297,13 @@ class ClientMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(20)
   @$pb.TagNumber(21)
   @$pb.TagNumber(22)
+  @$pb.TagNumber(23)
+  @$pb.TagNumber(24)
+  @$pb.TagNumber(25)
+  @$pb.TagNumber(26)
+  @$pb.TagNumber(27)
+  @$pb.TagNumber(28)
+  @$pb.TagNumber(29)
   ClientMsg_Body whichBody() => _ClientMsg_BodyByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
@@ -271,6 +327,13 @@ class ClientMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(20)
   @$pb.TagNumber(21)
   @$pb.TagNumber(22)
+  @$pb.TagNumber(23)
+  @$pb.TagNumber(24)
+  @$pb.TagNumber(25)
+  @$pb.TagNumber(26)
+  @$pb.TagNumber(27)
+  @$pb.TagNumber(28)
+  @$pb.TagNumber(29)
   void clearBody() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -514,6 +577,83 @@ class ClientMsg extends $pb.GeneratedMessage {
   void clearTraceClear() => $_clearField(22);
   @$pb.TagNumber(22)
   TraceClear ensureTraceClear() => $_ensure(21);
+
+  @$pb.TagNumber(23)
+  MatchNew get matchNew => $_getN(22);
+  @$pb.TagNumber(23)
+  set matchNew(MatchNew value) => $_setField(23, value);
+  @$pb.TagNumber(23)
+  $core.bool hasMatchNew() => $_has(22);
+  @$pb.TagNumber(23)
+  void clearMatchNew() => $_clearField(23);
+  @$pb.TagNumber(23)
+  MatchNew ensureMatchNew() => $_ensure(22);
+
+  @$pb.TagNumber(24)
+  MatchReady get matchReady => $_getN(23);
+  @$pb.TagNumber(24)
+  set matchReady(MatchReady value) => $_setField(24, value);
+  @$pb.TagNumber(24)
+  $core.bool hasMatchReady() => $_has(23);
+  @$pb.TagNumber(24)
+  void clearMatchReady() => $_clearField(24);
+  @$pb.TagNumber(24)
+  MatchReady ensureMatchReady() => $_ensure(23);
+
+  @$pb.TagNumber(25)
+  MatchProgress get matchProgress => $_getN(24);
+  @$pb.TagNumber(25)
+  set matchProgress(MatchProgress value) => $_setField(25, value);
+  @$pb.TagNumber(25)
+  $core.bool hasMatchProgress() => $_has(24);
+  @$pb.TagNumber(25)
+  void clearMatchProgress() => $_clearField(25);
+  @$pb.TagNumber(25)
+  MatchProgress ensureMatchProgress() => $_ensure(24);
+
+  @$pb.TagNumber(26)
+  MatchDone get matchDone => $_getN(25);
+  @$pb.TagNumber(26)
+  set matchDone(MatchDone value) => $_setField(26, value);
+  @$pb.TagNumber(26)
+  $core.bool hasMatchDone() => $_has(25);
+  @$pb.TagNumber(26)
+  void clearMatchDone() => $_clearField(26);
+  @$pb.TagNumber(26)
+  MatchDone ensureMatchDone() => $_ensure(25);
+
+  @$pb.TagNumber(27)
+  MatchLeave get matchLeave => $_getN(26);
+  @$pb.TagNumber(27)
+  set matchLeave(MatchLeave value) => $_setField(27, value);
+  @$pb.TagNumber(27)
+  $core.bool hasMatchLeave() => $_has(26);
+  @$pb.TagNumber(27)
+  void clearMatchLeave() => $_clearField(27);
+  @$pb.TagNumber(27)
+  MatchLeave ensureMatchLeave() => $_ensure(26);
+
+  @$pb.TagNumber(28)
+  Move get move => $_getN(27);
+  @$pb.TagNumber(28)
+  set move(Move value) => $_setField(28, value);
+  @$pb.TagNumber(28)
+  $core.bool hasMove() => $_has(27);
+  @$pb.TagNumber(28)
+  void clearMove() => $_clearField(28);
+  @$pb.TagNumber(28)
+  Move ensureMove() => $_ensure(27);
+
+  @$pb.TagNumber(29)
+  MoveAck get moveAck => $_getN(28);
+  @$pb.TagNumber(29)
+  set moveAck(MoveAck value) => $_setField(29, value);
+  @$pb.TagNumber(29)
+  $core.bool hasMoveAck() => $_has(28);
+  @$pb.TagNumber(29)
+  void clearMoveAck() => $_clearField(29);
+  @$pb.TagNumber(29)
+  MoveAck ensureMoveAck() => $_ensure(28);
 }
 
 /// First message after the socket opens. protocol = tuning coop.protocol.
@@ -959,11 +1099,13 @@ class Signal extends $pb.GeneratedMessage {
     SignalKind? kind,
     $core.int? to,
     Thing? thing,
+    MatchMode? mode,
   }) {
     final result = Signal._();
     if (kind != null) result.kind = kind;
     if (to != null) result.to = to;
     if (thing != null) result.thing = thing;
+    if (mode != null) result.mode = mode;
     return result;
   }
 
@@ -985,6 +1127,8 @@ class Signal extends $pb.GeneratedMessage {
     ..aI(2, _omitFieldNames ? '' : 'to', fieldType: $pb.PbFieldType.OU3)
     ..aOM<Thing>(3, _omitFieldNames ? '' : 'thing',
         subBuilder: Thing.$_createMessage)
+    ..aE<MatchMode>(4, _omitFieldNames ? '' : 'mode',
+        enumValues: MatchMode.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1035,6 +1179,15 @@ class Signal extends $pb.GeneratedMessage {
   void clearThing() => $_clearField(3);
   @$pb.TagNumber(3)
   Thing ensureThing() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  MatchMode get mode => $_getN(3);
+  @$pb.TagNumber(4)
+  set mode(MatchMode value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMode() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMode() => $_clearField(4);
 }
 
 /// A thing of the game a signal points at. index is into the list of the kind in the current city.
@@ -2202,6 +2355,600 @@ class TraceClear extends $pb.GeneratedMessage {
   static TraceClear? _defaultInstance;
 }
 
+/// After ACCEPT of INVITE_GAME the inviter opens a match with the one who accepted.
+class MatchNew extends $pb.GeneratedMessage {
+  factory MatchNew({
+    $core.int? to,
+    MatchMode? mode,
+    $core.int? spot,
+    $core.int? level,
+  }) {
+    final result = MatchNew._();
+    if (to != null) result.to = to;
+    if (mode != null) result.mode = mode;
+    if (spot != null) result.spot = spot;
+    if (level != null) result.level = level;
+    return result;
+  }
+
+  MatchNew._();
+
+  factory MatchNew.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchNew()..mergeFromBuffer(data, registry);
+  factory MatchNew.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchNew()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MatchNew',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: MatchNew.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'to', fieldType: $pb.PbFieldType.OU3)
+    ..aE<MatchMode>(2, _omitFieldNames ? '' : 'mode',
+        enumValues: MatchMode.values)
+    ..aI(3, _omitFieldNames ? '' : 'spot', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'level', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchNew clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchNew copyWith(void Function(MatchNew) updates) =>
+      super.copyWith((message) => updates(message as MatchNew)) as MatchNew;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MatchNew() / MatchNew.new instead')
+  static MatchNew create() => MatchNew._();
+  static $pb.GeneratedMessage $_createMessage() => MatchNew._();
+  @$core.override
+  MatchNew createEmptyInstance() => MatchNew._();
+  @$core.pragma('dart2js:noInline')
+  static MatchNew getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MatchNew>(MatchNew.$_createMessage);
+  static MatchNew? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get to => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set to($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTo() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTo() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  MatchMode get mode => $_getN(1);
+  @$pb.TagNumber(2)
+  set mode(MatchMode value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMode() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMode() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get spot => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set spot($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSpot() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSpot() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get level => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set level($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasLevel() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearLevel() => $_clearField(4);
+}
+
+/// The own car is at the spot (or the game is set up): the other sees "waiting for you".
+class MatchReady extends $pb.GeneratedMessage {
+  factory MatchReady({
+    $core.int? match,
+    $core.int? fp,
+  }) {
+    final result = MatchReady._();
+    if (match != null) result.match = match;
+    if (fp != null) result.fp = fp;
+    return result;
+  }
+
+  MatchReady._();
+
+  factory MatchReady.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchReady()..mergeFromBuffer(data, registry);
+  factory MatchReady.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchReady()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MatchReady',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: MatchReady.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'match', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'fp', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchReady clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchReady copyWith(void Function(MatchReady) updates) =>
+      super.copyWith((message) => updates(message as MatchReady)) as MatchReady;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MatchReady() / MatchReady.new instead')
+  static MatchReady create() => MatchReady._();
+  static $pb.GeneratedMessage $_createMessage() => MatchReady._();
+  @$core.override
+  MatchReady createEmptyInstance() => MatchReady._();
+  @$core.pragma('dart2js:noInline')
+  static MatchReady getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MatchReady>(MatchReady.$_createMessage);
+  static MatchReady? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get match => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set match($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMatch() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMatch() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get fp => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set fp($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFp() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFp() => $_clearField(2);
+}
+
+/// Live progress of the own game (same task), at most every coop.match_progress_s.
+class MatchProgress extends $pb.GeneratedMessage {
+  factory MatchProgress({
+    $core.int? match,
+    $core.int? step,
+    $core.int? score,
+  }) {
+    final result = MatchProgress._();
+    if (match != null) result.match = match;
+    if (step != null) result.step = step;
+    if (score != null) result.score = score;
+    return result;
+  }
+
+  MatchProgress._();
+
+  factory MatchProgress.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchProgress()..mergeFromBuffer(data, registry);
+  factory MatchProgress.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchProgress()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MatchProgress',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: MatchProgress.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'match', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'step', fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'score', fieldType: $pb.PbFieldType.OS3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchProgress clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchProgress copyWith(void Function(MatchProgress) updates) =>
+      super.copyWith((message) => updates(message as MatchProgress))
+          as MatchProgress;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MatchProgress() / MatchProgress.new instead')
+  static MatchProgress create() => MatchProgress._();
+  static $pb.GeneratedMessage $_createMessage() => MatchProgress._();
+  @$core.override
+  MatchProgress createEmptyInstance() => MatchProgress._();
+  @$core.pragma('dart2js:noInline')
+  static MatchProgress getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<MatchProgress>(
+          MatchProgress.$_createMessage);
+  static MatchProgress? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get match => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set match($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMatch() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMatch() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get step => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set step($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasStep() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearStep() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get score => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set score($core.int value) => $_setSignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasScore() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearScore() => $_clearField(3);
+}
+
+/// The own result of a same-task match (MinigameResult).
+class MatchDone extends $pb.GeneratedMessage {
+  factory MatchDone({
+    $core.int? match,
+    $core.int? stars,
+    $core.int? score,
+    $core.int? ms,
+    $core.bool? aborted,
+  }) {
+    final result = MatchDone._();
+    if (match != null) result.match = match;
+    if (stars != null) result.stars = stars;
+    if (score != null) result.score = score;
+    if (ms != null) result.ms = ms;
+    if (aborted != null) result.aborted = aborted;
+    return result;
+  }
+
+  MatchDone._();
+
+  factory MatchDone.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchDone()..mergeFromBuffer(data, registry);
+  factory MatchDone.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchDone()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MatchDone',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: MatchDone.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'match', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'stars', fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'score', fieldType: $pb.PbFieldType.OS3)
+    ..aI(4, _omitFieldNames ? '' : 'ms', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(5, _omitFieldNames ? '' : 'aborted')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchDone clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchDone copyWith(void Function(MatchDone) updates) =>
+      super.copyWith((message) => updates(message as MatchDone)) as MatchDone;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MatchDone() / MatchDone.new instead')
+  static MatchDone create() => MatchDone._();
+  static $pb.GeneratedMessage $_createMessage() => MatchDone._();
+  @$core.override
+  MatchDone createEmptyInstance() => MatchDone._();
+  @$core.pragma('dart2js:noInline')
+  static MatchDone getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MatchDone>(MatchDone.$_createMessage);
+  static MatchDone? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get match => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set match($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMatch() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMatch() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get stars => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set stars($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasStars() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearStars() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get score => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set score($core.int value) => $_setSignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasScore() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearScore() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get ms => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set ms($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMs() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get aborted => $_getBF(4);
+  @$pb.TagNumber(5)
+  set aborted($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasAborted() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearAborted() => $_clearField(5);
+}
+
+/// Leave a match (not started: cancel; at a table: give up and lose; same task: as aborted).
+class MatchLeave extends $pb.GeneratedMessage {
+  factory MatchLeave({
+    $core.int? match,
+  }) {
+    final result = MatchLeave._();
+    if (match != null) result.match = match;
+    return result;
+  }
+
+  MatchLeave._();
+
+  factory MatchLeave.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchLeave()..mergeFromBuffer(data, registry);
+  factory MatchLeave.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchLeave()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MatchLeave',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: MatchLeave.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'match', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchLeave clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchLeave copyWith(void Function(MatchLeave) updates) =>
+      super.copyWith((message) => updates(message as MatchLeave)) as MatchLeave;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MatchLeave() / MatchLeave.new instead')
+  static MatchLeave create() => MatchLeave._();
+  static $pb.GeneratedMessage $_createMessage() => MatchLeave._();
+  @$core.override
+  MatchLeave createEmptyInstance() => MatchLeave._();
+  @$core.pragma('dart2js:noInline')
+  static MatchLeave getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MatchLeave>(MatchLeave.$_createMessage);
+  static MatchLeave? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get match => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set match($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMatch() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMatch() => $_clearField(1);
+}
+
+/// One move at a table: the action as numbers (specs/coop.md v6 "Tah jako čísla") and the
+/// fingerprint of the state after it. next = seat to move after it (1 host, 2 guest, 0 game over).
+class Move extends $pb.GeneratedMessage {
+  factory Move({
+    $core.int? match,
+    $core.int? ply,
+    $core.Iterable<$core.int>? a,
+    $core.int? fp,
+    $core.int? next,
+  }) {
+    final result = Move._();
+    if (match != null) result.match = match;
+    if (ply != null) result.ply = ply;
+    if (a != null) result.a.addAll(a);
+    if (fp != null) result.fp = fp;
+    if (next != null) result.next = next;
+    return result;
+  }
+
+  Move._();
+
+  factory Move.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Move()..mergeFromBuffer(data, registry);
+  factory Move.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Move()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Move',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Move.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'match', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'ply', fieldType: $pb.PbFieldType.OU3)
+    ..p<$core.int>(3, _omitFieldNames ? '' : 'a', $pb.PbFieldType.KS3)
+    ..aI(4, _omitFieldNames ? '' : 'fp', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'next', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Move clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Move copyWith(void Function(Move) updates) =>
+      super.copyWith((message) => updates(message as Move)) as Move;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Move() / Move.new instead')
+  static Move create() => Move._();
+  static $pb.GeneratedMessage $_createMessage() => Move._();
+  @$core.override
+  Move createEmptyInstance() => Move._();
+  @$core.pragma('dart2js:noInline')
+  static Move getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Move>(Move.$_createMessage);
+  static Move? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get match => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set match($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMatch() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMatch() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get ply => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set ply($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPly() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPly() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $pb.PbList<$core.int> get a => $_getList(2);
+
+  @$pb.TagNumber(4)
+  $core.int get fp => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set fp($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasFp() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearFp() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get next => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set next($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasNext() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearNext() => $_clearField(5);
+}
+
+/// The other seat applied the move: its fingerprint and next seat must equal the mover's.
+class MoveAck extends $pb.GeneratedMessage {
+  factory MoveAck({
+    $core.int? match,
+    $core.int? ply,
+    $core.int? fp,
+    $core.int? next,
+  }) {
+    final result = MoveAck._();
+    if (match != null) result.match = match;
+    if (ply != null) result.ply = ply;
+    if (fp != null) result.fp = fp;
+    if (next != null) result.next = next;
+    return result;
+  }
+
+  MoveAck._();
+
+  factory MoveAck.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MoveAck()..mergeFromBuffer(data, registry);
+  factory MoveAck.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MoveAck()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MoveAck',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: MoveAck.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'match', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'ply', fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'fp', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'next', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MoveAck clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MoveAck copyWith(void Function(MoveAck) updates) =>
+      super.copyWith((message) => updates(message as MoveAck)) as MoveAck;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MoveAck() / MoveAck.new instead')
+  static MoveAck create() => MoveAck._();
+  static $pb.GeneratedMessage $_createMessage() => MoveAck._();
+  @$core.override
+  MoveAck createEmptyInstance() => MoveAck._();
+  @$core.pragma('dart2js:noInline')
+  static MoveAck getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MoveAck>(MoveAck.$_createMessage);
+  static MoveAck? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get match => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set match($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMatch() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMatch() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get ply => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set ply($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPly() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPly() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get fp => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set fp($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasFp() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearFp() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get next => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set next($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasNext() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearNext() => $_clearField(4);
+}
+
 enum ServerMsg_Body {
   welcome,
   room,
@@ -2220,6 +2967,11 @@ enum ServerMsg_Body {
   notes,
   thanks,
   traces,
+  match,
+  matchPeer,
+  matchGo,
+  moveIn,
+  matchEnd,
   notSet
 }
 
@@ -2242,6 +2994,11 @@ class ServerMsg extends $pb.GeneratedMessage {
     Notes? notes,
     Thanks? thanks,
     Traces? traces,
+    Match? match,
+    MatchPeer? matchPeer,
+    MatchGo? matchGo,
+    MoveIn? moveIn,
+    MatchEnd? matchEnd,
   }) {
     final result = ServerMsg._();
     if (welcome != null) result.welcome = welcome;
@@ -2261,6 +3018,11 @@ class ServerMsg extends $pb.GeneratedMessage {
     if (notes != null) result.notes = notes;
     if (thanks != null) result.thanks = thanks;
     if (traces != null) result.traces = traces;
+    if (match != null) result.match = match;
+    if (matchPeer != null) result.matchPeer = matchPeer;
+    if (matchGo != null) result.matchGo = matchGo;
+    if (moveIn != null) result.moveIn = moveIn;
+    if (matchEnd != null) result.matchEnd = matchEnd;
     return result;
   }
 
@@ -2291,13 +3053,41 @@ class ServerMsg extends $pb.GeneratedMessage {
     15: ServerMsg_Body.notes,
     16: ServerMsg_Body.thanks,
     17: ServerMsg_Body.traces,
+    18: ServerMsg_Body.match,
+    19: ServerMsg_Body.matchPeer,
+    20: ServerMsg_Body.matchGo,
+    21: ServerMsg_Body.moveIn,
+    22: ServerMsg_Body.matchEnd,
     0: ServerMsg_Body.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ServerMsg',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
       createEmptyInstance: ServerMsg.$_createMessage)
-    ..oo(0, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17])
+    ..oo(0, [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ])
     ..aOM<Welcome>(1, _omitFieldNames ? '' : 'welcome',
         subBuilder: Welcome.$_createMessage)
     ..aOM<Room>(2, _omitFieldNames ? '' : 'room',
@@ -2332,6 +3122,16 @@ class ServerMsg extends $pb.GeneratedMessage {
         subBuilder: Thanks.$_createMessage)
     ..aOM<Traces>(17, _omitFieldNames ? '' : 'traces',
         subBuilder: Traces.$_createMessage)
+    ..aOM<Match>(18, _omitFieldNames ? '' : 'match',
+        subBuilder: Match.$_createMessage)
+    ..aOM<MatchPeer>(19, _omitFieldNames ? '' : 'matchPeer',
+        subBuilder: MatchPeer.$_createMessage)
+    ..aOM<MatchGo>(20, _omitFieldNames ? '' : 'matchGo',
+        subBuilder: MatchGo.$_createMessage)
+    ..aOM<MoveIn>(21, _omitFieldNames ? '' : 'moveIn',
+        subBuilder: MoveIn.$_createMessage)
+    ..aOM<MatchEnd>(22, _omitFieldNames ? '' : 'matchEnd',
+        subBuilder: MatchEnd.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2371,6 +3171,11 @@ class ServerMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(15)
   @$pb.TagNumber(16)
   @$pb.TagNumber(17)
+  @$pb.TagNumber(18)
+  @$pb.TagNumber(19)
+  @$pb.TagNumber(20)
+  @$pb.TagNumber(21)
+  @$pb.TagNumber(22)
   ServerMsg_Body whichBody() => _ServerMsg_BodyByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
@@ -2389,6 +3194,11 @@ class ServerMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(15)
   @$pb.TagNumber(16)
   @$pb.TagNumber(17)
+  @$pb.TagNumber(18)
+  @$pb.TagNumber(19)
+  @$pb.TagNumber(20)
+  @$pb.TagNumber(21)
+  @$pb.TagNumber(22)
   void clearBody() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -2577,6 +3387,61 @@ class ServerMsg extends $pb.GeneratedMessage {
   void clearTraces() => $_clearField(17);
   @$pb.TagNumber(17)
   Traces ensureTraces() => $_ensure(16);
+
+  @$pb.TagNumber(18)
+  Match get match => $_getN(17);
+  @$pb.TagNumber(18)
+  set match(Match value) => $_setField(18, value);
+  @$pb.TagNumber(18)
+  $core.bool hasMatch() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearMatch() => $_clearField(18);
+  @$pb.TagNumber(18)
+  Match ensureMatch() => $_ensure(17);
+
+  @$pb.TagNumber(19)
+  MatchPeer get matchPeer => $_getN(18);
+  @$pb.TagNumber(19)
+  set matchPeer(MatchPeer value) => $_setField(19, value);
+  @$pb.TagNumber(19)
+  $core.bool hasMatchPeer() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearMatchPeer() => $_clearField(19);
+  @$pb.TagNumber(19)
+  MatchPeer ensureMatchPeer() => $_ensure(18);
+
+  @$pb.TagNumber(20)
+  MatchGo get matchGo => $_getN(19);
+  @$pb.TagNumber(20)
+  set matchGo(MatchGo value) => $_setField(20, value);
+  @$pb.TagNumber(20)
+  $core.bool hasMatchGo() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearMatchGo() => $_clearField(20);
+  @$pb.TagNumber(20)
+  MatchGo ensureMatchGo() => $_ensure(19);
+
+  @$pb.TagNumber(21)
+  MoveIn get moveIn => $_getN(20);
+  @$pb.TagNumber(21)
+  set moveIn(MoveIn value) => $_setField(21, value);
+  @$pb.TagNumber(21)
+  $core.bool hasMoveIn() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearMoveIn() => $_clearField(21);
+  @$pb.TagNumber(21)
+  MoveIn ensureMoveIn() => $_ensure(20);
+
+  @$pb.TagNumber(22)
+  MatchEnd get matchEnd => $_getN(21);
+  @$pb.TagNumber(22)
+  set matchEnd(MatchEnd value) => $_setField(22, value);
+  @$pb.TagNumber(22)
+  $core.bool hasMatchEnd() => $_has(21);
+  @$pb.TagNumber(22)
+  void clearMatchEnd() => $_clearField(22);
+  @$pb.TagNumber(22)
+  MatchEnd ensureMatchEnd() => $_ensure(21);
 }
 
 class Welcome extends $pb.GeneratedMessage {
@@ -4721,6 +5586,546 @@ class Traces extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(1)
   $pb.PbList<Trace> get list => $_getList(0);
+}
+
+/// A match opened, or sent again after a reconnect (start_ms and moves tell where it is).
+class Match extends $pb.GeneratedMessage {
+  factory Match({
+    $core.int? match,
+    MatchMode? mode,
+    $core.int? spot,
+    $core.int? game,
+    $core.int? seed,
+    $core.int? level,
+    $core.int? seat,
+    $core.List<$core.int>? peer,
+    Name? peerName,
+    $fixnum.Int64? startMs,
+    $core.Iterable<$core.int>? moves,
+    $core.bool? peerReady,
+  }) {
+    final result = Match._();
+    if (match != null) result.match = match;
+    if (mode != null) result.mode = mode;
+    if (spot != null) result.spot = spot;
+    if (game != null) result.game = game;
+    if (seed != null) result.seed = seed;
+    if (level != null) result.level = level;
+    if (seat != null) result.seat = seat;
+    if (peer != null) result.peer = peer;
+    if (peerName != null) result.peerName = peerName;
+    if (startMs != null) result.startMs = startMs;
+    if (moves != null) result.moves.addAll(moves);
+    if (peerReady != null) result.peerReady = peerReady;
+    return result;
+  }
+
+  Match._();
+
+  factory Match.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Match()..mergeFromBuffer(data, registry);
+  factory Match.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Match()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Match',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: Match.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'match', fieldType: $pb.PbFieldType.OU3)
+    ..aE<MatchMode>(2, _omitFieldNames ? '' : 'mode',
+        enumValues: MatchMode.values)
+    ..aI(3, _omitFieldNames ? '' : 'spot', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'game', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'seed', fieldType: $pb.PbFieldType.OU3)
+    ..aI(6, _omitFieldNames ? '' : 'level', fieldType: $pb.PbFieldType.OU3)
+    ..aI(7, _omitFieldNames ? '' : 'seat', fieldType: $pb.PbFieldType.OU3)
+    ..a<$core.List<$core.int>>(
+        8, _omitFieldNames ? '' : 'peer', $pb.PbFieldType.OY)
+    ..aOM<Name>(9, _omitFieldNames ? '' : 'peerName',
+        subBuilder: Name.$_createMessage)
+    ..a<$fixnum.Int64>(
+        10, _omitFieldNames ? '' : 'startMs', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..p<$core.int>(11, _omitFieldNames ? '' : 'moves', $pb.PbFieldType.KS3)
+    ..aOB(12, _omitFieldNames ? '' : 'peerReady')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Match clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Match copyWith(void Function(Match) updates) =>
+      super.copyWith((message) => updates(message as Match)) as Match;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Match() / Match.new instead')
+  static Match create() => Match._();
+  static $pb.GeneratedMessage $_createMessage() => Match._();
+  @$core.override
+  Match createEmptyInstance() => Match._();
+  @$core.pragma('dart2js:noInline')
+  static Match getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Match>(Match.$_createMessage);
+  static Match? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get match => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set match($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMatch() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMatch() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  MatchMode get mode => $_getN(1);
+  @$pb.TagNumber(2)
+  set mode(MatchMode value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMode() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMode() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get spot => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set spot($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSpot() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSpot() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get game => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set game($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasGame() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearGame() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get seed => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set seed($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSeed() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSeed() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get level => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set level($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasLevel() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearLevel() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get seat => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set seat($core.int value) => $_setUnsignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasSeat() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearSeat() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.List<$core.int> get peer => $_getN(7);
+  @$pb.TagNumber(8)
+  set peer($core.List<$core.int> value) => $_setBytes(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasPeer() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearPeer() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  Name get peerName => $_getN(8);
+  @$pb.TagNumber(9)
+  set peerName(Name value) => $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasPeerName() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearPeerName() => $_clearField(9);
+  @$pb.TagNumber(9)
+  Name ensurePeerName() => $_ensure(8);
+
+  @$pb.TagNumber(10)
+  $fixnum.Int64 get startMs => $_getI64(9);
+  @$pb.TagNumber(10)
+  set startMs($fixnum.Int64 value) => $_setInt64(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasStartMs() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearStartMs() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $pb.PbList<$core.int> get moves => $_getList(10);
+
+  @$pb.TagNumber(12)
+  $core.bool get peerReady => $_getBF(11);
+  @$pb.TagNumber(12)
+  set peerReady($core.bool value) => $_setBool(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasPeerReady() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearPeerReady() => $_clearField(12);
+}
+
+class MatchPeer extends $pb.GeneratedMessage {
+  factory MatchPeer({
+    $core.int? match,
+    PeerState? state,
+    $core.int? step,
+    $core.int? score,
+    $core.int? stars,
+    $core.int? ms,
+    $core.bool? aborted,
+  }) {
+    final result = MatchPeer._();
+    if (match != null) result.match = match;
+    if (state != null) result.state = state;
+    if (step != null) result.step = step;
+    if (score != null) result.score = score;
+    if (stars != null) result.stars = stars;
+    if (ms != null) result.ms = ms;
+    if (aborted != null) result.aborted = aborted;
+    return result;
+  }
+
+  MatchPeer._();
+
+  factory MatchPeer.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchPeer()..mergeFromBuffer(data, registry);
+  factory MatchPeer.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchPeer()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MatchPeer',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: MatchPeer.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'match', fieldType: $pb.PbFieldType.OU3)
+    ..aE<PeerState>(2, _omitFieldNames ? '' : 'state',
+        enumValues: PeerState.values)
+    ..aI(3, _omitFieldNames ? '' : 'step', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'score', fieldType: $pb.PbFieldType.OS3)
+    ..aI(5, _omitFieldNames ? '' : 'stars', fieldType: $pb.PbFieldType.OU3)
+    ..aI(6, _omitFieldNames ? '' : 'ms', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(7, _omitFieldNames ? '' : 'aborted')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchPeer clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchPeer copyWith(void Function(MatchPeer) updates) =>
+      super.copyWith((message) => updates(message as MatchPeer)) as MatchPeer;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MatchPeer() / MatchPeer.new instead')
+  static MatchPeer create() => MatchPeer._();
+  static $pb.GeneratedMessage $_createMessage() => MatchPeer._();
+  @$core.override
+  MatchPeer createEmptyInstance() => MatchPeer._();
+  @$core.pragma('dart2js:noInline')
+  static MatchPeer getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MatchPeer>(MatchPeer.$_createMessage);
+  static MatchPeer? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get match => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set match($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMatch() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMatch() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  PeerState get state => $_getN(1);
+  @$pb.TagNumber(2)
+  set state(PeerState value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasState() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearState() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get step => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set step($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasStep() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearStep() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get score => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set score($core.int value) => $_setSignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasScore() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearScore() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get stars => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set stars($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasStars() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearStars() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get ms => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set ms($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasMs() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearMs() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get aborted => $_getBF(6);
+  @$pb.TagNumber(7)
+  set aborted($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasAborted() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearAborted() => $_clearField(7);
+}
+
+/// Both ready: start at start_ms (server time).
+class MatchGo extends $pb.GeneratedMessage {
+  factory MatchGo({
+    $core.int? match,
+    $fixnum.Int64? startMs,
+  }) {
+    final result = MatchGo._();
+    if (match != null) result.match = match;
+    if (startMs != null) result.startMs = startMs;
+    return result;
+  }
+
+  MatchGo._();
+
+  factory MatchGo.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchGo()..mergeFromBuffer(data, registry);
+  factory MatchGo.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchGo()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MatchGo',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: MatchGo.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'match', fieldType: $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(2, _omitFieldNames ? '' : 'startMs', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchGo clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchGo copyWith(void Function(MatchGo) updates) =>
+      super.copyWith((message) => updates(message as MatchGo)) as MatchGo;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MatchGo() / MatchGo.new instead')
+  static MatchGo create() => MatchGo._();
+  static $pb.GeneratedMessage $_createMessage() => MatchGo._();
+  @$core.override
+  MatchGo createEmptyInstance() => MatchGo._();
+  @$core.pragma('dart2js:noInline')
+  static MatchGo getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MatchGo>(MatchGo.$_createMessage);
+  static MatchGo? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get match => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set match($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMatch() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMatch() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get startMs => $_getI64(1);
+  @$pb.TagNumber(2)
+  set startMs($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasStartMs() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearStartMs() => $_clearField(2);
+}
+
+/// The other seat's move (answer with MoveAck).
+class MoveIn extends $pb.GeneratedMessage {
+  factory MoveIn({
+    $core.int? match,
+    $core.int? ply,
+    $core.Iterable<$core.int>? a,
+  }) {
+    final result = MoveIn._();
+    if (match != null) result.match = match;
+    if (ply != null) result.ply = ply;
+    if (a != null) result.a.addAll(a);
+    return result;
+  }
+
+  MoveIn._();
+
+  factory MoveIn.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MoveIn()..mergeFromBuffer(data, registry);
+  factory MoveIn.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MoveIn()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MoveIn',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: MoveIn.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'match', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'ply', fieldType: $pb.PbFieldType.OU3)
+    ..p<$core.int>(3, _omitFieldNames ? '' : 'a', $pb.PbFieldType.KS3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MoveIn clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MoveIn copyWith(void Function(MoveIn) updates) =>
+      super.copyWith((message) => updates(message as MoveIn)) as MoveIn;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MoveIn() / MoveIn.new instead')
+  static MoveIn create() => MoveIn._();
+  static $pb.GeneratedMessage $_createMessage() => MoveIn._();
+  @$core.override
+  MoveIn createEmptyInstance() => MoveIn._();
+  @$core.pragma('dart2js:noInline')
+  static MoveIn getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MoveIn>(MoveIn.$_createMessage);
+  static MoveIn? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get match => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set match($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMatch() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMatch() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get ply => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set ply($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPly() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPly() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $pb.PbList<$core.int> get a => $_getList(2);
+}
+
+class MatchEnd extends $pb.GeneratedMessage {
+  factory MatchEnd({
+    $core.int? match,
+    EndReason? reason,
+    $core.int? loser,
+  }) {
+    final result = MatchEnd._();
+    if (match != null) result.match = match;
+    if (reason != null) result.reason = reason;
+    if (loser != null) result.loser = loser;
+    return result;
+  }
+
+  MatchEnd._();
+
+  factory MatchEnd.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchEnd()..mergeFromBuffer(data, registry);
+  factory MatchEnd.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MatchEnd()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MatchEnd',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: MatchEnd.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'match', fieldType: $pb.PbFieldType.OU3)
+    ..aE<EndReason>(2, _omitFieldNames ? '' : 'reason',
+        enumValues: EndReason.values)
+    ..aI(3, _omitFieldNames ? '' : 'loser', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchEnd clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MatchEnd copyWith(void Function(MatchEnd) updates) =>
+      super.copyWith((message) => updates(message as MatchEnd)) as MatchEnd;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MatchEnd() / MatchEnd.new instead')
+  static MatchEnd create() => MatchEnd._();
+  static $pb.GeneratedMessage $_createMessage() => MatchEnd._();
+  @$core.override
+  MatchEnd createEmptyInstance() => MatchEnd._();
+  @$core.pragma('dart2js:noInline')
+  static MatchEnd getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MatchEnd>(MatchEnd.$_createMessage);
+  static MatchEnd? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get match => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set match($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMatch() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMatch() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  EndReason get reason => $_getN(1);
+  @$pb.TagNumber(2)
+  set reason(EndReason value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasReason() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearReason() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get loser => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set loser($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasLoser() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearLoser() => $_clearField(3);
 }
 
 const $core.bool _omitFieldNames =

@@ -1,4 +1,4 @@
-// Spolu (specs/coop.md v5, protocol 3): the messages of one WebSocket between a client and server/coop.
+// Spolu (specs/coop.md v6, protocol 4): the messages of one WebSocket between a client and server/coop.
 //
 // Every WebSocket frame is one binary ClientMsg (client → server) or ServerMsg (server → client).
 // Coordinates are local metres from the city origin (y north) stored as decimetres, like citypack.
@@ -359,6 +359,56 @@ func (NoteKind) EnumDescriptor() ([]byte, []int) {
 	return file_coop_proto_rawDescGZIP(), []int{4}
 }
 
+// How two people play a minigame together.
+type MatchMode int32
+
+const (
+	MatchMode_MATCH_VERSUS MatchMode = 0 // same task (seed, level), each own game, more stars wins
+	MatchMode_MATCH_TEAM   MatchMode = 1 // same task, stars add up, a bonus for both at the goal
+	MatchMode_MATCH_TABLE  MatchMode = 2 // one game at one table (coop.table_games): host = player, guest = ai
+)
+
+// Enum value maps for MatchMode.
+var (
+	MatchMode_name = map[int32]string{
+		0: "MATCH_VERSUS",
+		1: "MATCH_TEAM",
+		2: "MATCH_TABLE",
+	}
+	MatchMode_value = map[string]int32{
+		"MATCH_VERSUS": 0,
+		"MATCH_TEAM":   1,
+		"MATCH_TABLE":  2,
+	}
+)
+
+func (x MatchMode) Enum() *MatchMode {
+	p := new(MatchMode)
+	*p = x
+	return p
+}
+
+func (x MatchMode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MatchMode) Descriptor() protoreflect.EnumDescriptor {
+	return file_coop_proto_enumTypes[5].Descriptor()
+}
+
+func (MatchMode) Type() protoreflect.EnumType {
+	return &file_coop_proto_enumTypes[5]
+}
+
+func (x MatchMode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MatchMode.Descriptor instead.
+func (MatchMode) EnumDescriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{5}
+}
+
 type RefuseReason int32
 
 const (
@@ -404,11 +454,11 @@ func (x RefuseReason) String() string {
 }
 
 func (RefuseReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_coop_proto_enumTypes[5].Descriptor()
+	return file_coop_proto_enumTypes[6].Descriptor()
 }
 
 func (RefuseReason) Type() protoreflect.EnumType {
-	return &file_coop_proto_enumTypes[5]
+	return &file_coop_proto_enumTypes[6]
 }
 
 func (x RefuseReason) Number() protoreflect.EnumNumber {
@@ -417,7 +467,129 @@ func (x RefuseReason) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RefuseReason.Descriptor instead.
 func (RefuseReason) EnumDescriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{5}
+	return file_coop_proto_rawDescGZIP(), []int{6}
+}
+
+type PeerState int32
+
+const (
+	PeerState_PEER_NONE     PeerState = 0
+	PeerState_PEER_READY    PeerState = 1 // at the spot, waiting
+	PeerState_PEER_PROGRESS PeerState = 2 // step, score
+	PeerState_PEER_DONE     PeerState = 3 // stars, score, ms, aborted
+	PeerState_PEER_AWAY     PeerState = 4 // connection lost (a table waits coop.table_away_s)
+	PeerState_PEER_BACK     PeerState = 5
+)
+
+// Enum value maps for PeerState.
+var (
+	PeerState_name = map[int32]string{
+		0: "PEER_NONE",
+		1: "PEER_READY",
+		2: "PEER_PROGRESS",
+		3: "PEER_DONE",
+		4: "PEER_AWAY",
+		5: "PEER_BACK",
+	}
+	PeerState_value = map[string]int32{
+		"PEER_NONE":     0,
+		"PEER_READY":    1,
+		"PEER_PROGRESS": 2,
+		"PEER_DONE":     3,
+		"PEER_AWAY":     4,
+		"PEER_BACK":     5,
+	}
+)
+
+func (x PeerState) Enum() *PeerState {
+	p := new(PeerState)
+	*p = x
+	return p
+}
+
+func (x PeerState) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (PeerState) Descriptor() protoreflect.EnumDescriptor {
+	return file_coop_proto_enumTypes[7].Descriptor()
+}
+
+func (PeerState) Type() protoreflect.EnumType {
+	return &file_coop_proto_enumTypes[7]
+}
+
+func (x PeerState) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use PeerState.Descriptor instead.
+func (PeerState) EnumDescriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{7}
+}
+
+type EndReason int32
+
+const (
+	EndReason_END_NONE     EndReason = 0
+	EndReason_END_DONE     EndReason = 1 // both results in, or the table game is over by its rules
+	EndReason_END_LEFT     EndReason = 2 // loser left (0: cancelled before the start)
+	EndReason_END_EXPIRED  EndReason = 3 // not started within match_ready_s, or not done within match_play_s
+	EndReason_END_MISMATCH EndReason = 4 // fingerprints differ: the game is void, no rewards
+	EndReason_END_TIMEOUT  EndReason = 5 // loser did not move within table_move_s
+	EndReason_END_FORFEIT  EndReason = 6 // loser was away longer than table_away_s
+	EndReason_END_REPLACED EndReason = 7 // a new match of one of the two replaced this one
+)
+
+// Enum value maps for EndReason.
+var (
+	EndReason_name = map[int32]string{
+		0: "END_NONE",
+		1: "END_DONE",
+		2: "END_LEFT",
+		3: "END_EXPIRED",
+		4: "END_MISMATCH",
+		5: "END_TIMEOUT",
+		6: "END_FORFEIT",
+		7: "END_REPLACED",
+	}
+	EndReason_value = map[string]int32{
+		"END_NONE":     0,
+		"END_DONE":     1,
+		"END_LEFT":     2,
+		"END_EXPIRED":  3,
+		"END_MISMATCH": 4,
+		"END_TIMEOUT":  5,
+		"END_FORFEIT":  6,
+		"END_REPLACED": 7,
+	}
+)
+
+func (x EndReason) Enum() *EndReason {
+	p := new(EndReason)
+	*p = x
+	return p
+}
+
+func (x EndReason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (EndReason) Descriptor() protoreflect.EnumDescriptor {
+	return file_coop_proto_enumTypes[8].Descriptor()
+}
+
+func (EndReason) Type() protoreflect.EnumType {
+	return &file_coop_proto_enumTypes[8]
+}
+
+func (x EndReason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use EndReason.Descriptor instead.
+func (EndReason) EnumDescriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{8}
 }
 
 type ClientMsg struct {
@@ -446,6 +618,13 @@ type ClientMsg struct {
 	//	*ClientMsg_TracePart
 	//	*ClientMsg_TracesGet
 	//	*ClientMsg_TraceClear
+	//	*ClientMsg_MatchNew
+	//	*ClientMsg_MatchReady
+	//	*ClientMsg_MatchProgress
+	//	*ClientMsg_MatchDone
+	//	*ClientMsg_MatchLeave
+	//	*ClientMsg_Move
+	//	*ClientMsg_MoveAck
 	Body          isClientMsg_Body `protobuf_oneof:"body"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -686,6 +865,69 @@ func (x *ClientMsg) GetTraceClear() *TraceClear {
 	return nil
 }
 
+func (x *ClientMsg) GetMatchNew() *MatchNew {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_MatchNew); ok {
+			return x.MatchNew
+		}
+	}
+	return nil
+}
+
+func (x *ClientMsg) GetMatchReady() *MatchReady {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_MatchReady); ok {
+			return x.MatchReady
+		}
+	}
+	return nil
+}
+
+func (x *ClientMsg) GetMatchProgress() *MatchProgress {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_MatchProgress); ok {
+			return x.MatchProgress
+		}
+	}
+	return nil
+}
+
+func (x *ClientMsg) GetMatchDone() *MatchDone {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_MatchDone); ok {
+			return x.MatchDone
+		}
+	}
+	return nil
+}
+
+func (x *ClientMsg) GetMatchLeave() *MatchLeave {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_MatchLeave); ok {
+			return x.MatchLeave
+		}
+	}
+	return nil
+}
+
+func (x *ClientMsg) GetMove() *Move {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_Move); ok {
+			return x.Move
+		}
+	}
+	return nil
+}
+
+func (x *ClientMsg) GetMoveAck() *MoveAck {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_MoveAck); ok {
+			return x.MoveAck
+		}
+	}
+	return nil
+}
+
 type isClientMsg_Body interface {
 	isClientMsg_Body()
 }
@@ -778,6 +1020,34 @@ type ClientMsg_TraceClear struct {
 	TraceClear *TraceClear `protobuf:"bytes,22,opt,name=trace_clear,json=traceClear,proto3,oneof"`
 }
 
+type ClientMsg_MatchNew struct {
+	MatchNew *MatchNew `protobuf:"bytes,23,opt,name=match_new,json=matchNew,proto3,oneof"` // protocol 4 (S4)
+}
+
+type ClientMsg_MatchReady struct {
+	MatchReady *MatchReady `protobuf:"bytes,24,opt,name=match_ready,json=matchReady,proto3,oneof"`
+}
+
+type ClientMsg_MatchProgress struct {
+	MatchProgress *MatchProgress `protobuf:"bytes,25,opt,name=match_progress,json=matchProgress,proto3,oneof"`
+}
+
+type ClientMsg_MatchDone struct {
+	MatchDone *MatchDone `protobuf:"bytes,26,opt,name=match_done,json=matchDone,proto3,oneof"`
+}
+
+type ClientMsg_MatchLeave struct {
+	MatchLeave *MatchLeave `protobuf:"bytes,27,opt,name=match_leave,json=matchLeave,proto3,oneof"`
+}
+
+type ClientMsg_Move struct {
+	Move *Move `protobuf:"bytes,28,opt,name=move,proto3,oneof"`
+}
+
+type ClientMsg_MoveAck struct {
+	MoveAck *MoveAck `protobuf:"bytes,29,opt,name=move_ack,json=moveAck,proto3,oneof"`
+}
+
 func (*ClientMsg_Hello) isClientMsg_Body() {}
 
 func (*ClientMsg_Join) isClientMsg_Body() {}
@@ -821,6 +1091,20 @@ func (*ClientMsg_TracePart) isClientMsg_Body() {}
 func (*ClientMsg_TracesGet) isClientMsg_Body() {}
 
 func (*ClientMsg_TraceClear) isClientMsg_Body() {}
+
+func (*ClientMsg_MatchNew) isClientMsg_Body() {}
+
+func (*ClientMsg_MatchReady) isClientMsg_Body() {}
+
+func (*ClientMsg_MatchProgress) isClientMsg_Body() {}
+
+func (*ClientMsg_MatchDone) isClientMsg_Body() {}
+
+func (*ClientMsg_MatchLeave) isClientMsg_Body() {}
+
+func (*ClientMsg_Move) isClientMsg_Body() {}
+
+func (*ClientMsg_MoveAck) isClientMsg_Body() {}
 
 // First message after the socket opens. protocol = tuning coop.protocol.
 type Hello struct {
@@ -1144,6 +1428,7 @@ type Signal struct {
 	Kind          SignalKind             `protobuf:"varint,1,opt,name=kind,proto3,enum=coop.SignalKind" json:"kind,omitempty"`
 	To            uint32                 `protobuf:"varint,2,opt,name=to,proto3" json:"to,omitempty"`
 	Thing         *Thing                 `protobuf:"bytes,3,opt,name=thing,proto3" json:"thing,omitempty"`
+	Mode          MatchMode              `protobuf:"varint,4,opt,name=mode,proto3,enum=coop.MatchMode" json:"mode,omitempty"` // protocol 4: INVITE_GAME, how to play together (0 = head to head)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1197,6 +1482,13 @@ func (x *Signal) GetThing() *Thing {
 		return x.Thing
 	}
 	return nil
+}
+
+func (x *Signal) GetMode() MatchMode {
+	if x != nil {
+		return x.Mode
+	}
+	return MatchMode_MATCH_VERSUS
 }
 
 // A thing of the game a signal points at. index is into the list of the kind in the current city.
@@ -2137,6 +2429,458 @@ func (*TraceClear) Descriptor() ([]byte, []int) {
 	return file_coop_proto_rawDescGZIP(), []int{24}
 }
 
+// After ACCEPT of INVITE_GAME the inviter opens a match with the one who accepted.
+type MatchNew struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	To            uint32                 `protobuf:"varint,1,opt,name=to,proto3" json:"to,omitempty"` // peer slot in the own room
+	Mode          MatchMode              `protobuf:"varint,2,opt,name=mode,proto3,enum=coop.MatchMode" json:"mode,omitempty"`
+	Spot          uint32                 `protobuf:"varint,3,opt,name=spot,proto3" json:"spot,omitempty"`   // spots.yaml order; the spot's own minigame
+	Level         uint32                 `protobuf:"varint,4,opt,name=level,proto3" json:"level,omitempty"` // difficulty 1..5 (the inviter's)
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MatchNew) Reset() {
+	*x = MatchNew{}
+	mi := &file_coop_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MatchNew) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MatchNew) ProtoMessage() {}
+
+func (x *MatchNew) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MatchNew.ProtoReflect.Descriptor instead.
+func (*MatchNew) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *MatchNew) GetTo() uint32 {
+	if x != nil {
+		return x.To
+	}
+	return 0
+}
+
+func (x *MatchNew) GetMode() MatchMode {
+	if x != nil {
+		return x.Mode
+	}
+	return MatchMode_MATCH_VERSUS
+}
+
+func (x *MatchNew) GetSpot() uint32 {
+	if x != nil {
+		return x.Spot
+	}
+	return 0
+}
+
+func (x *MatchNew) GetLevel() uint32 {
+	if x != nil {
+		return x.Level
+	}
+	return 0
+}
+
+// The own car is at the spot (or the game is set up): the other sees "waiting for you".
+type MatchReady struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Match         uint32                 `protobuf:"varint,1,opt,name=match,proto3" json:"match,omitempty"`
+	Fp            uint32                 `protobuf:"varint,2,opt,name=fp,proto3" json:"fp,omitempty"` // MATCH_TABLE: fingerprint of the initial state (same config and seed), else 0
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MatchReady) Reset() {
+	*x = MatchReady{}
+	mi := &file_coop_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MatchReady) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MatchReady) ProtoMessage() {}
+
+func (x *MatchReady) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MatchReady.ProtoReflect.Descriptor instead.
+func (*MatchReady) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *MatchReady) GetMatch() uint32 {
+	if x != nil {
+		return x.Match
+	}
+	return 0
+}
+
+func (x *MatchReady) GetFp() uint32 {
+	if x != nil {
+		return x.Fp
+	}
+	return 0
+}
+
+// Live progress of the own game (same task), at most every coop.match_progress_s.
+type MatchProgress struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Match         uint32                 `protobuf:"varint,1,opt,name=match,proto3" json:"match,omitempty"`
+	Step          uint32                 `protobuf:"varint,2,opt,name=step,proto3" json:"step,omitempty"` // the game's own counter (sprint: checkpoints passed), else seconds played
+	Score         int32                  `protobuf:"zigzag32,3,opt,name=score,proto3" json:"score,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MatchProgress) Reset() {
+	*x = MatchProgress{}
+	mi := &file_coop_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MatchProgress) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MatchProgress) ProtoMessage() {}
+
+func (x *MatchProgress) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MatchProgress.ProtoReflect.Descriptor instead.
+func (*MatchProgress) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *MatchProgress) GetMatch() uint32 {
+	if x != nil {
+		return x.Match
+	}
+	return 0
+}
+
+func (x *MatchProgress) GetStep() uint32 {
+	if x != nil {
+		return x.Step
+	}
+	return 0
+}
+
+func (x *MatchProgress) GetScore() int32 {
+	if x != nil {
+		return x.Score
+	}
+	return 0
+}
+
+// The own result of a same-task match (MinigameResult).
+type MatchDone struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Match         uint32                 `protobuf:"varint,1,opt,name=match,proto3" json:"match,omitempty"`
+	Stars         uint32                 `protobuf:"varint,2,opt,name=stars,proto3" json:"stars,omitempty"`
+	Score         int32                  `protobuf:"zigzag32,3,opt,name=score,proto3" json:"score,omitempty"`
+	Ms            uint32                 `protobuf:"varint,4,opt,name=ms,proto3" json:"ms,omitempty"`
+	Aborted       bool                   `protobuf:"varint,5,opt,name=aborted,proto3" json:"aborted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MatchDone) Reset() {
+	*x = MatchDone{}
+	mi := &file_coop_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MatchDone) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MatchDone) ProtoMessage() {}
+
+func (x *MatchDone) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MatchDone.ProtoReflect.Descriptor instead.
+func (*MatchDone) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *MatchDone) GetMatch() uint32 {
+	if x != nil {
+		return x.Match
+	}
+	return 0
+}
+
+func (x *MatchDone) GetStars() uint32 {
+	if x != nil {
+		return x.Stars
+	}
+	return 0
+}
+
+func (x *MatchDone) GetScore() int32 {
+	if x != nil {
+		return x.Score
+	}
+	return 0
+}
+
+func (x *MatchDone) GetMs() uint32 {
+	if x != nil {
+		return x.Ms
+	}
+	return 0
+}
+
+func (x *MatchDone) GetAborted() bool {
+	if x != nil {
+		return x.Aborted
+	}
+	return false
+}
+
+// Leave a match (not started: cancel; at a table: give up and lose; same task: as aborted).
+type MatchLeave struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Match         uint32                 `protobuf:"varint,1,opt,name=match,proto3" json:"match,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MatchLeave) Reset() {
+	*x = MatchLeave{}
+	mi := &file_coop_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MatchLeave) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MatchLeave) ProtoMessage() {}
+
+func (x *MatchLeave) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MatchLeave.ProtoReflect.Descriptor instead.
+func (*MatchLeave) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *MatchLeave) GetMatch() uint32 {
+	if x != nil {
+		return x.Match
+	}
+	return 0
+}
+
+// One move at a table: the action as numbers (specs/coop.md v6 "Tah jako čísla") and the
+// fingerprint of the state after it. next = seat to move after it (1 host, 2 guest, 0 game over).
+type Move struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Match         uint32                 `protobuf:"varint,1,opt,name=match,proto3" json:"match,omitempty"`
+	Ply           uint32                 `protobuf:"varint,2,opt,name=ply,proto3" json:"ply,omitempty"` // 1, 2, …
+	A             []int32                `protobuf:"zigzag32,3,rep,packed,name=a,proto3" json:"a,omitempty"`
+	Fp            uint32                 `protobuf:"varint,4,opt,name=fp,proto3" json:"fp,omitempty"`
+	Next          uint32                 `protobuf:"varint,5,opt,name=next,proto3" json:"next,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Move) Reset() {
+	*x = Move{}
+	mi := &file_coop_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Move) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Move) ProtoMessage() {}
+
+func (x *Move) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Move.ProtoReflect.Descriptor instead.
+func (*Move) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *Move) GetMatch() uint32 {
+	if x != nil {
+		return x.Match
+	}
+	return 0
+}
+
+func (x *Move) GetPly() uint32 {
+	if x != nil {
+		return x.Ply
+	}
+	return 0
+}
+
+func (x *Move) GetA() []int32 {
+	if x != nil {
+		return x.A
+	}
+	return nil
+}
+
+func (x *Move) GetFp() uint32 {
+	if x != nil {
+		return x.Fp
+	}
+	return 0
+}
+
+func (x *Move) GetNext() uint32 {
+	if x != nil {
+		return x.Next
+	}
+	return 0
+}
+
+// The other seat applied the move: its fingerprint and next seat must equal the mover's.
+type MoveAck struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Match         uint32                 `protobuf:"varint,1,opt,name=match,proto3" json:"match,omitempty"`
+	Ply           uint32                 `protobuf:"varint,2,opt,name=ply,proto3" json:"ply,omitempty"`
+	Fp            uint32                 `protobuf:"varint,3,opt,name=fp,proto3" json:"fp,omitempty"`
+	Next          uint32                 `protobuf:"varint,4,opt,name=next,proto3" json:"next,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MoveAck) Reset() {
+	*x = MoveAck{}
+	mi := &file_coop_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MoveAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MoveAck) ProtoMessage() {}
+
+func (x *MoveAck) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MoveAck.ProtoReflect.Descriptor instead.
+func (*MoveAck) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *MoveAck) GetMatch() uint32 {
+	if x != nil {
+		return x.Match
+	}
+	return 0
+}
+
+func (x *MoveAck) GetPly() uint32 {
+	if x != nil {
+		return x.Ply
+	}
+	return 0
+}
+
+func (x *MoveAck) GetFp() uint32 {
+	if x != nil {
+		return x.Fp
+	}
+	return 0
+}
+
+func (x *MoveAck) GetNext() uint32 {
+	if x != nil {
+		return x.Next
+	}
+	return 0
+}
+
 type ServerMsg struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Body:
@@ -2158,6 +2902,11 @@ type ServerMsg struct {
 	//	*ServerMsg_Notes
 	//	*ServerMsg_Thanks
 	//	*ServerMsg_Traces
+	//	*ServerMsg_Match
+	//	*ServerMsg_MatchPeer
+	//	*ServerMsg_MatchGo
+	//	*ServerMsg_MoveIn
+	//	*ServerMsg_MatchEnd
 	Body          isServerMsg_Body `protobuf_oneof:"body"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2165,7 +2914,7 @@ type ServerMsg struct {
 
 func (x *ServerMsg) Reset() {
 	*x = ServerMsg{}
-	mi := &file_coop_proto_msgTypes[25]
+	mi := &file_coop_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2177,7 +2926,7 @@ func (x *ServerMsg) String() string {
 func (*ServerMsg) ProtoMessage() {}
 
 func (x *ServerMsg) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[25]
+	mi := &file_coop_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2190,7 +2939,7 @@ func (x *ServerMsg) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServerMsg.ProtoReflect.Descriptor instead.
 func (*ServerMsg) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{25}
+	return file_coop_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ServerMsg) GetBody() isServerMsg_Body {
@@ -2353,6 +3102,51 @@ func (x *ServerMsg) GetTraces() *Traces {
 	return nil
 }
 
+func (x *ServerMsg) GetMatch() *Match {
+	if x != nil {
+		if x, ok := x.Body.(*ServerMsg_Match); ok {
+			return x.Match
+		}
+	}
+	return nil
+}
+
+func (x *ServerMsg) GetMatchPeer() *MatchPeer {
+	if x != nil {
+		if x, ok := x.Body.(*ServerMsg_MatchPeer); ok {
+			return x.MatchPeer
+		}
+	}
+	return nil
+}
+
+func (x *ServerMsg) GetMatchGo() *MatchGo {
+	if x != nil {
+		if x, ok := x.Body.(*ServerMsg_MatchGo); ok {
+			return x.MatchGo
+		}
+	}
+	return nil
+}
+
+func (x *ServerMsg) GetMoveIn() *MoveIn {
+	if x != nil {
+		if x, ok := x.Body.(*ServerMsg_MoveIn); ok {
+			return x.MoveIn
+		}
+	}
+	return nil
+}
+
+func (x *ServerMsg) GetMatchEnd() *MatchEnd {
+	if x != nil {
+		if x, ok := x.Body.(*ServerMsg_MatchEnd); ok {
+			return x.MatchEnd
+		}
+	}
+	return nil
+}
+
 type isServerMsg_Body interface {
 	isServerMsg_Body()
 }
@@ -2425,6 +3219,26 @@ type ServerMsg_Traces struct {
 	Traces *Traces `protobuf:"bytes,17,opt,name=traces,proto3,oneof"`
 }
 
+type ServerMsg_Match struct {
+	Match *Match `protobuf:"bytes,18,opt,name=match,proto3,oneof"` // protocol 4 (S4)
+}
+
+type ServerMsg_MatchPeer struct {
+	MatchPeer *MatchPeer `protobuf:"bytes,19,opt,name=match_peer,json=matchPeer,proto3,oneof"`
+}
+
+type ServerMsg_MatchGo struct {
+	MatchGo *MatchGo `protobuf:"bytes,20,opt,name=match_go,json=matchGo,proto3,oneof"`
+}
+
+type ServerMsg_MoveIn struct {
+	MoveIn *MoveIn `protobuf:"bytes,21,opt,name=move_in,json=moveIn,proto3,oneof"`
+}
+
+type ServerMsg_MatchEnd struct {
+	MatchEnd *MatchEnd `protobuf:"bytes,22,opt,name=match_end,json=matchEnd,proto3,oneof"`
+}
+
 func (*ServerMsg_Welcome) isServerMsg_Body() {}
 
 func (*ServerMsg_Room) isServerMsg_Body() {}
@@ -2459,6 +3273,16 @@ func (*ServerMsg_Thanks) isServerMsg_Body() {}
 
 func (*ServerMsg_Traces) isServerMsg_Body() {}
 
+func (*ServerMsg_Match) isServerMsg_Body() {}
+
+func (*ServerMsg_MatchPeer) isServerMsg_Body() {}
+
+func (*ServerMsg_MatchGo) isServerMsg_Body() {}
+
+func (*ServerMsg_MoveIn) isServerMsg_Body() {}
+
+func (*ServerMsg_MatchEnd) isServerMsg_Body() {}
+
 type Welcome struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Protocol      uint32                 `protobuf:"varint,1,opt,name=protocol,proto3" json:"protocol,omitempty"`
@@ -2470,7 +3294,7 @@ type Welcome struct {
 
 func (x *Welcome) Reset() {
 	*x = Welcome{}
-	mi := &file_coop_proto_msgTypes[26]
+	mi := &file_coop_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2482,7 +3306,7 @@ func (x *Welcome) String() string {
 func (*Welcome) ProtoMessage() {}
 
 func (x *Welcome) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[26]
+	mi := &file_coop_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2495,7 +3319,7 @@ func (x *Welcome) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Welcome.ProtoReflect.Descriptor instead.
 func (*Welcome) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{26}
+	return file_coop_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *Welcome) GetProtocol() uint32 {
@@ -2533,7 +3357,7 @@ type Room struct {
 
 func (x *Room) Reset() {
 	*x = Room{}
-	mi := &file_coop_proto_msgTypes[27]
+	mi := &file_coop_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2545,7 +3369,7 @@ func (x *Room) String() string {
 func (*Room) ProtoMessage() {}
 
 func (x *Room) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[27]
+	mi := &file_coop_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2558,7 +3382,7 @@ func (x *Room) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Room.ProtoReflect.Descriptor instead.
 func (*Room) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{27}
+	return file_coop_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *Room) GetCity() uint32 {
@@ -2610,7 +3434,7 @@ type PeerJoin struct {
 
 func (x *PeerJoin) Reset() {
 	*x = PeerJoin{}
-	mi := &file_coop_proto_msgTypes[28]
+	mi := &file_coop_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2622,7 +3446,7 @@ func (x *PeerJoin) String() string {
 func (*PeerJoin) ProtoMessage() {}
 
 func (x *PeerJoin) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[28]
+	mi := &file_coop_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2635,7 +3459,7 @@ func (x *PeerJoin) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PeerJoin.ProtoReflect.Descriptor instead.
 func (*PeerJoin) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{28}
+	return file_coop_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *PeerJoin) GetSlot() uint32 {
@@ -2689,7 +3513,7 @@ type PeerLeave struct {
 
 func (x *PeerLeave) Reset() {
 	*x = PeerLeave{}
-	mi := &file_coop_proto_msgTypes[29]
+	mi := &file_coop_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2701,7 +3525,7 @@ func (x *PeerLeave) String() string {
 func (*PeerLeave) ProtoMessage() {}
 
 func (x *PeerLeave) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[29]
+	mi := &file_coop_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2714,7 +3538,7 @@ func (x *PeerLeave) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PeerLeave.ProtoReflect.Descriptor instead.
 func (*PeerLeave) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{29}
+	return file_coop_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *PeerLeave) GetSlot() uint32 {
@@ -2735,7 +3559,7 @@ type Poses struct {
 
 func (x *Poses) Reset() {
 	*x = Poses{}
-	mi := &file_coop_proto_msgTypes[30]
+	mi := &file_coop_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2747,7 +3571,7 @@ func (x *Poses) String() string {
 func (*Poses) ProtoMessage() {}
 
 func (x *Poses) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[30]
+	mi := &file_coop_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2760,7 +3584,7 @@ func (x *Poses) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Poses.ProtoReflect.Descriptor instead.
 func (*Poses) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{30}
+	return file_coop_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *Poses) GetServerMs() uint64 {
@@ -2787,7 +3611,7 @@ type PeerPose struct {
 
 func (x *PeerPose) Reset() {
 	*x = PeerPose{}
-	mi := &file_coop_proto_msgTypes[31]
+	mi := &file_coop_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2799,7 +3623,7 @@ func (x *PeerPose) String() string {
 func (*PeerPose) ProtoMessage() {}
 
 func (x *PeerPose) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[31]
+	mi := &file_coop_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2812,7 +3636,7 @@ func (x *PeerPose) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PeerPose.ProtoReflect.Descriptor instead.
 func (*PeerPose) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{31}
+	return file_coop_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *PeerPose) GetSlot() uint32 {
@@ -2839,7 +3663,7 @@ type Dots struct {
 
 func (x *Dots) Reset() {
 	*x = Dots{}
-	mi := &file_coop_proto_msgTypes[32]
+	mi := &file_coop_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2851,7 +3675,7 @@ func (x *Dots) String() string {
 func (*Dots) ProtoMessage() {}
 
 func (x *Dots) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[32]
+	mi := &file_coop_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2864,7 +3688,7 @@ func (x *Dots) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Dots.ProtoReflect.Descriptor instead.
 func (*Dots) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{32}
+	return file_coop_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *Dots) GetDots() []*Dot {
@@ -2885,7 +3709,7 @@ type Dot struct {
 
 func (x *Dot) Reset() {
 	*x = Dot{}
-	mi := &file_coop_proto_msgTypes[33]
+	mi := &file_coop_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2897,7 +3721,7 @@ func (x *Dot) String() string {
 func (*Dot) ProtoMessage() {}
 
 func (x *Dot) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[33]
+	mi := &file_coop_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2910,7 +3734,7 @@ func (x *Dot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Dot.ProtoReflect.Descriptor instead.
 func (*Dot) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{33}
+	return file_coop_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *Dot) GetSlot() uint32 {
@@ -2944,7 +3768,7 @@ type SignalIn struct {
 
 func (x *SignalIn) Reset() {
 	*x = SignalIn{}
-	mi := &file_coop_proto_msgTypes[34]
+	mi := &file_coop_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2956,7 +3780,7 @@ func (x *SignalIn) String() string {
 func (*SignalIn) ProtoMessage() {}
 
 func (x *SignalIn) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[34]
+	mi := &file_coop_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2969,7 +3793,7 @@ func (x *SignalIn) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignalIn.ProtoReflect.Descriptor instead.
 func (*SignalIn) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{34}
+	return file_coop_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *SignalIn) GetFrom() uint32 {
@@ -2996,7 +3820,7 @@ type Pong struct {
 
 func (x *Pong) Reset() {
 	*x = Pong{}
-	mi := &file_coop_proto_msgTypes[35]
+	mi := &file_coop_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3008,7 +3832,7 @@ func (x *Pong) String() string {
 func (*Pong) ProtoMessage() {}
 
 func (x *Pong) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[35]
+	mi := &file_coop_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3021,7 +3845,7 @@ func (x *Pong) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Pong.ProtoReflect.Descriptor instead.
 func (*Pong) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{35}
+	return file_coop_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *Pong) GetTMs() uint32 {
@@ -3047,7 +3871,7 @@ type Refused struct {
 
 func (x *Refused) Reset() {
 	*x = Refused{}
-	mi := &file_coop_proto_msgTypes[36]
+	mi := &file_coop_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3059,7 +3883,7 @@ func (x *Refused) String() string {
 func (*Refused) ProtoMessage() {}
 
 func (x *Refused) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[36]
+	mi := &file_coop_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3072,7 +3896,7 @@ func (x *Refused) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Refused.ProtoReflect.Descriptor instead.
 func (*Refused) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{36}
+	return file_coop_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *Refused) GetReason() RefuseReason {
@@ -3091,7 +3915,7 @@ type PartyCode struct {
 
 func (x *PartyCode) Reset() {
 	*x = PartyCode{}
-	mi := &file_coop_proto_msgTypes[37]
+	mi := &file_coop_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3103,7 +3927,7 @@ func (x *PartyCode) String() string {
 func (*PartyCode) ProtoMessage() {}
 
 func (x *PartyCode) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[37]
+	mi := &file_coop_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3116,7 +3940,7 @@ func (x *PartyCode) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartyCode.ProtoReflect.Descriptor instead.
 func (*PartyCode) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{37}
+	return file_coop_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *PartyCode) GetCode() []byte {
@@ -3135,7 +3959,7 @@ type NameSet struct {
 
 func (x *NameSet) Reset() {
 	*x = NameSet{}
-	mi := &file_coop_proto_msgTypes[38]
+	mi := &file_coop_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3147,7 +3971,7 @@ func (x *NameSet) String() string {
 func (*NameSet) ProtoMessage() {}
 
 func (x *NameSet) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[38]
+	mi := &file_coop_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3160,7 +3984,7 @@ func (x *NameSet) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NameSet.ProtoReflect.Descriptor instead.
 func (*NameSet) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{38}
+	return file_coop_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *NameSet) GetName() *Name {
@@ -3181,7 +4005,7 @@ type ContactOffer struct {
 
 func (x *ContactOffer) Reset() {
 	*x = ContactOffer{}
-	mi := &file_coop_proto_msgTypes[39]
+	mi := &file_coop_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3193,7 +4017,7 @@ func (x *ContactOffer) String() string {
 func (*ContactOffer) ProtoMessage() {}
 
 func (x *ContactOffer) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[39]
+	mi := &file_coop_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3206,7 +4030,7 @@ func (x *ContactOffer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContactOffer.ProtoReflect.Descriptor instead.
 func (*ContactOffer) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{39}
+	return file_coop_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *ContactOffer) GetFrom() uint32 {
@@ -3233,7 +4057,7 @@ type Contacts struct {
 
 func (x *Contacts) Reset() {
 	*x = Contacts{}
-	mi := &file_coop_proto_msgTypes[40]
+	mi := &file_coop_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3245,7 +4069,7 @@ func (x *Contacts) String() string {
 func (*Contacts) ProtoMessage() {}
 
 func (x *Contacts) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[40]
+	mi := &file_coop_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3258,7 +4082,7 @@ func (x *Contacts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Contacts.ProtoReflect.Descriptor instead.
 func (*Contacts) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{40}
+	return file_coop_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *Contacts) GetList() []*ContactInfo {
@@ -3284,7 +4108,7 @@ type ContactInfo struct {
 
 func (x *ContactInfo) Reset() {
 	*x = ContactInfo{}
-	mi := &file_coop_proto_msgTypes[41]
+	mi := &file_coop_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3296,7 +4120,7 @@ func (x *ContactInfo) String() string {
 func (*ContactInfo) ProtoMessage() {}
 
 func (x *ContactInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[41]
+	mi := &file_coop_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3309,7 +4133,7 @@ func (x *ContactInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContactInfo.ProtoReflect.Descriptor instead.
 func (*ContactInfo) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{41}
+	return file_coop_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ContactInfo) GetId() []byte {
@@ -3382,7 +4206,7 @@ type Best struct {
 
 func (x *Best) Reset() {
 	*x = Best{}
-	mi := &file_coop_proto_msgTypes[42]
+	mi := &file_coop_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3394,7 +4218,7 @@ func (x *Best) String() string {
 func (*Best) ProtoMessage() {}
 
 func (x *Best) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[42]
+	mi := &file_coop_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3407,7 +4231,7 @@ func (x *Best) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Best.ProtoReflect.Descriptor instead.
 func (*Best) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{42}
+	return file_coop_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *Best) GetId() []byte {
@@ -3457,7 +4281,7 @@ type SpotRecord struct {
 
 func (x *SpotRecord) Reset() {
 	*x = SpotRecord{}
-	mi := &file_coop_proto_msgTypes[43]
+	mi := &file_coop_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3469,7 +4293,7 @@ func (x *SpotRecord) String() string {
 func (*SpotRecord) ProtoMessage() {}
 
 func (x *SpotRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[43]
+	mi := &file_coop_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3482,7 +4306,7 @@ func (x *SpotRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SpotRecord.ProtoReflect.Descriptor instead.
 func (*SpotRecord) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{43}
+	return file_coop_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *SpotRecord) GetSpot() uint32 {
@@ -3519,7 +4343,7 @@ type Challenge struct {
 
 func (x *Challenge) Reset() {
 	*x = Challenge{}
-	mi := &file_coop_proto_msgTypes[44]
+	mi := &file_coop_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3531,7 +4355,7 @@ func (x *Challenge) String() string {
 func (*Challenge) ProtoMessage() {}
 
 func (x *Challenge) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[44]
+	mi := &file_coop_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3544,7 +4368,7 @@ func (x *Challenge) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Challenge.ProtoReflect.Descriptor instead.
 func (*Challenge) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{44}
+	return file_coop_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *Challenge) GetSpot() uint32 {
@@ -3586,7 +4410,7 @@ type Board struct {
 
 func (x *Board) Reset() {
 	*x = Board{}
-	mi := &file_coop_proto_msgTypes[45]
+	mi := &file_coop_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3598,7 +4422,7 @@ func (x *Board) String() string {
 func (*Board) ProtoMessage() {}
 
 func (x *Board) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[45]
+	mi := &file_coop_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3611,7 +4435,7 @@ func (x *Board) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Board.ProtoReflect.Descriptor instead.
 func (*Board) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{45}
+	return file_coop_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *Board) GetCity() uint32 {
@@ -3653,7 +4477,7 @@ type Note struct {
 
 func (x *Note) Reset() {
 	*x = Note{}
-	mi := &file_coop_proto_msgTypes[46]
+	mi := &file_coop_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3665,7 +4489,7 @@ func (x *Note) String() string {
 func (*Note) ProtoMessage() {}
 
 func (x *Note) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[46]
+	mi := &file_coop_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3678,7 +4502,7 @@ func (x *Note) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Note.ProtoReflect.Descriptor instead.
 func (*Note) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{46}
+	return file_coop_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *Note) GetNote() uint32 {
@@ -3760,7 +4584,7 @@ type Notes struct {
 
 func (x *Notes) Reset() {
 	*x = Notes{}
-	mi := &file_coop_proto_msgTypes[47]
+	mi := &file_coop_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3772,7 +4596,7 @@ func (x *Notes) String() string {
 func (*Notes) ProtoMessage() {}
 
 func (x *Notes) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[47]
+	mi := &file_coop_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3785,7 +4609,7 @@ func (x *Notes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Notes.ProtoReflect.Descriptor instead.
 func (*Notes) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{47}
+	return file_coop_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *Notes) GetList() []*Note {
@@ -3810,7 +4634,7 @@ type Thank struct {
 
 func (x *Thank) Reset() {
 	*x = Thank{}
-	mi := &file_coop_proto_msgTypes[48]
+	mi := &file_coop_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3822,7 +4646,7 @@ func (x *Thank) String() string {
 func (*Thank) ProtoMessage() {}
 
 func (x *Thank) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[48]
+	mi := &file_coop_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3835,7 +4659,7 @@ func (x *Thank) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Thank.ProtoReflect.Descriptor instead.
 func (*Thank) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{48}
+	return file_coop_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *Thank) GetNote() uint32 {
@@ -3882,7 +4706,7 @@ type Thanks struct {
 
 func (x *Thanks) Reset() {
 	*x = Thanks{}
-	mi := &file_coop_proto_msgTypes[49]
+	mi := &file_coop_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3894,7 +4718,7 @@ func (x *Thanks) String() string {
 func (*Thanks) ProtoMessage() {}
 
 func (x *Thanks) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[49]
+	mi := &file_coop_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3907,7 +4731,7 @@ func (x *Thanks) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Thanks.ProtoReflect.Descriptor instead.
 func (*Thanks) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{49}
+	return file_coop_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *Thanks) GetList() []*Thank {
@@ -3935,7 +4759,7 @@ type Trace struct {
 
 func (x *Trace) Reset() {
 	*x = Trace{}
-	mi := &file_coop_proto_msgTypes[50]
+	mi := &file_coop_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3947,7 +4771,7 @@ func (x *Trace) String() string {
 func (*Trace) ProtoMessage() {}
 
 func (x *Trace) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[50]
+	mi := &file_coop_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3960,7 +4784,7 @@ func (x *Trace) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Trace.ProtoReflect.Descriptor instead.
 func (*Trace) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{50}
+	return file_coop_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *Trace) GetId() []byte {
@@ -4035,7 +4859,7 @@ type Traces struct {
 
 func (x *Traces) Reset() {
 	*x = Traces{}
-	mi := &file_coop_proto_msgTypes[51]
+	mi := &file_coop_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4047,7 +4871,7 @@ func (x *Traces) String() string {
 func (*Traces) ProtoMessage() {}
 
 func (x *Traces) ProtoReflect() protoreflect.Message {
-	mi := &file_coop_proto_msgTypes[51]
+	mi := &file_coop_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4060,7 +4884,7 @@ func (x *Traces) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Traces.ProtoReflect.Descriptor instead.
 func (*Traces) Descriptor() ([]byte, []int) {
-	return file_coop_proto_rawDescGZIP(), []int{51}
+	return file_coop_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *Traces) GetList() []*Trace {
@@ -4070,12 +4894,412 @@ func (x *Traces) GetList() []*Trace {
 	return nil
 }
 
+// A match opened, or sent again after a reconnect (start_ms and moves tell where it is).
+type Match struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Match         uint32                 `protobuf:"varint,1,opt,name=match,proto3" json:"match,omitempty"`
+	Mode          MatchMode              `protobuf:"varint,2,opt,name=mode,proto3,enum=coop.MatchMode" json:"mode,omitempty"`
+	Spot          uint32                 `protobuf:"varint,3,opt,name=spot,proto3" json:"spot,omitempty"`
+	Game          uint32                 `protobuf:"varint,4,opt,name=game,proto3" json:"game,omitempty"` // catalog index of the spot's minigame
+	Seed          uint32                 `protobuf:"varint,5,opt,name=seed,proto3" json:"seed,omitempty"` // drawn by the server: the same task for both
+	Level         uint32                 `protobuf:"varint,6,opt,name=level,proto3" json:"level,omitempty"`
+	Seat          uint32                 `protobuf:"varint,7,opt,name=seat,proto3" json:"seat,omitempty"` // own seat: 1 host (who invited, rules side player), 2 guest (side ai)
+	Peer          []byte                 `protobuf:"bytes,8,opt,name=peer,proto3" json:"peer,omitempty"`  // 16 bytes, the other player
+	PeerName      *Name                  `protobuf:"bytes,9,opt,name=peer_name,json=peerName,proto3" json:"peer_name,omitempty"`
+	StartMs       uint64                 `protobuf:"varint,10,opt,name=start_ms,json=startMs,proto3" json:"start_ms,omitempty"`       // server time of the start, 0 = not started
+	Moves         []int32                `protobuf:"zigzag32,11,rep,packed,name=moves,proto3" json:"moves,omitempty"`                 // MATCH_TABLE: every move so far, each as its length then its numbers
+	PeerReady     bool                   `protobuf:"varint,12,opt,name=peer_ready,json=peerReady,proto3" json:"peer_ready,omitempty"` // the other is at the spot already
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Match) Reset() {
+	*x = Match{}
+	mi := &file_coop_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Match) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Match) ProtoMessage() {}
+
+func (x *Match) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Match.ProtoReflect.Descriptor instead.
+func (*Match) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *Match) GetMatch() uint32 {
+	if x != nil {
+		return x.Match
+	}
+	return 0
+}
+
+func (x *Match) GetMode() MatchMode {
+	if x != nil {
+		return x.Mode
+	}
+	return MatchMode_MATCH_VERSUS
+}
+
+func (x *Match) GetSpot() uint32 {
+	if x != nil {
+		return x.Spot
+	}
+	return 0
+}
+
+func (x *Match) GetGame() uint32 {
+	if x != nil {
+		return x.Game
+	}
+	return 0
+}
+
+func (x *Match) GetSeed() uint32 {
+	if x != nil {
+		return x.Seed
+	}
+	return 0
+}
+
+func (x *Match) GetLevel() uint32 {
+	if x != nil {
+		return x.Level
+	}
+	return 0
+}
+
+func (x *Match) GetSeat() uint32 {
+	if x != nil {
+		return x.Seat
+	}
+	return 0
+}
+
+func (x *Match) GetPeer() []byte {
+	if x != nil {
+		return x.Peer
+	}
+	return nil
+}
+
+func (x *Match) GetPeerName() *Name {
+	if x != nil {
+		return x.PeerName
+	}
+	return nil
+}
+
+func (x *Match) GetStartMs() uint64 {
+	if x != nil {
+		return x.StartMs
+	}
+	return 0
+}
+
+func (x *Match) GetMoves() []int32 {
+	if x != nil {
+		return x.Moves
+	}
+	return nil
+}
+
+func (x *Match) GetPeerReady() bool {
+	if x != nil {
+		return x.PeerReady
+	}
+	return false
+}
+
+type MatchPeer struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Match         uint32                 `protobuf:"varint,1,opt,name=match,proto3" json:"match,omitempty"`
+	State         PeerState              `protobuf:"varint,2,opt,name=state,proto3,enum=coop.PeerState" json:"state,omitempty"`
+	Step          uint32                 `protobuf:"varint,3,opt,name=step,proto3" json:"step,omitempty"`
+	Score         int32                  `protobuf:"zigzag32,4,opt,name=score,proto3" json:"score,omitempty"`
+	Stars         uint32                 `protobuf:"varint,5,opt,name=stars,proto3" json:"stars,omitempty"`
+	Ms            uint32                 `protobuf:"varint,6,opt,name=ms,proto3" json:"ms,omitempty"`
+	Aborted       bool                   `protobuf:"varint,7,opt,name=aborted,proto3" json:"aborted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MatchPeer) Reset() {
+	*x = MatchPeer{}
+	mi := &file_coop_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MatchPeer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MatchPeer) ProtoMessage() {}
+
+func (x *MatchPeer) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MatchPeer.ProtoReflect.Descriptor instead.
+func (*MatchPeer) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{60}
+}
+
+func (x *MatchPeer) GetMatch() uint32 {
+	if x != nil {
+		return x.Match
+	}
+	return 0
+}
+
+func (x *MatchPeer) GetState() PeerState {
+	if x != nil {
+		return x.State
+	}
+	return PeerState_PEER_NONE
+}
+
+func (x *MatchPeer) GetStep() uint32 {
+	if x != nil {
+		return x.Step
+	}
+	return 0
+}
+
+func (x *MatchPeer) GetScore() int32 {
+	if x != nil {
+		return x.Score
+	}
+	return 0
+}
+
+func (x *MatchPeer) GetStars() uint32 {
+	if x != nil {
+		return x.Stars
+	}
+	return 0
+}
+
+func (x *MatchPeer) GetMs() uint32 {
+	if x != nil {
+		return x.Ms
+	}
+	return 0
+}
+
+func (x *MatchPeer) GetAborted() bool {
+	if x != nil {
+		return x.Aborted
+	}
+	return false
+}
+
+// Both ready: start at start_ms (server time).
+type MatchGo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Match         uint32                 `protobuf:"varint,1,opt,name=match,proto3" json:"match,omitempty"`
+	StartMs       uint64                 `protobuf:"varint,2,opt,name=start_ms,json=startMs,proto3" json:"start_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MatchGo) Reset() {
+	*x = MatchGo{}
+	mi := &file_coop_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MatchGo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MatchGo) ProtoMessage() {}
+
+func (x *MatchGo) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MatchGo.ProtoReflect.Descriptor instead.
+func (*MatchGo) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *MatchGo) GetMatch() uint32 {
+	if x != nil {
+		return x.Match
+	}
+	return 0
+}
+
+func (x *MatchGo) GetStartMs() uint64 {
+	if x != nil {
+		return x.StartMs
+	}
+	return 0
+}
+
+// The other seat's move (answer with MoveAck).
+type MoveIn struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Match         uint32                 `protobuf:"varint,1,opt,name=match,proto3" json:"match,omitempty"`
+	Ply           uint32                 `protobuf:"varint,2,opt,name=ply,proto3" json:"ply,omitempty"`
+	A             []int32                `protobuf:"zigzag32,3,rep,packed,name=a,proto3" json:"a,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MoveIn) Reset() {
+	*x = MoveIn{}
+	mi := &file_coop_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MoveIn) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MoveIn) ProtoMessage() {}
+
+func (x *MoveIn) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MoveIn.ProtoReflect.Descriptor instead.
+func (*MoveIn) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *MoveIn) GetMatch() uint32 {
+	if x != nil {
+		return x.Match
+	}
+	return 0
+}
+
+func (x *MoveIn) GetPly() uint32 {
+	if x != nil {
+		return x.Ply
+	}
+	return 0
+}
+
+func (x *MoveIn) GetA() []int32 {
+	if x != nil {
+		return x.A
+	}
+	return nil
+}
+
+type MatchEnd struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Match         uint32                 `protobuf:"varint,1,opt,name=match,proto3" json:"match,omitempty"`
+	Reason        EndReason              `protobuf:"varint,2,opt,name=reason,proto3,enum=coop.EndReason" json:"reason,omitempty"`
+	Loser         uint32                 `protobuf:"varint,3,opt,name=loser,proto3" json:"loser,omitempty"` // seat, 0 = nobody
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MatchEnd) Reset() {
+	*x = MatchEnd{}
+	mi := &file_coop_proto_msgTypes[63]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MatchEnd) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MatchEnd) ProtoMessage() {}
+
+func (x *MatchEnd) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[63]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MatchEnd.ProtoReflect.Descriptor instead.
+func (*MatchEnd) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{63}
+}
+
+func (x *MatchEnd) GetMatch() uint32 {
+	if x != nil {
+		return x.Match
+	}
+	return 0
+}
+
+func (x *MatchEnd) GetReason() EndReason {
+	if x != nil {
+		return x.Reason
+	}
+	return EndReason_END_NONE
+}
+
+func (x *MatchEnd) GetLoser() uint32 {
+	if x != nil {
+		return x.Loser
+	}
+	return 0
+}
+
 var File_coop_proto protoreflect.FileDescriptor
 
 const file_coop_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
-	"coop.proto\x12\x04coop\"\xca\a\n" +
+	"coop.proto\x12\x04coop\"\xa1\n" +
+	"\n" +
 	"\tClientMsg\x12#\n" +
 	"\x05hello\x18\x01 \x01(\v2\v.coop.HelloH\x00R\x05hello\x12 \n" +
 	"\x04join\x18\x02 \x01(\v2\n" +
@@ -4108,7 +5332,18 @@ const file_coop_proto_rawDesc = "" +
 	"\n" +
 	"traces_get\x18\x15 \x01(\v2\x0f.coop.TracesGetH\x00R\ttracesGet\x123\n" +
 	"\vtrace_clear\x18\x16 \x01(\v2\x10.coop.TraceClearH\x00R\n" +
-	"traceClearB\x06\n" +
+	"traceClear\x12-\n" +
+	"\tmatch_new\x18\x17 \x01(\v2\x0e.coop.MatchNewH\x00R\bmatchNew\x123\n" +
+	"\vmatch_ready\x18\x18 \x01(\v2\x10.coop.MatchReadyH\x00R\n" +
+	"matchReady\x12<\n" +
+	"\x0ematch_progress\x18\x19 \x01(\v2\x13.coop.MatchProgressH\x00R\rmatchProgress\x120\n" +
+	"\n" +
+	"match_done\x18\x1a \x01(\v2\x0f.coop.MatchDoneH\x00R\tmatchDone\x123\n" +
+	"\vmatch_leave\x18\x1b \x01(\v2\x10.coop.MatchLeaveH\x00R\n" +
+	"matchLeave\x12 \n" +
+	"\x04move\x18\x1c \x01(\v2\n" +
+	".coop.MoveH\x00R\x04move\x12*\n" +
+	"\bmove_ack\x18\x1d \x01(\v2\r.coop.MoveAckH\x00R\amoveAckB\x06\n" +
 	"\x04body\"\x85\x01\n" +
 	"\x05Hello\x12\x1a\n" +
 	"\bprotocol\x18\x01 \x01(\rR\bprotocol\x12\x0e\n" +
@@ -4137,11 +5372,12 @@ const file_coop_proto_rawDesc = "" +
 	"\x03car\x18\x01 \x01(\rR\x03car\x12\x14\n" +
 	"\x05paint\x18\x02 \x01(\rR\x05paint\x12\x16\n" +
 	"\x06wheels\x18\x03 \x01(\rR\x06wheels\x12\x14\n" +
-	"\x05decal\x18\x04 \x01(\rR\x05decal\"a\n" +
+	"\x05decal\x18\x04 \x01(\rR\x05decal\"\x86\x01\n" +
 	"\x06Signal\x12$\n" +
 	"\x04kind\x18\x01 \x01(\x0e2\x10.coop.SignalKindR\x04kind\x12\x0e\n" +
 	"\x02to\x18\x02 \x01(\rR\x02to\x12!\n" +
-	"\x05thing\x18\x03 \x01(\v2\v.coop.ThingR\x05thing\"B\n" +
+	"\x05thing\x18\x03 \x01(\v2\v.coop.ThingR\x05thing\x12#\n" +
+	"\x04mode\x18\x04 \x01(\x0e2\x0f.coop.MatchModeR\x04mode\"B\n" +
 	"\x05Thing\x12#\n" +
 	"\x04kind\x18\x01 \x01(\x0e2\x0f.coop.ThingKindR\x04kind\x12\x14\n" +
 	"\x05index\x18\x02 \x01(\rR\x05index\"\x19\n" +
@@ -4195,7 +5431,40 @@ const file_coop_proto_rawDesc = "" +
 	"\x01d\x18\x06 \x03(\x11R\x01d\"\v\n" +
 	"\tTracesGet\"\f\n" +
 	"\n" +
-	"TraceClear\"\xe0\x05\n" +
+	"TraceClear\"i\n" +
+	"\bMatchNew\x12\x0e\n" +
+	"\x02to\x18\x01 \x01(\rR\x02to\x12#\n" +
+	"\x04mode\x18\x02 \x01(\x0e2\x0f.coop.MatchModeR\x04mode\x12\x12\n" +
+	"\x04spot\x18\x03 \x01(\rR\x04spot\x12\x14\n" +
+	"\x05level\x18\x04 \x01(\rR\x05level\"2\n" +
+	"\n" +
+	"MatchReady\x12\x14\n" +
+	"\x05match\x18\x01 \x01(\rR\x05match\x12\x0e\n" +
+	"\x02fp\x18\x02 \x01(\rR\x02fp\"O\n" +
+	"\rMatchProgress\x12\x14\n" +
+	"\x05match\x18\x01 \x01(\rR\x05match\x12\x12\n" +
+	"\x04step\x18\x02 \x01(\rR\x04step\x12\x14\n" +
+	"\x05score\x18\x03 \x01(\x11R\x05score\"w\n" +
+	"\tMatchDone\x12\x14\n" +
+	"\x05match\x18\x01 \x01(\rR\x05match\x12\x14\n" +
+	"\x05stars\x18\x02 \x01(\rR\x05stars\x12\x14\n" +
+	"\x05score\x18\x03 \x01(\x11R\x05score\x12\x0e\n" +
+	"\x02ms\x18\x04 \x01(\rR\x02ms\x12\x18\n" +
+	"\aaborted\x18\x05 \x01(\bR\aaborted\"\"\n" +
+	"\n" +
+	"MatchLeave\x12\x14\n" +
+	"\x05match\x18\x01 \x01(\rR\x05match\"`\n" +
+	"\x04Move\x12\x14\n" +
+	"\x05match\x18\x01 \x01(\rR\x05match\x12\x10\n" +
+	"\x03ply\x18\x02 \x01(\rR\x03ply\x12\f\n" +
+	"\x01a\x18\x03 \x03(\x11R\x01a\x12\x0e\n" +
+	"\x02fp\x18\x04 \x01(\rR\x02fp\x12\x12\n" +
+	"\x04next\x18\x05 \x01(\rR\x04next\"U\n" +
+	"\aMoveAck\x12\x14\n" +
+	"\x05match\x18\x01 \x01(\rR\x05match\x12\x10\n" +
+	"\x03ply\x18\x02 \x01(\rR\x03ply\x12\x0e\n" +
+	"\x02fp\x18\x03 \x01(\rR\x02fp\x12\x12\n" +
+	"\x04next\x18\x04 \x01(\rR\x04next\"\xbb\a\n" +
 	"\tServerMsg\x12)\n" +
 	"\awelcome\x18\x01 \x01(\v2\r.coop.WelcomeH\x00R\awelcome\x12 \n" +
 	"\x04room\x18\x02 \x01(\v2\n" +
@@ -4219,7 +5488,13 @@ const file_coop_proto_rawDesc = "" +
 	"\x05board\x18\x0e \x01(\v2\v.coop.BoardH\x00R\x05board\x12#\n" +
 	"\x05notes\x18\x0f \x01(\v2\v.coop.NotesH\x00R\x05notes\x12&\n" +
 	"\x06thanks\x18\x10 \x01(\v2\f.coop.ThanksH\x00R\x06thanks\x12&\n" +
-	"\x06traces\x18\x11 \x01(\v2\f.coop.TracesH\x00R\x06tracesB\x06\n" +
+	"\x06traces\x18\x11 \x01(\v2\f.coop.TracesH\x00R\x06traces\x12#\n" +
+	"\x05match\x18\x12 \x01(\v2\v.coop.MatchH\x00R\x05match\x120\n" +
+	"\n" +
+	"match_peer\x18\x13 \x01(\v2\x0f.coop.MatchPeerH\x00R\tmatchPeer\x12*\n" +
+	"\bmatch_go\x18\x14 \x01(\v2\r.coop.MatchGoH\x00R\amatchGo\x12'\n" +
+	"\amove_in\x18\x15 \x01(\v2\f.coop.MoveInH\x00R\x06moveIn\x12-\n" +
+	"\tmatch_end\x18\x16 \x01(\v2\x0e.coop.MatchEndH\x00R\bmatchEndB\x06\n" +
 	"\x04body\"b\n" +
 	"\aWelcome\x12\x1a\n" +
 	"\bprotocol\x18\x01 \x01(\rR\bprotocol\x12\x1b\n" +
@@ -4348,7 +5623,42 @@ const file_coop_proto_rawDesc = "" +
 	"\x05layer\x18\b \x01(\x11R\x05layer\x12\f\n" +
 	"\x01d\x18\t \x03(\x11R\x01d\")\n" +
 	"\x06Traces\x12\x1f\n" +
-	"\x04list\x18\x01 \x03(\v2\v.coop.TraceR\x04list*q\n" +
+	"\x04list\x18\x01 \x03(\v2\v.coop.TraceR\x04list\"\xb5\x02\n" +
+	"\x05Match\x12\x14\n" +
+	"\x05match\x18\x01 \x01(\rR\x05match\x12#\n" +
+	"\x04mode\x18\x02 \x01(\x0e2\x0f.coop.MatchModeR\x04mode\x12\x12\n" +
+	"\x04spot\x18\x03 \x01(\rR\x04spot\x12\x12\n" +
+	"\x04game\x18\x04 \x01(\rR\x04game\x12\x12\n" +
+	"\x04seed\x18\x05 \x01(\rR\x04seed\x12\x14\n" +
+	"\x05level\x18\x06 \x01(\rR\x05level\x12\x12\n" +
+	"\x04seat\x18\a \x01(\rR\x04seat\x12\x12\n" +
+	"\x04peer\x18\b \x01(\fR\x04peer\x12'\n" +
+	"\tpeer_name\x18\t \x01(\v2\n" +
+	".coop.NameR\bpeerName\x12\x19\n" +
+	"\bstart_ms\x18\n" +
+	" \x01(\x04R\astartMs\x12\x14\n" +
+	"\x05moves\x18\v \x03(\x11R\x05moves\x12\x1d\n" +
+	"\n" +
+	"peer_ready\x18\f \x01(\bR\tpeerReady\"\xb2\x01\n" +
+	"\tMatchPeer\x12\x14\n" +
+	"\x05match\x18\x01 \x01(\rR\x05match\x12%\n" +
+	"\x05state\x18\x02 \x01(\x0e2\x0f.coop.PeerStateR\x05state\x12\x12\n" +
+	"\x04step\x18\x03 \x01(\rR\x04step\x12\x14\n" +
+	"\x05score\x18\x04 \x01(\x11R\x05score\x12\x14\n" +
+	"\x05stars\x18\x05 \x01(\rR\x05stars\x12\x0e\n" +
+	"\x02ms\x18\x06 \x01(\rR\x02ms\x12\x18\n" +
+	"\aaborted\x18\a \x01(\bR\aaborted\":\n" +
+	"\aMatchGo\x12\x14\n" +
+	"\x05match\x18\x01 \x01(\rR\x05match\x12\x19\n" +
+	"\bstart_ms\x18\x02 \x01(\x04R\astartMs\">\n" +
+	"\x06MoveIn\x12\x14\n" +
+	"\x05match\x18\x01 \x01(\rR\x05match\x12\x10\n" +
+	"\x03ply\x18\x02 \x01(\rR\x03ply\x12\f\n" +
+	"\x01a\x18\x03 \x03(\x11R\x01a\"_\n" +
+	"\bMatchEnd\x12\x14\n" +
+	"\x05match\x18\x01 \x01(\rR\x05match\x12'\n" +
+	"\x06reason\x18\x02 \x01(\x0e2\x0f.coop.EndReasonR\x06reason\x12\x14\n" +
+	"\x05loser\x18\x03 \x01(\rR\x05loser*q\n" +
 	"\bPoseFlag\x12\x12\n" +
 	"\x0ePOSE_FLAG_NONE\x10\x00\x12\x12\n" +
 	"\x0ePOSE_FLAG_JUMP\x10\x01\x12\x12\n" +
@@ -4400,7 +5710,12 @@ const file_coop_proto_rawDesc = "" +
 	"\tNOTE_GAME\x10\x14\x12\x11\n" +
 	"\rNOTE_LANDMARK\x10\x15\x12\x0e\n" +
 	"\n" +
-	"NOTE_PHOTO\x10\x16*\x91\x01\n" +
+	"NOTE_PHOTO\x10\x16*>\n" +
+	"\tMatchMode\x12\x10\n" +
+	"\fMATCH_VERSUS\x10\x00\x12\x0e\n" +
+	"\n" +
+	"MATCH_TEAM\x10\x01\x12\x0f\n" +
+	"\vMATCH_TABLE\x10\x02*\x91\x01\n" +
 	"\fRefuseReason\x12\x0f\n" +
 	"\vREFUSE_NONE\x10\x00\x12\x11\n" +
 	"\rREFUSE_UPDATE\x10\x01\x12\x12\n" +
@@ -4408,7 +5723,24 @@ const file_coop_proto_rawDesc = "" +
 	"\x10REFUSE_BAD_HELLO\x10\x03\x12\x0f\n" +
 	"\vREFUSE_FULL\x10\x04\x12\x0f\n" +
 	"\vREFUSE_RATE\x10\x05\x12\x11\n" +
-	"\rREFUSE_RENAME\x10\x06B\x12Z\x10coop/internal/pbb\x06proto3"
+	"\rREFUSE_RENAME\x10\x06*j\n" +
+	"\tPeerState\x12\r\n" +
+	"\tPEER_NONE\x10\x00\x12\x0e\n" +
+	"\n" +
+	"PEER_READY\x10\x01\x12\x11\n" +
+	"\rPEER_PROGRESS\x10\x02\x12\r\n" +
+	"\tPEER_DONE\x10\x03\x12\r\n" +
+	"\tPEER_AWAY\x10\x04\x12\r\n" +
+	"\tPEER_BACK\x10\x05*\x8c\x01\n" +
+	"\tEndReason\x12\f\n" +
+	"\bEND_NONE\x10\x00\x12\f\n" +
+	"\bEND_DONE\x10\x01\x12\f\n" +
+	"\bEND_LEFT\x10\x02\x12\x0f\n" +
+	"\vEND_EXPIRED\x10\x03\x12\x10\n" +
+	"\fEND_MISMATCH\x10\x04\x12\x0f\n" +
+	"\vEND_TIMEOUT\x10\x05\x12\x0f\n" +
+	"\vEND_FORFEIT\x10\x06\x12\x10\n" +
+	"\fEND_REPLACED\x10\aB\x12Z\x10coop/internal/pbb\x06proto3"
 
 var (
 	file_coop_proto_rawDescOnce sync.Once
@@ -4422,150 +5754,183 @@ func file_coop_proto_rawDescGZIP() []byte {
 	return file_coop_proto_rawDescData
 }
 
-var file_coop_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
-var file_coop_proto_msgTypes = make([]protoimpl.MessageInfo, 52)
+var file_coop_proto_enumTypes = make([]protoimpl.EnumInfo, 9)
+var file_coop_proto_msgTypes = make([]protoimpl.MessageInfo, 64)
 var file_coop_proto_goTypes = []any{
-	(PoseFlag)(0),        // 0: coop.PoseFlag
-	(Status)(0),          // 1: coop.Status
-	(ThingKind)(0),       // 2: coop.ThingKind
-	(SignalKind)(0),      // 3: coop.SignalKind
-	(NoteKind)(0),        // 4: coop.NoteKind
-	(RefuseReason)(0),    // 5: coop.RefuseReason
-	(*ClientMsg)(nil),    // 6: coop.ClientMsg
-	(*Hello)(nil),        // 7: coop.Hello
-	(*Join)(nil),         // 8: coop.Join
-	(*Pose)(nil),         // 9: coop.Pose
-	(*Look)(nil),         // 10: coop.Look
-	(*Signal)(nil),       // 11: coop.Signal
-	(*Thing)(nil),        // 12: coop.Thing
-	(*Ping)(nil),         // 13: coop.Ping
-	(*Block)(nil),        // 14: coop.Block
-	(*PartyNew)(nil),     // 15: coop.PartyNew
-	(*Rename)(nil),       // 16: coop.Rename
-	(*Name)(nil),         // 17: coop.Name
-	(*Contact)(nil),      // 18: coop.Contact
-	(*ContactsGet)(nil),  // 19: coop.ContactsGet
-	(*PartyLeave)(nil),   // 20: coop.PartyLeave
-	(*Where)(nil),        // 21: coop.Where
-	(*Result)(nil),       // 22: coop.Result
-	(*BoardGet)(nil),     // 23: coop.BoardGet
-	(*NotePut)(nil),      // 24: coop.NotePut
-	(*NotesGet)(nil),     // 25: coop.NotesGet
-	(*NoteThank)(nil),    // 26: coop.NoteThank
-	(*NoteDel)(nil),      // 27: coop.NoteDel
-	(*TracePart)(nil),    // 28: coop.TracePart
-	(*TracesGet)(nil),    // 29: coop.TracesGet
-	(*TraceClear)(nil),   // 30: coop.TraceClear
-	(*ServerMsg)(nil),    // 31: coop.ServerMsg
-	(*Welcome)(nil),      // 32: coop.Welcome
-	(*Room)(nil),         // 33: coop.Room
-	(*PeerJoin)(nil),     // 34: coop.PeerJoin
-	(*PeerLeave)(nil),    // 35: coop.PeerLeave
-	(*Poses)(nil),        // 36: coop.Poses
-	(*PeerPose)(nil),     // 37: coop.PeerPose
-	(*Dots)(nil),         // 38: coop.Dots
-	(*Dot)(nil),          // 39: coop.Dot
-	(*SignalIn)(nil),     // 40: coop.SignalIn
-	(*Pong)(nil),         // 41: coop.Pong
-	(*Refused)(nil),      // 42: coop.Refused
-	(*PartyCode)(nil),    // 43: coop.PartyCode
-	(*NameSet)(nil),      // 44: coop.NameSet
-	(*ContactOffer)(nil), // 45: coop.ContactOffer
-	(*Contacts)(nil),     // 46: coop.Contacts
-	(*ContactInfo)(nil),  // 47: coop.ContactInfo
-	(*Best)(nil),         // 48: coop.Best
-	(*SpotRecord)(nil),   // 49: coop.SpotRecord
-	(*Challenge)(nil),    // 50: coop.Challenge
-	(*Board)(nil),        // 51: coop.Board
-	(*Note)(nil),         // 52: coop.Note
-	(*Notes)(nil),        // 53: coop.Notes
-	(*Thank)(nil),        // 54: coop.Thank
-	(*Thanks)(nil),       // 55: coop.Thanks
-	(*Trace)(nil),        // 56: coop.Trace
-	(*Traces)(nil),       // 57: coop.Traces
+	(PoseFlag)(0),         // 0: coop.PoseFlag
+	(Status)(0),           // 1: coop.Status
+	(ThingKind)(0),        // 2: coop.ThingKind
+	(SignalKind)(0),       // 3: coop.SignalKind
+	(NoteKind)(0),         // 4: coop.NoteKind
+	(MatchMode)(0),        // 5: coop.MatchMode
+	(RefuseReason)(0),     // 6: coop.RefuseReason
+	(PeerState)(0),        // 7: coop.PeerState
+	(EndReason)(0),        // 8: coop.EndReason
+	(*ClientMsg)(nil),     // 9: coop.ClientMsg
+	(*Hello)(nil),         // 10: coop.Hello
+	(*Join)(nil),          // 11: coop.Join
+	(*Pose)(nil),          // 12: coop.Pose
+	(*Look)(nil),          // 13: coop.Look
+	(*Signal)(nil),        // 14: coop.Signal
+	(*Thing)(nil),         // 15: coop.Thing
+	(*Ping)(nil),          // 16: coop.Ping
+	(*Block)(nil),         // 17: coop.Block
+	(*PartyNew)(nil),      // 18: coop.PartyNew
+	(*Rename)(nil),        // 19: coop.Rename
+	(*Name)(nil),          // 20: coop.Name
+	(*Contact)(nil),       // 21: coop.Contact
+	(*ContactsGet)(nil),   // 22: coop.ContactsGet
+	(*PartyLeave)(nil),    // 23: coop.PartyLeave
+	(*Where)(nil),         // 24: coop.Where
+	(*Result)(nil),        // 25: coop.Result
+	(*BoardGet)(nil),      // 26: coop.BoardGet
+	(*NotePut)(nil),       // 27: coop.NotePut
+	(*NotesGet)(nil),      // 28: coop.NotesGet
+	(*NoteThank)(nil),     // 29: coop.NoteThank
+	(*NoteDel)(nil),       // 30: coop.NoteDel
+	(*TracePart)(nil),     // 31: coop.TracePart
+	(*TracesGet)(nil),     // 32: coop.TracesGet
+	(*TraceClear)(nil),    // 33: coop.TraceClear
+	(*MatchNew)(nil),      // 34: coop.MatchNew
+	(*MatchReady)(nil),    // 35: coop.MatchReady
+	(*MatchProgress)(nil), // 36: coop.MatchProgress
+	(*MatchDone)(nil),     // 37: coop.MatchDone
+	(*MatchLeave)(nil),    // 38: coop.MatchLeave
+	(*Move)(nil),          // 39: coop.Move
+	(*MoveAck)(nil),       // 40: coop.MoveAck
+	(*ServerMsg)(nil),     // 41: coop.ServerMsg
+	(*Welcome)(nil),       // 42: coop.Welcome
+	(*Room)(nil),          // 43: coop.Room
+	(*PeerJoin)(nil),      // 44: coop.PeerJoin
+	(*PeerLeave)(nil),     // 45: coop.PeerLeave
+	(*Poses)(nil),         // 46: coop.Poses
+	(*PeerPose)(nil),      // 47: coop.PeerPose
+	(*Dots)(nil),          // 48: coop.Dots
+	(*Dot)(nil),           // 49: coop.Dot
+	(*SignalIn)(nil),      // 50: coop.SignalIn
+	(*Pong)(nil),          // 51: coop.Pong
+	(*Refused)(nil),       // 52: coop.Refused
+	(*PartyCode)(nil),     // 53: coop.PartyCode
+	(*NameSet)(nil),       // 54: coop.NameSet
+	(*ContactOffer)(nil),  // 55: coop.ContactOffer
+	(*Contacts)(nil),      // 56: coop.Contacts
+	(*ContactInfo)(nil),   // 57: coop.ContactInfo
+	(*Best)(nil),          // 58: coop.Best
+	(*SpotRecord)(nil),    // 59: coop.SpotRecord
+	(*Challenge)(nil),     // 60: coop.Challenge
+	(*Board)(nil),         // 61: coop.Board
+	(*Note)(nil),          // 62: coop.Note
+	(*Notes)(nil),         // 63: coop.Notes
+	(*Thank)(nil),         // 64: coop.Thank
+	(*Thanks)(nil),        // 65: coop.Thanks
+	(*Trace)(nil),         // 66: coop.Trace
+	(*Traces)(nil),        // 67: coop.Traces
+	(*Match)(nil),         // 68: coop.Match
+	(*MatchPeer)(nil),     // 69: coop.MatchPeer
+	(*MatchGo)(nil),       // 70: coop.MatchGo
+	(*MoveIn)(nil),        // 71: coop.MoveIn
+	(*MatchEnd)(nil),      // 72: coop.MatchEnd
 }
 var file_coop_proto_depIdxs = []int32{
-	7,  // 0: coop.ClientMsg.hello:type_name -> coop.Hello
-	8,  // 1: coop.ClientMsg.join:type_name -> coop.Join
-	9,  // 2: coop.ClientMsg.pose:type_name -> coop.Pose
-	10, // 3: coop.ClientMsg.look:type_name -> coop.Look
-	11, // 4: coop.ClientMsg.signal:type_name -> coop.Signal
-	13, // 5: coop.ClientMsg.ping:type_name -> coop.Ping
-	14, // 6: coop.ClientMsg.block:type_name -> coop.Block
-	15, // 7: coop.ClientMsg.party_new:type_name -> coop.PartyNew
-	16, // 8: coop.ClientMsg.rename:type_name -> coop.Rename
-	18, // 9: coop.ClientMsg.contact:type_name -> coop.Contact
-	19, // 10: coop.ClientMsg.contacts_get:type_name -> coop.ContactsGet
-	20, // 11: coop.ClientMsg.party_leave:type_name -> coop.PartyLeave
-	21, // 12: coop.ClientMsg.where:type_name -> coop.Where
-	22, // 13: coop.ClientMsg.result:type_name -> coop.Result
-	23, // 14: coop.ClientMsg.board_get:type_name -> coop.BoardGet
-	24, // 15: coop.ClientMsg.note_put:type_name -> coop.NotePut
-	25, // 16: coop.ClientMsg.notes_get:type_name -> coop.NotesGet
-	26, // 17: coop.ClientMsg.note_thank:type_name -> coop.NoteThank
-	27, // 18: coop.ClientMsg.note_del:type_name -> coop.NoteDel
-	28, // 19: coop.ClientMsg.trace_part:type_name -> coop.TracePart
-	29, // 20: coop.ClientMsg.traces_get:type_name -> coop.TracesGet
-	30, // 21: coop.ClientMsg.trace_clear:type_name -> coop.TraceClear
-	17, // 22: coop.Hello.name:type_name -> coop.Name
-	10, // 23: coop.Hello.look:type_name -> coop.Look
-	1,  // 24: coop.Pose.status:type_name -> coop.Status
-	3,  // 25: coop.Signal.kind:type_name -> coop.SignalKind
-	12, // 26: coop.Signal.thing:type_name -> coop.Thing
-	2,  // 27: coop.Thing.kind:type_name -> coop.ThingKind
-	17, // 28: coop.Rename.name:type_name -> coop.Name
-	4,  // 29: coop.NotePut.kind:type_name -> coop.NoteKind
-	12, // 30: coop.NotePut.thing:type_name -> coop.Thing
-	32, // 31: coop.ServerMsg.welcome:type_name -> coop.Welcome
-	33, // 32: coop.ServerMsg.room:type_name -> coop.Room
-	34, // 33: coop.ServerMsg.peer_join:type_name -> coop.PeerJoin
-	35, // 34: coop.ServerMsg.peer_leave:type_name -> coop.PeerLeave
-	36, // 35: coop.ServerMsg.poses:type_name -> coop.Poses
-	38, // 36: coop.ServerMsg.dots:type_name -> coop.Dots
-	40, // 37: coop.ServerMsg.signal:type_name -> coop.SignalIn
-	41, // 38: coop.ServerMsg.pong:type_name -> coop.Pong
-	42, // 39: coop.ServerMsg.refused:type_name -> coop.Refused
-	43, // 40: coop.ServerMsg.party_code:type_name -> coop.PartyCode
-	44, // 41: coop.ServerMsg.name_set:type_name -> coop.NameSet
-	45, // 42: coop.ServerMsg.contact_offer:type_name -> coop.ContactOffer
-	46, // 43: coop.ServerMsg.contacts:type_name -> coop.Contacts
-	51, // 44: coop.ServerMsg.board:type_name -> coop.Board
-	53, // 45: coop.ServerMsg.notes:type_name -> coop.Notes
-	55, // 46: coop.ServerMsg.thanks:type_name -> coop.Thanks
-	57, // 47: coop.ServerMsg.traces:type_name -> coop.Traces
-	17, // 48: coop.Welcome.name:type_name -> coop.Name
-	34, // 49: coop.Room.peers:type_name -> coop.PeerJoin
-	17, // 50: coop.PeerJoin.name:type_name -> coop.Name
-	10, // 51: coop.PeerJoin.look:type_name -> coop.Look
-	37, // 52: coop.Poses.poses:type_name -> coop.PeerPose
-	9,  // 53: coop.PeerPose.pose:type_name -> coop.Pose
-	39, // 54: coop.Dots.dots:type_name -> coop.Dot
-	11, // 55: coop.SignalIn.signal:type_name -> coop.Signal
-	5,  // 56: coop.Refused.reason:type_name -> coop.RefuseReason
-	17, // 57: coop.NameSet.name:type_name -> coop.Name
-	47, // 58: coop.Contacts.list:type_name -> coop.ContactInfo
-	17, // 59: coop.ContactInfo.name:type_name -> coop.Name
-	17, // 60: coop.Best.name:type_name -> coop.Name
-	48, // 61: coop.SpotRecord.day:type_name -> coop.Best
-	48, // 62: coop.SpotRecord.all:type_name -> coop.Best
-	48, // 63: coop.Challenge.best:type_name -> coop.Best
-	49, // 64: coop.Board.records:type_name -> coop.SpotRecord
-	50, // 65: coop.Board.challenges:type_name -> coop.Challenge
-	17, // 66: coop.Note.name:type_name -> coop.Name
-	4,  // 67: coop.Note.kind:type_name -> coop.NoteKind
-	12, // 68: coop.Note.thing:type_name -> coop.Thing
-	52, // 69: coop.Notes.list:type_name -> coop.Note
-	17, // 70: coop.Thank.name:type_name -> coop.Name
-	4,  // 71: coop.Thank.kind:type_name -> coop.NoteKind
-	54, // 72: coop.Thanks.list:type_name -> coop.Thank
-	17, // 73: coop.Trace.name:type_name -> coop.Name
-	10, // 74: coop.Trace.look:type_name -> coop.Look
-	56, // 75: coop.Traces.list:type_name -> coop.Trace
-	76, // [76:76] is the sub-list for method output_type
-	76, // [76:76] is the sub-list for method input_type
-	76, // [76:76] is the sub-list for extension type_name
-	76, // [76:76] is the sub-list for extension extendee
-	0,  // [0:76] is the sub-list for field type_name
+	10, // 0: coop.ClientMsg.hello:type_name -> coop.Hello
+	11, // 1: coop.ClientMsg.join:type_name -> coop.Join
+	12, // 2: coop.ClientMsg.pose:type_name -> coop.Pose
+	13, // 3: coop.ClientMsg.look:type_name -> coop.Look
+	14, // 4: coop.ClientMsg.signal:type_name -> coop.Signal
+	16, // 5: coop.ClientMsg.ping:type_name -> coop.Ping
+	17, // 6: coop.ClientMsg.block:type_name -> coop.Block
+	18, // 7: coop.ClientMsg.party_new:type_name -> coop.PartyNew
+	19, // 8: coop.ClientMsg.rename:type_name -> coop.Rename
+	21, // 9: coop.ClientMsg.contact:type_name -> coop.Contact
+	22, // 10: coop.ClientMsg.contacts_get:type_name -> coop.ContactsGet
+	23, // 11: coop.ClientMsg.party_leave:type_name -> coop.PartyLeave
+	24, // 12: coop.ClientMsg.where:type_name -> coop.Where
+	25, // 13: coop.ClientMsg.result:type_name -> coop.Result
+	26, // 14: coop.ClientMsg.board_get:type_name -> coop.BoardGet
+	27, // 15: coop.ClientMsg.note_put:type_name -> coop.NotePut
+	28, // 16: coop.ClientMsg.notes_get:type_name -> coop.NotesGet
+	29, // 17: coop.ClientMsg.note_thank:type_name -> coop.NoteThank
+	30, // 18: coop.ClientMsg.note_del:type_name -> coop.NoteDel
+	31, // 19: coop.ClientMsg.trace_part:type_name -> coop.TracePart
+	32, // 20: coop.ClientMsg.traces_get:type_name -> coop.TracesGet
+	33, // 21: coop.ClientMsg.trace_clear:type_name -> coop.TraceClear
+	34, // 22: coop.ClientMsg.match_new:type_name -> coop.MatchNew
+	35, // 23: coop.ClientMsg.match_ready:type_name -> coop.MatchReady
+	36, // 24: coop.ClientMsg.match_progress:type_name -> coop.MatchProgress
+	37, // 25: coop.ClientMsg.match_done:type_name -> coop.MatchDone
+	38, // 26: coop.ClientMsg.match_leave:type_name -> coop.MatchLeave
+	39, // 27: coop.ClientMsg.move:type_name -> coop.Move
+	40, // 28: coop.ClientMsg.move_ack:type_name -> coop.MoveAck
+	20, // 29: coop.Hello.name:type_name -> coop.Name
+	13, // 30: coop.Hello.look:type_name -> coop.Look
+	1,  // 31: coop.Pose.status:type_name -> coop.Status
+	3,  // 32: coop.Signal.kind:type_name -> coop.SignalKind
+	15, // 33: coop.Signal.thing:type_name -> coop.Thing
+	5,  // 34: coop.Signal.mode:type_name -> coop.MatchMode
+	2,  // 35: coop.Thing.kind:type_name -> coop.ThingKind
+	20, // 36: coop.Rename.name:type_name -> coop.Name
+	4,  // 37: coop.NotePut.kind:type_name -> coop.NoteKind
+	15, // 38: coop.NotePut.thing:type_name -> coop.Thing
+	5,  // 39: coop.MatchNew.mode:type_name -> coop.MatchMode
+	42, // 40: coop.ServerMsg.welcome:type_name -> coop.Welcome
+	43, // 41: coop.ServerMsg.room:type_name -> coop.Room
+	44, // 42: coop.ServerMsg.peer_join:type_name -> coop.PeerJoin
+	45, // 43: coop.ServerMsg.peer_leave:type_name -> coop.PeerLeave
+	46, // 44: coop.ServerMsg.poses:type_name -> coop.Poses
+	48, // 45: coop.ServerMsg.dots:type_name -> coop.Dots
+	50, // 46: coop.ServerMsg.signal:type_name -> coop.SignalIn
+	51, // 47: coop.ServerMsg.pong:type_name -> coop.Pong
+	52, // 48: coop.ServerMsg.refused:type_name -> coop.Refused
+	53, // 49: coop.ServerMsg.party_code:type_name -> coop.PartyCode
+	54, // 50: coop.ServerMsg.name_set:type_name -> coop.NameSet
+	55, // 51: coop.ServerMsg.contact_offer:type_name -> coop.ContactOffer
+	56, // 52: coop.ServerMsg.contacts:type_name -> coop.Contacts
+	61, // 53: coop.ServerMsg.board:type_name -> coop.Board
+	63, // 54: coop.ServerMsg.notes:type_name -> coop.Notes
+	65, // 55: coop.ServerMsg.thanks:type_name -> coop.Thanks
+	67, // 56: coop.ServerMsg.traces:type_name -> coop.Traces
+	68, // 57: coop.ServerMsg.match:type_name -> coop.Match
+	69, // 58: coop.ServerMsg.match_peer:type_name -> coop.MatchPeer
+	70, // 59: coop.ServerMsg.match_go:type_name -> coop.MatchGo
+	71, // 60: coop.ServerMsg.move_in:type_name -> coop.MoveIn
+	72, // 61: coop.ServerMsg.match_end:type_name -> coop.MatchEnd
+	20, // 62: coop.Welcome.name:type_name -> coop.Name
+	44, // 63: coop.Room.peers:type_name -> coop.PeerJoin
+	20, // 64: coop.PeerJoin.name:type_name -> coop.Name
+	13, // 65: coop.PeerJoin.look:type_name -> coop.Look
+	47, // 66: coop.Poses.poses:type_name -> coop.PeerPose
+	12, // 67: coop.PeerPose.pose:type_name -> coop.Pose
+	49, // 68: coop.Dots.dots:type_name -> coop.Dot
+	14, // 69: coop.SignalIn.signal:type_name -> coop.Signal
+	6,  // 70: coop.Refused.reason:type_name -> coop.RefuseReason
+	20, // 71: coop.NameSet.name:type_name -> coop.Name
+	57, // 72: coop.Contacts.list:type_name -> coop.ContactInfo
+	20, // 73: coop.ContactInfo.name:type_name -> coop.Name
+	20, // 74: coop.Best.name:type_name -> coop.Name
+	58, // 75: coop.SpotRecord.day:type_name -> coop.Best
+	58, // 76: coop.SpotRecord.all:type_name -> coop.Best
+	58, // 77: coop.Challenge.best:type_name -> coop.Best
+	59, // 78: coop.Board.records:type_name -> coop.SpotRecord
+	60, // 79: coop.Board.challenges:type_name -> coop.Challenge
+	20, // 80: coop.Note.name:type_name -> coop.Name
+	4,  // 81: coop.Note.kind:type_name -> coop.NoteKind
+	15, // 82: coop.Note.thing:type_name -> coop.Thing
+	62, // 83: coop.Notes.list:type_name -> coop.Note
+	20, // 84: coop.Thank.name:type_name -> coop.Name
+	4,  // 85: coop.Thank.kind:type_name -> coop.NoteKind
+	64, // 86: coop.Thanks.list:type_name -> coop.Thank
+	20, // 87: coop.Trace.name:type_name -> coop.Name
+	13, // 88: coop.Trace.look:type_name -> coop.Look
+	66, // 89: coop.Traces.list:type_name -> coop.Trace
+	5,  // 90: coop.Match.mode:type_name -> coop.MatchMode
+	20, // 91: coop.Match.peer_name:type_name -> coop.Name
+	7,  // 92: coop.MatchPeer.state:type_name -> coop.PeerState
+	8,  // 93: coop.MatchEnd.reason:type_name -> coop.EndReason
+	94, // [94:94] is the sub-list for method output_type
+	94, // [94:94] is the sub-list for method input_type
+	94, // [94:94] is the sub-list for extension type_name
+	94, // [94:94] is the sub-list for extension extendee
+	0,  // [0:94] is the sub-list for field type_name
 }
 
 func init() { file_coop_proto_init() }
@@ -4596,8 +5961,15 @@ func file_coop_proto_init() {
 		(*ClientMsg_TracePart)(nil),
 		(*ClientMsg_TracesGet)(nil),
 		(*ClientMsg_TraceClear)(nil),
+		(*ClientMsg_MatchNew)(nil),
+		(*ClientMsg_MatchReady)(nil),
+		(*ClientMsg_MatchProgress)(nil),
+		(*ClientMsg_MatchDone)(nil),
+		(*ClientMsg_MatchLeave)(nil),
+		(*ClientMsg_Move)(nil),
+		(*ClientMsg_MoveAck)(nil),
 	}
-	file_coop_proto_msgTypes[25].OneofWrappers = []any{
+	file_coop_proto_msgTypes[32].OneofWrappers = []any{
 		(*ServerMsg_Welcome)(nil),
 		(*ServerMsg_Room)(nil),
 		(*ServerMsg_PeerJoin)(nil),
@@ -4615,14 +5987,19 @@ func file_coop_proto_init() {
 		(*ServerMsg_Notes)(nil),
 		(*ServerMsg_Thanks)(nil),
 		(*ServerMsg_Traces)(nil),
+		(*ServerMsg_Match)(nil),
+		(*ServerMsg_MatchPeer)(nil),
+		(*ServerMsg_MatchGo)(nil),
+		(*ServerMsg_MoveIn)(nil),
+		(*ServerMsg_MatchEnd)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_coop_proto_rawDesc), len(file_coop_proto_rawDesc)),
-			NumEnums:      6,
-			NumMessages:   52,
+			NumEnums:      9,
+			NumMessages:   64,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

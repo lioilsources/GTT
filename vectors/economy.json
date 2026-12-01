@@ -1,6 +1,6 @@
 {
  "module": "economy",
- "specVersion": 3,
+ "specVersion": 4,
  "cases": [
   {
    "name": "three stars with a card, first time",
@@ -2615,6 +2615,531 @@
       "op": "coop",
       "kind": "thanks",
       "peer": "aa01",
+      "day": 1
+     },
+     "state": {
+      "cash": 0,
+      "earned": 0,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 0,
+       "base": 0,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "games together: duo, win, team, arrive under the caps (v4)",
+   "config": {
+    "cash": 0,
+    "base": 60,
+    "enginePct": {
+     "cards": 100,
+     "board": 120,
+     "dice": 100,
+     "puzzle": 90,
+     "flick": 100,
+     "drive": 110
+    },
+    "starPct": [
+     0,
+     50,
+     80,
+     100
+    ],
+    "scoreBands": [
+     300,
+     700,
+     1200
+    ],
+    "bandBonus": [
+     0,
+     10,
+     25,
+     50
+    ],
+    "firstBonus": 100,
+    "firstMinStars": 1,
+    "rewardBase": 50,
+    "rewardPerMin": 20,
+    "driveDmPerS": 110,
+    "towFee": 75,
+    "coopHighFive": 10,
+    "coopConvoy": 3,
+    "coopDuo": 60,
+    "coopPairCap": 120,
+    "coopDayCap": 200,
+    "coopThanks": 5,
+    "coopWin": 30,
+    "coopTeam": 30,
+    "coopArrive": 30
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "duo",
+      "peer": "bb01",
+      "day": 3
+     },
+     "state": {
+      "cash": 60,
+      "earned": 60,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 60,
+       "base": 60,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 3,
+       "total": 60,
+       "pairs": {
+        "bb01": 60
+       },
+       "duo": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "win",
+      "peer": "bb01",
+      "day": 3
+     },
+     "state": {
+      "cash": 90,
+      "earned": 90,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 30,
+       "base": 30,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 3,
+       "total": 90,
+       "pairs": {
+        "bb01": 90
+       },
+       "duo": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "win",
+      "peer": "bb01",
+      "day": 3
+     },
+     "state": {
+      "cash": 120,
+      "earned": 120,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 30,
+       "base": 30,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 3,
+       "total": 120,
+       "pairs": {
+        "bb01": 120
+       },
+       "duo": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "team",
+      "peer": "bb02",
+      "day": 3
+     },
+     "state": {
+      "cash": 150,
+      "earned": 150,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 30,
+       "base": 30,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 3,
+       "total": 150,
+       "pairs": {
+        "bb01": 120,
+        "bb02": 30
+       },
+       "duo": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "arrive",
+      "peer": "bb02",
+      "day": 3
+     },
+     "state": {
+      "cash": 180,
+      "earned": 180,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 30,
+       "base": 30,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 3,
+       "total": 180,
+       "pairs": {
+        "bb01": 120,
+        "bb02": 60
+       },
+       "duo": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "team",
+      "peer": "bb03",
+      "day": 3
+     },
+     "state": {
+      "cash": 200,
+      "earned": 200,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 20,
+       "base": 30,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 3,
+       "total": 200,
+       "pairs": {
+        "bb01": 120,
+        "bb02": 60,
+        "bb03": 20
+       },
+       "duo": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "arrive",
+      "peer": "bb03",
+      "day": 3
+     },
+     "state": {
+      "cash": 200,
+      "earned": 200,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 0,
+       "base": 30,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 3,
+       "total": 200,
+       "pairs": {
+        "bb01": 120,
+        "bb02": 60,
+        "bb03": 20
+       },
+       "duo": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "win",
+      "peer": "bb04",
+      "day": 3
+     },
+     "state": {
+      "cash": 200,
+      "earned": 200,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 0,
+       "base": 30,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 3,
+       "total": 200,
+       "pairs": {
+        "bb01": 120,
+        "bb02": 60,
+        "bb03": 20
+       },
+       "duo": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "win",
+      "peer": "bb05",
+      "day": 3
+     },
+     "state": {
+      "cash": 200,
+      "earned": 200,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 0,
+       "base": 30,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 3,
+       "total": 200,
+       "pairs": {
+        "bb01": 120,
+        "bb02": 60,
+        "bb03": 20
+       },
+       "duo": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "duo",
+      "peer": "bb05",
+      "day": 3
+     },
+     "state": {
+      "cash": 200,
+      "earned": 200,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 0,
+       "base": 0,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 3,
+       "total": 200,
+       "pairs": {
+        "bb01": 120,
+        "bb02": 60,
+        "bb03": 20
+       },
+       "duo": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "win",
+      "peer": "bb06",
+      "day": 4
+     },
+     "state": {
+      "cash": 230,
+      "earned": 230,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 30,
+       "base": 30,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 4,
+       "total": 30,
+       "pairs": {
+        "bb06": 30
+       },
+       "duo": false
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "win, team and arrive without their config pay 0 (v4)",
+   "config": {
+    "cash": 0,
+    "base": 60,
+    "enginePct": {
+     "cards": 100,
+     "board": 120,
+     "dice": 100,
+     "puzzle": 90,
+     "flick": 100,
+     "drive": 110
+    },
+    "starPct": [
+     0,
+     50,
+     80,
+     100
+    ],
+    "scoreBands": [
+     300,
+     700,
+     1200
+    ],
+    "bandBonus": [
+     0,
+     10,
+     25,
+     50
+    ],
+    "firstBonus": 100,
+    "firstMinStars": 1,
+    "rewardBase": 50,
+    "rewardPerMin": 20,
+    "driveDmPerS": 110,
+    "towFee": 75,
+    "coopHighFive": 10,
+    "coopConvoy": 3,
+    "coopDuo": 60,
+    "coopPairCap": 12,
+    "coopDayCap": 20,
+    "coopThanks": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "win",
+      "peer": "cc01",
+      "day": 1
+     },
+     "state": {
+      "cash": 0,
+      "earned": 0,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 0,
+       "base": 0,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "team",
+      "peer": "cc01",
+      "day": 1
+     },
+     "state": {
+      "cash": 0,
+      "earned": 0,
+      "paid": 0,
+      "last": {
+       "op": "coop",
+       "amount": 0,
+       "base": 0,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": 1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "coop",
+      "kind": "arrive",
+      "peer": "cc02",
       "day": 1
      },
      "state": {

@@ -120,10 +120,24 @@ func coopTuning(o *Output, b *strings.Builder) error {
 		return fmt.Errorf("%s: no coop block", repo.Tuning)
 	}
 	b.WriteString("\n// Tuning block coop of content/tuning.yaml.\nconst (\n")
+	var lists strings.Builder
 	for i := 0; i+1 < len(block.Content); i += 2 {
 		k, v := block.Content[i], block.Content[i+1]
 		if v.Kind == yaml.SequenceNode {
-			continue // lists (people_badges) are client-side only; the server needs scalars
+			// Lists of numbers (people_badges) are client-side only; lists of words (table_games,
+			// specs/coop.md v6) go to the server as []string.
+			words := make([]string, 0, len(v.Content))
+			for _, x := range v.Content {
+				if x.Kind != yaml.ScalarNode || x.Tag != "!!str" {
+					words = nil
+					break
+				}
+				words = append(words, x.Value)
+			}
+			if words != nil {
+				fmt.Fprintf(&lists, "\n// %s: coop.%s.\nvar %s = %s\n", Pascal(k.Value), k.Value, Pascal(k.Value), goStrings(words))
+			}
+			continue
 		}
 		if v.Kind != yaml.ScalarNode {
 			return fmt.Errorf("%s: coop.%s: server/coop takes scalars and lists only", repo.Tuning, k.Value)
@@ -154,6 +168,7 @@ func coopTuning(o *Output, b *strings.Builder) error {
 		fmt.Fprintf(b, "\t%s = %s\n", Pascal(k.Value), lit)
 	}
 	b.WriteString(")\n")
+	b.WriteString(lists.String())
 	return nil
 }
 
