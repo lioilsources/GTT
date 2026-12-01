@@ -705,7 +705,9 @@ function base32(b: Uint8Array): string {
 /** Runs coopbots in the background; resolves with its JSON when it ends. */
 function bots(args: string[]): Promise<Record<string, unknown>> {
   return new Promise((resolve) => {
-    const p = spawn(coopbots!, ['-url', wsUrl!, ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
+    // Behind Cloudflare a client header CF-Connecting-IP is refused (403): only a local server gets made-up addresses.
+    const local = /^ws:\/\/(127\.0\.0\.1|localhost)/.test(wsUrl!);
+    const p = spawn(coopbots!, ['-url', wsUrl!, ...args, '-ip-header', local ? 'CF-Connecting-IP' : ''], { stdio: ['ignore', 'pipe', 'pipe'] });
     let so = '';
     p.stdout.on('data', (d: Buffer) => (so += d.toString()));
     p.on('close', () => {
