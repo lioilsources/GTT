@@ -83,6 +83,7 @@ func main() {
 	park := flag.Bool("park", false, "S5: bots stand around the meetup landmark (or -at) instead of driving")
 	shot := flag.Bool("shot", false, "S5: with -park, bot 0 takes the group photo (MeetShot) once parked")
 	party := flag.String("party", "", "S5: crew code (base32 from the invite link): every bot joins it and drives in a line")
+	speed := flag.Float64("speed", 12, "S5: with -party, the common speed of the crew bots (m/s, below coop.max_speed_mps)")
 	flag.Parse()
 	var partyBytes []byte
 	if *party != "" {
@@ -126,7 +127,7 @@ func main() {
 		}
 		b := bots.New(*seed, i, c, int(float64(i+1)**cluster) > int(float64(i)**cluster)) // spread evenly
 		b.S3, b.At = *s3, atXY
-		b.Park, b.Shoot, b.Party = *park, *shot && i == 0, partyBytes
+		b.Park, b.Shoot, b.Party, b.CrewSpeed = *park, *shot && i == 0, partyBytes, *speed
 		all[i] = b
 		wg.Add(1)
 		go func(i int, b *bots.Bot) {

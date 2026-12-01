@@ -29,7 +29,8 @@ type Bot struct {
 	// common speed close behind the other bots of the run (a convoy for the crew week).
 	Park, Shoot bool
 	Party       []byte
-	N           int // bot number in the run (ring slot, convoy order)
+	CrewSpeed   float64 // m/s of the crew bots (0 = 12)
+	N           int     // bot number in the run (ring slot, convoy order)
 
 	x, y, heading, speed float64
 	target               int
@@ -145,6 +146,9 @@ func (b *Bot) Step(nowMs int64, dt float64) [][]byte {
 		cx, cy, _ := b.meetCentre(nowMs)
 		if b.Party != nil {
 			b.speed = 12 // one speed for the crew, the bots stay in a line
+			if b.CrewSpeed > 0 {
+				b.speed = b.CrewSpeed
+			}
 			if !b.lined {
 				b.lined, b.phase = true, -float64(b.N)*0.25 // 15 m apart on the 60 m circle
 			}

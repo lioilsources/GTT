@@ -44,7 +44,7 @@ po `keep_party_week_days`), test otevírá databázi S4 a data zůstávají. Ser
 | `internal/store` | SQLite (`modernc.org/sqlite`, bez cgo), lhůty a mazání; schéma jen dopředu (`CREATE TABLE IF NOT EXISTS`) |
 | `internal/web` | HTTP a WebSocket (`github.com/coder/websocket`), `/metrics` |
 | `internal/clock` | jediné místo se skutečnými hodinami; testy mají `Fake` |
-| `internal/bots`, `cmd/coopbots` | testovací hráči a měření kapacity; `-s3` nechá rekord, cedulku a stopu, `-at x,y` krouží kolem bodu, `-park` stojí kolem památky srazu, `-shot` pořídí skupinovou fotku, `-party <kód>` jezdí v konvoji party |
+| `internal/bots`, `cmd/coopbots` | testovací hráči a měření kapacity; `-s3` nechá rekord, cedulku a stopu, `-at x,y` krouží kolem bodu, `-park` stojí kolem památky srazu, `-shot` pořídí skupinovou fotku, `-party <kód>` jezdí v konvoji party (`-speed`) |
 | `cmd/coop` | server |
 | `Dockerfile`, `deploy/` | obraz (distroless, static) a `compose.yaml`, `.env.example` |
 
