@@ -4,6 +4,7 @@ import 'package:forge2d/forge2d.dart';
 import 'package:world_engine/core.dart';
 
 import 'controls.dart';
+import 'drivetrain.dart';
 import 'uturn.dart';
 
 /// Collision categories.
@@ -100,7 +101,10 @@ class Car {
 
   /// Quick 180 gate (specs/drive.md v3 "Brána otočky"); `uturn.last` is this step's event.
   final UturnState uturn = UturnState();
-  late final UturnConfig _uturnCfg = UturnConfig.fromTuning(t);
+  late final UturnConfig _uturnCfg = UturnConfig.fromTuning(t, drivetrain);
+
+  /// Drivetrain of specs/drive.md v6 "Pohon"; null = no drivetrain model (micro, the v5 rules).
+  late final Drivetrain? drivetrain = drivetrainOf(t, spec.drivetrain);
   final UturnAction _uturnAct = UturnAction();
 
   // Spin of step 3b: nose at the start, entry speed, rotation so far, velocity set last step.
@@ -212,10 +216,11 @@ class Car {
     final lock = t.steerLockRad - t.steerLockDropRad * (speed / math.max(topSpeed, 1)).clamp(0.0, 1.0);
     var target = -input.steer * lock;
     final slip = slipAngle;
+    final d = drivetrain;
     if (speedF > t.countersteerMinMps &&
         slip.abs() > t.countersteerMinSlipRad &&
-        input.steer.abs() < t.countersteerMaxInput) {
-      target += (slip * t.countersteerGain).clamp(-lock, lock);
+        input.steer.abs() < (d?.countersteerMaxInput ?? t.countersteerMaxInput)) {
+      target += (slip * (d?.countersteerGain ?? t.countersteerGain)).clamp(-lock, lock);
     }
     final maxStep = spec.steerSpeed * dt;
     wheelAngle += (target - wheelAngle).clamp(-maxStep, maxStep);
@@ -255,11 +260,25 @@ class Car {
       // Micro vehicles only slow down (specs/zones.md: handbrake_yaw x 0).
       if (speedF > t.handbrakeMinMps && !isMicro(spec)) {
         final k = (speedF / t.handbrakeYawRefMps).clamp(0.0, t.handbrakeYawMax);
-        body.applyAngularImpulse(-input.steer * body.rotationalInertia * t.handbrakeYaw * k * dt);
+        final yaw = t.handbrakeYaw * (d?.handbrakeYaw ?? 1);
+        body.applyAngularImpulse(-input.steer * body.rotationalInertia * yaw * k * dt);
       }
     }
     this.accel = accel;
     final rearOff = -axleOffset;
+    final full = input.boost || input.throttle > 0;
+    // v6 power yaw: full throttle on a driven rear axle kicks the tail towards the steer, like the
+    // handbrake, until the slip angle into the turn reaches power_yaw_max_slip_rad.
+    if (d != null &&
+        d.powerYaw > 0 &&
+        full &&
+        accel > 0 &&
+        !input.handbrake &&
+        speedF > t.handbrakeMinMps &&
+        input.steer * slip < t.drivetrain.powerYawMaxSlipRad) {
+      final k = (speedF / t.handbrakeYawRefMps).clamp(0.0, 1.0) * math.min(1.0, accel / (spec.power * powerScale));
+      body.applyAngularImpulse(-input.steer * body.rotationalInertia * d.powerYaw * k * dt);
+    }
     body.applyForce(Vector2(fx * accel * m, fy * accel * m), point: Vector2(x + fx * rearOff, y + fy * rearOff));
 
     // Drag: rolling + air.
@@ -267,8 +286,13 @@ class Car {
     body.applyForce(Vector2(-v.x * drag, -v.y * drag));
 
     // Lateral tyre impulses.
-    frontSlip = _axle(axleOffset, wheelAngle, spec.gripFront * gripScale, dt, fx, fy, v, w, m);
-    final rearGrip = (input.handbrake ? spec.gripRear * spec.driftBias : spec.gripRear) * gripScale;
+    var frontGrip = spec.gripFront * gripScale;
+    var rearGrip = (input.handbrake ? spec.gripRear * spec.driftBias : spec.gripRear) * gripScale;
+    if (d != null) {
+      // v6: load transfer and the friction circle of the driven tyres.
+      (frontGrip, rearGrip) = axleGrips(t, d, accel, spec.power * powerScale, full, frontGrip, rearGrip);
+    }
+    frontSlip = _axle(axleOffset, wheelAngle, frontGrip, dt, fx, fy, v, w, m);
     rearSlip = _axle(rearOff, 0, rearGrip, dt, fx, fy, v, w, m);
     if (speed < t.stopSpeedMps && input.brake == 0 && input.steer == 0) {
       body.angularVelocity = w * t.stopSpinDamping;
@@ -283,6 +307,7 @@ class Car {
     final dvx = vx - _uturnVx, dvy = vy - _uturnVy;
     a
       ..handbrake = input.handbrake
+      ..throttle = input.boost || input.throttle > 0
       ..steerPm = (input.steer.clamp(-1.0, 1.0) * 1000).round()
       ..speedCms = (speedF * 100).floor()
       ..rotMrad = spinning ? (_uturnRot * 1000).floor() : 0
@@ -307,11 +332,11 @@ class Car {
       body.angularVelocity = 0;
     }
     if (g.phase == 'donut') {
-      _donutStep(input.boost, dt, fx, fy);
+      _donutStep(input.boost || input.throttle > 0, dt, fx, fy);
       return true;
     }
     if (g.phase != 'spin') return false;
-    final w = g.dir * math.min(math.pi / u.timeS, (math.pi - _uturnRot) / dt).toDouble();
+    final w = g.dir * math.min(math.pi / (u.timeS * (drivetrain?.uturnTime ?? 1)), (math.pi - _uturnRot) / dt).toDouble();
     _uturnRot += w.abs() * dt;
     final p = _uturnRot / math.pi;
     // v4: the pivot ahead of the centre slides in the old axis; the body turns round it, so the
@@ -338,7 +363,8 @@ class Car {
   void _donutStep(bool boost, double dt, double fx, double fy) {
     final n = t.donut;
     final w0 = body.angularVelocity;
-    final target = uturn.dir * n.yawRadS * (boost ? n.boostYaw : 1);
+    final dv = drivetrain;
+    final target = uturn.dir * n.yawRadS * (dv?.donutYaw ?? 1) * (boost ? dv?.donutBoostYaw ?? n.boostYaw : 1);
     final w = w0 + (target - w0).clamp(-n.yawAccel * dt, n.yawAccel * dt);
     _uturnRot += w.abs() * dt;
     final vpx = fx * n.crawlMps, vpy = fy * n.crawlMps;

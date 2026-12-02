@@ -35,14 +35,19 @@ void main() {
       expect(c.minSpeedCms, (t.uturn.minMps * 100).round());
       expect(c.windowSteps, (t.uturn.windowS * t.stepHz).round());
       expect(c.maxSteps, (t.uturn.maxS * t.stepHz).round());
-      expect(UturnRules().specVersion, 5);
+      expect(UturnRules().specVersion, 6);
     });
 
     test('illegal steer is rejected', () {
       final r = UturnRules();
-      final s = r.init(const {'minSpeedCms': 1600, 'minSteerPm': 800, 'windowSteps': 2, 'maxSteps': 5, 'turnMrad': 3130, 'cooldownSteps': 2, 'donutMaxCms': 800, 'donutSteerPm': 800, 'lapMrad': 6283}, 1);
+      final s = r.init(const {'minSpeedCms': 1600, 'minSteerPm': 800, 'windowSteps': 2, 'maxSteps': 5, 'turnMrad': 3130, 'cooldownSteps': 2, 'donutMaxCms': 800, 'donutSteerPm': 800, 'lapMrad': 6283, 'throttleHold': false}, 1);
       expect(() => r.apply(s, UturnAction(steerPm: 1001)), throwsA(isA<IllegalAction>()));
       expect(() => r.actionFromJson(const {'by': 'player', 'op': 'tick'}), throwsA(isA<IllegalAction>()));
+      // v6: the throttle flag is required.
+      expect(
+        () => r.actionFromJson(const {'by': 'player', 'op': 'step', 'handbrake': false, 'steerPm': 0, 'speedCms': 0, 'rotMrad': 0, 'hit': false}),
+        throwsA(isA<IllegalAction>()),
+      );
     });
 
     test(
@@ -66,8 +71,10 @@ void main() {
           if (c.uturn.last == 'turn') turnAt = i;
         }
         expect(starts, 1);
-        expect(turnAt * dt, greaterThan(t.uturn.timeS - 0.05));
-        expect(turnAt * dt, lessThan(t.uturn.timeS + 0.1));
+        // v6: × the drivetrain's uturn_time.
+        final time = t.uturn.timeS * (c.drivetrain?.uturnTime ?? 1);
+        expect(turnAt * dt, greaterThan(time - 0.05));
+        expect(turnAt * dt, lessThan(time + 0.1));
         expect(math.cos(c.heading), lessThan(-0.99));
         expect(c.heading.sign, -steer);
         expect(c.forwardSpeed, greaterThan(t.uturn.keep * 20 * 0.95));

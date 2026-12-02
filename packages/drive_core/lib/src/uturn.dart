@@ -1,7 +1,9 @@
 import 'package:rules_core/rules_core.dart';
 import 'package:shared_gen/shared_gen.dart';
 
-/// Quick 180 (J-turn) and donut gate, specs/drive.md v5 "Brána otočky a donutu" (P0, vector module
+import 'drivetrain.dart';
+
+/// Quick 180 (J-turn) and donut gate, specs/drive.md v6 "Brána otočky a donutu" (P0, vector module
 /// `drive`): decides from integer inputs, one action per fixed drive step, when the spin or the donut
 /// starts, ends or is called off. The motion is physics ([Car.drive] steps 3b and 3c, P1). Port of
 /// web/src/drive/uturn.ts.
@@ -16,10 +18,12 @@ class UturnConfig {
     required this.donutMaxCms,
     required this.donutSteerPm,
     required this.lapMrad,
+    this.throttleHold = false,
   });
 
-  /// Config from tuning: seconds become fixed drive steps (`round(s · step_hz)`).
-  factory UturnConfig.fromTuning(TuningDrive t) {
+  /// Config from tuning: seconds become fixed drive steps (`round(s · step_hz)`); v6 [throttleHold]
+  /// from the car's drivetrain [d] (null = no drivetrain, false).
+  factory UturnConfig.fromTuning(TuningDrive t, [Drivetrain? d]) {
     final u = t.uturn;
     int steps(double s) => (s * t.stepHz).round();
     return UturnConfig(
@@ -32,6 +36,7 @@ class UturnConfig {
       donutMaxCms: (t.donut.maxMps * 100).round(),
       donutSteerPm: (t.donut.minSteer * 1000).round(),
       lapMrad: t.donut.lapMrad,
+      throttleHold: d?.donutThrottleHold ?? false,
     );
   }
 
@@ -45,6 +50,7 @@ class UturnConfig {
     donutMaxCms: j['donutMaxCms'] as int,
     donutSteerPm: j['donutSteerPm'] as int,
     lapMrad: j['lapMrad'] as int,
+    throttleHold: j['throttleHold'] as bool,
   );
 
   final int minSpeedCms;
@@ -58,6 +64,9 @@ class UturnConfig {
   final int donutMaxCms;
   final int donutSteerPm;
   final int lapMrad;
+
+  /// v6: throttle (boost) keeps the donut going without the handbrake (rear-wheel drive).
+  final bool throttleHold;
 }
 
 /// Mutable gate state; [UturnRules.apply] works on a copy, the car steps its own in place.
@@ -128,6 +137,7 @@ class UturnState {
 class UturnAction {
   UturnAction({
     this.handbrake = false,
+    this.throttle = false,
     this.steerPm = 0,
     this.speedCms = 0,
     this.rotMrad = 0,
@@ -135,6 +145,9 @@ class UturnAction {
   });
 
   bool handbrake;
+
+  /// v6: boost or the throttle key is held.
+  bool throttle;
   int steerPm;
   int speedCms;
   int rotMrad;
@@ -144,6 +157,7 @@ class UturnAction {
     'by': 'player',
     'op': 'step',
     'handbrake': handbrake,
+    'throttle': throttle,
     'steerPm': steerPm,
     'speedCms': speedCms,
     'rotMrad': rotMrad,
@@ -193,7 +207,7 @@ UturnState uturnStep(UturnConfig c, UturnState s, UturnAction a) {
         ..last = 'abort'
         ..aborts += 1
         ..cool = c.cooldownSteps;
-    } else if (!a.handbrake || a.steerPm.abs() < c.donutSteerPm) {
+    } else if ((!a.handbrake && !(c.throttleHold && a.throttle)) || a.steerPm.abs() < c.donutSteerPm) {
       s
         ..phase = 'drive'
         ..dir = 0
@@ -238,7 +252,7 @@ class UturnRules extends MgRules<UturnState, UturnAction, Map<String, Object?>> 
   @override
   String get id => 'drive';
   @override
-  int get specVersion => 5;
+  int get specVersion => 6;
 
   UturnConfig? _cfg;
   UturnConfig get config => _cfg ?? (throw StateError('drive: init first'));
@@ -269,6 +283,7 @@ class UturnRules extends MgRules<UturnState, UturnAction, Map<String, Object?>> 
     if (j['by'] != 'player' ||
         j['op'] != 'step' ||
         j['handbrake'] is! bool ||
+        j['throttle'] is! bool ||
         j['hit'] is! bool ||
         j['steerPm'] is! int ||
         j['speedCms'] is! int ||
@@ -277,6 +292,7 @@ class UturnRules extends MgRules<UturnState, UturnAction, Map<String, Object?>> 
     }
     return UturnAction(
       handbrake: j['handbrake']! as bool,
+      throttle: j['throttle']! as bool,
       steerPm: j['steerPm']! as int,
       speedCms: j['speedCms']! as int,
       rotMrad: j['rotMrad']! as int,
