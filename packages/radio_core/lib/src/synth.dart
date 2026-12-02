@@ -483,12 +483,20 @@ class _Channel {
   int _step = radioSteps;
   int? _lastChord;
   bool _lastPad = false;
+  bool _firstBar = true;
+
+  /// Called when a new song starts (specs/radiotalk.md; not the bar the station was tuned in on).
+  void Function()? onSong;
   double fade = 0, outL = 0, outR = 0, sendDelay = 0, sendRevL = 0, sendRevR = 0;
 
   void _onStep() {
     if (_step >= radioSteps) {
       _step = 0;
       state = rules.apply(state, const RadioAction.bar());
+      final r = s.rules;
+      final idx = state.bar - 1;
+      if (!_firstBar && idx % r.phrase == 0 && (idx ~/ r.phrase) % r.form.length == 0) onSong?.call();
+      _firstBar = false;
     }
     final st = state;
     final snd = s.sound;
@@ -591,6 +599,10 @@ class RadioSynth {
   /// Peak absolute output before the safety clip, for tests.
   double peak = 0;
 
+  /// Songs started on the tuned station since this synth was made (specs/radiotalk.md).
+  int songs = 0;
+  double _volStep = 0;
+
   /// Index of the tuned station, -1 when nothing is on the air.
   int get station => _channels.isEmpty ? -1 : _channels.last.station;
 
@@ -610,11 +622,17 @@ class RadioSynth {
       _channels.removeAt(0);
     }
     _channels.add(ch);
+    ch.onSong = () {
+      if (identical(_channels.last, ch)) songs++;
+    };
     _delay.setTime(3 * ch.stepLen);
   }
 
-  /// Master volume 0..1 (smoothed, 50 ms).
-  void setVolume(double v) => _volumeTarget = v.clamp(0.0, 1.0);
+  /// Master volume 0..1: smoothed over 50 ms, or a linear ramp over [fadeS] seconds.
+  void setVolume(double v, [double fadeS = 0]) {
+    _volumeTarget = v.clamp(0.0, 1.0);
+    _volStep = fadeS > 0 ? (_volumeTarget - _volume).abs() / (fadeS * sr) : 0;
+  }
 
   /// Plays or pauses: a pause fades out in `pauseFadeS`, then the sequencer stops where it was.
   void setRunning(bool on) => _runningTarget = on ? 1 : 0;
@@ -627,7 +645,13 @@ class RadioSynth {
     for (var f = 0; f < n; f++) {
       _running += (_runningTarget - _running) * _runK;
       if (_runningTarget == 0 && _running < 1e-4) _running = 0;
-      _volume += (_volumeTarget - _volume) * _volK;
+      if (_volStep > 0) {
+        final d = _volumeTarget - _volume;
+        _volume = d.abs() <= _volStep ? _volumeTarget : _volume + d.sign * _volStep;
+        if (_volume == _volumeTarget) _volStep = 0;
+      } else {
+        _volume += (_volumeTarget - _volume) * _volK;
+      }
       var x = 0.0, y = 0.0;
       if (_running > 0) {
         var dl = 0.0, rl = 0.0, rr = 0.0;

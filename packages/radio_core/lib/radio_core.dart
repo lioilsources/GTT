@@ -4,3 +4,4 @@ library;
 export 'src/rules.dart';
 export 'src/stations.dart';
 export 'src/synth.dart';
+export 'src/talk.dart';

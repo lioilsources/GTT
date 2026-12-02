@@ -76,6 +76,11 @@ class RadioScreen extends StatelessWidget {
             phoneText(context, MessageKey.radioPrivacy),
             style: const TextStyle(color: Color(Tokens.colorUiTextFaint), fontSize: Tokens.fontFaint),
           ),
+          const SizedBox(height: Tokens.spaceSm),
+          Text(
+            phoneText(context, MessageKey.radioCredits),
+            style: const TextStyle(color: Color(Tokens.colorUiTextFaint), fontSize: Tokens.fontFaint),
+          ),
         ],
       );
     },

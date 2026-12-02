@@ -318,6 +318,7 @@ class _GameScreenState extends State<GameScreen> {
             ..passportPercent = ((c) => _passportPercent(game, c));
           if (_radioSync == null) {
             radio.attach(game.tuning.radio);
+            unawaited(radio.setCity(game.city.id));
             final sync = _radioSync = () => radio.setContext(
               [for (final o in game.pauseOverlays.open) o.name],
               phone.isOpen ? phone.app?.name : null,
