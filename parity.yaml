@@ -638,7 +638,7 @@
   spec: specs/nature.md@1
   scenarios: scenarios/nature
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-073
@@ -647,7 +647,7 @@
   spec: specs/flow.md@2
   scenarios: scenarios/flow
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-074
