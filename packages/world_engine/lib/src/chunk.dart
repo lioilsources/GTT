@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'citypack.dart';
+import 'nature.dart';
 import 'package:shared_gen/citypack_pb.dart';
 
 /// Render- and physics-ready building mass, in world metres.
@@ -71,7 +72,16 @@ class GroundData {
 const int terrainN = 33;
 
 class ChunkData {
-  ChunkData(this.x, this.y, this.buildings, this.ground, [this.barriers = const [], this.terrain, this.shade]);
+  ChunkData(
+    this.x,
+    this.y,
+    this.buildings,
+    this.ground, [
+    this.barriers = const [],
+    this.terrain,
+    this.shade,
+    this.nature,
+  ]);
   final int x;
   final int y;
   final List<BuildingData> buildings;
@@ -86,6 +96,10 @@ class ChunkData {
 
   /// Hillshade per terrain sample, 0–255 (128 = flat); null in a flat pack.
   final Uint8List? shade;
+
+  /// Water and green classes, trees and labels (specs/nature.md); used only when the pack has
+  /// `nature_version` ([NatureMap.enabled]).
+  final NatureChunk? nature;
 }
 
 /// `Chunk.terrain`: 33 × 33 int16 LE decimetres → metres; null when absent or malformed.
@@ -100,8 +114,11 @@ Float32List? decodeTerrain(List<int> bytes) {
   return out;
 }
 
+/// [prepareChunk] with the chunk side for the tree positions, for `compute`.
+ChunkData prepareChunkOf((Uint8List, double) a) => prepareChunk(a.$1, a.$2);
+
 /// Decodes and prepares one chunk. Pure function so it can run in an isolate.
-ChunkData prepareChunk(Uint8List gz) {
+ChunkData prepareChunk(Uint8List gz, [double chunkM = 256]) {
   final c = decodeChunk(gz);
   final buildings = <BuildingData>[];
   for (var bi = 0; bi < c.buildings.length; bi++) {
@@ -176,5 +193,5 @@ ChunkData prepareChunk(Uint8List gz) {
   ];
   final terrain = decodeTerrain(c.terrain);
   final shade = terrain != null && c.shade.length == terrainN * terrainN ? Uint8List.fromList(c.shade) : null;
-  return ChunkData(c.x, c.y, buildings, ground, barriers, terrain, shade);
+  return ChunkData(c.x, c.y, buildings, ground, barriers, terrain, shade, prepareNature(c, chunkM));
 }
