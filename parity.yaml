@@ -651,7 +651,7 @@
   web: done
 
 - id: F-074
-  name: "Šikmý pohled: terén, lod, voda, lodě (M5-S9, jen W; F až T4 po G1)"
+  name: "Šikmý pohled: terén, lod, voda, lodě (M5-S9 ve W; F jako T4 přes Flutter GPU, specs/camera.md v2)"
   level: P2
   spec: specs/terrain.md@3
   lead: web
@@ -826,9 +826,9 @@
   web: done
 
 - id: F-096
-  name: "Pohledy kamery: výš (shora širší, F i W) a z kokpitu (jen W), cyklické přepínání tlačítkem, dvěma prsty a klávesou C, volba v Nastavení a v zařízení (dogfooding 2026-12)"
+  name: "Pohledy kamery: výš (shora širší), za autem a z kokpitu (F i W, F od v2 přes Flutter GPU), cyklické přepínání tlačítkem, dvěma prsty a klávesou C, volba v Nastavení a v zařízení (dogfooding 2026-12)"
   level: P2
-  spec: specs/camera.md@1
+  spec: specs/camera.md@2
   lead: web
-  flutter: done
+  flutter: todo
   web: done

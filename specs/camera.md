@@ -1,7 +1,7 @@
 # Pohledy kamery – shora, výš, za autem, z kokpitu
 
-**version: 1** · P2 (jen prezentace; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
-dogfooding 2026-12 · parita F-096 · čísla `content/tuning.yaml` → `camera`, texty `i18n/` (`camera*`)
+**version: 2** · P2 (jen prezentace; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
+dogfooding 2026-12 (v2: 3D pohledy i ve F, fáze T4) · parita F-096, F-074 · čísla `content/tuning.yaml` → `camera`, texty `i18n/` (`camera*`)
 
 ## Účel
 Hráč si vybere, odkud se dívá: zblízka shora (výchozí), shora z větší výšky (vidí širší kus
@@ -13,10 +13,10 @@ a uložení hry běží stejně.
 |---|---|---|---|
 | `topdown` | `cameraTopdown` | F, W | kamera shora (`specs/terrain.md` „Jednotná zobrazená výška a kamera shora“), výchozí (K1 = A) |
 | `high` | `cameraHigh` | F, W | kamera shora, šířka pohledu `× camera.high.view_scale` |
-| `chase` | `cameraChase` | W | šikmý pohled za autem (`specs/terrain.md` „Šikmý pohled“, „Upřesnění T2“) |
-| `cockpit` | `cameraCockpit` | W | první osoba z místa řidiče |
+| `chase` | `cameraChase` | F, W | šikmý pohled za autem (`specs/terrain.md` „Šikmý pohled“, „Upřesnění T2“) |
+| `cockpit` | `cameraCockpit` | F, W | první osoba z místa řidiče |
 
-F nemá 3D kameru (F-074 čeká na T4), proto má jen `topdown` a `high`.
+F kreslí 3D pohledy od v2 (fáze T4, `Prompts/02-METROPOLE_TERRAIN_PLAN.md` 7.3), viz „Klient F (3D)“.
 
 ### Výš (`high`)
 - Stejná kamera shora, jen šířka pohledu je `view_scale`× větší: cíl zoomu podle rychlosti
@@ -28,7 +28,7 @@ F nemá 3D kameru (F-074 čeká na T4), proto má jen `topdown` a `high`.
   `streaming` (3 chunky vpřed, 1 vzad a do stran) pokryje i nejširší pohled
   (`view_width_m.fast × view_scale` = 221 m na šířku, na výšku ~490 m, z toho ~350 m před autem).
 
-### Z kokpitu (`cockpit`, jen W)
+### Z kokpitu (`cockpit`)
 - **Oko:** `forward_m` před středem auta ve směru vyhlazeného směru kamery (`camera.heading_follow_rate`
   jako shora; při couvání se nedotáčí), ve výšce `z_auta + eye_height_m`, kde `z_auta` je výška
   vozovky pod autem včetně skoku (terén, `specs/terrain.md`) a výskoku (`specs/hop.md`, bez rotace).
@@ -43,8 +43,30 @@ F nemá 3D kameru (F-074 čeká na T4), proto má jen `topdown` a `high`.
   (bod dál než hranice detailu nebo za okem se nekreslí). Šipky na okraji (Spolu, sraz) míří od
   kotvy auta na obrazovce podle směru kamery; dopředu je nahoru jako shora.
 
+## Klient F (3D)
+F nemá v Flame hloubkový buffer, 3D pohledy proto kreslí přes Flutter GPU (Impeller) do vlastní
+textury s hloubkovým bufferem a obrázek vloží pod HUD; shora se kreslí dál canvasem jako dosud.
+- **Dostupnost:** Flutter GPU se zapíná v manifestech aplikace (`FLTEnableFlutterGPU` v Info.plist
+  iOS/macOS, `io.flutter.embedding.android.EnableFlutterGPU` v AndroidManifest). Když kontext GPU
+  nebo knihovna shaderů nejde vytvořit (Android bez Impelleru/Vulkanu, testy), cyklus je
+  `topdown ↔ high`, Nastavení ukazuje jen tyto dva řádky a uložený 3D pohled se kreslí shora.
+- **Scéna:** stejná jako ve W (`specs/terrain.md` „Šikmý pohled“, „Upřesnění T2“): terén se stínováním,
+  zem, zeleň a voda, silnice, mosty a estakády ve skutečné výšce (hloubkový buffer, proto bez
+  artefaktů řazení), budovy jako hmoty od `base_z` do zobrazené výšky, stromy (kmen a koruna do 150 m),
+  auta provozu, policie, tramvaje, zaparkovaná auta a duchové Spolu jako kvádry, chodci jako sloupky,
+  obloha, mlha a prstenec `lod/`. Zprůhlednění budov mezi kamerou a autem jako W (rastr 4 × 4,
+  pokrytí 0,3). Načtený chunk se zblízka kreslí do 300 m (kokpit `near_world_m`).
+- **Značky na zemi:** všechno, co se shora kreslí do světa (trasa GPS, zóny miniher, kroužky budek a
+  obchodů, smyky, sloupky zón), se kreslí do průhledné textury shora kolem auta a ta se v 3D
+  promítne na zem (vozovku) pod auty.
+- **Překryvy:** body se promítají kamerou (`CameraRig.toScreen`); bod za okem nebo dál než hranice
+  detailu leží mimo obrazovku ve směru, kam by mířil shora, takže šipky na okraji fungují beze změny.
+- **Výkon:** rozpočet jako shora (snímek p99 ≤ 8,3 ms v profile buildu); když ho 3D pohled nedrží,
+  F zkrátí jen v 3D pohledech dohled (hranici detailu, prstenec).
+
 ## Přepínání
-- Pořadí v cyklu: `topdown → high → chase → cockpit → topdown` (F: `topdown ↔ high`).
+- Pořadí v cyklu: `topdown → high → chase → cockpit → topdown` v obou klientech (F bez Flutter GPU:
+  `topdown ↔ high`, viz „Klient F (3D)“).
 - **Kulaté tlačítko v HUD** (W: dosavadní `btn-camera`, F: nové kulaté tlačítko vedle ostatních)
   přepne na další pohled; ikona ukazuje aktuální pohled, popisek (`title`, F `tooltip`) název dalšího.
 - **Dvojí klepnutí dvěma prsty** (W, `specs/terrain.md`) a **klávesa C** (W, klávesnice) = další pohled.
@@ -55,8 +77,8 @@ F nemá 3D kameru (F-074 čeká na T4), proto má jen `topdown` a `high`.
 Volba je nastavení zařízení, ne hry: uložení hry (`specs/save.md`, P0) se nemění.
 - W: `localStorage` `metro:camera` = id pohledu (dosud `topdown` / `chase`, nově i `high`, `cockpit`);
   neznámá hodnota = `topdown`. Ladění `?camera=<id>`.
-- F: soubor `camera.json` v dokumentech aplikace, `{"mode": "<id>"}`; chybí, nejde přečíst nebo
-  neznámé id (i `chase`, `cockpit`) = `topdown`.
+- F: soubor `camera.json` v dokumentech aplikace, `{"mode": "<id>"}` (všechna čtyři id); chybí, nejde
+  přečíst nebo neznámé id = `topdown`. Zařízení bez Flutter GPU uložené `chase` / `cockpit` kreslí shora.
 
 ## Dopady na ostatní moduly
 - **Foťák** (`specs/photo.md`) a skupinová fotka (`specs/coop.md`): záběr se kreslí shora (3D pohledy
