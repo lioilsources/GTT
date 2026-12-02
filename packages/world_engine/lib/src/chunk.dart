@@ -21,6 +21,7 @@ class BuildingData {
     required this.wallU,
     this.index = -1,
     this.planShade = -1,
+    this.baseZ = 0,
   });
 
   /// Interleaved footprint vertices of all rings.
@@ -48,6 +49,9 @@ class BuildingData {
   /// A landmark roof-plan polygon (specs/models.md "Pohled shora"): its `shade` 0–3; −1 = a building.
   final int planShade;
 
+  /// Lowest game height under the footprint (m, specs/terrain.md); 0 in a flat pack.
+  final double baseZ;
+
   int get vertexCount => xy.length ~/ 2;
 
   /// Cache of `roofBand(this, roofBandW)` (style_geometry.dart), filled on first draw.
@@ -63,8 +67,11 @@ class GroundData {
   final Uint16List indices;
 }
 
+/// Samples per terrain row (33 for a 256 m chunk at 8 m, specs/terrain.md).
+const int terrainN = 33;
+
 class ChunkData {
-  ChunkData(this.x, this.y, this.buildings, this.ground, [this.barriers = const []]);
+  ChunkData(this.x, this.y, this.buildings, this.ground, [this.barriers = const [], this.terrain, this.shade]);
   final int x;
   final int y;
   final List<BuildingData> buildings;
@@ -72,6 +79,25 @@ class ChunkData {
 
   /// Bollard lines of pedestrian zones on layer 0 (specs/zones.md): interleaved x, y in metres.
   final List<Float32List> barriers;
+
+  /// Terrain (specs/terrain.md): [terrainN]² game heights in metres, rows from the south, step
+  /// chunk_m / 32; null in a flat pack.
+  final Float32List? terrain;
+
+  /// Hillshade per terrain sample, 0–255 (128 = flat); null in a flat pack.
+  final Uint8List? shade;
+}
+
+/// `Chunk.terrain`: 33 × 33 int16 LE decimetres → metres; null when absent or malformed.
+Float32List? decodeTerrain(List<int> bytes) {
+  if (bytes.length != terrainN * terrainN * 2) return null;
+  final b = bytes is Uint8List ? bytes : Uint8List.fromList(bytes);
+  final bd = ByteData.sublistView(b);
+  final out = Float32List(terrainN * terrainN);
+  for (var i = 0; i < out.length; i++) {
+    out[i] = bd.getInt16(2 * i, Endian.little) / 10;
+  }
+  return out;
 }
 
 /// Decodes and prepares one chunk. Pure function so it can run in an isolate.
@@ -126,6 +152,7 @@ ChunkData prepareChunk(Uint8List gz) {
       radius: math.sqrt(r2),
       wallU: wallU,
       index: bi,
+      baseZ: b.baseZDm / 10,
     ));
   }
   final byKind = <GroundKind, ({List<double> xy, List<int> idx})>{};
@@ -147,5 +174,7 @@ ChunkData prepareChunk(Uint8List gz) {
     for (final b in c.barriers)
       if (b.points.length >= 4) Float32List.fromList([for (final v in b.points) v / 10]),
   ];
-  return ChunkData(c.x, c.y, buildings, ground, barriers);
+  final terrain = decodeTerrain(c.terrain);
+  final shade = terrain != null && c.shade.length == terrainN * terrainN ? Uint8List.fromList(c.shade) : null;
+  return ChunkData(c.x, c.y, buildings, ground, barriers, terrain, shade);
 }

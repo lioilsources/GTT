@@ -6,6 +6,7 @@ export 'src/asset_source.dart';
 export 'src/camera.dart';
 export 'src/extrusion.dart';
 export 'src/palette.dart';
+export 'src/relief_mesh.dart';
 export 'src/renderer.dart';
 export 'src/roads.dart';
 export 'src/streaming.dart';

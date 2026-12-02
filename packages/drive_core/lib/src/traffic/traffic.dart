@@ -5,6 +5,7 @@ import 'package:rules_core/rules_core.dart';
 import 'package:world_engine/core.dart';
 
 import '../car.dart';
+import '../slope.dart';
 import '../trams/trams.dart';
 import 'road_rules.dart';
 
@@ -451,11 +452,13 @@ class Traffic {
     } else {
       final gap = _gapAhead(c, player);
       final cls = c.edge.roadClass.value;
-      final vmax = c.pursuing
+      var vmax = c.pursuing
           ? _pursuitSpeed(c)
           : cls < t.classSpeedMps.length
           ? t.classSpeedMps[cls]
           : t.classSpeedMps[0];
+      // Uphill steeper than 8 % at 0.8 × speed (specs/terrain.md "Svah"; no slope force for AI).
+      if (c.edge.gradeOfSeg(c.seg) * c.dir > TerrainSpec.aiUphillGrade) vmax *= TerrainSpec.aiUphillFactor;
       final free = math.max(0.0, gap - t.minGapM);
       final want = math.min(vmax, math.min(free / t.headwayS, math.sqrt(2 * t.brakeMps2 * free)));
       final dv = want - c.speed;
