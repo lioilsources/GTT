@@ -12,11 +12,18 @@ class CameraRig {
   double heading = math.pi / 2;
   double viewWidth = 1; // set by snap() from tuning
 
+  /// High view (specs/camera.md): the view width × `camera.high.view_scale`; the glide of
+  /// [follow] takes it there at `camera.zoom_follow_rate`.
+  bool high = false;
+
+  /// View width factor of the current view (1, or `camera.high.view_scale` in the high view).
+  double viewScale(Tuning t) => high ? t.camera.high.viewScale : 1.0;
+
   void snap(double px, double py, double h, Tuning t) {
     x = px;
     y = py;
     heading = h;
-    viewWidth = t.viewWidthM.slow;
+    viewWidth = t.viewWidthM.slow * viewScale(t);
   }
 
   /// Follows the car; heading and zoom are smoothed so drifts do not whip the map around.
@@ -29,7 +36,7 @@ class CameraRig {
       heading = _wrap(heading + d * rate);
     }
     final k = (speed / math.max(t.speedMps.topDefault, 1)).clamp(0.0, 1.0);
-    final target = t.viewWidthM.slow + (t.viewWidthM.fast - t.viewWidthM.slow) * k;
+    final target = (t.viewWidthM.slow + (t.viewWidthM.fast - t.viewWidthM.slow) * k) * viewScale(t);
     viewWidth += (target - viewWidth) * (1 - math.exp(-dt * t.camera.zoomFollowRate));
   }
 

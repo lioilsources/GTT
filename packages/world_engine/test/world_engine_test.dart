@@ -131,6 +131,36 @@ void main() {
     expect(ahead.dy, lessThan(car.dy));
   });
 
+  test('high view: view width × camera.high.view_scale, glides there (specs/camera.md)', () {
+    final t = loadTuning();
+    final k = t.camera.high.viewScale;
+    expect(k, greaterThan(1.5));
+    final cam = CameraRig()..snap(0, 0, 0, t);
+    expect(cam.viewWidth, closeTo(t.viewWidthM.slow, 1e-9));
+    cam.high = true;
+    cam.follow(0, 0, 0, 0, 1 / 60, t);
+    expect(cam.viewWidth, greaterThan(t.viewWidthM.slow));
+    expect(cam.viewWidth, lessThan(t.viewWidthM.slow * 1.1));
+    for (var i = 0; i < 600; i++) {
+      cam.follow(0, 0, 0, 0, 1 / 60, t);
+    }
+    expect(cam.viewWidth, closeTo(t.viewWidthM.slow * k, 0.05));
+    cam.snap(0, 0, 0, t);
+    expect(cam.viewWidth, closeTo(t.viewWidthM.slow * k, 1e-9));
+    // The car stays at the anchor; a point 10 m ahead is k times closer on screen.
+    const size = Size(400, 800);
+    final car = cam.toScreen(0, 0, size, t), ahead = cam.toScreen(10, 0, size, t);
+    final low = CameraRig()..snap(0, 0, 0, t);
+    final lowAhead = low.toScreen(10, 0, size, t);
+    expect(car.dy, closeTo(800 * t.carAnchor.y, 1e-6));
+    expect((car.dy - lowAhead.dy) / (car.dy - ahead.dy), closeTo(k, 1e-6));
+    // The widest view stays inside the streaming window (3 chunks ahead, 1 behind and to the sides).
+    final vw = t.viewWidthM.fast * k, vh = vw * 915 / 412;
+    expect(vw / 2, lessThan(t.chunkM * t.streaming.side));
+    expect(vh * t.carAnchor.y, lessThan(t.chunkM * t.streaming.ahead));
+    expect(vh * (1 - t.carAnchor.y), lessThan(t.chunkM * t.streaming.behind));
+  });
+
   test('NYC citypack loads, every chunk decodes, start is on a kept road', () async {
     const root = '../../build/packs/nyc/';
     if (!File('${root}manifest.pb').existsSync()) return; // pack not built

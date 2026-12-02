@@ -8,6 +8,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:metropole/appicon/app_icon.dart';
 import 'package:metropole/appicon/settings_screen.dart';
+import 'package:metropole/game/camera_view.dart';
 import 'package:shared_gen/shared_gen.dart';
 
 /// specs/appicon.md v1 (parity F-083): five colour modes, sunset by default, the choice is a
@@ -125,7 +126,7 @@ void main() {
       locale: const Locale('cs'),
       supportedLocales: const [Locale('cs'), Locale('en')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      home: Scaffold(body: SettingsScreen(icons: icons)),
+      home: Scaffold(body: SettingsScreen(icons: icons, camera: CameraViewController(store: MemoryCameraViewStore()))),
     );
 
     testWidgets('shows the title and five tiles; a tap selects, asks the system and stores', (tester) async {
