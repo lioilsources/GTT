@@ -1,15 +1,21 @@
 import 'package:flutter/widgets.dart';
 import 'package:shared_gen/shared_gen.dart';
 
+import 'table.dart';
+
 /// What a minigame needs from the app besides the contract context.
 class MinigameEnv {
-  const MinigameEnv({required this.tuning, required this.locale, this.opponent});
+  const MinigameEnv({required this.tuning, required this.locale, this.opponent, this.table});
 
   final Tuning tuning;
 
   /// The NPC opponent (MinigameContext.opponentId) resolved by the launcher; its line shows on
   /// the result screen (specs/dialogue.md "Hláška soupeře").
   final MinigameOpponent? opponent;
+
+  /// v2: a seat at one table with another person (specs/minigames/README.md "Místo u stolu"),
+  /// or none (solo against the NPC). Only the six table games use it; one seat per game.
+  final TableSeat? table;
 
   /// Language code ('cs', 'en'); texts come from the shared message table.
   final String locale;

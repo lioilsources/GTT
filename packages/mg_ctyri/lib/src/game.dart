@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:mg_api/mg_api.dart';
 import 'package:rules_core/rules_core.dart';
@@ -44,11 +42,28 @@ class _CtyriBody extends StatefulWidget {
 class _CtyriBodyState extends State<_CtyriBody> with SingleTickerProviderStateMixin {
   final CtyriRules _rules = CtyriRules();
   late final Prng _ai = aiPrng(widget.ctx.seed);
-  late CtyriState _s = _rules.start(CtyriConfig.fromTuning(widget.env.tuning.minigames.ctyri), widget.ctx.seed);
+  late final CtyriConfig _cfg = CtyriConfig.fromTuning(widget.env.tuning.minigames.ctyri);
+  late final BoardOpponent<CtyriState, CtyriAction, CtyriResult> _op = BoardOpponent(
+    shell: widget.shell,
+    env: widget.env,
+    rules: _rules,
+    thinkS: widget.env.tuning.minigames.ctyri.aiThinkS,
+    initial: () => _rules.start(_cfg, widget.ctx.seed),
+    state: () => _s,
+    encode: (a) => a.toJson(),
+    outcome: (r) => RulesOutcome(winner: r.winner, stars: r.stars, score: r.score),
+    // Exactly one draw from the AI stream per AI move.
+    aiMove: () => _rules.aiAction(_s, widget.ctx.difficulty, _ai),
+    play: _play,
+    reset: (s) => setState(() {
+      _s = s;
+      _last = -1;
+    }),
+  );
+  late CtyriState _s = _op.start();
   late final AnimationController _drop = AnimationController(vsync: this, duration: const Duration(milliseconds: 250))
     ..value = 1;
   int _last = -1;
-  Timer? _aiTimer;
 
   String t(MessageKey k, [Map<String, Object> a = const {}]) => widget.env.t(k, a);
 
@@ -56,66 +71,39 @@ class _CtyriBodyState extends State<_CtyriBody> with SingleTickerProviderStateMi
   void initState() {
     super.initState();
     widget.hooks.onTimeout = _timeout;
-    WidgetsBinding.instance.addPostFrameCallback((_) => _status());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _op.refresh());
   }
 
   @override
   void dispose() {
-    _aiTimer?.cancel();
+    _op.stop();
     _drop.dispose();
     super.dispose();
   }
 
-  void _status() {
-    if (!mounted) return;
-    widget.shell.status(_s.over ? '' : (_s.turn == 'player' ? t(MessageKey.yourTurn) : t(MessageKey.opponentTurn)));
-  }
-
   void _tap(int col) {
-    if (widget.shell.paused || _s.over || _s.turn != 'player' || _s.board[col] != '.') return;
-    _play(CtyriAction('player', col));
+    if (widget.shell.paused || !_op.myTurn() || _s.board[col] != '.') return;
+    _play(CtyriAction(_op.me.name, col));
   }
 
+  /// Applies a move of any side (throws when illegal), redraws, then tells the opponent helper.
   void _play(CtyriAction a) {
     if (_s.over) return;
+    final n = _rules.apply(_s, a);
+    final last = _rules.landingCell(_s, a.col);
     setState(() {
-      _last = _rules.landingCell(_s, a.col);
-      _s = _rules.apply(_s, a);
+      _last = last;
+      _s = n;
     });
     _drop.forward(from: 0);
-    _status();
-    final r = _rules.result(_s);
-    if (r != null) {
-      Timer(const Duration(milliseconds: 900), () {
-        if (mounted) widget.shell.finish(RulesOutcome(winner: r.winner, stars: r.stars, score: r.score));
-      });
-      return;
-    }
-    _scheduleAi();
-  }
-
-  void _scheduleAi() {
-    if (_s.turn != 'ai' || _s.over) return;
-    _aiTimer?.cancel();
-    final ms = (widget.env.tuning.minigames.ctyri.aiThinkS * 1000).round();
-    void tick() {
-      if (!mounted || _s.over) return;
-      if (widget.shell.paused) {
-        _aiTimer = Timer(const Duration(milliseconds: 200), tick);
-        return;
-      }
-      // Exactly one draw from the AI stream per AI move.
-      _play(_rules.aiAction(_s, widget.ctx.difficulty, _ai));
-    }
-
-    _aiTimer = Timer(Duration(milliseconds: ms), tick);
+    _op.after(a);
   }
 
   void _timeout() {
-    if (_s.over) return;
-    _aiTimer?.cancel();
+    if (_s.over || _op.atTable) return;
+    _op.halt();
     setState(() => _s = _rules.apply(_s, const CtyriAction.timeout()));
-    _status();
+    _op.refresh();
     final r = _rules.result(_s)!;
     widget.shell.finish(RulesOutcome(winner: r.winner, stars: r.stars, score: r.score));
   }
