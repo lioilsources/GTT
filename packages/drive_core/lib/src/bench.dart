@@ -101,7 +101,8 @@ int crossingNode(RoadGraph g, Crossing c) {
 }
 
 /// Shortest path (edge length) over edges named in [via]; ties go to the smaller node index.
-List<int> _leg(RoadGraph g, int from, int to, Set<String> via) {
+/// With [oneway] (bench v2) an edge is taken only in its allowed direction.
+List<int> _leg(RoadGraph g, int from, int to, Set<String> via, bool oneway) {
   final n = g.nodeEdges.length;
   final dist = Float64List(n)..fillRange(0, n, double.infinity);
   final prevEdge = Int32List(n)..fillRange(0, n, -1);
@@ -118,6 +119,7 @@ List<int> _leg(RoadGraph g, int from, int to, Set<String> via) {
     for (final ei in g.nodeEdges[u]) {
       final e = g.edges[ei];
       if (!via.contains(e.name)) continue;
+      if (oneway && ((e.oneway == 1 && e.from != u) || (e.oneway == -1 && e.to != u))) continue;
       final v = e.from == u ? e.to : e.from;
       final d = dist[u] + e.length;
       if (d < dist[v]) {
@@ -136,13 +138,13 @@ List<int> _leg(RoadGraph g, int from, int to, Set<String> via) {
   return edges.reversed.toList();
 }
 
-/// Builds the route polyline of specs/bench.md.
+/// Builds the route polyline of specs/bench.md (v2: `oneway` routes follow one-way streets).
 RoutePath resolveRoute(RoadGraph g, BenchRoute r) {
   var node = crossingNode(g, r.start);
   final pts = <double>[g.nodeXY[2 * node], g.nodeXY[2 * node + 1]];
   for (final l in r.legs) {
     final to = crossingNode(g, l.to);
-    for (final ei in _leg(g, node, to, l.via.toSet())) {
+    for (final ei in _leg(g, node, to, l.via.toSet(), r.oneway == true)) {
       final e = g.edges[ei];
       final forward = e.from == node;
       final k = e.pointCount;

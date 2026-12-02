@@ -47,40 +47,59 @@ class _SachyBody extends StatefulWidget {
 class _SachyBodyState extends State<_SachyBody> {
   final SachyRules _rules = SachyRules();
   late final Prng _ai = aiPrng(widget.ctx.seed);
-  late SachyState _s = _rules.start(SachyConfig.fromTuning(widget.env.tuning.minigames.sachy), widget.ctx.seed);
+  late final SachyConfig _cfg = SachyConfig.fromTuning(widget.env.tuning.minigames.sachy);
+  late final BoardOpponent<SachyState, SachyAction, SachyResult> _op = BoardOpponent(
+    shell: widget.shell,
+    env: widget.env,
+    rules: _rules,
+    thinkS: widget.env.tuning.minigames.sachy.aiThinkS,
+    initial: () => _rules.start(_cfg, widget.ctx.seed),
+    state: () => _s,
+    encode: (a) => a.toJson(),
+    outcome: (r) => RulesOutcome(winner: r.winner, stars: r.stars, score: r.score),
+    aiMove: () => _rules.aiAction(_s, widget.ctx.difficulty, _ai),
+    play: _play,
+    reset: (s) => setState(() {
+      _s = s;
+      _sel = -1;
+      _last = const [];
+      _check = false;
+      _refresh();
+    }),
+  );
+  late SachyState _s = _op.start();
   List<SachyAction> _moves = const [];
   int _sel = -1;
   List<int> _last = const [];
   bool _check = false;
-  Timer? _aiTimer, _endTimer, _checkTimer;
+  Timer? _checkTimer;
 
   String t(MessageKey k, [Map<String, Object> a = const {}]) => widget.env.t(k, a);
+
+  String get _me => _op.me.name;
+
+  /// The guest at one table sees the board turned 180°: own pieces at the bottom (contract v2).
+  bool get _flip => _op.me == TableSide.ai;
 
   @override
   void initState() {
     super.initState();
     widget.hooks.onTimeout = _timeout;
     _refresh();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _status());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _op.refresh());
   }
 
   @override
   void dispose() {
-    _aiTimer?.cancel();
-    _endTimer?.cancel();
+    _op.stop();
     _checkTimer?.cancel();
     super.dispose();
   }
 
-  void _refresh() => _moves = _s.turn == 'player' && !_s.over ? _rules.legalActions(_s) : const [];
-
-  void _status() {
-    if (!mounted) return;
-    widget.shell.status(_s.over ? '' : (_s.turn == 'player' ? t(MessageKey.yourTurn) : t(MessageKey.opponentTurn)));
-  }
+  void _refresh() => _moves = _s.turn == _me && !_s.over ? _rules.legalActions(_s) : const [];
 
   void _tap(int i) {
-    if (widget.shell.paused || _s.over || _s.turn != 'player') return;
+    if (widget.shell.paused || !_op.myTurn()) return;
     final m = _moves.where((m) => m.from == _sel && m.to == i);
     if (_sel >= 0 && m.isNotEmpty) {
       _play(m.first);
@@ -89,10 +108,12 @@ class _SachyBodyState extends State<_SachyBody> {
     setState(() => _sel = _moves.any((m) => m.from == i) ? i : -1);
   }
 
+  /// Applies a move of any side (throws when illegal), redraws, then tells the opponent helper.
   void _play(SachyAction a) {
     if (_s.over) return;
+    final n = _rules.apply(_s, a);
     setState(() {
-      _s = _rules.apply(_s, a);
+      _s = n;
       _sel = -1;
       _last = [a.from, a.to];
       _check = !_s.over && _rules.check(_s);
@@ -104,39 +125,17 @@ class _SachyBodyState extends State<_SachyBody> {
         if (mounted) setState(() => _check = false);
       });
     }
-    _status();
-    final r = _rules.result(_s);
-    if (r != null) {
-      _endTimer = Timer(const Duration(milliseconds: 900), () {
-        if (mounted) widget.shell.finish(RulesOutcome(winner: r.winner, stars: r.stars, score: r.score));
-      });
-      return;
-    }
-    if (_s.turn == 'ai') _scheduleAi();
-  }
-
-  void _scheduleAi() {
-    _aiTimer?.cancel();
-    final ms = (widget.env.tuning.minigames.sachy.aiThinkS * 1000).round();
-    void tick() {
-      if (!mounted) return;
-      if (widget.shell.paused) {
-        _aiTimer = Timer(const Duration(milliseconds: 200), tick);
-        return;
-      }
-      _play(_rules.aiAction(_s, widget.ctx.difficulty, _ai));
-    }
-
-    _aiTimer = Timer(Duration(milliseconds: ms), tick);
+    _op.after(a);
   }
 
   void _timeout() {
-    if (_s.over) return;
-    _aiTimer?.cancel();
+    if (_s.over || _op.atTable) return;
+    _op.halt();
     setState(() {
       _s = _rules.apply(_s, const SachyAction.timeout());
       _refresh();
     });
+    _op.refresh();
     final r = _rules.result(_s)!;
     widget.shell.finish(RulesOutcome(winner: r.winner, stars: r.stars, score: r.score));
   }
@@ -154,8 +153,8 @@ class _SachyBodyState extends State<_SachyBody> {
         children: [
           Text(
             t(MessageKey.sachyMaterial, {
-              'player': sachyMaterial(_s.board, 'player'),
-              'ai': sachyMaterial(_s.board, 'ai'),
+              'player': sachyMaterial(_s.board, _me),
+              'ai': sachyMaterial(_s.board, _op.me.other.name),
             }),
             style: muted,
           ),
@@ -175,9 +174,12 @@ class _SachyBodyState extends State<_SachyBody> {
                     onTapUp: (d) {
                       final cell = box.maxWidth / 5;
                       final r = (d.localPosition.dy / cell).floor(), c = (d.localPosition.dx / cell).floor();
-                      if (r >= 0 && r < 5 && c >= 0 && c < 5) _tap(r * 5 + c);
+                      if (r >= 0 && r < 5 && c >= 0 && c < 5) _tap(_flip ? 24 - (r * 5 + c) : r * 5 + c);
                     },
-                    child: CustomPaint(painter: _BoardPainter(_s.board, targets, _last, _sel), size: Size.infinite),
+                    child: CustomPaint(
+                      painter: _BoardPainter(_s.board, targets, _last, _sel, flip: _flip),
+                      size: Size.infinite,
+                    ),
                   ),
                 ),
               ),
@@ -190,19 +192,22 @@ class _SachyBodyState extends State<_SachyBody> {
 }
 
 /// 5×5 board with glyph pieces; selected square and the last move tinted, targets as dots.
+/// [flip] turns it 180° for the guest at one table; piece colours stay by the rules side.
 class _BoardPainter extends CustomPainter {
-  _BoardPainter(this.board, this.targets, this.last, this.sel);
+  _BoardPainter(this.board, this.targets, this.last, this.sel, {this.flip = false});
 
   final String board;
   final Set<int> targets;
   final List<int> last;
   final int sel;
+  final bool flip;
 
   @override
   void paint(Canvas canvas, Size size) {
     final cell = size.width / 5;
     for (var i = 0; i < 25; i++) {
-      final r = i ~/ 5, c = i % 5;
+      final v = flip ? 24 - i : i;
+      final r = v ~/ 5, c = v % 5;
       final rect = Rect.fromLTWH(c * cell, r * cell, cell, cell);
       canvas.drawRect(
         rect,

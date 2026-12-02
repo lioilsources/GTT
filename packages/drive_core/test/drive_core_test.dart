@@ -15,22 +15,25 @@ CarSpec spec() => parseCarSpec(File('../../content/cars/m0_coupe.json').readAsSt
 RoadGraph crossing() {
   pb.Node n(int x, int y) => pb.Node(x: x * 10, y: y * 10);
   pb.Edge e(int a, int b, List<int> pts, int layer) => pb.Edge(
-      from: a,
-      to: b,
-      points: pts.map((v) => v * 10),
-      lanes: 2,
-      layerFrom: layer,
-      layerTo: layer,
-      kept: true,
-      widthM: 26);
-  return RoadGraph.fromPb(pb.Graph(
-    names: [''],
-    nodes: [n(-300, 0), n(300, 0), n(0, -300), n(0, 300)],
-    edges: [
-      e(0, 1, [-300, 0, 300, 0], 0),
-      e(2, 3, [0, -300, 0, 300], 1)
-    ],
-  ));
+    from: a,
+    to: b,
+    points: pts.map((v) => v * 10),
+    lanes: 2,
+    layerFrom: layer,
+    layerTo: layer,
+    kept: true,
+    widthM: 26,
+  );
+  return RoadGraph.fromPb(
+    pb.Graph(
+      names: [''],
+      nodes: [n(-300, 0), n(300, 0), n(0, -300), n(0, 300)],
+      edges: [
+        e(0, 1, [-300, 0, 300, 0], 0),
+        e(2, 3, [0, -300, 0, 300], 1),
+      ],
+    ),
+  );
 }
 
 void main() {
@@ -94,7 +97,12 @@ void main() {
         run(car, ControlInput(), 4, w);
         var sum = 0.0;
         for (var i = 0; i < 2 * d.stepHz; i++) {
-          car.drive(ControlInput()..steer = 1, (1 / d.stepHz), cruise: tuning.speedMps.cruise, top: tuning.speedMps.topDefault);
+          car.drive(
+            ControlInput()..steer = 1,
+            (1 / d.stepHz),
+            cruise: tuning.speedMps.cruise,
+            top: tuning.speedMps.topDefault,
+          );
           w.step((1 / d.stepHz), subStepCount: d.substeps);
           sum += car.rearSlip + car.frontSlip;
         }
@@ -221,8 +229,10 @@ void benchTests() {
     await initializeForge2D();
     final src = _FilePack(root);
     final city = await City.load(src);
-    final route = resolveRoute(city.graph,
-        BenchRoute.fromJson(jsonDecode(File('../../content/bench/nyc.json').readAsStringSync()) as Map<String, Object?>));
+    final route = resolveRoute(
+      city.graph,
+      BenchRoute.fromJson(jsonDecode(File('../../content/bench/nyc.json').readAsStringSync()) as Map<String, Object?>),
+    );
     expect(route.legs, 5);
     expect(route.length, inInclusiveRange(3000, 5000));
     final d = DriveWorld(city: city, spec: spec(), tuning: tuning);
@@ -241,4 +251,36 @@ void benchTests() {
     expect(t, lessThan(400));
     d.dispose();
   }, timeout: const Timeout(Duration(minutes: 3)));
+
+  test('bench v2: Prague hill routes follow one-way streets and the autopilot drives them (specs/bench.md)', () async {
+    const root = '../../build/packs/prague/';
+    if (!File('${root}manifest.pb').existsSync()) return;
+    await initializeForge2D();
+    final src = _FilePack(root);
+    final city = await City.load(src);
+    final d = DriveWorld(city: city, spec: spec(), tuning: tuning);
+    for (final c in city.manifest.chunks) {
+      d.addChunk(prepareChunk(await src.read(chunkPath(c.x, c.y))));
+    }
+    for (final id in ['petrin', 'letna', 'hradcany']) {
+      final json = jsonDecode(File('../../content/bench/prague-$id.json').readAsStringSync()) as Map<String, Object?>;
+      final def = BenchRoute.fromJson(json);
+      expect(def.oneway, isTrue, reason: id);
+      final route = resolveRoute(city.graph, def);
+      final free = resolveRoute(city.graph, BenchRoute.fromJson({...json, 'oneway': false}));
+      expect(route.length, greaterThanOrEqualTo(free.length - 1e-6), reason: id);
+      final pilot = Autopilot(route, tuning)..start(d);
+      d.beforeStep = (step) => pilot.step(d, d.input, step);
+      var t = 0.0;
+      while (!pilot.finished && t < 600) {
+        d.update(1 / 60);
+        t += 1 / 60;
+      }
+      expect(pilot.finished, isTrue, reason: id);
+      expect(pilot.respawns, lessThanOrEqualTo(2), reason: '$id respawns');
+      // ignore: avoid_print
+      print('bench $id: ${route.length.round()} m, ${t.toStringAsFixed(1)} s, respawns ${pilot.respawns}');
+    }
+    d.dispose();
+  }, timeout: const Timeout(Duration(minutes: 5)));
 }

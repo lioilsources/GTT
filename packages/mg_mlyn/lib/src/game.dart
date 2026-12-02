@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:mg_api/mg_api.dart';
 import 'package:rules_core/rules_core.dart';
@@ -58,43 +56,61 @@ class _MlynBody extends StatefulWidget {
 class _MlynBodyState extends State<_MlynBody> {
   final MlynRules _rules = MlynRules();
   late final Prng _ai = aiPrng(widget.ctx.seed);
-  late MlynState _s = _rules.start(MlynConfig.fromTuning(widget.env.tuning.minigames.mlyn), widget.ctx.seed);
+  late final MlynConfig _cfg = MlynConfig.fromTuning(widget.env.tuning.minigames.mlyn);
+  late final BoardOpponent<MlynState, MlynAction, MlynResult> _op = BoardOpponent(
+    shell: widget.shell,
+    env: widget.env,
+    rules: _rules,
+    thinkS: widget.env.tuning.minigames.mlyn.aiThinkS,
+    initial: () => _rules.start(_cfg, widget.ctx.seed),
+    state: () => _s,
+    encode: (a) => a.toJson(),
+    outcome: (r) => RulesOutcome(winner: r.winner, stars: r.stars, score: r.score),
+    aiMove: () => _rules.aiAction(_s, widget.ctx.difficulty, _ai),
+    play: _play,
+    reset: (s) => setState(() {
+      _s = s;
+      _from = -1;
+      _taking = const [];
+      _lastAi = null;
+      _refresh();
+    }),
+  );
+  late MlynState _s = _op.start();
   List<MlynAction> _legal = const [];
   int _from = -1;
 
   /// Moves waiting for the removal choice (same from and to).
   List<MlynAction> _taking = const [];
+
+  /// The last move of the other side (ringed).
   MlynAction? _lastAi;
-  Timer? _aiTimer;
-  bool _ended = false;
 
   String t(MessageKey k, [Map<String, Object> a = const {}]) => widget.env.t(k, a);
+
+  String get _me => _op.me.name;
+  int _hand(String side) => side == 'player' ? _s.handPlayer : _s.handAi;
 
   @override
   void initState() {
     super.initState();
     widget.hooks.onTimeout = _timeout;
     _refresh();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _status());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _op.refresh());
   }
 
   @override
   void dispose() {
-    _aiTimer?.cancel();
+    _op.stop();
     super.dispose();
   }
 
   void _refresh() {
-    _legal = _s.turn == 'player' && !_s.over ? _rules.legalActions(_s) : const [];
-  }
-
-  void _status() {
-    if (!mounted) return;
-    widget.shell.status(_s.over ? '' : (_s.turn == 'player' ? t(MessageKey.yourTurn) : t(MessageKey.opponentTurn)));
+    _legal = _s.turn == _me && !_s.over ? _rules.legalActions(_s) : const [];
   }
 
   void _tap(int p) {
-    if (widget.shell.paused || _s.over || _s.turn != 'player') return;
+    if (widget.shell.paused || !_op.myTurn()) return;
     if (_taking.isNotEmpty) {
       final m = _taking.where((x) => x.remove == p).firstOrNull;
       if (m != null) {
@@ -104,8 +120,8 @@ class _MlynBodyState extends State<_MlynBody> {
       }
       return;
     }
-    final placing = _s.handPlayer > 0;
-    if (!placing && _s.board[p] == 'w') {
+    final placing = _hand(_me) > 0;
+    if (!placing && _s.board[p] == (_me == 'player' ? 'w' : 'b')) {
       setState(() => _from = _legal.any((m) => m.from == p) ? p : -1);
       return;
     }
@@ -122,52 +138,28 @@ class _MlynBodyState extends State<_MlynBody> {
     setState(() => _taking = ms);
   }
 
+  /// Applies a move of any side (throws when illegal), redraws, then tells the opponent helper.
   void _play(MlynAction a) {
     if (_s.over) return;
+    final n = _rules.apply(_s, a);
     setState(() {
-      _s = _rules.apply(_s, a);
-      if (a.by == 'ai') _lastAi = a;
+      _s = n;
+      if (a.by != _me) _lastAi = a;
       _refresh();
     });
-    _status();
-    final r = _rules.result(_s);
-    if (r != null) {
-      _ended = true;
-      _aiTimer?.cancel();
-      _aiTimer = Timer(const Duration(milliseconds: 900), () {
-        if (mounted) widget.shell.finish(RulesOutcome(winner: r.winner, stars: r.stars, score: r.score));
-      });
-      return;
-    }
-    _scheduleAi();
-  }
-
-  void _scheduleAi() {
-    if (_ended || _s.turn != 'ai' || _s.over) return;
-    _aiTimer?.cancel();
-    final ms = (widget.env.tuning.minigames.mlyn.aiThinkS * 1000).round();
-    void tick() {
-      if (!mounted || _ended) return;
-      if (widget.shell.paused) {
-        _aiTimer = Timer(const Duration(milliseconds: 200), tick);
-        return;
-      }
-      _play(_rules.aiAction(_s, widget.ctx.difficulty, _ai));
-    }
-
-    _aiTimer = Timer(Duration(milliseconds: ms), tick);
+    _op.after(a);
   }
 
   void _timeout() {
-    if (_s.over) return;
-    _ended = true;
-    _aiTimer?.cancel();
+    if (_s.over || _op.atTable) return;
+    _op.halt();
     setState(() {
       _s = _rules.apply(_s, const MlynAction.timeout());
       _taking = const [];
       _from = -1;
       _legal = const [];
     });
+    _op.refresh();
     final r = _rules.result(_s)!;
     widget.shell.finish(RulesOutcome(winner: r.winner, stars: r.stars, score: r.score));
   }
@@ -188,7 +180,7 @@ class _MlynBodyState extends State<_MlynBody> {
   @override
   Widget build(BuildContext context) {
     const muted = TextStyle(color: Color(Tokens.colorUiTextMuted));
-    final placing = _s.handPlayer > 0;
+    final placing = _hand(_me) > 0;
     final targets = _taking.isNotEmpty || (!placing && _from < 0)
         ? const <int>{}
         : {
@@ -201,7 +193,7 @@ class _MlynBodyState extends State<_MlynBody> {
       padding: const EdgeInsets.all(Tokens.spaceMd),
       child: Column(
         children: [
-          Text(t(MessageKey.mlynHand, {'player': _s.handPlayer, 'ai': _s.handAi}), style: muted),
+          Text(t(MessageKey.mlynHand, {'player': _hand(_me), 'ai': _hand(_op.me.other.name)}), style: muted),
           const SizedBox(height: Tokens.spaceSm),
           Expanded(
             child: Center(
