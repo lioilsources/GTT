@@ -41,6 +41,11 @@ jobs:
             echo "DEVELOPER_DIR=$DIR"
             echo "PUB_CACHE=$CACHE/pub"
             echo "GOPATH=$CACHE/go"
+            # The user's go env file may point GOCACHE at a volume the runner service cannot reach
+            # (setup-go hung 85 min on M2). Keep every Go path inside the runner and never fetch toolchains.
+            echo "GOCACHE=$CACHE/go-build"
+            echo "GOENV=off"
+            echo "GOTOOLCHAIN=local"
           } >> "$GITHUB_ENV"
 
       # App Store Connect rejects anything built with a beta Xcode, so stop here
