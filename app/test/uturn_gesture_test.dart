@@ -203,4 +203,61 @@ void main() {
     expect(g.drive.car.uturn.turns, 1, reason: log.join('\n'));
     g.onRemove();
   }, skip: !has);
+
+  /// Donut (specs/drive.md v5): slow down on the handbrake, then full lock; it spins while held.
+  Future<void> donut(WidgetTester tester, MetropoleGame g, Future<void> Function() lock, Future<void> Function() release,
+      List<String> log) async {
+    frames(g, 900, until: () => g.drive.car.forwardSpeed.abs() < tuning.drive.donut.maxMps - 1, log: log);
+    await lock();
+    final lapS = 2 * math.pi / tuning.drive.donut.yawRadS;
+    frames(g, (1.6 * lapS * 60).ceil(), log: log);
+    expect(g.drive.car.uturn.phase, 'donut', reason: log.join('\n'));
+    expect(g.drive.car.uturn.laps, greaterThanOrEqualTo(1), reason: log.join('\n'));
+    await release();
+    frames(g, 2, log: log);
+    expect(g.drive.car.uturn.phase, 'drive');
+    expect(g.drive.car.uturn.donuts, 1);
+  }
+
+  testWidgets('donut A: second finger holds the handbrake, the thumb goes full lock', (tester) async {
+    final g = await start(tester, ControlSchemeId.a);
+    final log = <String>[];
+    final o = Offset(size.width / 2, size.height * 0.7);
+    final thumb = await tester.startGesture(o, pointer: 1);
+    final hand = await tester.startGesture(const Offset(80, 300), pointer: 2);
+    await donut(tester, g, () => thumb.moveTo(o + Offset(0.22 * size.width, 0)), () async {
+      await hand.up();
+    }, log);
+    await thumb.up();
+    g.onRemove();
+  }, skip: !has);
+
+  testWidgets('donut C: the handbrake button and the wheel turned past 90°', (tester) async {
+    final g = await start(tester, ControlSchemeId.c);
+    final log = <String>[];
+    final r = handbrakeButtonRect(size.width, size.height);
+    final hand = await tester.startGesture(Offset(r.left + r.width / 2, r.top + r.height / 2), pointer: 2);
+    final c = SchemeC.wheelCentre(size.width, size.height), rad = SchemeC.wheelRadius(size.width);
+    TestGesture? wheel;
+    await donut(tester, g, () async {
+      wheel = await tester.startGesture(Offset(c.x, c.y - rad), pointer: 1);
+      for (var k = 1; k <= 8; k++) {
+        final a = math.pi * 0.58 * k / 8;
+        await wheel!.moveTo(Offset(c.x - rad * math.sin(a), c.y - rad * math.cos(a)));
+      }
+    }, () => hand.up(), log);
+    await wheel?.up();
+    g.onRemove();
+  }, skip: !has);
+
+  testWidgets('donut keyboard: Space, then arrow to the side', (tester) async {
+    final g = await start(tester, ControlSchemeId.a);
+    final log = <String>[];
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.space);
+    await donut(tester, g, () => tester.sendKeyDownEvent(LogicalKeyboardKey.arrowRight), () async {
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.space);
+    }, log);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowRight);
+    g.onRemove();
+  }, skip: !has);
 }
