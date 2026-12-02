@@ -6,11 +6,11 @@ import { overlays } from '../pause';
 
 /** In-game phone shell (specs/phone.md "Telefon"): bottom sheet, home grid, app slots. */
 
-export const phoneAppIds = ['feed', 'map', 'taxi', 'garage', 'passport', 'camera', 'contacts', 'wallet', 'travel', 'settings'] as const;
+export const phoneAppIds = ['feed', 'map', 'taxi', 'garage', 'passport', 'camera', 'contacts', 'wallet', 'travel', 'radio', 'settings'] as const;
 export type PhoneAppId = (typeof phoneAppIds)[number];
 
 const icons: Record<PhoneAppId, string> = {
-  feed: '▤', map: '⌖', taxi: '⇢', garage: '⌂', passport: '✪', camera: '◉', contacts: '☺', wallet: '¤', travel: '✈', settings: '⚙',
+  feed: '▤', map: '⌖', taxi: '⇢', garage: '⌂', passport: '✪', camera: '◉', contacts: '☺', wallet: '¤', travel: '✈', radio: '♪', settings: '⚙',
 };
 
 /** Mounts an app screen into host; returns unmount. */
@@ -31,6 +31,10 @@ export class Phone {
   private unmount: (() => void) | null = null;
   private app: PhoneAppId | null = null;
   isOpen = false;
+  /** The open app, null on the home screen (the radio keeps playing in its own app, specs/radio.md). */
+  get currentApp(): PhoneAppId | null {
+    return this.isOpen ? this.app : null;
+  }
   /** Release of the pause registration while open (specs/pause.md). */
   private release: (() => void) | null = null;
   onChange: (open: boolean) => void = () => {};
