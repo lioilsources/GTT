@@ -4,6 +4,7 @@ import 'package:coop_core/coop_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:metropole/coop/coop_controller.dart';
 import 'package:metropole/coop/coop_env.dart';
+import 'package:metropole/coop/coop_links.dart';
 import 'package:metropole/coop/coop_paint.dart';
 import 'package:metropole/coop/table_link.dart';
 import 'package:mg_api/mg_api.dart' show TableOutcome;
@@ -62,6 +63,14 @@ void main() {
     }()]));
     expect(again.fp, host.fp);
     expect(host.outcome('draw').outcome, TableOutcome.draw);
+  });
+
+  test('crew codes from invitation links', () {
+    expect(partyCodeFromLink('https://links.example/m/ABCDEFGHIJ'), 'ABCDEFGHIJ');
+    expect(partyCodeFromLink('/m/ABCDEFGHIJ/'), 'ABCDEFGHIJ');
+    expect(partyCodeFromLink('https://example.test/GTT/?party=abcdefghij'), 'abcdefghij');
+    expect(partyCodeFromLink('/?join=X2'), 'X2');
+    expect(partyCodeFromLink('/'), isNull);
   });
 
   test('edge arrows sit on the inset screen border', () {

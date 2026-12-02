@@ -100,6 +100,11 @@ class SprintController extends ChangeNotifier implements WorldMinigame {
     );
   }
 
+  /// Spolu S4: the wall clock (ms since 1970) of a common start with another person; the countdown
+  /// ends then (specs/coop.md v6 "Krok 3"). Taken by the next [start].
+  int? goAtWallMs;
+  int? _goAt;
+
   /// The car is moved (at rest) to the spot's parking point with parkHeading; the race clock starts
   /// at 0 and the pick goes at once.
   @override
@@ -111,6 +116,9 @@ class SprintController extends ChangeNotifier implements WorldMinigame {
     d.spawn(spot.parkX / 10, spot.parkY / 10, spot.parkHeading.toDouble());
     game.camera.snap(d.car.x, d.car.y, d.car.heading, tuning);
     final r = race = SprintRace(_world, t, dests, ctx.difficulty, ctx.seed);
+    _goAt = goAtWallMs;
+    goAtWallMs = null;
+    if (_goAt != null) r.countdownS = math.max(0, (_goAt! - DateTime.now().millisecondsSinceEpoch) / 1000);
     _hits = WorldHits(d, t.hitMinMps);
     _done = onFinish;
     final c = d.car;
@@ -186,6 +194,11 @@ class SprintController extends ChangeNotifier implements WorldMinigame {
     final r = race;
     if (r == null) return;
     final c = game.drive.car;
+    // A common start goes by the wall clock (world dt is clamped on slow frames).
+    final go = _goAt;
+    if (go != null && r.state.phase == 'ready') {
+      r.countdownS = r.clock + dt + math.max(0, (go - DateTime.now().millisecondsSinceEpoch) / 1000);
+    }
     for (final e in r.update(dt, (
       x: c.x,
       y: c.y,
