@@ -9,6 +9,7 @@ import 'extrusion.dart';
 import 'model.dart';
 import 'models.dart';
 import 'palette.dart';
+import 'terrain.dart';
 import 'package:shared_gen/citypack_pb.dart';
 import 'roads.dart';
 import 'streaming.dart';
@@ -36,7 +37,13 @@ class WorldRenderer {
     required this.streamer,
     required this.tuning,
     required this.textures,
-  });
+  }) {
+    relief.terrain = city.terrain;
+  }
+
+  /// Top-down projection of the relief (specs/terrain.md); the game turns it on in a terrain pack
+  /// and moves z_ref, [render] sets the vanishing point to the camera.
+  final relief = Relief();
 
   final City city;
   RoadMeshes roads;
@@ -63,6 +70,12 @@ class WorldRenderer {
   final _paint = ui.Paint()..isAntiAlias = false;
   final _shadowLayer = ui.Paint();
   final _shadowFill = ui.Paint()..isAntiAlias = false;
+  final _shadeMul = ui.Paint()
+    ..isAntiAlias = false
+    ..blendMode = ui.BlendMode.multiply;
+  final _shadeDodge = ui.Paint()
+    ..isAntiAlias = false
+    ..blendMode = ui.BlendMode.colorDodge;
 
   // Pedestrian paving last: above parks and plazas (and water, for bridges), below roads.
   static const _groundOrder = [
@@ -102,7 +115,12 @@ class WorldRenderer {
       cam.apply(canvas, size, tuning);
     }
 
-    final r = cam.visibleRadius(size, tuning);
+    final rel = relief
+      ..vpX = cam.x
+      ..vpY = cam.y
+      ..frame += 1;
+    // Ground below z_ref is drawn closer to the vanishing point: look a bit further.
+    final r = cam.visibleRadius(size, tuning) * (rel.on ? 1.35 : 1);
     final vx = cam.x, vy = cam.y;
     final cm = city.chunkM;
 
@@ -126,11 +144,13 @@ class WorldRenderer {
       _paint.color = pal.ground(kind);
       for (final c in chunks) {
         final v = c.ground[kind];
-        if (v != null) canvas.drawVertices(v, ui.BlendMode.dst, _paint);
+        if (v != null) canvas.drawVertices(v.of(rel), ui.BlendMode.dst, _paint);
       }
     }
     // 2. roads, markings, alleys, zebras
     _roadPasses(canvas, roadKeys, groundPasses);
+    // 2a. hillshade over terrain and roads (specs/terrain.md "Nápovědy reliéfu shora")
+    if (rel.on) _hillshade(canvas, chunks);
     // 2b. building cast shadows (specs/style.md v2) above the road paint, below everything else
     _castShadows(canvas, vx, vy, r);
     _roadblocks(canvas, vx, vy, r);
@@ -179,7 +199,7 @@ class WorldRenderer {
     _batcher.begin();
     final alpha = inTunnel ? 90 : 255;
     for (final b in _visible) {
-      _batcher.add(canvas, texPaint, b, vx, vy, pal, tuning, alpha: alpha);
+      _batcher.add(canvas, texPaint, b, vx, vy, pal, tuning, alpha: alpha, relief: rel);
     }
     _batcher.flush(canvas, texPaint);
     _sw.stop();
@@ -192,6 +212,16 @@ class WorldRenderer {
     layer(close: true, open: false);
     drawDynamic(canvas, 1);
     canvas.restore();
+  }
+
+  void _hillshade(ui.Canvas canvas, List<LoadedChunk> chunks) {
+    for (final c in chunks) {
+      final s = c.shade;
+      if (s == null) continue;
+      canvas.drawVertices(s.multiply.of(relief), ui.BlendMode.dst, _shadeMul);
+      final d = s.dodge;
+      if (d != null) canvas.drawVertices(d.of(relief), ui.BlendMode.dst, _shadeDodge);
+    }
   }
 
   /// Shadows are drawn opaque into their own layer that is composited once with the shadow
@@ -219,7 +249,7 @@ class WorldRenderer {
         open = true;
       }
       for (final v in meshes) {
-        canvas.drawVertices(v, ui.BlendMode.dst, _shadowFill);
+        canvas.drawVertices(v.of(relief), ui.BlendMode.dst, _shadowFill);
       }
     }
     // Roof plans cast the shadows of the buildings they hide (prisms up to height_m).
@@ -268,7 +298,7 @@ class WorldRenderer {
       _paint.color = passColor(p, palette);
       for (final k in keys) {
         final v = roads.chunk(k)?[p];
-        if (v != null) canvas.drawVertices(v, ui.BlendMode.dst, _paint);
+        if (v != null) canvas.drawVertices(v.of(relief), ui.BlendMode.dst, _paint);
       }
     }
   }
@@ -278,13 +308,14 @@ class WorldRenderer {
     final g = city.graph;
     for (var n = 0; n < g.border.length; n++) {
       if (!g.border[n]) continue;
-      final x = g.nodeXY[2 * n], y = g.nodeXY[2 * n + 1];
-      if ((x - vx).abs() > r || (y - vy).abs() > r) continue;
+      final x0 = g.nodeXY[2 * n], y0 = g.nodeXY[2 * n + 1];
+      if ((x0 - vx).abs() > r || (y0 - vy).abs() > r) continue;
+      final (x, y) = relief.at(x0, y0, g.nodeZ[n]);
       for (final ei in g.nodeEdges[n]) {
         final e = g.edges[ei];
         final atEnd = e.to == n;
         final k = atEnd ? e.pointCount - 2 : 1;
-        final dx = e.pts[2 * k] - x, dy = e.pts[2 * k + 1] - y;
+        final dx = e.pts[2 * k] - x0, dy = e.pts[2 * k + 1] - y0;
         final ang = math.atan2(dy, dx);
         canvas.save();
         canvas.translate(x, y);

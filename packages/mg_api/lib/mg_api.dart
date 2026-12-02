@@ -6,3 +6,4 @@ export 'src/art.dart';
 export 'src/contract.dart';
 export 'src/dice.dart';
 export 'src/shell.dart';
+export 'src/table.dart';

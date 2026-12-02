@@ -7,7 +7,8 @@ import { Autopilot, frameStats } from './drive/autopilot';
 import { resolveRoute, routeFile } from './drive/route';
 import { hillPanel } from './drive/hillPanel';
 import { BoostHint, boostHintKey, readBoostHint, writeBoostHint } from './drive/boostHint';
-import { applyKeys, createScheme, SchemeA, SchemeB, SchemeC, type ControlScheme, type ControlSchemeId } from './drive/controls';
+import { readUturnHint, UturnHint, uturnHintKey, writeUturnHint } from './drive/uturnHint';
+import { applyKeys, createScheme, handButton as handButtonRect, SchemeA, SchemeB, SchemeC, type ControlScheme, type ControlSchemeId } from './drive/controls';
 import { DriveWorld } from './drive/driveWorld';
 import { installFlowHud } from './drive/flowHud';
 import { TERRAIN_SPEC } from './drive/slope';
@@ -487,6 +488,8 @@ async function main(): Promise<void> {
   }
   // Boost hint (specs/controls.md v2): a toast for the active scheme until the player boosts.
   const boostHint = new BoostHint(tuning.controls, readBoostHint(store));
+  // U-turn hint (specs/drive.md v4): a toast when the handbrake is held at speed without a turn.
+  const uturnHint = new UturnHint(tuning.drive, readUturnHint(store));
   const finePointer = ((): boolean => {
     try {
       return window.matchMedia('(pointer: fine)').matches;
@@ -564,6 +567,10 @@ async function main(): Promise<void> {
       const ev = boostHint.step(stepDt, drive.car.speed, drive.input.boost);
       if (ev) writeBoostHint(store, boostHint.shown);
       if (ev === 'show') phone.toast(t(boostHintKey(scheme.id, finePointer)));
+      const u = drive.car.uturn;
+      const uev = uturnHint.step(stepDt, drive.input.handbrake, drive.car.speed, u.phase === 'spin' || u.turns > 0);
+      if (uev) writeUturnHint(store, uturnHint.shown);
+      if (uev === 'show') phone.toast(t(uturnHintKey(scheme.id, finePointer)));
     }
     // Test drive countdown in game time (specs/testdrive.md "Odpočet").
     carsHud.tick(stepDt);
@@ -775,11 +782,16 @@ async function main(): Promise<void> {
       ctx.beginPath();
       ctx.arc(scheme.pos.x, scheme.pos.y, 18, 0, 2 * Math.PI);
       ctx.fill();
+    }
+    if (scheme instanceof SchemeA) {
+      // v3: the handbrake button bottom left (specs/controls.md), a second finger anywhere still works.
+      handButton(scheme.handHeld);
     } else if (scheme instanceof SchemeB) {
       ctx.fillStyle = tokens.colorUiControlHalf;
       if (scheme.leftHeld) ctx.fillRect(0, h * 0.6, w / 2, h * 0.4);
       if (scheme.rightHeld) ctx.fillRect(w / 2, h * 0.6, w / 2, h * 0.4);
       boostButton(SchemeB.boostButton(w, h), scheme.boostHeld);
+      handButton(scheme.handHeld);
     } else if (scheme instanceof SchemeC) {
       const ctr = SchemeC.wheelCentre(w, h), r = SchemeC.wheelRadius(w);
       ctx.strokeStyle = tokens.colorUiControlWheel;
@@ -803,14 +815,23 @@ async function main(): Promise<void> {
         ctx.fill();
       };
       rr(SchemeC.pedal(w, h), scheme.brakeHeld ? tokens.colorUiControlBrake : tokens.colorUiControlHint);
-      rr(SchemeC.handButton(w, h), scheme.handHeld ? tokens.colorUiControlHand : tokens.colorUiControlHint);
+      handButton(scheme.handHeld);
       boostButton(SchemeC.boostButton(w, h), scheme.boostHeld);
     }
   }
 
   /** The Boost button of schemes B and C (specs/controls.md v2): a rounded pad with its label. */
   function boostButton(s: { left: number; top: number; width: number; height: number }, held: boolean): void {
-    ctx.fillStyle = held ? tokens.colorUiControlBoost : tokens.colorUiControlHint;
+    pad(s, held ? tokens.colorUiControlBoost : tokens.colorUiControlHint, t('boostButton'));
+  }
+
+  /** The handbrake button of every scheme (specs/controls.md v3), bottom left with its label. */
+  function handButton(held: boolean): void {
+    pad(handButtonRect(size.w, size.h), held ? tokens.colorUiControlHand : tokens.colorUiControlHint, t('handbrakeButton'));
+  }
+
+  function pad(s: { left: number; top: number; width: number; height: number }, fill: string, label: string): void {
+    ctx.fillStyle = fill;
     ctx.beginPath();
     ctx.roundRect(s.left, s.top, s.width, s.height, 10);
     ctx.fill();
@@ -818,7 +839,7 @@ async function main(): Promise<void> {
     ctx.font = `600 ${Math.round(Math.min(s.width * 0.22, 18))}px system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(t('boostButton'), s.left + s.width / 2, s.top + s.height / 2);
+    ctx.fillText(label, s.left + s.width / 2, s.top + s.height / 2);
   }
 
   // WebGL context loss (DUALSTACK 6.3): Babylon restores GPU resources itself; keep the loop alive.

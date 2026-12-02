@@ -77,6 +77,14 @@ class Car {
   /// rules of specs/drive.md as they are.
   double gripScale = 1;
 
+  /// Brake and engine multipliers of the surface under the car (specs/nature.md "Jízda"); 1 on asphalt.
+  double brakeScale = 1;
+  double powerScale = 1;
+
+  /// Longitudinal acceleration the engine and brakes asked for in the last drive step (m/s²);
+  /// 0 = no engine force (the slope force then holds a stopped car, specs/terrain.md "Svah").
+  double accel = 0;
+
   /// Current front wheel angle (radians, + = left).
   double wheelAngle = 0;
   int layer = 0;
@@ -155,6 +163,20 @@ class Car {
     _uturnAway = true;
   }
 
+  /// One step airborne after a terrain edge (specs/terrain.md "Skok"): no tyres, throttle, brake,
+  /// steering or slope, only drag; the angular velocity is kept. Call before `world.step`.
+  void coast() {
+    final v = body.linearVelocity;
+    final drag = body.mass * (t.dragLinear + t.dragQuadratic * v.length);
+    body.applyForce(Vector2(-v.x * drag, -v.y * drag));
+    _uturnAway = true;
+    accel = 0;
+    braking = false;
+    reversing = false;
+    rearSlip = 0;
+    frontSlip = 0;
+  }
+
   /// Radius of the circle around the centre that covers the whole body.
   double get boundingRadius => math.sqrt(halfLength * halfLength + halfWidth * halfWidth) + t.bodyRoundM;
 
@@ -175,7 +197,7 @@ class Car {
   /// Applies controls and tyre forces; call before `world.step`. [slopeF] is the slope
   /// acceleration along the heading this step (m/s², + = pulls forward, i.e. downhill;
   /// specs/terrain.md "Svah"), which the cruise hold cancels (specs/drive.md v2 step 2). Client F
-  /// has no relief yet (F-070), so it is 0 there.
+  /// 0 on the flat.
   void drive(ControlInput input, double dt, {required double cruise, required double top, double slopeF = 0}) {
     final rot = body.rotation;
     final fx = rot.cos, fy = rot.sin; // nose
@@ -208,17 +230,17 @@ class Car {
     reversing = false;
     if (input.brake > 0) {
       if (speedF > t.brakeMinMps) {
-        accel = -spec.brake * input.brake;
+        accel = -spec.brake * input.brake * brakeScale;
         braking = true;
       } else {
         reversing = true;
-        accel = speedF > -t.reverseMaxMps ? -spec.power * t.reversePower : 0;
+        accel = speedF > -t.reverseMaxMps ? -spec.power * powerScale * t.reversePower : 0;
       }
-    } else {
+    } else if (!input.coast) {
       final auto = input.throttle <= 0;
       final thr = auto ? (speedF < wantSpeed ? 1.0 : 0.0) : input.throttle;
       final k = 1 - math.pow((speedF / topSpeed).clamp(0.0, 1.0), 2).toDouble();
-      accel = spec.power * thr * k;
+      accel = spec.power * powerScale * thr * k;
       // Cruise hold (specs/drive.md v2): at or above the wanted speed the engine cancels the
       // downhill pull, so the car neither runs away nor needs the overspeed brake to settle.
       final hold = auto && !input.boost && !input.handbrake && speedF >= wantSpeed
@@ -236,6 +258,7 @@ class Car {
         body.applyAngularImpulse(-input.steer * body.rotationalInertia * t.handbrakeYaw * k * dt);
       }
     }
+    this.accel = accel;
     final rearOff = -axleOffset;
     body.applyForce(Vector2(fx * accel * m, fy * accel * m), point: Vector2(x + fx * rearOff, y + fy * rearOff));
 
@@ -289,6 +312,7 @@ class Car {
     final lat = (-_uturnVx * fy + _uturnVy * fx).abs();
     frontSlip = lat;
     rearSlip = lat;
+    accel = 0;
     braking = false;
     reversing = false;
     return true;

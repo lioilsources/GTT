@@ -5,6 +5,7 @@ import 'package:shared_gen/shared_gen.dart';
 
 import 'car_sprites.dart';
 import 'traffic_painter.dart' show addTrafficSprite;
+import 'relief.dart';
 
 /// Sprite id of the patrols (specs/art.md v2 "Auta"; not tinted, same in every city).
 const policeSprite = 'police_patrol';
@@ -28,8 +29,9 @@ void paintPolice(
   for (final c in traffic.cars) {
     if (!c.police || c.layer != layer) continue;
     final hl = c.halfLength, hw = c.halfWidth;
+    final (px, py) = mapRelief.onMap(c.x, c.y, c.layer);
     canvas.save();
-    canvas.translate(c.x, c.y);
+    canvas.translate(px, py);
     canvas.rotate(c.heading);
     _p.color = shadow;
     canvas.drawRRect(
@@ -46,7 +48,7 @@ void paintPolice(
       if (ph >= 0) {
         batch.over((canvas) {
           canvas.save();
-          canvas.translate(c.x, c.y);
+          canvas.translate(px, py);
           canvas.rotate(c.heading);
           _p.color = ph == 0 ? const Color(Tokens.colorPoliceLightRed) : const Color(Tokens.colorPoliceLightBlue);
           final y0 = ph == 0 ? hw * 0.05 : -hw * 0.6, y1 = ph == 0 ? hw * 0.6 : -hw * 0.05;
