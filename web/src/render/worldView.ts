@@ -49,7 +49,7 @@ import { lookPaint } from '../garage/looks';
 import { paintHex } from '../cars/shape';
 import { NatureView } from './natureView';
 import { bankTris, greenTris } from './natureGeometry';
-import { CHASE_BODY_M, CHASE_NEAR_M, chaseFov, chasePose, FOG_END_M, FOG_START_M, type CameraMode, type ChasePose } from './chase';
+import { CHASE_BODY_M, CHASE_NEAR_M, chaseFov, chasePose, cockpitPose, FOG_END_M, FOG_START_M, isPerspective, type CameraMode, type ChasePose } from './chase';
 import { FarRing, SKY_R } from './farRing';
 import { OccluderFadePlugin, type FadeState } from './occluderFade';
 import type { PackSource } from '../world/citypack';
@@ -76,12 +76,21 @@ export class CameraRig {
    * 3D camera, set by WorldView while it is on; null = the top-down projection below.
    */
   project: ((x: number, y: number, z: number, w: number, h: number) => { x: number; y: number }) | null = null;
+  /** The 3D views draw the near world (and overlays) this far from the car (m); set by WorldView. */
+  nearM = CHASE_NEAR_M;
+  /** High view (specs/camera.md): the top-down view width × camera.high.view_scale. */
+  high = false;
+
+  /** View width factor of the current view (1, or camera.high.view_scale in the high view). */
+  viewScale(t: Tuning): number {
+    return this.high ? t.camera.high.viewScale : 1;
+  }
 
   snap(px: number, py: number, h: number, t: Tuning): void {
     this.x = px;
     this.y = py;
     this.heading = h;
-    this.viewWidth = t.viewWidthM.slow;
+    this.viewWidth = t.viewWidthM.slow * this.viewScale(t);
   }
 
   /** Heading and zoom are smoothed so drifts do not whip the map around. */
@@ -93,7 +102,7 @@ export class CameraRig {
       this.heading = wrap(this.heading + d * (1 - Math.exp(-dt * t.camera.headingFollowRate)));
     }
     const k = Math.min(1, Math.max(0, speed / Math.max(t.speedMps.topDefault, 1)));
-    const target = t.viewWidthM.slow + (t.viewWidthM.fast - t.viewWidthM.slow) * k;
+    const target = (t.viewWidthM.slow + (t.viewWidthM.fast - t.viewWidthM.slow) * k) * this.viewScale(t);
     this.viewWidth += (target - this.viewWidth) * (1 - Math.exp(-dt * t.camera.zoomFollowRate));
   }
 
@@ -125,8 +134,8 @@ export class CameraRig {
 
   /** Radius around the car (metres) that covers the whole screen. */
   visibleRadius(w: number, h: number, t: Tuning): number {
-    // Chase view: traffic, pedestrians and roads around the car out to the near world's reach.
-    if (this.project) return CHASE_NEAR_M;
+    // 3D views: traffic, pedestrians and roads around the car out to the near world's reach.
+    if (this.project) return this.nearM;
     const vw = this.viewWidth * this.zoom, vh = (vw * h) / w;
     const dx = Math.max(t.carAnchor.x, 1 - t.carAnchor.x) * vw;
     const dy = Math.max(t.carAnchor.y, 1 - t.carAnchor.y) * vh;
@@ -302,7 +311,9 @@ export class WorldView {
    */
   private mode: CameraMode = 'topdown';
   chaseSuspended = false;
+  /** A 3D view (chase or cockpit) is drawn; cockpitOn: it is the cockpit (specs/camera.md). */
   private chaseOn = false;
+  private cockpitOn = false;
   /** Far ring, sky and fog of the chase view; idle from above. */
   readonly ring: FarRing;
   private readonly fade: FadeState = { on: false, eye: [0, 0, 0], car: [0, 0, 0] };
@@ -426,9 +437,15 @@ export class WorldView {
     return this.mode;
   }
 
-  /** Switches the camera (specs/terrain.md "Upřesnění T2"): takes effect on the next frame, no rebuild. */
+  /** Switches the camera (specs/camera.md): takes effect on the next frame, no rebuild. */
   setCameraMode(m: CameraMode): void {
     this.mode = m;
+    this.rig.high = m === 'high';
+  }
+
+  /** The cockpit view is drawn this frame (the driven car is hidden). */
+  get cockpit(): boolean {
+    return this.cockpitOn;
   }
 
   /** The chase view is drawn this frame. */
@@ -783,7 +800,7 @@ export class WorldView {
     for (const [k, e] of this.chunks) {
       const c = e.data;
       const dx = Math.max(c.x * cm - car.x, 0, car.x - (c.x + 1) * cm), dy = Math.max(c.y * cm - car.y, 0, car.y - (c.y + 1) * cm);
-      const near = !this.chaseOn || Math.hypot(dx, dy) <= CHASE_NEAR_M;
+      const near = !this.chaseOn || Math.hypot(dx, dy) <= this.rig.nearM;
       if (near === e.near) continue;
       e.near = near;
       for (const m of [e.meshes.terrain, e.meshes.flat, e.meshes.buildings, e.meshes.shadows]) m?.setEnabled(near);
@@ -1048,7 +1065,8 @@ export class WorldView {
     if (!sp) return;
     sp.begin('player');
     const top = this.carParts.top;
-    if (!this.carSprite || !top.isEnabled(false)) return;
+    // Cockpit (specs/camera.md): the driven car is not drawn.
+    if (!this.carSprite || !top.isEnabled(false) || this.cockpitOn) return;
     const look = this.looks?.driven() ?? null;
     const px = sp.size(car.spec.id)!, scale = this.tuning.carScale;
     const night = this.palette.night;
@@ -1237,9 +1255,7 @@ export class WorldView {
 
   /** Off-axis projection: the car sits at car_anchor without moving the camera (DUALSTACK 6.2). */
   private updateCamera(): void {
-    const chase = this.mode === 'chase' && !this.chaseSuspended;
-    if (chase !== this.chaseOn) this.switchCamera(chase);
-    if (chase) {
+    if (this.chaseOn) {
       this.updateChase();
       return;
     }
@@ -1267,19 +1283,34 @@ export class WorldView {
     }
   }
 
+  /**
+   * The view drawn this frame (specs/camera.md): the chosen one, from above while the Camera frames
+   * (chaseSuspended); switches planes and modes before the car and the camera are updated.
+   */
+  private syncMode(): void {
+    const m = this.chaseSuspended && isPerspective(this.mode) ? 'topdown' : this.mode;
+    const chase = isPerspective(m), cockpit = m === 'cockpit';
+    if (chase !== this.chaseOn || cockpit !== this.cockpitOn) this.switchCamera(chase, cockpit);
+    this.rig.nearM = cockpit ? this.tuning.camera.cockpit.nearWorldM : CHASE_NEAR_M;
+    // Cockpit: the driven car (body, shadow, lights) is not drawn.
+    if (this.carRoot.isEnabled(false) === cockpit) this.carRoot.setEnabled(!cockpit);
+  }
+
   /** Near and far planes, fog, fade and the overlay projection of the active mode. */
-  private switchCamera(chase: boolean): void {
+  private switchCamera(chase: boolean, cockpit: boolean): void {
     this.chaseOn = chase;
+    this.cockpitOn = cockpit;
     const cams = [this.camera, this.topCamera];
     for (const c of cams) {
-      c.minZ = chase ? 2 : this.H * 0.25;
+      c.minZ = cockpit ? this.tuning.camera.cockpit.nearM : chase ? 2 : this.H * 0.25;
       c.maxZ = chase ? SKY_R * 1.2 : this.H * 3;
       c.upVector.set(0, 1, 0);
       c.fovMode = TargetCamera.FOVMODE_HORIZONTAL_FIXED;
       c.unfreezeProjectionMatrix();
     }
     // Fog only on the far ring and the water plane: the near world ends before the fog starts.
-    this.fade.on = chase;
+    // The cockpit eye sits in the car: nothing stands between it and the car to fade.
+    this.fade.on = chase && !cockpit;
     this.nature.setChase(chase);
     this.nature.setFog(chase ? FOG_START_M : 1e6, chase ? FOG_END_M : 2e6, this.ring.fogColor);
     this.rig.project = chase ? (x, y, z, w, h) => this.projectChase(x, y, z, w, h) : null;
@@ -1293,9 +1324,14 @@ export class WorldView {
   private updateChase(): void {
     const cam = this.camera, rig = this.rig, t = this.tuning, car = this.drive.car;
     const ground = this.relief ? (x: number, y: number): number | null => this.city.terrain.terrainAt(x, y) : null;
-    const p = (this.pose = chasePose(car.x + rig.shakeX, car.y + rig.shakeY, rig.z, rig.heading, t.camera.chase, rig.zoom, ground));
+    // Cockpit (specs/camera.md): the eye rides with the body (jump and hop lift), no zoom-out or shake.
+    const zCar = this.carRoot.position.y - Z.car + this.carParts.lift.position.y;
+    const p = (this.pose = this.cockpitOn
+      ? cockpitPose(car.x, car.y, zCar, rig.heading, t.camera.cockpit)
+      : chasePose(car.x + rig.shakeX, car.y + rig.shakeY, rig.z, rig.heading, t.camera.chase, rig.zoom, ground));
     const w = this.engine.getRenderWidth(), h = this.engine.getRenderHeight();
-    const f = chaseFov(t.camera.chase, w, h);
+    const f = chaseFov(this.cockpitOn ? t.camera.cockpit : t.camera.chase, w, h);
+    if (this.cockpitOn) for (const c of this.riso ? [cam, this.topCamera] : [cam]) c.minZ = t.camera.cockpit.nearM;
     const target = new Vector3(p.target.x, p.target.z, p.target.y);
     for (const c of this.riso ? [cam, this.topCamera] : [cam]) {
       c.fovMode = f.horizontal ? TargetCamera.FOVMODE_HORIZONTAL_FIXED : TargetCamera.FOVMODE_VERTICAL_FIXED;
@@ -1316,7 +1352,7 @@ export class WorldView {
    */
   private projectChase(x: number, y: number, z: number, w: number, h: number): { x: number; y: number } {
     const car = this.drive.car;
-    if (Math.hypot(x - car.x, y - car.y) > CHASE_NEAR_M) return { x: NaN, y: NaN };
+    if (Math.hypot(x - car.x, y - car.y) > this.rig.nearM) return { x: NaN, y: NaN };
     const m = this.viewProj.m;
     const cx = x * m[0]! + z * m[4]! + y * m[8]! + m[12]!;
     const cy = x * m[1]! + z * m[5]! + y * m[9]! + m[13]!;
@@ -1373,6 +1409,7 @@ export class WorldView {
     const car = this.drive.car;
     const tunnel = car.layer < 0;
     this.updateRelief();
+    this.syncMode();
     if (tunnel !== this.inTunnel) {
       this.inTunnel = tunnel;
       this.tunnelShade.setEnabled(tunnel);

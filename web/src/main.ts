@@ -52,7 +52,7 @@ import { ChunkStreamer } from './world/streaming';
 import { MapNatureSource } from './phone/mapNature';
 import { drawNatureLabels } from './render/natureLabels';
 import { treeHitSound } from './render/treeSound';
-import { readCameraMode, TwoFingerTap, writeCameraMode, type CameraMode } from './render/chase';
+import { CAMERA_MODES, cameraGlyph, cameraLabelKey, nextCameraMode, readCameraMode, TwoFingerTap, writeCameraMode, type CameraMode } from './render/chase';
 import { registerPhoneApp } from './phone';
 import { h } from './minigames/dom';
 import { AppIconChoice, appIconLinks, appIconSection } from './appicon';
@@ -293,24 +293,24 @@ async function main(): Promise<void> {
     view.rig.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
   });
 
-  // Camera switch (specs/terrain.md "Upřesnění T2"): HUD button, two-finger double tap, Settings app.
+  // Camera views (specs/camera.md): HUD button, two-finger double tap and key C go round the cycle,
+  // the Settings app picks one; the icon shows the current view, the title names the next.
   const cameraBtn = $('btn-camera');
   const cameraLabel = (): void => {
-    const chase = view.cameraMode === 'chase';
-    cameraBtn.textContent = chase ? '◢' : '◎';
-    cameraBtn.title = t(chase ? 'cameraTopdown' : 'cameraChase');
+    cameraBtn.textContent = cameraGlyph(view.cameraMode);
+    cameraBtn.title = t(cameraLabelKey(nextCameraMode(view.cameraMode)));
   };
   const setCamera = (m: CameraMode): void => {
     view.setCameraMode(m);
     writeCameraMode(m);
     cameraLabel();
   };
-  const toggleCamera = (): void => setCamera(view.cameraMode === 'chase' ? 'topdown' : 'chase');
+  const toggleCamera = (): void => setCamera(nextCameraMode(view.cameraMode));
   cameraLabel();
   cameraBtn.addEventListener('click', toggleCamera);
   registerPhoneApp('settings', (host) => {
-    const modes = ['topdown', 'chase'] as const;
-    const label = (m: CameraMode): string => `${view.cameraMode === m ? '✓ ' : ''}${t(m === 'chase' ? 'cameraChase' : 'cameraTopdown')}`;
+    const modes = CAMERA_MODES;
+    const label = (m: CameraMode): string => `${view.cameraMode === m ? '✓ ' : ''}${t(cameraLabelKey(m))}`;
     const names = modes.map((m) => h('span.travel-name', {}, label(m)));
     const rows = modes.map((m, i) => h('button.travel-row', { type: 'button', onclick: () => {
       setCamera(m);
@@ -378,6 +378,9 @@ async function main(): Promise<void> {
   const uturnHud = new UturnHud(drive, t, $('hud'), tuning.drive.uturn.toastS);
   window.addEventListener('keydown', (e) => {
     if (e.code === 'KeyJ' && !e.repeat && !pilot) hopHud.press();
+    // Key C: the next camera view (specs/camera.md), not while typing (Spolu name).
+    const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
+    if (e.code === 'KeyC' && !e.repeat && !typing) toggleCamera();
   });
 
   // Loop glue: arrival → minigame → result → cash, stamp, save (specs/loop.md); loads the save.

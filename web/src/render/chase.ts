@@ -1,4 +1,4 @@
-import type { TuningCameraChase } from '../gen/tuning';
+import type { TuningCameraChase, TuningCameraCockpit } from '../gen/tuning';
 
 /**
  * Oblique chase camera of client W (specs/terrain.md "Šikmý pohled", "Upřesnění T2"; P2). Pure
@@ -6,7 +6,29 @@ import type { TuningCameraChase } from '../gen/tuning';
  * and the two-finger double tap. worldView.ts renders it, farRing.ts draws the lod ring.
  */
 
-export type CameraMode = 'topdown' | 'chase';
+/** Camera views in switch order (specs/camera.md): top-down, high, chase, cockpit. */
+export const CAMERA_MODES = ['topdown', 'high', 'chase', 'cockpit'] as const;
+export type CameraMode = (typeof CAMERA_MODES)[number];
+
+/** The next view of the cycle (HUD button, two-finger double tap, key C). */
+export function nextCameraMode(m: CameraMode): CameraMode {
+  return CAMERA_MODES[(CAMERA_MODES.indexOf(m) + 1) % CAMERA_MODES.length]!;
+}
+
+/** The 3D views (chase, cockpit) draw through a perspective camera; the others from above. */
+export function isPerspective(m: CameraMode): boolean {
+  return m === 'chase' || m === 'cockpit';
+}
+
+/** i18n key of a view's name. */
+export function cameraLabelKey(m: CameraMode): 'cameraTopdown' | 'cameraHigh' | 'cameraChase' | 'cameraCockpit' {
+  return m === 'high' ? 'cameraHigh' : m === 'chase' ? 'cameraChase' : m === 'cockpit' ? 'cameraCockpit' : 'cameraTopdown';
+}
+
+/** HUD button glyph of a view (the current one). */
+export function cameraGlyph(m: CameraMode): string {
+  return m === 'high' ? '⊙' : m === 'chase' ? '◢' : m === 'cockpit' ? '◉' : '◎';
+}
 
 /** Far ring radius, fog start and end (m, specs/terrain.md; the fog ramps in squared). */
 export const RING_M = 1500;
@@ -53,13 +75,25 @@ export function chasePose(
   return { eye: { x: ex, y: ey, z: ez }, target: { x: x + dx * c.lookAheadM, y: y + dy * c.lookAheadM, z: zRef } };
 }
 
+/**
+ * Cockpit view (specs/camera.md): the eye `forward_m` ahead of the car's centre along [heading],
+ * `eye_height_m` over [zCar] (ride surface with jump and hop), looking along [heading] `pitch_deg` down.
+ */
+export function cockpitPose(x: number, y: number, zCar: number, heading: number, c: TuningCameraCockpit): ChasePose {
+  const dx = Math.cos(heading), dy = Math.sin(heading);
+  const eye = { x: x + dx * c.forwardM, y: y + dy * c.forwardM, z: zCar + c.eyeHeightM };
+  const pitch = (c.pitchDeg * Math.PI) / 180;
+  const k = Math.cos(pitch) * 100;
+  return { eye, target: { x: eye.x + dx * k, y: eye.y + dy * k, z: eye.z - Math.sin(pitch) * 100 } };
+}
+
 /** Pitch below the horizon (radians) of the default pose: atan(height / (distance + look ahead)). */
 export function chasePitch(c: TuningCameraChase): number {
   return Math.atan2(c.heightM, c.distanceM + c.lookAheadM);
 }
 
 /** `fov_deg` holds for the shorter screen side: horizontal in portrait, vertical in landscape. */
-export function chaseFov(c: TuningCameraChase, w: number, h: number): { fov: number; horizontal: boolean } {
+export function chaseFov(c: { fovDeg: number }, w: number, h: number): { fov: number; horizontal: boolean } {
   return { fov: (c.fovDeg * Math.PI) / 180, horizontal: w <= h };
 }
 
@@ -94,11 +128,16 @@ function defaultStore(): ModeStore | null {
   }
 }
 
+function asMode(v: string | null | undefined): CameraMode | null {
+  return (CAMERA_MODES as readonly string[]).includes(v ?? '') ? (v as CameraMode) : null;
+}
+
 /** Start mode: `?camera=` (debug), else the remembered choice, else top-down (K1 = A). */
 export function readCameraMode(param: string | null, store: ModeStore | null = defaultStore()): CameraMode {
-  if (param === 'chase' || param === 'topdown') return param;
+  const p = asMode(param);
+  if (p) return p;
   try {
-    return store?.getItem(CAMERA_KEY) === 'chase' ? 'chase' : 'topdown';
+    return asMode(store?.getItem(CAMERA_KEY)) ?? 'topdown';
   } catch {
     return 'topdown';
   }
