@@ -7453,7 +7453,7 @@ class TuningRadio {
   /// fade before the sequencer stops on pause
   double pauseFadeS;
 
-  /// limiter ceiling (never exceeded)
+  /// limiter ceiling (never exceeded; true peak stays ≤ -1 dBTP)
   double ceilingDb;
 
   double masterDb;

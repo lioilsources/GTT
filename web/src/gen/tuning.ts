@@ -6924,7 +6924,7 @@ export class TuningRadio {
   fadeS: number;
   /** fade before the sequencer stops on pause */
   pauseFadeS: number;
-  /** limiter ceiling (never exceeded) */
+  /** limiter ceiling (never exceeded; true peak stays ≤ -1 dBTP) */
   ceilingDb: number;
   masterDb: number;
   reverbSize: number;

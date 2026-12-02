@@ -1318,7 +1318,7 @@ radio:                          # specs/radio.md; names in i18n (radioStation_<i
   duck: 0.3                     # volume factor under a ducking overlay (Camera, cards, dialogue)
   fade_s: 1.5                   # station cross-fade
   pause_fade_s: 0.15            # fade before the sequencer stops on pause
-  ceiling_db: -1.0              # limiter ceiling (never exceeded)
+  ceiling_db: -2.0              # limiter ceiling (never exceeded; true peak stays ≤ -1 dBTP)
   master_db: -3.0
   reverb_size: 0.6
   reverb_damp: 0.35
@@ -1371,7 +1371,7 @@ radio:                          # specs/radio.md; names in i18n (radioStation_<i
       delay_mix: 0.45
       reverb_mix: 0.35
       pump: 0.35
-      gain_db: -10.3
+      gain_db: -3.0
     ambient:
       scale: [0, 2, 4, 6, 7, 9, 11]
       degrees: [0, 1, 4, 5, 3]
@@ -1415,7 +1415,7 @@ radio:                          # specs/radio.md; names in i18n (radioStation_<i
       delay_mix: 0.5
       reverb_mix: 0.9
       pump: 0.0
-      gain_db: -1.8
+      gain_db: -0.4
     techno:
       scale: [0, 1, 3, 5, 7, 8, 10]
       degrees: [0, 0, 0, 1, 5]
@@ -1459,7 +1459,7 @@ radio:                          # specs/radio.md; names in i18n (radioStation_<i
       delay_mix: 0.4
       reverb_mix: 0.3
       pump: 0.5
-      gain_db: -6.1
+      gain_db: -4.2
     trance:
       scale: [0, 2, 3, 5, 7, 8, 10]
       degrees: [0, 5, 2, 6, 3]
@@ -1503,7 +1503,7 @@ radio:                          # specs/radio.md; names in i18n (radioStation_<i
       delay_mix: 0.5
       reverb_mix: 0.55
       pump: 0.55
-      gain_db: -6.3
+      gain_db: -5.3
     deephouse:
       scale: [0, 2, 3, 5, 7, 9, 10]
       degrees: [0, 3, 4, 6, 1]
@@ -1591,7 +1591,7 @@ radio:                          # specs/radio.md; names in i18n (radioStation_<i
       delay_mix: 0.45
       reverb_mix: 0.6
       pump: 0.2
-      gain_db: -7.5
+      gain_db: -4.9
     synthwave:
       scale: [0, 2, 3, 5, 7, 8, 10]
       degrees: [0, 5, 2, 6]

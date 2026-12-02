@@ -119,7 +119,8 @@ melodie `root + 12·lead_octave + lead[i]`.
 ### Hlasitost
 
 `gain_db` každé stanice je změřený offline (render 180 s, EBU R128) tak, aby všechny stanice měly
-integrovanou hlasitost −16 LUFS (± 1 LU) a skutečnou špičku pod −1 dBTP. Změna zvuku stanice =
+integrovanou hlasitost −16 LUFS (± 1 LU) a skutečnou špičku nejvýš −1 dBTP (strop limiteru
+`ceiling_db` −2 dB nechává rezervu na špičky mezi vzorky). Změna zvuku stanice =
 nové měření (`web/scripts/radioRender.ts`, viz „Testy“).
 
 ## Ve hře (P2)
