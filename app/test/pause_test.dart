@@ -43,6 +43,7 @@ void main() {
         'dialogue',
         'gallery',
         'garage',
+        'intro',
         'minigame',
         'passport',
         'phone',
