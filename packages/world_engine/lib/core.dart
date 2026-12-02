@@ -8,6 +8,7 @@ export 'src/citypack.dart';
 export 'src/model.dart';
 export 'src/models.dart';
 export 'src/style_geometry.dart';
+export 'src/terrain.dart';
 export 'src/tracks.dart';
 export 'package:shared_gen/citypack_pb.dart' show Manifest, Graph, Landmark, Landmarks, Spot, Spots, GroundKind, RoadClass;
 export 'package:shared_gen/shared_gen.dart';

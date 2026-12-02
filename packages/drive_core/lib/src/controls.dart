@@ -16,7 +16,12 @@ class ControlInput {
   /// Asks for top speed instead of cruise.
   bool boost = false;
 
+  /// Engine off: no automatic throttle and no engine braking (scenario input "coast",
+  /// specs/terrain.md "Scénáře"; the game itself never sets it).
+  bool coast = false;
+
   void reset() {
+    coast = false;
     steer = 0;
     throttle = 0;
     brake = 0;
