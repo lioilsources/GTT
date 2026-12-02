@@ -30,13 +30,13 @@ const forward = (c: Car): number => {
   return v.x * Math.cos(c.heading) + v.y * Math.sin(c.heading);
 };
 
-describe('quick 180 (specs/drive.md v3 step 3b)', () => {
+describe('quick 180 (specs/drive.md v4 step 3b)', () => {
   it('config from tuning: seconds become fixed steps', () => {
     const c = uturnConfig(t);
     expect(c.minSpeedCms).toBe(Math.round(t.uturn.minMps * 100));
     expect(c.windowSteps).toBe(Math.round(t.uturn.windowS * t.stepHz));
     expect(c.maxSteps).toBe(Math.round(t.uturn.maxS * t.stepHz));
-    expect(new UturnRules().specVersion).toBe(3);
+    expect(new UturnRules().specVersion).toBe(4);
   });
 
   for (const steer of [1, -1]) {
@@ -68,14 +68,60 @@ describe('quick 180 (specs/drive.md v3 step 3b)', () => {
     });
   }
 
-  it('city cruise is too slow: a plain handbrake drift, no turn', () => {
-    const { w, c, inp } = rolling('m0_coupe', tuning.speedMps.cruise);
+  it('under uturn.min_mps: a plain handbrake drift, no turn', () => {
+    const { w, c, inp } = rolling('m0_coupe', t.uturn.minMps - 1.5);
     for (let i = 0; i < 2 * t.stepHz; i++) {
       inp.handbrake = true;
       inp.steer = 1;
       step(w, c, inp);
       expect(c.uturn.phase).toBe('drive');
     }
+  });
+
+  it('v4: city cruise without boost is enough when min_mps is under it', () => {
+    const { w, c, inp } = rolling('m0_coupe', Math.max(tuning.speedMps.cruise, t.uturn.minMps + 0.5));
+    inp.steer = 1;
+    step(w, c, inp);
+    inp.handbrake = true;
+    step(w, c, inp);
+    expect(c.uturn.phase).toBe('spin');
+  });
+
+  it('v4: handbrake first, the steer inside the window starts; after it, a plain drift', () => {
+    const win = Math.round(t.uturn.windowS * t.stepHz);
+    for (const late of [win - 1, win + 2]) {
+      const { w, c, inp } = rolling('m0_coupe', 22);
+      inp.handbrake = true;
+      for (let i = 0; i < late; i++) step(w, c, inp);
+      inp.steer = -1;
+      step(w, c, inp);
+      expect(c.uturn.phase).toBe(late <= win ? 'spin' : 'drive');
+    }
+  });
+
+  it('v4: the car turns round a pivot at the front – halfway the tail leads in the direction of travel', () => {
+    const { w, c, inp } = rolling('m0_coupe', 20);
+    inp.handbrake = true;
+    inp.steer = 1;
+    const nose = (): { x: number; y: number } => ({ x: c.x + Math.cos(c.heading) * c.halfLength, y: c.y + Math.sin(c.heading) * c.halfLength });
+    const tail = (): { x: number; y: number } => ({ x: c.x - Math.cos(c.heading) * c.halfLength, y: c.y - Math.sin(c.heading) * c.halfLength });
+    const n0 = nose();
+    let maxRear = 0, maxFront = 0, ahead = false, frontOff = 0;
+    for (let i = 0; i < 3 * t.stepHz && c.uturn.last !== 'turn'; i++) {
+      step(w, c, inp);
+      if (c.uturn.phase !== 'spin') continue;
+      maxRear = Math.max(maxRear, c.rearSlip);
+      maxFront = Math.max(maxFront, c.frontSlip);
+      // The front stays near the old axis (y = 0); the tail swings out sideways.
+      const pv = c.halfLength * t.uturn.pivot;
+      frontOff = Math.max(frontOff, Math.abs(c.y + Math.sin(c.heading) * pv - n0.y));
+      // Past a quarter turn the tail is further along the travel direction (east) than the nose.
+      if (Math.cos(c.heading) < -0.2 && tail().x > nose().x) ahead = true;
+    }
+    expect(c.uturn.turns).toBe(1);
+    expect(ahead).toBe(true);
+    expect(frontOff).toBeLessThan(0.6);
+    expect(maxRear).toBeGreaterThan(maxFront * 1.5);
   });
 
   it('micro vehicles never spin', () => {

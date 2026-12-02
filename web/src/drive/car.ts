@@ -298,15 +298,19 @@ export class Car {
     const w = g.dir * Math.min(Math.PI / u.timeS, (Math.PI - this.uturnRot) / dt);
     this.uturnRot += Math.abs(w) * dt;
     const p = this.uturnRot / Math.PI;
+    // v4: the pivot ahead of the centre slides in the old axis; the body turns round it, so the
+    // tail swings out and overtakes the nose (J-turn), velocity of the centre = vp + ω × (−d · nose).
     const k = this.uturnV0 * ((1 - p) - p * u.keep);
-    this.uturnVx = this.uturnUx * k;
-    this.uturnVy = this.uturnUy * k;
+    const vpx = this.uturnUx * k, vpy = this.uturnUy * k;
+    const d = u.pivot * this.halfLength;
+    this.uturnVx = vpx + w * d * fy;
+    this.uturnVy = vpy - w * d * fx;
     body.setLinearVelocity({ x: this.uturnVx, y: this.uturnVy });
     body.setAngularVelocity(w);
-    // Sliding sideways in the old axis: both axles skid by the velocity across the nose.
-    const lat = Math.abs(-this.uturnVx * fy + this.uturnVy * fx);
-    this.frontSlip = lat;
-    this.rearSlip = lat;
+    // Skid per axle: the velocity across the nose at the axle (the tail draws the wide arc).
+    const lat = -vpx * fy + vpy * fx, axle = this.axleOffset;
+    this.frontSlip = Math.abs(lat + w * (axle - d));
+    this.rearSlip = Math.abs(lat + w * (-axle - d));
     this.accel = 0;
     this.braking = false;
     this.reversing = false;
