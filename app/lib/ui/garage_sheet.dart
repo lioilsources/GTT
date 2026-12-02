@@ -170,8 +170,33 @@ class _GarageSheetState extends State<GarageSheet> {
       height: _previewH,
       sideways: true,
     );
-    Widget subtitle(CarSpec spec) =>
-        Text(carClassName(l, spec.class_), style: const TextStyle(color: Color(Tokens.colorUiTextMuted)));
+    Widget subtitle(CarSpec spec) {
+      const muted = TextStyle(color: Color(Tokens.colorUiTextMuted));
+      final drive = drivetrainLabel(l, spec.drivetrain);
+      if (drive == null) return Text(carClassName(l, spec.class_), style: muted);
+      // Drivetrain tag and hint (specs/drive.md v6 "Garáž").
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Flexible(child: Text(carClassName(l, spec.class_), style: muted)),
+              const SizedBox(width: 6),
+              Container(
+                key: ValueKey('garageDrivetrain:${spec.id}'),
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                decoration: BoxDecoration(
+                  border: Border.all(color: const Color(Tokens.colorUiTextMuted)),
+                  borderRadius: BorderRadius.circular(Tokens.radiusButton),
+                ),
+                child: Text(drive.tag, style: muted.copyWith(fontWeight: FontWeight.w600)),
+              ),
+            ],
+          ),
+          Text(drive.hint, style: muted.copyWith(fontSize: Tokens.fontHudSmall)),
+        ],
+      );
+    }
     return ListView(
       key: const ValueKey('garageCars'),
       children: [
@@ -255,6 +280,15 @@ const _compact = ButtonStyle(
   minimumSize: WidgetStatePropertyAll(Size(0, 30)),
   padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: Tokens.spaceSm)),
 );
+
+/// The garage tag and hint of a drivetrain (`drivetrain*` in i18n, specs/drive.md v6 "Garáž");
+/// null for a car without one (micro vehicles).
+({String tag, String hint})? drivetrainLabel(AppLocalizations l, String? drivetrain) => switch (drivetrain) {
+  'rwd' => (tag: l.drivetrainRwd, hint: l.drivetrainRwdHint),
+  'fwd' => (tag: l.drivetrainFwd, hint: l.drivetrainFwdHint),
+  'awd' => (tag: l.drivetrainAwd, hint: l.drivetrainAwdHint),
+  _ => null,
+};
 
 /// The name of a car class (`carClass*` in i18n, specs/cars.md "Garáž").
 String carClassName(AppLocalizations l, String cls) => switch (cls) {
