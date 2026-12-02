@@ -1,6 +1,8 @@
 import 'package:drive_core/drive_core.dart';
 import 'package:flutter/material.dart';
 
+import '../phone/phone_sheet.dart' show phoneText;
+import '../game/camera_view.dart';
 import '../game/metropole_game.dart';
 import '../l10n/app_localizations.dart';
 import 'package:shared_gen/shared_gen.dart';
@@ -18,6 +20,7 @@ class Hud extends StatelessWidget {
     this.onCarAction,
     this.onHop,
     this.onToRoad,
+    this.camera,
   });
 
   final MetropoleGame game;
@@ -35,6 +38,9 @@ class Hud extends StatelessWidget {
 
   /// "Na silnici" after `flow.rescue.button_after_s` of slow driving (specs/flow.md "Ručně").
   final VoidCallback? onToRoad;
+
+  /// Camera views (specs/camera.md): the round button shows the current one and goes to the next.
+  final CameraViewController? camera;
 
   @override
   Widget build(BuildContext context) {
@@ -211,6 +217,18 @@ class Hud extends StatelessWidget {
                         _RoundButton(icon: Icons.smartphone, tooltip: l.phone, onTap: onPhone!),
                         const SizedBox(width: 6),
                       ],
+                      if (camera != null) ...[
+                        ListenableBuilder(
+                          listenable: camera!,
+                          builder: (context, _) => _RoundButton(
+                            key: const ValueKey('btn-camera'),
+                            icon: camera!.view == CameraView.high ? Icons.zoom_out_map : Icons.center_focus_strong,
+                            tooltip: phoneText(context, cameraViewKey(nextCameraView(camera!.view))),
+                            onTap: camera!.next,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                      ],
                       _RoundButton(icon: Icons.brightness_4, tooltip: l.dayNight, onTap: onNight),
                       const SizedBox(width: 6),
                       _RoundButton(icon: Icons.tune, tooltip: l.debugPanel, onTap: onTuning),
@@ -302,7 +320,7 @@ class _HopButton extends StatelessWidget {
 }
 
 class _RoundButton extends StatelessWidget {
-  const _RoundButton({required this.icon, required this.tooltip, required this.onTap});
+  const _RoundButton({super.key, required this.icon, required this.tooltip, required this.onTap});
   final IconData icon;
   final String tooltip;
   final VoidCallback onTap;

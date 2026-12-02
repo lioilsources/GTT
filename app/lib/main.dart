@@ -9,6 +9,7 @@ import 'package:mg_api/mg_api.dart' show artAssetRoot, loadArtIndex;
 import 'appicon/app_icon.dart';
 import 'appicon/settings_screen.dart';
 import 'cities/cities.dart';
+import 'game/camera_view.dart';
 import 'game/paint/car_sprites.dart';
 import 'l10n/app_localizations.dart';
 import 'phone/phone_controller.dart' show PhoneAppId;
@@ -38,7 +39,9 @@ Future<void> main() async {
   // system once at start and the Settings app of the phone picks another.
   final appIcon = AppIconController();
   unawaited(appIcon.load());
-  registerPhoneApp(PhoneAppId.settings, (context, phone) => SettingsScreen(icons: appIcon));
+  // Camera view (specs/camera.md): a device setting, read before the first game starts.
+  await cameraViews.load();
+  registerPhoneApp(PhoneAppId.settings, (context, phone) => SettingsScreen(icons: appIcon, camera: cameraViews));
   // Start city (specs/cities.md): no URL parameter on F, then the last city, then the first
   // bundled one (the app bundles every CityId, metro.yaml bundle_cities).
   final city = pickStartCity(null, await FileCityStore().read(), CityId.values);

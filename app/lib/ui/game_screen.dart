@@ -16,6 +16,7 @@ import '../booths/booths_layer.dart';
 import '../cities/cities.dart';
 import '../cities/passport_percent.dart';
 import '../game/boost_hint_store.dart';
+import '../game/camera_view.dart';
 import '../game/metropole_game.dart';
 import '../game/pause.dart';
 import '../game/stuck_log.dart';
@@ -96,10 +97,16 @@ class _GameScreenState extends State<GameScreen> {
     // city switch replaces the screen, so the new one takes over here. Not reset on dispose: the
     // old screen is disposed after the new one started.
     artCity = widget.city.id;
+    // Camera view (specs/camera.md): the high view widens the rig; a change applies at once.
+    cameraViews.addListener(_applyCamera);
+    _applyCamera();
   }
+
+  void _applyCamera() => _game.then((g) => g.camera.high = cameraViews.view == CameraView.high, onError: (_) {});
 
   @override
   void dispose() {
+    cameraViews.removeListener(_applyCamera);
     // A game that never reached the GameWidget (still loading) is released when it arrives; a shown
     // one is released by the GameWidget (onRemove: streamer, police, physics).
     if (!_shown) _game.then((g) => g.onRemove(), onError: (_) {});
@@ -337,6 +344,7 @@ class _GameScreenState extends State<GameScreen> {
               Hud(
                 game: game,
                 scheme: _scheme,
+                camera: cameraViews,
                 onNight: () => setState(() => game.setNight(!game.night)),
                 onPhone: phone.toggle,
                 onCarAction: (a) async {

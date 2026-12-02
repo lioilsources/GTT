@@ -3,24 +3,44 @@ import 'package:flutter/material.dart';
 import 'package:mg_api/mg_api.dart' show artAssetRoot;
 import 'package:shared_gen/shared_gen.dart';
 
+import '../game/camera_view.dart';
 import '../phone/phone_sheet.dart' show messageKey, phoneText;
 import 'app_icon.dart';
 
 /// Asset of a mode's whole icon (1024², `metro sync` copies it from assets/ui/app_icon/).
 String appIconAsset(AppIconMode mode) => '${artAssetRoot}ui/app_icon/${mode.name}.png';
 
-/// The Settings app of the phone (specs/appicon.md "Výběr ve hře"): the app icon colour mode as a
-/// row of five tiles; a tap selects at once.
+/// The Settings app of the phone: the camera views as rows, the chosen one with ✓
+/// (specs/camera.md "Přepínání"), then the app icon colour mode as a row of five tiles
+/// (specs/appicon.md "Výběr ve hře"); a tap selects at once.
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key, required this.icons});
+  const SettingsScreen({super.key, required this.icons, required this.camera});
   final AppIconController icons;
+  final CameraViewController camera;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: icons,
+    listenable: Listenable.merge([icons, camera]),
     builder: (context, _) => ListView(
       padding: const EdgeInsets.all(Tokens.spaceMd),
       children: [
+        for (final v in CameraView.values)
+          InkWell(
+            key: ValueKey('camera_${v.name}'),
+            onTap: () => camera.pick(v),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: Tokens.spaceSm),
+              child: Text(
+                '${v == camera.view ? '✓ ' : ''}${phoneText(context, cameraViewKey(v))}',
+                style: TextStyle(
+                  color: const Color(Tokens.colorUiText),
+                  fontSize: Tokens.fontHudSmall,
+                  fontWeight: v == camera.view ? FontWeight.w700 : FontWeight.w400,
+                ),
+              ),
+            ),
+          ),
+        const SizedBox(height: Tokens.spaceMd),
         Text(
           phoneText(context, MessageKey.appIconTitle),
           style: const TextStyle(color: Color(Tokens.colorUiTextMuted), fontSize: Tokens.fontHudSmall),
