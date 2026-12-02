@@ -12,6 +12,7 @@ import 'package:shared_gen/shared_gen.dart';
 import '../loop/loop_controller.dart';
 import '../phone/phone_controller.dart' show PhoneAppId;
 import 'coop_controller.dart';
+import 'coop_notify.dart';
 
 /// A card over the game (invitation, contact offer, add after a game, S4/S5 notices).
 class CoopCard {
@@ -305,6 +306,7 @@ class CoopSocial extends CoopModule with ChangeNotifier {
       ],
     );
     showCard(c, ct.inviteShowS);
+    unawaited(coopNotify(coop.store, background: coop.background, kind: 'invite', title: c.title, body: c.text));
   }
 
   void _onSignals() {

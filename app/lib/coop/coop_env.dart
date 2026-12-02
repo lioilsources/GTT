@@ -164,3 +164,7 @@ String coopLinkBase([String raw = coopLinkDefine]) {
   final b = raw.trim();
   return b.endsWith('/') ? b : '$b/';
 }
+
+/// The App Links / Universal Links host of crew links (`--dart-define=COOP_LINK_HOST=…`, docs/coop-links.md);
+/// '' = links go to the web game with `?party=`.
+const coopLinkHost = String.fromEnvironment('COOP_LINK_HOST');
