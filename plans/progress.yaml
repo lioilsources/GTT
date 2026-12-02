@@ -214,6 +214,8 @@ items:
   - {id: M5-S10, milestone: M5, name: "T3 ladění kopců Prahy, minihry z reliéfu, nejprudší ulice", size: M, status: "čeká na Ol1na",
      started: 2026-11-23T10:44, done: 2026-11-23T11:27, commit: ea2e58b, evidence: "ladění kopců = L-S1 (docs/prague-hills.md, web/test/pragueHills.test.ts, panel Ladění s ?debug); minihry z reliéfu nejsou součástí (Prompts/05 L-S1)"}
   - {id: M5-S11, milestone: M5, name: "metro stuckmap a počítadlo zaseknutí", size: S, status: todo}
+  - {id: M5-S12, milestone: M5, name: "T4 šikmý pohled a kokpit ve F přes Flutter GPU (F-074, F-096 v2)", size: L, status: "čeká na Ol1na",
+     started: 2026-12-02T12:40, done: 2026-12-02T14:40, evidence: "specs/camera.md v2; PR #416 (spec), #417 (CI Flutter 3.47.9), #420 (renderer world_engine: Flutter GPU, hloubka, MSAA, stack zemi v pořadí shora, mosty, prstenec lod, textura oken), #423 (pohledy Za autem a Kokpit v appce, cyklus 4 pohledů, značky na zemi, duchové a kroužky Spolu ve 3D), shared/t4-done (parita F-074 a F-096 flutter done); prototyp: CPU promítnutí + řazení 93k trojúhelníků p50 20,3 ms vs Flutter GPU 1,4–2 ms; testy packages/world_engine/test/view3d_test.dart, app/test/camera_view_test.dart; macOS profile NYC bench p99 snímku za autem 3–5 ms, kokpit 2,5–4,7 ms (shora 3,5–5); iOS simulátor oba pohledy; na Ol1novi: telefon (iPhone profile, Android s Vulkanem), pocit z pohledů"}
   - {id: M5-A1, milestone: M5, name: "citypack validate nyc, prague, tokyo s výškami a přírodou", size: S, status: todo}
   - {id: M5-A2, milestone: M5, name: "scénáře terénu, přírody a flow v toleranci v obou klientech", size: M, status: todo}
   - {id: M5-A3, milestone: M5, name: "60 fps s reliéfem a stromy na obou telefonech (šikmo ve W)", size: S, status: todo}
