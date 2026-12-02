@@ -155,3 +155,12 @@ Future<Map<String, Object?>?> fetchCities(String server, Duration timeout) async
     client.close(force: true);
   }
 }
+
+/// Base of invitation links (the web game; S6 app links use the same address): `COOP_LINK_BASE`
+/// of the build, else the public web game.
+const coopLinkDefine = String.fromEnvironment('COOP_LINK_BASE', defaultValue: 'https://lioilsources.github.io/GTT/');
+
+String coopLinkBase([String raw = coopLinkDefine]) {
+  final b = raw.trim();
+  return b.endsWith('/') ? b : '$b/';
+}

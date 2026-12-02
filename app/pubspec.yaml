@@ -106,6 +106,7 @@ dependencies:
     path: ../packages/game_loop
   coop_core:
     path: ../packages/coop_core
+  qr: ^4.0.1
 
 dev_dependencies:
   flutter_test:

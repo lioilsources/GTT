@@ -18,6 +18,7 @@ import '../cities/passport_percent.dart';
 import '../appicon/settings_screen.dart' show settingsSections;
 import '../coop/coop_controller.dart';
 import '../coop/coop_env.dart';
+import '../coop/coop_install.dart';
 import '../coop/coop_layer.dart';
 import '../game/boost_hint_store.dart';
 import '../game/camera_view.dart';
@@ -88,6 +89,7 @@ class _GameScreenState extends State<GameScreen> {
   CoopController? _coop;
   FileKeyStore? _coopStore;
   Widget Function(BuildContext)? _coopSettings;
+  VoidCallback? _coopUninstall;
   final SaveStore _store = FileSaveStore();
   final CityStore _cities = FileCityStore();
   final BoostHintStore _boostHints = FileBoostHintStore();
@@ -120,6 +122,7 @@ class _GameScreenState extends State<GameScreen> {
     if (!_shown) _game.then((g) => g.onRemove(), onError: (_) {});
     _loop?.save();
     if (_coopSettings != null) settingsSections.remove(_coopSettings);
+    _coopUninstall?.call();
     _coop?.dispose();
     _weather?.dispose();
     _garage?.dispose();
@@ -354,6 +357,7 @@ class _GameScreenState extends State<GameScreen> {
             coop.playing = () =>
                 loop.request.value?.id ??
                 loop.worldGames.entries.where((e) => e.value.active).map((e) => e.key).firstOrNull;
+            _coopUninstall = installCoopModules(coop, loop);
           }
           return Stack(
             fit: StackFit.expand,
