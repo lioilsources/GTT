@@ -44,8 +44,9 @@
   level: P1
   spec: specs/bench.md@2
   lead: web
-  flutter: todo
+  flutter: done
   web: todo
+  checks: {flutter: pass, web: pending}
 - id: F-007
   name: Minigame contract and Gallery
   level: P2
@@ -209,9 +210,9 @@
   spec: specs/economy.md@5
   vectors: vectors/economy.json
   lead: web
-  flutter: todo
+  flutter: done
   web: done
-  checks: {flutter: pending, web: pass}
+  checks: {flutter: pass, web: pass}
 - id: F-026
   name: Save format v5 and migration from v1–v4
   level: P0

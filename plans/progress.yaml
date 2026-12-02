@@ -298,7 +298,7 @@ items:
 
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 2325, passing: 2325, measured: 2026-12-02T03:36}   # metro progress --tests
+  tests: {total: 2328, passing: 2327, measured: 2026-12-02T08:46}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}
