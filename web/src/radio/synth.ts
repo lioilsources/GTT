@@ -508,6 +508,9 @@ class Channel {
   private readonly pumpK: number;
   private lastChord = Number.NaN;
   private lastPadMask = 0;
+  private firstBar = true;
+  /** Called when a new song starts (specs/radiotalk.md; not the bar the station was tuned in on). */
+  onSong: (() => void) | null = null;
   gain = 0;
   fade = 0;
   outL = 0;
@@ -546,6 +549,10 @@ class Channel {
     if (this.step >= radioSteps) {
       this.step = 0;
       this.state = this.rules.apply(this.state, { by: 'player', op: 'bar' });
+      const r = this.s.rules;
+      const idx = this.state.bar - 1;
+      if (!this.firstBar && idx % r.phrase === 0 && Math.floor(idx / r.phrase) % r.form.length === 0) this.onSong?.();
+      this.firstBar = false;
     }
     const st = this.state;
     const snd = this.s.sound;
@@ -646,6 +653,9 @@ export class RadioSynth {
   private dcXr = 0;
   /** Peak absolute output before the safety clip, for tests and the meter. */
   peak = 0;
+  /** Songs started on the tuned station since this synth was made (specs/radiotalk.md). */
+  songs = 0;
+  private volStep = 0;
 
   constructor(
     readonly sr: number,
@@ -687,12 +697,16 @@ export class RadioSynth {
     // At most one station fades out; an older fading one is dropped.
     while (this.channels.length > 1) this.channels.shift();
     this.channels.push(ch);
+    ch.onSong = () => {
+      if (this.channels[this.channels.length - 1] === ch) this.songs++;
+    };
     this.delay.setTime(3 * ch.stepSamples);
   }
 
-  /** Master volume 0..1 (smoothed, 50 ms). */
-  setVolume(v: number): void {
+  /** Master volume 0..1: smoothed over 50 ms, or a linear ramp over [fadeS] seconds. */
+  setVolume(v: number, fadeS = 0): void {
     this.volumeTarget = Math.max(0, Math.min(1, v));
+    this.volStep = fadeS > 0 ? Math.abs(this.volumeTarget - this.volume) / (fadeS * this.sr) : 0;
   }
 
   /** Plays or pauses: a pause fades out in `pauseFadeS`, then the sequencer stops where it was. */
@@ -707,7 +721,11 @@ export class RadioSynth {
     for (let f = 0; f < n; f++) {
       this.running += (this.runningTarget - this.running) * this.runK;
       if (this.runningTarget === 0 && this.running < 1e-4) this.running = 0;
-      this.volume += (this.volumeTarget - this.volume) * this.volK;
+      if (this.volStep > 0) {
+        const d = this.volumeTarget - this.volume;
+        this.volume = Math.abs(d) <= this.volStep ? this.volumeTarget : this.volume + Math.sign(d) * this.volStep;
+        if (this.volume === this.volumeTarget) this.volStep = 0;
+      } else this.volume += (this.volumeTarget - this.volume) * this.volK;
       let x = 0;
       let y = 0;
       if (this.running > 0) {

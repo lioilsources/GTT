@@ -12,6 +12,8 @@ import {
   hudCycle, parsePrefs, RADIO_PREFS_KEY, radioMix, radioOutput, radioStations, serializePrefs, stationGenreKey, stationNameKey,
   type RadioOutput, type RadioPrefs,
 } from './stations';
+import { ASSET_BASE_URL } from '../config';
+import { talkCity, TalkSession } from './talkSession';
 import type { RadioMessage } from './worklet';
 import workletUrl from './worklet.ts?worker&url';
 
@@ -27,6 +29,8 @@ export interface RadioEnv {
   buttons: HTMLElement;
   /** The open phone app id, or null (home screen / closed). */
   phoneApp: () => string | null;
+  /** City of this game: host breaks in its language (specs/radiotalk.md). */
+  cityId: string;
 }
 
 export interface RadioFeature {
@@ -65,6 +69,74 @@ export function installRadio(env: RadioEnv): RadioFeature {
   let tuned = -1;
   let applied: RadioOutput | 'off' | null = null;
   let appliedVolume = -1;
+  // ---------- host breaks (specs/radiotalk.md)
+  let talk: TalkSession | null = null;
+  let talking: { sources: AudioBufferSourceNode[]; gain: GainNode } | null = null;
+  const clips = new Map<string, Promise<AudioBuffer | null>>();
+  const talkOn = tuning.talk.enabled;
+  if (talkOn) {
+    void fetch(`${ASSET_BASE_URL}assets/radio/talk.json`, { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: unknown) => {
+        const c = talkCity(j, env.cityId);
+        if (c) talk = new TalkSession(c, tuning.talk, (Math.random() * 0x100000000) >>> 0);
+      })
+      .catch(() => {});
+  }
+  const clip = (c: AudioContext, path: string): Promise<AudioBuffer | null> => {
+    let p = clips.get(path);
+    if (!p) {
+      p = fetch(`${ASSET_BASE_URL}assets/${path}`)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+        .then((b) => c.decodeAudioData(b))
+        .catch(() => null);
+      clips.set(path, p);
+    }
+    return p;
+  };
+  const speechGain = (): number => prefs.volume * tuning.talk.gain * (mode() === 'duck' ? tuning.duck : 1);
+  const stopTalk = (): void => {
+    if (!talking) return;
+    for (const s of talking.sources) {
+      try {
+        s.stop();
+      } catch {
+        // already ended
+      }
+    }
+    talking.gain.disconnect();
+    talking = null;
+    appliedVolume = -1;
+    apply(tuning.talk.fadeS);
+  };
+  /** A song ended on the tuned station: maybe a host break (only while it plays, not ducked). */
+  const onSong = (): void => {
+    const c = ctx;
+    if (!talk || talking || !c || mode() !== 'play') return;
+    const next = talk.song();
+    if (!next) return;
+    void Promise.all(next.map((p) => clip(c, p))).then(([intro, joke]) => {
+      if (!intro || !joke || talking || mode() !== 'play') return;
+      const gain = c.createGain();
+      gain.gain.value = speechGain();
+      gain.connect(c.destination);
+      const t0 = c.currentTime + tuning.talk.fadeS;
+      const a = c.createBufferSource();
+      a.buffer = intro;
+      const b = c.createBufferSource();
+      b.buffer = joke;
+      a.connect(gain);
+      b.connect(gain);
+      a.start(t0);
+      b.start(t0 + intro.duration + tuning.talk.gapS);
+      b.onended = () => {
+        if (talking?.gain === gain) stopTalk();
+      };
+      talking = { sources: [a, b], gain };
+      appliedVolume = -1;
+      apply(tuning.talk.fadeS);
+    });
+  };
 
   const post = (m: RadioMessage): void => node?.port.postMessage(m);
   const save = (): void => {
@@ -93,6 +165,9 @@ export function installRadio(env: RadioEnv): RadioFeature {
       .then(() => {
         node = new AudioWorkletNode(c, 'metropole-radio', { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2] });
         node.connect(c.destination);
+        node.port.onmessage = (e: MessageEvent<{ type: string }>) => {
+          if (e.data.type === 'song') onSong();
+        };
         post({ type: 'init', stations, mix: radioMix(tuning), seed: (Math.random() * 0x100000000) >>> 0 });
         tuned = -1;
         applied = null;
@@ -107,10 +182,13 @@ export function installRadio(env: RadioEnv): RadioFeature {
   const mode = (): RadioOutput | 'off' =>
     prefs.on ? radioOutput(env.overlays.kinds, env.phoneApp(), typeof document !== 'undefined' && document.hidden) : 'off';
 
-  /** Sends what changed: the station, run / stop, the volume. */
-  function apply(): void {
+  /** Sends what changed: the station, run / stop, the volume ([fadeS] = a ramp for host breaks). */
+  function apply(fadeS = 0): void {
     if (!node) return;
     const m = mode();
+    // A pause or the radio off drops a host break; a duck lowers it with the music.
+    if (talking && m !== 'play' && m !== 'duck') stopTalk();
+    if (talking) talking.gain.gain.value = speechGain();
     const idx = Math.max(0, ids.indexOf(prefs.station));
     if (prefs.on && idx !== tuned) {
       post({ type: 'tune', station: idx });
@@ -120,9 +198,9 @@ export function installRadio(env: RadioEnv): RadioFeature {
       post({ type: 'run', on: m === 'play' || m === 'duck' });
       applied = m;
     }
-    const v = m === 'duck' ? prefs.volume * tuning.duck : prefs.volume;
+    const v = (m === 'duck' ? prefs.volume * tuning.duck : prefs.volume) * (talking ? tuning.talk.duck : 1);
     if (v !== appliedVolume) {
-      post({ type: 'volume', value: v });
+      post({ type: 'volume', value: v, fadeS });
       appliedVolume = v;
     }
   }
@@ -200,7 +278,8 @@ export function installRadio(env: RadioEnv): RadioFeature {
         ...(supported ? [] : [h('p.radio-note', {}, t('radioUnsupported'))]),
         h('div.radio-list', {}, ...rows),
         h('div.radio-controls', {}, play, h('label.radio-vol', {}, h('span', {}, t('radioVolume')), vol)),
-        h('p.radio-note', {}, t('radioPrivacy'))));
+        h('p.radio-note', {}, t('radioPrivacy')),
+        h('p.radio-note', {}, t('radioCredits'))));
     return () => {
       const i = listeners.indexOf(paint);
       if (i >= 0) listeners.splice(i, 1);

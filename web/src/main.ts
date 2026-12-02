@@ -437,7 +437,7 @@ async function main(): Promise<void> {
   // Weather (specs/weather.md): random seed per start, starts clear; ?weather= sets a kind.
   const weather = installWeather({ cityId, tuning, t, drive, view, hud: $('hud'), params });
   // Car radio (specs/radio.md): HUD button, Radio app, play / duck / pause under overlays.
-  const radio = installRadio({ tuning: tuning.radio, t, overlays, buttons: $('buttons'), phoneApp: () => phone.phone.currentApp });
+  const radio = installRadio({ tuning: tuning.radio, t, overlays, buttons: $('buttons'), phoneApp: () => phone.phone.currentApp, cityId });
   const travelPeople: { counts: (() => Promise<import('./coop/meetUi').CitiesInfo | null>) | null } = { counts: null };
   installTravel({ cityId, tuning, t, phone, tracker: passport.tracker, store: loop.store, save: () => loop.save(), onSwitch: () => booths.clear(), people: travelPeople });
   const store = introStore();
