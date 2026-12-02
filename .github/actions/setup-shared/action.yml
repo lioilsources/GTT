@@ -6,6 +6,8 @@ runs:
     - uses: actions/setup-go@v7
       with:
         go-version: '1.26'
+        # Self-hosted runners keep GOPATH between jobs; the cache restore hung there (M2, 85 min).
+        cache: ${{ runner.environment == 'github-hosted' }}
         cache-dependency-path: |
           tools/*/go.sum
           server/*/go.sum
@@ -16,12 +18,12 @@ runs:
     - uses: actions/setup-node@v7
       with:
         node-version: '26'
-        cache: npm
+        cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
         cache-dependency-path: web/package-lock.json
     - uses: subosito/flutter-action@v2
       with:
         flutter-version: '3.47.9'
-        cache: true
+        cache: ${{ runner.environment == 'github-hosted' }}
     - name: Plugins and binaries
       shell: bash
       run: |
