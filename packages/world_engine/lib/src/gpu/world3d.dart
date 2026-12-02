@@ -7,7 +7,7 @@ import 'package:vector_math/vector_math.dart' as vm;
 
 import '../view3d.dart';
 import 'mesh3.dart';
-import 'scene3d.dart' show GroundStack, groundSlots;
+import 'scene3d.dart' show GroundStack, bridgeSlots, groundSlots;
 
 /// The 3D views of client F (specs/camera.md v2 "Klient F (3D)"): Flutter GPU draws the world with
 /// a depth buffer into a texture that the game draws under the HUD. [World3D.load] returns null
@@ -159,7 +159,7 @@ class World3D {
       heightAddressMode: gpu.SamplerAddressMode.repeat,
     );
 
-    void setup({bool write = true}) {
+    void setup({bool write = true, bool depthOnly = false}) {
       // Bindings persist across draws: a texture bound for another shader would stay bound.
       pass.clearBindings();
       pass.bindPipeline(_world);
@@ -167,12 +167,19 @@ class World3D {
       pass.setDepthCompareOperation(gpu.CompareFunction.lessEqual);
       pass.setCullMode(gpu.CullMode.none);
       pass.setColorBlendEnable(true);
-      pass.setColorBlendEquation(gpu.ColorBlendEquation());
+      pass.setColorBlendEquation(depthOnly ? _keepColor : gpu.ColorBlendEquation());
     }
 
-    void drawMesh(gpu.BufferView vb, gpu.BufferView ib, int count, gpu.BufferView frag, {bool write = true}) {
+    void drawMesh(
+      gpu.BufferView vb,
+      gpu.BufferView ib,
+      int count,
+      gpu.BufferView frag, {
+      bool write = true,
+      bool depthOnly = false,
+    }) {
       if (count == 0) return;
-      setup(write: write);
+      setup(write: write, depthOnly: depthOnly);
       pass.bindVertexBuffer(vb);
       pass.bindIndexBuffer(ib, gpu.IndexType.int32);
       pass.bindUniform(vSlot, vu);
@@ -181,7 +188,8 @@ class World3D {
       pass.drawIndexed(count);
     }
 
-    void drawStatic(GpuMesh m, gpu.BufferView frag) => drawMesh(m._vView, m._iView, m.count, frag);
+    void drawStatic(GpuMesh m, gpu.BufferView frag, {bool depthOnly = false}) =>
+        drawMesh(m._vView, m._iView, m.count, frag, depthOnly: depthOnly);
 
     void drawDynamic(Mesh3 m, gpu.BufferView frag) {
       if (m.isEmpty) return;
@@ -199,29 +207,28 @@ class World3D {
       calls++;
       tris += m.count ~/ 3;
     }
-    // The ground stack in the top view's paint order, slot by slot across the chunks, on the
-    // terrain's depth without writing it.
-    for (var slot = 0; slot < groundSlots; slot++) {
-      for (final st in f.stacks) {
-        final n = st.count[slot];
-        if (n == 0) continue;
-        final ib = st.mesh._iView;
-        drawMesh(
-          st.mesh._vView,
-          gpu.BufferView(ib.buffer, offsetInBytes: st.start[slot] * 4, lengthInBytes: n * 4),
-          n,
-          plain,
-          write: false,
-        );
-        calls++;
-        tris += n ~/ 3;
+    // A stack in paint order, slot by slot across the chunks, on the depth so far without
+    // writing it (the top view's order wins over small height differences).
+    void drawStacks(List<GpuStack> stacks, int slots) {
+      for (var slot = 0; slot < slots; slot++) {
+        for (final st in stacks) {
+          final n = st.count[slot];
+          if (n == 0) continue;
+          final ib = st.mesh._iView;
+          drawMesh(
+            st.mesh._vView,
+            gpu.BufferView(ib.buffer, offsetInBytes: st.start[slot] * 4, lengthInBytes: n * 4),
+            n,
+            plain,
+            write: false,
+          );
+          calls++;
+          tris += n ~/ 3;
+        }
       }
     }
-    for (final m in f.bridges) {
-      drawStatic(m, plain);
-      calls++;
-      tris += m.count ~/ 3;
-    }
+
+    drawStacks(f.stacks, groundSlots);
     for (final m in f.buildings) {
       drawStatic(m, faded);
       calls++;
@@ -230,6 +237,18 @@ class World3D {
     final ringFrag = f.ring.isEmpty ? plain : fragOf(fade: false, mask: f.ringMask);
     for (final m in f.ring) {
       drawStatic(m, ringFrag);
+      calls++;
+      tris += m.count ~/ 3;
+    }
+    // Bridges: painted in pass order over what is drawn so far, then their depth is written
+    // (colour kept) so cars and trees under them stay hidden; then the deck skirts.
+    drawStacks(f.bridges, bridgeSlots);
+    for (final st in f.bridges) {
+      drawStatic(st.mesh, plain, depthOnly: true);
+      calls++;
+    }
+    for (final m in f.skirts) {
+      drawStatic(m, plain);
       calls++;
       tris += m.count ~/ 3;
     }
@@ -274,6 +293,14 @@ class World3D {
 
   final stats = Stats3();
   static final _zero = vm.Vector4.zero();
+
+  /// Blending that keeps the colour: a draw that only writes depth.
+  static final _keepColor = gpu.ColorBlendEquation(
+    sourceColorBlendFactor: gpu.BlendFactor.zero,
+    destinationColorBlendFactor: gpu.BlendFactor.one,
+    sourceAlphaBlendFactor: gpu.BlendFactor.zero,
+    destinationAlphaBlendFactor: gpu.BlendFactor.one,
+  );
 }
 
 class Stats3 {
@@ -321,6 +348,7 @@ class Frame3 {
     this.ground = const [],
     this.stacks = const [],
     this.bridges = const [],
+    this.skirts = const [],
     this.buildings = const [],
     this.ring = const [],
     this.ringMask,
@@ -342,7 +370,8 @@ class Frame3 {
   /// Terrain (with depth), then the ground stacks (painter order), then bridges (with depth).
   final List<GpuMesh> ground;
   final List<GpuStack> stacks;
-  final List<GpuMesh> bridges;
+  final List<GpuStack> bridges;
+  final List<GpuMesh> skirts;
   final List<GpuMesh> buildings;
   final List<GpuMesh> ring;
 

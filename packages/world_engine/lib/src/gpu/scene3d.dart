@@ -7,6 +7,8 @@ import 'package:shared_gen/shared_gen.dart';
 
 import '../chunk.dart';
 import '../extrusion.dart' show texPxPerMetreU, texPxPerMetreV;
+import '../model.dart' show RoadGraph;
+import '../tracks.dart' show TrackGraph;
 import '../nature.dart';
 import '../nature_view.dart';
 import '../palette.dart';
@@ -20,10 +22,9 @@ import 'mesh3.dart';
 /// Static 3D meshes of one chunk (specs/camera.md v2 "Klient F (3D)"): built once per chunk and
 /// palette, uploaded to the GPU by world3d.dart.
 
-/// Bias layers (a small depth bias towards the eye per layer) of the meshes drawn with depth
-/// writes: bridges and the tunnel layer.
+/// Bias layers (a small depth bias towards the eye per layer) of the tunnel layer, drawn with
+/// depth writes.
 abstract final class GroundLayer {
-  static const double bridges = 1; // + index in bridgePasses
   static const double tunnel = 1; // + index in tunnelPasses
 }
 
@@ -35,9 +36,15 @@ const double terrainSinkM = 1.5;
 /// Ground kinds in the top-down paint order (renderer.dart).
 const groundOrder = [GroundKind.PARK, GroundKind.PLAZA, GroundKind.RAIL, GroundKind.WATER, GroundKind.PEDESTRIAN];
 
+/// Slots of the bridge stack: the bridge passes.
+int get bridgeSlots => bridgePasses.length;
+
 /// Slots of the ground stack in paint order: the ground kinds (park = the green classes, water =
-/// the water classes, shore and bank), then the road passes on the ground.
-const int groundSlots = 5 + 6;
+/// the water classes, shore and bank), the road passes on the ground, then the tram rails.
+const int groundSlots = 5 + 6 + 1;
+
+/// Rails of the 3D views are this wide (m): the top view's stroke is thinner than a pixel there.
+const double railWidthM = 0.18;
 
 /// Displayed height of a thing [h] metres tall (specs/terrain.md: the extrusion of the top view,
 /// also used by W for buildings and trees in the oblique view).
@@ -58,11 +65,20 @@ class GroundStack {
   final List<int> count;
 }
 
-/// The 3D meshes of one chunk's ground: terrain (with depth), the ground stack, bridges.
-typedef ChunkGround = ({Mesh3 terrain, GroundStack stack, Mesh3 bridges});
+/// The 3D meshes of one chunk's ground: terrain (with depth), the ground stack, the bridge stack
+/// (bridge passes in paint order; their depth is written afterwards) and the deck skirts.
+typedef ChunkGround = ({Mesh3 terrain, GroundStack stack, GroundStack bridges, Mesh3 skirts});
 
 /// Terrain, ground kinds (or nature green and water), roads and bridges of chunk [c].
-ChunkGround buildGround(LoadedChunk c, RoadMeshes roads, Palette pal, Terrain terrain, {required bool nature}) {
+ChunkGround buildGround(
+  LoadedChunk c,
+  RoadMeshes roads,
+  Palette pal,
+  Terrain terrain, {
+  required bool nature,
+  TrackGraph? tracks,
+  double railGaugeM = 1.435,
+}) {
   final d = c.data;
   final cm = c.chunkM;
   final x0 = d.x * cm, y0 = d.y * cm;
@@ -132,16 +148,48 @@ ChunkGround buildGround(LoadedChunk c, RoadMeshes roads, Palette pal, Terrain te
     if (rm != null && !(p == RoadPass.crosswalks && pal.night)) add(rm[p], passColor(p, pal), shaded: true);
     close();
   }
-  // 3. bridges and overpasses at their own height (with depth: what is under them stays hidden)
-  final bm = Mesh3(1024, 3072);
-  if (rm != null) {
-    for (var k = 0; k < bridgePasses.length; k++) {
-      final r = rm[bridgePasses[k]];
-      if (r == null) continue;
-      bm.addRelief(r.xy, r.z, r.indices, passColor(bridgePasses[k], pal), GroundLayer.bridges + k);
+  // Tram rails on the ground (specs/trams.md "Kreslení"): two strips per track, on the chunk's grid.
+  open();
+  if (tracks != null) {
+    const rail = ui.Color(Tokens.colorTramsRail);
+    final step = cm / (terrainN - 1);
+    double zAt(double x, double y) => h == null ? 0 : bilinear(h, (x - x0) / step, (y - y0) / step);
+    for (final e in tracks.edges) {
+      if (e.drawLayer != 0) continue;
+      final n = e.pointCount;
+      for (var i = 0; i + 1 < n; i++) {
+        final ax = e.pts[2 * i], ay = e.pts[2 * i + 1], bx = e.pts[2 * i + 2], by = e.pts[2 * i + 3];
+        final mx = (ax + bx) / 2, my = (ay + by) / 2;
+        if (mx < x0 || mx >= x0 + cm || my < y0 || my >= y0 + cm) continue;
+        final dx = bx - ax, dy = by - ay, l = math.sqrt(dx * dx + dy * dy);
+        if (l < 1e-3) continue;
+        final nx = -dy / l, ny = dx / l;
+        final za = zAt(ax, ay), zb = zAt(bx, by);
+        for (final side in const [-1.0, 1.0]) {
+          final o = side * railGaugeM / 2;
+          final o0 = o - railWidthM / 2, o1 = o + railWidthM / 2;
+          final v0 = m.vert(ax + nx * o0, ay + ny * o0, za, 0, rail.r, rail.g, rail.b);
+          final v1 = m.vert(bx + nx * o0, by + ny * o0, zb, 0, rail.r, rail.g, rail.b);
+          final v2 = m.vert(bx + nx * o1, by + ny * o1, zb, 0, rail.r, rail.g, rail.b);
+          final v3 = m.vert(ax + nx * o1, ay + ny * o1, za, 0, rail.r, rail.g, rail.b);
+          m.quad(v0, v1, v2, v3);
+        }
+      }
     }
   }
-  return (terrain: tm, stack: GroundStack(m, start, count), bridges: bm);
+  close();
+  // 3. bridges and overpasses at their own height, in paint order like the ground (consecutive
+  // segments of a ramp are not quite coplanar); the renderer writes their depth after painting
+  // them, so what drives under them stays hidden.
+  final bm = Mesh3(1024, 3072);
+  final bs = List<int>.filled(bridgePasses.length, 0), bc = List<int>.filled(bridgePasses.length, 0);
+  for (var k = 0; k < bridgePasses.length; k++) {
+    bs[k] = bm.indexCount;
+    final r = rm?[bridgePasses[k]];
+    if (r != null) bm.addRelief(r.xy, r.z, r.indices, passColor(bridgePasses[k], pal), 0);
+    bc[k] = bm.indexCount - bs[k];
+  }
+  return (terrain: tm, stack: GroundStack(m, start, count), bridges: GroundStack(bm, bs, bc), skirts: Mesh3(256, 768));
 }
 
 /// Tunnel roads of chunk [c] (drawn only while the player is inside, like the top view).
@@ -233,32 +281,36 @@ void addBuildings(
   }
 }
 
-/// Side skirts of the bridge decks of chunk [c] (a deck seen from the side has a thickness).
-void addDeckSkirts(Mesh3 m, LoadedChunk c, RoadMeshes roads, Palette pal) {
-  final r = roads.chunk(c.key)?[RoadPass.bridgeEdge];
-  if (r == null) return;
-  // Every edge of the edge-band triangles that is used once is an outline of the deck.
-  final idx = r.indices, xy = r.xy, z = r.z;
-  final count = <int, int>{};
-  int key(int a, int b) => a < b ? a << 32 | b : b << 32 | a;
-  for (var k = 0; k + 2 < idx.length; k += 3) {
-    for (var e = 0; e < 3; e++) {
-      final kk = key(idx[k + e], idx[k + (e + 1) % 3]);
-      count[kk] = (count[kk] ?? 0) + 1;
-    }
-  }
+/// Side skirts of the bridge decks of chunk [c] (a deck seen from the side has a thickness): along
+/// both outer edges of every bridge segment (drawLayer > 0) whose midpoint lies in the chunk, from
+/// the deck down by [deckThicknessM]; none in a flat pack (decks at 0).
+void addDeckSkirts(Mesh3 m, LoadedChunk c, RoadGraph graph, Palette pal) {
+  final cm = c.chunkM;
+  final x0 = c.data.x * cm, y0 = c.data.y * cm;
   final col = pal.bridgeEdge;
   const l = 0.8;
-  for (final e in count.entries) {
-    if (e.value != 1) continue;
-    final a = e.key >> 32, b = e.key & 0xffffffff;
-    final za = z[a], zb = z[b];
-    if (za < 0.5 && zb < 0.5) continue;
-    final v0 = m.vert(xy[2 * a], xy[2 * a + 1], za - deckThicknessM, 0, col.r * l, col.g * l, col.b * l);
-    final v1 = m.vert(xy[2 * b], xy[2 * b + 1], zb - deckThicknessM, 0, col.r * l, col.g * l, col.b * l);
-    final v2 = m.vert(xy[2 * b], xy[2 * b + 1], zb, 0, col.r * l, col.g * l, col.b * l);
-    final v3 = m.vert(xy[2 * a], xy[2 * a + 1], za, 0, col.r * l, col.g * l, col.b * l);
-    m.quad(v0, v1, v2, v3);
+  final r = col.r * l, g = col.g * l, b = col.b * l;
+  for (final e in graph.edges) {
+    if (e.drawLayer <= 0 || e.z == null) continue;
+    final hw = e.width / 2 + 1.2; // the bridgeEdge band (roads.dart)
+    for (var s = 0; s + 1 < e.pointCount; s++) {
+      final ax = e.pts[2 * s], ay = e.pts[2 * s + 1], bx = e.pts[2 * s + 2], by = e.pts[2 * s + 3];
+      final mx = (ax + bx) / 2, my = (ay + by) / 2;
+      if (mx < x0 || mx >= x0 + cm || my < y0 || my >= y0 + cm) continue;
+      final za = e.zOnSeg(s, 0), zb = e.zOnSeg(s, 1);
+      if (za < 0.5 && zb < 0.5) continue;
+      final dx = bx - ax, dy = by - ay, len = math.sqrt(dx * dx + dy * dy);
+      if (len < 1e-3) continue;
+      final nx = -dy / len * hw, ny = dx / len * hw;
+      for (final side in const [-1.0, 1.0]) {
+        final px = nx * side, py = ny * side;
+        final v0 = m.vert(ax + px, ay + py, za - deckThicknessM, 0, r, g, b);
+        final v1 = m.vert(bx + px, by + py, zb - deckThicknessM, 0, r, g, b);
+        final v2 = m.vert(bx + px, by + py, zb - 0.05, 0, r, g, b);
+        final v3 = m.vert(ax + px, ay + py, za - 0.05, 0, r, g, b);
+        m.quad(v0, v1, v2, v3);
+      }
+    }
   }
 }
 
