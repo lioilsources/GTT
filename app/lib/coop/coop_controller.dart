@@ -69,7 +69,13 @@ class CoopController extends ChangeNotifier {
       ..pedPeers = _pedPeers;
     phone.mapPoints.add(_mapPoints);
     phone.mapLabels.add(mapLabels);
-    _life = AppLifecycleListener(onResume: () => client?.retryNow());
+    _life = AppLifecycleListener(
+      onResume: () {
+        background = false;
+        client?.retryNow();
+      },
+      onPause: () => background = true,
+    );
   }
 
   final MetropoleGame game;
@@ -85,6 +91,9 @@ class CoopController extends ChangeNotifier {
   late final DeviceLists lists;
   CoopClient? client;
   final List<CoopModule> modules = [];
+
+  /// The app is in the background (notifications, plan 07 kap. 7.4).
+  bool background = false;
   final List<Ghost> ghosts = [];
   final Stopwatch _clock = Stopwatch()..start();
   bool _started = false;

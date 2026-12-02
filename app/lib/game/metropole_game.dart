@@ -17,10 +17,12 @@ import 'paint/car_painter.dart';
 import 'paint/controls_painter.dart';
 import 'paint/pedestrians_painter.dart';
 import 'paint/police_painter.dart';
+import 'paint/nature_labels.dart';
 import 'paint/props_painter.dart';
 import 'paint/relief.dart';
 import 'paint/traffic_painter.dart';
 import 'paint/trams_painter.dart';
+import '../phone/map_nature.dart';
 import '../ui/passport.dart' show passportCityOf;
 import 'pause.dart';
 
@@ -201,12 +203,22 @@ class MetropoleGame extends Game {
       ..on = city.terrain.enabled
       ..h = tuning.camera.topdown.heightM;
     mapRelief = renderer.relief;
+    // Fallen saplings are not drawn (specs/flow.md); DriveWorld fills city.nature.
+    renderer.treeHidden = drive.treeFallen;
     // Tracks are part of the city even with trams switched off (specs/trams.md).
     _applySkin();
     _tramsPainter = city.trams.isEmpty ? null : TramsPainter(city.trams, tuning.trams);
     camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
     // Every rescue move (specs/flow.md) puts the car elsewhere at once: the camera follows.
     drive.onRescue = (_) => camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
+    // After sinking in water (specs/nature.md "Voda"): the car is on the nearest road; the camera
+    // follows and the tow is paid (economy op "tow").
+    drive.onSunk = (_) {
+      camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
+      for (final f in onTow) {
+        f();
+      }
+    };
     peds = PedestrianWorld(city, tuning);
     _pedBubbles = PedBubblePainter(
       tr(ui.PlatformDispatcher.instance.locale.languageCode, MessageKey.pedestrianBubble),
@@ -568,7 +580,11 @@ class MetropoleGame extends Game {
         gradePct: gradePct,
         altitudeM: altitudeM,
         street: edge?.name ?? '',
-        district: city.districtAt(car.x, car.y),
+        // Inside a named park the park replaces the district (specs/nature.md).
+        district: switch (car.layer == 0 ? city.nature.parkAt(car.x, car.y) : '') {
+          '' => city.districtAt(car.x, car.y),
+          final park => park,
+        },
         speedMps: car.speed,
         layer: car.layer,
         fps: _fps,
@@ -667,7 +683,14 @@ class MetropoleGame extends Game {
 
   bool _hopKey = false;
 
+  /// Called after the car sank in water and was moved to the road (the loop pays the tow).
+  final onTow = <void Function()>[];
+
   final _bollards = BollardPainter();
+  final _natureLabels = NatureLabelPainter();
+
+  /// Water, parks and names of the whole city for the phone Map (specs/nature.md), loaded on first use.
+  late final MapNatureSource mapNature = MapNatureSource(city, data.source);
 
   @override
   void render(ui.Canvas canvas) {
@@ -757,6 +780,7 @@ class MetropoleGame extends Game {
       },
     );
     paintOverWorld?.call(canvas, _size);
+    _natureLabels.paint(canvas, _size, city.nature, camera, tuning);
     _streetLabels(canvas);
     paintScreen?.call(canvas, _size);
     _pedBubbles.paint(canvas, _size, peds, camera, tuning);

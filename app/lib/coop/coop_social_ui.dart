@@ -671,7 +671,5 @@ Widget peopleSection(BuildContext context, CoopSocial s) {
 
 /// The crew invitation link (specs/coop.md S6, K4): `<base>m/<code>` when the build has a link base
 /// with the redirect page, else the web game with `?party=`.
-String coopPartyLink(String code) {
-  final base = coopLinkBase();
-  return '$base?party=$code';
-}
+String coopPartyLink(String code, {String host = coopLinkHost}) =>
+    host.isNotEmpty ? 'https://$host/m/$code' : '${coopLinkBase()}?party=$code';

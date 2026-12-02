@@ -1163,11 +1163,11 @@ export class TuningDrive {
  * Gate (P0) in fixed steps of drive.step_hz.
  */
 export class TuningDriveUturn {
-  /** forward speed needed (v4 → 10 in the done PR, under city cruise 14) */
+  /** forward speed needed (v4: under city cruise 14, no boost needed) */
   minMps: number;
-  /** |steer| needed (v4 → 0.5) */
+  /** |steer| needed */
   minSteer: number;
-  /** the steer may come this long after the handbrake press (v4 → 0.5) */
+  /** the steer may come this long after the handbrake press */
   windowS: number;
   /** half a turn at full rate */
   timeS: number;
@@ -1183,7 +1183,7 @@ export class TuningDriveUturn {
   turnMrad: number;
   /** HUD label "Otočka!" */
   toastS: number;
-  /** v4: spin pivot ahead of the centre, in half-lengths (front axle) */
+  /** v4: spin pivot ahead of the centre, in half-lengths (v5: on the front axle, = axle_offset; was 0.8) */
   pivot: number;
   /** v4: handbrake held at speed this long without a turn shows the hint */
   hintAfterS: number;
@@ -1242,7 +1242,7 @@ export class TuningDriveDonut {
   yawAccel: number;
   /** the front pivot creeps nose first */
   crawlMps: number;
-  /** pivot ahead of the centre, in half-lengths */
+  /** pivot ahead of the centre, in half-lengths (the front axle) */
   pivot: number;
   /** nose-first speed when it grips again */
   exitMps: number;

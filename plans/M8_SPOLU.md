@@ -1,7 +1,7 @@
 # M8 – Spolu (pod-plán)
 
 Plán: `Prompts/07-METROPOLE_COOP_PLAN.md` (C1–C13, defaulty K1–K10). Spec: `specs/coop.md` v7.
-Server: `server/coop`, návod `docs/coop.md`. Parita F-086–F-094 (W `done` za S0–S5, F `todo`, C11: F až v S6).
+Server: `server/coop`, návod `docs/coop.md`. Parita F-086–F-094 (W `done` za S0–S5, F `done` v S6).
 Postup v každé fázi: sdílená vrstva → W → parita, jako u M5. Server běží na JODA za Cloudflare
 Tunnelem (`docs/coop.md`), web na Pages se Spolu; nasazuje se jen na Ol1nův pokyn, zásady soukromí dřív (C13).
 
@@ -13,7 +13,7 @@ Tunnelem (`docs/coop.md`), web na Pages se Spolu; nasazuje se jen na Ol1nův pok
 | S3 | město žije i o samotě (W) | W hotovo, nasazeno (níže) |
 | S4 | společné minihry (W), kontrakt v2 | W hotovo, nasazeno (níže) |
 | S5 | srazy (W) | W hotovo, nasazeno (níže) |
-| S6 | appky (F), odkaz do appky, propojení zařízení, oznámení | todo |
+| S6 | appky (F), odkaz do appky, propojení zařízení, oznámení | F S1–S5 hotovo, odkaz a oznámení čekají na Ol1na, propojení zařízení ne (níže) |
 
 ## S0 – OVĚŘ
 
@@ -314,3 +314,36 @@ z běhu, kterému boti spadli na 403) a tři boti (profily vyexpirují za rok) a
 - F klient: F-093 (místo u stolu, zápasy) a F-025 v4 `todo` do S6.
 - S5: ověřit na dvou telefonech (`plans/verify.yaml` M8-S5); fotka srazu na WebGPU nevyzkoušená (snímek se bere
   na konci snímku z plátna); parkující boti mají stav „jede“ (boti, ne klient); F-094 a F-025 v5 `todo` do S6.
+
+## S6 – Appky (F)
+
+Ol1n 2026-12-02: „Flutteru chybí hodně. Doraž appku do stavu webu.“ PR #391 (`packages/coop_core`: klient
+protokolu 5, P0 pravidla, prokládání, totožnost, seznamy), #392 (kontrakt miniher v2 ve F: místo u stolu
+v `mg_api` a šesti hrách), #399 (Spolu v appce S1–S5), #402 (zásady soukromí: Spolu i v appce), #403
+(release workflowy s `COOP_SERVER`, `docs/coop-apps.md`), #404 (odkaz pozvánky do appky, oznámení za
+přepínačem, společný start Sprintu), tento PR (parita F done F-086…F-094).
+
+| OVĚŘ | Zjištění |
+|---|---|
+| Bajty zpráv v Dartu | Dart protobuf zapíše pole, které bylo nastavené, i s výchozí hodnotou (`wheels: 0` z JSON i `Look(wheels: 0)` z konstruktoru) – 6 vektorů `encode` neprošlo. `coop_core` proto před zápisem výchozí skalární hodnoty smaže (`normalized`), pak 88/88 `encode` a všechny ostatní ops (vektory v7) shodně s Go a W. |
+| Adresa serveru v appce | `--dart-define=COOP_SERVER`; release workflow ji bere z proměnné repa `COOP_SERVER`, jinak `VITE_COOP_SERVER`. Server pouští WebSocket bez `Origin` (dart:io ji neposílá), `COOP_ORIGINS` se appky netýká. |
+| Síť v appce | macOS sandbox potřeboval `com.apple.security.network.client` (bez něj appka tiše nebyla online), Android release neměl `INTERNET` (jen debug/profile) – obojí doplněno. |
+| Coopboty proti nasazenému serveru | Výchozí `-ip-header CF-Connecting-IP` dostane od Cloudflare 403; přes tunel `-ip-header ""`. |
+| Odkaz do appky | Pages projektu nemůže mít `/.well-known` v kořeni domény: Universal Links / App Links potřebují vlastní doménu (K4). Appka bere `/m/<kód>` i `?party=` přes vestavěné deep linking Flutteru (bez pluginu), Android filtr s hostitelem z Gradle vlastnosti; ruční kroky v `docs/coop-apps.md`. |
+| Oznámení | Doručení mimo běh appky chce APNs klíč, FCM a odesílatele na serveru (nové pole protokolu) – mimo S6. Kód za přepínačem `COOP_PUSH` (souhlas, poskytovatel, pozvánka na pozadí). |
+
+**Kouřový test proti nasazenému serveru (2026-12-02):** web (Pages, Playwright) hostí dámu u Karlova náměstí,
+klient F (`coop_core` přes dart:io + `TableLink` appky + Dart pravidla, `app/test/coop_table_smoke_test.dart`)
+přijme pozvánku a hraje za stranu `ai`: zápas 1, seed 552277858, 62 tahů, END_DONE, otisk stavu **91537340**
+v obou klientech (W prohra, F výhra). Appka (macOS, profile, `COOP_SERVER`) se připojila do místnosti Prahy
+spolu se třemi coopboty (počty v `/v1/cities`). Snímky webu `wt-fc_cross_w_*.png`; snímky appky nešly
+(shell nemá právo nahrávat obrazovku).
+
+**Testy:** `coop_core` 43 (vektory coop v7, scénář `interp_jitter`, klient s falešným socketem); appka
+`flutter test` 170+ (nově `coop_test.dart`: adresa, jména, soubor totožnosti, dva `TableLink` se shodným
+otiskem, odkazy party); `mg_dama/test/table_test.dart` (místo u stolu v UI).
+
+**Odchylky / zbývá:** propojení zařízení (kód na deset minut) není – chce nové zprávy protokolu a server
+(specs/coop.md v8); oznámení jen připravená; zvuk klaksonu je systémové cvaknutí s haptikou (F nemá zvukový
+engine); odkaz party se kopíruje do schránky (bez systémového sdílení); skupinová fotka ve F ukládá pohlednici
+bez obrázku obrazovky; úvodní karta (firstrun) Spolu ve F není, protože F úvodní kartu nemá.

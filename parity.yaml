@@ -21,12 +21,12 @@
   name: M0 world view (2.5D extrusion, camera, day/night)
   level: P2
   lead: flutter
-  flutter: wip
+  flutter: done
   web: wip
 - id: F-004
-  name: M0 drive physics (tyre model, handbrake, layers; v3 quick 180 step 3b, v4 front pivot)
+  name: M0 drive physics (tyre model, handbrake, layers; v3 quick 180 step 3b, v4 front pivot, v5 donut)
   level: P1
-  spec: specs/drive.md@4
+  spec: specs/drive.md@5
   scenarios: scenarios/drive
   lead: web
   flutter: wip
@@ -36,8 +36,8 @@
   level: P1
   spec: specs/controls.md@3
   lead: flutter
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
   checks: {flutter: pass, web: pass}
 - id: F-006
   name: D1 benchmark (route, autopilot, measurement)
@@ -621,7 +621,7 @@
   spec: specs/terrain.md@3
   scenarios: scenarios/terrain
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-071
@@ -629,7 +629,7 @@
   level: P2
   spec: specs/terrain.md@3
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-072
@@ -638,7 +638,7 @@
   spec: specs/nature.md@1
   scenarios: scenarios/nature
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-073
@@ -647,7 +647,7 @@
   spec: specs/flow.md@2
   scenarios: scenarios/flow
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-074
@@ -672,7 +672,7 @@
   level: P2
   spec: specs/firstrun.md@4
   lead: web
-  flutter: todo
+  flutter: done
   web: todo
 
 - id: F-078
@@ -749,7 +749,7 @@
   spec: specs/coop.md@7
   vectors: vectors/coop.json
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-087
@@ -757,7 +757,7 @@
   level: P1
   spec: specs/coop.md@3
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-088
@@ -765,7 +765,7 @@
   level: P2
   spec: specs/coop.md@3
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-089
@@ -773,7 +773,7 @@
   level: P2
   spec: specs/coop.md@4
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-090
@@ -781,7 +781,7 @@
   level: P2
   spec: specs/phone.md@6
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-091
@@ -789,7 +789,7 @@
   level: P2
   spec: specs/coop.md@4
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-092
@@ -797,7 +797,7 @@
   level: P2
   spec: specs/coop.md@5
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-093
@@ -805,7 +805,7 @@
   level: P0
   spec: specs/minigames/README.md@2
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-094
@@ -813,13 +813,13 @@
   level: P2
   spec: specs/coop.md@7
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-095
-  name: "Otočka: rychlé otočení o 180° ruční brzdou (brána P0 vectors/drive.json, rotace drive.md v3 krok 3b, HUD Otočka!; v4 městské tempo, čep vpředu, nápověda) (dogfooding 2026-12)"
+  name: "Otočka: rychlé otočení o 180° ruční brzdou (brána P0 vectors/drive.json, rotace drive.md v3 krok 3b, HUD Otočka!; v4 městské tempo, čep vpředu, nápověda; v5 donut – točení na místě) (dogfooding 2026-12)"
   level: P0
-  spec: specs/drive.md@4
+  spec: specs/drive.md@5
   vectors: vectors/drive.json
   lead: web
   flutter: wip

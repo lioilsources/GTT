@@ -6,11 +6,12 @@ import 'chunk.dart';
 import 'chunk_window.dart';
 import 'citypack.dart';
 import 'model.dart';
+import 'nature_view.dart';
 import 'relief_mesh.dart';
 import 'style_geometry.dart';
 
 class LoadedChunk {
-  LoadedChunk(this.data, {this.hidden = const {}, this.chunkM = 256}) {
+  LoadedChunk(this.data, {this.hidden = const {}, this.chunkM = 256, this.nature = false}) {
     final x0 = data.x * chunkM, y0 = data.y * chunkM, step = chunkM / (terrainN - 1);
     for (final g in data.ground) {
       ground[g.kind] = ReliefMesh(g.xy, gridHeights(g.xy, data.terrain, x0, y0, step), g.indices);
@@ -22,6 +23,21 @@ class LoadedChunk {
   /// Side of a chunk (m), for the terrain grid of [data].
   final double chunkM;
   final Map<GroundKind, ReliefMesh> ground = {};
+
+  /// The pack has nature (specs/nature.md): water and green draw from [natureMeshes].
+  final bool nature;
+
+  /// Water and green meshes (specs/nature.md), null without nature; built on first use.
+  NatureMeshes? get natureMeshes {
+    if (!nature || data.nature == null) return null;
+    return _nature ??= NatureMeshes.build(data, chunkM);
+  }
+
+  NatureMeshes? _nature;
+
+  /// Bridge shadows on this chunk's water and the sun they were built for.
+  ReliefMesh? bridgeShadow;
+  (double, double)? bridgeShadowSun;
 
   /// Buildings a landmark roof plan stands in for (specs/models.md): `Chunk.buildings` indices.
   /// They are not drawn and cast no shadow; [ChunkData.buildings] keeps them for collisions.
@@ -75,6 +91,8 @@ class LoadedChunk {
       v.dispose();
     }
     _shade?.dispose();
+    _nature?.dispose();
+    bridgeShadow?.dispose();
     _disposeShadows();
   }
 }
@@ -142,7 +160,7 @@ class ChunkStreamer {
       final bytes = await source.read(chunkPath(cx, cy));
       final data = await compute(prepareChunkOf, (bytes, city.chunkM), debugLabel: 'chunk $cx,$cy');
       if (_disposed || loaded.containsKey(key)) return;
-      final c = LoadedChunk(data, hidden: hiddenIn(key), chunkM: city.chunkM);
+      final c = LoadedChunk(data, hidden: hiddenIn(key), chunkM: city.chunkM, nature: city.nature.enabled);
       loaded[key] = c;
       _failedAt.remove(key);
       onLoaded?.call(c);
