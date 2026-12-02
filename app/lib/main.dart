@@ -73,7 +73,6 @@ class MetropoleApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: GameScreen(city: city),
       // A deep link's path is not a route of the app: the game screen stays, the link only carries data.
       onGenerateInitialRoutes: (_) => [MaterialPageRoute<void>(builder: (_) => GameScreen(city: city))],
     );
