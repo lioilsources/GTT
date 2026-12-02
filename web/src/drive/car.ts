@@ -276,7 +276,7 @@ export class Car {
    */
   private uturnSpin(input: ControlInput, dt: number, speedF: number, vx: number, vy: number, fx: number, fy: number): boolean {
     const g = this.uturn, a = this.uturnAct, u = this.t.uturn, body = this.body;
-    const spinning = g.phase === 'spin';
+    const spinning = g.phase === 'spin' || g.phase === 'donut';
     a.handbrake = input.handbrake;
     a.steerPm = Math.round(clamp(input.steer, -1, 1) * 1000);
     a.speedCms = Math.floor(speedF * 100);
@@ -293,6 +293,17 @@ export class Car {
       const k = u.keep * this.uturnV0;
       body.setLinearVelocity({ x: fx * k, y: fy * k });
       body.setAngularVelocity(0);
+    } else if (g.last === 'donut') {
+      this.uturnRot = 0;
+    } else if (g.last === 'donutEnd') {
+      // v5: the car grips again and drives where it points.
+      const k = this.t.donut.exitMps;
+      body.setLinearVelocity({ x: fx * k, y: fy * k });
+      body.setAngularVelocity(0);
+    }
+    if (g.phase === 'donut') {
+      this.donutStep(input.boost, dt, fx, fy);
+      return true;
     }
     if (g.phase !== 'spin') return false;
     const w = g.dir * Math.min(Math.PI / u.timeS, (Math.PI - this.uturnRot) / dt);
@@ -315,6 +326,30 @@ export class Car {
     this.braking = false;
     this.reversing = false;
     return true;
+  }
+
+  /**
+   * Donut (specs/drive.md v5 step 3c): the tail spins round a pivot at the front that creeps nose
+   * first; the spin rate eases towards dir · yaw (× boost_yaw with boost).
+   */
+  private donutStep(boost: boolean, dt: number, fx: number, fy: number): void {
+    const n = this.t.donut, body = this.body;
+    const w0 = body.getAngularVelocity();
+    const target = this.uturn.dir * n.yawRadS * (boost ? n.boostYaw : 1);
+    const w = w0 + clamp(target - w0, -n.yawAccel * dt, n.yawAccel * dt);
+    this.uturnRot += Math.abs(w) * dt;
+    const vpx = fx * n.crawlMps, vpy = fy * n.crawlMps;
+    const d = n.pivot * this.halfLength;
+    this.uturnVx = vpx + w * d * fy;
+    this.uturnVy = vpy - w * d * fx;
+    body.setLinearVelocity({ x: this.uturnVx, y: this.uturnVy });
+    body.setAngularVelocity(w);
+    const lat = -vpx * fy + vpy * fx, axle = this.axleOffset;
+    this.frontSlip = Math.abs(lat + w * (axle - d));
+    this.rearSlip = Math.abs(lat + w * (-axle - d));
+    this.accel = 0;
+    this.braking = false;
+    this.reversing = false;
   }
 
   /**

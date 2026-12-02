@@ -36,7 +36,7 @@ describe('quick 180 (specs/drive.md v4 step 3b)', () => {
     expect(c.minSpeedCms).toBe(Math.round(t.uturn.minMps * 100));
     expect(c.windowSteps).toBe(Math.round(t.uturn.windowS * t.stepHz));
     expect(c.maxSteps).toBe(Math.round(t.uturn.maxS * t.stepHz));
-    expect(new UturnRules().specVersion).toBe(4);
+    expect(new UturnRules().specVersion).toBe(5);
   });
 
   for (const steer of [1, -1]) {
@@ -68,13 +68,13 @@ describe('quick 180 (specs/drive.md v4 step 3b)', () => {
     });
   }
 
-  it('under uturn.min_mps: a plain handbrake drift, no turn', () => {
+  it('under uturn.min_mps: a plain handbrake drift, no turn (later, slow enough, a donut)', () => {
     const { w, c, inp } = rolling('m0_coupe', t.uturn.minMps - 1.5);
     for (let i = 0; i < 2 * t.stepHz; i++) {
       inp.handbrake = true;
       inp.steer = 1;
       step(w, c, inp);
-      expect(c.uturn.phase).toBe('drive');
+      expect(c.uturn.phase).not.toBe('spin');
     }
   });
 

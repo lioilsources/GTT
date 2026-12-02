@@ -1,9 +1,10 @@
 import 'package:rules_core/rules_core.dart';
 import 'package:shared_gen/shared_gen.dart';
 
-/// Quick 180 (J-turn) gate, specs/drive.md v3 "Brána otočky" (P0, vector module `drive`): decides
-/// from integer inputs, one action per fixed drive step, when the spin starts, ends or is called
-/// off. The spin itself is physics ([Car.drive] step 3b, P1). Port of web/src/drive/uturn.ts.
+/// Quick 180 (J-turn) and donut gate, specs/drive.md v5 "Brána otočky a donutu" (P0, vector module
+/// `drive`): decides from integer inputs, one action per fixed drive step, when the spin or the donut
+/// starts, ends or is called off. The motion is physics ([Car.drive] steps 3b and 3c, P1). Port of
+/// web/src/drive/uturn.ts.
 class UturnConfig {
   const UturnConfig({
     required this.minSpeedCms,
@@ -12,6 +13,9 @@ class UturnConfig {
     required this.maxSteps,
     required this.turnMrad,
     required this.cooldownSteps,
+    required this.donutMaxCms,
+    required this.donutSteerPm,
+    required this.lapMrad,
   });
 
   /// Config from tuning: seconds become fixed drive steps (`round(s · step_hz)`).
@@ -25,6 +29,9 @@ class UturnConfig {
       maxSteps: steps(u.maxS),
       turnMrad: u.turnMrad,
       cooldownSteps: steps(u.cooldownS),
+      donutMaxCms: (t.donut.maxMps * 100).round(),
+      donutSteerPm: (t.donut.minSteer * 1000).round(),
+      lapMrad: t.donut.lapMrad,
     );
   }
 
@@ -35,6 +42,9 @@ class UturnConfig {
     maxSteps: j['maxSteps'] as int,
     turnMrad: j['turnMrad'] as int,
     cooldownSteps: j['cooldownSteps'] as int,
+    donutMaxCms: j['donutMaxCms'] as int,
+    donutSteerPm: j['donutSteerPm'] as int,
+    lapMrad: j['lapMrad'] as int,
   );
 
   final int minSpeedCms;
@@ -43,6 +53,11 @@ class UturnConfig {
   final int maxSteps;
   final int turnMrad;
   final int cooldownSteps;
+
+  /// v5 donut.
+  final int donutMaxCms;
+  final int donutSteerPm;
+  final int lapMrad;
 }
 
 /// Mutable gate state; [UturnRules.apply] works on a copy, the car steps its own in place.
@@ -56,10 +71,13 @@ class UturnState {
     this.cool = 0,
     this.turns = 0,
     this.aborts = 0,
+    this.donuts = 0,
+    this.lap = 0,
+    this.laps = 0,
     this.last = '',
   });
 
-  /// `drive` or `spin`.
+  /// `drive`, `spin` or `donut` (v5).
   String phase;
   bool hb;
   int held;
@@ -68,8 +86,11 @@ class UturnState {
   int cool;
   int turns;
   int aborts;
+  int donuts;
+  int lap;
+  int laps;
 
-  /// This step's event: '', `start`, `turn` or `abort`.
+  /// This step's event: '', `start`, `turn`, `abort`, `donut`, `lap` or `donutEnd`.
   String last;
 
   UturnState copy() => UturnState(
@@ -81,6 +102,9 @@ class UturnState {
     cool: cool,
     turns: turns,
     aborts: aborts,
+    donuts: donuts,
+    lap: lap,
+    laps: laps,
     last: last,
   );
 
@@ -93,6 +117,9 @@ class UturnState {
     'cool': cool,
     'turns': turns,
     'aborts': aborts,
+    'donuts': donuts,
+    'lap': lap,
+    'laps': laps,
     'last': last,
   };
 }
@@ -144,6 +171,41 @@ UturnState uturnStep(UturnConfig c, UturnState s, UturnAction a) {
         ..dir = a.steerPm > 0 ? -1 : 1
         ..spin = 0
         ..last = 'start';
+    } else if (a.handbrake &&
+        s.cool == 0 &&
+        a.speedCms.abs() <= c.donutMaxCms &&
+        a.steerPm.abs() >= c.donutSteerPm) {
+      // v5 donut: slow or standing, handbrake + full lock.
+      s
+        ..phase = 'donut'
+        ..dir = a.steerPm > 0 ? -1 : 1
+        ..lap = 0
+        ..donuts += 1
+        ..last = 'donut';
+    }
+    return s;
+  }
+  if (s.phase == 'donut') {
+    if (a.hit) {
+      s
+        ..phase = 'drive'
+        ..dir = 0
+        ..last = 'abort'
+        ..aborts += 1
+        ..cool = c.cooldownSteps;
+    } else if (!a.handbrake || a.steerPm.abs() < c.donutSteerPm) {
+      s
+        ..phase = 'drive'
+        ..dir = 0
+        ..last = 'donutEnd';
+    } else {
+      s.dir = a.steerPm > 0 ? -1 : 1;
+      if (a.rotMrad >= (s.lap + 1) * c.lapMrad) {
+        s
+          ..lap += 1
+          ..laps += 1
+          ..last = 'lap';
+      }
     }
     return s;
   }
@@ -176,7 +238,7 @@ class UturnRules extends MgRules<UturnState, UturnAction, Map<String, Object?>> 
   @override
   String get id => 'drive';
   @override
-  int get specVersion => 4;
+  int get specVersion => 5;
 
   UturnConfig? _cfg;
   UturnConfig get config => _cfg ?? (throw StateError('drive: init first'));

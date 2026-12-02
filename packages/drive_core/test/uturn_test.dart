@@ -35,12 +35,12 @@ void main() {
       expect(c.minSpeedCms, (t.uturn.minMps * 100).round());
       expect(c.windowSteps, (t.uturn.windowS * t.stepHz).round());
       expect(c.maxSteps, (t.uturn.maxS * t.stepHz).round());
-      expect(UturnRules().specVersion, 4);
+      expect(UturnRules().specVersion, 5);
     });
 
     test('illegal steer is rejected', () {
       final r = UturnRules();
-      final s = r.init(const {'minSpeedCms': 1600, 'minSteerPm': 800, 'windowSteps': 2, 'maxSteps': 5, 'turnMrad': 3130, 'cooldownSteps': 2}, 1);
+      final s = r.init(const {'minSpeedCms': 1600, 'minSteerPm': 800, 'windowSteps': 2, 'maxSteps': 5, 'turnMrad': 3130, 'cooldownSteps': 2, 'donutMaxCms': 800, 'donutSteerPm': 800, 'lapMrad': 6283}, 1);
       expect(() => r.apply(s, UturnAction(steerPm: 1001)), throwsA(isA<IllegalAction>()));
       expect(() => r.actionFromJson(const {'by': 'player', 'op': 'tick'}), throwsA(isA<IllegalAction>()));
     });
@@ -83,14 +83,14 @@ void main() {
       });
     }
 
-    test('under uturn.min_mps: a plain handbrake drift, no turn', () {
+    test('under uturn.min_mps: a plain handbrake drift, no turn (later, slow enough, a donut)', () {
       final (:w, :c, :inp) = rolling('m0_coupe', t.uturn.minMps - 1.5);
       for (var i = 0; i < 2 * t.stepHz; i++) {
         inp
           ..handbrake = true
           ..steer = 1;
         step(w, c, inp);
-        expect(c.uturn.phase, 'drive');
+        expect(c.uturn.phase, isNot('spin'));
       }
       w.destroy();
     });
