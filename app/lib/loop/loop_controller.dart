@@ -59,6 +59,7 @@ class LoopController extends ChangeNotifier {
     };
     restore(normalizeSave(cfg, saved));
     phone.onArrived.add(_arrived);
+    game.onTow.add(tow);
     game.fleet.onCarChanged.add((_) => save());
     game.fleet.onBought.add((_, _) => save());
     game.hud.addListener(_tick);
