@@ -285,6 +285,11 @@
   --color-garage-smoke-4: #FFE66B;
   --color-garage-level: #F2BD2C;
   --color-garage-level-empty: #FFFFFF33;
+  --color-radio-accent: #5CF2C2;
+  --color-radio-off: #FFFFFF8C;
+  --color-radio-button: #0E0E12B3;
+  --color-radio-row: #FFFFFF0F;
+  --color-radio-row-on: #5CF2C226;
   --color-weather-rain: #C8D8EC8C;
   --color-weather-fog: #D9DEE3;
   --color-weather-icon: #F2F4F7;

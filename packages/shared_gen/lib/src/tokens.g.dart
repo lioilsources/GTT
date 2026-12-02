@@ -232,6 +232,11 @@ abstract final class Tokens {
   static const List<int> colorGarageSmoke = [0xFFE8E8E8, 0xFFFF6B6B, 0xFF6BC8FF, 0xFF7DFF8F, 0xFFFFE66B];
   static const int colorGarageLevel = 0xFFF2BD2C;
   static const int colorGarageLevelEmpty = 0x33FFFFFF;
+  static const int colorRadioAccent = 0xFF5CF2C2;
+  static const int colorRadioOff = 0x8CFFFFFF;
+  static const int colorRadioButton = 0xB30E0E12;
+  static const int colorRadioRow = 0x0FFFFFFF;
+  static const int colorRadioRowOn = 0x265CF2C2;
   static const int colorWeatherRain = 0x8CC8D8EC;
   static const int colorWeatherFog = 0xFFD9DEE3;
   static const int colorWeatherIcon = 0xFFF2F4F7;

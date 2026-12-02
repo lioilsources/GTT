@@ -1,6 +1,6 @@
 # Herní telefon, mapa a navigace
 
-**version: 7** · P2 · plán: METROPOLE_PLAN 8, M1 body 1 a 7 · navazuje na `specs/feed.md`, `specs/route.md`
+**version: 8** · P2 · plán: METROPOLE_PLAN 8, M1 body 1 a 7 · navazuje na `specs/feed.md`, `specs/route.md`
 
 ## Účel
 
@@ -17,8 +17,8 @@ lomená čára trasy, postup po ní, formát vzdálenosti, šipka na okraji) maj
 - Telefon zabírá spodní část obrazovky (`phone.height_pct` % výšky); dokud je otevřený, hra stojí
   (v3, `specs/pause.md`; dřív jízda jen zpomalila na `phone.time_scale`).
 - Domovská obrazovka: mřížka aplikací v pořadí Feed, Mapa, Taxi, Garáž, Pas, Foťák, Kontakty,
-  Peněženka, Cesty, Nastavení. Taxi (v4, M2) je rychlý přesun (`specs/travel.md`), Foťák (M2) fotomísta (`specs/photo.md`). V M1 fungují Feed a Mapa, ostatní jsou šedé. Cesty (v2, M3)
-  přepínají města (`specs/cities.md`). Klient má registr aplikací
+  Peněženka, Cesty, Rádio, Nastavení. Taxi (v4, M2) je rychlý přesun (`specs/travel.md`), Foťák (M2) fotomísta (`specs/photo.md`). V M1 fungují Feed a Mapa, ostatní jsou šedé. Cesty (v2, M3)
+  přepínají města (`specs/cities.md`), Rádio (v8) stanice hudby (`specs/radio.md`). Klient má registr aplikací
   (slot): jiná feature později dodá obrazovku pro své id a aplikace zezelená.
 - Zpět (šipka v liště) vrací z aplikace na domovskou obrazovku.
 
@@ -134,6 +134,7 @@ parkovacího bodu je před autem), čára vede rovnou po hraně.
 
 ## Verze
 
+- 8 – aplikace Rádio před Nastavením (`specs/radio.md`).
 - 7 – Spolu: karty výzev lidí nad feedem, hostitelem je člověk (`specs/coop.md` v5).
 - 6 – Spolu: lidé v Kontaktech, karta Spolu nad feedem (`specs/coop.md` v4).
 - 5 – Feed jako TikTok: karta sleduje prst, sousední karty nad a pod ní, `prev` (`specs/feed.md` v2),

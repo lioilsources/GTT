@@ -39,7 +39,8 @@ hru nezastaví.
   hodnoty, nedohánějí uplynulý čas.
 - Vstup řízení se zahazuje; po zavření překryvu začíná řízení z nulového vstupu (puštěný plyn,
   žádná brzda), aby auto neodjelo s „přilepeným“ prstem.
-- Kreslení běží dál (svět stojí, překryv se animuje). Hudba a zvuky se ztlumí (až budou).
+- Kreslení běží dál (svět stojí, překryv se animuje). Rádio se zastaví nebo ztiší podle
+  `specs/radio.md` „Kdy hraje“ (aplikace Rádio v telefonu hraje dál).
 - Telefon už jízdu jen nezpomaluje (`phone.time_scale` se nepoužívá), zastaví ji.
 
 ## Implementace

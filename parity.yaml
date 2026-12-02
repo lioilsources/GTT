@@ -832,3 +832,12 @@
   lead: web
   flutter: todo
   web: done
+
+- id: F-097
+  name: "Rádio v autě: 7 stanic generativní elektronické hudby (minimal, ambient, techno, trance, deep house, drum & bass, synthwave), sekvencer P0 s vektory, syntéza v klientovi (W AudioWorklet, F izolát + flutter_soloud), aplikace Rádio v telefonu (phone.md v8), tlačítko v HUD, pauza a ztlumení pod překryvy (dogfooding 2026-12)"
+  level: P0
+  spec: specs/radio.md@1
+  vectors: vectors/radio.json
+  lead: web
+  flutter: todo
+  web: todo
