@@ -936,6 +936,17 @@ body {
 #hop-toast[hidden] {
   display: none;
 }
+/* Quick 180 label (specs/drive.md v3 "HUD"), above the hop note. */
+#uturn-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 250px);
+  transform: translateX(-50%);
+  font-weight: 700;
+}
+#uturn-toast[hidden] {
+  display: none;
+}
 /* M2-S9 batch A board and puzzle minigames (piskvorky, ctyri, mlyn, reversi, lode, posuvne, kviz). */
 .board-game,
 .quiz {

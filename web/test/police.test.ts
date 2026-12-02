@@ -207,10 +207,11 @@ describe.skipIf(!existsSync(pack))('police in the NYC pack', () => {
     }
     expect(tr.hits).toBeGreaterThan(0);
     expect(p.wantedLevel).toBeGreaterThanOrEqual(1);
-    // Stop and wait: the patrol pulls up and the player is busted.
+    // Stop and wait: the patrol pulls up and the player is busted. Handbrake only: brake held at a
+    // standstill reverses (specs/drive.md step 2), and with half the traffic (traffic.md v5) there
+    // is no car behind to stop the reversing player any more.
     for (let i = 0; i < 20 * 60 && fines.length === 0; i++) {
       d.input.reset();
-      d.input.brake = 1;
       d.input.handbrake = true;
       d.update(1 / 60);
       p.update(1 / 60);
