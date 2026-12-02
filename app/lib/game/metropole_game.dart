@@ -17,10 +17,12 @@ import 'paint/car_painter.dart';
 import 'paint/controls_painter.dart';
 import 'paint/pedestrians_painter.dart';
 import 'paint/police_painter.dart';
+import 'paint/nature_labels.dart';
 import 'paint/props_painter.dart';
 import 'paint/relief.dart';
 import 'paint/traffic_painter.dart';
 import 'paint/trams_painter.dart';
+import '../phone/map_nature.dart';
 import '../ui/passport.dart' show passportCityOf;
 import 'pause.dart';
 
@@ -171,11 +173,14 @@ class MetropoleGame extends Game {
       data.source,
       tuning,
       onLoaded: (c) {
+        // Water, green and trees for drawing and the HUD park name (specs/nature.md).
+        if (c.data.nature case final n?) city.nature.add(n);
         drive.addChunk(c.data);
         fleet.addChunk(c.data);
         police.addChunk(c.data);
       },
       onUnloaded: (c) {
+        city.nature.remove(c.data.x, c.data.y);
         fleet.removeChunk(c.data);
         police.removeChunk(c.data);
         drive.removeChunk(c.data);
@@ -535,7 +540,11 @@ class MetropoleGame extends Game {
         gradePct: gradePct,
         altitudeM: altitudeM,
         street: edge?.name ?? '',
-        district: city.districtAt(car.x, car.y),
+        // Inside a named park the park replaces the district (specs/nature.md).
+        district: switch (car.layer == 0 ? city.nature.parkAt(car.x, car.y) : '') {
+          '' => city.districtAt(car.x, car.y),
+          final park => park,
+        },
         speedMps: car.speed,
         layer: car.layer,
         fps: _fps,
@@ -635,6 +644,10 @@ class MetropoleGame extends Game {
   bool _hopKey = false;
 
   final _bollards = BollardPainter();
+  final _natureLabels = NatureLabelPainter();
+
+  /// Water, parks and names of the whole city for the phone Map (specs/nature.md), loaded on first use.
+  late final MapNatureSource mapNature = MapNatureSource(city, data.source);
 
   @override
   void render(ui.Canvas canvas) {
@@ -723,6 +736,7 @@ class MetropoleGame extends Game {
       },
     );
     paintOverWorld?.call(canvas, _size);
+    _natureLabels.paint(canvas, _size, city.nature, camera, tuning);
     _streetLabels(canvas);
     paintScreen?.call(canvas, _size);
     _pedBubbles.paint(canvas, _size, peds, camera, tuning);

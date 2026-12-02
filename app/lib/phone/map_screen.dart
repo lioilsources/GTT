@@ -1,9 +1,13 @@
 import 'dart:async';
 
 import 'package:feed_hub/feed_hub.dart' hide Navigator;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:shared_gen/shared_gen.dart';
 
+import 'map_nature.dart';
 import 'phone_controller.dart';
 
 /// The Map app (specs/phone.md "Mapa"): north-up overview of kept roads, spots, player and route.
@@ -23,6 +27,7 @@ class _MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
     _timer = Timer.periodic(const Duration(milliseconds: 100), (_) => _tick.value++);
+    widget.phone.game.mapNature.start();
   }
 
   @override
@@ -42,6 +47,11 @@ class _MapPainter extends CustomPainter {
   final PhoneController phone;
   Path? _roads;
   Size _size = Size.zero;
+
+  // Water and parks (specs/nature.md "mapa v telefonu"), rebuilt per layout and data version.
+  ui.Picture? _fill;
+  int _fillVersion = -1;
+  final Map<(String, bool), TextPainter> _labels = {};
   ({double s, double ox, double oy}) _fit = (s: 1, ox: 0, oy: 0);
 
   Offset _p(double x, double y) => Offset(x * _fit.s + _fit.ox, -y * _fit.s + _fit.oy);
@@ -61,8 +71,17 @@ class _MapPainter extends CustomPainter {
         }
       }
       _roads = roads;
+      _fillVersion = -1;
     }
     canvas.drawRect(Offset.zero & size, Paint()..color = const Color(Tokens.colorPhoneMapLand));
+    final nature = phone.game.mapNature;
+    if (nature.version != _fillVersion) {
+      _fillVersion = nature.version;
+      _fill?.dispose();
+      _fill = _natureFill(nature);
+    }
+    final fill = _fill;
+    if (fill != null) canvas.drawPicture(fill);
     canvas.drawPath(
       _roads!,
       Paint()
@@ -87,6 +106,7 @@ class _MapPainter extends CustomPainter {
           ..color = const Color(Tokens.colorUiRouteArrow),
       );
     }
+    _natureLabels(canvas, size, nature);
     final target = phone.nav.target?.id;
     for (final s in city.spots.items) {
       // Only a ringing booth shows, as an extra point (specs/booths.md); photo spots are extra points
@@ -120,6 +140,81 @@ class _MapPainter extends CustomPainter {
         Paint()..color = const Color(Tokens.colorPhoneMapPlayer),
       )
       ..restore();
+  }
+
+  ui.Picture? _natureFill(MapNatureSource n) {
+    if (n.version == 0) return null;
+    final rec = ui.PictureRecorder();
+    final c = Canvas(rec);
+    void masses(List<({Float32List xy, List<int> ends})> list, int color) {
+      final p = Path()..fillType = PathFillType.evenOdd;
+      for (final m in list) {
+        var start = 0;
+        for (final end in m.ends) {
+          for (var i = start; i < end; i++) {
+            final o = _p(m.xy[2 * i], m.xy[2 * i + 1]);
+            i == start ? p.moveTo(o.dx, o.dy) : p.lineTo(o.dx, o.dy);
+          }
+          p.close();
+          start = end;
+        }
+      }
+      c.drawPath(p, Paint()..color = Color(color));
+    }
+
+    masses(n.park, Tokens.colorGreenParkland);
+    masses(n.wood, Tokens.colorGreenWood);
+    final w = Path();
+    for (final t in n.water) {
+      for (var i = 0; i + 5 < t.length; i += 6) {
+        final a = _p(t[i], t[i + 1]), b = _p(t[i + 2], t[i + 3]), d = _p(t[i + 4], t[i + 5]);
+        w
+          ..moveTo(a.dx, a.dy)
+          ..lineTo(b.dx, b.dy)
+          ..lineTo(d.dx, d.dy)
+          ..close();
+      }
+    }
+    const blue = Color(Tokens.colorWaterRiver);
+    c.drawPath(w, Paint()..color = blue);
+    // A thin stroke closes the hairline gaps between triangles.
+    c.drawPath(
+      w,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.6
+        ..color = blue,
+    );
+    return rec.endRecording();
+  }
+
+  /// Names by area, biggest first; a name that would overlap one already drawn is skipped.
+  void _natureLabels(Canvas canvas, Size size, MapNatureSource n) {
+    final boxes = <Rect>[];
+    for (final l in n.labels) {
+      final o = _p(l.x, l.y);
+      if (o.dx < 0 || o.dy < 0 || o.dx > size.width || o.dy > size.height) continue;
+      final tp = _labels.putIfAbsent(
+        (l.name, l.water),
+        () => TextPainter(
+          text: TextSpan(
+            text: l.name,
+            style: TextStyle(
+              fontSize: mapLabelPx(l.area),
+              fontWeight: FontWeight.w600,
+              fontStyle: l.water ? FontStyle.italic : FontStyle.normal,
+              color: Color(l.water ? Tokens.colorWaterLine : Tokens.colorGreenWood),
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout(),
+      );
+      final box = Rect.fromCenter(center: o, width: tp.width + 4, height: tp.height + 2);
+      if (box.left < 0 || box.right > size.width) continue;
+      if (boxes.any((b) => b.overlaps(box))) continue;
+      boxes.add(box);
+      tp.paint(canvas, Offset(o.dx - tp.width / 2, o.dy - tp.height / 2));
+    }
   }
 
   @override
