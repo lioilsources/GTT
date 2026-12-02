@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'model.dart';
+import 'relief_mesh.dart';
+import 'terrain.dart';
 import 'palette.dart';
 import 'style_geometry.dart';
 
@@ -49,11 +51,14 @@ ui.Color passColor(RoadPass p, Palette pal) => switch (p) {
 
 class _Tris {
   final pos = <double>[];
+  final zs = <double>[];
   final idx = <int>[];
 
-  int get vertexCount => pos.length ~/ 2;
+  int get vertexCount => zs.length;
 
-  void quad(double ax, double ay, double bx, double by, double hw, [double offset = 0]) {
+  /// A strip from a to b, [hw] either side of the axis shifted by [offset]; heights [za] at a and
+  /// [zb] at b.
+  void quad(double ax, double ay, double bx, double by, double hw, [double offset = 0, double za = 0, double zb = 0]) {
     final dx = bx - ax, dy = by - ay;
     final l = math.sqrt(dx * dx + dy * dy);
     if (l < 1e-3) return;
@@ -66,35 +71,41 @@ class _Tris {
       bx + nx * o1, by + ny * o1,
       ax + nx * o1, ay + ny * o1,
     ]);
+    zs.addAll([za, zb, zb, za]);
     idx.addAll([b, b + 1, b + 2, b, b + 2, b + 3]);
   }
 
-  /// A convex polygon of [n] points starting at float [at] of [xy].
-  void polygon(List<double> xy, int at, int n) {
+  /// A convex polygon of [n] points starting at float [at] of [xy], all at height [z].
+  void polygon(List<double> xy, int at, int n, [double z = 0]) {
     final b = vertexCount;
     for (var k = 0; k < 2 * n; k++) {
       pos.add(xy[at + k]);
+    }
+    for (var k = 0; k < n; k++) {
+      zs.add(z);
     }
     for (var k = 1; k + 1 < n; k++) {
       idx.addAll([b, b + k, b + k + 1]);
     }
   }
 
-  void disc(double cx, double cy, double r, [int segs = 10]) {
+  void disc(double cx, double cy, double r, [int segs = 10, double z = 0]) {
     final b = vertexCount;
     pos.addAll([cx, cy]);
+    zs.add(z);
     for (var i = 0; i < segs; i++) {
       final a = i * 2 * math.pi / segs;
       pos.addAll([cx + r * math.cos(a), cy + r * math.sin(a)]);
+      zs.add(z);
     }
     for (var i = 0; i < segs; i++) {
       idx.addAll([b, b + 1 + i, b + 1 + (i + 1) % segs]);
     }
   }
 
-  ui.Vertices? build() {
+  ReliefMesh? build() {
     if (idx.isEmpty || vertexCount > 65535) return null;
-    return ui.Vertices.raw(ui.VertexMode.triangles, Float32List.fromList(pos), indices: Uint16List.fromList(idx));
+    return ReliefMesh(Float32List.fromList(pos), Float32List.fromList(zs), Uint16List.fromList(idx));
   }
 }
 
@@ -102,17 +113,28 @@ class _Tris {
 class RoadMeshes {
   RoadMeshes._(this._meshes);
 
-  final Map<int, Map<RoadPass, ui.Vertices>> _meshes;
+  final Map<int, Map<RoadPass, ReliefMesh>> _meshes;
 
-  Map<RoadPass, ui.Vertices>? chunk(int key) => _meshes[key];
+  Map<RoadPass, ReliefMesh>? chunk(int key) => _meshes[key];
+
+  void dispose() {
+    for (final m in _meshes.values) {
+      for (final v in m.values) {
+        v.dispose();
+      }
+    }
+  }
 
   /// [crosswalks] = zebra parameters when the city has them (`style.crosswalks`), else null.
+  /// [relief] adds the uphill arrows (specs/terrain.md "Nápovědy reliéfu shora"); every vertex
+  /// carries the height of its edge either way (0 in a flat pack).
   static RoadMeshes build(
     RoadGraph graph,
     double chunkM, {
     required double sidewalkM,
     required double laneM,
     CrosswalkParams? crosswalks,
+    bool relief = false,
   }) {
     final acc = <int, Map<RoadPass, _Tris>>{};
     _Tris tris(int key, RoadPass p) => (acc[key] ??= {})[p] ??= _Tris();
@@ -126,12 +148,13 @@ class RoadMeshes {
         final ax = e.pts[2 * s], ay = e.pts[2 * s + 1], bx = e.pts[2 * s + 2], by = e.pts[2 * s + 3];
         final key = _chunkKey((ax + bx) / 2, (ay + by) / 2, chunkM);
         final last = s + 2 == n;
+        final za = e.zOnSeg(s, 0), zb = e.zOnSeg(s, 1);
         void stroke(RoadPass p, double r, {bool joints = true}) {
           final t = tris(key, p);
-          t.quad(ax, ay, bx, by, r);
+          t.quad(ax, ay, bx, by, r, 0, za, zb);
           if (joints) {
-            t.disc(ax, ay, r);
-            if (last) t.disc(bx, by, r);
+            t.disc(ax, ay, r, 10, za);
+            if (last) t.disc(bx, by, r, 10, zb);
           }
         }
 
@@ -148,17 +171,21 @@ class RoadMeshes {
         }
       }
       if (e.kept) _markings(e, layer, carriage, laneM, chunkM, tris);
+      if (relief && layer >= 0 && !e.stairs) _uphillArrows(e, layer, chunkM, tris);
     }
     if (crosswalks != null) {
       final q = crosswalkQuads(graph, crosswalks);
       for (var i = 0; i + 8 <= q.length; i += 8) {
         final key = _chunkKey((q[i] + q[i + 4]) / 2, (q[i + 1] + q[i + 5]) / 2, chunkM);
-        tris(key, RoadPass.crosswalks).polygon(q, i, 4);
+        final cx = (q[i] + q[i + 4]) / 2, cy = (q[i + 1] + q[i + 5]) / 2;
+        final hit = relief ? graph.nearest(cx, cy, maxDist: 30, where: (e) => e.drawLayer == 0) : null;
+        final z = hit == null ? 0.0 : hit.edge.zAt(hit.t * hit.edge.length);
+        tris(key, RoadPass.crosswalks).polygon(q, i, 4, z);
       }
     }
-    final out = <int, Map<RoadPass, ui.Vertices>>{};
+    final out = <int, Map<RoadPass, ReliefMesh>>{};
     acc.forEach((key, passes) {
-      final m = <RoadPass, ui.Vertices>{};
+      final m = <RoadPass, ReliefMesh>{};
       passes.forEach((p, t) {
         final v = t.build();
         if (v != null) m[p] = v;
@@ -193,10 +220,11 @@ class RoadMeshes {
       final l = math.sqrt(dx * dx + dy * dy);
       if (l < 1e-3) continue;
       final twoWay = e.oneway == 0 && lanes >= 2;
+      final za = e.zOnSeg(s, 0), zb = e.zOnSeg(s, 1);
       if (twoWay && layer >= 0) {
         tris(key, centerPass)
-          ..quad(ax, ay, bx, by, lineHw, -0.5)
-          ..quad(ax, ay, bx, by, lineHw, 0.5);
+          ..quad(ax, ay, bx, by, lineHw, -0.5, za, zb)
+          ..quad(ax, ay, bx, by, lineHw, 0.5, za, zb);
       }
       // Dashed lane dividers: 6 m paint, 9 m gap.
       for (var k = 1; k < lanes; k++) {
@@ -205,11 +233,46 @@ class RoadMeshes {
         var t = (15 - dist % 15) % 15;
         while (t < l) {
           final t1 = math.min(t + 6, l);
-          tris(key, lanePass).quad(ax + dx * t / l, ay + dy * t / l, ax + dx * t1 / l, ay + dy * t1 / l, lineHw, off);
+          tris(key, lanePass).quad(
+            ax + dx * t / l,
+            ay + dy * t / l,
+            ax + dx * t1 / l,
+            ay + dy * t1 / l,
+            lineHw,
+            off,
+            e.zOnSeg(s, t / l),
+            e.zOnSeg(s, t1 / l),
+          );
           t += 15;
         }
       }
       dist += l;
+    }
+  }
+
+  /// Uphill arrows (specs/terrain.md "Nápovědy reliéfu shora"): on segments steeper than
+  /// `arrowGrade`, a chevron in the marking colour every `arrowSpacingM` metres pointing uphill
+  /// (tip 2 m uphill, wings 1.6 m back and 1.4 m aside, 0.9 m thick; same shape as client W).
+  static void _uphillArrows(RoadEdge e, int layer, double chunkM, _Tris Function(int, RoadPass) tris) {
+    final pass = layer > 0 ? RoadPass.bridgeLaneLines : RoadPass.laneLines;
+    const sp = arrowSpacingM;
+    for (var s = 0; s + 1 < e.pointCount; s++) {
+      final g = e.gradeOfSeg(s);
+      if (g.abs() <= arrowGrade) continue;
+      final d0 = e.cum[s], d1 = e.cum[s + 1], l = d1 - d0;
+      final ax = e.pts[2 * s], ay = e.pts[2 * s + 1], bx = e.pts[2 * s + 2], by = e.pts[2 * s + 3];
+      final ux = (bx - ax) / l * g.sign, uy = (by - ay) / l * g.sign;
+      final rise = g.abs();
+      for (var d = ((d0 - sp / 2) / sp).ceil() * sp + sp / 2; d < d1; d += sp) {
+        final f = (d - d0) / l;
+        final x = ax + (bx - ax) * f, y = ay + (by - ay) * f, z = e.zOnSeg(s, f);
+        final t = tris(_chunkKey(x, y, chunkM), pass);
+        final tipX = x + ux * 2, tipY = y + uy * 2;
+        for (final side in const [-1, 1]) {
+          final wx = x - ux * 1.6 - uy * side * 1.4, wy = y - uy * 1.6 + ux * side * 1.4;
+          t.quad(wx, wy, tipX, tipY, 0.45, 0, z - rise * 1.6, z + rise * 2);
+        }
+      }
     }
   }
 
