@@ -3,6 +3,7 @@ import { Body, Fixture, Polygon, World, type Vec2Value } from 'planck';
 import type { TuningDrive } from '../gen/tuning';
 import type { CarSpec } from '../gen/schema';
 import type { ControlInput } from './controls';
+import { axleGrips, drivetrainOf, type AxleGrips, type Drivetrain } from './drivetrain';
 import { uturnConfig, uturnInit, uturnStep, type UturnAction, type UturnConfig, type UturnState } from './uturn';
 
 /** Collision categories. */
@@ -61,7 +62,10 @@ export class Car {
   /** Quick 180 gate (specs/drive.md v3 "Brána otočky"); `uturn.last` is this step's event. */
   readonly uturn: UturnState = uturnInit();
   private readonly uturnCfg: UturnConfig;
-  private readonly uturnAct: UturnAction = { by: 'player', op: 'step', handbrake: false, steerPm: 0, speedCms: 0, rotMrad: 0, hit: false };
+  private readonly uturnAct: UturnAction = { by: 'player', op: 'step', handbrake: false, throttle: false, steerPm: 0, speedCms: 0, rotMrad: 0, hit: false };
+  /** Drivetrain of specs/drive.md v6 "Pohon"; null = no drivetrain model (micro, the v5 rules). */
+  readonly drivetrain: Drivetrain | null;
+  private readonly grips: AxleGrips = { front: 0, rear: 0 };
   /** Spin of step 3b: nose at the start, entry speed, rotation so far, velocity set last step. */
   private uturnUx = 0;
   private uturnUy = 0;
@@ -114,7 +118,8 @@ export class Car {
     const mass = density * ((2 * this.halfLength + 2 * r) * (2 * this.halfWidth + 2 * r) - (4 - Math.PI) * r * r);
     const k = mass / this.body.getMass();
     this.body.setMassData({ mass, center: { x: 0, y: 0 }, I: this.body.getInertia() * k });
-    this.uturnCfg = uturnConfig(t);
+    this.drivetrain = drivetrainOf(t, spec.drivetrain);
+    this.uturnCfg = uturnConfig(t, this.drivetrain);
   }
 
   get x(): number {
@@ -204,8 +209,9 @@ export class Car {
     const lock = t.steerLockRad - t.steerLockDropRad * clamp(speed / Math.max(topSpeed, 1), 0, 1);
     let target = -input.steer * lock;
     const slip = this.slipAngle;
-    if (speedF > t.countersteerMinMps && Math.abs(slip) > t.countersteerMinSlipRad && Math.abs(input.steer) < t.countersteerMaxInput) {
-      target += clamp(slip * t.countersteerGain, -lock, lock);
+    if (speedF > t.countersteerMinMps && Math.abs(slip) > t.countersteerMinSlipRad &&
+      Math.abs(input.steer) < (this.drivetrain?.countersteerMaxInput ?? t.countersteerMaxInput)) {
+      target += clamp(slip * (this.drivetrain?.countersteerGain ?? t.countersteerGain), -lock, lock);
     }
     const maxStep = spec.steer_speed * dt;
     this.wheelAngle += clamp(target - this.wheelAngle, -maxStep, maxStep);
@@ -243,11 +249,21 @@ export class Car {
       // only slow down (specs/zones.md "Mikrovozidla": handbrake_yaw × 0).
       if (speedF > t.handbrakeMinMps && spec.class !== 'micro') {
         const k = clamp(speedF / t.handbrakeYawRefMps, 0, t.handbrakeYawMax);
-        body.applyAngularImpulse(-input.steer * body.getInertia() * t.handbrakeYaw * k * dt, true);
+        const yaw = t.handbrakeYaw * (this.drivetrain?.handbrakeYaw ?? 1);
+        body.applyAngularImpulse(-input.steer * body.getInertia() * yaw * k * dt, true);
       }
     }
     this.accel = accel;
     const rearOff = -this.axleOffset;
+    const d = this.drivetrain;
+    const full = input.boost || input.throttle > 0;
+    // v6 power yaw: full throttle on a driven rear axle kicks the tail towards the steer, like the
+    // handbrake, until the slip angle into the turn reaches power_yaw_max_slip_rad.
+    if (d !== null && d.powerYaw > 0 && full && accel > 0 && !input.handbrake && speedF > t.handbrakeMinMps &&
+      input.steer * slip < t.drivetrain.powerYawMaxSlipRad) {
+      const k = clamp(speedF / t.handbrakeYawRefMps, 0, 1) * Math.min(1, accel / (spec.power * this.powerScale));
+      body.applyAngularImpulse(-input.steer * body.getInertia() * d.powerYaw * k * dt, true);
+    }
     this.f.x = fx * accel * m;
     this.f.y = fy * accel * m;
     this.p.x = px + fx * rearOff;
@@ -262,8 +278,15 @@ export class Car {
 
     // Lateral tyre impulses.
     const g = this.gripScale;
-    this.frontSlip = this.axle(this.axleOffset, this.wheelAngle, spec.grip_front * g, dt, fx, fy, vx, vy, w, m, px, py);
-    const rearGrip = (input.handbrake ? spec.grip_rear * spec.drift_bias : spec.grip_rear) * g;
+    let frontGrip = spec.grip_front * g;
+    let rearGrip = (input.handbrake ? spec.grip_rear * spec.drift_bias : spec.grip_rear) * g;
+    if (d !== null) {
+      // v6: load transfer and the friction circle of the driven tyres.
+      axleGrips(t, d, accel, spec.power * this.powerScale, full, frontGrip, rearGrip, this.grips);
+      frontGrip = this.grips.front;
+      rearGrip = this.grips.rear;
+    }
+    this.frontSlip = this.axle(this.axleOffset, this.wheelAngle, frontGrip, dt, fx, fy, vx, vy, w, m, px, py);
     this.rearSlip = this.axle(rearOff, 0, rearGrip, dt, fx, fy, vx, vy, w, m, px, py);
     if (speed < t.stopSpeedMps && input.brake === 0 && input.steer === 0) {
       body.setAngularVelocity(w * t.stopSpinDamping);
@@ -278,6 +301,7 @@ export class Car {
     const g = this.uturn, a = this.uturnAct, u = this.t.uturn, body = this.body;
     const spinning = g.phase === 'spin' || g.phase === 'donut';
     a.handbrake = input.handbrake;
+    a.throttle = input.boost || input.throttle > 0;
     a.steerPm = Math.round(clamp(input.steer, -1, 1) * 1000);
     a.speedCms = Math.floor(speedF * 100);
     a.rotMrad = spinning ? Math.floor(this.uturnRot * 1000) : 0;
@@ -302,11 +326,11 @@ export class Car {
       body.setAngularVelocity(0);
     }
     if (g.phase === 'donut') {
-      this.donutStep(input.boost, dt, fx, fy);
+      this.donutStep(input.boost || input.throttle > 0, dt, fx, fy);
       return true;
     }
     if (g.phase !== 'spin') return false;
-    const w = g.dir * Math.min(Math.PI / u.timeS, (Math.PI - this.uturnRot) / dt);
+    const w = g.dir * Math.min(Math.PI / (u.timeS * (this.drivetrain?.uturnTime ?? 1)), (Math.PI - this.uturnRot) / dt);
     this.uturnRot += Math.abs(w) * dt;
     const p = this.uturnRot / Math.PI;
     // v4: the pivot ahead of the centre slides in the old axis; the body turns round it, so the
@@ -335,7 +359,8 @@ export class Car {
   private donutStep(boost: boolean, dt: number, fx: number, fy: number): void {
     const n = this.t.donut, body = this.body;
     const w0 = body.getAngularVelocity();
-    const target = this.uturn.dir * n.yawRadS * (boost ? n.boostYaw : 1);
+    const dv = this.drivetrain;
+    const target = this.uturn.dir * n.yawRadS * (dv?.donutYaw ?? 1) * (boost ? dv?.donutBoostYaw ?? n.boostYaw : 1);
     const w = w0 + clamp(target - w0, -n.yawAccel * dt, n.yawAccel * dt);
     this.uturnRot += Math.abs(w) * dt;
     const vpx = fx * n.crawlMps, vpy = fy * n.crawlMps;

@@ -36,7 +36,7 @@ describe('quick 180 (specs/drive.md v4 step 3b)', () => {
     expect(c.minSpeedCms).toBe(Math.round(t.uturn.minMps * 100));
     expect(c.windowSteps).toBe(Math.round(t.uturn.windowS * t.stepHz));
     expect(c.maxSteps).toBe(Math.round(t.uturn.maxS * t.stepHz));
-    expect(new UturnRules().specVersion).toBe(5);
+    expect(new UturnRules().specVersion).toBe(6);
   });
 
   for (const steer of [1, -1]) {
@@ -51,9 +51,10 @@ describe('quick 180 (specs/drive.md v4 step 3b)', () => {
         if (c.uturn.last === 'turn') turnAt = i;
       }
       expect(starts).toBe(1);
-      // Rotation takes time_s, the gate reports it one step later.
-      expect(turnAt * dt).toBeGreaterThan(t.uturn.timeS - 0.05);
-      expect(turnAt * dt).toBeLessThan(t.uturn.timeS + 0.1);
+      // Rotation takes time_s (v6: × the drivetrain's uturn_time), the gate reports it one step later.
+      const time = t.uturn.timeS * (c.drivetrain?.uturnTime ?? 1);
+      expect(turnAt * dt).toBeGreaterThan(time - 0.05);
+      expect(turnAt * dt).toBeLessThan(time + 0.1);
       // Facing west, spun the way the steer asks (right = clockwise = negative angle).
       expect(Math.cos(c.heading)).toBeLessThan(-0.99);
       expect(Math.sign(c.heading)).toBe(-steer);

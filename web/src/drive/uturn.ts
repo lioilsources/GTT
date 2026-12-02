@@ -1,9 +1,10 @@
 import type { Prng } from '../rules/prng';
 import type { TuningDrive } from '../gen/tuning';
+import type { Drivetrain } from './drivetrain';
 import { IllegalAction, type Rules, type RulesResult } from '../minigames/rules';
 
 /**
- * Quick 180 (J-turn) and donut gate, specs/drive.md v5 "Brána otočky a donutu" (P0, vector module
+ * Quick 180 (J-turn) and donut gate, specs/drive.md v6 "Brána otočky a donutu" (P0, vector module
  * `drive`): decides from integer inputs, one action per fixed drive step, when the spin or the donut
  * starts, ends or is called off. The motion itself is physics (Car.drive, steps 3b and 3c, P1).
  */
@@ -18,6 +19,8 @@ export interface UturnConfig {
   donutMaxCms: number;
   donutSteerPm: number;
   lapMrad: number;
+  /** v6: throttle (boost) keeps the donut going without the handbrake (rear-wheel drive). */
+  throttleHold: boolean;
 }
 
 export type UturnPhase = 'drive' | 'spin' | 'donut';
@@ -42,14 +45,19 @@ export type UturnAction = {
   by: 'player';
   op: 'step';
   handbrake: boolean;
+  /** v6: boost or the throttle key is held. */
+  throttle: boolean;
   steerPm: number;
   speedCms: number;
   rotMrad: number;
   hit: boolean;
 };
 
-/** Config from tuning: seconds become fixed drive steps (round(s · step_hz)). */
-export function uturnConfig(t: TuningDrive): UturnConfig {
+/**
+ * Config from tuning: seconds become fixed drive steps (round(s · step_hz)); v6 `throttleHold` from
+ * the car's drivetrain ([d] null = no drivetrain, false).
+ */
+export function uturnConfig(t: TuningDrive, d: Drivetrain | null = null): UturnConfig {
   const u = t.uturn, steps = (s: number): number => Math.round(s * t.stepHz);
   return {
     minSpeedCms: Math.round(u.minMps * 100),
@@ -61,6 +69,7 @@ export function uturnConfig(t: TuningDrive): UturnConfig {
     donutMaxCms: Math.round(t.donut.maxMps * 100),
     donutSteerPm: Math.round(t.donut.minSteer * 1000),
     lapMrad: t.donut.lapMrad,
+    throttleHold: d?.donutThrottleHold ?? false,
   };
 }
 
@@ -99,7 +108,7 @@ export function uturnStep(c: UturnConfig, s: UturnState, a: UturnAction): UturnS
       s.last = 'abort';
       s.aborts++;
       s.cool = c.cooldownSteps;
-    } else if (!a.handbrake || Math.abs(a.steerPm) < c.donutSteerPm) {
+    } else if ((!a.handbrake && !(c.throttleHold && a.throttle)) || Math.abs(a.steerPm) < c.donutSteerPm) {
       s.phase = 'drive';
       s.dir = 0;
       s.last = 'donutEnd';
@@ -132,7 +141,7 @@ export function uturnStep(c: UturnConfig, s: UturnState, a: UturnAction): UturnS
 
 export class UturnRules implements Rules<UturnState, UturnAction, RulesResult, UturnConfig> {
   readonly id = 'drive';
-  readonly specVersion = 5;
+  readonly specVersion = 6;
   private cfg: UturnConfig | null = null;
 
   get config(): UturnConfig {
@@ -146,12 +155,12 @@ export class UturnRules implements Rules<UturnState, UturnAction, RulesResult, U
   }
 
   legalActions(_s: UturnState): UturnAction[] {
-    return [{ by: 'player', op: 'step', handbrake: false, steerPm: 0, speedCms: 0, rotMrad: 0, hit: false }];
+    return [{ by: 'player', op: 'step', handbrake: false, throttle: false, steerPm: 0, speedCms: 0, rotMrad: 0, hit: false }];
   }
 
   apply(state: UturnState, a: UturnAction): UturnState {
     if (
-      a.by !== 'player' || a.op !== 'step' || typeof a.handbrake !== 'boolean' || typeof a.hit !== 'boolean' ||
+      a.by !== 'player' || a.op !== 'step' || typeof a.handbrake !== 'boolean' || typeof a.throttle !== 'boolean' || typeof a.hit !== 'boolean' ||
       !isInt(a.steerPm) || !isInt(a.speedCms) || !isInt(a.rotMrad) || a.steerPm < -1000 || a.steerPm > 1000 || a.rotMrad < 0
     ) {
       throw new IllegalAction(this.id, a);
