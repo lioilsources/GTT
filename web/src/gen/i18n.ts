@@ -20,6 +20,7 @@ export type MessageKey =
   | "boostHintB"
   | "boostHintC"
   | "boostHintKeys"
+  | "uturnDone"
   | "schemeA"
   | "schemeB"
   | "schemeC"
@@ -1078,6 +1079,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     boostHintB: "Drž Boost = rychleji",
     boostHintC: "Drž Boost nad brzdou = rychleji",
     boostHintKeys: "Šipka nahoru / W = rychleji",
+    uturnDone: "Otočka!",
     schemeA: "A · tah palcem",
     schemeB: "B · poloviny obrazovky",
     schemeC: "C · volant + pedál",
@@ -2134,6 +2136,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     boostHintB: "Hold Boost = faster",
     boostHintC: "Hold Boost above the brake = faster",
     boostHintKeys: "Arrow up / W = faster",
+    uturnDone: "U-turn!",
     schemeA: "A · thumb drag",
     schemeB: "B · screen halves",
     schemeC: "C · wheel + pedal",

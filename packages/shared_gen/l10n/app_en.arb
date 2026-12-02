@@ -21,6 +21,8 @@
   "boostHintB": "Hold Boost = faster",
   "boostHintC": "Hold Boost above the brake = faster",
   "boostHintKeys": "Arrow up / W = faster",
+  "uturnDone": "U-turn!",
+  "@uturnDone": {"description":"HUD label after the quick 180 (J-turn) combo, specs/drive.md v3"},
   "schemeA": "A · thumb drag",
   "schemeB": "B · screen halves",
   "schemeC": "C · wheel + pedal",

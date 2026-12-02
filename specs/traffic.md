@@ -1,8 +1,8 @@
 # Provoz a semafory
 
-**version: 4** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
+**version: 5** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
 · plán: METROPOLE_PLAN 7.3, M1 bod 2 · parita F-016 (v3), v4 cizí auta Spolu F-087
-(`specs/coop.md` v2, C5)
+(`specs/coop.md` v2, C5), v5 hustota `density` (dogfooding 2026-12)
 
 ## Účel
 
@@ -106,8 +106,9 @@ Bez kandidátů: otočka zpět po `e`, když z `n` po ní lze vyjet, jinak −1 
 
 ## Hustota a vznik
 
-- Cílový počet `round(max_cars · (noc ? night_factor : 1))`, nikdy víc než `max_cars`
-  (strop dynamických těles provozu, METROPOLE_PLAN 7.3).
+- Cílový počet `round(max_cars · density · (noc ? night_factor : 1))`, nikdy víc než `max_cars`
+  (strop dynamických těles provozu, METROPOLE_PLAN 7.3). `density` (v5) ubírá aut jen ve vzniku;
+  `addCar` (policie, zátaras) dál smí až do `max_cars`, takže pod hustotou zbývá místo pro hlídky.
 - Každých `spawn_interval_s` nejvýš `spawn_tries` pokusů: náhodný bod v mezikruží
   `spawn_min_m … spawn_max_m` kolem hráče, nejbližší ponechaná hrana do `search_m`, přijetí
   s pravděpodobností `class_weight[třída]`, ve volném místě (`spawn_clear_m` od jiného auta),

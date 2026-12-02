@@ -935,9 +935,9 @@ export class TuningDrive {
   positionIterations: number;
   /** axle distance from the centre, fraction of half length */
   axleOffset: number;
-  /** wheel lock at standstill */
+  /** wheel lock at standstill (dogfood 2026-12: 0.62, sharper turn-in) */
   steerLockRad: number;
-  /** lock lost at top speed */
+  /** lock lost at top speed (dogfood 2026-12: 0.42) */
   steerLockDropRad: number;
   countersteerGain: number;
   countersteerMinSlipRad: number;
@@ -947,7 +947,7 @@ export class TuningDrive {
   /** below this, brake means reverse */
   brakeMinMps: number;
   reverseMaxMps: number;
-  /** fraction of car power */
+  /** fraction of car power (dogfood 2026-12: 0.6 with power × 1.3 = the same reverse pull) */
   reversePower: number;
   engineBrakeMps2: number;
   /** engine braking starts this far above the wanted speed */
@@ -965,6 +965,7 @@ export class TuningDrive {
   /** cap of the speed factor */
   handbrakeYawMax: number;
   handbrakeMinMps: number;
+  /** dogfood 2026-12: 1.2 held the yaw back in city corners */
   angularDamping: number;
   /** angular velocity kept per step when stopped and idle */
   stopSpinDamping: number;
@@ -974,6 +975,11 @@ export class TuningDrive {
   carRestitution: number;
   buildingFriction: number;
   buildingRestitution: number;
+  /**
+   * Quick 180 (J-turn) combo, specs/drive.md v3 step 3b: handbrake + steer at speed spins the car
+   * half a turn and it carries on the other way. Gate (P0) in fixed steps of drive.step_hz.
+   */
+  readonly uturn: TuningDriveUturn;
 
   constructor(r: R) {
     this.stepHz = r.i('step_hz');
@@ -1008,6 +1014,7 @@ export class TuningDrive {
     this.carRestitution = r.d('car_restitution');
     this.buildingFriction = r.d('building_friction');
     this.buildingRestitution = r.d('building_restitution');
+    this.uturn = new TuningDriveUturn(r.sub('uturn'));
   }
 
   toJson(): Record<string, unknown> {
@@ -1044,6 +1051,62 @@ export class TuningDrive {
       car_restitution: this.carRestitution,
       building_friction: this.buildingFriction,
       building_restitution: this.buildingRestitution,
+      uturn: this.uturn.toJson(),
+    };
+  }
+}
+
+/**
+ * Quick 180 (J-turn) combo, specs/drive.md v3 step 3b: handbrake + steer at speed spins the car
+ * half a turn and it carries on the other way. Gate (P0) in fixed steps of drive.step_hz.
+ */
+export class TuningDriveUturn {
+  /** forward speed needed (above city cruise, so it takes a boost) */
+  minMps: number;
+  /** |steer| needed */
+  minSteer: number;
+  /** the steer may come this long after the handbrake press */
+  windowS: number;
+  /** half a turn at full rate */
+  timeS: number;
+  /** fraction of the entry speed kept, nose first, after the turn */
+  keep: number;
+  /** a spin longer than this is called off */
+  maxS: number;
+  /** velocity off the planned one by more than this = hit, called off */
+  abortMps: number;
+  /** no new turn this long after the last one ended */
+  cooldownS: number;
+  /** rotation that counts as done (π = 3141) */
+  turnMrad: number;
+  /** HUD label "Otočka!" */
+  toastS: number;
+
+  constructor(r: R) {
+    this.minMps = r.d('min_mps');
+    this.minSteer = r.d('min_steer');
+    this.windowS = r.d('window_s');
+    this.timeS = r.d('time_s');
+    this.keep = r.d('keep');
+    this.maxS = r.d('max_s');
+    this.abortMps = r.d('abort_mps');
+    this.cooldownS = r.d('cooldown_s');
+    this.turnMrad = r.i('turn_mrad');
+    this.toastS = r.d('toast_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      min_mps: this.minMps,
+      min_steer: this.minSteer,
+      window_s: this.windowS,
+      time_s: this.timeS,
+      keep: this.keep,
+      max_s: this.maxS,
+      abort_mps: this.abortMps,
+      cooldown_s: this.cooldownS,
+      turn_mrad: this.turnMrad,
+      toast_s: this.toastS,
     };
   }
 }
@@ -3635,6 +3698,8 @@ export class TuningTraffic {
   enabled: boolean;
   /** dynamic bodies for traffic in total (METROPOLE_PLAN 7.3) */
   maxCars: number;
+  /** fraction of max_cars spawned (specs/traffic.md v5; dogfood 2026-12: 1.0 was too busy) */
+  density: number;
   /** fraction of max_cars at night */
   nightFactor: number;
   /** spawn acceptance per class */
@@ -3699,6 +3764,7 @@ export class TuningTraffic {
   constructor(r: R) {
     this.enabled = r.b('enabled');
     this.maxCars = r.i('max_cars');
+    this.density = r.d('density');
     this.nightFactor = r.d('night_factor');
     this.classWeight = r.dl('class_weight');
     this.classSpeedMps = r.dl('class_speed_mps');
@@ -3750,6 +3816,7 @@ export class TuningTraffic {
     return {
       enabled: this.enabled,
       max_cars: this.maxCars,
+      density: this.density,
       night_factor: this.nightFactor,
       class_weight: this.classWeight,
       class_speed_mps: this.classSpeedMps,
