@@ -135,6 +135,19 @@ class LoopController extends ChangeNotifier {
   /// specs/shops.md).
   bool Function(String spotId)? playHidden;
 
+  /// Spolu games together (specs/coop.md v6, W LoopApi): [gate] holds a start (the match waits at
+  /// the spot), [seedFor] / [levelFor] give the match seed and level, [tableFor] a seat at one table.
+  bool Function(String spotId)? gate;
+  int? Function(String spotId)? seedFor;
+  int? Function(String spotId)? levelFor;
+  TableSeat? Function(String spotId)? tableFor;
+
+  /// The played ms of the last result (Spolu MatchDone, records).
+  int lastPlayedMs = 0;
+
+  /// The seed of the last started minigame (Spolu records).
+  int lastSeed = 0;
+
   /// Minigame id of the "coming soon" toast, or null.
   final soon = ValueNotifier<String?>(null);
   Timer? _soonTimer;
@@ -261,6 +274,7 @@ class LoopController extends ChangeNotifier {
     final spot = _spots[spotId];
     final chosen = minigame ?? spot?.minigame ?? '';
     if (busy || spot == null || chosen.isEmpty || _inWorldGame) return;
+    if (minigame == null && (gate?.call(spotId) ?? false)) return;
     final id = MinigameId.values.where((m) => m.id == chosen).firstOrNull;
     final meta = id == null ? null : minigameCatalog[id];
     if (id == null || meta == null) return;
@@ -286,8 +300,9 @@ class LoopController extends ChangeNotifier {
     final card = a != null && a.spot == spotId ? a : null;
     phone.accepted = null;
     phone.close();
-    final seed = _random.nextInt(1 << 32);
-    final difficulty = loopDifficulty(card?.difficulty, book.plays[spotId] ?? 0, tuning.feed);
+    final seed = seedFor?.call(spotId) ?? _random.nextInt(1 << 32);
+    lastSeed = seed;
+    final difficulty = levelFor?.call(spotId) ?? loopDifficulty(card?.difficulty, book.plays[spotId] ?? 0, tuning.feed);
     if (world != null) {
       // World minigame (specs/minigames/taxi.md): the world keeps running, no full-screen route.
       phone.cancelNav();
@@ -301,7 +316,12 @@ class LoopController extends ChangeNotifier {
     final chars = npc?.pack.characters ?? const [];
     final oi = opponentIndex(spotId, chars.length);
     final opponentId = oi >= 0 ? chars[oi].id : null;
-    final env = MinigameEnv(tuning: tuning, locale: locale, opponent: opponentFor(npc, opponentId, seed, locale));
+    final env = MinigameEnv(
+      tuning: tuning,
+      locale: locale,
+      opponent: opponentFor(npc, opponentId, seed, locale),
+      table: tableFor?.call(spotId),
+    );
     request.value = LoopRequest(
       spot: spotId,
       id: id,
@@ -332,6 +352,7 @@ class LoopController extends ChangeNotifier {
 
   /// Loop result after a minigame (full-screen or in the world); the world pauses under the card.
   void _complete(String spot, MinigameId id, int driveDm, MinigameResult r) {
+    lastPlayedMs = r.playedMs;
     outcome.value = book.finish(
       spot: spot,
       minigame: id.id,

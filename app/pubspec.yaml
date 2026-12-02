@@ -104,14 +104,17 @@ dependencies:
     path: ../packages/npc_dialogue
   game_loop:
     path: ../packages/game_loop
+  coop_core:
+    path: ../packages/coop_core
+  rules_core:
+    path: ../packages/rules_core
+  qr: ^3.0.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   forge2d: ">=0.14.0 <0.15.2"
-  rules_core:
-    path: ../packages/rules_core
 
 flutter:
   uses-material-design: true

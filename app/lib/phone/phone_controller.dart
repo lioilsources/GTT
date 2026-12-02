@@ -5,6 +5,7 @@ import 'package:drive_core/drive_core.dart' show RouteGraph;
 import 'package:feed_hub/feed_hub.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart' show BuildContext, Widget;
 import 'package:world_engine/world_engine.dart';
 
 import '../game/metropole_game.dart';
@@ -66,6 +67,18 @@ class PhoneController extends ChangeNotifier {
 
   /// Extra points on the Map app (metres, ARGB colour), e.g. a ringing booth (specs/booths.md).
   final List<List<({double x, double y, int color})> Function()> mapPoints = [];
+
+  /// Cards over the feed deck (Spolu people and challenges, specs/phone.md v6–v7); null = none.
+  final List<Widget? Function(BuildContext context)> feedTop = [];
+
+  /// A line under a city in the Travel app (Spolu people, the city of the day, specs/cities.md v3–v4).
+  String? Function(BuildContext context, CityId city)? travelNote;
+
+  /// Called when the Travel app opens (Spolu asks GET /v1/cities).
+  Future<void> Function()? travelRefresh;
+
+  /// Text labels next to Map app points (metres), e.g. Spolu names (specs/coop.md "Mapa").
+  final List<List<({double x, double y, String label})> Function()> mapLabels = [];
 
   /// The last accepted feed card; the loop reads its distance and difficulty on arrival and clears it.
   ({String spot, int distDm, int difficulty})? accepted;

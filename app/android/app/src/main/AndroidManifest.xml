@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Spolu (specs/coop.md): the WebSocket to the coop server; only when the build has COOP_SERVER. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="Metropole"
         android:name="${applicationName}"
