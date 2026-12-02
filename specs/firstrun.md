@@ -1,8 +1,9 @@
 # První spuštění: postup stahování a úvodní karta
 
-**version: 3** · P2 (jen W; F až po vystřelení) · plán: `Prompts/05-METROPOLE_LAUNCH_PLAN.md` L-S7 ·
+**version: 4** · P2 (W; v4 klient F) · plán: `Prompts/05-METROPOLE_LAUNCH_PLAN.md` L-S7 ·
 parita F-076, v2 Spolu F-088 · texty `loadingProgress`, `introTitle`, `introLine1`…`introLine3`,
-`introCity`, `introGo`; v2 `coopFirstRun`, `coopOnline`, `coopCityOfDay`; v3 sraz (`coopMeetIntro`, F-094)
+`introCity`, `introGo`; v2 `coopFirstRun`, `coopOnline`, `coopCityOfDay`; v3 sraz (`coopMeetIntro`, F-094);
+v4 klient F (F-076)
 
 ## Účel
 
@@ -49,3 +50,19 @@ Jen když je Spolu zapnuté (`specs/coop.md` „Klient“); jinak je karta stejn
 - v3 (`specs/coop.md` v7 „Srazy“): pod řádkem `coopFirstRun` řádek `coopMeetIntro` s nejbližším srazem
   vlastního města (`time` = začátek v místním čase HH:MM, `landmark` = jméno památky); počítá se hned
   z P0 „Sraz“ (čas serveru z `/v1/cities`, jakmile přijde). Město bez kandidátů srazu řádek nemá.
+
+## Klient F (v4)
+
+F čte město z assetů aplikace, ne ze sítě; jinak platí v1 (a Spolu podle v2/v3).
+- Postup: celek = velikosti souborů `manifest.pb`, `graph.pb`, `landmarks.pb`, `spots.pb`,
+  `trams.pb` (známé po dočtení, žádné hlavičky) + `ChunkRef.bytes` prvních 9 chunků okna přednačtení
+  (pořadí okna). Ostatní čtení (`models.pb`, zbytek okna) se nepočítají, každý soubor jednou.
+  Celek je znám, až když jsou chunky ohlášené (po startovní pozici); do té doby `pct = 0`, pak
+  `floor(99 · přečteno / celek)`, nikdy neklesá, po prvním snímku se nemění. Text `loadingProgress`
+  je na načítací obrazovce od začátku (s 0 %).
+- Úvodní karta: zavření se pamatuje v `intro.json` (`{"intro": 1}`) v dokumentech aplikace;
+  soubor, který nejde přečíst, = karta se ukáže, zápis, který selže, hru nezastaví a karta se do
+  konce běhu (ani po přepnutí města) neukáže. F nemá parametry adresy: karta se nevynechává jinde
+  než v automatických testech (příznak obrazovky hry); benchmark a galerie se na F spouštějí až
+  ze hry. Pauza: překryv `intro` (`specs/pause.md`) od prvního snímku do zavření. Jiné město
+  přepne hru jako aplikace Cesty.

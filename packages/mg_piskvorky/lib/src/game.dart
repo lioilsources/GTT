@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:mg_api/mg_api.dart';
 import 'package:rules_core/rules_core.dart';
@@ -46,9 +44,25 @@ class _PiskvorkyBodyState extends State<_PiskvorkyBody> {
   final PiskvorkyRules _rules = PiskvorkyRules();
   late final Prng _ai = aiPrng(widget.ctx.seed);
   late final PiskvorkyConfig _cfg = PiskvorkyConfig.fromTuning(widget.env.tuning.minigames.piskvorky);
-  late PiskvorkyState _s = _rules.start(_cfg, widget.ctx.seed);
+  late final BoardOpponent<PiskvorkyState, PiskvorkyAction, PiskvorkyResult> _op = BoardOpponent(
+    shell: widget.shell,
+    env: widget.env,
+    rules: _rules,
+    thinkS: widget.env.tuning.minigames.piskvorky.aiThinkS,
+    initial: () => _rules.start(_cfg, widget.ctx.seed),
+    state: () => _s,
+    encode: (a) => a.toJson(),
+    outcome: (r) => RulesOutcome(winner: r.winner, stars: r.stars, score: r.score),
+    // Exactly one draw from the AI stream per AI move.
+    aiMove: () => _rules.aiAction(_s, widget.ctx.difficulty, _ai),
+    play: _play,
+    reset: (s) => setState(() {
+      _s = s;
+      _sel = _lastAi = _lastCell = -1;
+    }),
+  );
+  late PiskvorkyState _s = _op.start();
   int _sel = -1, _lastAi = -1, _lastCell = -1;
-  Timer? _aiTimer;
 
   String t(MessageKey k, [Map<String, Object> a = const {}]) => widget.env.t(k, a);
 
@@ -56,73 +70,45 @@ class _PiskvorkyBodyState extends State<_PiskvorkyBody> {
   void initState() {
     super.initState();
     widget.hooks.onTimeout = _timeout;
-    WidgetsBinding.instance.addPostFrameCallback((_) => _status());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _op.refresh());
   }
 
   @override
   void dispose() {
-    _aiTimer?.cancel();
+    _op.stop();
     super.dispose();
   }
 
-  void _status() {
-    if (!mounted) return;
-    widget.shell.status(_s.over ? '' : (_s.turn == 'player' ? t(MessageKey.yourTurn) : t(MessageKey.opponentTurn)));
-  }
-
   void _tap(int i) {
-    if (widget.shell.paused || _s.over || _s.turn != 'player' || _s.board[i] != '.') return;
+    if (widget.shell.paused || !_op.myTurn() || _s.board[i] != '.') return;
     if (_sel != i) {
       setState(() => _sel = i);
       return;
     }
     _sel = -1;
-    _play(PiskvorkyAction('player', i));
+    _play(PiskvorkyAction(_op.me.name, i));
   }
 
+  /// Applies a move of any side (throws when illegal), redraws, then tells the opponent helper.
   void _play(PiskvorkyAction a) {
     if (_s.over) return;
+    final n = _rules.apply(_s, a);
     setState(() {
-      _s = _rules.apply(_s, a);
+      _s = n;
       _lastCell = a.cell;
-      if (a.by == 'ai') _lastAi = a.cell;
+      if (a.by != _op.me.name) _lastAi = a.cell;
     });
-    _status();
-    final r = _rules.result(_s);
-    if (r != null) {
-      Timer(const Duration(milliseconds: 900), () {
-        if (mounted) widget.shell.finish(RulesOutcome(winner: r.winner, stars: r.stars, score: r.score));
-      });
-      return;
-    }
-    _scheduleAi();
-  }
-
-  void _scheduleAi() {
-    if (_s.turn != 'ai' || _s.over) return;
-    _aiTimer?.cancel();
-    final ms = (widget.env.tuning.minigames.piskvorky.aiThinkS * 1000).round();
-    void tick() {
-      if (!mounted || _s.over) return;
-      if (widget.shell.paused) {
-        _aiTimer = Timer(const Duration(milliseconds: 200), tick);
-        return;
-      }
-      // Exactly one draw from the AI stream per AI move.
-      _play(_rules.aiAction(_s, widget.ctx.difficulty, _ai));
-    }
-
-    _aiTimer = Timer(Duration(milliseconds: ms), tick);
+    _op.after(a);
   }
 
   void _timeout() {
-    if (_s.over) return;
-    _aiTimer?.cancel();
+    if (_s.over || _op.atTable) return;
+    _op.halt();
     setState(() {
       _s = _rules.apply(_s, const PiskvorkyAction.timeout());
       _sel = -1;
     });
-    _status();
+    _op.refresh();
     final r = _rules.result(_s)!;
     widget.shell.finish(RulesOutcome(winner: r.winner, stars: r.stars, score: r.score));
   }
@@ -148,10 +134,7 @@ class _PiskvorkyBodyState extends State<_PiskvorkyBody> {
                       final r = (d.localPosition.dy / cell).floor(), c = (d.localPosition.dx / cell).floor();
                       if (r >= 0 && r < n && c >= 0 && c < n) _tap(r * n + c);
                     },
-                    child: CustomPaint(
-                      painter: _BoardPainter(_s.board, n, _sel, _lastAi, win),
-                      size: Size.infinite,
-                    ),
+                    child: CustomPaint(painter: _BoardPainter(_s.board, n, _sel, _lastAi, win), size: Size.infinite),
                   ),
                 ),
               ),
