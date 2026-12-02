@@ -1,0 +1,99 @@
+/* Car radio (specs/radio.md "UI"): HUD button, toast and the Radio phone app; colours from design/tokens.json. */
+#btn-radio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-radio-button);
+  color: var(--color-radio-off);
+}
+#btn-radio.on {
+  color: var(--color-radio-accent);
+}
+#btn-radio svg {
+  width: 20px;
+  height: 20px;
+}
+#radio-toast[hidden] {
+  display: none;
+}
+#radio-toast {
+  position: fixed;
+  left: 50%;
+  top: calc(env(safe-area-inset-top) + 140px);
+  transform: translateX(-50%);
+  z-index: 25;
+  font-weight: 700;
+  color: var(--color-radio-accent);
+  white-space: nowrap;
+}
+.radio-app {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+.radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.radio-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--color-radio-row);
+  color: var(--color-ui-text);
+  font-size: var(--font-hud-small);
+  text-align: left;
+}
+.radio-row.on {
+  background: var(--color-radio-row-on);
+  box-shadow: inset 3px 0 0 var(--color-radio-accent);
+}
+.radio-name {
+  font-weight: 700;
+}
+.radio-row.on .radio-name {
+  color: var(--color-radio-accent);
+}
+.radio-genre {
+  color: var(--color-ui-text-muted);
+  font-size: var(--font-faint);
+}
+.radio-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+.radio-play {
+  min-width: 96px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-radio-accent);
+  color: var(--color-phone-app-text);
+  font-weight: 700;
+  font-size: var(--font-hud-small);
+}
+.radio-vol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--color-ui-text-muted);
+  font-size: var(--font-faint);
+}
+.radio-volume {
+  width: 100%;
+  accent-color: var(--color-radio-accent);
+}
+.radio-note {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-ui-text-faint);
+  font-size: var(--font-faint);
+}

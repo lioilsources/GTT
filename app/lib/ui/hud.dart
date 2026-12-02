@@ -246,8 +246,16 @@ class Hud extends StatelessWidget {
                           listenable: camera!,
                           builder: (context, _) => _RoundButton(
                             key: const ValueKey('btn-camera'),
-                            icon: camera!.view == CameraView.high ? Icons.zoom_out_map : Icons.center_focus_strong,
-                            tooltip: phoneText(context, cameraViewKey(nextCameraView(camera!.view))),
+                            icon: switch (camera!.shown) {
+                              CameraView.topdown => Icons.center_focus_strong,
+                              CameraView.high => Icons.zoom_out_map,
+                              CameraView.chase => Icons.videocam,
+                              CameraView.cockpit => Icons.airline_seat_recline_normal,
+                            },
+                            tooltip: phoneText(
+                              context,
+                              cameraViewKey(nextCameraView(camera!.shown, has3d: camera!.has3d)),
+                            ),
                             onTap: camera!.next,
                           ),
                         ),

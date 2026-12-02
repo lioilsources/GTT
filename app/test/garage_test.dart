@@ -344,7 +344,7 @@ void main() {
       ))!;
       final key = GlobalKey();
       // Tall enough that the whole list is built (and on the PNG).
-      await pumpSheet(tester, w, key: key, size: const Size(420, 5600));
+      await pumpSheet(tester, w, key: key, size: const Size(420, 8000));
       final sale = saleOrder(assets.cars.values, w.g.fleet.owned, 'nyc');
       expect(sale.first.tags, contains('nyc'));
       expect(sale.last.tags, isNot(contains('nyc')), reason: 'Prague-only cars at the end');
@@ -360,6 +360,19 @@ void main() {
       if (_png) await _shot(tester, key, 'garage_sale.png');
       for (final id in ['m0_coupe', 'hatch_pip']) {
         expect(find.byKey(ValueKey('garageCarPreview:$id')), findsOneWidget, reason: id);
+      }
+      // Drivetrain tag and hint on own cars and cars for sale (specs/drive.md v6 "Garáž").
+      for (final (id, tag, hint) in [
+        ('m0_coupe', 'RWD', 'Rear-wheel drive: throttle kicks the tail out, easy drifts and donuts'),
+        ('hatch_pip', 'FWD', 'Front-wheel drive: steady, runs wide under throttle'),
+      ]) {
+        final tile = find.byKey(ValueKey('garageDrivetrain:$id'));
+        expect(tile, findsWidgets, reason: id);
+        expect(find.descendant(of: tile.first, matching: find.text(tag)), findsOneWidget, reason: id);
+        expect(find.text(hint), findsWidgets, reason: id);
+      }
+      if (built.contains('hatch_rally')) {
+        expect(find.descendant(of: find.byKey(const ValueKey('garageDrivetrain:hatch_rally')), matching: find.text('4×4')), findsOneWidget);
       }
       final list = find.descendant(of: find.byKey(const ValueKey('garageCars')), matching: find.byType(Scrollable));
       for (final (id, cls) in [

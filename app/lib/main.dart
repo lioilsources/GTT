@@ -10,6 +10,7 @@ import 'appicon/app_icon.dart';
 import 'appicon/settings_screen.dart';
 import 'cities/cities.dart';
 import 'coop/coop_links.dart';
+import 'package:world_engine/world_engine.dart' show World3D;
 import 'game/camera_view.dart';
 import 'game/paint/car_sprites.dart';
 import 'l10n/app_localizations.dart';
@@ -43,6 +44,9 @@ Future<void> main() async {
   final appIcon = AppIconController();
   unawaited(appIcon.load());
   // Camera view (specs/camera.md): a device setting, read before the first game starts.
+  // 3D views (specs/camera.md v2): Flutter GPU and its shaders, or top-down only.
+  world3d = await World3D.load();
+  cameraViews.has3d = world3d != null;
   await cameraViews.load();
   // Car radio (specs/radio.md): a device setting; the first game hands it the tuning.
   await radio.load();
@@ -52,7 +56,7 @@ Future<void> main() async {
   // bundled one (the app bundles every CityId, metro.yaml bundle_cities).
   // Crew invitation links (specs/coop.md S6): /m/<code> or ?party=<code>, at start and while running.
   CoopLinkObserver.instance.install();
-  final city = pickStartCity(null, await FileCityStore().read(), CityId.values);
+  final city = pickStartCity(_cityDefine.isEmpty ? null : _cityDefine, await FileCityStore().read(), CityId.values);
   runApp(MetropoleApp(city: city));
 }
 
@@ -84,3 +88,6 @@ class MetropoleApp extends StatelessWidget {
     );
   }
 }
+
+/// Measuring builds only: `--dart-define=CITY=<id>` starts in that city (like W's URL parameter).
+const _cityDefine = String.fromEnvironment('CITY');

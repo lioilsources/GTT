@@ -4,22 +4,36 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_gen/shared_gen.dart' show MessageKey;
+import 'package:world_engine/world_engine.dart' show World3D;
 
-/// Camera views of client F in switch order (specs/camera.md): F has no 3D camera, so only the
-/// top-down view and the high one (the same view, `camera.high.view_scale` times wider).
-enum CameraView { topdown, high }
+/// Camera views in switch order (specs/camera.md v2): top-down, high (the same view,
+/// `camera.high.view_scale` times wider), chase and cockpit (3D, drawn by Flutter GPU).
+enum CameraView { topdown, high, chase, cockpit }
 
-/// The next view of the cycle (HUD button).
-CameraView nextCameraView(CameraView v) => CameraView.values[(v.index + 1) % CameraView.values.length];
+/// The 3D views (chase, cockpit) draw through a perspective camera; the others from above.
+bool isPerspective(CameraView v) => v == CameraView.chase || v == CameraView.cockpit;
+
+/// The views of this device: without Flutter GPU only top-down and high (specs/camera.md v2
+/// "Klient F (3D)").
+List<CameraView> cameraViewsOf({required bool has3d}) =>
+    has3d ? CameraView.values : const [CameraView.topdown, CameraView.high];
+
+/// The next view of the cycle (HUD button); [has3d]: the device draws the 3D views.
+CameraView nextCameraView(CameraView v, {bool has3d = true}) {
+  final list = cameraViewsOf(has3d: has3d);
+  final i = list.indexOf(v);
+  return list[(i + 1) % list.length];
+}
 
 /// i18n key of a camera view's name (specs/camera.md).
 MessageKey cameraViewKey(CameraView v) => switch (v) {
   CameraView.topdown => MessageKey.cameraTopdown,
   CameraView.high => MessageKey.cameraHigh,
+  CameraView.chase => MessageKey.cameraChase,
+  CameraView.cockpit => MessageKey.cameraCockpit,
 };
 
-/// The view in a `camera.json` text (`{"mode": "<id>"}`); top-down for anything else, also for
-/// the web-only ids `chase` and `cockpit`.
+/// The view in a `camera.json` text (`{"mode": "<id>"}`); top-down for anything else.
 CameraView parseCameraView(String text) {
   try {
     final j = jsonDecode(text);
@@ -87,9 +101,19 @@ class CameraViewController extends ChangeNotifier {
   CameraView get view => _view;
   CameraView _view = CameraView.topdown;
 
-  /// App start: the stored view.
+  /// The device draws the 3D views (Flutter GPU, specs/camera.md v2); set once at start.
+  bool has3d = false;
+
+  /// The views of the cycle and the Settings app on this device.
+  List<CameraView> get views => cameraViewsOf(has3d: has3d);
+
+  /// The view drawn: a stored 3D view on a device without Flutter GPU is drawn from above.
+  CameraView get shown => !has3d && isPerspective(_view) ? CameraView.topdown : _view;
+
+  /// App start: the stored view (debug builds: `--dart-define=CAMERA=<id>` first).
   Future<void> load() async {
-    _view = await _store.read();
+    const forced = String.fromEnvironment('CAMERA');
+    _view = forced.isEmpty ? await _store.read() : parseCameraView('{"mode":"$forced"}');
     notifyListeners();
   }
 
@@ -100,8 +124,11 @@ class CameraViewController extends ChangeNotifier {
     await _store.write(view);
   }
 
-  Future<void> next() => pick(nextCameraView(_view));
+  Future<void> next() => pick(nextCameraView(shown, has3d: has3d));
 }
 
 /// The app's camera view (one per app; a city switch keeps it). main() loads it at start.
 final CameraViewController cameraViews = CameraViewController();
+
+/// Flutter GPU renderer of the 3D views, loaded once at start (null: the device draws from above).
+World3D? world3d;
