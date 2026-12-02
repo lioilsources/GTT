@@ -24,7 +24,9 @@ import 'paint/traffic_painter.dart';
 import 'paint/trams_painter.dart';
 import '../phone/map_nature.dart';
 import '../ui/passport.dart' show passportCityOf;
+import 'camera_view.dart';
 import 'pause.dart';
+import 'scene3d.dart';
 
 /// Everything loaded before the first frame.
 class GameAssets {
@@ -281,6 +283,30 @@ class MetropoleGame extends Game {
   /// [paintScreen], street labels and the HUD: rain and fog of specs/weather.md.
   void Function(ui.Canvas canvas, ui.Size size)? paintOverWorld;
 
+  /// Camera view (specs/camera.md v2), set by the screen from [cameraViews].
+  CameraView get view => _view;
+  set view(CameraView v) {
+    _view = v;
+    camera.high = v == CameraView.high;
+  }
+
+  CameraView _view = CameraView.topdown;
+
+  /// The 3D views (chase, cockpit), null where Flutter GPU is not available.
+  late final Scene3D? scene3d = world3d == null ? null : Scene3D(this, world3d!);
+
+  /// A 3D view is drawn: chase or cockpit chosen, Flutter GPU there and no Camera shot
+  /// (specs/camera.md: the Camera frames from above and returns to the chosen view).
+  bool get view3dOn => isPerspective(_view) && scene3d != null && !scene3d!.failed && !_hookDrove;
+
+  /// The camera hook drove the rig this frame (a Camera shot is framed from above).
+  bool _hookDrove = false;
+
+  /// Boxes other modules add to the 3D views (Spolu ghosts); their top-down drawing goes to
+  /// [paintLayer] (on the ground marks in 3D, where [view3dOn] tells them to skip the car).
+  List<Box3> Function()? boxes3d;
+  double _lastDt = 0;
+
   /// Drives the camera rig this frame with the real dt (the Camera glide, specs/photo.md); false =
   /// the rig follows the car.
   bool Function(double dt)? cameraHook;
@@ -490,6 +516,7 @@ class MetropoleGame extends Game {
 
   @override
   void update(double dt) {
+    _lastDt = dt;
     final pause = worldPaused;
     if (pause != _wasPaused) {
       _wasPaused = pause;
@@ -544,7 +571,8 @@ class MetropoleGame extends Game {
     afterUpdate?.call(dt);
     if (!pause) _benchFrame(dt);
     final car = drive.car;
-    if (!(cameraHook?.call(dt) ?? false)) {
+    _hookDrove = cameraHook?.call(dt) ?? false;
+    if (!_hookDrove) {
       camera.follow(car.x, car.y, car.heading, car.speed, dt, tuning, reversing: car.forwardSpeed < -0.5);
     }
     _followRelief(dt);
@@ -692,9 +720,30 @@ class MetropoleGame extends Game {
   /// Water, parks and names of the whole city for the phone Map (specs/nature.md), loaded on first use.
   late final MapNatureSource mapNature = MapNatureSource(city, data.source);
 
+  /// Everything the top view paints flat into the world on layer 0 (tracks, skids, props,
+  /// bollards, signals, module marks: route, zones, rings) for the ground marks of the 3D views;
+  /// [canvas] is in world metres, y north, around ([x], [y]) within [r].
+  void paintGroundMarks(ui.Canvas canvas, double x, double y, double r) {
+    // Rails are 3D geometry there (scene3d.dart); the stops stay marks.
+    _tramsPainter?.paintStops(canvas, x, y, r);
+    paintSkids(canvas, drive.skids, drive.car.halfWidth * 0.32);
+    paintProps(canvas, drive.propsNear(x, y, r), night: night);
+    _bollards.paint(canvas, drive.zones.bollards, tuning, vpX: x, vpY: y, radius: r);
+    final tr = drive.traffic;
+    if (tr != null && drive.car.layer >= 0) paintTrafficLights(canvas, tr, x, y, r, tuning.traffic);
+    paintWorld?.call(canvas);
+    paintLayer?.call(canvas, 0);
+  }
+
   @override
   void render(ui.Canvas canvas) {
     if (_size.isEmpty) return;
+    final s3 = scene3d;
+    if (view3dOn && s3 != null && s3.render(canvas, _size, cockpit: _view == CameraView.cockpit, dt: _lastDt)) {
+      _paintOverlays(canvas);
+      return;
+    }
+    camera.view3 = null;
     final car = drive.car;
     final lift = _hopLift();
     final shadow = renderer.palette.shadow;
@@ -779,6 +828,10 @@ class MetropoleGame extends Game {
         }
       },
     );
+    _paintOverlays(canvas);
+  }
+
+  void _paintOverlays(ui.Canvas canvas) {
     paintOverWorld?.call(canvas, _size);
     _natureLabels.paint(canvas, _size, city.nature, camera, tuning);
     _streetLabels(canvas);
@@ -851,6 +904,7 @@ class MetropoleGame extends Game {
 
   @override
   void onRemove() {
+    scene3d?.dispose();
     streamer.dispose();
     police.dispose();
     drive.dispose();

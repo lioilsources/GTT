@@ -1,0 +1,601 @@
+import 'dart:async';
+import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:drive_core/drive_core.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
+import 'package:flutter/painting.dart';
+import 'package:flutter_gpu/gpu.dart' as gpu3 show Texture;
+import 'package:world_engine/world_engine.dart';
+
+import 'metropole_game.dart';
+import 'paint/relief.dart';
+
+/// A car-like box of the 3D views drawn for another module (Spolu ghosts): position, heading,
+/// road layer, half length and width, ARGB colour and opacity.
+typedef Box3 = ({
+  double x,
+  double y,
+  double heading,
+  int layer,
+  double hl,
+  double hw,
+  int color,
+  double alpha,
+  // A ring on the ground around it (radius, width, ARGB; radius 0 = none).
+  double ringR,
+  double ringW,
+  int ringColor,
+});
+
+/// The ground marks texture covers this square around the point ahead of the car (m) at
+/// [_marksPx]² pixels.
+const double _marksM = 360;
+
+/// Small marks (props, bollards, signals) are painted this far from the car (m): beyond it they
+/// are below a pixel in the 3D views and only cost raster time.
+const double _smallMarksM = 140;
+const int _marksPx = 1024;
+
+/// Chunks are built at most this many per frame (a chunk's meshes take a few ms).
+const int _buildsPerFrame = 1;
+
+/// Trees of the 3D views: at most this many, the nearest (specs/nature.md budget).
+const int _treeCap3 = 1200;
+
+class _LodGpu {
+  Lod? data;
+  bool loading = false;
+  Palette? pal;
+  GpuMesh? mesh;
+}
+
+class _ChunkGpu {
+  _ChunkGpu(this.chunk);
+  final LoadedChunk chunk;
+  Palette? pal;
+  RoadMeshes? roads;
+  GpuMesh? ground;
+  GpuStack? stack;
+  GpuStack? bridges;
+  GpuMesh? skirts;
+  GpuMesh? buildings;
+  GpuMesh? tunnel;
+}
+
+/// The 3D views of client F (specs/camera.md v2 "Klient F (3D)"): poses the camera, keeps the
+/// GPU meshes of the loaded chunks, builds the moving things every frame and draws through
+/// [World3D]. The game calls [render] instead of the top-down renderer while a 3D view is on.
+class Scene3D {
+  Scene3D(this.game, this.gpu);
+
+  final MetropoleGame game;
+  final World3D gpu;
+
+  final _chunks = <LoadedChunk, _ChunkGpu>{};
+  final _lods = <int, _LodGpu>{};
+  final _trees = <Tree>[];
+  final _dynamic = Mesh3(8192, 24576);
+  final _treeMesh = Mesh3(8192, 24576);
+  GpuMesh? _models;
+  Palette? _modelsPal;
+  int _modelsTerrain = -1;
+  double _modelsAt = -1e9;
+  double _clock = 0;
+
+  /// Per-frame numbers (HUD).
+  int chunksDrawn = 0;
+  int buildMicros = 0;
+
+  // Ground marks: the last finished texture and where it lies; one picture in flight.
+  Decal3? _decal;
+  bool _marksBusy = false;
+  final _sky = Paint();
+  final _img = Paint()..filterQuality = FilterQuality.low;
+
+  Tuning get t => game.tuning;
+
+  // The facade textures of the top view as GPU textures (wrapped once).
+  late final gpu3.Texture? _dayTex = gpu.texture(game.data.textures.day);
+  late final gpu3.Texture? _nightTex = gpu.texture(game.data.textures.night);
+
+  /// The pose of this frame (chase or [cockpit]).
+  View3 pose(ui.Size size, {required bool cockpit}) {
+    final car = game.drive.car, rig = game.camera;
+    final ter = game.city.terrain;
+    final rel = game.renderer.relief;
+    final zRef = rel.on ? rel.zRef : 0.0;
+    if (cockpit) {
+      final c = t.camera.cockpit;
+      final p = cockpitPose(car.x, car.y, carZ(), rig.heading, c);
+      return View3(p, size.width, size.height, c.fovDeg, near: c.nearM);
+    }
+    final c = t.camera.chase;
+    final p = chasePose(
+      car.x + rig.shakeX,
+      car.y + rig.shakeY,
+      zRef,
+      rig.heading,
+      c,
+      zoom: rig.zoom,
+      groundAt: ter.enabled ? ter.terrainAt : null,
+    );
+    return View3(p, size.width, size.height, c.fovDeg);
+  }
+
+  /// Height of the player's car body base: the ride surface with a jump, plus a hop.
+  double carZ() {
+    final d = game.drive;
+    var z = game.city.terrain.enabled ? d.jump.z : 0.0;
+    if (d.hop.airborne) z += hopArc(d.hop.t, t.hop.airS, t.hop.heightM);
+    return z;
+  }
+
+  double _heightAt(double x, double y, int layer) {
+    final ter = game.city.terrain;
+    return ter.enabled ? ter.heightAt(x, y, layer) : 0;
+  }
+
+  void dispose() {
+    _chunks.clear();
+    _decal = null;
+    _models = null;
+  }
+
+  /// Draws the world in 3D: sky on the canvas, then the GPU image. Returns false if nothing could
+  /// be drawn (the caller falls back to the top view).
+  bool render(ui.Canvas canvas, ui.Size size, {required bool cockpit, required double dt}) {
+    if (failed) return false;
+    try {
+      return _render(canvas, size, cockpit: cockpit, dt: dt);
+    } catch (e, st) {
+      // A device that cannot draw the 3D views stays top-down for this game.
+      failed = true;
+      debugPrint('Scene3D: $e\n$st');
+      return false;
+    }
+  }
+
+  /// The GPU could not draw a frame: the game draws from above.
+  bool failed = false;
+
+  bool _render(ui.Canvas canvas, ui.Size size, {required bool cockpit, required double dt}) {
+    _clock += dt;
+    final view = pose(size, cockpit: cockpit);
+    final rig = game.camera;
+    rig
+      ..view3 = view
+      ..nearM = cockpit ? t.camera.cockpit.nearWorldM : chaseNearM
+      ..groundZ = (x, y) => _heightAt(x, y, 0) + 0.3;
+    final pal = game.renderer.palette;
+    final car = game.drive.car;
+    final sw = Stopwatch()..start();
+    _syncChunks(pal, car.x, car.y);
+    buildMicros = sw.elapsedMicroseconds;
+    // Chunks in front of the eye within the streaming window.
+    final e = view.pose.eye;
+    final fl = math.sqrt(view.forwardX * view.forwardX + view.forwardY * view.forwardY);
+    final fx = fl > 1e-6 ? view.forwardX / fl : 0.0, fy = fl > 1e-6 ? view.forwardY / fl : 0.0;
+    final cm = game.city.chunkM;
+    final ground = <GpuMesh>[], buildings = <GpuMesh>[], skirts = <GpuMesh>[];
+    final stacks = <GpuStack>[], bridges = <GpuStack>[];
+    final inTunnel = car.layer < 0;
+    // Near detail (specs/terrain.md "Upřesnění T2"): the chunks within the detail limit and the
+    // rest of their bounding rectangle; beyond it the far ring.
+    final nearM = rig.nearM;
+    var nx0 = 1 << 30, ny0 = 1 << 30, nx1 = -(1 << 30), ny1 = -(1 << 30);
+    for (final g in _chunks.values) {
+      final d = g.chunk.data;
+      final dx = math.max(0.0, math.max(d.x * cm - car.x, car.x - (d.x + 1) * cm));
+      final dy = math.max(0.0, math.max(d.y * cm - car.y, car.y - (d.y + 1) * cm));
+      if (dx * dx + dy * dy > nearM * nearM) continue;
+      nx0 = math.min(nx0, d.x);
+      ny0 = math.min(ny0, d.y);
+      nx1 = math.max(nx1, d.x);
+      ny1 = math.max(ny1, d.y);
+    }
+    for (final g in _chunks.values) {
+      final d = g.chunk.data;
+      if (d.x < nx0 || d.x > nx1 || d.y < ny0 || d.y > ny1) continue;
+      final cx = (d.x + 0.5) * cm, cy = (d.y + 0.5) * cm;
+      if ((cx - e.x) * fx + (cy - e.y) * fy < -cm * 0.75) continue;
+      // In a tunnel only the tunnel layer is drawn, on the tunnel shade (like the top view).
+      final gm = inTunnel ? g.tunnel : g.ground, bm = inTunnel ? null : g.buildings;
+      if (gm != null) ground.add(gm);
+      if (bm != null) buildings.add(bm);
+      if (inTunnel) continue;
+      final st = g.stack, br = g.bridges, sk = g.skirts;
+      if (st != null) stacks.add(st);
+      if (br != null) bridges.add(br);
+      if (sk != null) skirts.add(sk);
+    }
+    chunksDrawn = ground.length;
+    final models = inTunnel ? null : _modelsMesh(pal);
+    if (models != null) buildings.add(models);
+    if (inTunnel) {
+      _treeMesh.clear();
+    } else {
+      _buildTrees(pal, view);
+    }
+    _buildDynamic(pal, cockpit: cockpit, inTunnel: inTunnel);
+    _marks(car.x + fx * _marksM * 0.3, car.y + fy * _marksM * 0.3);
+    final night = pal.night;
+    final horizon = ui.Color(night ? Tokens.colorWorldSkyNightHorizon : Tokens.colorWorldSkyHorizon);
+    final zenith = ui.Color(night ? Tokens.colorWorldSkyNightZenith : Tokens.colorWorldSkyZenith);
+    final zc = carZ();
+    final facade = night ? _nightTex : _dayTex;
+    if (facade == null) return false;
+    final frame = Frame3(
+      facade: facade,
+      view: view,
+      car: P3(car.x, car.y, zc + 1),
+      fogColor: horizon,
+      fade: !cockpit,
+      ground: ground,
+      stacks: stacks,
+      bridges: bridges,
+      skirts: skirts,
+      buildings: buildings,
+      trees: _treeMesh,
+      dynamic: _dynamic,
+      decal: inTunnel ? null : _decal,
+      ring: inTunnel ? const [] : _ring(pal, car.x, car.y),
+      ringMask: nx1 < nx0 ? null : (nx0 * cm, ny0 * cm, (nx1 + 1) * cm, (ny1 + 1) * cm),
+    );
+    final dpr = math.min(ui.PlatformDispatcher.instance.views.first.devicePixelRatio, 2.0);
+    final pw = (size.width * dpr).round(), ph = (size.height * dpr).round();
+    if (pw <= 0 || ph <= 0) return false;
+    final img = gpu.draw(frame, pw, ph);
+    if (img == null) return false;
+    // The FPS overlay reads the renderer's numbers.
+    game.renderer.stats
+      ..chunks = chunksDrawn
+      ..drawCalls = gpu.stats.drawCalls
+      ..buildingPrepMicros = buildMicros;
+    // Sky: zenith at the top to the horizon at the horizon line (a far point at eye height).
+    final hz = view.toScreen(e.x + fx * 2000, e.y + fy * 2000, e.z);
+    final hy = (hz?.$2 ?? size.height * 0.3).clamp(1.0, size.height);
+    if (inTunnel) {
+      canvas.drawRect(Offset.zero & size, _sky..shader = null..color = const ui.Color(Tokens.colorWorldTunnelShade).withValues(alpha: 1));
+    } else {
+      _sky.shader = ui.Gradient.linear(Offset.zero, Offset(0, hy), [zenith, horizon]);
+      canvas.drawRect(Offset.zero & size, _sky);
+    }
+    canvas.drawImageRect(
+      img,
+      Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
+      Offset.zero & size,
+      _img,
+    );
+    img.dispose();
+    return true;
+  }
+
+  /// Keeps one GPU entry per loaded chunk; builds at most [_buildsPerFrame] per frame, nearest
+  /// first (a new palette or road set rebuilds the same way, old meshes stay drawn meanwhile).
+  void _syncChunks(Palette pal, double x, double y) {
+    final live = game.streamer.chunks;
+    final set = live.toSet();
+    _chunks.removeWhere((c, _) => !set.contains(c));
+    final roads = game.renderer.roads;
+    final cm = game.city.chunkM;
+    final todo = <_ChunkGpu>[];
+    for (final c in live) {
+      final g = _chunks.putIfAbsent(c, () => _ChunkGpu(c));
+      if (!identical(g.pal, pal) || !identical(g.roads, roads)) todo.add(g);
+    }
+    if (todo.isEmpty) return;
+    double dist(_ChunkGpu g) {
+      final d = g.chunk.data;
+      final dx = (d.x + 0.5) * cm - x, dy = (d.y + 0.5) * cm - y;
+      return dx * dx + dy * dy;
+    }
+
+    todo.sort((a, b) {
+      // Never built first, then the nearest.
+      final na = a.ground == null ? 0 : 1, nb = b.ground == null ? 0 : 1;
+      if (na != nb) return na - nb;
+      return dist(a).compareTo(dist(b));
+    });
+    for (final g in todo.take(_buildsPerFrame)) {
+      _build(g, pal, roads);
+    }
+  }
+
+  void _build(_ChunkGpu g, Palette pal, RoadMeshes roads) {
+    final c = g.chunk;
+    final nature = game.city.nature.enabled;
+    final gr = buildGround(
+      c,
+      roads,
+      pal,
+      game.city.terrain,
+      nature: nature,
+      tracks: game.city.trams.isEmpty ? null : game.city.trams,
+      railGaugeM: t.trams.railGaugeM,
+    );
+    addDeckSkirts(gr.skirts, c, game.city.graph, pal);
+    final bm = Mesh3(8192, 24576);
+    addBuildings(bm, c.data.buildings.where(c.shows), pal, t, t.camera.topdown.heightM);
+    g
+      ..pal = pal
+      ..roads = roads
+      ..ground = gr.terrain.isEmpty ? null : gpu.upload(gr.terrain)
+      ..stack = gr.stack.mesh.isEmpty ? null : gpu.uploadStack(gr.stack)
+      ..bridges = gr.bridges.mesh.isEmpty ? null : gpu.uploadStack(gr.bridges)
+      ..skirts = gr.skirts.isEmpty ? null : gpu.upload(gr.skirts)
+      ..buildings = bm.isEmpty ? null : gpu.upload(bm)
+      ..tunnel = switch (buildTunnel(c, roads, pal)) {
+        final m? => gpu.upload(m),
+        null => null,
+      };
+  }
+
+  /// Far ring tiles within [ringM] of the car (specs/terrain.md "Upřesnění T2"): loaded in the
+  /// background, built one per frame, kept while within 2 km.
+  List<GpuMesh> _ring(Palette pal, double x, double y) {
+    final man = game.city.manifest;
+    if (man.lods.isEmpty || man.lodChunks <= 0) return const [];
+    final cm = game.city.chunkM;
+    final tileM = man.lodChunks * cm, gridM = man.lodGridM > 0 ? man.lodGridM.toDouble() : 32.0;
+    final out = <GpuMesh>[];
+    var built = false;
+    final keep = <int>{};
+    for (final r in man.lods) {
+      final cx = x.clamp(r.x * tileM, (r.x + 1) * tileM), cy = y.clamp(r.y * tileM, (r.y + 1) * tileM);
+      final d2 = (cx - x) * (cx - x) + (cy - y) * (cy - y);
+      if (d2 > 2000.0 * 2000.0) continue;
+      final key = City.chunkKey(r.x, r.y);
+      keep.add(key);
+      if (d2 > ringM * ringM) continue;
+      final g = _lods.putIfAbsent(key, _LodGpu.new);
+      final l = g.data;
+      if (l == null) {
+        if (!g.loading) {
+          g.loading = true;
+          unawaited(
+            game.data.source.read('lod/${r.x}_${r.y}.pb').then((b) => g.data = decodeLod(b), onError: (_) {}),
+          );
+        }
+        continue;
+      }
+      if (!built && !identical(g.pal, pal)) {
+        built = true;
+        final m = buildLodTile(l, pal, t, t.camera.topdown.heightM,
+            gridM: gridM, tileM: tileM, relief: game.city.terrain.enabled);
+        g
+          ..pal = pal
+          ..mesh = m.isEmpty ? null : gpu.upload(m);
+      }
+      final m = g.mesh;
+      if (m != null) out.add(m);
+    }
+    _lods.removeWhere((k, _) => !keep.contains(k));
+    return out;
+  }
+
+  /// Landmark roof plans as masses (specs/models.md), standing on the terrain at their centre;
+  /// rebuilt when the palette changes or new terrain arrives (at most every 2 s).
+  GpuMesh? _modelsMesh(Palette pal) {
+    if (!t.models.enabled || game.city.models.isEmpty) return null;
+    final ter = game.city.terrain;
+    final stale = !identical(_modelsPal, pal) || (ter.version != _modelsTerrain && _clock - _modelsAt > 2);
+    if (_models != null && !stale) return _models;
+    final m = Mesh3(4096, 12288);
+    final plans = [for (final md in game.city.models) ...md.plan];
+    addBuildings(
+      m,
+      plans,
+      pal,
+      t,
+      t.camera.topdown.heightM,
+      baseOf: (b) => ter.enabled ? (ter.terrainAt(b.cx, b.cy) ?? b.baseZ) : 0,
+    );
+    _modelsPal = pal;
+    _modelsTerrain = ter.version;
+    _modelsAt = _clock;
+    return _models = m.isEmpty ? null : gpu.upload(m);
+  }
+
+  void _buildTrees(Palette pal, View3 view) {
+    final m = _treeMesh..clear();
+    final nature = game.city.nature;
+    if (!nature.enabled) return;
+    final car = game.drive.car;
+    final r = game.camera.nearM;
+    _trees.clear();
+    nature.treesNear(car.x, car.y, r, _trees);
+    final hidden = game.renderer.treeHidden;
+    if (hidden != null) _trees.removeWhere(hidden);
+    final e = view.pose.eye;
+    final fx = view.forwardX, fy = view.forwardY;
+    // Behind the eye: not drawn.
+    _trees.removeWhere((tr) => (tr.x - e.x) * fx + (tr.y - e.y) * fy < -20);
+    if (_trees.length > _treeCap3) {
+      double d2(Tree tr) => (tr.x - car.x) * (tr.x - car.x) + (tr.y - car.y) * (tr.y - car.y);
+      _trees.sort((a, b) => d2(a).compareTo(d2(b)));
+      _trees.removeRange(_treeCap3, _trees.length);
+    }
+    final camH = t.camera.topdown.heightM;
+    for (final tr in _trees) {
+      final dx = tr.x - car.x, dy = tr.y - car.y;
+      final zg = _heightAt(tr.x, tr.y, 0);
+      addTree(m, tr, zg, pal, t, camH, trunk: dx * dx + dy * dy < trunkPostM * trunkPostM);
+    }
+  }
+
+  /// Cars, trams, pedestrians and the player's car (not in the cockpit) as boxes.
+  void _buildDynamic(Palette pal, {required bool cockpit, required bool inTunnel}) {
+    final m = _dynamic..clear();
+    final car = game.drive.car;
+    final r = game.camera.nearM;
+    final sl = math.sqrt(pal.sunX * pal.sunX + pal.sunY * pal.sunY);
+    final ux = sl > 1e-6 ? pal.sunX / sl : 0.0, uy = sl > 1e-6 ? pal.sunY / sl : 0.0;
+    bool near(double x, double y) => (x - car.x).abs() < r && (y - car.y).abs() < r;
+    bool shown(int layer) => (layer < 0) == inTunnel;
+    void carBox(double x, double y, double z, double h, double hl, double hw, ui.Color body, {double a = 1}) {
+      // Body and cabin (the cabin a bit narrower and set back), lit by the sun.
+      m.box(x, y, z + 0.25, h, hl, hw, 0.75, body, sunX: ux, sunY: uy, a: a);
+      final cx = x - math.cos(h) * hl * 0.08, cy = y - math.sin(h) * hl * 0.08;
+      m.box(cx, cy, z + 1.0, h, hl * 0.5, hw * 0.82, 0.5, const ui.Color(Tokens.colorCarCabin), sunX: ux, sunY: uy, a: a);
+      // Wheels as a dark slab under the body.
+      m.box(x, y, z, h, hl * 0.86, hw * 0.92, 0.25, const ui.Color(Tokens.colorCarTyre), sunX: ux, sunY: uy, a: a);
+    }
+
+    final tr = game.drive.traffic;
+    if (tr != null) {
+      const bodies = Tokens.colorTrafficBodies;
+      final blink = (_clock / math.max(t.police.lightBlinkS, 0.05)).floor() & 1;
+      for (final c in tr.cars) {
+        if (!shown(c.layer) || !near(c.x, c.y)) continue;
+        final z = _heightAt(c.x, c.y, c.layer);
+        if (c.police) {
+          carBox(c.x, c.y, z, c.heading, c.halfLength, c.halfWidth, const ui.Color(Tokens.colorPoliceBody));
+          final lc = ui.Color(blink == 0 ? Tokens.colorPoliceLightRed : Tokens.colorPoliceLightBlue);
+          m.box(c.x, c.y, z + 1.5, c.heading, 0.25, c.halfWidth * 0.7, 0.22, lc, topLight: 1);
+        } else {
+          carBox(c.x, c.y, z, c.heading, c.halfLength, c.halfWidth, ui.Color(bodies[c.colour % bodies.length]));
+        }
+      }
+    }
+    for (final p in game.fleet.parked) {
+      if (inTunnel || !near(p.x, p.y)) continue;
+      final spec = game.data.cars[p.carId];
+      if (spec == null) continue;
+      final lk = game.parkedLook?.call(p);
+      final body = ui.Color(lk?.paint ?? paintArgb(spec));
+      carBox(p.x, p.y, _heightAt(p.x, p.y, 0), p.heading, spec.lengthM / 2, spec.widthM / 2, body);
+    }
+    final trams = game.drive.trams;
+    if (trams != null) {
+      final hl = t.trams.carLengthM / 2, hw = t.trams.carWidthM / 2;
+      for (final c in trams.items) {
+        if (!shown(c.layer) || !near(c.x, c.y)) continue;
+        final z = _heightAt(c.x, c.y, c.layer);
+        m.box(c.x, c.y, z + 0.3, c.heading, hl, hw, 2.6, const ui.Color(Tokens.colorTramsBody), sunX: ux, sunY: uy);
+        m.box(c.x, c.y, z + 1.6, c.heading, hl * 0.97, hw * 1.01, 0.8, const ui.Color(Tokens.colorTramsWindow),
+            sunX: ux, sunY: uy, topLight: 0.8);
+      }
+    }
+    if (!inTunnel) {
+      final peds = game.peds;
+      const shirts = Tokens.colorPedestriansShirts;
+      for (final o in peds.peds) {
+        if (!near(o.x, o.y)) continue;
+        final z = _heightAt(o.x, o.y, 0);
+        final rr = peds.radius;
+        m.box(o.x, o.y, z, o.heading, rr * 0.35, rr * 0.75, 1.4, ui.Color(shirts[o.id % shirts.length]), sunX: ux, sunY: uy);
+        m.box(o.x, o.y, z + 1.4, o.heading, rr * 0.3, rr * 0.3, 0.45, const ui.Color(Tokens.colorPedestriansHead),
+            sunX: ux, sunY: uy);
+      }
+    }
+    for (final b in game.boxes3d?.call() ?? const <Box3>[]) {
+      if (!shown(b.layer) || !near(b.x, b.y)) continue;
+      final z = _heightAt(b.x, b.y, b.layer);
+      carBox(b.x, b.y, z, b.heading, b.hl, b.hw, ui.Color(b.color), a: b.alpha);
+      if (b.ringR > 0) _groundRing(m, b.x, b.y, z + 0.15, b.ringR, b.ringW, ui.Color(b.ringColor), b.alpha);
+    }
+    if (!cockpit) {
+      final look = game.playerLook?.call();
+      final body = ui.Color(look?.paint ?? paintArgb(game.drive.spec));
+      final a = game.drive.flow.animT > 0 ? 1 - game.drive.flow.animT / rescueAnimS : 1.0;
+      carBox(car.x, car.y, carZ(), car.heading, car.halfLength, car.halfWidth, body, a: a.clamp(0.0, 1.0));
+    }
+  }
+
+  /// A flat ring on the ground (a Spolu ghost's ring).
+  void _groundRing(Mesh3 m, double x, double y, double z, double r, double w, ui.Color c, double a) {
+    const segs = 32;
+    final base = m.vertexCount;
+    for (var k = 0; k <= segs; k++) {
+      final ang = k * 2 * math.pi / segs, ca = math.cos(ang), sa = math.sin(ang);
+      m.vert(x + (r - w / 2) * ca, y + (r - w / 2) * sa, z, 0, c.r, c.g, c.b, a);
+      m.vert(x + (r + w / 2) * ca, y + (r + w / 2) * sa, z, 0, c.r, c.g, c.b, a);
+    }
+    for (var k = 0; k < segs; k++) {
+      final i = base + 2 * k;
+      m.quad(i, i + 2, i + 3, i + 1);
+    }
+  }
+
+  /// Ground marks (specs/camera.md v2): everything the top view paints into the world on the
+  /// ground goes into a top-down picture around ([cx], [cy]); when it is rasterised it is draped
+  /// over the ground. One picture in flight; the last finished one stays meanwhile.
+  void _marks(double cx, double cy) {
+    // Rasterising a picture costs a few ms of raster time whatever it holds, so the marks are
+    // redrawn only when their square moved [_marksMoveM] or after [_marksEveryS] (new skids, a
+    // route, signal states); they lie still in the world meanwhile. Moving things are 3D.
+    if (_marksBusy) return;
+    final dx = cx - _marksX, dy = cy - _marksY;
+    if (dx * dx + dy * dy < _marksMoveM * _marksMoveM && _clock - _marksAt < _marksEveryS) return;
+    _marksX = cx;
+    _marksY = cy;
+    _marksAt = _clock;
+    final g = game;
+    final x0 = cx - _marksM / 2, y0 = cy - _marksM / 2, y1 = y0 + _marksM;
+    final rec = ui.PictureRecorder();
+    final c = ui.Canvas(rec);
+    const k = _marksPx / _marksM;
+    c.scale(k, -k);
+    c.translate(-x0, -y1);
+    // Positions are world metres: no top-down relief projection while painting the marks.
+    final saved = mapRelief;
+    mapRelief = Relief();
+    try {
+      g.paintGroundMarks(c, g.drive.car.x, g.drive.car.y, _smallMarksM);
+    } finally {
+      mapRelief = saved;
+    }
+    final pic = rec.endRecording();
+    _marksBusy = true;
+    unawaited(
+      pic.toImage(_marksPx, _marksPx).then((img) {
+        pic.dispose();
+        _marksBusy = false;
+        final tex = gpu.texture(img);
+        if (tex == null) return;
+        _decal = Decal3(tex, _drape(x0, y0), _drapeIdx);
+        _decalImage?.dispose();
+        _decalImage = img;
+      }, onError: (_) => _marksBusy = false),
+    );
+  }
+
+  ui.Image? _decalImage;
+  double _marksX = double.nan, _marksY = double.nan, _marksAt = -1e9;
+  static const double _marksMoveM = 40;
+  static const double _marksEveryS = 1;
+
+  static const int _dn = 33;
+  static final Uint32List _drapeIdx = () {
+    final idx = Uint32List(6 * (_dn - 1) * (_dn - 1));
+    var q = 0;
+    for (var j = 0; j + 1 < _dn; j++) {
+      for (var i = 0; i + 1 < _dn; i++) {
+        final a = j * _dn + i;
+        idx.setAll(q, [a, a + 1, a + _dn + 1, a, a + _dn + 1, a + _dn]);
+        q += 6;
+      }
+    }
+    return idx;
+  }();
+
+  /// The draped grid of the marks square with its south-west corner at ([x0], [y0]).
+  Float32List _drape(double x0, double y0) {
+    final out = Float32List(5 * _dn * _dn);
+    const step = _marksM / (_dn - 1);
+    var o = 0;
+    for (var j = 0; j < _dn; j++) {
+      for (var i = 0; i < _dn; i++) {
+        final x = x0 + i * step, y = y0 + j * step;
+        out[o++] = x;
+        out[o++] = y;
+        out[o++] = _heightAt(x, y, 0) + 0.05;
+        out[o++] = i / (_dn - 1);
+        out[o++] = 1 - j / (_dn - 1);
+      }
+    }
+    return out;
+  }
+}

@@ -28,18 +28,18 @@ class SettingsScreen extends StatelessWidget {
     builder: (context, _) => ListView(
       padding: const EdgeInsets.all(Tokens.spaceMd),
       children: [
-        for (final v in CameraView.values)
+        for (final v in camera.views)
           InkWell(
             key: ValueKey('camera_${v.name}'),
             onTap: () => camera.pick(v),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: Tokens.spaceSm),
               child: Text(
-                '${v == camera.view ? '✓ ' : ''}${phoneText(context, cameraViewKey(v))}',
+                '${v == camera.shown ? '✓ ' : ''}${phoneText(context, cameraViewKey(v))}',
                 style: TextStyle(
                   color: const Color(Tokens.colorUiText),
                   fontSize: Tokens.fontHudSmall,
-                  fontWeight: v == camera.view ? FontWeight.w700 : FontWeight.w400,
+                  fontWeight: v == camera.shown ? FontWeight.w700 : FontWeight.w400,
                 ),
               ),
             ),
