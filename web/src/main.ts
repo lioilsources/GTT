@@ -16,6 +16,7 @@ import { carIdValues, cityIdNames, cityIdValues, minigameCatalog, type CityId, t
 import { CarFleet } from './cars/fleet';
 import { CarsHud } from './cars/ui';
 import { HopHud } from './cars/hopHud';
+import { UturnHud } from './drive/uturnHud';
 import type { BenchResult, BenchRoute, CarSpec, NpcPack } from './gen/schema';
 import { tokens } from './gen/tokens';
 import { carPose, PedestrianWorld } from './peds/pedestrians';
@@ -373,6 +374,8 @@ async function main(): Promise<void> {
   carsHud.toast = (text) => phone.toast(text);
   // "Skok" over traffic (specs/hop.md): HUD button and key J.
   const hopHud = new HopHud(drive, t, $('hud'), tuning.nav.toastS);
+  // Quick 180 label (specs/drive.md v3 "HUD").
+  const uturnHud = new UturnHud(drive, t, $('hud'), tuning.drive.uturn.toastS);
   window.addEventListener('keydown', (e) => {
     if (e.code === 'KeyJ' && !e.repeat && !pilot) hopHud.press();
   });
@@ -553,6 +556,7 @@ async function main(): Promise<void> {
     // Ticks with the game clock; the grip multiplier goes into this frame's drive step.
     weather.update(stepDt, dt);
     drive.update(stepDt);
+    uturnHud.update(dt);
     if (!pilot) {
       const ev = boostHint.step(stepDt, drive.car.speed, drive.input.boost);
       if (ev) writeBoostHint(store, boostHint.shown);

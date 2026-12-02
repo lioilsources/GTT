@@ -300,9 +300,10 @@ export class Traffic {
     return this.rng.nextU32() / 4294967296;
   }
 
-  private target(): number {
+  /** Cars the spawner fills to (specs/traffic.md v5 "Hustota a vznik"); addCar may go up to max_cars. */
+  target(): number {
     const t = this.tuning.traffic;
-    return Math.min(t.maxCars, Math.round(t.maxCars * (this.night ? t.nightFactor : 1)));
+    return Math.min(t.maxCars, Math.round(t.maxCars * t.density * (this.night ? t.nightFactor : 1)));
   }
 
   private spawn(dt: number, px: number, py: number): void {

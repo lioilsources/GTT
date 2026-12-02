@@ -3,6 +3,7 @@ import { Body, Fixture, Polygon, World, type Vec2Value } from 'planck';
 import type { TuningDrive } from '../gen/tuning';
 import type { CarSpec } from '../gen/schema';
 import type { ControlInput } from './controls';
+import { uturnConfig, uturnInit, uturnStep, type UturnAction, type UturnConfig, type UturnState } from './uturn';
 
 /** Collision categories. */
 export const CAT_BUILDINGS = 1;
@@ -57,6 +58,19 @@ export class Car {
   reversing = false;
   /** Longitudinal engine/brake acceleration of the last drive step (m/s²); 0 = no throttle. */
   accel = 0;
+  /** Quick 180 gate (specs/drive.md v3 "Brána otočky"); `uturn.last` is this step's event. */
+  readonly uturn: UturnState = uturnInit();
+  private readonly uturnCfg: UturnConfig;
+  private readonly uturnAct: UturnAction = { by: 'player', op: 'step', handbrake: false, steerPm: 0, speedCms: 0, rotMrad: 0, hit: false };
+  /** Spin of step 3b: nose at the start, entry speed, rotation so far, velocity set last step. */
+  private uturnUx = 0;
+  private uturnUy = 0;
+  private uturnV0 = 0;
+  private uturnRot = 0;
+  private uturnVx = 0;
+  private uturnVy = 0;
+  /** The car left drive() (hop, jump) since the last step: a running spin is called off. */
+  private uturnAway = false;
 
   // Scratch vectors: no allocations in the step.
   private readonly f: Vec2Value = { x: 0, y: 0 };
@@ -100,6 +114,7 @@ export class Car {
     const mass = density * ((2 * this.halfLength + 2 * r) * (2 * this.halfWidth + 2 * r) - (4 - Math.PI) * r * r);
     const k = mass / this.body.getMass();
     this.body.setMassData({ mass, center: { x: 0, y: 0 }, I: this.body.getInertia() * k });
+    this.uturnCfg = uturnConfig(t);
   }
 
   get x(): number {
@@ -195,6 +210,9 @@ export class Car {
     const maxStep = spec.steer_speed * dt;
     this.wheelAngle += clamp(target - this.wheelAngle, -maxStep, maxStep);
 
+    // Quick 180 (specs/drive.md v3 step 3b): the gate, then the spin instead of steps 2–5.
+    if (spec.class !== 'micro' && this.uturnSpin(input, dt, speedF, vx, vy, fx, fy)) return;
+
     // Longitudinal: auto-throttle to cruise (or top with boost), brake, reverse.
     const wantSpeed = input.boost ? topSpeed : Math.min(cruise, topSpeed);
     let accel = 0;
@@ -253,6 +271,49 @@ export class Car {
   }
 
   /**
+   * Steps the quick-180 gate and, while it spins, sets the body's velocity and spin (drive step 3b).
+   * Returns true when this step was a spin step (steps 2–5 are skipped).
+   */
+  private uturnSpin(input: ControlInput, dt: number, speedF: number, vx: number, vy: number, fx: number, fy: number): boolean {
+    const g = this.uturn, a = this.uturnAct, u = this.t.uturn, body = this.body;
+    const spinning = g.phase === 'spin';
+    a.handbrake = input.handbrake;
+    a.steerPm = Math.round(clamp(input.steer, -1, 1) * 1000);
+    a.speedCms = Math.floor(speedF * 100);
+    a.rotMrad = spinning ? Math.floor(this.uturnRot * 1000) : 0;
+    a.hit = spinning && (this.uturnAway || Math.hypot(vx - this.uturnVx, vy - this.uturnVy) > u.abortMps);
+    this.uturnAway = false;
+    uturnStep(this.uturnCfg, g, a);
+    if (g.last === 'start') {
+      this.uturnUx = fx;
+      this.uturnUy = fy;
+      this.uturnV0 = speedF;
+      this.uturnRot = 0;
+    } else if (g.last === 'turn') {
+      const k = u.keep * this.uturnV0;
+      body.setLinearVelocity({ x: fx * k, y: fy * k });
+      body.setAngularVelocity(0);
+    }
+    if (g.phase !== 'spin') return false;
+    const w = g.dir * Math.min(Math.PI / u.timeS, (Math.PI - this.uturnRot) / dt);
+    this.uturnRot += Math.abs(w) * dt;
+    const p = this.uturnRot / Math.PI;
+    const k = this.uturnV0 * ((1 - p) - p * u.keep);
+    this.uturnVx = this.uturnUx * k;
+    this.uturnVy = this.uturnUy * k;
+    body.setLinearVelocity({ x: this.uturnVx, y: this.uturnVy });
+    body.setAngularVelocity(w);
+    // Sliding sideways in the old axis: both axles skid by the velocity across the nose.
+    const lat = Math.abs(-this.uturnVx * fy + this.uturnVy * fx);
+    this.frontSlip = lat;
+    this.rearSlip = lat;
+    this.accel = 0;
+    this.braking = false;
+    this.reversing = false;
+    return true;
+  }
+
+  /**
    * One step in the air (specs/hop.md): no input, no tyres (drive step 5 skipped), no spin; the
    * linear velocity only loses drag (step 4). Call before world.step instead of drive().
    */
@@ -270,6 +331,7 @@ export class Car {
     this.reversing = false;
     this.rearSlip = 0;
     this.frontSlip = 0;
+    this.uturnAway = true;
   }
 
   /**
@@ -284,6 +346,7 @@ export class Car {
     this.f.x = -v.x * drag;
     this.f.y = -v.y * drag;
     body.applyForceToCenter(this.f, true);
+    this.uturnAway = true;
     this.accel = 0;
     this.braking = false;
     this.reversing = false;

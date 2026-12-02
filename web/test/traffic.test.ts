@@ -172,18 +172,20 @@ describe.skipIf(!existsSync(pack))('traffic in the NYC pack', () => {
     expect(d.traffic!.signals.nodes.length).toBeGreaterThan(200);
   });
 
-  it('fills to the cap, keeps kept edges, cars move and obey the cap', () => {
+  it('fills to the density target (v5), keeps kept edges, cars move and obey the cap', () => {
     const d = world();
     const tr = d.traffic!;
     d.input.brake = 1; // the player stays put
     let moving = 0;
+    const target = Math.round(t.maxCars * t.density);
+    expect(tr.target()).toBe(target);
     for (let i = 0; i < 20 * 60; i++) {
       d.update(1 / 60);
-      expect(tr.cars.length).toBeLessThanOrEqual(t.maxCars);
+      expect(tr.cars.length).toBeLessThanOrEqual(target);
       if (i % 60 === 0) for (const c of tr.cars) expect(c.edge.kept).toBe(true);
     }
     for (const c of tr.cars) if (c.speed > 1) moving++;
-    expect(tr.cars.length).toBeGreaterThan(t.maxCars / 2);
+    expect(tr.cars.length).toBeGreaterThan(target / 2);
     expect(moving).toBeGreaterThan(0);
     tr.night = true;
     for (let i = 0; i < 2 * 60; i++) d.update(1 / 60);

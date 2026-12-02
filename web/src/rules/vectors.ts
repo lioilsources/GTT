@@ -49,6 +49,7 @@ import { PhotoRules } from '../photo/rules';
 import { ShopsRules } from '../shops/rules';
 import { WeatherRules } from '../weather/rules';
 import { GarageRules } from '../garage/rules';
+import { UturnRules } from '../drive/uturn';
 import { Prng } from './prng';
 import { coopReplayer } from '../coop/rules';
 
@@ -129,6 +130,7 @@ export const rulesModules: Record<string, () => AnyRules> = {
   shops: () => new ShopsRules() as unknown as AnyRules,
   weather: () => new WeatherRules() as unknown as AnyRules,
   garage: () => new GarageRules() as unknown as AnyRules,
+  drive: () => new UturnRules() as unknown as AnyRules,
 };
 
 /** Final result of a rules case (compared with case.result). */
