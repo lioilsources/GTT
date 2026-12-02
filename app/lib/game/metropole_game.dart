@@ -231,6 +231,7 @@ class MetropoleGame extends Game {
   final benchResult = ValueNotifier<BenchResult?>(null);
   final List<double> _benchMs = [];
   double _benchClock = 0;
+  String _benchRoute = '';
 
   /// Milliseconds from `main` to the first frame with the car's surroundings loaded.
   int firstFrameMs = 0;
@@ -353,7 +354,9 @@ class MetropoleGame extends Game {
   /// Starts the D1 benchmark: the autopilot takes over and drives the route of content/bench.
   Future<void> startBench() async {
     final json = await rootBundle.loadString('${GameAssets.shared}content/bench/${city.id}.json');
-    final route = resolveRoute(city.graph, BenchRoute.fromJson(jsonDecode(json) as Map<String, Object?>));
+    final def = BenchRoute.fromJson(jsonDecode(json) as Map<String, Object?>);
+    _benchRoute = def.id;
+    final route = resolveRoute(city.graph, def);
     final p = pilot = Autopilot(route, tuning)..start(drive);
     drive.beforeStep = (step) => p.step(drive, drive.input, step);
     camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
@@ -377,7 +380,7 @@ class MetropoleGame extends Game {
     double r(double v, int d) => (v * math.pow(10, d)).round() / math.pow(10, d);
     benchResult.value = BenchResult(
       client: 'flutter',
-      route: 'midtown-42nd',
+      route: _benchRoute,
       device: '${Platform.operatingSystem} ${Platform.operatingSystemVersion}',
       completed: true,
       durationS: r(_benchClock, 1),
