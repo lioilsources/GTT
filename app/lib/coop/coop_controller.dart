@@ -240,6 +240,9 @@ class CoopController extends ChangeNotifier {
   /// S2: honking now (POSE_FLAG_HORN).
   bool Function(double nowMs)? horn;
 
+  /// S3: the seed of a challenge accepted for a spot (the same task), null = random.
+  int? Function(String spotId)? challengeSeed;
+
   /// Extra ghosts of this frame (S3 traces), drawn without a ring and no obstacle.
   final List<List<Ghost> Function()> ghostSources = [];
 

@@ -5,6 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:metropole/coop/coop_controller.dart';
 import 'package:metropole/coop/coop_env.dart';
 import 'package:metropole/coop/coop_paint.dart';
+import 'package:metropole/coop/table_link.dart';
+import 'package:mg_api/mg_api.dart' show TableOutcome;
+import 'package:shared_gen/shared_gen.dart' show Tuning;
 
 void main() {
   test('server address is build configuration (C12): none = Spolu off', () {
@@ -34,9 +37,51 @@ void main() {
     await dir.delete(recursive: true);
   });
 
+  test('two table links (host and guest) play draughts to the same fingerprint', () {
+    final tuning = Tuning.fromYaml(File('../content/tuning.yaml').readAsStringSync());
+    late TableLink host, guest;
+    final hostIo = _Io((ply, a, fp, next) => guest.incoming(ply, a));
+    final guestIo = _Io((ply, a, fp, next) => host.incoming(ply, a));
+    host = TableLink('dama', 1, 'B', 99, tuning, hostIo);
+    guest = TableLink('dama', 2, 'A', 99, tuning, guestIo);
+    expect(host.initialFp(), guest.initialFp());
+    var i = 0;
+    while (!host.over && i++ < 400) {
+      final mover = host.legal().isNotEmpty ? host : guest;
+      final legal = mover.legal();
+      if (legal.isEmpty) break;
+      mover.played(legal[i % legal.length], mover.stateJson, null);
+      expect(host.fp, guest.fp, reason: 'ply ${host.plies}');
+    }
+    expect(host.plies, greaterThan(10));
+    // A server-side reconnect replays the moves to the same state.
+    final again = TableLink('dama', 2, 'A', 99, tuning, guestIo, [for (final _ in []) <int>[]]);
+    again.resync(unflatten([for (final m in host.history) ...?() {
+      final n = moveNumbers('dama', m);
+      return n == null ? null : [n.length, ...n];
+    }()]));
+    expect(again.fp, host.fp);
+    expect(host.outcome('draw').outcome, TableOutcome.draw);
+  });
+
   test('edge arrows sit on the inset screen border', () {
     final p = edgePoint(100, 300, 0, 400, 800, 20);
     expect(p.dx, 380);
     expect(p.dy, 300);
   });
+}
+
+class _Io implements TableIo {
+  _Io(this.onMove);
+  final void Function(int ply, List<int> a, int fp, int next) onMove;
+  @override
+  void move(int ply, List<int> a, int fp, int next) => onMove(ply, a, fp, next);
+  @override
+  void ack(int ply, int fp, int next) {}
+  @override
+  void leaveMatch() {}
+  @override
+  double? moveLeftS() => null;
+  @override
+  String note(String end, TableOutcome outcome) => end;
 }
