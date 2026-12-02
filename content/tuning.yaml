@@ -90,6 +90,10 @@ camera:
   zoom_follow_rate: 1.8         # 1/s
   topdown: {height_m: 250.0}    # specs/terrain.md: camera height above the smoothed ground (projection H)
   chase: {distance_m: 55.0, height_m: 40.0, look_ahead_m: 25.0, fov_deg: 40.0}   # oblique view, web only (T2)
+  high: {view_scale: 2.6}        # specs/camera.md: the top-down view, this many times wider (both clients)
+  # specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
+  # of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
+  cockpit: {eye_height_m: 1.2, forward_m: 0.4, pitch_deg: 6.0, fov_deg: 66.0, near_m: 0.3, near_world_m: 300.0}
 
 # Tyre model and car handling (METROPOLE_PLAN 7.2). Per-car values live in content/cars/.
 drive:

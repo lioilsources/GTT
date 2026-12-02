@@ -694,6 +694,8 @@ export type MessageKey =
   | "terrainGrade"
   | "terrainAltitude"
   | "natureTow"
+  | "cameraCockpit"
+  | "cameraHigh"
   | "cameraChase"
   | "cameraTopdown"
   | "garageTestDrive"
@@ -1753,6 +1755,8 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     terrainGrade: "{pct} %",
     terrainAltitude: "{m} m n. m.",
     natureTow: "Auto se potopilo. Odtah: {fee}",
+    cameraCockpit: "Kamera z kokpitu",
+    cameraHigh: "Kamera výš",
     cameraChase: "Kamera za autem",
     cameraTopdown: "Kamera shora",
     garageTestDrive: "Vyzkoušet",
@@ -2810,6 +2814,8 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     terrainGrade: "{pct} %",
     terrainAltitude: "{m} m a.s.l.",
     natureTow: "Your car sank. Tow: {fee}",
+    cameraCockpit: "Cockpit camera",
+    cameraHigh: "High camera",
     cameraChase: "Chase camera",
     cameraTopdown: "Top-down camera",
     garageTestDrive: "Test drive",

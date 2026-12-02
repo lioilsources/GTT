@@ -691,6 +691,8 @@
   "terrainGrade": "{pct} %",
   "terrainAltitude": "{m} m n. m.",
   "natureTow": "Auto se potopilo. Odtah: {fee}",
+  "cameraCockpit": "Kamera z kokpitu",
+  "cameraHigh": "Kamera výš",
   "cameraChase": "Kamera za autem",
   "cameraTopdown": "Kamera shora",
   "garageTestDrive": "Vyzkoušet",

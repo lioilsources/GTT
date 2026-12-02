@@ -838,12 +838,21 @@ export class TuningCamera {
   readonly topdown: TuningCameraTopdown;
   /** oblique view, web only (T2) */
   readonly chase: TuningCameraChase;
+  /** specs/camera.md: the top-down view, this many times wider (both clients) */
+  readonly high: TuningCameraHigh;
+  /**
+   * specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
+   * of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
+   */
+  readonly cockpit: TuningCameraCockpit;
 
   constructor(r: R) {
     this.headingFollowRate = r.d('heading_follow_rate');
     this.zoomFollowRate = r.d('zoom_follow_rate');
     this.topdown = new TuningCameraTopdown(r.sub('topdown'));
     this.chase = new TuningCameraChase(r.sub('chase'));
+    this.high = new TuningCameraHigh(r.sub('high'));
+    this.cockpit = new TuningCameraCockpit(r.sub('cockpit'));
   }
 
   toJson(): Record<string, unknown> {
@@ -852,6 +861,8 @@ export class TuningCamera {
       zoom_follow_rate: this.zoomFollowRate,
       topdown: this.topdown.toJson(),
       chase: this.chase.toJson(),
+      high: this.high.toJson(),
+      cockpit: this.cockpit.toJson(),
     };
   }
 }
@@ -923,6 +934,88 @@ export class TuningCameraChase {
   }
 
   static readonly keys = ['distance_m', 'height_m', 'look_ahead_m', 'fov_deg'] as const;
+}
+
+/** specs/camera.md: the top-down view, this many times wider (both clients) */
+export class TuningCameraHigh {
+  viewScale: number;
+
+  constructor(r: R) {
+    this.viewScale = r.d('view_scale');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      view_scale: this.viewScale,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'view_scale':
+        return this.viewScale;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['view_scale'] as const;
+}
+
+/**
+ * specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
+ * of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
+ */
+export class TuningCameraCockpit {
+  eyeHeightM: number;
+  forwardM: number;
+  pitchDeg: number;
+  fovDeg: number;
+  nearM: number;
+  nearWorldM: number;
+
+  constructor(r: R) {
+    this.eyeHeightM = r.d('eye_height_m');
+    this.forwardM = r.d('forward_m');
+    this.pitchDeg = r.d('pitch_deg');
+    this.fovDeg = r.d('fov_deg');
+    this.nearM = r.d('near_m');
+    this.nearWorldM = r.d('near_world_m');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      eye_height_m: this.eyeHeightM,
+      forward_m: this.forwardM,
+      pitch_deg: this.pitchDeg,
+      fov_deg: this.fovDeg,
+      near_m: this.nearM,
+      near_world_m: this.nearWorldM,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'eye_height_m':
+        return this.eyeHeightM;
+      case 'forward_m':
+        return this.forwardM;
+      case 'pitch_deg':
+        return this.pitchDeg;
+      case 'fov_deg':
+        return this.fovDeg;
+      case 'near_m':
+        return this.nearM;
+      case 'near_world_m':
+        return this.nearWorldM;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['eye_height_m', 'forward_m', 'pitch_deg', 'fov_deg', 'near_m', 'near_world_m'] as const;
 }
 
 /** Tyre model and car handling (METROPOLE_PLAN 7.2). Per-car values live in content/cars/. */

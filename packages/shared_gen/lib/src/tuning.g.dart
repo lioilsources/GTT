@@ -854,7 +854,9 @@ class TuningCamera {
       : headingFollowRate = r.d('heading_follow_rate'),
         zoomFollowRate = r.d('zoom_follow_rate'),
         topdown = TuningCameraTopdown._(r.sub('topdown')),
-        chase = TuningCameraChase._(r.sub('chase'));
+        chase = TuningCameraChase._(r.sub('chase')),
+        high = TuningCameraHigh._(r.sub('high')),
+        cockpit = TuningCameraCockpit._(r.sub('cockpit'));
 
   /// 1/s, exponential smoothing of the map rotation
   double headingFollowRate;
@@ -868,11 +870,20 @@ class TuningCamera {
   /// oblique view, web only (T2)
   final TuningCameraChase chase;
 
+  /// specs/camera.md: the top-down view, this many times wider (both clients)
+  final TuningCameraHigh high;
+
+  /// specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
+  /// of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
+  final TuningCameraCockpit cockpit;
+
   Map<String, Object> toJson() => {
         'heading_follow_rate': headingFollowRate,
         'zoom_follow_rate': zoomFollowRate,
         'topdown': topdown.toJson(),
         'chase': chase.toJson(),
+        'high': high.toJson(),
+        'cockpit': cockpit.toJson(),
       };
 }
 
@@ -929,6 +940,72 @@ class TuningCameraChase {
       };
 
   static const keys = ['distance_m', 'height_m', 'look_ahead_m', 'fov_deg'];
+}
+
+/// specs/camera.md: the top-down view, this many times wider (both clients)
+class TuningCameraHigh {
+  TuningCameraHigh._(_R r)
+      : viewScale = r.d('view_scale');
+
+  double viewScale;
+
+  Map<String, Object> toJson() => {
+        'view_scale': viewScale,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'view_scale' => viewScale,
+        _ => null,
+      };
+
+  static const keys = ['view_scale'];
+}
+
+/// specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
+/// of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
+class TuningCameraCockpit {
+  TuningCameraCockpit._(_R r)
+      : eyeHeightM = r.d('eye_height_m'),
+        forwardM = r.d('forward_m'),
+        pitchDeg = r.d('pitch_deg'),
+        fovDeg = r.d('fov_deg'),
+        nearM = r.d('near_m'),
+        nearWorldM = r.d('near_world_m');
+
+  double eyeHeightM;
+
+  double forwardM;
+
+  double pitchDeg;
+
+  double fovDeg;
+
+  double nearM;
+
+  double nearWorldM;
+
+  Map<String, Object> toJson() => {
+        'eye_height_m': eyeHeightM,
+        'forward_m': forwardM,
+        'pitch_deg': pitchDeg,
+        'fov_deg': fovDeg,
+        'near_m': nearM,
+        'near_world_m': nearWorldM,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'eye_height_m' => eyeHeightM,
+        'forward_m' => forwardM,
+        'pitch_deg' => pitchDeg,
+        'fov_deg' => fovDeg,
+        'near_m' => nearM,
+        'near_world_m' => nearWorldM,
+        _ => null,
+      };
+
+  static const keys = ['eye_height_m', 'forward_m', 'pitch_deg', 'fov_deg', 'near_m', 'near_world_m'];
 }
 
 /// Tyre model and car handling (METROPOLE_PLAN 7.2). Per-car values live in content/cars/.
