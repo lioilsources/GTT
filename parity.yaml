@@ -29,8 +29,8 @@
   spec: specs/drive.md@3
   scenarios: scenarios/drive
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
 - id: F-005
   name: M0 controls A/B/C
   level: P1
@@ -156,8 +156,8 @@
   level: P1
   spec: specs/traffic.md@5
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
   checks: {flutter: pass, web: pass}
 - id: F-019
   name: Tourist passport (stamps, completion %, postcards)
@@ -821,5 +821,5 @@
   spec: specs/drive.md@3
   vectors: vectors/drive.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
