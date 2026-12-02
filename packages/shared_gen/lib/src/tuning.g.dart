@@ -1192,13 +1192,13 @@ class TuningDriveUturn {
         hintAfterS = r.d('hint_after_s'),
         hintMax = r.i('hint_max');
 
-  /// forward speed needed (v4 → 10 in the done PR, under city cruise 14)
+  /// forward speed needed (v4: under city cruise 14, no boost needed)
   double minMps;
 
-  /// |steer| needed (v4 → 0.5)
+  /// |steer| needed
   double minSteer;
 
-  /// the steer may come this long after the handbrake press (v4 → 0.5)
+  /// the steer may come this long after the handbrake press
   double windowS;
 
   /// half a turn at full rate
@@ -1222,7 +1222,7 @@ class TuningDriveUturn {
   /// HUD label "Otočka!"
   double toastS;
 
-  /// v4: spin pivot ahead of the centre, in half-lengths (front axle)
+  /// v4: spin pivot ahead of the centre, in half-lengths (v5: on the front axle, = axle_offset; was 0.8)
   double pivot;
 
   /// v4: handbrake held at speed this long without a turn shows the hint
@@ -1281,7 +1281,7 @@ class TuningDriveDonut {
   /// the front pivot creeps nose first
   double crawlMps;
 
-  /// pivot ahead of the centre, in half-lengths
+  /// pivot ahead of the centre, in half-lengths (the front axle)
   double pivot;
 
   /// nose-first speed when it grips again

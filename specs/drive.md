@@ -147,7 +147,8 @@ smyk při otáčení přijde v běžných vzorcích. Ekonomika ani skóre mimo m
 ## Změny verzí
 - v5 (dogfooding 2026-12, „driftování / otáčení na místě jako v Japonsku“): donut – krok 3c, brána v5
   (fáze `donut`, stav `donuts`, `lap`, `laps`, config `donutMaxCms`, `donutSteerPm`, `lapMrad`, nové
-  vektory), `drive.donut`, i18n `donutDone`.
+  vektory), `drive.donut`, i18n `donutDone`. `uturn.pivot` 0,8 → 0,62 (čep na přední nápravě, menší
+  oblouk zádi – v úzkých ulicích Prahy záď otočky z 0,8 často zavadila o dům).
 - v4 (dogfooding 2026-12, „otočka se nepodařila nikde“, „zadek má předběhnout kapotu“): otočka
   i v městském tempu bez boostu a s volnějším vstupem (`uturn.min_mps` 16 → 10, `min_steer` 0,8 → 0,5,
   `window_s` 0,25 → 0,5; pravidla brány beze změny, nové vektory); rotace kolem čepu vpředu

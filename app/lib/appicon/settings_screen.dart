@@ -7,6 +7,10 @@ import '../game/camera_view.dart';
 import '../phone/phone_sheet.dart' show messageKey, phoneText;
 import 'app_icon.dart';
 
+/// Extra blocks at the end of the Settings app (Spolu, specs/coop.md "Nastavení"), added and
+/// removed by their features.
+final List<Widget Function(BuildContext context)> settingsSections = [];
+
 /// Asset of a mode's whole icon (1024², `metro sync` copies it from assets/ui/app_icon/).
 String appIconAsset(AppIconMode mode) => '${artAssetRoot}ui/app_icon/${mode.name}.png';
 
@@ -63,6 +67,7 @@ class SettingsScreen extends StatelessWidget {
             style: const TextStyle(color: Color(Tokens.colorUiTextFaint), fontSize: Tokens.fontFaint),
           ),
         ],
+        for (final s in [...settingsSections]) s(context),
       ],
     ),
   );

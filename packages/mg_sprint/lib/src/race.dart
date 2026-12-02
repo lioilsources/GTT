@@ -161,8 +161,13 @@ class SprintRace {
   bool get over => state.phase == 'over';
   int get ms => (clock * 1000).floor();
 
+  /// The countdown length (s): `countdown_s`, or a common start with another person (Spolu S4,
+  /// specs/coop.md v6 "Krok 3": the countdown ends at the start of the match; the rules do not use it).
+  double? countdownS;
+  double get _countdownS => countdownS ?? t.countdownS.toDouble();
+
   /// Countdown left (s) while ready.
-  double get countdown => state.phase == 'ready' ? math.max(0, t.countdownS - clock) : 0;
+  double get countdown => state.phase == 'ready' ? math.max(0, _countdownS - clock) : 0;
 
   /// Race time (s) since go.
   double get raceS => state.phase == 'run' ? clock - state.goMs / 1000 : state.timeMs / 1000;
@@ -218,7 +223,7 @@ class SprintRace {
     if (over || p == null) return ev;
     clock += dt;
     if (state.phase == 'ready') {
-      if (clock >= t.countdownS) {
+      if (clock >= _countdownS) {
         _act(SprintAction.go(ms, p.distDm, p.gates.length));
         ev.add(const SprintGo());
       }

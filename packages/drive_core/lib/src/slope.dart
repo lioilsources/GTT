@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:world_engine/core.dart';
+import 'package:world_engine/core.dart' as we show arrowGrade, arrowSpacingM;
 
 /// Fixed numbers of specs/terrain.md that are part of the rule text, not tuning (the same as
 /// `TERRAIN_SPEC` in web/src/drive/slope.ts).
@@ -28,8 +29,8 @@ abstract final class TerrainSpec {
   static const zRefRate = 2.0;
 
   /// Uphill arrows on road segments steeper than this, every [arrowSpacingM] metres.
-  static const arrowGrade = 0.08;
-  static const arrowSpacingM = 24.0;
+  static const arrowGrade = we.arrowGrade;
+  static const arrowSpacingM = we.arrowSpacingM;
 
   /// The HUD shows the grade only above this.
   static const hudMinGrade = 0.02;

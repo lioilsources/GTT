@@ -7,6 +7,7 @@ import 'car.dart';
 import 'controls.dart';
 import 'flow.dart';
 import 'hop.dart';
+import 'nature.dart';
 import 'props.dart';
 import 'slope.dart';
 import 'traffic/traffic.dart';
@@ -207,6 +208,33 @@ class DriveWorld {
   /// Called after every rescue move (automatic or manual) with its kind.
   void Function(StuckKind kind)? onRescue;
 
+  /// Water, green and trees of the loaded chunks (specs/nature.md): the city's shared map, which
+  /// the renderer draws from; empty (and off) for a pack without nature_version.
+  NatureMap get nature => city.nature;
+
+  /// Soft trees (specs/flow.md "Strom jako měkká překážka"): cooldowns, overlaps, fallen saplings
+  /// ([TreeContacts.fallen], [TreeContacts.fallenVersion]) and hit events for drawing.
+  final trees = TreeContacts();
+
+  /// Water fall and tow (specs/nature.md "Voda").
+  final water = WaterFall();
+
+  /// Surface under the car in the last driven step (specs/nature.md "Jízda").
+  SurfaceName surface = SurfaceName.asphalt;
+
+  /// Called when the car drives into water (it sinks over nature.water_fall.sink_s).
+  void Function()? onWater;
+
+  /// Called after the sunk car was put on the nearest kept ground node (graph node index, −1 when
+  /// the city has none): the client charges the tow (economy `{op: "tow"}`).
+  void Function(int node)? onSunk;
+
+  /// A fallen sapling: drawing hides it until it comes back (specs/flow.md, 60 s and out of view).
+  bool treeFallen(Tree t) => trees.fallen.containsKey(t.key);
+
+  /// 0 → 1 over the sink, 0 when not sinking (drawing: scale 1 → 0.6, alpha → 0).
+  double get sinkProgress => water.progress(tuning.nature.waterFall.sinkS);
+
   /// Static contact in the previous step; a head-on bounce needs a new contact.
   bool wallContact = false;
 
@@ -257,6 +285,8 @@ class DriveWorld {
     wallContact = false;
     _bounceArmed = true;
     _freeT = 0;
+    trees.reset();
+    water.reset();
     _groundReset();
   }
 
@@ -348,8 +378,12 @@ class DriveWorld {
   bool get jumping => jump.airborne;
 
   /// Tyres with the slope (specs/terrain.md "Svah", after drive step 5): grip × k and the force
-  /// m · a_svah at the centre of mass; below stop_speed without engine force the car holds.
+  /// m · a_svah at the centre of mass; below stop_speed without engine force the car holds. The
+  /// surface under the car (specs/nature.md "Jízda", specs/flow.md "Les") scales the lateral grip
+  /// and the brake, the forest also the cruise and top speed and the engine force.
   void _slopeDrive(double step) {
+    surface = car.layer == 0 && !nature.isEmpty ? nature.surfaceAt(car.x, car.y) : SurfaceName.asphalt;
+    final eff = surfaceEffect(surface, tuning);
     final sp = tuning.slopePhysics;
     var k = 1.0;
     if (terrain.enabled) {
@@ -363,11 +397,20 @@ class DriveWorld {
     } else {
       gradX = gradY = _slopeAx = _slopeAy = 0;
     }
-    car.gripScale = _gripScale * k;
+    car
+      ..gripScale = _gripScale * eff.grip * k
+      ..brakeScale = eff.grip
+      ..powerScale = eff.speed;
     // Slope pull along the heading for the cruise hold (specs/drive.md v2 step 2), same a_svah.
     final h = car.heading;
     final slopeF = _slopeAx * math.cos(h) + _slopeAy * math.sin(h);
-    car.drive(input, step, cruise: tuning.speedMps.cruise, top: tuning.speedMps.topDefault, slopeF: slopeF);
+    car.drive(
+      input,
+      step,
+      cruise: tuning.speedMps.cruise * eff.speed,
+      top: tuning.speedMps.topDefault * eff.speed,
+      slopeF: slopeF,
+    );
     if (!terrain.enabled) return;
     if (car.speed < _d.stopSpeedMps && car.accel == 0) return;
     final m = car.body.mass;
@@ -384,14 +427,14 @@ class DriveWorld {
 
   /// The HUD "Hop" button (specs/hop.md): takes off when [canHop] allows; true when it did.
   bool startHop() {
-    if (!hop.start(spec, car.layer, car.speed, tuning.hop)) return false;
+    if (water.sinking || !hop.start(spec, car.layer, car.speed, tuning.hop)) return false;
     car.setAirborne(true);
     _lastSkid = null;
     return true;
   }
 
   /// Whether the hop button is live now.
-  bool get hopReady => canHop(spec, hop.charges, hop.air, car.layer, car.speed, tuning.hop);
+  bool get hopReady => !water.sinking && canHop(spec, hop.charges, hop.air, car.layer, car.speed, tuning.hop);
 
   /// Free garage refill (specs/hop.md "Doplnění"); false when there is nothing to refill.
   bool refillHop() {
@@ -449,6 +492,8 @@ class DriveWorld {
     _colliders[key] = body;
     props[key] = generateProps(city.graph, c.x, c.y, tuning);
     zones.add(c);
+    // Off without nature_version: NatureMap.add ignores it.
+    if (c.nature case final n?) city.nature.add(n);
   }
 
   void removeChunk(ChunkData c) {
@@ -457,6 +502,7 @@ class DriveWorld {
     props.remove(key);
     zones.remove(c);
     terrain.removeChunk(c);
+    city.nature.remove(c.x, c.y);
   }
 
   /// Advances with a fixed step (`drive.step_hz`).
@@ -474,7 +520,15 @@ class DriveWorld {
     beforeStep?.call(step);
     final flying = hop.airborne;
     final frozen = flow.animT > 0;
-    if (frozen) {
+    final sinking = water.sinking;
+    final sinkS = tuning.nature.waterFall.sinkS;
+    if (sinking) {
+      // Sinking (specs/nature.md "Voda"): no control, the entry velocity runs out over sink_s.
+      final (vx, vy) = water.velocity(sinkS);
+      car.body
+        ..linearVelocity = Vector2(vx, vy)
+        ..angularVelocity = 0;
+    } else if (frozen) {
       // Rescue animation (specs/flow.md): the car stands where it was put.
       _hold();
     } else if (flying) {
@@ -522,12 +576,73 @@ class DriveWorld {
       _props(step);
       _skidMarks();
     }
-    if (frozen) {
+    if (sinking) {
+      car.body.angularVelocity = 0;
+      if (water.step(step, sinkS)) _sunk();
+    } else if (frozen) {
       _hold();
     } else {
+      // Order of specs/flow.md FL2 and specs/nature.md N1: walls, then trees, then water.
       _wallStep(step, rail);
+      _treeStep(step);
+      _waterStep();
     }
     _rescueStep(step);
+  }
+
+  /// Soft trees (specs/flow.md "Strom jako měkká překážka"): trunks are sensors on the ground
+  /// layer; the start of an overlap slows the car (and fells a sapling), the overlap pushes it aside.
+  void _treeStep(double step) {
+    // Only a car on the terrain itself meets trees: not on a deck, ramp or tunnel surface.
+    if (car.layer != 0 || car.airborne || rideEdge != null || jump.airborne || nature.isEmpty) {
+      trees.clear(step);
+      return;
+    }
+    final v = car.velocity;
+    // A trunk counts only at the car's height (a tree under a deck or down a bank does not).
+    final g = jump.z - jump.gap, clear = _clearM, t = terrain;
+    final r = trees.step(
+      step,
+      time,
+      nature,
+      car.x,
+      car.y,
+      v.x,
+      v.y,
+      car.halfWidth,
+      tuning,
+      atCar: t.enabled ? (tr) => ((t.terrainAt(tr.x, tr.y) ?? g) - g).abs() <= clear : null,
+    );
+    if (r == null) return;
+    car.body.linearVelocity = Vector2(r.vx, r.vy);
+    if (r.yaw != 0) car.body.setTransform(car.body.position.clone(), Rot.fromAngle(car.body.angle + r.yaw));
+  }
+
+  /// Water (specs/nature.md "Voda", N1): the car's centre on the ground layer in water (not
+  /// `small`) and off the carriageway of its edge starts the sink. No wall at the bank: quays and
+  /// piers can be left.
+  void _waterStep() {
+    // Never from a deck, ramp or tunnel surface (the car rides it), nor in the air.
+    if (car.layer != 0 || car.airborne || jump.airborne || rideEdge != null || nature.isEmpty) return;
+    final w = nature.waterAt(car.x, car.y);
+    if (w == null || w.cls == WaterClass.WATER_SMALL) return;
+    final h = layers.hit;
+    if (h != null && h.edge.isGround && h.dist <= h.edge.width / 2) return;
+    final v = car.velocity;
+    water.start(v.x, v.y);
+    trees.clear(0);
+    _lastSkid = null;
+    onWater?.call();
+  }
+
+  /// The car has sunk: on the nearest kept ground node, facing along its first edge, at rest
+  /// (the road move of specs/flow.md without the GPS route); then the tow ([onSunk]).
+  void _sunk() {
+    water.reset();
+    final s = roadSpot(city.graph, car.x, car.y, null, tuning.layers.searchM);
+    if (s != null) _place(s.x, s.y, s.heading);
+    flow.reset();
+    onSunk?.call(s?.node ?? -1);
   }
 
   void _hold() {
@@ -601,7 +716,7 @@ class DriveWorld {
         braking: input.brake > 0 || input.handbrake,
         airborne: car.airborne || jump.airborne,
       ),
-      flowBlocked(),
+      flowBlocked() || water.sinking,
     );
     if (plan == null) return;
     final p = plan.point;

@@ -3,6 +3,7 @@
 /// high five and convoy detector. The app adds the socket, storage, drawing and UI (app/lib/coop).
 library;
 
+export 'src/city.dart';
 export 'src/client.dart';
 export 'src/identity.dart';
 export 'src/interp.dart';

@@ -2,13 +2,15 @@ import 'dart:ui';
 
 import 'package:drive_core/drive_core.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'relief.dart';
 
 /// Draws street furniture in world space (canvas already transformed to metres).
 void paintProps(Canvas canvas, Iterable<Prop> props, {required bool night}) {
   final p = Paint();
   for (final o in props) {
     canvas.save();
-    canvas.translate(o.x + o.ox, o.y + o.oy);
+    final (px, py) = mapRelief.onMap(o.x + o.ox, o.y + o.oy);
+    canvas.translate(px, py);
     canvas.rotate(o.angle + o.rot);
     final r = o.radius;
     final a = o.knocked ? 0.75 : 1.0;

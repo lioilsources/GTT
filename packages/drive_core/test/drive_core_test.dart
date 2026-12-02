@@ -151,10 +151,11 @@ void main() {
     test('scheme B: halves steer, both brake', () {
       final b = SchemeB(c);
       final out = ControlInput();
-      b.down(1, (x: 50, y: 700), w, h);
+      // Above the handbrake button bottom left (controls v3).
+      b.down(1, (x: 50, y: 500), w, h);
       b.update(out);
       expect(out.steer, -1);
-      b.down(2, (x: 350, y: 700), w, h);
+      b.down(2, (x: 350, y: 500), w, h);
       b.update(out..reset());
       expect(out.brake, 1);
     });

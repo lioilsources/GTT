@@ -109,7 +109,12 @@ jobs:
 
       - name: Build Flutter iOS (no codesign)
         working-directory: app
-        run: flutter build ios --release --no-codesign
+        env:
+          # Spolu (specs/coop.md C12, docs/coop-apps.md): the server address is build configuration,
+          # a repository variable; COOP_SERVER, else the web's VITE_COOP_SERVER. Empty = Spolu off.
+          COOP_SERVER: ${{ vars.COOP_SERVER || vars.VITE_COOP_SERVER }}
+          COOP_LINK_HOST: ${{ vars.COOP_LINK_HOST }}
+        run: flutter build ios --release --no-codesign --dart-define=COOP_SERVER="$COOP_SERVER" --dart-define=COOP_LINK_HOST="$COOP_LINK_HOST"
 
       - name: Archive with manual signing
         env:

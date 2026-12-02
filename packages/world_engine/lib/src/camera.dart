@@ -12,6 +12,12 @@ class CameraRig {
   double heading = math.pi / 2;
   double viewWidth = 1; // set by snap() from tuning
 
+  /// Short zoom-out factor on top of [viewWidth] (specs/terrain.md: × 1.15 at an edge and on a
+  /// hard landing) and the shake offset (m) after a hard landing.
+  double zoom = 1;
+  double shakeX = 0;
+  double shakeY = 0;
+
   /// High view (specs/camera.md): the view width × `camera.high.view_scale`; the glide of
   /// [follow] takes it there at `camera.zoom_follow_rate`.
   bool high = false;
@@ -40,7 +46,7 @@ class CameraRig {
     viewWidth += (target - viewWidth) * (1 - math.exp(-dt * t.camera.zoomFollowRate));
   }
 
-  double pixelsPerMetre(Size size) => size.width / viewWidth;
+  double pixelsPerMetre(Size size) => size.width / (viewWidth * zoom);
 
   /// Applies world → screen to [canvas]. World y points north, screen y down.
   void apply(Canvas canvas, Size size, Tuning t) {
@@ -48,13 +54,13 @@ class CameraRig {
     canvas.translate(size.width * t.carAnchor.x, size.height * t.carAnchor.y);
     canvas.scale(ppm, -ppm);
     canvas.rotate(math.pi / 2 - heading);
-    canvas.translate(-x, -y);
+    canvas.translate(-x - shakeX, -y - shakeY);
   }
 
   Offset toScreen(double wx, double wy, Size size, Tuning t) {
     final ppm = pixelsPerMetre(size);
     final a = math.pi / 2 - heading;
-    final dx = wx - x, dy = wy - y;
+    final dx = wx - x - shakeX, dy = wy - y - shakeY;
     final rx = dx * math.cos(a) - dy * math.sin(a);
     final ry = dx * math.sin(a) + dy * math.cos(a);
     return Offset(size.width * t.carAnchor.x + rx * ppm, size.height * t.carAnchor.y - ry * ppm);
@@ -65,7 +71,7 @@ class CameraRig {
 
   /// Radius around the car (metres) that covers the whole screen.
   double visibleRadius(Size size, Tuning t) {
-    final w = viewWidth, h = viewWidth * size.height / size.width;
+    final w = viewWidth * zoom, h = w * size.height / size.width;
     final dx = math.max(t.carAnchor.x, 1 - t.carAnchor.x) * w;
     final dy = math.max(t.carAnchor.y, 1 - t.carAnchor.y) * h;
     return math.sqrt(dx * dx + dy * dy);

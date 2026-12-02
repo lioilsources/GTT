@@ -17,9 +17,12 @@ import 'paint/car_painter.dart';
 import 'paint/controls_painter.dart';
 import 'paint/pedestrians_painter.dart';
 import 'paint/police_painter.dart';
+import 'paint/nature_labels.dart';
 import 'paint/props_painter.dart';
+import 'paint/relief.dart';
 import 'paint/traffic_painter.dart';
 import 'paint/trams_painter.dart';
+import '../phone/map_nature.dart';
 import '../ui/passport.dart' show passportCityOf;
 import 'pause.dart';
 
@@ -113,6 +116,8 @@ class HudState {
     this.hopReady = false,
     this.flowButton = false,
     this.stuck10 = 0,
+    this.gradePct,
+    this.altitudeM,
   });
 
   final String street;
@@ -139,6 +144,11 @@ class HudState {
   /// The "Na silnici" button (specs/flow.md "Ručně") and the debug count `flowStuck10`.
   final bool flowButton;
   final int stuck10;
+
+  /// Relief HUD (specs/terrain.md): grade in % (null = under 2 % or a flat pack) and elevation in
+  /// metres (null = a flat pack).
+  final int? gradePct;
+  final int? altitudeM;
 }
 
 /// Context button next to a parked car or in the garage.
@@ -182,23 +192,40 @@ class MetropoleGame extends Game {
         sidewalkM: tuning.sidewalkWidthM,
         laneM: tuning.laneWidthM,
         crosswalks: crosswalksOn(tuning.style, city.id) ? CrosswalkParams.fromTuning(tuning) : null,
+        relief: city.terrain.enabled,
       ),
       streamer: streamer,
       tuning: tuning,
       textures: data.textures,
     );
+    // Relief from above (specs/terrain.md): the projection follows the ground under the car.
+    renderer.relief
+      ..on = city.terrain.enabled
+      ..h = tuning.camera.topdown.heightM;
+    mapRelief = renderer.relief;
+    // Fallen saplings are not drawn (specs/flow.md); DriveWorld fills city.nature.
+    renderer.treeHidden = drive.treeFallen;
     // Tracks are part of the city even with trams switched off (specs/trams.md).
     _applySkin();
     _tramsPainter = city.trams.isEmpty ? null : TramsPainter(city.trams, tuning.trams);
     camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
     // Every rescue move (specs/flow.md) puts the car elsewhere at once: the camera follows.
     drive.onRescue = (_) => camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
+    // After sinking in water (specs/nature.md "Voda"): the car is on the nearest road; the camera
+    // follows and the tow is paid (economy op "tow").
+    drive.onSunk = (_) {
+      camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
+      for (final f in onTow) {
+        f();
+      }
+    };
     peds = PedestrianWorld(city, tuning);
     _pedBubbles = PedBubblePainter(
       tr(ui.PlatformDispatcher.instance.locale.languageCode, MessageKey.pedestrianBubble),
       tuning.pedestrians.bubblePx,
     );
     _boostLabel = tr(ui.PlatformDispatcher.instance.locale.languageCode, MessageKey.boostButton);
+    _handLabel = tr(ui.PlatformDispatcher.instance.locale.languageCode, MessageKey.handbrakeButton);
     passport = PassportTracker(passportCityOf(city), tuning.passport)..onStamp((e) => passportEvent.value = e);
     // Police and wanted level (specs/police.md); the HUD listens to its hooks.
     police = Police(drive, tuning, fleet);
@@ -210,6 +237,7 @@ class MetropoleGame extends Game {
   late final PedestrianWorld peds;
   late final PedBubblePainter _pedBubbles;
   late final String _boostLabel;
+  late final String _handLabel;
   late final Tuning tuning;
   late final DriveWorld drive;
   late final CarFleet fleet;
@@ -244,6 +272,11 @@ class MetropoleGame extends Game {
   void Function(ui.Canvas canvas)? paintWorld;
   void Function(ui.Canvas canvas, ui.Size size)? paintScreen;
 
+  /// Spolu (specs/coop.md C5): peer cars pedestrians dodge (after the player), and drawing in
+  /// world metres per road layer (peer ghosts in the layer they drive).
+  List<CarPose> Function()? pedPeers;
+  void Function(ui.Canvas canvas, int layer)? paintLayer;
+
   /// Screen-space drawing straight over the world layer (after the risograph pass), under
   /// [paintScreen], street labels and the HUD: rain and fog of specs/weather.md.
   void Function(ui.Canvas canvas, ui.Size size)? paintOverWorld;
@@ -266,6 +299,10 @@ class MetropoleGame extends Game {
   /// callback persists the count and shows the toast. Off under the autopilot.
   BoostHint? boostHint;
   void Function(BoostHintEvent e)? onBoostHint;
+
+  /// U-turn hint (specs/drive.md v4 "Nápověda otočky"): set by the screen like [boostHint].
+  UturnHint? uturnHint;
+  void Function(BoostHintEvent e)? onUturnHint;
 
   /// A finished quick 180 (specs/drive.md v3 "HUD"): the screen shows "Otočka!". Finished turns
   /// of the current car are counted, so several fixed steps per frame never lose one.
@@ -481,6 +518,12 @@ class MetropoleGame extends Game {
         final e = hint.step(stepDt, drive.car.speed, input.boost);
         if (e != null) onBoostHint?.call(e);
       }
+      final uh = uturnHint;
+      if (uh != null && pilot == null) {
+        final u = car.uturn;
+        final e = uh.step(stepDt, input.handbrake, car.speed, u.phase == 'spin' || u.turns > 0);
+        if (e != null) onUturnHint?.call(e);
+      }
       police.update(stepDt);
       _policeClock += stepDt;
       // Test drive countdown in game time (specs/testdrive.md "Odpočet").
@@ -493,10 +536,16 @@ class MetropoleGame extends Game {
     if (!(cameraHook?.call(dt) ?? false)) {
       camera.follow(car.x, car.y, car.heading, car.speed, dt, tuning, reversing: car.forwardSpeed < -0.5);
     }
+    _followRelief(dt);
     // Streaming may finish loading chunks while paused.
     streamer.update(car.x, car.y, car.heading);
     if (!_size.isEmpty && !pause) {
-      peds.update(stepDt, [CarPose.of(car)], camera.visibleRadius(_size, tuning), night: night);
+      peds.update(
+        stepDt,
+        [CarPose.of(car), ...?pedPeers?.call()],
+        camera.visibleRadius(_size, tuning),
+        night: night,
+      );
     }
 
     _frames++;
@@ -515,9 +564,16 @@ class MetropoleGame extends Game {
       _hudTimer = 0;
       if (!pause) fleet.update();
       final edge = drive.layers.edge;
+      final (gradePct, altitudeM) = _reliefHud();
       hud.value = HudState(
+        gradePct: gradePct,
+        altitudeM: altitudeM,
         street: edge?.name ?? '',
-        district: city.districtAt(car.x, car.y),
+        // Inside a named park the park replaces the district (specs/nature.md).
+        district: switch (car.layer == 0 ? city.nature.parkAt(car.x, car.y) : '') {
+          '' => city.districtAt(car.x, car.y),
+          final park => park,
+        },
         speedMps: car.speed,
         layer: car.layer,
         fps: _fps,
@@ -546,6 +602,55 @@ class MetropoleGame extends Game {
     }
   }
 
+  double _reliefX = double.nan, _reliefY = double.nan;
+
+  /// Relief camera (specs/terrain.md): z_ref follows the ground under the car at rate 2/s (a
+  /// teleport snaps it); a short zoom-out (× 1.15 for 0.4 s) at an edge and on a hard landing,
+  /// which also shakes.
+  void _followRelief(double dt) {
+    final rel = renderer.relief;
+    if (!rel.on) return;
+    mapRelief = rel;
+    final car = drive.car, j = drive.jump;
+    final moved = !(((car.x - _reliefX).abs() + (car.y - _reliefY).abs()) < 60);
+    _reliefX = car.x;
+    _reliefY = car.y;
+    rel.follow(j.z - j.gap, dt, TerrainSpec.zRefRate, snap: moved);
+    double pulse(double t0) {
+      final a = (drive.time - t0) / TerrainSpec.zoomOutS;
+      return a >= 0 && a < 1 ? math.sin(math.pi * a) : 0;
+    }
+
+    camera.zoom = 1 + (TerrainSpec.zoomOut - 1) * math.max(pulse(drive.takeoffAt), pulse(drive.hardLandingAt));
+    final sh = drive.time - drive.hardLandingAt;
+    if (sh >= 0 && sh < TerrainSpec.shakeS) {
+      final amp = 0.8 * (1 - sh / TerrainSpec.shakeS);
+      final ms = DateTime.now().millisecondsSinceEpoch.toDouble();
+      camera
+        ..shakeX = amp * math.sin(ms * 0.09)
+        ..shakeY = amp * math.cos(ms * 0.11);
+    } else {
+      camera
+        ..shakeX = 0
+        ..shakeY = 0;
+    }
+  }
+
+  /// Relief HUD (specs/terrain.md): the grade along the direction of travel in % (rounded, only
+  /// above 2 %) and the elevation z0 + z / exaggeration; nulls in a flat pack.
+  (int?, int?) _reliefHud() {
+    final ter = city.terrain;
+    if (!ter.enabled) return (null, null);
+    final c = drive.car, v = c.body.linearVelocity;
+    final sp = v.length;
+    final dx = sp > 0.5 ? v.x / sp : math.cos(c.heading), dy = sp > 0.5 ? v.y / sp : math.sin(c.heading);
+    final grade = drive.gradX * dx + drive.gradY * dy;
+    return (
+      grade.abs() > TerrainSpec.hudMinGrade ? (grade * 100).round() : null,
+      ter.altitude(drive.jump.z - drive.jump.gap).round(),
+    );
+  }
+
   bool _nearBorder() {
     final d = drive.borderDistance();
     return d != null && d < tuning.hud.borderNoticeM;
@@ -567,7 +672,14 @@ class MetropoleGame extends Game {
 
   bool _hopKey = false;
 
+  /// Called after the car sank in water and was moved to the road (the loop pays the tow).
+  final onTow = <void Function()>[];
+
   final _bollards = BollardPainter();
+  final _natureLabels = NatureLabelPainter();
+
+  /// Water, parks and names of the whole city for the phone Map (specs/nature.md), loaded on first use.
+  late final MapNatureSource mapNature = MapNatureSource(city, data.source);
 
   @override
   void render(ui.Canvas canvas) {
@@ -623,6 +735,7 @@ class MetropoleGame extends Game {
         }
         final tm = drive.trams;
         if (tm != null) _tramsPainter?.paintTrams(c, tm, layer, night: night, shadow: shadow);
+        paintLayer?.call(c, layer);
         final pl = playerLook?.call();
         final look = pl == null ? null : lookPaint(pl, tuning.garage, night: night, layer: car.layer);
         if (lift == null) {
@@ -634,7 +747,21 @@ class MetropoleGame extends Game {
             if (anim > 0) c.restore();
           }
         } else if (layer == 0) {
-          paintHopShadow(c, car, lift, shadow: shadow);
+          if (drive.hop.airborne) {
+            paintHopShadow(c, car, lift, shadow: shadow);
+          } else {
+            final gap = drive.jump.gap, pal = renderer.palette;
+            final sl = math.sqrt(pal.sunX * pal.sunX + pal.sunY * pal.sunY);
+            paintHopShadow(
+              c,
+              car,
+              lift,
+              shadow: shadow,
+              scale: shadowScale(gap),
+              dx: sl > 1e-6 ? -pal.sunX / sl * gap : 0,
+              dy: sl > 1e-6 ? -pal.sunY / sl * gap : 0,
+            );
+          }
         } else if (layer == 1) {
           // In the air above everything on the ground, buildings included (specs/hop.md).
           paintCar(c, car, night: night, lift: lift, look: look);
@@ -642,16 +769,24 @@ class MetropoleGame extends Game {
       },
     );
     paintOverWorld?.call(canvas, _size);
+    _natureLabels.paint(canvas, _size, city.nature, camera, tuning);
     _streetLabels(canvas);
     paintScreen?.call(canvas, _size);
     _pedBubbles.paint(canvas, _size, peds, camera, tuning);
-    paintControls(canvas, _size, scheme, _boostLabel);
+    paintControls(canvas, _size, scheme, _boostLabel, _handLabel);
   }
 
   /// Lift and roll of the car while it hops (specs/hop.md "Kreslení"), null on the ground.
   CarLift? _hopLift() {
     final h = drive.hop, t = tuning.hop;
-    if (!h.airborne) return null;
+    if (!h.airborne) {
+      // A jump off a terrain edge (specs/terrain.md "Skok"): the car rises by the gap over the
+      // ground; its shadow stays below, shrinks and slides away from the sun.
+      final gap = drive.jump.gap;
+      if (!renderer.relief.on || gap < 0.05) return null;
+      final car = drive.car;
+      return carLift(car.x, car.y, camera.x, camera.y, gap, 0, tuning);
+    }
     final car = drive.car;
     final roll = 2 * math.pi * t.flips * h.t / t.airS;
     return carLift(car.x, car.y, camera.x, camera.y, hopArc(h.t, t.airS, t.heightM), roll, tuning);

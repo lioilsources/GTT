@@ -35,7 +35,7 @@ void main() {
       expect(c.minSpeedCms, (t.uturn.minMps * 100).round());
       expect(c.windowSteps, (t.uturn.windowS * t.stepHz).round());
       expect(c.maxSteps, (t.uturn.maxS * t.stepHz).round());
-      expect(UturnRules().specVersion, 3);
+      expect(UturnRules().specVersion, 4);
     });
 
     test('illegal steer is rejected', () {
@@ -83,8 +83,8 @@ void main() {
       });
     }
 
-    test('city cruise is too slow: a plain handbrake drift, no turn', () {
-      final (:w, :c, :inp) = rolling('m0_coupe', tuning.speedMps.cruise);
+    test('under uturn.min_mps: a plain handbrake drift, no turn', () {
+      final (:w, :c, :inp) = rolling('m0_coupe', t.uturn.minMps - 1.5);
       for (var i = 0; i < 2 * t.stepHz; i++) {
         inp
           ..handbrake = true
@@ -92,6 +92,55 @@ void main() {
         step(w, c, inp);
         expect(c.uturn.phase, 'drive');
       }
+      w.destroy();
+    });
+
+    test('v4: city cruise without boost is enough when min_mps is under it', () {
+      final (:w, :c, :inp) = rolling('m0_coupe', math.max(tuning.speedMps.cruise, t.uturn.minMps + 0.5));
+      inp.steer = 1;
+      step(w, c, inp);
+      inp.handbrake = true;
+      step(w, c, inp);
+      expect(c.uturn.phase, 'spin');
+      w.destroy();
+    });
+
+    test('v4: handbrake first, the steer inside the window starts; after it, a plain drift', () {
+      final win = (t.uturn.windowS * t.stepHz).round();
+      for (final late in [win - 1, win + 2]) {
+        final (:w, :c, :inp) = rolling('m0_coupe', 22);
+        inp.handbrake = true;
+        for (var i = 0; i < late; i++) {
+          step(w, c, inp);
+        }
+        inp.steer = -1;
+        step(w, c, inp);
+        expect(c.uturn.phase, late <= win ? 'spin' : 'drive');
+        w.destroy();
+      }
+    });
+
+    test('v4: the car turns round a pivot at the front – halfway the tail leads in the direction of travel', () {
+      final (:w, :c, :inp) = rolling('m0_coupe', 20);
+      inp
+        ..handbrake = true
+        ..steer = 1;
+      final hl = c.halfLength, pv = hl * t.uturn.pivot;
+      var maxRear = 0.0, maxFront = 0.0, frontOff = 0.0;
+      var ahead = false;
+      for (var i = 0; i < 3 * t.stepHz && c.uturn.last != 'turn'; i++) {
+        step(w, c, inp);
+        if (c.uturn.phase != 'spin') continue;
+        maxRear = math.max(maxRear, c.rearSlip);
+        maxFront = math.max(maxFront, c.frontSlip);
+        frontOff = math.max(frontOff, (c.y + math.sin(c.heading) * pv).abs());
+        final noseX = c.x + math.cos(c.heading) * hl, tailX = c.x - math.cos(c.heading) * hl;
+        if (math.cos(c.heading) < -0.2 && tailX > noseX) ahead = true;
+      }
+      expect(c.uturn.turns, 1);
+      expect(ahead, isTrue);
+      expect(frontOff, lessThan(0.6));
+      expect(maxRear, greaterThan(maxFront * 1.5));
       w.destroy();
     });
 

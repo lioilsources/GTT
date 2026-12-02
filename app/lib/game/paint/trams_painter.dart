@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:drive_core/drive_core.dart';
 import 'package:world_engine/core.dart';
+import 'relief.dart';
 
 /// Tram tracks, stops and articulated cars (specs/trams.md "Kreslení", P2). Canvas in world
 /// metres, y north. Geometry is built once; a frame only culls, transforms and draws.
@@ -114,8 +115,9 @@ class TramsPainter {
     for (var i = 0; i < _stops.length; i++) {
       final o = _stops[i];
       if ((o.dx - x).abs() > radius || (o.dy - y).abs() > radius) continue;
+      final (sx, sy) = mapRelief.onMap(o.dx, o.dy);
       canvas.save();
-      canvas.translate(o.dx, o.dy);
+      canvas.translate(sx, sy);
       canvas.rotate(_stopAngles[i]);
       _p.color = const Color(Tokens.colorTramsStop);
       canvas.drawRRect(_platform, _p);
@@ -138,8 +140,9 @@ class TramsPainter {
     final window = night ? const Color(Tokens.colorTramsWindowLit) : const Color(Tokens.colorTramsWindow);
     for (final c in trams.items) {
       if (c.layer != layer) continue;
+      final (px, py) = mapRelief.onMap(c.x, c.y, c.layer);
       canvas.save();
-      canvas.translate(c.x, c.y);
+      canvas.translate(px, py);
       canvas.rotate(c.heading);
       _p.color = shadow;
       canvas.drawRRect(_shadow, _p);
