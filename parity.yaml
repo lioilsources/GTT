@@ -29,8 +29,8 @@
   spec: specs/drive.md@6
   scenarios: scenarios/drive
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
 - id: F-005
   name: M0 controls A/B/C (v3 handbrake button in A and B)
   level: P1
@@ -822,8 +822,8 @@
   spec: specs/drive.md@6
   vectors: vectors/drive.json
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
 
 - id: F-096
   name: "Pohledy kamery: výš (shora širší), za autem a z kokpitu (F i W, F od v2 přes Flutter GPU), cyklické přepínání tlačítkem, dvěma prsty a klávesou C, volba v Nastavení a v zařízení (dogfooding 2026-12)"
@@ -838,8 +838,8 @@
   level: P1
   spec: specs/drive.md@6
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
 
 - id: F-098
   name: "Rádio v autě: 7 stanic generativní elektronické hudby (minimal, ambient, techno, trance, deep house, drum & bass, synthwave), sekvencer P0 s vektory, syntéza v klientovi (W AudioWorklet, F izolát + flutter_soloud), aplikace Rádio v telefonu (phone.md v8), tlačítko v HUD, pauza a ztlumení pod překryvy (dogfooding 2026-12)"
