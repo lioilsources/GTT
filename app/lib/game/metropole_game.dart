@@ -225,6 +225,7 @@ class MetropoleGame extends Game {
       tuning.pedestrians.bubblePx,
     );
     _boostLabel = tr(ui.PlatformDispatcher.instance.locale.languageCode, MessageKey.boostButton);
+    _handLabel = tr(ui.PlatformDispatcher.instance.locale.languageCode, MessageKey.handbrakeButton);
     passport = PassportTracker(passportCityOf(city), tuning.passport)..onStamp((e) => passportEvent.value = e);
     // Police and wanted level (specs/police.md); the HUD listens to its hooks.
     police = Police(drive, tuning, fleet);
@@ -236,6 +237,7 @@ class MetropoleGame extends Game {
   late final PedestrianWorld peds;
   late final PedBubblePainter _pedBubbles;
   late final String _boostLabel;
+  late final String _handLabel;
   late final Tuning tuning;
   late final DriveWorld drive;
   late final CarFleet fleet;
@@ -297,6 +299,10 @@ class MetropoleGame extends Game {
   /// callback persists the count and shows the toast. Off under the autopilot.
   BoostHint? boostHint;
   void Function(BoostHintEvent e)? onBoostHint;
+
+  /// U-turn hint (specs/drive.md v4 "Nápověda otočky"): set by the screen like [boostHint].
+  UturnHint? uturnHint;
+  void Function(BoostHintEvent e)? onUturnHint;
 
   /// A finished quick 180 (specs/drive.md v3 "HUD"): the screen shows "Otočka!". Finished turns
   /// of the current car are counted, so several fixed steps per frame never lose one.
@@ -511,6 +517,12 @@ class MetropoleGame extends Game {
       if (hint != null && pilot == null) {
         final e = hint.step(stepDt, drive.car.speed, input.boost);
         if (e != null) onBoostHint?.call(e);
+      }
+      final uh = uturnHint;
+      if (uh != null && pilot == null) {
+        final u = car.uturn;
+        final e = uh.step(stepDt, input.handbrake, car.speed, u.phase == 'spin' || u.turns > 0);
+        if (e != null) onUturnHint?.call(e);
       }
       police.update(stepDt);
       _policeClock += stepDt;
@@ -761,7 +773,7 @@ class MetropoleGame extends Game {
     _streetLabels(canvas);
     paintScreen?.call(canvas, _size);
     _pedBubbles.paint(canvas, _size, peds, camera, tuning);
-    paintControls(canvas, _size, scheme, _boostLabel);
+    paintControls(canvas, _size, scheme, _boostLabel, _handLabel);
   }
 
   /// Lift and roll of the car while it hops (specs/hop.md "Kreslení"), null on the ground.

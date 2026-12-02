@@ -5,22 +5,28 @@ import 'package:flutter/painting.dart';
 import 'package:shared_gen/shared_gen.dart';
 
 /// On-screen hints for the active control scheme (screen space); [boostLabel] is the text of the
-/// Boost button of schemes B and C (specs/controls.md v2).
-void paintControls(Canvas canvas, Size screen, ControlScheme scheme, String boostLabel) {
+/// Boost button of schemes B and C (specs/controls.md v2), [handLabel] that of the handbrake button
+/// of every scheme (v3).
+void paintControls(Canvas canvas, Size screen, ControlScheme scheme, String boostLabel, [String handLabel = '']) {
+  final hand = handbrakeButtonRect(screen.width, screen.height);
   switch (scheme) {
-    case SchemeA a when a.active:
-      final p = Paint()
-        ..color = const Color(Tokens.colorUiControlHint)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3;
-      canvas.drawCircle(Offset(a.origin.x, a.origin.y), 34, p);
-      canvas.drawCircle(Offset(a.pos.x, a.pos.y), 18, p..style = PaintingStyle.fill);
+    case SchemeA a:
+      if (a.active) {
+        final p = Paint()
+          ..color = const Color(Tokens.colorUiControlHint)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3;
+        canvas.drawCircle(Offset(a.origin.x, a.origin.y), 34, p);
+        canvas.drawCircle(Offset(a.pos.x, a.pos.y), 18, p..style = PaintingStyle.fill);
+      }
+      _pad(canvas, hand, a.handHeld ? Tokens.colorUiControlHand : Tokens.colorUiControlHint, handLabel);
     case SchemeB b:
       final p = Paint()..color = const Color(Tokens.colorUiControlHalf);
       final top = screen.height * 0.6, h = screen.height * 0.4, w = screen.width / 2;
       if (b.leftHeld) canvas.drawRect(Rect.fromLTWH(0, top, w, h), p);
       if (b.rightHeld) canvas.drawRect(Rect.fromLTWH(w, top, w, h), p);
       _boostButton(canvas, SchemeB.boostButton(screen.width, screen.height), b.boostHeld, boostLabel);
+      _pad(canvas, hand, b.handHeld ? Tokens.colorUiControlHand : Tokens.colorUiControlHint, handLabel);
     case SchemeC c:
       final ctr = SchemeC.wheelCentre(screen.width, screen.height);
       final centre = Offset(ctr.x, ctr.y);
@@ -47,23 +53,21 @@ void paintControls(Canvas canvas, Size screen, ControlScheme scheme, String boos
         RRect.fromRectAndRadius(rect(SchemeC.pedal(screen.width, screen.height)), const Radius.circular(10)),
         fill,
       );
-      fill.color = Color(c.handHeld ? Tokens.colorUiControlHand : Tokens.colorUiControlHint);
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(rect(SchemeC.handButton(screen.width, screen.height)), const Radius.circular(10)),
-        fill,
-      );
+      _pad(canvas, hand, c.handHeld ? Tokens.colorUiControlHand : Tokens.colorUiControlHint, handLabel);
       _boostButton(canvas, SchemeC.boostButton(screen.width, screen.height), c.boostHeld, boostLabel);
     default:
   }
 }
 
 /// The Boost button: a rounded pad with its label, highlighted while held.
-void _boostButton(Canvas canvas, ScreenRect s, bool held, String label) {
+void _boostButton(Canvas canvas, ScreenRect s, bool held, String label) =>
+    _pad(canvas, s, held ? Tokens.colorUiControlBoost : Tokens.colorUiControlHint, label);
+
+/// A rounded pad with its label.
+void _pad(Canvas canvas, ScreenRect s, int color, String label) {
   final r = Rect.fromLTWH(s.left, s.top, s.width, s.height);
-  canvas.drawRRect(
-    RRect.fromRectAndRadius(r, const Radius.circular(10)),
-    Paint()..color = Color(held ? Tokens.colorUiControlBoost : Tokens.colorUiControlHint),
-  );
+  canvas.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(10)), Paint()..color = Color(color));
+  if (label.isEmpty) return;
   final tp = TextPainter(
     text: TextSpan(
       text: label,
