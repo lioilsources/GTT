@@ -1,7 +1,7 @@
 {
  "module": "drive",
  "specVersion": 3,
- "$comment": "specs/drive.md v3 \"Br\u00e1na oto\u010dky\" (quick 180 / J-turn gate); one action per fixed drive step; recorded by web (metro vectors record --client web --module drive).",
+ "$comment": "specs/drive.md v3 \"Brána otočky\" (quick 180 / J-turn gate); one action per fixed drive step; recorded by web (metro vectors record --client web --module drive).",
  "cases": [
   {
    "name": "left turn: press at speed with full left steer, half a turn done, held handbrake starts nothing more",
