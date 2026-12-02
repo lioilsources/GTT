@@ -16,6 +16,11 @@ import '../booths/booths_controller.dart';
 import '../booths/booths_layer.dart';
 import '../cities/cities.dart';
 import '../cities/passport_percent.dart';
+import '../appicon/settings_screen.dart' show settingsSections;
+import '../coop/coop_controller.dart';
+import '../coop/coop_env.dart';
+import '../coop/coop_install.dart';
+import '../coop/coop_layer.dart';
 import '../game/boost_hint_store.dart';
 import '../game/camera_view.dart';
 import '../game/metropole_game.dart';
@@ -91,6 +96,11 @@ class _GameScreenState extends State<GameScreen> {
   ShopsController? _shops;
   WeatherController? _weather;
   GarageController? _garage;
+  // Spolu (specs/coop.md, M8-S6): off without COOP_SERVER in the build.
+  CoopController? _coop;
+  FileKeyStore? _coopStore;
+  Widget Function(BuildContext)? _coopSettings;
+  VoidCallback? _coopUninstall;
   final SaveStore _store = FileSaveStore();
   final CityStore _cities = FileCityStore();
   final BoostHintStore _boostHints = FileBoostHintStore();
@@ -129,6 +139,9 @@ class _GameScreenState extends State<GameScreen> {
     // one is released by the GameWidget (onRemove: streamer, police, physics).
     if (!_shown) _game.then((g) => g.onRemove(), onError: (_) {});
     _loop?.save();
+    if (_coopSettings != null) settingsSections.remove(_coopSettings);
+    _coopUninstall?.call();
+    _coop?.dispose();
     _weather?.dispose();
     _garage?.dispose();
     _shops?.dispose();
@@ -154,6 +167,7 @@ class _GameScreenState extends State<GameScreen> {
     _saved = await _store.read(widget.city.id);
     _boostHintShown = await _boostHints.read();
     _uturnHintShown = await _uturnHints.read();
+    _coopStore = await FileKeyStore.load();
     _npc = await ensureDialogueSession(
       assets.tuning,
       city: widget.city.id,
@@ -385,6 +399,21 @@ class _GameScreenState extends State<GameScreen> {
             phone.close();
             openGarage();
           };
+          // Spolu: other people's cars as ghosts, signals, games together (specs/coop.md v7).
+          final coop = _coop ??= CoopController(
+            game,
+            phone,
+            store: _coopStore ?? FileKeyStore.memory(),
+            look: () => garage.drivesOwn(game.drive.spec.id) ? garage.world.looks(game.drive.spec.id) : null,
+          );
+          if (_coopSettings == null && coop.allowed) {
+            _coopSettings = (context) => CoopSettings(coop: coop);
+            settingsSections.add(_coopSettings!);
+            coop.playing = () =>
+                loop.request.value?.id ??
+                loop.worldGames.entries.where((e) => e.value.active).map((e) => e.key).firstOrNull;
+            _coopUninstall = installCoopModules(coop, loop);
+          }
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -437,6 +466,7 @@ class _GameScreenState extends State<GameScreen> {
               TestDriveHud(game: game),
               DriftHud(drift: drift),
               SprintHud(sprint: sprint),
+              CoopLayer(coop: coop),
               PhoneLayer(phone: phone),
               LoopLayer(loop: loop),
               BoothsLayer(booths: booths),
