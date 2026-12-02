@@ -344,7 +344,7 @@ void main() {
       ))!;
       final key = GlobalKey();
       // Tall enough that the whole list is built (and on the PNG).
-      await pumpSheet(tester, w, key: key, size: const Size(420, 5600));
+      await pumpSheet(tester, w, key: key, size: const Size(420, 8000));
       final sale = saleOrder(assets.cars.values, w.g.fleet.owned, 'nyc');
       expect(sale.first.tags, contains('nyc'));
       expect(sale.last.tags, isNot(contains('nyc')), reason: 'Prague-only cars at the end');
