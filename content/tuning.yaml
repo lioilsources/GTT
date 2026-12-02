@@ -133,9 +133,9 @@ drive:
   # half a turn round a pivot at the front (the tail swings out) and it carries on the other way.
   # Gate (P0) in fixed steps of drive.step_hz.
   uturn:
-    min_mps: 16.0               # forward speed needed (v4 → 10 in the done PR, under city cruise 14)
-    min_steer: 0.8              # |steer| needed (v4 → 0.5)
-    window_s: 0.25              # the steer may come this long after the handbrake press (v4 → 0.5)
+    min_mps: 10.0               # forward speed needed (v4: under city cruise 14, no boost needed)
+    min_steer: 0.5              # |steer| needed
+    window_s: 0.5               # the steer may come this long after the handbrake press
     time_s: 0.75                # half a turn at full rate
     keep: 0.6                   # fraction of the entry speed kept, nose first, after the turn
     max_s: 1.5                  # a spin longer than this is called off
