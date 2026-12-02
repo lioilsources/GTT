@@ -21,6 +21,11 @@ export type MessageKey =
   | "boostHintC"
   | "boostHintKeys"
   | "uturnDone"
+  | "handbrakeButton"
+  | "uturnHintA"
+  | "uturnHintB"
+  | "uturnHintC"
+  | "uturnHintKeys"
   | "schemeA"
   | "schemeB"
   | "schemeC"
@@ -1082,6 +1087,11 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     boostHintC: "Drž Boost nad brzdou = rychleji",
     boostHintKeys: "Šipka nahoru / W = rychleji",
     uturnDone: "Otočka!",
+    handbrakeButton: "Ruční",
+    uturnHintA: "Otočka: palec do strany a ťukni druhým prstem nebo Ruční",
+    uturnHintB: "Otočka: drž stranu a ťukni Ruční",
+    uturnHintC: "Otočka: stoč volant a ťukni Ruční",
+    uturnHintKeys: "Otočka: šipka do strany + mezerník",
     schemeA: "A · tah palcem",
     schemeB: "B · poloviny obrazovky",
     schemeC: "C · volant + pedál",
@@ -2141,6 +2151,11 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     boostHintC: "Hold Boost above the brake = faster",
     boostHintKeys: "Arrow up / W = faster",
     uturnDone: "U-turn!",
+    handbrakeButton: "E-brake",
+    uturnHintA: "U-turn: thumb to the side, tap a second finger or E-brake",
+    uturnHintB: "U-turn: hold a side and tap E-brake",
+    uturnHintC: "U-turn: turn the wheel and tap E-brake",
+    uturnHintKeys: "U-turn: arrow to the side + Space",
     schemeA: "A · thumb drag",
     schemeB: "B · screen halves",
     schemeC: "C · wheel + pedal",

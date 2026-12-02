@@ -1,7 +1,7 @@
 {
  "module": "drive",
- "specVersion": 3,
- "$comment": "specs/drive.md v3 \"Brána otočky\" (quick 180 / J-turn gate); one action per fixed drive step; recorded by web (metro vectors record --client web --module drive).",
+ "specVersion": 4,
+ "$comment": "specs/drive.md v4 \"Brána otočky\" (quick 180 / J-turn gate); one action per fixed drive step; recorded by web (metro vectors record --client web --module drive).",
  "cases": [
   {
    "name": "left turn: press at speed with full left steer, half a turn done, held handbrake starts nothing more",
@@ -2185,6 +2185,3681 @@
       "turns": 1,
       "aborts": 0,
       "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "v4 defaults: city cruise 14 m/s without boost, half steer held long before the press starts on the press and turns",
+   "config": {
+    "minSpeedCms": 1000,
+    "minSteerPm": 500,
+    "windowSteps": 30,
+    "maxSteps": 90,
+    "turnMrad": 3130,
+    "cooldownSteps": 60
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 0,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 520,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1390,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 0,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": "start"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1300,
+      "rotMrad": 65,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 1,
+      "dir": -1,
+      "spin": 1,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1280,
+      "rotMrad": 130,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 2,
+      "dir": -1,
+      "spin": 2,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1260,
+      "rotMrad": 195,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 3,
+      "dir": -1,
+      "spin": 3,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1240,
+      "rotMrad": 260,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 4,
+      "dir": -1,
+      "spin": 4,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1220,
+      "rotMrad": 325,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 5,
+      "dir": -1,
+      "spin": 5,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1200,
+      "rotMrad": 390,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 6,
+      "dir": -1,
+      "spin": 6,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1180,
+      "rotMrad": 455,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 7,
+      "dir": -1,
+      "spin": 7,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1160,
+      "rotMrad": 520,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 8,
+      "dir": -1,
+      "spin": 8,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1140,
+      "rotMrad": 585,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 9,
+      "dir": -1,
+      "spin": 9,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1120,
+      "rotMrad": 650,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 10,
+      "dir": -1,
+      "spin": 10,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1100,
+      "rotMrad": 715,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 11,
+      "dir": -1,
+      "spin": 11,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1080,
+      "rotMrad": 780,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 12,
+      "dir": -1,
+      "spin": 12,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1060,
+      "rotMrad": 845,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 13,
+      "dir": -1,
+      "spin": 13,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1040,
+      "rotMrad": 910,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 14,
+      "dir": -1,
+      "spin": 14,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1020,
+      "rotMrad": 975,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 15,
+      "dir": -1,
+      "spin": 15,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 1000,
+      "rotMrad": 1040,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 16,
+      "dir": -1,
+      "spin": 16,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 980,
+      "rotMrad": 1105,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 17,
+      "dir": -1,
+      "spin": 17,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 960,
+      "rotMrad": 1170,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 18,
+      "dir": -1,
+      "spin": 18,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 940,
+      "rotMrad": 1235,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 19,
+      "dir": -1,
+      "spin": 19,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 920,
+      "rotMrad": 1300,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 20,
+      "dir": -1,
+      "spin": 20,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 900,
+      "rotMrad": 1365,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 21,
+      "dir": -1,
+      "spin": 21,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 880,
+      "rotMrad": 1430,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 22,
+      "dir": -1,
+      "spin": 22,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 860,
+      "rotMrad": 1495,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 23,
+      "dir": -1,
+      "spin": 23,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 840,
+      "rotMrad": 1560,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 24,
+      "dir": -1,
+      "spin": 24,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 820,
+      "rotMrad": 1625,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 25,
+      "dir": -1,
+      "spin": 25,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 800,
+      "rotMrad": 1690,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 26,
+      "dir": -1,
+      "spin": 26,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 780,
+      "rotMrad": 1755,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 27,
+      "dir": -1,
+      "spin": 27,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 760,
+      "rotMrad": 1820,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 28,
+      "dir": -1,
+      "spin": 28,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 740,
+      "rotMrad": 1885,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 29,
+      "dir": -1,
+      "spin": 29,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 720,
+      "rotMrad": 1950,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 30,
+      "dir": -1,
+      "spin": 30,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 700,
+      "rotMrad": 2015,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 31,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 680,
+      "rotMrad": 2080,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 32,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 660,
+      "rotMrad": 2145,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 33,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 640,
+      "rotMrad": 2210,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 34,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 620,
+      "rotMrad": 2275,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 35,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 600,
+      "rotMrad": 2340,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 36,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 580,
+      "rotMrad": 2405,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 37,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 560,
+      "rotMrad": 2470,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 38,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 540,
+      "rotMrad": 2535,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 39,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 520,
+      "rotMrad": 2600,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 40,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 500,
+      "rotMrad": 2665,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 41,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 480,
+      "rotMrad": 2730,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 42,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 460,
+      "rotMrad": 2795,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 43,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 440,
+      "rotMrad": 2860,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 44,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 420,
+      "rotMrad": 2925,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 45,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 400,
+      "rotMrad": 2990,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 46,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 380,
+      "rotMrad": 3055,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 47,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 360,
+      "rotMrad": 3120,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 48,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 520,
+      "speedCms": 340,
+      "rotMrad": 3141,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 31,
+      "dir": 0,
+      "spin": 0,
+      "cool": 60,
+      "turns": 1,
+      "aborts": 0,
+      "last": "turn"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 0,
+      "speedCms": 800,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 59,
+      "turns": 1,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 0,
+      "speedCms": 800,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 58,
+      "turns": 1,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 0,
+      "speedCms": 800,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 57,
+      "turns": 1,
+      "aborts": 0,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "v4 defaults: handbrake first, the steer comes 30 steps after the press (last step of the window) and starts left",
+   "config": {
+    "minSpeedCms": 1000,
+    "minSteerPm": 500,
+    "windowSteps": 30,
+    "maxSteps": 90,
+    "turnMrad": 3130,
+    "cooldownSteps": 60
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 0,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 1,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1394,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 2,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1388,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 3,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1382,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 4,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1376,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 5,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1370,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 6,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1364,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 7,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1358,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 8,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1352,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 9,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1346,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 10,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1340,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 11,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1334,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 12,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1328,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 13,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1322,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 14,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1316,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 15,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1310,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 16,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1304,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 17,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1298,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 18,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1292,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 19,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1286,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 20,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1280,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 21,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1274,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 22,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1268,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 23,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1262,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 24,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1256,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 25,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1250,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 26,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1244,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 27,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1238,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 28,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 300,
+      "speedCms": 1232,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 29,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -600,
+      "speedCms": 1220,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 30,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": "start"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -600,
+      "speedCms": 1215,
+      "rotMrad": 65,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 1,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "v4 defaults: steer after the window or under 10 m/s starts nothing, a fresh press at 10 m/s does",
+   "config": {
+    "minSpeedCms": 1000,
+    "minSteerPm": 500,
+    "windowSteps": 30,
+    "maxSteps": 90,
+    "turnMrad": 3130,
+    "cooldownSteps": 60
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 0,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 1,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 2,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 3,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 4,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 5,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 6,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 7,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 8,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 9,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 10,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 11,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 12,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 13,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 14,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 15,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 16,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 17,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 18,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 19,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 20,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 21,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 22,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 23,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 24,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 25,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 26,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 27,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 28,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 29,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 0,
+      "speedCms": 1380,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 30,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1200,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 31,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1150,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 31,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 1000,
+      "speedCms": 1100,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 999,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 1000,
+      "speedCms": 1000,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1000,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 0,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "last": "start"
      }
     }
    ],

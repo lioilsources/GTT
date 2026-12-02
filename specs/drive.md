@@ -1,6 +1,6 @@
 # Jízda – model auta (M0)
 
-**version: 3** · P1 (±5 %) · scénáře `scenarios/drive/`, `scenarios/flow/`, `scenarios/nature/`, `scenarios/terrain/`
+**version: 4** · P1 (±5 %) · scénáře `scenarios/drive/`, `scenarios/flow/`, `scenarios/nature/`, `scenarios/terrain/`
 · brána otočky P0 (vektory `vectors/drive.json`, modul `drive`) · parita F-004, F-095
 
 ## Účel
@@ -27,16 +27,22 @@ Pocit z jízdy shodný v obou klientech. Čísla jsou v `content/tuning.yaml` (`
    se nic nemění (složka je záporná, `hold` = 0; výkon motoru je omezen `power`).
 3. **Ruční brzda:** zpomalení `handbrake_decel_mps2`, nad `handbrake_min_mps` úhlový impuls
    `−steer · I · handbrake_yaw · min(v / handbrake_yaw_ref_mps, handbrake_yaw_max) · dt`; zadní grip × `drift_bias`.
-3b. **Otočka (v3, rychlé otočení o 180°):** před kroky 1–5 se krokuje brána otočky (P0, níže) se vstupem
-   tohoto kroku. Když brána běží (`phase = "spin"`), kroky 2–5 se v tomto kroku nepočítají (krok 1 jen
-   natáčí kola) a místo nich:
+3b. **Otočka (v3, v4 smyk zádí, rychlé otočení o 180°):** před kroky 1–5 se krokuje brána otočky
+   (P0, níže) se vstupem tohoto kroku. Když brána běží (`phase = "spin"`), kroky 2–5 se v tomto kroku
+   nepočítají (krok 1 jen natáčí kola) a místo nich:
    - Při startu (`last = "start"`) si auto zapamatuje směr nosu `u0`, rychlost `v0` = podélná rychlost
      a otočení `rot = 0`.
    - `ω = dir · min(π / uturn.time_s, (π − rot) / dt)`, `rot += |ω| · dt`, `p = rot / π`;
-     úhlová rychlost tělesa = `ω`, rychlost tělesa = `u0 · v0 · ((1 − p) − p · uturn.keep)` (auto
-     klouže v původní ose, zpomaluje a po půlotáčce jede nosem napřed opačným směrem). Plyn, brzda,
-     ruční brzda, odpor ani pneumatiky se nepočítají; smyk obou náprav pro stopy = |boční rychlost|
-     vůči nosu.
+     **v4: auto se točí kolem čepu vpředu**, ne kolem těžiště: čep leží na ose auta ve vzdálenosti
+     `d = uturn.pivot · půldélky` před těžištěm (u přední nápravy). Čep klouže v původní ose
+     rychlostí `vp = u0 · v0 · ((1 − p) − p · uturn.keep)` (zpomaluje a po půlotáčce jede opačně);
+     úhlová rychlost tělesa = `ω`, rychlost těžiště = `vp + ω × (−d · nos)` (nos na začátku kroku),
+     tj. `(vp.x + ω · d · nos.y, vp.y − ω · d · nos.x)`. Záď se tak vyhodí do strany a v druhé
+     půlce otočky předběhne kapotu ve směru jízdy (smyk zádí, J-turn). Plyn, brzda, ruční brzda,
+     odpor ani pneumatiky se nepočítají.
+   - Smyk náprav pro stopy (v4) = |boční rychlost nápravy vůči nosu|: přední
+     `|lat + ω · (axle − d)|`, zadní `|lat + ω · (−axle − d)|`, kde `lat = −vp.x · nos.y + vp.y · nos.x`
+     a `axle = axle_offset · půldélky` (záď kreslí širší oblouk a výraznější stopy).
    - Vstup brány: `steerPm = round(steer · 1000)`, `speedCms = floor(podélná rychlost · 100)`,
      `rotMrad = floor(rot · 1000)` (mimo otočku 0), `hit` = rychlost tělesa na začátku kroku se od
      rychlosti nastavené v minulém kroku liší o víc než `uturn.abort_mps` (náraz), nebo auto mezitím
@@ -51,7 +57,7 @@ Pocit z jízdy shodný v obou klientech. Čísla jsou v `content/tuning.yaml` (`
    jinak hledá hranu ve stejné vrstvě. Ve vrstvě ≠ 0 drží auto zábradlí (`rail_margin`, `rail_bounce`), budovy
    kolidují jen ve vrstvě 0.
 
-## Brána otočky (P0, modul `drive`, v3)
+## Brána otočky (P0, modul `drive`, v3; v4 jen čísla)
 
 Config z `drive.uturn` (sekundy na pevné kroky `round(s · step_hz)`):
 `{minSpeedCms = round(min_mps · 100), minSteerPm = round(min_steer · 1000), windowSteps = round(window_s · step_hz),
@@ -81,12 +87,37 @@ Akce (jediná): `{"by": "player", "op": "step", "handbrake": bool, "steerPm": in
 `result` je vždy `null`; `aiAction` je chyba. Jiné `by`/`op`, chybějící nebo špatně typovaná pole,
 `steerPm` mimo rozsah, záporné `rotMrad` → `IllegalAction`.
 
+Pořadí stisku a řízení je libovolné: řízení napřed a pak ruční brzda (start v kroku stisku), nebo
+ruční brzda a do `window_s` od stisku strhnout řízení. Ruční brzda držená déle bez řízení je obyčejný
+smyk (krok 3), ne otočka.
+
+## Nápověda otočky (P2, v4)
+Otočka se hráči ukáže sama, když ji zkouší: čistý modul `UturnHint(tuning, shown)` (`shown` = kolikrát
+už se ukázala na tomto zařízení), `step(dt, handbrake, speed, turned)` jednou za snímek s herním časem
+(pauza a minihra = 0; `turned` = brána je ve `spin` nebo hráč už v této jízdě otočku dokončil) vrací
+`show` | `used` | nic:
+- `turned` → když `shown < uturn.hint_max`: `shown = hint_max`, vrátí `used` (otočku zná). Jinak nic.
+- `shown ≥ hint_max` nebo `dt = 0` → nic.
+- Stisk ruční brzdy (bez ní v minulém snímku) při `|speed| ≥ uturn.min_mps` spustí odpočet; dokud se
+  ruční brzda drží, sčítá se `dt`; puštění odpočet zruší. Když součet dosáhne `uturn.hint_after_s`
+  → `show` (`shown += 1`, odpočet zrušen; další až po novém stisku).
+
+Text toastu (`nav.toast_s`) podle ovládání jako nápověda boostu (`specs/controls.md`): `uturnHintA`,
+`uturnHintB`, `uturnHintC`, na zařízení s klávesnicí `uturnHintKeys`. Uložení `shown` stejně jako
+u boostu: W `localStorage` klíč `metropole:uturnHint`, F soubor `uturn_hint.json` (`{"shown": n}`);
+bez úložiště od 0. Bez nápovědy jede autopilot.
+
 ## HUD (P2)
 `last = "turn"` ukáže na `uturn.toast_s` popisek `uturnDone` („Otočka!“) nad autem / pod rychlostí, barvy
 z existujících tokenů HUD. Drift zóna (`specs/minigames/drift.md`) otočku nijak zvlášť nepočítá:
 smyk při otáčení přijde v běžných vzorcích. Ekonomika ani skóre mimo minihry se nemění.
 
 ## Změny verzí
+- v4 (dogfooding 2026-12, „otočka se nepodařila nikde“, „zadek má předběhnout kapotu“): otočka
+  i v městském tempu bez boostu a s volnějším vstupem (`uturn.min_mps` 16 → 10, `min_steer` 0,8 → 0,5,
+  `window_s` 0,25 → 0,5; pravidla brány beze změny, nové vektory); rotace kolem čepu vpředu
+  (`uturn.pivot`) se smykem zádí a stopami podle nápravy; nápověda otočky (`uturn.hint_*`, i18n
+  `uturnHint*`); ruční brzda má tlačítko ve všech schématech (`specs/controls.md` v3).
 - v3 (dogfooding 2026-12): rychlé otočení o 180° (krok 3b, brána P0 s vektory `vectors/drive.json`,
   `drive.uturn`). Bez změny pravidel ostrší jízda čísly: `steer_lock_rad` 0,62 → 0,70,
   `steer_lock_drop_rad` 0,42 → 0,34, `angular_damping` 1,2 → 0,6, `power` a `steer_speed` všech aut
