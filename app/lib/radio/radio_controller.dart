@@ -59,13 +59,22 @@ class RadioController extends ChangeNotifier {
     } catch (_) {}
   }
 
-  Future<void> _save() async {
-    try {
-      final f = await _file();
-      final tmp = File('${f.path}.tmp');
-      await tmp.writeAsString(serializeRadioPrefs(prefs), flush: true);
-      await tmp.rename(f.path);
-    } catch (_) {}
+  Future<void> _saveChain = Future.value();
+
+  /// Completes when every setting change so far is on disk (writes run one after another, so a
+  /// late write never overwrites a newer one).
+  Future<void> get saved => _saveChain;
+
+  void _save() {
+    final text = serializeRadioPrefs(prefs);
+    _saveChain = _saveChain.then((_) async {
+      try {
+        final f = await _file();
+        final tmp = File('${f.path}.tmp');
+        await tmp.writeAsString(text, flush: true);
+        await tmp.rename(f.path);
+      } catch (_) {}
+    });
   }
 
   /// Stations and numbers from the game's tuning (first game only; later games keep the radio).
@@ -138,7 +147,7 @@ class RadioController extends ChangeNotifier {
     prefs = p;
     if (p.on && (_t?.enabled ?? false)) unawaited(_ensure());
     _apply();
-    unawaited(_save());
+    _save();
     if (toast) toastSerial++;
     notifyListeners();
   }

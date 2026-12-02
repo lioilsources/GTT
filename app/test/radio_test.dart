@@ -80,6 +80,7 @@ void main() {
     c.cycle();
     await pumpEventQueue();
     expect(dev.tunes, [0, 1]);
+    await c.saved;
     expect(File('${dir.path}/radio.json').readAsStringSync(), contains('"station":"ambient"'));
 
     c.setContext(['photo'], null);
