@@ -23,6 +23,7 @@ import '../coop/coop_install.dart';
 import '../coop/coop_layer.dart';
 import '../game/boost_hint_store.dart';
 import '../game/camera_view.dart';
+import '../game/perf_probe.dart';
 import '../game/metropole_game.dart';
 import '../game/pause.dart';
 import '../game/stuck_log.dart';
@@ -130,7 +131,7 @@ class _GameScreenState extends State<GameScreen> {
     _applyCamera();
   }
 
-  void _applyCamera() => _game.then((g) => g.camera.high = cameraViews.view == CameraView.high, onError: (_) {});
+  void _applyCamera() => _game.then((g) => g.view = cameraViews.shown, onError: (_) {});
 
   @override
   void dispose() {
@@ -182,7 +183,8 @@ class _GameScreenState extends State<GameScreen> {
     await game.preload();
     _progress.stop();
     // The intro card pauses the game from its first frame like the overlays of specs/pause.md.
-    if (shouldShowIntro(skip: widget.noIntro, seen: introSeen)) {
+    installPerfProbe(game);
+    if (!autoBench && shouldShowIntro(skip: widget.noIntro, seen: introSeen)) {
       _introGate = IntroGate(_intro, game.pauseOverlays)..open();
     }
     return game;

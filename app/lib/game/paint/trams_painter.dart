@@ -111,7 +111,11 @@ class TramsPainter {
       if (b.left > x + radius || b.right < x - radius || b.top > y + radius || b.bottom < y - radius) continue;
       canvas.drawPath(_paths[i], _rail);
     }
-    if (layer != 0) return;
+    if (layer == 0) paintStops(canvas, x, y, radius);
+  }
+
+  /// The stops within [radius] of (x, y) (on the ground).
+  void paintStops(Canvas canvas, double x, double y, double radius) {
     for (var i = 0; i < _stops.length; i++) {
       final o = _stops[i];
       if ((o.dx - x).abs() > radius || (o.dy - y).abs() > radius) continue;

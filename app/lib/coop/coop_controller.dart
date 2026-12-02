@@ -12,6 +12,7 @@ import 'package:shared_gen/coop_pb.dart' as pb;
 import 'package:shared_gen/shared_gen.dart';
 
 import '../game/metropole_game.dart';
+import '../game/scene3d.dart' show Box3;
 import '../game/paint/car_painter.dart';
 import '../phone/phone_controller.dart';
 import 'coop_env.dart';
@@ -66,6 +67,7 @@ class CoopController extends ChangeNotifier {
       ..afterUpdate = _afterUpdate
       ..paintScreen = _paintScreen
       ..paintLayer = _paintLayer
+      ..boxes3d = _boxes3d
       ..pedPeers = _pedPeers;
     phone.mapPoints.add(_mapPoints);
     phone.mapLabels.add(mapLabels);
@@ -302,6 +304,8 @@ class CoopController extends ChangeNotifier {
   /// Ghosts in their road layer: ring on the ground, then the car (specs/coop.md "Duch").
   void _paintLayer(ui.Canvas c, int layer) {
     if (ghosts.isEmpty) return;
+    // 3D views (specs/camera.md v2): ghosts and their rings are 3D (_boxes3d).
+    if (game.view3dOn) return;
     final carLayer = game.drive.car.layer;
     for (final g in ghosts) {
       if (g.layer != layer || (g.layer < 0) != (carLayer < 0)) continue;
@@ -355,6 +359,25 @@ class CoopController extends ChangeNotifier {
     final d = p.dot;
     return d != null && now - d.at < ct.mapEveryS * 3000 ? (x: d.x, y: d.y) : null;
   }
+
+  /// Peer ghosts as boxes of the 3D views, in their garage paint and opacity.
+  List<Box3> _boxes3d() => [
+    for (final g in ghosts)
+      if (_spec(g.look.car) ?? game.drive.spec case final spec)
+        (
+          x: g.x,
+          y: g.y,
+          heading: g.heading,
+          layer: g.layer,
+          hl: spec.lengthM / 2,
+          hw: spec.widthM / 2,
+          color: CarLook.of({'paint': g.look.paint}).paint ?? paintArgb(spec),
+          alpha: g.alpha,
+          ringR: g.ring ? ct.ringRadiusM : 0,
+          ringW: ct.ringWidthM,
+          ringColor: ringColour(g.color, g.party),
+        ),
+  ];
 
   void _paintScreen(ui.Canvas c, ui.Size size) {
     _prevScreen?.call(c, size);
@@ -448,6 +471,7 @@ class CoopController extends ChangeNotifier {
     if (allowed) {
       if (game.afterUpdate == _afterUpdate) game.afterUpdate = _prevUpdate;
       if (game.paintScreen == _paintScreen) game.paintScreen = _prevScreen;
+      if (game.boxes3d == _boxes3d) game.boxes3d = null;
       game
         ..paintLayer = null
         ..pedPeers = null;
