@@ -52,5 +52,6 @@ workspace:
   - packages/meta_progress
   - packages/npc_dialogue
   - packages/game_loop
+  - packages/coop_core
 dev_dependencies:
   flutter_lints: ^6.0.0

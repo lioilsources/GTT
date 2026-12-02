@@ -1,0 +1,21 @@
+name: coop_core
+description: "Spolu (playing together, specs/coop.md) without Flutter – protocol client, P0 rules, interpolation, device lists."
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  fixnum: ^1.1.1
+  protobuf: ^6.1.0
+  rules_core:
+    path: ../rules_core
+  shared_gen:
+    path: ../shared_gen
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0
+  yaml: ^3.1.4
