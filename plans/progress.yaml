@@ -205,10 +205,10 @@ items:
   - {id: M5-S5, milestone: M5, name: "T0/N0/FL0 Tokio", size: M, status: todo}
   - {id: M5-S6, milestone: M5, name: "T1 svahy a skoky a reliéf shora v obou klientech (F-070, F-071)", size: L, status: "čeká na Ol1na", started: 2026-11-23T08:10,
      done: 2026-12-02T09:20, evidence: "W: PR #220 (web/terrain-t1), scénáře scenarios/terrain ve W v toleranci (#221), kontrolní tabulka skoků ±2 %, data T3 #223. F: PR #395 (drive_core a world_engine: výšky hran a terénu, LayerTracker, vrstva struktur v3, svah, skok a tvrdý dopad, provoz do kopce; packages/drive_core/test/terrain_test.dart 17 testů včetně 6 scénářů terrain a tabulky skoků ±2 %, bridges_test.dart: 14 pojmenovaných mostů Praha + NYC oběma směry bez záchrany) a #397 (promítání s = H/(H − (z − z_ref)), stínování ×(0,75 + 0,5·shade/255), šipky do kopce nad 8 %, HUD sklon a nadmořská výška, oddálení ×1,15 a otřes, oddělený stín při skoku; packages/world_engine/test/relief_test.dart: kontrolní posun 13,6 m, rovina = extruze); parita W+F done; na Ol1novi: Petřín v aplikaci F na telefonu (výkon promítání v profile buildu)"}
-  - {id: M5-S7, milestone: M5, name: "N1 voda a zeleň shora a jízda v obou klientech (F-072)", size: L, status: wip, started: 2026-11-23T08:00,
-     evidence: "W hotovo: PR #218 (web/nature-n1), scénáře scenarios/nature (brake_*, water_fall, parkland_trees) ve W v toleranci (#219); F chybí: kreslení vody a zeleně shora, stromy, přilnavost povrchů, pád do vody, mapa v telefonu (F-072 flutter todo, L3 po vystřelení)"}
-  - {id: M5-S8, milestone: M5, name: "FL2 les a měkké stromy v obou klientech (F-073)", size: M, status: wip, started: 2026-11-23T08:00,
-     evidence: "W hotovo: PR #218 (web/nature-n1), scénáře scenarios/flow/forest_200, tree_head_on ve W v toleranci (#219); F chybí: měkké stromy, les (grip/speed) v drive_core (F-073 flutter todo, L3 po vystřelení)"}
+  - {id: M5-S7, milestone: M5, name: "N1 voda a zeleň shora a jízda v obou klientech (F-072)", size: L, status: "čeká na Ol1na", started: 2026-11-23T08:00,
+     done: 2026-12-02T10:10, evidence: "W: PR #218 (web/nature-n1), scénáře scenarios/nature ve W v toleranci (#219). F: PR #398 (data: třídy, stromy, popisky, NatureMap; world_engine/test/nature_test.dart), #400 (kreslení shora: zeleň a voda podle třídy, mělčina, břeh, stín mostů, kmeny a koruny s průhledností u auta, popisky, park v HUD, mapa v telefonu z lod/; world_engine/test/nature_render_test.dart), #407 (povrchy, pád do vody s odtahem; packages/drive_core/test/nature_test.dart: brake_asphalt/grass/sand, water_fall, parkland_trees do 1 % od W); parita W+F done; na Ol1novi: Vltava a Stromovka v aplikaci F na telefonu (vzhled vody a korun, výkon stromů)"}
+  - {id: M5-S8, milestone: M5, name: "FL2 les a měkké stromy v obou klientech (F-073)", size: M, status: "čeká na Ol1na", started: 2026-11-23T08:00,
+     done: 2026-12-02T10:10, evidence: "W: PR #218, scénáře flow/forest_200, tree_head_on (#219). F: PR #407 (měkké stromy s cooldownem a padlými sazenicemi, les grip × 0,7 a rychlost × 0,6; scénáře forest_200 a tree_head_on shodné s W); parita W+F done; na Ol1novi: průjezd lesem v aplikaci F na telefonu"}
   - {id: M5-S9, milestone: M5, name: "T2 + N2 šikmý pohled ve W (F-074)", size: L, status: čeká na Ol1na,
      started: 2026-11-23T10:10, done: 2026-11-23T11:05, commit: 96cad26, evidence: "PR #250 (web/oblique-t2), #224: ?camera=chase nebo tlačítko ◎/◢; headless Metal 430×860 Praha Nerudova shora 47 draw / 81k tri, šikmo 60 / 111k, p50 16,7 ms, p95 16,9 ms, přepnutí max 18,6 ms; test/chase.test.ts; čeká na 60 fps na telefonech a Ol1nův pohled"}
   - {id: M5-S10, milestone: M5, name: "T3 ladění kopců Prahy, minihry z reliéfu, nejprudší ulice", size: M, status: "čeká na Ol1na",
@@ -299,7 +299,7 @@ items:
 
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 2413, passing: 2412, measured: 2026-12-02T09:27}   # metro progress --tests
+  tests: {total: 2439, passing: 2439, measured: 2026-12-02T09:58}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}
