@@ -240,6 +240,7 @@ gestem (dvojí klepnutí dvěma prsty); výchozí je pohled shora (K1 = A). Rozp
   dlaždice prstence se načítají na pozadí a staví po jedné za snímek. Volba se pamatuje jen ve W v
   `localStorage` (`metro:camera`); uložení hry (`specs/save.md`, P0) se nemění. Ladění `?camera=chase`.
   Během záběru Foťáku (`specs/photo.md`) se kreslí shora.
+  Další pohledy (výš, z kokpitu) a jejich cyklus přepínání popisuje `specs/camera.md`.
 
 ## Hraniční případy
 - Balíček bez výšek: `groundZ = 0`, `grad = 0`, nikdy `airborne`; vše jako před v1 kromě vrstvy

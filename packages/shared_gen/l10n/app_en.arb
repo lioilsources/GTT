@@ -815,6 +815,8 @@
   "@terrainAltitude": {"placeholders":{"m":{"type":"int"}}},
   "natureTow": "Your car sank. Tow: {fee}",
   "@natureTow": {"placeholders":{"fee":{"type":"int"}}},
+  "cameraCockpit": "Cockpit camera",
+  "cameraHigh": "High camera",
   "cameraChase": "Chase camera",
   "cameraTopdown": "Top-down camera",
   "garageTestDrive": "Test drive",

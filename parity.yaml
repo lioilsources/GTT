@@ -823,3 +823,11 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-096
+  name: "Pohledy kamery: výš (shora širší, F i W) a z kokpitu (jen W), cyklické přepínání tlačítkem, dvěma prsty a klávesou C, volba v Nastavení a v zařízení (dogfooding 2026-12)"
+  level: P2
+  spec: specs/camera.md@1
+  lead: web
+  flutter: todo
+  web: todo
