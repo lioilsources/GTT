@@ -29,6 +29,41 @@ void main() {
     expect(r.reward(engine: 'cards', stars: 3, score: 0, first: false, driveDm: driveDm, aborted: false).trip, card);
   });
 
+  test('coop rewards (v5): caps survive withCash and a saved state; malformed saves are empty', () {
+    final r = EconomyRules();
+    final saved = EconomyCoop.read({
+      'day': 7,
+      'total': 50,
+      'pairs': {'ab': 55, 'cd': -1},
+      'duo': true,
+    });
+    expect(saved.toJson(), {
+      'day': 7,
+      'total': 50,
+      'pairs': {'ab': 55},
+      'duo': true,
+    });
+    expect(EconomyCoop.read({'day': 'x'}).toJson(), EconomyCoop().toJson());
+    var s = r.start(EconomyConfig.fromTuning(tuning, 0, coop: saved));
+    s = r.apply(s.withCash(5), EconomyAction.coop(kind: 'highfive', peer: 'ab', day: 7));
+    final e = tuning.economy;
+    final want = [
+      e.coopHighfive,
+      e.coopPairCap - 55,
+      e.coopDayCap - 50,
+    ].reduce((a, b) => a < b ? a : b).clamp(0, 1 << 30);
+    expect((s.cash, s.coop.pairs['ab']), (5 + want, 55 + want));
+    s = r.apply(s, EconomyAction.coop(kind: 'duo', peer: 'zz', day: 7));
+    expect(s.last.amount, 0); // duo already paid today
+    s = r.apply(s, EconomyAction.coop(kind: 'duo', peer: 'zz', day: 8));
+    expect((s.coop.day, s.last.amount), (8, e.coopDuo < e.coopPairCap ? e.coopDuo : e.coopPairCap));
+    expect(
+      () => r.apply(s, const EconomyAction.coop(kind: 'meet', peer: 'meet:1', day: 8)),
+      throwsA(isA<IllegalAction>()),
+    );
+    expect(() => r.apply(s, const EconomyAction.coop(kind: 'hug', peer: 'ab', day: 8)), throwsA(isA<IllegalAction>()));
+  });
+
   test('fines and tows never go below zero', () {
     final r = EconomyRules();
     var s = r.start(EconomyConfig.fromTuning(tuning, 10));
