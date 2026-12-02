@@ -965,7 +965,8 @@ class TuningDrive {
         carFriction = r.d('car_friction'),
         carRestitution = r.d('car_restitution'),
         buildingFriction = r.d('building_friction'),
-        buildingRestitution = r.d('building_restitution');
+        buildingRestitution = r.d('building_restitution'),
+        uturn = TuningDriveUturn._(r.sub('uturn'));
 
   int stepHz;
 
@@ -980,10 +981,10 @@ class TuningDrive {
   /// axle distance from the centre, fraction of half length
   double axleOffset;
 
-  /// wheel lock at standstill
+  /// wheel lock at standstill (dogfood 2026-12: 0.62, sharper turn-in)
   double steerLockRad;
 
-  /// lock lost at top speed
+  /// lock lost at top speed (dogfood 2026-12: 0.42)
   double steerLockDropRad;
 
   double countersteerGain;
@@ -1000,7 +1001,7 @@ class TuningDrive {
 
   double reverseMaxMps;
 
-  /// fraction of car power
+  /// fraction of car power (dogfood 2026-12: 0.6 with power × 1.3 = the same reverse pull)
   double reversePower;
 
   double engineBrakeMps2;
@@ -1029,6 +1030,7 @@ class TuningDrive {
 
   double handbrakeMinMps;
 
+  /// dogfood 2026-12: 1.2 held the yaw back in city corners
   double angularDamping;
 
   /// angular velocity kept per step when stopped and idle
@@ -1045,6 +1047,10 @@ class TuningDrive {
   double buildingFriction;
 
   double buildingRestitution;
+
+  /// Quick 180 (J-turn) combo, specs/drive.md v3 step 3b: handbrake + steer at speed spins the car
+  /// half a turn and it carries on the other way. Gate (P0) in fixed steps of drive.step_hz.
+  final TuningDriveUturn uturn;
 
   Map<String, Object> toJson() => {
         'step_hz': stepHz,
@@ -1079,6 +1085,66 @@ class TuningDrive {
         'car_restitution': carRestitution,
         'building_friction': buildingFriction,
         'building_restitution': buildingRestitution,
+        'uturn': uturn.toJson(),
+      };
+}
+
+/// Quick 180 (J-turn) combo, specs/drive.md v3 step 3b: handbrake + steer at speed spins the car
+/// half a turn and it carries on the other way. Gate (P0) in fixed steps of drive.step_hz.
+class TuningDriveUturn {
+  TuningDriveUturn._(_R r)
+      : minMps = r.d('min_mps'),
+        minSteer = r.d('min_steer'),
+        windowS = r.d('window_s'),
+        timeS = r.d('time_s'),
+        keep = r.d('keep'),
+        maxS = r.d('max_s'),
+        abortMps = r.d('abort_mps'),
+        cooldownS = r.d('cooldown_s'),
+        turnMrad = r.i('turn_mrad'),
+        toastS = r.d('toast_s');
+
+  /// forward speed needed (above city cruise, so it takes a boost)
+  double minMps;
+
+  /// |steer| needed
+  double minSteer;
+
+  /// the steer may come this long after the handbrake press
+  double windowS;
+
+  /// half a turn at full rate
+  double timeS;
+
+  /// fraction of the entry speed kept, nose first, after the turn
+  double keep;
+
+  /// a spin longer than this is called off
+  double maxS;
+
+  /// velocity off the planned one by more than this = hit, called off
+  double abortMps;
+
+  /// no new turn this long after the last one ended
+  double cooldownS;
+
+  /// rotation that counts as done (π = 3141)
+  int turnMrad;
+
+  /// HUD label "Otočka!"
+  double toastS;
+
+  Map<String, Object> toJson() => {
+        'min_mps': minMps,
+        'min_steer': minSteer,
+        'window_s': windowS,
+        'time_s': timeS,
+        'keep': keep,
+        'max_s': maxS,
+        'abort_mps': abortMps,
+        'cooldown_s': cooldownS,
+        'turn_mrad': turnMrad,
+        'toast_s': toastS,
       };
 }
 
@@ -3995,6 +4061,7 @@ class TuningTraffic {
   TuningTraffic._(_R r)
       : enabled = r.b('enabled'),
         maxCars = r.i('max_cars'),
+        density = r.d('density'),
         nightFactor = r.d('night_factor'),
         classWeight = r.dl('class_weight'),
         classSpeedMps = r.dl('class_speed_mps'),
@@ -4045,6 +4112,9 @@ class TuningTraffic {
 
   /// dynamic bodies for traffic in total (METROPOLE_PLAN 7.3)
   int maxCars;
+
+  /// fraction of max_cars spawned (specs/traffic.md v5; dogfood 2026-12: 1.0 was too busy)
+  double density;
 
   /// fraction of max_cars at night
   double nightFactor;
@@ -4154,6 +4224,7 @@ class TuningTraffic {
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'max_cars': maxCars,
+        'density': density,
         'night_factor': nightFactor,
         'class_weight': classWeight,
         'class_speed_mps': classSpeedMps,

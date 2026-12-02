@@ -98,15 +98,15 @@ drive:
   velocity_iterations: 8        # planck.js solver iterations per step (client W, DUALSTACK 6.4)
   position_iterations: 3
   axle_offset: 0.62             # axle distance from the centre, fraction of half length
-  steer_lock_rad: 0.62          # wheel lock at standstill
-  steer_lock_drop_rad: 0.42     # lock lost at top speed
+  steer_lock_rad: 0.70          # wheel lock at standstill (dogfood 2026-12: 0.62, sharper turn-in)
+  steer_lock_drop_rad: 0.34     # lock lost at top speed (dogfood 2026-12: 0.42)
   countersteer_gain: 0.55
   countersteer_min_slip_rad: 0.12
   countersteer_min_mps: 4.0
   countersteer_max_input: 0.9   # assist only while the player is not at full lock
   brake_min_mps: 1.0            # below this, brake means reverse
   reverse_max_mps: 9.0
-  reverse_power: 0.6            # fraction of car power
+  reverse_power: 0.46            # fraction of car power (dogfood 2026-12: 0.6 with power × 1.3 = the same reverse pull)
   engine_brake_mps2: 2.0
   overspeed_mps: 1.0            # engine braking starts this far above the wanted speed
   cruise_hold_mps2: 4.0         # auto-cruise cancels the downhill slope pull up to this (specs/drive.md v2)
@@ -117,7 +117,7 @@ drive:
   handbrake_yaw_ref_mps: 20.0
   handbrake_yaw_max: 1.5        # cap of the speed factor
   handbrake_min_mps: 5.0
-  angular_damping: 1.2
+  angular_damping: 0.6          # dogfood 2026-12: 1.2 held the yaw back in city corners
   stop_spin_damping: 0.8        # angular velocity kept per step when stopped and idle
   stop_speed_mps: 0.5
   body_round_m: 0.4
@@ -125,6 +125,19 @@ drive:
   car_restitution: 0.15
   building_friction: 0.2
   building_restitution: 0.12
+  # Quick 180 (J-turn) combo, specs/drive.md v3 step 3b: handbrake + steer at speed spins the car
+  # half a turn and it carries on the other way. Gate (P0) in fixed steps of drive.step_hz.
+  uturn:
+    min_mps: 16.0               # forward speed needed (above city cruise, so it takes a boost)
+    min_steer: 0.8              # |steer| needed
+    window_s: 0.25              # the steer may come this long after the handbrake press
+    time_s: 0.75                # half a turn at full rate
+    keep: 0.6                   # fraction of the entry speed kept, nose first, after the turn
+    max_s: 1.5                  # a spin longer than this is called off
+    abort_mps: 3.0              # velocity off the planned one by more than this = hit, called off
+    cooldown_s: 1.0             # no new turn this long after the last one ended
+    turn_mrad: 3130             # rotation that counts as done (π = 3141)
+    toast_s: 1.2                # HUD label "Otočka!"
 
 # Bridges and tunnels: layer tracking and rails.
 layers:
@@ -746,6 +759,7 @@ nav:
 traffic:
   enabled: true
   max_cars: 30                  # dynamic bodies for traffic in total (METROPOLE_PLAN 7.3)
+  density: 0.5                  # fraction of max_cars spawned (specs/traffic.md v5; dogfood 2026-12: 1.0 was too busy)
   night_factor: 0.5             # fraction of max_cars at night
   class_weight: [0.0, 1.0, 1.0, 1.0, 0.85, 0.6, 0.35, 0.1]   # spawn acceptance per class
   class_speed_mps: [8.0, 22.0, 17.0, 14.0, 13.0, 11.0, 9.0, 6.0]

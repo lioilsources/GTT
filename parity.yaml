@@ -24,13 +24,13 @@
   flutter: wip
   web: wip
 - id: F-004
-  name: M0 drive physics (tyre model, handbrake, layers)
+  name: M0 drive physics (tyre model, handbrake, layers; v3 quick 180 step 3b)
   level: P1
-  spec: specs/drive.md@2
+  spec: specs/drive.md@3
   scenarios: scenarios/drive
   lead: web
-  flutter: done
-  web: done
+  flutter: wip
+  web: wip
 - id: F-005
   name: M0 controls A/B/C
   level: P1
@@ -152,12 +152,12 @@
   web: done
   checks: {flutter: pass, web: pass}
 - id: F-016
-  name: Traffic and two-phase traffic lights
+  name: Traffic and two-phase traffic lights (v5 density)
   level: P1
-  spec: specs/traffic.md@3
+  spec: specs/traffic.md@5
   lead: web
-  flutter: done
-  web: done
+  flutter: wip
+  web: wip
   checks: {flutter: pass, web: pass}
 - id: F-019
   name: Tourist passport (stamps, completion %, postcards)
@@ -814,3 +814,12 @@
   lead: web
   flutter: todo
   web: done
+
+- id: F-095
+  name: "Otočka: rychlé otočení o 180° ruční brzdou (brána P0 vectors/drive.json, rotace drive.md v3 krok 3b, HUD Otočka!) (dogfooding 2026-12)"
+  level: P0
+  spec: specs/drive.md@3
+  vectors: vectors/drive.json
+  lead: web
+  flutter: todo
+  web: todo
