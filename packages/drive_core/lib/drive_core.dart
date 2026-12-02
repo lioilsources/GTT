@@ -31,5 +31,6 @@ export 'src/traffic/traffic.dart';
 export 'src/trams/tram_rules.dart';
 export 'src/trams/trams.dart';
 export 'src/uturn.dart';
+export 'src/uturn_hint.dart';
 export 'src/world_hits.dart';
 export 'src/zones.dart';
