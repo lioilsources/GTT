@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Spolu (specs/coop.md): the WebSocket to the coop server; only when the build has COOP_SERVER. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="Metropole"
         android:name="${applicationName}"
@@ -20,6 +22,16 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <!-- Spolu crew links https://<host>/m/<code> (specs/coop.md S6, docs/coop-links.md): App Links
+                 verified by assetlinks.json on the host; the host comes from the Gradle property
+                 COOP_LINK_HOST (links.invalid = none, the filter never matches). -->
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="true" />
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="${coopLinkHost}" android:pathPrefix="/m/" />
+            </intent-filter>
         </activity>
         <!-- App icon colour modes (specs/appicon.md "F na Androidu"): the launcher entry is one alias
              per mode and exactly one is enabled (sunset after install). MainActivity itself has no

@@ -34,7 +34,8 @@ class _FeedScreenState extends State<FeedScreen> with SingleTickerProviderStateM
   Widget build(BuildContext context) {
     final phone = widget.phone;
     String tx(MessageKey k, [Map<String, Object> a = const {}]) => phoneText(context, k, a);
-    return LayoutBuilder(
+    final top = [for (final f in [...phone.feedTop]) ?f(context)];
+    final pager = LayoutBuilder(
       builder: (context, box) => FeedPager(
         state: phone.deck,
         tuning: phone.tuning.phone,
@@ -44,6 +45,11 @@ class _FeedScreenState extends State<FeedScreen> with SingleTickerProviderStateM
         card: (s, at) => _card(context, s, at, box.maxHeight),
         done: () => _done(context),
       ),
+    );
+    if (top.isEmpty) return pager;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [...top, Expanded(child: pager)],
     );
   }
 

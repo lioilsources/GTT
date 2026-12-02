@@ -30,6 +30,9 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // Spolu crew links (docs/coop-links.md): the App Links host, a build property, never in the repo.
+        manifestPlaceholders["coopLinkHost"] =
+            (project.findProperty("COOP_LINK_HOST") as String?)?.takeIf { it.isNotBlank() } ?: "links.invalid"
     }
 
     if (keyPropertiesFile.exists()) {
