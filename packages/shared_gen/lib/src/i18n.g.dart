@@ -1098,6 +1098,7 @@ enum MessageKey {
   radioGenreDeephouse('radioGenre_deephouse'),
   radioGenreDnb('radioGenre_dnb'),
   radioGenreSynthwave('radioGenre_synthwave'),
+  radioCredits('radioCredits'),
   ;
 
   const MessageKey(this.key);
@@ -2201,6 +2202,7 @@ const Map<String, Map<String, String>> _messages = {
     'radioGenre_deephouse': 'deep house',
     'radioGenre_dnb': 'drum & bass',
     'radioGenre_synthwave': 'synthwave',
+    'radioCredits': 'Hlasy: Kasandra – Ondřej Šimek (CC BY 4.0, Piper), Kokoro-82M (Apache 2.0), Chatterbox (MIT, Resemble AI).',
   },
   'en': {
     'appTitle': 'Metropole',
@@ -3296,6 +3298,7 @@ const Map<String, Map<String, String>> _messages = {
     'radioGenre_deephouse': 'deep house',
     'radioGenre_dnb': 'drum & bass',
     'radioGenre_synthwave': 'synthwave',
+    'radioCredits': 'Voices: Kasandra by Ondřej Šimek (CC BY 4.0, Piper), Kokoro-82M (Apache 2.0), Chatterbox (MIT, Resemble AI).',
   },
 };
 

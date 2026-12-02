@@ -7116,6 +7116,8 @@ export class TuningRadio {
   toastS: number;
   /** F: PCM generated ahead of playback */
   bufferS: number;
+  /** spoken word between songs (specs/radiotalk.md); clips in assets/radio/ */
+  readonly talk: TuningRadioTalk;
   /**
    * Stations in dial order. P0 (rules): scale … pad_tones, % per step of the 16 in a bar; form =
    * layer mask per section (1 kick, 2 clap, 4 hat, 8 bass, 16 pad, 32 lead). P2 (sound): the rest;
@@ -7135,6 +7137,7 @@ export class TuningRadio {
     this.reverbDamp = r.d('reverb_damp');
     this.toastS = r.d('toast_s');
     this.bufferS = r.d('buffer_s');
+    this.talk = new TuningRadioTalk(r.sub('talk'));
     this.stations = new TuningRadioStations(r.sub('stations'));
   }
 
@@ -7151,7 +7154,43 @@ export class TuningRadio {
       reverb_damp: this.reverbDamp,
       toast_s: this.toastS,
       buffer_s: this.bufferS,
+      talk: this.talk.toJson(),
       stations: this.stations.toJson(),
+    };
+  }
+}
+
+/** spoken word between songs (specs/radiotalk.md); clips in assets/radio/ */
+export class TuningRadioTalk {
+  enabled: boolean;
+  /** a host break after this many finished songs */
+  everySongs: number;
+  /** music volume factor under the speech */
+  duck: number;
+  /** music fade down before and up after the speech */
+  fadeS: number;
+  /** pause between the intro and the joke */
+  gapS: number;
+  /** speech volume × the radio volume */
+  gain: number;
+
+  constructor(r: R) {
+    this.enabled = r.b('enabled');
+    this.everySongs = r.i('every_songs');
+    this.duck = r.d('duck');
+    this.fadeS = r.d('fade_s');
+    this.gapS = r.d('gap_s');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      enabled: this.enabled,
+      every_songs: this.everySongs,
+      duck: this.duck,
+      fade_s: this.fadeS,
+      gap_s: this.gapS,
+      gain: this.gain,
     };
   }
 }

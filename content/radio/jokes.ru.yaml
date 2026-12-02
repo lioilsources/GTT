@@ -1,0 +1,32 @@
+# Москва – анекдоты про Штирлица, Вовочку и Чапаева, пересказанные (specs/radiotalk.md).
+lang: ru
+city: moscow
+voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: ru, speed: 1.0}
+intros:
+  - {id: i1, text: "А сейчас — анекдот."}
+  # cs: A teď anekdota.
+  - {id: i2, text: "Перед следующей песней — минутка юмора."}
+  # cs: Před další písničkou chvilka humoru.
+  - {id: i3, text: "Старый добрый анекдот для вас, Москва."}
+  # cs: Stará dobrá anekdota pro vás, Moskvo.
+jokes:
+  - {id: j01, text: "Штирлиц выстрелил в упор. Упор упал."}
+  # cs: Stirlitz vystřelil zblízka (v upor = na dotek). Upor (jako by to byl člověk) upadl. – slovní hříčka
+  - {id: j02, text: "Штирлиц долго смотрел в одну точку. Потом в другую. «Двоето́чие!» — догадался Штирлиц."}
+  # cs: Stirlitz dlouho hleděl do jednoho bodu (tečky). Pak do druhého. „Dvojtečka!“ dovtípil se Stirlitz.
+  - {id: j03, text: "Штирлиц шёл по Берлину. Что-то выдавало в нём советского разведчика: то ли волевой профиль, то ли парашют, который волочился следом."}
+  # cs: Stirlitz šel Berlínem. Něco v něm prozrazovalo sovětského zvěda: buď rázný profil, nebo padák, který se za ním vlekl.
+  - {id: j04, text: "Штирлиц подошёл к окну. Из окна дуло. Штирлиц закрыл окно, и дуло исчезло."}
+  # cs: Stirlitz přistoupil k oknu. Z okna táhlo (dulo = táhlo i hlaveň). Zavřel okno a hlaveň zmizela.
+  - {id: j05, text: "— Во́вочка, почему ты опоздал в школу? — Так ведь знак висит: «Школа. Тише ход!»"}
+  # cs: Vovočko, proč jsi přišel pozdě do školy? Visí tam značka: „Škola. Zpomal!“
+  - {id: j06, seed: 11, text: "— Во́вочка, у тебя пять я́блок. Ты отдал два брату. Сколько осталось? — Пять. — Почему? — А я не отдам."}
+  # cs: Vovočko, máš pět jablek, dva dáš bratrovi. Kolik ti zbude? Pět. Proč? Já mu je nedám.
+  - {id: j07, text: "— Петька, приборы! — Двести! — Что «двести»? — А что «приборы»?"}
+  # cs: Peťko, přístroje! Dvě stě! Co dvě stě? A co přístroje? – Čapajev a Peťka
+  - {id: j08, text: "— Папа, а что такое склероз? — Не знаю, сынок. Забыл."}
+  # cs: Tati, co je to skleróza? Nevím, synku. Zapomněl jsem.
+  - {id: j09, text: "Объявление: потерялась собака. Откликается на Шарик, Бобик, Тузик и на слово «колбаса»."}
+  # cs: Inzerát: ztratil se pes. Slyší na Šarik, Bobik, Tuzik a na slovo „salám“.
+  - {id: j10, text: "Загадка: что можно приготовить, но нельзя съесть? Уроки!"}
+  # cs: Hádanka: co se dá připravit (prigotovit = uvařit i připravit), ale nedá se sníst? Úkoly do školy!

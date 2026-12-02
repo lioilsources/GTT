@@ -1,0 +1,19 @@
+# Praha – kameňáky a vtipy o Pepíčkovi, převyprávěné (specs/radiotalk.md).
+lang: cs
+city: prague
+voice: {engine: piper, model: piper-cs-kasandra-medium, voice: cs_CZ-kasandra-medium, language: cs, speed: 0.95}
+intros:
+  - {id: i1, text: "A teď chvilka pro dobrou náladu."}
+  - {id: i2, text: "Než pustíme další písničku, máme tu jeden vtip."}
+  - {id: i3, text: "Rádio hraje dál, ale nejdřív něco k zasmání."}
+jokes:
+  - {id: j01, text: "Paní učitelka se ptá: Pepíčku, vyjmenuj pět afrických zvířat. A Pepíček na to: Dva lvi a tři žirafy."}
+  - {id: j02, text: "Pepíček přijde domů a hlásí: Tati, dneska jsem jediný z celé třídy znal odpověď! A na co? Kdo rozbil okno."}
+  - {id: j03, text: "Potkají se dva šneci. Kam jdeš? ptá se první. Na Silvestra, říká druhý. Vždyť je teprve jaro! No právě, abych to stihl."}
+  - {id: j04, text: "Přijde pán k doktorovi a stěžuje si: Pane doktore, všichni mě přehlížejí. A doktor povídá: Další, prosím!"}
+  - {id: j05, text: "Dva vrabci sedí na drátě a kolem proletí stíhačka. Ty jo, ten ale letí! A druhý vrabec: Ty bys letěl taky, kdyby ti hořel ocas."}
+  - {id: j06, text: "Tati, proč má žirafa tak dlouhý krk? Protože má hlavu tak vysoko, synku."}
+  - {id: j07, text: "Jak zavoláte psa, který nemá nohy? Nijak. Stejně nepřijde."}
+  - {id: j08, text: "Co je zelené a skáče po louce? Kobylka. A co je zelené a nehýbe se? Kobylka, co hraje na schovávanou."}
+  - {id: j09, text: "Povídá jeden kamarád druhému: Včera jsem viděl tvého bráchu. Ale já žádného bráchu nemám! No vidíš, tak to asi nebyl on."}
+  - {id: j10, text: "Paní učitelka se ptá: Kdo mi řekne, co je to nic? Pepíček se hlásí: To je to, co mi táta slíbil za vysvědčení."}

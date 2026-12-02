@@ -1093,5 +1093,6 @@
   "radioGenre_trance": "trance",
   "radioGenre_deephouse": "deep house",
   "radioGenre_dnb": "drum & bass",
-  "radioGenre_synthwave": "synthwave"
+  "radioGenre_synthwave": "synthwave",
+  "radioCredits": "Hlasy: Kasandra – Ondřej Šimek (CC BY 4.0, Piper), Kokoro-82M (Apache 2.0), Chatterbox (MIT, Resemble AI)."
 }

@@ -1,0 +1,1101 @@
+{
+ "module": "radiotalk",
+ "specVersion": 1,
+ "cases": [
+  {
+   "name": "a joke after every song, two full rounds",
+   "config": {
+    "jokes": 4,
+    "intros": 3,
+    "every": 1
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "pos": 1,
+      "last": 0,
+      "play": {
+       "intro": 2,
+       "joke": 0
+      },
+      "rng": 307599695
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "pos": 2,
+      "last": 2,
+      "play": {
+       "intro": 2,
+       "joke": 2
+      },
+      "rng": 2398689233
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "pos": 3,
+      "last": 3,
+      "play": {
+       "intro": 1,
+       "joke": 3
+      },
+      "rng": 745495504
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "pos": 4,
+      "last": 1,
+      "play": {
+       "intro": 1,
+       "joke": 1
+      },
+      "rng": 632435482
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       2,
+       0,
+       3,
+       1
+      ],
+      "pos": 1,
+      "last": 2,
+      "play": {
+       "intro": 0,
+       "joke": 2
+      },
+      "rng": 2657092299
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       2,
+       0,
+       3,
+       1
+      ],
+      "pos": 2,
+      "last": 0,
+      "play": {
+       "intro": 2,
+       "joke": 0
+      },
+      "rng": 1495045943
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       2,
+       0,
+       3,
+       1
+      ],
+      "pos": 3,
+      "last": 3,
+      "play": {
+       "intro": 1,
+       "joke": 3
+      },
+      "rng": 3031976842
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       2,
+       0,
+       3,
+       1
+      ],
+      "pos": 4,
+      "last": 1,
+      "play": {
+       "intro": 2,
+       "joke": 1
+      },
+      "rng": 82049198
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       3,
+       2,
+       0,
+       1
+      ],
+      "pos": 1,
+      "last": 3,
+      "play": {
+       "intro": 0,
+       "joke": 3
+      },
+      "rng": 3323190024
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "every third song",
+   "config": {
+    "jokes": 10,
+    "intros": 3,
+    "every": 3
+   },
+   "seed": 42,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 1,
+      "order": [],
+      "pos": 0,
+      "last": -1,
+      "play": null,
+      "rng": 42
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 2,
+      "order": [],
+      "pos": 0,
+      "last": -1,
+      "play": null,
+      "rng": 42
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       8,
+       9,
+       1,
+       5,
+       4,
+       0,
+       6,
+       3,
+       7,
+       2
+      ],
+      "pos": 1,
+      "last": 8,
+      "play": {
+       "intro": 2,
+       "joke": 8
+      },
+      "rng": 1067267639
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 1,
+      "order": [
+       8,
+       9,
+       1,
+       5,
+       4,
+       0,
+       6,
+       3,
+       7,
+       2
+      ],
+      "pos": 1,
+      "last": 8,
+      "play": null,
+      "rng": 1067267639
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 2,
+      "order": [
+       8,
+       9,
+       1,
+       5,
+       4,
+       0,
+       6,
+       3,
+       7,
+       2
+      ],
+      "pos": 1,
+      "last": 8,
+      "play": null,
+      "rng": 1067267639
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       8,
+       9,
+       1,
+       5,
+       4,
+       0,
+       6,
+       3,
+       7,
+       2
+      ],
+      "pos": 2,
+      "last": 9,
+      "play": {
+       "intro": 1,
+       "joke": 9
+      },
+      "rng": 2989017562
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 1,
+      "order": [
+       8,
+       9,
+       1,
+       5,
+       4,
+       0,
+       6,
+       3,
+       7,
+       2
+      ],
+      "pos": 2,
+      "last": 9,
+      "play": null,
+      "rng": 2989017562
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "one joke repeats",
+   "config": {
+    "jokes": 1,
+    "intros": 2,
+    "every": 1
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0
+      ],
+      "pos": 1,
+      "last": 0,
+      "play": {
+       "intro": 1,
+       "joke": 0
+      },
+      "rng": 1351845
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0
+      ],
+      "pos": 1,
+      "last": 0,
+      "play": {
+       "intro": 1,
+       "joke": 0
+      },
+      "rng": 336141829
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0
+      ],
+      "pos": 1,
+      "last": 0,
+      "play": {
+       "intro": 1,
+       "joke": 0
+      },
+      "rng": 3472693697
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "two jokes never repeat across rounds",
+   "config": {
+    "jokes": 2,
+    "intros": 1,
+    "every": 1
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0,
+       1
+      ],
+      "pos": 1,
+      "last": 0,
+      "play": {
+       "intro": 0,
+       "joke": 0
+      },
+      "rng": 470389255
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0,
+       1
+      ],
+      "pos": 2,
+      "last": 1,
+      "play": {
+       "intro": 0,
+       "joke": 1
+      },
+      "rng": 3882205507
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0,
+       1
+      ],
+      "pos": 1,
+      "last": 0,
+      "play": {
+       "intro": 0,
+       "joke": 0
+      },
+      "rng": 2854842367
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0,
+       1
+      ],
+      "pos": 2,
+      "last": 1,
+      "play": {
+       "intro": 0,
+       "joke": 1
+      },
+      "rng": 2098155156
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0,
+       1
+      ],
+      "pos": 1,
+      "last": 0,
+      "play": {
+       "intro": 0,
+       "joke": 0
+      },
+      "rng": 794540887
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0,
+       1
+      ],
+      "pos": 2,
+      "last": 1,
+      "play": {
+       "intro": 0,
+       "joke": 1
+      },
+      "rng": 1579130543
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0,
+       1
+      ],
+      "pos": 1,
+      "last": 0,
+      "play": {
+       "intro": 0,
+       "joke": 0
+      },
+      "rng": 3849138941
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       0,
+       1
+      ],
+      "pos": 2,
+      "last": 1,
+      "play": {
+       "intro": 0,
+       "joke": 1
+      },
+      "rng": 627367908
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "ten jokes of a city",
+   "config": {
+    "jokes": 10,
+    "intros": 3,
+    "every": 1
+   },
+   "seed": 2026,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       4,
+       5,
+       7,
+       8,
+       0,
+       6,
+       1,
+       9,
+       3,
+       2
+      ],
+      "pos": 1,
+      "last": 4,
+      "play": {
+       "intro": 0,
+       "joke": 4
+      },
+      "rng": 2009483652
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       4,
+       5,
+       7,
+       8,
+       0,
+       6,
+       1,
+       9,
+       3,
+       2
+      ],
+      "pos": 2,
+      "last": 5,
+      "play": {
+       "intro": 2,
+       "joke": 5
+      },
+      "rng": 1612990751
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       4,
+       5,
+       7,
+       8,
+       0,
+       6,
+       1,
+       9,
+       3,
+       2
+      ],
+      "pos": 3,
+      "last": 7,
+      "play": {
+       "intro": 0,
+       "joke": 7
+      },
+      "rng": 3388763676
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       4,
+       5,
+       7,
+       8,
+       0,
+       6,
+       1,
+       9,
+       3,
+       2
+      ],
+      "pos": 4,
+      "last": 8,
+      "play": {
+       "intro": 1,
+       "joke": 8
+      },
+      "rng": 3284552803
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       4,
+       5,
+       7,
+       8,
+       0,
+       6,
+       1,
+       9,
+       3,
+       2
+      ],
+      "pos": 5,
+      "last": 0,
+      "play": {
+       "intro": 1,
+       "joke": 0
+      },
+      "rng": 1125056902
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       4,
+       5,
+       7,
+       8,
+       0,
+       6,
+       1,
+       9,
+       3,
+       2
+      ],
+      "pos": 6,
+      "last": 6,
+      "play": {
+       "intro": 2,
+       "joke": 6
+      },
+      "rng": 3301806905
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       4,
+       5,
+       7,
+       8,
+       0,
+       6,
+       1,
+       9,
+       3,
+       2
+      ],
+      "pos": 7,
+      "last": 1,
+      "play": {
+       "intro": 0,
+       "joke": 1
+      },
+      "rng": 2751170028
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       4,
+       5,
+       7,
+       8,
+       0,
+       6,
+       1,
+       9,
+       3,
+       2
+      ],
+      "pos": 8,
+      "last": 9,
+      "play": {
+       "intro": 1,
+       "joke": 9
+      },
+      "rng": 3146507695
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       4,
+       5,
+       7,
+       8,
+       0,
+       6,
+       1,
+       9,
+       3,
+       2
+      ],
+      "pos": 9,
+      "last": 3,
+      "play": {
+       "intro": 2,
+       "joke": 3
+      },
+      "rng": 552771632
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       4,
+       5,
+       7,
+       8,
+       0,
+       6,
+       1,
+       9,
+       3,
+       2
+      ],
+      "pos": 10,
+      "last": 2,
+      "play": {
+       "intro": 0,
+       "joke": 2
+      },
+      "rng": 3932672778
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       3,
+       4,
+       0,
+       6,
+       2,
+       7,
+       1,
+       9,
+       8,
+       5
+      ],
+      "pos": 1,
+      "last": 3,
+      "play": {
+       "intro": 2,
+       "joke": 3
+      },
+      "rng": 3016425161
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       3,
+       4,
+       0,
+       6,
+       2,
+       7,
+       1,
+       9,
+       8,
+       5
+      ],
+      "pos": 2,
+      "last": 4,
+      "play": {
+       "intro": 1,
+       "joke": 4
+      },
+      "rng": 1852223680
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "seed zero",
+   "config": {
+    "jokes": 3,
+    "intros": 3,
+    "every": 2
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 1,
+      "order": [],
+      "pos": 0,
+      "last": -1,
+      "play": null,
+      "rng": 2654435769
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       1,
+       0,
+       2
+      ],
+      "pos": 1,
+      "last": 1,
+      "play": {
+       "intro": 2,
+       "joke": 1
+      },
+      "rng": 2075758394
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 1,
+      "order": [
+       1,
+       0,
+       2
+      ],
+      "pos": 1,
+      "last": 1,
+      "play": null,
+      "rng": 2075758394
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       1,
+       0,
+       2
+      ],
+      "pos": 2,
+      "last": 0,
+      "play": {
+       "intro": 1,
+       "joke": 0
+      },
+      "rng": 25405621
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 1,
+      "order": [
+       1,
+       0,
+       2
+      ],
+      "pos": 2,
+      "last": 0,
+      "play": null,
+      "rng": 25405621
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "song"
+     },
+     "state": {
+      "songs": 0,
+      "order": [
+       1,
+       0,
+       2
+      ],
+      "pos": 3,
+      "last": 2,
+      "play": {
+       "intro": 1,
+       "joke": 2
+      },
+      "rng": 3862129951
+     }
+    }
+   ],
+   "result": null
+  }
+ ]
+}
