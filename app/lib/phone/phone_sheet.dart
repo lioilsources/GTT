@@ -37,6 +37,7 @@ const _icons = {
   PhoneAppId.contacts: Icons.contacts,
   PhoneAppId.wallet: Icons.account_balance_wallet,
   PhoneAppId.travel: Icons.flight_takeoff,
+  PhoneAppId.radio: Icons.radio,
   PhoneAppId.settings: Icons.settings,
 };
 

@@ -109,6 +109,12 @@ dependencies:
   rules_core:
     path: ../packages/rules_core
   qr: ^3.0.2
+  radio_core:
+    path: ../packages/radio_core
+  # Car radio audio out (specs/radio.md): PCM buffer stream (4.x: no build hooks, so forge2d
+  # <0.15.2 of drive_core still resolves) and the OS audio session.
+  flutter_soloud: ^4.1.7
+  audio_session: ^0.2.4
 
 dev_dependencies:
   flutter_test:

@@ -21,6 +21,7 @@ class Hud extends StatelessWidget {
     this.onHop,
     this.onToRoad,
     this.camera,
+    this.radioButton,
   });
 
   final MetropoleGame game;
@@ -41,6 +42,9 @@ class Hud extends StatelessWidget {
 
   /// Camera views (specs/camera.md): the round button shows the current one and goes to the next.
   final CameraViewController? camera;
+
+  /// Car radio (specs/radio.md "UI"): the round note button, a tap goes to the next station.
+  final Widget? radioButton;
 
   @override
   Widget build(BuildContext context) {
@@ -232,6 +236,7 @@ class Hud extends StatelessWidget {
                   top: 4,
                   child: Row(
                     children: [
+                      if (radioButton case final r?) ...[r, const SizedBox(width: 6)],
                       if (onPhone != null) ...[
                         _RoundButton(icon: Icons.smartphone, tooltip: l.phone, onTap: onPhone!),
                         const SizedBox(width: 6),

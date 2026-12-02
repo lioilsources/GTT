@@ -15,6 +15,8 @@ import 'game/paint/car_sprites.dart';
 import 'l10n/app_localizations.dart';
 import 'phone/phone_controller.dart' show PhoneAppId;
 import 'phone/phone_sheet.dart' show registerPhoneApp;
+import 'radio/radio_controller.dart';
+import 'radio/radio_screen.dart';
 import 'ui/game_screen.dart';
 import 'package:shared_gen/shared_gen.dart';
 
@@ -42,6 +44,9 @@ Future<void> main() async {
   unawaited(appIcon.load());
   // Camera view (specs/camera.md): a device setting, read before the first game starts.
   await cameraViews.load();
+  // Car radio (specs/radio.md): a device setting; the first game hands it the tuning.
+  await radio.load();
+  registerPhoneApp(PhoneAppId.radio, (context, phone) => RadioScreen(radio: radio));
   registerPhoneApp(PhoneAppId.settings, (context, phone) => SettingsScreen(icons: appIcon, camera: cameraViews));
   // Start city (specs/cities.md): no URL parameter on F, then the last city, then the first
   // bundled one (the app bundles every CityId, metro.yaml bundle_cities).
