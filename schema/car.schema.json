@@ -26,6 +26,7 @@
     "rarity": {"enum": ["common", "rare", "epic", "legendary"]},
     "tuning_slots": {"type": "array", "items": {"enum": ["engine", "tyres", "brakes", "weight", "drift"]}},
     "paint": {"type": "string", "pattern": "^[a-z0-9_]+$", "description": "Key in design/tokens.json color.carPaint (body colour, tinted at runtime)."},
+    "drivetrain": {"enum": ["rwd", "fwd", "awd"], "description": "Driven axle (specs/drive.md v6 \"Pohon\"): rear, front or all-wheel drive. Missing only for micro vehicles (no drivetrain model)."},
     "hop": {"type": "object", "required": ["charges"], "additionalProperties": false, "description": "Air-tank hop over traffic (specs/hop.md).",
       "properties": {"charges": {"type": "integer", "minimum": 1}}}
   }

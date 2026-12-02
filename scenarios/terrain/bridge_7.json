@@ -9,23 +9,23 @@
   ],
   "expect": {
     "v_at_m100_mps": {
-      "value": 14.063,
+      "value": 14.09,
       "tol": 0.05
     },
     "v_at_0_mps": {
-      "value": 14.023,
+      "value": 14.085,
       "tol": 0.05
     },
     "v_at_100_mps": {
-      "value": 13.999,
+      "value": 14.137,
       "tol": 0.05
     },
     "v_at_200_mps": {
-      "value": 14.034,
+      "value": 14.137,
       "tol": 0.05
     },
     "v_at_300_mps": {
-      "value": 14.009,
+      "value": 14.012,
       "tol": 0.05
     }
   }

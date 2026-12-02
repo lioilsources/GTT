@@ -30,6 +30,8 @@ export interface CarSpec {
   tuning_slots: ('engine' | 'tyres' | 'brakes' | 'weight' | 'drift')[];
   /** Key in design/tokens.json color.carPaint (body colour, tinted at runtime). */
   paint: string;
+  /** Driven axle (specs/drive.md v6 "Pohon"): rear, front or all-wheel drive. Missing only for micro vehicles (no drivetrain model). */
+  drivetrain?: 'rwd' | 'fwd' | 'awd';
   /** Air-tank hop over traffic (specs/hop.md). */
   hop?: Record<string, unknown>;
 }

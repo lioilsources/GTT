@@ -1079,6 +1079,11 @@ export class TuningDrive {
    * spins the tail round a pivot at the front until the handbrake or the steer is let go.
    */
   readonly donut: TuningDriveDonut;
+  /**
+   * Drivetrain (specs/drive.md v6 "Pohon"): the engine force on the driven axle, load transfer and
+   * the friction circle of the driven tyres. Cars without `drivetrain` (micro) keep the v5 model.
+   */
+  readonly drivetrain: TuningDriveDrivetrain;
 
   constructor(r: R) {
     this.stepHz = r.i('step_hz');
@@ -1115,6 +1120,7 @@ export class TuningDrive {
     this.buildingRestitution = r.d('building_restitution');
     this.uturn = new TuningDriveUturn(r.sub('uturn'));
     this.donut = new TuningDriveDonut(r.sub('donut'));
+    this.drivetrain = new TuningDriveDrivetrain(r.sub('drivetrain'));
   }
 
   toJson(): Record<string, unknown> {
@@ -1153,6 +1159,7 @@ export class TuningDrive {
       building_restitution: this.buildingRestitution,
       uturn: this.uturn.toJson(),
       donut: this.donut.toJson(),
+      drivetrain: this.drivetrain.toJson(),
     };
   }
 }
@@ -1276,6 +1283,183 @@ export class TuningDriveDonut {
       exit_mps: this.exitMps,
       lap_mrad: this.lapMrad,
       toast_s: this.toastS,
+    };
+  }
+}
+
+/**
+ * Drivetrain (specs/drive.md v6 "Pohon"): the engine force on the driven axle, load transfer and
+ * the friction circle of the driven tyres. Cars without `drivetrain` (micro) keep the v5 model.
+ */
+export class TuningDriveDrivetrain {
+  /** axle load shift per m/s² of longitudinal acceleration (+ = to the rear) */
+  loadTransfer: number;
+  /** cap of the shift (front 0.75…1.25 of its static load) */
+  loadMax: number;
+  /** a driven axle keeps at least this fraction of its lateral grip */
+  minLateral: number;
+  /** auto-throttle (no boost, no throttle key) uses this fraction of the circle */
+  cruiseUse: number;
+  /** the power yaw stops pushing past this slip angle into the turn */
+  powerYawMaxSlipRad: number;
+  readonly rwd: TuningDriveDrivetrainRwd;
+  readonly fwd: TuningDriveDrivetrainFwd;
+  readonly awd: TuningDriveDrivetrainAwd;
+
+  constructor(r: R) {
+    this.loadTransfer = r.d('load_transfer');
+    this.loadMax = r.d('load_max');
+    this.minLateral = r.d('min_lateral');
+    this.cruiseUse = r.d('cruise_use');
+    this.powerYawMaxSlipRad = r.d('power_yaw_max_slip_rad');
+    this.rwd = new TuningDriveDrivetrainRwd(r.sub('rwd'));
+    this.fwd = new TuningDriveDrivetrainFwd(r.sub('fwd'));
+    this.awd = new TuningDriveDrivetrainAwd(r.sub('awd'));
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      load_transfer: this.loadTransfer,
+      load_max: this.loadMax,
+      min_lateral: this.minLateral,
+      cruise_use: this.cruiseUse,
+      power_yaw_max_slip_rad: this.powerYawMaxSlipRad,
+      rwd: this.rwd.toJson(),
+      fwd: this.fwd.toJson(),
+      awd: this.awd.toJson(),
+    };
+  }
+}
+
+export class TuningDriveDrivetrainRwd {
+  /** fraction of the engine force on the front axle (along the front wheels) */
+  frontShare: number;
+  /** full throttle uses this fraction of an axle's grip (× its share of the force) */
+  traction: number;
+  /** rad/s² at handbrake_yaw_ref_mps with full throttle and full steer (wheelspin kicks the tail) */
+  powerYaw: number;
+  /** × handbrake_yaw */
+  handbrakeYaw: number;
+  /** replaces drive.countersteer_gain */
+  countersteerGain: number;
+  /** replaces drive.countersteer_max_input (1.0 = also at full lock) */
+  countersteerMaxInput: number;
+  /** × uturn.time_s */
+  uturnTime: number;
+  /** × donut.yaw_rad_s */
+  donutYaw: number;
+  /** replaces donut.boost_yaw */
+  donutBoostYaw: number;
+  /** boost keeps the donut going without the handbrake */
+  donutThrottleHold: boolean;
+
+  constructor(r: R) {
+    this.frontShare = r.d('front_share');
+    this.traction = r.d('traction');
+    this.powerYaw = r.d('power_yaw');
+    this.handbrakeYaw = r.d('handbrake_yaw');
+    this.countersteerGain = r.d('countersteer_gain');
+    this.countersteerMaxInput = r.d('countersteer_max_input');
+    this.uturnTime = r.d('uturn_time');
+    this.donutYaw = r.d('donut_yaw');
+    this.donutBoostYaw = r.d('donut_boost_yaw');
+    this.donutThrottleHold = r.b('donut_throttle_hold');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      front_share: this.frontShare,
+      traction: this.traction,
+      power_yaw: this.powerYaw,
+      handbrake_yaw: this.handbrakeYaw,
+      countersteer_gain: this.countersteerGain,
+      countersteer_max_input: this.countersteerMaxInput,
+      uturn_time: this.uturnTime,
+      donut_yaw: this.donutYaw,
+      donut_boost_yaw: this.donutBoostYaw,
+      donut_throttle_hold: this.donutThrottleHold,
+    };
+  }
+}
+
+export class TuningDriveDrivetrainFwd {
+  frontShare: number;
+  traction: number;
+  powerYaw: number;
+  handbrakeYaw: number;
+  countersteerGain: number;
+  countersteerMaxInput: number;
+  uturnTime: number;
+  donutYaw: number;
+  donutBoostYaw: number;
+  donutThrottleHold: boolean;
+
+  constructor(r: R) {
+    this.frontShare = r.d('front_share');
+    this.traction = r.d('traction');
+    this.powerYaw = r.d('power_yaw');
+    this.handbrakeYaw = r.d('handbrake_yaw');
+    this.countersteerGain = r.d('countersteer_gain');
+    this.countersteerMaxInput = r.d('countersteer_max_input');
+    this.uturnTime = r.d('uturn_time');
+    this.donutYaw = r.d('donut_yaw');
+    this.donutBoostYaw = r.d('donut_boost_yaw');
+    this.donutThrottleHold = r.b('donut_throttle_hold');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      front_share: this.frontShare,
+      traction: this.traction,
+      power_yaw: this.powerYaw,
+      handbrake_yaw: this.handbrakeYaw,
+      countersteer_gain: this.countersteerGain,
+      countersteer_max_input: this.countersteerMaxInput,
+      uturn_time: this.uturnTime,
+      donut_yaw: this.donutYaw,
+      donut_boost_yaw: this.donutBoostYaw,
+      donut_throttle_hold: this.donutThrottleHold,
+    };
+  }
+}
+
+export class TuningDriveDrivetrainAwd {
+  frontShare: number;
+  traction: number;
+  powerYaw: number;
+  handbrakeYaw: number;
+  countersteerGain: number;
+  countersteerMaxInput: number;
+  uturnTime: number;
+  donutYaw: number;
+  donutBoostYaw: number;
+  donutThrottleHold: boolean;
+
+  constructor(r: R) {
+    this.frontShare = r.d('front_share');
+    this.traction = r.d('traction');
+    this.powerYaw = r.d('power_yaw');
+    this.handbrakeYaw = r.d('handbrake_yaw');
+    this.countersteerGain = r.d('countersteer_gain');
+    this.countersteerMaxInput = r.d('countersteer_max_input');
+    this.uturnTime = r.d('uturn_time');
+    this.donutYaw = r.d('donut_yaw');
+    this.donutBoostYaw = r.d('donut_boost_yaw');
+    this.donutThrottleHold = r.b('donut_throttle_hold');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      front_share: this.frontShare,
+      traction: this.traction,
+      power_yaw: this.powerYaw,
+      handbrake_yaw: this.handbrakeYaw,
+      countersteer_gain: this.countersteerGain,
+      countersteer_max_input: this.countersteerMaxInput,
+      uturn_time: this.uturnTime,
+      donut_yaw: this.donutYaw,
+      donut_boost_yaw: this.donutBoostYaw,
+      donut_throttle_hold: this.donutThrottleHold,
     };
   }
 }
