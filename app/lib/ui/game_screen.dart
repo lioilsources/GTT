@@ -53,6 +53,8 @@ import '../sprint/sprint_hud.dart';
 import '../taxi/taxi_controller.dart';
 import '../taxi/taxi_hud.dart';
 import '../travel/fast_travel.dart';
+import '../radio/radio_controller.dart';
+import '../radio/radio_screen.dart';
 import '../weather/weather_controller.dart';
 import '../weather/weather_layer.dart';
 import '../travel/fast_travel_layer.dart';
@@ -118,6 +120,9 @@ class _GameScreenState extends State<GameScreen> {
   late final LoadProgress _progress = LoadProgress(onChange: (p) => _loadPct.value = p);
   late final IntroStore _intro = widget.intro ?? FileIntroStore();
   IntroGate? _introGate;
+  // Car radio (specs/radio.md): play / duck / pause from this game's overlays and phone app.
+  VoidCallback? _radioSync;
+  MetropoleGame? _radioGame;
 
   @override
   void initState() {
@@ -136,6 +141,10 @@ class _GameScreenState extends State<GameScreen> {
   @override
   void dispose() {
     cameraViews.removeListener(_applyCamera);
+    if (_radioSync case final f?) {
+      _radioGame?.pauseOverlays.removeListener(f);
+      _phone?.removeListener(f);
+    }
     // A game that never reached the GameWidget (still loading) is released when it arrives; a shown
     // one is released by the GameWidget (onRemove: streamer, police, physics).
     if (!_shown) _game.then((g) => g.onRemove(), onError: (_) {});
@@ -307,6 +316,17 @@ class _GameScreenState extends State<GameScreen> {
           final phone = _phone ??= PhoneController(game)
             ..onTravel = _travel
             ..passportPercent = ((c) => _passportPercent(game, c));
+          if (_radioSync == null) {
+            radio.attach(game.tuning.radio);
+            final sync = _radioSync = () => radio.setContext(
+              [for (final o in game.pauseOverlays.open) o.name],
+              phone.isOpen ? phone.app?.name : null,
+            );
+            _radioGame = game;
+            game.pauseOverlays.addListener(sync);
+            phone.addListener(sync);
+            sync();
+          }
           // Wall slide and rescue (specs/flow.md, F-069): the road move faces along the GPS route, the
           // phone home screen (the pause menu) has "Na silnici", the debug build logs stuck events.
           // Boost hint (specs/controls.md v2): toast for the active scheme, count kept on the device.
@@ -431,6 +451,7 @@ class _GameScreenState extends State<GameScreen> {
                 game: game,
                 scheme: _scheme,
                 camera: cameraViews,
+                radioButton: RadioButton(radio: radio),
                 onNight: () => setState(() => game.setNight(!game.night)),
                 onPhone: phone.toggle,
                 onCarAction: (a) async {
@@ -476,6 +497,7 @@ class _GameScreenState extends State<GameScreen> {
               PhotoLayer(photo: photo),
               ShopsLayer(shops: shops),
               WeatherLayer(weather: weather),
+              Positioned(top: 120, left: 0, right: 0, child: RadioToast(radio: radio)),
               PassportOverlay(
                 events: game.passportEvent,
                 seconds: game.tuning.passport.postcardS,
