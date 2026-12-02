@@ -376,7 +376,7 @@ async function main(): Promise<void> {
   // "Skok" over traffic (specs/hop.md): HUD button and key J.
   const hopHud = new HopHud(drive, t, $('hud'), tuning.nav.toastS);
   // Quick 180 label (specs/drive.md v3 "HUD").
-  const uturnHud = new UturnHud(drive, t, $('hud'), tuning.drive.uturn.toastS);
+  const uturnHud = new UturnHud(drive, t, $('hud'), tuning.drive.uturn.toastS, tuning.drive.donut.toastS);
   window.addEventListener('keydown', (e) => {
     if (e.code === 'KeyJ' && !e.repeat && !pilot) hopHud.press();
     // Key C: the next camera view (specs/camera.md), not while typing (Spolu name).

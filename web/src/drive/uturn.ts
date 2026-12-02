@@ -3,9 +3,9 @@ import type { TuningDrive } from '../gen/tuning';
 import { IllegalAction, type Rules, type RulesResult } from '../minigames/rules';
 
 /**
- * Quick 180 (J-turn) gate, specs/drive.md v3 "Brána otočky" (P0, vector module `drive`): decides
- * from integer inputs, one action per fixed drive step, when the spin starts, ends or is called
- * off. The spin itself is physics (Car.drive, step 3b, P1).
+ * Quick 180 (J-turn) and donut gate, specs/drive.md v5 "Brána otočky a donutu" (P0, vector module
+ * `drive`): decides from integer inputs, one action per fixed drive step, when the spin or the donut
+ * starts, ends or is called off. The motion itself is physics (Car.drive, steps 3b and 3c, P1).
  */
 export interface UturnConfig {
   minSpeedCms: number;
@@ -14,10 +14,14 @@ export interface UturnConfig {
   maxSteps: number;
   turnMrad: number;
   cooldownSteps: number;
+  /** v5 donut. */
+  donutMaxCms: number;
+  donutSteerPm: number;
+  lapMrad: number;
 }
 
-export type UturnPhase = 'drive' | 'spin';
-export type UturnLast = '' | 'start' | 'turn' | 'abort';
+export type UturnPhase = 'drive' | 'spin' | 'donut';
+export type UturnLast = '' | 'start' | 'turn' | 'abort' | 'donut' | 'lap' | 'donutEnd';
 
 export interface UturnState {
   phase: UturnPhase;
@@ -28,6 +32,9 @@ export interface UturnState {
   cool: number;
   turns: number;
   aborts: number;
+  donuts: number;
+  lap: number;
+  laps: number;
   last: UturnLast;
 }
 
@@ -51,11 +58,14 @@ export function uturnConfig(t: TuningDrive): UturnConfig {
     maxSteps: steps(u.maxS),
     turnMrad: u.turnMrad,
     cooldownSteps: steps(u.cooldownS),
+    donutMaxCms: Math.round(t.donut.maxMps * 100),
+    donutSteerPm: Math.round(t.donut.minSteer * 1000),
+    lapMrad: t.donut.lapMrad,
   };
 }
 
 export function uturnInit(): UturnState {
-  return { phase: 'drive', hb: false, held: 0, dir: 0, spin: 0, cool: 0, turns: 0, aborts: 0, last: '' };
+  return { phase: 'drive', hb: false, held: 0, dir: 0, spin: 0, cool: 0, turns: 0, aborts: 0, donuts: 0, lap: 0, laps: 0, last: '' };
 }
 
 const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
@@ -72,6 +82,34 @@ export function uturnStep(c: UturnConfig, s: UturnState, a: UturnAction): UturnS
       s.dir = a.steerPm > 0 ? -1 : 1;
       s.spin = 0;
       s.last = 'start';
+    } else if (a.handbrake && s.cool === 0 && Math.abs(a.speedCms) <= c.donutMaxCms && Math.abs(a.steerPm) >= c.donutSteerPm) {
+      // v5 donut: slow or standing, handbrake + full lock.
+      s.phase = 'donut';
+      s.dir = a.steerPm > 0 ? -1 : 1;
+      s.lap = 0;
+      s.donuts++;
+      s.last = 'donut';
+    }
+    return s;
+  }
+  if (s.phase === 'donut') {
+    if (a.hit) {
+      s.phase = 'drive';
+      s.dir = 0;
+      s.last = 'abort';
+      s.aborts++;
+      s.cool = c.cooldownSteps;
+    } else if (!a.handbrake || Math.abs(a.steerPm) < c.donutSteerPm) {
+      s.phase = 'drive';
+      s.dir = 0;
+      s.last = 'donutEnd';
+    } else {
+      s.dir = a.steerPm > 0 ? -1 : 1;
+      if (a.rotMrad >= (s.lap + 1) * c.lapMrad) {
+        s.lap++;
+        s.laps++;
+        s.last = 'lap';
+      }
     }
     return s;
   }
@@ -94,7 +132,7 @@ export function uturnStep(c: UturnConfig, s: UturnState, a: UturnAction): UturnS
 
 export class UturnRules implements Rules<UturnState, UturnAction, RulesResult, UturnConfig> {
   readonly id = 'drive';
-  readonly specVersion = 4;
+  readonly specVersion = 5;
   private cfg: UturnConfig | null = null;
 
   get config(): UturnConfig {
