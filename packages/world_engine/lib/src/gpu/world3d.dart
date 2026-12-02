@@ -1,0 +1,354 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart' show debugPrint;
+import 'package:flutter_gpu/gpu.dart' as gpu;
+import 'package:vector_math/vector_math.dart' as vm;
+
+import '../view3d.dart';
+import 'mesh3.dart';
+import 'scene3d.dart' show GroundStack, groundSlots;
+
+/// The 3D views of client F (specs/camera.md v2 "Klient F (3D)"): Flutter GPU draws the world with
+/// a depth buffer into a texture that the game draws under the HUD. [World3D.load] returns null
+/// where Flutter GPU or the shader bundle is not available (the game then stays top-down).
+class World3D {
+  World3D._(this._ctx, this._world, this._decal);
+
+  static const shaderBundle = 'packages/world_engine/assets/gpu/world.shaderbundle';
+
+  /// Depth bias per ground layer, a fraction of the distance to the eye (scene3d.dart GroundLayer).
+  static const double layerBias = 0.00015;
+
+  static Future<World3D?> load() async {
+    try {
+      final ctx = gpu.gpuContext;
+      final lib = await gpu.ShaderLibrary.fromAsset(shaderBundle);
+      if (lib == null) return null;
+      final wv = lib['WorldVertex'], wf = lib['WorldFragment'], dv = lib['DecalVertex'], df = lib['DecalFragment'];
+      if (wv == null || wf == null || dv == null || df == null) return null;
+      return World3D._(ctx, ctx.createRenderPipeline(wv, wf), ctx.createRenderPipeline(dv, df));
+    } catch (e) {
+      debugPrint('World3D: no Flutter GPU ($e); 3D views off');
+      return null;
+    }
+  }
+
+  final gpu.GpuContext _ctx;
+  final gpu.RenderPipeline _world;
+  final gpu.RenderPipeline _decal;
+  late final gpu.HostBuffer _host = _ctx.createHostBuffer();
+  gpu.GpuImageSurface? _surface;
+  gpu.Texture? _depth;
+  gpu.Texture? _msaa;
+
+  /// Uploads a static mesh (a chunk's ground or buildings).
+  GpuMesh upload(Mesh3 m) => GpuMesh._(
+    _ctx.createDeviceBufferWithCopy(ByteData.sublistView(m.vertices)),
+    _ctx.createDeviceBufferWithCopy(ByteData.sublistView(m.indices)),
+    m.indexCount,
+  );
+
+  /// Uploads a chunk's ground stack (one buffer, drawn slot by slot).
+  GpuStack uploadStack(GroundStack st) => GpuStack._(upload(st.mesh), st.start, st.count);
+
+  /// The decal texture of a top-down picture (ground marks); null if it cannot be wrapped.
+  gpu.Texture? texture(ui.Image image) {
+    try {
+      return gpu.Texture.fromImage(_ctx, image);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  void _ensureTargets(int w, int h) {
+    final s = _surface;
+    if (s != null && s.width == w && s.height == h) return;
+    _surface = _createSurface(w, h);
+    final msaa = _ctx.doesSupportOffscreenMSAA;
+    _msaa = msaa
+        ? _ctx.createTexture(gpu.StorageMode.deviceTransient, w, h, format: _surface!.format, sampleCount: 4,
+            enableShaderReadUsage: false)
+        : null;
+    _depth = _ctx.createTexture(
+      gpu.StorageMode.deviceTransient,
+      w,
+      h,
+      format: _ctx.defaultDepthStencilFormat,
+      sampleCount: msaa ? 4 : 1,
+      enableShaderReadUsage: false,
+    );
+  }
+
+  /// An image surface in the context's colour format, else plain 8-bit RGBA / BGRA (a wide-gamut
+  /// default is not a surface format).
+  gpu.GpuImageSurface _createSurface(int w, int h) {
+    Object? err;
+    for (final f in [null, gpu.PixelFormat.r8g8b8a8UNormInt, gpu.PixelFormat.b8g8r8a8UNormInt]) {
+      try {
+        return _ctx.createImageSurface(w, h, format: f);
+      } catch (e) {
+        err = e;
+      }
+    }
+    throw err!;
+  }
+
+  /// Draws one frame into a [pxW] × [pxH] image (clear: transparent, so the sky shows through).
+  ui.Image? draw(Frame3 f, int pxW, int pxH) {
+    _ensureTargets(pxW, pxH);
+    final surface = _surface!;
+    final frame = surface.acquireNextFrame();
+    final cb = _ctx.createCommandBuffer();
+    final msaa = _msaa;
+    final color = msaa == null
+        ? gpu.ColorAttachment(texture: frame.colorTexture, clearValue: _zero)
+        : gpu.ColorAttachment(
+            texture: msaa,
+            resolveTexture: frame.colorTexture,
+            storeAction: gpu.StoreAction.multisampleResolve,
+            clearValue: _zero,
+          );
+    final pass = cb.createRenderPass(
+      gpu.RenderTarget.singleColor(
+        color,
+        depthStencilAttachment: gpu.DepthStencilAttachment(texture: _depth!, depthClearValue: 1.0),
+      ),
+    );
+    final v = f.view;
+    final vert = Float32List(20)..setRange(0, 16, v.m);
+    vert[16] = v.pose.eye.x;
+    vert[17] = v.pose.eye.y;
+    vert[18] = v.pose.eye.z;
+    vert[19] = layerBias;
+    final vu = _host.emplace(ByteData.sublistView(vert));
+    gpu.BufferView fragOf({required bool fade, double clipR = 0, (double, double, double, double)? mask}) {
+      final d = Float32List(20);
+      d[0] = f.fogColor.r;
+      d[1] = f.fogColor.g;
+      d[2] = f.fogColor.b;
+      d[3] = 1;
+      d[4] = f.fogStart;
+      d[5] = f.fogEnd;
+      d[6] = clipR;
+      d[7] = fade ? 1 : 0;
+      d[8] = f.car.x;
+      d[9] = f.car.y;
+      d[10] = f.car.z;
+      d[12] = v.pose.eye.x;
+      d[13] = v.pose.eye.y;
+      d[14] = v.pose.eye.z;
+      final (mx0, my0, mx1, my1) = mask ?? (1.0, 0.0, 0.0, 0.0);
+      d[16] = mx0;
+      d[17] = my0;
+      d[18] = mx1;
+      d[19] = my1;
+      return _host.emplace(ByteData.sublistView(d));
+    }
+
+    final plain = fragOf(fade: false, clipR: f.clipR);
+    final faded = f.fade ? fragOf(fade: true, clipR: f.clipR) : plain;
+    final vSlot = _world.vertexShader.getUniformSlot('VertInfo');
+    final fSlot = _world.fragmentShader.getUniformSlot('FragInfo');
+    final tSlot = _world.fragmentShader.getUniformSlot('facade');
+    final facade = f.facade;
+    final sampler = gpu.SamplerOptions(
+      minFilter: gpu.MinMagFilter.linear,
+      magFilter: gpu.MinMagFilter.linear,
+      widthAddressMode: gpu.SamplerAddressMode.repeat,
+      heightAddressMode: gpu.SamplerAddressMode.repeat,
+    );
+
+    void setup({bool write = true}) {
+      // Bindings persist across draws: a texture bound for another shader would stay bound.
+      pass.clearBindings();
+      pass.bindPipeline(_world);
+      pass.setDepthWriteEnable(write);
+      pass.setDepthCompareOperation(gpu.CompareFunction.lessEqual);
+      pass.setCullMode(gpu.CullMode.none);
+      pass.setColorBlendEnable(true);
+      pass.setColorBlendEquation(gpu.ColorBlendEquation());
+    }
+
+    void drawMesh(gpu.BufferView vb, gpu.BufferView ib, int count, gpu.BufferView frag, {bool write = true}) {
+      if (count == 0) return;
+      setup(write: write);
+      pass.bindVertexBuffer(vb);
+      pass.bindIndexBuffer(ib, gpu.IndexType.int32);
+      pass.bindUniform(vSlot, vu);
+      pass.bindUniform(fSlot, frag);
+      pass.bindTexture(tSlot, facade, sampler: sampler);
+      pass.drawIndexed(count);
+    }
+
+    void drawStatic(GpuMesh m, gpu.BufferView frag) => drawMesh(m._vView, m._iView, m.count, frag);
+
+    void drawDynamic(Mesh3 m, gpu.BufferView frag) {
+      if (m.isEmpty) return;
+      drawMesh(
+        _host.emplace(ByteData.sublistView(m.vertices)),
+        _host.emplace(ByteData.sublistView(m.indices)),
+        m.indexCount,
+        frag,
+      );
+    }
+
+    var calls = 0, tris = 0;
+    for (final m in f.ground) {
+      drawStatic(m, plain);
+      calls++;
+      tris += m.count ~/ 3;
+    }
+    // The ground stack in the top view's paint order, slot by slot across the chunks, on the
+    // terrain's depth without writing it.
+    for (var slot = 0; slot < groundSlots; slot++) {
+      for (final st in f.stacks) {
+        final n = st.count[slot];
+        if (n == 0) continue;
+        final ib = st.mesh._iView;
+        drawMesh(
+          st.mesh._vView,
+          gpu.BufferView(ib.buffer, offsetInBytes: st.start[slot] * 4, lengthInBytes: n * 4),
+          n,
+          plain,
+          write: false,
+        );
+        calls++;
+        tris += n ~/ 3;
+      }
+    }
+    for (final m in f.bridges) {
+      drawStatic(m, plain);
+      calls++;
+      tris += m.count ~/ 3;
+    }
+    for (final m in f.buildings) {
+      drawStatic(m, faded);
+      calls++;
+      tris += m.count ~/ 3;
+    }
+    final ringFrag = f.ring.isEmpty ? plain : fragOf(fade: false, mask: f.ringMask);
+    for (final m in f.ring) {
+      drawStatic(m, ringFrag);
+      calls++;
+      tris += m.count ~/ 3;
+    }
+    drawDynamic(f.trees, faded);
+    drawDynamic(f.dynamic, plain);
+    calls += 2;
+    tris += (f.trees.indexCount + f.dynamic.indexCount) ~/ 3;
+    // Ground marks: the top-down texture over the ground, depth tested, not written.
+    final decal = f.decal;
+    if (decal != null && decal.indices.isNotEmpty) {
+      pass.clearBindings();
+      pass.bindPipeline(_decal);
+      pass.setDepthWriteEnable(false);
+      pass.setDepthCompareOperation(gpu.CompareFunction.lessEqual);
+      pass.setCullMode(gpu.CullMode.none);
+      pass.setColorBlendEnable(true);
+      pass.setColorBlendEquation(gpu.ColorBlendEquation());
+      final dvert = Float32List(20)..setRange(0, 16, v.m);
+      dvert[16] = v.pose.eye.x;
+      dvert[17] = v.pose.eye.y;
+      dvert[18] = v.pose.eye.z;
+      dvert[19] = 13.5 * layerBias;
+      pass.bindVertexBuffer(_host.emplace(ByteData.sublistView(decal.mesh)));
+      pass.bindIndexBuffer(_host.emplace(ByteData.sublistView(decal.indices)), gpu.IndexType.int32);
+      pass.bindUniform(_decal.vertexShader.getUniformSlot('VertInfo'), _host.emplace(ByteData.sublistView(dvert)));
+      pass.bindTexture(
+        _decal.fragmentShader.getUniformSlot('marks'),
+        decal.texture,
+        sampler: gpu.SamplerOptions(minFilter: gpu.MinMagFilter.linear, magFilter: gpu.MinMagFilter.linear),
+      );
+      pass.drawIndexed(decal.indices.length);
+      calls++;
+    }
+    frame.present(cb);
+    cb.submit();
+    _host.reset();
+    stats
+      ..drawCalls = calls
+      ..triangles = tris;
+    return surface.currentImage;
+  }
+
+  final stats = Stats3();
+  static final _zero = vm.Vector4.zero();
+}
+
+class Stats3 {
+  int drawCalls = 0;
+  int triangles = 0;
+}
+
+/// A static mesh on the GPU.
+class GpuMesh {
+  GpuMesh._(gpu.DeviceBuffer v, gpu.DeviceBuffer i, this.count)
+    : _vView = gpu.BufferView(v, offsetInBytes: 0, lengthInBytes: v.sizeInBytes),
+      _iView = gpu.BufferView(i, offsetInBytes: 0, lengthInBytes: i.sizeInBytes);
+  final gpu.BufferView _vView;
+  final gpu.BufferView _iView;
+  final int count;
+}
+
+/// A chunk's ground stack on the GPU.
+class GpuStack {
+  GpuStack._(this.mesh, this.start, this.count);
+  final GpuMesh mesh;
+  final List<int> start;
+  final List<int> count;
+}
+
+/// The ground marks texture and its draped grid (x, y, z, u, v per vertex).
+class Decal3 {
+  Decal3(this.texture, this.mesh, this.indices);
+  final gpu.Texture texture;
+  final Float32List mesh;
+  final Uint32List indices;
+}
+
+/// Everything one 3D frame draws.
+class Frame3 {
+  Frame3({
+    required this.view,
+    required this.car,
+    required this.facade,
+    required this.fogColor,
+    this.fogStart = fogStartM,
+    this.fogEnd = fogEndM,
+    this.clipR = 0,
+    this.fade = false,
+    this.ground = const [],
+    this.stacks = const [],
+    this.bridges = const [],
+    this.buildings = const [],
+    this.ring = const [],
+    this.ringMask,
+    required this.trees,
+    required this.dynamic,
+    this.decal,
+  });
+
+  final View3 view;
+  final P3 car;
+
+  /// The facade texture (day or night, textures.dart): windows on walls, white elsewhere.
+  final gpu.Texture facade;
+  final ui.Color fogColor;
+  final double fogStart;
+  final double fogEnd;
+  final double clipR;
+  final bool fade;
+  /// Terrain (with depth), then the ground stacks (painter order), then bridges (with depth).
+  final List<GpuMesh> ground;
+  final List<GpuStack> stacks;
+  final List<GpuMesh> bridges;
+  final List<GpuMesh> buildings;
+  final List<GpuMesh> ring;
+
+  /// The rectangle drawn near (x0, y0, x1, y1): the ring is not drawn there.
+  final (double, double, double, double)? ringMask;
+  final Mesh3 trees;
+  final Mesh3 dynamic;
+  final Decal3? decal;
+}
