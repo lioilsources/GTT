@@ -159,6 +159,12 @@ flutter:
     - assets/shared/assets/garage/decals/
     - assets/shared/assets/garage/wheels/
     - assets/shared/assets/ui/
+    # Radio host breaks (specs/radiotalk.md): spoken clips per language and talk.json.
+    - assets/shared/assets/radio/
+    - assets/shared/assets/radio/cs/
+    - assets/shared/assets/radio/en/
+    - assets/shared/assets/radio/ja/
+    - assets/shared/assets/radio/ru/
     # App icon previews for the Settings picker (specs/appicon.md): the whole icons only.
     - assets/shared/assets/ui/app_icon/day.png
     - assets/shared/assets/ui/app_icon/night.png

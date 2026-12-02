@@ -2,7 +2,11 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:mg_api/mg_api.dart' show artAssetRoot;
 import 'package:flutter/widgets.dart' show AppLifecycleListener, AppLifecycleState;
 import 'package:path_provider/path_provider.dart';
 import 'package:radio_core/radio_core.dart';
@@ -23,6 +27,14 @@ class RadioController extends ChangeNotifier {
   RadioDevice? _device;
   bool _ready = false;
   StreamSubscription<Object?>? _systemSub;
+  StreamSubscription<int>? _songSub;
+  // Host breaks (specs/radiotalk.md): the session of the current city, a break playing.
+  TalkSession? _talk;
+  bool _talking = false;
+  String? _city;
+
+  /// Reads assets/radio/talk.json (tests inject one).
+  Future<String> Function() talkManifest = () => rootBundle.loadString('${artAssetRoot}radio/talk.json');
   AppLifecycleListener? _life;
 
   TuningRadio? _t;
@@ -101,9 +113,56 @@ class RadioController extends ChangeNotifier {
     _apply();
   }
 
+  /// The city of the running game: breaks in its language; a new city starts a new session.
+  Future<void> setCity(String cityId) async {
+    if (_city == cityId) return;
+    _city = cityId;
+    _talk = null;
+    _device?.stopSpeech();
+    final t = _t;
+    if (t == null || !t.talk.enabled) return;
+    try {
+      final c = talkCity(jsonDecode(await talkManifest()), cityId);
+      if (c != null && _city == cityId) {
+        _talk = TalkSession(c, everySongs: t.talk.everySongs, seed: math.Random().nextInt(1 << 32));
+      }
+    } catch (_) {
+      // No manifest in this build: no breaks.
+    }
+  }
+
+  void _onSong() {
+    final d = _device, t = _t, talk = _talk;
+    if (d == null || t == null || talk == null || _talking || output != RadioOutput.play) return;
+    final next = talk.song();
+    if (next == null) return;
+    _talking = true;
+    final fade = Duration(milliseconds: (t.talk.fadeS * 1000).round());
+    _apply(fade);
+    unawaited(
+      d
+          .speak(
+            ['$artAssetRoot${next.$1}', '$artAssetRoot${next.$2}'],
+            _speechGain(),
+            Duration(milliseconds: (t.talk.gapS * 1000).round()),
+            fade,
+          )
+          .then((_) {
+            _talking = false;
+            _apply(fade);
+          }),
+    );
+  }
+
+  double _speechGain() => prefs.volume * tuning.talk.gain * (output == RadioOutput.duck ? tuning.duck : 1);
+
+  /// True while a host break plays (tests, debug).
+  bool get talking => _talking;
+
   Future<void> _ensure() async {
     if (_device != null) return;
     final d = _device = _makeDevice();
+    _songSub = d.songs.listen((_) => _onSong());
     _systemSub = d.system.listen((e) {
       _interrupted = e.interrupted;
       _systemDuck = e.ducked;
@@ -121,10 +180,16 @@ class RadioController extends ChangeNotifier {
     _apply();
   }
 
-  void _apply() {
+  void _apply([Duration fade = Duration.zero]) {
     final d = _device;
     final t = _t;
     if (d == null || t == null || !_ready) return;
+    // A pause or the radio off drops a host break; a duck lowers it with the music.
+    if (_talking && output != RadioOutput.play && output != RadioOutput.duck) {
+      d.stopSpeech();
+    } else if (_talking) {
+      d.speechVolume(_speechGain());
+    }
     final idx = math.max(0, ids.indexOf(prefs.station));
     if (prefs.on && idx != _tuned) {
       d.tune(idx);
@@ -136,9 +201,9 @@ class RadioController extends ChangeNotifier {
       d.run(o == RadioOutput.play || o == RadioOutput.duck, fade);
       _applied = o;
     }
-    final v = o == RadioOutput.duck ? prefs.volume * t.duck : prefs.volume;
+    final v = (o == RadioOutput.duck ? prefs.volume * t.duck : prefs.volume) * (_talking ? t.talk.duck : 1);
     if (v != _appliedVolume) {
-      d.volume(v);
+      d.volume(v, fade);
       _appliedVolume = v;
     }
   }
@@ -166,6 +231,7 @@ class RadioController extends ChangeNotifier {
   void dispose() {
     _life?.dispose();
     unawaited(_systemSub?.cancel());
+    unawaited(_songSub?.cancel());
     unawaited(_device?.dispose());
     super.dispose();
   }

@@ -18,8 +18,19 @@ abstract class RadioDevice {
   Future<bool> start(List<RadioStation> stations, RadioMix mix, int seed, double bufferS);
   void tune(int station);
 
-  /// Volume 0..1 at once (duck and the slider need no buffer latency).
-  void volume(double v);
+  /// Volume 0..1 at once (duck and the slider need no buffer latency), or ramped over [fade].
+  void volume(double v, [Duration fade = Duration.zero]);
+
+  /// Songs started on the tuned station (specs/radiotalk.md), a running count.
+  Stream<int> get songs;
+
+  /// Plays the asset clips one after another with [gap] between them at volume [gain];
+  /// completes true when they ended, false when stopped or a clip failed to load.
+  Future<bool> speak(List<String> assets, double gain, Duration gap, Duration delay);
+
+  /// Stops a running [speak] at once (completes it with false).
+  void stopSpeech();
+  void speechVolume(double gain);
 
   /// Pause fades out in [fade] and stops consuming (the sequencer stands); resume fades in.
   void run(bool on, Duration fade);
@@ -54,6 +65,7 @@ void _synthMain(_FeedConfig c) {
     if (m is String && m.startsWith('tune:')) {
       synth.tune(int.parse(m.substring(5)));
     } else if (m is int) {
+      final songs = synth.songs;
       final out = Float32List(_chunk * 2 * m);
       for (var k = 0; k < m; k++) {
         synth.render(l, r, _chunk);
@@ -64,6 +76,7 @@ void _synthMain(_FeedConfig c) {
         }
       }
       c.reply.send(TransferableTypedData.fromList([out]));
+      if (synth.songs != songs) c.reply.send(synth.songs);
     } else if (m == 'stop') {
       port.close();
     }
@@ -82,10 +95,61 @@ class SoloudRadioDevice implements RadioDevice {
   double _volume = 1;
   bool _running = true;
   final _system = StreamController<({bool interrupted, bool ducked})>.broadcast();
+  final _songs = StreamController<int>.broadcast();
+  _Speech? _speech;
   final _subs = <StreamSubscription<Object?>>[];
 
   @override
   Stream<({bool interrupted, bool ducked})> get system => _system.stream;
+
+  @override
+  Stream<int> get songs => _songs.stream;
+
+  @override
+  Future<bool> speak(List<String> assets, double gain, Duration gap, Duration delay) async {
+    stopSpeech();
+    final so = SoLoud.instance;
+    final sp = _speech = _Speech();
+    try {
+      for (final a in assets) {
+        sp.sources.add(await so.loadAsset(a));
+      }
+    } catch (e) {
+      debugPrint('radio: speech asset ($e)');
+      await sp.release();
+      if (identical(_speech, sp)) _speech = null;
+      return false;
+    }
+    if (!identical(_speech, sp)) {
+      await sp.release();
+      return false;
+    }
+    await Future<void>.delayed(delay);
+    for (var i = 0; i < sp.sources.length && identical(_speech, sp); i++) {
+      final src = sp.sources[i];
+      sp.handle = so.play(src, volume: gain);
+      debugPrint('radio: speech ${assets[i]} (${so.getLength(src).inMilliseconds} ms)');
+      await Future<void>.delayed(so.getLength(src) + (i + 1 < sp.sources.length ? gap : Duration.zero));
+    }
+    final ok = identical(_speech, sp);
+    if (ok) _speech = null;
+    await sp.release();
+    return ok;
+  }
+
+  @override
+  void stopSpeech() {
+    final sp = _speech;
+    _speech = null;
+    final h = sp?.handle;
+    if (h != null) unawaited(SoLoud.instance.stop(h));
+  }
+
+  @override
+  void speechVolume(double gain) {
+    final h = _speech?.handle;
+    if (h != null) SoLoud.instance.setVolume(h, gain);
+  }
 
   @override
   Future<bool> start(List<RadioStation> stations, RadioMix mix, int seed, double bufferS) =>
@@ -114,6 +178,8 @@ class SoloudRadioDevice implements RadioDevice {
       reply.listen((m) {
         if (m is SendPort) {
           port.complete(m);
+        } else if (m is int) {
+          _songs.add(m);
         } else if (m is TransferableTypedData && _source != null) {
           _pending = false;
           SoLoud.instance.addAudioDataStream(_source!, m.materialize().asUint8List());
@@ -189,10 +255,15 @@ class SoloudRadioDevice implements RadioDevice {
   }
 
   @override
-  void volume(double v) {
+  void volume(double v, [Duration fade = Duration.zero]) {
     _volume = v;
     final h = _handle;
-    if (h != null && _running) SoLoud.instance.setVolume(h, v);
+    if (h == null || !_running) return;
+    if (fade > Duration.zero) {
+      SoLoud.instance.fadeVolume(h, v, fade);
+    } else {
+      SoLoud.instance.setVolume(h, v);
+    }
   }
 
   @override
@@ -213,6 +284,7 @@ class SoloudRadioDevice implements RadioDevice {
 
   @override
   Future<void> dispose() async {
+    stopSpeech();
     for (final s in _subs) {
       await s.cancel();
     }
@@ -225,5 +297,20 @@ class SoloudRadioDevice implements RadioDevice {
     _source = null;
     _handle = null;
     _starting = null;
+  }
+}
+
+/// One host break being played: its loaded clips and the voice of the current one.
+class _Speech {
+  final sources = <AudioSource>[];
+  SoundHandle? handle;
+
+  Future<void> release() async {
+    for (final s in sources) {
+      try {
+        await SoLoud.instance.disposeSource(s);
+      } catch (_) {}
+    }
+    sources.clear();
   }
 }

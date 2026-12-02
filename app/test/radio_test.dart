@@ -18,6 +18,10 @@ class FakeDevice implements RadioDevice {
   double vol = -1;
   int starts = 0;
   final _sys = StreamController<({bool interrupted, bool ducked})>.broadcast();
+  final songsCtl = StreamController<int>.broadcast();
+  final spoken = <List<String>>[];
+  Completer<bool>? speaking;
+  int stops = 0;
   void system_(bool interrupted, bool ducked) => _sys.add((interrupted: interrupted, ducked: ducked));
 
   @override
@@ -29,7 +33,23 @@ class FakeDevice implements RadioDevice {
   @override
   void tune(int station) => tunes.add(station);
   @override
-  void volume(double v) => vol = v;
+  void volume(double v, [Duration fade = Duration.zero]) => vol = v;
+  @override
+  Stream<int> get songs => songsCtl.stream;
+  @override
+  Future<bool> speak(List<String> assets, double gain, Duration gap, Duration delay) {
+    spoken.add(assets);
+    return (speaking = Completer<bool>()).future;
+  }
+
+  @override
+  void stopSpeech() {
+    stops++;
+    if (speaking?.isCompleted == false) speaking!.complete(false);
+  }
+
+  @override
+  void speechVolume(double gain) {}
   @override
   void run(bool on, Duration fade) => runs.add(on);
   @override
@@ -113,6 +133,38 @@ void main() {
     dev.system_(false, false);
     await pumpEventQueue();
     expect(c.output, RadioOutput.play);
+  });
+
+  test('host breaks: after a song a Prague joke, music ducked, pause drops it', () async {
+    final (c, dev, dir) = await make('{"on":true,"station":"techno","volume":0.8}');
+    addTearDown(() => dir.delete(recursive: true));
+    c.talkManifest = () async => File('../assets/radio/talk.json').readAsStringSync();
+    await c.setCity('prague');
+    await pumpEventQueue();
+    dev.songsCtl.add(1);
+    await pumpEventQueue();
+    expect(c.talking, isTrue);
+    expect(dev.spoken.single[0], matches(RegExp(r'^assets/shared/assets/radio/cs/i\d\.mp3$')));
+    expect(dev.spoken.single[1], matches(RegExp(r'^assets/shared/assets/radio/cs/j\d\d\.mp3$')));
+    expect(dev.vol, closeTo(0.8 * rt.talk.duck, 1e-9));
+    dev.speaking!.complete(true);
+    await pumpEventQueue();
+    expect(c.talking, isFalse);
+    expect(dev.vol, closeTo(0.8, 1e-9));
+    // A break under a pause is dropped at once.
+    for (var i = 0; i < rt.talk.everySongs; i++) {
+      dev.songsCtl.add(2 + i);
+    }
+    await pumpEventQueue();
+    expect(c.talking, isTrue);
+    c.setContext(['minigame'], null);
+    await pumpEventQueue();
+    expect(dev.stops, greaterThan(0));
+    expect(c.talking, isFalse);
+    // No break while paused.
+    dev.songsCtl.add(9);
+    await pumpEventQueue();
+    expect(dev.spoken, hasLength(2));
   });
 
   test('a broken setting file is the default', () async {
