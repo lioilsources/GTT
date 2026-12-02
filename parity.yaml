@@ -24,20 +24,20 @@
   flutter: wip
   web: wip
 - id: F-004
-  name: M0 drive physics (tyre model, handbrake, layers; v3 quick 180 step 3b)
+  name: M0 drive physics (tyre model, handbrake, layers; v3 quick 180 step 3b, v4 front pivot)
   level: P1
-  spec: specs/drive.md@3
+  spec: specs/drive.md@4
   scenarios: scenarios/drive
   lead: web
-  flutter: done
-  web: done
+  flutter: wip
+  web: wip
 - id: F-005
-  name: M0 controls A/B/C
+  name: M0 controls A/B/C (v3 handbrake button in A and B)
   level: P1
-  spec: specs/controls.md@2
+  spec: specs/controls.md@3
   lead: flutter
-  flutter: done
-  web: done
+  flutter: wip
+  web: wip
   checks: {flutter: pass, web: pass}
 - id: F-006
   name: D1 benchmark (route, autopilot, measurement)
@@ -816,13 +816,13 @@
   web: done
 
 - id: F-095
-  name: "Otočka: rychlé otočení o 180° ruční brzdou (brána P0 vectors/drive.json, rotace drive.md v3 krok 3b, HUD Otočka!) (dogfooding 2026-12)"
+  name: "Otočka: rychlé otočení o 180° ruční brzdou (brána P0 vectors/drive.json, rotace drive.md v3 krok 3b, HUD Otočka!; v4 městské tempo, čep vpředu, nápověda) (dogfooding 2026-12)"
   level: P0
-  spec: specs/drive.md@3
+  spec: specs/drive.md@4
   vectors: vectors/drive.json
   lead: web
-  flutter: done
-  web: done
+  flutter: wip
+  web: wip
 
 - id: F-096
   name: "Pohledy kamery: výš (shora širší, F i W) a z kokpitu (jen W), cyklické přepínání tlačítkem, dvěma prsty a klávesou C, volba v Nastavení a v zařízení (dogfooding 2026-12)"

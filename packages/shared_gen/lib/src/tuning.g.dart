@@ -1125,8 +1125,9 @@ class TuningDrive {
 
   double buildingRestitution;
 
-  /// Quick 180 (J-turn) combo, specs/drive.md v3 step 3b: handbrake + steer at speed spins the car
-  /// half a turn and it carries on the other way. Gate (P0) in fixed steps of drive.step_hz.
+  /// Quick 180 (J-turn) combo, specs/drive.md v4 step 3b: handbrake + steer at speed spins the car
+  /// half a turn round a pivot at the front (the tail swings out) and it carries on the other way.
+  /// Gate (P0) in fixed steps of drive.step_hz.
   final TuningDriveUturn uturn;
 
   Map<String, Object> toJson() => {
@@ -1166,8 +1167,9 @@ class TuningDrive {
       };
 }
 
-/// Quick 180 (J-turn) combo, specs/drive.md v3 step 3b: handbrake + steer at speed spins the car
-/// half a turn and it carries on the other way. Gate (P0) in fixed steps of drive.step_hz.
+/// Quick 180 (J-turn) combo, specs/drive.md v4 step 3b: handbrake + steer at speed spins the car
+/// half a turn round a pivot at the front (the tail swings out) and it carries on the other way.
+/// Gate (P0) in fixed steps of drive.step_hz.
 class TuningDriveUturn {
   TuningDriveUturn._(_R r)
       : minMps = r.d('min_mps'),
@@ -1179,15 +1181,18 @@ class TuningDriveUturn {
         abortMps = r.d('abort_mps'),
         cooldownS = r.d('cooldown_s'),
         turnMrad = r.i('turn_mrad'),
-        toastS = r.d('toast_s');
+        toastS = r.d('toast_s'),
+        pivot = r.d('pivot'),
+        hintAfterS = r.d('hint_after_s'),
+        hintMax = r.i('hint_max');
 
-  /// forward speed needed (above city cruise, so it takes a boost)
+  /// forward speed needed (v4 → 10 in the done PR, under city cruise 14)
   double minMps;
 
-  /// |steer| needed
+  /// |steer| needed (v4 → 0.5)
   double minSteer;
 
-  /// the steer may come this long after the handbrake press
+  /// the steer may come this long after the handbrake press (v4 → 0.5)
   double windowS;
 
   /// half a turn at full rate
@@ -1211,6 +1216,15 @@ class TuningDriveUturn {
   /// HUD label "Otočka!"
   double toastS;
 
+  /// v4: spin pivot ahead of the centre, in half-lengths (front axle)
+  double pivot;
+
+  /// v4: handbrake held at speed this long without a turn shows the hint
+  double hintAfterS;
+
+  /// v4: the U-turn hint shows at most this many times per device
+  int hintMax;
+
   Map<String, Object> toJson() => {
         'min_mps': minMps,
         'min_steer': minSteer,
@@ -1222,6 +1236,9 @@ class TuningDriveUturn {
         'cooldown_s': cooldownS,
         'turn_mrad': turnMrad,
         'toast_s': toastS,
+        'pivot': pivot,
+        'hint_after_s': hintAfterS,
+        'hint_max': hintMax,
       };
 }
 
