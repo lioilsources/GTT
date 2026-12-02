@@ -260,6 +260,11 @@ class MetropoleGame extends Game {
   void Function(ui.Canvas canvas)? paintWorld;
   void Function(ui.Canvas canvas, ui.Size size)? paintScreen;
 
+  /// Spolu (specs/coop.md C5): peer cars pedestrians dodge (after the player), and drawing in
+  /// world metres per road layer (peer ghosts in the layer they drive).
+  List<CarPose> Function()? pedPeers;
+  void Function(ui.Canvas canvas, int layer)? paintLayer;
+
   /// Screen-space drawing straight over the world layer (after the risograph pass), under
   /// [paintScreen], street labels and the HUD: rain and fog of specs/weather.md.
   void Function(ui.Canvas canvas, ui.Size size)? paintOverWorld;
@@ -523,7 +528,12 @@ class MetropoleGame extends Game {
     // Streaming may finish loading chunks while paused.
     streamer.update(car.x, car.y, car.heading);
     if (!_size.isEmpty && !pause) {
-      peds.update(stepDt, [CarPose.of(car)], camera.visibleRadius(_size, tuning), night: night);
+      peds.update(
+        stepDt,
+        [CarPose.of(car), ...?pedPeers?.call()],
+        camera.visibleRadius(_size, tuning),
+        night: night,
+      );
     }
 
     _frames++;
@@ -702,6 +712,7 @@ class MetropoleGame extends Game {
         }
         final tm = drive.trams;
         if (tm != null) _tramsPainter?.paintTrams(c, tm, layer, night: night, shadow: shadow);
+        paintLayer?.call(c, layer);
         final pl = playerLook?.call();
         final look = pl == null ? null : lookPaint(pl, tuning.garage, night: night, layer: car.layer);
         if (lift == null) {
