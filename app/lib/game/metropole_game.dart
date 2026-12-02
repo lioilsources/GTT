@@ -173,14 +173,11 @@ class MetropoleGame extends Game {
       data.source,
       tuning,
       onLoaded: (c) {
-        // Water, green and trees for drawing and the HUD park name (specs/nature.md).
-        if (c.data.nature case final n?) city.nature.add(n);
         drive.addChunk(c.data);
         fleet.addChunk(c.data);
         police.addChunk(c.data);
       },
       onUnloaded: (c) {
-        city.nature.remove(c.data.x, c.data.y);
         fleet.removeChunk(c.data);
         police.removeChunk(c.data);
         drive.removeChunk(c.data);
@@ -206,12 +203,22 @@ class MetropoleGame extends Game {
       ..on = city.terrain.enabled
       ..h = tuning.camera.topdown.heightM;
     mapRelief = renderer.relief;
+    // Fallen saplings are not drawn (specs/flow.md); DriveWorld fills city.nature.
+    renderer.treeHidden = drive.treeFallen;
     // Tracks are part of the city even with trams switched off (specs/trams.md).
     _applySkin();
     _tramsPainter = city.trams.isEmpty ? null : TramsPainter(city.trams, tuning.trams);
     camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
     // Every rescue move (specs/flow.md) puts the car elsewhere at once: the camera follows.
     drive.onRescue = (_) => camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
+    // After sinking in water (specs/nature.md "Voda"): the car is on the nearest road; the camera
+    // follows and the tow is paid (economy op "tow").
+    drive.onSunk = (_) {
+      camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
+      for (final f in onTow) {
+        f();
+      }
+    };
     peds = PedestrianWorld(city, tuning);
     _pedBubbles = PedBubblePainter(
       tr(ui.PlatformDispatcher.instance.locale.languageCode, MessageKey.pedestrianBubble),
@@ -652,6 +659,9 @@ class MetropoleGame extends Game {
   }
 
   bool _hopKey = false;
+
+  /// Called after the car sank in water and was moved to the road (the loop pays the tow).
+  final onTow = <void Function()>[];
 
   final _bollards = BollardPainter();
   final _natureLabels = NatureLabelPainter();
