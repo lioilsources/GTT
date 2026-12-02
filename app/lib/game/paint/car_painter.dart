@@ -143,6 +143,39 @@ void paintParked(
   batch.flush(canvas);
 }
 
+/// A Spolu peer car (specs/coop.md "Kreslení"): drawn like a parked car of [spec] at a pose,
+/// with its garage [look], lights at [night]; the caller wraps it in a layer for transparency.
+void paintGhostCar(
+  Canvas canvas,
+  CarSpec spec,
+  double x,
+  double y,
+  double heading,
+  Tuning t, {
+  required bool night,
+  required bool braking,
+  Color shadow = const Color(Tokens.colorCarShadow),
+  LookPaint? look,
+}) {
+  final hl = spec.lengthM * t.carScale / 2, hw = spec.widthM * t.carScale / 2;
+  _paintShape(
+    canvas,
+    spec,
+    x,
+    y,
+    heading,
+    hl,
+    hw,
+    hl * t.drive.axleOffset,
+    wheelAngle: 0,
+    night: night,
+    cone: night,
+    rear: braking ? const Color(Tokens.colorCarBrake) : null,
+    shadow: shadow,
+    look: look,
+  );
+}
+
 void _paintShape(
   Canvas canvas,
   CarSpec spec,

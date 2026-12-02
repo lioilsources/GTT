@@ -146,6 +146,10 @@ class Traffic {
   /// Tram cars that block the road ahead in any direction (set by DriveWorld, specs/traffic.md v3).
   List<TramCar> tramCars = const [];
 
+  /// Spolu peer ghosts (specs/traffic.md v4, specs/coop.md C5): traffic waits behind them in any
+  /// direction; set every frame by the Spolu layer of the app.
+  List<PeerObstacle> peers = const [];
+
   final Prng _rng;
   final double _halfLength;
   final double _halfWidth;
@@ -578,6 +582,11 @@ class Traffic {
       if (o.layer != c.layer) continue;
       gap = math.min(gap, _gapToBox(c, hc, hs, o.x, o.y, o.heading, o.halfLength, o.halfWidth, look));
     }
+    // Peer ghosts in the same layer, whatever their heading (v4); traffic waits behind them.
+    for (final o in peers) {
+      if (o.layer != c.layer) continue;
+      gap = math.min(gap, _gapTo(c, hc, hs, o.x, o.y, o.halfLength, o.halfWidth, look));
+    }
     // A chasing patrol ignores other cars and the lights (sirens, specs/police.md).
     if (c.pursuing) return gap;
     for (final o in cars) {
@@ -674,4 +683,12 @@ bool _sepAxis(
   final ra = ahl * (ac * nx + asn * ny).abs() + ahw * (-asn * nx + ac * ny).abs();
   final rb = bhl * (bc * nx + bsn * ny).abs() + bhw * (-bsn * nx + bc * ny).abs();
   return (dx * nx + dy * ny).abs() <= ra + rb + margin;
+}
+
+/// A Spolu peer car as an obstacle for traffic (specs/traffic.md v4): its drawn pose and box.
+class PeerObstacle {
+  const PeerObstacle(this.x, this.y, this.heading, this.layer, this.halfLength, this.halfWidth);
+  final double x, y, heading;
+  final int layer;
+  final double halfLength, halfWidth;
 }

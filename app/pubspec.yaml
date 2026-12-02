@@ -104,6 +104,8 @@ dependencies:
     path: ../packages/npc_dialogue
   game_loop:
     path: ../packages/game_loop
+  coop_core:
+    path: ../packages/coop_core
 
 dev_dependencies:
   flutter_test:

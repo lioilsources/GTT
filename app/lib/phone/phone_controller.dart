@@ -67,6 +67,9 @@ class PhoneController extends ChangeNotifier {
   /// Extra points on the Map app (metres, ARGB colour), e.g. a ringing booth (specs/booths.md).
   final List<List<({double x, double y, int color})> Function()> mapPoints = [];
 
+  /// Text labels next to Map app points (metres), e.g. Spolu names (specs/coop.md "Mapa").
+  final List<List<({double x, double y, String label})> Function()> mapLabels = [];
+
   /// The last accepted feed card; the loop reads its distance and difficulty on arrival and clears it.
   ({String spot, int distDm, int difficulty})? accepted;
 
