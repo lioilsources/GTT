@@ -437,7 +437,7 @@ class CoopQr extends StatelessWidget {
   Widget build(BuildContext context) {
     QrImage? img;
     try {
-      img = QrImage(QrCode(payload: QrPayload.fromString(data)));
+      img = QrImage(QrCode.fromData(data: data, errorCorrectLevel: QrErrorCorrectLevel.M));
     } catch (_) {
       img = null;
     }
