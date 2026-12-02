@@ -1,0 +1,32 @@
+# New York – dad jokes and knock-knock jokes, retold (specs/radiotalk.md).
+lang: en
+city: nyc
+voice: {engine: kokoro, model: kokoro-82m, voice: am_michael, language: en-us, speed: 1.0}
+intros:
+  - {id: i1, text: "And now, a little something to make you smile."}
+  # cs: A teď něco malého pro úsměv.
+  - {id: i2, text: "Before the next track, here's a joke for you."}
+  # cs: Před další skladbou tu máme vtip.
+  - {id: i3, text: "Quick break for a classic, New York."}
+  # cs: Krátká pauza na klasiku, New Yorku.
+jokes:
+  - {id: j01, text: "Knock knock. Who's there? Lettuce. Lettuce who? Lettuce in, it's freezing out here!"}
+  # cs: Ťuk ťuk. Kdo je tam? Salát (lettuce). Jaký salát? Pusťte nás (let us) dovnitř, venku mrzne! – slovní hříčka
+  - {id: j02, text: "Knock knock. Who's there? Boo. Boo who? Hey, don't cry, it's only a joke!"}
+  # cs: Ťuk ťuk. Kdo je tam? Bú. Bú kdo? (boo hoo = vzlykání) Neplač, je to jen vtip!
+  - {id: j03, text: "Why don't skeletons ever fight each other? They just don't have the guts."}
+  # cs: Proč se kostlivci nikdy neperou? Nemají na to kuráž (guts = vnitřnosti i odvaha).
+  - {id: j04, text: "What do you call a fake noodle? An impasta."}
+  # cs: Jak se říká falešné nudli? Impasta (impostor = podvodník + pasta).
+  - {id: j05, text: "Why did the scarecrow win an award? Because he was outstanding in his field."}
+  # cs: Proč strašák vyhrál cenu? Byl vynikající ve svém oboru (outstanding in his field = stál venku na poli).
+  - {id: j06, text: "I'm reading a book about anti-gravity. It's impossible to put down."}
+  # cs: Čtu knihu o antigravitaci. Nejde odložit (nejde ji pustit z ruky).
+  - {id: j07, text: "Why don't eggs tell each other jokes? They'd crack each other up."}
+  # cs: Proč si vejce nevyprávějí vtipy? Popraskala by smíchy (crack up = rozesmát i rozbít).
+  - {id: j08, text: "What do you call a bear with no teeth? A gummy bear."}
+  # cs: Jak se říká medvědovi bez zubů? Gumový medvídek (gummy = bezzubý i želé bonbon).
+  - {id: j09, text: "Why did the chicken cross the road? To get to the other side."}
+  # cs: Proč slepice přešla silnici? Aby se dostala na druhou stranu. – nejznámější antivtip
+  - {id: j10, text: "Knock knock. Who's there? Interrupting cow. Interrupting cow wh... Moo!"}
+  # cs: Ťuk ťuk. Kdo je tam? Kráva, co skáče do řeči. Kráva, co skáče do ř... Bú!

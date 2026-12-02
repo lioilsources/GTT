@@ -125,6 +125,8 @@ nové měření (`web/scripts/radioRender.ts`, viz „Testy“).
 
 ## Ve hře (P2)
 
+- **Mluvené slovo:** mezi skladbami vtip v jazyce města, `specs/radiotalk.md` (vlastní modul a vektory).
+
 - **Zapnutí:** rádio je po instalaci vypnuté. Zapne ho aplikace Rádio nebo tlačítko v HUD. W smí
   spustit zvuk až po gestu uživatele (autoplay policy): `AudioContext` vzniká nebo se obnovuje
   v obsluze klepnutí; je-li rádio z minula zapnuté, rozehraje se při prvním klepnutí nebo klávese.

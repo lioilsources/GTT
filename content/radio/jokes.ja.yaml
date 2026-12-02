@@ -1,0 +1,32 @@
+# 東京 – おやじギャグ・ダジャレ (specs/radiotalk.md)
+lang: ja
+city: tokyo
+voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: ja, speed: 1.0}
+intros:
+  - {id: i1, text: "さて、ここでひとつダジャレをどうぞ。"}
+  # cs: A teď jedna slovní hříčka.
+  - {id: i2, text: "次の曲の前に、ちょっとひと息。"}
+  # cs: Před další písní malá pauza.
+  - {id: i3, text: "お待たせしました、今日のおやじギャグです。"}
+  # cs: Děkujeme za trpělivost, tady je dnešní „taťkovský“ vtip.
+jokes:
+  - {id: j01, text: "布団が、吹っ飛んだ！"}
+  # cs: Futon (peřina) futtonda – odletěla! – nejznámější dadžare
+  - {id: j02, text: "アルミ缶の上に、あるミカン。"}
+  # cs: Na hliníkové plechovce (arumi kan) je (aru) mandarinka (mikan).
+  - {id: j03, text: "隣の家に囲いができたんだって。へえ〜。"}
+  # cs: Sousedi si postavili plot (kakoi). Hé~ (hei = plot). Ohromení i odpověď znějí stejně.
+  - {id: j04, text: "猫が、寝転んだ。"}
+  # cs: Kočka (neko) si lehla (nekoronda).
+  - {id: j05, text: "電話に誰も出んわ。"}
+  # cs: Telefon (denwa) nikdo nebere (demwa).
+  - {id: j06, text: "この話、内容がないよう。"}
+  # cs: Tahle historka nemá obsah (naijó ga nai) – jakoby (jó).
+  - {id: j07, text: "ダジャレを言うのは、誰じゃ？"}
+  # cs: Kdo to tu říká dadžare (dare dža)?
+  - {id: j08, text: "トイレに行っといれ。"}
+  # cs: Jdi na záchod (toire) – ittoire = běž tam.
+  - {id: j09, text: "カエルが、帰る。"}
+  # cs: Žába (kaeru) jde domů (kaeru).
+  - {id: j10, text: "このイクラは、いくら？"}
+  # cs: Kolik (ikura) stojí tenhle kaviár ikura?

@@ -1097,6 +1097,7 @@ export type MessageKey =
   | "radioGenre_deephouse"
   | "radioGenre_dnb"
   | "radioGenre_synthwave"
+  | "radioCredits"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -2194,6 +2195,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     radioGenre_deephouse: "deep house",
     radioGenre_dnb: "drum & bass",
     radioGenre_synthwave: "synthwave",
+    radioCredits: "Hlasy: Kasandra – Ondřej Šimek (CC BY 4.0, Piper), Kokoro-82M (Apache 2.0), Chatterbox (MIT, Resemble AI).",
   },
   "en": {
     appTitle: "Metropole",
@@ -3289,6 +3291,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     radioGenre_deephouse: "deep house",
     radioGenre_dnb: "drum & bass",
     radioGenre_synthwave: "synthwave",
+    radioCredits: "Voices: Kasandra by Ondřej Šimek (CC BY 4.0, Piper), Kokoro-82M (Apache 2.0), Chatterbox (MIT, Resemble AI).",
   },
 };
 

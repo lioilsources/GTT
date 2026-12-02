@@ -7640,6 +7640,7 @@ class TuningRadio {
         reverbDamp = r.d('reverb_damp'),
         toastS = r.d('toast_s'),
         bufferS = r.d('buffer_s'),
+        talk = TuningRadioTalk._(r.sub('talk')),
         stations = TuningRadioStations._(r.sub('stations'));
 
   bool enabled;
@@ -7670,6 +7671,9 @@ class TuningRadio {
   /// F: PCM generated ahead of playback
   double bufferS;
 
+  /// spoken word between songs (specs/radiotalk.md); clips in assets/radio/
+  final TuningRadioTalk talk;
+
   /// Stations in dial order. P0 (rules): scale … pad_tones, % per step of the 16 in a bar; form =
   /// layer mask per section (1 kick, 2 clap, 4 hat, 8 bass, 16 pad, 32 lead). P2 (sound): the rest;
   /// gain_db is measured offline so every station sits at -16 LUFS (specs/radio.md "Hlasitost").
@@ -7687,7 +7691,45 @@ class TuningRadio {
         'reverb_damp': reverbDamp,
         'toast_s': toastS,
         'buffer_s': bufferS,
+        'talk': talk.toJson(),
         'stations': stations.toJson(),
+      };
+}
+
+/// spoken word between songs (specs/radiotalk.md); clips in assets/radio/
+class TuningRadioTalk {
+  TuningRadioTalk._(_R r)
+      : enabled = r.b('enabled'),
+        everySongs = r.i('every_songs'),
+        duck = r.d('duck'),
+        fadeS = r.d('fade_s'),
+        gapS = r.d('gap_s'),
+        gain = r.d('gain');
+
+  bool enabled;
+
+  /// a host break after this many finished songs
+  int everySongs;
+
+  /// music volume factor under the speech
+  double duck;
+
+  /// music fade down before and up after the speech
+  double fadeS;
+
+  /// pause between the intro and the joke
+  double gapS;
+
+  /// speech volume × the radio volume
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'enabled': enabled,
+        'every_songs': everySongs,
+        'duck': duck,
+        'fade_s': fadeS,
+        'gap_s': gapS,
+        'gain': gain,
       };
 }
 
