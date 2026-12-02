@@ -160,13 +160,23 @@ nové měření (`web/scripts/radioRender.ts`, viz „Testy“).
 - **W:** syntéza v `AudioWorklet` (mimo hlavní vlákno), pravidla běží ve workletu; hlavní vlákno
   posílá jen zprávy (`tune`, `volume`, `run`). Bez podpory workletu rádio nehraje (tlačítko a
   aplikace řeknou `radioUnsupported`).
-- **F:** generátor v čistém Dartu (`packages/radio_core`, sdílí vektory), syntéza v izolátu
-  (bloky PCM float32 stereo), výstup `flutter_soloud` (buffer stream), audio session
-  `audio_session`: iOS kategorie *ambient* (mix s jinou hudbou, ztlumí ji přepínač ticha),
-  Android usage *game*, obsah *music*; přerušení (hovor) = `pause`, ztlumení systémem = `duck`.
-  Izolát drží předstih `radio.buffer_s` s.
+- **F:** generátor v čistém Dartu (`packages/radio_core`, sdílí vektory; 16bitový render je s W
+  shodný bit po bitu), syntéza v izolátu (bloky PCM float32 stereo po 1024 vzorcích předané přes
+  `TransferableTypedData`), výstup `flutter_soloud` 4.x (buffer stream *released*, hlavní izolát
+  drží předstih `radio.buffer_s` s podle odehraného času). Pauza = ztišení hlasu za
+  `pause_fade_s` a pozastavení (nic se neodebírá, izolát nepočítá, sekvencer stojí), ztlumení =
+  hlasitost hlasu hned. Audio session `audio_session`: iOS kategorie *ambient* + *mixWithOthers*
+  (mix s jinou hudbou, ztlumí ji přepínač ticha), Android usage *media*, obsah *music*, bez
+  žádosti o focus (jiná hudba hraje dál); přerušení (hovor) = `pause`, ztlumení systémem = `duck`,
+  odpojení sluchátek = `pause`. flutter_soloud 5.x nejde: build hooks s `code_assets ^2` se
+  nesnesou s `forge2d <0.15.2` v `drive_core`.
 - **Výkon:** syntéza ≤ 2 % jednoho jádra Macu (render offline ≥ 50× rychleji než reálný čas);
   hlavní vlákno W nesmí přijít o snímky (120 Hz drží jako bez rádia).
+
+## Ladění
+
+- F: `--dart-define=RADIO=<id stanice>` hraje zvolenou stanici od startu (neukládá se).
+- W: `npx tsx scripts/radioRender.ts <složka> [s]` – WAV všech stanic a hlasitost.
 
 ## Testy
 
