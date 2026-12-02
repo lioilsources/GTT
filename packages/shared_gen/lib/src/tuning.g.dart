@@ -1222,7 +1222,7 @@ class TuningDriveUturn {
   /// HUD label "Otočka!"
   double toastS;
 
-  /// v4: spin pivot ahead of the centre, in half-lengths (front axle)
+  /// v4: spin pivot ahead of the centre, in half-lengths (v5: on the front axle, = axle_offset; was 0.8)
   double pivot;
 
   /// v4: handbrake held at speed this long without a turn shows the hint
@@ -1281,7 +1281,7 @@ class TuningDriveDonut {
   /// the front pivot creeps nose first
   double crawlMps;
 
-  /// pivot ahead of the centre, in half-lengths
+  /// pivot ahead of the centre, in half-lengths (the front axle)
   double pivot;
 
   /// nose-first speed when it grips again
