@@ -1353,3 +1353,327 @@ coop:
   party_week_push_s: 10         # the server sends PartyWeek at most this often while it grows
   party_week_flush_s: 30        # … and writes it to SQLite this often
   keep_party_week_days: 14      # retention of a crew week (server)
+radio:                          # specs/radio.md; names in i18n (radioStation_<id>), colours in design/tokens.json color.radio
+  enabled: true
+  volume: 0.7                   # default volume 0..1 (the device setting keeps the player's)
+  duck: 0.3                     # volume factor under a ducking overlay (Camera, cards, dialogue)
+  fade_s: 1.5                   # station cross-fade
+  pause_fade_s: 0.15            # fade before the sequencer stops on pause
+  ceiling_db: -2.0              # limiter ceiling (never exceeded; true peak stays ≤ -1 dBTP)
+  master_db: -3.0
+  reverb_size: 0.6
+  reverb_damp: 0.35
+  toast_s: 1.6
+  buffer_s: 0.3                 # F: PCM generated ahead of playback
+  # Stations in dial order. P0 (rules): scale … pad_tones, % per step of the 16 in a bar; form =
+  # layer mask per section (1 kick, 2 clap, 4 hat, 8 bass, 16 pad, 32 lead). P2 (sound): the rest;
+  # gain_db is measured offline so every station sits at -16 LUFS (specs/radio.md "Hlasitost").
+  stations:
+    minimal:
+      scale: [0, 2, 3, 5, 7, 9, 10]
+      degrees: [0, 0, 3, 5]
+      keys: [0, 0, 2, 5, 7]
+      phrase: 8
+      form: [13, 15, 47, 63, 31, 60, 63, 15]
+      fill: [14, 15]
+      kick: [100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0]
+      clap: [0, 0, 0, 0, 60, 0, 0, 0, 0, 0, 0, 15, 70, 0, 0, 10]
+      hat: [0, 25, 85, 25, 0, 25, 85, 25, 0, 25, 85, 25, 0, 30, 85, 40]
+      stab: [0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 40, 0, 0, 0, 0, 0]
+      bass: [0, 0, 0, 40, 0, 0, 55, 0, 0, 0, 0, 45, 0, 25, 0, 0]
+      lead: [50, 0, 0, 30, 0, 0, 40, 0, 0, 25, 0, 0, 35, 0, 0, 0]
+      bass_moves: [0, 0, 7, 4]
+      lead_tones: [0, 2, 4, 6, 7]
+      pad_tones: [0, 2, 4, 6]
+      bpm: 124
+      swing: 6
+      root: 36
+      pad_octave: 2
+      lead_octave: 3
+      lead_wave: 0
+      bass_wave: 3
+      snare: false
+      kick_level: 0.712
+      kick_decay: 0.18
+      clap_level: 0.52
+      hat_level: 0.57
+      hat_open: 0.07
+      bass_level: 0.468
+      bass_cutoff: 260.0
+      bass_env: 3.0
+      bass_len: 1.0
+      pad_level: 0.308
+      pad_cutoff: 900.0
+      pad_attack: 0.05
+      pad_len: 1.0
+      lead_level: 0.308
+      lead_cutoff: 2400.0
+      lead_len: 1.0
+      delay_mix: 0.45
+      reverb_mix: 0.35
+      pump: 0.35
+      gain_db: -3.0
+    ambient:
+      scale: [0, 2, 4, 6, 7, 9, 11]
+      degrees: [0, 1, 4, 5, 3]
+      keys: [0, 2, 5, 7, 9]
+      phrase: 16
+      form: [16, 48, 56, 56, 60, 48, 24, 16]
+      fill: [15]
+      kick: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      clap: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      hat: [0, 0, 12, 0, 0, 0, 12, 0, 0, 0, 12, 0, 0, 0, 12, 0]
+      stab: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      bass: [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      lead: [30, 0, 0, 0, 0, 0, 25, 0, 0, 0, 20, 0, 0, 0, 0, 0]
+      bass_moves: [0, 0, 4]
+      lead_tones: [0, 2, 4, 7, 9, 11]
+      pad_tones: [0, 2, 4, 6, 8]
+      bpm: 70
+      swing: 0
+      root: 36
+      pad_octave: 2
+      lead_octave: 4
+      lead_wave: 0
+      bass_wave: 1
+      snare: false
+      kick_level: 0.0
+      kick_decay: 0.2
+      clap_level: 0.0
+      hat_level: 0.228
+      hat_open: 0.4
+      bass_level: 0.22
+      bass_cutoff: 180.0
+      bass_env: 0.5
+      bass_len: 16.0
+      pad_level: 0.532
+      pad_cutoff: 1300.0
+      pad_attack: 2.5
+      pad_len: 0.0
+      lead_level: 0.28
+      lead_cutoff: 3000.0
+      lead_len: 3.0
+      delay_mix: 0.5
+      reverb_mix: 0.9
+      pump: 0.0
+      gain_db: -0.4
+    techno:
+      scale: [0, 1, 3, 5, 7, 8, 10]
+      degrees: [0, 0, 0, 1, 5]
+      keys: [0, 0, 3, 5]
+      phrase: 8
+      form: [5, 13, 15, 31, 63, 60, 63, 15]
+      fill: [12, 13, 14, 15]
+      kick: [100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0]
+      clap: [0, 0, 0, 0, 85, 0, 0, 0, 0, 0, 0, 0, 85, 0, 0, 20]
+      hat: [15, 40, 100, 40, 15, 40, 100, 40, 15, 40, 100, 40, 15, 40, 100, 60]
+      stab: [0, 0, 0, 0, 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 40, 0]
+      bass: [0, 0, 90, 60, 0, 0, 90, 60, 0, 0, 90, 60, 0, 0, 90, 60]
+      lead: [60, 0, 0, 40, 0, 0, 40, 0, 50, 0, 0, 40, 0, 0, 30, 0]
+      bass_moves: [0, 0, 0, 1]
+      lead_tones: [0, 0, 4, 7]
+      pad_tones: [0, 2, 4]
+      bpm: 132
+      swing: 0
+      root: 33
+      pad_octave: 2
+      lead_octave: 3
+      lead_wave: 2
+      bass_wave: 2
+      snare: false
+      kick_level: 0.75
+      kick_decay: 0.22
+      clap_level: 0.585
+      hat_level: 0.665
+      hat_open: 0.09
+      bass_level: 0.425
+      bass_cutoff: 220.0
+      bass_env: 5.0
+      bass_len: 1.0
+      pad_level: 0.224
+      pad_cutoff: 900.0
+      pad_attack: 0.02
+      pad_len: 1.0
+      lead_level: 0.224
+      lead_cutoff: 1500.0
+      lead_len: 1.0
+      delay_mix: 0.4
+      reverb_mix: 0.3
+      pump: 0.5
+      gain_db: -4.2
+    trance:
+      scale: [0, 2, 3, 5, 7, 8, 10]
+      degrees: [0, 5, 2, 6, 3]
+      keys: [0, 3, 5, 7]
+      phrase: 16
+      form: [13, 31, 63, 63, 48, 52, 63, 63]
+      fill: [12, 13, 14, 15]
+      kick: [100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0]
+      clap: [0, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0]
+      hat: [0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 30]
+      stab: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      bass: [0, 0, 100, 100, 0, 0, 100, 100, 0, 0, 100, 100, 0, 0, 100, 100]
+      lead: [100, 85, 85, 85, 100, 85, 85, 85, 100, 85, 85, 85, 100, 85, 85, 85]
+      bass_moves: [0]
+      lead_tones: [0, 2, 4, 7, 9]
+      pad_tones: [0, 2, 4]
+      bpm: 138
+      swing: 0
+      root: 33
+      pad_octave: 2
+      lead_octave: 3
+      lead_wave: 2
+      bass_wave: 2
+      snare: false
+      kick_level: 0.75
+      kick_decay: 0.2
+      clap_level: 0.455
+      hat_level: 0.57
+      hat_open: 0.08
+      bass_level: 0.383
+      bass_cutoff: 300.0
+      bass_env: 3.0
+      bass_len: 1.0
+      pad_level: 0.336
+      pad_cutoff: 2200.0
+      pad_attack: 0.3
+      pad_len: 0.0
+      lead_level: 0.21
+      lead_cutoff: 2600.0
+      lead_len: 1.0
+      delay_mix: 0.5
+      reverb_mix: 0.55
+      pump: 0.55
+      gain_db: -5.3
+    deephouse:
+      scale: [0, 2, 3, 5, 7, 9, 10]
+      degrees: [0, 3, 4, 6, 1]
+      keys: [0, 2, 5, 7]
+      phrase: 8
+      form: [13, 31, 63, 63, 30, 63, 63, 31]
+      fill: [15]
+      kick: [100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0]
+      clap: [0, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0]
+      hat: [20, 0, 100, 15, 20, 0, 100, 15, 20, 0, 100, 15, 20, 0, 100, 30]
+      stab: [0, 0, 0, 70, 0, 0, 50, 0, 0, 0, 0, 60, 0, 0, 40, 0]
+      bass: [0, 0, 0, 70, 0, 0, 40, 0, 0, 0, 0, 70, 0, 40, 0, 0]
+      lead: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      bass_moves: [0, 0, 7, 4]
+      lead_tones: [0, 2, 4]
+      pad_tones: [0, 2, 4, 6, 8]
+      bpm: 120
+      swing: 12
+      root: 36
+      pad_octave: 2
+      lead_octave: 3
+      lead_wave: 0
+      bass_wave: 1
+      snare: false
+      kick_level: 0.712
+      kick_decay: 0.2
+      clap_level: 0.546
+      hat_level: 0.532
+      hat_open: 0.1
+      bass_level: 0.51
+      bass_cutoff: 330.0
+      bass_env: 1.5
+      bass_len: 2.0
+      pad_level: 0.42
+      pad_cutoff: 1500.0
+      pad_attack: 0.01
+      pad_len: 2.0
+      lead_level: 0.0
+      lead_cutoff: 2000.0
+      lead_len: 1.0
+      delay_mix: 0.3
+      reverb_mix: 0.45
+      pump: 0.3
+      gain_db: -3.6
+    dnb:
+      scale: [0, 2, 3, 5, 7, 8, 10]
+      degrees: [0, 0, 5, 3, 6]
+      keys: [0, 3, 5, 8]
+      phrase: 8
+      form: [20, 28, 63, 63, 63, 52, 63, 63]
+      fill: [13, 14, 15]
+      kick: [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0, 15, 0]
+      clap: [0, 0, 0, 0, 100, 0, 0, 10, 0, 0, 0, 0, 100, 0, 0, 0]
+      hat: [60, 30, 100, 30, 60, 30, 100, 30, 60, 30, 100, 30, 60, 30, 100, 30]
+      stab: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      bass: [100, 0, 0, 0, 0, 0, 30, 0, 0, 0, 80, 0, 0, 0, 0, 0]
+      lead: [40, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0]
+      bass_moves: [0, 0, 4, 7]
+      lead_tones: [0, 2, 4, 7, 9]
+      pad_tones: [0, 2, 4]
+      bpm: 172
+      swing: 0
+      root: 31
+      pad_octave: 2
+      lead_octave: 4
+      lead_wave: 1
+      bass_wave: 2
+      snare: true
+      kick_level: 0.712
+      kick_decay: 0.16
+      clap_level: 0.715
+      hat_level: 0.475
+      hat_open: 0.06
+      bass_level: 0.425
+      bass_cutoff: 240.0
+      bass_env: 1.0
+      bass_len: 6.0
+      pad_level: 0.308
+      pad_cutoff: 1800.0
+      pad_attack: 0.8
+      pad_len: 0.0
+      lead_level: 0.224
+      lead_cutoff: 3000.0
+      lead_len: 2.0
+      delay_mix: 0.45
+      reverb_mix: 0.6
+      pump: 0.2
+      gain_db: -4.9
+    synthwave:
+      scale: [0, 2, 3, 5, 7, 8, 10]
+      degrees: [0, 5, 2, 6]
+      keys: [0, 2, 5]
+      phrase: 8
+      form: [56, 29, 63, 63, 27, 63, 63, 48]
+      fill: [14, 15]
+      kick: [100, 0, 0, 0, 0, 0, 0, 0, 100, 0, 30, 0, 0, 0, 0, 0]
+      clap: [0, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0]
+      hat: [70, 0, 70, 0, 70, 0, 70, 0, 70, 0, 70, 0, 70, 0, 70, 20]
+      stab: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      bass: [100, 0, 100, 0, 100, 0, 100, 0, 100, 0, 100, 0, 100, 0, 100, 0]
+      lead: [100, 0, 90, 0, 90, 0, 90, 0, 100, 0, 90, 0, 90, 0, 90, 0]
+      bass_moves: [0, 7, 0, 7]
+      lead_tones: [0, 2, 4, 7]
+      pad_tones: [0, 2, 4]
+      bpm: 100
+      swing: 0
+      root: 33
+      pad_octave: 2
+      lead_octave: 4
+      lead_wave: 3
+      bass_wave: 2
+      snare: true
+      kick_level: 0.675
+      kick_decay: 0.25
+      clap_level: 0.65
+      hat_level: 0.38
+      hat_open: 0.04
+      bass_level: 0.383
+      bass_cutoff: 400.0
+      bass_env: 2.0
+      bass_len: 1.5
+      pad_level: 0.42
+      pad_cutoff: 2000.0
+      pad_attack: 0.4
+      pad_len: 0.0
+      lead_level: 0.182
+      lead_cutoff: 2600.0
+      lead_len: 1.5
+      delay_mix: 0.45
+      reverb_mix: 0.7
+      pump: 0.25
+      gain_db: -5.5

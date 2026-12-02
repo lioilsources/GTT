@@ -1073,6 +1073,30 @@ export type MessageKey =
   | "coopNoun_29"
   | "coopNoun_30"
   | "coopNoun_31"
+  | "app_radio"
+  | "radioPlay"
+  | "radioStop"
+  | "radioVolume"
+  | "radioPrivacy"
+  | "radioOff"
+  | "radioToast"
+  | "radioNext"
+  | "radioBpm"
+  | "radioUnsupported"
+  | "radioStation_minimal"
+  | "radioStation_ambient"
+  | "radioStation_techno"
+  | "radioStation_trance"
+  | "radioStation_deephouse"
+  | "radioStation_dnb"
+  | "radioStation_synthwave"
+  | "radioGenre_minimal"
+  | "radioGenre_ambient"
+  | "radioGenre_techno"
+  | "radioGenre_trance"
+  | "radioGenre_deephouse"
+  | "radioGenre_dnb"
+  | "radioGenre_synthwave"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -2146,6 +2170,30 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     coopNoun_29: "Mravenec",
     coopNoun_30: "Brouk",
     coopNoun_31: "Čmelák",
+    app_radio: "Rádio",
+    radioPlay: "Hrát",
+    radioStop: "Vypnout",
+    radioVolume: "Hlasitost",
+    radioPrivacy: "Hudba se skládá přímo v zařízení – nic se nestahuje ani neodesílá.",
+    radioOff: "Rádio vypnuto",
+    radioToast: "{station} · {genre}",
+    radioNext: "Další stanice",
+    radioBpm: "{bpm} BPM",
+    radioUnsupported: "Tenhle prohlížeč rádio neumí přehrát.",
+    radioStation_minimal: "Mikro 91.2",
+    radioStation_ambient: "Mlha 94.7",
+    radioStation_techno: "Beton 98.1",
+    radioStation_trance: "Orbita 101.5",
+    radioStation_deephouse: "Samet 103.3",
+    radioStation_dnb: "Rychlík 105.9",
+    radioStation_synthwave: "Neon 107.7",
+    radioGenre_minimal: "minimal",
+    radioGenre_ambient: "ambient",
+    radioGenre_techno: "techno",
+    radioGenre_trance: "trance",
+    radioGenre_deephouse: "deep house",
+    radioGenre_dnb: "drum & bass",
+    radioGenre_synthwave: "synthwave",
   },
   "en": {
     appTitle: "Metropole",
@@ -3217,6 +3265,30 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     coopNoun_29: "Ant",
     coopNoun_30: "Beetle",
     coopNoun_31: "Bumblebee",
+    app_radio: "Radio",
+    radioPlay: "Play",
+    radioStop: "Stop",
+    radioVolume: "Volume",
+    radioPrivacy: "The music is composed right here on your device – nothing streams, nothing is sent.",
+    radioOff: "Radio off",
+    radioToast: "{station} · {genre}",
+    radioNext: "Next station",
+    radioBpm: "{bpm} BPM",
+    radioUnsupported: "This browser cannot play the radio.",
+    radioStation_minimal: "Mikro 91.2",
+    radioStation_ambient: "Haze 94.7",
+    radioStation_techno: "Concrete 98.1",
+    radioStation_trance: "Orbit 101.5",
+    radioStation_deephouse: "Velvet 103.3",
+    radioStation_dnb: "Bullet 105.9",
+    radioStation_synthwave: "Neon 107.7",
+    radioGenre_minimal: "minimal",
+    radioGenre_ambient: "ambient",
+    radioGenre_techno: "techno",
+    radioGenre_trance: "trance",
+    radioGenre_deephouse: "deep house",
+    radioGenre_dnb: "drum & bass",
+    radioGenre_synthwave: "synthwave",
   },
 };
 

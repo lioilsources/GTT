@@ -189,6 +189,8 @@ export class Tuning {
    * never here (C12). server/coop reads this block through metro gen (internal/shared).
    */
   readonly coop: TuningCoop;
+  /** specs/radio.md; names in i18n (radioStation_<id>), colours in design/tokens.json color.radio */
+  readonly radio: TuningRadio;
 
   private constructor(r: R) {
     this.carScale = r.d('car_scale');
@@ -241,6 +243,7 @@ export class Tuning {
     this.flow = new TuningFlow(r.sub('flow'));
     this.models = new TuningModels(r.sub('models'));
     this.coop = new TuningCoop(r.sub('coop'));
+    this.radio = new TuningRadio(r.sub('radio'));
   }
 
   toJson(): Record<string, unknown> {
@@ -295,6 +298,7 @@ export class Tuning {
       flow: this.flow.toJson(),
       models: this.models.toJson(),
       coop: this.coop.toJson(),
+      radio: this.radio.toJson(),
     };
   }
 
@@ -7089,6 +7093,1082 @@ export class TuningCoop {
       party_week_push_s: this.partyWeekPushS,
       party_week_flush_s: this.partyWeekFlushS,
       keep_party_week_days: this.keepPartyWeekDays,
+    };
+  }
+}
+
+/** specs/radio.md; names in i18n (radioStation_<id>), colours in design/tokens.json color.radio */
+export class TuningRadio {
+  enabled: boolean;
+  /** default volume 0..1 (the device setting keeps the player's) */
+  volume: number;
+  /** volume factor under a ducking overlay (Camera, cards, dialogue) */
+  duck: number;
+  /** station cross-fade */
+  fadeS: number;
+  /** fade before the sequencer stops on pause */
+  pauseFadeS: number;
+  /** limiter ceiling (never exceeded; true peak stays ≤ -1 dBTP) */
+  ceilingDb: number;
+  masterDb: number;
+  reverbSize: number;
+  reverbDamp: number;
+  toastS: number;
+  /** F: PCM generated ahead of playback */
+  bufferS: number;
+  /**
+   * Stations in dial order. P0 (rules): scale … pad_tones, % per step of the 16 in a bar; form =
+   * layer mask per section (1 kick, 2 clap, 4 hat, 8 bass, 16 pad, 32 lead). P2 (sound): the rest;
+   * gain_db is measured offline so every station sits at -16 LUFS (specs/radio.md "Hlasitost").
+   */
+  readonly stations: TuningRadioStations;
+
+  constructor(r: R) {
+    this.enabled = r.b('enabled');
+    this.volume = r.d('volume');
+    this.duck = r.d('duck');
+    this.fadeS = r.d('fade_s');
+    this.pauseFadeS = r.d('pause_fade_s');
+    this.ceilingDb = r.d('ceiling_db');
+    this.masterDb = r.d('master_db');
+    this.reverbSize = r.d('reverb_size');
+    this.reverbDamp = r.d('reverb_damp');
+    this.toastS = r.d('toast_s');
+    this.bufferS = r.d('buffer_s');
+    this.stations = new TuningRadioStations(r.sub('stations'));
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      enabled: this.enabled,
+      volume: this.volume,
+      duck: this.duck,
+      fade_s: this.fadeS,
+      pause_fade_s: this.pauseFadeS,
+      ceiling_db: this.ceilingDb,
+      master_db: this.masterDb,
+      reverb_size: this.reverbSize,
+      reverb_damp: this.reverbDamp,
+      toast_s: this.toastS,
+      buffer_s: this.bufferS,
+      stations: this.stations.toJson(),
+    };
+  }
+}
+
+/**
+ * Stations in dial order. P0 (rules): scale … pad_tones, % per step of the 16 in a bar; form =
+ * layer mask per section (1 kick, 2 clap, 4 hat, 8 bass, 16 pad, 32 lead). P2 (sound): the rest;
+ * gain_db is measured offline so every station sits at -16 LUFS (specs/radio.md "Hlasitost").
+ */
+export class TuningRadioStations {
+  readonly minimal: TuningRadioStationsMinimal;
+  readonly ambient: TuningRadioStationsAmbient;
+  readonly techno: TuningRadioStationsTechno;
+  readonly trance: TuningRadioStationsTrance;
+  readonly deephouse: TuningRadioStationsDeephouse;
+  readonly dnb: TuningRadioStationsDnb;
+  readonly synthwave: TuningRadioStationsSynthwave;
+
+  constructor(r: R) {
+    this.minimal = new TuningRadioStationsMinimal(r.sub('minimal'));
+    this.ambient = new TuningRadioStationsAmbient(r.sub('ambient'));
+    this.techno = new TuningRadioStationsTechno(r.sub('techno'));
+    this.trance = new TuningRadioStationsTrance(r.sub('trance'));
+    this.deephouse = new TuningRadioStationsDeephouse(r.sub('deephouse'));
+    this.dnb = new TuningRadioStationsDnb(r.sub('dnb'));
+    this.synthwave = new TuningRadioStationsSynthwave(r.sub('synthwave'));
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      minimal: this.minimal.toJson(),
+      ambient: this.ambient.toJson(),
+      techno: this.techno.toJson(),
+      trance: this.trance.toJson(),
+      deephouse: this.deephouse.toJson(),
+      dnb: this.dnb.toJson(),
+      synthwave: this.synthwave.toJson(),
+    };
+  }
+}
+
+export class TuningRadioStationsMinimal {
+  scale: number[];
+  degrees: number[];
+  keys: number[];
+  phrase: number;
+  form: number[];
+  fill: number[];
+  kick: number[];
+  clap: number[];
+  hat: number[];
+  stab: number[];
+  bass: number[];
+  lead: number[];
+  bassMoves: number[];
+  leadTones: number[];
+  padTones: number[];
+  bpm: number;
+  swing: number;
+  root: number;
+  padOctave: number;
+  leadOctave: number;
+  leadWave: number;
+  bassWave: number;
+  snare: boolean;
+  kickLevel: number;
+  kickDecay: number;
+  clapLevel: number;
+  hatLevel: number;
+  hatOpen: number;
+  bassLevel: number;
+  bassCutoff: number;
+  bassEnv: number;
+  bassLen: number;
+  padLevel: number;
+  padCutoff: number;
+  padAttack: number;
+  padLen: number;
+  leadLevel: number;
+  leadCutoff: number;
+  leadLen: number;
+  delayMix: number;
+  reverbMix: number;
+  pump: number;
+  gainDb: number;
+
+  constructor(r: R) {
+    this.scale = r.il('scale');
+    this.degrees = r.il('degrees');
+    this.keys = r.il('keys');
+    this.phrase = r.i('phrase');
+    this.form = r.il('form');
+    this.fill = r.il('fill');
+    this.kick = r.il('kick');
+    this.clap = r.il('clap');
+    this.hat = r.il('hat');
+    this.stab = r.il('stab');
+    this.bass = r.il('bass');
+    this.lead = r.il('lead');
+    this.bassMoves = r.il('bass_moves');
+    this.leadTones = r.il('lead_tones');
+    this.padTones = r.il('pad_tones');
+    this.bpm = r.i('bpm');
+    this.swing = r.i('swing');
+    this.root = r.i('root');
+    this.padOctave = r.i('pad_octave');
+    this.leadOctave = r.i('lead_octave');
+    this.leadWave = r.i('lead_wave');
+    this.bassWave = r.i('bass_wave');
+    this.snare = r.b('snare');
+    this.kickLevel = r.d('kick_level');
+    this.kickDecay = r.d('kick_decay');
+    this.clapLevel = r.d('clap_level');
+    this.hatLevel = r.d('hat_level');
+    this.hatOpen = r.d('hat_open');
+    this.bassLevel = r.d('bass_level');
+    this.bassCutoff = r.d('bass_cutoff');
+    this.bassEnv = r.d('bass_env');
+    this.bassLen = r.d('bass_len');
+    this.padLevel = r.d('pad_level');
+    this.padCutoff = r.d('pad_cutoff');
+    this.padAttack = r.d('pad_attack');
+    this.padLen = r.d('pad_len');
+    this.leadLevel = r.d('lead_level');
+    this.leadCutoff = r.d('lead_cutoff');
+    this.leadLen = r.d('lead_len');
+    this.delayMix = r.d('delay_mix');
+    this.reverbMix = r.d('reverb_mix');
+    this.pump = r.d('pump');
+    this.gainDb = r.d('gain_db');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      scale: this.scale,
+      degrees: this.degrees,
+      keys: this.keys,
+      phrase: this.phrase,
+      form: this.form,
+      fill: this.fill,
+      kick: this.kick,
+      clap: this.clap,
+      hat: this.hat,
+      stab: this.stab,
+      bass: this.bass,
+      lead: this.lead,
+      bass_moves: this.bassMoves,
+      lead_tones: this.leadTones,
+      pad_tones: this.padTones,
+      bpm: this.bpm,
+      swing: this.swing,
+      root: this.root,
+      pad_octave: this.padOctave,
+      lead_octave: this.leadOctave,
+      lead_wave: this.leadWave,
+      bass_wave: this.bassWave,
+      snare: this.snare,
+      kick_level: this.kickLevel,
+      kick_decay: this.kickDecay,
+      clap_level: this.clapLevel,
+      hat_level: this.hatLevel,
+      hat_open: this.hatOpen,
+      bass_level: this.bassLevel,
+      bass_cutoff: this.bassCutoff,
+      bass_env: this.bassEnv,
+      bass_len: this.bassLen,
+      pad_level: this.padLevel,
+      pad_cutoff: this.padCutoff,
+      pad_attack: this.padAttack,
+      pad_len: this.padLen,
+      lead_level: this.leadLevel,
+      lead_cutoff: this.leadCutoff,
+      lead_len: this.leadLen,
+      delay_mix: this.delayMix,
+      reverb_mix: this.reverbMix,
+      pump: this.pump,
+      gain_db: this.gainDb,
+    };
+  }
+}
+
+export class TuningRadioStationsAmbient {
+  scale: number[];
+  degrees: number[];
+  keys: number[];
+  phrase: number;
+  form: number[];
+  fill: number[];
+  kick: number[];
+  clap: number[];
+  hat: number[];
+  stab: number[];
+  bass: number[];
+  lead: number[];
+  bassMoves: number[];
+  leadTones: number[];
+  padTones: number[];
+  bpm: number;
+  swing: number;
+  root: number;
+  padOctave: number;
+  leadOctave: number;
+  leadWave: number;
+  bassWave: number;
+  snare: boolean;
+  kickLevel: number;
+  kickDecay: number;
+  clapLevel: number;
+  hatLevel: number;
+  hatOpen: number;
+  bassLevel: number;
+  bassCutoff: number;
+  bassEnv: number;
+  bassLen: number;
+  padLevel: number;
+  padCutoff: number;
+  padAttack: number;
+  padLen: number;
+  leadLevel: number;
+  leadCutoff: number;
+  leadLen: number;
+  delayMix: number;
+  reverbMix: number;
+  pump: number;
+  gainDb: number;
+
+  constructor(r: R) {
+    this.scale = r.il('scale');
+    this.degrees = r.il('degrees');
+    this.keys = r.il('keys');
+    this.phrase = r.i('phrase');
+    this.form = r.il('form');
+    this.fill = r.il('fill');
+    this.kick = r.il('kick');
+    this.clap = r.il('clap');
+    this.hat = r.il('hat');
+    this.stab = r.il('stab');
+    this.bass = r.il('bass');
+    this.lead = r.il('lead');
+    this.bassMoves = r.il('bass_moves');
+    this.leadTones = r.il('lead_tones');
+    this.padTones = r.il('pad_tones');
+    this.bpm = r.i('bpm');
+    this.swing = r.i('swing');
+    this.root = r.i('root');
+    this.padOctave = r.i('pad_octave');
+    this.leadOctave = r.i('lead_octave');
+    this.leadWave = r.i('lead_wave');
+    this.bassWave = r.i('bass_wave');
+    this.snare = r.b('snare');
+    this.kickLevel = r.d('kick_level');
+    this.kickDecay = r.d('kick_decay');
+    this.clapLevel = r.d('clap_level');
+    this.hatLevel = r.d('hat_level');
+    this.hatOpen = r.d('hat_open');
+    this.bassLevel = r.d('bass_level');
+    this.bassCutoff = r.d('bass_cutoff');
+    this.bassEnv = r.d('bass_env');
+    this.bassLen = r.d('bass_len');
+    this.padLevel = r.d('pad_level');
+    this.padCutoff = r.d('pad_cutoff');
+    this.padAttack = r.d('pad_attack');
+    this.padLen = r.d('pad_len');
+    this.leadLevel = r.d('lead_level');
+    this.leadCutoff = r.d('lead_cutoff');
+    this.leadLen = r.d('lead_len');
+    this.delayMix = r.d('delay_mix');
+    this.reverbMix = r.d('reverb_mix');
+    this.pump = r.d('pump');
+    this.gainDb = r.d('gain_db');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      scale: this.scale,
+      degrees: this.degrees,
+      keys: this.keys,
+      phrase: this.phrase,
+      form: this.form,
+      fill: this.fill,
+      kick: this.kick,
+      clap: this.clap,
+      hat: this.hat,
+      stab: this.stab,
+      bass: this.bass,
+      lead: this.lead,
+      bass_moves: this.bassMoves,
+      lead_tones: this.leadTones,
+      pad_tones: this.padTones,
+      bpm: this.bpm,
+      swing: this.swing,
+      root: this.root,
+      pad_octave: this.padOctave,
+      lead_octave: this.leadOctave,
+      lead_wave: this.leadWave,
+      bass_wave: this.bassWave,
+      snare: this.snare,
+      kick_level: this.kickLevel,
+      kick_decay: this.kickDecay,
+      clap_level: this.clapLevel,
+      hat_level: this.hatLevel,
+      hat_open: this.hatOpen,
+      bass_level: this.bassLevel,
+      bass_cutoff: this.bassCutoff,
+      bass_env: this.bassEnv,
+      bass_len: this.bassLen,
+      pad_level: this.padLevel,
+      pad_cutoff: this.padCutoff,
+      pad_attack: this.padAttack,
+      pad_len: this.padLen,
+      lead_level: this.leadLevel,
+      lead_cutoff: this.leadCutoff,
+      lead_len: this.leadLen,
+      delay_mix: this.delayMix,
+      reverb_mix: this.reverbMix,
+      pump: this.pump,
+      gain_db: this.gainDb,
+    };
+  }
+}
+
+export class TuningRadioStationsTechno {
+  scale: number[];
+  degrees: number[];
+  keys: number[];
+  phrase: number;
+  form: number[];
+  fill: number[];
+  kick: number[];
+  clap: number[];
+  hat: number[];
+  stab: number[];
+  bass: number[];
+  lead: number[];
+  bassMoves: number[];
+  leadTones: number[];
+  padTones: number[];
+  bpm: number;
+  swing: number;
+  root: number;
+  padOctave: number;
+  leadOctave: number;
+  leadWave: number;
+  bassWave: number;
+  snare: boolean;
+  kickLevel: number;
+  kickDecay: number;
+  clapLevel: number;
+  hatLevel: number;
+  hatOpen: number;
+  bassLevel: number;
+  bassCutoff: number;
+  bassEnv: number;
+  bassLen: number;
+  padLevel: number;
+  padCutoff: number;
+  padAttack: number;
+  padLen: number;
+  leadLevel: number;
+  leadCutoff: number;
+  leadLen: number;
+  delayMix: number;
+  reverbMix: number;
+  pump: number;
+  gainDb: number;
+
+  constructor(r: R) {
+    this.scale = r.il('scale');
+    this.degrees = r.il('degrees');
+    this.keys = r.il('keys');
+    this.phrase = r.i('phrase');
+    this.form = r.il('form');
+    this.fill = r.il('fill');
+    this.kick = r.il('kick');
+    this.clap = r.il('clap');
+    this.hat = r.il('hat');
+    this.stab = r.il('stab');
+    this.bass = r.il('bass');
+    this.lead = r.il('lead');
+    this.bassMoves = r.il('bass_moves');
+    this.leadTones = r.il('lead_tones');
+    this.padTones = r.il('pad_tones');
+    this.bpm = r.i('bpm');
+    this.swing = r.i('swing');
+    this.root = r.i('root');
+    this.padOctave = r.i('pad_octave');
+    this.leadOctave = r.i('lead_octave');
+    this.leadWave = r.i('lead_wave');
+    this.bassWave = r.i('bass_wave');
+    this.snare = r.b('snare');
+    this.kickLevel = r.d('kick_level');
+    this.kickDecay = r.d('kick_decay');
+    this.clapLevel = r.d('clap_level');
+    this.hatLevel = r.d('hat_level');
+    this.hatOpen = r.d('hat_open');
+    this.bassLevel = r.d('bass_level');
+    this.bassCutoff = r.d('bass_cutoff');
+    this.bassEnv = r.d('bass_env');
+    this.bassLen = r.d('bass_len');
+    this.padLevel = r.d('pad_level');
+    this.padCutoff = r.d('pad_cutoff');
+    this.padAttack = r.d('pad_attack');
+    this.padLen = r.d('pad_len');
+    this.leadLevel = r.d('lead_level');
+    this.leadCutoff = r.d('lead_cutoff');
+    this.leadLen = r.d('lead_len');
+    this.delayMix = r.d('delay_mix');
+    this.reverbMix = r.d('reverb_mix');
+    this.pump = r.d('pump');
+    this.gainDb = r.d('gain_db');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      scale: this.scale,
+      degrees: this.degrees,
+      keys: this.keys,
+      phrase: this.phrase,
+      form: this.form,
+      fill: this.fill,
+      kick: this.kick,
+      clap: this.clap,
+      hat: this.hat,
+      stab: this.stab,
+      bass: this.bass,
+      lead: this.lead,
+      bass_moves: this.bassMoves,
+      lead_tones: this.leadTones,
+      pad_tones: this.padTones,
+      bpm: this.bpm,
+      swing: this.swing,
+      root: this.root,
+      pad_octave: this.padOctave,
+      lead_octave: this.leadOctave,
+      lead_wave: this.leadWave,
+      bass_wave: this.bassWave,
+      snare: this.snare,
+      kick_level: this.kickLevel,
+      kick_decay: this.kickDecay,
+      clap_level: this.clapLevel,
+      hat_level: this.hatLevel,
+      hat_open: this.hatOpen,
+      bass_level: this.bassLevel,
+      bass_cutoff: this.bassCutoff,
+      bass_env: this.bassEnv,
+      bass_len: this.bassLen,
+      pad_level: this.padLevel,
+      pad_cutoff: this.padCutoff,
+      pad_attack: this.padAttack,
+      pad_len: this.padLen,
+      lead_level: this.leadLevel,
+      lead_cutoff: this.leadCutoff,
+      lead_len: this.leadLen,
+      delay_mix: this.delayMix,
+      reverb_mix: this.reverbMix,
+      pump: this.pump,
+      gain_db: this.gainDb,
+    };
+  }
+}
+
+export class TuningRadioStationsTrance {
+  scale: number[];
+  degrees: number[];
+  keys: number[];
+  phrase: number;
+  form: number[];
+  fill: number[];
+  kick: number[];
+  clap: number[];
+  hat: number[];
+  stab: number[];
+  bass: number[];
+  lead: number[];
+  bassMoves: number[];
+  leadTones: number[];
+  padTones: number[];
+  bpm: number;
+  swing: number;
+  root: number;
+  padOctave: number;
+  leadOctave: number;
+  leadWave: number;
+  bassWave: number;
+  snare: boolean;
+  kickLevel: number;
+  kickDecay: number;
+  clapLevel: number;
+  hatLevel: number;
+  hatOpen: number;
+  bassLevel: number;
+  bassCutoff: number;
+  bassEnv: number;
+  bassLen: number;
+  padLevel: number;
+  padCutoff: number;
+  padAttack: number;
+  padLen: number;
+  leadLevel: number;
+  leadCutoff: number;
+  leadLen: number;
+  delayMix: number;
+  reverbMix: number;
+  pump: number;
+  gainDb: number;
+
+  constructor(r: R) {
+    this.scale = r.il('scale');
+    this.degrees = r.il('degrees');
+    this.keys = r.il('keys');
+    this.phrase = r.i('phrase');
+    this.form = r.il('form');
+    this.fill = r.il('fill');
+    this.kick = r.il('kick');
+    this.clap = r.il('clap');
+    this.hat = r.il('hat');
+    this.stab = r.il('stab');
+    this.bass = r.il('bass');
+    this.lead = r.il('lead');
+    this.bassMoves = r.il('bass_moves');
+    this.leadTones = r.il('lead_tones');
+    this.padTones = r.il('pad_tones');
+    this.bpm = r.i('bpm');
+    this.swing = r.i('swing');
+    this.root = r.i('root');
+    this.padOctave = r.i('pad_octave');
+    this.leadOctave = r.i('lead_octave');
+    this.leadWave = r.i('lead_wave');
+    this.bassWave = r.i('bass_wave');
+    this.snare = r.b('snare');
+    this.kickLevel = r.d('kick_level');
+    this.kickDecay = r.d('kick_decay');
+    this.clapLevel = r.d('clap_level');
+    this.hatLevel = r.d('hat_level');
+    this.hatOpen = r.d('hat_open');
+    this.bassLevel = r.d('bass_level');
+    this.bassCutoff = r.d('bass_cutoff');
+    this.bassEnv = r.d('bass_env');
+    this.bassLen = r.d('bass_len');
+    this.padLevel = r.d('pad_level');
+    this.padCutoff = r.d('pad_cutoff');
+    this.padAttack = r.d('pad_attack');
+    this.padLen = r.d('pad_len');
+    this.leadLevel = r.d('lead_level');
+    this.leadCutoff = r.d('lead_cutoff');
+    this.leadLen = r.d('lead_len');
+    this.delayMix = r.d('delay_mix');
+    this.reverbMix = r.d('reverb_mix');
+    this.pump = r.d('pump');
+    this.gainDb = r.d('gain_db');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      scale: this.scale,
+      degrees: this.degrees,
+      keys: this.keys,
+      phrase: this.phrase,
+      form: this.form,
+      fill: this.fill,
+      kick: this.kick,
+      clap: this.clap,
+      hat: this.hat,
+      stab: this.stab,
+      bass: this.bass,
+      lead: this.lead,
+      bass_moves: this.bassMoves,
+      lead_tones: this.leadTones,
+      pad_tones: this.padTones,
+      bpm: this.bpm,
+      swing: this.swing,
+      root: this.root,
+      pad_octave: this.padOctave,
+      lead_octave: this.leadOctave,
+      lead_wave: this.leadWave,
+      bass_wave: this.bassWave,
+      snare: this.snare,
+      kick_level: this.kickLevel,
+      kick_decay: this.kickDecay,
+      clap_level: this.clapLevel,
+      hat_level: this.hatLevel,
+      hat_open: this.hatOpen,
+      bass_level: this.bassLevel,
+      bass_cutoff: this.bassCutoff,
+      bass_env: this.bassEnv,
+      bass_len: this.bassLen,
+      pad_level: this.padLevel,
+      pad_cutoff: this.padCutoff,
+      pad_attack: this.padAttack,
+      pad_len: this.padLen,
+      lead_level: this.leadLevel,
+      lead_cutoff: this.leadCutoff,
+      lead_len: this.leadLen,
+      delay_mix: this.delayMix,
+      reverb_mix: this.reverbMix,
+      pump: this.pump,
+      gain_db: this.gainDb,
+    };
+  }
+}
+
+export class TuningRadioStationsDeephouse {
+  scale: number[];
+  degrees: number[];
+  keys: number[];
+  phrase: number;
+  form: number[];
+  fill: number[];
+  kick: number[];
+  clap: number[];
+  hat: number[];
+  stab: number[];
+  bass: number[];
+  lead: number[];
+  bassMoves: number[];
+  leadTones: number[];
+  padTones: number[];
+  bpm: number;
+  swing: number;
+  root: number;
+  padOctave: number;
+  leadOctave: number;
+  leadWave: number;
+  bassWave: number;
+  snare: boolean;
+  kickLevel: number;
+  kickDecay: number;
+  clapLevel: number;
+  hatLevel: number;
+  hatOpen: number;
+  bassLevel: number;
+  bassCutoff: number;
+  bassEnv: number;
+  bassLen: number;
+  padLevel: number;
+  padCutoff: number;
+  padAttack: number;
+  padLen: number;
+  leadLevel: number;
+  leadCutoff: number;
+  leadLen: number;
+  delayMix: number;
+  reverbMix: number;
+  pump: number;
+  gainDb: number;
+
+  constructor(r: R) {
+    this.scale = r.il('scale');
+    this.degrees = r.il('degrees');
+    this.keys = r.il('keys');
+    this.phrase = r.i('phrase');
+    this.form = r.il('form');
+    this.fill = r.il('fill');
+    this.kick = r.il('kick');
+    this.clap = r.il('clap');
+    this.hat = r.il('hat');
+    this.stab = r.il('stab');
+    this.bass = r.il('bass');
+    this.lead = r.il('lead');
+    this.bassMoves = r.il('bass_moves');
+    this.leadTones = r.il('lead_tones');
+    this.padTones = r.il('pad_tones');
+    this.bpm = r.i('bpm');
+    this.swing = r.i('swing');
+    this.root = r.i('root');
+    this.padOctave = r.i('pad_octave');
+    this.leadOctave = r.i('lead_octave');
+    this.leadWave = r.i('lead_wave');
+    this.bassWave = r.i('bass_wave');
+    this.snare = r.b('snare');
+    this.kickLevel = r.d('kick_level');
+    this.kickDecay = r.d('kick_decay');
+    this.clapLevel = r.d('clap_level');
+    this.hatLevel = r.d('hat_level');
+    this.hatOpen = r.d('hat_open');
+    this.bassLevel = r.d('bass_level');
+    this.bassCutoff = r.d('bass_cutoff');
+    this.bassEnv = r.d('bass_env');
+    this.bassLen = r.d('bass_len');
+    this.padLevel = r.d('pad_level');
+    this.padCutoff = r.d('pad_cutoff');
+    this.padAttack = r.d('pad_attack');
+    this.padLen = r.d('pad_len');
+    this.leadLevel = r.d('lead_level');
+    this.leadCutoff = r.d('lead_cutoff');
+    this.leadLen = r.d('lead_len');
+    this.delayMix = r.d('delay_mix');
+    this.reverbMix = r.d('reverb_mix');
+    this.pump = r.d('pump');
+    this.gainDb = r.d('gain_db');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      scale: this.scale,
+      degrees: this.degrees,
+      keys: this.keys,
+      phrase: this.phrase,
+      form: this.form,
+      fill: this.fill,
+      kick: this.kick,
+      clap: this.clap,
+      hat: this.hat,
+      stab: this.stab,
+      bass: this.bass,
+      lead: this.lead,
+      bass_moves: this.bassMoves,
+      lead_tones: this.leadTones,
+      pad_tones: this.padTones,
+      bpm: this.bpm,
+      swing: this.swing,
+      root: this.root,
+      pad_octave: this.padOctave,
+      lead_octave: this.leadOctave,
+      lead_wave: this.leadWave,
+      bass_wave: this.bassWave,
+      snare: this.snare,
+      kick_level: this.kickLevel,
+      kick_decay: this.kickDecay,
+      clap_level: this.clapLevel,
+      hat_level: this.hatLevel,
+      hat_open: this.hatOpen,
+      bass_level: this.bassLevel,
+      bass_cutoff: this.bassCutoff,
+      bass_env: this.bassEnv,
+      bass_len: this.bassLen,
+      pad_level: this.padLevel,
+      pad_cutoff: this.padCutoff,
+      pad_attack: this.padAttack,
+      pad_len: this.padLen,
+      lead_level: this.leadLevel,
+      lead_cutoff: this.leadCutoff,
+      lead_len: this.leadLen,
+      delay_mix: this.delayMix,
+      reverb_mix: this.reverbMix,
+      pump: this.pump,
+      gain_db: this.gainDb,
+    };
+  }
+}
+
+export class TuningRadioStationsDnb {
+  scale: number[];
+  degrees: number[];
+  keys: number[];
+  phrase: number;
+  form: number[];
+  fill: number[];
+  kick: number[];
+  clap: number[];
+  hat: number[];
+  stab: number[];
+  bass: number[];
+  lead: number[];
+  bassMoves: number[];
+  leadTones: number[];
+  padTones: number[];
+  bpm: number;
+  swing: number;
+  root: number;
+  padOctave: number;
+  leadOctave: number;
+  leadWave: number;
+  bassWave: number;
+  snare: boolean;
+  kickLevel: number;
+  kickDecay: number;
+  clapLevel: number;
+  hatLevel: number;
+  hatOpen: number;
+  bassLevel: number;
+  bassCutoff: number;
+  bassEnv: number;
+  bassLen: number;
+  padLevel: number;
+  padCutoff: number;
+  padAttack: number;
+  padLen: number;
+  leadLevel: number;
+  leadCutoff: number;
+  leadLen: number;
+  delayMix: number;
+  reverbMix: number;
+  pump: number;
+  gainDb: number;
+
+  constructor(r: R) {
+    this.scale = r.il('scale');
+    this.degrees = r.il('degrees');
+    this.keys = r.il('keys');
+    this.phrase = r.i('phrase');
+    this.form = r.il('form');
+    this.fill = r.il('fill');
+    this.kick = r.il('kick');
+    this.clap = r.il('clap');
+    this.hat = r.il('hat');
+    this.stab = r.il('stab');
+    this.bass = r.il('bass');
+    this.lead = r.il('lead');
+    this.bassMoves = r.il('bass_moves');
+    this.leadTones = r.il('lead_tones');
+    this.padTones = r.il('pad_tones');
+    this.bpm = r.i('bpm');
+    this.swing = r.i('swing');
+    this.root = r.i('root');
+    this.padOctave = r.i('pad_octave');
+    this.leadOctave = r.i('lead_octave');
+    this.leadWave = r.i('lead_wave');
+    this.bassWave = r.i('bass_wave');
+    this.snare = r.b('snare');
+    this.kickLevel = r.d('kick_level');
+    this.kickDecay = r.d('kick_decay');
+    this.clapLevel = r.d('clap_level');
+    this.hatLevel = r.d('hat_level');
+    this.hatOpen = r.d('hat_open');
+    this.bassLevel = r.d('bass_level');
+    this.bassCutoff = r.d('bass_cutoff');
+    this.bassEnv = r.d('bass_env');
+    this.bassLen = r.d('bass_len');
+    this.padLevel = r.d('pad_level');
+    this.padCutoff = r.d('pad_cutoff');
+    this.padAttack = r.d('pad_attack');
+    this.padLen = r.d('pad_len');
+    this.leadLevel = r.d('lead_level');
+    this.leadCutoff = r.d('lead_cutoff');
+    this.leadLen = r.d('lead_len');
+    this.delayMix = r.d('delay_mix');
+    this.reverbMix = r.d('reverb_mix');
+    this.pump = r.d('pump');
+    this.gainDb = r.d('gain_db');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      scale: this.scale,
+      degrees: this.degrees,
+      keys: this.keys,
+      phrase: this.phrase,
+      form: this.form,
+      fill: this.fill,
+      kick: this.kick,
+      clap: this.clap,
+      hat: this.hat,
+      stab: this.stab,
+      bass: this.bass,
+      lead: this.lead,
+      bass_moves: this.bassMoves,
+      lead_tones: this.leadTones,
+      pad_tones: this.padTones,
+      bpm: this.bpm,
+      swing: this.swing,
+      root: this.root,
+      pad_octave: this.padOctave,
+      lead_octave: this.leadOctave,
+      lead_wave: this.leadWave,
+      bass_wave: this.bassWave,
+      snare: this.snare,
+      kick_level: this.kickLevel,
+      kick_decay: this.kickDecay,
+      clap_level: this.clapLevel,
+      hat_level: this.hatLevel,
+      hat_open: this.hatOpen,
+      bass_level: this.bassLevel,
+      bass_cutoff: this.bassCutoff,
+      bass_env: this.bassEnv,
+      bass_len: this.bassLen,
+      pad_level: this.padLevel,
+      pad_cutoff: this.padCutoff,
+      pad_attack: this.padAttack,
+      pad_len: this.padLen,
+      lead_level: this.leadLevel,
+      lead_cutoff: this.leadCutoff,
+      lead_len: this.leadLen,
+      delay_mix: this.delayMix,
+      reverb_mix: this.reverbMix,
+      pump: this.pump,
+      gain_db: this.gainDb,
+    };
+  }
+}
+
+export class TuningRadioStationsSynthwave {
+  scale: number[];
+  degrees: number[];
+  keys: number[];
+  phrase: number;
+  form: number[];
+  fill: number[];
+  kick: number[];
+  clap: number[];
+  hat: number[];
+  stab: number[];
+  bass: number[];
+  lead: number[];
+  bassMoves: number[];
+  leadTones: number[];
+  padTones: number[];
+  bpm: number;
+  swing: number;
+  root: number;
+  padOctave: number;
+  leadOctave: number;
+  leadWave: number;
+  bassWave: number;
+  snare: boolean;
+  kickLevel: number;
+  kickDecay: number;
+  clapLevel: number;
+  hatLevel: number;
+  hatOpen: number;
+  bassLevel: number;
+  bassCutoff: number;
+  bassEnv: number;
+  bassLen: number;
+  padLevel: number;
+  padCutoff: number;
+  padAttack: number;
+  padLen: number;
+  leadLevel: number;
+  leadCutoff: number;
+  leadLen: number;
+  delayMix: number;
+  reverbMix: number;
+  pump: number;
+  gainDb: number;
+
+  constructor(r: R) {
+    this.scale = r.il('scale');
+    this.degrees = r.il('degrees');
+    this.keys = r.il('keys');
+    this.phrase = r.i('phrase');
+    this.form = r.il('form');
+    this.fill = r.il('fill');
+    this.kick = r.il('kick');
+    this.clap = r.il('clap');
+    this.hat = r.il('hat');
+    this.stab = r.il('stab');
+    this.bass = r.il('bass');
+    this.lead = r.il('lead');
+    this.bassMoves = r.il('bass_moves');
+    this.leadTones = r.il('lead_tones');
+    this.padTones = r.il('pad_tones');
+    this.bpm = r.i('bpm');
+    this.swing = r.i('swing');
+    this.root = r.i('root');
+    this.padOctave = r.i('pad_octave');
+    this.leadOctave = r.i('lead_octave');
+    this.leadWave = r.i('lead_wave');
+    this.bassWave = r.i('bass_wave');
+    this.snare = r.b('snare');
+    this.kickLevel = r.d('kick_level');
+    this.kickDecay = r.d('kick_decay');
+    this.clapLevel = r.d('clap_level');
+    this.hatLevel = r.d('hat_level');
+    this.hatOpen = r.d('hat_open');
+    this.bassLevel = r.d('bass_level');
+    this.bassCutoff = r.d('bass_cutoff');
+    this.bassEnv = r.d('bass_env');
+    this.bassLen = r.d('bass_len');
+    this.padLevel = r.d('pad_level');
+    this.padCutoff = r.d('pad_cutoff');
+    this.padAttack = r.d('pad_attack');
+    this.padLen = r.d('pad_len');
+    this.leadLevel = r.d('lead_level');
+    this.leadCutoff = r.d('lead_cutoff');
+    this.leadLen = r.d('lead_len');
+    this.delayMix = r.d('delay_mix');
+    this.reverbMix = r.d('reverb_mix');
+    this.pump = r.d('pump');
+    this.gainDb = r.d('gain_db');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      scale: this.scale,
+      degrees: this.degrees,
+      keys: this.keys,
+      phrase: this.phrase,
+      form: this.form,
+      fill: this.fill,
+      kick: this.kick,
+      clap: this.clap,
+      hat: this.hat,
+      stab: this.stab,
+      bass: this.bass,
+      lead: this.lead,
+      bass_moves: this.bassMoves,
+      lead_tones: this.leadTones,
+      pad_tones: this.padTones,
+      bpm: this.bpm,
+      swing: this.swing,
+      root: this.root,
+      pad_octave: this.padOctave,
+      lead_octave: this.leadOctave,
+      lead_wave: this.leadWave,
+      bass_wave: this.bassWave,
+      snare: this.snare,
+      kick_level: this.kickLevel,
+      kick_decay: this.kickDecay,
+      clap_level: this.clapLevel,
+      hat_level: this.hatLevel,
+      hat_open: this.hatOpen,
+      bass_level: this.bassLevel,
+      bass_cutoff: this.bassCutoff,
+      bass_env: this.bassEnv,
+      bass_len: this.bassLen,
+      pad_level: this.padLevel,
+      pad_cutoff: this.padCutoff,
+      pad_attack: this.padAttack,
+      pad_len: this.padLen,
+      lead_level: this.leadLevel,
+      lead_cutoff: this.leadCutoff,
+      lead_len: this.leadLen,
+      delay_mix: this.delayMix,
+      reverb_mix: this.reverbMix,
+      pump: this.pump,
+      gain_db: this.gainDb,
     };
   }
 }

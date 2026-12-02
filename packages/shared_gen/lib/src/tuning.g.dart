@@ -117,7 +117,8 @@ class Tuning {
         nature = TuningNature._(r.sub('nature')),
         flow = TuningFlow._(r.sub('flow')),
         models = TuningModels._(r.sub('models')),
-        coop = TuningCoop._(r.sub('coop'));
+        coop = TuningCoop._(r.sub('coop')),
+        radio = TuningRadio._(r.sub('radio'));
 
   factory Tuning.fromYaml(String src) {
     final y = loadYaml(src);
@@ -277,6 +278,9 @@ class Tuning {
   /// never here (C12). server/coop reads this block through metro gen (internal/shared).
   final TuningCoop coop;
 
+  /// specs/radio.md; names in i18n (radioStation_<id>), colours in design/tokens.json color.radio
+  final TuningRadio radio;
+
   Map<String, Object> toJson() => {
         'car_scale': carScale,
         'lane_width_m': laneWidthM,
@@ -328,6 +332,7 @@ class Tuning {
         'flow': flow.toJson(),
         'models': models.toJson(),
         'coop': coop.toJson(),
+        'radio': radio.toJson(),
       };
 
   /// Dotted YAML path → value, for diffs against the loaded file.
@@ -7618,5 +7623,1361 @@ class TuningCoop {
         'party_week_push_s': partyWeekPushS,
         'party_week_flush_s': partyWeekFlushS,
         'keep_party_week_days': keepPartyWeekDays,
+      };
+}
+
+/// specs/radio.md; names in i18n (radioStation_<id>), colours in design/tokens.json color.radio
+class TuningRadio {
+  TuningRadio._(_R r)
+      : enabled = r.b('enabled'),
+        volume = r.d('volume'),
+        duck = r.d('duck'),
+        fadeS = r.d('fade_s'),
+        pauseFadeS = r.d('pause_fade_s'),
+        ceilingDb = r.d('ceiling_db'),
+        masterDb = r.d('master_db'),
+        reverbSize = r.d('reverb_size'),
+        reverbDamp = r.d('reverb_damp'),
+        toastS = r.d('toast_s'),
+        bufferS = r.d('buffer_s'),
+        stations = TuningRadioStations._(r.sub('stations'));
+
+  bool enabled;
+
+  /// default volume 0..1 (the device setting keeps the player's)
+  double volume;
+
+  /// volume factor under a ducking overlay (Camera, cards, dialogue)
+  double duck;
+
+  /// station cross-fade
+  double fadeS;
+
+  /// fade before the sequencer stops on pause
+  double pauseFadeS;
+
+  /// limiter ceiling (never exceeded; true peak stays ≤ -1 dBTP)
+  double ceilingDb;
+
+  double masterDb;
+
+  double reverbSize;
+
+  double reverbDamp;
+
+  double toastS;
+
+  /// F: PCM generated ahead of playback
+  double bufferS;
+
+  /// Stations in dial order. P0 (rules): scale … pad_tones, % per step of the 16 in a bar; form =
+  /// layer mask per section (1 kick, 2 clap, 4 hat, 8 bass, 16 pad, 32 lead). P2 (sound): the rest;
+  /// gain_db is measured offline so every station sits at -16 LUFS (specs/radio.md "Hlasitost").
+  final TuningRadioStations stations;
+
+  Map<String, Object> toJson() => {
+        'enabled': enabled,
+        'volume': volume,
+        'duck': duck,
+        'fade_s': fadeS,
+        'pause_fade_s': pauseFadeS,
+        'ceiling_db': ceilingDb,
+        'master_db': masterDb,
+        'reverb_size': reverbSize,
+        'reverb_damp': reverbDamp,
+        'toast_s': toastS,
+        'buffer_s': bufferS,
+        'stations': stations.toJson(),
+      };
+}
+
+/// Stations in dial order. P0 (rules): scale … pad_tones, % per step of the 16 in a bar; form =
+/// layer mask per section (1 kick, 2 clap, 4 hat, 8 bass, 16 pad, 32 lead). P2 (sound): the rest;
+/// gain_db is measured offline so every station sits at -16 LUFS (specs/radio.md "Hlasitost").
+class TuningRadioStations {
+  TuningRadioStations._(_R r)
+      : minimal = TuningRadioStationsMinimal._(r.sub('minimal')),
+        ambient = TuningRadioStationsAmbient._(r.sub('ambient')),
+        techno = TuningRadioStationsTechno._(r.sub('techno')),
+        trance = TuningRadioStationsTrance._(r.sub('trance')),
+        deephouse = TuningRadioStationsDeephouse._(r.sub('deephouse')),
+        dnb = TuningRadioStationsDnb._(r.sub('dnb')),
+        synthwave = TuningRadioStationsSynthwave._(r.sub('synthwave'));
+
+  final TuningRadioStationsMinimal minimal;
+
+  final TuningRadioStationsAmbient ambient;
+
+  final TuningRadioStationsTechno techno;
+
+  final TuningRadioStationsTrance trance;
+
+  final TuningRadioStationsDeephouse deephouse;
+
+  final TuningRadioStationsDnb dnb;
+
+  final TuningRadioStationsSynthwave synthwave;
+
+  Map<String, Object> toJson() => {
+        'minimal': minimal.toJson(),
+        'ambient': ambient.toJson(),
+        'techno': techno.toJson(),
+        'trance': trance.toJson(),
+        'deephouse': deephouse.toJson(),
+        'dnb': dnb.toJson(),
+        'synthwave': synthwave.toJson(),
+      };
+}
+
+class TuningRadioStationsMinimal {
+  TuningRadioStationsMinimal._(_R r)
+      : scale = r.il('scale'),
+        degrees = r.il('degrees'),
+        keys = r.il('keys'),
+        phrase = r.i('phrase'),
+        form = r.il('form'),
+        fill = r.il('fill'),
+        kick = r.il('kick'),
+        clap = r.il('clap'),
+        hat = r.il('hat'),
+        stab = r.il('stab'),
+        bass = r.il('bass'),
+        lead = r.il('lead'),
+        bassMoves = r.il('bass_moves'),
+        leadTones = r.il('lead_tones'),
+        padTones = r.il('pad_tones'),
+        bpm = r.i('bpm'),
+        swing = r.i('swing'),
+        root = r.i('root'),
+        padOctave = r.i('pad_octave'),
+        leadOctave = r.i('lead_octave'),
+        leadWave = r.i('lead_wave'),
+        bassWave = r.i('bass_wave'),
+        snare = r.b('snare'),
+        kickLevel = r.d('kick_level'),
+        kickDecay = r.d('kick_decay'),
+        clapLevel = r.d('clap_level'),
+        hatLevel = r.d('hat_level'),
+        hatOpen = r.d('hat_open'),
+        bassLevel = r.d('bass_level'),
+        bassCutoff = r.d('bass_cutoff'),
+        bassEnv = r.d('bass_env'),
+        bassLen = r.d('bass_len'),
+        padLevel = r.d('pad_level'),
+        padCutoff = r.d('pad_cutoff'),
+        padAttack = r.d('pad_attack'),
+        padLen = r.d('pad_len'),
+        leadLevel = r.d('lead_level'),
+        leadCutoff = r.d('lead_cutoff'),
+        leadLen = r.d('lead_len'),
+        delayMix = r.d('delay_mix'),
+        reverbMix = r.d('reverb_mix'),
+        pump = r.d('pump'),
+        gainDb = r.d('gain_db');
+
+  List<int> scale;
+
+  List<int> degrees;
+
+  List<int> keys;
+
+  int phrase;
+
+  List<int> form;
+
+  List<int> fill;
+
+  List<int> kick;
+
+  List<int> clap;
+
+  List<int> hat;
+
+  List<int> stab;
+
+  List<int> bass;
+
+  List<int> lead;
+
+  List<int> bassMoves;
+
+  List<int> leadTones;
+
+  List<int> padTones;
+
+  int bpm;
+
+  int swing;
+
+  int root;
+
+  int padOctave;
+
+  int leadOctave;
+
+  int leadWave;
+
+  int bassWave;
+
+  bool snare;
+
+  double kickLevel;
+
+  double kickDecay;
+
+  double clapLevel;
+
+  double hatLevel;
+
+  double hatOpen;
+
+  double bassLevel;
+
+  double bassCutoff;
+
+  double bassEnv;
+
+  double bassLen;
+
+  double padLevel;
+
+  double padCutoff;
+
+  double padAttack;
+
+  double padLen;
+
+  double leadLevel;
+
+  double leadCutoff;
+
+  double leadLen;
+
+  double delayMix;
+
+  double reverbMix;
+
+  double pump;
+
+  double gainDb;
+
+  Map<String, Object> toJson() => {
+        'scale': scale,
+        'degrees': degrees,
+        'keys': keys,
+        'phrase': phrase,
+        'form': form,
+        'fill': fill,
+        'kick': kick,
+        'clap': clap,
+        'hat': hat,
+        'stab': stab,
+        'bass': bass,
+        'lead': lead,
+        'bass_moves': bassMoves,
+        'lead_tones': leadTones,
+        'pad_tones': padTones,
+        'bpm': bpm,
+        'swing': swing,
+        'root': root,
+        'pad_octave': padOctave,
+        'lead_octave': leadOctave,
+        'lead_wave': leadWave,
+        'bass_wave': bassWave,
+        'snare': snare,
+        'kick_level': kickLevel,
+        'kick_decay': kickDecay,
+        'clap_level': clapLevel,
+        'hat_level': hatLevel,
+        'hat_open': hatOpen,
+        'bass_level': bassLevel,
+        'bass_cutoff': bassCutoff,
+        'bass_env': bassEnv,
+        'bass_len': bassLen,
+        'pad_level': padLevel,
+        'pad_cutoff': padCutoff,
+        'pad_attack': padAttack,
+        'pad_len': padLen,
+        'lead_level': leadLevel,
+        'lead_cutoff': leadCutoff,
+        'lead_len': leadLen,
+        'delay_mix': delayMix,
+        'reverb_mix': reverbMix,
+        'pump': pump,
+        'gain_db': gainDb,
+      };
+}
+
+class TuningRadioStationsAmbient {
+  TuningRadioStationsAmbient._(_R r)
+      : scale = r.il('scale'),
+        degrees = r.il('degrees'),
+        keys = r.il('keys'),
+        phrase = r.i('phrase'),
+        form = r.il('form'),
+        fill = r.il('fill'),
+        kick = r.il('kick'),
+        clap = r.il('clap'),
+        hat = r.il('hat'),
+        stab = r.il('stab'),
+        bass = r.il('bass'),
+        lead = r.il('lead'),
+        bassMoves = r.il('bass_moves'),
+        leadTones = r.il('lead_tones'),
+        padTones = r.il('pad_tones'),
+        bpm = r.i('bpm'),
+        swing = r.i('swing'),
+        root = r.i('root'),
+        padOctave = r.i('pad_octave'),
+        leadOctave = r.i('lead_octave'),
+        leadWave = r.i('lead_wave'),
+        bassWave = r.i('bass_wave'),
+        snare = r.b('snare'),
+        kickLevel = r.d('kick_level'),
+        kickDecay = r.d('kick_decay'),
+        clapLevel = r.d('clap_level'),
+        hatLevel = r.d('hat_level'),
+        hatOpen = r.d('hat_open'),
+        bassLevel = r.d('bass_level'),
+        bassCutoff = r.d('bass_cutoff'),
+        bassEnv = r.d('bass_env'),
+        bassLen = r.d('bass_len'),
+        padLevel = r.d('pad_level'),
+        padCutoff = r.d('pad_cutoff'),
+        padAttack = r.d('pad_attack'),
+        padLen = r.d('pad_len'),
+        leadLevel = r.d('lead_level'),
+        leadCutoff = r.d('lead_cutoff'),
+        leadLen = r.d('lead_len'),
+        delayMix = r.d('delay_mix'),
+        reverbMix = r.d('reverb_mix'),
+        pump = r.d('pump'),
+        gainDb = r.d('gain_db');
+
+  List<int> scale;
+
+  List<int> degrees;
+
+  List<int> keys;
+
+  int phrase;
+
+  List<int> form;
+
+  List<int> fill;
+
+  List<int> kick;
+
+  List<int> clap;
+
+  List<int> hat;
+
+  List<int> stab;
+
+  List<int> bass;
+
+  List<int> lead;
+
+  List<int> bassMoves;
+
+  List<int> leadTones;
+
+  List<int> padTones;
+
+  int bpm;
+
+  int swing;
+
+  int root;
+
+  int padOctave;
+
+  int leadOctave;
+
+  int leadWave;
+
+  int bassWave;
+
+  bool snare;
+
+  double kickLevel;
+
+  double kickDecay;
+
+  double clapLevel;
+
+  double hatLevel;
+
+  double hatOpen;
+
+  double bassLevel;
+
+  double bassCutoff;
+
+  double bassEnv;
+
+  double bassLen;
+
+  double padLevel;
+
+  double padCutoff;
+
+  double padAttack;
+
+  double padLen;
+
+  double leadLevel;
+
+  double leadCutoff;
+
+  double leadLen;
+
+  double delayMix;
+
+  double reverbMix;
+
+  double pump;
+
+  double gainDb;
+
+  Map<String, Object> toJson() => {
+        'scale': scale,
+        'degrees': degrees,
+        'keys': keys,
+        'phrase': phrase,
+        'form': form,
+        'fill': fill,
+        'kick': kick,
+        'clap': clap,
+        'hat': hat,
+        'stab': stab,
+        'bass': bass,
+        'lead': lead,
+        'bass_moves': bassMoves,
+        'lead_tones': leadTones,
+        'pad_tones': padTones,
+        'bpm': bpm,
+        'swing': swing,
+        'root': root,
+        'pad_octave': padOctave,
+        'lead_octave': leadOctave,
+        'lead_wave': leadWave,
+        'bass_wave': bassWave,
+        'snare': snare,
+        'kick_level': kickLevel,
+        'kick_decay': kickDecay,
+        'clap_level': clapLevel,
+        'hat_level': hatLevel,
+        'hat_open': hatOpen,
+        'bass_level': bassLevel,
+        'bass_cutoff': bassCutoff,
+        'bass_env': bassEnv,
+        'bass_len': bassLen,
+        'pad_level': padLevel,
+        'pad_cutoff': padCutoff,
+        'pad_attack': padAttack,
+        'pad_len': padLen,
+        'lead_level': leadLevel,
+        'lead_cutoff': leadCutoff,
+        'lead_len': leadLen,
+        'delay_mix': delayMix,
+        'reverb_mix': reverbMix,
+        'pump': pump,
+        'gain_db': gainDb,
+      };
+}
+
+class TuningRadioStationsTechno {
+  TuningRadioStationsTechno._(_R r)
+      : scale = r.il('scale'),
+        degrees = r.il('degrees'),
+        keys = r.il('keys'),
+        phrase = r.i('phrase'),
+        form = r.il('form'),
+        fill = r.il('fill'),
+        kick = r.il('kick'),
+        clap = r.il('clap'),
+        hat = r.il('hat'),
+        stab = r.il('stab'),
+        bass = r.il('bass'),
+        lead = r.il('lead'),
+        bassMoves = r.il('bass_moves'),
+        leadTones = r.il('lead_tones'),
+        padTones = r.il('pad_tones'),
+        bpm = r.i('bpm'),
+        swing = r.i('swing'),
+        root = r.i('root'),
+        padOctave = r.i('pad_octave'),
+        leadOctave = r.i('lead_octave'),
+        leadWave = r.i('lead_wave'),
+        bassWave = r.i('bass_wave'),
+        snare = r.b('snare'),
+        kickLevel = r.d('kick_level'),
+        kickDecay = r.d('kick_decay'),
+        clapLevel = r.d('clap_level'),
+        hatLevel = r.d('hat_level'),
+        hatOpen = r.d('hat_open'),
+        bassLevel = r.d('bass_level'),
+        bassCutoff = r.d('bass_cutoff'),
+        bassEnv = r.d('bass_env'),
+        bassLen = r.d('bass_len'),
+        padLevel = r.d('pad_level'),
+        padCutoff = r.d('pad_cutoff'),
+        padAttack = r.d('pad_attack'),
+        padLen = r.d('pad_len'),
+        leadLevel = r.d('lead_level'),
+        leadCutoff = r.d('lead_cutoff'),
+        leadLen = r.d('lead_len'),
+        delayMix = r.d('delay_mix'),
+        reverbMix = r.d('reverb_mix'),
+        pump = r.d('pump'),
+        gainDb = r.d('gain_db');
+
+  List<int> scale;
+
+  List<int> degrees;
+
+  List<int> keys;
+
+  int phrase;
+
+  List<int> form;
+
+  List<int> fill;
+
+  List<int> kick;
+
+  List<int> clap;
+
+  List<int> hat;
+
+  List<int> stab;
+
+  List<int> bass;
+
+  List<int> lead;
+
+  List<int> bassMoves;
+
+  List<int> leadTones;
+
+  List<int> padTones;
+
+  int bpm;
+
+  int swing;
+
+  int root;
+
+  int padOctave;
+
+  int leadOctave;
+
+  int leadWave;
+
+  int bassWave;
+
+  bool snare;
+
+  double kickLevel;
+
+  double kickDecay;
+
+  double clapLevel;
+
+  double hatLevel;
+
+  double hatOpen;
+
+  double bassLevel;
+
+  double bassCutoff;
+
+  double bassEnv;
+
+  double bassLen;
+
+  double padLevel;
+
+  double padCutoff;
+
+  double padAttack;
+
+  double padLen;
+
+  double leadLevel;
+
+  double leadCutoff;
+
+  double leadLen;
+
+  double delayMix;
+
+  double reverbMix;
+
+  double pump;
+
+  double gainDb;
+
+  Map<String, Object> toJson() => {
+        'scale': scale,
+        'degrees': degrees,
+        'keys': keys,
+        'phrase': phrase,
+        'form': form,
+        'fill': fill,
+        'kick': kick,
+        'clap': clap,
+        'hat': hat,
+        'stab': stab,
+        'bass': bass,
+        'lead': lead,
+        'bass_moves': bassMoves,
+        'lead_tones': leadTones,
+        'pad_tones': padTones,
+        'bpm': bpm,
+        'swing': swing,
+        'root': root,
+        'pad_octave': padOctave,
+        'lead_octave': leadOctave,
+        'lead_wave': leadWave,
+        'bass_wave': bassWave,
+        'snare': snare,
+        'kick_level': kickLevel,
+        'kick_decay': kickDecay,
+        'clap_level': clapLevel,
+        'hat_level': hatLevel,
+        'hat_open': hatOpen,
+        'bass_level': bassLevel,
+        'bass_cutoff': bassCutoff,
+        'bass_env': bassEnv,
+        'bass_len': bassLen,
+        'pad_level': padLevel,
+        'pad_cutoff': padCutoff,
+        'pad_attack': padAttack,
+        'pad_len': padLen,
+        'lead_level': leadLevel,
+        'lead_cutoff': leadCutoff,
+        'lead_len': leadLen,
+        'delay_mix': delayMix,
+        'reverb_mix': reverbMix,
+        'pump': pump,
+        'gain_db': gainDb,
+      };
+}
+
+class TuningRadioStationsTrance {
+  TuningRadioStationsTrance._(_R r)
+      : scale = r.il('scale'),
+        degrees = r.il('degrees'),
+        keys = r.il('keys'),
+        phrase = r.i('phrase'),
+        form = r.il('form'),
+        fill = r.il('fill'),
+        kick = r.il('kick'),
+        clap = r.il('clap'),
+        hat = r.il('hat'),
+        stab = r.il('stab'),
+        bass = r.il('bass'),
+        lead = r.il('lead'),
+        bassMoves = r.il('bass_moves'),
+        leadTones = r.il('lead_tones'),
+        padTones = r.il('pad_tones'),
+        bpm = r.i('bpm'),
+        swing = r.i('swing'),
+        root = r.i('root'),
+        padOctave = r.i('pad_octave'),
+        leadOctave = r.i('lead_octave'),
+        leadWave = r.i('lead_wave'),
+        bassWave = r.i('bass_wave'),
+        snare = r.b('snare'),
+        kickLevel = r.d('kick_level'),
+        kickDecay = r.d('kick_decay'),
+        clapLevel = r.d('clap_level'),
+        hatLevel = r.d('hat_level'),
+        hatOpen = r.d('hat_open'),
+        bassLevel = r.d('bass_level'),
+        bassCutoff = r.d('bass_cutoff'),
+        bassEnv = r.d('bass_env'),
+        bassLen = r.d('bass_len'),
+        padLevel = r.d('pad_level'),
+        padCutoff = r.d('pad_cutoff'),
+        padAttack = r.d('pad_attack'),
+        padLen = r.d('pad_len'),
+        leadLevel = r.d('lead_level'),
+        leadCutoff = r.d('lead_cutoff'),
+        leadLen = r.d('lead_len'),
+        delayMix = r.d('delay_mix'),
+        reverbMix = r.d('reverb_mix'),
+        pump = r.d('pump'),
+        gainDb = r.d('gain_db');
+
+  List<int> scale;
+
+  List<int> degrees;
+
+  List<int> keys;
+
+  int phrase;
+
+  List<int> form;
+
+  List<int> fill;
+
+  List<int> kick;
+
+  List<int> clap;
+
+  List<int> hat;
+
+  List<int> stab;
+
+  List<int> bass;
+
+  List<int> lead;
+
+  List<int> bassMoves;
+
+  List<int> leadTones;
+
+  List<int> padTones;
+
+  int bpm;
+
+  int swing;
+
+  int root;
+
+  int padOctave;
+
+  int leadOctave;
+
+  int leadWave;
+
+  int bassWave;
+
+  bool snare;
+
+  double kickLevel;
+
+  double kickDecay;
+
+  double clapLevel;
+
+  double hatLevel;
+
+  double hatOpen;
+
+  double bassLevel;
+
+  double bassCutoff;
+
+  double bassEnv;
+
+  double bassLen;
+
+  double padLevel;
+
+  double padCutoff;
+
+  double padAttack;
+
+  double padLen;
+
+  double leadLevel;
+
+  double leadCutoff;
+
+  double leadLen;
+
+  double delayMix;
+
+  double reverbMix;
+
+  double pump;
+
+  double gainDb;
+
+  Map<String, Object> toJson() => {
+        'scale': scale,
+        'degrees': degrees,
+        'keys': keys,
+        'phrase': phrase,
+        'form': form,
+        'fill': fill,
+        'kick': kick,
+        'clap': clap,
+        'hat': hat,
+        'stab': stab,
+        'bass': bass,
+        'lead': lead,
+        'bass_moves': bassMoves,
+        'lead_tones': leadTones,
+        'pad_tones': padTones,
+        'bpm': bpm,
+        'swing': swing,
+        'root': root,
+        'pad_octave': padOctave,
+        'lead_octave': leadOctave,
+        'lead_wave': leadWave,
+        'bass_wave': bassWave,
+        'snare': snare,
+        'kick_level': kickLevel,
+        'kick_decay': kickDecay,
+        'clap_level': clapLevel,
+        'hat_level': hatLevel,
+        'hat_open': hatOpen,
+        'bass_level': bassLevel,
+        'bass_cutoff': bassCutoff,
+        'bass_env': bassEnv,
+        'bass_len': bassLen,
+        'pad_level': padLevel,
+        'pad_cutoff': padCutoff,
+        'pad_attack': padAttack,
+        'pad_len': padLen,
+        'lead_level': leadLevel,
+        'lead_cutoff': leadCutoff,
+        'lead_len': leadLen,
+        'delay_mix': delayMix,
+        'reverb_mix': reverbMix,
+        'pump': pump,
+        'gain_db': gainDb,
+      };
+}
+
+class TuningRadioStationsDeephouse {
+  TuningRadioStationsDeephouse._(_R r)
+      : scale = r.il('scale'),
+        degrees = r.il('degrees'),
+        keys = r.il('keys'),
+        phrase = r.i('phrase'),
+        form = r.il('form'),
+        fill = r.il('fill'),
+        kick = r.il('kick'),
+        clap = r.il('clap'),
+        hat = r.il('hat'),
+        stab = r.il('stab'),
+        bass = r.il('bass'),
+        lead = r.il('lead'),
+        bassMoves = r.il('bass_moves'),
+        leadTones = r.il('lead_tones'),
+        padTones = r.il('pad_tones'),
+        bpm = r.i('bpm'),
+        swing = r.i('swing'),
+        root = r.i('root'),
+        padOctave = r.i('pad_octave'),
+        leadOctave = r.i('lead_octave'),
+        leadWave = r.i('lead_wave'),
+        bassWave = r.i('bass_wave'),
+        snare = r.b('snare'),
+        kickLevel = r.d('kick_level'),
+        kickDecay = r.d('kick_decay'),
+        clapLevel = r.d('clap_level'),
+        hatLevel = r.d('hat_level'),
+        hatOpen = r.d('hat_open'),
+        bassLevel = r.d('bass_level'),
+        bassCutoff = r.d('bass_cutoff'),
+        bassEnv = r.d('bass_env'),
+        bassLen = r.d('bass_len'),
+        padLevel = r.d('pad_level'),
+        padCutoff = r.d('pad_cutoff'),
+        padAttack = r.d('pad_attack'),
+        padLen = r.d('pad_len'),
+        leadLevel = r.d('lead_level'),
+        leadCutoff = r.d('lead_cutoff'),
+        leadLen = r.d('lead_len'),
+        delayMix = r.d('delay_mix'),
+        reverbMix = r.d('reverb_mix'),
+        pump = r.d('pump'),
+        gainDb = r.d('gain_db');
+
+  List<int> scale;
+
+  List<int> degrees;
+
+  List<int> keys;
+
+  int phrase;
+
+  List<int> form;
+
+  List<int> fill;
+
+  List<int> kick;
+
+  List<int> clap;
+
+  List<int> hat;
+
+  List<int> stab;
+
+  List<int> bass;
+
+  List<int> lead;
+
+  List<int> bassMoves;
+
+  List<int> leadTones;
+
+  List<int> padTones;
+
+  int bpm;
+
+  int swing;
+
+  int root;
+
+  int padOctave;
+
+  int leadOctave;
+
+  int leadWave;
+
+  int bassWave;
+
+  bool snare;
+
+  double kickLevel;
+
+  double kickDecay;
+
+  double clapLevel;
+
+  double hatLevel;
+
+  double hatOpen;
+
+  double bassLevel;
+
+  double bassCutoff;
+
+  double bassEnv;
+
+  double bassLen;
+
+  double padLevel;
+
+  double padCutoff;
+
+  double padAttack;
+
+  double padLen;
+
+  double leadLevel;
+
+  double leadCutoff;
+
+  double leadLen;
+
+  double delayMix;
+
+  double reverbMix;
+
+  double pump;
+
+  double gainDb;
+
+  Map<String, Object> toJson() => {
+        'scale': scale,
+        'degrees': degrees,
+        'keys': keys,
+        'phrase': phrase,
+        'form': form,
+        'fill': fill,
+        'kick': kick,
+        'clap': clap,
+        'hat': hat,
+        'stab': stab,
+        'bass': bass,
+        'lead': lead,
+        'bass_moves': bassMoves,
+        'lead_tones': leadTones,
+        'pad_tones': padTones,
+        'bpm': bpm,
+        'swing': swing,
+        'root': root,
+        'pad_octave': padOctave,
+        'lead_octave': leadOctave,
+        'lead_wave': leadWave,
+        'bass_wave': bassWave,
+        'snare': snare,
+        'kick_level': kickLevel,
+        'kick_decay': kickDecay,
+        'clap_level': clapLevel,
+        'hat_level': hatLevel,
+        'hat_open': hatOpen,
+        'bass_level': bassLevel,
+        'bass_cutoff': bassCutoff,
+        'bass_env': bassEnv,
+        'bass_len': bassLen,
+        'pad_level': padLevel,
+        'pad_cutoff': padCutoff,
+        'pad_attack': padAttack,
+        'pad_len': padLen,
+        'lead_level': leadLevel,
+        'lead_cutoff': leadCutoff,
+        'lead_len': leadLen,
+        'delay_mix': delayMix,
+        'reverb_mix': reverbMix,
+        'pump': pump,
+        'gain_db': gainDb,
+      };
+}
+
+class TuningRadioStationsDnb {
+  TuningRadioStationsDnb._(_R r)
+      : scale = r.il('scale'),
+        degrees = r.il('degrees'),
+        keys = r.il('keys'),
+        phrase = r.i('phrase'),
+        form = r.il('form'),
+        fill = r.il('fill'),
+        kick = r.il('kick'),
+        clap = r.il('clap'),
+        hat = r.il('hat'),
+        stab = r.il('stab'),
+        bass = r.il('bass'),
+        lead = r.il('lead'),
+        bassMoves = r.il('bass_moves'),
+        leadTones = r.il('lead_tones'),
+        padTones = r.il('pad_tones'),
+        bpm = r.i('bpm'),
+        swing = r.i('swing'),
+        root = r.i('root'),
+        padOctave = r.i('pad_octave'),
+        leadOctave = r.i('lead_octave'),
+        leadWave = r.i('lead_wave'),
+        bassWave = r.i('bass_wave'),
+        snare = r.b('snare'),
+        kickLevel = r.d('kick_level'),
+        kickDecay = r.d('kick_decay'),
+        clapLevel = r.d('clap_level'),
+        hatLevel = r.d('hat_level'),
+        hatOpen = r.d('hat_open'),
+        bassLevel = r.d('bass_level'),
+        bassCutoff = r.d('bass_cutoff'),
+        bassEnv = r.d('bass_env'),
+        bassLen = r.d('bass_len'),
+        padLevel = r.d('pad_level'),
+        padCutoff = r.d('pad_cutoff'),
+        padAttack = r.d('pad_attack'),
+        padLen = r.d('pad_len'),
+        leadLevel = r.d('lead_level'),
+        leadCutoff = r.d('lead_cutoff'),
+        leadLen = r.d('lead_len'),
+        delayMix = r.d('delay_mix'),
+        reverbMix = r.d('reverb_mix'),
+        pump = r.d('pump'),
+        gainDb = r.d('gain_db');
+
+  List<int> scale;
+
+  List<int> degrees;
+
+  List<int> keys;
+
+  int phrase;
+
+  List<int> form;
+
+  List<int> fill;
+
+  List<int> kick;
+
+  List<int> clap;
+
+  List<int> hat;
+
+  List<int> stab;
+
+  List<int> bass;
+
+  List<int> lead;
+
+  List<int> bassMoves;
+
+  List<int> leadTones;
+
+  List<int> padTones;
+
+  int bpm;
+
+  int swing;
+
+  int root;
+
+  int padOctave;
+
+  int leadOctave;
+
+  int leadWave;
+
+  int bassWave;
+
+  bool snare;
+
+  double kickLevel;
+
+  double kickDecay;
+
+  double clapLevel;
+
+  double hatLevel;
+
+  double hatOpen;
+
+  double bassLevel;
+
+  double bassCutoff;
+
+  double bassEnv;
+
+  double bassLen;
+
+  double padLevel;
+
+  double padCutoff;
+
+  double padAttack;
+
+  double padLen;
+
+  double leadLevel;
+
+  double leadCutoff;
+
+  double leadLen;
+
+  double delayMix;
+
+  double reverbMix;
+
+  double pump;
+
+  double gainDb;
+
+  Map<String, Object> toJson() => {
+        'scale': scale,
+        'degrees': degrees,
+        'keys': keys,
+        'phrase': phrase,
+        'form': form,
+        'fill': fill,
+        'kick': kick,
+        'clap': clap,
+        'hat': hat,
+        'stab': stab,
+        'bass': bass,
+        'lead': lead,
+        'bass_moves': bassMoves,
+        'lead_tones': leadTones,
+        'pad_tones': padTones,
+        'bpm': bpm,
+        'swing': swing,
+        'root': root,
+        'pad_octave': padOctave,
+        'lead_octave': leadOctave,
+        'lead_wave': leadWave,
+        'bass_wave': bassWave,
+        'snare': snare,
+        'kick_level': kickLevel,
+        'kick_decay': kickDecay,
+        'clap_level': clapLevel,
+        'hat_level': hatLevel,
+        'hat_open': hatOpen,
+        'bass_level': bassLevel,
+        'bass_cutoff': bassCutoff,
+        'bass_env': bassEnv,
+        'bass_len': bassLen,
+        'pad_level': padLevel,
+        'pad_cutoff': padCutoff,
+        'pad_attack': padAttack,
+        'pad_len': padLen,
+        'lead_level': leadLevel,
+        'lead_cutoff': leadCutoff,
+        'lead_len': leadLen,
+        'delay_mix': delayMix,
+        'reverb_mix': reverbMix,
+        'pump': pump,
+        'gain_db': gainDb,
+      };
+}
+
+class TuningRadioStationsSynthwave {
+  TuningRadioStationsSynthwave._(_R r)
+      : scale = r.il('scale'),
+        degrees = r.il('degrees'),
+        keys = r.il('keys'),
+        phrase = r.i('phrase'),
+        form = r.il('form'),
+        fill = r.il('fill'),
+        kick = r.il('kick'),
+        clap = r.il('clap'),
+        hat = r.il('hat'),
+        stab = r.il('stab'),
+        bass = r.il('bass'),
+        lead = r.il('lead'),
+        bassMoves = r.il('bass_moves'),
+        leadTones = r.il('lead_tones'),
+        padTones = r.il('pad_tones'),
+        bpm = r.i('bpm'),
+        swing = r.i('swing'),
+        root = r.i('root'),
+        padOctave = r.i('pad_octave'),
+        leadOctave = r.i('lead_octave'),
+        leadWave = r.i('lead_wave'),
+        bassWave = r.i('bass_wave'),
+        snare = r.b('snare'),
+        kickLevel = r.d('kick_level'),
+        kickDecay = r.d('kick_decay'),
+        clapLevel = r.d('clap_level'),
+        hatLevel = r.d('hat_level'),
+        hatOpen = r.d('hat_open'),
+        bassLevel = r.d('bass_level'),
+        bassCutoff = r.d('bass_cutoff'),
+        bassEnv = r.d('bass_env'),
+        bassLen = r.d('bass_len'),
+        padLevel = r.d('pad_level'),
+        padCutoff = r.d('pad_cutoff'),
+        padAttack = r.d('pad_attack'),
+        padLen = r.d('pad_len'),
+        leadLevel = r.d('lead_level'),
+        leadCutoff = r.d('lead_cutoff'),
+        leadLen = r.d('lead_len'),
+        delayMix = r.d('delay_mix'),
+        reverbMix = r.d('reverb_mix'),
+        pump = r.d('pump'),
+        gainDb = r.d('gain_db');
+
+  List<int> scale;
+
+  List<int> degrees;
+
+  List<int> keys;
+
+  int phrase;
+
+  List<int> form;
+
+  List<int> fill;
+
+  List<int> kick;
+
+  List<int> clap;
+
+  List<int> hat;
+
+  List<int> stab;
+
+  List<int> bass;
+
+  List<int> lead;
+
+  List<int> bassMoves;
+
+  List<int> leadTones;
+
+  List<int> padTones;
+
+  int bpm;
+
+  int swing;
+
+  int root;
+
+  int padOctave;
+
+  int leadOctave;
+
+  int leadWave;
+
+  int bassWave;
+
+  bool snare;
+
+  double kickLevel;
+
+  double kickDecay;
+
+  double clapLevel;
+
+  double hatLevel;
+
+  double hatOpen;
+
+  double bassLevel;
+
+  double bassCutoff;
+
+  double bassEnv;
+
+  double bassLen;
+
+  double padLevel;
+
+  double padCutoff;
+
+  double padAttack;
+
+  double padLen;
+
+  double leadLevel;
+
+  double leadCutoff;
+
+  double leadLen;
+
+  double delayMix;
+
+  double reverbMix;
+
+  double pump;
+
+  double gainDb;
+
+  Map<String, Object> toJson() => {
+        'scale': scale,
+        'degrees': degrees,
+        'keys': keys,
+        'phrase': phrase,
+        'form': form,
+        'fill': fill,
+        'kick': kick,
+        'clap': clap,
+        'hat': hat,
+        'stab': stab,
+        'bass': bass,
+        'lead': lead,
+        'bass_moves': bassMoves,
+        'lead_tones': leadTones,
+        'pad_tones': padTones,
+        'bpm': bpm,
+        'swing': swing,
+        'root': root,
+        'pad_octave': padOctave,
+        'lead_octave': leadOctave,
+        'lead_wave': leadWave,
+        'bass_wave': bassWave,
+        'snare': snare,
+        'kick_level': kickLevel,
+        'kick_decay': kickDecay,
+        'clap_level': clapLevel,
+        'hat_level': hatLevel,
+        'hat_open': hatOpen,
+        'bass_level': bassLevel,
+        'bass_cutoff': bassCutoff,
+        'bass_env': bassEnv,
+        'bass_len': bassLen,
+        'pad_level': padLevel,
+        'pad_cutoff': padCutoff,
+        'pad_attack': padAttack,
+        'pad_len': padLen,
+        'lead_level': leadLevel,
+        'lead_cutoff': leadCutoff,
+        'lead_len': leadLen,
+        'delay_mix': delayMix,
+        'reverb_mix': reverbMix,
+        'pump': pump,
+        'gain_db': gainDb,
       };
 }
