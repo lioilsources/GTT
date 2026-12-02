@@ -7,7 +7,9 @@ import 'car.dart';
 import 'controls.dart';
 import 'flow.dart';
 import 'hop.dart';
+import 'nature.dart';
 import 'props.dart';
+import 'slope.dart';
 import 'traffic/traffic.dart';
 import 'trams/trams.dart';
 import 'zones.dart';
@@ -24,34 +26,65 @@ class LayerTracker {
   RoadEdge? edge;
   EdgeHit? hit;
 
+  /// The current edge was reached along the graph (a neighbour of the previous one, a spawn, a
+  /// deck rewind or a carriageway at the car's height), not re-acquired from off the road. A flat
+  /// pack has no heights, so only such an edge puts the car on a bridge: never a road above it.
+  bool linked = true;
+
   int get layer => hit == null ? 0 : hit!.edge.layerAt(hit!.t);
 
-  void reset(double x, double y) {
-    hit = graph.nearest(x, y, maxDist: t.spawnSearchM, where: (e) => e.isGround);
+  /// Spawn: the nearest ground edge. With [onIt] (a rewind on a bridge deck) an edge under (x, y)
+  /// that passes it wins first, so the car stays on the deck instead of dropping to the road below.
+  void reset(double x, double y, {bool Function(EdgeHit h)? onIt}) {
+    EdgeHit? best;
+    if (onIt != null) {
+      for (final h in graph.near(x, y, t.searchM)) {
+        if (h.dist > h.edge.width / 2 + t.switchMarginM || !onIt(h)) continue;
+        if (best == null || h.dist < best.dist) best = h;
+      }
+    }
+    hit = best ?? graph.nearest(x, y, maxDist: t.spawnSearchM, where: (e) => e.isGround);
     edge = hit?.edge;
+    linked = true;
   }
 
-  void update(double x, double y) {
+  /// [reach] (optional, terrain packs) is a height test: an edge counts first (a neighbour) or
+  /// only (any other edge) at the car's height, so a car on a deck never switches to a road under
+  /// it (specs/terrain.md v3 "Sledování hrany s výškou").
+  void update(double x, double y, [bool Function(EdgeHit h)? reach]) {
     final cur = edge;
     final cands = graph.near(x, y, t.searchM);
     bool onIt(EdgeHit h) => h.dist <= h.edge.width / 2 + t.switchMarginM;
     EdgeHit? best;
+    var isLinked = true;
     if (cur != null) {
       final adj = graph.neighbours(cur.index).toSet();
+      // A neighbour at the car's height first; else any neighbour: the graph links them, so a
+      // step in the data at the end of a deck is a small drop, never a wall.
+      for (final strict in reach != null ? const [true, false] : const [false]) {
+        for (final h in cands) {
+          if (!adj.contains(h.edge.index) || !onIt(h) || (strict && !reach!(h))) continue;
+          if (best == null || h.dist < best.dist) best = h;
+        }
+        if (best != null) break;
+      }
+    }
+    if (reach != null && best != null && best.dist > best.edge.width / 2 - t.switchMarginM) {
       for (final h in cands) {
-        if (!adj.contains(h.edge.index) || !onIt(h)) continue;
-        if (best == null || h.dist < best.dist) best = h;
+        if (h.dist < best!.dist && h.dist <= h.edge.width / 2 && reach(h)) best = h;
       }
     }
     if (best == null) {
       // Off our edge's neighbourhood: re-acquire, staying on the current layer.
+      isLinked = reach != null;
       final l = layer;
       for (final h in cands) {
-        if (h.edge.layerAt(h.t) != l || !onIt(h)) continue;
+        if (h.edge.layerAt(h.t) != l || !onIt(h) || (reach != null && !reach(h))) continue;
         if (best == null || h.dist < best.dist) best = h;
       }
     }
     if (best != null) {
+      if (!identical(best.edge, cur)) linked = isLinked;
       edge = best.edge;
       hit = best;
     } else if (cur != null) {
@@ -76,6 +109,7 @@ class DriveWorld {
     world.preSolveCallback = _preSolve;
     zones = Zones(world, tuning);
     layers = LayerTracker(city.graph, tuning.layers);
+    terrain = city.terrain;
     spawn(city.startX, city.startY, city.startHeading);
     hop.fill(spec);
     traffic = tuning.traffic.enabled ? Traffic(world, city, tuning) : null;
@@ -118,6 +152,30 @@ class DriveWorld {
 
   /// Skid marks: x0, y0, x1, y1 per segment, newest last.
   final List<double> skids = [];
+
+  /// Ground height of every skid segment (specs/terrain.md: marks lie on the surface).
+  final List<double> skidZ = [];
+
+  /// Heights of the city (specs/terrain.md); flat without terrain_version.
+  late final Terrain terrain;
+
+  /// Vertical state of the player's car: z, vz, airborne (specs/terrain.md "Skok").
+  final jump = JumpState();
+
+  /// The edge whose own surface the car rides (ramp, bridge, tunnel), null = terrain.
+  RoadEdge? rideEdge;
+
+  /// Gradient of the ground under the car in the last step (m/m, world x/y).
+  double gradX = 0, gradY = 0;
+
+  /// Game time of the last take-off and hard landing (camera hints), −∞ before any.
+  double takeoffAt = double.negativeInfinity;
+  double hardLandingAt = double.negativeInfinity;
+
+  /// Landing speed of the last touchdown after a jump (m/s), 0 before any.
+  double lastLanding = 0;
+  double _slopeAx = 0, _slopeAy = 0;
+  int _terrainVersion = -1;
   (double, double, double, double)? _lastSkid;
 
   /// Grip multiplier of the player's car set by the client (rain, specs/weather.md); kept across
@@ -149,6 +207,33 @@ class DriveWorld {
 
   /// Called after every rescue move (automatic or manual) with its kind.
   void Function(StuckKind kind)? onRescue;
+
+  /// Water, green and trees of the loaded chunks (specs/nature.md): the city's shared map, which
+  /// the renderer draws from; empty (and off) for a pack without nature_version.
+  NatureMap get nature => city.nature;
+
+  /// Soft trees (specs/flow.md "Strom jako měkká překážka"): cooldowns, overlaps, fallen saplings
+  /// ([TreeContacts.fallen], [TreeContacts.fallenVersion]) and hit events for drawing.
+  final trees = TreeContacts();
+
+  /// Water fall and tow (specs/nature.md "Voda").
+  final water = WaterFall();
+
+  /// Surface under the car in the last driven step (specs/nature.md "Jízda").
+  SurfaceName surface = SurfaceName.asphalt;
+
+  /// Called when the car drives into water (it sinks over nature.water_fall.sink_s).
+  void Function()? onWater;
+
+  /// Called after the sunk car was put on the nearest kept ground node (graph node index, −1 when
+  /// the city has none): the client charges the tow (economy `{op: "tow"}`).
+  void Function(int node)? onSunk;
+
+  /// A fallen sapling: drawing hides it until it comes back (specs/flow.md, 60 s and out of view).
+  bool treeFallen(Tree t) => trees.fallen.containsKey(t.key);
+
+  /// 0 → 1 over the sink, 0 when not sinking (drawing: scale 1 → 0.6, alpha → 0).
+  double get sinkProgress => water.progress(tuning.nature.waterFall.sinkS);
 
   /// Static contact in the previous step; a head-on bounce needs a new contact.
   bool wallContact = false;
@@ -194,12 +279,142 @@ class DriveWorld {
     car = Car(world, _bodySpec, _d, x: x, y: y, heading: heading, scale: tuning.carScale)..gripScale = _gripScale;
     _spawned = true;
     layers.reset(x, y);
-    car.setLayer(layers.layer);
+    car.setLayer(_structureLayer(free: true));
     _zoneMask();
     flow.reset();
     wallContact = false;
     _bounceArmed = true;
     _freeT = 0;
+    trees.reset();
+    water.reset();
+    _groundReset();
+  }
+
+  /// A deck stands at least this above what it crosses (terrain.pipeline.bridge_min_clear_m).
+  double get _clearM => tuning.terrain.pipeline.bridgeMinClearM;
+
+  /// Picks the surface under the car (specs/terrain.md: an edge on ramps, bridges and in tunnels).
+  /// Onto an edge from another surface only at the car's height ([free]: a teleport puts it there),
+  /// so a car under a deck or beside a ramp never pops up onto it.
+  RoadEdge? _pickSurface({bool free = false}) {
+    final h = layers.hit, e = layers.edge, t = terrain;
+    final margin = tuning.layers.switchMarginM;
+    if (e == null || h == null) return null;
+    var rides = ridesEdge(e, car.layer, h.dist, margin);
+    var ez = 0.0;
+    double? tz;
+    var got = false;
+    if (!rides && t.enabled && e.z != null && h.dist <= e.width / 2 + margin) {
+      // A ground road whose profile leaves the terrain (an elevated street without the bridge
+      // flag, a step in the data): the car keeps to the road where the graph puts it.
+      ez = t.edgeZ(e, car.x, car.y);
+      tz = t.terrainAt(car.x, car.y);
+      got = true;
+      rides = tz != null && (ez - tz).abs() > _clearM;
+    }
+    if (!rides) return null;
+    if (free || identical(e, rideEdge) || car.layer != 0) return e;
+    if (!got) {
+      ez = t.edgeZ(e, car.x, car.y);
+      tz = t.terrainAt(car.x, car.y);
+    }
+    return onSurface(ez, tz, jump.z, _clearM) ? e : null;
+  }
+
+  /// The car's collision layer: the tracker's, or ±1 on the layer-0 part of a bridge or ramp the
+  /// car is on (specs/terrain.md v3). [free] = a teleport: the car is on its edge.
+  int _structureLayer({bool free = false}) {
+    final h = layers.hit, l = layers.layer;
+    if (h == null) return l;
+    final e = h.edge, margin = tuning.layers.switchMarginM;
+    if (!terrain.enabled || e.z == null) return flatStructureLayer(e, l, h.dist, margin, free || layers.linked);
+    final ez = terrain.edgeZ(e, car.x, car.y);
+    return structureLayer(e, l, h.dist, margin, ez, terrain.terrainAt(car.x, car.y), free ? ez : jump.z, _clearM);
+  }
+
+  /// Height test of the layer tracker (terrain packs): an edge at the car's height, so a car on a
+  /// deck does not drop to the road below or the reverse.
+  bool _reachZ(EdgeHit h) {
+    final e = h.edge;
+    if (e.z == null) return true;
+    return (terrain.edgeZ(e, car.x, car.y) - (jump.z - jump.gap)).abs() <= _clearM;
+  }
+
+  bool Function(EdgeHit)? get _reach => terrain.enabled ? _reachZ : null;
+
+  /// Ground height under the car on its surface (0 in a flat pack).
+  double groundZ() => terrain.groundZ(car.x, car.y, rideEdge);
+
+  /// Teleport, rescue or a new body: z = g, vz = 0, on the ground (specs/terrain.md).
+  void _groundReset() {
+    rideEdge = _pickSurface(free: true);
+    jump.reset(groundZ());
+    _terrainVersion = terrain.version;
+  }
+
+  /// Vertical step after the horizontal move (specs/terrain.md "Skok"): a surface change or newly
+  /// loaded terrain re-bases g_prev; a hard landing costs speed and shakes the camera.
+  void _jumpStep(double step) {
+    final sp = tuning.slopePhysics, j = jump;
+    final surf = _pickSurface();
+    if (!identical(surf, rideEdge) || terrain.version != _terrainVersion) {
+      rideEdge = surf;
+      _terrainVersion = terrain.version;
+      j.rebase(groundZ());
+    }
+    final was = j.airborne;
+    final landing = j.step(groundZ(), step, sp.gravity, sp.suspensionTravel);
+    if (!was && j.airborne) takeoffAt = time;
+    if (landing != null) {
+      lastLanding = landing;
+      if (landing > sp.hardLanding) {
+        car.body.linearVelocity = car.velocity * TerrainSpec.hardLandingKeep;
+        hardLandingAt = time;
+      }
+    }
+  }
+
+  /// The car flies after a terrain edge (not the hop).
+  bool get jumping => jump.airborne;
+
+  /// Tyres with the slope (specs/terrain.md "Svah", after drive step 5): grip × k and the force
+  /// m · a_svah at the centre of mass; below stop_speed without engine force the car holds. The
+  /// surface under the car (specs/nature.md "Jízda", specs/flow.md "Les") scales the lateral grip
+  /// and the brake, the forest also the cruise and top speed and the engine force.
+  void _slopeDrive(double step) {
+    surface = car.layer == 0 && !nature.isEmpty ? nature.surfaceAt(car.x, car.y) : SurfaceName.asphalt;
+    final eff = surfaceEffect(surface, tuning);
+    final sp = tuning.slopePhysics;
+    var k = 1.0;
+    if (terrain.enabled) {
+      final (gx, gy) = terrain.grad(car.x, car.y, rideEdge);
+      gradX = gx;
+      gradY = gy;
+      final a = slopeAccel(gradX, gradY, sp);
+      _slopeAx = a.ax;
+      _slopeAy = a.ay;
+      k = a.k;
+    } else {
+      gradX = gradY = _slopeAx = _slopeAy = 0;
+    }
+    car
+      ..gripScale = _gripScale * eff.grip * k
+      ..brakeScale = eff.grip
+      ..powerScale = eff.speed;
+    // Slope pull along the heading for the cruise hold (specs/drive.md v2 step 2), same a_svah.
+    final h = car.heading;
+    final slopeF = _slopeAx * math.cos(h) + _slopeAy * math.sin(h);
+    car.drive(
+      input,
+      step,
+      cruise: tuning.speedMps.cruise * eff.speed,
+      top: tuning.speedMps.topDefault * eff.speed,
+      slopeF: slopeF,
+    );
+    if (!terrain.enabled) return;
+    if (car.speed < _d.stopSpeedMps && car.accel == 0) return;
+    final m = car.body.mass;
+    car.body.applyForce(Vector2(_slopeAx * m, _slopeAy * m));
   }
 
   /// Switches to another car: a new body with that car's parameters, at rest (specs/cars.md).
@@ -212,14 +427,14 @@ class DriveWorld {
 
   /// The HUD "Hop" button (specs/hop.md): takes off when [canHop] allows; true when it did.
   bool startHop() {
-    if (!hop.start(spec, car.layer, car.speed, tuning.hop)) return false;
+    if (water.sinking || !hop.start(spec, car.layer, car.speed, tuning.hop)) return false;
     car.setAirborne(true);
     _lastSkid = null;
     return true;
   }
 
   /// Whether the hop button is live now.
-  bool get hopReady => canHop(spec, hop.charges, hop.air, car.layer, car.speed, tuning.hop);
+  bool get hopReady => !water.sinking && canHop(spec, hop.charges, hop.air, car.layer, car.speed, tuning.hop);
 
   /// Free garage refill (specs/hop.md "Doplnění"); false when there is nothing to refill.
   bool refillHop() {
@@ -249,6 +464,7 @@ class DriveWorld {
   void addChunk(ChunkData c) {
     final key = City.chunkKey(c.x, c.y);
     if (_colliders.containsKey(key)) return;
+    terrain.addChunk(c);
     final body = world.createBody(BodyDef(type: BodyType.static));
     // Pushed parked cars and loose traffic cars stop at walls.
     final filter = Filter(categoryBits: catBuildings, maskBits: catCar | catParked | catTraffic);
@@ -276,6 +492,8 @@ class DriveWorld {
     _colliders[key] = body;
     props[key] = generateProps(city.graph, c.x, c.y, tuning);
     zones.add(c);
+    // Off without nature_version: NatureMap.add ignores it.
+    if (c.nature case final n?) city.nature.add(n);
   }
 
   void removeChunk(ChunkData c) {
@@ -283,6 +501,8 @@ class DriveWorld {
     _colliders.remove(key)?.destroy();
     props.remove(key);
     zones.remove(c);
+    terrain.removeChunk(c);
+    city.nature.remove(c.x, c.y);
   }
 
   /// Advances with a fixed step (`drive.step_hz`).
@@ -300,13 +520,24 @@ class DriveWorld {
     beforeStep?.call(step);
     final flying = hop.airborne;
     final frozen = flow.animT > 0;
-    if (frozen) {
+    final sinking = water.sinking;
+    final sinkS = tuning.nature.waterFall.sinkS;
+    if (sinking) {
+      // Sinking (specs/nature.md "Voda"): no control, the entry velocity runs out over sink_s.
+      final (vx, vy) = water.velocity(sinkS);
+      car.body
+        ..linearVelocity = Vector2(vx, vy)
+        ..angularVelocity = 0;
+    } else if (frozen) {
       // Rescue animation (specs/flow.md): the car stands where it was put.
       _hold();
     } else if (flying) {
       car.fly();
+    } else if (jump.airborne) {
+      // Over a terrain edge (specs/terrain.md "Skok"): only drag.
+      car.coast();
     } else {
-      car.drive(input, step, cruise: tuning.speedMps.cruise, top: tuning.speedMps.topDefault);
+      _slopeDrive(step);
     }
     traffic?.preStep(step, car);
     trams?.preStep(step, car);
@@ -321,15 +552,23 @@ class DriveWorld {
       // In the air the layer, the zone bit and the hit events stay out (specs/hop.md); the edge is
       // still tracked so the rails hold the car on a bridge deck or in a tunnel (v2).
       car.body.angularVelocity = 0;
-      layers.update(car.x, car.y);
+      layers.update(car.x, car.y, _reach);
+      if (terrain.enabled) _groundReset();
       traffic?.postStep(car, airborne: true);
       trams?.postStep(car, airborne: true);
       if (car.layer != 0) rail = _rails();
       _props(step);
       if (hop.step(step)) _land();
     } else {
-      layers.update(car.x, car.y);
-      car.setLayer(layers.layer);
+      layers.update(car.x, car.y, _reach);
+      car.setLayer(_structureLayer());
+      if (!terrain.enabled) {
+        // Flat pack: z = 0, never airborne (specs/terrain.md "Hraniční případy").
+      } else if (frozen) {
+        _groundReset();
+      } else {
+        _jumpStep(step);
+      }
       _zoneMask();
       traffic?.postStep(car);
       trams?.postStep(car);
@@ -337,12 +576,73 @@ class DriveWorld {
       _props(step);
       _skidMarks();
     }
-    if (frozen) {
+    if (sinking) {
+      car.body.angularVelocity = 0;
+      if (water.step(step, sinkS)) _sunk();
+    } else if (frozen) {
       _hold();
     } else {
+      // Order of specs/flow.md FL2 and specs/nature.md N1: walls, then trees, then water.
       _wallStep(step, rail);
+      _treeStep(step);
+      _waterStep();
     }
     _rescueStep(step);
+  }
+
+  /// Soft trees (specs/flow.md "Strom jako měkká překážka"): trunks are sensors on the ground
+  /// layer; the start of an overlap slows the car (and fells a sapling), the overlap pushes it aside.
+  void _treeStep(double step) {
+    // Only a car on the terrain itself meets trees: not on a deck, ramp or tunnel surface.
+    if (car.layer != 0 || car.airborne || rideEdge != null || jump.airborne || nature.isEmpty) {
+      trees.clear(step);
+      return;
+    }
+    final v = car.velocity;
+    // A trunk counts only at the car's height (a tree under a deck or down a bank does not).
+    final g = jump.z - jump.gap, clear = _clearM, t = terrain;
+    final r = trees.step(
+      step,
+      time,
+      nature,
+      car.x,
+      car.y,
+      v.x,
+      v.y,
+      car.halfWidth,
+      tuning,
+      atCar: t.enabled ? (tr) => ((t.terrainAt(tr.x, tr.y) ?? g) - g).abs() <= clear : null,
+    );
+    if (r == null) return;
+    car.body.linearVelocity = Vector2(r.vx, r.vy);
+    if (r.yaw != 0) car.body.setTransform(car.body.position.clone(), Rot.fromAngle(car.body.angle + r.yaw));
+  }
+
+  /// Water (specs/nature.md "Voda", N1): the car's centre on the ground layer in water (not
+  /// `small`) and off the carriageway of its edge starts the sink. No wall at the bank: quays and
+  /// piers can be left.
+  void _waterStep() {
+    // Never from a deck, ramp or tunnel surface (the car rides it), nor in the air.
+    if (car.layer != 0 || car.airborne || jump.airborne || rideEdge != null || nature.isEmpty) return;
+    final w = nature.waterAt(car.x, car.y);
+    if (w == null || w.cls == WaterClass.WATER_SMALL) return;
+    final h = layers.hit;
+    if (h != null && h.edge.isGround && h.dist <= h.edge.width / 2) return;
+    final v = car.velocity;
+    water.start(v.x, v.y);
+    trees.clear(0);
+    _lastSkid = null;
+    onWater?.call();
+  }
+
+  /// The car has sunk: on the nearest kept ground node, facing along its first edge, at rest
+  /// (the road move of specs/flow.md without the GPS route); then the tow ([onSunk]).
+  void _sunk() {
+    water.reset();
+    final s = roadSpot(city.graph, car.x, car.y, null, tuning.layers.searchM);
+    if (s != null) _place(s.x, s.y, s.heading);
+    flow.reset();
+    onSunk?.call(s?.node ?? -1);
   }
 
   void _hold() {
@@ -414,16 +714,16 @@ class DriveWorld {
         heading: car.heading,
         speed: car.speed,
         braking: input.brake > 0 || input.handbrake,
-        airborne: car.airborne,
+        airborne: car.airborne || jump.airborne,
       ),
-      flowBlocked(),
+      flowBlocked() || water.sinking,
     );
     if (plan == null) return;
     final p = plan.point;
     if (p == null) {
       _toRoadSpot();
     } else {
-      _place(p.x, p.y, p.heading);
+      _place(p.x, p.y, p.heading, onDeck: true);
     }
     onRescue?.call(plan.kind);
   }
@@ -444,18 +744,27 @@ class DriveWorld {
     return true;
   }
 
-  /// The rescue move: the same body, at rest, on the ground at (x, y).
-  void _place(double x, double y, double heading) {
+  /// The rescue move: the same body, at rest, on the ground at (x, y). A rewind along the trail
+  /// ([onDeck]) keeps a car that was on a bridge deck on that deck (an edge at its height).
+  void _place(double x, double y, double heading, {bool onDeck = false}) {
+    final z = jump.z;
     car.body.setTransform(Vector2(x, y), Rot.fromAngle(heading));
     _hold();
     car.wheelAngle = 0;
-    layers.reset(x, y);
-    car.setLayer(layers.layer);
+    layers.reset(
+      x,
+      y,
+      onIt: onDeck && terrain.enabled
+          ? (h) => !h.edge.isGround && h.edge.z != null && (terrain.edgeZ(h.edge, x, y) - z).abs() <= _clearM
+          : null,
+    );
+    car.setLayer(_structureLayer(free: true));
     _zoneMask();
     _lastSkid = null;
     wallContact = false;
     _bounceArmed = true;
     _freeT = 0;
+    _groundReset();
   }
 
   /// Landing: the mask goes back by the layer of the tracked edge (deck rails and deck traffic on a
@@ -463,15 +772,27 @@ class DriveWorld {
   /// bollards keeps the zone bit off until it is clear (the same hold-off as driving out).
   void _land() {
     car.setAirborne(false);
-    layers.update(car.x, car.y);
-    car.setLayer(layers.layer);
-    car.setInsideZone(car.layer == 0 && zones.insideFor(car.x, car.y, car.boundingRadius, wasInside: true));
+    layers.update(car.x, car.y, _reach);
+    car.setLayer(_structureLayer());
+    car.setInsideZone(
+      (car.layer == 0 && zones.insideFor(car.x, car.y, car.boundingRadius, wasInside: true)) || _onRamp(),
+    );
+  }
+
+  /// On the carriageway of a bridge or ramp edge: bollards never stand there (specs/zones.md, a
+  /// road stays passable over its whole width), so a stray barrier line of the pack does not stop
+  /// the car at a bridgehead.
+  bool _onRamp() {
+    final h = layers.hit;
+    if (h == null) return false;
+    final e = h.edge;
+    return (e.bridge || e.layerFrom != 0 || e.layerTo != 0) && !e.tunnel && h.dist <= e.width / 2;
   }
 
   /// Drops the bollards from the player's mask while its centre is inside a zone (specs/zones.md).
   /// The zone bit only matters on layer 0 (Car.maskBits), so other layers skip the test.
   void _zoneMask() => car.setInsideZone(
-    car.layer == 0 && zones.insideFor(car.x, car.y, car.boundingRadius, wasInside: car.zoneBits == 0),
+    (car.layer == 0 && zones.insideFor(car.x, car.y, car.boundingRadius, wasInside: car.zoneBits == 0)) || _onRamp(),
   );
 
   /// Begin-contacts of the car with a building: the pre-step velocity along the contact normal.
@@ -536,7 +857,7 @@ class DriveWorld {
           }
           continue;
         }
-        if (car.layer != 0 || car.airborne || speed < t.knockMinMps) continue;
+        if (car.layer != 0 || car.airborne || jump.airborne || speed < t.knockMinMps) continue;
         final dx = p.x - cx, dy = p.y - cy;
         final reachX = car.halfLength + p.radius, reachY = car.halfWidth + p.radius;
         if (dx.abs() > reachX + reachY || dy.abs() > reachX + reachY) continue;
@@ -569,8 +890,11 @@ class DriveWorld {
     final last = _lastSkid;
     if (last != null) {
       skids.addAll([last.$1, last.$2, l.$1, l.$2, last.$3, last.$4, r.$1, r.$2]);
+      final g = jump.z - jump.gap;
+      skidZ.addAll([g, g]);
       final max = s.maxSegments * 4;
       if (skids.length > max) skids.removeRange(0, skids.length - max);
+      if (skidZ.length > s.maxSegments) skidZ.removeRange(0, skidZ.length - s.maxSegments);
     }
     _lastSkid = (l.$1, l.$2, r.$1, r.$2);
   }

@@ -18,5 +18,6 @@ pb.Spots decodeSpots(Uint8List gz) => pb.Spots.fromBuffer(gunzip(gz));
 pb.TramGraph decodeTrams(Uint8List gz) => pb.TramGraph.fromBuffer(gunzip(gz));
 pb.Models decodeModels(Uint8List gz) => pb.Models.fromBuffer(gunzip(gz));
 pb.Chunk decodeChunk(Uint8List gz) => pb.Chunk.fromBuffer(gunzip(gz));
+pb.Lod decodeLod(Uint8List gz) => pb.Lod.fromBuffer(gunzip(gz));
 
 String chunkPath(int x, int y) => 'chunks/${x}_$y.pb';

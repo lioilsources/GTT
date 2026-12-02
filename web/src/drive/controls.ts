@@ -44,6 +44,11 @@ const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.m
 
 export type ControlSchemeId = 'a' | 'b' | 'c';
 
+/** The handbrake button bottom left, the same rect in A, B and C (specs/controls.md v3). */
+export function handButton(w: number, h: number): ScreenRect {
+  return { left: w * 0.03, top: h - w * 0.3, width: w * 0.17, height: w * 0.17 };
+}
+
 /** A touch layout: pointer events in, ControlInput out. Pure logic (port of drive_core controls.dart). */
 export interface ControlScheme {
   readonly id: ControlSchemeId;
@@ -57,7 +62,10 @@ export function createScheme(id: ControlSchemeId, t: TuningControls): ControlSch
   return id === 'a' ? new SchemeA(t) : id === 'b' ? new SchemeB() : new SchemeC(t);
 }
 
-/** A (default): drag sideways steers, down brakes/reverses, up boosts; a second finger is the handbrake. */
+/**
+ * A (default): drag sideways steers, down brakes/reverses, up boosts; a second finger is the
+ * handbrake; v3: a finger that starts on the handbrake button is the handbrake and never steers.
+ */
 export class SchemeA implements ControlScheme {
   readonly id = 'a' as const;
   private main: number | null = null;
@@ -66,17 +74,23 @@ export class SchemeA implements ControlScheme {
   private w = 1;
   private h = 1;
   private readonly extra = new Set<number>();
+  private readonly hand = new Set<number>();
 
   constructor(readonly t: TuningControls) {}
 
   get active(): boolean {
     return this.main !== null;
   }
+  get handHeld(): boolean {
+    return this.hand.size > 0 || this.extra.size > 0;
+  }
 
   down(pointer: number, p: ScreenPt, w: number, h: number): void {
     this.w = Math.max(w, 1);
     this.h = Math.max(h, 1);
-    if (this.main === null) {
+    if (inRect(handButton(w, h), p, 8)) {
+      this.hand.add(pointer);
+    } else if (this.main === null) {
       this.main = pointer;
       this.origin = { ...p };
       this.pos = { ...p };
@@ -101,10 +115,12 @@ export class SchemeA implements ControlScheme {
       }
     } else {
       this.extra.delete(pointer);
+      this.hand.delete(pointer);
     }
   }
 
   update(out: ControlInput): void {
+    if (this.hand.size > 0) out.handbrake = true;
     if (this.main === null) return;
     const t = this.t;
     out.steer = clamp((this.pos.x - this.origin.x) / (t.aFullSteerWidth * this.w), -1, 1);
@@ -117,12 +133,14 @@ export class SchemeA implements ControlScheme {
 
 /**
  * B: hold the left or right half to steer; both halves brake (and reverse). v2: a finger that
- * starts on the Boost button bottom centre boosts until lifted and steers nothing.
+ * starts on the Boost button bottom centre boosts until lifted and steers nothing; v3: the same
+ * for the handbrake button bottom left.
  */
 export class SchemeB implements ControlScheme {
   readonly id = 'b' as const;
   private readonly right = new Map<number, boolean>();
   private readonly boost = new Set<number>();
+  private readonly hand = new Set<number>();
 
   get leftHeld(): boolean {
     for (const v of this.right.values()) if (!v) return true;
@@ -135,6 +153,9 @@ export class SchemeB implements ControlScheme {
   get boostHeld(): boolean {
     return this.boost.size > 0;
   }
+  get handHeld(): boolean {
+    return this.hand.size > 0;
+  }
 
   // Layout in screen-width units (presentation, specs/controls.md v2).
   static boostButton(w: number, h: number): ScreenRect {
@@ -143,6 +164,7 @@ export class SchemeB implements ControlScheme {
 
   down(pointer: number, p: ScreenPt, w: number, h: number): void {
     if (inRect(SchemeB.boostButton(w, h), p, 8)) this.boost.add(pointer);
+    else if (inRect(handButton(w, h), p, 8)) this.hand.add(pointer);
     else this.right.set(pointer, p.x > w / 2);
   }
   move(pointer: number, p: ScreenPt, w: number): void {
@@ -151,12 +173,14 @@ export class SchemeB implements ControlScheme {
   up(pointer: number): void {
     this.right.delete(pointer);
     this.boost.delete(pointer);
+    this.hand.delete(pointer);
   }
   update(out: ControlInput): void {
     if (this.rightHeld && this.leftHeld) out.brake = 1;
     else if (this.rightHeld) out.steer = 1;
     else if (this.leftHeld) out.steer = -1;
     if (this.boost.size > 0) out.boost = true;
+    if (this.hand.size > 0) out.handbrake = true;
   }
 }
 
@@ -197,7 +221,7 @@ export class SchemeC implements ControlScheme {
     return { left: w * 0.8, top: h - w * 0.42, width: w * 0.17, height: w * 0.3 };
   }
   static handButton(w: number, h: number): ScreenRect {
-    return { left: w * 0.03, top: h - w * 0.3, width: w * 0.17, height: w * 0.17 };
+    return handButton(w, h);
   }
   static boostButton(w: number, h: number): ScreenRect {
     return { left: w * 0.8, top: h - w * 0.64, width: w * 0.17, height: w * 0.17 };

@@ -101,6 +101,25 @@ class Hud extends StatelessWidget {
                       ),
                     ),
                   ),
+                if (s.altitudeM case final alt?)
+                  Positioned(
+                    left: 12,
+                    bottom: 104,
+                    child: IgnorePointer(
+                      child: _Pill(
+                        child: Text(
+                          [if (s.gradePct case final g?) l.terrainGrade(g), l.terrainAltitude(alt)].join('  ·  '),
+                          key: const ValueKey('terrainHud'),
+                          style: const TextStyle(
+                            color: Color(Tokens.colorUiText),
+                            fontSize: Tokens.fontHudSmall,
+                            fontWeight: FontWeight.w700,
+                            fontFeatures: [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 if (s.carName.isNotEmpty)
                   Positioned(
                     left: 12,

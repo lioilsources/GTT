@@ -7,6 +7,7 @@ import 'package:shared_gen/shared_gen.dart';
 import 'chunk.dart';
 import 'palette.dart';
 import 'style_geometry.dart';
+import 'terrain.dart';
 import 'tuning.dart';
 
 /// Window texture tiling: one window cell is 4 m wide and 3.2 m tall, 64 px square.
@@ -70,6 +71,7 @@ class BuildingBatcher {
     Palette pal,
     Tuning t, {
     int alpha = 255,
+    Relief? relief,
   }) {
     final n = b.vertexCount;
     final walls = n; // upper bound of visible walls
@@ -84,8 +86,16 @@ class BuildingBatcher {
       _bot = Float32List(n * 2);
       _top = Float32List(n * 2);
     }
-    final s0 = b.minHeight > 0.5 ? extrusionScale(b.minHeight, t) : 1.0;
-    final s1 = extrusionScale(b.height, t);
+    var s0 = b.minHeight > 0.5 ? extrusionScale(b.minHeight, t) : 1.0;
+    var s1 = extrusionScale(b.height, t);
+    if (relief != null && relief.on) {
+      // specs/terrain.md: the foot at base_z, the roof at base_z + the displayed height (the
+      // height whose flat projection is the extrusion factor).
+      // A landmark roof plan stands on the terrain at its centre (its parts carry no base_z).
+      final bz = b.planShade >= 0 ? (relief.terrain?.terrainAt(b.cx, b.cy) ?? b.baseZ) : b.baseZ;
+      s0 = relief.scale(bz + relief.heightOfScale(s0));
+      s1 = relief.scale(bz + relief.heightOfScale(s1));
+    }
     final xy = b.xy;
     for (var i = 0; i < n; i++) {
       final dx = xy[2 * i] - vpX, dy = xy[2 * i + 1] - vpY;

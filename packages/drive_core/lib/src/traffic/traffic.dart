@@ -5,6 +5,7 @@ import 'package:rules_core/rules_core.dart';
 import 'package:world_engine/core.dart';
 
 import '../car.dart';
+import '../slope.dart';
 import '../trams/trams.dart';
 import 'road_rules.dart';
 
@@ -145,6 +146,10 @@ class Traffic {
 
   /// Tram cars that block the road ahead in any direction (set by DriveWorld, specs/traffic.md v3).
   List<TramCar> tramCars = const [];
+
+  /// Spolu peer ghosts (specs/traffic.md v4, specs/coop.md C5): traffic waits behind them in any
+  /// direction; set every frame by the Spolu layer of the app.
+  List<PeerObstacle> peers = const [];
 
   final Prng _rng;
   final double _halfLength;
@@ -447,11 +452,13 @@ class Traffic {
     } else {
       final gap = _gapAhead(c, player);
       final cls = c.edge.roadClass.value;
-      final vmax = c.pursuing
+      var vmax = c.pursuing
           ? _pursuitSpeed(c)
           : cls < t.classSpeedMps.length
           ? t.classSpeedMps[cls]
           : t.classSpeedMps[0];
+      // Uphill steeper than 8 % at 0.8 × speed (specs/terrain.md "Svah"; no slope force for AI).
+      if (c.edge.gradeOfSeg(c.seg) * c.dir > TerrainSpec.aiUphillGrade) vmax *= TerrainSpec.aiUphillFactor;
       final free = math.max(0.0, gap - t.minGapM);
       final want = math.min(vmax, math.min(free / t.headwayS, math.sqrt(2 * t.brakeMps2 * free)));
       final dv = want - c.speed;
@@ -578,6 +585,11 @@ class Traffic {
       if (o.layer != c.layer) continue;
       gap = math.min(gap, _gapToBox(c, hc, hs, o.x, o.y, o.heading, o.halfLength, o.halfWidth, look));
     }
+    // Peer ghosts in the same layer, whatever their heading (v4); traffic waits behind them.
+    for (final o in peers) {
+      if (o.layer != c.layer) continue;
+      gap = math.min(gap, _gapTo(c, hc, hs, o.x, o.y, o.halfLength, o.halfWidth, look));
+    }
     // A chasing patrol ignores other cars and the lights (sirens, specs/police.md).
     if (c.pursuing) return gap;
     for (final o in cars) {
@@ -674,4 +686,12 @@ bool _sepAxis(
   final ra = ahl * (ac * nx + asn * ny).abs() + ahw * (-asn * nx + ac * ny).abs();
   final rb = bhl * (bc * nx + bsn * ny).abs() + bhw * (-bsn * nx + bc * ny).abs();
   return (dx * nx + dy * ny).abs() <= ra + rb + margin;
+}
+
+/// A Spolu peer car as an obstacle for traffic (specs/traffic.md v4): its drawn pose and box.
+class PeerObstacle {
+  const PeerObstacle(this.x, this.y, this.heading, this.layer, this.halfLength, this.halfWidth);
+  final double x, y, heading;
+  final int layer;
+  final double halfLength, halfWidth;
 }

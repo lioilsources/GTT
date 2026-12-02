@@ -8,7 +8,10 @@ import 'chunk.dart';
 import 'extrusion.dart';
 import 'model.dart';
 import 'models.dart';
+import 'nature.dart';
+import 'nature_view.dart';
 import 'palette.dart';
+import 'terrain.dart';
 import 'package:shared_gen/citypack_pb.dart';
 import 'roads.dart';
 import 'streaming.dart';
@@ -20,6 +23,9 @@ class RenderStats {
   int buildings = 0;
   int drawCalls = 0;
   int chunks = 0;
+
+  /// Trees drawn this frame (specs/nature.md).
+  int trees = 0;
 
   /// Time spent filling the building buffer, microseconds (budget ≤ 4 ms, plan 6.5).
   int buildingPrepMicros = 0;
@@ -36,7 +42,21 @@ class WorldRenderer {
     required this.streamer,
     required this.tuning,
     required this.textures,
-  });
+  }) {
+    relief.terrain = city.terrain;
+  }
+
+  /// Top-down projection of the relief (specs/terrain.md); the game turns it on in a terrain pack
+  /// and moves z_ref, [render] sets the vanishing point to the camera.
+  final relief = Relief();
+
+  /// Trees not to draw (fallen saplings, specs/flow.md); null = all.
+  bool Function(Tree tree)? treeHidden;
+
+  /// At most this many trees are drawn (the nearest; specs/nature.md budget).
+  int treeCap = 1500;
+  final _treeBatch = TreeBatch();
+  final _treePaint = ui.Paint()..isAntiAlias = false;
 
   final City city;
   RoadMeshes roads;
@@ -63,6 +83,12 @@ class WorldRenderer {
   final _paint = ui.Paint()..isAntiAlias = false;
   final _shadowLayer = ui.Paint();
   final _shadowFill = ui.Paint()..isAntiAlias = false;
+  final _shadeMul = ui.Paint()
+    ..isAntiAlias = false
+    ..blendMode = ui.BlendMode.multiply;
+  final _shadeDodge = ui.Paint()
+    ..isAntiAlias = false
+    ..blendMode = ui.BlendMode.colorDodge;
 
   // Pedestrian paving last: above parks and plazas (and water, for bridges), below roads.
   static const _groundOrder = [
@@ -102,7 +128,12 @@ class WorldRenderer {
       cam.apply(canvas, size, tuning);
     }
 
-    final r = cam.visibleRadius(size, tuning);
+    final rel = relief
+      ..vpX = cam.x
+      ..vpY = cam.y
+      ..frame += 1;
+    // Ground below z_ref is drawn closer to the vanishing point: look a bit further.
+    final r = cam.visibleRadius(size, tuning) * (rel.on ? 1.35 : 1);
     final vx = cam.x, vy = cam.y;
     final cm = city.chunkM;
 
@@ -121,19 +152,39 @@ class WorldRenderer {
       }
     }
 
-    // 1. ground, water, parks
+    // 1. ground, water, parks (with nature: classed green and water, specs/nature.md)
+    final nature = city.nature.enabled;
     for (final kind in _groundOrder) {
+      if (nature && kind == GroundKind.PARK) {
+        _green(canvas, chunks);
+        continue;
+      }
+      if (nature && kind == GroundKind.WATER) {
+        _water(canvas, chunks);
+        continue;
+      }
       _paint.color = pal.ground(kind);
       for (final c in chunks) {
         final v = c.ground[kind];
-        if (v != null) canvas.drawVertices(v, ui.BlendMode.dst, _paint);
+        if (v != null) canvas.drawVertices(v.of(rel), ui.BlendMode.dst, _paint);
       }
     }
     // 2. roads, markings, alleys, zebras
     _roadPasses(canvas, roadKeys, groundPasses);
+    // 2a. hillshade over terrain and roads (specs/terrain.md "Nápovědy reliéfu shora")
+    if (rel.on) _hillshade(canvas, chunks);
     // 2b. building cast shadows (specs/style.md v2) above the road paint, below everything else
     _castShadows(canvas, vx, vy, r);
     _roadblocks(canvas, vx, vy, r);
+    // 2c. tree trunks on the ground (crowns come after the vehicles)
+    if (nature) {
+      _treeBatch.collect(city.nature, vx, vy, r, treeCap, treeHidden);
+      final tv = _treeBatch.trunks(rel, city.terrain, pal, tuning);
+      if (tv != null) {
+        canvas.drawVertices(tv, ui.BlendMode.dst, _treePaint..color = _treeBatch.trunkColor);
+        tv.dispose();
+      }
+    }
     layer(close: true, open: false);
     // 4. props and vehicles on the ground
     drawDynamic(canvas, 0);
@@ -143,6 +194,15 @@ class WorldRenderer {
       canvas.drawPaint(_paint..color = const ui.Color(Tokens.colorWorldTunnelShade));
       _roadPasses(canvas, roadKeys, tunnelPasses);
       drawDynamic(canvas, -1);
+    }
+    // 4b. tree crowns, far to near, under the buildings (specs/nature.md order)
+    if (nature) {
+      final cv = _treeBatch.crowns(vx, vy, rel, city.terrain, city.nature, pal, tuning);
+      if (cv != null) {
+        canvas.drawVertices(cv, ui.BlendMode.dst, _treePaint..color = const ui.Color(0xFFFFFFFF));
+        cv.dispose();
+      }
+      stats.trees = _treeBatch.drawn;
     }
     // 5. buildings, far to near from the vanishing point
     layer(close: false, open: true);
@@ -179,7 +239,7 @@ class WorldRenderer {
     _batcher.begin();
     final alpha = inTunnel ? 90 : 255;
     for (final b in _visible) {
-      _batcher.add(canvas, texPaint, b, vx, vy, pal, tuning, alpha: alpha);
+      _batcher.add(canvas, texPaint, b, vx, vy, pal, tuning, alpha: alpha, relief: rel);
     }
     _batcher.flush(canvas, texPaint);
     _sw.stop();
@@ -192,6 +252,75 @@ class WorldRenderer {
     layer(close: true, open: false);
     drawDynamic(canvas, 1);
     canvas.restore();
+  }
+
+  void _hillshade(ui.Canvas canvas, List<LoadedChunk> chunks) {
+    for (final c in chunks) {
+      final s = c.shade;
+      if (s == null) continue;
+      canvas.drawVertices(s.multiply.of(relief), ui.BlendMode.dst, _shadeMul);
+      final d = s.dodge;
+      if (d != null) canvas.drawVertices(d.of(relief), ui.BlendMode.dst, _shadeDodge);
+    }
+  }
+
+  void _green(ui.Canvas canvas, List<LoadedChunk> chunks) {
+    for (final b in GreenBucket.values) {
+      _paint.color = greenColor(b, palette);
+      for (final c in chunks) {
+        final m = c.natureMeshes?.green[b];
+        if (m != null) canvas.drawVertices(m.of(relief), ui.BlendMode.dst, _paint);
+      }
+    }
+    // Chunks of a pack without classes in this chunk still have their PARK ground.
+    _paint.color = palette.ground(GroundKind.PARK);
+    for (final c in chunks) {
+      if (c.natureMeshes != null) continue;
+      final v = c.ground[GroundKind.PARK];
+      if (v != null) canvas.drawVertices(v.of(relief), ui.BlendMode.dst, _paint);
+    }
+  }
+
+  /// Water by class, the shore band, bridge shadows and the bank line (specs/nature.md).
+  void _water(ui.Canvas canvas, List<LoadedChunk> chunks) {
+    final pal = palette;
+    for (final b in WaterBucket.values) {
+      _paint.color = waterColor(b, pal);
+      for (final c in chunks) {
+        final m = c.natureMeshes?.water[b];
+        if (m != null) canvas.drawVertices(m.of(relief), ui.BlendMode.dst, _paint);
+      }
+    }
+    _paint.color = pal.night ? pal.water : const ui.Color(Tokens.colorWaterShore);
+    for (final c in chunks) {
+      final m = c.natureMeshes?.shore;
+      if (m != null) canvas.drawVertices(m.of(relief), ui.BlendMode.dst, _paint);
+    }
+    final line = pal.night ? pal.water : const ui.Color(Tokens.colorWaterLine);
+    _paint.color = line;
+    for (final c in chunks) {
+      final n = c.data.nature;
+      if (n == null || c.natureMeshes == null || n.water.isEmpty) continue;
+      final sun = (pal.sunX, pal.sunY);
+      if (c.bridgeShadowSun != sun) {
+        c.bridgeShadow?.dispose();
+        c.bridgeShadow = NatureMeshes.bridgeShadows(n, city.graph, city.chunkM, pal.sunX, pal.sunY);
+        c.bridgeShadowSun = sun;
+      }
+      final m = c.bridgeShadow;
+      if (m != null) canvas.drawVertices(m.of(relief), ui.BlendMode.dst, _paint);
+    }
+    for (final c in chunks) {
+      final m = c.natureMeshes?.bank;
+      if (m != null) canvas.drawVertices(m.of(relief), ui.BlendMode.dst, _paint);
+    }
+    // Chunks without nature meshes keep the plain WATER ground.
+    _paint.color = pal.ground(GroundKind.WATER);
+    for (final c in chunks) {
+      if (c.natureMeshes != null) continue;
+      final v = c.ground[GroundKind.WATER];
+      if (v != null) canvas.drawVertices(v.of(relief), ui.BlendMode.dst, _paint);
+    }
   }
 
   /// Shadows are drawn opaque into their own layer that is composited once with the shadow
@@ -219,7 +348,7 @@ class WorldRenderer {
         open = true;
       }
       for (final v in meshes) {
-        canvas.drawVertices(v, ui.BlendMode.dst, _shadowFill);
+        canvas.drawVertices(v.of(relief), ui.BlendMode.dst, _shadowFill);
       }
     }
     // Roof plans cast the shadows of the buildings they hide (prisms up to height_m).
@@ -268,7 +397,7 @@ class WorldRenderer {
       _paint.color = passColor(p, palette);
       for (final k in keys) {
         final v = roads.chunk(k)?[p];
-        if (v != null) canvas.drawVertices(v, ui.BlendMode.dst, _paint);
+        if (v != null) canvas.drawVertices(v.of(relief), ui.BlendMode.dst, _paint);
       }
     }
   }
@@ -278,13 +407,14 @@ class WorldRenderer {
     final g = city.graph;
     for (var n = 0; n < g.border.length; n++) {
       if (!g.border[n]) continue;
-      final x = g.nodeXY[2 * n], y = g.nodeXY[2 * n + 1];
-      if ((x - vx).abs() > r || (y - vy).abs() > r) continue;
+      final x0 = g.nodeXY[2 * n], y0 = g.nodeXY[2 * n + 1];
+      if ((x0 - vx).abs() > r || (y0 - vy).abs() > r) continue;
+      final (x, y) = relief.at(x0, y0, g.nodeZ[n]);
       for (final ei in g.nodeEdges[n]) {
         final e = g.edges[ei];
         final atEnd = e.to == n;
         final k = atEnd ? e.pointCount - 2 : 1;
-        final dx = e.pts[2 * k] - x, dy = e.pts[2 * k + 1] - y;
+        final dx = e.pts[2 * k] - x0, dy = e.pts[2 * k + 1] - y0;
         final ang = math.atan2(dy, dx);
         canvas.save();
         canvas.translate(x, y);
