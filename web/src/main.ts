@@ -34,6 +34,7 @@ import { installBooths } from './booths';
 import { installPhoto } from './photo';
 import { installShops } from './shops';
 import { installWeather } from './weather';
+import { installRadio } from './radio';
 import { installGarage } from './garage';
 import { installLoop } from './loop';
 import { opponentIndex } from './loop/logic';
@@ -435,6 +436,8 @@ async function main(): Promise<void> {
   const garage = installGarage({ tuning, t, fleet, carsHud, loop, view, shops, phone });
   // Weather (specs/weather.md): random seed per start, starts clear; ?weather= sets a kind.
   const weather = installWeather({ cityId, tuning, t, drive, view, hud: $('hud'), params });
+  // Car radio (specs/radio.md): HUD button, Radio app, play / duck / pause under overlays.
+  const radio = installRadio({ tuning: tuning.radio, t, overlays, buttons: $('buttons'), phoneApp: () => phone.phone.currentApp });
   const travelPeople: { counts: (() => Promise<import('./coop/meetUi').CitiesInfo | null>) | null } = { counts: null };
   installTravel({ cityId, tuning, t, phone, tracker: passport.tracker, store: loop.store, save: () => loop.save(), onSwitch: () => booths.clear(), people: travelPeople });
   const store = introStore();
@@ -540,6 +543,7 @@ async function main(): Promise<void> {
     // Spolu keeps its socket and the own pose (status "hraje …") during minigames too.
     pausedNow = gate.paused;
     coop.update(now, dt);
+    radio.update(dt);
     if (loop.busy) return; // minigame up: the world neither steps nor renders (DUALSTACK 6.5)
     if (firstFrameMs === 0) firstFrameMs = now;
     // The first frame is on screen from the previous iteration on: only now Spolu may connect.
