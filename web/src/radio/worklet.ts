@@ -8,12 +8,13 @@ import { RadioSynth, type RadioMix, type RadioStation } from './synth';
 export type RadioMessage =
   | { type: 'init'; stations: RadioStation[]; mix: RadioMix; seed: number }
   | { type: 'tune'; station: number }
-  | { type: 'volume'; value: number }
+  | { type: 'volume'; value: number; fadeS?: number }
   | { type: 'run'; on: boolean };
 
 // Minimal typings of the AudioWorkletGlobalScope (not in lib.dom).
 interface WorkletPort {
   onmessage: ((e: { data: RadioMessage }) => void) | null;
+  postMessage(m: unknown): void;
 }
 declare const sampleRate: number;
 declare function registerProcessor(name: string, ctor: new () => unknown): void;
@@ -23,6 +24,7 @@ declare class AudioWorkletProcessor {
 
 class RadioProcessor extends AudioWorkletProcessor {
   private synth: RadioSynth | null = null;
+  private songs = 0;
 
   constructor() {
     super();
@@ -31,7 +33,7 @@ class RadioProcessor extends AudioWorkletProcessor {
       if (m.type === 'init') this.synth = new RadioSynth(sampleRate, m.stations, m.mix, m.seed);
       else if (!this.synth) return;
       else if (m.type === 'tune') this.synth.tune(m.station);
-      else if (m.type === 'volume') this.synth.setVolume(m.value);
+      else if (m.type === 'volume') this.synth.setVolume(m.value, m.fadeS ?? 0);
       else this.synth.setRunning(m.on);
     };
   }
@@ -42,6 +44,11 @@ class RadioProcessor extends AudioWorkletProcessor {
     if (!l || !this.synth) return true;
     const r = o[1] ?? new Float32Array(l.length);
     this.synth.render(l, r, l.length);
+    // A new song started: the main thread decides on a host break (specs/radiotalk.md).
+    if (this.synth.songs !== this.songs) {
+      this.songs = this.synth.songs;
+      this.port.postMessage({ type: 'song', songs: this.songs });
+    }
     return true;
   }
 }
