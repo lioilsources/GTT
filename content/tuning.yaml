@@ -129,12 +129,13 @@ drive:
   car_restitution: 0.15
   building_friction: 0.2
   building_restitution: 0.12
-  # Quick 180 (J-turn) combo, specs/drive.md v3 step 3b: handbrake + steer at speed spins the car
-  # half a turn and it carries on the other way. Gate (P0) in fixed steps of drive.step_hz.
+  # Quick 180 (J-turn) combo, specs/drive.md v4 step 3b: handbrake + steer at speed spins the car
+  # half a turn round a pivot at the front (the tail swings out) and it carries on the other way.
+  # Gate (P0) in fixed steps of drive.step_hz.
   uturn:
-    min_mps: 16.0               # forward speed needed (above city cruise, so it takes a boost)
-    min_steer: 0.8              # |steer| needed
-    window_s: 0.25              # the steer may come this long after the handbrake press
+    min_mps: 16.0               # forward speed needed (v4 → 10 in the done PR, under city cruise 14)
+    min_steer: 0.8              # |steer| needed (v4 → 0.5)
+    window_s: 0.25              # the steer may come this long after the handbrake press (v4 → 0.5)
     time_s: 0.75                # half a turn at full rate
     keep: 0.6                   # fraction of the entry speed kept, nose first, after the turn
     max_s: 1.5                  # a spin longer than this is called off
@@ -142,6 +143,9 @@ drive:
     cooldown_s: 1.0             # no new turn this long after the last one ended
     turn_mrad: 3130             # rotation that counts as done (π = 3141)
     toast_s: 1.2                # HUD label "Otočka!"
+    pivot: 0.8                  # v4: spin pivot ahead of the centre, in half-lengths (front axle)
+    hint_after_s: 0.7           # v4: handbrake held at speed this long without a turn shows the hint
+    hint_max: 3                 # v4: the U-turn hint shows at most this many times per device
 
 # Bridges and tunnels: layer tracking and rails.
 layers:

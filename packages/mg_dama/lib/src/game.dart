@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:mg_api/mg_api.dart';
 import 'package:rules_core/rules_core.dart';
@@ -44,36 +42,55 @@ class _DamaBody extends StatefulWidget {
 class _DamaBodyState extends State<_DamaBody> {
   final DamaRules _rules = DamaRules();
   late final Prng _ai = aiPrng(widget.ctx.seed);
-  late DamaState _s = _rules.start(DamaConfig.fromTuning(widget.env.tuning.minigames.dama), widget.ctx.seed);
+  late final DamaConfig _cfg = DamaConfig.fromTuning(widget.env.tuning.minigames.dama);
+  late final BoardOpponent<DamaState, DamaAction, DamaResult> _op = BoardOpponent(
+    shell: widget.shell,
+    env: widget.env,
+    rules: _rules,
+    thinkS: widget.env.tuning.minigames.dama.aiThinkS,
+    initial: () => _rules.start(_cfg, widget.ctx.seed),
+    state: () => _s,
+    encode: (a) => a.toJson(),
+    outcome: (r) => RulesOutcome(winner: r.winner, stars: r.stars, score: r.score),
+    aiMove: () => _rules.aiAction(_s, widget.ctx.difficulty, _ai),
+    play: _play,
+    reset: (s) => setState(() {
+      _s = s;
+      _sel = const [];
+      _refresh();
+    }),
+  );
+  late DamaState _s = _op.start();
   List<List<int>> _legal = const [];
   List<int> _sel = const [];
   bool _must = false;
-  Timer? _aiTimer;
 
   String t(MessageKey k, [Map<String, Object> a = const {}]) => widget.env.t(k, a);
+
+  /// The side this player moves (the guest at one table plays `ai`).
+  String get _me => _op.me.name;
+
+  /// The guest at one table sees the board turned 180°: own pieces at the bottom (contract v2).
+  bool get _flip => _op.me == TableSide.ai;
 
   @override
   void initState() {
     super.initState();
     widget.hooks.onTimeout = _timeout;
     _refresh();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _status());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _op.refresh());
   }
 
   @override
   void dispose() {
-    _aiTimer?.cancel();
+    _op.stop();
     super.dispose();
   }
 
   void _refresh() {
-    _legal = _s.turn == 'player' ? [for (final a in _rules.legalActions(_s)) a.path] : const [];
-    _must = _s.turn == 'player' && mustCapture(_s);
-  }
-
-  void _status() {
-    if (!mounted) return;
-    widget.shell.status(_s.over ? '' : (_s.turn == 'player' ? t(MessageKey.yourTurn) : t(MessageKey.opponentTurn)));
+    final mine = _s.turn == _me && !_s.over;
+    _legal = mine ? [for (final a in _rules.legalActions(_s)) a.path] : const [];
+    _must = mine && mustCapture(_s);
   }
 
   bool _startsWith(List<int> p, List<int> prefix) {
@@ -85,14 +102,14 @@ class _DamaBodyState extends State<_DamaBody> {
   }
 
   void _tap(int i) {
-    if (widget.shell.paused || _s.over || _s.turn != 'player') return;
+    if (widget.shell.paused || !_op.myTurn()) return;
     final step = [..._sel, i];
     final matches = _sel.isEmpty ? const <List<int>>[] : _legal.where((p) => _startsWith(p, step)).toList();
     if (matches.isNotEmpty) {
       final full = matches.where((p) => p.length == step.length).firstOrNull;
       if (full != null) {
         _sel = const [];
-        _play(DamaAction('player', full));
+        _play(DamaAction(_me, full));
         return;
       }
       setState(() => _sel = step);
@@ -101,47 +118,26 @@ class _DamaBodyState extends State<_DamaBody> {
     }
   }
 
+  /// Applies a move of any side (throws when illegal), redraws, then tells the opponent helper.
   void _play(DamaAction a) {
     if (widget.shell.paused || _s.over) return;
+    final n = _rules.apply(_s, a);
     setState(() {
-      _s = _rules.apply(_s, a);
+      _s = n;
       _refresh();
     });
-    _status();
-    final r = _rules.result(_s);
-    if (r != null) {
-      Timer(const Duration(milliseconds: 900), () {
-        if (mounted) widget.shell.finish(RulesOutcome(winner: r.winner, stars: r.stars, score: r.score));
-      });
-      return;
-    }
-    _scheduleAi();
-  }
-
-  void _scheduleAi() {
-    if (_s.turn != 'ai' || _s.over) return;
-    _aiTimer?.cancel();
-    final ms = (widget.env.tuning.minigames.dama.aiThinkS * 1000).round();
-    void tick() {
-      if (!mounted) return;
-      if (widget.shell.paused) {
-        _aiTimer = Timer(const Duration(milliseconds: 200), tick);
-        return;
-      }
-      _play(_rules.aiAction(_s, widget.ctx.difficulty, _ai));
-    }
-
-    _aiTimer = Timer(Duration(milliseconds: ms), tick);
+    _op.after(a);
   }
 
   void _timeout() {
-    if (_s.over) return;
-    _aiTimer?.cancel();
+    if (_s.over || _op.atTable) return;
+    _op.halt();
     setState(() {
       _s = _rules.apply(_s, const DamaAction.timeout());
       _sel = const [];
       _refresh();
     });
+    _op.refresh();
     final r = _rules.result(_s)!;
     widget.shell.finish(RulesOutcome(winner: r.winner, stars: r.stars, score: r.score));
   }
@@ -160,7 +156,10 @@ class _DamaBodyState extends State<_DamaBody> {
       child: Column(
         children: [
           Text(
-            t(MessageKey.damaPieces, {'player': countPieces(_s.board, 'player'), 'ai': countPieces(_s.board, 'ai')}),
+            t(MessageKey.damaPieces, {
+              'player': countPieces(_s.board, _me),
+              'ai': countPieces(_s.board, _op.me.other.name),
+            }),
             style: muted,
           ),
           const SizedBox(height: Tokens.spaceSm),
@@ -174,10 +173,14 @@ class _DamaBodyState extends State<_DamaBody> {
                     behavior: HitTestBehavior.opaque,
                     onTapUp: (d) {
                       final cell = box.maxWidth / 8;
-                      final sq = squareAt((d.localPosition.dy / cell).floor(), (d.localPosition.dx / cell).floor());
+                      final r = (d.localPosition.dy / cell).floor(), c = (d.localPosition.dx / cell).floor();
+                      final sq = _flip ? squareAt(7 - r, 7 - c) : squareAt(r, c);
                       if (sq >= 0) _tap(sq);
                     },
-                    child: CustomPaint(painter: _BoardPainter(_s.board, _sel, next, starts), size: Size.infinite),
+                    child: CustomPaint(
+                      painter: _BoardPainter(_s.board, _sel, next, starts, flip: _flip),
+                      size: Size.infinite,
+                    ),
                   ),
                 ),
               ),
@@ -194,13 +197,15 @@ class _DamaBodyState extends State<_DamaBody> {
   }
 }
 
-/// 8×8 board with the AI on top (same layout as the web client).
+/// 8×8 board with the AI on top (same layout as the web client); [flip] turns it 180° for the guest
+/// at one table. Piece colours stay by the rules side.
 class _BoardPainter extends CustomPainter {
-  _BoardPainter(this.board, this.sel, this.next, this.must);
+  _BoardPainter(this.board, this.sel, this.next, this.must, {this.flip = false});
 
   final String board;
   final List<int> sel;
   final Set<int> next, must;
+  final bool flip;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -215,7 +220,8 @@ class _BoardPainter extends CustomPainter {
     final trail = Paint()..color = const Color(Tokens.colorUiControlHand);
     final accent = Paint()..color = const Color(Tokens.colorBrandAccent);
     for (var i = 0; i < 32; i++) {
-      final center = Offset((colOf(i) + 0.5) * cell, (rowOf(i) + 0.5) * cell);
+      final r = flip ? 7 - rowOf(i) : rowOf(i), c = flip ? 7 - colOf(i) : colOf(i);
+      final center = Offset((c + 0.5) * cell, (r + 0.5) * cell);
       if (sel.contains(i)) {
         canvas.drawRect(Rect.fromCenter(center: center, width: cell, height: cell), trail);
       }
