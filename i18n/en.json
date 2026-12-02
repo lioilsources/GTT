@@ -44,6 +44,8 @@
   "boostHintC": "Hold Boost above the brake = faster",
   "boostHintKeys": "Arrow up / W = faster",
   "uturnDone": "U-turn!",
+  "donutDone": "Donut!",
+  "@donutDone": {"description": "HUD label after the first full lap of a donut (spin on the spot), specs/drive.md v5"},
   "@uturnDone": {"description": "HUD label after the quick 180 (J-turn) combo, specs/drive.md v3"},
   "handbrakeButton": "E-brake",
   "uturnHintA": "U-turn: thumb to the side, tap a second finger or E-brake",
