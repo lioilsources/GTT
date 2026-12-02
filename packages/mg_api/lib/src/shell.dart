@@ -11,8 +11,9 @@ abstract class ShellController {
   /// True while the pause sheet is open; games must not advance then.
   bool get paused;
 
-  /// Ends the game with the rules outcome; the shell shows the result screen.
-  void finish(RulesOutcome outcome);
+  /// Ends the game with the rules outcome; the shell shows the result screen. v2: [note] is a
+  /// line under the title, [aborted] a void game (no stars to the loop).
+  void finish(RulesOutcome outcome, {String note = '', bool aborted = false});
 
   /// Sets the status line in the top bar.
   void status(String text);
@@ -66,6 +67,8 @@ class _MinigameShellState extends State<MinigameShell> with WidgetsBindingObserv
   int _game = 0;
   String _status = '';
   RulesOutcome? _outcome;
+  String _note = '';
+  bool _aborted = false;
   GameHooks _hooks = GameHooks();
   Timer? _cap;
   bool _done = false;
@@ -77,7 +80,8 @@ class _MinigameShellState extends State<MinigameShell> with WidgetsBindingObserv
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    if (widget.rules.isEmpty) _begin();
+    // At one table both start together on the server's clock: no rule cards (the move clock runs).
+    if (widget.rules.isEmpty || _table) _begin();
   }
 
   @override
@@ -92,8 +96,11 @@ class _MinigameShellState extends State<MinigameShell> with WidgetsBindingObserv
     if (state != AppLifecycleState.resumed) _pause(true);
   }
 
+  bool get _table => widget.env.table != null;
+
+  // At one table the other person keeps playing: the pause sheet covers the board but moves still come.
   @override
-  bool get paused => _sheet == _Sheet.pause;
+  bool get paused => _sheet == _Sheet.pause && !_table;
 
   @override
   void status(String text) {
@@ -101,13 +108,15 @@ class _MinigameShellState extends State<MinigameShell> with WidgetsBindingObserv
   }
 
   @override
-  void finish(RulesOutcome outcome) {
+  void finish(RulesOutcome outcome, {String note = '', bool aborted = false}) {
     if (_done || !mounted) return;
     _done = true;
     _clock.stop();
     _cap?.cancel();
     setState(() {
       _outcome = outcome;
+      _note = note;
+      _aborted = aborted;
       _sheet = _Sheet.result;
     });
   }
@@ -115,6 +124,8 @@ class _MinigameShellState extends State<MinigameShell> with WidgetsBindingObserv
   void _begin() {
     _done = false;
     _outcome = null;
+    _note = '';
+    _aborted = false;
     _status = '';
     _hooks = GameHooks();
     _game++;
@@ -128,6 +139,8 @@ class _MinigameShellState extends State<MinigameShell> with WidgetsBindingObserv
             ? widget.timeCapS
             : widget.env.tuning.minigames.timeCapS);
     _cap?.cancel();
+    // v2: no time cap at one table (the server keeps the move clock).
+    if (_table) return;
     _cap = Timer.periodic(const Duration(milliseconds: 250), (_) {
       if (!_done && !paused && _clock.elapsedMilliseconds >= capMs) _hooks.onTimeout?.call();
     });
@@ -135,10 +148,11 @@ class _MinigameShellState extends State<MinigameShell> with WidgetsBindingObserv
 
   void _pause(bool p) {
     if (_done || _sheet == _Sheet.intro) return;
-    if (p == paused) return;
+    if (p == (_sheet == _Sheet.pause)) return;
     setState(() {
       _sheet = p ? _Sheet.pause : _Sheet.none;
-      p ? _clock.stop() : _clock.start();
+      // At one table the pause does not stop the game (playedMs runs from the start).
+      if (!_table) p ? _clock.stop() : _clock.start();
     });
   }
 
@@ -146,6 +160,7 @@ class _MinigameShellState extends State<MinigameShell> with WidgetsBindingObserv
     if (_done) return;
     _done = true;
     _cap?.cancel();
+    widget.env.table?.leave(); // at one table giving up loses the game for this seat
     widget.onFinish(MinigameResult(stars: 0, score: 0, playedMs: _clock.elapsedMilliseconds, aborted: true));
   }
 
@@ -271,12 +286,30 @@ class _MinigameShellState extends State<MinigameShell> with WidgetsBindingObserv
                 ),
             ],
           ),
+          if (_note.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: Tokens.spaceSm),
+              child: Text(
+                _note,
+                key: const ValueKey('mg-note'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Color(Tokens.colorUiTextMuted)),
+              ),
+            ),
           Text(t(MessageKey.scoreValue, {'score': o.score}), style: text),
-          if (widget.env.opponent case final opp?) OpponentLine(opponent: opp, winner: o.winner),
-          button(t(MessageKey.playAgain), () => setState(_begin)),
+          if (widget.env.opponent case final opp? when !_table) OpponentLine(opponent: opp, winner: o.winner),
+          // At one table the game is over for both: no "again" (a new game is a new invitation).
+          if (!_table) button(t(MessageKey.playAgain), () => setState(_begin)),
           button(
             t(MessageKey.back),
-            () => widget.onFinish(MinigameResult(stars: o.stars, score: o.score, playedMs: ms, aborted: false)),
+            () => widget.onFinish(
+              MinigameResult(
+                stars: _aborted ? 0 : o.stars,
+                score: _aborted ? 0 : o.score,
+                playedMs: ms,
+                aborted: _aborted,
+              ),
+            ),
             ghost: true,
           ),
         ];
