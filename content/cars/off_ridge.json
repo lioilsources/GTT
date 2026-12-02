@@ -12,6 +12,7 @@
   "drift_bias": 0.42,
   "steer_speed": 4.9,
   "top_speed": 36.0,
+  "drivetrain": "awd",
   "seats": 5,
   "tags": ["nyc"],
   "price": 22000,

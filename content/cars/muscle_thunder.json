@@ -12,6 +12,7 @@
   "drift_bias": 0.22,
   "steer_speed": 4.8,
   "top_speed": 47.0,
+  "drivetrain": "rwd",
   "seats": 2,
   "tags": ["nyc"],
   "price": 38000,

@@ -12,6 +12,7 @@
   "drift_bias": 0.55,
   "steer_speed": 2.9,
   "top_speed": 22.0,
+  "drivetrain": "rwd",
   "seats": 38,
   "tags": ["moscow"],
   "price": 55000,
