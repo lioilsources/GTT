@@ -1043,7 +1043,8 @@ class TuningDrive {
         carRestitution = r.d('car_restitution'),
         buildingFriction = r.d('building_friction'),
         buildingRestitution = r.d('building_restitution'),
-        uturn = TuningDriveUturn._(r.sub('uturn'));
+        uturn = TuningDriveUturn._(r.sub('uturn')),
+        donut = TuningDriveDonut._(r.sub('donut'));
 
   int stepHz;
 
@@ -1130,6 +1131,10 @@ class TuningDrive {
   /// Gate (P0) in fixed steps of drive.step_hz.
   final TuningDriveUturn uturn;
 
+  /// Donut (spin on the spot), specs/drive.md v5 step 3c: slow or standing, handbrake + full lock
+  /// spins the tail round a pivot at the front until the handbrake or the steer is let go.
+  final TuningDriveDonut donut;
+
   Map<String, Object> toJson() => {
         'step_hz': stepHz,
         'substeps': substeps,
@@ -1164,6 +1169,7 @@ class TuningDrive {
         'building_friction': buildingFriction,
         'building_restitution': buildingRestitution,
         'uturn': uturn.toJson(),
+        'donut': donut.toJson(),
       };
 }
 
@@ -1239,6 +1245,65 @@ class TuningDriveUturn {
         'pivot': pivot,
         'hint_after_s': hintAfterS,
         'hint_max': hintMax,
+      };
+}
+
+/// Donut (spin on the spot), specs/drive.md v5 step 3c: slow or standing, handbrake + full lock
+/// spins the tail round a pivot at the front until the handbrake or the steer is let go.
+class TuningDriveDonut {
+  TuningDriveDonut._(_R r)
+      : maxMps = r.d('max_mps'),
+        minSteer = r.d('min_steer'),
+        yawRadS = r.d('yaw_rad_s'),
+        boostYaw = r.d('boost_yaw'),
+        yawAccel = r.d('yaw_accel'),
+        crawlMps = r.d('crawl_mps'),
+        pivot = r.d('pivot'),
+        exitMps = r.d('exit_mps'),
+        lapMrad = r.i('lap_mrad'),
+        toastS = r.d('toast_s');
+
+  /// start at this forward speed or slower (U-turn needs uturn.min_mps)
+  double maxMps;
+
+  /// |steer| that starts and keeps it
+  double minSteer;
+
+  /// spin rate
+  double yawRadS;
+
+  /// boost (throttle) spins this much faster
+  double boostYaw;
+
+  /// rad/s² towards the spin rate (and through zero on a steer flip)
+  double yawAccel;
+
+  /// the front pivot creeps nose first
+  double crawlMps;
+
+  /// pivot ahead of the centre, in half-lengths
+  double pivot;
+
+  /// nose-first speed when it grips again
+  double exitMps;
+
+  /// one full lap (2π)
+  int lapMrad;
+
+  /// HUD label "Donut!" after the first lap
+  double toastS;
+
+  Map<String, Object> toJson() => {
+        'max_mps': maxMps,
+        'min_steer': minSteer,
+        'yaw_rad_s': yawRadS,
+        'boost_yaw': boostYaw,
+        'yaw_accel': yawAccel,
+        'crawl_mps': crawlMps,
+        'pivot': pivot,
+        'exit_mps': exitMps,
+        'lap_mrad': lapMrad,
+        'toast_s': toastS,
       };
 }
 

@@ -1,7 +1,7 @@
 {
  "module": "drive",
- "specVersion": 4,
- "$comment": "specs/drive.md v4 \"Brána otočky\" (quick 180 / J-turn gate); one action per fixed drive step; recorded by web (metro vectors record --client web --module drive).",
+ "specVersion": 5,
+ "$comment": "specs/drive.md v5 \"Brána otočky a donutu\" (quick 180 / J-turn and donut gate); one action per fixed drive step; recorded by web (metro vectors record --client web --module drive).",
  "cases": [
   {
    "name": "left turn: press at speed with full left steer, half a turn done, held handbrake starts nothing more",
@@ -11,7 +11,10 @@
     "windowSteps": 2,
     "maxSteps": 5,
     "turnMrad": 3130,
-    "cooldownSteps": 2
+    "cooldownSteps": 2,
+    "donutMaxCms": 800,
+    "donutSteerPm": 800,
+    "lapMrad": 6283
    },
    "seed": 1,
    "steps": [
@@ -34,6 +37,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -56,6 +62,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "start"
      }
     },
@@ -78,6 +87,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -100,6 +112,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -122,6 +137,9 @@
       "cool": 2,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "turn"
      }
     },
@@ -144,6 +162,9 @@
       "cool": 1,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -166,6 +187,9 @@
       "cool": 0,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -188,6 +212,9 @@
       "cool": 0,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -210,6 +237,9 @@
       "cool": 0,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     }
@@ -224,7 +254,10 @@
     "windowSteps": 2,
     "maxSteps": 5,
     "turnMrad": 3130,
-    "cooldownSteps": 3
+    "cooldownSteps": 3,
+    "donutMaxCms": 800,
+    "donutSteerPm": 800,
+    "lapMrad": 6283
    },
    "seed": 1,
    "steps": [
@@ -247,6 +280,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -269,6 +305,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "start"
      }
     },
@@ -291,6 +330,9 @@
       "cool": 3,
       "turns": 0,
       "aborts": 1,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "abort"
      }
     },
@@ -313,6 +355,9 @@
       "cool": 2,
       "turns": 0,
       "aborts": 1,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -335,6 +380,9 @@
       "cool": 1,
       "turns": 0,
       "aborts": 1,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -357,6 +405,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 1,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -379,6 +430,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 1,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "start"
      }
     }
@@ -393,7 +447,10 @@
     "windowSteps": 2,
     "maxSteps": 5,
     "turnMrad": 3130,
-    "cooldownSteps": 2
+    "cooldownSteps": 2,
+    "donutMaxCms": 800,
+    "donutSteerPm": 800,
+    "lapMrad": 6283
    },
    "seed": 1,
    "steps": [
@@ -416,6 +473,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -438,6 +498,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -460,6 +523,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -482,6 +548,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -504,6 +573,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -526,6 +598,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -548,6 +623,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -570,6 +648,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -592,6 +673,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "start"
      }
     },
@@ -614,6 +698,9 @@
       "cool": 2,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "turn"
      }
     },
@@ -636,6 +723,9 @@
       "cool": 1,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -658,6 +748,9 @@
       "cool": 0,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -680,6 +773,9 @@
       "cool": 0,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -702,6 +798,9 @@
       "cool": 0,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -724,6 +823,9 @@
       "cool": 0,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -746,6 +848,9 @@
       "cool": 0,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -768,6 +873,9 @@
       "cool": 0,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     }
@@ -782,7 +890,10 @@
     "windowSteps": 2,
     "maxSteps": 5,
     "turnMrad": 3130,
-    "cooldownSteps": 2
+    "cooldownSteps": 2,
+    "donutMaxCms": 800,
+    "donutSteerPm": 800,
+    "lapMrad": 6283
    },
    "seed": 1,
    "steps": [
@@ -805,6 +916,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "start"
      }
     },
@@ -827,6 +941,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -849,6 +966,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -871,6 +991,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -893,6 +1016,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -915,6 +1041,9 @@
       "cool": 2,
       "turns": 0,
       "aborts": 1,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "abort"
      }
     },
@@ -937,6 +1066,9 @@
       "cool": 1,
       "turns": 0,
       "aborts": 1,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -959,6 +1091,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 1,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -981,6 +1116,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 1,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "start"
      }
     },
@@ -1003,6 +1141,9 @@
       "cool": 2,
       "turns": 0,
       "aborts": 2,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "abort"
      }
     }
@@ -1017,7 +1158,10 @@
     "windowSteps": 15,
     "maxSteps": 90,
     "turnMrad": 3130,
-    "cooldownSteps": 60
+    "cooldownSteps": 60,
+    "donutMaxCms": 800,
+    "donutSteerPm": 800,
+    "lapMrad": 6283
    },
    "seed": 1,
    "steps": [
@@ -1040,6 +1184,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1062,6 +1209,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "start"
      }
     },
@@ -1084,6 +1234,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1106,6 +1259,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1128,6 +1284,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1150,6 +1309,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1172,6 +1334,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1194,6 +1359,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1216,6 +1384,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1238,6 +1409,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1260,6 +1434,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1282,6 +1459,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1304,6 +1484,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1326,6 +1509,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1348,6 +1534,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1370,6 +1559,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1392,6 +1584,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1414,6 +1609,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1436,6 +1634,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1458,6 +1659,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1480,6 +1684,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1502,6 +1709,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1524,6 +1734,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1546,6 +1759,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1568,6 +1784,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1590,6 +1809,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1612,6 +1834,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1634,6 +1859,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1656,6 +1884,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1678,6 +1909,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1700,6 +1934,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1722,6 +1959,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1744,6 +1984,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1766,6 +2009,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1788,6 +2034,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1810,6 +2059,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1832,6 +2084,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1854,6 +2109,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1876,6 +2134,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1898,6 +2159,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1920,6 +2184,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1942,6 +2209,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1964,6 +2234,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -1986,6 +2259,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2008,6 +2284,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2030,6 +2309,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2052,6 +2334,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2074,6 +2359,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2096,6 +2384,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2118,6 +2409,9 @@
       "cool": 60,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "turn"
      }
     },
@@ -2140,6 +2434,9 @@
       "cool": 59,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2162,6 +2459,9 @@
       "cool": 58,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2184,6 +2484,9 @@
       "cool": 57,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     }
@@ -2198,7 +2501,10 @@
     "windowSteps": 30,
     "maxSteps": 90,
     "turnMrad": 3130,
-    "cooldownSteps": 60
+    "cooldownSteps": 60,
+    "donutMaxCms": 800,
+    "donutSteerPm": 800,
+    "lapMrad": 6283
    },
    "seed": 1,
    "steps": [
@@ -2221,6 +2527,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2243,6 +2552,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2265,6 +2577,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2287,6 +2602,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2309,6 +2627,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2331,6 +2652,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2353,6 +2677,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2375,6 +2702,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2397,6 +2727,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2419,6 +2752,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2441,6 +2777,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2463,6 +2802,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2485,6 +2827,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2507,6 +2852,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2529,6 +2877,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2551,6 +2902,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2573,6 +2927,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2595,6 +2952,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2617,6 +2977,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2639,6 +3002,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2661,6 +3027,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2683,6 +3052,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2705,6 +3077,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2727,6 +3102,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2749,6 +3127,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2771,6 +3152,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2793,6 +3177,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2815,6 +3202,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2837,6 +3227,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2859,6 +3252,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2881,6 +3277,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2903,6 +3302,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2925,6 +3327,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2947,6 +3352,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2969,6 +3377,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -2991,6 +3402,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3013,6 +3427,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3035,6 +3452,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3057,6 +3477,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3079,6 +3502,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3101,6 +3527,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3123,6 +3552,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "start"
      }
     },
@@ -3145,6 +3577,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3167,6 +3602,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3189,6 +3627,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3211,6 +3652,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3233,6 +3677,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3255,6 +3702,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3277,6 +3727,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3299,6 +3752,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3321,6 +3777,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3343,6 +3802,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3365,6 +3827,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3387,6 +3852,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3409,6 +3877,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3431,6 +3902,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3453,6 +3927,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3475,6 +3952,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3497,6 +3977,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3519,6 +4002,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3541,6 +4027,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3563,6 +4052,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3585,6 +4077,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3607,6 +4102,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3629,6 +4127,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3651,6 +4152,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3673,6 +4177,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3695,6 +4202,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3717,6 +4227,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3739,6 +4252,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3761,6 +4277,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3783,6 +4302,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3805,6 +4327,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3827,6 +4352,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3849,6 +4377,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3871,6 +4402,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3893,6 +4427,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3915,6 +4452,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3937,6 +4477,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3959,6 +4502,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -3981,6 +4527,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4003,6 +4552,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4025,6 +4577,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4047,6 +4602,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4069,6 +4627,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4091,6 +4652,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4113,6 +4677,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4135,6 +4702,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4157,6 +4727,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4179,6 +4752,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4201,6 +4777,9 @@
       "cool": 60,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "turn"
      }
     },
@@ -4223,6 +4802,9 @@
       "cool": 59,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4245,6 +4827,9 @@
       "cool": 58,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4267,6 +4852,9 @@
       "cool": 57,
       "turns": 1,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     }
@@ -4281,7 +4869,10 @@
     "windowSteps": 30,
     "maxSteps": 90,
     "turnMrad": 3130,
-    "cooldownSteps": 60
+    "cooldownSteps": 60,
+    "donutMaxCms": 800,
+    "donutSteerPm": 800,
+    "lapMrad": 6283
    },
    "seed": 1,
    "steps": [
@@ -4304,6 +4895,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4326,6 +4920,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4348,6 +4945,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4370,6 +4970,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4392,6 +4995,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4414,6 +5020,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4436,6 +5045,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4458,6 +5070,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4480,6 +5095,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4502,6 +5120,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4524,6 +5145,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4546,6 +5170,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4568,6 +5195,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4590,6 +5220,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4612,6 +5245,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4634,6 +5270,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4656,6 +5295,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4678,6 +5320,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4700,6 +5345,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4722,6 +5370,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4744,6 +5395,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4766,6 +5420,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4788,6 +5445,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4810,6 +5470,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4832,6 +5495,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4854,6 +5520,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4876,6 +5545,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4898,6 +5570,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4920,6 +5595,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4942,6 +5620,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4964,6 +5645,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -4986,6 +5670,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "start"
      }
     },
@@ -5008,6 +5695,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     }
@@ -5022,7 +5712,10 @@
     "windowSteps": 30,
     "maxSteps": 90,
     "turnMrad": 3130,
-    "cooldownSteps": 60
+    "cooldownSteps": 60,
+    "donutMaxCms": 800,
+    "donutSteerPm": 800,
+    "lapMrad": 6283
    },
    "seed": 1,
    "steps": [
@@ -5045,6 +5738,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5067,6 +5763,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5089,6 +5788,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5111,6 +5813,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5133,6 +5838,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5155,6 +5863,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5177,6 +5888,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5199,6 +5913,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5221,6 +5938,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5243,6 +5963,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5265,6 +5988,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5287,6 +6013,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5309,6 +6038,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5331,6 +6063,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5353,6 +6088,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5375,6 +6113,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5397,6 +6138,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5419,6 +6163,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5441,6 +6188,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5463,6 +6213,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5485,6 +6238,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5507,6 +6263,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5529,6 +6288,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5551,6 +6313,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5573,6 +6338,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5595,6 +6363,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5617,6 +6388,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5639,6 +6413,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5661,6 +6438,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5683,6 +6463,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5705,6 +6488,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5727,6 +6513,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5749,6 +6538,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5771,6 +6563,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5793,6 +6588,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5815,6 +6613,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5837,6 +6638,9 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": ""
      }
     },
@@ -5859,7 +6663,6914 @@
       "cool": 0,
       "turns": 0,
       "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
       "last": "start"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "v5 donut from a standstill: handbrake + full right lock spins clockwise, a lap every lapMrad, steer flip turns it the other way, letting go of the handbrake ends it",
+   "config": {
+    "minSpeedCms": 1000,
+    "minSteerPm": 500,
+    "windowSteps": 30,
+    "maxSteps": 90,
+    "turnMrad": 3130,
+    "cooldownSteps": 60,
+    "donutMaxCms": 800,
+    "donutSteerPm": 800,
+    "lapMrad": 6283
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 0,
+      "speedCms": 0,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 0,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 0,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": "donut"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 66,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 1,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 132,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 2,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 198,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 3,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 264,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 4,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 330,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 5,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 396,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 6,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 462,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 7,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 528,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 8,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 594,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 9,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 660,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 10,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 726,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 11,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 792,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 12,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 858,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 13,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 924,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 14,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 990,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 15,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1056,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 16,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1122,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 17,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1188,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 18,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1254,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 19,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1320,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 20,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1386,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 21,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1452,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 22,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1518,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 23,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1584,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 24,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1650,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 25,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1716,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 26,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1782,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 27,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1848,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 28,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1914,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 29,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 1980,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 30,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2046,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2112,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2178,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2244,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2310,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2376,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2442,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2508,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2574,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2640,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2706,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2772,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2838,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2904,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 2970,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3036,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3102,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3168,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3234,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3300,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3366,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3432,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3498,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3564,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3630,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3696,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3762,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3828,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3894,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 3960,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4026,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4092,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4158,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4224,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4290,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4356,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4422,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4488,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4554,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4620,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4686,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4752,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4818,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4884,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 4950,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5016,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5082,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5148,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5214,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5280,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5346,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5412,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5478,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5544,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5610,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5676,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5742,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5808,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5874,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 5940,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6006,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6072,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6138,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6204,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6270,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6336,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": "lap"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6402,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6468,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6534,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6600,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6666,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6732,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6798,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6864,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6930,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 6996,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7062,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7128,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7194,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7260,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7326,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7392,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7458,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7524,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7590,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7656,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7722,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7788,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7854,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7920,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 7986,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8052,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8118,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8184,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8250,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8316,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8382,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8448,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8514,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8580,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8646,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8712,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8778,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8844,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8910,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 8976,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9042,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9108,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9174,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9240,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9306,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9372,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9438,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9504,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9570,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9636,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9702,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9768,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9834,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 9900,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 9966,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10032,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10098,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10164,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10230,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10296,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10362,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10428,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10494,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10560,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10626,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10692,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10758,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10824,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10890,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 10956,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11022,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11088,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11154,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11220,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11286,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11352,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11418,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11484,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11550,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11616,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11682,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11748,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11814,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11880,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 11946,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12012,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12078,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12144,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12210,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12276,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12342,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12408,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12474,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12540,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12606,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 2,
+      "laps": 2,
+      "last": "lap"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12672,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 2,
+      "laps": 2,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12738,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 2,
+      "laps": 2,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12804,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 2,
+      "laps": 2,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12870,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 2,
+      "laps": 2,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 12936,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 2,
+      "laps": 2,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 13002,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 2,
+      "laps": 2,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 13068,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 2,
+      "laps": 2,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 13134,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 2,
+      "laps": 2,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 13200,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 2,
+      "laps": 2,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 13266,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 2,
+      "laps": 2,
+      "last": "donutEnd"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 0,
+      "speedCms": 400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 2,
+      "laps": 2,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "v5 donut limits: 8.01 m/s too fast, 8.00 starts; under donutSteerPm it ends; a hit aborts with the cooldown, then it starts again",
+   "config": {
+    "minSpeedCms": 1000,
+    "minSteerPm": 500,
+    "windowSteps": 30,
+    "maxSteps": 90,
+    "turnMrad": 3130,
+    "cooldownSteps": 3,
+    "donutMaxCms": 800,
+    "donutSteerPm": 800,
+    "lapMrad": 6283
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 801,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 800,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 1,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": "donut"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 66,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 2,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 790,
+      "speedCms": 150,
+      "rotMrad": 132,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 3,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": "donutEnd"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 4,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 2,
+      "lap": 0,
+      "laps": 0,
+      "last": "donut"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 66,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 5,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 2,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": -1000,
+      "speedCms": 150,
+      "rotMrad": 132,
+      "hit": true
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 6,
+      "dir": 0,
+      "spin": 0,
+      "cool": 3,
+      "turns": 0,
+      "aborts": 1,
+      "donuts": 2,
+      "lap": 0,
+      "laps": 0,
+      "last": "abort"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 7,
+      "dir": 0,
+      "spin": 0,
+      "cool": 2,
+      "turns": 0,
+      "aborts": 1,
+      "donuts": 2,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 8,
+      "dir": 0,
+      "spin": 0,
+      "cool": 1,
+      "turns": 0,
+      "aborts": 1,
+      "donuts": 2,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 9,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 1,
+      "donuts": 3,
+      "lap": 0,
+      "laps": 0,
+      "last": "donut"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 10,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 1,
+      "donuts": 3,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 150,
+      "rotMrad": 66,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 11,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 1,
+      "donuts": 3,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "v5 U-turn into a donut: the handbrake stays down, after the cooldown at donut speed the donut starts",
+   "config": {
+    "minSpeedCms": 1000,
+    "minSteerPm": 500,
+    "windowSteps": 30,
+    "maxSteps": 90,
+    "turnMrad": 3130,
+    "cooldownSteps": 4,
+    "donutMaxCms": 800,
+    "donutSteerPm": 800,
+    "lapMrad": 6283
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "steerPm": 0,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 0,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": "start"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1300,
+      "rotMrad": 65,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 1,
+      "dir": -1,
+      "spin": 1,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1280,
+      "rotMrad": 130,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 2,
+      "dir": -1,
+      "spin": 2,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1260,
+      "rotMrad": 195,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 3,
+      "dir": -1,
+      "spin": 3,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1240,
+      "rotMrad": 260,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 4,
+      "dir": -1,
+      "spin": 4,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1220,
+      "rotMrad": 325,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 5,
+      "dir": -1,
+      "spin": 5,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1200,
+      "rotMrad": 390,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 6,
+      "dir": -1,
+      "spin": 6,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1180,
+      "rotMrad": 455,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 7,
+      "dir": -1,
+      "spin": 7,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1160,
+      "rotMrad": 520,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 8,
+      "dir": -1,
+      "spin": 8,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1140,
+      "rotMrad": 585,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 9,
+      "dir": -1,
+      "spin": 9,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1120,
+      "rotMrad": 650,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 10,
+      "dir": -1,
+      "spin": 10,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1100,
+      "rotMrad": 715,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 11,
+      "dir": -1,
+      "spin": 11,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1080,
+      "rotMrad": 780,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 12,
+      "dir": -1,
+      "spin": 12,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1060,
+      "rotMrad": 845,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 13,
+      "dir": -1,
+      "spin": 13,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1040,
+      "rotMrad": 910,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 14,
+      "dir": -1,
+      "spin": 14,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1020,
+      "rotMrad": 975,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 15,
+      "dir": -1,
+      "spin": 15,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 1000,
+      "rotMrad": 1040,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 16,
+      "dir": -1,
+      "spin": 16,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 980,
+      "rotMrad": 1105,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 17,
+      "dir": -1,
+      "spin": 17,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 960,
+      "rotMrad": 1170,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 18,
+      "dir": -1,
+      "spin": 18,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 940,
+      "rotMrad": 1235,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 19,
+      "dir": -1,
+      "spin": 19,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 920,
+      "rotMrad": 1300,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 20,
+      "dir": -1,
+      "spin": 20,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 900,
+      "rotMrad": 1365,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 21,
+      "dir": -1,
+      "spin": 21,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 880,
+      "rotMrad": 1430,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 22,
+      "dir": -1,
+      "spin": 22,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 860,
+      "rotMrad": 1495,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 23,
+      "dir": -1,
+      "spin": 23,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 840,
+      "rotMrad": 1560,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 24,
+      "dir": -1,
+      "spin": 24,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 820,
+      "rotMrad": 1625,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 25,
+      "dir": -1,
+      "spin": 25,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 800,
+      "rotMrad": 1690,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 26,
+      "dir": -1,
+      "spin": 26,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 780,
+      "rotMrad": 1755,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 27,
+      "dir": -1,
+      "spin": 27,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 760,
+      "rotMrad": 1820,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 28,
+      "dir": -1,
+      "spin": 28,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 740,
+      "rotMrad": 1885,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 29,
+      "dir": -1,
+      "spin": 29,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 720,
+      "rotMrad": 1950,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 30,
+      "dir": -1,
+      "spin": 30,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 700,
+      "rotMrad": 2015,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 31,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 680,
+      "rotMrad": 2080,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 32,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 660,
+      "rotMrad": 2145,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 33,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 640,
+      "rotMrad": 2210,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 34,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 620,
+      "rotMrad": 2275,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 35,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 600,
+      "rotMrad": 2340,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 36,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 580,
+      "rotMrad": 2405,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 37,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 560,
+      "rotMrad": 2470,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 38,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 540,
+      "rotMrad": 2535,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 39,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 520,
+      "rotMrad": 2600,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 40,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 500,
+      "rotMrad": 2665,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 41,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 480,
+      "rotMrad": 2730,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 42,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 460,
+      "rotMrad": 2795,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 43,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 440,
+      "rotMrad": 2860,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 44,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 420,
+      "rotMrad": 2925,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 45,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 400,
+      "rotMrad": 2990,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 46,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 380,
+      "rotMrad": 3055,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 47,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 360,
+      "rotMrad": 3120,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 48,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 340,
+      "rotMrad": 3141,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 31,
+      "dir": 0,
+      "spin": 0,
+      "cool": 4,
+      "turns": 1,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": "turn"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 700,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 31,
+      "dir": 0,
+      "spin": 0,
+      "cool": 3,
+      "turns": 1,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 650,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 31,
+      "dir": 0,
+      "spin": 0,
+      "cool": 2,
+      "turns": 1,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 600,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 31,
+      "dir": 0,
+      "spin": 0,
+      "cool": 1,
+      "turns": 1,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 550,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 1,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": "donut"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 500,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 1,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 450,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 1,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "steerPm": 1000,
+      "speedCms": 350,
+      "rotMrad": 66,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 31,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 1,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
      }
     }
    ],

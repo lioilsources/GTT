@@ -146,6 +146,19 @@ drive:
     pivot: 0.8                  # v4: spin pivot ahead of the centre, in half-lengths (front axle)
     hint_after_s: 0.7           # v4: handbrake held at speed this long without a turn shows the hint
     hint_max: 3                 # v4: the U-turn hint shows at most this many times per device
+  # Donut (spin on the spot), specs/drive.md v5 step 3c: slow or standing, handbrake + full lock
+  # spins the tail round a pivot at the front until the handbrake or the steer is let go.
+  donut:
+    max_mps: 8.0                # start at this forward speed or slower (U-turn needs uturn.min_mps)
+    min_steer: 0.8              # |steer| that starts and keeps it
+    yaw_rad_s: 4.0              # spin rate
+    boost_yaw: 1.4              # boost (throttle) spins this much faster
+    yaw_accel: 8.0              # rad/s² towards the spin rate (and through zero on a steer flip)
+    crawl_mps: 1.5              # the front pivot creeps nose first
+    pivot: 0.8                  # pivot ahead of the centre, in half-lengths
+    exit_mps: 4.0               # nose-first speed when it grips again
+    lap_mrad: 6283              # one full lap (2π)
+    toast_s: 1.2                # HUD label "Donut!" after the first lap
 
 # Bridges and tunnels: layer tracking and rails.
 layers:
