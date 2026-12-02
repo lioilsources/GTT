@@ -1,6 +1,6 @@
 # Jízda – model auta (M0)
 
-**version: 4** · P1 (±5 %) · scénáře `scenarios/drive/`, `scenarios/flow/`, `scenarios/nature/`, `scenarios/terrain/`
+**version: 5** · P1 (±5 %) · scénáře `scenarios/drive/`, `scenarios/flow/`, `scenarios/nature/`, `scenarios/terrain/`
 · brána otočky P0 (vektory `vectors/drive.json`, modul `drive`) · parita F-004, F-095
 
 ## Účel
@@ -50,6 +50,21 @@ Pocit z jízdy shodný v obou klientech. Čísla jsou v `content/tuning.yaml` (`
    - `last = "turn"`: rychlost tělesa = nos · `keep · v0`, úhlová rychlost 0; kroky 1–5 pak běží
      normálně. `last = "abort"`: nic, kroky 1–5 běží normálně (fyzika pokračuje z toho, co je).
    - Mikrovozidla (`class = micro`) otočku nemají: brána se pro ně nekrokuje.
+3c. **Donut (v5, točení na místě, japonské „donuts“):** brána (P0, níže) obsluhuje i donut. Když
+   `phase = "donut"`, kroky 2–5 se nepočítají (krok 1 jen natáčí kola) a místo nich:
+   - Při startu (`last = "donut"`) `rot = 0`. Cíl úhlové rychlosti `ω* = dir · donut.yaw_rad_s`,
+     s boostem (plyn) `× donut.boost_yaw`; `ω = ω0 + clamp(ω* − ω0, ±donut.yaw_accel · dt)`, kde `ω0` je
+     úhlová rychlost tělesa na začátku kroku (při změně směru řízení se auto plynule přetočí na druhou
+     stranu); `rot += |ω| · dt`.
+   - Čep `d = donut.pivot · půldélky` před těžištěm se plazí ve směru nosu rychlostí
+     `vp = nos · donut.crawl_mps`; úhlová rychlost tělesa = `ω`, rychlost těžiště = `vp + ω × (−d · nos)`
+     (jako v kroku 3b): předek kreslí malý kruh, záď se točí kolem něj a kouří. Smyk náprav pro stopy
+     podle vzorce z kroku 3b (`lat` z `vp`).
+   - Vstup brány jako u otočky; `rotMrad = floor(rot · 1000)` v donutu (mimo otočku a donut 0), `hit`
+     stejně (náraz nebo let donut ukončí).
+   - `last = "donutEnd"`: auto se chytí a jede, kam míří: rychlost tělesa = nos · `donut.exit_mps`,
+     úhlová rychlost 0; kroky 1–5 pak běží normálně. `last = "abort"` z donutu: nic.
+   - Mikrovozidla (`class = micro`) donut nemají (brána se pro ně nekrokuje).
 4. **Odpor:** `m · (drag_linear + drag_quadratic · |v|) · v`.
 5. **Pneumatiky:** na každé nápravě (vzdálenost `axle_offset · půldélky`) zrušit boční rychlost impulsem
    omezeným `grip · m/2 · dt`; přebytek = smyk.
@@ -57,13 +72,16 @@ Pocit z jízdy shodný v obou klientech. Čísla jsou v `content/tuning.yaml` (`
    jinak hledá hranu ve stejné vrstvě. Ve vrstvě ≠ 0 drží auto zábradlí (`rail_margin`, `rail_bounce`), budovy
    kolidují jen ve vrstvě 0.
 
-## Brána otočky (P0, modul `drive`, v3; v4 jen čísla)
+## Brána otočky a donutu (P0, modul `drive`, v3; v4 jen čísla; v5 donut)
 
 Config z `drive.uturn` (sekundy na pevné kroky `round(s · step_hz)`):
 `{minSpeedCms = round(min_mps · 100), minSteerPm = round(min_steer · 1000), windowSteps = round(window_s · step_hz),
-maxSteps = round(max_s · step_hz), turnMrad = turn_mrad, cooldownSteps = round(cooldown_s · step_hz)}`.
+maxSteps = round(max_s · step_hz), turnMrad = turn_mrad, cooldownSteps = round(cooldown_s · step_hz),
+donutMaxCms = round(donut.max_mps · 100), donutSteerPm = round(donut.min_steer · 1000), lapMrad = donut.lap_mrad}`
+(v5: poslední tři z `drive.donut`).
 
-Stav: `{phase: "drive" | "spin", hb: bool, held, dir, spin, cool, turns, aborts, last: "" | "start" | "turn" | "abort"}`,
+Stav: `{phase: "drive" | "spin" | "donut", hb: bool, held, dir, spin, cool, turns, aborts, donuts, lap, laps,
+last: "" | "start" | "turn" | "abort" | "donut" | "lap" | "donutEnd"}` (v5: `donuts`, `lap`, `laps` a fáze donut),
 po `init` `phase = "drive"`, `hb = false`, `last = ""`, čísla 0. Hra nemá náhodu (`seed` se nepoužije).
 
 Akce (jediná): `{"by": "player", "op": "step", "handbrake": bool, "steerPm": int, "speedCms": int,
@@ -77,15 +95,28 @@ Akce (jediná): `{"by": "player", "op": "step", "handbrake": bool, "steerPm": in
 3. `phase = "drive"`: start, když `handbrake` a `held ≤ windowSteps` a `cool = 0` a `speedCms ≥
    minSpeedCms` a `|steerPm| ≥ minSteerPm` → `phase = "spin"`, `dir = steerPm > 0 ? −1 : 1`
    (řízení doprava točí po směru hodin, jako ruční brzda), `spin = 0`, `last = "start"`.
+   v5: jinak donut, když `handbrake` a `cool = 0` a `|speedCms| ≤ donutMaxCms` a `|steerPm| ≥
+   donutSteerPm` → `phase = "donut"`, `dir` jako u otočky, `lap = 0`, `donuts += 1`, `last = "donut"`
+   (pomalu nebo ze stání; ruční brzda nemusí být čerstvě stisknutá). Otočka chce `minSpeedCms` >
+   `donutMaxCms`, takže se nepotkají.
 4. `phase = "spin"` (byla už před krokem): `spin += 1`; pak v tomto pořadí: `hit` → konec s
    `last = "abort"`, `aborts += 1`; jinak `rotMrad ≥ turnMrad` → konec s `last = "turn"`, `turns += 1`;
    jinak `spin ≥ maxSteps` → konec s `last = "abort"`, `aborts += 1`. Konec: `phase = "drive"`,
    `dir = 0`, `spin = 0`, `cool = cooldownSteps`. Start i konec se v jednom kroku nepotkají (krok 3
    platí jen pro `phase = "drive"` před krokem).
+5. v5: `phase = "donut"` (byla už před krokem), v tomto pořadí: `hit` → `phase = "drive"`, `dir = 0`,
+   `last = "abort"`, `aborts += 1`, `cool = cooldownSteps`; jinak bez `handbrake` nebo s `|steerPm| <
+   donutSteerPm` → `phase = "drive"`, `dir = 0`, `last = "donutEnd"` (bez cooldownu); jinak `dir =
+   steerPm > 0 ? −1 : 1` (řízení na druhou stranu točí donut opačně) a když `rotMrad ≥ (lap + 1) ·
+   lapMrad` → `lap += 1`, `laps += 1`, `last = "lap"` (celé kolo).
 
 `legalActions` = `[{step, handbrake: false, steerPm: 0, speedCms: 0, rotMrad: 0, hit: false}]`;
 `result` je vždy `null`; `aiAction` je chyba. Jiné `by`/`op`, chybějící nebo špatně typovaná pole,
 `steerPm` mimo rozsah, záporné `rotMrad` → `IllegalAction`.
+
+Ovládání donutu: pomalu (do `donut.max_mps`) nebo ze stání držet ruční brzdu a plný rejd; boost (plyn)
+točí rychleji; puštění ruční brzdy nebo srovnání řízení auto chytí. Plyn není podmínkou: auto má
+automatický plyn a ve schématech B a C by boost znamenal třetí prst.
 
 Pořadí stisku a řízení je libovolné: řízení napřed a pak ruční brzda (start v kroku stisku), nebo
 ruční brzda a do `window_s` od stisku strhnout řízení. Ruční brzda držená déle bez řízení je obyčejný
@@ -108,11 +139,15 @@ u boostu: W `localStorage` klíč `metropole:uturnHint`, F soubor `uturn_hint.js
 bez úložiště od 0. Bez nápovědy jede autopilot.
 
 ## HUD (P2)
+v5: `last = "lap"` s `lap = 1` ukáže na `donut.toast_s` popisek `donutDone` („Donut!“) stejně jako otočku.
 `last = "turn"` ukáže na `uturn.toast_s` popisek `uturnDone` („Otočka!“) nad autem / pod rychlostí, barvy
-z existujících tokenů HUD. Drift zóna (`specs/minigames/drift.md`) otočku nijak zvlášť nepočítá:
+z existujících tokenů HUD. Drift zóna (`specs/minigames/drift.md`) otočku ani donut nijak zvlášť nepočítá:
 smyk při otáčení přijde v běžných vzorcích. Ekonomika ani skóre mimo minihry se nemění.
 
 ## Změny verzí
+- v5 (dogfooding 2026-12, „driftování / otáčení na místě jako v Japonsku“): donut – krok 3c, brána v5
+  (fáze `donut`, stav `donuts`, `lap`, `laps`, config `donutMaxCms`, `donutSteerPm`, `lapMrad`, nové
+  vektory), `drive.donut`, i18n `donutDone`.
 - v4 (dogfooding 2026-12, „otočka se nepodařila nikde“, „zadek má předběhnout kapotu“): otočka
   i v městském tempu bez boostu a s volnějším vstupem (`uturn.min_mps` 16 → 10, `min_steer` 0,8 → 0,5,
   `window_s` 0,25 → 0,5; pravidla brány beze změny, nové vektory); rotace kolem čepu vpředu

@@ -40,6 +40,12 @@ Rychlé otočení o 180° (`specs/drive.md` v4 krok 3b) = ruční brzda + říze
 B – držet polovinu a ťuknout Ruční brzdu; C – stočit volant a ťuknout Ruční brzdu; klávesnice –
 šipka do strany + mezerník. Tlačítko ruční brzdy nese popisek `handbrakeButton`.
 
+## Donut (`specs/drive.md` v5)
+Točení na místě (`specs/drive.md` v5 krok 3c) = pomalu nebo ze stání ruční brzda + plný rejd, dokud se
+drží: A – palec úplně do strany a druhý prst (nebo Ruční); B – držet polovinu a Ruční; C – volant
+naplno a Ruční; klávesnice – šipka do strany + mezerník (šipka nahoru točí rychleji). Puštění ruční
+brzdy nebo srovnání řízení auto chytí. Vstup se nemění, jen popis.
+
 ## Nápověda boostu (v2)
 Městské tempo je jen `speed_mps.cruise` (`specs/drive.md` v2), rychleji jede jen boost, a ten
 hráč sám nenajde. Nápověda je krátký toast (stejný jako toast trasy, `nav.toast_s`) s textem

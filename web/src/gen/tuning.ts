@@ -1074,6 +1074,11 @@ export class TuningDrive {
    * Gate (P0) in fixed steps of drive.step_hz.
    */
   readonly uturn: TuningDriveUturn;
+  /**
+   * Donut (spin on the spot), specs/drive.md v5 step 3c: slow or standing, handbrake + full lock
+   * spins the tail round a pivot at the front until the handbrake or the steer is let go.
+   */
+  readonly donut: TuningDriveDonut;
 
   constructor(r: R) {
     this.stepHz = r.i('step_hz');
@@ -1109,6 +1114,7 @@ export class TuningDrive {
     this.buildingFriction = r.d('building_friction');
     this.buildingRestitution = r.d('building_restitution');
     this.uturn = new TuningDriveUturn(r.sub('uturn'));
+    this.donut = new TuningDriveDonut(r.sub('donut'));
   }
 
   toJson(): Record<string, unknown> {
@@ -1146,6 +1152,7 @@ export class TuningDrive {
       building_friction: this.buildingFriction,
       building_restitution: this.buildingRestitution,
       uturn: this.uturn.toJson(),
+      donut: this.donut.toJson(),
     };
   }
 }
@@ -1214,6 +1221,61 @@ export class TuningDriveUturn {
       pivot: this.pivot,
       hint_after_s: this.hintAfterS,
       hint_max: this.hintMax,
+    };
+  }
+}
+
+/**
+ * Donut (spin on the spot), specs/drive.md v5 step 3c: slow or standing, handbrake + full lock
+ * spins the tail round a pivot at the front until the handbrake or the steer is let go.
+ */
+export class TuningDriveDonut {
+  /** start at this forward speed or slower (U-turn needs uturn.min_mps) */
+  maxMps: number;
+  /** |steer| that starts and keeps it */
+  minSteer: number;
+  /** spin rate */
+  yawRadS: number;
+  /** boost (throttle) spins this much faster */
+  boostYaw: number;
+  /** rad/s² towards the spin rate (and through zero on a steer flip) */
+  yawAccel: number;
+  /** the front pivot creeps nose first */
+  crawlMps: number;
+  /** pivot ahead of the centre, in half-lengths */
+  pivot: number;
+  /** nose-first speed when it grips again */
+  exitMps: number;
+  /** one full lap (2π) */
+  lapMrad: number;
+  /** HUD label "Donut!" after the first lap */
+  toastS: number;
+
+  constructor(r: R) {
+    this.maxMps = r.d('max_mps');
+    this.minSteer = r.d('min_steer');
+    this.yawRadS = r.d('yaw_rad_s');
+    this.boostYaw = r.d('boost_yaw');
+    this.yawAccel = r.d('yaw_accel');
+    this.crawlMps = r.d('crawl_mps');
+    this.pivot = r.d('pivot');
+    this.exitMps = r.d('exit_mps');
+    this.lapMrad = r.i('lap_mrad');
+    this.toastS = r.d('toast_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      max_mps: this.maxMps,
+      min_steer: this.minSteer,
+      yaw_rad_s: this.yawRadS,
+      boost_yaw: this.boostYaw,
+      yaw_accel: this.yawAccel,
+      crawl_mps: this.crawlMps,
+      pivot: this.pivot,
+      exit_mps: this.exitMps,
+      lap_mrad: this.lapMrad,
+      toast_s: this.toastS,
     };
   }
 }
