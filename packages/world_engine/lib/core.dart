@@ -11,6 +11,6 @@ export 'src/nature.dart';
 export 'src/style_geometry.dart';
 export 'src/terrain.dart';
 export 'src/tracks.dart';
-export 'package:shared_gen/citypack_pb.dart' show Manifest, Graph, Landmark, Landmarks, Spot, Spots, GroundKind, RoadClass, WaterClass, GreenClass, Surface;
+export 'package:shared_gen/citypack_pb.dart' show Manifest, Graph, Landmark, Landmarks, Spot, Spots, GroundKind, RoadClass, WaterClass, GreenClass, Surface, Lod, LodKind;
 export 'package:shared_gen/shared_gen.dart';
 export 'src/tuning.dart';
