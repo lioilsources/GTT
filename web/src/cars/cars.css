@@ -47,6 +47,11 @@
   font-weight: 400;
   color: var(--color-ui-text-muted);
 }
+/* On an own-car button the hint keeps the button's text colour (contrast on the accent fill). */
+.mg-btn .garage-drive-hint {
+  color: inherit;
+  opacity: 0.8;
+}
 /* "Koupit · cena" and "Vyzkoušet" (specs/testdrive.md "Nabídka"). */
 .garage-sale-actions {
   display: flex;
