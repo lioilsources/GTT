@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'citypack.dart';
 import 'models.dart';
+import 'nature.dart';
 import 'terrain.dart';
 import 'tracks.dart';
 import 'package:shared_gen/citypack_pb.dart' as pb;
@@ -356,6 +357,9 @@ class City {
 
   /// Heights (specs/terrain.md): flat when the pack has no terrain_version.
   late final Terrain terrain = Terrain(manifest, graph);
+
+  /// Water, green and trees of the loaded chunks (specs/nature.md); empty without nature_version.
+  late final NatureMap nature = NatureMap(chunkM, enabled: manifest.natureVersion > 0);
 
   String get id => manifest.cityId;
   double get chunkM => manifest.chunkM.toDouble();

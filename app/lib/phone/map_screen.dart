@@ -105,6 +105,20 @@ class _MapPainter extends CustomPainter {
         canvas.drawCircle(_p(e.x, e.y), t.mapSpotPx * 1.6, Paint()..color = Color(e.color));
       }
     }
+    // Labels next to extra points (Spolu people and the meetup, specs/coop.md "Mapa").
+    for (final f in phone.mapLabels) {
+      for (final e in f()) {
+        final tp = TextPainter(
+          text: TextSpan(
+            text: e.label,
+            style: const TextStyle(color: Color(Tokens.colorCoopTagInk), fontSize: Tokens.fontFaint),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        final p = _p(e.x, e.y);
+        tp.paint(canvas, Offset(p.dx + t.mapSpotPx * 2, p.dy - tp.height / 2));
+      }
+    }
     final car = phone.game.drive.car, pr = t.mapPlayerPx;
     canvas
       ..save()

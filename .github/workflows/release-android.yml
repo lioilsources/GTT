@@ -66,11 +66,25 @@ jobs:
 
       - name: Build release AAB
         working-directory: app
-        run: flutter build appbundle --release
+        env:
+          # Spolu (docs/coop-apps.md): server address and the App Links host from repository variables.
+          COOP_SERVER: ${{ vars.COOP_SERVER || vars.VITE_COOP_SERVER }}
+          COOP_LINK_HOST: ${{ vars.COOP_LINK_HOST }}
+        run: >-
+          flutter build appbundle --release
+          --dart-define=COOP_SERVER="$COOP_SERVER" --dart-define=COOP_LINK_HOST="$COOP_LINK_HOST"
+          --android-project-arg=COOP_LINK_HOST="$COOP_LINK_HOST"
 
       - name: Build release APK
         working-directory: app
-        run: flutter build apk --release
+        env:
+          # Spolu (docs/coop-apps.md): server address and the App Links host from repository variables.
+          COOP_SERVER: ${{ vars.COOP_SERVER || vars.VITE_COOP_SERVER }}
+          COOP_LINK_HOST: ${{ vars.COOP_LINK_HOST }}
+        run: >-
+          flutter build apk --release
+          --dart-define=COOP_SERVER="$COOP_SERVER" --dart-define=COOP_LINK_HOST="$COOP_LINK_HOST"
+          --android-project-arg=COOP_LINK_HOST="$COOP_LINK_HOST"
 
       - name: Verify APK signing certificate
         run: |

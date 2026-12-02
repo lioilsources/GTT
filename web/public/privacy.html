@@ -22,24 +22,24 @@
 </head>
 <body>
   <h1>Zásady ochrany soukromí</h1>
-  <p class="updated">Aktualizováno: 1. prosince 2026</p>
+  <p class="updated">Aktualizováno: 2. prosince 2026</p>
 
   <p>Tyto zásady platí pro hru <em>Metropole</em> od Oldřicha Vořechovského (ol1n): appku pro iOS a Android
     (<code>com.ol1n.metropole</code>) a webovou verzi na této adrese.</p>
 
   <div class="box">
     <p><strong>Krátce:</strong> Metropole nemá účty, reklamy, analytiku ani sledování. Jediná věc, která posílá data
-      na server hry, je funkce <strong>Spolu</strong> (vidět ve městě další hráče) ve webové verzi. Posílá jen
+      na server hry, je funkce <strong>Spolu</strong> (vidět ve městě další hráče) ve webové verzi i v appce. Posílá jen
       náhodné anonymní ID, vylosované jméno ze seznamu slov, vzhled auta a jeho polohu <em>ve hře</em> –
       nikdy skutečnou polohu vašeho zařízení – a pro ostatní hráče rekordy miniher, cedulky a krátké stopy jízdy
       s tímto jménem (týden, stopy 72 hodin). Spolu i stopy jdou vypnout v Nastavení ve hře.</p>
   </div>
 
-  <h2>Spolu (webová verze)</h2>
+  <h2>Spolu (webová verze a appka)</h2>
   <p>Když je Spolu zapnuté (výchozí stav, vypíná se v telefonu ve hře → Nastavení → Spolu), hra se po načtení
     města připojí k serveru Metropole a posílá:</p>
   <ul>
-    <li><strong>Anonymní ID</strong> (náhodné číslo vylosované v prohlížeči) a <strong>tajný klíč</strong>, který
+    <li><strong>Anonymní ID</strong> (náhodné číslo vylosované v prohlížeči nebo v appce) a <strong>tajný klíč</strong>, který
       prokazuje, že ID patří vašemu prohlížeči. Server klíč neukládá, jen jeho otisk (SHA-256).</li>
     <li><strong>Jméno</strong> vylosované ze seznamu slov (například „Rychlý Jezevec 42“). Vlastní jméno ani žádný
       text zadat nejde; ve hře není chat.</li>
@@ -115,8 +115,13 @@
   <h2>Appka (iOS, Android)</h2>
   <ul>
     <li>Nemá účet, reklamy, analytiku, sledování ani hlášení pádů.</li>
-    <li>Spolu v appce zatím není: appka se nepřipojuje k internetu, mapa města je součástí instalace.
-      Až Spolu do appky přijde, tyto zásady se předem změní.</li>
+    <li>Spolu funguje v appce stejně jako na webu (výše): posílá totéž, ukládá se totéž a vypíná se stejně
+      (telefon ve hře → Nastavení → Spolu). Anonymní ID, klíč, jméno, seznamy ztlumených a zablokovaných hráčů,
+      potkaní řidiči, stropy odměn a pohlednice Spolu leží v souboru appky v zařízení (smaže je odinstalování appky).
+      Jiné připojení k internetu appka nemá, mapa města je součástí instalace.</li>
+    <li>Odkaz party, který otevřete, může otevřít appku místo webu; appka z něj vezme jen kód party.</li>
+    <li>Oznámení appka zatím neposílá. Pokud přibudou (jen pozvánky a výsledky výzev), zeptá se předem
+      na souhlas a tyto zásady se předem doplní.</li>
     <li>Nastavení z ladicího panelu se drží jen v paměti po dobu běhu appky.</li>
   </ul>
 
@@ -145,18 +150,18 @@
 
   <h1 style="margin-top:64px" lang="en">Privacy Policy</h1>
   <div lang="en">
-  <p class="updated">Last updated: December 1, 2026</p>
+  <p class="updated">Last updated: December 2, 2026</p>
   <p>This policy covers <em>Metropole</em>, a game by Oldřich Vořechovský (ol1n): the iOS and Android app
     (<code>com.ol1n.metropole</code>) and the web version at this address.</p>
   <div class="box">
     <p><strong>In short:</strong> no accounts, ads, analytics or tracking. The only thing that sends data to the
-      game's server is <strong>Spolu</strong> (seeing other players in the city) in the web version. It sends a
+      game's server is <strong>Spolu</strong> (seeing other players in the city) in the web version and the app. It sends a
       random anonymous ID, a name drawn from a word list, the car's looks and its position <em>in the game</em> –
       never the real location of your device – and for other players minigame records, signs and short driving
       traces with that name (a week, traces 72 hours). Turn Spolu or just the traces off in the in-game Settings.</p>
   </div>
   <ul>
-    <li><strong>Spolu (web).</strong> On by default; off in the in-game phone → Settings → Spolu. When on, after the
+    <li><strong>Spolu (web and app).</strong> On by default; off in the in-game phone → Settings → Spolu. When on, after the
       city loads the game connects to the Metropole server and sends: a random anonymous ID and a secret key
       proving the ID is yours (the server keeps only its SHA-256 hash, never the key); a name drawn from a word
       list (no own names, no text input, no chat); the car's looks; the car's in-game position, heading, speed
@@ -210,9 +215,13 @@
       screen), your save and settings. Clearing the site data removes the ID from your device; the server profile then expires
       after a year, or email us below (with your in-game name) to delete it sooner. Further Spolu features
       (such as linking devices or notifications in the apps) will be added to this policy before they ship.</li>
-    <li><strong>App.</strong> No account, ads, analytics, tracking or crash reporting. Spolu is not in the app yet:
-      it makes no internet connection, the city map ships with the install. This policy will change before Spolu
-      comes to the app. Debug-panel settings live in memory only while the app runs.</li>
+    <li><strong>App.</strong> No account, ads, analytics, tracking or crash reporting. Spolu works in the app as on
+      the web (above): it sends and keeps the same data and turns off the same way. The ID, key, name, muted and
+      blocked lists, drivers met, reward caps and Spolu postcards live in a file of the app on your device
+      (uninstalling removes them). A crew link may open the app instead of the web; the app takes only the crew
+      code from it. The app sends no notifications yet; if they come (invitations and challenge results only) it will
+      ask first and this policy will say so before. No other internet connection; the city map ships with the
+      install. Debug-panel settings live in memory only while the app runs.</li>
     <li><strong>Web version.</strong> The page and map data are served by GitHub Pages, which sees your IP address
       like any web server, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.
       The developer does not receive it. No cookies, no analytics. A benchmark result (<code>?bench</code>) is only

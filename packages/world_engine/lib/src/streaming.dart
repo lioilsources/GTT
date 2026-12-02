@@ -140,7 +140,7 @@ class ChunkStreamer {
     _inFlight.add(key);
     try {
       final bytes = await source.read(chunkPath(cx, cy));
-      final data = await compute(prepareChunk, bytes, debugLabel: 'chunk $cx,$cy');
+      final data = await compute(prepareChunkOf, (bytes, city.chunkM), debugLabel: 'chunk $cx,$cy');
       if (_disposed || loaded.containsKey(key)) return;
       final c = LoadedChunk(data, hidden: hiddenIn(key), chunkM: city.chunkM);
       loaded[key] = c;

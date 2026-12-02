@@ -291,6 +291,9 @@ class _PassportOverlayState extends State<PassportOverlay> {
 
 /// The Passport screen: completion % and a stamp grid per kind. A plain widget, so the phone
 /// app (feed_hub) can host it later.
+/// Extra Passport sections after the stamps (Spolu People and postcards, specs/coop.md v4, v7).
+final List<Widget? Function(BuildContext context)> passportSections = [];
+
 class PassportScreen extends StatelessWidget {
   const PassportScreen({
     super.key,
@@ -417,6 +420,7 @@ class PassportScreen extends StatelessWidget {
                     ],
                   ),
               ],
+              for (final f in [...passportSections]) ?f(context),
               if (about != null) ...[
                 const SizedBox(height: Tokens.spaceXl),
                 FilledButton.tonal(
