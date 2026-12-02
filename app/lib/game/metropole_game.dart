@@ -264,6 +264,12 @@ class MetropoleGame extends Game {
   BoostHint? boostHint;
   void Function(BoostHintEvent e)? onBoostHint;
 
+  /// A finished quick 180 (specs/drive.md v3 "HUD"): the screen shows "Otočka!". Finished turns
+  /// of the current car are counted, so several fixed steps per frame never lose one.
+  void Function()? onUturn;
+  Car? _uturnCar;
+  int _uturnTurns = 0;
+
   ui.Size _size = ui.Size.zero;
   double _hudTimer = 0;
   int _frames = 0;
@@ -457,6 +463,14 @@ class MetropoleGame extends Game {
     final stepDt = worldDt(dt);
     if (!pause) {
       drive.update(stepDt);
+      final car = drive.car;
+      if (!identical(car, _uturnCar)) {
+        _uturnCar = car;
+        _uturnTurns = car.uturn.turns;
+      } else if (car.uturn.turns != _uturnTurns) {
+        _uturnTurns = car.uturn.turns;
+        onUturn?.call();
+      }
       final hint = boostHint;
       if (hint != null && pilot == null) {
         final e = hint.step(stepDt, drive.car.speed, input.boost);

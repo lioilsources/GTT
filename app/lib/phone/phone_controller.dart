@@ -224,11 +224,11 @@ class PhoneController extends ChangeNotifier {
   }
 
   /// Shows a short HUD message (the route toast), e.g. the boost hint (specs/controls.md v2).
-  void showToast(MessageKey k) => _showToast(k);
+  void showToast(MessageKey k, {double? seconds}) => _showToast(k, seconds: seconds);
 
-  void _showToast(MessageKey k) {
+  void _showToast(MessageKey k, {double? seconds}) {
     toast.value = k;
-    _toastS = tuning.nav.toastS;
+    _toastS = seconds ?? tuning.nav.toastS;
   }
 
   void _update(double dt) {

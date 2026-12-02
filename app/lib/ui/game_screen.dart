@@ -249,6 +249,8 @@ class _GameScreenState extends State<GameScreen> {
               if (e == BoostHintEvent.show) phone.showToast(BoostHint.textFor(game.scheme.id, keyboard: keyboard));
             };
           }
+          // Quick 180 (specs/drive.md v3 "HUD"): "Otočka!" for drive.uturn.toast_s.
+          game.onUturn ??= () => phone.showToast(MessageKey.uturnDone, seconds: game.tuning.drive.uturn.toastS);
           if (phone.onToRoad == null) {
             phone.onToRoad = () => game.toRoad();
             game.drive.routeAhead = () {
