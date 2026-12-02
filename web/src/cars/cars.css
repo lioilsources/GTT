@@ -26,6 +26,27 @@
   font-size: var(--font-hud-small);
   color: var(--color-ui-text-muted);
 }
+/* Drivetrain tag and hint (specs/drive.md v6 "Garáž"), on own rows and cars for sale. */
+.garage-drive,
+.garage-sale-info .garage-drive {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 2px 0 0 6px;
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-button);
+  font-size: var(--font-hud-small);
+  font-weight: 600;
+}
+.garage-sale-info .garage-drive {
+  margin-left: 0;
+}
+.garage-drive-hint {
+  display: block;
+  font-size: var(--font-hud-small);
+  font-weight: 400;
+  color: var(--color-ui-text-muted);
+}
 /* "Koupit · cena" and "Vyzkoušet" (specs/testdrive.md "Nabídka"). */
 .garage-sale-actions {
   display: flex;

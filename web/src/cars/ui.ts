@@ -16,6 +16,20 @@ export interface GarageTab {
   render(refresh: () => void): HTMLElement | null;
 }
 
+/** Garage tag and hint of each drivetrain (specs/drive.md v6 "Garáž"); micro vehicles have none. */
+export const drivetrainKeys: Record<NonNullable<CarSpec['drivetrain']>, { tag: MessageKey; hint: MessageKey }> = {
+  rwd: { tag: 'drivetrainRwd', hint: 'drivetrainRwdHint' },
+  fwd: { tag: 'drivetrainFwd', hint: 'drivetrainFwdHint' },
+  awd: { tag: 'drivetrainAwd', hint: 'drivetrainAwdHint' },
+};
+
+/** The drivetrain tag and its hint line for a garage row, or [] without a drivetrain. */
+export function drivetrainLabel(spec: CarSpec, t: T): HTMLElement[] {
+  const k = spec.drivetrain ? drivetrainKeys[spec.drivetrain] : null;
+  if (!k) return [];
+  return [h('span.garage-drive', { 'data-drivetrain': spec.drivetrain! }, t(k.tag)), h('small.garage-drive-hint', {}, t(k.hint))];
+}
+
 /** i18n key of every class, in the schema order (`mini` … `special`, schema/car.schema.json). */
 export const classKeys: Record<CarSpec['class'], MessageKey> = {
   mini: 'carClassMini',
@@ -230,6 +244,7 @@ export class CarsHud {
           },
         },
         `${spec.name}${ck ? ' · ' + t(ck) : ''} — ${driving ? t('garageDriving') : t('garageTakeOut')}`,
+        ...drivetrainLabel(spec, t),
       );
     });
     // For sale (specs/economy.md "Nákup auta"): every car not owned, with its price.
@@ -241,7 +256,7 @@ export class CarsHud {
       const canvas = h('canvas.garage-sale-thumb', { width: 40, height: 56 });
       requestAnimationFrame(() => drawCarPreview(canvas, spec, null, f.tuning));
       return h('div.garage-sale', { 'data-car': spec.id }, canvas, h('span.garage-sale-info', {},
-        h('strong', {}, spec.name), h('span', {}, t(classKeys[spec.class]))),
+        h('strong', {}, spec.name), h('span', {}, t(classKeys[spec.class])), ...drivetrainLabel(spec, t)),
       h('span.garage-sale-actions', {},
         h('button.mg-btn.garage-sale-buy', {
           type: 'button',
