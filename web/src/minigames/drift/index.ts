@@ -13,6 +13,9 @@ import { h } from '../dom';
 import { WorldHits } from '../worldHits';
 import { DriftSession, type DriftEvent } from './session';
 
+/** Points of the zone circle projected in the 3D views (specs/camera.md). */
+const ZONE_RING_N = 48;
+
 type T = (k: MessageKey, a?: Record<string, string | number>) => string;
 
 export interface DriftEnv {
@@ -128,14 +131,29 @@ export function installDrift(env: DriftEnv): DriftApi {
     draw(ctx, w, hgt) {
       const s = session;
       if (!s) return;
-      const q = env.rig.toScreen(s.cx, s.cy, w, hgt, tuning);
-      const r = (dt0.zoneM * w) / env.rig.viewWidth;
       ctx.fillStyle = tokens.colorDriftZoneFill;
       ctx.strokeStyle = tokens.colorDriftZone;
       ctx.lineWidth = 4;
       ctx.setLineDash([14, 10]);
       ctx.beginPath();
-      ctx.arc(q.x, q.y, r, 0, 2 * Math.PI);
+      if (env.rig.project) {
+        // 3D views (specs/camera.md): the zone as a circle on the ground through the camera.
+        let open = false;
+        for (let i = 0; i <= ZONE_RING_N; i++) {
+          const a = (2 * Math.PI * i) / ZONE_RING_N;
+          const q = env.rig.toScreen(s.cx + dt0.zoneM * Math.cos(a), s.cy + dt0.zoneM * Math.sin(a), w, hgt, tuning);
+          if (!Number.isFinite(q.x) || !Number.isFinite(q.y)) {
+            open = false;
+            continue;
+          }
+          if (open) ctx.lineTo(q.x, q.y);
+          else ctx.moveTo(q.x, q.y);
+          open = true;
+        }
+      } else {
+        const q = env.rig.toScreen(s.cx, s.cy, w, hgt, tuning);
+        ctx.arc(q.x, q.y, (dt0.zoneM * w) / env.rig.viewWidth, 0, 2 * Math.PI);
+      }
       ctx.fill();
       ctx.stroke();
       ctx.setLineDash([]);
