@@ -41,6 +41,9 @@ bool _inRect(ScreenRect r, ScreenPt p, double pad) =>
 
 enum ControlSchemeId { a, b, c }
 
+/// The handbrake button bottom left, the same rect in A, B and C (specs/controls.md v3).
+ScreenRect handbrakeButtonRect(double w, double h) => (left: w * 0.03, top: h - w * 0.3, width: w * 0.17, height: w * 0.17);
+
 /// A touch layout: pointer events in, [ControlInput] out. Pure logic; the app draws the hints
 /// from the read-only state each scheme exposes.
 abstract class ControlScheme {
@@ -62,7 +65,7 @@ abstract class ControlScheme {
 
 /// A (default): the car accelerates by itself; dragging the thumb sideways steers,
 /// dragging down brakes and reverses, dragging up boosts; a second finger anywhere is
-/// the handbrake.
+/// the handbrake; v3: a finger that starts on the handbrake button is the handbrake and never steers.
 class SchemeA extends ControlScheme {
   SchemeA(super.tuning);
 
@@ -71,8 +74,10 @@ class SchemeA extends ControlScheme {
   ScreenPt pos = (x: 0, y: 0);
   double _w = 1, _h = 1;
   final Set<int> _extra = {};
+  final Set<int> _hand = {};
 
   bool get active => _main != null;
+  bool get handHeld => _hand.isNotEmpty || _extra.isNotEmpty;
 
   @override
   ControlSchemeId get id => ControlSchemeId.a;
@@ -81,7 +86,9 @@ class SchemeA extends ControlScheme {
   void down(int pointer, ScreenPt p, double screenW, double screenH) {
     _w = math.max(screenW, 1);
     _h = math.max(screenH, 1);
-    if (_main == null) {
+    if (_inRect(handbrakeButtonRect(screenW, screenH), p, 8)) {
+      _hand.add(pointer);
+    } else if (_main == null) {
       _main = pointer;
       origin = p;
       pos = p;
@@ -107,11 +114,13 @@ class SchemeA extends ControlScheme {
       }
     } else {
       _extra.remove(pointer);
+      _hand.remove(pointer);
     }
   }
 
   @override
   void update(ControlInput out) {
+    if (_hand.isNotEmpty) out.handbrake = true;
     if (_main == null) return;
     final t = tuning;
     out.steer = ((pos.x - origin.x) / (t.aFullSteerWidth * _w)).clamp(-1.0, 1.0);
@@ -123,16 +132,19 @@ class SchemeA extends ControlScheme {
 }
 
 /// B: hold the left or right half to steer; both halves brake (and reverse). v2: a finger that
-/// starts on the Boost button bottom centre boosts until lifted and steers nothing.
+/// starts on the Boost button bottom centre boosts until lifted and steers nothing; v3: the same
+/// for the handbrake button bottom left.
 class SchemeB extends ControlScheme {
   SchemeB(super.tuning);
 
   final Map<int, bool> _right = {};
   final Set<int> _boost = {};
+  final Set<int> _hand = {};
 
   bool get leftHeld => _right.values.any((v) => !v);
   bool get rightHeld => _right.values.any((v) => v);
   bool get boostHeld => _boost.isNotEmpty;
+  bool get handHeld => _hand.isNotEmpty;
 
   @override
   ControlSchemeId get id => ControlSchemeId.b;
@@ -145,6 +157,8 @@ class SchemeB extends ControlScheme {
   void down(int pointer, ScreenPt p, double screenW, double screenH) {
     if (_inRect(boostButton(screenW, screenH), p, 8)) {
       _boost.add(pointer);
+    } else if (_inRect(handbrakeButtonRect(screenW, screenH), p, 8)) {
+      _hand.add(pointer);
     } else {
       _right[pointer] = p.x > screenW / 2;
     }
@@ -159,6 +173,7 @@ class SchemeB extends ControlScheme {
   void up(int pointer) {
     _right.remove(pointer);
     _boost.remove(pointer);
+    _hand.remove(pointer);
   }
 
   @override
@@ -171,6 +186,7 @@ class SchemeB extends ControlScheme {
       out.steer = -1;
     }
     if (_boost.isNotEmpty) out.boost = true;
+    if (_hand.isNotEmpty) out.handbrake = true;
   }
 }
 
@@ -199,8 +215,7 @@ class SchemeC extends ControlScheme {
   static ScreenPt wheelCentre(double w, double h) => (x: w / 2, y: h - w * 0.26);
   static double wheelRadius(double w) => w * 0.2;
   static ScreenRect pedal(double w, double h) => (left: w * 0.8, top: h - w * 0.42, width: w * 0.17, height: w * 0.3);
-  static ScreenRect handButton(double w, double h) =>
-      (left: w * 0.03, top: h - w * 0.3, width: w * 0.17, height: w * 0.17);
+  static ScreenRect handButton(double w, double h) => handbrakeButtonRect(w, h);
   static ScreenRect boostButton(double w, double h) =>
       (left: w * 0.8, top: h - w * 0.64, width: w * 0.17, height: w * 0.17);
 

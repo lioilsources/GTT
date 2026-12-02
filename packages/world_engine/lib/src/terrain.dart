@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:shared_gen/citypack_pb.dart' as pb;
@@ -199,9 +200,70 @@ int flatStructureLayer(RoadEdge e, int layer, double dist, double margin, bool l
   return dist > e.width / 2 + margin ? 0 : e.drawLayer;
 }
 
+/// Uphill arrows on road segments steeper than this, every [arrowSpacingM] metres
+/// (specs/terrain.md "Nápovědy reliéfu shora").
+const double arrowGrade = 0.08;
+const double arrowSpacingM = 24.0;
+
 /// Projection of client F (specs/terrain.md "Jednotná zobrazená výška"): the factor s for a point
 /// [dz] = z − z_ref above the reference at camera height [h] (dz clamped to [−2H, 0.8H]).
 double projectionScale(double dz, double h) {
   final d = dz.clamp(-2 * h, 0.8 * h);
   return h / (h - d);
+}
+
+/// Per-frame top-down projection of client F (specs/terrain.md "Jednotná zobrazená výška"):
+/// a point at height z moves away from the vanishing point (the point under the camera) by
+/// `s = H / (H − (z − z_ref))`. Off (a flat pack) it is the identity.
+class Relief {
+  bool on = false;
+  double vpX = 0;
+  double vpY = 0;
+
+  /// The smoothed ground height under the car.
+  double zRef = 0;
+
+  /// Camera height above z_ref (`camera.topdown.height_m`).
+  double h = 250;
+
+  /// Heights of things on the map (traffic, props); null = flat.
+  Terrain? terrain;
+
+  /// Bumped every frame the projection moved (cached projected meshes compare it).
+  int frame = 0;
+
+  double scale(double z) => on ? projectionScale(z - zRef, h) : 1;
+
+  /// Follows the ground [g] under the car at `zRefRate` (1/s); [snap] jumps (start, teleports).
+  void follow(double g, double dt, double rate, {bool snap = false}) {
+    zRef = snap || dt <= 0 ? g : zRef + (g - zRef) * (1 - math.exp(-rate * dt));
+  }
+
+  /// Projects pairs of [xy] with per-point heights [z] into [out] (same length as [xy]).
+  void project(Float32List xy, Float32List z, Float32List out) {
+    final n = z.length;
+    for (var i = 0; i < n; i++) {
+      final s = projectionScale(z[i] - zRef, h);
+      out[2 * i] = vpX + (xy[2 * i] - vpX) * s;
+      out[2 * i + 1] = vpY + (xy[2 * i + 1] - vpY) * s;
+    }
+  }
+
+  /// (x, y) of a thing at height [z] on screen (world metres after projection).
+  (double, double) at(double x, double y, double z) {
+    if (!on) return (x, y);
+    final s = projectionScale(z - zRef, h);
+    return (vpX + (x - vpX) * s, vpY + (y - vpY) * s);
+  }
+
+  /// [at] for a thing of layer [layer] standing on the ground or its road.
+  (double, double) onMap(double x, double y, [int layer = 0]) {
+    final t = terrain;
+    if (!on || t == null) return (x, y);
+    return at(x, y, t.heightAt(x, y, layer));
+  }
+
+  /// Displayed height (m) of a building whose flat extrusion factor is [s] (the same factor on a
+  /// plain: H / (H − h) = s).
+  double heightOfScale(double s) => h * (1 - 1 / s);
 }

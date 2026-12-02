@@ -9,6 +9,7 @@ import 'package:world_engine/world_engine.dart' show extrusionScale;
 
 import 'car_shape.dart';
 import 'car_sprites.dart';
+import 'relief.dart';
 
 /// How a car in a hop is drawn (specs/hop.md "Kreslení"): centre lifted towards the viewer,
 /// size [scale] (like an extruded height), and [flip] = cos of the roll angle (1 upright, −1 upside
@@ -92,12 +93,23 @@ void paintCarPreview(Canvas canvas, Size size, CarSpec spec, Tuning t, LookPaint
 
 /// The shadow of a car in a hop: stays on the ground under the car and shrinks with the height
 /// (inverse of the lift scale).
-void paintHopShadow(Canvas canvas, Car car, CarLift lift, {Color shadow = const Color(Tokens.colorCarShadow)}) {
+///
+/// [scale] and ([dx], [dy]) override that for a jump off a terrain edge (specs/terrain.md "Skok"):
+/// `1 / (1 + gap / 4)` and slid away from the sun by the gap.
+void paintHopShadow(
+  Canvas canvas,
+  Car car,
+  CarLift lift, {
+  Color shadow = const Color(Tokens.colorCarShadow),
+  double? scale,
+  double dx = 0,
+  double dy = 0,
+}) {
   final hl = car.halfLength, hw = car.halfWidth;
   final r = carShape(car.spec.class_, hl, hw, lengthM: car.spec.lengthM).first;
-  final k = 1 / lift.scale;
+  final k = scale ?? 1 / lift.scale;
   canvas.save();
-  canvas.translate(car.x, car.y);
+  canvas.translate(car.x + dx, car.y + dy);
   canvas.rotate(car.heading);
   canvas.scale(k, k);
   canvas.drawRRect(
@@ -123,11 +135,12 @@ void paintParked(
     final s = specs[p.carId];
     if (s == null) continue;
     final hl = s.lengthM * t.carScale / 2, hw = s.widthM * t.carScale / 2;
+    final (px, py) = mapRelief.onMap(p.x, p.y);
     _paintShape(
       canvas,
       s,
-      p.x,
-      p.y,
+      px,
+      py,
       p.heading,
       hl,
       hw,
@@ -141,6 +154,39 @@ void paintParked(
     );
   }
   batch.flush(canvas);
+}
+
+/// A Spolu peer car (specs/coop.md "Kreslení"): drawn like a parked car of [spec] at a pose,
+/// with its garage [look], lights at [night]; the caller wraps it in a layer for transparency.
+void paintGhostCar(
+  Canvas canvas,
+  CarSpec spec,
+  double x,
+  double y,
+  double heading,
+  Tuning t, {
+  required bool night,
+  required bool braking,
+  Color shadow = const Color(Tokens.colorCarShadow),
+  LookPaint? look,
+}) {
+  final hl = spec.lengthM * t.carScale / 2, hw = spec.widthM * t.carScale / 2;
+  _paintShape(
+    canvas,
+    spec,
+    x,
+    y,
+    heading,
+    hl,
+    hw,
+    hl * t.drive.axleOffset,
+    wheelAngle: 0,
+    night: night,
+    cone: night,
+    rear: braking ? const Color(Tokens.colorCarBrake) : null,
+    shadow: shadow,
+    look: look,
+  );
 }
 
 void _paintShape(
@@ -586,9 +632,11 @@ void paintSkids(Canvas canvas, List<double> segs, double width) {
   for (var i = 0; i < n; i++) {
     final x0 = segs[4 * i], y0 = segs[4 * i + 1], x1 = segs[4 * i + 2], y1 = segs[4 * i + 3];
     if ((x1 - x0).abs() + (y1 - y0).abs() > 30) continue; // teleports
+    final (a, b) = mapRelief.onMap(x0, y0);
+    final (c, d) = mapRelief.onMap(x1, y1);
     pts
-      ..add(Offset(x0, y0))
-      ..add(Offset(x1, y1));
+      ..add(Offset(a, b))
+      ..add(Offset(c, d));
   }
   canvas.drawPoints(PointMode.lines, pts, p);
 }

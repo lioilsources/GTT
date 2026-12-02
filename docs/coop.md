@@ -186,3 +186,7 @@ S5: `coopbots -n 3 -d 90s -city 1 -park -shot -at <x>,<y>` postaví tři boty ko
 bodu a bot 0 pořídí skupinovou fotku; `-party <kód z odkazu>` dá boty do party a pošle je v konvoji
 (roste týden party). Proti ostrému serveru jen krátce a málo: party a jejich týden zůstávají (týden
 zmizí po dvou týdnech, členství s profilem bota za rok).
+
+## Appky
+
+Klient F (S6): adresa serveru, odkazy pozvánek do appky, oznámení a dotazníky storů v `docs/coop-apps.md`.

@@ -21,6 +21,14 @@ class _TravelScreenState extends State<TravelScreen> {
   };
 
   @override
+  void initState() {
+    super.initState();
+    widget.phone.travelRefresh?.call().then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final phone = widget.phone;
     final here = CityId.byId(phone.game.city.id);
@@ -39,6 +47,7 @@ class _TravelScreenState extends State<TravelScreen> {
               city: c,
               here: c == here,
               percent: _percent[c]!,
+              note: phone.travelNote?.call(context, c),
               onTap: c == here || phone.onTravel == null ? null : () => phone.onTravel!(c),
             ),
           ),
@@ -48,8 +57,9 @@ class _TravelScreenState extends State<TravelScreen> {
 }
 
 class _CityRow extends StatelessWidget {
-  const _CityRow({required this.city, required this.here, required this.percent, required this.onTap});
+  const _CityRow({required this.city, required this.here, required this.percent, required this.onTap, this.note});
   final CityId city;
+  final String? note;
   final bool here;
   final Future<int> percent;
   final VoidCallback? onTap;
@@ -85,6 +95,11 @@ class _CityRow extends StatelessWidget {
                       style: const TextStyle(color: Color(Tokens.colorUiTextMuted), fontSize: Tokens.fontHudSmall),
                     ),
                   ),
+                  if (note != null)
+                    Text(
+                      note!,
+                      style: const TextStyle(color: Color(Tokens.colorCoopInvite), fontSize: Tokens.fontHudSmall),
+                    ),
                 ],
               ),
             ),

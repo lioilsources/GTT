@@ -1192,13 +1192,13 @@ class TuningDriveUturn {
         hintAfterS = r.d('hint_after_s'),
         hintMax = r.i('hint_max');
 
-  /// forward speed needed (v4 → 10 in the done PR, under city cruise 14)
+  /// forward speed needed (v4: under city cruise 14, no boost needed)
   double minMps;
 
-  /// |steer| needed (v4 → 0.5)
+  /// |steer| needed
   double minSteer;
 
-  /// the steer may come this long after the handbrake press (v4 → 0.5)
+  /// the steer may come this long after the handbrake press
   double windowS;
 
   /// half a turn at full rate

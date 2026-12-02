@@ -303,15 +303,19 @@ class Car {
     final w = g.dir * math.min(math.pi / u.timeS, (math.pi - _uturnRot) / dt).toDouble();
     _uturnRot += w.abs() * dt;
     final p = _uturnRot / math.pi;
+    // v4: the pivot ahead of the centre slides in the old axis; the body turns round it, so the
+    // tail swings out and overtakes the nose (J-turn), velocity of the centre = vp + ω × (−d · nose).
     final k = _uturnV0 * ((1 - p) - p * u.keep);
-    _uturnVx = _uturnUx * k;
-    _uturnVy = _uturnUy * k;
+    final vpx = _uturnUx * k, vpy = _uturnUy * k;
+    final d = u.pivot * halfLength;
+    _uturnVx = vpx + w * d * fy;
+    _uturnVy = vpy - w * d * fx;
     body.linearVelocity = Vector2(_uturnVx, _uturnVy);
     body.angularVelocity = w;
-    // Sliding sideways in the old axis: both axles skid by the velocity across the nose.
-    final lat = (-_uturnVx * fy + _uturnVy * fx).abs();
-    frontSlip = lat;
-    rearSlip = lat;
+    // Skid per axle: the velocity across the nose at the axle (the tail draws the wide arc).
+    final lat = -vpx * fy + vpy * fx;
+    frontSlip = (lat + w * (axleOffset - d)).abs();
+    rearSlip = (lat + w * (-axleOffset - d)).abs();
     accel = 0;
     braking = false;
     reversing = false;

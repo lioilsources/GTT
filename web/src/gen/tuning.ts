@@ -1163,11 +1163,11 @@ export class TuningDrive {
  * Gate (P0) in fixed steps of drive.step_hz.
  */
 export class TuningDriveUturn {
-  /** forward speed needed (v4 → 10 in the done PR, under city cruise 14) */
+  /** forward speed needed (v4: under city cruise 14, no boost needed) */
   minMps: number;
-  /** |steer| needed (v4 → 0.5) */
+  /** |steer| needed */
   minSteer: number;
-  /** the steer may come this long after the handbrake press (v4 → 0.5) */
+  /** the steer may come this long after the handbrake press */
   windowS: number;
   /** half a turn at full rate */
   timeS: number;

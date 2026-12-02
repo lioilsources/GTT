@@ -21,7 +21,7 @@
   name: M0 world view (2.5D extrusion, camera, day/night)
   level: P2
   lead: flutter
-  flutter: wip
+  flutter: done
   web: wip
 - id: F-004
   name: M0 drive physics (tyre model, handbrake, layers; v3 quick 180 step 3b, v4 front pivot)
@@ -29,23 +29,24 @@
   spec: specs/drive.md@4
   scenarios: scenarios/drive
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
 - id: F-005
   name: M0 controls A/B/C (v3 handbrake button in A and B)
   level: P1
   spec: specs/controls.md@3
   lead: flutter
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
   checks: {flutter: pass, web: pass}
 - id: F-006
   name: D1 benchmark (route, autopilot, measurement)
   level: P1
   spec: specs/bench.md@2
   lead: web
-  flutter: todo
+  flutter: done
   web: todo
+  checks: {flutter: pass, web: pending}
 - id: F-007
   name: Minigame contract and Gallery
   level: P2
@@ -209,9 +210,9 @@
   spec: specs/economy.md@5
   vectors: vectors/economy.json
   lead: web
-  flutter: todo
+  flutter: done
   web: done
-  checks: {flutter: pending, web: pass}
+  checks: {flutter: pass, web: pass}
 - id: F-026
   name: Save format v5 and migration from v1–v4
   level: P0
@@ -620,7 +621,7 @@
   spec: specs/terrain.md@3
   scenarios: scenarios/terrain
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-071
@@ -628,7 +629,7 @@
   level: P2
   spec: specs/terrain.md@3
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-072
@@ -748,7 +749,7 @@
   spec: specs/coop.md@7
   vectors: vectors/coop.json
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-087
@@ -756,7 +757,7 @@
   level: P1
   spec: specs/coop.md@3
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-088
@@ -764,7 +765,7 @@
   level: P2
   spec: specs/coop.md@3
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-089
@@ -772,7 +773,7 @@
   level: P2
   spec: specs/coop.md@4
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-090
@@ -780,7 +781,7 @@
   level: P2
   spec: specs/phone.md@6
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-091
@@ -788,7 +789,7 @@
   level: P2
   spec: specs/coop.md@4
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-092
@@ -796,7 +797,7 @@
   level: P2
   spec: specs/coop.md@5
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-093
@@ -804,7 +805,7 @@
   level: P0
   spec: specs/minigames/README.md@2
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-094
@@ -812,7 +813,7 @@
   level: P2
   spec: specs/coop.md@7
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-095
@@ -821,8 +822,8 @@
   spec: specs/drive.md@4
   vectors: vectors/drive.json
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
 
 - id: F-096
   name: "Pohledy kamery: výš (shora širší, F i W) a z kokpitu (jen W), cyklické přepínání tlačítkem, dvěma prsty a klávesou C, volba v Nastavení a v zařízení (dogfooding 2026-12)"
