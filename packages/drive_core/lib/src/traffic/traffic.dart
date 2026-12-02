@@ -293,14 +293,15 @@ class Traffic {
 
   double _unit() => _rng.nextU32() / 4294967296;
 
-  int get _target => math.min(_t.maxCars, (_t.maxCars * (night ? _t.nightFactor : 1.0)).round());
+  /// Cars the spawner fills to (specs/traffic.md v5 "Hustota a vznik"); addCar may go up to max_cars.
+  int get target => math.min(_t.maxCars, (_t.maxCars * _t.density * (night ? _t.nightFactor : 1.0)).round());
 
   void _spawn(double dt, double px, double py) {
     final t = _t;
     if (_fresh) {
       _fresh = false;
       _spawnTimer = 0;
-      for (var i = 0; i < t.initialTries && cars.length < _target; i++) {
+      for (var i = 0; i < t.initialTries && cars.length < target; i++) {
         _trySpawn(px, py, t.initialMinM);
       }
       return;
@@ -308,7 +309,7 @@ class Traffic {
     _spawnTimer += dt;
     if (_spawnTimer < t.spawnIntervalS) return;
     _spawnTimer = 0;
-    for (var i = 0; i < t.spawnTries && cars.length < _target; i++) {
+    for (var i = 0; i < t.spawnTries && cars.length < target; i++) {
       _trySpawn(px, py, t.spawnMinM);
     }
   }

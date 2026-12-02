@@ -172,13 +172,15 @@ void main() {
       return d;
     }
 
-    test('fills to the cap, keeps kept edges, cars move', () {
+    test('fills to the density target (v5), keeps kept edges, cars move', () {
       final d = world();
       final tr = d.traffic!;
+      final target = (t.maxCars * t.density).round();
+      expect(tr.target, target);
       d.input.brake = 1;
       for (var i = 0; i < 20 * 60; i++) {
         d.update(1 / 60);
-        expect(tr.cars.length, lessThanOrEqualTo(t.maxCars));
+        expect(tr.cars.length, lessThanOrEqualTo(target));
         if (i % 60 == 0) {
           for (final c in tr.cars) {
             expect(c.edge.kept, isTrue);
@@ -186,7 +188,7 @@ void main() {
         }
       }
       expect(tr.signals.nodes.length, greaterThan(200));
-      expect(tr.cars.length, greaterThan(t.maxCars / 2));
+      expect(tr.cars.length, greaterThan(target / 2));
       expect(tr.cars.where((c) => c.speed > 1), isNotEmpty);
       d.dispose();
     }, skip: !has);

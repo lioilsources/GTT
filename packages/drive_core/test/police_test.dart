@@ -228,10 +228,11 @@ void main() {
       }
       expect(tr.hits, greaterThan(0));
       expect(p.wantedLevel, greaterThanOrEqualTo(1));
+      // Stop and wait on the handbrake only: brake held at a standstill reverses (specs/drive.md
+      // step 2), and with half the traffic (traffic.md v5) no car behind stops the reversing player.
       for (var i = 0; i < 20 * 60 && fines.isEmpty; i++) {
         d.input
           ..reset()
-          ..brake = 1
           ..handbrake = true;
         d.update(1 / 60);
         p.update(1 / 60);

@@ -4,6 +4,7 @@ import 'package:forge2d/forge2d.dart';
 import 'package:world_engine/core.dart';
 
 import 'controls.dart';
+import 'uturn.dart';
 
 /// Collision categories.
 const int catBuildings = 1;
@@ -89,6 +90,17 @@ class Car {
   bool braking = false;
   bool reversing = false;
 
+  /// Quick 180 gate (specs/drive.md v3 "Brána otočky"); `uturn.last` is this step's event.
+  final UturnState uturn = UturnState();
+  late final UturnConfig _uturnCfg = UturnConfig.fromTuning(t);
+  final UturnAction _uturnAct = UturnAction();
+
+  // Spin of step 3b: nose at the start, entry speed, rotation so far, velocity set last step.
+  double _uturnUx = 0, _uturnUy = 0, _uturnV0 = 0, _uturnRot = 0, _uturnVx = 0, _uturnVy = 0;
+
+  /// The car left [drive] (hop) since the last step: a running spin is called off.
+  bool _uturnAway = false;
+
   double get x => body.position.x;
   double get y => body.position.y;
   double get heading => body.angle;
@@ -140,6 +152,7 @@ class Car {
     frontSlip = 0;
     braking = false;
     reversing = false;
+    _uturnAway = true;
   }
 
   /// Radius of the circle around the centre that covers the whole body.
@@ -184,6 +197,9 @@ class Car {
     }
     final maxStep = spec.steerSpeed * dt;
     wheelAngle += (target - wheelAngle).clamp(-maxStep, maxStep);
+
+    // Quick 180 (specs/drive.md v3 step 3b): the gate, then the spin instead of steps 2–5.
+    if (!isMicro(spec) && _uturnSpin(input, dt, speedF, v.x, v.y, fx, fy)) return;
 
     // Longitudinal: auto-throttle to cruise (or top with boost), brake, reverse.
     final wantSpeed = input.boost ? topSpeed : math.min(cruise, topSpeed);
@@ -234,6 +250,48 @@ class Car {
     if (speed < t.stopSpeedMps && input.brake == 0 && input.steer == 0) {
       body.angularVelocity = w * t.stopSpinDamping;
     }
+  }
+
+  /// Steps the quick-180 gate and, while it spins, sets the body's velocity and spin (drive step
+  /// 3b). Returns true when this step was a spin step (steps 2–5 are skipped).
+  bool _uturnSpin(ControlInput input, double dt, double speedF, double vx, double vy, double fx, double fy) {
+    final g = uturn, a = _uturnAct, u = t.uturn;
+    final spinning = g.phase == 'spin';
+    final dvx = vx - _uturnVx, dvy = vy - _uturnVy;
+    a
+      ..handbrake = input.handbrake
+      ..steerPm = (input.steer.clamp(-1.0, 1.0) * 1000).round()
+      ..speedCms = (speedF * 100).floor()
+      ..rotMrad = spinning ? (_uturnRot * 1000).floor() : 0
+      ..hit = spinning && (_uturnAway || math.sqrt(dvx * dvx + dvy * dvy) > u.abortMps);
+    _uturnAway = false;
+    uturnStep(_uturnCfg, g, a);
+    if (g.last == 'start') {
+      _uturnUx = fx;
+      _uturnUy = fy;
+      _uturnV0 = speedF;
+      _uturnRot = 0;
+    } else if (g.last == 'turn') {
+      final k = u.keep * _uturnV0;
+      body.linearVelocity = Vector2(fx * k, fy * k);
+      body.angularVelocity = 0;
+    }
+    if (g.phase != 'spin') return false;
+    final w = g.dir * math.min(math.pi / u.timeS, (math.pi - _uturnRot) / dt).toDouble();
+    _uturnRot += w.abs() * dt;
+    final p = _uturnRot / math.pi;
+    final k = _uturnV0 * ((1 - p) - p * u.keep);
+    _uturnVx = _uturnUx * k;
+    _uturnVy = _uturnUy * k;
+    body.linearVelocity = Vector2(_uturnVx, _uturnVy);
+    body.angularVelocity = w;
+    // Sliding sideways in the old axis: both axles skid by the velocity across the nose.
+    final lat = (-_uturnVx * fy + _uturnVy * fx).abs();
+    frontSlip = lat;
+    rearSlip = lat;
+    braking = false;
+    reversing = false;
+    return true;
   }
 
   /// Cancels lateral velocity at an axle up to its grip; returns the remaining slip (m/s).
