@@ -1069,8 +1069,9 @@ export class TuningDrive {
   buildingFriction: number;
   buildingRestitution: number;
   /**
-   * Quick 180 (J-turn) combo, specs/drive.md v3 step 3b: handbrake + steer at speed spins the car
-   * half a turn and it carries on the other way. Gate (P0) in fixed steps of drive.step_hz.
+   * Quick 180 (J-turn) combo, specs/drive.md v4 step 3b: handbrake + steer at speed spins the car
+   * half a turn round a pivot at the front (the tail swings out) and it carries on the other way.
+   * Gate (P0) in fixed steps of drive.step_hz.
    */
   readonly uturn: TuningDriveUturn;
 
@@ -1150,15 +1151,16 @@ export class TuningDrive {
 }
 
 /**
- * Quick 180 (J-turn) combo, specs/drive.md v3 step 3b: handbrake + steer at speed spins the car
- * half a turn and it carries on the other way. Gate (P0) in fixed steps of drive.step_hz.
+ * Quick 180 (J-turn) combo, specs/drive.md v4 step 3b: handbrake + steer at speed spins the car
+ * half a turn round a pivot at the front (the tail swings out) and it carries on the other way.
+ * Gate (P0) in fixed steps of drive.step_hz.
  */
 export class TuningDriveUturn {
-  /** forward speed needed (above city cruise, so it takes a boost) */
+  /** forward speed needed (v4 → 10 in the done PR, under city cruise 14) */
   minMps: number;
-  /** |steer| needed */
+  /** |steer| needed (v4 → 0.5) */
   minSteer: number;
-  /** the steer may come this long after the handbrake press */
+  /** the steer may come this long after the handbrake press (v4 → 0.5) */
   windowS: number;
   /** half a turn at full rate */
   timeS: number;
@@ -1174,6 +1176,12 @@ export class TuningDriveUturn {
   turnMrad: number;
   /** HUD label "Otočka!" */
   toastS: number;
+  /** v4: spin pivot ahead of the centre, in half-lengths (front axle) */
+  pivot: number;
+  /** v4: handbrake held at speed this long without a turn shows the hint */
+  hintAfterS: number;
+  /** v4: the U-turn hint shows at most this many times per device */
+  hintMax: number;
 
   constructor(r: R) {
     this.minMps = r.d('min_mps');
@@ -1186,6 +1194,9 @@ export class TuningDriveUturn {
     this.cooldownS = r.d('cooldown_s');
     this.turnMrad = r.i('turn_mrad');
     this.toastS = r.d('toast_s');
+    this.pivot = r.d('pivot');
+    this.hintAfterS = r.d('hint_after_s');
+    this.hintMax = r.i('hint_max');
   }
 
   toJson(): Record<string, unknown> {
@@ -1200,6 +1211,9 @@ export class TuningDriveUturn {
       cooldown_s: this.cooldownS,
       turn_mrad: this.turnMrad,
       toast_s: this.toastS,
+      pivot: this.pivot,
+      hint_after_s: this.hintAfterS,
+      hint_max: this.hintMax,
     };
   }
 }

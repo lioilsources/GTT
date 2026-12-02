@@ -55,9 +55,11 @@ class GameAssets {
   /// Shared runtime files are copied into assets/shared/ by `metro sync`.
   static const shared = 'assets/shared/';
 
-  static Future<GameAssets> load(CityId city, CarId car) async {
+  /// [wrap] decorates the pack source, e.g. to count the bytes read (specs/firstrun.md).
+  static Future<GameAssets> load(CityId city, CarId car, {PackSource Function(PackSource)? wrap}) async {
     await initializeForge2D();
-    final source = AssetPackSource('${shared}packs/${city.id}/');
+    final pack = AssetPackSource('${shared}packs/${city.id}/');
+    final source = wrap == null ? pack : wrap(pack);
     final results = await Future.wait([
       City.load(source),
       rootBundle.loadString('${shared}content/tuning.yaml'),

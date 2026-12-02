@@ -1,6 +1,6 @@
 # Ovládání A/B/C
 
-**version: 2** · P1 · čísla v `content/tuning.yaml` (`controls`)
+**version: 3** · P1 · čísla v `content/tuning.yaml` (`controls`)
 
 ## Účel
 Tři schémata pro jeden palec na výšku; výchozí je A. Vstup = dotyky v logických pixelech, výstup
@@ -11,12 +11,18 @@ Tři schémata pro jeden palec na výšku; výchozí je A. Vstup = dotyky v logi
 - Tah dolů o víc než `a_dead_zone_height` · výška: brake = (dy − dead) / `a_full_brake_height`.
 - Tah nahoru o víc než dead zone: boost.
 - Každý další prst: handbrake. Když první prst zvedne, převezme řízení další.
+- v3: tlačítko **Ruční brzda** vlevo dole, stejný obdélník jako v C (`left = 0,03 w`, `top = h − 0,3 w`,
+  `0,17 w × 0,17 w`, přesah 8 px): prst, který na něm začne, je až do zvednutí handbrake, nikdy
+  neřídí a řízení po něm nepřebírá (první prst jinde je dál řízení). Druhý prst kdekoli jinde zůstává
+  handbrake jako dosud.
 
 ## B
 Držení levé / pravé poloviny: steer −1 / +1. Obě poloviny: brake 1.
 - v2: tlačítko **Boost** dole uprostřed (`left = 0,38 w`, `top = h − 0,28 w`, `0,24 w × 0,2 w`,
   dotyk s přesahem 8 px): prst, který na něm začne, je až do zvednutí boost a do polovin se nepočítá
   (druhým palcem se dál zatáčí). Prst, který začal v polovině, zůstává řízením i nad tlačítkem.
+- v3: tlačítko **Ruční brzda** vlevo dole (obdélník jako v A a C): prst, který na něm začne, je až do
+  zvednutí handbrake a do polovin se nepočítá. Pořadí zásahu: Boost, ruční brzda, poloviny.
 
 ## C
 Volant dole uprostřed (střed x = w/2, y = h − 0,26 w, poloměr 0,2 w; chycení do 1,6 r):
@@ -27,6 +33,12 @@ Rozvržení v násobcích šířky obrazovky je prezentace (P2), mapování na v
 
 ## Klávesnice (desktop)
 Šipky/WASD: doleva/doprava steer ∓1, dolů brake 1, nahoru boost; mezerník handbrake.
+
+## Otočka (v3)
+Rychlé otočení o 180° (`specs/drive.md` v4 krok 3b) = ruční brzda + řízení do strany v jízdě aspoň
+`drive.uturn.min_mps`: A – palec do strany a druhým prstem (nebo tlačítkem Ruční brzda) ťuknout;
+B – držet polovinu a ťuknout Ruční brzdu; C – stočit volant a ťuknout Ruční brzdu; klávesnice –
+šipka do strany + mezerník. Tlačítko ruční brzdy nese popisek `handbrakeButton`.
 
 ## Nápověda boostu (v2)
 Městské tempo je jen `speed_mps.cruise` (`specs/drive.md` v2), rychleji jede jen boost, a ten
@@ -49,3 +61,8 @@ Po `show` i `used` klient uloží `shown` mimo uložení hry (nastavení zaříz
 `specs/save.md` se nemění): W `localStorage` klíč `metropole:boostHint` (celé číslo jako text,
 čtení i zápis v try/catch, bez úložiště se počítá od 0), F soubor `boost_hint.json`
 (`{"shown": n}`) v dokumentech aplikace. Bez nápovědy jede autopilot (`?bench`, `?demo`).
+
+## Změny verzí
+- v3: tlačítko ruční brzdy i v A a B (otočka `specs/drive.md` v4 jde ve všech schématech), popisek
+  `handbrakeButton`.
+- v2: tlačítka Boost v B a C, nápověda boostu.

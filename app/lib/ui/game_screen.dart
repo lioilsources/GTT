@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:mg_api/mg_api.dart' show artCity;
 import 'package:npc_dialogue/npc_dialogue.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'package:world_engine/core.dart' show chunkPath;
 
 import '../booths/booths_controller.dart';
 import '../booths/booths_layer.dart';
@@ -40,6 +41,10 @@ import '../photo/photo_layer.dart';
 import '../shops/shops_controller.dart';
 import '../shops/shops_layer.dart';
 import '../drift/drift_controller.dart';
+import '../firstrun/intro_card.dart';
+import '../firstrun/intro_gate.dart';
+import '../firstrun/intro_store.dart';
+import '../firstrun/load_progress.dart';
 import '../drift/drift_hud.dart';
 import '../minigames/world_hud.dart';
 import '../sprint/sprint_controller.dart';
@@ -57,10 +62,16 @@ import 'police_hud.dart';
 import 'tuning_panel.dart';
 
 class GameScreen extends StatefulWidget {
-  const GameScreen({super.key, this.city = CityId.nyc, this.car = CarId.m0Coupe, this.from});
+  const GameScreen({super.key, this.city = CityId.nyc, this.car = CarId.m0Coupe, this.from, this.intro, this.noIntro = false});
 
   final CityId city;
   final CarId car;
+
+  /// Where the closed first run card is remembered (specs/firstrun.md); null = `intro.json`.
+  final IntroStore? intro;
+
+  /// No first run card: automated runs and deep links (the F counterpart of W `?nointro` & co.).
+  final bool noIntro;
 
   /// The city the player travelled from; a failed load offers the way back (specs/cities.md).
   final CityId? from;
@@ -99,6 +110,11 @@ class _GameScreenState extends State<GameScreen> {
   bool _hasBench = false;
   bool _leaving = false;
   bool _shown = false;
+  // First run (specs/firstrun.md): the loading percent until the first frame, then the intro card.
+  final ValueNotifier<int> _loadPct = ValueNotifier(0);
+  late final LoadProgress _progress = LoadProgress(onChange: (p) => _loadPct.value = p);
+  late final IntroStore _intro = widget.intro ?? FileIntroStore();
+  IntroGate? _introGate;
 
   @override
   void initState() {
@@ -137,11 +153,12 @@ class _GameScreenState extends State<GameScreen> {
     _sprint?.dispose();
     WorldCardGame.startInCity.clear();
     _phone?.dispose();
+    _loadPct.dispose();
     super.dispose();
   }
 
   Future<MetropoleGame> _load() async {
-    final assets = await GameAssets.load(widget.city, widget.car);
+    final assets = await GameAssets.load(widget.city, widget.car, wrap: (s) => ProgressSource(s, _progress));
     // The last city is written on every city start, after its pack loaded (specs/cities.md).
     unawaited(_cities.write(widget.city.id));
     _hasBench = await _assetExists('${GameAssets.shared}content/bench/${widget.city.id}.json');
@@ -152,8 +169,19 @@ class _GameScreenState extends State<GameScreen> {
       assets.tuning,
       city: widget.city.id,
     ).then<DialogueSession?>((s) => s, onError: (_) => null);
+    final introSeen = widget.noIntro || await _intro.seen();
     final game = MetropoleGame(assets);
+    // The first preload's own chunk and ring join the total from the manifest (specs/firstrun.md).
+    final car = game.drive.car;
+    _progress.announceChunks(game.streamer.wanted(car.x, car.y, car.heading), {
+      for (final c in game.city.manifest.chunks) chunkPath(c.x, c.y): c.bytes,
+    });
     await game.preload();
+    _progress.stop();
+    // The intro card pauses the game from its first frame like the overlays of specs/pause.md.
+    if (shouldShowIntro(skip: widget.noIntro, seen: introSeen)) {
+      _introGate = IntroGate(_intro, game.pauseOverlays)..open();
+    }
     return game;
   }
 
@@ -179,6 +207,16 @@ class _GameScreenState extends State<GameScreen> {
         builder: (_) => GameScreen(city: to, car: widget.car, from: widget.city),
       ),
     );
+  }
+
+  /// Closes the intro card: remembered on the device, the game goes on; another city switches to it
+  /// like the Travel app (specs/firstrun.md).
+  void _closeIntro(CityId? target) {
+    final gate = _introGate;
+    if (gate == null || !gate.isOpen) return;
+    final to = gate.close(target);
+    setState(() {});
+    if (to != null) unawaited(_travel(to));
   }
 
   Future<int> _passportPercent(MetropoleGame game, CityId c) => c.id == game.city.id
@@ -251,7 +289,13 @@ class _GameScreenState extends State<GameScreen> {
           }
           if (game == null) {
             return Center(
-              child: Text(l.loading(widget.city.name), style: const TextStyle(color: Color(Tokens.colorUiTextMuted))),
+              child: ValueListenableBuilder<int>(
+                valueListenable: _loadPct,
+                builder: (context, pct, _) => Text(
+                  l.loadingProgress(widget.city.name, pct),
+                  style: const TextStyle(color: Color(Tokens.colorUiTextMuted)),
+                ),
+              ),
             );
           }
           _shown = true;
@@ -426,6 +470,7 @@ class _GameScreenState extends State<GameScreen> {
                 overlays: game.pauseOverlays,
               ),
               _BenchOverlay(game: game),
+              if (_introGate?.isOpen ?? false) IntroCard(current: widget.city, onClose: _closeIntro),
             ],
           );
         },
