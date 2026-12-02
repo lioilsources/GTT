@@ -11,6 +11,7 @@ import 'coop_city.dart';
 import 'coop_duo.dart';
 import 'coop_meet.dart';
 import 'coop_layer.dart';
+import 'coop_links.dart';
 import 'coop_social.dart';
 import 'coop_social_ui.dart';
 
@@ -37,9 +38,20 @@ VoidCallback installCoopModules(CoopController coop, LoopController loop) {
   crewExtra.add((context, s) => meet.weekRow(context));
   Widget? postcards(BuildContext context) => coop.on ? cardsSection(context, meet) : null;
   passportSections.add(postcards);
+  // A crew link that opened the app (or came while it runs) joins the crew.
+  void link() {
+    final code = pendingPartyCode.value;
+    if (code == null) return;
+    pendingPartyCode.value = null;
+    if (!social.joinParty(code)) coop.showToast(coop.t(MessageKey.coopPartyBad));
+  }
+
+  pendingPartyCode.addListener(link);
+  link();
   Widget? people(BuildContext context) => coop.on ? peopleSection(context, social) : null;
   passportSections.add(people);
   return () {
+    pendingPartyCode.removeListener(link);
     coopHudParts.clear();
     coopSettingsParts.clear();
     wheelExtra.clear();

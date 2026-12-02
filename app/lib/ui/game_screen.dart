@@ -105,6 +105,8 @@ class _GameScreenState extends State<GameScreen> {
   final CityStore _cities = FileCityStore();
   final BoostHintStore _boostHints = FileBoostHintStore();
   int _boostHintShown = 0;
+  final BoostHintStore _uturnHints = FileBoostHintStore.uturn();
+  int _uturnHintShown = 0;
   Object? _saved;
   DialogueSession? _npc;
   bool _hasBench = false;
@@ -164,6 +166,7 @@ class _GameScreenState extends State<GameScreen> {
     _hasBench = await _assetExists('${GameAssets.shared}content/bench/${widget.city.id}.json');
     _saved = await _store.read(widget.city.id);
     _boostHintShown = await _boostHints.read();
+    _uturnHintShown = await _uturnHints.read();
     _coopStore = await FileKeyStore.load();
     _npc = await ensureDialogueSession(
       assets.tuning,
@@ -312,6 +315,12 @@ class _GameScreenState extends State<GameScreen> {
             game.onBoostHint = (e) {
               unawaited(_boostHints.write(hint.shown));
               if (e == BoostHintEvent.show) phone.showToast(BoostHint.textFor(game.scheme.id, keyboard: keyboard));
+            };
+            // U-turn hint (specs/drive.md v4): handbrake held at speed without a turn.
+            final uturn = game.uturnHint = UturnHint(game.tuning.drive, _uturnHintShown);
+            game.onUturnHint = (e) {
+              unawaited(_uturnHints.write(uturn.shown));
+              if (e == BoostHintEvent.show) phone.showToast(UturnHint.textFor(game.scheme.id, keyboard: keyboard));
             };
           }
           // Quick 180 (specs/drive.md v3 "HUD"): "Otočka!" for drive.uturn.toast_s.

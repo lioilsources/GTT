@@ -9,6 +9,7 @@ import 'package:mg_api/mg_api.dart' show artAssetRoot, loadArtIndex;
 import 'appicon/app_icon.dart';
 import 'appicon/settings_screen.dart';
 import 'cities/cities.dart';
+import 'coop/coop_links.dart';
 import 'game/camera_view.dart';
 import 'game/paint/car_sprites.dart';
 import 'l10n/app_localizations.dart';
@@ -44,6 +45,8 @@ Future<void> main() async {
   registerPhoneApp(PhoneAppId.settings, (context, phone) => SettingsScreen(icons: appIcon, camera: cameraViews));
   // Start city (specs/cities.md): no URL parameter on F, then the last city, then the first
   // bundled one (the app bundles every CityId, metro.yaml bundle_cities).
+  // Crew invitation links (specs/coop.md S6): /m/<code> or ?party=<code>, at start and while running.
+  CoopLinkObserver.instance.install();
   final city = pickStartCity(null, await FileCityStore().read(), CityId.values);
   runApp(MetropoleApp(city: city));
 }
@@ -71,6 +74,8 @@ class MetropoleApp extends StatelessWidget {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       home: GameScreen(city: city),
+      // A deep link's path is not a route of the app (CoopLinkObserver reads it): always start at home.
+      initialRoute: '/',
     );
   }
 }

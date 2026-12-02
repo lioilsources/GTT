@@ -9,6 +9,7 @@ import 'package:shared_gen/coop_pb.dart' as pb;
 import 'package:shared_gen/shared_gen.dart';
 
 import '../loop/loop_controller.dart';
+import '../sprint/sprint_controller.dart';
 import 'coop_controller.dart';
 import 'coop_social.dart';
 import 'table_link.dart';
@@ -143,6 +144,11 @@ class CoopDuo extends CoopModule implements TableIo {
     if (m == null) return;
     final spot = _spotOf(m);
     if (spot == null) return;
+    // Sprint: the countdown ends at the common start (specs/coop.md v6 "Krok 3").
+    final sprint = loop.worldGames[MinigameId.sprint];
+    if (sprint is SprintController && _launchAt > coop.nowMs) {
+      sprint.goAtWallMs = DateTime.now().millisecondsSinceEpoch + (_launchAt - coop.nowMs).round();
+    }
     _launching = true;
     phase = DuoPhase.playing;
     _startedAt = _now;
@@ -484,7 +490,11 @@ class CoopDuo extends CoopModule implements TableIo {
       }
       if (phase == DuoPhase.playing && link == null && _now - _lastProgress >= ct.matchProgressS * 1000) {
         _lastProgress = _now;
-        client.matchProgress(m.match, ((_now - _startedAt) / 1000).round(), 0);
+        final sprint = loop.worldGames[MinigameId.sprint];
+        final step = _gameOf(m) == 'sprint' && sprint is SprintController
+            ? (sprint.race?.state.passed ?? 0)
+            : ((_now - _startedAt) / 1000).round();
+        client.matchProgress(m.match, step, 0);
       }
       // A table game shows its own clock; keep the strip current.
       if (phase == DuoPhase.playing && link != null && _peerLine.isEmpty) _refreshBar();
