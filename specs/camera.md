@@ -57,8 +57,10 @@ textury s hloubkovým bufferem a obrázek vloží pod HUD; shora se kreslí dál
   obloha, mlha a prstenec `lod/`. Zprůhlednění budov mezi kamerou a autem jako W (rastr 4 × 4,
   pokrytí 0,3). Načtený chunk se zblízka kreslí do 300 m (kokpit `near_world_m`).
 - **Značky na zemi:** všechno, co se shora kreslí do světa (trasa GPS, zóny miniher, kroužky budek a
-  obchodů, smyky, sloupky zón), se kreslí do průhledné textury shora kolem auta a ta se v 3D
-  promítne na zem (vozovku) pod auty.
+  obchodů, smyky, sloupky zón, semafory, zastávky), se kreslí do průhledné textury shora kolem auta
+  a ta se v 3D promítne na zem (vozovku) pod auty. Textura se překreslí, když se auto posune o
+  40 m nebo po 1 s (rasterizace stojí pár ms); co se hýbe (duchové Spolu a jejich kroužky), je 3D,
+  kolejnice jsou pruhy na zemi.
 - **Překryvy:** body se promítají kamerou (`CameraRig.toScreen`); bod za okem nebo dál než hranice
   detailu leží mimo obrazovku ve směru, kam by mířil shora, takže šipky na okraji fungují beze změny.
 - **Výkon:** rozpočet jako shora (snímek p99 ≤ 8,3 ms v profile buildu); když ho 3D pohled nedrží,
