@@ -1,0 +1,207 @@
+import 'dart:typed_data';
+
+import 'package:shared_gen/citypack_pb.dart' as pb;
+
+import 'chunk.dart';
+import 'model.dart';
+
+/// One loaded chunk's terrain grid (game heights in metres) and hillshade.
+class TerrainGrid {
+  TerrainGrid(this.h, this.shade);
+  final Float32List h;
+  final Uint8List? shade;
+}
+
+/// Heights of the world (specs/terrain.md "Výška pod bodem"): the terrain grids of the loaded
+/// chunks and the road graph's profiles. A pack without `terrain_version` is flat: every height
+/// is 0, every gradient 0. Pure logic (port of web/src/world/terrain.ts).
+class Terrain {
+  Terrain(pb.Manifest m, this.graph)
+    : enabled = m.terrainVersion > 0,
+      z0 = m.z0M,
+      exaggeration = m.exaggeration > 0 ? m.exaggeration : 1,
+      chunkM = m.chunkM > 0 ? m.chunkM.toDouble() : 256 {
+    step = chunkM / (terrainN - 1);
+  }
+
+  final RoadGraph graph;
+
+  /// The pack carries heights (manifest.terrain_version > 0).
+  bool enabled;
+
+  /// Real elevation of game height 0 (m).
+  final double z0;
+  final double exaggeration;
+  final double chunkM;
+
+  /// Grid step (m): chunk_m / 32.
+  late final double step;
+
+  final Map<int, TerrainGrid> _grids = {};
+
+  /// Bumped when a grid is added or removed (users rebuild what depends on it).
+  int version = 0;
+
+  static int _key(int x, int y) => (x + 32768) << 16 | (y + 32768);
+
+  void addChunk(ChunkData c) {
+    final h = c.terrain;
+    if (!enabled || h == null) return;
+    _grids[_key(c.x, c.y)] = TerrainGrid(h, c.shade);
+    version++;
+  }
+
+  void removeChunk(ChunkData c) {
+    if (_grids.remove(_key(c.x, c.y)) != null) version++;
+  }
+
+  bool hasGrid(int cx, int cy) => _grids.containsKey(_key(cx, cy));
+
+  /// The grid of chunk (cx, cy) or null.
+  TerrainGrid? grid(int cx, int cy) => _grids[_key(cx, cy)];
+
+  /// Bilinear terrain height at (x, y), or null outside the loaded chunks (flat pack: 0).
+  double? terrainAt(double x, double y) {
+    if (!enabled) return 0;
+    final cx = (x / chunkM).floor(), cy = (y / chunkM).floor();
+    final g = _grids[_key(cx, cy)];
+    if (g == null) return null;
+    return bilinear(g.h, (x - cx * chunkM) / step, (y - cy * chunkM) / step);
+  }
+
+  /// Hillshade 0–255 at (x, y) (128 = flat, also outside the loaded chunks and in a flat pack).
+  double shadeAt(double x, double y) {
+    if (!enabled) return 128;
+    final cx = (x / chunkM).floor(), cy = (y / chunkM).floor();
+    final g = _grids[_key(cx, cy)];
+    final s = g?.shade;
+    if (s == null) return 128;
+    return bilinear(s, (x - cx * chunkM) / step, (y - cy * chunkM) / step);
+  }
+
+  /// Height of the node nearest to (x, y) (specs/terrain.md: outside the loaded chunks).
+  double nearestNodeZ(double x, double y) {
+    final g = graph;
+    final hit = g.nearest(x, y, maxDist: 400);
+    if (hit == null) return 0;
+    final e = hit.edge;
+    final ax = g.nodeXY[2 * e.from], ay = g.nodeXY[2 * e.from + 1];
+    final bx = g.nodeXY[2 * e.to], by = g.nodeXY[2 * e.to + 1];
+    final da = (x - ax) * (x - ax) + (y - ay) * (y - ay), db = (x - bx) * (x - bx) + (y - by) * (y - by);
+    return g.nodeZ[da <= db ? e.from : e.to];
+  }
+
+  /// Height of an edge's surface under (x, y): projection onto its polyline, linear between vertices.
+  double edgeZ(RoadEdge e, double x, double y) {
+    final ez = e.z;
+    if (!enabled || ez == null || ez.isEmpty) return 0;
+    final p = e.pts;
+    var best = double.infinity;
+    var z = ez[0];
+    for (var s = 0; s + 1 < e.pointCount; s++) {
+      final ax = p[2 * s], ay = p[2 * s + 1], bx = p[2 * s + 2], by = p[2 * s + 3];
+      final dx = bx - ax, dy = by - ay;
+      final l2 = dx * dx + dy * dy;
+      final t = l2 == 0 ? 0.0 : (((x - ax) * dx + (y - ay) * dy) / l2).clamp(0.0, 1.0);
+      final qx = ax + dx * t - x, qy = ay + dy * t - y;
+      final d = qx * qx + qy * qy;
+      if (d < best) {
+        best = d;
+        z = e.zOnSeg(s, t);
+      }
+    }
+    return z;
+  }
+
+  /// groundZ(x, y, surface) of specs/terrain.md: the edge's surface when [surface] is an edge,
+  /// else the terrain (the nearest node's height outside the loaded chunks).
+  double groundZ(double x, double y, RoadEdge? surface) {
+    if (!enabled) return 0;
+    if (surface != null) return edgeZ(surface, x, y);
+    return terrainAt(x, y) ?? nearestNodeZ(x, y);
+  }
+
+  /// Gradient (m/m) of groundZ at (x, y) by central differences over ±1 m.
+  (double, double) grad(double x, double y, RoadEdge? surface) {
+    if (!enabled) return (0, 0);
+    return (
+      (groundZ(x + 1, y, surface) - groundZ(x - 1, y, surface)) / 2,
+      (groundZ(x, y + 1, surface) - groundZ(x, y - 1, surface)) / 2,
+    );
+  }
+
+  /// Height of a thing on layer [layer] at (x, y) for drawing: on the ground the terrain, on a
+  /// bridge or in a tunnel the nearest edge of that layer.
+  double heightAt(double x, double y, int layer) {
+    if (!enabled) return 0;
+    if (layer != 0) {
+      final hit = graph.nearest(x, y, maxDist: 30, where: (e) => e.drawLayer == layer);
+      if (hit != null) return hit.edge.zAt(hit.t * hit.edge.length);
+    }
+    return terrainAt(x, y) ?? nearestNodeZ(x, y);
+  }
+
+  /// Approximate real elevation (m) of game height [z] (specs/terrain.md HUD).
+  double altitude(double z) => z0 + z / exaggeration;
+}
+
+/// Bilinear sample of a [terrainN]² grid at fractional grid coordinates (clamped to the grid).
+double bilinear(List<num> h, double u, double v) {
+  const n = terrainN;
+  final i = u.floor().clamp(0, n - 2), j = v.floor().clamp(0, n - 2);
+  final fu = (u - i).clamp(0.0, 1.0), fv = (v - j).clamp(0.0, 1.0);
+  final a = h[j * n + i], b = h[j * n + i + 1], c = h[(j + 1) * n + i], d = h[(j + 1) * n + i + 1];
+  return (a * (1 - fu) + b * fu) * (1 - fv) + (c * (1 - fu) + d * fu) * fv;
+}
+
+bool _groundEdge(RoadEdge e) => !e.bridge && !e.tunnel && e.layerFrom == 0 && e.layerTo == 0;
+
+/// Whether the car rides an edge's own surface (specs/terrain.md: ramps, bridges, tunnels).
+bool ridesEdge(RoadEdge? e, int layer, double dist, double margin) {
+  if (e == null || e.z == null) return false;
+  if (layer != 0) return true;
+  return !_groundEdge(e) && dist <= e.width / 2 + margin;
+}
+
+/// Collision layer of the player's car on its road edge (specs/terrain.md v3 "Konstrukce"): the
+/// tracker's layer, except on the layer-0 part of a structure (a bridge, also an Overture level-0
+/// one, or a ramp): where its surface stands more than [clear] above the terrain it counts as +1,
+/// more than [clear] below it as −1, while the car is on that surface.
+int structureLayer(
+  RoadEdge e,
+  int layer,
+  double dist,
+  double margin,
+  double edgeZ,
+  double? terrainZ,
+  double carZ,
+  double clear,
+) {
+  if (layer != 0 || e.z == null) return layer;
+  if (_groundEdge(e)) return 0;
+  if (dist > e.width / 2 + margin || !onSurface(edgeZ, terrainZ, carZ, clear)) return 0;
+  if (terrainZ != null && edgeZ < terrainZ - clear) return -1;
+  return terrainZ != null && edgeZ > terrainZ + clear ? 1 : 0;
+}
+
+/// The car (body height [carZ]) is on an edge surface at [edgeZ], or over it: not more than
+/// [clear] below it. A surface sunk under the terrain (a tunnel mouth) needs both ways.
+bool onSurface(double edgeZ, double? terrainZ, double carZ, double clear) {
+  if (carZ < edgeZ - clear) return false;
+  return !(terrainZ != null && edgeZ < terrainZ - clear) || carZ <= edgeZ + clear;
+}
+
+/// [structureLayer] for a pack without heights: on the layer-0 half of a ramp the car is on the
+/// structure's layer while within width/2 + margin of the axis, but only when it got onto the edge
+/// along the graph ([linked]), never from a road under it.
+int flatStructureLayer(RoadEdge e, int layer, double dist, double margin, bool linked) {
+  if (layer != 0 || !linked || e.layerFrom == e.layerTo) return layer;
+  return dist > e.width / 2 + margin ? 0 : e.drawLayer;
+}
+
+/// Projection of client F (specs/terrain.md "Jednotná zobrazená výška"): the factor s for a point
+/// [dz] = z − z_ref above the reference at camera height [h] (dz clamped to [−2H, 0.8H]).
+double projectionScale(double dz, double h) {
+  final d = dz.clamp(-2 * h, 0.8 * h);
+  return h / (h - d);
+}

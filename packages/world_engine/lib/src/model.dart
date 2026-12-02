@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'citypack.dart';
 import 'models.dart';
+import 'terrain.dart';
 import 'tracks.dart';
 import 'package:shared_gen/citypack_pb.dart' as pb;
 
@@ -23,12 +24,16 @@ class RoadEdge {
     required this.tunnel,
     required this.kept,
     required this.width,
+    this.z,
+    this.stairs = false,
   }) {
-    var l = 0.0;
-    for (var i = 2; i < pts.length; i += 2) {
-      l += _dist(pts[i - 2], pts[i - 1], pts[i], pts[i + 1]);
+    final n = pts.length ~/ 2;
+    final c = Float64List(math.max(1, n));
+    for (var i = 1; i < n; i++) {
+      c[i] = c[i - 1] + _dist(pts[2 * i - 2], pts[2 * i - 1], pts[2 * i], pts[2 * i + 1]);
     }
-    length = l;
+    cum = c;
+    length = n > 0 ? c[n - 1] : 0;
   }
 
   final int index;
@@ -52,6 +57,47 @@ class RoadEdge {
   /// Full corridor width incl. sidewalks.
   final double width;
   late final double length;
+
+  /// Game height of every point of [pts] (m, specs/terrain.md); null in a flat pack. Edges with
+  /// relief are densified to segments of at most 16 m.
+  final Float32List? z;
+
+  /// Steeper than terrain.max_grade allows: a wall for cars (specs/terrain.md).
+  final bool stairs;
+
+  /// Cumulative distance from `from` at each point (m).
+  late final Float64List cum;
+
+  /// Game height at parameter [f] (0..1) of segment [seg] (specs/terrain.md: linear between vertices).
+  double zOnSeg(int seg, double f) {
+    final z = this.z;
+    if (z == null || z.isEmpty) return 0;
+    if (z.length < 2) return z[0];
+    final s = seg.clamp(0, z.length - 2);
+    return z[s] + (z[s + 1] - z[s]) * f.clamp(0.0, 1.0);
+  }
+
+  /// Game height at distance [d] from `from` along the edge.
+  double zAt(double d) {
+    final z = this.z;
+    if (z == null || z.isEmpty) return 0;
+    final n = pointCount;
+    if (n < 2) return z[0];
+    var s = 0;
+    while (s < n - 2 && cum[s + 1] < d) {
+      s++;
+    }
+    final l = cum[s + 1] - cum[s];
+    return zOnSeg(s, l > 0 ? (d - cum[s]) / l : 0);
+  }
+
+  /// Grade of segment [seg] from → to (dz / length), 0 in a flat pack.
+  double gradeOfSeg(int seg) {
+    final z = this.z;
+    if (z == null || seg < 0 || seg + 1 >= pointCount) return 0;
+    final l = cum[seg + 1] - cum[seg];
+    return l > 1e-6 ? (z[seg + 1] - z[seg]) / l : 0;
+  }
 
   int get pointCount => pts.length ~/ 2;
   bool get isGround => !tunnel && layerFrom == 0 && layerTo == 0;
@@ -87,15 +133,17 @@ double _dist(double ax, double ay, double bx, double by) {
 }
 
 class RoadGraph {
-  RoadGraph._(this.nodeXY, this.border, this.edges, this.nodeEdges);
+  RoadGraph._(this.nodeXY, this.border, this.edges, this.nodeEdges, this.nodeZ);
 
   factory RoadGraph.fromPb(pb.Graph g) {
     final xy = Float32List(g.nodes.length * 2);
     final border = List<bool>.filled(g.nodes.length, false);
+    final nodeZ = Float32List(g.nodes.length);
     for (var i = 0; i < g.nodes.length; i++) {
       xy[2 * i] = g.nodes[i].x / 10;
       xy[2 * i + 1] = g.nodes[i].y / 10;
       border[i] = g.nodes[i].border;
+      nodeZ[i] = g.nodes[i].zDm / 10;
     }
     final edges = <RoadEdge>[];
     final nodeEdges = List.generate(g.nodes.length, (_) => <int>[]);
@@ -120,17 +168,25 @@ class RoadGraph {
         tunnel: e.tunnel,
         kept: e.kept,
         width: e.widthM,
+        // Heights per vertex (specs/terrain.md); a flat pack or a count mismatch has none.
+        z: e.zDm.isNotEmpty && e.zDm.length * 2 == e.points.length
+            ? Float32List.fromList([for (final v in e.zDm) v / 10])
+            : null,
+        stairs: e.stairs,
       ));
       nodeEdges[e.from].add(i);
       nodeEdges[e.to].add(i);
     }
-    return RoadGraph._(xy, border, edges, nodeEdges).._index();
+    return RoadGraph._(xy, border, edges, nodeEdges, nodeZ).._index();
   }
 
   final Float32List nodeXY;
   final List<bool> border;
   final List<RoadEdge> edges;
   final List<List<int>> nodeEdges;
+
+  /// Game height of every node (m, specs/terrain.md); zeros in a flat pack.
+  final Float32List nodeZ;
 
   static const double cell = 32;
   final Map<int, List<int>> _grid = {};
@@ -297,6 +353,9 @@ class City {
   /// picture only, collisions keep them).
   late final Map<int, Set<int>> replaced = replacedBuildings(models);
   late final Set<int> chunkKeys = {for (final c in manifest.chunks) chunkKey(c.x, c.y)};
+
+  /// Heights (specs/terrain.md): flat when the pack has no terrain_version.
+  late final Terrain terrain = Terrain(manifest, graph);
 
   String get id => manifest.cityId;
   double get chunkM => manifest.chunkM.toDouble();
