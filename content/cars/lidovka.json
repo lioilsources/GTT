@@ -12,6 +12,7 @@
   "drift_bias": 0.45,
   "steer_speed": 6.2,
   "top_speed": 30.0,
+  "drivetrain": "rwd",
   "seats": 5,
   "tags": ["prague"],
   "price": 3500,

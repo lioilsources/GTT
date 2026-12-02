@@ -58,6 +58,7 @@ class CarSpec {
     required this.rarity,
     required this.tuningSlots,
     required this.paint,
+    this.drivetrain,
     this.hop,
   });
 
@@ -81,6 +82,7 @@ class CarSpec {
         rarity: _str(j['rarity'], 'rarity', const ['common', 'rare', 'epic', 'legendary']),
         tuningSlots: [for (final e in _list(j['tuning_slots'], 'tuning_slots')) _str(e, 'tuning_slots[]', const ['engine', 'tyres', 'brakes', 'weight', 'drift'])],
         paint: _str(j['paint'], 'paint'),
+        drivetrain: j['drivetrain'] == null ? null : _str(j['drivetrain'], 'drivetrain', const ['rwd', 'fwd', 'awd']),
         hop: j['hop'] == null ? null : _map(j['hop'], 'hop'),
       );
 
@@ -112,6 +114,8 @@ class CarSpec {
   List<String> tuningSlots;
   /// Key in design/tokens.json color.carPaint (body colour, tinted at runtime).
   String paint;
+  /// Driven axle (specs/drive.md v6 "Pohon"): rear, front or all-wheel drive. Missing only for micro vehicles (no drivetrain model).
+  String? drivetrain;
   /// Air-tank hop over traffic (specs/hop.md).
   Map<String, Object?>? hop;
 
@@ -135,6 +139,7 @@ class CarSpec {
         'rarity': rarity,
         'tuning_slots': tuningSlots,
         'paint': paint,
+        if (drivetrain != null) 'drivetrain': drivetrain,
         if (hop != null) 'hop': hop,
       };
 }

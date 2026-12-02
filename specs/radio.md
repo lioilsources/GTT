@@ -1,7 +1,7 @@
 # Rádio v autě: generativní elektronická hudba
 
 **version: 1** · P0 sekvencer (`vectors/radio.json`) · P2 zvuk, přechody, UI · dogfooding Ol1na 2026-12 ·
-parita F-097
+parita F-098
 
 ## Účel
 

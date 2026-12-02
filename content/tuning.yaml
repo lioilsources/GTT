@@ -159,6 +159,47 @@ drive:
     exit_mps: 4.0               # nose-first speed when it grips again
     lap_mrad: 6283              # one full lap (2π)
     toast_s: 1.2                # HUD label "Donut!" after the first lap
+  # Drivetrain (specs/drive.md v6 "Pohon"): the engine force on the driven axle, load transfer and
+  # the friction circle of the driven tyres. Cars without `drivetrain` (micro) keep the v5 model.
+  drivetrain:
+    load_transfer: 0.012        # axle load shift per m/s² of longitudinal acceleration (+ = to the rear)
+    load_max: 0.25              # cap of the shift (front 0.75…1.25 of its static load)
+    min_lateral: 0.3            # a driven axle keeps at least this fraction of its lateral grip
+    cruise_use: 0.3             # auto-throttle (no boost, no throttle key) uses this fraction of the circle
+    power_yaw_max_slip_rad: 0.6 # the power yaw stops pushing past this slip angle into the turn
+    rwd:
+      front_share: 0.0          # fraction of the engine force on the front axle (along the front wheels)
+      traction: 0.8             # full throttle uses this fraction of an axle's grip (× its share of the force)
+      power_yaw: 2.5            # rad/s² at handbrake_yaw_ref_mps with full throttle and full steer (wheelspin kicks the tail)
+      handbrake_yaw: 1.3        # × handbrake_yaw
+      countersteer_gain: 0.45   # replaces drive.countersteer_gain
+      countersteer_max_input: 1.0  # replaces drive.countersteer_max_input (1.0 = also at full lock)
+      uturn_time: 0.9           # × uturn.time_s
+      donut_yaw: 1.0            # × donut.yaw_rad_s
+      donut_boost_yaw: 1.5      # replaces donut.boost_yaw
+      donut_throttle_hold: true # boost keeps the donut going without the handbrake
+    fwd:
+      front_share: 1.0
+      traction: 0.7
+      power_yaw: 0.0
+      handbrake_yaw: 0.8
+      countersteer_gain: 0.55
+      countersteer_max_input: 0.9
+      uturn_time: 1.15
+      donut_yaw: 0.75
+      donut_boost_yaw: 1.1
+      donut_throttle_hold: false
+    awd:
+      front_share: 0.4
+      traction: 1.0
+      power_yaw: 0.8
+      handbrake_yaw: 0.9
+      countersteer_gain: 0.5
+      countersteer_max_input: 0.9
+      uturn_time: 1.0
+      donut_yaw: 0.9
+      donut_boost_yaw: 1.3
+      donut_throttle_hold: false
 
 # Bridges and tunnels: layer tracking and rails.
 layers:

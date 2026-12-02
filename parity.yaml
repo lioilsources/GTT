@@ -24,13 +24,13 @@
   flutter: done
   web: wip
 - id: F-004
-  name: M0 drive physics (tyre model, handbrake, layers; v3 quick 180 step 3b, v4 front pivot, v5 donut)
+  name: M0 drive physics (tyre model, handbrake, layers; v3 quick 180 step 3b, v4 front pivot, v5 donut, v6 drivetrain)
   level: P1
-  spec: specs/drive.md@5
+  spec: specs/drive.md@6
   scenarios: scenarios/drive
   lead: web
-  flutter: done
-  web: done
+  flutter: wip
+  web: wip
 - id: F-005
   name: M0 controls A/B/C (v3 handbrake button in A and B)
   level: P1
@@ -817,13 +817,13 @@
   web: done
 
 - id: F-095
-  name: "Otočka: rychlé otočení o 180° ruční brzdou (brána P0 vectors/drive.json, rotace drive.md v3 krok 3b, HUD Otočka!; v4 městské tempo, čep vpředu, nápověda; v5 donut – točení na místě) (dogfooding 2026-12)"
+  name: "Otočka: rychlé otočení o 180° ruční brzdou (brána P0 vectors/drive.json, rotace drive.md v3 krok 3b, HUD Otočka!; v4 městské tempo, čep vpředu, nápověda; v5 donut – točení na místě; v6 donut na plyn u RWD) (dogfooding 2026-12)"
   level: P0
-  spec: specs/drive.md@5
+  spec: specs/drive.md@6
   vectors: vectors/drive.json
   lead: web
-  flutter: done
-  web: done
+  flutter: wip
+  web: wip
 
 - id: F-096
   name: "Pohledy kamery: výš (shora širší), za autem a z kokpitu (F i W, F od v2 přes Flutter GPU), cyklické přepínání tlačítkem, dvěma prsty a klávesou C, volba v Nastavení a v zařízení (dogfooding 2026-12)"
@@ -834,6 +834,14 @@
   web: done
 
 - id: F-097
+  name: "Pohon RWD/FWD/AWD: přesun zatížení, třecí kružnice hnané nápravy, stáčivý moment plynu (RWD power oversteer), asistence protismyku a otočka/donut podle pohonu, štítek pohonu v garáži (dogfooding 2026-12)"
+  level: P1
+  spec: specs/drive.md@6
+  lead: web
+  flutter: wip
+  web: wip
+
+- id: F-098
   name: "Rádio v autě: 7 stanic generativní elektronické hudby (minimal, ambient, techno, trance, deep house, drum & bass, synthwave), sekvencer P0 s vektory, syntéza v klientovi (W AudioWorklet, F izolát + flutter_soloud), aplikace Rádio v telefonu (phone.md v8), tlačítko v HUD, pauza a ztlumení pod překryvy (dogfooding 2026-12)"
   level: P0
   spec: specs/radio.md@1

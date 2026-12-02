@@ -1049,7 +1049,8 @@ class TuningDrive {
         buildingFriction = r.d('building_friction'),
         buildingRestitution = r.d('building_restitution'),
         uturn = TuningDriveUturn._(r.sub('uturn')),
-        donut = TuningDriveDonut._(r.sub('donut'));
+        donut = TuningDriveDonut._(r.sub('donut')),
+        drivetrain = TuningDriveDrivetrain._(r.sub('drivetrain'));
 
   int stepHz;
 
@@ -1140,6 +1141,10 @@ class TuningDrive {
   /// spins the tail round a pivot at the front until the handbrake or the steer is let go.
   final TuningDriveDonut donut;
 
+  /// Drivetrain (specs/drive.md v6 "Pohon"): the engine force on the driven axle, load transfer and
+  /// the friction circle of the driven tyres. Cars without `drivetrain` (micro) keep the v5 model.
+  final TuningDriveDrivetrain drivetrain;
+
   Map<String, Object> toJson() => {
         'step_hz': stepHz,
         'substeps': substeps,
@@ -1175,6 +1180,7 @@ class TuningDrive {
         'building_restitution': buildingRestitution,
         'uturn': uturn.toJson(),
         'donut': donut.toJson(),
+        'drivetrain': drivetrain.toJson(),
       };
 }
 
@@ -1309,6 +1315,203 @@ class TuningDriveDonut {
         'exit_mps': exitMps,
         'lap_mrad': lapMrad,
         'toast_s': toastS,
+      };
+}
+
+/// Drivetrain (specs/drive.md v6 "Pohon"): the engine force on the driven axle, load transfer and
+/// the friction circle of the driven tyres. Cars without `drivetrain` (micro) keep the v5 model.
+class TuningDriveDrivetrain {
+  TuningDriveDrivetrain._(_R r)
+      : loadTransfer = r.d('load_transfer'),
+        loadMax = r.d('load_max'),
+        minLateral = r.d('min_lateral'),
+        cruiseUse = r.d('cruise_use'),
+        powerYawMaxSlipRad = r.d('power_yaw_max_slip_rad'),
+        rwd = TuningDriveDrivetrainRwd._(r.sub('rwd')),
+        fwd = TuningDriveDrivetrainFwd._(r.sub('fwd')),
+        awd = TuningDriveDrivetrainAwd._(r.sub('awd'));
+
+  /// axle load shift per m/s² of longitudinal acceleration (+ = to the rear)
+  double loadTransfer;
+
+  /// cap of the shift (front 0.75…1.25 of its static load)
+  double loadMax;
+
+  /// a driven axle keeps at least this fraction of its lateral grip
+  double minLateral;
+
+  /// auto-throttle (no boost, no throttle key) uses this fraction of the circle
+  double cruiseUse;
+
+  /// the power yaw stops pushing past this slip angle into the turn
+  double powerYawMaxSlipRad;
+
+  final TuningDriveDrivetrainRwd rwd;
+
+  final TuningDriveDrivetrainFwd fwd;
+
+  final TuningDriveDrivetrainAwd awd;
+
+  Map<String, Object> toJson() => {
+        'load_transfer': loadTransfer,
+        'load_max': loadMax,
+        'min_lateral': minLateral,
+        'cruise_use': cruiseUse,
+        'power_yaw_max_slip_rad': powerYawMaxSlipRad,
+        'rwd': rwd.toJson(),
+        'fwd': fwd.toJson(),
+        'awd': awd.toJson(),
+      };
+}
+
+class TuningDriveDrivetrainRwd {
+  TuningDriveDrivetrainRwd._(_R r)
+      : frontShare = r.d('front_share'),
+        traction = r.d('traction'),
+        powerYaw = r.d('power_yaw'),
+        handbrakeYaw = r.d('handbrake_yaw'),
+        countersteerGain = r.d('countersteer_gain'),
+        countersteerMaxInput = r.d('countersteer_max_input'),
+        uturnTime = r.d('uturn_time'),
+        donutYaw = r.d('donut_yaw'),
+        donutBoostYaw = r.d('donut_boost_yaw'),
+        donutThrottleHold = r.b('donut_throttle_hold');
+
+  /// fraction of the engine force on the front axle (along the front wheels)
+  double frontShare;
+
+  /// full throttle uses this fraction of an axle's grip (× its share of the force)
+  double traction;
+
+  /// rad/s² at handbrake_yaw_ref_mps with full throttle and full steer (wheelspin kicks the tail)
+  double powerYaw;
+
+  /// × handbrake_yaw
+  double handbrakeYaw;
+
+  /// replaces drive.countersteer_gain
+  double countersteerGain;
+
+  /// replaces drive.countersteer_max_input (1.0 = also at full lock)
+  double countersteerMaxInput;
+
+  /// × uturn.time_s
+  double uturnTime;
+
+  /// × donut.yaw_rad_s
+  double donutYaw;
+
+  /// replaces donut.boost_yaw
+  double donutBoostYaw;
+
+  /// boost keeps the donut going without the handbrake
+  bool donutThrottleHold;
+
+  Map<String, Object> toJson() => {
+        'front_share': frontShare,
+        'traction': traction,
+        'power_yaw': powerYaw,
+        'handbrake_yaw': handbrakeYaw,
+        'countersteer_gain': countersteerGain,
+        'countersteer_max_input': countersteerMaxInput,
+        'uturn_time': uturnTime,
+        'donut_yaw': donutYaw,
+        'donut_boost_yaw': donutBoostYaw,
+        'donut_throttle_hold': donutThrottleHold,
+      };
+}
+
+class TuningDriveDrivetrainFwd {
+  TuningDriveDrivetrainFwd._(_R r)
+      : frontShare = r.d('front_share'),
+        traction = r.d('traction'),
+        powerYaw = r.d('power_yaw'),
+        handbrakeYaw = r.d('handbrake_yaw'),
+        countersteerGain = r.d('countersteer_gain'),
+        countersteerMaxInput = r.d('countersteer_max_input'),
+        uturnTime = r.d('uturn_time'),
+        donutYaw = r.d('donut_yaw'),
+        donutBoostYaw = r.d('donut_boost_yaw'),
+        donutThrottleHold = r.b('donut_throttle_hold');
+
+  double frontShare;
+
+  double traction;
+
+  double powerYaw;
+
+  double handbrakeYaw;
+
+  double countersteerGain;
+
+  double countersteerMaxInput;
+
+  double uturnTime;
+
+  double donutYaw;
+
+  double donutBoostYaw;
+
+  bool donutThrottleHold;
+
+  Map<String, Object> toJson() => {
+        'front_share': frontShare,
+        'traction': traction,
+        'power_yaw': powerYaw,
+        'handbrake_yaw': handbrakeYaw,
+        'countersteer_gain': countersteerGain,
+        'countersteer_max_input': countersteerMaxInput,
+        'uturn_time': uturnTime,
+        'donut_yaw': donutYaw,
+        'donut_boost_yaw': donutBoostYaw,
+        'donut_throttle_hold': donutThrottleHold,
+      };
+}
+
+class TuningDriveDrivetrainAwd {
+  TuningDriveDrivetrainAwd._(_R r)
+      : frontShare = r.d('front_share'),
+        traction = r.d('traction'),
+        powerYaw = r.d('power_yaw'),
+        handbrakeYaw = r.d('handbrake_yaw'),
+        countersteerGain = r.d('countersteer_gain'),
+        countersteerMaxInput = r.d('countersteer_max_input'),
+        uturnTime = r.d('uturn_time'),
+        donutYaw = r.d('donut_yaw'),
+        donutBoostYaw = r.d('donut_boost_yaw'),
+        donutThrottleHold = r.b('donut_throttle_hold');
+
+  double frontShare;
+
+  double traction;
+
+  double powerYaw;
+
+  double handbrakeYaw;
+
+  double countersteerGain;
+
+  double countersteerMaxInput;
+
+  double uturnTime;
+
+  double donutYaw;
+
+  double donutBoostYaw;
+
+  bool donutThrottleHold;
+
+  Map<String, Object> toJson() => {
+        'front_share': frontShare,
+        'traction': traction,
+        'power_yaw': powerYaw,
+        'handbrake_yaw': handbrakeYaw,
+        'countersteer_gain': countersteerGain,
+        'countersteer_max_input': countersteerMaxInput,
+        'uturn_time': uturnTime,
+        'donut_yaw': donutYaw,
+        'donut_boost_yaw': donutBoostYaw,
+        'donut_throttle_hold': donutThrottleHold,
       };
 }
 

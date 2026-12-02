@@ -12,6 +12,7 @@
   "drift_bias": 0.4,
   "steer_speed": 5.7,
   "top_speed": 37.0,
+  "drivetrain": "fwd",
   "seats": 5,
   "tags": ["nyc", "tokyo", "moscow"],
   "price": 11000,

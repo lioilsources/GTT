@@ -22,6 +22,12 @@ export type MessageKey =
   | "boostHintKeys"
   | "uturnDone"
   | "donutDone"
+  | "drivetrainRwd"
+  | "drivetrainFwd"
+  | "drivetrainAwd"
+  | "drivetrainRwdHint"
+  | "drivetrainFwdHint"
+  | "drivetrainAwdHint"
   | "handbrakeButton"
   | "uturnHintA"
   | "uturnHintB"
@@ -1113,6 +1119,12 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     boostHintKeys: "Šipka nahoru / W = rychleji",
     uturnDone: "Otočka!",
     donutDone: "Donut!",
+    drivetrainRwd: "RWD",
+    drivetrainFwd: "FWD",
+    drivetrainAwd: "4×4",
+    drivetrainRwdHint: "Zadní náhon: plyn vyhodí záď, snadný drift i donut",
+    drivetrainFwdHint: "Přední náhon: klidný, pod plynem jede širší obloukem",
+    drivetrainAwdHint: "Pohon 4×4: neutrální a stabilní, ze smyku se srovná",
     handbrakeButton: "Ruční",
     uturnHintA: "Otočka: palec do strany a ťukni druhým prstem nebo Ruční",
     uturnHintB: "Otočka: drž stranu a ťukni Ruční",
@@ -2202,6 +2214,12 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     boostHintKeys: "Arrow up / W = faster",
     uturnDone: "U-turn!",
     donutDone: "Donut!",
+    drivetrainRwd: "RWD",
+    drivetrainFwd: "FWD",
+    drivetrainAwd: "4×4",
+    drivetrainRwdHint: "Rear-wheel drive: throttle kicks the tail out, easy drifts and donuts",
+    drivetrainFwdHint: "Front-wheel drive: steady, runs wide under throttle",
+    drivetrainAwdHint: "All-wheel drive: neutral and stable, grips out of a slide",
     handbrakeButton: "E-brake",
     uturnHintA: "U-turn: thumb to the side, tap a second finger or E-brake",
     uturnHintB: "U-turn: hold a side and tap E-brake",
