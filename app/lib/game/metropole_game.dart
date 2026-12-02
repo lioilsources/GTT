@@ -293,6 +293,10 @@ class MetropoleGame extends Game {
   Car? _uturnCar;
   int _uturnTurns = 0;
 
+  /// v5: the first full lap of a donut (specs/drive.md v5 "HUD"): the screen shows "Donut!".
+  void Function()? onDonut;
+  int _donutShown = 0;
+
   ui.Size _size = ui.Size.zero;
   double _hudTimer = 0;
   int _frames = 0;
@@ -492,9 +496,16 @@ class MetropoleGame extends Game {
       if (!identical(car, _uturnCar)) {
         _uturnCar = car;
         _uturnTurns = car.uturn.turns;
-      } else if (car.uturn.turns != _uturnTurns) {
-        _uturnTurns = car.uturn.turns;
-        onUturn?.call();
+        _donutShown = car.uturn.donuts;
+      } else {
+        if (car.uturn.turns != _uturnTurns) {
+          _uturnTurns = car.uturn.turns;
+          onUturn?.call();
+        }
+        if (car.uturn.lap >= 1 && car.uturn.donuts != _donutShown) {
+          _donutShown = car.uturn.donuts;
+          onDonut?.call();
+        }
       }
       final hint = boostHint;
       if (hint != null && pilot == null) {

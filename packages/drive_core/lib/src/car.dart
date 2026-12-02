@@ -279,7 +279,7 @@ class Car {
   /// 3b). Returns true when this step was a spin step (steps 2–5 are skipped).
   bool _uturnSpin(ControlInput input, double dt, double speedF, double vx, double vy, double fx, double fy) {
     final g = uturn, a = _uturnAct, u = t.uturn;
-    final spinning = g.phase == 'spin';
+    final spinning = g.phase == 'spin' || g.phase == 'donut';
     final dvx = vx - _uturnVx, dvy = vy - _uturnVy;
     a
       ..handbrake = input.handbrake
@@ -298,6 +298,17 @@ class Car {
       final k = u.keep * _uturnV0;
       body.linearVelocity = Vector2(fx * k, fy * k);
       body.angularVelocity = 0;
+    } else if (g.last == 'donut') {
+      _uturnRot = 0;
+    } else if (g.last == 'donutEnd') {
+      // v5: the car grips again and drives where it points.
+      final k = t.donut.exitMps;
+      body.linearVelocity = Vector2(fx * k, fy * k);
+      body.angularVelocity = 0;
+    }
+    if (g.phase == 'donut') {
+      _donutStep(input.boost, dt, fx, fy);
+      return true;
     }
     if (g.phase != 'spin') return false;
     final w = g.dir * math.min(math.pi / u.timeS, (math.pi - _uturnRot) / dt).toDouble();
@@ -320,6 +331,28 @@ class Car {
     braking = false;
     reversing = false;
     return true;
+  }
+
+  /// Donut (specs/drive.md v5 step 3c): the tail spins round a pivot at the front that creeps nose
+  /// first; the spin rate eases towards dir · yaw (× boost_yaw with boost).
+  void _donutStep(bool boost, double dt, double fx, double fy) {
+    final n = t.donut;
+    final w0 = body.angularVelocity;
+    final target = uturn.dir * n.yawRadS * (boost ? n.boostYaw : 1);
+    final w = w0 + (target - w0).clamp(-n.yawAccel * dt, n.yawAccel * dt);
+    _uturnRot += w.abs() * dt;
+    final vpx = fx * n.crawlMps, vpy = fy * n.crawlMps;
+    final d = n.pivot * halfLength;
+    _uturnVx = vpx + w * d * fy;
+    _uturnVy = vpy - w * d * fx;
+    body.linearVelocity = Vector2(_uturnVx, _uturnVy);
+    body.angularVelocity = w;
+    final lat = -vpx * fy + vpy * fx;
+    frontSlip = (lat + w * (axleOffset - d)).abs();
+    rearSlip = (lat + w * (-axleOffset - d)).abs();
+    accel = 0;
+    braking = false;
+    reversing = false;
   }
 
   /// Cancels lateral velocity at an axle up to its grip; returns the remaining slip (m/s).
