@@ -173,14 +173,11 @@ class MetropoleGame extends Game {
       data.source,
       tuning,
       onLoaded: (c) {
-        // Water, green and trees for drawing and the HUD park name (specs/nature.md).
-        if (c.data.nature case final n?) city.nature.add(n);
         drive.addChunk(c.data);
         fleet.addChunk(c.data);
         police.addChunk(c.data);
       },
       onUnloaded: (c) {
-        city.nature.remove(c.data.x, c.data.y);
         fleet.removeChunk(c.data);
         police.removeChunk(c.data);
         drive.removeChunk(c.data);
@@ -206,6 +203,8 @@ class MetropoleGame extends Game {
       ..on = city.terrain.enabled
       ..h = tuning.camera.topdown.heightM;
     mapRelief = renderer.relief;
+    // Fallen saplings are not drawn (specs/flow.md); DriveWorld fills city.nature.
+    renderer.treeHidden = drive.treeFallen;
     // Tracks are part of the city even with trams switched off (specs/trams.md).
     _applySkin();
     _tramsPainter = city.trams.isEmpty ? null : TramsPainter(city.trams, tuning.trams);
