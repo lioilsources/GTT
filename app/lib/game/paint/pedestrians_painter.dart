@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:drive_core/drive_core.dart';
 import 'package:flutter/painting.dart';
 import 'package:world_engine/world_engine.dart';
+import 'relief.dart';
 
 /// Draws pedestrians in world space (canvas already transformed to metres): shadow, shoulders
 /// across the walking direction in a shirt colour by id, head (specs/pedestrians.md "Kreslení").
@@ -12,7 +13,8 @@ void paintPedestrians(Canvas canvas, PedestrianWorld w) {
   const shirts = Tokens.colorPedestriansShirts;
   for (final o in w.peds) {
     canvas.save();
-    canvas.translate(o.x, o.y);
+    final (px, py) = mapRelief.onMap(o.x, o.y);
+    canvas.translate(px, py);
     canvas.rotate(o.heading);
     canvas.scale(r);
     p.color = const Color(Tokens.colorPedestriansShadow);

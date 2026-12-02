@@ -18,6 +18,7 @@ import 'paint/controls_painter.dart';
 import 'paint/pedestrians_painter.dart';
 import 'paint/police_painter.dart';
 import 'paint/props_painter.dart';
+import 'paint/relief.dart';
 import 'paint/traffic_painter.dart';
 import 'paint/trams_painter.dart';
 import '../ui/passport.dart' show passportCityOf;
@@ -113,6 +114,8 @@ class HudState {
     this.hopReady = false,
     this.flowButton = false,
     this.stuck10 = 0,
+    this.gradePct,
+    this.altitudeM,
   });
 
   final String street;
@@ -139,6 +142,11 @@ class HudState {
   /// The "Na silnici" button (specs/flow.md "Ručně") and the debug count `flowStuck10`.
   final bool flowButton;
   final int stuck10;
+
+  /// Relief HUD (specs/terrain.md): grade in % (null = under 2 % or a flat pack) and elevation in
+  /// metres (null = a flat pack).
+  final int? gradePct;
+  final int? altitudeM;
 }
 
 /// Context button next to a parked car or in the garage.
@@ -182,11 +190,17 @@ class MetropoleGame extends Game {
         sidewalkM: tuning.sidewalkWidthM,
         laneM: tuning.laneWidthM,
         crosswalks: crosswalksOn(tuning.style, city.id) ? CrosswalkParams.fromTuning(tuning) : null,
+        relief: city.terrain.enabled,
       ),
       streamer: streamer,
       tuning: tuning,
       textures: data.textures,
     );
+    // Relief from above (specs/terrain.md): the projection follows the ground under the car.
+    renderer.relief
+      ..on = city.terrain.enabled
+      ..h = tuning.camera.topdown.heightM;
+    mapRelief = renderer.relief;
     // Tracks are part of the city even with trams switched off (specs/trams.md).
     _applySkin();
     _tramsPainter = city.trams.isEmpty ? null : TramsPainter(city.trams, tuning.trams);
@@ -493,6 +507,7 @@ class MetropoleGame extends Game {
     if (!(cameraHook?.call(dt) ?? false)) {
       camera.follow(car.x, car.y, car.heading, car.speed, dt, tuning, reversing: car.forwardSpeed < -0.5);
     }
+    _followRelief(dt);
     // Streaming may finish loading chunks while paused.
     streamer.update(car.x, car.y, car.heading);
     if (!_size.isEmpty && !pause) {
@@ -515,7 +530,10 @@ class MetropoleGame extends Game {
       _hudTimer = 0;
       if (!pause) fleet.update();
       final edge = drive.layers.edge;
+      final (gradePct, altitudeM) = _reliefHud();
       hud.value = HudState(
+        gradePct: gradePct,
+        altitudeM: altitudeM,
         street: edge?.name ?? '',
         district: city.districtAt(car.x, car.y),
         speedMps: car.speed,
@@ -544,6 +562,55 @@ class MetropoleGame extends Game {
       _prepN = 0;
       if (pilot == null) passport.update(car.x, car.y, hud.value.district);
     }
+  }
+
+  double _reliefX = double.nan, _reliefY = double.nan;
+
+  /// Relief camera (specs/terrain.md): z_ref follows the ground under the car at rate 2/s (a
+  /// teleport snaps it); a short zoom-out (× 1.15 for 0.4 s) at an edge and on a hard landing,
+  /// which also shakes.
+  void _followRelief(double dt) {
+    final rel = renderer.relief;
+    if (!rel.on) return;
+    mapRelief = rel;
+    final car = drive.car, j = drive.jump;
+    final moved = !(((car.x - _reliefX).abs() + (car.y - _reliefY).abs()) < 60);
+    _reliefX = car.x;
+    _reliefY = car.y;
+    rel.follow(j.z - j.gap, dt, TerrainSpec.zRefRate, snap: moved);
+    double pulse(double t0) {
+      final a = (drive.time - t0) / TerrainSpec.zoomOutS;
+      return a >= 0 && a < 1 ? math.sin(math.pi * a) : 0;
+    }
+
+    camera.zoom = 1 + (TerrainSpec.zoomOut - 1) * math.max(pulse(drive.takeoffAt), pulse(drive.hardLandingAt));
+    final sh = drive.time - drive.hardLandingAt;
+    if (sh >= 0 && sh < TerrainSpec.shakeS) {
+      final amp = 0.8 * (1 - sh / TerrainSpec.shakeS);
+      final ms = DateTime.now().millisecondsSinceEpoch.toDouble();
+      camera
+        ..shakeX = amp * math.sin(ms * 0.09)
+        ..shakeY = amp * math.cos(ms * 0.11);
+    } else {
+      camera
+        ..shakeX = 0
+        ..shakeY = 0;
+    }
+  }
+
+  /// Relief HUD (specs/terrain.md): the grade along the direction of travel in % (rounded, only
+  /// above 2 %) and the elevation z0 + z / exaggeration; nulls in a flat pack.
+  (int?, int?) _reliefHud() {
+    final ter = city.terrain;
+    if (!ter.enabled) return (null, null);
+    final c = drive.car, v = c.body.linearVelocity;
+    final sp = v.length;
+    final dx = sp > 0.5 ? v.x / sp : math.cos(c.heading), dy = sp > 0.5 ? v.y / sp : math.sin(c.heading);
+    final grade = drive.gradX * dx + drive.gradY * dy;
+    return (
+      grade.abs() > TerrainSpec.hudMinGrade ? (grade * 100).round() : null,
+      ter.altitude(drive.jump.z - drive.jump.gap).round(),
+    );
   }
 
   bool _nearBorder() {
@@ -634,7 +701,21 @@ class MetropoleGame extends Game {
             if (anim > 0) c.restore();
           }
         } else if (layer == 0) {
-          paintHopShadow(c, car, lift, shadow: shadow);
+          if (drive.hop.airborne) {
+            paintHopShadow(c, car, lift, shadow: shadow);
+          } else {
+            final gap = drive.jump.gap, pal = renderer.palette;
+            final sl = math.sqrt(pal.sunX * pal.sunX + pal.sunY * pal.sunY);
+            paintHopShadow(
+              c,
+              car,
+              lift,
+              shadow: shadow,
+              scale: shadowScale(gap),
+              dx: sl > 1e-6 ? -pal.sunX / sl * gap : 0,
+              dy: sl > 1e-6 ? -pal.sunY / sl * gap : 0,
+            );
+          }
         } else if (layer == 1) {
           // In the air above everything on the ground, buildings included (specs/hop.md).
           paintCar(c, car, night: night, lift: lift, look: look);
@@ -651,7 +732,14 @@ class MetropoleGame extends Game {
   /// Lift and roll of the car while it hops (specs/hop.md "Kreslení"), null on the ground.
   CarLift? _hopLift() {
     final h = drive.hop, t = tuning.hop;
-    if (!h.airborne) return null;
+    if (!h.airborne) {
+      // A jump off a terrain edge (specs/terrain.md "Skok"): the car rises by the gap over the
+      // ground; its shadow stays below, shrinks and slides away from the sun.
+      final gap = drive.jump.gap;
+      if (!renderer.relief.on || gap < 0.05) return null;
+      final car = drive.car;
+      return carLift(car.x, car.y, camera.x, camera.y, gap, 0, tuning);
+    }
     final car = drive.car;
     final roll = 2 * math.pi * t.flips * h.t / t.airS;
     return carLift(car.x, car.y, camera.x, camera.y, hopArc(h.t, t.airS, t.heightM), roll, tuning);

@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/foundation.dart';
 import 'package:shared_gen/citypack_pb.dart';
 import 'package:shared_gen/shared_gen.dart';
@@ -8,16 +6,22 @@ import 'chunk.dart';
 import 'chunk_window.dart';
 import 'citypack.dart';
 import 'model.dart';
+import 'relief_mesh.dart';
 import 'style_geometry.dart';
 
 class LoadedChunk {
-  LoadedChunk(this.data, {this.hidden = const {}})
-    : ground = {
-        for (final g in data.ground) g.kind: ui.Vertices.raw(ui.VertexMode.triangles, g.xy, indices: g.indices),
-      };
+  LoadedChunk(this.data, {this.hidden = const {}, this.chunkM = 256}) {
+    final x0 = data.x * chunkM, y0 = data.y * chunkM, step = chunkM / (terrainN - 1);
+    for (final g in data.ground) {
+      ground[g.kind] = ReliefMesh(g.xy, gridHeights(g.xy, data.terrain, x0, y0, step), g.indices);
+    }
+  }
 
   final ChunkData data;
-  final Map<GroundKind, ui.Vertices> ground;
+
+  /// Side of a chunk (m), for the terrain grid of [data].
+  final double chunkM;
+  final Map<GroundKind, ReliefMesh> ground = {};
 
   /// Buildings a landmark roof plan stands in for (specs/models.md): `Chunk.buildings` indices.
   /// They are not drawn and cast no shadow; [ChunkData.buildings] keeps them for collisions.
@@ -28,25 +32,39 @@ class LoadedChunk {
 
   int get key => City.chunkKey(data.x, data.y);
 
-  List<ui.Vertices>? _shadows;
+  /// Hillshade overlay (specs/terrain.md), null in a flat pack; built on first use.
+  ShadeOverlay? get shade {
+    if (!_shadeBuilt) {
+      _shadeBuilt = true;
+      _shade = ShadeOverlay.of(data, chunkM);
+    }
+    return _shade;
+  }
+
+  ShadeOverlay? _shade;
+  bool _shadeBuilt = false;
+
+  List<ReliefMesh>? _shadows;
   (double, double, double, double)? _shadowKey;
 
   /// Cast shadows of this chunk's buildings (specs/style.md v2), built on first use and kept
-  /// until the parameters change; may reach into neighbouring chunks.
-  List<ui.Vertices> shadows({required double dirX, required double dirY, required double ratio, required double maxM}) {
+  /// until the parameters change; may reach into neighbouring chunks. Heights from this chunk's
+  /// terrain grid (clamped at its edges).
+  List<ReliefMesh> shadows({required double dirX, required double dirY, required double ratio, required double maxM}) {
     final k = (dirX, dirY, ratio, maxM);
     final cached = _shadows;
     if (cached != null && _shadowKey == k) return cached;
     _disposeShadows();
     _shadowKey = k;
+    final x0 = data.x * chunkM, y0 = data.y * chunkM, step = chunkM / (terrainN - 1);
     return _shadows = [
       for (final m in buildShadowMeshes(data.buildings.where(shows), dirX: dirX, dirY: dirY, ratio: ratio, maxM: maxM))
-        ui.Vertices.raw(ui.VertexMode.triangles, m.xy, indices: m.indices),
+        ReliefMesh(m.xy, gridHeights(m.xy, data.terrain, x0, y0, step), m.indices),
     ];
   }
 
   void _disposeShadows() {
-    for (final v in _shadows ?? const <ui.Vertices>[]) {
+    for (final v in _shadows ?? const <ReliefMesh>[]) {
       v.dispose();
     }
     _shadows = null;
@@ -56,6 +74,7 @@ class LoadedChunk {
     for (final v in ground.values) {
       v.dispose();
     }
+    _shade?.dispose();
     _disposeShadows();
   }
 }
@@ -123,7 +142,7 @@ class ChunkStreamer {
       final bytes = await source.read(chunkPath(cx, cy));
       final data = await compute(prepareChunk, bytes, debugLabel: 'chunk $cx,$cy');
       if (_disposed || loaded.containsKey(key)) return;
-      final c = LoadedChunk(data, hidden: hiddenIn(key));
+      final c = LoadedChunk(data, hidden: hiddenIn(key), chunkM: city.chunkM);
       loaded[key] = c;
       _failedAt.remove(key);
       onLoaded?.call(c);

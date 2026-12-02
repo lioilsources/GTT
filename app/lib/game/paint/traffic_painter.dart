@@ -5,6 +5,7 @@ import 'package:shared_gen/shared_gen.dart';
 
 import 'car_shape.dart' show carWheels;
 import 'car_sprites.dart';
+import 'relief.dart';
 
 final _p = Paint();
 final _bodies = [for (final c in Tokens.colorTrafficBodies) Color(c)];
@@ -33,8 +34,9 @@ void paintTraffic(
     // Patrols are drawn by police_painter.dart.
     if (c.layer != layer || c.police) continue;
     final hl = c.halfLength, hw = c.halfWidth;
+    final (px, py) = mapRelief.onMap(c.x, c.y, c.layer);
     canvas.save();
-    canvas.translate(c.x, c.y);
+    canvas.translate(px, py);
     canvas.rotate(c.heading);
     _p.color = shadow;
     canvas.drawRRect(
@@ -86,26 +88,27 @@ void addTrafficSprite(
   required bool braking,
 }) {
   final hl = c.halfLength, hw = c.halfWidth;
+  final (px, py) = mapRelief.onMap(c.x, c.y, c.layer);
   final along = 2 * hl * carSpriteCanvas, across = 2 * hw * carSpriteCanvas;
   final h = sprite.height;
   final w = (h * across / along).round();
   final k = along / h;
   final kWheel = tuning.carScale / carSpritePxPerM;
   for (final (fx, sy) in carWheels('sedan', hl, hw, hl * tuning.drive.axleOffset)) {
-    b.addWheel(sprite, c.x, c.y, c.heading, fx, sy, 0, kWheel, null);
+    b.addWheel(sprite, px, py, c.heading, fx, sy, 0, kWheel, null);
   }
-  b.addBody(carSprites.body(sprite, paint, outW: w, outH: h), c.x, c.y, c.heading, k);
+  b.addBody(carSprites.body(sprite, paint, outW: w, outH: h), px, py, c.heading, k);
   final lights = sprite.lights;
   if (lights != null) {
     // The lights layer has the source width: scale it across like the body.
     if (night || braking) {
-      b.addLights(carSprites.lightsFor(sprite, w, h), c.x, c.y, c.heading, k, rearOnly: !night);
+      b.addLights(carSprites.lightsFor(sprite, w, h), px, py, c.heading, k, rearOnly: !night);
     }
     return;
   }
   b.over((canvas) {
     canvas.save();
-    canvas.translate(c.x, c.y);
+    canvas.translate(px, py);
     canvas.rotate(c.heading);
     _p.color = night ? const Color(Tokens.colorCarHeadlightNight) : const Color(Tokens.colorCarHeadlightDay);
     canvas.drawRect(Rect.fromLTRB(hl * 0.9, hw * 0.5, hl, hw * 0.85), _p);
@@ -126,7 +129,8 @@ void paintTrafficLights(Canvas canvas, Traffic traffic, double x, double y, doub
     final p = ap[a];
     final dx = p.x - x, dy = p.y - y;
     if (dx * dx + dy * dy > r2) continue;
-    final o = Offset(p.x, p.y);
+    final (ox, oy) = mapRelief.onMap(p.x, p.y);
+    final o = Offset(ox, oy);
     _p.color = const Color(Tokens.colorTrafficLightHousing);
     canvas.drawCircle(o, s * 1.45, _p);
     _p.color = _lights[traffic.light(a)];
