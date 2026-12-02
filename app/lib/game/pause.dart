@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 /// separate arrival card: arriving at a spot opens the minigame ([minigame]) straight away.
 /// [booth] = the offer card of a ringing booth (specs/booths.md); [travel] = the metro card and the
 /// line card of a move (specs/travel.md); [photo] = the Camera framing mode (specs/photo.md);
-/// [shop] = the shop and bar cards (specs/shops.md).
+/// [shop] = the shop and bar cards (specs/shops.md); [intro] = the first run card (specs/firstrun.md).
 enum GameOverlay {
   phone,
   garage,
@@ -22,6 +22,7 @@ enum GameOverlay {
   travel,
   photo,
   shop,
+  intro,
 }
 
 /// The pure rule: the game is paused while at least one overlay is open.
