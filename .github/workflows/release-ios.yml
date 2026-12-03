@@ -46,6 +46,10 @@ jobs:
             echo "GOCACHE=$CACHE/go-build"
             echo "GOENV=off"
             echo "GOTOOLCHAIN=local"
+            # Same for npm and pip: the user's ~/.npmrc / pip.conf point their caches at an external
+            # volume the runner service hangs on (npm ci sat 80 min on M2).
+            echo "npm_config_cache=$CACHE/npm"
+            echo "PIP_CACHE_DIR=$CACHE/pip"
           } >> "$GITHUB_ENV"
 
       # App Store Connect rejects anything built with a beta Xcode, so stop here
