@@ -36,6 +36,7 @@ dá po minutách jízdy přesně stejnou polohu. Trasa: 42nd St od řeky k řece
   snímku s načteným okolím auta.
 - `memory_mb`: web `performance.memory.usedJSHeapSize` (jen Chrome), aplikace RSS procesu; jinak chybí.
 - Teplotu a úbytek baterie měří Ol1n ručně (10 minut, opakované jízdy).
+- `route` = `id` projeté trasy (D1 `midtown-42nd`, další trasy své `id`), `respawns` z autopilota.
 
 ## Další trasy (v2)
 Soubor `content/bench/<city>-<id>.json` (stejné schéma, `id` = `<id>`, `city` = `<city>`) je ověřovací

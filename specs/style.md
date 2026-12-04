@@ -126,6 +126,10 @@ ve v3 ne) a **střech běžných budov** (ne památek, střešních plánů mode
 
 ## Hraniční případy
 - Noc: paleta, risograf, vržené stíny i zebry vypnuté, `color.world.night`.
+- Šikmé pohledy (Za autem, Kokpit, `specs/camera.md`): paleta, světlé střechy s atikou, vržené
+  stíny, zebry i risograf platí stejně jako shora (W kreslí tytéž sítě, F je staví do 3D scény).
+  Stín leží na terénu pod budovou, ne na mostech. Risograf smí F kreslit přes celý 3D obraz bez HUD
+  (3D obraz má auta ve stejné textuře, viz „Risograf“).
 - Výkon: stíny a zebry přidají trojúhelníky, ne průchody; 60 fps na referenčních telefonech platí
   dál. Rozdělení budov na části (`building_part`) s `minHeight > 0` stín nevrhá.
 - Ladicí přepínač schématu ovládání (`settings.scheme`) skin nemění.
