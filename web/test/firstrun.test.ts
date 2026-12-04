@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { INTRO_KEY, rememberIntro, shouldShowIntro, type IntroStore } from '../src/firstrun/intro';
-import { LoadProgress, ProgressSource } from '../src/firstrun/progress';
+import { LoadProgress, PROGRESS_FILES, ProgressSource } from '../src/firstrun/progress';
 import { pausingOverlays } from '../src/pause';
 
 const memStore = (): IntroStore & { m: Map<string, string> } => {
@@ -79,5 +79,36 @@ describe('download progress (specs/firstrun.md)', () => {
     const src = new ProgressSource('x/', p, fake);
     expect(await src.read('graph.pb')).toEqual(body);
     expect(p.percent).toBe(99);
+  });
+  it('counts only the five pack files and the announced preload chunks', async () => {
+    expect([...PROGRESS_FILES]).toEqual(['manifest.pb', 'graph.pb', 'landmarks.pb', 'spots.pb', 'trams.pb']);
+    const sizes: Record<string, number> = { 'graph.pb': 100, 'models.pb': 900, 'ferries.pb': 900, 'chunks/0_0.pb': 100, 'chunks/5_5.pb': 900 };
+    const fake = (async (url: string) => {
+      const n = sizes[url.slice(2)]!;
+      return new Response(new Uint8Array(n), { headers: { 'content-length': String(n) } });
+    }) as unknown as typeof fetch;
+    const seen: number[] = [];
+    const p = new LoadProgress((x) => seen.push(x));
+    const src = new ProgressSource('x/', p, fake);
+    p.announce('chunks/0_0.pb', 100);
+    expect((await src.read('graph.pb')).length).toBe(100);
+    // Not counted: the reads come back whole but leave the percent alone.
+    expect((await src.read('models.pb')).length).toBe(900);
+    expect((await src.read('ferries.pb')).length).toBe(900);
+    expect((await src.read('chunks/5_5.pb')).length).toBe(900);
+    expect(p.percent).toBe(49);
+    await src.read('chunks/0_0.pb');
+    expect(p.percent).toBe(99);
+    expect(seen.at(-1)).toBe(99);
+  });
+  it('a load error stops the percent so the error text stays', async () => {
+    const seen: number[] = [];
+    const p = new LoadProgress((x) => seen.push(x));
+    p.started('graph.pb', 100);
+    p.received(30);
+    p.stop(); // main().catch
+    p.received(70);
+    expect(seen).toEqual([29]);
+    expect(p.counts('graph.pb')).toBe(false);
   });
 });

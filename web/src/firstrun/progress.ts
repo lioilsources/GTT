@@ -1,5 +1,8 @@
 import type { PackSource } from '../world/citypack';
 
+/** Pack files read before the first frame that count (specs/firstrun.md); chunks join by announce. */
+export const PROGRESS_FILES: readonly string[] = ['manifest.pb', 'graph.pb', 'landmarks.pb', 'spots.pb', 'trams.pb'];
+
 /**
  * Download progress before the first frame (specs/firstrun.md "Postup stahování"): bytes read from
  * the pack over the sum of Content-Length of the responses seen so far plus chunk sizes announced
@@ -22,6 +25,11 @@ export class LoadProgress {
     this.emit();
   }
 
+  /** Whether a read of [path] counts: the five pack files and the announced preload chunks. */
+  counts(path: string): boolean {
+    return !this.stopped && (PROGRESS_FILES.includes(path) || this.announced.has(path));
+  }
+
   /** A response arrived; its Content-Length (null = unknown) joins the total unless announced. */
   started(path: string, length: number | null): void {
     if (length === null || this.announced.has(path)) return;
@@ -35,7 +43,7 @@ export class LoadProgress {
     this.emit();
   }
 
-  /** After the first frame: later reads (streaming) no longer touch the loading text. */
+  /** After the first frame or a load error: later reads no longer touch the loading text. */
   stop(): void {
     this.stopped = true;
   }
@@ -66,6 +74,8 @@ export class ProgressSource implements PackSource {
   async read(path: string): Promise<Uint8Array> {
     const res = await this.fetchFn(this.root + path);
     if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+    // Other reads (models.pb, ferries.pb, the rest of the window, streaming) do not count.
+    if (!this.progress.counts(path)) return new Uint8Array(await res.arrayBuffer());
     const len = Number.parseInt(res.headers.get('content-length') ?? '', 10);
     this.progress.started(path, Number.isFinite(len) && len >= 0 ? len : null);
     if (!res.body) {

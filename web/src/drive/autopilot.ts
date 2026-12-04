@@ -1,3 +1,4 @@
+import type { BenchResult } from '../gen/schema';
 import type { Tuning } from '../gen/tuning';
 import type { ControlInput } from './controls';
 import type { DriveWorld } from './driveWorld';
@@ -64,4 +65,34 @@ export function frameStats(ms: number[]): { fpsAvg: number; p50: number; p99: nu
   const pick = (q: number): number => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]!;
   const p99 = pick(0.99);
   return { fpsAvg: (ms.length * 1000) / total, p50: pick(0.5), p99, fps1Low: 1000 / p99 };
+}
+
+const round = (v: number, d: number): number => Math.round(v * 10 ** d) / 10 ** d;
+
+/**
+ * The web result of a finished run (specs/bench.md "Měření"): `route` is the id of the driven route,
+ * frame numbers from the post-warm-up frame times, memory only where the browser reports it.
+ */
+export function benchResult(o: {
+  route: string; device: string; renderer: string; durationS: number; frameMs: number[];
+  firstFrameMs: number; heapBytes: number | null; respawns: number; date: string;
+}): BenchResult {
+  const st = frameStats(o.frameMs);
+  return {
+    client: 'web',
+    route: o.route,
+    device: o.device,
+    renderer: o.renderer,
+    completed: true,
+    duration_s: round(o.durationS, 1),
+    frames: o.frameMs.length,
+    fps_avg: round(st.fpsAvg, 1),
+    fps_1low: round(st.fps1Low, 1),
+    frame_ms_p50: round(st.p50, 2),
+    frame_ms_p99: round(st.p99, 2),
+    first_frame_ms: Math.round(o.firstFrameMs),
+    ...(o.heapBytes !== null ? { memory_mb: round(o.heapBytes / 1e6, 0) } : {}),
+    respawns: o.respawns,
+    date: o.date,
+  };
 }
