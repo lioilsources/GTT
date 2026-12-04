@@ -479,3 +479,28 @@ p90 kolísá mezi běhy víc než mezi limity (Rudé 8: +11 a +3 %, limit 3: +11
 šumu (p50 ±1 %). Staroměstské v 430 × 860 drží SwiftShader u stropu 100 ms (p50 95 / 95 / 99 / 100),
 proto menší okno. p99 je saturované (SwiftShader drží snímek u stropu 100 ms) – rozpočet p99 +10 %
 ověří Ol1n na telefonech (`plans/verify.yaml` M7-H6, `?debug` na Rudém a Staroměstském náměstí).
+
+## H7 – plný model ve F (specs/models.md v9, 2026-12-04)
+
+F kreslí modely v pohledech za autem a z kokpitu přes Flutter GPU (T4) stejně jako W: části z
+`models.pb` dekóduje čistá část `world_engine` (`modelTriangles`, port W `modelTris`), tři sítě
+(okenní stěny s fasádou budov, kámen s lomenými okny, střechy se spárami) s hloubkou a
+zprůhledněním jako budovy, barvy rolí s přepisy měst, noc. Výběr `max_full` 8 s hysterezí; budovy
+z `replaces` mají ve 3D vlastní síť a stojí, jen když model kreslený není. Shoda s W: počty
+trojúhelníků po sítích a součet výšek vrcholů u 12 památek v 5 městech
+(`packages/world_engine/test/models3d_test.dart`).
+
+Čas snímku (macOS profile, M-series, okno 800 × 600, auto stojí, modely zapnuté / vypnuté
+přepínáním `max_full` 8 ↔ 0, mediány oken po 240 snímcích, ms):
+
+| místo | pohled | modelů | celkem p50 | celkem p99 | trojúhelníky |
+|---|---|---|---|---|---|
+| Praha, Křižovnické nám. (Hrad, Karlův most, Klementinum …) | za autem | 6 / 0 | 2,24 / 2,13 | 4,81 / 4,22 | 53,0k / 46,4k |
+| Praha | kokpit | 6 / 0 | 1,70 / 1,72 | 2,31 / 4,13 | 47,5k / 40,7k |
+| Moskva, Rudé nám. | za autem | 3 / 0 | 2,04 / 1,98 | 2,70 / 2,56 | 59,3k / 59,1k |
+| Moskva | kokpit | 3 / 0 | 1,83 / 1,86 | 2,92 / 2,57 | 52,6k / 52,3k |
+| Istanbul, Sultanahmet | za autem | 2 / 0 | 2,18 / 2,15 | 3,13 / 2,77 | 38,2k / 34,2k |
+| Istanbul | kokpit | 2 / 0 | 2,21 / 2,19 | 5,93 / 3,61 | 37,6k / 33,6k |
+
+Rozpočet 120 Hz (8,3 ms) drží; LOD ani nižší `max_full` ve F nejsou potřeba. Telefony ověří Ol1n
+(`plans/verify.yaml` M7-H7).
