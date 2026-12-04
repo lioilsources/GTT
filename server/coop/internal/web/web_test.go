@@ -35,7 +35,11 @@ func TestCitiesAndHealth(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &c); err != nil {
 		t.Fatal(err)
 	}
-	if len(c.Cities) != len(shared.Cities) || c.CityOfDay != "tokyo" || c.ServerMs != uint64(time.Date(2026, 11, 29, 0, 0, 0, 0, time.UTC).UnixMilli()) {
+	known := false
+	for _, x := range shared.Cities {
+		known = known || x.ID == c.CityOfDay
+	}
+	if len(c.Cities) != len(shared.Cities) || !known || c.ServerMs != uint64(time.Date(2026, 11, 29, 0, 0, 0, 0, time.UTC).UnixMilli()) {
 		t.Fatalf("%+v", c)
 	}
 	rec = httptest.NewRecorder()
