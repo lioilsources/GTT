@@ -200,7 +200,8 @@ items:
   - {id: M4-S4, milestone: M4, name: "grafika Tokia: pohlednice, textury, suvenýry (L40S)", size: M, status: "čeká na Ol1na",
      started: 2026-11-23T02:23, done: 2026-11-25T23:45, commit: 1f47091, evidence: "assets/postcards/tokyo 25 pohlednic, assets/cities/tokyo textury, style check (7b7c742), fotomísta a 3 suvenýry (1f47091), portréty NPC (5941338), přibalení ve F s testem složek (282cf67); posoudit grafiku na Ol1novi"}
   - {id: M4-S5, milestone: M4, name: "místní vozidla Tokia", size: M, status: todo}
-  - {id: M4-S6, milestone: M4, name: "tři místní minihry Tokia", size: L, status: todo}
+  - {id: M4-S6, milestone: M4, name: "tři místní minihry Tokia", size: L, status: "čeká na Ol1na", started: 2026-12-04T14:40, done: 2026-12-04T15:40,
+     evidence: "Daruma otoši (flick, celočíselný model rány a houpání), Kendama (rhythm, miska/hrot), Šógi (board, minišógi 5×5 s vysazováním): PR #484 (spec v1, tuning, i18n, tokeny, spoty), #489 (W), #490 (F), shared done (vektory 7+7+5 nahrané webem, F shodně); parita F-109/F-110/F-111 obě done; spoty Nakamise Toy Stall, Ueno Park Fountain, Jinbōchō Shōgi Salon v balíčku abb963a8320e; na Ol1novi: výběr her a obtížnost"}
   - {id: M4-S7, milestone: M4, name: "tokijské skity a pas", size: M, status: todo}
   - {id: M4-A1, milestone: M4, name: "citypack validate tokyo projde", size: S, status: hotovo,
      started: 2026-11-23T00:25, done: 2026-11-23T00:46, commit: 1f1c69d, evidence: "run/bin/citypack validate tokyo: validate ok (balíček e9d119a89a37, 9,4 MB < 40 MB)"}
@@ -374,7 +375,7 @@ items:
   - {id: M9-A4, milestone: M9, name: "matice parity pro rozsah M9 zelená", size: M, status: hotovo, started: 2026-12-04T01:15, done: 2026-12-04T05:30, evidence: "parity.yaml: F-100 až F-105 a F-038 (travel v2) flutter i web done; metro parity report green"}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 2803, passing: 2803, measured: 2026-12-04T14:28}   # metro progress --tests
+  tests: {total: 2877, passing: 2877, measured: 2026-12-04T15:20}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}

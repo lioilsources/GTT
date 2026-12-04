@@ -933,8 +933,8 @@
   spec: specs/minigames/daruma.md@1
   vectors: vectors/daruma.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-110
   name: "Kendama (Tokyo local, engine rhythm, miska a hrot)"
@@ -942,8 +942,8 @@
   spec: specs/minigames/kendama.md@1
   vectors: vectors/kendama.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-111
   name: "Šógi (Tokyo local, engine board, minišógi 5×5 s vysazováním)"
@@ -951,5 +951,5 @@
   spec: specs/minigames/shogi.md@1
   vectors: vectors/shogi.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
