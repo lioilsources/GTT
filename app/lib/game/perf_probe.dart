@@ -29,6 +29,9 @@ const spawnBridge = bool.fromEnvironment('SPAWN_BRIDGE');
 const spawnLandmark = String.fromEnvironment('SPAWN_LANDMARK');
 const spawnDist = int.fromEnvironment('SPAWN_DIST', defaultValue: 60);
 
+/// With [spawnLandmark]: the road point nearest `SPAWN_AT` = "x,y" (m) instead, still facing it.
+const spawnAt = String.fromEnvironment('SPAWN_AT');
+
 /// Overrides `models.max_full` (specs/models.md), −1 = as tuned; 0 = no model in full (baseline).
 const modelsMax = int.fromEnvironment('MODELS_MAX', defaultValue: -1);
 
@@ -147,13 +150,16 @@ void _spawnAtLandmark(MetropoleGame game, String id) {
     return;
   }
   final lx = lm.x / 10, ly = lm.y / 10;
+  final at = spawnAt.split(',').map(double.tryParse).toList();
+  final near = at.length == 2 && at[0] != null && at[1] != null;
+  final qx = near ? at[0]! : lx, qy = near ? at[1]! : ly;
   var bx = 0.0, by = 0.0, bd = double.infinity;
   for (final e in game.city.graph.edges) {
     if (e.bridge || e.tunnel || e.stairs) continue;
     for (var i = 0; i + 1 < e.pts.length; i += 2) {
-      final dx = e.pts[i] - lx, dy = e.pts[i + 1] - ly;
+      final dx = e.pts[i] - qx, dy = e.pts[i + 1] - qy;
       final d = math.sqrt(dx * dx + dy * dy);
-      if (d < spawnDist || d >= bd) continue;
+      if ((!near && d < spawnDist) || d >= bd) continue;
       bd = d;
       bx = e.pts[i];
       by = e.pts[i + 1];
