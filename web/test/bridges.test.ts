@@ -159,10 +159,7 @@ export const BRIDGES: Record<string, Bridge[]> = {
     { label: 'Queensboro Bridge lower', pick: (e) => e.name === 'Ed Koch Queensboro Bridge Lower Level' },
   ],
   istanbul: [
-    // The 2.4 km deck is one edge from the Asian ground (layer 0) up to the European viaduct
-    // (layer 1); hugging its railing at 25 m/s the car leaves the deck (60 steps, gap 9 m), the
-    // crossings in both directions hold. Open in plans/M9_ISTANBUL.md.
-    { label: 'Bosphorus Bridge', pick: (e) => e.name === '15 Temmuz Şehitler Köprüsü' && e.bridge, noRail: 'railing of the 0→1 deck edge' },
+    { label: 'Bosphorus Bridge', pick: (e) => e.name === '15 Temmuz Şehitler Köprüsü' && e.bridge },
     { label: 'Galata Bridge', pick: (e) => e.name === 'Galata Köprüsü' },
     { label: 'Atatürk Bridge', pick: (e) => /^Atatürk (Bridge|Köprüsü)$/.test(e.name) },
   ],
@@ -639,14 +636,8 @@ async function runRoute(city: City, r: Route): Promise<CrossResult> {
   return drive(d, r, 25, 0, null);
 }
 
-/**
- * Known short drops, counted as "not across" instead of "off the deck": Istanbul's Haydarpaşa
- * overpass over the railway yard is a layer-0 deck at ~20 % (terrain ×2, grade pins relaxed);
- * uphill at 25 m/s the car leaves it for 2.1 m at the crest (M9, plans/M9_ISTANBUL.md).
- */
-const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
-  istanbul: [{ label: /^Haydarpaşa Köprüsü /, rev: true }],
-};
+/** Known short drops, counted as "not across" instead of "off the deck" (none at the moment). */
+const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {};
 const known = (id: string, label: string, rev: boolean): boolean => (KNOWN[id] ?? []).some((k) => k.rev === rev && k.label.test(label));
 
 describe.skipIf(ALL.length === 0)('L-S11: bank to bank over every bridge of every pack', () => {

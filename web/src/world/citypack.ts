@@ -2,6 +2,7 @@ import { fromBinary, type DescMessage, type MessageShape } from '@bufbuild/proto
 
 import {
   ChunkSchema,
+  FerryRoutesSchema,
   GraphSchema,
   LandmarksSchema,
   LodSchema,
@@ -9,6 +10,7 @@ import {
   SpotsSchema,
   TramGraphSchema,
   type Chunk,
+  type FerryRoutes,
   type Graph,
   type Landmarks,
   type Lod,
@@ -37,6 +39,8 @@ export const decodeGraph = (gz: Uint8Array): Promise<Graph> => decode(GraphSchem
 export const decodeLandmarks = (gz: Uint8Array): Promise<Landmarks> => decode(LandmarksSchema, gz);
 export const decodeSpots = (gz: Uint8Array): Promise<Spots> => decode(SpotsSchema, gz);
 export const decodeTrams = (gz: Uint8Array): Promise<TramGraph> => decode(TramGraphSchema, gz);
+/** ferries.pb (citypack v7, specs/nature.md v2 "Lodě"): ferry routes for the ships. */
+export const decodeFerries = (gz: Uint8Array): Promise<FerryRoutes> => decode(FerryRoutesSchema, gz);
 export const decodeChunk = (gz: Uint8Array): Promise<Chunk> => decode(ChunkSchema, gz);
 /** lod/{x}_{y}.pb (citypack v4): the far ring; the phone map takes its water and green masses. */
 export const decodeLod = (gz: Uint8Array): Promise<Lod> => decode(LodSchema, gz);
