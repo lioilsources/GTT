@@ -77,6 +77,9 @@ class Scene3D {
   final _lods = <int, _LodGpu>{};
   final _trees = <Tree>[];
   final _dynamic = Mesh3(8192, 24576);
+  // Ship hull and deck outlines (specs/nature.md v2 "Lodě"), built once.
+  late final Float64List _hull = shipHull(t.nature.ships.lengthM, t.nature.ships.beamM);
+  late final Float64List _deck = insetOutline(_hull, 1);
   final _treeMesh = Mesh3(8192, 24576);
   GpuMesh? _models;
   Palette? _modelsPal;
@@ -425,7 +428,7 @@ class Scene3D {
     }
   }
 
-  /// Cars, trams, pedestrians and the player's car (not in the cockpit) as boxes.
+  /// Cars, trams, ships, pedestrians and the player's car (not in the cockpit) as boxes.
   void _buildDynamic(Palette pal, {required bool cockpit, required bool inTunnel}) {
     final m = _dynamic..clear();
     final car = game.drive.car;
@@ -476,6 +479,19 @@ class Scene3D {
         m.box(c.x, c.y, z + 0.3, c.heading, hl, hw, 2.6, const ui.Color(Tokens.colorTramsBody), sunX: ux, sunY: uy);
         m.box(c.x, c.y, z + 1.6, c.heading, hl * 0.97, hw * 1.01, 0.8, const ui.Color(Tokens.colorTramsWindow),
             sunX: ux, sunY: uy, topLight: 0.8);
+      }
+    }
+    final ships = game.ships;
+    if (ships != null && !inTunnel) {
+      // Hull hull_height_m above the water level, the deck on it, the cabin cabin_height_m tall.
+      final st = t.nature.ships;
+      for (var k = 0; k < ships.count; k++) {
+        final s = ships[k];
+        m.prism(s.x, s.y, s.z, s.heading, _hull, st.hullHeightM, const ui.Color(Tokens.colorShipHull), sunX: ux, sunY: uy);
+        m.prism(s.x, s.y, s.z + st.hullHeightM, s.heading, _deck, 0.05, const ui.Color(Tokens.colorShipDeck),
+            sunX: ux, sunY: uy);
+        m.box(s.x, s.y, s.z + st.hullHeightM, s.heading, st.cabinLengthM / 2, st.cabinBeamM / 2, st.cabinHeightM,
+            const ui.Color(Tokens.colorShipCabin), sunX: ux, sunY: uy);
       }
     }
     if (!inTunnel) {

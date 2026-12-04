@@ -43,6 +43,11 @@ final bridges = <String, List<(String, bool Function(RoadEdge))>>{
     ('Queensboro Bridge upper', (e) => e.name == 'Ed Koch Queensboro Bridge Upper Level'),
     ('Queensboro Bridge lower', (e) => e.name == 'Ed Koch Queensboro Bridge Lower Level'),
   ],
+  'istanbul': [
+    ('Bosphorus Bridge', (e) => e.name == '15 Temmuz Şehitler Köprüsü' && e.bridge),
+    ('Galata Bridge', (e) => e.name == 'Galata Köprüsü'),
+    ('Atatürk Bridge', (e) => RegExp(r'^Atatürk (Bridge|Köprüsü)$').hasMatch(e.name)),
+  ],
 };
 
 class Route {
@@ -221,12 +226,23 @@ Future<void> loadAround(DriveWorld d, City city, PackSource src, Route r, {doubl
   }
 }
 
-({bool finished, int rescues, bool crossed, int deckLost, double maxGap}) drive(DriveWorld d, Route r, double speed, double off) {
+typedef CrossResult = ({bool finished, int rescues, int falls, int treeHits, bool crossed, int deckLost, double maxGap});
+
+/// Drives [r] from where the car is, a lane [off] metres right of the axis; on the bridge chain
+/// [railOff] (null = the lane) and for 25 m in the middle 2 m through the railing (it holds).
+CrossResult drive(DriveWorld d, Route r, double speed, double off, [double? railOff]) {
   final b = d.tuning.bench, len = r.length;
   final path = RoutePath(Float64List.fromList(r.pts), 1);
   var s = r.project(d.car.x, d.car.y, 0, len);
-  var rescues = 0, deckLost = 0, crossed = false, maxGap = 0.0;
+  var rescues = 0, falls = 0, treeHits = 0, deckLost = 0, crossed = false, maxGap = 0.0;
   bool inWindow() => s > r.s0 - 60 && s < r.s1 + 60;
+  final mid = (r.s0 + r.s1) / 2;
+  double offAt(double q) {
+    // The railing is there where the deck is (the car on a structure layer), not at the ramp foot.
+    if (railOff == null || q < r.s0 + 20 || q > r.s1 - 20 || d.car.layer == 0) return off;
+    return q > mid && q < mid + 25 ? railOff + 2 : railOff;
+  }
+
   d.onRescue = (_) {
     if (inWindow()) rescues++;
   };
@@ -234,7 +250,7 @@ Future<void> loadAround(DriveWorld d, City city, PackSource src, Route r, {doubl
     final car = d.car;
     s = r.project(car.x, car.y, s - 30, s + 60);
     final q = s + b.lookaheadM + b.lookaheadPerMps * car.speed;
-    final tg = r.at(q, off);
+    final tg = r.at(q, offAt(q));
     var e = math.atan2(tg.y - car.y, tg.x - car.x) - car.heading;
     while (e > math.pi) {
       e -= 2 * math.pi;
@@ -257,7 +273,12 @@ Future<void> loadAround(DriveWorld d, City city, PackSource src, Route r, {doubl
   var t = 0.0;
   final limit = len / (speed * 0.5) + 10;
   while (t < limit && s < len - 15) {
+    final f0 = d.water.falls, h0 = d.trees.hits;
     d.update(1 / 60);
+    if (inWindow()) {
+      falls += d.water.falls - f0;
+      treeHits += d.trees.hits - h0;
+    }
     t += 1 / 60;
     if (s >= r.s1) crossed = true;
     final h = d.layers.hit;
@@ -270,7 +291,15 @@ Future<void> loadAround(DriveWorld d, City city, PackSource src, Route r, {doubl
   }
   d.beforeStep = null;
   d.onRescue = null;
-  return (finished: s >= len - 15, rescues: rescues, crossed: crossed, deckLost: deckLost, maxGap: maxGap);
+  return (
+    finished: s >= len - 15,
+    rescues: rescues,
+    falls: falls,
+    treeHits: treeHits,
+    crossed: crossed,
+    deckLost: deckLost,
+    maxGap: maxGap,
+  );
 }
 
 ({double x, double y, double dir}) startAt(City city, Route r, double off) {
@@ -302,41 +331,66 @@ void main() {
       setUpAll(() async {
         if (have) city = await City.load(src);
       });
+      // One crossing in direction [rev] from the ground approach; a deck ending at the pack edge
+      // is driven up the other way first and back after a U-turn, as a player would.
+      Future<(CrossResult, double)> cross(String label, bool Function(RoadEdge) pick, bool rev, [double? railOff]) async {
+        final c = city!;
+        expect(c.terrain.enabled, isTrue, reason: 'the bundled packs carry heights');
+        final fwd = buildRoute(c, label, pick), back = fwd.reversed();
+        final p0 = back.at(0, 0);
+        final h0 = c.graph.nearest(p0.x, p0.y, maxDist: 15);
+        back.startsOnGround = h0 != null && !isStructure(h0.edge);
+        final r = rev ? back : fwd, other = rev ? fwd : back;
+        final d = DriveWorld(city: c, spec: sedan, tuning: tuningAt());
+        await loadAround(d, c, src, fwd);
+        if (!r.startsOnGround) {
+          // Up the other way first, then a U-turn at the end of the deck.
+          final p = startAt(c, other, 2);
+          d.spawn(p.x, p.y, p.dir);
+          final up = drive(d, other, speed, 2);
+          expect(up.finished, isTrue, reason: '$label: way up for the U-turn');
+          final body = d.car.body;
+          body.linearVelocity = Vector2.zero();
+          body.setTransform(body.position.clone(), Rot.fromAngle(body.angle + math.pi));
+        } else {
+          final p = startAt(c, r, 2);
+          d.spawn(p.x, p.y, p.dir);
+          final v0 = math.min(speed, 15.0);
+          d.car.body.linearVelocity = Vector2(math.cos(p.dir) * v0, math.sin(p.dir) * v0);
+        }
+        final res = drive(d, r, speed, 2, railOff);
+        final clear = d.tuning.terrain.pipeline.bridgeMinClearM;
+        d.dispose();
+        return (res, clear);
+      }
+
       for (final (label, pick) in bridges[id]!) {
         for (final rev in [false, true]) {
           test('$label ${rev ? 'back' : 'there'} at $speed m/s', () async {
-            final c = city!;
-            expect(c.terrain.enabled, isTrue, reason: 'the bundled packs carry heights');
-            final fwd = buildRoute(c, label, pick), back = fwd.reversed();
-            final p0 = back.at(0, 0);
-            final h0 = c.graph.nearest(p0.x, p0.y, maxDist: 15);
-            back.startsOnGround = h0 != null && !isStructure(h0.edge);
-            final r = rev ? back : fwd, other = rev ? fwd : back;
-            final d = DriveWorld(city: c, spec: sedan, tuning: tuningAt());
-            await loadAround(d, c, src, fwd);
-            if (!r.startsOnGround) {
-              // Up the other way first, then a U-turn at the end of the deck.
-              final p = startAt(c, other, 2);
-              d.spawn(p.x, p.y, p.dir);
-              final up = drive(d, other, speed, 2);
-              expect(up.finished, isTrue, reason: '$label: way up for the U-turn');
-              final body = d.car.body;
-              body.linearVelocity = Vector2.zero();
-              body.setTransform(body.position.clone(), Rot.fromAngle(body.angle + math.pi));
-            } else {
-              final p = startAt(c, r, 2);
-              d.spawn(p.x, p.y, p.dir);
-              final v0 = math.min(speed, 15.0);
-              d.car.body.linearVelocity = Vector2(math.cos(p.dir) * v0, math.sin(p.dir) * v0);
-            }
-            final res = drive(d, r, speed, 2);
-            d.dispose();
+            final (res, clear) = await cross(label, pick, rev);
             expect(res.finished, isTrue, reason: '$label $res');
             expect(res.rescues, 0, reason: '$label $res');
+            expect(res.falls, 0, reason: '$label $res');
+            expect(res.treeHits, 0, reason: '$label $res');
             expect(res.deckLost, 0, reason: '$label $res');
-            expect(res.maxGap, lessThan(d.tuning.terrain.pipeline.bridgeMinClearM), reason: '$label $res');
+            expect(res.maxGap, lessThan(clear), reason: '$label $res');
           }, skip: have ? false : 'no build/packs/$id', timeout: const Timeout(Duration(minutes: 2)));
         }
+        // Along the railing (web/test/bridges.test.ts): the body edge at the rail of the narrowest
+        // structure edge of the chain, 2 m through it for 25 m in the middle.
+        test('$label along the railing', () async {
+          final route = buildRoute(city!, label, pick);
+          var w = double.infinity;
+          for (final ei in route.chain) {
+            final e = city!.graph.edges[ei];
+            if (isStructure(e)) w = math.min(w, e.width);
+          }
+          final (res, clear) = await cross(label, pick, false, w / 2 - 2);
+          expect(res.falls, 0, reason: '$label $res');
+          expect(res.treeHits, 0, reason: '$label $res');
+          expect(res.deckLost, 0, reason: '$label $res');
+          expect(res.maxGap, lessThan(clear), reason: '$label $res');
+        }, skip: have ? false : 'no build/packs/$id', timeout: const Timeout(Duration(minutes: 2)));
       }
     });
   }

@@ -21,6 +21,7 @@ import 'paint/nature_labels.dart';
 import 'paint/props_painter.dart';
 import 'paint/relief.dart';
 import 'paint/traffic_painter.dart';
+import 'paint/ships_painter.dart';
 import 'paint/trams_painter.dart';
 import '../phone/map_nature.dart';
 import '../ui/passport.dart' show passportCityOf;
@@ -248,6 +249,11 @@ class MetropoleGame extends Game {
   late final ChunkStreamer streamer;
   late final WorldRenderer renderer;
   late final TramsPainter? _tramsPainter;
+
+  /// Ships on the ferry routes (specs/nature.md v2 "Lodě"); null without `ferries.pb`.
+  late final Ships? ships = city.ferries.isEmpty ? null : Ships(city.ferries, tuning.nature.ships);
+  late final ShipsPainter _shipsPainter = ShipsPainter(tuning.nature.ships);
+  late final void Function(ui.Canvas)? _drawShips = ships == null ? null : (c) => _shipsPainter.paint(c, ships!);
   final camera = CameraRig();
   late ControlScheme scheme;
   final hud = ValueNotifier<HudState>(const HudState());
@@ -738,6 +744,7 @@ class MetropoleGame extends Game {
   @override
   void render(ui.Canvas canvas) {
     if (_size.isEmpty) return;
+    ships?.update(drive.time, drive.car.x, drive.car.y);
     final s3 = scene3d;
     if (view3dOn && s3 != null && s3.render(canvas, _size, cockpit: _view == CameraView.cockpit, dt: _lastDt)) {
       _paintOverlays(canvas);
@@ -752,6 +759,7 @@ class MetropoleGame extends Game {
       _size,
       camera,
       playerLayer: car.layer,
+      drawOnWater: _drawShips,
       drawDynamic: (c, layer) {
         final r = camera.visibleRadius(_size, tuning);
         _tramsPainter?.paintTracks(c, layer, camera.x, camera.y, r);
