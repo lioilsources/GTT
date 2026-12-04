@@ -10,6 +10,7 @@ import 'package:world_engine/world_engine.dart' show extrusionScale;
 import 'car_shape.dart';
 import 'car_sprites.dart';
 import 'relief.dart';
+import 'night_lights.dart';
 
 /// How a car in a hop is drawn (specs/hop.md "Kreslení"): centre lifted towards the viewer,
 /// size [scale] (like an extruded height), and [flip] = cos of the roll angle (1 upright, −1 upside
@@ -246,13 +247,13 @@ void _paintShape(
     p.color = shadow;
     canvas.drawRRect(rr(shape.first, hw * 0.5), p);
   }
-  if (cone && !micro) {
-    final path = Path()
-      ..moveTo(hl, hw * 0.6)
-      ..lineTo(hl + 14 * hw, hw * 4)
-      ..lineTo(hl + 14 * hw, -hw * 4)
-      ..lineTo(hl, -hw * 0.6)
-      ..close();
+  if (coneShows(night: cone, lights: !micro, lifted: false)) {
+    final c = headlightCone(hl, hw);
+    final path = Path()..moveTo(c[0].$1, c[0].$2);
+    for (final (x, y) in c.skip(1)) {
+      path.lineTo(x, y);
+    }
+    path.close();
     p.color = const Color(Tokens.colorCarHeadlightCone);
     canvas.drawPath(path, p);
   }
