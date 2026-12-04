@@ -105,6 +105,20 @@ const centreCard = (page: Page): Promise<string | null> =>
     return el?.closest('.feed-card')?.textContent ?? null;
   });
 
+/** A vertical line of swipe px on the feed whose both ends are off every button. */
+const swipeStart = (page: Page, swipe: number): Promise<{ x: number; top: number; bottom: number }> =>
+  page.evaluate((px) => {
+    const f = document.querySelector('.feed')!.getBoundingClientRect();
+    for (let fx = 0.5; fx > 0.05; fx -= 0.1) {
+      const x = f.left + f.width * fx;
+      for (let y = f.top + f.height * 0.85; y - px > f.top + 8; y -= 8) {
+        // Inline (no helper): tsx would wrap a named function in __name, unknown in the page.
+        if (!document.elementFromPoint(x, y)?.closest('button') && !document.elementFromPoint(x, y - px)?.closest('button')) return { x, top: y - px, bottom: y };
+      }
+    }
+    return { x: f.left + 8, top: f.top + 8, bottom: f.top + 8 + px };
+  }, swipe);
+
 async function runProfile(browser: Browser, base: string, p: Profile): Promise<Record<string, unknown>> {
   const ctx: BrowserContext = await browser.newContext({
     viewport: { width: p.width, height: p.height },
@@ -141,23 +155,15 @@ async function runProfile(browser: Browser, base: string, p: Profile): Promise<R
     await page.waitForTimeout(400);
     const first = await centreCard(page);
     check(first !== null, 'no feed card in the middle of the feed');
-    // Start the swipe on the card, not on its buttons (a touch on a button is not a swipe).
-    const { cx, top, bottom } = await page.evaluate((swipe) => {
-      const f = document.querySelector('.feed')!.getBoundingClientRect();
-      for (let fx = 0.5; fx > 0.05; fx -= 0.1) {
-        const x = f.left + f.width * fx;
-        for (let y = f.top + f.height * 0.85; y - swipe > f.top + 8; y -= 8) {
-          // Inline (no helper): tsx would wrap a named function in __name, unknown in the page.
-          if (!document.elementFromPoint(x, y)?.closest('button') && !document.elementFromPoint(x, y - swipe)?.closest('button')) return { cx: x, top: y - swipe, bottom: y };
-        }
-      }
-      return { cx: f.left + 8, top: f.top + 8, bottom: f.top + 8 + swipe };
-    }, s.swipePx);
-    await drag(cdp, cx, bottom, -s.swipePx, 0);
+    // Start the swipe on the card, not on its buttons (a touch on a button is not a swipe); the
+    // swipe down starts on the second card, whose buttons may sit elsewhere.
+    const up = await swipeStart(page, s.swipePx);
+    await drag(cdp, up.x, up.bottom, -s.swipePx, 0);
     await page.waitForTimeout(tuning.phone.feedSnapMs + 400);
     const second = await centreCard(page);
     check(second !== null && second !== first, `swipe up kept the card (${first} → ${second})`);
-    await drag(cdp, cx, top, s.swipePx, 0);
+    const down = await swipeStart(page, s.swipePx);
+    await drag(cdp, down.x, down.top, s.swipePx, 0);
     await page.waitForTimeout(tuning.phone.feedSnapMs + 400);
     const back = await centreCard(page);
     check(back === first, `swipe down did not return (${first} → ${second} → ${back})`);
