@@ -246,3 +246,7 @@ flutter:
     - assets/shared/assets/cars/sedan_ceylan/
     - assets/shared/assets/cars/taxi_ceylan/
     - assets/shared/assets/cars/van_dolmus/
+    - assets/shared/assets/cars/mini_momiji/
+    - assets/shared/assets/cars/taxi_kumo/
+    - assets/shared/assets/cars/van_kotori/
+    - assets/shared/assets/cars/micro_suzume/
