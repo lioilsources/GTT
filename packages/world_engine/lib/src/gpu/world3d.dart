@@ -76,7 +76,9 @@ class World3D {
         maps.gray[SurfaceKind.sidewalk],
         maps.gray[SurfaceKind.roof],
       );
-      final mips = _ctx.doesSupportManuallyMippedTextures ? mipChainRgba(rgba, n) : [rgba];
+      var mips = _ctx.doesSupportManuallyMippedTextures ? mipChainRgba(rgba, n) : [rgba];
+      final most = gpu.Texture.fullMipCount(n, n);
+      if (mips.length > most) mips = mips.sublist(0, most);
       final tex = _ctx.createTexture(gpu.StorageMode.hostVisible, n, n,
           enableRenderTargetUsage: false, mipLevelCount: mips.length);
       for (var l = 0; l < mips.length; l++) {

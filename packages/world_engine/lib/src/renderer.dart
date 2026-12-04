@@ -420,10 +420,20 @@ class WorldRenderer {
       if (p == RoadPass.crosswalks && palette.night) continue;
       final color = passColor(p, palette);
       final kind = passSurface(p);
-      final paint = (kind == null ? null : _surfacePaint(p, kind, color)) ?? (_paint..color = color);
+      final sp = kind == null ? null : _surfacePaint(p, kind, null);
+      if (sp != null) {
+        // The colour in the vertices times the texture (ReliefMesh.tinted).
+        final argb = color.toARGB32();
+        for (final k in keys) {
+          final v = roads.chunk(k)?[p];
+          if (v != null) canvas.drawVertices(v.tinted(relief, argb), ui.BlendMode.modulate, sp);
+        }
+        continue;
+      }
+      _paint.color = color;
       for (final k in keys) {
         final v = roads.chunk(k)?[p];
-        if (v != null) canvas.drawVertices(v.of(relief), ui.BlendMode.dst, paint);
+        if (v != null) canvas.drawVertices(v.of(relief), ui.BlendMode.dst, _paint);
       }
     }
   }

@@ -46,11 +46,46 @@ class ReliefMesh {
     );
   }
 
+  Int32List? _tint;
+  int? _tintArgb;
+  int _tintFrame = -2;
+  ui.Vertices? _tinted;
+  Float32List? _tintBuf;
+
+  /// The vertices for this frame of [r] in one colour [argb], with the world position as texture
+  /// coordinates: drawn with BlendMode.modulate under a surface texture (specs/style.md v3), the
+  /// colour times the texture. (Impeller drops a paint's colour filter on textured vertices, so
+  /// the colour rides in the vertices.)
+  ui.Vertices tinted(Relief r, int argb) {
+    final frame = r.on ? r.frame : -1;
+    final t = _tinted;
+    if (t != null && _tintArgb == argb && _tintFrame == frame) return t;
+    t?.dispose();
+    final c = _tint ??= Int32List(vertexCount);
+    if (_tintArgb != argb) c.fillRange(0, c.length, argb);
+    _tintArgb = argb;
+    _tintFrame = frame;
+    var pos = xy;
+    if (r.on) {
+      pos = _tintBuf ??= Float32List(xy.length);
+      r.project(xy, z, pos);
+    }
+    return _tinted = ui.Vertices.raw(
+      ui.VertexMode.triangles,
+      pos,
+      textureCoordinates: xy,
+      colors: c,
+      indices: indices,
+    );
+  }
+
   void dispose() {
     _flat?.dispose();
     _proj?.dispose();
+    _tinted?.dispose();
     _flat = null;
     _proj = null;
+    _tinted = null;
   }
 }
 

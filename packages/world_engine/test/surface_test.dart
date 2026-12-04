@@ -158,21 +158,23 @@ void main() {
     final maps = SurfaceMaps(4, {SurfaceKind.road: g});
     await maps.prebake(SurfaceKind.road, 0.5);
     final img = maps.baked(SurfaceKind.road, 0.5)!;
-    final paint = SurfacePaints().of('road', img, 4, const ui.Color(0xFF808080))
+    final paint = SurfacePaints().of('road', img, 4, null)
       ..filterQuality = ui.FilterQuality.none
       ..shader = ui.ImageShader(img, ui.TileMode.repeated, ui.TileMode.repeated, surfaceMatrix(4, 4));
     final rec = ui.PictureRecorder();
     final c = ui.Canvas(rec);
-    // World metres scaled ×4 onto pixels; 8 m = two tiles.
+    // World metres scaled ×4 onto pixels; 8 m = two tiles; the colour rides in the vertices.
     c.scale(4);
     final xy = Float32List.fromList([0, 0, 8, 0, 8, 4, 0, 4]);
-    final v = ui.Vertices.raw(ui.VertexMode.triangles, xy, indices: Uint16List.fromList([0, 1, 2, 0, 2, 3]));
-    c.drawVertices(v, ui.BlendMode.dst, paint);
+    final mesh = ReliefMesh(xy, Float32List(4), Uint16List.fromList([0, 1, 2, 0, 2, 3]), worldUv: true);
+    c.drawVertices(mesh.tinted(Relief(), 0xFF808080), ui.BlendMode.modulate, paint);
     // The same quad projected elsewhere keeps its world texture coordinates.
     c.translate(0, 4);
     final moved = ui.Vertices.raw(ui.VertexMode.triangles, Float32List.fromList([1, 0, 9, 0, 9, 4, 1, 4]),
-        textureCoordinates: xy, indices: Uint16List.fromList([0, 1, 2, 0, 2, 3]));
-    c.drawVertices(moved, ui.BlendMode.dst, paint);
+        textureCoordinates: xy,
+        colors: Int32List.fromList(List.filled(4, 0xFF808080)),
+        indices: Uint16List.fromList([0, 1, 2, 0, 2, 3]));
+    c.drawVertices(moved, ui.BlendMode.modulate, paint);
     final out = await rec.endRecording().toImage(40, 32);
     final px = await rgba(out);
     int at(int x, int y) => px[4 * (y * 40 + x)];

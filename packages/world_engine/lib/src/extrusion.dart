@@ -295,7 +295,9 @@ class BuildingBatcher {
         indices: Uint16List.sublistView(_idx, 0, _ni),
       );
       canvas.saveLayer(ui.Rect.fromLTRB(x0, y0, x1, y1), _multiply);
-      canvas.drawVertices(r, ui.BlendMode.dst, rp);
+      // src, not dst: Impeller fails on dst with an image shader, texture coordinates and no
+      // vertex colours.
+      canvas.drawVertices(r, ui.BlendMode.src, rp);
       canvas.restore();
       r.dispose();
       drawCalls++;
