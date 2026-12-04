@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana right after she beat the player at dice in Kahvehane Kumkapı, over çay in tulip glasses.
+id: dana_minigame_lose_3
+character: dana
+context: minigame_lose
+city: istanbul
+beats:
+  - npc:
+      en: "That's the game. I keep a running table in my head: what's left, what can still come up. Dice are just a spreadsheet that rolls."
+      cs: "A je dohráno. V hlavě si vedu průběžnou tabulku: co zbývá a co ještě může padnout. Kostky jsou jen tabulka, která se kutálí."
+    replies:
+      flirt:
+        en: "I'd lose to you again just to watch you count."
+        cs: "Klidně s tebou prohraju znovu. Jen kvůli tomu, jak počítáš."
+      joke:
+        en: "My spreadsheet just says 'hope'."
+        cs: "V mojí tabulce stojí jen „doufat“."
+      dry:
+        en: "Good game. You played the odds well."
+        cs: "Dobrá hra. Pravděpodobnost ti šla."
+    reactions:
+      flirt:
+        en: "Watching doesn't improve your odds. But it's flattering."
+        cs: "Koukání ti šance nezlepší. Ale lichotí to."
+      joke:
+        en: "Hope is a column. It's always zero."
+        cs: "Doufat je sloupec. Vždycky v něm je nula."
+      dry:
+        en: "The odds played themselves. I just didn't argue with them."
+        cs: "Pravděpodobnost hrála sama. Já se s ní jen nehádala."
+  - npc:
+      en: "The waiter keeps refilling the tulip glasses without asking. Fourth çay. I haven't tracked it. That's new for me."
+      cs: "Číšník nám pořád bez ptaní dolévá skleničky jako tulipány. Čtvrtý čaj. Nepočítala jsem to. To je u mě novinka."
+    replies:
+      flirt:
+        en: "Maybe you're starting to relax. With me."
+        cs: "Možná se začínáš uvolňovat. Se mnou."
+      joke:
+        en: "Someone has to track it. I'll count sugar cubes."
+        cs: "Někdo to sledovat musí. Já budu počítat kostky cukru."
+      dry:
+        en: "It's good çay. No need to count."
+        cs: "Je to dobrý čaj. Není co počítat."
+    reactions:
+      flirt:
+        en: "Relaxing. Don't put that in writing."
+        cs: "Uvolňuju. Nedávej to písemně."
+      joke:
+        en: "You're at six. I counted. Old habits."
+        cs: "Ty jsi na šesti. Počítala jsem. Starý zvyk."
+      dry:
+        en: "No need. Fine. Number four, unrecorded."
+        cs: "Není co. Dobře. Číslo čtyři, nezapsané."
+  - npc:
+      en: "Your last roll. Only a six would win, and you went all in anyway. One in six. I'd never approve that budget."
+      cs: "Tvůj poslední hod. Na výhru to chtělo šestku, a stejně hod naplno. Jedna ku šesti. Takový rozpočet bych nikdy neschválila."
+    replies:
+      flirt:
+        en: "Some risks are worth it. Like sitting at your table."
+        cs: "Některá rizika stojí za to. Třeba sednout si k tvému stolu."
+      joke:
+        en: "That wasn't a budget. That was a dream."
+        cs: "To nebyl rozpočet. To byl sen."
+      dry:
+        en: "It was the only way to win."
+        cs: "Jinak se vyhrát nedalo."
+    reactions:
+      flirt:
+        en: "Sitting here was low risk. Losing here was guaranteed."
+        cs: "Sednout si sem bylo nízké riziko. Prohra tady byla jistá."
+      joke:
+        en: "Dreams don't get funding. Not in my department."
+        cs: "Sny peníze nedostanou. Ne v mém oddělení."
+      dry:
+        en: "True. Bold, but true. I'll give you that."
+        cs: "Pravda. Odvážné, ale pravda. To ti uznávám."
+  - npc:
+      en: "The old men at the next table nodded at me. I think that means I passed. Higher than my last performance review."
+      cs: "Pánové od vedlejšího stolu na mě kývli. Myslím, že to znamená, že jsem prošla. Lepší než moje poslední hodnocení."
+    replies:
+      flirt:
+        en: "I'd nod at you too. Twice."
+        cs: "Ode mě máš kývnutí taky. Dvakrát."
+      joke:
+        en: "Ask them to be on your next review."
+        cs: "Pozvi je na své příští hodnocení."
+      dry:
+        en: "That's a serious compliment here."
+        cs: "To je tady vážný kompliment."
+    reactions:
+      flirt:
+        en: "Two nods. Noted. Don't overdo it."
+        cs: "Dvě kývnutí. Beru na vědomí. Nepřežeň to."
+      joke:
+        en: "They'd be stricter than my boss. And more fair."
+        cs: "Byli by přísnější než můj šéf. A spravedlivější."
+      dry:
+        en: "I know. I'm keeping it."
+        cs: "Já vím. Nechám si ho."
+  - npc:
+      en: "Rematch next week? Same table, same çay. I'll even give you a head start: you roll first."
+      cs: "Odveta příští týden? Stejný stůl, stejný čaj. Dám ti i náskok: házíš první."
+    replies:
+      flirt:
+        en: "I'll come for the company. The dice are a bonus."
+        cs: "Přijdu kvůli společnosti. Kostky jsou bonus."
+      joke:
+        en: "I'll bring a calculator. And luck."
+        cs: "Vezmu kalkulačku. A štěstí."
+      dry:
+        en: "Deal. Next week."
+        cs: "Platí. Příští týden."
+    reactions:
+      flirt:
+        en: "Bonus dice. I'll put that in the invite. Bye."
+        cs: "Kostky jako bonus. Dám to do pozvánky. Ahoj."
+      joke:
+        en: "Bring the luck. The calculator is mine. Bye."
+        cs: "Štěstí si vezmi. Kalkulačka je moje. Ahoj."
+      dry:
+        en: "Next week. I'll send a calendar invite. Of course."
+        cs: "Příští týden. Pošlu pozvánku do kalendáře. Samozřejmě."

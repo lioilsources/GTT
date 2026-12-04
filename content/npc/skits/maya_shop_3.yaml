@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya in Çini Atölyesi near Sultanahmet, choosing a painted tile as a backdrop for her content and asking the player which pattern is more her.
+id: maya_shop_3
+character: maya
+context: shop
+city: istanbul
+beats:
+  - npc:
+      en: "Help. I need a tile for my backdrop. Blue tulips or the red pomegranates? Which one is more me?"
+      cs: "Pomoc. Potřebuju kachlík jako pozadí. Modré tulipány, nebo červená granátová jablka? Co je víc já?"
+    replies:
+      flirt:
+        en: "The tulips. Delicate, but they stand out. Like you."
+        cs: "Tulipány. Jemné, ale vyniknou. Jako ty."
+      joke:
+        en: "The pomegranates. Full of seeds, like your schedule."
+        cs: "Granátová jablka. Plná zrníček jako tvůj diář."
+      dry:
+        en: "Blue goes with more outfits."
+        cs: "Modrá se hodí k víc outfitům."
+    reactions:
+      flirt:
+        en: "Okay, that was a good line. Writing it down."
+        cs: "Dobře, tohle byla dobrá hláška. Zapisuju si ji."
+      joke:
+        en: "Rude. Accurate, but rude."
+        cs: "Drzé. Přesné, ale drzé."
+      dry:
+        en: "Practical. My stylist would hug you."
+        cs: "Praktické. Moje stylistka by tě objala."
+  - npc:
+      en: "The lady here paints every single one by hand. Look at the brush lines. I'm scared to even breathe near them."
+      cs: "Paní tady každý maluje ručně. Koukni na ty tahy štětcem. Bojím se vedle nich i dýchat."
+    replies:
+      flirt:
+        en: "Breathe. I'll catch anything you drop."
+        cs: "Dýchej. Cokoli upustíš, chytím."
+      joke:
+        en: "Hold your breath for the reel. Drama."
+        cs: "Zadrž dech kvůli reelsu. Drama."
+      dry:
+        en: "Hands in pockets. Safest."
+        cs: "Ruce do kapes. Nejbezpečnější."
+    reactions:
+      flirt:
+        en: "Big promise in a room full of ceramics."
+        cs: "Velký slib v místnosti plné keramiky."
+      joke:
+        en: "Then I faint into a shelf. Viral, but expensive."
+        cs: "A pak omdlím do regálu. Virální, ale drahé."
+      dry:
+        en: "Hands in pockets. Fine. Very elegant."
+        cs: "Ruce do kapes. Fajn. Hrozně elegantní."
+  - npc:
+      en: "Quick test. Hold the tulips next to my face. Now the pomegranates. Honest answer."
+      cs: "Rychlý test. Podrž tulipány vedle mého obličeje. Teď jablka. Upřímně."
+    replies:
+      flirt:
+        en: "Honestly? Your face wins either way."
+        cs: "Upřímně? Tvůj obličej vyhraje tak jako tak."
+      joke:
+        en: "The pomegranates are blushing. They know."
+        cs: "Granátová jablka se červenají. Vědí to."
+      dry:
+        en: "Tulips. The red fights with your lipstick."
+        cs: "Tulipány. Ta červená se pere s tvojí rtěnkou."
+    reactions:
+      flirt:
+        en: "That's not an answer. But I'll take it."
+        cs: "To není odpověď. Ale beru."
+      joke:
+        en: "Ha! Even the tiles have feelings here."
+        cs: "Cha! Tady mají city i kachlíky."
+      dry:
+        en: "Oh no. You're right. Tulips it is."
+        cs: "Ale ne. Máš pravdu. Tak tulipány."
+  - npc:
+      en: "She says it needs a day to dry the glaze. Can I get it on my way to the ferry tomorrow? Do you think it'll survive the bag?"
+      cs: "Říká, že glazura potřebuje den, aby zaschla. Vyzvednu si ho zítra cestou na trajekt? Myslíš, že v tašce přežije?"
+    replies:
+      flirt:
+        en: "Carry it like a love letter."
+        cs: "Nes ho jako milostný dopis."
+      joke:
+        en: "Give it its own seat on the vapur."
+        cs: "Kup mu na vapuru vlastní sedadlo."
+      dry:
+        en: "Ask her to wrap it twice."
+        cs: "Řekni jí, ať ho zabalí dvakrát."
+    reactions:
+      flirt:
+        en: "A love letter made of clay. That's my next caption."
+        cs: "Milostný dopis z hlíny. To je můj příští popisek."
+      joke:
+        en: "Window seat, obviously. He likes the view."
+        cs: "U okna, jasně. Má rád výhled."
+      dry:
+        en: "Twice. Good. Bubble wrap is my love language."
+        cs: "Dvakrát. Dobře. Bublinková fólie je můj jazyk lásky."
+  - npc:
+      en: "Done. Blue tulips, paid, picking it up tomorrow. You're officially my tile consultant."
+      cs: "Hotovo. Modré tulipány, zaplacené, zítra vyzvednu. Od teď mi oficiálně radíš s kachlíky."
+    replies:
+      flirt:
+        en: "Then I expect to see it in every post."
+        cs: "Tak čekám, že ho uvidím v každém příspěvku."
+      joke:
+        en: "My fee is one simit. Non-negotiable."
+        cs: "Můj honorář je jeden simit. Nesmlouvám."
+      dry:
+        en: "Good choice. See you around."
+        cs: "Dobrá volba. Tak zase."
+    reactions:
+      flirt:
+        en: "Every post? Okay, maybe every second one. Bye!"
+        cs: "V každém? Dobře, možná v každém druhém. Ahoj!"
+      joke:
+        en: "One simit, sesame side up. Deal. Bye!"
+        cs: "Jeden simit, sezamem nahoru. Platí. Ahoj!"
+      dry:
+        en: "See you. Try not to break anything on the way out."
+        cs: "Ahoj. Zkus cestou ven nic nerozbít."

@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris at Meyhane Lale off İstiklal with a novel and meze, asking the player how the book should end. Nobody drives after drinking.
+id: iris_bar_2
+character: iris
+context: bar
+city: istanbul
+beats:
+  - npc:
+      en: "Oh, hi. Sit, the chair's free. I'm on page three hundred, surrounded by little meze plates. Every time I turn a page, a new one appears."
+      cs: "Á, ahoj. Sedni si, židle je volná. Jsem na straně tři sta, obklopená talířky s meze. Pokaždé, když otočím stránku, objeví se nový."
+    replies:
+      flirt:
+        en: "Then keep reading. I'll stay for the plates. And you."
+        cs: "Tak čti dál. Zůstanu kvůli talířkům. A kvůli tobě."
+      joke:
+        en: "Turn faster. We could feed the whole street."
+        cs: "Otáčej rychleji. Nakrmíme celou ulici."
+      dry:
+        en: "Thanks. What's good here?"
+        cs: "Díky. Co je tu dobré?"
+    reactions:
+      flirt:
+        en: "In that order? I'll pretend I didn't hear the order."
+        cs: "V tomhle pořadí? Budu dělat, že jsem pořadí neslyšela."
+      joke:
+        en: "Then I'd finish the book in an hour and need a bigger table."
+        cs: "Pak bych knížku dočetla za hodinu a potřebovala větší stůl."
+      dry:
+        en: "The white cheese with melon. And the eggplant. Trust me."
+        cs: "Bílý sýr s melounem. A lilek. Věř mi."
+  - npc:
+      en: "Hear that bell? The old red tram on İstiklal. It rings right when someone in my book says goodbye. Twice now. I think it's reading over my shoulder."
+      cs: "Slyšíš ten zvonek? Stará červená tramvaj na İstiklalu. Zazvoní vždycky, když se v mé knížce někdo loučí. Už podruhé. Asi mi čte přes rameno."
+    replies:
+      flirt:
+        en: "Let's hope it doesn't ring for us."
+        cs: "Doufejme, že pro nás nezazvoní."
+      joke:
+        en: "Spoiler alert, courtesy of the tram."
+        cs: "Pozor, spoiler. S pozdravem tramvaj."
+      dry:
+        en: "It runs every few minutes. Coincidence."
+        cs: "Jezdí každých pár minut. Náhoda."
+    reactions:
+      flirt:
+        en: "Not yet. I'll tell it to wait a chapter or two."
+        cs: "Zatím ne. Řeknu jí, ať chvíli počká. Kapitolu nebo dvě."
+      joke:
+        en: "The tram knows the ending. That's why it never stops long."
+        cs: "Tramvaj zná konec. Proto nikde dlouho nestojí."
+      dry:
+        en: "Probably. But I prefer my version."
+        cs: "Nejspíš. Ale moje verze se mi líbí víc."
+  - npc:
+      en: "The story: a woman takes the ferry across the Bosphorus every morning, a stranger always sits two seats away. Three hundred pages, still not a word."
+      cs: "Děj: žena jezdí každé ráno vapurem přes Bospor a o dvě sedadla dál si vždycky sedne cizí člověk. Tři sta stran a pořád spolu nepromluvili."
+    replies:
+      flirt:
+        en: "Sounds familiar. Except I'm sitting right here."
+        cs: "Zní to povědomě. Jen já sedím přímo tady."
+      joke:
+        en: "Three hundred pages? Someone just say hello!"
+        cs: "Tři sta stran? Ať už někdo řekne ahoj!"
+      dry:
+        en: "Slow story. Is it good?"
+        cs: "Pomalý příběh. Je dobrý?"
+    reactions:
+      flirt:
+        en: "Right here. One seat closer than the stranger. You're ahead of the plot."
+        cs: "Přímo tady. O sedadlo blíž než ten cizí člověk. Předbíháš děj."
+      joke:
+        en: "That's what I keep shouting into the margins. In pencil."
+        cs: "To já pořád křičím na okraj stránek. Tužkou."
+      dry:
+        en: "Slow and very good. Like a long crossing."
+        cs: "Pomalý a moc dobrý. Jako dlouhá přeplavba."
+  - npc:
+      en: "Forty pages left, and I'm scared to finish. So tell me: how should it end? Do they talk, or does the ferry just keep crossing?"
+      cs: "Zbývá čtyřicet stran a bojím se to dočíst. Tak mi řekni: jak by to mělo skončit? Promluví spolu, nebo vapur jen dál pluje sem a tam?"
+    replies:
+      flirt:
+        en: "They talk. Someone finally sits one seat closer. Like here."
+        cs: "Promluví. Někdo si konečně sedne o místo blíž. Jako tady."
+      joke:
+        en: "A gull steals her simit and the stranger saves it. Love story."
+        cs: "Racek jí ukradne simit a ten cizí člověk ho zachrání. Romance."
+      dry:
+        en: "They don't talk. The book is about the crossing."
+        cs: "Nepromluví. Ta knížka je o přeplavbě."
+    reactions:
+      flirt:
+        en: "One seat closer. That's the ending I'd write too. Don't tell the author."
+        cs: "O místo blíž. Takový konec bych napsala taky. Neříkej to autorovi."
+      joke:
+        en: "Rescued by a simit. Honestly, I'd read that sequel."
+        cs: "Zachráněni simitem. Upřímně, takové pokračování bych si přečetla."
+      dry:
+        en: "Brave. Sad. Possibly right. I hate that you might be right."
+        cs: "Odvážné. Smutné. Možná pravdivé. Štve mě, že na tom možná něco je."
+  - npc:
+      en: "I'll read the last forty pages on tomorrow's morning ferry. Thanks for the ending, even if the author disagrees. Take the Tünel down, not the car."
+      cs: "Posledních čtyřicet stran si přečtu zítra na ranním vapuru. Díky za konec, i kdyby s ním autor nesouhlasil. Dolů jeď Tünelem, ne autem."
+    replies:
+      flirt:
+        en: "Which ferry? I might sit two seats away."
+        cs: "Kterým vapurem? Možná si sednu o dvě místa vedle."
+      joke:
+        en: "Text me the ending. No spoilers for the tram."
+        cs: "Napiš mi konec. Před tramvají ani slovo."
+      dry:
+        en: "Tünel it is. Enjoy the ending."
+        cs: "Tak Tünelem. Užij si ten konec."
+    reactions:
+      flirt:
+        en: "Eight fifteen. And this time, sit one seat closer. Goodnight."
+        cs: "V osm patnáct. A tentokrát si sedni o místo blíž. Dobrou noc."
+      joke:
+        en: "Deal. The tram will have to read it over my shoulder. Goodnight."
+        cs: "Platí. Tramvaj si to bude muset přečíst přes rameno. Dobrou noc."
+      dry:
+        en: "I will. Slowly. Goodnight."
+        cs: "Užiju. Pomalu. Dobrou noc."
