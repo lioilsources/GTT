@@ -158,6 +158,8 @@ export class Tuning {
    * city skins (specs/style.md); colours in design/tokens.json color.city
    */
   readonly style: TuningStyle;
+  /** surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/ */
+  readonly surface: TuningSurface;
   readonly police: TuningPolice;
   /**
    * Economy (specs/economy.md): cash for a loop result, tow fee. The drive part of the reward uses
@@ -233,6 +235,7 @@ export class Tuning {
     this.photo = new TuningPhoto(r.sub('photo'));
     this.booths = new TuningBooths(r.sub('booths'));
     this.style = new TuningStyle(r.sub('style'));
+    this.surface = new TuningSurface(r.sub('surface'));
     this.police = new TuningPolice(r.sub('police'));
     this.economy = new TuningEconomy(r.sub('economy'));
     this.loop = new TuningLoop(r.sub('loop'));
@@ -288,6 +291,7 @@ export class Tuning {
       photo: this.photo.toJson(),
       booths: this.booths.toJson(),
       style: this.style.toJson(),
+      surface: this.surface.toJson(),
       police: this.police.toJson(),
       economy: this.economy.toJson(),
       loop: this.loop.toJson(),
@@ -5119,6 +5123,256 @@ export class TuningStyleCrosswalks {
       istanbul: this.istanbul,
     };
   }
+}
+
+/** surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/ */
+export class TuningSurface {
+  /** debug switch; off = the plain colours of v2 */
+  enabled: boolean;
+  readonly cities: TuningSurfaceCities;
+  /** colour × (1 − k × (1 − detail)) */
+  readonly intensity: TuningSurfaceIntensity;
+  /** k × this at night */
+  nightScale: number;
+  /** one texture tile in metres */
+  readonly roadTileM: TuningSurfaceRoadTileM;
+  readonly sidewalkTileM: TuningSurfaceSidewalkTileM;
+  readonly roofTileM: TuningSurfaceRoofTileM;
+  /** 3D views: detail fades out with the distance from the eye */
+  fadeStartM: number;
+  fadeEndM: number;
+  /** detail map size; 256 on weak devices */
+  sizePx: number;
+
+  constructor(r: R) {
+    this.enabled = r.b('enabled');
+    this.cities = new TuningSurfaceCities(r.sub('cities'));
+    this.intensity = new TuningSurfaceIntensity(r.sub('intensity'));
+    this.nightScale = r.d('night_scale');
+    this.roadTileM = new TuningSurfaceRoadTileM(r.sub('road_tile_m'));
+    this.sidewalkTileM = new TuningSurfaceSidewalkTileM(r.sub('sidewalk_tile_m'));
+    this.roofTileM = new TuningSurfaceRoofTileM(r.sub('roof_tile_m'));
+    this.fadeStartM = r.d('fade_start_m');
+    this.fadeEndM = r.d('fade_end_m');
+    this.sizePx = r.i('size_px');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      enabled: this.enabled,
+      cities: this.cities.toJson(),
+      intensity: this.intensity.toJson(),
+      night_scale: this.nightScale,
+      road_tile_m: this.roadTileM.toJson(),
+      sidewalk_tile_m: this.sidewalkTileM.toJson(),
+      roof_tile_m: this.roofTileM.toJson(),
+      fade_start_m: this.fadeStartM,
+      fade_end_m: this.fadeEndM,
+      size_px: this.sizePx,
+    };
+  }
+}
+
+export class TuningSurfaceCities {
+  nyc: boolean;
+  prague: boolean;
+  tokyo: boolean;
+  moscow: boolean;
+  istanbul: boolean;
+
+  constructor(r: R) {
+    this.nyc = r.b('nyc');
+    this.prague = r.b('prague');
+    this.tokyo = r.b('tokyo');
+    this.moscow = r.b('moscow');
+    this.istanbul = r.b('istanbul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+    };
+  }
+}
+
+/** colour × (1 − k × (1 − detail)) */
+export class TuningSurfaceIntensity {
+  road: number;
+  sidewalk: number;
+  roof: number;
+
+  constructor(r: R) {
+    this.road = r.d('road');
+    this.sidewalk = r.d('sidewalk');
+    this.roof = r.d('roof');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      road: this.road,
+      sidewalk: this.sidewalk,
+      roof: this.roof,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'road':
+        return this.road;
+      case 'sidewalk':
+        return this.sidewalk;
+      case 'roof':
+        return this.roof;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['road', 'sidewalk', 'roof'] as const;
+}
+
+/** one texture tile in metres */
+export class TuningSurfaceRoadTileM {
+  nyc: number;
+  prague: number;
+  tokyo: number;
+  moscow: number;
+  istanbul: number;
+
+  constructor(r: R) {
+    this.nyc = r.d('nyc');
+    this.prague = r.d('prague');
+    this.tokyo = r.d('tokyo');
+    this.moscow = r.d('moscow');
+    this.istanbul = r.d('istanbul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'nyc':
+        return this.nyc;
+      case 'prague':
+        return this.prague;
+      case 'tokyo':
+        return this.tokyo;
+      case 'moscow':
+        return this.moscow;
+      case 'istanbul':
+        return this.istanbul;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul'] as const;
+}
+
+export class TuningSurfaceSidewalkTileM {
+  nyc: number;
+  prague: number;
+  tokyo: number;
+  moscow: number;
+  istanbul: number;
+
+  constructor(r: R) {
+    this.nyc = r.d('nyc');
+    this.prague = r.d('prague');
+    this.tokyo = r.d('tokyo');
+    this.moscow = r.d('moscow');
+    this.istanbul = r.d('istanbul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'nyc':
+        return this.nyc;
+      case 'prague':
+        return this.prague;
+      case 'tokyo':
+        return this.tokyo;
+      case 'moscow':
+        return this.moscow;
+      case 'istanbul':
+        return this.istanbul;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul'] as const;
+}
+
+export class TuningSurfaceRoofTileM {
+  nyc: number;
+  prague: number;
+  tokyo: number;
+  moscow: number;
+  istanbul: number;
+
+  constructor(r: R) {
+    this.nyc = r.d('nyc');
+    this.prague = r.d('prague');
+    this.tokyo = r.d('tokyo');
+    this.moscow = r.d('moscow');
+    this.istanbul = r.d('istanbul');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      nyc: this.nyc,
+      prague: this.prague,
+      tokyo: this.tokyo,
+      moscow: this.moscow,
+      istanbul: this.istanbul,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'nyc':
+        return this.nyc;
+      case 'prague':
+        return this.prague;
+      case 'tokyo':
+        return this.tokyo;
+      case 'moscow':
+        return this.moscow;
+      case 'istanbul':
+        return this.istanbul;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul'] as const;
 }
 
 export class TuningPolice {
