@@ -10,6 +10,9 @@ import 'package:mg_dondurma/mg_dondurma.dart';
 import 'package:mg_doubledutch/mg_doubledutch.dart';
 import 'package:mg_durak/mg_durak.dart';
 import 'package:mg_okey/mg_okey.dart';
+import 'package:mg_daruma/mg_daruma.dart';
+import 'package:mg_kendama/mg_kendama.dart';
+import 'package:mg_shogi/mg_shogi.dart';
 import 'package:mg_gorodki/mg_gorodki.dart';
 import 'package:mg_sachy/mg_sachy.dart';
 import 'package:mg_had/mg_had.dart';
@@ -89,4 +92,8 @@ const Map<MinigameId, Minigame> minigames = {
   MinigameId.balik: BalikGame(),
   MinigameId.dondurma: DondurmaGame(),
   MinigameId.okey: OkeyGame(),
+  // Tokyo local games (specs/minigames/daruma.md, kendama.md, shogi.md).
+  MinigameId.daruma: DarumaGame(),
+  MinigameId.kendama: KendamaGame(),
+  MinigameId.shogi: ShogiGame(),
 };
