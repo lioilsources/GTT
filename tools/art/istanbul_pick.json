@@ -1,0 +1,202 @@
+{
+ "postcards": {
+  "hagia_sophia": 902,
+  "blue_mosque": 902,
+  "topkapi_palace": 911,
+  "basilica_cistern": 912,
+  "hippodrome": 922,
+  "grand_bazaar": 942,
+  "spice_bazaar": 942,
+  "new_mosque": 902,
+  "suleymaniye": 902,
+  "fatih_mosque": 901,
+  "valens_aqueduct": 902,
+  "beyazit_square": 901,
+  "sirkeci_station": 901,
+  "galata_bridge": 901,
+  "galata_tower": 901,
+  "istiklal_avenue": 911,
+  "taksim_square": 912,
+  "dolmabahce_palace": 912,
+  "ortakoy_mosque": 922,
+  "bosphorus_bridge": 901,
+  "beylerbeyi_palace": 901,
+  "maidens_tower": 902,
+  "mihrimah_uskudar": 901,
+  "rustem_pasha": 932,
+  "haydarpasa_station": 901
+ },
+ "photos": {
+  "photo_galata_from_bridge": 932,
+  "photo_blue_mosque_square": 932,
+  "photo_hagia_sophia_fountain": 931,
+  "photo_bridge_ortakoy": 932,
+  "photo_maidens_salacak": 932,
+  "photo_golden_horn": 932,
+  "photo_new_mosque_eminonu": 931,
+  "photo_dolmabahce_gate": 932
+ },
+ "souvenirs": {
+  "souvenir_bazaar_lamps": 942,
+  "souvenir_arasta": 942,
+  "souvenir_kadikoy": 942
+ },
+ "_fix": {
+  "postcards/topkapi_palace": [
+   [
+    460,
+    325,
+    560,
+    410
+   ],
+   [
+    538,
+    300,
+    560,
+    505
+   ]
+  ],
+  "postcards/grand_bazaar": [
+   [
+    0,
+    460,
+    88,
+    665
+   ]
+  ],
+  "postcards/spice_bazaar": [
+   [
+    0,
+    180,
+    88,
+    590
+   ]
+  ],
+  "postcards/beyazit_square": [
+   [
+    285,
+    738,
+    410,
+    772
+   ]
+  ],
+  "postcards/sirkeci_station": [
+   [
+    612,
+    262,
+    650,
+    312
+   ]
+  ],
+  "postcards/istiklal_avenue": [
+   [
+    155,
+    1020,
+    275,
+    1170
+   ],
+   [
+    0,
+    955,
+    45,
+    1000
+   ],
+   [
+    345,
+    935,
+    385,
+    965
+   ],
+   [
+    474,
+    829,
+    554,
+    851,
+    [
+     520,
+     1060
+    ]
+   ],
+   [
+    430,
+    998,
+    450,
+    1022,
+    [
+     520,
+     1060
+    ]
+   ],
+   [
+    560,
+    1000,
+    586,
+    1026,
+    [
+     520,
+     1060
+    ]
+   ]
+  ],
+  "postcards/bosphorus_bridge": [
+   [
+    925,
+    565,
+    955,
+    595
+   ]
+  ],
+  "postcards/mihrimah_uskudar": [
+   [
+    780,
+    630,
+    800,
+    660
+   ]
+  ],
+  "postcards/haydarpasa_station": [
+   [
+    765,
+    130,
+    830,
+    205
+   ],
+   [
+    275,
+    290,
+    300,
+    320
+   ],
+   [
+    340,
+    795,
+    360,
+    825
+   ]
+  ],
+  "photos/photo_galata_from_bridge": [
+   [
+    325,
+    978,
+    395,
+    1010
+   ]
+  ],
+  "photos/photo_hagia_sophia_fountain": [
+   [
+    960,
+    925,
+    1040,
+    1000
+   ]
+  ],
+  "photos/photo_new_mosque_eminonu": [
+   [
+    370,
+    862,
+    430,
+    890
+   ]
+  ]
+ }
+}
