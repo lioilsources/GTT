@@ -867,6 +867,14 @@
   flutter: todo
   web: todo
 
+- id: F-101
+  name: "Místní vozidla Istanbulu: Ceylan 74, Ceylan 74 Taksi, Kervan Dolmuš (M9-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: todo
+  web: todo
+
 - id: F-102
   name: "Okey (Istanbul local, engine tiles, 106 tiles vs 3 NPC)"
   level: P0

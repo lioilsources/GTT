@@ -22,6 +22,10 @@ s hotovostí (M1-S11); pravidla na něj jsou připravená už teď.
   „Sokol 21 Taksi“). `bus_iskra` (trolejbus „Iskra TB-9“, třída `bus`) je jako autobus jen kulisa
   garáže: neparkuje, provoz ho nekreslí (provoz má vlastní tvar), koupit jde. Laky stylu E
   (`sokol_ochre`, `sokol_cream`, `iskra_red`). Pravidla P0 se nemění (verze zůstává).
+- M9 (Istanbul, `plans/M9_ISTANBUL.md` bod 5, parita F-101): v Istanbulu parkuje 12 obecných aut
+  (`tags` obsahuje `istanbul`) a tři místní: `sedan_ceylan` (starý sedan „Ceylan 74“), `taxi_ceylan`
+  (žluté taxi „Ceylan 74 Taksi“) a `van_dolmus` (minibus „Kervan Dolmuş“, třída `van`, parkuje jako
+  dodávka). Laky stylu F (`ceylan_coral`, `ceylan_yellow`, `dolmus_yellow`). Pravidla P0 se nemění.
 - `vega_roadster` („Vega Roadster“, supersport) má kontejner vzduchu na skok přes kolonu
   (`hop`, `specs/hop.md`); garáž ho zdarma doplní.
 - M2 (`plans/M2_NYC.md` bod 8): New York má 40 aut (`tags` obsahuje `nyc`), napříč všemi třídami
