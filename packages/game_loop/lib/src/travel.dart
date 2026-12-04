@@ -1,4 +1,4 @@
-// Fast travel by metro and taxi (specs/travel.md, version 1): the P0 rules (module `travel`) and the
+// Fast travel by metro, taxi and ferry (specs/travel.md, version 2): the P0 rules (module `travel`) and the
 // pure world helpers (stations, unlocking by passing, metro and taxi choices). Port of
 // web/src/travel/rules.ts and web/src/travel/fast.ts; the road projection of taxi landmarks and the
 // move itself need the world and live in the app.
@@ -11,39 +11,55 @@ import 'package:shared_gen/shared_gen.dart';
 class TravelConfig {
   const TravelConfig({
     required this.stations,
+    this.piers = const [],
     required this.fareBase,
     required this.farePerKm,
     required this.taxiBase,
     required this.taxiPerKm,
+    this.ferryBase = 0,
+    this.ferryPerKm = 0,
   });
 
-  /// Config from tuning and the station ids of the city (spots.pb order).
-  factory TravelConfig.fromTuning(TuningTravel t, Iterable<String> stations) => TravelConfig(
-    stations: List.unmodifiable(stations),
-    fareBase: t.fareBase,
-    farePerKm: t.farePerKm,
-    taxiBase: t.taxiBase,
-    taxiPerKm: t.taxiPerKm,
-  );
+  /// Config from tuning and the station and pier ids of the city (spots.pb order).
+  factory TravelConfig.fromTuning(TuningTravel t, Iterable<String> stations, [Iterable<String> piers = const []]) =>
+      TravelConfig(
+        stations: List.unmodifiable(stations),
+        piers: List.unmodifiable(piers),
+        fareBase: t.fareBase,
+        farePerKm: t.farePerKm,
+        taxiBase: t.taxiBase,
+        taxiPerKm: t.taxiPerKm,
+        ferryBase: t.ferryBase,
+        ferryPerKm: t.ferryPerKm,
+      );
 
   factory TravelConfig.fromJson(Map<String, Object?> j) => TravelConfig(
     stations: List.unmodifiable((j['stations'] as List).cast<String>()),
+    piers: List.unmodifiable(((j['piers'] as List?) ?? const []).cast<String>()),
     fareBase: j['fareBase'] as int,
     farePerKm: j['farePerKm'] as int,
     taxiBase: j['taxiBase'] as int,
     taxiPerKm: j['taxiPerKm'] as int,
+    ferryBase: (j['ferryBase'] as int?) ?? 0,
+    ferryPerKm: (j['ferryPerKm'] as int?) ?? 0,
   );
 
   /// Station spot ids of the city in spots.pb order.
   final List<String> stations;
-  final int fareBase, farePerKm, taxiBase, taxiPerKm;
+
+  /// Ferry pier spot ids of the city in spots.pb order (v2; empty without piers).
+  final List<String> piers;
+  final int fareBase, farePerKm, taxiBase, taxiPerKm, ferryBase, ferryPerKm;
 
   Map<String, Object?> toJson() => {
     'stations': stations,
+    'piers': piers,
     'fareBase': fareBase,
     'farePerKm': farePerKm,
     'taxiBase': taxiBase,
     'taxiPerKm': taxiPerKm,
+    'ferryBase': ferryBase,
+    'ferryPerKm': ferryPerKm,
   };
 }
 
@@ -52,6 +68,9 @@ int metroFare(TravelConfig c, int distDm) => c.fareBase + (distDm * c.farePerKm)
 
 /// Taxi fare: taxiBase + distDm × taxiPerKm ÷ 10000 (integer division).
 int taxiFare(TravelConfig c, int distDm) => c.taxiBase + (distDm * c.taxiPerKm) ~/ 10000;
+
+/// Ferry fare: ferryBase + distDm × ferryPerKm ÷ 10000 (integer division, v2).
+int ferryFare(TravelConfig c, int distDm) => c.ferryBase + (distDm * c.ferryPerKm) ~/ 10000;
 
 /// Straight distance of two points (metres) in whole dm: floor(sqrt(dx² + dy²)) of rounded dm.
 int travelDistDm(double ax, double ay, double bx, double by) {
@@ -103,6 +122,10 @@ class TravelAction {
     : op = 'metro',
       unlocked = null,
       station = null;
+  const TravelAction.ferry(String this.from, String this.to, int this.distDm, int this.cash)
+    : op = 'ferry',
+      unlocked = null,
+      station = null;
   const TravelAction.taxi(int this.distDm, int this.cash)
     : op = 'taxi',
       unlocked = null,
@@ -118,7 +141,7 @@ class TravelAction {
   Map<String, Object?> toJson() => switch (op) {
     'load' => {'by': 'player', 'op': op, 'unlocked': unlocked},
     'unlock' => {'by': 'player', 'op': op, 'station': station},
-    'metro' => {'by': 'player', 'op': op, 'from': from, 'to': to, 'distDm': distDm, 'cash': cash},
+    'metro' || 'ferry' => {'by': 'player', 'op': op, 'from': from, 'to': to, 'distDm': distDm, 'cash': cash},
     _ => {'by': 'player', 'op': op, 'distDm': distDm, 'cash': cash},
   };
 
@@ -159,7 +182,7 @@ class TravelRules extends MgRules<TravelState, TravelAction, Map<String, Object?
   @override
   String get id => 'travel';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
 
   TravelConfig? _cfg;
   TravelConfig get config => _cfg ?? (throw StateError('travel: init first'));
@@ -177,6 +200,8 @@ class TravelRules extends MgRules<TravelState, TravelAction, Map<String, Object?
     const TravelAction.load([]),
     for (final st in config.stations)
       if (!s.unlocked.contains(st)) TravelAction.unlock(st),
+    for (final p in config.piers)
+      if (!s.unlocked.contains(p)) TravelAction.unlock(p),
   ];
 
   @override
@@ -186,7 +211,7 @@ class TravelRules extends MgRules<TravelState, TravelAction, Map<String, Object?
       case 'load':
         final list = a.unlocked;
         if (list == null) throw IllegalAction(id, a);
-        final known = c.stations.toSet(), seen = <String>{};
+        final known = {...c.stations, ...c.piers}, seen = <String>{};
         return TravelState(
           unlocked: [
             for (final x in list)
@@ -197,7 +222,7 @@ class TravelRules extends MgRules<TravelState, TravelAction, Map<String, Object?
         );
       case 'unlock':
         final st = a.station;
-        if (st == null || !c.stations.contains(st)) throw IllegalAction(id, a);
+        if (st == null || (!c.stations.contains(st) && !c.piers.contains(st))) throw IllegalAction(id, a);
         return TravelState(
           unlocked: state.unlocked.contains(st) ? [...state.unlocked] : [...state.unlocked, st],
           paid: state.paid,
@@ -213,12 +238,32 @@ class TravelRules extends MgRules<TravelState, TravelAction, Map<String, Object?
             !state.unlocked.contains(to) ||
             from == to ||
             d < 0 ||
-            cash < 0) {
+            cash < 0 ||
+            !c.stations.contains(from) ||
+            !c.stations.contains(to)) {
           throw IllegalAction(id, a);
         }
         final fare = metroFare(c, d);
         if (cash < fare) throw IllegalAction(id, a);
         return TravelState(unlocked: [...state.unlocked], paid: state.paid + fare, last: (op: 'metro', amount: fare));
+      case 'ferry':
+        final from = a.from, to = a.to, d = a.distDm, cash = a.cash;
+        if (from == null ||
+            to == null ||
+            d == null ||
+            cash == null ||
+            !c.piers.contains(from) ||
+            !c.piers.contains(to) ||
+            !state.unlocked.contains(from) ||
+            !state.unlocked.contains(to) ||
+            from == to ||
+            d < 0 ||
+            cash < 0) {
+          throw IllegalAction(id, a);
+        }
+        final fare = ferryFare(c, d);
+        if (cash < fare) throw IllegalAction(id, a);
+        return TravelState(unlocked: [...state.unlocked], paid: state.paid + fare, last: (op: 'ferry', amount: fare));
       case 'taxi':
         final d = a.distDm, cash = a.cash;
         if (d == null || cash == null || d < 0 || cash < 0) throw IllegalAction(id, a);
@@ -254,6 +299,10 @@ class TravelRules extends MgRules<TravelState, TravelAction, Map<String, Object?
         final from = j['from'], to = j['to'], d = _asInt(j['distDm']), cash = _asInt(j['cash']);
         if (from is! String || to is! String || d == null || cash == null) throw IllegalAction(id, j);
         return TravelAction.metro(from, to, d, cash);
+      case 'ferry':
+        final from = j['from'], to = j['to'], d = _asInt(j['distDm']), cash = _asInt(j['cash']);
+        if (from is! String || to is! String || d == null || cash == null) throw IllegalAction(id, j);
+        return TravelAction.ferry(from, to, d, cash);
       case 'taxi':
         final d = _asInt(j['distDm']), cash = _asInt(j['cash']);
         if (d == null || cash == null) throw IllegalAction(id, j);
@@ -274,9 +323,19 @@ class TravelRules extends MgRules<TravelState, TravelAction, Map<String, Object?
 
 /// A place the player can be moved to: parking point in metres and its heading.
 class TravelPoint {
-  const TravelPoint({required this.id, required this.name, required this.x, required this.y, required this.heading});
+  const TravelPoint({
+    required this.id,
+    required this.name,
+    required this.x,
+    required this.y,
+    required this.heading,
+    this.pier = false,
+  });
   final String id, name;
   final double x, y, heading;
+
+  /// A ferry pier (specs/travel.md v2), not a subway station.
+  final bool pier;
 }
 
 /// A taxi destination: a minigame spot or a hero landmark.
@@ -299,6 +358,13 @@ List<TravelPoint> stationsOf(Iterable<Spot> spots) => [
   for (final s in spots)
     if (s.kind == 'subway')
       TravelPoint(id: s.id, name: s.name, x: s.parkX / 10, y: s.parkY / 10, heading: s.parkHeading),
+];
+
+/// Ferry piers = spots `kind: ferry` in spots.pb order (specs/travel.md v2).
+List<TravelPoint> piersOf(Iterable<Spot> spots) => [
+  for (final s in spots)
+    if (s.kind == 'ferry')
+      TravelPoint(id: s.id, name: s.name, x: s.parkX / 10, y: s.parkY / 10, heading: s.parkHeading, pier: true),
 ];
 
 /// Taxi spot destinations: spots with a catalog minigame, in spots.pb order.
@@ -355,15 +421,24 @@ bool stationInReach(TravelPoint p, double x, double y, double speed, int layer, 
 bool travelOffered({required bool busy, required bool inWorldGame, required int wanted}) =>
     !busy && !inWorldGame && wanted <= 0;
 
-/// The travel module of one session: unlocked stations, fares, cash through the cars state.
+/// The travel module of one session: unlocked stations and piers, fares, cash through the cars state.
 class TravelWorld {
-  TravelWorld(this.stations, Tuning tuning, {required this.getCash, required this.setCash})
-    : config = TravelConfig.fromTuning(tuning.travel, stations.map((s) => s.id)),
-      _byId = {for (final s in stations) s.id: s} {
+  TravelWorld(this.stations, Tuning tuning, {required this.getCash, required this.setCash, this.piers = const []})
+    : config = TravelConfig.fromTuning(tuning.travel, stations.map((s) => s.id), piers.map((s) => s.id)),
+      stops = [...stations, ...piers],
+      _byId = {
+        for (final s in [...stations, ...piers]) s.id: s,
+      } {
     state = rules.start(config);
   }
 
   final List<TravelPoint> stations;
+
+  /// Ferry piers (v2).
+  final List<TravelPoint> piers;
+
+  /// Stations and piers: everything that unlocks by passing.
+  final List<TravelPoint> stops;
   final TravelConfig config;
   final rules = TravelRules();
   late TravelState state;
@@ -387,7 +462,7 @@ class TravelWorld {
   List<TravelPoint> pass(double x, double y, int layer, double unlockM) {
     if (layer != 0) return const [];
     final out = <TravelPoint>[];
-    for (final s in stations) {
+    for (final s in stops) {
       if (isUnlocked(s.id) || (s.x - x) * (s.x - x) + (s.y - y) * (s.y - y) > unlockM * unlockM) continue;
       state = rules.apply(state, TravelAction.unlock(s.id));
       out.add(s);
@@ -404,29 +479,34 @@ class TravelWorld {
     return null;
   }
 
-  /// Metro card: the other unlocked stations in unlock order with the fare from [from].
+  /// Metro or ferry card: the other unlocked stops of the same kind (stations from a station,
+  /// piers from a pier) in unlock order with the fare from [from].
   List<TravelChoice<TravelPoint>> metroChoices(String from) {
     final a = _byId[from];
     if (a == null) return const [];
     final cash = getCash();
     return [
       for (final id in state.unlocked)
-        if (id != from)
+        if (id != from && _byId[id]!.pier == a.pier)
           for (final p in [_byId[id]!])
             for (final d in [travelDistDm(a.x, a.y, p.x, p.y)])
-              for (final fare in [metroFare(config, d)])
+              for (final fare in [a.pier ? ferryFare(config, d) : metroFare(config, d)])
                 TravelChoice(point: p, distDm: d, fare: fare, affordable: cash >= fare),
     ];
   }
 
   /// True when some station is still locked (the card shows the travelLocked hint).
-  bool get anyLocked => state.unlocked.length < stations.length;
+  bool get anyLocked => stations.any((s) => !isUnlocked(s.id));
 
-  /// Metro ride: pays the fare from the cars-state cash; null when it is not legal (cash, locked).
+  /// True when some pier is still locked (the ferry card shows the travelFerryLocked hint).
+  bool get anyPierLocked => piers.any((s) => !isUnlocked(s.id));
+
+  /// Metro ride (or a ferry between two piers): pays the fare from the cars-state cash; null when it is not legal.
   int? metro(String from, String to) {
     final a = _byId[from], b = _byId[to];
     if (a == null || b == null) return null;
-    return _pay(TravelAction.metro(from, to, travelDistDm(a.x, a.y, b.x, b.y), getCash()));
+    final d = travelDistDm(a.x, a.y, b.x, b.y);
+    return _pay(a.pier ? TravelAction.ferry(from, to, d, getCash()) : TravelAction.metro(from, to, d, getCash()));
   }
 
   /// Taxi ride over [distDm]: pays the fare; null when the cash does not cover it.
