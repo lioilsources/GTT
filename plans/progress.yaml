@@ -265,6 +265,8 @@ items:
      done: 2026-12-02T16:00, evidence: "PR #429 (spec, content/radio/jokes.{cs,en,ja,ru}.yaml, řeč namluvená na SPARKu – Piper Kasandra CC BY 4.0, Kokoro-82M Apache 2.0, Chatterbox MIT – assets/radio 1,2 MB, vektory radiotalk 6 případů), #430 (W), #431 (F), tento PR (parita W+F done F-099); kontrola řeči Whisperem large-v3-turbo; testy web/test/radiotalk.test.ts, packages/radio_core/test/talk_test.dart, app/test/radio_test.dart; W headless Praha: po 107 s úvod 2,0 s a vtip 7,0 s; F macOS profile Praha: cs/i1 + cs/j05; na Ol1novi: poslech, výběr vtipů a hlasů"}
   - {id: L-S16, milestone: L, name: "ikona aplikace v pěti barevných režimech a výběr režimu ve hře (F-083, specs/appicon.md)", size: M, status: "čeká na Ol1na", started: 2026-11-25T20:44,
      done: 2026-11-25T21:28, evidence: "specs/appicon.md v1; PR #311 (spec), #315 (W), #318 (F), #320 (parita); testy web/test/appicon.test.ts a app/test/app_icon_test.dart; W na Pages v headless Chromiu: ikona panelu je sunset, telefon → Nastavení → Noc přepsal oba odkazy a uložil metro:appIcon; F: debug APK a build pro simulátor iOS projdou, sloučený release manifest má jediného povoleného zástupce, emulátor Androidu API 37: po odchodu do pozadí se alias přepnul a proces přežil, simulátor iOS 27.1: systémové upozornění s novou ikonou; na Ol1novi: skutečný telefon (launcher Androidu, upozornění iOS) a release build"}
+  - {id: L-D10, milestone: L, name: "dogfooding: textury povrchů – asfalt, chodníky, střechy podle města (F-107, specs/style.md v3)", size: M, status: "čeká na Ol1na", started: 2026-12-04T07:20, done: 2026-12-04T10:00,
+     evidence: "PR #472 (spec v3, tuning surface, mapy detailu pěti měst, tools/art/surface_detail.py), #475 (W: material plugin, jedna RGBA mapa s mipmapami, testy web/test/surface.test.ts), #477 (F: ImageShader silnic, vrstva střech shora, Flutter GPU shader s fade; testy world_engine/test/surface_test.dart, art_folders_test); parita F-107 obě done; W Pages headless (Metal) p99 Praha 8,3/8,4, Tokio 3,4/3,4, Istanbul 3,1/3,2 ms (shora/chase) proti 8,3/8,8, 3,6/3,7, 3,4/3,4 před; F macOS profile raster p50 shora +2–8 %, p99 v šumu; na Ol1novi: telefon 120 Hz, posoudit sílu textur (NYC chodník)"}
   - {id: L-A1, milestone: L, name: "docs/launch.md, metro progress --check a kouřový test zelené na main, Pages nasazené", size: S, status: todo}
   # ---------- M6 – Moskva (plans/M6_MOSKVA.md), po L souběžně s M4
   - {id: M6-S1, milestone: M6, name: "balíček Moskva: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: wip, started: 2026-11-23T12:30}
@@ -341,7 +343,7 @@ items:
   - {id: M9-A4, milestone: M9, name: "matice parity pro rozsah M9 zelená", size: M, status: hotovo, started: 2026-12-04T01:15, done: 2026-12-04T05:30, evidence: "parity.yaml: F-100 až F-105 a F-038 (travel v2) flutter i web done; metro parity report green"}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 2706, passing: 2706, measured: 2026-12-04T04:26}   # metro progress --tests
+  tests: {total: 2803, passing: 2803, measured: 2026-12-04T09:44}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}
