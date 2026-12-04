@@ -15,6 +15,7 @@ import '../palette.dart';
 import '../relief_mesh.dart';
 import '../roads.dart';
 import '../streaming.dart';
+import '../surface_core.dart';
 import '../terrain.dart';
 import '../tuning.dart';
 import 'mesh3.dart';
@@ -116,9 +117,10 @@ ChunkGround buildGround(
   // 2. the ground stack
   final m = Mesh3(4096, 12288);
   final start = List<int>.filled(groundSlots, 0), count = List<int>.filled(groundSlots, 0);
-  void add(ReliefMesh? r, ui.Color col, {bool shaded = false}) {
+  void add(ReliefMesh? r, ui.Color col, {bool shaded = false, SurfaceKind? surface}) {
     if (r == null) return;
-    m.addRelief(r.xy, r.z, r.indices, col, 0, shade: shaded ? shade : null);
+    m.addRelief(r.xy, r.z, r.indices, col, 0,
+        shade: shaded ? shade : null, u: surface == null ? Mesh3.plainU : surfaceU(surface));
   }
 
   var slot = 0;
@@ -145,7 +147,9 @@ ChunkGround buildGround(
   final rm = roads.chunk(c.key);
   for (final p in groundPasses) {
     open();
-    if (rm != null && !(p == RoadPass.crosswalks && pal.night)) add(rm[p], passColor(p, pal), shaded: true);
+    if (rm != null && !(p == RoadPass.crosswalks && pal.night)) {
+      add(rm[p], passColor(p, pal), shaded: true, surface: passSurface(p));
+    }
     close();
   }
   // Tram rails on the ground (specs/trams.md "Kreslení"): two strips per track, on the chunk's grid.
@@ -186,7 +190,11 @@ ChunkGround buildGround(
   for (var k = 0; k < bridgePasses.length; k++) {
     bs[k] = bm.indexCount;
     final r = rm?[bridgePasses[k]];
-    if (r != null) bm.addRelief(r.xy, r.z, r.indices, passColor(bridgePasses[k], pal), 0);
+    final sk = passSurface(bridgePasses[k]);
+    if (r != null) {
+      bm.addRelief(r.xy, r.z, r.indices, passColor(bridgePasses[k], pal), 0,
+          u: sk == null ? Mesh3.plainU : surfaceU(sk));
+    }
     bc[k] = bm.indexCount - bs[k];
   }
   return (terrain: tm, stack: GroundStack(m, start, count), bridges: GroundStack(bm, bs, bc), skirts: Mesh3(256, 768));
@@ -271,8 +279,10 @@ void addBuildings(
       rl = pal.roofLight * jitter;
     }
     final rb = m.vertexCount;
+    // A plain roof carries the roof texture (specs/style.md v3), landmarks and roof plans do not.
+    final ru = plan || b.landmark > 0 ? Mesh3.plainU : surfaceU(SurfaceKind.roof);
     for (var i = 0; i < n; i++) {
-      m.vert(xy[2 * i], xy[2 * i + 1], top, 0, rc.r * rl, rc.g * rl, rc.b * rl);
+      m.vert(xy[2 * i], xy[2 * i + 1], top, 0, rc.r * rl, rc.g * rl, rc.b * rl, 1, ru);
     }
     final roof = b.roof;
     for (var k = 0; k + 2 < roof.length; k += 3) {

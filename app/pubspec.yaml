@@ -165,6 +165,12 @@ flutter:
     - assets/shared/assets/postcards/tokyo/
     - assets/shared/assets/postcards/moscow/
     - assets/shared/assets/postcards/istanbul/
+    # Surface detail maps (specs/style.md v3): only surface/, not the colour sources of the city.
+    - assets/shared/assets/cities/nyc/surface/
+    - assets/shared/assets/cities/prague/surface/
+    - assets/shared/assets/cities/tokyo/surface/
+    - assets/shared/assets/cities/moscow/surface/
+    - assets/shared/assets/cities/istanbul/surface/
     - assets/shared/assets/souvenirs/
     - assets/shared/assets/garage/decals/
     - assets/shared/assets/garage/wheels/

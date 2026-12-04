@@ -16,6 +16,8 @@ import 'package:shared_gen/citypack_pb.dart';
 import 'roads.dart';
 import 'streaming.dart';
 import 'style_geometry.dart';
+import 'surface.dart';
+import 'surface_core.dart';
 import 'textures.dart';
 
 /// Per-frame numbers for the FPS overlay.
@@ -64,6 +66,19 @@ class WorldRenderer {
   final Tuning tuning;
   final FacadeTextures textures;
   Palette palette = Palette.day;
+
+  /// Surface detail maps of the city (specs/style.md v3); none = plain colours.
+  SurfaceMaps surface = SurfaceMaps.none();
+  final _surfPaints = SurfacePaints();
+
+  /// The surface paint of [key] for [kind] multiplied by [color], null while textures are off,
+  /// the map is missing or its image is still being baked.
+  ui.Paint? _surfacePaint(Object key, SurfaceKind kind, ui.Color? color) {
+    final k = surfaceK(tuning, city.id, kind, night: palette.night);
+    final img = surface.baked(kind, k);
+    if (img == null) return null;
+    return _surfPaints.of(key, img, surfaceTileM(tuning, city.id, kind), color);
+  }
 
   /// Screen-space filter over the static world only (specs/style.md "Risograf"), null = none.
   ///
@@ -236,7 +251,12 @@ class WorldRenderer {
     }
     _visible.sort((a, b) => _dist[b]!.compareTo(_dist[a]!));
     final texPaint = pal.night ? textures.nightPaint : textures.dayPaint;
-    _batcher.begin();
+    // Roof textures (specs/style.md v3): not in the tunnel (translucent buildings).
+    final roofPaint = inTunnel ? null : _surfacePaint(SurfaceKind.roof, SurfaceKind.roof, null);
+    _batcher.begin(
+      roofPaint: roofPaint,
+      roofWhiteUv: surfaceWhiteTexels / 2 * surfaceTileM(tuning, city.id, SurfaceKind.roof) / math.max(1, surface.size),
+    );
     final alpha = inTunnel ? 90 : 255;
     for (final b in _visible) {
       _batcher.add(canvas, texPaint, b, vx, vy, pal, tuning, alpha: alpha, relief: rel);
@@ -394,10 +414,12 @@ class WorldRenderer {
   void _roadPasses(ui.Canvas canvas, List<int> keys, List<RoadPass> passes) {
     for (final p in passes) {
       if (p == RoadPass.crosswalks && palette.night) continue;
-      _paint.color = passColor(p, palette);
+      final color = passColor(p, palette);
+      final kind = passSurface(p);
+      final paint = (kind == null ? null : _surfacePaint(p, kind, color)) ?? (_paint..color = color);
       for (final k in keys) {
         final v = roads.chunk(k)?[p];
-        if (v != null) canvas.drawVertices(v.of(relief), ui.BlendMode.dst, _paint);
+        if (v != null) canvas.drawVertices(v.of(relief), ui.BlendMode.dst, paint);
       }
     }
   }

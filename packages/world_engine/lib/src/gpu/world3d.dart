@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_gpu/gpu.dart' as gpu;
 import 'package:vector_math/vector_math.dart' as vm;
 
+import '../surface.dart';
+import '../surface_core.dart';
 import '../view3d.dart';
 import 'mesh3.dart';
 import 'scene3d.dart' show GroundStack, bridgeSlots, groundSlots;
@@ -57,6 +59,32 @@ class World3D {
     try {
       return gpu.Texture.fromImage(_ctx, image);
     } catch (_) {
+      return null;
+    }
+  }
+
+  /// The surface maps of the 3D views (specs/style.md v3) in one texture (R road, G sidewalk,
+  /// B roof; a missing map white), with a mip chain where the backend samples hand-built mips;
+  /// null without maps or if the texture cannot be made (the surfaces stay plain).
+  gpu.Texture? surfaceTexture(SurfaceMaps maps) {
+    final n = maps.size;
+    if (n < 1 || maps.gray.isEmpty) return null;
+    try {
+      final rgba = packSurfaceRgba(
+        n,
+        maps.gray[SurfaceKind.road],
+        maps.gray[SurfaceKind.sidewalk],
+        maps.gray[SurfaceKind.roof],
+      );
+      final mips = _ctx.doesSupportManuallyMippedTextures ? mipChainRgba(rgba, n) : [rgba];
+      final tex = _ctx.createTexture(gpu.StorageMode.hostVisible, n, n,
+          enableRenderTargetUsage: false, mipLevelCount: mips.length);
+      for (var l = 0; l < mips.length; l++) {
+        tex.overwrite(ByteData.sublistView(mips[l]), mipLevel: l);
+      }
+      return tex;
+    } catch (e) {
+      debugPrint('World3D: no surface texture ($e)');
       return null;
     }
   }
@@ -123,7 +151,7 @@ class World3D {
     vert[19] = layerBias;
     final vu = _host.emplace(ByteData.sublistView(vert));
     gpu.BufferView fragOf({required bool fade, double clipR = 0, (double, double, double, double)? mask}) {
-      final d = Float32List(20);
+      final d = Float32List(32);
       d[0] = f.fogColor.r;
       d[1] = f.fogColor.g;
       d[2] = f.fogColor.b;
@@ -143,6 +171,19 @@ class World3D {
       d[17] = my0;
       d[18] = mx1;
       d[19] = my1;
+      final sp = f.surfaceParams;
+      if (f.surface != null && sp != null) {
+        d[20] = sp.kRoad;
+        d[21] = sp.kSidewalk;
+        d[22] = sp.kRoof;
+        d[24] = 1 / sp.tileRoad;
+        d[25] = 1 / sp.tileSidewalk;
+        d[26] = 1 / sp.tileRoof;
+        d[28] = sp.fadeStart;
+        d[29] = sp.fadeEnd;
+      } else {
+        d[29] = 1; // smoothstep(0, 1, ·) with k = 0: no texture
+      }
       return _host.emplace(ByteData.sublistView(d));
     }
 
@@ -151,7 +192,17 @@ class World3D {
     final vSlot = _world.vertexShader.getUniformSlot('VertInfo');
     final fSlot = _world.fragmentShader.getUniformSlot('FragInfo');
     final tSlot = _world.fragmentShader.getUniformSlot('facade');
+    final sSlot = _world.fragmentShader.getUniformSlot('surface');
     final facade = f.facade;
+    // Without surface maps the facade stands in (k = 0, it is never seen).
+    final surfTex = f.surface ?? facade;
+    final surfaceSampler = gpu.SamplerOptions(
+      minFilter: gpu.MinMagFilter.linear,
+      magFilter: gpu.MinMagFilter.linear,
+      mipFilter: gpu.MipFilter.linear,
+      widthAddressMode: gpu.SamplerAddressMode.repeat,
+      heightAddressMode: gpu.SamplerAddressMode.repeat,
+    );
     final sampler = gpu.SamplerOptions(
       minFilter: gpu.MinMagFilter.linear,
       magFilter: gpu.MinMagFilter.linear,
@@ -185,6 +236,7 @@ class World3D {
       pass.bindUniform(vSlot, vu);
       pass.bindUniform(fSlot, frag);
       pass.bindTexture(tSlot, facade, sampler: sampler);
+      pass.bindTexture(sSlot, surfTex, sampler: surfaceSampler);
       pass.drawIndexed(count);
     }
 
@@ -355,6 +407,8 @@ class Frame3 {
     required this.trees,
     required this.dynamic,
     this.decal,
+    this.surface,
+    this.surfaceParams,
   });
 
   final View3 view;
@@ -380,4 +434,27 @@ class Frame3 {
   final Mesh3 trees;
   final Mesh3 dynamic;
   final Decal3? decal;
+
+  /// Surface maps (World3D.surfaceTexture) and their strengths; null = plain surfaces.
+  final gpu.Texture? surface;
+  final SurfaceParams3? surfaceParams;
+}
+
+/// Strength k (0 = off), tile (m) per surface kind and the fade with the distance from the eye
+/// (specs/style.md v3 "Filtrace a LOD").
+class SurfaceParams3 {
+  const SurfaceParams3({
+    required this.kRoad,
+    required this.kSidewalk,
+    required this.kRoof,
+    required this.tileRoad,
+    required this.tileSidewalk,
+    required this.tileRoof,
+    required this.fadeStart,
+    required this.fadeEnd,
+  });
+
+  final double kRoad, kSidewalk, kRoof;
+  final double tileRoad, tileSidewalk, tileRoof;
+  final double fadeStart, fadeEnd;
 }

@@ -7,12 +7,17 @@ import 'terrain.dart';
 /// A static triangle mesh with a height per vertex (specs/terrain.md "Jednotná zobrazená výška"):
 /// drawn as built while the relief is off, re-projected once per frame while it is on.
 class ReliefMesh {
-  ReliefMesh(this.xy, this.z, this.indices, {this.colors});
+  ReliefMesh(this.xy, this.z, this.indices, {this.colors, this.worldUv = false});
 
   final Float32List xy;
   final Float32List z;
   final Uint16List indices;
   final Int32List? colors;
+
+  /// The projected vertices keep their world position as texture coordinates, so a surface
+  /// texture (specs/style.md v3) stays on the ground under the relief projection. Built flat,
+  /// the positions are the world positions already.
+  final bool worldUv;
 
   ui.Vertices? _flat;
   ui.Vertices? _proj;
@@ -32,7 +37,13 @@ class ReliefMesh {
     final b = _buf ??= Float32List(xy.length);
     r.project(xy, z, b);
     _frame = r.frame;
-    return _proj = ui.Vertices.raw(ui.VertexMode.triangles, b, indices: indices, colors: colors);
+    return _proj = ui.Vertices.raw(
+      ui.VertexMode.triangles,
+      b,
+      textureCoordinates: worldUv ? xy : null,
+      indices: indices,
+      colors: colors,
+    );
   }
 
   void dispose() {

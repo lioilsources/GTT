@@ -87,7 +87,8 @@ class Mesh3 {
   }
 
   /// Appends a 2D mesh with heights: [xy] pairs, [z] per vertex, [idx] triangles, one colour
-  /// [c] times [shade] per vertex (null = 1) on [layer], lifted by [lift] metres.
+  /// [c] times [shade] per vertex (null = 1) on [layer], lifted by [lift] metres; [u] marks a
+  /// surface texture (surfaceU, specs/style.md v3), the default a plain wall pixel.
   void addRelief(
     Float32List xy,
     Float32List z,
@@ -97,6 +98,7 @@ class Mesh3 {
     double Function(double x, double y)? shade,
     Int32List? colors,
     double lift = 0,
+    double u = plainU,
   }) {
     final n = z.length;
     _growV(n);
@@ -112,7 +114,7 @@ class Mesh3 {
         b = (cc & 0xff) / 255;
       }
       final s = shade?.call(x, y) ?? 1;
-      vert(x, y, z[k] + lift, layer, r * s, g * s, b * s, c.a);
+      vert(x, y, z[k] + lift, layer, r * s, g * s, b * s, c.a, u);
     }
     for (final i in idx) {
       _i[_ni++] = base + i;

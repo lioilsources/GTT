@@ -8,9 +8,17 @@ uniform FragInfo {
   vec4 eye;
   // Far ring: a rectangle (x0, y0, x1, y1) drawn near, where the ring is not drawn (x1 < x0: none)
   vec4 mask;
+  // Surface textures (specs/style.md v3): k of road, sidewalk, roof (0 = off)
+  vec4 surf_k;
+  // 1 / tile (m) of road, sidewalk, roof
+  vec4 surf_tile;
+  // x fade start, y fade end (m from the eye)
+  vec4 surf_fade;
 } frag_info;
 
 uniform sampler2D facade;
+// Detail maps: R road, G sidewalk, B roof (white = the colour unchanged), repeated over the world.
+uniform sampler2D surface;
 
 in vec4 v_color;
 in vec3 v_world;
@@ -49,6 +57,13 @@ void main() {
   float dist = length(v_world - frag_info.eye.xyz);
   float k = clamp((dist - frag_info.fog.x) / max(frag_info.fog.y - frag_info.fog.x, 1.0), 0.0, 1.0);
   vec3 base = v_color.rgb * texture(facade, v_uv).rgb;
+  // A surface vertex has u = −1 road, −2 sidewalk, −3 roof; without branches, so the texture
+  // derivatives (mipmaps) stay defined: one sample at the kind's tile, its channel picked.
+  float kind = -v_uv.x;
+  vec3 sel = vec3(step(abs(kind - 1.0), 0.5), step(abs(kind - 2.0), 0.5), step(abs(kind - 3.0), 0.5));
+  float d = dot(texture(surface, v_world.xy * dot(sel, frag_info.surf_tile.xyz)).rgb, sel);
+  float sk = dot(sel, frag_info.surf_k.xyz) * (1.0 - smoothstep(frag_info.surf_fade.x, frag_info.surf_fade.y, dist));
+  base *= 1.0 - sk * (1.0 - d);
   vec3 c = mix(base, frag_info.fog_color.rgb, k * k);
   frag_color = vec4(c * v_color.a, v_color.a);
 }

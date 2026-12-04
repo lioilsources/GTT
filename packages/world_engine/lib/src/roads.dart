@@ -7,6 +7,7 @@ import 'relief_mesh.dart';
 import 'terrain.dart';
 import 'palette.dart';
 import 'style_geometry.dart';
+import 'surface_core.dart';
 
 /// Draw passes for road geometry; each pass is one colour, drawn across all visible chunks
 /// before the next pass so neighbouring chunks overlap correctly.
@@ -37,6 +38,14 @@ const groundPasses = [
 ];
 const bridgePasses = [RoadPass.bridgeEdge, RoadPass.bridgeDeck, RoadPass.bridgeLaneLines, RoadPass.bridgeCenterLines];
 const tunnelPasses = [RoadPass.tunnel, RoadPass.tunnelLaneLines];
+
+/// The surface texture of a pass (specs/style.md v3): the carriageway (asphalt, alleys, bridge
+/// decks) and the sidewalk band; null for markings, zebras, bridge edges and tunnels.
+SurfaceKind? passSurface(RoadPass p) => switch (p) {
+  RoadPass.asphalt || RoadPass.alley || RoadPass.bridgeDeck => SurfaceKind.road,
+  RoadPass.sidewalk => SurfaceKind.sidewalk,
+  _ => null,
+};
 
 ui.Color passColor(RoadPass p, Palette pal) => switch (p) {
   RoadPass.sidewalk => pal.sidewalk,
@@ -105,7 +114,7 @@ class _Tris {
 
   ReliefMesh? build() {
     if (idx.isEmpty || vertexCount > 65535) return null;
-    return ReliefMesh(Float32List.fromList(pos), Float32List.fromList(zs), Uint16List.fromList(idx));
+    return ReliefMesh(Float32List.fromList(pos), Float32List.fromList(zs), Uint16List.fromList(idx), worldUv: true);
   }
 }
 
