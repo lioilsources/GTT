@@ -717,6 +717,57 @@ minigames:
     ai_error_pct: [35, 20, 10, 5, 0]
     time_cap_s: 420             # UI only
     ai_think_s: 0.7             # UI only
+  # M9 Istanbul local games (specs/minigames/balik.md, dondurma.md)
+  balik:
+    game_ticks: 7200            # 2 min at 60 ticks/s
+    half_w: 1000                # water below the bridge: x -half_w..half_w, distance cast_min..cast_max (u)
+    cast_min: 400
+    cast_max: 2000
+    shoal_r: [400, 340, 280, 230, 190]  # the shoal (ripples) half size by difficulty 1-5
+    wait_min: 90                # ticks from the cast to the bite
+    wait_span: 120
+    far_wait: 150               # extra wait outside the shoal
+    shoal_bonus: 20             # added to the species roll inside the shoal
+    nibble_max: [0, 1, 2, 2, 3] # fake nibbles before the bite
+    nibble_ticks: 14
+    bite_ticks: [48, 38, 30, 26, 22]  # strike window
+    # species: hamsi, istavrit, lufer, levrek
+    fish_pct: [45, 30, 17, 8]
+    fish_points: [10, 20, 40, 80]
+    fish_pull: [6, 10, 16, 22]  # surge maximum
+    fish_swim: [2, 3, 4, 5]     # distance back per tick on a loose line
+    fish_dist: [300, 500, 750, 1000]
+    pull_pct: [70, 85, 100, 115, 130]
+    max_dist: 1300
+    hook_tension: 300
+    snap_at: 1000
+    reel_up: 12
+    slack_down: 25
+    reel_speed: 6
+    surge_every: 20
+    slack_ticks: [90, 75, 60, 50, 40]
+    star_scores: [360, 220, 100]
+    warn_pct: 80                # UI only: gauge turns to the warning colour
+    tick_hz: 60                 # UI only
+    time_cap_s: 180             # UI only
+  dondurma:
+    rounds: 8
+    catch_at: 85                # cone position 0 (vendor) .. 100 (your hand)
+    near_top: [55, 65, 72, 78, 82]
+    flip_at: [50, 62, 70, 76, 80]
+    move_ticks: [40, 34, 28, 22, 18]
+    window_ticks: [36, 28, 22, 16, 12]
+    pause_ticks: [30, 26, 22, 18, 14]
+    jitter: 12
+    feint_min: [0, 1, 1, 2, 2]
+    feint_span: [1, 1, 2, 2, 3]
+    lock_ticks: 30
+    catch_points: 100
+    perfect_bonus: 50
+    miss_penalty: 30
+    star_scores: [1000, 700, 400]
+    tick_hz: 60                 # UI only
+    time_cap_s: 240             # UI only
 
 # GPS route (specs/route.md). class_cost: per RoadClass index (unknown, motorway, trunk, primary,
 # secondary, tertiary, residential, service); integer multipliers of the length in dm.
