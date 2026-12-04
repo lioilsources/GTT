@@ -48,10 +48,11 @@ Záruky dat (v2–v5, `citypack validate`):
   Klient tak nad vodou nikdy nejede ve vrstvě 0.
 - Pozemní polovina nájezdu (vrstva 0 podle pravidla `t < 0,5`) ořezává budovy jako pozemní
   silnice (v5: strojově rozpoznaný půdorys pod asijským nájezdem Bosporského mostu).
-- Pata konstrukce (uzel, kde se pozemní silnice potká s mostem, nájezdem nebo tunelem ve vrstvě
-  0) nese výšku uzlu v terénu do úhlopříčky buňky mřížky před všemi silnicemi, takže přechod
-  z terénu na povrch hrany je bez schodu (v5: Haydarpaşa Köprüsü, 10 m vyšší Tıbbiye Caddesi
-  13 m vedle zvedala terén u paty o 2,1 m).
+- Pozemní hrana, která do uzlu mostu vede pod conformovaným terénem (terén nad profilem o víc než
+  `elevated_flag.buried_m` aspoň `run_m`, typicky když se o buňky mřížky u paty dělí jiná silnice
+  v jiné výšce), je také most: auto jede po jejím profilu až k patě, ne po terénu, a na mostovku
+  nespadne (v5: Haydarpaşa Köprüsü, Tıbbiye Caddesi 13 m vedle a 10 m výš zvedala terén u paty
+  o 2,1 m).
 - Terén do poloviny šířky silnice + `trench.margin_m` (2 m) není nad silnicí víc než
   `trench.max_m` (0,3 m), kromě nejvýš `trench.share` vzorků, kde se o buňku mřížky dělí dvě
   silnice v různé výšce (v4).

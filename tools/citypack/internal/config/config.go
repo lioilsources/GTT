@@ -48,8 +48,8 @@ type City struct {
 	// ValidateTerrain loosens validate's terrain tolerances (tuning.yaml terrain.pipeline) for this
 	// city only; a value below the tuning one is ignored (Istanbul's steep lanes, docs/citypack.md).
 	ValidateTerrain *ValidateTerrain `yaml:"validate_terrain"`
-	Dir         string             `yaml:"-"`
-	AreaRing    [][2]float64       `yaml:"-"` // lon, lat
+	Dir             string           `yaml:"-"`
+	AreaRing        [][2]float64     `yaml:"-"` // lon, lat
 }
 
 // TreeInventory is a city tree census read as CSV (specs/nature.md, trees step 1).
@@ -278,8 +278,9 @@ type TerrainTuning struct {
 		ShadeStrength     float64 `yaml:"shade_strength"`
 		ProfileFairPasses int     `yaml:"profile_fair_passes"`
 		ElevatedFlag      struct {
-			AboveM float64 `yaml:"above_m"`
-			RunM   float64 `yaml:"run_m"`
+			AboveM  float64 `yaml:"above_m"`
+			RunM    float64 `yaml:"run_m"`
+			BuriedM float64 `yaml:"buried_m"`
 		} `yaml:"elevated_flag"`
 		Trench struct {
 			MarginM float64 `yaml:"margin_m"`
@@ -379,7 +380,7 @@ func (t *Tuning) check() error {
 		"terrain.pipeline.shade_strength": tp.ShadeStrength, "terrain.pipeline.profile_fair_passes": float64(tp.ProfileFairPasses), "terrain.pipeline.conform_fit.step_m": tp.ConformFit.StepM,
 		"terrain.pipeline.road_strip.tol_m": tp.RoadStrip.TolM, "terrain.pipeline.road_strip.share": tp.RoadStrip.Share,
 		"terrain.pipeline.road_strip.max_m":      tp.RoadStrip.MaxM,
-		"terrain.pipeline.elevated_flag.above_m": tp.ElevatedFlag.AboveM, "terrain.pipeline.elevated_flag.run_m": tp.ElevatedFlag.RunM,
+		"terrain.pipeline.elevated_flag.above_m": tp.ElevatedFlag.AboveM, "terrain.pipeline.elevated_flag.run_m": tp.ElevatedFlag.RunM, "terrain.pipeline.elevated_flag.buried_m": tp.ElevatedFlag.BuriedM,
 		"terrain.pipeline.trench.margin_m": tp.Trench.MarginM, "terrain.pipeline.trench.max_m": tp.Trench.MaxM, "terrain.pipeline.trench.share": tp.Trench.Share,
 		"terrain.pipeline.conform_fit.passes": float64(tp.ConformFit.Passes), "terrain.pipeline.sun.altitude_deg": tp.Sun.AltitudeDeg,
 		"terrain.lod.grid_m": tt.Lod.GridM, "terrain.lod.chunks": float64(tt.Lod.Chunks), "terrain.lod.block_merge_m": tt.Lod.BlockMergeM,

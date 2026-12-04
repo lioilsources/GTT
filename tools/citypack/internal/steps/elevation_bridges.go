@@ -16,9 +16,12 @@ import (
 // (the conformed grid: what the car would ride) for at least runM without touching down (NYC
 // West 38th Street after deck 5535, whose nodes went to the Lincoln Tunnel approach below). Conform
 // then leaves the terrain below alone and clients ride its surface. A chain of such edges is
-// caught over a few rounds. It returns the number of edges flagged (in g and in the profile
+// caught over a few rounds. The same holds for a ground edge that reaches a deck buried more
+// than buriedM under the grid for runM (Haydarpaşa Köprüsü: Tıbbiye Caddesi 13 m away and 10 m
+// higher owns the grid at the foot of the overpass, the car rode the terrain 2.1 m above the deck
+// and dropped onto it). It returns the number of edges flagged (in g and in the profile
 // input); the caller reruns the profile so the bridge grade applies to them.
-func flagElevated(g *pb.Graph, edges []terrain.Edge, res terrain.Result, natural func(geo.Pt) float64, aboveM, runM float64) int {
+func flagElevated(g *pb.Graph, edges []terrain.Edge, res terrain.Result, natural func(geo.Pt) float64, aboveM, buriedM, runM float64) int {
 	if aboveM <= 0 || runM <= 0 {
 		return 0
 	}
@@ -45,8 +48,8 @@ func flagElevated(g *pb.Graph, edges []terrain.Edge, res terrain.Result, natural
 			if len(pts) < 2 {
 				continue
 			}
-			// airborne: how far the profile stays above the terrain from one end.
-			airborne := func(rev bool) float64 {
+			// airborne: how far the profile stays above the terrain from one end (buried: below it).
+			airborne := func(rev, buried bool) float64 {
 				run := 0.0
 				for k := 1; k < len(pts); k++ {
 					a, b, za, zb := pts[k-1], pts[k], zs[k-1], zs[k]
@@ -57,7 +60,11 @@ func flagElevated(g *pb.Graph, edges []terrain.Edge, res terrain.Result, natural
 					l := a.Dist(b)
 					for s := 0.0; s < l; s += 1 {
 						q := a.Add(b.Sub(a).Mul(s / l))
-						if za+(zb-za)*s/l-natural(q) <= aboveM {
+						d, lim := za+(zb-za)*s/l-natural(q), aboveM
+						if buried {
+							d, lim = -d, buriedM
+						}
+						if d <= lim {
 							return run
 						}
 						run += math.Min(1, l-s)
@@ -65,20 +72,20 @@ func flagElevated(g *pb.Graph, edges []terrain.Edge, res terrain.Result, natural
 				}
 				return run
 			}
-			best := 0.0
+			best, buried := 0.0, 0.0
 			if atDeck[ed.From] {
-				best = airborne(false)
+				best, buried = airborne(false, false), airborne(false, true)
 			}
 			if atDeck[ed.To] {
-				best = math.Max(best, airborne(true))
+				best, buried = math.Max(best, airborne(true, false)), math.Max(buried, airborne(true, true))
 			}
-			if best < runM {
+			if best < runM && buried < runM {
 				continue
 			}
 			ed.Bridge = true
 			edges[i].Bridge = true
 			changed++
-			slog.Info("elevation: deck continues on an unflagged edge, flagged as bridge", "edge", i, "name", g.Names[ed.Name], "airborne_m", int(best))
+			slog.Info("elevation: deck continues on an unflagged edge, flagged as bridge", "edge", i, "name", g.Names[ed.Name], "airborne_m", int(best), "buried_m", int(buried))
 		}
 		n += changed
 		if changed == 0 {
@@ -237,33 +244,6 @@ func dmPoints(pts []geo.Pt) []int32 {
 	out := make([]int32, 0, 2*len(pts))
 	for _, p := range pts {
 		out = append(out, geo.DM(p.X), geo.DM(p.Y))
-	}
-	return out
-}
-
-// structureFeet are the nodes where a ground road meets a structure (bridge, ramp, viaduct or
-// tunnel, also an Overture bridge on layer 0) on layer 0: conform anchors the terrain there to the
-// node height (terrain.ConformParams.Anchors).
-func structureFeet(in terrain.Input, res terrain.Result) []terrain.Anchor {
-	ground := make([]bool, len(in.Nodes))
-	structure := make([]bool, len(in.Nodes))
-	for _, te := range in.Edges {
-		if te.Bridge || te.Tunnel || te.LayerFrom != 0 || te.LayerTo != 0 {
-			if te.LayerFrom == 0 {
-				structure[te.From] = true
-			}
-			if te.LayerTo == 0 {
-				structure[te.To] = true
-			}
-			continue
-		}
-		ground[te.From], ground[te.To] = true, true
-	}
-	var out []terrain.Anchor
-	for i := range in.Nodes {
-		if ground[i] && structure[i] {
-			out = append(out, terrain.Anchor{P: in.Nodes[i], Z: res.NodeZ[i]})
-		}
 	}
 	return out
 }
