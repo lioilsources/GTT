@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya at the Moda Seaside Shooting Booth at sunset, right after the player outshot her and took the prize she wanted for her story.
+id: maya_minigame_win_3
+character: maya
+context: minigame_win
+city: istanbul
+beats:
+  - npc:
+      en: "No way. You took the top prize? That giant teddy was supposed to star in my sunset story."
+      cs: "To snad ne. Hlavní cena je tvoje? Ten obří medvěd měl hrát hlavní roli v mojí storce při západu slunce."
+    replies:
+      flirt:
+        en: "Then I'll give it to you. Story saved."
+        cs: "Tak ti ho dám. Storka zachráněná."
+      joke:
+        en: "He chose me. You can't fight love."
+        cs: "Vybral si mě. Proti lásce nic nezmůžeš."
+      dry:
+        en: "Ten shots, ten cans. Rules are rules."
+        cs: "Deset ran, deset plechovek. Pravidla jsou pravidla."
+    reactions:
+      flirt:
+        en: "Smooth. But I don't take charity. Yet."
+        cs: "Šikovné. Ale almužny neberu. Zatím."
+      joke:
+        en: "Ha! He's a traitor with button eyes."
+        cs: "Cha! Je to zrádce s knoflíkovýma očima."
+      dry:
+        en: "Ugh. Fair. I hit the stall owner's radio twice."
+        cs: "Fuj. Fér. Já dvakrát trefila majitelovo rádio."
+  - npc:
+      en: "Okay, plan B. Look at the light over the sea right now. Pure gold. Stand there with the bear."
+      cs: "Dobře, plán B. Koukni na to světlo nad mořem. Čisté zlato. Stoupni si tam s tím medvědem."
+    replies:
+      flirt:
+        en: "Only if you're in the frame too."
+        cs: "Jen když budeš v záběru taky."
+      joke:
+        en: "Should the bear do his good side?"
+        cs: "Má se medvěd natočit lepším profilem?"
+      dry:
+        en: "Fine. Thirty seconds."
+        cs: "Fajn. Třicet vteřin."
+    reactions:
+      flirt:
+        en: "Bold. Okay, squeeze in. Chin up, sun behind us."
+        cs: "Troufalé. Tak se natlač. Bradu nahoru, slunce za námi."
+      joke:
+        en: "He only has one side. It's all fluff."
+        cs: "Má jen jeden profil. Samý chlup."
+      dry:
+        en: "Thirty seconds of golden hour? You're cruel."
+        cs: "Třicet vteřin zlaté hodinky? Jsi krutá duše."
+  - npc:
+      en: "The wind off the sea keeps blowing my hair into my mouth. Very glamorous. Is it bad?"
+      cs: "Vítr od moře mi pořád fouká vlasy do pusy. Hrozně glamour. Je to hrozné?"
+    replies:
+      flirt:
+        en: "It's cute. Leave it."
+        cs: "Je to roztomilé. Nech to tak."
+      joke:
+        en: "Call it a windswept filter. Free."
+        cs: "Říkej tomu filtr ošlehaná vánkem. Zadarmo."
+      dry:
+        en: "Turn your back to the wind."
+        cs: "Otoč se zády k větru."
+    reactions:
+      flirt:
+        en: "Cute? Okay, you've got two minutes of flattery left."
+        cs: "Roztomilé? Dobře, máš ještě dvě minuty na lichotky."
+      joke:
+        en: "Windswept filter. Stealing that for the caption."
+        cs: "Filtr ošlehaná vánkem. To si beru do popisku."
+      dry:
+        en: "Oh. That works. Why didn't I think of that?"
+        cs: "Aha. To funguje. Proč mě to nenapadlo?"
+  - npc:
+      en: "Look at the ferries crossing in the last light. My followers are going to lose it. Rematch tomorrow?"
+      cs: "Koukej, jak trajekty přejíždějí v posledním světle. Sledující budou šílet. Odveta zítra?"
+    replies:
+      flirt:
+        en: "Rematch, then çay after. Deal?"
+        cs: "Odveta a potom çay. Platí?"
+      joke:
+        en: "Only if the radio's not a target."
+        cs: "Jen když rádio nebude terč."
+      dry:
+        en: "Tomorrow works. Same time."
+        cs: "Zítra jo. Ve stejnou dobu."
+    reactions:
+      flirt:
+        en: "Çay with a view? You're good at this."
+        cs: "Çay s výhledem? Tohle ti jde."
+      joke:
+        en: "No promises. The radio started it."
+        cs: "Nic neslibuju. Rádio začalo."
+      dry:
+        en: "Same time, same light. I'll practise tonight."
+        cs: "Stejná doba, stejné světlo. Dneska večer budu trénovat."
+  - npc:
+      en: "Sun's gone. Keep the bear, I got the better shot anyway. See you at the booth."
+      cs: "Slunce je pryč. Medvěda si nech, stejně mám lepší záběr. Uvidíme se u střelnice."
+    replies:
+      flirt:
+        en: "Tag me. The bear wants credit."
+        cs: "Označ mě. Medvěd chce uznání."
+      joke:
+        en: "The bear and I will be training."
+        cs: "S medvědem budeme trénovat."
+      dry:
+        en: "See you tomorrow, Maya."
+        cs: "Zítra ahoj, Mayo."
+    reactions:
+      flirt:
+        en: "The bear gets a tag. You get a heart. Bye!"
+        cs: "Medvěd dostane označení. Ty srdíčko. Ahoj!"
+      joke:
+        en: "He can't even hold a rifle. Bye, sharpshooter!"
+        cs: "Vždyť neudrží ani pušku. Ahoj, hvězdo střelnice!"
+      dry:
+        en: "Tomorrow. Bring your aim, I'm bringing mine."
+        cs: "Zítra. Přines si mušku, já si přinesu svoji."

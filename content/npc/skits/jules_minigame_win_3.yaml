@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules right after the player beat him at darts in the Karaköy Darts Club.
+id: jules_minigame_win_3
+character: jules
+context: minigame_win
+city: istanbul
+beats:
+  - npc:
+      en: "You win. At darts. My guitar hand is shaking, I swear. Three hours of playing and now it thinks every dart is a strum."
+      cs: "Vyhráváš ty. V šipkách. Ruka, co hraje na kytaru, se mi třese, přísahám. Tři hodiny hraní a teď si myslí, že každá šipka je úder do strun."
+    replies:
+      flirt:
+        en: "Your hand's fine. You just got distracted."
+        cs: "Ruku máš v pohodě. Jen ses nechal rozptýlit."
+      joke:
+        en: "So you strummed the wall. Twice."
+        cs: "Takže jsi brnkal do zdi. Dvakrát."
+      dry:
+        en: "Shaky hand. Fair excuse."
+        cs: "Třesoucí se ruka. Férová výmluva."
+    reactions:
+      flirt:
+        en: "Distracted. Yes. By the scoreboard. Mostly."
+        cs: "Rozptýlit. Jo. Tabulí se skóre. Hlavně."
+      joke:
+        en: "And the wall didn't even applaud."
+        cs: "A zeď ani nezatleskala."
+      dry:
+        en: "Fair. And the only one I've got."
+        cs: "Férová. A jediná, co mám."
+  - npc:
+      en: "This club hasn't changed the board in years. The bullseye is basically a crater. And you still keep hitting it."
+      cs: "Tady v klubu terč nevyměnili celé roky. Střed je skoro kráter. A ty ho stejně pořád trefuješ."
+    replies:
+      flirt:
+        en: "I aim for what I like."
+        cs: "Mířím na to, co se mi líbí."
+      joke:
+        en: "Big crater, easy target."
+        cs: "Velký kráter, snadný cíl."
+      dry:
+        en: "Practice. And luck."
+        cs: "Trénink. A štěstí."
+    reactions:
+      flirt:
+        en: "Ha. So you like craters. Noted."
+        cs: "Cha. Takže tě baví krátery. Beru na vědomí."
+      joke:
+        en: "Then why did I miss it? The crater hates me."
+        cs: "Tak proč jsem ho minul? Kráter mě nesnáší."
+      dry:
+        en: "Mostly luck. Let me believe that."
+        cs: "Hlavně štěstí. Nech mě tomu věřit."
+  - npc:
+      en: "House rule: loser buys çay. The guy at the bar already has two glasses ready. He saw my last throw."
+      cs: "Pravidlo podniku: poražený platí čaj. Barman už má připravené dvě skleničky. Viděl můj poslední hod."
+    replies:
+      flirt:
+        en: "Then sit with me while I drink it."
+        cs: "Tak si ke mně přisedni, než ho vypiju."
+      joke:
+        en: "He saw it? The ceiling saw it closer."
+        cs: "Viděl ho? Strop ho viděl zblízka."
+      dry:
+        en: "Two çay. Thanks."
+        cs: "Dva čaje. Díky."
+    reactions:
+      flirt:
+        en: "Sitting I can do. No aiming needed."
+        cs: "Sedět zvládnu. Na to se mířit nemusí."
+      joke:
+        en: "There's a hole in the ceiling now. My signature."
+        cs: "Ve stropě je teď díra. Můj podpis."
+      dry:
+        en: "Two çay. My wallet, my shame."
+        cs: "Dva čaje. Moje peněženka, moje ostuda."
+  - npc:
+      en: "From the window you can see the ferries to Kadıköy. I'd write a song about losing, but it would be far too long."
+      cs: "Z okna jsou vidět trajekty do Kadıköy. Napsal bych písničku o prohře, ale byla by moc dlouhá."
+    replies:
+      flirt:
+        en: "Write one about who won instead."
+        cs: "Napiš radši jednu o tom, kdo vyhrál."
+      joke:
+        en: "Call it 'Treble Twenty? Never'."
+        cs: "Pojmenuj ji „Trojitá dvacítka? Nikdy“."
+      dry:
+        en: "Keep it short. Two verses."
+        cs: "Ať je krátká. Dvě sloky."
+    reactions:
+      flirt:
+        en: "About you? That one needs a better chorus. I'll work on it."
+        cs: "O tobě? Ta potřebuje lepší refrén. Zapracuju na tom."
+      joke:
+        en: "Ha! That's the whole album."
+        cs: "Cha! To je celé album."
+      dry:
+        en: "Two verses. One about the board, one about the ceiling."
+        cs: "Dvě sloky. Jedna o terči, jedna o stropu."
+  - npc:
+      en: "Rematch next week? My hand will be rested. No gig the night before, I promise. Or a short one."
+      cs: "Odveta příští týden? Ruka bude odpočatá. Večer předtím žádný koncert, slibuju. Nebo aspoň krátký."
+    replies:
+      flirt:
+        en: "I'll come. For the darts. Mostly."
+        cs: "Přijdu. Kvůli šipkám. Hlavně."
+      joke:
+        en: "Bring the guitar. If you lose, you play the losing song."
+        cs: "Vezmi kytaru. Když prohraješ, zahraješ tu písničku o prohře."
+      dry:
+        en: "Next week. Same board."
+        cs: "Příští týden. Stejný terč."
+    reactions:
+      flirt:
+        en: "Mostly. I'll take mostly. See you!"
+        cs: "Hlavně. I to beru. Uvidíme se!"
+      joke:
+        en: "Deal. Both verses. Loudly. Bye!"
+        cs: "Platí. Obě sloky. Nahlas. Ahoj!"
+      dry:
+        en: "Same board. Same crater. Bye."
+        cs: "Stejný terč. Stejný kráter. Ahoj."

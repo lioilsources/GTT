@@ -1,0 +1,32 @@
+# İstanbul – Nasreddin Hoca fıkraları, kendi sözlerimizle (specs/radiotalk.md).
+lang: tr
+city: istanbul
+voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: tr, speed: 1.0}
+intros:
+  - {id: i1, text: "Ve şimdi, bir fıkra."}
+  # cs: A teď vtip.
+  - {id: i2, text: "Bir sonraki şarkıdan önce, Nasreddin Hoca'dan kısa bir hikâye."}
+  # cs: Před další písničkou krátký příběh o Nasreddinu Hodžovi.
+  - {id: i3, seed: 11, text: "İstanbul, bu eski fıkra sizin için."}
+  # cs: Istanbule, tahle stará anekdota je pro vás.
+jokes:
+  - {id: j01, text: "Nasreddin Hoca komşusundan bir kazan ödünç almış. Geri verirken içine küçük bir tencere koymuş: «Kazanınız doğurdu.» Komşu çok sevinmiş. Bir süre sonra Hoca kazanı yine almış ama geri getirmemiş. «Kazanınız öldü» demiş. «Hiç kazan ölür mü?» «Doğurduğuna inandın da, öldüğüne neden inanmıyorsun?»"}
+  # cs: Hodža si od souseda půjčí kotel a vrátí ho s malým hrncem uvnitř: „Váš kotel porodil.“ Soused má radost. Pak si kotel půjčí znovu a nevrátí: „Váš kotel umřel.“ „Copak kotel může umřít?“ „Že porodil, jste uvěřil, tak proč ne, že umřel?“
+  - {id: j02, text: "Hoca bir düğüne eski kıyafetleriyle gitmiş, kimse yüzüne bakmamış. Eve dönüp en güzel kürkünü giymiş ve geri gelmiş. Bu sefer onu en güzel yere oturtmuşlar, önüne sıcak çorba koymuşlar. Hoca kürkünün yenini çorbaya batırmış: «Ye kürküm, ye! Bu ikram bana değil, sana.»"}
+  # cs: Hodža přijde na svatbu ve starých šatech a nikdo si ho nevšimne. Doma si oblékne nejhezčí kožich a vrátí se. Teď ho posadí na čestné místo a dají mu polévku. Namáčí do ní rukáv kožichu: „Jez, kožíšku, jez! Tohle pohoštění není pro mě, ale pro tebe.“
+  - {id: j03, text: "Hoca göl kenarında oturmuş, suya kaşık kaşık yoğurt mayası katıyormuş. Görenler sormuş: «Hocam, ne yapıyorsun?» «Göle maya çalıyorum.» «Göl hiç maya tutar mı?» Hoca gülümsemiş: «Ya tutarsa!»"}
+  # cs: Hodža sedí u jezera a lžičkou přidává do vody jogurtové kvásko. „Co to děláš?“ „Zakvašuju jezero na jogurt.“ „Copak se jezero může srazit?“ „A co když jo!“
+  - {id: j04, text: "Hoca eşeğine ters binmiş, öğrencileri de arkasından yürüyormuş. Neden ters bindiğini sormuşlar. «Düz binsem size sırtımı dönerim. Siz önden yürüseniz bana sırtınızı dönersiniz. Böyle hem yol alıyoruz hem de yüz yüze konuşuyoruz.»"}
+  # cs: Hodža jede na oslu obráceně a žáci jdou za ním. Proč obráceně? „Kdybych seděl normálně, otočil bych se k vám zády. Kdybyste šli napřed, otočili byste se zády vy ke mně. Takhle jedeme a ještě si koukáme do očí.“
+  - {id: j05, seed: 11, text: "Biri Hoca'ya sormuş: «Dünyanın ortası neresi?» Hoca eşeğinin ön ayağını göstermiş: «Tam burası.» «Nereden biliyorsun?» «İnanmıyorsan git, kendin ölç.»"}
+  # cs: „Kde je střed světa?“ Hodža ukáže na přední kopyto svého osla: „Přesně tady.“ „Jak to víš?“ „Jestli nevěříš, jdi si to změřit.“
+  - {id: j06, text: "Bir gece sokakta gürültü olmuş. Hoca yorganına sarınıp ne oluyor diye bakmaya çıkmış. Kalabalıkta biri yorganı kapıp kaçmış. Hoca eve dönünce karısı sormuş: «Kavga neymiş?» «Yorgan yüzündenmiş. Yorgan gitti, kavga bitti.»"}
+  # cs: V noci je na ulici hluk. Hodža se zabalí do peřiny a jde se podívat. V davu mu někdo peřinu sebere a uteče. Doma se žena ptá: „O co šlo?“ „O peřinu. Peřina je pryč, hádka skončila.“
+  - {id: j07, text: "Hoca evde yüzüğünü kaybetmiş ama bahçede arıyormuş. Komşusu sormuş: «Evde kaybettiysen neden burada arıyorsun?» «Çünkü evin içi karanlık, bahçe ise aydınlık.»"}
+  # cs: Hodža ztratí prsten doma, ale hledá ho na zahradě. „Když jsi ho ztratil doma, proč hledáš tady?“ „Protože doma je tma, kdežto na zahradě je světlo.“
+  - {id: j08, text: "Komşusu Hoca'dan eşeğini ödünç istemiş. «Eşek evde yok» demiş Hoca. Tam o sırada ahırdan eşek anırmış. «Hocam, eşek içeride işte!» Hoca kaşlarını çatmış: «Sen benim sözüme mi inanıyorsun, eşeğin sesine mi?»"}
+  # cs: Soused si chce půjčit Hodžova osla. „Osel není doma.“ Vtom osel ve stáji zahýká. „Vždyť tam je!“ Hodža se zamračí: „Komu věříš víc, mně, nebo oslovi?“
+  - {id: j09, text: "Hoca bir gece kuyuya bakmış, suyun içinde ayı görmüş. «Ay kuyuya düşmüş!» deyip bir ipe kanca bağlamış. Kanca bir taşa takılmış, Hoca asılmış, ip kopmuş ve Hoca sırtüstü düşmüş. Gözünü açınca gökte ayı görmüş: «Düştük ama olsun, ayı yerine çıkardık!»"}
+  # cs: Hodža v noci vidí ve studni měsíc. „Měsíc spadl do studny!“ Spustí hák na provaze, hák se zachytí o kámen, Hodža zatáhne, provaz praskne a on spadne na záda. Otevře oči a vidí měsíc na nebi: „Upadli jsme, ale co, měsíc jsme vrátili na místo!“
+  - {id: j10, text: "Bir köylü Hoca'ya tavşan getirmiş, Hoca da tavşan çorbası pişirip ikram etmiş. Ertesi hafta birkaç kişi gelmiş: «Tavşanı getirenin komşularıyız.» Onlara da çorba verilmiş. Sonra komşuların komşuları gelmiş. Hoca önlerine bir kâse sıcak su koymuş: «Buyurun, bu da tavşanın suyunun suyu.»"}
+  # cs: Vesničan přinese Hodžovi zajíce a dostane zaječí polévku. Za týden přijdou další: „Jsme sousedé toho, kdo přinesl zajíce.“ I oni dostanou polévku. Pak přijdou sousedé sousedů. Hodža jim postaví misku horké vody: „Prosím, tohle je vývar z vývaru toho zajíce.“
