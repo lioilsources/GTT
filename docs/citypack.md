@@ -89,8 +89,11 @@ MountainsSimulator/terrain-fetch (`internal/dem/`).
   z asijské země na evropskou estakádu: asijská polovina nad úžinou ve vrstvě 0, bez zábradlí)
   a Galatský most.
 - `deck_height_m` je skutečná výška nad vodou, převýší se jako terén.
-- Pata konstrukce (pozemní silnice + most, nájezd nebo tunel ve vrstvě 0) drží v conform výšku
-  uzlu do úhlopříčky buňky před všemi silnicemi (`ConformParams.Anchors`; Haydarpaşa Köprüsü).
+- `elevated_flag` platí i obráceně: pozemní hrana, která do uzlu mostu vede pod conformovaným
+  terénem (> `buried_m` aspoň `run_m`), je most (Haydarpaşa Köprüsü: u paty nadjezdu vlastnila
+  buňky Tıbbiye Caddesi o 10 m výš, auto jelo po terénu 2,1 m nad mostovkou a spadlo na ni).
+  Kotva výšky paty v conformu ani pahýl mostovky jako silnice nefungovaly: rozbily pás sousední
+  silnice (Praha Kongresová, Tokio C1).
 
 Zdroje: NYC AWS Terrain Tiles (USGS 3DEP, veřejné dílo; NYC 1 ft DEM má neověřenou licenci).
 Praha zatím také AWS Terrain Tiles (EU-DEM/SRTM, ~25 m, povrchový model): ČÚZK DMR 4G i 5G jsou
@@ -376,9 +379,9 @@ Neznámé id v `from` je chyba kroku (Overture id se mezi vydáními mohou změn
 
 Historický poloostrov, Galata, Beyoğlu bez Kasımpaşy, Beşiktaş, Ortaköy, Bosporský most s nájezdy
 a asijský břeh od Beylerbeyi přes Üsküdar a Harem do Kadıköy (`plans/M9_ISTANBUL.md` X1):
-12 242 uzlů, 15 869 hran (5 818 ponechaných), 32 181 hmot budov, 952 chunků, 49 spotů, 159 hran
-tramvají (T1, nostalgická na İstiklalu) a 28 zastávek, 27 064 stromů (OSM 4 %, zbytek Poissonův
-výsev), balíček 7,4 MB (chunky 4,4 MB). Build s fetch ~10 min.
+12 245 uzlů, 15 872 hran (5 818 ponechaných + 3 mostovky z rozdělených nájezdů), 32 175 hmot
+budov, 952 chunků, 58 spotů, 159 hran tramvají (T1, nostalgická na İstiklalu) a 28 zastávek,
+25 190 stromů (OSM 4 %, zbytek Poissonův výsev), 54 tras trajektů, balíček 7,4 MB (chunky 4,4 MB). Build s fetch ~10 min.
 
 - **Moře:** Bospor, Zlatý roh a Marmara jsou v Overture jen popisky (`physical`), plocha vody
   chybí a chráněné území „Marmara Denizi ve Adalar Özel Çevre Koruma Bölgesi“ (`land_use`

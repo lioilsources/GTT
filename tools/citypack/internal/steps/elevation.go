@@ -303,14 +303,13 @@ func Elevation(e *Env) error {
 			}
 		}
 		terrain.Conform(tg, func(p geo.Pt) float64 { return math.Max(floor, (ground(p)-z0)*tt.Exaggeration) }, gameWater, roads,
-			terrain.ConformParams{SupportM: gm * math.Sqrt2, MarginM: tp.Trench.MarginM, BlendM: tt.BlendM, UnderwaterM: tp.UnderwaterM, FitStepM: tp.ConformFit.StepM, FitPasses: tp.ConformFit.Passes,
-				Anchors: structureFeet(in, res)})
+			terrain.ConformParams{SupportM: gm * math.Sqrt2, MarginM: tp.Trench.MarginM, BlendM: tt.BlendM, UnderwaterM: tp.UnderwaterM, FitStepM: tp.ConformFit.StepM, FitPasses: tp.ConformFit.Passes})
 		return tg
 	}
 	tg := conform(res)
 	// A ground edge that leaves a deck in the air (its nodes went to another road below, NYC West
 	// 38th Street over the Lincoln Tunnel approach) becomes a bridge; profile and conform again.
-	if n := flagElevated(g, in.Edges, res, tg.Bilinear, tp.ElevatedFlag.AboveM, tp.ElevatedFlag.RunM); n > 0 {
+	if n := flagElevated(g, in.Edges, res, tg.Bilinear, tp.ElevatedFlag.AboveM, tp.ElevatedFlag.BuriedM, tp.ElevatedFlag.RunM); n > 0 {
 		slog.Info("elevation: unflagged deck ends flagged as bridges, profile and conform again", "edges", n)
 		res = terrain.Profile(in, params)
 		tg = conform(res)
