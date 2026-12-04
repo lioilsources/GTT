@@ -96,6 +96,24 @@ describe('style A flat vector (specs/style.md v2)', () => {
     expect(cityFlag(st.risograph, 'moscow', false)).toBe(false);
   });
 
+  it('istanbul (style F): own skin from color.city.istanbul (terracotta roofs, turquoise landmarks); shadows and zebras on, risograph off', () => {
+    const p = cityPalette('istanbul');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('moscow'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCityIstanbulLand));
+    expect(p.water).toEqual(rgba(tokens.colorCityIstanbulWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCityIstanbulAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCityIstanbulLandmark));
+    expect(p.facades).toEqual(tokens.colorCityIstanbulFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCityIstanbulRoof));
+    expect(p.roofEdge).toEqual(rgba(tokens.colorCityIstanbulRoofEdge));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCityIstanbulCastShadow));
+    expect(cityFlag(st.castShadow, 'istanbul', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'istanbul', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'istanbul', false)).toBe(false);
+  });
+
   it('palette: nyc gets roof, roofEdge and castShadow; prague, the default and night do not', () => {
     const p = cityPalette('nyc');
     expect(p.roof).toEqual(rgba(tokens.colorCityNycRoof));

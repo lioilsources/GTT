@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris right after she beat the player at reversi in the Üsküdar tea garden, facing the Maiden's Tower.
+id: iris_minigame_lose_3
+character: iris
+context: minigame_lose
+city: istanbul
+beats:
+  - npc:
+      en: "Reversi is mine! Sorry. Every flip felt like a plot twist. Chapter twelve, and suddenly everything is white."
+      cs: "Reversi je moje! Promiň. Každé otočení bylo jako dějový zvrat. Dvanáctá kapitola a najednou je všechno bílé."
+    replies:
+      flirt:
+        en: "You turned my evening around too."
+        cs: "Otočila jsi i můj večer."
+      joke:
+        en: "I demand a sequel."
+        cs: "Žádám pokračování."
+      dry:
+        en: "Good game. You saw the corners early."
+        cs: "Dobrá hra. Rohy jsi viděla brzy."
+    reactions:
+      flirt:
+        en: "Around? Oh. That's a nice twist. I didn't see it coming."
+        cs: "Otočila? Ach. To je hezký zvrat. Ten jsem nečekala."
+      joke:
+        en: "Sequels are always weaker. You'll win the sequel."
+        cs: "Pokračování bývají slabší. To vyhraješ ty."
+      dry:
+        en: "Corners are like first chapters. Whoever owns them owns the ending."
+        cs: "Rohy jsou jako první kapitoly. Kdo je má, má i konec."
+  - npc:
+      en: "The waiter just refilled our çay again without asking. Third tulip glass. In this tea garden, glasses don't stay empty."
+      cs: "Číšník nám zase dolil čaj, ani se nezeptal. Třetí tulipánová sklenička. V téhle čajové zahrádce prázdné skleničky nevydrží."
+    replies:
+      flirt:
+        en: "I'd stay for a fourth. For the company."
+        cs: "Zůstanu i na čtvrtou. Kvůli společnosti."
+      joke:
+        en: "At this rate I'll float home across the Bosphorus."
+        cs: "Takhle domů přes Bospor doplavu."
+      dry:
+        en: "Small glasses. They add up."
+        cs: "Malé skleničky. Ale sčítá se to."
+    reactions:
+      flirt:
+        en: "Then I'll stop counting. Out loud, anyway."
+        cs: "Tak přestanu počítat. Aspoň nahlas."
+      joke:
+        en: "Float? Take the vapur. It's drier."
+        cs: "Doplavat? Vezmi si trajekt. Je sušší."
+      dry:
+        en: "Like footnotes. You don't notice them until there are forty."
+        cs: "Jako poznámky pod čarou. Nevšimneš si jich, dokud jich není čtyřicet."
+  - npc:
+      en: "Look, the Maiden's Tower. A tiny island, one tower, water all around. The perfect place to finish a novel."
+      cs: "Podívej, Dívčí věž. Malinký ostrov, jedna věž a kolem samá voda. Ideální místo, kde dočíst román."
+    replies:
+      flirt:
+        en: "Is there room for two readers?"
+        cs: "Vešli by se tam dva čtenáři?"
+      joke:
+        en: "And no library could ever ask for the book back."
+        cs: "A žádná knihovna by po tobě nemohla chtít knížku zpátky."
+      dry:
+        en: "No wifi. Strong argument."
+        cs: "Žádná wifi. Silný argument."
+    reactions:
+      flirt:
+        en: "Two readers, one lamp. That would be a fight over the light. A nice fight."
+        cs: "Dva čtenáři, jedna lampa. To by byl boj o světlo. Hezký boj."
+      joke:
+        en: "They'd send a boat. Libraries always find me."
+        cs: "Poslali by loďku. Knihovny si mě vždycky najdou."
+      dry:
+        en: "Strong. And the gulls don't talk during the good parts."
+        cs: "Silný. A rackové při napínavých pasážích nemluví."
+  - npc:
+      en: "My favourite moment was when the whole edge was yours and I flipped it back. Like a villain who turns out to be the narrator."
+      cs: "Nejradši mám tu chvíli, kdy celý okraj patřil tobě a já ho otočila zpátky. Jako padouch, ze kterého se vyklube vypravěč."
+    replies:
+      flirt:
+        en: "Keep flipping. I like the story."
+        cs: "Klidně otáčej dál. Ten příběh mě baví."
+      joke:
+        en: "So I'm the villain? I want a better costume."
+        cs: "Takže mám roli padoucha? Chci lepší kostým."
+      dry:
+        en: "One bad move. Noted."
+        cs: "Jeden špatný tah. Beru na vědomí."
+    reactions:
+      flirt:
+        en: "Then I'll write a sequel. You get a bigger part."
+        cs: "Tak napíšu pokračování. Dostaneš větší roli."
+      joke:
+        en: "A cape. Every villain deserves a cape and a monologue."
+        cs: "Plášť. Každý padouch si zaslouží plášť a monolog."
+      dry:
+        en: "Just one. The rest were quite good. Honestly."
+        cs: "Jen jeden. Ostatní byly docela dobré. Fakt."
+  - npc:
+      en: "The last ferry to Karaköy leaves soon. I'll read on deck if the wind lets me. Rematch next time? You get the corners first."
+      cs: "Za chvíli jede poslední trajekt do Karaköy. Budu číst na palubě, jestli vítr dovolí. Odveta příště? Rohy tě nechám vybrat první."
+    replies:
+      flirt:
+        en: "Save me a seat on deck."
+        cs: "Drž mi místo na palubě."
+      joke:
+        en: "If the wind takes your book, I'm not swimming for it."
+        cs: "Jestli ti vítr vezme knížku, neplavu pro ni."
+      dry:
+        en: "Rematch. Same table."
+        cs: "Odveta. Stejný stůl."
+    reactions:
+      flirt:
+        en: "Next to the gulls, then. Bye!"
+        cs: "Tak vedle racků. Ahoj!"
+      joke:
+        en: "Fair. The gulls can have it. Bye!"
+        cs: "Férové. Ať si ji vezmou rackové. Ahoj!"
+      dry:
+        en: "Same table, same çay. Good night."
+        cs: "Stejný stůl, stejný čaj. Dobrou."

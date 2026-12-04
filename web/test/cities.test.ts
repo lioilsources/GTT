@@ -54,12 +54,15 @@ describe('start city (specs/cities.md "Výchozí město")', () => {
     expect(pickStartCity(null, null, cityIdValues)).toBe('nyc');
   });
 
-  it('every generated city is selectable by ?city (Tokyo since M4, Moscow since M6)', () => {
+  it('every generated city is selectable by ?city (Tokyo since M4, Moscow since M6, Istanbul since M9)', () => {
     for (const id of cityIdValues) expect(pickStartCity(id, null, cityIdValues)).toBe(id);
     expect(cityIdValues as readonly string[]).toContain('tokyo');
     expect(cityIdValues as readonly string[]).toContain('moscow');
     expect(pickStartCity('moscow', 'tokyo', cityIdValues)).toBe('moscow');
     expect(new URL(cityUrl('https://example.test/?city=nyc', 'moscow')).searchParams.get('city')).toBe('moscow');
+    expect(cityIdValues as readonly string[]).toContain('istanbul');
+    expect(cityIdValues[cityIdValues.length - 1]).toBe('istanbul');
+    expect(pickStartCity('istanbul', 'moscow', cityIdValues)).toBe('istanbul');
   });
 
   it.skipIf(!existsSync(join(root, 'build', 'packs', 'moscow', 'manifest.pb')))('moscow pack: own cityId, right-hand traffic (manifest.driveSide)', async () => {
@@ -68,6 +71,17 @@ describe('start city (specs/cities.md "Výchozí město")', () => {
     expect(city.manifest.cityId).toBe('moscow');
     expect(city.manifest.driveSide).toBe('right');
     expect(city.graphPb.nodes.length).toBeGreaterThan(0);
+  });
+
+  it.skipIf(!existsSync(join(root, 'build', 'packs', 'istanbul', 'manifest.pb')))('istanbul pack: own cityId, right-hand traffic, Bosphorus Bridge on a structure, sea named', async () => {
+    const dir = join(root, 'build', 'packs', 'istanbul');
+    const city = await City.load({ read: async (p) => new Uint8Array(readFileSync(join(dir, p))) });
+    expect(city.manifest.cityId).toBe('istanbul');
+    expect(city.manifest.driveSide).toBe('right');
+    expect(city.graphPb.nodes.length).toBeGreaterThan(0);
+    const names = city.graphPb.names;
+    const bridge = city.graphPb.edges.filter((e) => /^15 Temmuz/.test(names[e.name] ?? '') && e.bridge);
+    expect(bridge.length).toBeGreaterThan(0);
   });
 
   it('last city round trip through storage', () => {

@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). The player bumps Ray's cab in slow Beşiktaş traffic on the Bosphorus Bridge approach. Small dent, nobody hurt.
+id: ray_crash_3
+character: ray
+context: crash
+city: istanbul
+beats:
+  - npc:
+      en: "Easy, easy. A little tap. Nobody hurt? Good. At this speed even the gulls are overtaking us."
+      cs: "Klid, klid. Jen ťuknutí. Nikomu nic? Dobře. Touhle rychlostí nás předjíždějí i racci."
+    replies:
+      flirt:
+        en: "Sorry. I just wanted to get closer."
+        cs: "Promiň. Lákalo mě to blíž k tobě."
+      joke:
+        en: "My car wanted to cross the bridge first."
+        cs: "Moje auto chtělo přes most jako první."
+      dry:
+        en: "My fault. I looked away. Sorry."
+        cs: "Moje chyba. Pohled mi utekl jinam. Promiň."
+    reactions:
+      flirt:
+        en: "Closer? There's a queue to the bridge. Everyone's close here."
+        cs: "Blíž? Na most se stojí fronta. Tady jsou si blízko všichni."
+      joke:
+        en: "Ha! Everybody wants to be first. The bridge doesn't care."
+        cs: "Cha! Každý chce být první. Mostu je to jedno."
+      dry:
+        en: "Honest. Good. Let's look at it like adults."
+        cs: "Upřímně. Dobře. Podíváme se na to jako dospělí."
+  - npc:
+      en: "Look. A small dent and some of your paint on my bumper. My cab has had worse. It's had thirty years of worse."
+      cs: "Hele. Malý důlek a trochu tvého laku na mém nárazníku. Můj taxík zažil horší. Třicet let horšího."
+    replies:
+      flirt:
+        en: "Then we match now. That's sweet."
+        cs: "Tak teď ladíme. To je milé."
+      joke:
+        en: "Call it a souvenir from the bridge."
+        cs: "Ber to jako suvenýr od mostu."
+      dry:
+        en: "Let's take photos for the insurance."
+        cs: "Vyfotíme to pro pojišťovnu."
+    reactions:
+      flirt:
+        en: "Matching paint. My wife will have questions."
+        cs: "Ladící lak. Manželka se bude vyptávat."
+      joke:
+        en: "Better than a fridge magnet. Ha!"
+        cs: "Lepší než magnetka na lednici. Cha!"
+      dry:
+        en: "Photos. Good. You think like a professional."
+        cs: "Fotky. Dobře. Uvažuješ jako profík."
+  - npc:
+      en: "You know my theory? Every bridge has a toll. And every bump has a lesson. The toll you pay at the gate. The lesson you pay here."
+      cs: "Znáš moji teorii? Každý most má mýto. A každé ťuknutí má lekci. Mýto zaplatíš u brány. Lekci tady."
+    replies:
+      flirt:
+        en: "And what do I pay you, teacher?"
+        cs: "A co zaplatím tobě, učiteli?"
+      joke:
+        en: "So the lesson is more expensive than the toll?"
+        cs: "Takže lekce je dražší než mýto?"
+      dry:
+        en: "The lesson: keep more distance."
+        cs: "Lekce: držet větší odstup."
+    reactions:
+      flirt:
+        en: "A smile and your insurance number. That's the whole fee."
+        cs: "Úsměv a číslo pojistky. To je celý honorář."
+      joke:
+        en: "Always. But the lesson you only pay once. If you listen."
+        cs: "Vždycky. Ale lekci platíš jen jednou. Když posloucháš."
+      dry:
+        en: "Exactly. Two car lengths. Three if it's raining."
+        cs: "Přesně. Dvě délky auta. Tři, když prší."
+  - npc:
+      en: "Now, the horns behind us are singing. Let's pull over by the kerb and do the papers there, no shouting."
+      cs: "A teď, troubení za námi už zpívá. Zajedeme k obrubníku a papíry vyřídíme tam, bez křiku."
+    replies:
+      flirt:
+        en: "Lead the way. I'll follow you anywhere."
+        cs: "Veď. Pojedu za tebou kamkoli."
+      joke:
+        en: "Should we wave to the horns?"
+        cs: "Máme tomu troubení zamávat?"
+      dry:
+        en: "Okay. Hazards on."
+        cs: "Dobře. Zapínám výstražná světla."
+    reactions:
+      flirt:
+        en: "Anywhere? Just to the kerb. Gently this time."
+        cs: "Kamkoli? Jen k obrubníku. Tentokrát jemně."
+      joke:
+        en: "Wave, smile, they'll forget in a minute. Traffic has no memory."
+        cs: "Zamávat, usmát se, za minutu zapomenou. Provoz nemá paměť."
+      dry:
+        en: "Hazards. Good. Calm is contagious."
+        cs: "Výstražná. Dobře. Klid je nakažlivý."
+  - npc:
+      en: "Done. Papers signed, nobody hurt, and we learned something. That's a good day on this bridge."
+      cs: "Hotovo. Papíry podepsané, nikomu nic a něco jsme se naučili. Tak to je na tomhle mostě dobrý den."
+    replies:
+      flirt:
+        en: "Can I bump into you again? Gently?"
+        cs: "Můžu do tebe zase vrazit? Jemně?"
+      joke:
+        en: "Put the lesson on my toll receipt."
+        cs: "Připiš tu lekci na účtenku za mýto."
+      dry:
+        en: "Thanks for being calm, Ray."
+        cs: "Díky, že jsi v klidu, Rayi."
+    reactions:
+      flirt:
+        en: "Next time, just say hello. Cheaper. Go well."
+        cs: "Příště prostě pozdrav. Levnější. Šťastnou cestu."
+      joke:
+        en: "Ha! Free of charge. Drive safe, and think."
+        cs: "Cha! Zdarma. Jezdi opatrně a přemýšlej."
+      dry:
+        en: "Calm costs nothing. Two car lengths. Bye!"
+        cs: "Klid nic nestojí. Dvě délky auta. Měj se!"

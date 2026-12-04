@@ -9,7 +9,7 @@ landmarks:
   - {id: hippodrome, name: Hippodrome of Constantinople, lat: 41.00610, lon: 28.97530, kind: plaza, hero: true}
   - {id: grand_bazaar, name: Grand Bazaar, lat: 41.01070, lon: 28.96800, kind: plaza, hero: true}   # the covered market has no Overture building
   - {id: spice_bazaar, name: Spice Bazaar, lat: 41.01660, lon: 28.97060, height_m: 15, hero: true}
-  - {id: new_mosque, name: New Mosque, lat: 41.01710, lon: 28.97140, height_m: 36, hero: true}
+  - {id: new_mosque, name: New Mosque, lat: 41.01693, lon: 28.97210, height_m: 36, hero: true}
   - {id: suleymaniye, name: Süleymaniye Mosque, lat: 41.01620, lon: 28.96390, height_m: 53, hero: true}
   - {id: fatih_mosque, name: Fatih Mosque, lat: 41.01950, lon: 28.94970, height_m: 50, hero: true}
   - {id: valens_aqueduct, name: Aqueduct of Valens, lat: 41.01600, lon: 28.95550, kind: plaza, hero: true}
