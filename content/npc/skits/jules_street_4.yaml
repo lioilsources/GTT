@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules busking on İstiklal Avenue while the red nostalgic tram rings through his solo and a street cat sleeps in his guitar case.
+id: jules_street_4
+character: jules
+context: street
+city: istanbul
+beats:
+  - npc:
+      en: "Hey! Stand right there, you're my audience now. I was halfway through a solo and the red tram rang its bell right on the high note."
+      cs: "Ahoj! Stoupni si sem, teď jsi moje publikum. Byl jsem v půlce sóla a červená tramvaj zazvonila přesně na vysokém tónu."
+    replies:
+      flirt:
+        en: "Play it again. Just for me."
+        cs: "Zahraj to znovu. Jen pro mě."
+      joke:
+        en: "That's not a tram. That's a duet."
+        cs: "To není tramvaj. To je duet."
+      dry:
+        en: "Old tram. It has right of way."
+        cs: "Stará tramvaj. Má přednost."
+    reactions:
+      flirt:
+        en: "Just for you. Before the tram comes back."
+        cs: "Jen pro tebe. Než se tramvaj vrátí."
+      joke:
+        en: "A duet! Only it's in a different key."
+        cs: "Duet! Jenže v jiné tónině."
+      dry:
+        en: "Right of way. Even over my solo. Sure."
+        cs: "Přednost. I před mým sólem. Jasně."
+  - npc:
+      en: "Also, look in my guitar case. A cat. She walked in during the second song and lay down on the coins. Now nobody can tip."
+      cs: "A koukni do pouzdra od kytary. Kočka. Vlezla tam během druhé písničky a lehla si na mince. Teď nikdo nemůže dát dýško."
+    replies:
+      flirt:
+        en: "Smart cat. She knows a good spot."
+        cs: "Chytrá kočka. Ví, kde je dobře."
+      joke:
+        en: "She's your manager. She takes a hundred percent."
+        cs: "To je tvoje manažerka. Bere sto procent."
+      dry:
+        en: "Move her. Gently."
+        cs: "Přesuň ji. Opatrně."
+    reactions:
+      flirt:
+        en: "She has taste. In music, I hope. Not just in coins."
+        cs: "Má vkus. Snad na hudbu, ne jen na mince."
+      joke:
+        en: "A hundred percent, and she still won't sign anything."
+        cs: "Sto procent, a stejně nic nepodepíše."
+      dry:
+        en: "I tried. She looked at me like I'm the stray."
+        cs: "Zkoušel jsem to. Podívala se na mě, jako bych byl toulavý já."
+  - npc:
+      en: "Here it comes again. Ding ding. Every twelve minutes. I'm writing it into the song now. If you can't beat the tram, join the tram."
+      cs: "A jede zase. Cink cink. Každých dvanáct minut. Teď ji píšu do písničky. Když tramvaj neporazíš, přidej se k ní."
+    replies:
+      flirt:
+        en: "Then I'll stay for the next ring."
+        cs: "Tak tu zůstanu do dalšího zazvonění."
+      joke:
+        en: "Tram featuring Jules. Big hit."
+        cs: "Tramvaj feat. Jules. Velký hit."
+      dry:
+        en: "Twelve minutes. Plan around it."
+        cs: "Dvanáct minut. Naplánuj si to."
+    reactions:
+      flirt:
+        en: "The next ring is in eleven minutes. Stay longer."
+        cs: "Další zazvonění je za jedenáct minut. Zůstaň dýl."
+      joke:
+        en: "The tram gets top billing. Of course it does."
+        cs: "Tramvaj má na plakátu větší písmo. Samozřejmě."
+      dry:
+        en: "Planning. Very professional. I never plan."
+        cs: "Plánovat. Hodně profesionální. Já nikdy neplánuju."
+  - npc:
+      en: "The man with the simit cart gave me one for free. He says my music is good for business. Bread for songs. Fair trade."
+      cs: "Pán s vozíkem simitů mi jeden dal zadarmo. Prý moje hudba pomáhá obchodu. Pečivo za písničky. Férový obchod."
+    replies:
+      flirt:
+        en: "One more song and I'll buy you two."
+        cs: "Za další písničku ti koupím dva."
+      joke:
+        en: "The cat will want a cut."
+        cs: "Kočka bude chtít podíl."
+      dry:
+        en: "A simit is a fair wage. Almost."
+        cs: "Simit je férová mzda. Skoro."
+    reactions:
+      flirt:
+        en: "Two! I'm the richest man on İstiklal."
+        cs: "Dva! Jsem nejbohatší chlap na İstiklalu."
+      joke:
+        en: "She already has the coins. The simit is mine."
+        cs: "Mince už má. Simit je můj."
+      dry:
+        en: "Almost. Add a çay and it's a salary."
+        cs: "Skoro. Přidej čaj a je z toho výplata."
+  - npc:
+      en: "Okay, last song before the wind off the Bosphorus gets into my strings. Thanks for the company. Say bye to the cat."
+      cs: "Dobře, poslední písnička, než se mi do strun dostane vítr od Bosporu. Díky za společnost. Rozluč se s kočkou."
+    replies:
+      flirt:
+        en: "Bye, cat. Bye, Jules. See you on İstiklal."
+        cs: "Ahoj, kočko. Ahoj, Julesi. Uvidíme se na İstiklalu."
+      joke:
+        en: "Bye, manager. Pay him properly."
+        cs: "Sbohem, manažerko. Plať ho pořádně."
+      dry:
+        en: "Good set. Bye."
+        cs: "Dobrý set. Ahoj."
+    reactions:
+      flirt:
+        en: "Same spot, same tram, same cat. Probably. Bye!"
+        cs: "Stejné místo, stejná tramvaj, stejná kočka. Asi. Ahoj!"
+      joke:
+        en: "She just yawned. That's a no. Bye!"
+        cs: "Zrovna zívla. To je ne. Ahoj!"
+      dry:
+        en: "Thanks. Come back when the tram takes a break. Bye."
+        cs: "Díky. Přijď, až si tramvaj dá pauzu. Ahoj."

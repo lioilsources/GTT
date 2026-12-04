@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana in Lamba Dükkânı in the Grand Bazaar, buying one lamp for the office and dodging a long chat over çay.
+id: dana_shop_2
+character: dana
+context: shop
+city: istanbul
+beats:
+  - npc:
+      en: "Hi. I need one lamp. For the office. One. This shop has about four hundred. I've set a timer: fifteen minutes."
+      cs: "Ahoj. Potřebuju jednu lampu. Do kanceláře. Jednu. Tenhle obchod jich má tak čtyři sta. Nastavila jsem si časovač: patnáct minut."
+    replies:
+      flirt:
+        en: "Fifteen minutes with you in a room full of lights? Sounds nice."
+        cs: "Patnáct minut s tebou v místnosti plné světel? To zní hezky."
+      joke:
+        en: "Four hundred lamps. Pick the one blinking in Morse."
+        cs: "Čtyři sta lamp. Vezmi tu, co bliká morseovkou."
+      dry:
+        en: "Desk lamp or ceiling?"
+        cs: "Stolní, nebo stropní?"
+    reactions:
+      flirt:
+        en: "Nice, yes. Bright, mostly. Fourteen fifty left."
+        cs: "Hezky, ano. Hlavně jasně. Zbývá čtrnáct padesát."
+      joke:
+        en: "They're all blinking. It's a bazaar. Everything is talking."
+        cs: "Blikají všechny. Je to bazar. Všechno tu mluví."
+      dry:
+        en: "Desk. Warm light, no fringe. Good question."
+        cs: "Stolní. Teplé světlo, bez třásní. Dobrá otázka."
+  - npc:
+      en: "The shopkeeper just brought me çay in a tulip glass. Now I owe him a conversation. That's how it works, right?"
+      cs: "Prodavač mi právě přinesl čaj ve skleničce jako tulipán. Teď mu dlužím rozhovor. Tak to tu chodí, ne?"
+    replies:
+      flirt:
+        en: "Drink slowly. I'll keep you company."
+        cs: "Pij pomalu. Udělám ti společnost."
+      joke:
+        en: "One glass, one chapter of his life story."
+        cs: "Jedna sklenička, jedna kapitola jeho životního příběhu."
+      dry:
+        en: "It's just hospitality. Enjoy it."
+        cs: "To je jen pohostinnost. Užij si to."
+    reactions:
+      flirt:
+        en: "Slowly is a risk. But the çay is good."
+        cs: "Pomalu je riziko. Ale ten čaj je dobrý."
+      joke:
+        en: "He's on chapter three. His cousin's ferry. I'm hooked, which is the problem."
+        cs: "Je u třetí kapitoly. Bratranec a jeho vapur. Chytlo mě to, a v tom je problém."
+      dry:
+        en: "Hospitality. Right. I'll drink it before it gets cold. Efficient and polite."
+        cs: "Pohostinnost. Jasně. Vypiju ho, než vystydne. Efektivní i zdvořilé."
+  - npc:
+      en: "He said a price. I'm supposed to say a lower one. I hate haggling. It's a meeting with no agenda."
+      cs: "Řekl cenu. Já mám říct nižší. Nesnáším smlouvání. Je to porada bez programu."
+    replies:
+      flirt:
+        en: "Smile at him. That's my whole strategy."
+        cs: "Usměj se na něj. To je celá moje strategie."
+      joke:
+        en: "Send him a calendar invite. 'Pricing, ten minutes.'"
+        cs: "Pošli mu pozvánku do kalendáře. „Cena, deset minut.“"
+      dry:
+        en: "Offer a fair number and stop there."
+        cs: "Nabídni férovou částku a dál nejdi."
+    reactions:
+      flirt:
+        en: "I smiled. He smiled. Nobody moved. A tie."
+        cs: "Usmála jsem se. On se usmál. Nikdo se nehnul. Remíza."
+      joke:
+        en: "Tempting. He doesn't strike me as a calendar person."
+        cs: "Lákavé. Nepůsobí jako člověk s kalendářem."
+      dry:
+        en: "One fair number. Done. He laughed and agreed. That's it?"
+        cs: "Jedna férová částka. Hotovo. Zasmál se a souhlasil. To je všechno?"
+  - npc:
+      en: "He's wrapping it in newspaper and string. Brass, warm light, little cut-out stars. My team will think I've gone soft."
+      cs: "Balí ji do novin a provázku. Mosaz, teplé světlo, vyřezávané hvězdičky. Můj tým si bude myslet, že jsem změkla."
+    replies:
+      flirt:
+        en: "Soft looks good on you."
+        cs: "Změklá ti sluší."
+      joke:
+        en: "Tell them it's a productivity lamp."
+        cs: "Řekni jim, že je to lampa na produktivitu."
+      dry:
+        en: "It's a nice lamp. That's all they'll see."
+        cs: "Je to hezká lampa. Nic víc v tom neuvidí."
+    reactions:
+      flirt:
+        en: "It doesn't. It looks like a delay. But thanks."
+        cs: "Nesluší. Vypadá jako zdržení. Ale díky."
+      joke:
+        en: "Stars for productivity. I'll put it in the quarterly report."
+        cs: "Hvězdičky pro produktivitu. Dám to do čtvrtletní zprávy."
+      dry:
+        en: "Good. A nice lamp. Nothing more to explain."
+        cs: "Dobře. Hezká lampa. Není co vysvětlovat."
+  - npc:
+      en: "The timer just went off. Thirteen minutes, one lamp, one çay, one cousin's ferry story. Under budget. Thanks for the backup."
+      cs: "Právě zazvonil časovač. Třináct minut, jedna lampa, jeden čaj, jeden příběh o bratrancově vapuru. Pod rozpočtem. Díky za podporu."
+    replies:
+      flirt:
+        en: "Next time, set the timer longer."
+        cs: "Příště si dej delší časovač."
+      joke:
+        en: "Don't trip over the carpets on the way out."
+        cs: "Cestou ven nezakopni o koberce."
+      dry:
+        en: "Good buy. See you."
+        cs: "Dobrý nákup. Měj se."
+    reactions:
+      flirt:
+        en: "Longer timer. I'll consider it. Briefly. Bye."
+        cs: "Delší časovač. Zvážím to. Krátce. Ahoj."
+      joke:
+        en: "The carpet sellers are already waving. I'm walking fast. Bye."
+        cs: "Prodavači koberců už mávají. Jdu rychle. Ahoj."
+      dry:
+        en: "It is. Thank you. Efficient company is rare."
+        cs: "To je. Děkuju. Efektivní společnost je vzácná."
