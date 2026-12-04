@@ -162,6 +162,9 @@ enum MinigameId {
   balik('balik'),
   dondurma('dondurma'),
   okey('okey'),
+  daruma('daruma'),
+  kendama('kendama'),
+  shogi('shogi'),
   ;
 
   const MinigameId(this.id);
@@ -218,4 +221,7 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.balik: MinigameMeta(id: 'balik', engine: 'arcade', targetLengthS: 180, cities: ['istanbul'], casinoLike: false),
   MinigameId.dondurma: MinigameMeta(id: 'dondurma', engine: 'arcade', targetLengthS: 120, cities: ['istanbul'], casinoLike: false),
   MinigameId.okey: MinigameMeta(id: 'okey', engine: 'tiles', targetLengthS: 360, cities: ['istanbul'], casinoLike: false),
+  MinigameId.daruma: MinigameMeta(id: 'daruma', engine: 'flick', targetLengthS: 180, cities: ['tokyo'], casinoLike: false),
+  MinigameId.kendama: MinigameMeta(id: 'kendama', engine: 'rhythm', targetLengthS: 180, cities: ['tokyo'], casinoLike: false),
+  MinigameId.shogi: MinigameMeta(id: 'shogi', engine: 'board', targetLengthS: 420, cities: ['tokyo'], casinoLike: false),
 };

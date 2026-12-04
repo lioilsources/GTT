@@ -1950,6 +1950,10 @@ export class TuningMinigames {
   readonly dondurma: TuningMinigamesDondurma;
   /** M9 Istanbul local game (specs/minigames/okey.md) */
   readonly okey: TuningMinigamesOkey;
+  /** M4 Tokyo local games (specs/minigames/daruma.md, kendama.md, shogi.md) */
+  readonly daruma: TuningMinigamesDaruma;
+  readonly kendama: TuningMinigamesKendama;
+  readonly shogi: TuningMinigamesShogi;
 
   constructor(r: R) {
     this.timeCapS = r.i('time_cap_s');
@@ -1992,6 +1996,9 @@ export class TuningMinigames {
     this.balik = new TuningMinigamesBalik(r.sub('balik'));
     this.dondurma = new TuningMinigamesDondurma(r.sub('dondurma'));
     this.okey = new TuningMinigamesOkey(r.sub('okey'));
+    this.daruma = new TuningMinigamesDaruma(r.sub('daruma'));
+    this.kendama = new TuningMinigamesKendama(r.sub('kendama'));
+    this.shogi = new TuningMinigamesShogi(r.sub('shogi'));
   }
 
   toJson(): Record<string, unknown> {
@@ -2036,6 +2043,9 @@ export class TuningMinigames {
       balik: this.balik.toJson(),
       dondurma: this.dondurma.toJson(),
       okey: this.okey.toJson(),
+      daruma: this.daruma.toJson(),
+      kendama: this.kendama.toJson(),
+      shogi: this.shogi.toJson(),
     };
   }
 }
@@ -3939,6 +3949,196 @@ export class TuningMinigamesOkey {
       time_cap_s: this.timeCapS,
       ai_think_s: this.aiThinkS,
       rack_cols: this.rackCols,
+    };
+  }
+}
+
+/** M4 Tokyo local games (specs/minigames/daruma.md, kendama.md, shogi.md) */
+export class TuningMinigamesDaruma {
+  towers: number;
+  /** knockable blocks per tower, the head excluded */
+  blocks: number;
+  /** light, medium, heavy block */
+  idealPower: number[];
+  /** half window of a clean knock by difficulty 1-5 */
+  window: number[];
+  perfectW: number;
+  goodW: number;
+  /** power scatter by difficulty */
+  jitter: number[];
+  /** wobble left over to the next strike */
+  settlePct: number;
+  wobStep: number;
+  weakWob: number;
+  strongWob: number;
+  strongStep: number;
+  /** the tower falls at this wobble */
+  wobMax: number;
+  perfectPts: number;
+  goodPts: number;
+  okPts: number;
+  clearBonus: number;
+  starPct: number[];
+  /** UI only: swipe length for power 100, per mille of the play width */
+  fullSwipe: number;
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.towers = r.i('towers');
+    this.blocks = r.i('blocks');
+    this.idealPower = r.il('ideal_power');
+    this.window = r.il('window');
+    this.perfectW = r.i('perfect_w');
+    this.goodW = r.i('good_w');
+    this.jitter = r.il('jitter');
+    this.settlePct = r.i('settle_pct');
+    this.wobStep = r.i('wob_step');
+    this.weakWob = r.i('weak_wob');
+    this.strongWob = r.i('strong_wob');
+    this.strongStep = r.i('strong_step');
+    this.wobMax = r.i('wob_max');
+    this.perfectPts = r.i('perfect_pts');
+    this.goodPts = r.i('good_pts');
+    this.okPts = r.i('ok_pts');
+    this.clearBonus = r.i('clear_bonus');
+    this.starPct = r.il('star_pct');
+    this.fullSwipe = r.i('full_swipe');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      towers: this.towers,
+      blocks: this.blocks,
+      ideal_power: this.idealPower,
+      window: this.window,
+      perfect_w: this.perfectW,
+      good_w: this.goodW,
+      jitter: this.jitter,
+      settle_pct: this.settlePct,
+      wob_step: this.wobStep,
+      weak_wob: this.weakWob,
+      strong_wob: this.strongWob,
+      strong_step: this.strongStep,
+      wob_max: this.wobMax,
+      perfect_pts: this.perfectPts,
+      good_pts: this.goodPts,
+      ok_pts: this.okPts,
+      clear_bonus: this.clearBonus,
+      star_pct: this.starPct,
+      full_swipe: this.fullSwipe,
+      time_cap_s: this.timeCapS,
+    };
+  }
+}
+
+export class TuningMinigamesKendama {
+  catches: number;
+  introCatches: number;
+  startGapMs: number[];
+  minGapMs: number[];
+  speedupEvery: number;
+  speedupMs: number;
+  spikeExtraMs: number;
+  spikePct: number[];
+  perfectMs: number;
+  goodMs: number;
+  okMs: number;
+  maxDrops: number;
+  perfectPts: number;
+  goodPts: number;
+  okPts: number;
+  spikeMult: number;
+  comboStep: number;
+  maxMult: number;
+  starPct: number[];
+  /** UI only */
+  leadInMs: number;
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.catches = r.i('catches');
+    this.introCatches = r.i('intro_catches');
+    this.startGapMs = r.il('start_gap_ms');
+    this.minGapMs = r.il('min_gap_ms');
+    this.speedupEvery = r.i('speedup_every');
+    this.speedupMs = r.i('speedup_ms');
+    this.spikeExtraMs = r.i('spike_extra_ms');
+    this.spikePct = r.il('spike_pct');
+    this.perfectMs = r.i('perfect_ms');
+    this.goodMs = r.i('good_ms');
+    this.okMs = r.i('ok_ms');
+    this.maxDrops = r.i('max_drops');
+    this.perfectPts = r.i('perfect_pts');
+    this.goodPts = r.i('good_pts');
+    this.okPts = r.i('ok_pts');
+    this.spikeMult = r.i('spike_mult');
+    this.comboStep = r.i('combo_step');
+    this.maxMult = r.i('max_mult');
+    this.starPct = r.il('star_pct');
+    this.leadInMs = r.i('lead_in_ms');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      catches: this.catches,
+      intro_catches: this.introCatches,
+      start_gap_ms: this.startGapMs,
+      min_gap_ms: this.minGapMs,
+      speedup_every: this.speedupEvery,
+      speedup_ms: this.speedupMs,
+      spike_extra_ms: this.spikeExtraMs,
+      spike_pct: this.spikePct,
+      perfect_ms: this.perfectMs,
+      good_ms: this.goodMs,
+      ok_ms: this.okMs,
+      max_drops: this.maxDrops,
+      perfect_pts: this.perfectPts,
+      good_pts: this.goodPts,
+      ok_pts: this.okPts,
+      spike_mult: this.spikeMult,
+      combo_step: this.comboStep,
+      max_mult: this.maxMult,
+      star_pct: this.starPct,
+      lead_in_ms: this.leadInMs,
+      time_cap_s: this.timeCapS,
+    };
+  }
+}
+
+export class TuningMinigamesShogi {
+  /** negamax plies per AI level 1..5 */
+  aiDepth: number[];
+  aiErrorPct: number[];
+  /** draw after this many plies */
+  maxPlies: number;
+  /** a win within this many plies = 3 stars */
+  fastPlies: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.aiDepth = r.il('ai_depth');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.maxPlies = r.i('max_plies');
+    this.fastPlies = r.i('fast_plies');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      ai_depth: this.aiDepth,
+      ai_error_pct: this.aiErrorPct,
+      max_plies: this.maxPlies,
+      fast_plies: this.fastPlies,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
     };
   }
 }
