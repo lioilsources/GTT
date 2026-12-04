@@ -170,7 +170,10 @@ async function main(): Promise<void> {
 
 const round = (v: number): number => Math.round(v * 100) / 100;
 
-main().catch((e: unknown) => {
-  console.error(e);
-  process.exit(1);
-});
+main().then(
+  () => process.exit(0), // the vite preview child keeps the event loop alive otherwise
+  (e: unknown) => {
+    console.error(e);
+    process.exit(1);
+  },
+);
