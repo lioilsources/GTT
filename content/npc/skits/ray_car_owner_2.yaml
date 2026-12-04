@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray finds the player in his old cab at the Sirkeci Station Taxi Rank; he has a fare to Kadıköy and they take the car ferry between two continents.
+id: ray_car_owner_2
+character: ray
+context: car_owner
+city: istanbul
+beats:
+  - npc:
+      en: "Excuse me. That seat has carried me for thirty years. It knows my back. It does not know yours."
+      cs: "Promiň. Tohle sedadlo mě vozí třicet let. Zná moje záda. Tvoje nezná."
+    replies:
+      flirt:
+        en: "It's warm. You left it in good shape."
+        cs: "Je vyhřáté. Nechal jsi ho v dobré kondici."
+      joke:
+        en: "We're getting to know each other."
+        cs: "Teprve se seznamujeme."
+      dry:
+        en: "I need a ride. I'll move over."
+        cs: "Potřebuju se svézt. Přesednu si."
+    reactions:
+      flirt:
+        en: "Warm from the sun, not from me. Don't flatter an old man."
+        cs: "Vyhřáté od slunce, ne ode mě. Nelichoť starému chlapovi."
+      joke:
+        en: "Ha! Slow down. This seat has standards."
+        cs: "Cha! Pomalu. Tohle sedadlo má nároky."
+      dry:
+        en: "Good. Passenger side. Where a person can think."
+        cs: "Dobře. Na místo spolujezdce. Tam se dá přemýšlet."
+  - npc:
+      en: "Here's the problem. I have a fare waiting in Kadıköy. That's the other side. Another continent, my friend."
+      cs: "Je tu problém. V Kadıköy na mě čeká zákazník. To je druhý břeh. Jiný kontinent, chápeš?"
+    replies:
+      flirt:
+        en: "A trip to another continent with you? Sounds nice."
+        cs: "Výlet na jiný kontinent s tebou? Zní to hezky."
+      joke:
+        en: "Do I need a passport for a taxi?"
+        cs: "Potřebuju na taxík pas?"
+      dry:
+        en: "How long does it take?"
+        cs: "Jak dlouho to trvá?"
+    reactions:
+      flirt:
+        en: "Nice? Wait for the traffic. Then tell me nice."
+        cs: "Hezky? Počkej na provoz. Pak mi řekni hezky."
+      joke:
+        en: "Only patience. Lots of patience. Ha!"
+        cs: "Jen trpělivost. Hodně trpělivosti. Cha!"
+      dry:
+        en: "Depends. On the water, on the wind, on fate."
+        cs: "Záleží. Na vodě, na větru, na osudu."
+  - npc:
+      en: "Two ways across. The bridge, or the car ferry. My theory: the bridge is for people in a hurry, the ferry for people who want to arrive."
+      cs: "Přes vodu se dá dvěma cestami. Mostem, nebo autotrajektem. Moje teorie: most je pro lidi, co spěchají, trajekt pro ty, co chtějí dorazit."
+    replies:
+      flirt:
+        en: "The ferry. More romantic."
+        cs: "Trajekt. Je romantičtější."
+      joke:
+        en: "Can't we just honk until the water moves?"
+        cs: "Nemůžeme troubit, dokud voda neuhne?"
+      dry:
+        en: "Whichever is faster now."
+        cs: "Co je teď rychlejší."
+    reactions:
+      flirt:
+        en: "Romantic? It smells of diesel and simit. But yes. Ferry."
+        cs: "Romantické? Voní naftou a simitem. Ale jo. Trajekt."
+      joke:
+        en: "I tried that once. The sea did not care. Ferry."
+        cs: "Jednou jsem to zkusil. Moře to nezajímalo. Trajekt."
+      dry:
+        en: "At this hour? The ferry. The bridge is a car park with a view."
+        cs: "Touhle dobou? Trajekt. Most je parkoviště s výhledem."
+  - npc:
+      en: "Look at that. Europe behind us, Asia ahead, and we're standing in the middle with a glass of çay. My favourite place in the world: in between."
+      cs: "Koukej. Evropa za námi, Asie před námi a my stojíme uprostřed se skleničkou çaje. Moje nejoblíbenější místo na světě: mezi."
+    replies:
+      flirt:
+        en: "In between with you isn't bad at all."
+        cs: "Mezi s tebou není vůbec špatné."
+      joke:
+        en: "So right now we're from nowhere?"
+        cs: "Takže teď nejsme odnikud?"
+      dry:
+        en: "Good tea. Calm water."
+        cs: "Dobrý čaj. Klidná voda."
+    reactions:
+      flirt:
+        en: "Careful, the gulls are listening. They gossip."
+        cs: "Opatrně, racci poslouchají. Drbou."
+      joke:
+        en: "From nowhere, going somewhere. That's everybody, my friend."
+        cs: "Odnikud, někam. To jsme my všichni."
+      dry:
+        en: "Calm water, calm mind. You learn fast."
+        cs: "Klidná voda, klidná hlava. Učíš se rychle."
+  - npc:
+      en: "Kadıköy pier. My fare's waving already. Next time you want my cab, just ask. I like company on the crossing."
+      cs: "Přístaviště v Kadıköy. Zákazník už mává. Příště, až budeš chtít můj taxík, prostě se zeptej. Na přejezdu mám rád společnost."
+    replies:
+      flirt:
+        en: "Then save me a seat on the next ferry."
+        cs: "Tak mi drž místo na dalším trajektu."
+      joke:
+        en: "I'll bring my own seat. It won't know your back."
+        cs: "Přinesu si vlastní sedadlo. Tvoje záda znát nebude."
+      dry:
+        en: "Thanks for the ride, Ray."
+        cs: "Díky za svezení, Rayi."
+    reactions:
+      flirt:
+        en: "Passenger side only. Now go, before I start the meter."
+        cs: "Jen místo spolujezdce. A běž, než pustím taxametr."
+      joke:
+        en: "Ha! Smart. Seats are loyal. Bye!"
+        cs: "Cha! Chytré. Sedadla jsou věrná. Měj se!"
+      dry:
+        en: "Thank the ferry. It did the work. Go well."
+        cs: "Poděkuj trajektu. Odvedl tu práci. Šťastnou cestu."

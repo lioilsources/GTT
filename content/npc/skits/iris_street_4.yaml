@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris at the old second-hand book stalls on Beyazıt Square, hunting for an old travel guide, then asking the way to the tram.
+id: iris_street_4
+character: iris
+context: street
+city: istanbul
+beats:
+  - npc:
+      en: "Hi! Sorry, I'm in the way. These old book stalls on Beyazıt Square... I've been here an hour. I'm hunting for an old travel guide."
+      cs: "Ahoj! Promiň, stojím v cestě. Tyhle stánky se starými knihami na náměstí Beyazıt... Jsem tu už hodinu. Hledám starého průvodce."
+    replies:
+      flirt:
+        en: "Take your time. I'm not in a hurry anymore."
+        cs: "Klidně si dej na čas. Já už nespěchám."
+      joke:
+        en: "A guide to where? You're already here."
+        cs: "Průvodce kam? Vždyť už tu jsi."
+      dry:
+        en: "An old guide. How old?"
+        cs: "Starého průvodce. Jak starého?"
+    reactions:
+      flirt:
+        en: "Oh. Then hold this pile for me. Carefully."
+        cs: "Ach. Tak mi podrž tuhle hromádku. Opatrně."
+      joke:
+        en: "To here, fifty years ago. That's the point."
+        cs: "Sem, ale před padesáti lety. O to jde."
+      dry:
+        en: "Older than me. Ideally with someone else's notes in the margins."
+        cs: "Starší než já. Ideálně s cizími poznámkami na okrajích."
+  - npc:
+      en: "The pigeons here are bold. One just walked across a poetry book like a critic."
+      cs: "Holubi jsou tady drzí. Jeden zrovna přešel přes sbírku básní jako kritik."
+    replies:
+      flirt:
+        en: "Even the pigeons follow you around."
+        cs: "I holubi za tebou chodí."
+      joke:
+        en: "Harsh review. Two stars, one feather."
+        cs: "Tvrdá recenze. Dvě hvězdičky, jedno pírko."
+      dry:
+        en: "They want your simit, not the poems."
+        cs: "Chtějí tvůj simit, ne básně."
+    reactions:
+      flirt:
+        en: "They follow the simit. I'm just carrying it."
+        cs: "Jdou za simitem. Já ho jen nesu."
+      joke:
+        en: "Better than my last review. Honestly."
+        cs: "Lepší než moje poslední recenze. Fakt."
+      dry:
+        en: "Right. The simit. I'll guard it with my life."
+        cs: "Jasně. Simit. Budu ho bránit vlastním tělem."
+  - npc:
+      en: "Want half? It's still warm. The sesame gets everywhere, into the books too. I'm a terrible customer."
+      cs: "Chceš půlku? Je ještě teplý. Sezam je všude, i v knížkách. Jsem hrozná zákaznice."
+    replies:
+      flirt:
+        en: "Half a simit with you? Deal."
+        cs: "Půlka simitu s tebou? Beru."
+      joke:
+        en: "Sesame bookmarks. Very local."
+        cs: "Sezamové záložky. Hodně místní."
+      dry:
+        en: "Yes. Thanks."
+        cs: "Ano. Díky."
+    reactions:
+      flirt:
+        en: "The bigger half is yours. Don't tell the pigeons."
+        cs: "Větší půlka je tvoje. Neříkej to holubům."
+      joke:
+        en: "I'll start a collection. Seeds of literature."
+        cs: "Založím sbírku. Semínka literatury."
+      dry:
+        en: "Short and grateful. I like that."
+        cs: "Stručně a vděčně. To se mi líbí."
+  - npc:
+      en: "Found it! A guide from before the bridges. It says the ferry is the only proper way to cross. Still true, I think."
+      cs: "Našla jsem ho! Průvodce z doby, kdy ještě nestály mosty. Píše se v něm, že na druhý břeh se pořádně jezdí jen trajektem. Pořád to platí, myslím."
+    replies:
+      flirt:
+        en: "Show me the best page."
+        cs: "Ukaž mi nejhezčí stránku."
+      joke:
+        en: "Does it rate the pigeons?"
+        cs: "Hodnotí taky holuby?"
+      dry:
+        en: "The ferry. Agreed."
+        cs: "Trajekt. Souhlas."
+    reactions:
+      flirt:
+        en: "Page forty. A sunset over the water, pencil hearts in the margin. Not mine!"
+        cs: "Strana čtyřicet. Západ slunce nad vodou a na okraji tužkou srdíčka. Nejsou moje!"
+      joke:
+        en: "Three stars. They haven't changed at all."
+        cs: "Tři hvězdičky. Vůbec se nezměnili."
+      dry:
+        en: "Good. You and the book agree. That's rare."
+        cs: "Dobře. Shodneš se s knížkou. To je vzácné."
+  - npc:
+      en: "Now I need the tram down to Eminönü. I got here by following a cat, so I'm a bit lost. Which way?"
+      cs: "Teď potřebuju tramvaj dolů do Eminönü. Sem jsem došla za jednou kočkou, takže trochu bloudím. Kudy?"
+    replies:
+      flirt:
+        en: "I'll walk you there. Slowly."
+        cs: "Doprovodím tě. Pomalu."
+      joke:
+        en: "Follow another cat. It worked last time."
+        cs: "Jdi za další kočkou. Minule to fungovalo."
+      dry:
+        en: "Down the hill, then left. The stop is by the square."
+        cs: "Z kopce dolů a doleva. Zastávka je u náměstí."
+    reactions:
+      flirt:
+        en: "Slowly. Good. Then I can read you a page on the way. Let's go!"
+        cs: "Pomalu. Dobře. Cestou ti přečtu stránku. Jdeme!"
+      joke:
+        en: "Ha. A cat would take me to the fish stalls. Thanks, bye!"
+        cs: "Cha. Kočka by mě dovedla k rybám. Díky, ahoj!"
+      dry:
+        en: "Down, then left. Got it. Thank you, and bye!"
+        cs: "Dolů, pak doleva. Mám to. Díky a ahoj!"
