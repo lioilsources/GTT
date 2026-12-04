@@ -20,6 +20,7 @@
 - id: F-003
   name: M0 world view (2.5D extrusion, camera, day/night)
   level: P2
+  spec: specs/world.md@1
   lead: flutter
   flutter: done
   web: wip
