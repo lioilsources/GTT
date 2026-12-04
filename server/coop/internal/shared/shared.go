@@ -692,6 +692,9 @@ var Cities = []City{
 			{ID: "yenikapi_drift", Kind: "pier", Minigame: 29, XDm: -17619, YDm: -16679},
 			{ID: "kennedy_start", Kind: "plaza", Minigame: 30, XDm: 10907, YDm: -5560},
 			{ID: "uskudar_reversi", Kind: "cafe", Minigame: 14, XDm: 31881, YDm: 9452},
+			{ID: "galata_bridge_anglers", Kind: "pier", Minigame: 36, XDm: -671, YDm: 2335},
+			{ID: "sultanahmet_dondurma", Kind: "stand", Minigame: 37, XDm: 1678, YDm: -10008},
+			{ID: "kadikoy_okey", Kind: "cafe", Minigame: 38, XDm: 44466, YDm: -31135},
 			{ID: "dolapdere_garage", Kind: "garage", Minigame: -1, XDm: 2097, YDm: 23907},
 			{ID: "booth_galata", Kind: "booth", Minigame: -1, XDm: 2097, YDm: 10008},
 			{ID: "booth_uskudar", Kind: "booth", Minigame: -1, XDm: 36076, YDm: 6672},
@@ -735,10 +738,10 @@ var Cities = []City{
 }
 
 // Minigames in catalog order (Pose.minigame).
-var Minigames = []string{"sirky", "oko", "dama", "desetitisic", "sipky", "strelnice", "taxi", "koulena", "kulicky", "cara", "nohejbal", "piskvorky", "ctyri", "mlyn", "reversi", "lode", "posuvne", "kviz", "prsi", "srdce", "kostky", "prase", "kulecnik", "bowling", "minigolf", "had", "cihly", "krtek", "hokej", "drift", "sprint", "stickball", "doubledutch", "sachy", "gorodki", "durak"}
+var Minigames = []string{"sirky", "oko", "dama", "desetitisic", "sipky", "strelnice", "taxi", "koulena", "kulicky", "cara", "nohejbal", "piskvorky", "ctyri", "mlyn", "reversi", "lode", "posuvne", "kviz", "prsi", "srdce", "kostky", "prase", "kulecnik", "bowling", "minigolf", "had", "cihly", "krtek", "hokej", "drift", "sprint", "stickball", "doubledutch", "sachy", "gorodki", "durak", "balik", "dondurma", "okey"}
 
 // Catalog target_min per minigame in catalog order (Result.ms bound, specs/coop.md v5).
-var MinigameTargetMin = []int{5, 7, 8, 7, 6, 5, 4, 6, 5, 4, 6, 6, 4, 7, 7, 6, 4, 4, 6, 9, 8, 5, 8, 7, 7, 4, 5, 2, 5, 2, 3, 5, 3, 6, 5, 6}
+var MinigameTargetMin = []int{5, 7, 8, 7, 6, 5, 4, 6, 5, 4, 6, 6, 4, 7, 7, 6, 4, 4, 6, 9, 8, 5, 8, 7, 7, 4, 5, 2, 5, 2, 3, 5, 3, 6, 5, 6, 3, 2, 6}
 
 // Cars in CarId order (Look.car).
 var Cars = []string{"bus_city", "bus_iskra", "coupe_nova", "coupe_strada", "hatch_city", "hatch_pip", "hatch_rally", "kolo", "kolobezka", "kombi_fjord", "kombi_woody", "lidovka", "limo_grand", "limo_stretch", "m0_coupe", "micro_cruiser", "micro_scoot", "mini_bolt", "mini_dot", "mini_pebble", "muscle_brute", "muscle_bulldog", "muscle_thunder", "off_bloc", "off_ridge", "pickup_hauler", "pickup_mesa", "sedan_ceylan", "sedan_crown", "sedan_harbor", "sedan_regent", "sedan_sokol", "spec_grill", "spec_rickshaw", "spec_trike", "super_arrow", "super_lumen", "super_vento", "taxi_ceylan", "taxi_classic", "taxi_metro", "taxi_sokol", "van_box", "van_courier", "van_dolmus", "van_wander", "vega_roadster", "vet_skyliner", "vet_tourer"}

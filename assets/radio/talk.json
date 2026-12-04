@@ -79,6 +79,26 @@
     "radio/ru/j09.mp3",
     "radio/ru/j10.mp3"
    ]
+  },
+  "istanbul": {
+   "lang": "tr",
+   "intros": [
+    "radio/tr/i1.mp3",
+    "radio/tr/i2.mp3",
+    "radio/tr/i3.mp3"
+   ],
+   "jokes": [
+    "radio/tr/j01.mp3",
+    "radio/tr/j02.mp3",
+    "radio/tr/j03.mp3",
+    "radio/tr/j04.mp3",
+    "radio/tr/j05.mp3",
+    "radio/tr/j06.mp3",
+    "radio/tr/j07.mp3",
+    "radio/tr/j08.mp3",
+    "radio/tr/j09.mp3",
+    "radio/tr/j10.mp3"
+   ]
   }
  }
 }

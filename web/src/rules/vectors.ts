@@ -34,7 +34,10 @@ import { StickballRules } from '../minigames/stickball/rules';
 import { DoubledutchRules } from '../minigames/doubledutch/rules';
 import { SachyRules } from '../minigames/sachy/rules';
 import { GorodkiRules } from '../minigames/gorodki/rules';
+import { BalikRules } from '../minigames/balik/rules';
+import { DondurmaRules } from '../minigames/dondurma/rules';
 import { DurakRules } from '../minigames/durak/rules';
+import { OkeyRules } from '../minigames/okey/rules';
 import { RouteRules } from '../drive/gps';
 import { FeedRules } from '../phone/feed';
 import { PassportRules } from '../passport/rules';
@@ -120,6 +123,9 @@ export const rulesModules: Record<string, () => AnyRules> = {
   sachy: () => new SachyRules() as unknown as AnyRules,
   gorodki: () => new GorodkiRules() as unknown as AnyRules,
   durak: () => new DurakRules() as unknown as AnyRules,
+  balik: () => new BalikRules() as unknown as AnyRules,
+  dondurma: () => new DondurmaRules() as unknown as AnyRules,
+  okey: () => new OkeyRules() as unknown as AnyRules,
   passport: () => new PassportRules() as unknown as AnyRules,
   dialogue: () => new DialogueRules() as unknown as AnyRules,
   cars: () => new CarsRules() as unknown as AnyRules,
