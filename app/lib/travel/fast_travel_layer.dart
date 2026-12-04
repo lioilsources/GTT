@@ -39,7 +39,7 @@ class FastTravelLayer extends StatelessWidget {
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: Tokens.spaceMd, vertical: Tokens.spaceSm),
                               child: Text(
-                                l.travelUnlocked(toast),
+                                travel.unlockedPier ? l.travelPierUnlocked(toast) : l.travelUnlocked(toast),
                                 style: const TextStyle(
                                   color: Color(Tokens.colorTravelLine),
                                   fontSize: Tokens.fontHudSmall,
@@ -59,11 +59,13 @@ class FastTravelLayer extends StatelessWidget {
                       child: Center(
                         child: FilledButton(
                           style: FilledButton.styleFrom(
-                            backgroundColor: const Color(Tokens.colorTravelEntry),
+                            backgroundColor: Color(
+                              travel.metroHere.value!.pier ? Tokens.colorTravelFerry : Tokens.colorTravelEntry,
+                            ),
                             foregroundColor: const Color(Tokens.colorTravelCardText),
                           ),
                           onPressed: travel.openMetro,
-                          child: Text(l.travelMetro),
+                          child: Text(travel.metroHere.value!.pier ? l.travelFerry : l.travelMetro),
                         ),
                       ),
                     ),
@@ -72,7 +74,7 @@ class FastTravelLayer extends StatelessWidget {
             ),
             if (from != null)
               Positioned.fill(
-                child: _MetroCard(travel: travel, from: from.name),
+                child: _MetroCard(travel: travel, from: from.name, pier: from.pier),
               ),
             if (cut != null) Positioned.fill(child: _LineCard(cut: cut)),
           ],
@@ -85,9 +87,12 @@ class FastTravelLayer extends StatelessWidget {
 /// The metro card: every other unlocked station with its fare (greyed when the cash is short), the
 /// travelLocked line while some station is locked, and "Zpět".
 class _MetroCard extends StatelessWidget {
-  const _MetroCard({required this.travel, required this.from});
+  const _MetroCard({required this.travel, required this.from, required this.pier});
   final FastTravelController travel;
   final String from;
+
+  /// A ferry card (piers and ferry fares, specs/travel.md v2).
+  final bool pier;
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +130,7 @@ class _MetroCard extends StatelessWidget {
                       width: double.infinity,
                       child: FilledButton(
                         style: FilledButton.styleFrom(
-                          backgroundColor: const Color(Tokens.colorTravelEntry),
+                          backgroundColor: Color(pier ? Tokens.colorTravelFerry : Tokens.colorTravelEntry),
                           foregroundColor: const Color(Tokens.colorTravelCardText),
                         ),
                         onPressed: ch.affordable ? () => travel.metro(ch.point.id) : null,
@@ -133,11 +138,11 @@ class _MetroCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                if (travel.world?.anyLocked ?? false)
+                if (pier ? (travel.world?.anyPierLocked ?? false) : (travel.world?.anyLocked ?? false))
                   Padding(
                     padding: const EdgeInsets.only(bottom: Tokens.spaceSm),
                     child: Text(
-                      l.travelLocked,
+                      pier ? l.travelFerryLocked : l.travelLocked,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Color(Tokens.colorUiTextMuted), fontSize: Tokens.fontHudSmall),
                     ),
@@ -170,13 +175,17 @@ class _LineCard extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(cut.metro ? Icons.subway : Icons.local_taxi, size: 56, color: const Color(Tokens.colorTravelCardText)),
+            Icon(
+              cut.ferry ? Icons.directions_boat : (cut.metro ? Icons.subway : Icons.local_taxi),
+              size: 56,
+              color: const Color(Tokens.colorTravelCardText),
+            ),
             const SizedBox(height: Tokens.spaceMd),
             Container(
               width: 160,
               height: 6,
               decoration: BoxDecoration(
-                color: const Color(Tokens.colorTravelLine),
+                color: Color(cut.ferry ? Tokens.colorTravelFerry : Tokens.colorTravelLine),
                 borderRadius: BorderRadius.circular(Tokens.radiusPill),
               ),
             ),

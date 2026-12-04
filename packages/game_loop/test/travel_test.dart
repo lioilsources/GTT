@@ -45,11 +45,48 @@ void main() {
       final t = tuning.travel;
       expect(TravelConfig.fromTuning(t, ['x']).toJson(), {
         'stations': ['x'],
+        'piers': <String>[],
         'fareBase': t.fareBase,
         'farePerKm': t.farePerKm,
         'taxiBase': t.taxiBase,
         'taxiPerKm': t.taxiPerKm,
+        'ferryBase': t.ferryBase,
+        'ferryPerKm': t.ferryPerKm,
       });
+    });
+
+    test('v2 ferry: piers unlock and load like stations, ferry only between unlocked piers', () {
+      const fc = TravelConfig(
+        stations: ['a', 'b'],
+        piers: ['pa', 'pb'],
+        fareBase: 30,
+        farePerKm: 4,
+        taxiBase: 60,
+        taxiPerKm: 25,
+        ferryBase: 40,
+        ferryPerKm: 8,
+      );
+      expect(ferryFare(fc, 38245), 70);
+      final r = TravelRules();
+      var s = r.init(fc.toJson(), 1);
+      expect([for (final a in r.legalActions(s)) a.station ?? a.op], ['load', 'a', 'b', 'pa', 'pb']);
+      s = r.apply(s, const TravelAction.load(['pb', 'a', 'zz', 'pb']));
+      expect(s.unlocked, ['pb', 'a']);
+      s = r.apply(s, const TravelAction.unlock('pa'));
+      s = r.apply(s, const TravelAction.ferry('pa', 'pb', 38245, 70));
+      expect(s.last, (op: 'ferry', amount: 70));
+      for (final bad in [
+        const TravelAction.ferry('pa', 'pb', 38245, 69),
+        const TravelAction.ferry('pa', 'pa', 0, 100),
+        const TravelAction.ferry('a', 'pa', 10, 100),
+        const TravelAction.metro('pa', 'pb', 10, 100),
+      ]) {
+        expect(() => r.apply(s, bad), throwsA(isA<IllegalAction>()));
+      }
+      expect(
+        r.actionFromJson(const TravelAction.ferry('pa', 'pb', 5, 9).toJson()),
+        const TravelAction.ferry('pa', 'pb', 5, 9),
+      );
     });
 
     test('init, load (unknown and duplicates drop), unlock, legalActions', () {
@@ -103,7 +140,7 @@ void main() {
     });
 
     test('ids and spec versions: travel 1, save 4', () {
-      expect((TravelRules().id, TravelRules().specVersion), ('travel', 1));
+      expect((TravelRules().id, TravelRules().specVersion), ('travel', 2));
       expect(SaveRules().specVersion, 4);
     });
   });

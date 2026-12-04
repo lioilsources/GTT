@@ -50,16 +50,23 @@ void moveTo(DriveWorld drive, PedestrianWorld? peds, void Function()? clearRoadb
 }
 
 /// The line card of a move: the target's name and whether it is a metro ride.
-typedef TravelCut = ({String name, bool metro});
+typedef TravelCut = ({String name, bool metro, bool ferry});
 
-/// Fast travel of client F (specs/travel.md P1): station unlocking, the "Metro" button and card, the
+/// Fast travel of client F (specs/travel.md P1, v2 ferry): station and pier unlocking, the "Metro" / "Trajekt" button and card, the
 /// Taxi phone app, the line card and the move. Port of web/src/travel/fastTravel.ts; [FastTravelLayer]
 /// draws the HUD part. Off (no [world], no hooks) when `travel.enabled` is false.
 class FastTravelController extends ChangeNotifier {
   FastTravelController(this.game, this.phone, this.loop) {
     stations = stationsOf(game.city.spots.items);
+    piers = piersOf(game.city.spots.items);
     if (!tuning.travel.enabled) return;
-    final w = world = TravelWorld(stations, tuning, getCash: () => game.fleet.state.cash, setCash: game.fleet.setCash);
+    final w = world = TravelWorld(
+      stations,
+      tuning,
+      getCash: () => game.fleet.state.cash,
+      setCash: game.fleet.setCash,
+      piers: piers,
+    );
     w.load(loop.savedStations);
     loop.stations = () => [...w.unlocked];
     loop.onStationsRestored = w.load;
@@ -75,6 +82,9 @@ class FastTravelController extends ChangeNotifier {
   final PhoneController phone;
   final LoopController loop;
   late final List<TravelPoint> stations;
+
+  /// Ferry piers (specs/travel.md v2).
+  late final List<TravelPoint> piers;
   List<TaxiTarget> targets = const [];
 
   /// Null when travel is off (no module).
@@ -96,6 +106,9 @@ class FastTravelController extends ChangeNotifier {
 
   /// Name of the station in the "unlocked" toast shown now.
   final unlockedToast = ValueNotifier<String?>(null);
+
+  /// The stop in the toast is a ferry pier (travelPierUnlocked instead of travelUnlocked).
+  bool unlockedPier = false;
   double _toastS = 0;
 
   int get wanted => game.police.wantedLevel;
@@ -127,7 +140,8 @@ class FastTravelController extends ChangeNotifier {
 
   List<({double x, double y, int color})> _mapPoints() => [
     for (final id in world?.unlocked ?? const <String>[])
-      for (final s in [world!.station(id)!]) (x: s.x, y: s.y, color: Tokens.colorTravelEntry),
+      for (final s in [world!.station(id)!])
+        (x: s.x, y: s.y, color: s.pier ? Tokens.colorTravelFerry : Tokens.colorTravelEntry),
   ];
 
   /// HUD tick (~10×/s): unlocking by passing (not during a minigame or the result card), the toast,
@@ -140,6 +154,7 @@ class FastTravelController extends ChangeNotifier {
       final c = game.drive.car;
       final fresh = w.pass(c.x, c.y, c.layer, tuning.travel.unlockM);
       if (fresh.isNotEmpty) {
+        unlockedPier = fresh.last.pier;
         unlockedToast.value = fresh.last.name;
         _toastS = tuning.nav.toastS;
         loop.save();
@@ -176,7 +191,7 @@ class FastTravelController extends ChangeNotifier {
     final p = w?.station(to);
     if (w == null || from == null || p == null || w.metro(from.id, to) == null) return false;
     closeMetro();
-    _travel(p, metro: true);
+    _travel(p, metro: !from.pier, ferry: from.pier);
     return true;
   }
 
@@ -186,16 +201,16 @@ class FastTravelController extends ChangeNotifier {
     if (w == null || !offered) return false;
     final ch = taxiList().where((x) => x.point.id == id).firstOrNull;
     if (ch == null || !ch.affordable || w.taxi(ch.distDm) == null) return false;
-    _travel(ch.point, metro: false);
+    _travel(ch.point, metro: false, ferry: false);
     return true;
   }
 
   /// The line card over the world for travel.cut_s of real time, the move at its start (spec
   /// "Přesun"); the game stands under it. The accepted feed card and the navigation stay, the route
   /// is recomputed when the card goes.
-  void _travel(TravelPoint p, {required bool metro}) {
+  void _travel(TravelPoint p, {required bool metro, required bool ferry}) {
     phone.close();
-    cut.value = (name: p.name, metro: metro);
+    cut.value = (name: p.name, metro: metro, ferry: ferry);
     metroHere.value = null;
     game.pauseOverlays.register(GameOverlay.travel);
     moveTo(game.drive, game.peds, game.police.clearRoadblock, p);
@@ -222,17 +237,19 @@ class FastTravelController extends ChangeNotifier {
   // ---------- drawing: station entrances seen from above at the parking point
   void _paintWorld(ui.Canvas c) {
     final w = world;
-    if (w != null && stations.isNotEmpty) {
+    if (w != null && w.stops.isNotEmpty) {
       final t = tuning.travel;
       final open = Paint()..color = const Color(Tokens.colorTravelEntry);
+      final ferry = Paint()..color = const Color(Tokens.colorTravelFerry);
       final locked = Paint()..color = const Color(Tokens.colorTravelEntryLocked);
       final rect = Rect.fromCenter(center: Offset.zero, width: t.entryLM, height: t.entryWM);
-      for (final s in stations) {
+      final pier = Rect.fromCenter(center: Offset.zero, width: t.pierLM, height: t.pierWM);
+      for (final s in w.stops) {
         c
           ..save()
           ..translate(s.x, s.y)
           ..rotate(s.heading)
-          ..drawRect(rect, w.isUnlocked(s.id) ? open : locked)
+          ..drawRect(s.pier ? pier : rect, !w.isUnlocked(s.id) ? locked : (s.pier ? ferry : open))
           ..restore();
       }
     }

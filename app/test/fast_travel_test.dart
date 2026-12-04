@@ -313,7 +313,7 @@ void main() {
         expect(g.fleet.state.cash, 50);
         expect(ft.metroCard.value, isNull);
         // The line card: the move happened at its start, the game stands under it.
-        expect(ft.cut.value, (name: b.name, metro: true));
+        expect(ft.cut.value, (name: b.name, metro: true, ferry: false));
         expect(g.worldPaused, isTrue);
         expect(g.drive.car.x, closeTo(b.x, 1e-3));
         expect(g.drive.car.y, closeTo(b.y, 1e-3));
@@ -349,7 +349,7 @@ void main() {
       g.police.state.level = 0;
       expect(ft.taxi(target.point.id), isTrue);
       expect(g.fleet.state.cash, 0);
-      expect(ft.cut.value, (name: target.point.name, metro: false));
+      expect(ft.cut.value, (name: target.point.name, metro: false, ferry: false));
       expect(g.drive.car.x, closeTo(target.point.x, 1e-3));
       expect(g.drive.car.y, closeTo(target.point.y, 1e-3));
       expect(g.drive.traffic?.cars ?? const [], isEmpty);
