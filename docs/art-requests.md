@@ -212,6 +212,9 @@ Stávající portréty zůstávají pro New York (rozmanité město, ponechat).
 Soubory: `assets/npc/<city>/<id>.png` (= `_neutral`), `<id>_happy|_neutral|_annoyed.png` 1024×1024,
 `<id>_bust.png` 768×1280; rozměry, ořez, průhledné pozadí a styl jako v kap. 1, aby ladily s NYC.
 Města `prague`, `tokyo`, `moscow` → 6 postav × 5 souborů × 3 města = 90 obrázků.
+Istanbul (dávka istanbul-npc, M9-S3) přidává `istanbul` → dalších 30 obrázků; podoby: současní
+Istanbulané (influencerka v trenčkotu, barista z kahvehane, starší taxikář s knírem, knihomolka
+v kardiganu, muzikant s dlouhokrkou loutnou, manažerka v saku), popisy v `tools/art/make_npc_cities.py`.
 
 | id | archetyp | Praha | Tokio | Moskva |
 |---|---|---|---|---|
@@ -277,3 +280,4 @@ Klient: výběr portrétu podle města s návratem na `assets/npc/<id>*.png` pop
 - **Plochy miniher M2 (do zásoby)**, 25. 11. 2026: `assets/minigames/{karty_stul,kostky,sachy,kulecnik,bowling,hokej,minigolf,stickball,doubledutch}.png` 1080×1920 shora a `karty_rub.png` 512×768 (fiktivní rub Metropole: panorama v medailonu, bez písmen). Lícové strany karet nejsou (index a symboly kreslí klient). `tools/art/minigame_skins.py`.
 - **Fotomísta New York**, 25. 11. 2026: `assets/photos/nyc/<id>.png` 1080×1350, 20 výhledů podle spotů `kind: photo`, styl A. V1 (s601–603) měla falešné nápisy na taxících a prázdné billboardy, v2 je bez aut a billboardů v promptu; zbylé malé taxíky mají značky automaticky přebarvené na žlutou.
 - **Fotomísta a suvenýry Tokia a Moskvy (cities2)**, 26. 11. 2026: `assets/photos/tokyo/<id>.png` (10, styl D) a `assets/photos/moscow/<id>.png` (8, styl E) 1080×1350 podle spotů `kind: photo`; suvenýry `assets/souvenirs/<id>.png` 512² pro spoty `kind: souvenir` (vějíř, kapslová hračka, kuchyňský nůž; matrjošky, porcelánový šálek, pohlednice bez písma). Tokio přegenerováno dvakrát (stánky s lampiony a cedule se znaky), nakonec pohledy z vody, mostu a trávníku. Zbylé vlajky, lampiony se znaky a falešné popisky ploše přebarveny.
+- **Portréty NPC Istanbulu (istanbul-npc)**, 4. 12. 2026: `assets/npc/istanbul/<id>{,_happy,_neutral,_annoyed}.png` 1024² a `<id>_bust.png` 768×1280, 6 postav × 5 souborů = 30, styl a ořez jako gtt-npc-cities, seedy 1401–1406, průhledné pozadí (BiRefNet), 256 barev. `run_board.py` a `run_rmbg.py` berou `--base` (URL ComfyUI); `run_rmbg.py` bez `--comfy-input` nahrává vstup přes `/upload/image`.
