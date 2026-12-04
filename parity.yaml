@@ -867,6 +867,14 @@
   flutter: todo
   web: todo
 
+- id: F-101
+  name: "Místní vozidla Istanbulu: Ceylan 74, Ceylan 74 Taksi, Kervan Dolmuš (M9-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: todo
+  web: todo
+
 - id: F-105
   name: "Trajekt přes Bospor jako rychlý přesun: přístaviště, karta Trajekt, jízdné (M9-S10)"
   level: P0
