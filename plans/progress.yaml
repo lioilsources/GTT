@@ -311,17 +311,27 @@ items:
      evidence: "PR #391 (coop_core: klient protokolu 5, vektory coop v7 a scénář interp_jitter v Dartu), #392 (místo u stolu v mg_api a šesti hrách), #399 (Spolu v appce S1–S5), #402 (zásady soukromí), #403 (release workflowy s COOP_SERVER, docs/coop-apps.md: odkazy, oznámení, dotazníky storů), #404 (odkaz do appky, oznámení za COOP_PUSH, Sprint ve dvou), tento PR (parita F done F-086…F-094); kouřový test proti nasazenému serveru: web (Pages) a klient F u jednoho stolu, dáma 62 tahů, END_DONE, otisk 91537340 v obou; appka (macOS) v místnosti Prahy s coopboty; čeká na Ol1na: doména odkazů a Associated Domains (odkaz otevře appku), oznámení (APNs/FCM/odesílatel), dva telefony (verify M8-S6); propojení zařízení není (protokol v8)"}
 
   # ---------- M9 – Istanbul (plans/M9_ISTANBUL.md)
-  - {id: M9-S1, milestone: M9, name: "balíček Istanbul: oblast X1, 25 památek, spoty, terén a příroda, Bosporský most, validate", size: L, status: wip, started: 2026-12-04T00:40}
-  - {id: M9-S2, milestone: M9, name: "Istanbul v klientech: registrace, balíček, paleta stylu F (F-100)", size: M, status: todo}
-  - {id: M9-S3, milestone: M9, name: "grafika Istanbulu: style check F, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
-  - {id: M9-S4, milestone: M9, name: "místní vozidla Istanbulu: starý sedan, taxi, dolmuš", size: M, status: todo}
-  - {id: M9-S5, milestone: M9, name: "místní minihry Istanbulu: Okey, Rybaření z mostu, Chyť zmrzlinu", size: L, status: todo}
-  - {id: M9-S6, milestone: M9, name: "istanbulské skity a pas", size: M, status: todo}
-  - {id: M9-S7, milestone: M9, name: "rádio: turecké vtipy o Nasreddinu Hodžovi, namluvené na SPARKu", size: S, status: todo}
-  - {id: M9-S8, milestone: M9, name: "Spolu: místnost Istanbulu, nasazení serveru", size: S, status: todo}
-  - {id: M9-S9, milestone: M9, name: "3D památky Istanbulu (ruční modely)", size: L, status: todo}
-  - {id: M9-S10, milestone: M9, name: "trajekty přes Bospor jako rychlý přesun", size: L, status: wip, started: 2026-12-04T01:25}
-  - {id: M9-A1, milestone: M9, name: "citypack validate istanbul projde", size: S, status: todo}
+  - {id: M9-S1, milestone: M9, name: "balíček Istanbul: oblast X1, 25 památek, spoty, terén a příroda, Bosporský most, validate", size: L, status: "čeká na Ol1na", started: 2026-12-04T00:40, done: 2026-12-04T04:15,
+     evidence: "PR #437 (obsah, sea_from_land, oprava uzavření štěrbin, deck_name, tolerance validate pro strmé uličky), #438, #444; balíček pack-istanbul-ca5bc5502226 (7,4 MB, 12 242 uzlů, 32 181 hmot, 952 chunků, 58 spotů), citypack validate istanbul projde; web/test/bridges.test.ts: Bosporský, Galatský a Atatürkův most oběma směry, 34 mostů z břehu na břeh (známé: Haydarpaşa do kopce, jízda u zábradlí Bosporského mostu); Pages headless: Bosporský most 60 s ve vrstvě 1 klávesnicí, 0 chyb; na Ol1novi: rozsah X1, terén strmých uliček"}
+  - {id: M9-S2, milestone: M9, name: "Istanbul v klientech: registrace, balíček, paleta stylu F (F-100)", size: M, status: wip, started: 2026-12-04T01:15,
+     evidence: "W: PR #446 (testy výběru, balíčku, palety F, mostů; kód obecný), F: PR #447 (Palette.forCity, render test Galatského mostu); přibalení balíčku a složek grafiky do app/pubspec.yaml až s celou grafikou (#444)"}
+  - {id: M9-S3, milestone: M9, name: "grafika Istanbulu: style check F, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: wip, started: 2026-12-04T00:50,
+     evidence: "ComfyUI na SPARKu (sparkctl lease, Qwen-Image): portréty NPC #443, textury #451; pohlednice, fotomísta, suvenýry a sprity aut v dalších PR"}
+  - {id: M9-S4, milestone: M9, name: "místní vozidla Istanbulu: starý sedan, taxi, dolmuš", size: M, status: "čeká na Ol1na", started: 2026-12-04T01:00, done: 2026-12-04T03:05,
+     evidence: "PR #445: Ceylan 74, Ceylan 74 Taksi, Kervan Dolmuš (fiktivní, tag istanbul, laky stylu F, parkují); klienti beze změny kódu (CarId), parita F-101 obě done; sprity s grafikou Istanbulu, do té doby procedurální kresba"}
+  - {id: M9-S5, milestone: M9, name: "místní minihry Istanbulu: Okey, Rybaření z mostu, Chyť zmrzlinu", size: L, status: "čeká na Ol1na", started: 2026-12-04T01:20, done: 2026-12-04T04:10,
+     evidence: "Okey (tiles, 106 kamenů, 3 NPC): PR #440, #453 (vektory 8), #457 (W), #458 (F); Rybaření z mostu a Chyť zmrzlinu (arcade): #439, #456 (vektory 5+5), #441 (W), #442 (F), #459; parita F-103/F-104 obě done, F-102 v done PR Okey; spoty Kahvehane Çınaraltı (Kadıköy), Galata Bridge Anglers, Dondurmacı Arasta v balíčku ca5bc5502226; headless snímky bez chyb; na Ol1novi: obtížnost (okno záseknutí 0,37 s na úrovni 5, Okey 2–4 min, 2★ za remízu)"}
+  - {id: M9-S6, milestone: M9, name: "istanbulské skity a pas", size: M, status: "čeká na Ol1na", started: 2026-12-04T01:00, done: 2026-12-04T03:20,
+     evidence: "PR #449: 20 skitů city: istanbul (ulice, bar, obchod, minihry, nehoda, majitel auta), {en, cs}, místní příchuť jen místa, jídlo, doprava; web dialogue 8/8, flutter npc_dialogue; pas: 25 pohlednic Istanbulu; texty jsou DRAFT k přečtení"}
+  - {id: M9-S7, milestone: M9, name: "rádio: turecké vtipy o Nasreddinu Hodžovi, namluvené na SPARKu", size: S, status: "čeká na Ol1na", started: 2026-12-04T01:00, done: 2026-12-04T03:20,
+     evidence: "PR #450 (jokes.tr.yaml: 3 úvody, 10 fíker o Nasreddinu Hodžovi s českými překlady; Chatterbox Multilingual MIT, SPARK úloha 1204-265, 13 klipů 0,7 MB, kontrola Whisperem large-v3-turbo), #454 (F), #455 (W); na Ol1novi: poslech"}
+  - {id: M9-S8, milestone: M9, name: "Spolu: místnost Istanbulu, nasazení serveru", size: S, status: "čeká na Ol1na", started: 2026-12-04T02:20, done: 2026-12-04T03:00,
+     evidence: "seznam měst serveru z metro gen (#437: coop vektory, testy serveru pro pět měst); server na JODA aktualizován (git pull, docker compose --profile tunnel up -d --build), GET /v1/cities vrací istanbul se srazem; na Ol1novi: dva telefony v Istanbulu"}
+  - {id: M9-S9, milestone: M9, name: "3D památky Istanbulu (ruční modely)", size: L, status: "čeká na Ol1na", started: 2026-12-04T01:35, done: 2026-12-04T03:10,
+     evidence: "PR #448: Hagia Sofia a Modrá mešita z částí budov OSM v Overture (kupole lathe, minarety), Nová mešita, Galatská věž, Dívčí věž; 5 modelů, 5 927 trojúhelníků, models.pb 53 kB; validate projde; na Ol1novi: pohled ?camera=chase u Sultanahmetu"}
+  - {id: M9-S10, milestone: M9, name: "trajekty přes Bospor jako rychlý přesun", size: L, status: "čeká na Ol1na", started: 2026-12-04T01:25, done: 2026-12-04T04:15,
+     evidence: "specs/travel.md v2 PR #452 (přístaviště kind: ferry, akce ferry, vektory travel v2 16 případů webem), #460 (W), #461 (F); šest přístavišť; vektory v obou klientech shodné; parita F-038 a F-105 obě done; lodě jako kulisa zatím ne; na Ol1novi: projet Karaköy → Kadıköy trajektem"}
+  - {id: M9-A1, milestone: M9, name: "citypack validate istanbul projde", size: S, status: hotovo, started: 2026-12-04T00:40, done: 2026-12-04T04:15, evidence: "run/bin/citypack validate istanbul: validate ok (balíček ca5bc5502226)"}
   - {id: M9-A2, milestone: M9, name: "60 fps v Istanbulu na obou telefonech", size: S, status: todo}
   - {id: M9-A3, milestone: M9, name: "přepnutí pěti měst 10× bez pádu", size: S, status: todo}
   - {id: M9-A4, milestone: M9, name: "matice parity pro rozsah M9 zelená", size: M, status: todo}

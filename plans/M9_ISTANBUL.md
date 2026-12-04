@@ -67,3 +67,31 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | X7 | Citlivá místa | jen historické a kulturní stavby; žádné vojenské objekty, vlajky ani kaligrafie na pohlednicích |
 | X8 | Místní minihry | Okey, Rybaření z mostu, Chyť zmrzlinu (katalog 9.4 č. 86–88); výběr potvrdí Ol1n |
 | X9 | Trajekt | rychlý přesun jako metro (specs/travel.md), řídit loď hráč nebude |
+
+## Stav (2026-12-04)
+
+| Bod | PR | Stav |
+|---|---|---|
+| 1 balíček | #437, #438, #444 | `pack-istanbul-ca5bc5502226`, validate projde |
+| 2 klienti | W #446, F #447 | F přibalí balíček a složky grafiky jedním PR po celé grafice |
+| 3 styl F | #437 (paleta) | vlastní efekt zatím ne |
+| 4 grafika | #443, #451, … | portréty a textury hotové, zbytek běží |
+| 5 auta | #445 | |
+| 6 minihry | Okey #440, #453, #457, #458; Rybaření a Zmrzlina #439, #441, #442, #456, #459 | |
+| 7 skity | #449 | 20 skitů, DRAFT |
+| 8 rádio | #450, #454, #455 | Chatterbox Multilingual (MIT) |
+| 9 Spolu | #437 + nasazení na JODA | místnost Istanbulu živě |
+| 10 3D památky | #448 | 5 modelů |
+| 11 trajekty | #452, #460, #461 | specs/travel.md v2 |
+
+**Známé (k rozhodnutí nebo dalšímu kolu):**
+- Bosporský most je v Overture jedna 2,4km hrana z asijské země (vrstva 0) na evropskou estakádu
+  (vrstva 1): přejezd oběma směry drží, ale jízda u zábradlí ve 25 m/s z mostovky sjede
+  (`web/test/bridges.test.ts` `noRail`). Mostovka nad vodou má výšku podle `span` mezi portály
+  (HUD ~36 m n. m.), ne skutečných 64 m.
+- Nadjezd Haydarpaşa (strmá mostovka ve vrstvě 0 nad kolejištěm): do kopce ve 25 m/s skok 2,1 m.
+- `validate` má od Istanbulu širší tolerance terénu pro strmé uličky (`docs/citypack.md`).
+- Lodě jako kulisa po trasách trajektů (Prompts/03) zatím nejsou; trajekt je střih s kartou.
+- Pobřežní pás chráněného území (`land_use` protected) u přístavu Haydarpaşa a Yenikapı je
+  kreslený jako park.
+

@@ -383,7 +383,7 @@ výsev), balíček 7,4 MB (chunky 4,4 MB). Build s fetch ~10 min.
   terén 1,6 % (`road_gap_share` 0,02), pás vozovky 1,8 %, nejhůř 5,05 m na Bedrettin Sokağı
   (`road_strip` share 0,02, max 5,5 m), terén nad silnicí 0,9 % (`trench.share` 0,01; nábřeží
   v Haremu pod selimiyeským srázem). Ostatní města jsou pod původními limity.
-- **Mosty:** Bosporský most (O-1, `deck_height_m` 64), Galatský, Atatürkův; 73 hran na konstrukci.
+- **Mosty:** Bosporský most (O-1, `deck_height_m` 64; `deck_name` = jméno hrany v Overture, „15 Temmuz Şehitler Köprüsü“, když se liší od jména památky), Galatský, Atatürkův; 73 hran na konstrukci.
 - **buildings:** uzavření štěrbin (FL0) dávalo u jedné hmoty neplatný polygon (TopologyException
   v rozdílu); neplatné uzavření se opraví `ST_MakeValid`, platná zůstávají beze změny.
 - Velký bazar nemá v Overture budovu, je bod (`kind: plaza`).
