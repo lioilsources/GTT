@@ -14,6 +14,7 @@ import 'package:world_engine/world_engine.dart';
 
 import 'paint/bollards_painter.dart';
 import 'paint/car_painter.dart';
+import 'paint/night_lights.dart' show coneJumpGapM;
 import 'paint/controls_painter.dart';
 import 'paint/pedestrians_painter.dart';
 import 'paint/police_painter.dart';
@@ -882,7 +883,7 @@ class MetropoleGame extends Game {
       // A jump off a terrain edge (specs/terrain.md "Skok"): the car rises by the gap over the
       // ground; its shadow stays below, shrinks and slides away from the sun.
       final gap = drive.jump.gap;
-      if (!renderer.relief.on || gap < 0.05) return null;
+      if (!renderer.relief.on || gap < coneJumpGapM) return null;
       final car = drive.car;
       return carLift(car.x, car.y, camera.x, camera.y, gap, 0, tuning);
     }

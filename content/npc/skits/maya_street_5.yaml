@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya on Nakamise-dōri at dawn, before the shutters open, trying to shoot the empty lane up to Kaminarimon with a melon bun as a prop.
+id: maya_street_5
+character: maya
+context: street
+city: tokyo
+beats:
+  - npc:
+      en: "Shh, don't move. You're in my shot. No, actually, stay. An empty street with one mysterious stranger. That's art."
+      cs: "Pst, nehýbej se. Jsi mi v záběru. Ne, vlastně zůstaň. Prázdná ulice a jedna tajemná postava. To je umění."
+    replies:
+      flirt:
+        en: "Mysterious. I like that. Keep going."
+        cs: "Tajemná postava. To se mi líbí. Pokračuj."
+      joke:
+        en: "Do mysterious strangers get paid?"
+        cs: "Platí se tajemným postavám honorář?"
+      dry:
+        en: "I'll step aside."
+        cs: "Uhnu stranou."
+    reactions:
+      flirt:
+        en: "Don't get cocky. Mysterious only works if you don't talk."
+        cs: "Moc si nevyskakuj. Tajemná postava funguje, jen dokud mlčí."
+      joke:
+        en: "In exposure. Very valuable. Doesn't pay rent."
+        cs: "Ve formě publicity. Hrozně cenné. Na nájem to nestačí."
+      dry:
+        en: "No! Stay. Turn a bit. Look at the gate. Perfect."
+        cs: "Ne! Zůstaň. Trochu se natoč. Dívej se na bránu. Dokonalé."
+  - npc:
+      en: "I got up at four-thirty for this. In two hours this lane will be packed. Right now it's just me, you, and a guy sweeping. He's my favourite extra."
+      cs: "Kvůli tomuhle jsem vstávala v půl páté. Za dvě hodiny tu bude člověk na člověku. Teď jsem tu jen já, ty a pán, co zametá. Můj nejoblíbenější komparzista."
+    replies:
+      flirt:
+        en: "Worth getting up early for. The view, I mean."
+        cs: "Stálo to za brzké vstávání. Myslím ten výhled."
+      joke:
+        en: "Give him a credit at the end."
+        cs: "Dej mu jméno do titulků."
+      dry:
+        en: "Early light is good here."
+        cs: "Ranní světlo je tady dobré."
+    reactions:
+      flirt:
+        en: "The view. Sure. You're looking at me, not the gate."
+        cs: "Výhled. Jasně. Díváš se na mě, ne na bránu."
+      joke:
+        en: "Already did. ‘Broom: the gentleman in blue’."
+        cs: "Už jsem dala. „Koště: pán v modrém“."
+      dry:
+        en: "It's soft. Pink and grey. Like the inside of a shell. Ten out of ten."
+        cs: "Je měkké. Růžové a šedé. Jako vnitřek mušle. Deset z deseti."
+  - npc:
+      en: "My prop is a melon bun from the stand round the corner. In every frame. Its crispy top looks like a turtle shell. Very photogenic. Very hard not to eat."
+      cs: "Moje rekvizita je melounová bulka ze stánku za rohem. V každém záběru. Křupavý vršek jako želví krunýř. Hrozně fotogenická. A hrozně těžko se nesní."
+    replies:
+      flirt:
+        en: "Share it after the shoot?"
+        cs: "Rozdělíme se o ni po focení?"
+      joke:
+        en: "Does it have melon in it?"
+        cs: "Je v ní vůbec meloun?"
+      dry:
+        en: "Eat it. Buy another one."
+        cs: "Sněz ji. Kup si další."
+    reactions:
+      flirt:
+        en: "After. If it survives. It already lost a corner. Don't ask."
+        cs: "Až potom. Jestli přežije. Už přišla o roh. Neptej se."
+      joke:
+        en: "No! It's a lie! A delicious lie. Content is like that sometimes."
+        cs: "Ne! Je to lež! Výborná lež. Obsah je občas taky takový."
+      dry:
+        en: "They don't open until ten. This is the only bun. Treat it with respect."
+        cs: "Otvírají až v deset. Tohle je jediná bulka. Chovej se k ní s úctou."
+  - npc:
+      en: "Look at the shutters. Every shop has a painting on its metal shutter. You only see them when everything's closed. A secret gallery for early people."
+      cs: "Podívej na rolety. Každý obchod má na plechové roletě namalovaný obraz. Vidíš je, jen když je všechno zavřené. Je to jako tajná galerie pro ranní ptáčata."
+    replies:
+      flirt:
+        en: "Our secret, then."
+        cs: "Tak je to naše tajemství."
+      joke:
+        en: "A gallery with no gift shop? Rare."
+        cs: "Galerie bez obchodu se suvenýry? Vzácnost."
+      dry:
+        en: "Nice detail. Film them."
+        cs: "Pěkný detail. Natoč je."
+    reactions:
+      flirt:
+        en: "Ours. And the sweeping gentleman's. He knows everything."
+        cs: "Naše. A toho pána s koštětem. Ten ví všechno."
+      joke:
+        en: "Give it two hours. The whole street turns into one."
+        cs: "Dej tomu dvě hodiny. Pak je z celé ulice jeden velký obchod se suvenýry."
+      dry:
+        en: "Already filming. Slow pan, left to right. Very cinematic."
+        cs: "Už točím. Pomalý švenk zleva doprava. Hodně filmové."
+  - npc:
+      en: "The first shutter just went up. Golden minute is over. Thanks for being my mysterious stranger. You were a solid eight. Nine with the bun."
+      cs: "Zvedla se první roleta. Zlatá minutka je pryč. Díky za roli tajemné postavy. Za osm. S bulkou za devět."
+    replies:
+      flirt:
+        en: "Same time tomorrow? I'll be mysterious again."
+        cs: "Zítra ve stejnou dobu? Zase tajemně."
+      joke:
+        en: "Can the bun get its own account?"
+        cs: "Může mít bulka vlastní účet?"
+      dry:
+        en: "Send me the photos."
+        cs: "Pošli mi ty fotky."
+    reactions:
+      flirt:
+        en: "Four-thirty. If you can still be mysterious that early, it's love. Bye!"
+        cs: "V půl páté. Jestli umíš být tajemná postava i takhle brzo, je to láska. Ahoj!"
+      joke:
+        en: "It'll have more followers than me by Friday. Bye!"
+        cs: "Do pátku bude mít víc sledujících než já. Ahoj!"
+      dry:
+        en: "Tonight, edited. Don't post them before me. Bye!"
+        cs: "Večer, sestříhané. Nedávej je ven dřív než já. Ahoj!"

@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris reading at Standing Bar Kōkashita under the railway arches in Yūrakuchō, where every passing train shakes the glasses and the page.
+id: iris_bar_3
+character: iris
+context: bar
+city: tokyo
+beats:
+  - npc:
+      en: "Hold your glass. Here it comes. … There. Every three minutes a train goes over our heads and my sentence loses its verb."
+      cs: "Drž si skleničku. Už jede. … Tak. Každé tři minuty nám nad hlavou přejede vlak a moje věta přijde o sloveso."
+    replies:
+      flirt:
+        en: "I'd lose more than a verb next to you."
+        cs: "Vedle tebe se ztrácí víc než sloveso."
+      joke:
+        en: "Maybe the train is editing your book."
+        cs: "Možná ti ten vlak rediguje knížku."
+      dry:
+        en: "Why read here, then?"
+        cs: "Proč tedy číst zrovna tady?"
+    reactions:
+      flirt:
+        en: "Careful. I underline lines like that."
+        cs: "Opatrně. Takové věty si podtrhávám."
+      joke:
+        en: "Badly. It cut the best paragraph."
+        cs: "Špatně. Vyškrtl nejlepší odstavec."
+      dry:
+        en: "Because it's the only bar where nobody asks me to put the book away."
+        cs: "Protože je to jediný bar, kde mi nikdo neřekne, ať knížku schovám."
+  - npc:
+      en: "It's a standing bar. No chairs. My grandmother would say a book read standing up is half a book. She also said it about soup."
+      cs: "Je to bar na stání. Žádné židle. Babička říkávala, že knížka čtená vestoje je jen půl knížky. Totéž říkala o polévce."
+    replies:
+      flirt:
+        en: "Lean on me. Then it's a whole book."
+        cs: "Opři se o mě. Pak je to celá knížka."
+      joke:
+        en: "And a whole soup?"
+        cs: "A celá polévka?"
+      dry:
+        en: "The counter is the right height for it."
+        cs: "Pult má na to správnou výšku."
+    reactions:
+      flirt:
+        en: "Tempting. But then who holds the glass?"
+        cs: "Lákavé. Ale kdo pak bude držet skleničku?"
+      joke:
+        en: "Soup standing up is for emergencies. And ramen stalls."
+        cs: "Polévka vestoje je pro nouzové případy. A pro stánky s ramenem."
+      dry:
+        en: "It is. Elbow height. Someone thought about readers."
+        cs: "To má. Ve výšce loktů. Někdo myslel na čtenáře."
+  - npc:
+      en: "The owner writes the menu on wooden plates on the wall. I can read about half of them. The other half I order by pointing, and it's always a surprise."
+      cs: "Majitel píše nabídku na dřevěné destičky na zdi. Přečtu tak polovinu. Druhou polovinu objednávám ukazováním a pokaždé je to překvapení."
+    replies:
+      flirt:
+        en: "Point at something for me. I trust you."
+        cs: "Ukaž na něco i pro mě. Věřím ti."
+      joke:
+        en: "Worst surprise so far?"
+        cs: "Nejhorší překvapení zatím?"
+      dry:
+        en: "What's good here?"
+        cs: "Co je tu dobré?"
+    reactions:
+      flirt:
+        en: "Third from the left. Grilled, I think. Or pickled. We'll find out together."
+        cs: "Třetí zleva. Grilované, myslím. Nebo nakládané. Zjistíme to spolu."
+      joke:
+        en: "Something wobbly. I've decided it was a metaphor."
+        cs: "Něco, co se třáslo. Rozhodla jsem se, že to byla metafora."
+      dry:
+        en: "The skewers. And the quiet between two trains."
+        cs: "Špízy. A ticho mezi dvěma vlaky."
+  - npc:
+      en: "I'm reading a novel set on one night train. Under a real train the book shakes along. Very immersive. Very bad for my handwriting."
+      cs: "Čtu román, který se odehrává v jednom nočním vlaku. Pod opravdovým vlakem se kniha třese s ním. Hodně pohlcující. A hodně špatné pro poznámky na okraji."
+    replies:
+      flirt:
+        en: "Does it have a love story?"
+        cs: "Je v něm milostný příběh?"
+      joke:
+        en: "Read it on a real night train next time."
+        cs: "Příště ho čti v opravdovém nočním vlaku."
+      dry:
+        en: "How does it end?"
+        cs: "Jak to končí?"
+    reactions:
+      flirt:
+        en: "Two strangers, one compartment, a long tunnel. Draw your own conclusions."
+        cs: "Dva cizí lidé, jedno kupé, dlouhý tunel. Závěry nechám na tobě."
+      joke:
+        en: "And miss my stop? I always miss my stop when the book is good."
+        cs: "A přejet si zastávku? Tu přejedu vždycky, když je kniha dobrá."
+      dry:
+        en: "I don't know yet. Please don't let the train tell me."
+        cs: "Ještě nevím. Doufám, že mi to ten vlak neprozradí."
+  - npc:
+      en: "Last train is at midnight, and I'm two chapters from the end. That's tight. Stay for one more drink? You can turn the pages when the arches shake."
+      cs: "Poslední vlak jede o půlnoci a mně chybí dvě kapitoly do konce. To je těsné. Zůstaneš na ještě jednu? Můžeš mi otáčet stránky, když se oblouky třesou."
+    replies:
+      flirt:
+        en: "I'll turn pages for you all night."
+        cs: "Budu ti otáčet stránky celou noc."
+      joke:
+        en: "Page-turner. Literally. My new job."
+        cs: "Otáčeč stránek. Doslova. Moje nová práce."
+      dry:
+        en: "One more. Then the last train."
+        cs: "Ještě jednu. Pak poslední vlak."
+    reactions:
+      flirt:
+        en: "Until midnight. After that, the trains stop and so do I."
+        cs: "Do půlnoci. Potom přestanou jezdit vlaky i já."
+      joke:
+        en: "Unpaid. But the skewers are on me."
+        cs: "Neplacená. Ale špízy platím já."
+      dry:
+        en: "Deal. Chapter eleven. Hold your glass."
+        cs: "Platí. Jedenáctá kapitola. Drž si skleničku."

@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris reads at Tramvaychik Bar by Chistye Prudy with tea in a glass holder while trams ring outside; she talks about long winters and long books.
+id: iris_bar_4
+character: iris
+context: bar
+city: moscow
+beats:
+  - npc:
+      en: "Tramvaychik Bar. Everyone else ordered something stronger. I ordered tea, and they brought it in a glass with a metal holder. I'm never leaving."
+      cs: "Tramvaychik Bar. Všichni ostatní si dali něco silnějšího. Já si objednala čaj a přinesli ho ve skleničce s kovovým podstavcem. Už odsud neodejdu."
+    replies:
+      flirt:
+        en: "Then I'll stay too. For the tea. Mostly."
+        cs: "Tak tu zůstanu taky. Kvůli čaji. Hlavně."
+      joke:
+        en: "The holder is fancier than my whole kitchen."
+        cs: "Ten podstavec je honosnější než celá moje kuchyň."
+      dry:
+        en: "Same for me, please. I'm driving."
+        cs: "Pro mě taky, prosím. Řídím."
+    reactions:
+      flirt:
+        en: "Mostly. I'll write that word in the margin and underline it."
+        cs: "Hlavně. To slovo si napíšu na okraj a podtrhnu."
+      joke:
+        en: "It has little engravings. Leaves and a tram. I checked twice."
+        cs: "Má na sobě drobné rytiny. Listy a tramvaj. Kontrolovala jsem to dvakrát."
+      dry:
+        en: "Good. Tea and driving, the only sensible pair in this bar."
+        cs: "Dobře. Čaj a řízení, jediná rozumná dvojice v tomhle baru."
+  - npc:
+      en: "Listen. Every few minutes a tram rings outside. Ding. I've started using it as a bookmark. One ring, one page."
+      cs: "Poslouchej. Každých pár minut venku zazvoní tramvaj. Cink. Začala jsem ji používat jako záložku. Jedno zazvonění, jedna stránka."
+    replies:
+      flirt:
+        en: "So how many rings until you look up at me?"
+        cs: "Kolik zazvonění, než ke mně zvedneš oči?"
+      joke:
+        en: "What happens at rush hour? You finish the book?"
+        cs: "A co ve špičce? Dočteš celou knihu?"
+      dry:
+        en: "That's a slow reading pace."
+        cs: "To je pomalé tempo čtení."
+    reactions:
+      flirt:
+        en: "I looked up two rings ago. You just don't notice things."
+        cs: "Zvedla jsem je už před dvěma zazvoněními. Jen si toho nevšímáš."
+      joke:
+        en: "At rush hour I read poetry. Short lines, fast trams."
+        cs: "Ve špičce čtu poezii. Krátké verše, rychlé tramvaje."
+      dry:
+        en: "It's a dense book. Every page deserves a tram."
+        cs: "Je to hutná kniha. Každá stránka si zaslouží tramvaj."
+  - npc:
+      en: "Winter here is long, so the books get long too. Seven hundred pages is a light read. Nine hundred is a proper December."
+      cs: "Zima je tu dlouhá, tak jsou dlouhé i knihy. Sedm set stran je oddechovka. Devět set je pořádný prosinec."
+    replies:
+      flirt:
+        en: "Read me the best page. Just one."
+        cs: "Přečti mi tu nejlepší stránku. Jen jednu."
+      joke:
+        en: "Nine hundred pages. That's a weapon, not a book."
+        cs: "Devět set stran. To je zbraň, ne kniha."
+      dry:
+        en: "Long nights. Makes sense."
+        cs: "Dlouhé noci. Dává to smysl."
+    reactions:
+      flirt:
+        en: "The best page is the one with the train in the snow. I'll read it quietly. Lean in."
+        cs: "Nejlepší je ta s vlakem ve sněhu. Přečtu ji potichu. Nakloň se."
+      joke:
+        en: "Both. I once used it to hold a door in a blizzard."
+        cs: "Obojí. Jednou jsem s ní ve vánici podepřela dveře."
+      dry:
+        en: "Dark at four. You either read or you stare at the window."
+        cs: "Ve čtyři je tma. Buď čteš, nebo zíráš z okna."
+  - npc:
+      en: "Can I ask you something bookish? If your life were a novel, which chapter would tonight be?"
+      cs: "Můžu se zeptat na něco knižního? Kdyby byl tvůj život román, kolikátá kapitola by byl dnešní večer?"
+    replies:
+      flirt:
+        en: "The one where the two main characters share a table."
+        cs: "Ta, kde dvě hlavní postavy sdílejí stůl."
+      joke:
+        en: "A filler chapter. With tea."
+        cs: "Vatová kapitola. S čajem."
+      dry:
+        en: "Somewhere in the middle. Hard to say."
+        cs: "Někde uprostřed. Těžko říct."
+    reactions:
+      flirt:
+        en: "Good chapter. The readers always like that one."
+        cs: "Dobrá kapitola. Tu mají čtenáři vždycky rádi."
+      joke:
+        en: "Filler chapters are where the best details hide. Don't underrate them."
+        cs: "Ve vatových kapitolách se skrývají nejlepší detaily. Nepodceňuj je."
+      dry:
+        en: "The middle is honest. Nobody knows the ending yet."
+        cs: "Prostředek je poctivý. Konec ještě nikdo nezná."
+  - npc:
+      en: "My tea's gone cold and the last tram rang. That means the chapter's over. Walk me to the pond? The ice should be lit up."
+      cs: "Čaj mi vystydl a zazvonila poslední tramvaj. To znamená konec kapitoly. Doprovodíš mě k rybníku? Led by měl být nasvícený."
+    replies:
+      flirt:
+        en: "I'll walk you anywhere. Slowly."
+        cs: "Doprovodím tě kamkoli. Pomalu."
+      joke:
+        en: "Only if we don't skate. I'd fall in chapter one."
+        cs: "Jen když nebudeme bruslit. Spadnu hned v první kapitole."
+      dry:
+        en: "Sure. Coat on, it's cold."
+        cs: "Jasně. Kabát na sebe, je zima."
+    reactions:
+      flirt:
+        en: "Slowly is the right speed for ice. And for the rest. Come on."
+        cs: "Pomalu je správná rychlost na led. I na všechno ostatní. Pojď."
+      joke:
+        en: "No skating. Just looking. Looking is my sport."
+        cs: "Žádné bruslení. Jen se dívat. Dívání je můj sport."
+      dry:
+        en: "Coat, scarf, book. Ready."
+        cs: "Kabát, šála, kniha. Připravena."

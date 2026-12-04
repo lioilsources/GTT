@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray right after the player beat him at a board game on a bench in Hibiya Park during his lunch break, his cab parked on the street outside.
+id: ray_minigame_win_4
+character: ray
+context: minigame_win
+city: tokyo
+beats:
+  - npc:
+      en: "Well, well. You beat me. On my own lunch break. In my own park. I've been sitting on this bench for eleven years of Tuesdays."
+      cs: "No vida. Porážka. O mojí vlastní obědové pauze. V mém vlastním parku. Na téhle lavičce sedím jedenáct let každé úterý."
+    replies:
+      flirt:
+        en: "I'll keep you company on Tuesdays, then."
+        cs: "Tak ti budu dělat společnost každé úterý."
+      joke:
+        en: "Eleven years? The bench should get a medal."
+        cs: "Jedenáct let? Ta lavička by si zasloužila medaili."
+      dry:
+        en: "Good game. You almost had me."
+        cs: "Dobrá hra. Skoro to vyšlo tobě."
+    reactions:
+      flirt:
+        en: "Every Tuesday? My wife will want to meet you. To check."
+        cs: "Každé úterý? Manželka tě bude chtít poznat. Pro kontrolu."
+      joke:
+        en: "It has a dent shaped like me. That's its medal."
+        cs: "Má v sobě důlek ve tvaru mě. To je její medaile."
+      dry:
+        en: "Almost is a long word. From here to the river."
+        cs: "Skoro je dlouhé slovo. Odsud až k řece."
+  - npc:
+      en: "You know why I lost? I play like I drive. Careful, always leaving space. You played like a motorbike courier. In and out of every gap."
+      cs: "Víš, proč jsem prohrál? Hraju, jak řídím. Opatrně, vždycky nechávám místo. Tvoje hra je jako kurýr na motorce. Dovnitř a ven z každé mezery."
+    replies:
+      flirt:
+        en: "You leave space. I fill it."
+        cs: "Ty necháváš místo. Já ho zaplním."
+      joke:
+        en: "Next time I'll bring a helmet."
+        cs: "Příště si vezmu helmu."
+      dry:
+        en: "Gaps were open. I took them."
+        cs: "Mezery byly volné. Využilo se jich."
+    reactions:
+      flirt:
+        en: "Filling my space. On a bench. At my age. Cha!"
+        cs: "Zaplnit moje místo. Na lavičce. V mém věku. Cha!"
+      joke:
+        en: "Bring two. One for the game, one for your ego."
+        cs: "Vezmi dvě. Jednu na hru, jednu pro ego."
+      dry:
+        en: "That's the rule of traffic too. The gap you don't take, somebody else takes."
+        cs: "To je i pravidlo provozu. Mezeru, kterou nevyužiješ, využije někdo jiný."
+  - npc:
+      en: "My theory: board games are traffic standing still. Every piece wants somewhere. Nobody wants to give way. And somebody always blocks the junction."
+      cs: "Moje teorie: deskové hry jsou jen doprava, kde auta stojí. Každá figurka chce někam. Nikdo nechce dát přednost. A někdo vždycky zablokuje křižovatku."
+    replies:
+      flirt:
+        en: "I'd give way to you."
+        cs: "Tobě dám přednost vždycky."
+      joke:
+        en: "And who's the taxi?"
+        cs: "A kdo je taxík?"
+      dry:
+        en: "So I was the one blocking."
+        cs: "Takže to blokování bylo moje."
+    reactions:
+      flirt:
+        en: "Not on this board. Here you take everything. Like a city bus."
+        cs: "Ne na téhle desce. Tady bereš všechno. Jako městský autobus."
+      joke:
+        en: "The taxi is the piece that goes everywhere and complains the whole way."
+        cs: "Taxík je ta figurka, co jede všude a celou cestu si stěžuje."
+      dry:
+        en: "Twice. Very professionally. Like a delivery truck on a narrow street."
+        cs: "Dvakrát. Hodně profesionálně. Jako dodávka v úzké uličce."
+  - npc:
+      en: "Loser buys. There's a vending machine by the gate. Hot coffee in a can. In winter it's a hand warmer you can drink. Cold or hot?"
+      cs: "Poražený platí. U brány je automat. Horká káva v plechovce. V zimě je to ohřívač rukou, který se dá vypít. Studenou, nebo horkou?"
+    replies:
+      flirt:
+        en: "Hot. To match the company."
+        cs: "Horkou. Ať ladí se společností."
+      joke:
+        en: "Surprise me. Press a random button."
+        cs: "Překvap mě. Zmáčkni náhodné tlačítko."
+      dry:
+        en: "Hot, thanks."
+        cs: "Horkou, díky."
+    reactions:
+      flirt:
+        en: "Hot it is. The company is lukewarm, but kind."
+        cs: "Tak horkou. Společnost je vlažná, ale hodná."
+      joke:
+        en: "Random button. You'll get corn soup. In a can. Real thing. Cha!"
+        cs: "Náhodné tlačítko. Dostaneš kukuřičnou polévku. V plechovce. Fakt. Cha!"
+      dry:
+        en: "Hot. Good. Hold it for a minute before you drink. It bites."
+        cs: "Horkou. Dobře. Chvilku ji drž, než se napiješ. Kouše."
+  - npc:
+      en: "Break's over. The meter doesn't wait. Next Tuesday, same bench. I'll play like a courier this time. Then we'll see who's laughing."
+      cs: "Pauza skončila. Taxametr nečeká. Příští úterý, stejná lavička. Tentokrát budu hrát jako kurýr. Pak uvidíme, kdo se bude smát."
+    replies:
+      flirt:
+        en: "I'll be here. Tuesday is mine now."
+        cs: "Budu tu. Úterý je teď moje."
+      joke:
+        en: "Courier Ray. I want to see that."
+        cs: "Kurýr Ray. To chci vidět."
+      dry:
+        en: "Next Tuesday. Good luck with the fares."
+        cs: "Příští úterý. Hodně štěstí s jízdami."
+    reactions:
+      flirt:
+        en: "Half of it. The other half belongs to the pigeons. Go well."
+        cs: "Půlka. Druhá půlka patří holubům. Šťastnou cestu."
+      joke:
+        en: "Ha! Me too. My knees, less so. Bye!"
+        cs: "Cha! Já taky. Moje kolena míň. Měj se!"
+      dry:
+        en: "Thank you. Every fare is a lesson. Bye!"
+        cs: "Děkuju. Každá jízda je lekce. Měj se!"

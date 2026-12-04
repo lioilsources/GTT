@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya in Zaryadye Park chases the short December golden hour over the river, with her breath fogging every shot.
+id: maya_street_6
+character: maya
+context: street
+city: moscow
+beats:
+  - npc:
+      en: "Quick, stand still! Golden hour starts now. At ten past three. It lasts twenty minutes. In this city, golden hour is a golden quarter."
+      cs: "Rychle, nehýbej se! Zlatá hodinka začíná teď. V tři deset. Trvá dvacet minut. Tady je zlatá hodinka spíš zlatá čtvrthodinka."
+    replies:
+      flirt:
+        en: "Then let's make every minute count."
+        cs: "Tak ať se každá minuta počítá."
+      joke:
+        en: "Golden quarter. Sounds like a currency."
+        cs: "Zlatá čtvrthodinka. Zní to jako měna."
+      dry:
+        en: "Short days. Shoot fast."
+        cs: "Krátké dny. Foť rychle."
+    reactions:
+      flirt:
+        en: "Every minute counts, and you're in at least four of them. Lucky you."
+        cs: "Každá minuta se počítá a ty jsi minimálně ve čtyřech. Máš štěstí."
+      joke:
+        en: "It's my currency. I'm rich in December. For twenty minutes."
+        cs: "Je to moje měna. V prosinci jsem bohatá. Dvacet minut denně."
+      dry:
+        en: "Fast is my only speed. Hold my coffee. Don't drink it."
+        cs: "Rychle je moje jediná rychlost. Podrž mi kafe. Nepij ho."
+  - npc:
+      en: "Problem: it's minus nine, so every time I breathe, my breath fogs the whole frame. I look like a dragon in a hat."
+      cs: "Problém: je minus devět, takže pokaždé, když vydechnu, zamlží se celý záběr. Vypadám jako drak v čepici."
+    replies:
+      flirt:
+        en: "A very pretty dragon."
+        cs: "Moc hezký drak."
+      joke:
+        en: "Lean into it. Dragon content. New niche."
+        cs: "Využij to. Dračí obsah. Nová nika."
+      dry:
+        en: "Hold your breath for the shot."
+        cs: "Při záběru zadrž dech."
+    reactions:
+      flirt:
+        en: "Pretty dragon. Okay, I'm keeping the fog. It's a soft-focus filter now."
+        cs: "Hezký drak. Dobře, mlhu si nechám. Teď je to měkký filtr."
+      joke:
+        en: "Dragon in a hat. Honestly? I'd follow that account."
+        cs: "Drak v čepici. Upřímně? Ten účet bych sledovala."
+      dry:
+        en: "I tried. Three seconds. Then I gasped and fogged it twice as much."
+        cs: "Zkoušela jsem to. Tři vteřiny. Pak jsem lapla po dechu a zamlžila to dvakrát víc."
+  - npc:
+      en: "This park has a bridge that sticks out over the river and just stops. A bridge to nowhere. Best view in the city. Worst wind in the city."
+      cs: "Tenhle park má most, co trčí nad řeku a prostě skončí. Most do nikam. Nejlepší výhled ve městě. Nejhorší vítr ve městě."
+    replies:
+      flirt:
+        en: "A bridge to nowhere with you sounds like somewhere."
+        cs: "Most do nikam s tebou zní jako někam."
+      joke:
+        en: "A bridge that gave up halfway. Relatable."
+        cs: "Most, co to v půlce vzdal. To znám."
+      dry:
+        en: "Let's go to the end. Quickly."
+        cs: "Pojďme až na konec. Rychle."
+    reactions:
+      flirt:
+        en: "Okay, that's a caption. I'm stealing it. You'll get credit. Small font."
+        cs: "Dobře, to je popisek. Kradu ho. Dostaneš kredit. Malým písmem."
+      joke:
+        en: "Relatable is good! Relatable gets shares. Say it again, slower."
+        cs: "Blízké lidem je dobré! To se sdílí. Řekni to znova, pomaleji."
+      dry:
+        en: "Quickly, yes. My eyelashes are freezing. That's not a metaphor."
+        cs: "Rychle, jo. Mrznou mi řasy. To není metafora."
+  - npc:
+      en: "Look at that. The river, the old towers, the sky going pink, and ice floating like broken glass. Even I can't make it look better."
+      cs: "Podívej. Řeka, staré věže, nebe do růžova a led plove jako rozbité sklo. Ani já to nedokážu vylepšit."
+    replies:
+      flirt:
+        en: "You're the best part of the view."
+        cs: "Ty jsi na tom výhledu to nejlepší."
+      joke:
+        en: "Maya admits something can't be improved. Historic moment."
+        cs: "Maya přiznává, že něco nejde vylepšit. Historický okamžik."
+      dry:
+        en: "It's beautiful. No filter needed."
+        cs: "Je to krásné. Filtr netřeba."
+    reactions:
+      flirt:
+        en: "Stop. My cheeks are already pink from the cold. Now it's unclear why."
+        cs: "Přestaň. Tváře mám růžové už od mrazu. Teď není jasné proč."
+      joke:
+        en: "Don't screenshot this. It's out of character. I'll deny it."
+        cs: "Tohle si nescreenuj. Je to mimo moji roli. Budu to popírat."
+      dry:
+        en: "No filter. Hashtag no filter. Except the fog. The fog is mine."
+        cs: "Bez filtru. Hashtag bez filtru. Až na tu mlhu. Mlha je moje."
+  - npc:
+      en: "And it's gone. Three thirty-one, sky's blue-grey, show's over. Thank you for holding my coffee. It's ice now. Very aesthetic."
+      cs: "A je pryč. Tři třicet jedna, nebe modrošedé, konec představení. Díky, že držíš moje kafe. Teď je z něj led. Hodně estetické."
+    replies:
+      flirt:
+        en: "Same time tomorrow? I'll bring hot coffee."
+        cs: "Zítra ve stejnou dobu? Přinesu horké kafe."
+      joke:
+        en: "Iced coffee. Very on trend. In December."
+        cs: "Ledová káva. Hodně trendy. V prosinci."
+      dry:
+        en: "Good shots? Let's get warm."
+        cs: "Dobré záběry? Pojďme do tepla."
+    reactions:
+      flirt:
+        en: "Ten past three. Don't be late. The sky won't wait and neither will I."
+        cs: "Tři deset. Nepřijď pozdě. Nebe čekat nebude a já taky ne."
+      joke:
+        en: "On trend and frozen solid. Like me right now."
+        cs: "Trendy a zmrzlá na kost. Jako já teď."
+      dry:
+        en: "Forty shots, three good ones. Warm sounds perfect. Lead the way."
+        cs: "Čtyřicet záběrů, tři dobré. Teplo zní dokonale. Veď."

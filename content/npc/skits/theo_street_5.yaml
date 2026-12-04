@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo at Tsukiji Outer Market early in the morning, holding a stick of sweet rolled omelette and asking the player where to find a real old-style coffee house.
+id: theo_street_5
+character: theo
+context: street
+city: tokyo
+beats:
+  - npc:
+      en: "Excuse me. Do you know an old coffee house around here? Not a café. A coffee house. Wood, smoke-stained ceiling, owner who's been pouring since forever."
+      cs: "Promiň. Rychlá otázka. Nevíš tady o nějaké staré kavárně? Ne o kafíčku. O kavárně. Dřevo, zakouřený strop, majitel, co nalévá odjakživa."
+    replies:
+      flirt:
+        en: "I don't, but I'll help you look."
+        cs: "Nevím, ale pomůžu ti hledat."
+      joke:
+        en: "With a vinyl player in the corner, obviously."
+        cs: "A s gramofonem v rohu, samozřejmě."
+      dry:
+        en: "Try the side streets. Away from the main lane."
+        cs: "Zkus boční uličky. Mimo hlavní tržnici."
+    reactions:
+      flirt:
+        en: "A search party of two. I like that. You hold the omelette, I'll hold the map."
+        cs: "Pátrací četa o dvou. To se mi líbí. Ty drž omeletu, já mapu."
+      joke:
+        en: "Obviously. Playing something I already own. Ideally a rarer pressing."
+        cs: "Samozřejmě. A ať hraje něco, co už mám. Ideálně ve vzácnějším výlisku."
+      dry:
+        en: "Side streets. Yes. The good things always hide one turn away."
+        cs: "Boční uličky. Jo. Dobré věci se vždycky schovávají o jednu odbočku dál."
+  - npc:
+      en: "Meanwhile, I bought this. Sweet rolled omelette on a stick. Layers and layers. It's like a croissant decided to become breakfast for real."
+      cs: "Mezitím jsem si koupil tohle. Sladkou rolovanou omeletu na špejli. Vrstvy a vrstvy. Jako by se croissant rozhodl stát se pořádnou snídaní."
+    replies:
+      flirt:
+        en: "Can I have a bite?"
+        cs: "Dáš mi kousnout?"
+      joke:
+        en: "An omelette on a stick. Peak efficiency."
+        cs: "Omeleta na špejli. Vrchol efektivity."
+      dry:
+        en: "Good choice for breakfast."
+        cs: "Dobrá volba na snídani."
+    reactions:
+      flirt:
+        en: "One bite. From the end without my bite. Hygiene and romance."
+        cs: "Jedno kousnutí. Z konce, kde jsem nekousal. Hygiena a romantika."
+      joke:
+        en: "Office people would love it. Breakfast in one hand, phone in the other."
+        cs: "Lidi z kanceláří by to milovali. Snídaně v jedné ruce, telefon v druhé."
+      dry:
+        en: "The man has been folding them since four. His wrist is a masterpiece."
+        cs: "Ten pán je skládá od čtyř. Jeho zápěstí je mistrovské dílo."
+  - npc:
+      en: "Everyone here has one thing. One stall: only knives. One: only dried fish. One man: only that omelette. I respect that. Mine: coffee. And records."
+      cs: "Každý tu bere vážně svou jednu věc. Jeden stánek: jen nože. Další: jen sušené ryby. Jeden pán: jen ta omeleta. To respektuju. Já mám kafe. A desky."
+    replies:
+      flirt:
+        en: "Three things now. Me too?"
+        cs: "Teď tři věci. Já taky?"
+      joke:
+        en: "And opinions. That's three."
+        cs: "A názory. To jsou tři."
+      dry:
+        en: "Specialists. Good quality."
+        cs: "Specialisté. Dobrá kvalita."
+    reactions:
+      flirt:
+        en: "Let's not rush. Coffee first. Then we'll see about a third thing."
+        cs: "Nespěchejme. Nejdřív kafe. Pak se uvidí, jestli bude třetí věc."
+      joke:
+        en: "Opinions aren't a focus. They're a lifestyle."
+        cs: "Názory nejsou zaměření. To je životní styl."
+      dry:
+        en: "Exactly. Do one thing for forty years and it becomes art."
+        cs: "Přesně. Dělej jednu věc čtyřicet let a stane se z toho umění."
+  - npc:
+      en: "Wait. Look up. Second floor, above the pickle shop. Wooden sign, no name, a coffee cup painted on it. That's it. I can feel it. That's the one."
+      cs: "Počkej. Podívej nahoru. První patro, nad obchodem s nakládanou zeleninou. Dřevěná cedule, bez jména, namalovaný šálek. To je ono. Cítím to. To je ta pravá."
+    replies:
+      flirt:
+        en: "You found it. Take me up."
+        cs: "Našel jsi ji. Vezmi mě nahoru."
+      joke:
+        en: "No name? That's very underground."
+        cs: "Bez jména? To je hodně underground."
+      dry:
+        en: "Stairs on the left. Let's go."
+        cs: "Schody vlevo. Jdeme."
+    reactions:
+      flirt:
+        en: "Together. Careful, the stairs are steep and the ceiling is low. Very old-school."
+        cs: "Spolu. Opatrně, schody jsou příkré a strop nízko. Hodně stará škola."
+      joke:
+        en: "No name, no website, no sign of the century. My dream."
+        cs: "Bez jména, bez webu, bez známky, jaké je století. Můj sen."
+      dry:
+        en: "Left. Of course. Everything here is on the left."
+        cs: "Vlevo. Jasně. Všechno je tu vlevo."
+  - npc:
+      en: "Siphon coffee. Glass bulbs, a little flame. The owner made it like a chemistry lesson, without a word. Best cup of my life. Thank you for helping me look."
+      cs: "Káva z vakuového kávovaru. Skleněné baňky, plamínek. Majitel ji připravil jako hodinu chemie, beze slova. Nejlepší šálek mého života. Díky za pomoc."
+    replies:
+      flirt:
+        en: "Next time, you show me something."
+        cs: "Příště mi něco ukážeš ty."
+      joke:
+        en: "Will you post it?"
+        cs: "Dáš to na sociální sítě?"
+      dry:
+        en: "Glad it worked out."
+        cs: "Dobře, že to vyšlo."
+    reactions:
+      flirt:
+        en: "Deal. I know a record shop with no sign at all. Not even a cup. See you."
+        cs: "Platí. Znám obchod s deskami úplně bez cedule. Ani šálek tam není. Uvidíme se."
+      joke:
+        en: "Never. If I post it, it dies. Some things are just for us."
+        cs: "Nikdy. Kdybych to dal ven, umře to. Některé věci jsou jen pro nás."
+      dry:
+        en: "Me too. Good morning. A rare one."
+        cs: "To jo. Dobré ráno. A vzácné."

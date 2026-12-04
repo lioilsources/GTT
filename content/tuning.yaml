@@ -260,6 +260,35 @@ bench:
   search_back_m: 10.0           # route progress is searched in [s − back, s + ahead]
   search_ahead_m: 60.0
 
+# Demo shot ?demo=roadster (specs/bench.md v3 "Demo záběr", Prompts/05 L-S9); web only, never in play.
+demo:
+  city: prague
+  car: vega_roadster
+  route: demo-roadster          # content/bench/<route>.json
+  camera: chase                 # camera view of the shot (specs/camera.md)
+  duration_s: 24.0              # the recording ends here (demo time, fixed frame 1 / drive.step_hz)
+  lane_m: 4.0                   # pilot offset right of the route line; the overtaking lane is −lane_m
+  lane_shift_mps: 8.0           # how fast the pilot's line moves sideways
+  speed_mps: 30.0               # climb and hop speed (boost below it)
+  cruise_mps: 14.0              # after the pass, back in the lane
+  tram_at_m: 420.0              # route distance of the tram head at the start
+  tram_hold_s: 12.5             # the tram stands at its stop this long, then leaves
+  queue_cars: 2                 # traffic cars queued behind the tram
+  queue_gap_m: 3.0
+  scan_m: 160.0                 # queue and tram are looked for this far ahead
+  pull_m: 30.0                  # pulls out this far behind the queue rear
+  hop_gap_m: 4.0                # takes off this far behind the queue rear
+  pass_m: 12.0                  # stays out this far past the tram head
+  stop_m: 45.0                  # brakes to a stop within this after returning to the lane
+  stop_mps2: 4.0                # braking to the stop: wanted speed sqrt(2 · stop_mps2 · metres left)
+  stop_min_brake: 0.3           # brake input never below this while stopping
+  og_at_s: 0.0                  # og.png moment; 0 = the middle of the hop
+  video_w: 1080
+  video_h: 1920
+  video_fps: 30                 # recorded frames per demo second (drive.step_hz / video_fps steps each)
+  og_w: 1200
+  og_h: 630
+
 # Mobile web smoke test in CI (specs/bench.md "Kouřový test", Prompts/05 L-S6); web only.
 smoke:
   first_frame_ms: 30000         # budget from navigation to the first frame with the car's chunks
@@ -776,6 +805,57 @@ minigames:
     time_cap_s: 480             # UI only
     ai_think_s: 0.6             # UI only
     rack_cols: 12               # UI only: slots per rack row (two rows)
+  # M4 Tokyo local games (specs/minigames/daruma.md, kendama.md, shogi.md)
+  daruma:
+    towers: 3
+    blocks: 5                   # knockable blocks per tower, the head excluded
+    ideal_power: [30, 50, 70]   # light, medium, heavy block
+    window: [20, 16, 13, 10, 8] # half window of a clean knock by difficulty 1-5
+    perfect_w: 3
+    good_w: 7
+    jitter: [0, 1, 2, 3, 4]     # power scatter by difficulty
+    settle_pct: 60              # wobble left over to the next strike
+    wob_step: 3
+    weak_wob: 45
+    strong_wob: 50
+    strong_step: 4
+    wob_max: 100                # the tower falls at this wobble
+    perfect_pts: 100
+    good_pts: 60
+    ok_pts: 30
+    clear_bonus: 200
+    star_pct: [80, 55, 30]
+    full_swipe: 600             # UI only: swipe length for power 100, per mille of the play width
+    time_cap_s: 240             # UI only
+  kendama:
+    catches: 40
+    intro_catches: 3
+    start_gap_ms: [900, 840, 780, 720, 660]
+    min_gap_ms: [700, 640, 580, 520, 470]
+    speedup_every: 6
+    speedup_ms: 25
+    spike_extra_ms: 250
+    spike_pct: [0, 15, 20, 25, 30]
+    perfect_ms: 50
+    good_ms: 100
+    ok_ms: 150
+    max_drops: 3
+    perfect_pts: 100
+    good_pts: 60
+    ok_pts: 30
+    spike_mult: 3
+    combo_step: 8
+    max_mult: 4
+    star_pct: [80, 60, 35]
+    lead_in_ms: 1500            # UI only
+    time_cap_s: 180             # UI only
+  shogi:
+    ai_depth: [1, 1, 2, 2, 3]   # negamax plies per AI level 1..5
+    ai_error_pct: [40, 25, 12, 5, 0]
+    max_plies: 120              # draw after this many plies
+    fast_plies: 50              # a win within this many plies = 3 stars
+    time_cap_s: 480             # UI only
+    ai_think_s: 0.6             # UI only
 
 # GPS route (specs/route.md). class_cost: per RoadClass index (unknown, motorway, trunk, primary,
 # secondary, tertiary, residential, service); integer multipliers of the length in dm.

@@ -20,6 +20,7 @@
 - id: F-003
   name: M0 world view (2.5D extrusion, camera, day/night)
   level: P2
+  spec: specs/world.md@1
   lead: flutter
   flutter: done
   web: wip
@@ -923,6 +924,33 @@
   level: P0
   spec: specs/minigames/okey.md@1
   vectors: vectors/okey.json
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-109
+  name: "Daruma otoši (Tokyo local, engine flick, celočíselný model rány a houpání)"
+  level: P0
+  spec: specs/minigames/daruma.md@1
+  vectors: vectors/daruma.json
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-110
+  name: "Kendama (Tokyo local, engine rhythm, miska a hrot)"
+  level: P0
+  spec: specs/minigames/kendama.md@1
+  vectors: vectors/kendama.json
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-111
+  name: "Šógi (Tokyo local, engine board, minišógi 5×5 s vysazováním)"
+  level: P0
+  spec: specs/minigames/shogi.md@1
+  vectors: vectors/shogi.json
   lead: web
   flutter: done
   web: done

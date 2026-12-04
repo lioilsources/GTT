@@ -31,6 +31,7 @@ run/bin/metro vectors check  # formát vektorů, shoda se specVersion
 run/bin/metro vectors record --client flutter|web --module prng
 run/bin/metro parity report [--release]
 run/bin/metro guard --base origin/main
+run/bin/metro stuckmap tokyo [stuck.log] [--drive-min 30] [--out mapa.svg]
 run/bin/citypack publish nyc # balíček z build/packs/nyc do GitHub Release + packs.lock
 run/bin/citypack pull all    # podle packs.lock do build/packs/
 ```
@@ -38,6 +39,25 @@ run/bin/citypack pull all    # podle packs.lock do build/packs/
 `metro gen` potřebuje na PATH `protoc`, `protoc-gen-dart` a `protoc-gen-go`; `protoc-gen-es` bere
 z `web/node_modules` (`npm ci` ve `web/`). Verze jsou připnuté v `.github/actions/setup-shared`:
 protoc 36.2, protoc_plugin 25.1.0, protoc-gen-go 1.36.12, @bufbuild/protoc-gen-es 2.17.0.
+
+### `metro stuckmap` (zaseknutí, `specs/flow.md` „Měření zaseknutí“)
+
+Ladicí build zapisuje každé zaseknutí jako řádek JSON `{t, city, x, y, kind}` do `stuck.log`
+(F: dokumenty aplikace; W: ladicí panel → `stuck.log · Kopírovat`, vložit do souboru). Výchozí
+cesta je `run/stuck.log`. `metro stuckmap <city>` vezme řádky daného města, seskupí je do míst po
+25 m a:
+
+- vypíše deset nejhorších míst: počet, souřadnice v metrech, zeměpisná poloha (odkaz na OSM),
+  nejbližší pojmenovaná ulice z `build/packs/<city>/graph.pb` a druhy (`auto1`, `auto2`, `road`,
+  `button`);
+- nakreslí mapu `run/stuckmap/<city>.svg`: silnice balíčku (ponechané tmavě, uličky světle), každé
+  zaseknutí jako tečku, místa jako kruhy podle počtu, top 10 očíslované. Bez balíčku
+  (`citypack pull`) jen body.
+- s `--drive-min M` (minuty jízdy v zaznamenané session, např. z ladicího overlaye) spočte
+  zaseknutí na 10 minut jízdy a zapíše `counters.stuck` v `plans/progress.yaml` (`per_10min`,
+  `measured`; cíl zůstává). Měřítko akceptace M5-A4 je nejvýš 1.
+
+Nejhorší místa se opravují v datech (`citypack`: štěrbiny, úzké uličky, `specs/flow.md`).
 
 ## Generovaný kód
 

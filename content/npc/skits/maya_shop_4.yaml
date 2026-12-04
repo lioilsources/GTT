@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya at Denki Gacha Corner in Akihabara, feeding coins into a wall of capsule toy machines, hunting the one rare figure for her video.
+id: maya_shop_4
+character: maya
+context: shop
+city: tokyo
+beats:
+  - npc:
+      en: "Don't talk to me, I'm in the zone. Capsule number nine. I need the golden cat. The golden cat is one in thirty. I've had eight normal cats."
+      cs: "Nemluv na mě, jsem v transu. Kapsle číslo devět. Potřebuju zlatou kočku. Zlatá kočka je jedna ze třiceti. Mám osm normálních koček."
+    replies:
+      flirt:
+        en: "Maybe you're the golden one here."
+        cs: "Možná jsi tady ta zlatá ty."
+      joke:
+        en: "Eight cats. You're one cat from a shelter."
+        cs: "Osm koček. Ještě jedna a máš útulek."
+      dry:
+        en: "One in thirty. Expensive hobby."
+        cs: "Jedna ze třiceti. Drahý koníček."
+    reactions:
+      flirt:
+        en: "Smooth. Shh. Okay, keep talking, actually. It's a good line for the voiceover."
+        cs: "Šikovné. Pst. Vlastně mluv dál. To je dobrá věta do komentáře."
+      joke:
+        en: "They're not a shelter, they're a collection. A very repetitive collection."
+        cs: "Není to útulek, je to sbírka. Hodně opakující se sbírka."
+      dry:
+        en: "It's not a hobby, it's content. Content is a business expense."
+        cs: "Není to koníček, je to obsah. Obsah je pracovní výdaj."
+  - npc:
+      en: "The best part is the sound. The crank goes click, click, clunk, and the capsule rolls out. It's so satisfying. People watch that sound on repeat. Millions."
+      cs: "Nejlepší je ten zvuk. Klika udělá cvak, cvak, klonk a kapsle vykutálí ven. Je to tak uspokojivé. Lidi si ten zvuk pouštějí pořád dokola. Miliony lidí."
+    replies:
+      flirt:
+        en: "Let me turn it. For luck."
+        cs: "Nech mě otočit. Pro štěstí."
+      joke:
+        en: "So you're a sound engineer now."
+        cs: "Takže teď děláš zvukaře."
+      dry:
+        en: "Millions? For a click?"
+        cs: "Miliony? Kvůli cvaknutí?"
+    reactions:
+      flirt:
+        en: "Fine. One turn. Your luck, my coin, my cat."
+        cs: "Dobře. Jedno otočení. Tvoje štěstí, moje mince, moje kočka."
+      joke:
+        en: "ASMR producer. It's a real job title. I checked."
+        cs: "Producentka ASMR. Opravdu je to pracovní pozice. Ověřovala jsem si to."
+      dry:
+        en: "For a good click. The click is everything."
+        cs: "Za dobré cvaknutí. Cvaknutí je všechno."
+  - npc:
+      en: "Click, click, clunk… it's… a normal cat. Nine. Nine cats. I'm giving them names now. This one's Monday."
+      cs: "Cvak, cvak, klonk… a je to… normální kočka. Devět. Devět koček. Teď jim budu dávat jména. Tahle je Pondělí."
+    replies:
+      flirt:
+        en: "Name the next one after me."
+        cs: "Další pojmenuj po mně."
+      joke:
+        en: "The golden one will be Friday."
+        cs: "Ta zlatá bude Pátek."
+      dry:
+        en: "Maybe stop at nine."
+        cs: "Možná přestaň u devíti."
+    reactions:
+      flirt:
+        en: "Only if it's golden. Normal cats get weekdays."
+        cs: "Jen jestli bude zlatá. Normální kočky dostávají dny v týdnu."
+      joke:
+        en: "Friday. Obviously. The best day, the best cat."
+        cs: "Pátek. Jasně. Nejlepší den, nejlepší kočka."
+      dry:
+        en: "Stopping at nine is what losers do. And smart people. Hm."
+        cs: "U devíti přestávají poražení. A chytří lidé. Hm."
+  - npc:
+      en: "Okay, last coin. If this isn't golden, I'm doing a ‘nine cats and a dream’ video and pretending it was the plan all along."
+      cs: "Dobře, poslední mince. Jestli to nebude zlatá, natočím video „Devět koček a jeden sen“ a budu dělat, že to byl plán od začátku."
+    replies:
+      flirt:
+        en: "Close your eyes. I'll turn it for you."
+        cs: "Zavři oči. Otočím za tebe."
+      joke:
+        en: "‘Nine Cats and a Dream’. I'd watch it."
+        cs: "„Devět koček a jeden sen“. To si klidně pustím."
+      dry:
+        en: "Good plan B."
+        cs: "Dobrý plán B."
+    reactions:
+      flirt:
+        en: "Eyes closed. Don't you dare film me."
+        cs: "Oči zavřené. Opovaž se mě natáčet."
+      joke:
+        en: "Everybody would. It's relatable. Everybody has nine cats inside."
+        cs: "Pustil by si ho každý. Je to tak lidské. Každý má v sobě devět koček."
+      dry:
+        en: "Plan B is my favourite plan. It's always ready."
+        cs: "Plán B je můj nejoblíbenější plán. Vždycky je připravený."
+  - npc:
+      en: "Click, click… GOLD. It's gold! You turned it. You're my lucky charm now. That's binding. You're in every video."
+      cs: "Cvak, cvak… ZLATÁ. Je zlatá! Otočila to tvoje ruka. Teď jsi můj talisman. To je závazné. Budeš v každém videu."
+    replies:
+      flirt:
+        en: "Every video? I can live with that."
+        cs: "V každém videu? S tím se dá žít."
+      joke:
+        en: "Golden cat's name?"
+        cs: "Jak se bude ta zlatá jmenovat?"
+      dry:
+        en: "Congrats. Now stop buying cats."
+        cs: "Gratuluju. A teď už kočky nekupuj."
+    reactions:
+      flirt:
+        en: "Good. Sign here. Just kidding. Mostly."
+        cs: "Dobře. Podepiš tady. Dělám si legraci. Většinou."
+      joke:
+        en: "Friday. And you get Monday as a thank-you gift."
+        cs: "Pátek. A ty dostaneš Pondělí jako poděkování."
+      dry:
+        en: "Never. Okay, until next week. There's a new series. Bye!"
+        cs: "Nikdy. Dobře, do příštího týdne. Vychází nová série. Ahoj!"
