@@ -653,7 +653,7 @@ var Cities = []City{
 			{ID: "hippodrome", XDm: 1091, YDm: -12676},
 			{ID: "grand_bazaar", XDm: -5034, YDm: -7561},
 			{ID: "spice_bazaar", XDm: -2853, YDm: -1001},
-			{ID: "new_mosque", XDm: -2181, YDm: -445},
+			{ID: "new_mosque", XDm: -1594, YDm: -634},
 			{ID: "suleymaniye", XDm: -8474, YDm: -1446},
 			{ID: "fatih_mosque", XDm: -20387, YDm: 2224},
 			{ID: "valens_aqueduct", XDm: -15521, YDm: -1668},

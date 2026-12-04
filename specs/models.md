@@ -62,7 +62,9 @@ Plaza, Grand Central), `modelStone` bílý mramor (sv. Patrik), `modelGold` kré
 Chrysleru); v7 Moskva `modelWall` kremelská červená cihla (Kreml, Vasil Blažený, Historické muzeum),
 `modelStone` bílý vápenec a mramor (chrám Krista Spasitele, kokošníky, sloupy Velkého divadla),
 `modelCopper` zelené stanové střechy a kupole, `modelGold` zlacené kupole, `modelGlass` krémová
-omítka (Velké divadlo, GUM); `roof` se nepřepisuje (barva střešního plánu obou klientů). V4: `wall` teplá světlá omítka
+omítka (Velké divadlo, GUM); Istanbul (M9, ruční modely jako Moskva) `modelWall` slonovinový vápenec,
+`modelStone` světlý kámen minaretů, `modelCopper` olověná šeď kupolí a kuželů, `modelGold` zlacené
+špice, `modelGlass` íznický tyrkys; `roof` se nepřepisuje (barva střešního plánu obou klientů). V4: `wall` teplá světlá omítka
 (#EBD6B0) a `copper` sytější patina (#5FA083), aby omítka nebyla bílá a kopule z ní vystoupila. V1 kreslila `wall` barvou `landmark`
 palety města, celý model pak byl zelený.
 Světlo po trojúhelnících jako u budov: svislá plocha `ambient + (1 − ambient) × max(0, n · slunce)`,
