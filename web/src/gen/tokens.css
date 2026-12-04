@@ -549,6 +549,16 @@
   --color-doubledutch-ring: #FFFFFF;
   --color-doubledutch-trick: #5FD08A;
   --color-doubledutch-miss: #E0533A;
+  --color-okey-felt: #2F6E5A;
+  --color-okey-tile: #F6EEDC;
+  --color-okey-tile-edge: #C9B48A;
+  --color-okey-red: #C8432F;
+  --color-okey-blue: #2A5C97;
+  --color-okey-black: #22262B;
+  --color-okey-yellow: #C98E1E;
+  --color-okey-wild: #2A9D9A;
+  --color-okey-rack: #7A5A48;
+  --color-okey-rack-slot: #5E4436;
   --light-day-roof-light: 1.12;
   --light-day-sun-x: -0.6;
   --light-day-sun-y: 0.8;

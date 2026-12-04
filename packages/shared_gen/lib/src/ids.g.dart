@@ -156,6 +156,7 @@ enum MinigameId {
   sachy('sachy'),
   gorodki('gorodki'),
   durak('durak'),
+  okey('okey'),
   ;
 
   const MinigameId(this.id);
@@ -209,4 +210,5 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.sachy: MinigameMeta(id: 'sachy', engine: 'board', targetLengthS: 360, cities: ['moscow'], casinoLike: false),
   MinigameId.gorodki: MinigameMeta(id: 'gorodki', engine: 'flick', targetLengthS: 300, cities: ['moscow'], casinoLike: false),
   MinigameId.durak: MinigameMeta(id: 'durak', engine: 'cards', targetLengthS: 360, cities: ['moscow'], casinoLike: false),
+  MinigameId.okey: MinigameMeta(id: 'okey', engine: 'tiles', targetLengthS: 360, cities: ['istanbul'], casinoLike: false),
 };
