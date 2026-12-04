@@ -1,0 +1,31 @@
+id: istanbul
+name: Istanbul
+origin: {lat: 41.0175, lon: 28.9740}   # Galata Bridge, Eminönü end
+drive_side: right
+units: metric
+area: area.geojson           # M9: historic peninsula, Beyoğlu, Beşiktaş, Ortaköy, Bosphorus Bridge, Üsküdar to Kadıköy (plans/M9_ISTANBUL.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+# The Bosphorus Bridge carries the O-1 motorway; kept with its short approaches like NYC's bridges.
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+road_keep_names: []
+name_langs: [tr, en]         # Turkish in Latin script first (ş, ğ, ı, İ render with the system fonts); Arabic-script names are dropped
+style: style.yaml            # style F (Iznik tile and miniature), specs/style.md
+start: {lat: 41.02170, lon: 28.97470, heading_deg: 205, street: Galata Köprüsü}   # Karaköy end of the Galata Bridge, towards Eminönü and the New Mosque
+default_height_m: 15
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): no open local DEM checked yet; AWS Terrain Tiles (SRTM blend, a
+# surface model, so `clean` removes buildings). Seven hills on the peninsula, steep Beyoğlu and
+# Cihangir slopes, the Bosphorus shores rise fast to the bridge approaches.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+# The Bosphorus, the Golden Horn and the Sea of Marmara are all sea at 0 m.
+water_class_by_name:
+  İstanbul Boğazı: sea
+  Bosphorus: sea
+  Haliç: sea
+  Golden Horn: sea
+  Marmara Denizi: sea
+  Sea of Marmara: sea
+sea_from_land: true          # the Bosphorus, Golden Horn and Marmara are only label polygons in Overture (specs/nature.md)

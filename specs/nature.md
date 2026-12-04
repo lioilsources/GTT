@@ -24,6 +24,10 @@ jména. Čísla `content/tuning.yaml` → `nature`, barvy `design/tokens.json` �
 
 Prvky jen pro popisky (subtype `physical`, linie bez plochy) se do výplní nepočítají, jejich jméno
 smí posloužit jako popisek.
+Město, kde moře a průlivy v Overture nemají plochu, jen popisek (Istanbul: Bospor, Zlatý roh,
+Marmara), má v `city.yaml` `sea_from_land: true`: moře = oblast minus pobřežní pevnina Overture
+(`base/land`, class `land` a `islet`), třída `sea`, jméno od nejbližšího pojmenovaného prvku
+(včetně `physical` class `sea`). Data pro klienty beze změny formátu.
 
 **Zeleň a povrchy** (`Green.class`, `Green.surface`)
 

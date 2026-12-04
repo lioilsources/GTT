@@ -10,6 +10,9 @@ risograf** (papír, okrová dlažba, měděnka, omezená sada barev s posunutým
 Moskva (M6) = **E, konstruktivistický plakát** (krémový papír, černá, rumělková červeň, okr,
 plné ploché výplně, černé okraje střech, vržené stíny a zebry jako styl A); zatím jen paleta a
 přepínače v `style`, vlastní efekt až s vyšší verzí po style checku (`plans/M6_MOSKVA.md`).
+Istanbul (M9) = **F, íznická dlaždice a miniatura** (slonovinový papír, kobaltová modř, tyrkys,
+korálová červeň, šalvějová zeleň, zlatý okr, terakotové střechy; plné ploché výplně, vržené stíny
+a zebry jako styl A); stejně jako E zatím jen paleta a přepínače v `style` (`plans/M9_ISTANBUL.md`).
 Barvy jsou v `design/tokens.json` → `color.city.<city>`, čísla efektu v `content/tuning.yaml` →
 `style`. Pole `style: style.yaml` v `city.yaml` je zatím jen odkaz na tento dokument; soubor
 nevzniká, protože barvy a čísla mají svá místa.

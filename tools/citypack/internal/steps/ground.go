@@ -31,11 +31,20 @@ func Ground(e *Env) error {
 	x0, y0, x1, y1 := e.chunkRange()
 	area := e.projSQL("ST_GeomFromText(" + duck.Quote(e.C.City.AreaWKT()) + ")")
 	proj := e.projSQL("geometry")
+	// sea_from_land: label polygons (`physical`: straits, bays) are not water; the sea is the area
+	// minus the coastline land instead.
+	physical, sea := "", ""
+	if e.C.City.SeaFromLand {
+		physical = " AND subtype <> 'physical'"
+		sea = "CREATE TABLE seaw (kind INTEGER, name VARCHAR, g GEOMETRY);" +
+			e.seaSQL("seaw", fmt.Sprint(int32(pb.GroundKind_WATER)), "(SELECT g FROM area)") +
+			"\nINSERT INTO src SELECT kind, g FROM seaw;"
+	}
 	sql := fmt.Sprintf(`
 CREATE TABLE area AS SELECT %[1]s AS g;
 CREATE TABLE src AS
   SELECT %[2]d AS kind, %[3]s AS g FROM read_parquet(%[4]s)
-    WHERE class <> 'swimming_pool' AND ST_GeometryType(geometry) IN ('POLYGON', 'MULTIPOLYGON')
+    WHERE class <> 'swimming_pool' AND ST_GeometryType(geometry) IN ('POLYGON', 'MULTIPOLYGON')%[18]s
   UNION ALL
   SELECT CASE WHEN subtype = 'pedestrian' THEN %[5]d WHEN subtype = 'transportation' THEN %[6]d ELSE %[7]d END, %[3]s
     FROM read_parquet(%[8]s)
@@ -46,6 +55,7 @@ CREATE TABLE src AS
   UNION ALL
   SELECT %[7]d, %[3]s FROM read_parquet(%[9]s)
     WHERE subtype IN ('forest', 'shrub', 'grass') AND ST_GeometryType(geometry) IN ('POLYGON', 'MULTIPOLYGON');
+%[19]s
 CREATE TABLE merged AS
   SELECT kind, ST_Intersection(ST_Union_Agg(ST_MakeValid(g)), (SELECT g FROM area)) AS g FROM src
   WHERE ST_Intersects(g, (SELECT g FROM area)) GROUP BY kind;
@@ -60,7 +70,8 @@ COPY (
 ) TO %[15]s (FORMAT json);
 `, area, pb.GroundKind_WATER, proj, duck.Quote(e.Raw("water")),
 		pb.GroundKind_PLAZA, pb.GroundKind_RAIL, pb.GroundKind_PARK, duck.Quote(e.Raw("land_use")), duck.Quote(e.Raw("land")),
-		cm, x0, x1+1, y0, y1+1, duck.Quote(out+".tmp"), e.C.Tuning.Ground.SimplifyM, e.C.Tuning.Ground.MinAreaM2)
+		cm, x0, x1+1, y0, y1+1, duck.Quote(out+".tmp"), e.C.Tuning.Ground.SimplifyM, e.C.Tuning.Ground.MinAreaM2,
+		physical, sea)
 	if _, err := duck.Exec("ground", sql); err != nil {
 		return err
 	}

@@ -4979,7 +4979,8 @@ class TuningWeatherCities {
       : nyc = r.b('nyc'),
         prague = r.b('prague'),
         tokyo = r.b('tokyo'),
-        moscow = r.b('moscow');
+        moscow = r.b('moscow'),
+        istanbul = r.b('istanbul');
 
   bool nyc;
 
@@ -4989,11 +4990,14 @@ class TuningWeatherCities {
 
   bool moscow;
 
+  bool istanbul;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
         'tokyo': tokyo,
         'moscow': moscow,
+        'istanbul': istanbul,
       };
 }
 
@@ -5055,7 +5059,8 @@ class TuningShopsCities {
       : nyc = r.b('nyc'),
         prague = r.b('prague'),
         tokyo = r.b('tokyo'),
-        moscow = r.b('moscow');
+        moscow = r.b('moscow'),
+        istanbul = r.b('istanbul');
 
   bool nyc;
 
@@ -5065,11 +5070,14 @@ class TuningShopsCities {
 
   bool moscow;
 
+  bool istanbul;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
         'tokyo': tokyo,
         'moscow': moscow,
+        'istanbul': istanbul,
       };
 }
 
@@ -5267,7 +5275,8 @@ class TuningStyleRisograph {
       : nyc = r.b('nyc'),
         prague = r.b('prague'),
         tokyo = r.b('tokyo'),
-        moscow = r.b('moscow');
+        moscow = r.b('moscow'),
+        istanbul = r.b('istanbul');
 
   bool nyc;
 
@@ -5277,11 +5286,14 @@ class TuningStyleRisograph {
 
   bool moscow;
 
+  bool istanbul;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
         'tokyo': tokyo,
         'moscow': moscow,
+        'istanbul': istanbul,
       };
 }
 
@@ -5291,7 +5303,8 @@ class TuningStyleCastShadow {
       : nyc = r.b('nyc'),
         prague = r.b('prague'),
         tokyo = r.b('tokyo'),
-        moscow = r.b('moscow');
+        moscow = r.b('moscow'),
+        istanbul = r.b('istanbul');
 
   bool nyc;
 
@@ -5301,11 +5314,14 @@ class TuningStyleCastShadow {
 
   bool moscow;
 
+  bool istanbul;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
         'tokyo': tokyo,
         'moscow': moscow,
+        'istanbul': istanbul,
       };
 }
 
@@ -5314,7 +5330,8 @@ class TuningStyleCrosswalks {
       : nyc = r.b('nyc'),
         prague = r.b('prague'),
         tokyo = r.b('tokyo'),
-        moscow = r.b('moscow');
+        moscow = r.b('moscow'),
+        istanbul = r.b('istanbul');
 
   bool nyc;
 
@@ -5324,11 +5341,14 @@ class TuningStyleCrosswalks {
 
   bool moscow;
 
+  bool istanbul;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
         'tokyo': tokyo,
         'moscow': moscow,
+        'istanbul': istanbul,
       };
 }
 
@@ -6056,14 +6076,17 @@ class TuningTerrainPipeline {
   /// validate: road edge vs terrain
   double roadGapMaxM;
 
+  /// road_gap_share 0.02: Istanbul (M9) 1.6 % on the steep Beyoğlu, Kuzguncuk and Üsküdar lanes (exaggeration 2 clamps them); Prague 0.4 %
   /// validate: share of road edge samples allowed over road_gap_max_m
   double roadGapShare;
 
   /// validate: |terrain − road profile| on kept carriageways (the car rides the terrain there)
   /// max_m 1.2: Moscow courtyard service ramps (Novoslobodskaya, Taganka) reach 1.18 m; Prague max 0.87, NYC 0.42
+  /// share 0.02, max_m 5.5: Istanbul (M9) 1.8 %, worst 5.05 m on Bedrettin Sokağı (Tepebaşı, a promoted one-way connector) and Portakal Yokuşu
   final TuningTerrainPipelineRoadStrip roadStrip;
 
   /// conform and validate: terrain within road width / 2 + margin_m never above the road + max_m
+  /// share 0.01: Istanbul (M9) 0.87 %, the Harem shore road under the Selimiye bluff
   final TuningTerrainPipelineTrench trench;
 
   /// a ground edge joined to a structure and this far above the terrain this long is a bridge
@@ -6139,6 +6162,7 @@ class TuningTerrainPipelineProfileWindowM {
 
 /// validate: |terrain − road profile| on kept carriageways (the car rides the terrain there)
 /// max_m 1.2: Moscow courtyard service ramps (Novoslobodskaya, Taganka) reach 1.18 m; Prague max 0.87, NYC 0.42
+/// share 0.02, max_m 5.5: Istanbul (M9) 1.8 %, worst 5.05 m on Bedrettin Sokağı (Tepebaşı, a promoted one-way connector) and Portakal Yokuşu
 class TuningTerrainPipelineRoadStrip {
   TuningTerrainPipelineRoadStrip._(_R r)
       : tolM = r.d('tol_m'),
@@ -6169,6 +6193,7 @@ class TuningTerrainPipelineRoadStrip {
 }
 
 /// conform and validate: terrain within road width / 2 + margin_m never above the road + max_m
+/// share 0.01: Istanbul (M9) 0.87 %, the Harem shore road under the Selimiye bluff
 class TuningTerrainPipelineTrench {
   TuningTerrainPipelineTrench._(_R r)
       : marginM = r.d('margin_m'),

@@ -19,7 +19,8 @@ void main() {
     ];
     expect(cities, containsAll(['prague', 'tokyo', 'moscow']));
     expect(pubspec, contains('- assets/shared/assets/npc/'));
-    for (final c in cities) {
+    // A new city's portraits land before the app bundles the city (art_folders_test.dart).
+    for (final c in cities.where((c) => pubspec.contains('- assets/shared/packs/$c/'))) {
       expect(pubspec, contains('- assets/shared/assets/npc/$c/'), reason: 'npc/$c/ is not bundled');
       expect(CityId.values.map((v) => v.id), contains(c), reason: 'npc/$c/ is not a city id');
     }
@@ -32,9 +33,13 @@ void main() {
     expect(artCity, 'tokyo');
     // The Travel app replaces the screen (GameScreen._travel): the new screen takes over, and the
     // old one leaving does not reset it.
-    tester.state<NavigatorState>(find.byType(Navigator)).pushReplacement(
-      MaterialPageRoute<void>(builder: (_) => const GameScreen(city: CityId.prague, from: CityId.tokyo)),
-    );
+    tester
+        .state<NavigatorState>(find.byType(Navigator))
+        .pushReplacement(
+          MaterialPageRoute<void>(
+            builder: (_) => const GameScreen(city: CityId.prague, from: CityId.tokyo),
+          ),
+        );
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(GameScreen), findsOneWidget);
