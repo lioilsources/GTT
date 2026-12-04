@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo has just beaten the player at Taganka Billiards and consoles them with a tour of his favourite hidden record shop in a courtyard.
+id: theo_minigame_lose_5
+character: theo
+context: minigame_lose
+city: moscow
+beats:
+  - npc:
+      en: "I won. Don't take it personally. I learned in a basement club that doesn't exist anymore. Losing to me is basically losing to history."
+      cs: "Vyhrál jsem. Neber si to osobně. Učil jsem se v jednom klubu ve sklepě, který už neexistuje. Prohrát se mnou je vlastně prohrát s historií."
+    replies:
+      flirt:
+        en: "I don't mind losing to you."
+        cs: "Prohrávat s tebou mi nevadí."
+      joke:
+        en: "A club that doesn't exist. Very underground."
+        cs: "Klub, který neexistuje. Hodně underground."
+      dry:
+        en: "Good game. You were faster."
+        cs: "Dobrá hra. Ty máš rychlejší ruku."
+    reactions:
+      flirt:
+        en: "You don't mind. Interesting. Most people mind loudly."
+        cs: "Nevadí ti to. Zajímavé. Většině lidí to vadí nahlas."
+      joke:
+        en: "So underground it's literally closed. The peak."
+        cs: "Tak underground, že je doslova zavřený. Vrchol."
+      dry:
+        en: "Faster and older. Experience is just losing earlier."
+        cs: "Rychlejší a starší. Zkušenost je jen dřívější prohrávání."
+  - npc:
+      en: "As consolation, I'll tell you a secret. Two courtyards from here, through an arch, past the bins, there's a record shop with no sign. You knock twice."
+      cs: "Jako útěchu ti prozradím tajemství. Dva dvory odsud, průchodem, kolem popelnic, je obchod s deskami bez cedule. Zaklepeš dvakrát."
+    replies:
+      flirt:
+        en: "Take me there."
+        cs: "Vezmi mě tam."
+      joke:
+        en: "Past the bins. You really know how to sell it."
+        cs: "Kolem popelnic. Ty to umíš prodat."
+      dry:
+        en: "What do they sell?"
+        cs: "Co tam prodávají?"
+    reactions:
+      flirt:
+        en: "Maybe. I only take people who knock correctly. Show me your knock."
+        cs: "Možná. Beru tam jen lidi, co správně klepou. Ukaž, jak klepeš."
+      joke:
+        en: "The bins are part of the experience. They filter out the tourists."
+        cs: "Popelnice jsou součást zážitku. Odfiltrují turisty."
+      dry:
+        en: "Old jazz, field recordings, one shelf of choir music recorded in metro stations."
+        cs: "Starý jazz, terénní nahrávky a jedna police sborů nahraných ve stanicích metra."
+  - npc:
+      en: "These courtyards are the real city. Big old buildings outside, then inside: a playground, a cat, a man fixing a car in the snow. Every time."
+      cs: "Tyhle dvory jsou skutečné město. Zvenku velké staré domy a uvnitř: pískoviště, kočka, chlap opravuje ve sněhu auto. Pokaždé."
+    replies:
+      flirt:
+        en: "I like seeing the city through your eyes."
+        cs: "Líbí se mi vidět město tvýma očima."
+      joke:
+        en: "Is it the same man every time?"
+        cs: "Je to pokaždé stejný chlap?"
+      dry:
+        en: "Quieter than the streets."
+        cs: "Tišší než ulice."
+    reactions:
+      flirt:
+        en: "My eyes are tired and judgmental. But thank you."
+        cs: "Moje oči jsou unavené a kritické. Ale díky."
+      joke:
+        en: "Different man, same car. I think the car is immortal."
+        cs: "Jiný chlap, stejné auto. Myslím, že to auto je nesmrtelné."
+      dry:
+        en: "Much quieter. The traffic noise stops at the arch. Like a fade-out."
+        cs: "Mnohem tišší. Hluk dopravy skončí u průchodu. Jako zeslabení na konci skladby."
+  - npc:
+      en: "Your problem in the game: you play like a playlist on shuffle. Good moments, no album. Find your album."
+      cs: "Tvůj problém ve hře: hraješ jako playlist na náhodné přehrávání. Dobré momenty, žádné album. Najdi svoje album."
+    replies:
+      flirt:
+        en: "Help me find it?"
+        cs: "Pomůžeš mi ho najít?"
+      joke:
+        en: "My album is called 'Lost in the Courtyard'."
+        cs: "Moje album se jmenuje „Ztraceno ve dvoře“."
+      dry:
+        en: "Fair. I need a plan."
+        cs: "Fér. Potřebuju plán."
+    reactions:
+      flirt:
+        en: "I can recommend a few. Albums. And maybe a rematch."
+        cs: "Pár jich můžu doporučit. Alb. A možná odvetu."
+      joke:
+        en: "Strong title. Minor key. I'd buy it on vinyl."
+        cs: "Silný název. Moll. Koupil bych si to na vinylu."
+      dry:
+        en: "A plan. Side A: patience. Side B: patience again."
+        cs: "Plán. Strana A: trpělivost. Strana B: zase trpělivost."
+  - npc:
+      en: "Okay. I'm going to knock twice and lose an hour in that shop. Rematch next week? Bring a better album."
+      cs: "Dobře. Jdu dvakrát zaklepat a ztratit v tom obchodě hodinu. Odveta příští týden? Přines lepší album."
+    replies:
+      flirt:
+        en: "I'll bring the album. You bring the courtyard."
+        cs: "Já přinesu album. Ty dvůr."
+      joke:
+        en: "Knock three times. Be a rebel."
+        cs: "Zaklepej třikrát. Buď rebel."
+      dry:
+        en: "Next week. Deal. Thanks, Theo."
+        cs: "Příští týden. Platí. Díky, Theo."
+    reactions:
+      flirt:
+        en: "Deal. The courtyard is free. The coffee afterwards is on me."
+        cs: "Platí. Dvůr je zdarma. Kafe potom platím já."
+      joke:
+        en: "Three knocks? They'd never let me in again. Too mainstream."
+        cs: "Třikrát? To by mě už nikdy nepustili. Moc mainstream."
+      dry:
+        en: "Anytime. Practise. But not too much. Effort is a bit mainstream."
+        cs: "Kdykoli. Trénuj. Ale ne moc. Snaha je trochu mainstream."

@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules right after the player beat him in Gorky Park on a frosty afternoon; he blames his gloves, the wind and a crow.
+id: jules_minigame_win_5
+character: jules
+context: minigame_win
+city: moscow
+beats:
+  - npc:
+      en: "You won. In minus ten. I want it noted that I played in gloves with no fingertips, and half my fingers are now icicles."
+      cs: "Vyhráváš ty. V minus deseti. Chci, aby se zapsalo, že hraju v rukavicích bez konečků a polovina mých prstů jsou teď rampouchy."
+    replies:
+      flirt:
+        en: "Give me your hands. I'll warm them up."
+        cs: "Dej mi ruce. Zahřeju je."
+      joke:
+        en: "Icicles. Great for the high notes."
+        cs: "Rampouchy. Ideální na vysoké tóny."
+      dry:
+        en: "Noted. Still a win."
+        cs: "Zapsáno. Pořád výhra."
+    reactions:
+      flirt:
+        en: "Okay, that's a much better prize than winning. I'll lose more often."
+        cs: "Dobře, tohle je mnohem lepší cena než výhra. Budu prohrávat častěji."
+      joke:
+        en: "They do ring a bit. Listen. Ting."
+        cs: "Trochu i cinkají. Poslouchej. Cink."
+      dry:
+        en: "A cold win, but a win. Fair."
+        cs: "Studená výhra, ale výhra. Fér."
+  - npc:
+      en: "Also, there was a crow. On the fence. Staring at me. Every time I made a move, it made a noise. Like a critic."
+      cs: "A taky tam byla vrána. Na plotě. Zírala na mě. Pokaždé, když jsem táhl, ozvala se. Jako kritik."
+    replies:
+      flirt:
+        en: "I was staring at you too. No noise, though."
+        cs: "Já na tebe zírám taky. Jen bez zvuků."
+      joke:
+        en: "The crow was on my team. I paid it in crumbs."
+        cs: "Vrána byla v mém týmu. Platím jí drobky."
+      dry:
+        en: "Crows here are bold."
+        cs: "Vrány jsou tady drzé."
+    reactions:
+      flirt:
+        en: "Silent staring is worse. My concentration is gone. Completely."
+        cs: "Tiché zírání je horší. Soustředění je pryč. Úplně."
+      joke:
+        en: "I knew it! Bribery! In a public park!"
+        cs: "Já to věděl! Úplatky! Ve veřejném parku!"
+      dry:
+        en: "Bold and judgmental. This one had opinions about my opening."
+        cs: "Drzé a kritické. Tahle měla názor na moje zahájení."
+  - npc:
+      en: "And the wind off the river. It goes straight through the park, through my coat, through my soul. It doesn't care who's winning."
+      cs: "A ten vítr od řeky. Fouká přímo přes park, přes můj kabát, přes moji duši. Je mu jedno, kdo vyhrává."
+    replies:
+      flirt:
+        en: "Stand closer. I'll block the wind."
+        cs: "Stoupni si blíž. Zastíním tě před větrem."
+      joke:
+        en: "The wind cares. It was blowing luck my way."
+        cs: "Větru to jedno není. Foukal mi štěstí do zad."
+      dry:
+        en: "Same wind for both of us."
+        cs: "Stejný vítr pro oba."
+    reactions:
+      flirt:
+        en: "Human windbreak. That's the nicest thing anyone's offered me this winter."
+        cs: "Lidský větrolam. Nejhezčí nabídka, co jsem tuhle zimu dostal."
+      joke:
+        en: "So the wind AND the crow. It's a conspiracy. I'm writing a song."
+        cs: "Takže vítr A vrána. To je spiknutí. Píšu písničku."
+      dry:
+        en: "Same wind. Yeah. You just wore a better hat."
+        cs: "Stejný vítr. No jo. Ty máš jen lepší čepici."
+  - npc:
+      en: "Okay, excuses over. You played well. Calm hands, no rush. I play guitar like that. I just can't play anything else like that."
+      cs: "Dobře, konec výmluv. Hraješ dobře. Klidné ruce, žádný spěch. Takhle hraju na kytaru. Jen nic jiného takhle hrát neumím."
+    replies:
+      flirt:
+        en: "Play me something like that later."
+        cs: "Zahraj mi pak něco takhle klidně."
+      joke:
+        en: "Take your guitar to the next game."
+        cs: "Na příští hru si vezmi kytaru."
+      dry:
+        en: "Thanks. You were close in the middle."
+        cs: "Díky. Uprostřed hry je to těsné."
+    reactions:
+      flirt:
+        en: "Something slow. With frozen fingers it'll be very slow. Romantic, almost."
+        cs: "Něco pomalého. Se zmrzlými prsty to bude hodně pomalé. Skoro romantické."
+      joke:
+        en: "And strum during your moves? The crow would love that."
+        cs: "A brnkat soupeři do tahů? To by se vráně líbilo."
+      dry:
+        en: "Close in the middle. Story of my whole career."
+        cs: "Těsné uprostřed. Příběh celé mojí kariéry."
+  - npc:
+      en: "Come on, there's a stall by the gate with hot mulled juice. Loser buys. That's me. Again. I'm getting good at it."
+      cs: "Pojď, u brány je stánek s horkým svařeným džusem. Platí poražený. To jsem já. Zase. Začínám v tom být dobrý."
+    replies:
+      flirt:
+        en: "Then I'll buy the second round. To keep you around."
+        cs: "Tak druhé kolo platím já. Ať tu ještě chvíli zůstaneš."
+      joke:
+        en: "Buy one for the crow too. It earned it."
+        cs: "Kup jeden i vráně. Zaslouží si ho."
+      dry:
+        en: "Hot juice. Good idea."
+        cs: "Horký džus. Dobrý nápad."
+    reactions:
+      flirt:
+        en: "Second round, deal. I'll warm my hands on the cup and pretend it's yours."
+        cs: "Druhé kolo, platí. Ohřeju si ruce o hrnek a budu dělat, že je to tvoje ruka."
+      joke:
+        en: "The crow gets nothing. Traitor. Maybe a crumb."
+        cs: "Vrána nedostane nic. Zrádkyně. Možná drobek."
+      dry:
+        en: "Best idea of the day. Better than my opening, for sure."
+        cs: "Nejlepší nápad dne. Určitě lepší než moje zahájení."

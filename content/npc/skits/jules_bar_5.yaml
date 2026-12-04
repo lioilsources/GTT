@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules after a late set in the vaulted cellar of Podval na Varvarke, where the brick ceiling echoes every wrong note back at him.
+id: jules_bar_5
+character: jules
+context: bar
+city: moscow
+beats:
+  - npc:
+      en: "Hey! Grab a stool. Podval na Varvarke. Brick vaults, eight tables, and an echo that repeats every mistake twice. Very honest room."
+      cs: "Ahoj! Vezmi si stoličku. Podval na Varvarke. Cihlové klenby, osm stolů a ozvěna, která každou chybu zopakuje dvakrát. Hodně upřímná místnost."
+    replies:
+      flirt:
+        en: "Then the echo heard me say you sounded great. Twice."
+        cs: "Tak ozvěna slyšela, že zníš skvěle. Dvakrát."
+      joke:
+        en: "So every wrong chord is a duet."
+        cs: "Takže každý špatný akord je duet."
+      dry:
+        en: "Good acoustics, though."
+        cs: "Akustika je ale dobrá."
+    reactions:
+      flirt:
+        en: "Twice! Okay, I'm keeping that echo. It's on my side."
+        cs: "Dvakrát! Dobře, tuhle ozvěnu si nechám. Je na mojí straně."
+      joke:
+        en: "A duet with myself, and I still lost."
+        cs: "Duet sám se sebou, a stejně jsem prohrál."
+      dry:
+        en: "Great acoustics. Terrible for my ego."
+        cs: "Skvělá akustika. Hrozná pro moje ego."
+  - npc:
+      en: "Before this I played in a metro underpass all afternoon. Warm, dry, great echo. Downside: an accordion guy at the other end. We fought with waltzes."
+      cs: "Předtím jsem celé odpoledne hrál v podchodu u metra. Teplo, sucho, skvělá ozvěna. Nevýhoda: na druhém konci harmonikář. Bojovali jsme valčíky."
+    replies:
+      flirt:
+        en: "Who won? I'd have voted for you."
+        cs: "Kdo vyhrál? Můj hlas máš."
+      joke:
+        en: "A waltz battle. Did anyone dance?"
+        cs: "Bitva valčíků. Tancoval někdo?"
+      dry:
+        en: "Underpasses do sound good."
+        cs: "Podchody opravdu znějí dobře."
+    reactions:
+      flirt:
+        en: "Your vote counts double. Like the echo."
+        cs: "Tvůj hlas se počítá dvakrát. Jako ozvěna."
+      joke:
+        en: "One lady with shopping bags. She danced to both of us at once. A hero."
+        cs: "Jedna paní s taškami. Tancovala na nás oba naráz. Hrdinka."
+      dry:
+        en: "Free concert hall, built for the crowds. Just add a hat."
+        cs: "Koncertní sál zdarma, postavený pro davy. Stačí přidat klobouk."
+  - npc:
+      en: "The kitchen here makes borscht at midnight. Purple, hot, a spoon of sour cream. It's the only food that fixes my fingers after the cold."
+      cs: "Kuchyně tady vaří o půlnoci boršč. Fialový, horký, lžíce zakysané smetany. Je to jediné jídlo, co mi po mrazu spraví prsty."
+    replies:
+      flirt:
+        en: "Share a bowl with me?"
+        cs: "Dáme si spolu jednu misku?"
+      joke:
+        en: "You put borscht on your fingers?"
+        cs: "Ty si boršč dáváš na prsty?"
+      dry:
+        en: "One borscht. Sounds right."
+        cs: "Jeden boršč. To zní správně."
+    reactions:
+      flirt:
+        en: "One bowl, two spoons. Very romantic. Very purple."
+        cs: "Jedna miska, dvě lžíce. Hrozně romantické. Hrozně fialové."
+      joke:
+        en: "Only on the bad nights. It's a beauty treatment for guitarists."
+        cs: "Jen ve špatných nocích. Kosmetické ošetření pro kytaristy."
+      dry:
+        en: "Right is the word. Simple song, perfect chorus."
+        cs: "Správně je to slovo. Jednoduchá písnička, dokonalý refrén."
+  - npc:
+      en: "I'm writing a song about winter here. So far the lyrics are 'slush, slush, tram, slush.' It's a work in progress."
+      cs: "Píšu písničku o zdejší zimě. Zatím má text „břečka, břečka, tramvaj, břečka“. Pracuje se na tom."
+    replies:
+      flirt:
+        en: "Add a line about a stranger in a cellar."
+        cs: "Přidej sloku o někom neznámém ve sklepě."
+      joke:
+        en: "Add a trolleybus for the bridge."
+        cs: "Do mezihry přidej trolejbus."
+      dry:
+        en: "Strong rhythm, at least."
+        cs: "Rytmus má aspoň silný."
+    reactions:
+      flirt:
+        en: "A stranger in a cellar. Mysterious. Slightly creepy. I love it."
+        cs: "Někdo neznámý ve sklepě. Tajemné. Trochu strašidelné. Zbožňuju to."
+      joke:
+        en: "A trolleybus bridge! That's a key change on wires. Genius."
+        cs: "Trolejbusová mezihra! To je změna tóniny na drátech. Geniální."
+      dry:
+        en: "Four beats, four words. Minimalism. Critics will call it brave."
+        cs: "Čtyři doby, čtyři slova. Minimalismus. Kritici řeknou, že odvážné."
+  - npc:
+      en: "Last set in ten minutes. If you stay, I'll play the slush song. If you leave, I'll play it anyway, but sadder."
+      cs: "Poslední set za deset minut. Když zůstaneš, zahraju písničku o břečce. Když odejdeš, zahraju ji stejně, jen smutněji."
+    replies:
+      flirt:
+        en: "I'm staying. Front table."
+        cs: "Zůstávám. Přední stůl."
+      joke:
+        en: "Play it sadder anyway. For the echo."
+        cs: "Zahraj ji smutněji tak jako tak. Kvůli ozvěně."
+      dry:
+        en: "I have to drive. Next time."
+        cs: "Musím řídit. Příště."
+    reactions:
+      flirt:
+        en: "Front table it is. Try not to distract me. Or do. The echo will cover it."
+        cs: "Takže přední stůl. Snaž se mě nerozptylovat. Nebo jo. Ozvěna to zamaskuje."
+      joke:
+        en: "Sad slush in a brick cellar. That's art. Stay."
+        cs: "Smutná břečka v cihlovém sklepě. To je umění. Zůstaň."
+      dry:
+        en: "Fair. Watch the ice on Varvarka. Next time, front table."
+        cs: "Fér. Na Varvarce dej pozor na led. Příště přední stůl."

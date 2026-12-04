@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris just beat the player at a board game on a bench by the Hibiya Park Fountain, with the old men at the next bench quietly approving.
+id: iris_minigame_lose_4
+character: iris
+context: minigame_lose
+city: tokyo
+beats:
+  - npc:
+      en: "I won. Sorry. Not very sorry. The gentlemen at the next bench nodded at my last move. One of them almost smiled. I'm framing that."
+      cs: "Vyhrála jsem. Promiň. Ne moc promiň. Páni na vedlejší lavičce na můj poslední tah kývli. Jeden se skoro usmál. To si zarámuju."
+    replies:
+      flirt:
+        en: "I'd nod at all your moves."
+        cs: "Na všechny tvoje tahy se dá jen kývat."
+      joke:
+        en: "Can they nod at mine? Out of pity?"
+        cs: "Můžou kývnout i na ty moje? Z lítosti?"
+      dry:
+        en: "Good game. Your endgame was sharp."
+        cs: "Dobrá hra. Konec jsi zahrála ostře."
+    reactions:
+      flirt:
+        en: "All of them? Even the one where I dropped a piece in the fountain?"
+        cs: "Na všechny? I na ten, kdy mi kamínek spadl do fontány?"
+      joke:
+        en: "They nod only once a season. You'll have to come back in spring."
+        cs: "Kývají jen jednou za sezónu. Budeš muset přijít na jaře."
+      dry:
+        en: "Thank you. I read a chapter about endgames last week. Only one, but it was the right one."
+        cs: "Děkuju. Minulý týden jsem četla kapitolu o koncovkách. Jen jednu, ale tu správnou."
+  - npc:
+      en: "You played fast. I play slowly, like reading a poem. Every move I ask: what is this line trying to say?"
+      cs: "Hraješ rychle. Já pomalu, jako když čtu báseň. U každého tahu se ptám: co mi chce tenhle verš říct?"
+    replies:
+      flirt:
+        en: "And what did my moves say?"
+        cs: "A co ti říkaly moje tahy?"
+      joke:
+        en: "My moves were a shopping list."
+        cs: "Moje tahy byly nákupní seznam."
+      dry:
+        en: "Slow wins. Noted."
+        cs: "Pomalé vyhrává. Beru na vědomí."
+    reactions:
+      flirt:
+        en: "They said: I'm here for the company. Very readable."
+        cs: "Říkaly: jsem tu kvůli společnosti. Velmi čitelné."
+      joke:
+        en: "A good shopping list. Eggs, risk, more risk."
+        cs: "Dobrý nákupní seznam. Vajíčka, riziko, další riziko."
+      dry:
+        en: "Not always. But in a park, under these trees, slow is easier."
+        cs: "Ne vždycky. Ale v parku, pod těmihle stromy, se pomalu hraje líp."
+  - npc:
+      en: "The fountain does a small show every half hour. The water jumps a little higher. I lose count of my moves every time. Today it didn't help you."
+      cs: "Fontána má každou půlhodinu malé představení. Voda vyskočí o kousek výš. Pokaždé mi to rozhodí počítání tahů. Dneska ti to nepomohlo."
+    replies:
+      flirt:
+        en: "I was watching you, not the fountain."
+        cs: "Já se nedívám na fontánu, ale na tebe."
+      joke:
+        en: "Next time I'll bribe the fountain."
+        cs: "Příště fontánu podplatím."
+      dry:
+        en: "Bad timing. Mine, not the fountain's."
+        cs: "Špatné načasování. Moje, ne fontány."
+    reactions:
+      flirt:
+        en: "That's why you lost. Concentration is romantic too, you know."
+        cs: "Proto prohra. Soustředění je taky romantické, víš?"
+      joke:
+        en: "With what? Coins? It already has plenty."
+        cs: "Čím? Mincemi? Těch už má dost."
+      dry:
+        en: "Honest. I like an honest loser. They make the best rematches."
+        cs: "Upřímné. Mám ráda upřímné poražené. Bývají z nich nejlepší odvety."
+  - npc:
+      en: "I'll write the date in my notebook. Under the poems, above the shopping. Small letters: won by the fountain, nobody fell in."
+      cs: "Zapíšu si datum do sešitu. Pod básně, nad nákup. Malým písmem: výhra u fontány, nikdo nespadl do vody."
+    replies:
+      flirt:
+        en: "Write my name too. Bigger letters."
+        cs: "Napiš tam i moje jméno. Větším písmem."
+      joke:
+        en: "Add: opponent nearly fell in."
+        cs: "Připiš: soupeř skoro spadl do vody."
+      dry:
+        en: "A good record. Short and true."
+        cs: "Dobrý záznam. Krátký a pravdivý."
+    reactions:
+      flirt:
+        en: "Bigger? For a loser? Fine. Medium letters. With a small heart. Maybe."
+        cs: "Větším? Za prohru? Dobře. Středním písmem. S malým srdíčkem. Možná."
+      joke:
+        en: "Nearly. That's the best kind of drama."
+        cs: "Skoro. To je nejlepší druh dramatu."
+      dry:
+        en: "Short and true. The rarest kind of sentence."
+        cs: "Krátký a pravdivý. Nejvzácnější druh věty."
+  - npc:
+      en: "Rematch next week, same bench. I'll bring tea in a flask. You bring a strategy. Or at least a better shopping list."
+      cs: "Odveta příští týden, stejná lavička. Já přinesu čaj v termosce. Ty přines strategii. Nebo aspoň lepší nákupní seznam."
+    replies:
+      flirt:
+        en: "I'll bring sweets. To distract you."
+        cs: "Přinesu sladkosti. Na rozptýlení."
+      joke:
+        en: "Eggs, risk, and a little more risk."
+        cs: "Vajíčka, riziko a ještě trochu rizika."
+      dry:
+        en: "Same bench. I'll be there."
+        cs: "Stejná lavička. Dorazím."
+    reactions:
+      flirt:
+        en: "Bribery. Very effective. Bring two kinds."
+        cs: "Úplatek. Velmi účinné. Přines dva druhy."
+      joke:
+        en: "Classic. I'll beat it with patience. Bye!"
+        cs: "Klasika. Porazím to trpělivostí. Ahoj!"
+      dry:
+        en: "Good. The gentlemen will be watching. Bye."
+        cs: "Dobře. Páni budou přihlížet. Ahoj."

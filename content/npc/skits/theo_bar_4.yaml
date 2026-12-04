@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo in a tiny eight-seat listening bar in a Ginza back alley, where the owner plays records on a huge sound system and talking is barely allowed.
+id: theo_bar_4
+character: theo
+context: bar
+city: tokyo
+beats:
+  - npc:
+      en: "Psst. Whisper. It's a listening bar. Eight seats, four thousand records, one rule: no talking over the music. The most beautiful rule I've ever heard."
+      cs: "Pst. Šeptem. Tohle je poslechový bar. Osm míst, čtyři tisíce desek, jedno pravidlo: přes hudbu se nemluví. Nejkrásnější pravidlo, jaké jsem kdy slyšel."
+    replies:
+      flirt:
+        en: "Then I'll just look at you."
+        cs: "Tak se na tebe budu jen dívat."
+      joke:
+        en: "Can I clap? Silently?"
+        cs: "Můžu tleskat? Potichu?"
+      dry:
+        en: "Okay. Whispering."
+        cs: "Dobře. Šeptám."
+    reactions:
+      flirt:
+        en: "Looking is allowed. Staring during a solo is borderline."
+        cs: "Dívat se smí. Zírat během sóla je na hraně."
+      joke:
+        en: "You nod. Slowly. With your eyes closed. That's how we clap here."
+        cs: "Kývneš. Pomalu. Se zavřenýma očima. Tak se tu tleská."
+      dry:
+        en: "Good. You're a natural. The owner just glanced at you approvingly."
+        cs: "Dobře. Jde ti to samo. Majitel se na tebe právě uznale podíval."
+  - npc:
+      en: "The owner chooses everything. No requests. Right now it's a piano trio older than both of us. Listen to the crackle. That's the room breathing."
+      cs: "Majitel vybírá všechno. Nic se nepřeje. Teď hraje klavírní trio starší než my oba. Poslouchej to praskání. To dýchá místnost."
+    replies:
+      flirt:
+        en: "I like hearing you explain it."
+        cs: "Líbí se mi, jak to vysvětluješ."
+      joke:
+        en: "Sounds like rain on a tin roof."
+        cs: "Zní to jako déšť na plechové střeše."
+      dry:
+        en: "Good sound. Very warm."
+        cs: "Dobrý zvuk. Hodně teplý."
+    reactions:
+      flirt:
+        en: "Careful. I can explain for hours. That's why I'm usually alone here."
+        cs: "Opatrně. Umím vysvětlovat hodiny. Proto tu většinou sedím sám."
+      joke:
+        en: "That's the highest compliment for vinyl. Rain is underground."
+        cs: "To je pro vinyl nejvyšší pochvala. Déšť je underground."
+      dry:
+        en: "Warm. Exactly. Digital is a fridge. This is a fireplace."
+        cs: "Teplý. Přesně. Digitál je lednice. Tohle je krb."
+  - npc:
+      en: "I come to feel humble. At home I own the most records. Here I brought my own cloth for the sleeves and the owner looked at me like I'd insulted his mother."
+      cs: "Chodím sem kvůli pokoře. Doma mám nejvíc desek. Tady jsem si přinesl vlastní hadřík na obaly a majitel se na mě podíval, jako bych mu urazil matku."
+    replies:
+      flirt:
+        en: "Humble looks good on you."
+        cs: "Pokora ti sluší."
+      joke:
+        en: "So you finally met a bigger hipster."
+        cs: "Takže jsi konečně potkal většího hipstera."
+      dry:
+        en: "His records, his rules."
+        cs: "Jeho desky, jeho pravidla."
+    reactions:
+      flirt:
+        en: "Don't say that too loud. Literally. We'll get thrown out."
+        cs: "Neříkej to moc nahlas. Doslova. Vyhodí nás."
+      joke:
+        en: "Bigger, older, quieter. My future self. I'm terrified."
+        cs: "Většího, staršího, tiššího. Moje budoucí já. Mám strach."
+      dry:
+        en: "Exactly. Respect the cloth. His cloth."
+        cs: "Přesně. Respektuj hadřík. Jeho hadřík."
+  - npc:
+      en: "Drinks are simple. Highball, tea, or water with one perfect ice cube. He carves the ice by hand. It's round. I've ordered water three times just to watch."
+      cs: "Pití je jednoduché. Highball, čaj, nebo voda s dokonalou kostkou ledu. Led tesá ručně. Je kulatý. Objednal jsem si vodu třikrát, jen abych se mohl dívat."
+    replies:
+      flirt:
+        en: "Order me one. We'll watch together."
+        cs: "Objednej mi taky. Budeme se dívat spolu."
+      joke:
+        en: "Three waters. Wild night."
+        cs: "Tři vody. Divoká noc."
+      dry:
+        en: "Tea for me, please."
+        cs: "Pro mě čaj, prosím."
+    reactions:
+      flirt:
+        en: "Watching ice being carved, together, in silence. That's basically a date here."
+        cs: "Dívat se spolu potichu, jak se tesá led. To je tady v podstatě rande."
+      joke:
+        en: "Wildest night of my year. Don't tell my regulars."
+        cs: "Nejdivočejší noc mého roku. Neříkej to mým štamgastům."
+      dry:
+        en: "Good choice. He'll respect that. He respects tea."
+        cs: "Dobrá volba. To bude respektovat. Čaj respektuje."
+  - npc:
+      en: "The side is ending. When he flips it, you can talk. Ten seconds. So, quickly: same time next week? He plays something different every night."
+      cs: "Strana končí. Když desku otáčí, smí se mluvit. Deset vteřin. Takže rychle: příští týden ve stejnou dobu? Každý večer hraje něco jiného."
+    replies:
+      flirt:
+        en: "Yes. Save me the seat next to you."
+        cs: "Jo. Nech mi místo vedle sebe."
+      joke:
+        en: "Ten seconds? I need nine to say yes."
+        cs: "Deset vteřin? Na „ano“ potřebuju devět."
+      dry:
+        en: "Next week. Same seat."
+        cs: "Příští týden. Stejné místo."
+    reactions:
+      flirt:
+        en: "Seat five. The best speaker angle. Shh. Side B."
+        cs: "Místo pět. Nejlepší úhel k reproduktorům. Pst. Strana B."
+      joke:
+        en: "Then say it fast. Too late. Nod. Good. Shh."
+        cs: "Tak to řekni rychle. Pozdě. Kývni. Dobře. Pst."
+      dry:
+        en: "Same seat. Shh. He's lowering the needle."
+        cs: "Stejné místo. Pst. Spouští jehlu."
