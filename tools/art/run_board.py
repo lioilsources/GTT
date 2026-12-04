@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """GTT style board přes ComfyUI (lokální ComfyUI), Qwen-Image fp8.
 Hotové PNG přeskakuje, workflow (API JSON) ukládá vedle obrázku kvůli reprodukci.
-  python3 run_board.py jobs.jsonl --out png
+  python3 run_board.py jobs.jsonl --out png [--base http://HOST:8188]   (nebo env COMFY_BASE)
 """
 import argparse, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
-BASE = "http://127.0.0.1:8188"
+BASE = os.environ.get("COMFY_BASE", "http://127.0.0.1:8188")
 
 
 def wf(j, prefix):
@@ -46,7 +46,10 @@ def main():
     ap.add_argument("jobs")
     ap.add_argument("--out", required=True)
     ap.add_argument("--depth", type=int, default=3)
+    ap.add_argument("--base", help="ComfyUI URL (výchozí env COMFY_BASE nebo 127.0.0.1:8188)")
     a = ap.parse_args()
+    global BASE
+    BASE = (a.base or BASE).rstrip("/")
     jobs = [json.loads(l) for l in open(a.jobs) if l.strip()]
     todo = [j for j in jobs if not os.path.exists(os.path.join(a.out, j["name"] + ".png"))]
     print(json.dumps({"todo": len(todo), "skipped": len(jobs) - len(todo)}), flush=True)

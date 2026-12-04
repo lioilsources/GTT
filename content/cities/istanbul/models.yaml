@@ -1,0 +1,221 @@
+# Landmark models (specs/models.md v7 "Ruční modely", plans/M9_ISTANBUL.md bod 10).
+# No open official 3-D city model of Istanbul with a checked licence (İBB's 3-D city data is not
+# open data), so the landmarks are hand-built from parametric low-poly shapes (`source: manual`)
+# like Moscow. Hagia Sophia and the Sultan Ahmed Mosque follow the OSM building parts that Overture
+# carries (building_part: footprints, heights, min heights and roof shapes, ODbL, NOTICE): flat and
+# skillion parts are prisms on their footprint, domes are `lathe` domes, small pyramidal parts are
+# minarets (a slender shaft and a lead cone). Galata Tower, the New Mosque and the Maiden's Tower
+# are drawn after public dimensions on their Overture footprints. No third-party 3-D models, no
+# signs, letters, calligraphy or emblems (R10). Generator: measured with DuckDB on the raw layers.
+#
+# Colours (design/tokens.json color.city.istanbul.model<Role>, by day): wall = warm ivory
+# limestone and plaster, stone = pale minaret stone, copper = lead-grey domes and cones,
+# gold = gilded finials, glass = Iznik turquoise.
+source: manual
+models:
+  hagia_sophia:
+    # Hagia Sophia (537): the central dome 56 m on its drum, the two semi-dome bays east and west,
+    # the buttress towers and four minarets of different ages (all 72 m in OSM).
+    max_tris: 12000
+    manual:
+      origin: [28.98020, 41.00858]
+      parts:
+        - id: hagia_sophia
+          shapes:
+            - {kind: prism, from: 03b36d93-ce30-3821-93b1-f929037c8dd4, simplify: 0.3, h: 31.0, walls: wall, roof: slate}
+            - {kind: prism, at: [-35.9, 56.0], sides: 10, r: 2.0, h: 60.0, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-35.9, 56.0], sides: 10, r: 2.0, z: 60.0, h: 12.0, roof: copper}
+            - {kind: prism, from: 08acdef2-cf9a-3c4e-96ac-3f95ed1c863a, h: 21.7, walls: wall, roof: wall}
+            - {kind: pyramid, from: 08acdef2-cf9a-3c4e-96ac-3f95ed1c863a, z: 21.7, h: 9.3, roof: copper}
+            - {kind: prism, from: 0ed2c065-c026-383e-adcb-aa6e163a9ece, simplify: 0.3, h: 12.0, walls: wall, roof: slate}
+            - {kind: prism, from: 199e1c9e-31ca-3070-837f-421a7748a79d, simplify: 0.3, h: 12.0, walls: wall, roof: slate}
+            - {kind: prism, from: 1d08e078-abaf-3fa1-8bad-2fe3bd64d0a6, simplify: 0.3, h: 30.0, walls: wall, roof: slate}
+            - {kind: prism, from: 3913e1e8-b7f5-3fa7-b1f9-e4477b69c403, h: 21.7, walls: wall, roof: wall}
+            - {kind: pyramid, from: 3913e1e8-b7f5-3fa7-b1f9-e4477b69c403, z: 21.7, h: 9.3, roof: copper}
+            - {kind: prism, from: 3938beb4-8770-3553-bb5c-6e7df6c22683, simplify: 0.3, h: 21.0, walls: wall, roof: slate}
+            - {kind: prism, from: 563a3a48-0329-3029-9b95-a791a3c6a324, simplify: 0.3, h: 12.0, walls: wall, roof: slate}
+            - {kind: prism, from: 97c5355e-5032-3b3f-b9a2-cc2e134aaa3f, simplify: 0.3, h: 12.0, walls: wall, roof: slate}
+            - {kind: prism, from: 9b0098b1-7a45-3e0f-9c57-4d2c386dbb4c, h: 21.7, walls: wall, roof: wall}
+            - {kind: pyramid, from: 9b0098b1-7a45-3e0f-9c57-4d2c386dbb4c, z: 21.7, h: 9.3, roof: copper}
+            - {kind: prism, at: [5.6, -57.1], sides: 10, r: 1.8, h: 60.0, walls: stone, roof: stone}
+            - {kind: pyramid, at: [5.6, -57.1], sides: 10, r: 1.8, z: 60.0, h: 12.0, roof: copper}
+            - {kind: prism, at: [-75.4, -4.5], sides: 10, r: 2.0, h: 60.0, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-75.4, -4.5], sides: 10, r: 2.0, z: 60.0, h: 12.0, roof: copper}
+            - {kind: prism, from: a6d4540d-0d5f-3f59-a80b-f6b88254cea2, simplify: 0.3, h: 12.0, walls: wall, roof: slate}
+            - {kind: prism, from: b5fb5201-6cfc-3e8f-8f95-7c255b3d49c4, simplify: 0.3, h: 12.0, walls: wall, roof: slate}
+            - {kind: prism, from: c1f188b0-772b-31f6-a0b3-8724daf6a380, simplify: 0.3, h: 9.0, walls: wall, roof: slate}
+            - {kind: prism, from: ce7df9e8-8636-3359-8354-f613c7c30413, simplify: 0.3, h: 25.0, walls: wall, roof: slate}
+            - {kind: prism, from: dc6657f1-c41a-3167-8cae-1cb578722d7f, simplify: 0.3, h: 30.0, walls: wall, roof: slate}
+            - {kind: prism, from: dd6d86eb-52bf-3b0b-a058-6761524c3c31, simplify: 0.3, h: 25.0, walls: wall, roof: slate}
+            - {kind: prism, from: e63e6d5c-023e-3a54-9328-51378a0d7918, simplify: 0.3, h: 30.0, walls: wall, roof: slate}
+            - {kind: prism, at: [53.1, -1.6], sides: 10, r: 1.8, h: 60.0, walls: stone, roof: stone}
+            - {kind: pyramid, at: [53.1, -1.6], sides: 10, r: 1.8, z: 60.0, h: 12.0, roof: copper}
+            - {kind: prism, from: f9726d54-e698-30b7-8e1c-7fa53a5a1034, simplify: 0.3, h: 30.0, walls: wall, roof: slate}
+            - {kind: lathe, at: [3.5, -16.5], sides: 16, r: 16.4, z: 23.0, h: 16.0, profile: dome, roof: copper}
+            - {kind: lathe, at: [-27.8, 3.4], sides: 16, r: 16.4, z: 23.0, h: 16.0, profile: dome, roof: copper}
+            - {kind: prism, from: ab0d1fcd-4e88-3417-89c4-6d8a60a80de9, simplify: 0.3, z: 24.0, h: 17.0, walls: wall, roof: copper}
+            - {kind: prism, from: 2cdf9ec4-0fbc-3e47-91ac-1fd20ba9744b, simplify: 0.3, z: 25.0, h: 6.0, walls: wall, roof: copper}
+            - {kind: prism, from: a4e31e53-7499-3bf3-9cbb-aecb14240dd4, simplify: 0.3, z: 25.0, h: 11.0, walls: wall, roof: copper}
+            - {kind: prism, from: d8c0c3f9-c86a-3a43-8434-41a229ab9e76, simplify: 0.3, z: 25.0, h: 11.0, walls: wall, roof: copper}
+            - {kind: lathe, at: [-47.8, 4.6], sides: 10, r: 1.6, z: 31.0, h: 3.0, profile: dome, roof: copper}
+            - {kind: lathe, at: [-36.6, 21.7], sides: 10, r: 1.6, z: 31.0, h: 3.0, profile: dome, roof: copper}
+            - {kind: lathe, at: [-12.7, -6.0], sides: 16, r: 16.4, z: 40.0, h: 16.0, profile: dome, roof: copper}
+            - {kind: prism, from: a6d46276-8d43-3e1f-9151-4846e03a02e1, simplify: 0.3, z: 40.0, h: 6.0, walls: wall, roof: copper}
+            - {kind: prism, from: 854d253d-0652-3546-9fe0-7aa63ed96159, simplify: 0.3, z: 50.0, h: 2.0, walls: wall, roof: copper}
+            - {kind: prism, from: b906fa31-89d7-3e3b-800f-e46913e7718e, simplify: 0.3, z: 50.0, h: 2.0, walls: wall, roof: copper}
+            - {kind: prism, from: d6ba4df8-806a-389c-be57-3144bc10ee99, simplify: 0.3, z: 50.0, h: 2.0, walls: wall, roof: copper}
+  blue_mosque:
+    # Sultan Ahmed Mosque (1616): the cascade of the central dome (62 m), four semi-domes and
+    # corner domes, six minarets (four at the prayer hall, two at the courtyard), the courtyard
+    # arcade with its small domes.
+    max_tris: 12000
+    manual:
+      origin: [28.97680, 41.00540]
+      parts:
+        - id: blue_mosque
+          shapes:
+            - {kind: prism, at: [48.0, -14.3], sides: 10, r: 1.5, h: 52.5, walls: stone, roof: stone}
+            - {kind: pyramid, at: [48.0, -14.3], sides: 10, r: 1.5, z: 52.5, h: 11.5, roof: copper}
+            - {kind: prism, at: [6.2, -59.3], sides: 10, r: 2.0, h: 12.3, walls: stone, roof: stone}
+            - {kind: pyramid, at: [6.2, -59.3], sides: 10, r: 2.0, z: 12.3, h: 2.7, roof: copper}
+            - {kind: prism, from: 38454898-df63-3794-914a-b8c99bfa1958, simplify: 0.3, h: 13.0, walls: wall, roof: slate}
+            - {kind: prism, from: 420f4a63-f849-33bc-b840-31e63fd5ede3, simplify: 0.3, h: 8.0, walls: wall, roof: slate}
+            - {kind: prism, at: [7.7, -16.4], sides: 8, r: 1.0, h: 64.1, walls: stone, roof: stone}
+            - {kind: lathe, at: [7.7, -16.4], sides: 8, r: 1.0, z: 64.1, h: 1.4, profile: onion, roof: gold}
+            - {kind: prism, from: 4edc6821-3e96-360c-96c9-5facb7fd35b5, simplify: 0.3, h: 30.0, walls: wall, roof: slate}
+            - {kind: prism, at: [48.0, -14.2], sides: 10, r: 2.0, h: 12.3, walls: stone, roof: stone}
+            - {kind: pyramid, at: [48.0, -14.2], sides: 10, r: 2.0, z: 12.3, h: 2.7, roof: copper}
+            - {kind: prism, at: [-74.5, 17.1], sides: 10, r: 1.5, h: 44.3, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-74.5, 17.1], sides: 10, r: 1.5, z: 44.3, h: 9.7, roof: copper}
+            - {kind: prism, at: [-33.1, -21.5], sides: 10, r: 2.0, h: 12.3, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-33.1, -21.5], sides: 10, r: 2.0, z: 12.3, h: 2.7, roof: copper}
+            - {kind: prism, at: [8.8, 21.6], sides: 10, r: 2.0, h: 12.3, walls: stone, roof: stone}
+            - {kind: pyramid, at: [8.8, 21.6], sides: 10, r: 2.0, z: 12.3, h: 2.7, roof: copper}
+            - {kind: prism, from: 83cfec17-5f55-311d-b401-1d021afab9e4, simplify: 0.3, h: 30.0, walls: wall, roof: slate}
+            - {kind: prism, from: a0fe1a6e-f734-3a22-96d3-184ad3144b30, simplify: 0.3, h: 12.0, walls: wall, roof: slate}
+            - {kind: prism, at: [-33.1, -21.5], sides: 10, r: 1.5, h: 52.5, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-33.1, -21.5], sides: 10, r: 1.5, z: 52.5, h: 11.5, roof: copper}
+            - {kind: prism, at: [7.7, -16.4], sides: 8, r: 0.6, h: 65.7, walls: stone, roof: stone}
+            - {kind: lathe, at: [7.7, -16.4], sides: 8, r: 0.6, z: 65.7, h: 0.8, profile: onion, roof: gold}
+            - {kind: prism, from: af6265e9-f7b8-38d3-90f2-17be280a8c0a, simplify: 0.3, h: 30.0, walls: wall, roof: slate}
+            - {kind: prism, at: [5.6, 5.2], sides: 8, r: 2.0, h: 52.2, walls: stone, roof: stone}
+            - {kind: lathe, at: [5.6, 5.2], sides: 8, r: 2.0, z: 52.2, h: 2.8, profile: dome, roof: copper}
+            - {kind: prism, from: b42a76b4-2641-341c-ad46-7c3b26903686, simplify: 0.3, h: 12.0, walls: wall, roof: slate}
+            - {kind: prism, at: [-15.3, -17.4], sides: 8, r: 2.9, h: 50.9, walls: stone, roof: stone}
+            - {kind: lathe, at: [-15.3, -17.4], sides: 8, r: 2.9, z: 50.9, h: 4.1, profile: dome, roof: copper}
+            - {kind: prism, at: [8.8, 21.7], sides: 10, r: 1.5, h: 52.5, walls: stone, roof: stone}
+            - {kind: pyramid, at: [8.8, 21.7], sides: 10, r: 1.5, z: 52.5, h: 11.5, roof: copper}
+            - {kind: prism, at: [6.2, -59.3], sides: 10, r: 1.5, h: 52.5, walls: stone, roof: stone}
+            - {kind: pyramid, at: [6.2, -59.3], sides: 10, r: 1.5, z: 52.5, h: 11.5, roof: copper}
+            - {kind: prism, at: [28.6, -15.4], sides: 8, r: 2.0, h: 52.2, walls: stone, roof: stone}
+            - {kind: lathe, at: [28.6, -15.4], sides: 8, r: 2.0, z: 52.2, h: 2.8, profile: dome, roof: copper}
+            - {kind: prism, at: [-30.9, 62.2], sides: 10, r: 1.5, h: 44.3, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-30.9, 62.2], sides: 10, r: 1.5, z: 44.3, h: 9.7, roof: copper}
+            - {kind: prism, at: [7.7, -38.1], sides: 8, r: 2.0, h: 52.2, walls: stone, roof: stone}
+            - {kind: lathe, at: [7.7, -38.1], sides: 8, r: 2.0, z: 52.2, h: 2.8, profile: dome, roof: copper}
+            - {kind: lathe, at: [-2.0, 20.1], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-6.9, 34.5], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-31.5, 56.0], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-49.4, -2.0], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [2.7, 24.8], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-55.8, 31.5], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-69.1, 16.2], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-2.2, 29.9], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-54.5, 2.4], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-45.5, 42.4], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-26.1, -5.1], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-60.5, 26.5], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-64.4, 11.7], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-36.3, 51.8], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-50.9, 37.1], sides: 10, r: 2.9, z: 5.0, h: 5.0, profile: dome, roof: copper}
+            - {kind: lathe, at: [-34.7, -15.5], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-26.0, 52.4], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-16.5, 43.6], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-40.8, 47.0], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-44.8, -6.5], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-65.6, 21.2], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-31.2, -10.3], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-39.5, -11.0], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-21.2, 48.0], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-59.4, 7.0], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-11.7, 39.1], sides: 10, r: 2.9, z: 5.0, h: 1.5, profile: dome, roof: copper}
+            - {kind: prism, from: df1c2f0e-71ba-3b56-a945-db992d670a2f, simplify: 0.3, z: 6.0, h: 2.0, walls: wall, roof: slate}
+            - {kind: lathe, at: [-6.7, 15.3], sides: 10, r: 2.9, z: 12.0, h: 2.0, profile: dome, roof: copper}
+            - {kind: lathe, at: [-15.8, 5.3], sides: 10, r: 2.9, z: 12.0, h: 3.0, profile: dome, roof: copper}
+            - {kind: lathe, at: [-21.8, -0.3], sides: 10, r: 2.9, z: 12.0, h: 2.0, profile: dome, roof: copper}
+            - {kind: lathe, at: [-11.2, 10.7], sides: 10, r: 2.9, z: 12.0, h: 2.0, profile: dome, roof: copper}
+            - {kind: lathe, at: [37.6, -14.5], sides: 10, r: 3.2, z: 30.0, h: 15.0, profile: dome, roof: copper}
+            - {kind: lathe, at: [5.9, 14.9], sides: 10, r: 3.2, z: 30.0, h: 15.0, profile: dome, roof: copper}
+            - {kind: prism, from: 30b4ece9-b981-3dd8-b27d-cf0d0375ba36, simplify: 0.3, z: 30.0, h: 9.0, walls: wall, roof: copper}
+            - {kind: prism, from: 339ff256-1822-3036-93d8-baead79bddbf, simplify: 0.3, z: 30.0, h: 3.0, walls: wall, roof: copper}
+            - {kind: prism, from: 3c116f30-5371-3a5a-aa72-daff4660e694, simplify: 0.3, z: 30.0, h: 3.0, walls: wall, roof: copper}
+            - {kind: prism, from: 4f6cf528-4f94-304a-b59a-8d08ac4e27c2, simplify: 0.3, z: 30.0, h: 9.0, walls: wall, roof: copper}
+            - {kind: lathe, at: [-4.1, -28.1], sides: 16, r: 9.8, z: 30.0, h: 9.0, profile: dome, roof: copper}
+            - {kind: prism, from: 5dc82208-3dc7-34c0-8190-6d6eaa63aa55, simplify: 0.3, z: 30.0, h: 9.0, walls: wall, roof: copper}
+            - {kind: prism, from: 889b9666-d5cb-39bd-acd7-8775f7fca896, simplify: 0.3, z: 30.0, h: 3.0, walls: wall, roof: copper}
+            - {kind: lathe, at: [6.0, -45.9], sides: 10, r: 3.2, z: 30.0, h: 15.0, profile: dome, roof: copper}
+            - {kind: lathe, at: [-25.1, -18.5], sides: 10, r: 3.2, z: 30.0, h: 15.0, profile: dome, roof: copper}
+            - {kind: prism, from: f9a403d0-fcf5-3484-a920-376822942f14, simplify: 0.3, z: 30.0, h: 3.0, walls: wall, roof: copper}
+            - {kind: prism, from: fb05b0d9-bf7c-300d-aec8-5096469d4b34, simplify: 0.3, z: 30.0, h: 9.0, walls: wall, roof: copper}
+            - {kind: pyramid, at: [12.9, 13.6], sides: 6, r: 1.0, z: 33.0, h: 1.0, roof: gold}
+            - {kind: prism, from: 1fa41298-5798-34a4-85db-76fb875aa225, simplify: 0.3, z: 33.0, h: 3.0, walls: wall, roof: copper}
+            - {kind: prism, from: 6bce08ad-67ec-30ce-a121-b5bf4c8a5eab, simplify: 0.3, z: 33.0, h: 3.0, walls: wall, roof: copper}
+            - {kind: pyramid, at: [-0.6, -46.3], sides: 6, r: 1.0, z: 33.0, h: 1.0, roof: gold}
+            - {kind: prism, from: b4bffbf5-0e84-3218-8df1-1b8ee51bca40, simplify: 0.3, z: 33.0, h: 3.0, walls: wall, roof: copper}
+            - {kind: prism, from: b9caa4f1-4200-3d83-9b36-b6b2a3b5f3b4, simplify: 0.3, z: 33.0, h: 3.0, walls: wall, roof: copper}
+            - {kind: pyramid, at: [35.2, -7.4], sides: 6, r: 1.0, z: 33.0, h: 1.0, roof: gold}
+            - {kind: pyramid, at: [-22.8, -25.2], sides: 6, r: 1.0, z: 33.0, h: 1.0, roof: gold}
+            - {kind: prism, from: 21b52063-5b45-34d5-a8c6-b26ca8f6d348, simplify: 0.3, z: 36.0, h: 3.0, walls: wall, roof: copper}
+            - {kind: prism, from: 549a0236-aa4f-34c6-b5b2-734891870281, simplify: 0.3, z: 36.0, h: 3.0, walls: wall, roof: copper}
+            - {kind: prism, from: 92c76d8d-87c5-399c-8bf4-e73f6a469407, simplify: 0.3, z: 36.0, h: 3.0, walls: wall, roof: copper}
+            - {kind: prism, from: c75d901d-366f-3700-8dd9-4e7f7ab18da0, simplify: 0.3, z: 36.0, h: 3.0, walls: wall, roof: copper}
+            - {kind: prism, from: 85083825-45c4-3c4c-a8e1-80b5199ba270, simplify: 0.3, z: 40.0, h: 12.0, walls: wall, roof: copper}
+            - {kind: prism, from: 5a254786-5abf-3114-8cf2-67b7ab9f38a4, simplify: 0.3, z: 52.0, h: 4.0, walls: wall, roof: copper}
+            - {kind: lathe, at: [6.6, -16.3], sides: 16, r: 15.2, z: 52.0, h: 10.0, profile: dome, roof: copper}
+  galata_tower:
+    # Galata Tower (1348): a round stone shaft of 16 sides on its Overture footprint (r 8.4 m),
+    # the viewing gallery at 51 m and the lead cone to 62.6 m with a gilded finial.
+    manual:
+      origin: [28.97410, 41.02560]
+      parts:
+        - id: galata_tower
+          shapes:
+            - {kind: prism, at: [9.2, 3.3], sides: 16, r: 8.4, h: 51, walls: stone, roof: stone}
+            - {kind: prism, at: [9.2, 3.3], sides: 16, r: 8.9, z: 51, h: 2.4, walls: wall, roof: copper}
+            - {kind: pyramid, at: [9.2, 3.3], sides: 16, r: 8.4, z: 53.4, h: 9.2, roof: copper}
+            - {kind: pyramid, at: [9.2, 3.3], sides: 6, r: 0.5, z: 62.6, h: 2.5, roof: gold}
+  new_mosque:
+    # New Mosque (1665) at Eminönü: the prayer hall square (42 m) south-east of the courtyard,
+    # its central dome (17.5 m across, 36 m high) on a drum, four semi-domes around it and two
+    # minarets where the hall meets the courtyard. The courtyard is the Overture footprint at 9 m.
+    manual:
+      origin: [28.97210, 41.01693]
+      parts:
+        - id: new_mosque
+          shapes:
+            - {kind: prism, from: e1ce66ca-b79c-463b-844b-4673057bc404, simplify: 0.5, h: 9, walls: wall, roof: slate}
+            - {kind: prism, at: [3.0, -7.0], size: [40, 40], rot: 41.2, h: 20, walls: wall, roof: slate}
+            - {kind: prism, at: [3.0, -7.0], sides: 16, r: 9.6, z: 20, h: 4, walls: wall, roof: slate}
+            - {kind: lathe, at: [3.0, -7.0], sides: 16, r: 9.0, z: 24, h: 12, profile: dome, roof: copper}
+            - {kind: pyramid, at: [3.0, -7.0], sides: 6, r: 0.5, z: 36, h: 2.5, roof: gold}
+            - {kind: lathe, at: [12.9, 4.3], sides: 12, r: 6.0, z: 20, h: 6, profile: dome, roof: copper}
+            - {kind: lathe, at: [-6.9, -18.3], sides: 12, r: 6.0, z: 20, h: 6, profile: dome, roof: copper}
+            - {kind: lathe, at: [14.3, -16.9], sides: 12, r: 6.0, z: 20, h: 6, profile: dome, roof: copper}
+            - {kind: lathe, at: [-8.3, 2.9], sides: 12, r: 6.0, z: 20, h: 6, profile: dome, roof: copper}
+            - {kind: prism, at: [-33.0, 1.0], sides: 10, r: 1.6, h: 52, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-33.0, 1.0], sides: 10, r: 1.6, z: 52, h: 9, roof: copper}
+            - {kind: prism, at: [4.0, 19.5], sides: 10, r: 1.6, h: 52, walls: stone, roof: stone}
+            - {kind: pyramid, at: [4.0, 19.5], sides: 10, r: 1.6, z: 52, h: 9, roof: copper}
+  maidens_tower:
+    # Maiden's Tower: the low stone building on its islet (Overture footprint, 15 m) and the
+    # square tower with its lantern and lead cone to 23 m.
+    manual:
+      origin: [29.00410, 41.02110]
+      parts:
+        - id: maidens_tower
+          shapes:
+            - {kind: prism, from: efcf38d8-9f6c-4563-a72a-504875c707c3, h: 10, walls: wall, roof: slate}
+            - {kind: prism, at: [-0.5, 2.0], size: [5.5, 5.5], rot: 10, h: 15, walls: stone, roof: slate}
+            - {kind: prism, at: [-0.5, 2.0], sides: 8, r: 2.0, z: 15, h: 3, walls: glass, roof: slate}
+            - {kind: pyramid, at: [-0.5, 2.0], sides: 8, r: 2.3, z: 18, h: 4, roof: copper}
+            - {kind: pyramid, at: [-0.5, 2.0], sides: 6, r: 0.3, z: 22, h: 1.2, roof: gold}
