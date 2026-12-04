@@ -36,6 +36,7 @@ import { doubledutch } from './doubledutch/game';
 import { sachy } from './sachy/game';
 import { gorodki } from './gorodki/game';
 import { durak } from './durak/game';
+import { okey } from './okey/game';
 
 /** Minigames this client implements; the Gallery greys out the rest. */
 export const minigames: Partial<Record<MinigameId, (env: MinigameEnv) => Minigame>> = {
@@ -75,4 +76,5 @@ export const minigames: Partial<Record<MinigameId, (env: MinigameEnv) => Minigam
   sachy,
   gorodki,
   durak,
+  okey,
 };
