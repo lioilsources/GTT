@@ -58,3 +58,10 @@ spots:
   - {id: souvenir_arasta, kind: souvenir, name: Çini Atölyesi, lat: 41.00450, lon: 28.97750}
   - {id: souvenir_kadikoy, kind: souvenir, name: Nazar Hediyelik, lat: 40.99050, lon: 29.02800}
   - {id: bar_kadikoy, kind: bar, name: Meyhane Moda, lat: 40.98700, lon: 29.02600}
+  # Ferry piers (specs/travel.md v2): across the Bosphorus and the Golden Horn, no operator logos
+  - {id: ferry_eminonu, kind: ferry, name: Eminönü Pier, lat: 41.01780, lon: 28.97420}
+  - {id: ferry_karakoy, kind: ferry, name: Karaköy Pier, lat: 41.02200, lon: 28.97700}
+  - {id: ferry_kabatas, kind: ferry, name: Kabataş Pier, lat: 41.03350, lon: 28.99330}
+  - {id: ferry_besiktas, kind: ferry, name: Beşiktaş Pier, lat: 41.04150, lon: 29.00500}
+  - {id: ferry_uskudar, kind: ferry, name: Üsküdar Pier, lat: 41.02750, lon: 29.01150}
+  - {id: ferry_kadikoy, kind: ferry, name: Kadıköy Pier, lat: 40.99200, lon: 29.02250}

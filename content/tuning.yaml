@@ -926,6 +926,10 @@ travel:
   cut_s: 1.2                    # the line card shown while moving
   entry_w_m: 3.0
   entry_l_m: 4.5
+  ferry_base: 40                # ferry across the water (travel.md v2, Istanbul)
+  ferry_per_km: 8
+  pier_w_m: 4.0                 # pier drawn at the ferry stop's parking point
+  pier_l_m: 9.0
 # Shops and bars (specs/shops.md).
 weather:                        # specs/weather.md; colours in design/tokens.json color.weather
   enabled: true

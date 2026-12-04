@@ -4855,7 +4855,11 @@ class TuningTravel {
         unlockM = r.d('unlock_m'),
         cutS = r.d('cut_s'),
         entryWM = r.d('entry_w_m'),
-        entryLM = r.d('entry_l_m');
+        entryLM = r.d('entry_l_m'),
+        ferryBase = r.i('ferry_base'),
+        ferryPerKm = r.i('ferry_per_km'),
+        pierWM = r.d('pier_w_m'),
+        pierLM = r.d('pier_l_m');
 
   bool enabled;
 
@@ -4878,6 +4882,16 @@ class TuningTravel {
 
   double entryLM;
 
+  /// ferry across the water (travel.md v2, Istanbul)
+  int ferryBase;
+
+  int ferryPerKm;
+
+  /// pier drawn at the ferry stop's parking point
+  double pierWM;
+
+  double pierLM;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'fare_base': fareBase,
@@ -4888,6 +4902,10 @@ class TuningTravel {
         'cut_s': cutS,
         'entry_w_m': entryWM,
         'entry_l_m': entryLM,
+        'ferry_base': ferryBase,
+        'ferry_per_km': ferryPerKm,
+        'pier_w_m': pierWM,
+        'pier_l_m': pierLM,
       };
 }
 

@@ -1,6 +1,6 @@
 {
  "module": "travel",
- "specVersion": 1,
+ "specVersion": 2,
  "cases": [
   {
    "name": "load drops unknown and duplicate stations",
@@ -11,10 +11,13 @@
      "subway_herald_sq",
      "subway_union_sq"
     ],
+    "piers": [],
     "fareBase": 30,
     "farePerKm": 4,
     "taxiBase": 60,
-    "taxiPerKm": 25
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
    },
    "seed": 1,
    "steps": [
@@ -54,10 +57,13 @@
      "subway_herald_sq",
      "subway_union_sq"
     ],
+    "piers": [],
     "fareBase": 30,
     "farePerKm": 4,
     "taxiBase": 60,
-    "taxiPerKm": 25
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
    },
    "seed": 1,
    "steps": [
@@ -105,10 +111,13 @@
      "subway_herald_sq",
      "subway_union_sq"
     ],
+    "piers": [],
     "fareBase": 30,
     "farePerKm": 4,
     "taxiBase": 60,
-    "taxiPerKm": 25
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
    },
    "seed": 1,
    "steps": [
@@ -177,10 +186,13 @@
      "subway_herald_sq",
      "subway_union_sq"
     ],
+    "piers": [],
     "fareBase": 30,
     "farePerKm": 4,
     "taxiBase": 60,
-    "taxiPerKm": 25
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
    },
    "seed": 1,
    "steps": [
@@ -270,10 +282,13 @@
      "subway_herald_sq",
      "subway_union_sq"
     ],
+    "piers": [],
     "fareBase": 30,
     "farePerKm": 4,
     "taxiBase": 60,
-    "taxiPerKm": 25
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
    },
    "seed": 1,
    "steps": [
@@ -327,10 +342,13 @@
      "subway_herald_sq",
      "subway_union_sq"
     ],
+    "piers": [],
     "fareBase": 30,
     "farePerKm": 4,
     "taxiBase": 60,
-    "taxiPerKm": 25
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
    },
    "seed": 1,
    "steps": [
@@ -388,10 +406,13 @@
      "subway_herald_sq",
      "subway_union_sq"
     ],
+    "piers": [],
     "fareBase": 30,
     "farePerKm": 4,
     "taxiBase": 60,
-    "taxiPerKm": 25
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
    },
    "seed": 1,
    "steps": [
@@ -449,10 +470,13 @@
      "subway_herald_sq",
      "subway_union_sq"
     ],
+    "piers": [],
     "fareBase": 0,
     "farePerKm": 4,
     "taxiBase": 60,
-    "taxiPerKm": 25
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
    },
    "seed": 1,
    "steps": [
@@ -531,10 +555,13 @@
      "subway_herald_sq",
      "subway_union_sq"
     ],
+    "piers": [],
     "fareBase": 30,
     "farePerKm": 4,
     "taxiBase": 60,
-    "taxiPerKm": 25
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
    },
    "seed": 1,
    "steps": [
@@ -566,10 +593,13 @@
      "subway_herald_sq",
      "subway_union_sq"
     ],
+    "piers": [],
     "fareBase": 30,
     "farePerKm": 4,
     "taxiBase": 60,
-    "taxiPerKm": 25
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
    },
    "seed": 1,
    "steps": [
@@ -601,10 +631,13 @@
      "subway_herald_sq",
      "subway_union_sq"
     ],
+    "piers": [],
     "fareBase": 30,
     "farePerKm": 4,
     "taxiBase": 0,
-    "taxiPerKm": 0
+    "taxiPerKm": 0,
+    "ferryBase": 40,
+    "ferryPerKm": 8
    },
    "seed": 1,
    "steps": [
@@ -636,10 +669,13 @@
      "subway_herald_sq",
      "subway_union_sq"
     ],
+    "piers": [],
     "fareBase": 30,
     "farePerKm": 4,
     "taxiBase": 60,
-    "taxiPerKm": 25
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
    },
    "seed": 1,
    "steps": [
@@ -744,10 +780,13 @@
    "name": "city without stations",
    "config": {
     "stations": [],
+    "piers": [],
     "fareBase": 30,
     "farePerKm": 4,
     "taxiBase": 60,
-    "taxiPerKm": 25
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
    },
    "seed": 1,
    "steps": [
@@ -781,6 +820,305 @@
       "last": {
        "op": "taxi",
        "amount": 61
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "ferry: load keeps stations and piers, sail Eminönü to Kadıköy",
+   "config": {
+    "stations": [
+     "subway_kabatas",
+     "subway_uskudar",
+     "subway_kadikoy"
+    ],
+    "piers": [
+     "ferry_eminonu",
+     "ferry_uskudar",
+     "ferry_kadikoy"
+    ],
+    "fareBase": 30,
+    "farePerKm": 4,
+    "taxiBase": 60,
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "load",
+      "unlocked": [
+       "ferry_kadikoy",
+       "subway_uskudar",
+       "ferry_gone",
+       "ferry_kadikoy"
+      ]
+     },
+     "state": {
+      "unlocked": [
+       "ferry_kadikoy",
+       "subway_uskudar"
+      ],
+      "paid": 0,
+      "last": {
+       "op": "",
+       "amount": 0
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unlock",
+      "station": "ferry_eminonu"
+     },
+     "state": {
+      "unlocked": [
+       "ferry_kadikoy",
+       "subway_uskudar",
+       "ferry_eminonu"
+      ],
+      "paid": 0,
+      "last": {
+       "op": "",
+       "amount": 0
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "ferry",
+      "from": "ferry_eminonu",
+      "to": "ferry_kadikoy",
+      "distDm": 38245,
+      "cash": 500
+     },
+     "state": {
+      "unlocked": [
+       "ferry_kadikoy",
+       "subway_uskudar",
+       "ferry_eminonu"
+      ],
+      "paid": 70,
+      "last": {
+       "op": "ferry",
+       "amount": 70
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unlock",
+      "station": "subway_kadikoy"
+     },
+     "state": {
+      "unlocked": [
+       "ferry_kadikoy",
+       "subway_uskudar",
+       "ferry_eminonu",
+       "subway_kadikoy"
+      ],
+      "paid": 70,
+      "last": {
+       "op": "",
+       "amount": 0
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "metro",
+      "from": "subway_kadikoy",
+      "to": "subway_uskudar",
+      "distDm": 40110,
+      "cash": 469
+     },
+     "state": {
+      "unlocked": [
+       "ferry_kadikoy",
+       "subway_uskudar",
+       "ferry_eminonu",
+       "subway_kadikoy"
+      ],
+      "paid": 116,
+      "last": {
+       "op": "metro",
+       "amount": 46
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "ferry with exactly the fare, then unlock the last pier",
+   "config": {
+    "stations": [
+     "subway_kabatas",
+     "subway_uskudar",
+     "subway_kadikoy"
+    ],
+    "piers": [
+     "ferry_eminonu",
+     "ferry_uskudar",
+     "ferry_kadikoy"
+    ],
+    "fareBase": 30,
+    "farePerKm": 4,
+    "taxiBase": 60,
+    "taxiPerKm": 25,
+    "ferryBase": 40,
+    "ferryPerKm": 8
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "unlock",
+      "station": "ferry_uskudar"
+     },
+     "state": {
+      "unlocked": [
+       "ferry_uskudar"
+      ],
+      "paid": 0,
+      "last": {
+       "op": "",
+       "amount": 0
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unlock",
+      "station": "ferry_kadikoy"
+     },
+     "state": {
+      "unlocked": [
+       "ferry_uskudar",
+       "ferry_kadikoy"
+      ],
+      "paid": 0,
+      "last": {
+       "op": "",
+       "amount": 0
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "ferry",
+      "from": "ferry_kadikoy",
+      "to": "ferry_uskudar",
+      "distDm": 37500,
+      "cash": 70
+     },
+     "state": {
+      "unlocked": [
+       "ferry_uskudar",
+       "ferry_kadikoy"
+      ],
+      "paid": 70,
+      "last": {
+       "op": "ferry",
+       "amount": 70
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "unlock",
+      "station": "ferry_eminonu"
+     },
+     "state": {
+      "unlocked": [
+       "ferry_uskudar",
+       "ferry_kadikoy",
+       "ferry_eminonu"
+      ],
+      "paid": 70,
+      "last": {
+       "op": "",
+       "amount": 0
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "ferry with a zero tariff and no cash",
+   "config": {
+    "stations": [
+     "subway_kabatas",
+     "subway_uskudar",
+     "subway_kadikoy"
+    ],
+    "piers": [
+     "ferry_eminonu",
+     "ferry_uskudar",
+     "ferry_kadikoy"
+    ],
+    "fareBase": 30,
+    "farePerKm": 4,
+    "taxiBase": 60,
+    "taxiPerKm": 25,
+    "ferryBase": 0,
+    "ferryPerKm": 0
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "load",
+      "unlocked": [
+       "ferry_uskudar",
+       "ferry_eminonu"
+      ]
+     },
+     "state": {
+      "unlocked": [
+       "ferry_uskudar",
+       "ferry_eminonu"
+      ],
+      "paid": 0,
+      "last": {
+       "op": "",
+       "amount": 0
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "ferry",
+      "from": "ferry_uskudar",
+      "to": "ferry_eminonu",
+      "distDm": 12000,
+      "cash": 0
+     },
+     "state": {
+      "unlocked": [
+       "ferry_uskudar",
+       "ferry_eminonu"
+      ],
+      "paid": 0,
+      "last": {
+       "op": "ferry",
+       "amount": 0
       }
      }
     }

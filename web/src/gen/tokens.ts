@@ -245,6 +245,7 @@ export const tokens = {
   colorTravelCard: "#14181F",
   colorTravelCardText: "#FFFFFF",
   colorTravelLine: "#F2BD2C",
+  colorTravelFerry: "#1F8FA3",
   colorShopsFood: "#E8892B",
   colorShopsSouvenir: "#C2408F",
   colorShopsBar: "#8A5A2B",

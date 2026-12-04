@@ -246,6 +246,7 @@ abstract final class Tokens {
   static const int colorTravelCard = 0xFF14181F;
   static const int colorTravelCardText = 0xFFFFFFFF;
   static const int colorTravelLine = 0xFFF2BD2C;
+  static const int colorTravelFerry = 0xFF1F8FA3;
   static const int colorShopsFood = 0xFFE8892B;
   static const int colorShopsSouvenir = 0xFFC2408F;
   static const int colorShopsBar = 0xFF8A5A2B;
