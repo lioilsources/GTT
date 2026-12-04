@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray at Tarlabaşı Billiards right after the player beat him; he blames the flat table on his hill-trained hands.
+id: ray_minigame_win_3
+character: ray
+context: minigame_win
+city: istanbul
+beats:
+  - npc:
+      en: "Well, would you look at that. The eight ball down before I'd even chalked my cue. At Tarlabaşı Billiards, that's news."
+      cs: "No tohle. Osmička v díře dřív, než jsem si stihl nakřídovat tágo. V Tarlabaşı Billiards je to novinka."
+    replies:
+      flirt:
+        en: "I play better when someone's watching."
+        cs: "Líp se mi hraje, když se někdo dívá."
+      joke:
+        en: "Beginner's luck. A very experienced beginner."
+        cs: "Štěstí začátečníka. Hodně zkušeného začátečníka."
+      dry:
+        en: "Good game. Your break was strong."
+        cs: "Dobrá hra. Rozstřel jsi měl silný."
+    reactions:
+      flirt:
+        en: "I've watched people in a mirror for thirty years. Never made me better at anything."
+        cs: "Třicet let koukám na lidi do zpětného zrcátka. Lepší mě to neudělalo v ničem."
+      joke:
+        en: "Ha! An experienced beginner. Like me with a smartphone."
+        cs: "Cha! Zkušený začátečník. Jako já s chytrým telefonem."
+      dry:
+        en: "Strong break, weak finish. The story of my career."
+        cs: "Silný rozstřel, slabý konec. Příběh mé kariéry."
+  - npc:
+      en: "You know why I missed? Angles. This table is flat. Beyoğlu is not. My hands are set for hills."
+      cs: "Víš, proč jsem netrefil? Úhly. Tenhle stůl je rovný. Beyoğlu ne. Moje ruce jsou nastavené na kopce."
+    replies:
+      flirt:
+        en: "Then I'll take you somewhere flat sometime."
+        cs: "Tak tě někdy vezmu někam na rovinu."
+      joke:
+        en: "Tilt the table. Home advantage."
+        cs: "Nakloň stůl. Výhoda domácího prostředí."
+      dry:
+        en: "The table's level. The excuse isn't."
+        cs: "Stůl je rovný. Ta výmluva ne."
+    reactions:
+      flirt:
+        en: "Flat? In this city? Only the sea. And I'd still miss."
+        cs: "Na rovinu? V tomhle městě? Jen moře. A i tam bych netrefil."
+      joke:
+        en: "Ha! I asked. The owner says the floor is tilted already. Toward the door."
+        cs: "Cha! Ptal jsem se. Majitel říká, že podlaha je nakloněná už teď. Ke dveřím."
+      dry:
+        en: "Fair. The excuse has a slope. Like everything around here."
+        cs: "To sedí. Ta výmluva má sklon. Jako všechno tady kolem."
+  - npc:
+      en: "Driving up from Karaköy, you hold the clutch, find the angle, trust the brake. Billiards is the same. Only nobody honks behind you."
+      cs: "Když jedeš nahoru z Karaköy, držíš spojku, hledáš úhel, věříš brzdě. Kulečník je to samé. Jen na tebe nikdo zezadu netroubí."
+    replies:
+      flirt:
+        en: "That hill with you? Any day."
+        cs: "Ten kopec s tebou? Kdykoli."
+      joke:
+        en: "So the white ball is the passenger who says left, no, right."
+        cs: "Takže bílá koule je pasažér, co říká doleva, ne, doprava."
+      dry:
+        en: "So it's about the angle, not the force."
+        cs: "Takže jde o úhel, ne o sílu."
+    reactions:
+      flirt:
+        en: "Any day, but in my cab. I saw your driving on the table. Too fast."
+        cs: "Kdykoli, ale v mém taxíku. Tvoje řízení jsem viděl na stole. Moc rychlé."
+      joke:
+        en: "Ha! Exactly. And then it complains about the route."
+        cs: "Cha! Přesně. A pak si ještě stěžuje na trasu."
+      dry:
+        en: "Angle first, force second. Like a steep street in the rain."
+        cs: "Nejdřív úhel, pak síla. Jako strmá ulice v dešti."
+  - npc:
+      en: "Here, a çay. Loser buys, house rule. Tulip glass, careful. Hold it by the rim, the bottom burns."
+      cs: "Na, tady máš çay. Kdo prohraje, platí, tak je to tu zvykem. Tulipánová sklenička, opatrně. Drž ji za okraj, dole pálí."
+    replies:
+      flirt:
+        en: "Tea from the loser tastes sweeter."
+        cs: "Čaj od poraženého chutná sladší."
+      joke:
+        en: "Two sugars. I've earned them."
+        cs: "Dvě kostky cukru. Zasloužené."
+      dry:
+        en: "Thanks. By the rim, got it."
+        cs: "Díky. Za okraj, jasně."
+    reactions:
+      flirt:
+        en: "Sweet is the sugar. I'm the bitter part."
+        cs: "Sladký je cukr. Já jsem ta hořká část."
+      joke:
+        en: "Two! Earned, yes. Your dentist disagrees."
+        cs: "Dvě! Zasloužené, ano. Tvůj zubař nesouhlasí."
+      dry:
+        en: "Good. You learn faster than I play."
+        cs: "Dobře. Učíš se rychleji, než já hraju."
+  - npc:
+      en: "Right, break's over. Fares at Taksim don't wait. Rematch next week. By then I'll teach my hands to play flat."
+      cs: "Tak, pauza končí. Zákazníci na Taksimu nečekají. Odveta příští týden. Do té doby naučím ruce hrát na rovině."
+    replies:
+      flirt:
+        en: "Next week, then. I'll save you the good cue."
+        cs: "Tak příští týden. Schovám ti to dobré tágo."
+      joke:
+        en: "I'll bring a ramp for the table."
+        cs: "Přinesu ke stolu rampu."
+      dry:
+        en: "Next week. Easy on the uphill."
+        cs: "Příští týden. Do kopce opatrně."
+    reactions:
+      flirt:
+        en: "The good cue is the one that wins. So yours. Bye."
+        cs: "Dobré tágo je to, které vyhrává. Takže tvoje. Měj se."
+      joke:
+        en: "Ha! A ramp. Then I win for sure. Bye!"
+        cs: "Cha! Rampu. Pak vyhraju určitě. Měj se!"
+      dry:
+        en: "Always. Uphill, the cab and I agree on everything. Bye."
+        cs: "Vždycky. Do kopce se s taxíkem shodneme na všem. Měj se."
