@@ -1,11 +1,11 @@
 # Modely památek
 
-**version: 8** · P2 (vzhled), data v citypacku · plán `Prompts/06-METROPOLE_LANDMARKS3D_PLAN.md` ·
+**version: 9** · P2 (vzhled), data v citypacku · plán `Prompts/06-METROPOLE_LANDMARKS3D_PLAN.md` ·
 pod-plán `plans/M7_PAMATKY.md` · parita F-085 · bez vektorů
 
 ## Účel
-Hlavní památky (`hero: true`) mají skutečný tvar: věže, střechy, nádvoří. Ve W v šikmém pohledu
-model, v pohledu shora (W, později F) střešní plán. Tvar je jen obraz: kolize, trasy, pravidla a
+Hlavní památky (`hero: true`) mají skutečný tvar: věže, střechy, nádvoří. V pohledech za autem a
+z kokpitu (W i F, v9) model, v pohledu shora (W i F) střešní plán. Tvar je jen obraz: kolize, trasy, pravidla a
 uložení se nemění, auto dál naráží do půdorysů vrstvy 0 v chuncích. Čísla `content/tuning.yaml` →
 `models`, barvy `design/tokens.json` → `color.model`, výběr a zdroj
 `content/cities/<id>/models.yaml`.
@@ -35,7 +35,9 @@ podle `include` (viz „Pipeline“). V6 také ne (`models_version` 2): zdroj `n
 ve stopách) a `drop` v `models.yaml` (viz „Pipeline“). V7 také ne (`models_version` 2): zdroj
 `manual` (Moskva, ruční parametrické tvary, viz „Ruční modely“; enum `MODEL_SOURCE_MANUAL` už
 v protobufu je) a pravidlo slučování střešního plánu (krok 5). V8 formát ani pipeline
-nemění: jen limit `models.max_full` v šikmém pohledu W (3 → 8). Části jsou seřazené podle vzdálenosti kotvy od bodu památky (první je
+nemění: jen limit `models.max_full` v šikmém pohledu W (3 → 8). V9 formát ani pipeline
+nemění: modely kreslí i F ve 3D pohledech (za autem, kokpit; specs/camera.md v2 „Klient F (3D)“)
+stejně jako W. Části jsou seřazené podle vzdálenosti kotvy od bodu památky (první je
 nejblíž; klient staví sítě s chunkem první části). Část mostu má `source_id` = `bridge:<ID_BUD>`.
 
 ## Pravidla
@@ -88,7 +90,7 @@ skupiny rozšířené o `models.part_box_slack_m`. Bod mimo všechny skupiny = v
 Obecního domu (kámen, břidlice), věž Staroměstské radnice, kopule Národního muzea (měď; na
 pravidlo štíhlosti je široká).
 
-**Fasáda (W, v2).** Bez fotografií, procedurálně v enginu (dynamická textura, kreslí se násobením
+**Fasáda (W v2, F v9).** Bez fotografií, procedurálně v enginu (dynamická textura, kreslí se násobením
 barvy vrcholu, bílá = beze změny, barvy `color.modelFacade.<day|night>`):
 - Stěny `stone`: pole `models.facade_bay_m` široké, `models.facade_storey_m` vysoké; na levém
   okraji pole opěrák (`buttress`), uprostřed lomené (gotické) okno (`window`, kružba `tracery`,
@@ -103,15 +105,22 @@ Tři sítě na model (okenní stěny, kamenné stěny, střechy), všechny s mat
 před autem, hloubkový průchod risografu, tunel). Rozpočet: čas snímku p99 v šikmém pohledu na Hrad
 nejvýš +10 % proti pohledu bez modelu.
 
-**Šikmý pohled (W).** Model se kreslí, když je auto blíž než `models.near_m` k nejbližšímu bodu
+**Šikmý pohled (W; F v9 v pohledech za autem a z kokpitu).** Model se kreslí, když je auto blíž než `models.near_m` k nejbližšímu bodu
 střešního plánu; zpátky na půdorysy až za `near_m + hysteresis_m` (bez probliknutí). Naráz nejvýš
 `models.max_full` modelů, vyhrají nejbližší. V8: limit 8 místo 3 (v7 nechala na Rudém náměstí
 Vasila Blaženého krabicí za GUM, Kremlem a muzeem; na Staroměstském náměstí je do `near_m` sedm
 modelů, nejvíc v Praze osm); trojúhelníky hlídá `max_tris` na model, rozpočet času snímku platí dál. Při kresleném modelu se budovy z `replaces` nekreslí
-(kolize zůstávají) a nevrhají stín; stín vrhají polygony střešního plánu jako hranoly do `height_m`
+(kolize zůstávají) a nevrhají stín (W; F stíny budov ve 3D nemá); stín vrhají polygony střešního plánu jako hranoly do `height_m`
 (stejný postup jako budovy, `specs/style.md` „Vržené stíny“). Síť se staví, když je načtený chunk
 s kotvou první části, a uvolní se s ním. Model má materiál budov: zprůhledňuje se mezi kamerou a
 autem a jde do hloubkového průchodu risografu jako ony.
+
+**F (v9).** Stejné rozdělení trojúhelníků do tří sítí, souřadnice textur, barvy rolí a světlo jako
+W (`modelTriangles` v čisté části `world_engine`, test proti počtům trojúhelníků W na balíčcích);
+sítě s hloubkou jako budovy (zprůhlednění mezi kamerou a autem), textury kamene a spár kreslené
+procedurálně jako ve W. Síť modelu se staví při vstupu do výběru (nejvýš jedna za snímek, do té
+doby budovy z `replaces`) a uvolní se za `near_m + hysteresis_m` + 200 m. Za `near_m` (a v tunelu)
+stojí budovy z `replaces` jako půdorysy; střešní plán zůstává jen pohledu shora.
 
 **Pohled shora (W; F po bráně L).** Místo budov z `replaces` se kreslí střešní plán: každý polygon
 jako hranol od `base_z` do zobrazené výšky `height_m`, střecha v barvě `roof` × odstín
