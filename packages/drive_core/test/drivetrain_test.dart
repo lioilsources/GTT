@@ -72,6 +72,8 @@ void main() {
       }
     }
     r.phase = c.uturn.phase;
+    // Box2D keeps a fixed number of worlds alive; free this one so the per-car loops do not run out.
+    w.destroy();
     return r;
   }
 
