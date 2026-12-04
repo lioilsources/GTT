@@ -1151,6 +1151,48 @@ export type MessageKey =
   | "lm_rustem_pasha_text"
   | "lm_haydarpasa_station_title"
   | "lm_haydarpasa_station_text"
+  | "mg_balik"
+  | "mg_dondurma"
+  | "balikRules1"
+  | "balikRules2"
+  | "balikRules3"
+  | "balikTime"
+  | "balikFish_0"
+  | "balikFish_1"
+  | "balikFish_2"
+  | "balikFish_3"
+  | "balikCaught"
+  | "balikSnap"
+  | "balikEscaped"
+  | "balikScared"
+  | "balikCast"
+  | "balikWait"
+  | "balikBite"
+  | "balikFight"
+  | "dondurmaRules1"
+  | "dondurmaRules2"
+  | "dondurmaRules3"
+  | "dondurmaRound"
+  | "dondurmaCaught"
+  | "dondurmaGot"
+  | "dondurmaMiss"
+  | "dondurmaGone"
+  | "mg_okey"
+  | "okeyRules1"
+  | "okeyRules2"
+  | "okeyRules3"
+  | "okeyOpp"
+  | "okeyTiles"
+  | "okeyStock"
+  | "okeyIndicator"
+  | "okeyWild"
+  | "okeyYou"
+  | "okeyDraw"
+  | "okeyDiscard"
+  | "okeyRuns"
+  | "okeyGroups"
+  | "okeyDiscardBtn"
+  | "okeyFinish"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -2302,6 +2344,48 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_rustem_pasha_text: "Malá mešita vyzdvižená nad tržní uličky Eminönü. Stěny pokrývají nejkrásnější íznické dlaždice ve městě, červené, modré a tyrkysové.",
     lm_haydarpasa_station_title: "Haydarpaşa Station",
     lm_haydarpasa_station_text: "Velkolepá nádražní budova na asijském břehu, stojí u vody jako hrad. Celé století odtud začínala železnice do Anatolie.",
+    mg_balik: "Rybaření z mostu",
+    mg_dondurma: "Chyť zmrzlinu",
+    balikRules1: "Táhni palcem dolů a pusť: splávek dopadne, kam ukazuje čára. Čeřiny na vodě prozradí hejno.",
+    balikRules2: "Když splávek zmizí pod vodou, klepni a zasekni. Na malé ťuky nereaguj.",
+    balikRules3: "Drž prst a navíjíš, pusť a povolíš. Nepřetrhni vlasec a nenech ho dlouho volný.",
+    balikTime: "{seconds} s",
+    balikFish_0: "Sardel",
+    balikFish_1: "Kranas",
+    balikFish_2: "Lufara",
+    balikFish_3: "Mořčák",
+    balikCaught: "{fish} +{points}",
+    balikSnap: "Vlasec praskl!",
+    balikEscaped: "Ryba utekla",
+    balikScared: "Moc brzo, ryba se lekla",
+    balikCast: "Táhni dolů a pusť",
+    balikWait: "Čekej na záběr…",
+    balikBite: "Záběr! Klepni!",
+    balikFight: "Drž a navíjej, pusť a povol",
+    dondurmaRules1: "Zmrzlinář ti podává kornout na dlouhé tyči. Ťukni, až bude opravdu u ruky.",
+    dondurmaRules2: "Rád ucukne nebo kornout otočí dnem vzhůru. Otočený chytit nejde.",
+    dondurmaRules3: "Chybné ťuknutí stojí body a ruka se na chvíli stáhne. Hraje se osm kol.",
+    dondurmaRound: "Kolo {n}/{total}",
+    dondurmaCaught: "Chyceno {n}",
+    dondurmaGot: "Máš ji!",
+    dondurmaMiss: "Vedle!",
+    dondurmaGone: "Zmrzlinář si ji nechal",
+    mg_okey: "Okey",
+    okeyRules1: "Lízni z balíku, nebo vezmi kámen, který odhodil soused vlevo, a jeden odhoď. Každý drží 14 kamenů.",
+    okeyRules2: "Skládej postupky jedné barvy (aspoň 3 za sebou, po 13 nenásleduje 1) a skupiny stejného čísla v různých barvách (3–4).",
+    okeyRules3: "Okey (ukazatel +1 v téže barvě) je divoký, falešný žolík ho zastupuje. Slož všech 14 a odhoď patnáctý; vyhrává i sedm dvojic.",
+    okeyOpp: "Hráč {n}",
+    okeyTiles: "{n} k.",
+    okeyStock: "v balíku {n}",
+    okeyIndicator: "Ukazatel",
+    okeyWild: "Okey",
+    okeyYou: "Ty",
+    okeyDraw: "Lízni z balíku, nebo vezmi odhoz zleva",
+    okeyDiscard: "Uspořádej stojánek a odhoď kámen",
+    okeyRuns: "Postupky",
+    okeyGroups: "Skupiny",
+    okeyDiscardBtn: "Odhodit",
+    okeyFinish: "Okey! Složit",
   },
   "en": {
     appTitle: "Metropole",
@@ -3451,6 +3535,48 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_rustem_pasha_text: "A small mosque raised above the market lanes of Eminönü. Its walls are covered with the finest Iznik tiles in the city, red, blue and turquoise.",
     lm_haydarpasa_station_title: "Haydarpaşa Station",
     lm_haydarpasa_station_text: "A grand station building on the Asian shore, standing at the water like a castle. For a century the railway to Anatolia began here.",
+    mg_balik: "Fishing off the bridge",
+    mg_dondurma: "Catch the ice cream",
+    balikRules1: "Pull down with your thumb and let go: the float lands where the line points. Ripples mean a shoal.",
+    balikRules2: "When the float goes under, tap to strike. Ignore the small nibbles.",
+    balikRules3: "Hold to reel in, let go to give line. Don't snap it and don't leave it slack for long.",
+    balikTime: "{seconds} s",
+    balikFish_0: "Anchovy",
+    balikFish_1: "Horse mackerel",
+    balikFish_2: "Bluefish",
+    balikFish_3: "Sea bass",
+    balikCaught: "{fish} +{points}",
+    balikSnap: "The line snapped!",
+    balikEscaped: "The fish got away",
+    balikScared: "Too early, the fish got scared",
+    balikCast: "Pull down and let go",
+    balikWait: "Wait for a bite…",
+    balikBite: "Bite! Tap!",
+    balikFight: "Hold to reel, let go to ease off",
+    dondurmaRules1: "The ice cream man holds out a cone on a long stick. Tap when it is really at your hand.",
+    dondurmaRules2: "He loves to pull it back or flip it upside down. A flipped cone can't be caught.",
+    dondurmaRules3: "A wrong tap costs points and your hand pulls back for a moment. Eight rounds.",
+    dondurmaRound: "Round {n}/{total}",
+    dondurmaCaught: "Caught {n}",
+    dondurmaGot: "Got it!",
+    dondurmaMiss: "Missed!",
+    dondurmaGone: "He kept it",
+    mg_okey: "Okey",
+    okeyRules1: "Draw from the pile or take the tile your left neighbour discarded, then discard one. Everyone holds 14 tiles.",
+    okeyRules2: "Build runs of one colour (3 or more in a row, 13 does not lead to 1) and groups of one number in different colours (3–4).",
+    okeyRules3: "The okey (the indicator +1, same colour) is wild; the false joker stands for it. Arrange all 14 and discard the 15th to win; seven pairs win too.",
+    okeyOpp: "Player {n}",
+    okeyTiles: "{n} tiles",
+    okeyStock: "{n} in the pile",
+    okeyIndicator: "Indicator",
+    okeyWild: "Okey",
+    okeyYou: "You",
+    okeyDraw: "Draw from the pile or take the discard on your left",
+    okeyDiscard: "Arrange your rack and discard a tile",
+    okeyRuns: "Sort runs",
+    okeyGroups: "Sort groups",
+    okeyDiscardBtn: "Discard",
+    okeyFinish: "Okey! Lay out",
   },
 };
 

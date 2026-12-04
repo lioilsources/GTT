@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo walks out of the Spice Bazaar smelling of roasted coffee and asks the player how a dolmuş works.
+id: theo_street_4
+character: theo
+context: street
+city: istanbul
+beats:
+  - npc:
+      en: "Don't come too close, I smell like roasted coffee. Twenty minutes in the Spice Bazaar. I'm basically a bean now."
+      cs: "Moc se nepřibližuj, voním jako pražené kafe. Dvacet minut v Kořenném bazaru. Teď jsem v podstatě zrnko."
+    replies:
+      flirt:
+        en: "Coffee is my favourite smell. Come closer."
+        cs: "Kafe je moje nejoblíbenější vůně. Pojď blíž."
+      joke:
+        en: "Light roast or dark roast?"
+        cs: "Světlé pražení, nebo tmavé?"
+      dry:
+        en: "Smells good. Where are you headed?"
+        cs: "Voní to dobře. Kam máš namířeno?"
+    reactions:
+      flirt:
+        en: "Okay. But carefully. I'm single origin."
+        cs: "Dobře. Ale opatrně. Jsem single origin."
+      joke:
+        en: "Medium. Like my opinions. No, my opinions are dark."
+        cs: "Střední. Jako moje názory. Ne, moje názory jsou tmavé."
+      dry:
+        en: "Taksim. That's the problem. Let me explain."
+        cs: "Na Taksim. A v tom je problém. Vysvětlím."
+  - npc:
+      en: "I need to get to Taksim. Everyone says take a dolmuş. I nodded like I knew. I don't know. Explain it to me."
+      cs: "Potřebuju na Taksim. Všichni říkají, ať si vezmu dolmuş. Kýval jsem, jako že vím. Nevím. Vysvětli mi to."
+    replies:
+      flirt:
+        en: "For you, I'll explain slowly."
+        cs: "Tobě to vysvětlím pomalu."
+      joke:
+        en: "It's a taxi with a social life."
+        cs: "Je to taxík se společenským životem."
+      dry:
+        en: "A shared minibus. Fixed route, it leaves when it's full."
+        cs: "Sdílený mikrobus. Pevná trasa, odjede, až je plný."
+    reactions:
+      flirt:
+        en: "Slowly. Good. Like Turkish coffee. I'm listening."
+        cs: "Pomalu. Dobře. Jako turecké kafe. Poslouchám."
+      joke:
+        en: "A taxi with friends. I've never had that."
+        cs: "Taxík s kamarády. To jsem nikdy neměl."
+      dry:
+        en: "Leaves when full. So the timetable is people. I respect that."
+        cs: "Odjede, až je plný. Takže jízdní řád jsou lidi. To respektuju."
+  - npc:
+      en: "So I just get in? Where do I pay? Do I talk to the driver? I'm not good with strangers before my second coffee."
+      cs: "Takže prostě nastoupím? Kde zaplatím? Mluvím s řidičem? S cizími lidmi to před druhým kafem moc neumím."
+    replies:
+      flirt:
+        en: "You're doing fine with me."
+        cs: "Se mnou ti to jde dobře."
+      joke:
+        en: "You pass the money forward. Like a group project."
+        cs: "Peníze pošleš dopředu přes ostatní. Jako skupinový projekt."
+      dry:
+        en: "Pay the driver, or pass the fare forward. The change comes back the same way."
+        cs: "Zaplatíš řidiči, nebo pošleš jízdné dopředu. Drobné se vrátí stejnou cestou."
+    reactions:
+      flirt:
+        en: "You're not a stranger. You're a second coffee."
+        cs: "Ty nejsi cizí. Ty jsi druhé kafe."
+      joke:
+        en: "A group project. My nightmare. On wheels."
+        cs: "Skupinový projekt. Moje noční můra. Na kolech."
+      dry:
+        en: "Hand to hand. Analogue payment. Beautiful."
+        cs: "Z ruky do ruky. Analogová platba. Nádhera."
+  - npc:
+      en: "And how do I get off? Is there a button? Please tell me there's no app."
+      cs: "A jak vystoupím? Je tam tlačítko? Prosím, řekni mi, že na to není aplikace."
+    replies:
+      flirt:
+        en: "You just say it. Out loud. Practise on me."
+        cs: "Prostě to řekneš. Nahlas. Vyzkoušej si to na mně."
+      joke:
+        en: "You jump. With style."
+        cs: "Vyskočíš. Stylově."
+      dry:
+        en: "No app. Tell the driver where, and he pulls over."
+        cs: "Žádná aplikace. Řekneš řidiči kde a on zastaví."
+    reactions:
+      flirt:
+        en: "Out loud. To you. Okay. Stop here, please. That was hard."
+        cs: "Nahlas. Tobě. Dobře. Tady zastavte, prosím. To bylo těžké."
+      joke:
+        en: "With style. I have the style. Not the knees."
+        cs: "Stylově. Styl mám. Kolena ne."
+      dry:
+        en: "No app. Just a voice. The most analogue transport in the world."
+        cs: "Žádná aplikace. Jen hlas. Nejanalogovější doprava na světě."
+  - npc:
+      en: "Okay. Get in, pass the money, say stop. I can do this. If I'm not in Taksim in an hour, I live in the Spice Bazaar now."
+      cs: "Dobře. Nastoupit, poslat peníze, říct stop. To zvládnu. Jestli za hodinu nebudu na Taksimu, bydlím od teď v Kořenném bazaru."
+    replies:
+      flirt:
+        en: "If you get lost, call me. I'll find you by the smell."
+        cs: "Kdyby ses ztratil, zavolej. Najdu tě podle vůně."
+      joke:
+        en: "Worst case, you get lost smelling great."
+        cs: "V nejhorším se ztratíš, ale krásně voňavý."
+      dry:
+        en: "You'll be fine. Good luck, Theo."
+        cs: "Zvládneš to. Hodně štěstí, Theo."
+    reactions:
+      flirt:
+        en: "By the smell. Nicest thing anyone's ever said to a coffee bean. Bye."
+        cs: "Podle vůně. Nejhezčí věc, co kdy kdo řekl kávovému zrnku. Ahoj."
+      joke:
+        en: "Lost but fragrant. The story of my twenties. Bye."
+        cs: "Ztracený, ale voňavý. Příběh mých dvacátých let. Ahoj."
+      dry:
+        en: "Thanks. I'll tell you how it went. In person. No app. Bye."
+        cs: "Díky. Řeknu ti, jak to dopadlo. Osobně. Bez aplikace. Ahoj."

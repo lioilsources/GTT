@@ -45,3 +45,7 @@ minigames:
   - {id: sachy, engine: board, target_min: 6, cities: [moscow], casino_like: false}
   - {id: gorodki, engine: flick, target_min: 5, cities: [moscow], casino_like: false}
   - {id: durak, engine: cards, target_min: 6, cities: [moscow], casino_like: false}
+  # M9 Istanbul local games (plans/M9_ISTANBUL.md bod 6)
+  - {id: balik, engine: arcade, target_min: 3, cities: [istanbul], casino_like: false}
+  - {id: dondurma, engine: arcade, target_min: 2, cities: [istanbul], casino_like: false}
+  - {id: okey, engine: tiles, target_min: 6, cities: [istanbul], casino_like: false}

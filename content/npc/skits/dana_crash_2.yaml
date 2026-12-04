@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). The player bumps Dana's car in slow drizzly traffic by Kabataş. Light scratch, nobody hurt, and her ferry is gone.
+id: dana_crash_2
+character: dana
+context: crash
+city: istanbul
+beats:
+  - npc:
+      en: "We were going ten kilometres an hour. In drizzle. By Kabataş. And my bumper still took the hit."
+      cs: "Jeli jsme deset za hodinu. V mrholení. U Kabataşe. A stejně to schytal můj nárazník."
+    replies:
+      flirt:
+        en: "This was supposed to be how we meet. Badly done, I know."
+        cs: "Tohle mělo být seznámení. Blbě provedené, já vím."
+      joke:
+        en: "Slow traffic, slow crash. Very calm crash."
+        cs: "Pomalý provoz, pomalá bouračka. Velmi klidná bouračka."
+      dry:
+        en: "Sorry, my fault. Are you okay?"
+        cs: "Promiň, moje chyba. Jsi v pořádku?"
+    reactions:
+      flirt:
+        en: "There are cheaper ways to say hello. Most of them don't involve paint."
+        cs: "Pozdravit se dá i levněji. Většinou bez laku."
+      joke:
+        en: "Calm, yes. Still a crash. Still on my bumper."
+        cs: "Klidná, ano. Pořád bouračka. Pořád na mém nárazníku."
+      dry:
+        en: "I'm fine. Thank you for asking first."
+        cs: "Jsem v pořádku. Díky, že se ptáš jako první."
+  - npc:
+      en: "Hazards on. I'll take four photos: both cars, the scratch, the street sign. It takes ninety seconds if nobody argues."
+      cs: "Zapínám výstražná světla. Udělám čtyři fotky: obě auta, škrábanec, ceduli s ulicí. Trvá to devadesát vteřin, když se nikdo nehádá."
+    replies:
+      flirt:
+        en: "Take one of me too. For the file."
+        cs: "Vyfoť i mě. Do spisu."
+      joke:
+        en: "Get the gulls in the shot. Witnesses."
+        cs: "Vezmi do záběru i racky. Svědci."
+      dry:
+        en: "No argument. Go ahead."
+        cs: "Žádná hádka. Pusť se do toho."
+    reactions:
+      flirt:
+        en: "You're not evidence. Probably. Stand still."
+        cs: "Ty nejsi důkaz. Asi. Stůj klidně."
+      joke:
+        en: "The gulls saw nothing. They never do when it matters."
+        cs: "Racci nic neviděli. Nikdy nevidí, když na tom záleží."
+      dry:
+        en: "Good. Eighty seconds. Even better."
+        cs: "Dobře. Osmdesát vteřin. Ještě líp."
+  - npc:
+      en: "Now details. Name, number, insurance. Type them into my phone, it's faster than paper. The drizzle ruins paper anyway."
+      cs: "Teď údaje. Jméno, číslo, pojišťovna. Napiš mi je do telefonu, je to rychlejší než papír. Papír by mrholení stejně zničilo."
+    replies:
+      flirt:
+        en: "You can have my number. Under better circumstances, ideally."
+        cs: "Moje číslo dostaneš. Ale radši za lepších okolností."
+      joke:
+        en: "Can I add a smiley? To soften it."
+        cs: "Můžu tam přidat smajlíka? Pro zjemnění."
+      dry:
+        en: "Done. Check it's all there."
+        cs: "Hotovo. Zkontroluj, že je tam všechno."
+    reactions:
+      flirt:
+        en: "These are the circumstances. Type."
+        cs: "Okolnosti jsou tyhle. Piš."
+      joke:
+        en: "No smileys in insurance. It's the one rule I never break."
+        cs: "Do pojištění žádné smajlíky. To je jediné pravidlo, které nikdy neporuším."
+      dry:
+        en: "All there. Clean and correct. Rare, honestly."
+        cs: "Všechno tam je. Čistě a správně. Upřímně vzácné."
+  - npc:
+      en: "And that's my ferry. The one leaving the pier right now. Next one in twenty minutes. I had a plan."
+      cs: "A tamhle jede můj vapur. Ten, co právě odráží od mola. Další za dvacet minut. Měla jsem plán."
+    replies:
+      flirt:
+        en: "I'll buy you a çay while you wait."
+        cs: "Než přijede další, koupím ti čaj."
+      joke:
+        en: "Wave. Maybe it comes back."
+        cs: "Zamávej. Třeba se vrátí."
+      dry:
+        en: "Sorry about that. Can you call ahead?"
+        cs: "Promiň. Můžeš dát vědět předem?"
+    reactions:
+      flirt:
+        en: "A çay. Small compensation. Accepted."
+        cs: "Čaj. Malé odškodné. Přijímám."
+      joke:
+        en: "Ferries don't come back. They have schedules. I like them for that."
+        cs: "Vapury se nevracejí. Mají jízdní řády. Proto je mám ráda."
+      dry:
+        en: "Already sent. 'Twenty minutes late, minor collision.' Done."
+        cs: "Už odesláno. „Dvacet minut zpoždění, drobná kolize.“ Hotovo."
+  - npc:
+      en: "Right. Car parked, photos saved, details exchanged. The insurer will call you. Drive slower than ten next time, if that's possible."
+      cs: "Tak. Auto zaparkované, fotky uložené, údaje vyměněné. Pojišťovna se ti ozve. Příště jeď pomaleji než deset, jestli to jde."
+    replies:
+      flirt:
+        en: "I'll drive slowly past you anytime."
+        cs: "Kolem tebe pojedu pomalu kdykoli."
+      joke:
+        en: "Slower than ten? I'll walk the car."
+        cs: "Pomaleji než deset? Povedu auto pěšky."
+      dry:
+        en: "Understood. Sorry again."
+        cs: "Rozumím. Ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "Past me. Not into me. Bye."
+        cs: "Kolem mě. Ne do mě. Ahoj."
+      joke:
+        en: "Honestly, that might be safer. Bye."
+        cs: "Upřímně, to by mohlo být bezpečnější. Ahoj."
+      dry:
+        en: "Apology accepted. Twice. Goodbye."
+        cs: "Omluva přijata. Dvakrát. Na shledanou."
