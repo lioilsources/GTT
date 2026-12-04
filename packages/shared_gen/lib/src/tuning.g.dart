@@ -6380,7 +6380,7 @@ class TuningTerrainPipeline {
   /// share: Istanbul loosens it in city.yaml validate_terrain (the Harem shore road under the Selimiye bluff)
   final TuningTerrainPipelineTrench trench;
 
-  /// a ground edge joined to a structure and this far above the terrain this long is a bridge
+  /// a ground edge joined to a structure and this far above (buried_m: below) the terrain this long is a bridge
   final TuningTerrainPipelineElevatedFlag elevatedFlag;
 
   /// validate fails below water/road + this; below bridge.clear_* it warns
@@ -6518,29 +6518,34 @@ class TuningTerrainPipelineTrench {
   static const keys = ['margin_m', 'max_m', 'share'];
 }
 
-/// a ground edge joined to a structure and this far above the terrain this long is a bridge
+/// a ground edge joined to a structure and this far above (buried_m: below) the terrain this long is a bridge
 class TuningTerrainPipelineElevatedFlag {
   TuningTerrainPipelineElevatedFlag._(_R r)
       : aboveM = r.d('above_m'),
-        runM = r.d('run_m');
+        runM = r.d('run_m'),
+        buriedM = r.d('buried_m');
 
   double aboveM;
 
   double runM;
 
+  double buriedM;
+
   Map<String, Object> toJson() => {
         'above_m': aboveM,
         'run_m': runM,
+        'buried_m': buriedM,
       };
 
   /// Value by YAML key, null when the key is unknown.
   double? operator [](String key) => switch (key) {
         'above_m' => aboveM,
         'run_m' => runM,
+        'buried_m' => buriedM,
         _ => null,
       };
 
-  static const keys = ['above_m', 'run_m'];
+  static const keys = ['above_m', 'run_m', 'buried_m'];
 }
 
 /// road strip samples that fit the grid nodes to the road profile

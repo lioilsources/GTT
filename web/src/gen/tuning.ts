@@ -5805,7 +5805,7 @@ export class TuningTerrainPipeline {
    * share: Istanbul loosens it in city.yaml validate_terrain (the Harem shore road under the Selimiye bluff)
    */
   readonly trench: TuningTerrainPipelineTrench;
-  /** a ground edge joined to a structure and this far above the terrain this long is a bridge */
+  /** a ground edge joined to a structure and this far above (buried_m: below) the terrain this long is a bridge */
   readonly elevatedFlag: TuningTerrainPipelineElevatedFlag;
   /** validate fails below water/road + this; below bridge.clear_* it warns */
   bridgeMinClearM: number;
@@ -5990,20 +5990,23 @@ export class TuningTerrainPipelineTrench {
   static readonly keys = ['margin_m', 'max_m', 'share'] as const;
 }
 
-/** a ground edge joined to a structure and this far above the terrain this long is a bridge */
+/** a ground edge joined to a structure and this far above (buried_m: below) the terrain this long is a bridge */
 export class TuningTerrainPipelineElevatedFlag {
   aboveM: number;
   runM: number;
+  buriedM: number;
 
   constructor(r: R) {
     this.aboveM = r.d('above_m');
     this.runM = r.d('run_m');
+    this.buriedM = r.d('buried_m');
   }
 
   toJson(): Record<string, unknown> {
     return {
       above_m: this.aboveM,
       run_m: this.runM,
+      buried_m: this.buriedM,
     };
   }
 
@@ -6014,12 +6017,14 @@ export class TuningTerrainPipelineElevatedFlag {
         return this.aboveM;
       case 'run_m':
         return this.runM;
+      case 'buried_m':
+        return this.buriedM;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['above_m', 'run_m'] as const;
+  static readonly keys = ['above_m', 'run_m', 'buried_m'] as const;
 }
 
 /** road strip samples that fit the grid nodes to the road profile */
