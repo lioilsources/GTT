@@ -1941,6 +1941,11 @@ export class TuningMinigames {
   readonly sachy: TuningMinigamesSachy;
   readonly gorodki: TuningMinigamesGorodki;
   readonly durak: TuningMinigamesDurak;
+  /** M9 Istanbul local games (specs/minigames/balik.md, dondurma.md) */
+  readonly balik: TuningMinigamesBalik;
+  readonly dondurma: TuningMinigamesDondurma;
+  /** M9 Istanbul local game (specs/minigames/okey.md) */
+  readonly okey: TuningMinigamesOkey;
 
   constructor(r: R) {
     this.timeCapS = r.i('time_cap_s');
@@ -1980,6 +1985,9 @@ export class TuningMinigames {
     this.sachy = new TuningMinigamesSachy(r.sub('sachy'));
     this.gorodki = new TuningMinigamesGorodki(r.sub('gorodki'));
     this.durak = new TuningMinigamesDurak(r.sub('durak'));
+    this.balik = new TuningMinigamesBalik(r.sub('balik'));
+    this.dondurma = new TuningMinigamesDondurma(r.sub('dondurma'));
+    this.okey = new TuningMinigamesOkey(r.sub('okey'));
   }
 
   toJson(): Record<string, unknown> {
@@ -2021,6 +2029,9 @@ export class TuningMinigames {
       sachy: this.sachy.toJson(),
       gorodki: this.gorodki.toJson(),
       durak: this.durak.toJson(),
+      balik: this.balik.toJson(),
+      dondurma: this.dondurma.toJson(),
+      okey: this.okey.toJson(),
     };
   }
 }
@@ -3707,6 +3718,223 @@ export class TuningMinigamesDurak {
       ai_error_pct: this.aiErrorPct,
       time_cap_s: this.timeCapS,
       ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M9 Istanbul local games (specs/minigames/balik.md, dondurma.md) */
+export class TuningMinigamesBalik {
+  /** 2 min at 60 ticks/s */
+  gameTicks: number;
+  /** water below the bridge: x -half_w..half_w, distance cast_min..cast_max (u) */
+  halfW: number;
+  castMin: number;
+  castMax: number;
+  /** the shoal (ripples) half size by difficulty 1-5 */
+  shoalR: number[];
+  /** ticks from the cast to the bite */
+  waitMin: number;
+  waitSpan: number;
+  /** extra wait outside the shoal */
+  farWait: number;
+  /** added to the species roll inside the shoal */
+  shoalBonus: number;
+  /** fake nibbles before the bite */
+  nibbleMax: number[];
+  nibbleTicks: number;
+  /** strike window */
+  biteTicks: number[];
+  /** species: hamsi, istavrit, lufer, levrek */
+  fishPct: number[];
+  fishPoints: number[];
+  /** surge maximum */
+  fishPull: number[];
+  /** distance back per tick on a loose line */
+  fishSwim: number[];
+  fishDist: number[];
+  pullPct: number[];
+  maxDist: number;
+  hookTension: number;
+  snapAt: number;
+  reelUp: number;
+  slackDown: number;
+  reelSpeed: number;
+  surgeEvery: number;
+  slackTicks: number[];
+  starScores: number[];
+  /** UI only: gauge turns to the warning colour */
+  warnPct: number;
+  /** UI only */
+  tickHz: number;
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.gameTicks = r.i('game_ticks');
+    this.halfW = r.i('half_w');
+    this.castMin = r.i('cast_min');
+    this.castMax = r.i('cast_max');
+    this.shoalR = r.il('shoal_r');
+    this.waitMin = r.i('wait_min');
+    this.waitSpan = r.i('wait_span');
+    this.farWait = r.i('far_wait');
+    this.shoalBonus = r.i('shoal_bonus');
+    this.nibbleMax = r.il('nibble_max');
+    this.nibbleTicks = r.i('nibble_ticks');
+    this.biteTicks = r.il('bite_ticks');
+    this.fishPct = r.il('fish_pct');
+    this.fishPoints = r.il('fish_points');
+    this.fishPull = r.il('fish_pull');
+    this.fishSwim = r.il('fish_swim');
+    this.fishDist = r.il('fish_dist');
+    this.pullPct = r.il('pull_pct');
+    this.maxDist = r.i('max_dist');
+    this.hookTension = r.i('hook_tension');
+    this.snapAt = r.i('snap_at');
+    this.reelUp = r.i('reel_up');
+    this.slackDown = r.i('slack_down');
+    this.reelSpeed = r.i('reel_speed');
+    this.surgeEvery = r.i('surge_every');
+    this.slackTicks = r.il('slack_ticks');
+    this.starScores = r.il('star_scores');
+    this.warnPct = r.i('warn_pct');
+    this.tickHz = r.i('tick_hz');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      game_ticks: this.gameTicks,
+      half_w: this.halfW,
+      cast_min: this.castMin,
+      cast_max: this.castMax,
+      shoal_r: this.shoalR,
+      wait_min: this.waitMin,
+      wait_span: this.waitSpan,
+      far_wait: this.farWait,
+      shoal_bonus: this.shoalBonus,
+      nibble_max: this.nibbleMax,
+      nibble_ticks: this.nibbleTicks,
+      bite_ticks: this.biteTicks,
+      fish_pct: this.fishPct,
+      fish_points: this.fishPoints,
+      fish_pull: this.fishPull,
+      fish_swim: this.fishSwim,
+      fish_dist: this.fishDist,
+      pull_pct: this.pullPct,
+      max_dist: this.maxDist,
+      hook_tension: this.hookTension,
+      snap_at: this.snapAt,
+      reel_up: this.reelUp,
+      slack_down: this.slackDown,
+      reel_speed: this.reelSpeed,
+      surge_every: this.surgeEvery,
+      slack_ticks: this.slackTicks,
+      star_scores: this.starScores,
+      warn_pct: this.warnPct,
+      tick_hz: this.tickHz,
+      time_cap_s: this.timeCapS,
+    };
+  }
+}
+
+export class TuningMinigamesDondurma {
+  rounds: number;
+  /** cone position 0 (vendor) .. 100 (your hand) */
+  catchAt: number;
+  nearTop: number[];
+  flipAt: number[];
+  moveTicks: number[];
+  windowTicks: number[];
+  pauseTicks: number[];
+  jitter: number;
+  feintMin: number[];
+  feintSpan: number[];
+  lockTicks: number;
+  catchPoints: number;
+  perfectBonus: number;
+  missPenalty: number;
+  starScores: number[];
+  /** UI only */
+  tickHz: number;
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.rounds = r.i('rounds');
+    this.catchAt = r.i('catch_at');
+    this.nearTop = r.il('near_top');
+    this.flipAt = r.il('flip_at');
+    this.moveTicks = r.il('move_ticks');
+    this.windowTicks = r.il('window_ticks');
+    this.pauseTicks = r.il('pause_ticks');
+    this.jitter = r.i('jitter');
+    this.feintMin = r.il('feint_min');
+    this.feintSpan = r.il('feint_span');
+    this.lockTicks = r.i('lock_ticks');
+    this.catchPoints = r.i('catch_points');
+    this.perfectBonus = r.i('perfect_bonus');
+    this.missPenalty = r.i('miss_penalty');
+    this.starScores = r.il('star_scores');
+    this.tickHz = r.i('tick_hz');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      rounds: this.rounds,
+      catch_at: this.catchAt,
+      near_top: this.nearTop,
+      flip_at: this.flipAt,
+      move_ticks: this.moveTicks,
+      window_ticks: this.windowTicks,
+      pause_ticks: this.pauseTicks,
+      jitter: this.jitter,
+      feint_min: this.feintMin,
+      feint_span: this.feintSpan,
+      lock_ticks: this.lockTicks,
+      catch_points: this.catchPoints,
+      perfect_bonus: this.perfectBonus,
+      miss_penalty: this.missPenalty,
+      star_scores: this.starScores,
+      tick_hz: this.tickHz,
+      time_cap_s: this.timeCapS,
+    };
+  }
+}
+
+/** M9 Istanbul local game (specs/minigames/okey.md) */
+export class TuningMinigamesOkey {
+  /** chance of a random legal action by difficulty 1-5 */
+  aiErrorPct: number[];
+  /** 1 = the NPC counts tiles in melds, 0 = only neighbours */
+  aiPlan: number[];
+  /** the NPC takes a discard that raises its rack value this much */
+  takeGain: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+  /** UI only: slots per rack row (two rows) */
+  rackCols: number;
+
+  constructor(r: R) {
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.aiPlan = r.il('ai_plan');
+    this.takeGain = r.i('take_gain');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+    this.rackCols = r.i('rack_cols');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      ai_error_pct: this.aiErrorPct,
+      ai_plan: this.aiPlan,
+      take_gain: this.takeGain,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+      rack_cols: this.rackCols,
     };
   }
 }

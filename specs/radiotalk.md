@@ -7,7 +7,7 @@ dogfooding Ol1na 2026-12 · parita F-099 · navazuje na `specs/radio.md`
 
 Rádio (`specs/radio.md`) po každých `radio.talk.every_songs` skladbách vloží krátký vstup
 moderátora: úvodní větu („A teď vtip…“) a jeden lidový vtip v jazyce města, ve kterém hráč jede
-(Praha česky, New York anglicky, Tokio japonsky – dadžare, Moskva rusky – anekdoty). Hudba se pod
+(Praha česky, New York anglicky, Tokio japonsky – dadžare, Moskva rusky – anekdoty, Istanbul turecky – fíkry o Nasreddinu Hodžovi). Hudba se pod
 řečí ztlumí. Vtipy se v jednom městě neopakují, dokud nezazní všechny.
 
 ## Obsah
