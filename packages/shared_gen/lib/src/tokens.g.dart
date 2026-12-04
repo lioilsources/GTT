@@ -421,6 +421,16 @@ abstract final class Tokens {
   static const int colorDoubledutchRing = 0xFFFFFFFF;
   static const int colorDoubledutchTrick = 0xFF5FD08A;
   static const int colorDoubledutchMiss = 0xFFE0533A;
+  static const int colorOkeyFelt = 0xFF2F6E5A;
+  static const int colorOkeyTile = 0xFFF6EEDC;
+  static const int colorOkeyTileEdge = 0xFFC9B48A;
+  static const int colorOkeyRed = 0xFFC8432F;
+  static const int colorOkeyBlue = 0xFF2A5C97;
+  static const int colorOkeyBlack = 0xFF22262B;
+  static const int colorOkeyYellow = 0xFFC98E1E;
+  static const int colorOkeyWild = 0xFF2A9D9A;
+  static const int colorOkeyRack = 0xFF7A5A48;
+  static const int colorOkeyRackSlot = 0xFF5E4436;
   static const double lightDayRoofLight = 1.12;
   static const double lightDaySunX = -0.6;
   static const double lightDaySunY = 0.8;

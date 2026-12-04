@@ -1171,5 +1171,21 @@
   "dondurmaCaught": "Chyceno {n}",
   "dondurmaGot": "Máš ji!",
   "dondurmaMiss": "Vedle!",
-  "dondurmaGone": "Zmrzlinář si ji nechal"
+  "dondurmaGone": "Zmrzlinář si ji nechal",
+  "mg_okey": "Okey",
+  "okeyRules1": "Lízni z balíku, nebo vezmi kámen, který odhodil soused vlevo, a jeden odhoď. Každý drží 14 kamenů.",
+  "okeyRules2": "Skládej postupky jedné barvy (aspoň 3 za sebou, po 13 nenásleduje 1) a skupiny stejného čísla v různých barvách (3–4).",
+  "okeyRules3": "Okey (ukazatel +1 v téže barvě) je divoký, falešný žolík ho zastupuje. Slož všech 14 a odhoď patnáctý; vyhrává i sedm dvojic.",
+  "okeyOpp": "Hráč {n}",
+  "okeyTiles": "{n} k.",
+  "okeyStock": "v balíku {n}",
+  "okeyIndicator": "Ukazatel",
+  "okeyWild": "Okey",
+  "okeyYou": "Ty",
+  "okeyDraw": "Lízni z balíku, nebo vezmi odhoz zleva",
+  "okeyDiscard": "Uspořádej stojánek a odhoď kámen",
+  "okeyRuns": "Postupky",
+  "okeyGroups": "Skupiny",
+  "okeyDiscardBtn": "Odhodit",
+  "okeyFinish": "Okey! Složit"
 }

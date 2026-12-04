@@ -333,6 +333,15 @@
   web: wip
   checks: {flutter: pass, web: pass}
 
+- id: F-105
+  name: "Trajekt přes Bospor jako rychlý přesun: přístaviště, karta Trajekt, jízdné (M9-S10)"
+  level: P0
+  spec: specs/travel.md@2
+  vectors: vectors/travel.json
+  lead: web
+  flutter: todo
+  web: todo
+
 - id: F-040
   name: Generated art wired in (NPC portraits by vibe, feed busts, landmark postcards; v2 car sprites; v3 garage decals and wheels, UI icons)
   level: P2
@@ -893,11 +902,11 @@
   flutter: todo
   web: todo
 
-- id: F-105
-  name: "Trajekt přes Bospor jako rychlý přesun: přístaviště, karta Trajekt, jízdné (M9-S10)"
+- id: F-102
+  name: "Okey (Istanbul local, engine tiles, 106 tiles vs 3 NPC)"
   level: P0
-  spec: specs/travel.md@2
-  vectors: vectors/travel.json
+  spec: specs/minigames/okey.md@1
+  vectors: vectors/okey.json
   lead: web
   flutter: todo
   web: todo

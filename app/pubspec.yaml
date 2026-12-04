@@ -84,6 +84,10 @@ dependencies:
     path: ../packages/mg_gorodki
   mg_durak:
     path: ../packages/mg_durak
+  mg_balik:
+    path: ../packages/mg_balik
+  mg_dondurma:
+    path: ../packages/mg_dondurma
   mg_kulecnik:
     path: ../packages/mg_kulecnik
   mg_bowling:
