@@ -165,6 +165,7 @@ flutter:
     - assets/shared/assets/radio/en/
     - assets/shared/assets/radio/ja/
     - assets/shared/assets/radio/ru/
+    - assets/shared/assets/radio/tr/
     # App icon previews for the Settings picker (specs/appicon.md): the whole icons only.
     - assets/shared/assets/ui/app_icon/day.png
     - assets/shared/assets/ui/app_icon/night.png
