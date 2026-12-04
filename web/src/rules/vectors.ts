@@ -38,6 +38,9 @@ import { BalikRules } from '../minigames/balik/rules';
 import { DondurmaRules } from '../minigames/dondurma/rules';
 import { DurakRules } from '../minigames/durak/rules';
 import { OkeyRules } from '../minigames/okey/rules';
+import { DarumaRules } from '../minigames/daruma/rules';
+import { KendamaRules } from '../minigames/kendama/rules';
+import { ShogiRules } from '../minigames/shogi/rules';
 import { RouteRules } from '../drive/gps';
 import { FeedRules } from '../phone/feed';
 import { PassportRules } from '../passport/rules';
@@ -126,6 +129,9 @@ export const rulesModules: Record<string, () => AnyRules> = {
   balik: () => new BalikRules() as unknown as AnyRules,
   dondurma: () => new DondurmaRules() as unknown as AnyRules,
   okey: () => new OkeyRules() as unknown as AnyRules,
+  daruma: () => new DarumaRules() as unknown as AnyRules,
+  kendama: () => new KendamaRules() as unknown as AnyRules,
+  shogi: () => new ShogiRules() as unknown as AnyRules,
   passport: () => new PassportRules() as unknown as AnyRules,
   dialogue: () => new DialogueRules() as unknown as AnyRules,
   cars: () => new CarsRules() as unknown as AnyRules,

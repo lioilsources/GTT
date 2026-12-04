@@ -90,6 +90,12 @@ dependencies:
     path: ../packages/mg_dondurma
   mg_okey:
     path: ../packages/mg_okey
+  mg_daruma:
+    path: ../packages/mg_daruma
+  mg_kendama:
+    path: ../packages/mg_kendama
+  mg_shogi:
+    path: ../packages/mg_shogi
   mg_kulecnik:
     path: ../packages/mg_kulecnik
   mg_bowling:
