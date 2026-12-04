@@ -40,6 +40,8 @@ workspace:
   - packages/mg_sachy
   - packages/mg_gorodki
   - packages/mg_durak
+  - packages/mg_balik
+  - packages/mg_dondurma
   - packages/mg_physics
   - packages/mg_kulecnik
   - packages/mg_bowling
