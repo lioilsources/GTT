@@ -64,3 +64,11 @@ s omezující licencí (Illustrious-XL).
 | `radio/en/*.mp3` | Kokoro-82M, hlas `am_michael` (audio-tts, kokoro-onnx), `tools/radio/voice.py` | Apache 2.0 (váhy i hlasy, hexgrad/Kokoro-82M) | vlastní dílo projektu GTT | 2. 12. 2026, seed 7 |
 | `radio/{ja,ru,tr}/*.mp3` | Chatterbox Multilingual (Resemble AI), výchozí hlas `conds.pt` (audio-tts-chatterbox), `tools/radio/voice.py` | MIT | vlastní dílo projektu GTT; výstup nese neslyšitelný vodoznak Perth (Resemble AI) | 2. 12. 2026 (tr 4. 12. 2026), seed 7 (ru j06 seed 11), exaggeration 0,55, cfg 0,5; Kokoro japonsky nešlo (bez japonské výslovnosti v onnx čte kandži jako „Chinese letter“) |
 
+## Istanbul (styl F, íznická dlaždice a miniatura)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `styleboard/istanbul/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | kontrola stylu F, seedy 11, 12 (`tools/art/make_istanbul1.py style`), 256 barev |
+| `postcards/istanbul/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | 4. 12. 2026, várka s901–902 a opravy s911–942 (`tools/art/make_istanbul1.py postcards`, `fix1`–`fix4`), výběr a ploché přebarvení zbylých vlajek, nápisů, kříže na hodinové věži a kočárku (`tools/art/post_istanbul.py`, `tools/art/istanbul_pick.json`), ořez 1080×1350, 256 barev |
+| `photos/istanbul/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | seedy 931–932 (`tools/art/make_istanbul1.py photos`), výběr a ploché přebarvení malých aut a cedulky na trajektu, ořez 1080×1350, 256 barev |
+| `souvenirs/souvenir_{bazaar_lamps,arasta,kadikoy}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | seedy 941–942 (`tools/art/make_istanbul1.py souvenirs`), alfa přes BiRefNet, ořez 512² (`tools/art/post_istanbul.py`) |
