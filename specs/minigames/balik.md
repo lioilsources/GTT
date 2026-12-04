@@ -146,3 +146,15 @@ hvězdy podle `starScores`, `winner = "player"` při ≥ 1★, jinak `"ai"`.
 - Záseknutí v ťuku je předčasné stejně jako v klidu.
 - Napětí přesně `snapAt` vlasec přetrhne; přetržení má přednost před ulovením ve stejném tiku.
 - Konec hry uprostřed zdolávání rybu nezapočítá.
+
+## Upřesnění v1
+
+- Záseknutí ve fázi `bite` nastaví i `timer = 0`; ostatní pole zdolávání podle „Záseknutí“.
+- `nibbles` se losují v pořadí a mohou se opakovat nebo překrývat; ťuk je čistě vizuální.
+- Hod na druh: při součtu `fishPct` menším než 100 (zmenšené konfigurace ve vektorech) a `roll`
+  mimo součet připadne poslední druh.
+- Pořadí ve tiku zdolávání: škub (`rng`), pohyb, pak přetržení / úlovek / povolení. Nové hejno po
+  úlovku losuje `rng` až po škubu téhož tiku.
+- `hold` se stejnou hodnotou je legální a nic nemění; mimo zdolávání je `hold` vždy `false`.
+- `timeout` nechá fázi, rybu i napětí, jak jsou; výsledek je jen ze skóre.
+- Zbylé tiky akce po `tick ≥ gameTicks` se zahodí (stejně jako u Krtka).
