@@ -39,7 +39,9 @@ class GameAssets {
     required this.cars,
     required this.textures,
     this.risograph,
-  }) : tuningBaseline = tuning.flatten(),
+    SurfaceMaps? surface,
+  }) : surface = surface ?? SurfaceMaps.none(),
+       tuningBaseline = tuning.flatten(),
        carBaseline = car.toJson();
 
   final City city;
@@ -53,6 +55,9 @@ class GameAssets {
 
   /// Risograph shader (specs/style.md), null where shader filters are unsupported (no Impeller).
   final ui.FragmentProgram? risograph;
+
+  /// Surface detail maps of the city (specs/style.md v3), none where the app bundles none.
+  final SurfaceMaps surface;
 
   /// Values as loaded, so the tuning panel can export only what was changed.
   final Map<String, Object> tuningBaseline;
@@ -77,15 +82,37 @@ class GameAssets {
       for (final j in results[2] as List<String>)
         for (final s in [parseCarSpec(j)]) s.id: s,
     };
+    final tuning = Tuning.fromYaml(results[1] as String);
+    final surface = await _loadSurface(city.id, tuning);
     return GameAssets(
+      surface: surface,
       city: results[0] as City,
       source: source,
-      tuning: Tuning.fromYaml(results[1] as String),
+      tuning: tuning,
       car: cars[car.id]!,
       cars: cars,
       textures: results[3] as FacadeTextures,
       risograph: results[4] as ui.FragmentProgram?,
     );
+  }
+
+  /// `assets/cities/<city>/surface/*.png`; a missing file leaves that surface plain. Day and night
+  /// images of the top view are baked before the first frame.
+  static Future<SurfaceMaps> _loadSurface(String city, Tuning t) async {
+    final maps = await SurfaceMaps.load((file) async {
+      try {
+        final d = await rootBundle.load('${shared}assets/cities/$city/surface/$file');
+        return d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes);
+      } catch (_) {
+        return null;
+      }
+    }, t.surface.sizePx);
+    for (final k in SurfaceKind.values) {
+      for (final night in const [false, true]) {
+        await maps.prebake(k, surfaceK(t, city, k, night: night));
+      }
+    }
+    return maps;
   }
 
   static Future<ui.FragmentProgram?> _loadRisograph() async {
@@ -200,7 +227,7 @@ class MetropoleGame extends Game {
       streamer: streamer,
       tuning: tuning,
       textures: data.textures,
-    );
+    )..surface = data.surface;
     // Relief from above (specs/terrain.md): the projection follows the ground under the car.
     renderer.relief
       ..on = city.terrain.enabled

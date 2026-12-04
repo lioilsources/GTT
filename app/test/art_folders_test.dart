@@ -45,6 +45,16 @@ void main() {
       final d = Directory('../assets/$root');
       if (d.existsSync()) check(d, root);
     }
+    // Surface detail maps (specs/style.md v3): cities/<city>/surface only (the colour textures
+    // next to it are sources of the maps, not read at run time).
+    final cities = Directory('../assets/cities');
+    if (cities.existsSync()) {
+      for (final c in cities.listSync().whereType<Directory>()) {
+        final id = c.uri.pathSegments.lastWhere((s) => s.isNotEmpty);
+        final d = Directory('${c.path}/surface');
+        if (d.existsSync()) check(d, 'cities/$id/surface');
+      }
+    }
     expect(missing, isEmpty, reason: 'art folders missing in app/pubspec.yaml');
   });
 }

@@ -161,6 +161,25 @@ class _TuningPanelState extends State<_TuningPanel> {
           slider('extrusion.knee_m', t.extrusion.kneeM, 0, 200, (v) => t.extrusion.kneeM = v, digits: 0),
           slider('extrusion.exp', t.extrusion.exp, 0.3, 1, (v) => t.extrusion.exp = v),
           slider('extrusion.max_scale', t.extrusion.maxScale, 1, 4, (v) => t.extrusion.maxScale = v),
+          // Surface textures (specs/style.md v3), off = the plain colours of v2; applies at once.
+          SwitchListTile(
+            key: const ValueKey('surfaceEnabled'),
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            title: const Text(
+              'surface.enabled',
+              style: TextStyle(
+                color: Color(Tokens.colorUiTextMuted),
+                fontSize: Tokens.fontPanel,
+                fontFamily: 'monospace',
+              ),
+            ),
+            value: t.surface.enabled,
+            onChanged: (v) => setState(() {
+              t.surface.enabled = v;
+              t.changed();
+            }),
+          ),
           slider('speed_mps.cruise', t.speedMps.cruise, 5, 60, (v) => t.speedMps.cruise = v, digits: 0),
           slider('speed_mps.top_default', t.speedMps.topDefault, 10, 80, (v) => t.speedMps.topDefault = v, digits: 0),
           header(l.carSection),

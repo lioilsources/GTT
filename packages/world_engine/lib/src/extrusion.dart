@@ -26,6 +26,9 @@ double planRoofLight(int shade) => 0.7 + 0.1 * shade;
 class BuildingBatcher {
   Float32List _pos = Float32List(1 << 15);
   Float32List _tex = Float32List(1 << 15);
+  // Texture coordinates of the roof pass (specs/style.md v3): roofs at their world footprint,
+  // everything else on the white texel.
+  Float32List _tex2 = Float32List(1 << 15);
   Int32List _col = Int32List(1 << 14);
   Uint16List _idx = Uint16List(1 << 15);
   int _nv = 0;
@@ -38,11 +41,23 @@ class BuildingBatcher {
   Float32List _bot = Float32List(1024);
   Float32List _top = Float32List(1024);
 
-  void begin() {
+  ui.Paint? _roofPaint;
+  double _whiteUv = 0;
+  bool _anyRoof = false;
+  final _multiply = ui.Paint()..blendMode = ui.BlendMode.multiply;
+
+  /// [roofPaint] (a surface paint over world metres) turns on the roof texture: after each flush
+  /// the same triangles are drawn again into a layer that multiplies onto the canvas, roofs with
+  /// the roof map at their footprint, walls and the parapet band at world point ([roofWhiteUv],
+  /// [roofWhiteUv]) where the map is white. Near walls then cover far roofs in the layer as well.
+  void begin({ui.Paint? roofPaint, double roofWhiteUv = 0}) {
     _nv = 0;
     _ni = 0;
     drawCalls = 0;
     buildingsDrawn = 0;
+    _roofPaint = roofPaint;
+    _whiteUv = roofWhiteUv;
+    _anyRoof = false;
   }
 
   void _ensure(int verts, int indices) {
@@ -50,6 +65,7 @@ class BuildingBatcher {
       final n = math.max(_col.length * 2, _nv + verts);
       _pos = _grow(_pos, n * 2);
       _tex = _grow(_tex, n * 2);
+      _tex2 = _grow(_tex2, n * 2);
       final c = Int32List(n)..setRange(0, _nv, _col);
       _col = c;
     }
@@ -182,6 +198,22 @@ class BuildingBatcher {
     for (var k = 0; k < roof.length; k++) {
       idx[ni++] = rb + roof[k];
     }
+    if (_roofPaint != null) {
+      // Walls (from _nv to rb) white; a plain roof at its world footprint, so the texture stays
+      // on the roof however far the projection moves it; landmarks, roof plans and translucent
+      // (tunnel) buildings keep a plain roof.
+      final t2 = _tex2;
+      final w = _whiteUv;
+      for (var v = 2 * _nv; v < 2 * rb; v++) {
+        t2[v] = w;
+      }
+      final textured = !plan && b.landmark == 0 && alpha == 255;
+      for (var i = 0; i < n; i++) {
+        t2[2 * (rb + i)] = textured ? xy[2 * i] : w;
+        t2[2 * (rb + i) + 1] = textured ? xy[2 * i + 1] : w;
+      }
+      if (textured) _anyRoof = true;
+    }
     if (band) {
       // Inner band points are world metres; project them like the roof (scale s1 about the VP).
       final inner = roofBandOf(b, t.style.roofEdgeM);
@@ -200,6 +232,8 @@ class BuildingBatcher {
           tex[2 * (nv + k)] = roofTexU;
           tex[2 * (nv + k) + 1] = roofTexV;
           col[nv + k] = edgeC;
+          _tex2[2 * (nv + k)] = _whiteUv;
+          _tex2[2 * (nv + k) + 1] = _whiteUv;
         }
         idx[ni] = nv;
         idx[ni + 1] = nv + 1;
@@ -243,6 +277,32 @@ class BuildingBatcher {
     canvas.drawVertices(v, ui.BlendMode.modulate, paint);
     v.dispose();
     drawCalls++;
+    final rp = _roofPaint;
+    if (rp != null && _anyRoof) {
+      final pos = _pos;
+      var x0 = double.infinity, y0 = double.infinity, x1 = -double.infinity, y1 = -double.infinity;
+      for (var i = 0; i < 2 * _nv; i += 2) {
+        final x = pos[i], y = pos[i + 1];
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+      final r = ui.Vertices.raw(
+        ui.VertexMode.triangles,
+        Float32List.sublistView(_pos, 0, _nv * 2),
+        textureCoordinates: Float32List.sublistView(_tex2, 0, _nv * 2),
+        indices: Uint16List.sublistView(_idx, 0, _ni),
+      );
+      canvas.saveLayer(ui.Rect.fromLTRB(x0, y0, x1, y1), _multiply);
+      // src, not dst: Impeller fails on dst with an image shader, texture coordinates and no
+      // vertex colours.
+      canvas.drawVertices(r, ui.BlendMode.src, rp);
+      canvas.restore();
+      r.dispose();
+      drawCalls++;
+    }
+    _anyRoof = false;
     _nv = 0;
     _ni = 0;
   }

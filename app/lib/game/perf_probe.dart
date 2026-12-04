@@ -42,10 +42,15 @@ const modelsToggleS = int.fromEnvironment('MODELS_TOGGLE_S');
 /// Night from the start (`--dart-define=NIGHT=true`).
 const forceNight = bool.fromEnvironment('NIGHT');
 
+/// Surface textures off from the start (`--dart-define=SURFACE_OFF=true`), the v2 picture for a
+/// before/after measurement (specs/style.md v3).
+const surfaceOff = bool.fromEnvironment('SURFACE_OFF');
+
 /// Every [shotS] seconds the game layer as `shot_<n>_<view>.png` into the documents dir, 0 = off.
 const shotS = int.fromEnvironment('SHOT_S');
 
 void installPerfProbe(MetropoleGame game) {
+  if (surfaceOff) game.tuning.surface.enabled = false;
   if (!perfLog && !autoBench && cycleS == 0 && shotS == 0 && !spawnBridge && !forceNight && spawnLandmark.isEmpty &&
       modelsMax < 0 && modelsToggleS == 0) {
     return;

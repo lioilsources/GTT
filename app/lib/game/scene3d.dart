@@ -125,6 +125,26 @@ class Scene3D {
   late final gpu3.Texture? _dayTex = gpu.texture(game.data.textures.day);
   late final gpu3.Texture? _nightTex = gpu.texture(game.data.textures.night);
 
+  // Surface detail maps (specs/style.md v3), uploaded once per game.
+  late final gpu3.Texture? _surfaceTex = gpu.surfaceTexture(game.data.surface);
+
+  /// Strengths of this frame: 0 while `surface.enabled` (or the city's switch) is off.
+  SurfaceParams3 _surfaceParams(bool night) {
+    final id = game.city.id, s = t.surface;
+    final maps = game.data.surface;
+    double k(SurfaceKind kind) => maps.has(kind) ? surfaceK(t, id, kind, night: night) : 0;
+    return SurfaceParams3(
+      kRoad: k(SurfaceKind.road),
+      kSidewalk: k(SurfaceKind.sidewalk),
+      kRoof: k(SurfaceKind.roof),
+      tileRoad: surfaceTileM(t, id, SurfaceKind.road),
+      tileSidewalk: surfaceTileM(t, id, SurfaceKind.sidewalk),
+      tileRoof: surfaceTileM(t, id, SurfaceKind.roof),
+      fadeStart: s.fadeStartM,
+      fadeEnd: s.fadeEndM,
+    );
+  }
+
   /// The pose of this frame (chase or [cockpit]).
   View3 pose(ui.Size size, {required bool cockpit}) {
     final car = game.drive.car, rig = game.camera;
@@ -270,6 +290,8 @@ class Scene3D {
       decal: inTunnel ? null : _decal,
       ring: inTunnel ? const [] : _ring(pal, car.x, car.y),
       ringMask: nx1 < nx0 ? null : (nx0 * cm, ny0 * cm, (nx1 + 1) * cm, (ny1 + 1) * cm),
+      surface: _surfaceTex,
+      surfaceParams: _surfaceTex == null ? null : _surfaceParams(night),
     );
     final dpr = math.min(ui.PlatformDispatcher.instance.views.first.devicePixelRatio, 2.0);
     final pw = (size.width * dpr).round(), ph = (size.height * dpr).round();
