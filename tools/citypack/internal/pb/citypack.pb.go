@@ -2478,6 +2478,113 @@ func (x *TramStop) GetSM() float32 {
 	return 0
 }
 
+// ferries.pb (specs/nature.md v2 "Lodě", citypack v7): ferry routes from Overture water segments
+// (transportation subtype water) clipped to the playable area. Ships run along them as scenery.
+// A city without routes has an empty list; an older pack has no file (= no ships).
+type FerryRoutes struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Routes        []*FerryRoute          `protobuf:"bytes,1,rep,name=routes,proto3" json:"routes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FerryRoutes) Reset() {
+	*x = FerryRoutes{}
+	mi := &file_citypack_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FerryRoutes) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FerryRoutes) ProtoMessage() {}
+
+func (x *FerryRoutes) ProtoReflect() protoreflect.Message {
+	mi := &file_citypack_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FerryRoutes.ProtoReflect.Descriptor instead.
+func (*FerryRoutes) Descriptor() ([]byte, []int) {
+	return file_citypack_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *FerryRoutes) GetRoutes() []*FerryRoute {
+	if x != nil {
+		return x.Routes
+	}
+	return nil
+}
+
+type FerryRoute struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`               // line name from Overture ("" = unnamed)
+	Points        []int32                `protobuf:"zigzag32,2,rep,packed,name=points,proto3" json:"points,omitempty"` // open polyline, dm
+	ZDm           int32                  `protobuf:"zigzag32,3,opt,name=z_dm,json=zDm,proto3" json:"z_dm,omitempty"`   // water level (game height) under the route
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FerryRoute) Reset() {
+	*x = FerryRoute{}
+	mi := &file_citypack_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FerryRoute) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FerryRoute) ProtoMessage() {}
+
+func (x *FerryRoute) ProtoReflect() protoreflect.Message {
+	mi := &file_citypack_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FerryRoute.ProtoReflect.Descriptor instead.
+func (*FerryRoute) Descriptor() ([]byte, []int) {
+	return file_citypack_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *FerryRoute) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *FerryRoute) GetPoints() []int32 {
+	if x != nil {
+		return x.Points
+	}
+	return nil
+}
+
+func (x *FerryRoute) GetZDm() int32 {
+	if x != nil {
+		return x.ZDm
+	}
+	return 0
+}
+
 // models.pb (specs/models.md): shapes of hero landmarks. Additive: a pack without it still works,
 // collisions stay with the layer-0 footprints in the chunks. Heights are real metres (the client
 // applies the building display height); z is never exaggerated inside a part.
@@ -2490,7 +2597,7 @@ type Models struct {
 
 func (x *Models) Reset() {
 	*x = Models{}
-	mi := &file_citypack_proto_msgTypes[22]
+	mi := &file_citypack_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2502,7 +2609,7 @@ func (x *Models) String() string {
 func (*Models) ProtoMessage() {}
 
 func (x *Models) ProtoReflect() protoreflect.Message {
-	mi := &file_citypack_proto_msgTypes[22]
+	mi := &file_citypack_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2515,7 +2622,7 @@ func (x *Models) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Models.ProtoReflect.Descriptor instead.
 func (*Models) Descriptor() ([]byte, []int) {
-	return file_citypack_proto_rawDescGZIP(), []int{22}
+	return file_citypack_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *Models) GetModels() []*Model {
@@ -2539,7 +2646,7 @@ type Model struct {
 
 func (x *Model) Reset() {
 	*x = Model{}
-	mi := &file_citypack_proto_msgTypes[23]
+	mi := &file_citypack_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2551,7 +2658,7 @@ func (x *Model) String() string {
 func (*Model) ProtoMessage() {}
 
 func (x *Model) ProtoReflect() protoreflect.Message {
-	mi := &file_citypack_proto_msgTypes[23]
+	mi := &file_citypack_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2564,7 +2671,7 @@ func (x *Model) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Model.ProtoReflect.Descriptor instead.
 func (*Model) Descriptor() ([]byte, []int) {
-	return file_citypack_proto_rawDescGZIP(), []int{23}
+	return file_citypack_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *Model) GetLandmarkId() string {
@@ -2627,7 +2734,7 @@ type ModelPart struct {
 
 func (x *ModelPart) Reset() {
 	*x = ModelPart{}
-	mi := &file_citypack_proto_msgTypes[24]
+	mi := &file_citypack_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2639,7 +2746,7 @@ func (x *ModelPart) String() string {
 func (*ModelPart) ProtoMessage() {}
 
 func (x *ModelPart) ProtoReflect() protoreflect.Message {
-	mi := &file_citypack_proto_msgTypes[24]
+	mi := &file_citypack_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2652,7 +2759,7 @@ func (x *ModelPart) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ModelPart.ProtoReflect.Descriptor instead.
 func (*ModelPart) Descriptor() ([]byte, []int) {
-	return file_citypack_proto_rawDescGZIP(), []int{24}
+	return file_citypack_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ModelPart) GetAnchorX() int32 {
@@ -2729,7 +2836,7 @@ type BuildingRef struct {
 
 func (x *BuildingRef) Reset() {
 	*x = BuildingRef{}
-	mi := &file_citypack_proto_msgTypes[25]
+	mi := &file_citypack_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2741,7 +2848,7 @@ func (x *BuildingRef) String() string {
 func (*BuildingRef) ProtoMessage() {}
 
 func (x *BuildingRef) ProtoReflect() protoreflect.Message {
-	mi := &file_citypack_proto_msgTypes[25]
+	mi := &file_citypack_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2754,7 +2861,7 @@ func (x *BuildingRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildingRef.ProtoReflect.Descriptor instead.
 func (*BuildingRef) Descriptor() ([]byte, []int) {
-	return file_citypack_proto_rawDescGZIP(), []int{25}
+	return file_citypack_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *BuildingRef) GetChunkX() int32 {
@@ -2793,7 +2900,7 @@ type PlanPoly struct {
 
 func (x *PlanPoly) Reset() {
 	*x = PlanPoly{}
-	mi := &file_citypack_proto_msgTypes[26]
+	mi := &file_citypack_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2805,7 +2912,7 @@ func (x *PlanPoly) String() string {
 func (*PlanPoly) ProtoMessage() {}
 
 func (x *PlanPoly) ProtoReflect() protoreflect.Message {
-	mi := &file_citypack_proto_msgTypes[26]
+	mi := &file_citypack_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2818,7 +2925,7 @@ func (x *PlanPoly) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanPoly.ProtoReflect.Descriptor instead.
 func (*PlanPoly) Descriptor() ([]byte, []int) {
-	return file_citypack_proto_rawDescGZIP(), []int{26}
+	return file_citypack_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *PlanPoly) GetPoints() []int32 {
@@ -3047,7 +3154,14 @@ const file_citypack_proto_rawDesc = "" +
 	"\x06tunnel\x18\a \x01(\bR\x06tunnel\"/\n" +
 	"\bTramStop\x12\x12\n" +
 	"\x04edge\x18\x01 \x01(\rR\x04edge\x12\x0f\n" +
-	"\x03s_m\x18\x02 \x01(\x02R\x02sM\"1\n" +
+	"\x03s_m\x18\x02 \x01(\x02R\x02sM\";\n" +
+	"\vFerryRoutes\x12,\n" +
+	"\x06routes\x18\x01 \x03(\v2\x14.citypack.FerryRouteR\x06routes\"K\n" +
+	"\n" +
+	"FerryRoute\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x16\n" +
+	"\x06points\x18\x02 \x03(\x11R\x06points\x12\x11\n" +
+	"\x04z_dm\x18\x03 \x01(\x11R\x03zDm\"1\n" +
 	"\x06Models\x12'\n" +
 	"\x06models\x18\x01 \x03(\v2\x0f.citypack.ModelR\x06models\"\xfa\x01\n" +
 	"\x05Model\x12\x1f\n" +
@@ -3165,7 +3279,7 @@ func file_citypack_proto_rawDescGZIP() []byte {
 }
 
 var file_citypack_proto_enumTypes = make([]protoimpl.EnumInfo, 9)
-var file_citypack_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
+var file_citypack_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
 var file_citypack_proto_goTypes = []any{
 	(RoadClass)(0),      // 0: citypack.RoadClass
 	(WaterClass)(0),     // 1: citypack.WaterClass
@@ -3198,11 +3312,13 @@ var file_citypack_proto_goTypes = []any{
 	(*TramGraph)(nil),   // 28: citypack.TramGraph
 	(*TramEdge)(nil),    // 29: citypack.TramEdge
 	(*TramStop)(nil),    // 30: citypack.TramStop
-	(*Models)(nil),      // 31: citypack.Models
-	(*Model)(nil),       // 32: citypack.Model
-	(*ModelPart)(nil),   // 33: citypack.ModelPart
-	(*BuildingRef)(nil), // 34: citypack.BuildingRef
-	(*PlanPoly)(nil),    // 35: citypack.PlanPoly
+	(*FerryRoutes)(nil), // 31: citypack.FerryRoutes
+	(*FerryRoute)(nil),  // 32: citypack.FerryRoute
+	(*Models)(nil),      // 33: citypack.Models
+	(*Model)(nil),       // 34: citypack.Model
+	(*ModelPart)(nil),   // 35: citypack.ModelPart
+	(*BuildingRef)(nil), // 36: citypack.BuildingRef
+	(*PlanPoly)(nil),    // 37: citypack.PlanPoly
 }
 var file_citypack_proto_depIdxs = []int32{
 	10, // 0: citypack.Manifest.bounds:type_name -> citypack.Rect
@@ -3230,16 +3346,17 @@ var file_citypack_proto_depIdxs = []int32{
 	15, // 22: citypack.TramGraph.nodes:type_name -> citypack.Node
 	29, // 23: citypack.TramGraph.edges:type_name -> citypack.TramEdge
 	30, // 24: citypack.TramGraph.stops:type_name -> citypack.TramStop
-	32, // 25: citypack.Models.models:type_name -> citypack.Model
-	6,  // 26: citypack.Model.source:type_name -> citypack.ModelSource
-	33, // 27: citypack.Model.parts:type_name -> citypack.ModelPart
-	34, // 28: citypack.Model.replaces:type_name -> citypack.BuildingRef
-	35, // 29: citypack.Model.roof_plan:type_name -> citypack.PlanPoly
-	30, // [30:30] is the sub-list for method output_type
-	30, // [30:30] is the sub-list for method input_type
-	30, // [30:30] is the sub-list for extension type_name
-	30, // [30:30] is the sub-list for extension extendee
-	0,  // [0:30] is the sub-list for field type_name
+	32, // 25: citypack.FerryRoutes.routes:type_name -> citypack.FerryRoute
+	34, // 26: citypack.Models.models:type_name -> citypack.Model
+	6,  // 27: citypack.Model.source:type_name -> citypack.ModelSource
+	35, // 28: citypack.Model.parts:type_name -> citypack.ModelPart
+	36, // 29: citypack.Model.replaces:type_name -> citypack.BuildingRef
+	37, // 30: citypack.Model.roof_plan:type_name -> citypack.PlanPoly
+	31, // [31:31] is the sub-list for method output_type
+	31, // [31:31] is the sub-list for method input_type
+	31, // [31:31] is the sub-list for extension type_name
+	31, // [31:31] is the sub-list for extension extendee
+	0,  // [0:31] is the sub-list for field type_name
 }
 
 func init() { file_citypack_proto_init() }
@@ -3253,7 +3370,7 @@ func file_citypack_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_citypack_proto_rawDesc), len(file_citypack_proto_rawDesc)),
 			NumEnums:      9,
-			NumMessages:   27,
+			NumMessages:   29,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

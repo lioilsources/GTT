@@ -5790,27 +5790,29 @@ export class TuningTerrainPipeline {
   /** validate: road edge vs terrain */
   roadGapMaxM: number;
   /**
-   * road_gap_share 0.02: Istanbul (M9) 1.6 % on the steep Beyoğlu, Kuzguncuk and Üsküdar lanes (exaggeration 2 clamps them); Prague 0.4 %
+   * Prague 0.4 %; a city with steeper lanes loosens it in city.yaml validate_terrain (Istanbul)
    * validate: share of road edge samples allowed over road_gap_max_m
    */
   roadGapShare: number;
   /**
    * validate: |terrain − road profile| on kept carriageways (the car rides the terrain there)
    * max_m 1.2: Moscow courtyard service ramps (Novoslobodskaya, Taganka) reach 1.18 m; Prague max 0.87, NYC 0.42
-   * share 0.02, max_m 5.5: Istanbul (M9) 1.8 %, worst 5.05 m on Bedrettin Sokağı (Tepebaşı, a promoted one-way connector) and Portakal Yokuşu
+   * Istanbul loosens share and max_m in city.yaml validate_terrain
    */
   readonly roadStrip: TuningTerrainPipelineRoadStrip;
   /**
    * conform and validate: terrain within road width / 2 + margin_m never above the road + max_m
-   * share 0.01: Istanbul (M9) 0.87 %, the Harem shore road under the Selimiye bluff
+   * share: Istanbul loosens it in city.yaml validate_terrain (the Harem shore road under the Selimiye bluff)
    */
   readonly trench: TuningTerrainPipelineTrench;
-  /** a ground edge joined to a structure and this far above the terrain this long is a bridge */
+  /** a ground edge joined to a structure and this far above (buried_m: below) the terrain this long is a bridge */
   readonly elevatedFlag: TuningTerrainPipelineElevatedFlag;
   /** validate fails below water/road + this; below bridge.clear_* it warns */
   bridgeMinClearM: number;
   /** a ground edge over water this long in one stretch is an (unflagged) bridge */
   bridgeOverWaterM: number;
+  /** a bridge edge from the ground whose ground half crosses water is split at the bank, the ramp at least this long */
+  bridgeRampMinM: number;
   /** after grade_clamp: smooth the sawtooth on steep hills (then clamp again) */
   profileFairPasses: number;
   /** road strip samples that fit the grid nodes to the road profile */
@@ -5839,6 +5841,7 @@ export class TuningTerrainPipeline {
     this.elevatedFlag = new TuningTerrainPipelineElevatedFlag(r.sub('elevated_flag'));
     this.bridgeMinClearM = r.d('bridge_min_clear_m');
     this.bridgeOverWaterM = r.d('bridge_over_water_m');
+    this.bridgeRampMinM = r.d('bridge_ramp_min_m');
     this.profileFairPasses = r.i('profile_fair_passes');
     this.conformFit = new TuningTerrainPipelineConformFit(r.sub('conform_fit'));
     this.sun = new TuningTerrainPipelineSun(r.sub('sun'));
@@ -5866,6 +5869,7 @@ export class TuningTerrainPipeline {
       elevated_flag: this.elevatedFlag.toJson(),
       bridge_min_clear_m: this.bridgeMinClearM,
       bridge_over_water_m: this.bridgeOverWaterM,
+      bridge_ramp_min_m: this.bridgeRampMinM,
       profile_fair_passes: this.profileFairPasses,
       conform_fit: this.conformFit.toJson(),
       sun: this.sun.toJson(),
@@ -5908,7 +5912,7 @@ export class TuningTerrainPipelineProfileWindowM {
 /**
  * validate: |terrain − road profile| on kept carriageways (the car rides the terrain there)
  * max_m 1.2: Moscow courtyard service ramps (Novoslobodskaya, Taganka) reach 1.18 m; Prague max 0.87, NYC 0.42
- * share 0.02, max_m 5.5: Istanbul (M9) 1.8 %, worst 5.05 m on Bedrettin Sokağı (Tepebaşı, a promoted one-way connector) and Portakal Yokuşu
+ * Istanbul loosens share and max_m in city.yaml validate_terrain
  */
 export class TuningTerrainPipelineRoadStrip {
   tolM: number;
@@ -5948,7 +5952,7 @@ export class TuningTerrainPipelineRoadStrip {
 
 /**
  * conform and validate: terrain within road width / 2 + margin_m never above the road + max_m
- * share 0.01: Istanbul (M9) 0.87 %, the Harem shore road under the Selimiye bluff
+ * share: Istanbul loosens it in city.yaml validate_terrain (the Harem shore road under the Selimiye bluff)
  */
 export class TuningTerrainPipelineTrench {
   marginM: number;
@@ -5986,20 +5990,23 @@ export class TuningTerrainPipelineTrench {
   static readonly keys = ['margin_m', 'max_m', 'share'] as const;
 }
 
-/** a ground edge joined to a structure and this far above the terrain this long is a bridge */
+/** a ground edge joined to a structure and this far above (buried_m: below) the terrain this long is a bridge */
 export class TuningTerrainPipelineElevatedFlag {
   aboveM: number;
   runM: number;
+  buriedM: number;
 
   constructor(r: R) {
     this.aboveM = r.d('above_m');
     this.runM = r.d('run_m');
+    this.buriedM = r.d('buried_m');
   }
 
   toJson(): Record<string, unknown> {
     return {
       above_m: this.aboveM,
       run_m: this.runM,
+      buried_m: this.buriedM,
     };
   }
 
@@ -6010,12 +6017,14 @@ export class TuningTerrainPipelineElevatedFlag {
         return this.aboveM;
       case 'run_m':
         return this.runM;
+      case 'buried_m':
+        return this.buriedM;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['above_m', 'run_m'] as const;
+  static readonly keys = ['above_m', 'run_m', 'buried_m'] as const;
 }
 
 /** road strip samples that fit the grid nodes to the road profile */
@@ -6153,6 +6162,8 @@ export class TuningNature {
   readonly grip: TuningNatureGrip;
   readonly crownFade: TuningNatureCrownFade;
   readonly waterFall: TuningNatureWaterFall;
+  /** Ships as scenery on the ferry routes of ferries.pb (specs/nature.md v2 "Lodě"); no collisions. */
+  readonly ships: TuningNatureShips;
   /** citypack `nature` step (plan ch. 4); clients do not read these. */
   readonly pipeline: TuningNaturePipeline;
 
@@ -6166,6 +6177,7 @@ export class TuningNature {
     this.grip = new TuningNatureGrip(r.sub('grip'));
     this.crownFade = new TuningNatureCrownFade(r.sub('crown_fade'));
     this.waterFall = new TuningNatureWaterFall(r.sub('water_fall'));
+    this.ships = new TuningNatureShips(r.sub('ships'));
     this.pipeline = new TuningNaturePipeline(r.sub('pipeline'));
   }
 
@@ -6180,6 +6192,7 @@ export class TuningNature {
       grip: this.grip.toJson(),
       crown_fade: this.crownFade.toJson(),
       water_fall: this.waterFall.toJson(),
+      ships: this.ships.toJson(),
       pipeline: this.pipeline.toJson(),
     };
   }
@@ -6465,6 +6478,56 @@ export class TuningNatureWaterFall {
   static readonly keys = ['sink_s'] as const;
 }
 
+/** Ships as scenery on the ferry routes of ferries.pb (specs/nature.md v2 "Lodě"); no collisions. */
+export class TuningNatureShips {
+  /** the nearest ships to the car are drawn, the rest not */
+  maxVisible: number;
+  /** no ship farther than this from the car */
+  viewM: number;
+  /** along the route, there and back */
+  speedMps: number;
+  /** moored at each end of the route */
+  dwellS: number;
+  /** hull, game metres */
+  lengthM: number;
+  beamM: number;
+  /** superstructure, centred */
+  cabinLengthM: number;
+  cabinBeamM: number;
+  /** above the water (3D views) */
+  hullHeightM: number;
+  /** on top of the hull */
+  cabinHeightM: number;
+
+  constructor(r: R) {
+    this.maxVisible = r.i('max_visible');
+    this.viewM = r.d('view_m');
+    this.speedMps = r.d('speed_mps');
+    this.dwellS = r.d('dwell_s');
+    this.lengthM = r.d('length_m');
+    this.beamM = r.d('beam_m');
+    this.cabinLengthM = r.d('cabin_length_m');
+    this.cabinBeamM = r.d('cabin_beam_m');
+    this.hullHeightM = r.d('hull_height_m');
+    this.cabinHeightM = r.d('cabin_height_m');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      max_visible: this.maxVisible,
+      view_m: this.viewM,
+      speed_mps: this.speedMps,
+      dwell_s: this.dwellS,
+      length_m: this.lengthM,
+      beam_m: this.beamM,
+      cabin_length_m: this.cabinLengthM,
+      cabin_beam_m: this.cabinBeamM,
+      hull_height_m: this.hullHeightM,
+      cabin_height_m: this.cabinHeightM,
+    };
+  }
+}
+
 /** citypack `nature` step (plan ch. 4); clients do not read these. */
 export class TuningNaturePipeline {
   /** outline simplification (river widths kept) */
@@ -6494,6 +6557,8 @@ export class TuningNaturePipeline {
   treeRowStepM: number;
   /** no crown within this of a bridge, ramp or viaduct footprint (on the ground below) */
   deckTreeMarginM: number;
+  /** ferries.pb: route pieces inside the area shorter than this carry no ship */
+  ferryMinM: number;
 
   constructor(r: R) {
     this.simplifyM = r.d('simplify_m');
@@ -6512,6 +6577,7 @@ export class TuningNaturePipeline {
     this.treeMinSpacingM = r.d('tree_min_spacing_m');
     this.treeRowStepM = r.d('tree_row_step_m');
     this.deckTreeMarginM = r.d('deck_tree_margin_m');
+    this.ferryMinM = r.d('ferry_min_m');
   }
 
   toJson(): Record<string, unknown> {
@@ -6532,6 +6598,7 @@ export class TuningNaturePipeline {
       tree_min_spacing_m: this.treeMinSpacingM,
       tree_row_step_m: this.treeRowStepM,
       deck_tree_margin_m: this.deckTreeMarginM,
+      ferry_min_m: this.ferryMinM,
     };
   }
 }

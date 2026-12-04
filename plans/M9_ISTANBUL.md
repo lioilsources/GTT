@@ -72,7 +72,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | #437, #438, #444 | `pack-istanbul-ca5bc5502226`, validate projde |
+| 1 balíček | #437, #438, #444, opravy M9 kolo 2 | `pack-istanbul-39c85156409f`, validate projde |
 | 2 klienti | W #446, F #447, #467 | F přibaluje balíček, portréty, pohlednice a sprity aut |
 | 3 styl F | #437 (paleta) | vlastní efekt zatím ne |
 | 4 grafika | #443, #451, #464, #466 | portréty, textury, sprity aut, 25 pohlednic, 8 fotomíst, 3 suvenýry |
@@ -84,14 +84,22 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 10 3D památky | #448 | 5 modelů |
 | 11 trajekty | #452, #460, #461, #465 | specs/travel.md v2 |
 
-**Známé (k rozhodnutí nebo dalšímu kolu):**
-- Bosporský most je v Overture jedna 2,4km hrana z asijské země (vrstva 0) na evropskou estakádu
-  (vrstva 1): přejezd oběma směry drží, ale jízda u zábradlí ve 25 m/s z mostovky sjede
-  (`web/test/bridges.test.ts` `noRail`). Mostovka nad vodou má výšku podle `span` mezi portály
-  (HUD ~36 m n. m.), ne skutečných 64 m.
-- Nadjezd Haydarpaşa (strmá mostovka ve vrstvě 0 nad kolejištěm): do kopce ve 25 m/s skok 2,1 m.
-- `validate` má od Istanbulu širší tolerance terénu pro strmé uličky (`docs/citypack.md`).
-- Lodě jako kulisa po trasách trajektů (Prompts/03) zatím nejsou; trajekt je střih s kartou.
-- Pobřežní pás chráněného území (`land_use` protected) u přístavu Haydarpaşa a Yenikapı je
-  kreslený jako park.
+**Opraveno v kole 2 (2026-12-04, specs/terrain.md v5, nature.md v2, citypack.md v7):**
+- Bosporský most: nájezd z asijské země se u břehu rozdělí (nájezd 336 m + mostovka 2,1 km ve
+  vrstvě 1), nad úžinou už auto nejede ve vrstvě 0; pozemní polovina nájezdu ořezává budovy
+  (strojový půdorys pod nájezdem zastavil auto u zábradlí). `deck_height_m` je skutečná výška,
+  převýší se: mostovka nad úžinou 90 → 128 herních m (HUD 45 → 64 m; výš od asijského portálu
+  nepustí `bridge.max_grade`). Výjimka `noRail` v `web/test/bridges.test.ts` pryč.
+- Nadjezd Haydarpaşa: pozemní hrana k patě nadjezdu ležela 1–2,3 m pod terénem, který u paty
+  vlastnila o 10 m vyšší Tıbbiye Caddesi; `elevated_flag` ji teď (`buried_m`) dělá mostem, auto
+  jede po profilu. Výjimka `KNOWN` v testu pryč.
+- Pás chráněného území u Haydarpaşa a Yenikapı: mořská zóna (`protected` z víc než poloviny ve
+  vodě) už není zeleň.
+- Lodě po trasách trajektů: `ferries.pb` (54 tras), kulisa ve W a F (parita F-106, klientské PR po shared).
+- Tolerance terénu ve validate jsou per-city (`city.yaml` `validate_terrain`), `tuning.yaml` má
+  zase přísné výchozí hodnoty.
 
+**Známé:**
+- Ostatní balíčky (NYC, Praha, Tokio) s novým kódem lokálně projdou `validate` i všemi testy mostů
+  (70/70), ale nejsou znovu publikované: lodě (NYC 89, Tokio 17, Praha 5 linek v Overture)
+  a vyšší mostovka Brooklynského mostu (39 m skutečných) přibudou při jejich příštím buildu.

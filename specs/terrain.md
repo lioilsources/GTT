@@ -1,6 +1,6 @@
 # Terén – výšky, svahy a skoky
 
-**version: 4** · data P0 (citypack, shodná v obou klientech) · fyzika P1 (±5 %, scénáře
+**version: 5** · data P0 (citypack, shodná v obou klientech) · fyzika P1 (±5 %, scénáře
 `scenarios/terrain/`) · pohled shora s reliéfem P2 · plán `Prompts/02-METROPOLE_TERRAIN_PLAN.md`,
 pod-plán `plans/M5_TEREN_PRIRODA.md` · parita F-070 (svahy a skoky), F-071 (reliéf shora),
 F-074 (šikmý pohled, jen W)
@@ -28,7 +28,7 @@ Všechny výšky jsou **herní** (po převýšení a omezení sklonu), v decimet
 | `Ground` (voda) | `z_dm` | hladina |
 | `lod/{x}_{y}.pb` | hrubý terén 32 m + hmoty bloků, po 4 × 4 chuncích | jen šikmý pohled |
 
-Záruky dat (v2–v4, `citypack validate`):
+Záruky dat (v2–v5, `citypack validate`):
 - Terén řídí jen pozemní hrany (ne most, ne tunel, vrstva 0 na obou koncích). Pod mostem, nájezdem
   a v tunelu má terén vlastní tvar, auto tam jede po povrchu hrany (`groundZ` výše). Most, který
   Overture vede ve vrstvě 0 (Mánesův most), je pořád most.
@@ -39,6 +39,20 @@ Záruky dat (v2–v4, `citypack validate`):
   vedlejšími silnicemi na zemi, zůstává na konstrukci (vedlejší silnice stoupá, deska neklesá).
 - Pozemní hrana, která z uzlu mostu pokračuje ve vzduchu (nad terénem o víc než
   `elevated_flag.above_m` aspoň `run_m`), je most (v4; NYC West 38th Street).
+- `landmarks.yaml` `deck_height_m` je skutečná výška mostovky nad vodou v metrech; v herní výšce
+  se převýší jako terén (v5: Bosporský most 64 m → 128 m, HUD nad úžinou 64 m). Mez platí jen
+  tam, kam se mostovka dostane sklonem `terrain.bridge.max_grade` od portálu.
+- Nájezd (hrana z vrstvy 0 na konstrukci), jehož pozemní polovina vede přes vodu, je rozdělený
+  u břehu (první bod nad vodou, aspoň `terrain.pipeline.bridge_ramp_min_m` od pozemního uzlu):
+  krátký nájezd a mostovka na konstrukci u obou konců (v5: Bosporský most, Galatský most).
+  Klient tak nad vodou nikdy nejede ve vrstvě 0.
+- Pozemní polovina nájezdu (vrstva 0 podle pravidla `t < 0,5`) ořezává budovy jako pozemní
+  silnice (v5: strojově rozpoznaný půdorys pod asijským nájezdem Bosporského mostu).
+- Pozemní hrana, která do uzlu mostu vede pod conformovaným terénem (terén nad profilem o víc než
+  `elevated_flag.buried_m` aspoň `run_m`, typicky když se o buňky mřížky u paty dělí jiná silnice
+  v jiné výšce), je také most: auto jede po jejím profilu až k patě, ne po terénu, a na mostovku
+  nespadne (v5: Haydarpaşa Köprüsü, Tıbbiye Caddesi 13 m vedle a 10 m výš zvedala terén u paty
+  o 2,1 m).
 - Terén do poloviny šířky silnice + `trench.margin_m` (2 m) není nad silnicí víc než
   `trench.max_m` (0,3 m), kromě nejvýš `trench.share` vzorků, kde se o buňku mřížky dělí dvě
   silnice v různé výšce (v4).

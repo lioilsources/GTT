@@ -251,6 +251,7 @@ func Elevation(e *Env) error {
 		}
 	}
 	flagWaterBridges(g, wi, tp.BridgeOverWaterM)
+	splitWaterRamps(g, wi, tp.BridgeRampMinM)
 	in := terrain.Input{Ground: ground, Z0: z0, Water: wi.level}
 	for _, n := range g.Nodes {
 		in.Nodes = append(in.Nodes, geo.Pt{X: float64(n.X) / 10, Y: float64(n.Y) / 10})
@@ -259,7 +260,8 @@ func Elevation(e *Env) error {
 		te := terrain.Edge{From: int(ed.From), To: int(ed.To), Pts: EdgePts(ed), Class: gradeClass(ed),
 			LayerFrom: profileLayer(ed, ed.LayerFrom), LayerTo: profileLayer(ed, ed.LayerTo), HalfWidthM: float64(ed.WidthM) / 2, Bridge: ed.Bridge, Tunnel: ed.Tunnel, Kept: ed.Kept}
 		if ed.Bridge {
-			te.DeckM = decks[g.Names[ed.Name]]
+			// landmarks.yaml deck_height_m is real metres above the water: exaggerated like the terrain.
+			te.DeckM = decks[g.Names[ed.Name]] * tt.Exaggeration
 		}
 		// The pipeline keeps the first/last point equal to the node; trust the node position.
 		te.Pts[0], te.Pts[len(te.Pts)-1] = in.Nodes[ed.From], in.Nodes[ed.To]
@@ -307,7 +309,7 @@ func Elevation(e *Env) error {
 	tg := conform(res)
 	// A ground edge that leaves a deck in the air (its nodes went to another road below, NYC West
 	// 38th Street over the Lincoln Tunnel approach) becomes a bridge; profile and conform again.
-	if n := flagElevated(g, in.Edges, res, tg.Bilinear, tp.ElevatedFlag.AboveM, tp.ElevatedFlag.RunM); n > 0 {
+	if n := flagElevated(g, in.Edges, res, tg.Bilinear, tp.ElevatedFlag.AboveM, tp.ElevatedFlag.BuriedM, tp.ElevatedFlag.RunM); n > 0 {
 		slog.Info("elevation: unflagged deck ends flagged as bridges, profile and conform again", "edges", n)
 		res = terrain.Profile(in, params)
 		tg = conform(res)

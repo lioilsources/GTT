@@ -174,7 +174,14 @@ CREATE TABLE gsrc AS
       ELSE %[28]d END, %[39]s, ST_MakeValid(%[7]s) FROM read_parquet(%[29]s)
     WHERE (subtype IN ('park', 'cemetery', 'horticulture', 'managed', 'golf', 'protected')
         OR class IN ('recreation_ground', 'pitch', 'meadow', 'zoo', 'village_green'))
-      AND ST_GeometryType(geometry) IN ('POLYGON', 'MULTIPOLYGON');
+      AND ST_GeometryType(geometry) IN ('POLYGON', 'MULTIPOLYGON')
+      -- A protected area that is mostly water here is a marine or estuarine zone (Istanbul's
+      -- "Marmara Denizi ve Adalar Özel Çevre Koruma Bölgesi" along the whole shore): its strip
+      -- of quays and landfill (Haydarpaşa, Yenikapı) is no park.
+      AND CASE WHEN subtype = 'protected' THEN
+            coalesce(ST_Area(ST_Intersection(ST_Intersection(ST_MakeValid(%[7]s), (SELECT g FROM env)), (SELECT g FROM wall))), 0)
+              <= 0.5 * ST_Area(ST_Intersection(ST_MakeValid(%[7]s), (SELECT g FROM env)))
+          ELSE true END;
 DELETE FROM gsrc WHERE NOT ST_Intersects(g, (SELECT g FROM area));
 -- Big parks without inner surfaces take their wood from land_cover (ESA WorldCover).
 CREATE TABLE parks AS SELECT g FROM gsrc WHERE cls = %[28]d AND ST_Area(g) > %[30]f;

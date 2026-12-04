@@ -1,6 +1,6 @@
 # Citypack – formát balíčku města
 
-**version: 6** · P0 · schéma `tools/citypack/proto/citypack.proto` (`format_version` 1)
+**version: 7** · P0 · schéma `tools/citypack/proto/citypack.proto` (`format_version` 1)
 
 ## Účel
 Jeden balíček města, který čtou oba klienti. Staví ho `citypack` (Go), čte F (`world_engine`) i W.
@@ -35,6 +35,10 @@ R = 6 371 008,8 m), v souborech decimetry `sint32`. Ploché seznamy `x0, y0, x1,
   `Manifest.attribution` nese zdroj modelů.
 - Povrchy modelů (v6): `ModelPart.surfaces` (třída plochy CityGML na trojúhelník), role
   `ROLE_SLATE`, `Manifest.models_version` 2 (`specs/models.md` v2). Starší klient pole ignoruje.
+
+- Trajekty (v7): `ferries.pb` (`FerryRoutes`: jméno, lomená čára v dm, hladina `z_dm`), trasy
+  lodí jako kulisy (`specs/nature.md` v2 „Lodě“). Balíček bez souboru = žádné lodě; klient bez
+  podpory soubor ignoruje.
 
 ## Hraniční případy
 - Uzel s `border` = silnice opouští oblast, kreslí se uzavírka.

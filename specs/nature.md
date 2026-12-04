@@ -1,7 +1,7 @@
 # Voda a zeleň
 
-**version: 1** · data P0 (citypack) · povrchy, pád do vody P1 (±5 %, scénáře `scenarios/nature/`)
-· vzhled vody a korun P2 · plány `Prompts/03-METROPOLE_NATURE_PLAN.md` a
+**version: 2** · data P0 (citypack) · povrchy, pád do vody P1 (±5 %, scénáře `scenarios/nature/`)
+· vzhled vody, korun a lodí P2 · plány `Prompts/03-METROPOLE_NATURE_PLAN.md` a
 `Prompts/04-METROPOLE_FLOW_PLAN.md` (les průjezdný) · pod-plán `plans/M5_TEREN_PRIRODA.md` ·
 parita F-072 (voda a zeleň), F-073 (les a stromy, viz `specs/flow.md`)
 
@@ -40,6 +40,10 @@ Marmara), má v `city.yaml` `sea_from_land: true`: moře = oblast minus pobřež
 | `grass` (louka, hřiště) | žádné | `grass` | ano |
 | `sand` (pláž) | žádné | `sand` | ano |
 
+Chráněné území (`base/land_use` subtype `protected`) je zeleň, jen když v okolí oblasti
+(oblast + 1,5 km) nejvýš z poloviny leží ve vodě; jinak je to mořská nebo říční zóna (v2: Istanbul
+„Marmara Denizi ve Adalar Özel Çevre Koruma Bölgesi“ podél celého pobřeží) a její pruh nábřeží
+a navážek (Haydarpaşa, Yenikapı) parkem není.
 Rozdělení parku: voda > les > louka a hřiště > zbytek `parkland`. Park nad 5 ha bez vnitřních
 ploch se rozdělí podle `base/land_cover` (subtype `forest` souvisle nad 0,5 ha = `wood`).
 Ruční opravy v `content/cities/<id>/nature_overrides.geojson` mají přednost.
@@ -107,7 +111,28 @@ risografickým inkoustem, tokijský asfalt nechat (mimo rozsah). Nic se nemění
   odtahovku = akce `{op: "tow"}` modulu `economy` (`economy.tow_fee`, `specs/economy.md`). Z mola nebo nábřeží se dá sjet, žádná neviditelná zeď.
   Během Taxi směny a minihry se počítá jako zrušení jízdy podle pravidel dané hry.
 - Provoz a chodci: auta AI zůstávají na silnicích, chodci chodí parkem po cestách.
-- Lodě (N2, jen kulisa): nejvýš 6 viditelných, po trasách trajektů z dat; kde nejsou, nejsou.
+- Lodě (N2, jen kulisa, v2): viz „Lodě“ níže.
+
+## Lodě (v2, N2 V2, P2, oba klienti)
+Kulisa bez kolizí: lodě plují po trasách trajektů z dat; kde trasy nejsou, lodě nejsou.
+- **Data:** `ferries.pb` (`FerryRoutes`, `specs/citypack.md` v7): trajektové linky Overture
+  (`transportation/segment` subtype `water`) ořezané oblastí, kusy aspoň
+  `nature.pipeline.ferry_min_m`; linka zmapovaná dvakrát stejně jen jednou. `z_dm` = hladina pod
+  trasou. Starší balíček soubor nemá = žádné lodě.
+- **Pohyb:** jedna loď na trasu `i` (pořadí v souboru). `L` = délka trasy, `v` =
+  `nature.ships.speed_mps`, `w` = `dwell_s`, perioda `T = 2·(L/v + w)`, posun
+  `φ = frac(i · 0,618034) · T`, `τ = (t + φ) mod T` (t = herní čas světa v s):
+  `τ < w` → stojí na začátku (`s = 0`); `τ < w + L/v` → `s = v·(τ − w)`, příď po trase;
+  `τ < 2w + L/v` → stojí na konci (`s = L`); jinak `s = L − v·(τ − 2w − L/v)`, příď proti trase.
+  Kotvící loď drží příď posledního směru (na začátku proti trase).
+- **Výběr:** kreslí se nejvýš `nature.ships.max_visible` lodí nejblíž autu (do `view_m`), při
+  shodě nižší `i`.
+- **Vzhled:** trup = protáhlý šestiúhelník (špičatá příď i záď, rovné boky v prostřední polovině)
+  `length_m` × `beam_m`, `color.ship.hull`; paluba = trup zmenšený o 1 m dovnitř,
+  `color.ship.deck`; nástavba = obdélník `cabin_length_m` × `cabin_beam_m` uprostřed,
+  `color.ship.cabin`. Shora nad vodou a pobřežním pásem, pod mosty a budovami. V 3D pohledu
+  (šikmý pohled W, T4 F) trup vysoký `hull_height_m` nad hladinou `z_dm`, nástavba
+  `cabin_height_m` na něm. Žádný stín, žádná minimapa, bez noční varianty.
 
 ### Upřesnění N1 (klient W, F-072)
 - **Povrch:** bere se zelený kus (`Mesh` třídy PARK) pod středem auta v jeho chunku (kusy jsou ořezané
@@ -147,3 +172,5 @@ Testy W: `web/test/nature.test.ts`.
 - Strom na hranici chunku patří chunku svého kmene.
 - Spot v parku i u vody: `area_name` = park (menší plocha vyhrává).
 - Voda v tunelu (vrstva −1) ani pod mostem (+1) pád nespustí.
+- Trasa kratší než `2 · length_m` loď nemá (klient ji přeskočí); trasa přes pevninu (přístaviště
+  na molu) se kreslí, jak je – lodě jsou kulisa.

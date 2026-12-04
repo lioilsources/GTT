@@ -4,6 +4,8 @@ import (
 	"log/slog"
 	"math"
 
+	"google.golang.org/protobuf/proto"
+
 	"citypack/internal/geo"
 	"citypack/internal/pb"
 	"citypack/internal/terrain"
@@ -14,9 +16,12 @@ import (
 // (the conformed grid: what the car would ride) for at least runM without touching down (NYC
 // West 38th Street after deck 5535, whose nodes went to the Lincoln Tunnel approach below). Conform
 // then leaves the terrain below alone and clients ride its surface. A chain of such edges is
-// caught over a few rounds. It returns the number of edges flagged (in g and in the profile
+// caught over a few rounds. The same holds for a ground edge that reaches a deck buried more
+// than buriedM under the grid for runM (Haydarpaşa Köprüsü: Tıbbiye Caddesi 13 m away and 10 m
+// higher owns the grid at the foot of the overpass, the car rode the terrain 2.1 m above the deck
+// and dropped onto it). It returns the number of edges flagged (in g and in the profile
 // input); the caller reruns the profile so the bridge grade applies to them.
-func flagElevated(g *pb.Graph, edges []terrain.Edge, res terrain.Result, natural func(geo.Pt) float64, aboveM, runM float64) int {
+func flagElevated(g *pb.Graph, edges []terrain.Edge, res terrain.Result, natural func(geo.Pt) float64, aboveM, buriedM, runM float64) int {
 	if aboveM <= 0 || runM <= 0 {
 		return 0
 	}
@@ -43,8 +48,8 @@ func flagElevated(g *pb.Graph, edges []terrain.Edge, res terrain.Result, natural
 			if len(pts) < 2 {
 				continue
 			}
-			// airborne: how far the profile stays above the terrain from one end.
-			airborne := func(rev bool) float64 {
+			// airborne: how far the profile stays above the terrain from one end (buried: below it).
+			airborne := func(rev, buried bool) float64 {
 				run := 0.0
 				for k := 1; k < len(pts); k++ {
 					a, b, za, zb := pts[k-1], pts[k], zs[k-1], zs[k]
@@ -55,7 +60,11 @@ func flagElevated(g *pb.Graph, edges []terrain.Edge, res terrain.Result, natural
 					l := a.Dist(b)
 					for s := 0.0; s < l; s += 1 {
 						q := a.Add(b.Sub(a).Mul(s / l))
-						if za+(zb-za)*s/l-natural(q) <= aboveM {
+						d, lim := za+(zb-za)*s/l-natural(q), aboveM
+						if buried {
+							d, lim = -d, buriedM
+						}
+						if d <= lim {
 							return run
 						}
 						run += math.Min(1, l-s)
@@ -63,20 +72,20 @@ func flagElevated(g *pb.Graph, edges []terrain.Edge, res terrain.Result, natural
 				}
 				return run
 			}
-			best := 0.0
+			best, buried := 0.0, 0.0
 			if atDeck[ed.From] {
-				best = airborne(false)
+				best, buried = airborne(false, false), airborne(false, true)
 			}
 			if atDeck[ed.To] {
-				best = math.Max(best, airborne(true))
+				best, buried = math.Max(best, airborne(true, false)), math.Max(buried, airborne(true, true))
 			}
-			if best < runM {
+			if best < runM && buried < runM {
 				continue
 			}
 			ed.Bridge = true
 			edges[i].Bridge = true
 			changed++
-			slog.Info("elevation: deck continues on an unflagged edge, flagged as bridge", "edge", i, "name", g.Names[ed.Name], "airborne_m", int(best))
+			slog.Info("elevation: deck continues on an unflagged edge, flagged as bridge", "edge", i, "name", g.Names[ed.Name], "airborne_m", int(best), "buried_m", int(buried))
 		}
 		n += changed
 		if changed == 0 {
@@ -147,4 +156,94 @@ func flagWaterBridges(g *pb.Graph, wi *waterIndex, minRunM float64) int {
 		slog.Info("elevation: unflagged bridge over water", "edge", i, "name", g.Names[ed.Name], "over_water_m", int(best))
 	}
 	return n
+}
+
+// splitWaterRamps splits a bridge edge that climbs from the ground (layer 0) onto a structure
+// (layer ±1) when the ground half of it crosses water: clients put the first half of such an edge
+// on layer 0 (specs/citypack.md, layer at t), where the deck has no railing and the water under
+// it catches the car (the Bosphorus Bridge: one 2.4 km edge from the Asian bank, its Asian half
+// over the strait). A node at the bank (the first water sample, at least minRampM from the ground
+// node) cuts it into a ramp (0→±1) and a deck on the structure at both ends. The ramp keeps the
+// edge's index; the deck is appended, so earlier edge indices stay valid. It returns the number
+// of edges split.
+func splitWaterRamps(g *pb.Graph, wi *waterIndex, minRampM float64) int {
+	const step = 2.0
+	n := len(g.Edges)
+	split := 0
+	for i := 0; i < n; i++ {
+		ed := g.Edges[i]
+		if !ed.Bridge || ed.Tunnel || (ed.LayerFrom == 0) == (ed.LayerTo == 0) {
+			continue
+		}
+		pts := EdgePts(ed)
+		rev := ed.LayerFrom != 0 // walk from the ground end
+		if rev {
+			pts = reversed(pts)
+		}
+		total := geo.PolylineLength(pts)
+		// First water sample from the ground end.
+		wet, s := -1.0, 0.0
+		for k := 1; k < len(pts) && wet < 0; k++ {
+			l := pts[k].Dist(pts[k-1])
+			for t := 0.0; t < l; t += step {
+				q := pts[k-1].Add(pts[k].Sub(pts[k-1]).Mul(t / l))
+				if _, ok := wi.level(q); ok {
+					wet = s + t
+					break
+				}
+			}
+			s += l
+		}
+		if wet < 0 || wet >= total/2 {
+			continue
+		}
+		at := math.Max(wet, minRampM)
+		if at > total-minRampM {
+			continue
+		}
+		ramp, deck := cutPolyline(pts, at) // both from the ground end
+		q := ramp[len(ramp)-1]
+		g.Nodes = append(g.Nodes, &pb.Node{X: geo.DM(q.X), Y: geo.DM(q.Y)})
+		nn := uint32(len(g.Nodes) - 1)
+		d := proto.Clone(ed).(*pb.Edge) // the deck, appended
+		if !rev {
+			// ground From → nn (ramp, index i); nn → structure To (deck).
+			structure := ed.LayerTo
+			ed.Points, ed.To, ed.LayerTo = dmPoints(ramp), nn, structure
+			d.Points, d.From, d.LayerFrom = dmPoints(deck), nn, structure
+		} else {
+			// structure From → nn (deck); nn → ground To (ramp, index i).
+			structure := ed.LayerFrom
+			d.Points, d.To, d.LayerTo = dmPoints(reversed(deck)), nn, structure
+			ed.Points, ed.From, ed.LayerFrom = dmPoints(reversed(ramp)), nn, structure
+		}
+		g.Edges = append(g.Edges, d)
+		split++
+		slog.Info("elevation: bridge ramp split at the bank", "edge", i, "name", g.Names[ed.Name], "ramp_m", int(at), "edge_m", int(total))
+	}
+	return split
+}
+
+// cutPolyline cuts pts at distance at from its start; both halves include the cut point.
+func cutPolyline(pts []geo.Pt, at float64) ([]geo.Pt, []geo.Pt) {
+	s := 0.0
+	for k := 1; k < len(pts); k++ {
+		l := pts[k].Dist(pts[k-1])
+		if s+l >= at {
+			q := pts[k-1].Add(pts[k].Sub(pts[k-1]).Mul((at - s) / l))
+			a := append(append([]geo.Pt{}, pts[:k]...), q)
+			b := append([]geo.Pt{q}, pts[k:]...)
+			return a, b
+		}
+		s += l
+	}
+	return pts, []geo.Pt{pts[len(pts)-1], pts[len(pts)-1]}
+}
+
+func dmPoints(pts []geo.Pt) []int32 {
+	out := make([]int32, 0, 2*len(pts))
+	for _, p := range pts {
+		out = append(out, geo.DM(p.X), geo.DM(p.Y))
+	}
+	return out
 }

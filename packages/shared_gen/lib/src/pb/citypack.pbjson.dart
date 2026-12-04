@@ -795,6 +795,41 @@ const TramStop$json = {
 final $typed_data.Uint8List tramStopDescriptor = $convert.base64Decode(
     'CghUcmFtU3RvcBISCgRlZGdlGAEgASgNUgRlZGdlEg8KA3NfbRgCIAEoAlICc00=');
 
+@$core.Deprecated('Use ferryRoutesDescriptor instead')
+const FerryRoutes$json = {
+  '1': 'FerryRoutes',
+  '2': [
+    {
+      '1': 'routes',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.citypack.FerryRoute',
+      '10': 'routes'
+    },
+  ],
+};
+
+/// Descriptor for `FerryRoutes`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List ferryRoutesDescriptor = $convert.base64Decode(
+    'CgtGZXJyeVJvdXRlcxIsCgZyb3V0ZXMYASADKAsyFC5jaXR5cGFjay5GZXJyeVJvdXRlUgZyb3'
+    'V0ZXM=');
+
+@$core.Deprecated('Use ferryRouteDescriptor instead')
+const FerryRoute$json = {
+  '1': 'FerryRoute',
+  '2': [
+    {'1': 'name', '3': 1, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'points', '3': 2, '4': 3, '5': 17, '10': 'points'},
+    {'1': 'z_dm', '3': 3, '4': 1, '5': 17, '10': 'zDm'},
+  ],
+};
+
+/// Descriptor for `FerryRoute`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List ferryRouteDescriptor = $convert.base64Decode(
+    'CgpGZXJyeVJvdXRlEhIKBG5hbWUYASABKAlSBG5hbWUSFgoGcG9pbnRzGAIgAygRUgZwb2ludH'
+    'MSEQoEel9kbRgDIAEoEVIDekRt');
+
 @$core.Deprecated('Use modelsDescriptor instead')
 const Models$json = {
   '1': 'Models',

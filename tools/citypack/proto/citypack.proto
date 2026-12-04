@@ -293,6 +293,19 @@ message TramStop {
   float s_m = 2;  // distance from the edge's `from` end along its polyline
 }
 
+// ferries.pb (specs/nature.md v2 "Lodě", citypack v7): ferry routes from Overture water segments
+// (transportation subtype water) clipped to the playable area. Ships run along them as scenery.
+// A city without routes has an empty list; an older pack has no file (= no ships).
+message FerryRoutes {
+  repeated FerryRoute routes = 1;
+}
+
+message FerryRoute {
+  string name = 1;             // line name from Overture ("" = unnamed)
+  repeated sint32 points = 2;  // open polyline, dm
+  sint32 z_dm = 3;             // water level (game height) under the route
+}
+
 // models.pb (specs/models.md): shapes of hero landmarks. Additive: a pack without it still works,
 // collisions stay with the layer-0 footprints in the chunks. Heights are real metres (the client
 // applies the building display height); z is never exaggerated inside a part.
