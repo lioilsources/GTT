@@ -1,7 +1,7 @@
 # Skiny měst (paleta a risograf)
 
-**version: 2** · P1 kreslení světa · METROPOLE_PLAN kap. 12 („výrazná paleta na město“), style
-pack v `city.yaml` · parita F-039
+**version: 3** · P1 kreslení světa · METROPOLE_PLAN kap. 12 („výrazná paleta na město“), style
+pack v `city.yaml` · parita F-039 (paleta, risograf, v2), F-107 (textury povrchů, v3)
 
 ## Účel
 Každé město má vlastní vzhled. Ol1n vybral ze style boardu: New York = **A, plochý vektor**
@@ -30,7 +30,7 @@ nevzniká, protože barvy a čísla mají svá místa.
   stín kreslí); chodci mají svůj token. Ve stylu A jsou
   stíny modré, ne černé. Kde klient stín nekreslí, v1 nic nepřidává.
 - Přepnutí města (`specs/cities.md`) přestaví geometrii v nové paletě jako přepnutí den/noc.
-- Textury povrchů (`assets/cities/<city>/…`) přijdou později; zatím jen plné barvy.
+- Textury povrchů (v3) jen ztmavují barvu palety jemným vzorem, viz „Textury povrchů“ níže.
 
 ## Plochý vektor (v2, styl A)
 Verze 1 měnila jen barvy, a to na styl A nestačí: na style boardu ho dělají hlavně dlouhé
@@ -85,9 +85,50 @@ fyzické pixely, `dpr` = poměr pixelů zařízení):
 nesmí stáhnout snímkovou frekvenci pod 60 fps na referenčních telefonech; když klient neumí
 efekt kreslit jen pod vrstvou aut, smí ho kreslit přes celý svět bez HUD.
 
+## Textury povrchů (v3)
+Plné barvy zůstávají základem všech stylů (A, C, D, E, F); textura do nich jen přidá jemný vzor
+(spáry, kamínky, tašky), nikdy nemění odstín. Týká se **vozovky** (silnice, uličky, mostovky; ne
+tunelů, značení, zeber ani zátarasů), **chodníků** (pás chodníku podél silnic; pěší zóny a náměstí
+ve v3 ne) a **střech běžných budov** (ne památek, střešních plánů modelů ani modelů podle
+`specs/models.md`, ne pásu atiky). Platí shora i v šikmých pohledech (chase, kokpit), ve dne i v noci.
+- **Mapy detailu:** `assets/cities/<city>/surface/{road,sidewalk,roof}.png`, šedotónové 512²,
+  bezešvé. Vyrábí je `tools/art/surface_detail.py` z barevných textur města (`asphalt.png`,
+  `cobblestone.png`, `sidewalk*.png`, `roof*.png`): jas `lum` (viz Risograf), odchylka od
+  typického tónu `dev = |lum / medián(lum) − 1|`, `s = min(0,15 / průměr(dev), 0,5 / p95(dev))`,
+  `d = clamp(1 − s × dev, 0, 1)`, uloženo jako `d × 255`. Bílá = barva palety beze změny, tmavší =
+  spára, kamínek (i světlejší skvrna ztmaví, textura nikdy nezesvětluje); každá mapa ztmaví
+  v průměru nejvýš o 15 %, takže `k` znamená všude podobnou sílu.
+  Žádné nápisy ani značky (R10). Chybí-li soubor (`assets/index.json`), daný povrch má plnou barvu.
+- **Kombinace s paletou (násobení):** `c = barva × (1 − k × (1 − d))`, kde `barva` je výsledná
+  barva povrchu jako dosud (paleta města nebo noční, jitter budovy, `roofLight`, mokro) a
+  `k = surface.intensity.<road|sidewalk|roof>`, v noci `× surface.night_scale`. Textura tedy jen
+  ztmavuje, nejvýš o `k`; plocha s `d = 1` má přesně barvu palety. Risograf (Praha) se počítá až
+  z výsledku, jako z každé jiné barvy světa.
+- **Měřítko, souřadnice:** UV ve světě, ne na ploše: `u = x / tile`, `v = y / tile` v metrech
+  lokální projekce (y na sever), `tile = surface.<road|sidewalk|roof>_tile_m.<city>` (délka jedné
+  dlaždice textury). Bez natočení podél silnice, opakování `repeat`, proto bez švů mezi chunky,
+  hranami grafu i budovami. Shora s výškovým posunem (budovy, reliéf) se UV bere ze světové polohy
+  bodu (půdorys střechy), ne z promítnuté: textura drží na střeše.
+- **Filtrace a LOD:** mipmapy s lineární filtrací (trilineární), kde je klient má; jinak
+  lineární filtrace. V šikmých pohledech `k` dál od oka slábne: `k × (1 − smoothstep(
+  surface.fade_start_m, surface.fade_end_m, vzdálenost od oka))`, za `fade_end_m` plná barva
+  (proti moaré). Shora fade není.
+- **Počasí:** mokro (`specs/weather.md`) ztmaví barvu povrchu jako dosud a textura se násobí
+  na výsledek beze změny `k`; odlesky ve v3 nejsou. Mlha a déšť se kreslí nad tím jako dosud.
+- **Vypnutí:** `surface.enabled` (ladicí přepínač, změna se projeví bez restartu nebo při
+  příští přestavbě geometrie) a `surface.cities.<city>`; vypnuto = přesně obraz v2. Slabé
+  zařízení: klient smí mapy zmenšit na `surface.size_px` (256 = čtvrtina paměti a pásma) nebo
+  textury vypnout; výchozí hodnoty musí držet rozpočet níže.
+- **Výkon:** textury nepřidávají průchody přes celou obrazovku ani nové sítě na chunk, jen
+  vzorek textury ve fragmentu (nebo shader na stávajícím tahu). Na referenčních telefonech čas
+  snímku p99 nejvýš o 10 % horší než s `surface.enabled: false` a v rozpočtu 120 Hz (8,3 ms), kde
+  ho zařízení drželo bez textur; jinak se sníží `surface.size_px`.
+
 ## Hraniční případy
 - Noc: paleta, risograf, vržené stíny i zebry vypnuté, `color.world.night`.
 - Výkon: stíny a zebry přidají trojúhelníky, ne průchody; 60 fps na referenčních telefonech platí
   dál. Rozdělení budov na části (`building_part`) s `minHeight > 0` stín nevrhá.
 - Ladicí přepínač schématu ovládání (`settings.scheme`) skin nemění.
 - Neznámé město v tokenech: `color.world.day`, bez risografu, stínů a zeber.
+- Město bez `surface.cities.<city>` nebo bez map detailu: plné barvy (v2). Noc: textury zůstávají,
+  slabší o `surface.night_scale`. Tunel: střechy shora průsvitné jako dosud, bez textury.
