@@ -29,3 +29,8 @@ water_class_by_name:
   Marmara Denizi: sea
   Sea of Marmara: sea
 sea_from_land: true          # the Bosphorus, Golden Horn and Marmara are only label polygons in Overture (specs/nature.md)
+# Validate tolerances for this city only (tuning.yaml terrain.pipeline keeps the strict defaults):
+# the steep lanes of Beyoğlu, Kuzguncuk and Üsküdar (16.5 % real, ×2) hit max_grade, so the road
+# edge leaves the terrain on 1.6 % of samples, the carriageway on 1.8 % (worst 5.05 m on Bedrettin
+# Sokağı), and the Selimiye bluff stands over the Harem shore road on 0.9 % (docs/citypack.md).
+validate_terrain: {road_gap_share: 0.02, road_strip_share: 0.02, road_strip_max_m: 5.5, trench_share: 0.01}

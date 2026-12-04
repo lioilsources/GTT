@@ -184,6 +184,9 @@ abstract final class Tokens {
   static const int colorWaterSmall = 0xFF9CC8EE;
   static const int colorWaterShore = 0xFF86BDEA;
   static const int colorWaterLine = 0xFF2A5A8E;
+  static const int colorShipHull = 0xFFF2EFE8;
+  static const int colorShipDeck = 0xFFC8BCA6;
+  static const int colorShipCabin = 0xFF3A4A5E;
   static const int colorModelDayWall = 0xFFEBD6B0;
   static const int colorModelDayRoof = 0xFF8C4B3A;
   static const int colorModelDayCopper = 0xFF5FA083;

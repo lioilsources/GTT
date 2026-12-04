@@ -30,6 +30,7 @@ var pipeline = []step{
 	{"elevation", steps.Elevation},
 	{"zones", steps.Zones},
 	{"trams", steps.Trams},
+	{"ferries", steps.Ferries},
 	{"landmarks", steps.Landmarks},
 	{"models", steps.Models},
 	{"spots", steps.Spots},

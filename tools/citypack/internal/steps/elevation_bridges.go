@@ -4,6 +4,8 @@ import (
 	"log/slog"
 	"math"
 
+	"google.golang.org/protobuf/proto"
+
 	"citypack/internal/geo"
 	"citypack/internal/pb"
 	"citypack/internal/terrain"
@@ -147,4 +149,121 @@ func flagWaterBridges(g *pb.Graph, wi *waterIndex, minRunM float64) int {
 		slog.Info("elevation: unflagged bridge over water", "edge", i, "name", g.Names[ed.Name], "over_water_m", int(best))
 	}
 	return n
+}
+
+// splitWaterRamps splits a bridge edge that climbs from the ground (layer 0) onto a structure
+// (layer ±1) when the ground half of it crosses water: clients put the first half of such an edge
+// on layer 0 (specs/citypack.md, layer at t), where the deck has no railing and the water under
+// it catches the car (the Bosphorus Bridge: one 2.4 km edge from the Asian bank, its Asian half
+// over the strait). A node at the bank (the first water sample, at least minRampM from the ground
+// node) cuts it into a ramp (0→±1) and a deck on the structure at both ends. The ramp keeps the
+// edge's index; the deck is appended, so earlier edge indices stay valid. It returns the number
+// of edges split.
+func splitWaterRamps(g *pb.Graph, wi *waterIndex, minRampM float64) int {
+	const step = 2.0
+	n := len(g.Edges)
+	split := 0
+	for i := 0; i < n; i++ {
+		ed := g.Edges[i]
+		if !ed.Bridge || ed.Tunnel || (ed.LayerFrom == 0) == (ed.LayerTo == 0) {
+			continue
+		}
+		pts := EdgePts(ed)
+		rev := ed.LayerFrom != 0 // walk from the ground end
+		if rev {
+			pts = reversed(pts)
+		}
+		total := geo.PolylineLength(pts)
+		// First water sample from the ground end.
+		wet, s := -1.0, 0.0
+		for k := 1; k < len(pts) && wet < 0; k++ {
+			l := pts[k].Dist(pts[k-1])
+			for t := 0.0; t < l; t += step {
+				q := pts[k-1].Add(pts[k].Sub(pts[k-1]).Mul(t / l))
+				if _, ok := wi.level(q); ok {
+					wet = s + t
+					break
+				}
+			}
+			s += l
+		}
+		if wet < 0 || wet >= total/2 {
+			continue
+		}
+		at := math.Max(wet, minRampM)
+		if at > total-minRampM {
+			continue
+		}
+		ramp, deck := cutPolyline(pts, at) // both from the ground end
+		q := ramp[len(ramp)-1]
+		g.Nodes = append(g.Nodes, &pb.Node{X: geo.DM(q.X), Y: geo.DM(q.Y)})
+		nn := uint32(len(g.Nodes) - 1)
+		d := proto.Clone(ed).(*pb.Edge) // the deck, appended
+		if !rev {
+			// ground From → nn (ramp, index i); nn → structure To (deck).
+			structure := ed.LayerTo
+			ed.Points, ed.To, ed.LayerTo = dmPoints(ramp), nn, structure
+			d.Points, d.From, d.LayerFrom = dmPoints(deck), nn, structure
+		} else {
+			// structure From → nn (deck); nn → ground To (ramp, index i).
+			structure := ed.LayerFrom
+			d.Points, d.To, d.LayerTo = dmPoints(reversed(deck)), nn, structure
+			ed.Points, ed.From, ed.LayerFrom = dmPoints(reversed(ramp)), nn, structure
+		}
+		g.Edges = append(g.Edges, d)
+		split++
+		slog.Info("elevation: bridge ramp split at the bank", "edge", i, "name", g.Names[ed.Name], "ramp_m", int(at), "edge_m", int(total))
+	}
+	return split
+}
+
+// cutPolyline cuts pts at distance at from its start; both halves include the cut point.
+func cutPolyline(pts []geo.Pt, at float64) ([]geo.Pt, []geo.Pt) {
+	s := 0.0
+	for k := 1; k < len(pts); k++ {
+		l := pts[k].Dist(pts[k-1])
+		if s+l >= at {
+			q := pts[k-1].Add(pts[k].Sub(pts[k-1]).Mul((at - s) / l))
+			a := append(append([]geo.Pt{}, pts[:k]...), q)
+			b := append([]geo.Pt{q}, pts[k:]...)
+			return a, b
+		}
+		s += l
+	}
+	return pts, []geo.Pt{pts[len(pts)-1], pts[len(pts)-1]}
+}
+
+func dmPoints(pts []geo.Pt) []int32 {
+	out := make([]int32, 0, 2*len(pts))
+	for _, p := range pts {
+		out = append(out, geo.DM(p.X), geo.DM(p.Y))
+	}
+	return out
+}
+
+// structureFeet are the nodes where a ground road meets a structure (bridge, ramp, viaduct or
+// tunnel, also an Overture bridge on layer 0) on layer 0: conform anchors the terrain there to the
+// node height (terrain.ConformParams.Anchors).
+func structureFeet(in terrain.Input, res terrain.Result) []terrain.Anchor {
+	ground := make([]bool, len(in.Nodes))
+	structure := make([]bool, len(in.Nodes))
+	for _, te := range in.Edges {
+		if te.Bridge || te.Tunnel || te.LayerFrom != 0 || te.LayerTo != 0 {
+			if te.LayerFrom == 0 {
+				structure[te.From] = true
+			}
+			if te.LayerTo == 0 {
+				structure[te.To] = true
+			}
+			continue
+		}
+		ground[te.From], ground[te.To] = true, true
+	}
+	var out []terrain.Anchor
+	for i := range in.Nodes {
+		if ground[i] && structure[i] {
+			out = append(out, terrain.Anchor{P: in.Nodes[i], Z: res.NodeZ[i]})
+		}
+	}
+	return out
 }

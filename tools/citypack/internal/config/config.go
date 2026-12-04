@@ -4,6 +4,7 @@ package config
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 
@@ -44,11 +45,22 @@ type City struct {
 	// Marmara are only labels, `physical`). Sea pieces take the name of the nearest named feature.
 	SeaFromLand bool               `yaml:"sea_from_land"`
 	WaterLevelM map[string]float64 `yaml:"water_level_m"` // real water level by name, over the bank estimate (tidal rivers in a surface model)
+	// ValidateTerrain loosens validate's terrain tolerances (tuning.yaml terrain.pipeline) for this
+	// city only; a value below the tuning one is ignored (Istanbul's steep lanes, docs/citypack.md).
+	ValidateTerrain *ValidateTerrain `yaml:"validate_terrain"`
 	Dir         string             `yaml:"-"`
 	AreaRing    [][2]float64       `yaml:"-"` // lon, lat
 }
 
 // TreeInventory is a city tree census read as CSV (specs/nature.md, trees step 1).
+// ValidateTerrain holds per-city terrain tolerances of `validate` (0 = the tuning value).
+type ValidateTerrain struct {
+	RoadGapShare   float64 `yaml:"road_gap_share"`
+	RoadStripShare float64 `yaml:"road_strip_share"`
+	RoadStripMaxM  float64 `yaml:"road_strip_max_m"`
+	TrenchShare    float64 `yaml:"trench_share"`
+}
+
 type TreeInventory struct {
 	URL         string  `yaml:"url"` // Socrata-style CSV endpoint; the area bbox is appended to $where
 	Where       string  `yaml:"where"`
@@ -260,6 +272,7 @@ type TerrainTuning struct {
 		ZTolM             float64 `yaml:"z_tolerance_m"`
 		RoadGapMaxM       float64 `yaml:"road_gap_max_m"`
 		RoadGapShare      float64 `yaml:"road_gap_share"`
+		BridgeRampMinM    float64 `yaml:"bridge_ramp_min_m"`
 		BridgeMinClearM   float64 `yaml:"bridge_min_clear_m"`
 		BridgeOverWaterM  float64 `yaml:"bridge_over_water_m"`
 		ShadeStrength     float64 `yaml:"shade_strength"`
@@ -329,6 +342,7 @@ type NatureTuning struct {
 		TreeMinSpacingM  float64   `yaml:"tree_min_spacing_m"`
 		TreeRowStepM     float64   `yaml:"tree_row_step_m"`
 		DeckTreeMarginM  float64   `yaml:"deck_tree_margin_m"`
+		FerryMinM        float64   `yaml:"ferry_min_m"`
 	} `yaml:"pipeline"`
 }
 
@@ -360,7 +374,7 @@ func (t *Tuning) check() error {
 		"terrain.pipeline.profile_window_m.coarse": tp.ProfileWindowM.Coarse, "terrain.pipeline.elevated_m": tp.ElevatedM,
 		"terrain.pipeline.underwater_m": tp.UnderwaterM, "terrain.pipeline.grade_tolerance_m": tp.GradeTolM,
 		"terrain.pipeline.grade_passes": float64(tp.GradePasses), "terrain.pipeline.z_tolerance_m": tp.ZTolM,
-		"terrain.pipeline.road_gap_max_m": tp.RoadGapMaxM, "terrain.pipeline.road_gap_share": tp.RoadGapShare,
+		"terrain.pipeline.road_gap_max_m": tp.RoadGapMaxM, "terrain.pipeline.bridge_ramp_min_m": tp.BridgeRampMinM, "terrain.pipeline.road_gap_share": tp.RoadGapShare,
 		"terrain.pipeline.bridge_min_clear_m": tp.BridgeMinClearM, "terrain.pipeline.bridge_over_water_m": tp.BridgeOverWaterM,
 		"terrain.pipeline.shade_strength": tp.ShadeStrength, "terrain.pipeline.profile_fair_passes": float64(tp.ProfileFairPasses), "terrain.pipeline.conform_fit.step_m": tp.ConformFit.StepM,
 		"terrain.pipeline.road_strip.tol_m": tp.RoadStrip.TolM, "terrain.pipeline.road_strip.share": tp.RoadStrip.Share,
@@ -378,7 +392,7 @@ func (t *Tuning) check() error {
 		"nature.pipeline.named_water_ha": np.NamedWaterHa, "nature.pipeline.area_name_water_m": np.AreaNameWaterM,
 		"nature.pipeline.area_name_park_m": np.AreaNameParkM, "nature.pipeline.big_park_ha": np.BigParkHa,
 		"nature.pipeline.wood_cover_ha": np.WoodCoverHa, "nature.pipeline.street_tree_snap_m": np.StreetTreeSnapM,
-		"nature.pipeline.tree_min_spacing_m": np.TreeMinSpacingM, "nature.pipeline.tree_row_step_m": np.TreeRowStepM, "nature.pipeline.deck_tree_margin_m": np.DeckTreeMarginM,
+		"nature.pipeline.tree_min_spacing_m": np.TreeMinSpacingM, "nature.pipeline.tree_row_step_m": np.TreeRowStepM, "nature.pipeline.deck_tree_margin_m": np.DeckTreeMarginM, "nature.pipeline.ferry_min_m": np.FerryMinM,
 		"flow.gap_close_m": t.Flow.GapCloseM,
 		"models.max_tris":  float64(t.Models.MaxTris), "models.max_tris_exception": float64(t.Models.MaxTrisException),
 		"models.city_max_tris": float64(t.Models.CityMaxTris), "models.city_max_bytes": float64(t.Models.CityMaxBytes),
@@ -430,8 +444,9 @@ type Landmark struct {
 	Blurb      string  `yaml:"blurb"`
 	// Kind "plaza" marks an open space (Times Square) with no building to match.
 	Kind string `yaml:"kind"`
-	// DeckHeightM is the deck height above water of an iconic bridge (specs/terrain.md pins);
-	// it applies to bridge edges named like the landmark.
+	// DeckHeightM is the deck height above water of an iconic bridge in real metres (specs/terrain.md
+	// pins; the elevation step exaggerates it like the terrain); it applies to bridge edges named
+	// like the landmark.
 	DeckHeightM float64 `yaml:"deck_height_m"`
 	// DeckName is the road name of the bridge edges when it differs from the landmark name
 	// (Istanbul: the Bosphorus Bridge is "15 Temmuz Şehitler Köprüsü" in Overture).
@@ -483,6 +498,13 @@ func Load(contentDir, cityID string) (*Content, error) {
 	}
 	if err := c.Tuning.check(); err != nil {
 		return nil, err
+	}
+	if v := c.City.ValidateTerrain; v != nil {
+		tp := &c.Tuning.Terrain.Pipeline
+		tp.RoadGapShare = math.Max(tp.RoadGapShare, v.RoadGapShare)
+		tp.RoadStrip.Share = math.Max(tp.RoadStrip.Share, v.RoadStripShare)
+		tp.RoadStrip.MaxM = math.Max(tp.RoadStrip.MaxM, v.RoadStripMaxM)
+		tp.Trench.Share = math.Max(tp.Trench.Share, v.TrenchShare)
 	}
 	var lm struct {
 		Landmarks []Landmark `yaml:"landmarks"`

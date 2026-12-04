@@ -51,3 +51,26 @@ func TestConformKeptWinsSharedNode(t *testing.T) {
 		t.Fatalf("shared node = %.1f, want the kept road's 5", z)
 	}
 }
+
+// A structure foot anchors the grid nodes around it before any road: a kept road 10 m higher
+// right next to it no longer lifts the terrain over the foot (Haydarpaşa Köprüsü).
+func TestConformAnchorBeatsNearRoad(t *testing.T) {
+	scene := func(anchors []Anchor) *Raster {
+		out := NewRaster(-32, -32, 8, 9, 9)
+		low := Road{A: geo.Pt{X: -32, Y: 0}, B: geo.Pt{X: 0, Y: 0}, ZA: 11, ZB: 11, HalfWidthM: 7, StripM: 5, Kept: true, Edge: 0}
+		high := Road{A: geo.Pt{X: -32, Y: 13}, B: geo.Pt{X: 32, Y: 13}, ZA: 21, ZB: 21, HalfWidthM: 7, StripM: 5, Kept: true, Edge: 1}
+		Conform(out, func(geo.Pt) float64 { return 15 }, func(geo.Pt) (float64, bool) { return 0, false }, []Road{low, high},
+			ConformParams{SupportM: 8 * math.Sqrt2, BlendM: 24, UnderwaterM: 3, Anchors: anchors})
+		return out
+	}
+	foot := geo.Pt{X: 0, Y: 0}
+	if z := scene(nil).Bilinear(geo.Pt{X: -2, Y: 2}); z < 12 {
+		t.Fatalf("without the anchor the high road should lift the foot, got %.2f", z)
+	}
+	out := scene([]Anchor{{P: foot, Z: 11}})
+	for _, p := range []geo.Pt{{X: 0, Y: 0}, {X: -2, Y: 2}, {X: -4, Y: 1}} {
+		if z := out.Bilinear(p); math.Abs(z-11) > 1e-6 {
+			t.Fatalf("terrain at (%.0f, %.0f) = %.2f, want the foot's 11", p.X, p.Y, z)
+		}
+	}
+}

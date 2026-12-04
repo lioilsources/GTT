@@ -2503,6 +2503,134 @@ class TramStop extends $pb.GeneratedMessage {
   void clearSM() => $_clearField(2);
 }
 
+/// ferries.pb (specs/nature.md v2 "Lodě", citypack v7): ferry routes from Overture water segments
+/// (transportation subtype water) clipped to the playable area. Ships run along them as scenery.
+/// A city without routes has an empty list; an older pack has no file (= no ships).
+class FerryRoutes extends $pb.GeneratedMessage {
+  factory FerryRoutes({
+    $core.Iterable<FerryRoute>? routes,
+  }) {
+    final result = FerryRoutes._();
+    if (routes != null) result.routes.addAll(routes);
+    return result;
+  }
+
+  FerryRoutes._();
+
+  factory FerryRoutes.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      FerryRoutes()..mergeFromBuffer(data, registry);
+  factory FerryRoutes.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      FerryRoutes()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'FerryRoutes',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'citypack'),
+      createEmptyInstance: FerryRoutes.$_createMessage)
+    ..pPM<FerryRoute>(1, _omitFieldNames ? '' : 'routes',
+        subBuilder: FerryRoute.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FerryRoutes clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FerryRoutes copyWith(void Function(FerryRoutes) updates) =>
+      super.copyWith((message) => updates(message as FerryRoutes))
+          as FerryRoutes;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use FerryRoutes() / FerryRoutes.new instead')
+  static FerryRoutes create() => FerryRoutes._();
+  static $pb.GeneratedMessage $_createMessage() => FerryRoutes._();
+  @$core.override
+  FerryRoutes createEmptyInstance() => FerryRoutes._();
+  @$core.pragma('dart2js:noInline')
+  static FerryRoutes getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FerryRoutes>(
+          FerryRoutes.$_createMessage);
+  static FerryRoutes? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<FerryRoute> get routes => $_getList(0);
+}
+
+class FerryRoute extends $pb.GeneratedMessage {
+  factory FerryRoute({
+    $core.String? name,
+    $core.Iterable<$core.int>? points,
+    $core.int? zDm,
+  }) {
+    final result = FerryRoute._();
+    if (name != null) result.name = name;
+    if (points != null) result.points.addAll(points);
+    if (zDm != null) result.zDm = zDm;
+    return result;
+  }
+
+  FerryRoute._();
+
+  factory FerryRoute.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      FerryRoute()..mergeFromBuffer(data, registry);
+  factory FerryRoute.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      FerryRoute()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'FerryRoute',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'citypack'),
+      createEmptyInstance: FerryRoute.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'name')
+    ..p<$core.int>(2, _omitFieldNames ? '' : 'points', $pb.PbFieldType.KS3)
+    ..aI(3, _omitFieldNames ? '' : 'zDm', fieldType: $pb.PbFieldType.OS3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FerryRoute clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FerryRoute copyWith(void Function(FerryRoute) updates) =>
+      super.copyWith((message) => updates(message as FerryRoute)) as FerryRoute;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use FerryRoute() / FerryRoute.new instead')
+  static FerryRoute create() => FerryRoute._();
+  static $pb.GeneratedMessage $_createMessage() => FerryRoute._();
+  @$core.override
+  FerryRoute createEmptyInstance() => FerryRoute._();
+  @$core.pragma('dart2js:noInline')
+  static FerryRoute getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<FerryRoute>(FerryRoute.$_createMessage);
+  static FerryRoute? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get name => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set name($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasName() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearName() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<$core.int> get points => $_getList(1);
+
+  @$pb.TagNumber(3)
+  $core.int get zDm => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set zDm($core.int value) => $_setSignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasZDm() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearZDm() => $_clearField(3);
+}
+
 /// models.pb (specs/models.md): shapes of hero landmarks. Additive: a pack without it still works,
 /// collisions stay with the layer-0 footprints in the chunks. Heights are real metres (the client
 /// applies the building display height); z is never exaggerated inside a part.

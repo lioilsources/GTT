@@ -55,7 +55,8 @@ func Landmarks(e *Env) error {
 
 // Spots snaps curated points and the start onto the nearest kept edge (METROPOLE_PLAN 5.3 step 7).
 func Spots(e *Env) error {
-	g, err := e.LoadGraph()
+	// The graph the pack ships (elevation may split bridge edges): Spot.edge indexes it.
+	g, err := e.LoadPackGraph()
 	if err != nil {
 		return err
 	}
@@ -437,6 +438,11 @@ func Pack(e *Env) error {
 		}
 		totalBytes += n
 	}
+	n, err = e.packFerries(chunks, cm)
+	if err != nil {
+		return err
+	}
+	totalBytes += n
 	for _, name := range []string{"landmarks.pb", "spots.pb", "trams.pb"} {
 		b, err := os.ReadFile(e.W(name))
 		if err != nil {
@@ -641,4 +647,66 @@ func (e *Env) packModels(chunks map[[2]int]*pb.Chunk, man *pb.Manifest, g *pb.Gr
 	}
 	man.ModelsVersion = ModelsVersion
 	return writePBSize(out, ms)
+}
+
+// packFerries writes ferries.pb (specs/nature.md v2): the routes of the ferries step with the water
+// level under each route (the water mesh under its middle vertex, else the lowest water level of
+// the pack, else 0).
+func (e *Env) packFerries(chunks map[[2]int]*pb.Chunk, cm float64) (int, error) {
+	b, err := os.ReadFile(e.W("ferries.pb"))
+	if err != nil {
+		return 0, err
+	}
+	fr := &pb.FerryRoutes{}
+	if err := proto.Unmarshal(b, fr); err != nil {
+		return 0, err
+	}
+	lowest, any := int32(0), false
+	for _, c := range chunks {
+		for _, m := range c.Ground {
+			if m.Kind == pb.GroundKind_WATER && (!any || m.ZDm < lowest) {
+				lowest, any = m.ZDm, true
+			}
+		}
+	}
+	for _, r := range fr.Routes {
+		r.ZDm = lowest
+		k := len(r.Points) / 4 * 2
+		x, y := float64(r.Points[k])/10, float64(r.Points[k+1])/10
+		if z, ok := waterZAt(chunks[[2]int{int(math.Floor(x / cm)), int(math.Floor(y / cm))}], x, y); ok {
+			r.ZDm = z
+		}
+	}
+	b, err = proto.Marshal(fr)
+	if err != nil {
+		return 0, err
+	}
+	slog.Info("pack: ferries", "routes", len(fr.Routes))
+	return writeGz(filepath.Join(e.Out, "ferries.pb"), b)
+}
+
+// waterZAt is the level of the water mesh of chunk c that contains (x, y) in metres.
+func waterZAt(c *pb.Chunk, x, y float64) (int32, bool) {
+	if c == nil {
+		return 0, false
+	}
+	for _, m := range c.Ground {
+		if m.Kind != pb.GroundKind_WATER {
+			continue
+		}
+		v := m.Vertices
+		for t := 0; t+2 < len(m.Indices); t += 3 {
+			a, b, d := m.Indices[t], m.Indices[t+1], m.Indices[t+2]
+			ax, ay := float64(v[2*a])/10, float64(v[2*a+1])/10
+			bx, by := float64(v[2*b])/10, float64(v[2*b+1])/10
+			dx, dy := float64(v[2*d])/10, float64(v[2*d+1])/10
+			s1 := (bx-ax)*(y-ay) - (by-ay)*(x-ax)
+			s2 := (dx-bx)*(y-by) - (dy-by)*(x-bx)
+			s3 := (ax-dx)*(y-dy) - (ay-dy)*(x-dx)
+			if (s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0) {
+				return m.ZDm, true
+			}
+		}
+	}
+	return 0, false
 }

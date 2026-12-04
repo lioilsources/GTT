@@ -16,7 +16,7 @@ Cache nesleduje změny konfigurace: po úpravě `city.yaml`, `tuning.yaml` (ší
 |---|---|---|
 | `fetch` | Overture release → `raw/<vrstva>.parquet` | Z STAC indexu releasu (`collections.parquet`) vybere jen soubory, které protínají bbox oblasti. Midtown: ~5 min místo ~9 min na samotné budovy. |
 | `roads` | segmenty + konektory → `graph.pb` | Rozdělí segmenty v konektorech, ořízne hranicí oblasti (konec = uzavírka), zahodí slepé mosty/tunely, nechá největší komponentu, vyznačí ponechané silnice (`road_keep_classes`, `road_keep_names`) a doplní nejkratší spojky: nejdřív bez ohledu na směr, pak po směru jízdy tam i zpět, aby se z každé ponechané silnice dalo dojet k ostatním i s jednosměrkami (silnice ven z oblasti bez cesty zpět zůstanou). Ostatní silnice jsou uličky. |
-| `widen` | budovy − koridory silnic | Šířka = pruhy × `lane_width_m` + 2 × `sidewalk_width_m`, uličky 1,5 × pruh. Jen silnice ve vrstvě 0 (tunely vedou pod budovami, estakády nad nimi). |
+| `widen` | budovy − koridory silnic | Šířka = pruhy × `lane_width_m` + 2 × `sidewalk_width_m`, uličky 1,5 × pruh. Jen silnice ve vrstvě 0 a pozemní polovina nájezdů (klient ji jede ve vrstvě 0; tunely vedou pod budovami, estakády nad nimi). |
 | `buildings` | → `buildings.jsonl` | Výška: `height` → `num_floors` × 3,2 → `default_height_m`. Zjednodušení 1,5 m, sloučení sousedů ve stejném výškovém pásmu (DBSCAN 0,5 m). Památky a části budov (`building_part`) se neslučují; části památky se přeškálují na ruční výšku. |
 | `ground` | voda, parky, náměstí, kolejiště → `ground.jsonl` | Sjednocení po druhu, ořez oblastí a mřížkou chunků. |
 | `alleys` | uličky + budovy → `alleys.json`, `alley_probes.csv` | FL0 (`specs/flow.md`): ulička užší než `flow.gap_close_m` je `micro_only` (jen mikro vozidla) a dostane na oba konce sloupky (`Chunk.barriers`). |
@@ -25,6 +25,7 @@ Cache nesleduje změny konfigurace: po úpravě `city.yaml`, `tuning.yaml` (ší
 | `elevation` | DEM → `elevation.json`, `graph_z.pb`, `terrain.bin` | T0 (`specs/terrain.md`): dem → clean → profile → pins → exaggerate → grade_clamp → conform → shade, viz níže. Bez `elevation_sources` zůstane balíček plochý. |
 | `zones` | pěší segmenty a náměstí − koridory silnic → `zones_ground.jsonl`, `zones_barriers.jsonl` | Pěší zóny a sloupky (`specs/zones.md`): pásy `zones.street_width_m` kolem segmentů `pedestrian` a pěší náměstí, které protínají, bez koridorů silnic (+ `zones.gap_margin_m`). Hranice zóny bez hranice oblasti = zábrana (`Chunk.barriers`). |
 | `trams` | segmenty `rail`/`tram` → `trams.pb` | Koleje jako vlastní obousměrný graf (rozdělení v konektorech, ořez oblastí, největší komponenta, bez slepých vleček kratších než `trams.min_track_m`). Zastávky se generují po úsecích mezi výhybkami (`specs/trams.md`). Město bez tramvají má prázdný graf. |
+| `ferries` | segmenty `water` → `ferries.pb` | Trajektové linky ořezané oblastí, kusy aspoň `nature.pipeline.ferry_min_m`; `pack` doplní hladinu pod trasou. Trasy lodí jako kulisy (`specs/nature.md` v2 „Lodě“); bez linek prázdný seznam. Istanbul 54 tras. |
 | `landmarks`, `spots` | YAML → `landmarks.pb`, `spots.pb` | Památka = nejbližší budova do 40 m od bodu (nebo `overture_id`). Spoty se přichytí na nejbližší ponechanou silnici. |
 | `models` | `models.yaml` + CityGML v `raw/models/` → `models.pb` | M7 (`specs/models.md`): budovy zdroje ve výběru památky, převod souřadnic polynomem proloženým PROJ, čištění, rozpočet trojúhelníků, části s patou na terénu, střešní plán, náhled `preview/models/<id>.png`. `pack` doplní `replaces` a atribuci, `validate` hlídá rozpočty a patu. Mosty (v3) z IPR „Mosty 3D“ (`raw/models/mosty_shp/`, `models.yaml` `bridges`); `pack` ořízne most o silnice pod ním. Tokio (v5) z PLATEAU, souřadnice JGD2011 zeměpisné bez PROJ, jen LOD2. New York (v6) z NYC OTI 3-D Building Model, EPSG:2263, výšky ze stop na metry, `drop`. Moskva (v7) ručně: `source: manual`, parametrické tvary z `models.yaml`, půdorysy `from` ze surových vrstev Overture, bez souborů v `raw/models/`. Bez `models.yaml` krok nic nedělá. |
 | `pack` | → `app/assets/cities/<city>/` | `manifest.pb`, `graph.pb`, `chunks/{x}_{y}.pb`, `landmarks.pb`, `spots.pb`; vše gzip protobuf, souřadnice v decimetrech. Střechy a země předtriangulované (earcut). Deterministický: kanonické prstence, úplné řazení, bez času buildu – stejný vstup dá stejné bajty. |
@@ -82,6 +83,14 @@ MountainsSimulator/terrain-fetch (`internal/dem/`).
   označil až krok `elevation`, `pack` vypustí.
 - Hrana nad vodou aspoň `bridge_over_water_m` v kuse, napojená na obou koncích, je most i bez
   příznaku (NYC: 2 hrany); slepá hrana nad vodou (molo) zůstane silnicí.
+- Nájezd z vrstvy 0, jehož pozemní polovina vede přes vodu, se rozdělí u břehu (první bod nad
+  vodou, aspoň `bridge_ramp_min_m` od pozemního uzlu): nájezd drží index hrany, mostovka 1→1 se
+  přidá na konec grafu (spoty se proto přichytávají na `graph_z.pb`). Bosporský most (2,4 km
+  z asijské země na evropskou estakádu: asijská polovina nad úžinou ve vrstvě 0, bez zábradlí)
+  a Galatský most.
+- `deck_height_m` je skutečná výška nad vodou, převýší se jako terén.
+- Pata konstrukce (pozemní silnice + most, nájezd nebo tunel ve vrstvě 0) drží v conform výšku
+  uzlu do úhlopříčky buňky před všemi silnicemi (`ConformParams.Anchors`; Haydarpaşa Köprüsü).
 
 Zdroje: NYC AWS Terrain Tiles (USGS 3DEP, veřejné dílo; NYC 1 ft DEM má neověřenou licenci).
 Praha zatím také AWS Terrain Tiles (EU-DEM/SRTM, ~25 m, povrchový model): ČÚZK DMR 4G i 5G jsou
@@ -379,11 +388,19 @@ výsev), balíček 7,4 MB (chunky 4,4 MB). Build s fetch ~10 min.
 - **Jména:** `name_langs: [tr, en]` (turecky latinkou; jména arabským písmem padají).
 - **Terén:** AWS Terrain Tiles (z0 = 0 m, převýšení 2,0, 1 schod), strmé uličky Beyoğlu,
   Kuzguncuku a Üsküdaru (nejprudší 16,5 % skutečného sklonu: Kumbaracı Yokuşu, Asmalı Mescit) po
-  převýšení narážejí na `max_grade`, proto `validate` drží širší tolerance: okraj silnice mimo
+  převýšení narážejí na `max_grade`, proto má Istanbul v `city.yaml` vlastní tolerance
+  `validate_terrain` (jen pro sebe, `tuning.yaml` drží přísné výchozí): okraj silnice mimo
   terén 1,6 % (`road_gap_share` 0,02), pás vozovky 1,8 %, nejhůř 5,05 m na Bedrettin Sokağı
-  (`road_strip` share 0,02, max 5,5 m), terén nad silnicí 0,9 % (`trench.share` 0,01; nábřeží
-  v Haremu pod selimiyeským srázem). Ostatní města jsou pod původními limity.
+  (`road_strip_share` 0,02, `road_strip_max_m` 5,5), terén nad silnicí 0,9 % (`trench_share`
+  0,01; nábřeží v Haremu pod selimiyeským srázem). Hodnota pod výchozí se nepoužije.
 - **Mosty:** Bosporský most (O-1, `deck_height_m` 64; `deck_name` = jméno hrany v Overture, „15 Temmuz Şehitler Köprüsü“, když se liší od jména památky), Galatský, Atatürkův; 73 hran na konstrukci.
+  Bosporský most po rozdělení u asijského břehu: nájezd 336 m, mostovka 2,1 km; nad úžinou 90 → 128
+  herních m (HUD 45 → 64 m), výš od asijského portálu nedovolí `bridge.max_grade` 0,07.
+- **Chráněné území** „Marmara Denizi ve Adalar Özel Çevre Koruma Bölgesi“ (`land_use` `protected`,
+  1,2 mil. ha, převážně moře) už není zeleň: chráněné území z víc než poloviny ve vodě je mořská
+  zóna (`specs/nature.md` v2). Pruh u Haydarpaşa a Yenikapı je holá zem.
+- **Trajekty:** 54 tras v `ferries.pb` (linky Şehir Hatları, Turyol, Dentur aj. jen jako čáry,
+  bez jmen dopravců v klientech).
 - **buildings:** uzavření štěrbin (FL0) dávalo u jedné hmoty neplatný polygon (TopologyException
   v rozdílu); neplatné uzavření se opraví `ST_MakeValid`, platná zůstávají beze změny.
 - Velký bazar nemá v Overture budovu, je bod (`kind: plaza`).

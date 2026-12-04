@@ -40,6 +40,17 @@ type ConformParams struct {
 	// sampling follows the road profile also on bends and grade changes. 0 passes = off.
 	FitStepM  float64
 	FitPasses int
+	// Anchors: the foot of a structure (a node where a ground road meets a bridge, ramp or tunnel
+	// edge). Grid nodes within SupportM of one carry its height before any road, so the terrain the
+	// car rides up to the foot meets the deck surface without a step (Haydarpaşa Köprüsü: a road
+	// 13 m away and 10 m higher owned half the cell and lifted the terrain 2 m over the foot).
+	Anchors []Anchor
+}
+
+// Anchor is a point whose height the terrain must read exactly (see ConformParams.Anchors).
+type Anchor struct {
+	P geo.Pt
+	Z float64
 }
 
 // Conform fills out (whose samples define the grid) with game heights: terrain(p) everywhere,
@@ -54,7 +65,7 @@ type ConformParams struct {
 func Conform(out *Raster, terrain func(geo.Pt) float64, water func(geo.Pt) (float64, bool), roads []Road, p ConformParams) {
 	n := len(out.Z)
 	type pick struct {
-		rank int // 0 kept strip support, 1 other strip support, 2 blend only
+		rank int // −1 structure foot, 0 kept strip support, 1 other strip support, 2 blend only
 		d, z float64
 		edge int
 	}
@@ -78,6 +89,25 @@ func Conform(out *Raster, terrain func(geo.Pt) float64, water func(geo.Pt) (floa
 		lvl[k], inWater[k] = water(out.Pos(k%out.W, k/out.W))
 	}
 	reach := p.SupportM + p.BlendM
+	for _, a := range p.Anchors {
+		i0 := int(math.Floor((a.P.X - p.SupportM - out.X0) / out.Step))
+		i1 := int(math.Ceil((a.P.X + p.SupportM - out.X0) / out.Step))
+		j0 := int(math.Floor((a.P.Y - p.SupportM - out.Y0) / out.Step))
+		j1 := int(math.Ceil((a.P.Y + p.SupportM - out.Y0) / out.Step))
+		for j := max(0, j0); j <= min(out.H-1, j1); j++ {
+			for i := max(0, i0); i <= min(out.W-1, i1); i++ {
+				d := out.Pos(i, j).Dist(a.P)
+				if d > p.SupportM {
+					continue
+				}
+				// rank −1: before every road; the nearest anchor wins.
+				pk := pick{rank: -1, d: d, z: a.Z, edge: -1}
+				if k := j*out.W + i; better(pk, best[k]) {
+					best[k] = pk
+				}
+			}
+		}
+	}
 	for _, r := range roads {
 		ext := r.HalfWidthM + p.MarginM + reach
 		i0 := int(math.Floor((math.Min(r.A.X, r.B.X) - ext - out.X0) / out.Step))

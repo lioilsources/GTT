@@ -16,7 +16,8 @@ import (
 )
 
 // Widen clips building footprints by the widened road corridors (METROPOLE_PLAN 5.3 step 3).
-// Ground-level roads only: tunnels pass under buildings and viaducts over them.
+// Ground-level roads and the ground half of ramps only: tunnels pass under buildings and viaducts
+// over them.
 func Widen(e *Env) error {
 	out := e.W("buildings_clipped.parquet")
 	if e.fresh(out) {
@@ -35,11 +36,21 @@ func Widen(e *Env) error {
 	w := csv.NewWriter(f)
 	_ = w.Write([]string{"wkt", "hw"})
 	for _, ed := range g.Edges {
-		if ed.Tunnel || ed.LayerFrom != 0 || ed.LayerTo != 0 {
+		if ed.Tunnel || (ed.LayerFrom != 0 && ed.LayerTo != 0) {
 			continue
 		}
+		pts := EdgePts(ed)
+		// A ramp is on layer 0 for its first half from the ground end (specs/citypack.md: layer at
+		// t), where the car collides with buildings: that half clears them like a ground road (an
+		// ML footprint under the Bosphorus Bridge's Asian ramp stopped the car at the railing).
+		if ed.LayerFrom != ed.LayerTo {
+			if ed.LayerFrom != 0 {
+				pts = reversed(pts)
+			}
+			pts, _ = cutPolyline(pts, geo.PolylineLength(pts)/2)
+		}
 		wkt := "LINESTRING("
-		for i, p := range EdgePts(ed) {
+		for i, p := range pts {
 			if i > 0 {
 				wkt += ","
 			}
