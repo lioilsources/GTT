@@ -7,6 +7,7 @@ import 'package:mg_dama/mg_dama.dart';
 import 'package:mg_desetitisic/mg_desetitisic.dart';
 import 'package:mg_doubledutch/mg_doubledutch.dart';
 import 'package:mg_durak/mg_durak.dart';
+import 'package:mg_okey/mg_okey.dart';
 import 'package:mg_gorodki/mg_gorodki.dart';
 import 'package:mg_sachy/mg_sachy.dart';
 import 'package:mg_had/mg_had.dart';
@@ -82,4 +83,6 @@ const Map<MinigameId, Minigame> minigames = {
   MinigameId.sachy: SachyGame(),
   MinigameId.gorodki: GorodkiGame(),
   MinigameId.durak: DurakGame(),
+  // Istanbul local game (specs/minigames/okey.md).
+  MinigameId.okey: OkeyGame(),
 };
