@@ -313,10 +313,10 @@ items:
   # ---------- M9 – Istanbul (plans/M9_ISTANBUL.md)
   - {id: M9-S1, milestone: M9, name: "balíček Istanbul: oblast X1, 25 památek, spoty, terén a příroda, Bosporský most, validate", size: L, status: "čeká na Ol1na", started: 2026-12-04T00:40, done: 2026-12-04T04:15,
      evidence: "PR #437 (obsah, sea_from_land, oprava uzavření štěrbin, deck_name, tolerance validate pro strmé uličky), #438, #444; balíček pack-istanbul-ca5bc5502226 (7,4 MB, 12 242 uzlů, 32 181 hmot, 952 chunků, 58 spotů), citypack validate istanbul projde; web/test/bridges.test.ts: Bosporský, Galatský a Atatürkův most oběma směry, 34 mostů z břehu na břeh (známé: Haydarpaşa do kopce, jízda u zábradlí Bosporského mostu); Pages headless: Bosporský most 60 s ve vrstvě 1 klávesnicí, 0 chyb; na Ol1novi: rozsah X1, terén strmých uliček"}
-  - {id: M9-S2, milestone: M9, name: "Istanbul v klientech: registrace, balíček, paleta stylu F (F-100)", size: M, status: wip, started: 2026-12-04T01:15,
-     evidence: "W: PR #446 (testy výběru, balíčku, palety F, mostů; kód obecný), F: PR #447 (Palette.forCity, render test Galatského mostu); přibalení balíčku a složek grafiky do app/pubspec.yaml až s celou grafikou (#444)"}
-  - {id: M9-S3, milestone: M9, name: "grafika Istanbulu: style check F, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: wip, started: 2026-12-04T00:50,
-     evidence: "ComfyUI na SPARKu (sparkctl lease, Qwen-Image): portréty NPC #443, textury #451; pohlednice, fotomísta, suvenýry a sprity aut v dalších PR"}
+  - {id: M9-S2, milestone: M9, name: "Istanbul v klientech: registrace, balíček, paleta stylu F (F-100)", size: M, status: "čeká na Ol1na", started: 2026-12-04T01:15, done: 2026-12-04T05:30,
+     evidence: "W: PR #446 (testy výběru, balíčku, palety F, mostů; kód obecný), Pages headless bez chyb (Galatský most, Sultanahmet, Üsküdar, Kadıköy, Bosporský most klávesnicí ve vrstvě 1); F: PR #447 (Palette.forCity, render test Galatského mostu), #467 (přibalení balíčku, portrétů, pohlednic, spritů aut), macOS profile build CITY=istanbul naběhl bez chyb; parita F-100 obě done; na Ol1novi: telefon, 60 fps"}
+  - {id: M9-S3, milestone: M9, name: "grafika Istanbulu: style check F, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: "čeká na Ol1na", started: 2026-12-04T00:50, done: 2026-12-04T05:10,
+     evidence: "ComfyUI Qwen-Image (SPARK úloha 1204-264, 101 obrázků; L40S okno gtt-istanbul-w1, 57): portréty NPC #443 (30), textury #451, sprity aut #464, 25 pohlednic, 8 fotomíst, 3 suvenýry a style board #466; bez nápisů, vlajek a kaligrafie (zbytky přebarveny); na Ol1novi: posoudit pohlednice a podoby postav"}
   - {id: M9-S4, milestone: M9, name: "místní vozidla Istanbulu: starý sedan, taxi, dolmuš", size: M, status: "čeká na Ol1na", started: 2026-12-04T01:00, done: 2026-12-04T03:05,
      evidence: "PR #445: Ceylan 74, Ceylan 74 Taksi, Kervan Dolmuš (fiktivní, tag istanbul, laky stylu F, parkují); klienti beze změny kódu (CarId), parita F-101 obě done; sprity s grafikou Istanbulu, do té doby procedurální kresba"}
   - {id: M9-S5, milestone: M9, name: "místní minihry Istanbulu: Okey, Rybaření z mostu, Chyť zmrzlinu", size: L, status: "čeká na Ol1na", started: 2026-12-04T01:20, done: 2026-12-04T04:10,
@@ -333,11 +333,11 @@ items:
      evidence: "specs/travel.md v2 PR #452 (přístaviště kind: ferry, akce ferry, vektory travel v2 16 případů webem), #460 (W), #461 (F); šest přístavišť; vektory v obou klientech shodné; parita F-038 a F-105 obě done; lodě jako kulisa zatím ne; na Ol1novi: projet Karaköy → Kadıköy trajektem"}
   - {id: M9-A1, milestone: M9, name: "citypack validate istanbul projde", size: S, status: hotovo, started: 2026-12-04T00:40, done: 2026-12-04T04:15, evidence: "run/bin/citypack validate istanbul: validate ok (balíček ca5bc5502226)"}
   - {id: M9-A2, milestone: M9, name: "60 fps v Istanbulu na obou telefonech", size: S, status: todo}
-  - {id: M9-A3, milestone: M9, name: "přepnutí pěti měst 10× bez pádu", size: S, status: todo}
-  - {id: M9-A4, milestone: M9, name: "matice parity pro rozsah M9 zelená", size: M, status: todo}
+  - {id: M9-A3, milestone: M9, name: "přepnutí pěti měst 10× bez pádu", size: S, status: "čeká na Ol1na", started: 2026-12-04T01:15, done: 2026-12-04T05:30, evidence: "soak 10 přepnutí přes pět měst bez úniku těles: web/test/citySoak.test.ts, app/test/cities_soak_test.dart (Istanbul 91 těles na vrcholu, návrat na základ); chybí ručně na telefonu"}
+  - {id: M9-A4, milestone: M9, name: "matice parity pro rozsah M9 zelená", size: M, status: hotovo, started: 2026-12-04T01:15, done: 2026-12-04T05:30, evidence: "parity.yaml: F-100 až F-105 a F-038 (travel v2) flutter i web done; metro parity report green"}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 2622, passing: 2622, measured: 2026-12-02T15:54}   # metro progress --tests
+  tests: {total: 2706, passing: 2706, measured: 2026-12-04T04:26}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}
