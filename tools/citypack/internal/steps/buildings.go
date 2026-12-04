@@ -162,8 +162,11 @@ CREATE TABLE r0 AS SELECT row_number() OVER (ORDER BY id, part, mh, h) AS rid, i
 CREATE TABLE roads AS SELECT ST_ReducePrecision(ST_Buffer(ST_GeomFromText(wkt), hw::DOUBLE, 4), 0.01) AS g FROM read_csv(%[12]s, header=true, quote='"');
 CREATE TABLE gr AS SELECT rid, g, ST_ClusterDBSCAN(g, %[13]f, 2) OVER () AS cl FROM r0 WHERE mh < 0.5 AND NOT ST_IsEmpty(g);
 CREATE TABLE cu AS SELECT cl, ST_ReducePrecision(ST_Union_Agg(g), 0.01) AS u FROM gr WHERE cl IS NOT NULL GROUP BY cl;
+-- The closing can come out invalid (Istanbul M9: a mitred spike folds over itself); repair only those.
+CREATE TABLE closing AS
+  SELECT cl, u, ST_Buffer(ST_Buffer(u, %[14]f, 2, 'CAP_SQUARE', 'JOIN_MITRE', 5.0), -%[14]f, 2, 'CAP_SQUARE', 'JOIN_MITRE', 5.0) AS k FROM cu;
 CREATE TABLE gaps0 AS
-  SELECT cl, ST_Difference(ST_Buffer(ST_Buffer(u, %[14]f, 2, 'CAP_SQUARE', 'JOIN_MITRE', 5.0), -%[14]f, 2, 'CAP_SQUARE', 'JOIN_MITRE', 5.0), u) AS g FROM cu;
+  SELECT cl, ST_Difference(CASE WHEN ST_IsValid(k) THEN k ELSE ST_MakeValid(k) END, u) AS g FROM closing;
 CREATE TABLE gaps1 AS SELECT row_number() OVER () AS gid, cl, d.geom AS g FROM (SELECT cl, unnest(ST_Dump(g)) AS d FROM gaps0)
   WHERE ST_GeometryType(d.geom) = 'POLYGON' AND ST_Area(d.geom) >= 1.0;
 CREATE TABLE gap_roads AS SELECT ga.gid, ST_Union_Agg(r.g) AS rg FROM gaps1 ga JOIN roads r ON ST_Intersects(ga.g, r.g) GROUP BY ga.gid;

@@ -363,3 +363,28 @@ contributors (ODbL) via Overture Maps“.
 Neznámé id v `from` je chyba kroku (Overture id se mezi vydáními mohou změnit: při novém
 `overture_release` zkontrolovat).
 
+## Istanbul v číslech (M9)
+
+Historický poloostrov, Galata, Beyoğlu bez Kasımpaşy, Beşiktaş, Ortaköy, Bosporský most s nájezdy
+a asijský břeh od Beylerbeyi přes Üsküdar a Harem do Kadıköy (`plans/M9_ISTANBUL.md` X1):
+12 242 uzlů, 15 869 hran (5 818 ponechaných), 32 181 hmot budov, 952 chunků, 49 spotů, 159 hran
+tramvají (T1, nostalgická na İstiklalu) a 28 zastávek, 27 064 stromů (OSM 4 %, zbytek Poissonův
+výsev), balíček 7,4 MB (chunky 4,4 MB). Build s fetch ~10 min.
+
+- **Moře:** Bospor, Zlatý roh a Marmara jsou v Overture jen popisky (`physical`), plocha vody
+  chybí a chráněné území „Marmara Denizi ve Adalar Özel Çevre Koruma Bölgesi“ (`land_use`
+  `protected`) ji kreslilo jako park. `city.yaml` `sea_from_land: true` bere moře jako oblast minus
+  pobřežní pevninu `base/land` (krok `nature` i `ground`); kusy moře dostanou jméno nejbližšího
+  popisku (İstanbul Boğazı, Haliç, Marmara Denizi).
+- **Jména:** `name_langs: [tr, en]` (turecky latinkou; jména arabským písmem padají).
+- **Terén:** AWS Terrain Tiles (z0 = 0 m, převýšení 2,0, 1 schod), strmé uličky Beyoğlu,
+  Kuzguncuku a Üsküdaru (nejprudší 16,5 % skutečného sklonu: Kumbaracı Yokuşu, Asmalı Mescit) po
+  převýšení narážejí na `max_grade`, proto `validate` drží širší tolerance: okraj silnice mimo
+  terén 1,6 % (`road_gap_share` 0,02), pás vozovky 1,8 %, nejhůř 5,05 m na Bedrettin Sokağı
+  (`road_strip` share 0,02, max 5,5 m), terén nad silnicí 0,9 % (`trench.share` 0,01; nábřeží
+  v Haremu pod selimiyeským srázem). Ostatní města jsou pod původními limity.
+- **Mosty:** Bosporský most (O-1, `deck_height_m` 64), Galatský, Atatürkův; 73 hran na konstrukci.
+- **buildings:** uzavření štěrbin (FL0) dávalo u jedné hmoty neplatný polygon (TopologyException
+  v rozdílu); neplatné uzavření se opraví `ST_MakeValid`, platná zůstávají beze změny.
+- Velký bazar nemá v Overture budovu, je bod (`kind: plaza`).
+

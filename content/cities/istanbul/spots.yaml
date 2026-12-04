@@ -1,0 +1,60 @@
+# Curated Istanbul spots (same rules as nyc/spots.yaml). City-only catalog games of other cities
+# (koulena, kulicky, cara, nohejbal, stickball, doubledutch, sachy, gorodki, durak) are not used;
+# kviz has no Istanbul bank yet. Istanbul's own games arrive with M9-S6.
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+spots:
+  - {id: sultanahmet_square, kind: plaza, name: Sultanahmet Square, lat: 41.00680, lon: 28.97800}
+  - {id: gulhane_park, kind: park, name: Gülhane Park, lat: 41.01120, lon: 28.97980}
+  - {id: taksim_gezi, kind: park, name: Gezi Park, lat: 41.03880, lon: 28.98680}
+  - {id: yildiz_park, kind: park, name: Yıldız Park, lat: 41.04450, lon: 29.01300}
+  # Minigames (9.5): each on a fitting place
+  - {id: nevizade_meyhane, kind: bar, name: Meyhane Lale, lat: 41.03500, lon: 28.97650, minigame: sirky}
+  - {id: asmali_bar, kind: bar, name: Bar Tünel Köşe, lat: 41.02950, lon: 28.97400, minigame: oko}
+  - {id: gulhane_draughts, kind: park, name: Gülhane Park Benches, lat: 41.01150, lon: 28.98000, minigame: dama}
+  - {id: yildiz_mill, kind: park, name: Yıldız Park Pavilion, lat: 41.04400, lon: 29.01150, minigame: mlyn}
+  - {id: kumkapi_dice, kind: cafe, name: Kahvehane Kumkapı, lat: 41.00350, lon: 28.96600, minigame: desetitisic}
+  - {id: karakoy_darts, kind: bar, name: Karaköy Darts Club, lat: 41.02350, lon: 28.97900, minigame: sipky}
+  - {id: moda_shooting, kind: park, name: Moda Seaside Shooting Booth, lat: 40.98450, lon: 29.02650, minigame: strelnice}
+  - {id: besiktas_hockey, kind: cafe, name: Beşiktaş Arcade, lat: 41.04300, lon: 29.00650, minigame: hokej}
+  - {id: cihangir_cards, kind: cafe, name: Kahve Cihangir, lat: 41.03150, lon: 28.98250, minigame: prsi}
+  - {id: tarlabasi_billiards, kind: bar, name: Tarlabaşı Billiards, lat: 41.03600, lon: 28.98100, minigame: kulecnik}
+  - {id: sirkeci_taxi, kind: stand, name: Sirkeci Station Taxi Rank, lat: 41.01450, lon: 28.97750, minigame: taxi}
+  - {id: yenikapi_drift, kind: pier, name: Yenikapı Event Grounds, lat: 41.00250, lon: 28.95300, minigame: drift}
+  - {id: kennedy_start, kind: plaza, name: Sarayburnu Shore Road, lat: 41.01250, lon: 28.98700, minigame: sprint}
+  - {id: uskudar_reversi, kind: cafe, name: Çay Bahçesi Üsküdar, lat: 41.02600, lon: 29.01200, minigame: reversi}
+  # Player garage (specs/cars.md)
+  - {id: dolapdere_garage, kind: garage, name: Dolapdere Parking, lat: 41.03900, lon: 28.97650}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_galata, kind: booth, name: Phone booth Galata, lat: 41.02650, lon: 28.97650}
+  - {id: booth_uskudar, kind: booth, name: Phone booth Üsküdar, lat: 41.02350, lon: 29.01700}
+  # Subway entrances (specs/travel.md): no official logos, line as a label only
+  - {id: subway_taksim, kind: subway, name: Taksim, lat: 41.03650, lon: 28.98550}
+  - {id: subway_sishane, kind: subway, name: Şişhane, lat: 41.02900, lon: 28.97300}
+  - {id: subway_halic, kind: subway, name: Haliç, lat: 41.02400, lon: 28.96500}
+  - {id: subway_vezneciler, kind: subway, name: Vezneciler, lat: 41.01300, lon: 28.96000}
+  - {id: subway_yenikapi, kind: subway, name: Yenikapı, lat: 41.00500, lon: 28.95150}
+  - {id: subway_aksaray, kind: subway, name: Aksaray, lat: 41.01100, lon: 28.94800}
+  - {id: subway_sirkeci, kind: subway, name: Sirkeci, lat: 41.01500, lon: 28.97550}
+  - {id: subway_kabatas, kind: subway, name: Kabataş, lat: 41.03300, lon: 28.99300}
+  - {id: subway_uskudar, kind: subway, name: Üsküdar, lat: 41.02500, lon: 29.01500}
+  - {id: subway_baglarbasi, kind: subway, name: Bağlarbaşı, lat: 41.02400, lon: 29.03300}
+  - {id: subway_altunizade, kind: subway, name: Altunizade, lat: 41.02150, lon: 29.04400}
+  - {id: subway_kadikoy, kind: subway, name: Kadıköy, lat: 40.99150, lon: 29.02500}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_galata_from_bridge, kind: photo, name: Galata Tower from the Galata Bridge, lat: 41.01950, lon: 28.97300, look: {lat: 41.02560, lon: 28.97410}, subject_m: 90}
+  - {id: photo_blue_mosque_square, kind: photo, name: Sultan Ahmed Mosque from the square, lat: 41.00700, lon: 28.97750, look: {lat: 41.00540, lon: 28.97680}, subject_m: 80}
+  - {id: photo_hagia_sophia_fountain, kind: photo, name: Hagia Sophia from the fountain, lat: 41.00720, lon: 28.97900, look: {lat: 41.00858, lon: 28.98020}, subject_m: 90}
+  - {id: photo_bridge_ortakoy, kind: photo, name: Bosphorus Bridge from Ortaköy, lat: 41.04750, lon: 29.02550, look: {lat: 41.04510, lon: 29.03400}, subject_m: 200}
+  - {id: photo_maidens_salacak, kind: photo, name: Maiden's Tower from Salacak, lat: 41.01950, lon: 29.00800, look: {lat: 41.02110, lon: 29.00410}, subject_m: 50}
+  - {id: photo_golden_horn, kind: photo, name: Golden Horn from Süleymaniye, lat: 41.01750, lon: 28.96400, look: {lat: 41.02400, lon: 28.96800}, subject_m: 150}
+  - {id: photo_new_mosque_eminonu, kind: photo, name: New Mosque from Eminönü, lat: 41.01800, lon: 28.97300, look: {lat: 41.01710, lon: 28.97140}, subject_m: 60}
+  - {id: photo_dolmabahce_gate, kind: photo, name: Dolmabahçe clock and gate, lat: 41.03800, lon: 28.99800, look: {lat: 41.03910, lon: 29.00040}, subject_m: 60}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_simit_eminonu, kind: food, name: Simitçi Eminönü, lat: 41.01750, lon: 28.97500}
+  - {id: food_balik_ekmek, kind: food, name: Balık Ekmek Teknesi, lat: 41.01850, lon: 28.97000}
+  - {id: food_kumpir_ortakoy, kind: food, name: Kumpirci Ortaköy, lat: 41.04700, lon: 29.02500}
+  - {id: food_midye_kadikoy, kind: food, name: Midyeci Kadıköy, lat: 40.99000, lon: 29.02650}
+  - {id: souvenir_bazaar_lamps, kind: souvenir, name: Lamba Dükkânı, lat: 41.01000, lon: 28.96900}
+  - {id: souvenir_arasta, kind: souvenir, name: Çini Atölyesi, lat: 41.00450, lon: 28.97750}
+  - {id: souvenir_kadikoy, kind: souvenir, name: Nazar Hediyelik, lat: 40.99050, lon: 29.02800}
+  - {id: bar_kadikoy, kind: bar, name: Meyhane Moda, lat: 40.98700, lon: 29.02600}

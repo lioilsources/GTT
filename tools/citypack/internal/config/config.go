@@ -37,11 +37,15 @@ type City struct {
 	ElevationSources     []string `yaml:"elevation_sources"`
 	ElevationIsBareEarth *bool    `yaml:"elevation_is_bare_earth"`
 	// Nature (specs/nature.md).
-	TreeInventory    *TreeInventory     `yaml:"tree_inventory"`
-	WaterClassByName map[string]string  `yaml:"water_class_by_name"`
-	WaterLevelM      map[string]float64 `yaml:"water_level_m"` // real water level by name, over the bank estimate (tidal rivers in a surface model)
-	Dir              string             `yaml:"-"`
-	AreaRing         [][2]float64       `yaml:"-"` // lon, lat
+	TreeInventory    *TreeInventory    `yaml:"tree_inventory"`
+	WaterClassByName map[string]string `yaml:"water_class_by_name"`
+	// SeaFromLand: the open sea is the area minus Overture's coastline land polygons (land/islet),
+	// for cities whose straits and seas are not water polygons (Istanbul: Bosphorus, Golden Horn,
+	// Marmara are only labels, `physical`). Sea pieces take the name of the nearest named feature.
+	SeaFromLand bool               `yaml:"sea_from_land"`
+	WaterLevelM map[string]float64 `yaml:"water_level_m"` // real water level by name, over the bank estimate (tidal rivers in a surface model)
+	Dir         string             `yaml:"-"`
+	AreaRing    [][2]float64       `yaml:"-"` // lon, lat
 }
 
 // TreeInventory is a city tree census read as CSV (specs/nature.md, trees step 1).

@@ -4538,12 +4538,14 @@ export class TuningWeatherCities {
   prague: boolean;
   tokyo: boolean;
   moscow: boolean;
+  istanbul: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
     this.prague = r.b('prague');
     this.tokyo = r.b('tokyo');
     this.moscow = r.b('moscow');
+    this.istanbul = r.b('istanbul');
   }
 
   toJson(): Record<string, unknown> {
@@ -4552,6 +4554,7 @@ export class TuningWeatherCities {
       prague: this.prague,
       tokyo: this.tokyo,
       moscow: this.moscow,
+      istanbul: this.istanbul,
     };
   }
 }
@@ -4608,12 +4611,14 @@ export class TuningShopsCities {
   prague: boolean;
   tokyo: boolean;
   moscow: boolean;
+  istanbul: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
     this.prague = r.b('prague');
     this.tokyo = r.b('tokyo');
     this.moscow = r.b('moscow');
+    this.istanbul = r.b('istanbul');
   }
 
   toJson(): Record<string, unknown> {
@@ -4622,6 +4627,7 @@ export class TuningShopsCities {
       prague: this.prague,
       tokyo: this.tokyo,
       moscow: this.moscow,
+      istanbul: this.istanbul,
     };
   }
 }
@@ -4799,12 +4805,14 @@ export class TuningStyleRisograph {
   prague: boolean;
   tokyo: boolean;
   moscow: boolean;
+  istanbul: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
     this.prague = r.b('prague');
     this.tokyo = r.b('tokyo');
     this.moscow = r.b('moscow');
+    this.istanbul = r.b('istanbul');
   }
 
   toJson(): Record<string, unknown> {
@@ -4813,6 +4821,7 @@ export class TuningStyleRisograph {
       prague: this.prague,
       tokyo: this.tokyo,
       moscow: this.moscow,
+      istanbul: this.istanbul,
     };
   }
 }
@@ -4823,12 +4832,14 @@ export class TuningStyleCastShadow {
   prague: boolean;
   tokyo: boolean;
   moscow: boolean;
+  istanbul: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
     this.prague = r.b('prague');
     this.tokyo = r.b('tokyo');
     this.moscow = r.b('moscow');
+    this.istanbul = r.b('istanbul');
   }
 
   toJson(): Record<string, unknown> {
@@ -4837,6 +4848,7 @@ export class TuningStyleCastShadow {
       prague: this.prague,
       tokyo: this.tokyo,
       moscow: this.moscow,
+      istanbul: this.istanbul,
     };
   }
 }
@@ -4846,12 +4858,14 @@ export class TuningStyleCrosswalks {
   prague: boolean;
   tokyo: boolean;
   moscow: boolean;
+  istanbul: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
     this.prague = r.b('prague');
     this.tokyo = r.b('tokyo');
     this.moscow = r.b('moscow');
+    this.istanbul = r.b('istanbul');
   }
 
   toJson(): Record<string, unknown> {
@@ -4860,6 +4874,7 @@ export class TuningStyleCrosswalks {
       prague: this.prague,
       tokyo: this.tokyo,
       moscow: this.moscow,
+      istanbul: this.istanbul,
     };
   }
 }
@@ -5532,14 +5547,21 @@ export class TuningTerrainPipeline {
   zToleranceM: number;
   /** validate: road edge vs terrain */
   roadGapMaxM: number;
-  /** validate: share of road edge samples allowed over road_gap_max_m */
+  /**
+   * road_gap_share 0.02: Istanbul (M9) 1.6 % on the steep Beyoğlu, Kuzguncuk and Üsküdar lanes (exaggeration 2 clamps them); Prague 0.4 %
+   * validate: share of road edge samples allowed over road_gap_max_m
+   */
   roadGapShare: number;
   /**
    * validate: |terrain − road profile| on kept carriageways (the car rides the terrain there)
    * max_m 1.2: Moscow courtyard service ramps (Novoslobodskaya, Taganka) reach 1.18 m; Prague max 0.87, NYC 0.42
+   * share 0.02, max_m 5.5: Istanbul (M9) 1.8 %, worst 5.05 m on Bedrettin Sokağı (Tepebaşı, a promoted one-way connector) and Portakal Yokuşu
    */
   readonly roadStrip: TuningTerrainPipelineRoadStrip;
-  /** conform and validate: terrain within road width / 2 + margin_m never above the road + max_m */
+  /**
+   * conform and validate: terrain within road width / 2 + margin_m never above the road + max_m
+   * share 0.01: Istanbul (M9) 0.87 %, the Harem shore road under the Selimiye bluff
+   */
   readonly trench: TuningTerrainPipelineTrench;
   /** a ground edge joined to a structure and this far above the terrain this long is a bridge */
   readonly elevatedFlag: TuningTerrainPipelineElevatedFlag;
@@ -5644,6 +5666,7 @@ export class TuningTerrainPipelineProfileWindowM {
 /**
  * validate: |terrain − road profile| on kept carriageways (the car rides the terrain there)
  * max_m 1.2: Moscow courtyard service ramps (Novoslobodskaya, Taganka) reach 1.18 m; Prague max 0.87, NYC 0.42
+ * share 0.02, max_m 5.5: Istanbul (M9) 1.8 %, worst 5.05 m on Bedrettin Sokağı (Tepebaşı, a promoted one-way connector) and Portakal Yokuşu
  */
 export class TuningTerrainPipelineRoadStrip {
   tolM: number;
@@ -5681,7 +5704,10 @@ export class TuningTerrainPipelineRoadStrip {
   static readonly keys = ['tol_m', 'share', 'max_m'] as const;
 }
 
-/** conform and validate: terrain within road width / 2 + margin_m never above the road + max_m */
+/**
+ * conform and validate: terrain within road width / 2 + margin_m never above the road + max_m
+ * share 0.01: Istanbul (M9) 0.87 %, the Harem shore road under the Selimiye bluff
+ */
 export class TuningTerrainPipelineTrench {
   marginM: number;
   maxM: number;
