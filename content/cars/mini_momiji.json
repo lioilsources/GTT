@@ -1,0 +1,22 @@
+{
+  "id": "mini_momiji",
+  "name": "Momiji K",
+  "class": "mini",
+  "length_m": 3.4,
+  "width_m": 1.48,
+  "mass": 820,
+  "power": 7.0,
+  "brake": 13.5,
+  "grip_front": 20.5,
+  "grip_rear": 20.0,
+  "drift_bias": 0.4,
+  "steer_speed": 7.6,
+  "top_speed": 29.0,
+  "drivetrain": "fwd",
+  "seats": 4,
+  "tags": ["tokyo"],
+  "price": 6000,
+  "rarity": "common",
+  "tuning_slots": ["engine", "tyres", "brakes", "weight", "drift"],
+  "paint": "momiji_mint"
+}
