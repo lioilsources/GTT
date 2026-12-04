@@ -6,7 +6,7 @@
 # reopened: list of {date, reason} when an item went back from hotovo/ověřeno (regression).
 # Dropped scope: M0 point 5 (Flutter web build) – replaced by D1, see docs/m0.md.
 
-milestones: [M0, D0, D1, D2, M1, D3, M3, M2, M4, M5, L, M6, M7, M8]
+milestones: [M0, D0, D1, D2, M1, D3, M3, M2, M4, M5, L, M6, M7, M8, M9]
 
 items:
   # ---------- M0 – Hračka (scope)
@@ -310,6 +310,21 @@ items:
   - {id: M8-S6, milestone: M8, name: "appky: F klient S1–S5, odkaz pozvánky do appky, propojení zařízení, oznámení, dotazníky storů", size: L, status: "čeká na Ol1na", started: 2026-12-02T07:45, done: 2026-12-02T10:30,
      evidence: "PR #391 (coop_core: klient protokolu 5, vektory coop v7 a scénář interp_jitter v Dartu), #392 (místo u stolu v mg_api a šesti hrách), #399 (Spolu v appce S1–S5), #402 (zásady soukromí), #403 (release workflowy s COOP_SERVER, docs/coop-apps.md: odkazy, oznámení, dotazníky storů), #404 (odkaz do appky, oznámení za COOP_PUSH, Sprint ve dvou), tento PR (parita F done F-086…F-094); kouřový test proti nasazenému serveru: web (Pages) a klient F u jednoho stolu, dáma 62 tahů, END_DONE, otisk 91537340 v obou; appka (macOS) v místnosti Prahy s coopboty; čeká na Ol1na: doména odkazů a Associated Domains (odkaz otevře appku), oznámení (APNs/FCM/odesílatel), dva telefony (verify M8-S6); propojení zařízení není (protokol v8)"}
 
+  # ---------- M9 – Istanbul (plans/M9_ISTANBUL.md)
+  - {id: M9-S1, milestone: M9, name: "balíček Istanbul: oblast X1, 25 památek, spoty, terén a příroda, Bosporský most, validate", size: L, status: wip, started: 2026-12-04T00:40}
+  - {id: M9-S2, milestone: M9, name: "Istanbul v klientech: registrace, balíček, paleta stylu F (F-100)", size: M, status: todo}
+  - {id: M9-S3, milestone: M9, name: "grafika Istanbulu: style check F, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
+  - {id: M9-S4, milestone: M9, name: "místní vozidla Istanbulu: starý sedan, taxi, dolmuš", size: M, status: todo}
+  - {id: M9-S5, milestone: M9, name: "místní minihry Istanbulu: Okey, Rybaření z mostu, Chyť zmrzlinu", size: L, status: todo}
+  - {id: M9-S6, milestone: M9, name: "istanbulské skity a pas", size: M, status: todo}
+  - {id: M9-S7, milestone: M9, name: "rádio: turecké vtipy o Nasreddinu Hodžovi, namluvené na SPARKu", size: S, status: todo}
+  - {id: M9-S8, milestone: M9, name: "Spolu: místnost Istanbulu, nasazení serveru", size: S, status: todo}
+  - {id: M9-S9, milestone: M9, name: "3D památky Istanbulu (ruční modely)", size: L, status: todo}
+  - {id: M9-S10, milestone: M9, name: "trajekty přes Bospor jako rychlý přesun", size: L, status: todo}
+  - {id: M9-A1, milestone: M9, name: "citypack validate istanbul projde", size: S, status: todo}
+  - {id: M9-A2, milestone: M9, name: "60 fps v Istanbulu na obou telefonech", size: S, status: todo}
+  - {id: M9-A3, milestone: M9, name: "přepnutí pěti měst 10× bez pádu", size: S, status: todo}
+  - {id: M9-A4, milestone: M9, name: "matice parity pro rozsah M9 zelená", size: M, status: todo}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
   tests: {total: 2622, passing: 2622, measured: 2026-12-02T15:54}   # metro progress --tests
