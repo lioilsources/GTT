@@ -653,7 +653,7 @@ var Cities = []City{
 			{ID: "hippodrome", XDm: 1091, YDm: -12676},
 			{ID: "grand_bazaar", XDm: -5034, YDm: -7561},
 			{ID: "spice_bazaar", XDm: -2853, YDm: -1001},
-			{ID: "new_mosque", XDm: -2181, YDm: -445},
+			{ID: "new_mosque", XDm: -1594, YDm: -634},
 			{ID: "suleymaniye", XDm: -8474, YDm: -1446},
 			{ID: "fatih_mosque", XDm: -20387, YDm: 2224},
 			{ID: "valens_aqueduct", XDm: -15521, YDm: -1668},
@@ -741,7 +741,7 @@ var Minigames = []string{"sirky", "oko", "dama", "desetitisic", "sipky", "streln
 var MinigameTargetMin = []int{5, 7, 8, 7, 6, 5, 4, 6, 5, 4, 6, 6, 4, 7, 7, 6, 4, 4, 6, 9, 8, 5, 8, 7, 7, 4, 5, 2, 5, 2, 3, 5, 3, 6, 5, 6}
 
 // Cars in CarId order (Look.car).
-var Cars = []string{"bus_city", "bus_iskra", "coupe_nova", "coupe_strada", "hatch_city", "hatch_pip", "hatch_rally", "kolo", "kolobezka", "kombi_fjord", "kombi_woody", "lidovka", "limo_grand", "limo_stretch", "m0_coupe", "micro_cruiser", "micro_scoot", "mini_bolt", "mini_dot", "mini_pebble", "muscle_brute", "muscle_bulldog", "muscle_thunder", "off_bloc", "off_ridge", "pickup_hauler", "pickup_mesa", "sedan_crown", "sedan_harbor", "sedan_regent", "sedan_sokol", "spec_grill", "spec_rickshaw", "spec_trike", "super_arrow", "super_lumen", "super_vento", "taxi_classic", "taxi_metro", "taxi_sokol", "van_box", "van_courier", "van_wander", "vega_roadster", "vet_skyliner", "vet_tourer"}
+var Cars = []string{"bus_city", "bus_iskra", "coupe_nova", "coupe_strada", "hatch_city", "hatch_pip", "hatch_rally", "kolo", "kolobezka", "kombi_fjord", "kombi_woody", "lidovka", "limo_grand", "limo_stretch", "m0_coupe", "micro_cruiser", "micro_scoot", "mini_bolt", "mini_dot", "mini_pebble", "muscle_brute", "muscle_bulldog", "muscle_thunder", "off_bloc", "off_ridge", "pickup_hauler", "pickup_mesa", "sedan_ceylan", "sedan_crown", "sedan_harbor", "sedan_regent", "sedan_sokol", "spec_grill", "spec_rickshaw", "spec_trike", "super_arrow", "super_lumen", "super_vento", "taxi_ceylan", "taxi_classic", "taxi_metro", "taxi_sokol", "van_box", "van_courier", "van_dolmus", "van_wander", "vega_roadster", "vet_skyliner", "vet_tourer"}
 
 // Name word counts: i18n coopAdj_0…coopAdj_31 and coopNoun_0…coopNoun_31.
 const (

@@ -1,10 +1,10 @@
 # Written by `citypack publish`; read by `citypack pull` and `metro sync`. Do not edit by hand.
 packs:
     istanbul:
-        version: 031266f2c34b
-        tag: pack-istanbul-031266f2c34b
-        asset: istanbul-031266f2c34b.tar.gz
-        sha256: 031266f2c34bf2f327762aa936e3a67f2b113ed42bdb213da65608d33c9b6a1a
+        version: a387bb3e07c4
+        tag: pack-istanbul-a387bb3e07c4
+        asset: istanbul-a387bb3e07c4.tar.gz
+        sha256: a387bb3e07c48be7047e2fe3209379e3bb26033c3756786142f5da2c6d9e8b99
         overture_release: 2026-11-18.0
     moscow:
         version: 2447e29ddc84
