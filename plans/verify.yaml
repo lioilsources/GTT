@@ -113,3 +113,23 @@ checks:
   M9-S7: {city: istanbul, q: "city=istanbul", min: 6, client: w, expect: "Rádio: po skladbě moderátor turecky a fíkra o Nasreddinu Hodžovi (české překlady v content/radio/jokes.tr.yaml); posoudit hlas a výběr. Aplikace F: totéž."}
   M9-S8: {city: istanbul, q: "city=istanbul", min: 5, client: decide, expect: "Spolu: dva telefony v Istanbulu se vidí; v aplikaci Cesty má Istanbul počet lidí a sraz (např. u Dívčí věže)."}
   L-D10: {city: "", q: "city=prague&debug", min: 5, client: w, expect: "Textury povrchů (F-107): ve všech pěti městech asfalt, chodníky a střechy s jemným vzorem shora i za autem, ve dne i v noci; bez švů, značení a zebry čisté, styl A v New Yorku pořád plochý; ladicí panel → surface.enabled vypne. ?debug FPS: p99 drží 120 Hz jako bez textur. Aplikace F: totéž (ladicí panel)."}
+  D1-4: {city: "", min: 2, client: decide, expect: "Brána G1: rozhodnout podle plans/BAKEOFF_REPORT.md a čísel z D1-2 (stejné rozhodnutí jako M0-A5)."}
+  M1-A3: {city: "", min: 10, client: decide, expect: "Dogfooding: tři dny po sobě aspoň 10 minut hraní (aplikace z TestFlightu nebo Firebase); zapsat, jestli se chce vracet."}
+  M3-A1: {city: prague, q: "city=prague", min: 15, client: decide, expect: "Projet Staré Město, Malou Stranu a nábřeží; posoudit věrnost Prahy (ulice, památky, tramvaje, kopce)."}
+  M3-A2: {city: prague, q: "city=prague&bench", min: 5, client: decide, expect: "Benchmark v Praze na Pixelu 8a a iPhonu 12 mini (W i F); fps_avg ≥ 60."}
+  M2-S10: {city: "", q: "city=nyc", min: 1, client: w, expect: "Viz L-D8 (rádio: 7 stanic, přepínání, ztlumení pod překryvy)."}
+  M2-A2: {city: nyc, q: "city=nyc", min: 15, client: w, expect: "10 smyček za sebou s novými systémy: budka, metro nebo taxi, Foťák, obchod nebo bar, déšť (?weather=rain), garáž; bez pádu a zaseknutí."}
+  M2-A3: {city: nyc, q: "city=nyc&weather=rain&bench", min: 5, client: decide, expect: "Déšť na Times Square na Pixelu 8a a iPhonu 12 mini (W i F); fps_avg ≥ 60."}
+  M2-A5: {city: "", min: 2, client: decide, expect: "Rozhodnout soft launch: vydat build z release workflow (TestFlight, Firebase) širšímu okruhu, nebo počkat."}
+  M4-S3: {city: tokyo, q: "city=tokyo", min: 1, client: w, expect: "Viz M4-S2: styl D – papírová zem, tyrkysový asfalt, bílé značení, rumělkové památky, indigové stíny; schválit, nebo říct, co změnit."}
+  M4-S4: {city: tokyo, q: "city=tokyo&passport", min: 5, client: decide, expect: "Grafika Tokia: 25 pohlednic v Pasu, textury asfaltu a chodníku, suvenýry, portréty NPC; bez čitelného textu a log."}
+  M4-A2: {city: tokyo, q: "city=tokyo&bench", min: 5, client: decide, expect: "Tokio na Pixelu 8a a iPhonu 12 mini (W i F): průjezd Ginzou a kolem nádraží Tokio, fps_avg ≥ 60."}
+  M4-A3: {city: tokyo, q: "city=tokyo", min: 5, client: w, expect: "10× přepnout NYC → Praha → Tokio → NYC přes Cesty bez pádu."}
+  M5-A3: {city: prague, q: "city=prague&camera=chase&bench", min: 5, client: decide, expect: "Reliéf a stromy (Petřín, Stromovka) na obou telefonech, ve W i šikmo za autem; fps_avg ≥ 60."}
+  M5-A4: {city: nyc, q: "city=nyc&debug", min: 10, client: decide, expect: "10 minut jízdy (parky, nábřeží, úzké uličky); počítadlo zaseknutí v ladicím overlay ukáže nejvýš 1."}
+  M5-A6: {city: "", min: 10, client: decide, expect: "Slepý test: ukázat snímek shora (řeka, park) třem lidem; řeku a park poznají do 2 s."}
+  M6-S3: {city: moscow, q: "city=moscow", min: 1, client: w, expect: "Viz M6-S2: styl E – krémový papír, černá a rumělková, černé okraje střech; schválit v1, nebo říct, co změnit."}
+  M6-S4: {city: moscow, q: "city=moscow&passport", min: 5, client: decide, expect: "Grafika Moskvy: 25 pohlednic v Pasu, textury, suvenýry, portréty NPC, sprity aut; bez azbuky, log a politických symbolů."}
+  M6-A2: {city: moscow, q: "city=moscow&bench", min: 5, client: decide, expect: "Moskva na Pixelu 8a a iPhonu 12 mini (W i F): Tverská a okolí Kremlu, fps_avg ≥ 60."}
+  M6-A3: {city: moscow, q: "city=moscow", min: 6, client: w, expect: "10× přepnout NYC → Praha → Tokio → Moskva → NYC přes Cesty bez pádu."}
+  M9-A2: {city: istanbul, q: "city=istanbul&bench", min: 5, client: decide, expect: "Istanbul na Pixelu 8a a iPhonu 12 mini (W i F): Galatský most a Sultanahmet, fps_avg ≥ 60."}
