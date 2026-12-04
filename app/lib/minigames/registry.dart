@@ -1,10 +1,12 @@
 import 'package:mg_api/mg_api.dart';
+import 'package:mg_balik/mg_balik.dart';
 import 'package:mg_bowling/mg_bowling.dart';
 import 'package:mg_cara/mg_cara.dart';
 import 'package:mg_cihly/mg_cihly.dart';
 import 'package:mg_ctyri/mg_ctyri.dart';
 import 'package:mg_dama/mg_dama.dart';
 import 'package:mg_desetitisic/mg_desetitisic.dart';
+import 'package:mg_dondurma/mg_dondurma.dart';
 import 'package:mg_doubledutch/mg_doubledutch.dart';
 import 'package:mg_durak/mg_durak.dart';
 import 'package:mg_okey/mg_okey.dart';
@@ -83,6 +85,8 @@ const Map<MinigameId, Minigame> minigames = {
   MinigameId.sachy: SachyGame(),
   MinigameId.gorodki: GorodkiGame(),
   MinigameId.durak: DurakGame(),
-  // Istanbul local game (specs/minigames/okey.md).
+  // Istanbul local games (specs/minigames/balik.md, dondurma.md, okey.md).
+  MinigameId.balik: BalikGame(),
+  MinigameId.dondurma: DondurmaGame(),
   MinigameId.okey: OkeyGame(),
 };

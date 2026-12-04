@@ -1382,3 +1382,136 @@ body {
   transform: rotate(90deg);
   margin-right: var(--space-md);
 }
+/* Okey (specs/minigames/okey.md) */
+.okey {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  background: var(--color-okey-felt);
+  touch-action: none;
+  user-select: none;
+}
+.okey-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+.okey-mid {
+  justify-content: space-between;
+  align-items: center;
+}
+.okey-center {
+  display: flex;
+  gap: var(--space-sm);
+}
+.okey-seat,
+.okey-stock,
+.okey-own {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border-radius: var(--radius-button);
+}
+.okey-seat.turn,
+.okey-own.turn {
+  outline: 2px solid var(--color-brand-accent);
+}
+.okey-seat.tap,
+.okey-stock.tap {
+  cursor: pointer;
+  background: var(--color-ui-pill);
+  outline: 2px dashed var(--color-brand-accent);
+}
+.okey-own {
+  align-self: center;
+  min-width: 96px;
+}
+.okey-own.drop {
+  background: var(--color-ui-pill);
+}
+.okey-name {
+  font-size: 13px;
+  color: var(--color-ui-text);
+  white-space: nowrap;
+}
+.okey-count {
+  font-size: 11px;
+  color: var(--color-ui-text-muted);
+}
+.okey-tile {
+  width: 34px;
+  height: 48px;
+  border-radius: 4px;
+  background: var(--color-okey-tile);
+  border-bottom: 3px solid var(--color-okey-tile-edge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 20px;
+  box-sizing: border-box;
+}
+.okey-tile.c0 {
+  color: var(--color-okey-red);
+}
+.okey-tile.c1 {
+  color: var(--color-okey-blue);
+}
+.okey-tile.c2 {
+  color: var(--color-okey-black);
+}
+.okey-tile.c3 {
+  color: var(--color-okey-yellow);
+}
+.okey-tile.wild {
+  box-shadow: inset 0 0 0 3px var(--color-okey-wild);
+}
+.okey-tile.back {
+  background: var(--color-okey-tile-edge);
+}
+.okey-tile.empty {
+  background: transparent;
+  border: 1px dashed var(--color-ui-text-faint);
+}
+.okey-tile.sel {
+  transform: translateY(-6px);
+  outline: 2px solid var(--color-brand-accent);
+}
+.okey-tile.lifted {
+  opacity: 0.3;
+}
+.okey-tile.ghost {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  transform: translate(-50%, -60%) scale(1.2);
+}
+.okey-rack {
+  display: grid;
+  grid-template-columns: repeat(var(--okey-cols), 1fr);
+  gap: 2px;
+  padding: var(--space-xs);
+  background: var(--color-okey-rack);
+  border-radius: var(--radius-button);
+}
+.okey-slot {
+  aspect-ratio: 0.72;
+  background: var(--color-okey-rack-slot);
+  border-radius: 3px;
+  display: flex;
+}
+.okey-slot .okey-tile {
+  width: 100%;
+  height: 100%;
+  font-size: min(5vw, 22px);
+  touch-action: none;
+  cursor: grab;
+}
+.okey-buttons {
+  flex-wrap: wrap;
+}
