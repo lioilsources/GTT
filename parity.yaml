@@ -927,7 +927,7 @@
   flutter: done
   web: done
 
-- id: F-110
+- id: F-112
   name: "Místní vozidla Tokia: Momiji K, Kumo 90 Cab, Kotori Kei Van, Suzume 50 (M4-S5)"
   level: P2
   spec: specs/cars.md@2
