@@ -18,8 +18,8 @@ import { overlays, PauseGate, pausingOverlays } from '../src/pause';
 import { carPose, PedestrianWorld } from '../src/peds/pedestrians';
 import { phoneAppIds } from '../src/phone/phone';
 import { canonical, rulesModules } from '../src/rules/vectors';
-import { moveTo, stationInReach, stationsOf, taxiChoices, taxiTargets, travelOffered, TravelWorld } from '../src/travel/fast';
-import { metroFare, taxiFare, travelConfig, travelDistDm, TravelRules, type TravelAction, type TravelConfig } from '../src/travel/rules';
+import { moveTo, piersOf, stationInReach, stationsOf, taxiChoices, taxiTargets, travelOffered, TravelWorld } from '../src/travel/fast';
+import { ferryFare, metroFare, taxiFare, travelConfig, travelDistDm, TravelRules, type TravelAction, type TravelConfig } from '../src/travel/rules';
 import { City } from '../src/world/model';
 
 const root = join(__dirname, '..', '..');
@@ -28,7 +28,7 @@ const car = JSON.parse(readFileSync(join(root, 'content', 'cars', 'm0_coupe.json
 
 afterEach(() => overlays.clear());
 
-const cfg: TravelConfig = { stations: ['a', 'b', 'c'], fareBase: 30, farePerKm: 4, taxiBase: 60, taxiPerKm: 25 };
+const cfg: TravelConfig = { stations: ['a', 'b', 'c'], piers: ['pa', 'pb'], fareBase: 30, farePerKm: 4, taxiBase: 60, taxiPerKm: 25, ferryBase: 40, ferryPerKm: 8 };
 const p = (a: Record<string, unknown>): TravelAction => ({ by: 'player', ...a }) as TravelAction;
 
 describe('travel rules (specs/travel.md)', () => {
@@ -49,7 +49,8 @@ describe('travel rules (specs/travel.md)', () => {
 
   it('config from tuning', () => {
     const t = tuning.travel;
-    expect(travelConfig(t, ['x'])).toEqual({ stations: ['x'], fareBase: t.fareBase, farePerKm: t.farePerKm, taxiBase: t.taxiBase, taxiPerKm: t.taxiPerKm });
+    expect(travelConfig(t, ['x'])).toEqual({ stations: ['x'], piers: [], fareBase: t.fareBase, farePerKm: t.farePerKm, taxiBase: t.taxiBase, taxiPerKm: t.taxiPerKm, ferryBase: t.ferryBase, ferryPerKm: t.ferryPerKm });
+    expect(travelConfig(t, ['x'], ['p']).piers).toEqual(['p']);
   });
 
   it('init, load (unknown and duplicates drop), unlock, legalActions', () => {
@@ -58,7 +59,10 @@ describe('travel rules (specs/travel.md)', () => {
     expect(s).toEqual({ unlocked: [], paid: 0, last: { op: '', amount: 0 } });
     s = r.apply(s, p({ op: 'load', unlocked: ['c', 'zz', 'a', 'c'] }));
     expect(s.unlocked).toEqual(['c', 'a']);
-    expect(r.legalActions(s)).toEqual([{ by: 'player', op: 'load', unlocked: [] }, { by: 'player', op: 'unlock', station: 'b' }]);
+    expect(r.legalActions(s)).toEqual([
+      { by: 'player', op: 'load', unlocked: [] }, { by: 'player', op: 'unlock', station: 'b' },
+      { by: 'player', op: 'unlock', station: 'pa' }, { by: 'player', op: 'unlock', station: 'pb' },
+    ]);
     s = r.apply(s, p({ op: 'unlock', station: 'b' }));
     expect(s.unlocked).toEqual(['c', 'a', 'b']);
     expect(r.apply(s, p({ op: 'unlock', station: 'a' })).unlocked).toEqual(['c', 'a', 'b']);
@@ -96,8 +100,30 @@ describe('travel rules (specs/travel.md)', () => {
     for (const a of bad) expect(() => r.apply(s, a as unknown as TravelAction), JSON.stringify(a)).toThrow();
   });
 
-  it('registered for vectors with specVersion 1; save rules at specVersion 4', () => {
-    expect(rulesModules['travel']!().specVersion).toBe(1);
+  it('v2 ferry: piers unlock and load like stations, ferry only between unlocked piers, metro only between stations', () => {
+    const r = new TravelRules();
+    expect(ferryFare(cfg, 0)).toBe(40);
+    expect(ferryFare(cfg, 38245)).toBe(70);
+    let s = r.init(cfg, 1);
+    expect(r.legalActions(s).map((a) => (a as { station?: string }).station ?? a.op)).toEqual(['load', 'a', 'b', 'c', 'pa', 'pb']);
+    s = r.apply(s, p({ op: 'load', unlocked: ['pb', 'a', 'zz', 'pb'] }));
+    expect(s.unlocked).toEqual(['pb', 'a']);
+    s = r.apply(s, p({ op: 'unlock', station: 'pa' }));
+    s = r.apply(s, p({ op: 'ferry', from: 'pa', to: 'pb', distDm: 38245, cash: 70 }));
+    expect(s.last).toEqual({ op: 'ferry', amount: 70 });
+    s = r.apply(s, p({ op: 'unlock', station: 'b' }));
+    for (const bad of [
+      { op: 'ferry', from: 'pa', to: 'pb', distDm: 38245, cash: 69 },
+      { op: 'ferry', from: 'pa', to: 'pa', distDm: 0, cash: 100 },
+      { op: 'ferry', from: 'a', to: 'b', distDm: 10, cash: 100 },
+      { op: 'ferry', from: 'pa', to: 'pb', distDm: -1, cash: 100 },
+      { op: 'metro', from: 'pa', to: 'pb', distDm: 10, cash: 100 },
+      { op: 'metro', from: 'a', to: 'pa', distDm: 10, cash: 100 },
+    ]) expect(() => r.apply(s, p(bad))).toThrow();
+  });
+
+  it('registered for vectors with specVersion 2; save rules at specVersion 4', () => {
+    expect(rulesModules['travel']!().specVersion).toBe(2);
     expect(rulesModules['travel']!().id).toBe('travel');
     expect(new SaveRules().specVersion).toBe(4);
   });
@@ -114,6 +140,8 @@ const spots = [
   spot('pier', 'pier', 200, 'sipky'),
   spot('garage', 'garage', 250),
   spot('st_e', 'subway', 500),
+  spot('ferry_w', 'ferry', -600),
+  spot('ferry_e', 'ferry', 700),
 ];
 const landmark = (id: string, x: number, y: number, hero: boolean) => create(LandmarkSchema, { id, name: `${id} name`, x: x * 10, y: y * 10, hero });
 
@@ -203,6 +231,30 @@ describe('fast travel in the world (synthetic city)', () => {
     expect(gate.frame(1 / 60, null)).toBe(0);
     release();
     expect(gate.frame(1 / 60, null)).toBeCloseTo(1 / 60);
+  });
+
+  it('v2 ferry piers: kind ferry, unlocked by passing, "Trajekt" card lists only piers with ferry fares', () => {
+    const l = tuning.loop;
+    const cash = wallet(1000);
+    const piers = piersOf(city.spots.items);
+    expect(piers.map((s) => s.id)).toEqual(['ferry_w', 'ferry_e']);
+    expect(piers.every((s) => s.pier)).toBe(true);
+    const w = new TravelWorld(stationsOf(city.spots.items), tuning, cash, piers);
+    expect(w.pass(-600, 0, 0, tr.unlockM).map((s) => s.id)).toEqual(['ferry_w']);
+    expect(w.anyPierLocked).toBe(true);
+    w.pass(100, 0, 0, tr.unlockM);
+    w.pass(700, 0, 0, tr.unlockM);
+    expect(w.unlocked).toEqual(['ferry_w', 'st_c', 'ferry_e']);
+    expect(w.anyPierLocked).toBe(false);
+    expect(w.anyLocked).toBe(true);
+    expect(w.stationAt(700, 0, 0, 0, l)?.id).toBe('ferry_e');
+    const ch = w.metroChoices('ferry_e');
+    expect(ch.map((c) => [c.point.id, c.distDm, c.fare])).toEqual([['ferry_w', 13000, ferryFare(w.config, 13000)]]);
+    expect(w.metroChoices('st_c').map((c) => c.point.id)).toEqual([]);
+    expect(w.metro('ferry_e', 'ferry_w')).toBe(ferryFare(w.config, 13000));
+    expect(cash.cash).toBe(1000 - ferryFare(w.config, 13000));
+    expect(w.state.last.op).toBe('ferry');
+    expect(w.metro('ferry_e', 'st_c')).toBeNull();
   });
 
   it('metro and taxi take the fare from the cars-state cash; not enough = null, cash unchanged', () => {

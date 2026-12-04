@@ -14,7 +14,7 @@ import { overlays } from '../pause';
 import { registerPhoneApp, type PhoneApi } from '../phone';
 import type { CameraRig } from '../render/worldView';
 import type { City } from '../world/model';
-import { moveTo, stationsOf, taxiChoices, taxiTargets, travelOffered, TravelWorld, type MoveWorld, type TravelPoint } from './fast';
+import { moveTo, piersOf, stationsOf, taxiChoices, taxiTargets, travelOffered, TravelWorld, type MoveWorld, type TravelPoint } from './fast';
 
 type T = (k: MessageKey, a?: Record<string, string | number>) => string;
 
@@ -40,11 +40,11 @@ export interface FastTravelEnv {
 export interface FastTravelFeature {
   /** Null when travel is off (no module). */
   readonly world: TravelWorld | null;
-  /** HUD tick (~10×/s): unlocking by passing, the "Metro" button. */
+  /** HUD tick (~10×/s): unlocking by passing, the "Metro" / "Trajekt" button. */
   hud(dt: number): void;
-  /** Station entrances on the overlay canvas (CSS pixels). */
+  /** Station entrances and ferry piers on the overlay canvas (CSS pixels). */
   draw(ctx: CanvasRenderingContext2D, w: number, h: number): void;
-  /** Opens the metro card at the station in reach (debug, tests); false when not offered. */
+  /** Opens the metro (or ferry) card at the station or pier in reach (debug, tests); false when not offered. */
   openMetro(): boolean;
   /** Takes a taxi to the target id (debug, tests); false when not offered or not affordable. */
   taxi(id: string): boolean;
@@ -57,7 +57,8 @@ export function installFastTravel(env: FastTravelEnv): FastTravelFeature {
   const tr = tuning.travel;
   if (!tr.enabled) return off;
   const stations = stationsOf(city.spots.items);
-  const world = new TravelWorld(stations, tuning, { get: () => fleet.state.cash, set: (c) => fleet.setCash(c) });
+  const piers = piersOf(city.spots.items);
+  const world = new TravelWorld(stations, tuning, { get: () => fleet.state.cash, set: (c) => fleet.setCash(c) }, piers);
   world.load(loop.savedStations);
   loop.stations = () => [...world.unlocked];
   const targets = taxiTargets(city.spots.items, minigameCatalog, city.graph, city.landmarks.items, tuning.minigames.taxi.destSearchM);
@@ -115,14 +116,14 @@ export function installFastTravel(env: FastTravelEnv): FastTravelFeature {
         onclick: () => {
           if (world.metro(from.id, ch.point.id) === null) return;
           close();
-          travel(ch.point, 'M');
+          travel(ch.point, from.pier ? '⛴' : 'M');
         },
       }, t('travelFare', { name: ch.point.name, fare: ch.fare })));
     const sheet = h('div.mg-sheet.travel-card', {},
       h('div.mg-card', {},
         h('h2', {}, from.name),
         ...rows,
-        world.anyLocked ? h('p.travel-hint', {}, t('travelLocked')) : null,
+        (from.pier ? world.anyPierLocked : world.anyLocked) ? h('p.travel-hint', {}, t(from.pier ? 'travelFerryLocked' : 'travelLocked')) : null,
         h('button.mg-btn.ghost', { type: 'button', onclick: close }, t('travelClose'))));
     document.body.append(sheet);
     closeCard = close;
@@ -160,7 +161,7 @@ export function installFastTravel(env: FastTravelEnv): FastTravelFeature {
   });
   phone.mapPoints.push(() => world.unlocked.map((id) => {
     const s = world.station(id)!;
-    return { x: s.x, y: s.y, color: tokens.colorTravelEntry };
+    return { x: s.x, y: s.y, color: s.pier ? tokens.colorTravelFerry : tokens.colorTravelEntry };
   }));
 
   return {
@@ -170,25 +171,28 @@ export function installFastTravel(env: FastTravelEnv): FastTravelFeature {
       const c = drive.car;
       const fresh = world.pass(c.x, c.y, c.layer, tr.unlockM);
       if (fresh.length > 0) {
-        toast.textContent = t('travelUnlocked', { name: fresh[fresh.length - 1]!.name });
+        const last = fresh[fresh.length - 1]!;
+        toast.textContent = t(last.pier ? 'travelPierUnlocked' : 'travelUnlocked', { name: last.name });
         toast.hidden = false;
         toastS = tuning.nav.toastS;
         void loop.save();
       }
-      metroBtn.hidden = stationHere() === null;
+      const here = stationHere();
+      metroBtn.hidden = here === null;
+      if (here) metroBtn.textContent = t(here.pier ? 'travelFerry' : 'travelMetro');
     },
     draw(ctx, w, hgt) {
-      if (stations.length === 0) return;
+      if (world.stops.length === 0) return;
       const rig = env.rig;
       const ppm = w / rig.viewWidth;
-      const ew = tr.entryWM * ppm, el = tr.entryLM * ppm;
-      for (const s of stations) {
+      for (const s of world.stops) {
+        const ew = (s.pier ? tr.pierWM : tr.entryWM) * ppm, el = (s.pier ? tr.pierLM : tr.entryLM) * ppm;
         const p = rig.toScreen(s.x, s.y, w, hgt, tuning);
         if (p.x < -el || p.y < -el || p.x > w + el || p.y > hgt + el) continue;
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(rig.screenAngle(s.heading));
-        ctx.fillStyle = world.isUnlocked(s.id) ? tokens.colorTravelEntry : tokens.colorTravelEntryLocked;
+        ctx.fillStyle = !world.isUnlocked(s.id) ? tokens.colorTravelEntryLocked : s.pier ? tokens.colorTravelFerry : tokens.colorTravelEntry;
         ctx.fillRect(-el / 2, -ew / 2, el, ew);
         ctx.restore();
       }
