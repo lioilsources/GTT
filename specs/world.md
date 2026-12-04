@@ -33,7 +33,7 @@ specifikace: reliéf a šikmý pohled `specs/terrain.md`, pohledy `specs/camera.
 - **Stěny:** barva fasády `facades[seed mod len]` (památka `landmark`), odstín podle světové strany
   `ambient + (1 − ambient) · max(0, n · slunce)`, kde `n` je vnější normála stěny a slunce
   `(sunX, sunY)` z `light.<day|night>`, krát jitter budovy `0,94 + ((seed >> 8) & 255) / 255 · 0,12`.
-  Na stěně je textura oken (u podél stěny, v podle zobrazené výšky), barva vrcholu se jí násobí.
+  Na stěně je textura oken (u podél stěny, v podle výšky), barva vrcholu se jí násobí.
 - **Střecha:** předtriangulovaný půdorys v zobrazené výšce, barva fasády × `roofLight` × jitter
   (ve stylu A podle `specs/style.md` v2).
 - Pořadí kreslení shora podle plánu kap. 6.3 (země, voda a parky; silnice a značení; tunel jen
