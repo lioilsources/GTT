@@ -187,7 +187,7 @@ items:
      started: 2026-11-22T23:29, done: 2026-11-22T23:51, commit: a01c696, evidence: "soak 10 smyček s uložením v5 (obchody, přesuny, garáž) v obou klientech: web/test/loop.test.ts, app/test/loop_soak_test.dart; chybí 10 smyček s budkami, počasím a Foťákem ručně na telefonu"}
   - {id: M2-A3, milestone: M2, name: "60 fps v dešti na Times Square na obou telefonech", size: S, status: "čeká na Ol1na",
      started: 2026-11-22T22:53, done: 2026-11-22T23:20, commit: edd665b, evidence: "počasí F-043 v obou klientech (web headless déšť +1 draw call), benchmark ?bench; chybí měření 60 fps v dešti na Times Square na obou telefonech"}
-  - {id: M2-A4, milestone: M2, name: "matice parity pro rozsah M2 zelená", size: M, status: todo}
+  - {id: M2-A4, milestone: M2, name: "matice parity pro rozsah M2 zelená", size: M, status: hotovo, started: 2026-12-04T20:13, done: 2026-12-04T20:45, evidence: "parity.yaml: všech 110 položek flutter i web done (po F-112 auta Tokia, PR #487, #499); metro parity report green"}
   - {id: M2-A5, milestone: M2, name: "soft launch (rozhoduje Ol1n)", size: M, status: "čeká na Ol1na",
      started: 2026-11-24T23:28, done: 2026-11-24T23:28, commit: e3220cf, evidence: "release do TestFlightu a Firebase běží (M1-A4), web na Pages; soft launch rozhoduje Ol1n"}
   # ---------- M4 – Tokio (plans/M4_TOKIO.md)
@@ -199,17 +199,19 @@ items:
      started: 2026-11-23T00:46, done: 2026-11-23T03:10, commit: 1f1c69d, evidence: "paleta stylu D podle style checku (art 7b7c742) v design/tokens.json color.city.tokyo, vržené stíny, střechy s okrajem a zebry v tuning style; parita F-046 obě done; vzhled posuzuje Ol1n (viz M4-S2)"}
   - {id: M4-S4, milestone: M4, name: "grafika Tokia: pohlednice, textury, suvenýry (L40S)", size: M, status: "čeká na Ol1na",
      started: 2026-11-23T02:23, done: 2026-11-25T23:45, commit: 1f47091, evidence: "assets/postcards/tokyo 25 pohlednic, assets/cities/tokyo textury, style check (7b7c742), fotomísta a 3 suvenýry (1f47091), portréty NPC (5941338), přibalení ve F s testem složek (282cf67); posoudit grafiku na Ol1novi"}
-  - {id: M4-S5, milestone: M4, name: "místní vozidla Tokia", size: M, status: todo}
+  - {id: M4-S5, milestone: M4, name: "místní vozidla Tokia", size: M, status: "čeká na Ol1na", started: 2026-12-04T14:57, done: 2026-12-04T21:02,
+     evidence: "PR #487 (Momiji K, Kumo 90 Cab, Kotori Kei Van, Suzume 50: fiktivní, tags tokyo, laky stylu D, parkují; specs/cars.md odstavec M4), #493 (drivetrain test uvolňuje Box2D světy), #499 (sprity, dávka tokyo-cars), #500 (řádky v app/pubspec.yaml); klienti beze změny kódu (CarId), parita F-112 obě done; na Ol1novi: auta v Tokiu na telefonu"}
   - {id: M4-S6, milestone: M4, name: "tři místní minihry Tokia", size: L, status: "čeká na Ol1na", started: 2026-12-04T14:40, done: 2026-12-04T15:40,
      evidence: "Daruma otoši (flick, celočíselný model rány a houpání), Kendama (rhythm, miska/hrot), Šógi (board, minišógi 5×5 s vysazováním): PR #484 (spec v1, tuning, i18n, tokeny, spoty), #489 (W), #490 (F), shared done (vektory 7+7+5 nahrané webem, F shodně); parita F-109/F-110/F-111 obě done; spoty Nakamise Toy Stall, Ueno Park Fountain, Jinbōchō Shōgi Salon v balíčku abb963a8320e; na Ol1novi: výběr her a obtížnost"}
-  - {id: M4-S7, milestone: M4, name: "tokijské skity a pas", size: M, status: todo}
+  - {id: M4-S7, milestone: M4, name: "tokijské skity a pas", size: M, status: "čeká na Ol1na", started: 2026-12-04T15:15, done: 2026-12-04T20:13,
+     evidence: "PR #494: 20 skitů city: tokyo (ulice 6, bar 3, obchod 2, výhra 3, prohra 3, nehoda 2, majitel auta 1), {en, cs}, místní příchuť jen vlaky, automaty, onigiri, období dešťů, sakury, levostranný provoz; metro validate, web dialogue 8/8, flutter npc_dialogue 10/10, go test internal/npc; pas: 25 pohlednic Tokia (M4-S4); texty jsou DRAFT k přečtení"}
   - {id: M4-A1, milestone: M4, name: "citypack validate tokyo projde", size: S, status: hotovo,
      started: 2026-11-23T00:25, done: 2026-11-23T00:46, commit: 1f1c69d, evidence: "run/bin/citypack validate tokyo: validate ok (balíček e9d119a89a37, 9,4 MB < 40 MB)"}
   - {id: M4-A2, milestone: M4, name: "60 fps v Tokiu na obou telefonech", size: S, status: "čeká na Ol1na",
      started: 2026-11-23T02:40, done: 2026-11-23T03:08, commit: 10a45e4, evidence: "Tokio v obou klientech (F-046), web 60 fps na GPU v Chromu; chybí měření v Ginze a u nádraží na obou telefonech"}
   - {id: M4-A3, milestone: M4, name: "přepnutí tří měst 10× bez pádu", size: S, status: "čeká na Ol1na",
      started: 2026-11-23T02:40, done: 2026-11-23T02:56, commit: 1ccf9a0, evidence: "soak přepnutí přes všechna CityId bez úniku těles v obou klientech (web/test/citySoak.test.ts, app/test/cities_soak_test.dart); chybí 10 přepnutí ručně na telefonu"}
-  - {id: M4-A4, milestone: M4, name: "matice parity pro rozsah M4 zelená", size: M, status: todo}
+  - {id: M4-A4, milestone: M4, name: "matice parity pro rozsah M4 zelená", size: M, status: hotovo, started: 2026-12-04T20:13, done: 2026-12-04T20:45, evidence: "parity.yaml: všech 110 položek flutter i web done (po F-112 auta Tokia, PR #487, #499); metro parity report green"}
 
   # ---------- M5 – Terén, voda a zeleň, plynulá jízda (plans/M5_TEREN_PRIRODA.md, Prompts/02–04)
   - {id: M5-S1, milestone: M5, name: "FL1 nárazy do zdí a vyproštění v obou klientech (F-069)", size: L, status: "čeká na Ol1na", started: 2026-11-23T05:05,
@@ -232,7 +234,8 @@ items:
      started: 2026-11-23T10:10, done: 2026-11-23T11:05, commit: 96cad26, evidence: "PR #250 (web/oblique-t2), #224: ?camera=chase nebo tlačítko ◎/◢; headless Metal 430×860 Praha Nerudova shora 47 draw / 81k tri, šikmo 60 / 111k, p50 16,7 ms, p95 16,9 ms, přepnutí max 18,6 ms; test/chase.test.ts; čeká na 60 fps na telefonech a Ol1nův pohled"}
   - {id: M5-S10, milestone: M5, name: "T3 ladění kopců Prahy, minihry z reliéfu, nejprudší ulice", size: M, status: "čeká na Ol1na",
      started: 2026-11-23T10:44, done: 2026-11-23T11:27, commit: ea2e58b, evidence: "ladění kopců = L-S1 (docs/prague-hills.md, web/test/pragueHills.test.ts, panel Ladění s ?debug); minihry z reliéfu nejsou součástí (Prompts/05 L-S1)"}
-  - {id: M5-S11, milestone: M5, name: "metro stuckmap a počítadlo zaseknutí", size: S, status: todo}
+  - {id: M5-S11, milestone: M5, name: "metro stuckmap a počítadlo zaseknutí", size: S, status: hotovo, started: 2026-12-04T15:07, done: 2026-12-04T20:13,
+     evidence: "PR #491: metro stuckmap <city> [stuck.log] [--drive-min M] (top 10 míst po shlucích 25 m, nejbližší ulice z graph.pb, run/stuckmap/<city>.svg, counters.stuck per_10min do plans/progress.yaml); go test ./internal/stuckmap v tools/metro (dekódování grafu i gzip, nejbližší ulice, filtr města, shluky, projekce, SVG a počítadlo); ruční běh na tokijském balíčku: 33 událostí → 17 míst"}
   - {id: M5-S12, milestone: M5, name: "T4 šikmý pohled a kokpit ve F přes Flutter GPU (F-074, F-096 v2)", size: L, status: "čeká na Ol1na",
      started: 2026-12-02T12:40, done: 2026-12-02T14:40, evidence: "specs/camera.md v2; PR #416 (spec), #417 (CI Flutter 3.47.9), #420 (renderer world_engine: Flutter GPU, hloubka, MSAA, stack zemi v pořadí shora, mosty, prstenec lod, textura oken), #423 (pohledy Za autem a Kokpit v appce, cyklus 4 pohledů, značky na zemi, duchové a kroužky Spolu ve 3D), shared/t4-done (parita F-074 a F-096 flutter done); prototyp: CPU promítnutí + řazení 93k trojúhelníků p50 20,3 ms vs Flutter GPU 1,4–2 ms; testy packages/world_engine/test/view3d_test.dart, app/test/camera_view_test.dart; macOS profile NYC bench p99 snímku za autem 3–5 ms, kokpit 2,5–4,7 ms (shora 3,5–5); iOS simulátor oba pohledy; na Ol1novi: telefon (iPhone profile, Android s Vulkanem), pocit z pohledů"}
   - {id: M5-A1, milestone: M5, name: "citypack validate nyc, prague, tokyo s výškami a přírodou", size: S, status: hotovo,
@@ -303,7 +306,8 @@ items:
   - {id: M6-S5, milestone: M6, name: "místní vozidla Moskvy", size: M, status: "čeká na Ol1na", started: 2026-11-24T05:20, done: 2026-11-24T07:00, evidence: "PR #292: Sokol 21, Sokol 21 Taksi, trolejbus Iskra TB-9 (fiktivní, tag moscow, laky stylu E), parked.models; klienti vybírají auta podle tagu z generovaného CarId bez změn kódu; parita F-079 obě done; sprity čekají na L40S (docs/art-requests.md, moscow-cars), do té doby procedurální kresba"}
   - {id: M6-S6, milestone: M6, name: "místní minihry Moskvy", size: L, status: "čeká na Ol1na", started: 2026-11-24T09:00, done: 2026-11-24T09:35,
      evidence: "Bulvárové šachy (Gardner 5×5, negamax), Gorodki (celočíselná fyzika, 5 figur), Durak (podkidnoj, 1–3 NPC): specs v1 s Upřesněním, vektory (web lead: sachy 8, durak 8, gorodki 5 případů) projdou v obou klientech, Galerie, spoty Gogolův bulvár / Gorkého park / Chochlovský dvůr (PR #299, #300, #301, #302), parita F-080…F-082 obě done; chybí dohrát na telefonu a citypack publish moscow s novými spoty"}
-  - {id: M6-S7, milestone: M6, name: "moskevské skity a pas", size: M, status: todo}
+  - {id: M6-S7, milestone: M6, name: "moskevské skity a pas", size: M, status: "čeká na Ol1na", started: 2026-12-04T15:15, done: 2026-12-04T20:13,
+     evidence: "PR #494: 20 skitů city: moscow (ulice 6, bar 3, obchod 2, výhra 3, prohra 3, nehoda 2, majitel auta 1), {en, cs}, místní příchuť jen metro, břečka a sníh, trolejbusy, pelmeně, bliny, čaj ve skle; metro validate, web dialogue 8/8, flutter npc_dialogue 10/10, go test internal/npc; pas: 25 pohlednic Moskvy (M6-S4); texty jsou DRAFT k přečtení"}
   - {id: M6-A1, milestone: M6, name: "citypack validate moscow projde", size: S, status: hotovo,
      started: 2026-11-23T12:30, done: 2026-11-23T13:02, commit: 04d9cd6, evidence: "run/bin/citypack validate moscow: validate ok (balíček 2447e29ddc84, 4,9 MB)"}
   - {id: M6-A2, milestone: M6, name: "60 fps v Moskvě na obou telefonech", size: S, status: "čeká na Ol1na",
@@ -375,7 +379,7 @@ items:
   - {id: M9-A4, milestone: M9, name: "matice parity pro rozsah M9 zelená", size: M, status: hotovo, started: 2026-12-04T01:15, done: 2026-12-04T05:30, evidence: "parity.yaml: F-100 až F-105 a F-038 (travel v2) flutter i web done; metro parity report green"}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 2877, passing: 2877, measured: 2026-12-04T15:20}   # metro progress --tests
+  tests: {total: 2912, passing: 2912, measured: 2026-12-04T21:13}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}
