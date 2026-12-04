@@ -2,10 +2,25 @@
 """Odstranění pozadí (BiRefNet-general, MIT/Apache) přes ComfyUI-RMBG. Vstupní PNG zkopíruje do input/,
 výsledek (RGBA) uloží do --out se stejnou relativní cestou. Hotové přeskakuje.
   python3 run_rmbg.py --src png/npc --out alpha/npc --comfy-input /path/to/ComfyUI/input
+  python3 run_rmbg.py --src png/npc --out alpha/npc --base http://HOST:8188   (bez --comfy-input: nahraje přes /upload/image)
 """
-import argparse, json, os, shutil, sys, time, urllib.parse, urllib.request
+import argparse, json, os, shutil, sys, time, uuid, urllib.parse, urllib.request
 
-BASE = "http://127.0.0.1:8188"
+BASE = os.environ.get("COMFY_BASE", "http://127.0.0.1:8188")
+
+
+def upload(path, name):
+    """Nahraje PNG do ComfyUI input/gtt_rmbg/ přes /upload/image (když vstupní složka není dostupná lokálně)."""
+    b = uuid.uuid4().hex
+    body = b"".join([
+        f"--{b}\r\nContent-Disposition: form-data; name=\"subfolder\"\r\n\r\ngtt_rmbg\r\n".encode(),
+        f"--{b}\r\nContent-Disposition: form-data; name=\"overwrite\"\r\n\r\ntrue\r\n".encode(),
+        f"--{b}\r\nContent-Disposition: form-data; name=\"image\"; filename=\"{name}\"\r\n"
+        "Content-Type: image/png\r\n\r\n".encode(), open(path, "rb").read(), f"\r\n--{b}--\r\n".encode()])
+    req = urllib.request.Request(BASE + "/upload/image", data=body,
+                                 headers={"Content-Type": f"multipart/form-data; boundary={b}"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.loads(r.read())
 
 
 def call(path, body=None):
@@ -19,17 +34,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--comfy-input", required=True)
+    ap.add_argument("--comfy-input", help="lokálně dostupná složka ComfyUI input; bez ní upload přes API")
+    ap.add_argument("--base", help="ComfyUI URL (výchozí env COMFY_BASE nebo 127.0.0.1:8188)")
     a = ap.parse_args()
+    global BASE
+    BASE = (a.base or BASE).rstrip("/")
     files = sorted(os.path.relpath(os.path.join(d, f), a.src) for d, _, fs in os.walk(a.src) for f in fs if f.endswith(".png"))
     todo = [f for f in files if not os.path.exists(os.path.join(a.out, f))]
     print(json.dumps({"todo": len(todo), "skipped": len(files) - len(todo)}), flush=True)
-    stage = os.path.join(a.comfy_input, "gtt_rmbg")
-    os.makedirs(stage, exist_ok=True)
+    stage = os.path.join(a.comfy_input, "gtt_rmbg") if a.comfy_input else None
+    if stage:
+        os.makedirs(stage, exist_ok=True)
     ok = failed = 0
     for rel in todo:
         flat = rel.replace("/", "_")
-        shutil.copy(os.path.join(a.src, rel), os.path.join(stage, flat))
+        if stage:
+            shutil.copy(os.path.join(a.src, rel), os.path.join(stage, flat))
+        else:
+            upload(os.path.join(a.src, rel), flat)
         wf = {
             "i": {"class_type": "LoadImage", "inputs": {"image": f"gtt_rmbg/{flat}"}},
             "r": {"class_type": "BiRefNetRMBG", "inputs": {"image": ["i", 0], "model": "BiRefNet-general",
@@ -61,7 +83,8 @@ def main():
             failed += 1
             print(json.dumps({"name": rel, "error": str(e)}), flush=True)
         finally:
-            os.remove(os.path.join(stage, flat))
+            if stage:
+                os.remove(os.path.join(stage, flat))
     print(json.dumps({"images": {"ok": ok, "failed": failed}}), flush=True)
     sys.exit(1 if failed else 0)
 
