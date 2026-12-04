@@ -243,7 +243,11 @@ func Elevation(e *Env) error {
 	decks := map[string]float64{}
 	for _, l := range e.C.Landmarks {
 		if l.DeckHeightM > 0 {
-			decks[l.Name] = l.DeckHeightM
+			name := l.Name
+			if l.DeckName != "" {
+				name = l.DeckName
+			}
+			decks[name] = l.DeckHeightM
 		}
 	}
 	flagWaterBridges(g, wi, tp.BridgeOverWaterM)
