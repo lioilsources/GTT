@@ -26,6 +26,8 @@ const profiles: Profile[] = [
   { name: 'iphone_12_mini', width: 375, height: 812, dpr: 3 },
 ];
 const cities = ['nyc', 'prague', 'tokyo'] as const;
+/** Whole-profile limit (tool limit, not a game number): a hang must not eat the CI job. */
+const PROFILE_TIMEOUT_MS = 240_000;
 
 const argUrl = (() => {
   const i = process.argv.indexOf('--url');
@@ -127,19 +129,24 @@ async function runProfile(browser: Browser, base: string, p: Profile): Promise<R
     hasTouch: true,
     locale: 'cs-CZ',
   });
+  // No action waits forever: a hidden button or a busy page fails the step instead of the CI job.
+  ctx.setDefaultTimeout(30000);
   const page = await ctx.newPage();
+  const step = (name: string): void => console.error(`[smoke] ${p.name}: ${name}`);
   const errors: string[] = [];
   watchConsole(page, errors);
   const cdp = await ctx.newCDPSession(page);
   const out: Record<string, unknown> = { profile: p.name };
   try {
     // 1. Root URL (debug API on), 2. intro card.
+    step('load');
     out['first_frame_ms'] = Math.round(await loadCity(page, `${base}?debug`));
     const go = page.locator('.intro-go');
     if (await go.isVisible().catch(() => false)) await go.tap();
     check(!(await page.locator('.intro').isVisible().catch(() => false)), 'intro card did not close');
 
     // 3. Drive by touch: thumb up (boost), held.
+    step('drive');
     const a = await carPos(page);
     await drag(cdp, p.width / 2, p.height * 0.7, -s.dragPx, s.driveS * 1000);
     const b = await carPos(page);
@@ -148,6 +155,7 @@ async function runProfile(browser: Browser, base: string, p: Profile): Promise<R
     check(moved >= s.minDriveM, `car moved ${moved.toFixed(1)} m in ${s.driveS} s, want ≥ ${s.minDriveM} m`);
 
     // 4. Phone and feed swipe up, then down.
+    step('feed');
     await page.locator('#buttons button', { hasText: '☎' }).tap();
     const feedApp = page.locator('.phone-app', { hasText: t('cs', 'app_feed') });
     if (await feedApp.isVisible().catch(() => false)) await feedApp.tap();
@@ -169,6 +177,7 @@ async function runProfile(browser: Browser, base: string, p: Profile): Promise<R
     check(back === first, `swipe down did not return (${first} → ${second} → ${back})`);
 
     // 5. Cities.
+    step('cities');
     const cityMs: Record<string, number> = {};
     for (const c of cities) cityMs[c] = Math.round(await loadCity(page, `${base}?city=${c}&debug&nointro`));
     out['city_first_frame_ms'] = cityMs;
@@ -193,7 +202,16 @@ async function main(): Promise<void> {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const results: Record<string, unknown>[] = [];
   try {
-    for (const p of profiles) results.push(await runProfile(browser, base, p));
+    // A watchdog per profile: a hung CDP call ends as a failed profile with its last step in the log.
+    for (const p of profiles) {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const watchdog = new Promise<Record<string, unknown>>((resolve) => {
+        timer = setTimeout(() => resolve({ profile: p.name, ok: false, error: `no result in ${PROFILE_TIMEOUT_MS / 1000} s` }), PROFILE_TIMEOUT_MS);
+      });
+      results.push(await Promise.race([runProfile(browser, base, p), watchdog]));
+      clearTimeout(timer);
+      if (!results[results.length - 1]!['ok']) break;
+    }
   } finally {
     await browser.close();
     preview?.proc.kill();
