@@ -121,6 +121,25 @@ const swipeStart = (page: Page, swipe: number): Promise<{ x: number; top: number
     return { x: f.left + 8, top: f.top + 8, bottom: f.top + 8 + px };
   }, swipe);
 
+/**
+ * Waits until the feed stands still: no strip offset (the snap tween ended, specs/phone.md) and the
+ * same card in the middle twice in a row. A slow CI frame can stretch the snap far past feed_snap_ms,
+ * and a swipe that starts during it is ignored.
+ */
+async function feedSettled(page: Page): Promise<void> {
+  let last: string | null = null;
+  for (let i = 0; i < 40; i++) {
+    await page.waitForTimeout(250);
+    const still = await page.evaluate(() => {
+      const strip = document.querySelector<HTMLElement>('.feed-strip');
+      return !strip || strip.style.transform === '';
+    });
+    const card = await centreCard(page);
+    if (still && card !== null && card === last) return;
+    last = card;
+  }
+}
+
 async function runProfile(browser: Browser, base: string, p: Profile): Promise<Record<string, unknown>> {
   const ctx: BrowserContext = await browser.newContext({
     viewport: { width: p.width, height: p.height },
@@ -160,19 +179,21 @@ async function runProfile(browser: Browser, base: string, p: Profile): Promise<R
     const feedApp = page.locator('.phone-app', { hasText: t('cs', 'app_feed') });
     if (await feedApp.isVisible().catch(() => false)) await feedApp.tap();
     await page.waitForSelector('.feed-card', { timeout: 10000 });
-    await page.waitForTimeout(400);
+    await feedSettled(page);
     const first = await centreCard(page);
     check(first !== null, 'no feed card in the middle of the feed');
     // Start the swipe on the card, not on its buttons (a touch on a button is not a swipe); the
     // swipe down starts on the second card, whose buttons may sit elsewhere.
     const up = await swipeStart(page, s.swipePx);
     await drag(cdp, up.x, up.bottom, -s.swipePx, 0);
-    await page.waitForTimeout(tuning.phone.feedSnapMs + 400);
+    await page.waitForTimeout(tuning.phone.feedSnapMs);
+    await feedSettled(page);
     const second = await centreCard(page);
     check(second !== null && second !== first, `swipe up kept the card (${first} → ${second})`);
     const down = await swipeStart(page, s.swipePx);
     await drag(cdp, down.x, down.top, s.swipePx, 0);
-    await page.waitForTimeout(tuning.phone.feedSnapMs + 400);
+    await page.waitForTimeout(tuning.phone.feedSnapMs);
+    await feedSettled(page);
     const back = await centreCard(page);
     check(back === first, `swipe down did not return (${first} → ${second} → ${back})`);
 
