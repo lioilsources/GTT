@@ -103,6 +103,8 @@ export class Tuning {
   readonly skids: TuningSkids;
   /** D1 measurement autopilot (specs/bench.md); route in content/bench/<city>.json. */
   readonly bench: TuningBench;
+  /** Demo shot ?demo=roadster (specs/bench.md v3 "Demo záběr", Prompts/05 L-S9); web only, never in play. */
+  readonly demo: TuningDemo;
   /** Mobile web smoke test in CI (specs/bench.md "Kouřový test", Prompts/05 L-S6); web only. */
   readonly smoke: TuningSmoke;
   readonly hud: TuningHud;
@@ -217,6 +219,7 @@ export class Tuning {
     this.props = new TuningProps(r.sub('props'));
     this.skids = new TuningSkids(r.sub('skids'));
     this.bench = new TuningBench(r.sub('bench'));
+    this.demo = new TuningDemo(r.sub('demo'));
     this.smoke = new TuningSmoke(r.sub('smoke'));
     this.hud = new TuningHud(r.sub('hud'));
     this.minigames = new TuningMinigames(r.sub('minigames'));
@@ -273,6 +276,7 @@ export class Tuning {
       props: this.props.toJson(),
       skids: this.skids.toJson(),
       bench: this.bench.toJson(),
+      demo: this.demo.toJson(),
       smoke: this.smoke.toJson(),
       hud: this.hud.toJson(),
       minigames: this.minigames.toJson(),
@@ -1846,6 +1850,115 @@ export class TuningBench {
   static readonly keys = ['lookahead_m', 'lookahead_per_mps', 'steer_gain', 'corner_lookahead_m', 'corner_turn_rad', 'corner_speed_mps', 'brake_per_mps', 'stuck_s', 'stuck_mps', 'respawn_ahead_m', 'arrive_m', 'warmup_s', 'search_back_m', 'search_ahead_m'] as const;
 }
 
+/** Demo shot ?demo=roadster (specs/bench.md v3 "Demo záběr", Prompts/05 L-S9); web only, never in play. */
+export class TuningDemo {
+  city: string;
+  car: string;
+  /** content/bench/<route>.json */
+  route: string;
+  /** camera view of the shot (specs/camera.md) */
+  camera: string;
+  /** the recording ends here (demo time, fixed frame 1 / drive.step_hz) */
+  durationS: number;
+  /** pilot offset right of the route line; the overtaking lane is −lane_m */
+  laneM: number;
+  /** how fast the pilot's line moves sideways */
+  laneShiftMps: number;
+  /** climb and hop speed (boost below it) */
+  speedMps: number;
+  /** after the pass, back in the lane */
+  cruiseMps: number;
+  /** route distance of the tram head at the start */
+  tramAtM: number;
+  /** the tram stands at its stop this long, then leaves */
+  tramHoldS: number;
+  /** traffic cars queued behind the tram */
+  queueCars: number;
+  queueGapM: number;
+  /** queue and tram are looked for this far ahead */
+  scanM: number;
+  /** pulls out this far behind the queue rear */
+  pullM: number;
+  /** takes off this far behind the queue rear */
+  hopGapM: number;
+  /** stays out this far past the tram head */
+  passM: number;
+  /** brakes to a stop within this after returning to the lane */
+  stopM: number;
+  /** braking to the stop: wanted speed sqrt(2 · stop_mps2 · metres left) */
+  stopMps2: number;
+  /** brake input never below this while stopping */
+  stopMinBrake: number;
+  /** og.png moment; 0 = the middle of the hop */
+  ogAtS: number;
+  videoW: number;
+  videoH: number;
+  /** recorded frames per demo second (drive.step_hz / video_fps steps each) */
+  videoFps: number;
+  ogW: number;
+  ogH: number;
+
+  constructor(r: R) {
+    this.city = r.s('city');
+    this.car = r.s('car');
+    this.route = r.s('route');
+    this.camera = r.s('camera');
+    this.durationS = r.d('duration_s');
+    this.laneM = r.d('lane_m');
+    this.laneShiftMps = r.d('lane_shift_mps');
+    this.speedMps = r.d('speed_mps');
+    this.cruiseMps = r.d('cruise_mps');
+    this.tramAtM = r.d('tram_at_m');
+    this.tramHoldS = r.d('tram_hold_s');
+    this.queueCars = r.i('queue_cars');
+    this.queueGapM = r.d('queue_gap_m');
+    this.scanM = r.d('scan_m');
+    this.pullM = r.d('pull_m');
+    this.hopGapM = r.d('hop_gap_m');
+    this.passM = r.d('pass_m');
+    this.stopM = r.d('stop_m');
+    this.stopMps2 = r.d('stop_mps2');
+    this.stopMinBrake = r.d('stop_min_brake');
+    this.ogAtS = r.d('og_at_s');
+    this.videoW = r.i('video_w');
+    this.videoH = r.i('video_h');
+    this.videoFps = r.i('video_fps');
+    this.ogW = r.i('og_w');
+    this.ogH = r.i('og_h');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      city: this.city,
+      car: this.car,
+      route: this.route,
+      camera: this.camera,
+      duration_s: this.durationS,
+      lane_m: this.laneM,
+      lane_shift_mps: this.laneShiftMps,
+      speed_mps: this.speedMps,
+      cruise_mps: this.cruiseMps,
+      tram_at_m: this.tramAtM,
+      tram_hold_s: this.tramHoldS,
+      queue_cars: this.queueCars,
+      queue_gap_m: this.queueGapM,
+      scan_m: this.scanM,
+      pull_m: this.pullM,
+      hop_gap_m: this.hopGapM,
+      pass_m: this.passM,
+      stop_m: this.stopM,
+      stop_mps2: this.stopMps2,
+      stop_min_brake: this.stopMinBrake,
+      og_at_s: this.ogAtS,
+      video_w: this.videoW,
+      video_h: this.videoH,
+      video_fps: this.videoFps,
+      og_w: this.ogW,
+      og_h: this.ogH,
+    };
+  }
+}
+
 /** Mobile web smoke test in CI (specs/bench.md "Kouřový test", Prompts/05 L-S6); web only. */
 export class TuningSmoke {
   /** budget from navigation to the first frame with the car's chunks */
@@ -1950,6 +2063,10 @@ export class TuningMinigames {
   readonly dondurma: TuningMinigamesDondurma;
   /** M9 Istanbul local game (specs/minigames/okey.md) */
   readonly okey: TuningMinigamesOkey;
+  /** M4 Tokyo local games (specs/minigames/daruma.md, kendama.md, shogi.md) */
+  readonly daruma: TuningMinigamesDaruma;
+  readonly kendama: TuningMinigamesKendama;
+  readonly shogi: TuningMinigamesShogi;
 
   constructor(r: R) {
     this.timeCapS = r.i('time_cap_s');
@@ -1992,6 +2109,9 @@ export class TuningMinigames {
     this.balik = new TuningMinigamesBalik(r.sub('balik'));
     this.dondurma = new TuningMinigamesDondurma(r.sub('dondurma'));
     this.okey = new TuningMinigamesOkey(r.sub('okey'));
+    this.daruma = new TuningMinigamesDaruma(r.sub('daruma'));
+    this.kendama = new TuningMinigamesKendama(r.sub('kendama'));
+    this.shogi = new TuningMinigamesShogi(r.sub('shogi'));
   }
 
   toJson(): Record<string, unknown> {
@@ -2036,6 +2156,9 @@ export class TuningMinigames {
       balik: this.balik.toJson(),
       dondurma: this.dondurma.toJson(),
       okey: this.okey.toJson(),
+      daruma: this.daruma.toJson(),
+      kendama: this.kendama.toJson(),
+      shogi: this.shogi.toJson(),
     };
   }
 }
@@ -3939,6 +4062,196 @@ export class TuningMinigamesOkey {
       time_cap_s: this.timeCapS,
       ai_think_s: this.aiThinkS,
       rack_cols: this.rackCols,
+    };
+  }
+}
+
+/** M4 Tokyo local games (specs/minigames/daruma.md, kendama.md, shogi.md) */
+export class TuningMinigamesDaruma {
+  towers: number;
+  /** knockable blocks per tower, the head excluded */
+  blocks: number;
+  /** light, medium, heavy block */
+  idealPower: number[];
+  /** half window of a clean knock by difficulty 1-5 */
+  window: number[];
+  perfectW: number;
+  goodW: number;
+  /** power scatter by difficulty */
+  jitter: number[];
+  /** wobble left over to the next strike */
+  settlePct: number;
+  wobStep: number;
+  weakWob: number;
+  strongWob: number;
+  strongStep: number;
+  /** the tower falls at this wobble */
+  wobMax: number;
+  perfectPts: number;
+  goodPts: number;
+  okPts: number;
+  clearBonus: number;
+  starPct: number[];
+  /** UI only: swipe length for power 100, per mille of the play width */
+  fullSwipe: number;
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.towers = r.i('towers');
+    this.blocks = r.i('blocks');
+    this.idealPower = r.il('ideal_power');
+    this.window = r.il('window');
+    this.perfectW = r.i('perfect_w');
+    this.goodW = r.i('good_w');
+    this.jitter = r.il('jitter');
+    this.settlePct = r.i('settle_pct');
+    this.wobStep = r.i('wob_step');
+    this.weakWob = r.i('weak_wob');
+    this.strongWob = r.i('strong_wob');
+    this.strongStep = r.i('strong_step');
+    this.wobMax = r.i('wob_max');
+    this.perfectPts = r.i('perfect_pts');
+    this.goodPts = r.i('good_pts');
+    this.okPts = r.i('ok_pts');
+    this.clearBonus = r.i('clear_bonus');
+    this.starPct = r.il('star_pct');
+    this.fullSwipe = r.i('full_swipe');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      towers: this.towers,
+      blocks: this.blocks,
+      ideal_power: this.idealPower,
+      window: this.window,
+      perfect_w: this.perfectW,
+      good_w: this.goodW,
+      jitter: this.jitter,
+      settle_pct: this.settlePct,
+      wob_step: this.wobStep,
+      weak_wob: this.weakWob,
+      strong_wob: this.strongWob,
+      strong_step: this.strongStep,
+      wob_max: this.wobMax,
+      perfect_pts: this.perfectPts,
+      good_pts: this.goodPts,
+      ok_pts: this.okPts,
+      clear_bonus: this.clearBonus,
+      star_pct: this.starPct,
+      full_swipe: this.fullSwipe,
+      time_cap_s: this.timeCapS,
+    };
+  }
+}
+
+export class TuningMinigamesKendama {
+  catches: number;
+  introCatches: number;
+  startGapMs: number[];
+  minGapMs: number[];
+  speedupEvery: number;
+  speedupMs: number;
+  spikeExtraMs: number;
+  spikePct: number[];
+  perfectMs: number;
+  goodMs: number;
+  okMs: number;
+  maxDrops: number;
+  perfectPts: number;
+  goodPts: number;
+  okPts: number;
+  spikeMult: number;
+  comboStep: number;
+  maxMult: number;
+  starPct: number[];
+  /** UI only */
+  leadInMs: number;
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.catches = r.i('catches');
+    this.introCatches = r.i('intro_catches');
+    this.startGapMs = r.il('start_gap_ms');
+    this.minGapMs = r.il('min_gap_ms');
+    this.speedupEvery = r.i('speedup_every');
+    this.speedupMs = r.i('speedup_ms');
+    this.spikeExtraMs = r.i('spike_extra_ms');
+    this.spikePct = r.il('spike_pct');
+    this.perfectMs = r.i('perfect_ms');
+    this.goodMs = r.i('good_ms');
+    this.okMs = r.i('ok_ms');
+    this.maxDrops = r.i('max_drops');
+    this.perfectPts = r.i('perfect_pts');
+    this.goodPts = r.i('good_pts');
+    this.okPts = r.i('ok_pts');
+    this.spikeMult = r.i('spike_mult');
+    this.comboStep = r.i('combo_step');
+    this.maxMult = r.i('max_mult');
+    this.starPct = r.il('star_pct');
+    this.leadInMs = r.i('lead_in_ms');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      catches: this.catches,
+      intro_catches: this.introCatches,
+      start_gap_ms: this.startGapMs,
+      min_gap_ms: this.minGapMs,
+      speedup_every: this.speedupEvery,
+      speedup_ms: this.speedupMs,
+      spike_extra_ms: this.spikeExtraMs,
+      spike_pct: this.spikePct,
+      perfect_ms: this.perfectMs,
+      good_ms: this.goodMs,
+      ok_ms: this.okMs,
+      max_drops: this.maxDrops,
+      perfect_pts: this.perfectPts,
+      good_pts: this.goodPts,
+      ok_pts: this.okPts,
+      spike_mult: this.spikeMult,
+      combo_step: this.comboStep,
+      max_mult: this.maxMult,
+      star_pct: this.starPct,
+      lead_in_ms: this.leadInMs,
+      time_cap_s: this.timeCapS,
+    };
+  }
+}
+
+export class TuningMinigamesShogi {
+  /** negamax plies per AI level 1..5 */
+  aiDepth: number[];
+  aiErrorPct: number[];
+  /** draw after this many plies */
+  maxPlies: number;
+  /** a win within this many plies = 3 stars */
+  fastPlies: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.aiDepth = r.il('ai_depth');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.maxPlies = r.i('max_plies');
+    this.fastPlies = r.i('fast_plies');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      ai_depth: this.aiDepth,
+      ai_error_pct: this.aiErrorPct,
+      max_plies: this.maxPlies,
+      fast_plies: this.fastPlies,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
     };
   }
 }

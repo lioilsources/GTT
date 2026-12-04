@@ -1,12 +1,15 @@
 # Metropole
 
-Volné ježdění autem po skutečném New Yorku, Praze a Tokiu na telefonu na výšku, s minihrami z vertikálního feedu.
+Volné ježdění autem po skutečném New Yorku, Praze, Tokiu, Moskvě a Istanbulu na telefonu na výšku,
+s minihrami z vertikálního feedu.
 
 **Zahraj si v prohlížeči:** <https://lioilsources.github.io/GTT/> (nejlíp na telefonu).
 
+[![Vega Roadster přeskakuje kolonu za tramvají na Vinohradské](web/public/og.png)](https://lioilsources.github.io/GTT/?demo=roadster)
+
 Bez zbraní a bez zabíjení: chodci vždy uskočí, policie jen honí a pokutuje (R7). Žádné reálné
 značky: auta i podniky jsou fiktivní, památky a instituce mají skutečná jména (R10).
-Zadání: [Prompts/](Prompts/) (00–05), postup: [plans/PROGRESS.md](plans/PROGRESS.md).
+Zadání: [Prompts/](Prompts/) (00–07), postup: [plans/PROGRESS.md](plans/PROGRESS.md).
 
 ## Stav
 
@@ -14,12 +17,12 @@ Zadání: [Prompts/](Prompts/) (00–05), postup: [plans/PROGRESS.md](plans/PROG
 | | |
 |---|---|
 | Města s balíčkem | 5 |
-| Minihry v katalogu | 39 (web 39, Flutter 39) |
+| Minihry v katalogu | 42 (web 42, Flutter 42) |
 | Auta | 49 |
 | Památky | 137 |
-| Skity NPC | 70 |
-| Testy | 2803 / 2803 prochází (2026-12-04T14:28) |
-| Funkce (`parity.yaml`) | 102 v obou klientech, 0 jen web, 3 jen Flutter, 1 rozpracováno |
+| Skity NPC | 110 |
+| Testy | 2877 / 2877 prochází (2026-12-04T15:20) |
+| Funkce (`parity.yaml`) | 105 v obou klientech, 0 jen web, 3 jen Flutter, 1 rozpracováno |
 
 _Stav k 2026-12-04, generuje `metro progress`._
 <!-- /metro:status -->
@@ -28,10 +31,12 @@ _Stav k 2026-12-04, generuje `metro progress`._
 
 | Parametr | Co dělá |
 |---|---|
-| `?city=nyc` · `prague` · `tokyo` | start ve městě |
+| `?city=nyc` · `prague` · `tokyo` · `moscow` · `istanbul` | start ve městě |
 | `?spot=<id>` | start u místa z `content/cities/<id>/spots.yaml` |
 | `?gallery` | galerie miniher bez jízdy |
 | `?mg=<id>` | rovnou jedna minihra z `content/minigames/catalog.yaml` |
+| `?route=<id>` | start na trase z `content/bench/<city>-<id>.json` s navigací, např. `?city=prague&route=petrin` |
+| `?demo=roadster` | scénovaný demo záběr (Praha, Vega Roadster, skok přes kolonu; `specs/bench.md` v3) |
 | `?debug` | ladicí panel s hodnotami z `tuning.yaml` |
 
 ## Jak přidat město

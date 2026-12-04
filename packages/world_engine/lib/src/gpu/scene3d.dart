@@ -15,6 +15,7 @@ import '../palette.dart';
 import '../relief_mesh.dart';
 import '../roads.dart';
 import '../streaming.dart';
+import '../style_geometry.dart' show roofBandOf;
 import '../surface_core.dart';
 import '../terrain.dart';
 import '../tuning.dart';
@@ -41,8 +42,19 @@ const groundOrder = [GroundKind.PARK, GroundKind.PLAZA, GroundKind.RAIL, GroundK
 int get bridgeSlots => bridgePasses.length;
 
 /// Slots of the ground stack in paint order: the ground kinds (park = the green classes, water =
-/// the water classes, shore and bank), the road passes on the ground, then the tram rails.
-const int groundSlots = 5 + 6 + 1;
+/// the water classes, shore and bank), the road passes on the ground, the building cast shadows
+/// (style A, specs/style.md v2), then the tram rails.
+const int groundSlots = 5 + 6 + 1 + 1;
+
+/// The cast-shadow slot of the ground stack. world3d.dart draws it with depth writes and a strict
+/// depth test, so overlapping shadows (one building's quads, neighbours) are not blended twice.
+const int shadowSlot = 5 + 6;
+
+/// Cast shadows lie this far (m) over the terrain: in front of it for the strict test.
+const double castShadowLiftM = 0.02;
+
+/// Rails lie this far (m) over the terrain, above the shadows (specs/style.md: shadows under rails).
+const double railLiftM = 0.05;
 
 /// Rails of the 3D views are this wide (m): the top view's stroke is thinner than a pixel there.
 const double railWidthM = 0.18;
@@ -79,6 +91,8 @@ ChunkGround buildGround(
   required bool nature,
   TrackGraph? tracks,
   double railGaugeM = 1.435,
+  List<ReliefMesh> castShadows = const [],
+  ui.Color? castShadowColor,
 }) {
   final d = c.data;
   final cm = c.chunkM;
@@ -152,12 +166,20 @@ ChunkGround buildGround(
     }
     close();
   }
+  // Building cast shadows (specs/style.md v2), by day in a style A city: the caller passes them.
+  open();
+  if (castShadowColor != null) {
+    for (final r in castShadows) {
+      m.addRelief(r.xy, r.z, r.indices, castShadowColor, 0, lift: castShadowLiftM);
+    }
+  }
+  close();
   // Tram rails on the ground (specs/trams.md "Kreslení"): two strips per track, on the chunk's grid.
   open();
   if (tracks != null) {
     const rail = ui.Color(Tokens.colorTramsRail);
     final step = cm / (terrainN - 1);
-    double zAt(double x, double y) => h == null ? 0 : bilinear(h, (x - x0) / step, (y - y0) / step);
+    double zAt(double x, double y) => (h == null ? 0 : bilinear(h, (x - x0) / step, (y - y0) / step)) + railLiftM;
     for (final e in tracks.edges) {
       if (e.drawLayer != 0) continue;
       final n = e.pointCount;
@@ -288,6 +310,30 @@ void addBuildings(
     for (var k = 0; k + 2 < roof.length; k += 3) {
       m.tri(rb + roof[k], rb + roof[k + 1], rb + roof[k + 2]);
     }
+    // Style A parapet (specs/style.md v2 "Střechy"): a roofEdge band inside the outline, a little
+    // over the roof; landmarks and roof plans have none.
+    if (flat && !plan && t.style.roofEdgeM > 0) addRoofBand(m, b, top + roofBandLiftM, pal.roofEdge!, t.style.roofEdgeM);
+  }
+}
+
+/// The parapet band lies this far (m) over its roof.
+const double roofBandLiftM = 0.05;
+
+/// Parapet band of [b] at height [z]: per footprint edge the quad (a, b, b', a') of [roofBandOf].
+void addRoofBand(Mesh3 m, BuildingData b, double z, ui.Color c, double w) {
+  final xy = b.xy;
+  final inner = roofBandOf(b, w);
+  var start = 0;
+  for (final end in b.ringEnds) {
+    for (var i = start; i < end; i++) {
+      final j = i + 1 < end ? i + 1 : start;
+      final v0 = m.vert(xy[2 * i], xy[2 * i + 1], z, 0, c.r, c.g, c.b);
+      final v1 = m.vert(xy[2 * j], xy[2 * j + 1], z, 0, c.r, c.g, c.b);
+      final v2 = m.vert(inner[4 * i + 2], inner[4 * i + 3], z, 0, c.r, c.g, c.b);
+      final v3 = m.vert(inner[4 * i], inner[4 * i + 1], z, 0, c.r, c.g, c.b);
+      m.quad(v0, v1, v2, v3);
+    }
+    start = end;
   }
 }
 

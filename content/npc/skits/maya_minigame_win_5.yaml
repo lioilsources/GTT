@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya right after the player beat her at Krymsky Val Arcade; she had already set up her phone for a victory video.
+id: maya_minigame_win_5
+character: maya
+context: minigame_win
+city: moscow
+beats:
+  - npc:
+      en: "No. No, no. My phone was recording. On a tripod. I had the caption ready: 'Queen of the Arcade.' Now it's a video of you winning."
+      cs: "Ne. Ne, ne. Telefon natáčel. Na stativu. Měla jsem připravený popisek: „Královna herny.“ Teď je to video, jak vyhráváš ty."
+    replies:
+      flirt:
+        en: "So I'm the star of your content now?"
+        cs: "Takže teď jsem hvězda tvého obsahu?"
+      joke:
+        en: "Post it anyway. 'Queen of Second Place.'"
+        cs: "Stejně to postni. „Královna druhého místa.“"
+      dry:
+        en: "Delete it. Nobody needs to know."
+        cs: "Smaž to. Nikdo to nemusí vědět."
+    reactions:
+      flirt:
+        en: "Guest star. One episode. Don't get used to the ring light."
+        cs: "Hostující hvězda. Jeden díl. Na kruhové světlo si nezvykej."
+      joke:
+        en: "Rude. Funny. Rude. I'm writing it down."
+        cs: "Drzé. Vtipné. Drzé. Zapisuju si to."
+      dry:
+        en: "Delete? Content is content. I'll find an angle."
+        cs: "Smazat? Obsah je obsah. Najdu úhel."
+  - npc:
+      en: "Okay, rethink. Losing is relatable. People love relatable. I'll do a voiceover: 'Even I lose sometimes, guys, it's okay, it's winter.'"
+      cs: "Dobře, nový plán. Prohra je blízká lidem. Lidi milujou blízké věci. Udělám komentář: „I já občas prohraju, lidi, to je v pohodě, je zima.“"
+    replies:
+      flirt:
+        en: "You look good even when you lose."
+        cs: "Dobře vypadáš, i když prohráváš."
+      joke:
+        en: "Blame the winter. Everyone does here."
+        cs: "Svedeš to na zimu. Tady to dělá každý."
+      dry:
+        en: "What does winter have to do with it?"
+        cs: "Co s tím má společného zima?"
+    reactions:
+      flirt:
+        en: "I know. But thank you for saying it on camera. It's still recording."
+        cs: "Já vím. Ale díky, že to říkáš do kamery. Pořád natáčí."
+      joke:
+        en: "Winter, the dark, the slush. Endless excuses. I love this city."
+        cs: "Zima, tma, břečka. Nekonečné výmluvy. Tohle město miluju."
+      dry:
+        en: "Nothing. It just sounds sad and cosy. That's the vibe this month."
+        cs: "Nic. Jen to zní smutně a útulně. To je vibe tohohle měsíce."
+  - npc:
+      en: "The lighting in here is terrible, by the way. Flashing screens, purple neon. My face looked like a bruised plum the whole game."
+      cs: "Mimochodem, světlo je tu příšerné. Blikající obrazovky, fialový neon. Celou hru jsem vypadala jako pomačkaná švestka."
+    replies:
+      flirt:
+        en: "A very cute plum."
+        cs: "Hodně roztomilá švestka."
+      joke:
+        en: "So the neon made you lose?"
+        cs: "Takže prohru způsobil neon?"
+      dry:
+        en: "The light was the same for me."
+        cs: "Pro mě bylo světlo stejné."
+    reactions:
+      flirt:
+        en: "Cute plum. I'm putting that in my bio."
+        cs: "Roztomilá švestka. Dávám si to do bia."
+      joke:
+        en: "Officially, yes. Unofficially, also yes."
+        cs: "Oficiálně ano. Neoficiálně taky ano."
+      dry:
+        en: "But you weren't filming. You had nothing to lose. Unfair advantage."
+        cs: "Ale ty nenatáčíš. Nemáš co ztratit. Nefér výhoda."
+  - npc:
+      en: "Fine. Rematch, but outside. The embankment lights are on, the river is half frozen. If I lose there, at least I lose beautifully."
+      cs: "Fajn. Odveta, ale venku. Na nábřeží svítí lampy, řeka je napůl zamrzlá. Když prohraju tam, aspoň prohraju krásně."
+    replies:
+      flirt:
+        en: "A walk by the river with you? Yes."
+        cs: "Procházka podél řeky s tebou? Ano."
+      joke:
+        en: "Losing beautifully. A whole new genre."
+        cs: "Krásné prohry. Úplně nový žánr."
+      dry:
+        en: "It's minus eight out there."
+        cs: "Venku je minus osm."
+    reactions:
+      flirt:
+        en: "It's not a walk, it's a shoot. But you can walk next to me. In frame."
+        cs: "To není procházka, to je focení. Ale můžeš jít vedle mě. V záběru."
+      joke:
+        en: "Every great influencer has a sad era. This is mine. Tonight only."
+        cs: "Každá velká influencerka má smutné období. Tohle je moje. Jen dnes večer."
+      dry:
+        en: "Minus eight means crispy air and pink cheeks. Free filter."
+        cs: "Minus osm znamená křupavý vzduch a růžové tváře. Filtr zdarma."
+  - npc:
+      en: "Okay, I've edited it. You winning, me laughing, neon, then a cut to the frozen river. Honestly? Nine out of ten. The missing point is your fault."
+      cs: "Dobře, sestříháno. Ty vyhráváš, já se směju, neon, pak střih na zamrzlou řeku. Upřímně? Devět z deseti. Ten bod chybí kvůli tobě."
+    replies:
+      flirt:
+        en: "Next time I'll lose. For the tenth point."
+        cs: "Příště prohraju. Kvůli tomu desátému bodu."
+      joke:
+        en: "Tag me. I want royalties."
+        cs: "Označ mě. Chci podíl."
+      dry:
+        en: "Nine is good. See you, Maya."
+        cs: "Devítka je dobrá. Měj se, Mayo."
+    reactions:
+      flirt:
+        en: "Don't you dare lose on purpose. I'd know. The camera would know."
+        cs: "Ať tě ani nenapadne prohrát schválně. Poznala bych to. Kamera by to poznala."
+      joke:
+        en: "Royalties are three likes and a heart. Paid monthly."
+        cs: "Podíl jsou tři lajky a srdíčko. Vyplácí se měsíčně."
+      dry:
+        en: "Nine is great. Rematch soon. Bring better lighting."
+        cs: "Devítka je skvělá. Odveta brzy. Přines lepší světlo."

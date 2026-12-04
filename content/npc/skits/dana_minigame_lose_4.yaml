@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana just beat the player at a game in Asakusa Rokku, among the old theatre signs and the smell of grilled skewers.
+id: dana_minigame_lose_4
+character: dana
+context: minigame_lose
+city: tokyo
+beats:
+  - npc:
+      en: "That's the game. Mine. Don't look so surprised, I prepared. I watched two rounds before I sat down. Due diligence."
+      cs: "A je to. Moje hra. Netvař se tak překvapeně, připravila jsem se. Než jsem si sedla, sledovala jsem dvě kola. Náležitá péče."
+    replies:
+      flirt:
+        en: "I was watching you instead of the game."
+        cs: "Tebe se mi sledovalo líp než hru."
+      joke:
+        en: "You did research for a street game?"
+        cs: "Ty sis dělala průzkum na pouliční hru?"
+      dry:
+        en: "Well played. You earned it."
+        cs: "Dobře zahráno. Zasloužíš si to."
+    reactions:
+      flirt:
+        en: "That explains the score. Focus is a skill."
+        cs: "To vysvětluje skóre. Soustředění je dovednost."
+      joke:
+        en: "I do research for everything. Even for this conversation."
+        cs: "Průzkum si dělám na všechno. I na tenhle rozhovor."
+      dry:
+        en: "Thank you. Clean and simple. Like a good handover."
+        cs: "Děkuju. Čistě a jednoduše. Jako dobré předání práce."
+  - npc:
+      en: "You hesitated in round three. Two seconds. I counted. In a game, two seconds is a lifetime. In a meeting it's a nap."
+      cs: "Ve třetím kole přišlo zaváhání. Dvě vteřiny. Počítala jsem. Ve hře jsou dvě vteřiny celá věčnost. Na poradě zdřímnutí."
+    replies:
+      flirt:
+        en: "You count my seconds? Cute."
+        cs: "Ty mi počítáš vteřiny? Roztomilé."
+      joke:
+        en: "I was taking a nap. Strategically."
+        cs: "To bylo zdřímnutí. Strategické."
+      dry:
+        en: "Fair. I'll be faster next time."
+        cs: "Fér. Příště to bude rychlejší."
+    reactions:
+      flirt:
+        en: "I count everyone's seconds. Yours were just more interesting."
+        cs: "Počítám vteřiny všem. Tvoje byly jen zajímavější."
+      joke:
+        en: "Strategic nap. I'm stealing that for my team."
+        cs: "Strategické zdřímnutí. To si půjčím pro svůj tým."
+      dry:
+        en: "Good. Feedback received, feedback applied."
+        cs: "Dobře. Zpětná vazba přijata, zpětná vazba použita."
+  - npc:
+      en: "This street used to be all theatres, the stall owner said. Now it's games, skewers and a lot of paper lanterns. Still a show, just shorter."
+      cs: "Majitel stánku říkal, že tahle ulice bývala plná divadel. Teď jsou tu hry, špízy a spousta papírových lampionů. Pořád představení, jen kratší."
+    replies:
+      flirt:
+        en: "And tonight's star is you."
+        cs: "A dnešní hvězda jsi ty."
+      joke:
+        en: "Short shows. Your favourite format."
+        cs: "Krátká představení. Tvůj oblíbený formát."
+      dry:
+        en: "Nice place for a break."
+        cs: "Pěkné místo na pauzu."
+    reactions:
+      flirt:
+        en: "Star. Fine. But I don't sign autographs after eight."
+        cs: "Hvězda. Dobře. Ale po osmé autogramy nedávám."
+      joke:
+        en: "Fifteen minutes, one act, no intermission. Perfect."
+        cs: "Patnáct minut, jedno dějství, žádná přestávka. Dokonalé."
+      dry:
+        en: "It is. I scheduled twenty minutes. We've used eleven."
+        cs: "To je. Naplánovala jsem si dvacet minut. Využili jsme jedenáct."
+  - npc:
+      en: "The prize is a little paper fan. I don't need a fan. But I won it, so it's going on my desk. Next to the stapler. A trophy."
+      cs: "Cena je malý papírový vějíř. Vějíř nepotřebuju. Ale vyhrála jsem ho, takže půjde na stůl. Vedle sešívačky. Trofej."
+    replies:
+      flirt:
+        en: "Fan yourself and think of me."
+        cs: "Ovívej se a vzpomeň si na mě."
+      joke:
+        en: "A trophy next to a stapler. Very you."
+        cs: "Trofej vedle sešívačky. To jsi celá ty."
+      dry:
+        en: "Good trophy. Light to carry."
+        cs: "Dobrá trofej. Lehká do kapsy."
+    reactions:
+      flirt:
+        en: "I'll fan myself. Thinking is optional."
+        cs: "Ovívat se budu. Vzpomínání je volitelné."
+      joke:
+        en: "Very me. The stapler will be jealous."
+        cs: "Celá já. Sešívačka bude žárlit."
+      dry:
+        en: "Exactly. A trophy that fits in a pocket is a good trophy."
+        cs: "Přesně. Trofej, co se vejde do kapsy, je dobrá trofej."
+  - npc:
+      en: "Rematch? I'll put it in my calendar. Friday, 18:30, here. If you're late, I win by default."
+      cs: "Odveta? Dám si ji do kalendáře. Pátek, 18:30, tady. Kdo přijde pozdě, prohrává kontumačně."
+    replies:
+      flirt:
+        en: "I'll be early. For you."
+        cs: "Budu tu dřív. Kvůli tobě."
+      joke:
+        en: "Can I send a calendar invite back? Declined?"
+        cs: "Můžu ti poslat pozvánku zpátky? S odmítnutím?"
+      dry:
+        en: "Friday, 18:30. I'll be there."
+        cs: "Pátek, 18:30. Dorazím."
+    reactions:
+      flirt:
+        en: "Early is the only acceptable kind of flattering. See you."
+        cs: "Přijít dřív je jediná přijatelná lichotka. Uvidíme se."
+      joke:
+        en: "Declined invites are reported to management. Me. Bye."
+        cs: "Odmítnuté pozvánky se hlásí vedení. Mně. Ahoj."
+      dry:
+        en: "Good. I'll bring the fan. For intimidation."
+        cs: "Dobře. Přinesu vějíř. Pro zastrašení."

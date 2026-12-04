@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya right after the player beat her at a game at Gādo-shita Yakitori under the tracks, while her live stream was still running.
+id: maya_minigame_win_4
+character: maya
+context: minigame_win
+city: tokyo
+beats:
+  - npc:
+      en: "Wait. Wait. Was that live? It was live. Four hundred people just watched me lose under a railway bridge. With yakitori smoke in my hair."
+      cs: "Počkej. Počkej. To šlo živě? Šlo to živě. Čtyři sta lidí právě sledovalo, jak prohrávám pod železničním mostem. S kouřem z yakitori ve vlasech."
+    replies:
+      flirt:
+        en: "The smoke suits you, honestly."
+        cs: "Ten kouř ti upřímně sluší."
+      joke:
+        en: "Four hundred witnesses. That's official."
+        cs: "Čtyři sta svědků. To je oficiální."
+      dry:
+        en: "End the stream. Then breathe."
+        cs: "Ukonči stream. Pak se nadechni."
+    reactions:
+      flirt:
+        en: "Smoke is the new filter. You heard it here first."
+        cs: "Kouř je nový filtr. Slyšíš to tady poprvé."
+      joke:
+        en: "Don't. The comments are already calling you ‘legend’. In caps."
+        cs: "Nech toho. Komentáře už ti píšou „legendo“. Velkými písmeny."
+      dry:
+        en: "Ended. Breathing. Okay. Hi."
+        cs: "Ukončeno. Dýchám. Dobře. Ahoj."
+  - npc:
+      en: "Chat is split. Half say rematch. Half say I should stick to food reviews. The food here is a nine, by the way. The losing is a two."
+      cs: "Chat je rozdělený. Půlka chce odvetu. Půlka říká, ať se držím recenzí jídla. Jídlo je tu mimochodem za devět. Prohra za dvě."
+    replies:
+      flirt:
+        en: "And me? What do I get?"
+        cs: "A já? Kolik dostanu já?"
+      joke:
+        en: "Rate the winner. Be honest."
+        cs: "Ohodnoť, kdo vyhrál. Upřímně."
+      dry:
+        en: "Food reviews sound safer."
+        cs: "Recenze jídla zní bezpečněji."
+    reactions:
+      flirt:
+        en: "Eight. With potential. Don't let it go to your head."
+        cs: "Osmičku. S potenciálem. Ať ti to nestoupne do hlavy."
+      joke:
+        en: "Seven. Points off for the victory dance."
+        cs: "Sedm. Body dolů za vítězný taneček."
+      dry:
+        en: "Safer, but less dramatic. Drama is engagement."
+        cs: "Bezpečnější, ale míň dramatické. Drama je dosah."
+  - npc:
+      en: "Every train overhead shakes the lanterns. I wanted that in my winning shot. Lanterns, smoke, me holding up a trophy. Now it's lanterns, smoke, and you."
+      cs: "Každý vlak, co přejede nahoře, rozhoupe lampiony. Chtěla jsem to do vítězné fotky. Lampiony, kouř, já s trofejí. Teď jsou to lampiony, kouř a ty."
+    replies:
+      flirt:
+        en: "Take the picture with both of us."
+        cs: "Vyfoť nás oba."
+      joke:
+        en: "I'll hold the trophy. You hold a skewer."
+        cs: "Já budu držet trofej. Ty špíz."
+      dry:
+        en: "Next train in two minutes. Get ready."
+        cs: "Další vlak za dvě minuty. Připrav se."
+    reactions:
+      flirt:
+        en: "Both of us. Fine. But I'm on the left. That's my good side."
+        cs: "Nás oba. Dobře. Ale já vlevo. To je moje lepší strana."
+      joke:
+        en: "Chicken skin, holding it like a medal. Iconic, actually."
+        cs: "Kuřecí kůžička, držená jako medaile. Vlastně ikonické."
+      dry:
+        en: "Two minutes. Hair, light, smile. Go."
+        cs: "Dvě minuty. Vlasy, světlo, úsměv. Jedem."
+  - npc:
+      en: "Got it! The train, the lanterns swinging, both of us blurry in the best way. Caption idea: ‘Lost the game, won the content’."
+      cs: "Mám to! Vlak, rozhoupané lampiony, my oba krásně rozmazaní. Nápad na popisek: „Prohraná hra, vyhraný obsah“."
+    replies:
+      flirt:
+        en: "Tag me. I want to be in your story."
+        cs: "Označ mě. Chci být v tvojí storce."
+      joke:
+        en: "Caption two: ‘Sponsored by defeat’."
+        cs: "Popisek dvě: „Sponzorem je porážka“."
+      dry:
+        en: "Good caption. Post it."
+        cs: "Dobrý popisek. Postni to."
+    reactions:
+      flirt:
+        en: "You're in it. Front and centre. Don't get used to it."
+        cs: "Už v ní jsi. Vpředu uprostřed. Nezvykej si."
+      joke:
+        en: "Ha! No. No sponsors that honest."
+        cs: "Cha! Ne. Tak upřímné sponzory nikdo nemá."
+      dry:
+        en: "Posted. Forty likes in ten seconds. Losing is trending."
+        cs: "Venku. Čtyřicet lajků za deset vteřin. Prohra je v trendu."
+  - npc:
+      en: "Rematch. Next week, same bridge, better lighting. And this time the stream starts after I win. Learn from your mistakes, right?"
+      cs: "Odveta. Příští týden, stejný most, lepší světlo. A tentokrát pustím stream až po výhře. Člověk se má poučit z chyb, ne?"
+    replies:
+      flirt:
+        en: "I'll be there. Off camera, if you want."
+        cs: "Přijdu. Klidně mimo záběr."
+      joke:
+        en: "So you'll never stream again?"
+        cs: "Takže už nikdy nebudeš streamovat?"
+      dry:
+        en: "Next week. Same time."
+        cs: "Příští týden. Stejný čas."
+    reactions:
+      flirt:
+        en: "Off camera? That's the rarest thing I can offer. Okay. Deal."
+        cs: "Mimo záběr? To je ta nejvzácnější věc, co můžu nabídnout. Dobře. Platí."
+      joke:
+        en: "Rude! Accurate, but rude. See you next week!"
+        cs: "Drzost! Přesná, ale drzost. Uvidíme se příští týden!"
+      dry:
+        en: "Same time. Golden hour is at five. Bye!"
+        cs: "Stejný čas. Zlatá hodinka je v pět. Ahoj!"
