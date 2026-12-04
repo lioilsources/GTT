@@ -1944,6 +1944,8 @@ export class TuningMinigames {
   /** M9 Istanbul local games (specs/minigames/balik.md, dondurma.md) */
   readonly balik: TuningMinigamesBalik;
   readonly dondurma: TuningMinigamesDondurma;
+  /** M9 Istanbul local game (specs/minigames/okey.md) */
+  readonly okey: TuningMinigamesOkey;
 
   constructor(r: R) {
     this.timeCapS = r.i('time_cap_s');
@@ -1985,6 +1987,7 @@ export class TuningMinigames {
     this.durak = new TuningMinigamesDurak(r.sub('durak'));
     this.balik = new TuningMinigamesBalik(r.sub('balik'));
     this.dondurma = new TuningMinigamesDondurma(r.sub('dondurma'));
+    this.okey = new TuningMinigamesOkey(r.sub('okey'));
   }
 
   toJson(): Record<string, unknown> {
@@ -2028,6 +2031,7 @@ export class TuningMinigames {
       durak: this.durak.toJson(),
       balik: this.balik.toJson(),
       dondurma: this.dondurma.toJson(),
+      okey: this.okey.toJson(),
     };
   }
 }
@@ -3895,6 +3899,42 @@ export class TuningMinigamesDondurma {
       star_scores: this.starScores,
       tick_hz: this.tickHz,
       time_cap_s: this.timeCapS,
+    };
+  }
+}
+
+/** M9 Istanbul local game (specs/minigames/okey.md) */
+export class TuningMinigamesOkey {
+  /** chance of a random legal action by difficulty 1-5 */
+  aiErrorPct: number[];
+  /** 1 = the NPC counts tiles in melds, 0 = only neighbours */
+  aiPlan: number[];
+  /** the NPC takes a discard that raises its rack value this much */
+  takeGain: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+  /** UI only: slots per rack row (two rows) */
+  rackCols: number;
+
+  constructor(r: R) {
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.aiPlan = r.il('ai_plan');
+    this.takeGain = r.i('take_gain');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+    this.rackCols = r.i('rack_cols');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      ai_error_pct: this.aiErrorPct,
+      ai_plan: this.aiPlan,
+      take_gain: this.takeGain,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+      rack_cols: this.rackCols,
     };
   }
 }

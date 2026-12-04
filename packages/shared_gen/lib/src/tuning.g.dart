@@ -1971,7 +1971,8 @@ class TuningMinigames {
         gorodki = TuningMinigamesGorodki._(r.sub('gorodki')),
         durak = TuningMinigamesDurak._(r.sub('durak')),
         balik = TuningMinigamesBalik._(r.sub('balik')),
-        dondurma = TuningMinigamesDondurma._(r.sub('dondurma'));
+        dondurma = TuningMinigamesDondurma._(r.sub('dondurma')),
+        okey = TuningMinigamesOkey._(r.sub('okey'));
 
   /// hard cap for every minigame (9.2)
   int timeCapS;
@@ -2058,6 +2059,9 @@ class TuningMinigames {
 
   final TuningMinigamesDondurma dondurma;
 
+  /// M9 Istanbul local game (specs/minigames/okey.md)
+  final TuningMinigamesOkey okey;
+
   Map<String, Object> toJson() => {
         'time_cap_s': timeCapS,
         'sirky': sirky.toJson(),
@@ -2098,6 +2102,7 @@ class TuningMinigames {
         'durak': durak.toJson(),
         'balik': balik.toJson(),
         'dondurma': dondurma.toJson(),
+        'okey': okey.toJson(),
       };
 }
 
@@ -4255,6 +4260,44 @@ class TuningMinigamesDondurma {
         'star_scores': starScores,
         'tick_hz': tickHz,
         'time_cap_s': timeCapS,
+      };
+}
+
+/// M9 Istanbul local game (specs/minigames/okey.md)
+class TuningMinigamesOkey {
+  TuningMinigamesOkey._(_R r)
+      : aiErrorPct = r.il('ai_error_pct'),
+        aiPlan = r.il('ai_plan'),
+        takeGain = r.i('take_gain'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s'),
+        rackCols = r.i('rack_cols');
+
+  /// chance of a random legal action by difficulty 1-5
+  List<int> aiErrorPct;
+
+  /// 1 = the NPC counts tiles in melds, 0 = only neighbours
+  List<int> aiPlan;
+
+  /// the NPC takes a discard that raises its rack value this much
+  int takeGain;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  /// UI only: slots per rack row (two rows)
+  int rackCols;
+
+  Map<String, Object> toJson() => {
+        'ai_error_pct': aiErrorPct,
+        'ai_plan': aiPlan,
+        'take_gain': takeGain,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+        'rack_cols': rackCols,
       };
 }
 
