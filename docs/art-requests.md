@@ -162,6 +162,19 @@ uvnitř obrysu (nelakované, tmavé), dveře na pravém boku. Do té doby je hra
 | moscow-cars | taxi_sokol | Sokol 21 Taksi | taxi | 4,8 × 1,8 | 64 × 169 | sokol_cream | moscow |
 | moscow-cars | bus_iskra | Iskra TB-9 | autobus (trolejbus) | 11,8 × 2,5 | 88 × 416 | iskra_red | moscow |
 
+**Istanbul, dávka istanbul-cars** (M9-S3, `plans/M9_ISTANBUL.md` bod 4, styl F – íznická dlaždice):
+tři místní vozidla. Siluety fiktivní (R10, ne podoba skutečného modelu), formát a vrstvy stejné
+jako výše. Sedan: hranatý sedan 70. let, malé poloměry rohů, dvě podélné prolisy na kapotě a víku
+kufru, chromová lišta. Taxi: střešní cedule bez nápisu a šachovnicový pruh (jako ostatní taxi).
+Dolmuš: třída `van`, hladká střecha v laku, boční okna podél okrajů, střešní větrák, cedule bez
+nápisu nad čelním sklem, posuvné dveře na pravém boku (nelakované).
+
+| dávka | id | jméno (fiktivní) | třída | délka × šířka m | plátno px (š × v) | lak | města |
+|---|---|---|---|---|---|---|---|
+| istanbul-cars | sedan_ceylan | Ceylan 74 | sedan | 4,2 × 1,65 | 59 × 148 | ceylan_coral | istanbul |
+| istanbul-cars | taxi_ceylan | Ceylan 74 Taksi | taxi | 4,2 × 1,65 | 59 × 148 | ceylan_yellow | istanbul |
+| istanbul-cars | van_dolmus | Kervan Dolmuş | dodávka (minibus) | 6 × 2 | 71 × 212 | dolmus_yellow | istanbul |
+
 Lak = klíč barvy v `design/tokens.json` → `color.carPaint` (hra ho dosadí; sprite ho nemaluje).
 
 ### 4. Chodci a hlídka
@@ -282,3 +295,4 @@ Klient: výběr portrétu podle města s návratem na `assets/npc/<id>*.png` pop
 - **Fotomísta a suvenýry Tokia a Moskvy (cities2)**, 26. 11. 2026: `assets/photos/tokyo/<id>.png` (10, styl D) a `assets/photos/moscow/<id>.png` (8, styl E) 1080×1350 podle spotů `kind: photo`; suvenýry `assets/souvenirs/<id>.png` 512² pro spoty `kind: souvenir` (vějíř, kapslová hračka, kuchyňský nůž; matrjošky, porcelánový šálek, pohlednice bez písma). Tokio přegenerováno dvakrát (stánky s lampiony a cedule se znaky), nakonec pohledy z vody, mostu a trávníku. Zbylé vlajky, lampiony se znaky a falešné popisky ploše přebarveny.
 - **Portréty NPC Istanbulu (istanbul-npc)**, 4. 12. 2026: `assets/npc/istanbul/<id>{,_happy,_neutral,_annoyed}.png` 1024² a `<id>_bust.png` 768×1280, 6 postav × 5 souborů = 30, styl a ořez jako gtt-npc-cities, seedy 1401–1406, průhledné pozadí (BiRefNet), 256 barev. `run_board.py` a `run_rmbg.py` berou `--base` (URL ComfyUI); `run_rmbg.py` bez `--comfy-input` nahrává vstup přes `/upload/image`.
 - **Textury Istanbulu (styl F)**, 4. 12. 2026: `assets/cities/istanbul/{asphalt,sidewalk,roof}.png` 512² bezešvé procedurálně (`tools/art/proc_tex_istanbul.py`): chladný modrošedý asfalt, šestiúhelníková slonovinová dlažba, terakotové prejzy.
+- **Auta, dávka istanbul-cars**, 4. 12. 2026: sedan_ceylan, taxi_ceylan (59×148) a dolmuš van_dolmus (71×212) procedurálně (`tools/art/cars_proc.py`). Taxi: šachovnice a cedule bez nápisu jako ostatní taxi. Dolmuš: hladká střecha, boční okna, cedule bez nápisu, posuvné dveře na pravém boku.

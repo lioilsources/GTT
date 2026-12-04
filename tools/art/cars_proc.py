@@ -77,6 +77,10 @@ CARS = {
     "sedan_sokol":    dict(cls="sedan", L=4.8, W=1.8, cab=(-0.40, 0.24), r=(0.48, 0.42), chrome=True),
     "taxi_sokol":     dict(cls="taxi", L=4.8, W=1.8, cab=(-0.40, 0.24), r=(0.48, 0.42), chrome=True),
     "bus_iskra":      dict(cls="bus", L=11.8, W=2.5, cab=(0.92, 1.0), r=(0.24, 0.18), trolley=True),
+    # Istanbul, dávka istanbul-cars (fiktivní siluety): hranatý sedan 70. let, jeho taxi a dolmuš (minibus)
+    "sedan_ceylan":   dict(cls="sedan", L=4.2, W=1.65, cab=(-0.44, 0.18), r=(0.16, 0.14), chrome=True, hood=True),
+    "taxi_ceylan":    dict(cls="taxi", L=4.2, W=1.65, cab=(-0.44, 0.18), r=(0.16, 0.14), chrome=True, hood=True),
+    "van_dolmus":     dict(cls="van", L=6.0, W=2.0, cab=(0.66, 0.86), r=(0.30, 0.12), dolmus=True),
     "kolo":           dict(cls="micro", L=1.8, W=0.6),
     "micro_cruiser":  dict(cls="micro", L=1.8, W=0.6, cruiser=True),
     "kolobezka":      dict(cls="micro", L=1.2, W=0.55),
@@ -272,6 +276,21 @@ def draw_car(cid, spec):
             while u < cab0 - 0.16:
                 c.rect(u, u + 0.012, -0.86, 0.86, paint=P_SIDE)
                 u += 0.10
+        elif spec.get("dolmus"):
+            # dolmuš: hladká vysoká střecha v laku, boční okna podél okrajů, střešní větrák, cedule bez nápisu
+            c.rect(-0.96, cab0 - 0.02, -0.76, 0.76, paint=P_TOP, rad=0.06)
+            for s_ in (1, -1):
+                c.rect(-0.86, cab0 - 0.08, s_ * 0.76, s_ * 0.90, col=GLASS)
+                for u in (-0.52, -0.18, 0.16):
+                    c.rect(u, u + 0.03, s_ * 0.76, s_ * 0.90, paint=P_SIDE)
+            c.rect(-0.62, -0.42, -0.30, 0.30, paint=P_SIDE, rad=0.10)
+            c.rect(-0.58, -0.46, -0.24, 0.24, col=(70, 72, 80, 255), rad=0.08)
+            c.rect(cab0 - 0.16, cab0 - 0.04, -0.46, 0.46, col=OUT, rad=0.10)
+            c.rect(cab0 - 0.145, cab0 - 0.055, -0.42, 0.42, col=(246, 244, 236, 255), rad=0.08)
+            # posuvné dveře na pravém boku (v > 0): spára, kolejnice a madlo, nelakované
+            c.rect(0.12, 0.42, 0.93, 0.98, col=OUT)
+            c.rect(0.14, 0.40, 0.945, 0.965, col=(70, 72, 80, 255))
+            c.rect(-0.30, 0.12, 0.955, 0.97, col=(52, 54, 60, 255))
         elif spec.get("wander"):
             # obytná dodávka: zaoblená střecha, světlíky
             c.rect(-0.94, 0.56, -0.84, 0.84, paint=P_TOP, rad=0.30)
@@ -430,6 +449,11 @@ def draw_car(cid, spec):
         # komín grilu a ventilace na střeše
         c.fill(("ellipse", c.box(-0.55, -0.45, -0.40, -0.10)), (60, 62, 68, 255), None)
         c.rect(-0.20, -0.05, -0.50, -0.20, col=(150, 154, 162, 255), rad=0.1)
+    if spec.get("hood"):
+        # hranatá kapota a víko kufru: dvě podélné prolisy (tmavší tón laku)
+        for s_ in (1, -1):
+            c.rect(cab1 + 0.04, 0.92, s_ * 0.36, s_ * 0.40, paint=P_SIDE)
+            c.rect(-0.92, cab0 - 0.04, s_ * 0.40, s_ * 0.44, paint=P_SIDE)
     if spec.get("chrome"):
         # chromová lišta mezi kapotou a maskou
         c.rect(0.93, 0.955, -0.70, 0.70, col=(200, 204, 210, 255))
