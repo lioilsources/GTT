@@ -1,6 +1,6 @@
 # Curated Istanbul spots (same rules as nyc/spots.yaml). City-only catalog games of other cities
 # (koulena, kulicky, cara, nohejbal, stickball, doubledutch, sachy, gorodki, durak) are not used;
-# kviz has no Istanbul bank yet. Istanbul's own games arrive with M9-S6.
+# kviz has no Istanbul bank yet. Istanbul's own: balik, dondurma (okey arrives separately).
 # Commercial places keep a fictional name (R10); the point is a real location of that kind.
 spots:
   - {id: sultanahmet_square, kind: plaza, name: Sultanahmet Square, lat: 41.00680, lon: 28.97800}
@@ -22,6 +22,8 @@ spots:
   - {id: yenikapi_drift, kind: pier, name: Yenikapı Event Grounds, lat: 41.00250, lon: 28.95300, minigame: drift}
   - {id: kennedy_start, kind: plaza, name: Sarayburnu Shore Road, lat: 41.01250, lon: 28.98700, minigame: sprint}
   - {id: uskudar_reversi, kind: cafe, name: Çay Bahçesi Üsküdar, lat: 41.02600, lon: 29.01200, minigame: reversi}
+  - {id: galata_bridge_anglers, kind: pier, name: Galata Bridge Anglers, lat: 41.01960, lon: 28.97320, minigame: balik}
+  - {id: sultanahmet_dondurma, kind: stand, name: Dondurmacı Arasta, lat: 41.00850, lon: 28.97600, minigame: dondurma}
   # Player garage (specs/cars.md)
   - {id: dolapdere_garage, kind: garage, name: Dolapdere Parking, lat: 41.03900, lon: 28.97650}
   # Ringing phone booths (specs/booths.md)

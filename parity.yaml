@@ -866,3 +866,21 @@
   lead: web
   flutter: todo
   web: todo
+
+- id: F-103
+  name: "Rybaření z mostu (Istanbul local, engine arcade, Galatský most)"
+  level: P0
+  spec: specs/minigames/balik.md@1
+  vectors: vectors/balik.json
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-104
+  name: "Chyť zmrzlinu (Istanbul local, engine arcade, zmrzlinář s fintami)"
+  level: P0
+  spec: specs/minigames/dondurma.md@1
+  vectors: vectors/dondurma.json
+  lead: web
+  flutter: todo
+  web: todo
