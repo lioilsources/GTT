@@ -84,7 +84,7 @@ export function installFastTravel(env: FastTravelEnv): FastTravelFeature {
     cutting = true;
     phone.phone.close();
     const release = overlays.open('travel');
-    const card = h('div.travel-cut', {},
+    const card = h(icon === '⛴' ? 'div.travel-cut.ferry' : 'div.travel-cut', {},
       h('div.travel-cut-icon', {}, icon),
       h('div.travel-cut-line', {}),
       h('div', {}, t('travelTo', { name: p.name })));
@@ -110,7 +110,7 @@ export function installFastTravel(env: FastTravelEnv): FastTravelFeature {
       closeCard = null;
     };
     const rows = world.metroChoices(from.id).map((ch) =>
-      h('button.mg-btn', {
+      h(from.pier ? 'button.mg-btn.ferry' : 'button.mg-btn', {
         type: 'button',
         disabled: !ch.affordable,
         onclick: () => {
