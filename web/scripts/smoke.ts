@@ -238,7 +238,8 @@ async function main(): Promise<void> {
     preview?.proc.kill();
   }
   console.log(JSON.stringify(results, null, 1));
-  if (results.some((r) => !r['ok'])) process.exit(1);
+  // Exit explicitly: the vite preview child behind npx keeps its pipes and the event loop alive on Linux.
+  process.exit(results.some((r) => !r['ok']) ? 1 : 0);
 }
 
 main().catch((e: unknown) => {
