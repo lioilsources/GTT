@@ -1,0 +1,2525 @@
+{
+ "module": "daruma",
+ "specVersion": 1,
+ "$comment": "Daruma otoshi (specs/minigames/daruma.md v1), recorded by web (metro vectors record --client web --module daruma).",
+ "cases": [
+  {
+   "name": "level 1: all perfect, three towers cleared (3 stars)",
+   "config": {
+    "level": 1,
+    "towers": 3,
+    "blocks": 5,
+    "idealPower": [
+     30,
+     50,
+     70
+    ],
+    "window": [
+     20,
+     16,
+     13,
+     10,
+     8
+    ],
+    "perfectW": 3,
+    "goodW": 7,
+    "jitter": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "settlePct": 60,
+    "wobStep": 3,
+    "weakWob": 45,
+    "strongWob": 50,
+    "strongStep": 4,
+    "wobMax": 100,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "clearBonus": 200,
+    "starPct": [
+     80,
+     55,
+     30
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 30
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       1,
+       0,
+       2,
+       2
+      ],
+      "wob": 0,
+      "strikes": 1,
+      "knocked": 1,
+      "perfect": 1,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 100,
+      "over": false,
+      "rng": 745495504
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 50
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       0,
+       2,
+       2
+      ],
+      "wob": 0,
+      "strikes": 2,
+      "knocked": 2,
+      "perfect": 2,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 200,
+      "over": false,
+      "rng": 632435482
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 30
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       2,
+       2
+      ],
+      "wob": 0,
+      "strikes": 3,
+      "knocked": 3,
+      "perfect": 3,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 300,
+      "over": false,
+      "rng": 435756210
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 70
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       2
+      ],
+      "wob": 0,
+      "strikes": 4,
+      "knocked": 4,
+      "perfect": 4,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 400,
+      "over": false,
+      "rng": 2005365029
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 70
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       0,
+       2,
+       1,
+       2,
+       2
+      ],
+      "wob": 0,
+      "strikes": 5,
+      "knocked": 5,
+      "perfect": 5,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 700,
+      "over": false,
+      "rng": 87470069
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 30
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       2,
+       1,
+       2,
+       2
+      ],
+      "wob": 0,
+      "strikes": 6,
+      "knocked": 6,
+      "perfect": 6,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 800,
+      "over": false,
+      "rng": 3385103793
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 70
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       1,
+       2,
+       2
+      ],
+      "wob": 0,
+      "strikes": 7,
+      "knocked": 7,
+      "perfect": 7,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 900,
+      "over": false,
+      "rng": 891394312
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 50
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       2,
+       2
+      ],
+      "wob": 0,
+      "strikes": 8,
+      "knocked": 8,
+      "perfect": 8,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 1000,
+      "over": false,
+      "rng": 3323190024
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 70
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       2
+      ],
+      "wob": 0,
+      "strikes": 9,
+      "knocked": 9,
+      "perfect": 9,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 1100,
+      "over": false,
+      "rng": 321008529
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 70
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       2,
+       2,
+       1,
+       2,
+       0
+      ],
+      "wob": 0,
+      "strikes": 10,
+      "knocked": 10,
+      "perfect": 10,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1400,
+      "over": false,
+      "rng": 44632818
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 70
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       2,
+       1,
+       2,
+       0
+      ],
+      "wob": 0,
+      "strikes": 11,
+      "knocked": 11,
+      "perfect": 11,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1500,
+      "over": false,
+      "rng": 1562130985
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 70
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       1,
+       2,
+       0
+      ],
+      "wob": 0,
+      "strikes": 12,
+      "knocked": 12,
+      "perfect": 12,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1600,
+      "over": false,
+      "rng": 2440533925
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 50
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       2,
+       0
+      ],
+      "wob": 0,
+      "strikes": 13,
+      "knocked": 13,
+      "perfect": 13,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1700,
+      "over": false,
+      "rng": 333695716
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 70
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       0
+      ],
+      "wob": 0,
+      "strikes": 14,
+      "knocked": 14,
+      "perfect": 14,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1800,
+      "over": false,
+      "rng": 1028688091
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 30
+     },
+     "state": {
+      "tower": 4,
+      "blocks": [],
+      "wob": 0,
+      "strikes": 15,
+      "knocked": 15,
+      "perfect": 15,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 3,
+      "toppled": 0,
+      "score": 2100,
+      "over": true,
+      "rng": 2771657022
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 2100,
+    "pct": 100,
+    "cleared": 3,
+    "toppled": 0,
+    "knocked": 15
+   }
+  },
+  {
+   "name": "level 1: good and ok strikes, wobble carries over",
+   "config": {
+    "level": 1,
+    "towers": 3,
+    "blocks": 5,
+    "idealPower": [
+     30,
+     50,
+     70
+    ],
+    "window": [
+     20,
+     16,
+     13,
+     10,
+     8
+    ],
+    "perfectW": 3,
+    "goodW": 7,
+    "jitter": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "settlePct": 60,
+    "wobStep": 3,
+    "weakWob": 45,
+    "strongWob": 50,
+    "strongStep": 4,
+    "wobMax": 100,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "clearBonus": 200,
+    "starPct": [
+     80,
+     55,
+     30
+    ]
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 35
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       0,
+       2,
+       1,
+       1
+      ],
+      "wob": 15,
+      "strikes": 1,
+      "knocked": 1,
+      "perfect": 0,
+      "good": 1,
+      "ok": 0,
+      "last": 2,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 60,
+      "over": false,
+      "rng": 818967331
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 23
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       2,
+       1,
+       1
+      ],
+      "wob": 30,
+      "strikes": 2,
+      "knocked": 2,
+      "perfect": 0,
+      "good": 2,
+      "ok": 0,
+      "last": 2,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 120,
+      "over": false,
+      "rng": 3895821145
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 82
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       1,
+       1
+      ],
+      "wob": 54,
+      "strikes": 3,
+      "knocked": 3,
+      "perfect": 0,
+      "good": 2,
+      "ok": 1,
+      "last": 3,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 150,
+      "over": false,
+      "rng": 1401905590
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 32
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       1
+      ],
+      "wob": 86,
+      "strikes": 4,
+      "knocked": 4,
+      "perfect": 0,
+      "good": 2,
+      "ok": 2,
+      "last": 3,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 180,
+      "over": false,
+      "rng": 1216754474
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 50
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       1,
+       2,
+       2,
+       0,
+       2
+      ],
+      "wob": 0,
+      "strikes": 5,
+      "knocked": 5,
+      "perfect": 1,
+      "good": 2,
+      "ok": 2,
+      "last": 1,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 480,
+      "over": false,
+      "rng": 52840766
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 59
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       2,
+       2,
+       0,
+       2
+      ],
+      "wob": 27,
+      "strikes": 6,
+      "knocked": 6,
+      "perfect": 1,
+      "good": 2,
+      "ok": 3,
+      "last": 3,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 510,
+      "over": false,
+      "rng": 2319215614
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 75
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       2,
+       0,
+       2
+      ],
+      "wob": 31,
+      "strikes": 7,
+      "knocked": 7,
+      "perfect": 1,
+      "good": 3,
+      "ok": 3,
+      "last": 2,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 570,
+      "over": false,
+      "rng": 4013335487
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 63
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       0,
+       2
+      ],
+      "wob": 39,
+      "strikes": 8,
+      "knocked": 8,
+      "perfect": 1,
+      "good": 4,
+      "ok": 3,
+      "last": 2,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 630,
+      "over": false,
+      "rng": 1399496191
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 42
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       2
+      ],
+      "wob": 59,
+      "strikes": 9,
+      "knocked": 9,
+      "perfect": 1,
+      "good": 4,
+      "ok": 4,
+      "last": 3,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 660,
+      "over": false,
+      "rng": 444256053
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 52
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       0,
+       0,
+       2,
+       1,
+       1
+      ],
+      "wob": 0,
+      "strikes": 10,
+      "knocked": 10,
+      "perfect": 1,
+      "good": 4,
+      "ok": 5,
+      "last": 3,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 890,
+      "over": false,
+      "rng": 1956361447
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 30
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       0,
+       2,
+       1,
+       1
+      ],
+      "wob": 0,
+      "strikes": 11,
+      "knocked": 11,
+      "perfect": 2,
+      "good": 4,
+      "ok": 5,
+      "last": 1,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 990,
+      "over": false,
+      "rng": 1122888036
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 39
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       2,
+       1,
+       1
+      ],
+      "wob": 27,
+      "strikes": 12,
+      "knocked": 12,
+      "perfect": 2,
+      "good": 4,
+      "ok": 6,
+      "last": 3,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1020,
+      "over": false,
+      "rng": 132367876
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 75
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       1,
+       1
+      ],
+      "wob": 31,
+      "strikes": 13,
+      "knocked": 13,
+      "perfect": 2,
+      "good": 5,
+      "ok": 6,
+      "last": 2,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1080,
+      "over": false,
+      "rng": 2605468469
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 43
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       1
+      ],
+      "wob": 39,
+      "strikes": 14,
+      "knocked": 14,
+      "perfect": 2,
+      "good": 6,
+      "ok": 6,
+      "last": 2,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1140,
+      "over": false,
+      "rng": 1467393568
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 62
+     },
+     "state": {
+      "tower": 4,
+      "blocks": [],
+      "wob": 59,
+      "strikes": 15,
+      "knocked": 15,
+      "perfect": 2,
+      "good": 6,
+      "ok": 7,
+      "last": 3,
+      "cleared": 3,
+      "toppled": 0,
+      "score": 1370,
+      "over": true,
+      "rng": 4126021849
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 2,
+    "score": 1370,
+    "pct": 65,
+    "cleared": 3,
+    "toppled": 0,
+    "knocked": 15
+   }
+  },
+  {
+   "name": "level 1: weak strikes topple the first tower, then timeout",
+   "config": {
+    "level": 1,
+    "towers": 3,
+    "blocks": 5,
+    "idealPower": [
+     30,
+     50,
+     70
+    ],
+    "window": [
+     20,
+     16,
+     13,
+     10,
+     8
+    ],
+    "perfectW": 3,
+    "goodW": 7,
+    "jitter": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "settlePct": 60,
+    "wobStep": 3,
+    "weakWob": 45,
+    "strongWob": 50,
+    "strongStep": 4,
+    "wobMax": 100,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "clearBonus": 200,
+    "starPct": [
+     80,
+     55,
+     30
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 1
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       0,
+       2,
+       0,
+       0,
+       1
+      ],
+      "wob": 45,
+      "strikes": 1,
+      "knocked": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "last": 4,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 0,
+      "over": false,
+      "rng": 482289907
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 1
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       0,
+       2,
+       0,
+       0,
+       1
+      ],
+      "wob": 72,
+      "strikes": 2,
+      "knocked": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "last": 4,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 0,
+      "over": false,
+      "rng": 3448221763
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 1
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       0,
+       2,
+       0,
+       0,
+       1
+      ],
+      "wob": 88,
+      "strikes": 3,
+      "knocked": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "last": 4,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 0,
+      "over": false,
+      "rng": 1249279236
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 1
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       0,
+       2,
+       0,
+       0,
+       1
+      ],
+      "wob": 97,
+      "strikes": 4,
+      "knocked": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "last": 4,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 0,
+      "over": false,
+      "rng": 1057047055
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 1
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       0,
+       2,
+       1,
+       2,
+       2
+      ],
+      "wob": 0,
+      "strikes": 5,
+      "knocked": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "last": 4,
+      "cleared": 0,
+      "toppled": 1,
+      "score": 0,
+      "over": false,
+      "rng": 101770955
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 1
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       0,
+       2,
+       1,
+       2,
+       2
+      ],
+      "wob": 45,
+      "strikes": 6,
+      "knocked": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "last": 4,
+      "cleared": 0,
+      "toppled": 1,
+      "score": 0,
+      "over": false,
+      "rng": 1140391503
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       0,
+       2,
+       1,
+       2,
+       2
+      ],
+      "wob": 45,
+      "strikes": 6,
+      "knocked": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "last": 4,
+      "cleared": 0,
+      "toppled": 1,
+      "score": 0,
+      "over": true,
+      "rng": 1140391503
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 0,
+    "pct": 0,
+    "cleared": 0,
+    "toppled": 1,
+    "knocked": 0
+   }
+  },
+  {
+   "name": "level 2: strong strikes knock blocks with no points and topple",
+   "config": {
+    "level": 2,
+    "towers": 3,
+    "blocks": 5,
+    "idealPower": [
+     30,
+     50,
+     70
+    ],
+    "window": [
+     20,
+     16,
+     13,
+     10,
+     8
+    ],
+    "perfectW": 3,
+    "goodW": 7,
+    "jitter": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "settlePct": 60,
+    "wobStep": 3,
+    "weakWob": 45,
+    "strongWob": 50,
+    "strongStep": 4,
+    "wobMax": 100,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "clearBonus": 200,
+    "starPct": [
+     80,
+     55,
+     30
+    ]
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 55
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       0,
+       1,
+       2,
+       1
+      ],
+      "wob": 86,
+      "strikes": 1,
+      "knocked": 1,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "last": 5,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 0,
+      "over": false,
+      "rng": 1638950503
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 32
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       1,
+       2,
+       1
+      ],
+      "wob": 60,
+      "strikes": 2,
+      "knocked": 2,
+      "perfect": 1,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 100,
+      "over": false,
+      "rng": 3270159353
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 80
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       0,
+       0,
+       2,
+       2,
+       2
+      ],
+      "wob": 0,
+      "strikes": 3,
+      "knocked": 3,
+      "perfect": 1,
+      "good": 0,
+      "ok": 0,
+      "last": 5,
+      "cleared": 0,
+      "toppled": 1,
+      "score": 100,
+      "over": false,
+      "rng": 3290041643
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 28
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       0,
+       2,
+       2,
+       2
+      ],
+      "wob": 9,
+      "strikes": 4,
+      "knocked": 4,
+      "perfect": 2,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 0,
+      "toppled": 1,
+      "score": 200,
+      "over": false,
+      "rng": 844812660
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 48
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       2,
+       2,
+       2
+      ],
+      "wob": 59,
+      "strikes": 5,
+      "knocked": 5,
+      "perfect": 2,
+      "good": 0,
+      "ok": 0,
+      "last": 5,
+      "cleared": 0,
+      "toppled": 1,
+      "score": 200,
+      "over": false,
+      "rng": 1727581326
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 95
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       0,
+       0,
+       2,
+       0,
+       2
+      ],
+      "wob": 0,
+      "strikes": 6,
+      "knocked": 6,
+      "perfect": 2,
+      "good": 0,
+      "ok": 0,
+      "last": 5,
+      "cleared": 0,
+      "toppled": 2,
+      "score": 200,
+      "over": false,
+      "rng": 1443149963
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 32
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       0,
+       2,
+       0,
+       2
+      ],
+      "wob": 3,
+      "strikes": 7,
+      "knocked": 7,
+      "perfect": 3,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 0,
+      "toppled": 2,
+      "score": 300,
+      "over": false,
+      "rng": 3819092001
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 60
+     },
+     "state": {
+      "tower": 4,
+      "blocks": [
+       2,
+       0,
+       2
+      ],
+      "wob": 103,
+      "strikes": 8,
+      "knocked": 8,
+      "perfect": 3,
+      "good": 0,
+      "ok": 0,
+      "last": 5,
+      "cleared": 0,
+      "toppled": 3,
+      "score": 300,
+      "over": true,
+      "rng": 545164338
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 300,
+    "pct": 14,
+    "cleared": 0,
+    "toppled": 3,
+    "knocked": 8
+   }
+  },
+  {
+   "name": "level 3: mixed powers with jitter",
+   "config": {
+    "level": 3,
+    "towers": 3,
+    "blocks": 5,
+    "idealPower": [
+     30,
+     50,
+     70
+    ],
+    "window": [
+     20,
+     16,
+     13,
+     10,
+     8
+    ],
+    "perfectW": 3,
+    "goodW": 7,
+    "jitter": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "settlePct": 60,
+    "wobStep": 3,
+    "weakWob": 45,
+    "strongWob": 50,
+    "strongStep": 4,
+    "wobMax": 100,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "clearBonus": 200,
+    "starPct": [
+     80,
+     55,
+     30
+    ]
+   },
+   "seed": 42,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 30
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       1,
+       0,
+       2,
+       0
+      ],
+      "wob": 6,
+      "strikes": 1,
+      "knocked": 1,
+      "perfect": 1,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 100,
+      "over": false,
+      "rng": 1441438134
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 56
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       0,
+       2,
+       0
+      ],
+      "wob": 15,
+      "strikes": 2,
+      "knocked": 2,
+      "perfect": 1,
+      "good": 1,
+      "ok": 0,
+      "last": 2,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 160,
+      "over": false,
+      "rng": 3713466840
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 20
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       2,
+       0
+      ],
+      "wob": 33,
+      "strikes": 3,
+      "knocked": 3,
+      "perfect": 1,
+      "good": 1,
+      "ok": 1,
+      "last": 3,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 190,
+      "over": false,
+      "rng": 2431644334
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 73
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       0
+      ],
+      "wob": 34,
+      "strikes": 4,
+      "knocked": 4,
+      "perfect": 1,
+      "good": 2,
+      "ok": 1,
+      "last": 2,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 250,
+      "over": false,
+      "rng": 3120216979
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 26
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       1,
+       1,
+       1,
+       2,
+       1
+      ],
+      "wob": 0,
+      "strikes": 5,
+      "knocked": 5,
+      "perfect": 2,
+      "good": 2,
+      "ok": 1,
+      "last": 1,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 550,
+      "over": false,
+      "rng": 1958019241
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 64
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       1,
+       1,
+       2,
+       1
+      ],
+      "wob": 39,
+      "strikes": 6,
+      "knocked": 6,
+      "perfect": 2,
+      "good": 2,
+      "ok": 2,
+      "last": 3,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 580,
+      "over": false,
+      "rng": 1084823001
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 35
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       1,
+       1,
+       2,
+       1
+      ],
+      "wob": 68,
+      "strikes": 7,
+      "knocked": 6,
+      "perfect": 2,
+      "good": 2,
+      "ok": 2,
+      "last": 4,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 580,
+      "over": false,
+      "rng": 542285520
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 51
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       1,
+       2,
+       1
+      ],
+      "wob": 43,
+      "strikes": 8,
+      "knocked": 7,
+      "perfect": 3,
+      "good": 2,
+      "ok": 2,
+      "last": 1,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 680,
+      "over": false,
+      "rng": 43795860
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 50
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       2,
+       1
+      ],
+      "wob": 25,
+      "strikes": 9,
+      "knocked": 8,
+      "perfect": 4,
+      "good": 2,
+      "ok": 2,
+      "last": 1,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 780,
+      "over": false,
+      "rng": 3489566947
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 76
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       1
+      ],
+      "wob": 33,
+      "strikes": 10,
+      "knocked": 9,
+      "perfect": 4,
+      "good": 3,
+      "ok": 2,
+      "last": 2,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 840,
+      "over": false,
+      "rng": 2713533522
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 40
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       0,
+       2,
+       2,
+       1,
+       2
+      ],
+      "wob": 0,
+      "strikes": 11,
+      "knocked": 10,
+      "perfect": 4,
+      "good": 3,
+      "ok": 3,
+      "last": 3,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1070,
+      "over": false,
+      "rng": 362877119
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 33
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       2,
+       2,
+       1,
+       2
+      ],
+      "wob": 12,
+      "strikes": 12,
+      "knocked": 11,
+      "perfect": 4,
+      "good": 4,
+      "ok": 3,
+      "last": 2,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1130,
+      "over": false,
+      "rng": 3245049828
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 66
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       2,
+       1,
+       2
+      ],
+      "wob": 16,
+      "strikes": 13,
+      "knocked": 12,
+      "perfect": 5,
+      "good": 4,
+      "ok": 3,
+      "last": 1,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1230,
+      "over": false,
+      "rng": 2205989583
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 84
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       1,
+       2
+      ],
+      "wob": 63,
+      "strikes": 14,
+      "knocked": 13,
+      "perfect": 5,
+      "good": 4,
+      "ok": 3,
+      "last": 5,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1230,
+      "over": false,
+      "rng": 2425310077
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 35
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       1,
+       2
+      ],
+      "wob": 82,
+      "strikes": 15,
+      "knocked": 13,
+      "perfect": 5,
+      "good": 4,
+      "ok": 3,
+      "last": 4,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1230,
+      "over": false,
+      "rng": 1174021677
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 51
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       2
+      ],
+      "wob": 52,
+      "strikes": 16,
+      "knocked": 14,
+      "perfect": 6,
+      "good": 4,
+      "ok": 3,
+      "last": 1,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1330,
+      "over": false,
+      "rng": 651120882
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 70
+     },
+     "state": {
+      "tower": 4,
+      "blocks": [],
+      "wob": 37,
+      "strikes": 17,
+      "knocked": 15,
+      "perfect": 7,
+      "good": 4,
+      "ok": 3,
+      "last": 1,
+      "cleared": 3,
+      "toppled": 0,
+      "score": 1630,
+      "over": true,
+      "rng": 1459594714
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 2,
+    "score": 1630,
+    "pct": 77,
+    "cleared": 3,
+    "toppled": 0,
+    "knocked": 15
+   }
+  },
+  {
+   "name": "level 5: tight window, large jitter",
+   "config": {
+    "level": 5,
+    "towers": 3,
+    "blocks": 5,
+    "idealPower": [
+     30,
+     50,
+     70
+    ],
+    "window": [
+     20,
+     16,
+     13,
+     10,
+     8
+    ],
+    "perfectW": 3,
+    "goodW": 7,
+    "jitter": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "settlePct": 60,
+    "wobStep": 3,
+    "weakWob": 45,
+    "strongWob": 50,
+    "strongStep": 4,
+    "wobMax": 100,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "clearBonus": 200,
+    "starPct": [
+     80,
+     55,
+     30
+    ]
+   },
+   "seed": 9,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 30
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       1,
+       0,
+       1,
+       0
+      ],
+      "wob": 9,
+      "strikes": 1,
+      "knocked": 1,
+      "perfect": 1,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 100,
+      "over": false,
+      "rng": 1984867804
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 54
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       0,
+       1,
+       0
+      ],
+      "wob": 14,
+      "strikes": 2,
+      "knocked": 2,
+      "perfect": 2,
+      "good": 0,
+      "ok": 0,
+      "last": 1,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 200,
+      "over": false,
+      "rng": 3713726694
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 26
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       1,
+       0
+      ],
+      "wob": 29,
+      "strikes": 3,
+      "knocked": 3,
+      "perfect": 2,
+      "good": 1,
+      "ok": 0,
+      "last": 2,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 260,
+      "over": false,
+      "rng": 3397992805
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 52
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       0
+      ],
+      "wob": 29,
+      "strikes": 4,
+      "knocked": 4,
+      "perfect": 2,
+      "good": 2,
+      "ok": 0,
+      "last": 2,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 320,
+      "over": false,
+      "rng": 3054999255
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 22
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       0
+      ],
+      "wob": 62,
+      "strikes": 5,
+      "knocked": 4,
+      "perfect": 2,
+      "good": 2,
+      "ok": 0,
+      "last": 4,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 320,
+      "over": false,
+      "rng": 3714564753
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 39
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       2,
+       0,
+       2,
+       1,
+       2
+      ],
+      "wob": 0,
+      "strikes": 6,
+      "knocked": 5,
+      "perfect": 2,
+      "good": 2,
+      "ok": 0,
+      "last": 5,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 520,
+      "over": false,
+      "rng": 1348826126
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 70
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       0,
+       2,
+       1,
+       2
+      ],
+      "wob": 12,
+      "strikes": 7,
+      "knocked": 6,
+      "perfect": 2,
+      "good": 3,
+      "ok": 0,
+      "last": 2,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 580,
+      "over": false,
+      "rng": 578659580
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 34
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       2,
+       1,
+       2
+      ],
+      "wob": 22,
+      "strikes": 8,
+      "knocked": 7,
+      "perfect": 2,
+      "good": 4,
+      "ok": 0,
+      "last": 2,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 640,
+      "over": false,
+      "rng": 1253023277
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 66
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       1,
+       2
+      ],
+      "wob": 19,
+      "strikes": 9,
+      "knocked": 8,
+      "perfect": 3,
+      "good": 4,
+      "ok": 0,
+      "last": 1,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 740,
+      "over": false,
+      "rng": 2485531032
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 52
+     },
+     "state": {
+      "tower": 2,
+      "blocks": [
+       2
+      ],
+      "wob": 14,
+      "strikes": 10,
+      "knocked": 9,
+      "perfect": 4,
+      "good": 4,
+      "ok": 0,
+      "last": 1,
+      "cleared": 1,
+      "toppled": 0,
+      "score": 840,
+      "over": false,
+      "rng": 280365778
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 62
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       0,
+       1,
+       1,
+       1,
+       1
+      ],
+      "wob": 0,
+      "strikes": 11,
+      "knocked": 10,
+      "perfect": 4,
+      "good": 5,
+      "ok": 0,
+      "last": 2,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1100,
+      "over": false,
+      "rng": 4075419196
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 39
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "wob": 24,
+      "strikes": 12,
+      "knocked": 11,
+      "perfect": 4,
+      "good": 5,
+      "ok": 1,
+      "last": 3,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1130,
+      "over": false,
+      "rng": 1240208715
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 50
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       1,
+       1,
+       1
+      ],
+      "wob": 26,
+      "strikes": 13,
+      "knocked": 12,
+      "perfect": 4,
+      "good": 6,
+      "ok": 1,
+      "last": 2,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1190,
+      "over": false,
+      "rng": 2749828553
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 54
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       1,
+       1
+      ],
+      "wob": 39,
+      "strikes": 14,
+      "knocked": 13,
+      "perfect": 4,
+      "good": 6,
+      "ok": 2,
+      "last": 3,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1220,
+      "over": false,
+      "rng": 161452070
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 46
+     },
+     "state": {
+      "tower": 3,
+      "blocks": [
+       1
+      ],
+      "wob": 44,
+      "strikes": 15,
+      "knocked": 14,
+      "perfect": 4,
+      "good": 7,
+      "ok": 2,
+      "last": 2,
+      "cleared": 2,
+      "toppled": 0,
+      "score": 1280,
+      "over": false,
+      "rng": 2298384523
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike",
+      "power": 52
+     },
+     "state": {
+      "tower": 4,
+      "blocks": [],
+      "wob": 38,
+      "strikes": 16,
+      "knocked": 15,
+      "perfect": 4,
+      "good": 8,
+      "ok": 2,
+      "last": 2,
+      "cleared": 3,
+      "toppled": 0,
+      "score": 1540,
+      "over": true,
+      "rng": 118776444
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 2,
+    "score": 1540,
+    "pct": 73,
+    "cleared": 3,
+    "toppled": 0,
+    "knocked": 15
+   }
+  },
+  {
+   "name": "level 4: timeout right away",
+   "config": {
+    "level": 4,
+    "towers": 3,
+    "blocks": 5,
+    "idealPower": [
+     30,
+     50,
+     70
+    ],
+    "window": [
+     20,
+     16,
+     13,
+     10,
+     8
+    ],
+    "perfectW": 3,
+    "goodW": 7,
+    "jitter": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "settlePct": 60,
+    "wobStep": 3,
+    "weakWob": 45,
+    "strongWob": 50,
+    "strongStep": 4,
+    "wobMax": 100,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "clearBonus": 200,
+    "starPct": [
+     80,
+     55,
+     30
+    ]
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "tower": 1,
+      "blocks": [
+       0,
+       1,
+       2,
+       0,
+       1
+      ],
+      "wob": 0,
+      "strikes": 0,
+      "knocked": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "last": 0,
+      "cleared": 0,
+      "toppled": 0,
+      "score": 0,
+      "over": true,
+      "rng": 1234782181
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 0,
+    "pct": 0,
+    "cleared": 0,
+    "toppled": 0,
+    "knocked": 0
+   }
+  }
+ ]
+}
