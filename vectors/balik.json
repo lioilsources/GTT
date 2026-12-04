@@ -1,0 +1,11306 @@
+{
+ "module": "balik",
+ "specVersion": 1,
+ "$comment": "M9-S6 Istanbul: rybaření z mostu (specs/minigames/balik.md v1); zkrácená hra (gameTicks).",
+ "cases": [
+  {
+   "name": "steady-angler-shoal-l1",
+   "config": {
+    "level": 1,
+    "gameTicks": 1500,
+    "halfW": 1000,
+    "castMin": 400,
+    "castMax": 2000,
+    "shoalR": [
+     400,
+     340,
+     280,
+     230,
+     190
+    ],
+    "waitMin": 90,
+    "waitSpan": 120,
+    "farWait": 150,
+    "shoalBonus": 20,
+    "nibbleMax": [
+     0,
+     1,
+     2,
+     2,
+     3
+    ],
+    "nibbleTicks": 14,
+    "biteTicks": [
+     48,
+     38,
+     30,
+     26,
+     22
+    ],
+    "fishPct": [
+     45,
+     30,
+     17,
+     8
+    ],
+    "fishPoints": [
+     10,
+     20,
+     40,
+     80
+    ],
+    "fishPull": [
+     6,
+     10,
+     16,
+     22
+    ],
+    "fishSwim": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "fishDist": [
+     300,
+     500,
+     750,
+     1000
+    ],
+    "pullPct": [
+     70,
+     85,
+     100,
+     115,
+     130
+    ],
+    "maxDist": 1300,
+    "hookTension": 300,
+    "snapAt": 1000,
+    "reelUp": 12,
+    "slackDown": 25,
+    "reelSpeed": 6,
+    "surgeEvery": 20,
+    "slackTicks": [
+     90,
+     75,
+     60,
+     50,
+     40
+    ],
+    "starScores": [
+     80,
+     50,
+     25
+    ]
+   },
+   "seed": 31,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 40
+     },
+     "state": {
+      "tick": 40,
+      "phase": "aim",
+      "x": 0,
+      "d": 0,
+      "shoalX": 228,
+      "shoalD": 1209,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2089805404
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": 23,
+      "power": 51
+     },
+     "state": {
+      "tick": 40,
+      "phase": "wait",
+      "x": 230,
+      "d": 1216,
+      "shoalX": 228,
+      "shoalD": 1209,
+      "timer": 136,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 110515222
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 146
+     },
+     "state": {
+      "tick": 186,
+      "phase": "bite",
+      "x": 230,
+      "d": 1216,
+      "shoalX": 228,
+      "shoalD": 1209,
+      "timer": 38,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 110515222
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 186,
+      "phase": "fight",
+      "x": 230,
+      "d": 1216,
+      "shoalX": 228,
+      "shoalD": 1209,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 300,
+      "dist": 300,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 110515222
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 29
+     },
+     "state": {
+      "tick": 215,
+      "phase": "fight",
+      "x": 230,
+      "d": 1216,
+      "shoalX": 228,
+      "shoalD": 1209,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 755,
+      "dist": 126,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 11,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 262047168
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 215,
+      "phase": "fight",
+      "x": 230,
+      "d": 1216,
+      "shoalX": 228,
+      "shoalD": 1209,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 755,
+      "dist": 126,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 11,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 262047168
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 21
+     },
+     "state": {
+      "tick": 236,
+      "phase": "fight",
+      "x": 230,
+      "d": 1216,
+      "shoalX": 228,
+      "shoalD": 1209,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 230,
+      "dist": 168,
+      "slack": 0,
+      "surge": 1,
+      "surgeIn": 10,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1006346291
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 236,
+      "phase": "fight",
+      "x": 230,
+      "d": 1216,
+      "shoalX": 228,
+      "shoalD": 1209,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 230,
+      "dist": 168,
+      "slack": 0,
+      "surge": 1,
+      "surgeIn": 10,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1006346291
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 68
+     },
+     "state": {
+      "tick": 304,
+      "phase": "aim",
+      "x": 230,
+      "d": 1216,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3945614894
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": 52,
+      "power": 40
+     },
+     "state": {
+      "tick": 304,
+      "phase": "wait",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 108,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1467662351
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 118
+     },
+     "state": {
+      "tick": 422,
+      "phase": "bite",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 38,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1467662351
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 422,
+      "phase": "fight",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 300,
+      "dist": 500,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1467662351
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 33
+     },
+     "state": {
+      "tick": 455,
+      "phase": "fight",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 762,
+      "dist": 302,
+      "slack": 0,
+      "surge": 2,
+      "surgeIn": 7,
+      "hold": true,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1578238114
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 455,
+      "phase": "fight",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 762,
+      "dist": 302,
+      "slack": 0,
+      "surge": 2,
+      "surgeIn": 7,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1578238114
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 21
+     },
+     "state": {
+      "tick": 476,
+      "phase": "fight",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 237,
+      "dist": 365,
+      "slack": 0,
+      "surge": 1,
+      "surgeIn": 6,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3738155905
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 476,
+      "phase": "fight",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 237,
+      "dist": 365,
+      "slack": 0,
+      "surge": 1,
+      "surgeIn": 6,
+      "hold": true,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3738155905
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 33
+     },
+     "state": {
+      "tick": 509,
+      "phase": "fight",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 759,
+      "dist": 167,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 13,
+      "hold": true,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2305061872
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 509,
+      "phase": "fight",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 759,
+      "dist": 167,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 13,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2305061872
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 21
+     },
+     "state": {
+      "tick": 530,
+      "phase": "fight",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 234,
+      "dist": 230,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 12,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3830743005
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 530,
+      "phase": "fight",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 234,
+      "dist": 230,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 12,
+      "hold": true,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3830743005
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 34
+     },
+     "state": {
+      "tick": 564,
+      "phase": "fight",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 756,
+      "dist": 26,
+      "slack": 0,
+      "surge": 7,
+      "surgeIn": 18,
+      "hold": true,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 742528055
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 564,
+      "phase": "fight",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 756,
+      "dist": 26,
+      "slack": 0,
+      "surge": 7,
+      "surgeIn": 18,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 742528055
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 21
+     },
+     "state": {
+      "tick": 585,
+      "phase": "fight",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 231,
+      "dist": 89,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 17,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3059526133
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 585,
+      "phase": "fight",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 519,
+      "shoalD": 1033,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 231,
+      "dist": 89,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 17,
+      "hold": true,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3059526133
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 55
+     },
+     "state": {
+      "tick": 640,
+      "phase": "aim",
+      "x": 520,
+      "d": 1040,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3389877592
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": 26,
+      "power": 71
+     },
+     "state": {
+      "tick": 640,
+      "phase": "wait",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 109,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 792134952
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 119
+     },
+     "state": {
+      "tick": 759,
+      "phase": "bite",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 38,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 792134952
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 759,
+      "phase": "fight",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 300,
+      "dist": 500,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 792134952
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 34
+     },
+     "state": {
+      "tick": 793,
+      "phase": "fight",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 756,
+      "dist": 296,
+      "slack": 0,
+      "surge": 2,
+      "surgeIn": 6,
+      "hold": true,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3133807490
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 793,
+      "phase": "fight",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 756,
+      "dist": 296,
+      "slack": 0,
+      "surge": 2,
+      "surgeIn": 6,
+      "hold": false,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3133807490
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 21
+     },
+     "state": {
+      "tick": 814,
+      "phase": "fight",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 231,
+      "dist": 359,
+      "slack": 0,
+      "surge": 7,
+      "surgeIn": 5,
+      "hold": false,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3472805055
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 814,
+      "phase": "fight",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 231,
+      "dist": 359,
+      "slack": 0,
+      "surge": 7,
+      "surgeIn": 5,
+      "hold": true,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3472805055
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 34
+     },
+     "state": {
+      "tick": 848,
+      "phase": "fight",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 761,
+      "dist": 155,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 11,
+      "hold": true,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 311452235
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 848,
+      "phase": "fight",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 761,
+      "dist": 155,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 11,
+      "hold": false,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 311452235
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 21
+     },
+     "state": {
+      "tick": 869,
+      "phase": "fight",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 236,
+      "dist": 218,
+      "slack": 0,
+      "surge": 7,
+      "surgeIn": 10,
+      "hold": false,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3321407943
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 869,
+      "phase": "fight",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 236,
+      "dist": 218,
+      "slack": 0,
+      "surge": 7,
+      "surgeIn": 10,
+      "hold": true,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3321407943
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 28
+     },
+     "state": {
+      "tick": 897,
+      "phase": "fight",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 768,
+      "dist": 50,
+      "slack": 0,
+      "surge": 7,
+      "surgeIn": 2,
+      "hold": true,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3368293703
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 897,
+      "phase": "fight",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 768,
+      "dist": 50,
+      "slack": 0,
+      "surge": 7,
+      "surgeIn": 2,
+      "hold": false,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3368293703
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 21
+     },
+     "state": {
+      "tick": 918,
+      "phase": "fight",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 243,
+      "dist": 113,
+      "slack": 0,
+      "surge": 1,
+      "surgeIn": 1,
+      "hold": false,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 133619281
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 918,
+      "phase": "fight",
+      "x": 260,
+      "d": 1536,
+      "shoalX": 260,
+      "shoalD": 1536,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 1,
+      "tension": 243,
+      "dist": 113,
+      "slack": 0,
+      "surge": 1,
+      "surgeIn": 1,
+      "hold": true,
+      "score": 30,
+      "caught": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 133619281
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 59
+     },
+     "state": {
+      "tick": 977,
+      "phase": "aim",
+      "x": 260,
+      "d": 1536,
+      "shoalX": -93,
+      "shoalD": 891,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 50,
+      "caught": [
+       1,
+       2,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1926253702
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": -9,
+      "power": 31
+     },
+     "state": {
+      "tick": 977,
+      "phase": "wait",
+      "x": -90,
+      "d": 896,
+      "shoalX": -93,
+      "shoalD": 891,
+      "timer": 184,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 50,
+      "caught": [
+       1,
+       2,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2786773522
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 194
+     },
+     "state": {
+      "tick": 1171,
+      "phase": "bite",
+      "x": -90,
+      "d": 896,
+      "shoalX": -93,
+      "shoalD": 891,
+      "timer": 38,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 50,
+      "caught": [
+       1,
+       2,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2786773522
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 1171,
+      "phase": "fight",
+      "x": -90,
+      "d": 896,
+      "shoalX": -93,
+      "shoalD": 891,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 300,
+      "dist": 300,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 50,
+      "caught": [
+       1,
+       2,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2786773522
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 33
+     },
+     "state": {
+      "tick": 1204,
+      "phase": "fight",
+      "x": -90,
+      "d": 896,
+      "shoalX": -93,
+      "shoalD": 891,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 762,
+      "dist": 102,
+      "slack": 0,
+      "surge": 2,
+      "surgeIn": 7,
+      "hold": true,
+      "score": 50,
+      "caught": [
+       1,
+       2,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1563714362
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1204,
+      "phase": "fight",
+      "x": -90,
+      "d": 896,
+      "shoalX": -93,
+      "shoalD": 891,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 762,
+      "dist": 102,
+      "slack": 0,
+      "surge": 2,
+      "surgeIn": 7,
+      "hold": false,
+      "score": 50,
+      "caught": [
+       1,
+       2,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1563714362
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 21
+     },
+     "state": {
+      "tick": 1225,
+      "phase": "fight",
+      "x": -90,
+      "d": 896,
+      "shoalX": -93,
+      "shoalD": 891,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 237,
+      "dist": 144,
+      "slack": 0,
+      "surge": 4,
+      "surgeIn": 6,
+      "hold": false,
+      "score": 50,
+      "caught": [
+       1,
+       2,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4214897139
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1225,
+      "phase": "fight",
+      "x": -90,
+      "d": 896,
+      "shoalX": -93,
+      "shoalD": 891,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 237,
+      "dist": 144,
+      "slack": 0,
+      "surge": 4,
+      "surgeIn": 6,
+      "hold": true,
+      "score": 50,
+      "caught": [
+       1,
+       2,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4214897139
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 64
+     },
+     "state": {
+      "tick": 1289,
+      "phase": "aim",
+      "x": -90,
+      "d": 896,
+      "shoalX": -227,
+      "shoalD": 1271,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 60,
+      "caught": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2409445317
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": -23,
+      "power": 54
+     },
+     "state": {
+      "tick": 1289,
+      "phase": "wait",
+      "x": -230,
+      "d": 1264,
+      "shoalX": -227,
+      "shoalD": 1271,
+      "timer": 201,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 60,
+      "caught": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 487903024
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 211
+     },
+     "state": {
+      "tick": 1500,
+      "phase": "bite",
+      "x": -230,
+      "d": 1264,
+      "shoalX": -227,
+      "shoalD": 1271,
+      "timer": 38,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 60,
+      "caught": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": true,
+      "rng": 487903024
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 2,
+    "score": 60,
+    "caught": 4,
+    "escaped": 0,
+    "snaps": 0,
+    "scared": 0
+   }
+  },
+  {
+   "name": "careless-angler-off-shoal-l3",
+   "config": {
+    "level": 3,
+    "gameTicks": 1500,
+    "halfW": 1000,
+    "castMin": 400,
+    "castMax": 2000,
+    "shoalR": [
+     400,
+     340,
+     280,
+     230,
+     190
+    ],
+    "waitMin": 90,
+    "waitSpan": 120,
+    "farWait": 150,
+    "shoalBonus": 20,
+    "nibbleMax": [
+     0,
+     1,
+     2,
+     2,
+     3
+    ],
+    "nibbleTicks": 14,
+    "biteTicks": [
+     48,
+     38,
+     30,
+     26,
+     22
+    ],
+    "fishPct": [
+     45,
+     30,
+     17,
+     8
+    ],
+    "fishPoints": [
+     10,
+     20,
+     40,
+     80
+    ],
+    "fishPull": [
+     6,
+     10,
+     16,
+     22
+    ],
+    "fishSwim": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "fishDist": [
+     300,
+     500,
+     750,
+     1000
+    ],
+    "pullPct": [
+     70,
+     85,
+     100,
+     115,
+     130
+    ],
+    "maxDist": 1300,
+    "hookTension": 300,
+    "snapAt": 1000,
+    "reelUp": 12,
+    "slackDown": 25,
+    "reelSpeed": 6,
+    "surgeEvery": 20,
+    "slackTicks": [
+     90,
+     75,
+     60,
+     50,
+     40
+    ],
+    "starScores": [
+     80,
+     50,
+     25
+    ]
+   },
+   "seed": 32,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 20
+     },
+     "state": {
+      "tick": 20,
+      "phase": "aim",
+      "x": 0,
+      "d": 0,
+      "shoalX": -610,
+      "shoalD": 936,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2164820134
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": -1,
+      "power": 71
+     },
+     "state": {
+      "tick": 20,
+      "phase": "wait",
+      "x": -10,
+      "d": 1536,
+      "shoalX": -610,
+      "shoalD": 936,
+      "timer": 312,
+      "nibbles": [
+       86
+      ],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1058741401
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 324
+     },
+     "state": {
+      "tick": 344,
+      "phase": "bite",
+      "x": -10,
+      "d": 1536,
+      "shoalX": -610,
+      "shoalD": 936,
+      "timer": 18,
+      "nibbles": [
+       86
+      ],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1058741401
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 344,
+      "phase": "fight",
+      "x": -10,
+      "d": 1536,
+      "shoalX": -610,
+      "shoalD": 936,
+      "timer": 0,
+      "nibbles": [
+       86
+      ],
+      "fish": 0,
+      "tension": 300,
+      "dist": 300,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1058741401
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 48
+     },
+     "state": {
+      "tick": 392,
+      "phase": "fight",
+      "x": -10,
+      "d": 1536,
+      "shoalX": -610,
+      "shoalD": 936,
+      "timer": 0,
+      "nibbles": [
+       86
+      ],
+      "fish": 0,
+      "tension": 960,
+      "dist": 12,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 12,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 820801355
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 392,
+      "phase": "fight",
+      "x": -10,
+      "d": 1536,
+      "shoalX": -610,
+      "shoalD": 936,
+      "timer": 0,
+      "nibbles": [
+       86
+      ],
+      "fish": 0,
+      "tension": 960,
+      "dist": 12,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 12,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 820801355
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 35
+     },
+     "state": {
+      "tick": 427,
+      "phase": "fight",
+      "x": -10,
+      "d": 1536,
+      "shoalX": -610,
+      "shoalD": 936,
+      "timer": 0,
+      "nibbles": [
+       86
+      ],
+      "fish": 0,
+      "tension": 85,
+      "dist": 82,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 17,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3874760368
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 427,
+      "phase": "fight",
+      "x": -10,
+      "d": 1536,
+      "shoalX": -610,
+      "shoalD": 936,
+      "timer": 0,
+      "nibbles": [
+       86
+      ],
+      "fish": 0,
+      "tension": 85,
+      "dist": 82,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 17,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3874760368
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 34
+     },
+     "state": {
+      "tick": 461,
+      "phase": "aim",
+      "x": -10,
+      "d": 1536,
+      "shoalX": -286,
+      "shoalD": 1076,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2013990825
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": 31,
+      "power": 80
+     },
+     "state": {
+      "tick": 461,
+      "phase": "wait",
+      "x": 310,
+      "d": 1680,
+      "shoalX": -286,
+      "shoalD": 1076,
+      "timer": 334,
+      "nibbles": [
+       230
+      ],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3627548827
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 346
+     },
+     "state": {
+      "tick": 807,
+      "phase": "bite",
+      "x": 310,
+      "d": 1680,
+      "shoalX": -286,
+      "shoalD": 1076,
+      "timer": 18,
+      "nibbles": [
+       230
+      ],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3627548827
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 807,
+      "phase": "fight",
+      "x": 310,
+      "d": 1680,
+      "shoalX": -286,
+      "shoalD": 1076,
+      "timer": 0,
+      "nibbles": [
+       230
+      ],
+      "fish": 0,
+      "tension": 300,
+      "dist": 300,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3627548827
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 43
+     },
+     "state": {
+      "tick": 850,
+      "phase": "fight",
+      "x": 310,
+      "d": 1680,
+      "shoalX": -286,
+      "shoalD": 1076,
+      "timer": 0,
+      "nibbles": [
+       230
+      ],
+      "fish": 0,
+      "tension": 954,
+      "dist": 42,
+      "slack": 0,
+      "surge": 6,
+      "surgeIn": 17,
+      "hold": true,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2118760706
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 850,
+      "phase": "fight",
+      "x": 310,
+      "d": 1680,
+      "shoalX": -286,
+      "shoalD": 1076,
+      "timer": 0,
+      "nibbles": [
+       230
+      ],
+      "fish": 0,
+      "tension": 954,
+      "dist": 42,
+      "slack": 0,
+      "surge": 6,
+      "surgeIn": 17,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2118760706
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 35
+     },
+     "state": {
+      "tick": 885,
+      "phase": "fight",
+      "x": 310,
+      "d": 1680,
+      "shoalX": -286,
+      "shoalD": 1076,
+      "timer": 0,
+      "nibbles": [
+       230
+      ],
+      "fish": 0,
+      "tension": 79,
+      "dist": 112,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 2,
+      "hold": false,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1683123062
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 885,
+      "phase": "fight",
+      "x": 310,
+      "d": 1680,
+      "shoalX": -286,
+      "shoalD": 1076,
+      "timer": 0,
+      "nibbles": [
+       230
+      ],
+      "fish": 0,
+      "tension": 79,
+      "dist": 112,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 2,
+      "hold": true,
+      "score": 10,
+      "caught": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1683123062
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 39
+     },
+     "state": {
+      "tick": 924,
+      "phase": "aim",
+      "x": 310,
+      "d": 1680,
+      "shoalX": 169,
+      "shoalD": 1270,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 20,
+      "caught": [
+       2,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3095986640
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": 77,
+      "power": 92
+     },
+     "state": {
+      "tick": 924,
+      "phase": "wait",
+      "x": 770,
+      "d": 1872,
+      "shoalX": 169,
+      "shoalD": 1270,
+      "timer": 241,
+      "nibbles": [
+       146,
+       129
+      ],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 20,
+      "caught": [
+       2,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4080465312
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 253
+     },
+     "state": {
+      "tick": 1177,
+      "phase": "bite",
+      "x": 770,
+      "d": 1872,
+      "shoalX": 169,
+      "shoalD": 1270,
+      "timer": 18,
+      "nibbles": [
+       146,
+       129
+      ],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 20,
+      "caught": [
+       2,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4080465312
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 1177,
+      "phase": "fight",
+      "x": 770,
+      "d": 1872,
+      "shoalX": 169,
+      "shoalD": 1270,
+      "timer": 0,
+      "nibbles": [
+       146,
+       129
+      ],
+      "fish": 0,
+      "tension": 300,
+      "dist": 300,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 20,
+      "caught": [
+       2,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4080465312
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 42
+     },
+     "state": {
+      "tick": 1219,
+      "phase": "fight",
+      "x": 770,
+      "d": 1872,
+      "shoalX": 169,
+      "shoalD": 1270,
+      "timer": 0,
+      "nibbles": [
+       146,
+       129
+      ],
+      "fish": 0,
+      "tension": 952,
+      "dist": 48,
+      "slack": 0,
+      "surge": 4,
+      "surgeIn": 18,
+      "hold": true,
+      "score": 20,
+      "caught": [
+       2,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3929756744
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1219,
+      "phase": "fight",
+      "x": 770,
+      "d": 1872,
+      "shoalX": 169,
+      "shoalD": 1270,
+      "timer": 0,
+      "nibbles": [
+       146,
+       129
+      ],
+      "fish": 0,
+      "tension": 952,
+      "dist": 48,
+      "slack": 0,
+      "surge": 4,
+      "surgeIn": 18,
+      "hold": false,
+      "score": 20,
+      "caught": [
+       2,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3929756744
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 35
+     },
+     "state": {
+      "tick": 1254,
+      "phase": "fight",
+      "x": 770,
+      "d": 1872,
+      "shoalX": 169,
+      "shoalD": 1270,
+      "timer": 0,
+      "nibbles": [
+       146,
+       129
+      ],
+      "fish": 0,
+      "tension": 77,
+      "dist": 118,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 3,
+      "hold": false,
+      "score": 20,
+      "caught": [
+       2,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2532349489
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1254,
+      "phase": "fight",
+      "x": 770,
+      "d": 1872,
+      "shoalX": 169,
+      "shoalD": 1270,
+      "timer": 0,
+      "nibbles": [
+       146,
+       129
+      ],
+      "fish": 0,
+      "tension": 77,
+      "dist": 118,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 3,
+      "hold": true,
+      "score": 20,
+      "caught": [
+       2,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2532349489
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 40
+     },
+     "state": {
+      "tick": 1294,
+      "phase": "aim",
+      "x": 770,
+      "d": 1872,
+      "shoalX": 516,
+      "shoalD": 1279,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 30,
+      "caught": [
+       3,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 989235833
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": 100,
+      "power": 92
+     },
+     "state": {
+      "tick": 1294,
+      "phase": "wait",
+      "x": 1000,
+      "d": 1872,
+      "shoalX": 516,
+      "shoalD": 1279,
+      "timer": 349,
+      "nibbles": [
+       170,
+       312
+      ],
+      "fish": 1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 30,
+      "caught": [
+       3,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1132361346
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 206
+     },
+     "state": {
+      "tick": 1500,
+      "phase": "wait",
+      "x": 1000,
+      "d": 1872,
+      "shoalX": 516,
+      "shoalD": 1279,
+      "timer": 143,
+      "nibbles": [
+       170,
+       312
+      ],
+      "fish": 1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 30,
+      "caught": [
+       3,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": true,
+      "rng": 1132361346
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 1,
+    "score": 30,
+    "caught": 3,
+    "escaped": 0,
+    "snaps": 0,
+    "scared": 0
+   }
+  },
+  {
+   "name": "scared-escaped-snap-l5",
+   "config": {
+    "level": 5,
+    "gameTicks": 900,
+    "halfW": 1000,
+    "castMin": 400,
+    "castMax": 2000,
+    "shoalR": [
+     400,
+     340,
+     280,
+     230,
+     190
+    ],
+    "waitMin": 90,
+    "waitSpan": 120,
+    "farWait": 150,
+    "shoalBonus": 20,
+    "nibbleMax": [
+     0,
+     1,
+     2,
+     2,
+     3
+    ],
+    "nibbleTicks": 14,
+    "biteTicks": [
+     48,
+     38,
+     30,
+     26,
+     22
+    ],
+    "fishPct": [
+     45,
+     30,
+     17,
+     8
+    ],
+    "fishPoints": [
+     10,
+     20,
+     40,
+     80
+    ],
+    "fishPull": [
+     6,
+     10,
+     16,
+     22
+    ],
+    "fishSwim": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "fishDist": [
+     300,
+     500,
+     750,
+     1000
+    ],
+    "pullPct": [
+     70,
+     85,
+     100,
+     115,
+     130
+    ],
+    "maxDist": 1300,
+    "hookTension": 300,
+    "snapAt": 1000,
+    "reelUp": 12,
+    "slackDown": 25,
+    "reelSpeed": 6,
+    "surgeEvery": 20,
+    "slackTicks": [
+     90,
+     75,
+     60,
+     50,
+     40
+    ],
+    "starScores": [
+     80,
+     50,
+     25
+    ]
+   },
+   "seed": 33,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 5
+     },
+     "state": {
+      "tick": 5,
+      "phase": "aim",
+      "x": 0,
+      "d": 0,
+      "shoalX": 301,
+      "shoalD": 1254,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2231406247
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": -100,
+      "power": 0
+     },
+     "state": {
+      "tick": 5,
+      "phase": "wait",
+      "x": -1000,
+      "d": 400,
+      "shoalX": 301,
+      "shoalD": 1254,
+      "timer": 317,
+      "nibbles": [
+       80,
+       185,
+       269
+      ],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 166318717
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 31
+     },
+     "state": {
+      "tick": 36,
+      "phase": "wait",
+      "x": -1000,
+      "d": 400,
+      "shoalX": 301,
+      "shoalD": 1254,
+      "timer": 286,
+      "nibbles": [
+       80,
+       185,
+       269
+      ],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 166318717
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 36,
+      "phase": "aim",
+      "x": -1000,
+      "d": 400,
+      "shoalX": 301,
+      "shoalD": 1254,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 1,
+      "over": false,
+      "rng": 166318717
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 6
+     },
+     "state": {
+      "tick": 42,
+      "phase": "aim",
+      "x": -1000,
+      "d": 400,
+      "shoalX": 301,
+      "shoalD": 1254,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 1,
+      "over": false,
+      "rng": 166318717
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": 100,
+      "power": 0
+     },
+     "state": {
+      "tick": 42,
+      "phase": "wait",
+      "x": 1000,
+      "d": 400,
+      "shoalX": 301,
+      "shoalD": 1254,
+      "timer": 318,
+      "nibbles": [
+       217
+      ],
+      "fish": 1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 1,
+      "over": false,
+      "rng": 2138862774
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 345
+     },
+     "state": {
+      "tick": 387,
+      "phase": "aim",
+      "x": 1000,
+      "d": 400,
+      "shoalX": 301,
+      "shoalD": 1254,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 1,
+      "snaps": 0,
+      "scared": 1,
+      "over": false,
+      "rng": 2138862774
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": -100,
+      "power": 100
+     },
+     "state": {
+      "tick": 387,
+      "phase": "wait",
+      "x": -1000,
+      "d": 2000,
+      "shoalX": 301,
+      "shoalD": 1254,
+      "timer": 291,
+      "nibbles": [],
+      "fish": 2,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 1,
+      "snaps": 0,
+      "scared": 1,
+      "over": false,
+      "rng": 2334774183
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 292
+     },
+     "state": {
+      "tick": 679,
+      "phase": "bite",
+      "x": -1000,
+      "d": 2000,
+      "shoalX": 301,
+      "shoalD": 1254,
+      "timer": 21,
+      "nibbles": [],
+      "fish": 2,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 1,
+      "snaps": 0,
+      "scared": 1,
+      "over": false,
+      "rng": 2334774183
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 679,
+      "phase": "fight",
+      "x": -1000,
+      "d": 2000,
+      "shoalX": 301,
+      "shoalD": 1254,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 2,
+      "tension": 300,
+      "dist": 750,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 1,
+      "snaps": 0,
+      "scared": 1,
+      "over": false,
+      "rng": 2334774183
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 45
+     },
+     "state": {
+      "tick": 724,
+      "phase": "aim",
+      "x": -1000,
+      "d": 2000,
+      "shoalX": 301,
+      "shoalD": 1254,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 1,
+      "snaps": 1,
+      "scared": 1,
+      "over": false,
+      "rng": 3977877907
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": 100,
+      "power": 0
+     },
+     "state": {
+      "tick": 724,
+      "phase": "wait",
+      "x": 1000,
+      "d": 400,
+      "shoalX": 301,
+      "shoalD": 1254,
+      "timer": 286,
+      "nibbles": [
+       265,
+       275
+      ],
+      "fish": 3,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 1,
+      "snaps": 1,
+      "scared": 1,
+      "over": false,
+      "rng": 3984109393
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 176
+     },
+     "state": {
+      "tick": 900,
+      "phase": "wait",
+      "x": 1000,
+      "d": 400,
+      "shoalX": 301,
+      "shoalD": 1254,
+      "timer": 110,
+      "nibbles": [
+       265,
+       275
+      ],
+      "fish": 3,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 1,
+      "snaps": 1,
+      "scared": 1,
+      "over": true,
+      "rng": 3984109393
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 0,
+    "caught": 0,
+    "escaped": 1,
+    "snaps": 1,
+    "scared": 1
+   }
+  },
+  {
+   "name": "slack-line-escape-l2",
+   "config": {
+    "level": 2,
+    "gameTicks": 1200,
+    "halfW": 1000,
+    "castMin": 400,
+    "castMax": 2000,
+    "shoalR": [
+     400,
+     340,
+     280,
+     230,
+     190
+    ],
+    "waitMin": 90,
+    "waitSpan": 120,
+    "farWait": 150,
+    "shoalBonus": 20,
+    "nibbleMax": [
+     0,
+     1,
+     2,
+     2,
+     3
+    ],
+    "nibbleTicks": 14,
+    "biteTicks": [
+     48,
+     38,
+     30,
+     26,
+     22
+    ],
+    "fishPct": [
+     45,
+     30,
+     17,
+     8
+    ],
+    "fishPoints": [
+     10,
+     20,
+     40,
+     80
+    ],
+    "fishPull": [
+     6,
+     10,
+     16,
+     22
+    ],
+    "fishSwim": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "fishDist": [
+     300,
+     500,
+     750,
+     1000
+    ],
+    "pullPct": [
+     70,
+     85,
+     100,
+     115,
+     130
+    ],
+    "maxDist": 1300,
+    "hookTension": 300,
+    "snapAt": 1000,
+    "reelUp": 12,
+    "slackDown": 25,
+    "reelSpeed": 6,
+    "surgeEvery": 20,
+    "slackTicks": [
+     90,
+     75,
+     60,
+     50,
+     40
+    ],
+    "starScores": [
+     80,
+     50,
+     25
+    ]
+   },
+   "seed": 34,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 3
+     },
+     "state": {
+      "tick": 3,
+      "phase": "aim",
+      "x": 0,
+      "d": 0,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2299004068
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": 30,
+      "power": 50
+     },
+     "state": {
+      "tick": 3,
+      "phase": "wait",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 92,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3947643208
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 97
+     },
+     "state": {
+      "tick": 100,
+      "phase": "bite",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 33,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3947643208
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 100,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 300,
+      "dist": 300,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3947643208
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 9
+     },
+     "state": {
+      "tick": 109,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 426,
+      "dist": 246,
+      "slack": 0,
+      "surge": 2,
+      "surgeIn": 11,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 264990650
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 109,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 426,
+      "dist": 246,
+      "slack": 0,
+      "surge": 2,
+      "surgeIn": 11,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 264990650
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 95
+     },
+     "state": {
+      "tick": 204,
+      "phase": "aim",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 1,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2948807290
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": 30,
+      "power": 50
+     },
+     "state": {
+      "tick": 204,
+      "phase": "wait",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 142,
+      "nibbles": [],
+      "fish": 3,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 1,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2584348082
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 147
+     },
+     "state": {
+      "tick": 351,
+      "phase": "bite",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 33,
+      "nibbles": [],
+      "fish": 3,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 1,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2584348082
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 351,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 3,
+      "tension": 300,
+      "dist": 1000,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 1,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2584348082
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 9
+     },
+     "state": {
+      "tick": 360,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 3,
+      "tension": 534,
+      "dist": 946,
+      "slack": 0,
+      "surge": 14,
+      "surgeIn": 11,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 1,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2369336684
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 360,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 3,
+      "tension": 534,
+      "dist": 946,
+      "slack": 0,
+      "surge": 14,
+      "surgeIn": 11,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 1,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2369336684
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 99
+     },
+     "state": {
+      "tick": 459,
+      "phase": "aim",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 2,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1314662553
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": 30,
+      "power": 50
+     },
+     "state": {
+      "tick": 459,
+      "phase": "wait",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 120,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 2,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 550397817
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 125
+     },
+     "state": {
+      "tick": 584,
+      "phase": "bite",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 33,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 2,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 550397817
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 584,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 300,
+      "dist": 300,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 2,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 550397817
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 9
+     },
+     "state": {
+      "tick": 593,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 453,
+      "dist": 246,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 11,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 2,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1745296457
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 593,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 453,
+      "dist": 246,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 11,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 2,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1745296457
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 96
+     },
+     "state": {
+      "tick": 689,
+      "phase": "aim",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 3,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2755679104
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": 30,
+      "power": 50
+     },
+     "state": {
+      "tick": 689,
+      "phase": "wait",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 170,
+      "nibbles": [
+       117
+      ],
+      "fish": 2,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 3,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2422177760
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 175
+     },
+     "state": {
+      "tick": 864,
+      "phase": "bite",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 33,
+      "nibbles": [
+       117
+      ],
+      "fish": 2,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 3,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2422177760
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 864,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [
+       117
+      ],
+      "fish": 2,
+      "tension": 300,
+      "dist": 750,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 3,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2422177760
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 9
+     },
+     "state": {
+      "tick": 873,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [
+       117
+      ],
+      "fish": 2,
+      "tension": 489,
+      "dist": 696,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 11,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 3,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2345354769
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 873,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [
+       117
+      ],
+      "fish": 2,
+      "tension": 489,
+      "dist": 696,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 11,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 3,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2345354769
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 97
+     },
+     "state": {
+      "tick": 970,
+      "phase": "aim",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 4,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3186478937
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": 30,
+      "power": 50
+     },
+     "state": {
+      "tick": 970,
+      "phase": "wait",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 132,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 4,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2295377008
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 137
+     },
+     "state": {
+      "tick": 1107,
+      "phase": "bite",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 33,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 4,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2295377008
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 1107,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 300,
+      "dist": 300,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 4,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2295377008
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 9
+     },
+     "state": {
+      "tick": 1116,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 435,
+      "dist": 246,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 11,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 4,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 914536767
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1116,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 435,
+      "dist": 246,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 11,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 4,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 914536767
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 84
+     },
+     "state": {
+      "tick": 1200,
+      "phase": "fight",
+      "x": 300,
+      "d": 1200,
+      "shoalX": 302,
+      "shoalD": 924,
+      "timer": 0,
+      "nibbles": [],
+      "fish": 0,
+      "tension": 0,
+      "dist": 414,
+      "slack": 67,
+      "surge": 5,
+      "surgeIn": 7,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 4,
+      "snaps": 0,
+      "scared": 0,
+      "over": true,
+      "rng": 1086414635
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 0,
+    "caught": 0,
+    "escaped": 4,
+    "snaps": 0,
+    "scared": 0
+   }
+  },
+  {
+   "name": "timeout-mid-fight-l4",
+   "config": {
+    "level": 4,
+    "gameTicks": 3000,
+    "halfW": 1000,
+    "castMin": 400,
+    "castMax": 2000,
+    "shoalR": [
+     400,
+     340,
+     280,
+     230,
+     190
+    ],
+    "waitMin": 90,
+    "waitSpan": 120,
+    "farWait": 150,
+    "shoalBonus": 20,
+    "nibbleMax": [
+     0,
+     1,
+     2,
+     2,
+     3
+    ],
+    "nibbleTicks": 14,
+    "biteTicks": [
+     48,
+     38,
+     30,
+     26,
+     22
+    ],
+    "fishPct": [
+     45,
+     30,
+     17,
+     8
+    ],
+    "fishPoints": [
+     10,
+     20,
+     40,
+     80
+    ],
+    "fishPull": [
+     6,
+     10,
+     16,
+     22
+    ],
+    "fishSwim": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "fishDist": [
+     300,
+     500,
+     750,
+     1000
+    ],
+    "pullPct": [
+     70,
+     85,
+     100,
+     115,
+     130
+    ],
+    "maxDist": 1300,
+    "hookTension": 300,
+    "snapAt": 1000,
+    "reelUp": 12,
+    "slackDown": 25,
+    "reelSpeed": 6,
+    "surgeEvery": 20,
+    "slackTicks": [
+     90,
+     75,
+     60,
+     50,
+     40
+    ],
+    "starScores": [
+     80,
+     50,
+     25
+    ]
+   },
+   "seed": 35,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 30
+     },
+     "state": {
+      "tick": 30,
+      "phase": "aim",
+      "x": 0,
+      "d": 0,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2365588133
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": -7,
+      "power": 62
+     },
+     "state": {
+      "tick": 30,
+      "phase": "wait",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 129,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 597963882
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 137
+     },
+     "state": {
+      "tick": 167,
+      "phase": "bite",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 18,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 597963882
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 167,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 300,
+      "dist": 1000,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 597963882
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 25
+     },
+     "state": {
+      "tick": 192,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 705,
+      "dist": 850,
+      "slack": 0,
+      "surge": 13,
+      "surgeIn": 15,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1516680139
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 192,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 705,
+      "dist": 850,
+      "slack": 0,
+      "surge": 13,
+      "surgeIn": 15,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1516680139
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 209,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 280,
+      "dist": 935,
+      "slack": 0,
+      "surge": 16,
+      "surgeIn": 18,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 267201860
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 209,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 280,
+      "dist": 935,
+      "slack": 0,
+      "surge": 16,
+      "surgeIn": 18,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 267201860
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 15
+     },
+     "state": {
+      "tick": 224,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 700,
+      "dist": 845,
+      "slack": 0,
+      "surge": 16,
+      "surgeIn": 3,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 267201860
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 224,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 700,
+      "dist": 845,
+      "slack": 0,
+      "surge": 16,
+      "surgeIn": 3,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 267201860
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 241,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 275,
+      "dist": 930,
+      "slack": 0,
+      "surge": 10,
+      "surgeIn": 6,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3808097446
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 241,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 275,
+      "dist": 930,
+      "slack": 0,
+      "surge": 10,
+      "surgeIn": 6,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3808097446
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 15
+     },
+     "state": {
+      "tick": 256,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 722,
+      "dist": 840,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 11,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 832780465
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 256,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 722,
+      "dist": 840,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 11,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 832780465
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 273,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 297,
+      "dist": 925,
+      "slack": 0,
+      "surge": 25,
+      "surgeIn": 14,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2148748939
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 273,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 297,
+      "dist": 925,
+      "slack": 0,
+      "surge": 25,
+      "surgeIn": 14,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2148748939
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 11
+     },
+     "state": {
+      "tick": 284,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 704,
+      "dist": 859,
+      "slack": 0,
+      "surge": 25,
+      "surgeIn": 3,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2148748939
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 284,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 704,
+      "dist": 859,
+      "slack": 0,
+      "surge": 25,
+      "surgeIn": 3,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2148748939
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 301,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 279,
+      "dist": 944,
+      "slack": 0,
+      "surge": 24,
+      "surgeIn": 6,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3515422506
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 301,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 279,
+      "dist": 944,
+      "slack": 0,
+      "surge": 24,
+      "surgeIn": 6,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3515422506
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 14
+     },
+     "state": {
+      "tick": 315,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 719,
+      "dist": 860,
+      "slack": 0,
+      "surge": 16,
+      "surgeIn": 12,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2666134812
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 315,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 719,
+      "dist": 860,
+      "slack": 0,
+      "surge": 16,
+      "surgeIn": 12,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2666134812
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 332,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 294,
+      "dist": 945,
+      "slack": 0,
+      "surge": 17,
+      "surgeIn": 15,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2282723993
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 332,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 294,
+      "dist": 945,
+      "slack": 0,
+      "surge": 17,
+      "surgeIn": 15,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2282723993
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 14
+     },
+     "state": {
+      "tick": 346,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 700,
+      "dist": 861,
+      "slack": 0,
+      "surge": 17,
+      "surgeIn": 1,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2282723993
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 346,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 700,
+      "dist": 861,
+      "slack": 0,
+      "surge": 17,
+      "surgeIn": 1,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2282723993
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 363,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 275,
+      "dist": 946,
+      "slack": 0,
+      "surge": 13,
+      "surgeIn": 4,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 281829847
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 363,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 275,
+      "dist": 946,
+      "slack": 0,
+      "surge": 13,
+      "surgeIn": 4,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 281829847
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 15
+     },
+     "state": {
+      "tick": 378,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 727,
+      "dist": 856,
+      "slack": 0,
+      "surge": 20,
+      "surgeIn": 9,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 36649516
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 378,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 727,
+      "dist": 856,
+      "slack": 0,
+      "surge": 20,
+      "surgeIn": 9,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 36649516
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 18
+     },
+     "state": {
+      "tick": 396,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 277,
+      "dist": 946,
+      "slack": 0,
+      "surge": 15,
+      "surgeIn": 11,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1211358137
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 396,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 277,
+      "dist": 946,
+      "slack": 0,
+      "surge": 15,
+      "surgeIn": 11,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1211358137
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 15
+     },
+     "state": {
+      "tick": 411,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 714,
+      "dist": 856,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 16,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1540923771
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 411,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 714,
+      "dist": 856,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 16,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1540923771
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 428,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 289,
+      "dist": 941,
+      "slack": 0,
+      "surge": 18,
+      "surgeIn": 19,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2970302080
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 428,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 289,
+      "dist": 941,
+      "slack": 0,
+      "surge": 18,
+      "surgeIn": 19,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2970302080
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 14
+     },
+     "state": {
+      "tick": 442,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 709,
+      "dist": 857,
+      "slack": 0,
+      "surge": 18,
+      "surgeIn": 5,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2970302080
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 442,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 709,
+      "dist": 857,
+      "slack": 0,
+      "surge": 18,
+      "surgeIn": 5,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2970302080
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 459,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 284,
+      "dist": 942,
+      "slack": 0,
+      "surge": 25,
+      "surgeIn": 8,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 749793485
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 459,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 284,
+      "dist": 942,
+      "slack": 0,
+      "surge": 25,
+      "surgeIn": 8,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 749793485
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 13
+     },
+     "state": {
+      "tick": 472,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 715,
+      "dist": 864,
+      "slack": 0,
+      "surge": 15,
+      "surgeIn": 15,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1736473273
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 472,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 715,
+      "dist": 864,
+      "slack": 0,
+      "surge": 15,
+      "surgeIn": 15,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1736473273
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 489,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 290,
+      "dist": 949,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 18,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1916449938
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 489,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 290,
+      "dist": 949,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 18,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1916449938
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 25
+     },
+     "state": {
+      "tick": 514,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 730,
+      "dist": 799,
+      "slack": 0,
+      "surge": 20,
+      "surgeIn": 13,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2981379590
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 514,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 730,
+      "dist": 799,
+      "slack": 0,
+      "surge": 20,
+      "surgeIn": 13,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2981379590
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 18
+     },
+     "state": {
+      "tick": 532,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 280,
+      "dist": 889,
+      "slack": 0,
+      "surge": 10,
+      "surgeIn": 15,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4175971004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 532,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 280,
+      "dist": 889,
+      "slack": 0,
+      "surge": 10,
+      "surgeIn": 15,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4175971004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 20
+     },
+     "state": {
+      "tick": 552,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 715,
+      "dist": 769,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 15,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3880314499
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 552,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 715,
+      "dist": 769,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 15,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3880314499
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 569,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 290,
+      "dist": 854,
+      "slack": 0,
+      "surge": 15,
+      "surgeIn": 18,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2290586287
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 569,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 290,
+      "dist": 854,
+      "slack": 0,
+      "surge": 15,
+      "surgeIn": 18,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2290586287
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 16
+     },
+     "state": {
+      "tick": 585,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 722,
+      "dist": 758,
+      "slack": 0,
+      "surge": 15,
+      "surgeIn": 2,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2290586287
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 585,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 722,
+      "dist": 758,
+      "slack": 0,
+      "surge": 15,
+      "surgeIn": 2,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2290586287
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 602,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 297,
+      "dist": 843,
+      "slack": 0,
+      "surge": 18,
+      "surgeIn": 5,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 547075846
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 602,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 297,
+      "dist": 843,
+      "slack": 0,
+      "surge": 18,
+      "surgeIn": 5,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 547075846
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 25
+     },
+     "state": {
+      "tick": 627,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 707,
+      "dist": 693,
+      "slack": 0,
+      "surge": 1,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2568018779
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 627,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 707,
+      "dist": 693,
+      "slack": 0,
+      "surge": 1,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2568018779
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 644,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 282,
+      "dist": 778,
+      "slack": 0,
+      "surge": 6,
+      "surgeIn": 3,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3439638182
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 644,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 282,
+      "dist": 778,
+      "slack": 0,
+      "surge": 6,
+      "surgeIn": 3,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3439638182
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 22
+     },
+     "state": {
+      "tick": 666,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 716,
+      "dist": 646,
+      "slack": 0,
+      "surge": 8,
+      "surgeIn": 1,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 568013454
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 666,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 716,
+      "dist": 646,
+      "slack": 0,
+      "surge": 8,
+      "surgeIn": 1,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 568013454
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 683,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 291,
+      "dist": 731,
+      "slack": 0,
+      "surge": 13,
+      "surgeIn": 4,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3067148331
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 683,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 291,
+      "dist": 731,
+      "slack": 0,
+      "surge": 13,
+      "surgeIn": 4,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3067148331
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 19
+     },
+     "state": {
+      "tick": 702,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 706,
+      "dist": 617,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 5,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2473350369
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 702,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 706,
+      "dist": 617,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 5,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2473350369
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 719,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 281,
+      "dist": 702,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 8,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 671054649
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 719,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 281,
+      "dist": 702,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 8,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 671054649
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 736,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 714,
+      "dist": 600,
+      "slack": 0,
+      "surge": 21,
+      "surgeIn": 11,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3684684245
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 736,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 714,
+      "dist": 600,
+      "slack": 0,
+      "surge": 21,
+      "surgeIn": 11,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3684684245
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 753,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 289,
+      "dist": 685,
+      "slack": 0,
+      "surge": 19,
+      "surgeIn": 14,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 352928231
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 753,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 289,
+      "dist": 685,
+      "slack": 0,
+      "surge": 19,
+      "surgeIn": 14,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 352928231
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 14
+     },
+     "state": {
+      "tick": 767,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 723,
+      "dist": 601,
+      "slack": 0,
+      "surge": 19,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 352928231
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 767,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 723,
+      "dist": 601,
+      "slack": 0,
+      "surge": 19,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 352928231
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 784,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 298,
+      "dist": 686,
+      "slack": 0,
+      "surge": 17,
+      "surgeIn": 3,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2609008861
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 784,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 298,
+      "dist": 686,
+      "slack": 0,
+      "surge": 17,
+      "surgeIn": 3,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2609008861
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 16
+     },
+     "state": {
+      "tick": 800,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 710,
+      "dist": 590,
+      "slack": 0,
+      "surge": 13,
+      "surgeIn": 7,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3802831409
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 800,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 710,
+      "dist": 590,
+      "slack": 0,
+      "surge": 13,
+      "surgeIn": 7,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3802831409
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 817,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 285,
+      "dist": 675,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 10,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2356197927
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 817,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 285,
+      "dist": 675,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 10,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2356197927
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 834,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 700,
+      "dist": 573,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 13,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4256620573
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 834,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 700,
+      "dist": 573,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 13,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4256620573
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 851,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 275,
+      "dist": 658,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 16,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 387926055
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 851,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 275,
+      "dist": 658,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 16,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 387926055
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 13
+     },
+     "state": {
+      "tick": 864,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 730,
+      "dist": 580,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 3,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 387926055
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 864,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 730,
+      "dist": 580,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 3,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 387926055
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 18
+     },
+     "state": {
+      "tick": 882,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 280,
+      "dist": 670,
+      "slack": 0,
+      "surge": 24,
+      "surgeIn": 5,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1029780074
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 882,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 280,
+      "dist": 670,
+      "slack": 0,
+      "surge": 24,
+      "surgeIn": 5,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1029780074
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 19
+     },
+     "state": {
+      "tick": 901,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 712,
+      "dist": 556,
+      "slack": 0,
+      "surge": 6,
+      "surgeIn": 6,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2124644476
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 901,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 712,
+      "dist": 556,
+      "slack": 0,
+      "surge": 6,
+      "surgeIn": 6,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2124644476
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 918,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 287,
+      "dist": 641,
+      "slack": 0,
+      "surge": 8,
+      "surgeIn": 9,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3677151850
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 918,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 287,
+      "dist": 641,
+      "slack": 0,
+      "surge": 8,
+      "surgeIn": 9,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3677151850
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 22
+     },
+     "state": {
+      "tick": 940,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 701,
+      "dist": 509,
+      "slack": 0,
+      "surge": 6,
+      "surgeIn": 7,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2874260122
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 940,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 701,
+      "dist": 509,
+      "slack": 0,
+      "surge": 6,
+      "surgeIn": 7,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2874260122
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 957,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 276,
+      "dist": 594,
+      "slack": 0,
+      "surge": 11,
+      "surgeIn": 10,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 475277307
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 957,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 276,
+      "dist": 594,
+      "slack": 0,
+      "surge": 11,
+      "surgeIn": 10,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 475277307
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 24
+     },
+     "state": {
+      "tick": 981,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 702,
+      "dist": 450,
+      "slack": 0,
+      "surge": 2,
+      "surgeIn": 6,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2378858094
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 981,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 702,
+      "dist": 450,
+      "slack": 0,
+      "surge": 2,
+      "surgeIn": 6,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2378858094
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 998,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 277,
+      "dist": 535,
+      "slack": 0,
+      "surge": 7,
+      "surgeIn": 9,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2197566157
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 998,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 277,
+      "dist": 535,
+      "slack": 0,
+      "surge": 7,
+      "surgeIn": 9,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2197566157
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 20
+     },
+     "state": {
+      "tick": 1018,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 701,
+      "dist": 415,
+      "slack": 0,
+      "surge": 11,
+      "surgeIn": 9,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2417460095
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1018,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 701,
+      "dist": 415,
+      "slack": 0,
+      "surge": 11,
+      "surgeIn": 9,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2417460095
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1035,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 276,
+      "dist": 500,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 12,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1869757219
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1035,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 276,
+      "dist": 500,
+      "slack": 0,
+      "surge": 5,
+      "surgeIn": 12,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1869757219
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 25
+     },
+     "state": {
+      "tick": 1060,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 714,
+      "dist": 350,
+      "slack": 0,
+      "surge": 6,
+      "surgeIn": 7,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 719301160
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1060,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 714,
+      "dist": 350,
+      "slack": 0,
+      "surge": 6,
+      "surgeIn": 7,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 719301160
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1077,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 289,
+      "dist": 435,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 10,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 750942533
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1077,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 289,
+      "dist": 435,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 10,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 750942533
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 21
+     },
+     "state": {
+      "tick": 1098,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 703,
+      "dist": 309,
+      "slack": 0,
+      "surge": 12,
+      "surgeIn": 9,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 515374768
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1098,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 703,
+      "dist": 309,
+      "slack": 0,
+      "surge": 12,
+      "surgeIn": 9,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 515374768
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1115,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 278,
+      "dist": 394,
+      "slack": 0,
+      "surge": 16,
+      "surgeIn": 12,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3444592128
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1115,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 278,
+      "dist": 394,
+      "slack": 0,
+      "surge": 16,
+      "surgeIn": 12,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3444592128
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 16
+     },
+     "state": {
+      "tick": 1131,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 702,
+      "dist": 298,
+      "slack": 0,
+      "surge": 10,
+      "surgeIn": 16,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1452647752
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1131,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 702,
+      "dist": 298,
+      "slack": 0,
+      "surge": 10,
+      "surgeIn": 16,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1452647752
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1148,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 277,
+      "dist": 383,
+      "slack": 0,
+      "surge": 8,
+      "surgeIn": 19,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2779143830
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1148,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 277,
+      "dist": 383,
+      "slack": 0,
+      "surge": 8,
+      "surgeIn": 19,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2779143830
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 22
+     },
+     "state": {
+      "tick": 1170,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 717,
+      "dist": 251,
+      "slack": 0,
+      "surge": 8,
+      "surgeIn": 17,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2699140140
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1170,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 717,
+      "dist": 251,
+      "slack": 0,
+      "surge": 8,
+      "surgeIn": 17,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2699140140
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1187,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 292,
+      "dist": 336,
+      "slack": 0,
+      "surge": 8,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2699140140
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1187,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 292,
+      "dist": 336,
+      "slack": 0,
+      "surge": 8,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2699140140
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 32
+     },
+     "state": {
+      "tick": 1219,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 700,
+      "dist": 144,
+      "slack": 0,
+      "surge": 2,
+      "surgeIn": 8,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1199820364
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1219,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 700,
+      "dist": 144,
+      "slack": 0,
+      "surge": 2,
+      "surgeIn": 8,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1199820364
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1236,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 275,
+      "dist": 229,
+      "slack": 0,
+      "surge": 19,
+      "surgeIn": 11,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4144004169
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1236,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 275,
+      "dist": 229,
+      "slack": 0,
+      "surge": 19,
+      "surgeIn": 11,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4144004169
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 15
+     },
+     "state": {
+      "tick": 1251,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 716,
+      "dist": 139,
+      "slack": 0,
+      "surge": 13,
+      "surgeIn": 16,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3920437677
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1251,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 716,
+      "dist": 139,
+      "slack": 0,
+      "surge": 13,
+      "surgeIn": 16,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3920437677
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1268,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 291,
+      "dist": 224,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 19,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4270607169
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1268,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 291,
+      "dist": 224,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 19,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4270607169
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 12
+     },
+     "state": {
+      "tick": 1280,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 711,
+      "dist": 152,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 7,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4270607169
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1280,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 711,
+      "dist": 152,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 7,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 4270607169
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1297,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 286,
+      "dist": 237,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 10,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2339260115
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1297,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 286,
+      "dist": 237,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 10,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2339260115
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 13
+     },
+     "state": {
+      "tick": 1310,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 729,
+      "dist": 159,
+      "slack": 0,
+      "surge": 19,
+      "surgeIn": 17,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 892659241
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1310,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 729,
+      "dist": 159,
+      "slack": 0,
+      "surge": 19,
+      "surgeIn": 17,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 892659241
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 18
+     },
+     "state": {
+      "tick": 1328,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 279,
+      "dist": 249,
+      "slack": 0,
+      "surge": 21,
+      "surgeIn": 19,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2546190577
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1328,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 279,
+      "dist": 249,
+      "slack": 0,
+      "surge": 21,
+      "surgeIn": 19,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2546190577
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 13
+     },
+     "state": {
+      "tick": 1341,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 708,
+      "dist": 171,
+      "slack": 0,
+      "surge": 21,
+      "surgeIn": 6,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2546190577
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1341,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 708,
+      "dist": 171,
+      "slack": 0,
+      "surge": 21,
+      "surgeIn": 6,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2546190577
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1358,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 283,
+      "dist": 256,
+      "slack": 0,
+      "surge": 13,
+      "surgeIn": 9,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 896429183
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1358,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 283,
+      "dist": 256,
+      "slack": 0,
+      "surge": 13,
+      "surgeIn": 9,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 896429183
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 22
+     },
+     "state": {
+      "tick": 1380,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 703,
+      "dist": 124,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 7,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3839881711
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1380,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 703,
+      "dist": 124,
+      "slack": 0,
+      "surge": 3,
+      "surgeIn": 7,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3839881711
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1397,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 278,
+      "dist": 209,
+      "slack": 0,
+      "surge": 10,
+      "surgeIn": 10,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1184993118
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1397,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 278,
+      "dist": 209,
+      "slack": 0,
+      "surge": 10,
+      "surgeIn": 10,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1184993118
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 20
+     },
+     "state": {
+      "tick": 1417,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 708,
+      "dist": 89,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 10,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2651122587
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1417,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 708,
+      "dist": 89,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 10,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2651122587
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1434,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 283,
+      "dist": 174,
+      "slack": 0,
+      "surge": 18,
+      "surgeIn": 13,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1837551136
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1434,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 283,
+      "dist": 174,
+      "slack": 0,
+      "surge": 18,
+      "surgeIn": 13,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1837551136
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 15
+     },
+     "state": {
+      "tick": 1449,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 715,
+      "dist": 84,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 18,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1007686689
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1449,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 715,
+      "dist": 84,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 18,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1007686689
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1466,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 290,
+      "dist": 169,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 1,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1007686689
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1466,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 290,
+      "dist": 169,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 1,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1007686689
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 23
+     },
+     "state": {
+      "tick": 1489,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 721,
+      "dist": 31,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 18,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1591265283
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1489,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 721,
+      "dist": 31,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 18,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1591265283
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1506,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 296,
+      "dist": 116,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 1,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1591265283
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1506,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 296,
+      "dist": 116,
+      "slack": 0,
+      "surge": 23,
+      "surgeIn": 1,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1591265283
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 14
+     },
+     "state": {
+      "tick": 1520,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 708,
+      "dist": 32,
+      "slack": 0,
+      "surge": 17,
+      "surgeIn": 7,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3167352335
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": false
+     },
+     "state": {
+      "tick": 1520,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 708,
+      "dist": 32,
+      "slack": 0,
+      "surge": 17,
+      "surgeIn": 7,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3167352335
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 17
+     },
+     "state": {
+      "tick": 1537,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 283,
+      "dist": 117,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 10,
+      "hold": false,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3271734891
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hold",
+      "on": true
+     },
+     "state": {
+      "tick": 1537,
+      "phase": "fight",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -73,
+      "shoalD": 1385,
+      "timer": 0,
+      "nibbles": [
+       20
+      ],
+      "fish": 3,
+      "tension": 283,
+      "dist": 117,
+      "slack": 0,
+      "surge": 9,
+      "surgeIn": 10,
+      "hold": true,
+      "score": 0,
+      "caught": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 3271734891
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 50
+     },
+     "state": {
+      "tick": 1587,
+      "phase": "aim",
+      "x": -70,
+      "d": 1392,
+      "shoalX": -724,
+      "shoalD": 1726,
+      "timer": 0,
+      "nibbles": [],
+      "fish": -1,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 80,
+      "caught": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2156286857
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "cast",
+      "aim": -72,
+      "power": 83
+     },
+     "state": {
+      "tick": 1587,
+      "phase": "wait",
+      "x": -720,
+      "d": 1728,
+      "shoalX": -724,
+      "shoalD": 1726,
+      "timer": 108,
+      "nibbles": [
+       72
+      ],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 80,
+      "caught": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1112328714
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 116
+     },
+     "state": {
+      "tick": 1703,
+      "phase": "bite",
+      "x": -720,
+      "d": 1728,
+      "shoalX": -724,
+      "shoalD": 1726,
+      "timer": 18,
+      "nibbles": [
+       72
+      ],
+      "fish": 0,
+      "tension": 0,
+      "dist": 0,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": false,
+      "score": 80,
+      "caught": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1112328714
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "strike"
+     },
+     "state": {
+      "tick": 1703,
+      "phase": "fight",
+      "x": -720,
+      "d": 1728,
+      "shoalX": -724,
+      "shoalD": 1726,
+      "timer": 0,
+      "nibbles": [
+       72
+      ],
+      "fish": 0,
+      "tension": 300,
+      "dist": 300,
+      "slack": 0,
+      "surge": 0,
+      "surgeIn": 0,
+      "hold": true,
+      "score": 80,
+      "caught": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 1112328714
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tick",
+      "n": 21
+     },
+     "state": {
+      "tick": 1724,
+      "phase": "fight",
+      "x": -720,
+      "d": 1728,
+      "shoalX": -724,
+      "shoalD": 1726,
+      "timer": 0,
+      "nibbles": [
+       72
+      ],
+      "fish": 0,
+      "tension": 618,
+      "dist": 174,
+      "slack": 0,
+      "surge": 6,
+      "surgeIn": 19,
+      "hold": true,
+      "score": 80,
+      "caught": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": false,
+      "rng": 2523634868
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "tick": 1724,
+      "phase": "fight",
+      "x": -720,
+      "d": 1728,
+      "shoalX": -724,
+      "shoalD": 1726,
+      "timer": 0,
+      "nibbles": [
+       72
+      ],
+      "fish": 0,
+      "tension": 618,
+      "dist": 174,
+      "slack": 0,
+      "surge": 6,
+      "surgeIn": 19,
+      "hold": true,
+      "score": 80,
+      "caught": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "escaped": 0,
+      "snaps": 0,
+      "scared": 0,
+      "over": true,
+      "rng": 2523634868
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 80,
+    "caught": 1,
+    "escaped": 0,
+    "snaps": 0,
+    "scared": 0
+   }
+  }
+ ]
+}

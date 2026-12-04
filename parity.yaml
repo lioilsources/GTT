@@ -874,7 +874,7 @@
   vectors: vectors/balik.json
   lead: web
   flutter: todo
-  web: todo
+  web: done
 
 - id: F-104
   name: "Chyť zmrzlinu (Istanbul local, engine arcade, zmrzlinář s fintami)"
@@ -883,4 +883,4 @@
   vectors: vectors/dondurma.json
   lead: web
   flutter: todo
-  web: todo
+  web: done

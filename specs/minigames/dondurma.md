@@ -117,3 +117,14 @@ Bez soupeře; `aiAction` vrací `{by: "player", op: "tick", n: 1}`; `ai` nepouž
   `p ≥ catchAt`.
 - Finta „ucuknutí“ nikdy nedojede do `catchAt`; otočený kornout chytit nejde ani v ruce.
 - Ťuknutí ve stažené ruce nic nestojí ani nedá.
+
+## Upřesnění v1
+
+- Chycení v posledním kole i vypršení scénáře posledního kola ukončí hru hned; scénář se už
+  nelosuje, `segs`, `seg`, `t`, `p` a `flip` zůstanou z posledního kola.
+- Ťuknutí se posuzuje podle `p` a `flip` ve stavu (po posledním tiku), ne podle mezipoloh.
+- `lock` se odečítá na začátku tiku: po `lockTicks` ticích je ruka znovu volná.
+- Oddálení (`to < from`) zaokrouhluje `trunc` k nule, takže kornout je na `p = to` až v posledním
+  tiku úseku.
+- Po chycení začíná nové kolo hned v tomtéž stavu (`t = 0`, `p = 0`); první tik nového kola
+  posune první přestávku.
