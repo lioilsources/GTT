@@ -26,7 +26,8 @@ specifikace: reliéf a šikmý pohled `specs/terrain.md`, pohledy `specs/camera.
 ## Vytažení budov (2,5D)
 - Měřítko vytažení budovy výšky `h` (m): `h_eff = h` pro `h ≤ knee_m`, jinak
   `knee_m + (h − knee_m)^exp`; `s = min(1 + k · h_eff, max_scale)` (`extrusion`).
-- Zobrazená výška = `H · (1 − 1 / s)`. Kamera ve výšce `H` nad zemí tak budovu promítne přesně jako
+- Zobrazená výška = `H · (1 − 1 / s)`, `H = 1 / extrusion.k` (rovná se `camera.topdown.height_m`,
+  obojí 250 m; změna jednoho čísla bez druhého je chyba). Kamera ve výšce `H` nad zemí tak budovu promítne přesně jako
   vzorec `p' = VP + (p − VP) · s` z plánu (kap. 6.2): W staví sítě v této výšce, F promítá body.
   Spodní hrana části budovy (`minHeight > 0,5 m`) leží ve zobrazené výšce `minHeight`; části se
   kreslí jako hranoly na sobě.
