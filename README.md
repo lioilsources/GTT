@@ -20,7 +20,7 @@ Zadání: [Prompts/](Prompts/) (00–07), postup: [plans/PROGRESS.md](plans/PROG
 | Minihry v katalogu | 42 (web 42, Flutter 42) |
 | Auta | 49 |
 | Památky | 137 |
-| Skity NPC | 70 |
+| Skity NPC | 110 |
 | Testy | 2877 / 2877 prochází (2026-12-04T15:20) |
 | Funkce (`parity.yaml`) | 105 v obou klientech, 0 jen web, 3 jen Flutter, 1 rozpracováno |
 
