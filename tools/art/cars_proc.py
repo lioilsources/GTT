@@ -81,11 +81,6 @@ CARS = {
     "sedan_ceylan":   dict(cls="sedan", L=4.2, W=1.65, cab=(-0.44, 0.18), r=(0.16, 0.14), chrome=True, hood=True),
     "taxi_ceylan":    dict(cls="taxi", L=4.2, W=1.65, cab=(-0.44, 0.18), r=(0.16, 0.14), chrome=True, hood=True),
     "van_dolmus":     dict(cls="van", L=6.0, W=2.0, cab=(0.66, 0.86), r=(0.30, 0.12), dolmus=True),
-    # Tokio, dávka tokyo-cars (fiktivní siluety): kei auto, taxi se zrcátky na blatnících, kei dodávka, skútr
-    "mini_momiji":    dict(cls="mini", L=3.4, W=1.48, cab=(-0.78, 0.40), r=(0.30, 0.18)),
-    "taxi_kumo":      dict(cls="taxi", L=4.7, W=1.7, cab=(-0.42, 0.22), r=(0.22, 0.18), chrome=True, fender_mirrors=True),
-    "van_kotori":     dict(cls="van", L=3.4, W=1.48, cab=(0.52, 0.80), r=(0.22, 0.10)),
-    "micro_suzume":   dict(cls="micro", L=1.75, W=0.68, moped=True),
     "kolo":           dict(cls="micro", L=1.8, W=0.6),
     "micro_cruiser":  dict(cls="micro", L=1.8, W=0.6, cruiser=True),
     "kolobezka":      dict(cls="micro", L=1.2, W=0.55),
@@ -459,11 +454,6 @@ def draw_car(cid, spec):
         for s_ in (1, -1):
             c.rect(cab1 + 0.04, 0.92, s_ * 0.36, s_ * 0.40, paint=P_SIDE)
             c.rect(-0.92, cab0 - 0.04, s_ * 0.40, s_ * 0.44, paint=P_SIDE)
-    if spec.get("fender_mirrors"):
-        # zrcátka na předních blatnících (tmavá, nelakovaná)
-        for s_ in (1, -1):
-            c.rect(0.76, 0.84, s_ * 0.58, s_ * 0.74, col=OUT, rad=0.3)
-            c.rect(0.775, 0.825, s_ * 0.61, s_ * 0.71, col=(110, 114, 122, 255), rad=0.3)
     if spec.get("chrome"):
         # chromová lišta mezi kapotou a maskou
         c.rect(0.93, 0.955, -0.70, 0.70, col=(200, 204, 210, 255))
@@ -563,23 +553,7 @@ def draw_micro(c, spec):
     S = SS
     bike = c.L >= 1.5
     tire = (28, 28, 32, 255)
-    if spec.get("moped"):
-        # skútr: širší pneu, štít a podlážka v laku, sedlo, nosič s rozvážkovým boxem (nelakovaný)
-        for a, b in ((0.62, 0.98), (-0.98, -0.62)):
-            c.rect(a, b, -0.22, 0.22, col=tire, rad=0.20)
-        c.rect(-0.70, 0.74, -0.46, 0.46, col=OUT, rad=0.36)
-        c.rect(-0.68, 0.72, -0.40, 0.40, paint=P_MID, rad=0.32)
-        c.rect(0.40, 0.70, -0.58, 0.58, col=OUT, rad=0.30)
-        c.rect(0.42, 0.68, -0.52, 0.52, paint=P_TOP, rad=0.26)
-        c.rect(-0.05, 0.38, -0.30, 0.30, paint=P_SIDE, rad=0.12)
-        c.rect(-0.42, -0.06, -0.30, 0.30, col=DARK, rad=0.25)
-        c.rect(-0.98, -0.60, -0.70, 0.70, col=OUT, rad=0.08)
-        c.rect(-0.96, -0.62, -0.64, 0.64, col=(236, 234, 226, 255), rad=0.06)
-        c.rect(-0.80, -0.78, -0.56, 0.56, col=(196, 194, 186, 255))
-        c.rect(0.74, 0.79, -0.95, 0.95, col=DARK, rad=0.3)
-        c.rect(0.86, 0.94, -0.16, 0.16, col=HEAD_OFF, rad=0.3)
-        rider(c, -0.16, 0.76, helmet=True, half=0.88)
-    elif bike:
+    if bike:
         # kola jako tenké pneu (shora úzké), blatníky v laku
         for a, b in ((0.56, 0.98), (-0.98, -0.56)):
             c.rect(a, b, -0.16, 0.16, col=tire, rad=0.16)

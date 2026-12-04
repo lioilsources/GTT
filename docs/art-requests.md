@@ -175,20 +175,6 @@ nápisu nad čelním sklem, posuvné dveře na pravém boku (nelakované).
 | istanbul-cars | taxi_ceylan | Ceylan 74 Taksi | taxi | 4,2 × 1,65 | 59 × 148 | ceylan_yellow | istanbul |
 | istanbul-cars | van_dolmus | Kervan Dolmuş | dodávka (minibus) | 6 × 2 | 71 × 212 | dolmus_yellow | istanbul |
 
-**Tokio, dávka tokyo-cars** (M4-S5, `plans/M4_TOKIO.md` bod 5, styl D): čtyři místní vozidla,
-siluety fiktivní (R10), formát a vrstvy stejné jako výše. Kei auto: vysoká hranatá kabina skoro
-po celé délce, krátká kapota. Taxi: hranatý sedan, zrcátka na předních blatnících, cedule bez
-nápisu a šachovnicový pruh. Kei dodávka: třída `van`, kabina nad přední nápravou, žebrovaná
-střecha. Skútr: třída `micro` (kola a jezdec v body.png, bez wheel.png), štít a podlážka v laku,
-rozvážkový box na nosiči (nelakovaný).
-
-| dávka | id | jméno (fiktivní) | třída | délka × šířka m | plátno px (š × v) | lak | města |
-|---|---|---|---|---|---|---|---|
-| tokyo-cars | mini_momiji | Momiji K | mini (kei) | 3,4 × 1,48 | 53 × 120 | momiji_mint | tokyo |
-| tokyo-cars | taxi_kumo | Kumo 90 Cab | taxi | 4,7 × 1,7 | 60 × 166 | kumo_green | tokyo |
-| tokyo-cars | van_kotori | Kotori Kei Van | dodávka (kei) | 3,4 × 1,48 | 53 × 120 | kotori_white | tokyo |
-| tokyo-cars | micro_suzume | Suzume 50 | mikro (skútr) | 1,75 × 0,68 | 24 × 62 | suzume_red | tokyo |
-
 Lak = klíč barvy v `design/tokens.json` → `color.carPaint` (hra ho dosadí; sprite ho nemaluje).
 
 ### 4. Chodci a hlídka
@@ -311,4 +297,4 @@ Klient: výběr portrétu podle města s návratem na `assets/npc/<id>*.png` pop
 - **Textury Istanbulu (styl F)**, 4. 12. 2026: `assets/cities/istanbul/{asphalt,sidewalk,roof}.png` 512² bezešvé procedurálně (`tools/art/proc_tex_istanbul.py`): chladný modrošedý asfalt, šestiúhelníková slonovinová dlažba, terakotové prejzy.
 - **Auta, dávka istanbul-cars**, 4. 12. 2026: sedan_ceylan, taxi_ceylan (59×148) a dolmuš van_dolmus (71×212) procedurálně (`tools/art/cars_proc.py`). Taxi: šachovnice a cedule bez nápisu jako ostatní taxi. Dolmuš: hladká střecha, boční okna, cedule bez nápisu, posuvné dveře na pravém boku.
 - **Istanbul (styl F), 4. 12. 2026:** 25 pohlednic `assets/postcards/istanbul/<id>.png` 1080×1350 (id z `content/cities/istanbul/landmarks.yaml`), style board `assets/styleboard/istanbul/` (2× křižovatka, 1 pohlednice), 8 fotomíst `assets/photos/istanbul/<id>.png` podle spotů `kind: photo` a 3 suvenýry `assets/souvenirs/<id>.png` 512² (mozaiková lampa, íznický talíř, nazar amulet). Generováno na SPARKu a na L40S stejným modelem a workflow. Opakované potíže: kaligrafie v orámování a vlysech, vlajky, cedulky v bazarech, hieroglyfy na obelisku a dětské kočárky (anglické „strollers“ = chodci → v promptu „pedestrians“). Řešeno opravnými várkami (Rüstem Paşa jako exteriér, bazary jako zátiší) a plochým přebarvením zbytků. Taksim bez pomníku.
-- **Auta, dávka tokyo-cars**, 4. 12. 2026: mini_momiji, van_kotori (53×120), taxi_kumo (60×166) a skútr micro_suzume (24×62) procedurálně (`tools/art/cars_proc.py`, nové volby `fender_mirrors` a `moped`).
+
