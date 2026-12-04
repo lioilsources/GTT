@@ -3,7 +3,7 @@ import type { AbstractEngine } from '@babylonjs/core/Engines/abstractEngine';
 import { WebGPUEngine } from '@babylonjs/core/Engines/webgpuEngine';
 
 import { ASSET_BASE_URL } from './config';
-import { Autopilot, frameStats } from './drive/autopilot';
+import { Autopilot, benchResult } from './drive/autopilot';
 import { assignParams, demoParams, isDemo, ogMoment } from './demo/demo';
 import { DemoPilot } from './demo/demoPilot';
 import { resolveRoute, routeFile } from './drive/route';
@@ -81,6 +81,8 @@ const lastCity = readLastCity();
 const cityId: CityId = pickStartCity(params.get('city'), lastCity, cityIdValues);
 /** Where the error screen links back to while the pack is loading (null once it loaded). */
 let backCity: CityId | null = lastCity !== null && lastCity !== cityId ? lastCity : null;
+/** Download progress of this load; a load error stops it so the error text stays (specs/firstrun.md). */
+let loadProgress: LoadProgress | null = null;
 
 const canvas = $<HTMLCanvasElement>('world');
 const overlay = $<HTMLCanvasElement>('overlay');
@@ -168,6 +170,7 @@ async function main(): Promise<void> {
   const progress = new LoadProgress((pct) => {
     $('loading').textContent = t('loadingProgress', { city: cityIdNames[cityId], pct });
   });
+  loadProgress = progress;
   const loadSource = new ProgressSource(source.root, progress);
   const city = await City.load(loadSource);
   // ?flat (debug, A/B): drive and draw the pack without its heights (specs/terrain.md flat pack).
@@ -751,28 +754,19 @@ async function main(): Promise<void> {
       return;
     }
     bench.done = true;
-    const st = frameStats(bench.times);
     const mem = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
-    const r: BenchResult = {
-      client: 'web',
-      route: 'midtown-42nd',
+    showBench(benchResult({
+      route: benchRoute!.id,
       device: navigator.userAgent,
       renderer: engine.isWebGPU ? 'WebGPU' : 'WebGL2',
-      completed: true,
-      duration_s: round((now - bench.start) / 1000, 1),
-      frames: bench.times.length,
-      fps_avg: round(st.fpsAvg, 1),
-      fps_1low: round(st.fps1Low, 1),
-      frame_ms_p50: round(st.p50, 2),
-      frame_ms_p99: round(st.p99, 2),
-      first_frame_ms: Math.round(firstFrameMs),
-      ...(mem ? { memory_mb: round(mem.usedJSHeapSize / 1e6, 0) } : {}),
+      durationS: (now - bench.start) / 1000,
+      frameMs: bench.times,
+      firstFrameMs,
+      heapBytes: mem ? mem.usedJSHeapSize : null,
       respawns: pilot.respawns,
       date: new Date().toISOString(),
-    };
-    showBench(r);
+    }));
   }
-  const round = (v: number, d: number): number => Math.round(v * 10 ** d) / 10 ** d;
   function showBench(r: BenchResult): void {
     const text = JSON.stringify(r, null, 2);
     noticeEl.textContent = t('benchDone');
@@ -949,6 +943,7 @@ async function main(): Promise<void> {
 }
 
 main().catch((e: unknown) => {
+  loadProgress?.stop();
   const el = document.getElementById('loading');
   if (el) {
     el.hidden = false;
