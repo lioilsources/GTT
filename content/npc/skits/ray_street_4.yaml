@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray on his break in Eminönü with a fish sandwich from the boat, watching the ferries.
+id: ray_street_4
+character: ray
+context: street
+city: istanbul
+beats:
+  - npc:
+      en: "Sit, sit. Fish sandwich from the boat, Balık Ekmek Teknesi. Fish, bread, onion, lemon. Thirty years and the menu hasn't changed."
+      cs: "Sedni si. Rybí sendvič z lodi, z Balık Ekmek Teknesi. Ryba, chleba, cibule, citron. Třicet let a jídelníček se nezměnil."
+    replies:
+      flirt:
+        en: "With you and this view, everything tastes good."
+        cs: "S tebou a s tímhle výhledem chutná všechno."
+      joke:
+        en: "The menu hasn't changed. Like your radio."
+        cs: "Jídelníček se nezměnil. Jako tvoje rádio."
+      dry:
+        en: "One for me too. Extra lemon."
+        cs: "Jeden i pro mě. Víc citronu."
+    reactions:
+      flirt:
+        en: "The view, yes. Me, I smell of onion. Eat."
+        cs: "Výhled ano. Já smrdím cibulí. Jez."
+      joke:
+        en: "Ha! Good things don't need updates."
+        cs: "Cha! Dobré věci nepotřebují aktualizace."
+      dry:
+        en: "Extra lemon. You know what you're doing."
+        cs: "Víc citronu. Víš, co děláš."
+  - npc:
+      en: "Look at the ferries. One vapur after another. Karaköy, Kadıköy, Üsküdar. You know what a ferry is? A taxi that learned patience."
+      cs: "Koukej na trajekty. Jeden vapur za druhým. Karaköy, Kadıköy, Üsküdar. Víš, co je trajekt? Taxík, který se naučil trpělivosti."
+    replies:
+      flirt:
+        en: "Patient men are rare. Go on."
+        cs: "Trpěliví muži jsou vzácnost. Pokračuj."
+      joke:
+        en: "So a taxi is a ferry in a hurry."
+        cs: "Takže taxík je trajekt, co spěchá."
+      dry:
+        en: "Same price every time, too."
+        cs: "A pokaždé stejná cena."
+    reactions:
+      flirt:
+        en: "Rare, yes. Patient, no. Ask my passengers."
+        cs: "Vzácný ano. Trpělivý ne. Zeptej se mých pasažérů."
+      joke:
+        en: "Ha! Yes. A ferry with a meter and a bad temper."
+        cs: "Cha! Ano. Trajekt s taxametrem a špatnou náladou."
+      dry:
+        en: "Same price, same route, nobody argues. That's patience."
+        cs: "Stejná cena, stejná trasa, nikdo se nehádá. To je trpělivost."
+  - npc:
+      en: "A ferry doesn't change lanes. Doesn't look for shortcuts. It sails, it hoots, it arrives. I've been trying for thirty years."
+      cs: "Trajekt nemění pruhy. Nehledá zkratky. Pluje, zahouká, dorazí. Já se o to snažím třicet let."
+    replies:
+      flirt:
+        en: "You'd make a charming ferry."
+        cs: "Byl by z tebe okouzlující trajekt."
+      joke:
+        en: "You'd need a bigger horn."
+        cs: "Potřeboval bys větší houkačku."
+      dry:
+        en: "Shortcuts are faster, though."
+        cs: "Zkratky jsou ale rychlejší."
+    reactions:
+      flirt:
+        en: "Charming and slow. My wife says I'm halfway there."
+        cs: "Okouzlující a pomalý. Žena říká, že jsem v půlce cesty."
+      joke:
+        en: "Ha! My horn is fine. The city just doesn't listen."
+        cs: "Cha! Houkačku mám dobrou. Jenom město neposlouchá."
+      dry:
+        en: "Faster. Until the shortcut is full of everyone else's shortcuts."
+        cs: "Rychlejší. Dokud není zkratka plná zkratek všech ostatních."
+  - npc:
+      en: "Careful, the gulls. That one's been watching your sandwich since the first bite. Gulls have no patience. They should take the ferry."
+      cs: "Pozor na racky. Tenhle sleduje tvůj sendvič od prvního sousta. Racci nemají trpělivost. Měli by jezdit trajektem."
+    replies:
+      flirt:
+        en: "Let him look. I'm watching you."
+        cs: "Ať se kouká. Já koukám na tebe."
+      joke:
+        en: "Tell him to get in the queue."
+        cs: "Řekni mu, ať si stoupne do fronty."
+      dry:
+        en: "Holding it with both hands."
+        cs: "Držím ho oběma rukama."
+    reactions:
+      flirt:
+        en: "Watch the gull, not me. He's faster than both of us."
+        cs: "Hlídej racka, ne mě. Je rychlejší než my dva."
+      joke:
+        en: "Ha! A queue. Gulls don't do queues. Neither do taxi drivers."
+        cs: "Cha! Fronta. Racci frontu neznají. Taxikáři taky ne."
+      dry:
+        en: "Good. Both hands. Like a steering wheel."
+        cs: "Dobře. Oběma. Jako volant."
+  - npc:
+      en: "There goes the Üsküdar ferry. And my break with it. The cab's waiting at Sirkeci, impatient as always."
+      cs: "Tamhle odplouvá trajekt do Üsküdaru. A s ním moje pauza. Taxík čeká u Sirkeci, netrpělivý jako vždycky."
+    replies:
+      flirt:
+        en: "Next time, let's take the ferry together."
+        cs: "Příště pojedeme trajektem spolu."
+      joke:
+        en: "Teach your cab some patience."
+        cs: "Nauč svůj taxík trpělivosti."
+      dry:
+        en: "Thanks for the sandwich. See you, Ray."
+        cs: "Díky za sendvič. Měj se, Rayi."
+    reactions:
+      flirt:
+        en: "The ferry, sure. Patience, I don't promise. Bye."
+        cs: "Trajektem klidně. Trpělivost neslibuju. Měj se."
+      joke:
+        en: "Ha! Thirty years I've tried. Maybe it learns from you. Bye!"
+        cs: "Cha! Zkouším to třicet let. Možná se to naučí od tebe. Měj se!"
+      dry:
+        en: "Good. The next one's on you. Bye."
+        cs: "Dobře. Příští je na tobě. Měj se."

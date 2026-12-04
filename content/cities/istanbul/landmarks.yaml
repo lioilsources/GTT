@@ -9,7 +9,7 @@ landmarks:
   - {id: hippodrome, name: Hippodrome of Constantinople, lat: 41.00610, lon: 28.97530, kind: plaza, hero: true}
   - {id: grand_bazaar, name: Grand Bazaar, lat: 41.01070, lon: 28.96800, kind: plaza, hero: true}   # the covered market has no Overture building
   - {id: spice_bazaar, name: Spice Bazaar, lat: 41.01660, lon: 28.97060, height_m: 15, hero: true}
-  - {id: new_mosque, name: New Mosque, lat: 41.01710, lon: 28.97140, height_m: 36, hero: true}
+  - {id: new_mosque, name: New Mosque, lat: 41.01693, lon: 28.97210, height_m: 36, hero: true}
   - {id: suleymaniye, name: Süleymaniye Mosque, lat: 41.01620, lon: 28.96390, height_m: 53, hero: true}
   - {id: fatih_mosque, name: Fatih Mosque, lat: 41.01950, lon: 28.94970, height_m: 50, hero: true}
   - {id: valens_aqueduct, name: Aqueduct of Valens, lat: 41.01600, lon: 28.95550, kind: plaza, hero: true}
@@ -21,7 +21,7 @@ landmarks:
   - {id: taksim_square, name: Taksim Square, lat: 41.03700, lon: 28.98500, kind: plaza, hero: true}
   - {id: dolmabahce_palace, name: Dolmabahçe Palace, lat: 41.03910, lon: 29.00040, height_m: 25, hero: true}
   - {id: ortakoy_mosque, name: Ortaköy Mosque, lat: 41.04730, lon: 29.02700, height_m: 25, hero: true}
-  - {id: bosphorus_bridge, name: Bosphorus Bridge, lat: 41.04510, lon: 29.03400, kind: plaza, hero: true, deck_height_m: 64.0}
+  - {id: bosphorus_bridge, name: Bosphorus Bridge, lat: 41.04510, lon: 29.03400, kind: plaza, hero: true, deck_height_m: 64.0, deck_name: 15 Temmuz Şehitler Köprüsü}
   - {id: beylerbeyi_palace, name: Beylerbeyi Palace, lat: 41.04250, lon: 29.03970, height_m: 15, hero: true}
   - {id: maidens_tower, name: Maiden's Tower, lat: 41.02110, lon: 29.00410, height_m: 23, hero: true}
   - {id: mihrimah_uskudar, name: Mihrimah Sultan Mosque, lat: 41.02700, lon: 29.01530, height_m: 35, hero: true}

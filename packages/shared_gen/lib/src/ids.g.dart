@@ -56,6 +56,7 @@ enum CarId {
   offRidge('off_ridge'),
   pickupHauler('pickup_hauler'),
   pickupMesa('pickup_mesa'),
+  sedanCeylan('sedan_ceylan'),
   sedanCrown('sedan_crown'),
   sedanHarbor('sedan_harbor'),
   sedanRegent('sedan_regent'),
@@ -66,11 +67,13 @@ enum CarId {
   superArrow('super_arrow'),
   superLumen('super_lumen'),
   superVento('super_vento'),
+  taxiCeylan('taxi_ceylan'),
   taxiClassic('taxi_classic'),
   taxiMetro('taxi_metro'),
   taxiSokol('taxi_sokol'),
   vanBox('van_box'),
   vanCourier('van_courier'),
+  vanDolmus('van_dolmus'),
   vanWander('van_wander'),
   vegaRoadster('vega_roadster'),
   vetSkyliner('vet_skyliner'),
@@ -156,6 +159,8 @@ enum MinigameId {
   sachy('sachy'),
   gorodki('gorodki'),
   durak('durak'),
+  balik('balik'),
+  dondurma('dondurma'),
   okey('okey'),
   ;
 
@@ -210,5 +215,7 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.sachy: MinigameMeta(id: 'sachy', engine: 'board', targetLengthS: 360, cities: ['moscow'], casinoLike: false),
   MinigameId.gorodki: MinigameMeta(id: 'gorodki', engine: 'flick', targetLengthS: 300, cities: ['moscow'], casinoLike: false),
   MinigameId.durak: MinigameMeta(id: 'durak', engine: 'cards', targetLengthS: 360, cities: ['moscow'], casinoLike: false),
+  MinigameId.balik: MinigameMeta(id: 'balik', engine: 'arcade', targetLengthS: 180, cities: ['istanbul'], casinoLike: false),
+  MinigameId.dondurma: MinigameMeta(id: 'dondurma', engine: 'arcade', targetLengthS: 120, cities: ['istanbul'], casinoLike: false),
   MinigameId.okey: MinigameMeta(id: 'okey', engine: 'tiles', targetLengthS: 360, cities: ['istanbul'], casinoLike: false),
 };

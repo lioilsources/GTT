@@ -57,7 +57,7 @@ def main() -> None:
     a = ap.parse_args()
     only = set(filter(None, a.only.split(',')))
     manifest = {'cities': {}}
-    for lang in ['cs', 'en', 'ja', 'ru']:
+    for lang in ['cs', 'en', 'ja', 'ru', 'tr']:
         src = yaml.safe_load(open(os.path.join(ROOT, 'content', 'radio', f'jokes.{lang}.yaml'), encoding='utf-8'))
         out_dir = os.path.join(ROOT, 'assets', 'radio', lang)
         os.makedirs(out_dir, exist_ok=True)

@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules at Bar Tünel Köşe after a gig, looking for a name for a tune he made up on the Galata Bridge. Nobody drives after drinking.
+id: jules_bar_3
+character: jules
+context: bar
+city: istanbul
+beats:
+  - npc:
+      en: "Hey! Sit down. Gig's done, my fingers are buzzing. This is Bar Tünel Köşe, smallest stage in Beyoğlu. I played to nine people and a cat."
+      cs: "Ahoj! Sedni si. Koncert je za mnou, prsty mi brní. Tohle je Bar Tünel Köşe, nejmenší pódium v Beyoğlu. Hrál jsem devíti lidem a kočce."
+    replies:
+      flirt:
+        en: "Ten, if you count me now."
+        cs: "Deseti, když počítáš i mě."
+      joke:
+        en: "Did the cat tip?"
+        cs: "Dala kočka dýško?"
+      dry:
+        en: "Nine is a crowd in here. Good gig?"
+        cs: "Devět je tady dav. Povedlo se to?"
+    reactions:
+      flirt:
+        en: "Ten. A personal record. Ha."
+        cs: "Deset. Osobní rekord. Cha."
+      joke:
+        en: "She took a peanut. That's negative tipping."
+        cs: "Vzala si arašíd. To je záporné dýško."
+      dry:
+        en: "Good enough. Nobody left before the end. Except the cat."
+        cs: "Dost dobrý. Nikdo neodešel před koncem. Kromě kočky."
+  - npc:
+      en: "Hear that clank? The Tünel funicular, right under the street. Every few minutes. Always slightly off the beat."
+      cs: "Slyšíš to drnčení? Lanovka Tünel, přímo pod ulicí. Každých pár minut. Vždycky trochu mimo rytmus."
+    replies:
+      flirt:
+        en: "I only hear you."
+        cs: "Já slyším jen tebe."
+      joke:
+        en: "Your new drummer?"
+        cs: "Tvůj nový bubeník?"
+      dry:
+        en: "Old line. Loud."
+        cs: "Stará trať. Hlučná."
+    reactions:
+      flirt:
+        en: "Smooth. Now the funicular's jealous."
+        cs: "Hladce řečeno. Lanovka teď žárlí."
+      joke:
+        en: "Best drummer I've had. Never late. Never in time."
+        cs: "Nejlepší bubeník, co jsem měl. Nikdy nemešká. Nikdy nedrží rytmus."
+      dry:
+        en: "Loud and old. Like me after a gig."
+        cs: "Hlučná a stará. Jako já po koncertě."
+  - npc:
+      en: "What are you having? I'm on çay. After a gig my voice wants tea, nothing stronger."
+      cs: "Co si dáš? Já jedu na čaj. Po koncertě chce můj hlas čaj, nic silnějšího."
+    replies:
+      flirt:
+        en: "Whatever you're having. Two çay."
+        cs: "Co ty. Dva čaje."
+      joke:
+        en: "Tea in a bar. Very rock and roll."
+        cs: "Čaj v baru. Hrozně rock'n'roll."
+      dry:
+        en: "Çay. I'm driving."
+        cs: "Čaj. Řídím."
+    reactions:
+      flirt:
+        en: "Two çay. A date in tulip glasses. Ha."
+        cs: "Dva čaje. Rande v tulipánových skleničkách. Cha."
+      joke:
+        en: "Rock and roll is staying up late. The tea is how you survive it."
+        cs: "Rock'n'roll je ponocování. Čaj je na přežití."
+      dry:
+        en: "Good call. The hills here are steep enough sober."
+        cs: "Rozumně. Zdejší kopce jsou strmé i za střízliva."
+  - npc:
+      en: "Okay, real question. This afternoon on the Galata Bridge I made up a tune. Fishermen, gulls, rods swinging. It needs a name."
+      cs: "Dobře, vážná otázka. Odpoledne na Galatském mostě jsem vymyslel melodii. Rybáři, rackové, kmitající pruty. Potřebuje jméno."
+    replies:
+      flirt:
+        en: "Call it 'The Night We Met'."
+        cs: "Pojmenuj ji „Večer, kdy jsme se potkali“."
+      joke:
+        en: "'Gull Steals Bait, Part Two'."
+        cs: "„Racek krade návnadu, druhý díl“."
+      dry:
+        en: "'Galata Bridge'. Simple."
+        cs: "„Galatský most“. Jednoduše."
+    reactions:
+      flirt:
+        en: "We met an hour ago. Okay, it's a short song."
+        cs: "Potkali jsme se před hodinou. Dobře, je to krátká písnička."
+      joke:
+        en: "Part two! What happened in part one?"
+        cs: "Druhý díl! Co se stalo v prvním?"
+      dry:
+        en: "Simple. Every fisherman will hum it. Maybe."
+        cs: "Jednoduše. Každý rybář si ji bude broukat. Možná."
+  - npc:
+      en: "I'll write it down before the funicular rattles it out of my head. Thanks. Come to the bridge tomorrow, I'll play it for the fish."
+      cs: "Zapíšu si ji, než mi ji lanovka vytřese z hlavy. Díky. Přijď zítra na most, zahraju ji rybám."
+    replies:
+      flirt:
+        en: "Play it for me first."
+        cs: "Zahraj ji nejdřív mně."
+      joke:
+        en: "If the fish clap, I'm buying the album."
+        cs: "Jestli ryby zatleskají, kupuju album."
+      dry:
+        en: "Tomorrow. The bridge. Got it."
+        cs: "Zítra. Most. Platí."
+    reactions:
+      flirt:
+        en: "Deal. You first, then the fish. Night!"
+        cs: "Platí. Nejdřív ty, pak ryby. Dobrou!"
+      joke:
+        en: "Fish can't clap. So the album's free. Night!"
+        cs: "Ryby tleskat neumějí. Takže album je zdarma. Dobrou!"
+      dry:
+        en: "Go easy on the hills. Night."
+        cs: "Na kopcích opatrně. Dobrou."
