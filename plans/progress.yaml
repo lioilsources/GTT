@@ -320,7 +320,7 @@ items:
   - {id: M9-S7, milestone: M9, name: "rádio: turecké vtipy o Nasreddinu Hodžovi, namluvené na SPARKu", size: S, status: todo}
   - {id: M9-S8, milestone: M9, name: "Spolu: místnost Istanbulu, nasazení serveru", size: S, status: todo}
   - {id: M9-S9, milestone: M9, name: "3D památky Istanbulu (ruční modely)", size: L, status: todo}
-  - {id: M9-S10, milestone: M9, name: "trajekty přes Bospor jako rychlý přesun", size: L, status: todo}
+  - {id: M9-S10, milestone: M9, name: "trajekty přes Bospor jako rychlý přesun", size: L, status: wip, started: 2026-12-04T01:25}
   - {id: M9-A1, milestone: M9, name: "citypack validate istanbul projde", size: S, status: todo}
   - {id: M9-A2, milestone: M9, name: "60 fps v Istanbulu na obou telefonech", size: S, status: todo}
   - {id: M9-A3, milestone: M9, name: "přepnutí pěti měst 10× bez pádu", size: S, status: todo}

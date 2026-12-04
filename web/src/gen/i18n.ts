@@ -349,6 +349,9 @@ export type MessageKey =
   | "travelMetro"
   | "travelFare"
   | "travelLocked"
+  | "travelFerry"
+  | "travelFerryLocked"
+  | "travelPierUnlocked"
   | "travelClose"
   | "travelWanted"
   | "travelTo"
@@ -1539,6 +1542,9 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     travelMetro: "Metro",
     travelFare: "{name} · {fare}",
     travelLocked: "Stanici odemkneš návštěvou",
+    travelFerry: "Trajekt",
+    travelFerryLocked: "Navštiv přístaviště a odemkni ho",
+    travelPierUnlocked: "Přístaviště odemčeno: {name}",
     travelClose: "Zpět",
     travelWanted: "Když tě honí policie, taxi nepřijede",
     travelTo: "Do: {name}",
@@ -2727,6 +2733,9 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     travelMetro: "Metro",
     travelFare: "{name} · {fare}",
     travelLocked: "Visit a station to unlock it",
+    travelFerry: "Ferry",
+    travelFerryLocked: "Visit a pier to unlock it",
+    travelPierUnlocked: "Pier unlocked: {name}",
     travelClose: "Back",
     travelWanted: "No taxi while the police are after you",
     travelTo: "To {name}",

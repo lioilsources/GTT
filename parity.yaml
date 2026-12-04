@@ -318,20 +318,29 @@
 - id: F-038
   name: Fast travel by metro and taxi (stations unlocked by visiting, fares)
   level: P0
-  spec: specs/travel.md@1
+  spec: specs/travel.md@2
   vectors: vectors/travel.json
   lead: web
-  flutter: done
-  web: done
+  flutter: wip
+  web: wip
   checks: {flutter: pass, web: pass}
 - id: F-039
   name: City skins (per-city day palette, risograph effect in Prague)
   level: P1
   spec: specs/style.md@2
   lead: web
-  flutter: done
-  web: done
+  flutter: wip
+  web: wip
   checks: {flutter: pass, web: pass}
+
+- id: F-105
+  name: "Trajekt přes Bospor jako rychlý přesun: přístaviště, karta Trajekt, jízdné (M9-S10)"
+  level: P0
+  spec: specs/travel.md@2
+  vectors: vectors/travel.json
+  lead: web
+  flutter: todo
+  web: todo
 
 - id: F-040
   name: Generated art wired in (NPC portraits by vibe, feed busts, landmark postcards; v2 car sprites; v3 garage decals and wheels, UI icons)

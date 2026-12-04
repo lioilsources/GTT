@@ -4661,6 +4661,12 @@ export class TuningTravel {
   cutS: number;
   entryWM: number;
   entryLM: number;
+  /** ferry across the water (travel.md v2, Istanbul) */
+  ferryBase: number;
+  ferryPerKm: number;
+  /** pier drawn at the ferry stop's parking point */
+  pierWM: number;
+  pierLM: number;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
@@ -4672,6 +4678,10 @@ export class TuningTravel {
     this.cutS = r.d('cut_s');
     this.entryWM = r.d('entry_w_m');
     this.entryLM = r.d('entry_l_m');
+    this.ferryBase = r.i('ferry_base');
+    this.ferryPerKm = r.i('ferry_per_km');
+    this.pierWM = r.d('pier_w_m');
+    this.pierLM = r.d('pier_l_m');
   }
 
   toJson(): Record<string, unknown> {
@@ -4685,6 +4695,10 @@ export class TuningTravel {
       cut_s: this.cutS,
       entry_w_m: this.entryWM,
       entry_l_m: this.entryLM,
+      ferry_base: this.ferryBase,
+      ferry_per_km: this.ferryPerKm,
+      pier_w_m: this.pierWM,
+      pier_l_m: this.pierLM,
     };
   }
 }
