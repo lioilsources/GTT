@@ -32,7 +32,8 @@ func TestBotsAgainstHub(t *testing.T) {
 	h := hub.New(st, strings.NewReader("012345"), slog.New(slog.NewTextHandler(io.Discard, nil)))
 	var bots []*Bot
 	var sess []*hub.Session
-	for i := 0; i < 40; i++ {
+	// Ten bots per city, half of them clustered: each clustered bot has four clustered peers.
+	for i := 0; i < 10*len(shared.Cities); i++ {
 		b := New(1, i, i%len(shared.Cities), i%2 == 0)
 		s, err := h.Open("10.0.0."+string(rune('a'+i)), sink{b}, clk.Now())
 		if err != nil {
