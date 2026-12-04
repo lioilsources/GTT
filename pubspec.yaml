@@ -42,6 +42,7 @@ workspace:
   - packages/mg_durak
   - packages/mg_balik
   - packages/mg_dondurma
+  - packages/mg_okey
   - packages/mg_physics
   - packages/mg_kulecnik
   - packages/mg_bowling
