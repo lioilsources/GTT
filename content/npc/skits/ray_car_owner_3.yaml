@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray finds the player behind the wheel of his parked cab at the Yaesu Taxi Rank; he has a fare to Asakusa and lets the player ride along up front.
+id: ray_car_owner_3
+character: ray
+context: car_owner
+city: tokyo
+beats:
+  - npc:
+      en: "That's my cab. The one with the lace on the seats. You're on the right, at the wheel. Which is correct here. But it's still my wheel."
+      cs: "To je můj taxík. Ten s krajkou na sedadlech. Sedíš vpravo, u volantu. Což je tady správně. Ale pořád je to můj volant."
+    replies:
+      flirt:
+        en: "The lace is cute. Like the owner."
+        cs: "Ta krajka je roztomilá. Jako majitel."
+      joke:
+        en: "I was just keeping it warm."
+        cs: "Jen ti ho držím zahřátý."
+      dry:
+        en: "Sorry. I'll get out."
+        cs: "Promiň. Vystoupím."
+    reactions:
+      flirt:
+        en: "Cute? Thirty years of driving and nobody called me cute. The lace, maybe."
+        cs: "Roztomilý? Třicet let za volantem a nikdo mi neřekl roztomilý. Krajce možná."
+      joke:
+        en: "Ha! It's a cab, not a teapot. Out, out."
+        cs: "Cha! Je to taxík, ne konvice. Ven, ven."
+      dry:
+        en: "Good. Polite. Out and around, there's room in the front."
+        cs: "Dobře. Slušně. Ven a dokola, vepředu je místo."
+  - npc:
+      en: "I have a fare to Asakusa. An old gentleman with a box of sweets. You sit up front and don't touch anything. Especially the door button."
+      cs: "Mám jízdu do Asakusy. Starší pán s krabicí sladkostí. Ty si sedni dopředu a na nic nesahej. Hlavně na tlačítko dveří."
+    replies:
+      flirt:
+        en: "Front seat, next to you. Deal."
+        cs: "Přední sedadlo, vedle tebe. Platí."
+      joke:
+        en: "What does the door button do? Eject?"
+        cs: "Co dělá to tlačítko? Katapultuje?"
+      dry:
+        en: "Okay. Hands in my lap."
+        cs: "Dobře. Ruce v klíně."
+    reactions:
+      flirt:
+        en: "Next to me and quiet. That's the deal."
+        cs: "Vedle mě a potichu. To je dohoda."
+      joke:
+        en: "Almost. The back door opens by itself. From here. Passengers love it. Pigeons too."
+        cs: "Skoro. Zadní dveře se otvírají samy. Odsud. Cestující to milujou. Holubi taky."
+      dry:
+        en: "Good. In my lap too, if I could. But someone has to drive."
+        cs: "Dobře. Já bych je dal do klína taky, kdyby to šlo. Ale někdo musí řídit."
+  - npc:
+      en: "My door theory: a good cab opens before you ask. Like a good friend. A bad cab makes you pull. Like a bad marriage. Not mine. Mine opens by itself."
+      cs: "Moje teorie o dveřích: dobrý taxík otevře dřív, než požádáš. Jako dobrý přítel. Špatný tě nechá tahat. Jako špatné manželství. Moje se otvírá samo."
+    replies:
+      flirt:
+        en: "Your wife is a lucky woman."
+        cs: "Tvoje žena má štěstí."
+      joke:
+        en: "So your wife has a button?"
+        cs: "Takže tvoje žena má tlačítko?"
+      dry:
+        en: "Good theory. Simple."
+        cs: "Dobrá teorie. Jednoduchá."
+    reactions:
+      flirt:
+        en: "She says the same about herself. Every morning."
+        cs: "Totéž říká ona o sobě. Každé ráno."
+      joke:
+        en: "Ha! I'm the one with the button. She presses it."
+        cs: "Cha! Tlačítko mám já. Ona ho mačká."
+      dry:
+        en: "Simple theories last longest. Like old cabs."
+        cs: "Jednoduché teorie vydrží nejdýl. Jako staré taxíky."
+  - npc:
+      en: "Left lane, past the river. See? Nobody honks here. They flash the hazards twice to say thank you. Thirty years I waited for a city that says thank you."
+      cs: "Levý pruh, kolem řeky. Vidíš? Tady nikdo netroubí. Na poděkování dvakrát bliknou výstražnými světly. Třicet let jsem čekal na město, které říká děkuju."
+    replies:
+      flirt:
+        en: "Flash them for me sometime."
+        cs: "Blikni někdy taky na mě."
+      joke:
+        en: "And how do they say sorry?"
+        cs: "A jak se říká promiň?"
+      dry:
+        en: "Polite traffic. Nice."
+        cs: "Zdvořilý provoz. Pěkné."
+    reactions:
+      flirt:
+        en: "Twice. Not more. Three times is a proposal."
+        cs: "Dvakrát. Ne víc. Třikrát je žádost o ruku."
+      joke:
+        en: "With a bow. At sixty kilometres an hour, a small one."
+        cs: "Úklonou. V šedesáti za hodinu jen malou."
+      dry:
+        en: "Polite and slow. The two best things a road can be."
+        cs: "Zdvořilý a pomalý. Dvě nejlepší věci, jaké silnice může být."
+  - npc:
+      en: "Here we are. The gentleman left me two sweets from his box. One for me, one for whoever sat in my seat without asking. Next time, ask. Then you get both."
+      cs: "Jsme tady. Pán mi nechal dvě sladkosti ze své krabice. Jednu pro mě a jednu za volant, co se půjčuje bez ptaní. Příště se zeptej. Pak dostaneš obě."
+    replies:
+      flirt:
+        en: "Next time I'll ask nicely."
+        cs: "Příště se zeptám hezky."
+      joke:
+        en: "Best fine I've ever paid."
+        cs: "Nejlepší pokuta v mém životě."
+      dry:
+        en: "Thanks for the ride, Ray."
+        cs: "Díky za svezení, Rayi."
+    reactions:
+      flirt:
+        en: "Nicely and with both hands. That's how they do it here. Bye."
+        cs: "Hezky a oběma rukama. Tak se to tady dělá. Měj se."
+      joke:
+        en: "Cha! A sweet fine. Only in this city. Go well."
+        cs: "Cha! Sladká pokuta. Jedině v tomhle městě. Šťastnou cestu."
+      dry:
+        en: "Anytime. Via the back door. It opens by itself."
+        cs: "Kdykoli. Zadními dveřmi. Otvírají se samy."

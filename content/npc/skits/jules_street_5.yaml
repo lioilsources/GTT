@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules busking under the elevated tracks in Akihabara during the rainy season, sharing the dry spot with a row of vending machines that keep playing jingles.
+id: jules_street_5
+character: jules
+context: street
+city: tokyo
+beats:
+  - npc:
+      en: "Come in, come in, out of the rain! This is the only dry metre in Akihabara. I share it with six vending machines. They're louder than me."
+      cs: "Pojď dál, pojď z deště! Tohle je jediný suchý metr v Akihabaře. Dělím se o něj se šesti automaty. Jsou hlasitější než já."
+    replies:
+      flirt:
+        en: "I came for the music, not the machines."
+        cs: "Jdu za hudbou, ne za automaty."
+      joke:
+        en: "Six backup singers. Nice band."
+        cs: "Šest vokalistů. Pěkná kapela."
+      dry:
+        en: "Thanks. Heavy rain today."
+        cs: "Díky. Dneska hodně leje."
+    reactions:
+      flirt:
+        en: "Good choice. The machines only know one song each."
+        cs: "Dobrá volba. Automaty umí každý jen jednu písničku."
+      joke:
+        en: "They never miss a beat. They also never tip."
+        cs: "Nikdy nevypadnou z rytmu. Taky nikdy nedají spropitné."
+      dry:
+        en: "It's been raining for nine days. My guitar has started to sound like a cello."
+        cs: "Prší devátý den. Moje kytara začíná znít jako violoncello."
+  - npc:
+      en: "Listen. Every time someone buys a drink, that machine plays a little tune. It's in D. So now my whole set is in D. I've been arranged by a vending machine."
+      cs: "Poslouchej. Pokaždé, když si někdo koupí pití, ten automat zahraje melodii. V D dur. Takže teď hraju celý set v D. Aranžmá mi dělá automat."
+    replies:
+      flirt:
+        en: "Buy me a drink and you'll have a duet."
+        cs: "Kup mi pití a máme duet."
+      joke:
+        en: "Does it get royalties?"
+        cs: "Dostává za to autorské poplatky?"
+      dry:
+        en: "Smart. Play along with it."
+        cs: "Chytré. Hraj s ním."
+    reactions:
+      flirt:
+        en: "Hot or cold? These machines do both. Like my love life."
+        cs: "Teplé, nebo studené? Tyhle automaty umí obojí. Jako můj milostný život."
+      joke:
+        en: "It gets coins. Way more than I do. It's the real star here."
+        cs: "Dostává mince. Mnohem víc než já. On je tady ta pravá hvězda."
+      dry:
+        en: "I do. Verse, chorus, jingle. Crowds love the jingle."
+        cs: "Hraju. Sloka, refrén, znělka. Lidi zbožňují tu znělku."
+  - npc:
+      en: "The rainy season here is serious. Umbrellas everywhere. Clear ones. From up on the bridge it looks like a river of jellyfish going to work."
+      cs: "Období dešťů je tu vážná věc. Všude deštníky. Průhledné. Z mostu to vypadá jako řeka medúz, co jde do práce."
+    replies:
+      flirt:
+        en: "Write a song about it. I'll listen."
+        cs: "Napiš o tom písničku. Budu poslouchat."
+      joke:
+        en: "Jellyfish with briefcases."
+        cs: "Medúzy s aktovkami."
+      dry:
+        en: "Nice image."
+        cs: "Pěkný obraz."
+    reactions:
+      flirt:
+        en: "Already writing. ‘Jellyfish in Love’. It's a slow one."
+        cs: "Už píšu. „Zamilovaná medúza“. Je to ploužák."
+      joke:
+        en: "And they're all on time. Jellyfish are very punctual here."
+        cs: "A všechny jdou včas. Medúzy jsou tady hrozně dochvilné."
+      dry:
+        en: "Thanks. I stole it from a guy selling umbrellas. He said it first."
+        cs: "Díky. Ukradl jsem ho chlapíkovi, co prodává deštníky. Řekl to první."
+  - npc:
+      en: "A train is coming. Wait. … Okay. You learn to play between trains here. Two minutes of song, thirty seconds of thunder. Very dramatic structure."
+      cs: "Jede vlak. Počkej. … Tak. Tady se naučíš hrát mezi vlaky. Dvě minuty písničky, třicet vteřin hromu. Hodně dramatická stavba."
+    replies:
+      flirt:
+        en: "I like the quiet after the train. You can hear you better."
+        cs: "To ticho po vlaku je nejlepší. Je tě v něm líp slyšet."
+      joke:
+        en: "The train is your drummer."
+        cs: "Vlak je tvůj bubeník."
+      dry:
+        en: "Two minutes. Keep songs short."
+        cs: "Dvě minuty. Písničky krátce."
+    reactions:
+      flirt:
+        en: "That's the nicest thing anyone's said to me under a bridge."
+        cs: "To je to nejhezčí, co mi kdo kdy řekl pod mostem."
+      joke:
+        en: "Best drummer I've had. Never late, never drunk."
+        cs: "Nejlepší bubeník, co jsem měl. Nikdy pozdě, nikdy opilý."
+      dry:
+        en: "Short and loud. That's the rule here. Same as the trains."
+        cs: "Krátce a nahlas. To je tu pravidlo. Stejně jako u vlaků."
+  - npc:
+      en: "Rain's getting lighter. Last song, then I'm going for ramen across the street. Want to come? I'll pay. Well. The vending machine's tips will pay."
+      cs: "Déšť slábne. Poslední písnička a pak jdu přes ulici na ramen. Půjdeš taky? Platím. No. Platí spropitné, co nechal automat."
+    replies:
+      flirt:
+        en: "Yes. Sit next to me at the counter."
+        cs: "Jo. Sedni si vedle mě k pultu."
+      joke:
+        en: "Can the machine come too?"
+        cs: "Může jít automat s námi?"
+      dry:
+        en: "Sure. I'm hungry."
+        cs: "Jasně. Mám hlad."
+    reactions:
+      flirt:
+        en: "Next to you. Elbow to elbow. That's how ramen counters work anyway."
+        cs: "Vedle tebe. Loket na loket. Tak to u ramenových pultů chodí stejně."
+      joke:
+        en: "It's too shy. And plugged in. Let's go!"
+        cs: "Je moc stydlivý. A zapojený do zásuvky. Jdeme!"
+      dry:
+        en: "Good. Last song in D, of course. Then noodles."
+        cs: "Dobře. Poslední písnička v D dur, samozřejmě. Pak nudle."

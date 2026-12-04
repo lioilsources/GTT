@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). The player drifts to the right side of a narrow Nihonbashi lane and scrapes the mirror of Dana's rented kei car. Nobody hurt.
+id: dana_crash_3
+character: dana
+context: crash
+city: tokyo
+beats:
+  - npc:
+      en: "Stop. Engine off. Left. They drive on the left here. You were on the right, I was on the left, and now my mirror is on the ground."
+      cs: "Stop. Vypnout motor. Vlevo. Tady se jezdí vlevo. Ty vpravo, já vlevo, a teď je moje zrcátko na zemi."
+    replies:
+      flirt:
+        en: "I just wanted to see you up close."
+        cs: "Chtělo se mi tě vidět zblízka."
+      joke:
+        en: "My car is still on home time."
+        cs: "Moje auto ještě jede podle domácího času."
+      dry:
+        en: "My mistake. Wrong side. Sorry."
+        cs: "Moje chyba. Špatná strana. Promiň."
+    reactions:
+      flirt:
+        en: "Up close. Through a broken mirror. Very romantic."
+        cs: "Zblízka. Přes rozbité zrcátko. Moc romantické."
+      joke:
+        en: "Then reset it. Jet lag is not a legal defence."
+        cs: "Tak ho přenastav. Jet lag není právní obhajoba."
+      dry:
+        en: "Clear and fast. Good. Let's keep it that way."
+        cs: "Jasně a rychle. Dobře. Pokračujme v tom stylu."
+  - npc:
+      en: "Damage report. One folding mirror, folded permanently. A scratch the length of a chopstick. This car is so small the scratch is half of it."
+      cs: "Hlášení o škodách. Jedno sklopné zrcátko, sklopené natrvalo. Škrábanec dlouhý jako hůlka. To auto je tak malé, že ten škrábanec je jeho polovina."
+    replies:
+      flirt:
+        en: "Small car, big personality. Like its driver."
+        cs: "Malé auto, velká osobnost. Jako u řidičky."
+      joke:
+        en: "Is it a car or a lunchbox on wheels?"
+        cs: "Je to auto, nebo krabička na svačinu na kolech?"
+      dry:
+        en: "I'll take photos for the rental company."
+        cs: "Vyfotím to pro půjčovnu."
+    reactions:
+      flirt:
+        en: "I'm not small. I'm efficient. So is the car."
+        cs: "Nejsem malá. Jsem efektivní. To auto taky."
+      joke:
+        en: "It parks in spaces your car can't even see. Respect it."
+        cs: "Parkuje v mezerách, které tvoje auto ani nevidí. Respekt."
+      dry:
+        en: "Three angles, one wide. Thank you."
+        cs: "Tři úhly, jeden celkový. Děkuju."
+  - npc:
+      en: "These lanes barely fit two of these cars. Delivery bikes, a vending machine on every corner, and you, on the wrong side. It's a miracle it's only a mirror."
+      cs: "Tyhle uličky jsou sotva širší než dvě taková auta. Rozvážková kola, na každém rohu automat a k tomu ty na špatné straně. Je zázrak, že je to jen zrcátko."
+    replies:
+      flirt:
+        en: "Maybe it was fate, not a miracle."
+        cs: "Možná to byl osud, ne zázrak."
+      joke:
+        en: "At least the vending machine survived."
+        cs: "Aspoň automat zůstal celý."
+      dry:
+        en: "I'll keep left from now on."
+        cs: "Odteď se držím vlevo."
+    reactions:
+      flirt:
+        en: "Fate doesn't fill in forms. I do."
+        cs: "Osud nevyplňuje formuláře. Já ano."
+      joke:
+        en: "The machine thanks you. It's still glowing."
+        cs: "Automat ti děkuje. Pořád svítí."
+      dry:
+        en: "Left. Say it at every turn. Out loud if needed."
+        cs: "Vlevo. Říkej si to na každé křižovatce. Klidně nahlas."
+  - npc:
+      en: "A taxi wants to pass. Let's roll both cars into that parking spot by the shrine gate, swap details, and be done in four minutes."
+      cs: "Taxík chce projet. Zajedeme oběma auty na to parkovací místo u brány svatyně, vyměníme si údaje a za čtyři minuty je hotovo."
+    replies:
+      flirt:
+        en: "Four minutes alone with you? I'll take it."
+        cs: "Čtyři minuty s tebou o samotě? Beru."
+      joke:
+        en: "Should I ask the shrine for forgiveness?"
+        cs: "Mám svatyni poprosit o odpuštění?"
+      dry:
+        en: "Okay. You first, I follow."
+        cs: "Dobře. Ty první, jedu za tebou."
+    reactions:
+      flirt:
+        en: "Alone, with a clipboard. Don't get excited."
+        cs: "O samotě, s deskami a formulářem. Moc se netěš."
+      joke:
+        en: "Ask it for a better sense of direction."
+        cs: "Popros ji spíš o lepší orientaci."
+      dry:
+        en: "On the left. Behind me. Good."
+        cs: "Vlevo. Za mnou. Dobře."
+  - npc:
+      en: "Done. Three minutes forty. The rental desk gets everything by email tonight. Next time, at every corner: left."
+      cs: "Hotovo. Tři minuty čtyřicet. Půjčovna dostane všechno večer e-mailem. A příště na každém rohu: vlevo."
+    replies:
+      flirt:
+        en: "Can I email you too? Not about the mirror."
+        cs: "Můžu ti taky napsat? Ne kvůli zrcátku."
+      joke:
+        en: "Left. Left. Left. Got it."
+        cs: "Vlevo. Vlevo. Vlevo. Jasně."
+      dry:
+        en: "Thanks for keeping it short."
+        cs: "Díky, že to bylo rychlé."
+    reactions:
+      flirt:
+        en: "Subject line, clear. Two sentences max. Then we'll see."
+        cs: "Jasný předmět. Maximálně dvě věty. Pak uvidíme."
+      joke:
+        en: "Correct. And breathe between them. Bye."
+        cs: "Správně. A mezi tím dýchej. Ahoj."
+      dry:
+        en: "Short is the only way I do things. Drive safe."
+        cs: "Rychle je jediný způsob, jak věci dělám. Jezdi opatrně."

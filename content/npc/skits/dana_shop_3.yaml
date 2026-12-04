@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana at Hoshi Onigiri in Ginza with a seven-minute lunch window, stuck choosing between rice ball fillings.
+id: dana_shop_3
+character: dana
+context: shop
+city: tokyo
+beats:
+  - npc:
+      en: "I have seven minutes for lunch and there are twenty-two fillings. Twenty-two. Nobody told me lunch would be a strategic decision."
+      cs: "Na oběd mám sedm minut a náplní je dvaadvacet. Dvaadvacet. Nikdo mi neřekl, že oběd bude strategické rozhodnutí."
+    replies:
+      flirt:
+        en: "Let me choose for you. I have good taste."
+        cs: "Nech mě vybrat za tebe. Mám dobrý vkus."
+      joke:
+        en: "Make a spreadsheet. You've got six minutes."
+        cs: "Udělej si tabulku. Máš šest minut."
+      dry:
+        en: "Salmon. It's the safe choice."
+        cs: "Losos. To je jistota."
+    reactions:
+      flirt:
+        en: "Bold. You have one shot. Don't waste it."
+        cs: "Odvážné. Máš jeden pokus. Nepromarni ho."
+      joke:
+        en: "I already started one. In my head. Column B is chaos."
+        cs: "Už jednu mám rozjetou. V hlavě. Sloupec B je chaos."
+      dry:
+        en: "Safe choice. Low risk. I like you already."
+        cs: "Jistota. Nízké riziko. Už teď tě mám ráda."
+  - npc:
+      en: "The man behind the counter wraps the seaweed separately so it stays crisp. You pull a tab, one, two, three. It's a process. I respect a process."
+      cs: "Pán za pultem balí řasu zvlášť, aby zůstala křupavá. Zatáhneš za proužek, raz, dva, tři. Je to proces. Proces respektuju."
+    replies:
+      flirt:
+        en: "Want me to unwrap yours? I'm careful."
+        cs: "Mám ti ho rozbalit? Mám šikovné ruce."
+      joke:
+        en: "Step four: drop it on the floor."
+        cs: "Krok čtyři: upustit ho na zem."
+      dry:
+        en: "Clever packaging."
+        cs: "Chytrý obal."
+    reactions:
+      flirt:
+        en: "Careful hands, noted. But I follow the numbers myself."
+        cs: "Šikovné ruce, beru na vědomí. Ale čísla si odkroutím sama."
+      joke:
+        en: "Step four is not in the process. Remove it."
+        cs: "Krok čtyři v procesu není. Vyškrtni ho."
+      dry:
+        en: "Clever and documented. Printed right on the plastic."
+        cs: "Chytrý a zdokumentovaný. Návod je přímo na fólii."
+  - npc:
+      en: "Pickled plum. It says sour. How sour? On a scale from a Monday to a quarterly review?"
+      cs: "Nakládaná švestka. Píše se tam kyselá. Jak moc? Na škále od pondělka po čtvrtletní hodnocení?"
+    replies:
+      flirt:
+        en: "Sour, but sweet once you get to know it."
+        cs: "Kyselá, ale sladká, když ji poznáš blíž."
+      joke:
+        en: "Quarterly review. With surprise layoffs."
+        cs: "Čtvrtletní hodnocení. S nečekaným propouštěním."
+      dry:
+        en: "Very sour. Try one with tuna instead."
+        cs: "Hodně kyselá. Zkus radši s tuňákem."
+    reactions:
+      flirt:
+        en: "Are we still talking about the plum? Never mind. Keep going."
+        cs: "Bavíme se pořád o švestce? To nic. Pokračuj."
+      joke:
+        en: "Then I'll take two. I like to be prepared."
+        cs: "Tak si vezmu dvě. Ráda jsem připravená."
+      dry:
+        en: "Tuna. Data-driven. Thank you."
+        cs: "Tuňák. Podložené daty. Děkuju."
+  - npc:
+      en: "Three rice balls and a cold tea from the fridge. Four minutes left. I could eat standing up, like everyone here. Or sit on that bench for once."
+      cs: "Tři rýžové koule a studený čaj z lednice. Zbývají čtyři minuty. Můžu jíst vestoje, jako všichni tady. Nebo si pro jednou sednout na tu lavičku."
+    replies:
+      flirt:
+        en: "Sit. I'll keep you company."
+        cs: "Sedni si. Budu ti dělat společnost."
+      joke:
+        en: "Sitting? That's an extra meeting."
+        cs: "Sedět? To je porada navíc."
+      dry:
+        en: "Sit. Four minutes is enough."
+        cs: "Sedni si. Čtyři minuty stačí."
+    reactions:
+      flirt:
+        en: "Company is allowed. Small talk is optional."
+        cs: "Společnost je povolená. Konverzace volitelná."
+      joke:
+        en: "An unscheduled one. My favourite kind, apparently."
+        cs: "Nenaplánovaná. Ten druh mám zjevně nejradši."
+      dry:
+        en: "Enough. Correct. I'm sitting. Look at me, sitting."
+        cs: "Stačí. Správně. Sedím. Podívej, sedím."
+  - npc:
+      en: "That was the best lunch I've had all month. Seven minutes, zero crumbs on my blazer. I'll come back tomorrow and try the plum. Probably."
+      cs: "Tohle byl nejlepší oběd za celý měsíc. Sedm minut a ani drobek na saku. Zítra přijdu zas a zkusím tu švestku. Asi."
+    replies:
+      flirt:
+        en: "Save me a seat on the bench."
+        cs: "Nech mi místo na lavičce."
+      joke:
+        en: "Bring a spreadsheet for the plum."
+        cs: "Na tu švestku si přines tabulku."
+      dry:
+        en: "Good luck with the afternoon."
+        cs: "Hodně štěstí s odpolednem."
+    reactions:
+      flirt:
+        en: "12:30. Exactly. The bench waits for nobody."
+        cs: "12:30. Přesně. Lavička na nikoho nečeká."
+      joke:
+        en: "And a backup tuna. Bye."
+        cs: "A záložního tuňáka. Ahoj."
+      dry:
+        en: "Thank you. I have a call in two minutes. Bye."
+        cs: "Děkuju. Za dvě minuty mám call. Ahoj."

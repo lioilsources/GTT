@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana has just beaten the player at Kafe Tverskoy Bulvar and gives a short, kind performance review over tea.
+id: dana_minigame_lose_5
+character: dana
+context: minigame_lose
+city: moscow
+beats:
+  - npc:
+      en: "That's the game. Don't look so grim. Sit, the tea is still hot. I'll give you feedback. Short version, three points."
+      cs: "A je dohráno. Netvař se tak zachmuřeně. Sedni si, čaj je ještě horký. Dám ti zpětnou vazbu. Krátce, tři body."
+    replies:
+      flirt:
+        en: "Feedback from you? I'm all ears."
+        cs: "Zpětná vazba od tebe? Poslouchám celým srdcem."
+      joke:
+        en: "Can I get it in writing? I'll frame it."
+        cs: "Můžu ji dostat písemně? Zarámuju si ji."
+      dry:
+        en: "Three points. Go."
+        cs: "Tři body. Začni."
+    reactions:
+      flirt:
+        en: "Ears are enough. Hearts make people argue with feedback."
+        cs: "Stačí uši. Se srdcem se lidi se zpětnou vazbou hádají."
+      joke:
+        en: "In writing is extra. Tea is included."
+        cs: "Písemně za příplatek. Čaj je v ceně."
+      dry:
+        en: "Good. You take feedback like a professional."
+        cs: "Dobře. Bereš zpětnou vazbu profesionálně."
+  - npc:
+      en: "Point one: you hesitate. Every move, two seconds of doubt. Out there on the Ring, two seconds is a missed exit. In here, it's a lost game."
+      cs: "Bod jedna: váháš. Každý tah dvě vteřiny pochybností. Venku na Okruhu jsou dvě vteřiny propásnutý sjezd. Tady prohraná hra."
+    replies:
+      flirt:
+        en: "I hesitate when the view is distracting."
+        cs: "Váhám, když mě rozptyluje výhled."
+      joke:
+        en: "I was building suspense."
+        cs: "To jen stupňuju napětí."
+      dry:
+        en: "Fair. I double-check every move."
+        cs: "Fér. Každý tah si dvakrát přepočítám."
+    reactions:
+      flirt:
+        en: "The view is a snowy boulevard. Very distracting. Sure."
+        cs: "Výhled je zasněžený bulvár. Strašně rozptylující. Jasně."
+      joke:
+        en: "The suspense was excellent. The result was not."
+        cs: "Napětí bylo výborné. Výsledek ne."
+      dry:
+        en: "First instinct is usually right. Trust it more."
+        cs: "První instinkt má většinou pravdu. Věř mu víc."
+  - npc:
+      en: "Point two, the positive one. You never gave up. Down by a lot, still playing every move like it mattered. I hire people for that."
+      cs: "Bod dva, ten pozitivní. Nevzdáváš se. Velká ztráta, a stejně hraješ každý tah, jako by na něm záleželo. Za tohle lidi beru do týmu."
+    replies:
+      flirt:
+        en: "So I'm hired?"
+        cs: "Takže mě bereš?"
+      joke:
+        en: "I didn't give up because I didn't notice the score."
+        cs: "Nevzdávám se, protože skóre nesleduju."
+      dry:
+        en: "Thanks. That one I'll keep."
+        cs: "Díky. Tenhle bod si nechám."
+    reactions:
+      flirt:
+        en: "Probation period. Three months. Tea included."
+        cs: "Zkušební doba. Tři měsíce. Čaj v ceně."
+      joke:
+        en: "Ignorance as a strategy. Bold. It almost worked."
+        cs: "Nevědomost jako strategie. Odvážné. Skoro to vyšlo."
+      dry:
+        en: "Keep it. It's the important one."
+        cs: "Nech si ho. Je ze všech nejdůležitější."
+  - npc:
+      en: "Point three: practise. The old men on the boulevard benches play every morning, even in snow. Twenty minutes with them is worth a book."
+      cs: "Bod tři: trénuj. Pánové na lavičkách na bulváru hrají každé ráno, i ve sněhu. Dvacet minut s nimi vydá za knihu."
+    replies:
+      flirt:
+        en: "Or twenty minutes with you?"
+        cs: "Nebo dvacet minut s tebou?"
+      joke:
+        en: "In snow? Do they play in gloves?"
+        cs: "Ve sněhu? Hrají v rukavicích?"
+      dry:
+        en: "Mornings on the boulevard. Noted."
+        cs: "Ráno na bulváru. Zapsáno."
+    reactions:
+      flirt:
+        en: "My twenty minutes are booked until March. I'll check for cancellations."
+        cs: "Mých dvacet minut je obsazených do března. Podívám se, jestli se něco neuvolní."
+      joke:
+        en: "Fingerless gloves and a thermos. They're tougher than my whole department."
+        cs: "Rukavice bez prstů a termoska. Jsou odolnější než celé moje oddělení."
+      dry:
+        en: "Good. Write it down. Things written down get done."
+        cs: "Dobře. Zapiš si to. Co je napsané, to se udělá."
+  - npc:
+      en: "Review over. Overall rating: promising. That's my highest rating for a first quarter. Finish your tea, it's minus twelve outside."
+      cs: "Hodnocení skončilo. Celkově: slibné. To je moje nejvyšší známka za první čtvrtletí. Dopij čaj, venku je minus dvanáct."
+    replies:
+      flirt:
+        en: "Promising. I'll take it as a compliment."
+        cs: "Slibné. Beru to jako kompliment."
+      joke:
+        en: "When is the next quarter? I want a bonus."
+        cs: "Kdy je další čtvrtletí? Chci prémie."
+      dry:
+        en: "Thanks for the review. And the tea."
+        cs: "Díky za hodnocení. I za čaj."
+    reactions:
+      flirt:
+        en: "It was one. Don't let it go to your head."
+        cs: "Taky to kompliment je. Ať ti to nestoupne do hlavy."
+      joke:
+        en: "Next Thursday. Bonus is another pot of tea."
+        cs: "Příští čtvrtek. Prémie je další konvice čaje."
+      dry:
+        en: "You're welcome. Rematch Thursday, seven sharp."
+        cs: "Není zač. Odveta ve čtvrtek, v sedm přesně."

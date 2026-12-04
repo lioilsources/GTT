@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris has just beaten the player on a snowy boulevard bench and compares the game to reading a long winter novel.
+id: iris_minigame_lose_5
+character: iris
+context: minigame_lose
+city: moscow
+beats:
+  - npc:
+      en: "I won. Sorry. Not very sorry. I had the whole game planned since the third move, like knowing the ending of a book you've read twice."
+      cs: "Vyhrála jsem. Promiň. Ne moc promiň. Celou hru jsem měla naplánovanou od třetího tahu, jako konec knihy, kterou čteš podruhé."
+    replies:
+      flirt:
+        en: "You can spoil any ending for me. I'll still stay."
+        cs: "Můžeš mi prozradit jakýkoli konec. Stejně zůstanu."
+      joke:
+        en: "Spoilers! You can't spoil a game for me."
+        cs: "Spoilery! Hru mi prozrazovat nesmíš."
+      dry:
+        en: "Third move? That early?"
+        cs: "Od třetího tahu? Tak brzo?"
+    reactions:
+      flirt:
+        en: "Staying for a known ending. That's either very patient or very sweet."
+        cs: "Zůstat kvůli známému konci. To je buď hodně trpělivé, nebo hodně milé."
+      joke:
+        en: "Too late. It's already been spoiled. By me. Thoroughly."
+        cs: "Pozdě. Už je prozrazená. Mnou. Důkladně."
+      dry:
+        en: "Third move. You opened like the first page of a very predictable novel."
+        cs: "Od třetího. Otevření jako první stránka hodně předvídatelného románu."
+  - npc:
+      en: "Don't be sad. My fingers are frozen, the bench is frozen, my tea is frozen. Losing is the warmest thing that's happened to you today."
+      cs: "Nesmutni. Prsty mám zmrzlé, lavička je zmrzlá, čaj je zmrzlý. Prohra je ta nejteplejší věc, co tě dneska potkala."
+    replies:
+      flirt:
+        en: "No. Sitting next to you is."
+        cs: "Ne. Sedět vedle tebe je teplejší."
+      joke:
+        en: "Your tea is a popsicle. Congratulations on that too."
+        cs: "Tvůj čaj je nanuk. Gratuluju i k tomu."
+      dry:
+        en: "Fair. Let's get somewhere warm."
+        cs: "Fér. Pojďme někam do tepla."
+    reactions:
+      flirt:
+        en: "Oh. That's a better line than anything in my book. I'm stealing it."
+        cs: "Ach. To je lepší věta než cokoli v mé knize. Kradu si ji."
+      joke:
+        en: "A tea popsicle. A winter delicacy. Try it, I dare you."
+        cs: "Čajový nanuk. Zimní lahůdka. Ochutnej, jestli máš odvahu."
+      dry:
+        en: "Soon. One more minute. The snow on the boulevard looks like an unwritten page."
+        cs: "Hned. Ještě minutku. Sníh na bulváru vypadá jako nepopsaná stránka."
+  - npc:
+      en: "I learned on long winter evenings. My grandmother taught me at the dacha. No internet, one stove, endless games. She never once let me win."
+      cs: "Naučila jsem se to za dlouhých zimních večerů. Na chatě mě to učila babička. Žádný internet, jedna kamna, nekonečné partie. Nikdy mě nenechala vyhrát."
+    replies:
+      flirt:
+        en: "So I'm in good company. Losing to you, like your grandmother's rivals."
+        cs: "Takže jsem v dobré společnosti. Prohrávám s tebou jako soupeři tvojí babičky."
+      joke:
+        en: "Your grandmother sounds terrifying. I'd like to meet her."
+        cs: "Tvoje babička zní děsivě. Chci ji poznat."
+      dry:
+        en: "That explains the third move."
+        cs: "To vysvětluje ten třetí tah."
+    reactions:
+      flirt:
+        en: "Her rivals brought jam. Bring jam next time and I'll go easy on you."
+        cs: "Její soupeři nosili zavařeninu. Přines příště zavařeninu a budu na tebe hodná."
+      joke:
+        en: "Terrifying and kind. She'd feed you blini, then beat you. In that order."
+        cs: "Děsivá a laskavá. Nejdřív by tě nakrmila bliny, pak by tě porazila. V tomhle pořadí."
+      dry:
+        en: "It does. Her moves, my hands. I just add footnotes."
+        cs: "Ano. Její tahy, moje ruce. Já jen přidávám poznámky pod čarou."
+  - npc:
+      en: "Here's what I'd write in your margin: 'Brave in the middle. Rushed at the end.' It's not bad. Most stories are like that."
+      cs: "Na okraj bych ti napsala: „Odvážné uprostřed. Uspěchané na konci.“ Není to špatné. Takových příběhů je většina."
+    replies:
+      flirt:
+        en: "Write it on my hand instead."
+        cs: "Napiš mi to radši na ruku."
+      joke:
+        en: "Rushed at the end? I was cold!"
+        cs: "Uspěchané na konci? Byla mi zima!"
+      dry:
+        en: "Fair review. I'll slow down."
+        cs: "Férová recenze. Zpomalím."
+    reactions:
+      flirt:
+        en: "With a pencil in this cold? It'll be shaky. That makes it more personal."
+        cs: "Tužkou v téhle zimě? Bude to roztřesené. Tím je to osobnější."
+      joke:
+        en: "Everyone was cold. The pigeons were cold. The pigeons still played better."
+        cs: "Zima byla všem. Holubům taky. Holubi stejně hráli líp."
+      dry:
+        en: "Slow down at the end. It's where every good book takes its time."
+        cs: "Zpomal na konci. Tam si každá dobrá kniha dává na čas."
+  - npc:
+      en: "Rematch next week? Same bench. I'll bring a thermos that actually keeps things warm. And a book for when you're thinking too long."
+      cs: "Odveta příští týden? Stejná lavička. Přinesu termosku, která opravdu drží teplo. A knížku na chvíle, kdy budeš přemýšlet moc dlouho."
+    replies:
+      flirt:
+        en: "Bring the book. I'll think slowly on purpose."
+        cs: "Přines knížku. Budu přemýšlet schválně pomalu."
+      joke:
+        en: "Bring two books. I'm a deep thinker."
+        cs: "Přines dvě knížky. Přemýšlím do hloubky."
+      dry:
+        en: "Next week. Same bench. Deal."
+        cs: "Příští týden. Stejná lavička. Platí."
+    reactions:
+      flirt:
+        en: "Then I'll read slowly too. We'll see who finishes first."
+        cs: "Tak budu číst taky pomalu. Uvidíme, kdo skončí dřív."
+      joke:
+        en: "Two books and a thermos. It's going to be a long, happy game."
+        cs: "Dvě knížky a termoska. Bude to dlouhá, šťastná partie."
+      dry:
+        en: "Deal. I'll save the bench. Tuesday, after the snowplough."
+        cs: "Platí. Podržím lavičku. V úterý, až projede pluh."
