@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo at Meyhane Moda in Kadıköy explains Turkish coffee to the player. Nobody drives after drinking.
+id: theo_bar_3
+character: theo
+context: bar
+city: istanbul
+beats:
+  - npc:
+      en: "Meyhane Moda. Everyone here orders meze. I order Turkish coffee. At night. That's who I am."
+      cs: "Meyhane Moda. Všichni tady objednávají meze. Já si dám turecké kafe. V noci. Takový prostě jsem."
+    replies:
+      flirt:
+        en: "I like it when someone knows who they are."
+        cs: "Líbí se mi, když někdo ví, kdo je."
+      joke:
+        en: "Coffee at night. Very rebellious."
+        cs: "Kafe v noci. Hodně rebelské."
+      dry:
+        en: "One for me too. I'm driving anyway."
+        cs: "Jedno i pro mě. Stejně řídím."
+    reactions:
+      flirt:
+        en: "I know exactly who I am. It took a lot of coffee."
+        cs: "Přesně vím, kdo jsem. Stálo to spoustu kafe."
+      joke:
+        en: "Rebellious. Yes. I also sleep without a pillow."
+        cs: "Rebelské. Ano. Taky spím bez polštáře."
+      dry:
+        en: "Two coffees. Good. You get to watch a process."
+        cs: "Dvě kafe. Dobře. Uvidíš proces."
+  - npc:
+      en: "They make it in a small copper pot. Cold water, fine coffee, low flame. Slowly. If it boils, it's ruined. Like a conversation."
+      cs: "Vaří se v malé měděné džezvě. Studená voda, jemně mleté kafe, malý plamen. Pomalu. Když to přejde varem, je konec. Jako u rozhovoru."
+    replies:
+      flirt:
+        en: "Then let's keep this one on a low flame."
+        cs: "Tak tenhle rozhovor nechme na malém plameni."
+      joke:
+        en: "So the trick is to ignore it."
+        cs: "Takže trik je nevšímat si ho."
+      dry:
+        en: "Low flame. How long?"
+        cs: "Malý plamen. Jak dlouho?"
+    reactions:
+      flirt:
+        en: "Low flame. The correct setting. Noted."
+        cs: "Malý plamen. Správné nastavení. Beru na vědomí."
+      joke:
+        en: "No. You stare at it. Intensely. It knows."
+        cs: "Ne. Zíráš na něj. Intenzivně. Ono to ví."
+      dry:
+        en: "Until the foam rises. A few minutes. You can't rush it."
+        cs: "Dokud nevystoupá pěna. Pár minut. Nedá se to uspěchat."
+  - npc:
+      en: "The foam is everything. No foam, no respect. The waiter just looked at mine and nodded. I've waited three visits for that nod."
+      cs: "Pěna je všechno. Bez pěny žádný respekt. Číšník se zrovna podíval na tu mou a kývl. Na to kývnutí čekám tři návštěvy."
+    replies:
+      flirt:
+        en: "You get a nod from me as well."
+        cs: "Ode mě máš kývnutí taky."
+      joke:
+        en: "Frame the foam."
+        cs: "Tu pěnu si zarámuj."
+      dry:
+        en: "Nice foam. Thick."
+        cs: "Pěkná pěna. Hustá."
+    reactions:
+      flirt:
+        en: "Two nods in one night. I need to sit down. I am sitting down."
+        cs: "Dvě kývnutí za jeden večer. Musím si sednout. Vlastně sedím."
+      joke:
+        en: "I took a photo. On film. I'll know in two weeks."
+        cs: "Vyfotil jsem ji. Na film. Za dva týdny budu vědět."
+      dry:
+        en: "Thick. Yes. You have an eye for this."
+        cs: "Hustá. Ano. Máš na to oko."
+  - npc:
+      en: "Don't drink to the bottom. The grounds stay down there. Some people read them. All I ever read is 'don't drink the grounds'."
+      cs: "Nepij to do dna. Sedlina zůstává dole. Někdo z ní věští. Já z ní vždycky vyčtu jen „sedlinu nepij“."
+    replies:
+      flirt:
+        en: "What do mine say about us?"
+        cs: "Co z mé sedliny vyčteš o nás?"
+      joke:
+        en: "Mine says I'll order another coffee."
+        cs: "Moje říká, že si dám další kafe."
+      dry:
+        en: "Got it. Stop at the grounds."
+        cs: "Jasně. U sedliny přestat."
+    reactions:
+      flirt:
+        en: "It says a long drive and a second coffee. Could be worse."
+        cs: "Říká dlouhou cestu autem a druhé kafe. Mohlo by to být horší."
+      joke:
+        en: "Accurate prophecy. Statistically."
+        cs: "Přesné proroctví. Statisticky."
+      dry:
+        en: "Correct. Most people learn that with a mouthful of grit."
+        cs: "Správně. Většina lidí na to přijde se zrnky mezi zuby."
+  - npc:
+      en: "Okay. I'm taking the ferry back across. Çay on deck at night, very cinematic, nobody films it. Drive carefully up the Moda hill."
+      cs: "Dobře. Jedu zpátky přes vodu trajektem. Çay na palubě v noci, hodně filmové, nikdo to netočí. Do kopce na Modě jeď opatrně."
+    replies:
+      flirt:
+        en: "Save me a seat on the deck."
+        cs: "Drž mi místo na palubě."
+      joke:
+        en: "I'll film it. Vertical video."
+        cs: "Natočím to. Na výšku."
+      dry:
+        en: "Thanks for the coffee lesson. Night."
+        cs: "Díky za lekci kafe. Dobrou."
+    reactions:
+      flirt:
+        en: "Next time you're not driving. Deck, left side. Night."
+        cs: "Až příště nebudeš řídit. Paluba, levá strana. Dobrou."
+      joke:
+        en: "Vertical. I'll pretend I didn't hear that. Night."
+        cs: "Na výšku. Budu dělat, že jsem to neslyšel. Dobrou."
+      dry:
+        en: "Anytime. Same pot next week, if you want."
+        cs: "Rádo se stalo. Příští týden stejná džezva, jestli chceš."

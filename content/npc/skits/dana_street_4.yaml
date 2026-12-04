@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana on the Galata Bridge between the fishermen's rods, timing the Karaköy ferry to Kadıköy against her schedule.
+id: dana_street_4
+character: dana
+context: street
+city: istanbul
+beats:
+  - npc:
+      en: "Careful, there's a fishing line right by your ear. This bridge is half pavement, half rods. I'm timing the Karaköy ferry. Kadıköy at six, meeting at six thirty."
+      cs: "Pozor, máš u ucha vlasec. Tenhle most je napůl chodník a napůl pruty. Měřím vapur z Karaköy. V šest Kadıköy, v půl sedmé schůzka."
+    replies:
+      flirt:
+        en: "I'd risk the hook to stand next to you."
+        cs: "Kvůli místu vedle tebe ten háček riskuju."
+      joke:
+        en: "Maybe they'll catch your ferry for you."
+        cs: "Třeba ti ten vapur chytí oni."
+      dry:
+        en: "How long is the crossing?"
+        cs: "Jak dlouho trvá přeplavba?"
+    reactions:
+      flirt:
+        en: "Risk assessment noted. Step left anyway."
+        cs: "Analýzu rizik beru na vědomí. Stejně ukroč doleva."
+      joke:
+        en: "They've caught three sardines in ten minutes. A ferry is out of scope."
+        cs: "Za deset minut chytili tři sardinky. Vapur je mimo rozsah projektu."
+      dry:
+        en: "About twenty minutes. Twenty-five with the wind. That's my problem."
+        cs: "Asi dvacet minut. S větrem pětadvacet. A to je můj problém."
+  - npc:
+      en: "The wind off the sea keeps changing my numbers. And my hair. I can manage one of those."
+      cs: "Vítr od moře mi pořád mění čísla. A účes. Zvládnu jen jedno z toho."
+    replies:
+      flirt:
+        en: "The hair is doing fine without management."
+        cs: "Účes se má dobře i bez řízení."
+      joke:
+        en: "Put the wind on a performance plan."
+        cs: "Dej větru plán na zlepšení výkonu."
+      dry:
+        en: "Leave earlier. Five minutes of buffer."
+        cs: "Vyraz dřív. Pět minut rezerva."
+    reactions:
+      flirt:
+        en: "Nothing does fine without management. But thank you."
+        cs: "Bez řízení se nic nemá dobře. Ale děkuju."
+      joke:
+        en: "I tried. It doesn't attend meetings."
+        cs: "Zkoušela jsem to. Nechodí na porady."
+      dry:
+        en: "Buffer. Yes. The word I like most after 'done'."
+        cs: "Rezerva. Ano. Moje nejoblíbenější slovo hned po „hotovo“."
+  - npc:
+      en: "A gull just stole a simit from the man next to us. Straight from his hand. Zero hesitation. I respect that."
+      cs: "Racek právě sebral simit pánovi vedle nás. Přímo z ruky. Bez zaváhání. To respektuju."
+    replies:
+      flirt:
+        en: "You'd make a good gull. Decisive."
+        cs: "Z tebe by byl dobrý racek. Rozhodný."
+      joke:
+        en: "Hire him. He closes deals."
+        cs: "Najmi ho. Ten uzavírá obchody."
+      dry:
+        en: "Hold yours tight. They're bold here."
+        cs: "Ten svůj drž pevně. Jsou tu drzí."
+    reactions:
+      flirt:
+        en: "Decisive, yes. The screaming, no."
+        cs: "Rozhodná ano. To ječení ne."
+      joke:
+        en: "He'd want benefits. Bread benefits. No."
+        cs: "Chtěl by benefity. Pečivové. Ne."
+      dry:
+        en: "I'm holding mine like a contract. Two hands."
+        cs: "Ten svůj držím jako smlouvu. Oběma rukama."
+  - npc:
+      en: "The ferry's in. Ropes on, people off. Four minutes to board. I could walk slowly for once. Strange feeling."
+      cs: "Vapur přistál. Lana uvázaná, lidi vystupují. Čtyři minuty na nástup. Pro jednou bych mohla jít pomalu. Divný pocit."
+    replies:
+      flirt:
+        en: "Walk slowly with me to the pier."
+        cs: "Pojď se mnou pomalu k molu."
+      joke:
+        en: "Slowly? Is that allowed in your calendar?"
+        cs: "Pomalu? Smí se to v tvém kalendáři?"
+      dry:
+        en: "Enjoy it. Sit on the open deck."
+        cs: "Užij si to. Sedni si na otevřenou palubu."
+    reactions:
+      flirt:
+        en: "To the pier. Not one step further. Fine."
+        cs: "K molu. Ani o krok dál. Dobře."
+      joke:
+        en: "It's blocked out as 'transit'. Transit can be slow. Technically."
+        cs: "Mám to v kalendáři jako „přesun“. Přesun může být pomalý. Technicky."
+      dry:
+        en: "Open deck. With çay. That's actually a plan."
+        cs: "Otevřená paluba. S čajem. To je vlastně plán."
+  - npc:
+      en: "Kadıköy at six oh two. Two minutes late, and somehow I don't mind. Thanks for the company. Mind the rods on your way back."
+      cs: "Kadıköy v šest nula dva. Dvě minuty zpoždění a mně to nějak nevadí. Díky za společnost. Cestou zpátky pozor na pruty."
+    replies:
+      flirt:
+        en: "Save me a seat next time."
+        cs: "Příště mi drž místo."
+      joke:
+        en: "Watch out for gulls on board."
+        cs: "Na palubě pozor na racky."
+      dry:
+        en: "Good luck at six thirty."
+        cs: "Hodně štěstí v půl sedmé."
+    reactions:
+      flirt:
+        en: "Next time is a big commitment. I'll pencil it in. Bye."
+        cs: "Příště je velký závazek. Zapíšu si to tužkou. Ahoj."
+      joke:
+        en: "My simit is in my bag. Zipped. Bye."
+        cs: "Simit mám v tašce. Na zip. Ahoj."
+      dry:
+        en: "Thank you. I'll be early. Obviously."
+        cs: "Děkuju. Budu tam dřív. Samozřejmě."
