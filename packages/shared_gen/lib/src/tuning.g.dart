@@ -108,6 +108,7 @@ class Tuning {
         photo = TuningPhoto._(r.sub('photo')),
         booths = TuningBooths._(r.sub('booths')),
         style = TuningStyle._(r.sub('style')),
+        surface = TuningSurface._(r.sub('surface')),
         police = TuningPolice._(r.sub('police')),
         economy = TuningEconomy._(r.sub('economy')),
         loop = TuningLoop._(r.sub('loop')),
@@ -245,6 +246,9 @@ class Tuning {
   /// city skins (specs/style.md); colours in design/tokens.json color.city
   final TuningStyle style;
 
+  /// surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/
+  final TuningSurface surface;
+
   final TuningPolice police;
 
   /// Economy (specs/economy.md): cash for a loop result, tow fee. The drive part of the reward uses
@@ -322,6 +326,7 @@ class Tuning {
         'photo': photo.toJson(),
         'booths': booths.toJson(),
         'style': style.toJson(),
+        'surface': surface.toJson(),
         'police': police.toJson(),
         'economy': economy.toJson(),
         'loop': loop.toJson(),
@@ -5640,6 +5645,235 @@ class TuningStyleCrosswalks {
         'moscow': moscow,
         'istanbul': istanbul,
       };
+}
+
+/// surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/
+class TuningSurface {
+  TuningSurface._(_R r)
+      : enabled = r.b('enabled'),
+        cities = TuningSurfaceCities._(r.sub('cities')),
+        intensity = TuningSurfaceIntensity._(r.sub('intensity')),
+        nightScale = r.d('night_scale'),
+        roadTileM = TuningSurfaceRoadTileM._(r.sub('road_tile_m')),
+        sidewalkTileM = TuningSurfaceSidewalkTileM._(r.sub('sidewalk_tile_m')),
+        roofTileM = TuningSurfaceRoofTileM._(r.sub('roof_tile_m')),
+        fadeStartM = r.d('fade_start_m'),
+        fadeEndM = r.d('fade_end_m'),
+        sizePx = r.i('size_px');
+
+  /// debug switch; off = the plain colours of v2
+  bool enabled;
+
+  final TuningSurfaceCities cities;
+
+  /// colour × (1 − k × (1 − detail))
+  final TuningSurfaceIntensity intensity;
+
+  /// k × this at night
+  double nightScale;
+
+  /// one texture tile in metres
+  final TuningSurfaceRoadTileM roadTileM;
+
+  final TuningSurfaceSidewalkTileM sidewalkTileM;
+
+  final TuningSurfaceRoofTileM roofTileM;
+
+  /// 3D views: detail fades out with the distance from the eye
+  double fadeStartM;
+
+  double fadeEndM;
+
+  /// detail map size; 256 on weak devices
+  int sizePx;
+
+  Map<String, Object> toJson() => {
+        'enabled': enabled,
+        'cities': cities.toJson(),
+        'intensity': intensity.toJson(),
+        'night_scale': nightScale,
+        'road_tile_m': roadTileM.toJson(),
+        'sidewalk_tile_m': sidewalkTileM.toJson(),
+        'roof_tile_m': roofTileM.toJson(),
+        'fade_start_m': fadeStartM,
+        'fade_end_m': fadeEndM,
+        'size_px': sizePx,
+      };
+}
+
+class TuningSurfaceCities {
+  TuningSurfaceCities._(_R r)
+      : nyc = r.b('nyc'),
+        prague = r.b('prague'),
+        tokyo = r.b('tokyo'),
+        moscow = r.b('moscow'),
+        istanbul = r.b('istanbul');
+
+  bool nyc;
+
+  bool prague;
+
+  bool tokyo;
+
+  bool moscow;
+
+  bool istanbul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+      };
+}
+
+/// colour × (1 − k × (1 − detail))
+class TuningSurfaceIntensity {
+  TuningSurfaceIntensity._(_R r)
+      : road = r.d('road'),
+        sidewalk = r.d('sidewalk'),
+        roof = r.d('roof');
+
+  double road;
+
+  double sidewalk;
+
+  double roof;
+
+  Map<String, Object> toJson() => {
+        'road': road,
+        'sidewalk': sidewalk,
+        'roof': roof,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'road' => road,
+        'sidewalk' => sidewalk,
+        'roof' => roof,
+        _ => null,
+      };
+
+  static const keys = ['road', 'sidewalk', 'roof'];
+}
+
+/// one texture tile in metres
+class TuningSurfaceRoadTileM {
+  TuningSurfaceRoadTileM._(_R r)
+      : nyc = r.d('nyc'),
+        prague = r.d('prague'),
+        tokyo = r.d('tokyo'),
+        moscow = r.d('moscow'),
+        istanbul = r.d('istanbul');
+
+  double nyc;
+
+  double prague;
+
+  double tokyo;
+
+  double moscow;
+
+  double istanbul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'nyc' => nyc,
+        'prague' => prague,
+        'tokyo' => tokyo,
+        'moscow' => moscow,
+        'istanbul' => istanbul,
+        _ => null,
+      };
+
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul'];
+}
+
+class TuningSurfaceSidewalkTileM {
+  TuningSurfaceSidewalkTileM._(_R r)
+      : nyc = r.d('nyc'),
+        prague = r.d('prague'),
+        tokyo = r.d('tokyo'),
+        moscow = r.d('moscow'),
+        istanbul = r.d('istanbul');
+
+  double nyc;
+
+  double prague;
+
+  double tokyo;
+
+  double moscow;
+
+  double istanbul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'nyc' => nyc,
+        'prague' => prague,
+        'tokyo' => tokyo,
+        'moscow' => moscow,
+        'istanbul' => istanbul,
+        _ => null,
+      };
+
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul'];
+}
+
+class TuningSurfaceRoofTileM {
+  TuningSurfaceRoofTileM._(_R r)
+      : nyc = r.d('nyc'),
+        prague = r.d('prague'),
+        tokyo = r.d('tokyo'),
+        moscow = r.d('moscow'),
+        istanbul = r.d('istanbul');
+
+  double nyc;
+
+  double prague;
+
+  double tokyo;
+
+  double moscow;
+
+  double istanbul;
+
+  Map<String, Object> toJson() => {
+        'nyc': nyc,
+        'prague': prague,
+        'tokyo': tokyo,
+        'moscow': moscow,
+        'istanbul': istanbul,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'nyc' => nyc,
+        'prague' => prague,
+        'tokyo' => tokyo,
+        'moscow' => moscow,
+        'istanbul' => istanbul,
+        _ => null,
+      };
+
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul'];
 }
 
 class TuningPolice {
