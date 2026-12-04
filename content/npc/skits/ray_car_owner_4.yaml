@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray finds the player in his parked cab at the Kursky Station Taxi Rank; he has a fare at Komsomolskaya Square and explains his theory of the city's rings on the way.
+id: ray_car_owner_4
+character: ray
+context: car_owner
+city: moscow
+beats:
+  - npc:
+      en: "Good evening. You're in my cab. The heater is on, I see. I left it on for me. It doesn't know the difference, but I do."
+      cs: "Dobrý večer. Sedíš v mém taxíku. Topení jede, vidím. Nechal jsem ho zapnuté pro sebe. Ono rozdíl nepozná, ale já ano."
+    replies:
+      flirt:
+        en: "It's cosy. Like you planned it for me."
+        cs: "Je tu útulno. Jako by to bylo nachystané pro mě."
+      joke:
+        en: "The heater invited me in. Blame the heater."
+        cs: "Topení mě pozvalo dál. Viň topení."
+      dry:
+        en: "Sorry. I'll move to the passenger seat."
+        cs: "Promiň. Přesednu si na místo spolujezdce."
+    reactions:
+      flirt:
+        en: "Nobody plans anything for me. Except my wife. And she plans soup."
+        cs: "Pro mě nikdo nic nechystá. Kromě manželky. A ta chystá polévku."
+      joke:
+        en: "Ha! The heater is too friendly. I've told it many times."
+        cs: "Cha! Topení je moc přátelské. Už jsem mu to mnohokrát říkal."
+      dry:
+        en: "Good. The passenger seat is the thinking seat. Sit and think."
+        cs: "Dobře. Místo spolujezdce je místo na přemýšlení. Sedni a přemýšlej."
+  - npc:
+      en: "Now, I have a fare at Komsomolskaya Square. Three railway stations on one square. People come from everywhere with big suitcases and small patience."
+      cs: "No a já mám zákazníka na Komsomolském náměstí. Tři nádraží na jednom náměstí. Lidi přijíždějí odevšad s velkými kufry a malou trpělivostí."
+    replies:
+      flirt:
+        en: "Can I come along? I'm good company."
+        cs: "Můžu jet s tebou? Jsem dobrá společnost."
+      joke:
+        en: "Three stations. Do the trains argue?"
+        cs: "Tři nádraží. Hádají se vlaky?"
+      dry:
+        en: "Is it far from here?"
+        cs: "Je to odsud daleko?"
+    reactions:
+      flirt:
+        en: "Good company in the back seat. Not the front one. That one's mine."
+        cs: "Dobrá společnost na zadním sedadle. Ne na předním. To je moje."
+      joke:
+        en: "Every morning. Loudly. The porters take sides."
+        cs: "Každé ráno. Nahlas. Nosiči si vybírají strany."
+      dry:
+        en: "Close. On paper. In this traffic, nothing is close."
+        cs: "Kousek. Na papíře. V tomhle provozu nic není kousek."
+  - npc:
+      en: "My theory? This city is a tree cut in half. Rings inside rings: the Boulevard Ring, the Garden Ring, more rings. You pick one and suffer on it."
+      cs: "Moje teorie? Tohle město je přeříznutý strom. Letokruhy v letokruzích: Bulvární okruh, Sadový okruh, další okruhy. Vybereš si jeden a na něm trpíš."
+    replies:
+      flirt:
+        en: "Which ring is yours, Ray?"
+        cs: "Který okruh je tvůj, Rayi?"
+      joke:
+        en: "So the traffic jam is the sap."
+        cs: "Takže zácpa je míza."
+      dry:
+        en: "Which ring is fastest tonight?"
+        cs: "Který okruh je dnes večer nejrychlejší?"
+    reactions:
+      flirt:
+        en: "The Garden Ring. Thirty years. We're married too, in a way. Don't tell my wife."
+        cs: "Sadový. Třicet let. Svým způsobem jsme taky manželé. Neříkej to ženě."
+      joke:
+        en: "Ha! Sticky and slow. Exactly. You understand trees."
+        cs: "Cha! Lepkavá a pomalá. Přesně. Rozumíš stromům."
+      dry:
+        en: "None. The fastest is the one you're not on. That's the rule."
+        cs: "Žádný. Nejrychlejší je vždycky ten, na kterém nejsi. To je pravidlo."
+  - npc:
+      en: "Look at this snow. In this city the snow never stops, it only takes breaks. The ploughs go out at night like an army."
+      cs: "Podívej na ten sníh. Tady sníh nikdy nepřestane, jen si dává pauzy. Pluhy vyjíždějí v noci jako armáda."
+    replies:
+      flirt:
+        en: "Snow, a warm cab and a philosopher. Not bad."
+        cs: "Sníh, teplý taxík a filozof. Není to špatné."
+      joke:
+        en: "Do the ploughs have a general?"
+        cs: "Mají pluhy svého generála?"
+      dry:
+        en: "Winter tyres, I hope."
+        cs: "Doufám, že máš zimní pneumatiky."
+    reactions:
+      flirt:
+        en: "A philosopher with a fare waiting. Philosophy doesn't pay the rent."
+        cs: "Filozof, na kterého čeká zákazník. Filozofie nájem nezaplatí."
+      joke:
+        en: "The general is the snow. The ploughs just follow orders. Ha!"
+        cs: "Generál je sníh. Pluhy jen plní rozkazy. Cha!"
+      dry:
+        en: "Studded. Changed in October. Like every year, like a ritual."
+        cs: "S hroty. Přezuté v říjnu. Jako každý rok, jako rituál."
+  - npc:
+      en: "Now. I take the wheel, you take the back seat, we go pick up the suitcases. I'll drop you wherever on the way. Free. For the warm seat."
+      cs: "Takže. Já za volant, ty dozadu a jedeme pro ty kufry. Cestou tě vyhodím, kde budeš chtít. Zdarma. Za vyhřáté sedadlo."
+    replies:
+      flirt:
+        en: "Free ride with you? Best deal in town."
+        cs: "Svezení s tebou zdarma? Nejlepší nabídka ve městě."
+      joke:
+        en: "Can I help carry the patience?"
+        cs: "Můžu pomoct nést tu trpělivost?"
+      dry:
+        en: "Deal. Thanks, Ray."
+        cs: "Platí. Díky, Rayi."
+    reactions:
+      flirt:
+        en: "Best deal, worst traffic. Buckle up. And no more borrowing cabs."
+        cs: "Nejlepší nabídka, nejhorší provoz. Zapni se. A už si žádné taxíky nepůjčuj."
+      joke:
+        en: "Patience is the heaviest bag. Ha! You'll learn. Get in."
+        cs: "Trpělivost je nejtěžší zavazadlo. Cha! Naučíš se. Nastup."
+      dry:
+        en: "Good. Back seat. Think about rings. We'll be there in, say, forty minutes."
+        cs: "Dobře. Dozadu. Přemýšlej o okruzích. Budeme tam tak za čtyřicet minut."

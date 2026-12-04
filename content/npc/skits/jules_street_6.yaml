@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules busks on Old Arbat in light snow; someone has just dropped a warm pirozhok into his guitar case instead of coins.
+id: jules_street_6
+character: jules
+context: street
+city: moscow
+beats:
+  - npc:
+      en: "Look in my case. Coins, two buttons, and a pirozhok. Still warm. Somebody paid me in pastry. Best review I've ever had."
+      cs: "Mrkni do pouzdra. Mince, dva knoflíky a pirožek. Ještě teplý. Někdo mi zaplatil pečivem. Nejlepší recenze, co jsem kdy dostal."
+    replies:
+      flirt:
+        en: "What do I have to drop in for a song?"
+        cs: "Co ti tam musím hodit za písničku?"
+      joke:
+        en: "Two buttons. Someone paid in coat."
+        cs: "Dva knoflíky. Někdo platil kabátem."
+      dry:
+        en: "Pastry is real currency here."
+        cs: "Pečivo je tady skutečná měna."
+    reactions:
+      flirt:
+        en: "A smile is enough. A pirozhok gets you an encore."
+        cs: "Stačí úsměv. Za pirožek je přídavek."
+      joke:
+        en: "Somewhere on Arbat a guy's coat is flapping open. Because of me."
+        cs: "Někde na Arbatu teď někomu vlaje rozepnutý kabát. Kvůli mně."
+      dry:
+        en: "Real and edible. Better than coins in this weather."
+        cs: "Skutečná a jedlá. V tomhle počasí lepší než mince."
+  - npc:
+      en: "Arbat is great for busking. Wide street, no cars, people walking slowly because of the ice. Slow walkers are my whole audience."
+      cs: "Arbat je na hraní na ulici skvělý. Široká ulice, žádná auta, lidi chodí pomalu kvůli ledu. Pomalí chodci jsou celé moje publikum."
+    replies:
+      flirt:
+        en: "I'll walk slowly past you all day."
+        cs: "Budu kolem tebe chodit pomalu celý den."
+      joke:
+        en: "So the ice is your manager."
+        cs: "Takže led je tvůj manažer."
+      dry:
+        en: "Good spot. Lots of people."
+        cs: "Dobré místo. Spousta lidí."
+    reactions:
+      flirt:
+        en: "All day? I'll have to learn more songs. I know nine."
+        cs: "Celý den? To se budu muset naučit víc písniček. Umím devět."
+      joke:
+        en: "Best manager I've had. Takes no cut. Breaks a few ankles."
+        cs: "Nejlepší manažer, co jsem měl. Nebere provizi. Občas zlomí kotník."
+      dry:
+        en: "And the painters on the corner lend me their heater sometimes."
+        cs: "A malíři na rohu mi občas půjčí topení."
+  - npc:
+      en: "Snow on the strings changes the sound. Everything gets softer. It's like the city put a blanket over the guitar."
+      cs: "Sníh na strunách mění zvuk. Všechno je měkčí. Jako by město přes kytaru přehodilo deku."
+    replies:
+      flirt:
+        en: "It suits you. Soft songs, snowy hair."
+        cs: "Sluší ti to. Měkké písničky, zasněžené vlasy."
+      joke:
+        en: "Play heavy metal. See if the snow melts."
+        cs: "Zahraj heavy metal. Uvidíme, jestli sníh roztaje."
+      dry:
+        en: "Doesn't it go out of tune?"
+        cs: "Nerozladí se?"
+    reactions:
+      flirt:
+        en: "Snowy hair. Great. Now I'm going to look in every shop window."
+        cs: "Zasněžené vlasy. Super. Teď se budu prohlížet v každé výloze."
+      joke:
+        en: "Tried it. The snow won. Metal is a summer genre here."
+        cs: "Zkoušel jsem to. Sníh vyhrál. Metal je tady letní žánr."
+      dry:
+        en: "Every three songs. I tune with my teeth chattering. Built-in metronome."
+        cs: "Každé tři písničky. Ladím za drkotání zubů. Vestavěný metronom."
+  - npc:
+      en: "Request time. I take requests from anyone who stops longer than one song. That's you. What do you want?"
+      cs: "Čas na přání. Plním přání každému, kdo se zastaví déle než na jednu písničku. To jsi ty. Co chceš?"
+    replies:
+      flirt:
+        en: "Something you'd play only for me."
+        cs: "Něco, co hraješ jen pro mě."
+      joke:
+        en: "The pirozhok song. You must have written one by now."
+        cs: "Písničku o pirožku. Určitě už nějakou máš."
+      dry:
+        en: "Something warm. It's cold."
+        cs: "Něco hřejivého. Je zima."
+    reactions:
+      flirt:
+        en: "Only for you. Okay. It's new. I'm writing it now. It's slightly out of tune. Like me."
+        cs: "Jen pro tebe. Dobře. Je nová. Právě ji píšu. Je trochu rozladěná. Jako já."
+      joke:
+        en: "'Warm in my case.' Three chords, one pastry. A future classic."
+        cs: "„Teplý v pouzdře.“ Tři akordy, jeden pirožek. Budoucí klasika."
+      dry:
+        en: "Something warm. A lullaby in a major key. Everybody slows down for that one."
+        cs: "Něco hřejivého. Ukolébavka v duru. U té zpomalí každý."
+  - npc:
+      en: "Thanks for staying. I'm packing up before my fingers quit. Here, take half the pirozhok. You earned it more than the button guy."
+      cs: "Díky, že zůstáváš. Balím, než mi prsty vypoví službu. Tu máš, půlka pirožku. Zasloužíš si ji víc než ten s knoflíky."
+    replies:
+      flirt:
+        en: "Half a pirozhok with you. Best dinner on Arbat."
+        cs: "Půlka pirožku s tebou. Nejlepší večeře na Arbatu."
+      joke:
+        en: "Do I have to give you a button now?"
+        cs: "Musím ti teď dát knoflík?"
+      dry:
+        en: "Thanks. Good set, Jules."
+        cs: "Díky. Dobrý set, Julesi."
+    reactions:
+      flirt:
+        en: "Best dinner, worst table. Same time tomorrow? I'll bring the other half of the song."
+        cs: "Nejlepší večeře, nejhorší stůl. Zítra ve stejnou dobu? Přinesu druhou půlku písničky."
+      joke:
+        en: "Keep your buttons. You'll need them. It's minus eight."
+        cs: "Knoflíky si nech. Budeš je potřebovat. Je minus osm."
+      dry:
+        en: "Thanks. Get home warm. Watch the ice by the metro."
+        cs: "Díky. Dojeď domů v teple. U metra pozor na led."

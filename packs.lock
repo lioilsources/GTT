@@ -25,8 +25,8 @@ packs:
         sha256: 8a8b3c940ff0f8abf47b130db38e81bdb9e6ae5f84c29f9501de673681d6e94f
         overture_release: 2026-11-18.0
     tokyo:
-        version: e9d119a89a37
-        tag: pack-tokyo-e9d119a89a37
-        asset: tokyo-e9d119a89a37.tar.gz
-        sha256: e9d119a89a37898bbc58975742fd8301452afaa59526cad716971523ee411a48
+        version: abb963a8320e
+        tag: pack-tokyo-abb963a8320e
+        asset: tokyo-abb963a8320e.tar.gz
+        sha256: abb963a8320ef2b829b3c42783b7d097f59ac28538f2454201caf85c33359892
         overture_release: 2026-11-18.0

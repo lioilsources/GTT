@@ -49,3 +49,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Regenerate progress (metro progress)"
           git push origin HEAD:main
+      # L-S2: the generated blocks on main are current (README status, PROGRESS.md, verify.md).
+      - name: Check
+        run: run/bin/metro progress --check

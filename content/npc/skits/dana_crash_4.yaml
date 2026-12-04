@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). The player slides into Dana's car on a snowy Garden Ring slip road; she handles it like an incident report. Nobody hurt.
+id: dana_crash_4
+character: dana
+context: crash
+city: moscow
+beats:
+  - npc:
+      en: "Stop. Breathe. Are you hurt? No? Good. Then we do this properly. It's snowing, so we do it properly and fast."
+      cs: "Stůj. Dýchej. Nic ti není? Ne? Dobře. Tak to uděláme pořádně. Sněží, takže pořádně a rychle."
+    replies:
+      flirt:
+        en: "I'm fine. Better now that you're checking on me."
+        cs: "Jsem v pořádku. Teď, když se o mě staráš, ještě líp."
+      joke:
+        en: "The snow did it. I'm just the getaway driver."
+        cs: "To ten sníh. Já jen řídím únikové auto."
+      dry:
+        en: "Not hurt. I braked, the car didn't."
+        cs: "Nic mi není. Noha na brzdě, auto si jelo dál."
+    reactions:
+      flirt:
+        en: "I'm checking on everyone. It's a checklist, not a compliment."
+        cs: "Kontroluju všechny. Je to checklist, ne kompliment."
+      joke:
+        en: "The snow doesn't have insurance. You do. Hopefully."
+        cs: "Sníh pojistku nemá. Ty snad ano."
+      dry:
+        en: "That's the Ring in December. The car always has its own opinion."
+        cs: "Tak to je Okruh v prosinci. Auto má vždycky vlastní názor."
+  - npc:
+      en: "Hazards on. Photos: both cars, the bumper, the road sign, the slush. Especially the slush. It's evidence."
+      cs: "Výstražná světla. Fotky: obě auta, nárazník, dopravní značka, břečka. Hlavně břečka. Je to důkaz."
+    replies:
+      flirt:
+        en: "Want one of me as well? For the file?"
+        cs: "Chceš i jednu fotku mě? Do spisu?"
+      joke:
+        en: "The slush is guilty. Look at its face."
+        cs: "Břečka je vinná. Podívej se jí do tváře."
+      dry:
+        en: "Four photos. Done."
+        cs: "Čtyři fotky. Hotovo."
+    reactions:
+      flirt:
+        en: "The file is about the cars. You're a footnote. A tidy one."
+        cs: "Spis je o autech. Ty jsi poznámka pod čarou. Úhledná."
+      joke:
+        en: "It has no face. That's what makes it dangerous."
+        cs: "Nemá tvář. Proto je nebezpečná."
+      dry:
+        en: "Fast and complete. I'd hire you."
+        cs: "Rychle a kompletně. Vzala bych tě do týmu."
+  - npc:
+      en: "Small scratch, one cracked light. My car has seen worse. Mostly from people who park by ear in our courtyard."
+      cs: "Malý škrábanec, jedno prasklé světlo. Moje auto zažilo horší. Hlavně od lidí, co u nás ve dvoře parkují podle sluchu."
+    replies:
+      flirt:
+        en: "Then I'm not the worst thing that's happened to it. Good."
+        cs: "Takže nejsem to nejhorší, co ho potkalo. To je dobře."
+      joke:
+        en: "Parking by ear. Is there a choir?"
+        cs: "Parkování podle sluchu. Zpívá u toho sbor?"
+      dry:
+        en: "I'll cover the light. Send me the bill."
+        cs: "Světlo zaplatím. Pošli mi účet."
+    reactions:
+      flirt:
+        en: "Not the worst. Top five, though. Don't aim for the top three."
+        cs: "Ne nejhorší. Ale první pětka to je. Na první trojku nemiř."
+      joke:
+        en: "A choir of car alarms. Every morning at seven."
+        cs: "Sbor autoalarmů. Každé ráno v sedm."
+      dry:
+        en: "I'll send it tonight. Itemised. I always itemise."
+        cs: "Pošlu ho dnes večer. Položkově. Vždycky položkově."
+  - npc:
+      en: "Form signed. Now move your car to the right, slowly. The plough is coming, and the plough doesn't negotiate."
+      cs: "Formulář podepsaný. Teď popojeď doprava, pomalu. Jede pluh a pluh nevyjednává."
+    replies:
+      flirt:
+        en: "I'd negotiate with you any time."
+        cs: "S tebou vyjednávám kdykoli."
+      joke:
+        en: "The plough is the real boss of this city."
+        cs: "Pluh je skutečný šéf tohohle města."
+      dry:
+        en: "Moving. Hazards still on."
+        cs: "Popojíždím. Výstražná pořád svítí."
+    reactions:
+      flirt:
+        en: "I'd win. I always win negotiations. Move the car."
+        cs: "Vyhrála bych. Vyjednávání vyhrávám vždycky. Popojeď."
+      joke:
+        en: "From November to March, yes. I just run the rest of the year."
+        cs: "Od listopadu do března ano. Zbytek roku řídím já."
+      dry:
+        en: "Good. Slow and visible. That's how you survive winter here."
+        cs: "Dobře. Pomalu a viditelně. Tak se tady přežívá zima."
+  - npc:
+      en: "Done in eleven minutes. Nobody shouted, nobody slipped. Change your tyres if they're not winter ones. That's not advice, it's a deadline."
+      cs: "Hotovo za jedenáct minut. Nikdo nekřičel, nikdo neuklouzl. Jestli nemáš zimní pneumatiky, přezuj. To není rada, to je termín."
+    replies:
+      flirt:
+        en: "Will you check on me after the deadline?"
+        cs: "Zkontroluješ mě po termínu?"
+      joke:
+        en: "Can I get an extension? Until spring?"
+        cs: "Dostanu prodloužení? Do jara?"
+      dry:
+        en: "Winter tyres. Tomorrow. Thanks, Dana."
+        cs: "Zimní pneumatiky. Zítra. Díky, Dano."
+    reactions:
+      flirt:
+        en: "I'll put a reminder in my calendar. That's as romantic as I get."
+        cs: "Dám si to do kalendáře jako připomínku. Romantičtější už nebudu."
+      joke:
+        en: "No extensions. Spring here arrives in May, if it feels like it."
+        cs: "Žádné prodloužení. Jaro tady přijde v květnu, když bude mít náladu."
+      dry:
+        en: "Tomorrow is acceptable. Drive safe."
+        cs: "Zítra je přijatelné. Jezdi opatrně."

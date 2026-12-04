@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris sits by the frozen Patriarch's Ponds in the early dark, inventing backstories for the skaters on the ice.
+id: iris_street_6
+character: iris
+context: street
+city: moscow
+beats:
+  - npc:
+      en: "Shh, sit. I'm playing a game. Every skater on the pond gets a backstory. That man in the red hat? Retired lighthouse keeper. Very far from the sea."
+      cs: "Pst, sedni si. Hraju hru. Každý bruslař na rybníku dostane svůj příběh. Ten pán v červené čepici? Vysloužilý strážce majáku. Hodně daleko od moře."
+    replies:
+      flirt:
+        en: "And what's my backstory?"
+        cs: "A jaký příběh mám já?"
+      joke:
+        en: "The lady with the thermos is a spy. Obviously."
+        cs: "Ta paní s termoskou je špionka. To je jasné."
+      dry:
+        en: "Lighthouse keeper. He does skate in circles."
+        cs: "Strážce majáku. Jezdí do kolečka, to sedí."
+    reactions:
+      flirt:
+        en: "Yours I'm still writing. Too many good options. Sit closer, I need details."
+        cs: "Tvůj ještě píšu. Moc dobrých možností. Sedni si blíž, potřebuju detaily."
+      joke:
+        en: "No, no. She's a retired opera singer. The thermos holds her voice."
+        cs: "Ne, ne. Je to operní pěvkyně ve výslužbě. V termosce má schovaný hlas."
+      dry:
+        en: "See? You noticed. Circles, like a beam of light."
+        cs: "Vidíš? Všímáš si. Kolečka, jako paprsek světla."
+  - npc:
+      en: "It's four o'clock and already dark. In winter the city switches on its lamps early. I love it. Everything looks like an illustration."
+      cs: "Jsou čtyři a už je tma. V zimě město rozsvěcí lampy brzy. Miluju to. Všechno vypadá jako ilustrace."
+    replies:
+      flirt:
+        en: "You fit in the illustration. On the cover."
+        cs: "Do té ilustrace zapadáš. Na obálku."
+      joke:
+        en: "Four o'clock darkness. My bedtime starts at five."
+        cs: "Tma ve čtyři. Já pak chodím spát v pět."
+      dry:
+        en: "Short days. Long evenings."
+        cs: "Krátké dny. Dlouhé večery."
+    reactions:
+      flirt:
+        en: "On the cover? With my red nose and three scarves? Bold design choice."
+        cs: "Na obálku? S červeným nosem a třemi šálami? Odvážné grafické rozhodnutí."
+      joke:
+        en: "Then you'd miss the best part. The evening is the whole book."
+        cs: "Pak ti uteče to nejlepší. Večer je celá kniha."
+      dry:
+        en: "Long evenings. Perfect for reading. And sitting by ponds, apparently."
+        cs: "Dlouhé večery. Ideální na čtení. A na sezení u rybníků, jak je vidět."
+  - npc:
+      en: "My hands are freezing. I left one mitten in the library. It's probably reading something better than I am."
+      cs: "Mrznou mi ruce. Jeden palčák jsem nechala v knihovně. Nejspíš teď čte něco lepšího než já."
+    replies:
+      flirt:
+        en: "Take my hand. It's warm."
+        cs: "Vezmi mě za ruku. Je teplá."
+      joke:
+        en: "The mitten is probably in the poetry section."
+        cs: "Palčák bude nejspíš v oddělení poezie."
+      dry:
+        en: "Take my spare glove."
+        cs: "Vezmi si moji náhradní rukavici."
+    reactions:
+      flirt:
+        en: "Oh. Warm hand. That's not in any book I've read. That's a good sign."
+        cs: "Ach. Teplá ruka. To nebylo v žádné knize, co jsem četla. To je dobré znamení."
+      joke:
+        en: "Poetry. Of course. It always was the romantic one."
+        cs: "Poezie. No jasně. Vždycky byl ten romantický."
+      dry:
+        en: "Thank you. It's huge on me. I look like I'm holding a bear paw."
+        cs: "Děkuju. Je mi obrovská. Vypadám, jako bych držela medvědí tlapu."
+  - npc:
+      en: "Okay, I've decided your backstory. You're a traveller who drives around big cities looking for a story worth staying for. Close?"
+      cs: "Dobře, mám tvůj příběh. Projíždíš velká města a hledáš příběh, kvůli kterému stojí za to zůstat. Blízko?"
+    replies:
+      flirt:
+        en: "Very close. Maybe I just found one."
+        cs: "Hodně blízko. Možná ho právě nacházím."
+      joke:
+        en: "Wrong. I'm a retired lighthouse keeper. In disguise."
+        cs: "Vedle. Jsem strážce majáku ve výslužbě. V přestrojení."
+      dry:
+        en: "Close enough. I like driving."
+        cs: "Dost blízko. Baví mě řídit."
+    reactions:
+      flirt:
+        en: "Careful. I'll write that down, and then it's true forever."
+        cs: "Opatrně. Zapíšu si to a pak to bude pravda navždycky."
+      joke:
+        en: "That explains the circles. I knew something was off."
+        cs: "To vysvětluje ta kolečka. Věděla jsem, že něco nehraje."
+      dry:
+        en: "A driver who notices things. That's a rare character."
+        cs: "Někdo za volantem, kdo si všímá. To je vzácná postava."
+  - npc:
+      en: "The skaters are going home. Chapter over. Thanks for sitting with me in the cold. Most people walk past the ponds in winter. You stopped."
+      cs: "Bruslaři jdou domů. Konec kapitoly. Díky, že se mnou sedíš v zimě. Většina lidí v zimě kolem rybníků jen projde. Ty se zastavíš."
+    replies:
+      flirt:
+        en: "I'll stop here again. If you're here."
+        cs: "Zastavím se tu zas. Když tu budeš."
+      joke:
+        en: "Keep the glove. Return it in the next chapter."
+        cs: "Rukavici si nech. Vrátíš ji v další kapitole."
+      dry:
+        en: "Good evening, Iris. Stay warm."
+        cs: "Hezký večer, Iris. Drž se v teple."
+    reactions:
+      flirt:
+        en: "Same bench, same lamp. I'll be the one with three scarves."
+        cs: "Stejná lavička, stejná lampa. Já budu ta se třemi šálami."
+      joke:
+        en: "A cliffhanger with a glove. My favourite kind of plot device."
+        cs: "Napínavý konec s rukavicí. Můj oblíbený dějový zvrat."
+      dry:
+        en: "I'll try. Library first. I have a mitten to rescue."
+        cs: "Zkusím to. Nejdřív do knihovny. Musím zachránit palčák."

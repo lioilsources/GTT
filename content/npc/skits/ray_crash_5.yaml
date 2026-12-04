@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). The player slides into Ray's cab in grey slush on Bolshoy Kamenny Bridge; Ray has a theory about slush. Small dent, nobody hurt.
+id: ray_crash_5
+character: ray
+context: crash
+city: moscow
+beats:
+  - npc:
+      en: "Whoa, whoa. A little kiss on the bumper. Nobody hurt? Good. On this bridge in December, everybody slides a little. Even the pigeons."
+      cs: "Hou, hou. Malá pusa na nárazník. Nikomu nic? Dobře. Na tomhle mostě v prosinci klouže každý. I holubi."
+    replies:
+      flirt:
+        en: "A kiss? I'd say a hug."
+        cs: "Pusa? Spíš objetí."
+      joke:
+        en: "The pigeons should get winter tyres too."
+        cs: "Holubi by si taky měli přezout."
+      dry:
+        en: "Sorry. The brakes didn't grip."
+        cs: "Promiň. Brzdy nechytly."
+    reactions:
+      flirt:
+        en: "A hug from a stranger's car. In my age, I take what I get."
+        cs: "Objetí od cizího auta. V mém věku beru, co přijde."
+      joke:
+        en: "Ha! I asked them. They said they prefer walking."
+        cs: "Cha! Ptal jsem se jich. Prý radši chodí pěšky."
+      dry:
+        en: "They never do on slush. It's not your fault, not completely."
+        cs: "Na břečce nechytnou nikdy. Není to tvoje vina, ne úplně."
+  - npc:
+      en: "My theory about slush: snow is honest, ice is honest. Slush is a liar. It looks soft, it acts like soap, and it gets into your shoes and your soul."
+      cs: "Moje teorie o břečce: sníh je poctivý, led je poctivý. Břečka je lhářka. Vypadá měkce, chová se jako mýdlo a dostane se ti do bot i do duše."
+    replies:
+      flirt:
+        en: "You're not a liar, I hope."
+        cs: "Ty snad lhář nejsi."
+      joke:
+        en: "Time to sue the slush, then."
+        cs: "Takže je čas zažalovat břečku."
+      dry:
+        en: "Fair. Grey and slippery."
+        cs: "Fér. Šedá a kluzká."
+    reactions:
+      flirt:
+        en: "Me? I'm snow. Old, grey, honest. Melting slowly."
+        cs: "Já? Já jsem sníh. Starý, šedivý, poctivý. Pomalu tajím."
+      joke:
+        en: "Sue it. Thirty years I've tried. It never shows up in court."
+        cs: "Zažaluj ji. Třicet let to zkouším. K soudu nikdy nepřijde."
+      dry:
+        en: "Grey and slippery. Like a fish at the market. A bad one."
+        cs: "Šedá a kluzká. Jako ryba na trhu. Ta špatná."
+  - npc:
+      en: "Let's see. A dent, some grey on the bumper. Everything in this city is grey on the bumper by now. Your mark won't stand out."
+      cs: "Ukaž. Důlek, trochu šedi na nárazníku. Touhle dobou má v tomhle městě šedý nárazník každý. Tvoje stopa nevynikne."
+    replies:
+      flirt:
+        en: "So I left my mark on you."
+        cs: "Tak u tebe zůstane stopa po mně."
+      joke:
+        en: "Camouflage. Very smart of your bumper."
+        cs: "Maskování. Tvůj nárazník je chytrý."
+      dry:
+        en: "Let's still write it down. For insurance."
+        cs: "Stejně to sepíšeme. Kvůli pojišťovně."
+    reactions:
+      flirt:
+        en: "A mark. Ha. My wife leaves marks with a wooden spoon. Yours is gentler."
+        cs: "Stopu. Cha. Manželka zanechává stopy vařečkou. Ta tvoje je jemnější."
+      joke:
+        en: "Thirty winters of camouflage. It's not a cab anymore. It's a puddle with doors."
+        cs: "Třicet zim maskování. To už není taxík. To je louže s dveřmi."
+      dry:
+        en: "Correct. Even small things get written. Paper remembers when people forget."
+        cs: "Správně. Sepisují se i malé věci. Papír si pamatuje, když lidi zapomenou."
+  - npc:
+      en: "Behind us, the whole bridge is honking. Let them. The river under us has been here longer than all of them. Pull to the side, slowly."
+      cs: "Za námi troubí celý most. Ať troubí. Řeka pod námi tu je dýl než oni všichni. Zajeď ke kraji, pomalu."
+    replies:
+      flirt:
+        en: "Slowly, for you. Anything."
+        cs: "Pomalu, kvůli tobě. Cokoli."
+      joke:
+        en: "Should I honk back? Politely?"
+        cs: "Mám jim zatroubit zpátky? Zdvořile?"
+      dry:
+        en: "Pulling over. Hazards on."
+        cs: "Zajíždím ke kraji. Výstražná světla."
+    reactions:
+      flirt:
+        en: "Not anything. Just slowly. Don't flatter an old taxi driver on a bridge."
+        cs: "Ne cokoli. Jen pomalu. Nelichoť starému taxikáři na mostě."
+      joke:
+        en: "Politely! Ha! There's no polite honk. I've looked for thirty years."
+        cs: "Zdvořile! Cha! Zdvořilé troubení neexistuje. Hledám ho třicet let."
+      dry:
+        en: "Good. Calm and visible. The river approves."
+        cs: "Dobře. Klidně a viditelně. Řeka souhlasí."
+  - npc:
+      en: "Done. Papers signed, nobody hurt, and the Kremlin watched the whole thing. A good accident. Drive like the slush is lying to you, because it is."
+      cs: "Hotovo. Papíry podepsané, nikomu nic a celé to sledoval Kreml. Dobrá nehoda. Jezdi, jako by ti břečka lhala, protože lže."
+    replies:
+      flirt:
+        en: "Can I bump into you again sometime? On dry asphalt?"
+        cs: "Můžu do tebe někdy zase vrazit? Na suchém asfaltu?"
+      joke:
+        en: "The Kremlin saw it? Is that a good sign?"
+        cs: "Kreml to viděl? Je to dobré znamení?"
+      dry:
+        en: "Thanks, Ray. I'll drive slower."
+        cs: "Díky, Rayi. Pojedu pomaleji."
+    reactions:
+      flirt:
+        en: "Dry asphalt here is in May. Come say hello then. Without the bumper."
+        cs: "Suchý asfalt je tady v květnu. Přijď mě pozdravit potom. Bez nárazníku."
+      joke:
+        en: "Those towers have seen five hundred winters. One small dent is nothing. Ha! Go well."
+        cs: "Ty věže viděly pět set zim. Jeden důlek nic není. Cha! Šťastnou cestu."
+      dry:
+        en: "Slower is wiser. Two car lengths. Three in slush. Go."
+        cs: "Pomaleji je moudřeji. Dvě délky auta. Na břečce tři. Jeď."

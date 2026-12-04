@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:drive_core/drive_core.dart';
 import 'package:shared_gen/shared_gen.dart';
+import 'night_lights.dart';
 import 'relief.dart';
 
 /// Draws street furniture in world space (canvas already transformed to metres).
@@ -16,9 +17,9 @@ void paintProps(Canvas canvas, Iterable<Prop> props, {required bool night}) {
     final a = o.knocked ? 0.75 : 1.0;
     switch (o.kind) {
       case PropKind.lamp:
-        if (night && !o.knocked) {
+        if (lampGlows(night: night, knocked: o.knocked)) {
           p.color = const Color(Tokens.colorPropsLampGlow);
-          canvas.drawCircle(Offset.zero, r * 10, p);
+          canvas.drawCircle(Offset.zero, r * lampGlowScale, p);
         }
         p.color = _a(Tokens.colorPropsLamp, a);
         if (o.knocked) {

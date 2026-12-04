@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo just beat the player at a game in a small Kanda bar after work, and celebrates the only way he knows: with a lecture.
+id: theo_minigame_lose_4
+character: theo
+context: minigame_lose
+city: tokyo
+beats:
+  - npc:
+      en: "I won. Don't take it hard. I've been coming to this bar since before anyone posted about it. Which was three weeks ago. But still, before."
+      cs: "Vyhrál jsem. Neber si to tak. Chodím do tohohle baru dřív, než o něm kdokoli něco postnul. To bylo před třemi týdny. Ale pořád dřív."
+    replies:
+      flirt:
+        en: "You can lecture me about it. I'll listen."
+        cs: "Klidně mi o tom dej přednášku. Budu poslouchat."
+      joke:
+        en: "Three weeks. Practically a founding member."
+        cs: "Tři týdny. Prakticky zakládající člen."
+      dry:
+        en: "Well played. Seriously."
+        cs: "Dobře zahráno. Vážně."
+    reactions:
+      flirt:
+        en: "Dangerous offer. I have slides. Mentally."
+        cs: "Nebezpečná nabídka. Mám slajdy. V hlavě."
+      joke:
+        en: "Exactly. The owner nods at me. Once. It meant a lot."
+        cs: "Přesně. Majitel na mě kývne. Jednou. Hodně to pro mě znamenalo."
+      dry:
+        en: "Thank you. Serious praise is the only kind I accept."
+        cs: "Děkuju. Vážnou pochvalu přijímám jako jedinou."
+  - npc:
+      en: "Your problem: you play like the game is a fast-food meal. Quick, loud, done. You have to play it like a pour-over. Slow. Circular. Patient."
+      cs: "Tvůj problém: hraješ, jako by ta hra byla rychlé jídlo. Rychle, nahlas, hotovo. Musí se hrát jako překapávaná káva. Pomalu. Krouživě. Trpělivě."
+    replies:
+      flirt:
+        en: "Teach me. Slowly."
+        cs: "Nauč mě to. Pomalu."
+      joke:
+        en: "Do I have to grind the beans first?"
+        cs: "Musím si napřed namlít zrnka?"
+      dry:
+        en: "Slow down. Got it."
+        cs: "Zpomalit. Jasně."
+    reactions:
+      flirt:
+        en: "Lesson one: breathe. Lesson two: don't look at me, look at the game."
+        cs: "Lekce jedna: dýchej. Lekce dvě: nedívej se na mě, dívej se na hru."
+      joke:
+        en: "Ideally by hand. With a ceramic grinder. Takes four minutes. Builds character."
+        cs: "Ideálně ručně. Keramickým mlýnkem. Trvá to čtyři minuty. Buduje to charakter."
+      dry:
+        en: "Got it. Simple advice. Hard to follow. Like most good advice."
+        cs: "Jasně. Jednoduchá rada. Těžko se dodržuje. Jako většina dobrých rad."
+  - npc:
+      en: "Kanda is the old book and coffee quarter. Second-hand shops, old coffee houses with velvet chairs and jazz. My spiritual home. I won on home turf."
+      cs: "Kanda je stará čtvrť knih a kávy, víš. Antikvariáty, staré kavárny se sametovými křesly a jazzem. Můj duchovní domov. Vyhrál jsem na domácí půdě."
+    replies:
+      flirt:
+        en: "Show me your favourite coffee house."
+        cs: "Ukaž mi svoji nejoblíbenější kavárnu."
+      joke:
+        en: "Home turf? You've lived here three weeks."
+        cs: "Domácí půda? Bydlíš tu tři týdny."
+      dry:
+        en: "Fair. Home advantage."
+        cs: "Fér. Výhoda domácího prostředí."
+    reactions:
+      flirt:
+        en: "Tomorrow. They open at seven. The owner is eighty. He'll judge you. Gently."
+        cs: "Zítra. Otvírají v sedm. Majiteli je osmdesát. Bude tě soudit. Jemně."
+      joke:
+        en: "Spiritually I've lived here forever. Physically, three weeks. Spirit wins."
+        cs: "Duchovně tu bydlím odjakživa. Fyzicky tři týdny. Duch vyhrává."
+      dry:
+        en: "Home advantage and a better playlist. The bar plays my kind of records."
+        cs: "Výhoda domácího prostředí a lepší playlist. Hrají tu desky, jaké mám rád."
+  - npc:
+      en: "Loser buys the next round. I'll have a hot barley tea. It's the most underrated drink in this city. Roasted, nutty, costs nothing. Tell nobody."
+      cs: "Poražený platí další rundu. Dám si horký ječmenný čaj. Nejpodceňovanější nápoj v tomhle městě. Pražený, oříškový, nestojí skoro nic. Nikomu to neříkej."
+    replies:
+      flirt:
+        en: "Two barley teas. One for me, sitting next to you."
+        cs: "Dva ječmenné čaje. Jeden pro mě, vedle tebe."
+      joke:
+        en: "You won and you order the cheapest thing?"
+        cs: "Vyhraješ a objednáš si to nejlevnější?"
+      dry:
+        en: "One barley tea. Fine."
+        cs: "Jeden ječmenný čaj. Dobře."
+    reactions:
+      flirt:
+        en: "Next to me is the good stool. The other one wobbles. You've earned the good one."
+        cs: "Vedle mě je ta dobrá stolička. Ta druhá se kývá. Ta dobrá ti patří."
+      joke:
+        en: "Cheapest and best. That's the whole point. Expensive is mainstream."
+        cs: "Nejlevnější a nejlepší. O to právě jde. Drahé je mainstream."
+      dry:
+        en: "Thank you. Grace in defeat. Very rare. Very vintage."
+        cs: "Děkuju. Prohra se ctí. Hodně vzácné. Hodně vintage."
+  - npc:
+      en: "Rematch next week? I'll go easy on you. No, I won't. But I'll make the lecture shorter."
+      cs: "Odveta příští týden? Budu na tebe hodný. Ne, nebudu. Ale přednášku zkrátím."
+    replies:
+      flirt:
+        en: "Keep the lecture long. Make the game short."
+        cs: "Přednášku nech dlouhou. Hru zkrať."
+      joke:
+        en: "Shorter? Is that even possible for you?"
+        cs: "Kratší? To vůbec dokážeš?"
+      dry:
+        en: "Next week. I'll practise."
+        cs: "Příští týden. Potrénuju."
+    reactions:
+      flirt:
+        en: "Long lecture. Noted. I'll bring the slides. Real ones. Bye."
+        cs: "Dlouhá přednáška. Beru na vědomí. Přinesu slajdy. Opravdové. Ahoj."
+      joke:
+        en: "No. But I'll pretend. Pretending is very underground. Bye!"
+        cs: "Ne. Ale budu předstírat. Předstírání je hodně underground. Ahoj!"
+      dry:
+        en: "Practise slowly. Like a pour-over. See you."
+        cs: "Trénuj pomalu. Jako překapávanou kávu. Měj se."

@@ -9,7 +9,7 @@ import '../surface.dart';
 import '../surface_core.dart';
 import '../view3d.dart';
 import 'mesh3.dart';
-import 'scene3d.dart' show GroundStack, bridgeSlots, groundSlots;
+import 'scene3d.dart' show GroundStack, bridgeSlots, groundSlots, shadowSlot;
 
 /// The 3D views of client F (specs/camera.md v2 "Klient F (3D)"): Flutter GPU draws the world with
 /// a depth buffer into a texture that the game draws under the HUD. [World3D.load] returns null
@@ -212,12 +212,12 @@ class World3D {
       heightAddressMode: gpu.SamplerAddressMode.repeat,
     );
 
-    void setup({bool write = true, bool depthOnly = false}) {
+    void setup({bool write = true, bool depthOnly = false, bool strict = false}) {
       // Bindings persist across draws: a texture bound for another shader would stay bound.
       pass.clearBindings();
       pass.bindPipeline(_world);
       pass.setDepthWriteEnable(write);
-      pass.setDepthCompareOperation(gpu.CompareFunction.lessEqual);
+      pass.setDepthCompareOperation(strict ? gpu.CompareFunction.less : gpu.CompareFunction.lessEqual);
       pass.setCullMode(gpu.CullMode.none);
       pass.setColorBlendEnable(true);
       pass.setColorBlendEquation(depthOnly ? _keepColor : gpu.ColorBlendEquation());
@@ -230,10 +230,11 @@ class World3D {
       gpu.BufferView frag, {
       bool write = true,
       bool depthOnly = false,
+      bool strict = false,
       gpu.Texture? texture,
     }) {
       if (count == 0) return;
-      setup(write: write, depthOnly: depthOnly);
+      setup(write: write, depthOnly: depthOnly, strict: strict);
       pass.bindVertexBuffer(vb);
       pass.bindIndexBuffer(ib, gpu.IndexType.int32);
       pass.bindUniform(vSlot, vu);
@@ -263,8 +264,10 @@ class World3D {
       tris += m.count ~/ 3;
     }
     // A stack in paint order, slot by slot across the chunks, on the depth so far without
-    // writing it (the top view's order wins over small height differences).
-    void drawStacks(List<GpuStack> stacks, int slots) {
+    // writing it (the top view's order wins over small height differences). The cast shadows of
+    // the ground stack write depth with a strict test: a pixel already shaded is not shaded again
+    // (specs/style.md v2, shadows do not add up).
+    void drawStacks(List<GpuStack> stacks, int slots, {int strictSlot = -1}) {
       for (var slot = 0; slot < slots; slot++) {
         for (final st in stacks) {
           final n = st.count[slot];
@@ -275,7 +278,8 @@ class World3D {
             gpu.BufferView(ib.buffer, offsetInBytes: st.start[slot] * 4, lengthInBytes: n * 4),
             n,
             plain,
-            write: false,
+            write: slot == strictSlot,
+            strict: slot == strictSlot,
           );
           calls++;
           tris += n ~/ 3;
@@ -283,7 +287,7 @@ class World3D {
       }
     }
 
-    drawStacks(f.stacks, groundSlots);
+    drawStacks(f.stacks, groundSlots, strictSlot: shadowSlot);
     for (final m in f.buildings) {
       drawStatic(m, faded);
       calls++;

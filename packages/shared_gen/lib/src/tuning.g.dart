@@ -90,6 +90,7 @@ class Tuning {
         props = TuningProps._(r.sub('props')),
         skids = TuningSkids._(r.sub('skids')),
         bench = TuningBench._(r.sub('bench')),
+        demo = TuningDemo._(r.sub('demo')),
         smoke = TuningSmoke._(r.sub('smoke')),
         hud = TuningHud._(r.sub('hud')),
         minigames = TuningMinigames._(r.sub('minigames')),
@@ -184,6 +185,9 @@ class Tuning {
 
   /// D1 measurement autopilot (specs/bench.md); route in content/bench/<city>.json.
   final TuningBench bench;
+
+  /// Demo shot ?demo=roadster (specs/bench.md v3 "Demo záběr", Prompts/05 L-S9); web only, never in play.
+  final TuningDemo demo;
 
   /// Mobile web smoke test in CI (specs/bench.md "Kouřový test", Prompts/05 L-S6); web only.
   final TuningSmoke smoke;
@@ -308,6 +312,7 @@ class Tuning {
         'props': props.toJson(),
         'skids': skids.toJson(),
         'bench': bench.toJson(),
+        'demo': demo.toJson(),
         'smoke': smoke.toJson(),
         'hud': hud.toJson(),
         'minigames': minigames.toJson(),
@@ -1880,6 +1885,137 @@ class TuningBench {
   static const keys = ['lookahead_m', 'lookahead_per_mps', 'steer_gain', 'corner_lookahead_m', 'corner_turn_rad', 'corner_speed_mps', 'brake_per_mps', 'stuck_s', 'stuck_mps', 'respawn_ahead_m', 'arrive_m', 'warmup_s', 'search_back_m', 'search_ahead_m'];
 }
 
+/// Demo shot ?demo=roadster (specs/bench.md v3 "Demo záběr", Prompts/05 L-S9); web only, never in play.
+class TuningDemo {
+  TuningDemo._(_R r)
+      : city = r.s('city'),
+        car = r.s('car'),
+        route = r.s('route'),
+        camera = r.s('camera'),
+        durationS = r.d('duration_s'),
+        laneM = r.d('lane_m'),
+        laneShiftMps = r.d('lane_shift_mps'),
+        speedMps = r.d('speed_mps'),
+        cruiseMps = r.d('cruise_mps'),
+        tramAtM = r.d('tram_at_m'),
+        tramHoldS = r.d('tram_hold_s'),
+        queueCars = r.i('queue_cars'),
+        queueGapM = r.d('queue_gap_m'),
+        scanM = r.d('scan_m'),
+        pullM = r.d('pull_m'),
+        hopGapM = r.d('hop_gap_m'),
+        passM = r.d('pass_m'),
+        stopM = r.d('stop_m'),
+        stopMps2 = r.d('stop_mps2'),
+        stopMinBrake = r.d('stop_min_brake'),
+        ogAtS = r.d('og_at_s'),
+        videoW = r.i('video_w'),
+        videoH = r.i('video_h'),
+        videoFps = r.i('video_fps'),
+        ogW = r.i('og_w'),
+        ogH = r.i('og_h');
+
+  String city;
+
+  String car;
+
+  /// content/bench/<route>.json
+  String route;
+
+  /// camera view of the shot (specs/camera.md)
+  String camera;
+
+  /// the recording ends here (demo time, fixed frame 1 / drive.step_hz)
+  double durationS;
+
+  /// pilot offset right of the route line; the overtaking lane is −lane_m
+  double laneM;
+
+  /// how fast the pilot's line moves sideways
+  double laneShiftMps;
+
+  /// climb and hop speed (boost below it)
+  double speedMps;
+
+  /// after the pass, back in the lane
+  double cruiseMps;
+
+  /// route distance of the tram head at the start
+  double tramAtM;
+
+  /// the tram stands at its stop this long, then leaves
+  double tramHoldS;
+
+  /// traffic cars queued behind the tram
+  int queueCars;
+
+  double queueGapM;
+
+  /// queue and tram are looked for this far ahead
+  double scanM;
+
+  /// pulls out this far behind the queue rear
+  double pullM;
+
+  /// takes off this far behind the queue rear
+  double hopGapM;
+
+  /// stays out this far past the tram head
+  double passM;
+
+  /// brakes to a stop within this after returning to the lane
+  double stopM;
+
+  /// braking to the stop: wanted speed sqrt(2 · stop_mps2 · metres left)
+  double stopMps2;
+
+  /// brake input never below this while stopping
+  double stopMinBrake;
+
+  /// og.png moment; 0 = the middle of the hop
+  double ogAtS;
+
+  int videoW;
+
+  int videoH;
+
+  /// recorded frames per demo second (drive.step_hz / video_fps steps each)
+  int videoFps;
+
+  int ogW;
+
+  int ogH;
+
+  Map<String, Object> toJson() => {
+        'city': city,
+        'car': car,
+        'route': route,
+        'camera': camera,
+        'duration_s': durationS,
+        'lane_m': laneM,
+        'lane_shift_mps': laneShiftMps,
+        'speed_mps': speedMps,
+        'cruise_mps': cruiseMps,
+        'tram_at_m': tramAtM,
+        'tram_hold_s': tramHoldS,
+        'queue_cars': queueCars,
+        'queue_gap_m': queueGapM,
+        'scan_m': scanM,
+        'pull_m': pullM,
+        'hop_gap_m': hopGapM,
+        'pass_m': passM,
+        'stop_m': stopM,
+        'stop_mps2': stopMps2,
+        'stop_min_brake': stopMinBrake,
+        'og_at_s': ogAtS,
+        'video_w': videoW,
+        'video_h': videoH,
+        'video_fps': videoFps,
+        'og_w': ogW,
+        'og_h': ogH,
+      };
+}
+
 /// Mobile web smoke test in CI (specs/bench.md "Kouřový test", Prompts/05 L-S6); web only.
 class TuningSmoke {
   TuningSmoke._(_R r)
@@ -1977,7 +2113,10 @@ class TuningMinigames {
         durak = TuningMinigamesDurak._(r.sub('durak')),
         balik = TuningMinigamesBalik._(r.sub('balik')),
         dondurma = TuningMinigamesDondurma._(r.sub('dondurma')),
-        okey = TuningMinigamesOkey._(r.sub('okey'));
+        okey = TuningMinigamesOkey._(r.sub('okey')),
+        daruma = TuningMinigamesDaruma._(r.sub('daruma')),
+        kendama = TuningMinigamesKendama._(r.sub('kendama')),
+        shogi = TuningMinigamesShogi._(r.sub('shogi'));
 
   /// hard cap for every minigame (9.2)
   int timeCapS;
@@ -2067,6 +2206,13 @@ class TuningMinigames {
   /// M9 Istanbul local game (specs/minigames/okey.md)
   final TuningMinigamesOkey okey;
 
+  /// M4 Tokyo local games (specs/minigames/daruma.md, kendama.md, shogi.md)
+  final TuningMinigamesDaruma daruma;
+
+  final TuningMinigamesKendama kendama;
+
+  final TuningMinigamesShogi shogi;
+
   Map<String, Object> toJson() => {
         'time_cap_s': timeCapS,
         'sirky': sirky.toJson(),
@@ -2108,6 +2254,9 @@ class TuningMinigames {
         'balik': balik.toJson(),
         'dondurma': dondurma.toJson(),
         'okey': okey.toJson(),
+        'daruma': daruma.toJson(),
+        'kendama': kendama.toJson(),
+        'shogi': shogi.toJson(),
       };
 }
 
@@ -4303,6 +4452,231 @@ class TuningMinigamesOkey {
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
         'rack_cols': rackCols,
+      };
+}
+
+/// M4 Tokyo local games (specs/minigames/daruma.md, kendama.md, shogi.md)
+class TuningMinigamesDaruma {
+  TuningMinigamesDaruma._(_R r)
+      : towers = r.i('towers'),
+        blocks = r.i('blocks'),
+        idealPower = r.il('ideal_power'),
+        window = r.il('window'),
+        perfectW = r.i('perfect_w'),
+        goodW = r.i('good_w'),
+        jitter = r.il('jitter'),
+        settlePct = r.i('settle_pct'),
+        wobStep = r.i('wob_step'),
+        weakWob = r.i('weak_wob'),
+        strongWob = r.i('strong_wob'),
+        strongStep = r.i('strong_step'),
+        wobMax = r.i('wob_max'),
+        perfectPts = r.i('perfect_pts'),
+        goodPts = r.i('good_pts'),
+        okPts = r.i('ok_pts'),
+        clearBonus = r.i('clear_bonus'),
+        starPct = r.il('star_pct'),
+        fullSwipe = r.i('full_swipe'),
+        timeCapS = r.i('time_cap_s');
+
+  int towers;
+
+  /// knockable blocks per tower, the head excluded
+  int blocks;
+
+  /// light, medium, heavy block
+  List<int> idealPower;
+
+  /// half window of a clean knock by difficulty 1-5
+  List<int> window;
+
+  int perfectW;
+
+  int goodW;
+
+  /// power scatter by difficulty
+  List<int> jitter;
+
+  /// wobble left over to the next strike
+  int settlePct;
+
+  int wobStep;
+
+  int weakWob;
+
+  int strongWob;
+
+  int strongStep;
+
+  /// the tower falls at this wobble
+  int wobMax;
+
+  int perfectPts;
+
+  int goodPts;
+
+  int okPts;
+
+  int clearBonus;
+
+  List<int> starPct;
+
+  /// UI only: swipe length for power 100, per mille of the play width
+  int fullSwipe;
+
+  /// UI only
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'towers': towers,
+        'blocks': blocks,
+        'ideal_power': idealPower,
+        'window': window,
+        'perfect_w': perfectW,
+        'good_w': goodW,
+        'jitter': jitter,
+        'settle_pct': settlePct,
+        'wob_step': wobStep,
+        'weak_wob': weakWob,
+        'strong_wob': strongWob,
+        'strong_step': strongStep,
+        'wob_max': wobMax,
+        'perfect_pts': perfectPts,
+        'good_pts': goodPts,
+        'ok_pts': okPts,
+        'clear_bonus': clearBonus,
+        'star_pct': starPct,
+        'full_swipe': fullSwipe,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningMinigamesKendama {
+  TuningMinigamesKendama._(_R r)
+      : catches = r.i('catches'),
+        introCatches = r.i('intro_catches'),
+        startGapMs = r.il('start_gap_ms'),
+        minGapMs = r.il('min_gap_ms'),
+        speedupEvery = r.i('speedup_every'),
+        speedupMs = r.i('speedup_ms'),
+        spikeExtraMs = r.i('spike_extra_ms'),
+        spikePct = r.il('spike_pct'),
+        perfectMs = r.i('perfect_ms'),
+        goodMs = r.i('good_ms'),
+        okMs = r.i('ok_ms'),
+        maxDrops = r.i('max_drops'),
+        perfectPts = r.i('perfect_pts'),
+        goodPts = r.i('good_pts'),
+        okPts = r.i('ok_pts'),
+        spikeMult = r.i('spike_mult'),
+        comboStep = r.i('combo_step'),
+        maxMult = r.i('max_mult'),
+        starPct = r.il('star_pct'),
+        leadInMs = r.i('lead_in_ms'),
+        timeCapS = r.i('time_cap_s');
+
+  int catches;
+
+  int introCatches;
+
+  List<int> startGapMs;
+
+  List<int> minGapMs;
+
+  int speedupEvery;
+
+  int speedupMs;
+
+  int spikeExtraMs;
+
+  List<int> spikePct;
+
+  int perfectMs;
+
+  int goodMs;
+
+  int okMs;
+
+  int maxDrops;
+
+  int perfectPts;
+
+  int goodPts;
+
+  int okPts;
+
+  int spikeMult;
+
+  int comboStep;
+
+  int maxMult;
+
+  List<int> starPct;
+
+  /// UI only
+  int leadInMs;
+
+  /// UI only
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'catches': catches,
+        'intro_catches': introCatches,
+        'start_gap_ms': startGapMs,
+        'min_gap_ms': minGapMs,
+        'speedup_every': speedupEvery,
+        'speedup_ms': speedupMs,
+        'spike_extra_ms': spikeExtraMs,
+        'spike_pct': spikePct,
+        'perfect_ms': perfectMs,
+        'good_ms': goodMs,
+        'ok_ms': okMs,
+        'max_drops': maxDrops,
+        'perfect_pts': perfectPts,
+        'good_pts': goodPts,
+        'ok_pts': okPts,
+        'spike_mult': spikeMult,
+        'combo_step': comboStep,
+        'max_mult': maxMult,
+        'star_pct': starPct,
+        'lead_in_ms': leadInMs,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningMinigamesShogi {
+  TuningMinigamesShogi._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        maxPlies = r.i('max_plies'),
+        fastPlies = r.i('fast_plies'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// negamax plies per AI level 1..5
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// draw after this many plies
+  int maxPlies;
+
+  /// a win within this many plies = 3 stars
+  int fastPlies;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'max_plies': maxPlies,
+        'fast_plies': fastPlies,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
       };
 }
 
