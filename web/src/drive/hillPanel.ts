@@ -30,6 +30,10 @@ export const HILL_KEYS: readonly HillKey[] = [
   { key: 'camera.heading_follow_rate', min: 0.5, max: 15, get: (t) => t.camera.headingFollowRate, set: (t, v) => (t.camera.headingFollowRate = v) },
   { key: 'view_width_m.slow', min: 25, max: 150, get: (t) => t.viewWidthM.slow, set: (t, v) => (t.viewWidthM.slow = v) },
   { key: 'view_width_m.fast', min: 40, max: 250, get: (t) => t.viewWidthM.fast, set: (t, v) => (t.viewWidthM.fast = v) },
+  // Surface textures (specs/style.md v3): read every frame by the world view.
+  { key: 'surface.intensity.road', min: 0, max: 1, get: (t) => t.surface.intensity.road, set: (t, v) => (t.surface.intensity.road = v) },
+  { key: 'surface.intensity.sidewalk', min: 0, max: 1, get: (t) => t.surface.intensity.sidewalk, set: (t, v) => (t.surface.intensity.sidewalk = v) },
+  { key: 'surface.intensity.roof', min: 0, max: 1, get: (t) => t.surface.intensity.roof, set: (t, v) => (t.surface.intensity.roof = v) },
 ];
 
 /** YAML lines (`a.b: 1.25`) of the panel keys, floats always with a decimal point (CLAUDE.md). */
@@ -52,6 +56,9 @@ export function hillPanel(t: Tuning, label: { title: string; copy: string; copie
     });
     return h('label.hill-row', {}, h('span', {}, k.key), input, out);
   });
+  // surface.enabled (specs/style.md v3 "Vypnutí"): the debug switch, effective on the next frame.
+  const surface = h('input', { type: 'checkbox', checked: t.surface.enabled, onchange: () => (t.surface.enabled = surface.checked) });
+  rows.unshift(h('label.hill-row', {}, h('span', {}, 'surface.enabled'), surface, h('span.hill-value', {})));
   const copy = h('button.round', { type: 'button' }, label.copy);
   copy.onclick = () => void navigator.clipboard?.writeText(hillYaml(t)).then(() => (copy.textContent = label.copied));
   const panel = h('div.hill-panel', { hidden: true }, ...rows, copy);

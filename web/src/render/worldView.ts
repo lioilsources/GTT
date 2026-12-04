@@ -52,6 +52,9 @@ import { bankTris, greenTris } from './natureGeometry';
 import { CHASE_BODY_M, CHASE_NEAR_M, chaseFov, chasePose, cockpitPose, FOG_END_M, FOG_START_M, isPerspective, type CameraMode, type ChasePose } from './chase';
 import { FarRing, SKY_R } from './farRing';
 import { OccluderFadePlugin, type FadeState } from './occluderFade';
+import { SURFACE_ATTRIBUTE, surfaceCityOn, surfaceMaps, surfaceSize, surfaceUniforms } from './surface';
+import { loadSurfaceMap, SurfacePlugin, whiteSurfaceMap, type SurfaceState } from './surfacePlugin';
+import { ASSET_BASE_URL } from '../config';
 import type { PackSource } from '../world/citypack';
 import { fullModels, modelDistance } from '../world/models';
 import { modelTris, newModelTris, planBuildings, planTris } from './modelGeometry';
@@ -239,6 +242,13 @@ export class WorldView {
   private readonly roadMat: StandardMaterial;
   private readonly bridgeMat: StandardMaterial;
   private wet = 1;
+  /**
+   * Surface textures (specs/style.md v3) on roads, bridges and building roofs; null when the city
+   * has none (surface.cities) or the GPU lacks gradient sampling (WebGL 1): the image of v2.
+   */
+  private readonly surface: SurfaceState | null = null;
+  /** Which detail maps (road, sidewalk, roof) are loaded; none until `loadSurface`. */
+  private surfaceLoaded: boolean[] = [false, false, false];
   private readonly buildingMat: StandardMaterial;
   private readonly shadowMat: StandardMaterial;
   private readonly textures: { day: Texture; night: Texture };
@@ -386,6 +396,11 @@ export class WorldView {
     this.bridgeMat = this.unlit('bridges');
     // Occluding buildings and decks fade in the chase view, also in the risograph's depth pass (the car shows through).
     for (const m of [this.buildingMat, this.modelStoneMat, this.modelRoofMat, this.bridgeMat, this.depthMat]) new OccluderFadePlugin(m, this.fade);
+    const gradOk = engine.isWebGPU || (engine as unknown as { webGLVersion?: number }).webGLVersion === 2;
+    if (gradOk && surfaceCityOn(tuning.surface, city.id)) {
+      const st: SurfaceState = (this.surface = { u: this.surfaceFrame(), map: whiteSurfaceMap(scene) });
+      for (const m of [this.roadMat, this.bridgeMat, this.buildingMat]) new SurfacePlugin(m, st);
+    }
     this.roadGeo = buildRoads(city, tuning, this.palette);
 
     this.tunnelShade = this.world(this.mesh('tunnel-shade', quadTris(4000, 0, rgba(tokens.colorWorldTunnelShade)), this.tunnelShadeMat, true, false), false);
@@ -544,6 +559,10 @@ export class WorldView {
     if (mat === this.buildingMat || mat === this.modelStoneMat || mat === this.modelRoofMat) vd.uvs = new Float32Array(t.uv);
     vd.indices = t.vertexCount > 65535 ? new Uint32Array(t.idx) : new Uint16Array(t.idx);
     vd.applyToMesh(m, false);
+    // Surface kind per vertex (specs/style.md v3), only on meshes with a textured surface.
+    if (this.surface && (mat === this.roadMat || mat === this.bridgeMat || mat === this.buildingMat) && t.surf.some((k) => k > 0)) {
+      m.setVerticesData(SURFACE_ATTRIBUTE, new Float32Array(t.surf), false, 1);
+    }
     m.material = mat;
     m.hasVertexAlpha = alpha;
     m.isPickable = false;
@@ -563,6 +582,30 @@ export class WorldView {
    * Wet roads (specs/weather.md "Déšť"): road, sidewalk and alley colours × [f] (1 − wet_darken
    * in full rain, 1 dry). A material colour, so no geometry is rebuilt during the blend.
    */
+  /**
+   * Loads the city's detail maps listed in the asset index (assets/index.json); a missing map
+   * leaves its surface in the plain colour. Called once the index is there.
+   */
+  async loadSurface(index: { has(path: string): boolean }): Promise<void> {
+    const st = this.surface;
+    if (!st) return;
+    const urls = surfaceMaps(index, this.city.id).map((p) => (p ? `${ASSET_BASE_URL}assets/${p}` : null));
+    const res = await loadSurfaceMap(this.scene, urls, surfaceSize(this.tuning.surface.sizePx));
+    if (!res) return;
+    st.map.dispose();
+    st.map = res.map;
+    this.surfaceLoaded = res.loaded;
+  }
+
+  /** Surface uniforms of this frame: night, 3D eye (fade), tunnel; read from tuning each frame (debug panel). */
+  private surfaceFrame(): ReturnType<typeof surfaceUniforms> {
+    const e = this.chaseOn ? this.pose?.eye : undefined;
+    return surfaceUniforms(this.tuning.surface, {
+      cityId: this.city.id, night: this.palette.night, maps: this.surfaceLoaded,
+      eye: e ? [e.x, e.z, e.y] : null, tunnel: this.inTunnel,
+    });
+  }
+
   setWet(f: number): void {
     if (f === this.wet) return;
     this.wet = f;
@@ -1441,6 +1484,7 @@ export class WorldView {
     this.ring.update(this.chaseOn, car.x, car.y, e?.x ?? 0, e?.y ?? 0, e?.z ?? 0, (t) => this.mesh('far-ring', t, this.flatMat));
     if (e) this.nature.setEye(e.x, e.y, e.z);
     this.sprites?.flush();
+    if (this.surface) this.surface.u = this.surfaceFrame();
     this.scene.render();
     this.stats.chunks = this.chunks.size;
     this.stats.drawCalls = this.instr.drawCallsCounter.current;

@@ -185,6 +185,8 @@ async function main(): Promise<void> {
 
   const view = new WorldView(engine, city, tuning, drive);
   view.setPackSource(source);
+  // Surface textures (specs/style.md v3): the detail maps listed in assets/index.json.
+  void artReady.then((ix) => view.loadSurface(ix));
   // Camera mode (specs/terrain.md "Upřesnění T2"): ?camera=, else the remembered choice, else top-down.
   view.setCameraMode(readCameraMode(params.get('camera')));
   const peds = new PedestrianWorld(city, tuning);
