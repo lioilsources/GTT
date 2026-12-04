@@ -6,6 +6,7 @@ export 'src/asset_source.dart';
 export 'src/camera.dart';
 export 'src/extrusion.dart';
 export 'src/gpu/mesh3.dart';
+export 'src/gpu/model_mesh.dart';
 export 'src/gpu/scene3d.dart';
 export 'src/gpu/world3d.dart';
 export 'src/nature_view.dart';
