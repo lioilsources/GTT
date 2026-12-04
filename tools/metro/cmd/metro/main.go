@@ -9,6 +9,8 @@
 //	metro parity report [--release]     write PARITY.md, fail on red rows
 //	metro progress [--tests|--check]    write plans/PROGRESS.md and the README status block (--check: fail if stale)
 //	metro stats                         write plans/STATS.md (numbers for the launch post)
+//	metro stuckmap <city> [stuck.log] [--drive-min M] [--out F]
+//	                                    map and ten worst stuck spots; with M fills counters.stuck
 package main
 
 import (
@@ -28,6 +30,7 @@ import (
 	"metro/internal/progress"
 	"metro/internal/repo"
 	"metro/internal/stats"
+	"metro/internal/stuckmap"
 	"metro/internal/validate"
 	"metro/internal/vectors"
 )
@@ -98,9 +101,39 @@ func main() {
 		fail(err)
 		fail(os.WriteFile(filepath.Join(root, "plans", "STATS.md"), []byte(md), 0o644))
 		slog.Info("stats", "file", "plans/STATS.md")
+	case "stuckmap":
+		fail(runStuckmap(root, args))
 	default:
 		usage()
 	}
+}
+
+// runStuckmap: metro stuckmap <city> [stuck.log] [--drive-min M] [--out F] (flags anywhere).
+func runStuckmap(root string, args []string) error {
+	fs := flag.NewFlagSet("stuckmap", flag.ExitOnError)
+	driveMin := fs.Float64("drive-min", 0, "driving minutes of the logged session; fills counters.stuck in plans/progress.yaml")
+	out := fs.String("out", "", "SVG path (default run/stuckmap/<city>.svg)")
+	var pos []string
+	for len(args) > 0 {
+		_ = fs.Parse(args)
+		args = fs.Args()
+		if len(args) > 0 {
+			pos, args = append(pos, args[0]), args[1:]
+		}
+	}
+	if len(pos) < 1 || len(pos) > 2 {
+		usage()
+	}
+	o := stuckmap.Options{Out: *out, DriveMin: *driveMin, Now: time.Now()}
+	if len(pos) == 2 {
+		o.Log = pos[1]
+	}
+	r, err := stuckmap.Run(root, pos[0], o)
+	if err != nil {
+		return err
+	}
+	fmt.Print(stuckmap.Report(pos[0], r))
+	return nil
 }
 
 func runProgress(root string, tests, check bool) error {
@@ -239,7 +272,7 @@ func runGuard(root, base string) error {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: metro gen [--check] | sync | validate | guard [--base B] | vectors check | vectors record --client C --module M | parity report [--release] | progress [--tests|--check] | stats")
+	fmt.Fprintln(os.Stderr, "usage: metro gen [--check] | sync | validate | guard [--base B] | vectors check | vectors record --client C --module M | parity report [--release] | progress [--tests|--check] | stats | stuckmap <city> [stuck.log] [--drive-min M] [--out F]")
 	os.Exit(2)
 }
 

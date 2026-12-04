@@ -131,8 +131,8 @@ Poplatek zůstává jen u pádu do vody (`specs/nature.md`) a u rozbitého auta.
 - Ladicí build zapisuje každé zaseknutí jako řádek `{"t": unix_s, "city", "x", "y", "kind":
   "auto1"|"auto2"|"road"|"button"}` do místního `stuck.log` (F: dokumenty aplikace, W:
   `localStorage` klíč `metro.stuck` + tlačítko Kopírovat v ladicím panelu). Nic se neodesílá.
-- `metro stuckmap <city> <stuck.log>` vykreslí body na náhled balíčku a vypíše deset nejhorších
-  míst (shluky 25 m).
+- `metro stuckmap <city> [stuck.log]` vykreslí body na silnice balíčku (SVG) a vypíše deset
+  nejhorších míst (shluky 25 m); s `--drive-min` zapíše `counters.stuck` (`docs/metro.md`).
 
 ## Scénáře (`scenarios/flow/`, ±5 %, `sedan_regent`, syntetická trať)
 **Syntetická trať (v2):** graf `0 (−200, 0) ─e0─ 1 (0, 0) ─e1─ 2 (200, 0)`, obě hrany `primary`,
