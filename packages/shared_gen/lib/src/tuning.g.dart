@@ -90,6 +90,7 @@ class Tuning {
         props = TuningProps._(r.sub('props')),
         skids = TuningSkids._(r.sub('skids')),
         bench = TuningBench._(r.sub('bench')),
+        demo = TuningDemo._(r.sub('demo')),
         smoke = TuningSmoke._(r.sub('smoke')),
         hud = TuningHud._(r.sub('hud')),
         minigames = TuningMinigames._(r.sub('minigames')),
@@ -184,6 +185,9 @@ class Tuning {
 
   /// D1 measurement autopilot (specs/bench.md); route in content/bench/<city>.json.
   final TuningBench bench;
+
+  /// Demo shot ?demo=roadster (specs/bench.md v3 "Demo záběr", Prompts/05 L-S9); web only, never in play.
+  final TuningDemo demo;
 
   /// Mobile web smoke test in CI (specs/bench.md "Kouřový test", Prompts/05 L-S6); web only.
   final TuningSmoke smoke;
@@ -308,6 +312,7 @@ class Tuning {
         'props': props.toJson(),
         'skids': skids.toJson(),
         'bench': bench.toJson(),
+        'demo': demo.toJson(),
         'smoke': smoke.toJson(),
         'hud': hud.toJson(),
         'minigames': minigames.toJson(),
@@ -1878,6 +1883,132 @@ class TuningBench {
       };
 
   static const keys = ['lookahead_m', 'lookahead_per_mps', 'steer_gain', 'corner_lookahead_m', 'corner_turn_rad', 'corner_speed_mps', 'brake_per_mps', 'stuck_s', 'stuck_mps', 'respawn_ahead_m', 'arrive_m', 'warmup_s', 'search_back_m', 'search_ahead_m'];
+}
+
+/// Demo shot ?demo=roadster (specs/bench.md v3 "Demo záběr", Prompts/05 L-S9); web only, never in play.
+class TuningDemo {
+  TuningDemo._(_R r)
+      : city = r.s('city'),
+        car = r.s('car'),
+        route = r.s('route'),
+        camera = r.s('camera'),
+        durationS = r.d('duration_s'),
+        laneM = r.d('lane_m'),
+        laneShiftMps = r.d('lane_shift_mps'),
+        speedMps = r.d('speed_mps'),
+        cruiseMps = r.d('cruise_mps'),
+        tramAtM = r.d('tram_at_m'),
+        tramHoldS = r.d('tram_hold_s'),
+        queueCars = r.i('queue_cars'),
+        queueGapM = r.d('queue_gap_m'),
+        scanM = r.d('scan_m'),
+        pullM = r.d('pull_m'),
+        hopGapM = r.d('hop_gap_m'),
+        passM = r.d('pass_m'),
+        stopM = r.d('stop_m'),
+        stopMps2 = r.d('stop_mps2'),
+        ogAtS = r.d('og_at_s'),
+        videoW = r.i('video_w'),
+        videoH = r.i('video_h'),
+        videoFps = r.i('video_fps'),
+        ogW = r.i('og_w'),
+        ogH = r.i('og_h');
+
+  String city;
+
+  String car;
+
+  /// content/bench/<route>.json
+  String route;
+
+  /// camera view of the shot (specs/camera.md)
+  String camera;
+
+  /// the recording ends here (demo time, fixed frame 1 / drive.step_hz)
+  double durationS;
+
+  /// pilot offset right of the route line; the overtaking lane is −lane_m
+  double laneM;
+
+  /// how fast the pilot's line moves sideways
+  double laneShiftMps;
+
+  /// climb and hop speed (boost below it)
+  double speedMps;
+
+  /// after the pass, back in the lane
+  double cruiseMps;
+
+  /// route distance of the tram head at the start
+  double tramAtM;
+
+  /// the tram stands at its stop this long, then leaves
+  double tramHoldS;
+
+  /// traffic cars queued behind the tram
+  int queueCars;
+
+  double queueGapM;
+
+  /// queue and tram are looked for this far ahead
+  double scanM;
+
+  /// pulls out this far behind the queue rear
+  double pullM;
+
+  /// takes off this far behind the queue rear
+  double hopGapM;
+
+  /// stays out this far past the tram head
+  double passM;
+
+  /// brakes to a stop within this after returning to the lane
+  double stopM;
+
+  /// braking to the stop: wanted speed sqrt(2 · stop_mps2 · metres left)
+  double stopMps2;
+
+  /// og.png moment; 0 = the middle of the hop
+  double ogAtS;
+
+  int videoW;
+
+  int videoH;
+
+  /// recorded frames per demo second (drive.step_hz / video_fps steps each)
+  int videoFps;
+
+  int ogW;
+
+  int ogH;
+
+  Map<String, Object> toJson() => {
+        'city': city,
+        'car': car,
+        'route': route,
+        'camera': camera,
+        'duration_s': durationS,
+        'lane_m': laneM,
+        'lane_shift_mps': laneShiftMps,
+        'speed_mps': speedMps,
+        'cruise_mps': cruiseMps,
+        'tram_at_m': tramAtM,
+        'tram_hold_s': tramHoldS,
+        'queue_cars': queueCars,
+        'queue_gap_m': queueGapM,
+        'scan_m': scanM,
+        'pull_m': pullM,
+        'hop_gap_m': hopGapM,
+        'pass_m': passM,
+        'stop_m': stopM,
+        'stop_mps2': stopMps2,
+        'og_at_s': ogAtS,
+        'video_w': videoW,
+        'video_h': videoH,
+        'video_fps': videoFps,
+        'og_w': ogW,
+        'og_h': ogH,
+      };
 }
 
 /// Mobile web smoke test in CI (specs/bench.md "Kouřový test", Prompts/05 L-S6); web only.

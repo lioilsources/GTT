@@ -260,6 +260,34 @@ bench:
   search_back_m: 10.0           # route progress is searched in [s − back, s + ahead]
   search_ahead_m: 60.0
 
+# Demo shot ?demo=roadster (specs/bench.md v3 "Demo záběr", Prompts/05 L-S9); web only, never in play.
+demo:
+  city: prague
+  car: vega_roadster
+  route: demo-roadster          # content/bench/<route>.json
+  camera: chase                 # camera view of the shot (specs/camera.md)
+  duration_s: 24.0              # the recording ends here (demo time, fixed frame 1 / drive.step_hz)
+  lane_m: 4.0                   # pilot offset right of the route line; the overtaking lane is −lane_m
+  lane_shift_mps: 8.0           # how fast the pilot's line moves sideways
+  speed_mps: 30.0               # climb and hop speed (boost below it)
+  cruise_mps: 14.0              # after the pass, back in the lane
+  tram_at_m: 420.0              # route distance of the tram head at the start
+  tram_hold_s: 12.5             # the tram stands at its stop this long, then leaves
+  queue_cars: 2                 # traffic cars queued behind the tram
+  queue_gap_m: 3.0
+  scan_m: 160.0                 # queue and tram are looked for this far ahead
+  pull_m: 30.0                  # pulls out this far behind the queue rear
+  hop_gap_m: 4.0                # takes off this far behind the queue rear
+  pass_m: 12.0                  # stays out this far past the tram head
+  stop_m: 45.0                  # brakes to a stop within this after returning to the lane
+  stop_mps2: 4.0                # braking to the stop: wanted speed sqrt(2 · stop_mps2 · metres left)
+  og_at_s: 0.0                  # og.png moment; 0 = the middle of the hop
+  video_w: 1080
+  video_h: 1920
+  video_fps: 30                 # recorded frames per demo second (drive.step_hz / video_fps steps each)
+  og_w: 1200
+  og_h: 630
+
 # Mobile web smoke test in CI (specs/bench.md "Kouřový test", Prompts/05 L-S6); web only.
 smoke:
   first_frame_ms: 30000         # budget from navigation to the first frame with the car's chunks

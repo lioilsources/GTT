@@ -103,6 +103,8 @@ export class Tuning {
   readonly skids: TuningSkids;
   /** D1 measurement autopilot (specs/bench.md); route in content/bench/<city>.json. */
   readonly bench: TuningBench;
+  /** Demo shot ?demo=roadster (specs/bench.md v3 "Demo záběr", Prompts/05 L-S9); web only, never in play. */
+  readonly demo: TuningDemo;
   /** Mobile web smoke test in CI (specs/bench.md "Kouřový test", Prompts/05 L-S6); web only. */
   readonly smoke: TuningSmoke;
   readonly hud: TuningHud;
@@ -217,6 +219,7 @@ export class Tuning {
     this.props = new TuningProps(r.sub('props'));
     this.skids = new TuningSkids(r.sub('skids'));
     this.bench = new TuningBench(r.sub('bench'));
+    this.demo = new TuningDemo(r.sub('demo'));
     this.smoke = new TuningSmoke(r.sub('smoke'));
     this.hud = new TuningHud(r.sub('hud'));
     this.minigames = new TuningMinigames(r.sub('minigames'));
@@ -273,6 +276,7 @@ export class Tuning {
       props: this.props.toJson(),
       skids: this.skids.toJson(),
       bench: this.bench.toJson(),
+      demo: this.demo.toJson(),
       smoke: this.smoke.toJson(),
       hud: this.hud.toJson(),
       minigames: this.minigames.toJson(),
@@ -1844,6 +1848,111 @@ export class TuningBench {
   }
 
   static readonly keys = ['lookahead_m', 'lookahead_per_mps', 'steer_gain', 'corner_lookahead_m', 'corner_turn_rad', 'corner_speed_mps', 'brake_per_mps', 'stuck_s', 'stuck_mps', 'respawn_ahead_m', 'arrive_m', 'warmup_s', 'search_back_m', 'search_ahead_m'] as const;
+}
+
+/** Demo shot ?demo=roadster (specs/bench.md v3 "Demo záběr", Prompts/05 L-S9); web only, never in play. */
+export class TuningDemo {
+  city: string;
+  car: string;
+  /** content/bench/<route>.json */
+  route: string;
+  /** camera view of the shot (specs/camera.md) */
+  camera: string;
+  /** the recording ends here (demo time, fixed frame 1 / drive.step_hz) */
+  durationS: number;
+  /** pilot offset right of the route line; the overtaking lane is −lane_m */
+  laneM: number;
+  /** how fast the pilot's line moves sideways */
+  laneShiftMps: number;
+  /** climb and hop speed (boost below it) */
+  speedMps: number;
+  /** after the pass, back in the lane */
+  cruiseMps: number;
+  /** route distance of the tram head at the start */
+  tramAtM: number;
+  /** the tram stands at its stop this long, then leaves */
+  tramHoldS: number;
+  /** traffic cars queued behind the tram */
+  queueCars: number;
+  queueGapM: number;
+  /** queue and tram are looked for this far ahead */
+  scanM: number;
+  /** pulls out this far behind the queue rear */
+  pullM: number;
+  /** takes off this far behind the queue rear */
+  hopGapM: number;
+  /** stays out this far past the tram head */
+  passM: number;
+  /** brakes to a stop within this after returning to the lane */
+  stopM: number;
+  /** braking to the stop: wanted speed sqrt(2 · stop_mps2 · metres left) */
+  stopMps2: number;
+  /** og.png moment; 0 = the middle of the hop */
+  ogAtS: number;
+  videoW: number;
+  videoH: number;
+  /** recorded frames per demo second (drive.step_hz / video_fps steps each) */
+  videoFps: number;
+  ogW: number;
+  ogH: number;
+
+  constructor(r: R) {
+    this.city = r.s('city');
+    this.car = r.s('car');
+    this.route = r.s('route');
+    this.camera = r.s('camera');
+    this.durationS = r.d('duration_s');
+    this.laneM = r.d('lane_m');
+    this.laneShiftMps = r.d('lane_shift_mps');
+    this.speedMps = r.d('speed_mps');
+    this.cruiseMps = r.d('cruise_mps');
+    this.tramAtM = r.d('tram_at_m');
+    this.tramHoldS = r.d('tram_hold_s');
+    this.queueCars = r.i('queue_cars');
+    this.queueGapM = r.d('queue_gap_m');
+    this.scanM = r.d('scan_m');
+    this.pullM = r.d('pull_m');
+    this.hopGapM = r.d('hop_gap_m');
+    this.passM = r.d('pass_m');
+    this.stopM = r.d('stop_m');
+    this.stopMps2 = r.d('stop_mps2');
+    this.ogAtS = r.d('og_at_s');
+    this.videoW = r.i('video_w');
+    this.videoH = r.i('video_h');
+    this.videoFps = r.i('video_fps');
+    this.ogW = r.i('og_w');
+    this.ogH = r.i('og_h');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      city: this.city,
+      car: this.car,
+      route: this.route,
+      camera: this.camera,
+      duration_s: this.durationS,
+      lane_m: this.laneM,
+      lane_shift_mps: this.laneShiftMps,
+      speed_mps: this.speedMps,
+      cruise_mps: this.cruiseMps,
+      tram_at_m: this.tramAtM,
+      tram_hold_s: this.tramHoldS,
+      queue_cars: this.queueCars,
+      queue_gap_m: this.queueGapM,
+      scan_m: this.scanM,
+      pull_m: this.pullM,
+      hop_gap_m: this.hopGapM,
+      pass_m: this.passM,
+      stop_m: this.stopM,
+      stop_mps2: this.stopMps2,
+      og_at_s: this.ogAtS,
+      video_w: this.videoW,
+      video_h: this.videoH,
+      video_fps: this.videoFps,
+      og_w: this.ogW,
+      og_h: this.ogH,
+    };
+  }
 }
 
 /** Mobile web smoke test in CI (specs/bench.md "Kouřový test", Prompts/05 L-S6); web only. */

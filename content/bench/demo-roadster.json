@@ -1,0 +1,11 @@
+{
+  "id": "demo-roadster",
+  "city": "prague",
+  "oneway": true,
+  "description": "L-S9 demo shot ?demo=roadster (specs/bench.md v3 \"Demo záběr\"): Vinohradská from Legerova uphill past Italská towards náměstí Jiřího z Poděbrad, a straight climb with the tram tracks in the middle.",
+  "start": {"a": "Vinohradská", "b": "Legerova"},
+  "legs": [
+    {"via": ["Vinohradská"], "to": {"a": "Vinohradská", "b": "Italská"}},
+    {"via": ["Vinohradská"], "to": {"a": "Vinohradská", "b": "náměstí Jiřího z Poděbrad"}}
+  ]
+}
