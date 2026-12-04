@@ -1887,6 +1887,8 @@ export class TuningDemo {
   stopM: number;
   /** braking to the stop: wanted speed sqrt(2 · stop_mps2 · metres left) */
   stopMps2: number;
+  /** brake input never below this while stopping */
+  stopMinBrake: number;
   /** og.png moment; 0 = the middle of the hop */
   ogAtS: number;
   videoW: number;
@@ -1916,6 +1918,7 @@ export class TuningDemo {
     this.passM = r.d('pass_m');
     this.stopM = r.d('stop_m');
     this.stopMps2 = r.d('stop_mps2');
+    this.stopMinBrake = r.d('stop_min_brake');
     this.ogAtS = r.d('og_at_s');
     this.videoW = r.i('video_w');
     this.videoH = r.i('video_h');
@@ -1945,6 +1948,7 @@ export class TuningDemo {
       pass_m: this.passM,
       stop_m: this.stopM,
       stop_mps2: this.stopMps2,
+      stop_min_brake: this.stopMinBrake,
       og_at_s: this.ogAtS,
       video_w: this.videoW,
       video_h: this.videoH,

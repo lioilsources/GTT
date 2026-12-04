@@ -1907,6 +1907,7 @@ class TuningDemo {
         passM = r.d('pass_m'),
         stopM = r.d('stop_m'),
         stopMps2 = r.d('stop_mps2'),
+        stopMinBrake = r.d('stop_min_brake'),
         ogAtS = r.d('og_at_s'),
         videoW = r.i('video_w'),
         videoH = r.i('video_h'),
@@ -1968,6 +1969,9 @@ class TuningDemo {
   /// braking to the stop: wanted speed sqrt(2 · stop_mps2 · metres left)
   double stopMps2;
 
+  /// brake input never below this while stopping
+  double stopMinBrake;
+
   /// og.png moment; 0 = the middle of the hop
   double ogAtS;
 
@@ -2002,6 +2006,7 @@ class TuningDemo {
         'pass_m': passM,
         'stop_m': stopM,
         'stop_mps2': stopMps2,
+        'stop_min_brake': stopMinBrake,
         'og_at_s': ogAtS,
         'video_w': videoW,
         'video_h': videoH,

@@ -114,7 +114,8 @@ trasa `content/bench/<demo.route>.json` (formát tras v2).
   3. `air`: bez vstupu až do dopadu.
   4. `pass`: protisměr, dokud zadek auta není `demo.pass_m` před hlavou tramvaje.
   5. `back`: zpět do pravého pruhu, `demo.cruise_mps`.
-  6. `stop`: brzdí na nulu do `demo.stop_m` (chtěná rychlost √(2 · `stop_mps2` · zbývající m)).
+  6. `stop`: brzdí na nulu do `demo.stop_m` (chtěná rychlost √(2 · `stop_mps2` · zbývající m),
+     brzda aspoň `demo.stop_min_brake`).
   7. `done`: stojí na ruční brzdě.
 - **Nahrání:** `web/scripts/demo.ts` (`npm run build && npm run demo`) nahraje v headless Chromiu
   na výšku `demo.video_w × demo.video_h` do `run/media/demo_roadster.webm` (mimo git) a snímek na

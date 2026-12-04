@@ -281,6 +281,7 @@ demo:
   pass_m: 12.0                  # stays out this far past the tram head
   stop_m: 45.0                  # brakes to a stop within this after returning to the lane
   stop_mps2: 4.0                # braking to the stop: wanted speed sqrt(2 · stop_mps2 · metres left)
+  stop_min_brake: 0.3           # brake input never below this while stopping
   og_at_s: 0.0                  # og.png moment; 0 = the middle of the hop
   video_w: 1080
   video_h: 1920
