@@ -892,3 +892,12 @@
   lead: web
   flutter: todo
   web: todo
+
+- id: F-102
+  name: "Okey (Istanbul local, engine tiles, 106 tiles vs 3 NPC)"
+  level: P0
+  spec: specs/minigames/okey.md@1
+  vectors: vectors/okey.json
+  lead: web
+  flutter: todo
+  web: todo

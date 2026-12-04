@@ -1174,6 +1174,22 @@ export type MessageKey =
   | "dondurmaGot"
   | "dondurmaMiss"
   | "dondurmaGone"
+  | "mg_okey"
+  | "okeyRules1"
+  | "okeyRules2"
+  | "okeyRules3"
+  | "okeyOpp"
+  | "okeyTiles"
+  | "okeyStock"
+  | "okeyIndicator"
+  | "okeyWild"
+  | "okeyYou"
+  | "okeyDraw"
+  | "okeyDiscard"
+  | "okeyRuns"
+  | "okeyGroups"
+  | "okeyDiscardBtn"
+  | "okeyFinish"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -2348,6 +2364,22 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     dondurmaGot: "Máš ji!",
     dondurmaMiss: "Vedle!",
     dondurmaGone: "Zmrzlinář si ji nechal",
+    mg_okey: "Okey",
+    okeyRules1: "Lízni z balíku, nebo vezmi kámen, který odhodil soused vlevo, a jeden odhoď. Každý drží 14 kamenů.",
+    okeyRules2: "Skládej postupky jedné barvy (aspoň 3 za sebou, po 13 nenásleduje 1) a skupiny stejného čísla v různých barvách (3–4).",
+    okeyRules3: "Okey (ukazatel +1 v téže barvě) je divoký, falešný žolík ho zastupuje. Slož všech 14 a odhoď patnáctý; vyhrává i sedm dvojic.",
+    okeyOpp: "Hráč {n}",
+    okeyTiles: "{n} k.",
+    okeyStock: "v balíku {n}",
+    okeyIndicator: "Ukazatel",
+    okeyWild: "Okey",
+    okeyYou: "Ty",
+    okeyDraw: "Lízni z balíku, nebo vezmi odhoz zleva",
+    okeyDiscard: "Uspořádej stojánek a odhoď kámen",
+    okeyRuns: "Postupky",
+    okeyGroups: "Skupiny",
+    okeyDiscardBtn: "Odhodit",
+    okeyFinish: "Okey! Složit",
   },
   "en": {
     appTitle: "Metropole",
@@ -3520,6 +3552,22 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     dondurmaGot: "Got it!",
     dondurmaMiss: "Missed!",
     dondurmaGone: "He kept it",
+    mg_okey: "Okey",
+    okeyRules1: "Draw from the pile or take the tile your left neighbour discarded, then discard one. Everyone holds 14 tiles.",
+    okeyRules2: "Build runs of one colour (3 or more in a row, 13 does not lead to 1) and groups of one number in different colours (3–4).",
+    okeyRules3: "The okey (the indicator +1, same colour) is wild; the false joker stands for it. Arrange all 14 and discard the 15th to win; seven pairs win too.",
+    okeyOpp: "Player {n}",
+    okeyTiles: "{n} tiles",
+    okeyStock: "{n} in the pile",
+    okeyIndicator: "Indicator",
+    okeyWild: "Okey",
+    okeyYou: "You",
+    okeyDraw: "Draw from the pile or take the discard on your left",
+    okeyDiscard: "Arrange your rack and discard a tile",
+    okeyRuns: "Sort runs",
+    okeyGroups: "Sort groups",
+    okeyDiscardBtn: "Discard",
+    okeyFinish: "Okey! Lay out",
   },
 };
 
