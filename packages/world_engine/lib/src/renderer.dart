@@ -36,7 +36,8 @@ class RenderStats {
 /// Draws the world in the order of METROPOLE_PLAN 6.3.
 ///
 /// [drawDynamic] is called with the world transform applied, once per layer (−1, 0, +1),
-/// at the point where vehicles and props of that layer belong.
+/// at the point where vehicles and props of that layer belong; [drawOnWater] right after the
+/// water (ships, specs/nature.md v2 "Lodě").
 class WorldRenderer {
   WorldRenderer({
     required this.city,
@@ -120,6 +121,7 @@ class WorldRenderer {
     CameraRig cam, {
     required int playerLayer,
     required void Function(ui.Canvas canvas, int layer) drawDynamic,
+    void Function(ui.Canvas canvas)? drawOnWater,
   }) {
     final pal = palette;
     final filter = worldFilter;
@@ -176,13 +178,15 @@ class WorldRenderer {
       }
       if (nature && kind == GroundKind.WATER) {
         _water(canvas, chunks);
-        continue;
+      } else {
+        _paint.color = pal.ground(kind);
+        for (final c in chunks) {
+          final v = c.ground[kind];
+          if (v != null) canvas.drawVertices(v.of(rel), ui.BlendMode.dst, _paint);
+        }
       }
-      _paint.color = pal.ground(kind);
-      for (final c in chunks) {
-        final v = c.ground[kind];
-        if (v != null) canvas.drawVertices(v.of(rel), ui.BlendMode.dst, _paint);
-      }
+      // 1a. ships on the water and the shore band, under paving, roads, bridges (specs/nature.md)
+      if (kind == GroundKind.WATER) drawOnWater?.call(canvas);
     }
     // 2. roads, markings, alleys, zebras
     _roadPasses(canvas, roadKeys, groundPasses);

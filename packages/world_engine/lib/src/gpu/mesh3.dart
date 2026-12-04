@@ -164,6 +164,55 @@ class Mesh3 {
     final t3 = vert(px[3], py[3], z + h, layer, r, g, b, a);
     quad(t0, t1, t2, t3);
   }
+
+  /// An upright prism on its base: the convex counter-clockwise outline [outline] (x, y pairs in
+  /// metres, x along the heading) placed at ([x], [y]) turned by [heading], at height [z], [h]
+  /// tall; walls lit from ([sunX], [sunY]) like [box], the top in [top] (null = [c]).
+  void prism(
+    double x,
+    double y,
+    double z,
+    double heading,
+    Float64List outline,
+    double h,
+    ui.Color c, {
+    ui.Color? top,
+    double sunX = -0.6,
+    double sunY = 0.8,
+    double layer = 0,
+    double topLight = 1.08,
+  }) {
+    final n = outline.length ~/ 2;
+    if (n < 3) return;
+    final ca = math.cos(heading), sa = math.sin(heading);
+    final sl = math.sqrt(sunX * sunX + sunY * sunY);
+    final ux = sl > 1e-6 ? sunX / sl : 0.0, uy = sl > 1e-6 ? sunY / sl : 0.0;
+    double wx(int k) => x + ca * outline[2 * k] - sa * outline[2 * k + 1];
+    double wy(int k) => y + sa * outline[2 * k] + ca * outline[2 * k + 1];
+    for (var k = 0; k < n; k++) {
+      final j = k + 1 == n ? 0 : k + 1;
+      final ax = wx(k), ay = wy(k), bx = wx(j), by = wy(j);
+      final ex = bx - ax, ey = by - ay;
+      final el = math.sqrt(ex * ex + ey * ey);
+      final nx = el > 1e-9 ? ey / el : 0.0, ny = el > 1e-9 ? -ex / el : 0.0;
+      final l = wallLight(nx * ux + ny * uy);
+      final r = c.r * l, g = c.g * l, b = c.b * l;
+      final v0 = vert(ax, ay, z, layer, r, g, b, c.a);
+      final v1 = vert(bx, by, z, layer, r, g, b, c.a);
+      final v2 = vert(bx, by, z + h, layer, r, g, b, c.a);
+      final v3 = vert(ax, ay, z + h, layer, r, g, b, c.a);
+      quad(v0, v1, v2, v3);
+    }
+    final tc = top ?? c;
+    final r = tc.r * topLight, g = tc.g * topLight, b = tc.b * topLight;
+    final base = vert(wx(0), wy(0), z + h, layer, r, g, b, tc.a);
+    for (var k = 1; k < n; k++) {
+      vert(wx(k), wy(k), z + h, layer, r, g, b, tc.a);
+    }
+    for (var k = 1; k + 1 < n; k++) {
+      tri(base, base + k, base + k + 1);
+    }
+  }
 }
 
 /// Brightness of a wall whose outward normal makes cosine [d] with the sun direction.

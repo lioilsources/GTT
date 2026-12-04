@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'citypack.dart';
 import 'models.dart';
 import 'nature.dart';
+import 'ships.dart';
 import 'terrain.dart';
 import 'tracks.dart';
 import 'package:shared_gen/citypack_pb.dart' as pb;
@@ -331,6 +332,7 @@ class City {
     this.graphPb,
     this.trams,
     this.models,
+    this.ferries,
   );
 
   final pb.Manifest manifest;
@@ -349,6 +351,9 @@ class City {
   /// Landmark models (`models.pb`, specs/models.md): the roof plans F draws from above; empty
   /// without the file, with `Manifest.models_version` 0 or when it fails to decode.
   final List<ModelData> models;
+
+  /// Ferry routes the ships sail (`ferries.pb`, specs/nature.md v2 "Lodě"); empty in an older pack.
+  final List<FerryRoute> ferries;
 
   /// Buildings the models replace, chunk key → indices into `Chunk.buildings` (hidden in the
   /// picture only, collisions keep them).
@@ -390,6 +395,8 @@ class City {
       src.read('trams.pb').then<Uint8List?>((b) => b, onError: (Object _) => null),
       // Optional (specs/models.md): read only when the manifest announces it, see [loadModels].
       Future.sync(() => src.read('models.pb')).then<Uint8List?>((b) => b, onError: (Object _) => null),
+      // Optional since citypack v7: an older pack has no ferries.pb, which means no ships.
+      Future.sync(() => src.read('ferries.pb')).then<Uint8List?>((b) => b, onError: (Object _) => null),
     ]);
     final m = decodeManifest(files[0]!);
     if (m.formatVersion != 1) {
@@ -406,6 +413,7 @@ class City {
       graph,
       files[4] == null ? TrackGraph.empty() : TrackGraph.fromPb(decodeTrams(files[4]!)),
       loadModels(m.modelsVersion, files[5]),
+      files[6] == null ? const [] : ferryRoutesOf(decodeFerries(files[6]!)),
     );
   }
 }

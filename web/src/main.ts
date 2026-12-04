@@ -24,6 +24,7 @@ import { carPose, PedestrianWorld } from './peds/pedestrians';
 import { drawPedBubbles, PedView } from './render/pedView';
 import { Tuning } from './gen/tuning';
 import { TrafficView } from './render/trafficView';
+import { ShipView } from './render/shipView';
 import { TramView } from './render/tramView';
 import { installPassport } from './passport/hud';
 import { overlays, PauseGate } from './pause';
@@ -193,6 +194,8 @@ async function main(): Promise<void> {
   const tramView = drive.trams ? new TramView(view.scene, drive.trams, tuning) : null;
   // Heights (specs/terrain.md): trams and pedestrians stand on the terrain or their bridge.
   if (tramView) tramView.terrain = city.terrain;
+  // Ships on the ferry routes (specs/nature.md v2 "Lodě"): scenery, none without ferries.pb.
+  const shipView = city.ferries.length > 0 ? new ShipView(view.scene, city.ferries, tuning) : null;
   pedView.terrain = city.terrain;
   // Police and wanted level (specs/police.md).
   const police = installPolice({ drive, cars: fleet, tuning, t, hud: $('hud'), scene: view.scene });
@@ -600,6 +603,7 @@ async function main(): Promise<void> {
     pedView.update(peds);
     trafficView?.update(view.rig.x, view.rig.y, view.rig.visibleRadius(size.w, size.h, tuning), c.layer);
     tramView?.update(c.layer);
+    shipView?.update(drive.time, c.x, c.y, view.chase, city.terrain.enabled, c.layer);
     view.render();
     drawOverlay();
 
@@ -858,7 +862,7 @@ async function main(): Promise<void> {
   }
   if (import.meta.env.DEV || params.has('debug')) {
     (window as unknown as Record<string, unknown>)['metro'] = {
-      engine, view, drive, fleet, city, tuning, frameTimes, pilot, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop,
+      engine, view, drive, fleet, city, tuning, frameTimes, pilot, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView,
       timing: () => ({ firstFrameMs, loadMs }),
       setCamera,
       appIcon,
