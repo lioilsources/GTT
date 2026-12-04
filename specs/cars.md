@@ -26,6 +26,12 @@ s hotovostí (M1-S11); pravidla na něj jsou připravená už teď.
   (`tags` obsahuje `istanbul`) a tři místní: `sedan_ceylan` (starý sedan „Ceylan 74“), `taxi_ceylan`
   (žluté taxi „Ceylan 74 Taksi“) a `van_dolmus` (minibus „Kervan Dolmuş“, třída `van`, parkuje jako
   dodávka). Laky stylu F (`ceylan_coral`, `ceylan_yellow`, `dolmus_yellow`). Pravidla P0 se nemění.
+- M4 (Tokio, `plans/M4_TOKIO.md` bod 5, parita F-112): v Tokiu parkuje 12 obecných aut (`tags` obsahuje
+  `tokyo`) a čtyři místní: `mini_momiji` (kei auto „Momiji K“, třída `mini`), `taxi_kumo` (taxi
+  „Kumo 90 Cab“), `van_kotori` (kei dodávka „Kotori Kei Van“, třída `van`, rozvoz) a `micro_suzume`
+  (skútr „Suzume 50“, třída `micro`; delší než 1,5 m, bez spritu by se kreslil jako kolo). Laky
+  stylu D (`momiji_mint`, `kumo_green`, `kotori_white`, `suzume_red`). Pravidla P0 se nemění
+  (verze zůstává 2, `vectors/cars.json` beze změny: vektory pracují s cenami z `config`).
 - `vega_roadster` („Vega Roadster“, supersport) má kontejner vzduchu na skok přes kolonu
   (`hop`, `specs/hop.md`); garáž ho zdarma doplní.
 - M2 (`plans/M2_NYC.md` bod 8): New York má 40 aut (`tags` obsahuje `nyc`), napříč všemi třídami

@@ -1,0 +1,22 @@
+{
+  "id": "van_kotori",
+  "name": "Kotori Kei Van",
+  "class": "van",
+  "length_m": 3.4,
+  "width_m": 1.48,
+  "mass": 900,
+  "power": 6.6,
+  "brake": 13.0,
+  "grip_front": 19.5,
+  "grip_rear": 19.0,
+  "drift_bias": 0.4,
+  "steer_speed": 6.4,
+  "top_speed": 27.0,
+  "drivetrain": "rwd",
+  "seats": 2,
+  "tags": ["tokyo"],
+  "price": 5500,
+  "rarity": "common",
+  "tuning_slots": ["engine", "tyres", "brakes"],
+  "paint": "kotori_white"
+}
