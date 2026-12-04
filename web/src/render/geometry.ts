@@ -8,6 +8,7 @@ import { groundColor, rgba, type Palette, type Rgba } from './palette';
 import { cityFlag } from './risograph';
 import { TERRAIN_SPEC } from '../drive/slope';
 import type { Terrain } from '../world/terrain';
+import { SURFACE_NONE, SURFACE_ROAD, SURFACE_ROOF, SURFACE_SIDEWALK } from './surface';
 
 /**
  * Pure geometry for client W: triangles with colours (and UVs for facades) in Babylon axes
@@ -19,7 +20,11 @@ export class Tris {
   pos: number[] = [];
   col: number[] = [];
   uv: number[] = [];
+  /** Surface kind per vertex (specs/style.md v3, surface.ts SURFACE_*): what `kind` was when it was added. */
+  surf: number[] = [];
   idx: number[] = [];
+  /** Surface kind given to the vertices added from now on; 0 = no texture. */
+  kind = SURFACE_NONE;
 
   get vertexCount(): number {
     return this.pos.length / 3;
@@ -29,6 +34,7 @@ export class Tris {
     this.pos.push(x, h, y);
     this.col.push(c[0], c[1], c[2], c[3]);
     this.uv.push(u, v);
+    this.surf.push(this.kind);
     return this.vertexCount - 1;
   }
 
@@ -254,11 +260,13 @@ function roadsOf(city: City, tuning: Tuning, pal: Palette, relief: boolean, lift
     const carriage = e.kept ? Math.max(e.width - 2 * sidewalkM, laneM) / 2 : hw;
     const pieces = edgePieces(e, PIECE_M, relief);
     // Each pass is drawn for the whole edge before the next one, like client F.
-    const passes: [Rgba, number, number, 'ground' | 'bridge' | 'tunnel'][] =
-      layer < 0 ? [[pal.tunnel, carriage, base + RZ.tunnel, 'tunnel']]
-      : layer > 0 ? [[pal.bridgeEdge, hw + 1.2, base + lift + RZ.bridgeEdge, 'bridge'], [pal.bridgeDeck, carriage + 1.0, base + lift + RZ.bridgeDeck, 'bridge']]
-      : e.kept ? [[pal.sidewalk, hw, base + RZ.sidewalk, 'ground'], [pal.asphalt, carriage, base + RZ.asphalt, 'ground']]
-      : [[pal.alley, hw, base + RZ.alley, 'ground']];
+    // Surface texture (specs/style.md v3): deck, asphalt and alleys are road, the sidewalk pass is
+    // sidewalk; tunnels and the bridge edge stay plain.
+    const passes: [Rgba, number, number, 'ground' | 'bridge' | 'tunnel', number][] =
+      layer < 0 ? [[pal.tunnel, carriage, base + RZ.tunnel, 'tunnel', SURFACE_NONE]]
+      : layer > 0 ? [[pal.bridgeEdge, hw + 1.2, base + lift + RZ.bridgeEdge, 'bridge', SURFACE_NONE], [pal.bridgeDeck, carriage + 1.0, base + lift + RZ.bridgeDeck, 'bridge', SURFACE_ROAD]]
+      : e.kept ? [[pal.sidewalk, hw, base + RZ.sidewalk, 'ground', SURFACE_SIDEWALK], [pal.asphalt, carriage, base + RZ.asphalt, 'ground', SURFACE_ROAD]]
+      : [[pal.alley, hw, base + RZ.alley, 'ground', SURFACE_ROAD]];
     // Joint discs lie in the road's plane at the vertex (mean of the grades in and out).
     const slope = (s: number): [number, number] => {
       let gx = 0, gy = 0, n = 0;
@@ -279,12 +287,14 @@ function roadsOf(city: City, tuning: Tuning, pal: Palette, relief: boolean, lift
       const bx = e.pts[2 * s + 2]! - e.pts[2 * s]!, by = e.pts[2 * s + 3]! - e.pts[2 * s + 1]!;
       return Math.abs(Math.atan2(ax * by - ay * bx, ax * bx + ay * by));
     };
-    for (const [col, r, h, which] of passes) {
+    for (const [col, r, h, which, kind] of passes) {
       for (const p of pieces) {
         const t = bucket((p.ax + p.bx) / 2, (p.ay + p.by) / 2)[which];
+        t.kind = kind;
         t.quad(p.ax, p.ay, p.bx, p.by, r, h, col, 0, p.az, p.bz);
         if (p.first && (!relief || p.seg === 0 || turn(p.seg) > 0.1)) t.disc(p.ax, p.ay, r, h + p.az, col, 10, ...(relief ? slope(p.seg) : [0, 0] as const));
         if (p.last && p.seg + 2 === e.pointCount) t.disc(p.bx, p.by, r, h + p.bz, col, 10, ...(relief ? slope(p.seg + 1) : [0, 0] as const));
+        t.kind = SURFACE_NONE;
       }
     }
     if (relief && layer > 0) bridgeSides(pieces, hw + 1.2, base, pal, (x, y) => bucket(x, y).bridge);
@@ -647,7 +657,10 @@ function building(b: BuildingData, pal: Palette, tuning: Tuning, H: number, out:
   const flat = b.landmark <= 0 && pal.roof !== undefined && pal.roofEdge !== undefined;
   const roofC = flat ? shade(pal.roof!, jitter) : shade(base, pal.roofLight * jitter);
   const rb = out.vertexCount;
+  // Surface texture (specs/style.md v3): roofs of ordinary buildings; landmarks and the parapet stay plain.
+  out.kind = b.landmark > 0 ? SURFACE_NONE : SURFACE_ROOF;
   for (let i = 0; i < b.xy.length / 2; i++) out.vertex(xy[2 * i]!, xy[2 * i + 1]!, z1, roofC, ROOF_UV, ROOF_UV);
+  out.kind = SURFACE_NONE;
   for (let k = 0; k + 2 < b.roof.length; k += 3) out.tri(rb + b.roof[k]!, rb + b.roof[k + 1]!, rb + b.roof[k + 2]!);
   if (flat) roofEdgeTris(b, tuning.style.roofEdgeM, z1 + Z.roofEdgeLift, pal.roofEdge!, out);
 }

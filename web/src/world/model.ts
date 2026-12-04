@@ -1,6 +1,7 @@
 import type { Graph, Landmarks, Manifest, Spots, TramGraph } from '../gen/pb/citypack_pb';
 import { RoadClass } from '../gen/pb/citypack_pb';
-import { decodeGraph, decodeLandmarks, decodeManifest, decodeSpots, decodeTrams, type PackSource } from './citypack';
+import { decodeFerries, decodeGraph, decodeLandmarks, decodeManifest, decodeSpots, decodeTrams, type PackSource } from './citypack';
+import { ferryRoutesFromPb, type FerryRoute } from './ferries';
 import { loadModels, type ModelData } from './models';
 import { Terrain } from './terrain';
 
@@ -411,6 +412,8 @@ export class City {
     readonly trams: TrackGraph,
     /** Landmark models (specs/models.md, models.pb); empty without them. */
     readonly models: ModelData[] = [],
+    /** Ferry routes for the ships (specs/nature.md v2 "Lodě", ferries.pb); empty without them. */
+    readonly ferries: FerryRoute[] = [],
   ) {
     this.chunkKeys = new Set(manifest.chunks.map((c) => chunkKey(c.x, c.y)));
     this.terrain = new Terrain(manifest, graph);
@@ -453,6 +456,11 @@ export class City {
       (pb) => TrackGraph.fromPb(pb),
       () => TrackGraph.empty(),
     );
+    // ferries.pb exists from citypack v7 on; an older pack (or a city without ferries) has no ships.
+    const ferries = await src.read('ferries.pb').then((b) => decodeFerries(b)).then(
+      (pb) => ferryRoutesFromPb(pb),
+      (): FerryRoute[] => [],
+    );
     const manifest = await decodeManifest(m!);
     if (manifest.formatVersion !== 1) throw new Error(`citypack format ${manifest.formatVersion} is not supported`);
     const graph = await decodeGraph(g!);
@@ -467,6 +475,7 @@ export class City {
       graph,
       trams,
       models,
+      ferries,
     );
   }
 }
