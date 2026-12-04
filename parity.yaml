@@ -908,5 +908,5 @@
   spec: specs/minigames/okey.md@1
   vectors: vectors/okey.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
