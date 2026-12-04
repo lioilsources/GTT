@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""GTT dávka gtt-npc-cities (docs/art-requests.md kap. 8): šest NPC v podobě Prahy, Tokia a Moskvy.
+"""GTT dávka gtt-npc-cities (docs/art-requests.md kap. 8): šest NPC v podobě Prahy, Tokia, Moskvy a Istanbulu
+(Istanbul: dávka istanbul-npc, seedy 1401–1406).
 Styl a ořez jako várka 1 (make_batch1.py): styl A, manga, šedé pozadí (alfa pak BiRefNet, run_rmbg.py).
 Stejný popis + seed na postavu a město, mění se jen výraz. Dospělí, fiktivní, současné oblečení, bez textu,
 značek a politických symbolů. Vypíše JSONL pro run_board.py.
-  python3 make_npc_cities.py style|all"""
+  python3 make_npc_cities.py style|all [město ...]"""
 import json, sys
 
 A = ("flat vector illustration, cel shading with two or three flat tones per surface, thin dark outline, "
@@ -61,8 +62,23 @@ NPC = {
   "dana": "Dana, a 38-year-old adult Russian woman, busy corporate manager, dark brown hair in a sleek low bun, elegant "
           "black wool coat over a grey suit, small gold earrings, holding a smartphone",
  },
+ "istanbul": {
+  "maya": "Maya, a 24-year-old adult Turkish woman, lifestyle influencer, long wavy dark brown hair with caramel "
+          "highlights, warm brown eyes, cream trench coat over a terracotta knit top, small gold hoop earrings",
+  "theo": "Theo, a 27-year-old adult Turkish man, barista in a coffee house, short dark curly hair, neatly trimmed dark "
+          "beard, light blue linen shirt with rolled-up sleeves under a dark brown leather apron",
+  "ray":  "Ray, a 58-year-old Turkish man, veteran Istanbul taxi driver, short salt-and-pepper hair, thick grey "
+          "moustache, warm kind face with crow's feet, grey knitted vest over a checked shirt",
+  "iris": "Iris, a 29-year-old adult Turkish woman, bookworm, shoulder-length dark brown hair with a fringe, round "
+          "tortoiseshell glasses, mustard yellow cardigan over a white blouse, the strap of a plain canvas tote bag "
+          "on her shoulder",
+  "jules": "Jules, a 31-year-old adult Turkish man, street musician, medium-length black wavy hair tied back, light "
+           "stubble, navy denim shirt, the strap of a long-necked lute across the chest",
+  "dana": "Dana, a 38-year-old adult Turkish woman, busy corporate manager, sleek straight shoulder-length dark brown "
+          "hair, teal tailored blazer over a cream blouse, small gold earrings, holding a smartphone",
+ },
 }
-SEED0 = {"prague": 1101, "tokyo": 1201, "moscow": 1301}
+SEED0 = {"prague": 1101, "tokyo": 1201, "moscow": 1301, "istanbul": 1401}
 IDS = ["maya", "theo", "ray", "iris", "jules", "dana"]
 out = []
 
@@ -83,7 +99,7 @@ def person(city, nid):
 
 
 mode = sys.argv[1]
-for city in NPC:
+for city in sys.argv[2:] or NPC:
     for nid in (["maya"] if mode == "style" else IDS):
         person(city, nid)
 for j in out:
