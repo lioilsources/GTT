@@ -23,7 +23,7 @@
   spec: specs/world.md@1
   lead: flutter
   flutter: done
-  web: wip
+  web: done
 - id: F-004
   name: M0 drive physics (tyre model, handbrake, layers; v3 quick 180 step 3b, v4 front pivot, v5 donut, v6 drivetrain)
   level: P1
@@ -46,8 +46,8 @@
   spec: specs/bench.md@2
   lead: web
   flutter: done
-  web: todo
-  checks: {flutter: pass, web: pending}
+  web: done
+  checks: {flutter: pass, web: pass}
 - id: F-007
   name: Minigame contract and Gallery
   level: P2
@@ -330,8 +330,8 @@
   level: P1
   spec: specs/style.md@2
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
   checks: {flutter: pass, web: pass}
 
 - id: F-105
@@ -699,7 +699,7 @@
   spec: specs/firstrun.md@4
   lead: web
   flutter: done
-  web: todo
+  web: done
 
 - id: F-078
   name: Moscow in the clients (bundled pack, palette style E, city switching)
