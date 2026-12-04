@@ -881,7 +881,7 @@
   spec: specs/minigames/balik.md@1
   vectors: vectors/balik.json
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-104
@@ -890,7 +890,7 @@
   spec: specs/minigames/dondurma.md@1
   vectors: vectors/dondurma.json
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-102
