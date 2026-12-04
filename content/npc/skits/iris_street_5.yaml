@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris under the cherry blossoms in Ueno Park, using fallen petals as bookmarks while picnic groups claim every patch of grass.
+id: iris_street_5
+character: iris
+context: street
+city: tokyo
+beats:
+  - npc:
+      en: "Careful, don't step on the blue sheet. Someone has been guarding it since six this morning. Here, picnic spots are booked like theatre seats."
+      cs: "Pozor, nešlápni na tu modrou plachtu. Někdo ji tu hlídá od šesti od rána. Tady se místa na piknik rezervují jako sedadla v divadle."
+    replies:
+      flirt:
+        en: "Is the seat next to you free?"
+        cs: "Je místo vedle tebe volné?"
+      joke:
+        en: "Can I book a square metre for later?"
+        cs: "Můžu si zarezervovat metr čtvereční na později?"
+      dry:
+        en: "Thanks. Where can I walk, then?"
+        cs: "Díky. Kudy se tedy dá chodit?"
+    reactions:
+      flirt:
+        en: "It's a bench, not a sheet. Benches are first come. You came. Sit."
+        cs: "Tohle je lavička, ne plachta. Na lavičky platí, kdo dřív přijde. Jsi tu. Sedni si."
+      joke:
+        en: "You'd have to be here at dawn. With snacks. And a very serious face."
+        cs: "Pak by se sem muselo chodit za svítání. Se svačinou. A s hodně vážným výrazem."
+      dry:
+        en: "On the gravel path. The grass belongs to the sheets until April."
+        cs: "Po štěrkové cestě. Tráva patří do dubna plachtám."
+  - npc:
+      en: "Look. A petal landed right on page ninety. I'm using them as bookmarks. By next week my book will be pink and slightly crunchy."
+      cs: "Podívej. Okvětní lístek mi přistál přesně na devadesáté stránce. Používám je jako záložky. Do příštího týdne bude moje knížka růžová a trochu křupavá."
+    replies:
+      flirt:
+        en: "The tree has good taste. It picked you."
+        cs: "Ten strom má vkus. Vybral si tebe."
+      joke:
+        en: "A pink, crunchy book. Sounds like a snack."
+        cs: "Růžová křupavá knížka. Zní to jako svačina."
+      dry:
+        en: "Pressed petals last a long time."
+        cs: "Vylisované lístky vydrží dlouho."
+    reactions:
+      flirt:
+        en: "It picked page ninety. That's where the love letter is. Coincidence."
+        cs: "Vybral si devadesátou stránku. Tam je ten milostný dopis. Náhoda."
+      joke:
+        en: "Don't give the crows ideas."
+        cs: "Nenaváděj vrány."
+      dry:
+        en: "Years. I still have one from a park in another city. It smells of nothing now. Like a memory."
+        cs: "Roky. Pořád mám jeden z parku v jiném městě. Teď už nevoní. Jako vzpomínka."
+  - npc:
+      en: "They say the blossoms last only about a week. Everybody comes out, eats, sings, and it's over. It's the shortest season I know. Like a short story."
+      cs: "Říká se, že květy vydrží jen asi týden. Všichni vyjdou ven, jedí, trochu zpívají a pak je konec. Je to nejkratší roční období, co znám. Jako povídka."
+    replies:
+      flirt:
+        en: "Short stories can be the best ones."
+        cs: "Povídky bývají ty nejlepší."
+      joke:
+        en: "And the rainy season is the novel?"
+        cs: "A období dešťů je román?"
+      dry:
+        en: "One week. Better not waste it."
+        cs: "Jeden týden. Neměl by se promarnit."
+    reactions:
+      flirt:
+        en: "If the ending is good. Let's see how this one ends."
+        cs: "Když mají dobrý konec. Uvidíme, jak skončí tahle."
+      joke:
+        en: "A long, wet trilogy. With umbrellas on every page."
+        cs: "Dlouhá mokrá trilogie. S deštníkem na každé stránce."
+      dry:
+        en: "That's why I'm reading outside. In the wind. With cold fingers."
+        cs: "Proto čtu venku. Ve větru. Se studenými prsty."
+  - npc:
+      en: "The museum is just up there, but I can't go in today. It feels rude to the trees. They only get one week. The paintings get all year."
+      cs: "Muzeum je hned tam nahoře, ale dneska dovnitř nemůžu. Přišlo by mi to vůči stromům nezdvořilé. Mají jen jeden týden. Obrazy mají celý rok."
+    replies:
+      flirt:
+        en: "Then stay out here with me. And the trees."
+        cs: "Tak zůstaň venku se mnou. A se stromy."
+      joke:
+        en: "Tell the paintings you're sorry."
+        cs: "Omluv se obrazům."
+      dry:
+        en: "Museum next week, then."
+        cs: "Tak muzeum příští týden."
+    reactions:
+      flirt:
+        en: "You and the trees. Good company. Neither of you talks during my chapter."
+        cs: "Ty a stromy. Dobrá společnost. Ani jeden mi nemluví do kapitoly."
+      joke:
+        en: "I'll send them a postcard. Of a cherry tree."
+        cs: "Pošlu jim pohlednici. S třešní."
+      dry:
+        en: "When it rains. Rain is for museums."
+        cs: "Až bude pršet. Déšť je na muzea."
+  - npc:
+      en: "I bought two sweet bean buns from a stall at the gate. I was going to eat both. But one of them looks like it wants to be shared."
+      cs: "U brány jsem si koupila dvě buchtičky se sladkými fazolemi. Chtěla jsem sníst obě. Ale jedna z nich vypadá, že by se chtěla rozdělit."
+    replies:
+      flirt:
+        en: "I'll take it. And the company."
+        cs: "Beru. I se společností."
+      joke:
+        en: "Did the bun tell you that?"
+        cs: "To ti řekla ta buchtička?"
+      dry:
+        en: "Thanks. That's kind."
+        cs: "Díky. To je milé."
+    reactions:
+      flirt:
+        en: "Then stay until the last petal of page ninety. Then we'll see."
+        cs: "Tak zůstaň do posledního lístku z devadesáté stránky. Pak uvidíme."
+      joke:
+        en: "Buns can't talk. But this one has a very expressive face."
+        cs: "Buchtičky nemluví. Ale tahle má hodně výrazný obličej."
+      dry:
+        en: "Kind and a bit selfish. Now I have someone to read the love letter to."
+        cs: "Milé a trochu sobecké. Teď mám komu přečíst ten milostný dopis."

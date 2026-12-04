@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules right after the player beat him at a festival stall game by the Shinobazu Pond, lanterns lit and a giant plush prize at stake.
+id: jules_minigame_win_4
+character: jules
+context: minigame_win
+city: tokyo
+beats:
+  - npc:
+      en: "No way. You won. The stall lady is clapping. She never claps. She didn't clap when I played her a whole song."
+      cs: "To není možné. Vyhráváš. Paní od stánku tleská. Ta nikdy netleská. Netleskala, ani když jsem jí zahrál celou písničku."
+    replies:
+      flirt:
+        en: "I'll clap for your song. Later."
+        cs: "Já ti za tu písničku zatleskám. Později."
+      joke:
+        en: "Maybe the song was the problem."
+        cs: "Možná byl problém v té písničce."
+      dry:
+        en: "Lucky round. Thanks."
+        cs: "Šťastné kolo. Díky."
+    reactions:
+      flirt:
+        en: "Later. I like later. Later has possibilities."
+        cs: "Později. To mám rád. Později má spoustu možností."
+      joke:
+        en: "Ouch. It was a ballad. About noodles. Fine, maybe."
+        cs: "Au. Byla to balada. O nudlích. Dobře, možná."
+      dry:
+        en: "Lucky? Every single shot. That's not luck, that's a career."
+        cs: "Štěstí? Každý jeden pokus. To není štěstí, to je kariéra."
+  - npc:
+      en: "Your prize is that plush thing. The big one. It's a… fish? A cloud? A fish that is also a cloud. It's bigger than my guitar case."
+      cs: "Tvoje cena je tamhleta plyšová věc. Ta velká. Je to… ryba? Mrak? Ryba, která je zároveň mrak. Je větší než moje pouzdro na kytaru."
+    replies:
+      flirt:
+        en: "Want it? A gift from me."
+        cs: "Chceš ji? Dárek ode mě."
+      joke:
+        en: "A cloud fish. It swims in the rain."
+        cs: "Mraková ryba. Plave v dešti."
+      dry:
+        en: "How do I carry that on the train?"
+        cs: "Jak to mám odvézt vlakem?"
+    reactions:
+      flirt:
+        en: "For me? Okay, that's a first. Usually people give me coins. Not fish."
+        cs: "Pro mě? Dobře, to je poprvé. Obvykle mi lidi dávají mince. Ne ryby."
+      joke:
+        en: "Perfect for the rainy season. It'll be very happy here."
+        cs: "Ideální na období dešťů. Bude tu hrozně šťastná."
+      dry:
+        en: "Buy it a ticket. It's taller than half the passengers."
+        cs: "Kup jí jízdenku. Je vyšší než půlka cestujících."
+  - npc:
+      en: "The lanterns over the pond just came on. Red and white, all in a row. If I had my guitar out, this would be my best night of tips ever."
+      cs: "Nad rybníkem se zrovna rozsvítily lampiony. Červené a bílé, pěkně v řadě. Kdybych měl kytaru venku, byl by to můj nejlepší večer na spropitném."
+    replies:
+      flirt:
+        en: "Play one song. Just for me."
+        cs: "Zahraj jednu. Jen pro mě."
+      joke:
+        en: "Play for the fish. It's a big fan."
+        cs: "Zahraj té rybě. Je velká fanynka."
+      dry:
+        en: "Then get it out."
+        cs: "Tak ji vytáhni."
+    reactions:
+      flirt:
+        en: "Just for you. And the lanterns. They're listening too."
+        cs: "Jen pro tebe. A pro lampiony. Ty poslouchají taky."
+      joke:
+        en: "The biggest fan I've ever had. Literally. It takes up a bench."
+        cs: "Největší fanynka, co jsem kdy měl. Doslova. Zabere celou lavičku."
+      dry:
+        en: "Can't. The stall lady said no busking near her stall. Rival business."
+        cs: "Nejde. Paní od stánku řekla, že u ní se na ulici nehraje. Konkurence."
+  - npc:
+      en: "I'm writing a song about this. Working title: ‘Beaten by a Cloud Fish’. Verse one is me losing. Verse two is me losing more beautifully."
+      cs: "Píšu o tom písničku. Pracovní název: „Porazila mě mraková ryba“. První sloka je o tom, jak prohrávám. Druhá o tom, jak prohrávám ještě krásněji."
+    replies:
+      flirt:
+        en: "Put me in the chorus."
+        cs: "Dej mě do refrénu."
+      joke:
+        en: "Verse three: the fish gets a record deal."
+        cs: "Třetí sloka: ryba dostane nahrávací smlouvu."
+      dry:
+        en: "Two verses is enough."
+        cs: "Dvě sloky stačí."
+    reactions:
+      flirt:
+        en: "You're already the chorus. That's why it's catchy."
+        cs: "V refrénu už jsi. Proto je tak chytlavý."
+      joke:
+        en: "And I play backup. Story of my life!"
+        cs: "A já jí dělám doprovod. Příběh mého života!"
+      dry:
+        en: "Two verses. Short and painful. My specialty."
+        cs: "Dvě sloky. Krátké a bolestivé. Moje specialita."
+  - npc:
+      en: "Rematch next festival? I'll practise on cans in the park. And you bring the fish. For moral support. Mine, not yours."
+      cs: "Odveta na příští slavnosti? Budu trénovat na plechovkách v parku. A ty přines tu rybu. Pro morální podporu. Moji, ne tvoji."
+    replies:
+      flirt:
+        en: "I'll bring the fish. And myself."
+        cs: "Přinesu rybu. A sebe."
+      joke:
+        en: "The fish wants a percentage."
+        cs: "Ryba chce procenta."
+      dry:
+        en: "Next festival. Deal."
+        cs: "Příští slavnost. Platí."
+    reactions:
+      flirt:
+        en: "Both. Perfect. The fish can sit between us. Or not. See you!"
+        cs: "Oba. Dokonalé. Ryba může sedět mezi námi. Nebo nemusí. Uvidíme se!"
+      joke:
+        en: "Ten percent. Paid in noodles. Bye!"
+        cs: "Deset procent. V nudlích. Ahoj!"
+      dry:
+        en: "Deal. Practice starts tomorrow. Bye!"
+        cs: "Platí. Trénink začíná zítra. Ahoj!"

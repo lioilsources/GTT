@@ -14,7 +14,7 @@ checks:
   M0-A3: {city: nyc, min: 15, client: decide, expect: "Slepý test památek na 3 lidech podle docs/m0-test.md."}
   M0-A4: {city: "", min: 5, client: decide, expect: "Po týdnu jízdy vybrat schéma ovládání A/B/C a potvrdit tuning.yaml (ladicí panel → Kopírovat)."}
   M0-A5: {city: "", min: 2, client: decide, expect: "Rozhodnout R3 / bránu G1 podle čísel z M0-A1 a D1-2."}
-  D1-1: {city: nyc, q: "city=nyc", min: 3, client: w, expect: "Hračka M0 na telefonu: jízda po Midtownu bez sekání, mosty a tunely drží vrstvu."}
+  D1-1: {city: nyc, q: "city=nyc", min: 3, client: w, expect: "Hračka M0 na telefonu: jízda po Midtownu bez sekání, mosty a tunely drží vrstvu; přepnout noc (okna, lampy, kužel světel) a zpět."}
   D1-2: {city: nyc, q: "city=nyc&bench", min: 5, client: decide, expect: "Benchmark W i F na obou telefonech (fps, start, paměť); baterii ručně 10 minut."}
   D1-3: {city: "", min: 5, client: decide, expect: "Doplnit čísla z D1-2 do plans/BAKEOFF_REPORT.md a potvrdit závěr."}
   D2-1: {city: "", q: "gallery", min: 2, client: w, expect: "Galerie ukáže všechny minihry, výběr soupeře a úrovně, každá se spustí a jde zavřít."}
@@ -51,7 +51,7 @@ checks:
   M2-S1: {city: nyc, q: "city=nyc", min: 4, client: w, expect: "Hledanost 3: zátaras dvou hlídek napříč silnicí před hráčem; po úniku zmizí."}
   M2-S2: {city: nyc, q: "city=nyc", min: 3, client: w, expect: "Zvonící budka: tlačítko Zvednout, nabídka minihry s bonusem."}
   M2-S3: {city: nyc, q: "city=nyc", min: 3, client: w, expect: "Metro: vstup se odemkne průjezdem, přesun na jinou stanici; aplikace Taxi."}
-  M2-ST: {city: prague, q: "city=prague", min: 2, client: w, expect: "Skiny: NYC plochý vektor se stíny, Praha risograf; obojí na telefonu čitelné."}
+  M2-ST: {city: prague, q: "city=prague", min: 2, client: w, expect: "Skiny: NYC plochý vektor se stíny, Praha risograf; obojí na telefonu čitelné, i v pohledu Za autem (W i F: stíny, atika, risograf) bez poklesu pod 60 fps."}
   M2-AR: {city: nyc, q: "city=nyc&skits", min: 2, client: w, expect: "Portréty a busty v dialogu a nabídce budky, pohlednice v Pasu: rozložení na telefonu."}
   M2-S4: {city: nyc, q: "city=nyc", min: 3, client: w, expect: "Fotomísto: Foťák, rámování, snímek v Pasu."}
   M2-S5: {city: nyc, q: "city=nyc", min: 3, client: w, expect: "Bar: karta podniku, vybraná minihra, pivo zpomalí řízení."}
@@ -109,6 +109,7 @@ checks:
   M9-S10: {city: istanbul, q: "city=istanbul", min: 6, client: w, expect: "Trajekt: projet kolem přístaviště Karaköy (u Galatského mostu) → toast „Přístaviště odemčeno“; dojet k přístavišti Kadıköy nebo Üsküdar (přes Bosporský most) a odemknout ho; zastavit u přístaviště → tlačítko Trajekt; karta ukáže jen přístaviště s cenou, výběr → karta s lodí a přesun na druhý břeh, hotovost ubyde. U stanice metra je dál tlačítko Metro jen se stanicemi. Aplikace F: totéž."}
   M9-S9: {city: istanbul, q: "city=istanbul&camera=chase&debug", min: 6, client: w, expect: "Ruční modely: Hagia Sofia (kupole 56 m, čtyři minarety), Modrá mešita (kaskáda kupolí, šest minaretů), Nová mešita v Eminönü, Galatská věž s olověným kuželem, Dívčí věž na skalce; kupole a kužely olověně šedé, nic nevisí ani se nepřekrývá se sousedy; FPS u Sultanahmetu 60."}
   M9-S5: {city: istanbul, q: "city=istanbul&gallery", min: 10, client: decide, expect: "Galerie → Okey: líznout nebo vzít odhoz zleva, Seřadit (postupky/skupiny), odhodit tažením; okey s tyrkysovým kroužkem; kolo 2–4 min. Rybaření z mostu: nahodit tahem, ťuk při záběru, zdolat držením (vlasec nepřetrhnout). Chyť zmrzlinu: ťuknout až při opravdové nabídce, finty neberou. Rozhodnout obtížnost (úroveň 5 okno 0,37 s) a 2★ za remízu v Okey."}
+  M4-S6: {city: tokyo, q: "city=tokyo&gallery", min: 10, client: decide, expect: "Galerie → Daruma otoši: tah napříč spodním špalkem, délka tahu = síla (značka ideálu na měřáku), věž se kývá a moc slabá/silná rána ji shodí; tři věže. Kendama: klepnout při dopadu kuličky, při šipce tah nahoru (hrot), tři upuštění konec. Šógi: minišógi 5×5, klepnout na kámen ukáže tahy, sebrané kameny v ruce jdou vysadit, kandži čitelné. Na telefonu (F i W) zkontrolovat kandži; rozhodnout výběr her (plán: „Výběr potvrdí Ol1n“) a obtížnost (Daruma okno ±8 na úrovni 5, Šógi hloubka 3)."}
   M9-S6: {city: istanbul, q: "city=istanbul&skits", min: 5, client: decide, expect: "Istanbul: rozhovory postav s istanbulskou příchutí (trajekt, simit, çay, Galatský most), v istanbulské podobě postav; přečíst texty v content/npc/skits/*_4.yaml a *_3.yaml s city: istanbul (DRAFT)."}
   M9-S7: {city: istanbul, q: "city=istanbul", min: 6, client: w, expect: "Rádio: po skladbě moderátor turecky a fíkra o Nasreddinu Hodžovi (české překlady v content/radio/jokes.tr.yaml); posoudit hlas a výběr. Aplikace F: totéž."}
   M9-S8: {city: istanbul, q: "city=istanbul", min: 5, client: decide, expect: "Spolu: dva telefony v Istanbulu se vidí; v aplikaci Cesty má Istanbul počet lidí a sraz (např. u Dívčí věže)."}
@@ -133,3 +134,4 @@ checks:
   M6-A2: {city: moscow, q: "city=moscow&bench", min: 5, client: decide, expect: "Moskva na Pixelu 8a a iPhonu 12 mini (W i F): Tverská a okolí Kremlu, fps_avg ≥ 60."}
   M6-A3: {city: moscow, q: "city=moscow", min: 6, client: w, expect: "10× přepnout NYC → Praha → Tokio → Moskva → NYC přes Cesty bez pádu."}
   M9-A2: {city: istanbul, q: "city=istanbul&bench", min: 5, client: decide, expect: "Istanbul na Pixelu 8a a iPhonu 12 mini (W i F): Galatský most a Sultanahmet, fps_avg ≥ 60."}
+  L-S7: {city: "", min: 4, client: w, expect: "Na telefonu na mobilních datech v anonymním okně (bez uloženého stavu): při načítání text „Stahuji …“ s procenty roste k 99 % a nikdy neklesne; po načtení karta s ovládáním a pěti městy, „Jedeme“ ji zavře a po obnovení stránky se už neukáže; v novém anonymním okně klepnout na jiné město, přepne se jako z Cest. V aplikaci F totéž při prvním spuštění (procenta z balíčku v aplikaci)."}

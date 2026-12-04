@@ -118,6 +118,8 @@ class Scene3D {
   bool _marksBusy = false;
   final _sky = Paint();
   final _img = Paint()..filterQuality = FilterQuality.low;
+  ui.ImageFilter? _risoFilter;
+  Paint? _risoPaint;
 
   Tuning get t => game.tuning;
 
@@ -306,6 +308,13 @@ class Scene3D {
     // Sky: zenith at the top to the horizon at the horizon line (a far point at eye height).
     final hz = view.toScreen(e.x + fx * 2000, e.y + fy * 2000, e.z);
     final hy = (hz?.$2 ?? size.height * 0.3).clamp(1.0, size.height);
+    // Risograph (specs/style.md "Šikmé pohledy"): over the sky and the whole 3D image (the cars
+    // are in it), under the overlays and HUD.
+    final riso = game.renderer.worldFilter;
+    if (riso != null) {
+      if (!identical(riso, _risoFilter)) _risoPaint = Paint()..imageFilter = (_risoFilter = riso);
+      canvas.saveLayer(Offset.zero & size, _risoPaint!);
+    }
     if (inTunnel) {
       canvas.drawRect(Offset.zero & size, _sky..shader = null..color = const ui.Color(Tokens.colorWorldTunnelShade).withValues(alpha: 1));
     } else {
@@ -318,6 +327,7 @@ class Scene3D {
       Offset.zero & size,
       _img,
     );
+    if (riso != null) canvas.restore();
     img.dispose();
     return true;
   }
@@ -356,6 +366,8 @@ class Scene3D {
   void _build(_ChunkGpu g, Palette pal, RoadMeshes roads) {
     final c = g.chunk;
     final nature = game.city.nature.enabled;
+    final shadowColor = castShadowOn(t.style, game.city.id, night: pal.night) ? pal.castShadow : null;
+    final sd = shadowDirection(pal.sunX, pal.sunY);
     final gr = buildGround(
       c,
       roads,
@@ -364,6 +376,11 @@ class Scene3D {
       nature: nature,
       tracks: game.city.trams.isEmpty ? null : game.city.trams,
       railGaugeM: t.trams.railGaugeM,
+      // Style A cast shadows as from above (specs/style.md v2, "Šikmé pohledy"), by day only.
+      castShadows: shadowColor == null
+          ? const []
+          : c.shadows(dirX: sd.$1, dirY: sd.$2, ratio: t.style.shadowRatio, maxM: t.style.shadowMaxM),
+      castShadowColor: shadowColor,
     );
     addDeckSkirts(gr.skirts, c, game.city.graph, pal);
     final bm = Mesh3(8192, 24576);

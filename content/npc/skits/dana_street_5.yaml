@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana on Marunouchi Station Plaza at morning rush, admiring the painted queue lines on the platforms and the trains that leave to the second.
+id: dana_street_5
+character: dana
+context: street
+city: tokyo
+beats:
+  - npc:
+      en: "Don't stop in the middle, please. Keep left. This plaza moves like a well-run meeting. Nobody talks, everybody arrives."
+      cs: "Nezastavuj se uprostřed, prosím. Drž se vlevo. Tohle náměstí se hýbe jako dobře vedená porada. Nikdo nemluví a všichni dorazí."
+    replies:
+      flirt:
+        en: "I stopped because you walked by."
+        cs: "Zastavilo mě, že jsi šla kolem."
+      joke:
+        en: "A meeting with no slides? Sounds like a dream."
+        cs: "Porada bez prezentace? To zní jako sen."
+      dry:
+        en: "Sorry. Keeping left."
+        cs: "Promiň. Držím se vlevo."
+    reactions:
+      flirt:
+        en: "Then walk with me. Stopping is the only thing that's not allowed here."
+        cs: "Tak pojď se mnou. Zastavit se je tu jediná věc, co se nesmí."
+      joke:
+        en: "No slides, no jokes. Just feet. Keep up."
+        cs: "Žádné slajdy, žádné vtipy. Jen nohy. Drž krok."
+      dry:
+        en: "Thank you. You learn fast. That's rare at this hour."
+        cs: "Děkuju. Rychle se učíš. To je v tuhle hodinu vzácné."
+  - npc:
+      en: "Have you seen the platforms? Lines painted on the floor, where to queue, where the doors will open. Exactly where. I want that for my office."
+      cs: "Vidíš ta nástupiště? Čáry namalované na zemi, kde stát ve frontě, kde se otevřou dveře. Přesně kde. Tohle chci do kanceláře."
+    replies:
+      flirt:
+        en: "Paint a line to your desk. I'll queue."
+        cs: "Namaluj čáru k tvému stolu. Postavím se do fronty."
+      joke:
+        en: "Lines on the floor for the coffee machine?"
+        cs: "Čáry na podlaze ke kávovaru?"
+      dry:
+        en: "Clear rules. People like them."
+        cs: "Jasná pravidla. Lidi je mají rádi."
+    reactions:
+      flirt:
+        en: "A queue to my desk. Short, I hope. I don't do long meetings."
+        cs: "Fronta k mému stolu. Doufám, že krátká. Dlouhé schůzky nedělám."
+      joke:
+        en: "Especially for the coffee machine. That's where wars start."
+        cs: "Hlavně ke kávovaru. Tam začínají války."
+      dry:
+        en: "They do. Nobody argues with paint."
+        cs: "Mají. S barvou na zemi se nikdo nehádá."
+  - npc:
+      en: "My train leaves at 8:14. Not around 8:14. At 8:14. I've been here eleven days and it hasn't been late once. Neither have I. We understand each other."
+      cs: "Můj vlak jede v 8:14. Ne kolem 8:14. V 8:14. Jsem tu jedenáct dní a ještě ani jednou nepřijel pozdě. Já taky ne. Rozumíme si."
+    replies:
+      flirt:
+        en: "Finally someone who matches your standards."
+        cs: "Konečně někdo, kdo drží tvoji laťku."
+      joke:
+        en: "Are you two dating?"
+        cs: "Vy dva spolu chodíte?"
+      dry:
+        en: "Then you have six minutes."
+        cs: "Tak máš šest minut."
+    reactions:
+      flirt:
+        en: "A train. My standards are met by a train. Don't tell my team."
+        cs: "Vlak. Moji laťku drží vlak. Neříkej to mému týmu."
+      joke:
+        en: "Strictly professional. Eleven punctual dates, no drama."
+        cs: "Čistě pracovně. Jedenáct dochvilných schůzek, žádné drama."
+      dry:
+        en: "Five and a half. But yes. Thank you for counting."
+        cs: "Pět a půl. Ale ano. Díky, že počítáš."
+  - npc:
+      en: "The only thing I can't schedule here is the rain. Rainy season, they said. It rains when it wants. I got a clear umbrella from a machine. It was on time."
+      cs: "Jediné, co tu nenaplánuju, je déšť. Období dešťů, říkali. Prší, kdy se mu zachce. Koupila jsem průhledný deštník z automatu. I ten deštník byl včas."
+    replies:
+      flirt:
+        en: "Share it with me if it starts?"
+        cs: "Půjčíš mi kus, kdyby začalo pršet?"
+      joke:
+        en: "Put the rain in your calendar. It'll feel guilty."
+        cs: "Dej déšť do kalendáře. Bude mít výčitky."
+      dry:
+        en: "Clear umbrella. Practical."
+        cs: "Průhledný deštník. Praktické."
+    reactions:
+      flirt:
+        en: "Half of it. Left half. We keep left."
+        cs: "Polovinu. Levou polovinu. Držíme se vlevo."
+      joke:
+        en: "I tried. It declined the invite."
+        cs: "Zkoušela jsem to. Pozvánku odmítl."
+      dry:
+        en: "You can see the traffic lights through it. Efficient."
+        cs: "Je přes něj vidět na semafor. Efektivní."
+  - npc:
+      en: "That's my line on the platform. Thank you for the walk. You didn't slow me down once. That's my highest compliment."
+      cs: "Tamhle je moje čára na nástupišti. Díky za doprovod. S tebou jsem ani jednou nezpomalila. To je ode mě nejvyšší pochvala."
+    replies:
+      flirt:
+        en: "Same time tomorrow? 8:08 at the plaza?"
+        cs: "Zítra ve stejnou dobu? V 8:08 na náměstí?"
+      joke:
+        en: "I'll paint myself a line next to yours."
+        cs: "Namaluju si čáru vedle tvojí."
+      dry:
+        en: "Have a good day, Dana."
+        cs: "Hezký den, Dano."
+    reactions:
+      flirt:
+        en: "8:08. If you're 8:09, I'm gone. Bye."
+        cs: "8:08. Jestli přijdeš v 8:09, už tu nejsem. Ahoj."
+      joke:
+        en: "Bring your own paint. Bye!"
+        cs: "Barvu si přines vlastní. Ahoj!"
+      dry:
+        en: "You too. Keep left."
+        cs: "Ty taky. Drž se vlevo."

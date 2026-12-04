@@ -1,0 +1,2059 @@
+{
+ "module": "shogi",
+ "specVersion": 1,
+ "$comment": "specs/minigames/shogi.md; AI moves as {by: ai, level} decided by aiAction (negamax over the ai stream), player moves and drops written out (chosen by a second negamax bot); recorded by web (metro vectors record --client web --module shogi).",
+ "cases": [
+  {
+   "name": "level 1: short game with captures and drops (player bot level 5)",
+   "config": {
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "maxPlies": 120,
+    "fastPlies": 50
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "from": 23,
+      "to": 11
+     },
+     "state": {
+      "board": "rbsgk....p.B...P....KGS.R",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "r.sgk....p.B.b.P....KGS.R",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 22,
+      "to": 17
+     },
+     "state": {
+      "board": "r.sgk....p.B.b.P.S..KG..R",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "r.s.k..g.p.B.b.P.S..KG..R",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 17,
+      "to": 13
+     },
+     "state": {
+      "board": "r.s.k..g.p.B.S.P....KG..R",
+      "hand": [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "r.s.k....p.g.S.P....KG..R",
+      "hand": [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "turn": "player",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "drop": 3,
+      "to": 8
+     },
+     "state": {
+      "board": "r.s.k...Bp.g.S.P....KG..R",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "turn": "ai",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "r...k...sp.g.S.P....KG..R",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "turn": "player",
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 13,
+      "to": 9
+     },
+     "state": {
+      "board": "r...k...sS.g...P....KG..R",
+      "hand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "turn": "ai",
+      "plies": 9,
+      "over": true,
+      "winner": "player",
+      "byCount": false,
+      "rng": 3
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 230,
+    "byCount": false,
+    "player": 23,
+    "ai": 37,
+    "plies": 9
+   }
+  },
+  {
+   "name": "level 3 vs player bot level 4",
+   "config": {
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "maxPlies": 120,
+    "fastPlies": 50
+   },
+   "seed": 11,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "from": 15,
+      "to": 10
+     },
+     "state": {
+      "board": "rbsgk....pP.........KGSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": ".bsgk....pr.........KGSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 20,
+      "to": 16
+     },
+     "state": {
+      "board": ".bsgk....pr.....K....GSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": ".b.gk.s..pr.....K....GSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 21,
+      "to": 17
+     },
+     "state": {
+      "board": ".b.gk.s..pr.....KG....SBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "...gkbs..pr.....KG....SBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 16,
+      "to": 21
+     },
+     "state": {
+      "board": "...gkbs..pr......G...KSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "..g.kbs..pr......G...KSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 17,
+      "to": 11
+     },
+     "state": {
+      "board": "..g.kbs..prG.........KSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 9,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "..g.kb...prs.........KSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 10,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 23,
+      "to": 11
+     },
+     "state": {
+      "board": "..g.kb...prB.........KS.R",
+      "hand": [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 11,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "..g.kb...p.r.........KS.R",
+      "hand": [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       1,
+       0
+      ],
+      "turn": "player",
+      "plies": 12,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 21,
+      "to": 15
+     },
+     "state": {
+      "board": "..g.kb...p.r...K......S.R",
+      "hand": [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       1,
+       0
+      ],
+      "turn": "ai",
+      "plies": 13,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "..g.kb...ppr...K......S.R",
+      "hand": [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       1,
+       1,
+       0
+      ],
+      "turn": "player",
+      "plies": 14,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 15,
+      "to": 20
+     },
+     "state": {
+      "board": "..g.kb...ppr........K.S.R",
+      "hand": [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       1,
+       1,
+       0
+      ],
+      "turn": "ai",
+      "plies": 15,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "..g.kb...ppr...g....K.S.R",
+      "hand": [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "turn": "player",
+      "plies": 16,
+      "over": true,
+      "winner": "ai",
+      "byCount": false,
+      "rng": 11
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 200,
+    "byCount": false,
+    "player": 20,
+    "ai": 40,
+    "plies": 16
+   }
+  },
+  {
+   "name": "level 5 (depth 3) vs player bot level 3, first 16 plies",
+   "config": {
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "maxPlies": 120,
+    "fastPlies": 50
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "from": 15,
+      "to": 10
+     },
+     "state": {
+      "board": "rbsgk....pP.........KGSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": ".bsgk....pr.........KGSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 20,
+      "to": 16
+     },
+     "state": {
+      "board": ".bsgk....pr.....K....GSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": ".b.gk.s..pr.....K....GSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 21,
+      "to": 17
+     },
+     "state": {
+      "board": ".b.gk.s..pr.....KG....SBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "...gkbs..pr.....KG....SBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 16,
+      "to": 21
+     },
+     "state": {
+      "board": "...gkbs..pr......G...KSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..g.kbs..pr......G...KSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 17,
+      "to": 11
+     },
+     "state": {
+      "board": "..g.kbs..prG.........KSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 9,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..g.kb...prs.........KSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 10,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 23,
+      "to": 11
+     },
+     "state": {
+      "board": "..g.kb...prB.........KS.R",
+      "hand": [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 11,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..g.k....prb.........KS.R",
+      "hand": [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       1,
+       0
+      ],
+      "turn": "player",
+      "plies": 12,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 21,
+      "to": 16
+     },
+     "state": {
+      "board": "..g.k....prb....K.....S.R",
+      "hand": [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       1,
+       0
+      ],
+      "turn": "ai",
+      "plies": 13,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..g.k...bprb....K.....S.R",
+      "hand": [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 14,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 16,
+      "to": 21
+     },
+     "state": {
+      "board": "..g.k...bprb.........KS.R",
+      "hand": [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 15,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..g.k....prb........hKS.R",
+      "hand": [
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 16,
+      "over": true,
+      "winner": "ai",
+      "byCount": false,
+      "rng": 7
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 200,
+    "byCount": false,
+    "player": 20,
+    "ai": 43,
+    "plies": 16
+   }
+  },
+  {
+   "name": "timeout after 10 actions counts material",
+   "config": {
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "maxPlies": 120,
+    "fastPlies": 50
+   },
+   "seed": 21,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "from": 23,
+      "to": 11
+     },
+     "state": {
+      "board": "rbsgk....p.B...P....KGS.R",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 21
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": ".bsgk....p.B...r....KGS.R",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 21
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 11,
+      "to": 15
+     },
+     "state": {
+      "board": ".bsgk....p.....B....KGS.R",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 21
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "..sgkb...p.....B....KGS.R",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 21
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "drop": 4,
+      "to": 0
+     },
+     "state": {
+      "board": "R.sgkb...p.....B....KGS.R",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 21
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "R.sgk....p.....B....KGShR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 21
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 24,
+      "to": 23
+     },
+     "state": {
+      "board": "R.sgk....p.....B....KGSR.",
+      "hand": [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 21
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "R.sgk...pp.....B....KGSR.",
+      "hand": [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 21
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 0,
+      "to": 1
+     },
+     "state": {
+      "board": ".Dsgk...pp.....B....KGSR.",
+      "hand": [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 9,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 21
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": ".D.gk.s.pp.....B....KGSR.",
+      "hand": [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 10,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 21
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "board": ".D.gk.s.pp.....B....KGSR.",
+      "hand": [
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 10,
+      "over": true,
+      "winner": "player",
+      "byCount": true,
+      "rng": 21
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 1,
+    "score": 500,
+    "byCount": true,
+    "player": 50,
+    "ai": 13,
+    "plies": 10
+   }
+  },
+  {
+   "name": "max_plies 12 ends in a draw",
+   "config": {
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "maxPlies": 12,
+    "fastPlies": 50
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "from": 15,
+      "to": 10
+     },
+     "state": {
+      "board": "rbsgk....pP.........KGSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": ".bsgk....pr.........KGSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 20,
+      "to": 16
+     },
+     "state": {
+      "board": ".bsgk....pr.....K....GSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": ".b.gk.s..pr.....K....GSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 21,
+      "to": 17
+     },
+     "state": {
+      "board": ".b.gk.s..pr.....KG....SBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...gkbs..pr.....KG....SBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 16,
+      "to": 21
+     },
+     "state": {
+      "board": "...gkbs..pr......G...KSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "..g.kbs..pr......G...KSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 17,
+      "to": 11
+     },
+     "state": {
+      "board": "..g.kbs..prG.........KSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 9,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "..g.kb...prs.........KSBR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 10,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 22,
+      "to": 16
+     },
+     "state": {
+      "board": "..g.kb...prs....S....K.BR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "turn": "ai",
+      "plies": 11,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": ".g..kb...prs....S....K.BR",
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "aiHand": [
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "turn": "player",
+      "plies": 12,
+      "over": true,
+      "winner": "draw",
+      "byCount": false,
+      "rng": 4
+     }
+    }
+   ],
+   "result": {
+    "winner": "draw",
+    "stars": 0,
+    "score": 230,
+    "byCount": false,
+    "player": 23,
+    "ai": 37,
+    "plies": 12
+   }
+  }
+ ]
+}

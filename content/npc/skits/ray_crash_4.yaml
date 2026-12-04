@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). In the rain on Kachidoki Bridge the player turns into the right lane out of habit and taps the corner of Ray's cab. Nobody hurt.
+id: ray_crash_4
+character: ray
+context: crash
+city: tokyo
+beats:
+  - npc:
+      en: "Whoa. Gently. Everybody fine? Good. You came round that corner on the right side of the road. Which here is the wrong side. Confusing, I know."
+      cs: "Hoho. Pomalu. Všichni v pořádku? Dobře. Z té zatáčky to jelo pravou stranou silnice. Která je tady ta špatná. Matoucí, já vím."
+    replies:
+      flirt:
+        en: "I just wanted to meet you halfway."
+        cs: "Chtělo se mi ti vyjít vstříc."
+      joke:
+        en: "My car hasn't read the local rules."
+        cs: "Moje auto ještě nečetlo místní pravidla."
+      dry:
+        en: "My fault. Habit. Sorry."
+        cs: "Moje chyba. Zvyk. Promiň."
+    reactions:
+      flirt:
+        en: "Halfway is the middle line. You crossed it. That's too far."
+        cs: "Vstříc je k prostřední čáře. Ta je za námi. To už je moc daleko."
+      joke:
+        en: "Then read them to it. Slowly. Left, left, left."
+        cs: "Tak mu je přečti. Pomalu. Vlevo, vlevo, vlevo."
+      dry:
+        en: "Habit is the strongest engine. Honest answer. Good."
+        cs: "Zvyk je nejsilnější motor. Upřímná odpověď. Dobře."
+  - npc:
+      en: "Let's see. My corner light is cracked. Your bumper has a smile now. In this rain nobody will notice either until tomorrow."
+      cs: "Podíváme se. Rohové světlo prasklé. Tvůj nárazník se teď usmívá. V tomhle dešti si toho stejně nikdo nevšimne až do zítřka."
+    replies:
+      flirt:
+        en: "At least someone's smiling."
+        cs: "Aspoň se někdo usmívá."
+      joke:
+        en: "A smiling bumper. Very friendly car."
+        cs: "Usměvavý nárazník. Hrozně přátelské auto."
+      dry:
+        en: "I'll take photos before the rain gets worse."
+        cs: "Vyfotím to, než se déšť zhorší."
+    reactions:
+      flirt:
+        en: "Me too, under the umbrella. Don't tell anyone."
+        cs: "Já taky, pod deštníkem. Nikomu to neříkej."
+      joke:
+        en: "Friendly cars still pay for lights. Cha!"
+        cs: "I přátelská auta platí za světla. Cha!"
+      dry:
+        en: "Good. Flash on. Rain makes everything look worse in photos. And better in songs."
+        cs: "Dobře. S bleskem. Na fotkách déšť všechno zhorší. V písničkách zlepší."
+  - npc:
+      en: "My theory about bridges in the rain: everybody drives slower, but thinks faster. The bridge gives you time. Use it to think about which side you're on."
+      cs: "Moje teorie o mostech v dešti: všichni jezdí pomaleji, ale přemýšlejí rychleji. Most ti dá čas. Využij ho na přemýšlení, na které straně jedeš."
+    replies:
+      flirt:
+        en: "Right now I'm on your side."
+        cs: "Teď jsem na tvojí straně."
+      joke:
+        en: "The left. Final answer."
+        cs: "Na levé. Konečná odpověď."
+      dry:
+        en: "Left side. I'll remember."
+        cs: "Levá strana. Zapamatuju si to."
+    reactions:
+      flirt:
+        en: "My side is the left. Good. Then we agree on something."
+        cs: "Moje strana je levá. Dobře. Aspoň v něčem se shodneme."
+      joke:
+        en: "Correct! The prize is not hitting more cabs."
+        cs: "Správně! Výhrou je, že už nenarazíš do dalších taxíků."
+      dry:
+        en: "Say it at every turn. Out loud. Your passengers will think you're a poet."
+        cs: "Říkej si to na každé křižovatce. Nahlas. Spolujezdci budou mít dojem, že jim recituješ."
+  - npc:
+      en: "Look how politely they pass us. They slow down, no honking. Let's go to the end of the bridge, there's a spot by the river. Papers, no shouting."
+      cs: "Auta nás objíždějí tak zdvořile. Podívej, zpomalí a ani netroubí. Pojedeme na konec mostu, u řeky je místo. Papíry, bez křiku."
+    replies:
+      flirt:
+        en: "By the river? Romantic."
+        cs: "U řeky? Romantické."
+      joke:
+        en: "Should we bow to them?"
+        cs: "Máme se jim uklonit?"
+      dry:
+        en: "Okay. I'll follow. On the left."
+        cs: "Dobře. Pojedu za tebou. Vlevo."
+    reactions:
+      flirt:
+        en: "Romantic, with insurance forms. My wife would laugh."
+        cs: "Romantické, s formuláři pro pojišťovnu. Manželka by se smála."
+      joke:
+        en: "A small nod is enough. Bowing in a car is dangerous."
+        cs: "Stačí malé kývnutí. Klanět se v autě je nebezpečné."
+      dry:
+        en: "On the left. You learn fast. Gently now."
+        cs: "Vlevo. Rychle se učíš. A teď jemně."
+  - npc:
+      en: "Done. Papers dry in a sleeve, nobody hurt, still raining. The river doesn't care. That's the lesson. Drive like the river: steady, on your side."
+      cs: "Hotovo. Papíry v suchu v plastovém obalu, nikomu nic, pořád prší. Řece je to všechno jedno. To je ta lekce. Jezdi jako řeka: klidně a po své straně."
+    replies:
+      flirt:
+        en: "Can I meet you again? On the correct side?"
+        cs: "Můžeme se zase potkat? Na správné straně?"
+      joke:
+        en: "Rivers don't have bumpers."
+        cs: "Řeky nemají nárazníky."
+      dry:
+        en: "Thanks, Ray. Sorry again."
+        cs: "Díky, Rayi. A ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "On the left, at a taxi rank. With a fare. Then yes. Go well."
+        cs: "Vlevo, na stanovišti taxíků. A s puštěným taxametrem. Pak ano. Šťastnou cestu."
+      joke:
+        en: "That's why they never crash. Cha! Drive safe."
+        cs: "Proto nikdy nebourají. Cha! Jezdi opatrně."
+      dry:
+        en: "Sorry is accepted. Left is required. Bye!"
+        cs: "Omluva přijata. Levá strana povinná. Měj se!"

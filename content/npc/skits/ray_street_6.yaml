@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray on his break in the courtyard of a big apartment block by the Yauza, talking about his dacha, seedlings on the windowsill and waiting for spring.
+id: ray_street_6
+character: ray
+context: street
+city: moscow
+beats:
+  - npc:
+      en: "Hello, hello. Break time. I park in this courtyard because it's quiet. Big building, a thousand windows, and every window has tomato seedlings by March."
+      cs: "Ahoj, ahoj. Pauza. Parkuju v tomhle dvoře, protože je tu klid. Velký dům, tisíc oken a do března má v každém okně sazeničky rajčat."
+    replies:
+      flirt:
+        en: "And which window is yours?"
+        cs: "A které okno je tvoje?"
+      joke:
+        en: "A thousand windows of tomatoes. That's a salad empire."
+        cs: "Tisíc oken rajčat. To je salátové impérium."
+      dry:
+        en: "In December? It's a bit early."
+        cs: "V prosinci? Na to je trochu brzo."
+    reactions:
+      flirt:
+        en: "Not this building. I live further out. Smaller windows, bigger tomatoes."
+        cs: "Ne v tomhle domě. Bydlím dál od centra. Menší okna, větší rajčata."
+      joke:
+        en: "Ha! An empire that ends up in jars. Every empire should end in jars."
+        cs: "Cha! Impérium, které skončí ve sklenicích. Každé impérium by mělo skončit ve sklenicích."
+      dry:
+        en: "Early for tomatoes. Not early for planning. Planning starts in December."
+        cs: "Na rajčata brzo. Na plánování ne. Plánuje se od prosince."
+  - npc:
+      en: "My dacha is two hours out of the city. In summer, on Friday evening, the whole city drives there at once. The traffic jam is almost a holiday."
+      cs: "Moje chata je dvě hodiny za městem. V létě v pátek večer tam vyjede celé město naráz. Ta zácpa je skoro svátek."
+    replies:
+      flirt:
+        en: "A dacha with you sounds like a good summer."
+        cs: "Chata s tebou zní jako dobré léto."
+      joke:
+        en: "Do they sell tickets for the traffic jam?"
+        cs: "Prodávají se na tu zácpu vstupenky?"
+      dry:
+        en: "Why not leave on Thursday?"
+        cs: "Proč nevyjet ve čtvrtek?"
+    reactions:
+      flirt:
+        en: "My wife decides who comes to the dacha. She's stricter than the ring roads."
+        cs: "Kdo jede na chatu, rozhoduje manželka. Je přísnější než okruhy."
+      joke:
+        en: "Free entry. Exit costs five hours. Ha!"
+        cs: "Vstup zdarma. Výjezd stojí pět hodin. Cha!"
+      dry:
+        en: "Everybody leaves on Thursday now. So Thursday is the new Friday. I leave on Wednesday."
+        cs: "Teď ve čtvrtek vyjíždějí všichni. Takže čtvrtek je nový pátek. Já jedu ve středu."
+  - npc:
+      en: "At the dacha I have a theory for every plant. Cucumbers want attention. Potatoes want to be left alone. Tomatoes want you to worry about them. Just like people."
+      cs: "Na chatě mám teorii na každou rostlinu. Okurky chtějí pozornost. Brambory chtějí mít klid. Rajčata chtějí, aby se o ně člověk bál. Jako lidi."
+    replies:
+      flirt:
+        en: "And what do I want?"
+        cs: "A co chci já?"
+      joke:
+        en: "So I'm a potato. Leave me alone."
+        cs: "Takže jsem brambora. Nech mě být."
+      dry:
+        en: "What do you grow most?"
+        cs: "Čeho pěstuješ nejvíc?"
+    reactions:
+      flirt:
+        en: "You? You want a warm cab and a good story. Easy. Like dill."
+        cs: "Ty? Ty chceš teplý taxík a dobrý příběh. Snadné. Jako kopr."
+      joke:
+        en: "Ha! Potatoes are the wisest. Quiet, patient, and in every soup."
+        cs: "Cha! Brambory jsou nejmoudřejší. Tiché, trpělivé a v každé polévce."
+      dry:
+        en: "Cucumbers. Forty jars a year. My wife counts. I only carry."
+        cs: "Okurky. Čtyřicet sklenic ročně. Manželka počítá. Já jen nosím."
+  - npc:
+      en: "In winter, the dacha sleeps under the snow. I go once in January, just to check the roof and drink tea from the samovar alone. It's very philosophical."
+      cs: "V zimě chata spí pod sněhem. Jednou v lednu tam zajedu, jen zkontrolovat střechu a vypít sám čaj ze samovaru. Je to hodně filozofické."
+    replies:
+      flirt:
+        en: "Alone? You need company for the tea."
+        cs: "Sám? K čaji potřebuješ společnost."
+      joke:
+        en: "Tea with the roof. Deep conversation."
+        cs: "Čaj se střechou. Hluboký rozhovor."
+      dry:
+        en: "Snow load on the roof matters."
+        cs: "Sníh na střeše je potřeba hlídat."
+    reactions:
+      flirt:
+        en: "The samovar is company. It hums. It never asks about money."
+        cs: "Samovar je společnost. Bzučí. Nikdy se neptá na peníze."
+      joke:
+        en: "The roof listens very well. Better than passengers. Ha!"
+        cs: "Střecha poslouchá moc dobře. Líp než zákazníci. Cha!"
+      dry:
+        en: "Exactly. Half a metre of snow is heavy. A wise roof needs a wise owner."
+        cs: "Přesně. Půl metru sněhu je těžké. Moudrá střecha potřebuje moudrého majitele."
+  - npc:
+      en: "Okay, break's over. Somebody in this city is standing in the snow with a suitcase, waiting for me. Come to the dacha in July, I'll give you a jar."
+      cs: "Dobře, pauza skončila. Někde v tomhle městě stojí někdo ve sněhu s kufrem a čeká na mě. Přijeď v červenci na chatu, dám ti sklenici."
+    replies:
+      flirt:
+        en: "July with you and a jar of cucumbers. Deal."
+        cs: "Červenec s tebou a sklenice okurek. Platí."
+      joke:
+        en: "I'll leave on Tuesday. Beat the traffic."
+        cs: "Vyjedu v úterý. Ať předběhnu zácpu."
+      dry:
+        en: "Thanks, Ray. Safe driving."
+        cs: "Díky, Rayi. Jezdi opatrně."
+    reactions:
+      flirt:
+        en: "With me, my wife, forty jars and a mosquito army. Very romantic."
+        cs: "Se mnou, manželkou, čtyřiceti sklenicemi a armádou komárů. Hrozně romantické."
+      joke:
+        en: "Tuesday! Ha! Now you think like a real dacha person."
+        cs: "V úterý! Cha! Teď uvažuješ jako opravdová chatařská duše."
+      dry:
+        en: "Always. Two car lengths. Three in winter. See you."
+        cs: "Vždycky. Dvě délky auta. V zimě tři. Uvidíme se."

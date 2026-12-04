@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo by the Kitay-gorod metro entrance on his day off, explaining why he rides the circle line just to look at the grand stations.
+id: theo_street_6
+character: theo
+context: street
+city: moscow
+beats:
+  - npc:
+      en: "Day off. My plan: ride the circle line all the way round. No destination. Just chandeliers and mosaics. The best gallery in the city costs one ticket."
+      cs: "Volný den. Můj plán: objet okružní linku celou dokola. Bez cíle. Jen lustry a mozaiky. Nejlepší galerie ve městě stojí jednu jízdenku."
+    replies:
+      flirt:
+        en: "Can I be your plus one in the gallery?"
+        cs: "Můžu jít do té galerie jako tvůj doprovod?"
+      joke:
+        en: "Riding in circles. Very on brand for you."
+        cs: "Jezdit dokola. To je přesně tvůj styl."
+      dry:
+        en: "How long is the full circle?"
+        cs: "Jak dlouho trvá celý okruh?"
+    reactions:
+      flirt:
+        en: "Plus one. Fine. But no talking at the good stations. Only nodding."
+        cs: "Doprovod. Dobře. Ale na těch nejlepších stanicích se nemluví. Jen se kývá."
+      joke:
+        en: "Circles are honest. A record is a circle. Coffee cups are circles. I'm consistent."
+        cs: "Kruhy jsou poctivé. Deska je kruh. Hrnek je kruh. Jsem konzistentní."
+      dry:
+        en: "About forty minutes. Longer if you get off to stare. I always get off to stare."
+        cs: "Asi čtyřicet minut. Dýl, když vystoupíš a zíráš. Já vždycky vystoupím a zírám."
+  - npc:
+      en: "The circle line is basically a vinyl record. It goes round, every station is a track, and the needle is a train that never stops playing."
+      cs: "Okružní linka je v podstatě vinylová deska. Točí se dokola, každá stanice je skladba a jehla je vlak, který nikdy nepřestane hrát."
+    replies:
+      flirt:
+        en: "Which track is your favourite?"
+        cs: "Která skladba je tvoje nejoblíbenější?"
+      joke:
+        en: "Does it skip at rush hour?"
+        cs: "Ve špičce přeskakuje?"
+      dry:
+        en: "That's a good metaphor, actually."
+        cs: "To je vlastně dobrá metafora."
+    reactions:
+      flirt:
+        en: "The one with the stained glass. I won't say which. You have to find it. Like a hidden track."
+        cs: "Ta s vitrážemi. Neřeknu která. Musíš ji najít. Jako skrytou skladbu."
+      joke:
+        en: "Constantly. Too many people on one groove."
+        cs: "Neustále. Moc lidí v jedné drážce."
+      dry:
+        en: "I know. I've been working on it for two years. You're the first to hear it."
+        cs: "Já vím. Pracuju na ní dva roky. Slyšíš ji jako první."
+  - npc:
+      en: "Everyone down there is rushing past the chandeliers with their heads down. Bronze statues, marble, ceiling paintings. And they look at their phones."
+      cs: "Všichni tam dole pospíchají kolem lustrů se sklopenou hlavou. Bronzové sochy, mramor, malby na stropě. A oni koukají do telefonu."
+    replies:
+      flirt:
+        en: "I'd rather look at you than at my phone."
+        cs: "Radši se dívám na tebe než do telefonu."
+      joke:
+        en: "Maybe they're looking at photos of the chandeliers."
+        cs: "Možná si v telefonu prohlížejí fotky těch lustrů."
+      dry:
+        en: "They ride it every day. It becomes normal."
+        cs: "Jezdí tím každý den. Zevšední to."
+    reactions:
+      flirt:
+        en: "I'm less impressive than a chandelier. But I'm warmer. Marginally."
+        cs: "Jsem míň působivý než lustr. Ale teplejší. Nepatrně."
+      joke:
+        en: "That's the saddest thing you've said. And probably true."
+        cs: "To je to nejsmutnější, co dnes slyším. A asi pravda."
+      dry:
+        en: "Normal. The worst thing that can happen to beauty. Or to coffee."
+        cs: "Zevšednění. To nejhorší, co může potkat krásu. Nebo kafe."
+  - npc:
+      en: "Also it's warm down there. Minus twelve up here, plus twenty on the platform. In winter the metro is the city's living room."
+      cs: "A dole je teplo. Tady nahoře minus dvanáct, na nástupišti plus dvacet. V zimě je metro obývák celého města."
+    replies:
+      flirt:
+        en: "A living room with you sounds cosy."
+        cs: "Obývák s tebou zní útulně."
+      joke:
+        en: "With a train running through it."
+        cs: "S vlakem, co jezdí přes pokoj."
+      dry:
+        en: "Makes sense. Let's go down."
+        cs: "Dává to smysl. Pojďme dolů."
+    reactions:
+      flirt:
+        en: "Cosy, yes. Crowded, also yes. Very intimate with three hundred strangers."
+        cs: "Útulně, ano. Přeplněně, taky ano. Velmi intimní se třemi sty cizími lidmi."
+      joke:
+        en: "Every ninety seconds. It's like a houseguest who never leaves."
+        cs: "Každých devadesát vteřin. Jako host, co nikdy neodejde."
+      dry:
+        en: "After you. Mind the long escalator. Stand on the right."
+        cs: "Po tobě. Pozor na dlouhý eskalátor. Stůj vpravo."
+  - npc:
+      en: "Okay. Full circle, then a coffee at the end. Bad coffee, probably. I'll hate it. That's part of the ritual."
+      cs: "Dobře. Celý okruh a na konci kafe. Asi špatné. Budu ho nesnášet. To je součást rituálu."
+    replies:
+      flirt:
+        en: "I'll ride the circle with you. And hate the coffee with you."
+        cs: "Pojedu s tebou ten okruh. A budu s tebou nesnášet to kafe."
+      joke:
+        en: "Bring your own coffee. In a thermos. Very underground."
+        cs: "Vezmi si vlastní kafe. V termosce. Hodně underground."
+      dry:
+        en: "Enjoy the ride, Theo."
+        cs: "Užij si jízdu, Theo."
+    reactions:
+      flirt:
+        en: "Hating coffee together. That's basically a relationship. Come on, the train's here."
+        cs: "Společně nesnášet kafe. To je v podstatě vztah. Pojď, vlak je tu."
+      joke:
+        en: "Literally underground. You just made the best joke of my week. Don't do it again."
+        cs: "Doslova underground. Tohle je nejlepší vtip mého týdne. Už to nedělej."
+      dry:
+        en: "I will. Silently. With nodding. See you."
+        cs: "Užiju. Potichu. S kýváním. Měj se."

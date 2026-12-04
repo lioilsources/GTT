@@ -26,6 +26,8 @@ const profiles: Profile[] = [
   { name: 'iphone_12_mini', width: 375, height: 812, dpr: 3 },
 ];
 const cities = ['nyc', 'prague', 'tokyo'] as const;
+/** Whole-profile limit (tool limit, not a game number): a hang must not eat the CI job. */
+const PROFILE_TIMEOUT_MS = 240_000;
 
 const argUrl = (() => {
   const i = process.argv.indexOf('--url');
@@ -105,6 +107,39 @@ const centreCard = (page: Page): Promise<string | null> =>
     return el?.closest('.feed-card')?.textContent ?? null;
   });
 
+/** A vertical line of swipe px on the feed whose both ends are off every button. */
+const swipeStart = (page: Page, swipe: number): Promise<{ x: number; top: number; bottom: number }> =>
+  page.evaluate((px) => {
+    const f = document.querySelector('.feed')!.getBoundingClientRect();
+    for (let fx = 0.5; fx > 0.05; fx -= 0.1) {
+      const x = f.left + f.width * fx;
+      for (let y = f.top + f.height * 0.85; y - px > f.top + 8; y -= 8) {
+        // Inline (no helper): tsx would wrap a named function in __name, unknown in the page.
+        if (!document.elementFromPoint(x, y)?.closest('button') && !document.elementFromPoint(x, y - px)?.closest('button')) return { x, top: y - px, bottom: y };
+      }
+    }
+    return { x: f.left + 8, top: f.top + 8, bottom: f.top + 8 + px };
+  }, swipe);
+
+/**
+ * Waits until the feed stands still: no strip offset (the snap tween ended, specs/phone.md) and the
+ * same card in the middle twice in a row. A slow CI frame can stretch the snap far past feed_snap_ms,
+ * and a swipe that starts during it is ignored.
+ */
+async function feedSettled(page: Page): Promise<void> {
+  let last: string | null = null;
+  for (let i = 0; i < 40; i++) {
+    await page.waitForTimeout(250);
+    const still = await page.evaluate(() => {
+      const strip = document.querySelector<HTMLElement>('.feed-strip');
+      return !strip || strip.style.transform === '';
+    });
+    const card = await centreCard(page);
+    if (still && card !== null && card === last) return;
+    last = card;
+  }
+}
+
 async function runProfile(browser: Browser, base: string, p: Profile): Promise<Record<string, unknown>> {
   const ctx: BrowserContext = await browser.newContext({
     viewport: { width: p.width, height: p.height },
@@ -113,19 +148,24 @@ async function runProfile(browser: Browser, base: string, p: Profile): Promise<R
     hasTouch: true,
     locale: 'cs-CZ',
   });
+  // No action waits forever: a hidden button or a busy page fails the step instead of the CI job.
+  ctx.setDefaultTimeout(30000);
   const page = await ctx.newPage();
+  const step = (name: string): void => console.error(`[smoke] ${p.name}: ${name}`);
   const errors: string[] = [];
   watchConsole(page, errors);
   const cdp = await ctx.newCDPSession(page);
   const out: Record<string, unknown> = { profile: p.name };
   try {
     // 1. Root URL (debug API on), 2. intro card.
+    step('load');
     out['first_frame_ms'] = Math.round(await loadCity(page, `${base}?debug`));
     const go = page.locator('.intro-go');
     if (await go.isVisible().catch(() => false)) await go.tap();
     check(!(await page.locator('.intro').isVisible().catch(() => false)), 'intro card did not close');
 
     // 3. Drive by touch: thumb up (boost), held.
+    step('drive');
     const a = await carPos(page);
     await drag(cdp, p.width / 2, p.height * 0.7, -s.dragPx, s.driveS * 1000);
     const b = await carPos(page);
@@ -134,35 +174,31 @@ async function runProfile(browser: Browser, base: string, p: Profile): Promise<R
     check(moved >= s.minDriveM, `car moved ${moved.toFixed(1)} m in ${s.driveS} s, want ≥ ${s.minDriveM} m`);
 
     // 4. Phone and feed swipe up, then down.
+    step('feed');
     await page.locator('#buttons button', { hasText: '☎' }).tap();
     const feedApp = page.locator('.phone-app', { hasText: t('cs', 'app_feed') });
     if (await feedApp.isVisible().catch(() => false)) await feedApp.tap();
     await page.waitForSelector('.feed-card', { timeout: 10000 });
-    await page.waitForTimeout(400);
+    await feedSettled(page);
     const first = await centreCard(page);
     check(first !== null, 'no feed card in the middle of the feed');
-    // Start the swipe on the card, not on its buttons (a touch on a button is not a swipe).
-    const { cx, top, bottom } = await page.evaluate((swipe) => {
-      const f = document.querySelector('.feed')!.getBoundingClientRect();
-      for (let fx = 0.5; fx > 0.05; fx -= 0.1) {
-        const x = f.left + f.width * fx;
-        for (let y = f.top + f.height * 0.85; y - swipe > f.top + 8; y -= 8) {
-          // Inline (no helper): tsx would wrap a named function in __name, unknown in the page.
-          if (!document.elementFromPoint(x, y)?.closest('button') && !document.elementFromPoint(x, y - swipe)?.closest('button')) return { cx: x, top: y - swipe, bottom: y };
-        }
-      }
-      return { cx: f.left + 8, top: f.top + 8, bottom: f.top + 8 + swipe };
-    }, s.swipePx);
-    await drag(cdp, cx, bottom, -s.swipePx, 0);
-    await page.waitForTimeout(tuning.phone.feedSnapMs + 400);
+    // Start the swipe on the card, not on its buttons (a touch on a button is not a swipe); the
+    // swipe down starts on the second card, whose buttons may sit elsewhere.
+    const up = await swipeStart(page, s.swipePx);
+    await drag(cdp, up.x, up.bottom, -s.swipePx, 0);
+    await page.waitForTimeout(tuning.phone.feedSnapMs);
+    await feedSettled(page);
     const second = await centreCard(page);
     check(second !== null && second !== first, `swipe up kept the card (${first} → ${second})`);
-    await drag(cdp, cx, top, s.swipePx, 0);
-    await page.waitForTimeout(tuning.phone.feedSnapMs + 400);
+    const down = await swipeStart(page, s.swipePx);
+    await drag(cdp, down.x, down.top, s.swipePx, 0);
+    await page.waitForTimeout(tuning.phone.feedSnapMs);
+    await feedSettled(page);
     const back = await centreCard(page);
     check(back === first, `swipe down did not return (${first} → ${second} → ${back})`);
 
     // 5. Cities.
+    step('cities');
     const cityMs: Record<string, number> = {};
     for (const c of cities) cityMs[c] = Math.round(await loadCity(page, `${base}?city=${c}&debug&nointro`));
     out['city_first_frame_ms'] = cityMs;
@@ -187,13 +223,23 @@ async function main(): Promise<void> {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const results: Record<string, unknown>[] = [];
   try {
-    for (const p of profiles) results.push(await runProfile(browser, base, p));
+    // A watchdog per profile: a hung CDP call ends as a failed profile with its last step in the log.
+    for (const p of profiles) {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const watchdog = new Promise<Record<string, unknown>>((resolve) => {
+        timer = setTimeout(() => resolve({ profile: p.name, ok: false, error: `no result in ${PROFILE_TIMEOUT_MS / 1000} s` }), PROFILE_TIMEOUT_MS);
+      });
+      results.push(await Promise.race([runProfile(browser, base, p), watchdog]));
+      clearTimeout(timer);
+      if (!results[results.length - 1]!['ok']) break;
+    }
   } finally {
     await browser.close();
     preview?.proc.kill();
   }
   console.log(JSON.stringify(results, null, 1));
-  if (results.some((r) => !r['ok'])) process.exit(1);
+  // Exit explicitly: the vite preview child behind npx keeps its pipes and the event loop alive on Linux.
+  process.exit(results.some((r) => !r['ok']) ? 1 : 0);
 }
 
 main().catch((e: unknown) => {

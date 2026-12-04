@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray right after the player beat him at Taganka Billiards; he compares losing to riding the long metro escalator.
+id: ray_minigame_win_5
+character: ray
+context: minigame_win
+city: moscow
+beats:
+  - npc:
+      en: "You won. Clean. I watched it happen like a man watching his train leave. No running. Just watching."
+      cs: "Vyhráváš. Čistě. Díval jsem se na to jako chlap, kterému odjíždí vlak. Žádné běhání. Jen se dívat."
+    replies:
+      flirt:
+        en: "I'd wait for the next train with you."
+        cs: "Na další vlak počkám s tebou."
+      joke:
+        en: "Run next time. Maybe you catch it."
+        cs: "Příště běž. Možná ho chytíš."
+      dry:
+        en: "Good game, Ray."
+        cs: "Dobrá hra, Rayi."
+    reactions:
+      flirt:
+        en: "Kind. But at my age, I wait with a newspaper. Not with company."
+        cs: "Milé. Ale v mém věku čekám s novinami. Ne se společností."
+      joke:
+        en: "Ha! At fifty-eight, I run only for soup and the last metro."
+        cs: "Cha! V osmapadesáti běhám jen pro polévku a na poslední metro."
+      dry:
+        en: "Good game. Yours more than mine."
+        cs: "Dobrá hra. Spíš tvoje než moje."
+  - npc:
+      en: "You know the long escalators in the metro? Three minutes down, deep under the city. Losing is like that. You have time to think about everything."
+      cs: "Znáš ty dlouhé eskalátory v metru? Tři minuty dolů, hluboko pod město. Prohra je takhle. Máš čas promyslet úplně všechno."
+    replies:
+      flirt:
+        en: "Think about me on the way down."
+        cs: "Cestou dolů mysli na mě."
+      joke:
+        en: "And then you take the escalator back up, and you're a winner."
+        cs: "A pak jedeš eskalátorem zpátky nahoru a vyhráváš."
+      dry:
+        en: "What did you think about?"
+        cs: "Na co myslíš?"
+    reactions:
+      flirt:
+        en: "On the way down I think about my wife's borscht. Then about you. Second place."
+        cs: "Cestou dolů myslím na manželčin boršč. Pak na tebe. Druhé místo."
+      joke:
+        en: "Ha! That's the theory. Down a loser, up a winner. If the escalator works."
+        cs: "Cha! Taková je teorie. Dolů s prohrou, nahoru s výhrou. Když eskalátor jede."
+      dry:
+        en: "That third shot. I aimed with my heart. The heart is a bad aimer."
+        cs: "Na ten třetí pokus. Mířil jsem srdcem. Srdce špatně míří."
+  - npc:
+      en: "Thirty years of driving teaches you angles. Corners, mirrors, parking spots. I thought it would help here. It did not help here."
+      cs: "Třicet let za volantem tě naučí úhly. Zatáčky, zrcátka, parkovací místa. Myslel jsem, že mi to tady pomůže. Tady to nepomohlo."
+    replies:
+      flirt:
+        en: "Your angles look fine to me."
+        cs: "Mně se tvoje úhly líbí."
+      joke:
+        en: "Maybe park the next one."
+        cs: "Příště to zkus zaparkovat."
+      dry:
+        en: "Different skill. Different table."
+        cs: "Jiná dovednost. Jiný stůl."
+    reactions:
+      flirt:
+        en: "My angles are old. Like a bridge. Still standing, though."
+        cs: "Moje úhly jsou staré. Jako most. Ale pořád stojí."
+      joke:
+        en: "Ha! Parallel parking. That I would win. Every time."
+        cs: "Cha! Podélné parkování. To bych vyhrál. Pokaždé."
+      dry:
+        en: "Correct. On the road I'm a professor. Here, a first-year student."
+        cs: "Správně. Na silnici jsem profesor. Tady prvák."
+  - npc:
+      en: "My theory: winning is the stop where you get off. Losing is the ride. And the ride is where you meet people. Like now."
+      cs: "Moje teorie: výhra je zastávka, kde vystoupíš. Prohra je jízda. A při jízdě potkáváš lidi. Jako teď."
+    replies:
+      flirt:
+        en: "Then I'm glad you lost. I got to meet you."
+        cs: "Tak to je dobře, že prohráváš. Aspoň se potkáváme."
+      joke:
+        en: "So I just got off. Do I need a ticket back?"
+        cs: "Takže teď vystupuju. Potřebuju zpáteční jízdenku?"
+      dry:
+        en: "Nice theory. Ride's not over yet."
+        cs: "Pěkná teorie. Jízda ještě nekončí."
+    reactions:
+      flirt:
+        en: "Meet, yes. Charm, no. I'm a married taxi philosopher. Very boring."
+        cs: "Potkat, ano. Okouzlit, ne. Jsem ženatý taxikář filozof. Hrozná nuda."
+      joke:
+        en: "Ha! Return ticket is a rematch. Price: one cup of tea."
+        cs: "Cha! Zpáteční jízdenka je odveta. Cena: jeden čaj."
+      dry:
+        en: "Never over. Only stations. Good, you understand."
+        cs: "Nikdy nekončí. Jen stanice. Dobře, chápeš to."
+  - npc:
+      en: "Okay. I have a night shift. People coming out of theatres, people going to stations. Somebody always needs a ride, and a theory. Congratulations, and go well."
+      cs: "Dobře. Mám noční směnu. Lidi z divadel, lidi na nádraží. Vždycky někdo potřebuje svézt a k tomu teorii. Gratuluju k výhře a šťastnou cestu."
+    replies:
+      flirt:
+        en: "Save me a seat in your cab."
+        cs: "Nech mi místo v taxíku."
+      joke:
+        en: "Charge them extra for the theory."
+        cs: "Za teorii si účtuj příplatek."
+      dry:
+        en: "Good shift, Ray."
+        cs: "Ať se směna vydaří, Rayi."
+    reactions:
+      flirt:
+        en: "Back seat. Always free for you. The meter, not the seat."
+        cs: "Zadní sedadlo. Pro tebe vždycky volné. Taxametr, ne sedadlo."
+      joke:
+        en: "The theory is free. The silence is extra. Nobody pays for silence. Ha!"
+        cs: "Teorie je zdarma. Ticho je za příplatek. Za ticho nikdo neplatí. Cha!"
+      dry:
+        en: "Thank you. Two car lengths tonight. Snow is coming."
+        cs: "Děkuju. Dnes v noci dvě délky auta. Jde sníh."

@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray on a late-night break by a glowing row of vending machines in a quiet Kanda side street, after the last trains have gone.
+id: ray_street_5
+character: ray
+context: street
+city: tokyo
+beats:
+  - npc:
+      en: "Evening. Or morning. After the last train it's neither. It's cab time. Those of us who drive at night call this the quiet hour."
+      cs: "Dobrý večer. Nebo ráno. Po posledním vlaku to není ani jedno. Je to čas taxíků. My, co jezdíme v noci, tomu říkáme tichá hodina."
+    replies:
+      flirt:
+        en: "Quiet hour with good company."
+        cs: "Tichá hodina v dobré společnosti."
+      joke:
+        en: "So you rule the city now."
+        cs: "Takže teď vládneš městu."
+      dry:
+        en: "Busy night?"
+        cs: "Rušná noc?"
+    reactions:
+      flirt:
+        en: "Company and a can of coffee. That's the whole luxury of the night shift."
+        cs: "Společnost a plechovka kávy. To je celý luxus noční směny."
+      joke:
+        en: "Me and four thousand other cabs. A crowded throne. Cha!"
+        cs: "Já a čtyři tisíce dalších taxíků. Přeplněný trůn. Cha!"
+      dry:
+        en: "Three fares since midnight. All missed the last train. All said: just this once."
+        cs: "Od půlnoci tři jízdy. Všichni zmeškali poslední vlak. Všichni říkali: jen tentokrát."
+  - npc:
+      en: "Look. Seven machines in a row, glowing like a shop window. Red label hot, blue label cold. Nobody steals them. Thirty years I've wondered how."
+      cs: "Podívej. Sedm automatů v řadě, svítí jako výloha. Červený štítek teplé, modrý studené. Nikdo je nekrade. Třicet let přemýšlím, jak to."
+    replies:
+      flirt:
+        en: "Maybe everyone's too busy looking at you."
+        cs: "Možná se všichni dívají radši na tebe."
+      joke:
+        en: "They're guarded by the cats."
+        cs: "Hlídají je kočky."
+      dry:
+        en: "Good lighting. Lots of people around."
+        cs: "Dobré osvětlení. Hodně lidí kolem."
+    reactions:
+      flirt:
+        en: "At an old man in a cab jacket? They have better things to look at. The machines, for instance."
+        cs: "Na starého chlapa v taxikářské bundě? Mají se na co lepšího dívat. Třeba na ty automaty."
+      joke:
+        en: "Yes! One sits on top of that one every night. Shift manager."
+        cs: "Jo! Jedna sedí každou noc na tamtom. Vedoucí směny."
+      dry:
+        en: "Light and trust. Two things a city should never run out of."
+        cs: "Světlo a důvěra. Dvě věci, které by městu nikdy neměly dojít."
+  - npc:
+      en: "My theory: a city is as good as its vending machines at 3 a.m. Here at 3 a.m. I get hot soup, cold tea and an umbrella. That's a good city."
+      cs: "Moje teorie: město je tak dobré, jako jsou jeho automaty ve tři ráno. Tady ve tři ráno seženu horkou polévku, studený čaj a deštník. To je dobré město."
+    replies:
+      flirt:
+        en: "And company. Don't forget that."
+        cs: "A společnost. Na tu nezapomeň."
+      joke:
+        en: "Can I get a theory from a machine?"
+        cs: "Dá se z automatu koupit i teorie?"
+      dry:
+        en: "Fair test."
+        cs: "Férový test."
+    reactions:
+      flirt:
+        en: "Company is not in a machine. Yet. Give them ten years."
+        cs: "Společnost v automatu není. Zatím. Dej jim deset let."
+      joke:
+        en: "No, theories come from cab drivers. Free with every fare."
+        cs: "Ne, teorie dodávají taxikáři. Zdarma ke každé jízdě."
+      dry:
+        en: "Fair and simple. The best tests are like that."
+        cs: "Férový a jednoduchý. Takové jsou nejlepší testy."
+  - npc:
+      en: "When I started, nights were loud. Now the loudest thing is that machine thanking me after every can. Very politely. More often than my passengers."
+      cs: "Když jsem začínal, noci byly hlučné. Teď je nejhlasitější ten automat, co po každé plechovce poděkuje. Hrozně zdvořile. Častěji než moji pasažéři."
+    replies:
+      flirt:
+        en: "Thank you, Ray. There. From me."
+        cs: "Děkuju, Rayi. Tak. Ode mě."
+      joke:
+        en: "Maybe marry the machine."
+        cs: "Možná by sis měl vzít ten automat."
+      dry:
+        en: "Passengers are tired at night."
+        cs: "Cestující jsou v noci unavení."
+    reactions:
+      flirt:
+        en: "From you it counts double. The machine says it to everyone."
+        cs: "Od tebe se to počítá dvakrát. Automat to říká každému."
+      joke:
+        en: "Cha! My wife would have to approve. She likes the corn soup."
+        cs: "Cha! To by musela schválit manželka. Má ráda tu kukuřičnou polévku."
+      dry:
+        en: "True. Tired people forget words. Not money, though. They never forget to pay."
+        cs: "Pravda. Unavení lidé zapomínají slova. Peníze ale ne. Zaplatit nezapomenou nikdy."
+  - npc:
+      en: "Break's over. The rank by the station will fill up when the bars close. Here, take a hot one. For the walk. Red label, careful."
+      cs: "Pauza je u konce. Stanoviště u nádraží se naplní, až zavřou bary. Na, vezmi si horkou. Na cestu. Červený štítek, opatrně."
+    replies:
+      flirt:
+        en: "Thanks. I'll hold it like your hand."
+        cs: "Díky. Budu ji držet jako tvoji ruku."
+      joke:
+        en: "Does it come with a theory?"
+        cs: "Je k ní i teorie?"
+      dry:
+        en: "Thanks. Good night, Ray."
+        cs: "Díky. Dobrou noc, Rayi."
+    reactions:
+      flirt:
+        en: "Carefully, then. Both are a bit hot. Go well."
+        cs: "Tak opatrně. Obojí je trochu horké. Šťastnou cestu."
+      joke:
+        en: "Free one: the night is short, so walk slow. Bye!"
+        cs: "Jedna zdarma: noc je krátká, tak choď pomalu. Měj se!"
+      dry:
+        en: "Good night. Or good morning. Whichever comes first."
+        cs: "Dobrou noc. Nebo dobré ráno. Podle toho, co přijde dřív."

@@ -3,7 +3,9 @@ import type { AbstractEngine } from '@babylonjs/core/Engines/abstractEngine';
 import { WebGPUEngine } from '@babylonjs/core/Engines/webgpuEngine';
 
 import { ASSET_BASE_URL } from './config';
-import { Autopilot, frameStats } from './drive/autopilot';
+import { Autopilot, benchResult } from './drive/autopilot';
+import { assignParams, demoParams, isDemo, ogMoment } from './demo/demo';
+import { DemoPilot } from './demo/demoPilot';
 import { resolveRoute, routeFile } from './drive/route';
 import { hillPanel } from './drive/hillPanel';
 import { BoostHint, boostHintKey, readBoostHint, writeBoostHint } from './drive/boostHint';
@@ -38,6 +40,7 @@ import { installWeather } from './weather';
 import { installRadio } from './radio';
 import { installGarage } from './garage';
 import { installLoop } from './loop';
+import { MemorySaveStore } from './loop/store';
 import { opponentIndex } from './loop/logic';
 import { loadArt, setArtCity } from './art';
 import { installTaxi } from './minigames/taxi';
@@ -64,6 +67,8 @@ import type { CarPose } from './peds/pedestrians';
 import './appicon/appicon.css';
 
 const params = new URLSearchParams(location.search);
+/** ?demo=roadster: the scripted demo shot (specs/bench.md v3 "Demo záběr"). */
+const demoMode = isDemo(params);
 const locale: Locale = navigator.language.startsWith('cs') ? 'cs' : 'en';
 const t = (k: MessageKey, a?: Record<string, string | number>): string => tr(locale, k, a);
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -76,6 +81,8 @@ const lastCity = readLastCity();
 const cityId: CityId = pickStartCity(params.get('city'), lastCity, cityIdValues);
 /** Where the error screen links back to while the pack is loading (null once it loaded). */
 let backCity: CityId | null = lastCity !== null && lastCity !== cityId ? lastCity : null;
+/** Download progress of this load; a load error stops it so the error text stays (specs/firstrun.md). */
+let loadProgress: LoadProgress | null = null;
 
 const canvas = $<HTMLCanvasElement>('world');
 const overlay = $<HTMLCanvasElement>('overlay');
@@ -149,19 +156,31 @@ async function main(): Promise<void> {
     HttpPackSource.open(ASSET_BASE_URL, cityId),
     artReady,
   ]);
+  // Demo shot (specs/bench.md v3): its city, quiet parameters; a page in another city reloads.
+  if (demoMode) {
+    const dp = demoParams(params, tuning.demo);
+    if (cityId !== tuning.demo.city) {
+      location.replace(`${location.pathname}?${dp.toString()}`);
+      return;
+    }
+    assignParams(params, dp);
+    $('perf').hidden = true;
+  }
   // Download progress in % until the first frame (specs/firstrun.md).
   const progress = new LoadProgress((pct) => {
     $('loading').textContent = t('loadingProgress', { city: cityIdNames[cityId], pct });
   });
+  loadProgress = progress;
   const loadSource = new ProgressSource(source.root, progress);
   const city = await City.load(loadSource);
   // ?flat (debug, A/B): drive and draw the pack without its heights (specs/terrain.md flat pack).
   if (params.has('flat')) city.terrain.enabled = false;
   // The pack loaded: remember the city now, not only when leaving it (specs/cities.md).
-  writeLastCity(cityId);
+  if (!demoMode) writeLastCity(cityId);
   backCity = null;
   const engine = await createEngine();
-  const drive = new DriveWorld(city, cars.get(tuning.cars.startCar)!, tuning);
+  const demoSpec = demoMode ? cars.get(tuning.demo.car) ?? null : null;
+  const drive = new DriveWorld(city, demoSpec ?? cars.get(tuning.cars.startCar)!, tuning);
   // Cars, switching and the garage (specs/cars.md).
   const garageSpot = city.spots.items.find((s) => s.kind === 'garage');
   const fleet = new CarFleet(drive, cars, tuning, garageSpot
@@ -232,7 +251,18 @@ async function main(): Promise<void> {
     : null;
   const routePath = benchRoute ? resolveRoute(city.graph, benchRoute) : null;
   const pilot = routePath && params.has('bench') ? new Autopilot(routePath, tuning) : null;
-  if (pilot) {
+  // Demo shot: its own route and pilot, the tram and the queue ahead (specs/bench.md v3).
+  const demoRoute = demoMode
+    ? await json<BenchRoute>(`content/bench/${tuning.demo.route}.json`).then((r) => resolveRoute(city.graph, r))
+    : null;
+  const demoPilot = demoRoute ? new DemoPilot(demoRoute, tuning) : null;
+  /** The world drives itself (benchmark or demo): no player input, hints or passport. */
+  const auto = pilot !== null || demoPilot !== null;
+  if (demoPilot) {
+    demoPilot.start(drive, city.graph, city.trams);
+    view.carChanged();
+    drive.beforeStep = (step) => demoPilot.step(drive, drive.input, step);
+  } else if (pilot) {
     pilot.start(drive);
     view.carChanged();
     drive.beforeStep = (step) => pilot.step(drive, drive.input, step);
@@ -384,7 +414,7 @@ async function main(): Promise<void> {
   // Quick 180 label (specs/drive.md v3 "HUD").
   const uturnHud = new UturnHud(drive, t, $('hud'), tuning.drive.uturn.toastS, tuning.drive.donut.toastS);
   window.addEventListener('keydown', (e) => {
-    if (e.code === 'KeyJ' && !e.repeat && !pilot) hopHud.press();
+    if (e.code === 'KeyJ' && !e.repeat && !auto) hopHud.press();
     // Key C: the next camera view (specs/camera.md), not while typing (Spolu name).
     const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
     if (e.code === 'KeyC' && !e.repeat && !typing) toggleCamera();
@@ -398,6 +428,8 @@ async function main(): Promise<void> {
   phone.feedHost = (spot) => hosts[opponentIndex(spot, hosts.length)]?.id ?? null;
   const loop = await installLoop({
     city, tuning, locale, t, drive, fleet, passport, phone, params, hud: $('hud'), buttons: $('buttons'),
+    // The demo never reads nor writes the player's save (specs/bench.md v3).
+    ...(demoMode ? { store: new MemorySaveStore() } : {}),
     npcPack,
     onCarChanged: () => view.carChanged(),
     settings: {
@@ -413,6 +445,11 @@ async function main(): Promise<void> {
       },
     },
   });
+  // The fresh game drives the start car: the demo drives its own (specs/bench.md v3).
+  if (demoSpec && drive.spec.id !== demoSpec.id) {
+    fleet.restore({ cash: fleet.state.cash, owned: [demoSpec.id], driving: demoSpec.id });
+    view.carChanged();
+  }
   // No test drive during a world minigame (specs/testdrive.md "Pořadí").
   carsHud.blockTest = () => loop.inWorldGame;
   // Taxi: a world minigame started by the loop at the taxi stand (specs/minigames/taxi.md).
@@ -535,6 +572,15 @@ async function main(): Promise<void> {
   police.police.onFined((e) => loop.fine(e.amount));
 
   // ---------- loop
+  /**
+   * Demo: steps until duration_s, or until the og.png moment when web/scripts/demo.ts asks for the
+   * still; in frame-by-frame mode (the recorder) only the frames it asks for.
+   */
+  // ?frames (the recorder): frame-by-frame from the very first frame.
+  const demoCtl = { og: false, manual: params.has('frames'), pending: 0, settled: null as (() => void) | null };
+  const demoRuns = (): boolean => !!demoPilot && demoPilot.t < tuning.demo.durationS
+    && !(demoCtl.og && demoPilot.hopAt >= 0 && demoPilot.t >= ogMoment(tuning.demo, demoPilot.hopAt, tuning.hop.airS))
+    && (!demoCtl.manual || demoCtl.pending > 0);
   const perf = { frames: 0, acc: 0, fps: 0, frameMs: 0, worst: 0, worstAcc: 0, hudTimer: 0 };
   const frameTimes: number[] = [];
   // Pause under overlays (specs/pause.md): the world steps with 0 while one is open.
@@ -543,7 +589,10 @@ async function main(): Promise<void> {
   const pedCars: CarPose[] = [];
   engine.runRenderLoop(() => {
     const now = performance.now();
-    const dt = Math.min((now - last) / 1000, 0.1);
+    // The demo runs on a fixed frame time: the same frame, the same world (specs/bench.md v3).
+    const demoStep = demoRuns();
+    if (demoStep && demoCtl.manual) demoCtl.pending--;
+    const dt = demoPilot ? (demoStep ? 1 / tuning.drive.stepHz : 0) : Math.min((now - last) / 1000, 0.1);
     last = now;
     // Spolu keeps its socket and the own pose (status "hraje …") during minigames too.
     pausedNow = gate.paused;
@@ -554,11 +603,11 @@ async function main(): Promise<void> {
     // The first frame is on screen from the previous iteration on: only now Spolu may connect.
     else coop.firstFrame(now);
     // Paused: no step, no game clock, input dropped; on resume the controls start from zero.
-    const stepDt = gate.frame(dt, pilot ? null : drive.input, () => {
+    const stepDt = gate.frame(dt, auto ? null : drive.input, () => {
       scheme = createScheme(scheme.id, tuning.controls);
       keys.clear();
     });
-    if (!pilot && !gate.paused) {
+    if (!auto && !gate.paused) {
       const input = drive.input;
       input.reset();
       scheme.update(input);
@@ -572,7 +621,7 @@ async function main(): Promise<void> {
     weather.update(stepDt, dt);
     drive.update(stepDt);
     uturnHud.update(dt);
-    if (!pilot) {
+    if (!auto) {
       const ev = boostHint.step(stepDt, drive.car.speed, drive.input.boost);
       if (ev) writeBoostHint(store, boostHint.shown);
       if (ev === 'show') phone.toast(t(boostHintKey(scheme.id, finePointer)));
@@ -608,6 +657,13 @@ async function main(): Promise<void> {
     shipView?.update(drive.time, c.x, c.y, view.chase, city.terrain.enabled, c.layer);
     view.render();
     drawOverlay();
+    // Frame-by-frame demo: the asked frames are stepped and drawn (or the shot is over).
+    if (demoCtl.settled && (demoCtl.pending <= 0 || !demoRuns())) {
+      const settled = demoCtl.settled;
+      demoCtl.settled = null;
+      demoCtl.pending = 0;
+      settled();
+    }
 
     frameTimes.push(dt * 1000);
     if (frameTimes.length > 600) frameTimes.shift();
@@ -640,7 +696,7 @@ async function main(): Promise<void> {
     fleet.update();
     carsHud.update();
     hopHud.update(0.1);
-    if (!pilot) flow.update();
+    if (!auto) flow.update();
     const c = drive.car;
     const edge = drive.layers.edge;
     const street = edge?.name ? edge.name : t('unnamedRoad');
@@ -664,7 +720,7 @@ async function main(): Promise<void> {
     perfEl.style.color = perf.fps >= 57 && !stuck.over ? tokens.colorUiFpsOk : tokens.colorUiFpsBad;
     const d = drive.borderDistance();
     noticeEl.hidden = !(d !== null && d < tuning.hud.borderNoticeM);
-    if (!pilot) passport.update(c.x, c.y);
+    if (!auto) passport.update(c.x, c.y);
     loop.update(0.1);
   }
 
@@ -698,28 +754,19 @@ async function main(): Promise<void> {
       return;
     }
     bench.done = true;
-    const st = frameStats(bench.times);
     const mem = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
-    const r: BenchResult = {
-      client: 'web',
-      route: 'midtown-42nd',
+    showBench(benchResult({
+      route: benchRoute!.id,
       device: navigator.userAgent,
       renderer: engine.isWebGPU ? 'WebGPU' : 'WebGL2',
-      completed: true,
-      duration_s: round((now - bench.start) / 1000, 1),
-      frames: bench.times.length,
-      fps_avg: round(st.fpsAvg, 1),
-      fps_1low: round(st.fps1Low, 1),
-      frame_ms_p50: round(st.p50, 2),
-      frame_ms_p99: round(st.p99, 2),
-      first_frame_ms: Math.round(firstFrameMs),
-      ...(mem ? { memory_mb: round(mem.usedJSHeapSize / 1e6, 0) } : {}),
+      durationS: (now - bench.start) / 1000,
+      frameMs: bench.times,
+      firstFrameMs,
+      heapBytes: mem ? mem.usedJSHeapSize : null,
       respawns: pilot.respawns,
       date: new Date().toISOString(),
-    };
-    showBench(r);
+    }));
   }
-  const round = (v: number, d: number): number => Math.round(v * 10 ** d) / 10 ** d;
   function showBench(r: BenchResult): void {
     const text = JSON.stringify(r, null, 2);
     noticeEl.textContent = t('benchDone');
@@ -862,6 +909,22 @@ async function main(): Promise<void> {
     $('buttons').append(hp.button);
     document.body.append(hp.panel);
   }
+  // Demo recording hooks (web/scripts/demo.ts): demo time, phase and the car, read only.
+  if (demoPilot) {
+    (window as unknown as Record<string, unknown>)['metroDemo'] = {
+      state: () => ({ t: demoPilot.t, phase: demoPilot.phase, hopAt: demoPilot.hopAt, landAt: demoPilot.landAt, doneAt: demoPilot.doneAt,
+        x: drive.car.x, y: drive.car.y, track: demoPilot.track, running: demoRuns(), firstFrameMs,
+        queue: demoPilot.queue.map((c) => ({ x: c.x, y: c.y, speed: c.speed })), tram: demoPilot.tram?.cars.map((c) => ({ x: c.x, y: c.y })) ?? [] }),
+      /** Stop the world at the og.png moment (the middle of the hop, or demo.og_at_s). */
+      holdForOg: () => (demoCtl.og = true),
+      /** Frame-by-frame mode: the world steps only on advance(n), n frames of 1 / drive.step_hz. */
+      manual: () => (demoCtl.manual = true),
+      advance: (n: number) => new Promise<void>((resolve) => {
+        demoCtl.pending = n;
+        demoCtl.settled = resolve;
+      }),
+    };
+  }
   if (import.meta.env.DEV || params.has('debug')) {
     (window as unknown as Record<string, unknown>)['metro'] = {
       engine, view, drive, fleet, city, tuning, frameTimes, pilot, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView,
@@ -880,6 +943,7 @@ async function main(): Promise<void> {
 }
 
 main().catch((e: unknown) => {
+  loadProgress?.stop();
   const el = document.getElementById('loading');
   if (el) {
     el.hidden = false;

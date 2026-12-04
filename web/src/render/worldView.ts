@@ -30,6 +30,7 @@ import {
 } from './geometry';
 import { drapedGreenTris, drapedGroundTris, meshHeight, renderHeights, shadeFactor, terrainTris } from './terrainMesh';
 import { shadowScale, TERRAIN_SPEC } from '../drive/slope';
+import { coneShows, headlightCone, LAMP_GLOW_SCALE, lampGlows } from './nightLights';
 import { TERRAIN_N } from '../world/chunk';
 import { cityInks, cityPalette, dayPalette, nightPalette, rgba, type Palette, type Rgba } from './palette';
 import {
@@ -408,7 +409,7 @@ export class WorldView {
     this.carRoot = new TransformNode('car', scene);
     this.buildCar(drive.car);
     for (const k of propKinds) this.propMeshes.set(k, this.propMesh(k));
-    this.lampGlow = this.mesh('lamp-glow', discTris(10, 0.02, rgba(tokens.colorPropsLampGlow)), this.flatMat, true, false);
+    this.lampGlow = this.mesh('lamp-glow', discTris(LAMP_GLOW_SCALE, 0.02, rgba(tokens.colorPropsLampGlow)), this.flatMat, true, false);
     this.lampGlow.setEnabled(false);
     this.bollardH = displayHeight(extrusionScale(tuning.zones.bollardHeightM, tuning), this.H);
     this.bollardMesh = this.makeBollardMesh();
@@ -989,11 +990,9 @@ export class WorldView {
     // lights.png brakes instead (rear half by day, specs/art.md "Světla").
     const spriteLights = sprite && sp!.hasLights(car.spec.id);
 
+    // Headlight cone (specs/world.md "Den a noc"); updateHop hides it while the car is in the air.
     const cone = new Tris();
-    const a = cone.vertex(hl, hw * 0.6, z + 0.01, rgba(tokens.colorCarHeadlightCone));
-    const b = cone.vertex(hl + 14 * hw, hw * 4, z + 0.01, rgba(tokens.colorCarHeadlightCone));
-    const c = cone.vertex(hl + 14 * hw, -hw * 4, z + 0.01, rgba(tokens.colorCarHeadlightCone));
-    const d = cone.vertex(hl, -hw * 0.6, z + 0.01, rgba(tokens.colorCarHeadlightCone));
+    const [a, b, c, d] = headlightCone(hl, hw).map(([x, y]) => cone.vertex(x, y, z + 0.01, rgba(tokens.colorCarHeadlightCone))) as [number, number, number, number];
     cone.tri(a, d, c);
     cone.tri(a, c, b);
     const coneMesh = this.mesh('car-cone', cone, this.flatMat, true, false);
@@ -1173,6 +1172,9 @@ export class WorldView {
     p.shadow.position.set(ox * c + oy * sn, -gap, -ox * sn + oy * c);
     const upside = flip < 0;
     if (p.top.isEnabled(false) === upside) p.top.setEnabled(!upside);
+    // No headlight cone in the air (specs/world.md, as client F).
+    const cone = coneShows({ night: this.palette.night, lights: p.lights, hop: hop.airborne, relief: this.relief, gap });
+    if (p.cone.isEnabled(false) !== cone) p.cone.setEnabled(cone);
     if (p.under.isEnabled(false) !== upside) p.under.setEnabled(upside);
   }
 
@@ -1221,7 +1223,7 @@ export class WorldView {
         const zb = this.relief ? baseHeight(this.city.terrain, p.x, p.y, 0, 0) : 0;
         Matrix.ComposeToRef(new Vector3(s, 1, s), rotY(-(p.angle + p.rot)), new Vector3(x, zb + Z.props, y), m);
         list.push(...m.m);
-        if (p.kind === 'lamp' && !p.knocked) {
+        if (p.kind === 'lamp' && lampGlows(true, p.knocked)) {
           Matrix.ComposeToRef(new Vector3(s, 1, s), rotY(0), new Vector3(x, zb + Z.props - 0.01, y), m);
           glow.push(...m.m);
         }

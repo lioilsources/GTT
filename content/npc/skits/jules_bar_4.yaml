@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules at Izakaya Tōmei in Shimbashi, where the owner made him leave his guitar at the door, so he drums on the counter with chopsticks instead.
+id: jules_bar_4
+character: jules
+context: bar
+city: tokyo
+beats:
+  - npc:
+      en: "Hey! Sit, sit, there's half a stool free. The owner took my guitar at the door. Like a coat. It has a little ticket now. Number seven."
+      cs: "Hej! Sedni si, je tu volná půlka stoličky. Majitel mi u dveří vzal kytaru. Jako kabát. Teď má lísteček. Číslo sedm."
+    replies:
+      flirt:
+        en: "Lucky number. Lucky me."
+        cs: "Šťastné číslo. Šťastná náhoda, že tu sedíš."
+      joke:
+        en: "Does the guitar get a drink too?"
+        cs: "Dostane kytara taky něco k pití?"
+      dry:
+        en: "Half a stool is enough."
+        cs: "Půlka stoličky stačí."
+    reactions:
+      flirt:
+        en: "Lucky for both of us. The other half of the stool is mine."
+        cs: "Šťastná pro oba. Druhá půlka stoličky je moje."
+      joke:
+        en: "Water. It's got a gig tomorrow. Very professional guitar."
+        cs: "Vodu. Zítra má koncert. Hrozně profesionální kytara."
+      dry:
+        en: "In here, half a stool is a luxury. Eight seats, twelve people."
+        cs: "Tady je půlka stoličky luxus. Osm míst, dvanáct lidí."
+  - npc:
+      en: "So now I play these. Chopsticks on the counter. Listen. That's a shuffle. The guy grilling skewers keeps time with his fan. We're a duo now."
+      cs: "Tak teď hraju na tohle. Hůlky o pult. Poslouchej. Tohle je shuffle. Chlapík, co griluje špízy, drží rytmus vějířem. Jsme teď duo."
+    replies:
+      flirt:
+        en: "Make it a trio. I can clap."
+        cs: "Udělejte z toho trio. Umím tleskat."
+      joke:
+        en: "Does the fan take requests?"
+        cs: "Bere ten vějíř přání?"
+      dry:
+        en: "Good rhythm. Surprisingly."
+        cs: "Dobrý rytmus. Překvapivě."
+    reactions:
+      flirt:
+        en: "A trio! Clap on two and four. And smile on one."
+        cs: "Trio! Tleskej na dvojku a čtyřku. A na jedničku se usměj."
+      joke:
+        en: "Only slow ones. The skewers need their time."
+        cs: "Jen pomalé. Špízy potřebují čas."
+      dry:
+        en: "Surprisingly? I'll take it. Rhythm is rhythm, even in wood."
+        cs: "Překvapivě? Beru. Rytmus je rytmus, i ve dřevě."
+  - npc:
+      en: "The menu is handwritten on the wall. I can't read it. I point and say 'that one, please'. So far: chicken hearts, fried tofu, something green and brave."
+      cs: "Nabídka visí na zdi, psaná rukou. Nepřečtu z ní nic. Jen ukážu a řeknu „tohle, prosím“. Zatím: kuřecí srdíčka, smažené tofu a něco zeleného a odvážného."
+    replies:
+      flirt:
+        en: "Point at something for us to share."
+        cs: "Ukaž na něco, co si dáme napůl."
+      joke:
+        en: "Something green and brave. Your next album title."
+        cs: "Něco zeleného a odvážného. Název tvého příštího alba."
+      dry:
+        en: "The hearts were good?"
+        cs: "Byla ta srdíčka dobrá?"
+    reactions:
+      flirt:
+        en: "Sharing. Okay. I'm pointing at the one with the most sticks."
+        cs: "Napůl. Dobře. Ukazuju na to, co má nejvíc špejlí."
+      joke:
+        en: "Track one: ‘Brave’. Track two: ‘Still Chewing’."
+        cs: "Skladba jedna: „Odvaha“. Skladba dvě: „Pořád žvýkám“."
+      dry:
+        en: "Better than my last breakup song. Way better."
+        cs: "Lepší než moje poslední písnička o rozchodu. Mnohem lepší."
+  - npc:
+      en: "Everybody here came straight from work. Ties loose, faces tired. Then the beer comes and they turn into a choir. No guitar needed. Humbling."
+      cs: "Všichni tady přišli rovnou z práce. Povolené kravaty, unavené obličeje. Pak přijde pivo a z nich je sbor. Kytara není potřeba. Dost pokořující."
+    replies:
+      flirt:
+        en: "You don't need a guitar to be charming."
+        cs: "Kouzlo máš i bez kytary."
+      joke:
+        en: "Join the choir. Chopsticks solo."
+        cs: "Přidej se ke sboru. Sólo na hůlky."
+      dry:
+        en: "Good crowd, though."
+        cs: "Ale dobré publikum."
+    reactions:
+      flirt:
+        en: "Careful, I'll start believing that and leave the guitar at home."
+        cs: "Opatrně, začnu tomu věřit a nechám kytaru doma."
+      joke:
+        en: "They'd love it. They'd also take my chopsticks. Ticket number eight."
+        cs: "Zbožňovali by to. A taky by mi zabavili hůlky. Lísteček číslo osm."
+      dry:
+        en: "The best. They don't care if you're good. They care if you're loud."
+        cs: "Nejlepší. Je jim jedno, jestli hraješ dobře. Hlavně nahlas."
+  - npc:
+      en: "Last train is in forty minutes. I need to get my guitar back, number seven, and run. Walk me to the station? You can carry the rhythm."
+      cs: "Poslední vlak jede za čtyřicet minut. Musím vyzvednout kytaru, číslo sedm, a běžet. Doprovodíš mě na nádraží? Můžeš nést rytmus."
+    replies:
+      flirt:
+        en: "I'll walk you. Slowly."
+        cs: "Doprovodím. Pomalu."
+      joke:
+        en: "I'll carry the chopsticks. Light instrument."
+        cs: "Ponesu hůlky. Lehký nástroj."
+      dry:
+        en: "Sure. Station's close."
+        cs: "Jasně. Nádraží je kousek."
+    reactions:
+      flirt:
+        en: "Slowly, but not too slowly. Missing the last train is a whole other song."
+        cs: "Pomalu, ale ne moc. Zmeškat poslední vlak je úplně jiná písnička."
+      joke:
+        en: "Return them first. The owner counts them. Let's go!"
+        cs: "Nejdřív je vrať. Majitel je počítá. Jdeme!"
+      dry:
+        en: "Five minutes. Four if we follow the smell of the ramen stall. Let's go."
+        cs: "Pět minut. Čtyři, když půjdeme za vůní ramenového stánku. Jdeme."

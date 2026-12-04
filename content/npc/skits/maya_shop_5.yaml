@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya at Blinnaya Zamoskvorechye tries to photograph a stack of blini before the steam fogs her lens.
+id: maya_shop_5
+character: maya
+context: shop
+city: moscow
+beats:
+  - npc:
+      en: "Don't touch the plate! Blinnaya Zamoskvorechye, twelve blini, a stack this high. I need one shot before the steam fogs my lens. Again."
+      cs: "Nesahej na talíř! Blinnaya Zamoskvorechye, dvanáct blinů, takhle vysoký komín. Potřebuju jeden záběr, než mi pára zamlží objektiv. Zase."
+    replies:
+      flirt:
+        en: "I'll hold the plate. You hold the camera."
+        cs: "Já podržím talíř. Ty foťák."
+      joke:
+        en: "Twelve? Is that breakfast for a team?"
+        cs: "Dvanáct? To je snídaně pro celý tým?"
+      dry:
+        en: "Wipe the lens with a napkin."
+        cs: "Utři objektiv ubrouskem."
+    reactions:
+      flirt:
+        en: "Teamwork! You're officially my plate assistant. Unpaid. Fed, though."
+        cs: "Týmová práce! Oficiálně máš na starosti talíře. Bez výplaty. Ale najíš se."
+      joke:
+        en: "It's breakfast for me. And content for forty thousand people."
+        cs: "Je to snídaně pro mě. A obsah pro čtyřicet tisíc lidí."
+      dry:
+        en: "Napkin, yes. Pro move. You've done this before."
+        cs: "Ubrousek, jo. Profi tah. Tohle už znáš."
+  - npc:
+      en: "Now the toppings. Sour cream, honey, red caviar, jam. The colours matter more than the taste. Don't tell the cook."
+      cs: "Teď přísady. Zakysaná smetana, med, červený kaviár, marmeláda. Barvy jsou důležitější než chuť. Neříkej to kuchařce."
+    replies:
+      flirt:
+        en: "I'd eat any of them with you."
+        cs: "S tebou sním kteroukoli."
+      joke:
+        en: "Caviar and jam. On the same blin. Do it."
+        cs: "Kaviár a marmeláda. Na jednom blinu. Udělej to."
+      dry:
+        en: "Honey looks best. Golden."
+        cs: "Nejlíp vypadá med. Zlatavý."
+    reactions:
+      flirt:
+        en: "Any of them? Even the caviar? Brave. I like brave."
+        cs: "Kteroukoli? I kaviár? Odvážné. Odvaha se mi líbí."
+      joke:
+        en: "Sweet and salty, orange and red. Chaotic. Viral. Disgusting. Maybe."
+        cs: "Sladké a slané, oranžová a červená. Chaos. Virál. Hnus. Možná."
+      dry:
+        en: "Golden. Like golden hour, which here is at half past three. In December."
+        cs: "Zlatavý. Jako zlatá hodinka, která je tady v prosinci v půl čtvrté."
+  - npc:
+      en: "The lady at the counter just told me blini go cold while I take photos. She said it like a grandmother. I felt it in my soul."
+      cs: "Paní za pultem mi právě řekla, že zatímco fotím, bliny stydnou. Řekla to jako babička. Cítila jsem to až v duši."
+    replies:
+      flirt:
+        en: "She's right. Eat with me while they're warm."
+        cs: "Má pravdu. Pojď je se mnou jíst, dokud jsou teplé."
+      joke:
+        en: "Grandmothers always win. Every argument."
+        cs: "Babičky vždycky vyhrajou. Každou hádku."
+      dry:
+        en: "She has a point. Cold blini are sad."
+        cs: "Něco na tom je. Studené bliny jsou smutné."
+    reactions:
+      flirt:
+        en: "Eating together isn't content. It's just nice. Okay. Five minutes."
+        cs: "Společné jídlo není obsah. Je to prostě hezké. Dobře. Pět minut."
+      joke:
+        en: "She gave me a look. I put the phone down. Immediately."
+        cs: "Věnovala mi pohled. Telefon jsem položila. Okamžitě."
+      dry:
+        en: "Sad blini. That's a great caption, actually."
+        cs: "Smutné bliny. To je vlastně skvělý popisek."
+  - npc:
+      en: "Okay, I ate one. With honey. And I didn't film it. Is this what living in the moment feels like? It's terrifying. It's delicious."
+      cs: "Dobře, jeden jsem snědla. S medem. A nenatočila jsem to. Takhle se žije přítomným okamžikem? Je to děsivé. Je to výborné."
+    replies:
+      flirt:
+        en: "You look happier without the phone."
+        cs: "Bez telefonu vypadáš šťastněji."
+      joke:
+        en: "Quick, film yourself living in the moment."
+        cs: "Rychle, natoč se, jak žiješ přítomným okamžikem."
+      dry:
+        en: "Rating?"
+        cs: "Známka?"
+    reactions:
+      flirt:
+        en: "Happier, and with honey on my chin. Don't tell anyone. Is it still there?"
+        cs: "Šťastněji a s medem na bradě. Nikomu to neříkej. Ještě ho tam mám?"
+      joke:
+        en: "That's literally my business model. Stop reading my mind."
+        cs: "To je doslova můj byznys plán. Přestaň mi číst myšlenky."
+      dry:
+        en: "Ten. My first ten this month. Unfilmed, so nobody will believe it."
+        cs: "Deset. První desítka tenhle měsíc. Nenatočená, takže tomu nikdo neuvěří."
+  - npc:
+      en: "I'm taking the rest home in a box. For the photo tomorrow. In daylight. Which here lasts about six minutes. Wish me luck."
+      cs: "Zbytek si beru domů v krabičce. Na zítřejší fotku. Za denního světla. Které tady trvá zhruba šest minut. Drž mi palce."
+    replies:
+      flirt:
+        en: "I'll keep you company for those six minutes."
+        cs: "Těch šest minut ti budu dělat společnost."
+      joke:
+        en: "Set an alarm. Daylight waits for no one."
+        cs: "Nastav si budík. Denní světlo na nikoho nečeká."
+      dry:
+        en: "Good luck. Bye, Maya."
+        cs: "Hodně štěstí. Ahoj, Mayo."
+    reactions:
+      flirt:
+        en: "Six minutes, you and me and a box of blini. That's a whole story. Deal."
+        cs: "Šest minut, ty, já a krabička blinů. To je celá storka. Platí."
+      joke:
+        en: "Already set. Two alarms. Daylight and I have a complicated relationship."
+        cs: "Už nastavený. Dva budíky. Se světlem mám složitý vztah."
+      dry:
+        en: "Thanks! Ten out of ten for company, by the way."
+        cs: "Díky! Mimochodem, za společnost deset z deseti."

@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana at Pelmennaya Tverskaya orders pelmeni for the whole week with spreadsheet precision.
+id: dana_shop_4
+character: dana
+context: shop
+city: moscow
+beats:
+  - npc:
+      en: "Pelmennaya Tverskaya. I come here on Sundays and buy the whole week. Five portions frozen, one eaten here. Standing. It's faster."
+      cs: "Pelmennaya Tverskaya. Chodím sem v neděli a nakoupím na celý týden. Pět porcí zmražených, jednu sním tady. Ve stoje. Je to rychlejší."
+    replies:
+      flirt:
+        en: "Can I stand next to you while you eat?"
+        cs: "Můžu stát vedle tebe, zatímco jíš?"
+      joke:
+        en: "Meal prep, but with dumplings. Respect."
+        cs: "Vaření na celý týden, jen s taštičkami. Respekt."
+      dry:
+        en: "Six portions. Which filling?"
+        cs: "Šest porcí. Jaká náplň?"
+    reactions:
+      flirt:
+        en: "Standing room only. There's space by the window. Bring a fork."
+        cs: "Jen k stání. U okna je místo. Vezmi si vidličku."
+      joke:
+        en: "Meal prep without the prep. Someone else folds them. That's the point."
+        cs: "Vaření bez vaření. Zabalí je někdo jiný. O to jde."
+      dry:
+        en: "Beef and pork. Monday to Friday, no surprises. Surprises are for weekends."
+        cs: "Hovězí s vepřovým. Pondělí až pátek, žádná překvapení. Překvapení jsou na víkend."
+  - npc:
+      en: "The woman at the counter knows my order. She starts the water when I walk in. I've never had service that good in an office."
+      cs: "Paní za pultem zná moji objednávku. Jakmile vejdu, pustí vodu. Takovou obsluhu jsem v žádné kanceláři nezažila."
+    replies:
+      flirt:
+        en: "I'll remember your order too."
+        cs: "Tvoji objednávku si zapamatuju taky."
+      joke:
+        en: "Promote her. Make her a team lead."
+        cs: "Povyš ji. Ať vede tým."
+      dry:
+        en: "Regulars get the best service."
+        cs: "Štamgasti mají nejlepší obsluhu."
+    reactions:
+      flirt:
+        en: "Prove it. Next Sunday. Without notes."
+        cs: "Dokaž to. Příští neděli. Bez poznámek."
+      joke:
+        en: "She'd say no. She runs this place better than I run my floor."
+        cs: "Odmítla by. Vede tenhle podnik líp, než já vedu celé patro."
+      dry:
+        en: "Regulars, and people who pay exact change. I'm both."
+        cs: "Štamgasti a lidi, co platí přesně. Já jsem obojí."
+  - npc:
+      en: "Sour cream or butter. People here have strong opinions. I have a data-driven opinion: sour cream, a spoon of it, no more."
+      cs: "Zakysaná smetana, nebo máslo. Lidi tu mají vyhraněné názory. Já mám názor podložený daty: smetana, jedna lžíce, ne víc."
+    replies:
+      flirt:
+        en: "I'll trust your data. And your spoon."
+        cs: "Věřím tvým datům. I tvojí lžíci."
+      joke:
+        en: "Both. In a pie chart."
+        cs: "Obojí. Do koláčového grafu."
+      dry:
+        en: "Sour cream. And a little vinegar."
+        cs: "Smetana. A trochu octa."
+    reactions:
+      flirt:
+        en: "The spoon is reliable. I'm reliable. We're a good team."
+        cs: "Lžíce je spolehlivá. Já jsem spolehlivá. Jsme dobrý tým."
+      joke:
+        en: "No charts at lunch. That's my only rule I don't enforce."
+        cs: "U oběda žádné grafy. To je moje jediné pravidlo, které nevymáhám."
+      dry:
+        en: "Vinegar. Interesting. I'll add it to next Sunday's test."
+        cs: "Ocet. Zajímavé. Přidám ho do nedělního testu."
+  - npc:
+      en: "Six bags. They have to fit in my freezer in a specific order. My freezer is the only place in my life that's fully organised. Besides my calendar."
+      cs: "Šest sáčků. Do mrazáku se musí vejít v přesném pořadí. Mrazák je jediné místo v mém životě, kde je úplný pořádek. Kromě kalendáře."
+    replies:
+      flirt:
+        en: "I'd love to see that freezer. Seriously."
+        cs: "Ten mrazák chci vidět. Vážně."
+      joke:
+        en: "Labelled by weekday, right?"
+        cs: "Popsané podle dnů v týdnu, že jo?"
+      dry:
+        en: "Flat bags stack better."
+        cs: "Ploché sáčky se líp skládají."
+    reactions:
+      flirt:
+        en: "Nobody has seen my freezer. Don't make it weird. Maybe."
+        cs: "Můj mrazák ještě nikdo neviděl. Nedělej z toho nic divného. Možná."
+      joke:
+        en: "By weekday and colour. Friday is green. Friday deserves green."
+        cs: "Podle dnů a barev. Pátek je zelený. Pátek si zelenou zaslouží."
+      dry:
+        en: "Flat bags. Yes. You understand logistics."
+        cs: "Ploché sáčky. Ano. Rozumíš logistice."
+  - npc:
+      en: "Paid, packed, and still warm on the inside. The metro home is twelve minutes. They won't thaw. I've tested it. In July."
+      cs: "Zaplaceno, zabaleno a uvnitř pořád teplo. Metrem domů dvanáct minut. Nerozmrznou. Testovala jsem to. V červenci."
+    replies:
+      flirt:
+        en: "Save me a portion for Friday?"
+        cs: "Necháš mi porci na pátek?"
+      joke:
+        en: "Of course you tested it in July."
+        cs: "Jasně že jsi to testovala v červenci."
+      dry:
+        en: "Good shopping. See you, Dana."
+        cs: "Dobrý nákup. Měj se, Dano."
+    reactions:
+      flirt:
+        en: "Friday is green. Green is for guests. I'll think about it."
+        cs: "Pátek je zelený. Zelená je pro hosty. Rozmyslím si to."
+      joke:
+        en: "And in January. Results were very different."
+        cs: "A v lednu. Výsledky byly hodně jiné."
+      dry:
+        en: "It was. Efficient Sunday. Bye."
+        cs: "To byl. Efektivní neděle. Ahoj."

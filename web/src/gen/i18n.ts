@@ -1193,6 +1193,35 @@ export type MessageKey =
   | "okeyGroups"
   | "okeyDiscardBtn"
   | "okeyFinish"
+  | "mg_daruma"
+  | "darumaRules1"
+  | "darumaRules2"
+  | "darumaRules3"
+  | "darumaTower"
+  | "darumaPerfect"
+  | "darumaGood"
+  | "darumaOk"
+  | "darumaWeak"
+  | "darumaStrong"
+  | "darumaToppled"
+  | "darumaCleared"
+  | "mg_kendama"
+  | "kendamaRules1"
+  | "kendamaRules2"
+  | "kendamaRules3"
+  | "kendamaPerfect"
+  | "kendamaGood"
+  | "kendamaOk"
+  | "kendamaDrop"
+  | "kendamaCombo"
+  | "kendamaDrops"
+  | "mg_shogi"
+  | "shogiRules1"
+  | "shogiRules2"
+  | "shogiRules3"
+  | "shogiCheck"
+  | "shogiHand"
+  | "shogiMaterial"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -1971,7 +2000,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_komsomolskaya_title: "Komsomolskaya Square",
     lm_komsomolskaya_text: "Náměstí, kde stojí vedle sebe tři velká nádraží, každé v jiném stylu. Vlaky odtud jezdí na sever, na východ i na Dálný východ.",
     ogTitle: "Metropole (GTT) – volná jízda po skutečných metropolích",
-    ogDescription: "New York, Praha a Tokio v prohlížeči. Minihry z feedu, žádné násilí.",
+    ogDescription: "New York, Praha, Tokio, Moskva a Istanbul v prohlížeči. Minihry z feedu, žádné násilí.",
     mg_sachy: "Bulvárové šachy",
     mg_gorodki: "Gorodki",
     mg_durak: "Durak",
@@ -2386,6 +2415,35 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     okeyGroups: "Skupiny",
     okeyDiscardBtn: "Odhodit",
     okeyFinish: "Okey! Složit",
+    mg_daruma: "Daruma otoši",
+    darumaRules1: "Táhni prstem napříč spodním špalkem a vyraz ho, věž sjede o patro.",
+    darumaRules2: "Lehký špalek chce slabou ránu, těžký silnou: značka na měřáku ukáže, jak daleko táhnout.",
+    darumaRules3: "Každá rána věž rozhoupe. Moc slabě nebo moc silně a spadne. Doveď tři věže až k hlavě.",
+    darumaTower: "Věž {n}/{total}",
+    darumaPerfect: "Přesně!",
+    darumaGood: "Dobře",
+    darumaOk: "Ujde",
+    darumaWeak: "Moc slabě",
+    darumaStrong: "Moc silně!",
+    darumaToppled: "Spadla!",
+    darumaCleared: "Daruma stojí!",
+    mg_kendama: "Kendama",
+    kendamaRules1: "Kulička vyletí, klepni ve chvíli dopadu a chytíš ji do misky.",
+    kendamaRules2: "Když svítí šipka, táhni prstem nahoru a napíchni ji na hrot.",
+    kendamaRules3: "Tři upuštění a konec, triky se pořád zrychlují.",
+    kendamaPerfect: "Přesně!",
+    kendamaGood: "Dobře",
+    kendamaOk: "Ujde",
+    kendamaDrop: "Upuštěno!",
+    kendamaCombo: "{n} v řadě",
+    kendamaDrops: "Upuštění {n}/{max}",
+    mg_shogi: "Šógi",
+    shogiRules1: "Šógi na malé desce 5 × 5: začínáš zespodu, klepnutím na kámen uvidíš, kam smí.",
+    shogiRules2: "Sebrané kameny jdou do ruky, klepni na kámen v ruce a vysaď ho na prázdné pole. Kámen v poslední řadě se promění.",
+    shogiRules3: "Dej soupeřovu králi mat. Kdo nemá tah, prohrál.",
+    shogiCheck: "Šach!",
+    shogiHand: "V ruce",
+    shogiMaterial: "Materiál {player} : {ai}",
   },
   "en": {
     appTitle: "Metropole",
@@ -3162,7 +3220,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_komsomolskaya_title: "Komsomolskaya Square",
     lm_komsomolskaya_text: "A square where three grand railway stations stand side by side, each in its own style. Trains leave from here for the north, the east and the far east.",
     ogTitle: "Metropole (GTT) – free driving through real cities",
-    ogDescription: "New York, Prague and Tokyo in your browser. Minigames from a feed, no violence.",
+    ogDescription: "New York, Prague, Tokyo, Moscow and Istanbul in your browser. Minigames from a feed, no violence.",
     mg_sachy: "Boulevard chess",
     mg_gorodki: "Gorodki",
     mg_durak: "Durak",
@@ -3577,6 +3635,35 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     okeyGroups: "Sort groups",
     okeyDiscardBtn: "Discard",
     okeyFinish: "Okey! Lay out",
+    mg_daruma: "Daruma otoshi",
+    darumaRules1: "Swipe sideways across the bottom block to knock it out; the tower drops one step.",
+    darumaRules2: "Light blocks want a soft hit, heavy ones a hard one: the mark on the meter shows how far to swipe.",
+    darumaRules3: "Every hit sets the tower wobbling. Too soft or too hard and it falls. Bring three towers down to the head.",
+    darumaTower: "Tower {n}/{total}",
+    darumaPerfect: "Perfect!",
+    darumaGood: "Good",
+    darumaOk: "OK",
+    darumaWeak: "Too soft",
+    darumaStrong: "Too hard!",
+    darumaToppled: "It fell!",
+    darumaCleared: "Daruma stands!",
+    mg_kendama: "Kendama",
+    kendamaRules1: "The ball flies up; tap just as it lands to catch it in the cup.",
+    kendamaRules2: "When the arrow shows, swipe up instead to spike it.",
+    kendamaRules3: "Three drops and you are out; the tricks keep getting faster.",
+    kendamaPerfect: "Perfect!",
+    kendamaGood: "Good",
+    kendamaOk: "OK",
+    kendamaDrop: "Dropped!",
+    kendamaCombo: "{n} combo",
+    kendamaDrops: "Drops {n}/{max}",
+    mg_shogi: "Shōgi",
+    shogiRules1: "Shōgi on a small 5 × 5 board: you move first from the bottom; tap a piece to see where it can go.",
+    shogiRules2: "Captured pieces join your hand; tap one in your hand to drop it on any empty square. A piece reaching the far row promotes.",
+    shogiRules3: "Checkmate the opponent's king. A side with no legal move loses.",
+    shogiCheck: "Check!",
+    shogiHand: "In hand",
+    shogiMaterial: "Material {player} : {ai}",
   },
 };
 

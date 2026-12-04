@@ -1,7 +1,7 @@
 # Benchmark D1 – autopilot a měření
 
-**version: 2** · P1 (trasa a autopilot), P2 (čísla měření) · trasa `content/bench/<city>.json`,
-další trasy `content/bench/<city>-<id>.json` (v2)
+**version: 3** · P1 (trasa a autopilot), P2 (čísla měření, demo záběr) · trasa `content/bench/<city>.json`,
+další trasy `content/bench/<city>-<id>.json` (v2), demo `content/bench/demo-roadster.json` (v3)
 (`schema/bench.schema.json`), výsledek `schema/bench_result.schema.json`, čísla `bench` v `content/tuning.yaml`
 
 ## Účel
@@ -36,6 +36,7 @@ dá po minutách jízdy přesně stejnou polohu. Trasa: 42nd St od řeky k řece
   snímku s načteným okolím auta.
 - `memory_mb`: web `performance.memory.usedJSHeapSize` (jen Chrome), aplikace RSS procesu; jinak chybí.
 - Teplotu a úbytek baterie měří Ol1n ručně (10 minut, opakované jízdy).
+- `route` = `id` projeté trasy (D1 `midtown-42nd`, další trasy své `id`), `respawns` z autopilota.
 
 ## Další trasy (v2)
 Soubor `content/bench/<city>-<id>.json` (stejné schéma, `id` = `<id>`, `city` = `<city>`) je ověřovací
@@ -92,6 +93,39 @@ s dotykem. Čísla jsou `smoke` v `content/tuning.yaml`; chování klienta se ne
 Rozpočet `first_frame_ms` je změřený na CI runneru (softwarové WebGL) se zálohou; na telefonu
 platí cíle z D1 a M0-A1.
 
+## Demo záběr (v3, jen W)
+
+Plán `Prompts/05-METROPOLE_LAUNCH_PLAN.md` L-S9. `?demo=roadster` je scénovaný záběr pro post
+a náhled odkazu; hratelnost ani F se nemění. Čísla a jména jsou `demo` v `content/tuning.yaml`,
+trasa `content/bench/<demo.route>.json` (formát tras v2).
+
+- **Parametry:** město `demo.city` (stránka v jiném městě se jednou přenačte s `?city=`), auto
+  `demo.car` (i když uložená hra jezdí jiným), pohled `demo.camera`, počasí jasno, bez úvodní karty,
+  bez Spolu, bez ladicího HUD (`#perf`, `?debug` se ignoruje). Poslední město se neukládá.
+- **Pevný snímek:** svět krokuje `1 / drive.step_hz` za vykreslený snímek, ne podle hodin; dva běhy
+  tak dají stejný svět ve stejném demo čase. Po `demo.duration_s` svět stojí.
+- **Scéna:** auto stojí na začátku trasy v pravém pruhu (`demo.lane_m` vpravo od osy trasy).
+  Tramvaj (`addTram`) stojí na pravé koleji s hlavou v `demo.tram_at_m` a čeká `demo.tram_hold_s`
+  jako na zastávce; za ní `demo.queue_cars` aut provozu (`addCar`, pruh 0) s mezerou
+  `demo.queue_gap_m`. Provoz a tramvaje nejsou pro auto pevné (jako u autopilota).
+- **Pilot** (každý pevný krok, cíl jako autopilot, ale na čáře posunuté o `offset`):
+  1. `approach`: pravý pruh, `demo.speed_mps` (boost pod ní).
+  2. `pull`: do `demo.pull_m` od konce kolony se čára posouvá do protisměru (−`lane_m`) rychlostí
+     `demo.lane_shift_mps`; v `demo.hop_gap_m` od konce kolony **Skok** (`specs/hop.md`).
+  3. `air`: bez vstupu až do dopadu.
+  4. `pass`: protisměr, dokud zadek auta není `demo.pass_m` před hlavou tramvaje.
+  5. `back`: zpět do pravého pruhu, `demo.cruise_mps`.
+  6. `stop`: brzdí na nulu do `demo.stop_m` (chtěná rychlost √(2 · `stop_mps2` · zbývající m),
+     brzda aspoň `demo.stop_min_brake`).
+  7. `done`: stojí na ruční brzdě.
+- **Nahrání:** `web/scripts/demo.ts` (`npm run build && npm run demo`) nahraje v headless Chromiu
+  na výšku `demo.video_w × demo.video_h` do `run/media/demo_roadster.webm` (mimo git) a snímek na
+  šířku `demo.og_w × demo.og_h` v polovině skoku (nebo v `demo.og_at_s`) do `web/public/og.png`.
+  `--runs 2` nahraje dvakrát a spadne, když poloha auta v 10. sekundě dema není stejná.
+- **Test:** `web/test/demo.test.ts` na balíčku Prahy: kolona stojí, skok, dopad po `hop.air_s`,
+  zastavení před koncem a stejná poloha v 10. sekundě ve dvou bězích.
+
 ## Verze
+- 3 – demo záběr `?demo=roadster` (L-S9), trasa `demo-roadster`, `demo` v `tuning.yaml`.
 - 2 – další trasy `<city>-<id>.json`, `oneway`, `?route=<id>` s navigací po trase, panel „Ladění kopců“, test pražských kopců.
 - 1 – trasa NYC, autopilot, měření.

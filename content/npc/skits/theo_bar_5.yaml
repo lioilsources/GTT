@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo at Bar Chistye Prudy orders tea in a glass holder with jam on the side and treats it like a ceremony. Nobody drives after drinking.
+id: theo_bar_5
+character: theo
+context: bar
+city: moscow
+beats:
+  - npc:
+      en: "Bar Chistye Prudy. Everyone's drinking something with ice. I ordered black tea in a glass holder, with jam on the side. The bartender respected it. Silently."
+      cs: "Bar Chistye Prudy. Všichni pijou něco s ledem. Já si objednal černý čaj ve skle s kovovým podstavcem a k tomu zavařeninu. Barman to respektoval. Mlčky."
+    replies:
+      flirt:
+        en: "I respect it too. Loudly."
+        cs: "Já to respektuju taky. Nahlas."
+      joke:
+        en: "Tea in a bar. The most rebellious drink here."
+        cs: "Čaj v baru. Nejrebelštější nápoj tady."
+      dry:
+        en: "Same for me. I'm driving."
+        cs: "Pro mě totéž. Řídím."
+    reactions:
+      flirt:
+        en: "Loud respect. Rare. I'll allow it once."
+        cs: "Hlasitý respekt. Vzácné. Jednou to povolím."
+      joke:
+        en: "Rebellious and cheap. My two favourite qualities."
+        cs: "Rebelské a levné. Moje dvě oblíbené vlastnosti."
+      dry:
+        en: "Two teas. Good. Driving and tea are a classic pairing."
+        cs: "Dva čaje. Dobře. Řízení a čaj, klasické párování."
+  - npc:
+      en: "The holder is the point. Metal, engraved, slightly too hot to touch. You don't hold the glass. You hold history. Carefully."
+      cs: "Podstavec je ta podstata. Kov, rytina, trochu moc horký na dotek. Nedržíš sklenici. Držíš historii. Opatrně."
+    replies:
+      flirt:
+        en: "Careful hands. I've noticed yours."
+        cs: "Opatrné ruce. Těch tvých si všímám."
+      joke:
+        en: "History is burning my fingers."
+        cs: "Historie mě pálí do prstů."
+      dry:
+        en: "Good design. Glass stays clean."
+        cs: "Dobrý design. Sklo zůstane čisté."
+    reactions:
+      flirt:
+        en: "Barista hands. Steady. Mostly from carrying records, not from charm."
+        cs: "Baristické ruce. Pevné. Spíš od nošení desek než od šarmu."
+      joke:
+        en: "That's how you know it's authentic."
+        cs: "Tak poznáš, že je to autentické."
+      dry:
+        en: "Exactly. Function first. The engraving is a bonus."
+        cs: "Přesně. Nejdřív funkce. Rytina je bonus."
+  - npc:
+      en: "Now, the jam. You don't stir it in. You take a spoon of jam, then a sip of tea. Alternating. It's a rhythm. Like a B-side."
+      cs: "A teď zavařenina. Nemícháš ji do čaje. Dáš si lžičku zavařeniny, pak doušek čaje. Střídavě. Je to rytmus. Jako béčko na desce."
+    replies:
+      flirt:
+        en: "Teach me the rhythm. Slowly."
+        cs: "Nauč mě ten rytmus. Pomalu."
+      joke:
+        en: "Jam first. Tea never. Got it."
+        cs: "Nejdřív zavařenina. Čaj nikdy. Jasně."
+      dry:
+        en: "Which jam is it?"
+        cs: "Jaká je to zavařenina?"
+    reactions:
+      flirt:
+        en: "Spoon, sip. Spoon, sip. You're a natural. Don't tell anyone I said that."
+        cs: "Lžička, doušek. Lžička, doušek. Máš to v sobě. Neříkej nikomu, že jsem to řekl."
+      joke:
+        en: "That's just eating jam in a bar. People will stare. Do it."
+        cs: "To je jen jezení zavařeniny v baru. Lidi budou zírat. Udělej to."
+      dry:
+        en: "Cherry. With the stones. It keeps you honest."
+        cs: "Višňová. S peckami. Drží tě to v pozornosti."
+  - npc:
+      en: "In winter people here drink tea like it's a hobby. Five glasses an evening. I respect a city that turns hot water into a lifestyle."
+      cs: "V zimě se tu pije čaj, jako by to byl koníček. Pět sklenic za večer. Respektuju město, které z horké vody udělá životní styl."
+    replies:
+      flirt:
+        en: "Five glasses with you? I have time."
+        cs: "Pět sklenic s tebou? Čas mám."
+      joke:
+        en: "Hot water lifestyle. Put it on a T-shirt."
+        cs: "Horká voda jako životní styl. Dej to na tričko."
+      dry:
+        en: "Makes sense. It's minus fifteen."
+        cs: "Dává to smysl. Je minus patnáct."
+    reactions:
+      flirt:
+        en: "Five glasses. That's commitment. I'll order a pot. Don't make it weird."
+        cs: "Pět sklenic. To je závazek. Objednám konvici. Nedělej z toho nic divného."
+      joke:
+        en: "I had that shirt. Limited run. Twelve copies. I own three."
+        cs: "To tričko jsem měl. Limitovaná série. Dvanáct kusů. Mám tři."
+      dry:
+        en: "Minus fifteen is when tea stops being a drink and becomes heating."
+        cs: "Při minus patnácti přestává být čaj nápojem a stává se topením."
+  - npc:
+      en: "I'm walking home along the boulevard. The pond is frozen, people skate under the lamps. Very cinematic. Nobody films it, again. Drive carefully."
+      cs: "Jdu domů po bulváru. Rybník je zamrzlý, lidi bruslí pod lampami. Hodně filmové. Zase to nikdo netočí. Jeď opatrně."
+    replies:
+      flirt:
+        en: "Save me a lamp. Next time I'll walk with you."
+        cs: "Nech mi jednu lampu. Příště půjdu s tebou."
+      joke:
+        en: "I'll film it. With jam on the lens."
+        cs: "Natočím to. Se zavařeninou na objektivu."
+      dry:
+        en: "Thanks for the tea lesson. Night, Theo."
+        cs: "Díky za lekci čaje. Dobrou, Theo."
+    reactions:
+      flirt:
+        en: "Third lamp from the corner. Best light. Night."
+        cs: "Třetí lampa od rohu. Nejlepší světlo. Dobrou."
+      joke:
+        en: "Jam filter. Analog. I hate that I like it."
+        cs: "Zavařeninový filtr. Analogový. Štve mě, že se mi to líbí."
+      dry:
+        en: "Anytime. Same glass holder next week."
+        cs: "Kdykoli. Příští týden stejný podstavec."

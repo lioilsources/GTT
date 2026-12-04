@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana walks down Tverskaya in December slush because the Garden Ring is one long jam; she has scheduled the walk to the minute.
+id: dana_street_6
+character: dana
+context: street
+city: moscow
+beats:
+  - npc:
+      en: "Don't stop me for long. The Ring is solid red, so I'm walking. Twenty-two minutes to the meeting. I planned twenty-five."
+      cs: "Nezdržuj mě dlouho. Okruh je celý rudý, tak jdu pěšky. Na schůzku dvaadvacet minut. Plánovala jsem pětadvacet."
+    replies:
+      flirt:
+        en: "Then I get three minutes of you. I'll take them."
+        cs: "Takže mám tři minuty tebe. Beru."
+      joke:
+        en: "Three spare minutes? In this city? Frame them."
+        cs: "Tři volné minuty? V tomhle městě? Zarámuj si je."
+      dry:
+        en: "Three minutes. Go."
+        cs: "Tři minuty. Začni."
+    reactions:
+      flirt:
+        en: "Three minutes, not three and a half. I'm watching the clock."
+        cs: "Tři minuty, ne tři a půl. Hlídám hodinky."
+      joke:
+        en: "Jokes cost time. That one cost twelve seconds."
+        cs: "Vtipy stojí čas. Tenhle stál dvanáct vteřin."
+      dry:
+        en: "Good. People who say 'go' get things done."
+        cs: "Dobře. Kdo řekne „začni“, ten věci dotahuje."
+  - npc:
+      en: "The slush is the real problem. Grey, ankle-deep, everywhere. I keep a second pair of shoes in my bag. Office shoes. They never touch the street."
+      cs: "Skutečný problém je ta břečka. Šedá, po kotníky, všude. V tašce nosím druhé boty. Kancelářské. Ulici nikdy neviděly."
+    replies:
+      flirt:
+        en: "A second pair? I like a person with a backup plan."
+        cs: "Druhé boty? Mám slabost pro lidi se záložním plánem."
+      joke:
+        en: "So the office shoes live in a bag. Like a pet."
+        cs: "Takže kancelářské boty bydlí v tašce. Jako mazlíček."
+      dry:
+        en: "Smart. Salt eats leather."
+        cs: "Chytré. Sůl kůži sežere."
+    reactions:
+      flirt:
+        en: "I have a backup plan for the backup plan. It's in the other bag."
+        cs: "Mám záložní plán i k záložnímu plánu. Je v druhé tašce."
+      joke:
+        en: "A pet I don't have to walk. My favourite kind."
+        cs: "Mazlíček, kterého nemusím venčit. Můj oblíbený druh."
+      dry:
+        en: "Exactly. And the salt here is serious. My boots look like a map."
+        cs: "Přesně. A sůl je tady poctivá. Moje kozačky vypadají jako mapa."
+  - npc:
+      en: "That trolleybus has been beside me for four blocks. I'm walking. It's driving. We're tied. I find that insulting."
+      cs: "Tenhle trolejbus jede vedle mě už čtyři bloky. Já jdu. On jede. Je to nerozhodně. Přijde mi to urážlivé."
+    replies:
+      flirt:
+        en: "It just wants to keep you company."
+        cs: "Chce ti jen dělat společnost."
+      joke:
+        en: "Race it. I'll bet on you."
+        cs: "Dej si s ním závod. Vsadím na tebe."
+      dry:
+        en: "The traffic lights favour pedestrians here."
+        cs: "Semafory tady přejí chodcům."
+    reactions:
+      flirt:
+        en: "Company that runs on wires. Still better than my last meeting."
+        cs: "Společnost na drátech. Pořád lepší než moje poslední schůzka."
+      joke:
+        en: "I don't race. I outperform. Quietly."
+        cs: "Já nezávodím. Já podávám lepší výkon. Potichu."
+      dry:
+        en: "They do. I've timed them. That's a sentence I'm not proud of."
+        cs: "To ano. Změřila jsem je. Na tu větu nejsem pyšná."
+  - npc:
+      en: "Twelve minutes left. Pushkin Square is right there. I usually cut through and buy a hot pirozhok on the way. It's lunch. It's dinner. It's a system."
+      cs: "Zbývá dvanáct minut. Puškinovo náměstí je hned tady. Obvykle ho přejdu a cestou si koupím horký pirožek. To je oběd. To je večeře. To je systém."
+    replies:
+      flirt:
+        en: "Can I join the system? Just for one pirozhok?"
+        cs: "Můžu se k tomu systému přidat? Jen na jeden pirožek?"
+      joke:
+        en: "One pastry, two meals. Efficient."
+        cs: "Jedna taštička, dvě jídla. Efektivní."
+      dry:
+        en: "Cabbage or meat?"
+        cs: "Se zelím, nebo s masem?"
+    reactions:
+      flirt:
+        en: "The system has room for two. Briefly. Don't get crumbs on me."
+        cs: "Systém má místo pro dva. Krátce. Nedrob na mě."
+      joke:
+        en: "Efficient is my whole personality. Thank you for noticing."
+        cs: "Efektivita je celá moje osobnost. Díky, že to vidíš."
+      dry:
+        en: "Cabbage. Lighter. I have a presentation."
+        cs: "Se zelím. Lehčí. Mám prezentaci."
+  - npc:
+      en: "Done. One pirozhok, four blocks, zero wet socks. Thank you for walking at my speed. Most people can't."
+      cs: "Hotovo. Jeden pirožek, čtyři bloky, nula mokrých ponožek. Díky za chůzi mým tempem. Většina lidí to nedá."
+    replies:
+      flirt:
+        en: "I'd walk faster for you."
+        cs: "Kvůli tobě klidně přidám do kroku."
+      joke:
+        en: "My socks are less fortunate."
+        cs: "Moje ponožky takové štěstí nemají."
+      dry:
+        en: "Good luck with the presentation."
+        cs: "Hodně štěstí s prezentací."
+    reactions:
+      flirt:
+        en: "Don't. Then I'd have to keep up. Same time next week, maybe."
+        cs: "Nedělej to. Pak bych musela stíhat já. Možná příští týden ve stejnou dobu."
+      joke:
+        en: "Second pair. Bag. I told you. Learn from me."
+        cs: "Druhý pár. Taška. Říkala jsem ti to. Uč se ode mě."
+      dry:
+        en: "I don't need luck. I have slides. Bye."
+        cs: "Štěstí nepotřebuju. Mám slajdy. Ahoj."
