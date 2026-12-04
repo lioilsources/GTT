@@ -76,6 +76,11 @@ func (e *Env) natureSQL() error {
 		byName += " ELSE cls END"
 	}
 	empty := "ST_GeomFromText('GEOMETRYCOLLECTION EMPTY')"
+	seaSQL, seaNames := "", ""
+	if e.C.City.SeaFromLand {
+		seaSQL = e.seaSQL("wcls0", fmt.Sprint(int32(pb.WaterClass_WATER_SEA)), "(SELECT g FROM env)")
+		seaNames = ", 'sea'"
+	}
 	sql := fmt.Sprintf(`
 CREATE TABLE area AS SELECT %[1]s AS g;
 CREATE TABLE env AS SELECT ST_Buffer((SELECT g FROM area), 1500) AS g;
@@ -97,6 +102,7 @@ CREATE TABLE wcls0 AS SELECT CASE
     WHEN subtype IN ('river', 'stream') THEN %[10]d
     WHEN subtype = 'canal' OR class = 'dock' THEN %[11]d
     ELSE %[12]d END AS cls, name, ST_Intersection(g, (SELECT g FROM env)) AS g FROM wraw;
+%[40]s
 CREATE TABLE wcls AS SELECT %[13]s AS cls, name, g FROM wcls0;
 CREATE TABLE wn AS
   SELECT cls, name, cls * 2 + CASE WHEN name IS NULL THEN 0 ELSE 1 END AS rk, ST_Union_Agg(g) AS g
@@ -119,7 +125,7 @@ CREATE TABLE wnames AS
          %[7]s AS g
   FROM read_parquet(%[8]s)
   WHERE %[39]s IS NOT NULL AND (ST_GeometryType(geometry) IN ('LINESTRING', 'MULTILINESTRING')
-    OR (subtype = 'physical' AND class IN ('bay', 'strait', 'harbour', 'sound')))
+    OR (subtype = 'physical' AND class IN ('bay', 'strait', 'harbour', 'sound'%[41]s)))
     AND coalesce(level, 0) >= 0 AND NOT list_contains(map_keys(source_tags), 'tunnel');
 DELETE FROM wnames WHERE NOT ST_Intersects(g, (SELECT g FROM env));
 CREATE TABLE wpiece0 AS
@@ -228,7 +234,8 @@ COPY (
 		pb.GreenClass_GREEN_GRASS, pb.GreenClass_GREEN_SAND, pb.GreenClass_GREEN_PARKLAND, duck.Quote(e.Raw("land_use")),
 		np.BigParkHa*1e4, duck.Quote(e.Raw("land_cover")), np.WoodCoverHa*1e4, empty,
 		duck.Quote(e.W("road_buffers.csv")), duck.Quote(e.W("buildings.jsonl")), e.C.Tuning.Ground.MinAreaM2,
-		duck.Quote(e.W("nature_green.jsonl.tmp")), duck.Quote(e.W("nature_names.jsonl.tmp")), e.C.City.NameSQL())
+		duck.Quote(e.W("nature_green.jsonl.tmp")), duck.Quote(e.W("nature_names.jsonl.tmp")), e.C.City.NameSQL(),
+		seaSQL, seaNames)
 	if _, err := duck.Exec("nature", sql); err != nil {
 		return err
 	}
@@ -374,4 +381,17 @@ func greenSurface(c pb.GreenClass) pb.Surface {
 		return pb.Surface_SURFACE_SAND
 	}
 	return pb.Surface_SURFACE_GRASS
+}
+
+// seaSQL inserts the open sea into table (cls, name, g): the clip geometry minus Overture's
+// coastline land polygons (city.yaml sea_from_land, specs/nature.md).
+func (e *Env) seaSQL(table, cls, clip string) string {
+	return fmt.Sprintf(`
+INSERT INTO %[1]s
+  SELECT %[2]s, NULL, d.geom FROM (
+    SELECT unnest(ST_Dump(ST_Difference(%[3]s, coalesce((
+      SELECT ST_Union_Agg(ST_MakeValid(%[4]s)) FROM read_parquet(%[5]s)
+      WHERE subtype = 'land' AND class IN ('land', 'islet') AND ST_Intersects(%[4]s, %[3]s)),
+      ST_GeomFromText('GEOMETRYCOLLECTION EMPTY'))))) AS d)
+  WHERE ST_GeometryType(d.geom) = 'POLYGON';`, table, cls, clip, e.projSQL("geometry"), duck.Quote(e.Raw("land")))
 }
