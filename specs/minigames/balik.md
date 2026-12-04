@@ -25,22 +25,22 @@ maxDist, hookTension, snapAt, reelUp, slackDown, reelSpeed, surgeEvery, slackTic
 | `shoal_r` | poloviční velikost hejna (čeřiny na hladině), obtížnost 1–5 | [400, 340, 280, 230, 190] |
 | `wait_min`, `wait_span` | čekání na záběr `waitMin + rng(waitSpan)` tiků | 90, 120 |
 | `far_wait` | čekání navíc mimo hejno | 150 |
-| `shoal_bonus` | přičte se k hodu na druh v hejnu (vzácnější ryby) | 30 |
+| `shoal_bonus` | přičte se k hodu na druh v hejnu (vzácnější ryby) | 20 |
 | `nibble_max` | nejvýš falešných ťuků před záběrem, obtížnost 1–5 | [0, 1, 2, 2, 3] |
 | `nibble_ticks` | délka ťuku | 14 |
-| `bite_ticks` | okno pro záseknutí, obtížnost 1–5 | [48, 38, 30, 24, 20] |
+| `bite_ticks` | okno pro záseknutí, obtížnost 1–5 | [48, 38, 30, 26, 22] |
 | `fish_pct` | šance druhů hamsi, istavrit, lüfer, levrek (součet 100) | [45, 30, 17, 8] |
 | `fish_points` | body za druh | [10, 20, 40, 80] |
 | `fish_pull` | nejvyšší škub ryby (napětí za tik) | [6, 10, 16, 22] |
 | `fish_swim` | o kolik ryba odplave za tik na povoleném vlasci | [2, 3, 4, 5] |
-| `fish_dist` | vzdálenost ryby po záseknutí | [300, 450, 600, 800] |
+| `fish_dist` | vzdálenost ryby po záseknutí | [300, 500, 750, 1000] |
 | `pull_pct` | síla ryb v % podle obtížnosti 1–5 | [70, 85, 100, 115, 130] |
-| `max_dist` | dál ryba neodplave | 1000 |
+| `max_dist` | dál ryba neodplave | 1300 |
 | `hook_tension`, `snap_at` | napětí po záseknutí, přetržení | 300, 1000 |
-| `reel_up`, `slack_down`, `reel_speed` | napětí za tik při držení, pokles na povoleném, navíjení za tik | 12, 25, 10 |
+| `reel_up`, `slack_down`, `reel_speed` | napětí za tik při držení, pokles na povoleném, navíjení za tik | 12, 25, 6 |
 | `surge_every` | tiků mezi novými škuby | 20 |
 | `slack_ticks` | tiků s nulovým napětím, než se ryba utrhne, obtížnost 1–5 | [90, 75, 60, 50, 40] |
-| `star_scores` | skóre pro 3★, 2★, 1★ | [420, 260, 120] |
+| `star_scores` | skóre pro 3★, 2★, 1★ | [360, 220, 100] |
 | `warn_pct`, `tick_hz`, `time_cap_s` | jen UI | 80, 60, 180 |
 
 ## Stav
