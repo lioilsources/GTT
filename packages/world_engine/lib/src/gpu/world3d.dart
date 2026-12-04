@@ -230,6 +230,7 @@ class World3D {
       gpu.BufferView frag, {
       bool write = true,
       bool depthOnly = false,
+      gpu.Texture? texture,
     }) {
       if (count == 0) return;
       setup(write: write, depthOnly: depthOnly);
@@ -237,7 +238,7 @@ class World3D {
       pass.bindIndexBuffer(ib, gpu.IndexType.int32);
       pass.bindUniform(vSlot, vu);
       pass.bindUniform(fSlot, frag);
-      pass.bindTexture(tSlot, facade, sampler: sampler);
+      pass.bindTexture(tSlot, texture ?? facade, sampler: sampler);
       pass.bindTexture(sSlot, surfTex, sampler: surfaceSampler);
       pass.drawIndexed(count);
     }
@@ -287,6 +288,12 @@ class World3D {
       drawStatic(m, faded);
       calls++;
       tris += m.count ~/ 3;
+    }
+    // Landmark models (specs/models.md): with depth like buildings, each mesh with its texture.
+    for (final m in f.models) {
+      drawMesh(m.mesh._vView, m.mesh._iView, m.mesh.count, faded, texture: m.texture);
+      calls++;
+      tris += m.mesh.count ~/ 3;
     }
     final ringFrag = f.ring.isEmpty ? plain : fragOf(fade: false, mask: f.ringMask);
     for (final m in f.ring) {
@@ -372,6 +379,9 @@ class GpuMesh {
   final int count;
 }
 
+/// A landmark model mesh and its texture (null = the frame's facade texture).
+typedef ModelDraw3 = ({GpuMesh mesh, gpu.Texture? texture});
+
 /// A chunk's ground stack on the GPU.
 class GpuStack {
   GpuStack._(this.mesh, this.start, this.count);
@@ -404,6 +414,7 @@ class Frame3 {
     this.bridges = const [],
     this.skirts = const [],
     this.buildings = const [],
+    this.models = const [],
     this.ring = const [],
     this.ringMask,
     required this.trees,
@@ -429,6 +440,9 @@ class Frame3 {
   final List<GpuStack> bridges;
   final List<GpuMesh> skirts;
   final List<GpuMesh> buildings;
+
+  /// Landmark model meshes and their textures (null = [facade]).
+  final List<ModelDraw3> models;
   final List<GpuMesh> ring;
 
   /// The rectangle drawn near (x0, y0, x1, y1): the ring is not drawn there.

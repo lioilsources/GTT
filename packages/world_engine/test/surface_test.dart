@@ -49,6 +49,7 @@ void main() {
       expect(surfaceKindOfU(Mesh3.plainU), isNull);
       expect(surfaceKindOfU(0), isNull);
       expect(surfaceKindOfU(37.5), isNull);
+      expect(surfaceKindOfU(-1), isNull); // a model's repeated texture coordinate
     });
 
     test('k: intensity by day, × night_scale at night, 0 when off or the city is off', () {

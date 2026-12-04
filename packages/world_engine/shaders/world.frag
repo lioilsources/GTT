@@ -57,9 +57,10 @@ void main() {
   float dist = length(v_world - frag_info.eye.xyz);
   float k = clamp((dist - frag_info.fog.x) / max(frag_info.fog.y - frag_info.fog.x, 1.0), 0.0, 1.0);
   vec3 base = v_color.rgb * texture(facade, v_uv).rgb;
-  // A surface vertex has u = −1 road, −2 sidewalk, −3 roof; without branches, so the texture
-  // derivatives (mipmaps) stay defined: one sample at the kind's tile, its channel picked.
-  float kind = -v_uv.x;
+  // A surface vertex has u = −1001 road, −1002 sidewalk, −1003 roof (surface_core.dart); without
+  // branches, so the texture derivatives (mipmaps) stay defined: one sample at the kind's tile,
+  // its channel picked.
+  float kind = -v_uv.x - 1000.0;
   vec3 sel = vec3(step(abs(kind - 1.0), 0.5), step(abs(kind - 2.0), 0.5), step(abs(kind - 3.0), 0.5));
   float d = dot(texture(surface, v_world.xy * dot(sel, frag_info.surf_tile.xyz)).rgb, sel);
   float sk = dot(sel, frag_info.surf_k.xyz) * (1.0 - smoothstep(frag_info.surf_fade.x, frag_info.surf_fade.y, dist));

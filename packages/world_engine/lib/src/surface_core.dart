@@ -11,14 +11,18 @@ enum SurfaceKind { road, sidewalk, roof }
 /// File name of a kind's detail map in `assets/cities/<city>/surface/`.
 String surfaceFile(SurfaceKind k) => '${k.name}.png';
 
-/// Texture coordinate u that marks a vertex of the 3D views as surface [k] (road −1, sidewalk −2,
-/// roof −3); facade coordinates are never negative, so the vertex format stays as it is.
-double surfaceU(SurfaceKind k) => -(k.index + 1).toDouble();
+/// Offset of the surface marks in u: far from facade coordinates (never negative) and from the
+/// texture coordinates of landmark models (around 0..1, a little beyond with repeat).
+const double surfaceUBase = 1000;
 
-/// The kind a 3D vertex u coordinate marks, null for a facade coordinate.
+/// Texture coordinate u that marks a vertex of the 3D views as surface [k] (road −1001,
+/// sidewalk −1002, roof −1003), so the vertex format stays as it is (world.frag decodes it).
+double surfaceU(SurfaceKind k) => -(surfaceUBase + k.index + 1);
+
+/// The kind a 3D vertex u coordinate marks, null for any other coordinate.
 SurfaceKind? surfaceKindOfU(double u) {
-  if (u > -0.5) return null;
-  final i = (-u).round() - 1;
+  final i = (-u - surfaceUBase).round() - 1;
+  if ((-u - surfaceUBase - (i + 1)).abs() > 0.5) return null;
   return i >= 0 && i < SurfaceKind.values.length ? SurfaceKind.values[i] : null;
 }
 
