@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya at Ortaköy with a kumpir from Kumpirci Ortaköy, trying to shoot the Bosphorus Bridge at golden hour while gulls eye her food.
+id: maya_street_4
+character: maya
+context: street
+city: istanbul
+beats:
+  - npc:
+      en: "Hi! Quick, hold my kumpir. The bridge is turning gold and I have exactly one hand."
+      cs: "Ahoj! Rychle, podrž mi kumpir. Most se barví do zlata a já mám přesně jednu ruku."
+    replies:
+      flirt:
+        en: "I'll hold anything for you. Even a potato."
+        cs: "Podržím ti cokoli. I brambor."
+      joke:
+        en: "Is it a potato or a whole buffet?"
+        cs: "Je to brambor, nebo celý švédský stůl?"
+      dry:
+        en: "Fine. Don't take long."
+        cs: "Fajn. Ale rychle."
+    reactions:
+      flirt:
+        en: "Even a potato. That's real devotion."
+        cs: "I brambor. To je skutečná oddanost."
+      joke:
+        en: "It's a potato with everything. Like me, a lot going on."
+        cs: "Brambor se vším. Jako já, děje se toho hodně."
+      dry:
+        en: "Golden hour doesn't wait. Neither do I."
+        cs: "Zlatá hodinka nečeká. Já taky ne."
+  - npc:
+      en: "Don't look now, but that gull has been staring at my kumpir for five minutes. He has a plan."
+      cs: "Nekoukej tam, ale ten racek už pět minut zírá na můj kumpir. Má plán."
+    replies:
+      flirt:
+        en: "Relax. I'm guarding it like a bodyguard."
+        cs: "Klid. Hlídám ho jako osobní stráž."
+      joke:
+        en: "He's not after the potato. He wants to be in your reel."
+        cs: "Nejde po bramboru. Chce být ve tvém reelsu."
+      dry:
+        en: "Then eat it faster."
+        cs: "Tak to jez rychleji."
+    reactions:
+      flirt:
+        en: "My potato has a bodyguard. Finally, some luxury."
+        cs: "Můj brambor má osobní stráž. Konečně trocha luxusu."
+      joke:
+        en: "Ha! Every gull here wants to go viral."
+        cs: "Cha! Každý racek tady chce být virální."
+      dry:
+        en: "I can't eat and film. I'm talented, not magic."
+        cs: "Nemůžu jíst a točit. Mám talent, ne kouzla."
+  - npc:
+      en: "Okay, the ferry is passing under the bridge. Perfect. Three, two... why is my phone at one percent?"
+      cs: "Dobře, trajekt proplouvá pod mostem. Dokonalé. Tři, dva... proč mám v mobilu jedno procento?"
+    replies:
+      flirt:
+        en: "Use mine. Your story, my phone, our secret."
+        cs: "Vezmi si můj. Tvoje storka, můj mobil, naše tajemství."
+      joke:
+        en: "Your phone needs a kumpir too."
+        cs: "Tvůj mobil taky potřebuje kumpir."
+      dry:
+        en: "Take one photo. Just one."
+        cs: "Udělej jednu fotku. Jen jednu."
+    reactions:
+      flirt:
+        en: "Our secret? Fine, but I'm keeping your gallery."
+        cs: "Naše tajemství? Dobře, ale tvoji galerii si nechám."
+      joke:
+        en: "With extra cheese. It's been a long day."
+        cs: "S extra sýrem. Měl dlouhý den."
+      dry:
+        en: "One photo. Got it. Oh, that's actually beautiful."
+        cs: "Jedna fotka. Mám. Jé, ta je vlastně nádherná."
+  - npc:
+      en: "NO. The gull! He took the corn right off the top! Did you see that?"
+      cs: "NE. Racek! Sebral kukuřici přímo z vršku! Viděl to někdo?"
+    replies:
+      flirt:
+        en: "I'll buy you a new one. No gulls invited."
+        cs: "Koupím ti nový. Racci nejsou zvaní."
+      joke:
+        en: "At least he left the potato. Gentleman."
+        cs: "Aspoň ti nechal brambor. Gentleman."
+      dry:
+        en: "Sorry. He was fast."
+        cs: "Promiň. Byl rychlý."
+    reactions:
+      flirt:
+        en: "A kumpir date with no gulls? You're on."
+        cs: "Kumpir rande bez racků? Beru."
+      joke:
+        en: "A gentleman thief. Only in this city."
+        cs: "Zloděj gentleman. Jen v tomhle městě."
+      dry:
+        en: "Fast and shameless. He's got a better content strategy than me."
+        cs: "Rychlý a nestydatý. Má lepší strategii obsahu než já."
+  - npc:
+      en: "Sun's down, phone's dead, corn's gone. Still the best evening. Thanks for the help!"
+      cs: "Slunce zapadlo, mobil je vybitý, kukuřice pryč. A stejně nejlepší večer. Díky za pomoc!"
+    replies:
+      flirt:
+        en: "Same bridge tomorrow? I'll bring a charger."
+        cs: "Zítra stejný most? Přinesu nabíječku."
+      joke:
+        en: "Say bye to the gull for me."
+        cs: "Pozdravuj ode mě racka."
+      dry:
+        en: "Charge your phone. See you."
+        cs: "Nabij si mobil. Ahoj."
+    reactions:
+      flirt:
+        en: "A charger and a sunset. You know the way to my heart. Bye!"
+        cs: "Nabíječka a západ slunce. Víš, jak na mě. Ahoj!"
+      joke:
+        en: "He's not getting a goodbye. He's getting unfollowed. Bye!"
+        cs: "Ten nedostane rozloučení. Dostane unfollow. Ahoj!"
+      dry:
+        en: "Aye aye. Good night!"
+        cs: "Rozkaz. Dobrou!"

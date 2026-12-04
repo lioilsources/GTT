@@ -50,7 +50,7 @@ describe('radio talk rules (specs/radiotalk.md P0)', () => {
 });
 
 describe('radio talk content (specs/radiotalk.md "Obsah")', () => {
-  const cities: Record<string, string> = { prague: 'cs', nyc: 'en', tokyo: 'ja', moscow: 'ru' };
+  const cities: Record<string, string> = { prague: 'cs', nyc: 'en', tokyo: 'ja', moscow: 'ru', istanbul: 'tr' };
   it.each(Object.entries(cities))('%s speaks %s: 10 jokes, intros, every clip on disk', (city, lang) => {
     const src = parse(readFileSync(join(root, 'content', 'radio', `jokes.${lang}.yaml`), 'utf8')) as {
       lang: string; city: string; intros: Array<{ id: string; text: string }>; jokes: Array<{ id: string; text: string }>;

@@ -1970,6 +1970,8 @@ class TuningMinigames {
         sachy = TuningMinigamesSachy._(r.sub('sachy')),
         gorodki = TuningMinigamesGorodki._(r.sub('gorodki')),
         durak = TuningMinigamesDurak._(r.sub('durak')),
+        balik = TuningMinigamesBalik._(r.sub('balik')),
+        dondurma = TuningMinigamesDondurma._(r.sub('dondurma')),
         okey = TuningMinigamesOkey._(r.sub('okey'));
 
   /// hard cap for every minigame (9.2)
@@ -2052,6 +2054,11 @@ class TuningMinigames {
 
   final TuningMinigamesDurak durak;
 
+  /// M9 Istanbul local games (specs/minigames/balik.md, dondurma.md)
+  final TuningMinigamesBalik balik;
+
+  final TuningMinigamesDondurma dondurma;
+
   /// M9 Istanbul local game (specs/minigames/okey.md)
   final TuningMinigamesOkey okey;
 
@@ -2093,6 +2100,8 @@ class TuningMinigames {
         'sachy': sachy.toJson(),
         'gorodki': gorodki.toJson(),
         'durak': durak.toJson(),
+        'balik': balik.toJson(),
+        'dondurma': dondurma.toJson(),
         'okey': okey.toJson(),
       };
 }
@@ -4031,6 +4040,226 @@ class TuningMinigamesDurak {
         'ai_error_pct': aiErrorPct,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+/// M9 Istanbul local games (specs/minigames/balik.md, dondurma.md)
+class TuningMinigamesBalik {
+  TuningMinigamesBalik._(_R r)
+      : gameTicks = r.i('game_ticks'),
+        halfW = r.i('half_w'),
+        castMin = r.i('cast_min'),
+        castMax = r.i('cast_max'),
+        shoalR = r.il('shoal_r'),
+        waitMin = r.i('wait_min'),
+        waitSpan = r.i('wait_span'),
+        farWait = r.i('far_wait'),
+        shoalBonus = r.i('shoal_bonus'),
+        nibbleMax = r.il('nibble_max'),
+        nibbleTicks = r.i('nibble_ticks'),
+        biteTicks = r.il('bite_ticks'),
+        fishPct = r.il('fish_pct'),
+        fishPoints = r.il('fish_points'),
+        fishPull = r.il('fish_pull'),
+        fishSwim = r.il('fish_swim'),
+        fishDist = r.il('fish_dist'),
+        pullPct = r.il('pull_pct'),
+        maxDist = r.i('max_dist'),
+        hookTension = r.i('hook_tension'),
+        snapAt = r.i('snap_at'),
+        reelUp = r.i('reel_up'),
+        slackDown = r.i('slack_down'),
+        reelSpeed = r.i('reel_speed'),
+        surgeEvery = r.i('surge_every'),
+        slackTicks = r.il('slack_ticks'),
+        starScores = r.il('star_scores'),
+        warnPct = r.i('warn_pct'),
+        tickHz = r.i('tick_hz'),
+        timeCapS = r.i('time_cap_s');
+
+  /// 2 min at 60 ticks/s
+  int gameTicks;
+
+  /// water below the bridge: x -half_w..half_w, distance cast_min..cast_max (u)
+  int halfW;
+
+  int castMin;
+
+  int castMax;
+
+  /// the shoal (ripples) half size by difficulty 1-5
+  List<int> shoalR;
+
+  /// ticks from the cast to the bite
+  int waitMin;
+
+  int waitSpan;
+
+  /// extra wait outside the shoal
+  int farWait;
+
+  /// added to the species roll inside the shoal
+  int shoalBonus;
+
+  /// fake nibbles before the bite
+  List<int> nibbleMax;
+
+  int nibbleTicks;
+
+  /// strike window
+  List<int> biteTicks;
+
+  /// species: hamsi, istavrit, lufer, levrek
+  List<int> fishPct;
+
+  List<int> fishPoints;
+
+  /// surge maximum
+  List<int> fishPull;
+
+  /// distance back per tick on a loose line
+  List<int> fishSwim;
+
+  List<int> fishDist;
+
+  List<int> pullPct;
+
+  int maxDist;
+
+  int hookTension;
+
+  int snapAt;
+
+  int reelUp;
+
+  int slackDown;
+
+  int reelSpeed;
+
+  int surgeEvery;
+
+  List<int> slackTicks;
+
+  List<int> starScores;
+
+  /// UI only: gauge turns to the warning colour
+  int warnPct;
+
+  /// UI only
+  int tickHz;
+
+  /// UI only
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'game_ticks': gameTicks,
+        'half_w': halfW,
+        'cast_min': castMin,
+        'cast_max': castMax,
+        'shoal_r': shoalR,
+        'wait_min': waitMin,
+        'wait_span': waitSpan,
+        'far_wait': farWait,
+        'shoal_bonus': shoalBonus,
+        'nibble_max': nibbleMax,
+        'nibble_ticks': nibbleTicks,
+        'bite_ticks': biteTicks,
+        'fish_pct': fishPct,
+        'fish_points': fishPoints,
+        'fish_pull': fishPull,
+        'fish_swim': fishSwim,
+        'fish_dist': fishDist,
+        'pull_pct': pullPct,
+        'max_dist': maxDist,
+        'hook_tension': hookTension,
+        'snap_at': snapAt,
+        'reel_up': reelUp,
+        'slack_down': slackDown,
+        'reel_speed': reelSpeed,
+        'surge_every': surgeEvery,
+        'slack_ticks': slackTicks,
+        'star_scores': starScores,
+        'warn_pct': warnPct,
+        'tick_hz': tickHz,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningMinigamesDondurma {
+  TuningMinigamesDondurma._(_R r)
+      : rounds = r.i('rounds'),
+        catchAt = r.i('catch_at'),
+        nearTop = r.il('near_top'),
+        flipAt = r.il('flip_at'),
+        moveTicks = r.il('move_ticks'),
+        windowTicks = r.il('window_ticks'),
+        pauseTicks = r.il('pause_ticks'),
+        jitter = r.i('jitter'),
+        feintMin = r.il('feint_min'),
+        feintSpan = r.il('feint_span'),
+        lockTicks = r.i('lock_ticks'),
+        catchPoints = r.i('catch_points'),
+        perfectBonus = r.i('perfect_bonus'),
+        missPenalty = r.i('miss_penalty'),
+        starScores = r.il('star_scores'),
+        tickHz = r.i('tick_hz'),
+        timeCapS = r.i('time_cap_s');
+
+  int rounds;
+
+  /// cone position 0 (vendor) .. 100 (your hand)
+  int catchAt;
+
+  List<int> nearTop;
+
+  List<int> flipAt;
+
+  List<int> moveTicks;
+
+  List<int> windowTicks;
+
+  List<int> pauseTicks;
+
+  int jitter;
+
+  List<int> feintMin;
+
+  List<int> feintSpan;
+
+  int lockTicks;
+
+  int catchPoints;
+
+  int perfectBonus;
+
+  int missPenalty;
+
+  List<int> starScores;
+
+  /// UI only
+  int tickHz;
+
+  /// UI only
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'rounds': rounds,
+        'catch_at': catchAt,
+        'near_top': nearTop,
+        'flip_at': flipAt,
+        'move_ticks': moveTicks,
+        'window_ticks': windowTicks,
+        'pause_ticks': pauseTicks,
+        'jitter': jitter,
+        'feint_min': feintMin,
+        'feint_span': feintSpan,
+        'lock_ticks': lockTicks,
+        'catch_points': catchPoints,
+        'perfect_bonus': perfectBonus,
+        'miss_penalty': missPenalty,
+        'star_scores': starScores,
+        'tick_hz': tickHz,
+        'time_cap_s': timeCapS,
       };
 }
 

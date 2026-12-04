@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo right after he beat the player at draughts on the Gülhane Park benches, cats underneath, tulips in bloom.
+id: theo_minigame_lose_3
+character: theo
+context: minigame_lose
+city: istanbul
+beats:
+  - npc:
+      en: "That's a king. Game over. Don't take it personally. I play draughts on park benches. It's my whole personality."
+      cs: "Mám dámu. Konec hry. Neber si to osobně. Hraju dámu na lavičkách v parku. Je to celá moje osobnost."
+    replies:
+      flirt:
+        en: "You can beat me any time."
+        cs: "Klidně mě poraz kdykoli."
+      joke:
+        en: "Letting you win was the strategy."
+        cs: "Nechat tě vyhrát byla strategie."
+      dry:
+        en: "Good game. You saw that jump early."
+        cs: "Dobrá hra. Ten skok jsi viděl brzo."
+    reactions:
+      flirt:
+        en: "Any time. Except now. The cats are watching."
+        cs: "Kdykoli. Jen teď ne. Dívají se kočky."
+      joke:
+        en: "Strategy. Sure. The cat under the bench isn't buying it either."
+        cs: "Strategie. Jasně. Kočka pod lavičkou tomu taky nevěří."
+      dry:
+        en: "Three moves early. I don't like to brag. I'm bragging a little."
+        cs: "O tři tahy dřív. Nerad se chlubím. Trochu se chlubím."
+  - npc:
+      en: "I played draughts before it was cool. Then it got cool. Then it stopped. Now it's cool again, and I never left."
+      cs: "Dámu jsem hrál dřív, než to bylo cool. Pak to cool bylo. Pak přestalo. Teď je to zase cool a já jsem nikdy neodešel."
+    replies:
+      flirt:
+        en: "Loyal. I like that."
+        cs: "Věrnost. To se mi líbí."
+      joke:
+        en: "Was draughts ever cool?"
+        cs: "Byla dáma někdy cool?"
+      dry:
+        en: "So you've had a lot of practice."
+        cs: "Takže máš hodně tréninku."
+    reactions:
+      flirt:
+        en: "Loyal to a board game. My ex said the same, less kindly."
+        cs: "Věrný deskovce. Moje bývalá říkala totéž, jen míň mile."
+      joke:
+        en: "Twice. You missed both. That's fine."
+        cs: "Dvakrát. Obojí ti uteklo. To nevadí."
+      dry:
+        en: "Years. Mostly against cats. They show no mercy."
+        cs: "Roky. Většinou proti kočkám. Neznají slitování."
+  - npc:
+      en: "Speaking of cats. There are three under the bench. The grey one sat on your side the whole game. Honestly, that's on you."
+      cs: "Když už jsme u koček. Pod lavičkou jsou tři. Ta šedá seděla celou hru na tvé straně. Upřímně, to jde za tebou."
+    replies:
+      flirt:
+        en: "She knows good company."
+        cs: "Pozná dobrou společnost."
+      joke:
+        en: "She was coaching me. Badly."
+        cs: "Radila mi. Špatně."
+      dry:
+        en: "Cats don't count. Rematch?"
+        cs: "Kočky se nepočítají. Odveta?"
+    reactions:
+      flirt:
+        en: "Good company. She left the moment the game ended. Just saying."
+        cs: "Dobrou společnost. Odešla ve chvíli, kdy hra skončila. Jen říkám."
+      joke:
+        en: "Badly is generous. She kept suggesting moves backwards."
+        cs: "Špatně je slabé slovo. Pořád navrhovala tahy dozadu."
+      dry:
+        en: "Rematch after the tulips. I need a moment."
+        cs: "Odveta až po tulipánech. Potřebuju chvilku."
+  - npc:
+      en: "Look at the tulips. Spring in Gülhane, thousands of them, all in rows. Everyone photographs them. I just look. Very radical."
+      cs: "Koukni na tulipány. Jaro v Gülhane, tisíce, všechny v řadách. Všichni je fotí. Já se jen dívám. Hodně radikální."
+    replies:
+      flirt:
+        en: "The view from this bench beats the tulips."
+        cs: "Výhled z téhle lavičky je lepší než tulipány."
+      joke:
+        en: "They're in rows. Like a draughts board."
+        cs: "Jsou v řadách. Jako na desce na dámu."
+      dry:
+        en: "Nice. A minute without a phone."
+        cs: "Hezké. Chvilku bez telefonu."
+    reactions:
+      flirt:
+        en: "The view from this bench is a cat. But thank you."
+        cs: "Výhled z téhle lavičky je kočka. Ale děkuju."
+      joke:
+        en: "Don't. Now I want to jump them."
+        cs: "Neříkej. Teď je chci přeskočit."
+      dry:
+        en: "A minute without a phone. You're getting it."
+        cs: "Chvilka bez telefonu. Začínáš to chápat."
+  - npc:
+      en: "Okay. I'm off for a çay while the sun's still out. Same bench tomorrow, if you want revenge. Bring the cats a snack."
+      cs: "Dobře. Jdu na çay, dokud svítí sluníčko. Zítra stejná lavička, jestli chceš odvetu. Přines kočkám něco dobrého."
+    replies:
+      flirt:
+        en: "Tomorrow. I'll bring something for you too."
+        cs: "Zítra. Přinesu něco dobrého i tobě."
+      joke:
+        en: "I'll bring three cats of my own. Home team."
+        cs: "Přivedu si tři vlastní kočky. Domácí tým."
+      dry:
+        en: "Tomorrow. Same bench."
+        cs: "Zítra. Stejná lavička."
+    reactions:
+      flirt:
+        en: "Something for me. Bold. A simit, then. Bye."
+        cs: "Něco pro mě. Odvážné. Tak simit. Ahoj."
+      joke:
+        en: "Cats here don't pick sides. They pick laps. Bye."
+        cs: "Kočky tady nevolí strany. Volí klíny. Ahoj."
+      dry:
+        en: "Same bench. I'll be early. Before it's cool. Bye."
+        cs: "Stejná lavička. Budu tu dřív. Dřív, než to bude cool. Ahoj."

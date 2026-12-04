@@ -433,6 +433,9 @@ type Landmark struct {
 	// DeckHeightM is the deck height above water of an iconic bridge (specs/terrain.md pins);
 	// it applies to bridge edges named like the landmark.
 	DeckHeightM float64 `yaml:"deck_height_m"`
+	// DeckName is the road name of the bridge edges when it differs from the landmark name
+	// (Istanbul: the Bosphorus Bridge is "15 Temmuz Şehitler Köprüsü" in Overture).
+	DeckName string `yaml:"deck_name"`
 }
 
 type Spot struct {

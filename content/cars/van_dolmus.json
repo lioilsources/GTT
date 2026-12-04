@@ -1,0 +1,22 @@
+{
+  "id": "van_dolmus",
+  "name": "Kervan Dolmuş",
+  "class": "van",
+  "length_m": 6.0,
+  "width_m": 2.0,
+  "mass": 2600,
+  "power": 7.4,
+  "brake": 12.0,
+  "grip_front": 18.5,
+  "grip_rear": 18.0,
+  "drift_bias": 0.42,
+  "steer_speed": 4.4,
+  "top_speed": 29.0,
+  "drivetrain": "rwd",
+  "seats": 12,
+  "tags": ["istanbul"],
+  "price": 14000,
+  "rarity": "rare",
+  "tuning_slots": ["engine", "tyres", "brakes"],
+  "paint": "dolmus_yellow"
+}
