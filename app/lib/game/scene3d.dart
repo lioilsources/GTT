@@ -62,13 +62,29 @@ class _ChunkGpu {
   GpuMesh? skirts;
   GpuMesh? buildings;
   GpuMesh? tunnel;
+
+  /// Buildings a landmark model replaces (specs/models.md), per model index: drawn while that
+  /// model is not drawn in full.
+  Map<int, GpuMesh> replaced = const {};
+}
+
+/// The GPU meshes of one landmark model drawn in full.
+class _ModelGpu {
+  _ModelGpu(this.pal, this.relief, this.meshes);
+  final Palette pal;
+  final bool relief;
+
+  /// Window walls, stone walls, roofs (the empty ones left out) with their kind.
+  final List<(ModelMeshKind, GpuMesh)> meshes;
 }
 
 /// The 3D views of client F (specs/camera.md v2 "Klient F (3D)"): poses the camera, keeps the
 /// GPU meshes of the loaded chunks, builds the moving things every frame and draws through
 /// [World3D]. The game calls [render] instead of the top-down renderer while a 3D view is on.
 class Scene3D {
-  Scene3D(this.game, this.gpu);
+  Scene3D(this.game, this.gpu) {
+    unawaited(ModelTextures.create().then((t) => _modelTex = t, onError: (_) {}));
+  }
 
   final MetropoleGame game;
   final World3D gpu;
@@ -78,11 +94,17 @@ class Scene3D {
   final _trees = <Tree>[];
   final _dynamic = Mesh3(8192, 24576);
   final _treeMesh = Mesh3(8192, 24576);
-  GpuMesh? _models;
-  Palette? _modelsPal;
-  int _modelsTerrain = -1;
-  double _modelsAt = -1e9;
   double _clock = 0;
+
+  // Landmark models (specs/models.md "Šikmý pohled"): the ones drawn in full (last frame's set for
+  // the hysteresis), their GPU meshes, and the model textures (stone bays, roof seams).
+  Set<int> _full = {};
+  final _modelGpu = <int, _ModelGpu>{};
+  ModelTextures? _modelTex;
+  ({gpu3.Texture stone, gpu3.Texture roof})? _modelTexDay, _modelTexNight;
+
+  /// Models drawn in full this frame (HUD, tests).
+  int modelsDrawn = 0;
 
   /// Per-frame numbers (HUD).
   int chunksDrawn = 0;
@@ -140,7 +162,7 @@ class Scene3D {
   void dispose() {
     _chunks.clear();
     _decal = null;
-    _models = null;
+    _modelGpu.clear();
   }
 
   /// Draws the world in 3D: sky on the canvas, then the GPU image. Returns false if nothing could
@@ -181,6 +203,7 @@ class Scene3D {
     final ground = <GpuMesh>[], buildings = <GpuMesh>[], skirts = <GpuMesh>[];
     final stacks = <GpuStack>[], bridges = <GpuStack>[];
     final inTunnel = car.layer < 0;
+    final models = inTunnel ? const <ModelDraw3>[] : _updateModels(pal, car.x, car.y, night: pal.night);
     // Near detail (specs/terrain.md "Upřesnění T2"): the chunks within the detail limit and the
     // rest of their bounding rectangle; beyond it the far ring.
     final nearM = rig.nearM;
@@ -205,14 +228,15 @@ class Scene3D {
       if (gm != null) ground.add(gm);
       if (bm != null) buildings.add(bm);
       if (inTunnel) continue;
+      g.replaced.forEach((i, m) {
+        if (!_modelGpu.containsKey(i) || !_full.contains(i)) buildings.add(m);
+      });
       final st = g.stack, br = g.bridges, sk = g.skirts;
       if (st != null) stacks.add(st);
       if (br != null) bridges.add(br);
       if (sk != null) skirts.add(sk);
     }
     chunksDrawn = ground.length;
-    final models = inTunnel ? null : _modelsMesh(pal);
-    if (models != null) buildings.add(models);
     if (inTunnel) {
       _treeMesh.clear();
     } else {
@@ -237,6 +261,7 @@ class Scene3D {
       bridges: bridges,
       skirts: skirts,
       buildings: buildings,
+      models: models,
       trees: _treeMesh,
       dynamic: _dynamic,
       decal: inTunnel ? null : _decal,
@@ -318,6 +343,18 @@ class Scene3D {
     addDeckSkirts(gr.skirts, c, game.city.graph, pal);
     final bm = Mesh3(8192, 24576);
     addBuildings(bm, c.data.buildings.where(c.shows), pal, t, t.camera.topdown.heightM);
+    // Buildings replaced by a model (hidden from the main mesh) in their own mesh per model.
+    final replaced = <int, GpuMesh>{};
+    if (c.hidden.isNotEmpty) {
+      final models = game.city.models;
+      for (var i = 0; i < models.length; i++) {
+        final set = models[i].replaces[c.key];
+        if (set == null || set.isEmpty) continue;
+        final rm = Mesh3(1024, 3072);
+        addBuildings(rm, c.data.buildings.where((b) => set.contains(b.index)), pal, t, t.camera.topdown.heightM);
+        if (!rm.isEmpty) replaced[i] = gpu.upload(rm);
+      }
+    }
     g
       ..pal = pal
       ..roads = roads
@@ -326,6 +363,7 @@ class Scene3D {
       ..bridges = gr.bridges.mesh.isEmpty ? null : gpu.uploadStack(gr.bridges)
       ..skirts = gr.skirts.isEmpty ? null : gpu.upload(gr.skirts)
       ..buildings = bm.isEmpty ? null : gpu.upload(bm)
+      ..replaced = replaced
       ..tunnel = switch (buildTunnel(c, roads, pal)) {
         final m? => gpu.upload(m),
         null => null,
@@ -375,27 +413,77 @@ class Scene3D {
     return out;
   }
 
-  /// Landmark roof plans as masses (specs/models.md), standing on the terrain at their centre;
-  /// rebuilt when the palette changes or new terrain arrives (at most every 2 s).
-  GpuMesh? _modelsMesh(Palette pal) {
-    if (!t.models.enabled || game.city.models.isEmpty) return null;
-    final ter = game.city.terrain;
-    final stale = !identical(_modelsPal, pal) || (ter.version != _modelsTerrain && _clock - _modelsAt > 2);
-    if (_models != null && !stale) return _models;
-    final m = Mesh3(4096, 12288);
-    final plans = [for (final md in game.city.models) ...md.plan];
-    addBuildings(
-      m,
-      plans,
-      pal,
-      t,
-      t.camera.topdown.heightM,
-      baseOf: (b) => ter.enabled ? (ter.terrainAt(b.cx, b.cy) ?? b.baseZ) : 0,
-    );
-    _modelsPal = pal;
-    _modelsTerrain = ter.version;
-    _modelsAt = _clock;
-    return _models = m.isEmpty ? null : gpu.upload(m);
+  /// Landmark models in the 3D views (specs/models.md "Šikmý pohled", as W): the nearest within
+  /// `models.near_m` of the car (kept to near_m + hysteresis_m), at most `models.max_full`, drawn
+  /// in full with depth; the buildings they replace are then not drawn. Beyond, the replaced
+  /// buildings stand as footprints (the roof plan is the top view's). At most one model mesh is
+  /// built per frame; until it is, the footprints stay.
+  List<ModelDraw3> _updateModels(Palette pal, double x, double y, {required bool night}) {
+    final models = game.city.models;
+    final mt = t.models;
+    if (!mt.enabled || models.isEmpty) {
+      _full = {};
+      modelsDrawn = 0;
+      return const [];
+    }
+    final dists = [for (final m in models) modelDistance(m, x, y)];
+    _full = fullModels(dists, _full, mt.nearM, mt.hysteresisM, mt.maxFull);
+    // Meshes of models well out of reach are freed (rebuilt when the car comes back).
+    _modelGpu.removeWhere((i, _) => dists[i] > mt.nearM + mt.hysteresisM + 200);
+    final relief = game.city.terrain.enabled;
+    var built = false;
+    for (final i in _full) {
+      final g = _modelGpu[i];
+      if (g != null && identical(g.pal, pal) && g.relief == relief) continue;
+      if (built) continue;
+      built = true;
+      final mm = buildModelMeshes(models[i], pal, game.city.id, t, relief: relief);
+      _modelGpu[i] = _ModelGpu(pal, relief, [
+        for (final (k, m) in [
+          (ModelMeshKind.walls, mm.walls),
+          (ModelMeshKind.stone, mm.stone),
+          (ModelMeshKind.roofs, mm.roofs),
+        ])
+          if (!m.isEmpty) (k, gpu.upload(m)),
+      ]);
+    }
+    final tex = _modelTextures(night);
+    final out = <ModelDraw3>[];
+    var n = 0;
+    for (final i in _full) {
+      final g = _modelGpu[i];
+      if (g == null) continue;
+      n++;
+      for (final (k, m) in g.meshes) {
+        out.add((
+          mesh: m,
+          texture: switch (k) {
+            ModelMeshKind.walls => null,
+            ModelMeshKind.stone => tex?.stone,
+            ModelMeshKind.roofs => tex?.roof,
+          },
+        ));
+      }
+    }
+    modelsDrawn = n;
+    return out;
+  }
+
+  /// The model textures of the day or night on the GPU (wrapped once); null until they are drawn
+  /// (the meshes then use the facade texture's plain white).
+  ({gpu3.Texture stone, gpu3.Texture roof})? _modelTextures(bool night) {
+    final mt = _modelTex;
+    if (mt == null) return null;
+    if (night) {
+      return _modelTexNight ??= switch ((gpu.texture(mt.stoneNight), gpu.texture(mt.roofNight))) {
+        (final s?, final r?) => (stone: s, roof: r),
+        _ => null,
+      };
+    }
+    return _modelTexDay ??= switch ((gpu.texture(mt.stoneDay), gpu.texture(mt.roofDay))) {
+      (final s?, final r?) => (stone: s, roof: r),
+      _ => null,
+    };
   }
 
   void _buildTrees(Palette pal, View3 view) {
