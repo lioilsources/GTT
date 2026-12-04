@@ -10,6 +10,7 @@ import { carsInShot, CARDS_KEY, clock, daysLeft, idName, km, MeetNotice, MeetSto
 import { meetAt, weekOf } from '../src/coop/rules';
 import { economyConfig, EconomyRules } from '../src/loop/economy';
 import { ClientMsgSchema, ServerMsgSchema, type ClientMsg } from '../src/gen/pb/coop_pb';
+import { cityIdValues } from '../src/gen/ids';
 import { Tuning } from '../src/gen/tuning';
 
 const root = join(__dirname, '..', '..');
@@ -32,7 +33,7 @@ describe('Spolu S5 meetups (specs/coop.md v7)', () => {
   it('two clients compute the same meetup landmark for the same hour (vector-backed P0)', () => {
     const v = JSON.parse(readFileSync(join(root, 'vectors', 'coop.json'), 'utf8')) as { cases: Array<{ name: string; config: Record<string, unknown>; steps: Array<{ action: Record<string, unknown>; state: Record<string, unknown> }> }> };
     const cases = v.cases.filter((c) => c.name.startsWith('meetups of 2026-12-01'));
-    expect(cases.length).toBe(4);
+    expect(cases.length).toBe(cityIdValues.length); // one case per city (server/coop/cmd/coopvectors)
     for (const c of cases) {
       const lms = c.config['landmarks'] as string[];
       for (const s of c.steps) {
