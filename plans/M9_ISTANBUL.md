@@ -73,16 +73,16 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | Bod | PR | Stav |
 |---|---|---|
 | 1 balíček | #437, #438, #444 | `pack-istanbul-ca5bc5502226`, validate projde |
-| 2 klienti | W #446, F #447 | F přibalí balíček a složky grafiky jedním PR po celé grafice |
+| 2 klienti | W #446, F #447, #467 | F přibaluje balíček, portréty, pohlednice a sprity aut |
 | 3 styl F | #437 (paleta) | vlastní efekt zatím ne |
-| 4 grafika | #443, #451, … | portréty a textury hotové, zbytek běží |
+| 4 grafika | #443, #451, #464, #466 | portréty, textury, sprity aut, 25 pohlednic, 8 fotomíst, 3 suvenýry |
 | 5 auta | #445 | |
 | 6 minihry | Okey #440, #453, #457, #458; Rybaření a Zmrzlina #439, #441, #442, #456, #459 | |
 | 7 skity | #449 | 20 skitů, DRAFT |
 | 8 rádio | #450, #454, #455 | Chatterbox Multilingual (MIT) |
 | 9 Spolu | #437 + nasazení na JODA | místnost Istanbulu živě |
 | 10 3D památky | #448 | 5 modelů |
-| 11 trajekty | #452, #460, #461 | specs/travel.md v2 |
+| 11 trajekty | #452, #460, #461, #465 | specs/travel.md v2 |
 
 **Známé (k rozhodnutí nebo dalšímu kolu):**
 - Bosporský most je v Overture jedna 2,4km hrana z asijské země (vrstva 0) na evropskou estakádu
