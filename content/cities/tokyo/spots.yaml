@@ -1,4 +1,5 @@
 # Curated Tokyo spots (same rules as nyc/spots.yaml). Koulená is New York only, Kuličky, Čára, Nohejbal Prague only (catalog cities).
+# Tokyo's own (M4-S6): daruma, kendama, shogi.
 # Commercial places keep a fictional name (R10); the point is a real location of that kind.
 spots:
   - {id: marunouchi_plaza, kind: plaza, name: Marunouchi Station Plaza, lat: 35.68150, lon: 139.76550}
@@ -13,6 +14,9 @@ spots:
   - {id: kanda_darts, kind: bar, name: Kanda Darts Bar Hachi, lat: 35.69350, lon: 139.77100, minigame: sipky}
   - {id: ueno_shooting, kind: park, name: Shinobazu Pond Stalls, lat: 35.71150, lon: 139.77050, minigame: strelnice}
   - {id: tokyo_station_taxi, kind: stand, name: Yaesu Taxi Rank, lat: 35.68000, lon: 139.76950, minigame: taxi}
+  - {id: asakusa_daruma, kind: stand, name: Nakamise Toy Stall, lat: 35.71080, lon: 139.79640, minigame: daruma}
+  - {id: ueno_kendama, kind: park, name: Ueno Park Fountain, lat: 35.71500, lon: 139.77450, minigame: kendama}
+  - {id: jimbocho_shogi, kind: cafe, name: Jinbōchō Shōgi Salon, lat: 35.69580, lon: 139.75800, minigame: shogi}
   # Player garage (specs/cars.md)
   - {id: kanda_garage, kind: garage, name: Kanda Tower Parking, lat: 35.69100, lon: 139.76500}
   # Ringing phone booths (specs/booths.md)

@@ -49,3 +49,7 @@ minigames:
   - {id: balik, engine: arcade, target_min: 3, cities: [istanbul], casino_like: false}
   - {id: dondurma, engine: arcade, target_min: 2, cities: [istanbul], casino_like: false}
   - {id: okey, engine: tiles, target_min: 6, cities: [istanbul], casino_like: false}
+  # M4 Tokyo local games (plans/M4_TOKIO.md bod 6)
+  - {id: daruma, engine: flick, target_min: 3, cities: [tokyo], casino_like: false}
+  - {id: kendama, engine: rhythm, target_min: 3, cities: [tokyo], casino_like: false}
+  - {id: shogi, engine: board, target_min: 7, cities: [tokyo], casino_like: false}
