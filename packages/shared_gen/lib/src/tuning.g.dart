@@ -110,6 +110,7 @@ class Tuning {
         booths = TuningBooths._(r.sub('booths')),
         style = TuningStyle._(r.sub('style')),
         surface = TuningSurface._(r.sub('surface')),
+        diag = TuningDiag._(r.sub('diag')),
         quality = TuningQuality._(r.sub('quality')),
         police = TuningPolice._(r.sub('police')),
         economy = TuningEconomy._(r.sub('economy')),
@@ -254,6 +255,9 @@ class Tuning {
   /// surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/
   final TuningSurface surface;
 
+  /// Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").
+  final TuningDiag diag;
+
   /// Adaptive picture quality (specs/quality.md); levels 0 low, 1 medium, 2 full (as before).
   final TuningQuality quality;
 
@@ -336,6 +340,7 @@ class Tuning {
         'booths': booths.toJson(),
         'style': style.toJson(),
         'surface': surface.toJson(),
+        'diag': diag.toJson(),
         'quality': quality.toJson(),
         'police': police.toJson(),
         'economy': economy.toJson(),
@@ -6270,6 +6275,29 @@ class TuningSurfaceRoofTileM {
   static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul'];
 }
 
+/// Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").
+class TuningDiag {
+  TuningDiag._(_R r)
+      : perfEma = r.d('perf_ema'),
+        perfWindowS = r.d('perf_window_s'),
+        perfTop = r.i('perf_top');
+
+  /// EMA weight of a new frame
+  double perfEma;
+
+  /// the max column covers this many seconds
+  double perfWindowS;
+
+  /// parts in the FPS overlay
+  int perfTop;
+
+  Map<String, Object> toJson() => {
+        'perf_ema': perfEma,
+        'perf_window_s': perfWindowS,
+        'perf_top': perfTop,
+      };
+}
+
 /// Adaptive picture quality (specs/quality.md); levels 0 low, 1 medium, 2 full (as before).
 class TuningQuality {
   TuningQuality._(_R r)
@@ -6281,6 +6309,8 @@ class TuningQuality {
         upFps = r.d('up_fps'),
         upAfterS = r.d('up_after_s'),
         relapseS = r.d('relapse_s'),
+        guardFps = r.d('guard_fps'),
+        guard = TuningQualityGuard._(r.sub('guard')),
         low = TuningQualityLow._(r.sub('low')),
         medium = TuningQualityMedium._(r.sub('medium')),
         full = TuningQualityFull._(r.sub('full'));
@@ -6306,6 +6336,13 @@ class TuningQuality {
   /// a drop this soon after a raise stops raising for the run
   double relapseS;
 
+  /// v2: a window below this at level 0 enters the CPU guard (level −1)
+  double guardFps;
+
+  /// v2 CPU items: max_steps = fixed physics steps per frame at most, substeps = Box2D sub-steps,
+  /// peds_every = pedestrians update every n-th frame (with the summed dt).
+  final TuningQualityGuard guard;
+
   final TuningQualityLow low;
 
   final TuningQualityMedium medium;
@@ -6321,9 +6358,64 @@ class TuningQuality {
         'up_fps': upFps,
         'up_after_s': upAfterS,
         'relapse_s': relapseS,
+        'guard_fps': guardFps,
+        'guard': guard.toJson(),
         'low': low.toJson(),
         'medium': medium.toJson(),
         'full': full.toJson(),
+      };
+}
+
+/// v2 CPU items: max_steps = fixed physics steps per frame at most, substeps = Box2D sub-steps,
+/// peds_every = pedestrians update every n-th frame (with the summed dt).
+class TuningQualityGuard {
+  TuningQualityGuard._(_R r)
+      : risograph = r.b('risograph'),
+        castShadow = r.b('cast_shadow'),
+        surface = r.b('surface'),
+        msaa = r.b('msaa'),
+        dpr3d = r.d('dpr_3d'),
+        peds = r.d('peds'),
+        traffic = r.d('traffic'),
+        trees = r.d('trees'),
+        maxSteps = r.i('max_steps'),
+        substeps = r.i('substeps'),
+        pedsEvery = r.i('peds_every');
+
+  bool risograph;
+
+  bool castShadow;
+
+  bool surface;
+
+  bool msaa;
+
+  double dpr3d;
+
+  double peds;
+
+  double traffic;
+
+  double trees;
+
+  int maxSteps;
+
+  int substeps;
+
+  int pedsEvery;
+
+  Map<String, Object> toJson() => {
+        'risograph': risograph,
+        'cast_shadow': castShadow,
+        'surface': surface,
+        'msaa': msaa,
+        'dpr_3d': dpr3d,
+        'peds': peds,
+        'traffic': traffic,
+        'trees': trees,
+        'max_steps': maxSteps,
+        'substeps': substeps,
+        'peds_every': pedsEvery,
       };
 }
 
@@ -6336,7 +6428,10 @@ class TuningQualityLow {
         dpr3d = r.d('dpr_3d'),
         peds = r.d('peds'),
         traffic = r.d('traffic'),
-        trees = r.d('trees');
+        trees = r.d('trees'),
+        maxSteps = r.i('max_steps'),
+        substeps = r.i('substeps'),
+        pedsEvery = r.i('peds_every');
 
   bool risograph;
 
@@ -6354,6 +6449,12 @@ class TuningQualityLow {
 
   double trees;
 
+  int maxSteps;
+
+  int substeps;
+
+  int pedsEvery;
+
   Map<String, Object> toJson() => {
         'risograph': risograph,
         'cast_shadow': castShadow,
@@ -6363,6 +6464,9 @@ class TuningQualityLow {
         'peds': peds,
         'traffic': traffic,
         'trees': trees,
+        'max_steps': maxSteps,
+        'substeps': substeps,
+        'peds_every': pedsEvery,
       };
 }
 
@@ -6375,7 +6479,10 @@ class TuningQualityMedium {
         dpr3d = r.d('dpr_3d'),
         peds = r.d('peds'),
         traffic = r.d('traffic'),
-        trees = r.d('trees');
+        trees = r.d('trees'),
+        maxSteps = r.i('max_steps'),
+        substeps = r.i('substeps'),
+        pedsEvery = r.i('peds_every');
 
   bool risograph;
 
@@ -6393,6 +6500,12 @@ class TuningQualityMedium {
 
   double trees;
 
+  int maxSteps;
+
+  int substeps;
+
+  int pedsEvery;
+
   Map<String, Object> toJson() => {
         'risograph': risograph,
         'cast_shadow': castShadow,
@@ -6402,6 +6515,9 @@ class TuningQualityMedium {
         'peds': peds,
         'traffic': traffic,
         'trees': trees,
+        'max_steps': maxSteps,
+        'substeps': substeps,
+        'peds_every': pedsEvery,
       };
 }
 
@@ -6414,7 +6530,10 @@ class TuningQualityFull {
         dpr3d = r.d('dpr_3d'),
         peds = r.d('peds'),
         traffic = r.d('traffic'),
-        trees = r.d('trees');
+        trees = r.d('trees'),
+        maxSteps = r.i('max_steps'),
+        substeps = r.i('substeps'),
+        pedsEvery = r.i('peds_every');
 
   bool risograph;
 
@@ -6432,6 +6551,12 @@ class TuningQualityFull {
 
   double trees;
 
+  int maxSteps;
+
+  int substeps;
+
+  int pedsEvery;
+
   Map<String, Object> toJson() => {
         'risograph': risograph,
         'cast_shadow': castShadow,
@@ -6441,6 +6566,9 @@ class TuningQualityFull {
         'peds': peds,
         'traffic': traffic,
         'trees': trees,
+        'max_steps': maxSteps,
+        'substeps': substeps,
+        'peds_every': pedsEvery,
       };
 }
 

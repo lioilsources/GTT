@@ -1,7 +1,7 @@
 # Úrovně kvality obrazu (adaptivní)
 
-**version: 1** · P2 (jen kreslení a hustota kulis; pravidla, fyzika ani uložení hry se nemění, proto
-bez vektorů) · výkon na slabém zařízení 2026-12 (iPad 6. gen., A10, 2 GB: „dost se seká“) · parita
+**version: 2** · P2 (kreslení, hustota kulis a v2 rozpočet CPU; pravidla ani uložení hry se nemění,
+proto bez vektorů; v2 „10 fps i na Q0“ iPad 6. gen.) · výkon na slabém zařízení 2026-12 (iPad 6. gen., A10, 2 GB: „dost se seká“) · parita
 F-114 · čísla `content/tuning.yaml` (`quality`)
 
 ## Účel
@@ -23,10 +23,22 @@ v `quality.low`, `quality.medium` a `quality.full` tyto položky; plná úroveň
 | `peds` | násobek `pedestrians.max_count` (zaokrouhleno dolů) |
 | `traffic` | násobek cílového počtu aut provozu (`specs/traffic.md` „Hustota“, zaokrouhleno) |
 | `trees` | násobek limitu kreslených stromů (shora i ve 3D) |
+| `max_steps` | v2: nejvýš tolik pevných kroků fyziky za snímek (`specs/drive.md` „Snímek a pevný krok“ má 6); zbytek `dt` snímku propadne, svět se zpomalí |
+| `substeps` | v2: sub-kroky Box2D v jednom kroku (místo `drive.substeps`) |
+| `peds_every` | v2: chodci se počítají každý n-tý snímek se sečteným `dt` |
 
-Úroveň mění jen kreslení a počty kulis (chodci, auta provozu); při snížení se nic neodstraní
-naráz: auta provozu nová nevznikají, dokud jich není méně než cíl, nadbyteční chodci mizí mimo
-výhled jako při setmění. Pravidla, fyzika, policie a minihry se nemění.
+**Pojistka CPU (v2, úroveň −1, `quality.guard`):** pod úrovní 0, jen automaticky. Okno s FPS <
+`quality.guard_fps` na úrovni 0 ji zapne; zvýšení zpět na 0 podle běžného pravidla. Ubere chodce,
+většinu provozu a stromů, 2 kroky fyziky za snímek a 2 sub-kroky. Overlay ukazuje `Q0!`; ukládá se
+jako 0 (pojistka se v každém běhu rozhoduje znovu, po startu do ~4 s). Vynutit ji nejde.
+
+Proč `max_steps`: pomalý snímek (100 ms) chce 6 kroků fyziky a provozu, ty snímek dál zpomalí
+(spirála). S `max_steps` 2–3 stojí pomalý snímek nejvýš tolik kroků a hra zůstane ovladatelná.
+
+Úroveň mění kreslení, počty kulis (chodci, auta provozu) a v2 rozpočet fyziky; při snížení se nic
+neodstraní naráz: auta provozu nová nevznikají, dokud jich není méně než cíl, nadbyteční chodci mizí mimo
+výhled jako při setmění. Pravidla, policie a minihry se nemění; méně sub-kroků jen trochu zhorší
+přesnost kontaktů, scénáře a vektory běží s `drive.substeps`.
 
 ## Měření a rozhodnutí
 - Měří se interval mezi snímky herní smyčky (`dt` před ořezem `drive.max_frame_dt_s`), jen když hra
@@ -55,3 +67,4 @@ rozhodování. FPS overlay ukazuje u FPS úroveň (`Q2`, `Q1`, `Q0`, s `*` když
 
 ## Změny verzí
 - v1: tři úrovně, rozhodování podle oken FPS, paměť úrovně, ladicí řádek.
+- v2: položky CPU `max_steps`, `substeps`, `peds_every`; pojistka CPU (úroveň −1, `Q0!`).

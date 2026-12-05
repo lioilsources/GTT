@@ -1,6 +1,7 @@
 # Diagnostika chyb v release buildu
 
-**version: 1** · P2 (ladicí nástroj, klient F) · iOS „jízda stojí po 1 s“ 2026-12-05
+**version: 2** · P2 (ladicí nástroj, klient F) · iOS „jízda stojí po 1 s“ 2026-12-05 · v2 iPad 6. gen.
+„10 fps i na Q0“ 2026-12-05 · čísla `content/tuning.yaml` (`diag`)
 
 ## Účel
 
@@ -52,7 +53,72 @@ Pod tím `pausedBy` se seznamem překryvů (`specs/pause.md`), které držely pa
 otevření panelu (bez panelu samotného); prázdný seznam se nezobrazuje. Odhalí „jízda stojí“
 kvůli překryvu, který se nezavřel.
 
+## Rozpis snímku (v2)
+
+Release build nejde profilovat přes Xcode, proto appka měří čas hlavního isolate sama
+(`Stopwatch`, mikrosekundy) po částech herní smyčky. Měří se vždy, i bez otevřeného panelu;
+měření samo nesmí alokovat (pole podle částí).
+
+| část | co měří |
+|---|---|
+| `input` | ovládání, klávesnice, háček vstupu |
+| `box2d` | `world.step` fyziky Box2D (všechny kroky snímku) |
+| `traffic` | provoz před krokem a po kroku (`preStep`, `postStep`) |
+| `trams` | tramvaje před krokem a po kroku |
+| `drive` | zbytek kroku jízdy (vrstvy, svah, zdi, stromy, voda, vyproštění, smyky) |
+| `police` | policie, nápovědy, testovací jízda |
+| `hooks` | háčky modulů po kroku (`afterUpdate`: telefon, minihry, počasí, …) bez Spolu |
+| `coop` | Spolu (klient, moduly, duchové) |
+| `camera` | kamera a reliéf |
+| `stream` | streamování chunků (plánování; dekódování běží asynchronně) |
+| `peds` | chodci |
+| `hud` | stav HUD a pasu (10× za s) |
+| `world2d` | kreslení shora (`WorldRenderer.render` s dynamickou vrstvou) |
+| `world3d` | kreslení 3D pohledů (stavba sítí a nahrání) |
+| `overlays` | popisky, ovládání, bubliny chodců, háčky přes obraz |
+
+Ke každé části klouzavý průměr (EMA s `diag.perf_ema`) a maximum za posledních
+`diag.perf_window_s` sekund. Dále:
+
+- **snímek**: skutečný interval mezi snímky (`dt` před ořezem `drive.max_frame_dt_s`), průměr
+  a maximum; FPS overlay ukazuje tento čas, ne oříznutý.
+- **kroky fyziky**: počet pevných kroků za snímek (průměr, max) a použité `substeps`.
+- **těla Box2D**: hráč, statická těla chunků, zóny, provoz, tramvaje, zaparkovaná auta.
+- **UI a raster**: `FrameTiming` Flutteru (build/layout/paint hlavního vlákna, raster vlákno).
+- **rádio**: podíl jednoho jádra, který bere syntéza v isolate rádia (čas syntézy / délka zvuku).
+
+FPS overlay pod FPS přidá řádek s `diag.perf_top` nejdražšími částmi (průměr v ms) a řádek
+`kroky · těla`. Ladicí panel má sekci „Výkon“ (`perfSection`) se všemi řádky tabulky
+(průměr / max ms), seřazenými podle průměru, a tlačítkem Kopírovat (`perfCopy`), které dá rozpis
+do schránky jako text.
+
+Benchmark bez obrazovky: `app/test/bench/frame_cost_bench.dart` (spustí se ručně, viz soubor).
+
+## Přepínače výkonu (v2)
+
+Pro půlení příčiny přímo na zařízení má sekce „Výkon“ přepínače, které vypnou celý systém:
+
+| klíč | vypnuto znamená |
+|---|---|
+| `radio` | rádio se zastaví i s isolate syntézy (ne jen ztlumí) |
+| `coop` | Spolu se odpojí a nekreslí (jako vypnutí v Nastavení, ale bez uložení volby Spolu) |
+| `traffic` | auta provozu zmizí a nevznikají (semafory zůstanou) |
+| `peds` | chodci zmizí a nevznikají |
+| `trams` | tramvaje zmizí a nevznikají (koleje zůstanou) |
+| `trees` | stromy se nekreslí (shora ani ve 3D); kmeny dál brzdí auto |
+
+- Panel pauzuje hru (`specs/pause.md`), proto jde ovládat i při nízkém FPS.
+- Stav se uloží do `perf_switches.json` (app support, `{"off": ["traffic", …]}`) a platí od dalšího
+  startu, dokud ho hráč nezmění. Ladicí build to samé umí parametrem
+  `--dart-define=PERF_OFF=radio,traffic` (sjednocení s uloženým stavem, neukládá se).
+- Vypnutý systém neovlivní pravidla ani uložení hry; minihry, které provoz potřebují, běží bez něj.
+
 ## Hraniční případy
 
 - Bez adresáře app support (testy) zůstane chyba jen v paměti.
-- Klient W tuto specifikaci zatím nemá (konzole prohlížeče stačí).
+- Klient W tuto specifikaci zatím nemá (konzole prohlížeče a jeho profiler stačí).
+- Části, které ve snímku neběžely (pauza, 2D v 3D pohledu), mají 0 a jejich průměr klesá.
+
+## Změny verzí
+- v1: poslední chyba, banner smyčky, `pausedBy`.
+- v2: rozpis snímku (části, kroky fyziky, těla, rádio), sekce „Výkon“, přepínače výkonu.

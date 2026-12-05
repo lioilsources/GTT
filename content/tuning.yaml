@@ -1157,6 +1157,12 @@ surface:                        # surface textures (specs/style.md v3); detail m
   fade_end_m: 180.0
   size_px: 512                  # detail map size; 256 on weak devices
 
+# Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").
+diag:
+  perf_ema: 0.05                # EMA weight of a new frame
+  perf_window_s: 2.0            # the max column covers this many seconds
+  perf_top: 3                   # parts in the FPS overlay
+
 # Adaptive picture quality (specs/quality.md); levels 0 low, 1 medium, 2 full (as before).
 quality:
   auto: true
@@ -1167,9 +1173,13 @@ quality:
   up_fps: 56.0                  # every window at least this for up_after_s raises one level
   up_after_s: 30.0
   relapse_s: 60.0               # a drop this soon after a raise stops raising for the run
-  low: {risograph: false, cast_shadow: false, surface: false, msaa: false, dpr_3d: 1.0, peds: 0.4, traffic: 0.6, trees: 0.5}
-  medium: {risograph: false, cast_shadow: true, surface: true, msaa: false, dpr_3d: 1.5, peds: 0.7, traffic: 0.8, trees: 0.75}
-  full: {risograph: true, cast_shadow: true, surface: true, msaa: true, dpr_3d: 2.0, peds: 1.0, traffic: 1.0, trees: 1.0}
+  guard_fps: 20.0              # v2: a window below this at level 0 enters the CPU guard (level −1)
+  # v2 CPU items: max_steps = fixed physics steps per frame at most, substeps = Box2D sub-steps,
+  # peds_every = pedestrians update every n-th frame (with the summed dt).
+  guard: {risograph: false, cast_shadow: false, surface: false, msaa: false, dpr_3d: 1.0, peds: 0.0, traffic: 0.3, trees: 0.25, max_steps: 2, substeps: 2, peds_every: 3}
+  low: {risograph: false, cast_shadow: false, surface: false, msaa: false, dpr_3d: 1.0, peds: 0.4, traffic: 0.6, trees: 0.5, max_steps: 3, substeps: 2, peds_every: 2}
+  medium: {risograph: false, cast_shadow: true, surface: true, msaa: false, dpr_3d: 1.5, peds: 0.7, traffic: 0.8, trees: 0.75, max_steps: 4, substeps: 3, peds_every: 1}
+  full: {risograph: true, cast_shadow: true, surface: true, msaa: true, dpr_3d: 2.0, peds: 1.0, traffic: 1.0, trees: 1.0, max_steps: 6, substeps: 4, peds_every: 1}
 
 police:
   enabled: true
