@@ -968,13 +968,13 @@
   level: P1
   spec: specs/drive.md@7
   lead: flutter
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-114
   name: "Adaptivní kvalita obrazu: úrovně 0–2 podle naměřených FPS (risograf, stíny, textury povrchů, MSAA a rozlišení 3D, chodci, provoz, stromy), paměť úrovně, ladicí řádek (iPad 6. gen.)"
   level: P2
   spec: specs/quality.md@1
   lead: flutter
-  flutter: todo
+  flutter: done
   web: todo
