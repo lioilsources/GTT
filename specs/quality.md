@@ -24,9 +24,9 @@ v `quality.low`, `quality.medium` a `quality.full` tyto položky; plná úroveň
 | `traffic` | násobek cílového počtu aut provozu (`specs/traffic.md` „Hustota“, zaokrouhleno) |
 | `trees` | násobek limitu kreslených stromů (shora i ve 3D) |
 
-Úroveň mění jen kreslení a počty kulis (chodci, auta provozu); vzniklá auta a chodci se při snížení
-neodstraňují naráz, jen nové nevznikají, dokud jich není méně než limit. Pravidla, fyzika, policie
-a minihry se nemění.
+Úroveň mění jen kreslení a počty kulis (chodci, auta provozu); při snížení se nic neodstraní
+naráz: auta provozu nová nevznikají, dokud jich není méně než cíl, nadbyteční chodci mizí mimo
+výhled jako při setmění. Pravidla, fyzika, policie a minihry se nemění.
 
 ## Měření a rozhodnutí
 - Měří se interval mezi snímky herní smyčky (`dt` před ořezem `drive.max_frame_dt_s`), jen když hra
@@ -50,8 +50,8 @@ rozhodování. FPS overlay ukazuje u FPS úroveň (`Q2`, `Q1`, `Q0`, s `*` když
 - Zařízení bez MSAA nebo bez Flutter GPU: `msaa` a `dpr_3d` se ignorují.
 - `dpr_3d` větší než poměr pixelů displeje nic nezvětšuje (bere se menší z obou).
 - Minihry a telefon (překryvy) běží s pauzou světa, neměří se.
-- Snížení během 3D pohledu se projeví od dalšího snímku; textury povrchů a stíny se nepřestavují,
-  jen se nekreslí.
+- Snížení během 3D pohledu se projeví od dalšího snímku; textury povrchů se jen nekreslí, stíny
+  jsou ve 3D součástí sítě chunku, a proto se chunky postupně přestaví (jako po změně palety).
 
 ## Změny verzí
 - v1: tři úrovně, rozhodování podle oken FPS, paměť úrovně, ladicí řádek.
