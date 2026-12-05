@@ -258,10 +258,14 @@ class PedestrianWorld {
 
   bool walkable(RoadEdge e) => e.kept && e.isGround && !e.bridge && e.length > 0 && offset(e) > 0;
 
-  /// Cap on the count (night lowers it).
+  /// Picture quality factor of the count (specs/quality.md `peds`), 1 = as tuned.
+  double countScale = 1;
+
+  /// Cap on the count (night lowers it, the quality level too).
   int cap(bool night) {
     if (!t.enabled) return 0;
-    return night ? (t.maxCount * t.nightFactor).round() : t.maxCount;
+    final n = night ? (t.maxCount * t.nightFactor).round() : t.maxCount;
+    return countScale >= 1 ? n : (n * countScale).floor();
   }
 
   /// Nearest pedestrian to (x, y) within [maxDist], or null (for dialogue and police).

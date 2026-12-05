@@ -91,11 +91,14 @@ class World3D {
     }
   }
 
-  void _ensureTargets(int w, int h) {
+  bool _msaaOn = false;
+
+  void _ensureTargets(int w, int h, bool wantMsaa) {
+    final msaa = wantMsaa && _ctx.doesSupportOffscreenMSAA;
     final s = _surface;
-    if (s != null && s.width == w && s.height == h) return;
+    if (s != null && s.width == w && s.height == h && msaa == _msaaOn) return;
+    _msaaOn = msaa;
     _surface = _createSurface(w, h);
-    final msaa = _ctx.doesSupportOffscreenMSAA;
     _msaa = msaa
         ? _ctx.createTexture(gpu.StorageMode.deviceTransient, w, h, format: _surface!.format, sampleCount: 4,
             enableShaderReadUsage: false)
@@ -124,9 +127,10 @@ class World3D {
     throw err!;
   }
 
-  /// Draws one frame into a [pxW] × [pxH] image (clear: transparent, so the sky shows through).
-  ui.Image? draw(Frame3 f, int pxW, int pxH) {
-    _ensureTargets(pxW, pxH);
+  /// Draws one frame into a [pxW] × [pxH] image (clear: transparent, so the sky shows through);
+  /// [multisample] = 4× multisampling where the device has it (specs/quality.md).
+  ui.Image? draw(Frame3 f, int pxW, int pxH, {bool multisample = true}) {
+    _ensureTargets(pxW, pxH, multisample);
     final surface = _surface!;
     final frame = surface.acquireNextFrame();
     final cb = _ctx.createCommandBuffer();

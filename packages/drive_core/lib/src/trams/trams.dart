@@ -588,6 +588,16 @@ class Trams {
       final ox = c.x, oy = c.y, oh = c.heading;
       articulate(tr.trail, c.k, c);
       _v.setValues((c.x - ox) / dt, (c.y - oy) / dt);
+      final max = tuning.traffic.maxBodyMps;
+      if (_v.length2 > max * max) {
+        // A jump (specs/trams.md v3): moved directly, no velocity to hand on.
+        _p.setValues(c.x, c.y);
+        c.body
+          ..setTransform(_p, Rot.fromAngle(c.heading))
+          ..linearVelocity = Vector2.zero()
+          ..angularVelocity = 0;
+        continue;
+      }
       c.body.linearVelocity = _v;
       c.body.angularVelocity = _wrap(c.heading - oh) / dt;
     }

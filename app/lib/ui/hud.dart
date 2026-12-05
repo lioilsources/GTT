@@ -196,7 +196,7 @@ class Hud extends StatelessWidget {
                   top: 52,
                   child: IgnorePointer(
                     child: Text(
-                      '${s.fps.toStringAsFixed(0)} fps  ${s.frameMs.toStringAsFixed(1)} ms\n'
+                      '${s.fps.toStringAsFixed(0)} fps ${s.quality}  ${s.frameMs.toStringAsFixed(1)} ms\n'
                       'bld ${s.buildings}  prep ${s.prepMs.toStringAsFixed(2)} ms\n'
                       'chunks ${s.chunks}  ${scheme.name.toUpperCase()}\n'
                       // Stuck events in the last 10 minutes of driving (specs/flow.md "Měření zaseknutí").

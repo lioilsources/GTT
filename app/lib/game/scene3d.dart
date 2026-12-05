@@ -56,6 +56,9 @@ class _ChunkGpu {
   final LoadedChunk chunk;
   Palette? pal;
   RoadMeshes? roads;
+
+  /// Cast shadows baked into [stack] (the quality level allowed them, specs/quality.md).
+  bool? shadows;
   GpuMesh? ground;
   GpuStack? stack;
   GpuStack? bridges;
@@ -275,6 +278,8 @@ class Scene3D {
     final zc = carZ();
     final facade = night ? _nightTex : _dayTex;
     if (facade == null) return false;
+    final q = game.quality.current;
+    final surfaceTex = q.surface ? _surfaceTex : null;
     final frame = Frame3(
       facade: facade,
       view: view,
@@ -292,13 +297,14 @@ class Scene3D {
       decal: inTunnel ? null : _decal,
       ring: inTunnel ? const [] : _ring(pal, car.x, car.y),
       ringMask: nx1 < nx0 ? null : (nx0 * cm, ny0 * cm, (nx1 + 1) * cm, (ny1 + 1) * cm),
-      surface: _surfaceTex,
-      surfaceParams: _surfaceTex == null ? null : _surfaceParams(night),
+      surface: surfaceTex,
+      surfaceParams: surfaceTex == null ? null : _surfaceParams(night),
     );
-    final dpr = math.min(ui.PlatformDispatcher.instance.views.first.devicePixelRatio, 2.0);
+    // Resolution and multisampling of the 3D image by the quality level (specs/quality.md).
+    final dpr = math.min(ui.PlatformDispatcher.instance.views.first.devicePixelRatio, q.dpr3d);
     final pw = (size.width * dpr).round(), ph = (size.height * dpr).round();
     if (pw <= 0 || ph <= 0) return false;
-    final img = gpu.draw(frame, pw, ph);
+    final img = gpu.draw(frame, pw, ph, multisample: q.msaa);
     if (img == null) return false;
     // The FPS overlay reads the renderer's numbers.
     game.renderer.stats
@@ -334,6 +340,8 @@ class Scene3D {
 
   /// Keeps one GPU entry per loaded chunk; builds at most [_buildsPerFrame] per frame, nearest
   /// first (a new palette or road set rebuilds the same way, old meshes stay drawn meanwhile).
+  bool get _shadowsAllowed => game.quality.current.castShadow;
+
   void _syncChunks(Palette pal, double x, double y) {
     final live = game.streamer.chunks;
     final set = live.toSet();
@@ -343,7 +351,7 @@ class Scene3D {
     final todo = <_ChunkGpu>[];
     for (final c in live) {
       final g = _chunks.putIfAbsent(c, () => _ChunkGpu(c));
-      if (!identical(g.pal, pal) || !identical(g.roads, roads)) todo.add(g);
+      if (!identical(g.pal, pal) || !identical(g.roads, roads) || g.shadows != _shadowsAllowed) todo.add(g);
     }
     if (todo.isEmpty) return;
     double dist(_ChunkGpu g) {
@@ -366,7 +374,8 @@ class Scene3D {
   void _build(_ChunkGpu g, Palette pal, RoadMeshes roads) {
     final c = g.chunk;
     final nature = game.city.nature.enabled;
-    final shadowColor = castShadowOn(t.style, game.city.id, night: pal.night) ? pal.castShadow : null;
+    g.shadows = _shadowsAllowed;
+    final shadowColor = _shadowsAllowed && castShadowOn(t.style, game.city.id, night: pal.night) ? pal.castShadow : null;
     final sd = shadowDirection(pal.sunX, pal.sunY);
     final gr = buildGround(
       c,
@@ -542,10 +551,12 @@ class Scene3D {
     final fx = view.forwardX, fy = view.forwardY;
     // Behind the eye: not drawn.
     _trees.removeWhere((tr) => (tr.x - e.x) * fx + (tr.y - e.y) * fy < -20);
-    if (_trees.length > _treeCap3) {
+    // The quality level scales the cap (specs/quality.md).
+    final cap = (_treeCap3 * game.quality.current.trees).round();
+    if (_trees.length > cap) {
       double d2(Tree tr) => (tr.x - car.x) * (tr.x - car.x) + (tr.y - car.y) * (tr.y - car.y);
       _trees.sort((a, b) => d2(a).compareTo(d2(b)));
-      _trees.removeRange(_treeCap3, _trees.length);
+      _trees.removeRange(cap, _trees.length);
     }
     final camH = t.camera.topdown.heightM;
     for (final tr in _trees) {

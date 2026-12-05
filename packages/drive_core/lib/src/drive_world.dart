@@ -587,7 +587,18 @@ class DriveWorld {
       _treeStep(step);
       _waterStep();
     }
+    _speedGuard();
     _rescueStep(step);
+  }
+
+  /// Speed guard (specs/drive.md v7 step 7): a body faster than `drive.max_body_mps` is cut to it,
+  /// direction kept. Normal driving never gets there; it catches solver nonsense.
+  void _speedGuard() {
+    final v = car.body.linearVelocity;
+    final max = _d.maxBodyMps, l2 = v.length2;
+    if (l2 <= max * max) return;
+    final k = max / math.sqrt(l2);
+    car.body.linearVelocity = Vector2(v.x * k, v.y * k);
   }
 
   /// Soft trees (specs/flow.md "Strom jako měkká překážka"): trunks are sensors on the ground

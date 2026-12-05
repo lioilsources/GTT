@@ -299,7 +299,13 @@ class Traffic {
   double _unit() => _rng.nextU32() / 4294967296;
 
   /// Cars the spawner fills to (specs/traffic.md v5 "Hustota a vznik"); addCar may go up to max_cars.
-  int get target => math.min(_t.maxCars, (_t.maxCars * _t.density * (night ? _t.nightFactor : 1.0)).round());
+  int get target => math.min(
+    _t.maxCars,
+    (_t.maxCars * _t.density * (night ? _t.nightFactor : 1.0) * math.min(1.0, densityScale)).round(),
+  );
+
+  /// Picture quality factor of the target (specs/quality.md `traffic`), 1 = as tuned.
+  double densityScale = 1;
 
   void _spawn(double dt, double px, double py) {
     final t = _t;
@@ -483,6 +489,16 @@ class Traffic {
     final ox = c.x, oy = c.y, oh = c.heading;
     _place(c, k);
     _v.setValues((c.x - ox) / dt, (c.y - oy) / dt);
+    if (_v.length2 > t.maxBodyMps * t.maxBodyMps) {
+      // A jump (specs/traffic.md v6 step 5): moved directly, so contact never hands it on.
+      _p.setValues(c.x, c.y);
+      _v.setValues(math.cos(c.heading) * c.speed, math.sin(c.heading) * c.speed);
+      c.body
+        ..setTransform(_p, Rot.fromAngle(c.heading))
+        ..linearVelocity = _v
+        ..angularVelocity = 0;
+      return true;
+    }
     c.body.linearVelocity = _v;
     c.body.angularVelocity = _wrap(c.heading - oh) / dt;
     return true;

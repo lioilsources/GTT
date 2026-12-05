@@ -299,6 +299,20 @@ class _TuningPanelState extends State<_TuningPanel> {
                 ),
             ],
           ),
+          // Picture quality (specs/quality.md "Ladicí panel"): Auto or a forced level for the run.
+          header(l.qualityLevel),
+          Wrap(
+            spacing: 6,
+            children: [
+              for (final v in const <int?>[null, 2, 1, 0])
+                ChoiceChip(
+                  key: ValueKey('quality${v ?? 'Auto'}'),
+                  label: Text(v == null ? '${l.qualityAuto} (Q${widget.game.quality.level})' : 'Q$v'),
+                  selected: widget.game.quality.forced == v,
+                  onSelected: (_) => setState(() => widget.game.quality.forced = v),
+                ),
+            ],
+          ),
           header(l.lastError),
           LastErrorSection(log: errorLog),
           if (widget.pausedBy.isNotEmpty)

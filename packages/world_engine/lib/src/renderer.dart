@@ -58,6 +58,10 @@ class WorldRenderer {
 
   /// At most this many trees are drawn (the nearest; specs/nature.md budget).
   int treeCap = 1500;
+
+  /// The picture quality level allows cast shadows and surface textures (specs/quality.md).
+  bool castShadowAllowed = true;
+  bool surfaceAllowed = true;
   final _treeBatch = TreeBatch();
   final _treePaint = ui.Paint()..isAntiAlias = false;
 
@@ -75,6 +79,7 @@ class WorldRenderer {
   /// The surface paint of [key] for [kind] multiplied by [color], null while textures are off,
   /// the map is missing or its image is still being baked.
   ui.Paint? _surfacePaint(Object key, SurfaceKind kind, ui.Color? color) {
+    if (!surfaceAllowed) return null;
     final k = surfaceK(tuning, city.id, kind, night: palette.night);
     final img = surface.baked(kind, k);
     if (img == null) return null;
@@ -352,7 +357,7 @@ class WorldRenderer {
   void _castShadows(ui.Canvas canvas, double vx, double vy, double r) {
     final pal = palette;
     final color = pal.castShadow;
-    if (color == null || !castShadowOn(tuning.style, city.id, night: pal.night)) return;
+    if (color == null || !castShadowAllowed || !castShadowOn(tuning.style, city.id, night: pal.night)) return;
     final (dx, dy) = shadowDirection(pal.sunX, pal.sunY);
     final st = tuning.style;
     final cm = city.chunkM;
