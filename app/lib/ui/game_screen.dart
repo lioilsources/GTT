@@ -24,6 +24,8 @@ import '../coop/coop_layer.dart';
 import '../game/boost_hint_store.dart';
 import '../game/camera_view.dart';
 import '../game/perf_probe.dart';
+import '../diag/error_log.dart';
+import '../diag/error_ui.dart';
 import '../game/metropole_game.dart';
 import '../game/pause.dart';
 import '../game/stuck_log.dart';
@@ -482,6 +484,18 @@ class _GameScreenState extends State<GameScreen> {
                   AboutInfo.of(game.city),
                   city: game.city.id,
                   overlays: game.pauseOverlays,
+                ),
+              ),
+              // Release diagnostics (specs/diag.md): shown while the game loop keeps throwing.
+              Positioned(
+                top: 0,
+                left: 24,
+                right: 24,
+                child: SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 96),
+                    child: Center(child: LoopErrorBanner(log: errorLog)),
+                  ),
                 ),
               ),
               PoliceHud(police: game.police),
