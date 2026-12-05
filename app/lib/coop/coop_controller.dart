@@ -11,6 +11,8 @@ import 'package:game_loop/game_loop.dart' show CarLook;
 import 'package:shared_gen/coop_pb.dart' as pb;
 import 'package:shared_gen/shared_gen.dart';
 
+import '../diag/frame_profile.dart';
+import '../diag/perf_switches.dart';
 import '../game/metropole_game.dart';
 import '../game/scene3d.dart' show Box3;
 import '../game/paint/car_painter.dart';
@@ -162,7 +164,7 @@ class CoopController extends ChangeNotifier {
 
   void _maybeStart() {
     final c = client;
-    if (c == null || _started || !on || game.firstFrameMs == 0) return;
+    if (c == null || _started || !on || _perfOff || game.firstFrameMs == 0) return;
     _started = true;
     c.start(nowMs);
     unawaited(refreshCities(force: true));
@@ -200,9 +202,37 @@ class CoopController extends ChangeNotifier {
 
   void _afterUpdate(double dt) {
     _prevUpdate?.call(dt);
+    // Its own part of the frame breakdown (specs/diag.md v2).
+    final pf = game.profile;
+    final t0 = pf.now();
+    _coopFrame(dt);
+    pf.lap(FrameSection.coop, t0);
+  }
+
+  bool _perfOff = false;
+
+  /// The `coop` switch of specs/diag.md v2: off disconnects and stops drawing, without touching
+  /// the stored Settings switch.
+  void _perfSwitch(CoopClient c) {
+    final off = !game.perf.on(PerfSwitch.coop);
+    if (off == _perfOff) return;
+    _perfOff = off;
+    if (off) {
+      c.stop();
+      shown.clear();
+      ghosts.clear();
+      game.drive.traffic?.peers = const [];
+    } else if (on && _started) {
+      c.resume(nowMs);
+    }
+  }
+
+  void _coopFrame(double dt) {
     if (_toastS > 0 && (_toastS -= dt) <= 0) toast.value = null;
     final c = client;
     if (c == null) return;
+    _perfSwitch(c);
+    if (_perfOff) return;
     final now = nowMs;
     if (!_started) _maybeStart();
     if (_started) {

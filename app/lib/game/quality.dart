@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_gen/shared_gen.dart';
 
-/// What one picture quality level allows (specs/quality.md "Úrovně").
+/// What one picture quality level allows (specs/quality.md "Úrovně"; v2 also the CPU items).
 @immutable
 class QualityLevel {
   const QualityLevel({
@@ -17,12 +17,32 @@ class QualityLevel {
     required this.peds,
     required this.traffic,
     required this.trees,
+    this.maxSteps = 6,
+    this.substeps = 4,
+    this.pedsEvery = 1,
   });
 
   final bool risograph, castShadow, surface, msaa;
   final double dpr3d, peds, traffic, trees;
 
+  /// v2: fixed physics steps per frame at most, Box2D sub-steps, pedestrians every n-th frame.
+  final int maxSteps, substeps, pedsEvery;
+
+  /// The CPU guard (level −1), then levels 0–2.
   static List<QualityLevel> of(TuningQuality q) => [
+    QualityLevel(
+      risograph: q.guard.risograph,
+      castShadow: q.guard.castShadow,
+      surface: q.guard.surface,
+      msaa: q.guard.msaa,
+      dpr3d: q.guard.dpr3d,
+      peds: q.guard.peds,
+      traffic: q.guard.traffic,
+      trees: q.guard.trees,
+      maxSteps: q.guard.maxSteps,
+      substeps: q.guard.substeps,
+      pedsEvery: q.guard.pedsEvery,
+    ),
     QualityLevel(
       risograph: q.low.risograph,
       castShadow: q.low.castShadow,
@@ -32,6 +52,9 @@ class QualityLevel {
       peds: q.low.peds,
       traffic: q.low.traffic,
       trees: q.low.trees,
+      maxSteps: q.low.maxSteps,
+      substeps: q.low.substeps,
+      pedsEvery: q.low.pedsEvery,
     ),
     QualityLevel(
       risograph: q.medium.risograph,
@@ -42,6 +65,9 @@ class QualityLevel {
       peds: q.medium.peds,
       traffic: q.medium.traffic,
       trees: q.medium.trees,
+      maxSteps: q.medium.maxSteps,
+      substeps: q.medium.substeps,
+      pedsEvery: q.medium.pedsEvery,
     ),
     QualityLevel(
       risograph: q.full.risograph,
@@ -52,6 +78,9 @@ class QualityLevel {
       peds: q.full.peds,
       traffic: q.full.traffic,
       trees: q.full.trees,
+      maxSteps: q.full.maxSteps,
+      substeps: q.full.substeps,
+      pedsEvery: q.full.pedsEvery,
     ),
   ];
 }
@@ -65,6 +94,9 @@ class Quality extends ChangeNotifier {
         _settle = t.settleS;
 
   static const int maxLevel = 2;
+
+  /// The CPU guard (specs/quality.md v2): below level 0, entered only automatically.
+  static const int guardLevel = -1;
 
   final TuningQuality t;
   final List<QualityLevel> _levels;
@@ -95,10 +127,13 @@ class Quality extends ChangeNotifier {
   }
 
   int get effective => _forced ?? _level;
-  QualityLevel get current => _levels[effective];
+  QualityLevel get current => _levels[effective + 1];
 
-  /// FPS overlay label: `Q2`, `Q1*` (forced).
-  String get label => 'Q$effective${_forced != null ? '*' : ''}';
+  /// The CPU guard is on (auto level −1).
+  bool get guard => effective == guardLevel;
+
+  /// FPS overlay label: `Q2`, `Q1*` (forced), `Q0!` (the CPU guard).
+  String get label => guard ? 'Q0!' : 'Q$effective${_forced != null ? '*' : ''}';
 
   /// Starts a calm period (start, view or city change, resume, day/night, level change).
   void settle() {
@@ -125,7 +160,8 @@ class Quality extends ChangeNotifier {
     if (!t.auto || _forced != null) return;
     if (fps < t.downFps) {
       _good = 0;
-      if (_level == 0) return;
+      // From level 0 only a window under guard_fps enters the CPU guard (v2).
+      if (_level == guardLevel || (_level == 0 && fps >= t.guardFps)) return;
       final up = _upAt;
       if (up != null && _clock - up < t.relapseS) _noMoreUp = true;
       _change(_level - 1);
@@ -144,6 +180,7 @@ class Quality extends ChangeNotifier {
   /// The level stored on this device (specs/quality.md "Paměť"); ignored once auto has decided.
   void restore(int saved) {
     if (_decided || saved == _level) return;
+    // A stored −1 is read as 0 by parseQualityLevel; the guard is decided again each run.
     _level = saved.clamp(0, maxLevel);
     settle();
     notifyListeners();
@@ -155,7 +192,7 @@ class Quality extends ChangeNotifier {
     _decided = true;
     _level = next;
     settle();
-    onAutoLevel?.call(next);
+    onAutoLevel?.call(next < 0 ? 0 : next);
     notifyListeners();
   }
 }

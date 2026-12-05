@@ -81,9 +81,14 @@ class Terrain {
   }
 
   /// Height of the node nearest to (x, y) (specs/terrain.md: outside the loaded chunks).
+  /// The search grows from 25 m to 400 m: one 400 m search scans thousands of road segments, and
+  /// drawing asked for it per point (specs/diag.md v2), while a road is nearly always much closer.
   double nearestNodeZ(double x, double y) {
     final g = graph;
-    final hit = g.nearest(x, y, maxDist: 400);
+    EdgeHit? hit;
+    for (var m = 25.0; hit == null && m <= 400; m *= 2) {
+      hit = g.nearest(x, y, maxDist: m);
+    }
     if (hit == null) return 0;
     final e = hit.edge;
     final ax = g.nodeXY[2 * e.from], ay = g.nodeXY[2 * e.from + 1];
