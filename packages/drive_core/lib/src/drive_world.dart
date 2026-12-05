@@ -505,14 +505,49 @@ class DriveWorld {
     city.nature.remove(c.x, c.y);
   }
 
+  /// Fixed steps one frame may run at most (specs/drive.md v7: 6; specs/quality.md v2 lowers it on
+  /// a weak device, so a slow frame cannot ask for ever more physics). The rest of the frame's dt
+  /// is dropped: the world slows down instead.
+  int maxSteps = 6;
+
+  /// Box2D sub-steps per step; null = `drive.substeps` (specs/quality.md v2 lowers it).
+  int? substeps;
+
+  /// Runtime switches of specs/diag.md v2 "Přepínače výkonu": off = no cars (trams), none spawn.
+  bool get trafficOn => _trafficOn;
+  set trafficOn(bool v) {
+    if (v == _trafficOn) return;
+    _trafficOn = v;
+    if (!v) traffic?.reset();
+  }
+
+  bool _trafficOn = true;
+
+  bool get tramsOn => _tramsOn;
+  set tramsOn(bool v) {
+    if (v == _tramsOn) return;
+    _tramsOn = v;
+    if (!v) trams?.reset();
+  }
+
+  bool _tramsOn = true;
+
+  /// CPU time of the last [update] by part (specs/diag.md v2 "Rozpis snímku").
+  final stats = DriveStats();
+  final _sw = Stopwatch()..start();
+
   /// Advances with a fixed step (`drive.step_hz`).
   void update(double dt) {
+    final st = stats..reset();
+    final t0 = _sw.elapsedMicroseconds;
     final step = 1 / _d.stepHz;
-    _acc = math.min(_acc + dt, step * 6);
+    _acc = math.min(_acc + dt, step * maxSteps);
     while (_acc >= step) {
       _acc -= step;
       _fixedStep(step);
+      st.steps++;
     }
+    st.totalUs = _sw.elapsedMicroseconds - t0;
   }
 
   void _fixedStep(double step) {
@@ -539,13 +574,23 @@ class DriveWorld {
     } else {
       _slopeDrive(step);
     }
-    traffic?.preStep(step, car);
-    trams?.preStep(step, car);
+    final st = stats;
+    var t = _sw.elapsedMicroseconds;
+    if (_trafficOn) traffic?.preStep(step, car);
+    var t2 = _sw.elapsedMicroseconds;
+    st.trafficUs += t2 - t;
+    if (_tramsOn) trams?.preStep(step, car);
+    t = _sw.elapsedMicroseconds;
+    st.tramsUs += t - t2;
     final pv = car.velocity;
     _preVx = pv.x;
     _preVy = pv.y;
     _contactN.clear();
-    world.step(step, subStepCount: _d.substeps);
+    final sub = substeps ?? _d.substeps;
+    st.substeps = sub;
+    world.step(step, subStepCount: sub);
+    t2 = _sw.elapsedMicroseconds;
+    st.box2dUs += t2 - t;
     if (onWall != null) _walls(Vector2(_preVx, _preVy));
     (double, double)? rail;
     if (flying) {
@@ -554,8 +599,7 @@ class DriveWorld {
       car.body.angularVelocity = 0;
       layers.update(car.x, car.y, _reach);
       if (terrain.enabled) _groundReset();
-      traffic?.postStep(car, airborne: true);
-      trams?.postStep(car, airborne: true);
+      _post(airborne: true);
       if (car.layer != 0) rail = _rails();
       _props(step);
       if (hop.step(step)) _land();
@@ -570,8 +614,7 @@ class DriveWorld {
         _jumpStep(step);
       }
       _zoneMask();
-      traffic?.postStep(car);
-      trams?.postStep(car);
+      _post();
       if (car.layer != 0) rail = _rails();
       _props(step);
       _skidMarks();
@@ -590,6 +633,21 @@ class DriveWorld {
     _speedGuard();
     _rescueStep(step);
   }
+
+  void _post({bool airborne = false}) {
+    final st = stats;
+    final t = _sw.elapsedMicroseconds;
+    if (_trafficOn) traffic?.postStep(car, airborne: airborne);
+    final t2 = _sw.elapsedMicroseconds;
+    st.trafficUs += t2 - t;
+    if (_tramsOn) trams?.postStep(car, airborne: airborne);
+    st.tramsUs += _sw.elapsedMicroseconds - t2;
+  }
+
+  /// Bodies this world keeps (specs/diag.md v2): the car, a static body per loaded chunk, zone
+  /// bodies, traffic and tram cars; the client adds its parked cars.
+  int get bodyCount =>
+      1 + _colliders.length + zones.bodyCount + (traffic?.cars.length ?? 0) + (trams?.items.length ?? 0);
 
   /// Speed guard (specs/drive.md v7 step 7): a body faster than `drive.max_body_mps` is cut to it,
   /// direction kept. Normal driving never gets there; it catches solver nonsense.
@@ -941,5 +999,19 @@ class DriveWorld {
     traffic?.dispose();
     trams?.dispose();
     world.destroy();
+  }
+}
+
+/// CPU time of one [DriveWorld.update] by part, in microseconds (specs/diag.md v2).
+class DriveStats {
+  int steps = 0, substeps = 0;
+  int totalUs = 0, box2dUs = 0, trafficUs = 0, tramsUs = 0;
+
+  /// The rest of the drive step: layers, slope, walls, trees, water, rescue, skids.
+  int get driveUs => math.max(0, totalUs - box2dUs - trafficUs - tramsUs);
+
+  void reset() {
+    steps = 0;
+    totalUs = box2dUs = trafficUs = tramsUs = 0;
   }
 }

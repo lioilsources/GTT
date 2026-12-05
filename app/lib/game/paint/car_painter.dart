@@ -620,24 +620,44 @@ void paintCarDecal(Canvas canvas, int decal, CarRect body, List<CarRect> bodies,
   canvas.restore();
 }
 
-/// Skid marks as thin dark quads; [segs] holds x0, y0, x1, y1 per segment.
-void paintSkids(Canvas canvas, List<double> segs, double width) {
+/// Skid marks as thin dark quads; [segs] holds x0, y0, x1, y1 per segment, [z] the ground height
+/// of each segment as it was laid (specs/terrain.md: marks lie on the surface). Only segments within
+/// [radius] of ([vpX], [vpY]) are drawn.
+///
+/// The stored height matters for speed (specs/diag.md v2): marks left behind lie in chunks that are
+/// unloaded by now, where a terrain lookup falls back to a graph search; hundreds of those per frame
+/// took a weak device from 50 to 10 fps after a few minutes of driving.
+void paintSkids(
+  Canvas canvas,
+  List<double> segs,
+  List<double> z,
+  double width, {
+  required double vpX,
+  required double vpY,
+  required double radius,
+}) {
+  final n = segs.length ~/ 4;
+  if (n == 0) return;
   final p = Paint()
     ..color = const Color(Tokens.colorCarSkid)
     ..strokeWidth = width
     ..strokeCap = StrokeCap.round
     ..style = PaintingStyle.stroke;
-  final n = segs.length ~/ 4;
-  if (n == 0) return;
   final pts = <Offset>[];
+  final rel = mapRelief;
+  // skidZ is trimmed like the segments, so the newest ones line up from the end.
+  final zOff = z.length - n;
   for (var i = 0; i < n; i++) {
     final x0 = segs[4 * i], y0 = segs[4 * i + 1], x1 = segs[4 * i + 2], y1 = segs[4 * i + 3];
     if ((x1 - x0).abs() + (y1 - y0).abs() > 30) continue; // teleports
-    final (a, b) = mapRelief.onMap(x0, y0);
-    final (c, d) = mapRelief.onMap(x1, y1);
+    if ((x0 - vpX).abs() > radius || (y0 - vpY).abs() > radius) continue;
+    final zi = zOff + i;
+    final g = zi >= 0 && zi < z.length ? z[zi] : 0.0;
+    final (a, b) = rel.at(x0, y0, g);
+    final (c, d) = rel.at(x1, y1, g);
     pts
       ..add(Offset(a, b))
       ..add(Offset(c, d));
   }
-  canvas.drawPoints(PointMode.lines, pts, p);
+  if (pts.isNotEmpty) canvas.drawPoints(PointMode.lines, pts, p);
 }

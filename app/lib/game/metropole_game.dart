@@ -27,6 +27,8 @@ import 'paint/trams_painter.dart';
 import '../phone/map_nature.dart';
 import '../ui/passport.dart' show passportCityOf;
 import '../diag/error_log.dart';
+import '../diag/frame_profile.dart';
+import '../diag/perf_switches.dart';
 import 'camera_view.dart';
 import 'pause.dart';
 import 'quality.dart';
@@ -152,6 +154,9 @@ class HudState {
     this.gradePct,
     this.altitudeM,
     this.quality = '',
+    this.perfTop = const [],
+    this.steps = 0,
+    this.bodies = 0,
   });
 
   final String street;
@@ -186,6 +191,12 @@ class HudState {
 
   /// Picture quality level for the FPS overlay (specs/quality.md), e.g. `Q2`, `Q1*`.
   final String quality;
+
+  /// The most expensive frame parts (specs/diag.md v2), with their average ms; physics steps per
+  /// frame (average, rounded up) and the Box2D body count.
+  final List<(FrameSection, double)> perfTop;
+  final int steps;
+  final int bodies;
 }
 
 /// Context button next to a parked car or in the garage.
@@ -269,6 +280,7 @@ class MetropoleGame extends Game {
     // Police and wanted level (specs/police.md); the HUD listens to its hooks.
     police = Police(drive, tuning, fleet);
     quality.addListener(_applyQuality);
+    perf.addListener(_applyQuality);
     _applyQuality();
     // The benchmark result card pauses the game until it is closed (specs/pause.md).
     benchResult.addListener(() => pauseOverlays.set(GameOverlay.bench, benchResult.value != null));
@@ -423,17 +435,36 @@ class MetropoleGame extends Game {
   /// Picture quality (specs/quality.md), from [sharedQuality].
   late final Quality quality;
 
+  /// Frame breakdown (specs/diag.md v2 "Rozpis snímku").
+  late final FrameProfile profile = FrameProfile(ema: tuning.diag.perfEma, windowS: tuning.diag.perfWindowS);
+
+  /// Runtime switches (specs/diag.md v2 "Přepínače výkonu"), shared by the app run.
+  final PerfSwitches perf = perfSwitches;
+
+  int _pedsFrame = 0;
+  double _pedsDt = 0;
+
   /// Applies the quality level: risograph, shadows, surfaces, trees, pedestrians, traffic.
   void _applyQuality() {
     final q = quality.current;
     renderer
       ..castShadowAllowed = q.castShadow
       ..surfaceAllowed = q.surface
-      ..treeCap = (_treeCap2d * q.trees).round();
+      ..treeCap = (_treeCap2d * treeScale).round();
     peds.countScale = q.peds;
     drive.traffic?.densityScale = q.traffic;
+    // CPU items of specs/quality.md v2: fewer physics steps per frame and sub-steps.
+    drive
+      ..maxSteps = q.maxSteps
+      ..substeps = q.substeps
+      ..trafficOn = perf.on(PerfSwitch.traffic)
+      ..tramsOn = perf.on(PerfSwitch.trams);
+    if (!perf.on(PerfSwitch.peds)) peds.peds.clear();
     _applySkin();
   }
+
+  /// Scale of the drawn tree cap: the quality level's, 0 with the `trees` switch off.
+  double get treeScale => perf.on(PerfSwitch.trees) ? quality.current.trees : 0;
 
   static const _treeCap2d = 1500;
 
@@ -586,6 +617,14 @@ class MetropoleGame extends Game {
   @override
   void update(double dt) {
     try {
+      // The frame that ended now (with its render) goes into the breakdown with the real dt.
+      // Paused frames (the debug panel itself pauses) are not folded in: the panel shows the drive.
+      if (worldPaused) {
+        profile.discard();
+      } else {
+        profile.endFrame(dt, drive.stats.steps, drive.stats.substeps);
+      }
+      _rawDt = dt;
       quality.frame(dt, measuring: !worldPaused);
       _update(math.min(dt, tuning.drive.maxFrameDtS));
       errorLog.loopOk('update');
@@ -594,8 +633,12 @@ class MetropoleGame extends Game {
     }
   }
 
+  double _rawDt = 0;
+
   void _update(double dt) {
     _lastDt = dt;
+    final pf = profile;
+    var t = pf.now();
     final pause = worldPaused;
     if (pause != _wasPaused) {
       _wasPaused = pause;
@@ -612,9 +655,17 @@ class MetropoleGame extends Game {
       _keyboard(input);
       inputHook?.call(input);
     }
+    t = pf.lap(FrameSection.input, t);
     final stepDt = worldDt(dt);
     if (!pause) {
       drive.update(stepDt);
+      final ds = drive.stats;
+      pf
+        ..add(FrameSection.box2d, ds.box2dUs)
+        ..add(FrameSection.traffic, ds.trafficUs)
+        ..add(FrameSection.trams, ds.tramsUs)
+        ..add(FrameSection.drive, ds.driveUs);
+      t = pf.now();
       final car = drive.car;
       if (!identical(car, _uturnCar)) {
         _uturnCar = car;
@@ -647,7 +698,12 @@ class MetropoleGame extends Game {
       if (fleet.tickTest(stepDt)) testDriveOverS = tuning.nav.toastS;
     }
     if (testDriveOverS > 0) testDriveOverS -= dt;
+    t = pf.lap(FrameSection.police, t);
+    // Spolu measures its own part (coop); the rest of the hooks is "hooks".
+    final coop0 = pf.cur(FrameSection.coop);
     afterUpdate?.call(dt);
+    t = pf.lap(FrameSection.hooks, t);
+    pf.add(FrameSection.hooks, -(pf.cur(FrameSection.coop) - coop0));
     if (!pause) _benchFrame(dt);
     final car = drive.car;
     _hookDrove = cameraHook?.call(dt) ?? false;
@@ -655,19 +711,29 @@ class MetropoleGame extends Game {
       camera.follow(car.x, car.y, car.heading, car.speed, dt, tuning, reversing: car.forwardSpeed < -0.5);
     }
     _followRelief(dt);
+    t = pf.lap(FrameSection.camera, t);
     // Streaming may finish loading chunks while paused.
     streamer.update(car.x, car.y, car.heading);
-    if (!_size.isEmpty && !pause) {
-      peds.update(
-        stepDt,
-        [CarPose.of(car), ...?pedPeers?.call()],
-        camera.visibleRadius(_size, tuning),
-        night: night,
-      );
+    t = pf.lap(FrameSection.stream, t);
+    if (!_size.isEmpty && !pause && perf.on(PerfSwitch.peds)) {
+      // specs/quality.md v2 `peds_every`: every n-th frame with the dt of the skipped ones.
+      _pedsDt += stepDt;
+      if (++_pedsFrame >= quality.current.pedsEvery) {
+        _pedsFrame = 0;
+        peds.update(
+          _pedsDt,
+          [CarPose.of(car), ...?pedPeers?.call()],
+          camera.visibleRadius(_size, tuning),
+          night: night,
+        );
+        _pedsDt = 0;
+      }
     }
+    t = pf.lap(FrameSection.peds, t);
 
     _frames++;
-    _frameAcc += dt;
+    // The FPS overlay shows the real frame time, not the one cut to drive.max_frame_dt_s.
+    _frameAcc += _rawDt;
     _prepAcc += renderer.stats.buildingPrepMicros / 1000;
     _prepN++;
     if (_frameAcc >= 0.5) {
@@ -687,6 +753,11 @@ class MetropoleGame extends Game {
         gradePct: gradePct,
         altitudeM: altitudeM,
         quality: quality.label,
+        perfTop: [
+          for (final s in profile.ranked().take(tuning.diag.perfTop)) (s, profile.avgMs[s.index]),
+        ],
+        steps: profile.stepsAvg.ceil(),
+        bodies: bodyCount,
         street: edge?.name ?? '',
         // Inside a named park the park replaces the district (specs/nature.md).
         district: switch (car.layer == 0 ? city.nature.parkAt(car.x, car.y) : '') {
@@ -719,7 +790,11 @@ class MetropoleGame extends Game {
       _prepN = 0;
       if (pilot == null) passport.update(car.x, car.y, hud.value.district);
     }
+    pf.lap(FrameSection.hud, t);
   }
+
+  /// Box2D bodies (specs/diag.md v2): those of the drive world and the parked cars.
+  int get bodyCount => drive.bodyCount + fleet.parked.length;
 
   double _reliefX = double.nan, _reliefY = double.nan;
 
@@ -806,7 +881,7 @@ class MetropoleGame extends Game {
   void paintGroundMarks(ui.Canvas canvas, double x, double y, double r) {
     // Rails are 3D geometry there (scene3d.dart); the stops stay marks.
     _tramsPainter?.paintStops(canvas, x, y, r);
-    paintSkids(canvas, drive.skids, drive.car.halfWidth * 0.32);
+    paintSkids(canvas, drive.skids, drive.skidZ, drive.car.halfWidth * 0.32, vpX: x, vpY: y, radius: r);
     paintProps(canvas, drive.propsNear(x, y, r), night: night);
     _bollards.paint(canvas, drive.zones.bollards, tuning, vpX: x, vpY: y, radius: r);
     final tr = drive.traffic;
@@ -829,10 +904,14 @@ class MetropoleGame extends Game {
 
   void _render(ui.Canvas canvas) {
     if (_size.isEmpty) return;
+    final pf = profile;
+    var t = pf.now();
     ships?.update(drive.time, drive.car.x, drive.car.y);
     final s3 = scene3d;
     if (view3dOn && s3 != null && s3.render(canvas, _size, cockpit: _view == CameraView.cockpit, dt: _lastDt)) {
+      t = pf.lap(FrameSection.world3d, t);
       _paintOverlays(canvas);
+      pf.lap(FrameSection.overlays, t);
       return;
     }
     camera.view3 = null;
@@ -849,7 +928,7 @@ class MetropoleGame extends Game {
         final r = camera.visibleRadius(_size, tuning);
         _tramsPainter?.paintTracks(c, layer, camera.x, camera.y, r);
         if (layer == 0) {
-          paintSkids(c, drive.skids, car.halfWidth * 0.32);
+          paintSkids(c, drive.skids, drive.skidZ, car.halfWidth * 0.32, vpX: camera.x, vpY: camera.y, radius: r);
           paintProps(c, drive.propsNear(car.x, car.y, r), night: night);
           _bollards.paint(c, drive.zones.bollards, tuning, vpX: camera.x, vpY: camera.y, radius: r);
           paintParked(
@@ -921,7 +1000,9 @@ class MetropoleGame extends Game {
         }
       },
     );
+    t = pf.lap(FrameSection.world2d, t);
     _paintOverlays(canvas);
+    pf.lap(FrameSection.overlays, t);
   }
 
   void _paintOverlays(ui.Canvas canvas) {
@@ -1005,6 +1086,7 @@ class MetropoleGame extends Game {
   @override
   void onRemove() {
     quality.removeListener(_applyQuality);
+    perf.removeListener(_applyQuality);
     scene3d?.dispose();
     streamer.dispose();
     police.dispose();

@@ -49,6 +49,10 @@ class _FeedConfig {
   final SendPort reply;
 }
 
+/// Share of one core the synth isolate took for its last request (render time / audio time,
+/// specs/diag.md v2); null while no synth runs.
+double? radioSynthLoad;
+
 const _rate = 48000;
 const _chunk = 1024;
 
@@ -65,6 +69,7 @@ void _synthMain(_FeedConfig c) {
     if (m is String && m.startsWith('tune:')) {
       synth.tune(int.parse(m.substring(5)));
     } else if (m is int) {
+      final sw = Stopwatch()..start();
       final songs = synth.songs;
       final out = Float32List(_chunk * 2 * m);
       for (var k = 0; k < m; k++) {
@@ -77,6 +82,7 @@ void _synthMain(_FeedConfig c) {
       }
       c.reply.send(TransferableTypedData.fromList([out]));
       if (synth.songs != songs) c.reply.send(synth.songs);
+      c.reply.send(sw.elapsedMicroseconds / 1e6 / (m * _chunk / _rate));
     } else if (m == 'stop') {
       port.close();
     }
@@ -180,6 +186,8 @@ class SoloudRadioDevice implements RadioDevice {
           port.complete(m);
         } else if (m is int) {
           _songs.add(m);
+        } else if (m is double) {
+          radioSynthLoad = m;
         } else if (m is TransferableTypedData && _source != null) {
           _pending = false;
           SoLoud.instance.addAudioDataStream(_source!, m.materialize().asUint8List());
@@ -270,6 +278,7 @@ class SoloudRadioDevice implements RadioDevice {
   void run(bool on, Duration fade) {
     if (on == _running) return;
     _running = on;
+    if (!on) radioSynthLoad = null;
     final h = _handle;
     if (h == null) return;
     final so = SoLoud.instance;
@@ -290,6 +299,7 @@ class SoloudRadioDevice implements RadioDevice {
     }
     _pump?.cancel();
     _port?.send('stop');
+    radioSynthLoad = null;
     _reply?.close();
     _port = null;
     final src = _source;

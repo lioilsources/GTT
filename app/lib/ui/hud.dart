@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../phone/phone_sheet.dart' show phoneText;
 import '../game/camera_view.dart';
+import '../diag/perf_ui.dart';
 import '../game/metropole_game.dart';
 import '../l10n/app_localizations.dart';
 import 'package:shared_gen/shared_gen.dart';
@@ -199,6 +200,9 @@ class Hud extends StatelessWidget {
                       '${s.fps.toStringAsFixed(0)} fps ${s.quality}  ${s.frameMs.toStringAsFixed(1)} ms\n'
                       'bld ${s.buildings}  prep ${s.prepMs.toStringAsFixed(2)} ms\n'
                       'chunks ${s.chunks}  ${scheme.name.toUpperCase()}\n'
+                      // The most expensive frame parts and the physics load (specs/diag.md v2).
+                      '${[for (final (p, ms) in s.perfTop) '${perfPartName(l, p)} ${ms.toStringAsFixed(1)}'].join(' · ')}\n'
+                      '${l.perfOverlaySteps(s.bodies, s.steps)}\n'
                       // Stuck events in the last 10 minutes of driving (specs/flow.md "Měření zaseknutí").
                       '${l.flowStuck10(s.stuck10)}',
                       textAlign: TextAlign.right,

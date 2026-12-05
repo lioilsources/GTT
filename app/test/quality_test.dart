@@ -18,12 +18,43 @@ void main() {
   }
 
   test('levels map the tuning; full allows everything', () {
+    // v2: the CPU guard first, then levels 0–2.
     final l = QualityLevel.of(t);
-    expect(l, hasLength(3));
-    expect(l[2].risograph && l[2].castShadow && l[2].surface && l[2].msaa, isTrue);
-    expect(l[2].peds, 1.0);
-    expect(l[0].castShadow, isFalse);
-    expect(l[0].dpr3d, lessThan(l[2].dpr3d));
+    expect(l, hasLength(4));
+    expect(l[3].risograph && l[3].castShadow && l[3].surface && l[3].msaa, isTrue);
+    expect(l[3].peds, 1.0);
+    expect(l[1].castShadow, isFalse);
+    expect(l[1].dpr3d, lessThan(l[3].dpr3d));
+    // v2 CPU items: full is the drive spec (6 steps, drive.substeps), lower levels spend less.
+    expect(l[3].maxSteps, 6);
+    expect(l[3].substeps, tuning.drive.substeps);
+    expect(l[1].maxSteps, lessThan(l[3].maxSteps));
+    expect(l[0].maxSteps, lessThanOrEqualTo(l[1].maxSteps));
+    expect(l[0].peds, 0);
+    expect(l[1].pedsEvery, greaterThan(1));
+  });
+
+  test('v2: below guard_fps at level 0 the CPU guard comes on (Q0!), stored as 0; it lifts again', () {
+    final stored = <int>[];
+    final q = Quality(t, start: 0)..onAutoLevel = stored.add;
+    run(q, 30, t.settleS + t.windowS * 3);
+    expect(q.guard, isFalse, reason: '30 fps is slow but above guard_fps');
+    run(q, 10, t.settleS + t.windowS + 0.2);
+    expect(q.guard, isTrue);
+    expect(q.label, 'Q0!');
+    expect(q.current.maxSteps, t.guard.maxSteps);
+    expect(stored, [0]);
+    run(q, 10, 30);
+    expect(q.effective, Quality.guardLevel, reason: 'never below the guard');
+    run(q, 60, t.settleS + t.upAfterS + t.windowS * 2);
+    expect(q.effective, 0);
+  });
+
+  test('v2: a forced level never shows the guard', () {
+    final q = Quality(t, start: 0)..forced = 0;
+    run(q, 5, 30);
+    expect(q.guard, isFalse);
+    expect(q.label, 'Q0*');
   });
 
   test('a slow window drops one level, settle first, then the next window', () {
@@ -31,13 +62,13 @@ void main() {
     var changes = 0;
     q.addListener(() => changes++);
     // The settle period is not measured, even when slow.
-    run(q, 20, t.settleS * 0.9);
+    run(q, 25, t.settleS * 0.9);
     expect(q.level, 2);
-    run(q, 20, t.settleS * 0.1 + t.windowS + 0.1);
+    run(q, 25, t.settleS * 0.1 + t.windowS + 0.1);
     expect(q.level, 1);
-    run(q, 20, t.settleS + t.windowS + 0.1);
+    run(q, 25, t.settleS + t.windowS + 0.1);
     expect(q.level, 0);
-    run(q, 20, 30);
+    run(q, 25, 30);
     expect(q.level, 0, reason: 'never below 0');
     expect(changes, 2);
   });
@@ -53,7 +84,7 @@ void main() {
     run(q, 60, t.settleS + t.upAfterS + t.windowS * 2);
     expect(q.level, 1);
     // A drop right after the raise (within relapse_s) ...
-    run(q, 20, t.settleS + t.windowS + 0.1);
+    run(q, 25, t.settleS + t.windowS + 0.1);
     expect(q.level, 0);
     // ... and no more raising for the run.
     run(q, 60, t.upAfterS * 4);
@@ -76,11 +107,11 @@ void main() {
     expect(q.effective, 0);
     expect(q.label, 'Q0*');
     expect(q.current.castShadow, isFalse);
-    run(q, 20, 20);
+    run(q, 25, 20);
     expect(q.level, 2);
     expect(stored, isEmpty);
     q.forced = null;
-    run(q, 20, t.settleS + t.windowS + 0.1);
+    run(q, 25, t.settleS + t.windowS + 0.1);
     expect(q.level, 1);
     expect(stored, [1]);
     expect(q.label, 'Q1');
@@ -89,7 +120,7 @@ void main() {
   test('the stored level is the start until auto decides', () {
     final q = Quality(t, start: 2)..restore(1);
     expect(q.level, 1);
-    run(q, 20, t.settleS + t.windowS + 0.1);
+    run(q, 25, t.settleS + t.windowS + 0.1);
     expect(q.level, 0);
     q.restore(2);
     expect(q.level, 0, reason: 'auto already decided');
