@@ -10,6 +10,7 @@ import 'appicon/app_icon.dart';
 import 'appicon/settings_screen.dart';
 import 'cities/cities.dart';
 import 'coop/coop_links.dart';
+import 'diag/error_log.dart';
 import 'package:world_engine/world_engine.dart' show World3D;
 import 'game/camera_view.dart';
 import 'game/paint/car_sprites.dart';
@@ -27,6 +28,9 @@ final Stopwatch appClock = Stopwatch();
 Future<void> main() async {
   appClock.start();
   WidgetsFlutterBinding.ensureInitialized();
+  // Release diagnostics (specs/diag.md): the last error with its stack, for the debug panel.
+  errorLog.install();
+  unawaited(errorLog.load());
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   // Generated art (specs/art.md): what exists comes from index.json only; missing = placeholders.
   final art = await loadArtIndex(rootBundle);

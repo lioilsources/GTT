@@ -50,7 +50,9 @@ class TraceRecorder {
     if (nowMs - _lastMs < 1000 / ct.traceHz - 4) return null;
     final s = _S(0, (car.x * 10).round(), (car.y * 10).round(), headingUnits(car.heading), car.layer.clamp(-8, 8), nowMs);
     TracePartOut? out;
-    final dtDs = ((nowMs - _lastMs) / 100).round();
+    // No previous sample yet: _lastMs is -infinity and (inf).round() throws in the Dart VM (on the
+    // web it is just Infinity), which stopped the game loop on iOS. dtDs is only read with a sample.
+    final dtDs = _lastMs.isFinite ? ((nowMs - _lastMs) / 100).round() : 0;
     final l = _last;
     final jump = l != null &&
         math.sqrt(math.pow(s.x - l.x, 2) + math.pow(s.y - l.y, 2)) / 10 > ct.maxSpeedMps * math.max(dtDs, 1) / 10;

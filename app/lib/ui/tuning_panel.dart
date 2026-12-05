@@ -2,6 +2,8 @@ import 'package:drive_core/drive_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../diag/error_log.dart';
+import '../diag/error_ui.dart';
 import '../game/metropole_game.dart';
 import '../game/pause.dart';
 import '../l10n/app_localizations.dart';
@@ -22,6 +24,8 @@ void showTuningPanel(
   void Function()? onDebugCash,
   WeatherController? weather,
 }) {
+  // What held the pause before the panel itself (specs/diag.md "Ladicí panel").
+  final pausedBy = [for (final o in game.pauseOverlays.open) o.name];
   // The debug panel pauses the game while open (specs/pause.md).
   game.pauseOverlays.hold(
     GameOverlay.tuning,
@@ -37,6 +41,7 @@ void showTuningPanel(
         onResetSave: onResetSave,
         onDebugCash: onDebugCash,
         weather: weather,
+        pausedBy: pausedBy,
       ),
     ),
   );
@@ -50,8 +55,12 @@ class _TuningPanel extends StatefulWidget {
     this.onResetSave,
     this.onDebugCash,
     this.weather,
+    this.pausedBy = const [],
   });
   final MetropoleGame game;
+
+  /// Overlays that held the pause when the panel opened (specs/diag.md).
+  final List<String> pausedBy;
   final void Function(ControlSchemeId) onScheme;
 
   /// Null when the city has no `content/bench/<cityId>.json` (specs/cities.md): the button is disabled.
@@ -290,6 +299,17 @@ class _TuningPanelState extends State<_TuningPanel> {
                 ),
             ],
           ),
+          header(l.lastError),
+          LastErrorSection(log: errorLog),
+          if (widget.pausedBy.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                l.pausedBy(widget.pausedBy.join(', ')),
+                key: const ValueKey('pausedBy'),
+                style: const TextStyle(color: Color(Tokens.colorUiTextMuted), fontSize: Tokens.fontPanel),
+              ),
+            ),
           const SizedBox(height: 16),
           Text(
             l.aboutMaps,

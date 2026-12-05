@@ -26,6 +26,7 @@ import 'paint/ships_painter.dart';
 import 'paint/trams_painter.dart';
 import '../phone/map_nature.dart';
 import '../ui/passport.dart' show passportCityOf;
+import '../diag/error_log.dart';
 import 'camera_view.dart';
 import 'pause.dart';
 import 'scene3d.dart';
@@ -548,8 +549,19 @@ class MetropoleGame extends Game {
   void pointerMove(int id, ui.Offset p) => scheme.move(id, (x: p.dx, y: p.dy), _size.width, _size.height);
   void pointerUp(int id) => scheme.up(id);
 
+  /// Errors of the game loop go to the [errorLog] (specs/diag.md); a frame that throws must not
+  /// escape, or Flutter's ticker stops rescheduling and the drive stands for good.
   @override
   void update(double dt) {
+    try {
+      _update(dt);
+      errorLog.loopOk('update');
+    } catch (e, s) {
+      errorLog.loopError('update', e, s);
+    }
+  }
+
+  void _update(double dt) {
     _lastDt = dt;
     final pause = worldPaused;
     if (pause != _wasPaused) {
@@ -771,6 +783,17 @@ class MetropoleGame extends Game {
 
   @override
   void render(ui.Canvas canvas) {
+    final saves = canvas.getSaveCount();
+    try {
+      _render(canvas);
+      errorLog.loopOk('render');
+    } catch (e, s) {
+      canvas.restoreToCount(saves);
+      errorLog.loopError('render', e, s);
+    }
+  }
+
+  void _render(ui.Canvas canvas) {
     if (_size.isEmpty) return;
     ships?.update(drive.time, drive.car.x, drive.car.y);
     final s3 = scene3d;
