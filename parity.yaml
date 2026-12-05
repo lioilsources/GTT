@@ -972,9 +972,17 @@
   web: done
 
 - id: F-114
-  name: "Adaptivní kvalita obrazu: úrovně 0–2 podle naměřených FPS (risograf, stíny, textury povrchů, MSAA a rozlišení 3D, chodci, provoz, stromy), paměť úrovně, ladicí řádek (iPad 6. gen.)"
+  name: "Adaptivní kvalita obrazu: úrovně 0–2 podle naměřených FPS (risograf, stíny, textury povrchů, MSAA a rozlišení 3D, chodci, provoz, stromy), paměť úrovně, ladicí řádek (iPad 6. gen.); v2 CPU položky max_steps, substeps, peds_every a pojistka CPU Q0!"
   level: P2
-  spec: specs/quality.md@1
+  spec: specs/quality.md@2
+  lead: flutter
+  flutter: done
+  web: todo
+
+- id: F-115
+  name: "Rozpis snímku a přepínače výkonu v Ladění (části snímku, kroky fyziky, těla Box2D, zátěž rádia; rádio, Spolu, provoz, chodci, tramvaje, stromy; iPad 6. gen. 50 → 10 fps po pár minutách: stopy pneumatik)"
+  level: P2
+  spec: specs/diag.md@2
   lead: flutter
   flutter: done
   web: todo
