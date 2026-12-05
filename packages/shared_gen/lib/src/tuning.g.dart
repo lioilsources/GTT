@@ -110,6 +110,7 @@ class Tuning {
         booths = TuningBooths._(r.sub('booths')),
         style = TuningStyle._(r.sub('style')),
         surface = TuningSurface._(r.sub('surface')),
+        quality = TuningQuality._(r.sub('quality')),
         police = TuningPolice._(r.sub('police')),
         economy = TuningEconomy._(r.sub('economy')),
         loop = TuningLoop._(r.sub('loop')),
@@ -253,6 +254,9 @@ class Tuning {
   /// surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/
   final TuningSurface surface;
 
+  /// Adaptive picture quality (specs/quality.md); levels 0 low, 1 medium, 2 full (as before).
+  final TuningQuality quality;
+
   final TuningPolice police;
 
   /// Economy (specs/economy.md): cash for a loop result, tow fee. The drive part of the reward uses
@@ -332,6 +336,7 @@ class Tuning {
         'booths': booths.toJson(),
         'style': style.toJson(),
         'surface': surface.toJson(),
+        'quality': quality.toJson(),
         'police': police.toJson(),
         'economy': economy.toJson(),
         'loop': loop.toJson(),
@@ -1027,6 +1032,8 @@ class TuningCameraCockpit {
 class TuningDrive {
   TuningDrive._(_R r)
       : stepHz = r.i('step_hz'),
+        maxFrameDtS = r.d('max_frame_dt_s'),
+        maxBodyMps = r.d('max_body_mps'),
         substeps = r.i('substeps'),
         velocityIterations = r.i('velocity_iterations'),
         positionIterations = r.i('position_iterations'),
@@ -1063,6 +1070,12 @@ class TuningDrive {
         drivetrain = TuningDriveDrivetrain._(r.sub('drivetrain'));
 
   int stepHz;
+
+  /// world dt of one frame at most: a hitch slows the world, never skips it (specs/drive.md v7)
+  double maxFrameDtS;
+
+  /// player body speed cap after the physics step, a solver safety (v7)
+  double maxBodyMps;
 
   /// Box2D v3 sub-steps per step (client F)
   int substeps;
@@ -1157,6 +1170,8 @@ class TuningDrive {
 
   Map<String, Object> toJson() => {
         'step_hz': stepHz,
+        'max_frame_dt_s': maxFrameDtS,
+        'max_body_mps': maxBodyMps,
         'substeps': substeps,
         'velocity_iterations': velocityIterations,
         'position_iterations': positionIterations,
@@ -5103,6 +5118,7 @@ class TuningTraffic {
         lookAheadM = r.d('look_ahead_m'),
         corridor = r.d('corridor'),
         followRate = r.d('follow_rate'),
+        maxBodyMps = r.d('max_body_mps'),
         hitStopS = r.d('hit_stop_s'),
         hitMinMps = r.d('hit_min_mps'),
         hitMarginM = r.d('hit_margin_m'),
@@ -5188,6 +5204,9 @@ class TuningTraffic {
   /// 1/s, smoothing of position and heading towards the lane
   double followRate;
 
+  /// kinematic body faster than this = a jump: teleport, not velocity (v6; trams too)
+  double maxBodyMps;
+
   double hitStopS;
 
   double hitMinMps;
@@ -5266,6 +5285,7 @@ class TuningTraffic {
         'look_ahead_m': lookAheadM,
         'corridor': corridor,
         'follow_rate': followRate,
+        'max_body_mps': maxBodyMps,
         'hit_stop_s': hitStopS,
         'hit_min_mps': hitMinMps,
         'hit_margin_m': hitMarginM,
@@ -6248,6 +6268,180 @@ class TuningSurfaceRoofTileM {
       };
 
   static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul'];
+}
+
+/// Adaptive picture quality (specs/quality.md); levels 0 low, 1 medium, 2 full (as before).
+class TuningQuality {
+  TuningQuality._(_R r)
+      : auto = r.b('auto'),
+        startLevel = r.i('start_level'),
+        windowS = r.d('window_s'),
+        settleS = r.d('settle_s'),
+        downFps = r.d('down_fps'),
+        upFps = r.d('up_fps'),
+        upAfterS = r.d('up_after_s'),
+        relapseS = r.d('relapse_s'),
+        low = TuningQualityLow._(r.sub('low')),
+        medium = TuningQualityMedium._(r.sub('medium')),
+        full = TuningQualityFull._(r.sub('full'));
+
+  bool auto;
+
+  int startLevel;
+
+  /// one FPS measurement window
+  double windowS;
+
+  /// not measured after a start, view or city change, resume, level change
+  double settleS;
+
+  /// a window below this drops one level
+  double downFps;
+
+  /// every window at least this for up_after_s raises one level
+  double upFps;
+
+  double upAfterS;
+
+  /// a drop this soon after a raise stops raising for the run
+  double relapseS;
+
+  final TuningQualityLow low;
+
+  final TuningQualityMedium medium;
+
+  final TuningQualityFull full;
+
+  Map<String, Object> toJson() => {
+        'auto': auto,
+        'start_level': startLevel,
+        'window_s': windowS,
+        'settle_s': settleS,
+        'down_fps': downFps,
+        'up_fps': upFps,
+        'up_after_s': upAfterS,
+        'relapse_s': relapseS,
+        'low': low.toJson(),
+        'medium': medium.toJson(),
+        'full': full.toJson(),
+      };
+}
+
+class TuningQualityLow {
+  TuningQualityLow._(_R r)
+      : risograph = r.b('risograph'),
+        castShadow = r.b('cast_shadow'),
+        surface = r.b('surface'),
+        msaa = r.b('msaa'),
+        dpr3d = r.d('dpr_3d'),
+        peds = r.d('peds'),
+        traffic = r.d('traffic'),
+        trees = r.d('trees');
+
+  bool risograph;
+
+  bool castShadow;
+
+  bool surface;
+
+  bool msaa;
+
+  double dpr3d;
+
+  double peds;
+
+  double traffic;
+
+  double trees;
+
+  Map<String, Object> toJson() => {
+        'risograph': risograph,
+        'cast_shadow': castShadow,
+        'surface': surface,
+        'msaa': msaa,
+        'dpr_3d': dpr3d,
+        'peds': peds,
+        'traffic': traffic,
+        'trees': trees,
+      };
+}
+
+class TuningQualityMedium {
+  TuningQualityMedium._(_R r)
+      : risograph = r.b('risograph'),
+        castShadow = r.b('cast_shadow'),
+        surface = r.b('surface'),
+        msaa = r.b('msaa'),
+        dpr3d = r.d('dpr_3d'),
+        peds = r.d('peds'),
+        traffic = r.d('traffic'),
+        trees = r.d('trees');
+
+  bool risograph;
+
+  bool castShadow;
+
+  bool surface;
+
+  bool msaa;
+
+  double dpr3d;
+
+  double peds;
+
+  double traffic;
+
+  double trees;
+
+  Map<String, Object> toJson() => {
+        'risograph': risograph,
+        'cast_shadow': castShadow,
+        'surface': surface,
+        'msaa': msaa,
+        'dpr_3d': dpr3d,
+        'peds': peds,
+        'traffic': traffic,
+        'trees': trees,
+      };
+}
+
+class TuningQualityFull {
+  TuningQualityFull._(_R r)
+      : risograph = r.b('risograph'),
+        castShadow = r.b('cast_shadow'),
+        surface = r.b('surface'),
+        msaa = r.b('msaa'),
+        dpr3d = r.d('dpr_3d'),
+        peds = r.d('peds'),
+        traffic = r.d('traffic'),
+        trees = r.d('trees');
+
+  bool risograph;
+
+  bool castShadow;
+
+  bool surface;
+
+  bool msaa;
+
+  double dpr3d;
+
+  double peds;
+
+  double traffic;
+
+  double trees;
+
+  Map<String, Object> toJson() => {
+        'risograph': risograph,
+        'cast_shadow': castShadow,
+        'surface': surface,
+        'msaa': msaa,
+        'dpr_3d': dpr3d,
+        'peds': peds,
+        'traffic': traffic,
+        'trees': trees,
+      };
 }
 
 class TuningPolice {

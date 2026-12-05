@@ -39,6 +39,8 @@ export type MessageKey =
   | "debugPanel"
   | "copyYaml"
   | "copied"
+  | "qualityLevel"
+  | "qualityAuto"
   | "lastError"
   | "lastErrorNone"
   | "lastErrorCopy"
@@ -1267,6 +1269,8 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     debugPanel: "Ladění",
     copyYaml: "Kopírovat tuning.yaml",
     copied: "Zkopírováno do schránky",
+    qualityLevel: "Kvalita obrazu",
+    qualityAuto: "Auto",
     lastError: "Poslední chyba",
     lastErrorNone: "Žádná zachycená chyba",
     lastErrorCopy: "Kopírovat",
@@ -2493,6 +2497,8 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     debugPanel: "Tuning",
     copyYaml: "Copy tuning.yaml",
     copied: "Copied to clipboard",
+    qualityLevel: "Picture quality",
+    qualityAuto: "Auto",
     lastError: "Last error",
     lastErrorNone: "No error caught",
     lastErrorCopy: "Copy",

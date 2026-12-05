@@ -34,6 +34,8 @@
   "debugPanel": "Ladění",
   "copyYaml": "Kopírovat tuning.yaml",
   "copied": "Zkopírováno do schránky",
+  "qualityLevel": "Kvalita obrazu",
+  "qualityAuto": "Auto",
   "lastError": "Poslední chyba",
   "lastErrorNone": "Žádná zachycená chyba",
   "lastErrorCopy": "Kopírovat",

@@ -962,3 +962,19 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-113
+  name: "Pojistky kroku: ořez dt snímku drive.max_frame_dt_s, pojistka rychlosti hráče drive.max_body_mps, skok kinematických těles provozu a tramvají traffic.max_body_mps (drive v7, traffic v6, trams v3; iPhone 12 mini 199 m/s)"
+  level: P1
+  spec: specs/drive.md@7
+  lead: flutter
+  flutter: todo
+  web: todo
+
+- id: F-114
+  name: "Adaptivní kvalita obrazu: úrovně 0–2 podle naměřených FPS (risograf, stíny, textury povrchů, MSAA a rozlišení 3D, chodci, provoz, stromy), paměť úrovně, ladicí řádek (iPad 6. gen.)"
+  level: P2
+  spec: specs/quality.md@1
+  lead: flutter
+  flutter: todo
+  web: todo

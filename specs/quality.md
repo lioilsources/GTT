@@ -1,0 +1,57 @@
+# Úrovně kvality obrazu (adaptivní)
+
+**version: 1** · P2 (jen kreslení a hustota kulis; pravidla, fyzika ani uložení hry se nemění, proto
+bez vektorů) · výkon na slabém zařízení 2026-12 (iPad 6. gen., A10, 2 GB: „dost se seká“) · parita
+F-114 · čísla `content/tuning.yaml` (`quality`)
+
+## Účel
+Na slabém zařízení má hra jet plynule i za cenu efektů. Klient měří snímky a sám sníží úroveň
+kvality, když FPS dlouho nestačí; když se zlepší, zkusí ji vrátit. Hráč nic nenastavuje, v ladicím
+panelu jde úroveň vynutit.
+
+## Úrovně
+Tři úrovně: **2 plná** (výchozí, obraz jako dosud), **1 střední**, **0 nízká**. Každá úroveň má
+v `quality.low`, `quality.medium` a `quality.full` tyto položky; plná úroveň nic nemění:
+
+| klíč | význam |
+|---|---|
+| `risograph` | risograf (`specs/style.md`) smí běžet; `false` = vypnutý i ve městech, která ho mají |
+| `cast_shadow` | stíny budov (`specs/style.md` v2) smí běžet |
+| `surface` | textury povrchů (`specs/style.md` v3) smí běžet |
+| `msaa` | 3D pohledy kreslí s vícevzorkováním (4×), když ho zařízení umí |
+| `dpr_3d` | nejvyšší poměr pixelů 3D obrázku (fyzické px / logické), obrázek se pak roztáhne |
+| `peds` | násobek `pedestrians.max_count` (zaokrouhleno dolů) |
+| `traffic` | násobek cílového počtu aut provozu (`specs/traffic.md` „Hustota“, zaokrouhleno) |
+| `trees` | násobek limitu kreslených stromů (shora i ve 3D) |
+
+Úroveň mění jen kreslení a počty kulis (chodci, auta provozu); při snížení se nic neodstraní
+naráz: auta provozu nová nevznikají, dokud jich není méně než cíl, nadbyteční chodci mizí mimo
+výhled jako při setmění. Pravidla, fyzika, policie a minihry se nemění.
+
+## Měření a rozhodnutí
+- Měří se interval mezi snímky herní smyčky (`dt` před ořezem `drive.max_frame_dt_s`), jen když hra
+  běží (ne v pauze, `specs/pause.md`) a aplikace je v popředí.
+- **Klid:** po startu jízdy, změně pohledu kamery, změně města, návratu z pozadí, změně dne/noci
+  a po každé změně úrovně se `quality.settle_s` neměří (kompilace shaderů, načítání chunků).
+- **Okno:** průměrné FPS = počet snímků / součet `dt` za `quality.window_s` sekund měření.
+- **Snížení:** okno s FPS < `quality.down_fps` → úroveň − 1 (nejníž 0).
+- **Zvýšení:** `quality.up_after_s` sekund měření bez přerušení s každým oknem ≥ `quality.up_fps`
+  → úroveň + 1 (nejvýš 2). Když po zvýšení přijde snížení dřív než za `quality.relapse_s`, vyšší
+  úroveň se do konce běhu aplikace už nezkouší (bez kmitání).
+- **Paměť:** dosažená úroveň se uloží (F soubor `quality.json` `{"level": n}`, W `localStorage`
+  klíč `metropole:quality`) a další start začne na ní; bez úložiště od `quality.start_level`.
+- `quality.auto` = `false` vypne rozhodování (zůstane `start_level`).
+
+## Ladicí panel
+Řádek „Kvalita“: Auto / 2 / 1 / 0. Vynucená úroveň platí do konce běhu a neukládá se; Auto vrátí
+rozhodování. FPS overlay ukazuje u FPS úroveň (`Q2`, `Q1`, `Q0`, s `*` když je vynucená).
+
+## Hraniční případy
+- Zařízení bez MSAA nebo bez Flutter GPU: `msaa` a `dpr_3d` se ignorují.
+- `dpr_3d` větší než poměr pixelů displeje nic nezvětšuje (bere se menší z obou).
+- Minihry a telefon (překryvy) běží s pauzou světa, neměří se.
+- Snížení během 3D pohledu se projeví od dalšího snímku; textury povrchů se jen nekreslí, stíny
+  jsou ve 3D součástí sítě chunku, a proto se chunky postupně přestaví (jako po změně palety).
+
+## Změny verzí
+- v1: tři úrovně, rozhodování podle oken FPS, paměť úrovně, ladicí řádek.

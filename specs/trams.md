@@ -1,7 +1,8 @@
 # Tramvaje
 
-**version: 2** · P1 (jízda po kolejích, testy deterministických částí v obou klientech) / P2
+**version: 3** · P1 (jízda po kolejích, testy deterministických částí v obou klientech) / P2
 (kreslení) · plán: METROPOLE_PLAN 5.6 (Praha: tramvaje), `plans/M3_PRAHA.md` bod 5 · parita F-030
+· v3 pojistka skoku článku (`traffic.max_body_mps`)
 
 ## Účel
 
@@ -93,7 +94,9 @@ Před v2 bylo v Praze maximum 1 800 °/m (otočka na místě, vlásenky ve výhy
 4. **Tělo:** každý článek je kinematické těleso `trams.car_length_m × trams.car_width_m`
    (bez `car_scale`, rozměry jsou už ve světových metrech), kategorie `CAT_TRAM = 64`, maska
    `CAT_CAR | CAT_TRAFFIC | CAT_PARKED`, ve stejné vrstvě. Hráč do něj narazí a odrazí se jako od
-   zdi, tramvaj se nepohne (žádné odstrčení jako v `specs/traffic.md` kroku 7).
+   zdi, tramvaj se nepohne (žádné odstrčení jako v `specs/traffic.md` kroku 7). Rychlost článku =
+   (nová poloha − stará) / dt; je-li větší než `traffic.max_body_mps`, článek se přesune přímo bez
+   rychlosti (v3, stejná pojistka skoku jako `specs/traffic.md` v6).
 5. **Náraz hráče:** překryv obdélníků hráče a článku (SAT, rezerva `traffic.hit_margin_m`, obdélník
    hráče zvětšený o `drive.body_round_m` jako u provozu) s rychlostí ≥ `trams.hit_min_mps` = událost „tramvaj trefená
    hráčem“ (pro policii a dialogy); tramvaj stojí `trams.hit_stop_s`.

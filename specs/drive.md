@@ -1,6 +1,6 @@
 # Jízda – model auta (M0)
 
-**version: 6** · P1 (±5 %) · scénáře `scenarios/drive/`, `scenarios/flow/`, `scenarios/nature/`, `scenarios/terrain/`
+**version: 7** · P1 (±5 %) · scénáře `scenarios/drive/`, `scenarios/flow/`, `scenarios/nature/`, `scenarios/terrain/`
 · brána otočky P0 (vektory `vectors/drive.json`, modul `drive`) · parita F-004, F-095, pohon F-097
 
 ## Účel
@@ -110,6 +110,16 @@ Charakter (cíl ladění; ověřuje `web/test/drivetrain.test.ts` a `packages/dr
 6. **Vrstvy:** auto přejde jen na hranu sdílející uzel s aktuální (do `width/2 + layers.switch_margin_m`);
    jinak hledá hranu ve stejné vrstvě. Ve vrstvě ≠ 0 drží auto zábradlí (`rail_margin`, `rail_bounce`), budovy
    kolidují jen ve vrstvě 0.
+7. **Pojistka rychlosti (v7):** po kroku fyziky (a po krocích stěn, stromů a vody) se rychlost těla hráče
+   větší než `drive.max_body_mps` zkrátí na tuto velikost (směr se zachová). Běžná jízda k ní nedojde
+   (nejrychlejší auto má `top_speed` 54 m/s); hlídá jen nesmysly z řešiče kontaktů (iPhone 12 mini
+   2026-12-05: 199 m/s po vyproštění vedle auta provozu, viz `specs/traffic.md` v6).
+
+### Snímek a pevný krok (v7)
+`dt` snímku pro svět = `min(dt, drive.max_frame_dt_s)` (pauza: 0, `specs/pause.md`); tímto `dt` se
+plní akumulátor pevného kroku (nejvýš 6 kroků za snímek) i všechny ostatní systémy hry (policie,
+chodci, kamera, minihry ve světě). Záseky delší než `max_frame_dt_s` (kompilace shaderu, GC,
+načítání chunku, návrat z pozadí) tak svět zpomalí, místo aby ho přeskočily.
 
 ## Brána otočky a donutu (P0, modul `drive`, v3; v4 jen čísla; v5 donut)
 
@@ -193,6 +203,10 @@ Seznam vlastních aut i aut na prodej ukáže u každého auta štítek pohonu (
 seznam řadí třída a pohon s třídou souvisí, filtr by na telefonu jen ubral místo. Ekonomika se nemění.
 
 ## Změny verzí
+- v7 (výkon na slabém zařízení 2026-12, iPad 6. gen. „dost se seká“, iPhone 12 mini 199 m/s): krok 7
+  pojistka rychlosti `drive.max_body_mps`, oddíl „Snímek a pevný krok“ s `drive.max_frame_dt_s`
+  (W měl ořez 0,1 s natvrdo v `main.ts`, F neměl žádný). Jízda v mezích se nemění, scénáře ani
+  vektory brány beze změny.
 - v6 (dogfooding 2026-12, „auta se zadním/předním náhonem s fyzikou přetáčení“): pole `drivetrain`
   v autech (`schema/car.schema.json`), kroky 2b a 5b, `D.*` v krocích 1, 3, 3b, 3c, brána v6 (akce
   `throttle`, config `throttleHold`, nové vektory), `drive.drivetrain`, i18n `drivetrain*`, štítek v garáži.

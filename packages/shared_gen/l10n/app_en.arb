@@ -49,6 +49,8 @@
   "debugPanel": "Tuning",
   "copyYaml": "Copy tuning.yaml",
   "copied": "Copied to clipboard",
+  "qualityLevel": "Picture quality",
+  "qualityAuto": "Auto",
   "lastError": "Last error",
   "lastErrorNone": "No error caught",
   "lastErrorCopy": "Copy",

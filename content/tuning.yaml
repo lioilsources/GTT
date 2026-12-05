@@ -98,6 +98,8 @@ camera:
 # Tyre model and car handling (METROPOLE_PLAN 7.2). Per-car values live in content/cars/.
 drive:
   step_hz: 60
+  max_frame_dt_s: 0.1           # world dt of one frame at most: a hitch slows the world, never skips it (specs/drive.md v7)
+  max_body_mps: 90.0            # player body speed cap after the physics step, a solver safety (v7)
   substeps: 4                   # Box2D v3 sub-steps per step (client F)
   velocity_iterations: 8        # planck.js solver iterations per step (client W, DUALSTACK 6.4)
   position_iterations: 3
@@ -984,6 +986,7 @@ traffic:
   look_ahead_m: 45.0
   corridor: 1.15                # lateral reach for the car ahead, × sum of half widths
   follow_rate: 7.0              # 1/s, smoothing of position and heading towards the lane
+  max_body_mps: 45.0            # kinematic body faster than this = a jump: teleport, not velocity (v6; trams too)
   hit_stop_s: 2.5
   hit_min_mps: 1.5
   hit_margin_m: 0.3
@@ -1153,6 +1156,20 @@ surface:                        # surface textures (specs/style.md v3); detail m
   fade_start_m: 60.0            # 3D views: detail fades out with the distance from the eye
   fade_end_m: 180.0
   size_px: 512                  # detail map size; 256 on weak devices
+
+# Adaptive picture quality (specs/quality.md); levels 0 low, 1 medium, 2 full (as before).
+quality:
+  auto: true
+  start_level: 2
+  window_s: 2.0                 # one FPS measurement window
+  settle_s: 1.5                 # not measured after a start, view or city change, resume, level change
+  down_fps: 40.0                # a window below this drops one level
+  up_fps: 56.0                  # every window at least this for up_after_s raises one level
+  up_after_s: 30.0
+  relapse_s: 60.0               # a drop this soon after a raise stops raising for the run
+  low: {risograph: false, cast_shadow: false, surface: false, msaa: false, dpr_3d: 1.0, peds: 0.4, traffic: 0.6, trees: 0.5}
+  medium: {risograph: false, cast_shadow: true, surface: true, msaa: false, dpr_3d: 1.5, peds: 0.7, traffic: 0.8, trees: 0.75}
+  full: {risograph: true, cast_shadow: true, surface: true, msaa: true, dpr_3d: 2.0, peds: 1.0, traffic: 1.0, trees: 1.0}
 
 police:
   enabled: true
