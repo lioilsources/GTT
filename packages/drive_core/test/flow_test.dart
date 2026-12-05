@@ -325,6 +325,33 @@ void main() {
     });
   });
 
+  group('speed guard (specs/drive.md v7 step 7)', () {
+    test('a body faster than drive.max_body_mps is cut to it, direction kept', () async {
+      final city = await flowCity();
+      final d = DriveWorld(city: city, spec: sedan, tuning: tuning);
+      d.traffic?.solid = false;
+      d.spawn(-150, 0, 0);
+      d.car.body.linearVelocity = Vector2(199, 0);
+      d.update(1 / tuning.drive.stepHz);
+      final v = d.car.velocity;
+      expect(v.length, lessThanOrEqualTo(tuning.drive.maxBodyMps + 1e-6));
+      expect(v.x, greaterThan(tuning.drive.maxBodyMps * 0.9));
+      expect(v.y.abs(), lessThan(1));
+      d.dispose();
+    });
+
+    test('normal speeds are untouched', () async {
+      final city = await flowCity();
+      final d = DriveWorld(city: city, spec: sedan, tuning: tuning);
+      d.traffic?.solid = false;
+      d.spawn(-150, 0, 0);
+      d.car.body.linearVelocity = Vector2(40, 0);
+      d.update(1 / tuning.drive.stepHz);
+      expect(d.car.velocity.length, greaterThan(39));
+      d.dispose();
+    });
+  });
+
   group('road move (specs/flow.md "Přesun na silnici")', () {
     test('nearest kept ground node, facing the GPS route or the first edge', () async {
       final g = (await flowCity()).graph;

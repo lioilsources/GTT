@@ -27,7 +27,7 @@ void main() {
     w.step(dt, subStepCount: t.substeps);
   }
 
-  test('gate spec version 6', () => expect(UturnRules().specVersion, 6));
+  test('gate spec version 7', () => expect(UturnRules().specVersion, 7));
 
   for (final steer in [1.0, -1.0]) {
     test('from a standstill, handbrake + full ${steer > 0 ? 'right' : 'left'} lock spins on the spot round the front', () {

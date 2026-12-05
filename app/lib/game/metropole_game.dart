@@ -29,6 +29,7 @@ import '../ui/passport.dart' show passportCityOf;
 import '../diag/error_log.dart';
 import 'camera_view.dart';
 import 'pause.dart';
+import 'quality.dart';
 import 'scene3d.dart';
 
 /// Everything loaded before the first frame.
@@ -150,6 +151,7 @@ class HudState {
     this.stuck10 = 0,
     this.gradePct,
     this.altitudeM,
+    this.quality = '',
   });
 
   final String street;
@@ -181,6 +183,9 @@ class HudState {
   /// metres (null = a flat pack).
   final int? gradePct;
   final int? altitudeM;
+
+  /// Picture quality level for the FPS overlay (specs/quality.md), e.g. `Q2`, `Q1*`.
+  final String quality;
 }
 
 /// Context button next to a parked car or in the garage.
@@ -191,6 +196,8 @@ class MetropoleGame extends Game {
   MetropoleGame(this.data) {
     final city = data.city;
     tuning = data.tuning;
+    // Picture quality (specs/quality.md): one per app run, a new city starts calm.
+    quality = sharedQuality(tuning.quality)..settle();
     drive = DriveWorld(city: city, spec: data.cars[tuning.cars.startCar] ?? data.car, tuning: tuning);
     // Cars, switching and the garage (specs/cars.md).
     final g = city.spots.items.where((s) => s.kind == 'garage').firstOrNull;
@@ -261,6 +268,8 @@ class MetropoleGame extends Game {
     passport = PassportTracker(passportCityOf(city), tuning.passport)..onStamp((e) => passportEvent.value = e);
     // Police and wanted level (specs/police.md); the HUD listens to its hooks.
     police = Police(drive, tuning, fleet);
+    quality.addListener(_applyQuality);
+    _applyQuality();
     // The benchmark result card pauses the game until it is closed (specs/pause.md).
     benchResult.addListener(() => pauseOverlays.set(GameOverlay.bench, benchResult.value != null));
   }
@@ -321,6 +330,7 @@ class MetropoleGame extends Game {
   /// Camera view (specs/camera.md v2), set by the screen from [cameraViews].
   CameraView get view => _view;
   set view(CameraView v) {
+    if (v != _view) quality.settle();
     _view = v;
     camera.high = v == CameraView.high;
   }
@@ -392,6 +402,7 @@ class MetropoleGame extends Game {
   Future<void> preload() => streamer.preload(drive.car.x, drive.car.y, drive.car.heading);
 
   void setNight(bool v) {
+    if (v != night) quality.settle();
     night = v;
     drive.traffic?.night = v;
     _applySkin();
@@ -404,8 +415,27 @@ class MetropoleGame extends Game {
   void _applySkin() {
     final base = night ? Palette.nightPalette : Palette.forCity(city.id);
     renderer.palette = base.wet(_wet / _wetSteps);
-    renderer.worldFilter = risographEnabled(tuning.style, city.id, night: night) ? _risographFilter() : null;
+    renderer.worldFilter = risographEnabled(tuning.style, city.id, night: night) && quality.current.risograph
+        ? _risographFilter()
+        : null;
   }
+
+  /// Picture quality (specs/quality.md), from [sharedQuality].
+  late final Quality quality;
+
+  /// Applies the quality level: risograph, shadows, surfaces, trees, pedestrians, traffic.
+  void _applyQuality() {
+    final q = quality.current;
+    renderer
+      ..castShadowAllowed = q.castShadow
+      ..surfaceAllowed = q.surface
+      ..treeCap = (_treeCap2d * q.trees).round();
+    peds.countScale = q.peds;
+    drive.traffic?.densityScale = q.traffic;
+    _applySkin();
+  }
+
+  static const _treeCap2d = 1500;
 
   /// Wet roads (specs/weather.md): the darkening in [_wetSteps] steps, so a blend rebuilds the
   /// palette a few dozen times, not every frame.
@@ -523,7 +553,9 @@ class MetropoleGame extends Game {
   bool _wasPaused = false;
 
   /// World time step of this frame: the real dt, or 0 while [worldPaused].
-  double worldDt(double dt) => worldPaused ? 0 : dt;
+  /// World dt of a frame (specs/drive.md v7 "Snímek a pevný krok"): 0 in a pause, at most
+  /// `drive.max_frame_dt_s`, so a hitch slows the world instead of skipping it.
+  double worldDt(double dt) => worldPaused ? 0 : math.min(dt, tuning.drive.maxFrameDtS);
 
   /// The HUD "Hop" button (specs/hop.md).
   bool hop() => !worldPaused && drive.startHop();
@@ -554,7 +586,8 @@ class MetropoleGame extends Game {
   @override
   void update(double dt) {
     try {
-      _update(dt);
+      quality.frame(dt, measuring: !worldPaused);
+      _update(math.min(dt, tuning.drive.maxFrameDtS));
       errorLog.loopOk('update');
     } catch (e, s) {
       errorLog.loopError('update', e, s);
@@ -653,6 +686,7 @@ class MetropoleGame extends Game {
       hud.value = HudState(
         gradePct: gradePct,
         altitudeM: altitudeM,
+        quality: quality.label,
         street: edge?.name ?? '',
         // Inside a named park the park replaces the district (specs/nature.md).
         district: switch (car.layer == 0 ? city.nature.parkAt(car.x, car.y) : '') {
@@ -961,8 +995,16 @@ class MetropoleGame extends Game {
     }
   }
 
+  /// Back from the background: the first frames are not measured (specs/quality.md "Klid").
+  @override
+  void lifecycleStateChange(ui.AppLifecycleState state) {
+    super.lifecycleStateChange(state);
+    if (state == ui.AppLifecycleState.resumed) quality.settle();
+  }
+
   @override
   void onRemove() {
+    quality.removeListener(_applyQuality);
     scene3d?.dispose();
     streamer.dispose();
     police.dispose();

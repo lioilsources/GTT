@@ -321,6 +321,34 @@ void main() {
       d.dispose();
     }, skip: !has);
 
+    test('a jump of the lane pose moves the body directly, no velocity above max_body_mps (v6)', () {
+      final d = world();
+      final tr = d.traffic!;
+      final hit = city.graph.nearest(
+        d.car.x,
+        d.car.y,
+        maxDist: 300,
+        where: (e) => e.kept && e.isGround && e.oneway >= 0 && e.length > 80,
+      )!;
+      d.spawn(hit.x, hit.y, 0);
+      d.update(1 / 60);
+      tr.reset();
+      final c = tr.addCar(hit.edge.index, 1, math.min(hit.edge.length - 50, hit.t * hit.edge.length + 20), 0)!;
+      for (var i = 0; i < 60; i++) {
+        d.update(1 / 60);
+      }
+      // The lane point jumps 40 m ahead (as a long push projected back onto the edge does).
+      c.s += 40;
+      var maxV = 0.0;
+      for (var i = 0; i < 60; i++) {
+        d.update(1 / 60);
+        maxV = math.max(maxV, c.body.linearVelocity.length);
+        expect((c.body.position.x - c.x).abs() + (c.body.position.y - c.y).abs(), lessThan(0.5));
+      }
+      expect(maxV, lessThanOrEqualTo(t.maxBodyMps + 1e-6));
+      d.dispose();
+    }, skip: !has);
+
     test('cars drive round a parked car in their lane instead of through it (step 8)', () {
       final d = world();
       final tr = d.traffic!;

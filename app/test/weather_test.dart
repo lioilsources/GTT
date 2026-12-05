@@ -160,17 +160,20 @@ void main() {
       final g = await game();
       final w = WeatherController(g, seed: 9);
       final left = w.world!.state.left;
-      g.update(0.5);
-      g.update(0.6);
+      // Frames of 0.1 s: the world dt of one frame is at most drive.max_frame_dt_s (specs/drive.md v7).
+      void run(int frames) {
+        for (var i = 0; i < frames; i++) {
+          g.update(0.1);
+        }
+      }
+
+      run(11);
       expect(w.world!.state.left, left - 1);
       g.pauseOverlays.register(GameOverlay.tuning);
-      for (var i = 0; i < 20; i++) {
-        g.update(0.5);
-      }
+      run(100);
       expect(w.world!.state.left, left - 1, reason: 'paused');
       g.pauseOverlays.unregister(GameOverlay.tuning);
-      g.update(0.5);
-      g.update(0.5);
+      run(10);
       expect(w.world!.state.left, left - 2);
       w.dispose();
       g.onRemove();
