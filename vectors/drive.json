@@ -1,7 +1,7 @@
 {
  "module": "drive",
- "specVersion": 6,
- "$comment": "specs/drive.md v6 \"Brána otočky a donutu\" (quick 180 / J-turn and donut gate); one action per fixed drive step; recorded by web (metro vectors record --client web --module drive).",
+ "specVersion": 7,
+ "$comment": "specs/drive.md v6 \"Brána otočky a donutu\" (v7 changes no gate rule, cases unchanged) (quick 180 / J-turn and donut gate); one action per fixed drive step; recorded by web (metro vectors record --client web --module drive).",
  "cases": [
   {
    "name": "left turn: press at speed with full left steer, half a turn done, held handbrake starts nothing more",

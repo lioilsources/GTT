@@ -1,8 +1,8 @@
 # Provoz a semafory
 
-**version: 5** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
+**version: 6** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
 · plán: METROPOLE_PLAN 7.3, M1 bod 2 · parita F-016 (v3), v4 cizí auta Spolu F-087
-(`specs/coop.md` v2, C5), v5 hustota `density` (dogfooding 2026-12)
+(`specs/coop.md` v2, C5), v5 hustota `density` (dogfooding 2026-12), v6 pojistka skoku těla
 
 ## Účel
 
@@ -84,7 +84,11 @@ Bez kandidátů: otočka zpět po `e`, když z `n` po ní lze vyjet, jinak −1 
    (`follow_rate`, 1/s), což zaoblí zatáčky a přeskoky mezi pruhy.
 5. **Tělo:** kinematické těleso (planck ve W, forge2d ve F) o rozměrech `car_length_m × car_width_m
    × car_scale`, hustota `mass_kg / plocha`; rychlost těla = (nová poloha − stará) / dt, takže hráč
-   do auta narazí a odrazí se. Kategorie `CAT_TRAFFIC`; koliduje s hráčem ve stejné vrstvě a ve
+   do auta narazí a odrazí se. **Skok (v6):** je-li tato rychlost větší než `max_body_mps` (návrat
+   volného auta do pruhu, přeskok pruhu na křižovatce, otočka na slepé hraně), těleso se na novou
+   polohu přesune přímo (teleport, bez úhlové rychlosti) a jeho rychlost je `v` ve směru natočení.
+   Kinematické těleso by jinak takovou rychlost kontaktem předalo hráči (iPhone 12 mini 2026-12-05:
+   hráč stojící vedle auta po vyproštění vyletěl 199 m/s). Kategorie `CAT_TRAFFIC`; koliduje s hráčem ve stejné vrstvě a ve
    vrstvě 0 se zaparkovanými auty (`CAT_PARKED`, kinematické auto je odsune). AI auta se navzájem
    nesrážejí (na křižovatkách bez semaforu se mohou krátce překrýt – vědomé zjednodušení M1).
 6. **Náraz:** po kroku fyziky test překryvu obdélníků hráče a auta (SAT, rezerva `hit_margin_m`).

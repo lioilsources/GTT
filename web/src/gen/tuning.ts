@@ -162,6 +162,8 @@ export class Tuning {
   readonly style: TuningStyle;
   /** surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/ */
   readonly surface: TuningSurface;
+  /** Adaptive picture quality (specs/quality.md); levels 0 low, 1 medium, 2 full (as before). */
+  readonly quality: TuningQuality;
   readonly police: TuningPolice;
   /**
    * Economy (specs/economy.md): cash for a loop result, tow fee. The drive part of the reward uses
@@ -239,6 +241,7 @@ export class Tuning {
     this.booths = new TuningBooths(r.sub('booths'));
     this.style = new TuningStyle(r.sub('style'));
     this.surface = new TuningSurface(r.sub('surface'));
+    this.quality = new TuningQuality(r.sub('quality'));
     this.police = new TuningPolice(r.sub('police'));
     this.economy = new TuningEconomy(r.sub('economy'));
     this.loop = new TuningLoop(r.sub('loop'));
@@ -296,6 +299,7 @@ export class Tuning {
       booths: this.booths.toJson(),
       style: this.style.toJson(),
       surface: this.surface.toJson(),
+      quality: this.quality.toJson(),
       police: this.police.toJson(),
       economy: this.economy.toJson(),
       loop: this.loop.toJson(),
@@ -1033,6 +1037,10 @@ export class TuningCameraCockpit {
 /** Tyre model and car handling (METROPOLE_PLAN 7.2). Per-car values live in content/cars/. */
 export class TuningDrive {
   stepHz: number;
+  /** world dt of one frame at most: a hitch slows the world, never skips it (specs/drive.md v7) */
+  maxFrameDtS: number;
+  /** player body speed cap after the physics step, a solver safety (v7) */
+  maxBodyMps: number;
   /** Box2D v3 sub-steps per step (client F) */
   substeps: number;
   /** planck.js solver iterations per step (client W, DUALSTACK 6.4) */
@@ -1099,6 +1107,8 @@ export class TuningDrive {
 
   constructor(r: R) {
     this.stepHz = r.i('step_hz');
+    this.maxFrameDtS = r.d('max_frame_dt_s');
+    this.maxBodyMps = r.d('max_body_mps');
     this.substeps = r.i('substeps');
     this.velocityIterations = r.i('velocity_iterations');
     this.positionIterations = r.i('position_iterations');
@@ -1138,6 +1148,8 @@ export class TuningDrive {
   toJson(): Record<string, unknown> {
     return {
       step_hz: this.stepHz,
+      max_frame_dt_s: this.maxFrameDtS,
+      max_body_mps: this.maxBodyMps,
       substeps: this.substeps,
       velocity_iterations: this.velocityIterations,
       position_iterations: this.positionIterations,
@@ -4633,6 +4645,8 @@ export class TuningTraffic {
   corridor: number;
   /** 1/s, smoothing of position and heading towards the lane */
   followRate: number;
+  /** kinematic body faster than this = a jump: teleport, not velocity (v6; trams too) */
+  maxBodyMps: number;
   hitStopS: number;
   hitMinMps: number;
   hitMarginM: number;
@@ -4690,6 +4704,7 @@ export class TuningTraffic {
     this.lookAheadM = r.d('look_ahead_m');
     this.corridor = r.d('corridor');
     this.followRate = r.d('follow_rate');
+    this.maxBodyMps = r.d('max_body_mps');
     this.hitStopS = r.d('hit_stop_s');
     this.hitMinMps = r.d('hit_min_mps');
     this.hitMarginM = r.d('hit_margin_m');
@@ -4742,6 +4757,7 @@ export class TuningTraffic {
       look_ahead_m: this.lookAheadM,
       corridor: this.corridor,
       follow_rate: this.followRate,
+      max_body_mps: this.maxBodyMps,
       hit_stop_s: this.hitStopS,
       hit_min_mps: this.hitMinMps,
       hit_margin_m: this.hitMarginM,
@@ -5686,6 +5702,161 @@ export class TuningSurfaceRoofTileM {
   }
 
   static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul'] as const;
+}
+
+/** Adaptive picture quality (specs/quality.md); levels 0 low, 1 medium, 2 full (as before). */
+export class TuningQuality {
+  auto: boolean;
+  startLevel: number;
+  /** one FPS measurement window */
+  windowS: number;
+  /** not measured after a start, view or city change, resume, level change */
+  settleS: number;
+  /** a window below this drops one level */
+  downFps: number;
+  /** every window at least this for up_after_s raises one level */
+  upFps: number;
+  upAfterS: number;
+  /** a drop this soon after a raise stops raising for the run */
+  relapseS: number;
+  readonly low: TuningQualityLow;
+  readonly medium: TuningQualityMedium;
+  readonly full: TuningQualityFull;
+
+  constructor(r: R) {
+    this.auto = r.b('auto');
+    this.startLevel = r.i('start_level');
+    this.windowS = r.d('window_s');
+    this.settleS = r.d('settle_s');
+    this.downFps = r.d('down_fps');
+    this.upFps = r.d('up_fps');
+    this.upAfterS = r.d('up_after_s');
+    this.relapseS = r.d('relapse_s');
+    this.low = new TuningQualityLow(r.sub('low'));
+    this.medium = new TuningQualityMedium(r.sub('medium'));
+    this.full = new TuningQualityFull(r.sub('full'));
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      auto: this.auto,
+      start_level: this.startLevel,
+      window_s: this.windowS,
+      settle_s: this.settleS,
+      down_fps: this.downFps,
+      up_fps: this.upFps,
+      up_after_s: this.upAfterS,
+      relapse_s: this.relapseS,
+      low: this.low.toJson(),
+      medium: this.medium.toJson(),
+      full: this.full.toJson(),
+    };
+  }
+}
+
+export class TuningQualityLow {
+  risograph: boolean;
+  castShadow: boolean;
+  surface: boolean;
+  msaa: boolean;
+  dpr3d: number;
+  peds: number;
+  traffic: number;
+  trees: number;
+
+  constructor(r: R) {
+    this.risograph = r.b('risograph');
+    this.castShadow = r.b('cast_shadow');
+    this.surface = r.b('surface');
+    this.msaa = r.b('msaa');
+    this.dpr3d = r.d('dpr_3d');
+    this.peds = r.d('peds');
+    this.traffic = r.d('traffic');
+    this.trees = r.d('trees');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      risograph: this.risograph,
+      cast_shadow: this.castShadow,
+      surface: this.surface,
+      msaa: this.msaa,
+      dpr_3d: this.dpr3d,
+      peds: this.peds,
+      traffic: this.traffic,
+      trees: this.trees,
+    };
+  }
+}
+
+export class TuningQualityMedium {
+  risograph: boolean;
+  castShadow: boolean;
+  surface: boolean;
+  msaa: boolean;
+  dpr3d: number;
+  peds: number;
+  traffic: number;
+  trees: number;
+
+  constructor(r: R) {
+    this.risograph = r.b('risograph');
+    this.castShadow = r.b('cast_shadow');
+    this.surface = r.b('surface');
+    this.msaa = r.b('msaa');
+    this.dpr3d = r.d('dpr_3d');
+    this.peds = r.d('peds');
+    this.traffic = r.d('traffic');
+    this.trees = r.d('trees');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      risograph: this.risograph,
+      cast_shadow: this.castShadow,
+      surface: this.surface,
+      msaa: this.msaa,
+      dpr_3d: this.dpr3d,
+      peds: this.peds,
+      traffic: this.traffic,
+      trees: this.trees,
+    };
+  }
+}
+
+export class TuningQualityFull {
+  risograph: boolean;
+  castShadow: boolean;
+  surface: boolean;
+  msaa: boolean;
+  dpr3d: number;
+  peds: number;
+  traffic: number;
+  trees: number;
+
+  constructor(r: R) {
+    this.risograph = r.b('risograph');
+    this.castShadow = r.b('cast_shadow');
+    this.surface = r.b('surface');
+    this.msaa = r.b('msaa');
+    this.dpr3d = r.d('dpr_3d');
+    this.peds = r.d('peds');
+    this.traffic = r.d('traffic');
+    this.trees = r.d('trees');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      risograph: this.risograph,
+      cast_shadow: this.castShadow,
+      surface: this.surface,
+      msaa: this.msaa,
+      dpr_3d: this.dpr3d,
+      peds: this.peds,
+      traffic: this.traffic,
+      trees: this.trees,
+    };
+  }
 }
 
 export class TuningPolice {
