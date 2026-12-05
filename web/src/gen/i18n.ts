@@ -39,6 +39,12 @@ export type MessageKey =
   | "debugPanel"
   | "copyYaml"
   | "copied"
+  | "lastError"
+  | "lastErrorNone"
+  | "lastErrorCopy"
+  | "lastErrorClear"
+  | "pausedBy"
+  | "loopErrorBanner"
   | "respawn"
   | "close"
   | "worldSection"
@@ -1261,6 +1267,12 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     debugPanel: "Ladění",
     copyYaml: "Kopírovat tuning.yaml",
     copied: "Zkopírováno do schránky",
+    lastError: "Poslední chyba",
+    lastErrorNone: "Žádná zachycená chyba",
+    lastErrorCopy: "Kopírovat",
+    lastErrorClear: "Smazat",
+    pausedBy: "Pauzu drží: {overlays}",
+    loopErrorBanner: "Jízda se zastavila kvůli chybě. Podrobnosti v Ladění → Poslední chyba.",
     respawn: "Zpět na start",
     close: "Zavřít",
     worldSection: "Svět (content/tuning.yaml)",
@@ -2481,6 +2493,12 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     debugPanel: "Tuning",
     copyYaml: "Copy tuning.yaml",
     copied: "Copied to clipboard",
+    lastError: "Last error",
+    lastErrorNone: "No error caught",
+    lastErrorCopy: "Copy",
+    lastErrorClear: "Clear",
+    pausedBy: "Paused by: {overlays}",
+    loopErrorBanner: "The drive stopped on an error. Details in Tuning → Last error.",
     respawn: "Back to start",
     close: "Close",
     worldSection: "World (content/tuning.yaml)",
