@@ -160,7 +160,7 @@ class RadioController extends ChangeNotifier {
   bool get talking => _talking;
 
   Future<void> _ensure() async {
-    if (_device != null) return;
+    if (_device != null || _suspended) return;
     final d = _device = _makeDevice();
     _songSub = d.songs.listen((_) => _onSong());
     _systemSub = d.system.listen((e) {
@@ -214,6 +214,30 @@ class RadioController extends ChangeNotifier {
     _apply();
     _save();
     if (toast) toastSerial++;
+    notifyListeners();
+  }
+
+  /// The `radio` switch of specs/diag.md v2: suspended = the device is disposed (the synth isolate
+  /// ends), not just muted; the stored setting stays as it is.
+  bool get suspended => _suspended;
+  bool _suspended = false;
+  set suspended(bool v) {
+    if (v == _suspended) return;
+    _suspended = v;
+    if (v) {
+      final d = _device;
+      _device = null;
+      _ready = false;
+      _applied = null;
+      _appliedVolume = -1;
+      _tuned = -1;
+      _talking = false;
+      unawaited(_systemSub?.cancel());
+      unawaited(_songSub?.cancel());
+      unawaited(d?.dispose());
+    } else if (prefs.on && (_t?.enabled ?? false)) {
+      unawaited(_ensure());
+    }
     notifyListeners();
   }
 

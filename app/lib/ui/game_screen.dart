@@ -6,6 +6,7 @@ import 'package:flame/game.dart';
 
 import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kDebugMode;
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart' show SchedulerBinding, TimingsCallback;
 import 'package:flutter/services.dart';
 import 'package:mg_api/mg_api.dart' show artCity;
 import 'package:npc_dialogue/npc_dialogue.dart';
@@ -26,6 +27,7 @@ import '../game/camera_view.dart';
 import '../game/perf_probe.dart';
 import '../diag/error_log.dart';
 import '../diag/error_ui.dart';
+import '../diag/perf_switches.dart';
 import '../game/metropole_game.dart';
 import '../game/pause.dart';
 import '../game/stuck_log.dart';
@@ -124,6 +126,11 @@ class _GameScreenState extends State<GameScreen> {
   IntroGate? _introGate;
   // Car radio (specs/radio.md): play / duck / pause from this game's overlays and phone app.
   VoidCallback? _radioSync;
+  // Frame breakdown (specs/diag.md v2): Flutter's frame timings and the radio switch.
+  TimingsCallback? _timings;
+  final VoidCallback _radioSwitch = _applyRadioSwitch;
+
+  static void _applyRadioSwitch() => radio.suspended = !perfSwitches.on(PerfSwitch.radio);
   MetropoleGame? _radioGame;
 
   @override
@@ -143,6 +150,8 @@ class _GameScreenState extends State<GameScreen> {
   @override
   void dispose() {
     cameraViews.removeListener(_applyCamera);
+    perfSwitches.removeListener(_radioSwitch);
+    if (_timings case final t?) SchedulerBinding.instance.removeTimingsCallback(t);
     if (_radioSync case final f?) {
       _radioGame?.pauseOverlays.removeListener(f);
       _phone?.removeListener(f);
@@ -319,6 +328,15 @@ class _GameScreenState extends State<GameScreen> {
             ..onTravel = _travel
             ..passportPercent = ((c) => _passportPercent(game, c));
           if (_radioSync == null) {
+            // The radio switch of specs/diag.md v2 before the radio may start its synth.
+            _applyRadioSwitch();
+            perfSwitches.addListener(_radioSwitch);
+            final timings = _timings = (ts) {
+              for (final f in ts) {
+                game.profile.flutterFrame(f.buildDuration.inMicroseconds / 1000, f.rasterDuration.inMicroseconds / 1000);
+              }
+            };
+            SchedulerBinding.instance.addTimingsCallback(timings);
             radio.attach(game.tuning.radio);
             unawaited(radio.setCity(game.city.id));
             final sync = _radioSync = () => radio.setContext(

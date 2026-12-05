@@ -552,7 +552,7 @@ class Scene3D {
     // Behind the eye: not drawn.
     _trees.removeWhere((tr) => (tr.x - e.x) * fx + (tr.y - e.y) * fy < -20);
     // The quality level scales the cap (specs/quality.md).
-    final cap = (_treeCap3 * game.quality.current.trees).round();
+    final cap = (_treeCap3 * game.treeScale).round();
     if (_trees.length > cap) {
       double d2(Tree tr) => (tr.x - car.x) * (tr.x - car.x) + (tr.y - car.y) * (tr.y - car.y);
       _trees.sort((a, b) => d2(a).compareTo(d2(b)));

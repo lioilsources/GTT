@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../diag/error_log.dart';
 import '../diag/error_ui.dart';
+import '../diag/perf_ui.dart';
 import '../game/metropole_game.dart';
 import '../game/pause.dart';
 import '../l10n/app_localizations.dart';
@@ -313,6 +314,9 @@ class _TuningPanelState extends State<_TuningPanel> {
                 ),
             ],
           ),
+          // Frame breakdown and switches (specs/diag.md v2 "Rozpis snímku", "Přepínače výkonu").
+          header(l.perfSection),
+          PerfSection(game: widget.game),
           header(l.lastError),
           LastErrorSection(log: errorLog),
           if (widget.pausedBy.isNotEmpty)
