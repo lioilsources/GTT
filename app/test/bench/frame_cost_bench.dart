@@ -92,11 +92,11 @@ void main() {
   }
 
   test('frame cost', () async {
-    await run('base');
-    await run('base', dt: 0.1, frames: 200);
-    await run('no-traffic', edit: (t) => t.traffic.enabled = false);
-    await run('no-peds', edit: (t) => t.pedestrians.enabled = false);
-    await run('no-trams', edit: (t) => t.trams.enabled = false);
-    await run('substeps1', edit: (t) => t.drive.substeps = 1);
+    // Slow frames (100 ms) ask for many physics steps: full quality vs the CPU items of Q0.
+    for (final q in const [2, 0]) {
+      await run('Q$q', dt: 0.1, frames: 200, setup: (g) => g.quality.forced = q);
+    }
+    await run('Q2', setup: (g) => g.quality.forced = 2);
+    await run('Q0', setup: (g) => g.quality.forced = 0);
   }, skip: !has, timeout: const Timeout(Duration(minutes: 10)));
 }
