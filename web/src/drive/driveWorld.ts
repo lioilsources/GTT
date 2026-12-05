@@ -509,7 +509,18 @@ export class DriveWorld {
     }
     this.stepProps(step);
     this.skidMarks();
+    this.speedGuard();
     this.rescueStep(step);
+  }
+
+  /** Speed guard (specs/drive.md v7 step 7): a body faster than drive.max_body_mps is cut to it. */
+  private speedGuard(): void {
+    const v = this.car.body.getLinearVelocity();
+    const max = this.tuning.drive.maxBodyMps;
+    const l2 = v.x * v.x + v.y * v.y;
+    if (l2 <= max * max) return;
+    const k = max / Math.sqrt(l2);
+    this.car.body.setLinearVelocity({ x: v.x * k, y: v.y * k });
   }
 
   /**

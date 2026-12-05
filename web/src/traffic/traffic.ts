@@ -463,6 +463,14 @@ export class Traffic {
     this.place(c, k);
     this.v.x = (c.x - ox) / dt;
     this.v.y = (c.y - oy) / dt;
+    const max = this.tuning.traffic.maxBodyMps;
+    if (this.v.x * this.v.x + this.v.y * this.v.y > max * max) {
+      // A jump (specs/traffic.md v6 step 5): moved directly, so contact never hands it on.
+      c.body.setTransform({ x: c.x, y: c.y }, c.heading);
+      c.body.setLinearVelocity({ x: Math.cos(c.heading) * c.speed, y: Math.sin(c.heading) * c.speed });
+      c.body.setAngularVelocity(0);
+      return true;
+    }
     c.body.setLinearVelocity(this.v);
     c.body.setAngularVelocity(wrap(c.heading - oh) / dt);
     return true;
