@@ -46,6 +46,38 @@ export type MessageKey =
   | "lastErrorCopy"
   | "lastErrorClear"
   | "pausedBy"
+  | "perfSection"
+  | "perfCopy"
+  | "perfFrame"
+  | "perfSteps"
+  | "perfUi"
+  | "perfRadio"
+  | "perfRadioIdle"
+  | "perfCounts"
+  | "perfHead"
+  | "perfSwitches"
+  | "perfOffRadio"
+  | "perfOffCoop"
+  | "perfOffTraffic"
+  | "perfOffPeds"
+  | "perfOffTrams"
+  | "perfOffTrees"
+  | "perfPartInput"
+  | "perfPartBox2d"
+  | "perfPartTraffic"
+  | "perfPartTrams"
+  | "perfPartDrive"
+  | "perfPartPolice"
+  | "perfPartHooks"
+  | "perfPartCoop"
+  | "perfPartCamera"
+  | "perfPartStream"
+  | "perfPartPeds"
+  | "perfPartHud"
+  | "perfPartWorld2d"
+  | "perfPartWorld3d"
+  | "perfPartOverlays"
+  | "perfOverlaySteps"
   | "loopErrorBanner"
   | "respawn"
   | "close"
@@ -1276,6 +1308,38 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lastErrorCopy: "Kopírovat",
     lastErrorClear: "Smazat",
     pausedBy: "Pauzu drží: {overlays}",
+    perfSection: "Výkon",
+    perfCopy: "Kopírovat rozpis",
+    perfFrame: "Snímek {avg} ms, max {max} ms",
+    perfSteps: "Kroky fyziky {avg} (max {max}), sub-kroky {sub}, těla Box2D {bodies}",
+    perfUi: "UI vlákno {ui} ms (max {uiMax}), raster {raster} ms (max {rasterMax})",
+    perfRadio: "Rádio: syntéza bere {pct} % jádra",
+    perfRadioIdle: "Rádio: syntéza neběží",
+    perfCounts: "Auta {cars} · chodci {peds} · tramvaje {trams} · zaparkovaná {parked} · chunky {chunks} · smyky {skids} · stopa {trail}",
+    perfHead: "část: průměr / max ms",
+    perfSwitches: "Vypnout pro test (platí i po restartu)",
+    perfOffRadio: "Rádio",
+    perfOffCoop: "Spolu",
+    perfOffTraffic: "Provoz",
+    perfOffPeds: "Chodci",
+    perfOffTrams: "Tramvaje",
+    perfOffTrees: "Stromy",
+    perfPartInput: "vstup",
+    perfPartBox2d: "box2d",
+    perfPartTraffic: "provoz",
+    perfPartTrams: "tramvaje",
+    perfPartDrive: "jízda",
+    perfPartPolice: "policie",
+    perfPartHooks: "moduly",
+    perfPartCoop: "Spolu",
+    perfPartCamera: "kamera",
+    perfPartStream: "stream",
+    perfPartPeds: "chodci",
+    perfPartHud: "HUD",
+    perfPartWorld2d: "kresba 2D",
+    perfPartWorld3d: "kresba 3D",
+    perfPartOverlays: "popisky",
+    perfOverlaySteps: "kroky {steps} · těla {bodies}",
     loopErrorBanner: "Jízda se zastavila kvůli chybě. Podrobnosti v Ladění → Poslední chyba.",
     respawn: "Zpět na start",
     close: "Zavřít",
@@ -2504,6 +2568,38 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lastErrorCopy: "Copy",
     lastErrorClear: "Clear",
     pausedBy: "Paused by: {overlays}",
+    perfSection: "Performance",
+    perfCopy: "Copy breakdown",
+    perfFrame: "Frame {avg} ms, max {max} ms",
+    perfSteps: "Physics steps {avg} (max {max}), sub-steps {sub}, Box2D bodies {bodies}",
+    perfUi: "UI thread {ui} ms (max {uiMax}), raster {raster} ms (max {rasterMax})",
+    perfRadio: "Radio: synthesis takes {pct} % of a core",
+    perfRadioIdle: "Radio: synthesis not running",
+    perfCounts: "Cars {cars} · pedestrians {peds} · trams {trams} · parked {parked} · chunks {chunks} · skids {skids} · trail {trail}",
+    perfHead: "part: average / max ms",
+    perfSwitches: "Switch off for testing (kept after a restart)",
+    perfOffRadio: "Radio",
+    perfOffCoop: "Spolu",
+    perfOffTraffic: "Traffic",
+    perfOffPeds: "Pedestrians",
+    perfOffTrams: "Trams",
+    perfOffTrees: "Trees",
+    perfPartInput: "input",
+    perfPartBox2d: "box2d",
+    perfPartTraffic: "traffic",
+    perfPartTrams: "trams",
+    perfPartDrive: "drive",
+    perfPartPolice: "police",
+    perfPartHooks: "modules",
+    perfPartCoop: "Spolu",
+    perfPartCamera: "camera",
+    perfPartStream: "stream",
+    perfPartPeds: "pedestrians",
+    perfPartHud: "HUD",
+    perfPartWorld2d: "draw 2D",
+    perfPartWorld3d: "draw 3D",
+    perfPartOverlays: "labels",
+    perfOverlaySteps: "steps {steps} · bodies {bodies}",
     loopErrorBanner: "The drive stopped on an error. Details in Tuning → Last error.",
     respawn: "Back to start",
     close: "Close",

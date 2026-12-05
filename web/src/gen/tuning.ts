@@ -162,6 +162,8 @@ export class Tuning {
   readonly style: TuningStyle;
   /** surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/ */
   readonly surface: TuningSurface;
+  /** Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku"). */
+  readonly diag: TuningDiag;
   /** Adaptive picture quality (specs/quality.md); levels 0 low, 1 medium, 2 full (as before). */
   readonly quality: TuningQuality;
   readonly police: TuningPolice;
@@ -241,6 +243,7 @@ export class Tuning {
     this.booths = new TuningBooths(r.sub('booths'));
     this.style = new TuningStyle(r.sub('style'));
     this.surface = new TuningSurface(r.sub('surface'));
+    this.diag = new TuningDiag(r.sub('diag'));
     this.quality = new TuningQuality(r.sub('quality'));
     this.police = new TuningPolice(r.sub('police'));
     this.economy = new TuningEconomy(r.sub('economy'));
@@ -299,6 +302,7 @@ export class Tuning {
       booths: this.booths.toJson(),
       style: this.style.toJson(),
       surface: this.surface.toJson(),
+      diag: this.diag.toJson(),
       quality: this.quality.toJson(),
       police: this.police.toJson(),
       economy: this.economy.toJson(),
@@ -5704,6 +5708,30 @@ export class TuningSurfaceRoofTileM {
   static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul'] as const;
 }
 
+/** Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku"). */
+export class TuningDiag {
+  /** EMA weight of a new frame */
+  perfEma: number;
+  /** the max column covers this many seconds */
+  perfWindowS: number;
+  /** parts in the FPS overlay */
+  perfTop: number;
+
+  constructor(r: R) {
+    this.perfEma = r.d('perf_ema');
+    this.perfWindowS = r.d('perf_window_s');
+    this.perfTop = r.i('perf_top');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      perf_ema: this.perfEma,
+      perf_window_s: this.perfWindowS,
+      perf_top: this.perfTop,
+    };
+  }
+}
+
 /** Adaptive picture quality (specs/quality.md); levels 0 low, 1 medium, 2 full (as before). */
 export class TuningQuality {
   auto: boolean;
@@ -5719,6 +5747,13 @@ export class TuningQuality {
   upAfterS: number;
   /** a drop this soon after a raise stops raising for the run */
   relapseS: number;
+  /** v2: a window below this at level 0 enters the CPU guard (level −1) */
+  guardFps: number;
+  /**
+   * v2 CPU items: max_steps = fixed physics steps per frame at most, substeps = Box2D sub-steps,
+   * peds_every = pedestrians update every n-th frame (with the summed dt).
+   */
+  readonly guard: TuningQualityGuard;
   readonly low: TuningQualityLow;
   readonly medium: TuningQualityMedium;
   readonly full: TuningQualityFull;
@@ -5732,6 +5767,8 @@ export class TuningQuality {
     this.upFps = r.d('up_fps');
     this.upAfterS = r.d('up_after_s');
     this.relapseS = r.d('relapse_s');
+    this.guardFps = r.d('guard_fps');
+    this.guard = new TuningQualityGuard(r.sub('guard'));
     this.low = new TuningQualityLow(r.sub('low'));
     this.medium = new TuningQualityMedium(r.sub('medium'));
     this.full = new TuningQualityFull(r.sub('full'));
@@ -5747,9 +5784,59 @@ export class TuningQuality {
       up_fps: this.upFps,
       up_after_s: this.upAfterS,
       relapse_s: this.relapseS,
+      guard_fps: this.guardFps,
+      guard: this.guard.toJson(),
       low: this.low.toJson(),
       medium: this.medium.toJson(),
       full: this.full.toJson(),
+    };
+  }
+}
+
+/**
+ * v2 CPU items: max_steps = fixed physics steps per frame at most, substeps = Box2D sub-steps,
+ * peds_every = pedestrians update every n-th frame (with the summed dt).
+ */
+export class TuningQualityGuard {
+  risograph: boolean;
+  castShadow: boolean;
+  surface: boolean;
+  msaa: boolean;
+  dpr3d: number;
+  peds: number;
+  traffic: number;
+  trees: number;
+  maxSteps: number;
+  substeps: number;
+  pedsEvery: number;
+
+  constructor(r: R) {
+    this.risograph = r.b('risograph');
+    this.castShadow = r.b('cast_shadow');
+    this.surface = r.b('surface');
+    this.msaa = r.b('msaa');
+    this.dpr3d = r.d('dpr_3d');
+    this.peds = r.d('peds');
+    this.traffic = r.d('traffic');
+    this.trees = r.d('trees');
+    this.maxSteps = r.i('max_steps');
+    this.substeps = r.i('substeps');
+    this.pedsEvery = r.i('peds_every');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      risograph: this.risograph,
+      cast_shadow: this.castShadow,
+      surface: this.surface,
+      msaa: this.msaa,
+      dpr_3d: this.dpr3d,
+      peds: this.peds,
+      traffic: this.traffic,
+      trees: this.trees,
+      max_steps: this.maxSteps,
+      substeps: this.substeps,
+      peds_every: this.pedsEvery,
     };
   }
 }
@@ -5763,6 +5850,9 @@ export class TuningQualityLow {
   peds: number;
   traffic: number;
   trees: number;
+  maxSteps: number;
+  substeps: number;
+  pedsEvery: number;
 
   constructor(r: R) {
     this.risograph = r.b('risograph');
@@ -5773,6 +5863,9 @@ export class TuningQualityLow {
     this.peds = r.d('peds');
     this.traffic = r.d('traffic');
     this.trees = r.d('trees');
+    this.maxSteps = r.i('max_steps');
+    this.substeps = r.i('substeps');
+    this.pedsEvery = r.i('peds_every');
   }
 
   toJson(): Record<string, unknown> {
@@ -5785,6 +5878,9 @@ export class TuningQualityLow {
       peds: this.peds,
       traffic: this.traffic,
       trees: this.trees,
+      max_steps: this.maxSteps,
+      substeps: this.substeps,
+      peds_every: this.pedsEvery,
     };
   }
 }
@@ -5798,6 +5894,9 @@ export class TuningQualityMedium {
   peds: number;
   traffic: number;
   trees: number;
+  maxSteps: number;
+  substeps: number;
+  pedsEvery: number;
 
   constructor(r: R) {
     this.risograph = r.b('risograph');
@@ -5808,6 +5907,9 @@ export class TuningQualityMedium {
     this.peds = r.d('peds');
     this.traffic = r.d('traffic');
     this.trees = r.d('trees');
+    this.maxSteps = r.i('max_steps');
+    this.substeps = r.i('substeps');
+    this.pedsEvery = r.i('peds_every');
   }
 
   toJson(): Record<string, unknown> {
@@ -5820,6 +5922,9 @@ export class TuningQualityMedium {
       peds: this.peds,
       traffic: this.traffic,
       trees: this.trees,
+      max_steps: this.maxSteps,
+      substeps: this.substeps,
+      peds_every: this.pedsEvery,
     };
   }
 }
@@ -5833,6 +5938,9 @@ export class TuningQualityFull {
   peds: number;
   traffic: number;
   trees: number;
+  maxSteps: number;
+  substeps: number;
+  pedsEvery: number;
 
   constructor(r: R) {
     this.risograph = r.b('risograph');
@@ -5843,6 +5951,9 @@ export class TuningQualityFull {
     this.peds = r.d('peds');
     this.traffic = r.d('traffic');
     this.trees = r.d('trees');
+    this.maxSteps = r.i('max_steps');
+    this.substeps = r.i('substeps');
+    this.pedsEvery = r.i('peds_every');
   }
 
   toJson(): Record<string, unknown> {
@@ -5855,6 +5966,9 @@ export class TuningQualityFull {
       peds: this.peds,
       traffic: this.traffic,
       trees: this.trees,
+      max_steps: this.maxSteps,
+      substeps: this.substeps,
+      peds_every: this.pedsEvery,
     };
   }
 }
