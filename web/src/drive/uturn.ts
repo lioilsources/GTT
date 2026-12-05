@@ -141,7 +141,7 @@ export function uturnStep(c: UturnConfig, s: UturnState, a: UturnAction): UturnS
 
 export class UturnRules implements Rules<UturnState, UturnAction, RulesResult, UturnConfig> {
   readonly id = 'drive';
-  readonly specVersion = 6;
+  readonly specVersion = 7;
   private cfg: UturnConfig | null = null;
 
   get config(): UturnConfig {

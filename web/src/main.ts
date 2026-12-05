@@ -592,7 +592,7 @@ async function main(): Promise<void> {
     // The demo runs on a fixed frame time: the same frame, the same world (specs/bench.md v3).
     const demoStep = demoRuns();
     if (demoStep && demoCtl.manual) demoCtl.pending--;
-    const dt = demoPilot ? (demoStep ? 1 / tuning.drive.stepHz : 0) : Math.min((now - last) / 1000, 0.1);
+    const dt = demoPilot ? (demoStep ? 1 / tuning.drive.stepHz : 0) : Math.min((now - last) / 1000, tuning.drive.maxFrameDtS);
     last = now;
     // Spolu keeps its socket and the own pose (status "hraje …") during minigames too.
     pausedNow = gate.paused;

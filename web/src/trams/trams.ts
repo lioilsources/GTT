@@ -582,6 +582,16 @@ export class Trams {
       c.layer = tr.layer;
       this.v.x = (c.x - ox) / dt;
       this.v.y = (c.y - oy) / dt;
+      const max = this.tuning.traffic.maxBodyMps;
+      if (this.v.x * this.v.x + this.v.y * this.v.y > max * max) {
+        // A jump (specs/trams.md v3): moved directly, no velocity to hand on.
+        this.pos.x = c.x;
+        this.pos.y = c.y;
+        c.body.setTransform(this.pos, c.heading);
+        c.body.setLinearVelocity({ x: 0, y: 0 });
+        c.body.setAngularVelocity(0);
+        continue;
+      }
       c.body.setLinearVelocity(this.v);
       c.body.setAngularVelocity(wrap(c.heading - oh) / dt);
     }

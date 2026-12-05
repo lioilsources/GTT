@@ -286,3 +286,25 @@ describe('road move (specs/flow.md "Přesun na silnici")', () => {
     expect(b.heading).toBe(0);
   });
 });
+
+describe('speed guard (specs/drive.md v7 step 7)', () => {
+  it('a body faster than drive.max_body_mps is cut to it, direction kept', async () => {
+    const d = new DriveWorld(await flowCity(), sedan, tuning);
+    if (d.traffic) d.traffic.solid = false;
+    d.spawn(-150, 0, 0);
+    d.car.body.setLinearVelocity({ x: 199, y: 0 });
+    d.update(1 / tuning.drive.stepHz);
+    const v = d.car.body.getLinearVelocity();
+    expect(Math.hypot(v.x, v.y)).toBeLessThanOrEqual(tuning.drive.maxBodyMps + 1e-6);
+    expect(v.x).toBeGreaterThan(tuning.drive.maxBodyMps * 0.9);
+  });
+
+  it('normal speeds are untouched', async () => {
+    const d = new DriveWorld(await flowCity(), sedan, tuning);
+    if (d.traffic) d.traffic.solid = false;
+    d.spawn(-150, 0, 0);
+    d.car.body.setLinearVelocity({ x: 40, y: 0 });
+    d.update(1 / tuning.drive.stepHz);
+    expect(Math.hypot(d.car.body.getLinearVelocity().x, d.car.body.getLinearVelocity().y)).toBeGreaterThan(39);
+  });
+});
