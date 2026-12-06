@@ -15,3 +15,4 @@
 2026-12-02 | 13:20–15:00 (100 min) | dogfooding L-D8: rádio v autě – 7 stanic generativní elektronické hudby (W AudioWorklet, F izolát + flutter_soloud), specs/radio.md v1, parita F-098 (PR #418, #424, #425 + tento)
 2026-12-02 | 15:05–16:00 (55 min) | dogfooding L-D9: rádio prokládané vtipy podle města (cs/en/ja/ru), namluveno na SPARKu, specs/radiotalk.md, parita F-099 (PR #429–#431 + tento)
 2026-12-04 | 14:20–15:15 (55 min) | vystřelení L: demo záběr ?demo=roadster (specs/bench.md v3, web/scripts/demo.ts, og.png 1200×630), kouřový test v CI, progress --check na main, twitter metadata, audit R10, docs/launch.md (PR #483, #488 + tento)
+2026-12-06 | 04:30–05:10 (40 min) | výkon W: adaptivní kvalita (F-114) a rozpis snímku s přepínači výkonu (F-115) ve webovém klientovi, W upřesnění specs/quality.md a diag.md; L-S9 ověřeno (PR #511, #512 + tento)
