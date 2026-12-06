@@ -44,7 +44,15 @@ export function hillYaml(t: Tuning): string {
   }).join('\n');
 }
 
-export function hillPanel(t: Tuning, label: { title: string; copy: string; copied: string }): { button: HTMLElement; panel: HTMLElement } {
+/**
+ * [extra]: more sections under the sliders (picture quality and "Výkon", specs/diag.md v2);
+ * [onToggle]: the panel opened or closed (it pauses the game while open).
+ */
+export function hillPanel(
+  t: Tuning,
+  label: { title: string; copy: string; copied: string },
+  opts: { extra?: HTMLElement[]; onToggle?: (open: boolean) => void } = {},
+): { button: HTMLElement; panel: HTMLElement } {
   const rows = HILL_KEYS.map((k) => {
     const out = h('span.hill-value', {}, String(k.get(t)));
     const input = h('input', {
@@ -61,7 +69,10 @@ export function hillPanel(t: Tuning, label: { title: string; copy: string; copie
   rows.unshift(h('label.hill-row', {}, h('span', {}, 'surface.enabled'), surface, h('span.hill-value', {})));
   const copy = h('button.round', { type: 'button' }, label.copy);
   copy.onclick = () => void navigator.clipboard?.writeText(hillYaml(t)).then(() => (copy.textContent = label.copied));
-  const panel = h('div.hill-panel', { hidden: true }, ...rows, copy);
-  const button = h('button.round', { type: 'button', title: label.title, onclick: () => (panel.hidden = !panel.hidden) }, label.title);
+  const panel = h('div.hill-panel', { hidden: true }, ...rows, copy, ...(opts.extra ?? []));
+  const button = h('button.round', { type: 'button', title: label.title, onclick: () => {
+    panel.hidden = !panel.hidden;
+    opts.onToggle?.(!panel.hidden);
+  } }, label.title);
   return { button, panel };
 }

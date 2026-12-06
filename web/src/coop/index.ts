@@ -91,6 +91,11 @@ export interface CoopApi {
   settings(host: HTMLElement): () => void;
   /** Ghost cars of this frame (debug, tests). */
   readonly ghosts: readonly GhostCar[];
+  /**
+   * The `coop` switch of specs/diag.md v2: off disconnects and draws nothing, without touching the
+   * Spolu choice of the Settings app; on again reconnects when that choice is on.
+   */
+  setSuspended(off: boolean): void;
   /** S2: a tap on the game canvas (CSS px); true = it opened a peer card (the controls skip it). */
   tap(x: number, y: number): boolean;
   /** S2: people per city and the city of the day for Trips (specs/cities.md v3), or null. */
@@ -139,12 +144,14 @@ export function installCoop(env: CoopEnv): CoopApi {
       allowed: false, client: null, ghosts, social: null, city: null, duo: null, meet: null, cardsSection: () => null,
       firstFrame: () => {}, update: () => {}, pedCars: () => {}, draw: () => {}, intro: () => null, settings: () => () => {},
       tap: () => false, cityCounts: () => Promise.resolve(null), peopleSection: () => null, feedCard: () => null,
+      setSuspended: () => {},
     };
   }
 
   const coopView = new CoopView(view.scene, tuning, env.specs);
   coopView.terrain = env.drive.city.terrain;
   let on = readCoopOn(env.store);
+  let suspended = false;
   let lock: 'pending' | 'held' | 'other' = 'pending';
   let started = false;
   let firstAt = -1;
@@ -228,7 +235,7 @@ export function installCoop(env: CoopEnv): CoopApi {
   }
 
   function maybeStart(): void {
-    if (!client || started || !on || lock !== 'held' || firstAt < 0) return;
+    if (!client || started || !on || suspended || lock !== 'held' || firstAt < 0) return;
     started = true;
     client.start(firstAt);
   }
@@ -270,6 +277,13 @@ export function installCoop(env: CoopEnv): CoopApi {
   let lastLook = '';
   const update = (nowMs: number, dt: number): void => {
     const c = drive.car;
+    if (suspended) {
+      ghosts.length = 0;
+      peerObs.length = 0;
+      if (drive.traffic) drive.traffic.peers = peerObs;
+      coopView.update(ghosts, c.layer);
+      return;
+    }
     if (sims > 0 && !sim && firstAt >= 0) {
       sim = new SimPeers(sims, c.x, c.y, ct.simRadiusM, ct, ct.sendHz);
       sim.tracks.forEach((track, i) => shown.push({
@@ -351,6 +365,7 @@ export function installCoop(env: CoopEnv): CoopApi {
   };
 
   const pedCars = (out: CarPose[]): void => {
+    if (suspended) return;
     const c = drive.car, r2 = ct.pedRangeM * ct.pedRangeM;
     for (const p of shown) {
       const tr = p.track;
@@ -393,6 +408,7 @@ export function installCoop(env: CoopEnv): CoopApi {
 
   const draw = (ctx: CanvasRenderingContext2D, w: number, hgt: number): void => {
     social?.tagRects.clear();
+    if (suspended) return;
     cityS3?.draw(ctx, w, hgt);
     meetS5?.draw(ctx, w, hgt);
     if (shown.length === 0) return;
@@ -519,7 +535,8 @@ export function installCoop(env: CoopEnv): CoopApi {
       on = !on;
       writeCoopOn(env.store, on);
       if (on) {
-        if (started) client.resume(performance.now());
+        // The perf switch (specs/diag.md v2) holds Spolu off; the choice applies when it is on again.
+        if (started && !suspended) client.resume(performance.now());
         else maybeStart();
         if (!counts) fetchCounts();
       } else client.stop();
@@ -572,6 +589,16 @@ export function installCoop(env: CoopEnv): CoopApi {
 
   return {
     allowed, client, ghosts, social, city: cityS3, duo, meet: meetS5,
+    setSuspended(off) {
+      if (off === suspended) return;
+      suspended = off;
+      if (off) {
+        if (client && started) client.stop();
+      } else if (on) {
+        if (client && started) client.resume(performance.now());
+        else maybeStart();
+      }
+    },
     cardsSection: () => meetS5?.section() ?? null,
     tap: (x, y) => social?.tap(x, y) ?? false,
     cityCounts,

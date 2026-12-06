@@ -255,10 +255,14 @@ export class PedestrianWorld {
     return e.kept && e.isGround && !e.bridge && e.length > 0 && this.offset(e) > 0;
   }
 
-  /** Cap on the count (night lowers it). */
+  /** Picture quality share of the cap (specs/quality.md `peds`, rounded down); 1 = as before. */
+  countScale = 1;
+
+  /** Cap on the count (night lowers it, the quality level too). */
   cap(night: boolean): number {
     if (!this.t.enabled) return 0;
-    return night ? Math.round(this.t.maxCount * this.t.nightFactor) : this.t.maxCount;
+    const n = night ? Math.round(this.t.maxCount * this.t.nightFactor) : this.t.maxCount;
+    return this.countScale >= 1 ? n : Math.floor(n * this.countScale);
   }
 
   /** Nearest pedestrian to (x, y) within maxDist, or null (for dialogue and police). */
