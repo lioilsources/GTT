@@ -58,6 +58,18 @@ přesnost kontaktů, scénáře a vektory běží s `drive.substeps`.
 Řádek „Kvalita“: Auto / 2 / 1 / 0. Vynucená úroveň platí do konce běhu a neukládá se; Auto vrátí
 rozhodování. FPS overlay ukazuje u FPS úroveň (`Q2`, `Q1`, `Q0`, s `*` když je vynucená).
 
+## Klient W
+Platí vše výše; rozdíly dané prohlížečem a Babylon.js:
+- Měří se interval `requestAnimationFrame` herní smyčky před ořezem; neměří se v pauze, během minihry
+  (svět nekreslí) ani ve skryté záložce.
+- `msaa`: vyhlazení se volí při vytvoření enginu a za běhu změnit nejde, W ho ignoruje.
+- `dpr_3d`: ve 3D pohledech (`specs/camera.md`) strop poměru pixelů enginu (`setHardwareScalingLevel`);
+  shora se nemění.
+- `substeps`: planck.js sub-kroky nemá; použije se `drive.velocity_iterations × substeps / drive.substeps`
+  (zaokrouhleno, nejméně 1) iterací rychlosti.
+- `cast_shadow`: změna přestaví chunky naráz (jako přepnutí dne a noci).
+- Ladicí panel je panel „Ladění“ s parametrem `?debug`.
+
 ## Hraniční případy
 - Zařízení bez MSAA nebo bez Flutter GPU: `msaa` a `dpr_3d` se ignorují.
 - `dpr_3d` větší než poměr pixelů displeje nic nezvětšuje (bere se menší z obou).
