@@ -977,7 +977,7 @@
   spec: specs/quality.md@2
   lead: flutter
   flutter: done
-  web: todo
+  web: done
 
 - id: F-115
   name: "Rozpis snímku a přepínače výkonu v Ladění (části snímku, kroky fyziky, těla Box2D, zátěž rádia; rádio, Spolu, provoz, chodci, tramvaje, stromy; iPad 6. gen. 50 → 10 fps po pár minutách: stopy pneumatik)"
@@ -985,4 +985,4 @@
   spec: specs/diag.md@2
   lead: flutter
   flutter: done
-  web: todo
+  web: done
