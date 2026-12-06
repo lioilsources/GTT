@@ -116,8 +116,21 @@ Pro půlení příčiny přímo na zařízení má sekce „Výkon“ přepína�
 ## Hraniční případy
 
 - Bez adresáře app support (testy) zůstane chyba jen v paměti.
-- Klient W tuto specifikaci zatím nemá (konzole prohlížeče a jeho profiler stačí).
+- Klient W má jen v2 (rozpis snímku a přepínače, „Klient W“ níže); poslední chybu ne (konzole
+  prohlížeče stačí).
 - Části, které ve snímku neběžely (pauza, 2D v 3D pohledu), mají 0 a jejich průměr klesá.
+
+## Klient W (v2)
+- Čas se měří `performance.now()` (ms) po stejných částech; `box2d` je `world.step` planck.js,
+  kreslení světa Babylonem (`view.render`) je `world3d` ve 3D pohledu a `world2d` shora, `overlays`
+  je 2D vrstva popisků a ovládání.
+- Řádek „UI a raster“ W nemá (prohlížeč `FrameTiming` nedává).
+- Těla: počet těl světa planck.js.
+- Rádio: syntéza v AudioWorkletu měří svůj čas sama a hlásí podíl jednou za sekundu zvuku.
+- Sekce „Výkon“ je v panelu „Ladění“ (`?debug`); otevřený panel pauzuje hru.
+- Přepínače: `localStorage` klíč `metropole:perf_off` (`{"off": [...]}`); parametr adresy
+  `?perf_off=radio,traffic` je obdoba `PERF_OFF` (sjednocení, neukládá se). Rádio vypnuté přepínačem
+  zavře svůj `AudioContext` i s worklet; Spolu se odpojí bez změny volby Spolu v Nastavení.
 
 ## Změny verzí
 - v1: poslední chyba, banner smyčky, `pausedBy`.
