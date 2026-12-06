@@ -254,13 +254,29 @@ export class NatureView {
     return displayHeight(extrusionScale(h, this.env.tuning), this.env.H);
   }
 
+  /**
+   * Share of the tree cap (specs/quality.md `trees`; 0 = the `trees` switch of specs/diag.md v2):
+   * trunks still brake the car, only the drawing changes.
+   */
+  get treeScale(): number {
+    return this.treeScale_;
+  }
+
+  set treeScale(v: number) {
+    if (v === this.treeScale_) return;
+    this.treeScale_ = v;
+    this.treeVersion = -1;
+  }
+
+  private treeScale_ = 1;
+
   private rebuildTrees(px: number, py: number): void {
     const d = this.env.drive;
     this.treeVersion = d.nature.version;
     this.fallenVersion = d.trees.fallenVersion;
     this.treeX = px;
     this.treeY = py;
-    const list = visibleTrees(d.nature, px, py, TREE_DRAW_M, TREE_MAX, (t) => t.size === TREE_S && d.trees.fallen.has(t.key));
+    const list = visibleTrees(d.nature, px, py, TREE_DRAW_M, Math.round(TREE_MAX * this.treeScale_), (t) => t.size === TREE_S && d.trees.fallen.has(t.key));
     this.instances = list.length;
     const bySize: Tree[][] = [[], [], []];
     for (const t of list) bySize[t.size]!.push(t);

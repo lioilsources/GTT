@@ -8,6 +8,10 @@ import { assignParams, demoParams, isDemo, ogMoment } from './demo/demo';
 import { DemoPilot } from './demo/demoPilot';
 import { resolveRoute, routeFile } from './drive/route';
 import { hillPanel } from './drive/hillPanel';
+import { createQuality, Quality, velocityIterations } from './diag/quality';
+import { FrameProfile } from './diag/frameProfile';
+import { parsePerfOff, PerfSwitches } from './diag/perfSwitches';
+import { perfLines, perfOverlayLines, perfPanel } from './diag/perfUi';
 import { BoostHint, boostHintKey, readBoostHint, writeBoostHint } from './drive/boostHint';
 import { readUturnHint, UturnHint, uturnHintKey, writeUturnHint } from './drive/uturnHint';
 import { applyKeys, createScheme, handButton as handButtonRect, SchemeA, SchemeB, SchemeC, type ControlScheme, type ControlSchemeId } from './drive/controls';
@@ -58,7 +62,7 @@ import { ChunkStreamer } from './world/streaming';
 import { MapNatureSource } from './phone/mapNature';
 import { drawNatureLabels } from './render/natureLabels';
 import { treeHitSound } from './render/treeSound';
-import { CAMERA_MODES, cameraGlyph, cameraLabelKey, nextCameraMode, readCameraMode, TwoFingerTap, writeCameraMode, type CameraMode } from './render/chase';
+import { CAMERA_MODES, cameraGlyph, cameraLabelKey, isPerspective, nextCameraMode, readCameraMode, TwoFingerTap, writeCameraMode, type CameraMode } from './render/chase';
 import { registerPhoneApp } from './phone';
 import { h } from './minigames/dom';
 import { AppIconChoice, appIconLinks, appIconSection } from './appicon';
@@ -272,6 +276,11 @@ async function main(): Promise<void> {
     view.carChanged();
   }
   view.setFleet(fleet);
+  // Adaptive picture quality (specs/quality.md) and the perf switches (specs/diag.md v2). The
+  // benchmark and the demo stay at the full level, unmeasured: comparable numbers, the same shot.
+  const quality = auto ? new Quality(tuning.quality, 2) : createQuality(tuning.quality, introStore());
+  const switches = new PerfSwitches(auto ? null : introStore(), parsePerfOff(params.get('perf_off')));
+  const profile = new FrameProfile(tuning.diag.perfEma, tuning.diag.perfWindowS);
   // Car sprites (specs/art.md v2): one atlas set for the player, parked cars, traffic and patrols.
   if (view.sprites) {
     trafficView?.setSprites(view.sprites);
@@ -317,6 +326,7 @@ async function main(): Promise<void> {
   $('btn-night').title = t('dayNight');
   $('btn-night').addEventListener('click', () => {
     night = !night;
+    quality.settle();
     view.setNight(night);
     if (drive.traffic) drive.traffic.night = night;
     tramView?.setNight(night);
@@ -339,6 +349,7 @@ async function main(): Promise<void> {
   };
   const setCamera = (m: CameraMode): void => {
     view.setCameraMode(m);
+    quality.settle();
     writeCameraMode(m);
     cameraLabel();
   };
@@ -393,6 +404,11 @@ async function main(): Promise<void> {
   window.addEventListener('keyup', (e) => keys.delete(e.code));
   window.addEventListener('blur', () => keys.clear());
 
+  /** Pixel ratio of the engine: in 3D views at most the quality level's dpr_3d (specs/quality.md "Klient W"). */
+  const engineDpr = (): number => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    return isPerspective(view.cameraMode) ? Math.min(dpr, quality.current.dpr3d) : dpr;
+  };
   const resize = (): void => {
     size.w = window.innerWidth;
     size.h = window.innerHeight;
@@ -400,7 +416,7 @@ async function main(): Promise<void> {
     overlay.width = Math.round(size.w * dpr);
     overlay.height = Math.round(size.h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    engine.setHardwareScalingLevel(1 / dpr);
+    engine.setHardwareScalingLevel(1 / engineDpr());
     engine.resize();
   };
   resize();
@@ -437,6 +453,7 @@ async function main(): Promise<void> {
       set: (st) => {
         scheme = createScheme(st.scheme, tuning.controls);
         schemeLabel();
+        if (night !== st.night) quality.settle();
         night = st.night;
         view.setNight(night);
         if (drive.traffic) drive.traffic.night = night;
@@ -513,6 +530,29 @@ async function main(): Promise<void> {
     }),
     screen: () => size,
   });
+  // Picture quality and perf switches (specs/quality.md "Úrovně", specs/diag.md v2 "Přepínače výkonu").
+  const applyQuality = (): void => {
+    const q = quality.current;
+    view.setQuality(q);
+    view.nature.treeScale = switches.on('trees') ? q.trees : 0;
+    peds.countScale = q.peds;
+    if (drive.traffic) drive.traffic.densityScale = q.traffic;
+    drive.maxSteps = q.maxSteps;
+    drive.velocityIterations = velocityIterations(tuning.drive.velocityIterations, q.substeps, tuning.drive.substeps);
+    drive.trafficOn = switches.on('traffic');
+    drive.tramsOn = switches.on('trams');
+    if (!switches.on('peds')) peds.clear();
+    radio.setDisabled(!switches.on('radio'));
+    coop.setSuspended(!switches.on('coop'));
+    resize();
+  };
+  quality.listeners.push(applyQuality);
+  switches.listeners.push(applyQuality);
+  applyQuality();
+  // Back from a hidden tab: the first frames are not measured (specs/quality.md "Klid").
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') quality.settle();
+  });
   // Spolu S2 (specs/coop.md v4): name tag taps, people in Trips, the People page, the feed card.
   coopTap = (x, y) => coop.tap(x, y);
   travelPeople.counts = () => coop.cityCounts();
@@ -587,18 +627,33 @@ async function main(): Promise<void> {
   const gate = new PauseGate(overlays);
   let last = performance.now();
   const pedCars: CarPose[] = [];
+  // specs/quality.md v2 `peds_every`: pedestrians every n-th frame with the summed dt.
+  let pedsFrame = 0, pedsDt = 0;
+  /** The frame being closed was a world frame (not paused, no minigame): it goes into the breakdown. */
+  let profiled = false;
   engine.runRenderLoop(() => {
     const now = performance.now();
+    const rawDt = (now - last) / 1000;
     // The demo runs on a fixed frame time: the same frame, the same world (specs/bench.md v3).
     const demoStep = demoRuns();
     if (demoStep && demoCtl.manual) demoCtl.pending--;
-    const dt = demoPilot ? (demoStep ? 1 / tuning.drive.stepHz : 0) : Math.min((now - last) / 1000, tuning.drive.maxFrameDtS);
+    const dt = demoPilot ? (demoStep ? 1 / tuning.drive.stepHz : 0) : Math.min(rawDt, tuning.drive.maxFrameDtS);
     last = now;
+    // The frame that ended now (with its render) goes into the breakdown with the real dt (specs/diag.md v2).
+    if (profiled) profile.endFrame(rawDt, drive.stats.steps, quality.current.substeps);
+    else profile.discard();
+    profiled = false;
+    const measuring = !gate.paused && !loop.busy && !document.hidden && !auto;
+    quality.frame(rawDt, measuring);
+    let pt0 = profile.now();
     // Spolu keeps its socket and the own pose (status "hraje …") during minigames too.
     pausedNow = gate.paused;
     coop.update(now, dt);
+    pt0 = profile.lap('coop', pt0);
     radio.update(dt);
+    pt0 = profile.lap('hooks', pt0);
     if (loop.busy) return; // minigame up: the world neither steps nor renders (DUALSTACK 6.5)
+    profiled = !gate.paused;
     if (firstFrameMs === 0) firstFrameMs = now;
     // The first frame is on screen from the previous iteration on: only now Spolu may connect.
     else coop.firstFrame(now);
@@ -617,9 +672,19 @@ async function main(): Promise<void> {
       // Sprint countdown: the car stands on the start line.
       sprint.brake();
     }
+    pt0 = profile.lap('input', pt0);
     // Ticks with the game clock; the grip multiplier goes into this frame's drive step.
     weather.update(stepDt, dt);
+    pt0 = profile.lap('hooks', pt0);
     drive.update(stepDt);
+    {
+      const st = drive.stats;
+      profile.add('box2d', st.box2dMs);
+      profile.add('traffic', st.trafficMs);
+      profile.add('trams', st.tramsMs);
+      profile.add('drive', Math.max(0, st.totalMs - st.box2dMs - st.trafficMs - st.tramsMs));
+      pt0 = profile.now();
+    }
     uturnHud.update(dt);
     if (!auto) {
       const ev = boostHint.step(stepDt, drive.car.speed, drive.input.boost);
@@ -632,31 +697,48 @@ async function main(): Promise<void> {
     }
     // Test drive countdown in game time (specs/testdrive.md "Odpočet").
     carsHud.tick(stepDt);
+    pt0 = profile.lap('hooks', pt0);
     police.update(stepDt, dt);
+    pt0 = profile.lap('police', pt0);
     phone.update(dt);
     taxi.update(stepDt);
     drift.update(stepDt);
     sprint.update(stepDt);
     booths.update(stepDt, dt);
     shops.update(stepDt, dt);
+    pt0 = profile.lap('hooks', pt0);
     const c = drive.car;
     // The Camera glides the rig to its framing view and back (specs/photo.md); otherwise it follows.
     const framing = photo.camera(dt);
     // The framing view is a map from above: the chase camera waits until it ends.
     view.chaseSuspended = framing;
     if (!framing) view.rig.follow(c.x, c.y, c.heading, c.speed, dt, tuning, c.forwardSpeed < -0.5);
+    // dpr_3d follows the drawn view (specs/quality.md "Klient W").
+    if (engine.getHardwareScalingLevel() !== 1 / engineDpr()) resize();
+    pt0 = profile.lap('camera', pt0);
     streamer.update(c.x, c.y, c.heading, now);
-    // Pedestrians dodge the player and peer ghosts (specs/pedestrians.md v2).
-    pedCars.length = 0;
-    pedCars.push(carPose(c));
-    coop.pedCars(pedCars);
-    peds.update(stepDt, pedCars, view.rig.visibleRadius(size.w, size.h, tuning), night);
+    pt0 = profile.lap('stream', pt0);
+    if (switches.on('peds')) {
+      pedsDt += stepDt;
+      if (++pedsFrame >= quality.current.pedsEvery) {
+        pedsFrame = 0;
+        // Pedestrians dodge the player and peer ghosts (specs/pedestrians.md v2).
+        pedCars.length = 0;
+        pedCars.push(carPose(c));
+        coop.pedCars(pedCars);
+        peds.update(pedsDt, pedCars, view.rig.visibleRadius(size.w, size.h, tuning), night);
+        pedsDt = 0;
+      }
+    }
     pedView.update(peds);
+    pt0 = profile.lap('peds', pt0);
     trafficView?.update(view.rig.x, view.rig.y, view.rig.visibleRadius(size.w, size.h, tuning), c.layer);
     tramView?.update(c.layer);
     shipView?.update(drive.time, c.x, c.y, view.chase, city.terrain.enabled, c.layer);
     view.render();
+    pt0 = profile.lap(view.chase ? 'world3d' : 'world2d', pt0);
     drawOverlay();
+    pt0 = profile.lap('overlays', pt0);
     // Frame-by-frame demo: the asked frames are stepped and drawn (or the shot is over).
     if (demoCtl.settled && (demoCtl.pending <= 0 || !demoRuns())) {
       const settled = demoCtl.settled;
@@ -667,9 +749,11 @@ async function main(): Promise<void> {
 
     frameTimes.push(dt * 1000);
     if (frameTimes.length > 600) frameTimes.shift();
+    // The FPS overlay shows the real frame time, not the cut one (specs/diag.md v2); the demo its fixed one.
+    const shownDt = demoPilot ? dt : rawDt;
     perf.frames++;
-    perf.acc += dt;
-    perf.worstAcc = Math.max(perf.worstAcc, dt * 1000);
+    perf.acc += shownDt;
+    perf.worstAcc = Math.max(perf.worstAcc, shownDt * 1000);
     if (perf.acc >= 0.5) {
       perf.fps = perf.frames / perf.acc;
       perf.frameMs = (perf.acc * 1000) / perf.frames;
@@ -679,10 +763,12 @@ async function main(): Promise<void> {
       perf.worstAcc = 0;
     }
     if (pilot) benchFrame(now, dt);
+    pt0 = profile.lap('hooks', pt0);
     perf.hudTimer += dt;
     if (perf.hudTimer >= 0.1) {
       perf.hudTimer = 0;
       hud();
+      profile.lap('hud', pt0);
     }
   });
 
@@ -713,7 +799,9 @@ async function main(): Promise<void> {
     // Stuck count of the last 10 minutes of driving (specs/flow.md "Měření zaseknutí").
     const stuck = flow.stuckLine();
     perfEl.textContent =
-      `${perf.fps.toFixed(0)} fps  ${perf.frameMs.toFixed(1)} ms  max ${perf.worst.toFixed(0)}\n` +
+      `${perf.fps.toFixed(0)} fps  ${perf.frameMs.toFixed(1)} ms  max ${perf.worst.toFixed(0)}  ${quality.label}\n` +
+      // Most expensive parts and `kroky · těla` (specs/diag.md v2).
+      `${perfOverlayLines(t, profile, tuning.diag.perfTop, drive.world.getBodyCount()).join('\n')}\n` +
       `draw ${s.drawCalls}  tri ${(s.triangles / 1000).toFixed(0)}k\n` +
       `chunks ${s.chunks}  cars ${drive.traffic?.cars.length ?? 0}  trams ${drive.trams?.trams.length ?? 0}  ${engine.isWebGPU ? 'WebGPU' : 'WebGL2'}  ${scheme.id.toUpperCase()}\n` +
       stuck.text;
@@ -905,7 +993,27 @@ async function main(): Promise<void> {
 
   if (params.has('debug')) {
     // Hill tuning (specs/bench.md v2 "Ladění kopců"): live sliders over the client-side keys.
-    const hp = hillPanel(tuning, { title: t('debugPanel'), copy: t('copyYaml'), copied: t('copied') });
+    // Picture quality and "Výkon" (specs/quality.md "Ladicí panel", specs/diag.md v2); the open panel pauses the game.
+    profile.radioLoad = radio.load;
+    const pp = perfPanel({
+      t, quality, switches,
+      lines: () => {
+        profile.radioLoad = radio.load;
+        return perfLines(t, quality.label, profile, drive.world.getBodyCount(), {
+          cars: drive.traffic?.cars.length ?? 0, peds: peds.peds.length, trams: drive.trams?.items.length ?? 0,
+          parked: fleet.parked.length, chunks: view.stats.chunks, skids: drive.skids.length / 4, trail: drive.flow.trail.length,
+        });
+      },
+    });
+    let releaseDebug: (() => void) | null = null;
+    const hp = hillPanel(tuning, { title: t('debugPanel'), copy: t('copyYaml'), copied: t('copied') }, {
+      extra: [pp.el],
+      onToggle: (open) => {
+        releaseDebug?.();
+        releaseDebug = open ? overlays.open('debug') : null;
+        if (open) pp.refresh();
+      },
+    });
     $('buttons').append(hp.button);
     document.body.append(hp.panel);
   }
@@ -927,7 +1035,7 @@ async function main(): Promise<void> {
   }
   if (import.meta.env.DEV || params.has('debug')) {
     (window as unknown as Record<string, unknown>)['metro'] = {
-      engine, view, drive, fleet, city, tuning, frameTimes, pilot, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView,
+      engine, view, drive, fleet, city, tuning, frameTimes, pilot, quality, switches, profile, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView,
       timing: () => ({ firstFrameMs, loadMs }),
       setCamera,
       appIcon,

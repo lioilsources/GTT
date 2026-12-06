@@ -164,8 +164,13 @@ async function runProfile(browser: Browser, base: string, p: Profile): Promise<R
     if (await go.isVisible().catch(() => false)) await go.tap();
     check(!(await page.locator('.intro').isVisible().catch(() => false)), 'intro card did not close');
 
-    // 3. Drive by touch: thumb up (boost), held.
+    // 3. Drive by touch: thumb up (boost), held. The CI GPU is a software renderer at a few fps: the
+    // adaptive quality (specs/quality.md) would drop to Q0! and slow the world down by design, so the
+    // smoke checks the controls at the full level (the debug panel's forced Q2).
     step('drive');
+    await page.evaluate(() => {
+      (window as unknown as { metro: { quality: { forced: number | null } } }).metro.quality.forced = 2;
+    });
     const a = await carPos(page);
     await drag(cdp, p.width / 2, p.height * 0.7, -s.dragPx, s.driveS * 1000);
     const b = await carPos(page);

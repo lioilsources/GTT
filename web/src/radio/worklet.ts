@@ -25,6 +25,9 @@ declare class AudioWorkletProcessor {
 class RadioProcessor extends AudioWorkletProcessor {
   private synth: RadioSynth | null = null;
   private songs = 0;
+  /** Synthesis time against the sound made (specs/diag.md v2 "Klient W"): one report per second of sound. */
+  private busyMs = 0;
+  private soundS = 0;
 
   constructor() {
     super();
@@ -43,7 +46,15 @@ class RadioProcessor extends AudioWorkletProcessor {
     const l = o?.[0];
     if (!l || !this.synth) return true;
     const r = o[1] ?? new Float32Array(l.length);
+    const t0 = Date.now();
     this.synth.render(l, r, l.length);
+    this.busyMs += Date.now() - t0;
+    this.soundS += l.length / sampleRate;
+    if (this.soundS >= 1) {
+      this.port.postMessage({ type: 'load', value: this.busyMs / 1000 / this.soundS });
+      this.busyMs = 0;
+      this.soundS = 0;
+    }
     // A new song started: the main thread decides on a host break (specs/radiotalk.md).
     if (this.synth.songs !== this.songs) {
       this.songs = this.synth.songs;

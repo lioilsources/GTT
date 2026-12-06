@@ -431,14 +431,58 @@ export class DriveWorld {
     if (this.props.delete(key)) this.propsVersion++;
   }
 
+  /**
+   * Fixed steps one frame may run at most (specs/drive.md v7: 6; specs/quality.md v2 lowers it on a
+   * weak device). The rest of the frame's dt is dropped: the world slows down instead.
+   */
+  maxSteps = 6;
+  /** planck.js velocity iterations; null = drive.velocity_iterations (specs/quality.md "Klient W"). */
+  velocityIterations: number | null = null;
+
+  /** Runtime switches of specs/diag.md v2 "Přepínače výkonu": off = no cars (trams), none spawn. */
+  get trafficOn(): boolean {
+    return this.trafficOn_;
+  }
+
+  set trafficOn(v: boolean) {
+    if (v === this.trafficOn_) return;
+    this.trafficOn_ = v;
+    if (!v) this.traffic?.reset();
+  }
+
+  private trafficOn_ = true;
+
+  get tramsOn(): boolean {
+    return this.tramsOn_;
+  }
+
+  set tramsOn(v: boolean) {
+    if (v === this.tramsOn_) return;
+    this.tramsOn_ = v;
+    if (!v) this.trams?.reset();
+  }
+
+  private tramsOn_ = true;
+
+  /** Time of the last update by part, ms (specs/diag.md v2 "Rozpis snímku"). */
+  readonly stats = { steps: 0, totalMs: 0, box2dMs: 0, trafficMs: 0, tramsMs: 0 };
+
   /** Advances with a fixed step (drive.step_hz). */
   update(dt: number): void {
+    const st = this.stats;
+    const t0 = performance.now();
+    st.steps = 0;
+    st.box2dMs = 0;
+    st.trafficMs = 0;
+    st.tramsMs = 0;
     const step = 1 / this.tuning.drive.stepHz;
-    this.acc = Math.min(this.acc + dt, step * 6);
+    this.acc = Math.min(this.acc + dt, step * this.maxSteps);
     while (this.acc >= step) {
       this.acc -= step;
       this.fixedStep(step);
+      st.steps++;
     }
+    st.totalMs = performance.now() - t0;
   }
 
   private fixedStep(step: number): void {
@@ -471,12 +515,19 @@ export class DriveWorld {
       this.surface = car.layer === 0 && !this.nature.empty ? this.nature.surfaceAt(car.x, car.y) : 'asphalt';
       this.slopeStep(surfaceEffect(this.surface, this.tuning));
     }
-    this.traffic?.preStep(step, this.car);
-    this.trams?.preStep(step, this.car);
+    const st = this.stats;
+    let t = performance.now();
+    if (this.trafficOn_) this.traffic?.preStep(step, this.car);
+    let t2 = performance.now();
+    st.trafficMs += t2 - t;
+    if (this.tramsOn_) this.trams?.preStep(step, this.car);
+    t = performance.now();
+    st.tramsMs += t - t2;
     const pv = this.car.body.getLinearVelocity();
     this.preVx = pv.x;
     this.preVy = pv.y;
-    this.world.step(step, d.velocityIterations, d.positionIterations);
+    this.world.step(step, this.velocityIterations ?? d.velocityIterations, d.positionIterations);
+    st.box2dMs += performance.now() - t;
     if (air) {
       this.car.body.setAngularVelocity(0);
       // The edge is still tracked (rails, ride surface) but the car keeps its layer (specs/hop.md v2).
@@ -493,8 +544,12 @@ export class DriveWorld {
     } else {
       this.jumpStep(step);
     }
-    this.traffic?.postStep(this.car);
-    this.trams?.postStep(this.car);
+    t = performance.now();
+    if (this.trafficOn_) this.traffic?.postStep(this.car);
+    t2 = performance.now();
+    st.trafficMs += t2 - t;
+    if (this.tramsOn_) this.trams?.postStep(this.car);
+    st.tramsMs += performance.now() - t2;
     const rail = this.car.layer !== 0 ? this.rails() : null;
     if (sinking) {
       this.car.body.setAngularVelocity(0);

@@ -483,7 +483,7 @@ export class WorldView {
    * occlusion stays as without the effect). Off: one camera renders everything, as before.
    */
   private applyRisograph(): void {
-    const on = risographOn(this.tuning.style, this.city.id, this.palette.night);
+    const on = this.allow.risograph && risographOn(this.tuning.style, this.city.id, this.palette.night);
     if (on === (this.riso !== null)) return;
     const scene = this.scene, cam = this.camera;
     if (!on) {
@@ -601,10 +601,27 @@ export class WorldView {
   /** Surface uniforms of this frame: night, 3D eye (fade), tunnel; read from tuning each frame (debug panel). */
   private surfaceFrame(): ReturnType<typeof surfaceUniforms> {
     const e = this.chaseOn ? this.pose?.eye : undefined;
-    return surfaceUniforms(this.tuning.surface, {
+    const u = surfaceUniforms(this.tuning.surface, {
       cityId: this.city.id, night: this.palette.night, maps: this.surfaceLoaded,
       eye: e ? [e.x, e.z, e.y] : null, tunnel: this.inTunnel,
     });
+    // Picture quality without surfaces (specs/quality.md): not drawn, the meshes stay.
+    if (!this.allow.surface) u.k = [0, 0, 0];
+    return u;
+  }
+
+  /** What the picture quality level allows (specs/quality.md); all true = as before. */
+  private allow = { risograph: true, castShadow: true, surface: true };
+
+  /**
+   * Applies a quality level: the risograph at once, surfaces from the next frame, cast shadows by
+   * rebuilding the chunks (specs/quality.md "Klient W").
+   */
+  setQuality(q: { risograph: boolean; castShadow: boolean; surface: boolean }): void {
+    const shadows = q.castShadow !== this.allow.castShadow;
+    this.allow = { risograph: q.risograph, castShadow: q.castShadow, surface: q.surface };
+    this.applyRisograph();
+    if (shadows) this.setNight(this.palette.night);
   }
 
   setWet(f: number): void {
@@ -686,7 +703,7 @@ export class WorldView {
     const zAt = relief && own
       ? (x: number, y: number): number => this.city.terrain.terrainAt(x, y) ?? meshHeight(own, (x - c.x * this.city.chunkM) / step, (y - c.y * this.city.chunkM) / step)
       : null;
-    const castShadows = cityFlag(this.tuning.style.castShadow, this.city.id, this.palette.night);
+    const castShadows = this.allow.castShadow && cityFlag(this.tuning.style.castShadow, this.city.id, this.palette.night);
     if (castShadows) castShadowTris(kept, this.palette, this.tuning, sh, zAt);
     const replaced = new Map<number, { buildings: Mesh | null; shadows: Mesh | null }>();
     for (const [i, set] of replacedSets) {
@@ -730,7 +747,7 @@ export class WorldView {
       const sh = new Tris();
       const pal = this.palette;
       const sl = Math.hypot(pal.sunX, pal.sunY);
-      if (pal.castShadow && sl > 1e-6 && cityFlag(this.tuning.style.castShadow, this.city.id, pal.night)) {
+      if (pal.castShadow && sl > 1e-6 && this.allow.castShadow && cityFlag(this.tuning.style.castShadow, this.city.id, pal.night)) {
         const zAt = this.relief ? (x: number, y: number): number => this.city.terrain.terrainAt(x, y) ?? 0 : null;
         for (const b of planBuildings(m, this.relief)) {
           buildingShadow(b, shadowLength(b.height, this.tuning), -pal.sunX / sl, -pal.sunY / sl, Z.castShadow + (zAt ? DRAPE_LIFT + 0.3 : 0), pal.castShadow, sh, zAt);

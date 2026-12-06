@@ -1515,3 +1515,40 @@ body {
 .okey-buttons {
   flex-wrap: wrap;
 }
+
+/* ---------- picture quality and the frame breakdown in Ladění (specs/quality.md, specs/diag.md v2) */
+.perf-section {
+  margin-top: var(--space-md);
+}
+.perf-head {
+  margin: var(--space-md) 0 4px;
+  color: var(--color-ui-text-muted);
+  font-size: var(--font-panel);
+}
+.perf-lines {
+  margin: 0;
+  color: var(--color-ui-text-muted);
+  font-size: var(--font-faint);
+  white-space: pre-wrap;
+}
+.perf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hill-panel .perf-chips button {
+  width: auto;
+  margin-top: 0;
+}
+.perf-chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-button);
+  border: 1px solid var(--color-ui-text-muted);
+  background: transparent;
+  color: var(--color-ui-text-muted);
+  font-size: var(--font-faint);
+}
+.perf-chip.on {
+  background: var(--color-ui-text-muted);
+  color: var(--color-ui-sheet);
+}

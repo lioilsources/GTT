@@ -39,6 +39,13 @@ export interface RadioFeature {
   readonly prefs: RadioPrefs;
   /** The output mode now applied (tests, debug). */
   readonly output: RadioOutput | 'off';
+  /**
+   * The `radio` switch of specs/diag.md v2: off stops the radio and closes its AudioContext with
+   * the worklet; on again it starts with the next gesture (the panel tap is one).
+   */
+  setDisabled(off: boolean): void;
+  /** Share of one core the synthesis takes (0..1), null when it does not run. */
+  readonly load: number | null;
 }
 
 const NOTE_SVG =
@@ -65,6 +72,8 @@ export function installRadio(env: RadioEnv): RadioFeature {
   const supported = radioSupported() && tuning.enabled;
 
   let ctx: AudioContext | null = null;
+  let disabled = false;
+  let load: number | null = null;
   let node: AudioWorkletNode | null = null;
   let tuned = -1;
   let applied: RadioOutput | 'off' | null = null;
@@ -149,7 +158,7 @@ export function installRadio(env: RadioEnv): RadioFeature {
 
   /** Creates or resumes the audio graph; call only from a user gesture. */
   const ensureAudio = (): void => {
-    if (!supported) return;
+    if (!supported || disabled) return;
     if (ctx) {
       if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
       return;
@@ -165,8 +174,9 @@ export function installRadio(env: RadioEnv): RadioFeature {
       .then(() => {
         node = new AudioWorkletNode(c, 'metropole-radio', { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2] });
         node.connect(c.destination);
-        node.port.onmessage = (e: MessageEvent<{ type: string }>) => {
+        node.port.onmessage = (e: MessageEvent<{ type: string; value?: number }>) => {
           if (e.data.type === 'song') onSong();
+          else if (e.data.type === 'load') load = e.data.value ?? null;
         };
         post({ type: 'init', stations, mix: radioMix(tuning), seed: (Math.random() * 0x100000000) >>> 0 });
         tuned = -1;
@@ -180,7 +190,7 @@ export function installRadio(env: RadioEnv): RadioFeature {
   };
 
   const mode = (): RadioOutput | 'off' =>
-    prefs.on ? radioOutput(env.overlays.kinds, env.phoneApp(), typeof document !== 'undefined' && document.hidden) : 'off';
+    prefs.on && !disabled ? radioOutput(env.overlays.kinds, env.phoneApp(), typeof document !== 'undefined' && document.hidden) : 'off';
 
   /** Sends what changed: the station, run / stop, the volume ([fadeS] = a ramp for host breaks). */
   function apply(fadeS = 0): void {
@@ -297,6 +307,29 @@ export function installRadio(env: RadioEnv): RadioFeature {
     },
     get output() {
       return mode();
+    },
+    get load() {
+      const m = mode();
+      return node && (m === 'play' || m === 'duck') ? load : null;
+    },
+    setDisabled(off) {
+      if (off === disabled) return;
+      disabled = off;
+      if (off) {
+        apply();
+        if (talking) stopTalk();
+        const c = ctx;
+        node?.disconnect();
+        node = null;
+        ctx = null;
+        load = null;
+        tuned = -1;
+        applied = null;
+        appliedVolume = -1;
+        if (c) void c.close().catch(() => {});
+      } else if (prefs.on) {
+        ensureAudio();
+      }
     },
   };
 }
