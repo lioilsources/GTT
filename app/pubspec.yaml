@@ -88,14 +88,26 @@ dependencies:
     path: ../packages/mg_balik
   mg_dondurma:
     path: ../packages/mg_dondurma
+  mg_futevolei:
+    path: ../packages/mg_futevolei
+  mg_pipa:
+    path: ../packages/mg_pipa
   mg_okey:
     path: ../packages/mg_okey
   mg_daruma:
     path: ../packages/mg_daruma
   mg_kendama:
     path: ../packages/mg_kendama
+  mg_dragonboat:
+    path: ../packages/mg_dragonboat
   mg_shogi:
     path: ../packages/mg_shogi
+  mg_botao:
+    path: ../packages/mg_botao
+  mg_mahjong:
+    path: ../packages/mg_mahjong
+  mg_xiangqi:
+    path: ../packages/mg_xiangqi
   mg_kulecnik:
     path: ../packages/mg_kulecnik
   mg_bowling:

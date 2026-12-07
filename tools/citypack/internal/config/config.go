@@ -37,19 +37,31 @@ type City struct {
 	// content/cities/<id>/dem/*.asc, `terrain_tiles` AWS Terrain Tiles. Empty = no elevation.
 	ElevationSources     []string `yaml:"elevation_sources"`
 	ElevationIsBareEarth *bool    `yaml:"elevation_is_bare_earth"`
+	// TerrainExaggeration overrides tuning terrain.exaggeration for this city (0 = tuning); the
+	// manifest carries the value, so clients need nothing (Hong Kong: 550 m hills, specs/terrain.md).
+	TerrainExaggeration float64 `yaml:"terrain_exaggeration"`
 	// Nature (specs/nature.md).
 	TreeInventory    *TreeInventory    `yaml:"tree_inventory"`
 	WaterClassByName map[string]string `yaml:"water_class_by_name"`
 	// SeaFromLand: the open sea is the area minus Overture's coastline land polygons (land/islet),
 	// for cities whose straits and seas are not water polygons (Istanbul: Bosphorus, Golden Horn,
 	// Marmara are only labels, `physical`). Sea pieces take the name of the nearest named feature.
-	SeaFromLand bool               `yaml:"sea_from_land"`
+	SeaFromLand bool `yaml:"sea_from_land"`
+	// WaterLabels name sea or bay water that has no label nearby in the fetched data (Rio: the
+	// Atlantic off Copacabana and Ipanema; Overture's label lies far offshore, outside the bbox).
+	WaterLabels []WaterLabel       `yaml:"water_labels"`
 	WaterLevelM map[string]float64 `yaml:"water_level_m"` // real water level by name, over the bank estimate (tidal rivers in a surface model)
 	// ValidateTerrain loosens validate's terrain tolerances (tuning.yaml terrain.pipeline) for this
 	// city only; a value below the tuning one is ignored (Istanbul's steep lanes, docs/citypack.md).
 	ValidateTerrain *ValidateTerrain `yaml:"validate_terrain"`
 	Dir             string           `yaml:"-"`
 	AreaRing        [][2]float64     `yaml:"-"` // lon, lat
+}
+
+// WaterLabel is a hand-placed name point for unnamed sea pieces (nature step, like a `physical` bay label).
+type WaterLabel struct {
+	Name   string `yaml:"name"`
+	LatLon `yaml:",inline"`
 }
 
 // TreeInventory is a city tree census read as CSV (specs/nature.md, trees step 1).
@@ -59,6 +71,9 @@ type ValidateTerrain struct {
 	RoadStripShare float64 `yaml:"road_strip_share"`
 	RoadStripMaxM  float64 `yaml:"road_strip_max_m"`
 	TrenchShare    float64 `yaml:"trench_share"`
+	// LowDeckSamples: bridge samples allowed under terrain.pipeline.bridge_min_clear_m over a road
+	// (Hong Kong: Overture stacks Mid-Levels flyovers and their slip roads at one level).
+	LowDeckSamples int `yaml:"low_deck_samples"`
 }
 
 type TreeInventory struct {

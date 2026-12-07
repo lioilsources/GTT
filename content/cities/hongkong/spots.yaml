@@ -1,0 +1,66 @@
+# Curated Hong Kong spots (same rules as nyc/spots.yaml). City-only catalog games of other cities
+# are not used; kviz has no Hong Kong bank yet. Hong Kong's own games come with their PRs.
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+spots:
+  - {id: statue_square, kind: plaza, name: Statue Square, lat: 22.28080, lon: 114.15950}
+  - {id: hong_kong_park_gate, kind: park, name: Hong Kong Park, lat: 22.27760, lon: 114.16120}
+  - {id: victoria_park_lawn, kind: park, name: Victoria Park, lat: 22.28250, lon: 114.18900}
+  - {id: kowloon_park_gate, kind: park, name: Kowloon Park, lat: 22.29980, lon: 114.17050}
+  # Minigames (9.5): each on a fitting place
+  - {id: wanchai_matches, kind: bar, name: Bar Lockhart Lantern, lat: 22.27900, lon: 114.17150, minigame: sirky}
+  - {id: soho_cards, kind: bar, name: Elgin Corner Bar, lat: 22.28250, lon: 114.15250, minigame: oko}
+  - {id: victoria_draughts, kind: park, name: Victoria Park Benches, lat: 22.28150, lon: 114.18800, minigame: dama}
+  - {id: kowloon_mill, kind: park, name: Kowloon Park Pavilion, lat: 22.30100, lon: 114.16950, minigame: mlyn}
+  - {id: sheung_wan_dice, kind: cafe, name: Cha Chaan Teng Wing Lok, lat: 22.28550, lon: 114.15100, minigame: desetitisic}
+  - {id: wanchai_darts, kind: bar, name: Harbour Road Darts Club, lat: 22.27850, lon: 114.17300, minigame: sipky}
+  - {id: temple_street_shooting, kind: stand, name: Temple Street Shooting Booth, lat: 22.30800, lon: 114.17000, minigame: strelnice}
+  - {id: mongkok_hockey, kind: cafe, name: Mong Kok Arcade, lat: 22.31750, lon: 114.17000, minigame: hokej}
+  - {id: causeway_cards, kind: cafe, name: Cha Chaan Teng Causeway, lat: 22.28000, lon: 114.18400, minigame: prsi}
+  - {id: jordan_billiards, kind: bar, name: Jordan Billiards Hall, lat: 22.30500, lon: 114.17150, minigame: kulecnik}
+  - {id: central_taxi, kind: stand, name: Central Pier Taxi Rank, lat: 22.28600, lon: 114.16000, minigame: taxi}
+  - {id: wanchai_drift, kind: pier, name: Wan Chai Harbourfront Event Space, lat: 22.28380, lon: 114.17800, minigame: drift}
+  - {id: harcourt_start, kind: plaza, name: Harcourt Road, lat: 22.27950, lon: 114.16600, minigame: sprint}
+  - {id: yaumatei_reversi, kind: cafe, name: Yau Ma Tei Tea Hall, lat: 22.31100, lon: 114.17100, minigame: reversi}
+  - {id: causeway_dragonboat, kind: pier, name: Causeway Bay Typhoon Shelter, lat: 22.28380, lon: 114.18450, minigame: dragonboat}
+  - {id: wanchai_mahjong, kind: cafe, name: Mahjong Parlour Spring Garden, lat: 22.27680, lon: 114.17280, minigame: mahjong}
+  - {id: victoria_xiangqi, kind: park, name: Victoria Park Chess Tables, lat: 22.28180, lon: 114.18950, minigame: xiangqi}
+  # Player garage (specs/cars.md)
+  - {id: wanchai_garage, kind: garage, name: Wan Chai Car Park, lat: 22.27700, lon: 114.17500}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_sheung_wan, kind: booth, name: Phone booth Sheung Wan, lat: 22.28600, lon: 114.15200}
+  - {id: booth_tsim_sha_tsui, kind: booth, name: Phone booth Tsim Sha Tsui, lat: 22.29750, lon: 114.17200}
+  # Subway entrances (specs/travel.md): no official logos, line as a label only
+  - {id: subway_sheung_wan, kind: subway, name: Sheung Wan, lat: 22.28660, lon: 114.15200}
+  - {id: subway_central, kind: subway, name: Central, lat: 22.28190, lon: 114.15800}
+  - {id: subway_admiralty, kind: subway, name: Admiralty, lat: 22.27900, lon: 114.16500}
+  - {id: subway_wan_chai, kind: subway, name: Wan Chai, lat: 22.27750, lon: 114.17300}
+  - {id: subway_causeway_bay, kind: subway, name: Causeway Bay, lat: 22.28030, lon: 114.18380}
+  - {id: subway_tin_hau, kind: subway, name: Tin Hau, lat: 22.28230, lon: 114.19180}
+  - {id: subway_tsim_sha_tsui, kind: subway, name: Tsim Sha Tsui, lat: 22.29750, lon: 114.17220}
+  - {id: subway_jordan, kind: subway, name: Jordan, lat: 22.30490, lon: 114.17170}
+  - {id: subway_yau_ma_tei, kind: subway, name: Yau Ma Tei, lat: 22.31280, lon: 114.17060}
+  - {id: subway_mong_kok, kind: subway, name: Mong Kok, lat: 22.31930, lon: 114.16940}
+  - {id: subway_prince_edward, kind: subway, name: Prince Edward, lat: 22.32450, lon: 114.16830}
+  - {id: subway_hung_hom, kind: subway, name: Hung Hom, lat: 22.30300, lon: 114.18150}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_peak_skyline, kind: photo, name: The harbour skyline from the Peak, lat: 22.27160, lon: 114.14900, look: {lat: 22.27900, lon: 114.15600}, subject_m: 400}
+  - {id: photo_harbour_tst, kind: photo, name: The island skyline from Tsim Sha Tsui, lat: 22.29300, lon: 114.17200, look: {lat: 22.28500, lon: 114.16900}, subject_m: 300}
+  - {id: photo_tram_des_voeux, kind: photo, name: Trams on Des Voeux Road, lat: 22.28400, lon: 114.15500, look: {lat: 22.28350, lon: 114.15750}, subject_m: 40}
+  - {id: photo_escalator_lanes, kind: photo, name: Lanes along the Mid-Levels Escalator, lat: 22.28150, lon: 114.15300, look: {lat: 22.28050, lon: 114.15250}, subject_m: 40}
+  - {id: photo_neon_nathan, kind: photo, name: Neon over Nathan Road, lat: 22.30450, lon: 114.17180, look: {lat: 22.30750, lon: 114.17120}, subject_m: 80}
+  - {id: photo_wan_chai_market, kind: photo, name: Wan Chai street market, lat: 22.27550, lon: 114.17170, look: {lat: 22.27480, lon: 114.17180}, subject_m: 30}
+  - {id: photo_flower_market, kind: photo, name: Flower Market Road, lat: 22.32450, lon: 114.17150, look: {lat: 22.32480, lon: 114.17220}, subject_m: 40}
+  - {id: photo_bird_garden, kind: photo, name: The bird garden, lat: 22.32520, lon: 114.17300, look: {lat: 22.32560, lon: 114.17360}, subject_m: 30}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_dim_sum_central, kind: food, name: Dim Sum Hall Wellington, lat: 22.28300, lon: 114.15450}
+  - {id: food_egg_waffle_mongkok, kind: food, name: Egg Waffle Stall, lat: 22.31800, lon: 114.17050}
+  - {id: food_fish_balls_jordan, kind: food, name: Fish Ball Cart Jordan, lat: 22.30650, lon: 114.17100}
+  - {id: food_milk_tea_causeway, kind: food, name: Milk Tea Café, lat: 22.27950, lon: 114.18300}
+  - {id: souvenir_jade_market, kind: souvenir, name: Jade Stall Kansu, lat: 22.30950, lon: 114.16950}
+  - {id: souvenir_tea_house, kind: souvenir, name: Tea Leaf House, lat: 22.28500, lon: 114.15050}
+  - {id: souvenir_temple_street, kind: souvenir, name: Lantern Stall Temple Street, lat: 22.30700, lon: 114.17000}
+  - {id: bar_lan_kwai_fong, kind: bar, name: Bar Lantern Lane, lat: 22.28090, lon: 114.15550}
+  # Ferry piers (specs/travel.md v2): across Victoria Harbour, no operator name or logos (R10)
+  - {id: ferry_central, kind: ferry, name: Central Pier, lat: 22.28700, lon: 114.16120}
+  - {id: ferry_wan_chai, kind: ferry, name: Wan Chai Pier, lat: 22.28380, lon: 114.17520}
+  - {id: ferry_tsim_sha_tsui, kind: ferry, name: Tsim Sha Tsui Pier, lat: 22.29400, lon: 114.16830}

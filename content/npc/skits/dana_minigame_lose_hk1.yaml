@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana right after she beat the player at air hockey in an arcade in Mong Kok, sheltering from the typhoon rain.
+id: dana_minigame_lose_hk1
+character: dana
+context: minigame_lose
+city: hongkong
+beats:
+  - npc:
+      en: "Seven to three. Air hockey in Mong Kok, while the typhoon rain waits outside. I came in to stay dry. Winning was a bonus."
+      cs: "Sedm ku třem. Vzdušný hokej v Mong Koku, zatímco venku čeká tajfunový liják. Přišla jsem se schovat před deštěm. Výhra byla bonus."
+    replies:
+      flirt:
+        en: "You play like you run meetings. Fast and ruthless."
+        cs: "Hraješ, jako vedeš porady. Rychle a nemilosrdně."
+      joke:
+        en: "The table tilts toward me. I checked."
+        cs: "Ten stůl se naklání ke mně. Zkontrolováno."
+      dry:
+        en: "Good game. Your defence was solid."
+        cs: "Dobrá hra. Obranu máš pevnou."
+    reactions:
+      flirt:
+        en: "Fast and ruthless. I'll put that in my next review."
+        cs: "Rychle a nemilosrdně. Dám si to do příštího hodnocení."
+      joke:
+        en: "Then the puck would slide your way. It didn't."
+        cs: "Pak by puk jezdil k tobě. Nejezdil."
+      dry:
+        en: "Defence first, then counterattack. Same as budgets."
+        cs: "Nejdřív obrana, pak protiútok. Stejně jako u rozpočtů."
+  - npc:
+      en: "Everything in here blinks. Neon, claw machines, the score. My phone blinks too. I'm ignoring it. Rare."
+      cs: "Tady všechno bliká. Neony, automaty s hrabičkou, skóre. Můj telefon taky bliká. Ignoruju ho. Vzácné."
+    replies:
+      flirt:
+        en: "At least I get more attention than your phone."
+        cs: "Aspoň mám víc tvé pozornosti než telefon."
+      joke:
+        en: "Your phone wants a rematch."
+        cs: "Tvůj telefon chce odvetu."
+      dry:
+        en: "Answer it if it matters."
+        cs: "Jestli je to důležité, vezmi to."
+    reactions:
+      flirt:
+        en: "More attention than the phone. Fewer points than me. Keep perspective."
+        cs: "Víc pozornosti než telefon. Míň bodů než já. Drž si perspektivu."
+      joke:
+        en: "My phone loses to everybody. That's why I keep it."
+        cs: "Můj telefon prohrává se všemi. Proto ho mám."
+      dry:
+        en: "It doesn't matter. Not for ten more minutes."
+        cs: "Není to důležité. Ještě deset minut ne."
+  - npc:
+      en: "Typhoon signal is still up. The streets are rivers. So, rematch, or a bubble waffle from the stall by the door?"
+      cs: "Tajfunová výstraha pořád platí. Ulice jsou řeky. Takže odveta, nebo bublinková vafle ze stánku u dveří?"
+    replies:
+      flirt:
+        en: "Waffle. I like my chances better against a waffle."
+        cs: "Vafle. Proti vafli mám větší šanci."
+      joke:
+        en: "Rematch. Loser buys the waffle. Which is me. Again."
+        cs: "Odveta. Kdo prohraje, platí vafli. Což budu já. Zase."
+      dry:
+        en: "Waffle first. Then decide."
+        cs: "Nejdřív vafle. Pak se uvidí."
+    reactions:
+      flirt:
+        en: "Sensible. Waffles don't defend."
+        cs: "Rozumné. Vafle se nebrání."
+      joke:
+        en: "At least you know your forecast. I like realistic people."
+        cs: "Aspoň znáš svou prognózu. Mám ráda realisty."
+      dry:
+        en: "Sequencing. Good. That's how my team works."
+        cs: "Správné pořadí. Dobře. Tak to dělá můj tým."
+  - npc:
+      en: "Still warm. Crispy outside, soft inside. Like a good manager, my assistant says. I'm still deciding if that's a compliment."
+      cs: "Ještě teplá. Venku křupavá, uvnitř měkká. Jako dobrá manažerka, říká moje asistentka. Pořád nevím, jestli je to kompliment."
+    replies:
+      flirt:
+        en: "It is. Especially the soft part."
+        cs: "Je. Hlavně ta měkká část."
+      joke:
+        en: "Depends if she's still employed."
+        cs: "Záleží, jestli u tebe pořád pracuje."
+      dry:
+        en: "Sounds like one. Take it."
+        cs: "Zní to tak. Ber to."
+    reactions:
+      flirt:
+        en: "The soft part is classified. Eat your waffle."
+        cs: "Ta měkká část je tajná. Jez vafli."
+      joke:
+        en: "She is. She's good. She's also right, apparently."
+        cs: "Pracuje. Je dobrá. A zjevně má i pravdu."
+      dry:
+        en: "Taken. Filed under positive feedback."
+        cs: "Beru. Zařazeno pod pozitivní zpětnou vazbu."
+  - npc:
+      en: "The rain's easing. I can reach the station in ninety seconds if I run. Good game. Practise your wrist. Bye."
+      cs: "Déšť polevuje. Když poběžím, jsem na stanici za devadesát vteřin. Dobrá hra. Procvič si zápěstí. Ahoj."
+    replies:
+      flirt:
+        en: "I'll practise. Then I'll come find you."
+        cs: "Procvičím. A pak si tě najdu."
+      joke:
+        en: "Run carefully. The streets are still rivers."
+        cs: "Běž opatrně. Ulice jsou pořád řeky."
+      dry:
+        en: "Thanks for the game. Stay dry."
+        cs: "Díky za hru. Ať nezmokneš."
+    reactions:
+      flirt:
+        en: "Find me with a better score. Bye."
+        cs: "Najdi mě s lepším skóre. Ahoj."
+      joke:
+        en: "I'll swim if I have to. Ninety seconds either way. Bye."
+        cs: "Když bude třeba, doplavu. Devadesát vteřin tak jako tak. Ahoj."
+      dry:
+        en: "Dry is optimistic. Thank you. Bye."
+        cs: "Nezmoknout je optimistické. Děkuju. Ahoj."

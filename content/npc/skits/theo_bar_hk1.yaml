@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo at the corner bar up a steep street in Lan Kwai Fong, freezing in the air conditioning and ordering iced milk tea. Nobody drives after drinking.
+id: theo_bar_hk1
+character: theo
+context: bar
+city: hongkong
+beats:
+  - npc:
+      en: "Close the door. Outside it's thirty-two and wet. Inside it's eleven. I brought a scarf. To a bar. In summer."
+      cs: "Zavři dveře. Venku je třicet dva a vlhko. Uvnitř jedenáct. Vzal jsem si šálu. Do baru. V létě."
+    replies:
+      flirt:
+        en: "The scarf suits you. Very winter collection."
+        cs: "Ta šála ti sluší. Hodně zimní kolekce."
+      joke:
+        en: "Next time bring a sleeping bag."
+        cs: "Příště si vezmi spacák."
+      dry:
+        en: "The air con is strong. I noticed."
+        cs: "Klimatizace jede naplno. Všimnout se to dalo."
+    reactions:
+      flirt:
+        en: "Winter collection. I'll take it. It's a vintage scarf. Of course it is."
+        cs: "Zimní kolekce. Beru. Je to vintage šála. Samozřejmě, že je."
+      joke:
+        en: "I considered it. The bouncer would have asked questions."
+        cs: "Zvažoval jsem to. Vyhazovač by se vyptával."
+      dry:
+        en: "Strong. Every bar in Hong Kong is a fridge with music."
+        cs: "Naplno. Každý bar v Hongkongu je lednice s hudbou."
+  - npc:
+      en: "Everyone up here drinks cocktails with tiny umbrellas. I ordered iced milk tea. Through a straw. The bartender respected it. I think."
+      cs: "Všichni tady nahoře pijou koktejly s malými deštníčky. Já si objednal ledový mléčný čaj. Brčkem. Barman to respektoval. Myslím."
+    replies:
+      flirt:
+        en: "A bit of a rebel. I like it."
+        cs: "Trochu rebel. To se mi líbí."
+      joke:
+        en: "A cold drink. In a fridge. Bold."
+        cs: "Studené pití. V lednici. Odvážné."
+      dry:
+        en: "Milk tea for me too. I'm driving."
+        cs: "Pro mě taky mléčný čaj. Řídím."
+    reactions:
+      flirt:
+        en: "A rebel with a straw. Not exactly cinema. But thank you."
+        cs: "Rebel s brčkem. Žádný film. Ale díky."
+      joke:
+        en: "Contradictions are my whole aesthetic. Ask my landlord."
+        cs: "Rozpory jsou celá moje estetika. Zeptej se mého domácího."
+      dry:
+        en: "Two milk teas. Good. You get the strong one, they brew it through a cloth bag."
+        cs: "Dva mléčné čaje. Dobře. Dostaneš ten silný, cedí ho přes plátěný sáček."
+  - npc:
+      en: "They call it silk stocking tea. Because of the bag. It's been through more filters than my photos."
+      cs: "Říká se mu čaj přes punčochu. Kvůli tomu sáčku. Prošel víc filtry než moje fotky."
+    replies:
+      flirt:
+        en: "Your photos don't need filters."
+        cs: "Tvoje fotky žádné filtry nepotřebujou."
+      joke:
+        en: "So the tea is basically wearing tights."
+        cs: "Takže ten čaj má v podstatě punčocháče."
+      dry:
+        en: "Strong. A bit bitter. Good."
+        cs: "Silný. Trochu hořký. Dobrý."
+    reactions:
+      flirt:
+        en: "That's the nicest thing anyone's said in this fridge tonight."
+        cs: "To je to nejhezčí, co tu dneska v té lednici kdo řekl."
+      joke:
+        en: "Tights. In this cold. Smart tea."
+        cs: "Punčocháče. V téhle zimě. Chytrý čaj."
+      dry:
+        en: "Bitter, then sweet from the milk. Like most good evenings."
+        cs: "Hořký, pak sladký od mléka. Jako většina dobrých večerů."
+  - npc:
+      en: "The hard part is going home. The street outside is basically a wall. My calves have opinions about Lan Kwai Fong."
+      cs: "Nejtěžší je cesta domů. Ta ulice venku je v podstatě stěna. Moje lýtka mají na Lan Kwai Fong svůj názor."
+    replies:
+      flirt:
+        en: "I could drive you up. Slowly."
+        cs: "Můžu tě vyvézt nahoru. Pomalu."
+      joke:
+        en: "Roll down, take a taxi up."
+        cs: "Dolů se skutálej, nahoru taxíkem."
+      dry:
+        en: "Use the escalator in Mid-Levels."
+        cs: "Vezmi to eskalátorem na Mid-Levels."
+    reactions:
+      flirt:
+        en: "Slowly. Yes. My calves accept your offer."
+        cs: "Pomalu. Ano. Moje lýtka tu nabídku přijímají."
+      joke:
+        en: "Rolling down is how I got here. Kind of."
+        cs: "Skutálet se dolů, přesně tak jsem se sem dostal. Zhruba."
+      dry:
+        en: "The escalator. Twenty minutes of standing still while moving. My favourite kind of travel."
+        cs: "Eskalátor. Dvacet minut stát a přitom jet. Můj oblíbený způsob cestování."
+  - npc:
+      en: "Okay. I'm going back out into the soup. Drive carefully down the hill, the brakes here work harder than the bartender."
+      cs: "Dobře. Jdu zpátky ven do té polévky. Z kopce jeď opatrně, brzdy tady makají víc než barman."
+    replies:
+      flirt:
+        en: "Keep the scarf on. See you."
+        cs: "Šálu si nesundávej. Uvidíme se."
+      joke:
+        en: "Enjoy the sauna. Thirty seconds and you'll miss the fridge."
+        cs: "Užij si saunu. Za třicet vteřin ti bude lednice chybět."
+      dry:
+        en: "Thanks for the tea tip. Night."
+        cs: "Díky za tip na čaj. Dobrou."
+    reactions:
+      flirt:
+        en: "It stays on. Outside it'll just be a sweaty scarf. Still vintage. Night."
+        cs: "Nechám si ji. Venku to bude jen propocená šála. Pořád vintage. Dobrou."
+      joke:
+        en: "I already miss it. Same table next week, I'll bring gloves."
+        cs: "Už mi chybí. Příští týden stejný stůl, vezmu si rukavice."
+      dry:
+        en: "Anytime. Silk stocking, two sugars. Remember that."
+        cs: "Rádo se stalo. Přes punčochu, dva cukry. Zapamatuj si to."
