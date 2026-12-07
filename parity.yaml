@@ -987,6 +987,15 @@
   flutter: done
   web: done
 
+- id: F-123
+  name: "Knoflíkový fotbal (Rio local, engine flick, futebol de botão, fiktivní barvy mužstev)"
+  level: P0
+  spec: specs/minigames/botao.md@1
+  vectors: vectors/botao.json
+  lead: web
+  flutter: todo
+  web: todo
+
 - id: F-143
   name: "Mahjong (Hong Kong local, engine tiles, zjednodušený: 136 kamenů bez květin, volání chow/pung/kong, fan, 3 NPC)"
   level: P0

@@ -887,6 +887,32 @@ minigames:
     fast_plies: 50              # a win within this many plies = 3 stars
     time_cap_s: 480             # UI only
     ai_think_s: 0.6             # UI only
+  # M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12)
+  botao:
+    w: 60000                    # u = 0.01 mm, portrait pitch, the player defends the bottom goal
+    h: 90000
+    ball_r: 1200
+    button_r: 2500
+    ball_m: 1
+    button_m: 3
+    goal_half: 6000
+    formation: [30000, 5000, 16000, 18000, 44000, 18000, 22000, 34000, 38000, 34000]  # player buttons (x, y); the AI mirrors them
+    e_body: 900                 # per mille
+    e_wall: 700
+    dec_ball: 10                # the ball needs a few flicks to cross the pitch
+    dec_button: 4
+    max_speed: 700              # u per step at power 100, 240 steps/s
+    max_steps: 1200
+    goals: 3
+    max_flicks: 40              # both sides together
+    ai_candidates: [2, 4, 6, 9, 15]
+    ai_scatter: [9000, 5000, 3000, 1600, 700]
+    ai_power_base: 55
+    ai_power_per_m: 120
+    star_margins: [3, 2]        # winning goal margin for 3 and 2 stars
+    steps_per_frame: 4          # UI only
+    time_cap_s: 360             # UI only
+    ai_think_s: 0.8             # UI only
   # M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md)
   mahjong:
     ai_error_pct: [40, 25, 12, 5, 0]  # chance of a random legal action by difficulty 1-5
