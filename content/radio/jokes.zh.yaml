@@ -1,0 +1,33 @@
+# 香港 – 中国古代笑话和寓言，用自己的话重新讲 (specs/radiotalk.md). Mandarin (zh), simplified script for the TTS.
+# Not voiced yet: no TTS on SPARK reads Mandarin well enough (specs/radiotalk.md "Hongkong").
+lang: zh
+city: hongkong
+voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: zh, speed: 1.0}
+intros:
+  - {id: i1, text: "现在，我们来听一个笑话。"}
+  # cs: A teď si poslechneme vtip.
+  - {id: i2, text: "下一首歌之前，讲一个很老很老的小故事。"}
+  # cs: Před další písničkou jeden hodně starý příběh.
+  - {id: i3, text: "香港，这个老笑话送给你们。"}
+  # cs: Hongkongu, tahle stará anekdota je pro vás.
+jokes:
+  - {id: j01, text: "从前有个农夫在田里干活。一只兔子跑得太快，一头撞在树桩上，死了。农夫白捡了一只兔子，高兴得不得了。从此他放下锄头，天天坐在树桩旁边等兔子。兔子再也没有来，田里的庄稼倒是全荒了。"}
+  # cs: Sedlák pracuje na poli. Zajíc běží tak rychle, že narazí hlavou do pařezu a zůstane ležet. Sedlák má zajíce zadarmo a nemůže se radostí vzpamatovat. Od té doby odloží motyku a každý den sedí u pařezu a čeká na dalšího. Žádný zajíc už nepřiběhl, zato pole celé zarostlo plevelem.
+  - {id: j02, text: "有个人坐船过江，一不小心，他的剑掉进了水里。他马上在船边刻了一个记号：「我的剑是从这儿掉下去的。」船靠了岸，他就从记号那儿跳下水去找剑。船走了，剑可没走啊。"}
+  # cs: Muž se plaví lodí přes řeku a nedopatřením mu spadne meč do vody. Hned vyřeže do boku lodi značku: „Tady mi spadl.“ Když loď přirazí ke břehu, skočí do vody přesně u značky a hledá. Loď se pohnula, meč ale ne.
+  - {id: j03, text: "几个人分一壶酒，酒不够大家喝。他们说好：谁先在地上画好一条蛇，酒就归谁。有个人第一个画完，左手拿起酒壶，右手还在画：「我还能给蛇添上几只脚呢！」脚还没画完，另一个人已经画好了蛇，把酒拿走了：「蛇本来就没有脚，你画的不是蛇。」"}
+  # cs: Pár lidí se dělí o džbán vína, ale na všechny nestačí. Domluví se: kdo první nakreslí na zem hada, ten dostane víno. Jeden je hotový první, levou rukou bere džbán a pravou kreslí dál: „Já mu ještě přidám nohy!“ Než je dokreslí, druhý dokončí hada a víno si vezme: „Had žádné nohy nemá, tohle není had.“
+  - {id: j04, text: "有个人在集市上卖矛和盾。他先夸他的盾：「我的盾最结实，什么都刺不穿！」又夸他的矛：「我的矛最锋利，什么都能刺穿！」旁边有人问：「那用你的矛刺你的盾，会怎么样？」卖东西的人张着嘴，一句话也说不出来。"}
+  # cs: Na trhu jeden prodává kopí a štíty. Nejdřív chválí štít: „Můj štít je nejpevnější, nic ho neprorazí!“ Pak kopí: „Moje kopí je nejostřejší, prorazí cokoli!“ Někdo se zeptá: „A co se stane, když tvým kopím bodneš do tvého štítu?“ Prodavač zůstane stát s otevřenou pusou a nevydá ani slovo.
+  - {id: j05, text: "有个人想买双鞋。他在家先用绳子量好了脚的大小，出门的时候却把绳子忘在了家里。到了集市，他看中了一双鞋，才想起绳子没带，赶紧跑回家去拿。等他回来，集市已经散了。别人问他：「你为什么不用自己的脚试一试？」他说：「我宁可相信绳子，也不相信自己的脚。」"}
+  # cs: Jeden chce koupit boty. Doma si provázkem změří nohu, ale provázek nechá doma. Na trhu si vybere boty, vzpomene si, že provázek nemá, a běží pro něj domů. Než se vrátí, trh je zavřený. „Proč sis je nezkusil na vlastní nohu?“ „Provázku věřím víc než vlastní noze.“
+  - {id: j06, text: "从前有个人整天发愁，怕天会塌下来，怕地会陷下去，愁得吃不下饭，睡不着觉。朋友劝他：「天就是一团气，到处都是，怎么会塌呢？」他又问：「那太阳、月亮、星星掉下来怎么办？」「它们也是会发光的气，掉下来也砸不伤人。」他这才放了心，高高兴兴地吃了一大碗饭。"}
+  # cs: Jeden člověk se pořád trápí, že spadne nebe a propadne se země, a strachy nemůže jíst ani spát. Kamarád ho uklidňuje: „Nebe je jen vzduch a ten je všude, jak by mohlo spadnout?“ „A co když spadne slunce, měsíc a hvězdy?“ „To je taky jen svítící vzduch, i kdyby spadly, nikomu neublíží.“ Teprve pak se uklidní a s chutí sní velkou misku rýže.
+  - {id: j07, text: "有一位先生特别喜欢龙。衣服上绣着龙，墙上画着龙，杯子上也刻着龙。天上的真龙听说了，很感动，就飞下来看他，把头从窗户伸进屋里。这位先生一看，吓得转身就跑。原来他喜欢的不是龙，是像龙的东西。"}
+  # cs: Jeden pán má strašně rád draky. Draky má vyšité na oblečení, namalované na zdi i vyryté na pohárech. Skutečný drak na nebi se to doslechne, dojme ho to a sletí se na něj podívat, strčí hlavu oknem do pokoje. Pán se lekne a utíká pryč. Neměl rád draky, ale věci, které jako draci vypadají.
+  - {id: j08, text: "有个人坐着马车一直往北走，说要去南方。路上有人说：「南方在南边，你怎么往北走？」他说：「没关系，我的马跑得快。」「马再快，方向也不对呀。」「我带的路费多。」「路费再多也到不了。」「我的车夫技术好。」那人只好叹了口气：条件越好，他离南方就越远。"}
+  # cs: Muž jede vozem pořád na sever a říká, že jede na jih. Kolemjdoucí mu povídá: „Jih je na druhou stranu, proč jedeš na sever?“ „Nevadí, můj kůň je rychlý.“ „I s rychlým koněm je to špatný směr.“ „Mám dost peněz na cestu.“ „Ani s penězi tam nedojedeš.“ „Můj vozka je šikovný.“ Kolemjdoucí jen vzdychne: čím lepší podmínky, tím dál od jihu bude.
+  - {id: j09, text: "有个农夫总嫌他的禾苗长得太慢。一天，他跑到田里，把每一棵禾苗都往上拔高了一点。回到家，他累得直喘气，对家里人说：「今天可把我累坏了，我帮禾苗长高了！」他儿子赶快跑到田里一看，禾苗全都枯了。"}
+  # cs: Sedlákovi se zdá, že mu obilí roste moc pomalu. Jednoho dne jde na pole a každé stéblo kousek povytáhne. Doma ani nemůže popadnout dech: „Dneska jsem se nadřel, pomohl jsem obilí vyrůst!“ Syn běží na pole a obilí je celé uschlé.
+  - {id: j10, text: "有个琴师在草地上看见一头牛在吃草，就对着它弹了一首最高雅的曲子。牛低着头，只管吃草。琴师想了想，换了一首曲子，弹出蚊子嗡嗡、小牛哞哞的声音。牛马上竖起耳朵，甩着尾巴，走过来认真地听。"}
+  # cs: Hudebník uvidí na louce krávu, jak se pase, a zahraje jí tu nejvznešenější skladbu. Kráva má hlavu skloněnou a jen žere. Hudebník se zamyslí a zahraje něco jiného: bzučení komárů a bučení telátka. Kráva hned nastraží uši, zamává ocasem, přijde blíž a pozorně poslouchá.
