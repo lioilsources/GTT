@@ -140,6 +140,9 @@ final setups = <String, ({Track track, double x, double v, double s})>{
   'jump_30_15': (track: ground(crest(0.15, 0.15)), x: -2, v: 30.3, s: 3),
   'jump_40_20': (track: ground(crest(0.2, 0.2)), x: -2, v: 40.4, s: 3),
   'hold_20': (track: ground((x) => 0.2 * x), x: 0, v: 0, s: 5),
+  // Rio's steep streets (plans/M10_RIO.md point 11): the alley ceiling of terrain.max_grade.
+  'climb_33': (track: ground((x) => 0.33 * x), x: -150, v: 0, s: 20),
+  'hold_33': (track: ground((x) => 0.33 * x), x: 0, v: 0, s: 5),
   'bridge_7': (track: bridgeTrack, x: -300, v: tuning.speedMps.cruise, s: 50),
 };
 
@@ -169,7 +172,7 @@ Future<Map<String, double>> runScenario(String name, List<Map<String, Object?>> 
   d.car.body.linearVelocity = Vector2(st.v, 0);
   final dt = 1 / tuning.drive.stepHz;
   final m = <String, double>{};
-  var k = 0, airS = 0.0, airM = 0.0, takeoff = -1.0, t20 = -1.0, maxGap = 0.0;
+  var k = 0, airS = 0.0, airM = 0.0, takeoff = -1.0, t20 = -1.0, t10 = -1.0, maxGap = 0.0;
   final marks = name == 'bridge_7' ? const [-100, 0, 100, 200, 300] : const <int>[];
   final seen = <int>{};
   final steps = (st.s / dt).round();
@@ -195,6 +198,7 @@ Future<Map<String, double>> runScenario(String name, List<Map<String, Object?>> 
     }
     maxGap = math.max(maxGap, d.jump.gap);
     if (t20 < 0 && d.car.speed >= 20) t20 = d.time;
+    if (t10 < 0 && d.car.speed >= 10) t10 = d.time;
     for (final x in marks) {
       if (!seen.contains(x) && d.car.x >= x) {
         seen.add(x);
@@ -215,7 +219,13 @@ Future<Map<String, double>> runScenario(String name, List<Map<String, Object?>> 
     m['landing_mps'] = round3(d.lastLanding);
     m['after_mps'] = round3(d.car.speed);
   }
-  if (name == 'hold_20') m['drift_m'] = round3(math.sqrt((d.car.x - st.x) * (d.car.x - st.x) + d.car.y * d.car.y));
+  if (name == 'hold_20' || name == 'hold_33') {
+    m['drift_m'] = round3(math.sqrt((d.car.x - st.x) * (d.car.x - st.x) + d.car.y * d.car.y));
+  }
+  if (name == 'climb_33') {
+    m['t_10_mps_s'] = round3(t10);
+    m['v_end_mps'] = round3(d.car.speed);
+  }
   if (name == 'bridge_7') m['max_gap_m'] = round3(maxGap);
   d.dispose();
   return m;
@@ -326,7 +336,7 @@ void main() {
           tol('air_m', 61, 0.12);
           tol('landing_mps', 15.7, 0.06);
           expect(m['after_mps'], lessThan(m['takeoff_mps']! * 0.85));
-        } else if (name == 'hold_20') {
+        } else if (name == 'hold_20' || name == 'hold_33') {
           expect(m['drift_m'], lessThanOrEqualTo(0.05));
         } else if (name == 'bridge_7') {
           expect(m['max_gap_m'], lessThan(sp.suspensionTravel));

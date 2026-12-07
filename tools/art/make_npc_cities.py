@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""GTT dávka gtt-npc-cities (docs/art-requests.md kap. 8): šest NPC v podobě Prahy, Tokia, Moskvy a Istanbulu
-(Istanbul: dávka istanbul-npc, seedy 1401–1406; Rio: dávka rio-npc, seedy 1501–1506).
+"""GTT dávka gtt-npc-cities (docs/art-requests.md kap. 8): šest NPC v podobě Prahy, Tokia, Moskvy, Istanbulu, Ria a Hongkongu
+(Istanbul: dávka istanbul-npc, seedy 1401–1406; Rio: dávka rio-npc, seedy 1501–1506;
+Hongkong: dávka hongkong-npc, seedy 1701–1706).
 Styl a ořez jako várka 1 (make_batch1.py): styl A, manga, šedé pozadí (alfa pak BiRefNet, run_rmbg.py).
 Stejný popis + seed na postavu a město, mění se jen výraz. Dospělí, fiktivní, současné oblečení, bez textu,
 značek a politických symbolů. Vypíše JSONL pro run_board.py.
@@ -94,8 +95,25 @@ NPC = {
   "dana": "Dana, a 38-year-old adult Brazilian woman, busy corporate manager, sleek long dark brown hair, medium brown "
           "skin, light turquoise tailored blazer over a cream blouse, small gold earrings, holding a smartphone",
  },
+ "hongkong": {
+  "maya": "Maya, a 24-year-old adult Hong Kong Chinese woman, lifestyle influencer, long straight black hair with a "
+          "few soft brown highlights, oversized pastel lilac blazer over a plain white t-shirt, "
+          "small gold huggie earrings, holding a smartphone",
+  "theo": "Theo, a 27-year-old adult Hong Kong Chinese man, specialty coffee barista, short black textured hair with "
+          "a slight fringe, clean-shaven, round wire glasses, plain olive green t-shirt under a black canvas apron",
+  "ray":  "Ray, a 58-year-old Hong Kong Chinese man, veteran Hong Kong taxi driver, short grey hair combed back, "
+          "warm weathered face with laugh lines, light blue short-sleeved collared shirt, a plain wristwatch",
+  "iris": "Iris, a 29-year-old adult Hong Kong Chinese woman, bookworm, black hair in a neat low ponytail with a "
+          "few loose strands, large round clear-framed glasses, soft sage green cardigan over a white blouse, the "
+          "strap of a plain canvas tote bag on her shoulder",
+  "jules": "Jules, a 31-year-old adult Hong Kong Chinese man, street musician, medium-length black hair tucked "
+           "behind the ears, light stubble, loose white linen shirt under an open dark denim jacket, the strap of "
+           "an acoustic guitar across the chest",
+  "dana": "Dana, a 38-year-old adult Hong Kong Chinese woman, busy corporate manager, sleek chin-length black bob, "
+          "tailored charcoal blazer over a silk ivory blouse, small pearl stud earrings, holding a smartphone",
+ },
 }
-SEED0 = {"prague": 1101, "tokyo": 1201, "moscow": 1301, "istanbul": 1401, "rio": 1501}
+SEED0 = {"prague": 1101, "tokyo": 1201, "moscow": 1301, "istanbul": 1401, "rio": 1501, "hongkong": 1701}
 IDS = ["maya", "theo", "ray", "iris", "jules", "dana"]
 out = []
 

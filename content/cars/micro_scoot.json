@@ -13,7 +13,7 @@
   "steer_speed": 9.1,
   "top_speed": 7.5,
   "seats": 1,
-  "tags": ["nyc", "tokyo", "moscow", "istanbul"],
+  "tags": ["nyc", "tokyo", "moscow", "istanbul", "rio", "hongkong"],
   "price": 450,
   "rarity": "common",
   "tuning_slots": [],

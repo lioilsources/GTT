@@ -125,7 +125,10 @@ void main() {
       ];
       expect(ids.length, greaterThanOrEqualTo(6));
       for (final city in CityId.values) {
-        final at = city == CityId.nyc ? 'npc' : 'npc/${city.id}';
+        // A new city plays with the shared set until its portraits land (Rio M10, Hong Kong M11:
+        // the pack and the city id come first); once npc/<city>/ exists it must be complete.
+        final own = city != CityId.nyc && list.any((p) => p.startsWith('npc/${city.id}/'));
+        final at = own ? 'npc/${city.id}' : 'npc';
         for (final id in ids) {
           expect(repo.avatar(id, city: city.id), '$at/$id.png');
           expect(repo.bust(id, city: city.id), '$at/${id}_bust.png');

@@ -81,6 +81,8 @@ trams:
   max_switch_deg: 50.0          # trams.md v2: a node turn sharper than this is not a track connection
   turn_probe_m: 5.0             # the turn at a node is measured this far along both edges
   max_turn_deg_per_m: 12.0      # acceptance: max change of a car's axis per metre of travel (test)
+  double_decker: {hongkong: true}  # trams.md v4: cities whose trams are drawn as double-deckers (look only)
+  decker_width_frac: 0.85       # drawn width of a double-decker car / car_width_m (the body stays car_width_m)
 
 # Chunk streaming (METROPOLE_PLAN 6.4): window in chunks around the player.
 streaming: {ahead: 3, behind: 1, side: 1, keep: 3, max_in_flight: 2, retry_s: 2.0}
@@ -851,6 +853,35 @@ minigames:
     star_pct: [80, 60, 35]
     lead_in_ms: 1500            # UI only
     time_cap_s: 180             # UI only
+  dragonboat:
+    course: 480
+    max_strokes: 90
+    start_gap_ms: [760, 700, 640, 590, 540]
+    min_gap_ms: [560, 520, 480, 440, 400]
+    speedup_every: 6
+    speedup_ms: 20
+    perfect_ms: 50
+    good_ms: 100
+    ok_ms: 150
+    perfect_gain: 10
+    good_gain: 9
+    ok_gain: 7
+    miss_gain: 2
+    combo_step: 8
+    max_bonus: 3
+    max_stamina: 100
+    power_cost: 25
+    regen: 5
+    power_pct: 150
+    npc_base: [5, 6, 7, 8, 9]
+    npc_skill: [-1, 0, 1]       # one rival boat per entry
+    npc_jitter: 2
+    perfect_pts: 100
+    good_pts: 60
+    ok_pts: 30
+    power_mult: 2
+    lead_in_ms: 2000            # UI only
+    time_cap_s: 180             # UI only
   shogi:
     ai_depth: [1, 1, 2, 2, 3]   # negamax plies per AI level 1..5
     ai_error_pct: [40, 25, 12, 5, 0]
@@ -858,6 +889,99 @@ minigames:
     fast_plies: 50              # a win within this many plies = 3 stars
     time_cap_s: 480             # UI only
     ai_think_s: 0.6             # UI only
+  # M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12)
+  botao:
+    w: 60000                    # u = 0.01 mm, portrait pitch, the player defends the bottom goal
+    h: 90000
+    ball_r: 1200
+    button_r: 2500
+    ball_m: 1
+    button_m: 3
+    goal_half: 6000
+    formation: [30000, 5000, 16000, 18000, 44000, 18000, 22000, 34000, 38000, 34000]  # player buttons (x, y); the AI mirrors them
+    e_body: 900                 # per mille
+    e_wall: 700
+    dec_ball: 10                # the ball needs a few flicks to cross the pitch
+    dec_button: 4
+    max_speed: 700              # u per step at power 100, 240 steps/s
+    max_steps: 1200
+    goals: 3
+    max_flicks: 40              # both sides together
+    ai_candidates: [2, 4, 6, 9, 15]
+    ai_scatter: [9000, 5000, 3000, 1600, 700]
+    ai_power_base: 55
+    ai_power_per_m: 120
+    star_margins: [3, 2]        # winning goal margin for 3 and 2 stars
+    steps_per_frame: 4          # UI only
+    time_cap_s: 360             # UI only
+    ai_think_s: 0.8             # UI only
+  # M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md)
+  mahjong:
+    ai_error_pct: [40, 25, 12, 5, 0]  # chance of a random legal action by difficulty 1-5
+    claim_gain: 8               # the NPC claims a discard that raises its hand value this much
+    big_fan: 3                  # a player win with at least this many fan = 3 stars
+    time_cap_s: 600             # UI only
+    ai_think_s: 0.6             # UI only
+  xiangqi:
+    ai_depth: [1, 1, 2, 2, 3]   # negamax plies per AI level 1..5
+    ai_error_pct: [40, 25, 12, 5, 0]
+    max_plies: 200              # draw after this many plies
+    fast_plies: 80              # a win within this many plies = 3 stars
+    time_cap_s: 600             # UI only
+    ai_think_s: 0.6             # UI only
+  # M10 Rio local games (plans/M10_RIO.md bod 6)
+  futevolei:
+    half_width: 450                    # cm, one half of the beach court
+    depth: 900
+    win_points: 12
+    win_by: 2
+    max_points: 15
+    scatter: [40, 55, 70, 85, 100]
+    serve_extra: 40                    # added to the scatter of the first hit of a rally
+    ai_scatter: [160, 130, 100, 80, 60]
+    ai_reach: [420, 450, 480, 510, 540]
+    player_reach: 520
+    reach_min: 260
+    sand_drag: 20                      # reach lost per hit of the rally
+    recover: 50                        # % of the way back to the centre between hits
+    ai_recover: [30, 40, 50, 60, 70]
+    ai_margin: [220, 180, 140, 110, 80]
+    ai_smart: [10, 25, 40, 60, 80]     # % of AI hits aimed at the corner farthest from the player
+    star_margins: [6, 3, 1]
+    flick_mm_per_px: 2.0               # UI only (cm per px)
+    time_cap_s: 360                    # UI only
+  pipa:
+    w: 1000
+    base_p: 300
+    base_a: 700
+    start_y: 450
+    min_y: 250
+    max_y: 900
+    margin: 60
+    speed: 6
+    ai_speed: [3, 4, 5, 5, 6]
+    climb: 4
+    sink: 2
+    stam_max: 300
+    drain: 2
+    regen: 1
+    line_hp: 900
+    pull_power: 3
+    high_bonus: 1
+    wind_ticks: 180
+    wind_max: 1
+    cross_gap: 100
+    ai_react: [30, 24, 18, 12, 8]
+    ai_jitter: [120, 90, 60, 40, 20]
+    ai_rest: [200, 160, 120, 80, 40]
+    ai_pull: [40, 55, 70, 80, 90]      # % of AI decisions that pull when it may
+    round_ticks: 2700
+    wins_needed: 2
+    max_rounds: 5
+    cut_points: 500
+    star_scores: [2300, 1700, 1000]
+    tick_hz: 60                        # UI only
+    time_cap_s: 300                    # UI only
 
 # GPS route (specs/route.md). class_cost: per RoadClass index (unknown, motorway, trunk, primary,
 # secondary, tertiary, residential, service); integer multipliers of the length in dm.
@@ -1047,7 +1171,9 @@ cars:
              mini_pebble, mini_dot, mini_bolt, hatch_rally, hatch_city, sedan_harbor, sedan_regent, sedan_crown, kombi_fjord, kombi_woody, coupe_strada,
              coupe_nova, muscle_thunder, muscle_bulldog, super_arrow, super_vento, super_lumen, vet_tourer, vet_skyliner, off_ridge, off_bloc, pickup_mesa,
              van_courier, van_wander, van_box, taxi_classic, limo_stretch, limo_grand, micro_scoot, micro_cruiser, spec_grill, spec_trike, spec_rickshaw,
-             sedan_sokol, taxi_sokol, sedan_ceylan, taxi_ceylan, van_dolmus, mini_momiji, taxi_kumo, van_kotori, micro_suzume]
+             sedan_sokol, taxi_sokol, sedan_ceylan, taxi_ceylan, van_dolmus, mini_momiji, taxi_kumo, van_kotori, micro_suzume,
+             mini_tatu, van_jangada, spec_mototaxi,
+             taxi_hk_red, van_hk_minibus]
     segment_margin_m: 14.0
     curb_gap_m: 0.5
     min_inner_m: 2.0
@@ -1075,7 +1201,7 @@ travel:
 # Shops and bars (specs/shops.md).
 weather:                        # specs/weather.md; colours in design/tokens.json color.weather
   enabled: true
-  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true}
+  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true}
   weight_clear: 6               # weighted draw of the next kind (never the current one)
   weight_rain: 3
   weight_fog: 2
@@ -1093,7 +1219,7 @@ weather:                        # specs/weather.md; colours in design/tokens.jso
   fog_inner: 0.25               # fog ramps up from this fraction of the half diagonal
 shops:                          # colours in design/tokens.json color.shops
   enabled: true
-  cities: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true}
+  cities: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true}
   price_food: 15
   price_souvenir: 120
   price_beer: 10
@@ -1127,7 +1253,7 @@ booths:
 # Police and wanted level (specs/police.md). P0 rules run in integer ticks: s → round(s · tick_hz).
 # Distances in world metres (after car_scale); patrols are traffic cars flagged as police.
 style:                        # city skins (specs/style.md); colours in design/tokens.json color.city
-  risograph: {nyc: false, prague: true, tokyo: false, moscow: false, istanbul: false}
+  risograph: {nyc: false, prague: true, tokyo: false, moscow: false, istanbul: false, rio: false, hongkong: false}
   misregistration_px: 1.5     # ink fringe offset at 1x, scaled by device pixel ratio
   fringe: 0.35                # ink strength of the misregistered fringe on edges
   grain_strength: 0.08        # paper grain, ± this much brightness
@@ -1136,23 +1262,23 @@ style:                        # city skins (specs/style.md); colours in design/t
   halftone_strength: 0.12     # darkening inside a halftone dot
   halftone_low: 0.25          # luminance band that gets dots (midtones only)
   halftone_high: 0.8
-  cast_shadow: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true}   # building shadows on the ground (style A, v2)
+  cast_shadow: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true}   # building shadows on the ground (style A, v2)
   shadow_ratio: 0.6           # shadow length per metre of building height
   shadow_max_m: 30.0          # cap, so towers don't shade half the map
   roof_edge_m: 0.9            # light parapet band inside the roof outline
-  crosswalks: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true}
+  crosswalks: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true}
   crosswalk_gap_m: 1.5        # from the junction box to the crossing
   crosswalk_len_m: 4.0        # crossing depth along the road
   crosswalk_stripe_m: 0.6     # stripe width = gap width
 
 surface:                        # surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/
   enabled: true                 # debug switch; off = the plain colours of v2
-  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true}
+  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, hongkong: false}   # hongkong on with its detail maps (M11 art)
   intensity: {road: 0.45, sidewalk: 0.5, roof: 0.4}   # colour × (1 − k × (1 − detail))
   night_scale: 0.6              # k × this at night
-  road_tile_m: {nyc: 8.0, prague: 6.0, tokyo: 8.0, moscow: 8.0, istanbul: 8.0}       # one texture tile in metres
-  sidewalk_tile_m: {nyc: 12.0, prague: 4.0, tokyo: 6.0, moscow: 8.0, istanbul: 6.0}
-  roof_tile_m: {nyc: 10.0, prague: 6.0, tokyo: 12.0, moscow: 12.0, istanbul: 6.0}
+  road_tile_m: {nyc: 8.0, prague: 6.0, tokyo: 8.0, moscow: 8.0, istanbul: 8.0, hongkong: 8.0}       # one texture tile in metres
+  sidewalk_tile_m: {nyc: 12.0, prague: 4.0, tokyo: 6.0, moscow: 8.0, istanbul: 6.0, hongkong: 6.0}
+  roof_tile_m: {nyc: 10.0, prague: 6.0, tokyo: 12.0, moscow: 12.0, istanbul: 6.0, hongkong: 10.0}
   fade_start_m: 60.0            # 3D views: detail fades out with the distance from the eye
   fade_end_m: 180.0
   size_px: 512                  # detail map size; 256 on weak devices
@@ -1289,7 +1415,7 @@ terrain:
     elevated_m: 8.0             # viaduct over land: terrain + this
     underwater_m: 3.0           # terrain under water: level − this
     grade_tolerance_m: 0.05     # grade_clamp stops below this excess
-    grade_passes: 500
+    grade_passes: 20000         # the clamp stops once it holds; Rio needs ~35 000 (×3 phases), 500 left 179 stair edges
     z_tolerance_m: 0.1          # densified samples on a straight profile are dropped
     road_gap_max_m: 0.3         # validate: road edge vs terrain
     # Prague 0.4 %; a city with steeper lanes loosens it in city.yaml validate_terrain (Istanbul)

@@ -216,7 +216,7 @@ async function main(): Promise<void> {
   const pedView = new PedView(view.scene);
   const trafficView = drive.traffic ? new TrafficView(view.scene, drive.traffic, tuning) : null;
   // Trams (specs/trams.md): drive.trams exposes items, onHit and stops for police and dialogue.
-  const tramView = drive.trams ? new TramView(view.scene, drive.trams, tuning) : null;
+  const tramView = drive.trams ? new TramView(view.scene, drive.trams, tuning, cityId) : null;
   // Heights (specs/terrain.md): trams and pedestrians stand on the terrain or their bridge.
   if (tramView) tramView.terrain = city.terrain;
   // Ships on the ferry routes (specs/nature.md v2 "Lodě"): scenery, none without ferries.pb.

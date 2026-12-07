@@ -285,6 +285,64 @@ class Palette {
     castShadow: const Color(Tokens.colorCityIstanbulCastShadow),
   );
 
+  static final _rio = Palette._(
+    land: const Color(Tokens.colorCityRioLand),
+    water: const Color(Tokens.colorCityRioWater),
+    park: const Color(Tokens.colorCityRioPark),
+    plaza: const Color(Tokens.colorCityRioPlaza),
+    rail: const Color(Tokens.colorCityRioRail),
+    pedestrian: const Color(Tokens.colorCityRioPedestrian),
+    sidewalk: const Color(Tokens.colorCityRioSidewalk),
+    asphalt: const Color(Tokens.colorCityRioAsphalt),
+    alley: const Color(Tokens.colorCityRioAlley),
+    marking: const Color(Tokens.colorCityRioMarking),
+    centerLine: const Color(Tokens.colorCityRioCenterLine),
+    bridgeDeck: const Color(Tokens.colorCityRioBridgeDeck),
+    bridgeEdge: const Color(Tokens.colorCityRioBridgeEdge),
+    tunnel: const Color(Tokens.colorCityRioTunnel),
+    landmark: const Color(Tokens.colorCityRioLandmark),
+    modelRoof: const Color(Tokens.colorModelDayRoof),
+    facades: [for (final c in Tokens.colorCityRioFacades) Color(c)],
+    roofLight: Tokens.lightDayRoofLight,
+    sunX: Tokens.lightDaySunX,
+    sunY: Tokens.lightDaySunY,
+    ambient: Tokens.lightDayAmbient,
+    night: false,
+    shadow: const Color(Tokens.colorCityRioShadow),
+    roof: const Color(Tokens.colorCityRioRoof),
+    roofEdge: const Color(Tokens.colorCityRioRoofEdge),
+    castShadow: const Color(Tokens.colorCityRioCastShadow),
+  );
+
+  static final _hongkong = Palette._(
+    land: const Color(Tokens.colorCityHongkongLand),
+    water: const Color(Tokens.colorCityHongkongWater),
+    park: const Color(Tokens.colorCityHongkongPark),
+    plaza: const Color(Tokens.colorCityHongkongPlaza),
+    rail: const Color(Tokens.colorCityHongkongRail),
+    pedestrian: const Color(Tokens.colorCityHongkongPedestrian),
+    sidewalk: const Color(Tokens.colorCityHongkongSidewalk),
+    asphalt: const Color(Tokens.colorCityHongkongAsphalt),
+    alley: const Color(Tokens.colorCityHongkongAlley),
+    marking: const Color(Tokens.colorCityHongkongMarking),
+    centerLine: const Color(Tokens.colorCityHongkongCenterLine),
+    bridgeDeck: const Color(Tokens.colorCityHongkongBridgeDeck),
+    bridgeEdge: const Color(Tokens.colorCityHongkongBridgeEdge),
+    tunnel: const Color(Tokens.colorCityHongkongTunnel),
+    landmark: const Color(Tokens.colorCityHongkongLandmark),
+    modelRoof: const Color(Tokens.colorModelDayRoof),
+    facades: [for (final c in Tokens.colorCityHongkongFacades) Color(c)],
+    roofLight: Tokens.lightDayRoofLight,
+    sunX: Tokens.lightDaySunX,
+    sunY: Tokens.lightDaySunY,
+    ambient: Tokens.lightDayAmbient,
+    night: false,
+    shadow: const Color(Tokens.colorCityHongkongShadow),
+    roof: const Color(Tokens.colorCityHongkongRoof),
+    roofEdge: const Color(Tokens.colorCityHongkongRoofEdge),
+    castShadow: const Color(Tokens.colorCityHongkongCastShadow),
+  );
+
   /// Day palette of the city [cityId] (manifest id, specs/style.md): `color.city.<id>` with the
   /// shared `light.day`; a city without a skin gets [day]. Night stays [nightPalette] for all.
   static Palette forCity(String cityId) => switch (cityId) {
@@ -293,6 +351,8 @@ class Palette {
     'tokyo' => _tokyo,
     'moscow' => _moscow,
     'istanbul' => _istanbul,
+    'rio' => _rio,
+    'hongkong' => _hongkong,
     _ => day,
   };
 

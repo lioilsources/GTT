@@ -181,7 +181,10 @@ void main() {
         final got = <CityId?>[];
         await tester.pumpWidget(_app(IntroCard(current: CityId.nyc, onClose: got.add)));
         await tester.pumpAndSettle();
+        // The card scrolls: with seven cities (Rio, Hong Kong) Go sits below the test viewport.
+        await tester.ensureVisible(find.byKey(ValueKey(key)));
         await tester.tap(find.byKey(ValueKey(key)));
+        await tester.ensureVisible(find.byKey(const ValueKey('introGo')));
         await tester.tap(find.byKey(const ValueKey('introGo')));
         expect(got, [expected]);
       });

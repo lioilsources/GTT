@@ -54,15 +54,25 @@ describe('start city (specs/cities.md "Výchozí město")', () => {
     expect(pickStartCity(null, null, cityIdValues)).toBe('nyc');
   });
 
-  it('every generated city is selectable by ?city (Tokyo since M4, Moscow since M6, Istanbul since M9)', () => {
+  it('every generated city is selectable by ?city (Tokyo since M4, Moscow since M6, Istanbul since M9, Hong Kong since M11)', () => {
     for (const id of cityIdValues) expect(pickStartCity(id, null, cityIdValues)).toBe(id);
     expect(cityIdValues as readonly string[]).toContain('tokyo');
     expect(cityIdValues as readonly string[]).toContain('moscow');
     expect(pickStartCity('moscow', 'tokyo', cityIdValues)).toBe('moscow');
     expect(new URL(cityUrl('https://example.test/?city=nyc', 'moscow')).searchParams.get('city')).toBe('moscow');
     expect(cityIdValues as readonly string[]).toContain('istanbul');
-    expect(cityIdValues[cityIdValues.length - 1]).toBe('istanbul');
+    // Cities follow their milestones; later cities (Rio M10, Hong Kong M11) come after Istanbul.
+    expect(cityIdValues.indexOf('istanbul')).toBeGreaterThan(cityIdValues.indexOf('moscow'));
     expect(pickStartCity('istanbul', 'moscow', cityIdValues)).toBe('istanbul');
+    // Rio since M10.
+    expect(cityIdValues as readonly string[]).toContain('rio');
+    expect(cityIdValues.indexOf('rio')).toBeGreaterThan(cityIdValues.indexOf('istanbul'));
+    expect(pickStartCity('rio', 'istanbul', cityIdValues)).toBe('rio');
+    expect(new URL(cityUrl('https://example.test/?city=nyc', 'rio')).searchParams.get('city')).toBe('rio');
+    expect(cityIdValues as readonly string[]).toContain('hongkong');
+    expect(cityIdValues.indexOf('hongkong')).toBeGreaterThan(cityIdValues.indexOf('istanbul'));
+    expect(pickStartCity('hongkong', 'istanbul', cityIdValues)).toBe('hongkong');
+    expect(new URL(cityUrl('https://example.test/?city=nyc', 'hongkong')).searchParams.get('city')).toBe('hongkong');
   });
 
   it.skipIf(!existsSync(join(root, 'build', 'packs', 'moscow', 'manifest.pb')))('moscow pack: own cityId, right-hand traffic (manifest.driveSide)', async () => {
@@ -82,6 +92,42 @@ describe('start city (specs/cities.md "Výchozí město")', () => {
     const names = city.graphPb.names;
     const bridge = city.graphPb.edges.filter((e) => /^15 Temmuz/.test(names[e.name] ?? '') && e.bridge);
     expect(bridge.length).toBeGreaterThan(0);
+  });
+
+  it.skipIf(!existsSync(join(root, 'build', 'packs', 'rio', 'manifest.pb')))('rio pack: own cityId, right-hand traffic, terrain ×2, tunnels on their layer, Atlantic and bay named', async () => {
+    const dir = join(root, 'build', 'packs', 'rio');
+    const city = await City.load({ read: async (p) => new Uint8Array(readFileSync(join(dir, p))) });
+    expect(city.manifest.cityId).toBe('rio');
+    expect(city.manifest.driveSide).toBe('right');
+    expect(city.manifest.terrainVersion).toBeGreaterThan(0);
+    expect(city.manifest.exaggeration).toBe(2);
+    const names = city.graphPb.names;
+    for (const t of ['Túnel Novo', 'Túnel Santa Bárbara', 'Túnel André Rebouças']) {
+      expect(city.graphPb.edges.some((e) => names[e.name] === t && e.tunnel), t).toBe(true);
+    }
+    // No stairs on kept roads: every main road of the city is drivable (grade_passes, docs/citypack.md).
+    expect(city.graph.edges.filter((e) => e.kept && e.stairs).map((e) => e.name)).toEqual([]);
+    // The summit road ends at the Corcovado landmark (X7, plans/M10_RIO.md).
+    expect(city.graph.edges.some((e) => e.kept && e.name === 'Estrada do Corcovado')).toBe(true);
+  });
+
+  it.skipIf(!existsSync(join(root, 'build', 'packs', 'hongkong', 'manifest.pb')))('hongkong pack: own cityId, left-hand traffic, real heights, Cross-Harbour Tunnel to Kowloon, harbour piers', async () => {
+    const dir = join(root, 'build', 'packs', 'hongkong');
+    const city = await City.load({ read: async (p) => new Uint8Array(readFileSync(join(dir, p))) });
+    expect(city.manifest.cityId).toBe('hongkong');
+    expect(city.manifest.driveSide).toBe('left');
+    // Real heights (city.yaml terrain_exaggeration 1.0): the HUD altitude is the game height.
+    expect(city.manifest.exaggeration).toBe(1);
+    const names = city.graphPb.names;
+    const tunnel = city.graphPb.edges.filter((e) => names[e.name] === 'Cross-Harbour Tunnel' && e.tunnel);
+    expect(tunnel.length).toBeGreaterThan(0);
+    expect(tunnel.every((e) => e.kept)).toBe(true);
+    // The tunnel runs under the harbour: from the island (south of the origin) to Hung Hom (north).
+    const ys = tunnel.flatMap((e) => [city.graphPb.nodes[e.from]!.y, city.graphPb.nodes[e.to]!.y]);
+    expect(Math.max(...ys) - Math.min(...ys)).toBeGreaterThan(10000); // over 1 km in decimetres
+    const piers = city.spots.items.filter((s) => s.kind === 'ferry').map((s) => s.id);
+    expect(piers.sort()).toEqual(['ferry_central', 'ferry_tsim_sha_tsui', 'ferry_wan_chai']);
+    expect(city.spots.items.filter((s) => s.kind === 'subway')).toHaveLength(12);
   });
 
   it('last city round trip through storage', () => {
