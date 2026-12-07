@@ -171,6 +171,8 @@ enum MinigameId {
   shogi('shogi'),
   botao('botao'),
   dragonboat('dragonboat'),
+  mahjong('mahjong'),
+  xiangqi('xiangqi'),
   ;
 
   const MinigameId(this.id);
@@ -232,4 +234,6 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.shogi: MinigameMeta(id: 'shogi', engine: 'board', targetLengthS: 420, cities: ['tokyo'], casinoLike: false),
   MinigameId.botao: MinigameMeta(id: 'botao', engine: 'flick', targetLengthS: 300, cities: ['rio'], casinoLike: false),
   MinigameId.dragonboat: MinigameMeta(id: 'dragonboat', engine: 'rhythm', targetLengthS: 180, cities: ['hongkong'], casinoLike: false),
+  MinigameId.mahjong: MinigameMeta(id: 'mahjong', engine: 'tiles', targetLengthS: 360, cities: ['hongkong'], casinoLike: false),
+  MinigameId.xiangqi: MinigameMeta(id: 'xiangqi', engine: 'board', targetLengthS: 420, cities: ['hongkong'], casinoLike: false),
 };

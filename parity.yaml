@@ -996,6 +996,24 @@
   flutter: todo
   web: todo
 
+- id: F-143
+  name: "Mahjong (Hong Kong local, engine tiles, zjednodušený: 136 kamenů bez květin, volání chow/pung/kong, fan, 3 NPC)"
+  level: P0
+  spec: specs/minigames/mahjong.md@1
+  vectors: vectors/mahjong.json
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-144
+  name: "Čínské šachy xiangqi (Hong Kong local, engine board, úplná pravidla: palác, řeka, generálové se nevidí, dělo přes plentu)"
+  level: P0
+  spec: specs/minigames/xiangqi.md@1
+  vectors: vectors/xiangqi.json
+  lead: web
+  flutter: todo
+  web: todo
+
 - id: F-145
   name: "Dračí lodě (Hong Kong local, engine rhythm, závod na úder bubnu, výdrž a silový záběr)"
   level: P0

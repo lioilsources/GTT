@@ -57,3 +57,5 @@ minigames:
   - {id: botao, engine: flick, target_min: 5, cities: [rio], casino_like: false}
   # M11 Hong Kong local games (plans/M11_HONGKONG.md bod 6)
   - {id: dragonboat, engine: rhythm, target_min: 3, cities: [hongkong], casino_like: false}
+  - {id: mahjong, engine: tiles, target_min: 6, cities: [hongkong], casino_like: false}
+  - {id: xiangqi, engine: board, target_min: 7, cities: [hongkong], casino_like: false}
