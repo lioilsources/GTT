@@ -81,6 +81,9 @@ CARS = {
     "sedan_ceylan":   dict(cls="sedan", L=4.2, W=1.65, cab=(-0.44, 0.18), r=(0.16, 0.14), chrome=True, hood=True),
     "taxi_ceylan":    dict(cls="taxi", L=4.2, W=1.65, cab=(-0.44, 0.18), r=(0.16, 0.14), chrome=True, hood=True),
     "van_dolmus":     dict(cls="van", L=6.0, W=2.0, cab=(0.66, 0.86), r=(0.30, 0.12), dolmus=True),
+    # --- dávka hongkong-cars ---
+    "taxi_hk_red":    dict(cls="taxi", L=4.7, W=1.7, cab=(-0.42, 0.22), r=(0.24, 0.20), chrome=True, hk_taxi=True),
+    "van_hk_minibus": dict(cls="van", L=7.0, W=2.1, cab=(0.76, 0.90), r=(0.26, 0.10), hk_minibus=True),
     # Tokio, dávka tokyo-cars (fiktivní siluety): kei auto, taxi se zrcátky na blatnících, kei dodávka, skútr
     "mini_momiji":    dict(cls="mini", L=3.4, W=1.48, cab=(-0.78, 0.40), r=(0.30, 0.18)),
     "taxi_kumo":      dict(cls="taxi", L=4.7, W=1.7, cab=(-0.42, 0.22), r=(0.22, 0.18), chrome=True, fender_mirrors=True),
@@ -264,7 +267,7 @@ def draw_car(cid, spec):
         c.poly([(u1 - 0.02, 0.30), (u1 - 0.02, 0.10), (u1 - ws + 0.04, -0.05), (u1 - ws + 0.04, 0.18)], col=GLASS_HI)
         c.rect(u0 + rw, u1 - ws, -roof_half, roof_half, col=roof_col, paint=None if roof_col else roof_paint, rad=0.10)
 
-    roof_col = (244, 244, 240, 255) if police else None
+    roof_col = (244, 244, 240, 255) if police else (196, 200, 206, 255) if spec.get("hk_taxi") else None
     if cls in ("coupe", "sedan", "taxi", "muscle", "police"):
         cabin(cab0, cab1, roof_col=roof_col, ws=0.20 if cls != "muscle" else 0.16)
     elif cls == "hatchback":
@@ -317,6 +320,24 @@ def draw_car(cid, spec):
                 c.rect(uu, uu + 0.008, -0.50, 0.50, col=OUT)
             c.rect(-0.10, 0.36, 0.93, 0.98, col=OUT)
             c.rect(-0.08, 0.34, 0.945, 0.965, col=(70, 72, 80, 255))
+        elif spec.get("hk_minibus"):
+            # hongkongský minibus: krémová střecha (nelakovaná), zelený lak v pásu po obvodu, boční okna,
+            # dva střešní poklopy, tmavá cedule nad čelním sklem bez nápisu, dveře na levém boku
+            # (v < 0, chodník při jízdě vlevo)
+            CREAM = (238, 230, 206, 255)
+            c.rect(-0.94, cab0 - 0.04, -0.68, 0.68, col=CREAM, rad=0.05)
+            for s_ in (1, -1):
+                c.rect(-0.88, cab0 - 0.06, s_ * 0.80, s_ * 0.90, col=GLASS)
+                for u in (-0.60, -0.30, 0.00, 0.30):
+                    c.rect(u, u + 0.025, s_ * 0.80, s_ * 0.90, paint=P_SIDE)
+            for u in (-0.55, 0.05):
+                c.rect(u, u + 0.16, -0.30, 0.30, col=(206, 198, 176, 255), rad=0.08)
+                c.rect(u + 0.02, u + 0.14, -0.26, 0.26, col=(120, 124, 132, 255), rad=0.06)
+            c.rect(cab0 - 0.10, cab0 - 0.02, -0.56, 0.56, col=OUT, rad=0.10)
+            c.rect(cab0 - 0.09, cab0 - 0.03, -0.52, 0.52, col=(48, 40, 32, 255), rad=0.08)
+            c.rect(cab0 - 0.075, cab0 - 0.045, -0.46, 0.46, col=(232, 160, 48, 255), rad=0.06)
+            c.rect(0.42, 0.66, -0.98, -0.93, col=OUT)
+            c.rect(0.44, 0.64, -0.965, -0.945, col=(70, 72, 80, 255))
         elif spec.get("wander"):
             # obytná dodávka: zaoblená střecha, světlíky
             c.rect(-0.94, 0.56, -0.84, 0.84, paint=P_TOP, rad=0.30)
@@ -394,9 +415,9 @@ def draw_car(cid, spec):
         # nasávání na kapotě
         c.rect(0.38, 0.62, -0.10, 0.10, col=(40, 40, 46, 255), rad=0.04)
     if cls == "taxi":
-        # šachovnicový pruh po bocích mezi koly, cedule bez nápisu na střeše
+        # šachovnicový pruh po bocích mezi koly (hongkongské taxi bez něj), cedule bez nápisu na střeše
         n, u0, u1 = 8, -0.40, 0.36
-        for s in (1, -1):
+        for s in ((1, -1) if not spec.get("hk_taxi") else ()):
             for i in range(n):
                 a = u0 + (u1 - u0) * i / n
                 b = u0 + (u1 - u0) * (i + 1) / n

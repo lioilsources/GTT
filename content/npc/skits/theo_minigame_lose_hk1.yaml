@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo right after beating the player at air hockey in an arcade in Mong Kok, then celebrating with a bubble waffle on the street below.
+id: theo_minigame_lose_hk1
+character: theo
+context: minigame_lose
+city: hongkong
+beats:
+  - npc:
+      en: "Seven to five. On the old table in the corner, the one with the dead fan. It's warped. I know where the puck curves. Sorry. Not sorry."
+      cs: "Sedm pět. Na tom starém stole v rohu, co má mrtvý větrák. Je zkroucený. Vím, kam se puk stáčí. Promiň. Vlastně ne."
+    replies:
+      flirt:
+        en: "You know a lot of secrets for someone so humble."
+        cs: "Na někoho tak skromného znáš dost tajemství."
+      joke:
+        en: "So you cheated with geography."
+        cs: "Takže jsi podváděl pomocí zeměpisu."
+      dry:
+        en: "Good game. You had the better side."
+        cs: "Dobrá hra. Měl jsi lepší stranu."
+    reactions:
+      flirt:
+        en: "Humble. Me. Nobody has ever said that. I'll write it down."
+        cs: "Skromný. Já. To mi ještě nikdo neřekl. Zapíšu si to."
+      joke:
+        en: "Local knowledge. It's not cheating if I wear a flannel shirt."
+        cs: "Místní znalost. Není to podvod, když mám na sobě flanelovou košili."
+      dry:
+        en: "The better side. Yes. The fan blows from your end. I chose wisely."
+        cs: "Lepší stranu. Ano. Větrák fouká od tebe. Vybral jsem si moudře."
+  - npc:
+      en: "I've been coming here since before the neon sign lost its second letter. Now it says something else. I liked it more broken."
+      cs: "Chodím sem od doby, kdy neonu ještě nevypadlo druhé písmeno. Teď je tam napsané něco jiného. Rozbité se mi líbilo víc."
+    replies:
+      flirt:
+        en: "You like things a little broken. Noted."
+        cs: "Máš rád věci trochu rozbité. Beru na vědomí."
+      joke:
+        en: "You liked the sign before it was broken. Classic."
+        cs: "Ten neon se ti líbil dřív, než byl rozbitý. Klasika."
+      dry:
+        en: "Mong Kok has a lot of neon to choose from."
+        cs: "Mong Kok má neonů na výběr dost."
+    reactions:
+      flirt:
+        en: "A little broken. Like the table. And my record player. And, fine, me."
+        cs: "Trochu rozbité. Jako ten stůl. A můj gramofon. A, no dobře, já."
+      joke:
+        en: "I know. I hear it. I can't stop."
+        cs: "Já vím. Slyším se. Nemůžu přestat."
+      dry:
+        en: "Too much. You look up and every street is a pinball machine."
+        cs: "Až moc. Podíváš se nahoru a každá ulice je pinball."
+  - npc:
+      en: "Winner buys snacks. That's my rule, I made it up just now. Bubble waffle from the stall downstairs. Plain. No toppings. Toppings are noise."
+      cs: "Vítěz kupuje svačinu. Moje pravidlo, právě jsem si ho vymyslel. Bublinková vafle ze stánku dole. Obyčejná. Bez polevy. Poleva je šum."
+    replies:
+      flirt:
+        en: "A winner who pays? I'm impressed."
+        cs: "Vítěz, který platí? To se mi líbí."
+      joke:
+        en: "Can I at least have noise on mine?"
+        cs: "Můžu mít aspoň na té svojí šum?"
+      dry:
+        en: "Plain is fine. Thanks."
+        cs: "Obyčejná je v pohodě. Díky."
+    reactions:
+      flirt:
+        en: "Impressed by a waffle. Low bar. I'll take it."
+        cs: "Ohromit vaflí. Laťka nízko. Beru."
+      joke:
+        en: "Mango and chocolate. Fine. I'll look away while you eat it."
+        cs: "Mango a čokoláda. Dobře. Budu se dívat jinam, zatímco to budeš jíst."
+      dry:
+        en: "Plain. Crispy bubbles, soft inside. You have taste."
+        cs: "Obyčejná. Křupavé bublinky, uvnitř měkká. Máš vkus."
+  - npc:
+      en: "You can break the bubbles off one by one. Like bubble wrap, but edible. I've been doing it for ten minutes. It's meditation."
+      cs: "Bublinky se dají odlamovat jedna po druhé. Jako bublinková fólie, ale jedlá. Dělám to deset minut. Je to meditace."
+    replies:
+      flirt:
+        en: "You look very peaceful. It's a good look."
+        cs: "Vypadáš hrozně klidně. Sluší ti to."
+      joke:
+        en: "Next level: air hockey with a waffle."
+        cs: "Další level: air hockey s vaflí."
+      dry:
+        en: "I just eat it. It's faster."
+        cs: "Já ji prostě sním. Je to rychlejší."
+    reactions:
+      flirt:
+        en: "Peaceful. I just won. Ask me again after a loss."
+        cs: "Klidně. Právě jsem vyhrál. Zeptej se mě znovu po prohře."
+      joke:
+        en: "Don't. I'd win that too, and then I'd be hungry."
+        cs: "Nedělej. To bych vyhrál taky a pak bych měl hlad."
+      dry:
+        en: "Faster. Sure. But then it's just food, not a ritual."
+        cs: "Rychlejší. Jasně. Jenže pak je to jen jídlo, ne rituál."
+  - npc:
+      en: "Okay. Rematch next time, you can pick the table. Not the one with the dead fan. That one's mine."
+      cs: "Dobře. Příště odveta a stůl si můžeš vybrat. Jen ne ten s mrtvým větrákem. Ten je můj."
+    replies:
+      flirt:
+        en: "Then I'll just have to steal it from you."
+        cs: "Tak ti ho budu muset ukrást."
+      joke:
+        en: "I'll bring my own fan."
+        cs: "Přinesu si vlastní větrák."
+      dry:
+        en: "Deal. Thanks for the waffle."
+        cs: "Platí. Díky za vafli."
+    reactions:
+      flirt:
+        en: "Steal it. Try. I'll be there, defending it. See you."
+        cs: "Ukrást. Zkus to. Budu tam a budu ho bránit. Zatím."
+      joke:
+        en: "A portable fan. In Mong Kok. You'll fit right in. See you."
+        cs: "Přenosný větrák. V Mong Koku. Úplně zapadneš. Zatím."
+      dry:
+        en: "Anytime. Winner buys, remember. So practice."
+        cs: "Rádo se stalo. Vítěz platí, pamatuj. Tak trénuj."

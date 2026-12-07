@@ -175,6 +175,18 @@ nápisu nad čelním sklem, posuvné dveře na pravém boku (nelakované).
 | istanbul-cars | taxi_ceylan | Ceylan 74 Taksi | taxi | 4,2 × 1,65 | 59 × 148 | ceylan_yellow | istanbul |
 | istanbul-cars | van_dolmus | Kervan Dolmuş | dodávka (minibus) | 6 × 2 | 71 × 212 | dolmus_yellow | istanbul |
 
+**Hongkong, dávka hongkong-cars** (M11-S3, `plans/M11_HONGKONG.md` bod 5, styl H – neonová noc nad
+přístavem): dvě místní vozidla, siluety fiktivní (R10), formát a vrstvy stejné jako výše. Taxi:
+sedan s mírně zaoblenými rohy, stříbrná střecha (nelakovaná), střešní cedule bez nápisu, bez
+šachovnice, chromová lišta. Minibus: třída `van`, krémová střecha (nelakovaná) se dvěma poklopy,
+zelený lak v pásu po obvodu, boční okna, tmavá cedule s jantarovým pruhem nad čelním sklem bez
+nápisu, dveře na levém boku (jízda vlevo).
+
+| dávka | id | jméno (fiktivní) | třída | délka × šířka m | plátno px (š × v) | lak | města |
+|---|---|---|---|---|---|---|---|
+| hongkong-cars | taxi_hk_red | Fung 88 Cab | taxi | 4,7 × 1,7 | 60 × 166 | fung_red | hongkong |
+| hongkong-cars | van_hk_minibus | Pak Hok 16 | dodávka (minibus) | 7 × 2,1 | 74 × 247 | pak_hok_green | hongkong |
+
 **Tokio, dávka tokyo-cars** (M4-S5, `plans/M4_TOKIO.md` bod 5, styl D): čtyři místní vozidla,
 siluety fiktivní (R10), formát a vrstvy stejné jako výše. Kei auto: vysoká hranatá kabina skoro
 po celé délce, krátká kapota. Taxi: hranatý sedan, zrcátka na předních blatnících, cedule bez
@@ -255,6 +267,10 @@ Města `prague`, `tokyo`, `moscow` → 6 postav × 5 souborů × 3 města = 90 o
 Istanbul (dávka istanbul-npc, M9-S3) přidává `istanbul` → dalších 30 obrázků; podoby: současní
 Istanbulané (influencerka v trenčkotu, barista z kahvehane, starší taxikář s knírem, knihomolka
 v kardiganu, muzikant s dlouhokrkou loutnou, manažerka v saku), popisy v `tools/art/make_npc_cities.py`.
+Hongkong (dávka hongkong-npc, M11-S3) přidává `hongkong` → dalších 30 obrázků; podoby: současní
+Hongkonžané (influencerka v pastelovém saku, barista v zástěře a kulatých brýlích, starší taxikář
+v košili s krátkým rukávem, knihomolka v kardiganu, muzikant s kytarou v džínové bundě, manažerka
+v šedém saku), seedy 1701–1706.
 
 | id | archetyp | Praha | Tokio | Moskva |
 |---|---|---|---|---|
@@ -323,6 +339,10 @@ Klient: výběr portrétu podle města s návratem na `assets/npc/<id>*.png` pop
 - **Portréty NPC Istanbulu (istanbul-npc)**, 4. 12. 2026: `assets/npc/istanbul/<id>{,_happy,_neutral,_annoyed}.png` 1024² a `<id>_bust.png` 768×1280, 6 postav × 5 souborů = 30, styl a ořez jako gtt-npc-cities, seedy 1401–1406, průhledné pozadí (BiRefNet), 256 barev. `run_board.py` a `run_rmbg.py` berou `--base` (URL ComfyUI); `run_rmbg.py` bez `--comfy-input` nahrává vstup přes `/upload/image`.
 - **Textury Istanbulu (styl F)**, 4. 12. 2026: `assets/cities/istanbul/{asphalt,sidewalk,roof}.png` 512² bezešvé procedurálně (`tools/art/proc_tex_istanbul.py`): chladný modrošedý asfalt, šestiúhelníková slonovinová dlažba, terakotové prejzy.
 - **Auta, dávka istanbul-cars**, 4. 12. 2026: sedan_ceylan, taxi_ceylan (59×148) a dolmuš van_dolmus (71×212) procedurálně (`tools/art/cars_proc.py`). Taxi: šachovnice a cedule bez nápisu jako ostatní taxi. Dolmuš: hladká střecha, boční okna, cedule bez nápisu, posuvné dveře na pravém boku.
+- **Auta, dávka hongkong-cars**, 7. 12. 2026: taxi_hk_red (60×166) a minibus van_hk_minibus (74×247) procedurálně (`tools/art/cars_proc.py`, volby `hk_taxi` a `hk_minibus`). Taxi: stříbrná střecha, cedule bez nápisu, bez šachovnice. Minibus: krémová střecha s poklopy, cedule bez nápisu, dveře na levém boku.
 - **Istanbul (styl F), 4. 12. 2026:** 25 pohlednic `assets/postcards/istanbul/<id>.png` 1080×1350 (id z `content/cities/istanbul/landmarks.yaml`), style board `assets/styleboard/istanbul/` (2× křižovatka, 1 pohlednice), 8 fotomíst `assets/photos/istanbul/<id>.png` podle spotů `kind: photo` a 3 suvenýry `assets/souvenirs/<id>.png` 512² (mozaiková lampa, íznický talíř, nazar amulet). Generováno na SPARKu a na L40S stejným modelem a workflow. Opakované potíže: kaligrafie v orámování a vlysech, vlajky, cedulky v bazarech, hieroglyfy na obelisku a dětské kočárky (anglické „strollers“ = chodci → v promptu „pedestrians“). Řešeno opravnými várkami (Rüstem Paşa jako exteriér, bazary jako zátiší) a plochým přebarvením zbytků. Taksim bez pomníku.
+- **Portréty NPC Hongkongu (hongkong-npc) a style board H**, 7. 12. 2026: `assets/npc/hongkong/<id>{,_happy,_neutral,_annoyed}.png` 1024² a `<id>_bust.png` 768×1280, 6 postav × 5 souborů = 30, styl a ořez jako gtt-npc-cities, seedy 1701–1706, průhledné pozadí (BiRefNet), 256 barev. Style board `assets/styleboard/hongkong/` (1 křižovatka, 2 pohlednice hodinové věže v TST): styl H, neonová noc nad přístavem, ploché výplně, modrozelená noc, rumělková, nefritová, bambusová žluť, neonová purpurová jen jako akcent (`tools/art/make_hongkong1.py style`). Křižovatka vyšla spíš v nadhledu než kolmo shora, druhá varianta (s21) měla neonové písmeno, nepoužitá.
 - **Auta, dávka tokyo-cars**, 4. 12. 2026: mini_momiji, van_kotori (53×120), taxi_kumo (60×166) a skútr micro_suzume (24×62) procedurálně (`tools/art/cars_proc.py`, nové volby `fender_mirrors` a `moped`).
+- **Textury Ria (styl G)**, 7. 12. 2026: `assets/cities/rio/{asphalt,sidewalk,roof}.png` 512² bezešvé procedurálně (`tools/art/proc_tex_rio.py`): teplý šedý asfalt, mozaiková dlažba z bílého vápence s tmavými vlnami (vlastní vzor), oranžové koloniální prejzy; `surface/` přes `tools/art/surface_detail.py`.
+- **Textury Hongkongu (styl H)**, 7. 12. 2026: `assets/cities/hongkong/{asphalt,sidewalk,roof}.png` 512² bezešvé procedurálně (`tools/art/proc_tex_hongkong.py`) z palety `color.city.hongkong` (asfalt #3E4449, chodník #D3D7CC, střecha #8FA39C): asfalt se dvěma plochými tóny skvrn a kamínky, čtvercová betonová dlažba 8 × 8, ploché betonové střechy se švy a větracími šachtami s tvrdým stínem; `surface/` přes `tools/art/surface_detail.py`.
 - **Auta, dávka rio-cars**, 7. 12. 2026: mini_tatu (55×143), van_jangada (62×159) a moto-taxi spec_mototaxi (27×71) procedurálně (`tools/art/cars_proc.py`, nové volby `beetle`, `kombi_bus`, `moto`). Bez znaků značek, cedulí a čísel.

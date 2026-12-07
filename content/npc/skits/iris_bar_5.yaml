@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris in a small bar in Lapa under the old arches with a novel and pão de queijo while samba drifts in from next door. Nobody drives after drinking.
+id: iris_bar_5
+character: iris
+context: bar
+city: rio
+beats:
+  - npc:
+      en: "Hi. Sit, if you can stand the noise. Samba next door tonight, and my novel is trying to keep up. Chapter nine and a warm basket of pão de queijo."
+      cs: "Ahoj. Sedni si, jestli vydržíš ten hluk. Vedle hrajou sambu a moje knížka se snaží držet tempo. Devátá kapitola a teplý košík pão de queijo."
+    replies:
+      flirt:
+        en: "I'll stay for the samba. And the company."
+        cs: "Zůstanu kvůli sambě. A kvůli společnosti."
+      joke:
+        en: "Chapter nine at samba tempo. Must be a page-turner."
+        cs: "Devátá kapitola v tempu samby. To musí být čtivé."
+      dry:
+        en: "Thanks. Are the cheese rolls good?"
+        cs: "Díky. Jsou ty sýrové bochánky dobré?"
+    reactions:
+      flirt:
+        en: "The company reads slowly. I hope that's fine."
+        cs: "Společnost čte pomalu. Snad to nevadí."
+      joke:
+        en: "The pages turn themselves on the off-beat."
+        cs: "Stránky se otáčejí samy, do rytmu."
+      dry:
+        en: "Warm and chewy. Take two before they disappear."
+        cs: "Teplé a vláčné. Vezmi si dva, než zmizí."
+  - npc:
+      en: "Look up. The old white arches over the street. In my book, every time a tram crosses them, someone falls in love. The author loved trams."
+      cs: "Podívej se nahoru. Staré bílé oblouky nad ulicí. V mé knížce se pokaždé, když po nich přejede tramvaj, někdo zamiluje. Autor miloval tramvaje."
+    replies:
+      flirt:
+        en: "Then I'll wait for the next tram."
+        cs: "Tak počkám na další tramvaj."
+      joke:
+        en: "Romance by public transport. Very efficient."
+        cs: "Romance hromadnou dopravou. Hrozně efektivní."
+      dry:
+        en: "Does the yellow tram still run up there?"
+        cs: "Jezdí tam nahoře ještě ta žlutá tramvaj?"
+    reactions:
+      flirt:
+        en: "It runs by day. Tonight you'll have to manage without it."
+        cs: "Jezdí přes den. Dneska večer se budeš muset obejít bez ní."
+      joke:
+        en: "Cheaper than flowers, and it comes with a view."
+        cs: "Levnější než květiny a k tomu výhled."
+      dry:
+        en: "By day, up to Santa Teresa. At night the arches just glow."
+        cs: "Přes den, nahoru do Santa Teresy. V noci oblouky jen svítí."
+  - npc:
+      en: "The story: a woman sells sweets in Lapa, a man buys one brigadeiro every evening and never says why. Two hundred pages. Still just brigadeiros."
+      cs: "Děj: žena prodává v Lapě sladkosti a jeden muž si u ní každý večer koupí jedno brigadeiro a nikdy neřekne proč. Dvě stě stran. Pořád jen brigadeira."
+    replies:
+      flirt:
+        en: "He's shy. One sweet a night is a love letter."
+        cs: "Je stydlivý. Jedna sladkost za večer je milostný dopis."
+      joke:
+        en: "Two hundred brigadeiros. He's not in love, he's hooked."
+        cs: "Dvě stě brigadeir. Ten není zamilovaný, ten je závislý."
+      dry:
+        en: "Slow book. Is it good?"
+        cs: "Pomalá knížka. Je dobrá?"
+    reactions:
+      flirt:
+        en: "A love letter in chocolate. I'm underlining that."
+        cs: "Milostný dopis z čokolády. To si podtrhnu."
+      joke:
+        en: "That's my theory too. I wrote it in the margin. In pencil."
+        cs: "To je i moje teorie. Napsala jsem ji na okraj. Tužkou."
+      dry:
+        en: "Slow and sweet. Like everything in Lapa after nine."
+        cs: "Pomalá a sladká. Jako všechno v Lapě po deváté."
+  - npc:
+      en: "The band next door just started a slow one. The whole street is singing along. I can't read through this. I don't want to, either."
+      cs: "Vedle právě začali hrát něco pomalého. Celá ulice zpívá s nimi. Přes tohle se číst nedá. A ani nechci."
+    replies:
+      flirt:
+        en: "Then close the book. Listen with me."
+        cs: "Tak zavři knížku. Poslouchej se mnou."
+      joke:
+        en: "Read it out loud. In samba rhythm."
+        cs: "Čti nahlas. V rytmu samby."
+      dry:
+        en: "Bookmark it. The song won't wait."
+        cs: "Založ to. Písnička čekat nebude."
+    reactions:
+      flirt:
+        en: "Closed. With a bookmark. I'm not reckless."
+        cs: "Zavřená. Se záložkou. Nejsem lehkomyslná."
+      joke:
+        en: "Chapter nine as a samba. The author would faint."
+        cs: "Devátá kapitola jako samba. Autor by omdlel."
+      dry:
+        en: "Bookmarked. You're right. Some things only happen once."
+        cs: "Založeno. Máš pravdu. Některé věci se stanou jen jednou."
+  - npc:
+      en: "That was perfect. I'll finish the chapter at home. You take a taxi or the metro from Cinelândia, not the car. Nobody drives after a night in Lapa."
+      cs: "To bylo dokonalé. Kapitolu dočtu doma. Ty jeď taxíkem nebo metrem z Cinelândie, ne autem. Po večeru v Lapě nikdo neřídí."
+    replies:
+      flirt:
+        en: "Share a taxi? Then I'll hear how chapter nine ends."
+        cs: "Vezmeme taxík napůl? Aspoň uslyším, jak končí devátá kapitola."
+      joke:
+        en: "Metro it is. I'll sing the samba to the whole carriage."
+        cs: "Tak metrem. Zazpívám sambu celému vagonu."
+      dry:
+        en: "Metro. Goodnight, enjoy the book."
+        cs: "Metrem. Dobrou noc, užij si knížku."
+    reactions:
+      flirt:
+        en: "Half a taxi, half a chapter. Deal. Goodnight."
+        cs: "Půl taxíku, půl kapitoly. Platí. Dobrou noc."
+      joke:
+        en: "The carriage deserves it. Goodnight."
+        cs: "Ten vagon si to zaslouží. Dobrou noc."
+      dry:
+        en: "I will. Slowly. Goodnight."
+        cs: "Užiju. Pomalu. Dobrou noc."

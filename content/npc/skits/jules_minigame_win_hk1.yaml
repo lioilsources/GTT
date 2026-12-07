@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules right after the player beat him at air hockey in a noisy arcade in Mong Kok, with a bubble waffle cooling on the machine next to them.
+id: jules_minigame_win_hk1
+character: jules
+context: minigame_win
+city: hongkong
+beats:
+  - npc:
+      en: "Seven to three. In air hockey. I play guitar every day, my wrists should be legendary. Apparently they're decorative."
+      cs: "Sedm tři. V air hockeyi. Na kytaru hraju každý den, zápěstí bych měl mít legendární. Zřejmě jsou jen na ozdobu."
+    replies:
+      flirt:
+        en: "Decorative wrists look good on you."
+        cs: "Ozdobná zápěstí ti sluší."
+      joke:
+        en: "Maybe strum the puck next time."
+        cs: "Příště to zkus na puk brnknout."
+      dry:
+        en: "You were fast. Just late."
+        cs: "Rychlý jsi byl. Jen pozdě."
+    reactions:
+      flirt:
+        en: "Thanks. I'll wear them to all my defeats."
+        cs: "Díky. Budu je nosit na všechny svoje prohry."
+      joke:
+        en: "I did. It went straight into my own goal. In tune, though."
+        cs: "Brnkl jsem. Letěl rovnou do mojí branky. Ale aspoň čistě."
+      dry:
+        en: "Fast and late. That's my whole timing problem. On stage too."
+        cs: "Rychlý a pozdě. To je celý můj problém s timingem. Na pódiu taky."
+  - npc:
+      en: "This arcade is so loud I couldn't hear the puck. Forty machines beeping, a dance game behind us, and someone winning a giant plush fish."
+      cs: "V téhle herně je takový hluk, že jsem ani neslyšel puk. Čtyřicet automatů pípá, za námi taneční hra a někdo právě vyhrál obří plyšovou rybu."
+    replies:
+      flirt:
+        en: "I could hear you laughing, though."
+        cs: "Tvůj smích byl ale slyšet."
+      joke:
+        en: "So you lost to the noise, not to me."
+        cs: "Takže jsi prohrál s hlukem, ne se mnou."
+      dry:
+        en: "It's Mong Kok. Everything is loud."
+        cs: "Je to Mong Kok. Všechno je tu hlasité."
+    reactions:
+      flirt:
+        en: "That was a nervous laugh. But thanks for listening."
+        cs: "To byl nervózní smích. Ale díky, že posloucháš."
+      joke:
+        en: "Exactly. Write that on the scoreboard. In small letters."
+        cs: "Přesně. Napiš to na tabuli. Malým písmem."
+      dry:
+        en: "Even the street outside. The neon buzzes in B flat."
+        cs: "I ulice venku. Neony bzučí v béčku."
+  - npc:
+      en: "Here, the loser's prize. A bubble waffle, still warm. I bought it before the game, very confident. Take the first bubble."
+      cs: "Tady, cena pro poraženého. Bublinková vafle, ještě teplá. Koupil jsem ji před hrou, hodně sebevědomě. Vezmi si první bublinu."
+    replies:
+      flirt:
+        en: "Only if you take the second."
+        cs: "Jen když si ty vezmeš druhou."
+      joke:
+        en: "The loser's prize goes to the winner? Nice system."
+        cs: "Cenu pro poraženého dostane vítěz? Dobrý systém."
+      dry:
+        en: "Thanks. Crispy."
+        cs: "Díky. Křupavá."
+    reactions:
+      flirt:
+        en: "Deal. Bubble by bubble. Slowly."
+        cs: "Platí. Bublinu po bublině. Pomalu."
+      joke:
+        en: "Arcade economics. Nobody understands it. Least of all me."
+        cs: "Ekonomika herny. Nikdo jí nerozumí. Já ze všech nejmíň."
+      dry:
+        en: "Crispy outside, soft inside. Like my defence."
+        cs: "Zvenku křupavá, uvnitř měkká. Jako moje obrana."
+  - npc:
+      en: "I have a gig later on Nathan Road. Busking, near the bus stops. I'll tell the crowd I lost seven to three. They love an honest musician."
+      cs: "Večer hraju na Nathan Road. Na ulici, u zastávek autobusů. Řeknu lidem, že jsem prohrál sedm tři. Upřímné muzikanty mají rádi."
+    replies:
+      flirt:
+        en: "Tell them who beat you. Point at me."
+        cs: "Řekni jim, kdo tě porazil. Ukaž na mě."
+      joke:
+        en: "Sing it as a ballad. Seven sad verses."
+        cs: "Zazpívej to jako baladu. Sedm smutných slok."
+      dry:
+        en: "Good luck with the gig."
+        cs: "Hodně štěstí na hraní."
+    reactions:
+      flirt:
+        en: "Point at you? Then nobody will look at me. Risky."
+        cs: "Ukázat na tebe? Pak se na mě nikdo nepodívá. Riskantní."
+      joke:
+        en: "Seven verses for your goals, three for mine. Short ones."
+        cs: "Sedm slok za tvoje góly, tři za moje. Krátké."
+      dry:
+        en: "Thanks. If it rains, I'll play under the shop awnings."
+        cs: "Díky. Jestli bude pršet, budu hrát pod markýzami obchodů."
+  - npc:
+      en: "Rematch next time I'm in Mong Kok? I'll practise. On a table, not a guitar. Thanks for the game, it was the best defeat this week."
+      cs: "Odveta, až budu zase v Mong Koku? Budu trénovat. Na stole, ne na kytaře. Díky za hru, byla to nejlepší prohra tohohle týdne."
+    replies:
+      flirt:
+        en: "I'll be here. Bring another waffle."
+        cs: "Budu tady. Přines další vafli."
+      joke:
+        en: "Practise hard. I'll still win."
+        cs: "Trénuj tvrdě. Stejně vyhraju."
+      dry:
+        en: "Rematch. Same table. Bye."
+        cs: "Odveta. Stejný stůl. Ahoj."
+    reactions:
+      flirt:
+        en: "Two waffles. One for luck. See you!"
+        cs: "Dvě vafle. Jednu pro štěstí. Uvidíme se!"
+      joke:
+        en: "Confidence! I'll write a song about that too. Bye!"
+        cs: "Sebevědomí! O tom taky napíšu písničku. Ahoj!"
+      dry:
+        en: "Same table. Same puck. Different ending. Bye!"
+        cs: "Stejný stůl. Stejný puk. Jiný konec. Ahoj!"

@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray finds the player in his red taxi by the Clock Tower in Tsim Sha Tsui; he has a fare in Wan Chai and they take the Cross-Harbour Tunnel together.
+id: ray_car_owner_hk1
+character: ray
+context: car_owner
+city: hongkong
+beats:
+  - npc:
+      en: "Hello there. That's my red taxi. I know her by the dent on the left door. And by the man who's supposed to be behind the wheel. Me."
+      cs: "Ahoj. To je můj červený taxík. Poznám ho podle důlku na levých dveřích. A podle chlapa, co má sedět za volantem. Mě."
+    replies:
+      flirt:
+        en: "She's lovely. Like her owner."
+        cs: "Je krásný. Jako jeho majitel."
+      joke:
+        en: "She invited me in. Doors were open."
+        cs: "Pozval mě dál. Dveře byly otevřené."
+      dry:
+        en: "Sorry. I need a ride. I'll move over."
+        cs: "Promiň. Potřebuju se svézt. Přesednu si."
+    reactions:
+      flirt:
+        en: "Lovely and old, both of us. Don't push it."
+        cs: "Krásní a staří, oba dva. Nepřeháněj to."
+      joke:
+        en: "Ha! She does that. No loyalty in this heat."
+        cs: "Cha! To dělá. V tomhle vedru žádná věrnost."
+      dry:
+        en: "Good. Passenger seat. The best seat for thinking."
+        cs: "Dobře. Na místo spolujezdce. Nejlepší místo na přemýšlení."
+  - npc:
+      en: "Now. I have a fare waiting in Wan Chai. Other side of Victoria Harbour. The ferry is for people. Taxis go under the water."
+      cs: "Tak. V Wan Chai na mě čeká zákazník. Na druhé straně Victoria Harbour. Trajekt je pro lidi. Taxíky jezdí pod vodou."
+    replies:
+      flirt:
+        en: "Under the sea with you? Sounds romantic."
+        cs: "S tebou pod mořem? To zní romanticky."
+      joke:
+        en: "Does the taxi know how to swim?"
+        cs: "Umí ten taxík plavat?"
+      dry:
+        en: "The Cross-Harbour Tunnel, then."
+        cs: "Takže Cross-Harbour Tunnel."
+    reactions:
+      flirt:
+        en: "Romantic? Wait for the queue at the toll. Then tell me romantic."
+        cs: "Romanticky? Počkej na frontu u mýtného. Pak mi řekni romanticky."
+      joke:
+        en: "No. That's why we take the tunnel. Ha!"
+        cs: "Neumí. Proto jedeme tunelem. Cha!"
+      dry:
+        en: "The tunnel. You know the city. Good."
+        cs: "Tunelem. Znáš to tu. Dobře."
+  - npc:
+      en: "Here's my theory. Above us, the whole harbour. Ferries, junk boats, the skyline. Down here, just tiles and lights. Most of life is the tunnel part."
+      cs: "Mám takovou teorii. Nad námi celý přístav. Trajekty, džunky, panorama. Tady dole jen kachličky a světla. Většina života je ta část v tunelu."
+    replies:
+      flirt:
+        en: "The tunnel part is nice with good company."
+        cs: "Ta část v tunelu je s dobrou společností hezká."
+      joke:
+        en: "So life is a toll road?"
+        cs: "Takže život je zpoplatněná silnice?"
+      dry:
+        en: "And then you come out the other side."
+        cs: "A pak vyjedeš na druhé straně."
+    reactions:
+      flirt:
+        en: "Company, yes. Flattery, no. Eyes on the lights."
+        cs: "Společnost ano. Lichotky ne. Sleduj světla."
+      joke:
+        en: "Everything is a toll road, my friend. Some pay in money, some in time."
+        cs: "Všechno je zpoplatněná silnice. Někdo platí penězi, někdo časem."
+      dry:
+        en: "Exactly. Into the neon. You understand the theory."
+        cs: "Přesně. Rovnou do neonů. Teorii chápeš."
+  - npc:
+      en: "Wan Chai. Smell that? Roast goose hanging in the window. My fare can wait two minutes. A man must look at a good goose."
+      cs: "Wan Chai. Cítíš to? Pečená husa visí ve výloze. Zákazník dvě minuty počká. Na dobrou husu se chlap musí podívat."
+    replies:
+      flirt:
+        en: "I'd rather look at you than the goose."
+        cs: "Radši se dívám na tebe než na husu."
+      joke:
+        en: "Can we take the goose as a passenger?"
+        cs: "Můžeme vzít husu jako pasažéra?"
+      dry:
+        en: "Go on. I'll watch the car."
+        cs: "Jen běž. Pohlídám auto."
+    reactions:
+      flirt:
+        en: "Then you have bad taste. Look at the goose."
+        cs: "Tak to máš špatný vkus. Dívej se na husu."
+      joke:
+        en: "Only if she pays the fare. Geese never tip."
+        cs: "Jen když zaplatí jízdné. Husy nikdy nedávají spropitné."
+      dry:
+        en: "Watch it from the passenger seat. Ha!"
+        cs: "Z místa spolujezdce. Cha!"
+  - npc:
+      en: "There's my fare, waving like it is typhoon season. Out you go. Next time you want my taxi, just ask. I like company under the harbour."
+      cs: "Tamhle je můj zákazník, mává jako o život. Vystupovat. Příště, až budeš chtít můj taxík, prostě se zeptej. Pod přístavem mám rád společnost."
+    replies:
+      flirt:
+        en: "Then save me the passenger seat."
+        cs: "Tak mi drž místo spolujezdce."
+      joke:
+        en: "Tell the dent I said goodbye."
+        cs: "Vyřiď tomu důlku, že se loučím."
+      dry:
+        en: "Thanks for the ride, Ray."
+        cs: "Díky za svezení, Rayi."
+    reactions:
+      flirt:
+        en: "It's yours. The driver's seat stays mine. Go well."
+        cs: "Je tvoje. Volant zůstává mně. Šťastnou cestu."
+      joke:
+        en: "Ha! The dent will miss you. I won't. Bye!"
+        cs: "Cha! Důlku se bude stýskat. Mně ne. Měj se!"
+      dry:
+        en: "Thank the tunnel. It did the hard work. Bye!"
+        cs: "Poděkuj tunelu. Odvedl tu těžkou práci. Měj se!"

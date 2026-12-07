@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris has just cut the player's line in a kite duel on the Aterro do Flamengo, with plain cotton line and a trick from an old book.
+id: iris_minigame_lose_6
+character: iris
+context: minigame_lose
+city: rio
+beats:
+  - npc:
+      en: "Oh no, there it goes. Your kite, drifting over the Aterro toward the bay. I cut your line. Sorry. Not very sorry."
+      cs: "Ale ne, tamhle letí. Tvůj drak plachtí nad Aterrem k zátoce. Přeťala jsem ti šňůru. Promiň. Ne moc."
+    replies:
+      flirt:
+        en: "You can cut my line any time."
+        cs: "Moji šňůru můžeš přetnout kdykoli."
+      joke:
+        en: "It's not lost. It's going on holiday."
+        cs: "Neztratil se. Jede na dovolenou."
+      dry:
+        en: "Good duel. You win."
+        cs: "Dobrý souboj. Vyhráváš."
+    reactions:
+      flirt:
+        en: "Careful, that sounds like the first line of a novel."
+        cs: "Opatrně, to zní jako první věta románu."
+      joke:
+        en: "To the beach at Flamengo. It'll send a postcard."
+        cs: "Na pláž ve Flamengu. Pošle pohlednici."
+      dry:
+        en: "I do. It surprises me too. Pleasantly."
+        cs: "Vyhrávám. Překvapuje to i mě. Příjemně."
+  - npc:
+      en: "Plain cotton line, no glass, nothing sharp. Just the angle. I read it in an old book: let the other line come to you, then pull long and slow."
+      cs: "Obyčejná bavlněná šňůra, žádné sklo, nic ostrého. Jen úhel. Četla jsem to ve staré knížce: nech druhou šňůru přijít k sobě a pak táhni dlouze a pomalu."
+    replies:
+      flirt:
+        en: "Long and slow. You make it sound romantic."
+        cs: "Dlouze a pomalu. Říkáš to nějak romanticky."
+      joke:
+        en: "You learned kite fighting from a library book?"
+        cs: "Draky jsi se naučila pouštět z knížky z knihovny?"
+      dry:
+        en: "Angle over force. Makes sense."
+        cs: "Úhel místo síly. Dává to smysl."
+    reactions:
+      flirt:
+        en: "It's physics. Romantic physics, maybe."
+        cs: "To je fyzika. Možná romantická fyzika."
+      joke:
+        en: "Chapter four. Very dog-eared."
+        cs: "Čtvrtá kapitola. Hodně ohmataná."
+      dry:
+        en: "It does. Most things work better slowly."
+        cs: "Dává. Většina věcí funguje líp pomalu."
+  - npc:
+      en: "Look around. Kids running with kites, a grandfather taping a tail, the Sugarloaf behind them all. I could read here for hours and never open the book."
+      cs: "Rozhlédni se. Děti běhají s draky, děda lepí ocas izolepou a za nimi Cukrová homole. Mohla bych tu číst hodiny a knížku vůbec neotevřít."
+    replies:
+      flirt:
+        en: "I'd rather look at you. But the view's nice too."
+        cs: "Radši koukám na tebe. Ale výhled je taky pěkný."
+      joke:
+        en: "That grandfather's kite is more tape than kite."
+        cs: "Dědův drak je víc izolepa než drak."
+      dry:
+        en: "Good wind today. Steady."
+        cs: "Dneska dobrý vítr. Stálý."
+    reactions:
+      flirt:
+        en: "Look at the kites. I'm blushing and it's thirty degrees."
+        cs: "Koukej na draky. Červenám se a je třicet stupňů."
+      joke:
+        en: "And it still flies better than yours did. Sorry."
+        cs: "A stejně létá líp než ten tvůj. Promiň."
+      dry:
+        en: "Sea breeze in the afternoon. Every day, almost like a promise."
+        cs: "Odpoledne mořský vánek. Každý den, skoro jako slib."
+  - npc:
+      en: "I have a spare kite in my bag. Paper, blue, a little lopsided. I made it from a pattern in the back of a novel. Want it?"
+      cs: "V tašce mám náhradního draka. Papírový, modrý, trochu nakřivo. Udělala jsem ho podle střihu ze zadní strany románu. Chceš ho?"
+    replies:
+      flirt:
+        en: "A gift from you? I won't fly it, I'll just keep it."
+        cs: "Dárek od tebe? Nebudu ho pouštět, jen si ho nechám."
+      joke:
+        en: "Lopsided? Then it'll fly just like me."
+        cs: "Nakřivo? Tak bude létat přesně jako já."
+      dry:
+        en: "Yes, thanks. Rematch?"
+        cs: "Jo, díky. Odveta?"
+    reactions:
+      flirt:
+        en: "Kites are for flying. Keep it and fly it. Both."
+        cs: "Draci jsou na létání. Nech si ho a pouštěj ho. Obojí."
+      joke:
+        en: "Then you two will understand each other."
+        cs: "Tak si budete rozumět."
+      dry:
+        en: "Rematch. And I'll go easy on you. A bit."
+        cs: "Odveta. A budu na tebe hodná. Trochu."
+  - npc:
+      en: "The sun's going down behind the hills. Last flight. And if I cut you again, I'll buy you a coconut. Cold, straight from the cart."
+      cs: "Slunce zapadá za kopce. Poslední let. A jestli ti šňůru přetnu znovu, koupím ti kokos. Studený, rovnou z vozíku."
+    replies:
+      flirt:
+        en: "Then I almost want to lose."
+        cs: "To skoro chci prohrát."
+      joke:
+        en: "Two coconuts. Emotional damages."
+        cs: "Dva kokosy. Odškodné za citovou újmu."
+      dry:
+        en: "Deal. Coconut either way."
+        cs: "Platí. Kokos tak jako tak."
+    reactions:
+      flirt:
+        en: "Don't you dare. Play properly. Then we'll see about the coconut."
+        cs: "Opovaž se. Hraj pořádně. Pak se uvidí s tím kokosem."
+      joke:
+        en: "One coconut, two straws. Final offer."
+        cs: "Jeden kokos, dvě brčka. Poslední nabídka."
+      dry:
+        en: "Either way. Up it goes."
+        cs: "Tak jako tak. A jde nahoru."
