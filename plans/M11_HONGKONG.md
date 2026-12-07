@@ -92,7 +92,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 4 grafika | | todo |
 | 5 auta | | todo |
 | 6 minihry | #518, #532, #533, #534 (Mahjong, xiangqi) | wip |
-| 7 skity | | todo |
+| 7 skity | #520 | čeká na Ol1na (DRAFT texty) |
 | 8 rádio | | todo |
 | 9 Spolu | | todo |
 | 10 3D památky | | todo |
