@@ -2136,8 +2136,11 @@ class TuningMinigames {
         okey = TuningMinigamesOkey._(r.sub('okey')),
         daruma = TuningMinigamesDaruma._(r.sub('daruma')),
         kendama = TuningMinigamesKendama._(r.sub('kendama')),
+        dragonboat = TuningMinigamesDragonboat._(r.sub('dragonboat')),
         shogi = TuningMinigamesShogi._(r.sub('shogi')),
-        botao = TuningMinigamesBotao._(r.sub('botao'));
+        botao = TuningMinigamesBotao._(r.sub('botao')),
+        mahjong = TuningMinigamesMahjong._(r.sub('mahjong')),
+        xiangqi = TuningMinigamesXiangqi._(r.sub('xiangqi'));
 
   /// hard cap for every minigame (9.2)
   int timeCapS;
@@ -2232,10 +2235,17 @@ class TuningMinigames {
 
   final TuningMinigamesKendama kendama;
 
+  final TuningMinigamesDragonboat dragonboat;
+
   final TuningMinigamesShogi shogi;
 
   /// M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12)
   final TuningMinigamesBotao botao;
+
+  /// M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md)
+  final TuningMinigamesMahjong mahjong;
+
+  final TuningMinigamesXiangqi xiangqi;
 
   Map<String, Object> toJson() => {
         'time_cap_s': timeCapS,
@@ -2280,8 +2290,11 @@ class TuningMinigames {
         'okey': okey.toJson(),
         'daruma': daruma.toJson(),
         'kendama': kendama.toJson(),
+        'dragonboat': dragonboat.toJson(),
         'shogi': shogi.toJson(),
         'botao': botao.toJson(),
+        'mahjong': mahjong.toJson(),
+        'xiangqi': xiangqi.toJson(),
       };
 }
 
@@ -4669,6 +4682,128 @@ class TuningMinigamesKendama {
       };
 }
 
+class TuningMinigamesDragonboat {
+  TuningMinigamesDragonboat._(_R r)
+      : course = r.i('course'),
+        maxStrokes = r.i('max_strokes'),
+        startGapMs = r.il('start_gap_ms'),
+        minGapMs = r.il('min_gap_ms'),
+        speedupEvery = r.i('speedup_every'),
+        speedupMs = r.i('speedup_ms'),
+        perfectMs = r.i('perfect_ms'),
+        goodMs = r.i('good_ms'),
+        okMs = r.i('ok_ms'),
+        perfectGain = r.i('perfect_gain'),
+        goodGain = r.i('good_gain'),
+        okGain = r.i('ok_gain'),
+        missGain = r.i('miss_gain'),
+        comboStep = r.i('combo_step'),
+        maxBonus = r.i('max_bonus'),
+        maxStamina = r.i('max_stamina'),
+        powerCost = r.i('power_cost'),
+        regen = r.i('regen'),
+        powerPct = r.i('power_pct'),
+        npcBase = r.il('npc_base'),
+        npcSkill = r.il('npc_skill'),
+        npcJitter = r.i('npc_jitter'),
+        perfectPts = r.i('perfect_pts'),
+        goodPts = r.i('good_pts'),
+        okPts = r.i('ok_pts'),
+        powerMult = r.i('power_mult'),
+        leadInMs = r.i('lead_in_ms'),
+        timeCapS = r.i('time_cap_s');
+
+  int course;
+
+  int maxStrokes;
+
+  List<int> startGapMs;
+
+  List<int> minGapMs;
+
+  int speedupEvery;
+
+  int speedupMs;
+
+  int perfectMs;
+
+  int goodMs;
+
+  int okMs;
+
+  int perfectGain;
+
+  int goodGain;
+
+  int okGain;
+
+  int missGain;
+
+  int comboStep;
+
+  int maxBonus;
+
+  int maxStamina;
+
+  int powerCost;
+
+  int regen;
+
+  int powerPct;
+
+  List<int> npcBase;
+
+  /// one rival boat per entry
+  List<int> npcSkill;
+
+  int npcJitter;
+
+  int perfectPts;
+
+  int goodPts;
+
+  int okPts;
+
+  int powerMult;
+
+  /// UI only
+  int leadInMs;
+
+  /// UI only
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'course': course,
+        'max_strokes': maxStrokes,
+        'start_gap_ms': startGapMs,
+        'min_gap_ms': minGapMs,
+        'speedup_every': speedupEvery,
+        'speedup_ms': speedupMs,
+        'perfect_ms': perfectMs,
+        'good_ms': goodMs,
+        'ok_ms': okMs,
+        'perfect_gain': perfectGain,
+        'good_gain': goodGain,
+        'ok_gain': okGain,
+        'miss_gain': missGain,
+        'combo_step': comboStep,
+        'max_bonus': maxBonus,
+        'max_stamina': maxStamina,
+        'power_cost': powerCost,
+        'regen': regen,
+        'power_pct': powerPct,
+        'npc_base': npcBase,
+        'npc_skill': npcSkill,
+        'npc_jitter': npcJitter,
+        'perfect_pts': perfectPts,
+        'good_pts': goodPts,
+        'ok_pts': okPts,
+        'power_mult': powerMult,
+        'lead_in_ms': leadInMs,
+        'time_cap_s': timeCapS,
+      };
+}
+
 class TuningMinigamesShogi {
   TuningMinigamesShogi._(_R r)
       : aiDepth = r.il('ai_depth'),
@@ -4814,6 +4949,75 @@ class TuningMinigamesBotao {
         'ai_power_per_m': aiPowerPerM,
         'star_margins': starMargins,
         'steps_per_frame': stepsPerFrame,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+/// M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md)
+class TuningMinigamesMahjong {
+  TuningMinigamesMahjong._(_R r)
+      : aiErrorPct = r.il('ai_error_pct'),
+        claimGain = r.i('claim_gain'),
+        bigFan = r.i('big_fan'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// chance of a random legal action by difficulty 1-5
+  List<int> aiErrorPct;
+
+  /// the NPC claims a discard that raises its hand value this much
+  int claimGain;
+
+  /// a player win with at least this many fan = 3 stars
+  int bigFan;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'ai_error_pct': aiErrorPct,
+        'claim_gain': claimGain,
+        'big_fan': bigFan,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningMinigamesXiangqi {
+  TuningMinigamesXiangqi._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        maxPlies = r.i('max_plies'),
+        fastPlies = r.i('fast_plies'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// negamax plies per AI level 1..5
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// draw after this many plies
+  int maxPlies;
+
+  /// a win within this many plies = 3 stars
+  int fastPlies;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'max_plies': maxPlies,
+        'fast_plies': fastPlies,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
       };
