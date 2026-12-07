@@ -399,17 +399,18 @@ items:
   - {id: M10-A5, milestone: M10, name: "matice parity pro rozsah M10 zelená", size: M, status: todo}
 
   # ---------- M11 – Hongkong (plans/M11_HONGKONG.md)
-  - {id: M11-S1, milestone: M11, name: "balíček Hongkong: oblast X1, 25 památek, spoty, terén a příroda, Cross-Harbour Tunnel, Peak Road, validate", size: L, status: todo}
+  - {id: M11-S1, milestone: M11, name: "balíček Hongkong: oblast X1, 25 památek, spoty, terén a příroda, Cross-Harbour Tunnel, Peak Road, validate", size: L, status: "čeká na Ol1na", started: 2026-12-07T01:20, done: 2026-12-07T02:10,
+     evidence: "tento PR (obsah, paleta stylu H, terrain_exaggeration 1,0, tolerance validate pro Mid-Levels a Peak, low_deck_samples); balíček pack-hongkong-50a764f8c750 (4,1 MB, 10 040 uzlů, 11 417 hmot, 505 chunků, 52 spotů, 30 tras trajektů), citypack validate hongkong projde, všechny spoty dosažitelné ze startu přes Cross-Harbour Tunnel; na Ol1novi: rozsah X1, Peak Road a vracečka Magazine Gap Road"}
   - {id: M11-S2, milestone: M11, name: "Hongkong v klientech: registrace, balíček, levostranný provoz, paleta stylu H (F-140)", size: M, status: todo}
   - {id: M11-S3, milestone: M11, name: "grafika Hongkongu: style check H, pohlednice, textury, fotomísta, suvenýry, portréty NPC, sprity aut", size: L, status: todo}
   - {id: M11-S4, milestone: M11, name: "místní vozidla Hongkongu: červený taxík, minibus, patrová tramvaj", size: M, status: todo}
   - {id: M11-S5, milestone: M11, name: "místní minihry Hongkongu: Mahjong, Čínské šachy, Dračí lodě", size: L, status: todo}
   - {id: M11-S6, milestone: M11, name: "hongkongské skity a pas", size: M, status: todo}
   - {id: M11-S7, milestone: M11, name: "rádio: čínské lidové vtipy, namluvené na SPARKu", size: S, status: todo}
-  - {id: M11-S8, milestone: M11, name: "Spolu: místnost Hongkongu, nasazení serveru", size: S, status: todo}
+  - {id: M11-S8, milestone: M11, name: "Spolu: místnost Hongkongu, nasazení serveru", size: S, status: wip, started: 2026-12-07T01:30}
   - {id: M11-S9, milestone: M11, name: "3D památky Hongkongu (ruční modely)", size: L, status: todo}
   - {id: M11-S10, milestone: M11, name: "přístavní trajekt přes Victoria Harbour jako rychlý přesun", size: M, status: todo}
-  - {id: M11-A1, milestone: M11, name: "citypack validate hongkong projde", size: S, status: todo}
+  - {id: M11-A1, milestone: M11, name: "citypack validate hongkong projde", size: S, status: hotovo, started: 2026-12-07T01:20, done: 2026-12-07T02:10, evidence: "run/bin/citypack validate hongkong: validate ok (balíček 50a764f8c750)"}
   - {id: M11-A2, milestone: M11, name: "60 fps v Hongkongu na obou telefonech, iPad 6 hratelný", size: S, status: todo}
   - {id: M11-A3, milestone: M11, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
   - {id: M11-A4, milestone: M11, name: "matice parity pro rozsah M11 zelená", size: M, status: todo}

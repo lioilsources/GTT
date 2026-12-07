@@ -408,3 +408,36 @@ budov, 952 chunků, 58 spotů, 159 hran tramvají (T1, nostalgická na İstiklal
   v rozdílu); neplatné uzavření se opraví `ST_MakeValid`, platná zůstávají beze změny.
 - Velký bazar nemá v Overture budovu, je bod (`kind: plaza`).
 
+
+## Hongkong v číslech (M11)
+
+Severní břeh ostrova od Sheung Wan (Hollywood Road, Western Market) přes Central, Admiralty a Wan Chai
+po Causeway Bay a Victoria Park, Mid-Levels a Peak Road / Stubbs Road na Victoria Peak, přístav
+s Cross-Harbour Tunnel a Hung Homem, v Kowloonu Tsim Sha Tsui, Jordan, Yau Ma Tei a Mong Kok po
+Prince Edward (`plans/M11_HONGKONG.md` X1): 10 040 uzlů, 12 098 hran (5 806 ponechaných),
+11 417 hmot budov, 505 chunků, 52 spotů, 344 hran tramvají (ostrovní patrová linka) a 36 zastávek,
+47 431 stromů (OSM 1 125, zbytek Poissonův výsev na zalesněných svazích), 30 tras trajektů,
+balíček 4,1 MB (archiv 3,0 MB, chunky 2,7 MB), daleko pod cílem 12 MB (X11). Build s fetch ~6 min.
+
+- **Jména:** `name_langs: [en]` (X6); čínská jména padají, klienti nemají CJK písmo (jako Tokio).
+- **Výšky budov:** Overture, `default_height_m` 30 (hustá vysoká zástavba); věže přes 300 m
+  (Triangle Tower 367 m, Central Plaza 374 m) se kreslí jako ostatní budovy (X11).
+- **Moře:** Victoria Harbour je v Overture jen popisek jako Bospor, proto `sea_from_land: true` a
+  `water_class_by_name` Victoria Harbour → `sea`.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), terén 0–524 m. Převýšení **1,0**
+  (`city.yaml` `terrain_exaggeration`, nové pole; výchozí 2,0 z `tuning.yaml`): s převýšením 2 by
+  Peak měl 1 100 m a silnice v Mid-Levels (skutečně 15–20 %) by narážely na `max_grade` a vzdálily
+  se terénu až o 200 m. Klienti čtou převýšení z manifestu, beze změny.
+- **Tolerance `validate_terrain`** (jen Hongkong): Magazine Gap, Stubbs, Peak, Kennedy a Robinson
+  Road se vinou po svazích 30–40° ve vracečkách, které jedna mřížka 8 m neunese: okraj silnice mimo
+  terén 1,8 % (`road_gap_share` 0,02), pás vozovky 1,3 % (`road_strip_share` 0,015), terén nad
+  silnicí 0,8 % (`trench_share` 0,01). Nejhorší místo je vracečka Magazine Gap Road nad Kennedy
+  Road: pás vozovky až 76 m od terénu (`road_strip_max_m` 77) – při jízdní zkoušce projet.
+- **Nízké mostovky:** Overture vede Rumsey Street Flyover a sjezdy u Robinson Road a Connaught
+  Road West ve stejné vrstvě jako silnici pod nimi; 86 vzorků mostovky je méně než 2 m nad silnicí.
+  Nové pole `validate_terrain.low_deck_samples` (90) je povolí jen pro Hongkong.
+- **Cross-Harbour Tunnel** (X10): trunk s `is_tunnel` a úrovní −2, ponechaný; do Kowloonu se
+  autem dojede (validate: všechny spoty dosažitelné ze startu na Connaught Road Central).
+  Aberdeen Tunnel končí na hranici oblasti a jako slepý tunel vypadne.
+- **Trajekty:** 30 tras v `ferries.pb` (linky přes přístav i k ostrovům, jen jako čáry, bez jmen
+  dopravců v klientech); přístaviště Central, Wan Chai a Tsim Sha Tsui jsou spoty `kind: ferry`.

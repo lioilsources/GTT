@@ -13,6 +13,12 @@ přepínače v `style`, vlastní efekt až s vyšší verzí po style checku (`p
 Istanbul (M9) = **F, íznická dlaždice a miniatura** (slonovinový papír, kobaltová modř, tyrkys,
 korálová červeň, šalvějová zeleň, zlatý okr, terakotové střechy; plné ploché výplně, vržené stíny
 a zebry jako styl A); stejně jako E zatím jen paleta a přepínače v `style` (`plans/M9_ISTANBUL.md`).
+Hongkong (M11) = **H, neonová noc nad přístavem** (bledý betonový podklad s nádechem nefritu, tmavá
+přístavní modrozelená voda, nefritová zeleň, rumělková červeň památek a taxíků, tramvajová zelená,
+bambusová žluť středových čar, šedozelené ploché střechy; plné ploché výplně, vržené stíny a zebry
+jako styl A). Neonová purpurová je vyhrazená pro akcenty vlastního efektu (neonové okraje nočních
+štítů bez textu), který přijde až s vyšší verzí po style checku; zatím jen paleta a přepínače
+v `style` (`plans/M11_HONGKONG.md`).
 Barvy jsou v `design/tokens.json` → `color.city.<city>`, čísla efektu v `content/tuning.yaml` →
 `style`. Pole `style: style.yaml` v `city.yaml` je zatím jen odkaz na tento dokument; soubor
 nevzniká, protože barvy a čísla mají svá místa.

@@ -86,7 +86,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | | todo |
+| 1 balíček | #PR | čeká na Ol1na |
 | 2 klienti | | todo |
 | 3 styl H | | todo |
 | 4 grafika | | todo |
