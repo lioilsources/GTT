@@ -391,7 +391,8 @@ items:
   - {id: M10-S6, milestone: M10, name: "skity Ria a pas", size: M, status: todo}
   - {id: M10-S7, milestone: M10, name: "rádio: brazilské vtipy o Pedru Malasartesovi, namluvené na SPARKu", size: S, status: todo}
   - {id: M10-S8, milestone: M10, name: "Spolu: místnost Ria, nasazení serveru", size: S, status: wip, started: 2026-12-07T01:20}
-  - {id: M10-S9, milestone: M10, name: "3D památky Ria (ruční modely)", size: L, status: todo}
+  - {id: M10-S9, milestone: M10, name: "3D památky Ria (ruční modely)", size: L, status: wip, started: 2026-12-07T02:15,
+     evidence: "models.yaml: Metropolitní katedrála (komolý kužel s vitrážemi), Candelária, Městské divadlo a Lapské oblouky z částí budov OSM v Overture, kostel Glória, pevnost Copacabana; 6 modelů, 3 342 trojúhelníků, models.pb 26 kB; bod pevnosti posunut k budově pevnosti; validate projde; publikace balíčku po merge balíčku Ria"}
   - {id: M10-S10, milestone: M10, name: "strmé kopce: Santa Teresa a silnice na Corcovado bez výjimek, scénáře a ověřovací trasy", size: L, status: wip, started: 2026-12-07T01:20}
   - {id: M10-A1, milestone: M10, name: "citypack validate rio projde", size: S, status: hotovo, started: 2026-12-07T01:20, done: 2026-12-07T02:20, evidence: "run/bin/citypack validate rio: validate ok (balíček de9a6b4b9541, 8,8 MB pod limitem 40 MB)"}
   - {id: M10-A2, milestone: M10, name: "60 fps v Riu na obou telefonech", size: S, status: todo}
