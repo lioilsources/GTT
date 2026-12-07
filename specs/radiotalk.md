@@ -7,7 +7,8 @@ dogfooding Ol1na 2026-12 · parita F-099 · navazuje na `specs/radio.md`
 
 Rádio (`specs/radio.md`) po každých `radio.talk.every_songs` skladbách vloží krátký vstup
 moderátora: úvodní větu („A teď vtip…“) a jeden lidový vtip v jazyce města, ve kterém hráč jede
-(Praha česky, New York anglicky, Tokio japonsky – dadžare, Moskva rusky – anekdoty, Istanbul turecky – fíkry o Nasreddinu Hodžovi). Hudba se pod
+(Praha česky, New York anglicky, Tokio japonsky – dadžare, Moskva rusky – anekdoty, Istanbul turecky – fíkry o Nasreddinu Hodžovi, Rio portugalsky – příhody o Pedru Malasartesovi, Hongkong
+mandarínsky – staré čínské anekdoty a bajky, zatím nenamluvené, viz níže). Hudba se pod
 řečí ztlumí. Vtipy se v jednom městě neopakují, dokud nezazní všechny.
 
 ## Obsah
@@ -22,6 +23,21 @@ moderátora: úvodní větu („A teď vtip…“) a jeden lidový vtip v jazyce
   `assets/radio/talk.json` (`cities.<city> = {lang, intros: [cesty], jokes: [cesty]}`, pořadí =
   pořadí v YAML). Klienti dostanou soubory přes `metro sync` jako ostatní assety; za běhu se nic
   nesyntetizuje (R9). Licence hlasů v `assets/LICENSES.md`.
+
+### Hongkong (M11, `plans/M11_HONGKONG.md` X12)
+
+`content/radio/jokes.zh.yaml`: 3 úvody a 10 starých čínských anekdot a bajek (zajíc u pařezu,
+značka na lodi, had s nohama, kopí a štít, …) vlastními slovy, mandarínsky, zjednodušené znaky
+jen pro TTS (klienti text nezobrazují). Kantonsky na SPARKu neumí žádný model, proto mandarínština.
+**Zatím bez nahrávek**, Hongkong v `talk.json` chybí a hraje bez vstupů (pravidlo výše).
+Zkouška 7. 12. 2026, kontrola Whisperem large-v3-turbo (podobnost znaků přepisu se zdrojem):
+- Chatterbox Multilingual `zh`: useknuté klipy 1–3 s místo 15 s, přepis nesouvisí s textem.
+- XTTS v2 `zh-cn`: služba hlásí chybějící balíček `pypinyin`.
+- Kokoro (espeak `cmn`, hlasy `zm_*`, `zf_*`, i vstup v pinyinu): srozumitelné jen místy,
+  podobnost 0,44–0,90 (průměr ≈ 0,6), špatné tóny a slabiky („蛇“ zní jako „suo“).
+Namluví se, až bude na SPARKu použitelná mandarínská TTS (doplnit závislosti Chatterboxu nebo
+XTTS v AiStacku, rozhodne Ol1n); pak `zh` do `tools/radio/voice.py`, licence do
+`assets/LICENSES.md` a do testů klientů jako u Istanbulu.
 
 ## Stav (P0, modul `radiotalk`)
 
