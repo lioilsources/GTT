@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules busking at Largo dos Guimarães in Santa Teresa, where the yellow tram rattles past and has become part of the band.
+id: jules_street_7
+character: jules
+context: street
+city: rio
+beats:
+  - npc:
+      en: "Hey, hi! Wait, here it comes. The yellow tram. It rattles past every time I reach the bridge of the song. I've stopped fighting it. It's in the band now."
+      cs: "Hej, ahoj! Počkej, už jede. Žlutá tramvaj. Prorachotí kolem pokaždé, když dojdu k mezihře. Přestal jsem s tím bojovat. Teď je v kapele."
+    replies:
+      flirt:
+        en: "It has good taste in musicians."
+        cs: "Má dobrý vkus na muzikanty."
+      joke:
+        en: "Does the tram get a share of the hat?"
+        cs: "Dostává tramvaj podíl z klobouku?"
+      dry:
+        en: "Loud. But it suits the street."
+        cs: "Hlasitá. Ale k ulici se hodí."
+    reactions:
+      flirt:
+        en: "Says the one who stopped to listen. Thanks."
+        cs: "Říká ten, kdo se zastavil a poslouchá. Díky."
+      joke:
+        en: "It takes the coins and leaves the bell."
+        cs: "Bere drobné a nechává tu zvonek."
+      dry:
+        en: "It does. Clatter on the cobbles, bell at the corner. Percussion section."
+        cs: "Hodí. Rachot po dlažbě, zvonek v zatáčce. Bicí sekce."
+  - npc:
+      en: "Santa Teresa is good for busking. Steep streets, so people walk slowly. Slow walkers listen. Fast walkers on the flat only hear."
+      cs: "Santa Teresa je na hraní na ulici dobrá. Strmé ulice, takže lidi chodí pomalu. Kdo jde pomalu, poslouchá. Kdo spěchá po rovině, jen slyší."
+    replies:
+      flirt:
+        en: "I'm walking very slowly right now."
+        cs: "Já teď jdu hodně pomalu."
+      joke:
+        en: "So the hills are your marketing team."
+        cs: "Takže kopce jsou tvoje marketingové oddělení."
+      dry:
+        en: "Makes sense. Good spot."
+        cs: "Dává smysl. Dobré místo."
+    reactions:
+      flirt:
+        en: "I noticed. Slowest steps of the day. Best audience."
+        cs: "Všiml jsem si. Nejpomalejší krok dneška. Nejlepší publikum."
+      joke:
+        en: "Unpaid. Very effective. A bit sweaty."
+        cs: "Neplacené. Velmi účinné. Trochu zpocené."
+      dry:
+        en: "And the bars on the square give me shade until three."
+        cs: "A bary na náměstí mi do tří dělají stín."
+  - npc:
+      en: "Any requests? I know about forty songs. Thirty-nine, if you don't count the one where I always forget the second verse."
+      cs: "Nějaké přání? Umím asi čtyřicet písniček. Třicet devět, když nepočítám tu, ve které vždycky zapomenu druhou sloku."
+    replies:
+      flirt:
+        en: "Something slow. Something for the two of us."
+        cs: "Něco pomalého. Něco pro nás dva."
+      joke:
+        en: "The forgotten one. Make up the second verse."
+        cs: "Tu zapomenutou. Druhou sloku si vymysli."
+      dry:
+        en: "Whatever you play best."
+        cs: "Cokoli, co hraješ nejlíp."
+    reactions:
+      flirt:
+        en: "For the two of us. And the tram. It insists."
+        cs: "Pro nás dva. A pro tramvaj. Ta trvá na svém."
+      joke:
+        en: "Second verse, improvised: 'the tram rolled by, I forgot the words'..."
+        cs: "Druhá sloka, improvizace: „přijela tramvaj, zapomněl jsem slova“..."
+      dry:
+        en: "Then this one. Short, happy, no bridge. Safe from the tram."
+        cs: "Tak tahle. Krátká, veselá, bez mezihry. Před tramvají v bezpečí."
+  - npc:
+      en: "The lady from the corner brought me brigadeiros again. Every Saturday. She says I play like her nephew. I've never met him. I hope he's good."
+      cs: "Paní z rohu mi zase přinesla brigadeira. Každou sobotu. Říká, že hraju jako její synovec. Nikdy jsem ho neviděl. Doufám, že je dobrý."
+    replies:
+      flirt:
+        en: "Give me one and I'll say you play better than the nephew."
+        cs: "Dej mi jedno a řeknu, že hraješ líp než synovec."
+      joke:
+        en: "Maybe you are the nephew. Check."
+        cs: "Možná jsi ten synovec ty. Ověř si to."
+      dry:
+        en: "Neighbours here look after each other."
+        cs: "Sousedi se tu o sebe starají."
+    reactions:
+      flirt:
+        en: "Bribe accepted. Here. Don't tell her."
+        cs: "Úplatek přijat. Tady. Neříkej jí to."
+      joke:
+        en: "I called my mum. Not related. Probably."
+        cs: "Volal jsem mámě. Nejsme příbuzní. Asi."
+      dry:
+        en: "They do. Brigadeiros, water, a chair when it rains. Best square in town."
+        cs: "Starají. Brigadeira, voda, židle, když prší. Nejlepší náměstí ve městě."
+  - npc:
+      en: "Here comes the tram again. That's my cue: one last song, then I walk down to Lapa before the evening rush. Will you stay for it?"
+      cs: "A zase jede tramvaj. To je moje znamení: poslední písnička a pak jdu dolů do Lapy, než přijde večerní nával. Zůstaneš na ni?"
+    replies:
+      flirt:
+        en: "I'll stay. And walk down with you."
+        cs: "Zůstanu. A půjdu dolů s tebou."
+      joke:
+        en: "I'll stay. I want to see who wins, you or the tram."
+        cs: "Zůstanu. Chci vidět, kdo vyhraje, jestli ty, nebo tramvaj."
+      dry:
+        en: "I'll stay for one."
+        cs: "Na jednu zůstanu."
+    reactions:
+      flirt:
+        en: "Down the steps together. Good. Now, last song."
+        cs: "Dolů po schodech spolu. Fajn. A teď poslední písnička."
+      joke:
+        en: "The tram always wins. It has a bell."
+        cs: "Tramvaj vyhrává vždycky. Má zvonek."
+      dry:
+        en: "One's enough. One, two, three..."
+        cs: "Jedna stačí. Raz, dva, tři..."
