@@ -48,6 +48,7 @@ s omezující licencí (Illustrious-XL).
 | `cities/tokyo/{asphalt,sidewalk_tile,roof}.png` | vlastní skript (`tools/art/proc_tex_tokyo.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 521–523, 512² bezešvé |
 | `cities/moscow/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_moscow.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 531–533, 512² bezešvé, styl E (ploché tóny, paleta `color.city.moscow`) |
 | `cities/istanbul/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_istanbul.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 941–943, 512² bezešvé, styl F (ploché výplně, paleta `color.city.istanbul`): asfalt, šestiúhelníková dlažba, terakotové prejzy |
+| `cities/rio/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_rio.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 1051–1053, 512² bezešvé, styl G (tropický plakát, ploché výplně): teplý asfalt, mozaika z bílého vápence s vlastním vlnitým vzorem (ne kopie skutečné promenády), oranžové koloniální prejzy; `surface/` z nich `tools/art/surface_detail.py` |
 
 ## Tokio (styl D, anime cel)
 

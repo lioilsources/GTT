@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules shelters from typhoon rain in the corner bar up a steep street in Lan Kwai Fong, drying his guitar case under an air conditioner that is far too cold.
+id: jules_bar_hk1
+character: jules
+context: bar
+city: hongkong
+beats:
+  - npc:
+      en: "Hey! Come in, shake off the rain. The typhoon signal went up mid-song. I ran up this street with the guitar over my head. It's steeper than my career."
+      cs: "Ahoj! Pojď dál, setřes ze sebe déšť. Uprostřed písničky vyhlásili tajfun. Vyběhl jsem tuhle ulici s kytarou nad hlavou. Je strmější než moje kariéra."
+    replies:
+      flirt:
+        en: "You look good wet. The guitar too."
+        cs: "Mokrý ti to sluší. Kytaře taky."
+      joke:
+        en: "So the guitar was your umbrella. Bold choice."
+        cs: "Takže kytara byla deštník. Odvážná volba."
+      dry:
+        en: "Is the guitar okay?"
+        cs: "Je kytara v pořádku?"
+    reactions:
+      flirt:
+        en: "Ha! The guitar says thanks. I'm still dripping on the floor."
+        cs: "Cha! Kytara děkuje. Já pořád kapu na podlahu."
+      joke:
+        en: "Worst umbrella ever. Six holes and one of them is huge."
+        cs: "Nejhorší deštník na světě. Šest děr a jedna z nich je obří."
+      dry:
+        en: "The case is soaked, the guitar is dry. Mostly. I hope."
+        cs: "Pouzdro je promočené, kytara suchá. Většinou. Doufám."
+  - npc:
+      en: "Thirty degrees outside, and in here the air conditioning is set to winter. I'm shivering and sweating at the same time. Is that a chord?"
+      cs: "Venku třicet stupňů a tady uvnitř je klimatizace nastavená na zimu. Klepu se a potím zároveň. Je to vůbec akord?"
+    replies:
+      flirt:
+        en: "Sit closer. I'm warm."
+        cs: "Sedni si blíž. Mně je teplo."
+      joke:
+        en: "That's a minor chord. Very minor."
+        cs: "To je mollový akord. Hodně mollový."
+      dry:
+        en: "Ask them to turn it down."
+        cs: "Požádej je, ať ji ztlumí."
+    reactions:
+      flirt:
+        en: "Closer. For the temperature. Purely scientific."
+        cs: "Blíž. Kvůli teplotě. Čistě vědecky."
+      joke:
+        en: "F-freezing minor. My new album title."
+        cs: "M-mrazivý moll. Název mojí nové desky."
+      dry:
+        en: "I asked. The barman pointed at the remote. It's taped to the ceiling."
+        cs: "Ptal jsem se. Barman ukázal na ovladač. Je přilepený páskou ke stropu."
+  - npc:
+      en: "I ordered hot lemon tea. In a bar. The barman looked at me like I'd asked for a lullaby. But he made it. With honey."
+      cs: "Objednal jsem si horký čaj s citronem. V baru. Barman se na mě díval, jako bych chtěl ukolébavku. Ale udělal ho. S medem."
+    replies:
+      flirt:
+        en: "Order me one too. We can be the warm table."
+        cs: "Objednej jeden i mně. Budeme ten teplý stůl."
+      joke:
+        en: "Next round: a lullaby, please."
+        cs: "Další runda: ukolébavku, prosím."
+      dry:
+        en: "Smart. You need your voice."
+        cs: "Chytré. Potřebuješ hlas."
+    reactions:
+      flirt:
+        en: "The warm table. I like that. Two teas, coming up."
+        cs: "Teplý stůl. To se mi líbí. Dva čaje, už to jde."
+      joke:
+        en: "I can sing one. Everyone falls asleep. Even the bad ones work."
+        cs: "Jednu umím zazpívat. Všichni usnou. Funguje i ta špatná."
+      dry:
+        en: "I do. Tomorrow I play the ferry pier, if the wind lets me."
+        cs: "Potřebuju. Zítra hraju u přístaviště trajektů, jestli to vítr dovolí."
+  - npc:
+      en: "Listen. The rain on the awning outside. It's in perfect time. Better than my drummer. I never had a drummer, but still."
+      cs: "Poslouchej. Déšť na markýze venku. Má dokonalý rytmus. Lepší než můj bubeník. Nikdy jsem bubeníka neměl, ale stejně."
+    replies:
+      flirt:
+        en: "Play something to it. Just for me."
+        cs: "Zahraj k tomu něco. Jen pro mě."
+      joke:
+        en: "Hire the rain. It works for free."
+        cs: "Najmi déšť. Pracuje zadarmo."
+      dry:
+        en: "It'll pass in an hour or two."
+        cs: "Za hodinu nebo dvě to přejde."
+    reactions:
+      flirt:
+        en: "Just for you. Quiet, so the barman doesn't charge me rent."
+        cs: "Jen pro tebe. Potichu, ať mi barman neúčtuje nájem."
+      joke:
+        en: "Free, but it only knows one song. Loud."
+        cs: "Zadarmo, ale umí jen jednu písničku. Nahlas."
+      dry:
+        en: "One or two. Enough for three songs and one more tea."
+        cs: "Jednu nebo dvě. Akorát na tři písničky a ještě jeden čaj."
+  - npc:
+      en: "The rain's easing off. I should go before it changes its mind. Watch your step going down, this street turns into a waterslide. Thanks for keeping me warm-ish."
+      cs: "Déšť polevuje. Měl bych jít, než si to rozmyslí. Dávej pozor dolů z kopce, z téhle ulice je teď tobogán. Díky za společnost, aspoň trochu jsem se zahřál."
+    replies:
+      flirt:
+        en: "Same time, next typhoon?"
+        cs: "Stejný čas, příští tajfun?"
+      joke:
+        en: "I'll slide down. Faster than the funicular."
+        cs: "Sjedu to po zadku. Rychleji než lanovka."
+      dry:
+        en: "Dry the guitar properly. Bye."
+        cs: "Pořádně tu kytaru vysuš. Ahoj."
+    reactions:
+      flirt:
+        en: "It's a date. I'll check the weather every day now. See you!"
+        cs: "Platí. Teď budu každý den sledovat počasí. Uvidíme se!"
+      joke:
+        en: "Ha! I'd pay to see that. Bye!"
+        cs: "Cha! Za to bych zaplatil. Ahoj!"
+      dry:
+        en: "Hair dryer, low heat. Like a pro. Bye!"
+        cs: "Fén, nízká teplota. Jako profík. Ahoj!"
