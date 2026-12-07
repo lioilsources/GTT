@@ -75,6 +75,20 @@ void main() {
     expect(p.inks, isEmpty);
   });
 
+  test('hongkong (style H) maps color.city.hongkong: grey-green roofs, light roof edges, cast shadows, no inks', () {
+    final p = Palette.forCity('hongkong');
+    expect(p.land, const Color(Tokens.colorCityHongkongLand));
+    expect(p.asphalt, const Color(Tokens.colorCityHongkongAsphalt));
+    expect(p.landmark, const Color(Tokens.colorCityHongkongLandmark));
+    expect(p.facades, [for (final c in Tokens.colorCityHongkongFacades) Color(c)]);
+    expect(p.shadow, const Color(Tokens.colorCityHongkongShadow));
+    expect(p.roof, const Color(Tokens.colorCityHongkongRoof));
+    expect(p.roofEdge, const Color(Tokens.colorCityHongkongRoofEdge));
+    expect(p.castShadow, const Color(Tokens.colorCityHongkongCastShadow));
+    expect(p.flatRoofs, isTrue);
+    expect(p.inks, isEmpty);
+  });
+
   test('unknown city falls back to color.world.day', () {
     final p = Palette.forCity('atlantis');
     expect(identical(p, Palette.day), isTrue);
