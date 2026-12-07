@@ -862,8 +862,8 @@ minigames:
     good_ms: 100
     ok_ms: 150
     perfect_gain: 10
-    good_gain: 8
-    ok_gain: 6
+    good_gain: 9
+    ok_gain: 7
     miss_gain: 2
     combo_step: 8
     max_bonus: 3
@@ -871,7 +871,7 @@ minigames:
     power_cost: 25
     regen: 5
     power_pct: 150
-    npc_base: [6, 7, 8, 9, 10]
+    npc_base: [5, 6, 7, 8, 9]
     npc_skill: [-1, 0, 1]       # one rival boat per entry
     npc_jitter: 2
     perfect_pts: 100

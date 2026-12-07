@@ -28,14 +28,14 @@ powerPct, npcBase, npcSkill, npcJitter, perfectPts, goodPts, okPts, powerMult}`.
 | `start_gap_ms`, `min_gap_ms` | rozestup úderů bubnu na začátku / nejmenší, obtížnost 1–5 | [760, 700, 640, 590, 540], [560, 520, 480, 440, 400] |
 | `speedup_every`, `speedup_ms` | po kolika úderech se rozestup zkrátí a o kolik | 6, 20 |
 | `perfect_ms`, `good_ms`, `ok_ms` | okna přesnosti (\|err\|) | 50, 100, 150 |
-| `perfect_gain`, `good_gain`, `ok_gain` | o kolik loď ujede za záběr | 10, 8, 6 |
+| `perfect_gain`, `good_gain`, `ok_gain` | o kolik loď ujede za záběr | 10, 9, 7 |
 | `miss_gain` | o kolik loď ujede bez záběru (setrvačnost) | 2 |
 | `combo_step`, `max_bonus` | +1 k ujeté vzdálenosti každých N záběrů v kombu, strop | 8, 3 |
 | `max_stamina` | výdrž posádky na startu a strop | 100 |
 | `power_cost` | výdrž za silový záběr | 25 |
 | `regen` | výdrž zpět za obyčejný záběr | 5 |
 | `power_pct` | silový záběr ujede `%` obyčejného | 150 |
-| `npc_base` | základní postup soupeře za úder, obtížnost 1–5 | [6, 7, 8, 9, 10] |
+| `npc_base` | základní postup soupeře za úder, obtížnost 1–5 | [5, 6, 7, 8, 9] |
 | `npc_skill` | přídavek pro každou loď soupeře (jejich počet) | [-1, 0, 1] |
 | `npc_jitter` | náhodný přídavek soupeře `rng(npcJitter + 1)` | 2 |
 | `perfect_pts`, `good_pts`, `ok_pts` | body za záběr | 100, 60, 30 |
