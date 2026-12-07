@@ -1020,7 +1020,7 @@
   spec: specs/minigames/futevolei.md@1
   vectors: vectors/futevolei.json
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-124
@@ -1029,5 +1029,5 @@
   spec: specs/minigames/pipa.md@1
   vectors: vectors/pipa.json
   lead: web
-  flutter: todo
+  flutter: done
   web: done
