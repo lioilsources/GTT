@@ -169,6 +169,8 @@ enum MinigameId {
   daruma('daruma'),
   kendama('kendama'),
   shogi('shogi'),
+  futevolei('futevolei'),
+  pipa('pipa'),
   ;
 
   const MinigameId(this.id);
@@ -228,4 +230,6 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.daruma: MinigameMeta(id: 'daruma', engine: 'flick', targetLengthS: 180, cities: ['tokyo'], casinoLike: false),
   MinigameId.kendama: MinigameMeta(id: 'kendama', engine: 'rhythm', targetLengthS: 180, cities: ['tokyo'], casinoLike: false),
   MinigameId.shogi: MinigameMeta(id: 'shogi', engine: 'board', targetLengthS: 420, cities: ['tokyo'], casinoLike: false),
+  MinigameId.futevolei: MinigameMeta(id: 'futevolei', engine: 'sport', targetLengthS: 360, cities: ['rio'], casinoLike: false),
+  MinigameId.pipa: MinigameMeta(id: 'pipa', engine: 'arcade', targetLengthS: 240, cities: ['rio'], casinoLike: false),
 };

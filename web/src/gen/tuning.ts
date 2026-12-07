@@ -2083,6 +2083,9 @@ export class TuningMinigames {
   readonly daruma: TuningMinigamesDaruma;
   readonly kendama: TuningMinigamesKendama;
   readonly shogi: TuningMinigamesShogi;
+  /** M10 Rio local games (plans/M10_RIO.md bod 6) */
+  readonly futevolei: TuningMinigamesFutevolei;
+  readonly pipa: TuningMinigamesPipa;
 
   constructor(r: R) {
     this.timeCapS = r.i('time_cap_s');
@@ -2128,6 +2131,8 @@ export class TuningMinigames {
     this.daruma = new TuningMinigamesDaruma(r.sub('daruma'));
     this.kendama = new TuningMinigamesKendama(r.sub('kendama'));
     this.shogi = new TuningMinigamesShogi(r.sub('shogi'));
+    this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
+    this.pipa = new TuningMinigamesPipa(r.sub('pipa'));
   }
 
   toJson(): Record<string, unknown> {
@@ -2175,6 +2180,8 @@ export class TuningMinigames {
       daruma: this.daruma.toJson(),
       kendama: this.kendama.toJson(),
       shogi: this.shogi.toJson(),
+      futevolei: this.futevolei.toJson(),
+      pipa: this.pipa.toJson(),
     };
   }
 }
@@ -4268,6 +4275,185 @@ export class TuningMinigamesShogi {
       fast_plies: this.fastPlies,
       time_cap_s: this.timeCapS,
       ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M10 Rio local games (plans/M10_RIO.md bod 6) */
+export class TuningMinigamesFutevolei {
+  /** cm, one half of the beach court */
+  halfWidth: number;
+  depth: number;
+  winPoints: number;
+  winBy: number;
+  maxPoints: number;
+  scatter: number[];
+  /** added to the scatter of the first hit of a rally */
+  serveExtra: number;
+  aiScatter: number[];
+  aiReach: number[];
+  playerReach: number;
+  reachMin: number;
+  /** reach lost per hit of the rally */
+  sandDrag: number;
+  /** % of the way back to the centre between hits */
+  recover: number;
+  aiRecover: number[];
+  aiMargin: number[];
+  /** % of AI hits aimed at the corner farthest from the player */
+  aiSmart: number[];
+  starMargins: number[];
+  /** UI only (cm per px) */
+  flickMmPerPx: number;
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.halfWidth = r.i('half_width');
+    this.depth = r.i('depth');
+    this.winPoints = r.i('win_points');
+    this.winBy = r.i('win_by');
+    this.maxPoints = r.i('max_points');
+    this.scatter = r.il('scatter');
+    this.serveExtra = r.i('serve_extra');
+    this.aiScatter = r.il('ai_scatter');
+    this.aiReach = r.il('ai_reach');
+    this.playerReach = r.i('player_reach');
+    this.reachMin = r.i('reach_min');
+    this.sandDrag = r.i('sand_drag');
+    this.recover = r.i('recover');
+    this.aiRecover = r.il('ai_recover');
+    this.aiMargin = r.il('ai_margin');
+    this.aiSmart = r.il('ai_smart');
+    this.starMargins = r.il('star_margins');
+    this.flickMmPerPx = r.d('flick_mm_per_px');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      half_width: this.halfWidth,
+      depth: this.depth,
+      win_points: this.winPoints,
+      win_by: this.winBy,
+      max_points: this.maxPoints,
+      scatter: this.scatter,
+      serve_extra: this.serveExtra,
+      ai_scatter: this.aiScatter,
+      ai_reach: this.aiReach,
+      player_reach: this.playerReach,
+      reach_min: this.reachMin,
+      sand_drag: this.sandDrag,
+      recover: this.recover,
+      ai_recover: this.aiRecover,
+      ai_margin: this.aiMargin,
+      ai_smart: this.aiSmart,
+      star_margins: this.starMargins,
+      flick_mm_per_px: this.flickMmPerPx,
+      time_cap_s: this.timeCapS,
+    };
+  }
+}
+
+export class TuningMinigamesPipa {
+  w: number;
+  baseP: number;
+  baseA: number;
+  startY: number;
+  minY: number;
+  maxY: number;
+  margin: number;
+  speed: number;
+  aiSpeed: number[];
+  climb: number;
+  sink: number;
+  stamMax: number;
+  drain: number;
+  regen: number;
+  lineHp: number;
+  pullPower: number;
+  highBonus: number;
+  windTicks: number;
+  windMax: number;
+  crossGap: number;
+  aiReact: number[];
+  aiJitter: number[];
+  aiRest: number[];
+  roundTicks: number;
+  winsNeeded: number;
+  maxRounds: number;
+  cutPoints: number;
+  starScores: number[];
+  /** UI only */
+  tickHz: number;
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.w = r.i('w');
+    this.baseP = r.i('base_p');
+    this.baseA = r.i('base_a');
+    this.startY = r.i('start_y');
+    this.minY = r.i('min_y');
+    this.maxY = r.i('max_y');
+    this.margin = r.i('margin');
+    this.speed = r.i('speed');
+    this.aiSpeed = r.il('ai_speed');
+    this.climb = r.i('climb');
+    this.sink = r.i('sink');
+    this.stamMax = r.i('stam_max');
+    this.drain = r.i('drain');
+    this.regen = r.i('regen');
+    this.lineHp = r.i('line_hp');
+    this.pullPower = r.i('pull_power');
+    this.highBonus = r.i('high_bonus');
+    this.windTicks = r.i('wind_ticks');
+    this.windMax = r.i('wind_max');
+    this.crossGap = r.i('cross_gap');
+    this.aiReact = r.il('ai_react');
+    this.aiJitter = r.il('ai_jitter');
+    this.aiRest = r.il('ai_rest');
+    this.roundTicks = r.i('round_ticks');
+    this.winsNeeded = r.i('wins_needed');
+    this.maxRounds = r.i('max_rounds');
+    this.cutPoints = r.i('cut_points');
+    this.starScores = r.il('star_scores');
+    this.tickHz = r.i('tick_hz');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      w: this.w,
+      base_p: this.baseP,
+      base_a: this.baseA,
+      start_y: this.startY,
+      min_y: this.minY,
+      max_y: this.maxY,
+      margin: this.margin,
+      speed: this.speed,
+      ai_speed: this.aiSpeed,
+      climb: this.climb,
+      sink: this.sink,
+      stam_max: this.stamMax,
+      drain: this.drain,
+      regen: this.regen,
+      line_hp: this.lineHp,
+      pull_power: this.pullPower,
+      high_bonus: this.highBonus,
+      wind_ticks: this.windTicks,
+      wind_max: this.windMax,
+      cross_gap: this.crossGap,
+      ai_react: this.aiReact,
+      ai_jitter: this.aiJitter,
+      ai_rest: this.aiRest,
+      round_ticks: this.roundTicks,
+      wins_needed: this.winsNeeded,
+      max_rounds: this.maxRounds,
+      cut_points: this.cutPoints,
+      star_scores: this.starScores,
+      tick_hz: this.tickHz,
+      time_cap_s: this.timeCapS,
     };
   }
 }
