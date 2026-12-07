@@ -403,7 +403,8 @@ items:
   - {id: M11-S2, milestone: M11, name: "Hongkong v klientech: registrace, balíček, levostranný provoz, paleta stylu H (F-140)", size: M, status: todo}
   - {id: M11-S3, milestone: M11, name: "grafika Hongkongu: style check H, pohlednice, textury, fotomísta, suvenýry, portréty NPC, sprity aut", size: L, status: todo}
   - {id: M11-S4, milestone: M11, name: "místní vozidla Hongkongu: červený taxík, minibus, patrová tramvaj", size: M, status: todo}
-  - {id: M11-S5, milestone: M11, name: "místní minihry Hongkongu: Mahjong, Čínské šachy, Dračí lodě", size: L, status: todo}
+  - {id: M11-S5, milestone: M11, name: "místní minihry Hongkongu: Mahjong, Čínské šachy, Dračí lodě", size: L, status: wip, started: 2026-12-07T01:20,
+     evidence: "Mahjong (tiles, zjednodušený, 136 kamenů, 3 NPC) a Čínské šachy (board, úplná pravidla): PR #518 (spec v1), #532 (vektory 8+5), #533 (W), #534 (F); parita F-143/F-144 done; spoty čekají na content/cities/hongkong/spots.yaml; Dračí lodě samostatně"}
   - {id: M11-S6, milestone: M11, name: "hongkongské skity a pas", size: M, status: todo}
   - {id: M11-S7, milestone: M11, name: "rádio: čínské lidové vtipy, namluvené na SPARKu", size: S, status: todo}
   - {id: M11-S8, milestone: M11, name: "Spolu: místnost Hongkongu, nasazení serveru", size: S, status: todo}
