@@ -36,12 +36,16 @@ import { SachyRules } from '../minigames/sachy/rules';
 import { GorodkiRules } from '../minigames/gorodki/rules';
 import { BalikRules } from '../minigames/balik/rules';
 import { DondurmaRules } from '../minigames/dondurma/rules';
+import { FutevoleiRules } from '../minigames/futevolei/rules';
+import { PipaRules } from '../minigames/pipa/rules';
 import { DurakRules } from '../minigames/durak/rules';
 import { OkeyRules } from '../minigames/okey/rules';
 import { DarumaRules } from '../minigames/daruma/rules';
 import { KendamaRules } from '../minigames/kendama/rules';
 import { DragonboatRules } from '../minigames/dragonboat/rules';
 import { ShogiRules } from '../minigames/shogi/rules';
+import { MahjongRules } from '../minigames/mahjong/rules';
+import { XiangqiRules } from '../minigames/xiangqi/rules';
 import { RouteRules } from '../drive/gps';
 import { FeedRules } from '../phone/feed';
 import { PassportRules } from '../passport/rules';
@@ -129,11 +133,15 @@ export const rulesModules: Record<string, () => AnyRules> = {
   durak: () => new DurakRules() as unknown as AnyRules,
   balik: () => new BalikRules() as unknown as AnyRules,
   dondurma: () => new DondurmaRules() as unknown as AnyRules,
+  futevolei: () => new FutevoleiRules() as unknown as AnyRules,
+  pipa: () => new PipaRules() as unknown as AnyRules,
   okey: () => new OkeyRules() as unknown as AnyRules,
   daruma: () => new DarumaRules() as unknown as AnyRules,
   kendama: () => new KendamaRules() as unknown as AnyRules,
   dragonboat: () => new DragonboatRules() as unknown as AnyRules,
   shogi: () => new ShogiRules() as unknown as AnyRules,
+  mahjong: () => new MahjongRules() as unknown as AnyRules,
+  xiangqi: () => new XiangqiRules() as unknown as AnyRules,
   passport: () => new PassportRules() as unknown as AnyRules,
   dialogue: () => new DialogueRules() as unknown as AnyRules,
   cars: () => new CarsRules() as unknown as AnyRules,

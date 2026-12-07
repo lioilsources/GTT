@@ -45,7 +45,10 @@ workspace:
   - packages/mg_okey
   - packages/mg_daruma
   - packages/mg_kendama
+  - packages/mg_dragonboat
   - packages/mg_shogi
+  - packages/mg_mahjong
+  - packages/mg_xiangqi
   - packages/mg_physics
   - packages/mg_kulecnik
   - packages/mg_bowling
