@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). The player just tapped Dana's car on wet tram tracks on Des Voeux Road in Sheung Wan, in heavy typhoon rain. Light scratch, nobody hurt.
+id: dana_crash_hk1
+character: dana
+context: crash
+city: hongkong
+beats:
+  - npc:
+      en: "Stop. Just stop. Tram tracks, typhoon rain, Des Voeux Road, and now a bump. My wipers can't keep up and neither can I."
+      cs: "Stůj. Prostě stůj. Koleje tramvaje, tajfunový liják, Des Voeux Road a teď ještě ťukanec. Stěrače to nestíhají a já taky ne."
+    replies:
+      flirt:
+        en: "You still look calm. Impressively calm."
+        cs: "Pořád vypadáš klidně. Až obdivuhodně klidně."
+      joke:
+        en: "The rails were slippery. I blame the rails."
+        cs: "Koleje klouzaly. Viním koleje."
+      dry:
+        en: "Sorry, that was me. Are you hurt?"
+        cs: "Promiň, to je moje chyba. Nejsi zraněná?"
+    reactions:
+      flirt:
+        en: "Calm is a setting. I switch it on in public."
+        cs: "Klid je nastavení. Na veřejnosti ho zapínám."
+      joke:
+        en: "The rails have been here longer than both of us. They win."
+        cs: "Ty koleje tu jsou déle než my oba. Vyhrávají."
+      dry:
+        en: "I'm fine. Nobody's hurt. Thank you for asking first."
+        cs: "Jsem v pořádku. Nikomu nic není. Díky, že tohle byla první otázka."
+  - npc:
+      en: "Scratch on the bumper. Small. A ding ding tram is ringing at us right now. Let's pull in before it rings again."
+      cs: "Škrábanec na nárazníku. Malý. Zrovna na nás zvoní tramvaj ding ding. Zajeďme ke kraji, než zazvoní znovu."
+    replies:
+      flirt:
+        en: "Lead the way. I'll follow closely. Not that closely."
+        cs: "Veď. Pojedu těsně za tebou. Ne zas tak těsně."
+      joke:
+        en: "Ding ding. It's applauding us."
+        cs: "Ding ding. Tleská nám."
+      dry:
+        en: "Pulling in now. Hazard lights on."
+        cs: "Zajíždím ke kraji. Výstražná světla zapnutá."
+    reactions:
+      flirt:
+        en: "Not that closely is exactly the right distance. Good."
+        cs: "Ne zas tak těsně je přesně ta správná vzdálenost. Dobře."
+      joke:
+        en: "That's not applause. That's a complaint with a bell."
+        cs: "To není potlesk. To je stížnost se zvonkem."
+      dry:
+        en: "Hazards on. Thank you. Efficient."
+        cs: "Výstražná světla svítí. Děkuju. Efektivní."
+  - npc:
+      en: "I was taking a box of egg tarts to my team. Twelve. Let me check. Still twelve. Still round. The day isn't lost."
+      cs: "Vezla jsem týmu krabici vaječných koláčků. Dvanáct. Moment, zkontroluju. Pořád dvanáct. Pořád kulaté. Den není ztracený."
+    replies:
+      flirt:
+        en: "Lucky team. Lucky tarts."
+        cs: "Šťastný tým. Šťastné koláčky."
+      joke:
+        en: "One for the witness? For the report."
+        cs: "Jeden pro svědka? Do protokolu."
+      dry:
+        en: "Good. Nothing broke that matters."
+        cs: "Dobře. Nerozbilo se nic důležitého."
+    reactions:
+      flirt:
+        en: "The tarts are lucky. The team is on a deadline."
+        cs: "Koláčky mají štěstí. Tým má termín."
+      joke:
+        en: "Twelve people, twelve tarts. The math doesn't allow witnesses."
+        cs: "Dvanáct lidí, dvanáct koláčků. Matematika svědky nepřipouští."
+      dry:
+        en: "Exactly. A bumper can wait. Pastry can't."
+        cs: "Přesně. Nárazník počká. Pečivo ne."
+  - npc:
+      en: "Photos of both cars, numbers exchanged, done. Under an umbrella. Your side is getting wet, I can see that."
+      cs: "Fotky obou aut, výměna čísel, hotovo. Pod deštníkem. Vidím, že tvoje strana moká."
+    replies:
+      flirt:
+        en: "Share the umbrella and nobody gets wet."
+        cs: "Půjč mi kus deštníku a nikdo nezmokne."
+      joke:
+        en: "I'm waterproof. Mostly."
+        cs: "Mně déšť nevadí. Většinou."
+      dry:
+        en: "Sending my number now."
+        cs: "Posílám ti číslo."
+    reactions:
+      flirt:
+        en: "Half the umbrella. For the duration of the paperwork."
+        cs: "Půlku deštníku. Po dobu vyřizování papírů."
+      joke:
+        en: "Mostly isn't a spec. Come under here."
+        cs: "Většinou není specifikace. Pojď sem pod."
+      dry:
+        en: "Received. Saved as 'tram tracks'. Fitting."
+        cs: "Došlo. Uložené jako „koleje“. Sedí to."
+  - npc:
+      en: "Done. Seven minutes. In this rain, a record. Drive slowly on the tracks, they don't forgive. Bye."
+      cs: "Hotovo. Sedm minut. V tomhle dešti rekord. Po kolejích jezdi pomalu, ty neodpouštějí. Ahoj."
+    replies:
+      flirt:
+        en: "Save me an egg tart next time."
+        cs: "Příště mi schovej jeden koláček."
+      joke:
+        en: "I'll ring the bell before I hit anything."
+        cs: "Než do něčeho narazím, zazvoním."
+      dry:
+        en: "Will do. Sorry again."
+        cs: "Budu. Ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "Next time, no bumpers involved. Then we'll talk tarts. Bye."
+        cs: "Příště bez nárazníků. Pak se pobavíme o koláčcích. Ahoj."
+      joke:
+        en: "Better plan: don't hit anything. Bye."
+        cs: "Lepší plán: do ničeho nenaraz. Ahoj."
+      dry:
+        en: "Apology accepted. Twice. Bye."
+        cs: "Omluva přijata. Dvakrát. Ahoj."

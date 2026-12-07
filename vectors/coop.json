@@ -2799,6 +2799,7 @@
      "tokyo",
      "moscow",
      "istanbul",
+     "rio",
      "hongkong"
     ]
    },
@@ -2822,7 +2823,7 @@
       "t": 1795910400
      },
      "state": {
-      "city": "tokyo",
+      "city": "moscow",
       "day": 20786
      }
     },
@@ -2833,7 +2834,7 @@
       "t": 1795996799
      },
      "state": {
-      "city": "tokyo",
+      "city": "moscow",
       "day": 20786
      }
     },
@@ -2844,7 +2845,7 @@
       "t": 1795996800
      },
      "state": {
-      "city": "moscow",
+      "city": "istanbul",
       "day": 20787
      }
     },
@@ -2855,7 +2856,7 @@
       "t": 1796126400
      },
      "state": {
-      "city": "istanbul",
+      "city": "rio",
       "day": 20788
      }
     },
@@ -2877,7 +2878,7 @@
       "t": 1798761600
      },
      "state": {
-      "city": "hongkong",
+      "city": "prague",
       "day": 20819
      }
     }
@@ -4965,6 +4966,149 @@
      "state": {
       "hour": 498925,
       "landmark": "suleymaniye",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in rio (v7)",
+   "config": {
+    "city": "rio",
+    "landmarks": [
+     "corcovado_summit",
+     "sugarloaf",
+     "copacabana_beach",
+     "ipanema_beach",
+     "copacabana_fort",
+     "lapa_arches",
+     "santa_teresa",
+     "municipal_theatre",
+     "metropolitan_cathedral",
+     "candelaria_church",
+     "museum_of_tomorrow",
+     "praca_maua",
+     "national_library",
+     "paco_imperial",
+     "flamengo_park",
+     "gloria_church",
+     "catete_palace",
+     "botafogo_cove",
+     "urca_wall",
+     "lagoa",
+     "botanical_garden",
+     "parque_lage",
+     "dona_marta_lookout",
+     "arpoador",
+     "sambadrome"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "arpoador",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "praca_maua",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "praca_maua",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "santa_teresa",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "santa_teresa",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "ipanema_beach",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "ipanema_beach",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "dona_marta_lookout",
       "phase": "soon",
       "startS": 1796130000
      }

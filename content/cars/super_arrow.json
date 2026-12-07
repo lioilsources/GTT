@@ -14,7 +14,7 @@
   "top_speed": 54.0,
   "drivetrain": "rwd",
   "seats": 2,
-  "tags": ["nyc", "tokyo", "moscow", "istanbul", "hongkong"],
+  "tags": ["nyc", "tokyo", "moscow", "istanbul", "rio", "hongkong"],
   "price": 58000,
   "rarity": "legendary",
   "tuning_slots": ["engine", "tyres", "brakes", "weight", "drift"],

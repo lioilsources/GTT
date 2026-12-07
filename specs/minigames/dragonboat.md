@@ -123,3 +123,12 @@ Pro UI: úder 0 je `lead_in_ms` po startu, úder `i ≥ 1` je
 - Hráč i soupeř projedou cílem ve stejném úderu: rozhoduje větší vzdálenost, shoda pro hráče.
 - `timeout` před cílem: pořadí podle dosavadních vzdáleností.
 - `rng` se volá přesně `počet soupeřů` krát za každý `hit` i `miss`, i když hráč tím úderem dojel.
+
+## Upřesnění v1
+
+- Vektory `vectors/dragonboat.json` (7 případů, nahrané webem): stav po každém kroku včetně `npc` a
+  `rng`; po konci závodu už žádné akce. Pokrývají okraje oken (±50, ±100, ±150, ±151), silový záběr
+  bez výdrže, závod bez záběru (4. místo), `timeout` uprostřed závodu a `seed = 0`.
+- Silový záběr: `gain` se násobí `powerPct` až po přičtení bonusu komba (`floor`).
+- UI počítá časy všech `max_strokes` úderů předem; obě implementace kreslí hráčovu loď ve druhé
+  dráze zleva a pohled drží její příď ve 42 % výšky hrací plochy.
