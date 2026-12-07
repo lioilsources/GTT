@@ -1,0 +1,256 @@
+{
+ "styleboard": [
+  "intersection_s11",
+  "intersection_s12",
+  "postcard_s11"
+ ],
+ "postcards": {
+  "copacabana_beach": 1001,
+  "copacabana_fort": 1001,
+  "corcovado_summit": 1001,
+  "ipanema_beach": 1001,
+  "lapa_arches": 1001,
+  "santa_teresa": 1001,
+  "sugarloaf": 1001,
+  "arpoador": 1001,
+  "botafogo_cove": 1001,
+  "botanical_garden": 1001,
+  "candelaria_church": 1001,
+  "dona_marta_lookout": 1001,
+  "flamengo_park": 1001,
+  "gloria_church": 1001,
+  "lagoa": 1001,
+  "metropolitan_cathedral": 1001,
+  "museum_of_tomorrow": 1001,
+  "parque_lage": 1001,
+  "praca_maua": 1001,
+  "urca_wall": 1001,
+  "municipal_theatre": 1011,
+  "national_library": 1011,
+  "paco_imperial": 1011,
+  "catete_palace": 1011,
+  "sambadrome": 1011
+ },
+ "photos": {
+  "photo_sugarloaf_botafogo": 1031,
+  "photo_corcovado_lagoa": 1031,
+  "photo_copacabana_leme": 1031,
+  "photo_ipanema_arpoador": 1031,
+  "photo_lapa_arches": 1031,
+  "photo_santa_teresa_tram": 1031,
+  "photo_dona_marta_city": 1031,
+  "photo_flamengo_sugarloaf": 1031
+ },
+ "souvenirs": {
+  "souvenir_santa_teresa": 1042,
+  "souvenir_ipanema_fair": 1042,
+  "souvenir_copacabana": 1041
+ },
+ "_fix": {
+  "postcards/corcovado_summit": [[509, 75, 622, 148, ["flat", 238, 230, 208]], [530, 148, 600, 184, ["flat", 238, 230, 208]]],
+  "photos/photo_corcovado_lagoa": [[504, 178, 600, 274, ["flat", 214, 226, 218]]],
+  "photos/photo_copacabana_leme": [
+   [
+    424,
+    1235,
+    516,
+    1298
+   ],
+   [
+    424,
+    1216,
+    500,
+    1235
+   ]
+  ],
+  "photos/photo_lapa_arches": [
+   [
+    728,
+    346,
+    770,
+    384,
+    "row"
+   ],
+   [
+    758,
+    380,
+    767,
+    405,
+    "row"
+   ]
+  ],
+  "photos/photo_santa_teresa_tram": [
+   [
+    473,
+    1026,
+    502,
+    1060,
+    [
+     470,
+     1085
+    ]
+   ],
+   [
+    766,
+    946,
+    834,
+    1014
+   ]
+  ],
+  "postcards/copacabana_beach": [
+   [
+    336,
+    842,
+    374,
+    878
+   ],
+   [
+    331,
+    832,
+    342,
+    1008,
+    "row"
+   ],
+   [
+    523,
+    1132,
+    562,
+    1182
+   ],
+   [
+    548,
+    1117,
+    564,
+    1360,
+    "row"
+   ]
+  ],
+  "postcards/santa_teresa": [
+   [
+    664,
+    1082,
+    696,
+    1108,
+    [
+     720,
+     1090
+    ]
+   ]
+  ],
+  "postcards/lagoa": [
+   [
+    699,
+    404,
+    725,
+    425,
+    "row"
+   ],
+   [
+    698,
+    403,
+    705,
+    442,
+    "row"
+   ],
+   [
+    837,
+    362,
+    862,
+    383,
+    "row"
+   ],
+   [
+    835,
+    360,
+    842,
+    414,
+    "row"
+   ]
+  ],
+  "postcards/museum_of_tomorrow": [
+   [
+    958,
+    685,
+    1007,
+    734
+   ],
+   [
+    1001,
+    668,
+    1013,
+    801,
+    "row"
+   ]
+  ],
+  "postcards/municipal_theatre": [
+   [
+    542,
+    340,
+    553,
+    466,
+    "row"
+   ],
+   [
+    549,
+    353,
+    600,
+    401,
+    "row"
+   ]
+  ],
+  "postcards/national_library": [
+   [
+    499,
+    210,
+    556,
+    280,
+    "row"
+   ],
+   [
+    554,
+    196,
+    566,
+    393,
+    "row"
+   ]
+  ],
+  "postcards/catete_palace": [
+   [
+    497,
+    210,
+    559,
+    266,
+    "row"
+   ],
+   [
+    558,
+    205,
+    569,
+    493,
+    "row"
+   ]
+  ],
+  "postcards/paco_imperial": [
+   [
+    554,
+    361,
+    562,
+    508,
+    "row"
+   ],
+   [
+    559,
+    374,
+    609,
+    420,
+    "row"
+   ],
+   [
+    533,
+    528,
+    567,
+    578
+   ]
+  ]
+ }
+}

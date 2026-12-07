@@ -10,6 +10,7 @@ není uvedeno jinak. Reprodukce: `tools/art/` (prompty, seedy, parametry workflo
 | `npc/{prague,tokyo,moscow}/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | dávka gtt-npc-cities, 24. 11. 2026, seedy 1101–1106 (Praha), 1201–1206 (Tokio), 1301–1306 (Moskva), jeden na postavu a město (`tools/art/make_npc_cities.py`), 256 barev |
 | `npc/{prague,tokyo,moscow}/*.png` (alfa) | BiRefNet-general přes ComfyUI-RMBG | MIT | vlastní dílo projektu GTT | odstranění pozadí, refine_foreground; `<id>.png` = kopie `_neutral` |
 | `npc/istanbul/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka istanbul-npc, 4. 12. 2026, seedy 1401–1406, jeden na postavu (`tools/art/make_npc_cities.py all istanbul`), alfa přes BiRefNet (`tools/art/run_rmbg.py`), 256 barev; `<id>.png` = kopie `_neutral` |
+| `npc/rio/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka rio-npc, 7. 12. 2026, seedy 1501–1506, jeden na postavu (`tools/art/make_npc_cities.py all rio`), oprava se stejnými seedy pro `maya_bust` (odhalené břicho) a `ray_happy` (cedule taxi s nápisem, `fix-rio`), alfa přes BiRefNet (`tools/art/run_rmbg.py`), 256 barev (`tools/art/post_rio.py`); `<id>.png` = kopie `_neutral` |
 | `npc/hongkong/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka hongkong-npc, 7. 12. 2026, seedy 1701–1706, jeden na postavu (`tools/art/make_npc_cities.py all hongkong`), alfa přes BiRefNet (`tools/art/run_rmbg.py`), 256 barev; `<id>.png` = kopie `_neutral` |
 | `postcards/nyc/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | várka 1, seed 201 (carnegie_hall 203, federal_hall a met_museum 202), styl A, ořez 1080×1350, 256 barev |
 | `postcards/prague/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | várka 1, seed 201, styl C, ořez 1080×1350, 256 barev |
@@ -78,6 +79,15 @@ s omezující licencí (Illustrious-XL).
 | `postcards/istanbul/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | 4. 12. 2026, várka s901–902 a opravy s911–942 (`tools/art/make_istanbul1.py postcards`, `fix1`–`fix4`), výběr a ploché přebarvení zbylých vlajek, nápisů, kříže na hodinové věži a kočárku (`tools/art/post_istanbul.py`, `tools/art/istanbul_pick.json`), ořez 1080×1350, 256 barev |
 | `photos/istanbul/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | seedy 931–932 (`tools/art/make_istanbul1.py photos`), výběr a ploché přebarvení malých aut a cedulky na trajektu, ořez 1080×1350, 256 barev |
 | `souvenirs/souvenir_{bazaar_lamps,arasta,kadikoy}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | seedy 941–942 (`tools/art/make_istanbul1.py souvenirs`), alfa přes BiRefNet, ořez 512² (`tools/art/post_istanbul.py`) |
+
+## Rio (styl G, tropický plakát)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `styleboard/rio/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | kontrola stylu G, seedy 11, 12 (`tools/art/make_rio1.py style`), 256 barev |
+| `postcards/rio/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | 7. 12. 2026, várka s1001 a oprava s1011 (`tools/art/make_rio1.py postcards`, `fix1`: nápisy na průčelí, vlajky, znak, sambódromo jako hřiště), výběr a ploché přebarvení zbylých vlajek a stožárů, loga na tramvaji a znaku; socha na Corcovadu převedena na jednobarevnou siluetu bez detailů (X7) (`tools/art/post_rio.py`, `tools/art/rio_pick.json`), ořez 1080×1350, 256 barev |
+| `photos/rio/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | seed 1031 (`tools/art/make_rio1.py photos`), ploché přebarvení malých aut, vlajky a čísla tramvaje, socha jako jednobarevná silueta, ořez 1080×1350, 256 barev |
+| `souvenirs/souvenir_{santa_teresa,ipanema_fair,copacabana}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | seedy 1041–1042 (`tools/art/make_rio1.py souvenirs`), alfa přes BiRefNet, ořez 512² (`tools/art/post_rio.py`) |
 
 ## Hongkong (styl H, neonová noc nad přístavem)
 
