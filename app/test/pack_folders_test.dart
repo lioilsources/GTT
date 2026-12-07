@@ -13,9 +13,9 @@ import 'package:world_engine/world_engine.dart';
 const packFolders = ['chunks', 'lod'];
 
 /// Published packs whose manifest lists no lod tiles although the pack carries lod/ (Moscow pack
-/// 2447e29ddc84): both clients' Map has no water there until the pack is rebuilt. Remove the city
-/// once its new pack is in packs.lock.
-const staleLodManifest = {'moscow'};
+/// 2447e29ddc84 until b843c3f733af; `citypack validate` now catches it): both clients' Map has no
+/// water there until the pack is rebuilt. Remove the city once its new pack is in packs.lock.
+const staleLodManifest = <String>{};
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
