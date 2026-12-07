@@ -30,8 +30,8 @@ fiktivní barvy z `design/tokens.json`, žádné skutečné kluby ani dresy (pl�
 | `goals` | gólů k výhře | 3 |
 | `max_flicks` | strop cvrnků obou stran, pak konec | 40 |
 | `ai_candidates` | kolik cvrnků AI zkusí, úroveň 1–5 | [2, 4, 6, 9, 15] |
-| `ai_scatter` | rozptyl AI na normovaném míření (u), úroveň 1–5 | [6000, 4000, 2500, 1400, 700] |
-| `ai_power_base`, `ai_power_per_m` | síla AI = základ + za každý metr dráhy | 35, 60 |
+| `ai_scatter` | rozptyl AI na normovaném míření (u), úroveň 1–5 | [9000, 5000, 3000, 1600, 700] |
+| `ai_power_base`, `ai_power_per_m` | síla AI = základ + za každý metr dráhy | 55, 120 |
 | `star_margins` | rozdíl gólů výhry pro 3★, 2★ | [3, 2] |
 | `steps_per_frame` | kroků simulace na snímek (jen UI, 240 kroků/s) | 4 |
 | `time_cap_s`, `ai_think_s` | strop a pauza před cvrnkem AI (UI) | 360, 0.8 |

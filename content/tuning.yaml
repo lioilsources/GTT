@@ -877,9 +877,9 @@ minigames:
     goals: 3
     max_flicks: 40              # both sides together
     ai_candidates: [2, 4, 6, 9, 15]
-    ai_scatter: [6000, 4000, 2500, 1400, 700]
-    ai_power_base: 35
-    ai_power_per_m: 60
+    ai_scatter: [9000, 5000, 3000, 1600, 700]
+    ai_power_base: 55
+    ai_power_per_m: 120
     star_margins: [3, 2]        # winning goal margin for 3 and 2 stars
     steps_per_frame: 4          # UI only
     time_cap_s: 360             # UI only
