@@ -417,8 +417,8 @@ items:
      evidence: "ComfyUI Qwen-Image na SPARKu (úlohy 1207-278, 282, 289, 290, 288, 291; 126 obrázků): style board H a portréty NPC #553 (30), textury a mapy povrchu #554, sprity taxi_hk_red a van_hk_minibus #565 (procedurálně) a #570 (F pubspec), 25 pohlednic, 8 fotomíst, 3 suvenýry v PR art-hongkong-postcards + F pubspec; bez nápisů, čínských znaků, log a vlajek (zbytky vlajek ploše přebarveny); na Ol1novi: posoudit styl H, pohlednice a podoby postav"}
   - {id: M11-S4, milestone: M11, name: "místní vozidla Hongkongu: červený taxík, minibus, patrová tramvaj", size: M, status: "čeká na Ol1na", started: 2026-12-07T01:30, done: 2026-12-07T05:00,
      evidence: "PR #523: Fung 88 Cab (taxi_hk_red), Pak Hok 16 (van_hk_minibus, 16 míst), fiktivní, laky stylu H, parkují, 12 obecných aut s tagem hongkong, parita F-141 obě done; specs/trams.md v4 patrová tramvaj jako vzhled (trams.double_decker, decker_width_frac, color.trams.decker*), pravidla beze změny, #566 (W), #567 (F, i 3D pohled), parita F-142 obě done; testy web/test/tramDecker.test.ts, app/test/tram_decker_test.dart; na Ol1novi: vzhled tramvají na Des Voeux Road a auta v Hongkongu na telefonu, jména aut"}
-  - {id: M11-S5, milestone: M11, name: "místní minihry Hongkongu: Mahjong, Čínské šachy, Dračí lodě", size: L, status: wip, started: 2026-12-07T01:15,
-     evidence: "Všechny tři hry v obou klientech. Dračí lodě (F-145): specs/minigames/dragonboat.md v1, vectors/dragonboat.json, PR #516 #525 #526 #531. Mahjong (tiles, zjednodušený, 136 kamenů, 3 NPC, F-143) a Čínské šachy (board, úplná pravidla, F-144): PR #518 (spec v1), #532 (vektory 8+5), #533 (W), #534 (F), #539, #545 (timeout vektorů); chybí spoty (čekají na content/cities/hongkong/spots.yaml)"}
+  - {id: M11-S5, milestone: M11, name: "místní minihry Hongkongu: Mahjong, Čínské šachy, Dračí lodě", size: L, status: "čeká na Ol1na", started: 2026-12-07T01:15, done: 2026-12-07T17:10,
+     evidence: "Všechny tři hry v obou klientech. Dračí lodě (F-145): specs/minigames/dragonboat.md v1, vectors/dragonboat.json, PR #516 #525 #526 #531. Mahjong (tiles, zjednodušený, 136 kamenů, 3 NPC, F-143) a Čínské šachy (board, úplná pravidla, F-144): PR #518 (spec v1), #532 (vektory 8+5), #533 (W), #534 (F), #539, #545 (timeout vektorů); spoty v balíčku (fe9ba61d, pack e9b825d3ac7f): causeway_dragonboat (Causeway Bay Typhoon Shelter), wanchai_mahjong, victoria_xiangqi (Victoria Park); parita F-143…F-145 done v obou klientech; na Ol1novi: zahrát si a rozhodnout obtížnost NPC (ai_error_pct, plans/verify.yaml)"}
   - {id: M11-S6, milestone: M11, name: "hongkongské skity a pas", size: M, status: "čeká na Ol1na", started: 2026-12-07T01:15, done: 2026-12-07T01:35,
      evidence: "PR #520: 20 skitů city: hongkong (ulice, bar, obchod, minihry, nehoda, majitel auta), {en, cs}, místní příchuť jen místa, jídlo, doprava; web dialogue 8/8, flutter npc_dialogue 10/10; pas obecný, 25 pohlednic s balíčkem (M11-S1) a grafikou (M11-S3); texty jsou DRAFT k přečtení"}
   - {id: M11-S7, milestone: M11, name: "rádio: čínské lidové vtipy, namluvené na SPARKu", size: S, status: wip, started: 2026-12-07T01:15,
@@ -432,10 +432,10 @@ items:
   - {id: M11-A1, milestone: M11, name: "citypack validate hongkong projde", size: S, status: hotovo, started: 2026-12-07T01:20, done: 2026-12-07T02:10, evidence: "run/bin/citypack validate hongkong: validate ok (balíček 302e8091e99b)"}
   - {id: M11-A2, milestone: M11, name: "60 fps v Hongkongu na obou telefonech, iPad 6 hratelný", size: S, status: todo}
   - {id: M11-A3, milestone: M11, name: "přepnutí všech měst 10× bez pádu", size: S, status: "čeká na Ol1na", started: 2026-12-07T04:00, done: 2026-12-07T04:45, evidence: "web/test/citySoak.test.ts se sedmi balíčky (NYC → … → Rio → Hongkong) 10× bez pádu a úniku těl (#564); na Ol1novi: totéž v appce na telefonu"}
-  - {id: M11-A4, milestone: M11, name: "matice parity pro rozsah M11 zelená", size: M, status: todo}
+  - {id: M11-A4, milestone: M11, name: "matice parity pro rozsah M11 zelená", size: M, status: hotovo, started: 2026-12-07T17:05, done: 2026-12-07T17:10, evidence: "run/bin/metro parity report: parity green; F-140…F-145 (Hongkong v klientech, místní auta, patrová tramvaj, Mahjong, xiangqi, Dračí lodě) done ve W i F"}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 3150, passing: 3150, measured: 2026-12-07T08:42}   # metro progress --tests
+  tests: {total: 3159, passing: 3159, measured: 2026-12-07T17:17}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}
