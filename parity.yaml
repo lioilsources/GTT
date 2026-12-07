@@ -986,3 +986,19 @@
   lead: flutter
   flutter: done
   web: done
+
+- id: F-141
+  name: "Místní vozidla Hongkongu: Fung 88 Cab, Pak Hok 16 (M11-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-142
+  name: "Patrová tramvaj jako vzhled tramvají v Hongkongu (trams v4, M11-S4)"
+  level: P2
+  spec: specs/trams.md@4
+  lead: web
+  flutter: todo
+  web: todo

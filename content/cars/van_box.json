@@ -14,7 +14,7 @@
   "top_speed": 30.0,
   "drivetrain": "rwd",
   "seats": 3,
-  "tags": ["nyc", "tokyo", "moscow", "istanbul"],
+  "tags": ["nyc", "tokyo", "moscow", "istanbul", "hongkong"],
   "price": 14000,
   "rarity": "common",
   "tuning_slots": ["engine", "tyres", "brakes", "weight", "drift"],
