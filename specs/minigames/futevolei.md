@@ -34,7 +34,7 @@ playerReach, reachMin, sandDrag, recover, aiRecover, aiMargin, aiSmart, starMarg
 | `scatter` | rozptyl hráče pro obtížnost 1–5 (cm) | [40, 55, 70, 85, 100] |
 | `serve_extra` | přídavek k rozptylu při podání (oba) | 40 |
 | `ai_scatter` | rozptyl soupeře pro obtížnost 1–5 | [160, 130, 100, 80, 60] |
-| `ai_reach` | dosah soupeře z jeho polohy, obtížnost 1–5 | [440, 480, 520, 560, 600] |
+| `ai_reach` | dosah soupeře z jeho polohy, obtížnost 1–5 | [420, 450, 480, 510, 540] |
 | `player_reach` | dosah hráče z jeho polohy | 520 |
 | `reach_min` | dosah nikdy neklesne pod | 260 |
 | `sand_drag` | o kolik se dosah zkrátí za každý úder výměny | 20 |

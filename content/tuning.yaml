@@ -868,7 +868,7 @@ minigames:
     scatter: [40, 55, 70, 85, 100]
     serve_extra: 40                    # added to the scatter of the first hit of a rally
     ai_scatter: [160, 130, 100, 80, 60]
-    ai_reach: [440, 480, 520, 560, 600]
+    ai_reach: [420, 450, 480, 510, 540]
     player_reach: 520
     reach_min: 260
     sand_drag: 20                      # reach lost per hit of the rally
