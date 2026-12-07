@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray right after the player beat his boyhood button football team, orange and sky blue, at a table by a beach kiosk.
+id: ray_minigame_win_6
+character: ray
+context: minigame_win
+city: rio
+beats:
+  - npc:
+      en: "Two to one. You beat my team. Orange and sky blue stripes, I painted them myself when I was nine. These buttons have lost before, but never to a stranger."
+      cs: "Dva jedna. Můj tým je poražený. Oranžovo-modré pruhy, sám jsem je maloval, když mi bylo devět. Tyhle knoflíky už prohrály, ale nikdy s někým cizím."
+    replies:
+      flirt:
+        en: "Not a stranger anymore, I hope."
+        cs: "Snad už ne s někým cizím."
+      joke:
+        en: "Nine-year-old you had good taste in paint."
+        cs: "Devítiletý ty jsi měl dobrý vkus na barvy."
+      dry:
+        en: "Good game. Your defence is solid."
+        cs: "Dobrá hra. Obranu máš pevnou."
+    reactions:
+      flirt:
+        en: "Strangers become regulars. Regulars become pests. We'll see."
+        cs: "Z cizích lidí se stanou štamgasti. Ze štamgastů otravové. Uvidíme."
+      joke:
+        en: "Nine-year-old me had one brush and no patience. Look at the edges."
+        cs: "Devítiletý já měl jeden štětec a žádnou trpělivost. Podívej na okraje."
+      dry:
+        en: "Solid and old. Like a bridge. Same weak spot every time, though."
+        cs: "Pevná a stará. Jako most. Ale pořád stejné slabé místo."
+  - npc:
+      en: "The goalkeeper is a domino. My father's. Every Sunday he played on Copacabana beach and lost, smiling. He said a smile is the only score that counts."
+      cs: "Brankář je kostka od domina. Po tátovi. Každou neděli hrál na pláži na Copacabaně a prohrával, s úsměvem. Říkal, že úsměv je jediné skóre, co se počítá."
+    replies:
+      flirt:
+        en: "Then you're winning. You're smiling right now."
+        cs: "Tak vyhráváš ty. Zrovna se usmíváš."
+      joke:
+        en: "Then your father was the champion of Copacabana."
+        cs: "Pak byl tvůj táta šampion Copacabany."
+      dry:
+        en: "Good line. A wise man."
+        cs: "Dobrá věta. Moudrý člověk."
+    reactions:
+      flirt:
+        en: "Caught. Don't tell anyone. Bad for business."
+        cs: "Načapáno. Nikomu to neříkej. Škodí to obchodu."
+      joke:
+        en: "Undefeated in smiles. Zero wins. A legend."
+        cs: "Neporažený v úsměvech. Nula výher. Legenda."
+      dry:
+        en: "Wise and terrible at dominoes. You can be both."
+        cs: "Moudrý a příšerný v dominu. Dá se být obojí."
+  - npc:
+      en: "You flicked from the corner with the side of your nail. Who taught you that? Old trick. Haven't seen it since the boteco by the old bus station closed."
+      cs: "Cvrnkáš z rohu hranou nehtu. Kdo tě to naučil? Starý trik. Neviděl jsem ho od doby, co zavřeli boteco u starého autobusového nádraží."
+    replies:
+      flirt:
+        en: "Maybe it's a trick just for you."
+        cs: "Možná je to trik jen pro tebe."
+      joke:
+        en: "Home schooling. Lots of buttons lost under sofas."
+        cs: "Vlastní škola. Spousta knoflíků ztracených pod gaučem."
+      dry:
+        en: "An old player at a beach kiosk."
+        cs: "Jeden starý hráč u kiosku na pláži."
+    reactions:
+      flirt:
+        en: "Impress me with your parking first. Then buttons."
+        cs: "Nejdřív na mě zapůsob parkováním. Pak knoflíky."
+      joke:
+        en: "Every sofa in Rio has a button team under it. It's the law."
+        cs: "Pod každým gaučem v Riu je knoflíkový tým. To je zákon."
+      dry:
+        en: "Then that was the right teacher. Kiosks are the real universities."
+        cs: "Tak to byl ten správný učitel. Kiosky jsou skutečné univerzity."
+  - npc:
+      en: "Losing to a good move is fine. Losing to luck, that stings. Today was a good move. So I'm buying the pastel. Cheese or meat?"
+      cs: "Prohrát s dobrým tahem je v pořádku. Prohrát se štěstím, to pálí. Dneska to byl dobrý tah. Takže pastel platím já. Se sýrem, nebo s masem?"
+    replies:
+      flirt:
+        en: "Whatever you're having. We'll share."
+        cs: "Co si dáš ty. Rozdělíme se."
+      joke:
+        en: "Both. Breakfast of champions."
+        cs: "Oba. Snídaně šampionů."
+      dry:
+        en: "Cheese. Thanks."
+        cs: "Se sýrem. Díky."
+    reactions:
+      flirt:
+        en: "Share my pastel? Thirty years, nobody's asked that. Fine. Half."
+        cs: "Dělit se o můj pastel? Za třicet let se na to nikdo nezeptal. Dobře. Půlka."
+      joke:
+        en: "At four in the afternoon. Champions eat when they want."
+        cs: "Ve čtyři odpoledne. Šampioni jedí, kdy chtějí."
+      dry:
+        en: "Cheese. Good choice. If it burns your mouth, you know it's fresh."
+        cs: "Se sýrem. Dobrá volba. Když tě pálí pusa, víš, že je čerstvý."
+  - npc:
+      en: "Rematch next Sunday. Same table, same time. I'll repaint the goalkeeper. And I'll be watching that corner."
+      cs: "Odveta příští neděli. Stejný stůl, stejný čas. Brankáře přebarvím. A ten roh budu hlídat."
+    replies:
+      flirt:
+        en: "I'll come for the rematch and the company."
+        cs: "Přijdu kvůli odvetě i kvůli společnosti."
+      joke:
+        en: "Paint him a smile. Like your father's."
+        cs: "Namaluj mu úsměv. Jako měl tvůj táta."
+      dry:
+        en: "Sunday. I'll be there."
+        cs: "V neděli. Budu tam."
+    reactions:
+      flirt:
+        en: "Come for the rematch. The company is a grumpy old man."
+        cs: "Přijď kvůli odvetě. Ta společnost je starý bručoun."
+      joke:
+        en: "A smile. Good idea. Then he'll lose happy. Sunday."
+        cs: "Úsměv. Dobrý nápad. Pak bude prohrávat šťastně. V neděli."
+      dry:
+        en: "Good. Bring the corner trick. I'll bring the defence. Bye."
+        cs: "Dobře. Přines ten trik z rohu. Já přinesu obranu. Ahoj."

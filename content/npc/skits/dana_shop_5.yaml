@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana at the Sunday craft fair in Ipanema choosing gifts for her team against the clock and the sun.
+id: dana_shop_5
+character: dana
+context: shop
+city: rio
+beats:
+  - npc:
+      en: "Good, a second opinion. Eight people on my team, eight gifts, one Sunday craft fair in Ipanema, forty minutes. And the sun is already merciless."
+      cs: "Výborně, druhý názor. Osm lidí v týmu, osm dárků, jeden nedělní řemeslný trh v Ipanemě, čtyřicet minut. A slunce už pere naplno."
+    replies:
+      flirt:
+        en: "Forty minutes with you? I'm in."
+        cs: "Čtyřicet minut s tebou? Jdu do toho."
+      joke:
+        en: "Eight gifts in forty minutes. Five minutes each, plus sunburn."
+        cs: "Osm dárků za čtyřicet minut. Pět minut na kus, plus spálenina."
+      dry:
+        en: "Budget per person?"
+        cs: "Rozpočet na osobu?"
+    reactions:
+      flirt:
+        en: "Thirty-eight now. Two minutes went on talking."
+        cs: "Teď už třicet osm. Dvě minuty padly na řeči."
+      joke:
+        en: "Sunburn is not in the budget. Shady side of the stalls, please."
+        cs: "Spálenina v rozpočtu není. Stinnou stranou stánků, prosím."
+      dry:
+        en: "Good question. Small, useful, not ugly. That's the budget."
+        cs: "Dobrá otázka. Malé, užitečné, ne ošklivé. To je rozpočet."
+  - npc:
+      en: "Option one: hand-painted tiles with little beach scenes. Pretty. But eight tiles in a backpack on the bus to the office? Something breaks."
+      cs: "Možnost jedna: ručně malované kachličky s výjevy z pláže. Hezké. Ale osm kachliček v batohu v autobuse do kanceláře? Něco se rozbije."
+    replies:
+      flirt:
+        en: "Anything you choose will be lovely."
+        cs: "Cokoli vybereš, bude krásné."
+      joke:
+        en: "Then give them seven tiles and one jigsaw."
+        cs: "Tak jim dej sedm kachliček a jednu skládačku."
+      dry:
+        en: "Fragile. Skip."
+        cs: "Křehké. Přeskočit."
+    reactions:
+      flirt:
+        en: "Flattery doesn't survive that bus either."
+        cs: "Lichotky ten autobus taky nepřežijou."
+      joke:
+        en: "A team-building jigsaw. Tempting. No."
+        cs: "Skládačka na teambuilding. Lákavé. Ne."
+      dry:
+        en: "Agreed. Next stall."
+        cs: "Souhlas. Další stánek."
+  - npc:
+      en: "Option two: woven bags in bright stripes. Light, sturdy, they fold flat. My designer will hate the colours. Everyone else will love them."
+      cs: "Možnost dvě: pletené tašky v pestrých pruzích. Lehké, pevné, dají se složit naplocho. Můj grafik bude ty barvy nesnášet. Všichni ostatní je budou milovat."
+    replies:
+      flirt:
+        en: "Get the designer the grey one. You think of everyone, I can tell."
+        cs: "Grafikovi vezmi tu šedou. Je vidět, že myslíš na každého."
+      joke:
+        en: "Your designer can carry it inside out."
+        cs: "Grafik ji může nosit naruby."
+      dry:
+        en: "Practical. Eight of those?"
+        cs: "Praktické. Osm kusů?"
+    reactions:
+      flirt:
+        en: "I think of everyone. It's in my job description. But thank you for seeing it."
+        cs: "Myslím na každého. Mám to v popisu práce. Ale díky, že to vidíš."
+      joke:
+        en: "Inside out. That's exactly what he'll do. I'm writing it on his card."
+        cs: "Naruby. Přesně to udělá. Napíšu mu to na kartičku."
+      dry:
+        en: "Seven striped and one grey. Settled."
+        cs: "Sedm pruhovaných a jedna šedá. Vyřízeno."
+  - npc:
+      en: "The seller wants to wrap each one separately. In paper. With ribbon. In this heat. Do I let her?"
+      cs: "Prodavačka chce každou zabalit zvlášť. Do papíru. Se stužkou. V tomhle vedru. Mám ji nechat?"
+    replies:
+      flirt:
+        en: "Let her. Meanwhile I'll get us two bowls of açaí."
+        cs: "Nech ji. Mezitím skočím pro dvě misky açaí."
+      joke:
+        en: "Ribbons in this heat? They'll melt into modern art."
+        cs: "Stužky v tomhle vedru? Roztečou se do moderního umění."
+      dry:
+        en: "No. One big bag, done."
+        cs: "Ne. Jedna velká taška, hotovo."
+    reactions:
+      flirt:
+        en: "Açaí. A small one. With banana. We've both earned it."
+        cs: "Açaí. Malou. S banánem. Zasloužíme si to oba."
+      joke:
+        en: "Modern art my designer would appreciate. Fine, ribbons."
+        cs: "Moderní umění by můj grafik ocenil. Dobře, stužky."
+      dry:
+        en: "One bag. She looks relieved too."
+        cs: "Jedna taška. Vypadá, že se jí taky ulevilo."
+  - npc:
+      en: "Eight gifts in thirty-one minutes. Nine left. I'll spend them sitting on the sand like a normal person. Thank you for the second opinion."
+      cs: "Osm dárků za třicet jedna minut. Zbývá devět. Strávím je na písku jako normální člověk. Díky za druhý názor."
+    replies:
+      flirt:
+        en: "Nine minutes on the sand together? Sounds perfect."
+        cs: "Devět minut spolu na písku? Zní to dokonale."
+      joke:
+        en: "Nine minutes of beach. Just don't schedule the waves."
+        cs: "Devět minut pláže. Jen neplánuj vlny."
+      dry:
+        en: "Any time. Enjoy the beach."
+        cs: "Není zač. Užij si pláž."
+    reactions:
+      flirt:
+        en: "Nine. Not ten. Sit."
+        cs: "Devět. Ne deset. Sedni si."
+      joke:
+        en: "The waves have a schedule. It's called the tide."
+        cs: "Vlny plán mají. Říká se mu příliv."
+      dry:
+        en: "I will. Exactly nine minutes. Goodbye."
+        cs: "Užiju. Přesně devět minut. Na shledanou."

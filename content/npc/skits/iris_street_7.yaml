@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris reading by the pool in the courtyard of Parque Lage, with the forest and the mountain above, waiting for the afternoon rain.
+id: iris_street_7
+character: iris
+context: street
+city: rio
+beats:
+  - npc:
+      en: "Shh, sorry, hi. I'm reading by the pool at Parque Lage. Look up: the forest starts right behind the roof, the mountain above it. Hard to concentrate."
+      cs: "Pst, promiň, ahoj. Čtu u bazénu v Parque Lage. Podívej se nahoru: hned za střechou začíná prales a nad ním hora. Těžko se soustředit."
+    replies:
+      flirt:
+        en: "Then let me distract you properly."
+        cs: "Tak se nech rozptýlit pořádně."
+      joke:
+        en: "The forest is reading over your shoulder."
+        cs: "Prales ti čte přes rameno."
+      dry:
+        en: "Quiet here. Good spot."
+        cs: "Je tu klid. Dobré místo."
+    reactions:
+      flirt:
+        en: "Properly? You have one chapter."
+        cs: "Pořádně? Máš na to jednu kapitolu."
+      joke:
+        en: "Slowly. Forests are slow readers."
+        cs: "Pomalu. Pralesy čtou pomalu."
+      dry:
+        en: "The best one. Shade, stone, and a café that sells cake."
+        cs: "Nejlepší. Stín, kámen a kavárna, co prodává koláče."
+  - npc:
+      en: "Sometimes there are monkeys up in the trees. Small ones. Yesterday one stared at my book for a whole page. I think it disapproved of the plot."
+      cs: "Nahoře ve stromech bývají opičky. Malé. Včera jedna celou stránku zírala do mé knížky. Myslím, že děj neschvalovala."
+    replies:
+      flirt:
+        en: "Smart monkey. It came for the reader, not the book."
+        cs: "Chytrá opička. Přišla kvůli čtenářce, ne kvůli knížce."
+      joke:
+        en: "Everyone's a critic."
+        cs: "Každý je kritik."
+      dry:
+        en: "What's the plot?"
+        cs: "O čem to je?"
+    reactions:
+      flirt:
+        en: "Then it has good taste. Unlike the plot."
+        cs: "Tak má dobrý vkus. Na rozdíl od děje."
+      joke:
+        en: "And this critic throws things."
+        cs: "A tahle kritička háže věci."
+      dry:
+        en: "A painter who lived in a house like this one. Every morning for a year she painted the same mountain."
+        cs: "O malířce, která žila v domě, jako je tenhle. Rok malovala každé ráno tutéž horu."
+  - npc:
+      en: "The same mountain. I get it now. It looks different every hour. Right now there's a cloud sitting on top like a hat."
+      cs: "Tutéž horu. Teď už to chápu. Každou hodinu vypadá jinak. Teď na ní sedí mrak jako klobouk."
+    replies:
+      flirt:
+        en: "Paint me sometime. I look different every hour too."
+        cs: "Namaluj někdy mě. Taky každou hodinu vypadám jinak."
+      joke:
+        en: "The mountain dressed up for you."
+        cs: "Hora se kvůli tobě nastrojila."
+      dry:
+        en: "Afternoon cloud. Rain later."
+        cs: "Odpolední mrak. Později bude pršet."
+    reactions:
+      flirt:
+        en: "I can't paint. But I'm taking notes."
+        cs: "Malovat neumím. Ale dělám si poznámky."
+      joke:
+        en: "It's overdressed. It's thirty degrees."
+        cs: "Přehnala to. Je třicet stupňů."
+      dry:
+        en: "Tropical rain at four, like clockwork. Then everything smells green."
+        cs: "Tropický déšť ve čtyři, jako na zavolanou. Pak všechno voní zeleně."
+  - npc:
+      en: "The café here does good coffee and a slice of orange cake. I'm rationing myself. One slice per fifty pages."
+      cs: "Zdejší kavárna má dobré kafe a pomerančový koláč. Přiděluju si ho. Jeden kousek na padesát stran."
+    replies:
+      flirt:
+        en: "I'll buy the slice. You don't have to read for it."
+        cs: "Ten kousek koupím já. Nemusíš si ho vyčíst."
+      joke:
+        en: "Read faster. The cake is waiting."
+        cs: "Čti rychleji. Koláč čeká."
+      dry:
+        en: "Fair system."
+        cs: "Rozumný systém."
+    reactions:
+      flirt:
+        en: "A free slice? That's against the rules. Which I'm about to break."
+        cs: "Kousek zadarmo? To je proti pravidlům. Která právě porušuju."
+      joke:
+        en: "Speed reading for cake. A new genre."
+        cs: "Rychločtení kvůli koláči. Nový žánr."
+      dry:
+        en: "It is. I'm on page forty-eight."
+        cs: "Je. Jsem na straně čtyřicet osm."
+  - npc:
+      en: "There's the rain. Right on time. Under the arches, quick. We can listen to it drumming on the stone and pretend we're in a novel."
+      cs: "A je tu déšť. Přesně načas. Pod oblouky, rychle. Můžeme poslouchat, jak bubnuje na kámen, a dělat, že jsme v románu."
+    replies:
+      flirt:
+        en: "We already are. Chapter one."
+        cs: "Už v něm jsme. První kapitola."
+      joke:
+        en: "Which novel? I want a good ending."
+        cs: "V jakém? Chci dobrý konec."
+      dry:
+        en: "Under the arches. Good call."
+        cs: "Pod oblouky. Dobrý nápad."
+    reactions:
+      flirt:
+        en: "Chapter one. I'll keep reading."
+        cs: "První kapitola. Budu číst dál."
+      joke:
+        en: "The rain stops in ten minutes. A short story, then."
+        cs: "Déšť přestane za deset minut. Tak spíš povídka."
+      dry:
+        en: "Ten minutes. Then cake. That's the plan."
+        cs: "Deset minut. Pak koláč. To je plán."

@@ -45,6 +45,7 @@ import { daruma } from './daruma/game';
 import { kendama } from './kendama/game';
 import { dragonboat } from './dragonboat/game';
 import { shogi } from './shogi/game';
+import { botao } from './botao/game';
 import { mahjong } from './mahjong/game';
 import { xiangqi } from './xiangqi/game';
 
@@ -95,6 +96,7 @@ export const minigames: Partial<Record<MinigameId, (env: MinigameEnv) => Minigam
   kendama,
   dragonboat,
   shogi,
+  botao,
   mahjong,
   xiangqi,
 };

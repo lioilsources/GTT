@@ -1,0 +1,32 @@
+# Rio de Janeiro – causos de Pedro Malasartes, contados com as nossas palavras (specs/radiotalk.md).
+lang: pt
+city: rio
+voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: pt, speed: 1.0}
+intros:
+  - {id: i1, text: "E agora, uma piada."}
+  # cs: A teď vtip.
+  - {id: i2, text: "Antes da próxima música, um causo de Pedro Malasartes."}
+  # cs: Před další písničkou jedna příhoda o Pedru Malasartesovi.
+  - {id: i3, seed: 11, text: "Rio de Janeiro, essa história antiga é pra vocês."}
+  # cs: Rio de Janeiro, tahle stará historka je pro vás.
+jokes:
+  - {id: j01, text: "Pedro Malasartes chegou com fome numa casa e pediu só uma panela com água pra fazer sopa de pedra. A dona ficou curiosa. Ele pôs a pedra na água e disse: «Fica melhor com um pouco de sal.» Depois com uma cebola, depois com batata, depois com um pedaço de carne. No fim tomou a sopa toda, lavou a pedra e guardou no bolso: «Serve pra próxima vez.»"}
+  # cs: Malasartes přijde hladový do jednoho domu a chce jen hrnec s vodou, že uvaří polévku z kamene. Hospodyně je zvědavá. Dá kámen do vody: „S trochou soli je lepší.“ Pak s cibulí, pak s bramborou, pak s kouskem masa. Nakonec polévku sní, kámen umyje a strčí do kapsy: „Hodí se příště.“
+  - {id: j02, text: "Malasartes pendurou moedas nos galhos de uma árvore. Passou um fazendeiro rico e perguntou o que era aquilo. «É uma árvore de dinheiro. Todo ano dá moeda.» O fazendeiro pagou caro pela árvore. Malasartes foi embora dizendo: «É só esperar a colheita!»"}
+  # cs: Malasartes navěší na větve stromu mince. Jde kolem bohatý statkář a ptá se, co to je. „Penězovník. Každý rok rodí mince.“ Statkář strom draze koupí. Malasartes odchází a volá: „Teď jen počkat na sklizeň!“
+  - {id: j03, text: "Malasartes cozinhou feijão numa panela, apagou o fogo e foi pra estrada com a panela ainda fervendo. Uns viajantes viram e se espantaram. «É uma panela mágica, cozinha sozinha, sem fogo.» Compraram na hora. À noite puseram feijão cru na panela e esperaram. Estão esperando até hoje."}
+  # cs: Malasartes uvaří v hrnci fazole, oheň uhasí a jde s hrncem, co ještě bublá, na cestu. Pocestní žasnou. „To je kouzelný hrnec, vaří sám, bez ohně.“ Hned ho koupí. Večer do něj dají syrové fazole a čekají. Čekají dodnes.
+  - {id: j04, text: "Malasartes trabalhou pra um patrão muito pão-duro. O combinado era: quem se zangar primeiro perde. O patrão mandou: «Limpa a casa até brilhar.» Malasartes lavou tudo com água do rio, até os colchões e os chapéus. «Está zangado, patrão?» «Eu? Zangado? Imagina!» disse o patrão, todo molhado."}
+  # cs: Malasartes slouží u hrozně skoupého pána. Dohoda zní: kdo se první rozzlobí, prohrál. Pán poručí: „Vycídi dům, ať se leskne.“ Malasartes všechno vymyje vodou z řeky, i matrace a klobouky. „Zlobíte se, pane?“ „Já? Zlobit? Ale kdepak!“ řekne pán, celý mokrý.
+  - {id: j05, text: "A mãe de Malasartes saiu e disse: «Filho, quando você for pra feira, não esquece de tomar conta da porta.» Na feira o povo estranhou: Malasartes andava de barraca em barraca com a porta da casa nas costas. «Minha mãe mandou eu tomar conta dela. Daqui ela não sai.»"}
+  # cs: Malasartesova máma odchází a říká: „Synku, až půjdeš na trh, nezapomeň hlídat dveře.“ Na trhu se lidi diví: Malasartes chodí od stánku ke stánku s domovními dveřmi na zádech. „Máma mi řekla, ať je hlídám. Odsud mi neutečou.“
+  - {id: j06, text: "Malasartes estava com o chapéu no chão, segurando firme. Chegou um homem a cavalo. «O que tem aí?» «Um passarinho de ouro, raríssimo. Segura o chapéu enquanto eu busco uma gaiola, mas me empresta o cavalo.» O homem segurou o chapéu a tarde toda. Quando levantou, só tinha uma pedrinha. E o cavalo já estava longe."}
+  # cs: Malasartes drží na zemi klobouk. Přijede muž na koni. „Co tam máš?“ „Zlatého ptáčka, převzácného. Podrž klobouk, já skočím pro klec, jen mi půjč koně.“ Muž drží klobouk celé odpoledne. Když ho zvedne, je pod ním jen kamínek. A kůň je dávno pryč.
+  - {id: j07, text: "Malasartes tinha dois coelhos iguaizinhos. Deixou um em casa e levou o outro pra praça. «Coelho, vai lá avisar que eu chego pro almoço.» Soltou o coelho. Em casa, o outro coelho estava lá, igualzinho. Um comerciante viu tudo e comprou o coelho mensageiro por uma fortuna. Mandou um recado pra mulher. Ela está esperando o recado até hoje."}
+  # cs: Malasartes má dva úplně stejné králíky. Jednoho nechá doma a druhého vezme na náměstí. „Králíku, běž doma vyřídit, že přijdu na oběd.“ Pustí ho. Doma sedí ten druhý, k nerozeznání. Obchodník to vidí a koupí králíka poslíčka za celé jmění. Pošle po něm vzkaz ženě. Ta na vzkaz čeká dodnes.
+  - {id: j08, text: "Malasartes pagou o jantar adiantado na pensão e combinou com o dono. Depois chegou com um fazendeiro, comeu à vontade, virou o chapéu na cabeça e disse: «Está pago.» O dono respondeu: «Está pago, sim senhor.» O fazendeiro quis aquele chapéu mágico de qualquer jeito. Pagou uma fortuna. Na pensão seguinte, virou o chapéu e lavou a louça a noite toda."}
+  # cs: Malasartes zaplatí večeři v hostinci předem a domluví se s hostinským. Pak přijde se statkářem, nají se dosyta, otočí si klobouk na hlavě a řekne: „Zaplaceno.“ Hostinský: „Zaplaceno, pane.“ Statkář ten kouzelný klobouk musí mít. Zaplatí jmění. V dalším hostinci si klobouk otočí a myje nádobí celou noc.
+  - {id: j09, text: "Malasartes levou um urubu pra casa de um homem sovina, que disse que não tinha nada pra comer. O urubu fez barulho. «Ele está dizendo que tem um frango assado escondido no forno.» O homem, sem graça, tirou o frango. O urubu fez barulho de novo. «Agora ele disse que tem doce de goiaba no armário.» No fim o sovina comprou o urubu adivinhão. E nunca mais conseguiu esconder nada de ninguém."}
+  # cs: Malasartes přinese supa do domu skrblíka, který tvrdí, že nemá nic k jídlu. Sup zaskřehotá. „Říká, že v troubě je schované pečené kuře.“ Skrblík kuře zahanbeně vytáhne. Sup se ozve znovu. „Teď říká, že ve skříni je kvajávová marmeláda.“ Nakonec skrblík supa věštce koupí. A už nikdy nic před nikým neschoval.
+  - {id: j10, text: "Um homem importante quis pegar Malasartes numa pergunta difícil: «Quantas estrelas tem no céu?» Malasartes respondeu na hora: «Sete milhões, trezentas mil e quarenta e duas.» «E como você sabe?» «Se não acredita, pode contar. Eu espero.»"}
+  # cs: Jeden důležitý pán chce Malasartese nachytat těžkou otázkou: „Kolik je na nebi hvězd?“ Malasartes odpoví hned: „Sedm milionů tři sta tisíc čtyřicet dva.“ „A jak to víš?“ „Jestli nevěříte, spočítejte si to. Já počkám.“
