@@ -41,6 +41,7 @@ import { OkeyRules } from '../minigames/okey/rules';
 import { DarumaRules } from '../minigames/daruma/rules';
 import { KendamaRules } from '../minigames/kendama/rules';
 import { ShogiRules } from '../minigames/shogi/rules';
+import { BotaoRules } from '../minigames/botao/rules';
 import { RouteRules } from '../drive/gps';
 import { FeedRules } from '../phone/feed';
 import { PassportRules } from '../passport/rules';
@@ -132,6 +133,7 @@ export const rulesModules: Record<string, () => AnyRules> = {
   daruma: () => new DarumaRules() as unknown as AnyRules,
   kendama: () => new KendamaRules() as unknown as AnyRules,
   shogi: () => new ShogiRules() as unknown as AnyRules,
+  botao: () => new BotaoRules() as unknown as AnyRules,
   passport: () => new PassportRules() as unknown as AnyRules,
   dialogue: () => new DialogueRules() as unknown as AnyRules,
   cars: () => new CarsRules() as unknown as AnyRules,
