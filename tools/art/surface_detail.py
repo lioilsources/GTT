@@ -23,6 +23,7 @@ SOURCES = {
     "tokyo": {"road": "asphalt.png", "sidewalk": "sidewalk_tile.png", "roof": "roof.png"},
     "moscow": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
     "istanbul": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "hongkong": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
     "rio": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
 }
 
