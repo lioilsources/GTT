@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo at the Mirante Dona Marta lookout, warmly watching the colourful houses of Santa Marta climb the hill, a moto-taxi, chatting neighbours and kids flying kites.
+id: theo_street_7
+character: theo
+context: street
+city: rio
+beats:
+  - npc:
+      en: "Hey. Come stand here. This is Mirante Dona Marta. I come up here to clear my head. Best view in the city, and I'm not even being a snob about it."
+      cs: "Ahoj. Pojď se postavit sem. Tohle je Mirante Dona Marta. Chodím sem vyčistit si hlavu. Nejlepší výhled ve městě, a to ani nejsem snob."
+    replies:
+      flirt:
+        en: "Not a snob? Today's a special day, then."
+        cs: "Žádný snob? Tak to je dneska výjimečný den."
+      joke:
+        en: "Theo without snobbery. I need to sit down."
+        cs: "Theo bez snobství. Musím si sednout."
+      dry:
+        en: "Big view. Where do I look first?"
+        cs: "Velký výhled. Kam se dívat nejdřív?"
+    reactions:
+      flirt:
+        en: "Special view, special day. Don't spread it around."
+        cs: "Výjimečný výhled, výjimečný den. Neroznášej to."
+      joke:
+        en: "There's a bench. Sit. It's worth it."
+        cs: "Tamhle je lavička. Sedni si. Stojí to za to."
+      dry:
+        en: "The bay first. Then down the hill. Slowly."
+        cs: "Nejdřív zátoka. Pak dolů z kopce. Pomalu."
+  - npc:
+      en: "Down there is Santa Marta. The houses climb the hill like they're racing. Blue, yellow, pink, green. Someone's always painting one. It's never the same."
+      cs: "Tam dole je Santa Marta. Domy šplhají do kopce, jako by závodily. Modrá, žlutá, růžová, zelená. Pořád někdo nějaký maluje. Nikdy to není stejné."
+    replies:
+      flirt:
+        en: "Like a playlist that keeps getting better."
+        cs: "Jako playlist, který je pořád lepší."
+      joke:
+        en: "A neighbourhood with a better palette than Maya's."
+        cs: "Čtvrť s lepší paletou, než má Maya."
+      dry:
+        en: "People live close together up there."
+        cs: "Lidi tam nahoře žijou blízko u sebe."
+    reactions:
+      flirt:
+        en: "Better than any playlist. You can't skip a house."
+        cs: "Lepší než jakýkoli playlist. Dům se přeskočit nedá."
+      joke:
+        en: "Don't tell her. She'll want to shoot there. Actually, she'd ask first. She's polite like that."
+        cs: "Neříkej jí to. Bude tam chtít fotit. Vlastně by se nejdřív zeptala. V tomhle je slušná."
+      dry:
+        en: "Close. Everyone knows everyone. Doors open, radios on, somebody always cooking."
+        cs: "Blízko. Každý zná každého. Dveře otevřené, rádia hrají, pořád někdo vaří."
+  - npc:
+      en: "Listen. A moto-taxi just zipped up the hill, the fast way home up all those steps. Neighbours on a terrace argue about a recipe. Loudly. Lovingly."
+      cs: "Poslouchej. Do kopce právě vyletělo moto-taxi, rychlá cesta domů po všech těch schodech. Sousedi na terase se hádají o recept. Nahlas. Láskyplně."
+    replies:
+      flirt:
+        en: "Arguing lovingly. One could get used to that."
+        cs: "Hádat se láskyplně. Na to se dá zvyknout."
+      joke:
+        en: "Whose recipe wins?"
+        cs: "Čí recept vyhraje?"
+      dry:
+        en: "Moto-taxi up the steps. Practical."
+        cs: "Moto-taxi nahoru po schodech. Praktické."
+    reactions:
+      flirt:
+        en: "Careful. You're getting sentimental. That's my job today."
+        cs: "Opatrně. Začínáš být sentimentální. To je dneska moje práce."
+      joke:
+        en: "Grandma's. It's always grandma's. That's the rule everywhere."
+        cs: "Babiččin. Vždycky babiččin. To je pravidlo všude."
+      dry:
+        en: "Very. There's also a little funicular on rails. It stops at every level."
+        cs: "Velmi. Je tu taky malá lanovka na kolejích. Staví na každém patře."
+  - npc:
+      en: "And the kites. See them? Kids on the rooftops, kites over the whole hill, the bay behind. Just paper, string and wind. Best gallery opening I've ever seen."
+      cs: "A draci. Vidíš je? Děti na střechách, draci nad celým kopcem, za nimi zátoka. Jen papír, provázek a vítr. Lepší vernisáž jsem nikdy neviděl."
+    replies:
+      flirt:
+        en: "Let's fly one together sometime."
+        cs: "Někdy spolu jednoho pustíme."
+      joke:
+        en: "Theo calls something better than a gallery. Mark the date."
+        cs: "Theo říká, že něco je lepší než galerie. Zapiš datum."
+      dry:
+        en: "Good wind up here."
+        cs: "Je tu dobrý vítr."
+    reactions:
+      flirt:
+        en: "Deal. If the kids teach us. They're much better."
+        cs: "Platí. Jestli nás to děti naučí. Jsou mnohem lepší."
+      joke:
+        en: "Second date marked today. Something's wrong with me."
+        cs: "Dneska už druhé datum. Něco se mnou je."
+      dry:
+        en: "Always, in the afternoon. The sea breeze climbs the hill like everyone else."
+        cs: "Odpoledne vždycky. Mořský vánek šplhá do kopce jako všichni ostatní."
+  - npc:
+      en: "I'm going down the steps to the little bakery on the corner. Their pão de queijo could make me give up coffee. Almost. Coming?"
+      cs: "Jdu dolů po schodech do malé pekárny na rohu. Mají pão de queijo, kvůli kterému bych se vzdal kávy. Skoro. Jdeš taky?"
+    replies:
+      flirt:
+        en: "Coming. I'd follow you down any steps."
+        cs: "Jdu. Za tebou dolů po jakýchkoli schodech."
+      joke:
+        en: "Theo giving up coffee? I have to see this."
+        cs: "Theo se vzdává kávy? To musím vidět."
+      dry:
+        en: "Sure. Lead the way."
+        cs: "Jasně. Veď."
+    reactions:
+      flirt:
+        en: "There are three hundred of them. Let's see how far that goes."
+        cs: "Je jich tři sta. Uvidíme, jak daleko to vydrží."
+      joke:
+        en: "Almost. I said almost. Come on."
+        cs: "Skoro. Řekl jsem skoro. Pojď."
+      dry:
+        en: "Mind the steps. And say good afternoon to everyone. That's the rule here."
+        cs: "Pozor na schody. A všechny pozdrav. To je tady pravidlo."

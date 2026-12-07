@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya on the Arpoador rock at sunset, phone in the bag for once, when the whole crowd applauds the sun.
+id: maya_street_7
+character: maya
+context: street
+city: rio
+beats:
+  - npc:
+      en: "You're up on the Arpoador rock too? Good, sit, sit. Ten minutes to sunset. Everyone's here, look, the whole rock is full."
+      cs: "Taky jsi tu nahoře na Arpoadoru? Super, sedni si. Deset minut do západu slunce. Jsou tu všichni, koukej, celá skála je plná."
+    replies:
+      flirt:
+        en: "Sunset, and you. Double feature."
+        cs: "Západ slunce a k tomu ty. Dvojí program."
+      joke:
+        en: "This many people for one sun? It isn't even new."
+        cs: "Tolik lidí kvůli jednomu slunci? Vždyť ani není nové."
+      dry:
+        en: "Busy. Is it always like this?"
+        cs: "Plno. Je to tu tak vždycky?"
+    reactions:
+      flirt:
+        en: "Double feature. I like that. I'm the opening act."
+        cs: "Dvojí program. To se mi líbí. Já jsem předskokanka."
+      joke:
+        en: "New every day, though. That's the trick."
+        cs: "Ale každý den nové. V tom je ten trik."
+      dry:
+        en: "Every clear evening. People bring coconuts, snacks, kids. It's a ritual."
+        cs: "Každý jasný večer. Lidi nosí kokosy, svačiny, děti. Je to rituál."
+  - npc:
+      en: "And when the sun touches the sea behind the hills, everybody applauds. Clapping. For the sun. I've filmed it nine times and I still get goosebumps."
+      cs: "A když se slunce za kopci dotkne moře, všichni tleskají. Potlesk. Pro slunce. Natáčela jsem to devětkrát a pořád mi naskakuje husí kůže."
+    replies:
+      flirt:
+        en: "I'll clap for you too."
+        cs: "Já budu tleskat i tobě."
+      joke:
+        en: "Does the sun do an encore?"
+        cs: "Dá si slunce přídavek?"
+      dry:
+        en: "Nine times. Why film it again?"
+        cs: "Devětkrát. Proč to točit znovu?"
+    reactions:
+      flirt:
+        en: "For me? I haven't done anything yet. Wait for the selfie."
+        cs: "Mně? Ještě jsem nic neudělala. Počkej na selfie."
+      joke:
+        en: "Every morning. Huge encore. Very reliable."
+        cs: "Každé ráno. Velký přídavek. Hrozně spolehlivý."
+      dry:
+        en: "Because it's never the same. And because I never manage to film and clap at once."
+        cs: "Protože to nikdy není stejné. A protože nikdy nezvládnu točit a tleskat zároveň."
+  - npc:
+      en: "Okay, real talk. Tonight I'm not filming. Phone in the bag. I just want to watch. Will you hold me to it?"
+      cs: "Dobře, vážně. Dneska netočím. Telefon do tašky. Chci se jen dívat. Pohlídáš mě?"
+    replies:
+      flirt:
+        en: "I'll hold your hand instead of the phone. If that helps."
+        cs: "Místo telefonu ti podržím ruku. Jestli to pomůže."
+      joke:
+        en: "I'll hold it. Your phone, I mean. As a hostage."
+        cs: "Pohlídám. Teda tvůj telefon. Jako rukojmí."
+      dry:
+        en: "Phone away. I'm watching you."
+        cs: "Telefon pryč. Hlídám tě."
+    reactions:
+      flirt:
+        en: "It... helps. A little. Okay, a lot."
+        cs: "To... pomáhá. Trochu. Dobře, hodně."
+      joke:
+        en: "A hostage. Fine. You give it back after the applause."
+        cs: "Rukojmí. Dobře. Vrátíš ho po potlesku."
+      dry:
+        en: "Strict. Tonight I like strict."
+        cs: "Přísně. Dneska večer se mi přísnost líbí."
+  - npc:
+      en: "There. It's touching. The sea's turning gold, surfers are black lines, someone on the rock plays a little guitar... and here it comes. The applause."
+      cs: "Tak. Dotýká se. Moře zlátne, surfaři jsou černé čárky, někdo na skále hraje na malou kytaru... a už to jde. Potlesk."
+    replies:
+      flirt:
+        en: "Clap with me. Close."
+        cs: "Tleskej se mnou. Blízko."
+      joke:
+        en: "Bravo, sun! Same time tomorrow!"
+        cs: "Bravo, slunce! Zítra ve stejný čas!"
+      dry:
+        en: "Clap. The sun earned it."
+        cs: "Tleskat. Slunce si to zasloužilo."
+    reactions:
+      flirt:
+        en: "Close. Okay. Clapping. Not filming. Very proud of myself."
+        cs: "Blízko. Dobře. Tleskám. Netočím. Jsem na sebe hrozně pyšná."
+      joke:
+        en: "It'll be here. It never misses a show."
+        cs: "Bude tu. Nikdy nevynechá představení."
+      dry:
+        en: "Short and honest. The sun would appreciate that."
+        cs: "Krátce a upřímně. Slunce by to ocenilo."
+  - npc:
+      en: "That's it. Gone. And I didn't film a single second. My followers will never know. You will, though."
+      cs: "A je to. Pryč. A nenatočila jsem ani vteřinu. Moji sledující se to nikdy nedozvědí. Ty ale ano."
+    replies:
+      flirt:
+        en: "Our secret. Same rock tomorrow?"
+        cs: "Naše tajemství. Zítra stejná skála?"
+      joke:
+        en: "I'll describe it to them. Badly. In detail."
+        cs: "Popíšu jim to. Špatně. Do detailu."
+      dry:
+        en: "Good choice. It was better without the phone."
+        cs: "Dobrá volba. Bez telefonu to bylo lepší."
+    reactions:
+      flirt:
+        en: "Same rock, same time. Bring a coconut. Bye!"
+        cs: "Stejná skála, stejný čas. Přines kokos. Ahoj!"
+      joke:
+        en: "Please don't. Okay, maybe one sentence. Bye!"
+        cs: "To prosím ne. Dobře, možná jednu větu. Ahoj!"
+      dry:
+        en: "It was. Don't tell anyone I said that. Bye."
+        cs: "Bylo. Neříkej nikomu, že jsem to řekla. Ahoj."
