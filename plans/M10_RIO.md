@@ -109,7 +109,7 @@ Stav bodů vede `plans/progress.yaml` (M10-S1 až M10-S10, M10-A1 až M10-A5).
 | 1 balíček | #538, #575 | `pack-rio-0ffa415e2ada` (52 spotů, 6 modelů, archiv 6,9 MB), validate projde; čeká na Ol1na |
 | 2 klienti | W #547, F #548 | čeká na Ol1na (parita F-120 done); F přibalí balíček s portréty Ria |
 | 3 styl G | #538 (paleta v1) | paleta v1 v obou klientech; vlastní efekt (vlnitá dlažba) až se style checkem |
-| 4 grafika | #519 (textury), #572 (auta) | wip: pohlednice, fotomísta, suvenýry a portréty NPC ještě běží na SPARKu |
+| 4 grafika | #519 (textury), #572 (auta), #576 (portréty NPC), #577 (pohlednice, fotomísta, suvenýry) | wip: #577 čeká na merge |
 | 5 auta | #522 | čeká na Ol1na (F-121 done) |
 | 6 minihry | Futevôlei a Souboj draků #521 #535 #536 #552 #555; Knoflíkový fotbal #561; spoty #575 | čeká na Ol1na (F-122 až F-124 done) |
 | 7 skity | #524 | čeká na Ol1na (DRAFT texty); pas čeká na pohlednice |
