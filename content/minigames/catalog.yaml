@@ -55,4 +55,4 @@ minigames:
   - {id: shogi, engine: board, target_min: 7, cities: [tokyo], casino_like: false}
   # M10 Rio local games (plans/M10_RIO.md bod 6)
   - {id: futevolei, engine: sport, target_min: 6, cities: [rio], casino_like: false}
-  - {id: pipa, engine: arcade, target_min: 4, cities: [rio], casino_like: false}
+  - {id: pipa, engine: arcade, target_min: 3, cities: [rio], casino_like: false}

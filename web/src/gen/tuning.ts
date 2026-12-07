@@ -4379,6 +4379,8 @@ export class TuningMinigamesPipa {
   aiReact: number[];
   aiJitter: number[];
   aiRest: number[];
+  /** % of AI decisions that pull when it may */
+  aiPull: number[];
   roundTicks: number;
   winsNeeded: number;
   maxRounds: number;
@@ -4413,6 +4415,7 @@ export class TuningMinigamesPipa {
     this.aiReact = r.il('ai_react');
     this.aiJitter = r.il('ai_jitter');
     this.aiRest = r.il('ai_rest');
+    this.aiPull = r.il('ai_pull');
     this.roundTicks = r.i('round_ticks');
     this.winsNeeded = r.i('wins_needed');
     this.maxRounds = r.i('max_rounds');
@@ -4447,6 +4450,7 @@ export class TuningMinigamesPipa {
       ai_react: this.aiReact,
       ai_jitter: this.aiJitter,
       ai_rest: this.aiRest,
+      ai_pull: this.aiPull,
       round_ticks: this.roundTicks,
       wins_needed: this.winsNeeded,
       max_rounds: this.maxRounds,

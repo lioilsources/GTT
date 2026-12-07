@@ -24,7 +24,7 @@ v `x ∈ [margin, w − margin]`, `y ∈ [minY, maxY]`.
 `content/tuning.yaml` → `minigames.pipa`; ve vektoru
 `{level, w, baseP, baseA, startY, minY, maxY, margin, speed, aiSpeed, climb, sink, stamMax, drain,
 regen, lineHp, pullPower, highBonus, windTicks, windMax, crossGap, aiReact, aiJitter, aiRest,
-roundTicks, winsNeeded, maxRounds, cutPoints, starScores}`.
+aiPull, roundTicks, winsNeeded, maxRounds, cutPoints, starScores}`.
 
 | klíč | význam | default |
 |---|---|---|
@@ -35,18 +35,19 @@ roundTicks, winsNeeded, maxRounds, cutPoints, starScores}`.
 | `speed` | posun hráčova draka za tik k cíli | 6 |
 | `ai_speed` | totéž u soupeře, obtížnost 1–5 | [3, 4, 5, 5, 6] |
 | `climb`, `sink` | stoupání při tahu, klesání bez tahu (za tik) | 4, 2 |
-| `stam_max`, `drain`, `regen` | síla ruky: strop, úbytek při tahu, návrat bez tahu (za tik) | 240, 2, 1 |
-| `line_hp` | odolnost šňůry na začátku kola | 240 |
+| `stam_max`, `drain`, `regen` | síla ruky: strop, úbytek při tahu, návrat bez tahu (za tik) | 300, 2, 1 |
+| `line_hp` | odolnost šňůry na začátku kola | 900 |
 | `pull_power`, `high_bonus` | síla tahu na zkřížené šňůře, přídavek výše letícímu drakovi | 3, 1 |
 | `wind_ticks`, `wind_max` | po kolika ticích se mění vítr, vítr `−windMax…windMax` za tik | 180, 1 |
 | `cross_gap` | o kolik vlevo od hráčova draka soupeř míří | 100 |
 | `ai_react` | po kolika ticích soupeř přehodnotí, obtížnost 1–5 | [30, 24, 18, 12, 8] |
 | `ai_jitter` | nepřesnost soupeřova cíle, obtížnost 1–5 | [120, 90, 60, 40, 20] |
-| `ai_rest` | soupeř táhne jen se silou ruky nad touto mezí, obtížnost 1–5 | [160, 120, 80, 40, 10] |
+| `ai_rest` | soupeř táhne jen se silou ruky nad touto mezí, obtížnost 1–5 | [200, 160, 120, 80, 40] |
+| `ai_pull` | % rozhodnutí, kdy soupeř zatáhne, smí-li, obtížnost 1–5 | [40, 55, 70, 80, 90] |
 | `round_ticks` | délka kola v ticích | 2700 |
 | `wins_needed`, `max_rounds` | vyhrává, kdo první přeřízne dvakrát; nejvýš 5 kol | 2, 5 |
-| `cut_points` | body za přeříznutí (plus zbylá odolnost vlastní šňůry) | 300 |
-| `star_scores` | skóre pro 3★, 2★, 1★ | [900, 650, 300] |
+| `cut_points` | body za přeříznutí (plus zbylá odolnost vlastní šňůry) | 500 |
+| `star_scores` | skóre pro 3★, 2★, 1★ | [2300, 1700, 1000] |
 | `tick_hz`, `time_cap_s` | jen UI | 60, 300 |
 
 ## Stav
@@ -87,8 +88,9 @@ score = 0`, `last = ""`, `over = false`.
 1. `tick += 1`, `rt += 1`.
 2. **Vítr:** `(rt − 1) mod windTicks = 0` → `wind = rng.nextInt(2 × windMax + 1) − windMax`.
 3. **Soupeř** (`(rt − 1) mod aiReact[L] = 0`): `j = rng.nextInt(2 × aiJitter[L] + 1) − aiJitter[L]`,
-   `atx = clamp(px − crossGap + j, margin, w − margin)`; `apull = astam > aiRest[L]` a
-   (`cross` nebo `ay ≤ py`). Rozhoduje podle stavu před tímto tikem.
+   `atx = clamp(px − crossGap + j, margin, w − margin)`; pak `roll = rng.nextInt(100)` (táhne se
+   vždy) a `apull = astam > aiRest[L]` a (`cross` nebo `ay ≤ py`) a `roll < aiPull[L]`. Rozhoduje
+   podle stavu před tímto tikem.
 4. **Draci** (hráč, pak soupeř; u soupeře `aiSpeed[L]`): `x = clamp(toward(x, tx, speed) + wind,
    margin, w − margin)`. Táhne-li a síla ruky je `> 0` (účinný tah): `y = min(maxY, y + climb)`,
    síla `= max(0, síla − drain)`; jinak `y = max(minY, y − sink)`, síla `= min(stamMax,
@@ -116,7 +118,7 @@ Soupeř žije uvnitř tiku (krok 3), náhodu bere z `rng` stavu. `aiAction` vrac
 ## Výsledek a hvězdy
 
 `{winner, stars, score, pWins, aWins}`; `winner` podle vyhraných kol (`"draw"` při shodě).
-Hvězdy podle `starScores`, jen když `winner = "player"` (aspoň 1★), jinak 0.
+Hvězdy podle `starScores`, jen když `winner = "player"` (aspoň 1★, i pod `starScores[2]`), jinak 0.
 
 ## UI
 

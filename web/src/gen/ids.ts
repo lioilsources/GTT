@@ -70,5 +70,5 @@ export const minigameCatalog: Record<MinigameId, MinigameMeta> = {
   kendama: { id: 'kendama', engine: 'rhythm', targetLengthS: 180, cities: ['tokyo'], casinoLike: false },
   shogi: { id: 'shogi', engine: 'board', targetLengthS: 420, cities: ['tokyo'], casinoLike: false },
   futevolei: { id: 'futevolei', engine: 'sport', targetLengthS: 360, cities: ['rio'], casinoLike: false },
-  pipa: { id: 'pipa', engine: 'arcade', targetLengthS: 240, cities: ['rio'], casinoLike: false },
+  pipa: { id: 'pipa', engine: 'arcade', targetLengthS: 180, cities: ['rio'], casinoLike: false },
 };

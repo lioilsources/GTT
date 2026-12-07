@@ -4825,6 +4825,7 @@ class TuningMinigamesPipa {
         aiReact = r.il('ai_react'),
         aiJitter = r.il('ai_jitter'),
         aiRest = r.il('ai_rest'),
+        aiPull = r.il('ai_pull'),
         roundTicks = r.i('round_ticks'),
         winsNeeded = r.i('wins_needed'),
         maxRounds = r.i('max_rounds'),
@@ -4879,6 +4880,9 @@ class TuningMinigamesPipa {
 
   List<int> aiRest;
 
+  /// % of AI decisions that pull when it may
+  List<int> aiPull;
+
   int roundTicks;
 
   int winsNeeded;
@@ -4919,6 +4923,7 @@ class TuningMinigamesPipa {
         'ai_react': aiReact,
         'ai_jitter': aiJitter,
         'ai_rest': aiRest,
+        'ai_pull': aiPull,
         'round_ticks': roundTicks,
         'wins_needed': winsNeeded,
         'max_rounds': maxRounds,
