@@ -205,7 +205,7 @@ Měřeno na krátké historii; rozmezí se zpřesní s každým dalším dnem.
 
 | Co | Stav | Cíl |
 |---|---|---|
-| Minihry | 48 | 100 |
+| Minihry | 47 | 100 |
 | Města (s balíčkem) | 5 | 10 |
 | Auta | 53 | 200 |
 | Památky | 137 | 25–40 na město |
