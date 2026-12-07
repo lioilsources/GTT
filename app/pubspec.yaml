@@ -98,6 +98,8 @@ dependencies:
     path: ../packages/mg_daruma
   mg_kendama:
     path: ../packages/mg_kendama
+  mg_dragonboat:
+    path: ../packages/mg_dragonboat
   mg_shogi:
     path: ../packages/mg_shogi
   mg_kulecnik:
