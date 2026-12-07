@@ -94,3 +94,6 @@ s omezující licencí (Illustrious-XL).
 | Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
 |---|---|---|---|---|
 | `styleboard/hongkong/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | kontrola stylu H, 7. 12. 2026, seedy 21, 22 (`tools/art/make_hongkong1.py style`), 256 barev |
+| `postcards/hongkong/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | 7. 12. 2026, várka s1501–1502 a oprava s1511–1512 (`tools/art/make_hongkong1.py postcards`, `fix1`), výběr a ploché přebarvení zbylých vlajek, znaku na komíně trajektu a cedulky (`tools/art/post_hongkong.py`, `tools/art/hongkong_pick.json`), ořez 1080×1350, 256 barev |
+| `photos/hongkong/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | seedy 1531–1534 (`tools/art/make_hongkong1.py photos`, `photofix1`), výběr a ploché přebarvení vlajek a SPZ, ořez 1080×1350, 256 barev |
+| `souvenirs/souvenir_{jade_market,tea_house,temple_street}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | seedy 1541–1542 (`tools/art/make_hongkong1.py souvenirs`), alfa přes BiRefNet, ořez 512² (`tools/art/post_hongkong.py`) |

@@ -169,5 +169,41 @@ elif mode == "souvenirs":
                 f"a single souvenir object: {v}, seen from the front, centered, filling most of the frame, isolated "
                 f"on a plain flat white background. Style: {A}, warm cheerful colors. Absolutely no text, no "
                 "letters, no Chinese characters, no logos.", NEG_S)
+elif mode == "fix1":  # fix 1 (s1511-1512): v1 had red flags on roofs and masts, baby strollers ("strollers"),
+    # a statue and lettering on the court, lettering on the museum, Chinese characters in the market, white frames
+    PEOPLE = "a few small adult pedestrians walking"
+    NOFLAG = ("bare rooftops and bare masts, nothing flying from any pole, no flagpoles, full bleed edge to edge "
+              "without any white border")
+    FIX1 = {
+     "flagstaff_house": P["flagstaff_house"] + ", a plain bare hipped roof",
+     "mid_levels_escalator": P["mid_levels_escalator"] + ", no trains, no trams",
+     "old_supreme_court": ("the old Supreme Court building in Central, a neoclassical granite building with a "
+                           "central dome with a plain rounded top, colonnades of Ionic columns and a blank "
+                           "pediment, palm trees and skyscrapers around it"),
+     "harbour_promenade": P["harbour_promenade"].replace("small adult strollers", PEOPLE),
+     "space_museum": P["space_museum"] + ", the dome and walls completely blank and smooth",
+     "temple_street": ("the Temple Street night market, a narrow street lined with stalls under red and green "
+                       "canvas canopies, strings of warm round light bulbs and plain round red paper lanterns, "
+                       f"{PEOPLE}, plain blank stall fronts, neon only as plain circles and wavy lines"),
+     "tst_ferry_pier": P["tst_ferry_pier"],
+     "noonday_gun": P["noonday_gun"],
+    }
+    for k, v in FIX1.items():
+        for s in (1511, 1512):
+            job(f"postcards/hongkong/{k}_s{s}", 1088, 1360, s,
+                f"illustrated travel postcard of {v} in Hong Kong at dusk, vertical composition, full bleed "
+                f"illustration, the landmark is the main subject. Style: {H}, {PAL}. {NOSIGN}, {NOFLAG}.",
+                NEG + ", red flag, pennant, banner on a pole, flag on a roof, flag on a mast, stroller, pram, "
+                "baby carriage, statue, sculpture, white border, picture frame, poster margin, letters on the "
+                "building, museum name")
+elif mode == "photofix1":  # photo fix 1 (s1533-1534): red flags on roofs and masts, small cars on a hill road
+    NOFLAG = "bare rooftops and bare masts, nothing flying from any pole, no flagpoles, no roads with traffic"
+    for k in ("photo_harbour_tst", "photo_peak_skyline", "photo_wan_chai_market"):
+        for s in (1533, 1534):
+            job(f"photos/hongkong/{k}_s{s}", 1088, 1360, s,
+                f"illustrated scenic view of {PHOTO[k]} in Hong Kong at dusk, vertical composition, full bleed "
+                f"illustration, calm and uncluttered. Style: {H}, {PAL}. {NOSIGN}, {NOCAR}, {NOFLAG}.",
+                NEG + ", car, taxi, bus, vehicle, red flag, pennant, banner on a pole, flag on a roof, flag on a "
+                "mast")
 for j in out:
     print(json.dumps(j, ensure_ascii=False))

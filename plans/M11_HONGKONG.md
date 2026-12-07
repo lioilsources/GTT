@@ -89,7 +89,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 1 balíček | #529 | čeká na Ol1na |
 | 2 klienti | #528 #562 #564 #563 | čeká na Ol1na (parita F-140 done) |
 | 3 styl H | #529 #564 #563 (paleta v1) | paleta v1 v obou klientech; vlastní efekt (neon) až se style checkem |
-| 4 grafika | | todo |
+| 4 grafika | #553 #554 #565 #570 + pohlednice | čeká na Ol1na (style board H, 30 portrétů, textury, 2 auta, 25 pohlednic, 8 fotomíst, 3 suvenýry) |
 | 5 auta | #523, #566, #567 | čeká na Ol1na (pohled na telefonu) |
 | 6 minihry | #516 #525 #526 #531 (Dračí lodě); #518 #532 #533 #534 #539 (Mahjong, xiangqi) | wip: všechny tři hry v obou klientech, spoty čekají na balíček |
 | 7 skity | #520 | čeká na Ol1na (DRAFT texty) |
