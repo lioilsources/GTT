@@ -23,3 +23,4 @@
 2026-12-07 | 01:15–03:00 (105 min) | M10-S5 místní hry Ria futevolei a pipa: spec, tuning (simulace botů), W, F, vektory, parita F-122, F-124 (PR #521, #535, #550, #536 + tento)
 2026-12-07 | 01:15–02:00 (45 min) | M10-S4 místní vozidla Ria: Tatu 1300, Jangada Lotação, Moto Morro, laky stylu G, parita F-121
 2026-12-07 | 01:30–05:00 (3 h 30 min, s čekáním na balíček) | M11-S4: místní vozidla Hongkongu a patrová tramvaj, trams v4 (PR #523, #566, #567 + tento)
+2026-12-07 | 01:20–02:55 (95 min) | M10 Rio balíček: oblast X1, 25 památek, 49 spotů, terén, moře, tramvaj Santa Teresy, pack-rio-de9a6b4b9541, paleta stylu G, Spolu; citypack water_labels, grade_passes, fit bez vlásenek; kopce Ria (trasy, climb_33, hold_33, rioHills test); W a F (F-120, F-125) (PR #538, #542, #543, #546, #547, #548)

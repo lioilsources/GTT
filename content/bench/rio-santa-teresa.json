@@ -1,0 +1,12 @@
+{
+  "id": "santa-teresa",
+  "city": "rio",
+  "description": "M10-S10 hills: from Lapa up the Ladeira de Santa Teresa and Rua Dias de Barros, then Rua Almirante Alexandrino along the tram line to Largo do Guimarães.",
+  "oneway": true,
+  "start": {"a": "Rua Riachuelo", "b": "Ladeira de Santa Teresa"},
+  "legs": [
+    {"via": ["Ladeira de Santa Teresa"], "to": {"a": "Ladeira de Santa Teresa", "b": "Rua Dias de Barros"}},
+    {"via": ["Rua Dias de Barros"], "to": {"a": "Rua Dias de Barros", "b": "Rua Almirante Alexandrino"}},
+    {"via": ["Rua Almirante Alexandrino"], "to": {"a": "Rua Almirante Alexandrino", "b": "Rua Paschoal Carlos Magno"}}
+  ]
+}
