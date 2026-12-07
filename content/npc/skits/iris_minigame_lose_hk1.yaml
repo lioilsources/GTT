@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris has just beaten the player at xiangqi on a stone table in Kowloon Park, in the humid afternoon heat, with a box of egg tarts between them.
+id: iris_minigame_lose_hk1
+character: iris
+context: minigame_lose
+city: hongkong
+beats:
+  - npc:
+      en: "Checkmate. Well, the general is trapped, which is the same thing with nicer pieces. I read three books on xiangqi this summer. It shows, doesn't it?"
+      cs: "Mat. Teda generál je v pasti, což je totéž, jen s hezčími kameny. Tohle léto jsem přečetla tři knížky o xiangqi. Je to znát, co?"
+    replies:
+      flirt:
+        en: "It shows. So does the smile."
+        cs: "Je to znát. Stejně jako ten úsměv."
+      joke:
+        en: "Three books? I read the box lid."
+        cs: "Tři knížky? Mně stačilo víko krabice."
+      dry:
+        en: "It shows. Your cannons were brutal."
+        cs: "Je to znát. Tvoje děla byla nemilosrdná."
+    reactions:
+      flirt:
+        en: "The smile wasn't in any of the books. That one's improvised."
+        cs: "Ten úsměv v žádné knížce nebyl. Ten je improvizovaný."
+      joke:
+        en: "The lid is a great read. Very short. No plot twists."
+        cs: "Víko je skvělé čtení. Hodně krátké. Žádné zvraty."
+      dry:
+        en: "Cannons jump over one piece. Chapter four. I underlined it twice."
+        cs: "Dělo přeskakuje jeden kámen. Kapitola čtyři. Podtrhla jsem si to dvakrát."
+  - npc:
+      en: "Have an egg tart. They're still warm, or maybe it's just the air. Everything in this park is a little bit warm."
+      cs: "Dej si vaječný koláček. Jsou ještě teplé, nebo je to jen tím vzduchem. Všechno v tomhle parku je trochu teplé."
+    replies:
+      flirt:
+        en: "I'll take one. Consolation from you tastes better."
+        cs: "Jeden si vezmu. Útěcha od tebe chutná líp."
+      joke:
+        en: "The table is warm. The pieces are warm. My defeat is warm."
+        cs: "Stůl je teplý. Kameny jsou teplé. Moje porážka je teplá."
+      dry:
+        en: "Thanks. The custard is perfect."
+        cs: "Díky. Ten krém je dokonalý."
+    reactions:
+      flirt:
+        en: "Consolation with crumbs. I'll take that as a compliment."
+        cs: "Útěcha s drobky. Beru to jako kompliment."
+      joke:
+        en: "Freshly baked defeat. Flaky on the outside."
+        cs: "Čerstvě upečená porážka. Zvenku křupavá."
+      dry:
+        en: "Perfect. Wobbly in the middle, like your left flank."
+        cs: "Dokonalý. Uprostřed se třese, jako tvoje levé křídlo."
+  - npc:
+      en: "The old men at the next table have been watching us. One of them nodded at my last move. I think that's the highest prize in the park."
+      cs: "Pánové od vedlejšího stolu nás celou dobu sledují. Jeden kývl na můj poslední tah. Myslím, že to je nejvyšší cena v celém parku."
+    replies:
+      flirt:
+        en: "I'd nod at all your moves."
+        cs: "Ode mě by kývnutí dostal každý tvůj tah."
+      joke:
+        en: "Did anyone nod at my moves? Even a little?"
+        cs: "Kývl někdo i na moje tahy? Aspoň trochu?"
+      dry:
+        en: "They've played here for years, I bet."
+        cs: "Hrají tu určitě roky."
+    reactions:
+      flirt:
+        en: "All of them? Even the bad ones? That's very generous. Or very distracted."
+        cs: "Na všechny? I na ty špatné? To je hodně velkorysé. Nebo hodně roztržité."
+      joke:
+        en: "One shook his head. Slowly. Like a sad ending."
+        cs: "Jeden zavrtěl hlavou. Pomalu. Jako smutný konec."
+      dry:
+        en: "Decades. Their board is worn smooth. Mine still has the price sticker."
+        cs: "Desítky let. Jejich deska je ohlazená. Moje má ještě cenovku."
+  - npc:
+      en: "The clouds over Nathan Road are going dark. Afternoon rain is coming. We have maybe ten minutes before the board turns into a pond."
+      cs: "Mraky nad Nathan Road tmavnou. Blíží se odpolední déšť. Máme tak deset minut, než se deska změní v rybník."
+    replies:
+      flirt:
+        en: "Ten minutes with you is plenty."
+        cs: "Deset minut s tebou mi úplně stačí."
+      joke:
+        en: "Good. The rain can wash away my defeat."
+        cs: "Dobře. Déšť aspoň smyje moji porážku."
+      dry:
+        en: "Let's pack up the pieces."
+        cs: "Sbalme kameny."
+    reactions:
+      flirt:
+        en: "Plenty for what? Careful, I read a lot. I know how these lines continue."
+        cs: "Stačí na co? Opatrně, hodně čtu. Vím, jak takové věty pokračují."
+      joke:
+        en: "It won't. I'm writing it down. In ink."
+        cs: "Nesmyje. Já si to zapisuju. Inkoustem."
+      dry:
+        en: "Generals first. They hate getting wet."
+        cs: "Nejdřív generály. Nesnášejí mokro."
+  - npc:
+      en: "First drops. I'll run for the bus stop with the board under my shirt. Rematch next week, same table? I'll bring a book on how to lose gracefully. For you."
+      cs: "První kapky. Poběžím na zastávku s deskou pod tričkem. Odveta příští týden, stejný stůl? Přinesu knížku o tom, jak elegantně prohrávat. Pro tebe."
+    replies:
+      flirt:
+        en: "Bring yourself. The book is optional."
+        cs: "Přines hlavně sebe. Knížka je nepovinná."
+      joke:
+        en: "I'll bring a book on how to win. It's thinner."
+        cs: "Já přinesu knížku o tom, jak vyhrávat. Je tenčí."
+      dry:
+        en: "Next week. Same table. Bye."
+        cs: "Příští týden. Stejný stůl. Ahoj."
+    reactions:
+      flirt:
+        en: "Optional. Noted in the margin. See you, then!"
+        cs: "Nepovinná. Poznamenám si to na okraj. Tak se uvidíme!"
+      joke:
+        en: "Thinner, and mostly blank pages. Bye!"
+        cs: "Tenčí a hlavně prázdné stránky. Ahoj!"
+      dry:
+        en: "Bring an umbrella this time. Bye!"
+        cs: "Tentokrát vezmi deštník. Ahoj!"

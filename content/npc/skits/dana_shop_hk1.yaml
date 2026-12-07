@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana at a tiny bakery counter in Wan Chai, ordering pineapple buns for a morning meeting while a ding ding tram rattles past.
+id: dana_shop_hk1
+character: dana
+context: shop
+city: hongkong
+beats:
+  - npc:
+      en: "Fourteen pineapple buns, please. With butter. Sorry, I'm in your way. This counter fits one person and I'm ordering for a whole meeting."
+      cs: "Čtrnáct ananasových bulek, prosím. S máslem. Promiň, překážím. K tomuhle pultu se vejde jeden člověk a já objednávám pro celou poradu."
+    replies:
+      flirt:
+        en: "I don't mind waiting behind you."
+        cs: "Čekat za tebou mi nevadí."
+      joke:
+        en: "Fourteen? Is the meeting that long?"
+        cs: "Čtrnáct? Tak dlouhá je ta porada?"
+      dry:
+        en: "Take your time. I just want one."
+        cs: "V klidu. Já chci jen jednu."
+    reactions:
+      flirt:
+        en: "You'll mind in about four minutes. Butter takes time."
+        cs: "Za čtyři minuty ti to vadit bude. Máslo chce čas."
+      joke:
+        en: "Ninety minutes. Buns are the only reason people come."
+        cs: "Devadesát minut. Bulky jsou jediný důvod, proč lidi přijdou."
+      dry:
+        en: "One. That's a refreshing scope."
+        cs: "Jednu. To je osvěžující rozsah."
+  - npc:
+      en: "There's no pineapple in them, you know. It's the crust. Sugar on top, cracked like a pineapple. I explain this every quarter to someone new."
+      cs: "Ananas v nich není, víš. Jde o kůrku. Cukr navrchu, popraskaný jako ananas. Každé čtvrtletí to vysvětluju někomu novému."
+    replies:
+      flirt:
+        en: "I'd happily sit through that briefing."
+        cs: "Tuhle prezentaci si poslechnu kdykoli."
+      joke:
+        en: "So it's named after its looks. Like a lot of things."
+        cs: "Takže se jmenuje podle vzhledu. Jako spousta věcí."
+      dry:
+        en: "Good to know. That was my next question."
+        cs: "Dobré vědět. To byla moje další otázka."
+    reactions:
+      flirt:
+        en: "It's a two-slide briefing. Boredom starts at slide two."
+        cs: "Ta prezentace má dva slajdy. U druhého začíná nuda."
+      joke:
+        en: "Exactly. Marketing. Delicious marketing."
+        cs: "Přesně. Marketing. Výborný marketing."
+      dry:
+        en: "Everyone asks. Now you don't have to."
+        cs: "Ptá se každý. Teď už nemusíš."
+  - npc:
+      en: "Hear that? A ding ding tram right outside. The whole counter shakes. The baker doesn't even look up. That's experience."
+      cs: "Slyšíš? Hned venku tramvaj ding ding. Celý pult se třese. Pekař ani nezvedne hlavu. To je praxe."
+    replies:
+      flirt:
+        en: "Nothing shakes you either, I bet."
+        cs: "Tebou taky nic neotřese, vsadím se."
+      joke:
+        en: "The buns get a free massage."
+        cs: "Bulky mají masáž zdarma."
+      dry:
+        en: "The trams run every few minutes here."
+        cs: "Tramvaje tu jezdí každých pár minut."
+    reactions:
+      flirt:
+        en: "Trams, no. Late deliveries, yes."
+        cs: "Tramvaje ne. Pozdní dodávky ano."
+      joke:
+        en: "That's why they're so soft. Process insight."
+        cs: "Proto jsou tak měkké. Poznatek z provozu."
+      dry:
+        en: "Every few minutes. Better frequency than my emails."
+        cs: "Každých pár minut. Lepší frekvence než moje e-maily."
+  - npc:
+      en: "Two bags, still warm. The butter's melting already. I have to get these across Wan Chai before they turn into soup."
+      cs: "Dvě tašky, ještě teplé. Máslo už se rozpouští. Musím je přenést přes Wan Chai, než se z nich stane polévka."
+    replies:
+      flirt:
+        en: "Let me carry one. I'm good with warm things."
+        cs: "Dej mi jednu. S teplými věcmi to umím."
+      joke:
+        en: "Pineapple bun soup. Could be a trend."
+        cs: "Polévka z ananasových bulek. Mohl by z toho být trend."
+      dry:
+        en: "Hold them flat. The butter will stay put."
+        cs: "Drž je naplocho. Máslo zůstane na místě."
+    reactions:
+      flirt:
+        en: "Smooth. You can carry one to the corner. Not further."
+        cs: "Hladce řečeno. Jednu můžeš donést na roh. Ne dál."
+      joke:
+        en: "Not on my agenda. Not this quarter."
+        cs: "Na mé agendě ne. Tohle čtvrtletí ne."
+      dry:
+        en: "Flat. Yes. That's the first useful advice today."
+        cs: "Naplocho. Ano. To je dnes první užitečná rada."
+  - npc:
+      en: "Your turn at the counter. Get the one with butter, trust me. Meeting in nine minutes. Bye."
+      cs: "Jsi na řadě. Vezmi si tu s máslem, věř mi. Porada za devět minut. Ahoj."
+    replies:
+      flirt:
+        en: "Save me a bun after the meeting."
+        cs: "Po poradě mi jednu schovej."
+      joke:
+        en: "Good luck. Fourteen people, fourteen buns, zero crumbs."
+        cs: "Hodně štěstí. Čtrnáct lidí, čtrnáct bulek, nula drobků."
+      dry:
+        en: "With butter. Noted. Good meeting."
+        cs: "S máslem. Zapsáno. Ať se porada vydaří."
+    reactions:
+      flirt:
+        en: "There won't be any left. There never are. Bye."
+        cs: "Žádná nezbude. Nikdy nezbude. Ahoj."
+      joke:
+        en: "Zero crumbs is unrealistic. I'll accept fewer. Bye."
+        cs: "Nula drobků je nereálné. Spokojím se s méně. Ahoj."
+      dry:
+        en: "It will. It's short. Bye."
+        cs: "Vydaří. Je krátká. Ahoj."

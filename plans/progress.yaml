@@ -404,8 +404,10 @@ items:
   - {id: M11-S3, milestone: M11, name: "grafika Hongkongu: style check H, pohlednice, textury, fotomísta, suvenýry, portréty NPC, sprity aut", size: L, status: todo}
   - {id: M11-S4, milestone: M11, name: "místní vozidla Hongkongu: červený taxík, minibus, patrová tramvaj", size: M, status: todo}
   - {id: M11-S5, milestone: M11, name: "místní minihry Hongkongu: Mahjong, Čínské šachy, Dračí lodě", size: L, status: todo}
-  - {id: M11-S6, milestone: M11, name: "hongkongské skity a pas", size: M, status: todo}
-  - {id: M11-S7, milestone: M11, name: "rádio: čínské lidové vtipy, namluvené na SPARKu", size: S, status: todo}
+  - {id: M11-S6, milestone: M11, name: "hongkongské skity a pas", size: M, status: "čeká na Ol1na", started: 2026-12-07T01:15, done: 2026-12-07T01:35,
+     evidence: "PR #520: 20 skitů city: hongkong (ulice, bar, obchod, minihry, nehoda, majitel auta), {en, cs}, místní příchuť jen místa, jídlo, doprava; web dialogue 8/8, flutter npc_dialogue 10/10; pas obecný, 25 pohlednic s balíčkem (M11-S1) a grafikou (M11-S3); texty jsou DRAFT k přečtení"}
+  - {id: M11-S7, milestone: M11, name: "rádio: čínské lidové vtipy, namluvené na SPARKu", size: S, status: wip, started: 2026-12-07T01:15,
+     evidence: "PR #530: jokes.zh.yaml (3 úvody, 10 starých čínských anekdot a bajek s českými překlady), mandarínsky (kantonsky žádný model na SPARKu); nenamluveno: SPARK úloha 1207-280, Chatterbox zh useknuté klipy, XTTS bez pypinyin, Kokoro espeak cmn Whisper 0,44–0,90; čeká na rozhodnutí Ol1na o mandarínské TTS (specs/radiotalk.md)"}
   - {id: M11-S8, milestone: M11, name: "Spolu: místnost Hongkongu, nasazení serveru", size: S, status: todo}
   - {id: M11-S9, milestone: M11, name: "3D památky Hongkongu (ruční modely)", size: L, status: todo}
   - {id: M11-S10, milestone: M11, name: "přístavní trajekt přes Victoria Harbour jako rychlý přesun", size: M, status: todo}

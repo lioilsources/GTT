@@ -92,8 +92,8 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 4 grafika | | todo |
 | 5 auta | | todo |
 | 6 minihry | | todo |
-| 7 skity | | todo |
-| 8 rádio | | todo |
+| 7 skity | #520 | čeká na Ol1na (DRAFT texty) |
+| 8 rádio | #530 | texty hotové, bez nahrávek (žádná použitelná mandarínská TTS na SPARKu) |
 | 9 Spolu | | todo |
 | 10 3D památky | | todo |
 | 11 trajekt | | todo |
