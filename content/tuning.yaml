@@ -1430,6 +1430,9 @@ terrain:
     # a ground edge joined to a structure and this far above (buried_m: below) the terrain this long is a bridge
     elevated_flag: {above_m: 2.0, run_m: 5.0, buried_m: 1.0}
     bridge_min_clear_m: 2.0     # validate fails below water/road + this; below bridge.clear_* it warns
+    # conform: terrain under a deck (bridge, ramp, viaduct) stays this far below it, rising from 0 at a
+    # ramp foot on the ground at terrain.bridge.max_grade; validate: terrain never above a deck (v6)
+    deck_gap_m: 3.0
     bridge_over_water_m: 25.0   # a ground edge over water this long in one stretch is an (unflagged) bridge
     bridge_ramp_min_m: 20.0     # a bridge edge from the ground whose ground half crosses water is split at the bank, the ramp at least this long
     profile_fair_passes: 50     # after grade_clamp: smooth the sawtooth on steep hills (then clamp again)

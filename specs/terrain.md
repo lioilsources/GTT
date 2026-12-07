@@ -1,6 +1,6 @@
 # Terén – výšky, svahy a skoky
 
-**version: 5** · data P0 (citypack, shodná v obou klientech) · fyzika P1 (±5 %, scénáře
+**version: 6** · data P0 (citypack, shodná v obou klientech) · fyzika P1 (±5 %, scénáře
 `scenarios/terrain/`) · pohled shora s reliéfem P2 · plán `Prompts/02-METROPOLE_TERRAIN_PLAN.md`,
 pod-plán `plans/M5_TEREN_PRIRODA.md` · parita F-070 (svahy a skoky), F-071 (reliéf shora),
 F-074 (šikmý pohled, jen W)
@@ -32,7 +32,7 @@ Převýšení je `terrain.exaggeration` z `tuning.yaml`; město ho smí přepsat
 `terrain_exaggeration` (Hongkong 1,0: Peak má 550 m a silnice v Mid-Levels stoupají 15–20 %).
 Klienti čtou jen `Manifest.exaggeration`, formát se nemění.
 
-Záruky dat (v2–v5, `citypack validate`):
+Záruky dat (v2–v6, `citypack validate`):
 - Terén řídí jen pozemní hrany (ne most, ne tunel, vrstva 0 na obou koncích). Pod mostem, nájezdem
   a v tunelu má terén vlastní tvar, auto tam jede po povrchu hrany (`groundZ` výše). Most, který
   Overture vede ve vrstvě 0 (Mánesův most), je pořád most.
@@ -66,7 +66,23 @@ Záruky dat (v2–v5, `citypack validate`):
 - Na vozovce ponechané pozemní silnice čte bilineární terén profil silnice: odchylka ≤ 0,15 m
   aspoň u 99,5 % vzorků, nikde nad 1,0 m (`terrain.pipeline.road_strip`). Výjimky jsou ostré
   zatáčky serpentin, kde se profil ohne uvnitř jedné buňky. Vzorky, jejichž buňku sdílí jiná
-  silnice (nebo jiné rameno téže) v jiné výšce, se nepočítají.
+  silnice (nebo jiné rameno téže) v jiné výšce, se nepočítají. Dorovnání mřížky k profilu
+  (`conform_fit`) nechá být uzel, který sdílejí dvě ramena vracečky (vzorky dál od sebe po hraně
+  než 4 úhlopříčky buňky a v jiné výšce): tahání k oběma výškám ho dřív odneslo o 50–76 m
+  (v6: Magazine Gap Road nad Kennedy Road).
+- Terén pod mostovkou nikdy nestojí nad ní (v6): v pásu mostu, nájezdu a estakády (ne tunelu)
+  do poloviny šířky + `trench.margin_m` + úhlopříčky buňky je terén aspoň
+  `terrain.pipeline.deck_gap_m` (3 m) pod mostovkou; od paty nájezdu na zemi (uzel s pozemní
+  silnicí) ta mezera roste od 0 sklonem `terrain.bridge.max_grade`. Uzly mřížky, které patří
+  pozemní silnici (ulice vedle mostovky nebo nad ní), zůstanou. Validate: na ose mostovky terén
+  nikde víc než `trench.max_m` nad ní, mimo uzly pozemních silnic. Povrchový model nechává pod
+  mostovkami estakády, stromy a opěrné zdi (Hongkong: 645 vzorků mostovek 2–25 m pod terénem,
+  po v6 zbývá 549 u pozemních silnic, které uzly mřížky drží).
+- Žádná hrana nekříží sama sebe (v6): spirálový nájezd, který Overture kreslí jako jeden segment
+  (parkovací rampa v Hung Homu, smyčka pod Peakem, Viaduto Augusto Frederico Schmidt v Riu), se
+  rozdělí na tři hrany v třetině a dvou třetinách smyčky mezi oběma průjezdy; prostřední uzly
+  dostanou vrstvu konstrukce. Průmět na osu jedné hrany (`groundZ`) jinak skákal mezi průjezdy
+  (schod 1,7 m vystřelil auto 250 m nad mostovku).
 
 Klient, který výšky nepodporuje, nová pole ignoruje (protobuf).
 

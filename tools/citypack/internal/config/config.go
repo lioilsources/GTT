@@ -289,6 +289,7 @@ type TerrainTuning struct {
 		RoadGapShare      float64 `yaml:"road_gap_share"`
 		BridgeRampMinM    float64 `yaml:"bridge_ramp_min_m"`
 		BridgeMinClearM   float64 `yaml:"bridge_min_clear_m"`
+		DeckGapM          float64 `yaml:"deck_gap_m"`
 		BridgeOverWaterM  float64 `yaml:"bridge_over_water_m"`
 		ShadeStrength     float64 `yaml:"shade_strength"`
 		ProfileFairPasses int     `yaml:"profile_fair_passes"`
@@ -391,7 +392,7 @@ func (t *Tuning) check() error {
 		"terrain.pipeline.underwater_m": tp.UnderwaterM, "terrain.pipeline.grade_tolerance_m": tp.GradeTolM,
 		"terrain.pipeline.grade_passes": float64(tp.GradePasses), "terrain.pipeline.z_tolerance_m": tp.ZTolM,
 		"terrain.pipeline.road_gap_max_m": tp.RoadGapMaxM, "terrain.pipeline.bridge_ramp_min_m": tp.BridgeRampMinM, "terrain.pipeline.road_gap_share": tp.RoadGapShare,
-		"terrain.pipeline.bridge_min_clear_m": tp.BridgeMinClearM, "terrain.pipeline.bridge_over_water_m": tp.BridgeOverWaterM,
+		"terrain.pipeline.bridge_min_clear_m": tp.BridgeMinClearM, "terrain.pipeline.deck_gap_m": tp.DeckGapM, "terrain.pipeline.bridge_over_water_m": tp.BridgeOverWaterM,
 		"terrain.pipeline.shade_strength": tp.ShadeStrength, "terrain.pipeline.profile_fair_passes": float64(tp.ProfileFairPasses), "terrain.pipeline.conform_fit.step_m": tp.ConformFit.StepM,
 		"terrain.pipeline.road_strip.tol_m": tp.RoadStrip.TolM, "terrain.pipeline.road_strip.share": tp.RoadStrip.Share,
 		"terrain.pipeline.road_strip.max_m":      tp.RoadStrip.MaxM,

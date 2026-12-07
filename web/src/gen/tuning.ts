@@ -7197,6 +7197,11 @@ export class TuningTerrainPipeline {
   readonly elevatedFlag: TuningTerrainPipelineElevatedFlag;
   /** validate fails below water/road + this; below bridge.clear_* it warns */
   bridgeMinClearM: number;
+  /**
+   * conform: terrain under a deck (bridge, ramp, viaduct) stays this far below it, rising from 0 at a
+   * ramp foot on the ground at terrain.bridge.max_grade; validate: terrain never above a deck (v6)
+   */
+  deckGapM: number;
   /** a ground edge over water this long in one stretch is an (unflagged) bridge */
   bridgeOverWaterM: number;
   /** a bridge edge from the ground whose ground half crosses water is split at the bank, the ramp at least this long */
@@ -7228,6 +7233,7 @@ export class TuningTerrainPipeline {
     this.trench = new TuningTerrainPipelineTrench(r.sub('trench'));
     this.elevatedFlag = new TuningTerrainPipelineElevatedFlag(r.sub('elevated_flag'));
     this.bridgeMinClearM = r.d('bridge_min_clear_m');
+    this.deckGapM = r.d('deck_gap_m');
     this.bridgeOverWaterM = r.d('bridge_over_water_m');
     this.bridgeRampMinM = r.d('bridge_ramp_min_m');
     this.profileFairPasses = r.i('profile_fair_passes');
@@ -7256,6 +7262,7 @@ export class TuningTerrainPipeline {
       trench: this.trench.toJson(),
       elevated_flag: this.elevatedFlag.toJson(),
       bridge_min_clear_m: this.bridgeMinClearM,
+      deck_gap_m: this.deckGapM,
       bridge_over_water_m: this.bridgeOverWaterM,
       bridge_ramp_min_m: this.bridgeRampMinM,
       profile_fair_passes: this.profileFairPasses,

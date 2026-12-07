@@ -101,12 +101,16 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 ## Známé (otevřené po bodech 1–2)
 
 - **Terén Mid-Levels a Peak:** převýšení 1,0 (`city.yaml` `terrain_exaggeration`) a tolerance
-  `validate_terrain` jen pro Hongkong; nejhorší je vracečka Magazine Gap Road nad Kennedy Road
-  (pás vozovky až 76 m od terénu), `docs/citypack.md` „Hongkong v číslech“.
+  `validate_terrain` jen pro Hongkong; pás vozovky nejvýš 11,4 m od terénu ve sdílené buňce
+  vracečky (dřívějších 76 m u Magazine Gap Road byl zastaralý terén balíčku e9b825d3ac7f),
+  `docs/citypack.md` „Hongkong v číslech“.
 - **Mostovky:** Overture vede Rumsey Street Flyover a sjezdy u Robinson Road a Connaught Road West
   ve stejné vrstvě jako silnici pod nimi (86 nízkých vzorků, `low_deck_samples`).
-- **L-S11 ve W** (`web/test/bridges.test.ts`, KNOWN): šroubovice Wan Chai Interchange směrem na
-  západ opouští mostovku, estakáda #7575 v Kowloonu má schod 2–4 m, #11542 mezeru u nájezdu tunelu
-  v Hung Homu; dva podjezdy v Hung Homu (Hung Hom Bypass, Hong Wing Path) skriptovaný řidič přes
-  křižovatky nedojede.
+- **L-S11 ve W** (`web/test/bridges.test.ts`, KNOWN): balíček ad56d8962afe (terrain v6) opravil
+  smyčku #11542 v Hung Homu (hrana křížící sama sebe, rozdělená na tři) a schody estakády #7575;
+  podjezdy v Hung Homu (Hung Hom Bypass, Hong Wing Path) projedou, chyba byla v trase testu (vracečka
+  po protisměrné větvi jednosměrky). Otevřené zůstávají dvě mostovky západním směrem v uzlech
+  estakád ve vrstvě 0, které povrchový model zvedá o 15–40 m nad skutečnou ulici: Wan Chai
+  Interchange #5726 (Gloucester Road 45 m vedle šroubovice ve 30 m) a pata nájezdu Cotton Tree
+  Drive #7545 (silnice ve 182 m 9 m vedle Garden Road ve 160 m); jedna mřížka 8 m je neunese.
 

@@ -458,7 +458,7 @@ na svazích Corcovada), 7 tras trajektů, balíček 8,8 MB, archiv 6,9 MB (chunk
 Severní břeh ostrova od Sheung Wan (Hollywood Road, Western Market) přes Central, Admiralty a Wan Chai
 po Causeway Bay a Victoria Park, Mid-Levels a Peak Road / Stubbs Road na Victoria Peak, přístav
 s Cross-Harbour Tunnel a Hung Homem, v Kowloonu Tsim Sha Tsui, Jordan, Yau Ma Tei a Mong Kok po
-Prince Edward (`plans/M11_HONGKONG.md` X1): 10 040 uzlů, 12 098 hran (5 806 ponechaných),
+Prince Edward (`plans/M11_HONGKONG.md` X1): 10 044 uzlů, 12 102 hran (5 806 ponechaných),
 11 417 hmot budov, 505 chunků, 55 spotů, 344 hran tramvají (ostrovní patrová linka) a 36 zastávek,
 47 431 stromů (OSM 1 125, zbytek Poissonův výsev na zalesněných svazích), 30 tras trajektů,
 balíček 4,1 MB (archiv 3,0 MB, chunky 2,7 MB), daleko pod cílem 12 MB (X11). Build s fetch ~6 min.
@@ -475,8 +475,16 @@ balíček 4,1 MB (archiv 3,0 MB, chunky 2,7 MB), daleko pod cílem 12 MB (X11). 
 - **Tolerance `validate_terrain`** (jen Hongkong): Magazine Gap, Stubbs, Peak, Kennedy a Robinson
   Road se vinou po svazích 30–40° ve vracečkách, které jedna mřížka 8 m neunese: okraj silnice mimo
   terén 1,8 % (`road_gap_share` 0,02), pás vozovky 1,3 % (`road_strip_share` 0,015), terén nad
-  silnicí 0,8 % (`trench_share` 0,01). Nejhorší místo je vracečka Magazine Gap Road nad Kennedy
-  Road: pás vozovky až 76 m od terénu (`road_strip_max_m` 77) – při jízdní zkoušce projet.
+  silnicí 0,8 % (`trench_share` 0,01). Pás vozovky nejvýš 11,4 m od terénu (`road_strip_max_m` 12)
+  tam, kde se o buňku dělí dvě ramena vracečky. Dřívějších 76 m u vracečky Magazine Gap Road nad
+  Kennedy Road byl zastaralý krok terénu v balíčku e9b825d3ac7f; balíček ad56d8962afe je postavený
+  s `-force` a dorovnání mřížky nechá uzel sdílený rameny vracečky být (terrain v6).
+- **Terrain v6** (balíček ad56d8962afe): parkovací rampa v Hung Homu (#11542) a smyčka pod Peakem
+  byly jedna hrana křížící sama sebe, rozdělené na tři; terén pod mostovkami mimo pozemní silnice
+  je aspoň `deck_gap_m` pod nimi (validate: terén pod mostovkami 0 vzorků nad mostovkou).
+  Zůstávají dva uzly estakád ve vrstvě 0, kde povrchový model zvedá silnici vedle mostovky o
+  15–40 m (Wan Chai Interchange západním směrem, pata nájezdu Cotton Tree Drive u Garden Road):
+  `web/test/bridges.test.ts` KNOWN.
 - **Nízké mostovky:** Overture vede Rumsey Street Flyover a sjezdy u Robinson Road a Connaught
   Road West ve stejné vrstvě jako silnici pod nimi; 86 vzorků mostovky je méně než 2 m nad silnicí.
   Nové pole `validate_terrain.low_deck_samples` (90) je povolí jen pro Hongkong.

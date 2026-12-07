@@ -29,7 +29,9 @@ sea_from_land: true          # the harbour is only a label polygon in Overture, 
 # Validate tolerances for this city only (tuning.yaml terrain.pipeline keeps the strict defaults):
 # the Mid-Levels and Peak roads (Magazine Gap, Stubbs, Peak, Kennedy, Robinson Road) wind along
 # 30–40° slopes in hairpins that one 8 m grid cannot carry: road edge off the terrain 1.8 %, the
-# carriageway 1.3 %, terrain over the road beside it 0.8 %; worst 76 m beside the Magazine Gap Road
-# hairpin above Kennedy Road. Overture stacks Rumsey Street Flyover and the Robinson Road and
+# carriageway 1.3 %, terrain over the road beside it 0.8 %; worst 11.4 m on the carriageway where
+# two legs of a hairpin share a grid cell (the 76 m off the Magazine Gap Road hairpin above Kennedy
+# Road came from a stale terrain step; the conform fit leaves nodes shared by hairpin legs alone,
+# specs/terrain.md v6, and road_strip_max_m holds it). Overture stacks Rumsey Street Flyover and the Robinson Road and
 # Connaught Road West slip roads at one level: 86 deck samples under 2 m (docs/citypack.md).
-validate_terrain: {road_gap_share: 0.02, road_strip_share: 0.015, road_strip_max_m: 77.0, trench_share: 0.01, low_deck_samples: 90}
+validate_terrain: {road_gap_share: 0.02, road_strip_share: 0.015, road_strip_max_m: 12.0, trench_share: 0.01, low_deck_samples: 90}
