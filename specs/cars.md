@@ -39,6 +39,12 @@ s hotovostí (M1-S11); pravidla na něj jsou připravená už teď.
   `micro` (kolo shora, delší než 1,5 m), projede sloupky zón a uličky `micro_only`, nejde tunit;
   třída `special` by ji bez spritu kreslila jako tříkolou rikšu). Laky stylu G (`tatu_sky`,
   `jangada_coral`, `morro_orange`). Pravidla P0 se nemění.
+- M11 (Hongkong, `plans/M11_HONGKONG.md` bod 5, parita F-141): v Hongkongu parkuje 12 obecných aut
+  (`tags` obsahuje `hongkong`) a dvě místní: `taxi_hk_red` (červené taxi „Fung 88 Cab“) a
+  `van_hk_minibus` (zelený minibus „Pak Hok 16“ pro 16 lidí, třída `van`, parkuje jako dodávka;
+  krémovou střechu dostane se spritem). Laky stylu H (`fung_red`, `pak_hok_green`). Patrová
+  tramvaj není auto, je to vzhled tramvají v Hongkongu (`specs/trams.md` v4, F-142). Pravidla P0
+  se nemění.
 - `vega_roadster` („Vega Roadster“, supersport) má kontejner vzduchu na skok přes kolonu
   (`hop`, `specs/hop.md`); garáž ho zdarma doplní.
 - M2 (`plans/M2_NYC.md` bod 8): New York má 40 aut (`tags` obsahuje `nyc`), napříč všemi třídami

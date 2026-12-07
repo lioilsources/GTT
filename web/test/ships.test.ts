@@ -177,3 +177,15 @@ describe.skipIf(!existsSync(ferries))('Istanbul ferries.pb', () => {
     for (let k = 1; k < n; k++) expect(out[k]!.d2).toBeGreaterThanOrEqual(out[k - 1]!.d2);
   });
 });
+
+const hkFerries = join(root, 'build', 'packs', 'hongkong', 'ferries.pb');
+
+describe.skipIf(!existsSync(hkFerries))('Hong Kong ferries.pb (M11 point 11)', () => {
+  it('harbour routes off the Central piers (the origin) carry ships', async () => {
+    const rs = ferryRoutesFromPb(await decodeFerries(readFileSync(hkFerries)));
+    expect(rs.length).toBeGreaterThanOrEqual(10);
+    const out = Array.from({ length: tuning.nature.ships.maxVisible }, newShipPose);
+    const n = nearestShips(rs, 0, 0, 0, tuning.nature.ships, out, newShipPose());
+    expect(n).toBe(Math.min(rs.length, tuning.nature.ships.maxVisible));
+  });
+});

@@ -745,6 +745,10 @@ export class TuningTrams {
   turnProbeM: number;
   /** acceptance: max change of a car's axis per metre of travel (test) */
   maxTurnDegPerM: number;
+  /** trams.md v4: cities whose trams are drawn as double-deckers (look only) */
+  readonly doubleDecker: TuningTramsDoubleDecker;
+  /** drawn width of a double-decker car / car_width_m (the body stays car_width_m) */
+  deckerWidthFrac: number;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
@@ -779,6 +783,8 @@ export class TuningTrams {
     this.maxSwitchDeg = r.d('max_switch_deg');
     this.turnProbeM = r.d('turn_probe_m');
     this.maxTurnDegPerM = r.d('max_turn_deg_per_m');
+    this.doubleDecker = new TuningTramsDoubleDecker(r.sub('double_decker'));
+    this.deckerWidthFrac = r.d('decker_width_frac');
   }
 
   toJson(): Record<string, unknown> {
@@ -815,6 +821,23 @@ export class TuningTrams {
       max_switch_deg: this.maxSwitchDeg,
       turn_probe_m: this.turnProbeM,
       max_turn_deg_per_m: this.maxTurnDegPerM,
+      double_decker: this.doubleDecker.toJson(),
+      decker_width_frac: this.deckerWidthFrac,
+    };
+  }
+}
+
+/** trams.md v4: cities whose trams are drawn as double-deckers (look only) */
+export class TuningTramsDoubleDecker {
+  hongkong: boolean;
+
+  constructor(r: R) {
+    this.hongkong = r.b('hongkong');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      hongkong: this.hongkong,
     };
   }
 }
