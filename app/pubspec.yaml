@@ -88,6 +88,10 @@ dependencies:
     path: ../packages/mg_balik
   mg_dondurma:
     path: ../packages/mg_dondurma
+  mg_futevolei:
+    path: ../packages/mg_futevolei
+  mg_pipa:
+    path: ../packages/mg_pipa
   mg_okey:
     path: ../packages/mg_okey
   mg_daruma:
