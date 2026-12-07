@@ -14,8 +14,9 @@ type Road struct {
 	ZA, ZB     float64
 	HalfWidthM float64
 	StripM     float64
-	Kept       bool // a kept road wins the grid nodes it needs over alleys
-	Edge       int  // graph edge: the fit only lets an edge correct the nodes it owns
+	Kept       bool    // a kept road wins the grid nodes it needs over alleys
+	Edge       int     // graph edge: the fit only lets an edge correct the nodes it owns
+	SA         float64 // distance of A along the edge (the fit tells the legs of a hairpin apart)
 }
 
 func (r Road) strip() float64 {
@@ -40,6 +41,20 @@ type ConformParams struct {
 	// sampling follows the road profile also on bends and grade changes. 0 passes = off.
 	FitStepM  float64
 	FitPasses int
+	// Decks: structure surfaces (bridge, ramp, viaduct; not tunnels). A grid node within a deck's
+	// HalfWidthM + MarginM + SupportM that no ground road owns stays at least the deck's gap below it
+	// (specs/terrain.md v6): a surface model keeps flyovers, trees and retaining walls under a
+	// deck, and the car rides terrain that stands above the deck instead of the deck.
+	Decks []Deck
+}
+
+// Deck is one segment of a structure surface: game heights and the gap the terrain keeps below
+// it at both ends (0 at a ramp foot on the ground, rising along the ramp).
+type Deck struct {
+	A, B       geo.Pt
+	ZA, ZB     float64
+	GapA, GapB float64
+	HalfWidthM float64
 }
 
 // Conform fills out (whose samples define the grid) with game heights: terrain(p) everywhere,
@@ -139,4 +154,36 @@ func Conform(out *Raster, terrain func(geo.Pt) float64, water func(geo.Pt) (floa
 		}
 	}
 	fitRoads(out, roads, owner, p)
+	capUnderDecks(out, owner, p)
+}
+
+// capUnderDecks lowers the grid nodes under each deck that no ground road owns to the deck
+// height minus its gap there.
+func capUnderDecks(out *Raster, owner []int, p ConformParams) {
+	for _, d := range p.Decks {
+		// Every corner of a cell the corridor touches: bilinear sampling on the deck reads no
+		// terrain above it.
+		ext := d.HalfWidthM + p.MarginM + p.SupportM
+		i0 := int(math.Floor((math.Min(d.A.X, d.B.X) - ext - out.X0) / out.Step))
+		i1 := int(math.Ceil((math.Max(d.A.X, d.B.X) + ext - out.X0) / out.Step))
+		j0 := int(math.Floor((math.Min(d.A.Y, d.B.Y) - ext - out.Y0) / out.Step))
+		j1 := int(math.Ceil((math.Max(d.A.Y, d.B.Y) + ext - out.Y0) / out.Step))
+		for j := max(0, j0); j <= min(out.H-1, j1); j++ {
+			for i := max(0, i0); i <= min(out.W-1, i1); i++ {
+				k := j*out.W + i
+				if owner[k] >= 0 {
+					continue
+				}
+				q := out.Pos(i, j)
+				c, t := geo.ClosestOnSegment(q, d.A, d.B)
+				if c.Dist(q) > ext {
+					continue
+				}
+				top := d.ZA + (d.ZB-d.ZA)*t - (d.GapA + (d.GapB-d.GapA)*t)
+				if out.Z[k] > top {
+					out.Z[k] = top
+				}
+			}
+		}
+	}
 }

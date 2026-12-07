@@ -7893,6 +7893,7 @@ class TuningTerrainPipeline {
         trench = TuningTerrainPipelineTrench._(r.sub('trench')),
         elevatedFlag = TuningTerrainPipelineElevatedFlag._(r.sub('elevated_flag')),
         bridgeMinClearM = r.d('bridge_min_clear_m'),
+        deckGapM = r.d('deck_gap_m'),
         bridgeOverWaterM = r.d('bridge_over_water_m'),
         bridgeRampMinM = r.d('bridge_ramp_min_m'),
         profileFairPasses = r.i('profile_fair_passes'),
@@ -7957,6 +7958,10 @@ class TuningTerrainPipeline {
   /// validate fails below water/road + this; below bridge.clear_* it warns
   double bridgeMinClearM;
 
+  /// conform: terrain under a deck (bridge, ramp, viaduct) stays this far below it, rising from 0 at a
+  /// ramp foot on the ground at terrain.bridge.max_grade; validate: terrain never above a deck (v6)
+  double deckGapM;
+
   /// a ground edge over water this long in one stretch is an (unflagged) bridge
   double bridgeOverWaterM;
 
@@ -7993,6 +7998,7 @@ class TuningTerrainPipeline {
         'trench': trench.toJson(),
         'elevated_flag': elevatedFlag.toJson(),
         'bridge_min_clear_m': bridgeMinClearM,
+        'deck_gap_m': deckGapM,
         'bridge_over_water_m': bridgeOverWaterM,
         'bridge_ramp_min_m': bridgeRampMinM,
         'profile_fair_passes': profileFairPasses,

@@ -12,6 +12,7 @@ type fitSample struct {
 	k [4]int
 	w [4]float64
 	z float64
+	s float64 // distance along the edge
 	r float64 // relaxation: kept roads 1, alleys alleyFitWeight
 }
 
@@ -24,6 +25,10 @@ const alleyFitWeight = 0.25
 // the turning loop on the Corcovado summit, Rio): no bilinear cell holds both, and the projection
 // over the conflicting samples drifts far from either (87 m there).
 const fitSpreadCells = 0.5
+
+// fitHairpinCells: samples of one edge that share a grid node but lie more than this many grid
+// diagonals apart along the edge belong to two legs of a hairpin.
+const fitHairpinCells = 4.0
 
 // fitRoads corrects the grid nodes under the road strips so that bilinear sampling on a strip
 // reads the road profile (Kaczmarz projection over samples every FitStepM along and across).
@@ -71,7 +76,7 @@ func fitRoads(out *Raster, roads []Road, owner []int, p ConformParams) {
 				smp = append(smp, fitSample{
 					k: ks,
 					w: [4]float64{(1 - fx) * (1 - fy), fx * (1 - fy), (1 - fx) * fy, fx * fy},
-					z: z, r: rel,
+					z: z, s: r.SA + s, r: rel,
 				})
 			}
 		}
@@ -89,6 +94,40 @@ func fitRoads(out *Raster, roads []Road, owner []int, p ConformParams) {
 	kept := smp[:0]
 	for _, s := range smp {
 		if hi[s.k[0]]-lo[s.k[0]] <= fitSpreadCells*out.Step {
+			kept = append(kept, s)
+		}
+	}
+	smp = kept
+	// The same per grid node: the two legs of a hairpin can sit in neighbouring cells, each cell
+	// with one leg only, and still share the nodes between them. The projection then pulls those
+	// nodes towards both heights and the cells around drift far from either (Magazine Gap Road
+	// above Kennedy Road, Hong Kong: terrain 50–76 m above the road). A node whose samples come
+	// from places further apart along the edge than fitHairpinCells grid diagonals, at heights
+	// further apart than the spread, is left alone.
+	type span struct{ slo, shi, zlo, zhi float64 }
+	nodes := map[int]*span{}
+	for _, s := range smp {
+		for c := 0; c < 4; c++ {
+			if s.w[c] == 0 {
+				continue
+			}
+			v := nodes[s.k[c]]
+			if v == nil {
+				nodes[s.k[c]] = &span{s.s, s.s, s.z, s.z}
+				continue
+			}
+			v.slo, v.shi = math.Min(v.slo, s.s), math.Max(v.shi, s.s)
+			v.zlo, v.zhi = math.Min(v.zlo, s.z), math.Max(v.zhi, s.z)
+		}
+	}
+	far := fitHairpinCells * out.Step * math.Sqrt2
+	split := func(k int) bool {
+		v := nodes[k]
+		return v != nil && v.shi-v.slo > far && v.zhi-v.zlo > fitSpreadCells*out.Step
+	}
+	kept = smp[:0]
+	for _, s := range smp {
+		if !split(s.k[0]) && !split(s.k[1]) && !split(s.k[2]) && !split(s.k[3]) {
 			kept = append(kept, s)
 		}
 	}

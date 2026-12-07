@@ -262,6 +262,7 @@ func (e *Env) validateTerrain(p *PackData, fail func(string, ...any)) {
 	ci := newConformIndex(p, e.C.Tuning.SidewalkWidthM, tt.GridM*math.Sqrt2, tt.Pipeline.Trench.MarginM)
 	e.validateWaterTerrain(p, t, water, ci, fail)
 	e.validateDecks(p, fail)
+	e.validateDeckTerrain(p, t, ground, fail)
 	e.validateRoadStrips(p, t, water, ground, ci, fail)
 	e.validateTrench(p, t, ground, fail)
 	slog.Info("validate: terrain", "z0", m.Z0M, "exaggeration", m.Exaggeration, "stairs", stairs, "lods", len(m.Lods))

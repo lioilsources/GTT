@@ -256,6 +256,7 @@ func Elevation(e *Env) error {
 	}
 	flagWaterBridges(g, wi, tp.BridgeOverWaterM)
 	splitWaterRamps(g, wi, tp.BridgeRampMinM)
+	splitSelfCrossing(g)
 	in := terrain.Input{Ground: ground, Z0: z0, Water: wi.level}
 	for _, n := range g.Nodes {
 		in.Nodes = append(in.Nodes, geo.Pt{X: float64(n.X) / 10, Y: float64(n.Y) / 10})
@@ -299,15 +300,18 @@ func Elevation(e *Env) error {
 			if te.Bridge || te.Tunnel || te.LayerFrom != 0 || te.LayerTo != 0 {
 				continue
 			}
+			sa := 0.0
 			for k := 1; k < len(pts); k++ {
 				if res.GroundPt[ei][k-1] && res.GroundPt[ei][k] {
 					roads = append(roads, terrain.Road{A: pts[k-1], B: pts[k], ZA: res.EdgeZ[ei][k-1], ZB: res.EdgeZ[ei][k], HalfWidthM: te.HalfWidthM,
-						StripM: carriageway(g.Edges[ei], e.C.Tuning.SidewalkWidthM), Kept: g.Edges[ei].Kept, Edge: ei})
+						StripM: carriageway(g.Edges[ei], e.C.Tuning.SidewalkWidthM), Kept: g.Edges[ei].Kept, Edge: ei, SA: sa})
 				}
+				sa += pts[k].Dist(pts[k-1])
 			}
 		}
 		terrain.Conform(tg, func(p geo.Pt) float64 { return math.Max(floor, (ground(p)-z0)*tt.Exaggeration) }, gameWater, roads,
-			terrain.ConformParams{SupportM: gm * math.Sqrt2, MarginM: tp.Trench.MarginM, BlendM: tt.BlendM, UnderwaterM: tp.UnderwaterM, FitStepM: tp.ConformFit.StepM, FitPasses: tp.ConformFit.Passes})
+			terrain.ConformParams{SupportM: gm * math.Sqrt2, MarginM: tp.Trench.MarginM, BlendM: tt.BlendM, UnderwaterM: tp.UnderwaterM, FitStepM: tp.ConformFit.StepM, FitPasses: tp.ConformFit.Passes,
+				Decks: deckSegments(g, in.Edges, res, tp.DeckGapM, tt.Bridge.MaxGrade)})
 		return tg
 	}
 	tg := conform(res)
