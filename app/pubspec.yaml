@@ -266,3 +266,5 @@ flutter:
     - assets/shared/assets/cars/taxi_kumo/
     - assets/shared/assets/cars/van_kotori/
     - assets/shared/assets/cars/micro_suzume/
+    - assets/shared/assets/cars/taxi_hk_red/
+    - assets/shared/assets/cars/van_hk_minibus/
