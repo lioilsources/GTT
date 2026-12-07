@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana at Praça Mauá by the Museum of Tomorrow, timing the VLT tram to decide how to get to tomorrow's meeting.
+id: dana_street_7
+character: dana
+context: street
+city: rio
+beats:
+  - npc:
+      en: "Don't move, I'm timing. The VLT just left Praça Mauá. If the app is right, the next tram comes in six minutes. I don't believe the app."
+      cs: "Nehýbej se, měřím čas. Z Praça Mauá právě odjelo VLT. Jestli má aplikace pravdu, další tramvaj přijede za šest minut. Aplikaci nevěřím."
+    replies:
+      flirt:
+        en: "I'll stand perfectly still. For you."
+        cs: "Budu stát úplně bez hnutí. Kvůli tobě."
+      joke:
+        en: "Can I breathe, or does that throw off the reading?"
+        cs: "Můžu dýchat, nebo to zkreslí měření?"
+      dry:
+        en: "Six minutes. We'll see."
+        cs: "Šest minut. Uvidíme."
+    reactions:
+      flirt:
+        en: "Still is good. Still and quiet is better."
+        cs: "Bez hnutí je dobré. Bez hnutí a potichu je lepší."
+      joke:
+        en: "Breathe quietly. The stopwatch is sensitive."
+        cs: "Dýchej potichu. Stopky jsou citlivé."
+      dry:
+        en: "We'll see. That's the spirit of science."
+        cs: "Uvidíme. To je duch vědy."
+  - npc:
+      en: "Why? I'm choosing between the tram and walking to tomorrow's meeting. Walking is twelve minutes along the waterfront. The tram is seven, if it's honest."
+      cs: "Proč? Rozhoduju se, jestli na zítřejší schůzku tramvají, nebo pěšky. Pěšky je to dvanáct minut po nábřeží. Tramvají sedm, pokud je poctivá."
+    replies:
+      flirt:
+        en: "Walk. The waterfront is nicer, and so could the company be."
+        cs: "Jdi pěšky. Nábřeží je hezčí a společnost může být taky."
+      joke:
+        en: "Run along the tracks and beat it. Twelve becomes six."
+        cs: "Běž podél kolejí a předběhni ji. Z dvanácti bude šest."
+      dry:
+        en: "Five minutes saved is five minutes saved."
+        cs: "Ušetřených pět minut je ušetřených pět minut."
+    reactions:
+      flirt:
+        en: "Company doesn't come with a timetable."
+        cs: "Společnost nemá jízdní řád."
+      joke:
+        en: "In a suit, in this heat? I'd arrive as soup."
+        cs: "V kostýmu, v tomhle vedru? Dorazila bych jako polévka."
+      dry:
+        en: "Exactly. Unless the tram is late."
+        cs: "Přesně. Pokud tramvaj nemá zpoždění."
+  - npc:
+      en: "Meanwhile I'm staring at the Museum of Tomorrow. It looks like it's about to take off over the bay. I like a building that looks ready to leave on time."
+      cs: "Zatím zírám na Muzeum zítřka. Vypadá, jako by se chystalo vzlétnout nad zátoku. Mám ráda budovy, které vypadají, že odletí včas."
+    replies:
+      flirt:
+        en: "Tomorrow looks good on you."
+        cs: "Zítřek ti sluší."
+      joke:
+        en: "If it takes off, ride it to your meeting."
+        cs: "Jestli vzlétne, leť s ním na schůzku."
+      dry:
+        en: "Punctual architecture. Rare."
+        cs: "Dochvilná architektura. Vzácnost."
+    reactions:
+      flirt:
+        en: "Tomorrow is fully booked. Ask again later."
+        cs: "Zítřek je plně obsazený. Zeptej se později."
+      joke:
+        en: "No timetable. I'd never trust it."
+        cs: "Bez jízdního řádu. Tomu bych nikdy nevěřila."
+      dry:
+        en: "Rare. Like a meeting that ends early."
+        cs: "Vzácnost. Jako porada, která skončí dřív."
+  - npc:
+      en: "Four minutes. A sea breeze. Pigeons. Someone selling iced mate from a cart. I am timing a tram and enjoying it. That worries me."
+      cs: "Čtyři minuty. Mořský vánek. Holubi. Někdo prodává z vozíku ledové maté. Měřím tramvaj a baví mě to. To mě znepokojuje."
+    replies:
+      flirt:
+        en: "It suits you. Relaxed looks good on you."
+        cs: "Sluší ti to. Uvolněnost ti jde."
+      joke:
+        en: "Quick, call a meeting about it."
+        cs: "Rychle, svolej k tomu poradu."
+      dry:
+        en: "Get a mate. You have time."
+        cs: "Kup si maté. Máš čas."
+    reactions:
+      flirt:
+        en: "Relaxed is in my calendar once a week. Lucky timing."
+        cs: "Uvolnění mám v kalendáři jednou týdně. Trefa do termínu."
+      joke:
+        en: "Agenda: why am I happy. Fifteen minutes. No."
+        cs: "Program: proč jsem spokojená. Patnáct minut. Ne."
+      dry:
+        en: "Two minutes left. A mate takes one. Efficient."
+        cs: "Zbývají dvě minuty. Maté zabere jednu. Efektivní."
+  - npc:
+      en: "There. Six minutes and ten seconds. The app was ten seconds optimistic. Acceptable. Tram it is. Thank you for standing still."
+      cs: "Tady je. Šest minut a deset vteřin. Aplikace byla o deset vteřin optimistická. Přijatelné. Tak tedy tramvají. Díky za to stání bez hnutí."
+    replies:
+      flirt:
+        en: "Same time tomorrow? I'll stand still again."
+        cs: "Zítra ve stejný čas? Zase budu stát bez hnutí."
+      joke:
+        en: "Ten seconds! File a complaint."
+        cs: "Deset vteřin! Napiš stížnost."
+      dry:
+        en: "Ten seconds. Fair enough. Safe trip."
+        cs: "Deset vteřin. To jde. Šťastnou cestu."
+    reactions:
+      flirt:
+        en: "Tomorrow I'm on that tram. You can wave. Bye."
+        cs: "Zítra jedu tou tramvají. Můžeš mávat. Ahoj."
+      joke:
+        en: "Ten seconds isn't a complaint. It's a note. Bye."
+        cs: "Deset vteřin není stížnost. Je to poznámka. Ahoj."
+      dry:
+        en: "Thank you. Goodbye."
+        cs: "Díky. Na shledanou."

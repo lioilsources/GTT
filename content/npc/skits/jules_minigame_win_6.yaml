@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules right after the player beat him at futevôlei on Copacabana beach, sandy and cheerful about it.
+id: jules_minigame_win_6
+character: jules
+context: minigame_win
+city: rio
+beats:
+  - npc:
+      en: "Game! You win. Futevôlei on Copacabana, and your hands never touched the ball once. I took it with my face. Twice."
+      cs: "Konec! Výhra je tvoje. Futevôlei na Copacabaně a tvoje ruce se míče ani jednou nedotkly. Já ho bral obličejem. Dvakrát."
+    replies:
+      flirt:
+        en: "Your face did great. It's a nice face."
+        cs: "Tvůj obličej hrál skvěle. Je to hezký obličej."
+      joke:
+        en: "Headers count. Just not those ones."
+        cs: "Hlavičky se počítají. Jen ne tyhle."
+      dry:
+        en: "Good game. Close."
+        cs: "Dobrá hra. Těsná."
+    reactions:
+      flirt:
+        en: "It's a sandy face now. Thanks, though."
+        cs: "Teď je to obličej od písku. Ale díky."
+      joke:
+        en: "Those were artistic headers. Ahead of their time."
+        cs: "To byly umělecké hlavičky. Předběhly dobu."
+      dry:
+        en: "Close? Generous. I'll take it."
+        cs: "Těsná? Velkorysé. Beru."
+  - npc:
+      en: "These guys play here every afternoon. Chest, thigh, head, over the net, never a hand. I play with my hands for a living. My feet were offended."
+      cs: "Tihle kluci tu hrajou každé odpoledne. Hruď, stehno, hlava, přes síť, nikdy ruka. Já se rukama živím. Moje nohy se urazily."
+    replies:
+      flirt:
+        en: "Your hands are better for the guitar anyway."
+        cs: "Tvoje ruce jsou stejně lepší na kytaru."
+      joke:
+        en: "Next time play with your guitar. Use it as a racket."
+        cs: "Příště hraj s kytarou. Jako s raketou."
+      dry:
+        en: "Feet take practice. Takes time."
+        cs: "Nohy chtějí trénink. Chce to čas."
+    reactions:
+      flirt:
+        en: "Nicest thing anyone's said to me today. Sand not included."
+        cs: "To je to nejhezčí, co mi dneska kdo řekl. Písek nepočítám."
+      joke:
+        en: "The guitar would win. Then it'd need new strings."
+        cs: "Kytara by vyhrála. A pak by potřebovala nové struny."
+      dry:
+        en: "Years, they say. I have about forty minutes of patience."
+        cs: "Prý roky. Já mám trpělivost asi na čtyřicet minut."
+  - npc:
+      en: "I need coconut water. Straight from the coconut, the man with the cart cuts the top off with one swing. Want one? Loser pays. That's me."
+      cs: "Potřebuju kokosovou vodu. Rovnou z kokosu, pán s vozíkem usekne vršek jedním švihem. Dáš si? Platí poražený. To jsem já."
+    replies:
+      flirt:
+        en: "Only if you drink yours next to me."
+        cs: "Jen když si ten svůj vypiješ vedle mě."
+      joke:
+        en: "Ask him to open yours with a header."
+        cs: "Popros ho, ať ten tvůj otevře hlavičkou."
+      dry:
+        en: "Yes. Cold, please."
+        cs: "Jo. Studený, prosím."
+    reactions:
+      flirt:
+        en: "Next to you. On the sand. Deal."
+        cs: "Vedle tebe. Na písku. Platí."
+      joke:
+        en: "That would be my third header of the day. Personal record."
+        cs: "To by byla moje třetí hlavička dneška. Osobní rekord."
+      dry:
+        en: "Coldest one in the cart. Here."
+        cs: "Nejstudenější z vozíku. Tady."
+  - npc:
+      en: "Look at the pavement. Black and white waves along the whole Avenida Atlântica. I've walked them a hundred times and still step only on black. Like a song."
+      cs: "Podívej se na chodník. Černobílé vlny podél celé Avenida Atlântica. Prošel jsem je stokrát a pořád šlapu jen na černou. Jako v písničce."
+    replies:
+      flirt:
+        en: "Walk them with me. I'll take the white."
+        cs: "Projdi je se mnou. Já budu šlapat na bílou."
+      joke:
+        en: "Black waves only? You'll walk like a crab."
+        cs: "Jen po černých vlnách? Budeš chodit jako krab."
+      dry:
+        en: "Nice pattern. Long."
+        cs: "Hezký vzor. Dlouhý."
+    reactions:
+      flirt:
+        en: "Black and white together. That's a duet."
+        cs: "Černá a bílá spolu. To je duet."
+      joke:
+        en: "A rhythmic crab. That's a genre."
+        cs: "Rytmický krab. To je žánr."
+      dry:
+        en: "Four kilometres of waves. You could play it like sheet music."
+        cs: "Čtyři kilometry vln. Dalo by se to hrát jako noty."
+  - npc:
+      en: "Sun's dropping. I'm busking by the kiosk at seven. Come by, I'll dedicate a song to today's star of the sand."
+      cs: "Slunce klesá. V sedm hraju u kiosku. Přijď, věnuju jednu písničku dnešní hvězdě písku."
+    replies:
+      flirt:
+        en: "I'll be there. Front row. On the sand."
+        cs: "Přijdu. První řada. Na písku."
+      joke:
+        en: "Make it a song about your face headers."
+        cs: "Ať je o tvých hlavičkách obličejem."
+      dry:
+        en: "Seven. I'll try."
+        cs: "V sedm. Zkusím to."
+    reactions:
+      flirt:
+        en: "Front row on the sand is the best seat in Rio. See you."
+        cs: "První řada na písku je nejlepší místo v Riu. Uvidíme se."
+      joke:
+        en: "A ballad. Two verses. Very emotional. See you."
+        cs: "Balada. Dvě sloky. Hodně citová. Uvidíme se."
+      dry:
+        en: "Trying is enough. Bring the sand with you."
+        cs: "Zkusit to stačí. Písek si přines s sebou."

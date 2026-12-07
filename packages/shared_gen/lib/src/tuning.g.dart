@@ -6231,7 +6231,8 @@ class TuningWeatherCities {
         prague = r.b('prague'),
         tokyo = r.b('tokyo'),
         moscow = r.b('moscow'),
-        istanbul = r.b('istanbul');
+        istanbul = r.b('istanbul'),
+        rio = r.b('rio');
 
   bool nyc;
 
@@ -6243,12 +6244,15 @@ class TuningWeatherCities {
 
   bool istanbul;
 
+  bool rio;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
         'tokyo': tokyo,
         'moscow': moscow,
         'istanbul': istanbul,
+        'rio': rio,
       };
 }
 
@@ -6311,7 +6315,8 @@ class TuningShopsCities {
         prague = r.b('prague'),
         tokyo = r.b('tokyo'),
         moscow = r.b('moscow'),
-        istanbul = r.b('istanbul');
+        istanbul = r.b('istanbul'),
+        rio = r.b('rio');
 
   bool nyc;
 
@@ -6323,12 +6328,15 @@ class TuningShopsCities {
 
   bool istanbul;
 
+  bool rio;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
         'tokyo': tokyo,
         'moscow': moscow,
         'istanbul': istanbul,
+        'rio': rio,
       };
 }
 
@@ -6527,7 +6535,8 @@ class TuningStyleRisograph {
         prague = r.b('prague'),
         tokyo = r.b('tokyo'),
         moscow = r.b('moscow'),
-        istanbul = r.b('istanbul');
+        istanbul = r.b('istanbul'),
+        rio = r.b('rio');
 
   bool nyc;
 
@@ -6539,12 +6548,15 @@ class TuningStyleRisograph {
 
   bool istanbul;
 
+  bool rio;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
         'tokyo': tokyo,
         'moscow': moscow,
         'istanbul': istanbul,
+        'rio': rio,
       };
 }
 
@@ -6555,7 +6567,8 @@ class TuningStyleCastShadow {
         prague = r.b('prague'),
         tokyo = r.b('tokyo'),
         moscow = r.b('moscow'),
-        istanbul = r.b('istanbul');
+        istanbul = r.b('istanbul'),
+        rio = r.b('rio');
 
   bool nyc;
 
@@ -6567,12 +6580,15 @@ class TuningStyleCastShadow {
 
   bool istanbul;
 
+  bool rio;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
         'tokyo': tokyo,
         'moscow': moscow,
         'istanbul': istanbul,
+        'rio': rio,
       };
 }
 
@@ -6582,7 +6598,8 @@ class TuningStyleCrosswalks {
         prague = r.b('prague'),
         tokyo = r.b('tokyo'),
         moscow = r.b('moscow'),
-        istanbul = r.b('istanbul');
+        istanbul = r.b('istanbul'),
+        rio = r.b('rio');
 
   bool nyc;
 
@@ -6594,12 +6611,15 @@ class TuningStyleCrosswalks {
 
   bool istanbul;
 
+  bool rio;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
         'tokyo': tokyo,
         'moscow': moscow,
         'istanbul': istanbul,
+        'rio': rio,
       };
 }
 
@@ -7846,6 +7866,7 @@ class TuningTerrainPipeline {
   /// grade_clamp stops below this excess
   double gradeToleranceM;
 
+  /// the clamp stops once it holds; Rio needs ~35 000 (×3 phases), 500 left 179 stair edges
   int gradePasses;
 
   /// densified samples on a straight profile are dropped
