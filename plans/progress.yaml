@@ -403,8 +403,8 @@ items:
   - {id: M11-S2, milestone: M11, name: "Hongkong v klientech: registrace, balíček, levostranný provoz, paleta stylu H (F-140)", size: M, status: todo}
   - {id: M11-S3, milestone: M11, name: "grafika Hongkongu: style check H, pohlednice, textury, fotomísta, suvenýry, portréty NPC, sprity aut", size: L, status: todo}
   - {id: M11-S4, milestone: M11, name: "místní vozidla Hongkongu: červený taxík, minibus, patrová tramvaj", size: M, status: todo}
-  - {id: M11-S5, milestone: M11, name: "místní minihry Hongkongu: Mahjong, Čínské šachy, Dračí lodě", size: L, status: wip, started: 2026-12-07T01:20,
-     evidence: "Mahjong (tiles, zjednodušený, 136 kamenů, 3 NPC) a Čínské šachy (board, úplná pravidla): PR #518 (spec v1), #532 (vektory 8+5), #533 (W), #534 (F); parita F-143/F-144 done; spoty čekají na content/cities/hongkong/spots.yaml; Dračí lodě samostatně"}
+  - {id: M11-S5, milestone: M11, name: "místní minihry Hongkongu: Mahjong, Čínské šachy, Dračí lodě", size: L, status: wip, started: 2026-12-07T01:15,
+     evidence: "Všechny tři hry v obou klientech. Dračí lodě (F-145): specs/minigames/dragonboat.md v1, vectors/dragonboat.json, PR #516 #525 #526 #531. Mahjong (tiles, zjednodušený, 136 kamenů, 3 NPC, F-143) a Čínské šachy (board, úplná pravidla, F-144): PR #518 (spec v1), #532 (vektory 8+5), #533 (W), #534 (F), #539, #545 (timeout vektorů); chybí spoty (čekají na content/cities/hongkong/spots.yaml)"}
   - {id: M11-S6, milestone: M11, name: "hongkongské skity a pas", size: M, status: "čeká na Ol1na", started: 2026-12-07T01:15, done: 2026-12-07T01:35,
      evidence: "PR #520: 20 skitů city: hongkong (ulice, bar, obchod, minihry, nehoda, majitel auta), {en, cs}, místní příchuť jen místa, jídlo, doprava; web dialogue 8/8, flutter npc_dialogue 10/10; pas obecný, 25 pohlednic s balíčkem (M11-S1) a grafikou (M11-S3); texty jsou DRAFT k přečtení"}
   - {id: M11-S7, milestone: M11, name: "rádio: čínské lidové vtipy, namluvené na SPARKu", size: S, status: wip, started: 2026-12-07T01:15,
