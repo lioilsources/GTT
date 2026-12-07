@@ -382,37 +382,52 @@ items:
   - {id: M9-A3, milestone: M9, name: "přepnutí pěti měst 10× bez pádu", size: S, status: "čeká na Ol1na", started: 2026-12-04T01:15, done: 2026-12-04T05:30, evidence: "soak 10 přepnutí přes pět měst bez úniku těles: web/test/citySoak.test.ts, app/test/cities_soak_test.dart (Istanbul 91 těles na vrcholu, návrat na základ); chybí ručně na telefonu"}
   - {id: M9-A4, milestone: M9, name: "matice parity pro rozsah M9 zelená", size: M, status: hotovo, started: 2026-12-04T01:15, done: 2026-12-04T05:30, evidence: "parity.yaml: F-100 až F-105 a F-038 (travel v2) flutter i web done; metro parity report green"}
   # ---------- M10 – Rio de Janeiro (plans/M10_RIO.md)
-  - {id: M10-S1, milestone: M10, name: "balíček Rio: oblast X1, 25 památek, spoty, terén a příroda, tunely, validate", size: L, status: todo}
-  - {id: M10-S2, milestone: M10, name: "Rio v klientech: registrace, balíček, paleta stylu G (F-120)", size: M, status: todo}
+  - {id: M10-S1, milestone: M10, name: "balíček Rio: oblast X1, 25 památek, spoty, terén a příroda, tunely, validate", size: L, status: "čeká na Ol1na", started: 2026-12-07T01:20, done: 2026-12-07T02:20,
+     evidence: "balíček pack-rio-de9a6b4b9541 (8,8 MB, 9 865 uzlů, 40 722 hmot, 918 chunků, 49 spotů, tramvaj Santa Teresy, 7 tras trajektů), citypack validate rio projde; water_labels pro Atlantik, grade_passes 20 000 (0 schodů místo 179), fit conformu bez vlásenek (docs/citypack.md „Rio v číslech“); tolerance validate jen pro Rio; na Ol1novi: rozsah X1, terén kopců"}
+  - {id: M10-S2, milestone: M10, name: "Rio v klientech: registrace, balíček, paleta stylu G (F-120)", size: M, status: "čeká na Ol1na", started: 2026-12-07T01:20, done: 2026-12-07T02:50,
+     evidence: "W: PR #547 (testy výběru, balíčku, palety G, mostů, soak šesti měst; kód obecný), F: PR #548 (Palette.forCity, barvy modelů, render test v Leme, mosty), CI obou klientů zelené; macOS profile build CITY=rio naběhl bez chyb; přibalení balíčku do aplikace F čeká na portréty npc/rio (ART); test portrétů pro nové město #542, #543; na Ol1novi: telefon"}
   - {id: M10-S3, milestone: M10, name: "grafika Ria: style check G, pohlednice, textury, fotomísta, suvenýry, portréty NPC, sprity aut", size: L, status: todo}
-  - {id: M10-S4, milestone: M10, name: "místní vozidla Ria: brouk, kombi, moto-taxi (F-121)", size: M, status: todo}
-  - {id: M10-S5, milestone: M10, name: "místní minihry Ria: Futevôlei, Knoflíkový fotbal, Souboj draků (F-122 až F-124)", size: L, status: todo}
-  - {id: M10-S6, milestone: M10, name: "skity Ria a pas", size: M, status: todo}
+  - {id: M10-S4, milestone: M10, name: "místní vozidla Ria: brouk, kombi, moto-taxi (F-121)", size: M, status: "čeká na Ol1na", started: 2026-12-07T01:15, done: 2026-12-07T02:00,
+     evidence: "Tatu 1300 (mini, brouk), Jangada Lotação (van, kombi), Moto Morro (spec_mototaxi, třída micro: dvoukolka, projede sloupky zón); fiktivní, tag rio, laky stylu G, parkují; klienti beze změny kódu (CarId), parita F-121 obě done; sprity s grafikou Ria (moto-taxi jako micro bez wheel.png), do té doby procedurální kresba"}
+  - {id: M10-S5, milestone: M10, name: "místní minihry Ria: Futevôlei, Knoflíkový fotbal, Souboj draků (F-122 až F-124)", size: L, status: wip, started: 2026-12-07T01:15}
+  - {id: M10-S6, milestone: M10, name: "skity Ria a pas", size: M, status: "čeká na Ol1na", started: 2026-12-07T01:20, done: 2026-12-07T01:45,
+     evidence: "20 skitů city: rio (ulice, bar, obchod, minihry futevôlei, botão a pipa, nehoda, majitel auta), {en, cs}, místní příchuť jen místa, jídlo, pláž, doprava, favely s respektem; web dialogue 8/8, flutter npc_dialogue 10/10; texty jsou DRAFT k přečtení; pas čeká na 25 pohlednic Ria (grafika M10-S3)"}
   - {id: M10-S7, milestone: M10, name: "rádio: brazilské vtipy o Pedru Malasartesovi, namluvené na SPARKu", size: S, status: wip, started: 2026-12-07T01:25,
      evidence: "jokes.pt.yaml: 3 úvody, 10 příhod o Pedru Malasartesovi (brazilská portugalština, převyprávěné) s českými překlady; Chatterbox Multilingual MIT, SPARK úlohy 1207-283 a 1207-284, 13 klipů 0,9 MB, kontrola Whisperem large-v3-turbo (i3 přenamluven se seedem 11); klienti F a W následují"}
-  - {id: M10-S8, milestone: M10, name: "Spolu: místnost Ria, nasazení serveru", size: S, status: todo}
-  - {id: M10-S9, milestone: M10, name: "3D památky Ria (ruční modely)", size: L, status: todo}
-  - {id: M10-S10, milestone: M10, name: "strmé kopce: Santa Teresa a silnice na Corcovado bez výjimek, scénáře a ověřovací trasy", size: L, status: todo}
-  - {id: M10-A1, milestone: M10, name: "citypack validate rio projde", size: S, status: todo}
+  - {id: M10-S8, milestone: M10, name: "Spolu: místnost Ria, nasazení serveru", size: S, status: wip, started: 2026-12-07T01:20}
+  - {id: M10-S9, milestone: M10, name: "3D památky Ria (ruční modely)", size: L, status: wip, started: 2026-12-07T02:15,
+     evidence: "models.yaml: Metropolitní katedrála (komolý kužel s vitrážemi), Candelária, Městské divadlo a Lapské oblouky z částí budov OSM v Overture, kostel Glória, pevnost Copacabana; 6 modelů, 3 342 trojúhelníků, models.pb 26 kB; bod pevnosti posunut k budově pevnosti; validate projde; publikace balíčku po merge balíčku Ria"}
+  - {id: M10-S10, milestone: M10, name: "strmé kopce: Santa Teresa a silnice na Corcovado bez výjimek, scénáře a ověřovací trasy", size: L, status: "čeká na Ol1na", started: 2026-12-07T01:20, done: 2026-12-07T02:50,
+     evidence: "trasy content/bench/rio-santa-teresa, rio-corcovado, rio-dona-marta, docs/rio-hills.md (PR #546); web/test/rioHills.test.ts (PR #547): 0 vyproštění, přeskoků a pádů do vody, z klidu na nejprudším úseku (33–43 % herních) vyjede s plným plynem, v klidu nesjede; scénáře climb_33 a hold_33 v W i F; tolerance validate jen pro Rio (docs/citypack.md); na Ol1novi: jízda na telefonu"}
+  - {id: M10-A1, milestone: M10, name: "citypack validate rio projde", size: S, status: hotovo, started: 2026-12-07T01:20, done: 2026-12-07T02:20, evidence: "run/bin/citypack validate rio: validate ok (balíček de9a6b4b9541, 8,8 MB pod limitem 40 MB)"}
   - {id: M10-A2, milestone: M10, name: "60 fps v Riu na obou telefonech", size: S, status: todo}
-  - {id: M10-A3, milestone: M10, name: "přepnutí šesti měst 10× bez pádu", size: S, status: todo}
-  - {id: M10-A4, milestone: M10, name: "auto vyjede na Corcovado a do Santa Teresy bez zaseknutí", size: S, status: todo}
+  - {id: M10-A3, milestone: M10, name: "přepnutí šesti měst 10× bez pádu", size: S, status: "čeká na Ol1na", started: 2026-12-07T02:30, done: 2026-12-07T02:50, evidence: "web/test/citySoak.test.ts v CI PR #547: soak city switch 10× přes všech šest CityId (NYC → Praha → Tokio → Moskva → Istanbul → Rio) zelený; na Ol1novi: přepnutí v Cestách na telefonu"}
+  - {id: M10-A4, milestone: M10, name: "auto vyjede na Corcovado a do Santa Teresy bez zaseknutí", size: S, status: "čeká na Ol1na", started: 2026-12-07T02:00, done: 2026-12-07T02:50, evidence: "web/test/rioHills.test.ts: autopilot z Cosme Velho na horní stanici Corcovada (8,1 km, 562 m stoupání) a z Lapy do Santa Teresy bez vyproštění a přeskoku (docs/rio-hills.md); na Ol1novi: ?city=rio&route=corcovado na telefonu"}
   - {id: M10-A5, milestone: M10, name: "matice parity pro rozsah M10 zelená", size: M, status: todo}
 
   # ---------- M11 – Hongkong (plans/M11_HONGKONG.md)
-  - {id: M11-S1, milestone: M11, name: "balíček Hongkong: oblast X1, 25 památek, spoty, terén a příroda, Cross-Harbour Tunnel, Peak Road, validate", size: L, status: todo}
-  - {id: M11-S2, milestone: M11, name: "Hongkong v klientech: registrace, balíček, levostranný provoz, paleta stylu H (F-140)", size: M, status: todo}
+  - {id: M11-S1, milestone: M11, name: "balíček Hongkong: oblast X1, 25 památek, spoty, terén a příroda, Cross-Harbour Tunnel, Peak Road, validate", size: L, status: "čeká na Ol1na", started: 2026-12-07T01:20, done: 2026-12-07T02:10,
+     evidence: "PR #529 (obsah, paleta stylu H, terrain_exaggeration 1,0, tolerance validate pro Mid-Levels a Peak, low_deck_samples); balíček pack-hongkong-302e8091e99b (4,1 MB, 10 040 uzlů, 11 417 hmot, 505 chunků, 55 spotů vč. dragonboat, mahjong a xiangqi, 30 tras trajektů), citypack validate hongkong projde, všechny spoty dosažitelné ze startu přes Cross-Harbour Tunnel; na Ol1novi: rozsah X1, Peak Road a vracečka Magazine Gap Road"}
+  - {id: M11-S2, milestone: M11, name: "Hongkong v klientech: registrace, balíček, levostranný provoz, paleta stylu H (F-140)", size: M, status: "čeká na Ol1na", started: 2026-12-07T02:00, done: 2026-12-07T04:45,
+     evidence: "PR #528 (test měst bez předpokladu posledního města), #529 (CityId, bundle_cities, paleta H), #562 (test úvodní karty se sedmi městy), #564 (W: paleta H, balíček – jízda vlevo, převýšení 1,0, Cross-Harbour Tunnel, přístaviště; soak sedmi měst; L-S11 34 mostů a 40 podjezdů, známé v plánu M11), #563 (F: Palette.forCity, render test, pubspec balíček, npc, povrchy); parita F-140 done v obou; na Ol1novi: jízda vlevo, Peak, tunel, přepnutí měst v appce"}
   - {id: M11-S3, milestone: M11, name: "grafika Hongkongu: style check H, pohlednice, textury, fotomísta, suvenýry, portréty NPC, sprity aut", size: L, status: todo}
-  - {id: M11-S4, milestone: M11, name: "místní vozidla Hongkongu: červený taxík, minibus, patrová tramvaj", size: M, status: todo}
-  - {id: M11-S5, milestone: M11, name: "místní minihry Hongkongu: Mahjong, Čínské šachy, Dračí lodě", size: L, status: todo}
-  - {id: M11-S6, milestone: M11, name: "hongkongské skity a pas", size: M, status: todo}
-  - {id: M11-S7, milestone: M11, name: "rádio: čínské lidové vtipy, namluvené na SPARKu", size: S, status: todo}
-  - {id: M11-S8, milestone: M11, name: "Spolu: místnost Hongkongu, nasazení serveru", size: S, status: todo}
-  - {id: M11-S9, milestone: M11, name: "3D památky Hongkongu (ruční modely)", size: L, status: todo}
-  - {id: M11-S10, milestone: M11, name: "přístavní trajekt přes Victoria Harbour jako rychlý přesun", size: M, status: todo}
-  - {id: M11-A1, milestone: M11, name: "citypack validate hongkong projde", size: S, status: todo}
+  - {id: M11-S4, milestone: M11, name: "místní vozidla Hongkongu: červený taxík, minibus, patrová tramvaj", size: M, status: "čeká na Ol1na", started: 2026-12-07T01:30, done: 2026-12-07T05:00,
+     evidence: "PR #523: Fung 88 Cab (taxi_hk_red), Pak Hok 16 (van_hk_minibus, 16 míst), fiktivní, laky stylu H, parkují, 12 obecných aut s tagem hongkong, parita F-141 obě done; specs/trams.md v4 patrová tramvaj jako vzhled (trams.double_decker, decker_width_frac, color.trams.decker*), pravidla beze změny, #566 (W), #567 (F, i 3D pohled), parita F-142 obě done; testy web/test/tramDecker.test.ts, app/test/tram_decker_test.dart; na Ol1novi: vzhled tramvají na Des Voeux Road a auta v Hongkongu na telefonu, jména aut"}
+  - {id: M11-S5, milestone: M11, name: "místní minihry Hongkongu: Mahjong, Čínské šachy, Dračí lodě", size: L, status: wip, started: 2026-12-07T01:15,
+     evidence: "Všechny tři hry v obou klientech. Dračí lodě (F-145): specs/minigames/dragonboat.md v1, vectors/dragonboat.json, PR #516 #525 #526 #531. Mahjong (tiles, zjednodušený, 136 kamenů, 3 NPC, F-143) a Čínské šachy (board, úplná pravidla, F-144): PR #518 (spec v1), #532 (vektory 8+5), #533 (W), #534 (F), #539, #545 (timeout vektorů); chybí spoty (čekají na content/cities/hongkong/spots.yaml)"}
+  - {id: M11-S6, milestone: M11, name: "hongkongské skity a pas", size: M, status: "čeká na Ol1na", started: 2026-12-07T01:15, done: 2026-12-07T01:35,
+     evidence: "PR #520: 20 skitů city: hongkong (ulice, bar, obchod, minihry, nehoda, majitel auta), {en, cs}, místní příchuť jen místa, jídlo, doprava; web dialogue 8/8, flutter npc_dialogue 10/10; pas obecný, 25 pohlednic s balíčkem (M11-S1) a grafikou (M11-S3); texty jsou DRAFT k přečtení"}
+  - {id: M11-S7, milestone: M11, name: "rádio: čínské lidové vtipy, namluvené na SPARKu", size: S, status: wip, started: 2026-12-07T01:15,
+     evidence: "PR #530: jokes.zh.yaml (3 úvody, 10 starých čínských anekdot a bajek s českými překlady), mandarínsky (kantonsky žádný model na SPARKu); nenamluveno: SPARK úloha 1207-280, Chatterbox zh useknuté klipy, XTTS bez pypinyin, Kokoro espeak cmn Whisper 0,44–0,90; čeká na rozhodnutí Ol1na o mandarínské TTS (specs/radiotalk.md)"}
+  - {id: M11-S8, milestone: M11, name: "Spolu: místnost Hongkongu, nasazení serveru", size: S, status: "čeká na Ol1na", started: 2026-12-07T01:30, done: 2026-12-07T04:40,
+     evidence: "seznam měst serveru z metro gen (#529: coop vektory, testy serveru pro sedm měst); server na JODA aktualizován (git pull, docker compose --profile tunnel up -d --build), GET /v1/cities vrací hongkong se srazem hong_kong_park; na Ol1novi: dva telefony v Hongkongu"}
+  - {id: M11-S9, milestone: M11, name: "3D památky Hongkongu (ruční modely)", size: L, status: "čeká na Ol1na", started: 2026-12-07T04:30, done: 2026-12-07T04:50,
+     evidence: "content/cities/hongkong/models.yaml: Hodinová věž TST, přístaviště Central s hodinovou věží, Peak Tower (wok), věž s trojúhelníkovou fasádou (4 trojúhelníkové čtvrtiny podle částí OSM, stožáry), Central Plaza (jehlan a stožár), Kulturní centrum (střechy svažující se k přístavu); 6 modelů, 694 trojúhelníků, models.pb 6 kB; validate projde; balíček e9b825d3ac7f; na Ol1novi: pohled ?camera=chase u přístaviště Central a v Tsim Sha Tsui"}
+  - {id: M11-S10, milestone: M11, name: "přístavní trajekt přes Victoria Harbour jako rychlý přesun", size: M, status: "čeká na Ol1na", started: 2026-12-07T01:30, done: 2026-12-07T04:45,
+     evidence: "specs/travel.md v2 beze změny pravidel a bez kódu klientů (F-146 nepoužito): přístaviště Central, Wan Chai, Tsim Sha Tsui jako spoty kind: ferry (#529), 30 tras v ferries.pb; #564: balíček má 3 přístaviště, trasy v přístavu nesou lodě (ships.test); vektory travel v2 jsou na městě nezávislé; na Ol1novi: odemknout přístaviště a přeplout"}
+  - {id: M11-A1, milestone: M11, name: "citypack validate hongkong projde", size: S, status: hotovo, started: 2026-12-07T01:20, done: 2026-12-07T02:10, evidence: "run/bin/citypack validate hongkong: validate ok (balíček 302e8091e99b)"}
   - {id: M11-A2, milestone: M11, name: "60 fps v Hongkongu na obou telefonech, iPad 6 hratelný", size: S, status: todo}
-  - {id: M11-A3, milestone: M11, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
+  - {id: M11-A3, milestone: M11, name: "přepnutí všech měst 10× bez pádu", size: S, status: "čeká na Ol1na", started: 2026-12-07T04:00, done: 2026-12-07T04:45, evidence: "web/test/citySoak.test.ts se sedmi balíčky (NYC → … → Rio → Hongkong) 10× bez pádu a úniku těl (#564); na Ol1novi: totéž v appce na telefonu"}
   - {id: M11-A4, milestone: M11, name: "matice parity pro rozsah M11 zelená", size: M, status: todo}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:

@@ -1,0 +1,57 @@
+{
+  "id": "corcovado",
+  "city": "rio",
+  "description": "M10-S10 / M10-A4 hills: from Laranjeiras up Rua Cosme Velho, the Ladeira do Ascurra serpentines and Ladeira dos Guararapes to Silvestre, then the Estrada das Paineiras through the forest to the Paineiras junction; the Estrada do Corcovado goes on to the summit (docs/rio-hills.md).",
+  "oneway": true,
+  "start": {
+    "a": "Rua das Laranjeiras",
+    "b": "Rua Cosme Velho"
+  },
+  "legs": [
+    {
+      "via": [
+        "Rua Cosme Velho"
+      ],
+      "to": {
+        "a": "Rua Cosme Velho",
+        "b": "Ladeira do Ascurra"
+      }
+    },
+    {
+      "via": [
+        "Ladeira do Ascurra"
+      ],
+      "to": {
+        "a": "Ladeira do Ascurra",
+        "b": "Ladeira dos Guararapes"
+      }
+    },
+    {
+      "via": [
+        "Ladeira dos Guararapes"
+      ],
+      "to": {
+        "a": "Ladeira dos Guararapes",
+        "b": "Rua Almirante Alexandrino"
+      }
+    },
+    {
+      "via": [
+        "Rua Almirante Alexandrino"
+      ],
+      "to": {
+        "a": "Rua Almirante Alexandrino",
+        "b": "Estrada das Paineiras"
+      }
+    },
+    {
+      "via": [
+        "Estrada das Paineiras"
+      ],
+      "to": {
+        "a": "Estrada das Paineiras",
+        "b": "Estrada do Corcovado"
+      }
+    }
+  ]
+}

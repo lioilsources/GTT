@@ -9,6 +9,8 @@ enum CityId {
   tokyo('tokyo', "Tokio"),
   moscow('moscow', "Moskva"),
   istanbul('istanbul', "Istanbul"),
+  rio('rio', "Rio de Janeiro"),
+  hongkong('hongkong', "Hong Kong"),
   ;
 
   const CityId(this.id, this.name);
@@ -51,6 +53,7 @@ enum CarId {
   miniDot('mini_dot'),
   miniMomiji('mini_momiji'),
   miniPebble('mini_pebble'),
+  miniTatu('mini_tatu'),
   muscleBrute('muscle_brute'),
   muscleBulldog('muscle_bulldog'),
   muscleThunder('muscle_thunder'),
@@ -64,6 +67,7 @@ enum CarId {
   sedanRegent('sedan_regent'),
   sedanSokol('sedan_sokol'),
   specGrill('spec_grill'),
+  specMototaxi('spec_mototaxi'),
   specRickshaw('spec_rickshaw'),
   specTrike('spec_trike'),
   superArrow('super_arrow'),
@@ -71,12 +75,15 @@ enum CarId {
   superVento('super_vento'),
   taxiCeylan('taxi_ceylan'),
   taxiClassic('taxi_classic'),
+  taxiHkRed('taxi_hk_red'),
   taxiKumo('taxi_kumo'),
   taxiMetro('taxi_metro'),
   taxiSokol('taxi_sokol'),
   vanBox('van_box'),
   vanCourier('van_courier'),
   vanDolmus('van_dolmus'),
+  vanHkMinibus('van_hk_minibus'),
+  vanJangada('van_jangada'),
   vanKotori('van_kotori'),
   vanWander('van_wander'),
   vegaRoadster('vega_roadster'),
@@ -169,7 +176,12 @@ enum MinigameId {
   daruma('daruma'),
   kendama('kendama'),
   shogi('shogi'),
+  botao('botao'),
   dragonboat('dragonboat'),
+  mahjong('mahjong'),
+  xiangqi('xiangqi'),
+  futevolei('futevolei'),
+  pipa('pipa'),
   ;
 
   const MinigameId(this.id);
@@ -229,5 +241,10 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.daruma: MinigameMeta(id: 'daruma', engine: 'flick', targetLengthS: 180, cities: ['tokyo'], casinoLike: false),
   MinigameId.kendama: MinigameMeta(id: 'kendama', engine: 'rhythm', targetLengthS: 180, cities: ['tokyo'], casinoLike: false),
   MinigameId.shogi: MinigameMeta(id: 'shogi', engine: 'board', targetLengthS: 420, cities: ['tokyo'], casinoLike: false),
+  MinigameId.botao: MinigameMeta(id: 'botao', engine: 'flick', targetLengthS: 300, cities: ['rio'], casinoLike: false),
   MinigameId.dragonboat: MinigameMeta(id: 'dragonboat', engine: 'rhythm', targetLengthS: 180, cities: ['hongkong'], casinoLike: false),
+  MinigameId.mahjong: MinigameMeta(id: 'mahjong', engine: 'tiles', targetLengthS: 360, cities: ['hongkong'], casinoLike: false),
+  MinigameId.xiangqi: MinigameMeta(id: 'xiangqi', engine: 'board', targetLengthS: 420, cities: ['hongkong'], casinoLike: false),
+  MinigameId.futevolei: MinigameMeta(id: 'futevolei', engine: 'sport', targetLengthS: 360, cities: ['rio'], casinoLike: false),
+  MinigameId.pipa: MinigameMeta(id: 'pipa', engine: 'arcade', targetLengthS: 180, cities: ['rio'], casinoLike: false),
 };

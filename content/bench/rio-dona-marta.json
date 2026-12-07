@@ -1,0 +1,10 @@
+{
+  "id": "dona-marta",
+  "city": "rio",
+  "description": "M10-S10 hills: from Silvestre down the Estrada das Paineiras serpentines to the Dona Marta junction; the Estrada Mirante Dona Marta goes on to the lookout (docs/rio-hills.md).",
+  "oneway": true,
+  "start": {"a": "Rua Almirante Alexandrino", "b": "Estrada das Paineiras"},
+  "legs": [
+    {"via": ["Estrada das Paineiras"], "to": {"a": "Estrada das Paineiras", "b": "Estrada Mirante Dona Marta"}}
+  ]
+}

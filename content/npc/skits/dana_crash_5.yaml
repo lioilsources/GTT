@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). The player bumps Dana's car in rush hour on the Aterro do Flamengo. Light scratch, nobody hurt, her meeting in Centro waits, and the Sugarloaf keeps distracting her.
+id: dana_crash_5
+character: dana
+context: crash
+city: rio
+beats:
+  - npc:
+      en: "Rush hour on the Aterro do Flamengo, everyone crawling at walking pace, and my bumper still took the hit. Impressive aim."
+      cs: "Špička na Aterru do Flamenga, všichni se šinou krokem, a stejně to schytal můj nárazník. Pěkná muška."
+    replies:
+      flirt:
+        en: "One look at you and the brake pedal went missing."
+        cs: "Jeden pohled na tebe a brzdový pedál byl fuč."
+      joke:
+        en: "Traffic was so slow even my pedal got bored. Sorry, bumper."
+        cs: "Provoz byl tak pomalý, že se nudil i můj pedál. Promiň, nárazníku."
+      dry:
+        en: "Sorry, my fault. Is anyone hurt?"
+        cs: "Promiň, moje chyba. Nikomu se nic nestalo?"
+    reactions:
+      flirt:
+        en: "The brake pedal is under your foot. Same place as always."
+        cs: "Brzdový pedál máš pod nohou. Pořád na stejném místě."
+      joke:
+        en: "Bored pedals don't pay for paint."
+        cs: "Znuděné pedály lak nezaplatí."
+      dry:
+        en: "Nobody. Just a scratch in the paint. Good that you ask first."
+        cs: "Nikomu. Jen škrábanec na laku. Dobře, že se ptáš nejdřív na tohle."
+  - npc:
+      en: "Hazards on, both of us to the side by the park. Photos: two cars, the scratch, and that palm tree for the location. Ninety seconds."
+      cs: "Výstražná světla, oba ke krajnici u parku. Fotky: dvě auta, škrábanec a tahle palma kvůli místu. Devadesát vteřin."
+    replies:
+      flirt:
+        en: "Take one with the bay behind us. For the memories."
+        cs: "Vyfoť nás i se zátokou v pozadí. Na památku."
+      joke:
+        en: "That palm tree looks guilty. Photograph it twice."
+        cs: "Ta palma vypadá provinile. Vyfoť ji dvakrát."
+      dry:
+        en: "Fine by me. Go ahead."
+        cs: "Souhlas. Foť."
+    reactions:
+      flirt:
+        en: "Memories are free. Bumpers are not. Stand aside."
+        cs: "Vzpomínky jsou zadarmo. Nárazníky ne. Uhni."
+      joke:
+        en: "The palm tree has an alibi. It's been here longer than both of us."
+        cs: "Palma má alibi. Stojí tu déle než my dva."
+      dry:
+        en: "Good. Eighty seconds. We're ahead."
+        cs: "Dobře. Osmdesát vteřin. Jsme v předstihu."
+  - npc:
+      en: "Details now. Name, number, insurer, typed straight into my phone. And don't look at the bay while you type, it's a trap."
+      cs: "Teď údaje. Jméno, číslo, pojišťovna, rovnou do mého telefonu. A při psaní se nedívej na zátoku, to je past."
+    replies:
+      flirt:
+        en: "Hard not to look. The view right next to me is good too."
+        cs: "Těžko se nedívat. I výhled hned vedle mě je pěkný."
+      joke:
+        en: "Too late. The surname field now says Sugarloaf."
+        cs: "Pozdě. V kolonce příjmení teď stojí Cukrová homole."
+      dry:
+        en: "Done. Check it."
+        cs: "Hotovo. Zkontroluj to."
+    reactions:
+      flirt:
+        en: "The view next to you is busy. Type."
+        cs: "Výhled vedle tebe má napilno. Piš."
+      joke:
+        en: "Delete it. I'm not filing a claim against a mountain."
+        cs: "Smaž to. Škodu na horu hlásit nebudu."
+      dry:
+        en: "Correct and complete. You have no idea how rare that is."
+        cs: "Správně a kompletně. Ani nevíš, jak je to vzácné."
+  - npc:
+      en: "Meeting in Centro in twenty-five minutes. And ten seconds of staring at the Sugarloaf. Never happens to me. The light on the cable cars... no. Focus."
+      cs: "Porada v Centru za pětadvacet minut. A já deset vteřin zírám na Cukrovou homoli. To se mi nestává. To světlo na lanovce... ne. Soustředit se."
+    replies:
+      flirt:
+        en: "Stare a bit longer. I'll keep you company."
+        cs: "Klidně koukej dál. Dělám ti společnost."
+      joke:
+        en: "The mountain bumped into your schedule too."
+        cs: "Hora ti taky narazila do diáře."
+      dry:
+        en: "Twenty-five minutes is enough. Go."
+        cs: "Pětadvacet minut stačí. Jeď."
+    reactions:
+      flirt:
+        en: "Company noted. Staring time is over."
+        cs: "Společnost beru na vědomí. Čas na zírání skončil."
+      joke:
+        en: "Twice in one morning. I should file two claims."
+        cs: "Dvakrát za jedno ráno. Měla bych hlásit dvě nehody."
+      dry:
+        en: "It is, if the Aterro behaves. Thank you."
+        cs: "Stačí, když se Aterro bude chovat slušně. Díky."
+  - npc:
+      en: "Photos saved, details exchanged, the insurer will call you. Next time keep your eyes on the road, not on my bumper. Or the bay."
+      cs: "Fotky uložené, údaje vyměněné, pojišťovna se ti ozve. Příště koukej na silnici, ne na můj nárazník. Ani na zátoku."
+    replies:
+      flirt:
+        en: "I'll look at you instead. From a safe distance."
+        cs: "Budu se dívat na tebe. Z bezpečné vzdálenosti."
+      joke:
+        en: "Road, not bumper, not bay. I'll write it on the dashboard."
+        cs: "Silnice, ne nárazník, ne zátoka. Napíšu si to na palubní desku."
+      dry:
+        en: "Understood. Good luck with the meeting."
+        cs: "Rozumím. Hodně štěstí na poradě."
+    reactions:
+      flirt:
+        en: "Safe distance. Two car lengths. Goodbye."
+        cs: "Bezpečná vzdálenost. Dvě délky auta. Na shledanou."
+      joke:
+        en: "Laminate it. Bye."
+        cs: "Zalaminuj si to. Ahoj."
+      dry:
+        en: "Thanks. I'll make it with four minutes to spare. Goodbye."
+        cs: "Díky. Stihnu to se čtyřmi minutami rezervy. Na shledanou."

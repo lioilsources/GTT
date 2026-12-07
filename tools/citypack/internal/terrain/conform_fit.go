@@ -19,6 +19,12 @@ type fitSample struct {
 // roads at speed).
 const alleyFitWeight = 0.25
 
+// fitSpreadCells: a cell whose samples ask for heights further apart than this many grid steps is
+// left alone. One edge can pass a cell twice at different heights (a hairpin of a serpentine or
+// the turning loop on the Corcovado summit, Rio): no bilinear cell holds both, and the projection
+// over the conflicting samples drifts far from either (87 m there).
+const fitSpreadCells = 0.5
+
 // fitRoads corrects the grid nodes under the road strips so that bilinear sampling on a strip
 // reads the road profile (Kaczmarz projection over samples every FitStepM along and across).
 // It uses only cells whose four nodes the sample's edge owns (conform's pick), so it removes the
@@ -70,6 +76,23 @@ func fitRoads(out *Raster, roads []Road, owner []int, p ConformParams) {
 			}
 		}
 	}
+	lo, hi := map[int]float64{}, map[int]float64{}
+	for _, s := range smp {
+		c := s.k[0]
+		if v, ok := lo[c]; !ok || s.z < v {
+			lo[c] = s.z
+		}
+		if v, ok := hi[c]; !ok || s.z > v {
+			hi[c] = s.z
+		}
+	}
+	kept := smp[:0]
+	for _, s := range smp {
+		if hi[s.k[0]]-lo[s.k[0]] <= fitSpreadCells*out.Step {
+			kept = append(kept, s)
+		}
+	}
+	smp = kept
 	for pass := 0; pass < p.FitPasses; pass++ {
 		for _, s := range smp {
 			e, n2 := -s.z, 0.0

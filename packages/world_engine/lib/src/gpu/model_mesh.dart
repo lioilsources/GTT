@@ -52,6 +52,13 @@ List<ui.Color> modelRoleColors(String cityId, {required bool night}) {
       Tokens.colorCityIstanbulModelGlass,
       Tokens.colorCityIstanbulModelGold,
     ),
+    'rio' => (
+      Tokens.colorCityRioModelWall,
+      Tokens.colorCityRioModelCopper,
+      Tokens.colorCityRioModelStone,
+      Tokens.colorCityRioModelGlass,
+      Tokens.colorCityRioModelGold,
+    ),
     _ => (null, null, null, null, null),
   };
   return [

@@ -1,0 +1,116 @@
+# Landmark models (specs/models.md v7 "Ruční modely", plans/M11_HONGKONG.md bod 10).
+# No open official 3-D city model of Hong Kong with a checked licence, so the landmarks are
+# hand-built from parametric low-poly shapes (`source: manual`) like Moscow and Istanbul. Positions,
+# footprints and heights follow the OSM buildings and building parts that Overture carries (ODbL,
+# NOTICE); the rest after public dimensions. No third-party 3-D models, no signs, letters, logos
+# or flags (R10, X7): the triangle tower is drawn by its geometry only.
+#
+# Colours (design/tokens.json color.city.hongkong.model<Role>, by day): wall = pale plaster and
+# render, stone = light granite, copper = green glazed roofs and domes, gold = the champagne glass
+# of the plaza tower, glass = blue-grey curtain wall; `roof` (red brick and salmon tile) is the
+# shared role colour.
+source: manual
+models:
+  clock_tower:
+    # Former Kowloon-Canton Railway clock tower (1915), Tsim Sha Tsui: a red-brick square shaft
+    # (Overture footprint, 7 m) with granite bands, the clock stage, an octagonal cupola with
+    # its small dome and the lightning mast to 44 m.
+    manual:
+      origin: [114.16950, 22.29350]
+      parts:
+        - id: clock_tower
+          shapes:
+            - {kind: prism, at: [3.9, 10.2], size: [7.0, 7.0], rot: -40.4, h: 4, walls: stone, roof: stone}
+            - {kind: prism, at: [3.9, 10.2], size: [6.6, 6.6], rot: -40.4, z: 4, h: 25, walls: roof, roof: stone}
+            - {kind: prism, at: [3.9, 10.2], size: [7.4, 7.4], rot: -40.4, z: 29, h: 1.5, walls: stone, roof: stone}
+            - {kind: prism, at: [3.9, 10.2], size: [6.6, 6.6], rot: -40.4, z: 30.5, h: 5.5, walls: roof, roof: stone}
+            - {kind: prism, at: [3.9, 10.2], size: [7.2, 7.2], rot: -40.4, z: 36, h: 1.0, walls: stone, roof: stone}
+            - {kind: prism, at: [3.9, 10.2], sides: 8, r: 2.6, rot: 4.6, z: 37, h: 2.5, walls: stone, roof: stone}
+            - {kind: lathe, at: [3.9, 10.2], sides: 8, r: 2.6, rot: 4.6, z: 39.5, h: 2.0, profile: dome, roof: copper}
+            - {kind: prism, at: [3.9, 10.2], sides: 4, r: 0.8, z: 41.5, h: 2.5, walls: stone, roof: stone}
+  central_ferry_pier:
+    # Central ferry pier (2006, pier 7): a three-storey Edwardian-style pier hall on its Overture
+    # footprint (71 x 27 m) with a pitched roof, a cross gable over the middle and one over the
+    # landward end, and the clock tower with its small dome where the pier meets the terminal.
+    manual:
+      origin: [114.16110, 22.28700]
+      parts:
+        - id: pier
+          shapes:
+            - {kind: prism, from: f6306cc4-3889-366d-b9dc-21d14a227a02, simplify: 0.3, h: 10, walls: wall, roof: slate}
+            - {kind: gable, at: [12.0, 11.2], size: [71.3, 27.0], rot: 67.6, z: 10, h: 0.5, ridge: 3.5, walls: wall, roof: slate}
+            - {kind: gable, at: [10.8, 8.2], size: [28.0, 6.5], rot: 157.6, z: 10, h: 0.5, ridge: 4.5, walls: wall, roof: slate}
+            - {kind: prism, from: 89a3015d-f563-3745-8ad2-4ce7fb56a9f6, simplify: 0.3, h: 10, walls: wall, roof: slate}
+            - {kind: gable, at: [-2.8, -24.7], size: [26.5, 6.0], rot: 157.6, z: 10, h: 0.5, ridge: 4.5, walls: wall, roof: slate}
+        - id: clock
+          shapes:
+            - {kind: prism, from: b7949def-e90c-3c3a-90e0-4535b3e65ac9, h: 14, walls: wall, roof: slate}
+            - {kind: prism, from: 9fa8f0eb-5d32-327b-9ec7-ab6543f18d68, z: 14, h: 7, walls: wall, roof: stone}
+            - {kind: lathe, from: 114d62e2-dee5-3bbb-90d6-4b80f1ce8db4, z: 21, h: 3, profile: dome, roof: copper}
+  victoria_peak:
+    # Peak Tower (1997) on the Peak: a block on the slope carrying the wok-shaped top, a bowl that
+    # widens upwards over the Overture footprint (69 x 29 m) with both long ends turned up.
+    manual:
+      origin: [114.14980, 22.27120]
+      parts:
+        - id: peak_tower
+          shapes:
+            - {kind: prism, at: [19.2, 6.1], size: [46.0, 22.0], rot: -5.4, h: 16, walls: wall, roof: stone}
+            - {kind: lathe, at: [19.2, 6.1], size: [68.6, 28.6], rot: -5.4, z: 16, h: 12, prof: [[0.62, 0], [0.8, 0.3], [0.94, 0.65], [1.0, 1]], roof: stone}
+            - {kind: lathe, at: [47.0, 3.5], size: [12.0, 24.0], rot: -5.4, z: 27, h: 6, prof: [[0.8, 0], [1.0, 1]], roof: stone}
+            - {kind: lathe, at: [-8.7, 8.7], size: [12.0, 24.0], rot: -5.4, z: 27, h: 6, prof: [[0.8, 0], [1.0, 1]], roof: stone}
+  triangle_tower:
+    # Tower with the triangular facade (1990, 367 m): a granite base under a 52 m square shaft cut
+    # into four triangular quarters along its diagonals (Overture parts), ending at 110, 160, 210
+    # and 310 m in sloping glass tops, and the two masts. Geometry only, no logo or name.
+    manual:
+      origin: [114.16170, 22.27930]
+      parts:
+        - id: triangle_tower
+          shapes:
+            - {kind: prism, from: 137579ca-1a6a-4fce-b1e2-913ac9088217, h: 12, walls: wall, roof: stone}
+            - {kind: prism, from: 0362a396-72fe-3dcc-bda1-af487b7ff0e8, z: 12, h: 74, walls: glass, roof: glass}
+            - {kind: pyramid, from: 0362a396-72fe-3dcc-bda1-af487b7ff0e8, z: 86, h: 24, roof: glass}
+            - {kind: prism, from: 2a921bbc-14e9-32a9-8afb-238039eaf252, z: 12, h: 124, walls: glass, roof: glass}
+            - {kind: pyramid, from: 2a921bbc-14e9-32a9-8afb-238039eaf252, z: 136, h: 24, roof: glass}
+            - {kind: prism, from: 2b7e65a3-5a69-32ba-9e86-41d857c5e178, z: 12, h: 174, walls: glass, roof: glass}
+            - {kind: pyramid, from: 2b7e65a3-5a69-32ba-9e86-41d857c5e178, z: 186, h: 24, roof: glass}
+            - {kind: prism, from: ab2777f5-792a-38f5-a159-7666e3e6d4c2, z: 12, h: 274, walls: glass, roof: glass}
+            - {kind: pyramid, from: ab2777f5-792a-38f5-a159-7666e3e6d4c2, z: 286, h: 24, roof: glass}
+            - {kind: prism, at: [-11.0, -19.1], sides: 6, r: 1.0, z: 290, h: 77.5, walls: stone, roof: stone}
+            - {kind: prism, at: [-21.4, -16.1], sides: 6, r: 1.0, z: 290, h: 77.5, walls: stone, roof: stone}
+  central_plaza:
+    # Central Plaza (1992, 374 m), Wan Chai: the chamfered triangular shaft in champagne glass to
+    # 268 m (Overture parts), two setbacks, the glass pyramid to 310 m and the mast.
+    manual:
+      origin: [114.17350, 22.28010]
+      parts:
+        - id: central_plaza
+          shapes:
+            - {kind: prism, from: 3519c60a-7884-390b-9b67-faa3a09bae2d, simplify: 0.3, h: 268, walls: gold, roof: glass}
+            - {kind: prism, from: 413ba471-785a-39ca-ac95-d20b46b9c6ce, simplify: 0.3, z: 268, h: 7, walls: glass, roof: glass}
+            - {kind: prism, from: ba31e1ac-2fd9-35a4-9ed5-3a4a5f536f89, z: 275, h: 7, walls: gold, roof: glass}
+            - {kind: pyramid, from: 14c6c955-e296-3697-9db3-440a15a0988a, z: 282, h: 28, roof: glass}
+            - {kind: prism, at: [14.7, -15.2], sides: 6, r: 1.0, z: 300, h: 74, walls: stone, roof: stone}
+  cultural_centre:
+    # Cultural Centre (1989), Tsim Sha Tsui: the windowless podium on the Overture footprint and
+    # the two halls whose roofs curve down from the stage towers, westwards and towards the
+    # harbour. Each roof segment is a gable across the hall whose landward half stays inside the
+    # higher segment, so the visible halves form one concave slope.
+    manual:
+      origin: [114.17000, 22.29390]
+      parts:
+        - id: cultural_centre
+          shapes:
+            - {kind: lathe, from: d76e1ed5-d839-426b-a51e-d83c7bb2f4c9, simplify: 0.5, h: 10, prof: [[1, 0], [1, 1]], roof: roof}
+            # West hall: stage tower, roof falling to the west.
+            - {kind: lathe, at: [20.0, 14.0], size: [20.0, 26.0], h: 32, prof: [[1, 0], [1, 1]], roof: roof}
+            - {kind: gable, at: [10.0, 14.0], size: [36.0, 25.4], across: true, h: 23, ridge: 9, walls: roof, roof: roof}
+            - {kind: gable, at: [-8.0, 14.0], size: [36.0, 24.8], across: true, h: 17, ridge: 6, walls: roof, roof: roof}
+            - {kind: gable, at: [-26.0, 14.0], size: [36.0, 24.2], across: true, h: 13, ridge: 4, walls: roof, roof: roof}
+            # East hall: stage tower, roof falling to the harbour (south).
+            - {kind: lathe, at: [65.5, 5.0], size: [32.0, 20.0], rot: 4.6, h: 36, prof: [[1, 0], [1, 1]], roof: roof}
+            - {kind: gable, at: [66.3, -5.0], size: [31.4, 36.0], rot: 4.6, across: true, h: 26, ridge: 10, walls: roof, roof: roof}
+            - {kind: gable, at: [67.7, -22.9], size: [30.8, 36.0], rot: 4.6, across: true, h: 19, ridge: 7, walls: roof, roof: roof}
+            - {kind: gable, at: [69.2, -40.9], size: [30.2, 36.0], rot: 4.6, across: true, h: 14, ridge: 5, walls: roof, roof: roof}
+            - {kind: gable, at: [70.6, -58.8], size: [29.6, 36.0], rot: 4.6, across: true, h: 11, ridge: 3, walls: roof, roof: roof}

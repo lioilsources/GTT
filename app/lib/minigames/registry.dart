@@ -7,12 +7,17 @@ import 'package:mg_ctyri/mg_ctyri.dart';
 import 'package:mg_dama/mg_dama.dart';
 import 'package:mg_desetitisic/mg_desetitisic.dart';
 import 'package:mg_dondurma/mg_dondurma.dart';
+import 'package:mg_futevolei/mg_futevolei.dart';
 import 'package:mg_doubledutch/mg_doubledutch.dart';
 import 'package:mg_durak/mg_durak.dart';
 import 'package:mg_okey/mg_okey.dart';
 import 'package:mg_daruma/mg_daruma.dart';
+import 'package:mg_dragonboat/mg_dragonboat.dart';
 import 'package:mg_kendama/mg_kendama.dart';
 import 'package:mg_shogi/mg_shogi.dart';
+import 'package:mg_botao/mg_botao.dart';
+import 'package:mg_mahjong/mg_mahjong.dart';
+import 'package:mg_xiangqi/mg_xiangqi.dart';
 import 'package:mg_gorodki/mg_gorodki.dart';
 import 'package:mg_sachy/mg_sachy.dart';
 import 'package:mg_had/mg_had.dart';
@@ -28,6 +33,7 @@ import 'package:mg_minigolf/mg_minigolf.dart';
 import 'package:mg_mlyn/mg_mlyn.dart';
 import 'package:mg_nohejbal/mg_nohejbal.dart';
 import 'package:mg_oko/mg_oko.dart';
+import 'package:mg_pipa/mg_pipa.dart';
 import 'package:mg_piskvorky/mg_piskvorky.dart';
 import 'package:mg_posuvne/mg_posuvne.dart';
 import 'package:mg_prase/mg_prase.dart';
@@ -96,4 +102,13 @@ const Map<MinigameId, Minigame> minigames = {
   MinigameId.daruma: DarumaGame(),
   MinigameId.kendama: KendamaGame(),
   MinigameId.shogi: ShogiGame(),
+  // Rio local game (specs/minigames/botao.md).
+  MinigameId.botao: BotaoGame(),
+  // Hong Kong local games (specs/minigames/dragonboat.md, mahjong.md, xiangqi.md).
+  MinigameId.dragonboat: DragonboatGame(),
+  MinigameId.mahjong: MahjongGame(),
+  MinigameId.xiangqi: XiangqiGame(),
+  // Rio local games (specs/minigames/futevolei.md, pipa.md).
+  MinigameId.futevolei: FutevoleiGame(),
+  MinigameId.pipa: PipaGame(),
 };

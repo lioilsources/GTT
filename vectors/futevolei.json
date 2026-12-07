@@ -1,0 +1,3168 @@
+{
+ "module": "futevolei",
+ "specVersion": 1,
+ "$comment": "M10-S5 Rio: futevôlei (specs/minigames/futevolei.md v1). Whole games; player aims written out, rival moves as {by: ai, level} decided by aiAction. States recorded by the lead client (web).",
+ "cases": [
+  {
+   "name": "corners-level-1",
+   "config": {
+    "halfWidth": 450,
+    "depth": 900,
+    "winPoints": 12,
+    "winBy": 2,
+    "maxPoints": 15,
+    "scatter": [
+     40,
+     55,
+     70,
+     85,
+     100
+    ],
+    "serveExtra": 40,
+    "aiScatter": [
+     160,
+     130,
+     100,
+     80,
+     60
+    ],
+    "aiReach": [
+     420,
+     450,
+     480,
+     510,
+     540
+    ],
+    "playerReach": 520,
+    "reachMin": 260,
+    "sandDrag": 20,
+    "recover": 50,
+    "aiRecover": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "aiMargin": [
+     220,
+     180,
+     140,
+     110,
+     80
+    ],
+    "aiSmart": [
+     10,
+     25,
+     40,
+     60,
+     80
+    ],
+    "starMargins": [
+     6,
+     3,
+     1
+    ]
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "x": -330,
+      "y": 120,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 1,
+      "px": 0,
+      "py": 450,
+      "ax": -260,
+      "ay": 140,
+      "lastShot": {
+       "by": "player",
+       "x": -260,
+       "y": 140,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 201886211
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 2,
+      "px": 334,
+      "py": 556,
+      "ax": -260,
+      "ay": 140,
+      "lastShot": {
+       "by": "ai",
+       "x": 334,
+       "y": 556,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1909268553
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 330,
+      "y": 780,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": 321,
+       "y": 771,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 482289907
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 330,
+      "y": 120,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 2,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": 327,
+       "y": 98,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 1249279236
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -330,
+      "y": 780,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 3,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": -304,
+       "y": 778,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 4283800655
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 0,
+      "y": 450,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 3,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 1,
+      "px": 0,
+      "py": 450,
+      "ax": -25,
+      "ay": 390,
+      "lastShot": {
+       "by": "player",
+       "x": -25,
+       "y": 390,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2792598794
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "playerPts": 3,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 2,
+      "px": -356,
+      "py": 290,
+      "ax": -25,
+      "ay": 390,
+      "lastShot": {
+       "by": "ai",
+       "x": -356,
+       "y": 290,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 3100882058
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -330,
+      "y": 120,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 4,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": -326,
+       "y": 116,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 1140391503
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 330,
+      "y": 780,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 5,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": 306,
+       "y": 841,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 2507753207
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 330,
+      "y": 120,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 6,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": 319,
+       "y": 66,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 3477245826
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -330,
+      "y": 780,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 7,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": -311,
+       "y": 790,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 1764440145
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 0,
+      "y": 450,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 7,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 1,
+      "px": 0,
+      "py": 450,
+      "ax": -49,
+      "ay": 484,
+      "lastShot": {
+       "by": "player",
+       "x": -49,
+       "y": 484,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 155008982
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "playerPts": 7,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 2,
+      "px": 134,
+      "py": 104,
+      "ax": -49,
+      "ay": 484,
+      "lastShot": {
+       "by": "ai",
+       "x": 134,
+       "y": 104,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 535941965
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -330,
+      "y": 120,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 8,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": -346,
+       "y": 96,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 2293203409
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 330,
+      "y": 780,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 9,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": 370,
+       "y": 716,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 1356478951
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 330,
+      "y": 120,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 9,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 1,
+      "px": 0,
+      "py": 450,
+      "ax": 286,
+      "ay": 171,
+      "lastShot": {
+       "by": "player",
+       "x": 286,
+       "y": 171,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1558948963
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "playerPts": 9,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 2,
+      "px": -73,
+      "py": 637,
+      "ax": 286,
+      "ay": 171,
+      "lastShot": {
+       "by": "ai",
+       "x": -73,
+       "y": 637,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 622266963
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -330,
+      "y": 780,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 10,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": -339,
+       "y": 770,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 805292958
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 0,
+      "y": 450,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 10,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 1,
+      "px": 0,
+      "py": 450,
+      "ax": -65,
+      "ay": 373,
+      "lastShot": {
+       "by": "player",
+       "x": -65,
+       "y": 373,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 118784837
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "playerPts": 10,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 2,
+      "px": -109,
+      "py": 835,
+      "ax": -65,
+      "ay": 373,
+      "lastShot": {
+       "by": "ai",
+       "x": -109,
+       "y": 835,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2521149402
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -330,
+      "y": 120,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 11,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": -310,
+       "y": 98,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 83970207
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 330,
+      "y": 780,
+      "level": 1
+     },
+     "state": {
+      "playerPts": 12,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": 275,
+       "y": 855,
+       "in": true,
+       "reached": false
+      },
+      "over": true,
+      "rng": 2050628497
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 12,
+    "playerPts": 12,
+    "aiPts": 0
+   }
+  },
+  {
+   "name": "centre-level-3",
+   "config": {
+    "halfWidth": 450,
+    "depth": 900,
+    "winPoints": 12,
+    "winBy": 2,
+    "maxPoints": 15,
+    "scatter": [
+     40,
+     55,
+     70,
+     85,
+     100
+    ],
+    "serveExtra": 40,
+    "aiScatter": [
+     160,
+     130,
+     100,
+     80,
+     60
+    ],
+    "aiReach": [
+     420,
+     450,
+     480,
+     510,
+     540
+    ],
+    "playerReach": 520,
+    "reachMin": 260,
+    "sandDrag": 20,
+    "recover": 50,
+    "aiRecover": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "aiMargin": [
+     220,
+     180,
+     140,
+     110,
+     80
+    ],
+    "aiSmart": [
+     10,
+     25,
+     40,
+     60,
+     80
+    ],
+    "starMargins": [
+     6,
+     3,
+     1
+    ]
+   },
+   "seed": 11,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "x": 0,
+      "y": 450,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 1,
+      "px": 0,
+      "py": 450,
+      "ax": -48,
+      "ay": 370,
+      "lastShot": {
+       "by": "player",
+       "x": -48,
+       "y": 370,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 738900491
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 2,
+      "px": 303,
+      "py": 790,
+      "ax": -48,
+      "ay": 370,
+      "lastShot": {
+       "by": "ai",
+       "x": 303,
+       "y": 790,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 4281327667
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 40,
+      "y": 420,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 3,
+      "px": 303,
+      "py": 790,
+      "ax": 31,
+      "ay": 449,
+      "lastShot": {
+       "by": "player",
+       "x": 31,
+       "y": 449,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1184816895
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 4,
+      "px": 241,
+      "py": 193,
+      "ax": 31,
+      "ay": 449,
+      "lastShot": {
+       "by": "ai",
+       "x": 241,
+       "y": 193,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2567315667
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -60,
+      "y": 500,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 5,
+      "px": 241,
+      "py": 193,
+      "ax": -15,
+      "ay": 482,
+      "lastShot": {
+       "by": "player",
+       "x": -15,
+       "y": 482,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2413985194
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 6,
+      "px": 359,
+      "py": 235,
+      "ax": -15,
+      "ay": 482,
+      "lastShot": {
+       "by": "ai",
+       "x": 359,
+       "y": 235,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 3054772869
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 0,
+      "y": 450,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 7,
+      "px": 359,
+      "py": 235,
+      "ax": 16,
+      "ay": 413,
+      "lastShot": {
+       "by": "player",
+       "x": 16,
+       "y": 413,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1624692696
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 1,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -344,
+       "y": 785,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 3663273968
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 1,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": -335,
+      "py": 147,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -335,
+       "y": 147,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 432341970
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 40,
+      "y": 420,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 1,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 2,
+      "px": -335,
+      "py": 147,
+      "ax": 85,
+      "ay": 425,
+      "lastShot": {
+       "by": "player",
+       "x": 85,
+       "y": 425,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 547593033
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 2,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -378,
+       "y": 817,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 2111216722
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 2,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": -318,
+      "py": 265,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -318,
+       "y": 265,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 4078109429
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -60,
+      "y": 500,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 2,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 2,
+      "px": -318,
+      "py": 265,
+      "ax": -117,
+      "ay": 465,
+      "lastShot": {
+       "by": "player",
+       "x": -117,
+       "y": 465,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2953060184
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 3,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": 272,
+       "y": 690,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 950748924
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 4,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": 335,
+       "y": 44,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 2098235474
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 4,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": -213,
+      "py": 208,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -213,
+       "y": 208,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2007816582
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 0,
+      "y": 450,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 4,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 2,
+      "px": -213,
+      "py": 208,
+      "ax": -14,
+      "ay": 518,
+      "lastShot": {
+       "by": "player",
+       "x": -14,
+       "y": 518,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 4108236204
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 4,
+      "turn": "player",
+      "server": "ai",
+      "rally": 3,
+      "px": -315,
+      "py": 169,
+      "ax": -14,
+      "ay": 518,
+      "lastShot": {
+       "by": "ai",
+       "x": -315,
+       "y": 169,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2799940581
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 40,
+      "y": 420,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 4,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 4,
+      "px": -315,
+      "py": 169,
+      "ax": 84,
+      "ay": 410,
+      "lastShot": {
+       "by": "player",
+       "x": 84,
+       "y": 410,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2533939260
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 4,
+      "turn": "player",
+      "server": "ai",
+      "rally": 5,
+      "px": -381,
+      "py": 675,
+      "ax": 84,
+      "ay": 410,
+      "lastShot": {
+       "by": "ai",
+       "x": -381,
+       "y": 675,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1312404792
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -60,
+      "y": 500,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 4,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 6,
+      "px": -381,
+      "py": 675,
+      "ax": -100,
+      "ay": 563,
+      "lastShot": {
+       "by": "player",
+       "x": -100,
+       "y": 563,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1746665833
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 5,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": 345,
+       "y": 59,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 3208900297
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 5,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": 240,
+      "py": 103,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": 240,
+       "y": 103,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1070833779
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 0,
+      "y": 450,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 5,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 2,
+      "px": 240,
+      "py": 103,
+      "ax": -27,
+      "ay": 492,
+      "lastShot": {
+       "by": "player",
+       "x": -27,
+       "y": 492,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1316591278
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 5,
+      "turn": "player",
+      "server": "ai",
+      "rally": 3,
+      "px": 210,
+      "py": 210,
+      "ax": -27,
+      "ay": 492,
+      "lastShot": {
+       "by": "ai",
+       "x": 210,
+       "y": 210,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1008506615
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 40,
+      "y": 420,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 5,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 4,
+      "px": 210,
+      "py": 210,
+      "ax": 48,
+      "ay": 472,
+      "lastShot": {
+       "by": "player",
+       "x": 48,
+       "y": 472,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 696102176
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 6,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -345,
+       "y": 709,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 1630954450
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 6,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": -321,
+      "py": 763,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -321,
+       "y": 763,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2821910890
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -60,
+      "y": 500,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 6,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 2,
+      "px": -321,
+      "py": 763,
+      "ax": -17,
+      "ay": 545,
+      "lastShot": {
+       "by": "player",
+       "x": -17,
+       "y": 545,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1123344154
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 7,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": 328,
+       "y": 228,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 2955366302
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 7,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": 194,
+      "py": 784,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": 194,
+       "y": 784,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 623927787
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 0,
+      "y": 450,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 7,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 2,
+      "px": 194,
+      "py": 784,
+      "ax": -26,
+      "ay": 384,
+      "lastShot": {
+       "by": "player",
+       "x": -26,
+       "y": 384,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 159024598
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 7,
+      "turn": "player",
+      "server": "ai",
+      "rally": 3,
+      "px": 303,
+      "py": 797,
+      "ax": -26,
+      "ay": 384,
+      "lastShot": {
+       "by": "ai",
+       "x": 303,
+       "y": 797,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 3461256719
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 40,
+      "y": 420,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 7,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 4,
+      "px": 303,
+      "py": 797,
+      "ax": 101,
+      "ay": 485,
+      "lastShot": {
+       "by": "player",
+       "x": 101,
+       "y": 485,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 3933154668
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 8,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -352,
+       "y": 238,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 381269460
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 9,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -449,
+       "y": 807,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 2728624273
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 9,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": -419,
+      "py": 160,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -419,
+       "y": 160,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 3357944259
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -60,
+      "y": 500,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 9,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 2,
+      "px": -419,
+      "py": 160,
+      "ax": -118,
+      "ay": 430,
+      "lastShot": {
+       "by": "player",
+       "x": -118,
+       "y": 430,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 466580139
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 10,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": 296,
+       "y": 814,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 3795698023
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 10,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": 247,
+      "py": 220,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": 247,
+       "y": 220,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 137221231
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 0,
+      "y": 450,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 10,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 2,
+      "px": 247,
+      "py": 220,
+      "ax": 26,
+      "ay": 425,
+      "lastShot": {
+       "by": "player",
+       "x": 26,
+       "y": 425,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2704712100
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 11,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -313,
+       "y": 664,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 2894461309
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 11,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": -177,
+      "py": 203,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -177,
+       "y": 203,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2767921858
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 40,
+      "y": 420,
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 11,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 2,
+      "px": -177,
+      "py": 203,
+      "ax": 46,
+      "ay": 453,
+      "lastShot": {
+       "by": "player",
+       "x": 46,
+       "y": 453,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1701878845
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 12,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": 393,
+       "y": 193,
+       "in": true,
+       "reached": false
+      },
+      "over": true,
+      "rng": 3909594069
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 0,
+    "playerPts": 0,
+    "aiPts": 12
+   }
+  },
+  {
+   "name": "wild-level-5",
+   "config": {
+    "halfWidth": 450,
+    "depth": 900,
+    "winPoints": 12,
+    "winBy": 2,
+    "maxPoints": 15,
+    "scatter": [
+     40,
+     55,
+     70,
+     85,
+     100
+    ],
+    "serveExtra": 40,
+    "aiScatter": [
+     160,
+     130,
+     100,
+     80,
+     60
+    ],
+    "aiReach": [
+     420,
+     450,
+     480,
+     510,
+     540
+    ],
+    "playerReach": 520,
+    "reachMin": 260,
+    "sandDrag": 20,
+    "recover": 50,
+    "aiRecover": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "aiMargin": [
+     220,
+     180,
+     140,
+     110,
+     80
+    ],
+    "aiSmart": [
+     10,
+     25,
+     40,
+     60,
+     80
+    ],
+    "starMargins": [
+     6,
+     3,
+     1
+    ]
+   },
+   "seed": 29,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "x": -520,
+      "y": 300,
+      "level": 5
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 1,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": -454,
+       "y": 381,
+       "in": false,
+       "reached": false
+      },
+      "over": false,
+      "rng": 1955555934
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 2,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -343,
+       "y": 54,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 1216590563
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 3,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -370,
+       "y": 38,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 2119877311
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 3,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -470,
+       "y": 145,
+       "in": false,
+       "reached": false
+      },
+      "over": false,
+      "rng": 1752482181
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 300,
+      "y": 950,
+      "level": 5
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 4,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": 393,
+       "y": 927,
+       "in": false,
+       "reached": false
+      },
+      "over": false,
+      "rng": 2962734576
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 5,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -440,
+       "y": 155,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 3767696935
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 5,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": -301,
+      "py": 28,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -301,
+       "y": 28,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 3947531307
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 0,
+      "y": -40,
+      "level": 5
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 6,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": 18,
+       "y": -115,
+       "in": false,
+       "reached": false
+      },
+      "over": false,
+      "rng": 3559811932
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 7,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -401,
+       "y": 1,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 1294268769
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 8,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -439,
+       "y": 142,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 3561090630
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 9,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": 432,
+       "y": 61,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 2797257183
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 9,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": -361,
+      "py": 141,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -361,
+       "y": 141,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2679049565
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 380,
+      "y": 860,
+      "level": 5
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 10,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": 419,
+       "y": 937,
+       "in": false,
+       "reached": false
+      },
+      "over": false,
+      "rng": 3514853007
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 11,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -357,
+       "y": 9,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 3027979805
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 12,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -446,
+       "y": 27,
+       "in": true,
+       "reached": false
+      },
+      "over": true,
+      "rng": 1327760219
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 1,
+    "playerPts": 1,
+    "aiPts": 12
+   }
+  },
+  {
+   "name": "short-game-level-2",
+   "config": {
+    "halfWidth": 450,
+    "depth": 900,
+    "winPoints": 4,
+    "winBy": 2,
+    "maxPoints": 6,
+    "scatter": [
+     40,
+     55,
+     70,
+     85,
+     100
+    ],
+    "serveExtra": 40,
+    "aiScatter": [
+     160,
+     130,
+     100,
+     80,
+     60
+    ],
+    "aiReach": [
+     420,
+     450,
+     480,
+     510,
+     540
+    ],
+    "playerReach": 520,
+    "reachMin": 260,
+    "sandDrag": 20,
+    "recover": 50,
+    "aiRecover": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "aiMargin": [
+     220,
+     180,
+     140,
+     110,
+     80
+    ],
+    "aiSmart": [
+     10,
+     25,
+     40,
+     60,
+     80
+    ],
+    "starMargins": [
+     6,
+     3,
+     1
+    ]
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "x": -200,
+      "y": 700,
+      "level": 2
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 1,
+      "px": 0,
+      "py": 450,
+      "ax": -140,
+      "ay": 790,
+      "lastShot": {
+       "by": "player",
+       "x": -140,
+       "y": 790,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 470389255
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 2,
+      "px": 297,
+      "py": 764,
+      "ax": -140,
+      "ay": 790,
+      "lastShot": {
+       "by": "ai",
+       "x": 297,
+       "y": 764,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 3069989445
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 250,
+      "y": 200,
+      "level": 2
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": 262,
+       "y": 223,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 2098155156
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -200,
+      "y": 700,
+      "level": 2
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 1,
+      "px": 0,
+      "py": 450,
+      "ax": -162,
+      "ay": 783,
+      "lastShot": {
+       "by": "player",
+       "x": -162,
+       "y": 783,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 794540887
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "playerPts": 1,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 2,
+      "px": -245,
+      "py": 187,
+      "ax": -162,
+      "ay": 783,
+      "lastShot": {
+       "by": "ai",
+       "x": -245,
+       "y": 187,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 344924426
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 250,
+      "y": 200,
+      "level": 2
+     },
+     "state": {
+      "playerPts": 2,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": 239,
+       "y": 160,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 627367908
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -200,
+      "y": 700,
+      "level": 2
+     },
+     "state": {
+      "playerPts": 2,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 1,
+      "px": 0,
+      "py": 450,
+      "ax": -200,
+      "ay": 673,
+      "lastShot": {
+       "by": "player",
+       "x": -200,
+       "y": 673,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2324260350
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "playerPts": 2,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 2,
+      "px": 324,
+      "py": 149,
+      "ax": -200,
+      "ay": 673,
+      "lastShot": {
+       "by": "ai",
+       "x": 324,
+       "y": 149,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 3518474805
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 250,
+      "y": 200,
+      "level": 2
+     },
+     "state": {
+      "playerPts": 3,
+      "aiPts": 0,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": 209,
+       "y": 179,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 3843456730
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -200,
+      "y": 700,
+      "level": 2
+     },
+     "state": {
+      "playerPts": 3,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 1,
+      "px": 0,
+      "py": 450,
+      "ax": -242,
+      "ay": 673,
+      "lastShot": {
+       "by": "player",
+       "x": -242,
+       "y": 673,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1695803691
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "playerPts": 3,
+      "aiPts": 1,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -354,
+       "y": 52,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 2324267120
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "playerPts": 3,
+      "aiPts": 1,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": -155,
+      "py": 579,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -155,
+       "y": 579,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 3352498904
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 250,
+      "y": 200,
+      "level": 2
+     },
+     "state": {
+      "playerPts": 3,
+      "aiPts": 1,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 2,
+      "px": -155,
+      "py": 579,
+      "ax": 281,
+      "ay": 160,
+      "lastShot": {
+       "by": "player",
+       "x": 281,
+       "y": 160,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2190111045
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "playerPts": 3,
+      "aiPts": 1,
+      "turn": "player",
+      "server": "ai",
+      "rally": 3,
+      "px": 183,
+      "py": 223,
+      "ax": 281,
+      "ay": 160,
+      "lastShot": {
+       "by": "ai",
+       "x": 183,
+       "y": 223,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2593204823
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": -200,
+      "y": 700,
+      "level": 2
+     },
+     "state": {
+      "playerPts": 4,
+      "aiPts": 1,
+      "turn": "player",
+      "server": "player",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "player",
+       "x": -163,
+       "y": 676,
+       "in": true,
+       "reached": false
+      },
+      "over": true,
+      "rng": 2117862049
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 2,
+    "score": 4,
+    "playerPts": 4,
+    "aiPts": 1
+   }
+  },
+  {
+   "name": "timeout-level-4",
+   "config": {
+    "halfWidth": 450,
+    "depth": 900,
+    "winPoints": 12,
+    "winBy": 2,
+    "maxPoints": 15,
+    "scatter": [
+     40,
+     55,
+     70,
+     85,
+     100
+    ],
+    "serveExtra": 40,
+    "aiScatter": [
+     160,
+     130,
+     100,
+     80,
+     60
+    ],
+    "aiReach": [
+     420,
+     450,
+     480,
+     510,
+     540
+    ],
+    "playerReach": 520,
+    "reachMin": 260,
+    "sandDrag": 20,
+    "recover": 50,
+    "aiRecover": [
+     30,
+     40,
+     50,
+     60,
+     70
+    ],
+    "aiMargin": [
+     220,
+     180,
+     140,
+     110,
+     80
+    ],
+    "aiSmart": [
+     10,
+     25,
+     40,
+     60,
+     80
+    ],
+    "starMargins": [
+     6,
+     3,
+     1
+    ]
+   },
+   "seed": 41,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "x": -330,
+      "y": 120,
+      "level": 4
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 0,
+      "turn": "ai",
+      "server": "player",
+      "rally": 1,
+      "px": 0,
+      "py": 450,
+      "ax": -437,
+      "ay": 209,
+      "lastShot": {
+       "by": "player",
+       "x": -437,
+       "y": 209,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 2768420527
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 1,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -415,
+       "y": 116,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 2831016841
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 1,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": -414,
+      "py": 222,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -414,
+       "y": 222,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1230352709
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "x": 330,
+      "y": 780,
+      "level": 4
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 1,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 2,
+      "px": -414,
+      "py": 222,
+      "ax": 276,
+      "ay": 719,
+      "lastShot": {
+       "by": "player",
+       "x": 276,
+       "y": 719,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 3667496874
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 2,
+      "turn": "ai",
+      "server": "ai",
+      "rally": 0,
+      "px": 0,
+      "py": 450,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": 347,
+       "y": 849,
+       "in": true,
+       "reached": false
+      },
+      "over": false,
+      "rng": 3234376312
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 2,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": -393,
+      "py": 117,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -393,
+       "y": 117,
+       "in": true,
+       "reached": true
+      },
+      "over": false,
+      "rng": 1864104761
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "playerPts": 0,
+      "aiPts": 2,
+      "turn": "player",
+      "server": "ai",
+      "rally": 1,
+      "px": -393,
+      "py": 117,
+      "ax": 0,
+      "ay": 450,
+      "lastShot": {
+       "by": "ai",
+       "x": -393,
+       "y": 117,
+       "in": true,
+       "reached": true
+      },
+      "over": true,
+      "rng": 1864104761
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 0,
+    "playerPts": 0,
+    "aiPts": 2
+   }
+  }
+ ]
+}

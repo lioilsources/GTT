@@ -408,3 +408,74 @@ budov, 952 chunků, 58 spotů, 159 hran tramvají (T1, nostalgická na İstiklal
   v rozdílu); neplatné uzavření se opraví `ST_MakeValid`, platná zůstávají beze změny.
 - Velký bazar nemá v Overture budovu, je bod (`kind: plaza`).
 
+
+## Rio de Janeiro v číslech (M10)
+
+Centro s Praça Mauá a Sambódromem, Lapa, Santa Teresa, Glória, Catete, Flamengo s Aterrem,
+Laranjeiras, Cosme Velho, silnice Paineiras – Corcovado, Botafogo, Urca s Praia Vermelha, Leme,
+Copacabana, Arpoador, Ipanema, Lagoa, Jardim Botânico a Humaitá (`plans/M10_RIO.md` X1):
+9 865 uzlů, 11 870 hran (4 760 ponechaných, z toho 163 spojek kvůli jednosměrkám), 40 722 hmot
+budov (výchozí výška 9 m, X4), 918 chunků, 49 spotů, 374 hran tramvají (bondinho Santa Teresy přes
+Lapské oblouky, X11) a 29 zastávek, 93 093 stromů (OSM 6 %, zbytek Poissonův výsev v lese Tijuky
+na svazích Corcovada), 7 tras trajektů, balíček 8,8 MB (chunky 7,3 MB, hlavně les). Build s fetch
+~10 min.
+
+- **Moře:** záliv Guanabara a Atlantik jsou v Overture jen popisky (`physical`) nebo vůbec (popisek
+  Atlantiku leží daleko na moři mimo stažená data): `sea_from_land: true` jako Istanbul a nové
+  `city.yaml` `water_labels` (body se jménem „Oceano Atlântico“ před plážemi, `specs/nature.md`).
+  Laguna Rodrigo de Freitas je jezero (`water_class_by_name`) s hladinou 0,5 m (`water_level_m`;
+  odhad z břehů povrchového modelu dával 15 m).
+- **Jména:** `name_langs: [pt]` (s `en` braly vodní plochy anglická jména z `names.common`).
+- **Silnice do kopců** (bod 11): Ladeira de Santa Teresa, Rua Dias de Barros, Rua Almirante
+  Alexandrino, Rua Cosme Velho, Rua Professor Mauriti Santos, Ladeira do Ascurra, Ladeira dos
+  Guararapes, Estrada das Paineiras, Estrada do Corcovado a Estrada Mirante Dona Marta jsou
+  v Overture `residential`/`unclassified`, ponechané jménem (`road_keep_names`). Corcovado končí
+  na otočce u horní stanice (`corcovado_summit`), Cukrová homole je dolní stanice lanovky (X9).
+- **Terén:** AWS Terrain Tiles (z0 = 0 m, převýšení 2,0, 0 schodů). `grade_clamp` na Riu
+  potřeboval ~35 000 průchodů (dřív strop 500 × 3: 179 hran schodů u portálů tunelů Rebouças
+  a Santa Bárbara, Rua Humaitá, Cosme Velho); `terrain.pipeline.grade_passes` je 20 000, clamp
+  končí, jakmile drží, ostatní města se nemění. `conform` fit vynechá buňku, kde vzorky téže hrany
+  chtějí výšky dál od sebe než půl kroku mřížky (otočka na vrcholu Corcovada, vlásenky: dřív
+  87 m chyba). Nejprudší pojmenované ulice 16,5–16,6 % skutečného sklonu (strop `max_grade.alley`
+  0,33 / 2,0): Avenida Pavão, Ladeira Cerro-Corá, Estrada das Paineiras, Ladeira de Santa Teresa.
+- **Tolerance validate** (`city.yaml` `validate_terrain`, jen pro Rio): okraj silnice mimo terén
+  3,7 % (`road_gap_share` 0,04), pás vozovky 2,8 % (`road_strip_share` 0,03), nejhůř 27 m
+  mezi dvěma vlásenkami Estrada do Corcovado (`road_strip_max_m` 27,5; vlásenky ~10 m od sebe
+  a 7 m skutečné výšky nad sebou jedna mřížka 8 m neunese, auto tam jede po profilu silnice),
+  terén nad silnicí vedle ní 1,8 % (`trench_share` 0,02). Uličky favel na svazích (Santa Marta,
+  Pavão-Pavãozinho, Tavares Bastos) mají skutečně 20–30 %.
+- **Kopce v autě:** `web/test/rioHills.test.ts` a `docs/rio-hills.md` (trasy Santa Teresa,
+  Corcovado, Dona Marta).
+
+## Hongkong v číslech (M11)
+
+Severní břeh ostrova od Sheung Wan (Hollywood Road, Western Market) přes Central, Admiralty a Wan Chai
+po Causeway Bay a Victoria Park, Mid-Levels a Peak Road / Stubbs Road na Victoria Peak, přístav
+s Cross-Harbour Tunnel a Hung Homem, v Kowloonu Tsim Sha Tsui, Jordan, Yau Ma Tei a Mong Kok po
+Prince Edward (`plans/M11_HONGKONG.md` X1): 10 040 uzlů, 12 098 hran (5 806 ponechaných),
+11 417 hmot budov, 505 chunků, 55 spotů, 344 hran tramvají (ostrovní patrová linka) a 36 zastávek,
+47 431 stromů (OSM 1 125, zbytek Poissonův výsev na zalesněných svazích), 30 tras trajektů,
+balíček 4,1 MB (archiv 3,0 MB, chunky 2,7 MB), daleko pod cílem 12 MB (X11). Build s fetch ~6 min.
+
+- **Jména:** `name_langs: [en]` (X6); čínská jména padají, klienti nemají CJK písmo (jako Tokio).
+- **Výšky budov:** Overture, `default_height_m` 30 (hustá vysoká zástavba); věže přes 300 m
+  (Triangle Tower 367 m, Central Plaza 374 m) se kreslí jako ostatní budovy (X11).
+- **Moře:** Victoria Harbour je v Overture jen popisek jako Bospor, proto `sea_from_land: true` a
+  `water_class_by_name` Victoria Harbour → `sea`.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), terén 0–524 m. Převýšení **1,0**
+  (`city.yaml` `terrain_exaggeration`, nové pole; výchozí 2,0 z `tuning.yaml`): s převýšením 2 by
+  Peak měl 1 100 m a silnice v Mid-Levels (skutečně 15–20 %) by narážely na `max_grade` a vzdálily
+  se terénu až o 200 m. Klienti čtou převýšení z manifestu, beze změny.
+- **Tolerance `validate_terrain`** (jen Hongkong): Magazine Gap, Stubbs, Peak, Kennedy a Robinson
+  Road se vinou po svazích 30–40° ve vracečkách, které jedna mřížka 8 m neunese: okraj silnice mimo
+  terén 1,8 % (`road_gap_share` 0,02), pás vozovky 1,3 % (`road_strip_share` 0,015), terén nad
+  silnicí 0,8 % (`trench_share` 0,01). Nejhorší místo je vracečka Magazine Gap Road nad Kennedy
+  Road: pás vozovky až 76 m od terénu (`road_strip_max_m` 77) – při jízdní zkoušce projet.
+- **Nízké mostovky:** Overture vede Rumsey Street Flyover a sjezdy u Robinson Road a Connaught
+  Road West ve stejné vrstvě jako silnici pod nimi; 86 vzorků mostovky je méně než 2 m nad silnicí.
+  Nové pole `validate_terrain.low_deck_samples` (90) je povolí jen pro Hongkong.
+- **Cross-Harbour Tunnel** (X10): trunk s `is_tunnel` a úrovní −2, ponechaný; do Kowloonu se
+  autem dojede (validate: všechny spoty dosažitelné ze startu na Connaught Road Central).
+  Aberdeen Tunnel končí na hranici oblasti a jako slepý tunel vypadne.
+- **Trajekty:** 30 tras v `ferries.pb` (linky přes přístav i k ostrovům, jen jako čáry, bez jmen
+  dopravců v klientech); přístaviště Central, Wan Chai a Tsim Sha Tsui jsou spoty `kind: ferry`.

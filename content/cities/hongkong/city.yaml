@@ -1,0 +1,35 @@
+id: hongkong
+name: Hong Kong
+origin: {lat: 22.2860, lon: 114.1610}   # Central Ferry Piers
+drive_side: left
+units: metric
+area: area.geojson           # M11: Sheung Wan to Causeway Bay, Mid-Levels and the Peak, the harbour, Hung Hom, Tsim Sha Tsui to Prince Edward (plans/M11_HONGKONG.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+# The Cross-Harbour Tunnel is trunk (X10): kept with its toll plazas so Kowloon is reachable by car.
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+road_keep_names: []
+name_langs: [en]             # English names (X6); Chinese-script names are dropped (no CJK font, like Tokyo)
+style: style.yaml            # style H (neon night over the harbour), specs/style.md
+start: {lat: 22.28470, lon: 114.15950, heading_deg: 100, street: Connaught Road Central}   # by the Central piers, towards Admiralty (X2)
+default_height_m: 30         # dense high-rise (X4)
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): no open local DEM checked yet; AWS Terrain Tiles (SRTM blend, a
+# surface model, so `clean` removes buildings). The Peak rises 550 m right behind Central.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+# Real heights (×1, not tuning's ×2): the Peak is 550 m above the harbour and the Mid-Levels roads
+# already climb 15–20 %; doubled they hit max_grade and leave the terrain by up to 200 m.
+terrain_exaggeration: 1.0
+# Victoria Harbour is sea at 0 m.
+water_class_by_name:
+  Victoria Harbour: sea
+sea_from_land: true          # the harbour is only a label polygon in Overture, like the Bosphorus (specs/nature.md)
+# Validate tolerances for this city only (tuning.yaml terrain.pipeline keeps the strict defaults):
+# the Mid-Levels and Peak roads (Magazine Gap, Stubbs, Peak, Kennedy, Robinson Road) wind along
+# 30–40° slopes in hairpins that one 8 m grid cannot carry: road edge off the terrain 1.8 %, the
+# carriageway 1.3 %, terrain over the road beside it 0.8 %; worst 76 m beside the Magazine Gap Road
+# hairpin above Kennedy Road. Overture stacks Rumsey Street Flyover and the Robinson Road and
+# Connaught Road West slip roads at one level: 86 deck samples under 2 m (docs/citypack.md).
+validate_terrain: {road_gap_share: 0.02, road_strip_share: 0.015, road_strip_max_m: 77.0, trench_share: 0.01, low_deck_samples: 90}
