@@ -170,6 +170,8 @@ enum MinigameId {
   kendama('kendama'),
   shogi('shogi'),
   dragonboat('dragonboat'),
+  mahjong('mahjong'),
+  xiangqi('xiangqi'),
   futevolei('futevolei'),
   pipa('pipa'),
   ;
@@ -232,6 +234,8 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.kendama: MinigameMeta(id: 'kendama', engine: 'rhythm', targetLengthS: 180, cities: ['tokyo'], casinoLike: false),
   MinigameId.shogi: MinigameMeta(id: 'shogi', engine: 'board', targetLengthS: 420, cities: ['tokyo'], casinoLike: false),
   MinigameId.dragonboat: MinigameMeta(id: 'dragonboat', engine: 'rhythm', targetLengthS: 180, cities: ['hongkong'], casinoLike: false),
+  MinigameId.mahjong: MinigameMeta(id: 'mahjong', engine: 'tiles', targetLengthS: 360, cities: ['hongkong'], casinoLike: false),
+  MinigameId.xiangqi: MinigameMeta(id: 'xiangqi', engine: 'board', targetLengthS: 420, cities: ['hongkong'], casinoLike: false),
   MinigameId.futevolei: MinigameMeta(id: 'futevolei', engine: 'sport', targetLengthS: 360, cities: ['rio'], casinoLike: false),
   MinigameId.pipa: MinigameMeta(id: 'pipa', engine: 'arcade', targetLengthS: 180, cities: ['rio'], casinoLike: false),
 };
