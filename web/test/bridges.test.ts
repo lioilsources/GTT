@@ -553,6 +553,32 @@ function groundStep(city: City, node: number, dx: number, dy: number, not: numbe
   return pick ? { e: pick, from: pick.from === node ? pick.to : pick.from } : null;
 }
 
+/** Heading (unit) of edge e leaving node n along its first segment from there. */
+function leaving(e: RoadEdge, n: number): [number, number] {
+  const k = e.from === n ? 0 : e.pointCount - 1, j = e.from === n ? 1 : e.pointCount - 2;
+  let dx = 0, dy = 0;
+  for (let i = j; Math.hypot(dx, dy) < 2 && i >= 0 && i < e.pointCount; i += e.from === n ? 1 : -1) {
+    dx = e.pts[2 * i]! - e.pts[2 * k]!;
+    dy = e.pts[2 * i + 1]! - e.pts[2 * k + 1]!;
+  }
+  const l = Math.hypot(dx, dy) || 1;
+  return [dx / l, dy / l];
+}
+
+/** The ground road that goes straight on from e through node n (within ~70°), or null. */
+function straightOn(city: City, e: RoadEdge, n: number): { e: RoadEdge; from: number } | null {
+  const g = city.graph, [hx, hy] = leaving(e, n);
+  let pick: RoadEdge | null = null, pd = 0.35;
+  for (const ei of g.nodeEdges[n]!) {
+    const o = g.edges[ei]!;
+    if (ei === e.index || !isGroundRoad(o) || o.length < 15) continue;
+    const [ox, oy] = leaving(o, n);
+    const d = -(ox * hx + oy * hy) - (o.kept ? 0 : 0.5);
+    if (d > pd) { pd = d; pick = o; }
+  }
+  return pick ? { e: pick, from: pick.from === n ? pick.to : pick.from } : null;
+}
+
 interface Crossing {
   label: string;
   steps: { e: RoadEdge; from: number }[];
@@ -640,21 +666,18 @@ async function runRoute(city: City, r: Route): Promise<CrossResult> {
 
 /**
  * Known drops, logged as KNOWN instead of failing as "off the deck". Hong Kong (M11, plans/M11_HONGKONG.md
- * "Známé"): the Wan Chai Interchange helix westbound and two Kowloon flyovers (#7575 a 2–4 m step,
- * #11542 a 250 m gap where Overture joins the deck to the Hung Hom tunnel approach); open there.
+ * "Známé"): two decks westbound in knots of level-0 flyovers that the surface model lifts 15–40 m
+ * above the real street, where one 8 m terrain grid cannot carry the roads stacked over each other
+ * (Gloucester Road profile 45 m beside the Wan Chai Interchange helix at 30 m; the unnamed road at
+ * 182 m 9 m beside Garden Road at 160 m at the Cotton Tree Drive ramp foot). The car rides the
+ * terrain owned by the road beside the deck there. The loop ramp #11542 (one self-crossing edge,
+ * now split, specs/terrain.md v6) and the Cotton Tree Drive steps of #7575 are fixed.
  */
 const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
   hongkong: [
     { label: /^Wan Chai Interchange #5726$/, rev: true },
-    { label: /^bridge #7575$/, rev: false },
-    { label: /^bridge #7575$/, rev: true },
-    { label: /^bridge #11542$/, rev: false },
-    { label: /^bridge #11542$/, rev: true },
+    { label: /^Cotton Tree Drive #7545$/, rev: true },
   ],
-};
-/** Underpasses the scripted driver cannot reach through the Hung Hom junctions (M11, open). */
-const KNOWN_UNDER: Record<string, RegExp[]> = {
-  hongkong: [/^4660 under Hung Hom Bypass /, /^Hong Wing Path under /],
 };
 const known = (id: string, label: string, rev: boolean): boolean => (KNOWN[id] ?? []).some((k) => k.rev === rev && k.label.test(label));
 
@@ -717,15 +740,6 @@ function underpasses(city: City, max: number): { e: RoadEdge; deck: RoadEdge; x:
   return out.filter((_, i) => i % step === 0).slice(0, max);
 }
 
-/**
- * Known underpasses the test drive misses (the car never comes within 10 m of the crossing point;
- * it is not on a deck either): Rio's Cidade Nova knot under the Viaduto São Sebastião and the
- * Avenida Trinta e Um de Março, where the ramps fold over each other (M10, plans/M10_RIO.md).
- */
-const UNDER_KNOWN: Record<string, RegExp[]> = {
-  rio: [/^Viaduto São Sebastião$/, /^Avenida Trinta e Um de Março$/],
-};
-
 describe.skipIf(ALL.length === 0)('L-S11: onto a deck only from its ramp; under it along the road', () => {
   for (const id of ALL) {
     it(`${id}: roads under bridges pass through on layer 0`, async () => {
@@ -736,9 +750,11 @@ describe.skipIf(ALL.length === 0)('L-S11: onto a deck only from its ramp; under 
       for (const u of list) {
         // The road edge itself with a ground road beyond each end.
         const g = city.graph, e = u.e;
-        const dir = (n: number, o: number): [number, number] => [g.nodeXY[2 * n]! - g.nodeXY[2 * o]!, g.nodeXY[2 * n + 1]! - g.nodeXY[2 * o + 1]!];
-        const pre = groundStep(city, e.from, ...dir(e.from, e.to), e.index);
-        const post = groundStep(city, e.to, ...dir(e.to, e.from), e.index);
+        // Continue straight on from the road's own heading at each node (not the chord between its
+        // nodes: Hung Hom's one-way slip loops start north and end south of their node, and the
+        // chord picked the other carriageway back as a hairpin the driver cut past the deck).
+        const pre = straightOn(city, e, e.from);
+        const post = straightOn(city, e, e.to);
         const steps = [...(pre ? [{ e: pre.e, from: pre.from }] : []), { e, from: e.from }, ...(post ? [{ e: post.e, from: e.to }] : [])];
         const r = routeOf(steps);
         const d = await worldOf(city);
@@ -777,11 +793,7 @@ describe.skipIf(ALL.length === 0)('L-S11: onto a deck only from its ramp; under 
         d.onRescue = null;
         const ok = s >= L - 15 && under > 0 && onDeck === 0 && rescues === 0 && minSpeed > 5;
         const line = `${e.name || e.index} under ${u.deck.name || u.deck.index} at (${u.x.toFixed(0)}, ${u.y.toFixed(0)}): finished ${s >= L - 15} under ${under} onDeck ${onDeck} rescues ${rescues} minSpeed ${minSpeed.toFixed(1)} closest ${minDist.toFixed(1)} m, route ${steps.map((x) => x.e.index).join(' ')}`;
-        const known =
-          !ok &&
-          ((onDeck === 0 && (UNDER_KNOWN[id] ?? []).some((k) => k.test(u.deck.name))) ||
-            (KNOWN_UNDER[id] ?? []).some((k) => k.test(line)));
-        if (!ok && !known) bad.push(line);
+        if (!ok) bad.push(line);
       }
       if (LOG) writeFileSync(join(LOG, `under_${id}.txt`), `${list.length} underpasses\n${bad.join('\n')}`);
       expect(bad, `${id}: ${list.length} underpasses`).toEqual([]);
