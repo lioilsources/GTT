@@ -993,7 +993,7 @@
   spec: specs/minigames/botao.md@1
   vectors: vectors/botao.json
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-143
