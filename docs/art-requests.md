@@ -242,6 +242,10 @@ Města `prague`, `tokyo`, `moscow` → 6 postav × 5 souborů × 3 města = 90 o
 Istanbul (dávka istanbul-npc, M9-S3) přidává `istanbul` → dalších 30 obrázků; podoby: současní
 Istanbulané (influencerka v trenčkotu, barista z kahvehane, starší taxikář s knírem, knihomolka
 v kardiganu, muzikant s dlouhokrkou loutnou, manažerka v saku), popisy v `tools/art/make_npc_cities.py`.
+Hongkong (dávka hongkong-npc, M11-S3) přidává `hongkong` → dalších 30 obrázků; podoby: současní
+Hongkonžané (influencerka v pastelovém saku, barista v zástěře a kulatých brýlích, starší taxikář
+v košili s krátkým rukávem, knihomolka v kardiganu, muzikant s kytarou v džínové bundě, manažerka
+v šedém saku), seedy 1701–1706.
 
 | id | archetyp | Praha | Tokio | Moskva |
 |---|---|---|---|---|
@@ -311,6 +315,7 @@ Klient: výběr portrétu podle města s návratem na `assets/npc/<id>*.png` pop
 - **Textury Istanbulu (styl F)**, 4. 12. 2026: `assets/cities/istanbul/{asphalt,sidewalk,roof}.png` 512² bezešvé procedurálně (`tools/art/proc_tex_istanbul.py`): chladný modrošedý asfalt, šestiúhelníková slonovinová dlažba, terakotové prejzy.
 - **Auta, dávka istanbul-cars**, 4. 12. 2026: sedan_ceylan, taxi_ceylan (59×148) a dolmuš van_dolmus (71×212) procedurálně (`tools/art/cars_proc.py`). Taxi: šachovnice a cedule bez nápisu jako ostatní taxi. Dolmuš: hladká střecha, boční okna, cedule bez nápisu, posuvné dveře na pravém boku.
 - **Istanbul (styl F), 4. 12. 2026:** 25 pohlednic `assets/postcards/istanbul/<id>.png` 1080×1350 (id z `content/cities/istanbul/landmarks.yaml`), style board `assets/styleboard/istanbul/` (2× křižovatka, 1 pohlednice), 8 fotomíst `assets/photos/istanbul/<id>.png` podle spotů `kind: photo` a 3 suvenýry `assets/souvenirs/<id>.png` 512² (mozaiková lampa, íznický talíř, nazar amulet). Generováno na SPARKu a na L40S stejným modelem a workflow. Opakované potíže: kaligrafie v orámování a vlysech, vlajky, cedulky v bazarech, hieroglyfy na obelisku a dětské kočárky (anglické „strollers“ = chodci → v promptu „pedestrians“). Řešeno opravnými várkami (Rüstem Paşa jako exteriér, bazary jako zátiší) a plochým přebarvením zbytků. Taksim bez pomníku.
+- **Portréty NPC Hongkongu (hongkong-npc) a style board H**, 7. 12. 2026: `assets/npc/hongkong/<id>{,_happy,_neutral,_annoyed}.png` 1024² a `<id>_bust.png` 768×1280, 6 postav × 5 souborů = 30, styl a ořez jako gtt-npc-cities, seedy 1701–1706, průhledné pozadí (BiRefNet), 256 barev. Style board `assets/styleboard/hongkong/` (1 křižovatka, 2 pohlednice hodinové věže v TST): styl H, neonová noc nad přístavem, ploché výplně, modrozelená noc, rumělková, nefritová, bambusová žluť, neonová purpurová jen jako akcent (`tools/art/make_hongkong1.py style`). Křižovatka vyšla spíš v nadhledu než kolmo shora, druhá varianta (s21) měla neonové písmeno, nepoužitá.
 - **Auta, dávka tokyo-cars**, 4. 12. 2026: mini_momiji, van_kotori (53×120), taxi_kumo (60×166) a skútr micro_suzume (24×62) procedurálně (`tools/art/cars_proc.py`, nové volby `fender_mirrors` a `moped`).
 - **Textury Ria (styl G)**, 7. 12. 2026: `assets/cities/rio/{asphalt,sidewalk,roof}.png` 512² bezešvé procedurálně (`tools/art/proc_tex_rio.py`): teplý šedý asfalt, mozaiková dlažba z bílého vápence s tmavými vlnami (vlastní vzor), oranžové koloniální prejzy; `surface/` přes `tools/art/surface_detail.py`.
 - **Textury Hongkongu (styl H)**, 7. 12. 2026: `assets/cities/hongkong/{asphalt,sidewalk,roof}.png` 512² bezešvé procedurálně (`tools/art/proc_tex_hongkong.py`) z palety `color.city.hongkong` (asfalt #3E4449, chodník #D3D7CC, střecha #8FA39C): asfalt se dvěma plochými tóny skvrn a kamínky, čtvercová betonová dlažba 8 × 8, ploché betonové střechy se švy a větracími šachtami s tvrdým stínem; `surface/` přes `tools/art/surface_detail.py`.

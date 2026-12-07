@@ -1,0 +1,60 @@
+# Curated Rio de Janeiro spots (same rules as nyc/spots.yaml). City-only catalog games of other
+# cities are not used; kviz has no Rio bank yet. Rio's own (futevolei, botao, pipa) come with
+# their catalog entries (plans/M10_RIO.md point 6).
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+spots:
+  - {id: praca_xv, kind: plaza, name: Praça XV, lat: -22.90300, lon: -43.17350}
+  - {id: aterro_flamengo, kind: park, name: Aterro do Flamengo, lat: -22.93100, lon: -43.17200}
+  - {id: praca_paris, kind: park, name: Praça Paris, lat: -22.91700, lon: -43.17500}
+  - {id: parque_cantagalo, kind: park, name: Parque do Cantagalo, lat: -22.97600, lon: -43.19800}
+  # Minigames (9.5): each on a fitting place
+  - {id: lapa_matches, kind: bar, name: Bar Arco Velho, lat: -22.91350, lon: -43.18100, minigame: sirky}
+  - {id: santa_teresa_cards, kind: bar, name: Bar do Bonde Amarelo, lat: -22.92150, lon: -43.18800, minigame: oko}
+  - {id: largo_machado_draughts, kind: park, name: Largo do Machado Benches, lat: -22.93100, lon: -43.17850, minigame: dama}
+  - {id: catete_dice, kind: cafe, name: Café Palmeira, lat: -22.92650, lon: -43.17700, minigame: desetitisic}
+  - {id: botafogo_darts, kind: bar, name: Boteco da Enseada, lat: -22.95100, lon: -43.18400, minigame: sipky}
+  - {id: leme_shooting, kind: park, name: Leme Seaside Shooting Booth, lat: -22.96350, lon: -43.16900, minigame: strelnice}
+  - {id: copacabana_hockey, kind: cafe, name: Fliperama Posto Dois, lat: -22.96800, lon: -43.18300, minigame: hokej}
+  - {id: ipanema_cards, kind: cafe, name: Café da Praça Ipanema, lat: -22.98450, lon: -43.20100, minigame: prsi}
+  - {id: humaita_billiards, kind: bar, name: Sinuca Humaitá, lat: -22.95600, lon: -43.19700, minigame: kulecnik}
+  - {id: central_taxi, kind: stand, name: Central Station Taxi Rank, lat: -22.90350, lon: -43.19050, minigame: taxi}
+  - {id: gloria_drift, kind: pier, name: Glória Marina Grounds, lat: -22.92100, lon: -43.17000, minigame: drift}
+  - {id: aterro_sprint, kind: plaza, name: Aterro Shore Road, lat: -22.93700, lon: -43.17300, minigame: sprint}
+  - {id: jardim_botanico_tictactoe, kind: cafe, name: Café Jequitibá, lat: -22.96600, lon: -43.22000, minigame: piskvorky}
+  - {id: lagoa_minigolf, kind: park, name: Lagoa Minigolf, lat: -22.97450, lon: -43.21820, minigame: minigolf}
+  # Player garage (specs/cars.md)
+  - {id: botafogo_garage, kind: garage, name: Estacionamento Botafogo, lat: -22.94900, lon: -43.18300}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_lapa, kind: booth, name: Phone booth Lapa, lat: -22.91300, lon: -43.17950}
+  - {id: booth_copacabana, kind: booth, name: Phone booth Copacabana, lat: -22.97000, lon: -43.18600}
+  # Subway entrances (specs/travel.md): no official logos, line as a label only
+  - {id: subway_uruguaiana, kind: subway, name: Uruguaiana, lat: -22.90350, lon: -43.17900}
+  - {id: subway_carioca, kind: subway, name: Carioca, lat: -22.90750, lon: -43.17750}
+  - {id: subway_cinelandia, kind: subway, name: Cinelândia, lat: -22.91100, lon: -43.17550}
+  - {id: subway_gloria, kind: subway, name: Glória, lat: -22.92000, lon: -43.17600}
+  - {id: subway_catete, kind: subway, name: Catete, lat: -22.92600, lon: -43.17650}
+  - {id: subway_largo_machado, kind: subway, name: Largo do Machado, lat: -22.93100, lon: -43.17800}
+  - {id: subway_flamengo, kind: subway, name: Flamengo, lat: -22.93750, lon: -43.17650}
+  - {id: subway_botafogo, kind: subway, name: Botafogo, lat: -22.95050, lon: -43.18450}
+  - {id: subway_cardeal_arcoverde, kind: subway, name: Cardeal Arcoverde, lat: -22.96450, lon: -43.18000}
+  - {id: subway_siqueira_campos, kind: subway, name: Siqueira Campos, lat: -22.96800, lon: -43.18650}
+  - {id: subway_cantagalo, kind: subway, name: Cantagalo, lat: -22.97650, lon: -43.19350}
+  - {id: subway_general_osorio, kind: subway, name: General Osório, lat: -22.98450, lon: -43.19750}
+  # Photo spots (specs/photo.md): views, not landmarks; `look` at most 1.5 km away
+  - {id: photo_sugarloaf_botafogo, kind: photo, name: Sugarloaf from Botafogo Beach, lat: -22.94800, lon: -43.18000, look: {lat: -22.94800, lon: -43.16800}, subject_m: 350}
+  - {id: photo_corcovado_lagoa, kind: photo, name: Corcovado over the lagoon, lat: -22.97500, lon: -43.20150, look: {lat: -22.96300, lon: -43.20600}, subject_m: 400}
+  - {id: photo_copacabana_leme, kind: photo, name: Copacabana from Leme, lat: -22.96350, lon: -43.16800, look: {lat: -22.97000, lon: -43.18000}, subject_m: 400}
+  - {id: photo_ipanema_arpoador, kind: photo, name: Ipanema from Arpoador, lat: -22.98750, lon: -43.19200, look: {lat: -22.98700, lon: -43.20500}, subject_m: 400}
+  - {id: photo_lapa_arches, kind: photo, name: Lapa Arches, lat: -22.91250, lon: -43.18050, look: {lat: -22.91310, lon: -43.17990}, subject_m: 80}
+  - {id: photo_santa_teresa_tram, kind: photo, name: Santa Teresa tram over the rooftops, lat: -22.91700, lon: -43.18300, look: {lat: -22.91500, lon: -43.18100}, subject_m: 80}
+  - {id: photo_dona_marta_city, kind: photo, name: The city from Dona Marta, lat: -22.94590, lon: -43.19580, look: {lat: -22.94700, lon: -43.18400}, subject_m: 400}
+  - {id: photo_flamengo_sugarloaf, kind: photo, name: Sugarloaf from the Aterro, lat: -22.93800, lon: -43.17200, look: {lat: -22.94400, lon: -43.16400}, subject_m: 350}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_acai_ipanema, kind: food, name: Açaí da Praça, lat: -22.98400, lon: -43.20000}
+  - {id: food_coco_copacabana, kind: food, name: Coco Gelado Posto Quatro, lat: -22.97250, lon: -43.18450}
+  - {id: food_pastel_lapa, kind: food, name: Pastelaria dos Arcos, lat: -22.91400, lon: -43.18200}
+  - {id: food_biscoito_leme, kind: food, name: Biscoito do Leme, lat: -22.96400, lon: -43.17000}
+  - {id: souvenir_santa_teresa, kind: souvenir, name: Ateliê do Morro, lat: -22.92000, lon: -43.18750}
+  - {id: souvenir_ipanema_fair, kind: souvenir, name: Feira da Praça, lat: -22.98400, lon: -43.19850}
+  - {id: souvenir_copacabana, kind: souvenir, name: Lembranças da Orla, lat: -22.96900, lon: -43.18400}
+  - {id: bar_lapa, kind: bar, name: Boteco dos Arcos, lat: -22.91450, lon: -43.17900}

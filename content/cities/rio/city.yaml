@@ -1,0 +1,49 @@
+id: rio
+name: Rio de Janeiro
+origin: {lat: -22.9400, lon: -43.1900}   # Flamengo / Botafogo, middle of the area
+drive_side: right
+units: metric
+area: area.geojson           # M10: Centro to Ipanema, Lagoa, Jardim Botânico and the Paineiras–Corcovado road (plans/M10_RIO.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+# The steep roads of point 11 are residential or unclassified in Overture: kept by name so the car
+# reaches Santa Teresa, Dona Marta and the Corcovado summit on main roads (plans/M10_RIO.md).
+road_keep_names: [Ladeira de Santa Teresa, Rua Dias de Barros, Rua Almirante Alexandrino, Rua Cosme Velho, Rua Professor Mauriti Santos, Ladeira do Ascurra, Ladeira dos Guararapes, Estrada das Paineiras, Estrada do Corcovado, Estrada Mirante Dona Marta]
+name_langs: [pt]             # X6: Portuguese (ã, ç, é render with the system fonts); no English common names ("Rodrigo de Freitas Lagoon")
+style: style.yaml            # style G (tropical poster), specs/style.md
+start: {lat: -22.96380, lon: -43.17050, heading_deg: 235, street: Avenida Atlântica}   # X2: Leme end of the beach, towards Copacabana
+default_height_m: 9          # X4: low, irregular hillside housing
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes
+# buildings). Granite hills straight from the sea: Santa Teresa, Corcovado (710 m), Dona Marta.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+sea_from_land: true          # Guanabara Bay and the Atlantic: coastline land in Overture, not sea polygons (checked below)
+# The lagoon is at sea level (joined to the sea by the Jardim de Alah canal); the bank estimate of
+# the surface model put it at 15 m.
+water_level_m:
+  Lagoa Rodrigo de Freitas: 0.5
+  Canal do Jardim de Alah: 0.5
+# Overture's Atlantic label lies far offshore: name the open sea off the beaches here.
+water_labels:
+  - {name: Oceano Atlântico, lat: -22.9670, lon: -43.1660}
+  - {name: Oceano Atlântico, lat: -22.9700, lon: -43.1760}
+  - {name: Oceano Atlântico, lat: -22.9800, lon: -43.1840}
+  - {name: Oceano Atlântico, lat: -22.9900, lon: -43.1850}
+  - {name: Oceano Atlântico, lat: -22.9920, lon: -43.2000}
+  - {name: Oceano Atlântico, lat: -22.9910, lon: -43.2130}
+water_class_by_name:
+  Oceano Atlântico: sea
+  Lagoa Rodrigo de Freitas: lake
+  Baía de Guanabara: sea
+  Enseada de Botafogo: sea
+# Validate tolerances for this city only (tuning.yaml terrain.pipeline keeps the strict defaults):
+# granite hills straight from the sea. Hillside lanes of Santa Teresa, Santa Marta, Pavão-Pavãozinho
+# and Tavares Bastos climb 20–30 % for real (×2 passes every max_grade), and the Estrada do
+# Corcovado stacks hairpins ~10 m apart and 7 m of real height above each other, which one 8 m grid
+# cannot carry (the car rides the road profile there, specs/terrain.md): road edge off the terrain
+# 3.7 %, carriageway 2.8 %, terrain over the road beside it 1.8 %, worst 27 m between two hairpins
+# of the Corcovado road (docs/citypack.md "Rio v číslech").
+validate_terrain: {road_gap_share: 0.04, road_strip_share: 0.03, road_strip_max_m: 27.5, trench_share: 0.02}

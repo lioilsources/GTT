@@ -987,6 +987,15 @@
   flutter: done
   web: done
 
+- id: F-123
+  name: "Knoflíkový fotbal (Rio local, engine flick, futebol de botão, fiktivní barvy mužstev)"
+  level: P0
+  spec: specs/minigames/botao.md@1
+  vectors: vectors/botao.json
+  lead: web
+  flutter: todo
+  web: todo
+
 - id: F-143
   name: "Mahjong (Hong Kong local, engine tiles, zjednodušený: 136 kamenů bez květin, volání chow/pung/kong, fan, 3 NPC)"
   level: P0
@@ -1013,6 +1022,14 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-120
+  name: Rio de Janeiro in the clients (bundled pack, palette style G, city switching)
+  level: P2
+  spec: specs/cities.md@4
+  lead: web
+  flutter: todo
+  web: todo
 
 - id: F-122
   name: "Futevôlei (Rio local, engine sport, plážový nohejbal bez rukou, poloha v písku)"
