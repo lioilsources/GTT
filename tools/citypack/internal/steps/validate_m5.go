@@ -248,7 +248,11 @@ func (e *Env) validateTerrain(p *PackData, fail func(string, ...any)) {
 	if shortDeck > 0 {
 		slog.Warn("validate: bridge samples below the full clearance (warning only)", "count", shortDeck, "water_m", tt.Bridge.ClearWaterM, "road_m", tt.Bridge.ClearRoadM)
 	}
-	if lowDeck > 0 {
+	lowDeckOK := 0
+	if v := e.C.City.ValidateTerrain; v != nil {
+		lowDeckOK = v.LowDeckSamples
+	}
+	if lowDeck > lowDeckOK {
 		fail("%d bridge samples are less than %.1f m above water or a road", lowDeck, tp.BridgeMinClearM)
 	}
 	slog.Info("validate: road edge vs terrain", "samples", gapN, "over_m", tp.RoadGapMaxM, "count", gap)

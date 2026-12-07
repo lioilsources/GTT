@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya in a small Santa Teresa artisan shop, torn between a hand-painted ceramic bowl and a straw hat as a prop for her next shoot.
+id: maya_shop_6
+character: maya
+context: shop
+city: rio
+beats:
+  - npc:
+      en: "Perfect timing, I need a vote. Everything in this little Santa Teresa shop is hand-made. My prop: a hand-painted ceramic bowl or a straw hat. Go."
+      cs: "Perfektní načasování, potřebuju hlas. V tomhle obchůdku v Santa Tereze je všechno ruční práce. Rekvizita: malovaná keramická miska, nebo slaměný klobouk?"
+    replies:
+      flirt:
+        en: "The hat. I want to see you in it."
+        cs: "Klobouk. Chci tě v něm vidět."
+      joke:
+        en: "The bowl. Wear it as a hat."
+        cs: "Misku. Nos ji jako klobouk."
+      dry:
+        en: "What's the shoot?"
+        cs: "Co se bude fotit?"
+    reactions:
+      flirt:
+        en: "Bold. Okay, the hat goes on. Don't laugh."
+        cs: "Odvážné. Dobře, klobouk jde na hlavu. Nesměj se."
+      joke:
+        en: "That's a trend nobody's ready for. Except me, maybe."
+        cs: "Na takový trend nikdo není připravený. Možná kromě mě."
+      dry:
+        en: "Breakfast on a balcony with a view over the bay. Very calm, very me."
+        cs: "Snídaně na balkoně s výhledem na zátoku. Hodně klidné, hodně já."
+  - npc:
+      en: "The bowl is painted with tiny yellow trams and blue tiles. The woman who made it is right there, painting another. She says each takes two days."
+      cs: "Miska je pomalovaná malými žlutými tramvajemi a modrými kachličkami. Paní, která ji udělala, sedí támhle a maluje další. Každá prý trvá dva dny."
+    replies:
+      flirt:
+        en: "Two days of work for your breakfast. Lucky bowl."
+        cs: "Dva dny práce pro tvoji snídani. Šťastná miska."
+      joke:
+        en: "Two days per bowl. Your posts take two minutes."
+        cs: "Dva dny na misku. Tvoje příspěvky dvě minuty."
+      dry:
+        en: "Hand-made. That's worth paying for."
+        cs: "Ruční práce. Za to stojí zaplatit."
+    reactions:
+      flirt:
+        en: "Lucky me, actually. I'll tag her. With her permission."
+        cs: "Šťastná jsem spíš já. Označím ji. S jejím svolením."
+      joke:
+        en: "Excuse me, eight minutes. With retouching."
+        cs: "Dovol, osm minut. I s retuší."
+      dry:
+        en: "It is. And it's not just a prop. I'll eat from it every day."
+        cs: "Stojí. A není to jen rekvizita. Budu z ní jíst každý den."
+  - npc:
+      en: "But the hat. Wide brim, woven by hand, smells like summer. It shades my face perfectly. Golden hour plus straw. Do you see it?"
+      cs: "Ale ten klobouk. Široká krempa, ručně pletený, voní létem. Dokonale mi stíní obličej. Zlatá hodinka plus sláma. Vidíš to?"
+    replies:
+      flirt:
+        en: "I see it. Mostly I see you."
+        cs: "Vidím. Hlavně vidím tebe."
+      joke:
+        en: "I see a very fancy lampshade."
+        cs: "Vidím hodně luxusní stínidlo na lampu."
+      dry:
+        en: "Useful in this heat, too."
+        cs: "V tomhle vedru i užitečný."
+    reactions:
+      flirt:
+        en: "Mostly? Stay on topic. But okay. Yes."
+        cs: "Hlavně? Drž se tématu. Ale dobře. Jo."
+      joke:
+        en: "A lampshade with followers. Thank you."
+        cs: "Stínidlo se sledujícími. Děkuju."
+      dry:
+        en: "True. If it saves my nose, it's not only a prop."
+        cs: "Pravda. Když mi zachrání nos, není to jen rekvizita."
+  - npc:
+      en: "Okay, crisis. I love both. My budget loves one. And the tram just rang outside, which feels like a sign. But a sign for which one?"
+      cs: "Dobře, krize. Miluju obojí. Můj rozpočet miluje jedno. A venku právě zazvonila tramvaj, což působí jako znamení. Ale pro co?"
+    replies:
+      flirt:
+        en: "Get the hat. I'll get you the bowl."
+        cs: "Vezmi klobouk. Misku ti koupím já."
+      joke:
+        en: "The bowl has trams on it. The tram is voting for itself."
+        cs: "Na misce jsou tramvaje. Tramvaj hlasuje sama pro sebe."
+      dry:
+        en: "Hat today, bowl next time."
+        cs: "Dneska klobouk, misku příště."
+    reactions:
+      flirt:
+        en: "That's sweet. Too sweet. Split it? You pay for the wrapping."
+        cs: "To je milé. Až moc. Napůl? Ty zaplatíš balení."
+      joke:
+        en: "Conflict of interest. I'm disqualifying the tram."
+        cs: "Střet zájmů. Tramvaj diskvalifikuju."
+      dry:
+        en: "Hat today, bowl next time. That's a content calendar. Smart."
+        cs: "Dneska klobouk, misku příště. To je obsahový kalendář. Chytré."
+  - npc:
+      en: "Decision: the hat, and the bowl waits until Saturday. I'm shooting on the balcony across the street right now. Will you be my light assistant?"
+      cs: "Rozhodnuto: klobouk, a miska počká do soboty. Hned teď fotím na balkoně naproti. Půjdeš mi dělat asistenci se světlem?"
+    replies:
+      flirt:
+        en: "Your assistant? For you, any time."
+        cs: "Asistence? Pro tebe kdykoli."
+      joke:
+        en: "Do I get a hat too?"
+        cs: "Dostanu taky klobouk?"
+      dry:
+        en: "Ten minutes. Then I'm off."
+        cs: "Deset minut. Pak musím jít."
+    reactions:
+      flirt:
+        en: "Any time. Careful, I'll hold you to that."
+        cs: "Kdykoli. Pozor, budu tě brát za slovo."
+      joke:
+        en: "You get to hold the reflector. That's basically a hat."
+        cs: "Budeš držet odrazovou desku. To je skoro klobouk."
+      dry:
+        en: "Ten minutes is a whole shoot if you hold the reflector right."
+        cs: "Deset minut je celé focení, když budeš držet desku správně."
