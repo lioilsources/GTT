@@ -91,6 +91,10 @@ func Elevation(e *Env) error {
 		return nil
 	}
 	tt := e.C.Tuning.Terrain
+	if x := e.C.City.TerrainExaggeration; x > 0 {
+		// city.yaml terrain_exaggeration (Hong Kong: the Peak is already 550 m high); the manifest carries it.
+		tt.Exaggeration = x
+	}
 	tp := tt.Pipeline
 	var src dem.Sampler
 	for _, s := range e.C.City.ElevationSources {

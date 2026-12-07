@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo at a boteco in Botafogo running a serious tasting of cafezinho and coxinhas and, against his will, relaxing. Nobody drives after drinking.
+id: theo_bar_6
+character: theo
+context: bar
+city: rio
+beats:
+  - npc:
+      en: "Sit. I'm conducting an evaluation. Cafezinho: tiny cup, very sweet, served at light speed. Coxinha: crunchy shell, chicken inside. Notes in progress."
+      cs: "Sedni si. Provádím hodnocení. Cafezinho: malý šálek, hodně sladké, rychlostí světla. Coxinha: křupavá skořápka, uvnitř kuře. Poznámky se píšou."
+    replies:
+      flirt:
+        en: "Evaluate me too while you're at it."
+        cs: "Když už jsi v tom, ohodnoť i mě."
+      joke:
+        en: "Speed of light? Your flat whites take twelve minutes."
+        cs: "Rychlostí světla? Tvoje flat white trvá dvanáct minut."
+      dry:
+        en: "And? Verdict?"
+        cs: "A? Verdikt?"
+    reactions:
+      flirt:
+        en: "You're not on the menu. Tasting notes: persistence."
+        cs: "Nejsi v menu. Chuťový profil: vytrvalost."
+      joke:
+        en: "Thirteen. That's called craft. This is called efficiency. Both valid."
+        cs: "Třináct. Tomu se říká řemeslo. Tohle je efektivita. Platí obojí."
+      dry:
+        en: "Coming. Science takes time."
+        cs: "Už se to rodí. Věda chce čas."
+  - npc:
+      en: "Cafezinho first. Sugar already in, nobody asks. Normally I'd be offended. But it's honest. It doesn't pretend to be anything. That's quite... rare."
+      cs: "Nejdřív cafezinho. Cukr už je uvnitř, nikdo se neptá. Normálně bych se urazil. Ale je to upřímné. Na nic si nehraje. To je dost... vzácné."
+    replies:
+      flirt:
+        en: "Honest and sweet. I like that combination."
+        cs: "Upřímné a sladké. Ta kombinace se mi líbí."
+      joke:
+        en: "Theo admits sugar is fine. Write down the date."
+        cs: "Theo připouští, že cukr je v pohodě. Zapiš datum."
+      dry:
+        en: "So, good?"
+        cs: "Takže dobré?"
+    reactions:
+      flirt:
+        en: "We're talking about coffee. Allegedly."
+        cs: "Bavíme se o kafi. Údajně."
+      joke:
+        en: "Don't. The mainstream will hear."
+        cs: "Nedělej to. Uslyší to mainstream."
+      dry:
+        en: "Good. Not my style. Good."
+        cs: "Dobré. Ne můj styl. Dobré."
+  - npc:
+      en: "Coxinha. Shaped like a drop, hand-rolled, each one slightly different. The lady at the counter: twenty years of them. My latte art: five. Humbling."
+      cs: "Coxinha. Ve tvaru kapky, ručně tvarovaná, každá trochu jiná. Paní za pultem je dělá dvacet let. Já latte art pět. Cítím pokoru."
+    replies:
+      flirt:
+        en: "Humble looks good on you."
+        cs: "Pokora ti sluší."
+      joke:
+        en: "Ask her for an apprenticeship. Five more years."
+        cs: "Požádej ji o učení. Ještě pět let."
+      dry:
+        en: "Twenty years shows."
+        cs: "Dvacet let je znát."
+    reactions:
+      flirt:
+        en: "Don't get used to it. It's temporary."
+        cs: "Nezvykej si. Je to dočasné."
+      joke:
+        en: "Fifteen more. I did the maths. Humbled again."
+        cs: "Ještě patnáct. Spočítal jsem to. Zase pokora."
+      dry:
+        en: "It does. Consistency. The rarest ingredient."
+        cs: "Je. Stálost. Nejvzácnější ingredience."
+  - npc:
+      en: "The guys at the next table shout at football on a tiny TV, every single pass. Nobody is listening to my vinyl theory. I've never been this relaxed."
+      cs: "Kluci u vedlejšího stolu křičí na fotbal v malé televizi, u každé přihrávky. Moji teorii o vinylech nikdo neposlouchá. Nikdy jsem nebyl tak uvolněný."
+    replies:
+      flirt:
+        en: "I'm listening. Tell me the vinyl theory."
+        cs: "Já poslouchám. Povídej teorii o vinylech."
+      joke:
+        en: "They might listen if you shout it during a goal."
+        cs: "Možná by poslouchali, kdybys ji zařval při gólu."
+      dry:
+        en: "Good place to switch off."
+        cs: "Dobré místo na vypnutí."
+    reactions:
+      flirt:
+        en: "Really? Okay. So, the warmth of analogue... no. Not tonight. Tonight, coxinhas."
+        cs: "Fakt? Dobře. Takže, teplo analogu... ne. Dneska ne. Dneska coxinhy."
+      joke:
+        en: "Every goal here is louder than my whole record collection. I respect that."
+        cs: "Každý gól je tu hlasitější než celá moje sbírka desek. Respektuju to."
+      dry:
+        en: "Agreed. Plastic chairs, cold tiles, no playlist. Perfect."
+        cs: "Souhlas. Plastové židle, studené kachličky, žádný playlist. Dokonalé."
+  - npc:
+      en: "Final verdict: coxinha nine, cafezinho eight, atmosphere ten. I'm walking home along the bay. You take a taxi, right? Nobody drives after a boteco."
+      cs: "Konečný verdikt: coxinha devět, cafezinho osm, atmosféra deset. Domů jdu pěšky podél zátoky. Ty si vezmi taxík, jo? Po botecu nikdo neřídí."
+    replies:
+      flirt:
+        en: "Walk me part of the way?"
+        cs: "Doprovodíš mě kus cesty?"
+      joke:
+        en: "Ten for atmosphere? You're going soft."
+        cs: "Deset za atmosféru? Ty měkneš."
+      dry:
+        en: "Taxi. Good verdict."
+        cs: "Taxík. Dobrý verdikt."
+    reactions:
+      flirt:
+        en: "To the taxi rank. After that, no guide. Night."
+        cs: "Ke stanovišti taxíků. Dál už bez průvodce. Dobrou."
+      joke:
+        en: "Tell nobody. Especially not my record shop. Night."
+        cs: "Nikomu to neříkej. Hlavně ne v mém obchodě s deskami. Dobrou."
+      dry:
+        en: "Thanks. I'll publish it nowhere. Night."
+        cs: "Díky. Nikde ho nezveřejním. Dobrou."

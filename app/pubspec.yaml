@@ -88,6 +88,10 @@ dependencies:
     path: ../packages/mg_balik
   mg_dondurma:
     path: ../packages/mg_dondurma
+  mg_futevolei:
+    path: ../packages/mg_futevolei
+  mg_pipa:
+    path: ../packages/mg_pipa
   mg_okey:
     path: ../packages/mg_okey
   mg_daruma:
@@ -98,6 +102,12 @@ dependencies:
     path: ../packages/mg_dragonboat
   mg_shogi:
     path: ../packages/mg_shogi
+  mg_botao:
+    path: ../packages/mg_botao
+  mg_mahjong:
+    path: ../packages/mg_mahjong
+  mg_xiangqi:
+    path: ../packages/mg_xiangqi
   mg_kulecnik:
     path: ../packages/mg_kulecnik
   mg_bowling:
@@ -160,6 +170,8 @@ flutter:
     - assets/shared/packs/moscow/chunks/
     - assets/shared/packs/istanbul/
     - assets/shared/packs/istanbul/chunks/
+    - assets/shared/packs/hongkong/
+    - assets/shared/packs/hongkong/chunks/
     # Generated art (specs/art.md); asset dirs are not recursive, one line per folder.
     - assets/shared/assets/
     - assets/shared/assets/npc/
@@ -168,6 +180,7 @@ flutter:
     - assets/shared/assets/npc/tokyo/
     - assets/shared/assets/npc/moscow/
     - assets/shared/assets/npc/istanbul/
+    - assets/shared/assets/npc/hongkong/
     - assets/shared/assets/postcards/nyc/
     - assets/shared/assets/postcards/prague/
     - assets/shared/assets/postcards/tokyo/
@@ -179,6 +192,7 @@ flutter:
     - assets/shared/assets/cities/tokyo/surface/
     - assets/shared/assets/cities/moscow/surface/
     - assets/shared/assets/cities/istanbul/surface/
+    - assets/shared/assets/cities/hongkong/surface/
     - assets/shared/assets/souvenirs/
     - assets/shared/assets/garage/decals/
     - assets/shared/assets/garage/wheels/
@@ -252,3 +266,5 @@ flutter:
     - assets/shared/assets/cars/taxi_kumo/
     - assets/shared/assets/cars/van_kotori/
     - assets/shared/assets/cars/micro_suzume/
+    - assets/shared/assets/cars/taxi_hk_red/
+    - assets/shared/assets/cars/van_hk_minibus/
