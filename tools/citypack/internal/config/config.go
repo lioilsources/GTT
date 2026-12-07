@@ -37,6 +37,9 @@ type City struct {
 	// content/cities/<id>/dem/*.asc, `terrain_tiles` AWS Terrain Tiles. Empty = no elevation.
 	ElevationSources     []string `yaml:"elevation_sources"`
 	ElevationIsBareEarth *bool    `yaml:"elevation_is_bare_earth"`
+	// TerrainExaggeration overrides tuning terrain.exaggeration for this city (0 = tuning); the
+	// manifest carries the value, so clients need nothing (Hong Kong: 550 m hills, specs/terrain.md).
+	TerrainExaggeration float64 `yaml:"terrain_exaggeration"`
 	// Nature (specs/nature.md).
 	TreeInventory    *TreeInventory    `yaml:"tree_inventory"`
 	WaterClassByName map[string]string `yaml:"water_class_by_name"`
@@ -68,6 +71,9 @@ type ValidateTerrain struct {
 	RoadStripShare float64 `yaml:"road_strip_share"`
 	RoadStripMaxM  float64 `yaml:"road_strip_max_m"`
 	TrenchShare    float64 `yaml:"trench_share"`
+	// LowDeckSamples: bridge samples allowed under terrain.pipeline.bridge_min_clear_m over a road
+	// (Hong Kong: Overture stacks Mid-Levels flyovers and their slip roads at one level).
+	LowDeckSamples int `yaml:"low_deck_samples"`
 }
 
 type TreeInventory struct {

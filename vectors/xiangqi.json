@@ -1,0 +1,6000 @@
+{
+ "module": "xiangqi",
+ "specVersion": 1,
+ "$comment": "specs/minigames/xiangqi.md; AI moves as {by: ai, level} decided by aiAction (negamax over the ai stream), player moves written out (chosen by a second negamax bot); recorded by web (metro vectors record --client web --module xiangqi).",
+ "cases": [
+  {
+   "name": "level 1: the player mates quickly (player bot level 4)",
+   "config": {
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "maxPlies": 200,
+    "fastPlies": 80
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "from": 64,
+      "to": 1
+     },
+     "state": {
+      "board": "rCeakaehr..........c.....c.p.p.p.p.p..................P.P.P.P.P.......C..........RHEAKAEHR",
+      "turn": "ai",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": ".reakaehr..........c.....c.p.p.p.p.p..................P.P.P.P.P.......C..........RHEAKAEHR",
+      "turn": "player",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 70,
+      "to": 7
+     },
+     "state": {
+      "board": ".reakaeCr..........c.....c.p.p.p.p.p..................P.P.P.P.P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": ".reakaer...........c.....c.p.p.p.p.p..................P.P.P.P.P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 54,
+      "to": 45
+     },
+     "state": {
+      "board": ".reakaer...........c.....c.p.p.p.p.p.........P..........P.P.P.P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "r.eakaer...........c.....c.p.p.p.p.p.........P..........P.P.P.P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 56,
+      "to": 47
+     },
+     "state": {
+      "board": "r.eakaer...........c.....c.p.p.p.p.p.........P.P..........P.P.P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": ".reakaer...........c.....c.p.p.p.p.p.........P.P..........P.P.P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 58,
+      "to": 49
+     },
+     "state": {
+      "board": ".reakaer...........c.....c.p.p.p.p.p.........P.P.P..........P.P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 9,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "r.eakaer...........c.....c.p.p.p.p.p.........P.P.P..........P.P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 10,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 60,
+      "to": 51
+     },
+     "state": {
+      "board": "r.eakaer...........c.....c.p.p.p.p.p.........P.P.P.P..........P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 11,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": ".reakaer...........c.....c.p.p.p.p.p.........P.P.P.P..........P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 12,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 62,
+      "to": 53
+     },
+     "state": {
+      "board": ".reakaer...........c.....c.p.p.p.p.p.........P.P.P.P.P...........................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 13,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": ".r.akaer..........ec.....c.p.p.p.p.p.........P.P.P.P.P...........................RHEAKAEHR",
+      "turn": "player",
+      "plies": 14,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 82,
+      "to": 63
+     },
+     "state": {
+      "board": ".r.akaer..........ec.....c.p.p.p.p.p.........P.P.P.P.P.........H.................R.EAKAEHR",
+      "turn": "ai",
+      "plies": 15,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "r..akaer..........ec.....c.p.p.p.p.p.........P.P.P.P.P.........H.................R.EAKAEHR",
+      "turn": "player",
+      "plies": 16,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 63,
+      "to": 46
+     },
+     "state": {
+      "board": "r..akaer..........ec.....c.p.p.p.p.p.........PHP.P.P.P...........................R.EAKAEHR",
+      "turn": "ai",
+      "plies": 17,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": ".r.akaer..........ec.....c.p.p.p.p.p.........PHP.P.P.P...........................R.EAKAEHR",
+      "turn": "player",
+      "plies": 18,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 46,
+      "to": 27
+     },
+     "state": {
+      "board": ".r.akaer..........ec.....c.H.p.p.p.p.........P.P.P.P.P...........................R.EAKAEHR",
+      "turn": "ai",
+      "plies": 19,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": ".r.akaer..........ec.......H.p.p.p.p.........P.P.P.PcP...........................R.EAKAEHR",
+      "turn": "player",
+      "plies": 20,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 45,
+      "to": 36
+     },
+     "state": {
+      "board": ".r.akaer..........ec.......H.p.p.p.pP..........P.P.PcP...........................R.EAKAEHR",
+      "turn": "ai",
+      "plies": 21,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": ".r.akaer..........ec.......H.p.p.p.pP..........P.c.P.P...........................R.EAKAEHR",
+      "turn": "player",
+      "plies": 22,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 88,
+      "to": 69
+     },
+     "state": {
+      "board": ".r.akaer..........ec.......H.p.p.p.pP..........P.c.P.P...............H...........R.EAKAE.R",
+      "turn": "ai",
+      "plies": 23,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": ".r.akaer..........ec.......H.p.p.p.pP..........P...P.c...............H...........R.EAKAE.R",
+      "turn": "player",
+      "plies": 24,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 89,
+      "to": 53
+     },
+     "state": {
+      "board": ".r.akaer..........ec.......H.p.p.p.pP..........P...P.R...............H...........R.EAKAE..",
+      "turn": "ai",
+      "plies": 25,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "r..akaer..........ec.......H.p.p.p.pP..........P...P.R...............H...........R.EAKAE..",
+      "turn": "player",
+      "plies": 26,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 53,
+      "to": 35
+     },
+     "state": {
+      "board": "r..akaer..........ec.......H.p.p.p.RP..........P...P.................H...........R.EAKAE..",
+      "turn": "ai",
+      "plies": 27,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "..rakaer..........ec.......H.p.p.p.RP..........P...P.................H...........R.EAKAE..",
+      "turn": "player",
+      "plies": 28,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 35,
+      "to": 33
+     },
+     "state": {
+      "board": "..rakaer..........ec.......H.p.p.R..P..........P...P.................H...........R.EAKAE..",
+      "turn": "ai",
+      "plies": 29,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "..rakae...........ec.......H.p.p.R..P..........P...Pr................H...........R.EAKAE..",
+      "turn": "player",
+      "plies": 30,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 69,
+      "to": 52
+     },
+     "state": {
+      "board": "..rakae...........ec.......H.p.p.R..P..........P...PH............................R.EAKAE..",
+      "turn": "ai",
+      "plies": 31,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "r..akae...........ec.......H.p.p.R..P..........P...PH............................R.EAKAE..",
+      "turn": "player",
+      "plies": 32,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 33,
+      "to": 6
+     },
+     "state": {
+      "board": "r..akaR...........ec.......H.p.p....P..........P...PH............................R.EAKAE..",
+      "turn": "ai",
+      "plies": 33,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "r...kaR......a....ec.......H.p.p....P..........P...PH............................R.EAKAE..",
+      "turn": "player",
+      "plies": 34,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 51,
+      "to": 42
+     },
+     "state": {
+      "board": "r...kaR......a....ec.......H.p.p....P.....P....P....H............................R.EAKAE..",
+      "turn": "ai",
+      "plies": 35,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": ".r..kaR......a....ec.......H.p.p....P.....P....P....H............................R.EAKAE..",
+      "turn": "player",
+      "plies": 36,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 6,
+      "to": 7
+     },
+     "state": {
+      "board": ".r..ka.R.....a....ec.......H.p.p....P.....P....P....H............................R.EAKAE..",
+      "turn": "ai",
+      "plies": 37,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": ".r..ka.R.....a....e......c.H.p.p....P.....P....P....H............................R.EAKAE..",
+      "turn": "player",
+      "plies": 38,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 52,
+      "to": 35
+     },
+     "state": {
+      "board": ".r..ka.R.....a....e......c.H.p.p...HP.....P....P.................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 39,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": ".r..ka.R.....a...........c.H.p.p...HP.e...P....P.................................R.EAKAE..",
+      "turn": "player",
+      "plies": 40,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 7,
+      "to": 25
+     },
+     "state": {
+      "board": ".r..ka.......a...........R.H.p.p...HP.e...P....P.................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 41,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "..r.ka.......a...........R.H.p.p...HP.e...P....P.................................R.EAKAE..",
+      "turn": "player",
+      "plies": 42,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 47,
+      "to": 38
+     },
+     "state": {
+      "board": "..r.ka.......a...........R.H.p.p...HP.P...P......................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 43,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "..r.ka.......a...........R.H...p...HP.p...P......................................R.EAKAE..",
+      "turn": "player",
+      "plies": 44,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 25,
+      "to": 7
+     },
+     "state": {
+      "board": "..r.ka.R.....a.............H...p...HP.p...P......................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 45,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "..r.ka.R.....a.............H...p...HP.....P....p.................................R.EAKAE..",
+      "turn": "player",
+      "plies": 46,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 7,
+      "to": 6
+     },
+     "state": {
+      "board": "..r.kaR......a.............H...p...HP.....P....p.................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 47,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "....kaR......a.............H...p...HP.r...P....p.................................R.EAKAE..",
+      "turn": "player",
+      "plies": 48,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 27,
+      "to": 38
+     },
+     "state": {
+      "board": "....kaR......a.................p...HP.H...P....p.................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 49,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "...k.aR......a.................p...HP.H...P....p.................................R.EAKAE..",
+      "turn": "player",
+      "plies": 50,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 38,
+      "to": 31
+     },
+     "state": {
+      "board": "...k.aR......a.................H...HP.....P....p.................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 51,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "....kaR......a.................H...HP.....P....p.................................R.EAKAE..",
+      "turn": "player",
+      "plies": 52,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 6,
+      "to": 7
+     },
+     "state": {
+      "board": "....ka.R.....a.................H...HP.....P....p.................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 53,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "...k.a.R.....a.................H...HP.....P....p.................................R.EAKAE..",
+      "turn": "player",
+      "plies": 54,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 7,
+      "to": 6
+     },
+     "state": {
+      "board": "...k.aR......a.................H...HP.....P....p.................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 55,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "....kaR......a.................H...HP.....P....p.................................R.EAKAE..",
+      "turn": "player",
+      "plies": 56,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 6,
+      "to": 7
+     },
+     "state": {
+      "board": "....ka.R.....a.................H...HP.....P....p.................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 57,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "...k.a.R.....a.................H...HP.....P....p.................................R.EAKAE..",
+      "turn": "player",
+      "plies": 58,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 7,
+      "to": 6
+     },
+     "state": {
+      "board": "...k.aR......a.................H...HP.....P....p.................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 59,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "....kaR......a.................H...HP.....P....p.................................R.EAKAE..",
+      "turn": "player",
+      "plies": 60,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 6,
+      "to": 7
+     },
+     "state": {
+      "board": "....ka.R.....a.................H...HP.....P....p.................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 61,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "...k.a.R.....a.................H...HP.....P....p.................................R.EAKAE..",
+      "turn": "player",
+      "plies": 62,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 7,
+      "to": 6
+     },
+     "state": {
+      "board": "...k.aR......a.................H...HP.....P....p.................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 63,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "board": "...k.aR................a.......H...HP.....P....p.................................R.EAKAE..",
+      "turn": "player",
+      "plies": 64,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 6,
+      "to": 5
+     },
+     "state": {
+      "board": "...k.R.................a.......H...HP.....P....p.................................R.EAKAE..",
+      "turn": "ai",
+      "plies": 65,
+      "over": true,
+      "winner": "player",
+      "byCount": false,
+      "rng": 1
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 380,
+    "byCount": false,
+    "player": 38,
+    "ai": 4,
+    "plies": 65
+   }
+  },
+  {
+   "name": "level 2: a longer game (player bot level 3)",
+   "config": {
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "maxPlies": 200,
+    "fastPlies": 80
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "from": 64,
+      "to": 1
+     },
+     "state": {
+      "board": "rCeakaehr..........c.....c.p.p.p.p.p..................P.P.P.P.P.......C..........RHEAKAEHR",
+      "turn": "ai",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": ".reakaehr..........c.....c.p.p.p.p.p..................P.P.P.P.P.......C..........RHEAKAEHR",
+      "turn": "player",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 70,
+      "to": 7
+     },
+     "state": {
+      "board": ".reakaeCr..........c.....c.p.p.p.p.p..................P.P.P.P.P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": ".reakaeCr.c..............c.p.p.p.p.p..................P.P.P.P.P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 7,
+      "to": 16
+     },
+     "state": {
+      "board": ".reakae.r.c.....C........c.p.p.p.p.p..................P.P.P.P.P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": ".reakae.r.c.....C.......c..p.p.p.p.p..................P.P.P.P.P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 16,
+      "to": 11
+     },
+     "state": {
+      "board": ".reakae.r.cC............c..p.p.p.p.p..................P.P.P.P.P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": ".reakae.r.cC...............p.p.p.p.p..................P.P.P.c.P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 11,
+      "to": 12
+     },
+     "state": {
+      "board": ".reakae.r.c.C..............p.p.p.p.p..................P.P.P.c.P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 9,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": ".reakae.r.c.C..............p.p.p.p.p..................P.c.P...P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 10,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 58,
+      "to": 49
+     },
+     "state": {
+      "board": ".reakae.r.c.C..............p.p.p.p.p.............P....P.c.....P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 11,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "r.eakae.r.c.C..............p.p.p.p.p.............P....P.c.....P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 12,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 12,
+      "to": 21
+     },
+     "state": {
+      "board": "r.eakae.r.c..........C.....p.p.p.p.p.............P....P.c.....P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 13,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": ".reakae.r.c..........C.....p.p.p.p.p.............P....P.c.....P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 14,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 21,
+      "to": 12
+     },
+     "state": {
+      "board": ".reakae.r.c.C..............p.p.p.p.p.............P....P.c.....P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 15,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "r.eakae.r.c.C..............p.p.p.p.p.............P....P.c.....P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 16,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 12,
+      "to": 14
+     },
+     "state": {
+      "board": "r.eakae.r.c...C............p.p.p.p.p.............P....P.c.....P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 17,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": ".reakae.r.c...C............p.p.p.p.p.............P....P.c.....P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 18,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 14,
+      "to": 77
+     },
+     "state": {
+      "board": ".reakae.r.c................p.p.p.p.p.............P....P.c.....P..............C...RHEAKAEHR",
+      "turn": "ai",
+      "plies": 19,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "r.eakae.r.c................p.p.p.p.p.............P....P.c.....P..............C...RHEAKAEHR",
+      "turn": "player",
+      "plies": 20,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 54,
+      "to": 45
+     },
+     "state": {
+      "board": "r.eakae.r.c................p.p.p.p.p.........P...P......c.....P..............C...RHEAKAEHR",
+      "turn": "ai",
+      "plies": 21,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "r.eakae.r........c.........p.p.p.p.p.........P...P......c.....P..............C...RHEAKAEHR",
+      "turn": "player",
+      "plies": 22,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 45,
+      "to": 36
+     },
+     "state": {
+      "board": "r.eakae.r........c.........p.p.p.p.pP............P......c.....P..............C...RHEAKAEHR",
+      "turn": "ai",
+      "plies": 23,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "r.eakae.r........c...........p.p.p.pp............P......c.....P..............C...RHEAKAEHR",
+      "turn": "player",
+      "plies": 24,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 49,
+      "to": 40
+     },
+     "state": {
+      "board": "r.eakae.r........c...........p.p.p.pp...P...............c.....P..............C...RHEAKAEHR",
+      "turn": "ai",
+      "plies": 25,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "r.eakae.r........c...........p...p.pp...p...............c.....P..............C...RHEAKAEHR",
+      "turn": "player",
+      "plies": 26,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 77,
+      "to": 76
+     },
+     "state": {
+      "board": "r.eakae.r........c...........p...p.pp...p...............c.....P.............C....RHEAKAEHR",
+      "turn": "ai",
+      "plies": 27,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "r.eakae.r....c...............p...p.pp...p...............c.....P.............C....RHEAKAEHR",
+      "turn": "player",
+      "plies": 28,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 76,
+      "to": 13
+     },
+     "state": {
+      "board": "r.eakae.r....C...............p...p.pp...p...............c.....P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 29,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "r.e.kae.r....a...............p...p.pp...p...............c.....P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 30,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 62,
+      "to": 53
+     },
+     "state": {
+      "board": "r.e.kae.r....a...............p...p.pp...p............P..c........................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 31,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": ".re.kae.r....a...............p...p.pp...p............P..c........................RHEAKAEHR",
+      "turn": "player",
+      "plies": 32,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 82,
+      "to": 63
+     },
+     "state": {
+      "board": ".re.kae.r....a...............p...p.pp...p............P..c......H.................R.EAKAEHR",
+      "turn": "ai",
+      "plies": 33,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": ".re.kae.r....a...............p...p.p....p....p.......P..c......H.................R.EAKAEHR",
+      "turn": "player",
+      "plies": 34,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 63,
+      "to": 56
+     },
+     "state": {
+      "board": ".re.kae.r....a...............p...p.p....p....p.......P..H........................R.EAKAEHR",
+      "turn": "ai",
+      "plies": 35,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": ".re.kae.r....a...............p...p.p.........p...p...P..H........................R.EAKAEHR",
+      "turn": "player",
+      "plies": 36,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 56,
+      "to": 45
+     },
+     "state": {
+      "board": ".re.kae.r....a...............p...p.p.........H...p...P...........................R.EAKAEHR",
+      "turn": "ai",
+      "plies": 37,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "r.e.kae.r....a...............p...p.p.........H...p...P...........................R.EAKAEHR",
+      "turn": "player",
+      "plies": 38,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 53,
+      "to": 44
+     },
+     "state": {
+      "board": "r.e.kae.r....a...............p...p.p........PH...p...............................R.EAKAEHR",
+      "turn": "ai",
+      "plies": 39,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "..e.kae.rr...a...............p...p.p........PH...p...............................R.EAKAEHR",
+      "turn": "player",
+      "plies": 40,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 44,
+      "to": 35
+     },
+     "state": {
+      "board": "..e.kae.rr...a...............p...p.P.........H...p...............................R.EAKAEHR",
+      "turn": "ai",
+      "plies": 41,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "..e.ka..rr...a............e..p...p.P.........H...p...............................R.EAKAEHR",
+      "turn": "player",
+      "plies": 42,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 35,
+      "to": 26
+     },
+     "state": {
+      "board": "..e.ka..rr...a............P..p...p...........H...p...............................R.EAKAEHR",
+      "turn": "ai",
+      "plies": 43,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "..e.ka..r....a............P..p...p...........r...p...............................R.EAKAEHR",
+      "turn": "player",
+      "plies": 44,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 81,
+      "to": 45
+     },
+     "state": {
+      "board": "..e.ka..r....a............P..p...p...........R...p.................................EAKAEHR",
+      "turn": "ai",
+      "plies": 45,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "..e.ka.......a............r..p...p...........R...p.................................EAKAEHR",
+      "turn": "player",
+      "plies": 46,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 89,
+      "to": 26
+     },
+     "state": {
+      "board": "..e.ka.......a............R..p...p...........R...p.................................EAKAEH.",
+      "turn": "ai",
+      "plies": 47,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "....ka.......a....e.......R..p...p...........R...p.................................EAKAEH.",
+      "turn": "player",
+      "plies": 48,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 26,
+      "to": 18
+     },
+     "state": {
+      "board": "....ka.......a....R..........p...p...........R...p.................................EAKAEH.",
+      "turn": "ai",
+      "plies": 49,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "....ka.......a....R..........p............p..R...p.................................EAKAEH.",
+      "turn": "player",
+      "plies": 50,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 45,
+      "to": 49
+     },
+     "state": {
+      "board": "....ka.......a....R..........p............p......R.................................EAKAEH.",
+      "turn": "ai",
+      "plies": 51,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "board": "....ka.......a....R..........p...................R.p...............................EAKAEH.",
+      "turn": "player",
+      "plies": 52,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 18,
+      "to": 0
+     },
+     "state": {
+      "board": "R...ka.......a...............p...................R.p...............................EAKAEH.",
+      "turn": "ai",
+      "plies": 53,
+      "over": true,
+      "winner": "player",
+      "byCount": false,
+      "rng": 2
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 300,
+    "byCount": false,
+    "player": 30,
+    "ai": 7,
+    "plies": 53
+   }
+  },
+  {
+   "name": "level 3: sloppy player (player bot level 1)",
+   "config": {
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "maxPlies": 200,
+    "fastPlies": 80
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "from": 64,
+      "to": 1
+     },
+     "state": {
+      "board": "rCeakaehr..........c.....c.p.p.p.p.p..................P.P.P.P.P.......C..........RHEAKAEHR",
+      "turn": "ai",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "rCeakaehr..........c....c..p.p.p.p.p..................P.P.P.P.P.......C..........RHEAKAEHR",
+      "turn": "player",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 1,
+      "to": 3
+     },
+     "state": {
+      "board": "r.eCkaehr..........c....c..p.p.p.p.p..................P.P.P.P.P.......C..........RHEAKAEHR",
+      "turn": "ai",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "r.ek.aehr..........c....c..p.p.p.p.p..................P.P.P.P.P.......C..........RHEAKAEHR",
+      "turn": "player",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 54,
+      "to": 45
+     },
+     "state": {
+      "board": "r.ek.aehr..........c....c..p.p.p.p.p.........P..........P.P.P.P.......C..........RHEAKAEHR",
+      "turn": "ai",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "r.ek.aehr..........c.......p.p.p.p.p.........P..........P.P.c.P.......C..........RHEAKAEHR",
+      "turn": "player",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 45,
+      "to": 36
+     },
+     "state": {
+      "board": "r.ek.aehr..........c.......p.p.p.p.pP...................P.P.c.P.......C..........RHEAKAEHR",
+      "turn": "ai",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": ".rek.aehr..........c.......p.p.p.p.pP...................P.P.c.P.......C..........RHEAKAEHR",
+      "turn": "player",
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 36,
+      "to": 27
+     },
+     "state": {
+      "board": ".rek.aehr..........c.......P.p.p.p.p....................P.P.c.P.......C..........RHEAKAEHR",
+      "turn": "ai",
+      "plies": 9,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": ".rek.aehr..........c.......P.p.p.p.p....................c.P...P.......C..........RHEAKAEHR",
+      "turn": "player",
+      "plies": 10,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 81,
+      "to": 54
+     },
+     "state": {
+      "board": ".rek.aehr..........c.......P.p.p.p.p..................R.c.P...P.......C...........HEAKAEHR",
+      "turn": "ai",
+      "plies": 11,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": ".rek.aehr..........c.......P.p.p.p.p...........c......R...P...P.......C...........HEAKAEHR",
+      "turn": "player",
+      "plies": 12,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 27,
+      "to": 18
+     },
+     "state": {
+      "board": ".rek.aehr.........Pc.........p.p.p.p...........c......R...P...P.......C...........HEAKAEHR",
+      "turn": "ai",
+      "plies": 13,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": ".r.k.aehr.........ec.........p.p.p.p...........c......R...P...P.......C...........HEAKAEHR",
+      "turn": "player",
+      "plies": 14,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 84,
+      "to": 76
+     },
+     "state": {
+      "board": ".r.k.aehr.........ec.........p.p.p.p...........c......R...P...P.......C.....A.....HE.KAEHR",
+      "turn": "ai",
+      "plies": 15,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": ".rek.aehr..........c.........p.p.p.p...........c......R...P...P.......C.....A.....HE.KAEHR",
+      "turn": "player",
+      "plies": 16,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 58,
+      "to": 49
+     },
+     "state": {
+      "board": ".rek.aehr..........c.........p.p.p.p...........c.P....R.......P.......C.....A.....HE.KAEHR",
+      "turn": "ai",
+      "plies": 17,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "..ek.aehr.r........c.........p.p.p.p...........c.P....R.......P.......C.....A.....HE.KAEHR",
+      "turn": "player",
+      "plies": 18,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 49,
+      "to": 40
+     },
+     "state": {
+      "board": "..ek.aehr.r........c.........p.p.p.p....P......c......R.......P.......C.....A.....HE.KAEHR",
+      "turn": "ai",
+      "plies": 19,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "..ek.aehr.r........c.........p...p.p....p......c......R.......P.......C.....A.....HE.KAEHR",
+      "turn": "player",
+      "plies": 20,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 70,
+      "to": 25
+     },
+     "state": {
+      "board": "..ek.aehr.r........c.....C...p...p.p....p......c......R.......P.............A.....HE.KAEHR",
+      "turn": "ai",
+      "plies": 21,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "..ek.aehr.r........c.....C...p...p.p...........c.p....R.......P.............A.....HE.KAEHR",
+      "turn": "player",
+      "plies": 22,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 25,
+      "to": 16
+     },
+     "state": {
+      "board": "..ek.aehr.r.....C..c.........p...p.p...........c.p....R.......P.............A.....HE.KAEHR",
+      "turn": "ai",
+      "plies": 23,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "..ek.aehr.......r..c.........p...p.p...........c.p....R.......P.............A.....HE.KAEHR",
+      "turn": "player",
+      "plies": 24,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 54,
+      "to": 0
+     },
+     "state": {
+      "board": "R.ek.aehr.......r..c.........p...p.p...........c.p............P.............A.....HE.KAEHR",
+      "turn": "ai",
+      "plies": 25,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "R.e.kaehr.......r..c.........p...p.p...........c.p............P.............A.....HE.KAEHR",
+      "turn": "player",
+      "plies": 26,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 0,
+      "to": 2
+     },
+     "state": {
+      "board": "..R.kaehr.......r..c.........p...p.p...........c.p............P.............A.....HE.KAEHR",
+      "turn": "ai",
+      "plies": 27,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "..c.kaehr.......r..c.........p...p.p.............p............P.............A.....HE.KAEHR",
+      "turn": "player",
+      "plies": 28,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 82,
+      "to": 65
+     },
+     "state": {
+      "board": "..c.kaehr.......r..c.........p...p.p.............p............P..H..........A......E.KAEHR",
+      "turn": "ai",
+      "plies": 29,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "....kaehr.......r..c.........p...p.p.............p............P..c..........A......E.KAEHR",
+      "turn": "player",
+      "plies": 30,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 62,
+      "to": 53
+     },
+     "state": {
+      "board": "....kaehr.......r..c.........p...p.p.............p...P...........c..........A......E.KAEHR",
+      "turn": "ai",
+      "plies": 31,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "....kaehr.......r............p...p.p.............p...P...........c..........A.....cE.KAEHR",
+      "turn": "player",
+      "plies": 32,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 76,
+      "to": 84
+     },
+     "state": {
+      "board": "....kaehr.......r............p...p.p.............p...P...........c................cEAKAEHR",
+      "turn": "ai",
+      "plies": 33,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "...k.aehr.......r............p...p.p.............p...P...........c................cEAKAEHR",
+      "turn": "player",
+      "plies": 34,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 53,
+      "to": 44
+     },
+     "state": {
+      "board": "...k.aehr.......r............p...p.p........P....p...............c................cEAKAEHR",
+      "turn": "ai",
+      "plies": 35,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "...k.aehr.......r............p...p..........p....p...............c................cEAKAEHR",
+      "turn": "player",
+      "plies": 36,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 86,
+      "to": 76
+     },
+     "state": {
+      "board": "...k.aehr.......r............p...p..........p....p...............c..........A.....cEAK.EHR",
+      "turn": "ai",
+      "plies": 37,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "....kaehr.......r............p...p..........p....p...............c..........A.....cEAK.EHR",
+      "turn": "player",
+      "plies": 38,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 89,
+      "to": 44
+     },
+     "state": {
+      "board": "....kaehr.......r............p...p..........R....p...............c..........A.....cEAK.EH.",
+      "turn": "ai",
+      "plies": 39,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "....kaehr.......r............p...p..........R..c.p..........................A.....cEAK.EH.",
+      "turn": "player",
+      "plies": 40,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 44,
+      "to": 8
+     },
+     "state": {
+      "board": "....kaehR.......r............p...p.............c.p..........................A.....cEAK.EH.",
+      "turn": "ai",
+      "plies": 41,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "....kaehR....................p...p.............c.p..........................A.....cEAK.Er.",
+      "turn": "player",
+      "plies": 42,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 8,
+      "to": 17
+     },
+     "state": {
+      "board": "....kaeh.........R...........p...p.............c.p..........................A.....cEAK.Er.",
+      "turn": "ai",
+      "plies": 43,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "....kaeh.........R...........p...p.............c.p..........................A.....cEAK.r..",
+      "turn": "player",
+      "plies": 44,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 76,
+      "to": 86
+     },
+     "state": {
+      "board": "....kaeh.........R...........p...p.............c.p................................cEAKAr..",
+      "turn": "ai",
+      "plies": 45,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "...k.aeh.........R...........p...p.............c.p................................cEAKAr..",
+      "turn": "player",
+      "plies": 46,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 17,
+      "to": 8
+     },
+     "state": {
+      "board": "...k.aehR....................p...p.............c.p................................cEAKAr..",
+      "turn": "ai",
+      "plies": 47,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "...k.ae.R...............h....p...p.............c.p................................cEAKAr..",
+      "turn": "player",
+      "plies": 48,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 8,
+      "to": 6
+     },
+     "state": {
+      "board": "...k.aR.................h....p...p.............c.p................................cEAKAr..",
+      "turn": "ai",
+      "plies": 49,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "...k.aR......h...............p...p.............c.p................................cEAKAr..",
+      "turn": "player",
+      "plies": 50,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 6,
+      "to": 5
+     },
+     "state": {
+      "board": "...k.R.......h...............p...p.............c.p................................cEAKAr..",
+      "turn": "ai",
+      "plies": 51,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": ".....R......kh...............p...p.............c.p................................cEAKAr..",
+      "turn": "player",
+      "plies": 52,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 5,
+      "to": 0
+     },
+     "state": {
+      "board": "R...........kh...............p...p.............c.p................................cEAKAr..",
+      "turn": "ai",
+      "plies": 53,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "R...........kh...............p...p.............c.p.................................EcKAr..",
+      "turn": "player",
+      "plies": 54,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 0,
+      "to": 1
+     },
+     "state": {
+      "board": ".R..........kh...............p...p.............c.p.................................EcKAr..",
+      "turn": "ai",
+      "plies": 55,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": ".R..........kh...............p...p.............c.p.................................E.Kcr..",
+      "turn": "player",
+      "plies": 56,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 1,
+      "to": 0
+     },
+     "state": {
+      "board": "R...........kh...............p...p.............c.p.................................E.Kcr..",
+      "turn": "ai",
+      "plies": 57,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "R...........kh...............p...p.............c.p.................................c.K.r..",
+      "turn": "player",
+      "plies": 58,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 85,
+      "to": 76
+     },
+     "state": {
+      "board": "R...........kh...............p...p.............c.p..........................K......c...r..",
+      "turn": "ai",
+      "plies": 59,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "R............h.......k.......p...p.............c.p..........................K......c...r..",
+      "turn": "player",
+      "plies": 60,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 0,
+      "to": 1
+     },
+     "state": {
+      "board": ".R...........h.......k.......p...p.............c.p..........................K......c...r..",
+      "turn": "ai",
+      "plies": 61,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": ".R..................hk.......p...p.............c.p..........................K......c...r..",
+      "turn": "player",
+      "plies": 62,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 1,
+      "to": 0
+     },
+     "state": {
+      "board": "R...................hk.......p...p.............c.p..........................K......c...r..",
+      "turn": "ai",
+      "plies": 63,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "R...........k.......h........p...p.............c.p..........................K......c...r..",
+      "turn": "player",
+      "plies": 64,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 0,
+      "to": 36
+     },
+     "state": {
+      "board": "............k.......h........p...p..R..........c.p..........................K......c...r..",
+      "turn": "ai",
+      "plies": 65,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "...k................h........p...p..R..........c.p..........................K......c...r..",
+      "turn": "player",
+      "plies": 66,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 36,
+      "to": 18
+     },
+     "state": {
+      "board": "...k..............R.h........p...p.............c.p..........................K......c...r..",
+      "turn": "ai",
+      "plies": 67,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": ".h.k..............R..........p...p.............c.p..........................K......c...r..",
+      "turn": "player",
+      "plies": 68,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 18,
+      "to": 0
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c.p..........................K......c...r..",
+      "turn": "ai",
+      "plies": 69,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c.p..........................K.r....c......",
+      "turn": "player",
+      "plies": 70,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 76,
+      "to": 67
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c.p.................K..........r....c......",
+      "turn": "ai",
+      "plies": 71,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p........K..........r....c......",
+      "turn": "player",
+      "plies": 72,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 67,
+      "to": 68
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p.........K.........r....c......",
+      "turn": "ai",
+      "plies": 73,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c...........p........K.........r....c......",
+      "turn": "player",
+      "plies": 74,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 68,
+      "to": 67
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c...........p.......K..........r....c......",
+      "turn": "ai",
+      "plies": 75,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p........K..........r....c......",
+      "turn": "player",
+      "plies": 76,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 67,
+      "to": 68
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p.........K.........r....c......",
+      "turn": "ai",
+      "plies": 77,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c...........p........K.........r....c......",
+      "turn": "player",
+      "plies": 78,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 68,
+      "to": 67
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c...........p.......K..........r....c......",
+      "turn": "ai",
+      "plies": 79,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p........K..........r....c......",
+      "turn": "player",
+      "plies": 80,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 67,
+      "to": 68
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p.........K.........r....c......",
+      "turn": "ai",
+      "plies": 81,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c...........p........K.........r....c......",
+      "turn": "player",
+      "plies": 82,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 68,
+      "to": 67
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c...........p.......K..........r....c......",
+      "turn": "ai",
+      "plies": 83,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p........K..........r....c......",
+      "turn": "player",
+      "plies": 84,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 67,
+      "to": 68
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p.........K.........r....c......",
+      "turn": "ai",
+      "plies": 85,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c...........p........K.........r....c......",
+      "turn": "player",
+      "plies": 86,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 68,
+      "to": 67
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c...........p.......K..........r....c......",
+      "turn": "ai",
+      "plies": 87,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p........K..........r....c......",
+      "turn": "player",
+      "plies": 88,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 67,
+      "to": 68
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p.........K.........r....c......",
+      "turn": "ai",
+      "plies": 89,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c...........p........K.........r....c......",
+      "turn": "player",
+      "plies": 90,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 68,
+      "to": 67
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c...........p.......K..........r....c......",
+      "turn": "ai",
+      "plies": 91,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p........K..........r....c......",
+      "turn": "player",
+      "plies": 92,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 67,
+      "to": 68
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p.........K.........r....c......",
+      "turn": "ai",
+      "plies": 93,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c...........p........K.........r....c......",
+      "turn": "player",
+      "plies": 94,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 68,
+      "to": 67
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c...........p.......K..........r....c......",
+      "turn": "ai",
+      "plies": 95,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p........K..........r....c......",
+      "turn": "player",
+      "plies": 96,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 67,
+      "to": 68
+     },
+     "state": {
+      "board": "Rh.k.........................p...p.............c..........p.........K.........r....c......",
+      "turn": "ai",
+      "plies": 97,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p...................c....p.........K.........r....c......",
+      "turn": "player",
+      "plies": 98,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 0,
+      "to": 63
+     },
+     "state": {
+      "board": ".h.k.........................p...p...................c....p....R....K.........r....c......",
+      "turn": "ai",
+      "plies": 99,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "...k........h................p...p...................c....p....R....K.........r....c......",
+      "turn": "player",
+      "plies": 100,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 63,
+      "to": 0
+     },
+     "state": {
+      "board": "R..k........h................p...p...................c....p.........K.........r....c......",
+      "turn": "ai",
+      "plies": 101,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "Rh.k.........................p...p...................c....p.........K.........r....c......",
+      "turn": "player",
+      "plies": 102,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 0,
+      "to": 1
+     },
+     "state": {
+      "board": ".R.k.........................p...p...................c....p.........K.........r....c......",
+      "turn": "ai",
+      "plies": 103,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": ".R..........k................p...p...................c....p.........K.........r....c......",
+      "turn": "player",
+      "plies": 104,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 1,
+      "to": 28
+     },
+     "state": {
+      "board": "............k...............Rp...p...................c....p.........K.........r....c......",
+      "turn": "ai",
+      "plies": 105,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "............k...............Rp...p...................c.....p........K.........r....c......",
+      "turn": "player",
+      "plies": 106,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 68,
+      "to": 67
+     },
+     "state": {
+      "board": "............k...............Rp...p...................c.....p.......K..........r....c......",
+      "turn": "ai",
+      "plies": 107,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "............k.............c.Rp...p.........................p.......K..........r....c......",
+      "turn": "player",
+      "plies": 108,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 28,
+      "to": 29
+     },
+     "state": {
+      "board": "............k.............c..R...p.........................p.......K..........r....c......",
+      "turn": "ai",
+      "plies": 109,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "............k.............c..R...p........................p........K..........r....c......",
+      "turn": "player",
+      "plies": 110,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 67,
+      "to": 68
+     },
+     "state": {
+      "board": "............k.............c..R...p........................p.........K.........r....c......",
+      "turn": "ai",
+      "plies": 111,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "............k.............c..R...p.........................p........K.........r....c......",
+      "turn": "player",
+      "plies": 112,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 68,
+      "to": 67
+     },
+     "state": {
+      "board": "............k.............c..R...p.........................p.......K..........r....c......",
+      "turn": "ai",
+      "plies": 113,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "............k.............c..R...p........................p........K..........r....c......",
+      "turn": "player",
+      "plies": 114,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 67,
+      "to": 68
+     },
+     "state": {
+      "board": "............k.............c..R...p........................p.........K.........r....c......",
+      "turn": "ai",
+      "plies": 115,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "............k.............c..R...p.........................p........K.........r....c......",
+      "turn": "player",
+      "plies": 116,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 68,
+      "to": 67
+     },
+     "state": {
+      "board": "............k.............c..R...p.........................p.......K..........r....c......",
+      "turn": "ai",
+      "plies": 117,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "............k.............c..R...p........................p........K..........r....c......",
+      "turn": "player",
+      "plies": 118,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 67,
+      "to": 68
+     },
+     "state": {
+      "board": "............k.............c..R...p........................p.........K.........r....c......",
+      "turn": "ai",
+      "plies": 119,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "............k.............c..R...p.........................p........K.........r....c......",
+      "turn": "player",
+      "plies": 120,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 68,
+      "to": 67
+     },
+     "state": {
+      "board": "............k.............c..R...p.........................p.......K..........r....c......",
+      "turn": "ai",
+      "plies": 121,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "board": "............k................R...p..........c..............p.......K..........r....c......",
+      "turn": "player",
+      "plies": 122,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 3
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 29,
+      "to": 30
+     },
+     "state": {
+      "board": "............k.................R..p..........c..............p.......K..........r....c......",
+      "turn": "ai",
+      "plies": 123,
+      "over": true,
+      "winner": "player",
+      "byCount": false,
+      "rng": 3
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 2,
+    "score": 90,
+    "byCount": false,
+    "player": 9,
+    "ai": 20,
+    "plies": 123
+   }
+  },
+  {
+   "name": "level 4: player bot level 2",
+   "config": {
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "maxPlies": 200,
+    "fastPlies": 80
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "from": 88,
+      "to": 71
+     },
+     "state": {
+      "board": "rheakaehr..........c.....c.p.p.p.p.p..................P.P.P.P.P.C.....CH.........RHEAKAE.R",
+      "turn": "ai",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "rheakaehr................c.p.p.p.p.p..................P.P.P.P.P.C.....CH.........RcEAKAE.R",
+      "turn": "player",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 70,
+      "to": 7
+     },
+     "state": {
+      "board": "rheakaeCr................c.p.p.p.p.p..................P.P.P.P.P.C......H.........RcEAKAE.R",
+      "turn": "ai",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "rheakaer.................c.p.p.p.p.p..................P.P.P.P.P.C......H.........RcEAKAE.R",
+      "turn": "player",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 81,
+      "to": 82
+     },
+     "state": {
+      "board": "rheakaer.................c.p.p.p.p.p..................P.P.P.P.P.C......H..........REAKAE.R",
+      "turn": "ai",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": ".heakaer.r...............c.p.p.p.p.p..................P.P.P.P.P.C......H..........REAKAE.R",
+      "turn": "player",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 54,
+      "to": 45
+     },
+     "state": {
+      "board": ".heakaer.r...............c.p.p.p.p.p.........P..........P.P.P.P.C......H..........REAKAE.R",
+      "turn": "ai",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "..eakaer.r........h......c.p.p.p.p.p.........P..........P.P.P.P.C......H..........REAKAE.R",
+      "turn": "player",
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 45,
+      "to": 36
+     },
+     "state": {
+      "board": "..eakaer.r........h......c.p.p.p.p.pP...................P.P.P.P.C......H..........REAKAE.R",
+      "turn": "ai",
+      "plies": 9,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "..eakaer.r........h......c...p.p.p.pp...................P.P.P.P.C......H..........REAKAE.R",
+      "turn": "player",
+      "plies": 10,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 56,
+      "to": 47
+     },
+     "state": {
+      "board": "..eakaer.r........h......c...p.p.p.pp..........P..........P.P.P.C......H..........REAKAE.R",
+      "turn": "ai",
+      "plies": 11,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "..eakaer.r........h......c...p.p.p.p.........p.P..........P.P.P.C......H..........REAKAE.R",
+      "turn": "player",
+      "plies": 12,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 47,
+      "to": 38
+     },
+     "state": {
+      "board": "..eakaer.r........h......c...p.p.p.p..P......p............P.P.P.C......H..........REAKAE.R",
+      "turn": "ai",
+      "plies": 13,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "..eakaer.r.h.............c...p.p.p.p..P......p............P.P.P.C......H..........REAKAE.R",
+      "turn": "player",
+      "plies": 14,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 38,
+      "to": 29
+     },
+     "state": {
+      "board": "..eakaer.r.h.............c...P.p.p.p.........p............P.P.P.C......H..........REAKAE.R",
+      "turn": "ai",
+      "plies": 15,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...akaer.r.h......e......c...P.p.p.p.........p............P.P.P.C......H..........REAKAE.R",
+      "turn": "player",
+      "plies": 16,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 29,
+      "to": 20
+     },
+     "state": {
+      "board": "...akaer.r.h......e.P....c.....p.p.p.........p............P.P.P.C......H..........REAKAE.R",
+      "turn": "ai",
+      "plies": 17,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "h..akaer.r........e.P....c.....p.p.p.........p............P.P.P.C......H..........REAKAE.R",
+      "turn": "player",
+      "plies": 18,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 20,
+      "to": 11
+     },
+     "state": {
+      "board": "h..akaer.r.P......e......c.....p.p.p.........p............P.P.P.C......H..........REAKAE.R",
+      "turn": "ai",
+      "plies": 19,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...akaer.r.h......e......c.....p.p.p.........p............P.P.P.C......H..........REAKAE.R",
+      "turn": "player",
+      "plies": 20,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 58,
+      "to": 49
+     },
+     "state": {
+      "board": "...akaer.r.h......e......c.....p.p.p.........p...P..........P.P.C......H..........REAKAE.R",
+      "turn": "ai",
+      "plies": 21,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "....kaer.r.h.a....e......c.....p.p.p.........p...P..........P.P.C......H..........REAKAE.R",
+      "turn": "player",
+      "plies": 22,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 49,
+      "to": 40
+     },
+     "state": {
+      "board": "....kaer.r.h.a....e......c.....p.p.p....P....p..............P.P.C......H..........REAKAE.R",
+      "turn": "ai",
+      "plies": 23,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "....kaer.r.h.a....e......c.......p.p....p....p..............P.P.C......H..........REAKAE.R",
+      "turn": "player",
+      "plies": 24,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 60,
+      "to": 51
+     },
+     "state": {
+      "board": "....kaer.r.h.a....e......c.......p.p....p....p.....P..........P.C......H..........REAKAE.R",
+      "turn": "ai",
+      "plies": 25,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "....kaer.r.h.a....e...c..........p.p....p....p.....P..........P.C......H..........REAKAE.R",
+      "turn": "player",
+      "plies": 26,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 64,
+      "to": 67
+     },
+     "state": {
+      "board": "....kaer.r.h.a....e...c..........p.p....p....p.....P..........P....C...H..........REAKAE.R",
+      "turn": "ai",
+      "plies": 27,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "....kaer.r.h.a....e..............p.p....p....p.....P..........P....c...H..........REAKAE.R",
+      "turn": "player",
+      "plies": 28,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 83,
+      "to": 67
+     },
+     "state": {
+      "board": "....kaer.r.h.a....e..............p.p....p....p.....P..........P....E...H..........R.AKAE.R",
+      "turn": "ai",
+      "plies": 29,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "....kaer.r.h.a....e..............p.p.........p...p.P..........P....E...H..........R.AKAE.R",
+      "turn": "player",
+      "plies": 30,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 82,
+      "to": 1
+     },
+     "state": {
+      "board": ".R..kaer.r.h.a....e..............p.p.........p...p.P..........P....E...H............AKAE.R",
+      "turn": "ai",
+      "plies": 31,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": ".R.akaer.r.h......e..............p.p.........p...p.P..........P....E...H............AKAE.R",
+      "turn": "player",
+      "plies": 32,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 84,
+      "to": 76
+     },
+     "state": {
+      "board": ".R.akaer.r.h......e..............p.p.........p...p.P..........P....E...H....A........KAE.R",
+      "turn": "ai",
+      "plies": 33,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": ".R.a.aer.r.h.k....e..............p.p.........p...p.P..........P....E...H....A........KAE.R",
+      "turn": "player",
+      "plies": 34,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 1,
+      "to": 46
+     },
+     "state": {
+      "board": "...a.aer.r.h.k....e..............p.p.........pR..p.P..........P....E...H....A........KAE.R",
+      "turn": "ai",
+      "plies": 35,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.aer.r.h.k....e..............p.p..........p..p.P..........P....E...H....A........KAE.R",
+      "turn": "player",
+      "plies": 36,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 62,
+      "to": 53
+     },
+     "state": {
+      "board": "...a.aer.r.h.k....e..............p.p..........p..p.P.P.............E...H....A........KAE.R",
+      "turn": "ai",
+      "plies": 37,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a.r.r.h.k....e...e..........p.p..........p..p.P.P.............E...H....A........KAE.R",
+      "turn": "player",
+      "plies": 38,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 85,
+      "to": 84
+     },
+     "state": {
+      "board": "...a.a.r.r.h.k....e...e..........p.p..........p..p.P.P.............E...H....A.......K.AE.R",
+      "turn": "ai",
+      "plies": 39,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.ar..r.h.k....e...e..........p.p..........p..p.P.P.............E...H....A.......K.AE.R",
+      "turn": "player",
+      "plies": 40,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 51,
+      "to": 42
+     },
+     "state": {
+      "board": "...a.ar..r.h.k....e...e..........p.p......P...p..p...P.............E...H....A.......K.AE.R",
+      "turn": "ai",
+      "plies": 41,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.ar...rh.k....e...e..........p.p......P...p..p...P.............E...H....A.......K.AE.R",
+      "turn": "player",
+      "plies": 42,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 42,
+      "to": 33
+     },
+     "state": {
+      "board": "...a.ar...rh.k....e...e..........P.p..........p..p...P.............E...H....A.......K.AE.R",
+      "turn": "ai",
+      "plies": 43,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a....rh.k....e...e..........r.p..........p..p...P.............E...H....A.......K.AE.R",
+      "turn": "player",
+      "plies": 44,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 53,
+      "to": 44
+     },
+     "state": {
+      "board": "...a.a....rh.k....e...e..........r.p........P.p..p.................E...H....A.......K.AE.R",
+      "turn": "ai",
+      "plies": 45,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a....rh.k....e...e..........r..........p.p..p.................E...H....A.......K.AE.R",
+      "turn": "player",
+      "plies": 46,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 67,
+      "to": 47
+     },
+     "state": {
+      "board": "...a.a....rh.k....e...e..........r..........p.pE.p.....................H....A.......K.AE.R",
+      "turn": "ai",
+      "plies": 47,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a....rh.k....e...e..........r..........p..p.p.....................H....A.......K.AE.R",
+      "turn": "player",
+      "plies": 48,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 71,
+      "to": 52
+     },
+     "state": {
+      "board": "...a.a....rh.k....e...e..........r..........p..p.p..H.......................A.......K.AE.R",
+      "turn": "ai",
+      "plies": 49,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a.....h.k....e...e..........r..........p..p.p..H.......................A.....r.K.AE.R",
+      "turn": "player",
+      "plies": 50,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 84,
+      "to": 75
+     },
+     "state": {
+      "board": "...a.a.....h.k....e...e..........r..........p..p.p..H......................KA.....r...AE.R",
+      "turn": "ai",
+      "plies": 51,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "..ea.a.....h.k........e..........r..........p..p.p..H......................KA.....r...AE.R",
+      "turn": "player",
+      "plies": 52,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 89,
+      "to": 80
+     },
+     "state": {
+      "board": "..ea.a.....h.k........e..........r..........p..p.p..H......................KA...R.r...AE..",
+      "turn": "ai",
+      "plies": 53,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "..ea.a.....h.k........e.....................p..p.p..H......................KA...R.r...Ar..",
+      "turn": "player",
+      "plies": 54,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 80,
+      "to": 44
+     },
+     "state": {
+      "board": "..ea.a.....h.k........e.....................R..p.p..H......................KA.....r...Ar..",
+      "turn": "ai",
+      "plies": 55,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a.....h.k....e...e.....................R..p.p..H......................KA.....r...Ar..",
+      "turn": "player",
+      "plies": 56,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 44,
+      "to": 8
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H......................KA.....r...Ar..",
+      "turn": "ai",
+      "plies": 57,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H....................r.KA.........Ar..",
+      "turn": "player",
+      "plies": 58,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 75,
+      "to": 66
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H.............K......r..A.........Ar..",
+      "turn": "ai",
+      "plies": 59,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H...........r.K.........A.........Ar..",
+      "turn": "player",
+      "plies": 60,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 66,
+      "to": 75
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H...........r..........KA.........Ar..",
+      "turn": "ai",
+      "plies": 61,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H....................r.KA.........Ar..",
+      "turn": "player",
+      "plies": 62,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 75,
+      "to": 66
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H.............K......r..A.........Ar..",
+      "turn": "ai",
+      "plies": 63,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H...........r.K.........A.........Ar..",
+      "turn": "player",
+      "plies": 64,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 66,
+      "to": 75
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H...........r..........KA.........Ar..",
+      "turn": "ai",
+      "plies": 65,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H....................r.KA.........Ar..",
+      "turn": "player",
+      "plies": 66,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 75,
+      "to": 66
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H.............K......r..A.........Ar..",
+      "turn": "ai",
+      "plies": 67,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H...........r.K.........A.........Ar..",
+      "turn": "player",
+      "plies": 68,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 66,
+      "to": 75
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H...........r..........KA.........Ar..",
+      "turn": "ai",
+      "plies": 69,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H....................r.KA.........Ar..",
+      "turn": "player",
+      "plies": 70,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 75,
+      "to": 66
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H.............K......r..A.........Ar..",
+      "turn": "ai",
+      "plies": 71,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H...........r.K.........A.........Ar..",
+      "turn": "player",
+      "plies": 72,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 66,
+      "to": 75
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H...........r..........KA.........Ar..",
+      "turn": "ai",
+      "plies": 73,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H....................r.KA.........Ar..",
+      "turn": "player",
+      "plies": 74,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 75,
+      "to": 66
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p.p..H.............K......r..A.........Ar..",
+      "turn": "ai",
+      "plies": 75,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.a..R..h.k....e...e........................p..p.H.............K......r..A.........Ar..",
+      "turn": "player",
+      "plies": 76,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 8,
+      "to": 5
+     },
+     "state": {
+      "board": "...a.R.....h.k....e...e........................p..p.H.............K......r..A.........Ar..",
+      "turn": "ai",
+      "plies": 77,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...a.R.....h.k....e...e........................p..p.H.............K.........r.........Ar..",
+      "turn": "player",
+      "plies": 78,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 86,
+      "to": 76
+     },
+     "state": {
+      "board": "...a.R.....h.k....e...e........................p..p.H.............K.........A..........r..",
+      "turn": "ai",
+      "plies": 79,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "h..a.R.......k....e...e........................p..p.H.............K.........A..........r..",
+      "turn": "player",
+      "plies": 80,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 5,
+      "to": 3
+     },
+     "state": {
+      "board": "h..R.........k....e...e........................p..p.H.............K.........A..........r..",
+      "turn": "ai",
+      "plies": 81,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...R.......h.k....e...e........................p..p.H.............K.........A..........r..",
+      "turn": "player",
+      "plies": 82,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 3,
+      "to": 0
+     },
+     "state": {
+      "board": "R..........h.k....e...e........................p..p.H.............K.........A..........r..",
+      "turn": "ai",
+      "plies": 83,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "h............k....e...e........................p..p.H.............K.........A..........r..",
+      "turn": "player",
+      "plies": 84,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 52,
+      "to": 33
+     },
+     "state": {
+      "board": "h............k....e...e..........H.............p..p...............K.........A..........r..",
+      "turn": "ai",
+      "plies": 85,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "h...k.............e...e..........H.............p..p...............K.........A..........r..",
+      "turn": "player",
+      "plies": 86,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 33,
+      "to": 22
+     },
+     "state": {
+      "board": "h...k.............e...H........................p..p...............K.........A..........r..",
+      "turn": "ai",
+      "plies": 87,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "....k.............eh..H........................p..p...............K.........A..........r..",
+      "turn": "player",
+      "plies": 88,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 22,
+      "to": 5
+     },
+     "state": {
+      "board": "....kH............eh...........................p..p...............K.........A..........r..",
+      "turn": "ai",
+      "plies": 89,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": ".....k............eh...........................p..p...............K.........A..........r..",
+      "turn": "player",
+      "plies": 90,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 66,
+      "to": 67
+     },
+     "state": {
+      "board": ".....k............eh...........................p..p................K........A..........r..",
+      "turn": "ai",
+      "plies": 91,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "..............k...eh...........................p..p................K........A..........r..",
+      "turn": "player",
+      "plies": 92,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 76,
+      "to": 66
+     },
+     "state": {
+      "board": "..............k...eh...........................p..p...............AK...................r..",
+      "turn": "ai",
+      "plies": 93,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": ".....k............eh...........................p..p...............AK...................r..",
+      "turn": "player",
+      "plies": 94,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 67,
+      "to": 68
+     },
+     "state": {
+      "board": ".....k............eh...........................p..p...............A.K..................r..",
+      "turn": "ai",
+      "plies": 95,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "....k.............eh...........................p..p...............A.K..................r..",
+      "turn": "player",
+      "plies": 96,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 66,
+      "to": 76
+     },
+     "state": {
+      "board": "....k.............eh...........................p..p.................K.......A..........r..",
+      "turn": "ai",
+      "plies": 97,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "..e.k..............h...........................p..p.................K.......A..........r..",
+      "turn": "player",
+      "plies": 98,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 68,
+      "to": 77
+     },
+     "state": {
+      "board": "..e.k..............h...........................p..p.........................AK.........r..",
+      "turn": "ai",
+      "plies": 99,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "..e.k..............h......................r....p..p.........................AK............",
+      "turn": "player",
+      "plies": 100,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 76,
+      "to": 66
+     },
+     "state": {
+      "board": "..e.k..............h......................r....p..p...............A..........K............",
+      "turn": "ai",
+      "plies": 101,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "....k.............eh......................r....p..p...............A..........K............",
+      "turn": "player",
+      "plies": 102,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 66,
+      "to": 76
+     },
+     "state": {
+      "board": "....k.............eh......................r....p..p.........................AK............",
+      "turn": "ai",
+      "plies": 103,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "...k..............eh......................r....p..p.........................AK............",
+      "turn": "player",
+      "plies": 104,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 76,
+      "to": 84
+     },
+     "state": {
+      "board": "...k..............eh......................r....p..p..........................K......A.....",
+      "turn": "ai",
+      "plies": 105,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "....k.............eh......................r....p..p..........................K......A.....",
+      "turn": "player",
+      "plies": 106,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 77,
+      "to": 68
+     },
+     "state": {
+      "board": "....k.............eh......................r....p..p.................K...............A.....",
+      "turn": "ai",
+      "plies": 107,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "....k.............eh...........................p..p.........r.......K...............A.....",
+      "turn": "player",
+      "plies": 108,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 68,
+      "to": 77
+     },
+     "state": {
+      "board": "....k.............eh...........................p..p.........r................K......A.....",
+      "turn": "ai",
+      "plies": 109,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "board": "....k.............eh...........................p..p........r.................K......A.....",
+      "turn": "player",
+      "plies": 110,
+      "over": true,
+      "winner": "ai",
+      "byCount": false,
+      "rng": 4
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 20,
+    "byCount": false,
+    "player": 2,
+    "ai": 19,
+    "plies": 110
+   }
+  },
+  {
+   "name": "level 5: timeout mid-game (player bot level 4)",
+   "config": {
+    "aiDepth": [
+     1,
+     1,
+     2,
+     2,
+     3
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "maxPlies": 200,
+    "fastPlies": 80
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "from": 64,
+      "to": 1
+     },
+     "state": {
+      "board": "rCeakaehr..........c.....c.p.p.p.p.p..................P.P.P.P.P.......C..........RHEAKAEHR",
+      "turn": "ai",
+      "plies": 1,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": ".reakaehr..........c.....c.p.p.p.p.p..................P.P.P.P.P.......C..........RHEAKAEHR",
+      "turn": "player",
+      "plies": 2,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 70,
+      "to": 7
+     },
+     "state": {
+      "board": ".reakaeCr..........c.....c.p.p.p.p.p..................P.P.P.P.P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 3,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": ".reakaer...........c.....c.p.p.p.p.p..................P.P.P.P.P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 4,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 54,
+      "to": 45
+     },
+     "state": {
+      "board": ".reakaer...........c.....c.p.p.p.p.p.........P..........P.P.P.P..................RHEAKAEHR",
+      "turn": "ai",
+      "plies": 5,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": ".reakaer..........c......c.p.p.p.p.p.........P..........P.P.P.P..................RHEAKAEHR",
+      "turn": "player",
+      "plies": 6,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 82,
+      "to": 63
+     },
+     "state": {
+      "board": ".reakaer..........c......c.p.p.p.p.p.........P..........P.P.P.PH.................R.EAKAEHR",
+      "turn": "ai",
+      "plies": 7,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..eakaer..........c......c.p.p.p.p.p.........P..........P.P.P.PHr................R.EAKAEHR",
+      "turn": "player",
+      "plies": 8,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 45,
+      "to": 36
+     },
+     "state": {
+      "board": "..eakaer..........c......c.p.p.p.p.pP...................P.P.P.PHr................R.EAKAEHR",
+      "turn": "ai",
+      "plies": 9,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..eakaer.................c.p.p.p.p.pc...................P.P.P.PHr................R.EAKAEHR",
+      "turn": "player",
+      "plies": 10,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 63,
+      "to": 46
+     },
+     "state": {
+      "board": "..eakaer.................c.p.p.p.p.pc.........H.........P.P.P.P.r................R.EAKAEHR",
+      "turn": "ai",
+      "plies": 11,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..eakaer.................c.p.p.p.p.p....c.....H.........P.P.P.P.r................R.EAKAEHR",
+      "turn": "player",
+      "plies": 12,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 83,
+      "to": 67
+     },
+     "state": {
+      "board": "..eakaer.................c.p.p.p.p.p....c.....H.........P.P.P.P.r..E.............R..AKAEHR",
+      "turn": "ai",
+      "plies": 13,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..eakaer.................c.p.p.p.p.p....c.....r.........P.P.P.P....E.............R..AKAEHR",
+      "turn": "player",
+      "plies": 14,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 81,
+      "to": 27
+     },
+     "state": {
+      "board": "..eakaer.................c.R.p.p.p.p....c.....r.........P.P.P.P....E................AKAEHR",
+      "turn": "ai",
+      "plies": 15,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..eakaer..........c........R.p.p.p.p....c.....r.........P.P.P.P....E................AKAEHR",
+      "turn": "player",
+      "plies": 16,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 88,
+      "to": 69
+     },
+     "state": {
+      "board": "..eakaer..........c........R.p.p.p.p....c.....r.........P.P.P.P....E.H..............AKAE.R",
+      "turn": "ai",
+      "plies": 17,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..eakae...........c........R.p.p.p.p....c.....r.........P.P.P.P....E.Hr.............AKAE.R",
+      "turn": "player",
+      "plies": 18,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 69,
+      "to": 76
+     },
+     "state": {
+      "board": "..eakae...........c........R.p.p.p.p....c.....r.........P.P.P.P....E..r.....H.......AKAE.R",
+      "turn": "ai",
+      "plies": 19,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..eakae...........c........R.p.p.p.p........c.r.........P.P.P.P....E..r.....H.......AKAE.R",
+      "turn": "player",
+      "plies": 20,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 87,
+      "to": 71
+     },
+     "state": {
+      "board": "..eakae...........c........R.p.p.p.p........c.r.........P.P.P.P....E..rE....H.......AKA..R",
+      "turn": "ai",
+      "plies": 21,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..eakae...........c........R.p.p.p.p........c.r.........P.P.P.P....r...E....H.......AKA..R",
+      "turn": "player",
+      "plies": 22,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "from": 27,
+      "to": 36
+     },
+     "state": {
+      "board": "..eakae...........c..........p.p.p.pR.......c.r.........P.P.P.P....r...E....H.......AKA..R",
+      "turn": "ai",
+      "plies": 23,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "board": "..eakae...........c..........p.p.p.pR.........r.........P.P.P.P....r...c....H.......AKA..R",
+      "turn": "player",
+      "plies": 24,
+      "over": false,
+      "winner": "",
+      "byCount": false,
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "board": "..eakae...........c..........p.p.p.pR.........r.........P.P.P.P....r...c....H.......AKA..R",
+      "turn": "player",
+      "plies": 24,
+      "over": true,
+      "winner": "ai",
+      "byCount": true,
+      "rng": 5
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 300,
+    "byCount": true,
+    "player": 30,
+    "ai": 38,
+    "plies": 24
+   }
+  }
+ ]
+}

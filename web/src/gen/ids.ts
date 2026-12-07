@@ -3,7 +3,7 @@
 import type { MinigameMeta } from './schema';
 
 /** Cities with a content/cities/<id>/city.yaml. */
-export const cityIdValues = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio'] as const;
+export const cityIdValues = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong'] as const;
 export type CityId = (typeof cityIdValues)[number];
 export const cityIdNames: Record<CityId, string> = {
   nyc: "New York",
@@ -12,10 +12,11 @@ export const cityIdNames: Record<CityId, string> = {
   moscow: "Moskva",
   istanbul: "Istanbul",
   rio: "Rio de Janeiro",
+  hongkong: "Hong Kong",
 };
 
 /** Cars defined in content/cars/<id>.json. */
-export const carIdValues = ['bus_city', 'bus_iskra', 'coupe_nova', 'coupe_strada', 'hatch_city', 'hatch_pip', 'hatch_rally', 'kolo', 'kolobezka', 'kombi_fjord', 'kombi_woody', 'lidovka', 'limo_grand', 'limo_stretch', 'm0_coupe', 'micro_cruiser', 'micro_scoot', 'micro_suzume', 'mini_bolt', 'mini_dot', 'mini_momiji', 'mini_pebble', 'muscle_brute', 'muscle_bulldog', 'muscle_thunder', 'off_bloc', 'off_ridge', 'pickup_hauler', 'pickup_mesa', 'sedan_ceylan', 'sedan_crown', 'sedan_harbor', 'sedan_regent', 'sedan_sokol', 'spec_grill', 'spec_rickshaw', 'spec_trike', 'super_arrow', 'super_lumen', 'super_vento', 'taxi_ceylan', 'taxi_classic', 'taxi_kumo', 'taxi_metro', 'taxi_sokol', 'van_box', 'van_courier', 'van_dolmus', 'van_kotori', 'van_wander', 'vega_roadster', 'vet_skyliner', 'vet_tourer'] as const;
+export const carIdValues = ['bus_city', 'bus_iskra', 'coupe_nova', 'coupe_strada', 'hatch_city', 'hatch_pip', 'hatch_rally', 'kolo', 'kolobezka', 'kombi_fjord', 'kombi_woody', 'lidovka', 'limo_grand', 'limo_stretch', 'm0_coupe', 'micro_cruiser', 'micro_scoot', 'micro_suzume', 'mini_bolt', 'mini_dot', 'mini_momiji', 'mini_pebble', 'mini_tatu', 'muscle_brute', 'muscle_bulldog', 'muscle_thunder', 'off_bloc', 'off_ridge', 'pickup_hauler', 'pickup_mesa', 'sedan_ceylan', 'sedan_crown', 'sedan_harbor', 'sedan_regent', 'sedan_sokol', 'spec_grill', 'spec_mototaxi', 'spec_rickshaw', 'spec_trike', 'super_arrow', 'super_lumen', 'super_vento', 'taxi_ceylan', 'taxi_classic', 'taxi_hk_red', 'taxi_kumo', 'taxi_metro', 'taxi_sokol', 'van_box', 'van_courier', 'van_dolmus', 'van_hk_minibus', 'van_jangada', 'van_kotori', 'van_wander', 'vega_roadster', 'vet_skyliner', 'vet_tourer'] as const;
 export type CarId = (typeof carIdValues)[number];
 
 /** Minigame engines (METROPOLE_PLAN 9.3). */
@@ -23,7 +24,7 @@ export const engineIdValues = ['cards', 'board', 'dice', 'tiles', 'flick', 'rhyt
 export type EngineId = (typeof engineIdValues)[number];
 
 /** Minigames in content/minigames/catalog.yaml. */
-export const minigameIdValues = ['sirky', 'oko', 'dama', 'desetitisic', 'sipky', 'strelnice', 'taxi', 'koulena', 'kulicky', 'cara', 'nohejbal', 'piskvorky', 'ctyri', 'mlyn', 'reversi', 'lode', 'posuvne', 'kviz', 'prsi', 'srdce', 'kostky', 'prase', 'kulecnik', 'bowling', 'minigolf', 'had', 'cihly', 'krtek', 'hokej', 'drift', 'sprint', 'stickball', 'doubledutch', 'sachy', 'gorodki', 'durak', 'balik', 'dondurma', 'okey', 'daruma', 'kendama', 'shogi', 'dragonboat', 'mahjong', 'xiangqi'] as const;
+export const minigameIdValues = ['sirky', 'oko', 'dama', 'desetitisic', 'sipky', 'strelnice', 'taxi', 'koulena', 'kulicky', 'cara', 'nohejbal', 'piskvorky', 'ctyri', 'mlyn', 'reversi', 'lode', 'posuvne', 'kviz', 'prsi', 'srdce', 'kostky', 'prase', 'kulecnik', 'bowling', 'minigolf', 'had', 'cihly', 'krtek', 'hokej', 'drift', 'sprint', 'stickball', 'doubledutch', 'sachy', 'gorodki', 'durak', 'balik', 'dondurma', 'okey', 'daruma', 'kendama', 'shogi', 'botao', 'dragonboat', 'mahjong', 'xiangqi', 'futevolei', 'pipa'] as const;
 export type MinigameId = (typeof minigameIdValues)[number];
 
 /** Contract metadata of every minigame in content/minigames/catalog.yaml. */
@@ -70,7 +71,10 @@ export const minigameCatalog: Record<MinigameId, MinigameMeta> = {
   daruma: { id: 'daruma', engine: 'flick', targetLengthS: 180, cities: ['tokyo'], casinoLike: false },
   kendama: { id: 'kendama', engine: 'rhythm', targetLengthS: 180, cities: ['tokyo'], casinoLike: false },
   shogi: { id: 'shogi', engine: 'board', targetLengthS: 420, cities: ['tokyo'], casinoLike: false },
+  botao: { id: 'botao', engine: 'flick', targetLengthS: 300, cities: ['rio'], casinoLike: false },
   dragonboat: { id: 'dragonboat', engine: 'rhythm', targetLengthS: 180, cities: ['hongkong'], casinoLike: false },
   mahjong: { id: 'mahjong', engine: 'tiles', targetLengthS: 360, cities: ['hongkong'], casinoLike: false },
   xiangqi: { id: 'xiangqi', engine: 'board', targetLengthS: 420, cities: ['hongkong'], casinoLike: false },
+  futevolei: { id: 'futevolei', engine: 'sport', targetLengthS: 360, cities: ['rio'], casinoLike: false },
+  pipa: { id: 'pipa', engine: 'arcade', targetLengthS: 180, cities: ['rio'], casinoLike: false },
 };

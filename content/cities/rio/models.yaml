@@ -1,0 +1,188 @@
+# Landmark models (specs/models.md v7 "Ruční modely", plans/M10_RIO.md bod 10).
+# No open official 3-D city model of Rio de Janeiro with a checked licence, so the landmarks are
+# hand-built from parametric low-poly shapes (`source: manual`) like Moscow and Istanbul. The Lapa
+# Arches and the Municipal Theatre follow the OSM building parts that Overture carries
+# (building_part: footprints, heights, min heights, ODbL, NOTICE): the aqueduct's 43 lower and
+# 43 upper piers, the band between them and the water channel on top; the theatre's hall, stage
+# tower, dome and crown. The Metropolitan Cathedral, Candelária, the Glória church and the
+# Copacabana Fort are drawn after public dimensions on their Overture footprints. No statue model
+# (plan X7), no third-party 3-D models, no signs, letters or emblems (R10). Generator: measured
+# with DuckDB on the raw layers.
+#
+# Colours (design/tokens.json color.city.rio.model<Role>, by day): wall = white lime plaster and
+# concrete, stone = pale lioz limestone, copper = green dome patina, gold = gilded crowns,
+# glass = stained-glass blue, slate = dark steel cupolas.
+source: manual
+models:
+  metropolitan_cathedral:
+    # Metropolitan Cathedral of Saint Sebastian (1979): a truncated cone 75 m high and 106 m
+    # across at the base, four stained-glass bands from the foot to the cross-shaped skylight.
+    max_tris: 4000
+    manual:
+      origin: [-43.180696, -22.910808]
+      parts:
+        - id: metropolitan_cathedral
+          shapes:
+            - {kind: pyramid, sides: 32, r: 53.0, h: 75.0, top: 0.31, roof: glass, stripes: [wall, wall, wall, wall, wall, wall, wall, glass]}
+            - {kind: prism, size: [30.0, 5.0], z: 75.0, h: 1.5, walls: glass, roof: glass}
+            - {kind: prism, size: [5.0, 30.0], z: 75.0, h: 1.5, walls: glass, roof: glass}
+  candelaria_church:
+    # Candelária Church (1775–1877): the nave and transept facing the bay, two front towers with
+    # helmets and the stone dome on its drum over the crossing.
+    max_tris: 4000
+    manual:
+      origin: [-43.177807, -22.900841]
+      rot: 20
+      parts:
+        - id: candelaria_church
+          shapes:
+            - {kind: prism, from: fcf2b61c-5ac1-4f1f-a43a-81d283f3033a, simplify: 0.3, h: 20.0, walls: stone, roof: slate}
+            - {kind: gable, at: [1.0, -1.0], size: [70.0, 34.0], z: 20.0, h: 0.5, ridge: 8.0, walls: stone, roof: slate}
+            - {kind: prism, at: [-3.5, -1.0], sides: 16, r: 8.0, z: 20.0, h: 12.0, walls: stone, roof: stone}
+            - {kind: lathe, at: [-3.5, -1.0], sides: 16, r: 8.0, z: 32.0, h: 11.0, profile: dome, roof: stone}
+            - {kind: prism, at: [-3.5, -1.0], sides: 8, r: 1.8, z: 43.0, h: 4.0, walls: stone, roof: stone}
+            - {kind: lathe, at: [-3.5, -1.0], sides: 8, r: 1.8, z: 47.0, h: 3.0, profile: onion, roof: gold}
+            - {kind: prism, at: [32.5, 13.0], size: [8.0, 8.0], h: 38.0, walls: stone, roof: stone}
+            - {kind: lathe, at: [32.5, 13.0], sides: 8, r: 4.0, z: 38.0, h: 7.0, profile: helmet, roof: stone}
+            - {kind: prism, at: [32.5, -15.0], size: [8.0, 8.0], h: 38.0, walls: stone, roof: stone}
+            - {kind: lathe, at: [32.5, -15.0], sides: 8, r: 4.0, z: 38.0, h: 7.0, profile: helmet, roof: stone}
+  municipal_theatre:
+    # Theatro Municipal (1909): the hall under its hipped roof, the stage tower, the green dome on
+    # its drum and the gilded crown on top (OSM building parts).
+    max_tris: 4000
+    manual:
+      origin: [-43.176557, -22.909117]
+      parts:
+        - id: municipal_theatre
+          shapes:
+            - {kind: prism, from: 2b3ba677-6bb9-31d7-ae63-c7013e12d303, simplify: 0.3, h: 17.0, walls: wall, roof: copper}
+            - {kind: pyramid, from: 2b3ba677-6bb9-31d7-ae63-c7013e12d303, simplify: 0.3, z: 17.0, h: 3.5, top: 0.75, roof: copper}
+            - {kind: prism, from: 1e2348ea-c798-3a84-ac22-f174346d126d, simplify: 0.3, h: 32.35, walls: wall, roof: copper}
+            - {kind: prism, from: 04ed70ac-99c0-3654-8dc3-29ab335fe074, simplify: 0.3, h: 22.0, walls: wall, roof: copper}
+            - {kind: lathe, from: 04ed70ac-99c0-3654-8dc3-29ab335fe074, simplify: 0.3, z: 22.0, h: 7.13, profile: dome, roof: copper}
+            - {kind: lathe, from: 2088c79f-3f01-3a6a-8e8d-da626703081c, z: 29.13, h: 2.5, profile: onion, roof: gold}
+  lapa_arches:
+    # Lapa Arches (Carioca Aqueduct, 1750): 270 m of two tiers of arches, 17 m high. Each pier is an
+    # OSM building part (43 lower ones to 6 m, 43 upper ones from 8.5 m to 14.5 m), with the band
+    # between the tiers and the channel on top; the gaps are the arches.
+    max_tris: 4000
+    manual:
+      origin: [-43.179970, -22.913070]
+      parts:
+        - id: lapa_arches
+          shapes:
+            - {kind: prism, from: 90d343a1-4728-3c98-98f5-2efacf0e0e6f, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 0c54b19f-3239-3105-8c1b-08a96a6709ca, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 40e8e177-294d-32d4-aab4-88a723a0939a, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 919aa906-8c0e-3c99-9984-2ed804025188, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 650e4a29-3b6d-3975-a793-751f292381e4, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 7c54858b-fb21-310f-8aa5-a635ee8acb27, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: b44164c1-bd10-3ce4-a95d-89778ba29c0c, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 68c7382d-577e-3cbf-98fa-eda8f64c5c92, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 65bedd6f-10a2-352f-b9c3-b5bed8087168, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 26baa8a8-92c9-3d33-aa12-20d566f6ec21, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 4637b1a6-aea8-3ab1-9e87-b1aeeb66c144, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: e90d1701-dc6a-300a-b207-7f87a619ca7b, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 369bdf7b-446b-32b4-8dc3-0277f4db175a, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 0c4cf0af-7f17-32fc-826a-53c7af1119cd, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 3ddc53c9-48f2-3848-bb26-a133f31442bd, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: f196090b-80fb-3808-bb5b-199377037644, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: db03e175-9f26-3a48-80c9-66501b2ae43b, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: a3a2683f-963e-3613-8da7-a55cafb0a415, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 1b65d3e5-fcea-3762-ad38-dd9cd7a8687e, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 5186b6a9-1495-3aae-9b34-04060b4b5d52, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 0592daca-591b-3da8-931e-8814fdd161a0, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: f4b3c34e-74d1-3c3b-ab66-447002ad51b4, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: b0cd2400-f7ca-3416-9ecc-168914abb417, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: a8167cd5-0bab-3bdb-8055-a97569cc2ec4, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 78871145-4181-334a-b4e2-199314eb8ea8, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 53d9a08b-381b-3eb5-bdd3-fbc056719a69, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: eca1a1ec-6de0-3b8a-a90d-48122d80162e, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 5cbd0485-6277-3154-be2e-24a6e73e0422, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: f600164e-f53c-3c71-9863-291cb841f8d2, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 759ee389-db8d-336c-b658-12b11eeba64f, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: d13bc008-9865-3391-b682-2456554d7095, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: f0606523-9fe9-3372-ae72-e277cb5abc88, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: bf182d27-7091-30d4-bc35-de257f3a3bbd, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: a9aa1a64-2c13-3421-998d-5d6eadde2d65, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 26ceef13-e8b3-32c4-b5fe-50ebddc762a0, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 5bdbd573-c8c0-38e7-b46c-598d0715913c, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 43cd0311-bca3-3f9c-8477-a313dfa93997, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 1d747065-cd27-39f6-bdee-8a7fdb70485d, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 2b2d31fa-eee8-3517-b64a-4442dd4334d1, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 35b269f5-c64a-3c11-a759-bae3e7c4bee5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 7aaf3fa7-17b1-3dd1-8868-589015a46e04, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: c3059f26-1ca3-329e-9a2a-ca0772c83ad6, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 51426fbb-fc43-321f-8719-bbca74385a2b, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 258a3aec-8072-380e-bbc0-b46943bda8c6, z: 6, h: 2.5, walls: wall, roof: stone}
+            - {kind: prism, from: f0f92a61-c2d7-32b4-b3fc-609e38000f8e, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 31c26837-c05a-3db7-aeac-302d1334f0f9, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 75b51635-8ca6-324f-b5f0-3b688c5df270, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: a6f0619e-fb01-31d7-a296-a996691c0ab4, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 68e91a7d-bb3c-3e95-8c97-495218ed480a, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: b9d41ff8-affe-3ae6-9f79-dda481ff8e78, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 33dc1365-652f-35be-80e8-504cf1bd6852, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 7d2b3667-4d6b-347e-874f-966b75a6ea30, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 63b981c3-f090-30dc-a35a-0a42173e2605, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 7415491c-8cf7-36a0-bcdf-dbca3dca24a9, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 80458ba4-0bb1-3f05-b998-00d7e9ee797a, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: e98b260a-9fd4-30c5-a1d4-be93e655d449, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: f5cf2251-8150-3ff0-917c-ccb66fac8c3b, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 71b3a8b3-7d6d-3cf3-8dd5-53f043acb778, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 4d9d3de3-8efb-399b-8f5c-e8d7d5efa0d4, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 3e4ca467-ef6d-3c71-b02b-a418b607ced6, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 6558457b-244f-3213-9c54-67cd29d25011, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 3f47badd-b381-31c2-9ebd-0f401417ceae, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: b0530081-03cd-3fc3-b836-da29f571cd36, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 50d9c7d3-c5e3-3ba6-a3d7-46099274e213, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: a70d3f32-a81c-3da8-acf7-60b09acaa75c, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 79c9ff12-f532-3f2c-8c78-fac45f781eed, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: a16bc886-b9bc-39dc-be1e-897571c14fb6, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 4a40999b-0636-3e50-85e6-5658ff57a8a0, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: c7798e84-fa50-34c9-8ede-bb01f393851b, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: f4972bae-6e36-3dee-8c13-7f9a965e0374, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 7ab30fca-24bb-3fec-9972-6281529d9980, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: e7022781-bd56-318f-9a45-03d3fa51e3ed, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 4cc00dd6-e688-3619-b302-7e88688ef836, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: d8e7c9a2-1ab2-330d-a348-620a331a183f, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 7c268f04-2887-38ef-a732-171e455b69ef, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 07058702-acb1-3c09-987f-06d3af1eabf8, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: f0d7266b-6a65-3f28-bc01-1d4ec1666063, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: a6a7ffaa-dfd8-36ad-9d9f-347ffc67f435, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 4c037e54-8bdd-320d-a2b0-f1cf4f2f23bd, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 37927831-b765-3abe-815c-a090e649a6d8, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 5c9b6afe-5800-3906-9330-8e94d05c7f4e, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 44a1dc37-1d2d-3d41-bcc4-5370a70696ff, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 8a58dcda-c46c-325a-b3e5-af1c32c528f6, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 388d9901-a302-3893-b377-c5cf24197272, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 8a6c2455-97e1-37c2-bd42-8b8d3a05ea82, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 9d20c8b2-f841-30fa-b65d-9435d420a8e9, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: d71ca85a-fb75-39d9-a4c6-782d8210bf25, z: 8.5, h: 6, walls: wall, roof: stone}
+            - {kind: prism, from: 499e013f-f9d9-32de-a2c9-3da08450f8a2, z: 14, h: 3, walls: wall, roof: stone}
+  gloria_church:
+    # Church of Our Lady of Glória do Outeiro (1739) on its hill: two octagons (nave and chancel)
+    # with tent roofs and the bell tower facing the bay.
+    max_tris: 2000
+    manual:
+      origin: [-43.175391, -22.921517]
+      parts:
+        - id: gloria_church
+          shapes:
+            - {kind: prism, at: [1.2, 1.7], sides: 8, r: 8.5, rot: 22.5, h: 12.0, walls: wall, roof: roof}
+            - {kind: pyramid, at: [1.2, 1.7], sides: 8, r: 8.5, rot: 22.5, z: 12.0, h: 4.0, roof: roof}
+            - {kind: prism, at: [-3.2, -10.5], sides: 8, r: 6.5, rot: 22.5, h: 10.0, walls: wall, roof: roof}
+            - {kind: pyramid, at: [-3.2, -10.5], sides: 8, r: 6.5, rot: 22.5, z: 10.0, h: 3.5, roof: roof}
+            - {kind: prism, at: [3.4, 12.6], size: [5.5, 5.5], rot: 20, h: 20.0, walls: wall, roof: stone}
+            - {kind: pyramid, at: [3.4, 12.6], size: [5.5, 5.5], rot: 20, z: 20.0, h: 5.0, roof: stone}
+  copacabana_fort:
+    # Copacabana Fort (1914): the low casemate block on the point with its rounded seaward front
+    # and two steel gun cupolas on top.
+    max_tris: 2000
+    manual:
+      origin: [-43.184840, -22.985789]
+      parts:
+        - id: copacabana_fort
+          shapes:
+            - {kind: prism, from: a8a9d431-354c-4fdc-b64c-516bec915a67, simplify: 0.5, h: 7.0, walls: wall, roof: stone}
+            - {kind: lathe, at: [30.0, -6.0], sides: 16, r: 6.0, z: 7.0, h: 3.0, profile: dome, roof: slate}
+            - {kind: lathe, at: [16.0, -14.0], sides: 12, r: 4.5, z: 7.0, h: 2.5, profile: dome, roof: slate}

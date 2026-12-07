@@ -1,8 +1,9 @@
 # Tramvaje
 
-**version: 3** · P1 (jízda po kolejích, testy deterministických částí v obou klientech) / P2
+**version: 4** · P1 (jízda po kolejích, testy deterministických částí v obou klientech) / P2
 (kreslení) · plán: METROPOLE_PLAN 5.6 (Praha: tramvaje), `plans/M3_PRAHA.md` bod 5 · parita F-030
-· v3 pojistka skoku článku (`traffic.max_body_mps`)
+· v3 pojistka skoku článku (`traffic.max_body_mps`) · v4 patrová tramvaj jako vzhled podle města
+(`plans/M11_HONGKONG.md` X13, parita F-142; jen kreslení, pravidla beze změny)
 
 ## Účel
 
@@ -122,6 +123,15 @@ stopy pokračuje přímka jako ve v1.
 - Zastávky: ostrůvek podél koleje `color.trams.stop`, cedulka.
 - Článek: obdélník se zaoblenými rohy, barva `color.trams.body`, pruh `color.trams.stripe`,
   okna `color.trams.window`, v noci `color.trams.windowLit`; články od sebe `trams.joint_gap_m`.
+- **Patrová tramvaj (v4):** město s `trams.double_decker.<město> = true` (Hongkong) kreslí každý
+  článek jako samostatný patrový vůz: užší (šířka `car_width_m · trams.decker_width_frac`, délka
+  `car_length_m`), karoserie `color.trams.deckerBody`, krémový pás mezi patry
+  `color.trams.deckerStripe` po obou bocích, střecha `color.trams.deckerRoof`, dvě řady oken
+  na každém boku (dolní a horní patro) a čelní okno na **obou** koncích článku (vůz je obousměrný).
+  Shora vysoký vůz prozradí delší vržený stín: posun stínu je dvojnásobek běžného článku. Ve 3D
+  pohledu (F) je skříň dvakrát vyšší než běžný článek a má dva pásy oken. Město, které v mapě
+  není, kreslí běžné články. Těleso, srážky, počet článků i všechna čísla kroku zůstávají
+  (`car_width_m`, `cars_per_tram`); patro je jen vzhled.
 
 ## API
 
@@ -143,6 +153,9 @@ stopy pokračuje přímka jako ve v1.
 - Na jednokolejce tramvaj, která do hrany vjela dřív, protijedoucí projede (tramvaje spolu
   nekolidují). V Praze jsou koleje dvojkolejné, takže se to skoro nestane.
 - Proporce kolejnic, ostrůvku a oken jsou poměry v kódu klienta (jako vodorovné značení).
+- Patrová tramvaj (v4) je užší než její těleso (`decker_width_frac`), hráč se o ni tedy odrazí
+  kousek před nakresleným bokem; v Hongkongu jezdí v soupravě `cars_per_tram` patrových vozů
+  za sebou (pravidla jsou pro všechna města stejná).
 
 ## Hraniční případy
 

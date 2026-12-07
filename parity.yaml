@@ -987,14 +987,31 @@
   flutter: done
   web: done
 
+- id: F-121
+  name: "Místní vozidla Ria: Tatu 1300, Jangada Lotação, Moto Morro (M10-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-123
+  name: "Knoflíkový fotbal (Rio local, engine flick, futebol de botão, fiktivní barvy mužstev)"
+  level: P0
+  spec: specs/minigames/botao.md@1
+  vectors: vectors/botao.json
+  lead: web
+  flutter: todo
+  web: done
+
 - id: F-143
   name: "Mahjong (Hong Kong local, engine tiles, zjednodušený: 136 kamenů bez květin, volání chow/pung/kong, fan, 3 NPC)"
   level: P0
   spec: specs/minigames/mahjong.md@1
   vectors: vectors/mahjong.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-144
   name: "Čínské šachy xiangqi (Hong Kong local, engine board, úplná pravidla: palác, řeka, generálové se nevidí, dělo přes plentu)"
@@ -1002,8 +1019,8 @@
   spec: specs/minigames/xiangqi.md@1
   vectors: vectors/xiangqi.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-145
   name: "Dračí lodě (Hong Kong local, engine rhythm, závod na úder bubnu, výdrž a silový záběr)"
@@ -1011,7 +1028,7 @@
   spec: specs/minigames/dragonboat.md@1
   vectors: vectors/dragonboat.json
   lead: web
-  flutter: todo
+  flutter: done
   web: done
 
 - id: F-120
@@ -1019,13 +1036,55 @@
   level: P2
   spec: specs/cities.md@4
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-125
   name: Rio hills (terrain scenarios climb_33 and hold_33; W also drives the Rio hill routes on the real pack)
   level: P1
   spec: specs/terrain.md@5
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
+
+- id: F-122
+  name: "Futevôlei (Rio local, engine sport, plážový nohejbal bez rukou, poloha v písku)"
+  level: P0
+  spec: specs/minigames/futevolei.md@1
+  vectors: vectors/futevolei.json
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-124
+  name: "Souboj draků (Rio local, engine arcade, přeříznutí soupeřovy šňůry)"
+  level: P0
+  spec: specs/minigames/pipa.md@1
+  vectors: vectors/pipa.json
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-140
+  name: Hong Kong in the clients (bundled pack, palette style H, left-hand traffic, city switching)
+  level: P2
+  spec: specs/cities.md@4
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-141
+  name: "Místní vozidla Hongkongu: Fung 88 Cab, Pak Hok 16 (M11-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-142
+  name: "Patrová tramvaj jako vzhled tramvají v Hongkongu (trams v4, M11-S4)"
+  level: P2
+  spec: specs/trams.md@4
+  lead: web
+  flutter: done
+  web: done
