@@ -9,6 +9,7 @@ enum CityId {
   tokyo('tokyo', "Tokio"),
   moscow('moscow', "Moskva"),
   istanbul('istanbul', "Istanbul"),
+  rio('rio', "Rio de Janeiro"),
   hongkong('hongkong', "Hong Kong"),
   ;
 

@@ -3,7 +3,7 @@
 import type { MinigameMeta } from './schema';
 
 /** Cities with a content/cities/<id>/city.yaml. */
-export const cityIdValues = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong'] as const;
+export const cityIdValues = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong'] as const;
 export type CityId = (typeof cityIdValues)[number];
 export const cityIdNames: Record<CityId, string> = {
   nyc: "New York",
@@ -11,6 +11,7 @@ export const cityIdNames: Record<CityId, string> = {
   tokyo: "Tokio",
   moscow: "Moskva",
   istanbul: "Istanbul",
+  rio: "Rio de Janeiro",
   hongkong: "Hong Kong",
 };
 

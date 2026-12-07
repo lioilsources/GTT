@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray walking the misty forest road up toward Corcovado on a Sunday morning, waiting for the city to appear below.
+id: ray_street_7
+character: ray
+context: street
+city: rio
+beats:
+  - npc:
+      en: "Morning. Walking up the forest road too? In this mist? Good. Most people take the train up and miss the best part. The part where you can't see anything."
+      cs: "Dobré ráno. Taky jdeš lesní silnicí nahoru? V téhle mlze? Dobře. Většina lidí jede nahoru vláčkem a propásne to nejlepší. Tu část, kdy není nic vidět."
+    replies:
+      flirt:
+        en: "I can see you. That's enough for me."
+        cs: "Vidím tebe. To mi stačí."
+      joke:
+        en: "Can't see anything? Sounds like my GPS."
+        cs: "Není nic vidět? To zní jako moje navigace."
+      dry:
+        en: "Why is that the best part?"
+        cs: "Proč je to nejlepší část?"
+    reactions:
+      flirt:
+        en: "You can see an old man in a raincoat. Keep walking."
+        cs: "Vidíš starého chlapa v pláštěnce. Jdi dál."
+      joke:
+        en: "Your GPS and the mist have a lot in common. Both lie with confidence."
+        cs: "Navigace a mlha mají hodně společného. Obě sebevědomě lžou."
+      dry:
+        en: "Patience. Keep walking, you'll see. Or you won't, and then you will."
+        cs: "Trpělivost. Jdi dál, uvidíš. Nebo neuvidíš, a pak uvidíš."
+  - npc:
+      en: "Thirty years I drove the city below this mountain, looking up, thinking: the statue up there sees all my traffic jams. Now on Sundays I look down at them."
+      cs: "Třicet let jsem jezdil po městě pod touhle horou a myslel si: ta socha nahoře vidí všechny moje zácpy. Teď se na ně v neděli dívám shora já."
+    replies:
+      flirt:
+        en: "So now you're the one watching over the city."
+        cs: "Takže teď na město dohlížíš ty."
+      joke:
+        en: "Revenge. Very slow, very scenic."
+        cs: "Pomsta. Hodně pomalá, hodně malebná."
+      dry:
+        en: "A different view of the same streets."
+        cs: "Jiný pohled na stejné ulice."
+    reactions:
+      flirt:
+        en: "Watching, not over. I'm not that tall. Mind the roots."
+        cs: "Dívám se, nedohlížím. Tak vysoký nejsem. Pozor na kořeny."
+      joke:
+        en: "Revenge served with fog. The best kind."
+        cs: "Pomsta podávaná s mlhou. Ta nejlepší."
+      dry:
+        en: "Same streets, smaller jams. Everything looks easier from up here."
+        cs: "Stejné ulice, menší zácpy. Odsud vypadá všechno snazší."
+  - npc:
+      en: "Listen. Hear that? Birds, water dripping off leaves, a monkey arguing somewhere. Down there it's horns. Up here the forest drives itself."
+      cs: "Poslouchej. Slyšíš? Ptáci, kapky z listí, někde se hádá opice. Dole jsou to klaksony. Tady nahoře se les řídí sám."
+    replies:
+      flirt:
+        en: "And your voice. I like that sound too."
+        cs: "A tvůj hlas. Ten zvuk se mi taky líbí."
+      joke:
+        en: "That monkey sounds like a taxi driver."
+        cs: "Ta opice zní jako taxikář."
+      dry:
+        en: "Quiet. A different city."
+        cs: "Ticho. Jiné město."
+    reactions:
+      flirt:
+        en: "My voice belongs to the dispatcher. Listen to the birds."
+        cs: "Můj hlas patří dispečinku. Poslouchej ptáky."
+      joke:
+        en: "It is one. It's shouting at the other monkey for cutting in."
+        cs: "Taky je. Křičí na druhou opici, že ho předjela."
+      dry:
+        en: "Same city. The quiet half. Most people only know the loud one."
+        cs: "Stejné město. Ta tichá polovina. Většina lidí zná jen tu hlučnou."
+  - npc:
+      en: "Wait. Stop here. Look. The mist is tearing open. There's the Lagoa... the beaches... the bay. Like somebody pulled the cover off a painting."
+      cs: "Počkej. Zastav se. Podívej. Mlha se trhá. Tamhle je Lagoa... pláže... zátoka. Jako by někdo stáhl plachtu z obrazu."
+    replies:
+      flirt:
+        en: "Beautiful. Good to see it with you."
+        cs: "Nádhera. Dobře, že to vidím s tebou."
+      joke:
+        en: "And there's the traffic. Already. On a Sunday."
+        cs: "A tamhle je zácpa. Už teď. V neděli."
+      dry:
+        en: "Worth the walk."
+        cs: "Stálo to za tu cestu."
+    reactions:
+      flirt:
+        en: "With the mist, mostly. Take a picture, it closes again fast."
+        cs: "Hlavně s mlhou. Vyfoť si to, zase se rychle zavře."
+      joke:
+        en: "The tunnel exit. Always. Some things are eternal."
+        cs: "Výjezd z tunelu. Vždycky. Některé věci jsou věčné."
+      dry:
+        en: "Every time. Thirty years behind the wheel, and this is still the best view of the city."
+        cs: "Pokaždé. Třicet let za volantem a tohle je pořád nejlepší pohled na město."
+  - npc:
+      en: "There, the mist is back. That's the lesson. You don't take the view. You wait, and sometimes it takes you. I'm off down for a cafezinho. You keep going."
+      cs: "A je zpátky, mlha. To je ta lekce. Výhled si nevezmeš. Čekáš a občas si on vezme tebe. Já jdu dolů na cafezinho. Ty pokračuj nahoru."
+    replies:
+      flirt:
+        en: "One cafezinho together first?"
+        cs: "Nejdřív spolu jedno cafezinho?"
+      joke:
+        en: "The view took me. Breath, water and all."
+        cs: "Výhled si mě vzal. I s dechem a vodou."
+      dry:
+        en: "Got it. Thanks, Ray."
+        cs: "Rozumím. Díky, Rayi."
+    reactions:
+      flirt:
+        en: "Cafezinho is a solo sport. Keep climbing. Bye."
+        cs: "Cafezinho je individuální sport. Šplhej dál. Ahoj."
+      joke:
+        en: "Water's at the top. Breath comes back on the way down. Bye."
+        cs: "Voda je nahoře. Dech se vrátí cestou dolů. Ahoj."
+      dry:
+        en: "Any time. Mind the roots on the way. Bye."
+        cs: "Kdykoli. Cestou pozor na kořeny. Ahoj."

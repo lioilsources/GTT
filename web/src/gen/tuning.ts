@@ -5580,6 +5580,7 @@ export class TuningWeatherCities {
   tokyo: boolean;
   moscow: boolean;
   istanbul: boolean;
+  rio: boolean;
   hongkong: boolean;
 
   constructor(r: R) {
@@ -5588,6 +5589,7 @@ export class TuningWeatherCities {
     this.tokyo = r.b('tokyo');
     this.moscow = r.b('moscow');
     this.istanbul = r.b('istanbul');
+    this.rio = r.b('rio');
     this.hongkong = r.b('hongkong');
   }
 
@@ -5598,6 +5600,7 @@ export class TuningWeatherCities {
       tokyo: this.tokyo,
       moscow: this.moscow,
       istanbul: this.istanbul,
+      rio: this.rio,
       hongkong: this.hongkong,
     };
   }
@@ -5656,6 +5659,7 @@ export class TuningShopsCities {
   tokyo: boolean;
   moscow: boolean;
   istanbul: boolean;
+  rio: boolean;
   hongkong: boolean;
 
   constructor(r: R) {
@@ -5664,6 +5668,7 @@ export class TuningShopsCities {
     this.tokyo = r.b('tokyo');
     this.moscow = r.b('moscow');
     this.istanbul = r.b('istanbul');
+    this.rio = r.b('rio');
     this.hongkong = r.b('hongkong');
   }
 
@@ -5674,6 +5679,7 @@ export class TuningShopsCities {
       tokyo: this.tokyo,
       moscow: this.moscow,
       istanbul: this.istanbul,
+      rio: this.rio,
       hongkong: this.hongkong,
     };
   }
@@ -5853,6 +5859,7 @@ export class TuningStyleRisograph {
   tokyo: boolean;
   moscow: boolean;
   istanbul: boolean;
+  rio: boolean;
   hongkong: boolean;
 
   constructor(r: R) {
@@ -5861,6 +5868,7 @@ export class TuningStyleRisograph {
     this.tokyo = r.b('tokyo');
     this.moscow = r.b('moscow');
     this.istanbul = r.b('istanbul');
+    this.rio = r.b('rio');
     this.hongkong = r.b('hongkong');
   }
 
@@ -5871,6 +5879,7 @@ export class TuningStyleRisograph {
       tokyo: this.tokyo,
       moscow: this.moscow,
       istanbul: this.istanbul,
+      rio: this.rio,
       hongkong: this.hongkong,
     };
   }
@@ -5883,6 +5892,7 @@ export class TuningStyleCastShadow {
   tokyo: boolean;
   moscow: boolean;
   istanbul: boolean;
+  rio: boolean;
   hongkong: boolean;
 
   constructor(r: R) {
@@ -5891,6 +5901,7 @@ export class TuningStyleCastShadow {
     this.tokyo = r.b('tokyo');
     this.moscow = r.b('moscow');
     this.istanbul = r.b('istanbul');
+    this.rio = r.b('rio');
     this.hongkong = r.b('hongkong');
   }
 
@@ -5901,6 +5912,7 @@ export class TuningStyleCastShadow {
       tokyo: this.tokyo,
       moscow: this.moscow,
       istanbul: this.istanbul,
+      rio: this.rio,
       hongkong: this.hongkong,
     };
   }
@@ -5912,6 +5924,7 @@ export class TuningStyleCrosswalks {
   tokyo: boolean;
   moscow: boolean;
   istanbul: boolean;
+  rio: boolean;
   hongkong: boolean;
 
   constructor(r: R) {
@@ -5920,6 +5933,7 @@ export class TuningStyleCrosswalks {
     this.tokyo = r.b('tokyo');
     this.moscow = r.b('moscow');
     this.istanbul = r.b('istanbul');
+    this.rio = r.b('rio');
     this.hongkong = r.b('hongkong');
   }
 
@@ -5930,6 +5944,7 @@ export class TuningStyleCrosswalks {
       tokyo: this.tokyo,
       moscow: this.moscow,
       istanbul: this.istanbul,
+      rio: this.rio,
       hongkong: this.hongkong,
     };
   }
@@ -7133,6 +7148,7 @@ export class TuningTerrainPipeline {
   underwaterM: number;
   /** grade_clamp stops below this excess */
   gradeToleranceM: number;
+  /** the clamp stops once it holds; Rio needs ~35 000 (×3 phases), 500 left 179 stair edges */
   gradePasses: number;
   /** densified samples on a straight profile are dropped */
   zToleranceM: number;

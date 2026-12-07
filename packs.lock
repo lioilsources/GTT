@@ -30,6 +30,12 @@ packs:
         asset: prague-8a8b3c940ff0.tar.gz
         sha256: 8a8b3c940ff0f8abf47b130db38e81bdb9e6ae5f84c29f9501de673681d6e94f
         overture_release: 2026-11-18.0
+    rio:
+        version: de9a6b4b9541
+        tag: pack-rio-de9a6b4b9541
+        asset: rio-de9a6b4b9541.tar.gz
+        sha256: de9a6b4b9541ef20650075f040697bdf5afb16e907315373da8d64021432b1eb
+        overture_release: 2026-11-18.0
     tokyo:
         version: abb963a8320e
         tag: pack-tokyo-abb963a8320e

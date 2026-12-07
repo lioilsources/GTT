@@ -46,13 +46,22 @@ type City struct {
 	// SeaFromLand: the open sea is the area minus Overture's coastline land polygons (land/islet),
 	// for cities whose straits and seas are not water polygons (Istanbul: Bosphorus, Golden Horn,
 	// Marmara are only labels, `physical`). Sea pieces take the name of the nearest named feature.
-	SeaFromLand bool               `yaml:"sea_from_land"`
+	SeaFromLand bool `yaml:"sea_from_land"`
+	// WaterLabels name sea or bay water that has no label nearby in the fetched data (Rio: the
+	// Atlantic off Copacabana and Ipanema; Overture's label lies far offshore, outside the bbox).
+	WaterLabels []WaterLabel       `yaml:"water_labels"`
 	WaterLevelM map[string]float64 `yaml:"water_level_m"` // real water level by name, over the bank estimate (tidal rivers in a surface model)
 	// ValidateTerrain loosens validate's terrain tolerances (tuning.yaml terrain.pipeline) for this
 	// city only; a value below the tuning one is ignored (Istanbul's steep lanes, docs/citypack.md).
 	ValidateTerrain *ValidateTerrain `yaml:"validate_terrain"`
 	Dir             string           `yaml:"-"`
 	AreaRing        [][2]float64     `yaml:"-"` // lon, lat
+}
+
+// WaterLabel is a hand-placed name point for unnamed sea pieces (nature step, like a `physical` bay label).
+type WaterLabel struct {
+	Name   string `yaml:"name"`
+	LatLon `yaml:",inline"`
 }
 
 // TreeInventory is a city tree census read as CSV (specs/nature.md, trees step 1).

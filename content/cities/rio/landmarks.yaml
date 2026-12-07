@@ -1,0 +1,32 @@
+# Hand-curated Rio de Janeiro landmarks (same rules as nyc/landmarks.yaml). Coordinates approximate; Ol1n checks (M10).
+# R10: public buildings, beaches and monuments by their real name; no hotels, shops or company names.
+# X7: Corcovado is named after the mountain; the postcard shows the mountain with a small generic
+# silhouette on the summit, no likeness of the statue and no 3D model. The point is the summit
+# terrace by the upper station, where the road from Paineiras ends.
+# X9: Sugarloaf is the lower cable-car station at Praia Vermelha; the summit has no road.
+landmarks:
+  - {id: corcovado_summit, name: Corcovado, lat: -22.95195, lon: -43.21110, kind: plaza, hero: true}
+  - {id: sugarloaf, name: Sugarloaf Mountain, lat: -22.95500, lon: -43.16510, kind: plaza, hero: true}
+  - {id: copacabana_beach, name: Copacabana Beach, lat: -22.97150, lon: -43.18300, kind: plaza, hero: true}
+  - {id: ipanema_beach, name: Ipanema Beach, lat: -22.98700, lon: -43.20500, kind: plaza, hero: true}
+  - {id: copacabana_fort, name: Copacabana Fort, lat: -22.98620, lon: -43.18720, kind: plaza, hero: true}
+  - {id: lapa_arches, name: Lapa Arches, lat: -22.91310, lon: -43.17990, kind: plaza, hero: true}
+  - {id: santa_teresa, name: Santa Teresa, lat: -22.92050, lon: -43.18770, kind: plaza, hero: true}
+  - {id: municipal_theatre, name: Municipal Theatre, lat: -22.90900, lon: -43.17650, height_m: 40, hero: true}
+  - {id: metropolitan_cathedral, name: Metropolitan Cathedral, lat: -22.91100, lon: -43.18060, height_m: 75, hero: true}
+  - {id: candelaria_church, name: Candelária Church, lat: -22.90100, lon: -43.17800, height_m: 60, hero: true}
+  - {id: museum_of_tomorrow, name: Museum of Tomorrow, lat: -22.89420, lon: -43.17950, height_m: 18, hero: true}
+  - {id: praca_maua, name: Praça Mauá, lat: -22.89700, lon: -43.18100, kind: plaza, hero: true}
+  - {id: national_library, name: National Library, lat: -22.90990, lon: -43.17540, height_m: 30, hero: true}
+  - {id: paco_imperial, name: Paço Imperial, lat: -22.90350, lon: -43.17420, height_m: 15, hero: true}
+  - {id: flamengo_park, name: Flamengo Park, lat: -22.93050, lon: -43.17250, kind: plaza, hero: true}
+  - {id: gloria_church, name: Glória Church, lat: -22.92160, lon: -43.17540, height_m: 20, hero: true}
+  - {id: catete_palace, name: Catete Palace, lat: -22.92540, lon: -43.17660, height_m: 20, hero: true}
+  - {id: botafogo_cove, name: Botafogo Cove, lat: -22.94500, lon: -43.17950, kind: plaza, hero: true}
+  - {id: urca_wall, name: Urca Seawall, lat: -22.94700, lon: -43.16450, kind: plaza, hero: true}
+  - {id: lagoa, name: Rodrigo de Freitas Lagoon, lat: -22.97050, lon: -43.20300, kind: plaza, hero: true}
+  - {id: botanical_garden, name: Botanical Garden, lat: -22.96750, lon: -43.22400, kind: plaza, hero: true}
+  - {id: parque_lage, name: Parque Lage, lat: -22.96000, lon: -43.21150, kind: plaza, hero: true}
+  - {id: dona_marta_lookout, name: Dona Marta Lookout, lat: -22.94590, lon: -43.19580, kind: plaza, hero: true}
+  - {id: arpoador, name: Arpoador, lat: -22.98880, lon: -43.19250, kind: plaza, hero: true}
+  - {id: sambadrome, name: Sambadrome, lat: -22.91150, lon: -43.19680, kind: plaza, hero: true}
