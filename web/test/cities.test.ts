@@ -105,6 +105,7 @@ describe('start city (specs/cities.md "Výchozí město")', () => {
     expect(Math.max(...ys) - Math.min(...ys)).toBeGreaterThan(10000); // over 1 km in decimetres
     const piers = city.spots.items.filter((s) => s.kind === 'ferry').map((s) => s.id);
     expect(piers.sort()).toEqual(['ferry_central', 'ferry_tsim_sha_tsui', 'ferry_wan_chai']);
+    expect(city.spots.items.filter((s) => s.kind === 'subway')).toHaveLength(12);
   });
 
   it('last city round trip through storage', () => {
