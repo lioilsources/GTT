@@ -162,18 +162,25 @@ flutter:
     - assets/shared/content/quiz/
     - assets/shared/packs/nyc/
     - assets/shared/packs/nyc/chunks/
+    - assets/shared/packs/nyc/lod/
     - assets/shared/packs/prague/
     - assets/shared/packs/prague/chunks/
+    - assets/shared/packs/prague/lod/
     - assets/shared/packs/tokyo/
     - assets/shared/packs/tokyo/chunks/
+    - assets/shared/packs/tokyo/lod/
     - assets/shared/packs/moscow/
     - assets/shared/packs/moscow/chunks/
+    - assets/shared/packs/moscow/lod/
     - assets/shared/packs/istanbul/
     - assets/shared/packs/istanbul/chunks/
+    - assets/shared/packs/istanbul/lod/
     - assets/shared/packs/rio/
     - assets/shared/packs/rio/chunks/
+    - assets/shared/packs/rio/lod/
     - assets/shared/packs/hongkong/
     - assets/shared/packs/hongkong/chunks/
+    - assets/shared/packs/hongkong/lod/
     # Generated art (specs/art.md); asset dirs are not recursive, one line per folder.
     - assets/shared/assets/
     - assets/shared/assets/npc/
