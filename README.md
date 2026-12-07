@@ -31,7 +31,7 @@ _Stav k 2026-12-07, generuje `metro progress`._
 
 | Parametr | Co dělá |
 |---|---|
-| `?city=nyc` · `prague` · `tokyo` · `moscow` · `istanbul` | start ve městě |
+| `?city=nyc` · `prague` · `tokyo` · `moscow` · `istanbul` · `hongkong` | start ve městě |
 | `?spot=<id>` | start u místa z `content/cities/<id>/spots.yaml` |
 | `?gallery` | galerie miniher bez jízdy |
 | `?mg=<id>` | rovnou jedna minihra z `content/minigames/catalog.yaml` |

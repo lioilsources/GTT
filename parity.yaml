@@ -1048,3 +1048,11 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-140
+  name: Hong Kong in the clients (bundled pack, palette style H, left-hand traffic, city switching)
+  level: P2
+  spec: specs/cities.md@4
+  lead: web
+  flutter: todo
+  web: todo

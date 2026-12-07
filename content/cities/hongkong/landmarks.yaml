@@ -1,0 +1,30 @@
+# Hand-curated Hong Kong landmarks (same rules as nyc/landmarks.yaml). Coordinates approximate; Ol1n checks (M11).
+# R10 / X5: public buildings, temples and parks by their real name; towers with a company name are
+# named descriptively (Triangle Tower), no banks, hotels, shops or ferry operators. X7: no flags,
+# political symbols or government and military sites.
+landmarks:
+  - {id: central_ferry_pier, name: Central Ferry Pier, lat: 22.28700, lon: 114.16110, height_m: 15, hero: true}
+  - {id: tst_ferry_pier, name: Tsim Sha Tsui Ferry Pier, lat: 22.29400, lon: 114.16830, height_m: 10, hero: true}
+  - {id: clock_tower, name: Clock Tower, lat: 22.29350, lon: 114.16950, height_m: 44, hero: true}
+  - {id: victoria_peak, name: Victoria Peak, lat: 22.27120, lon: 114.14980, kind: plaza, hero: true}
+  - {id: man_mo_temple, name: Man Mo Temple, lat: 22.28400, lon: 114.15020, height_m: 9, hero: true}
+  - {id: mid_levels_escalator, name: Mid-Levels Escalator, lat: 22.28150, lon: 114.15350, kind: plaza, hero: true}
+  - {id: old_supreme_court, name: Old Supreme Court Building, lat: 22.28090, lon: 114.16000, height_m: 28, hero: true}
+  - {id: tai_kwun, name: Tai Kwun, lat: 22.28120, lon: 114.15430, height_m: 20, hero: true}
+  - {id: st_johns_cathedral, name: St John's Cathedral, lat: 22.27880, lon: 114.15970, height_m: 22, hero: true}
+  - {id: hong_kong_park, name: Hong Kong Park, lat: 22.27740, lon: 114.16150, kind: plaza, hero: true}
+  - {id: flagstaff_house, name: Flagstaff House, lat: 22.27830, lon: 114.16250, height_m: 11, hero: true}
+  - {id: triangle_tower, name: Triangle Tower, lat: 22.27930, lon: 114.16170, height_m: 367, hero: true}
+  - {id: central_plaza, name: Central Plaza, lat: 22.28010, lon: 114.17350, height_m: 374, hero: true}
+  - {id: convention_centre, name: Convention and Exhibition Centre, lat: 22.28340, lon: 114.17400, height_m: 40, hero: true}
+  - {id: blue_house, name: Blue House, lat: 22.27410, lon: 114.17290, height_m: 15, hero: true}
+  - {id: pak_tai_temple, name: Pak Tai Temple, lat: 22.27370, lon: 114.17400, height_m: 9, hero: true}
+  - {id: noonday_gun, name: Noonday Gun, lat: 22.28270, lon: 114.18400, kind: plaza, hero: true}
+  - {id: victoria_park, name: Victoria Park, lat: 22.28220, lon: 114.18860, kind: plaza, hero: true}
+  - {id: tin_hau_temple, name: Tin Hau Temple, lat: 22.28240, lon: 114.19230, height_m: 9, hero: true}
+  - {id: cultural_centre, name: Cultural Centre, lat: 22.29390, lon: 114.17000, height_m: 36, hero: true}
+  - {id: space_museum, name: Space Museum, lat: 22.29430, lon: 114.17200, height_m: 25, hero: true}
+  - {id: harbour_promenade, name: Harbour Promenade, lat: 22.29330, lon: 114.17450, kind: plaza, hero: true}
+  - {id: temple_street, name: Temple Street, lat: 22.30650, lon: 114.17010, kind: plaza, hero: true}
+  - {id: kowloon_park, name: Kowloon Park, lat: 22.30020, lon: 114.17000, kind: plaza, hero: true}
+  - {id: ladies_market, name: Ladies' Market, lat: 22.31890, lon: 114.17130, kind: plaza, hero: true}

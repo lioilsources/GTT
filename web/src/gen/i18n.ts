@@ -1273,6 +1273,56 @@ export type MessageKey =
   | "shogiCheck"
   | "shogiHand"
   | "shogiMaterial"
+  | "lm_central_ferry_pier_title"
+  | "lm_central_ferry_pier_text"
+  | "lm_tst_ferry_pier_title"
+  | "lm_tst_ferry_pier_text"
+  | "lm_clock_tower_title"
+  | "lm_clock_tower_text"
+  | "lm_victoria_peak_title"
+  | "lm_victoria_peak_text"
+  | "lm_man_mo_temple_title"
+  | "lm_man_mo_temple_text"
+  | "lm_mid_levels_escalator_title"
+  | "lm_mid_levels_escalator_text"
+  | "lm_old_supreme_court_title"
+  | "lm_old_supreme_court_text"
+  | "lm_tai_kwun_title"
+  | "lm_tai_kwun_text"
+  | "lm_st_johns_cathedral_title"
+  | "lm_st_johns_cathedral_text"
+  | "lm_hong_kong_park_title"
+  | "lm_hong_kong_park_text"
+  | "lm_flagstaff_house_title"
+  | "lm_flagstaff_house_text"
+  | "lm_triangle_tower_title"
+  | "lm_triangle_tower_text"
+  | "lm_central_plaza_title"
+  | "lm_central_plaza_text"
+  | "lm_convention_centre_title"
+  | "lm_convention_centre_text"
+  | "lm_blue_house_title"
+  | "lm_blue_house_text"
+  | "lm_pak_tai_temple_title"
+  | "lm_pak_tai_temple_text"
+  | "lm_noonday_gun_title"
+  | "lm_noonday_gun_text"
+  | "lm_victoria_park_title"
+  | "lm_victoria_park_text"
+  | "lm_tin_hau_temple_title"
+  | "lm_tin_hau_temple_text"
+  | "lm_cultural_centre_title"
+  | "lm_cultural_centre_text"
+  | "lm_space_museum_title"
+  | "lm_space_museum_text"
+  | "lm_harbour_promenade_title"
+  | "lm_harbour_promenade_text"
+  | "lm_temple_street_title"
+  | "lm_temple_street_text"
+  | "lm_kowloon_park_title"
+  | "lm_kowloon_park_text"
+  | "lm_ladies_market_title"
+  | "lm_ladies_market_text"
   | "mg_botao"
   | "botaoRules1"
   | "botaoRules2"
@@ -2189,7 +2239,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_komsomolskaya_title: "Komsomolskaya Square",
     lm_komsomolskaya_text: "Náměstí, kde stojí vedle sebe tři velká nádraží, každé v jiném stylu. Vlaky odtud jezdí na sever, na východ i na Dálný východ.",
     ogTitle: "Metropole (GTT) – volná jízda po skutečných metropolích",
-    ogDescription: "New York, Praha, Tokio, Moskva a Istanbul v prohlížeči. Minihry z feedu, žádné násilí.",
+    ogDescription: "New York, Praha, Tokio, Moskva, Istanbul a Hongkong v prohlížeči. Minihry z feedu, žádné násilí.",
     mg_sachy: "Bulvárové šachy",
     mg_gorodki: "Gorodki",
     mg_durak: "Durak",
@@ -2644,6 +2694,56 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     shogiCheck: "Šach!",
     shogiHand: "V ruce",
     shogiMaterial: "Materiál {player} : {ai}",
+    lm_central_ferry_pier_title: "Central Ferry Pier",
+    lm_central_ferry_pier_text: "Dlouhá řada mol na nábřeží Central, odkud od roku 1888 vyplouvají zelenobílé trajekty přes přístav. Cesta do Kowloonu trvá necelých deset minut.",
+    lm_tst_ferry_pier_title: "Tsim Sha Tsui Ferry Pier",
+    lm_tst_ferry_pier_text: "Přístaviště trajektů na špičce Kowloonu, naproti panoramatu ostrova přes vodu. Za jasného večera je výhled z paluby jeden z nejlepších ve městě.",
+    lm_clock_tower_title: "Clock Tower",
+    lm_clock_tower_text: "Hodinová věž z červených cihel z roku 1915, poslední kus starého nádraží u přístavu. Kdysi tu vystupovali cestující z vlaků až z Evropy.",
+    lm_victoria_peak_title: "Victoria Peak",
+    lm_victoria_peak_text: "Nejvyšší kopec ostrova, 552 metrů nad přístavem. Z vrcholu vypadají věže Central jako model města mezi zelenými svahy a modrou vodou.",
+    lm_man_mo_temple_title: "Man Mo Temple",
+    lm_man_mo_temple_text: "Taoistický chrám z poloviny devatenáctého století zasvěcený bohům literatury a války. Ze stropu visí obří vonné spirály a halu plní voňavý kouř.",
+    lm_mid_levels_escalator_title: "Mid-Levels Escalator",
+    lm_mid_levels_escalator_text: "Nejdelší krytý venkovní systém eskalátorů na světě, šplhá 800 metrů do svahu. Ráno jezdí dolů, zbytek dne nahoru.",
+    lm_old_supreme_court_title: "Old Supreme Court Building",
+    lm_old_supreme_court_text: "Žulová soudní budova z roku 1912 s kupolí a kolonádou, jedna z posledních koloniálních staveb v Central. Nad vchodem stojí socha Spravedlnosti se zavázanýma očima.",
+    lm_tai_kwun_title: "Tai Kwun",
+    lm_tai_kwun_text: "Bývalá policejní stanice, soud a věznice, přestavěné na centrum umění a dědictví. Z jejího cvičiště je teď tiché nádvoří uprostřed města.",
+    lm_st_johns_cathedral_title: "St John's Cathedral",
+    lm_st_johns_cathedral_text: "Anglikánský kostel z roku 1849, jedna z nejstarších budov města. Jeho malá hranatá věž vypadá mezi okolními skleněnými věžemi drobně.",
+    lm_hong_kong_park_title: "Hong Kong Park",
+    lm_hong_kong_park_text: "Park s jezírky, vodopády a průchozí voliérou na svahu nad Admiralty. Tropičtí ptáci létají volně nad dřevěnou lávkou v korunách stromů.",
+    lm_flagstaff_house_title: "Flagstaff House",
+    lm_flagstaff_house_text: "Nejstarší dochovaná koloniální budova ve městě, bílý dům s verandami z roku 1846. Dnes je v něm muzeum konvic a čajového nádobí.",
+    lm_triangle_tower_title: "Triangle Tower",
+    lm_triangle_tower_text: "Věž vysoká 367 metrů, jejíž skleněnou fasádu rozdělují trojúhelníky. Roste jako stéblo bambusu, po článcích vzhůru k nebi.",
+    lm_central_plaza_title: "Central Plaza",
+    lm_central_plaza_text: "Věž ve Wan Chai vysoká 374 metrů se svítící špicí. Její světelné pásy mění barvu každou čtvrthodinu a ukazují čas každému, kdo zná kód.",
+    lm_convention_centre_title: "Convention and Exhibition Centre",
+    lm_convention_centre_text: "Velká výstavní hala na zemi získané z přístavu. Její zakřivená střecha se rozpíná nad vodou jako křídla mořského ptáka.",
+    lm_blue_house_title: "Blue House",
+    lm_blue_house_text: "Činžák z dvacátých let minulého století s dřevěnými balkony natřený jasně modře. Je jedním z posledních domů svého druhu a pořád v něm žijí rodiny a fungují malé obchody.",
+    lm_pak_tai_temple_title: "Pak Tai Temple",
+    lm_pak_tai_temple_text: "Chrám z roku 1863 v uličkách Wan Chai zasvěcený bohu moře a severu. Bronzová socha boha ho střeží už po staletí.",
+    lm_noonday_gun_title: "Noonday Gun",
+    lm_noonday_gun_text: "Malé lodní dělo na nábřeží Causeway Bay, které každý den v poledne jednou vystřelí. Tenhle zvyk drží už přes sto let.",
+    lm_victoria_park_title: "Victoria Park",
+    lm_victoria_park_text: "Největší park na ostrově, postavený na zasypaném úkrytu před tajfuny. Za úsvitu ho zaplní lidé, kteří pod stromy cvičí tai-či.",
+    lm_tin_hau_temple_title: "Tin Hau Temple",
+    lm_tin_hau_temple_text: "Malý chrám bohyně moře, která chrání rybáře a námořníky. Když vznikl, jeho dveře se otevíraly přímo na břeh.",
+    lm_cultural_centre_title: "Cultural Centre",
+    lm_cultural_centre_text: "Koncertní sál a divadlo na kowloonském nábřeží se zakřivenou, téměř bezokennou obkladovou stěnou. Zády se obrací k městu a tváří k přístavu.",
+    lm_space_museum_title: "Space Museum",
+    lm_space_museum_text: "Planetárium ve tvaru obřího bílého vejce rozkrojeného napůl. Pod jeho kupolí se promítají hvězdy návštěvníkům opřeným v křeslech.",
+    lm_harbour_promenade_title: "Harbour Promenade",
+    lm_harbour_promenade_text: "Nábřežní promenáda Tsim Sha Tsui s celým panoramatem ostrova na protějším břehu. Každý večer se věže přes vodu rozsvítí naráz.",
+    lm_temple_street_title: "Temple Street",
+    lm_temple_street_text: "Ulice nočního trhu se stánky, věštci a jídlem pod holými žárovkami. Probouzí se, když zapadne slunce.",
+    lm_kowloon_park_title: "Kowloon Park",
+    lm_kowloon_park_text: "Zelený ostrov mezi rušnými ulicemi Tsim Sha Tsui s bazény, zahradami a starými kasárnami. V jeho jezírku se brodí plameňáci.",
+    lm_ladies_market_title: "Ladies' Market",
+    lm_ladies_market_text: "Kilometr pouličních stánků v Mong Koku s oblečením, taškami, hračkami a drobnostmi. Smlouvání je součást zábavy.",
     mg_botao: "Knoflíkový fotbal",
     botaoRules1: "Stiskni svůj knoflík a táhni, kam ho chceš cvrnknout: směr míří, délka dává sílu.",
     botaoRules2: "Dostaň míček do branky nahoře a hlídej tu dole. Střídáte se po jednom cvrnku.",
@@ -3558,7 +3658,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_komsomolskaya_title: "Komsomolskaya Square",
     lm_komsomolskaya_text: "A square where three grand railway stations stand side by side, each in its own style. Trains leave from here for the north, the east and the far east.",
     ogTitle: "Metropole (GTT) – free driving through real cities",
-    ogDescription: "New York, Prague, Tokyo, Moscow and Istanbul in your browser. Minigames from a feed, no violence.",
+    ogDescription: "New York, Prague, Tokyo, Moscow, Istanbul and Hong Kong in your browser. Minigames from a feed, no violence.",
     mg_sachy: "Boulevard chess",
     mg_gorodki: "Gorodki",
     mg_durak: "Durak",
@@ -4013,6 +4113,56 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     shogiCheck: "Check!",
     shogiHand: "In hand",
     shogiMaterial: "Material {player} : {ai}",
+    lm_central_ferry_pier_title: "Central Ferry Pier",
+    lm_central_ferry_pier_text: "The long row of piers on the Central waterfront, where green-and-white ferries have crossed the harbour since 1888. The crossing to Kowloon takes less than ten minutes.",
+    lm_tst_ferry_pier_title: "Tsim Sha Tsui Ferry Pier",
+    lm_tst_ferry_pier_text: "The ferry pier at the tip of Kowloon, facing the island skyline across the water. On a clear evening the view from the deck is one of the best in the city.",
+    lm_clock_tower_title: "Clock Tower",
+    lm_clock_tower_text: "A red-brick clock tower from 1915, the last piece of the old railway terminus by the harbour. Travellers once stepped off trains from as far as Europe right here.",
+    lm_victoria_peak_title: "Victoria Peak",
+    lm_victoria_peak_text: "The highest hill on the island, 552 metres above the harbour. From the top, the towers of Central look like a model city between green slopes and blue water.",
+    lm_man_mo_temple_title: "Man Mo Temple",
+    lm_man_mo_temple_text: "A Taoist temple from the 1840s devoted to the gods of literature and war. Giant incense coils hang from the ceiling and fill the hall with fragrant smoke.",
+    lm_mid_levels_escalator_title: "Mid-Levels Escalator",
+    lm_mid_levels_escalator_text: "The longest outdoor covered escalator system in the world, climbing 800 metres up the hillside. In the morning it runs downhill, the rest of the day uphill.",
+    lm_old_supreme_court_title: "Old Supreme Court Building",
+    lm_old_supreme_court_text: "A granite courthouse from 1912 with a dome and a colonnade, among the last colonial buildings in Central. A blindfolded statue of Justice stands above the entrance.",
+    lm_tai_kwun_title: "Tai Kwun",
+    lm_tai_kwun_text: "The old police station, magistracy and prison, rebuilt as a centre for art and heritage. Its parade ground is now a quiet courtyard in the middle of the city.",
+    lm_st_johns_cathedral_title: "St John's Cathedral",
+    lm_st_johns_cathedral_text: "An Anglican church from 1849, one of the oldest buildings in the city. Its small square tower looks tiny beneath the glass towers around it.",
+    lm_hong_kong_park_title: "Hong Kong Park",
+    lm_hong_kong_park_text: "A park of ponds, waterfalls and a walk-in aviary on the slope above Admiralty. Tropical birds fly freely above a wooden walkway in the treetops.",
+    lm_flagstaff_house_title: "Flagstaff House",
+    lm_flagstaff_house_text: "The oldest colonial building in the city still standing, a white house with verandas from 1846. Today it is a museum of teapots and tea ware.",
+    lm_triangle_tower_title: "Triangle Tower",
+    lm_triangle_tower_text: "A 367-metre tower whose glass facade is cut into a pattern of triangles. It grows like a stalk of bamboo, rising in sections towards the sky.",
+    lm_central_plaza_title: "Central Plaza",
+    lm_central_plaza_text: "A 374-metre tower in Wan Chai with a glowing spire. Its bands of light change colour every fifteen minutes and tell the time to anyone who knows the code.",
+    lm_convention_centre_title: "Convention and Exhibition Centre",
+    lm_convention_centre_text: "A great exhibition hall on land reclaimed from the harbour. Its curved roof spreads over the water like the wings of a seabird.",
+    lm_blue_house_title: "Blue House",
+    lm_blue_house_text: "A tenement from the 1920s with wooden balconies, painted bright blue. It is one of the last buildings of its kind, still home to families and small shops.",
+    lm_pak_tai_temple_title: "Pak Tai Temple",
+    lm_pak_tai_temple_text: "A temple from 1863 in the lanes of Wan Chai, devoted to the god of the sea and the north. A bronze statue of the god has guarded it for centuries.",
+    lm_noonday_gun_title: "Noonday Gun",
+    lm_noonday_gun_text: "A small ship's gun on the Causeway Bay waterfront that fires once every day at noon. It has kept this habit for well over a hundred years.",
+    lm_victoria_park_title: "Victoria Park",
+    lm_victoria_park_text: "The largest park on the island, built on a filled-in typhoon shelter. At dawn it fills with people practising tai chi under the trees.",
+    lm_tin_hau_temple_title: "Tin Hau Temple",
+    lm_tin_hau_temple_text: "A small temple to the goddess of the sea, who protects fishermen and sailors. When it was built, its doors opened straight onto the shore.",
+    lm_cultural_centre_title: "Cultural Centre",
+    lm_cultural_centre_text: "A concert hall and theatre on the Kowloon waterfront with a curved, almost windowless tiled wall. Its back turns to the city and its face to the harbour.",
+    lm_space_museum_title: "Space Museum",
+    lm_space_museum_text: "A planetarium shaped like a giant white egg sliced in half. Under its dome the stars are projected for visitors lying back in their seats.",
+    lm_harbour_promenade_title: "Harbour Promenade",
+    lm_harbour_promenade_text: "The waterfront walk of Tsim Sha Tsui, with the whole island skyline on the far shore. Every evening the towers across the water light up together.",
+    lm_temple_street_title: "Temple Street",
+    lm_temple_street_text: "A street of night market stalls, fortune tellers and open-air food under bare bulbs. It wakes up when the sun goes down.",
+    lm_kowloon_park_title: "Kowloon Park",
+    lm_kowloon_park_text: "A green island between the busy streets of Tsim Sha Tsui, with pools, gardens and an old barracks. Flamingos wade in its pond.",
+    lm_ladies_market_title: "Ladies' Market",
+    lm_ladies_market_text: "A kilometre of street stalls in Mong Kok selling clothes, bags, toys and trinkets. Bargaining is part of the fun.",
     mg_botao: "Button football",
     botaoRules1: "Press one of your buttons and drag the way you want to flick it: the direction aims, the length sets the power.",
     botaoRules2: "Knock the little ball into the goal at the top and guard the one at the bottom. You take turns, one flick each.",
