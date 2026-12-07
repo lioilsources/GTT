@@ -75,6 +75,20 @@ void main() {
     expect(p.inks, isEmpty);
   });
 
+  test('rio (style G) maps color.city.rio: terracotta roofs, lime white roof edges, cast shadows, no inks', () {
+    final p = Palette.forCity('rio');
+    expect(p.land, const Color(Tokens.colorCityRioLand));
+    expect(p.asphalt, const Color(Tokens.colorCityRioAsphalt));
+    expect(p.landmark, const Color(Tokens.colorCityRioLandmark));
+    expect(p.facades, [for (final c in Tokens.colorCityRioFacades) Color(c)]);
+    expect(p.shadow, const Color(Tokens.colorCityRioShadow));
+    expect(p.roof, const Color(Tokens.colorCityRioRoof));
+    expect(p.roofEdge, const Color(Tokens.colorCityRioRoofEdge));
+    expect(p.castShadow, const Color(Tokens.colorCityRioCastShadow));
+    expect(p.flatRoofs, isTrue);
+    expect(p.inks, isEmpty);
+  });
+
   test('unknown city falls back to color.world.day', () {
     final p = Palette.forCity('atlantis');
     expect(identical(p, Palette.day), isTrue);
@@ -129,6 +143,7 @@ void main() {
       expect(risographEnabled(s, 'tokyo', night: false), isFalse);
       expect(risographEnabled(s, 'moscow', night: false), isFalse);
       expect(risographEnabled(s, 'istanbul', night: false), isFalse);
+      expect(risographEnabled(s, 'rio', night: false), isFalse);
     });
   });
 
