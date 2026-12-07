@@ -114,6 +114,42 @@ describe('style A flat vector (specs/style.md v2)', () => {
     expect(cityFlag(st.risograph, 'istanbul', false)).toBe(false);
   });
 
+  it('rio (style G): own skin from color.city.rio (lime white land, ocean turquoise water, coral landmarks, pastel facades); shadows and zebras on, risograph off', () => {
+    const p = cityPalette('rio');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('istanbul'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCityRioLand));
+    expect(p.water).toEqual(rgba(tokens.colorCityRioWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCityRioAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCityRioLandmark));
+    expect(p.facades).toEqual(tokens.colorCityRioFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCityRioRoof));
+    expect(p.roofEdge).toEqual(rgba(tokens.colorCityRioRoofEdge));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCityRioCastShadow));
+    expect(cityFlag(st.castShadow, 'rio', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'rio', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'rio', false)).toBe(false);
+  });
+
+  it('hongkong (style H): own skin from color.city.hongkong (dark harbour water, vermilion landmarks, grey-green roofs); shadows and zebras on, risograph off', () => {
+    const p = cityPalette('hongkong');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('istanbul'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCityHongkongLand));
+    expect(p.water).toEqual(rgba(tokens.colorCityHongkongWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCityHongkongAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCityHongkongLandmark));
+    expect(p.facades).toEqual(tokens.colorCityHongkongFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCityHongkongRoof));
+    expect(p.roofEdge).toEqual(rgba(tokens.colorCityHongkongRoofEdge));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCityHongkongCastShadow));
+    expect(cityFlag(st.castShadow, 'hongkong', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'hongkong', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'hongkong', false)).toBe(false);
+  });
+
   it('palette: nyc gets roof, roofEdge and castShadow; prague, the default and night do not', () => {
     const p = cityPalette('nyc');
     expect(p.roof).toEqual(rgba(tokens.colorCityNycRoof));
