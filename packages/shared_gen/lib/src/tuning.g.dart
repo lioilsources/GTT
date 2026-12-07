@@ -731,7 +731,9 @@ class TuningTrams {
         railGaugeM = r.d('rail_gauge_m'),
         maxSwitchDeg = r.d('max_switch_deg'),
         turnProbeM = r.d('turn_probe_m'),
-        maxTurnDegPerM = r.d('max_turn_deg_per_m');
+        maxTurnDegPerM = r.d('max_turn_deg_per_m'),
+        doubleDecker = TuningTramsDoubleDecker._(r.sub('double_decker')),
+        deckerWidthFrac = r.d('decker_width_frac');
 
   bool enabled;
 
@@ -806,6 +808,12 @@ class TuningTrams {
   /// acceptance: max change of a car's axis per metre of travel (test)
   double maxTurnDegPerM;
 
+  /// trams.md v4: cities whose trams are drawn as double-deckers (look only)
+  final TuningTramsDoubleDecker doubleDecker;
+
+  /// drawn width of a double-decker car / car_width_m (the body stays car_width_m)
+  double deckerWidthFrac;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'min_track_m': minTrackM,
@@ -839,6 +847,20 @@ class TuningTrams {
         'max_switch_deg': maxSwitchDeg,
         'turn_probe_m': turnProbeM,
         'max_turn_deg_per_m': maxTurnDegPerM,
+        'double_decker': doubleDecker.toJson(),
+        'decker_width_frac': deckerWidthFrac,
+      };
+}
+
+/// trams.md v4: cities whose trams are drawn as double-deckers (look only)
+class TuningTramsDoubleDecker {
+  TuningTramsDoubleDecker._(_R r)
+      : hongkong = r.b('hongkong');
+
+  bool hongkong;
+
+  Map<String, Object> toJson() => {
+        'hongkong': hongkong,
       };
 }
 

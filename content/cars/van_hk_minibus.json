@@ -1,0 +1,22 @@
+{
+  "id": "van_hk_minibus",
+  "name": "Pak Hok 16",
+  "class": "van",
+  "length_m": 7.0,
+  "width_m": 2.1,
+  "mass": 3200,
+  "power": 7.6,
+  "brake": 12.0,
+  "grip_front": 18.5,
+  "grip_rear": 18.0,
+  "drift_bias": 0.40,
+  "steer_speed": 4.2,
+  "top_speed": 29.0,
+  "drivetrain": "rwd",
+  "seats": 16,
+  "tags": ["hongkong"],
+  "price": 16000,
+  "rarity": "rare",
+  "tuning_slots": ["engine", "tyres", "brakes"],
+  "paint": "pak_hok_green"
+}

@@ -550,6 +550,8 @@
   --color-car-paint-kumo-green: #2F5A4B;
   --color-car-paint-kotori-white: #ECEAE2;
   --color-car-paint-suzume-red: #C9503F;
+  --color-car-paint-fung-red: #C8262E;
+  --color-car-paint-pak-hok-green: #2E7A52;
   --color-car-detail-muscle-stripe: #1B1B1FDD;
   --color-car-detail-taxi-sign: #FFF6D0;
   --color-car-detail-taxi-checker: #1B1B1F;
@@ -587,6 +589,9 @@
   --color-trams-window-lit: #FFE6A0;
   --color-trams-rail: #8A8A92;
   --color-trams-stop: #BDB5A8;
+  --color-trams-decker-body: #1E6B45;
+  --color-trams-decker-stripe: #EFE7CF;
+  --color-trams-decker-roof: #DCD6C2;
   --color-taxi-pill: #F7C531;
   --color-taxi-pill-text: #1B1B1F;
   --color-taxi-passenger: #F7C531;
