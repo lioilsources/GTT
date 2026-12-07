@@ -388,7 +388,8 @@ items:
   - {id: M10-S4, milestone: M10, name: "místní vozidla Ria: brouk, kombi, moto-taxi (F-121)", size: M, status: todo}
   - {id: M10-S5, milestone: M10, name: "místní minihry Ria: Futevôlei, Knoflíkový fotbal, Souboj draků (F-122 až F-124)", size: L, status: todo}
   - {id: M10-S6, milestone: M10, name: "skity Ria a pas", size: M, status: todo}
-  - {id: M10-S7, milestone: M10, name: "rádio: brazilské vtipy o Pedru Malasartesovi, namluvené na SPARKu", size: S, status: todo}
+  - {id: M10-S7, milestone: M10, name: "rádio: brazilské vtipy o Pedru Malasartesovi, namluvené na SPARKu", size: S, status: wip, started: 2026-12-07T01:25,
+     evidence: "jokes.pt.yaml: 3 úvody, 10 příhod o Pedru Malasartesovi (brazilská portugalština, převyprávěné) s českými překlady; Chatterbox Multilingual MIT, SPARK úlohy 1207-283 a 1207-284, 13 klipů 0,9 MB, kontrola Whisperem large-v3-turbo (i3 přenamluven se seedem 11); klienti F a W následují"}
   - {id: M10-S8, milestone: M10, name: "Spolu: místnost Ria, nasazení serveru", size: S, status: todo}
   - {id: M10-S9, milestone: M10, name: "3D památky Ria (ruční modely)", size: L, status: todo}
   - {id: M10-S10, milestone: M10, name: "strmé kopce: Santa Teresa a silnice na Corcovado bez výjimek, scénáře a ověřovací trasy", size: L, status: todo}
