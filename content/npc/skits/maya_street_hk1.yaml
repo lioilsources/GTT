@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya stuck halfway up the Mid-Levels Escalator in the humid heat, hunting golden hour and a mango dessert.
+id: maya_street_hk1
+character: maya
+context: street
+city: hongkong
+beats:
+  - npc:
+      en: "Hey! Help me. I've been on this escalator for ten minutes and it still keeps going up. Does it ever end?"
+      cs: "Hej! Pomoz mi. Na tomhle eskalátoru jsem už deset minut a pořád jede nahoru. Skončí to někdy?"
+    replies:
+      flirt:
+        en: "I hope not. Then I get more time with you."
+        cs: "Doufám, že ne. Aspoň s tebou budu déle."
+      joke:
+        en: "It ends at the top of the world. Bring snacks."
+        cs: "Končí na střeše světa. Vezmi si svačinu."
+      dry:
+        en: "It's the longest outdoor escalator around. Twenty minutes, roughly."
+        cs: "Je to jeden z nejdelších venkovních eskalátorů. Zhruba dvacet minut."
+    reactions:
+      flirt:
+        en: "Smooth. Slow and smooth. Like this escalator."
+        cs: "Uhlazené. Pomalé a uhlazené. Jako tenhle eskalátor."
+      joke:
+        en: "I brought a lip gloss and a phone. Not snacks. Bad planning."
+        cs: "Mám lesk na rty a mobil. Žádnou svačinu. Špatné plánování."
+      dry:
+        en: "Twenty? Okay. Great. My makeup won't survive."
+        cs: "Dvacet? Dobře. Skvělé. Make-up to nepřežije."
+  - npc:
+      en: "It's so humid. I came out of an ice-cold mall and my camera lens fogged up instantly. Now everything looks like a dream filter."
+      cs: "Je tu takové dusno. Vyšla jsem z ledově vymrzlého obchoďáku a objektiv se mi hned zamlžil. Teď všechno vypadá jako snový filtr."
+    replies:
+      flirt:
+        en: "You don't need a filter anyway."
+        cs: "Ty filtr stejně nepotřebuješ."
+      joke:
+        en: "Free filter. Hong Kong does your editing."
+        cs: "Filtr zdarma. Hongkong ti dělá střih."
+      dry:
+        en: "Wipe it and wait a minute."
+        cs: "Otři ho a minutu počkej."
+    reactions:
+      flirt:
+        en: "I'll put that on my bio. Thanks."
+        cs: "Dám si to do bia. Díky."
+      joke:
+        en: "Best editor I've had. Doesn't even ask for credit."
+        cs: "Nejlepší střihač, jakého jsem měla. Ani nechce být v titulcích."
+      dry:
+        en: "Practical. I like practical. Sometimes."
+        cs: "Praktické. Praktické mám ráda. Občas."
+  - npc:
+      en: "My plan: get off near Hollywood Road, find the perfect wall, catch golden hour. The stairs up here are so steep, though."
+      cs: "Plán: vystoupit u Hollywood Road, najít dokonalou zeď a chytit zlatou hodinku. Jenže ty schody tady jsou hrozně strmé."
+    replies:
+      flirt:
+        en: "I'll walk up with you. Moral support."
+        cs: "Půjdu s tebou nahoru. Morální podpora."
+      joke:
+        en: "Steep stairs are free leg day."
+        cs: "Strmé schody jsou trénink nohou zdarma."
+      dry:
+        en: "There's a good mural two streets up."
+        cs: "O dvě ulice výš je dobrá nástěnná malba."
+    reactions:
+      flirt:
+        en: "Moral support and you carry my tripod. Deal?"
+        cs: "Morální podpora a poneseš mi stativ. Platí?"
+      joke:
+        en: "Leg day was not in my content calendar."
+        cs: "Trénink nohou v mém obsahovém plánu nebyl."
+      dry:
+        en: "A mural? You're my new location scout."
+        cs: "Malba? Od teď mi hledáš lokace ty."
+  - npc:
+      en: "Got it! The light hit the wall, the neon came on, perfect. And now I need a mango dessert. It's a rule after a good shot."
+      cs: "Mám to! Světlo dopadlo na zeď, rozsvítily se neony, dokonalé. A teď potřebuju mangový dezert. Po dobrém záběru je to pravidlo."
+    replies:
+      flirt:
+        en: "Mango with you sounds perfect."
+        cs: "Mango s tebou zní dokonale."
+      joke:
+        en: "Is the mango for eating or for filming?"
+        cs: "To mango je na jídlo, nebo na natáčení?"
+      dry:
+        en: "There's a dessert place by the escalator."
+        cs: "U eskalátoru je cukrárna."
+    reactions:
+      flirt:
+        en: "Careful, I'll start thinking you mean it."
+        cs: "Opatrně, začnu si myslet, že to myslíš vážně."
+      joke:
+        en: "Filming first, eating second. Always."
+        cs: "Nejdřív natáčení, pak jídlo. Vždycky."
+      dry:
+        en: "You know where everything is. Suspicious. Useful."
+        cs: "Víš, kde všechno je. Podezřelé. Užitečné."
+  - npc:
+      en: "Okay, I'm riding down with a mango pudding. Thank you, location scout. I'll tag you. Maybe."
+      cs: "Tak jo, jedu dolů s mangovým pudinkem. Díky za tip na lokaci. Označím tě. Možná."
+    replies:
+      flirt:
+        en: "Tag me. I'll like every photo."
+        cs: "Označ mě. Dám srdíčko každé fotce."
+      joke:
+        en: "Only if I get half the pudding royalties."
+        cs: "Jen když dostanu půlku pudinkových honorářů."
+      dry:
+        en: "Mind the step at the bottom. Bye, Maya."
+        cs: "Pozor na schod dole. Ahoj, Mayo."
+    reactions:
+      flirt:
+        en: "Every photo? Bold. Bye!"
+        cs: "Každé? Odvážné. Ahoj!"
+      joke:
+        en: "You get one spoon. Final offer. Bye!"
+        cs: "Dostaneš jednu lžičku. Konečná nabídka. Ahoj!"
+      dry:
+        en: "Thanks! Bye! Ow. That step. Bye!"
+        cs: "Díky! Ahoj! Au. Ten schod. Ahoj!"
