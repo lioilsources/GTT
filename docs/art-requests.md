@@ -267,6 +267,9 @@ Města `prague`, `tokyo`, `moscow` → 6 postav × 5 souborů × 3 města = 90 o
 Istanbul (dávka istanbul-npc, M9-S3) přidává `istanbul` → dalších 30 obrázků; podoby: současní
 Istanbulané (influencerka v trenčkotu, barista z kahvehane, starší taxikář s knírem, knihomolka
 v kardiganu, muzikant s dlouhokrkou loutnou, manažerka v saku), popisy v `tools/art/make_npc_cities.py`.
+Rio (dávka rio-npc, M10-S3) přidává `rio` → dalších 30 obrázků; podoby: současní Cariocas (influencerka
+v lněné košili, barista z kavárny, starší taxikář s knírem, knihomolka v lněné halence, muzikant s akustickou
+kytarou, manažerka v tyrkysovém saku), bez dresů a klubových barev, popisy v `tools/art/make_npc_cities.py`.
 Hongkong (dávka hongkong-npc, M11-S3) přidává `hongkong` → dalších 30 obrázků; podoby: současní
 Hongkonžané (influencerka v pastelovém saku, barista v zástěře a kulatých brýlích, starší taxikář
 v košili s krátkým rukávem, knihomolka v kardiganu, muzikant s kytarou v džínové bundě, manažerka
@@ -346,3 +349,4 @@ Klient: výběr portrétu podle města s návratem na `assets/npc/<id>*.png` pop
 - **Textury Ria (styl G)**, 7. 12. 2026: `assets/cities/rio/{asphalt,sidewalk,roof}.png` 512² bezešvé procedurálně (`tools/art/proc_tex_rio.py`): teplý šedý asfalt, mozaiková dlažba z bílého vápence s tmavými vlnami (vlastní vzor), oranžové koloniální prejzy; `surface/` přes `tools/art/surface_detail.py`.
 - **Textury Hongkongu (styl H)**, 7. 12. 2026: `assets/cities/hongkong/{asphalt,sidewalk,roof}.png` 512² bezešvé procedurálně (`tools/art/proc_tex_hongkong.py`) z palety `color.city.hongkong` (asfalt #3E4449, chodník #D3D7CC, střecha #8FA39C): asfalt se dvěma plochými tóny skvrn a kamínky, čtvercová betonová dlažba 8 × 8, ploché betonové střechy se švy a větracími šachtami s tvrdým stínem; `surface/` přes `tools/art/surface_detail.py`.
 - **Auta, dávka rio-cars**, 7. 12. 2026: mini_tatu (55×143), van_jangada (62×159) a moto-taxi spec_mototaxi (27×71) procedurálně (`tools/art/cars_proc.py`, nové volby `beetle`, `kombi_bus`, `moto`). Bez znaků značek, cedulí a čísel.
+- **Portréty NPC Ria (rio-npc)**, 7. 12. 2026: `assets/npc/rio/<id>{,_happy,_neutral,_annoyed}.png` 1024² a `<id>_bust.png` 768×1280, 6 postav × 5 souborů = 30, styl a ořez jako gtt-npc-cities, seedy 1501–1506, průhledné pozadí (BiRefNet), 256 barev (`tools/art/post_rio.py`). Opraveno se stejným seedem: bust Mayi (odhalené břicho → zastrčený top) a `ray_happy` (za ramenem cedule taxi s nápisem).
