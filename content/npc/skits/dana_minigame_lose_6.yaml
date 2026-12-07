@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana has just beaten the player at button football on a table in a Botafogo boteco and runs the post-match talk like a meeting.
+id: dana_minigame_lose_6
+character: dana
+context: minigame_lose
+city: rio
+beats:
+  - npc:
+      en: "Final whistle. Three to one. Your buttons played well. Your tactics just had no agenda."
+      cs: "Konec zápasu. Tři jedna. Tvoje knoflíky hrály dobře. Jen tvoje taktika neměla program."
+    replies:
+      flirt:
+        en: "Watching your fingers was more interesting than the game. Very precise."
+        cs: "Koukat na tvoje prsty bylo zajímavější než hra. Hrozně přesné."
+      joke:
+        en: "My buttons wanted a coffee break."
+        cs: "Moje knoflíky chtěly přestávku na kafe."
+      dry:
+        en: "Three to one. Fair result."
+        cs: "Tři jedna. Férový výsledek."
+    reactions:
+      flirt:
+        en: "Precision is the point. Watching doesn't score goals."
+        cs: "Přesnost je celá pointa. Koukáním se góly nedávají."
+      joke:
+        en: "Coffee breaks are scheduled. After the match. Never during."
+        cs: "Přestávky na kafe jsou v plánu. Po zápase. Nikdy během."
+      dry:
+        en: "Fair and expected. Sit, the cafezinho is on me."
+        cs: "Férový a očekávaný. Sedni si, cafezinho platím já."
+  - npc:
+      en: "My team plays in green and orange. I've had them since my first job. Every button has a role. The goalkeeper is a matchbox. He has never once been late."
+      cs: "Můj tým hraje v zeleno-oranžové. Mám ho od první práce. Každý knoflík má svou roli. Brankář je krabička od sirek. Ještě nikdy nepřišel pozdě."
+    replies:
+      flirt:
+        en: "A team that loyal? Lucky buttons."
+        cs: "Tak věrný tým? Šťastné knoflíky."
+      joke:
+        en: "Does the matchbox get a performance review?"
+        cs: "Dostává krabička od sirek hodnocení výkonu?"
+      dry:
+        en: "Roles explain the passing. Organised."
+        cs: "Role vysvětlují ty přihrávky. Organizované."
+    reactions:
+      flirt:
+        en: "Clear goals and no surprises. That's the whole secret of loyalty."
+        cs: "Jasné cíle a žádná překvapení. To je celé tajemství věrnosti."
+      joke:
+        en: "Quarterly. He always gets 'exceeds expectations'."
+        cs: "Čtvrtletně. Vždycky má „předčí očekávání“."
+      dry:
+        en: "Organised wins. Every time. Even on a sticky table."
+        cs: "Organizovanost vyhrává. Pokaždé. I na ulepeném stole."
+  - npc:
+      en: "Feedback. You flick hard and hope. I flick soft and plan two touches ahead, like a calendar. A boteco table is no place to improvise."
+      cs: "Zpětná vazba. Ty cvrnkáš silně a doufáš. Já cvrnkám jemně a plánuju dva doteky dopředu, jako v kalendáři. Stůl v botecu není místo na improvizaci."
+    replies:
+      flirt:
+        en: "Teach me. Private lessons."
+        cs: "Nauč mě to. Soukromé lekce."
+      joke:
+        en: "Hope is a strategy. A bad one, but a strategy."
+        cs: "Naděje je strategie. Špatná, ale strategie."
+      dry:
+        en: "Plan two touches ahead. Noted."
+        cs: "Plánovat dva doteky dopředu. Beru na vědomí."
+    reactions:
+      flirt:
+        en: "Lessons are on Thursdays. Bring your own buttons."
+        cs: "Lekce jsou ve čtvrtek. Knoflíky vlastní."
+      joke:
+        en: "Hope is what people write where the plan is missing."
+        cs: "Naději lidi píšou tam, kde chybí plán."
+      dry:
+        en: "Good. That's the whole training in one sentence."
+        cs: "Dobře. To je celý trénink v jedné větě."
+  - npc:
+      en: "Outside the rain has started. The tropical kind. Five minutes of waterfall, then sun like nothing happened. I respect weather with a clear schedule."
+      cs: "Venku začalo pršet. Tropicky. Pět minut vodopád, pak slunce, jako by se nic nestalo. Počasí s jasným harmonogramem respektuju."
+    replies:
+      flirt:
+        en: "Stay until it stops. I'll keep you company."
+        cs: "Zůstaň, dokud nepřestane. Udělám ti společnost."
+      joke:
+        en: "Rematch while we wait? Rain delay."
+        cs: "Odveta, než to přejde? Přerušeno pro déšť."
+      dry:
+        en: "Five minutes. Then the street steams."
+        cs: "Pět minut. Pak se z ulice začne kouřit."
+    reactions:
+      flirt:
+        en: "Five minutes of company. Fine. I'm setting a timer."
+        cs: "Pět minut společnosti. Dobře. Nastavuju minutku."
+      joke:
+        en: "A rematch in five minutes? I like the planning. Not your odds."
+        cs: "Odveta za pět minut? Plánování se mi líbí. Tvoje šance ne."
+      dry:
+        en: "And smells of warm asphalt and the pastel frying next door."
+        cs: "A voní teplým asfaltem a pastelem, co se smaží vedle."
+  - npc:
+      en: "Rain's done. I have a call with the Centro office at six. Same table next week? I'll book it. You bring a plan."
+      cs: "Déšť je pryč. V šest mám call s kanceláří v Centru. Příští týden stejný stůl? Zarezervuju ho. Ty přines plán."
+    replies:
+      flirt:
+        en: "The plan is to see you again. Does that count?"
+        cs: "Plán je vidět tě znovu. Počítá se to?"
+      joke:
+        en: "My plan: flick hard and hope. Harder."
+        cs: "Můj plán: cvrnkat silně a doufat. Silněji."
+      dry:
+        en: "Next week. I'll bring a plan."
+        cs: "Příští týden. Přinesu plán."
+    reactions:
+      flirt:
+        en: "It counts as an agenda item. Not as a strategy. See you."
+        cs: "Počítá se jako bod programu. Ne jako strategie. Uvidíme se."
+      joke:
+        en: "Then I'll book the table and the win. Bye."
+        cs: "Pak zarezervuju stůl i výhru. Ahoj."
+      dry:
+        en: "Good. Thursday, seven, the table by the window. Goodbye."
+        cs: "Dobře. Čtvrtek, sedm, stůl u okna. Na shledanou."
