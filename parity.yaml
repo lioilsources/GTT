@@ -1012,7 +1012,7 @@
   vectors: vectors/dragonboat.json
   lead: web
   flutter: todo
-  web: todo
+  web: done
 
 - id: F-122
   name: "Futevôlei (Rio local, engine sport, plážový nohejbal bez rukou, poloha v písku)"

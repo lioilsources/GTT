@@ -1558,6 +1558,144 @@ body {
   flex-wrap: wrap;
 }
 
+/* Mahjong (specs/minigames/mahjong.md) */
+.mahjong {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  background: var(--color-mahjong-felt);
+  touch-action: none;
+  user-select: none;
+}
+.mahjong-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+.mahjong-mid {
+  justify-content: space-between;
+  align-items: center;
+}
+.mahjong-seat,
+.mahjong-center,
+.mahjong-own {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-xs);
+  border-radius: var(--radius-button);
+  min-width: 0;
+}
+.mahjong-seat {
+  max-width: 36%;
+}
+.mahjong-seat.turn,
+.mahjong-own.turn {
+  outline: 2px solid var(--color-brand-accent);
+}
+.mahjong-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 13px;
+  color: var(--color-ui-text);
+  white-space: nowrap;
+}
+.mahjong-count {
+  font-size: 11px;
+  color: var(--color-ui-text-muted);
+}
+.mahjong-melds,
+.mahjong-pond {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+}
+.mahjong-meld {
+  display: flex;
+  gap: 1px;
+}
+.mahjong-meld.concealed .mahjong-tile:first-child,
+.mahjong-meld.concealed .mahjong-tile:last-child {
+  background: var(--color-mahjong-tile-back);
+}
+.mahjong-meld.concealed .mahjong-tile:first-child .mahjong-face,
+.mahjong-meld.concealed .mahjong-tile:last-child .mahjong-face {
+  visibility: hidden;
+}
+.mahjong-tile {
+  width: 34px;
+  aspect-ratio: 0.72;
+  border-radius: 4px;
+  background: var(--color-mahjong-tile);
+  border-bottom: 3px solid var(--color-mahjong-tile-edge);
+  display: flex;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+}
+.mahjong-tile.small {
+  width: 16px;
+  border-bottom-width: 2px;
+  border-radius: 2px;
+}
+.mahjong-tile.back {
+  background: var(--color-mahjong-tile-back);
+}
+.mahjong-tile.last {
+  outline: 2px solid var(--color-mahjong-highlight);
+}
+.mahjong-face {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mahjong-center .mahjong-tile {
+  width: 40px;
+  outline: 2px solid var(--color-mahjong-highlight);
+}
+.mahjong-own {
+  align-self: center;
+  max-width: 100%;
+}
+.mahjong-hand {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+.mahjong-hand .mahjong-tile {
+  flex: 1 1 0;
+  width: auto;
+  max-width: 34px;
+  min-width: 0;
+  touch-action: none;
+  cursor: pointer;
+}
+.mahjong-hand .mahjong-tile.drawn {
+  margin-left: 6px;
+}
+.mahjong-hand .mahjong-tile.sel {
+  transform: translateY(-8px);
+  outline: 2px solid var(--color-brand-accent);
+}
+.mahjong-buttons {
+  flex-wrap: wrap;
+}
+.mahjong-buttons .mg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Čínské šachy (specs/minigames/xiangqi.md) */
+.xiangqi-board {
+  touch-action: manipulation;
+}
+
 /* ---------- picture quality and the frame breakdown in Ladění (specs/quality.md, specs/diag.md v2) */
 .perf-section {
   margin-top: var(--space-md);
