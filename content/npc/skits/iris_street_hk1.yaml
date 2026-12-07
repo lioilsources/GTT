@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris rides the Mid-Levels Escalator up from Central, reading and eating a pineapple bun, on her way to the second-hand bookshops off Hollywood Road.
+id: iris_street_hk1
+character: iris
+context: street
+city: hongkong
+beats:
+  - npc:
+      en: "Oh, hi. Stand on this side, the escalator only goes down in the morning... no, wait, it's afternoon. Up. Good. Reading and riding. Best invention in town."
+      cs: "Á, ahoj. Stoupni si na tuhle stranu, eskalátor jede ráno jen dolů... ne, počkej, je odpoledne. Nahoru. Dobře. Čtu a jedu. Nejlepší vynález ve městě."
+    replies:
+      flirt:
+        en: "Riding up next to you? Also a good invention."
+        cs: "Jet nahoru vedle tebe? Taky dobrý vynález."
+      joke:
+        en: "A moving reading room. No librarian to shush you."
+        cs: "Pojízdná čítárna. A nikdo tě neokřikuje, ať jsi zticha."
+      dry:
+        en: "How long does it take to the top?"
+        cs: "Jak dlouho to trvá až nahoru?"
+    reactions:
+      flirt:
+        en: "Patent pending. Don't tell the city."
+        cs: "Patent v řízení. Městu to neříkej."
+      joke:
+        en: "The librarian is the man behind me. He sighs every time I turn a page."
+        cs: "Knihovník je ten pán za mnou. Povzdechne si pokaždé, když otočím stránku."
+      dry:
+        en: "About twenty minutes. Exactly one chapter, if it's a short one."
+        cs: "Asi dvacet minut. Přesně jedna kapitola, když je krátká."
+  - npc:
+      en: "Want half a pineapple bun? There's no pineapple in it. The top just cracks like the skin of one. Very misleading title. I love it."
+      cs: "Nechceš půlku ananasové buchty? Žádný ananas v ní není. Jen ta kůrka nahoře praská jako slupka ananasu. Hodně zavádějící název. Zbožňuju ho."
+    replies:
+      flirt:
+        en: "Half of anything you share, yes."
+        cs: "Půlku čehokoli, o co se se mnou podělíš, ano."
+      joke:
+        en: "So it's like a book with a lying cover."
+        cs: "Takže jako knížka se lživou obálkou."
+      dry:
+        en: "Thanks. Sweet and crunchy."
+        cs: "Díky. Sladká a křupavá."
+    reactions:
+      flirt:
+        en: "Careful. I'm only sharing the bun. The book stays mine."
+        cs: "Opatrně. Dělím se jen o buchtu. Knížka zůstane moje."
+      joke:
+        en: "Exactly. And the best books do that too."
+        cs: "Přesně. A nejlepší knížky to dělají taky."
+      dry:
+        en: "Crunchy top, soft inside. Like most of my favourite characters."
+        cs: "Nahoře křupavá, uvnitř měkká. Jako většina mých oblíbených postav."
+  - npc:
+      en: "Look left. You can see straight into a kitchen window. Someone is making wonton noodles. I've watched that window grow a little plant all summer."
+      cs: "Podívej se doleva. Je vidět rovnou do okna kuchyně. Někdo vaří nudle s wontony. Celé léto sleduju, jak tam roste malá kytka."
+    replies:
+      flirt:
+        en: "You notice the small things. I like that."
+        cs: "Všímáš si maličkostí. To se mi líbí."
+      joke:
+        en: "So this escalator is basically a reality show."
+        cs: "Takže tenhle eskalátor je vlastně reality show."
+      dry:
+        en: "The plant looks healthy."
+        cs: "Ta kytka vypadá zdravě."
+    reactions:
+      flirt:
+        en: "Small things add up. That's how novels work. And maybe other things."
+        cs: "Z maličkostí se skládá celek. Tak fungují romány. A možná i jiné věci."
+      joke:
+        en: "Season two: the plant gets a second pot."
+        cs: "Druhá řada: kytka dostane druhý květináč."
+      dry:
+        en: "It does. It gets the steam from the noodles. Lucky plant."
+        cs: "Vypadá. Dostává páru z nudlí. Šťastná kytka."
+  - npc:
+      en: "Hollywood Road is the next exit. There's a tiny second-hand bookshop up a side street. The owner's cat sleeps on the poetry shelf, so nobody buys poetry."
+      cs: "Hollywood Road je další výstup. V boční uličce je malinký antikvariát. Majitelova kočka spí na polici s poezií, takže poezii nikdo nekoupí."
+    replies:
+      flirt:
+        en: "I'd move the cat for you. Gently."
+        cs: "Kvůli tobě tu kočku přesunu. Jemně."
+      joke:
+        en: "The cat is protecting the poems from bad readers."
+        cs: "Kočka chrání básně před špatnými čtenáři."
+      dry:
+        en: "What are you looking for there?"
+        cs: "Co tam hledáš?"
+    reactions:
+      flirt:
+        en: "Brave. She bites. But only people who skip pages."
+        cs: "Odvážné. Kouše. Ale jen lidi, co přeskakují stránky."
+      joke:
+        en: "Then I'm safe. I read every word. Twice."
+        cs: "Tak jsem v bezpečí. Čtu každé slovo. Dvakrát."
+      dry:
+        en: "An old map of the harbour. With the junk boats drawn in by hand."
+        cs: "Starou mapu přístavu. S ručně kreslenými džunkami."
+  - npc:
+      en: "This is my stop. Thanks for riding up with me, it felt shorter than one chapter. If you see someone reading on the escalator again, it's probably me. Wave."
+      cs: "Tady vystupuju. Díky za společnost cestou nahoru, bylo to kratší než kapitola. Jestli zase uvidíš někoho číst na eskalátoru, nejspíš to budu já. Zamávej."
+    replies:
+      flirt:
+        en: "I'll wave. And maybe ride along again."
+        cs: "Zamávám. A možná se zase přidám."
+      joke:
+        en: "I'll wave so hard you lose your page."
+        cs: "Zamávám tak, že ztratíš stránku."
+      dry:
+        en: "Good luck with the map. Bye."
+        cs: "Hodně štěstí s mapou. Ahoj."
+    reactions:
+      flirt:
+        en: "Then I'll save a step for you. Bye!"
+        cs: "Tak ti podržím jeden schod. Ahoj!"
+      joke:
+        en: "I always have a bookmark. You'll have to try harder. Bye!"
+        cs: "Záložku mám vždycky. Budeš se muset víc snažit. Ahoj!"
+      dry:
+        en: "Thanks. If I find it, you'll see the harbour from 1900. Bye!"
+        cs: "Díky. Jestli ji najdu, uvidíš přístav z roku 1900. Ahoj!"
