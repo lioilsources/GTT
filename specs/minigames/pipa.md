@@ -140,3 +140,14 @@ Hvězdy podle `starScores`, jen když `winner = "player"` (aspoň 1★, i pod `s
 ## Časový strop
 
 5 min (`minigames.pipa.time_cap_s`).
+
+## Upřesnění v1
+
+- Pořadí náhody v tiku: nejdřív vítr (krok 2), pak `j` a `roll` soupeře (krok 3), obojí jen ve
+  svém tiku; v ostatních ticích se `rng` nemění.
+- Účinnost tahu se určí na začátku kroku 4 ze `stam` před pohybem; řezání v kroku 6 používá tuto
+  účinnost, ne stav po úbytku síly.
+- Konec kola testuje `aLine = 0` dřív než `pLine = 0`; v jednom tiku se ale řeže jen jedna šňůra,
+  takže obě nikdy neklesnou na 0 zároveň.
+- Po posledním kole se nové kolo nezakládá: poloha draků, šňůry a `last` zůstanou z konce kola.
+- `{op: tick, n}` po konci hry uvnitř dávky přestane tikat; zbylé tiky se zahodí.

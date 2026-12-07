@@ -136,3 +136,16 @@ vodicí čára od knoflíku. Simulaci kreslí krokováním (`steps_per_frame`), 
 - Míček zastavený v ústí branky před čarou (střed `0 ≤ y ≤ h`) gól není.
 - Po gólu, kterým hra skončila, se tělesa stejně postaví na výchozí místa a `turn` se spočte
   jako u každého gólu.
+
+## Upřesnění v1
+
+- Zachycení se kontroluje po kroku 1 (pohyb) v každém kroku; střed přesně na čáře (`y = 0`,
+  `y = h`) ještě za čarou není. Těleso za čarou mimo ústí (`|x − mid| > g`) se nezachytí (při
+  rychlostech pod poloměrem nenastane, odrazí ho mantinel).
+- Knoflík vypnutý v brance se do konce cvrnku nehýbe a s ničím nekoliduje; vrací se až v bodě 3.
+- `timeout` změní jen `over`; `turn`, `flicks` a `last` zůstanou. `result.winner` se počítá jen
+  z gólů.
+- AI zkouší kandidáty jako cvrnk strany `"ai"` bez ohledu na `turn`; hodnota se bere z celého
+  cvrnku včetně vrácení knoflíků a případného nového postavení po gólu. Při shodě `ease` rozhoduje
+  pořadí vzniku (knoflík, pak cíl).
+- Vektory `vectors/botao.json` (11 případů) nahrál W; F je přehrává shodně.

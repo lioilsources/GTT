@@ -28,6 +28,8 @@ Město, kde moře a průlivy v Overture nemají plochu, jen popisek (Istanbul: B
 Marmara), má v `city.yaml` `sea_from_land: true`: moře = oblast minus pobřežní pevnina Overture
 (`base/land`, class `land` a `islet`), třída `sea`, jméno od nejbližšího pojmenovaného prvku
 (včetně `physical` class `sea`). Data pro klienty beze změny formátu.
+Kde popisek moře leží mimo stažená data (Rio: Atlantik u Copacabany a Ipanemy), dodá jméno
+`city.yaml` `water_labels` (body `name`, `lat`, `lon`, třída `sea`), bere se jako `physical` popisek.
 
 **Zeleň a povrchy** (`Green.class`, `Green.surface`)
 

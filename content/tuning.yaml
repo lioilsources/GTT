@@ -1198,7 +1198,7 @@ travel:
 # Shops and bars (specs/shops.md).
 weather:                        # specs/weather.md; colours in design/tokens.json color.weather
   enabled: true
-  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true}
+  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, rio: true}
   weight_clear: 6               # weighted draw of the next kind (never the current one)
   weight_rain: 3
   weight_fog: 2
@@ -1216,7 +1216,7 @@ weather:                        # specs/weather.md; colours in design/tokens.jso
   fog_inner: 0.25               # fog ramps up from this fraction of the half diagonal
 shops:                          # colours in design/tokens.json color.shops
   enabled: true
-  cities: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true}
+  cities: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true}
   price_food: 15
   price_souvenir: 120
   price_beer: 10
@@ -1250,7 +1250,7 @@ booths:
 # Police and wanted level (specs/police.md). P0 rules run in integer ticks: s → round(s · tick_hz).
 # Distances in world metres (after car_scale); patrols are traffic cars flagged as police.
 style:                        # city skins (specs/style.md); colours in design/tokens.json color.city
-  risograph: {nyc: false, prague: true, tokyo: false, moscow: false, istanbul: false}
+  risograph: {nyc: false, prague: true, tokyo: false, moscow: false, istanbul: false, rio: false}
   misregistration_px: 1.5     # ink fringe offset at 1x, scaled by device pixel ratio
   fringe: 0.35                # ink strength of the misregistered fringe on edges
   grain_strength: 0.08        # paper grain, ± this much brightness
@@ -1259,11 +1259,11 @@ style:                        # city skins (specs/style.md); colours in design/t
   halftone_strength: 0.12     # darkening inside a halftone dot
   halftone_low: 0.25          # luminance band that gets dots (midtones only)
   halftone_high: 0.8
-  cast_shadow: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true}   # building shadows on the ground (style A, v2)
+  cast_shadow: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true}   # building shadows on the ground (style A, v2)
   shadow_ratio: 0.6           # shadow length per metre of building height
   shadow_max_m: 30.0          # cap, so towers don't shade half the map
   roof_edge_m: 0.9            # light parapet band inside the roof outline
-  crosswalks: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true}
+  crosswalks: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true}
   crosswalk_gap_m: 1.5        # from the junction box to the crossing
   crosswalk_len_m: 4.0        # crossing depth along the road
   crosswalk_stripe_m: 0.6     # stripe width = gap width
@@ -1412,7 +1412,7 @@ terrain:
     elevated_m: 8.0             # viaduct over land: terrain + this
     underwater_m: 3.0           # terrain under water: level − this
     grade_tolerance_m: 0.05     # grade_clamp stops below this excess
-    grade_passes: 500
+    grade_passes: 20000         # the clamp stops once it holds; Rio needs ~35 000 (×3 phases), 500 left 179 stair edges
     z_tolerance_m: 0.1          # densified samples on a straight profile are dropped
     road_gap_max_m: 0.3         # validate: road edge vs terrain
     # Prague 0.4 %; a city with steeper lanes loosens it in city.yaml validate_terrain (Istanbul)

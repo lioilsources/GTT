@@ -36,6 +36,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--comfy-input", help="lokálně dostupná složka ComfyUI input; bez ní upload přes API")
     ap.add_argument("--base", help="ComfyUI URL (výchozí env COMFY_BASE nebo 127.0.0.1:8188)")
+    ap.add_argument("--front", action="store_true",
+                    help="zařadit na začátek fronty ComfyUI (BiRefNet trvá ~1 s, nečeká za dlouhými rendery)")
     a = ap.parse_args()
     global BASE
     BASE = (a.base or BASE).rstrip("/")
@@ -46,6 +48,9 @@ def main():
     if stage:
         os.makedirs(stage, exist_ok=True)
     ok = failed = 0
+    # All prompts go to the queue first, then the results are collected: with --front the whole batch
+    # waits for at most one running render instead of one per image.
+    queued = []
     for rel in todo:
         flat = rel.replace("/", "_")
         if stage:
@@ -60,11 +65,16 @@ def main():
             "s": {"class_type": "SaveImage", "inputs": {"images": ["r", 0], "filename_prefix": "gtt_rmbg/" + flat[:-4]}},
         }
         try:
-            pid = call("/prompt", {"prompt": wf})["prompt_id"]
-            t0 = time.time()
+            queued.append((rel, flat, call("/prompt", {"prompt": wf, "front": a.front})["prompt_id"]))
+        except Exception as e:
+            failed += 1
+            print(json.dumps({"name": rel, "error": str(e)}), flush=True)
+    t0 = time.time()
+    for rel, flat, pid in queued:
+        try:
             while True:
                 h = call("/history/" + pid).get(pid)
-                if h or time.time() - t0 > 600:
+                if h or time.time() - t0 > 1800:
                     break
                 time.sleep(0.5)
             imgs = [i for o in (h or {}).get("outputs", {}).values() for i in o.get("images", [])]

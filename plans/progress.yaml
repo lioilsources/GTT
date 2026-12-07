@@ -382,18 +382,21 @@ items:
   - {id: M9-A3, milestone: M9, name: "přepnutí pěti měst 10× bez pádu", size: S, status: "čeká na Ol1na", started: 2026-12-04T01:15, done: 2026-12-04T05:30, evidence: "soak 10 přepnutí přes pět měst bez úniku těles: web/test/citySoak.test.ts, app/test/cities_soak_test.dart (Istanbul 91 těles na vrcholu, návrat na základ); chybí ručně na telefonu"}
   - {id: M9-A4, milestone: M9, name: "matice parity pro rozsah M9 zelená", size: M, status: hotovo, started: 2026-12-04T01:15, done: 2026-12-04T05:30, evidence: "parity.yaml: F-100 až F-105 a F-038 (travel v2) flutter i web done; metro parity report green"}
   # ---------- M10 – Rio de Janeiro (plans/M10_RIO.md)
-  - {id: M10-S1, milestone: M10, name: "balíček Rio: oblast X1, 25 památek, spoty, terén a příroda, tunely, validate", size: L, status: todo}
-  - {id: M10-S2, milestone: M10, name: "Rio v klientech: registrace, balíček, paleta stylu G (F-120)", size: M, status: todo}
+  - {id: M10-S1, milestone: M10, name: "balíček Rio: oblast X1, 25 památek, spoty, terén a příroda, tunely, validate", size: L, status: "čeká na Ol1na", started: 2026-12-07T01:20, done: 2026-12-07T02:20,
+     evidence: "balíček pack-rio-de9a6b4b9541 (8,8 MB, 9 865 uzlů, 40 722 hmot, 918 chunků, 49 spotů, tramvaj Santa Teresy, 7 tras trajektů), citypack validate rio projde; water_labels pro Atlantik, grade_passes 20 000 (0 schodů místo 179), fit conformu bez vlásenek (docs/citypack.md „Rio v číslech“); tolerance validate jen pro Rio; na Ol1novi: rozsah X1, terén kopců"}
+  - {id: M10-S2, milestone: M10, name: "Rio v klientech: registrace, balíček, paleta stylu G (F-120)", size: M, status: wip, started: 2026-12-07T01:20}
   - {id: M10-S3, milestone: M10, name: "grafika Ria: style check G, pohlednice, textury, fotomísta, suvenýry, portréty NPC, sprity aut", size: L, status: todo}
   - {id: M10-S4, milestone: M10, name: "místní vozidla Ria: brouk, kombi, moto-taxi (F-121)", size: M, status: "čeká na Ol1na", started: 2026-12-07T01:15, done: 2026-12-07T02:00,
      evidence: "Tatu 1300 (mini, brouk), Jangada Lotação (van, kombi), Moto Morro (spec_mototaxi, třída micro: dvoukolka, projede sloupky zón); fiktivní, tag rio, laky stylu G, parkují; klienti beze změny kódu (CarId), parita F-121 obě done; sprity s grafikou Ria (moto-taxi jako micro bez wheel.png), do té doby procedurální kresba"}
   - {id: M10-S5, milestone: M10, name: "místní minihry Ria: Futevôlei, Knoflíkový fotbal, Souboj draků (F-122 až F-124)", size: L, status: wip, started: 2026-12-07T01:15}
-  - {id: M10-S6, milestone: M10, name: "skity Ria a pas", size: M, status: todo}
-  - {id: M10-S7, milestone: M10, name: "rádio: brazilské vtipy o Pedru Malasartesovi, namluvené na SPARKu", size: S, status: todo}
-  - {id: M10-S8, milestone: M10, name: "Spolu: místnost Ria, nasazení serveru", size: S, status: todo}
+  - {id: M10-S6, milestone: M10, name: "skity Ria a pas", size: M, status: "čeká na Ol1na", started: 2026-12-07T01:20, done: 2026-12-07T01:45,
+     evidence: "20 skitů city: rio (ulice, bar, obchod, minihry futevôlei, botão a pipa, nehoda, majitel auta), {en, cs}, místní příchuť jen místa, jídlo, pláž, doprava, favely s respektem; web dialogue 8/8, flutter npc_dialogue 10/10; texty jsou DRAFT k přečtení; pas čeká na 25 pohlednic Ria (grafika M10-S3)"}
+  - {id: M10-S7, milestone: M10, name: "rádio: brazilské vtipy o Pedru Malasartesovi, namluvené na SPARKu", size: S, status: wip, started: 2026-12-07T01:25,
+     evidence: "jokes.pt.yaml: 3 úvody, 10 příhod o Pedru Malasartesovi (brazilská portugalština, převyprávěné) s českými překlady; Chatterbox Multilingual MIT, SPARK úlohy 1207-283 a 1207-284, 13 klipů 0,9 MB, kontrola Whisperem large-v3-turbo (i3 přenamluven se seedem 11); klienti F a W následují"}
+  - {id: M10-S8, milestone: M10, name: "Spolu: místnost Ria, nasazení serveru", size: S, status: wip, started: 2026-12-07T01:20}
   - {id: M10-S9, milestone: M10, name: "3D památky Ria (ruční modely)", size: L, status: todo}
-  - {id: M10-S10, milestone: M10, name: "strmé kopce: Santa Teresa a silnice na Corcovado bez výjimek, scénáře a ověřovací trasy", size: L, status: todo}
-  - {id: M10-A1, milestone: M10, name: "citypack validate rio projde", size: S, status: todo}
+  - {id: M10-S10, milestone: M10, name: "strmé kopce: Santa Teresa a silnice na Corcovado bez výjimek, scénáře a ověřovací trasy", size: L, status: wip, started: 2026-12-07T01:20}
+  - {id: M10-A1, milestone: M10, name: "citypack validate rio projde", size: S, status: hotovo, started: 2026-12-07T01:20, done: 2026-12-07T02:20, evidence: "run/bin/citypack validate rio: validate ok (balíček de9a6b4b9541, 8,8 MB pod limitem 40 MB)"}
   - {id: M10-A2, milestone: M10, name: "60 fps v Riu na obou telefonech", size: S, status: todo}
   - {id: M10-A3, milestone: M10, name: "přepnutí šesti měst 10× bez pádu", size: S, status: todo}
   - {id: M10-A4, milestone: M10, name: "auto vyjede na Corcovado a do Santa Teresy bez zaseknutí", size: S, status: todo}
