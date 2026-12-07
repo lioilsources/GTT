@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GTT Rio (styl G): výběr seedů (rio_pick.json), ploché přebarvení falešných nápisů, vlajek a medailonů
 (_fix, obdélníky x0 y0 x1 y1 v souřadnicích 1088×1360 -> převládající barva okolí, volitelně
-barva vzorového bodu [x, y], nebo "row" = každý řádek barvou vlevo od obdélníku), ořez pohlednic a fotomíst
+barva vzorového bodu [x, y], nebo "row" = každý řádek barvou vlevo od obdélníku, nebo ["flat", r, g, b] = silueta jedním tónem), ořez pohlednic a fotomíst
 1080×1350, 256 barev; suvenýry ořez na obsah, čtverec s okrajem 6 %, 512², alfa (jako post_cities2.py);
 portréty NPC 256 barev s alfou, <id>.png = kopie _neutral (jako dávka gtt-npc-cities).
   python3 post_rio.py ROOT ASSETS   (ROOT obsahuje png/{postcards,photos,styleboard}/rio/, alpha/souvenirs/,
@@ -19,6 +19,13 @@ def fill(a, x0, y0, x1, y1, sample=None):
     """Obdélník -> převládající barva okolí; s `sample` [x, y] -> barva toho bodu (např. lak tramvaje pod nápisem)."""
     if sample == "row":  # tenký svislý objekt (stožár): každý řádek barvou pixelu vlevo od obdélníku
         a[y0:y1, x0:x1] = a[y0:y1, max(x0 - 3, 0)][:, None].copy()
+        return
+    if isinstance(sample, list) and len(sample) == 4 and sample[0] == "flat":
+        # ["flat", r, g, b]: vše v obdélníku, co se liší od barvy pozadí (levý horní roh), jedním tónem
+        # (silueta bez detailů, např. socha na Corcovadu podle X7)
+        bg = a[y0, x0].astype(int)
+        m = np.abs(a[y0:y1, x0:x1].astype(int) - bg).sum(axis=2) > 60
+        a[y0:y1, x0:x1][m] = np.array(sample[1:], np.uint8)
         return
     if sample:
         a[y0:y1, x0:x1] = a[sample[1], sample[0]].copy()
