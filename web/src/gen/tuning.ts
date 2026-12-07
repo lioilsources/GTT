@@ -4291,6 +4291,7 @@ export class TuningMinigamesBotao {
   /** per mille */
   eBody: number;
   eWall: number;
+  /** the ball needs a few flicks to cross the pitch */
   decBall: number;
   decButton: number;
   /** u per step at power 100, 240 steps/s */

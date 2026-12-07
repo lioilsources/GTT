@@ -24,7 +24,7 @@ fiktivní barvy z `design/tokens.json`, žádné skutečné kluby ani dresy (pl�
 | `goal_half` | polovina šířky branky (střed `w div 2`) | 6000 |
 | `formation` | hráčovy knoflíky po dvojicích (x, y), index 0–4 | `[30000,5000, 16000,18000, 44000,18000, 22000,34000, 38000,34000]` |
 | `e_body`, `e_wall` | odrazivost těleso–těleso a o mantinel (‰) | 900, 700 |
-| `dec_ball`, `dec_button` | zpomalení míčku a knoflíku (u/krok²) | 5, 4 |
+| `dec_ball`, `dec_button` | zpomalení míčku a knoflíku (u/krok²) | 10, 4 |
 | `max_speed` | rychlost knoflíku při síle 100 (u/krok) | 700 |
 | `max_steps` | strop kroků na cvrnk | 1200 |
 | `goals` | gólů k výhře | 3 |

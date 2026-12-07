@@ -4756,6 +4756,7 @@ class TuningMinigamesBotao {
 
   int eWall;
 
+  /// the ball needs a few flicks to cross the pitch
   int decBall;
 
   int decButton;

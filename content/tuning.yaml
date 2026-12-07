@@ -870,7 +870,7 @@ minigames:
     formation: [30000, 5000, 16000, 18000, 44000, 18000, 22000, 34000, 38000, 34000]  # player buttons (x, y); the AI mirrors them
     e_body: 900                 # per mille
     e_wall: 700
-    dec_ball: 5
+    dec_ball: 10                # the ball needs a few flicks to cross the pitch
     dec_button: 4
     max_speed: 700              # u per step at power 100, 240 steps/s
     max_steps: 1200
