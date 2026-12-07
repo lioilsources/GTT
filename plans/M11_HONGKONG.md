@@ -90,7 +90,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 2 klienti | | todo |
 | 3 styl H | #529 (paleta v1) | wip |
 | 4 grafika | | todo |
-| 5 auta | | todo |
+| 5 auta | #523, #566, #567 | čeká na Ol1na (pohled na telefonu) |
 | 6 minihry | #516 #525 #526 #531 (Dračí lodě); #518 #532 #533 #534 #539 (Mahjong, xiangqi) | wip: všechny tři hry v obou klientech, spoty čekají na balíček |
 | 7 skity | #520 | čeká na Ol1na (DRAFT texty) |
 | 8 rádio | #530 | texty hotové, bez nahrávek (žádná použitelná mandarínská TTS na SPARKu) |
