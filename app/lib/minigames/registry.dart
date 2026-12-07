@@ -15,6 +15,7 @@ import 'package:mg_daruma/mg_daruma.dart';
 import 'package:mg_dragonboat/mg_dragonboat.dart';
 import 'package:mg_kendama/mg_kendama.dart';
 import 'package:mg_shogi/mg_shogi.dart';
+import 'package:mg_botao/mg_botao.dart';
 import 'package:mg_mahjong/mg_mahjong.dart';
 import 'package:mg_xiangqi/mg_xiangqi.dart';
 import 'package:mg_gorodki/mg_gorodki.dart';
@@ -101,6 +102,8 @@ const Map<MinigameId, Minigame> minigames = {
   MinigameId.daruma: DarumaGame(),
   MinigameId.kendama: KendamaGame(),
   MinigameId.shogi: ShogiGame(),
+  // Rio local game (specs/minigames/botao.md).
+  MinigameId.botao: BotaoGame(),
   // Hong Kong local games (specs/minigames/dragonboat.md, mahjong.md, xiangqi.md).
   MinigameId.dragonboat: DragonboatGame(),
   MinigameId.mahjong: MahjongGame(),
