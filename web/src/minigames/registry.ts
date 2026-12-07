@@ -38,6 +38,8 @@ import { gorodki } from './gorodki/game';
 import { durak } from './durak/game';
 import { balik } from './balik/game';
 import { dondurma } from './dondurma/game';
+import { futevolei } from './futevolei/game';
+import { pipa } from './pipa/game';
 import { okey } from './okey/game';
 import { daruma } from './daruma/game';
 import { kendama } from './kendama/game';
@@ -86,6 +88,8 @@ export const minigames: Partial<Record<MinigameId, (env: MinigameEnv) => Minigam
   durak,
   balik,
   dondurma,
+  futevolei,
+  pipa,
   okey,
   daruma,
   kendama,

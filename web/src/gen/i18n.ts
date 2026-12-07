@@ -1323,6 +1323,13 @@ export type MessageKey =
   | "lm_kowloon_park_text"
   | "lm_ladies_market_title"
   | "lm_ladies_market_text"
+  | "mg_botao"
+  | "botaoRules1"
+  | "botaoRules2"
+  | "botaoRules3"
+  | "botaoGoal"
+  | "botaoScore"
+  | "botaoFlicks"
   | "mg_mahjong"
   | "mahjongRules1"
   | "mahjongRules2"
@@ -2687,6 +2694,13 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_kowloon_park_text: "Zelený ostrov mezi rušnými ulicemi Tsim Sha Tsui s bazény, zahradami a starými kasárnami. V jeho jezírku se brodí plameňáci.",
     lm_ladies_market_title: "Ladies' Market",
     lm_ladies_market_text: "Kilometr pouličních stánků v Mong Koku s oblečením, taškami, hračkami a drobnostmi. Smlouvání je součást zábavy.",
+    mg_botao: "Knoflíkový fotbal",
+    botaoRules1: "Stiskni svůj knoflík a táhni, kam ho chceš cvrnknout: směr míří, délka dává sílu.",
+    botaoRules2: "Dostaň míček do branky nahoře a hlídej tu dole. Střídáte se po jednom cvrnku.",
+    botaoRules3: "Kdo dá první tři góly, vyhrál. Po gólu se mužstva postaví znovu a rozehrává ten, kdo gól dostal.",
+    botaoGoal: "Gól!",
+    botaoScore: "{player} : {ai}",
+    botaoFlicks: "Cvrnky {n}/{total}",
     mg_mahjong: "Mahjong",
     mahjongRules1: "Každý drží 13 kamenů. Na tahu si lízneš ze zdi a jeden odhodíš: dvakrát ťukni na kámen, nebo ho táhni nahoru.",
     mahjongRules2: "Vyhraješ se čtyřmi sadami a párem: postupka tří v jedné barvě (chow), tři stejné (pung) nebo čtyři (kong). Vyhrává i sedm párů. Cizí odhoz můžeš vzít, když ti doplní sadu nebo vyhraje.",
@@ -4049,6 +4063,13 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_kowloon_park_text: "A green island between the busy streets of Tsim Sha Tsui, with pools, gardens and an old barracks. Flamingos wade in its pond.",
     lm_ladies_market_title: "Ladies' Market",
     lm_ladies_market_text: "A kilometre of street stalls in Mong Kok selling clothes, bags, toys and trinkets. Bargaining is part of the fun.",
+    mg_botao: "Button football",
+    botaoRules1: "Press one of your buttons and drag the way you want to flick it: the direction aims, the length sets the power.",
+    botaoRules2: "Knock the little ball into the goal at the top and guard the one at the bottom. You take turns, one flick each.",
+    botaoRules3: "First to three goals wins. After a goal both teams line up again and the side that conceded kicks off.",
+    botaoGoal: "Goal!",
+    botaoScore: "{player} : {ai}",
+    botaoFlicks: "Flicks {n}/{total}",
     mg_mahjong: "Mahjong",
     mahjongRules1: "Everyone holds 13 tiles. On your turn you draw from the wall and discard one; tap a tile twice or swipe it up to discard.",
     mahjongRules2: "Win with four sets and a pair: runs of three in one suit (chow), three alike (pung) or four (kong). Seven pairs win too. You may claim another player's discard to finish a set or win.",

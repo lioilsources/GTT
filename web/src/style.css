@@ -745,6 +745,48 @@ body {
   stroke: var(--color-ui-label-shadow);
   stroke-width: 4;
 }
+/* Futevôlei reuses the Nohejbal court on beach sand. */
+.futevolei-sand {
+  fill: var(--color-futevolei-sand);
+}
+.futevolei-sea {
+  fill: var(--color-futevolei-sea);
+}
+.futevolei-foam {
+  fill: none;
+  stroke: var(--color-futevolei-foam);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+.futevolei-print {
+  fill: var(--color-futevolei-sand-shade);
+}
+.futevolei-lines {
+  fill: none;
+  stroke: var(--color-futevolei-line);
+  stroke-width: 10;
+}
+.futevolei-net {
+  stroke: var(--color-futevolei-net);
+  stroke-width: 12;
+  stroke-dasharray: 6 6;
+}
+.futevolei-player,
+.futevolei-rival {
+  stroke: var(--color-futevolei-skin);
+  stroke-width: 12;
+}
+.futevolei-player {
+  fill: var(--color-futevolei-player);
+}
+.futevolei-rival {
+  fill: var(--color-futevolei-rival);
+}
+.futevolei-ball {
+  fill: var(--color-futevolei-ball);
+  stroke: var(--color-futevolei-line);
+  stroke-width: 5;
+}
 .strelnice {
   flex: 1;
   min-height: 0;
