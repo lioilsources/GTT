@@ -994,7 +994,7 @@
   vectors: vectors/botao.json
   lead: web
   flutter: todo
-  web: todo
+  web: done
 
 - id: F-143
   name: "Mahjong (Hong Kong local, engine tiles, zjednodušený: 136 kamenů bez květin, volání chow/pung/kong, fan, 3 NPC)"
@@ -1037,14 +1037,38 @@
   spec: specs/minigames/futevolei.md@1
   vectors: vectors/futevolei.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-124
   name: "Souboj draků (Rio local, engine arcade, přeříznutí soupeřovy šňůry)"
   level: P0
   spec: specs/minigames/pipa.md@1
   vectors: vectors/pipa.json
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-140
+  name: Hong Kong in the clients (bundled pack, palette style H, left-hand traffic, city switching)
+  level: P2
+  spec: specs/cities.md@4
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-141
+  name: "Místní vozidla Hongkongu: Fung 88 Cab, Pak Hok 16 (M11-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-142
+  name: "Patrová tramvaj jako vzhled tramvají v Hongkongu (trams v4, M11-S4)"
+  level: P2
+  spec: specs/trams.md@4
   lead: web
   flutter: todo
   web: todo

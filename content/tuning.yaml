@@ -81,6 +81,8 @@ trams:
   max_switch_deg: 50.0          # trams.md v2: a node turn sharper than this is not a track connection
   turn_probe_m: 5.0             # the turn at a node is measured this far along both edges
   max_turn_deg_per_m: 12.0      # acceptance: max change of a car's axis per metre of travel (test)
+  double_decker: {hongkong: true}  # trams.md v4: cities whose trams are drawn as double-deckers (look only)
+  decker_width_frac: 0.85       # drawn width of a double-decker car / car_width_m (the body stays car_width_m)
 
 # Chunk streaming (METROPOLE_PLAN 6.4): window in chunks around the player.
 streaming: {ahead: 3, behind: 1, side: 1, keep: 3, max_in_flight: 2, retry_s: 2.0}
@@ -1169,7 +1171,8 @@ cars:
              mini_pebble, mini_dot, mini_bolt, hatch_rally, hatch_city, sedan_harbor, sedan_regent, sedan_crown, kombi_fjord, kombi_woody, coupe_strada,
              coupe_nova, muscle_thunder, muscle_bulldog, super_arrow, super_vento, super_lumen, vet_tourer, vet_skyliner, off_ridge, off_bloc, pickup_mesa,
              van_courier, van_wander, van_box, taxi_classic, limo_stretch, limo_grand, micro_scoot, micro_cruiser, spec_grill, spec_trike, spec_rickshaw,
-             sedan_sokol, taxi_sokol, sedan_ceylan, taxi_ceylan, van_dolmus, mini_momiji, taxi_kumo, van_kotori, micro_suzume]
+             sedan_sokol, taxi_sokol, sedan_ceylan, taxi_ceylan, van_dolmus, mini_momiji, taxi_kumo, van_kotori, micro_suzume,
+             taxi_hk_red, van_hk_minibus]
     segment_margin_m: 14.0
     curb_gap_m: 0.5
     min_inner_m: 2.0
@@ -1197,7 +1200,7 @@ travel:
 # Shops and bars (specs/shops.md).
 weather:                        # specs/weather.md; colours in design/tokens.json color.weather
   enabled: true
-  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, rio: true}
+  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true}
   weight_clear: 6               # weighted draw of the next kind (never the current one)
   weight_rain: 3
   weight_fog: 2
@@ -1215,7 +1218,7 @@ weather:                        # specs/weather.md; colours in design/tokens.jso
   fog_inner: 0.25               # fog ramps up from this fraction of the half diagonal
 shops:                          # colours in design/tokens.json color.shops
   enabled: true
-  cities: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true}
+  cities: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true}
   price_food: 15
   price_souvenir: 120
   price_beer: 10
@@ -1249,7 +1252,7 @@ booths:
 # Police and wanted level (specs/police.md). P0 rules run in integer ticks: s → round(s · tick_hz).
 # Distances in world metres (after car_scale); patrols are traffic cars flagged as police.
 style:                        # city skins (specs/style.md); colours in design/tokens.json color.city
-  risograph: {nyc: false, prague: true, tokyo: false, moscow: false, istanbul: false, rio: false}
+  risograph: {nyc: false, prague: true, tokyo: false, moscow: false, istanbul: false, rio: false, hongkong: false}
   misregistration_px: 1.5     # ink fringe offset at 1x, scaled by device pixel ratio
   fringe: 0.35                # ink strength of the misregistered fringe on edges
   grain_strength: 0.08        # paper grain, ± this much brightness
@@ -1258,23 +1261,23 @@ style:                        # city skins (specs/style.md); colours in design/t
   halftone_strength: 0.12     # darkening inside a halftone dot
   halftone_low: 0.25          # luminance band that gets dots (midtones only)
   halftone_high: 0.8
-  cast_shadow: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true}   # building shadows on the ground (style A, v2)
+  cast_shadow: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true}   # building shadows on the ground (style A, v2)
   shadow_ratio: 0.6           # shadow length per metre of building height
   shadow_max_m: 30.0          # cap, so towers don't shade half the map
   roof_edge_m: 0.9            # light parapet band inside the roof outline
-  crosswalks: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true}
+  crosswalks: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true}
   crosswalk_gap_m: 1.5        # from the junction box to the crossing
   crosswalk_len_m: 4.0        # crossing depth along the road
   crosswalk_stripe_m: 0.6     # stripe width = gap width
 
 surface:                        # surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/
   enabled: true                 # debug switch; off = the plain colours of v2
-  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true}
+  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, hongkong: false}   # hongkong on with its detail maps (M11 art)
   intensity: {road: 0.45, sidewalk: 0.5, roof: 0.4}   # colour × (1 − k × (1 − detail))
   night_scale: 0.6              # k × this at night
-  road_tile_m: {nyc: 8.0, prague: 6.0, tokyo: 8.0, moscow: 8.0, istanbul: 8.0}       # one texture tile in metres
-  sidewalk_tile_m: {nyc: 12.0, prague: 4.0, tokyo: 6.0, moscow: 8.0, istanbul: 6.0}
-  roof_tile_m: {nyc: 10.0, prague: 6.0, tokyo: 12.0, moscow: 12.0, istanbul: 6.0}
+  road_tile_m: {nyc: 8.0, prague: 6.0, tokyo: 8.0, moscow: 8.0, istanbul: 8.0, hongkong: 8.0}       # one texture tile in metres
+  sidewalk_tile_m: {nyc: 12.0, prague: 4.0, tokyo: 6.0, moscow: 8.0, istanbul: 6.0, hongkong: 6.0}
+  roof_tile_m: {nyc: 10.0, prague: 6.0, tokyo: 12.0, moscow: 12.0, istanbul: 6.0, hongkong: 10.0}
   fade_start_m: 60.0            # 3D views: detail fades out with the distance from the eye
   fade_end_m: 180.0
   size_px: 512                  # detail map size; 256 on weak devices

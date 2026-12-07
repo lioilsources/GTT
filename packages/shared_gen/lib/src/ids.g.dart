@@ -10,6 +10,7 @@ enum CityId {
   moscow('moscow', "Moskva"),
   istanbul('istanbul', "Istanbul"),
   rio('rio', "Rio de Janeiro"),
+  hongkong('hongkong', "Hong Kong"),
   ;
 
   const CityId(this.id, this.name);
@@ -72,12 +73,14 @@ enum CarId {
   superVento('super_vento'),
   taxiCeylan('taxi_ceylan'),
   taxiClassic('taxi_classic'),
+  taxiHkRed('taxi_hk_red'),
   taxiKumo('taxi_kumo'),
   taxiMetro('taxi_metro'),
   taxiSokol('taxi_sokol'),
   vanBox('van_box'),
   vanCourier('van_courier'),
   vanDolmus('van_dolmus'),
+  vanHkMinibus('van_hk_minibus'),
   vanKotori('van_kotori'),
   vanWander('van_wander'),
   vegaRoadster('vega_roadster'),

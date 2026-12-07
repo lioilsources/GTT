@@ -42,6 +42,8 @@ workspace:
   - packages/mg_durak
   - packages/mg_balik
   - packages/mg_dondurma
+  - packages/mg_futevolei
+  - packages/mg_pipa
   - packages/mg_okey
   - packages/mg_daruma
   - packages/mg_kendama
