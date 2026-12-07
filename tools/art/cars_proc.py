@@ -86,6 +86,11 @@ CARS = {
     "taxi_kumo":      dict(cls="taxi", L=4.7, W=1.7, cab=(-0.42, 0.22), r=(0.22, 0.18), chrome=True, fender_mirrors=True),
     "van_kotori":     dict(cls="van", L=3.4, W=1.48, cab=(0.52, 0.80), r=(0.22, 0.10)),
     "micro_suzume":   dict(cls="micro", L=1.75, W=0.68, moped=True),
+    # Rio, dávka rio-cars (fiktivní siluety, bez znaků značek): zaoblený „brouk“ s motorem vzadu, kombi
+    # lotação s dvoubarevnou střechou a moto-taxi se spolujezdcem
+    "mini_tatu":      dict(cls="mini", L=4.05, W=1.55, cab=(-0.42, 0.22), r=(0.85, 0.80), beetle=True),
+    "van_jangada":    dict(cls="van", L=4.5, W=1.75, cab=(0.70, 0.90), r=(0.55, 0.30), kombi_bus=True),
+    "spec_mototaxi":  dict(cls="micro", L=2.0, W=0.75, moto=True),
     "kolo":           dict(cls="micro", L=1.8, W=0.6),
     "micro_cruiser":  dict(cls="micro", L=1.8, W=0.6, cruiser=True),
     "kolobezka":      dict(cls="micro", L=1.2, W=0.55),
@@ -296,6 +301,22 @@ def draw_car(cid, spec):
             c.rect(0.12, 0.42, 0.93, 0.98, col=OUT)
             c.rect(0.14, 0.40, 0.945, 0.965, col=(70, 72, 80, 255))
             c.rect(-0.30, 0.12, 0.955, 0.97, col=(52, 54, 60, 255))
+        elif spec.get("kombi_bus"):
+            # kombi lotação: světlá střecha (nelakovaná, druhá barva) až k zádi, okna podél boků, malé
+            # světlíky, odvětrání motoru na zádi; posuvné dveře na pravém boku
+            c.rect(-0.92, cab0 - 0.02, -0.62, 0.62, col=OUT, rad=0.20)
+            c.rect(-0.90, cab0 - 0.04, -0.58, 0.58, col=(244, 242, 234, 255), rad=0.18)
+            for s_ in (1, -1):
+                c.rect(-0.78, cab0 - 0.08, s_ * 0.63, s_ * 0.78, col=GLASS)
+                for u in (-0.45, -0.05, 0.30):
+                    c.rect(u, u + 0.035, s_ * 0.63, s_ * 0.78, col=(244, 242, 234, 255))
+            for u in (-0.40, 0.05):
+                c.rect(u, u + 0.18, -0.26, 0.26, col=(206, 210, 214, 255), rad=0.10)
+            for k_ in range(4):
+                uu = -0.985 + k_ * 0.018
+                c.rect(uu, uu + 0.008, -0.50, 0.50, col=OUT)
+            c.rect(-0.10, 0.36, 0.93, 0.98, col=OUT)
+            c.rect(-0.08, 0.34, 0.945, 0.965, col=(70, 72, 80, 255))
         elif spec.get("wander"):
             # obytná dodávka: zaoblená střecha, světlíky
             c.rect(-0.94, 0.56, -0.84, 0.84, paint=P_TOP, rad=0.30)
@@ -464,6 +485,15 @@ def draw_car(cid, spec):
         for s_ in (1, -1):
             c.rect(0.76, 0.84, s_ * 0.58, s_ * 0.74, col=OUT, rad=0.3)
             c.rect(0.775, 0.825, s_ * 0.61, s_ * 0.71, col=(110, 114, 122, 255), rad=0.3)
+    if spec.get("beetle"):
+        # „brouk“: středový prolis kapoty vpředu, mřížka chlazení motoru na víku vzadu, nášlapné lišty
+        # mezi koly (tmavé, nelakované), oblé blatníky = velké poloměry rohů siluety
+        c.rect(cab1 + 0.06, 0.90, -0.03, 0.03, paint=P_SIDE)
+        c.rect(-0.90, cab0 - 0.06, -0.46, 0.46, paint=P_SIDE, rad=0.20)
+        for u in (-0.84, -0.78, -0.72, -0.66):
+            c.rect(u, u + 0.025, -0.30, 0.30, col=OUT, rad=0.1)
+        for s_ in (1, -1):
+            c.rect(-AXLE + 0.20, AXLE - 0.20, s_ * 0.90, s_ * 0.98, col=(40, 42, 48, 255))
     if spec.get("chrome"):
         # chromová lišta mezi kapotou a maskou
         c.rect(0.93, 0.955, -0.70, 0.70, col=(200, 204, 210, 255))
@@ -551,7 +581,9 @@ def rider(c, u_sh, u_bar, helmet=False, half=0.85):
     ru = r * c.hw / c.hl
     uh = u_sh + du * 0.35
     c.fill(("ellipse", c.box(uh - ru, uh + ru, -r, r)), OUT, None)
-    if helmet:
+    if isinstance(helmet, tuple):  # helma v pevné barvě (spolujezdec)
+        c.fill(("ellipse", c.box(uh - ru * 0.85, uh + ru * 0.85, -r * 0.85, r * 0.85)), helmet, None)
+    elif helmet:
         c.fill(("ellipse", c.box(uh - ru * 0.85, uh + ru * 0.85, -r * 0.85, r * 0.85)), None, P_TOP)
         c.rect(uh - 0.01, uh + 0.01, -0.06, 0.06, col=DARK)
     else:
@@ -563,7 +595,21 @@ def draw_micro(c, spec):
     S = SS
     bike = c.L >= 1.5
     tire = (28, 28, 32, 255)
-    if spec.get("moped"):
+    if spec.get("moto"):
+        # moto-taxi: motocykl s nádrží v laku, dlouhé sedlo, jezdec a spolujezdec v helmách (jezdcova helma
+        # v laku), bez čísel a nápisů na vestě
+        for a, b in ((0.64, 0.98), (-0.98, -0.66)):
+            c.rect(a, b, -0.24, 0.24, col=tire, rad=0.22)
+        c.rect(-0.80, 0.70, -0.20, 0.20, col=OUT, rad=0.20)
+        c.rect(0.10, 0.52, -0.44, 0.44, col=OUT, rad=0.40)
+        c.rect(0.12, 0.50, -0.38, 0.38, paint=P_TOP, rad=0.36)
+        c.rect(-0.62, 0.12, -0.32, 0.32, col=DARK, rad=0.25)
+        c.rect(-0.84, -0.60, -0.34, 0.34, paint=P_SIDE, rad=0.10)
+        c.rect(0.60, 0.65, -0.95, 0.95, col=DARK, rad=0.3)
+        c.rect(0.82, 0.92, -0.18, 0.18, col=HEAD_OFF, rad=0.3)
+        rider(c, -0.40, 0.0, helmet=(232, 232, 226, 255), half=0.82)
+        rider(c, 0.02, 0.62, helmet=True, half=0.88)
+    elif spec.get("moped"):
         # skútr: širší pneu, štít a podlážka v laku, sedlo, nosič s rozvážkovým boxem (nelakovaný)
         for a, b in ((0.62, 0.98), (-0.98, -0.62)):
             c.rect(a, b, -0.22, 0.22, col=tire, rad=0.20)
