@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya covering the counter of a cha chaan teng in Sheung Wan for a friend, serving pineapple buns and milk tea.
+id: maya_shop_hk1
+character: maya
+context: shop
+city: hongkong
+beats:
+  - npc:
+      en: "Hi! Welcome to the cha chaan teng. My friend runs it, I'm just covering the counter. And the lighting. Mostly the lighting."
+      cs: "Ahoj! Vítej v cha chaan teng. Patří kamarádce, já jen hlídám pult. A světlo. Hlavně světlo."
+    replies:
+      flirt:
+        en: "The lighting is great. You especially."
+        cs: "Světlo je skvělé. Hlavně na tobě."
+      joke:
+        en: "Do you serve food, or just good angles?"
+        cs: "Podáváte tu jídlo, nebo jen dobré úhly?"
+      dry:
+        en: "A milk tea, please."
+        cs: "Jeden mléčný čaj, prosím."
+    reactions:
+      flirt:
+        en: "Stop it. I'm working. Kind of."
+        cs: "Nech toho. Pracuju. Tak nějak."
+      joke:
+        en: "Both. The angles are free, the food is not."
+        cs: "Obojí. Úhly jsou zdarma, jídlo ne."
+      dry:
+        en: "Straight to the point. Hot or iced?"
+        cs: "Rovnou k věci. Horký, nebo ledový?"
+  - npc:
+      en: "Okay, our star: the pineapple bun. Fun fact, there is zero pineapple in it. It's just the crust. It looks like one."
+      cs: "Tak, naše hvězda: ananasová bulka. Zajímavost: ananas v ní vůbec není. Jen kůrka. Vypadá jako ananas."
+    replies:
+      flirt:
+        en: "Looks sweet, no pineapple inside. Like someone I know."
+        cs: "Vypadá sladce a ananas uvnitř nemá. Jako někdo, koho znám."
+      joke:
+        en: "So it's an influencer bun. All crust."
+        cs: "Takže je to influencerská bulka. Samá kůrka."
+      dry:
+        en: "One with butter, please."
+        cs: "Jednu s máslem, prosím."
+    reactions:
+      flirt:
+        en: "Rude. Sweet. But rude."
+        cs: "Drzé. Sladké. Ale drzé."
+      joke:
+        en: "Hey! All crust and very good butter. Thank you."
+        cs: "Hej! Samá kůrka a moc dobré máslo. Děkuju."
+      dry:
+        en: "With a thick slice of butter. The only correct way."
+        cs: "S pořádným plátkem másla. Jediná správná cesta."
+  - npc:
+      en: "The milk tea here is strong. Like, wake-up-in-Sheung-Wan strong. The aunties pour it through a cloth bag. Very serious."
+      cs: "Mléčný čaj je tady silný. Jakože probuď-se-v-Sheung-Wan silný. Paní ho cedí přes plátěný pytlík. Hodně vážná věc."
+    replies:
+      flirt:
+        en: "I'll drink it slowly. More time here."
+        cs: "Budu ho pít pomalu. Víc času tady."
+      joke:
+        en: "Through a sock? Respect."
+        cs: "Přes ponožku? Respekt."
+      dry:
+        en: "Less sugar for me."
+        cs: "Méně cukru, prosím."
+    reactions:
+      flirt:
+        en: "Slowly is fine. The air con is free too."
+        cs: "Pomalu je v pohodě. Klimatizace je taky zdarma."
+      joke:
+        en: "It is NOT a sock. Don't say that out loud here."
+        cs: "To NENÍ ponožka. Tady to nahlas neříkej."
+      dry:
+        en: "Less sugar. Got it. The aunties will judge you a little."
+        cs: "Méně cukru. Jasně. Paní tě trochu odsoudí."
+  - npc:
+      en: "Quick question. Can I film you taking the first bite? Your face does a thing when food is good."
+      cs: "Rychlá otázka. Můžu natočit, jak si poprvé kousneš? Když je jídlo dobré, děláš takový obličej."
+    replies:
+      flirt:
+        en: "Only if you're in the next shot."
+        cs: "Jen když budeš v dalším záběru ty."
+      joke:
+        en: "My face charges per view."
+        cs: "Můj obličej si účtuje za zhlédnutí."
+      dry:
+        en: "Fine. One take."
+        cs: "Dobře. Jeden pokus."
+    reactions:
+      flirt:
+        en: "Deal. Joint content. Very professional."
+        cs: "Platí. Společný obsah. Velmi profesionální."
+      joke:
+        en: "I'll pay you in buns. Market rate."
+        cs: "Zaplatím ti v bulkách. Tržní cena."
+      dry:
+        en: "One take is all I need. Okay, bite! Yes! Perfect!"
+        cs: "Víc nepotřebuju. Tak, kousni! Ano! Dokonalé!"
+  - npc:
+      en: "That's one pineapple bun, one milk tea and a viral face. Come back tomorrow, my friend makes egg tarts in the morning."
+      cs: "Takže jedna ananasová bulka, jeden mléčný čaj a virální obličej. Přijď zítra, kamarádka ráno peče vaječné koláčky."
+    replies:
+      flirt:
+        en: "I'll come back for the tarts. And the cashier."
+        cs: "Přijdu kvůli koláčkům. A kvůli pokladní."
+      joke:
+        en: "Do egg tarts have eggs, or is that a lie too?"
+        cs: "Mají vaječné koláčky vejce, nebo je to taky lež?"
+      dry:
+        en: "Thanks, Maya. See you tomorrow."
+        cs: "Díky, Mayo. Zítra ahoj."
+    reactions:
+      flirt:
+        en: "The cashier will be here. With better lighting. Bye!"
+        cs: "Pokladní tu bude. S lepším světlem. Ahoj!"
+      joke:
+        en: "Real eggs. I checked. Come and see. Bye!"
+        cs: "Opravdová vejce. Ověřila jsem to. Přijď se podívat. Ahoj!"
+      dry:
+        en: "Early, okay? They sell out fast. Bye!"
+        cs: "Brzy, jo? Rychle mizí. Ahoj!"
