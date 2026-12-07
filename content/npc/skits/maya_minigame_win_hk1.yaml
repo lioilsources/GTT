@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya right after the player beat her at air hockey in an arcade in Mong Kok; she drags them out for bubble waffles.
+id: maya_minigame_win_hk1
+character: maya
+context: minigame_win
+city: hongkong
+beats:
+  - npc:
+      en: "Seven to two? At air hockey? I picked this table because the neon makes my skin glow. Not so you could destroy me."
+      cs: "Sedm ku dvěma? V air hockeyi? Tenhle stůl jsem vybrala, protože mi v tom neonu krásně září pleť. Ne abych tu dostala takovou nakládačku."
+    replies:
+      flirt:
+        en: "You were glowing the whole time. I just scored."
+        cs: "Zářila jsi celou dobu. Já jen dávám góly."
+      joke:
+        en: "The puck and I have an understanding."
+        cs: "S pukem si rozumíme."
+      dry:
+        en: "You kept checking your phone between shots."
+        cs: "Mezi ranami sis pořád kontrolovala mobil."
+    reactions:
+      flirt:
+        en: "Smooth. Annoying, but smooth."
+        cs: "Uhlazené. Otravné, ale uhlazené."
+      joke:
+        en: "An understanding with a plastic disc. Okay, champion."
+        cs: "Dohodu s plastovým kotoučem. No jasně."
+      dry:
+        en: "I had notifications! Important ones! Probably."
+        cs: "Chodily mi notifikace! Důležité! Asi."
+  - npc:
+      en: "Wait, my phone was recording the whole match. Ugh. The clip is just me screaming and you looking calm."
+      cs: "Počkej, mobil celý zápas natáčel. Fuj. Na videu jenom ječím a ty vypadáš úplně v klidu."
+    replies:
+      flirt:
+        en: "Post it. Your screaming is adorable."
+        cs: "Zveřejni to. Tvoje ječení je roztomilé."
+      joke:
+        en: "Add dramatic music. Call it a thriller."
+        cs: "Přidej dramatickou hudbu a nazvi to thriller."
+      dry:
+        en: "Delete it, then. Nobody has to know."
+        cs: "Tak to smaž. Nikdo to nemusí vědět."
+    reactions:
+      flirt:
+        en: "Adorable? Fine. It stays in drafts. For now."
+        cs: "Roztomilé? Fajn. Zůstane v konceptech. Zatím."
+      joke:
+        en: "A thriller where I lose. Bold genre."
+        cs: "Thriller, kde prohraju. Odvážný žánr."
+      dry:
+        en: "Delete content? Never. I'll crop you in slow motion."
+        cs: "Mazat obsah? Nikdy. Vystřihnu tě ve zpomaleném záběru."
+  - npc:
+      en: "New rule: the winner buys bubble waffles. There's a stall right outside. Don't argue, I'm sulking."
+      cs: "Nové pravidlo: vítěz kupuje bubble waffle. Hned venku je stánek. Nehádej se, trucuju."
+    replies:
+      flirt:
+        en: "Happy to. You can have the crispy edge."
+        cs: "S radostí. Křupavý okraj je tvůj."
+      joke:
+        en: "Losers usually pay. But I'm generous."
+        cs: "Obvykle platí poražený. Ale já mám velké srdce."
+      dry:
+        en: "Fine. Plain or with ice cream?"
+        cs: "Dobře. Obyčejný, nebo se zmrzlinou?"
+    reactions:
+      flirt:
+        en: "The crispy edge? That's basically a proposal."
+        cs: "Křupavý okraj? To je skoro žádost o ruku."
+      joke:
+        en: "Generous winner. Rare species. I'll film it."
+        cs: "Velkorysost u vítězů. Vzácný jev. To natočím."
+      dry:
+        en: "Mango ice cream. Obviously. Look at the colour."
+        cs: "Mangová zmrzlina. Jasně. Podívej na tu barvu."
+  - npc:
+      en: "Okay. Mong Kok at night, neon everywhere, hot waffle, humid air. My hair is dying but this shot is perfect."
+      cs: "Takže. Mong Kok v noci, všude neony, horká vafle, dusno. Vlasy mi umírají, ale tenhle záběr je dokonalý."
+    replies:
+      flirt:
+        en: "Your hair looks great. The humidity is jealous."
+        cs: "Vlasy ti sluší. Vlhkost ti závidí."
+      joke:
+        en: "Can I be in the shot? As the champion?"
+        cs: "Můžu být v záběru? Jako hvězda zápasu?"
+      dry:
+        en: "Eat it before it gets soft."
+        cs: "Sněz to, než to změkne."
+    reactions:
+      flirt:
+        en: "The humidity is jealous. I'm stealing that caption."
+        cs: "Vlhkost ti závidí. Tenhle popisek si beru."
+      joke:
+        en: "As a blurry person in the background. Take it or leave it."
+        cs: "Jako rozmazaná postava v pozadí. Ber, nebo nech být."
+      dry:
+        en: "You're right. Crispy waffles wait for no influencer."
+        cs: "Máš pravdu. Křupavé vafle na influencerky nečekají."
+  - npc:
+      en: "Rematch next week. Same arcade. And I'm practising. With the phone in my pocket."
+      cs: "Odveta příští týden. Stejná herna. A budu trénovat. S mobilem v kapse."
+    replies:
+      flirt:
+        en: "It's a date. Bring the screaming."
+        cs: "Platí, je to rande. A to ječení si vezmi s sebou."
+      joke:
+        en: "Phone in your pocket? Now I'm scared."
+        cs: "Mobil v kapse? Teď mám strach."
+      dry:
+        en: "Deal. Same table, same rules."
+        cs: "Platí. Stejný stůl, stejná pravidla."
+    reactions:
+      flirt:
+        en: "A date where I win. Different vibe. Bye!"
+        cs: "Rande, kde vyhraju já. Jiná atmosféra. Ahoj!"
+      joke:
+        en: "You should be. Total focus. Kind of. See you!"
+        cs: "Správně. Naprosté soustředění. Skoro. Uvidíme se!"
+      dry:
+        en: "Same table, different ending. Ciao!"
+        cs: "Stejný stůl, jiný konec. Čau!"
