@@ -48,8 +48,8 @@ void main() {
     expect(() => r.actionFromJson({'by': 'ai', 'op': 'song'}), throwsA(isA<IllegalAction>()));
   });
 
-  test('cities: five languages, every clip on disk', () {
-    const langs = {'prague': 'cs', 'nyc': 'en', 'tokyo': 'ja', 'moscow': 'ru', 'istanbul': 'tr'};
+  test('cities: six languages, every clip on disk', () {
+    const langs = {'prague': 'cs', 'nyc': 'en', 'tokyo': 'ja', 'moscow': 'ru', 'istanbul': 'tr', 'rio': 'pt'};
     for (final e in langs.entries) {
       final c = talkCity(manifest, e.key)!;
       expect(c.lang, e.value);

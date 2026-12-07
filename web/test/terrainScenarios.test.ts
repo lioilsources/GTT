@@ -95,6 +95,9 @@ const SETUPS: Record<string, Setup> = {
   jump_30_15: { track: ground(crest(0.15, 0.15)), x: -2, v: 30.3, s: 3 },
   jump_40_20: { track: ground(crest(0.2, 0.2)), x: -2, v: 40.4, s: 3 },
   hold_20: { track: ground((x) => 0.2 * x), x: 0, v: 0, s: 5 },
+  // Rio's steep streets (plans/M10_RIO.md point 11): the alley ceiling of terrain.max_grade.
+  climb_33: { track: ground((x) => 0.33 * x), x: -150, v: 0, s: 20 },
+  hold_33: { track: ground((x) => 0.33 * x), x: 0, v: 0, s: 5 },
   // v3: starts at cruise; the down ramp tests the cruise hold (specs/drive.md v2).
   bridge_7: { track: BRIDGE, x: -300, v: tuning.speedMps.cruise, s: 50 },
 };
@@ -113,6 +116,8 @@ const DEFAULT_INPUTS: Record<string, Scenario['inputs']> = {
   jump_30_15: [{ t: 0, coast: 1 }],
   jump_40_20: [{ t: 0, coast: 1 }],
   hold_20: [{ t: 0, coast: 1 }],
+  climb_33: [{ t: 0, throttle: 1 }],
+  hold_33: [{ t: 0, coast: 1 }],
   bridge_7: [{ t: 0 }],
 };
 
@@ -140,7 +145,7 @@ async function runScenario(name: string, inputs: Scenario['inputs']): Promise<Re
   d.car.body.setLinearVelocity({ x: st.v, y: 0 });
   const dt = 1 / tuning.drive.stepHz;
   const m: Record<string, number> = {};
-  let k = 0, airS = 0, airM = 0, takeoff = -1, t20 = -1, maxGap = 0;
+  let k = 0, airS = 0, airM = 0, takeoff = -1, t20 = -1, t10 = -1, maxGap = 0;
   const marks = name === 'bridge_7' ? [-100, 0, 100, 200, 300] : [];
   const seen = new Set<number>();
   const steps = Math.round(st.s / dt);
@@ -163,6 +168,7 @@ async function runScenario(name: string, inputs: Scenario['inputs']): Promise<Re
     }
     maxGap = Math.max(maxGap, d.jump.gap);
     if (t20 < 0 && d.car.speed >= 20) t20 = d.time;
+    if (t10 < 0 && d.car.speed >= 10) t10 = d.time;
     for (const x of marks) {
       if (!seen.has(x) && d.car.x >= x) {
         seen.add(x);
@@ -184,7 +190,11 @@ async function runScenario(name: string, inputs: Scenario['inputs']): Promise<Re
     m['landing_mps'] = round(d.lastLanding);
     m['after_mps'] = round(d.car.speed);
   }
-  if (name === 'hold_20') m['drift_m'] = round(Math.hypot(d.car.x - st.x, d.car.y));
+  if (name === 'hold_20' || name === 'hold_33') m['drift_m'] = round(Math.hypot(d.car.x - st.x, d.car.y));
+  if (name === 'climb_33') {
+    m['t_10_mps_s'] = round(t10);
+    m['v_end_mps'] = round(d.car.speed);
+  }
   if (name === 'bridge_7') m['max_gap_m'] = round(maxGap);
   return m;
 }
@@ -210,7 +220,7 @@ describe('terrain scenarios on the synthetic track (scenarios/terrain, ±5 %)', 
         near(m['air_m'], 61, 0.12);
         near(m['landing_mps'], 15.7, 0.06);
         expect(m['after_mps']).toBeLessThan(m['takeoff_mps']! * 0.85);
-      } else if (name === 'hold_20') {
+      } else if (name === 'hold_20' || name === 'hold_33') {
         expect(m['drift_m']).toBeLessThanOrEqual(0.05);
       } else if (name === 'bridge_7') {
         expect(m['max_gap_m']).toBeLessThan(tuning.slopePhysics.suspensionTravel);

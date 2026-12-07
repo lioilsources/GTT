@@ -10,6 +10,7 @@ není uvedeno jinak. Reprodukce: `tools/art/` (prompty, seedy, parametry workflo
 | `npc/{prague,tokyo,moscow}/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | dávka gtt-npc-cities, 24. 11. 2026, seedy 1101–1106 (Praha), 1201–1206 (Tokio), 1301–1306 (Moskva), jeden na postavu a město (`tools/art/make_npc_cities.py`), 256 barev |
 | `npc/{prague,tokyo,moscow}/*.png` (alfa) | BiRefNet-general přes ComfyUI-RMBG | MIT | vlastní dílo projektu GTT | odstranění pozadí, refine_foreground; `<id>.png` = kopie `_neutral` |
 | `npc/istanbul/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka istanbul-npc, 4. 12. 2026, seedy 1401–1406, jeden na postavu (`tools/art/make_npc_cities.py all istanbul`), alfa přes BiRefNet (`tools/art/run_rmbg.py`), 256 barev; `<id>.png` = kopie `_neutral` |
+| `npc/hongkong/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka hongkong-npc, 7. 12. 2026, seedy 1701–1706, jeden na postavu (`tools/art/make_npc_cities.py all hongkong`), alfa přes BiRefNet (`tools/art/run_rmbg.py`), 256 barev; `<id>.png` = kopie `_neutral` |
 | `postcards/nyc/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | várka 1, seed 201 (carnegie_hall 203, federal_hall a met_museum 202), styl A, ořez 1080×1350, 256 barev |
 | `postcards/prague/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | várka 1, seed 201, styl C, ořez 1080×1350, 256 barev |
 | `postcards/nyc/{guggenheim,msg}.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | oprava 2, seed 214 (guggenheim) a 211 (msg), styl A, `tools/art/make_fix2.py` |
@@ -22,6 +23,8 @@ není uvedeno jinak. Reprodukce: `tools/art/` (prompty, seedy, parametry workflo
 | `garage/{decals,wheels}/*.png` (8 polepů, 6 kol) | vlastní skript (`tools/art/garage_cosmetics.py`, PIL) | – | vlastní dílo projektu GTT | dávka garage1, procedurální vektor; polepy bílý motiv na alfě 512×1024, kola 128² se světlým diskem, tónovatelné |
 | `cars/{sedan_sokol,taxi_sokol,bus_iskra}/*.png` | vlastní skript (`tools/art/cars_proc.py`, PIL) | – | vlastní dílo projektu GTT | dávka moscow-cars, procedurální vektor kolmo shora, fiktivní siluety; trolejbus se sběrači uvnitř obrysu |
 | `cars/{sedan_ceylan,taxi_ceylan,van_dolmus}/*.png` | vlastní skript (`tools/art/cars_proc.py`, PIL) | – | vlastní dílo projektu GTT | dávka istanbul-cars, procedurální vektor kolmo shora, fiktivní siluety; hranatý sedan 70. let, taxi s cedulí bez nápisu, dolmuš s posuvnými dveřmi na pravém boku |
+| `cars/{taxi_hk_red,van_hk_minibus}/*.png` | vlastní skript (`tools/art/cars_proc.py`, PIL) | – | vlastní dílo projektu GTT | dávka hongkong-cars, procedurální vektor kolmo shora, fiktivní siluety; taxi se stříbrnou střechou a cedulí bez nápisu, minibus s krémovou střechou a dveřmi na levém boku |
+| `cars/{mini_tatu,van_jangada,spec_mototaxi}/*.png` | vlastní skript (`tools/art/cars_proc.py`, PIL) | – | vlastní dílo projektu GTT | dávka rio-cars, procedurální vektor kolmo shora, fiktivní siluety bez znaků značek; zaoblený „brouk“ s mřížkou motoru vzadu, kombi lotação se světlou střechou a posuvnými dveřmi na pravém boku, moto-taxi s jezdcem a spolujezdcem v helmách |
 | `cars/{mini_momiji,taxi_kumo,van_kotori,micro_suzume}/*.png` | vlastní skript (`tools/art/cars_proc.py`, PIL) | – | vlastní dílo projektu GTT | dávka tokyo-cars, procedurální vektor kolmo shora, fiktivní siluety; vysoké kei auto, taxi se zrcátky na blatnících a cedulí bez nápisu, kei dodávka, skútr s rozvážkovým boxem a jezdcem |
 | `ui/app_icon/*.png` (ikona aplikace, 5 barevných módů + popředí/pozadí Androidu) | vlastní skript (`tools/art/app_icon.py`, PIL; auto z `tools/art/cars_proc.py`) | – | vlastní dílo projektu GTT | dávka gtt-icon, procedurální, 1024² neprůhledné, fiktivní panorama, bez textu a značek |
 | `peds/ped_<n>{,_mask}.png` (8 chodců) | vlastní skript (`tools/art/peds_proc.py`, PIL) | – | vlastní dílo projektu GTT | procedurální, shora 32 px/m, pás 3 snímků 24×24 (chůze A, B, uskočení), maska trička pro tónování |
@@ -48,6 +51,7 @@ s omezující licencí (Illustrious-XL).
 | `cities/moscow/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_moscow.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 531–533, 512² bezešvé, styl E (ploché tóny, paleta `color.city.moscow`) |
 | `cities/istanbul/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_istanbul.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 941–943, 512² bezešvé, styl F (ploché výplně, paleta `color.city.istanbul`): asfalt, šestiúhelníková dlažba, terakotové prejzy |
 | `cities/rio/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_rio.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 1051–1053, 512² bezešvé, styl G (tropický plakát, ploché výplně): teplý asfalt, mozaika z bílého vápence s vlastním vlnitým vzorem (ne kopie skutečné promenády), oranžové koloniální prejzy; `surface/` z nich `tools/art/surface_detail.py` |
+| `cities/hongkong/{asphalt,sidewalk,roof}.png` | vlastní skript (`tools/art/proc_tex_hongkong.py`, numpy) | – | vlastní dílo projektu GTT | procedurální, bez modelu, seedy 1551–1553, 512² bezešvé, styl H (neonová noc nad přístavem, ploché výplně, paleta `color.city.hongkong`): tmavý modrošedý asfalt, čtvercová betonová dlažba, šedozelené ploché betonové střechy se švy a větracími šachtami; `surface/` z nich `tools/art/surface_detail.py` |
 
 ## Tokio (styl D, anime cel)
 
@@ -74,3 +78,9 @@ s omezující licencí (Illustrious-XL).
 | `postcards/istanbul/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | 4. 12. 2026, várka s901–902 a opravy s911–942 (`tools/art/make_istanbul1.py postcards`, `fix1`–`fix4`), výběr a ploché přebarvení zbylých vlajek, nápisů, kříže na hodinové věži a kočárku (`tools/art/post_istanbul.py`, `tools/art/istanbul_pick.json`), ořez 1080×1350, 256 barev |
 | `photos/istanbul/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | seedy 931–932 (`tools/art/make_istanbul1.py photos`), výběr a ploché přebarvení malých aut a cedulky na trajektu, ořez 1080×1350, 256 barev |
 | `souvenirs/souvenir_{bazaar_lamps,arasta,kadikoy}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | seedy 941–942 (`tools/art/make_istanbul1.py souvenirs`), alfa přes BiRefNet, ořez 512² (`tools/art/post_istanbul.py`) |
+
+## Hongkong (styl H, neonová noc nad přístavem)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `styleboard/hongkong/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | kontrola stylu H, 7. 12. 2026, seedy 21, 22 (`tools/art/make_hongkong1.py style`), 256 barev |

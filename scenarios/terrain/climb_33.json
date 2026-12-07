@@ -1,0 +1,21 @@
+{
+  "module": "terrain",
+  "name": "climb_33",
+  "car": "sedan_regent",
+  "inputs": [
+    {
+      "t": 0,
+      "throttle": 1
+    }
+  ],
+  "expect": {
+    "t_10_mps_s": {
+      "value": 1.45,
+      "tol": 0.05
+    },
+    "v_end_mps": {
+      "value": 15.055,
+      "tol": 0.05
+    }
+  }
+}

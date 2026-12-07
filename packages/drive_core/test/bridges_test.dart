@@ -48,6 +48,8 @@ final bridges = <String, List<(String, bool Function(RoadEdge))>>{
     ('Galata Bridge', (e) => e.name == 'Galata Köprüsü'),
     ('Atatürk Bridge', (e) => RegExp(r'^Atatürk (Bridge|Köprüsü)$').hasMatch(e.name)),
   ],
+  // Rio (M10): the Laranjeiras viaduct by the Santa Bárbara tunnel.
+  'rio': [('Viaduto Engenheiro Noronha', (e) => e.name == 'Viaduto Engenheiro Noronha' && e.bridge)],
 };
 
 class Route {

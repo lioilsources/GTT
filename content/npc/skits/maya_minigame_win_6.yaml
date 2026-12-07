@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Maya right after the player beat her in a kite duel at Flamengo Park; her lost kite was colour-matched to her story.
+id: maya_minigame_win_6
+character: maya
+context: minigame_win
+city: rio
+beats:
+  - npc:
+      en: "No, no, no, my kite! It was colour-matched to my story! Coral and mint! Now it's a coral and mint dot over the bay."
+      cs: "Ne, ne, ne, můj drak! Byl barevně sladěný se storkou! Korálová a mátová! Teď je z něj korálovo-mátová tečka nad zátokou."
+    replies:
+      flirt:
+        en: "It still looks great. So do you."
+        cs: "Pořád vypadá skvěle. Ty taky."
+      joke:
+        en: "The bay loves the palette."
+        cs: "Zátoka tu paletu miluje."
+      dry:
+        en: "Sorry. Good duel, though."
+        cs: "Promiň. Ale dobrý souboj."
+    reactions:
+      flirt:
+        en: "Okay, that helped. A little. Keep going."
+        cs: "Dobře, to pomohlo. Trochu. Pokračuj."
+      joke:
+        en: "The bay has taste. That's why it's keeping it."
+        cs: "Zátoka má vkus. Proto si ho nechává."
+      dry:
+        en: "It was. The win is fairly yours. Ugh."
+        cs: "To byl. Výhra je poctivě tvoje. Fuj."
+  - npc:
+      en: "How did you even do it? I had the perfect angle. For the camera. Not for the wind, apparently."
+      cs: "Jak se ti to vůbec povedlo? Měla jsem dokonalý úhel. Pro kameru. Pro vítr asi ne."
+    replies:
+      flirt:
+        en: "Watching you was enough. The kite did the rest."
+        cs: "Stačilo se dívat na tebe. Drak udělal zbytek."
+      joke:
+        en: "My kite flew for the wind. Yours flew for the followers."
+        cs: "Můj drak létal pro vítr. Tvůj pro sledující."
+      dry:
+        en: "Low and steady. Then one long pull."
+        cs: "Nízko a klidně. Pak jeden dlouhý tah."
+    reactions:
+      flirt:
+        en: "Smooth. Annoying, but smooth."
+        cs: "Uhlazené. Otravné, ale uhlazené."
+      joke:
+        en: "Wow. Rude. Accurate. Rude."
+        cs: "Páni. Drzé. Přesné. Drzé."
+      dry:
+        en: "Low and steady. That's so unphotogenic. And it works?"
+        cs: "Nízko a klidně. To je tak nefotogenické. A funguje to?"
+  - npc:
+      en: "Okay, plan B. Content is content. 'Lost a kite duel in Flamengo Park, here's my honest reaction.' Vulnerable. Relatable. Can you film me?"
+      cs: "Dobře, plán B. Obsah je obsah. „Prohrála jsem souboj draků v parku Flamengo, tady je moje upřímná reakce.“ Zranitelné. Lidské. Natočíš mě?"
+    replies:
+      flirt:
+        en: "Film you? Gladly. All day."
+        cs: "Natočit tě? S radostí. Celý den."
+      joke:
+        en: "Your honest reaction was 'no, no, no'. It's already on my phone."
+        cs: "Tvoje upřímná reakce byla „ne, ne, ne“. Tu už mám v telefonu."
+      dry:
+        en: "Sure. Fifteen seconds?"
+        cs: "Jasně. Patnáct vteřin?"
+    reactions:
+      flirt:
+        en: "Not all day. The light goes at six. But nice try."
+        cs: "Ne celý den. Světlo odejde v šest. Ale dobrý pokus."
+      joke:
+        en: "It's on your phone?! Send it. Actually, that's gold."
+        cs: "Ty to máš v telefonu?! Pošli mi to. Vlastně je to zlato."
+      dry:
+        en: "Fifteen. Vertical. Sugarloaf behind me. Go."
+        cs: "Patnáct. Na výšku. Cukrová homole za mnou. Jedem."
+  - npc:
+      en: "The kids on the grass are clapping for you. Look. The tiny one with the red kite wants to know your trick. You're famous now. Without a single post."
+      cs: "Děti na trávě ti tleskají. Podívej. Ten prcek s červeným drakem chce znát tvůj trik. Teď je z tebe celebrita. Bez jediného příspěvku."
+    replies:
+      flirt:
+        en: "Fame is overrated. Your attention is enough."
+        cs: "Sláva se přeceňuje. Mně stačí tvoje pozornost."
+      joke:
+        en: "Tell them the trick is: don't colour-match."
+        cs: "Řekni jim, že trik je: nesladovat barvy."
+      dry:
+        en: "Low and steady. Show him."
+        cs: "Nízko a klidně. Ukaž mu to."
+    reactions:
+      flirt:
+        en: "You have it. That's my whole audience in one person."
+        cs: "Tu máš. To je celé moje publikum v jednom člověku."
+      joke:
+        en: "Rude again. They're laughing. Fine, it's funny."
+        cs: "Zase drzé. Smějou se. No jo, je to vtipné."
+      dry:
+        en: "Look at him. Low and steady. He's already better than me."
+        cs: "Koukej na něj. Nízko a klidně. Už je lepší než já."
+  - npc:
+      en: "Rematch next weekend. I'm bringing a kite in a colour the wind respects. And açaí for whoever wins. That's you. For now."
+      cs: "Odveta příští víkend. Přinesu draka v barvě, kterou vítr respektuje. A açaí pro toho, kdo vyhraje. Teď jsi to ty. Zatím."
+    replies:
+      flirt:
+        en: "Bring the açaí anyway. I'm coming for you."
+        cs: "Açaí přines tak jako tak. Přijdu kvůli tobě."
+      joke:
+        en: "What colour does the wind respect? Grey?"
+        cs: "Jakou barvu vítr respektuje? Šedou?"
+      dry:
+        en: "Next weekend. See you."
+        cs: "Příští víkend. Uvidíme se."
+    reactions:
+      flirt:
+        en: "Then I'll bring two. Okay, bye, I'm blushing on camera."
+        cs: "Tak přinesu dvě. Dobře, ahoj, červenám se do kamery."
+      joke:
+        en: "Grey is not on my palette. Never. Bye!"
+        cs: "Šedá na mojí paletě není. Nikdy. Ahoj!"
+      dry:
+        en: "See you. Practise less. Please."
+        cs: "Uvidíme se. Netrénuj. Prosím."

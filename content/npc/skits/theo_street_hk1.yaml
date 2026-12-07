@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo outside a cha chaan teng on Hollywood Road in Sheung Wan, with a pineapple bun and a slab of butter, while the ding ding trams ring down on Des Voeux Road.
+id: theo_street_hk1
+character: theo
+context: street
+city: hongkong
+beats:
+  - npc:
+      en: "Careful, don't step on the antiques. Hollywood Road. Every shop sells old things. I feel very understood here."
+      cs: "Pozor, nešlápni na starožitnosti. Hollywood Road. Každý krám tu prodává staré věci. Cítím se tu velmi pochopený."
+    replies:
+      flirt:
+        en: "You fit right in. In a good way."
+        cs: "Zapadáš sem. V dobrém slova smyslu."
+      joke:
+        en: "Careful, someone might put a price tag on you."
+        cs: "Opatrně, ještě ti někdo přilepí cenovku."
+      dry:
+        en: "Lots of old stuff. Lots of stairs too."
+        cs: "Spousta starých věcí. A taky spousta schodů."
+    reactions:
+      flirt:
+        en: "In a good way. I'll take that. Most people say it in the other way."
+        cs: "V dobrém. To beru. Většina lidí to myslí v tom druhém."
+      joke:
+        en: "Mid-century barista. Slightly scratched. Price on request."
+        cs: "Barista z poloviny minulého století. Lehce poškrábaný. Cena na dotaz."
+      dry:
+        en: "Stairs everywhere. In this city even the streets have floors."
+        cs: "Schody všude. V tomhle městě mají patra i ulice."
+  - npc:
+      en: "This is my breakfast. A pineapple bun with a slab of cold butter inside. There's no pineapple. Never was. I respect the lie."
+      cs: "Tohle je moje snídaně. Ananasová bulka s plátkem studeného másla uvnitř. Ananas v ní není. Nikdy nebyl. Tu lež respektuju."
+    replies:
+      flirt:
+        en: "A man who enjoys a little mystery."
+        cs: "Chlap, který si užívá trochu tajemství."
+      joke:
+        en: "So it's a bun with an alias."
+        cs: "Takže je to bulka s přezdívkou."
+      dry:
+        en: "Why is it called pineapple, then?"
+        cs: "Tak proč se jmenuje ananasová?"
+    reactions:
+      flirt:
+        en: "Mystery and butter. That's my whole dating profile."
+        cs: "Tajemství a máslo. To je celý můj seznamovací profil."
+      joke:
+        en: "An alias. Yes. Very underground. I like it more already."
+        cs: "Přezdívka. Ano. Hodně undergroundové. Už se mi líbí víc."
+      dry:
+        en: "The crust cracks like pineapple skin. That's it. That's the whole story."
+        cs: "Kůrka praská jako slupka ananasu. To je všechno. Celý příběh."
+  - npc:
+      en: "And the cha chaan teng behind me makes milk tea so strong it stares back at you. I take it hot. Even in this humidity. Especially in this humidity."
+      cs: "A ta cha chaan teng za mnou dělá mléčný čaj tak silný, že se na tebe dívá zpátky. Piju ho horký. I v tomhle vlhku. Hlavně v tomhle vlhku."
+    replies:
+      flirt:
+        en: "Hot tea in this heat. You like a challenge."
+        cs: "Horký čaj v takovém vedru. Máš rád výzvy."
+      joke:
+        en: "Fighting heat with heat. Bold strategy."
+        cs: "Bojovat s horkem horkem. Odvážná strategie."
+      dry:
+        en: "Iced is easier."
+        cs: "Ledový je jednodušší."
+    reactions:
+      flirt:
+        en: "I do. Usually they're made of tea. Today maybe not."
+        cs: "To mám. Většinou jsou to výzvy z čaje. Dneska možná ne."
+      joke:
+        en: "It works. I'm sweating, but philosophically I'm cool."
+        cs: "Funguje to. Potím se, ale filozoficky jsem v klidu."
+      dry:
+        en: "Easier, sure. Easier was never really my thing."
+        cs: "Jednodušší, jasně. Jednoduché nikdy nebylo moje."
+  - npc:
+      en: "Hear that bell? The ding ding tram, down on Des Voeux Road. Slowest ride in the city. Upper deck, front seat. Best seat in town for the price of a coffee."
+      cs: "Slyšíš ten zvonek? Tramvaj ding ding, dole na Des Voeux Road. Nejpomalejší jízda ve městě. Horní patro, přední sedadlo. Nejlepší místo ve městě za cenu kafe."
+    replies:
+      flirt:
+        en: "Front seat with you? I'm in."
+        cs: "Přední sedadlo s tebou? Jdu do toho."
+      joke:
+        en: "Slower than your pour-over?"
+        cs: "Pomalejší než tvoje překapávaná káva?"
+      dry:
+        en: "I'll stick to the car. Faster."
+        cs: "Zůstanu u auta. Je rychlejší."
+    reactions:
+      flirt:
+        en: "Front seat, top deck. I'll even hold the window open. It's my best move."
+        cs: "Přední sedadlo, horní patro. Dokonce ti podržím okno otevřené. To je můj nejlepší tah."
+      joke:
+        en: "Slightly faster. But only slightly. They're both art."
+        cs: "O trochu rychlejší. Ale jen o trochu. Obojí je umění."
+      dry:
+        en: "Faster. Sure. But the tram never needs parking. Think about that."
+        cs: "Rychlejší. Jasně. Jenže tramvaj nikdy nemusí parkovat. Zamysli se nad tím."
+  - npc:
+      en: "Okay. I've got a shift up the hill. Mind the minibuses on the way down, they stop wherever someone shouts."
+      cs: "Dobře. Mám směnu nahoře v kopci. Cestou dolů pozor na minibusy, zastavují všude, kde někdo zakřičí."
+    replies:
+      flirt:
+        en: "I'll shout if I want to see you again."
+        cs: "Zakřičím, až tě budu chtít zase vidět."
+      joke:
+        en: "Good tip. I'll shout at them first."
+        cs: "Dobrý tip. Zakřičím na ně první."
+      dry:
+        en: "Noted. Enjoy the shift."
+        cs: "Jasně. Ať se směna daří."
+    reactions:
+      flirt:
+        en: "Shout. I'll probably hear it. Bye."
+        cs: "Zakřič. Asi to uslyším. Čau."
+      joke:
+        en: "Smart. They'll stop out of respect. Bye."
+        cs: "Chytré. Zastaví z respektu. Čau."
+      dry:
+        en: "Thanks. Save me a front seat on the tram. Bye."
+        cs: "Díky. Nech mi přední sedadlo v tramvaji. Čau."

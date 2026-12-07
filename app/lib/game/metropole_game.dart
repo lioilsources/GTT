@@ -257,7 +257,7 @@ class MetropoleGame extends Game {
     renderer.treeHidden = drive.treeFallen;
     // Tracks are part of the city even with trams switched off (specs/trams.md).
     _applySkin();
-    _tramsPainter = city.trams.isEmpty ? null : TramsPainter(city.trams, tuning.trams);
+    _tramsPainter = city.trams.isEmpty ? null : TramsPainter(city.trams, tuning.trams, decker: tramDecker(tuning.trams, city.id));
     camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
     // Every rescue move (specs/flow.md) puts the car elsewhere at once: the camera follows.
     drive.onRescue = (_) => camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);

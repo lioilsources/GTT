@@ -43,6 +43,9 @@ Soubor `content/bench/<city>-<id>.json` (stejné schéma, `id` = `<id>`, `city` 
 trasa, ne benchmark: `<city>.json` zůstává jediným D1 měřením města. Kopce Prahy (L-S1, M5-S10):
 `prague-petrin`, `prague-letna`, `prague-hradcany` s `oneway: true`, ulice jen ponechané
 pozemní hrany (`kept`, ne schody ani tunel); popis a co sledovat v `docs/prague-hills.md`.
+Kopce Ria (M10-S10): `rio-santa-teresa`, `rio-corcovado`, `rio-dona-marta`; trasa končí křižovatkou,
+proto `rio-corcovado` a `rio-dona-marta` končí na rozcestí a slepou silnici k vrcholu a k vyhlídce
+dojede test (`web/test/rioHills.test.ts`) a hráč podle `docs/rio-hills.md`.
 - W `?city=<city>&route=<id>`: auto stojí na začátku trasy ve směru trasy a navigace (`specs/phone.md`)
   vede po lomené čáře trasy (ne GPS hledáním) k jejímu konci; cíl v HUD = ulice `b` posledního
   `to`; dojezd ukáže jen hlášku „Na místě“. Sjetí z trasy přepočítá navigaci GPS k témuž konci.
