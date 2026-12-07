@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Dana hurrying down the steps beside the Mid-Levels Escalator in the humid morning, a milk tea in hand, heading for Central.
+id: dana_street_hk1
+character: dana
+context: street
+city: hongkong
+beats:
+  - npc:
+      en: "Morning. The escalator runs downhill until ten and it's too slow for me, so I take the stairs beside it. Eight hundred metres. My calves have opinions."
+      cs: "Dobré ráno. Eskalátor jezdí do desíti jen z kopce a na mě je moc pomalý, tak beru schody vedle něj. Osm set metrů kopce. Moje lýtka mají názor."
+    replies:
+      flirt:
+        en: "Your calves can be proud of themselves."
+        cs: "Tvoje lýtka můžou být na sebe pyšná."
+      joke:
+        en: "Racing an escalator. And winning?"
+        cs: "Závod s eskalátorem. A vyhráváš?"
+      dry:
+        en: "Mind the wet steps. It rained last night."
+        cs: "Pozor na mokré schody. V noci pršelo."
+    reactions:
+      flirt:
+        en: "They're too tired for pride. But thank you on their behalf."
+        cs: "Na pýchu jsou moc unavená. Ale za ně děkuju."
+      joke:
+        en: "By forty seconds. Every morning. Nobody else is counting."
+        cs: "O čtyřicet vteřin. Každé ráno. Nikdo jiný to nepočítá."
+      dry:
+        en: "I know. Handrail, small steps. I've done the risk analysis."
+        cs: "Vím. Zábradlí, malé kroky. Analýzu rizik mám hotovou."
+  - npc:
+      en: "It's seven forty and already thirty degrees. The humidity is a wet towel on the face. My milk tea is iced. It's my only defence."
+      cs: "Je sedm čtyřicet a už je třicet stupňů. Vlhkost je jako mokrý ručník na obličeji. Mléčný čaj mám s ledem. Je to moje jediná obrana."
+    replies:
+      flirt:
+        en: "You make the heat look elegant."
+        cs: "Díky tobě vypadá i vedro elegantně."
+      joke:
+        en: "Pour it over your head. Faster absorption."
+        cs: "Vylij si ho na hlavu. Rychlejší vstřebání."
+      dry:
+        en: "Silk stocking tea? The strong kind?"
+        cs: "Čaj cezený přes punčochu? Ten silný?"
+    reactions:
+      flirt:
+        en: "It's not elegance. It's a strategy. Shade, then shade, then air conditioning."
+        cs: "To není elegance. To je strategie. Stín, pak stín, pak klimatizace."
+      joke:
+        en: "I considered it. On the third flight of stairs. Seriously."
+        cs: "Zvažovala jsem to. Na třetím patře schodů. Vážně."
+      dry:
+        en: "The strong kind. Evaporated milk, no sugar. Like my calendar."
+        cs: "Ten silný. Zahuštěné mléko, bez cukru. Jako můj kalendář."
+  - npc:
+      en: "We're crossing Hollywood Road. Antique shops still shuttered, the smell of incense from Man Mo Temple. Five seconds of calm. I'm using them."
+      cs: "Přecházíme Hollywood Road. Obchody se starožitnostmi mají ještě zavřené rolety, od Man Mo Temple voní vonné tyčinky. Pět vteřin klidu. Využívám je."
+    replies:
+      flirt:
+        en: "I'll stand here quietly with you for all five."
+        cs: "Postojím tu s tebou potichu všech pět."
+      joke:
+        en: "Five seconds. Don't overdo it."
+        cs: "Pět vteřin. Nepřežeň to."
+      dry:
+        en: "It's quiet here before nine."
+        cs: "Před devátou je tu klid."
+    reactions:
+      flirt:
+        en: "Four now. One went on talking. It's fine."
+        cs: "Teď už čtyři. Jedna padla na řeč. To nic."
+      joke:
+        en: "I won't. I have a hard stop."
+        cs: "Nepřeženu. Mám pevný konec."
+      dry:
+        en: "Before nine, yes. After nine, the city wakes up all at once."
+        cs: "Před devátou ano. Po deváté se město probudí naráz."
+  - npc:
+      en: "Look down there. Des Voeux Road, red taxis in a line, and a green minibus stopping exactly where somebody shouted. No timetable. Somehow it works."
+      cs: "Podívej dolů. Des Voeux Road, červené taxíky v řadě a zelený mikrobus zastavuje přesně tam, kde někdo zakřičel. Žádný jízdní řád. A nějak to funguje."
+    replies:
+      flirt:
+        en: "Does it make you nervous? No timetable?"
+        cs: "Znervózňuje tě to? Žádný jízdní řád?"
+      joke:
+        en: "Shout at your team. See what happens."
+        cs: "Zakřič na svůj tým. Uvidíš, co se stane."
+      dry:
+        en: "The minibuses are fast. Faster than taxis at rush hour."
+        cs: "Mikrobusy jsou rychlé. Ve špičce rychlejší než taxíky."
+    reactions:
+      flirt:
+        en: "Very. And I like watching it. Don't tell anyone."
+        cs: "Hodně. A ráda se na to dívám. Nikomu to neříkej."
+      joke:
+        en: "They'd stop. Everywhere. All at once."
+        cs: "Zastavili by. Všude. Všichni naráz."
+      dry:
+        en: "Faster and braver. I take one when I'm really late. Never, so far."
+        cs: "Rychlejší a odvážnější. Beru ho, když mám opravdu zpoždění. Zatím nikdy."
+  - npc:
+      en: "Last steps. My building's the one with the cold lobby. Eight oh two. On time, sweaty, alive. Thanks for the company. Bye."
+      cs: "Poslední schody. Moje budova je ta se studenou halou. Osm nula dva. Včas, zpocená, živá. Díky za společnost. Ahoj."
+    replies:
+      flirt:
+        en: "Same stairs tomorrow? I'll keep pace."
+        cs: "Zítra stejné schody? Udržím tempo."
+      joke:
+        en: "Enjoy the fridge. Bring a jacket."
+        cs: "Užij si lednici. Vezmi si bundu."
+      dry:
+        en: "Have a good day. Drink some water."
+        cs: "Hezký den. Napij se vody."
+    reactions:
+      flirt:
+        en: "Seven thirty-five, top of the escalator. If you're late, I'm gone. Bye."
+        cs: "Sedm třicet pět, nahoře u eskalátoru. Kdo přijde pozdě, ten mě nenajde. Ahoj."
+      joke:
+        en: "There's a cardigan in my drawer. For the air conditioning. Bye."
+        cs: "V šuplíku mám svetr. Kvůli klimatizaci. Ahoj."
+      dry:
+        en: "Water, then emails. In that order, for once. Bye."
+        cs: "Voda, pak e-maily. Pro jednou v tomhle pořadí. Ahoj."
