@@ -95,7 +95,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 7 skity | #520 | čeká na Ol1na (DRAFT texty) |
 | 8 rádio | #530 | texty hotové, bez nahrávek (žádná použitelná mandarínská TTS na SPARKu) |
 | 9 Spolu | #529, nasazení JODA | čeká na Ol1na (/v1/cities má hongkong) |
-| 10 3D památky | | todo |
+| 10 3D památky | #568 | čeká na Ol1na (6 modelů, balíček e9b825d3ac7f) |
 | 11 trajekt | #529 #564 | čeká na Ol1na (travel.md v2 beze změny, F-146 nepoužito) |
 
 ## Známé (otevřené po bodech 1–2)
