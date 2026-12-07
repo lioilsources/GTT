@@ -230,7 +230,7 @@ curl -L -o $d/BD3_Prah_7-1.gml $u/88dc83fcd48c4ac9aec3532c19395d72/data
 curl -L -o $d/BD3_Prah_6-1.gml $u/78e0a97afa514482b86aa7a53b3fdb4f/data
 curl -L -o $d/BD3_Prah_6-2.gml $u/fc9e5b3903d3454fb5c8d02f74179b6e/data
 curl -L -o $d/BD3_Prah_7-2.gml $u/94f085ef4a524a129f6bc2bae86f8c22/data
-run/bin/citypack -force models prague && run/bin/citypack pack prague && run/bin/citypack validate prague
+run/bin/citypack -force models prague && run/bin/citypack pack prague && run/bin/citypack lod prague && run/bin/citypack validate prague
 ```
 
 Surová data nejsou v gitu ani v CI (`run/` je ignorovaný); vydaný balíček nese hotový `models.pb`.
@@ -279,7 +279,7 @@ curl -L -o $d/13103_53393599_bldg_6697_op.gml $a/ea/d75459-6d62-4a1f-8081-317603
 curl -L -o $d/13107_53394654_bldg_6697_op.gml $a/af/d16ede-837d-458a-af51-16771bbb96d8/13107_sumida-ku_pref_2025_citygml_1_op/udx/bldg/53394654_bldg_6697_op.gml
 curl -L -o $d/13106_53394653_bldg_6697_op.gml $a/80/45b2b1-5a88-40ab-9877-70b540b8707e/13106_taito-ku_city_2025_citygml_1_op/udx/bldg/53394653_bldg_6697_op.gml
 curl -L -o $d/13101_53394611_bldg_6697_op.gml $a/5d/dc07c5-ace7-465a-9c99-53f6d78f6164/13101_chiyoda-ku_pref_2025_citygml_1_op/udx/bldg/53394611_bldg_6697_op.gml
-run/bin/citypack -force models tokyo && run/bin/citypack pack tokyo && run/bin/citypack validate tokyo
+run/bin/citypack -force models tokyo && run/bin/citypack pack tokyo && run/bin/citypack lod tokyo && run/bin/citypack validate tokyo
 ```
 
 **Souřadnice:** EPSG:6697 = JGD2011 zeměpisná šířka, délka (v tomto pořadí) a výška T.P. (střední
@@ -331,7 +331,7 @@ with open(out,'wb') as f:
     for c in iter(lambda:p.stdout.read(1<<20),b''): f.write(d.decompress(c))
     f.write(d.flush())
 PY
-run/bin/citypack -force models nyc && run/bin/citypack pack nyc && run/bin/citypack validate nyc
+run/bin/citypack -force models nyc && run/bin/citypack pack nyc && run/bin/citypack lod nyc && run/bin/citypack validate nyc
 ```
 
 **Souřadnice:** NAD83 / New York Long Island **ftUS** (EPSG:2263, `srsName="EPSG:2263"` v souboru),
@@ -371,9 +371,14 @@ V manifestu: „3D model: hand-built shapes after public dimensions; footprints 
 contributors (ODbL) via Overture Maps“.
 
 **Build:** žádné stažení navíc (`raw/building.parquet`, `raw/building_part.parquet` z kroku
-`fetch`): `run/bin/citypack -force models moscow && run/bin/citypack pack moscow && run/bin/citypack validate moscow`.
+`fetch`): `run/bin/citypack -force models moscow && run/bin/citypack pack moscow && run/bin/citypack lod moscow && run/bin/citypack validate moscow`.
 Neznámé id v `from` je chyba kroku (Overture id se mezi vydáními mohou změnit: při novém
 `overture_release` zkontrolovat).
+`pack` přepíše `manifest.pb` bez `lods` a staré dlaždice `lod/` nechá na disku, proto po něm vždy
+`lod`. Balíček `pack-moscow-2447e29ddc84` takhle vyšel bez `lods` (klienti pak nemají vodu na mapě
+ani vzdálený prstenec); od té doby `validate` porovná `lod/*.pb` s `manifest.lods`. Opraveno celým
+buildem `pack-moscow-b843c3f733af` (43 dlaždic lod; navíc z pozdějších oprav pipeline 2 trasy
+trajektů a 7 hran mostů z rozdělených nájezdů u břehu, 28 303 uzlů, 31 841 hran).
 
 ## Istanbul v číslech (M9)
 

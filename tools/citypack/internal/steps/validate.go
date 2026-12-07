@@ -7,6 +7,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"sort"
 
 	"citypack/internal/geo"
 	"citypack/internal/pb"
@@ -196,6 +197,9 @@ func Validate(e *Env) error {
 	e.validateTerrain(p, fail)
 	e.validateNature(p, fail)
 	e.validateModels(p, fail)
+	if err := checkLodFiles(e.Out, p.Manifest); err != nil {
+		fail("%v", err)
+	}
 	if len(errs) > 0 {
 		return errors.Join(errs...)
 	}
@@ -357,4 +361,42 @@ func barrierRoadCrossings(p *PackData) int {
 		}
 	}
 	return bad
+}
+
+// checkLodFiles fails when lod/*.pb on disk and manifest.lods disagree. Running `pack` alone
+// rewrites the manifest without lods and leaves the old tiles in place; the clients read only
+// manifest.lods (map water, far ring), so such a pack must be rebuilt with the `lod` step.
+func checkLodFiles(dir string, m *pb.Manifest) error {
+	files, err := filepath.Glob(filepath.Join(dir, "lod", "*.pb"))
+	if err != nil {
+		return err
+	}
+	onDisk := map[string]bool{}
+	for _, f := range files {
+		onDisk[filepath.Base(f)] = true
+	}
+	listed := map[string]bool{}
+	var missing []string
+	for _, r := range m.Lods {
+		name := fmt.Sprintf("%d_%d.pb", r.X, r.Y)
+		listed[name] = true
+		if !onDisk[name] {
+			missing = append(missing, name)
+		}
+	}
+	var unlisted []string
+	for name := range onDisk {
+		if !listed[name] {
+			unlisted = append(unlisted, name)
+		}
+	}
+	sort.Strings(missing)
+	sort.Strings(unlisted)
+	switch {
+	case len(unlisted) > 0:
+		return fmt.Errorf("%d lod tiles not in manifest.lods (e.g. lod/%s); run the lod step after pack", len(unlisted), unlisted[0])
+	case len(missing) > 0:
+		return fmt.Errorf("%d manifest.lods entries without a file (e.g. lod/%s)", len(missing), missing[0])
+	}
+	return nil
 }
