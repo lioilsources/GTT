@@ -22,6 +22,10 @@ spots:
   - {id: aterro_sprint, kind: plaza, name: Aterro Shore Road, lat: -22.93700, lon: -43.17300, minigame: sprint}
   - {id: jardim_botanico_tictactoe, kind: cafe, name: Café Jequitibá, lat: -22.96600, lon: -43.22000, minigame: piskvorky}
   - {id: lagoa_minigolf, kind: park, name: Lagoa Minigolf, lat: -22.97450, lon: -43.21820, minigame: minigolf}
+  # Rio's own minigames (catalog cities: [rio])
+  - {id: copacabana_futevolei, kind: park, name: Futevôlei Posto Quatro, lat: -22.97450, lon: -43.18580, minigame: futevolei}
+  - {id: botafogo_botao, kind: cafe, name: Café do Botão, lat: -22.95300, lon: -43.18900, minigame: botao}
+  - {id: aterro_pipa, kind: park, name: Aterro Kite Field, lat: -22.93400, lon: -43.17150, minigame: pipa}
   # Player garage (specs/cars.md)
   - {id: botafogo_garage, kind: garage, name: Estacionamento Botafogo, lat: -22.94900, lon: -43.18300}
   # Ringing phone booths (specs/booths.md)
