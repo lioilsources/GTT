@@ -177,6 +177,9 @@ ne na balíčku města.
 4. `hold_20` – stání na svahu 20 % bez plynu 5 s: posun 0 (tolerance 0,05 m).
 5. `bridge_7` – přejezd mostu s nájezdy 7 % automatickým plynem do `cruise` (start v `cruise`, v3): rychlost
    na vrcholu a za mostem; z nájezdu dolů ji drží „Držení tempa“.
+6. `climb_33` – rozjezd z klidu do kopce 33 % (strop `max_grade.alley`, strmé ulice Ria, `plans/M10_RIO.md`
+   bod 11) s plným plynem bez boostu: čas na 10 m/s a rychlost po 20 s (auto vyjede nejprudší úsek).
+7. `hold_33` – stání na svahu 33 % bez plynu 5 s: posun 0 (tolerance 0,05 m), auto nesjede z kopce.
 
 **Syntetická trať:** balíček s `terrain_version` 1, `chunk_m` 256, `exaggeration` 1, `z0` 0;
 silnice podél osy x (y = 0), `primary`, 2 pruhy, obousměrná, `kept`, šířka 20 m. Terén všech
@@ -194,6 +197,8 @@ plyn ani brzdění motorem). Testy W: `web/test/terrainScenarios.test.ts`.
 | `jump_30_15` | 0,15·x pro x < 0, jinak −0,15·x | −2, 30,3 m/s | 3 s | `takeoff_mps` (rychlost v 1. kroku `airborne`), `air_s` (součet kroků `airborne`), `air_m` (dráha v nich), `landing_mps` (`dopad`) |
 | `jump_40_20` | 0,2 / −0,2 | −2, 40,4 m/s | 3 s | jako výše + `after_mps` (rychlost na konci) |
 | `hold_20` | 0,2·x | 0, 0 | 5 s | `drift_m` = vzdálenost od startu |
+| `climb_33` | 0,33·x | −150, 0 | 20 s | `t_10_mps_s` = čas, kdy rychlost ≥ 10; `v_end_mps` = rychlost na konci |
+| `hold_33` | 0,33·x | 0, 0 | 5 s | `drift_m` = vzdálenost od startu |
 | `bridge_7` | terén 0; uzly (−400, 0) (−100, 0) (0, 7) (100, 7) (200, 0) (500, 0), hrany ve vrstvách 0→0, 0→1 most, 1→1 most, 1→0 most, 0→0 | −300, `speed_mps.cruise` | 50 s (v3; 30 s nestačí na x = 300 v městském tempu) | `v_at_m100_mps`, `v_at_0_mps`, `v_at_100_mps`, `v_at_200_mps`, `v_at_300_mps` = rychlost při prvním x ≥ −100, 0, 100, 200, 300 |
 
 Kontrolní tabulka skoků platí pro čistý model; skutečné auto ve scénářích ztrácí ve vzduchu
