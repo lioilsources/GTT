@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray finds the player sitting in his old cab at a taxi rank on Avenida Atlântica and takes them along on a fare up the hill to Santa Teresa.
+id: ray_car_owner_5
+character: ray
+context: car_owner
+city: rio
+beats:
+  - npc:
+      en: "Well, well. Somebody's sitting in my cab. Thirty years I've parked her at this rank on Avenida Atlântica, and today someone else is behind her wheel."
+      cs: "No vida. Někdo mi sedí v taxíku. Třicet let ji parkuju na tomhle stanovišti na Avenida Atlântica a dneska za jejím volantem sedí někdo jiný."
+    replies:
+      flirt:
+        en: "She's comfortable. Like her owner, I bet."
+        cs: "Je pohodlná. Jako její majitel, vsadím se."
+      joke:
+        en: "She called me. Said she was bored."
+        cs: "Zavolala si mě. Prý se nudila."
+      dry:
+        en: "Sorry. I'll get out. Your car."
+        cs: "Promiň. Vystoupím. Tvoje auto."
+    reactions:
+      flirt:
+        en: "Save the charm for the passengers. Old seats, old springs, that's both of us."
+        cs: "Šarm si nech pro pasažéry. Staré sedačky, staré pružiny, to jsme my oba."
+      joke:
+        en: "She does that. Bored cars wander. Bored people too."
+        cs: "To ona dělá. Znuděná auta se toulají. Znudění lidi taky."
+      dry:
+        en: "No rush. Sit a second. Nobody hurries anywhere in this heat."
+        cs: "Žádný spěch. Seď chvilku. V tomhle vedru stejně nikdo nikam nespěchá."
+  - npc:
+      en: "Here's the thing. I have a fare. A lady with groceries going up to Santa Teresa. Up the hill, all curves. You know what a hill teaches you? Gears."
+      cs: "Jde o tohle. Mám jízdu. Paní s nákupem nahoru do Santa Teresy. Do kopce, samé zatáčky. Víš, co tě naučí kopec? Řadit."
+    replies:
+      flirt:
+        en: "Teach me gears, then."
+        cs: "Tak mě nauč řadit."
+      joke:
+        en: "Gears and patience. And the clutch."
+        cs: "Řadit a trpělivost. A spojku."
+      dry:
+        en: "Then you need the car. Here, take it."
+        cs: "Pak potřebuješ auto. Tady, vezmi si ho."
+    reactions:
+      flirt:
+        en: "I teach gears to passengers who tip. Not to people in my seat."
+        cs: "Řadit učím pasažéry, co dávají dýško. Ne lidi na mém sedadle."
+      joke:
+        en: "The clutch is the whole philosophy. Let go slowly. Works for cars and for heartbreak."
+        cs: "Spojka je celá filozofie. Pouštět pomalu. Platí pro auta i pro zlomená srdce."
+      dry:
+        en: "Thanks. She has eight bags. Very heavy philosophy."
+        cs: "Díky. Má osm tašek. Hodně těžká filozofie."
+  - npc:
+      en: "Tell you what. Come along. Back seat, next to the groceries. You see the city differently from the back. Everybody should, once."
+      cs: "Víš co? Jeď s námi. Vzadu, vedle nákupu. Zezadu vidíš město jinak. Každý by to měl jednou zkusit."
+    replies:
+      flirt:
+        en: "Next to you would be nicer. But fine, back seat."
+        cs: "Vedle tebe by to bylo hezčí. Ale dobře, vzadu."
+      joke:
+        en: "Next to the groceries. I'll guard the mangoes."
+        cs: "Vedle nákupu. Budu hlídat manga."
+      dry:
+        en: "Sure. Why not."
+        cs: "Jasně. Proč ne."
+    reactions:
+      flirt:
+        en: "The front seat belongs to the meter. It's jealous. Back you go."
+        cs: "Přední sedadlo patří taxametru. Žárlí. Hezky dozadu."
+      joke:
+        en: "Guard them well. The lady counts them."
+        cs: "Hlídej dobře. Paní je počítá."
+      dry:
+        en: "That's the right answer. Most people say 'why'."
+        cs: "To je správná odpověď. Většina lidí řekne „proč“."
+  - npc:
+      en: "Look out the window. Up here the city falls away. The arches of Lapa below, the bay behind them, laundry on every balcony. Every curve, a new postcard."
+      cs: "Koukni z okna. Tady nahoře město ubíhá dolů. Pod námi oblouky v Lapě, za nimi zátoka, prádlo na každém balkoně. Každá zatáčka, nová pohlednice."
+    replies:
+      flirt:
+        en: "Best tour guide in Rio. And the best voice."
+        cs: "Nejlepší průvodce v Riu. A nejlepší hlas."
+      joke:
+        en: "And every curve, a mango rolls under the seat."
+        cs: "A v každé zatáčce se jedno mango skutálí pod sedadlo."
+      dry:
+        en: "It's steep. Second gear the whole way?"
+        cs: "Je to strmé. Celou dobu dvojka?"
+    reactions:
+      flirt:
+        en: "The voice of thirty years of shouting at traffic. Thank you."
+        cs: "Hlas třiceti let hulákání na provoz. Děkuju."
+      joke:
+        en: "Three mangoes down. The lady is watching you."
+        cs: "Tři manga dole. Paní tě sleduje."
+      dry:
+        en: "Second, and first on the hairpin. Like life: slower where it bends."
+        cs: "Dvojka, ve vracečce jednička. Jako v životě: kde se to láme, jeď pomaleji."
+  - npc:
+      en: "Here we are. Fare delivered, groceries delivered, mangoes mostly delivered. Next time you want a cab, ask. I'll drive you myself. Back seat."
+      cs: "A jsme tady. Jízda doručena, nákup doručen, manga většinou doručena. Až budeš příště chtít taxík, zeptej se. Odvezu tě sám. Vzadu."
+    replies:
+      flirt:
+        en: "Next time, front seat?"
+        cs: "Příště vepředu?"
+      joke:
+        en: "Can I bring my own mangoes?"
+        cs: "Můžu si přinést vlastní manga?"
+      dry:
+        en: "Deal. Thanks for the ride."
+        cs: "Platí. Díky za svezení."
+    reactions:
+      flirt:
+        en: "The front seat is for the meter. Always. See you around."
+        cs: "Vepředu sedí taxametr. Vždycky. Někdy se uvidíme."
+      joke:
+        en: "Bring the mangoes. Leave the philosophy to me. Bye."
+        cs: "Manga přines. Filozofii nech na mně. Ahoj."
+      dry:
+        en: "Any time. And don't sit in strangers' cabs. Ask first."
+        cs: "Kdykoli. A nesedej do cizích taxíků. Nejdřív se zeptej."

@@ -59,6 +59,11 @@ Data sources used by the city packs
   OpenStreetMap building parts (footprints, heights, min heights) through the Overture Maps
   buildings layer, (c) OpenStreetMap contributors, ODbL 1.0, part of the city pack's derived
   database. No third-party 3D models were used.
+- Hong Kong landmark models (models.pb, specs/models.md v7 "Ruční modely") are hand-built
+  parametric shapes after public dimensions; their footprints, positions and heights follow the
+  OpenStreetMap buildings and building parts through the Overture Maps buildings layer,
+  (c) OpenStreetMap contributors, ODbL 1.0, part of the city pack's derived database. No
+  third-party 3D models, names or logos were used.
 - NYC Parks, 2015 Street Tree Census, NYC Open Data (dataset uvpi-gqnh),
   NYC Open Data terms of use, https://opendata.cityofnewyork.us/overview/#termsofuse .
 

@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray sheltering from typhoon rain by the Clock Tower in Tsim Sha Tsui, eating fishballs and waiting for the harbour ferry while his red taxi dries out.
+id: ray_street_hk1
+character: ray
+context: street
+city: hongkong
+beats:
+  - npc:
+      en: "Come, under the roof. The typhoon signal went up an hour ago. The rain here doesn't fall. It arrives sideways, like a delivery."
+      cs: "Pojď pod stříšku. Tajfunový signál vyhlásili před hodinou. Tady déšť nepadá. Přijíždí z boku, jako zásilka."
+    replies:
+      flirt:
+        en: "Sharing a roof with you? Gladly."
+        cs: "Sdílet s tebou stříšku? S radostí."
+      joke:
+        en: "I'm already wet. The roof is a formality."
+        cs: "Promoknutí už mám za sebou. Stříška je formalita."
+      dry:
+        en: "Thanks. How long does it last?"
+        cs: "Díky. Jak dlouho to trvá?"
+    reactions:
+      flirt:
+        en: "Gladly. Good. The roof is small and my umbrella is broken. We share everything."
+        cs: "S radostí. Dobře. Stříška je malá a deštník mám rozbitý. Dělíme se o všechno."
+      joke:
+        en: "A formality. Yes. Like a seatbelt in a parked car."
+        cs: "Formalita. Ano. Jako pás v zaparkovaném autě."
+      dry:
+        en: "An hour. A day. The sky doesn't tell taxi drivers anything."
+        cs: "Hodinu. Den. Nebe taxikářům nic neříká."
+  - npc:
+      en: "My cab is in a garage in Hung Hom. Water in the engine. So today I am a passenger. I take the ferry like everybody else."
+      cs: "Taxík mám v dílně v Hung Hom. Voda v motoru. Takže dneska jsem pasažér. Jedu trajektem jako všichni ostatní."
+    replies:
+      flirt:
+        en: "A passenger. I'd like to see that."
+        cs: "Ty jako pasažér? Na to se musím podívat."
+      joke:
+        en: "Will you tell the captain how to steer?"
+        cs: "Budeš kapitánovi radit, jak kormidlovat?"
+      dry:
+        en: "The ferry still runs in this?"
+        cs: "Trajekt v tomhle ještě jezdí?"
+    reactions:
+      flirt:
+        en: "It's not pretty. I hold the rail. I watch the water. I criticise the waves."
+        cs: "Není to hezký pohled. Držím se zábradlí. Koukám na vodu. Kritizuju vlny."
+      joke:
+        en: "Only once. He told me to sit down. Respect between professionals."
+        cs: "Jen jednou. Řekl mi, ať si sednu. Respekt mezi profesionály."
+      dry:
+        en: "Until the signal goes higher. Then everything stops. Even me."
+        cs: "Dokud signál nestoupne výš. Pak se všechno zastaví. I já."
+  - npc:
+      en: "Here. Fishballs. Curry sauce. The cart by the pier never closes. Typhoon, holiday, end of the world. Fishballs."
+      cs: "Na. Rybí kuličky. Kari omáčka. Vozík u mola nikdy nezavírá. Tajfun, svátek, konec světa. Rybí kuličky."
+    replies:
+      flirt:
+        en: "You share your skewer? That's serious."
+        cs: "Dělíš se o špejli? To je vážná věc."
+      joke:
+        en: "The end of the world, but with sauce."
+        cs: "Konec světa, ale s omáčkou."
+      dry:
+        en: "Thanks. Spicy."
+        cs: "Díky. Pálí."
+    reactions:
+      flirt:
+        en: "One fishball. Don't make it a ceremony. Two would be serious."
+        cs: "Jedna kulička. Nedělej z toho obřad. Dvě, to by bylo vážné."
+      joke:
+        en: "Exactly. A man needs a plan for the end of the world. Mine is curry."
+        cs: "Přesně. Člověk potřebuje plán na konec světa. Můj je kari."
+      dry:
+        en: "Spicy is the point. It warms you better than a coat."
+        cs: "O to pálení jde. Hřeje líp než kabát."
+  - npc:
+      en: "My theory: the harbour is a mirror. Kowloon looks at the island, the island looks back. Every night they compare neon."
+      cs: "Moje teorie: přístav je zrcadlo. Kowloon se dívá na ostrov, ostrov se dívá zpátky. Každou noc si porovnávají neony."
+    replies:
+      flirt:
+        en: "And who wins tonight?"
+        cs: "A kdo dneska vyhrává?"
+      joke:
+        en: "Tonight they both lose. Look at that rain."
+        cs: "Dneska prohrávají oba. Koukni na ten déšť."
+      dry:
+        en: "The island has taller buildings."
+        cs: "Ostrov má vyšší budovy."
+    reactions:
+      flirt:
+        en: "Tonight? Nobody. Tonight the clouds win. But the company here is not bad."
+        cs: "Dneska? Nikdo. Dneska vyhrávají mraky. Ale společnost tady není špatná."
+      joke:
+        en: "A draw. The rain is a very fair referee."
+        cs: "Remíza. Déšť je velmi férový rozhodčí."
+      dry:
+        en: "Taller, yes. Kowloon has the better noodles. It evens out."
+        cs: "Vyšší, ano. Kowloon má zase lepší nudle. Vyrovná se to."
+  - npc:
+      en: "There. The green ferry, rocking like a cradle. That's mine. Drive slowly tonight, the roads are rivers."
+      cs: "Tamhle. Zelený trajekt, houpe se jako kolébka. To je můj. Dneska jezdi pomalu, silnice jsou řeky."
+    replies:
+      flirt:
+        en: "Hold the rail. I want you back in that cab."
+        cs: "Drž se zábradlí. Chci tě zase vidět v tom taxíku."
+      joke:
+        en: "Criticise a wave for me."
+        cs: "Zkritizuj za mě jednu vlnu."
+      dry:
+        en: "Will do. Safe crossing."
+        cs: "Jasně. Šťastnou plavbu."
+    reactions:
+      flirt:
+        en: "Back in the cab. Yes. A passenger seat is no place for a philosopher. Goodbye."
+        cs: "Zpátky v taxíku. Ano. Místo pasažéra není pro filozofa. Na shledanou."
+      joke:
+        en: "The big one. Personally. Goodbye, my friend."
+        cs: "Tu největší. Osobně. Na shledanou, příteli."
+      dry:
+        en: "Thank you. Keep the fishball stick. For luck."
+        cs: "Děkuju. Tu špejli si nech. Pro štěstí."

@@ -17,6 +17,12 @@ Rio (M10) = **G, tropický plakát** (bílé vápno a písek, oceánská tyrkyso
 Atlântica, korál západu slunce, pastelové fasády žlutá, růžová a nebeská, terakotové střechy; plné
 ploché výplně, vržené stíny a zebry jako styl A); V1 = paleta a přepínače v `style`, vlastní vzor
 promenády až s vyšší verzí po style checku (`plans/M10_RIO.md`).
+Hongkong (M11) = **H, neonová noc nad přístavem** (bledý betonový podklad s nádechem nefritu, tmavá
+přístavní modrozelená voda, nefritová zeleň, rumělková červeň památek a taxíků, tramvajová zelená,
+bambusová žluť středových čar, šedozelené ploché střechy; plné ploché výplně, vržené stíny a zebry
+jako styl A). Neonová purpurová je vyhrazená pro akcenty vlastního efektu (neonové okraje nočních
+štítů bez textu), který přijde až s vyšší verzí po style checku; zatím jen paleta a přepínače
+v `style` (`plans/M11_HONGKONG.md`).
 Barvy jsou v `design/tokens.json` → `color.city.<city>`, čísla efektu v `content/tuning.yaml` →
 `style`. Pole `style: style.yaml` v `city.yaml` je zatím jen odkaz na tento dokument; soubor
 nevzniká, protože barvy a čísla mají svá místa.
