@@ -1,0 +1,202 @@
+{
+ "postcards": {
+  "central_ferry_pier": 1501,
+  "tst_ferry_pier": 1511,
+  "clock_tower": 1501,
+  "victoria_peak": 1502,
+  "man_mo_temple": 1502,
+  "mid_levels_escalator": 1511,
+  "old_supreme_court": 1511,
+  "tai_kwun": 1502,
+  "st_johns_cathedral": 1501,
+  "hong_kong_park": 1501,
+  "flagstaff_house": 1512,
+  "triangle_tower": 1501,
+  "central_plaza": 1502,
+  "convention_centre": 1501,
+  "blue_house": 1502,
+  "pak_tai_temple": 1502,
+  "noonday_gun": 1501,
+  "victoria_park": 1502,
+  "tin_hau_temple": 1502,
+  "cultural_centre": 1502,
+  "space_museum": 1511,
+  "harbour_promenade": 1511,
+  "temple_street": 1511,
+  "kowloon_park": 1501,
+  "ladies_market": 1502
+ },
+ "photos": {
+  "photo_peak_skyline": 1534,
+  "photo_harbour_tst": 1533,
+  "photo_tram_des_voeux": 1532,
+  "photo_escalator_lanes": 1531,
+  "photo_neon_nathan": 1531,
+  "photo_wan_chai_market": 1534,
+  "photo_flower_market": 1532,
+  "photo_bird_garden": 1532
+ },
+ "souvenirs": {
+  "souvenir_jade_market": 1542,
+  "souvenir_tea_house": 1541,
+  "souvenir_temple_street": 1541
+ },
+ "_fix": {
+  "postcards/central_ferry_pier": [
+   [734, 904, 760, 923],
+   [590, 908, 610, 930]
+  ],
+  "postcards/victoria_peak": [
+   [82, 755, 107, 776],
+   [81, 755, 87, 790],
+   [161, 720, 179, 734],
+   [161, 720, 166, 750],
+   [200, 823, 222, 844],
+   [199, 823, 205, 888]
+  ],
+  "postcards/central_plaza": [
+   [805, 712, 814, 768, "row"],
+   [811, 714, 847, 749, "row"]
+  ],
+  "postcards/tin_hau_temple": [
+   [1057, 566, 1088, 644, "vert"]
+  ],
+  "postcards/kowloon_park": [
+   [770, 474, 815, 535],
+   [768, 474, 778, 555]
+  ],
+  "photos/photo_neon_nathan": [
+   [409, 1108, 443, 1123]
+  ],
+  "postcards/flagstaff_house": [
+   [484, 350, 544, 404, "vert"],
+   [
+    542,
+    336,
+    562,
+    540,
+    ["row", 536]
+   ]
+  ],
+  "postcards/old_supreme_court": [
+   [846, 208, 912, 254, "vert"],
+   [312, 814, 354, 864, "vert"],
+   [
+    304,
+    816,
+    313,
+    988,
+    ["row", 301]
+   ],
+   [812, 849, 852, 886, "vert"],
+   [
+    805,
+    846,
+    815,
+    988,
+    ["row", 802]
+   ]
+  ],
+  "postcards/mid_levels_escalator": [
+   [842, 202, 914, 254, "vert"],
+   [
+    834,
+    196,
+    850,
+    298,
+    ["row", 830]
+   ]
+  ],
+  "postcards/space_museum": [
+   [387, 850, 424, 882, "vert"],
+   [
+    380,
+    845,
+    390,
+    994,
+    ["row", 377]
+   ],
+   [760, 826, 797, 870, "vert"],
+   [
+    795,
+    826,
+    807,
+    1010,
+    ["row", 792]
+   ],
+   [751, 889, 775, 918, "vert"],
+   [
+    743,
+    889,
+    753,
+    987,
+    ["row", 740]
+   ]
+  ],
+  "postcards/temple_street": [
+   [362, 88, 518, 230, "vert"],
+   [
+    350,
+    76,
+    374,
+    384,
+    ["row", 346]
+   ]
+  ],
+  "postcards/tst_ferry_pier": [
+   [767, 760, 792, 792]
+  ],
+  "postcards/noonday_gun": [
+   [
+    668,
+    342,
+    731,
+    401,
+    [745, 370]
+   ],
+   [
+    662,
+    340,
+    673,
+    472,
+    ["row", 659]
+   ]
+  ],
+  "photos/photo_peak_skyline": [
+   [824, 178, 866, 233, "vert"],
+   [
+    864,
+    172,
+    876,
+    272,
+    ["row", 860]
+   ],
+   [534, 468, 557, 497],
+   [
+    555,
+    465,
+    565,
+    524,
+    ["row", 552]
+   ],
+   [1034, 381, 1056, 402],
+   [
+    1055,
+    375,
+    1062,
+    429,
+    ["row", 1052]
+   ]
+  ],
+  "photos/photo_harbour_tst": [
+   [432, 738, 462, 764],
+   [556, 721, 584, 747]
+  ],
+  "photos/photo_wan_chai_market": [
+   [471, 761, 517, 807],
+   [469, 760, 478, 851],
+   [614, 799, 652, 834],
+   [650, 799, 658, 860]
+  ]
+ }
+}
