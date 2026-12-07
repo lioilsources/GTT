@@ -16,13 +16,13 @@ Zadání: [Prompts/](Prompts/) (00–07), postup: [plans/PROGRESS.md](plans/PROG
 <!-- metro:status -->
 | | |
 |---|---|
-| Města s balíčkem | 5 |
+| Města s balíčkem | 6 |
 | Minihry v katalogu | 42 (web 42, Flutter 42) |
 | Auta | 53 |
-| Památky | 137 |
+| Památky | 162 |
 | Skity NPC | 110 |
 | Testy | 2936 / 2936 prochází (2026-12-06T04:56) |
-| Funkce (`parity.yaml`) | 113 v obou klientech, 0 jen web, 0 jen Flutter, 0 rozpracováno |
+| Funkce (`parity.yaml`) | 113 v obou klientech, 0 jen web, 0 jen Flutter, 1 rozpracováno |
 
 _Stav k 2026-12-07, generuje `metro progress`._
 <!-- /metro:status -->

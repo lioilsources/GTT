@@ -986,3 +986,11 @@
   lead: flutter
   flutter: done
   web: done
+
+- id: F-120
+  name: Rio de Janeiro in the clients (bundled pack, palette style G, city switching)
+  level: P2
+  spec: specs/cities.md@4
+  lead: web
+  flutter: todo
+  web: todo

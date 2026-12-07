@@ -76,6 +76,12 @@ func (e *Env) natureSQL() error {
 		byName += " ELSE cls END"
 	}
 	empty := "ST_GeomFromText('GEOMETRYCOLLECTION EMPTY')"
+	// Hand-placed sea labels (city.yaml water_labels) join the named water features.
+	labelSQL := ""
+	for _, l := range e.C.City.WaterLabels {
+		labelSQL += fmt.Sprintf("INSERT INTO wnames VALUES (%s, %d, %s);\n", duck.Quote(l.Name), pb.WaterClass_WATER_SEA,
+			e.projSQL(fmt.Sprintf("ST_Point(%f, %f)", l.Lon, l.Lat)))
+	}
 	seaSQL, seaNames := "", ""
 	if e.C.City.SeaFromLand {
 		seaSQL = e.seaSQL("wcls0", fmt.Sprint(int32(pb.WaterClass_WATER_SEA)), "(SELECT g FROM env)")
@@ -127,7 +133,7 @@ CREATE TABLE wnames AS
   WHERE %[39]s IS NOT NULL AND (ST_GeometryType(geometry) IN ('LINESTRING', 'MULTILINESTRING')
     OR (subtype = 'physical' AND class IN ('bay', 'strait', 'harbour', 'sound'%[41]s)))
     AND coalesce(level, 0) >= 0 AND NOT list_contains(map_keys(source_tags), 'tunnel');
-DELETE FROM wnames WHERE NOT ST_Intersects(g, (SELECT g FROM env));
+%[42]sDELETE FROM wnames WHERE NOT ST_Intersects(g, (SELECT g FROM env));
 CREATE TABLE wpiece0 AS
   SELECT cx, cy, cls, name, d.geom AS g FROM (
     SELECT c.cx, c.cy, b.cls, b.name, unnest(ST_Dump(ST_Intersection(ST_Intersection(b.g, (SELECT g FROM area)), c.g))) AS d
@@ -242,7 +248,7 @@ COPY (
 		np.BigParkHa*1e4, duck.Quote(e.Raw("land_cover")), np.WoodCoverHa*1e4, empty,
 		duck.Quote(e.W("road_buffers.csv")), duck.Quote(e.W("buildings.jsonl")), e.C.Tuning.Ground.MinAreaM2,
 		duck.Quote(e.W("nature_green.jsonl.tmp")), duck.Quote(e.W("nature_names.jsonl.tmp")), e.C.City.NameSQL(),
-		seaSQL, seaNames)
+		seaSQL, seaNames, labelSQL)
 	if _, err := duck.Exec("nature", sql); err != nil {
 		return err
 	}
