@@ -2083,6 +2083,8 @@ export class TuningMinigames {
   readonly daruma: TuningMinigamesDaruma;
   readonly kendama: TuningMinigamesKendama;
   readonly shogi: TuningMinigamesShogi;
+  /** M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12) */
+  readonly botao: TuningMinigamesBotao;
 
   constructor(r: R) {
     this.timeCapS = r.i('time_cap_s');
@@ -2128,6 +2130,7 @@ export class TuningMinigames {
     this.daruma = new TuningMinigamesDaruma(r.sub('daruma'));
     this.kendama = new TuningMinigamesKendama(r.sub('kendama'));
     this.shogi = new TuningMinigamesShogi(r.sub('shogi'));
+    this.botao = new TuningMinigamesBotao(r.sub('botao'));
   }
 
   toJson(): Record<string, unknown> {
@@ -2175,6 +2178,7 @@ export class TuningMinigames {
       daruma: this.daruma.toJson(),
       kendama: this.kendama.toJson(),
       shogi: this.shogi.toJson(),
+      botao: this.botao.toJson(),
     };
   }
 }
@@ -4266,6 +4270,99 @@ export class TuningMinigamesShogi {
       ai_error_pct: this.aiErrorPct,
       max_plies: this.maxPlies,
       fast_plies: this.fastPlies,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12) */
+export class TuningMinigamesBotao {
+  /** u = 0.01 mm, portrait pitch, the player defends the bottom goal */
+  w: number;
+  h: number;
+  ballR: number;
+  buttonR: number;
+  ballM: number;
+  buttonM: number;
+  goalHalf: number;
+  /** player buttons (x, y); the AI mirrors them */
+  formation: number[];
+  /** per mille */
+  eBody: number;
+  eWall: number;
+  decBall: number;
+  decButton: number;
+  /** u per step at power 100, 240 steps/s */
+  maxSpeed: number;
+  maxSteps: number;
+  goals: number;
+  /** both sides together */
+  maxFlicks: number;
+  aiCandidates: number[];
+  aiScatter: number[];
+  aiPowerBase: number;
+  aiPowerPerM: number;
+  /** winning goal margin for 3 and 2 stars */
+  starMargins: number[];
+  /** UI only */
+  stepsPerFrame: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.w = r.i('w');
+    this.h = r.i('h');
+    this.ballR = r.i('ball_r');
+    this.buttonR = r.i('button_r');
+    this.ballM = r.i('ball_m');
+    this.buttonM = r.i('button_m');
+    this.goalHalf = r.i('goal_half');
+    this.formation = r.il('formation');
+    this.eBody = r.i('e_body');
+    this.eWall = r.i('e_wall');
+    this.decBall = r.i('dec_ball');
+    this.decButton = r.i('dec_button');
+    this.maxSpeed = r.i('max_speed');
+    this.maxSteps = r.i('max_steps');
+    this.goals = r.i('goals');
+    this.maxFlicks = r.i('max_flicks');
+    this.aiCandidates = r.il('ai_candidates');
+    this.aiScatter = r.il('ai_scatter');
+    this.aiPowerBase = r.i('ai_power_base');
+    this.aiPowerPerM = r.i('ai_power_per_m');
+    this.starMargins = r.il('star_margins');
+    this.stepsPerFrame = r.i('steps_per_frame');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      w: this.w,
+      h: this.h,
+      ball_r: this.ballR,
+      button_r: this.buttonR,
+      ball_m: this.ballM,
+      button_m: this.buttonM,
+      goal_half: this.goalHalf,
+      formation: this.formation,
+      e_body: this.eBody,
+      e_wall: this.eWall,
+      dec_ball: this.decBall,
+      dec_button: this.decButton,
+      max_speed: this.maxSpeed,
+      max_steps: this.maxSteps,
+      goals: this.goals,
+      max_flicks: this.maxFlicks,
+      ai_candidates: this.aiCandidates,
+      ai_scatter: this.aiScatter,
+      ai_power_base: this.aiPowerBase,
+      ai_power_per_m: this.aiPowerPerM,
+      star_margins: this.starMargins,
+      steps_per_frame: this.stepsPerFrame,
       time_cap_s: this.timeCapS,
       ai_think_s: this.aiThinkS,
     };

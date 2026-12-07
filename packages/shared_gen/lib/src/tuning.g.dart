@@ -2136,7 +2136,8 @@ class TuningMinigames {
         okey = TuningMinigamesOkey._(r.sub('okey')),
         daruma = TuningMinigamesDaruma._(r.sub('daruma')),
         kendama = TuningMinigamesKendama._(r.sub('kendama')),
-        shogi = TuningMinigamesShogi._(r.sub('shogi'));
+        shogi = TuningMinigamesShogi._(r.sub('shogi')),
+        botao = TuningMinigamesBotao._(r.sub('botao'));
 
   /// hard cap for every minigame (9.2)
   int timeCapS;
@@ -2233,6 +2234,9 @@ class TuningMinigames {
 
   final TuningMinigamesShogi shogi;
 
+  /// M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12)
+  final TuningMinigamesBotao botao;
+
   Map<String, Object> toJson() => {
         'time_cap_s': timeCapS,
         'sirky': sirky.toJson(),
@@ -2277,6 +2281,7 @@ class TuningMinigames {
         'daruma': daruma.toJson(),
         'kendama': kendama.toJson(),
         'shogi': shogi.toJson(),
+        'botao': botao.toJson(),
       };
 }
 
@@ -4695,6 +4700,119 @@ class TuningMinigamesShogi {
         'ai_error_pct': aiErrorPct,
         'max_plies': maxPlies,
         'fast_plies': fastPlies,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+/// M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12)
+class TuningMinigamesBotao {
+  TuningMinigamesBotao._(_R r)
+      : w = r.i('w'),
+        h = r.i('h'),
+        ballR = r.i('ball_r'),
+        buttonR = r.i('button_r'),
+        ballM = r.i('ball_m'),
+        buttonM = r.i('button_m'),
+        goalHalf = r.i('goal_half'),
+        formation = r.il('formation'),
+        eBody = r.i('e_body'),
+        eWall = r.i('e_wall'),
+        decBall = r.i('dec_ball'),
+        decButton = r.i('dec_button'),
+        maxSpeed = r.i('max_speed'),
+        maxSteps = r.i('max_steps'),
+        goals = r.i('goals'),
+        maxFlicks = r.i('max_flicks'),
+        aiCandidates = r.il('ai_candidates'),
+        aiScatter = r.il('ai_scatter'),
+        aiPowerBase = r.i('ai_power_base'),
+        aiPowerPerM = r.i('ai_power_per_m'),
+        starMargins = r.il('star_margins'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// u = 0.01 mm, portrait pitch, the player defends the bottom goal
+  int w;
+
+  int h;
+
+  int ballR;
+
+  int buttonR;
+
+  int ballM;
+
+  int buttonM;
+
+  int goalHalf;
+
+  /// player buttons (x, y); the AI mirrors them
+  List<int> formation;
+
+  /// per mille
+  int eBody;
+
+  int eWall;
+
+  int decBall;
+
+  int decButton;
+
+  /// u per step at power 100, 240 steps/s
+  int maxSpeed;
+
+  int maxSteps;
+
+  int goals;
+
+  /// both sides together
+  int maxFlicks;
+
+  List<int> aiCandidates;
+
+  List<int> aiScatter;
+
+  int aiPowerBase;
+
+  int aiPowerPerM;
+
+  /// winning goal margin for 3 and 2 stars
+  List<int> starMargins;
+
+  /// UI only
+  int stepsPerFrame;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'w': w,
+        'h': h,
+        'ball_r': ballR,
+        'button_r': buttonR,
+        'ball_m': ballM,
+        'button_m': buttonM,
+        'goal_half': goalHalf,
+        'formation': formation,
+        'e_body': eBody,
+        'e_wall': eWall,
+        'dec_ball': decBall,
+        'dec_button': decButton,
+        'max_speed': maxSpeed,
+        'max_steps': maxSteps,
+        'goals': goals,
+        'max_flicks': maxFlicks,
+        'ai_candidates': aiCandidates,
+        'ai_scatter': aiScatter,
+        'ai_power_base': aiPowerBase,
+        'ai_power_per_m': aiPowerPerM,
+        'star_margins': starMargins,
+        'steps_per_frame': stepsPerFrame,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
       };

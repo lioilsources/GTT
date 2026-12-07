@@ -1965,5 +1965,14 @@
   "shogiCheck": "Check!",
   "shogiHand": "In hand",
   "shogiMaterial": "Material {player} : {ai}",
-  "@shogiMaterial": {"placeholders": {"player": {"type": "int"}, "ai": {"type": "int"}}}
+  "@shogiMaterial": {"placeholders": {"player": {"type": "int"}, "ai": {"type": "int"}}},
+  "mg_botao": "Button football",
+  "botaoRules1": "Press one of your buttons and drag the way you want to flick it: the direction aims, the length sets the power.",
+  "botaoRules2": "Knock the little ball into the goal at the top and guard the one at the bottom. You take turns, one flick each.",
+  "botaoRules3": "First to three goals wins. After a goal both teams line up again and the side that conceded kicks off.",
+  "botaoGoal": "Goal!",
+  "botaoScore": "{player} : {ai}",
+  "@botaoScore": {"placeholders": {"player": {"type": "int"}, "ai": {"type": "int"}}},
+  "botaoFlicks": "Flicks {n}/{total}",
+  "@botaoFlicks": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}}
 }

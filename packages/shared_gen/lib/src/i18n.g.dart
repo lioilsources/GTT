@@ -1263,6 +1263,13 @@ enum MessageKey {
   shogiCheck('shogiCheck'),
   shogiHand('shogiHand'),
   shogiMaterial('shogiMaterial'),
+  mgBotao('mg_botao'),
+  botaoRules1('botaoRules1'),
+  botaoRules2('botaoRules2'),
+  botaoRules3('botaoRules3'),
+  botaoGoal('botaoGoal'),
+  botaoScore('botaoScore'),
+  botaoFlicks('botaoFlicks'),
   ;
 
   const MessageKey(this.key);
@@ -2531,6 +2538,13 @@ const Map<String, Map<String, String>> _messages = {
     'shogiCheck': 'Šach!',
     'shogiHand': 'V ruce',
     'shogiMaterial': 'Materiál {player} : {ai}',
+    'mg_botao': 'Knoflíkový fotbal',
+    'botaoRules1': 'Stiskni svůj knoflík a táhni, kam ho chceš cvrnknout: směr míří, délka dává sílu.',
+    'botaoRules2': 'Dostaň míček do branky nahoře a hlídej tu dole. Střídáte se po jednom cvrnku.',
+    'botaoRules3': 'Kdo dá první tři góly, vyhrál. Po gólu se mužstva postaví znovu a rozehrává ten, kdo gól dostal.',
+    'botaoGoal': 'Gól!',
+    'botaoScore': '{player} : {ai}',
+    'botaoFlicks': 'Cvrnky {n}/{total}',
   },
   'en': {
     'appTitle': 'Metropole',
@@ -3791,6 +3805,13 @@ const Map<String, Map<String, String>> _messages = {
     'shogiCheck': 'Check!',
     'shogiHand': 'In hand',
     'shogiMaterial': 'Material {player} : {ai}',
+    'mg_botao': 'Button football',
+    'botaoRules1': 'Press one of your buttons and drag the way you want to flick it: the direction aims, the length sets the power.',
+    'botaoRules2': 'Knock the little ball into the goal at the top and guard the one at the bottom. You take turns, one flick each.',
+    'botaoRules3': 'First to three goals wins. After a goal both teams line up again and the side that conceded kicks off.',
+    'botaoGoal': 'Goal!',
+    'botaoScore': '{player} : {ai}',
+    'botaoFlicks': 'Flicks {n}/{total}',
   },
 };
 

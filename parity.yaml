@@ -986,3 +986,12 @@
   lead: flutter
   flutter: done
   web: done
+
+- id: F-123
+  name: "Knoflíkový fotbal (Rio local, engine flick, futebol de botão, fiktivní barvy mužstev)"
+  level: P0
+  spec: specs/minigames/botao.md@1
+  vectors: vectors/botao.json
+  lead: web
+  flutter: todo
+  web: todo

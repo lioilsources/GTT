@@ -53,3 +53,5 @@ minigames:
   - {id: daruma, engine: flick, target_min: 3, cities: [tokyo], casino_like: false}
   - {id: kendama, engine: rhythm, target_min: 3, cities: [tokyo], casino_like: false}
   - {id: shogi, engine: board, target_min: 7, cities: [tokyo], casino_like: false}
+  # M10 Rio local games (plans/M10_RIO.md bod 6)
+  - {id: botao, engine: flick, target_min: 5, cities: [rio], casino_like: false}
