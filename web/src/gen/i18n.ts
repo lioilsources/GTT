@@ -1273,6 +1273,32 @@ export type MessageKey =
   | "shogiCheck"
   | "shogiHand"
   | "shogiMaterial"
+  | "mg_mahjong"
+  | "mahjongRules1"
+  | "mahjongRules2"
+  | "mahjongRules3"
+  | "mahjongOpp"
+  | "mahjongTiles"
+  | "mahjongWall"
+  | "mahjongYourTurn"
+  | "mahjongClaim"
+  | "mahjongWaitNpc"
+  | "mahjongDiscardBtn"
+  | "mahjongWin"
+  | "mahjongKong"
+  | "mahjongPung"
+  | "mahjongChow"
+  | "mahjongPass"
+  | "mahjongFan"
+  | "mahjongSelf"
+  | "mahjongRon"
+  | "mahjongWallOut"
+  | "mg_xiangqi"
+  | "xiangqiRules1"
+  | "xiangqiRules2"
+  | "xiangqiRules3"
+  | "xiangqiCheck"
+  | "xiangqiMaterial"
   | "mg_futevolei"
   | "mg_pipa"
   | "futevoleiRules1"
@@ -2561,6 +2587,32 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     shogiCheck: "Šach!",
     shogiHand: "V ruce",
     shogiMaterial: "Materiál {player} : {ai}",
+    mg_mahjong: "Mahjong",
+    mahjongRules1: "Každý drží 13 kamenů. Na tahu si lízneš ze zdi a jeden odhodíš: dvakrát ťukni na kámen, nebo ho táhni nahoru.",
+    mahjongRules2: "Vyhraješ se čtyřmi sadami a párem: postupka tří v jedné barvě (chow), tři stejné (pung) nebo čtyři (kong). Vyhrává i sedm párů. Cizí odhoz můžeš vzít, když ti doplní sadu nebo vyhraje.",
+    mahjongRules3: "Fan za ruku: vlastní dobrání, skrytá ruka, samé trojice, jedna barva, trojice draků a větrů. Velká ruka má tři hvězdy.",
+    mahjongOpp: "Hráč {n}",
+    mahjongTiles: "{n} k.",
+    mahjongWall: "ve zdi {n}",
+    mahjongYourTurn: "Jsi na tahu: odhoď kámen",
+    mahjongClaim: "Vzít odhoz?",
+    mahjongWaitNpc: "Hrají ostatní",
+    mahjongDiscardBtn: "Odhodit",
+    mahjongWin: "Mahjong!",
+    mahjongKong: "Kong",
+    mahjongPung: "Pung",
+    mahjongChow: "Chow",
+    mahjongPass: "Nechat",
+    mahjongFan: "{n} fan",
+    mahjongSelf: "Vlastní dobrání",
+    mahjongRon: "Z odhozu",
+    mahjongWallOut: "Došla zeď",
+    mg_xiangqi: "Čínské šachy",
+    xiangqiRules1: "Xiangqi na stolku v parku: hraješ červenými zespodu a začínáš, klepnutím na kámen uvidíš, kam smí.",
+    xiangqiRules2: "Generál a rádci zůstávají v paláci, sloni nepřejdou řeku, koně zastaví kámen vedle něj, dělo bere přes právě jeden kámen.",
+    xiangqiRules3: "Dej černému generálovi mat. Generálové na sebe nesmí vidět ve volném sloupci. Kdo nemá tah, prohrál.",
+    xiangqiCheck: "Šach!",
+    xiangqiMaterial: "Materiál {player} : {ai}",
     mg_futevolei: "Futevôlei",
     mg_pipa: "Souboj draků",
     futevoleiRules1: "Plážový nohejbal bez rukou: táhni prstem nahoru od svého hráče a miř do soupeřovy poloviny.",
@@ -3847,6 +3899,32 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     shogiCheck: "Check!",
     shogiHand: "In hand",
     shogiMaterial: "Material {player} : {ai}",
+    mg_mahjong: "Mahjong",
+    mahjongRules1: "Everyone holds 13 tiles. On your turn you draw from the wall and discard one; tap a tile twice or swipe it up to discard.",
+    mahjongRules2: "Win with four sets and a pair: runs of three in one suit (chow), three alike (pung) or four (kong). Seven pairs win too. You may claim another player's discard to finish a set or win.",
+    mahjongRules3: "Fan for the hand: self-drawn, concealed, all pungs, one suit, dragon and wind pungs. A big hand earns three stars.",
+    mahjongOpp: "Player {n}",
+    mahjongTiles: "{n} tiles",
+    mahjongWall: "{n} in the wall",
+    mahjongYourTurn: "Your turn: discard a tile",
+    mahjongClaim: "Claim the discard?",
+    mahjongWaitNpc: "The others are playing",
+    mahjongDiscardBtn: "Discard",
+    mahjongWin: "Mahjong!",
+    mahjongKong: "Kong",
+    mahjongPung: "Pung",
+    mahjongChow: "Chow",
+    mahjongPass: "Pass",
+    mahjongFan: "{n} fan",
+    mahjongSelf: "Self-drawn",
+    mahjongRon: "On a discard",
+    mahjongWallOut: "The wall ran out",
+    mg_xiangqi: "Chinese chess",
+    xiangqiRules1: "Xiangqi on the park table: you play red from the bottom and move first; tap a piece to see where it can go.",
+    xiangqiRules2: "The general and advisors stay in the palace, elephants never cross the river, the horse is blocked by a piece beside it, the cannon captures by jumping exactly one piece.",
+    xiangqiRules3: "Checkmate the black general. The two generals may never face each other on an open file. A side with no legal move loses.",
+    xiangqiCheck: "Check!",
+    xiangqiMaterial: "Material {player} : {ai}",
     mg_futevolei: "Futevôlei",
     mg_pipa: "Kite duel",
     futevoleiRules1: "Beach footvolley without hands: swipe up from your player to aim into the rival's half.",

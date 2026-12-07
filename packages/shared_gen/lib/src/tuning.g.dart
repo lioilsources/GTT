@@ -2138,6 +2138,8 @@ class TuningMinigames {
         kendama = TuningMinigamesKendama._(r.sub('kendama')),
         dragonboat = TuningMinigamesDragonboat._(r.sub('dragonboat')),
         shogi = TuningMinigamesShogi._(r.sub('shogi')),
+        mahjong = TuningMinigamesMahjong._(r.sub('mahjong')),
+        xiangqi = TuningMinigamesXiangqi._(r.sub('xiangqi')),
         futevolei = TuningMinigamesFutevolei._(r.sub('futevolei')),
         pipa = TuningMinigamesPipa._(r.sub('pipa'));
 
@@ -2238,6 +2240,11 @@ class TuningMinigames {
 
   final TuningMinigamesShogi shogi;
 
+  /// M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md)
+  final TuningMinigamesMahjong mahjong;
+
+  final TuningMinigamesXiangqi xiangqi;
+
   /// M10 Rio local games (plans/M10_RIO.md bod 6)
   final TuningMinigamesFutevolei futevolei;
 
@@ -2288,6 +2295,8 @@ class TuningMinigames {
         'kendama': kendama.toJson(),
         'dragonboat': dragonboat.toJson(),
         'shogi': shogi.toJson(),
+        'mahjong': mahjong.toJson(),
+        'xiangqi': xiangqi.toJson(),
         'futevolei': futevolei.toJson(),
         'pipa': pipa.toJson(),
       };
@@ -4801,6 +4810,75 @@ class TuningMinigamesDragonboat {
 
 class TuningMinigamesShogi {
   TuningMinigamesShogi._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        maxPlies = r.i('max_plies'),
+        fastPlies = r.i('fast_plies'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// negamax plies per AI level 1..5
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// draw after this many plies
+  int maxPlies;
+
+  /// a win within this many plies = 3 stars
+  int fastPlies;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'max_plies': maxPlies,
+        'fast_plies': fastPlies,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+/// M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md)
+class TuningMinigamesMahjong {
+  TuningMinigamesMahjong._(_R r)
+      : aiErrorPct = r.il('ai_error_pct'),
+        claimGain = r.i('claim_gain'),
+        bigFan = r.i('big_fan'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// chance of a random legal action by difficulty 1-5
+  List<int> aiErrorPct;
+
+  /// the NPC claims a discard that raises its hand value this much
+  int claimGain;
+
+  /// a player win with at least this many fan = 3 stars
+  int bigFan;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'ai_error_pct': aiErrorPct,
+        'claim_gain': claimGain,
+        'big_fan': bigFan,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningMinigamesXiangqi {
+  TuningMinigamesXiangqi._(_R r)
       : aiDepth = r.il('ai_depth'),
         aiErrorPct = r.il('ai_error_pct'),
         maxPlies = r.i('max_plies'),

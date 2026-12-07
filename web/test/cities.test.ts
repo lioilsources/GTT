@@ -61,7 +61,8 @@ describe('start city (specs/cities.md "Výchozí město")', () => {
     expect(pickStartCity('moscow', 'tokyo', cityIdValues)).toBe('moscow');
     expect(new URL(cityUrl('https://example.test/?city=nyc', 'moscow')).searchParams.get('city')).toBe('moscow');
     expect(cityIdValues as readonly string[]).toContain('istanbul');
-    expect(cityIdValues[cityIdValues.length - 1]).toBe('istanbul');
+    // Cities follow their milestones; later cities (Rio M10, Hong Kong M11) come after Istanbul.
+    expect(cityIdValues.indexOf('istanbul')).toBeGreaterThan(cityIdValues.indexOf('moscow'));
     expect(pickStartCity('istanbul', 'moscow', cityIdValues)).toBe('istanbul');
   });
 
