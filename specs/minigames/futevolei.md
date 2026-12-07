@@ -118,3 +118,11 @@ po `timeout` při shodě), hvězdy podle `starMargins` jako u Kuliček a nohejba
 ## Časový strop
 
 6 min (`minigames.futevolei.time_cap_s`).
+
+## Upřesnění v1
+
+- Návrat ke středu (krok 2) počítá z polohy ve stavu před úderem a do stavu se zapíše jen při
+  `reached` (jako poloha na dopadu); po bodu jsou obě polohy na středu, takže se mezikrok neukládá.
+- Dosah při podání používá `rally = 0`, tedy plný dosah; únava začíná druhým úderem výměny.
+- `aiAction` počítá vzdálenost rohů od hráčovy polohy ve stavu (`px, py`), ne od polohy po návratu.
+- Při shodě vzdáleností vyhrává nižší `k` (porovnání `>`), v praxi jen při hráči přesně na ose.

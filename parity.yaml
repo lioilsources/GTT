@@ -1038,7 +1038,7 @@
   vectors: vectors/futevolei.json
   lead: web
   flutter: todo
-  web: todo
+  web: done
 
 - id: F-124
   name: "Souboj draků (Rio local, engine arcade, přeříznutí soupeřovy šňůry)"
@@ -1047,4 +1047,4 @@
   vectors: vectors/pipa.json
   lead: web
   flutter: todo
-  web: todo
+  web: done
