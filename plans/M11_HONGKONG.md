@@ -95,5 +95,5 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 7 skity | #520 | čeká na Ol1na (DRAFT texty) |
 | 8 rádio | #530 | texty hotové, bez nahrávek (žádná použitelná mandarínská TTS na SPARKu) |
 | 9 Spolu | | todo |
-| 10 3D památky | (tento PR) | čeká na Ol1na (6 modelů, balíček e9b825d3ac7f) |
+| 10 3D památky | #568 | čeká na Ol1na (6 modelů, balíček e9b825d3ac7f) |
 | 11 trajekt | | todo |
