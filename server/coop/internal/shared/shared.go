@@ -741,10 +741,10 @@ var Cities = []City{
 }
 
 // Minigames in catalog order (Pose.minigame).
-var Minigames = []string{"sirky", "oko", "dama", "desetitisic", "sipky", "strelnice", "taxi", "koulena", "kulicky", "cara", "nohejbal", "piskvorky", "ctyri", "mlyn", "reversi", "lode", "posuvne", "kviz", "prsi", "srdce", "kostky", "prase", "kulecnik", "bowling", "minigolf", "had", "cihly", "krtek", "hokej", "drift", "sprint", "stickball", "doubledutch", "sachy", "gorodki", "durak", "balik", "dondurma", "okey", "daruma", "kendama", "shogi", "futevolei", "pipa"}
+var Minigames = []string{"sirky", "oko", "dama", "desetitisic", "sipky", "strelnice", "taxi", "koulena", "kulicky", "cara", "nohejbal", "piskvorky", "ctyri", "mlyn", "reversi", "lode", "posuvne", "kviz", "prsi", "srdce", "kostky", "prase", "kulecnik", "bowling", "minigolf", "had", "cihly", "krtek", "hokej", "drift", "sprint", "stickball", "doubledutch", "sachy", "gorodki", "durak", "balik", "dondurma", "okey", "daruma", "kendama", "shogi", "dragonboat", "mahjong", "xiangqi", "futevolei", "pipa"}
 
 // Catalog target_min per minigame in catalog order (Result.ms bound, specs/coop.md v5).
-var MinigameTargetMin = []int{5, 7, 8, 7, 6, 5, 4, 6, 5, 4, 6, 6, 4, 7, 7, 6, 4, 4, 6, 9, 8, 5, 8, 7, 7, 4, 5, 2, 5, 2, 3, 5, 3, 6, 5, 6, 3, 2, 6, 3, 3, 7, 6, 3}
+var MinigameTargetMin = []int{5, 7, 8, 7, 6, 5, 4, 6, 5, 4, 6, 6, 4, 7, 7, 6, 4, 4, 6, 9, 8, 5, 8, 7, 7, 4, 5, 2, 5, 2, 3, 5, 3, 6, 5, 6, 3, 2, 6, 3, 3, 7, 3, 6, 7, 6, 3}
 
 // Cars in CarId order (Look.car).
 var Cars = []string{"bus_city", "bus_iskra", "coupe_nova", "coupe_strada", "hatch_city", "hatch_pip", "hatch_rally", "kolo", "kolobezka", "kombi_fjord", "kombi_woody", "lidovka", "limo_grand", "limo_stretch", "m0_coupe", "micro_cruiser", "micro_scoot", "micro_suzume", "mini_bolt", "mini_dot", "mini_momiji", "mini_pebble", "muscle_brute", "muscle_bulldog", "muscle_thunder", "off_bloc", "off_ridge", "pickup_hauler", "pickup_mesa", "sedan_ceylan", "sedan_crown", "sedan_harbor", "sedan_regent", "sedan_sokol", "spec_grill", "spec_rickshaw", "spec_trike", "super_arrow", "super_lumen", "super_vento", "taxi_ceylan", "taxi_classic", "taxi_kumo", "taxi_metro", "taxi_sokol", "van_box", "van_courier", "van_dolmus", "van_kotori", "van_wander", "vega_roadster", "vet_skyliner", "vet_tourer"}

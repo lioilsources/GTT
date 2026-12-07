@@ -43,6 +43,7 @@ import { pipa } from './pipa/game';
 import { okey } from './okey/game';
 import { daruma } from './daruma/game';
 import { kendama } from './kendama/game';
+import { dragonboat } from './dragonboat/game';
 import { shogi } from './shogi/game';
 
 /** Minigames this client implements; the Gallery greys out the rest. */
@@ -90,5 +91,6 @@ export const minigames: Partial<Record<MinigameId, (env: MinigameEnv) => Minigam
   okey,
   daruma,
   kendama,
+  dragonboat,
   shogi,
 };

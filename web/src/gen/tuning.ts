@@ -2082,7 +2082,11 @@ export class TuningMinigames {
   /** M4 Tokyo local games (specs/minigames/daruma.md, kendama.md, shogi.md) */
   readonly daruma: TuningMinigamesDaruma;
   readonly kendama: TuningMinigamesKendama;
+  readonly dragonboat: TuningMinigamesDragonboat;
   readonly shogi: TuningMinigamesShogi;
+  /** M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md) */
+  readonly mahjong: TuningMinigamesMahjong;
+  readonly xiangqi: TuningMinigamesXiangqi;
   /** M10 Rio local games (plans/M10_RIO.md bod 6) */
   readonly futevolei: TuningMinigamesFutevolei;
   readonly pipa: TuningMinigamesPipa;
@@ -2130,7 +2134,10 @@ export class TuningMinigames {
     this.okey = new TuningMinigamesOkey(r.sub('okey'));
     this.daruma = new TuningMinigamesDaruma(r.sub('daruma'));
     this.kendama = new TuningMinigamesKendama(r.sub('kendama'));
+    this.dragonboat = new TuningMinigamesDragonboat(r.sub('dragonboat'));
     this.shogi = new TuningMinigamesShogi(r.sub('shogi'));
+    this.mahjong = new TuningMinigamesMahjong(r.sub('mahjong'));
+    this.xiangqi = new TuningMinigamesXiangqi(r.sub('xiangqi'));
     this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
     this.pipa = new TuningMinigamesPipa(r.sub('pipa'));
   }
@@ -2179,7 +2186,10 @@ export class TuningMinigames {
       okey: this.okey.toJson(),
       daruma: this.daruma.toJson(),
       kendama: this.kendama.toJson(),
+      dragonboat: this.dragonboat.toJson(),
       shogi: this.shogi.toJson(),
+      mahjong: this.mahjong.toJson(),
+      xiangqi: this.xiangqi.toJson(),
       futevolei: this.futevolei.toJson(),
       pipa: this.pipa.toJson(),
     };
@@ -4245,7 +4255,171 @@ export class TuningMinigamesKendama {
   }
 }
 
+export class TuningMinigamesDragonboat {
+  course: number;
+  maxStrokes: number;
+  startGapMs: number[];
+  minGapMs: number[];
+  speedupEvery: number;
+  speedupMs: number;
+  perfectMs: number;
+  goodMs: number;
+  okMs: number;
+  perfectGain: number;
+  goodGain: number;
+  okGain: number;
+  missGain: number;
+  comboStep: number;
+  maxBonus: number;
+  maxStamina: number;
+  powerCost: number;
+  regen: number;
+  powerPct: number;
+  npcBase: number[];
+  /** one rival boat per entry */
+  npcSkill: number[];
+  npcJitter: number;
+  perfectPts: number;
+  goodPts: number;
+  okPts: number;
+  powerMult: number;
+  /** UI only */
+  leadInMs: number;
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.course = r.i('course');
+    this.maxStrokes = r.i('max_strokes');
+    this.startGapMs = r.il('start_gap_ms');
+    this.minGapMs = r.il('min_gap_ms');
+    this.speedupEvery = r.i('speedup_every');
+    this.speedupMs = r.i('speedup_ms');
+    this.perfectMs = r.i('perfect_ms');
+    this.goodMs = r.i('good_ms');
+    this.okMs = r.i('ok_ms');
+    this.perfectGain = r.i('perfect_gain');
+    this.goodGain = r.i('good_gain');
+    this.okGain = r.i('ok_gain');
+    this.missGain = r.i('miss_gain');
+    this.comboStep = r.i('combo_step');
+    this.maxBonus = r.i('max_bonus');
+    this.maxStamina = r.i('max_stamina');
+    this.powerCost = r.i('power_cost');
+    this.regen = r.i('regen');
+    this.powerPct = r.i('power_pct');
+    this.npcBase = r.il('npc_base');
+    this.npcSkill = r.il('npc_skill');
+    this.npcJitter = r.i('npc_jitter');
+    this.perfectPts = r.i('perfect_pts');
+    this.goodPts = r.i('good_pts');
+    this.okPts = r.i('ok_pts');
+    this.powerMult = r.i('power_mult');
+    this.leadInMs = r.i('lead_in_ms');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      course: this.course,
+      max_strokes: this.maxStrokes,
+      start_gap_ms: this.startGapMs,
+      min_gap_ms: this.minGapMs,
+      speedup_every: this.speedupEvery,
+      speedup_ms: this.speedupMs,
+      perfect_ms: this.perfectMs,
+      good_ms: this.goodMs,
+      ok_ms: this.okMs,
+      perfect_gain: this.perfectGain,
+      good_gain: this.goodGain,
+      ok_gain: this.okGain,
+      miss_gain: this.missGain,
+      combo_step: this.comboStep,
+      max_bonus: this.maxBonus,
+      max_stamina: this.maxStamina,
+      power_cost: this.powerCost,
+      regen: this.regen,
+      power_pct: this.powerPct,
+      npc_base: this.npcBase,
+      npc_skill: this.npcSkill,
+      npc_jitter: this.npcJitter,
+      perfect_pts: this.perfectPts,
+      good_pts: this.goodPts,
+      ok_pts: this.okPts,
+      power_mult: this.powerMult,
+      lead_in_ms: this.leadInMs,
+      time_cap_s: this.timeCapS,
+    };
+  }
+}
+
 export class TuningMinigamesShogi {
+  /** negamax plies per AI level 1..5 */
+  aiDepth: number[];
+  aiErrorPct: number[];
+  /** draw after this many plies */
+  maxPlies: number;
+  /** a win within this many plies = 3 stars */
+  fastPlies: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.aiDepth = r.il('ai_depth');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.maxPlies = r.i('max_plies');
+    this.fastPlies = r.i('fast_plies');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      ai_depth: this.aiDepth,
+      ai_error_pct: this.aiErrorPct,
+      max_plies: this.maxPlies,
+      fast_plies: this.fastPlies,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md) */
+export class TuningMinigamesMahjong {
+  /** chance of a random legal action by difficulty 1-5 */
+  aiErrorPct: number[];
+  /** the NPC claims a discard that raises its hand value this much */
+  claimGain: number;
+  /** a player win with at least this many fan = 3 stars */
+  bigFan: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.claimGain = r.i('claim_gain');
+    this.bigFan = r.i('big_fan');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      ai_error_pct: this.aiErrorPct,
+      claim_gain: this.claimGain,
+      big_fan: this.bigFan,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+export class TuningMinigamesXiangqi {
   /** negamax plies per AI level 1..5 */
   aiDepth: number[];
   aiErrorPct: number[];
