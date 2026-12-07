@@ -36,6 +36,8 @@ import { SachyRules } from '../minigames/sachy/rules';
 import { GorodkiRules } from '../minigames/gorodki/rules';
 import { BalikRules } from '../minigames/balik/rules';
 import { DondurmaRules } from '../minigames/dondurma/rules';
+import { FutevoleiRules } from '../minigames/futevolei/rules';
+import { PipaRules } from '../minigames/pipa/rules';
 import { DurakRules } from '../minigames/durak/rules';
 import { OkeyRules } from '../minigames/okey/rules';
 import { DarumaRules } from '../minigames/daruma/rules';
@@ -132,6 +134,8 @@ export const rulesModules: Record<string, () => AnyRules> = {
   durak: () => new DurakRules() as unknown as AnyRules,
   balik: () => new BalikRules() as unknown as AnyRules,
   dondurma: () => new DondurmaRules() as unknown as AnyRules,
+  futevolei: () => new FutevoleiRules() as unknown as AnyRules,
+  pipa: () => new PipaRules() as unknown as AnyRules,
   okey: () => new OkeyRules() as unknown as AnyRules,
   daruma: () => new DarumaRules() as unknown as AnyRules,
   kendama: () => new KendamaRules() as unknown as AnyRules,

@@ -149,7 +149,10 @@ describe('NPC portraits per city (specs/art.md v4)', () => {
     const exprs: Expression[] = ['happy', 'neutral', 'annoyed'];
     for (const city of cityIdValues) {
       const i = new ArtIndex(list, city);
-      const dirOf = city === 'nyc' ? 'npc' : `npc/${city}`;
+      // A new city plays with the shared set until its portraits land (Rio M10, Hong Kong M11:
+      // the pack and the city id come first); once npc/<city>/ exists it must be complete.
+      const own = city !== 'nyc' && list.some((p) => p.startsWith(`npc/${city}/`));
+      const dirOf = own ? `npc/${city}` : 'npc';
       for (const id of chars) {
         expect(i.avatar(id)).toBe(`${dirOf}/${id}.png`);
         expect(i.bust(id)).toBe(`${dirOf}/${id}_bust.png`);
