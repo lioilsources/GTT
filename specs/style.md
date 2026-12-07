@@ -13,6 +13,10 @@ přepínače v `style`, vlastní efekt až s vyšší verzí po style checku (`p
 Istanbul (M9) = **F, íznická dlaždice a miniatura** (slonovinový papír, kobaltová modř, tyrkys,
 korálová červeň, šalvějová zeleň, zlatý okr, terakotové střechy; plné ploché výplně, vržené stíny
 a zebry jako styl A); stejně jako E zatím jen paleta a přepínače v `style` (`plans/M9_ISTANBUL.md`).
+Rio (M10) = **G, tropický plakát** (bílé vápno a písek, oceánská tyrkysová, tmavá zeleň Mata
+Atlântica, korál západu slunce, pastelové fasády žlutá, růžová a nebeská, terakotové střechy; plné
+ploché výplně, vržené stíny a zebry jako styl A); V1 = paleta a přepínače v `style`, vlastní vzor
+promenády až s vyšší verzí po style checku (`plans/M10_RIO.md`).
 Hongkong (M11) = **H, neonová noc nad přístavem** (bledý betonový podklad s nádechem nefritu, tmavá
 přístavní modrozelená voda, nefritová zeleň, rumělková červeň památek a taxíků, tramvajová zelená,
 bambusová žluť středových čar, šedozelené ploché střechy; plné ploché výplně, vržené stíny a zebry

@@ -2137,7 +2137,12 @@ class TuningMinigames {
         daruma = TuningMinigamesDaruma._(r.sub('daruma')),
         kendama = TuningMinigamesKendama._(r.sub('kendama')),
         dragonboat = TuningMinigamesDragonboat._(r.sub('dragonboat')),
-        shogi = TuningMinigamesShogi._(r.sub('shogi'));
+        shogi = TuningMinigamesShogi._(r.sub('shogi')),
+        botao = TuningMinigamesBotao._(r.sub('botao')),
+        mahjong = TuningMinigamesMahjong._(r.sub('mahjong')),
+        xiangqi = TuningMinigamesXiangqi._(r.sub('xiangqi')),
+        futevolei = TuningMinigamesFutevolei._(r.sub('futevolei')),
+        pipa = TuningMinigamesPipa._(r.sub('pipa'));
 
   /// hard cap for every minigame (9.2)
   int timeCapS;
@@ -2236,6 +2241,19 @@ class TuningMinigames {
 
   final TuningMinigamesShogi shogi;
 
+  /// M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12)
+  final TuningMinigamesBotao botao;
+
+  /// M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md)
+  final TuningMinigamesMahjong mahjong;
+
+  final TuningMinigamesXiangqi xiangqi;
+
+  /// M10 Rio local games (plans/M10_RIO.md bod 6)
+  final TuningMinigamesFutevolei futevolei;
+
+  final TuningMinigamesPipa pipa;
+
   Map<String, Object> toJson() => {
         'time_cap_s': timeCapS,
         'sirky': sirky.toJson(),
@@ -2281,6 +2299,11 @@ class TuningMinigames {
         'kendama': kendama.toJson(),
         'dragonboat': dragonboat.toJson(),
         'shogi': shogi.toJson(),
+        'botao': botao.toJson(),
+        'mahjong': mahjong.toJson(),
+        'xiangqi': xiangqi.toJson(),
+        'futevolei': futevolei.toJson(),
+        'pipa': pipa.toJson(),
       };
 }
 
@@ -4826,6 +4849,414 @@ class TuningMinigamesShogi {
       };
 }
 
+/// M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12)
+class TuningMinigamesBotao {
+  TuningMinigamesBotao._(_R r)
+      : w = r.i('w'),
+        h = r.i('h'),
+        ballR = r.i('ball_r'),
+        buttonR = r.i('button_r'),
+        ballM = r.i('ball_m'),
+        buttonM = r.i('button_m'),
+        goalHalf = r.i('goal_half'),
+        formation = r.il('formation'),
+        eBody = r.i('e_body'),
+        eWall = r.i('e_wall'),
+        decBall = r.i('dec_ball'),
+        decButton = r.i('dec_button'),
+        maxSpeed = r.i('max_speed'),
+        maxSteps = r.i('max_steps'),
+        goals = r.i('goals'),
+        maxFlicks = r.i('max_flicks'),
+        aiCandidates = r.il('ai_candidates'),
+        aiScatter = r.il('ai_scatter'),
+        aiPowerBase = r.i('ai_power_base'),
+        aiPowerPerM = r.i('ai_power_per_m'),
+        starMargins = r.il('star_margins'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// u = 0.01 mm, portrait pitch, the player defends the bottom goal
+  int w;
+
+  int h;
+
+  int ballR;
+
+  int buttonR;
+
+  int ballM;
+
+  int buttonM;
+
+  int goalHalf;
+
+  /// player buttons (x, y); the AI mirrors them
+  List<int> formation;
+
+  /// per mille
+  int eBody;
+
+  int eWall;
+
+  /// the ball needs a few flicks to cross the pitch
+  int decBall;
+
+  int decButton;
+
+  /// u per step at power 100, 240 steps/s
+  int maxSpeed;
+
+  int maxSteps;
+
+  int goals;
+
+  /// both sides together
+  int maxFlicks;
+
+  List<int> aiCandidates;
+
+  List<int> aiScatter;
+
+  int aiPowerBase;
+
+  int aiPowerPerM;
+
+  /// winning goal margin for 3 and 2 stars
+  List<int> starMargins;
+
+  /// UI only
+  int stepsPerFrame;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'w': w,
+        'h': h,
+        'ball_r': ballR,
+        'button_r': buttonR,
+        'ball_m': ballM,
+        'button_m': buttonM,
+        'goal_half': goalHalf,
+        'formation': formation,
+        'e_body': eBody,
+        'e_wall': eWall,
+        'dec_ball': decBall,
+        'dec_button': decButton,
+        'max_speed': maxSpeed,
+        'max_steps': maxSteps,
+        'goals': goals,
+        'max_flicks': maxFlicks,
+        'ai_candidates': aiCandidates,
+        'ai_scatter': aiScatter,
+        'ai_power_base': aiPowerBase,
+        'ai_power_per_m': aiPowerPerM,
+        'star_margins': starMargins,
+        'steps_per_frame': stepsPerFrame,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+/// M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md)
+class TuningMinigamesMahjong {
+  TuningMinigamesMahjong._(_R r)
+      : aiErrorPct = r.il('ai_error_pct'),
+        claimGain = r.i('claim_gain'),
+        bigFan = r.i('big_fan'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// chance of a random legal action by difficulty 1-5
+  List<int> aiErrorPct;
+
+  /// the NPC claims a discard that raises its hand value this much
+  int claimGain;
+
+  /// a player win with at least this many fan = 3 stars
+  int bigFan;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'ai_error_pct': aiErrorPct,
+        'claim_gain': claimGain,
+        'big_fan': bigFan,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningMinigamesXiangqi {
+  TuningMinigamesXiangqi._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        maxPlies = r.i('max_plies'),
+        fastPlies = r.i('fast_plies'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// negamax plies per AI level 1..5
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// draw after this many plies
+  int maxPlies;
+
+  /// a win within this many plies = 3 stars
+  int fastPlies;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'max_plies': maxPlies,
+        'fast_plies': fastPlies,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+/// M10 Rio local games (plans/M10_RIO.md bod 6)
+class TuningMinigamesFutevolei {
+  TuningMinigamesFutevolei._(_R r)
+      : halfWidth = r.i('half_width'),
+        depth = r.i('depth'),
+        winPoints = r.i('win_points'),
+        winBy = r.i('win_by'),
+        maxPoints = r.i('max_points'),
+        scatter = r.il('scatter'),
+        serveExtra = r.i('serve_extra'),
+        aiScatter = r.il('ai_scatter'),
+        aiReach = r.il('ai_reach'),
+        playerReach = r.i('player_reach'),
+        reachMin = r.i('reach_min'),
+        sandDrag = r.i('sand_drag'),
+        recover = r.i('recover'),
+        aiRecover = r.il('ai_recover'),
+        aiMargin = r.il('ai_margin'),
+        aiSmart = r.il('ai_smart'),
+        starMargins = r.il('star_margins'),
+        flickMmPerPx = r.d('flick_mm_per_px'),
+        timeCapS = r.i('time_cap_s');
+
+  /// cm, one half of the beach court
+  int halfWidth;
+
+  int depth;
+
+  int winPoints;
+
+  int winBy;
+
+  int maxPoints;
+
+  List<int> scatter;
+
+  /// added to the scatter of the first hit of a rally
+  int serveExtra;
+
+  List<int> aiScatter;
+
+  List<int> aiReach;
+
+  int playerReach;
+
+  int reachMin;
+
+  /// reach lost per hit of the rally
+  int sandDrag;
+
+  /// % of the way back to the centre between hits
+  int recover;
+
+  List<int> aiRecover;
+
+  List<int> aiMargin;
+
+  /// % of AI hits aimed at the corner farthest from the player
+  List<int> aiSmart;
+
+  List<int> starMargins;
+
+  /// UI only (cm per px)
+  double flickMmPerPx;
+
+  /// UI only
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'half_width': halfWidth,
+        'depth': depth,
+        'win_points': winPoints,
+        'win_by': winBy,
+        'max_points': maxPoints,
+        'scatter': scatter,
+        'serve_extra': serveExtra,
+        'ai_scatter': aiScatter,
+        'ai_reach': aiReach,
+        'player_reach': playerReach,
+        'reach_min': reachMin,
+        'sand_drag': sandDrag,
+        'recover': recover,
+        'ai_recover': aiRecover,
+        'ai_margin': aiMargin,
+        'ai_smart': aiSmart,
+        'star_margins': starMargins,
+        'flick_mm_per_px': flickMmPerPx,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningMinigamesPipa {
+  TuningMinigamesPipa._(_R r)
+      : w = r.i('w'),
+        baseP = r.i('base_p'),
+        baseA = r.i('base_a'),
+        startY = r.i('start_y'),
+        minY = r.i('min_y'),
+        maxY = r.i('max_y'),
+        margin = r.i('margin'),
+        speed = r.i('speed'),
+        aiSpeed = r.il('ai_speed'),
+        climb = r.i('climb'),
+        sink = r.i('sink'),
+        stamMax = r.i('stam_max'),
+        drain = r.i('drain'),
+        regen = r.i('regen'),
+        lineHp = r.i('line_hp'),
+        pullPower = r.i('pull_power'),
+        highBonus = r.i('high_bonus'),
+        windTicks = r.i('wind_ticks'),
+        windMax = r.i('wind_max'),
+        crossGap = r.i('cross_gap'),
+        aiReact = r.il('ai_react'),
+        aiJitter = r.il('ai_jitter'),
+        aiRest = r.il('ai_rest'),
+        aiPull = r.il('ai_pull'),
+        roundTicks = r.i('round_ticks'),
+        winsNeeded = r.i('wins_needed'),
+        maxRounds = r.i('max_rounds'),
+        cutPoints = r.i('cut_points'),
+        starScores = r.il('star_scores'),
+        tickHz = r.i('tick_hz'),
+        timeCapS = r.i('time_cap_s');
+
+  int w;
+
+  int baseP;
+
+  int baseA;
+
+  int startY;
+
+  int minY;
+
+  int maxY;
+
+  int margin;
+
+  int speed;
+
+  List<int> aiSpeed;
+
+  int climb;
+
+  int sink;
+
+  int stamMax;
+
+  int drain;
+
+  int regen;
+
+  int lineHp;
+
+  int pullPower;
+
+  int highBonus;
+
+  int windTicks;
+
+  int windMax;
+
+  int crossGap;
+
+  List<int> aiReact;
+
+  List<int> aiJitter;
+
+  List<int> aiRest;
+
+  /// % of AI decisions that pull when it may
+  List<int> aiPull;
+
+  int roundTicks;
+
+  int winsNeeded;
+
+  int maxRounds;
+
+  int cutPoints;
+
+  List<int> starScores;
+
+  /// UI only
+  int tickHz;
+
+  /// UI only
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'w': w,
+        'base_p': baseP,
+        'base_a': baseA,
+        'start_y': startY,
+        'min_y': minY,
+        'max_y': maxY,
+        'margin': margin,
+        'speed': speed,
+        'ai_speed': aiSpeed,
+        'climb': climb,
+        'sink': sink,
+        'stam_max': stamMax,
+        'drain': drain,
+        'regen': regen,
+        'line_hp': lineHp,
+        'pull_power': pullPower,
+        'high_bonus': highBonus,
+        'wind_ticks': windTicks,
+        'wind_max': windMax,
+        'cross_gap': crossGap,
+        'ai_react': aiReact,
+        'ai_jitter': aiJitter,
+        'ai_rest': aiRest,
+        'ai_pull': aiPull,
+        'round_ticks': roundTicks,
+        'wins_needed': winsNeeded,
+        'max_rounds': maxRounds,
+        'cut_points': cutPoints,
+        'star_scores': starScores,
+        'tick_hz': tickHz,
+        'time_cap_s': timeCapS,
+      };
+}
+
 /// GPS route (specs/route.md). class_cost: per RoadClass index (unknown, motorway, trunk, primary,
 /// secondary, tertiary, residential, service); integer multipliers of the length in dm.
 class TuningRoute {
@@ -5801,6 +6232,7 @@ class TuningWeatherCities {
         tokyo = r.b('tokyo'),
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
+        rio = r.b('rio'),
         hongkong = r.b('hongkong');
 
   bool nyc;
@@ -5813,6 +6245,8 @@ class TuningWeatherCities {
 
   bool istanbul;
 
+  bool rio;
+
   bool hongkong;
 
   Map<String, Object> toJson() => {
@@ -5821,6 +6255,7 @@ class TuningWeatherCities {
         'tokyo': tokyo,
         'moscow': moscow,
         'istanbul': istanbul,
+        'rio': rio,
         'hongkong': hongkong,
       };
 }
@@ -5885,6 +6320,7 @@ class TuningShopsCities {
         tokyo = r.b('tokyo'),
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
+        rio = r.b('rio'),
         hongkong = r.b('hongkong');
 
   bool nyc;
@@ -5897,6 +6333,8 @@ class TuningShopsCities {
 
   bool istanbul;
 
+  bool rio;
+
   bool hongkong;
 
   Map<String, Object> toJson() => {
@@ -5905,6 +6343,7 @@ class TuningShopsCities {
         'tokyo': tokyo,
         'moscow': moscow,
         'istanbul': istanbul,
+        'rio': rio,
         'hongkong': hongkong,
       };
 }
@@ -6105,6 +6544,7 @@ class TuningStyleRisograph {
         tokyo = r.b('tokyo'),
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
+        rio = r.b('rio'),
         hongkong = r.b('hongkong');
 
   bool nyc;
@@ -6117,6 +6557,8 @@ class TuningStyleRisograph {
 
   bool istanbul;
 
+  bool rio;
+
   bool hongkong;
 
   Map<String, Object> toJson() => {
@@ -6125,6 +6567,7 @@ class TuningStyleRisograph {
         'tokyo': tokyo,
         'moscow': moscow,
         'istanbul': istanbul,
+        'rio': rio,
         'hongkong': hongkong,
       };
 }
@@ -6137,6 +6580,7 @@ class TuningStyleCastShadow {
         tokyo = r.b('tokyo'),
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
+        rio = r.b('rio'),
         hongkong = r.b('hongkong');
 
   bool nyc;
@@ -6149,6 +6593,8 @@ class TuningStyleCastShadow {
 
   bool istanbul;
 
+  bool rio;
+
   bool hongkong;
 
   Map<String, Object> toJson() => {
@@ -6157,6 +6603,7 @@ class TuningStyleCastShadow {
         'tokyo': tokyo,
         'moscow': moscow,
         'istanbul': istanbul,
+        'rio': rio,
         'hongkong': hongkong,
       };
 }
@@ -6168,6 +6615,7 @@ class TuningStyleCrosswalks {
         tokyo = r.b('tokyo'),
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
+        rio = r.b('rio'),
         hongkong = r.b('hongkong');
 
   bool nyc;
@@ -6180,6 +6628,8 @@ class TuningStyleCrosswalks {
 
   bool istanbul;
 
+  bool rio;
+
   bool hongkong;
 
   Map<String, Object> toJson() => {
@@ -6188,6 +6638,7 @@ class TuningStyleCrosswalks {
         'tokyo': tokyo,
         'moscow': moscow,
         'istanbul': istanbul,
+        'rio': rio,
         'hongkong': hongkong,
       };
 }
@@ -7456,6 +7907,7 @@ class TuningTerrainPipeline {
   /// grade_clamp stops below this excess
   double gradeToleranceM;
 
+  /// the clamp stops once it holds; Rio needs ~35 000 (×3 phases), 500 left 179 stair edges
   int gradePasses;
 
   /// densified samples on a straight profile are dropped

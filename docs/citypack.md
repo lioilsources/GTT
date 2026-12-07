@@ -409,13 +409,51 @@ budov, 952 chunků, 58 spotů, 159 hran tramvají (T1, nostalgická na İstiklal
 - Velký bazar nemá v Overture budovu, je bod (`kind: plaza`).
 
 
+## Rio de Janeiro v číslech (M10)
+
+Centro s Praça Mauá a Sambódromem, Lapa, Santa Teresa, Glória, Catete, Flamengo s Aterrem,
+Laranjeiras, Cosme Velho, silnice Paineiras – Corcovado, Botafogo, Urca s Praia Vermelha, Leme,
+Copacabana, Arpoador, Ipanema, Lagoa, Jardim Botânico a Humaitá (`plans/M10_RIO.md` X1):
+9 865 uzlů, 11 870 hran (4 760 ponechaných, z toho 163 spojek kvůli jednosměrkám), 40 722 hmot
+budov (výchozí výška 9 m, X4), 918 chunků, 49 spotů, 374 hran tramvají (bondinho Santa Teresy přes
+Lapské oblouky, X11) a 29 zastávek, 93 093 stromů (OSM 6 %, zbytek Poissonův výsev v lese Tijuky
+na svazích Corcovada), 7 tras trajektů, balíček 8,8 MB (chunky 7,3 MB, hlavně les). Build s fetch
+~10 min.
+
+- **Moře:** záliv Guanabara a Atlantik jsou v Overture jen popisky (`physical`) nebo vůbec (popisek
+  Atlantiku leží daleko na moři mimo stažená data): `sea_from_land: true` jako Istanbul a nové
+  `city.yaml` `water_labels` (body se jménem „Oceano Atlântico“ před plážemi, `specs/nature.md`).
+  Laguna Rodrigo de Freitas je jezero (`water_class_by_name`) s hladinou 0,5 m (`water_level_m`;
+  odhad z břehů povrchového modelu dával 15 m).
+- **Jména:** `name_langs: [pt]` (s `en` braly vodní plochy anglická jména z `names.common`).
+- **Silnice do kopců** (bod 11): Ladeira de Santa Teresa, Rua Dias de Barros, Rua Almirante
+  Alexandrino, Rua Cosme Velho, Rua Professor Mauriti Santos, Ladeira do Ascurra, Ladeira dos
+  Guararapes, Estrada das Paineiras, Estrada do Corcovado a Estrada Mirante Dona Marta jsou
+  v Overture `residential`/`unclassified`, ponechané jménem (`road_keep_names`). Corcovado končí
+  na otočce u horní stanice (`corcovado_summit`), Cukrová homole je dolní stanice lanovky (X9).
+- **Terén:** AWS Terrain Tiles (z0 = 0 m, převýšení 2,0, 0 schodů). `grade_clamp` na Riu
+  potřeboval ~35 000 průchodů (dřív strop 500 × 3: 179 hran schodů u portálů tunelů Rebouças
+  a Santa Bárbara, Rua Humaitá, Cosme Velho); `terrain.pipeline.grade_passes` je 20 000, clamp
+  končí, jakmile drží, ostatní města se nemění. `conform` fit vynechá buňku, kde vzorky téže hrany
+  chtějí výšky dál od sebe než půl kroku mřížky (otočka na vrcholu Corcovada, vlásenky: dřív
+  87 m chyba). Nejprudší pojmenované ulice 16,5–16,6 % skutečného sklonu (strop `max_grade.alley`
+  0,33 / 2,0): Avenida Pavão, Ladeira Cerro-Corá, Estrada das Paineiras, Ladeira de Santa Teresa.
+- **Tolerance validate** (`city.yaml` `validate_terrain`, jen pro Rio): okraj silnice mimo terén
+  3,7 % (`road_gap_share` 0,04), pás vozovky 2,8 % (`road_strip_share` 0,03), nejhůř 27 m
+  mezi dvěma vlásenkami Estrada do Corcovado (`road_strip_max_m` 27,5; vlásenky ~10 m od sebe
+  a 7 m skutečné výšky nad sebou jedna mřížka 8 m neunese, auto tam jede po profilu silnice),
+  terén nad silnicí vedle ní 1,8 % (`trench_share` 0,02). Uličky favel na svazích (Santa Marta,
+  Pavão-Pavãozinho, Tavares Bastos) mají skutečně 20–30 %.
+- **Kopce v autě:** `web/test/rioHills.test.ts` a `docs/rio-hills.md` (trasy Santa Teresa,
+  Corcovado, Dona Marta).
+
 ## Hongkong v číslech (M11)
 
 Severní břeh ostrova od Sheung Wan (Hollywood Road, Western Market) přes Central, Admiralty a Wan Chai
 po Causeway Bay a Victoria Park, Mid-Levels a Peak Road / Stubbs Road na Victoria Peak, přístav
 s Cross-Harbour Tunnel a Hung Homem, v Kowloonu Tsim Sha Tsui, Jordan, Yau Ma Tei a Mong Kok po
 Prince Edward (`plans/M11_HONGKONG.md` X1): 10 040 uzlů, 12 098 hran (5 806 ponechaných),
-11 417 hmot budov, 505 chunků, 52 spotů, 344 hran tramvají (ostrovní patrová linka) a 36 zastávek,
+11 417 hmot budov, 505 chunků, 55 spotů, 344 hran tramvají (ostrovní patrová linka) a 36 zastávek,
 47 431 stromů (OSM 1 125, zbytek Poissonův výsev na zalesněných svazích), 30 tras trajektů,
 balíček 4,1 MB (archiv 3,0 MB, chunky 2,7 MB), daleko pod cílem 12 MB (X11). Build s fetch ~6 min.
 

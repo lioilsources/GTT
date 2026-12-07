@@ -1323,6 +1323,104 @@ export type MessageKey =
   | "lm_kowloon_park_text"
   | "lm_ladies_market_title"
   | "lm_ladies_market_text"
+  | "mg_botao"
+  | "botaoRules1"
+  | "botaoRules2"
+  | "botaoRules3"
+  | "botaoGoal"
+  | "botaoScore"
+  | "botaoFlicks"
+  | "mg_mahjong"
+  | "mahjongRules1"
+  | "mahjongRules2"
+  | "mahjongRules3"
+  | "mahjongOpp"
+  | "mahjongTiles"
+  | "mahjongWall"
+  | "mahjongYourTurn"
+  | "mahjongClaim"
+  | "mahjongWaitNpc"
+  | "mahjongDiscardBtn"
+  | "mahjongWin"
+  | "mahjongKong"
+  | "mahjongPung"
+  | "mahjongChow"
+  | "mahjongPass"
+  | "mahjongFan"
+  | "mahjongSelf"
+  | "mahjongRon"
+  | "mahjongWallOut"
+  | "mg_xiangqi"
+  | "xiangqiRules1"
+  | "xiangqiRules2"
+  | "xiangqiRules3"
+  | "xiangqiCheck"
+  | "xiangqiMaterial"
+  | "lm_corcovado_summit_title"
+  | "lm_corcovado_summit_text"
+  | "lm_sugarloaf_title"
+  | "lm_sugarloaf_text"
+  | "lm_copacabana_beach_title"
+  | "lm_copacabana_beach_text"
+  | "lm_ipanema_beach_title"
+  | "lm_ipanema_beach_text"
+  | "lm_copacabana_fort_title"
+  | "lm_copacabana_fort_text"
+  | "lm_lapa_arches_title"
+  | "lm_lapa_arches_text"
+  | "lm_santa_teresa_title"
+  | "lm_santa_teresa_text"
+  | "lm_municipal_theatre_title"
+  | "lm_municipal_theatre_text"
+  | "lm_metropolitan_cathedral_title"
+  | "lm_metropolitan_cathedral_text"
+  | "lm_candelaria_church_title"
+  | "lm_candelaria_church_text"
+  | "lm_museum_of_tomorrow_title"
+  | "lm_museum_of_tomorrow_text"
+  | "lm_praca_maua_title"
+  | "lm_praca_maua_text"
+  | "lm_national_library_title"
+  | "lm_national_library_text"
+  | "lm_paco_imperial_title"
+  | "lm_paco_imperial_text"
+  | "lm_flamengo_park_title"
+  | "lm_flamengo_park_text"
+  | "lm_gloria_church_title"
+  | "lm_gloria_church_text"
+  | "lm_catete_palace_title"
+  | "lm_catete_palace_text"
+  | "lm_botafogo_cove_title"
+  | "lm_botafogo_cove_text"
+  | "lm_urca_wall_title"
+  | "lm_urca_wall_text"
+  | "lm_lagoa_title"
+  | "lm_lagoa_text"
+  | "lm_botanical_garden_title"
+  | "lm_botanical_garden_text"
+  | "lm_parque_lage_title"
+  | "lm_parque_lage_text"
+  | "lm_dona_marta_lookout_title"
+  | "lm_dona_marta_lookout_text"
+  | "lm_arpoador_title"
+  | "lm_arpoador_text"
+  | "lm_sambadrome_title"
+  | "lm_sambadrome_text"
+  | "mg_futevolei"
+  | "mg_pipa"
+  | "futevoleiRules1"
+  | "futevoleiRules2"
+  | "futevoleiRules3"
+  | "futevoleiScore"
+  | "futevoleiServe"
+  | "pipaRules1"
+  | "pipaRules2"
+  | "pipaRules3"
+  | "pipaRound"
+  | "pipaScore"
+  | "pipaCut"
+  | "pipaLost"
+  | "pipaDraw"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -2646,6 +2744,104 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_kowloon_park_text: "Zelený ostrov mezi rušnými ulicemi Tsim Sha Tsui s bazény, zahradami a starými kasárnami. V jeho jezírku se brodí plameňáci.",
     lm_ladies_market_title: "Ladies' Market",
     lm_ladies_market_text: "Kilometr pouličních stánků v Mong Koku s oblečením, taškami, hračkami a drobnostmi. Smlouvání je součást zábavy.",
+    mg_botao: "Knoflíkový fotbal",
+    botaoRules1: "Stiskni svůj knoflík a táhni, kam ho chceš cvrnknout: směr míří, délka dává sílu.",
+    botaoRules2: "Dostaň míček do branky nahoře a hlídej tu dole. Střídáte se po jednom cvrnku.",
+    botaoRules3: "Kdo dá první tři góly, vyhrál. Po gólu se mužstva postaví znovu a rozehrává ten, kdo gól dostal.",
+    botaoGoal: "Gól!",
+    botaoScore: "{player} : {ai}",
+    botaoFlicks: "Cvrnky {n}/{total}",
+    mg_mahjong: "Mahjong",
+    mahjongRules1: "Každý drží 13 kamenů. Na tahu si lízneš ze zdi a jeden odhodíš: dvakrát ťukni na kámen, nebo ho táhni nahoru.",
+    mahjongRules2: "Vyhraješ se čtyřmi sadami a párem: postupka tří v jedné barvě (chow), tři stejné (pung) nebo čtyři (kong). Vyhrává i sedm párů. Cizí odhoz můžeš vzít, když ti doplní sadu nebo vyhraje.",
+    mahjongRules3: "Fan za ruku: vlastní dobrání, skrytá ruka, samé trojice, jedna barva, trojice draků a větrů. Velká ruka má tři hvězdy.",
+    mahjongOpp: "Hráč {n}",
+    mahjongTiles: "{n} k.",
+    mahjongWall: "ve zdi {n}",
+    mahjongYourTurn: "Jsi na tahu: odhoď kámen",
+    mahjongClaim: "Vzít odhoz?",
+    mahjongWaitNpc: "Hrají ostatní",
+    mahjongDiscardBtn: "Odhodit",
+    mahjongWin: "Mahjong!",
+    mahjongKong: "Kong",
+    mahjongPung: "Pung",
+    mahjongChow: "Chow",
+    mahjongPass: "Nechat",
+    mahjongFan: "{n} fan",
+    mahjongSelf: "Vlastní dobrání",
+    mahjongRon: "Z odhozu",
+    mahjongWallOut: "Došla zeď",
+    mg_xiangqi: "Čínské šachy",
+    xiangqiRules1: "Xiangqi na stolku v parku: hraješ červenými zespodu a začínáš, klepnutím na kámen uvidíš, kam smí.",
+    xiangqiRules2: "Generál a rádci zůstávají v paláci, sloni nepřejdou řeku, koně zastaví kámen vedle něj, dělo bere přes právě jeden kámen.",
+    xiangqiRules3: "Dej černému generálovi mat. Generálové na sebe nesmí vidět ve volném sloupci. Kdo nemá tah, prohrál.",
+    xiangqiCheck: "Šach!",
+    xiangqiMaterial: "Materiál {player} : {ai}",
+    lm_corcovado_summit_title: "Corcovado",
+    lm_corcovado_summit_text: "Žulový štít 710 metrů nad městem, na jehož vrcholu stojí socha s rozpřaženými pažemi. Z terasy na konci lesní silnice vidíš záliv, lagunu i všechny pláže najednou.",
+    lm_sugarloaf_title: "Sugarloaf Mountain",
+    lm_sugarloaf_text: "Holý skalní kužel u vjezdu do zálivu Guanabara. Z náměstíčka u pláže Praia Vermelha k vrcholu vyjíždějí ve dvou úsecích kabinky lanovky.",
+    lm_copacabana_beach_title: "Copacabana Beach",
+    lm_copacabana_beach_text: "Čtyři kilometry písku v dokonalém oblouku mezi Leme a starou pevností. Podél něj vede promenáda s vlnitou černobílou dlažbou.",
+    lm_ipanema_beach_title: "Ipanema Beach",
+    lm_ipanema_beach_text: "Dlouhá pláž otevřená k Atlantiku, na jejímž konci stojí dvojitý štít Dois Irmãos. Očíslované plavčické věže slouží i jako místa srazů.",
+    lm_copacabana_fort_title: "Copacabana Fort",
+    lm_copacabana_fort_text: "Pobřežní pevnost z roku 1914 na skalnatém mysu na konci Copacabany. Její pancéřová kopule kdysi hlídala vjezd do zálivu.",
+    lm_lapa_arches_title: "Lapa Arches",
+    lm_lapa_arches_text: "Bílý koloniální akvadukt se dvaačtyřiceti oblouky dokončený roku 1750. Dnes po jeho vrcholu drnčí žlutá tramvajka do Santa Teresy.",
+    lm_santa_teresa_title: "Santa Teresa",
+    lm_santa_teresa_text: "Čtvrť na kopci se starými vilami, prudkými dlážděnými uličkami a ateliéry umělců. Úzké ulice se vinou nahoru z Lapy s výhledem na záliv.",
+    lm_municipal_theatre_title: "Municipal Theatre",
+    lm_municipal_theatre_text: "Operní dům z roku 1909 se zelenou kupolí a zlacenými orly, inspirovaný pařížskou operou. Stojí na náměstí Cinelândia v srdci starého centra.",
+    lm_metropolitan_cathedral_title: "Metropolitan Cathedral",
+    lm_metropolitan_cathedral_text: "Betonový kužel vysoký 75 metrů, dokončený roku 1979. Od podlahy až ke střešnímu oknu ve tvaru kříže stoupají čtyři pruhy vitráží.",
+    lm_candelaria_church_title: "Candelária Church",
+    lm_candelaria_church_text: "Velký barokní kostel, jehož kupole se zvedá nad obchodní čtvrtí. Podle legendy ho postavili námořníci zachránění z bouře na moři.",
+    lm_museum_of_tomorrow_title: "Museum of Tomorrow",
+    lm_museum_of_tomorrow_text: "Vědecké muzeum na starém molu, otevřené roku 2015, s dlouhou bílou střechou z pohyblivých lamel. Ptá se, jak by mohlo vypadat příštích padesát let.",
+    lm_praca_maua_title: "Praça Mauá",
+    lm_praca_maua_text: "Náměstí starého přístavu, které se proměnilo v širokou promenádu u vody. Nábřežní bulvár lemují lodě, muzea a obří nástěnná malba.",
+    lm_national_library_title: "National Library",
+    lm_national_library_text: "Největší knihovna Latinské Ameriky v paláci se sloupy na Cinelândii. Její sbírka začala knihami, které přes oceán přivezl královský dvůr.",
+    lm_paco_imperial_title: "Paço Imperial",
+    lm_paco_imperial_text: "Prostý bílý koloniální palác na náměstí Praça XV, kde kdysi úřadovali guvernéři, králové i císaři. Dnes je to kulturní centrum.",
+    lm_flamengo_park_title: "Flamengo Park",
+    lm_flamengo_park_text: "Přímořský park na zemi získané ze zálivu, s trávníky, palmami a dlouhou cyklostezkou. V neděli se nábřežní silnice zavře a stane se hřištěm.",
+    lm_gloria_church_title: "Glória Church",
+    lm_gloria_church_text: "Malý bílý osmiboký kostel na zeleném pahorku nad zálivem z osmnáctého století. Stěny uvnitř pokrývají modrobílé kachlíky.",
+    lm_catete_palace_title: "Catete Palace",
+    lm_catete_palace_text: "Palác z růžového kamene, do roku 1960 sídlo prezidentů. Za ním je tichá zahrada s jezírky a starými stromy, otevřená všem.",
+    lm_botafogo_cove_title: "Botafogo Cove",
+    lm_botafogo_cove_text: "Klidná kulatá zátoka plná plachetnic, za kterou se hned zvedá Cukrová homole. Jeden z nejfotografovanějších pohledů na město.",
+    lm_urca_wall_title: "Urca Seawall",
+    lm_urca_wall_text: "Nízká zídka podél zálivu v klidné čtvrti Urca. Při západu slunce na ní lidé sedí s pitím a dívají se, jak se vracejí lodě.",
+    lm_lagoa_title: "Rodrigo de Freitas Lagoon",
+    lm_lagoa_text: "Velká slaná laguna obehnaná sedmikilometrovou stezkou, nad kterou se tyčí Corcovado. O vodu se dělí šlapadla a veslařské posádky.",
+    lm_botanical_garden_title: "Botanical Garden",
+    lm_botanical_garden_text: "Zahrada založená princem regentem roku 1808, proslulá alejí královských palem. V jezírcích plují obří lekníny.",
+    lm_parque_lage_title: "Parque Lage",
+    lm_parque_lage_text: "Vila s bazénem na vnitřním nádvoří na úpatí lesa, dnes škola umění. Do zahrady chodí opice a tukani.",
+    lm_dona_marta_lookout_title: "Dona Marta Lookout",
+    lm_dona_marta_lookout_text: "Vyhlídka v půli cesty na Corcovado, pod níž leží celé Botafogo a Cukrová homole. Pod ní stoupá svahem barevná čtvrť Santa Marta.",
+    lm_arpoador_title: "Arpoador",
+    lm_arpoador_text: "Skalnatý mys mezi Copacabanou a Ipanemou. Lidé večer vylezou na skálu a tleskají, když slunce zapadne do moře.",
+    lm_sambadrome_title: "Sambadrome",
+    lm_sambadrome_text: "Dlouhá přehlídková třída mezi betonovými tribunami, postavená pro karneval roku 1984. Na jejím konci stojí bílý oblouk nad náměstím průvodu.",
+    mg_futevolei: "Futevôlei",
+    mg_pipa: "Souboj draků",
+    futevoleiRules1: "Plážový nohejbal bez rukou: táhni prstem nahoru od svého hráče a miř do soupeřovy poloviny.",
+    futevoleiRules2: "Kdo míč vrátí, zůstane stát, kde ho zpracoval, a pískem se vrací pomalu. Miř daleko od soupeře.",
+    futevoleiRules3: "Každý úder dlouhé výměny oba unaví a podání z písku je méně přesné. Hraje se do 12 s rozdílem dvou.",
+    futevoleiScore: "Ty {player} : {ai} soupeř",
+    futevoleiServe: "Podání",
+    pipaRules1: "Drž prst a drak stoupá, posunem prstu ho řídíš. Pusť a drak klesá, ruka si odpočine.",
+    pipaRules2: "Přejeď svou šňůrou přes soupeřovu a zatáhni: silnější tah vyhrává, výš letící drak má výhodu.",
+    pipaRules3: "Když se šňůra prodře, drak odletí. Dvě přeříznutí vyhrávají souboj.",
+    pipaRound: "Kolo {n}",
+    pipaScore: "Kola {player} : {ai}",
+    pipaCut: "Přeřízl jsi šňůru!",
+    pipaLost: "Tvůj drak odletěl",
+    pipaDraw: "Čas vypršel, nikdo nepřeřízl",
   },
   "en": {
     appTitle: "Metropole",
@@ -3967,6 +4163,104 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_kowloon_park_text: "A green island between the busy streets of Tsim Sha Tsui, with pools, gardens and an old barracks. Flamingos wade in its pond.",
     lm_ladies_market_title: "Ladies' Market",
     lm_ladies_market_text: "A kilometre of street stalls in Mong Kok selling clothes, bags, toys and trinkets. Bargaining is part of the fun.",
+    mg_botao: "Button football",
+    botaoRules1: "Press one of your buttons and drag the way you want to flick it: the direction aims, the length sets the power.",
+    botaoRules2: "Knock the little ball into the goal at the top and guard the one at the bottom. You take turns, one flick each.",
+    botaoRules3: "First to three goals wins. After a goal both teams line up again and the side that conceded kicks off.",
+    botaoGoal: "Goal!",
+    botaoScore: "{player} : {ai}",
+    botaoFlicks: "Flicks {n}/{total}",
+    mg_mahjong: "Mahjong",
+    mahjongRules1: "Everyone holds 13 tiles. On your turn you draw from the wall and discard one; tap a tile twice or swipe it up to discard.",
+    mahjongRules2: "Win with four sets and a pair: runs of three in one suit (chow), three alike (pung) or four (kong). Seven pairs win too. You may claim another player's discard to finish a set or win.",
+    mahjongRules3: "Fan for the hand: self-drawn, concealed, all pungs, one suit, dragon and wind pungs. A big hand earns three stars.",
+    mahjongOpp: "Player {n}",
+    mahjongTiles: "{n} tiles",
+    mahjongWall: "{n} in the wall",
+    mahjongYourTurn: "Your turn: discard a tile",
+    mahjongClaim: "Claim the discard?",
+    mahjongWaitNpc: "The others are playing",
+    mahjongDiscardBtn: "Discard",
+    mahjongWin: "Mahjong!",
+    mahjongKong: "Kong",
+    mahjongPung: "Pung",
+    mahjongChow: "Chow",
+    mahjongPass: "Pass",
+    mahjongFan: "{n} fan",
+    mahjongSelf: "Self-drawn",
+    mahjongRon: "On a discard",
+    mahjongWallOut: "The wall ran out",
+    mg_xiangqi: "Chinese chess",
+    xiangqiRules1: "Xiangqi on the park table: you play red from the bottom and move first; tap a piece to see where it can go.",
+    xiangqiRules2: "The general and advisors stay in the palace, elephants never cross the river, the horse is blocked by a piece beside it, the cannon captures by jumping exactly one piece.",
+    xiangqiRules3: "Checkmate the black general. The two generals may never face each other on an open file. A side with no legal move loses.",
+    xiangqiCheck: "Check!",
+    xiangqiMaterial: "Material {player} : {ai}",
+    lm_corcovado_summit_title: "Corcovado",
+    lm_corcovado_summit_text: "A granite peak 710 metres above the city, crowned by a statue with open arms. From the terrace at the end of the forest road you see the bay, the lagoon and every beach at once.",
+    lm_sugarloaf_title: "Sugarloaf Mountain",
+    lm_sugarloaf_text: "A bare rock cone at the mouth of Guanabara Bay. Cable cars leave from the little square at Praia Vermelha and swing up in two stages to the top.",
+    lm_copacabana_beach_title: "Copacabana Beach",
+    lm_copacabana_beach_text: "Four kilometres of sand in a perfect curve between Leme and the old fort. Along it runs the promenade with its wavy black-and-white paving.",
+    lm_ipanema_beach_title: "Ipanema Beach",
+    lm_ipanema_beach_text: "A long beach facing the open Atlantic, with the twin peaks of Dois Irmãos at its far end. The numbered lifeguard posts double as meeting points.",
+    lm_copacabana_fort_title: "Copacabana Fort",
+    lm_copacabana_fort_text: "A coastal fort from 1914 on the rocky point at the end of Copacabana. Its armoured cupola once guarded the entrance to the bay.",
+    lm_lapa_arches_title: "Lapa Arches",
+    lm_lapa_arches_text: "A white colonial aqueduct of forty-two arches, finished in 1750. Today the little yellow tram to Santa Teresa rattles across the top.",
+    lm_santa_teresa_title: "Santa Teresa",
+    lm_santa_teresa_text: "A hilltop quarter of old mansions, steep cobbled lanes and artists' studios. The narrow streets wind up from Lapa with views over the bay.",
+    lm_municipal_theatre_title: "Municipal Theatre",
+    lm_municipal_theatre_text: "An opera house of 1909 with a green dome and gilded eagles, modelled on the Paris Opera. It stands on Cinelândia square in the heart of the old centre.",
+    lm_metropolitan_cathedral_title: "Metropolitan Cathedral",
+    lm_metropolitan_cathedral_text: "A concrete cone 75 metres tall, finished in 1979. Four stained-glass ribbons run from the floor to the cross-shaped skylight at the top.",
+    lm_candelaria_church_title: "Candelária Church",
+    lm_candelaria_church_text: "A grand baroque church whose dome rises over the business district. Legend says it was built by sailors saved from a storm at sea.",
+    lm_museum_of_tomorrow_title: "Museum of Tomorrow",
+    lm_museum_of_tomorrow_text: "A science museum on the old pier, opened in 2015, with a long white roof of moving fins. It asks what the next fifty years could look like.",
+    lm_praca_maua_title: "Praça Mauá",
+    lm_praca_maua_text: "The square of the old port, reborn as a wide promenade by the water. Ships, museums and a giant mural line the waterfront boulevard.",
+    lm_national_library_title: "National Library",
+    lm_national_library_text: "The largest library in Latin America, in a palace of columns on Cinelândia. Its collection began with books brought across the ocean by the royal court.",
+    lm_paco_imperial_title: "Paço Imperial",
+    lm_paco_imperial_text: "A plain white colonial palace on Praça XV where governors, kings and emperors once held court. Today it is a cultural centre.",
+    lm_flamengo_park_title: "Flamengo Park",
+    lm_flamengo_park_text: "A seaside park built on land won from the bay, with lawns, palms and a long cycle path. On Sundays the shore road closes and becomes a playground.",
+    lm_gloria_church_title: "Glória Church",
+    lm_gloria_church_text: "A small white octagonal church on a green hill above the bay, from the eighteenth century. Blue-and-white tiles cover its walls inside.",
+    lm_catete_palace_title: "Catete Palace",
+    lm_catete_palace_text: "A pink-stone palace that was the seat of the presidents until 1960. Behind it a quiet garden with ponds and old trees is open to everyone.",
+    lm_botafogo_cove_title: "Botafogo Cove",
+    lm_botafogo_cove_text: "A calm round bay full of sailing boats, with Sugarloaf rising right behind it. One of the most photographed views of the city.",
+    lm_urca_wall_title: "Urca Seawall",
+    lm_urca_wall_text: "A low wall along the bay in the quiet quarter of Urca. At sunset people sit on it with a drink and watch the boats come home.",
+    lm_lagoa_title: "Rodrigo de Freitas Lagoon",
+    lm_lagoa_text: "A large saltwater lagoon ringed by a seven-kilometre path, with Corcovado towering above. Pedal boats and rowing crews share the water.",
+    lm_botanical_garden_title: "Botanical Garden",
+    lm_botanical_garden_text: "A garden founded by a prince regent in 1808, famous for its avenue of royal palms. Giant water lilies float in its ponds.",
+    lm_parque_lage_title: "Parque Lage",
+    lm_parque_lage_text: "A mansion with an inner courtyard pool at the foot of the forest, now an art school. Monkeys and toucans visit the garden.",
+    lm_dona_marta_lookout_title: "Dona Marta Lookout",
+    lm_dona_marta_lookout_text: "A lookout halfway up Corcovado, with the whole of Botafogo and Sugarloaf below. Below it climbs the colourful hillside community of Santa Marta.",
+    lm_arpoador_title: "Arpoador",
+    lm_arpoador_text: "A rocky point between Copacabana and Ipanema. People climb the rock in the evening and applaud when the sun sinks into the sea.",
+    lm_sambadrome_title: "Sambadrome",
+    lm_sambadrome_text: "A long parade avenue between concrete stands, built for the carnival in 1984. At its end stands a white arch over the square of the parade.",
+    mg_futevolei: "Futevôlei",
+    mg_pipa: "Kite duel",
+    futevoleiRules1: "Beach footvolley without hands: swipe up from your player to aim into the rival's half.",
+    futevoleiRules2: "Whoever returns the ball stays where they played it and walks back slowly through the sand. Aim far from the rival.",
+    futevoleiRules3: "Every hit of a long rally tires you both, and a serve from the sand is less accurate. First to 12, two clear.",
+    futevoleiScore: "You {player} : {ai} Rival",
+    futevoleiServe: "Serve",
+    pipaRules1: "Touch and hold to pull your kite up, move your finger to steer it. Let go and it sinks while your arm rests.",
+    pipaRules2: "Cross your line over the rival's and pull: the stronger pull wins, the higher kite gets a bonus.",
+    pipaRules3: "When a line wears through, that kite drifts away. Two cuts win the duel.",
+    pipaRound: "Round {n}",
+    pipaScore: "Rounds {player} : {ai}",
+    pipaCut: "You cut the line!",
+    pipaLost: "Your kite drifted away",
+    pipaDraw: "Time's up, no cut",
   },
 };
 

@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Ray right after the player beat him at xiangqi on a stone table in Kowloon Park, with egg tarts going cold between moves.
+id: ray_minigame_win_hk1
+character: ray
+context: minigame_win
+city: hongkong
+beats:
+  - npc:
+      en: "Checkmate. On my own table. The old men on the next bench saw it. They will tell the pigeons, and the pigeons talk."
+      cs: "Mat. Na mém vlastním stole. Viděli to staříci z vedlejší lavičky. Řeknou to holubům a holubi to roznesou."
+    replies:
+      flirt:
+        en: "I'll tell them you let me win."
+        cs: "Řeknu jim, že jsi mě nechal vyhrát."
+      joke:
+        en: "Should I bribe the pigeons?"
+        cs: "Mám ty holuby podplatit?"
+      dry:
+        en: "Your general had nowhere to go."
+        cs: "Tvůj generál neměl kam uhnout."
+    reactions:
+      flirt:
+        en: "Kind. A lie, but kind. Nobody here will believe it."
+        cs: "Milé. Lež, ale milá. Tady tomu stejně nikdo neuvěří."
+      joke:
+        en: "With what? They only take egg tart crumbs. And we ate everything."
+        cs: "Čím? Berou jen drobky z vaječných koláčků. A my jsme snědli všechno."
+      dry:
+        en: "Nowhere. Stuck in his little palace. Like me in rush hour on Nathan Road."
+        cs: "Nikam. Zavřený ve svém malém paláci. Jako já ve špičce na Nathan Road."
+  - npc:
+      en: "You crossed the river with that horse early. Bold. In my day we waited. We drank tea. We let the other man get nervous."
+      cs: "Přes řeku s tím koněm hned na začátku. Odvážné. Za mých časů se čekalo. Pil se čaj. Nechali jsme toho druhého znervóznět."
+    replies:
+      flirt:
+        en: "Waiting is overrated. Sometimes you just go."
+        cs: "Čekání se přeceňuje. Někdy se prostě vyrazí."
+      joke:
+        en: "I didn't know there was a river. I just moved the horse."
+        cs: "Jaká řeka? Kůň prostě šel dopředu."
+      dry:
+        en: "The horse was free. I took the space."
+        cs: "Kůň měl volno. Využití prostoru."
+    reactions:
+      flirt:
+        en: "Just go. That's how young people drive too. I have seen your parking."
+        cs: "Prostě vyrazit. Tak mladí i řídí. Viděl jsem, jak parkuješ."
+      joke:
+        en: "Ha! The river in the middle of the board. You drove right over it. No bridge, no ferry."
+        cs: "Cha! Ta řeka uprostřed desky. Rovnou přes ni. Bez mostu, bez trajektu."
+      dry:
+        en: "Space. Yes. Every good cab driver knows a gap when he sees one."
+        cs: "Prostor. Ano. Každý dobrý taxikář pozná mezeru, když ji vidí."
+  - npc:
+      en: "My theory: xiangqi is like the Cross-Harbour Tunnel. Everybody wants to go through the middle. The smart one goes around."
+      cs: "Moje teorie: šachy siang-čchi jsou jako tunel pod přístavem. Všichni se chtějí dostat prostředkem. Chytrý to vezme okolo."
+    replies:
+      flirt:
+        en: "Then I'll take the long way. With you driving."
+        cs: "Tak to vezmu oklikou. Když budeš řídit ty."
+      joke:
+        en: "So the meter keeps running. Clever."
+        cs: "Takže taxametr běží dál. Chytré."
+      dry:
+        en: "I went through the middle. It worked."
+        cs: "Prostředkem. A fungovalo to."
+    reactions:
+      flirt:
+        en: "The long way costs extra. For you, half price. Don't tell my wife."
+        cs: "Oklika stojí víc. Pro tebe za půl. Neříkej to mé ženě."
+      joke:
+        en: "You see? You understand the philosophy. Thirty years it took me."
+        cs: "Vidíš? Chápeš tu filozofii. Mně to trvalo třicet let."
+      dry:
+        en: "Today it worked. Tomorrow, traffic. Always traffic."
+        cs: "Dneska to fungovalo. Zítra bude zácpa. Vždycky je zácpa."
+  - npc:
+      en: "Rematch next week. Same table, same time. You bring the egg tarts. The loser always brings the tarts, that's the rule."
+      cs: "Odveta příští týden. Stejný stůl, stejný čas. Vaječné koláčky neseš ty. Poražený nosí koláčky, takové je pravidlo."
+    replies:
+      flirt:
+        en: "I won. Shouldn't you bring them?"
+        cs: "Výhra je moje. Neměl bys je nést ty?"
+      joke:
+        en: "I'll bring six. Two for the pigeons."
+        cs: "Přinesu šest. Dva pro holuby."
+      dry:
+        en: "Fine. Warm ones, from the bakery by the gate."
+        cs: "Dobře. Teplé, z pekárny u brány."
+    reactions:
+      flirt:
+        en: "Hm. You listen too well. Fine. I bring the tarts. You bring the milk tea."
+        cs: "Hm. Posloucháš moc pozorně. Dobře. Koláčky přinesu já. Ty přineseš mléčný čaj."
+      joke:
+        en: "Two for the pigeons. Then they'll be on my side. Good strategy."
+        cs: "Dva pro holuby. Pak budou na mojí straně. Dobrá strategie."
+      dry:
+        en: "Warm. The crust must still flake. Otherwise it is just a sad custard."
+        cs: "Teplé. Těsto se musí ještě drolit. Jinak je to jen smutný krém."
+  - npc:
+      en: "Now I go back to the cab. It's parked on a yellow line and the red paint attracts attention. Good game, my friend."
+      cs: "A teď zpátky k taxíku. Stojí na žluté čáře a ta červená barva přitahuje pozornost. Dobrá hra, příteli."
+    replies:
+      flirt:
+        en: "Thanks for losing so gracefully."
+        cs: "Díky, že umíš tak hezky prohrávat."
+      joke:
+        en: "Tell the pigeons I said hi."
+        cs: "Pozdravuj ode mě holuby."
+      dry:
+        en: "Good game. Next week."
+        cs: "Dobrá hra. Příští týden."
+    reactions:
+      flirt:
+        en: "Gracefully. At my age you learn. Slowly. Goodbye."
+        cs: "Hezky. V mém věku se to člověk naučí. Pomalu. Na shledanou."
+      joke:
+        en: "They already know. Everyone in the park knows. Goodbye."
+        cs: "Už to vědí. Celý park to ví. Na shledanou."
+      dry:
+        en: "Next week. Same table. Don't be late, the shade moves."
+        cs: "Příští týden. Stejný stůl. Nepřijď pozdě, stín se posouvá."
