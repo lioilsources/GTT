@@ -10,6 +10,7 @@ enum CityId {
   moscow('moscow', "Moskva"),
   istanbul('istanbul', "Istanbul"),
   rio('rio', "Rio de Janeiro"),
+  hongkong('hongkong', "Hong Kong"),
   ;
 
   const CityId(this.id, this.name);

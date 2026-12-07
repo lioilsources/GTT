@@ -86,9 +86,9 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | | todo |
+| 1 balíček | #529 | čeká na Ol1na |
 | 2 klienti | | todo |
-| 3 styl H | | todo |
+| 3 styl H | #529 (paleta v1) | wip |
 | 4 grafika | | todo |
 | 5 auta | | todo |
 | 6 minihry | #516 #525 #526 #531 (Dračí lodě); #518 #532 #533 #534 #539 (Mahjong, xiangqi) | wip: všechny tři hry v obou klientech, spoty čekají na balíček |
