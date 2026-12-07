@@ -40,8 +40,11 @@ import { DurakRules } from '../minigames/durak/rules';
 import { OkeyRules } from '../minigames/okey/rules';
 import { DarumaRules } from '../minigames/daruma/rules';
 import { KendamaRules } from '../minigames/kendama/rules';
+import { DragonboatRules } from '../minigames/dragonboat/rules';
 import { ShogiRules } from '../minigames/shogi/rules';
 import { BotaoRules } from '../minigames/botao/rules';
+import { MahjongRules } from '../minigames/mahjong/rules';
+import { XiangqiRules } from '../minigames/xiangqi/rules';
 import { RouteRules } from '../drive/gps';
 import { FeedRules } from '../phone/feed';
 import { PassportRules } from '../passport/rules';
@@ -132,8 +135,11 @@ export const rulesModules: Record<string, () => AnyRules> = {
   okey: () => new OkeyRules() as unknown as AnyRules,
   daruma: () => new DarumaRules() as unknown as AnyRules,
   kendama: () => new KendamaRules() as unknown as AnyRules,
+  dragonboat: () => new DragonboatRules() as unknown as AnyRules,
   shogi: () => new ShogiRules() as unknown as AnyRules,
   botao: () => new BotaoRules() as unknown as AnyRules,
+  mahjong: () => new MahjongRules() as unknown as AnyRules,
+  xiangqi: () => new XiangqiRules() as unknown as AnyRules,
   passport: () => new PassportRules() as unknown as AnyRules,
   dialogue: () => new DialogueRules() as unknown as AnyRules,
   cars: () => new CarsRules() as unknown as AnyRules,
