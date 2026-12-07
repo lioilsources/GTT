@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules busks on the harbour promenade by the Clock Tower in Tsim Sha Tsui at night, the skyline lit up across Victoria Harbour and a junk boat with red sails drifting past.
+id: jules_street_hk1
+character: jules
+context: street
+city: hongkong
+beats:
+  - npc:
+      en: "Hey, perfect timing! I just finished a song and nobody clapped. The harbour ferry horn drowned out the last chord. Clap now, it still counts."
+      cs: "Ahoj, přesně včas! Zrovna jsem dohrál písničku a nikdo nezatleskal. Poslední akord přehlušila siréna trajektu. Zatleskej teď, ještě se to počítá."
+    replies:
+      flirt:
+        en: "I'll clap twice. Once for the song, once for you."
+        cs: "Zatleskám dvakrát. Jednou za písničku, jednou za tebe."
+      joke:
+        en: "Maybe the ferry was clapping. Ferry style."
+        cs: "Třeba to tleskal trajekt. Po trajektovsku."
+      dry:
+        en: "Clapping. There."
+        cs: "Tleskám. Hotovo."
+    reactions:
+      flirt:
+        en: "Twice! That doubles my audience numbers tonight."
+        cs: "Dvakrát! Tím se mi dneska zdvojnásobilo publikum."
+      joke:
+        en: "Ha! Very loud fan. Terrible rhythm."
+        cs: "Cha! Hodně hlasitý fanoušek. Hrozný rytmus."
+      dry:
+        en: "Short, clear, honest. Best review I've had all week."
+        cs: "Krátké, jasné, upřímné. Nejlepší recenze za celý týden."
+  - npc:
+      en: "Look at that skyline across the water. Every building blinking. I try to play in time with the lights. They're faster than me."
+      cs: "Podívej na ty mrakodrapy za vodou. Každá budova bliká. Snažím se hrát do rytmu se světly. Jsou rychlejší než já."
+    replies:
+      flirt:
+        en: "The view's nice. The musician too."
+        cs: "Výhled je hezký. Muzikant taky."
+      joke:
+        en: "The skyline is your light show. Free of charge."
+        cs: "Mrakodrapy jsou tvoje světelná show. Zdarma."
+      dry:
+        en: "Then slow down. Let them follow you."
+        cs: "Tak zpomal. Ať se přizpůsobí ony tobě."
+    reactions:
+      flirt:
+        en: "The musician blushes. Luckily it's dark."
+        cs: "Muzikant se červená. Naštěstí je tma."
+      joke:
+        en: "Biggest stage in the city. Smallest budget."
+        cs: "Největší pódium ve městě. Nejmenší rozpočet."
+      dry:
+        en: "Good advice. The buildings won't listen, but good advice."
+        cs: "Dobrá rada. Budovy neposlechnou, ale dobrá rada."
+  - npc:
+      en: "I'm living on fishballs on a skewer tonight. Curry sauce. The cart by the Clock Tower gives me an extra one if I play his favourite song."
+      cs: "Dneska večer žiju z rybích kuliček na špejli. S kari omáčkou. Stánek u Hodinové věže mi přidá jednu navíc, když zahraju jeho oblíbenou písničku."
+    replies:
+      flirt:
+        en: "Play my favourite and I'll buy you a whole skewer."
+        cs: "Zahraj moji oblíbenou a koupím ti celou špejli."
+      joke:
+        en: "So you get paid in fishballs. Good deal."
+        cs: "Takže tě platí v rybích kuličkách. Dobrý obchod."
+      dry:
+        en: "Which song is it?"
+        cs: "Která písnička to je?"
+    reactions:
+      flirt:
+        en: "A whole skewer? That's my best contract ever. Hum it for me."
+        cs: "Celou špejli? To je moje nejlepší smlouva vůbec. Zabroukej mi ji."
+      joke:
+        en: "Better than tips. Fishballs don't roll into the harbour. Usually."
+        cs: "Lepší než drobné. Kuličky se do přístavu nekutálejí. Většinou."
+      dry:
+        en: "An old love song. He sings along. Badly. With his eyes closed."
+        cs: "Stará zamilovaná. Zpívá s tím. Falešně. Se zavřenýma očima."
+  - npc:
+      en: "Oh, look! A junk boat with red sails, right in front of the lights. If I had a camera... I'll write a song instead. Something slow, like the boat."
+      cs: "Á, koukej! Džunka s rudými plachtami, přímo před těmi světly. Kdybych měl foťák... Napíšu radši písničku. Něco pomalého, jako ta loď."
+    replies:
+      flirt:
+        en: "Put me in the song. Second verse is fine."
+        cs: "Dej mě do té písničky. Klidně do druhé sloky."
+      joke:
+        en: "Rhyme 'sails' with 'fishball tales'."
+        cs: "Zrýmuj „plachty“ s „kuliček prachy“."
+      dry:
+        en: "It's beautiful. Slow is good."
+        cs: "Je to nádhera. Pomalé je dobré."
+    reactions:
+      flirt:
+        en: "Second verse? You're getting the chorus. Don't argue."
+        cs: "Do druhé sloky? Dostaneš refrén. Nehádej se."
+      joke:
+        en: "That rhyme is a crime. I love it. It's in."
+        cs: "Ten rým je zločin. Zbožňuju ho. Bere se."
+      dry:
+        en: "Slow is good. My fingers agree. They're tired."
+        cs: "Pomalé je dobré. Prsty souhlasí. Jsou unavené."
+  - npc:
+      en: "Last ferry back to Central soon. I'm taking it, guitar on my knees, harbour on both sides. Thanks for stopping. Come by again, I'm here most nights."
+      cs: "Za chvíli jede poslední trajekt do Centralu. Pojedu jím, kytaru na kolenou, přístav z obou stran. Díky za společnost. Stav se zas, jsem tu skoro každý večer."
+    replies:
+      flirt:
+        en: "Save me a seat on the ferry next time."
+        cs: "Příště mi na trajektu podrž místo."
+      joke:
+        en: "Play for the passengers. Fishball money."
+        cs: "Zahraj cestujícím. Na kuličky."
+      dry:
+        en: "Safe trip. Bye."
+        cs: "Šťastnou cestu. Ahoj."
+    reactions:
+      flirt:
+        en: "Window seat. Best view in the city. See you!"
+        cs: "U okna. Nejlepší výhled ve městě. Uvidíme se!"
+      joke:
+        en: "Good idea. Seven minutes, one song, maybe two skewers. Bye!"
+        cs: "Dobrý nápad. Sedm minut, jedna písnička, možná dvě špejle. Ahoj!"
+      dry:
+        en: "Thanks. Mind the steps by the pier. Bye!"
+        cs: "Díky. U mola pozor na schody. Ahoj!"

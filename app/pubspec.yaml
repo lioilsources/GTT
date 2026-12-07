@@ -94,8 +94,14 @@ dependencies:
     path: ../packages/mg_daruma
   mg_kendama:
     path: ../packages/mg_kendama
+  mg_dragonboat:
+    path: ../packages/mg_dragonboat
   mg_shogi:
     path: ../packages/mg_shogi
+  mg_mahjong:
+    path: ../packages/mg_mahjong
+  mg_xiangqi:
+    path: ../packages/mg_xiangqi
   mg_kulecnik:
     path: ../packages/mg_kulecnik
   mg_bowling:

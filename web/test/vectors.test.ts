@@ -25,7 +25,8 @@ describe('P0 vectors', () => {
           const states = replay!(c);
           c.steps.forEach((s, i) => expect(canonical(states[i]), `step ${i}`).toBe(canonical(s.state)));
           if (v.module in rulesModules) expect(canonical(replayResult(v.module, c) ?? null), 'result').toBe(canonical(c.result));
-        });
+          // Search AIs (xiangqi level 5, depth 3) replay for seconds on a slow CI runner.
+        }, 60000);
       }
     });
   }
