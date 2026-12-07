@@ -39,7 +39,7 @@ Stav k 2026-12-07 03:29.
 | M7 | 5 / 27 | 22 | 0 | 0 | 2 / 8 |
 | M8 | 16 / 24 | 8 | 0 | 0 | 5 / 7 |
 | M9 | 3 / 35 | 32 | 0 | 0 | 2 / 15 |
-| M10 | 0 / 34 | 2 | 5 | 32 | 0 / 15 |
+| M10 | 1 / 34 | 6 | 12 | 27 | 1 / 15 |
 | M11 | 0 / 31 | 2 | 5 | 29 | 0 / 14 |
 
 ## Čeká na Ol1na
@@ -179,6 +179,7 @@ Stav k 2026-12-07 03:29.
 | L-D12 výkon v čase: 50 → 10 fps po pár minutách (stopy pneumatik), rozpis snímku, přepínače výkonu, CPU položky kvality (F-115, F-114 v2; iPad 6. gen.) | 38.2 h | PR #508 (spec diag v2, quality v2, tuning, i18n), #509 (F: oprava paintSkids + nearestNodeZ, rozpis snímku, sekce Výkon, přepínače, CPU položky a pojistka Q0!), tento PR (parita F-115 flutter done, F-114 spec v2); příčina: stopy pneumatik v uvolněných chunkách hledaly výšku přes graph.nearest 400 m per bod; headless soak NYC kreslení 2D 1 ms → 236 ms v t≈290 s, po opravě 1,2 ms; test app/test/skids_perf_test.dart bez opravy 644 ms, s opravou projde; frame_cost_bench E-jádra M2 snímky 100 ms update Q2 41 ms / Q0 4,4 ms; W: PR #511 (W upřesnění diag.md v2), #512 (rozpis snímku po částech, kroky, těla planck.js, zátěž rádia z AudioWorkletu, FPS overlay, Ladění → Výkon s Kopírovat a přepínači, metropole:perf_off, ?perf_off=; web/test/perfDiag.test.ts; headless NYC ?debug bez chyb), parita F-115 obě done; na Ol1novi: iPad z TestFlightu 15 min (L-D12) |
 | M11-S6 hongkongské skity a pas | 1.9 h | PR #520: 20 skitů city: hongkong (ulice, bar, obchod, minihry, nehoda, majitel auta), {en, cs}, místní příchuť jen místa, jídlo, doprava; web dialogue 8/8, flutter npc_dialogue 10/10; pas obecný, 25 pohlednic s balíčkem (M11-S1) a grafikou (M11-S3); texty jsou DRAFT k přečtení |
 | M10-S6 skity Ria a pas | 1.7 h | 20 skitů city: rio (ulice, bar, obchod, minihry futevôlei, botão a pipa, nehoda, majitel auta), {en, cs}, místní příchuť jen místa, jídlo, pláž, doprava, favely s respektem; web dialogue 8/8, flutter npc_dialogue 10/10; texty jsou DRAFT k přečtení; pas čeká na 25 pohlednic Ria (grafika M10-S3) |
+| M10-S1 balíček Rio: oblast X1, 25 památek, spoty, terén a příroda, tunely, validate | 1.2 h | balíček pack-rio-de9a6b4b9541 (8,8 MB, 9 865 uzlů, 40 722 hmot, 918 chunků, 49 spotů, tramvaj Santa Teresy, 7 tras trajektů), citypack validate rio projde; water_labels pro Atlantik, grade_passes 20 000 (0 schodů místo 179), fit conformu bez vlásenek (docs/citypack.md „Rio v číslech“); tolerance validate jen pro Rio; na Ol1novi: rozsah X1, terén kopců |
 
 ## Tempo
 
@@ -192,14 +193,14 @@ Body dodaných položek (hotovo, čeká na Ol1na, ověřeno) podle dne dokončen
 | 2026-12-04 | 65 |
 | 2026-12-05 | 4 |
 | 2026-12-06 | 0 |
-| 2026-12-07 | 4 |
+| 2026-12-07 | 9 |
 
-Průměr za posledních 7 dní: **16.6 bodu/den**.
+Průměr za posledních 7 dní: **17.3 bodu/den**.
 
 ## Odhad dokončení
 
-Aktuální milník **M10**: zbývá 32 bodů (bez položek čekajících na Ol1na).
-Při nejrychlejším třídenním okně (79.3 b/den) **2026-12-07**, při nejpomalejším (2.7 b/den) **2026-12-19**.
+Aktuální milník **M10**: zbývá 27 bodů (bez položek čekajících na Ol1na).
+Při nejrychlejším třídenním okně (79.3 b/den) **2026-12-07**, při nejpomalejším (4.3 b/den) **2026-12-13**.
 Měřeno na krátké historii; rozmezí se zpřesní s každým dalším dnem.
 
 ## Obsah
@@ -207,9 +208,9 @@ Měřeno na krátké historii; rozmezí se zpřesní s každým dalším dnem.
 | Co | Stav | Cíl |
 |---|---|---|
 | Minihry | 48 | 100 |
-| Města (s balíčkem) | 5 | 10 |
+| Města (s balíčkem) | 6 | 10 |
 | Auta | 53 | 200 |
-| Památky | 137 | 25–40 na město |
+| Památky | 162 | 25–40 na město |
 | Skity | 150 | 392 |
 | Testy | 2936 / 2936 prochází (2026-12-06T04:56) | vše prochází |
 | FPS iphone_12_mini | aplikace —, web — (neměřeno) | 60 |
