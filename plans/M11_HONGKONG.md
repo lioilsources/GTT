@@ -91,7 +91,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 3 styl H | | todo |
 | 4 grafika | | todo |
 | 5 auta | | todo |
-| 6 minihry | | todo |
+| 6 minihry | #516 #525 #526 #531 (Dračí lodě) | wip: Dračí lodě v obou klientech, spot čeká na balíček |
 | 7 skity | | todo |
 | 8 rádio | | todo |
 | 9 Spolu | | todo |
