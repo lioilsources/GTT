@@ -170,6 +170,8 @@ flutter:
     - assets/shared/packs/moscow/chunks/
     - assets/shared/packs/istanbul/
     - assets/shared/packs/istanbul/chunks/
+    - assets/shared/packs/rio/
+    - assets/shared/packs/rio/chunks/
     - assets/shared/packs/hongkong/
     - assets/shared/packs/hongkong/chunks/
     # Generated art (specs/art.md); asset dirs are not recursive, one line per folder.
@@ -180,6 +182,7 @@ flutter:
     - assets/shared/assets/npc/tokyo/
     - assets/shared/assets/npc/moscow/
     - assets/shared/assets/npc/istanbul/
+    - assets/shared/assets/npc/rio/
     - assets/shared/assets/npc/hongkong/
     - assets/shared/assets/postcards/nyc/
     - assets/shared/assets/postcards/prague/
@@ -187,12 +190,14 @@ flutter:
     - assets/shared/assets/postcards/moscow/
     - assets/shared/assets/postcards/istanbul/
     - assets/shared/assets/postcards/hongkong/
+    - assets/shared/assets/postcards/rio/
     # Surface detail maps (specs/style.md v3): only surface/, not the colour sources of the city.
     - assets/shared/assets/cities/nyc/surface/
     - assets/shared/assets/cities/prague/surface/
     - assets/shared/assets/cities/tokyo/surface/
     - assets/shared/assets/cities/moscow/surface/
     - assets/shared/assets/cities/istanbul/surface/
+    - assets/shared/assets/cities/rio/surface/
     - assets/shared/assets/cities/hongkong/surface/
     - assets/shared/assets/souvenirs/
     - assets/shared/assets/garage/decals/
@@ -268,5 +273,8 @@ flutter:
     - assets/shared/assets/cars/taxi_kumo/
     - assets/shared/assets/cars/van_kotori/
     - assets/shared/assets/cars/micro_suzume/
+    - assets/shared/assets/cars/mini_tatu/
+    - assets/shared/assets/cars/van_jangada/
+    - assets/shared/assets/cars/spec_mototaxi/
     - assets/shared/assets/cars/taxi_hk_red/
     - assets/shared/assets/cars/van_hk_minibus/
