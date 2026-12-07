@@ -80,6 +80,15 @@ s omezující licencí (Illustrious-XL).
 | `photos/istanbul/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | seedy 931–932 (`tools/art/make_istanbul1.py photos`), výběr a ploché přebarvení malých aut a cedulky na trajektu, ořez 1080×1350, 256 barev |
 | `souvenirs/souvenir_{bazaar_lamps,arasta,kadikoy}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | seedy 941–942 (`tools/art/make_istanbul1.py souvenirs`), alfa přes BiRefNet, ořez 512² (`tools/art/post_istanbul.py`) |
 
+## Rio (styl G, tropický plakát)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `styleboard/rio/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | kontrola stylu G, seedy 11, 12 (`tools/art/make_rio1.py style`), 256 barev |
+| `postcards/rio/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | 7. 12. 2026, várka s1001 a oprava s1011 (`tools/art/make_rio1.py postcards`, `fix1`: nápisy na průčelí, vlajky, znak, sambódromo jako hřiště), výběr a ploché přebarvení zbylých vlajek a stožárů, loga na tramvaji a znaku; socha na Corcovadu převedena na jednobarevnou siluetu bez detailů (X7) (`tools/art/post_rio.py`, `tools/art/rio_pick.json`), ořez 1080×1350, 256 barev |
+| `photos/rio/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | seed 1031 (`tools/art/make_rio1.py photos`), ploché přebarvení malých aut, vlajky a čísla tramvaje, socha jako jednobarevná silueta, ořez 1080×1350, 256 barev |
+| `souvenirs/souvenir_{santa_teresa,ipanema_fair,copacabana}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | seedy 1041–1042 (`tools/art/make_rio1.py souvenirs`), alfa přes BiRefNet, ořez 512² (`tools/art/post_rio.py`) |
+
 ## Hongkong (styl H, neonová noc nad přístavem)
 
 | Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
