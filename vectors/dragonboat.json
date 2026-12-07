@@ -1,0 +1,8626 @@
+{
+ "module": "dragonboat",
+ "specVersion": 1,
+ "$comment": "specs/minigames/dragonboat.md; inputs written out with the timing error the UI measured, rivals move by the state rng; recorded by web (metro vectors record --client web --module dragonboat). Steps after the race ended are cut by the recorder script.",
+ "cases": [
+  {
+   "name": "level 3: all perfect, power stroke every time the crew has strength",
+   "config": {
+    "level": 3,
+    "course": 480,
+    "maxStrokes": 90,
+    "startGapMs": [
+     760,
+     700,
+     640,
+     590,
+     540
+    ],
+    "minGapMs": [
+     560,
+     520,
+     480,
+     440,
+     400
+    ],
+    "speedupEvery": 6,
+    "speedupMs": 20,
+    "perfectMs": 50,
+    "goodMs": 100,
+    "okMs": 150,
+    "perfectGain": 10,
+    "goodGain": 9,
+    "okGain": 7,
+    "missGain": 2,
+    "comboStep": 8,
+    "maxBonus": 3,
+    "maxStamina": 100,
+    "powerCost": 25,
+    "regen": 5,
+    "powerPct": 150,
+    "npcBase": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "npcSkill": [
+     -1,
+     0,
+     1
+    ],
+    "npcJitter": 2,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "powerMult": 2
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 1,
+      "dist": 15,
+      "npc": [
+       6,
+       8,
+       8
+      ],
+      "stamina": 75,
+      "combo": 1,
+      "bestCombo": 1,
+      "score": 200,
+      "perfect": 1,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 1,
+      "over": false,
+      "rng": 2647435461
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 2,
+      "dist": 30,
+      "npc": [
+       14,
+       17,
+       17
+      ],
+      "stamina": 50,
+      "combo": 2,
+      "bestCombo": 2,
+      "score": 400,
+      "perfect": 2,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 2,
+      "over": false,
+      "rng": 745495504
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 3,
+      "dist": 45,
+      "npc": [
+       21,
+       24,
+       27
+      ],
+      "stamina": 25,
+      "combo": 3,
+      "bestCombo": 3,
+      "score": 600,
+      "perfect": 3,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 3,
+      "over": false,
+      "rng": 2005365029
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 4,
+      "dist": 60,
+      "npc": [
+       28,
+       31,
+       37
+      ],
+      "stamina": 0,
+      "combo": 4,
+      "bestCombo": 4,
+      "score": 800,
+      "perfect": 4,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 4,
+      "over": false,
+      "rng": 1495045943
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 5,
+      "dist": 70,
+      "npc": [
+       35,
+       40,
+       47
+      ],
+      "stamina": 5,
+      "combo": 5,
+      "bestCombo": 5,
+      "score": 900,
+      "perfect": 5,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 4,
+      "over": false,
+      "rng": 87470069
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 6,
+      "dist": 80,
+      "npc": [
+       41,
+       48,
+       55
+      ],
+      "stamina": 10,
+      "combo": 6,
+      "bestCombo": 6,
+      "score": 1000,
+      "perfect": 6,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 4,
+      "over": false,
+      "rng": 3323190024
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 7,
+      "dist": 90,
+      "npc": [
+       47,
+       56,
+       65
+      ],
+      "stamina": 15,
+      "combo": 7,
+      "bestCombo": 7,
+      "score": 1100,
+      "perfect": 7,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 4,
+      "over": false,
+      "rng": 2383559219
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 8,
+      "dist": 101,
+      "npc": [
+       55,
+       64,
+       75
+      ],
+      "stamina": 20,
+      "combo": 8,
+      "bestCombo": 8,
+      "score": 1200,
+      "perfect": 8,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 4,
+      "over": false,
+      "rng": 3652395599
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 9,
+      "dist": 112,
+      "npc": [
+       61,
+       72,
+       84
+      ],
+      "stamina": 25,
+      "combo": 9,
+      "bestCombo": 9,
+      "score": 1300,
+      "perfect": 9,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 4,
+      "over": false,
+      "rng": 2440533925
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 10,
+      "dist": 128,
+      "npc": [
+       68,
+       80,
+       92
+      ],
+      "stamina": 0,
+      "combo": 10,
+      "bestCombo": 10,
+      "score": 1500,
+      "perfect": 10,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 5,
+      "over": false,
+      "rng": 2771657022
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 11,
+      "dist": 139,
+      "npc": [
+       76,
+       88,
+       102
+      ],
+      "stamina": 5,
+      "combo": 11,
+      "bestCombo": 11,
+      "score": 1600,
+      "perfect": 11,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 5,
+      "over": false,
+      "rng": 53684993
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 12,
+      "dist": 150,
+      "npc": [
+       83,
+       97,
+       110
+      ],
+      "stamina": 10,
+      "combo": 12,
+      "bestCombo": 12,
+      "score": 1700,
+      "perfect": 12,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 5,
+      "over": false,
+      "rng": 975386100
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 13,
+      "dist": 161,
+      "npc": [
+       90,
+       104,
+       120
+      ],
+      "stamina": 15,
+      "combo": 13,
+      "bestCombo": 13,
+      "score": 1800,
+      "perfect": 13,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 5,
+      "over": false,
+      "rng": 832402814
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 14,
+      "dist": 172,
+      "npc": [
+       97,
+       113,
+       130
+      ],
+      "stamina": 20,
+      "combo": 14,
+      "bestCombo": 14,
+      "score": 1900,
+      "perfect": 14,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 5,
+      "over": false,
+      "rng": 3048316442
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 15,
+      "dist": 183,
+      "npc": [
+       104,
+       120,
+       138
+      ],
+      "stamina": 25,
+      "combo": 15,
+      "bestCombo": 15,
+      "score": 2000,
+      "perfect": 15,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 5,
+      "over": false,
+      "rng": 82514103
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 16,
+      "dist": 201,
+      "npc": [
+       111,
+       127,
+       148
+      ],
+      "stamina": 0,
+      "combo": 16,
+      "bestCombo": 16,
+      "score": 2200,
+      "perfect": 16,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 6,
+      "over": false,
+      "rng": 2371448660
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 17,
+      "dist": 213,
+      "npc": [
+       117,
+       135,
+       156
+      ],
+      "stamina": 5,
+      "combo": 17,
+      "bestCombo": 17,
+      "score": 2300,
+      "perfect": 17,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 6,
+      "over": false,
+      "rng": 1410858555
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 18,
+      "dist": 225,
+      "npc": [
+       124,
+       142,
+       165
+      ],
+      "stamina": 10,
+      "combo": 18,
+      "bestCombo": 18,
+      "score": 2400,
+      "perfect": 18,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 6,
+      "over": false,
+      "rng": 3409541077
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 19,
+      "dist": 237,
+      "npc": [
+       130,
+       150,
+       174
+      ],
+      "stamina": 15,
+      "combo": 19,
+      "bestCombo": 19,
+      "score": 2500,
+      "perfect": 19,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 6,
+      "over": false,
+      "rng": 723163348
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 20,
+      "dist": 249,
+      "npc": [
+       138,
+       158,
+       182
+      ],
+      "stamina": 20,
+      "combo": 20,
+      "bestCombo": 20,
+      "score": 2600,
+      "perfect": 20,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 6,
+      "over": false,
+      "rng": 3327198861
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 21,
+      "dist": 261,
+      "npc": [
+       146,
+       165,
+       190
+      ],
+      "stamina": 25,
+      "combo": 21,
+      "bestCombo": 21,
+      "score": 2700,
+      "perfect": 21,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 6,
+      "over": false,
+      "rng": 703511808
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 22,
+      "dist": 279,
+      "npc": [
+       153,
+       172,
+       198
+      ],
+      "stamina": 0,
+      "combo": 22,
+      "bestCombo": 22,
+      "score": 2900,
+      "perfect": 22,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 7,
+      "over": false,
+      "rng": 2914927536
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 23,
+      "dist": 291,
+      "npc": [
+       160,
+       181,
+       207
+      ],
+      "stamina": 5,
+      "combo": 23,
+      "bestCombo": 23,
+      "score": 3000,
+      "perfect": 23,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 7,
+      "over": false,
+      "rng": 2080245229
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 24,
+      "dist": 304,
+      "npc": [
+       168,
+       188,
+       215
+      ],
+      "stamina": 10,
+      "combo": 24,
+      "bestCombo": 24,
+      "score": 3100,
+      "perfect": 24,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 7,
+      "over": false,
+      "rng": 1437599121
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 25,
+      "dist": 317,
+      "npc": [
+       175,
+       196,
+       224
+      ],
+      "stamina": 15,
+      "combo": 25,
+      "bestCombo": 25,
+      "score": 3200,
+      "perfect": 25,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 7,
+      "over": false,
+      "rng": 2338876636
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 26,
+      "dist": 330,
+      "npc": [
+       181,
+       204,
+       232
+      ],
+      "stamina": 20,
+      "combo": 26,
+      "bestCombo": 26,
+      "score": 3300,
+      "perfect": 26,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 7,
+      "over": false,
+      "rng": 2759653581
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 27,
+      "dist": 343,
+      "npc": [
+       188,
+       212,
+       242
+      ],
+      "stamina": 25,
+      "combo": 27,
+      "bestCombo": 27,
+      "score": 3400,
+      "perfect": 27,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 7,
+      "over": false,
+      "rng": 3029591429
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 28,
+      "dist": 362,
+      "npc": [
+       196,
+       219,
+       250
+      ],
+      "stamina": 0,
+      "combo": 28,
+      "bestCombo": 28,
+      "score": 3600,
+      "perfect": 28,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 8,
+      "over": false,
+      "rng": 196204992
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 29,
+      "dist": 375,
+      "npc": [
+       204,
+       227,
+       258
+      ],
+      "stamina": 5,
+      "combo": 29,
+      "bestCombo": 29,
+      "score": 3700,
+      "perfect": 29,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 8,
+      "over": false,
+      "rng": 330319623
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 30,
+      "dist": 388,
+      "npc": [
+       210,
+       236,
+       268
+      ],
+      "stamina": 10,
+      "combo": 30,
+      "bestCombo": 30,
+      "score": 3800,
+      "perfect": 30,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 8,
+      "over": false,
+      "rng": 4240982651
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 31,
+      "dist": 401,
+      "npc": [
+       218,
+       245,
+       278
+      ],
+      "stamina": 15,
+      "combo": 31,
+      "bestCombo": 31,
+      "score": 3900,
+      "perfect": 31,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 8,
+      "over": false,
+      "rng": 3636105407
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 32,
+      "dist": 414,
+      "npc": [
+       225,
+       252,
+       287
+      ],
+      "stamina": 20,
+      "combo": 32,
+      "bestCombo": 32,
+      "score": 4000,
+      "perfect": 32,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 8,
+      "over": false,
+      "rng": 1511609050
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 33,
+      "dist": 427,
+      "npc": [
+       231,
+       259,
+       295
+      ],
+      "stamina": 25,
+      "combo": 33,
+      "bestCombo": 33,
+      "score": 4100,
+      "perfect": 33,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 8,
+      "over": false,
+      "rng": 2895916176
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 34,
+      "dist": 446,
+      "npc": [
+       238,
+       267,
+       304
+      ],
+      "stamina": 0,
+      "combo": 34,
+      "bestCombo": 34,
+      "score": 4300,
+      "perfect": 34,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 9,
+      "over": false,
+      "rng": 386250400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 35,
+      "dist": 459,
+      "npc": [
+       245,
+       275,
+       313
+      ],
+      "stamina": 5,
+      "combo": 35,
+      "bestCombo": 35,
+      "score": 4400,
+      "perfect": 35,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 9,
+      "over": false,
+      "rng": 2378669755
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 36,
+      "dist": 472,
+      "npc": [
+       251,
+       282,
+       321
+      ],
+      "stamina": 10,
+      "combo": 36,
+      "bestCombo": 36,
+      "score": 4500,
+      "perfect": 36,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 9,
+      "over": false,
+      "rng": 1681300641
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 37,
+      "dist": 485,
+      "npc": [
+       258,
+       290,
+       331
+      ],
+      "stamina": 15,
+      "combo": 37,
+      "bestCombo": 37,
+      "score": 4600,
+      "perfect": 37,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 9,
+      "over": true,
+      "rng": 3338423141
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 4600,
+    "place": 1,
+    "dist": 485,
+    "bestCombo": 37,
+    "misses": 0
+   }
+  },
+  {
+   "name": "level 5: timing windows at their edges, mixed strokes and misses",
+   "config": {
+    "level": 5,
+    "course": 480,
+    "maxStrokes": 90,
+    "startGapMs": [
+     760,
+     700,
+     640,
+     590,
+     540
+    ],
+    "minGapMs": [
+     560,
+     520,
+     480,
+     440,
+     400
+    ],
+    "speedupEvery": 6,
+    "speedupMs": 20,
+    "perfectMs": 50,
+    "goodMs": 100,
+    "okMs": 150,
+    "perfectGain": 10,
+    "goodGain": 9,
+    "okGain": 7,
+    "missGain": 2,
+    "comboStep": 8,
+    "maxBonus": 3,
+    "maxStamina": 100,
+    "powerCost": 25,
+    "regen": 5,
+    "powerPct": 150,
+    "npcBase": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "npcSkill": [
+     -1,
+     0,
+     1
+    ],
+    "npcJitter": 2,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "powerMult": 2
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 0
+     },
+     "state": {
+      "next": 1,
+      "dist": 15,
+      "npc": [
+       8,
+       10,
+       11
+      ],
+      "stamina": 75,
+      "combo": 1,
+      "bestCombo": 1,
+      "score": 200,
+      "perfect": 1,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 1,
+      "over": false,
+      "rng": 3882205507
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -50
+     },
+     "state": {
+      "next": 2,
+      "dist": 25,
+      "npc": [
+       16,
+       20,
+       21
+      ],
+      "stamina": 80,
+      "combo": 2,
+      "bestCombo": 2,
+      "score": 300,
+      "perfect": 2,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 1,
+      "over": false,
+      "rng": 2098155156
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 50
+     },
+     "state": {
+      "next": 3,
+      "dist": 35,
+      "npc": [
+       25,
+       30,
+       33
+      ],
+      "stamina": 85,
+      "combo": 3,
+      "bestCombo": 3,
+      "score": 400,
+      "perfect": 3,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 1,
+      "over": false,
+      "rng": 1579130543
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -51
+     },
+     "state": {
+      "next": 4,
+      "dist": 44,
+      "npc": [
+       35,
+       41,
+       43
+      ],
+      "stamina": 90,
+      "combo": 4,
+      "bestCombo": 4,
+      "score": 460,
+      "perfect": 3,
+      "good": 1,
+      "ok": 0,
+      "misses": 0,
+      "powers": 1,
+      "over": false,
+      "rng": 627367908
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 100
+     },
+     "state": {
+      "next": 5,
+      "dist": 53,
+      "npc": [
+       43,
+       50,
+       54
+      ],
+      "stamina": 95,
+      "combo": 5,
+      "bestCombo": 5,
+      "score": 520,
+      "perfect": 3,
+      "good": 2,
+      "ok": 0,
+      "misses": 0,
+      "powers": 1,
+      "over": false,
+      "rng": 1625827909
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": -100
+     },
+     "state": {
+      "next": 6,
+      "dist": 66,
+      "npc": [
+       51,
+       61,
+       65
+      ],
+      "stamina": 70,
+      "combo": 6,
+      "bestCombo": 6,
+      "score": 640,
+      "perfect": 3,
+      "good": 3,
+      "ok": 0,
+      "misses": 0,
+      "powers": 2,
+      "over": false,
+      "rng": 3843456730
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 101
+     },
+     "state": {
+      "next": 7,
+      "dist": 73,
+      "npc": [
+       61,
+       70,
+       76
+      ],
+      "stamina": 75,
+      "combo": 7,
+      "bestCombo": 7,
+      "score": 670,
+      "perfect": 3,
+      "good": 3,
+      "ok": 1,
+      "misses": 0,
+      "powers": 2,
+      "over": false,
+      "rng": 518398768
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 150
+     },
+     "state": {
+      "next": 8,
+      "dist": 81,
+      "npc": [
+       71,
+       79,
+       88
+      ],
+      "stamina": 80,
+      "combo": 8,
+      "bestCombo": 8,
+      "score": 700,
+      "perfect": 3,
+      "good": 3,
+      "ok": 2,
+      "misses": 0,
+      "powers": 2,
+      "over": false,
+      "rng": 3352498904
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -150
+     },
+     "state": {
+      "next": 9,
+      "dist": 89,
+      "npc": [
+       81,
+       88,
+       99
+      ],
+      "stamina": 85,
+      "combo": 9,
+      "bestCombo": 9,
+      "score": 730,
+      "perfect": 3,
+      "good": 3,
+      "ok": 3,
+      "misses": 0,
+      "powers": 2,
+      "over": false,
+      "rng": 1492407700
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 151
+     },
+     "state": {
+      "next": 10,
+      "dist": 91,
+      "npc": [
+       91,
+       99,
+       110
+      ],
+      "stamina": 85,
+      "combo": 0,
+      "bestCombo": 9,
+      "score": 730,
+      "perfect": 3,
+      "good": 3,
+      "ok": 3,
+      "misses": 1,
+      "powers": 2,
+      "over": false,
+      "rng": 2117862049
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 11,
+      "dist": 93,
+      "npc": [
+       100,
+       109,
+       120
+      ],
+      "stamina": 85,
+      "combo": 0,
+      "bestCombo": 9,
+      "score": 730,
+      "perfect": 3,
+      "good": 3,
+      "ok": 3,
+      "misses": 2,
+      "powers": 2,
+      "over": false,
+      "rng": 3450024618
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 20
+     },
+     "state": {
+      "next": 12,
+      "dist": 103,
+      "npc": [
+       110,
+       120,
+       131
+      ],
+      "stamina": 90,
+      "combo": 1,
+      "bestCombo": 9,
+      "score": 830,
+      "perfect": 4,
+      "good": 3,
+      "ok": 3,
+      "misses": 2,
+      "powers": 2,
+      "over": false,
+      "rng": 4107652438
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -30
+     },
+     "state": {
+      "next": 13,
+      "dist": 113,
+      "npc": [
+       119,
+       129,
+       143
+      ],
+      "stamina": 95,
+      "combo": 2,
+      "bestCombo": 9,
+      "score": 930,
+      "perfect": 5,
+      "good": 3,
+      "ok": 3,
+      "misses": 2,
+      "powers": 2,
+      "over": false,
+      "rng": 3029424293
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 75
+     },
+     "state": {
+      "next": 14,
+      "dist": 122,
+      "npc": [
+       128,
+       138,
+       153
+      ],
+      "stamina": 100,
+      "combo": 3,
+      "bestCombo": 9,
+      "score": 990,
+      "perfect": 5,
+      "good": 4,
+      "ok": 3,
+      "misses": 2,
+      "powers": 2,
+      "over": false,
+      "rng": 2928686826
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 15,
+      "dist": 132,
+      "npc": [
+       138,
+       149,
+       164
+      ],
+      "stamina": 100,
+      "combo": 4,
+      "bestCombo": 9,
+      "score": 1090,
+      "perfect": 6,
+      "good": 4,
+      "ok": 3,
+      "misses": 2,
+      "powers": 2,
+      "over": false,
+      "rng": 2650456831
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": -50
+     },
+     "state": {
+      "next": 16,
+      "dist": 147,
+      "npc": [
+       146,
+       160,
+       175
+      ],
+      "stamina": 75,
+      "combo": 5,
+      "bestCombo": 9,
+      "score": 1290,
+      "perfect": 7,
+      "good": 4,
+      "ok": 3,
+      "misses": 2,
+      "powers": 3,
+      "over": false,
+      "rng": 322317526
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 50
+     },
+     "state": {
+      "next": 17,
+      "dist": 157,
+      "npc": [
+       155,
+       169,
+       185
+      ],
+      "stamina": 80,
+      "combo": 6,
+      "bestCombo": 9,
+      "score": 1390,
+      "perfect": 8,
+      "good": 4,
+      "ok": 3,
+      "misses": 2,
+      "powers": 3,
+      "over": false,
+      "rng": 2283941241
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -51
+     },
+     "state": {
+      "next": 18,
+      "dist": 166,
+      "npc": [
+       163,
+       178,
+       195
+      ],
+      "stamina": 85,
+      "combo": 7,
+      "bestCombo": 9,
+      "score": 1450,
+      "perfect": 8,
+      "good": 5,
+      "ok": 3,
+      "misses": 2,
+      "powers": 3,
+      "over": false,
+      "rng": 1843076463
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 100
+     },
+     "state": {
+      "next": 19,
+      "dist": 176,
+      "npc": [
+       173,
+       189,
+       206
+      ],
+      "stamina": 90,
+      "combo": 8,
+      "bestCombo": 9,
+      "score": 1510,
+      "perfect": 8,
+      "good": 6,
+      "ok": 3,
+      "misses": 2,
+      "powers": 3,
+      "over": false,
+      "rng": 2490013090
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -100
+     },
+     "state": {
+      "next": 20,
+      "dist": 186,
+      "npc": [
+       183,
+       198,
+       218
+      ],
+      "stamina": 95,
+      "combo": 9,
+      "bestCombo": 9,
+      "score": 1570,
+      "perfect": 8,
+      "good": 7,
+      "ok": 3,
+      "misses": 2,
+      "powers": 3,
+      "over": false,
+      "rng": 2962260830
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 101
+     },
+     "state": {
+      "next": 21,
+      "dist": 198,
+      "npc": [
+       193,
+       209,
+       228
+      ],
+      "stamina": 70,
+      "combo": 10,
+      "bestCombo": 10,
+      "score": 1630,
+      "perfect": 8,
+      "good": 7,
+      "ok": 4,
+      "misses": 2,
+      "powers": 4,
+      "over": false,
+      "rng": 2189365983
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 22,
+      "dist": 200,
+      "npc": [
+       201,
+       219,
+       240
+      ],
+      "stamina": 70,
+      "combo": 0,
+      "bestCombo": 10,
+      "score": 1630,
+      "perfect": 8,
+      "good": 7,
+      "ok": 4,
+      "misses": 3,
+      "powers": 4,
+      "over": false,
+      "rng": 3628177595
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -150
+     },
+     "state": {
+      "next": 23,
+      "dist": 207,
+      "npc": [
+       209,
+       230,
+       251
+      ],
+      "stamina": 75,
+      "combo": 1,
+      "bestCombo": 10,
+      "score": 1660,
+      "perfect": 8,
+      "good": 7,
+      "ok": 5,
+      "misses": 3,
+      "powers": 4,
+      "over": false,
+      "rng": 3266720887
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 151
+     },
+     "state": {
+      "next": 24,
+      "dist": 209,
+      "npc": [
+       219,
+       241,
+       262
+      ],
+      "stamina": 75,
+      "combo": 0,
+      "bestCombo": 10,
+      "score": 1660,
+      "perfect": 8,
+      "good": 7,
+      "ok": 5,
+      "misses": 4,
+      "powers": 4,
+      "over": false,
+      "rng": 977727004
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -151
+     },
+     "state": {
+      "next": 25,
+      "dist": 211,
+      "npc": [
+       229,
+       250,
+       274
+      ],
+      "stamina": 75,
+      "combo": 0,
+      "bestCombo": 10,
+      "score": 1660,
+      "perfect": 8,
+      "good": 7,
+      "ok": 5,
+      "misses": 5,
+      "powers": 4,
+      "over": false,
+      "rng": 17250152
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 20
+     },
+     "state": {
+      "next": 26,
+      "dist": 226,
+      "npc": [
+       239,
+       261,
+       285
+      ],
+      "stamina": 50,
+      "combo": 1,
+      "bestCombo": 10,
+      "score": 1860,
+      "perfect": 9,
+      "good": 7,
+      "ok": 5,
+      "misses": 5,
+      "powers": 5,
+      "over": false,
+      "rng": 1886483239
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -30
+     },
+     "state": {
+      "next": 27,
+      "dist": 236,
+      "npc": [
+       247,
+       270,
+       297
+      ],
+      "stamina": 55,
+      "combo": 2,
+      "bestCombo": 10,
+      "score": 1960,
+      "perfect": 10,
+      "good": 7,
+      "ok": 5,
+      "misses": 5,
+      "powers": 5,
+      "over": false,
+      "rng": 3368681534
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 75
+     },
+     "state": {
+      "next": 28,
+      "dist": 245,
+      "npc": [
+       256,
+       280,
+       308
+      ],
+      "stamina": 60,
+      "combo": 3,
+      "bestCombo": 10,
+      "score": 2020,
+      "perfect": 10,
+      "good": 8,
+      "ok": 5,
+      "misses": 5,
+      "powers": 5,
+      "over": false,
+      "rng": 597928654
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 29,
+      "dist": 255,
+      "npc": [
+       264,
+       290,
+       318
+      ],
+      "stamina": 65,
+      "combo": 4,
+      "bestCombo": 10,
+      "score": 2120,
+      "perfect": 11,
+      "good": 8,
+      "ok": 5,
+      "misses": 5,
+      "powers": 5,
+      "over": false,
+      "rng": 3549962685
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -50
+     },
+     "state": {
+      "next": 30,
+      "dist": 265,
+      "npc": [
+       273,
+       299,
+       330
+      ],
+      "stamina": 70,
+      "combo": 5,
+      "bestCombo": 10,
+      "score": 2220,
+      "perfect": 12,
+      "good": 8,
+      "ok": 5,
+      "misses": 5,
+      "powers": 5,
+      "over": false,
+      "rng": 1791659282
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 50
+     },
+     "state": {
+      "next": 31,
+      "dist": 280,
+      "npc": [
+       281,
+       309,
+       341
+      ],
+      "stamina": 45,
+      "combo": 6,
+      "bestCombo": 10,
+      "score": 2420,
+      "perfect": 13,
+      "good": 8,
+      "ok": 5,
+      "misses": 5,
+      "powers": 6,
+      "over": false,
+      "rng": 3121650181
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -51
+     },
+     "state": {
+      "next": 32,
+      "dist": 289,
+      "npc": [
+       290,
+       319,
+       351
+      ],
+      "stamina": 50,
+      "combo": 7,
+      "bestCombo": 10,
+      "score": 2480,
+      "perfect": 13,
+      "good": 9,
+      "ok": 5,
+      "misses": 5,
+      "powers": 6,
+      "over": false,
+      "rng": 3449375706
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 33,
+      "dist": 291,
+      "npc": [
+       300,
+       329,
+       361
+      ],
+      "stamina": 50,
+      "combo": 0,
+      "bestCombo": 10,
+      "score": 2480,
+      "perfect": 13,
+      "good": 9,
+      "ok": 5,
+      "misses": 6,
+      "powers": 6,
+      "over": false,
+      "rng": 2687103048
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -100
+     },
+     "state": {
+      "next": 34,
+      "dist": 300,
+      "npc": [
+       310,
+       340,
+       371
+      ],
+      "stamina": 55,
+      "combo": 1,
+      "bestCombo": 10,
+      "score": 2540,
+      "perfect": 13,
+      "good": 10,
+      "ok": 5,
+      "misses": 6,
+      "powers": 6,
+      "over": false,
+      "rng": 3255678228
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 101
+     },
+     "state": {
+      "next": 35,
+      "dist": 307,
+      "npc": [
+       320,
+       349,
+       381
+      ],
+      "stamina": 60,
+      "combo": 2,
+      "bestCombo": 10,
+      "score": 2570,
+      "perfect": 13,
+      "good": 10,
+      "ok": 6,
+      "misses": 6,
+      "powers": 6,
+      "over": false,
+      "rng": 1073225241
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 150
+     },
+     "state": {
+      "next": 36,
+      "dist": 317,
+      "npc": [
+       330,
+       358,
+       392
+      ],
+      "stamina": 35,
+      "combo": 3,
+      "bestCombo": 10,
+      "score": 2630,
+      "perfect": 13,
+      "good": 10,
+      "ok": 7,
+      "misses": 6,
+      "powers": 7,
+      "over": false,
+      "rng": 17884072
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -150
+     },
+     "state": {
+      "next": 37,
+      "dist": 324,
+      "npc": [
+       338,
+       368,
+       404
+      ],
+      "stamina": 40,
+      "combo": 4,
+      "bestCombo": 10,
+      "score": 2660,
+      "perfect": 13,
+      "good": 10,
+      "ok": 8,
+      "misses": 6,
+      "powers": 7,
+      "over": false,
+      "rng": 3063522572
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 151
+     },
+     "state": {
+      "next": 38,
+      "dist": 326,
+      "npc": [
+       346,
+       379,
+       414
+      ],
+      "stamina": 40,
+      "combo": 0,
+      "bestCombo": 10,
+      "score": 2660,
+      "perfect": 13,
+      "good": 10,
+      "ok": 8,
+      "misses": 7,
+      "powers": 7,
+      "over": false,
+      "rng": 772346340
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": -151
+     },
+     "state": {
+      "next": 39,
+      "dist": 328,
+      "npc": [
+       355,
+       388,
+       424
+      ],
+      "stamina": 40,
+      "combo": 0,
+      "bestCombo": 10,
+      "score": 2660,
+      "perfect": 13,
+      "good": 10,
+      "ok": 8,
+      "misses": 8,
+      "powers": 7,
+      "over": false,
+      "rng": 2308859700
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 20
+     },
+     "state": {
+      "next": 40,
+      "dist": 338,
+      "npc": [
+       363,
+       398,
+       436
+      ],
+      "stamina": 45,
+      "combo": 1,
+      "bestCombo": 10,
+      "score": 2760,
+      "perfect": 14,
+      "good": 10,
+      "ok": 8,
+      "misses": 8,
+      "powers": 7,
+      "over": false,
+      "rng": 2016475895
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": -30
+     },
+     "state": {
+      "next": 41,
+      "dist": 353,
+      "npc": [
+       373,
+       408,
+       447
+      ],
+      "stamina": 20,
+      "combo": 2,
+      "bestCombo": 10,
+      "score": 2960,
+      "perfect": 15,
+      "good": 10,
+      "ok": 8,
+      "misses": 8,
+      "powers": 8,
+      "over": false,
+      "rng": 2303923381
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 75
+     },
+     "state": {
+      "next": 42,
+      "dist": 362,
+      "npc": [
+       381,
+       417,
+       457
+      ],
+      "stamina": 25,
+      "combo": 3,
+      "bestCombo": 10,
+      "score": 3020,
+      "perfect": 15,
+      "good": 11,
+      "ok": 8,
+      "misses": 8,
+      "powers": 8,
+      "over": false,
+      "rng": 954206409
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 43,
+      "dist": 372,
+      "npc": [
+       390,
+       427,
+       469
+      ],
+      "stamina": 30,
+      "combo": 4,
+      "bestCombo": 10,
+      "score": 3120,
+      "perfect": 16,
+      "good": 11,
+      "ok": 8,
+      "misses": 8,
+      "powers": 8,
+      "over": false,
+      "rng": 32654888
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 44,
+      "dist": 374,
+      "npc": [
+       400,
+       437,
+       480
+      ],
+      "stamina": 30,
+      "combo": 0,
+      "bestCombo": 10,
+      "score": 3120,
+      "perfect": 16,
+      "good": 11,
+      "ok": 8,
+      "misses": 9,
+      "powers": 8,
+      "over": true,
+      "rng": 529167271
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 3120,
+    "place": 4,
+    "dist": 374,
+    "bestCombo": 10,
+    "misses": 9
+   }
+  },
+  {
+   "name": "level 1: no stroke at all, last place",
+   "config": {
+    "level": 1,
+    "course": 480,
+    "maxStrokes": 90,
+    "startGapMs": [
+     760,
+     700,
+     640,
+     590,
+     540
+    ],
+    "minGapMs": [
+     560,
+     520,
+     480,
+     440,
+     400
+    ],
+    "speedupEvery": 6,
+    "speedupMs": 20,
+    "perfectMs": 50,
+    "goodMs": 100,
+    "okMs": 150,
+    "perfectGain": 10,
+    "goodGain": 9,
+    "okGain": 7,
+    "missGain": 2,
+    "comboStep": 8,
+    "maxBonus": 3,
+    "maxStamina": 100,
+    "powerCost": 25,
+    "regen": 5,
+    "powerPct": 150,
+    "npcBase": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "npcSkill": [
+     -1,
+     0,
+     1
+    ],
+    "npcJitter": 2,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "powerMult": 2
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 1,
+      "dist": 2,
+      "npc": [
+       4,
+       7,
+       6
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 1,
+      "powers": 0,
+      "over": false,
+      "rng": 3025432647
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 2,
+      "dist": 4,
+      "npc": [
+       8,
+       13,
+       13
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 2,
+      "powers": 0,
+      "over": false,
+      "rng": 482289907
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 3,
+      "dist": 6,
+      "npc": [
+       13,
+       18,
+       20
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 3,
+      "powers": 0,
+      "over": false,
+      "rng": 1057047055
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 4,
+      "dist": 8,
+      "npc": [
+       19,
+       23,
+       28
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 4,
+      "powers": 0,
+      "over": false,
+      "rng": 2792598794
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 5,
+      "dist": 10,
+      "npc": [
+       24,
+       30,
+       36
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 5,
+      "powers": 0,
+      "over": false,
+      "rng": 101770955
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 6,
+      "dist": 12,
+      "npc": [
+       28,
+       37,
+       44
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 6,
+      "powers": 0,
+      "over": false,
+      "rng": 2507753207
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 7,
+      "dist": 14,
+      "npc": [
+       32,
+       42,
+       51
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 7,
+      "powers": 0,
+      "over": false,
+      "rng": 1222810555
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 8,
+      "dist": 16,
+      "npc": [
+       36,
+       49,
+       59
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 8,
+      "powers": 0,
+      "over": false,
+      "rng": 155008982
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 9,
+      "dist": 18,
+      "npc": [
+       41,
+       56,
+       65
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 9,
+      "powers": 0,
+      "over": false,
+      "rng": 2526302625
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 10,
+      "dist": 20,
+      "npc": [
+       46,
+       61,
+       72
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 10,
+      "powers": 0,
+      "over": false,
+      "rng": 1356478951
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 11,
+      "dist": 22,
+      "npc": [
+       52,
+       67,
+       80
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 11,
+      "powers": 0,
+      "over": false,
+      "rng": 94159568
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 12,
+      "dist": 24,
+      "npc": [
+       56,
+       73,
+       86
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 12,
+      "powers": 0,
+      "over": false,
+      "rng": 805292958
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 13,
+      "dist": 26,
+      "npc": [
+       61,
+       80,
+       94
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 13,
+      "powers": 0,
+      "over": false,
+      "rng": 2029090715
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 14,
+      "dist": 28,
+      "npc": [
+       65,
+       85,
+       100
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 14,
+      "powers": 0,
+      "over": false,
+      "rng": 83970207
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 15,
+      "dist": 30,
+      "npc": [
+       71,
+       91,
+       108
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 15,
+      "powers": 0,
+      "over": false,
+      "rng": 273465749
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 16,
+      "dist": 32,
+      "npc": [
+       75,
+       98,
+       114
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 16,
+      "powers": 0,
+      "over": false,
+      "rng": 2693770848
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 17,
+      "dist": 34,
+      "npc": [
+       81,
+       105,
+       121
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 17,
+      "powers": 0,
+      "over": false,
+      "rng": 370270369
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 18,
+      "dist": 36,
+      "npc": [
+       86,
+       111,
+       127
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 18,
+      "powers": 0,
+      "over": false,
+      "rng": 869686143
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 19,
+      "dist": 38,
+      "npc": [
+       92,
+       116,
+       134
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 19,
+      "powers": 0,
+      "over": false,
+      "rng": 270897844
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 20,
+      "dist": 40,
+      "npc": [
+       97,
+       123,
+       141
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 20,
+      "powers": 0,
+      "over": false,
+      "rng": 2867251828
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 21,
+      "dist": 42,
+      "npc": [
+       101,
+       128,
+       148
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 21,
+      "powers": 0,
+      "over": false,
+      "rng": 2279351164
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 22,
+      "dist": 44,
+      "npc": [
+       105,
+       133,
+       156
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 22,
+      "powers": 0,
+      "over": false,
+      "rng": 3057488000
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 23,
+      "dist": 46,
+      "npc": [
+       111,
+       139,
+       164
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 23,
+      "powers": 0,
+      "over": false,
+      "rng": 3304402676
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 24,
+      "dist": 48,
+      "npc": [
+       115,
+       145,
+       172
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 24,
+      "powers": 0,
+      "over": false,
+      "rng": 2707489250
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 25,
+      "dist": 50,
+      "npc": [
+       120,
+       151,
+       178
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 25,
+      "powers": 0,
+      "over": false,
+      "rng": 2545048809
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 26,
+      "dist": 52,
+      "npc": [
+       125,
+       157,
+       185
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 26,
+      "powers": 0,
+      "over": false,
+      "rng": 2157508951
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 27,
+      "dist": 54,
+      "npc": [
+       131,
+       162,
+       193
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 27,
+      "powers": 0,
+      "over": false,
+      "rng": 4035926921
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 28,
+      "dist": 56,
+      "npc": [
+       136,
+       167,
+       199
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 28,
+      "powers": 0,
+      "over": false,
+      "rng": 2961943914
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 29,
+      "dist": 58,
+      "npc": [
+       141,
+       173,
+       206
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 29,
+      "powers": 0,
+      "over": false,
+      "rng": 719314516
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 30,
+      "dist": 60,
+      "npc": [
+       147,
+       180,
+       213
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 30,
+      "powers": 0,
+      "over": false,
+      "rng": 3388217077
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 31,
+      "dist": 62,
+      "npc": [
+       152,
+       187,
+       220
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 31,
+      "powers": 0,
+      "over": false,
+      "rng": 738138688
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 32,
+      "dist": 64,
+      "npc": [
+       157,
+       194,
+       227
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 32,
+      "powers": 0,
+      "over": false,
+      "rng": 539994520
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 33,
+      "dist": 66,
+      "npc": [
+       162,
+       200,
+       234
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 33,
+      "powers": 0,
+      "over": false,
+      "rng": 2624477869
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 34,
+      "dist": 68,
+      "npc": [
+       168,
+       207,
+       242
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 34,
+      "powers": 0,
+      "over": false,
+      "rng": 3622614923
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 35,
+      "dist": 70,
+      "npc": [
+       174,
+       213,
+       248
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 35,
+      "powers": 0,
+      "over": false,
+      "rng": 1870297146
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 36,
+      "dist": 72,
+      "npc": [
+       178,
+       220,
+       256
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 36,
+      "powers": 0,
+      "over": false,
+      "rng": 4018817585
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 37,
+      "dist": 74,
+      "npc": [
+       184,
+       227,
+       262
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 37,
+      "powers": 0,
+      "over": false,
+      "rng": 3252885960
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 38,
+      "dist": 76,
+      "npc": [
+       189,
+       233,
+       269
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 38,
+      "powers": 0,
+      "over": false,
+      "rng": 744559414
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 39,
+      "dist": 78,
+      "npc": [
+       193,
+       240,
+       277
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 39,
+      "powers": 0,
+      "over": false,
+      "rng": 1119103361
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 40,
+      "dist": 80,
+      "npc": [
+       198,
+       247,
+       284
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 40,
+      "powers": 0,
+      "over": false,
+      "rng": 1302092101
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 41,
+      "dist": 82,
+      "npc": [
+       204,
+       252,
+       291
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 41,
+      "powers": 0,
+      "over": false,
+      "rng": 3123494266
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 42,
+      "dist": 84,
+      "npc": [
+       208,
+       259,
+       298
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 42,
+      "powers": 0,
+      "over": false,
+      "rng": 2532447370
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 43,
+      "dist": 86,
+      "npc": [
+       213,
+       265,
+       306
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 43,
+      "powers": 0,
+      "over": false,
+      "rng": 1710836153
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 44,
+      "dist": 88,
+      "npc": [
+       218,
+       270,
+       314
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 44,
+      "powers": 0,
+      "over": false,
+      "rng": 1353465245
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 45,
+      "dist": 90,
+      "npc": [
+       222,
+       277,
+       321
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 45,
+      "powers": 0,
+      "over": false,
+      "rng": 1673408701
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 46,
+      "dist": 92,
+      "npc": [
+       228,
+       284,
+       328
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 46,
+      "powers": 0,
+      "over": false,
+      "rng": 787995799
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 47,
+      "dist": 94,
+      "npc": [
+       233,
+       290,
+       336
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 47,
+      "powers": 0,
+      "over": false,
+      "rng": 3181887890
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 48,
+      "dist": 96,
+      "npc": [
+       238,
+       296,
+       343
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 48,
+      "powers": 0,
+      "over": false,
+      "rng": 2549117116
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 49,
+      "dist": 98,
+      "npc": [
+       243,
+       301,
+       351
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 49,
+      "powers": 0,
+      "over": false,
+      "rng": 3149696426
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 50,
+      "dist": 100,
+      "npc": [
+       248,
+       307,
+       359
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 50,
+      "powers": 0,
+      "over": false,
+      "rng": 3167153759
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 51,
+      "dist": 102,
+      "npc": [
+       253,
+       313,
+       367
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 51,
+      "powers": 0,
+      "over": false,
+      "rng": 197452316
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 52,
+      "dist": 104,
+      "npc": [
+       257,
+       318,
+       375
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 52,
+      "powers": 0,
+      "over": false,
+      "rng": 1480153265
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 53,
+      "dist": 106,
+      "npc": [
+       261,
+       325,
+       381
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 53,
+      "powers": 0,
+      "over": false,
+      "rng": 59331840
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 54,
+      "dist": 108,
+      "npc": [
+       266,
+       332,
+       387
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 54,
+      "powers": 0,
+      "over": false,
+      "rng": 3274061730
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 55,
+      "dist": 110,
+      "npc": [
+       271,
+       337,
+       394
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 55,
+      "powers": 0,
+      "over": false,
+      "rng": 1692885085
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 56,
+      "dist": 112,
+      "npc": [
+       276,
+       343,
+       400
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 56,
+      "powers": 0,
+      "over": false,
+      "rng": 487407969
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 57,
+      "dist": 114,
+      "npc": [
+       281,
+       350,
+       406
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 57,
+      "powers": 0,
+      "over": false,
+      "rng": 792543903
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 58,
+      "dist": 116,
+      "npc": [
+       286,
+       356,
+       413
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 58,
+      "powers": 0,
+      "over": false,
+      "rng": 2406135424
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 59,
+      "dist": 118,
+      "npc": [
+       290,
+       362,
+       420
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 59,
+      "powers": 0,
+      "over": false,
+      "rng": 2807890981
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 60,
+      "dist": 120,
+      "npc": [
+       294,
+       367,
+       427
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 60,
+      "powers": 0,
+      "over": false,
+      "rng": 608510809
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 61,
+      "dist": 122,
+      "npc": [
+       299,
+       374,
+       434
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 61,
+      "powers": 0,
+      "over": false,
+      "rng": 206452981
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 62,
+      "dist": 124,
+      "npc": [
+       303,
+       379,
+       440
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 62,
+      "powers": 0,
+      "over": false,
+      "rng": 2285658921
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 63,
+      "dist": 126,
+      "npc": [
+       309,
+       384,
+       448
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 63,
+      "powers": 0,
+      "over": false,
+      "rng": 75951698
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 64,
+      "dist": 128,
+      "npc": [
+       314,
+       389,
+       455
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 64,
+      "powers": 0,
+      "over": false,
+      "rng": 2732177593
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 65,
+      "dist": 130,
+      "npc": [
+       318,
+       396,
+       462
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 65,
+      "powers": 0,
+      "over": false,
+      "rng": 3312775348
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 66,
+      "dist": 132,
+      "npc": [
+       323,
+       403,
+       470
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 66,
+      "powers": 0,
+      "over": false,
+      "rng": 592086104
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 67,
+      "dist": 134,
+      "npc": [
+       328,
+       409,
+       478
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 67,
+      "powers": 0,
+      "over": false,
+      "rng": 2531460224
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 68,
+      "dist": 136,
+      "npc": [
+       333,
+       416,
+       484
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 0,
+      "score": 0,
+      "perfect": 0,
+      "good": 0,
+      "ok": 0,
+      "misses": 68,
+      "powers": 0,
+      "over": true,
+      "rng": 1718908731
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 0,
+    "place": 4,
+    "dist": 136,
+    "bestCombo": 0,
+    "misses": 68
+   }
+  },
+  {
+   "name": "level 2: always swiping, tired swipes fall back to normal strokes",
+   "config": {
+    "level": 2,
+    "course": 480,
+    "maxStrokes": 90,
+    "startGapMs": [
+     760,
+     700,
+     640,
+     590,
+     540
+    ],
+    "minGapMs": [
+     560,
+     520,
+     480,
+     440,
+     400
+    ],
+    "speedupEvery": 6,
+    "speedupMs": 20,
+    "perfectMs": 50,
+    "goodMs": 100,
+    "okMs": 150,
+    "perfectGain": 10,
+    "goodGain": 9,
+    "okGain": 7,
+    "missGain": 2,
+    "comboStep": 8,
+    "maxBonus": 3,
+    "maxStamina": 100,
+    "powerCost": 25,
+    "regen": 5,
+    "powerPct": 150,
+    "npcBase": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "npcSkill": [
+     -1,
+     0,
+     1
+    ],
+    "npcJitter": 2,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "powerMult": 2
+   },
+   "seed": 42,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 1,
+      "dist": 15,
+      "npc": [
+       5,
+       7,
+       7
+      ],
+      "stamina": 75,
+      "combo": 1,
+      "bestCombo": 1,
+      "score": 200,
+      "perfect": 1,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 1,
+      "over": false,
+      "rng": 476557059
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 2,
+      "dist": 30,
+      "npc": [
+       12,
+       13,
+       14
+      ],
+      "stamina": 50,
+      "combo": 2,
+      "bestCombo": 2,
+      "score": 400,
+      "perfect": 2,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 2,
+      "over": false,
+      "rng": 1441438134
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 3,
+      "dist": 45,
+      "npc": [
+       17,
+       20,
+       22
+      ],
+      "stamina": 25,
+      "combo": 3,
+      "bestCombo": 3,
+      "score": 600,
+      "perfect": 3,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 3,
+      "over": false,
+      "rng": 3120216979
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 4,
+      "dist": 60,
+      "npc": [
+       24,
+       27,
+       30
+      ],
+      "stamina": 0,
+      "combo": 4,
+      "bestCombo": 4,
+      "score": 800,
+      "perfect": 4,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 4,
+      "over": false,
+      "rng": 3379058227
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 5,
+      "dist": 70,
+      "npc": [
+       30,
+       35,
+       38
+      ],
+      "stamina": 5,
+      "combo": 5,
+      "bestCombo": 5,
+      "score": 900,
+      "perfect": 5,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 4,
+      "over": false,
+      "rng": 1958019241
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 6,
+      "dist": 80,
+      "npc": [
+       35,
+       41,
+       45
+      ],
+      "stamina": 10,
+      "combo": 6,
+      "bestCombo": 6,
+      "score": 1000,
+      "perfect": 6,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 4,
+      "over": false,
+      "rng": 43795860
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 7,
+      "dist": 90,
+      "npc": [
+       41,
+       47,
+       52
+      ],
+      "stamina": 15,
+      "combo": 7,
+      "bestCombo": 7,
+      "score": 1100,
+      "perfect": 7,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 4,
+      "over": false,
+      "rng": 3235419753
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 8,
+      "dist": 101,
+      "npc": [
+       46,
+       55,
+       61
+      ],
+      "stamina": 20,
+      "combo": 8,
+      "bestCombo": 8,
+      "score": 1200,
+      "perfect": 8,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 4,
+      "over": false,
+      "rng": 2452169066
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 9,
+      "dist": 112,
+      "npc": [
+       52,
+       63,
+       68
+      ],
+      "stamina": 25,
+      "combo": 9,
+      "bestCombo": 9,
+      "score": 1300,
+      "perfect": 9,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 4,
+      "over": false,
+      "rng": 3245049828
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 10,
+      "dist": 128,
+      "npc": [
+       57,
+       70,
+       75
+      ],
+      "stamina": 0,
+      "combo": 10,
+      "bestCombo": 10,
+      "score": 1500,
+      "perfect": 10,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 5,
+      "over": false,
+      "rng": 1174021677
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 11,
+      "dist": 139,
+      "npc": [
+       62,
+       77,
+       82
+      ],
+      "stamina": 5,
+      "combo": 11,
+      "bestCombo": 11,
+      "score": 1600,
+      "perfect": 11,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 5,
+      "over": false,
+      "rng": 3939642360
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 12,
+      "dist": 150,
+      "npc": [
+       67,
+       84,
+       89
+      ],
+      "stamina": 10,
+      "combo": 12,
+      "bestCombo": 12,
+      "score": 1700,
+      "perfect": 12,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 5,
+      "over": false,
+      "rng": 2788559976
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 13,
+      "dist": 161,
+      "npc": [
+       73,
+       90,
+       96
+      ],
+      "stamina": 15,
+      "combo": 13,
+      "bestCombo": 13,
+      "score": 1800,
+      "perfect": 13,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 5,
+      "over": false,
+      "rng": 3371196825
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 14,
+      "dist": 172,
+      "npc": [
+       80,
+       98,
+       105
+      ],
+      "stamina": 20,
+      "combo": 14,
+      "bestCombo": 14,
+      "score": 1900,
+      "perfect": 14,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 5,
+      "over": false,
+      "rng": 3855476102
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 15,
+      "dist": 183,
+      "npc": [
+       87,
+       105,
+       113
+      ],
+      "stamina": 25,
+      "combo": 15,
+      "bestCombo": 15,
+      "score": 2000,
+      "perfect": 15,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 5,
+      "over": false,
+      "rng": 775500988
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 16,
+      "dist": 201,
+      "npc": [
+       94,
+       111,
+       121
+      ],
+      "stamina": 0,
+      "combo": 16,
+      "bestCombo": 16,
+      "score": 2200,
+      "perfect": 16,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 6,
+      "over": false,
+      "rng": 3780339031
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 17,
+      "dist": 213,
+      "npc": [
+       100,
+       117,
+       129
+      ],
+      "stamina": 5,
+      "combo": 17,
+      "bestCombo": 17,
+      "score": 2300,
+      "perfect": 17,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 6,
+      "over": false,
+      "rng": 509585380
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 18,
+      "dist": 225,
+      "npc": [
+       107,
+       123,
+       136
+      ],
+      "stamina": 10,
+      "combo": 18,
+      "bestCombo": 18,
+      "score": 2400,
+      "perfect": 18,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 6,
+      "over": false,
+      "rng": 1418264952
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 19,
+      "dist": 237,
+      "npc": [
+       113,
+       130,
+       145
+      ],
+      "stamina": 15,
+      "combo": 19,
+      "bestCombo": 19,
+      "score": 2500,
+      "perfect": 19,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 6,
+      "over": false,
+      "rng": 2922909833
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 20,
+      "dist": 249,
+      "npc": [
+       118,
+       138,
+       154
+      ],
+      "stamina": 20,
+      "combo": 20,
+      "bestCombo": 20,
+      "score": 2600,
+      "perfect": 20,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 6,
+      "over": false,
+      "rng": 730922798
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 21,
+      "dist": 261,
+      "npc": [
+       123,
+       144,
+       163
+      ],
+      "stamina": 25,
+      "combo": 21,
+      "bestCombo": 21,
+      "score": 2700,
+      "perfect": 21,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 6,
+      "over": false,
+      "rng": 770924642
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 22,
+      "dist": 279,
+      "npc": [
+       128,
+       152,
+       170
+      ],
+      "stamina": 0,
+      "combo": 22,
+      "bestCombo": 22,
+      "score": 2900,
+      "perfect": 22,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 7,
+      "over": false,
+      "rng": 3768789312
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 23,
+      "dist": 291,
+      "npc": [
+       134,
+       160,
+       177
+      ],
+      "stamina": 5,
+      "combo": 23,
+      "bestCombo": 23,
+      "score": 3000,
+      "perfect": 23,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 7,
+      "over": false,
+      "rng": 3600300975
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 24,
+      "dist": 304,
+      "npc": [
+       140,
+       166,
+       185
+      ],
+      "stamina": 10,
+      "combo": 24,
+      "bestCombo": 24,
+      "score": 3100,
+      "perfect": 24,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 7,
+      "over": false,
+      "rng": 3127100137
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 25,
+      "dist": 317,
+      "npc": [
+       145,
+       173,
+       192
+      ],
+      "stamina": 15,
+      "combo": 25,
+      "bestCombo": 25,
+      "score": 3200,
+      "perfect": 25,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 7,
+      "over": false,
+      "rng": 1896816786
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 26,
+      "dist": 330,
+      "npc": [
+       151,
+       179,
+       201
+      ],
+      "stamina": 20,
+      "combo": 26,
+      "bestCombo": 26,
+      "score": 3300,
+      "perfect": 26,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 7,
+      "over": false,
+      "rng": 1180668788
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 27,
+      "dist": 343,
+      "npc": [
+       158,
+       187,
+       208
+      ],
+      "stamina": 25,
+      "combo": 27,
+      "bestCombo": 27,
+      "score": 3400,
+      "perfect": 27,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 7,
+      "over": false,
+      "rng": 1091904309
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 28,
+      "dist": 362,
+      "npc": [
+       164,
+       193,
+       216
+      ],
+      "stamina": 0,
+      "combo": 28,
+      "bestCombo": 28,
+      "score": 3600,
+      "perfect": 28,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 8,
+      "over": false,
+      "rng": 2178158947
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 29,
+      "dist": 375,
+      "npc": [
+       171,
+       199,
+       223
+      ],
+      "stamina": 5,
+      "combo": 29,
+      "bestCombo": 29,
+      "score": 3700,
+      "perfect": 29,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 8,
+      "over": false,
+      "rng": 1964789175
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 30,
+      "dist": 388,
+      "npc": [
+       177,
+       206,
+       231
+      ],
+      "stamina": 10,
+      "combo": 30,
+      "bestCombo": 30,
+      "score": 3800,
+      "perfect": 30,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 8,
+      "over": false,
+      "rng": 628376341
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 31,
+      "dist": 401,
+      "npc": [
+       183,
+       213,
+       238
+      ],
+      "stamina": 15,
+      "combo": 31,
+      "bestCombo": 31,
+      "score": 3900,
+      "perfect": 31,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 8,
+      "over": false,
+      "rng": 3049166601
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 32,
+      "dist": 414,
+      "npc": [
+       189,
+       220,
+       247
+      ],
+      "stamina": 20,
+      "combo": 32,
+      "bestCombo": 32,
+      "score": 4000,
+      "perfect": 32,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 8,
+      "over": false,
+      "rng": 106715141
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 33,
+      "dist": 427,
+      "npc": [
+       196,
+       228,
+       256
+      ],
+      "stamina": 25,
+      "combo": 33,
+      "bestCombo": 33,
+      "score": 4100,
+      "perfect": 33,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 8,
+      "over": false,
+      "rng": 3485745644
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 34,
+      "dist": 446,
+      "npc": [
+       203,
+       235,
+       264
+      ],
+      "stamina": 0,
+      "combo": 34,
+      "bestCombo": 34,
+      "score": 4300,
+      "perfect": 34,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 9,
+      "over": false,
+      "rng": 3743409643
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 35,
+      "dist": 459,
+      "npc": [
+       208,
+       242,
+       272
+      ],
+      "stamina": 5,
+      "combo": 35,
+      "bestCombo": 35,
+      "score": 4400,
+      "perfect": 35,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 9,
+      "over": false,
+      "rng": 499221340
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 36,
+      "dist": 472,
+      "npc": [
+       213,
+       249,
+       281
+      ],
+      "stamina": 10,
+      "combo": 36,
+      "bestCombo": 36,
+      "score": 4500,
+      "perfect": 36,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 9,
+      "over": false,
+      "rng": 2293119698
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": 10
+     },
+     "state": {
+      "next": 37,
+      "dist": 485,
+      "npc": [
+       219,
+       257,
+       290
+      ],
+      "stamina": 15,
+      "combo": 37,
+      "bestCombo": 37,
+      "score": 4600,
+      "perfect": 37,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 9,
+      "over": true,
+      "rng": 1953370430
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 4600,
+    "place": 1,
+    "dist": 485,
+    "bestCombo": 37,
+    "misses": 0
+   }
+  },
+  {
+   "name": "level 4: timeout mid race keeps the places",
+   "config": {
+    "level": 4,
+    "course": 480,
+    "maxStrokes": 90,
+    "startGapMs": [
+     760,
+     700,
+     640,
+     590,
+     540
+    ],
+    "minGapMs": [
+     560,
+     520,
+     480,
+     440,
+     400
+    ],
+    "speedupEvery": 6,
+    "speedupMs": 20,
+    "perfectMs": 50,
+    "goodMs": 100,
+    "okMs": 150,
+    "perfectGain": 10,
+    "goodGain": 9,
+    "okGain": 7,
+    "missGain": 2,
+    "comboStep": 8,
+    "maxBonus": 3,
+    "maxStamina": 100,
+    "powerCost": 25,
+    "regen": 5,
+    "powerPct": 150,
+    "npcBase": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "npcSkill": [
+     -1,
+     0,
+     1
+    ],
+    "npcJitter": 2,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "powerMult": 2
+   },
+   "seed": 99,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 30
+     },
+     "state": {
+      "next": 1,
+      "dist": 10,
+      "npc": [
+       9,
+       10,
+       11
+      ],
+      "stamina": 100,
+      "combo": 1,
+      "bestCombo": 1,
+      "score": 100,
+      "perfect": 1,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 316753847
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 30
+     },
+     "state": {
+      "next": 2,
+      "dist": 20,
+      "npc": [
+       18,
+       19,
+       21
+      ],
+      "stamina": 100,
+      "combo": 2,
+      "bestCombo": 2,
+      "score": 200,
+      "perfect": 2,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1548709294
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 30
+     },
+     "state": {
+      "next": 3,
+      "dist": 30,
+      "npc": [
+       27,
+       27,
+       32
+      ],
+      "stamina": 100,
+      "combo": 3,
+      "bestCombo": 3,
+      "score": 300,
+      "perfect": 3,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2198336525
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 30
+     },
+     "state": {
+      "next": 4,
+      "dist": 40,
+      "npc": [
+       34,
+       36,
+       43
+      ],
+      "stamina": 100,
+      "combo": 4,
+      "bestCombo": 4,
+      "score": 400,
+      "perfect": 4,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 417572603
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 30
+     },
+     "state": {
+      "next": 5,
+      "dist": 50,
+      "npc": [
+       41,
+       44,
+       53
+      ],
+      "stamina": 100,
+      "combo": 5,
+      "bestCombo": 5,
+      "score": 500,
+      "perfect": 5,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 4103843089
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 30
+     },
+     "state": {
+      "next": 6,
+      "dist": 60,
+      "npc": [
+       50,
+       52,
+       63
+      ],
+      "stamina": 100,
+      "combo": 6,
+      "bestCombo": 6,
+      "score": 600,
+      "perfect": 6,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2033936485
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 30
+     },
+     "state": {
+      "next": 7,
+      "dist": 70,
+      "npc": [
+       57,
+       62,
+       74
+      ],
+      "stamina": 100,
+      "combo": 7,
+      "bestCombo": 7,
+      "score": 700,
+      "perfect": 7,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2349298205
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 30
+     },
+     "state": {
+      "next": 8,
+      "dist": 81,
+      "npc": [
+       65,
+       72,
+       83
+      ],
+      "stamina": 100,
+      "combo": 8,
+      "bestCombo": 8,
+      "score": 800,
+      "perfect": 8,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2811531819
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 30
+     },
+     "state": {
+      "next": 9,
+      "dist": 92,
+      "npc": [
+       74,
+       81,
+       92
+      ],
+      "stamina": 100,
+      "combo": 9,
+      "bestCombo": 9,
+      "score": 900,
+      "perfect": 9,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 3474449361
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 30
+     },
+     "state": {
+      "next": 10,
+      "dist": 103,
+      "npc": [
+       83,
+       89,
+       102
+      ],
+      "stamina": 100,
+      "combo": 10,
+      "bestCombo": 10,
+      "score": 1000,
+      "perfect": 10,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 282339556
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 30
+     },
+     "state": {
+      "next": 11,
+      "dist": 114,
+      "npc": [
+       91,
+       97,
+       113
+      ],
+      "stamina": 100,
+      "combo": 11,
+      "bestCombo": 11,
+      "score": 1100,
+      "perfect": 11,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1369980575
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 30
+     },
+     "state": {
+      "next": 12,
+      "dist": 125,
+      "npc": [
+       100,
+       106,
+       123
+      ],
+      "stamina": 100,
+      "combo": 12,
+      "bestCombo": 12,
+      "score": 1200,
+      "perfect": 12,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1232471512
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": -60
+     },
+     "state": {
+      "next": 13,
+      "dist": 140,
+      "npc": [
+       107,
+       116,
+       134
+      ],
+      "stamina": 75,
+      "combo": 13,
+      "bestCombo": 13,
+      "score": 1320,
+      "perfect": 12,
+      "good": 1,
+      "ok": 0,
+      "misses": 0,
+      "powers": 1,
+      "over": false,
+      "rng": 4069244408
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": -60
+     },
+     "state": {
+      "next": 14,
+      "dist": 155,
+      "npc": [
+       115,
+       125,
+       144
+      ],
+      "stamina": 50,
+      "combo": 14,
+      "bestCombo": 14,
+      "score": 1440,
+      "perfect": 12,
+      "good": 2,
+      "ok": 0,
+      "misses": 0,
+      "powers": 2,
+      "over": false,
+      "rng": 1895661475
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 1,
+      "errMs": -60
+     },
+     "state": {
+      "next": 15,
+      "dist": 170,
+      "npc": [
+       124,
+       134,
+       154
+      ],
+      "stamina": 25,
+      "combo": 15,
+      "bestCombo": 15,
+      "score": 1560,
+      "perfect": 12,
+      "good": 3,
+      "ok": 0,
+      "misses": 0,
+      "powers": 3,
+      "over": false,
+      "rng": 2631029473
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 16,
+      "dist": 172,
+      "npc": [
+       131,
+       142,
+       165
+      ],
+      "stamina": 25,
+      "combo": 0,
+      "bestCombo": 15,
+      "score": 1560,
+      "perfect": 12,
+      "good": 3,
+      "ok": 0,
+      "misses": 1,
+      "powers": 3,
+      "over": false,
+      "rng": 412133456
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "next": 16,
+      "dist": 172,
+      "npc": [
+       131,
+       142,
+       165
+      ],
+      "stamina": 25,
+      "combo": 0,
+      "bestCombo": 15,
+      "score": 1560,
+      "perfect": 12,
+      "good": 3,
+      "ok": 0,
+      "misses": 1,
+      "powers": 3,
+      "over": true,
+      "rng": 412133456
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 1560,
+    "place": 1,
+    "dist": 172,
+    "bestCombo": 15,
+    "misses": 1
+   }
+  },
+  {
+   "name": "level 3: good strokes, combo broken every 9 beats",
+   "config": {
+    "level": 3,
+    "course": 480,
+    "maxStrokes": 90,
+    "startGapMs": [
+     760,
+     700,
+     640,
+     590,
+     540
+    ],
+    "minGapMs": [
+     560,
+     520,
+     480,
+     440,
+     400
+    ],
+    "speedupEvery": 6,
+    "speedupMs": 20,
+    "perfectMs": 50,
+    "goodMs": 100,
+    "okMs": 150,
+    "perfectGain": 10,
+    "goodGain": 9,
+    "okGain": 7,
+    "missGain": 2,
+    "comboStep": 8,
+    "maxBonus": 3,
+    "maxStamina": 100,
+    "powerCost": 25,
+    "regen": 5,
+    "powerPct": 150,
+    "npcBase": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "npcSkill": [
+     -1,
+     0,
+     1
+    ],
+    "npcJitter": 2,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "powerMult": 2
+   },
+   "seed": 2024,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 1,
+      "dist": 9,
+      "npc": [
+       8,
+       9,
+       9
+      ],
+      "stamina": 100,
+      "combo": 1,
+      "bestCombo": 1,
+      "score": 60,
+      "perfect": 0,
+      "good": 1,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1180324480
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 2,
+      "dist": 18,
+      "npc": [
+       14,
+       18,
+       18
+      ],
+      "stamina": 100,
+      "combo": 2,
+      "bestCombo": 2,
+      "score": 120,
+      "perfect": 0,
+      "good": 2,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1663492933
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 3,
+      "dist": 27,
+      "npc": [
+       21,
+       25,
+       27
+      ],
+      "stamina": 100,
+      "combo": 3,
+      "bestCombo": 3,
+      "score": 180,
+      "perfect": 0,
+      "good": 3,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1093102459
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 4,
+      "dist": 36,
+      "npc": [
+       28,
+       33,
+       35
+      ],
+      "stamina": 100,
+      "combo": 4,
+      "bestCombo": 4,
+      "score": 240,
+      "perfect": 0,
+      "good": 4,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 915624993
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 5,
+      "dist": 45,
+      "npc": [
+       36,
+       42,
+       45
+      ],
+      "stamina": 100,
+      "combo": 5,
+      "bestCombo": 5,
+      "score": 300,
+      "perfect": 0,
+      "good": 5,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 3354122759
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 6,
+      "dist": 54,
+      "npc": [
+       43,
+       51,
+       54
+      ],
+      "stamina": 100,
+      "combo": 6,
+      "bestCombo": 6,
+      "score": 360,
+      "perfect": 0,
+      "good": 6,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1939357135
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 7,
+      "dist": 63,
+      "npc": [
+       49,
+       60,
+       64
+      ],
+      "stamina": 100,
+      "combo": 7,
+      "bestCombo": 7,
+      "score": 420,
+      "perfect": 0,
+      "good": 7,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2607910985
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 8,
+      "dist": 73,
+      "npc": [
+       55,
+       69,
+       72
+      ],
+      "stamina": 100,
+      "combo": 8,
+      "bestCombo": 8,
+      "score": 480,
+      "perfect": 0,
+      "good": 8,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 142938768
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 9,
+      "dist": 75,
+      "npc": [
+       61,
+       76,
+       80
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 8,
+      "score": 480,
+      "perfect": 0,
+      "good": 8,
+      "ok": 0,
+      "misses": 1,
+      "powers": 0,
+      "over": false,
+      "rng": 2845842396
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 10,
+      "dist": 84,
+      "npc": [
+       69,
+       85,
+       89
+      ],
+      "stamina": 100,
+      "combo": 1,
+      "bestCombo": 8,
+      "score": 540,
+      "perfect": 0,
+      "good": 9,
+      "ok": 0,
+      "misses": 1,
+      "powers": 0,
+      "over": false,
+      "rng": 2609424409
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 11,
+      "dist": 93,
+      "npc": [
+       77,
+       94,
+       98
+      ],
+      "stamina": 100,
+      "combo": 2,
+      "bestCombo": 8,
+      "score": 600,
+      "perfect": 0,
+      "good": 10,
+      "ok": 0,
+      "misses": 1,
+      "powers": 0,
+      "over": false,
+      "rng": 1022301952
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 12,
+      "dist": 102,
+      "npc": [
+       83,
+       101,
+       106
+      ],
+      "stamina": 100,
+      "combo": 3,
+      "bestCombo": 8,
+      "score": 660,
+      "perfect": 0,
+      "good": 11,
+      "ok": 0,
+      "misses": 1,
+      "powers": 0,
+      "over": false,
+      "rng": 1008749205
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 13,
+      "dist": 111,
+      "npc": [
+       90,
+       109,
+       115
+      ],
+      "stamina": 100,
+      "combo": 4,
+      "bestCombo": 8,
+      "score": 720,
+      "perfect": 0,
+      "good": 12,
+      "ok": 0,
+      "misses": 1,
+      "powers": 0,
+      "over": false,
+      "rng": 4272719917
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 14,
+      "dist": 120,
+      "npc": [
+       97,
+       117,
+       124
+      ],
+      "stamina": 100,
+      "combo": 5,
+      "bestCombo": 8,
+      "score": 780,
+      "perfect": 0,
+      "good": 13,
+      "ok": 0,
+      "misses": 1,
+      "powers": 0,
+      "over": false,
+      "rng": 2095544824
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 15,
+      "dist": 129,
+      "npc": [
+       104,
+       124,
+       133
+      ],
+      "stamina": 100,
+      "combo": 6,
+      "bestCombo": 8,
+      "score": 840,
+      "perfect": 0,
+      "good": 14,
+      "ok": 0,
+      "misses": 1,
+      "powers": 0,
+      "over": false,
+      "rng": 1638800647
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 16,
+      "dist": 138,
+      "npc": [
+       111,
+       133,
+       143
+      ],
+      "stamina": 100,
+      "combo": 7,
+      "bestCombo": 8,
+      "score": 900,
+      "perfect": 0,
+      "good": 15,
+      "ok": 0,
+      "misses": 1,
+      "powers": 0,
+      "over": false,
+      "rng": 277607294
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 17,
+      "dist": 148,
+      "npc": [
+       119,
+       142,
+       151
+      ],
+      "stamina": 100,
+      "combo": 8,
+      "bestCombo": 8,
+      "score": 960,
+      "perfect": 0,
+      "good": 16,
+      "ok": 0,
+      "misses": 1,
+      "powers": 0,
+      "over": false,
+      "rng": 2803015551
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 18,
+      "dist": 150,
+      "npc": [
+       127,
+       151,
+       160
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 8,
+      "score": 960,
+      "perfect": 0,
+      "good": 16,
+      "ok": 0,
+      "misses": 2,
+      "powers": 0,
+      "over": false,
+      "rng": 1803684616
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 19,
+      "dist": 159,
+      "npc": [
+       134,
+       160,
+       169
+      ],
+      "stamina": 100,
+      "combo": 1,
+      "bestCombo": 8,
+      "score": 1020,
+      "perfect": 0,
+      "good": 17,
+      "ok": 0,
+      "misses": 2,
+      "powers": 0,
+      "over": false,
+      "rng": 1029695917
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 20,
+      "dist": 168,
+      "npc": [
+       141,
+       167,
+       178
+      ],
+      "stamina": 100,
+      "combo": 2,
+      "bestCombo": 8,
+      "score": 1080,
+      "perfect": 0,
+      "good": 18,
+      "ok": 0,
+      "misses": 2,
+      "powers": 0,
+      "over": false,
+      "rng": 2365264846
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 21,
+      "dist": 177,
+      "npc": [
+       149,
+       176,
+       188
+      ],
+      "stamina": 100,
+      "combo": 3,
+      "bestCombo": 8,
+      "score": 1140,
+      "perfect": 0,
+      "good": 19,
+      "ok": 0,
+      "misses": 2,
+      "powers": 0,
+      "over": false,
+      "rng": 3405169700
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 22,
+      "dist": 186,
+      "npc": [
+       157,
+       184,
+       198
+      ],
+      "stamina": 100,
+      "combo": 4,
+      "bestCombo": 8,
+      "score": 1200,
+      "perfect": 0,
+      "good": 20,
+      "ok": 0,
+      "misses": 2,
+      "powers": 0,
+      "over": false,
+      "rng": 1053986090
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 23,
+      "dist": 195,
+      "npc": [
+       164,
+       193,
+       208
+      ],
+      "stamina": 100,
+      "combo": 5,
+      "bestCombo": 8,
+      "score": 1260,
+      "perfect": 0,
+      "good": 21,
+      "ok": 0,
+      "misses": 2,
+      "powers": 0,
+      "over": false,
+      "rng": 1221058190
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 24,
+      "dist": 204,
+      "npc": [
+       171,
+       200,
+       217
+      ],
+      "stamina": 100,
+      "combo": 6,
+      "bestCombo": 8,
+      "score": 1320,
+      "perfect": 0,
+      "good": 22,
+      "ok": 0,
+      "misses": 2,
+      "powers": 0,
+      "over": false,
+      "rng": 1972895734
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 25,
+      "dist": 213,
+      "npc": [
+       178,
+       208,
+       227
+      ],
+      "stamina": 100,
+      "combo": 7,
+      "bestCombo": 8,
+      "score": 1380,
+      "perfect": 0,
+      "good": 23,
+      "ok": 0,
+      "misses": 2,
+      "powers": 0,
+      "over": false,
+      "rng": 309947942
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 26,
+      "dist": 223,
+      "npc": [
+       185,
+       215,
+       235
+      ],
+      "stamina": 100,
+      "combo": 8,
+      "bestCombo": 8,
+      "score": 1440,
+      "perfect": 0,
+      "good": 24,
+      "ok": 0,
+      "misses": 2,
+      "powers": 0,
+      "over": false,
+      "rng": 2044454640
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 27,
+      "dist": 225,
+      "npc": [
+       193,
+       222,
+       244
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 8,
+      "score": 1440,
+      "perfect": 0,
+      "good": 24,
+      "ok": 0,
+      "misses": 3,
+      "powers": 0,
+      "over": false,
+      "rng": 3187909978
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 28,
+      "dist": 234,
+      "npc": [
+       199,
+       229,
+       253
+      ],
+      "stamina": 100,
+      "combo": 1,
+      "bestCombo": 8,
+      "score": 1500,
+      "perfect": 0,
+      "good": 25,
+      "ok": 0,
+      "misses": 3,
+      "powers": 0,
+      "over": false,
+      "rng": 2891753506
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 29,
+      "dist": 243,
+      "npc": [
+       205,
+       238,
+       262
+      ],
+      "stamina": 100,
+      "combo": 2,
+      "bestCombo": 8,
+      "score": 1560,
+      "perfect": 0,
+      "good": 26,
+      "ok": 0,
+      "misses": 3,
+      "powers": 0,
+      "over": false,
+      "rng": 2215463971
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 30,
+      "dist": 252,
+      "npc": [
+       212,
+       245,
+       270
+      ],
+      "stamina": 100,
+      "combo": 3,
+      "bestCombo": 8,
+      "score": 1620,
+      "perfect": 0,
+      "good": 27,
+      "ok": 0,
+      "misses": 3,
+      "powers": 0,
+      "over": false,
+      "rng": 655588782
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 31,
+      "dist": 261,
+      "npc": [
+       218,
+       252,
+       278
+      ],
+      "stamina": 100,
+      "combo": 4,
+      "bestCombo": 8,
+      "score": 1680,
+      "perfect": 0,
+      "good": 28,
+      "ok": 0,
+      "misses": 3,
+      "powers": 0,
+      "over": false,
+      "rng": 3728332062
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 32,
+      "dist": 270,
+      "npc": [
+       224,
+       259,
+       287
+      ],
+      "stamina": 100,
+      "combo": 5,
+      "bestCombo": 8,
+      "score": 1740,
+      "perfect": 0,
+      "good": 29,
+      "ok": 0,
+      "misses": 3,
+      "powers": 0,
+      "over": false,
+      "rng": 1992411502
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 33,
+      "dist": 279,
+      "npc": [
+       231,
+       266,
+       296
+      ],
+      "stamina": 100,
+      "combo": 6,
+      "bestCombo": 8,
+      "score": 1800,
+      "perfect": 0,
+      "good": 30,
+      "ok": 0,
+      "misses": 3,
+      "powers": 0,
+      "over": false,
+      "rng": 181488142
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 34,
+      "dist": 288,
+      "npc": [
+       238,
+       275,
+       305
+      ],
+      "stamina": 100,
+      "combo": 7,
+      "bestCombo": 8,
+      "score": 1860,
+      "perfect": 0,
+      "good": 31,
+      "ok": 0,
+      "misses": 3,
+      "powers": 0,
+      "over": false,
+      "rng": 1007163364
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 35,
+      "dist": 298,
+      "npc": [
+       245,
+       283,
+       315
+      ],
+      "stamina": 100,
+      "combo": 8,
+      "bestCombo": 8,
+      "score": 1920,
+      "perfect": 0,
+      "good": 32,
+      "ok": 0,
+      "misses": 3,
+      "powers": 0,
+      "over": false,
+      "rng": 3357364934
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 36,
+      "dist": 300,
+      "npc": [
+       251,
+       290,
+       323
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 8,
+      "score": 1920,
+      "perfect": 0,
+      "good": 32,
+      "ok": 0,
+      "misses": 4,
+      "powers": 0,
+      "over": false,
+      "rng": 1001628219
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 37,
+      "dist": 309,
+      "npc": [
+       259,
+       297,
+       332
+      ],
+      "stamina": 100,
+      "combo": 1,
+      "bestCombo": 8,
+      "score": 1980,
+      "perfect": 0,
+      "good": 33,
+      "ok": 0,
+      "misses": 4,
+      "powers": 0,
+      "over": false,
+      "rng": 734624125
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 38,
+      "dist": 318,
+      "npc": [
+       267,
+       305,
+       340
+      ],
+      "stamina": 100,
+      "combo": 2,
+      "bestCombo": 8,
+      "score": 2040,
+      "perfect": 0,
+      "good": 34,
+      "ok": 0,
+      "misses": 4,
+      "powers": 0,
+      "over": false,
+      "rng": 2373049287
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 39,
+      "dist": 327,
+      "npc": [
+       274,
+       312,
+       350
+      ],
+      "stamina": 100,
+      "combo": 3,
+      "bestCombo": 8,
+      "score": 2100,
+      "perfect": 0,
+      "good": 35,
+      "ok": 0,
+      "misses": 4,
+      "powers": 0,
+      "over": false,
+      "rng": 1861668809
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 40,
+      "dist": 336,
+      "npc": [
+       281,
+       320,
+       360
+      ],
+      "stamina": 100,
+      "combo": 4,
+      "bestCombo": 8,
+      "score": 2160,
+      "perfect": 0,
+      "good": 36,
+      "ok": 0,
+      "misses": 4,
+      "powers": 0,
+      "over": false,
+      "rng": 3757851332
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 41,
+      "dist": 345,
+      "npc": [
+       288,
+       329,
+       369
+      ],
+      "stamina": 100,
+      "combo": 5,
+      "bestCombo": 8,
+      "score": 2220,
+      "perfect": 0,
+      "good": 37,
+      "ok": 0,
+      "misses": 4,
+      "powers": 0,
+      "over": false,
+      "rng": 2215393507
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 42,
+      "dist": 354,
+      "npc": [
+       296,
+       338,
+       378
+      ],
+      "stamina": 100,
+      "combo": 6,
+      "bestCombo": 8,
+      "score": 2280,
+      "perfect": 0,
+      "good": 38,
+      "ok": 0,
+      "misses": 4,
+      "powers": 0,
+      "over": false,
+      "rng": 3332548762
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 43,
+      "dist": 363,
+      "npc": [
+       302,
+       347,
+       388
+      ],
+      "stamina": 100,
+      "combo": 7,
+      "bestCombo": 8,
+      "score": 2340,
+      "perfect": 0,
+      "good": 39,
+      "ok": 0,
+      "misses": 4,
+      "powers": 0,
+      "over": false,
+      "rng": 3612199145
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 44,
+      "dist": 373,
+      "npc": [
+       310,
+       354,
+       398
+      ],
+      "stamina": 100,
+      "combo": 8,
+      "bestCombo": 8,
+      "score": 2400,
+      "perfect": 0,
+      "good": 40,
+      "ok": 0,
+      "misses": 4,
+      "powers": 0,
+      "over": false,
+      "rng": 752146904
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "miss"
+     },
+     "state": {
+      "next": 45,
+      "dist": 375,
+      "npc": [
+       317,
+       362,
+       407
+      ],
+      "stamina": 100,
+      "combo": 0,
+      "bestCombo": 8,
+      "score": 2400,
+      "perfect": 0,
+      "good": 40,
+      "ok": 0,
+      "misses": 5,
+      "powers": 0,
+      "over": false,
+      "rng": 3133592539
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 46,
+      "dist": 384,
+      "npc": [
+       324,
+       369,
+       415
+      ],
+      "stamina": 100,
+      "combo": 1,
+      "bestCombo": 8,
+      "score": 2460,
+      "perfect": 0,
+      "good": 41,
+      "ok": 0,
+      "misses": 5,
+      "powers": 0,
+      "over": false,
+      "rng": 2210697837
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 47,
+      "dist": 393,
+      "npc": [
+       331,
+       376,
+       424
+      ],
+      "stamina": 100,
+      "combo": 2,
+      "bestCombo": 8,
+      "score": 2520,
+      "perfect": 0,
+      "good": 42,
+      "ok": 0,
+      "misses": 5,
+      "powers": 0,
+      "over": false,
+      "rng": 3852145636
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 48,
+      "dist": 402,
+      "npc": [
+       337,
+       384,
+       434
+      ],
+      "stamina": 100,
+      "combo": 3,
+      "bestCombo": 8,
+      "score": 2580,
+      "perfect": 0,
+      "good": 43,
+      "ok": 0,
+      "misses": 5,
+      "powers": 0,
+      "over": false,
+      "rng": 2370571499
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 49,
+      "dist": 411,
+      "npc": [
+       343,
+       392,
+       442
+      ],
+      "stamina": 100,
+      "combo": 4,
+      "bestCombo": 8,
+      "score": 2640,
+      "perfect": 0,
+      "good": 44,
+      "ok": 0,
+      "misses": 5,
+      "powers": 0,
+      "over": false,
+      "rng": 2200485795
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 50,
+      "dist": 420,
+      "npc": [
+       349,
+       400,
+       451
+      ],
+      "stamina": 100,
+      "combo": 5,
+      "bestCombo": 8,
+      "score": 2700,
+      "perfect": 0,
+      "good": 45,
+      "ok": 0,
+      "misses": 5,
+      "powers": 0,
+      "over": false,
+      "rng": 1044563515
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 51,
+      "dist": 429,
+      "npc": [
+       355,
+       408,
+       461
+      ],
+      "stamina": 100,
+      "combo": 6,
+      "bestCombo": 8,
+      "score": 2760,
+      "perfect": 0,
+      "good": 46,
+      "ok": 0,
+      "misses": 5,
+      "powers": 0,
+      "over": false,
+      "rng": 1416127706
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 52,
+      "dist": 438,
+      "npc": [
+       362,
+       415,
+       471
+      ],
+      "stamina": 100,
+      "combo": 7,
+      "bestCombo": 8,
+      "score": 2820,
+      "perfect": 0,
+      "good": 47,
+      "ok": 0,
+      "misses": 5,
+      "powers": 0,
+      "over": false,
+      "rng": 1077577292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 80
+     },
+     "state": {
+      "next": 53,
+      "dist": 448,
+      "npc": [
+       370,
+       423,
+       481
+      ],
+      "stamina": 100,
+      "combo": 8,
+      "bestCombo": 8,
+      "score": 2880,
+      "perfect": 0,
+      "good": 48,
+      "ok": 0,
+      "misses": 5,
+      "powers": 0,
+      "over": true,
+      "rng": 4100836718
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 2,
+    "score": 2880,
+    "place": 2,
+    "dist": 448,
+    "bestCombo": 8,
+    "misses": 5
+   }
+  },
+  {
+   "name": "level 5: seed 0 (golden seed), all perfect normal strokes",
+   "config": {
+    "level": 5,
+    "course": 480,
+    "maxStrokes": 90,
+    "startGapMs": [
+     760,
+     700,
+     640,
+     590,
+     540
+    ],
+    "minGapMs": [
+     560,
+     520,
+     480,
+     440,
+     400
+    ],
+    "speedupEvery": 6,
+    "speedupMs": 20,
+    "perfectMs": 50,
+    "goodMs": 100,
+    "okMs": 150,
+    "perfectGain": 10,
+    "goodGain": 9,
+    "okGain": 7,
+    "missGain": 2,
+    "comboStep": 8,
+    "maxBonus": 3,
+    "maxStamina": 100,
+    "powerCost": 25,
+    "regen": 5,
+    "powerPct": 150,
+    "npcBase": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "npcSkill": [
+     -1,
+     0,
+     1
+    ],
+    "npcJitter": 2,
+    "perfectPts": 100,
+    "goodPts": 60,
+    "okPts": 30,
+    "powerMult": 2
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 1,
+      "dist": 10,
+      "npc": [
+       10,
+       9,
+       12
+      ],
+      "stamina": 100,
+      "combo": 1,
+      "bestCombo": 1,
+      "score": 100,
+      "perfect": 1,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2075758394
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 2,
+      "dist": 20,
+      "npc": [
+       19,
+       19,
+       22
+      ],
+      "stamina": 100,
+      "combo": 2,
+      "bestCombo": 2,
+      "score": 200,
+      "perfect": 2,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 4186559031
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 3,
+      "dist": 30,
+      "npc": [
+       28,
+       29,
+       32
+      ],
+      "stamina": 100,
+      "combo": 3,
+      "bestCombo": 3,
+      "score": 300,
+      "perfect": 3,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2831543865
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 4,
+      "dist": 40,
+      "npc": [
+       37,
+       40,
+       42
+      ],
+      "stamina": 100,
+      "combo": 4,
+      "bestCombo": 4,
+      "score": 400,
+      "perfect": 4,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 4179142836
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 5,
+      "dist": 50,
+      "npc": [
+       47,
+       50,
+       54
+      ],
+      "stamina": 100,
+      "combo": 5,
+      "bestCombo": 5,
+      "score": 500,
+      "perfect": 5,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 202928312
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 6,
+      "dist": 60,
+      "npc": [
+       56,
+       61,
+       64
+      ],
+      "stamina": 100,
+      "combo": 6,
+      "bestCombo": 6,
+      "score": 600,
+      "perfect": 6,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1981661406
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 7,
+      "dist": 70,
+      "npc": [
+       66,
+       70,
+       76
+      ],
+      "stamina": 100,
+      "combo": 7,
+      "bestCombo": 7,
+      "score": 700,
+      "perfect": 7,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2228505791
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 8,
+      "dist": 81,
+      "npc": [
+       76,
+       81,
+       88
+      ],
+      "stamina": 100,
+      "combo": 8,
+      "bestCombo": 8,
+      "score": 800,
+      "perfect": 8,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 48886946
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 9,
+      "dist": 92,
+      "npc": [
+       86,
+       92,
+       100
+      ],
+      "stamina": 100,
+      "combo": 9,
+      "bestCombo": 9,
+      "score": 900,
+      "perfect": 9,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 3509928938
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 10,
+      "dist": 103,
+      "npc": [
+       96,
+       102,
+       110
+      ],
+      "stamina": 100,
+      "combo": 10,
+      "bestCombo": 10,
+      "score": 1000,
+      "perfect": 10,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 4218067572
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 11,
+      "dist": 114,
+      "npc": [
+       106,
+       111,
+       120
+      ],
+      "stamina": 100,
+      "combo": 11,
+      "bestCombo": 11,
+      "score": 1100,
+      "perfect": 11,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 3176708715
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 12,
+      "dist": 125,
+      "npc": [
+       116,
+       120,
+       130
+      ],
+      "stamina": 100,
+      "combo": 12,
+      "bestCombo": 12,
+      "score": 1200,
+      "perfect": 12,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1218914682
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 13,
+      "dist": 136,
+      "npc": [
+       126,
+       129,
+       140
+      ],
+      "stamina": 100,
+      "combo": 13,
+      "bestCombo": 13,
+      "score": 1300,
+      "perfect": 13,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 3023444142
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 14,
+      "dist": 147,
+      "npc": [
+       134,
+       138,
+       151
+      ],
+      "stamina": 100,
+      "combo": 14,
+      "bestCombo": 14,
+      "score": 1400,
+      "perfect": 14,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1723544179
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 15,
+      "dist": 158,
+      "npc": [
+       144,
+       149,
+       162
+      ],
+      "stamina": 100,
+      "combo": 15,
+      "bestCombo": 15,
+      "score": 1500,
+      "perfect": 15,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 3332931190
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 16,
+      "dist": 170,
+      "npc": [
+       153,
+       158,
+       174
+      ],
+      "stamina": 100,
+      "combo": 16,
+      "bestCombo": 16,
+      "score": 1600,
+      "perfect": 16,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 4266533798
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 17,
+      "dist": 182,
+      "npc": [
+       161,
+       167,
+       184
+      ],
+      "stamina": 100,
+      "combo": 17,
+      "bestCombo": 17,
+      "score": 1700,
+      "perfect": 17,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2659138254
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 18,
+      "dist": 194,
+      "npc": [
+       170,
+       178,
+       195
+      ],
+      "stamina": 100,
+      "combo": 18,
+      "bestCombo": 18,
+      "score": 1800,
+      "perfect": 18,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1228870468
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 19,
+      "dist": 206,
+      "npc": [
+       180,
+       189,
+       205
+      ],
+      "stamina": 100,
+      "combo": 19,
+      "bestCombo": 19,
+      "score": 1900,
+      "perfect": 19,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 4029330039
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 20,
+      "dist": 218,
+      "npc": [
+       189,
+       200,
+       216
+      ],
+      "stamina": 100,
+      "combo": 20,
+      "bestCombo": 20,
+      "score": 2000,
+      "perfect": 20,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2540614072
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 21,
+      "dist": 230,
+      "npc": [
+       197,
+       211,
+       226
+      ],
+      "stamina": 100,
+      "combo": 21,
+      "bestCombo": 21,
+      "score": 2100,
+      "perfect": 21,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2472055854
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 22,
+      "dist": 242,
+      "npc": [
+       205,
+       222,
+       236
+      ],
+      "stamina": 100,
+      "combo": 22,
+      "bestCombo": 22,
+      "score": 2200,
+      "perfect": 22,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 3118684623
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 23,
+      "dist": 254,
+      "npc": [
+       213,
+       231,
+       246
+      ],
+      "stamina": 100,
+      "combo": 23,
+      "bestCombo": 23,
+      "score": 2300,
+      "perfect": 23,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1302420144
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 24,
+      "dist": 267,
+      "npc": [
+       223,
+       241,
+       256
+      ],
+      "stamina": 100,
+      "combo": 24,
+      "bestCombo": 24,
+      "score": 2400,
+      "perfect": 24,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 4028334525
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 25,
+      "dist": 280,
+      "npc": [
+       232,
+       252,
+       266
+      ],
+      "stamina": 100,
+      "combo": 25,
+      "bestCombo": 25,
+      "score": 2500,
+      "perfect": 25,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 4011210951
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 26,
+      "dist": 293,
+      "npc": [
+       241,
+       261,
+       278
+      ],
+      "stamina": 100,
+      "combo": 26,
+      "bestCombo": 26,
+      "score": 2600,
+      "perfect": 26,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2864684075
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 27,
+      "dist": 306,
+      "npc": [
+       250,
+       270,
+       288
+      ],
+      "stamina": 100,
+      "combo": 27,
+      "bestCombo": 27,
+      "score": 2700,
+      "perfect": 27,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2287260933
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 28,
+      "dist": 319,
+      "npc": [
+       259,
+       281,
+       300
+      ],
+      "stamina": 100,
+      "combo": 28,
+      "bestCombo": 28,
+      "score": 2800,
+      "perfect": 28,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1593092576
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 29,
+      "dist": 332,
+      "npc": [
+       268,
+       291,
+       311
+      ],
+      "stamina": 100,
+      "combo": 29,
+      "bestCombo": 29,
+      "score": 2900,
+      "perfect": 29,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1064144518
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 30,
+      "dist": 345,
+      "npc": [
+       278,
+       301,
+       321
+      ],
+      "stamina": 100,
+      "combo": 30,
+      "bestCombo": 30,
+      "score": 3000,
+      "perfect": 30,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2484542316
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 31,
+      "dist": 358,
+      "npc": [
+       287,
+       312,
+       332
+      ],
+      "stamina": 100,
+      "combo": 31,
+      "bestCombo": 31,
+      "score": 3100,
+      "perfect": 31,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1051239964
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 32,
+      "dist": 371,
+      "npc": [
+       296,
+       321,
+       344
+      ],
+      "stamina": 100,
+      "combo": 32,
+      "bestCombo": 32,
+      "score": 3200,
+      "perfect": 32,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 135874808
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 33,
+      "dist": 384,
+      "npc": [
+       306,
+       330,
+       354
+      ],
+      "stamina": 100,
+      "combo": 33,
+      "bestCombo": 33,
+      "score": 3300,
+      "perfect": 33,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2566725357
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 34,
+      "dist": 397,
+      "npc": [
+       316,
+       340,
+       366
+      ],
+      "stamina": 100,
+      "combo": 34,
+      "bestCombo": 34,
+      "score": 3400,
+      "perfect": 34,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 1584187553
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 35,
+      "dist": 410,
+      "npc": [
+       326,
+       350,
+       378
+      ],
+      "stamina": 100,
+      "combo": 35,
+      "bestCombo": 35,
+      "score": 3500,
+      "perfect": 35,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 624007325
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 36,
+      "dist": 423,
+      "npc": [
+       335,
+       361,
+       390
+      ],
+      "stamina": 100,
+      "combo": 36,
+      "bestCombo": 36,
+      "score": 3600,
+      "perfect": 36,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 4286294207
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 37,
+      "dist": 436,
+      "npc": [
+       344,
+       370,
+       402
+      ],
+      "stamina": 100,
+      "combo": 37,
+      "bestCombo": 37,
+      "score": 3700,
+      "perfect": 37,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 3438786272
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 38,
+      "dist": 449,
+      "npc": [
+       352,
+       381,
+       413
+      ],
+      "stamina": 100,
+      "combo": 38,
+      "bestCombo": 38,
+      "score": 3800,
+      "perfect": 38,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 639592627
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 39,
+      "dist": 462,
+      "npc": [
+       360,
+       392,
+       424
+      ],
+      "stamina": 100,
+      "combo": 39,
+      "bestCombo": 39,
+      "score": 3900,
+      "perfect": 39,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2984086147
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 40,
+      "dist": 475,
+      "npc": [
+       370,
+       402,
+       435
+      ],
+      "stamina": 100,
+      "combo": 40,
+      "bestCombo": 40,
+      "score": 4000,
+      "perfect": 40,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": false,
+      "rng": 2558710159
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "hit",
+      "input": 0,
+      "errMs": 0
+     },
+     "state": {
+      "next": 41,
+      "dist": 488,
+      "npc": [
+       380,
+       412,
+       446
+      ],
+      "stamina": 100,
+      "combo": 41,
+      "bestCombo": 41,
+      "score": 4100,
+      "perfect": 41,
+      "good": 0,
+      "ok": 0,
+      "misses": 0,
+      "powers": 0,
+      "over": true,
+      "rng": 3318856240
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 4100,
+    "place": 1,
+    "dist": 488,
+    "bestCombo": 41,
+    "misses": 0
+   }
+  }
+ ]
+}

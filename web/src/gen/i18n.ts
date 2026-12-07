@@ -1255,6 +1255,17 @@ export type MessageKey =
   | "kendamaDrop"
   | "kendamaCombo"
   | "kendamaDrops"
+  | "mg_dragonboat"
+  | "dragonboatRules1"
+  | "dragonboatRules2"
+  | "dragonboatRules3"
+  | "dragonboatPerfect"
+  | "dragonboatGood"
+  | "dragonboatOk"
+  | "dragonboatMiss"
+  | "dragonboatPower"
+  | "dragonboatCombo"
+  | "dragonboatPlace"
   | "mg_shogi"
   | "shogiRules1"
   | "shogiRules2"
@@ -1262,6 +1273,32 @@ export type MessageKey =
   | "shogiCheck"
   | "shogiHand"
   | "shogiMaterial"
+  | "mg_mahjong"
+  | "mahjongRules1"
+  | "mahjongRules2"
+  | "mahjongRules3"
+  | "mahjongOpp"
+  | "mahjongTiles"
+  | "mahjongWall"
+  | "mahjongYourTurn"
+  | "mahjongClaim"
+  | "mahjongWaitNpc"
+  | "mahjongDiscardBtn"
+  | "mahjongWin"
+  | "mahjongKong"
+  | "mahjongPung"
+  | "mahjongChow"
+  | "mahjongPass"
+  | "mahjongFan"
+  | "mahjongSelf"
+  | "mahjongRon"
+  | "mahjongWallOut"
+  | "mg_xiangqi"
+  | "xiangqiRules1"
+  | "xiangqiRules2"
+  | "xiangqiRules3"
+  | "xiangqiCheck"
+  | "xiangqiMaterial"
   | "lm_corcovado_summit_title"
   | "lm_corcovado_summit_text"
   | "lm_sugarloaf_title"
@@ -2567,6 +2604,17 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     kendamaDrop: "Upuštěno!",
     kendamaCombo: "{n} v řadě",
     kendamaDrops: "Upuštění {n}/{max}",
+    mg_dragonboat: "Dračí lodě",
+    dragonboatRules1: "Závod se třemi posádkami přes přístav: klepni při každém úderu bubnu a posádka zabere.",
+    dragonboatRules2: "Tahem nahoru silový záběr: ujede víc, ale unaví posádku; obyčejné záběry jí sílu vrátí.",
+    dragonboatRules3: "Bubeník pořád zrychluje. Drž rytmus, sbírej kombo a projeď cílem první.",
+    dragonboatPerfect: "Přesně!",
+    dragonboatGood: "Dobře",
+    dragonboatOk: "Ujde",
+    dragonboatMiss: "Mimo rytmus!",
+    dragonboatPower: "Silový záběr!",
+    dragonboatCombo: "{n} v souhře",
+    dragonboatPlace: "Pořadí {n}/{max}",
     mg_shogi: "Šógi",
     shogiRules1: "Šógi na malé desce 5 × 5: začínáš zespodu, klepnutím na kámen uvidíš, kam smí.",
     shogiRules2: "Sebrané kameny jdou do ruky, klepni na kámen v ruce a vysaď ho na prázdné pole. Kámen v poslední řadě se promění.",
@@ -2574,6 +2622,32 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     shogiCheck: "Šach!",
     shogiHand: "V ruce",
     shogiMaterial: "Materiál {player} : {ai}",
+    mg_mahjong: "Mahjong",
+    mahjongRules1: "Každý drží 13 kamenů. Na tahu si lízneš ze zdi a jeden odhodíš: dvakrát ťukni na kámen, nebo ho táhni nahoru.",
+    mahjongRules2: "Vyhraješ se čtyřmi sadami a párem: postupka tří v jedné barvě (chow), tři stejné (pung) nebo čtyři (kong). Vyhrává i sedm párů. Cizí odhoz můžeš vzít, když ti doplní sadu nebo vyhraje.",
+    mahjongRules3: "Fan za ruku: vlastní dobrání, skrytá ruka, samé trojice, jedna barva, trojice draků a větrů. Velká ruka má tři hvězdy.",
+    mahjongOpp: "Hráč {n}",
+    mahjongTiles: "{n} k.",
+    mahjongWall: "ve zdi {n}",
+    mahjongYourTurn: "Jsi na tahu: odhoď kámen",
+    mahjongClaim: "Vzít odhoz?",
+    mahjongWaitNpc: "Hrají ostatní",
+    mahjongDiscardBtn: "Odhodit",
+    mahjongWin: "Mahjong!",
+    mahjongKong: "Kong",
+    mahjongPung: "Pung",
+    mahjongChow: "Chow",
+    mahjongPass: "Nechat",
+    mahjongFan: "{n} fan",
+    mahjongSelf: "Vlastní dobrání",
+    mahjongRon: "Z odhozu",
+    mahjongWallOut: "Došla zeď",
+    mg_xiangqi: "Čínské šachy",
+    xiangqiRules1: "Xiangqi na stolku v parku: hraješ červenými zespodu a začínáš, klepnutím na kámen uvidíš, kam smí.",
+    xiangqiRules2: "Generál a rádci zůstávají v paláci, sloni nepřejdou řeku, koně zastaví kámen vedle něj, dělo bere přes právě jeden kámen.",
+    xiangqiRules3: "Dej černému generálovi mat. Generálové na sebe nesmí vidět ve volném sloupci. Kdo nemá tah, prohrál.",
+    xiangqiCheck: "Šach!",
+    xiangqiMaterial: "Materiál {player} : {ai}",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "Žulový štít 710 metrů nad městem, na jehož vrcholu stojí socha s rozpřaženými pažemi. Z terasy na konci lesní silnice vidíš záliv, lagunu i všechny pláže najednou.",
     lm_sugarloaf_title: "Sugarloaf Mountain",
@@ -3877,6 +3951,17 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     kendamaDrop: "Dropped!",
     kendamaCombo: "{n} combo",
     kendamaDrops: "Drops {n}/{max}",
+    mg_dragonboat: "Dragon boats",
+    dragonboatRules1: "Race three rival crews across the harbour: tap on each drum beat and your crew pulls together.",
+    dragonboatRules2: "Swipe up for a power stroke: it goes further but tires the crew; normal strokes win the strength back.",
+    dragonboatRules3: "The drummer keeps speeding up. Keep the rhythm, build the combo and cross the line first.",
+    dragonboatPerfect: "Perfect!",
+    dragonboatGood: "Good",
+    dragonboatOk: "OK",
+    dragonboatMiss: "Out of time!",
+    dragonboatPower: "Power stroke!",
+    dragonboatCombo: "{n} together",
+    dragonboatPlace: "Place {n}/{max}",
     mg_shogi: "Shōgi",
     shogiRules1: "Shōgi on a small 5 × 5 board: you move first from the bottom; tap a piece to see where it can go.",
     shogiRules2: "Captured pieces join your hand; tap one in your hand to drop it on any empty square. A piece reaching the far row promotes.",
@@ -3884,6 +3969,32 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     shogiCheck: "Check!",
     shogiHand: "In hand",
     shogiMaterial: "Material {player} : {ai}",
+    mg_mahjong: "Mahjong",
+    mahjongRules1: "Everyone holds 13 tiles. On your turn you draw from the wall and discard one; tap a tile twice or swipe it up to discard.",
+    mahjongRules2: "Win with four sets and a pair: runs of three in one suit (chow), three alike (pung) or four (kong). Seven pairs win too. You may claim another player's discard to finish a set or win.",
+    mahjongRules3: "Fan for the hand: self-drawn, concealed, all pungs, one suit, dragon and wind pungs. A big hand earns three stars.",
+    mahjongOpp: "Player {n}",
+    mahjongTiles: "{n} tiles",
+    mahjongWall: "{n} in the wall",
+    mahjongYourTurn: "Your turn: discard a tile",
+    mahjongClaim: "Claim the discard?",
+    mahjongWaitNpc: "The others are playing",
+    mahjongDiscardBtn: "Discard",
+    mahjongWin: "Mahjong!",
+    mahjongKong: "Kong",
+    mahjongPung: "Pung",
+    mahjongChow: "Chow",
+    mahjongPass: "Pass",
+    mahjongFan: "{n} fan",
+    mahjongSelf: "Self-drawn",
+    mahjongRon: "On a discard",
+    mahjongWallOut: "The wall ran out",
+    mg_xiangqi: "Chinese chess",
+    xiangqiRules1: "Xiangqi on the park table: you play red from the bottom and move first; tap a piece to see where it can go.",
+    xiangqiRules2: "The general and advisors stay in the palace, elephants never cross the river, the horse is blocked by a piece beside it, the cannon captures by jumping exactly one piece.",
+    xiangqiRules3: "Checkmate the black general. The two generals may never face each other on an open file. A side with no legal move loses.",
+    xiangqiCheck: "Check!",
+    xiangqiMaterial: "Material {player} : {ai}",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "A granite peak 710 metres above the city, crowned by a statue with open arms. From the terrace at the end of the forest road you see the bay, the lagoon and every beach at once.",
     lm_sugarloaf_title: "Sugarloaf Mountain",
