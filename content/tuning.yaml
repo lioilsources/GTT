@@ -851,6 +851,35 @@ minigames:
     star_pct: [80, 60, 35]
     lead_in_ms: 1500            # UI only
     time_cap_s: 180             # UI only
+  dragonboat:
+    course: 480
+    max_strokes: 90
+    start_gap_ms: [760, 700, 640, 590, 540]
+    min_gap_ms: [560, 520, 480, 440, 400]
+    speedup_every: 6
+    speedup_ms: 20
+    perfect_ms: 50
+    good_ms: 100
+    ok_ms: 150
+    perfect_gain: 10
+    good_gain: 8
+    ok_gain: 6
+    miss_gain: 2
+    combo_step: 8
+    max_bonus: 3
+    max_stamina: 100
+    power_cost: 25
+    regen: 5
+    power_pct: 150
+    npc_base: [6, 7, 8, 9, 10]
+    npc_skill: [-1, 0, 1]       # one rival boat per entry
+    npc_jitter: 2
+    perfect_pts: 100
+    good_pts: 60
+    ok_pts: 30
+    power_mult: 2
+    lead_in_ms: 2000            # UI only
+    time_cap_s: 180             # UI only
   shogi:
     ai_depth: [1, 1, 2, 2, 3]   # negamax plies per AI level 1..5
     ai_error_pct: [40, 25, 12, 5, 0]

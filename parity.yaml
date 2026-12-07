@@ -986,3 +986,12 @@
   lead: flutter
   flutter: done
   web: done
+
+- id: F-145
+  name: "Dračí lodě (Hong Kong local, engine rhythm, závod na úder bubnu, výdrž a silový záběr)"
+  level: P0
+  spec: specs/minigames/dragonboat.md@1
+  vectors: vectors/dragonboat.json
+  lead: web
+  flutter: todo
+  web: todo
