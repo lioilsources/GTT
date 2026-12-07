@@ -788,6 +788,9 @@ var Cities = []City{
 			{ID: "wanchai_drift", Kind: "pier", Minigame: 29, XDm: 17491, YDm: -2446},
 			{ID: "harcourt_start", Kind: "plaza", Minigame: 30, XDm: 5144, YDm: -7228},
 			{ID: "yaumatei_reversi", Kind: "cafe", Minigame: 14, XDm: 10289, YDm: 27799},
+			{ID: "causeway_dragonboat", Kind: "pier", Minigame: 42, XDm: 24179, YDm: -2446},
+			{ID: "wanchai_mahjong", Kind: "cafe", Minigame: 43, XDm: 12141, YDm: -10230},
+			{ID: "victoria_xiangqi", Kind: "park", Minigame: 44, XDm: 29323, YDm: -4670},
 			{ID: "wanchai_garage", Kind: "garage", Minigame: -1, XDm: 14404, YDm: -10008},
 			{ID: "booth_sheung_wan", Kind: "booth", Minigame: -1, XDm: -9260, YDm: 0},
 			{ID: "booth_tsim_sha_tsui", Kind: "booth", Minigame: -1, XDm: 11318, YDm: 12787},
@@ -828,10 +831,10 @@ var Cities = []City{
 }
 
 // Minigames in catalog order (Pose.minigame).
-var Minigames = []string{"sirky", "oko", "dama", "desetitisic", "sipky", "strelnice", "taxi", "koulena", "kulicky", "cara", "nohejbal", "piskvorky", "ctyri", "mlyn", "reversi", "lode", "posuvne", "kviz", "prsi", "srdce", "kostky", "prase", "kulecnik", "bowling", "minigolf", "had", "cihly", "krtek", "hokej", "drift", "sprint", "stickball", "doubledutch", "sachy", "gorodki", "durak", "balik", "dondurma", "okey", "daruma", "kendama", "shogi", "dragonboat", "mahjong", "xiangqi"}
+var Minigames = []string{"sirky", "oko", "dama", "desetitisic", "sipky", "strelnice", "taxi", "koulena", "kulicky", "cara", "nohejbal", "piskvorky", "ctyri", "mlyn", "reversi", "lode", "posuvne", "kviz", "prsi", "srdce", "kostky", "prase", "kulecnik", "bowling", "minigolf", "had", "cihly", "krtek", "hokej", "drift", "sprint", "stickball", "doubledutch", "sachy", "gorodki", "durak", "balik", "dondurma", "okey", "daruma", "kendama", "shogi", "dragonboat", "mahjong", "xiangqi", "futevolei", "pipa"}
 
 // Catalog target_min per minigame in catalog order (Result.ms bound, specs/coop.md v5).
-var MinigameTargetMin = []int{5, 7, 8, 7, 6, 5, 4, 6, 5, 4, 6, 6, 4, 7, 7, 6, 4, 4, 6, 9, 8, 5, 8, 7, 7, 4, 5, 2, 5, 2, 3, 5, 3, 6, 5, 6, 3, 2, 6, 3, 3, 7, 3, 6, 7}
+var MinigameTargetMin = []int{5, 7, 8, 7, 6, 5, 4, 6, 5, 4, 6, 6, 4, 7, 7, 6, 4, 4, 6, 9, 8, 5, 8, 7, 7, 4, 5, 2, 5, 2, 3, 5, 3, 6, 5, 6, 3, 2, 6, 3, 3, 7, 3, 6, 7, 6, 3}
 
 // Cars in CarId order (Look.car).
 var Cars = []string{"bus_city", "bus_iskra", "coupe_nova", "coupe_strada", "hatch_city", "hatch_pip", "hatch_rally", "kolo", "kolobezka", "kombi_fjord", "kombi_woody", "lidovka", "limo_grand", "limo_stretch", "m0_coupe", "micro_cruiser", "micro_scoot", "micro_suzume", "mini_bolt", "mini_dot", "mini_momiji", "mini_pebble", "muscle_brute", "muscle_bulldog", "muscle_thunder", "off_bloc", "off_ridge", "pickup_hauler", "pickup_mesa", "sedan_ceylan", "sedan_crown", "sedan_harbor", "sedan_regent", "sedan_sokol", "spec_grill", "spec_rickshaw", "spec_trike", "super_arrow", "super_lumen", "super_vento", "taxi_ceylan", "taxi_classic", "taxi_kumo", "taxi_metro", "taxi_sokol", "van_box", "van_courier", "van_dolmus", "van_kotori", "van_wander", "vega_roadster", "vet_skyliner", "vet_tourer"}

@@ -2139,7 +2139,9 @@ class TuningMinigames {
         dragonboat = TuningMinigamesDragonboat._(r.sub('dragonboat')),
         shogi = TuningMinigamesShogi._(r.sub('shogi')),
         mahjong = TuningMinigamesMahjong._(r.sub('mahjong')),
-        xiangqi = TuningMinigamesXiangqi._(r.sub('xiangqi'));
+        xiangqi = TuningMinigamesXiangqi._(r.sub('xiangqi')),
+        futevolei = TuningMinigamesFutevolei._(r.sub('futevolei')),
+        pipa = TuningMinigamesPipa._(r.sub('pipa'));
 
   /// hard cap for every minigame (9.2)
   int timeCapS;
@@ -2243,6 +2245,11 @@ class TuningMinigames {
 
   final TuningMinigamesXiangqi xiangqi;
 
+  /// M10 Rio local games (plans/M10_RIO.md bod 6)
+  final TuningMinigamesFutevolei futevolei;
+
+  final TuningMinigamesPipa pipa;
+
   Map<String, Object> toJson() => {
         'time_cap_s': timeCapS,
         'sirky': sirky.toJson(),
@@ -2290,6 +2297,8 @@ class TuningMinigames {
         'shogi': shogi.toJson(),
         'mahjong': mahjong.toJson(),
         'xiangqi': xiangqi.toJson(),
+        'futevolei': futevolei.toJson(),
+        'pipa': pipa.toJson(),
       };
 }
 
@@ -4901,6 +4910,231 @@ class TuningMinigamesXiangqi {
         'fast_plies': fastPlies,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+/// M10 Rio local games (plans/M10_RIO.md bod 6)
+class TuningMinigamesFutevolei {
+  TuningMinigamesFutevolei._(_R r)
+      : halfWidth = r.i('half_width'),
+        depth = r.i('depth'),
+        winPoints = r.i('win_points'),
+        winBy = r.i('win_by'),
+        maxPoints = r.i('max_points'),
+        scatter = r.il('scatter'),
+        serveExtra = r.i('serve_extra'),
+        aiScatter = r.il('ai_scatter'),
+        aiReach = r.il('ai_reach'),
+        playerReach = r.i('player_reach'),
+        reachMin = r.i('reach_min'),
+        sandDrag = r.i('sand_drag'),
+        recover = r.i('recover'),
+        aiRecover = r.il('ai_recover'),
+        aiMargin = r.il('ai_margin'),
+        aiSmart = r.il('ai_smart'),
+        starMargins = r.il('star_margins'),
+        flickMmPerPx = r.d('flick_mm_per_px'),
+        timeCapS = r.i('time_cap_s');
+
+  /// cm, one half of the beach court
+  int halfWidth;
+
+  int depth;
+
+  int winPoints;
+
+  int winBy;
+
+  int maxPoints;
+
+  List<int> scatter;
+
+  /// added to the scatter of the first hit of a rally
+  int serveExtra;
+
+  List<int> aiScatter;
+
+  List<int> aiReach;
+
+  int playerReach;
+
+  int reachMin;
+
+  /// reach lost per hit of the rally
+  int sandDrag;
+
+  /// % of the way back to the centre between hits
+  int recover;
+
+  List<int> aiRecover;
+
+  List<int> aiMargin;
+
+  /// % of AI hits aimed at the corner farthest from the player
+  List<int> aiSmart;
+
+  List<int> starMargins;
+
+  /// UI only (cm per px)
+  double flickMmPerPx;
+
+  /// UI only
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'half_width': halfWidth,
+        'depth': depth,
+        'win_points': winPoints,
+        'win_by': winBy,
+        'max_points': maxPoints,
+        'scatter': scatter,
+        'serve_extra': serveExtra,
+        'ai_scatter': aiScatter,
+        'ai_reach': aiReach,
+        'player_reach': playerReach,
+        'reach_min': reachMin,
+        'sand_drag': sandDrag,
+        'recover': recover,
+        'ai_recover': aiRecover,
+        'ai_margin': aiMargin,
+        'ai_smart': aiSmart,
+        'star_margins': starMargins,
+        'flick_mm_per_px': flickMmPerPx,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningMinigamesPipa {
+  TuningMinigamesPipa._(_R r)
+      : w = r.i('w'),
+        baseP = r.i('base_p'),
+        baseA = r.i('base_a'),
+        startY = r.i('start_y'),
+        minY = r.i('min_y'),
+        maxY = r.i('max_y'),
+        margin = r.i('margin'),
+        speed = r.i('speed'),
+        aiSpeed = r.il('ai_speed'),
+        climb = r.i('climb'),
+        sink = r.i('sink'),
+        stamMax = r.i('stam_max'),
+        drain = r.i('drain'),
+        regen = r.i('regen'),
+        lineHp = r.i('line_hp'),
+        pullPower = r.i('pull_power'),
+        highBonus = r.i('high_bonus'),
+        windTicks = r.i('wind_ticks'),
+        windMax = r.i('wind_max'),
+        crossGap = r.i('cross_gap'),
+        aiReact = r.il('ai_react'),
+        aiJitter = r.il('ai_jitter'),
+        aiRest = r.il('ai_rest'),
+        aiPull = r.il('ai_pull'),
+        roundTicks = r.i('round_ticks'),
+        winsNeeded = r.i('wins_needed'),
+        maxRounds = r.i('max_rounds'),
+        cutPoints = r.i('cut_points'),
+        starScores = r.il('star_scores'),
+        tickHz = r.i('tick_hz'),
+        timeCapS = r.i('time_cap_s');
+
+  int w;
+
+  int baseP;
+
+  int baseA;
+
+  int startY;
+
+  int minY;
+
+  int maxY;
+
+  int margin;
+
+  int speed;
+
+  List<int> aiSpeed;
+
+  int climb;
+
+  int sink;
+
+  int stamMax;
+
+  int drain;
+
+  int regen;
+
+  int lineHp;
+
+  int pullPower;
+
+  int highBonus;
+
+  int windTicks;
+
+  int windMax;
+
+  int crossGap;
+
+  List<int> aiReact;
+
+  List<int> aiJitter;
+
+  List<int> aiRest;
+
+  /// % of AI decisions that pull when it may
+  List<int> aiPull;
+
+  int roundTicks;
+
+  int winsNeeded;
+
+  int maxRounds;
+
+  int cutPoints;
+
+  List<int> starScores;
+
+  /// UI only
+  int tickHz;
+
+  /// UI only
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'w': w,
+        'base_p': baseP,
+        'base_a': baseA,
+        'start_y': startY,
+        'min_y': minY,
+        'max_y': maxY,
+        'margin': margin,
+        'speed': speed,
+        'ai_speed': aiSpeed,
+        'climb': climb,
+        'sink': sink,
+        'stam_max': stamMax,
+        'drain': drain,
+        'regen': regen,
+        'line_hp': lineHp,
+        'pull_power': pullPower,
+        'high_bonus': highBonus,
+        'wind_ticks': windTicks,
+        'wind_max': windMax,
+        'cross_gap': crossGap,
+        'ai_react': aiReact,
+        'ai_jitter': aiJitter,
+        'ai_rest': aiRest,
+        'ai_pull': aiPull,
+        'round_ticks': roundTicks,
+        'wins_needed': winsNeeded,
+        'max_rounds': maxRounds,
+        'cut_points': cutPoints,
+        'star_scores': starScores,
+        'tick_hz': tickHz,
+        'time_cap_s': timeCapS,
       };
 }
 

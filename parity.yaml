@@ -1011,6 +1011,24 @@
   spec: specs/minigames/dragonboat.md@1
   vectors: vectors/dragonboat.json
   lead: web
+  flutter: done
+  web: done
+
+- id: F-122
+  name: "Futevôlei (Rio local, engine sport, plážový nohejbal bez rukou, poloha v písku)"
+  level: P0
+  spec: specs/minigames/futevolei.md@1
+  vectors: vectors/futevolei.json
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-124
+  name: "Souboj draků (Rio local, engine arcade, přeříznutí soupeřovy šňůry)"
+  level: P0
+  spec: specs/minigames/pipa.md@1
+  vectors: vectors/pipa.json
+  lead: web
   flutter: todo
   web: todo
 

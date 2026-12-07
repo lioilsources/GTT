@@ -21,6 +21,9 @@ spots:
   - {id: wanchai_drift, kind: pier, name: Wan Chai Harbourfront Event Space, lat: 22.28380, lon: 114.17800, minigame: drift}
   - {id: harcourt_start, kind: plaza, name: Harcourt Road, lat: 22.27950, lon: 114.16600, minigame: sprint}
   - {id: yaumatei_reversi, kind: cafe, name: Yau Ma Tei Tea Hall, lat: 22.31100, lon: 114.17100, minigame: reversi}
+  - {id: causeway_dragonboat, kind: pier, name: Causeway Bay Typhoon Shelter, lat: 22.28380, lon: 114.18450, minigame: dragonboat}
+  - {id: wanchai_mahjong, kind: cafe, name: Mahjong Parlour Spring Garden, lat: 22.27680, lon: 114.17280, minigame: mahjong}
+  - {id: victoria_xiangqi, kind: park, name: Victoria Park Chess Tables, lat: 22.28180, lon: 114.18950, minigame: xiangqi}
   # Player garage (specs/cars.md)
   - {id: wanchai_garage, kind: garage, name: Wan Chai Car Park, lat: 22.27700, lon: 114.17500}
   # Ringing phone booths (specs/booths.md)

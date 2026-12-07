@@ -1,10 +1,10 @@
 # Written by `citypack publish`; read by `citypack pull` and `metro sync`. Do not edit by hand.
 packs:
     hongkong:
-        version: 50a764f8c750
-        tag: pack-hongkong-50a764f8c750
-        asset: hongkong-50a764f8c750.tar.gz
-        sha256: 50a764f8c7507478b938e74b17aa634bd4b93a634701551d334afc6f04b2da49
+        version: 302e8091e99b
+        tag: pack-hongkong-302e8091e99b
+        asset: hongkong-302e8091e99b.tar.gz
+        sha256: 302e8091e99b01200e978edc6dcbc41fffbd528de659ed32e9207fcda093c1e0
         overture_release: 2026-11-18.0
     istanbul:
         version: 39c85156409f

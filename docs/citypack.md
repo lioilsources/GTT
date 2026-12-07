@@ -415,7 +415,7 @@ Severní břeh ostrova od Sheung Wan (Hollywood Road, Western Market) přes Cent
 po Causeway Bay a Victoria Park, Mid-Levels a Peak Road / Stubbs Road na Victoria Peak, přístav
 s Cross-Harbour Tunnel a Hung Homem, v Kowloonu Tsim Sha Tsui, Jordan, Yau Ma Tei a Mong Kok po
 Prince Edward (`plans/M11_HONGKONG.md` X1): 10 040 uzlů, 12 098 hran (5 806 ponechaných),
-11 417 hmot budov, 505 chunků, 52 spotů, 344 hran tramvají (ostrovní patrová linka) a 36 zastávek,
+11 417 hmot budov, 505 chunků, 55 spotů, 344 hran tramvají (ostrovní patrová linka) a 36 zastávek,
 47 431 stromů (OSM 1 125, zbytek Poissonův výsev na zalesněných svazích), 30 tras trajektů,
 balíček 4,1 MB (archiv 3,0 MB, chunky 2,7 MB), daleko pod cílem 12 MB (X11). Build s fetch ~6 min.
 
