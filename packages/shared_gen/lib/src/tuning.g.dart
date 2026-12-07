@@ -2136,6 +2136,7 @@ class TuningMinigames {
         okey = TuningMinigamesOkey._(r.sub('okey')),
         daruma = TuningMinigamesDaruma._(r.sub('daruma')),
         kendama = TuningMinigamesKendama._(r.sub('kendama')),
+        dragonboat = TuningMinigamesDragonboat._(r.sub('dragonboat')),
         shogi = TuningMinigamesShogi._(r.sub('shogi')),
         botao = TuningMinigamesBotao._(r.sub('botao'));
 
@@ -2232,6 +2233,8 @@ class TuningMinigames {
 
   final TuningMinigamesKendama kendama;
 
+  final TuningMinigamesDragonboat dragonboat;
+
   final TuningMinigamesShogi shogi;
 
   /// M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12)
@@ -2280,6 +2283,7 @@ class TuningMinigames {
         'okey': okey.toJson(),
         'daruma': daruma.toJson(),
         'kendama': kendama.toJson(),
+        'dragonboat': dragonboat.toJson(),
         'shogi': shogi.toJson(),
         'botao': botao.toJson(),
       };
@@ -4664,6 +4668,128 @@ class TuningMinigamesKendama {
         'combo_step': comboStep,
         'max_mult': maxMult,
         'star_pct': starPct,
+        'lead_in_ms': leadInMs,
+        'time_cap_s': timeCapS,
+      };
+}
+
+class TuningMinigamesDragonboat {
+  TuningMinigamesDragonboat._(_R r)
+      : course = r.i('course'),
+        maxStrokes = r.i('max_strokes'),
+        startGapMs = r.il('start_gap_ms'),
+        minGapMs = r.il('min_gap_ms'),
+        speedupEvery = r.i('speedup_every'),
+        speedupMs = r.i('speedup_ms'),
+        perfectMs = r.i('perfect_ms'),
+        goodMs = r.i('good_ms'),
+        okMs = r.i('ok_ms'),
+        perfectGain = r.i('perfect_gain'),
+        goodGain = r.i('good_gain'),
+        okGain = r.i('ok_gain'),
+        missGain = r.i('miss_gain'),
+        comboStep = r.i('combo_step'),
+        maxBonus = r.i('max_bonus'),
+        maxStamina = r.i('max_stamina'),
+        powerCost = r.i('power_cost'),
+        regen = r.i('regen'),
+        powerPct = r.i('power_pct'),
+        npcBase = r.il('npc_base'),
+        npcSkill = r.il('npc_skill'),
+        npcJitter = r.i('npc_jitter'),
+        perfectPts = r.i('perfect_pts'),
+        goodPts = r.i('good_pts'),
+        okPts = r.i('ok_pts'),
+        powerMult = r.i('power_mult'),
+        leadInMs = r.i('lead_in_ms'),
+        timeCapS = r.i('time_cap_s');
+
+  int course;
+
+  int maxStrokes;
+
+  List<int> startGapMs;
+
+  List<int> minGapMs;
+
+  int speedupEvery;
+
+  int speedupMs;
+
+  int perfectMs;
+
+  int goodMs;
+
+  int okMs;
+
+  int perfectGain;
+
+  int goodGain;
+
+  int okGain;
+
+  int missGain;
+
+  int comboStep;
+
+  int maxBonus;
+
+  int maxStamina;
+
+  int powerCost;
+
+  int regen;
+
+  int powerPct;
+
+  List<int> npcBase;
+
+  /// one rival boat per entry
+  List<int> npcSkill;
+
+  int npcJitter;
+
+  int perfectPts;
+
+  int goodPts;
+
+  int okPts;
+
+  int powerMult;
+
+  /// UI only
+  int leadInMs;
+
+  /// UI only
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'course': course,
+        'max_strokes': maxStrokes,
+        'start_gap_ms': startGapMs,
+        'min_gap_ms': minGapMs,
+        'speedup_every': speedupEvery,
+        'speedup_ms': speedupMs,
+        'perfect_ms': perfectMs,
+        'good_ms': goodMs,
+        'ok_ms': okMs,
+        'perfect_gain': perfectGain,
+        'good_gain': goodGain,
+        'ok_gain': okGain,
+        'miss_gain': missGain,
+        'combo_step': comboStep,
+        'max_bonus': maxBonus,
+        'max_stamina': maxStamina,
+        'power_cost': powerCost,
+        'regen': regen,
+        'power_pct': powerPct,
+        'npc_base': npcBase,
+        'npc_skill': npcSkill,
+        'npc_jitter': npcJitter,
+        'perfect_pts': perfectPts,
+        'good_pts': goodPts,
+        'ok_pts': okPts,
+        'power_mult': powerMult,
         'lead_in_ms': leadInMs,
         'time_cap_s': timeCapS,
       };

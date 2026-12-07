@@ -1255,6 +1255,17 @@ export type MessageKey =
   | "kendamaDrop"
   | "kendamaCombo"
   | "kendamaDrops"
+  | "mg_dragonboat"
+  | "dragonboatRules1"
+  | "dragonboatRules2"
+  | "dragonboatRules3"
+  | "dragonboatPerfect"
+  | "dragonboatGood"
+  | "dragonboatOk"
+  | "dragonboatMiss"
+  | "dragonboatPower"
+  | "dragonboatCombo"
+  | "dragonboatPlace"
   | "mg_shogi"
   | "shogiRules1"
   | "shogiRules2"
@@ -2524,6 +2535,17 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     kendamaDrop: "Upuštěno!",
     kendamaCombo: "{n} v řadě",
     kendamaDrops: "Upuštění {n}/{max}",
+    mg_dragonboat: "Dračí lodě",
+    dragonboatRules1: "Závod se třemi posádkami přes přístav: klepni při každém úderu bubnu a posádka zabere.",
+    dragonboatRules2: "Tahem nahoru silový záběr: ujede víc, ale unaví posádku; obyčejné záběry jí sílu vrátí.",
+    dragonboatRules3: "Bubeník pořád zrychluje. Drž rytmus, sbírej kombo a projeď cílem první.",
+    dragonboatPerfect: "Přesně!",
+    dragonboatGood: "Dobře",
+    dragonboatOk: "Ujde",
+    dragonboatMiss: "Mimo rytmus!",
+    dragonboatPower: "Silový záběr!",
+    dragonboatCombo: "{n} v souhře",
+    dragonboatPlace: "Pořadí {n}/{max}",
     mg_shogi: "Šógi",
     shogiRules1: "Šógi na malé desce 5 × 5: začínáš zespodu, klepnutím na kámen uvidíš, kam smí.",
     shogiRules2: "Sebrané kameny jdou do ruky, klepni na kámen v ruce a vysaď ho na prázdné pole. Kámen v poslední řadě se promění.",
@@ -3791,6 +3813,17 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     kendamaDrop: "Dropped!",
     kendamaCombo: "{n} combo",
     kendamaDrops: "Drops {n}/{max}",
+    mg_dragonboat: "Dragon boats",
+    dragonboatRules1: "Race three rival crews across the harbour: tap on each drum beat and your crew pulls together.",
+    dragonboatRules2: "Swipe up for a power stroke: it goes further but tires the crew; normal strokes win the strength back.",
+    dragonboatRules3: "The drummer keeps speeding up. Keep the rhythm, build the combo and cross the line first.",
+    dragonboatPerfect: "Perfect!",
+    dragonboatGood: "Good",
+    dragonboatOk: "OK",
+    dragonboatMiss: "Out of time!",
+    dragonboatPower: "Power stroke!",
+    dragonboatCombo: "{n} together",
+    dragonboatPlace: "Place {n}/{max}",
     mg_shogi: "Shōgi",
     shogiRules1: "Shōgi on a small 5 × 5 board: you move first from the bottom; tap a piece to see where it can go.",
     shogiRules2: "Captured pieces join your hand; tap one in your hand to drop it on any empty square. A piece reaching the far row promotes.",

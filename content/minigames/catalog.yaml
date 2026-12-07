@@ -55,3 +55,5 @@ minigames:
   - {id: shogi, engine: board, target_min: 7, cities: [tokyo], casino_like: false}
   # M10 Rio local games (plans/M10_RIO.md bod 6)
   - {id: botao, engine: flick, target_min: 5, cities: [rio], casino_like: false}
+  # M11 Hong Kong local games (plans/M11_HONGKONG.md bod 6)
+  - {id: dragonboat, engine: rhythm, target_min: 3, cities: [hongkong], casino_like: false}
