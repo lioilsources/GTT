@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Theo has just beaten the player at futevôlei on Ipanema beach, barefoot and insufferable about it.
+id: theo_minigame_lose_6
+character: theo
+context: minigame_lose
+city: rio
+beats:
+  - npc:
+      en: "And that's game. Barefoot, mind you. Shoes are a crutch. I've played futevôlei on Ipanema since before it was on anyone's feed."
+      cs: "A je dohráno. Naboso, upozorňuju. Boty jsou berlička. Futevôlei v Ipanemě hraju dřív, než se objevilo v něčím feedu."
+    replies:
+      flirt:
+        en: "You're insufferable. And somehow charming."
+        cs: "Jsi nesnesitelný. A nějak okouzlující."
+      joke:
+        en: "Before anyone's feed? People have played it here for decades."
+        cs: "Dřív než v něčím feedu? Hraje se tu desítky let."
+      dry:
+        en: "Good game. You're fast."
+        cs: "Dobrá hra. Jsi rychlý."
+    reactions:
+      flirt:
+        en: "Charming is a strong word. Insufferable is fair."
+        cs: "Okouzlující je silné slovo. Nesnesitelný sedí."
+      joke:
+        en: "Fine. Since before it was on mine. Better?"
+        cs: "Dobře. Dřív, než se objevilo v mém. Lepší?"
+      dry:
+        en: "Fast and humble. Well, fast."
+        cs: "Rychlý a skromný. No, rychlý."
+  - npc:
+      en: "Your problem: you use your thighs as an afterthought. The chest pass is a statement. The header is a conclusion. Yours looked like a group chat."
+      cs: "Tvůj problém: stehna používáš jako dodatek. Přihrávka hrudí je prohlášení. Hlavička je závěr. U tebe to vypadalo jako skupinový chat."
+    replies:
+      flirt:
+        en: "Coach me. Privately."
+        cs: "Trénuj mě. Soukromě."
+      joke:
+        en: "Did you just review my football like an espresso?"
+        cs: "Tys právě hodnotil můj fotbal jako espresso?"
+      dry:
+        en: "Thighs. Noted."
+        cs: "Stehna. Beru na vědomí."
+    reactions:
+      flirt:
+        en: "My rates are high. Payment in coffee. Good coffee."
+        cs: "Mám vysoké sazby. Platba v kávě. Dobré kávě."
+      joke:
+        en: "Notes of panic, a sandy finish. Yes."
+        cs: "Tóny paniky, dozvuk písku. Ano."
+      dry:
+        en: "Good. Feedback taken without drama. Rare on this beach."
+        cs: "Dobře. Zpětná vazba přijatá bez dramatu. Na téhle pláži vzácnost."
+  - npc:
+      en: "Coconut? The man at the kiosk knows me. He opens mine with three cuts. Everyone else gets four. I don't ask why. I just accept it."
+      cs: "Kokos? Pán v kiosku mě zná. Ten můj otevře třemi seky. Všichni ostatní dostanou čtyři. Neptám se proč. Prostě to přijímám."
+    replies:
+      flirt:
+        en: "He likes you. I can see why."
+        cs: "Má tě rád. Chápu proč."
+      joke:
+        en: "One cut fewer. The most hipster privilege I've ever heard of."
+        cs: "O sek méně. To je nejhipsterštější privilegium, o jakém vím."
+      dry:
+        en: "Coconut, yes."
+        cs: "Kokos, jo."
+    reactions:
+      flirt:
+        en: "Everyone sees why. It's the barefoot thing."
+        cs: "Vidí to každý. Je to tím chozením naboso."
+      joke:
+        en: "Exclusive. Underground. Three cuts."
+        cs: "Exkluzivní. Underground. Tři seky."
+      dry:
+        en: "Two coconuts. Three cuts for me, four for you. Don't take it personally."
+        cs: "Dva kokosy. Mně tři seky, tobě čtyři. Neber si to osobně."
+  - npc:
+      en: "Look at the water. Dois Irmãos at the end of the beach, the sun sinking behind it, slow green waves. I'm smug, but I'm smug somewhere beautiful."
+      cs: "Koukej na vodu. Kopec Dois Irmãos na konci pláže, slunce za ním zapadá, pomalé zelené vlny. Jsem nafoukaný, ale na krásném místě."
+    replies:
+      flirt:
+        en: "The view's good. You're decent too."
+        cs: "Výhled je dobrý. Ty taky ujdeš."
+      joke:
+        en: "Smug with a view. Title of your next album."
+        cs: "Nafoukanost s výhledem. Název tvého dalšího alba."
+      dry:
+        en: "Nice spot. Good light."
+        cs: "Pěkné místo. Dobré světlo."
+    reactions:
+      flirt:
+        en: "Decent. I'll take decent. Don't push it."
+        cs: "Ujdu. Beru. Nepřeháněj to."
+      joke:
+        en: "Side B is quieter. It's called 'Lost Once, Years Ago'."
+        cs: "Strana B je tišší. Jmenuje se „Jednou jsem prohrál, kdysi dávno“."
+      dry:
+        en: "Golden. Maya would be filming. I refuse. On principle."
+        cs: "Zlaté. Maya by točila. Já odmítám. Z principu."
+  - npc:
+      en: "Rematch next week? I'll play one hand behind my back. Wait, nobody uses hands anyway. Eyes closed, then. No. Same rules. I just want to win again."
+      cs: "Odveta příští týden? Budu hrát s rukou za zády. Moment, ruce stejně nikdo nepoužívá. Tak se zavřenýma očima. Ne. Stejná pravidla. Chci zase vyhrát."
+    replies:
+      flirt:
+        en: "Next week, then. I'll come for the coconut and for you."
+        cs: "Tak příští týden. Přijdu kvůli kokosu a kvůli tobě."
+      joke:
+        en: "At least you're honest about being insufferable."
+        cs: "Aspoň jsi upřímný v tom, jak jsi nesnesitelný."
+      dry:
+        en: "Next week. I'll practise my thighs."
+        cs: "Příští týden. Natrénuju stehna."
+    reactions:
+      flirt:
+        en: "Coconut first. Me second. That's the correct order. Bye."
+        cs: "Nejdřív kokos. Pak já. To je správné pořadí. Ahoj."
+      joke:
+        en: "Honesty is my only mainstream quality. Bye."
+        cs: "Upřímnost je moje jediná mainstreamová vlastnost. Ahoj."
+      dry:
+        en: "Thighs, then chest, then head. In that order. Bye."
+        cs: "Stehna, pak hruď, pak hlava. V tomhle pořadí. Ahoj."

@@ -5,10 +5,17 @@ import 'package:drive_core/drive_core.dart';
 import 'package:world_engine/core.dart';
 import 'relief.dart';
 
+/// Whether [cityId] draws its trams as double-deckers (`trams.double_decker`, specs/trams.md v4).
+bool tramDecker(TuningTrams t, String cityId) => t.doubleDecker.toJson()[cityId] == true;
+
 /// Tram tracks, stops and articulated cars (specs/trams.md "Kreslení", P2). Canvas in world
-/// metres, y north. Geometry is built once; a frame only culls, transforms and draws.
+/// metres, y north. Geometry is built once; a frame only culls, transforms and draws. With
+/// [decker] (v4) every car is a narrower double-decker: green body, cream band, roof, two window
+/// rows per side, a windscreen at both ends and a longer shadow.
 class TramsPainter {
-  TramsPainter(TrackGraph graph, TuningTrams t) : _hl = t.carLengthM / 2, _hw = t.carWidthM / 2 {
+  TramsPainter(TrackGraph graph, TuningTrams t, {this.decker = false})
+    : _hl = t.carLengthM / 2,
+      _hw = t.carWidthM / 2 * (decker ? t.deckerWidthFrac : 1.0) {
     final g = t.railGaugeM / 2;
     _rail
       ..style = PaintingStyle.stroke
@@ -61,10 +68,36 @@ class TramsPainter {
       _stopAngles.add(math.atan2(s.dirY, s.dirX));
     }
     final hl = _hl, hw = _hw;
-    _shadow = RRect.fromRectAndRadius(
-      Rect.fromLTRB(-hl + 0.6, -hw - 0.6, hl + 0.6, hw - 0.6),
-      Radius.circular(hw * 0.35),
-    );
+    final sh = decker ? 1.2 : 0.6;
+    _shadow = RRect.fromRectAndRadius(Rect.fromLTRB(-hl + sh, -hw - sh, hl + sh, hw - sh), Radius.circular(hw * 0.35));
+    if (decker) {
+      _body = RRect.fromRectAndRadius(Rect.fromLTRB(-hl, -hw, hl, hw), Radius.circular(hw * 0.25));
+      _stripeL = Rect.fromLTRB(-hl * 0.96, hw * 0.62, hl * 0.96, hw * 0.74);
+      _stripeR = Rect.fromLTRB(-hl * 0.96, -hw * 0.74, hl * 0.96, -hw * 0.62);
+      _roof = RRect.fromRectAndRadius(
+        Rect.fromLTRB(-hl * 0.86, -hw * 0.3, hl * 0.86, hw * 0.3),
+        Radius.circular(hw * 0.1),
+      );
+      const panes = 5;
+      final step = 2 * hl * 0.9 / panes;
+      for (var i = 0; i < panes; i++) {
+        final a = -hl * 0.9 + i * step + step * 0.1, b = -hl * 0.9 + (i + 1) * step - step * 0.1;
+        // Lower deck at the edge, upper deck inside the cream band.
+        for (final (y0, y1) in const [(0.8, 0.94), (0.38, 0.56)]) {
+          _windows.add(Rect.fromLTRB(a, hw * y0, b, hw * y1));
+          _windows.add(Rect.fromLTRB(a, -hw * y1, b, -hw * y0));
+        }
+      }
+      _windshield = RRect.fromRectAndRadius(
+        Rect.fromLTRB(hl * 0.9, -hw * 0.7, hl * 0.97, hw * 0.7),
+        Radius.circular(hw * 0.1),
+      );
+      _rearShield = RRect.fromRectAndRadius(
+        Rect.fromLTRB(-hl * 0.97, -hw * 0.7, -hl * 0.9, hw * 0.7),
+        Radius.circular(hw * 0.1),
+      );
+      return;
+    }
     _body = RRect.fromRectAndRadius(Rect.fromLTRB(-hl, -hw, hl, hw), Radius.circular(hw * 0.3));
     _stripeL = Rect.fromLTRB(-hl * 0.96, hw * 0.62, hl * 0.96, hw * 0.8);
     _stripeR = Rect.fromLTRB(-hl * 0.96, -hw * 0.8, hl * 0.96, -hw * 0.62);
@@ -82,6 +115,8 @@ class TramsPainter {
     );
   }
 
+  /// Double-decker look (specs/trams.md v4).
+  final bool decker;
   final double _hl;
   final double _hw;
   final _rail = Paint();
@@ -101,6 +136,7 @@ class TramsPainter {
   late final RRect _roof;
   final List<Rect> _windows = [];
   late final RRect _windshield;
+  RRect? _rearShield;
 
   /// Rails of [layer] within [radius] of (x, y), and on the ground the stops. Above the road
   /// surface, below every vehicle.
@@ -150,17 +186,23 @@ class TramsPainter {
       canvas.rotate(c.heading);
       _p.color = shadow;
       canvas.drawRRect(_shadow, _p);
-      _p.color = const Color(Tokens.colorTramsBody);
+      _p.color = Color(decker ? Tokens.colorTramsDeckerBody : Tokens.colorTramsBody);
       canvas.drawRRect(_body, _p);
-      _p.color = const Color(Tokens.colorTramsStripe);
+      _p.color = Color(decker ? Tokens.colorTramsDeckerStripe : Tokens.colorTramsStripe);
       canvas.drawRect(_stripeL, _p);
       canvas.drawRect(_stripeR, _p);
+      if (decker) _p.color = const Color(Tokens.colorTramsDeckerRoof);
       canvas.drawRRect(_roof, _p);
       _p.color = window;
       for (final w in _windows) {
         canvas.drawRect(w, _p);
       }
-      if (c.k == 0) canvas.drawRRect(_windshield, _p);
+      if (decker) {
+        canvas.drawRRect(_windshield, _p);
+        canvas.drawRRect(_rearShield!, _p);
+      } else if (c.k == 0) {
+        canvas.drawRRect(_windshield, _p);
+      }
       canvas.restore();
     }
   }

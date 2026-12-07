@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Iris in a window seat of the corner bar up a steep street in Lan Kwai Fong, wrapped in a cardigan against the icy air conditioning. Nobody drives after drinking.
+id: iris_bar_hk1
+character: iris
+context: bar
+city: hongkong
+beats:
+  - npc:
+      en: "Come in, quick, before the heat follows you. Outside it's a sauna, in here it's a fridge. I brought a cardigan to a bar. In the tropics."
+      cs: "Pojď dál, rychle, než za tebou vleze vedro. Venku sauna, tady lednice. Přinesla jsem si do baru svetr. V tropech."
+    replies:
+      flirt:
+        en: "I'd have kept you warm. Cardigan or not."
+        cs: "Zahřát tě můžu i bez svetru."
+      joke:
+        en: "Next time bring a scarf and gloves. Go full winter."
+        cs: "Příště vezmi šálu a rukavice. Pořádnou zimní výbavu."
+      dry:
+        en: "Smart. Every bar here is freezing."
+        cs: "Chytré. Každý bar tady mrazí."
+    reactions:
+      flirt:
+        en: "Oh. That's warmer than the cardigan already. Sit down."
+        cs: "Ach. To hřeje víc než ten svetr. Sedni si."
+      joke:
+        en: "I did think about a hat. I'm not proud of it."
+        cs: "Na čepici jsem vážně myslela. Nejsem na to pyšná."
+      dry:
+        en: "Every one. I've started rating them in the margins. This one gets three snowflakes."
+        cs: "Každý. Začala jsem je hodnotit na okraji knihy. Tenhle dostává tři vločky."
+  - npc:
+      en: "The street out there is so steep my drink tilted. Look, everyone walking up looks like a mountaineer in party shoes."
+      cs: "Ulice venku je tak strmá, že se mi naklonilo pití. Podívej, každý, kdo jde nahoru, vypadá jako horolezec ve společenských botách."
+    replies:
+      flirt:
+        en: "I'd climb it again for this seat."
+        cs: "Kvůli tomuhle místu ten kopec vyšlapu klidně znova."
+      joke:
+        en: "Someone should open a rope rental at the bottom."
+        cs: "Dole by měl někdo půjčovat lana."
+      dry:
+        en: "Lan Kwai Fong is all hills. You get used to it."
+        cs: "Lan Kwai Fong je samý kopec. Člověk si zvykne."
+    reactions:
+      flirt:
+        en: "Careful, I write down good lines. That one's going in."
+        cs: "Pozor, dobré věty si zapisuju. Tahle tam jde."
+      joke:
+        en: "With oxygen tanks at the top. Base camp: the corner bar."
+        cs: "S kyslíkovými lahvemi nahoře. Základní tábor: bar na rohu."
+      dry:
+        en: "My calves haven't. But my book has a bookmark, so at least one of us is settled."
+        cs: "Moje lýtka si nezvykla. Ale kniha má záložku, takže aspoň jedna z nás je usazená."
+  - npc:
+      en: "I'm reading a novel set in a typhoon. Rain sideways, shutters banging. Then I look out and neon is shining in the puddles, just like in the book. Spooky."
+      cs: "Čtu román, co se odehrává za tajfunu. Déšť do strany, bouchající okenice. Pak se podívám ven a v kalužích svítí neony, přesně jako v knize. Strašidelné."
+    replies:
+      flirt:
+        en: "Maybe the book is about you."
+        cs: "Možná je ta kniha o tobě."
+      joke:
+        en: "Close it before the typhoon gets out."
+        cs: "Zavři ji, než tajfun uteče ven."
+      dry:
+        en: "Typhoon season is real. Check the signal before you go home."
+        cs: "Tajfunová sezóna je skutečná. Před cestou domů koukni na výstrahu."
+    reactions:
+      flirt:
+        en: "There's a stranger in a bar in chapter six. I haven't read that far. Now I'm nervous."
+        cs: "V šesté kapitole je cizinec v baru. Tak daleko jsem ještě nedočetla. Teď jsem nervózní."
+      joke:
+        en: "Too late. Chapter four. It's already in the streets."
+        cs: "Pozdě. Čtvrtá kapitola. Už je v ulicích."
+      dry:
+        en: "Already did. Only rain tonight. The book is more dramatic than the weather."
+        cs: "Už jsem koukala. Dnes jen déšť. Kniha je dramatičtější než počasí."
+  - npc:
+      en: "I'm getting hungry. There's a stall down the street with curry fishballs on skewers. I've been thinking about them for three chapters."
+      cs: "Začínám mít hlad. Dole v ulici je stánek s rybími kuličkami na špejli v kari. Myslím na ně už tři kapitoly."
+    replies:
+      flirt:
+        en: "Let me buy you a skewer. Or three. One per chapter."
+        cs: "Koupím ti špejli. Nebo tři. Jednu za každou kapitolu."
+      joke:
+        en: "Fishballs. The true ending of every story."
+        cs: "Rybí kuličky. Skutečný konec každého příběhu."
+      dry:
+        en: "Curry ones are the best. Ask for extra sauce."
+        cs: "Ty v kari jsou nejlepší. Řekni si o víc omáčky."
+    reactions:
+      flirt:
+        en: "One per chapter. That's the most romantic accounting I've heard."
+        cs: "Jednu za kapitolu. To je to nejromantičtější účetnictví, jaké jsem slyšela."
+      joke:
+        en: "Better than most endings. I've read a lot of endings."
+        cs: "Lepší než většina konců. A že jsem jich přečetla hodně."
+      dry:
+        en: "Extra sauce. Written down. Pencil's right here."
+        cs: "Víc omáčky. Zapsáno. Tužku mám tady."
+  - npc:
+      en: "Right, I'm going for those fishballs, then a red taxi home. Nobody's driving tonight, least of all you. Thanks for keeping the cold away. Bye."
+      cs: "Tak jo, jdu pro ty kuličky a pak červeným taxíkem domů. Dnes nikdo neřídí, a ty už vůbec ne. Díky, že s tebou nebyla taková zima. Ahoj."
+    replies:
+      flirt:
+        en: "Walk down together? I'll catch you on the steep bit."
+        cs: "Půjdeme dolů spolu? Na tom strmém kousku tě chytím."
+      joke:
+        en: "Leave me the cardigan. For the air conditioning."
+        cs: "Nech mi tu ten svetr. Kvůli klimatizaci."
+      dry:
+        en: "Taxi for me too. Car stays parked."
+        cs: "Já jedu taky taxíkem. Auto zůstává stát."
+    reactions:
+      flirt:
+        en: "Deal. Down to the stall. The rest of the book I'll read alone. Bye."
+        cs: "Platí. Dolů ke stánku. Zbytek knihy si dočtu sama. Ahoj."
+      joke:
+        en: "Not a chance. It's in chapter six too. Bye."
+        cs: "Ani náhodou. Ten je taky v šesté kapitole. Ahoj."
+      dry:
+        en: "Good. Then we both get home in one piece. Bye."
+        cs: "Dobře. Pak se domů dostaneme v celku. Ahoj."

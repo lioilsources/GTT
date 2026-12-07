@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). The player bumped Ray's red taxi on Nathan Road in heavy typhoon rain at night. Light scratch, nobody hurt; they wait it out with fishballs.
+id: ray_crash_hk1
+character: ray
+context: crash
+city: hongkong
+beats:
+  - npc:
+      en: "Whoa, whoa! Easy! In this rain Nathan Road is a river with traffic lights. My bumper just kissed yours. Everyone okay?"
+      cs: "Hola, hola! Pomalu! V takovém lijáku je Nathan Road řeka se semafory. Můj nárazník zrovna políbil ten tvůj. Všichni v pořádku?"
+    replies:
+      flirt:
+        en: "I'm fine. Funny way to meet you."
+        cs: "V pohodě. Legrační způsob, jak se seznámit."
+      joke:
+        en: "Our bumpers moved fast. First date and already kissing."
+        cs: "Naše nárazníky to vzaly zhurta. První rande a hned pusa."
+      dry:
+        en: "I'm fine. Sorry, I braked too late."
+        cs: "Jsem v pořádku. Promiň, zabrzdit včas se nepovedlo."
+    reactions:
+      flirt:
+        en: "Next time, just honk hello. Cheaper."
+        cs: "Příště prostě zatrub na pozdrav. Vyjde to levněji."
+      joke:
+        en: "Ha! Kids these days. No patience."
+        cs: "Cha! Dnešní mládež. Žádná trpělivost."
+      dry:
+        en: "Honest. Good. The rain gets half the blame."
+        cs: "Upřímné. Dobře. Půlku viny má stejně déšť."
+  - npc:
+      en: "Let me look. A scratch. Small one. My taxi has more scratches than I have grey hairs. And I have many."
+      cs: "Ukaž. Škrábanec. Malý. Můj taxík má víc škrábanců, než já mám šedivých vlasů. A že jich mám."
+    replies:
+      flirt:
+        en: "The grey hair suits you."
+        cs: "Ty šediny ti sluší."
+      joke:
+        en: "Should I sign it? Like a cast?"
+        cs: "Mám se ti tam podepsat? Jako na sádru?"
+      dry:
+        en: "Do you want my details for insurance?"
+        cs: "Chceš moje údaje kvůli pojišťovně?"
+    reactions:
+      flirt:
+        en: "Suits me? Tell that to my wife. She calls it the typhoon look."
+        cs: "Sluší? Řekni to mé ženě. Říká tomu tajfunový účes."
+      joke:
+        en: "Ha! Sign small. I'm running out of room."
+        cs: "Cha! Podepiš se malinko. Dochází mi místo."
+      dry:
+        en: "For a scratch? No. Paperwork in the rain is a crime."
+        cs: "Kvůli škrábanci? Ne. Papírování v dešti je zločin."
+  - npc:
+      en: "We can't drive in this anyway. Come under the awning. The fishball cart stays open in every storm. My theory: hot food is the best umbrella."
+      cs: "Stejně se v tom jet nedá. Pojď pod markýzu. Vozík s rybími kuličkami má otevřeno v každé bouřce. Moje teorie: teplé jídlo je nejlepší deštník."
+    replies:
+      flirt:
+        en: "Fishballs with you? Best date in a typhoon."
+        cs: "Rybí kuličky s tebou? Nejlepší rande v tajfunu."
+      joke:
+        en: "Do they come with a life jacket?"
+        cs: "Dávají k nim záchrannou vestu?"
+      dry:
+        en: "Curry sauce, please."
+        cs: "S kari omáčkou, prosím."
+    reactions:
+      flirt:
+        en: "A date? It's a skewer under a plastic roof. You have low standards."
+        cs: "Rande? Je to špíz pod plastovou stříškou. Máš nízké nároky."
+      joke:
+        en: "Only the curry sauce. It will save you from anything."
+        cs: "Jen kari omáčku. Ta zachrání před čímkoli."
+      dry:
+        en: "Curry. Spicy. Good choice. The rain hates spicy."
+        cs: "Kari. Pálivé. Dobrá volba. Déšť pálivé nesnáší."
+  - npc:
+      en: "Look at the neon in the puddles. Every sign twice, one up, one down. Thirty years and it still gets me. The city in a mirror."
+      cs: "Koukni na neony v kalužích. Každá cedule dvakrát, jedna nahoře, jedna dole. Třicet let a pořád mě to bere. Město v zrcadle."
+    replies:
+      flirt:
+        en: "You're a romantic, Ray."
+        cs: "Ty jsi romantik, Rayi."
+      joke:
+        en: "Twice the neon, twice the electricity bill."
+        cs: "Dvakrát tolik neonů, dvakrát tolik za elektřinu."
+      dry:
+        en: "It's a good view from under here."
+        cs: "Odsud je to pěkný výhled."
+    reactions:
+      flirt:
+        en: "A romantic with a scratched bumper. Don't tell anyone."
+        cs: "Romantik s poškrábaným nárazníkem. Nikomu to neříkej."
+      joke:
+        en: "Ha! The puddles pay nothing. Free riders."
+        cs: "Cha! Kaluže neplatí nic. Černí pasažéři."
+      dry:
+        en: "Best seat in the house. Dry, cheap, and with sauce."
+        cs: "Nejlepší místo v celém domě. Sucho, levně a s omáčkou."
+  - npc:
+      en: "The rain's easing. Time to go. Drive slow on the wet roads. The road isn't going anywhere. Your car might."
+      cs: "Déšť polevuje. Je čas jet. Na mokré silnici jeď pomalu. Silnice nikam neuteče. Auto by mohlo."
+    replies:
+      flirt:
+        en: "I'll drive slow. Maybe I'll bump into you again."
+        cs: "Pojedu pomalu. Třeba do tebe zase narazím."
+      joke:
+        en: "Slow like the escalator in Mid-Levels. Promise."
+        cs: "Pomalu jako eskalátor v Mid-Levels. Slibuju."
+      dry:
+        en: "Thanks for the fishballs, Ray. Drive safe."
+        cs: "Díky za rybí kuličky, Rayi. Jeď opatrně."
+    reactions:
+      flirt:
+        en: "Bump into me with a wave next time, not a car. Bye!"
+        cs: "Příště do mě narážej mávnutím, ne autem. Měj se!"
+      joke:
+        en: "Ha! Slower. The escalator has a schedule. Go well!"
+        cs: "Cha! Pomaleji. Eskalátor má jízdní řád. Šťastnou cestu!"
+      dry:
+        en: "Always. Thirty years, one new scratch today. Bye!"
+        cs: "Vždycky. Třicet let a dneska jeden nový škrábanec. Měj se!"

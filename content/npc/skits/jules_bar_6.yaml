@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). Jules plays a borrowed cavaquinho at a roda de samba in a small Lapa bar and draws the player into the circle. Nobody drives after drinking.
+id: jules_bar_6
+character: jules
+context: bar
+city: rio
+beats:
+  - npc:
+      en: "Hey! Grab a stool. They handed me a cavaquinho at the roda. Four strings. I'm used to six. I feel like I'm playing a guitar on a diet."
+      cs: "Ahoj! Vezmi si stoličku. V rodě mi strčili do ruky cavaquinho. Čtyři struny. Jsem zvyklý na šest. Připadám si, jako bych hrál na kytaru na dietě."
+    replies:
+      flirt:
+        en: "Four strings, and you still sound good."
+        cs: "Čtyři struny, a stejně ti to zní hezky."
+      joke:
+        en: "Two strings less, half the mistakes."
+        cs: "O dvě struny míň, poloviční počet chyb."
+      dry:
+        en: "Whose is it?"
+        cs: "Čí je?"
+    reactions:
+      flirt:
+        en: "Good is generous. But I'll take it."
+        cs: "Hezky je velkorysé. Ale beru."
+      joke:
+        en: "Wrong. Same mistakes, just faster."
+        cs: "Omyl. Stejné chyby, jen rychleji."
+      dry:
+        en: "The old man in the hat. He's watching me like I'm holding his grandchild."
+        cs: "Toho pána v klobouku. Kouká na mě, jako bych držel jeho vnouče."
+  - npc:
+      en: "The roda is simple: everyone around one table, the songs go round, nobody's on a stage. If you know the chorus, you're in the band."
+      cs: "Roda je jednoduchá: všichni kolem jednoho stolu, písničky jdou dokola, nikdo není na pódiu. Kdo zná refrén, je v kapele."
+    replies:
+      flirt:
+        en: "Then teach me a chorus. I want to be in your band."
+        cs: "Tak mě nauč refrén. Chci být ve tvé kapele."
+      joke:
+        en: "I know zero choruses. I'll assist the tambourine."
+        cs: "Neznám ani jeden refrén. Budu asistent tamburíny."
+      dry:
+        en: "No stage. I like that."
+        cs: "Žádné pódium. To se mi líbí."
+    reactions:
+      flirt:
+        en: "Chorus one: 'la-laiá'. You're in. Welcome."
+        cs: "Refrén jedna: „la-laiá“. Jsi v kapele. Vítej."
+      joke:
+        en: "The tambourine already has three assistants. The queue is long."
+        cs: "Tamburína už má tři asistenty. Fronta je dlouhá."
+      dry:
+        en: "Me too. No stage means nobody stands above anybody."
+        cs: "Mně taky. Bez pódia nikdo nestojí nad nikým."
+  - npc:
+      en: "Between songs they bring little plates. Pastel, coxinhas, a bowl of something with black beans. I'm playing for food tonight. Best pay I've ever had."
+      cs: "Mezi písničkami nosí talířky. Pastel, coxinhy a misku něčeho s černými fazolemi. Dneska hraju za jídlo. Nejlepší honorář, co jsem kdy měl."
+    replies:
+      flirt:
+        en: "Play me a song and I'll share my coxinha."
+        cs: "Zahraj mi písničku a rozdělím se s tebou o coxinhu."
+      joke:
+        en: "Paid in coxinhas. Put that on your poster."
+        cs: "Placeno v coxinhách. Dej si to na plakát."
+      dry:
+        en: "That's feijoada, I think. Try it."
+        cs: "To bude feijoada. Ochutnej."
+    reactions:
+      flirt:
+        en: "A whole song for half a coxinha? Tough negotiator."
+        cs: "Celou písničku za půl coxinhy? Tvrdě vyjednáváš."
+      joke:
+        en: "'Will play for coxinhas.' I'd get more gigs."
+        cs: "„Hraju za coxinhy.“ Měl bych víc kšeftů."
+      dry:
+        en: "Feijoada on a Friday night. Somebody's grandmother made this."
+        cs: "Feijoada v pátek večer. Tohle uvařila něčí babička."
+  - npc:
+      en: "Okay, the old man is waving. He wants his cavaquinho back for the last song. Or he wants me to play the last song. I genuinely can't tell."
+      cs: "Dobře, ten pán mává. Chce zpátky cavaquinho na poslední písničku. Nebo chce, abych ji zahrál já. Fakt nepoznám, co z toho."
+    replies:
+      flirt:
+        en: "Play it. I'll be watching only you."
+        cs: "Zahraj ji. Budu se dívat jen na tebe."
+      joke:
+        en: "Hand it over slowly. Like a baby."
+        cs: "Podej mu ho pomalu. Jako miminko."
+      dry:
+        en: "Give it back. It's his song."
+        cs: "Vrať mu ho. Je to jeho písnička."
+    reactions:
+      flirt:
+        en: "So, no pressure. Thanks."
+        cs: "Takže žádný tlak. Díky."
+      joke:
+        en: "Gently. Support the neck. He's nodding. Good sign."
+        cs: "Opatrně. Podepřít krk. Kývá. Dobré znamení."
+      dry:
+        en: "You're right. He's smiling. That was the answer."
+        cs: "Máš pravdu. Usmívá se. To byla odpověď."
+  - npc:
+      en: "Last song, everyone sings, and that's the night. I'm walking home along the arches. You take a taxi or the metro, yeah? Nobody drives after a roda."
+      cs: "Poslední písnička, zpívají všichni, a je konec. Domů jdu pěšky podél oblouků. Ty jeď taxíkem nebo metrem, jo? Po rodě nikdo neřídí."
+    replies:
+      flirt:
+        en: "Walk me to the metro? Then I'll take it."
+        cs: "Doprovodíš mě k metru? Pak jím pojedu."
+      joke:
+        en: "Taxi. I'll hum the chorus at the driver."
+        cs: "Taxíkem. Budu řidiči broukat refrén."
+      dry:
+        en: "Metro. Great night, thanks."
+        cs: "Metrem. Skvělý večer, díky."
+    reactions:
+      flirt:
+        en: "To the metro, sure. I'll play the stairs like a xylophone."
+        cs: "K metru jasně. Na schody zahraju jako na xylofon."
+      joke:
+        en: "He'll join in. Taxi drivers always know the chorus."
+        cs: "Přidá se. Taxikáři refrén znají vždycky."
+      dry:
+        en: "Thanks for the company. Goodnight."
+        cs: "Díky za společnost. Dobrou noc."

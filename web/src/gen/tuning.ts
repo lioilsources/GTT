@@ -745,6 +745,10 @@ export class TuningTrams {
   turnProbeM: number;
   /** acceptance: max change of a car's axis per metre of travel (test) */
   maxTurnDegPerM: number;
+  /** trams.md v4: cities whose trams are drawn as double-deckers (look only) */
+  readonly doubleDecker: TuningTramsDoubleDecker;
+  /** drawn width of a double-decker car / car_width_m (the body stays car_width_m) */
+  deckerWidthFrac: number;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
@@ -779,6 +783,8 @@ export class TuningTrams {
     this.maxSwitchDeg = r.d('max_switch_deg');
     this.turnProbeM = r.d('turn_probe_m');
     this.maxTurnDegPerM = r.d('max_turn_deg_per_m');
+    this.doubleDecker = new TuningTramsDoubleDecker(r.sub('double_decker'));
+    this.deckerWidthFrac = r.d('decker_width_frac');
   }
 
   toJson(): Record<string, unknown> {
@@ -815,6 +821,23 @@ export class TuningTrams {
       max_switch_deg: this.maxSwitchDeg,
       turn_probe_m: this.turnProbeM,
       max_turn_deg_per_m: this.maxTurnDegPerM,
+      double_decker: this.doubleDecker.toJson(),
+      decker_width_frac: this.deckerWidthFrac,
+    };
+  }
+}
+
+/** trams.md v4: cities whose trams are drawn as double-deckers (look only) */
+export class TuningTramsDoubleDecker {
+  hongkong: boolean;
+
+  constructor(r: R) {
+    this.hongkong = r.b('hongkong');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      hongkong: this.hongkong,
     };
   }
 }
@@ -2084,9 +2107,14 @@ export class TuningMinigames {
   readonly kendama: TuningMinigamesKendama;
   readonly dragonboat: TuningMinigamesDragonboat;
   readonly shogi: TuningMinigamesShogi;
+  /** M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12) */
+  readonly botao: TuningMinigamesBotao;
   /** M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md) */
   readonly mahjong: TuningMinigamesMahjong;
   readonly xiangqi: TuningMinigamesXiangqi;
+  /** M10 Rio local games (plans/M10_RIO.md bod 6) */
+  readonly futevolei: TuningMinigamesFutevolei;
+  readonly pipa: TuningMinigamesPipa;
 
   constructor(r: R) {
     this.timeCapS = r.i('time_cap_s');
@@ -2133,8 +2161,11 @@ export class TuningMinigames {
     this.kendama = new TuningMinigamesKendama(r.sub('kendama'));
     this.dragonboat = new TuningMinigamesDragonboat(r.sub('dragonboat'));
     this.shogi = new TuningMinigamesShogi(r.sub('shogi'));
+    this.botao = new TuningMinigamesBotao(r.sub('botao'));
     this.mahjong = new TuningMinigamesMahjong(r.sub('mahjong'));
     this.xiangqi = new TuningMinigamesXiangqi(r.sub('xiangqi'));
+    this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
+    this.pipa = new TuningMinigamesPipa(r.sub('pipa'));
   }
 
   toJson(): Record<string, unknown> {
@@ -2183,8 +2214,11 @@ export class TuningMinigames {
       kendama: this.kendama.toJson(),
       dragonboat: this.dragonboat.toJson(),
       shogi: this.shogi.toJson(),
+      botao: this.botao.toJson(),
       mahjong: this.mahjong.toJson(),
       xiangqi: this.xiangqi.toJson(),
+      futevolei: this.futevolei.toJson(),
+      pipa: this.pipa.toJson(),
     };
   }
 }
@@ -4380,6 +4414,100 @@ export class TuningMinigamesShogi {
   }
 }
 
+/** M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12) */
+export class TuningMinigamesBotao {
+  /** u = 0.01 mm, portrait pitch, the player defends the bottom goal */
+  w: number;
+  h: number;
+  ballR: number;
+  buttonR: number;
+  ballM: number;
+  buttonM: number;
+  goalHalf: number;
+  /** player buttons (x, y); the AI mirrors them */
+  formation: number[];
+  /** per mille */
+  eBody: number;
+  eWall: number;
+  /** the ball needs a few flicks to cross the pitch */
+  decBall: number;
+  decButton: number;
+  /** u per step at power 100, 240 steps/s */
+  maxSpeed: number;
+  maxSteps: number;
+  goals: number;
+  /** both sides together */
+  maxFlicks: number;
+  aiCandidates: number[];
+  aiScatter: number[];
+  aiPowerBase: number;
+  aiPowerPerM: number;
+  /** winning goal margin for 3 and 2 stars */
+  starMargins: number[];
+  /** UI only */
+  stepsPerFrame: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.w = r.i('w');
+    this.h = r.i('h');
+    this.ballR = r.i('ball_r');
+    this.buttonR = r.i('button_r');
+    this.ballM = r.i('ball_m');
+    this.buttonM = r.i('button_m');
+    this.goalHalf = r.i('goal_half');
+    this.formation = r.il('formation');
+    this.eBody = r.i('e_body');
+    this.eWall = r.i('e_wall');
+    this.decBall = r.i('dec_ball');
+    this.decButton = r.i('dec_button');
+    this.maxSpeed = r.i('max_speed');
+    this.maxSteps = r.i('max_steps');
+    this.goals = r.i('goals');
+    this.maxFlicks = r.i('max_flicks');
+    this.aiCandidates = r.il('ai_candidates');
+    this.aiScatter = r.il('ai_scatter');
+    this.aiPowerBase = r.i('ai_power_base');
+    this.aiPowerPerM = r.i('ai_power_per_m');
+    this.starMargins = r.il('star_margins');
+    this.stepsPerFrame = r.i('steps_per_frame');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      w: this.w,
+      h: this.h,
+      ball_r: this.ballR,
+      button_r: this.buttonR,
+      ball_m: this.ballM,
+      button_m: this.buttonM,
+      goal_half: this.goalHalf,
+      formation: this.formation,
+      e_body: this.eBody,
+      e_wall: this.eWall,
+      dec_ball: this.decBall,
+      dec_button: this.decButton,
+      max_speed: this.maxSpeed,
+      max_steps: this.maxSteps,
+      goals: this.goals,
+      max_flicks: this.maxFlicks,
+      ai_candidates: this.aiCandidates,
+      ai_scatter: this.aiScatter,
+      ai_power_base: this.aiPowerBase,
+      ai_power_per_m: this.aiPowerPerM,
+      star_margins: this.starMargins,
+      steps_per_frame: this.stepsPerFrame,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
 /** M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md) */
 export class TuningMinigamesMahjong {
   /** chance of a random legal action by difficulty 1-5 */
@@ -4442,6 +4570,189 @@ export class TuningMinigamesXiangqi {
       fast_plies: this.fastPlies,
       time_cap_s: this.timeCapS,
       ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M10 Rio local games (plans/M10_RIO.md bod 6) */
+export class TuningMinigamesFutevolei {
+  /** cm, one half of the beach court */
+  halfWidth: number;
+  depth: number;
+  winPoints: number;
+  winBy: number;
+  maxPoints: number;
+  scatter: number[];
+  /** added to the scatter of the first hit of a rally */
+  serveExtra: number;
+  aiScatter: number[];
+  aiReach: number[];
+  playerReach: number;
+  reachMin: number;
+  /** reach lost per hit of the rally */
+  sandDrag: number;
+  /** % of the way back to the centre between hits */
+  recover: number;
+  aiRecover: number[];
+  aiMargin: number[];
+  /** % of AI hits aimed at the corner farthest from the player */
+  aiSmart: number[];
+  starMargins: number[];
+  /** UI only (cm per px) */
+  flickMmPerPx: number;
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.halfWidth = r.i('half_width');
+    this.depth = r.i('depth');
+    this.winPoints = r.i('win_points');
+    this.winBy = r.i('win_by');
+    this.maxPoints = r.i('max_points');
+    this.scatter = r.il('scatter');
+    this.serveExtra = r.i('serve_extra');
+    this.aiScatter = r.il('ai_scatter');
+    this.aiReach = r.il('ai_reach');
+    this.playerReach = r.i('player_reach');
+    this.reachMin = r.i('reach_min');
+    this.sandDrag = r.i('sand_drag');
+    this.recover = r.i('recover');
+    this.aiRecover = r.il('ai_recover');
+    this.aiMargin = r.il('ai_margin');
+    this.aiSmart = r.il('ai_smart');
+    this.starMargins = r.il('star_margins');
+    this.flickMmPerPx = r.d('flick_mm_per_px');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      half_width: this.halfWidth,
+      depth: this.depth,
+      win_points: this.winPoints,
+      win_by: this.winBy,
+      max_points: this.maxPoints,
+      scatter: this.scatter,
+      serve_extra: this.serveExtra,
+      ai_scatter: this.aiScatter,
+      ai_reach: this.aiReach,
+      player_reach: this.playerReach,
+      reach_min: this.reachMin,
+      sand_drag: this.sandDrag,
+      recover: this.recover,
+      ai_recover: this.aiRecover,
+      ai_margin: this.aiMargin,
+      ai_smart: this.aiSmart,
+      star_margins: this.starMargins,
+      flick_mm_per_px: this.flickMmPerPx,
+      time_cap_s: this.timeCapS,
+    };
+  }
+}
+
+export class TuningMinigamesPipa {
+  w: number;
+  baseP: number;
+  baseA: number;
+  startY: number;
+  minY: number;
+  maxY: number;
+  margin: number;
+  speed: number;
+  aiSpeed: number[];
+  climb: number;
+  sink: number;
+  stamMax: number;
+  drain: number;
+  regen: number;
+  lineHp: number;
+  pullPower: number;
+  highBonus: number;
+  windTicks: number;
+  windMax: number;
+  crossGap: number;
+  aiReact: number[];
+  aiJitter: number[];
+  aiRest: number[];
+  /** % of AI decisions that pull when it may */
+  aiPull: number[];
+  roundTicks: number;
+  winsNeeded: number;
+  maxRounds: number;
+  cutPoints: number;
+  starScores: number[];
+  /** UI only */
+  tickHz: number;
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.w = r.i('w');
+    this.baseP = r.i('base_p');
+    this.baseA = r.i('base_a');
+    this.startY = r.i('start_y');
+    this.minY = r.i('min_y');
+    this.maxY = r.i('max_y');
+    this.margin = r.i('margin');
+    this.speed = r.i('speed');
+    this.aiSpeed = r.il('ai_speed');
+    this.climb = r.i('climb');
+    this.sink = r.i('sink');
+    this.stamMax = r.i('stam_max');
+    this.drain = r.i('drain');
+    this.regen = r.i('regen');
+    this.lineHp = r.i('line_hp');
+    this.pullPower = r.i('pull_power');
+    this.highBonus = r.i('high_bonus');
+    this.windTicks = r.i('wind_ticks');
+    this.windMax = r.i('wind_max');
+    this.crossGap = r.i('cross_gap');
+    this.aiReact = r.il('ai_react');
+    this.aiJitter = r.il('ai_jitter');
+    this.aiRest = r.il('ai_rest');
+    this.aiPull = r.il('ai_pull');
+    this.roundTicks = r.i('round_ticks');
+    this.winsNeeded = r.i('wins_needed');
+    this.maxRounds = r.i('max_rounds');
+    this.cutPoints = r.i('cut_points');
+    this.starScores = r.il('star_scores');
+    this.tickHz = r.i('tick_hz');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      w: this.w,
+      base_p: this.baseP,
+      base_a: this.baseA,
+      start_y: this.startY,
+      min_y: this.minY,
+      max_y: this.maxY,
+      margin: this.margin,
+      speed: this.speed,
+      ai_speed: this.aiSpeed,
+      climb: this.climb,
+      sink: this.sink,
+      stam_max: this.stamMax,
+      drain: this.drain,
+      regen: this.regen,
+      line_hp: this.lineHp,
+      pull_power: this.pullPower,
+      high_bonus: this.highBonus,
+      wind_ticks: this.windTicks,
+      wind_max: this.windMax,
+      cross_gap: this.crossGap,
+      ai_react: this.aiReact,
+      ai_jitter: this.aiJitter,
+      ai_rest: this.aiRest,
+      ai_pull: this.aiPull,
+      round_ticks: this.roundTicks,
+      wins_needed: this.winsNeeded,
+      max_rounds: this.maxRounds,
+      cut_points: this.cutPoints,
+      star_scores: this.starScores,
+      tick_hz: this.tickHz,
+      time_cap_s: this.timeCapS,
     };
   }
 }
@@ -5293,6 +5604,7 @@ export class TuningWeatherCities {
   moscow: boolean;
   istanbul: boolean;
   rio: boolean;
+  hongkong: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -5301,6 +5613,7 @@ export class TuningWeatherCities {
     this.moscow = r.b('moscow');
     this.istanbul = r.b('istanbul');
     this.rio = r.b('rio');
+    this.hongkong = r.b('hongkong');
   }
 
   toJson(): Record<string, unknown> {
@@ -5311,6 +5624,7 @@ export class TuningWeatherCities {
       moscow: this.moscow,
       istanbul: this.istanbul,
       rio: this.rio,
+      hongkong: this.hongkong,
     };
   }
 }
@@ -5369,6 +5683,7 @@ export class TuningShopsCities {
   moscow: boolean;
   istanbul: boolean;
   rio: boolean;
+  hongkong: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -5377,6 +5692,7 @@ export class TuningShopsCities {
     this.moscow = r.b('moscow');
     this.istanbul = r.b('istanbul');
     this.rio = r.b('rio');
+    this.hongkong = r.b('hongkong');
   }
 
   toJson(): Record<string, unknown> {
@@ -5387,6 +5703,7 @@ export class TuningShopsCities {
       moscow: this.moscow,
       istanbul: this.istanbul,
       rio: this.rio,
+      hongkong: this.hongkong,
     };
   }
 }
@@ -5566,6 +5883,7 @@ export class TuningStyleRisograph {
   moscow: boolean;
   istanbul: boolean;
   rio: boolean;
+  hongkong: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -5574,6 +5892,7 @@ export class TuningStyleRisograph {
     this.moscow = r.b('moscow');
     this.istanbul = r.b('istanbul');
     this.rio = r.b('rio');
+    this.hongkong = r.b('hongkong');
   }
 
   toJson(): Record<string, unknown> {
@@ -5584,6 +5903,7 @@ export class TuningStyleRisograph {
       moscow: this.moscow,
       istanbul: this.istanbul,
       rio: this.rio,
+      hongkong: this.hongkong,
     };
   }
 }
@@ -5596,6 +5916,7 @@ export class TuningStyleCastShadow {
   moscow: boolean;
   istanbul: boolean;
   rio: boolean;
+  hongkong: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -5604,6 +5925,7 @@ export class TuningStyleCastShadow {
     this.moscow = r.b('moscow');
     this.istanbul = r.b('istanbul');
     this.rio = r.b('rio');
+    this.hongkong = r.b('hongkong');
   }
 
   toJson(): Record<string, unknown> {
@@ -5614,6 +5936,7 @@ export class TuningStyleCastShadow {
       moscow: this.moscow,
       istanbul: this.istanbul,
       rio: this.rio,
+      hongkong: this.hongkong,
     };
   }
 }
@@ -5625,6 +5948,7 @@ export class TuningStyleCrosswalks {
   moscow: boolean;
   istanbul: boolean;
   rio: boolean;
+  hongkong: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -5633,6 +5957,7 @@ export class TuningStyleCrosswalks {
     this.moscow = r.b('moscow');
     this.istanbul = r.b('istanbul');
     this.rio = r.b('rio');
+    this.hongkong = r.b('hongkong');
   }
 
   toJson(): Record<string, unknown> {
@@ -5643,6 +5968,7 @@ export class TuningStyleCrosswalks {
       moscow: this.moscow,
       istanbul: this.istanbul,
       rio: this.rio,
+      hongkong: this.hongkong,
     };
   }
 }
@@ -5651,6 +5977,7 @@ export class TuningStyleCrosswalks {
 export class TuningSurface {
   /** debug switch; off = the plain colours of v2 */
   enabled: boolean;
+  /** hongkong on with its detail maps (M11 art) */
   readonly cities: TuningSurfaceCities;
   /** colour × (1 − k × (1 − detail)) */
   readonly intensity: TuningSurfaceIntensity;
@@ -5695,12 +6022,14 @@ export class TuningSurface {
   }
 }
 
+/** hongkong on with its detail maps (M11 art) */
 export class TuningSurfaceCities {
   nyc: boolean;
   prague: boolean;
   tokyo: boolean;
   moscow: boolean;
   istanbul: boolean;
+  hongkong: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -5708,6 +6037,7 @@ export class TuningSurfaceCities {
     this.tokyo = r.b('tokyo');
     this.moscow = r.b('moscow');
     this.istanbul = r.b('istanbul');
+    this.hongkong = r.b('hongkong');
   }
 
   toJson(): Record<string, unknown> {
@@ -5717,6 +6047,7 @@ export class TuningSurfaceCities {
       tokyo: this.tokyo,
       moscow: this.moscow,
       istanbul: this.istanbul,
+      hongkong: this.hongkong,
     };
   }
 }
@@ -5765,6 +6096,7 @@ export class TuningSurfaceRoadTileM {
   tokyo: number;
   moscow: number;
   istanbul: number;
+  hongkong: number;
 
   constructor(r: R) {
     this.nyc = r.d('nyc');
@@ -5772,6 +6104,7 @@ export class TuningSurfaceRoadTileM {
     this.tokyo = r.d('tokyo');
     this.moscow = r.d('moscow');
     this.istanbul = r.d('istanbul');
+    this.hongkong = r.d('hongkong');
   }
 
   toJson(): Record<string, unknown> {
@@ -5781,6 +6114,7 @@ export class TuningSurfaceRoadTileM {
       tokyo: this.tokyo,
       moscow: this.moscow,
       istanbul: this.istanbul,
+      hongkong: this.hongkong,
     };
   }
 
@@ -5797,12 +6131,14 @@ export class TuningSurfaceRoadTileM {
         return this.moscow;
       case 'istanbul':
         return this.istanbul;
+      case 'hongkong':
+        return this.hongkong;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul'] as const;
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong'] as const;
 }
 
 export class TuningSurfaceSidewalkTileM {
@@ -5811,6 +6147,7 @@ export class TuningSurfaceSidewalkTileM {
   tokyo: number;
   moscow: number;
   istanbul: number;
+  hongkong: number;
 
   constructor(r: R) {
     this.nyc = r.d('nyc');
@@ -5818,6 +6155,7 @@ export class TuningSurfaceSidewalkTileM {
     this.tokyo = r.d('tokyo');
     this.moscow = r.d('moscow');
     this.istanbul = r.d('istanbul');
+    this.hongkong = r.d('hongkong');
   }
 
   toJson(): Record<string, unknown> {
@@ -5827,6 +6165,7 @@ export class TuningSurfaceSidewalkTileM {
       tokyo: this.tokyo,
       moscow: this.moscow,
       istanbul: this.istanbul,
+      hongkong: this.hongkong,
     };
   }
 
@@ -5843,12 +6182,14 @@ export class TuningSurfaceSidewalkTileM {
         return this.moscow;
       case 'istanbul':
         return this.istanbul;
+      case 'hongkong':
+        return this.hongkong;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul'] as const;
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong'] as const;
 }
 
 export class TuningSurfaceRoofTileM {
@@ -5857,6 +6198,7 @@ export class TuningSurfaceRoofTileM {
   tokyo: number;
   moscow: number;
   istanbul: number;
+  hongkong: number;
 
   constructor(r: R) {
     this.nyc = r.d('nyc');
@@ -5864,6 +6206,7 @@ export class TuningSurfaceRoofTileM {
     this.tokyo = r.d('tokyo');
     this.moscow = r.d('moscow');
     this.istanbul = r.d('istanbul');
+    this.hongkong = r.d('hongkong');
   }
 
   toJson(): Record<string, unknown> {
@@ -5873,6 +6216,7 @@ export class TuningSurfaceRoofTileM {
       tokyo: this.tokyo,
       moscow: this.moscow,
       istanbul: this.istanbul,
+      hongkong: this.hongkong,
     };
   }
 
@@ -5889,12 +6233,14 @@ export class TuningSurfaceRoofTileM {
         return this.moscow;
       case 'istanbul':
         return this.istanbul;
+      case 'hongkong':
+        return this.hongkong;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul'] as const;
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong'] as const;
 }
 
 /** Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku"). */

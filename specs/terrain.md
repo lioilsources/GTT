@@ -28,6 +28,10 @@ Všechny výšky jsou **herní** (po převýšení a omezení sklonu), v decimet
 | `Ground` (voda) | `z_dm` | hladina |
 | `lod/{x}_{y}.pb` | hrubý terén 32 m + hmoty bloků, po 4 × 4 chuncích | jen šikmý pohled |
 
+Převýšení je `terrain.exaggeration` z `tuning.yaml`; město ho smí přepsat v `city.yaml`
+`terrain_exaggeration` (Hongkong 1,0: Peak má 550 m a silnice v Mid-Levels stoupají 15–20 %).
+Klienti čtou jen `Manifest.exaggeration`, formát se nemění.
+
 Záruky dat (v2–v5, `citypack validate`):
 - Terén řídí jen pozemní hrany (ne most, ne tunel, vrstva 0 na obou koncích). Pod mostem, nájezdem
   a v tunelu má terén vlastní tvar, auto tam jede po povrchu hrany (`groundZ` výše). Most, který

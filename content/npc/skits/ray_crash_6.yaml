@@ -1,0 +1,121 @@
+# DRAFT for Ol1n's review (specs/dialogue.md). A light bump at the exit of Túnel Rebouças, nobody hurt, and Ray turns the paperwork into a talk about tunnels.
+id: ray_crash_6
+character: ray
+context: crash
+city: rio
+beats:
+  - npc:
+      en: "Easy, easy. Nobody's hurt? Good. A tiny tap. You come out of Túnel Rebouças, the light hits your eyes, and bam. Happens to everybody. Tunnels do that."
+      cs: "Klid, klid. Nikomu nic? Dobře. Malé ťuknutí. Vyjedeš z Túnel Rebouças, světlo tě praští do očí, a bum. Stane se to každému. Tunely to dělají."
+    replies:
+      flirt:
+        en: "First the light, then a very charming taxi."
+        cs: "Nejdřív světlo, pak hodně okouzlující taxík."
+      joke:
+        en: "The tunnel spat me out too fast."
+        cs: "Tunel mě vyplivl moc rychle."
+      dry:
+        en: "Sorry. My fault. Let's pull over."
+        cs: "Promiň. Moje chyba. Zajeďme ke kraji."
+    reactions:
+      flirt:
+        en: "Charming. This taxi is thirty years old. Don't flatter her, she bruises easily."
+        cs: "Okouzlující. Tomuhle taxíku je třicet let. Nelichoť jí, snadno se jí udělá modřina."
+      joke:
+        en: "Long tunnel, short patience. Classic."
+        cs: "Dlouhý tunel, krátká trpělivost. Klasika."
+      dry:
+        en: "Pull over, yes. There, by the bus stop."
+        cs: "Ke kraji, jo. Tamhle, u zastávky."
+  - npc:
+      en: "You know what a tunnel is? Two kilometres of mountain you don't have to climb. Somebody dug through rock so the rest of us could be late in comfort."
+      cs: "Víš, co je tunel? Dva kilometry hory, na kterou nemusíš lézt. Někdo prokopal skálu, abychom my ostatní mohli chodit pozdě v pohodlí."
+    replies:
+      flirt:
+        en: "Deep. Like your voice."
+        cs: "Hluboké. Jako tvůj hlas."
+      joke:
+        en: "And somebody else dug my bumper into yours."
+        cs: "A někdo jiný zavrtal můj nárazník do tvého."
+      dry:
+        en: "Never thought of it that way."
+        cs: "Takhle mě to nikdy nenapadlo."
+    reactions:
+      flirt:
+        en: "Deep, yes. Now photos. Front, back, the scratch."
+        cs: "Hluboké, jo. Teď fotky. Zepředu, zezadu, škrábanec."
+      joke:
+        en: "That somebody was you. Nice try, though."
+        cs: "Ten někdo jsi ty. Ale pěkný pokus."
+      dry:
+        en: "Nobody does. Inside it's dark, outside it's another neighbourhood. That's a small miracle."
+        cs: "Nikoho to nenapadne. Uvnitř tma, venku jiná čtvrť. To je malý zázrak."
+  - npc:
+      en: "Photos done. Look: you go in at Rio Comprido, grey, busy. You come out by the Lagoa, water, green, all the light at once. Like waking up."
+      cs: "Fotky hotové. Hele: vjedeš u Rio Comprido, šedivo, shon. Vyjedeš u Lagoy, voda, zeleň, všechno světlo najednou. Jako probuzení."
+    replies:
+      flirt:
+        en: "Then I woke up to you. Not bad."
+        cs: "Tak to probuzení vyšlo na tebe. Není to špatné."
+      joke:
+        en: "Next time I'll wake up the brakes first."
+        cs: "Příště nejdřív probudím brzdy."
+      dry:
+        en: "Bright light. Need to slow down there."
+        cs: "Ostré světlo. Tam je potřeba zpomalit."
+    reactions:
+      flirt:
+        en: "Not bad for an alarm clock with a dent. Details, please."
+        cs: "Na budík s promáčklinou to není špatné. Údaje, prosím."
+      joke:
+        en: "Brakes first, then the driver. In that order."
+        cs: "Nejdřív brzdy, pak řidiče. V tomhle pořadí."
+      dry:
+        en: "Exactly. Sunglasses on before the end of the tunnel. Thirty years of advice, free."
+        cs: "Přesně. Brýle nasadit ještě v tunelu. Rada za třicet let, zadarmo."
+  - npc:
+      en: "Details. Write them on this pad, my phone is older than you. And the pen is chewed. Sorry about the pen."
+      cs: "Údaje. Napiš je do tohohle bločku, můj telefon je starší než ty. A propiska je okousaná. Za propisku se omlouvám."
+    replies:
+      flirt:
+        en: "Chewed pens have character. Like their owners."
+        cs: "Okousané propisky mají charakter. Jako jejich majitelé."
+      joke:
+        en: "Who chewed it? You or the traffic?"
+        cs: "Kdo ji okousal? Ty, nebo zácpa?"
+      dry:
+        en: "Written. Name, number, insurer."
+        cs: "Napsáno. Jméno, číslo, pojišťovna."
+    reactions:
+      flirt:
+        en: "Character, sure. Write neatly."
+        cs: "Charakter, jasně. Piš úhledně."
+      joke:
+        en: "The traffic. Rush hour on the Rebouças. I just held it."
+        cs: "Zácpa. Špička v Rebouças. Já ji jen držel."
+      dry:
+        en: "Neat. Handwriting is half of a cab driver's job."
+        cs: "Úhledné. Rukopis je půlka taxikářské práce."
+  - npc:
+      en: "There. Insurance will call. The scratch will buff out. And remember: every tunnel ends. That's the good news and the bad news."
+      cs: "Tak. Pojišťovna se ozve. Škrábanec se vyleští. A pamatuj: každý tunel jednou skončí. To je dobrá i špatná zpráva."
+    replies:
+      flirt:
+        en: "Some things shouldn't end. Like this chat."
+        cs: "Některé věci by končit neměly. Třeba tohle povídání."
+      joke:
+        en: "Good news, bad news, bent bumper."
+        cs: "Dobrá zpráva, špatná zpráva, ohnutý nárazník."
+      dry:
+        en: "Understood. Sorry again."
+        cs: "Rozumím. Ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "This chat ends here. Drive safe."
+        cs: "Tohle povídání končí tady. Jeď opatrně."
+      joke:
+        en: "That's three pieces of news. You're learning. Drive safe."
+        cs: "To jsou tři zprávy. Učíš se. Jeď opatrně."
+      dry:
+        en: "Apology accepted. Sunglasses before the light. Bye."
+        cs: "Omluva přijata. Brýle před světlem. Ahoj."
