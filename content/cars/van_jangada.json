@@ -1,0 +1,22 @@
+{
+  "id": "van_jangada",
+  "name": "Jangada Lotação",
+  "class": "van",
+  "length_m": 4.5,
+  "width_m": 1.75,
+  "mass": 1250,
+  "power": 6.2,
+  "brake": 11.5,
+  "grip_front": 18.5,
+  "grip_rear": 18.0,
+  "drift_bias": 0.45,
+  "steer_speed": 5.0,
+  "top_speed": 27.0,
+  "drivetrain": "rwd",
+  "seats": 9,
+  "tags": ["rio"],
+  "price": 8000,
+  "rarity": "common",
+  "tuning_slots": ["engine", "tyres", "brakes"],
+  "paint": "jangada_coral"
+}
