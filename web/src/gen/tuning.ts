@@ -2084,6 +2084,9 @@ export class TuningMinigames {
   readonly kendama: TuningMinigamesKendama;
   readonly dragonboat: TuningMinigamesDragonboat;
   readonly shogi: TuningMinigamesShogi;
+  /** M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md) */
+  readonly mahjong: TuningMinigamesMahjong;
+  readonly xiangqi: TuningMinigamesXiangqi;
 
   constructor(r: R) {
     this.timeCapS = r.i('time_cap_s');
@@ -2130,6 +2133,8 @@ export class TuningMinigames {
     this.kendama = new TuningMinigamesKendama(r.sub('kendama'));
     this.dragonboat = new TuningMinigamesDragonboat(r.sub('dragonboat'));
     this.shogi = new TuningMinigamesShogi(r.sub('shogi'));
+    this.mahjong = new TuningMinigamesMahjong(r.sub('mahjong'));
+    this.xiangqi = new TuningMinigamesXiangqi(r.sub('xiangqi'));
   }
 
   toJson(): Record<string, unknown> {
@@ -2178,6 +2183,8 @@ export class TuningMinigames {
       kendama: this.kendama.toJson(),
       dragonboat: this.dragonboat.toJson(),
       shogi: this.shogi.toJson(),
+      mahjong: this.mahjong.toJson(),
+      xiangqi: this.xiangqi.toJson(),
     };
   }
 }
@@ -4340,6 +4347,72 @@ export class TuningMinigamesDragonboat {
 }
 
 export class TuningMinigamesShogi {
+  /** negamax plies per AI level 1..5 */
+  aiDepth: number[];
+  aiErrorPct: number[];
+  /** draw after this many plies */
+  maxPlies: number;
+  /** a win within this many plies = 3 stars */
+  fastPlies: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.aiDepth = r.il('ai_depth');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.maxPlies = r.i('max_plies');
+    this.fastPlies = r.i('fast_plies');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      ai_depth: this.aiDepth,
+      ai_error_pct: this.aiErrorPct,
+      max_plies: this.maxPlies,
+      fast_plies: this.fastPlies,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md) */
+export class TuningMinigamesMahjong {
+  /** chance of a random legal action by difficulty 1-5 */
+  aiErrorPct: number[];
+  /** the NPC claims a discard that raises its hand value this much */
+  claimGain: number;
+  /** a player win with at least this many fan = 3 stars */
+  bigFan: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.claimGain = r.i('claim_gain');
+    this.bigFan = r.i('big_fan');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      ai_error_pct: this.aiErrorPct,
+      claim_gain: this.claimGain,
+      big_fan: this.bigFan,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+export class TuningMinigamesXiangqi {
   /** negamax plies per AI level 1..5 */
   aiDepth: number[];
   aiErrorPct: number[];
