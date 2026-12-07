@@ -64,6 +64,11 @@ describe('start city (specs/cities.md "Výchozí město")', () => {
     // Cities follow their milestones; later cities (Rio M10, Hong Kong M11) come after Istanbul.
     expect(cityIdValues.indexOf('istanbul')).toBeGreaterThan(cityIdValues.indexOf('moscow'));
     expect(pickStartCity('istanbul', 'moscow', cityIdValues)).toBe('istanbul');
+    // Rio since M10.
+    expect(cityIdValues as readonly string[]).toContain('rio');
+    expect(cityIdValues.indexOf('rio')).toBeGreaterThan(cityIdValues.indexOf('istanbul'));
+    expect(pickStartCity('rio', 'istanbul', cityIdValues)).toBe('rio');
+    expect(new URL(cityUrl('https://example.test/?city=nyc', 'rio')).searchParams.get('city')).toBe('rio');
     expect(cityIdValues as readonly string[]).toContain('hongkong');
     expect(cityIdValues.indexOf('hongkong')).toBeGreaterThan(cityIdValues.indexOf('istanbul'));
     expect(pickStartCity('hongkong', 'istanbul', cityIdValues)).toBe('hongkong');
@@ -87,6 +92,23 @@ describe('start city (specs/cities.md "Výchozí město")', () => {
     const names = city.graphPb.names;
     const bridge = city.graphPb.edges.filter((e) => /^15 Temmuz/.test(names[e.name] ?? '') && e.bridge);
     expect(bridge.length).toBeGreaterThan(0);
+  });
+
+  it.skipIf(!existsSync(join(root, 'build', 'packs', 'rio', 'manifest.pb')))('rio pack: own cityId, right-hand traffic, terrain ×2, tunnels on their layer, Atlantic and bay named', async () => {
+    const dir = join(root, 'build', 'packs', 'rio');
+    const city = await City.load({ read: async (p) => new Uint8Array(readFileSync(join(dir, p))) });
+    expect(city.manifest.cityId).toBe('rio');
+    expect(city.manifest.driveSide).toBe('right');
+    expect(city.manifest.terrainVersion).toBeGreaterThan(0);
+    expect(city.manifest.exaggeration).toBe(2);
+    const names = city.graphPb.names;
+    for (const t of ['Túnel Novo', 'Túnel Santa Bárbara', 'Túnel André Rebouças']) {
+      expect(city.graphPb.edges.some((e) => names[e.name] === t && e.tunnel), t).toBe(true);
+    }
+    // No stairs on kept roads: every main road of the city is drivable (grade_passes, docs/citypack.md).
+    expect(city.graph.edges.filter((e) => e.kept && e.stairs).map((e) => e.name)).toEqual([]);
+    // The summit road ends at the Corcovado landmark (X7, plans/M10_RIO.md).
+    expect(city.graph.edges.some((e) => e.kept && e.name === 'Estrada do Corcovado')).toBe(true);
   });
 
   it.skipIf(!existsSync(join(root, 'build', 'packs', 'hongkong', 'manifest.pb')))('hongkong pack: own cityId, left-hand traffic, real heights, Cross-Harbour Tunnel to Kowloon, harbour piers', async () => {

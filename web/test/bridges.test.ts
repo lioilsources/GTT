@@ -163,6 +163,8 @@ export const BRIDGES: Record<string, Bridge[]> = {
     { label: 'Galata Bridge', pick: (e) => e.name === 'Galata Köprüsü' },
     { label: 'Atatürk Bridge', pick: (e) => /^Atatürk (Bridge|Köprüsü)$/.test(e.name) },
   ],
+  // Rio (M10): the Laranjeiras viaduct by the Santa Bárbara tunnel (tunnels: rioHills.test.ts).
+  rio: [{ label: 'Viaduto Engenheiro Noronha', pick: (e) => e.name === 'Viaduto Engenheiro Noronha' && e.bridge }],
 };
 
 interface Route {
@@ -502,7 +504,7 @@ describe.skipIf(cities.length === 0)('bridge railings keep the car on the deck',
 // Bank to bank over every bridge keeps the car on the deck; onto a deck only from its ramp (a
 // road under it passes through on layer 0); driving off the bank into water is a fall and a tow.
 
-const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'hongkong'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
+const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
 const isGroundRoad = (e: RoadEdge): boolean => e.isGround && !e.bridge && !e.stairs;
 
 /** A shared world per city (chunks stay loaded); each run spawns the car anew. */
@@ -715,6 +717,15 @@ function underpasses(city: City, max: number): { e: RoadEdge; deck: RoadEdge; x:
   return out.filter((_, i) => i % step === 0).slice(0, max);
 }
 
+/**
+ * Known underpasses the test drive misses (the car never comes within 10 m of the crossing point;
+ * it is not on a deck either): Rio's Cidade Nova knot under the Viaduto São Sebastião and the
+ * Avenida Trinta e Um de Março, where the ramps fold over each other (M10, plans/M10_RIO.md).
+ */
+const UNDER_KNOWN: Record<string, RegExp[]> = {
+  rio: [/^Viaduto São Sebastião$/, /^Avenida Trinta e Um de Março$/],
+};
+
 describe.skipIf(ALL.length === 0)('L-S11: onto a deck only from its ramp; under it along the road', () => {
   for (const id of ALL) {
     it(`${id}: roads under bridges pass through on layer 0`, async () => {
@@ -766,7 +777,11 @@ describe.skipIf(ALL.length === 0)('L-S11: onto a deck only from its ramp; under 
         d.onRescue = null;
         const ok = s >= L - 15 && under > 0 && onDeck === 0 && rescues === 0 && minSpeed > 5;
         const line = `${e.name || e.index} under ${u.deck.name || u.deck.index} at (${u.x.toFixed(0)}, ${u.y.toFixed(0)}): finished ${s >= L - 15} under ${under} onDeck ${onDeck} rescues ${rescues} minSpeed ${minSpeed.toFixed(1)} closest ${minDist.toFixed(1)} m, route ${steps.map((x) => x.e.index).join(' ')}`;
-        if (!ok && !(KNOWN_UNDER[id] ?? []).some((k) => k.test(line))) bad.push(line);
+        const known =
+          !ok &&
+          ((onDeck === 0 && (UNDER_KNOWN[id] ?? []).some((k) => k.test(u.deck.name))) ||
+            (KNOWN_UNDER[id] ?? []).some((k) => k.test(line)));
+        if (!ok && !known) bad.push(line);
       }
       if (LOG) writeFileSync(join(LOG, `under_${id}.txt`), `${list.length} underpasses\n${bad.join('\n')}`);
       expect(bad, `${id}: ${list.length} underpasses`).toEqual([]);
