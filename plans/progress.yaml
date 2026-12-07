@@ -386,7 +386,8 @@ items:
   - {id: M10-S2, milestone: M10, name: "Rio v klientech: registrace, balíček, paleta stylu G (F-120)", size: M, status: todo}
   - {id: M10-S3, milestone: M10, name: "grafika Ria: style check G, pohlednice, textury, fotomísta, suvenýry, portréty NPC, sprity aut", size: L, status: todo}
   - {id: M10-S4, milestone: M10, name: "místní vozidla Ria: brouk, kombi, moto-taxi (F-121)", size: M, status: todo}
-  - {id: M10-S5, milestone: M10, name: "místní minihry Ria: Futevôlei, Knoflíkový fotbal, Souboj draků (F-122 až F-124)", size: L, status: todo}
+  - {id: M10-S5, milestone: M10, name: "místní minihry Ria: Futevôlei, Knoflíkový fotbal, Souboj draků (F-122 až F-124)", size: L, status: wip, started: 2026-12-07T01:20,
+     evidence: "botao (F-123): spec v1, katalog, tuning, i18n PR #517"}
   - {id: M10-S6, milestone: M10, name: "skity Ria a pas", size: M, status: todo}
   - {id: M10-S7, milestone: M10, name: "rádio: brazilské vtipy o Pedru Malasartesovi, namluvené na SPARKu", size: S, status: todo}
   - {id: M10-S8, milestone: M10, name: "Spolu: místnost Ria, nasazení serveru", size: S, status: todo}
