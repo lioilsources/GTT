@@ -66,7 +66,9 @@ Chrysleru); v7 Moskva `modelWall` kremelská červená cihla (Kreml, Vasil Blaž
 `modelCopper` zelené stanové střechy a kupole, `modelGold` zlacené kupole, `modelGlass` krémová
 omítka (Velké divadlo, GUM); Istanbul (M9, ruční modely jako Moskva) `modelWall` slonovinový vápenec,
 `modelStone` světlý kámen minaretů, `modelCopper` olověná šeď kupolí a kuželů, `modelGold` zlacené
-špice, `modelGlass` íznický tyrkys; Hongkong (M11, ruční modely) `modelWall` světlá omítka, `modelStone` světlá žula
+špice, `modelGlass` íznický tyrkys; Rio (M10, ruční modely) `modelWall` bílé vápno a beton, `modelStone` světlý
+vápenec lioz, `modelCopper` zelená patina kupole divadla, `modelGold` zlacené koruny, `modelGlass`
+modré vitráže katedrály; Hongkong (M11, ruční modely) `modelWall` světlá omítka, `modelStone` světlá žula
 (Hodinová věž, stožáry), `modelCopper` zelené kupolky, `modelGold` šampaňské sklo Central Plaza, `modelGlass`
 modrošedá skleněná fasáda (věž s trojúhelníkovou fasádou), cihla Hodinové věže a dlaždice Kulturního centra roli `roof`; `roof` se nepřepisuje (barva střešního plánu obou klientů). V4: `wall` teplá světlá omítka
 (#EBD6B0) a `copper` sytější patina (#5FA083), aby omítka nebyla bílá a kopule z ní vystoupila. V1 kreslila `wall` barvou `landmark`

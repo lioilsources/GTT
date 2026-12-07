@@ -746,7 +746,7 @@ var Cities = []City{
 			{ID: "sugarloaf", XDm: 25498, YDm: -16679},
 			{ID: "copacabana_beach", XDm: 7168, YDm: -35026},
 			{ID: "ipanema_beach", XDm: -15360, YDm: -52262},
-			{ID: "copacabana_fort", XDm: 2867, YDm: -51372},
+			{ID: "copacabana_fort", XDm: 5284, YDm: -50916},
 			{ID: "lapa_arches", XDm: 10343, YDm: 29911},
 			{ID: "santa_teresa", XDm: 2355, YDm: 21683},
 			{ID: "municipal_theatre", XDm: 13824, YDm: 34470},

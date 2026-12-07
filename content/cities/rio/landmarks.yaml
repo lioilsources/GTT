@@ -9,7 +9,7 @@ landmarks:
   - {id: sugarloaf, name: Sugarloaf Mountain, lat: -22.95500, lon: -43.16510, kind: plaza, hero: true}
   - {id: copacabana_beach, name: Copacabana Beach, lat: -22.97150, lon: -43.18300, kind: plaza, hero: true}
   - {id: ipanema_beach, name: Ipanema Beach, lat: -22.98700, lon: -43.20500, kind: plaza, hero: true}
-  - {id: copacabana_fort, name: Copacabana Fort, lat: -22.98620, lon: -43.18720, kind: plaza, hero: true}
+  - {id: copacabana_fort, name: Copacabana Fort, lat: -22.98579, lon: -43.18484, kind: plaza, hero: true}
   - {id: lapa_arches, name: Lapa Arches, lat: -22.91310, lon: -43.17990, kind: plaza, hero: true}
   - {id: santa_teresa, name: Santa Teresa, lat: -22.92050, lon: -43.18770, kind: plaza, hero: true}
   - {id: municipal_theatre, name: Municipal Theatre, lat: -22.90900, lon: -43.17650, height_m: 40, hero: true}
