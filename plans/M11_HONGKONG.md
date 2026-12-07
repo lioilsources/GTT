@@ -87,13 +87,26 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | Bod | PR | Stav |
 |---|---|---|
 | 1 balíček | #529 | čeká na Ol1na |
-| 2 klienti | | todo |
-| 3 styl H | #529 (paleta v1) | wip |
+| 2 klienti | #528 #562 #564 #563 | čeká na Ol1na (parita F-140 done) |
+| 3 styl H | #529 #564 #563 (paleta v1) | paleta v1 v obou klientech; vlastní efekt (neon) až se style checkem |
 | 4 grafika | | todo |
 | 5 auta | | todo |
 | 6 minihry | #516 #525 #526 #531 (Dračí lodě); #518 #532 #533 #534 #539 (Mahjong, xiangqi) | wip: všechny tři hry v obou klientech, spoty čekají na balíček |
 | 7 skity | #520 | čeká na Ol1na (DRAFT texty) |
 | 8 rádio | #530 | texty hotové, bez nahrávek (žádná použitelná mandarínská TTS na SPARKu) |
-| 9 Spolu | | todo |
+| 9 Spolu | #529, nasazení JODA | čeká na Ol1na (/v1/cities má hongkong) |
 | 10 3D památky | | todo |
-| 11 trajekt | | todo |
+| 11 trajekt | #529 #564 | čeká na Ol1na (travel.md v2 beze změny, F-146 nepoužito) |
+
+## Známé (otevřené po bodech 1–2)
+
+- **Terén Mid-Levels a Peak:** převýšení 1,0 (`city.yaml` `terrain_exaggeration`) a tolerance
+  `validate_terrain` jen pro Hongkong; nejhorší je vracečka Magazine Gap Road nad Kennedy Road
+  (pás vozovky až 76 m od terénu), `docs/citypack.md` „Hongkong v číslech“.
+- **Mostovky:** Overture vede Rumsey Street Flyover a sjezdy u Robinson Road a Connaught Road West
+  ve stejné vrstvě jako silnici pod nimi (86 nízkých vzorků, `low_deck_samples`).
+- **L-S11 ve W** (`web/test/bridges.test.ts`, KNOWN): šroubovice Wan Chai Interchange směrem na
+  západ opouští mostovku, estakáda #7575 v Kowloonu má schod 2–4 m, #11542 mezeru u nájezdu tunelu
+  v Hung Homu; dva podjezdy v Hung Homu (Hung Hom Bypass, Hong Wing Path) skriptovaný řidič přes
+  křižovatky nedojede.
+
