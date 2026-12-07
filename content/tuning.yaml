@@ -1047,7 +1047,8 @@ cars:
              mini_pebble, mini_dot, mini_bolt, hatch_rally, hatch_city, sedan_harbor, sedan_regent, sedan_crown, kombi_fjord, kombi_woody, coupe_strada,
              coupe_nova, muscle_thunder, muscle_bulldog, super_arrow, super_vento, super_lumen, vet_tourer, vet_skyliner, off_ridge, off_bloc, pickup_mesa,
              van_courier, van_wander, van_box, taxi_classic, limo_stretch, limo_grand, micro_scoot, micro_cruiser, spec_grill, spec_trike, spec_rickshaw,
-             sedan_sokol, taxi_sokol, sedan_ceylan, taxi_ceylan, van_dolmus, mini_momiji, taxi_kumo, van_kotori, micro_suzume]
+             sedan_sokol, taxi_sokol, sedan_ceylan, taxi_ceylan, van_dolmus, mini_momiji, taxi_kumo, van_kotori, micro_suzume,
+             mini_tatu, van_jangada, spec_mototaxi]
     segment_margin_m: 14.0
     curb_gap_m: 0.5
     min_inner_m: 2.0

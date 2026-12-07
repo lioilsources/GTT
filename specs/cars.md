@@ -32,6 +32,13 @@ s hotovostí (M1-S11); pravidla na něj jsou připravená už teď.
   (skútr „Suzume 50“, třída `micro`; delší než 1,5 m, bez spritu by se kreslil jako kolo). Laky
   stylu D (`momiji_mint`, `kumo_green`, `kotori_white`, `suzume_red`). Pravidla P0 se nemění
   (verze zůstává 2, `vectors/cars.json` beze změny: vektory pracují s cenami z `config`).
+- M10 (Rio, `plans/M10_RIO.md` bod 5, parita F-121): v Riu parkuje 12 obecných aut (`tags` obsahuje
+  `rio`) a tři místní: `mini_tatu` (malý „brouk“ „Tatu 1300“, třída `mini`, motor vzadu, pohon `rwd`),
+  `van_jangada` (dodávka „Jangada Lotação“, kombi s devíti místy, třída `van`) a `spec_mototaxi`
+  (moto-taxi „Moto Morro“, třída `micro` přes prefix `spec_` z plánu: dvoukolka se kreslí jako
+  `micro` (kolo shora, delší než 1,5 m), projede sloupky zón a uličky `micro_only`, nejde tunit;
+  třída `special` by ji bez spritu kreslila jako tříkolou rikšu). Laky stylu G (`tatu_sky`,
+  `jangada_coral`, `morro_orange`). Pravidla P0 se nemění.
 - `vega_roadster` („Vega Roadster“, supersport) má kontejner vzduchu na skok přes kolonu
   (`hop`, `specs/hop.md`); garáž ho zdarma doplní.
 - M2 (`plans/M2_NYC.md` bod 8): New York má 40 aut (`tags` obsahuje `nyc`), napříč všemi třídami
