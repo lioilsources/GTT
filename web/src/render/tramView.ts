@@ -15,10 +15,18 @@ import { baseHeight, Tris, Z } from './geometry';
 import { rgba, type Rgba } from './palette';
 import { setCount, setShadowColour } from './shadow';
 
+/** Whether [cityId] draws its trams as double-deckers (`trams.double_decker`, specs/trams.md v4). */
+export function tramDecker(tuning: Tuning, cityId: string): boolean {
+  const map = tuning.trams.doubleDecker as object;
+  return Object.prototype.hasOwnProperty.call(map, cityId) && (map as Record<string, unknown>)[cityId] === true;
+}
+
 /**
  * Tram cars (specs/trams.md "Kreslení"): rounded rectangles in color.trams.body with a stripe and
- * window bands (windowLit at night). Thin instances over preallocated buffers, so a frame
- * allocates nothing; three draw calls. Rails and stops are part of the road meshes (geometry.ts).
+ * window bands (windowLit at night); in a double-decker city (v4) a narrower green car with a cream
+ * band, a roof, two window rows per side, a windscreen at both ends and a longer shadow. Thin
+ * instances over preallocated buffers, so a frame allocates nothing; three draw calls. Rails and
+ * stops are part of the road meshes (geometry.ts).
  */
 export class TramView {
   private readonly mat: StandardMaterial;
@@ -37,6 +45,7 @@ export class TramView {
     scene: Scene,
     readonly trams: Trams,
     readonly tuning: Tuning,
+    cityId = '',
   ) {
     const m = (this.mat = new StandardMaterial('trams', scene));
     m.disableLighting = true;
@@ -46,18 +55,37 @@ export class TramView {
     m.sideOrientation = Material.ClockWiseSideOrientation;
 
     const t = tuning.trams;
-    const hl = t.carLengthM / 2, hw = t.carWidthM / 2;
-    const r = hw * 0.4;
     const white: Rgba = [1, 1, 1, 1];
     const body = new Tris();
-    roundedRect(body, hl, hw, r, 0.02, rgba(tokens.colorTramsBody));
     const det = new Tris();
-    det.rect(0, 0, 0, -hl + 0.6, -hw - 0.6, hl + 0.6, hw - 0.6, -0.02, rgba(tokens.colorCarShadow));
-    const stripe = rgba(tokens.colorTramsStripe);
-    det.rect(0, 0, 0, -hl + r, -hw * 0.12, hl - r, hw * 0.12, 0.04, stripe);
     const win = new Tris();
-    win.rect(0, 0, 0, -hl + r, hw * 0.55, hl - r, hw * 0.85, 0.03, white);
-    win.rect(0, 0, 0, -hl + r, -hw * 0.85, hl - r, -hw * 0.55, 0.03, white);
+    if (tramDecker(tuning, cityId)) {
+      // Double-decker (v4): drawn narrower than the body, twice the shadow offset of a low car.
+      const hl = t.carLengthM / 2, hw = (t.carWidthM / 2) * t.deckerWidthFrac;
+      const r = hw * 0.25, sh = 1.2;
+      roundedRect(body, hl, hw, r, 0.02, rgba(tokens.colorTramsDeckerBody));
+      det.rect(0, 0, 0, -hl + sh, -hw - sh, hl + sh, hw - sh, -0.02, rgba(tokens.colorCarShadow));
+      const band = rgba(tokens.colorTramsDeckerStripe);
+      det.rect(0, 0, 0, -hl + r, hw * 0.62, hl - r, hw * 0.74, 0.04, band);
+      det.rect(0, 0, 0, -hl + r, -hw * 0.74, hl - r, -hw * 0.62, 0.04, band);
+      det.rect(0, 0, 0, -hl * 0.86, -hw * 0.3, hl * 0.86, hw * 0.3, 0.04, rgba(tokens.colorTramsDeckerRoof));
+      // Lower deck at the edge, upper deck inside the band, a windscreen at both ends.
+      for (const [a, b] of [[0.8, 0.94], [0.38, 0.56]] as const) {
+        win.rect(0, 0, 0, -hl + r, hw * a, hl - r, hw * b, 0.03, white);
+        win.rect(0, 0, 0, -hl + r, -hw * b, hl - r, -hw * a, 0.03, white);
+      }
+      win.rect(0, 0, 0, hl * 0.9, -hw * 0.7, hl * 0.97, hw * 0.7, 0.03, white);
+      win.rect(0, 0, 0, -hl * 0.97, -hw * 0.7, -hl * 0.9, hw * 0.7, 0.03, white);
+    } else {
+      const hl = t.carLengthM / 2, hw = t.carWidthM / 2;
+      const r = hw * 0.4;
+      roundedRect(body, hl, hw, r, 0.02, rgba(tokens.colorTramsBody));
+      det.rect(0, 0, 0, -hl + 0.6, -hw - 0.6, hl + 0.6, hw - 0.6, -0.02, rgba(tokens.colorCarShadow));
+      const stripe = rgba(tokens.colorTramsStripe);
+      det.rect(0, 0, 0, -hl + r, -hw * 0.12, hl - r, hw * 0.12, 0.04, stripe);
+      win.rect(0, 0, 0, -hl + r, hw * 0.55, hl - r, hw * 0.85, 0.03, white);
+      win.rect(0, 0, 0, -hl + r, -hw * 0.85, hl - r, -hw * 0.55, 0.03, white);
+    }
 
     const n = t.maxTrams * t.carsPerTram;
     this.body = this.mesh(scene, 'tram-body', body, false);

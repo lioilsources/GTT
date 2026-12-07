@@ -11,6 +11,7 @@ import 'package:world_engine/world_engine.dart';
 
 import 'metropole_game.dart';
 import 'paint/relief.dart';
+import 'paint/trams_painter.dart' show tramDecker;
 
 /// A car-like box of the 3D views drawn for another module (Spolu ghosts): position, heading,
 /// road layer, half length and width, ARGB colour and opacity.
@@ -610,13 +611,28 @@ class Scene3D {
     }
     final trams = game.drive.trams;
     if (trams != null) {
-      final hl = t.trams.carLengthM / 2, hw = t.trams.carWidthM / 2;
+      // Double-decker (specs/trams.md v4): narrower, twice as tall, two window bands and a cream band.
+      final decker = tramDecker(t.trams, game.city.id);
+      final hl = t.trams.carLengthM / 2, hw = t.trams.carWidthM / 2 * (decker ? t.trams.deckerWidthFrac : 1.0);
       for (final c in trams.items) {
         if (!shown(c.layer) || !near(c.x, c.y)) continue;
         final z = _heightAt(c.x, c.y, c.layer);
-        m.box(c.x, c.y, z + 0.3, c.heading, hl, hw, 2.6, const ui.Color(Tokens.colorTramsBody), sunX: ux, sunY: uy);
-        m.box(c.x, c.y, z + 1.6, c.heading, hl * 0.97, hw * 1.01, 0.8, const ui.Color(Tokens.colorTramsWindow),
-            sunX: ux, sunY: uy, topLight: 0.8);
+        if (decker) {
+          m.box(c.x, c.y, z + 0.3, c.heading, hl, hw, 5.2, const ui.Color(Tokens.colorTramsDeckerBody),
+              sunX: ux, sunY: uy);
+          m.box(c.x, c.y, z + 1.4, c.heading, hl * 0.97, hw * 1.01, 0.8, const ui.Color(Tokens.colorTramsWindow),
+              sunX: ux, sunY: uy, topLight: 0.8);
+          m.box(c.x, c.y, z + 2.5, c.heading, hl * 0.98, hw * 1.02, 0.35,
+              const ui.Color(Tokens.colorTramsDeckerStripe), sunX: ux, sunY: uy);
+          m.box(c.x, c.y, z + 3.4, c.heading, hl * 0.97, hw * 1.01, 0.8, const ui.Color(Tokens.colorTramsWindow),
+              sunX: ux, sunY: uy, topLight: 0.8);
+          m.box(c.x, c.y, z + 5.5, c.heading, hl * 0.9, hw * 0.8, 0.05, const ui.Color(Tokens.colorTramsDeckerRoof),
+              sunX: ux, sunY: uy, topLight: 1);
+        } else {
+          m.box(c.x, c.y, z + 0.3, c.heading, hl, hw, 2.6, const ui.Color(Tokens.colorTramsBody), sunX: ux, sunY: uy);
+          m.box(c.x, c.y, z + 1.6, c.heading, hl * 0.97, hw * 1.01, 0.8, const ui.Color(Tokens.colorTramsWindow),
+              sunX: ux, sunY: uy, topLight: 0.8);
+        }
       }
     }
     final ships = game.ships;

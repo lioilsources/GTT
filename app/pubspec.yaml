@@ -170,6 +170,8 @@ flutter:
     - assets/shared/packs/moscow/chunks/
     - assets/shared/packs/istanbul/
     - assets/shared/packs/istanbul/chunks/
+    - assets/shared/packs/hongkong/
+    - assets/shared/packs/hongkong/chunks/
     # Generated art (specs/art.md); asset dirs are not recursive, one line per folder.
     - assets/shared/assets/
     - assets/shared/assets/npc/
@@ -178,6 +180,7 @@ flutter:
     - assets/shared/assets/npc/tokyo/
     - assets/shared/assets/npc/moscow/
     - assets/shared/assets/npc/istanbul/
+    - assets/shared/assets/npc/hongkong/
     - assets/shared/assets/postcards/nyc/
     - assets/shared/assets/postcards/prague/
     - assets/shared/assets/postcards/tokyo/
@@ -189,6 +192,7 @@ flutter:
     - assets/shared/assets/cities/tokyo/surface/
     - assets/shared/assets/cities/moscow/surface/
     - assets/shared/assets/cities/istanbul/surface/
+    - assets/shared/assets/cities/hongkong/surface/
     - assets/shared/assets/souvenirs/
     - assets/shared/assets/garage/decals/
     - assets/shared/assets/garage/wheels/
