@@ -326,6 +326,20 @@ def loudnorm(src, dst):
 
 
 # ---------------------------------------------------------------- video
+_DUR = {}
+
+
+def clip_len(src):
+    if src not in _DUR:
+        _DUR[src] = float(run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src]).stdout)
+    return _DUR[src]
+
+
+def fit(src, tin, dur):
+    """Start time moved back so `dur` seconds fit before the clip ends (the cut keeps its length)."""
+    return max(0.0, min(tin, clip_len(src) - dur - 1.5 / FPS))
+
+
 class Timeline:
     """Segments rendered one by one to intermediates, then concatenated; overlays and flashes at global times."""
 
@@ -342,6 +356,7 @@ class Timeline:
 
     def add(self, src, tin, dur, vf=None, clip_log=None, png=None):
         n = max(1, int(round(dur * FPS)))
+        tin = fit(src, tin, n / FPS)
         out = os.path.join(self.dir, f'{len(self.segs):03d}.mp4')
         filt = vf or f'scale={self.w}:{self.h}:flags=lanczos'
         if png:
@@ -364,7 +379,7 @@ class Timeline:
         out = os.path.join(self.dir, f'{len(self.segs):03d}.mp4')
         cmd = ['ffmpeg', '-v', 'error', '-y']
         for src, tin in srcs:
-            cmd += ['-ss', f'{tin:.4f}', '-i', src]
+            cmd += ['-ss', f'{fit(src, tin, n / FPS):.4f}', '-i', src]
         tail = f';[v]fps={FPS},format=yuv420p[o]'
         if png:
             cmd += ['-i', png]
@@ -545,10 +560,15 @@ def tiktok(city, names, t):
     t_on = tl.t + 0.5
     avail = len(log['frames']) / FPS - tin
     tl.add(src, tin, min(avail, radio_len), portrait_vf(W, H), log)
-    if radio_len > avail + 0.1:
-        # Not enough radio footage: continue with the second half of the nature shot.
-        src2, log2 = clip(f'{city}_nature_p')
-        tl.add(src2, 3.0, radio_len - avail, portrait_vf(W, H), log2)
+    # Not enough radio footage (long jokes): the drive goes on with the rest of other shots.
+    left = radio_len - avail
+    for kind in ('nature', 'lm2', 'lm'):
+        if left <= 0.1:
+            break
+        src2, log2 = clip(f'{city}_{kind}_p')
+        d = min(left, clip_len(src2) - 3.0)
+        tl.add(src2, 3.0, d, portrait_vf(W, H), log2)
+        left -= d
     # Outro: 2.5 s card over the last moments of the first landmark shot.
     src, log = clip(f'{city}_lm2_p')
     o0 = tl.add(src, max(0, len(log['frames']) / FPS - 2.6), 2.5, f'scale={W}:{H},gblur=sigma=12', None)
