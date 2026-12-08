@@ -31,6 +31,9 @@ Auto drží na `car_anchor` posunutá projekce (lens shift), ne posun kamery. Mo
 - `?scheme=a|b|c` – schéma ovládání; `?spot=<id>` – start na spotu; `?gpu=webgpu` – volitelně WebGPU.
 - Klávesnice: šipky/WASD, mezerník = ruční brzda.
 
+Ukázková videa (průjezdy měst, stroboskop miniher): `npm run showcase`, návod v
+`scripts/showcase/README.md`.
+
 ## Odchylky od F (P2, prezentace)
 - Mobiliář rozmisťuje sdílený PRNG (`specs/prng.md`); F zatím `dart:math` Random, takže pozice se liší.
 - Auto v planck.js má zkosené rohy místo zaobleného boxu Box2D v3; hmotnost je stejná jako ve F.
