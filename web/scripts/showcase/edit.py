@@ -420,7 +420,7 @@ class Timeline:
                       f"drawbox=x=0:y=0:w=iw:h=ih:color=white@0.25:t=fill:enable='between(t,{t + 1 / FPS:.3f},{t + 1.999 / FPS:.3f})'[f{k}]")
             last = f'f{k}'
         fc.append(f'[{last}]format=yuv420p[vout]')
-        cmd += ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18',
+        cmd += ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-maxrate', '16M', '-bufsize', '32M',
                 '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-c:a', 'aac', '-b:a', '192k', '-ar', str(SR),
                 '-movflags', '+faststart', '-shortest', out_mp4]
         run(cmd)

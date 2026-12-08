@@ -18,7 +18,7 @@ C = {
   L('lm2','chase',lm('grand_central'),lm('chrysler'),15,7,startBeforeM=380),
   L('drift','topdown',lm('one_bryant_park'),lm('rockefeller'),21,7,drift=True,actions=[{'t':4.6,'donut':1.8}]),
   L('cockpit','cockpit',lm('washington_arch'),lm('flatiron'),18,6,startBeforeM=700),
-  L('nature','chase',{'road':'Brooklyn Bridge','pick':'west'},{'road':'Brooklyn Bridge','pick':'east'},20,8,skipM=60,actions=[{'t':4,'camera':'high'}]),
+  L('nature','chase',{'road':'Brooklyn Bridge','pick':'west'},{'road':'Brooklyn Bridge','pick':'east'},20,8,skipM=380,actions=[{'t':4,'camera':'high'}]),
   L('radio','chase',lm('carnegie_hall'),lm('central_park'),14,10,startBeforeM=600,actions=R),
  ]),
  'prague': dict(car='lidovka', shots=[
