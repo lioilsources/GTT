@@ -35,3 +35,19 @@ func TestSplitSelfCrossing(t *testing.T) {
 		t.Fatal("the two passes share a node")
 	}
 }
+
+// A micro_only alley (flagged by index into graph.pb, before the split) keeps the flag on all
+// three pieces; other edges stay as they are.
+func TestMarkSplitMicro(t *testing.T) {
+	pts := []geo.Pt{{X: 0, Y: 0}, {X: 100, Y: 0}, {X: 100, Y: 50}, {X: 50, Y: 50}, {X: 50, Y: -50}}
+	g := &pb.Graph{Nodes: []*pb.Node{{X: 0, Y: 0}, {X: 500, Y: -500}, {X: 900, Y: 0}}, Names: []string{""}}
+	g.Edges = []*pb.Edge{{From: 0, To: 1, Points: dmPoints(pts)}, {From: 1, To: 2, Points: dmPoints([]geo.Pt{{X: 50, Y: -50}, {X: 90, Y: 0}})}}
+	splitSelfCrossing(g)
+	g.Edges[0].MicroOnly = true
+	if n := markSplitMicro(g, 2); n != 2 {
+		t.Fatalf("marked %d pieces, want 2", n)
+	}
+	if !g.Edges[2].MicroOnly || !g.Edges[3].MicroOnly || g.Edges[1].MicroOnly {
+		t.Fatalf("micro flags %v %v %v %v", g.Edges[0].MicroOnly, g.Edges[1].MicroOnly, g.Edges[2].MicroOnly, g.Edges[3].MicroOnly)
+	}
+}
