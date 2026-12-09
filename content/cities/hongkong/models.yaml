@@ -114,3 +114,57 @@ models:
             - {kind: gable, at: [67.7, -22.9], size: [30.8, 36.0], rot: 4.6, across: true, h: 19, ridge: 7, walls: roof, roof: roof}
             - {kind: gable, at: [69.2, -40.9], size: [30.2, 36.0], rot: 4.6, across: true, h: 14, ridge: 5, walls: roof, roof: roof}
             - {kind: gable, at: [70.6, -58.8], size: [29.6, 36.0], rot: 4.6, across: true, h: 11, ridge: 3, walls: roof, roof: roof}
+  space_museum:
+    # Space Museum (1980), second batch (gate K1, plans/M7_PAMATKY.md "H8"): the egg-shaped
+    # planetarium dome (46 m across, 25 m) on the East Wing's Overture footprint, white tiles
+    # (stone), and the low West Wing (10 m).
+    manual:
+      origin: [114.17200, 22.29430]
+      parts:
+        - id: dome
+          shapes:
+            - {kind: lathe, at: [3.0, -4.5], sides: 20, r: 23.5, h: 25, prof: [[1.0, 0], [0.97, 0.25], [0.88, 0.5], [0.68, 0.75], [0.4, 0.93], [0.1, 1]], roof: stone}
+        - id: west_wing
+          shapes:
+            - {kind: prism, from: c7d0e8aa-c45f-4914-abe8-4150c8bd9a0a, simplify: 0.4, h: 10, walls: wall, roof: slate}
+  st_johns_cathedral:
+    # St John's Cathedral (1849): the Gothic Revival church on its Overture footprint (11 m walls)
+    # with the pitched nave roof along the long axis and the square west tower (22 m).
+    manual:
+      origin: [114.15970, 22.27880]
+      parts:
+        - id: st_johns_cathedral
+          shapes:
+            - {kind: prism, from: a7e6c955-bfbb-4b8d-b12a-6e3584538831, simplify: 0.3, h: 11, walls: wall, roof: slate}
+            - {kind: gable, at: [-4.0, -3.0], size: [44, 13], rot: 140, z: 11, h: 0.5, ridge: 5, walls: wall, roof: slate}
+            - {kind: prism, at: [-23.5, 14.5], size: [7, 7], rot: 50, h: 22, walls: wall, roof: slate}
+  old_supreme_court:
+    # Old Supreme Court Building (1912, today the Court of Final Appeal): the granite block on its
+    # Overture footprint (12 m) and the OSM building parts: the raised central block (19 m), the
+    # hipped north and south wings (21 m), the gabled west portico (16 m) and the central dome on
+    # its drum to 33 m.
+    manual:
+      origin: [114.16000, 22.28090]
+      parts:
+        - id: old_supreme_court
+          shapes:
+            - {kind: prism, from: 8c92596f-54f8-3e6b-9e7d-a53452bbe5eb, simplify: 0.3, h: 12.2, walls: wall, roof: slate}
+            - {kind: prism, from: 8137c6a9-30a0-3ce3-8333-20ac50daed6b, simplify: 0.3, h: 19, walls: wall, roof: slate}
+            - {kind: hip, at: [43.5, 23.5], size: [33.5, 18.7], rot: -15.6, h: 15, ridge: 6, walls: wall, roof: slate}
+            - {kind: hip, at: [30.5, -21.5], size: [33.5, 18.7], rot: -15.6, h: 15, ridge: 6, walls: wall, roof: slate}
+            - {kind: gable, at: [22.5, 5.3], size: [23.4, 9.3], rot: 74.2, h: 12, ridge: 4, walls: wall, roof: slate}
+            - {kind: prism, at: [37.0, 1.5], sides: 16, r: 8.5, z: 19, h: 4, walls: wall, roof: slate}
+            - {kind: lathe, at: [37.0, 1.5], sides: 16, r: 8.5, z: 23, h: 8, profile: dome, roof: slate}
+            - {kind: pyramid, at: [37.0, 1.5], sides: 6, r: 0.5, z: 31, h: 2, roof: gold}
+  convention_centre:
+    # Convention and Exhibition Centre, New Wing (1997) on its Wan Chai island: the glass halls on
+    # the Overture footprint (22 m, glass) under the curved wing-like aluminium roof to 36 m
+    # (stone, two stacked frustums over the same footprint: a lathe over the concave ring folds).
+    manual:
+      origin: [114.17400, 22.28340]
+      parts:
+        - id: convention_centre
+          shapes:
+            - {kind: prism, from: a0445575-e409-4688-82f2-211accbda560, simplify: 1.0, h: 22, walls: glass, roof: stone}
+            - {kind: prism, from: a0445575-e409-4688-82f2-211accbda560, simplify: 2.0, z: 22, h: 8, top: 0.86, walls: stone, roof: stone}
+            - {kind: prism, from: a0445575-e409-4688-82f2-211accbda560, simplify: 2.0, scale: 0.86, z: 30, h: 6, top: 0.8, walls: stone, roof: stone}
