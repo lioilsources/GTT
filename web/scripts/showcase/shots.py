@@ -18,7 +18,9 @@ C = {
   L('lm2','chase',lm('grand_central'),lm('chrysler'),15,7,startBeforeM=380),
   L('drift','topdown',lm('one_bryant_park'),lm('rockefeller'),21,7,drift=True,actions=[{'t':4.6,'donut':1.8}]),
   L('cockpit','cockpit',lm('washington_arch'),lm('flatiron'),18,6,startBeforeM=700),
-  L('nature','chase',{'road':'Brooklyn Bridge','pick':'west'},{'road':'Brooklyn Bridge','pick':'east'},20,8,skipM=1150,actions=[{'t':4,'camera':'high'}]),
+  # Brooklyn Bridge from Centre Street (ground, the deck's entry ramp) to the Brooklyn landing: a
+  # spawn on the deck itself would put the car on the street under it (spawns take ground edges).
+  L('nature','chase',{'x':-1631,'y':-5063},{'x':-275,'y':-6683},30,24,actions=[{'t':18,'camera':'high'}]),
   L('radio','chase',lm('carnegie_hall'),lm('central_park'),14,10,startBeforeM=600,actions=R),
  ]),
  'prague': dict(car='lidovka', shots=[
