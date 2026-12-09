@@ -399,7 +399,8 @@ void addTree(
   final ux = sl > 1e-6 ? pal.sunX / sl : 0.0, uy = sl > 1e-6 ? pal.sunY / sl : 0.0;
   if (trunk) {
     final tc = pal.night ? pal.land : const ui.Color(Tokens.colorGreenTrunk);
-    final r = t.nature.trunkRadiusM;
+    // specs/camera.md v3: a thinner post than the collision radius.
+    final r = t.nature.trunkDrawRadiusM;
     m.box(tr.x, tr.y, zg, 0, r, r, crownBot - zg + 0.5, tc, sunX: ux, sunY: uy, a: alpha);
   }
   final base = pal.night ? pal.park : const ui.Color(Tokens.colorGreenCrown);

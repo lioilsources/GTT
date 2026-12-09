@@ -462,7 +462,7 @@ class _GameScreenState extends State<GameScreen> {
             children: [
               Listener(
                 behavior: HitTestBehavior.opaque,
-                onPointerDown: (e) => game.pointerDown(e.pointer, e.localPosition),
+                onPointerDown: (e) => game.pointerDown(e.pointer, e.localPosition, kind: e.kind),
                 onPointerMove: (e) => game.pointerMove(e.pointer, e.localPosition),
                 onPointerUp: (e) => game.pointerUp(e.pointer),
                 onPointerCancel: (e) => game.pointerUp(e.pointer),

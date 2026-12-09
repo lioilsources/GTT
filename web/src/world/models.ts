@@ -93,11 +93,82 @@ export function prepareModels(m: Models, chunkM: number): ModelData[] {
 
 /** Reads models.pb when the manifest announces it; any failure = no models (the pack still works). */
 export async function loadModels(src: PackSource, modelsVersion: number, chunkM: number): Promise<ModelData[]> {
-  if (modelsVersion < 1) return [];
+  return (await loadModelsPack(src, modelsVersion, chunkM)).models;
+}
+
+/**
+ * A far-only landmark silhouette (specs/models.md v10 "Vzdálená silueta") in world metres: the
+ * statue in one colour and the terrain massif under it.
+ */
+export interface SilhouetteData {
+  landmarkId: string;
+  /** Anchor (m) and the game height of the statue's foot (m). */
+  ax: number;
+  ay: number;
+  baseZ: number;
+  /** x, y absolute (m), z absolute game height (m): base_z + real metres, no display scale. */
+  pos: Float32Array;
+  tris: Uint32Array;
+  /** massifN × massifN game heights (m), rows from the south, west to east; empty = no massif. */
+  massif: Float32Array;
+  massifN: number;
+  /** Grid step (m). */
+  massifStep: number;
+}
+
+/** A cable car as scenery (specs/models.md v10 "Lanovka"): stations x, y, z (m), z = cable anchor. */
+export interface CablewayData {
+  id: string;
+  stations: Float32Array;
+}
+
+/** Everything models.pb holds; empty lists for a pack without it (or an older models_version). */
+export interface ModelsPack {
+  models: ModelData[];
+  silhouettes: SilhouetteData[];
+  cableways: CablewayData[];
+}
+
+export const EMPTY_MODELS_PACK: ModelsPack = { models: [], silhouettes: [], cableways: [] };
+
+/** models.pb v10 silhouettes → world data (a silhouette without a part is skipped). */
+export function prepareSilhouettes(m: Models): SilhouetteData[] {
+  const out: SilhouetteData[] = [];
+  for (const s of m.silhouettes) {
+    const p = s.part;
+    if (!p) continue;
+    const ax = p.anchorX / 10, ay = p.anchorY / 10, baseZ = p.baseZDm / 10;
+    const pos = new Float32Array(p.positions.length);
+    for (let i = 0; i + 2 < p.positions.length; i += 3) {
+      pos[i] = ax + p.positions[i]! / 10;
+      pos[i + 1] = ay + p.positions[i + 1]! / 10;
+      pos[i + 2] = baseZ + p.positions[i + 2]! / 10;
+    }
+    const n = s.massifN;
+    const massif = n >= 2 && s.massif.length === n * n ? Float32Array.from(s.massif, (v) => v / 10) : new Float32Array(0);
+    out.push({
+      landmarkId: s.landmarkId, ax, ay, baseZ, pos, tris: Uint32Array.from(p.triangles),
+      massif, massifN: massif.length > 0 ? n : 0, massifStep: s.massifStepDm / 10,
+    });
+  }
+  return out;
+}
+
+/** models.pb v10 cableways → world data (a cableway with fewer than two stations is skipped). */
+export function prepareCableways(m: Models): CablewayData[] {
+  return m.cableways
+    .filter((c) => c.stations.length >= 6)
+    .map((c) => ({ id: c.id, stations: Float32Array.from(c.stations.slice(0, c.stations.length - (c.stations.length % 3)), (v) => v / 10) }));
+}
+
+/** Reads models.pb once: models, silhouettes and cableways; any failure = all empty. */
+export async function loadModelsPack(src: PackSource, modelsVersion: number, chunkM: number): Promise<ModelsPack> {
+  if (modelsVersion < 1) return EMPTY_MODELS_PACK;
   try {
-    return prepareModels(fromBinary(ModelsSchema, await gunzip(await src.read('models.pb'))), chunkM);
+    const m = fromBinary(ModelsSchema, await gunzip(await src.read('models.pb')));
+    return { models: prepareModels(m, chunkM), silhouettes: prepareSilhouettes(m), cableways: prepareCableways(m) };
   } catch {
-    return [];
+    return EMPTY_MODELS_PACK;
   }
 }
 
