@@ -212,6 +212,10 @@ void main() {
       'space_museum': ([22, 0, 227], 25840.6),
       'old_supreme_court': ([74, 0, 152], 35752.1),
     },
+    'rio': {
+      'museum_of_tomorrow': ([18, 0, 32], 3651.3),
+      'national_library': ([238, 0, 142], 84068.6),
+    },
   };
 
   for (final MapEntry(key: city, value: ref) in wRef.entries) {
@@ -241,6 +245,7 @@ void main() {
     ('nyc', 'woolworth', ['woolworth'], 200),
     ('tokyo', 'zojoji', ['zojoji'], 200),
     ('hongkong', 'supreme_court', ['old_supreme_court'], 200),
+    ('rio', 'library', ['national_library'], 200),
   ];
   for (final (city, name, ids, az) in scenes) {
     test('render $city $name', () async {
