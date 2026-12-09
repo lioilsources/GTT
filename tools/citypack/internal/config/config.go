@@ -166,6 +166,15 @@ type ModelsTuning struct {
 	BridgeBelowM     float64 `yaml:"bridge_below_m"`   // v3 validate: … nor this close below it (depth fight)
 	GroundFloatM     float64 `yaml:"ground_float_m"`   // v4: ground this high above the lowest is an underside
 	PartBoxSlackM    float64 `yaml:"part_box_slack_m"` // v4: models.yaml `parts` box slack for other groups
+	Silhouette       struct {
+		MassifStepM float64 `yaml:"massif_step_m"` // v10: massif grid step
+		MaxTris     int     `yaml:"max_tris"`      // v10 validate: statue triangles
+	} `yaml:"silhouette"`
+	Cableway struct {
+		SagFrac      float64 `yaml:"sag_frac"`       // v10 validate: cable sag / span length
+		HangerM      float64 `yaml:"hanger_m"`       // v10 validate: cabin roof below the cable
+		CabinHeightM float64 `yaml:"cabin_height_m"` // v10 validate: cabin bottom above the terrain
+	} `yaml:"cableway"`
 }
 
 // ModelsFile is content/cities/<id>/models.yaml (specs/models.md, METROPOLE_LANDMARKS3D_PLAN 4.3).
@@ -173,6 +182,20 @@ type ModelsFile struct {
 	Source string                 `yaml:"source"` // ipr_praha_3d | nyc_3d | plateau | overture_parts | manual
 	Files  []string               `yaml:"files"`  // source files in run/citypack/<id>/raw/models/
 	Models map[string]ModelConfig `yaml:"models"`
+	// v10: cable cars as scenery (specs/models.md "Lanovka").
+	Cableways []Cableway `yaml:"cableways"`
+}
+
+// Cableway is one models.yaml `cableways` entry: stations in order, `h` = cable anchor above the terrain (m).
+type Cableway struct {
+	ID       string            `yaml:"id"`
+	Stations []CablewayStation `yaml:"stations"`
+}
+
+// CablewayStation is one station of a cableway.
+type CablewayStation struct {
+	At [2]float64 `yaml:"at"` // lon, lat
+	H  float64    `yaml:"h"`  // cable anchor above the terrain (m)
 }
 
 type ModelConfig struct {
@@ -194,6 +217,10 @@ type ModelConfig struct {
 	} `yaml:"bridges"`
 	// v7: hand-built parametric shapes (source `manual`, specs/models.md "Ruční modely").
 	Manual *ManualModel `yaml:"manual"`
+	// v10: a far-only silhouette (one manual part, specs/models.md "Vzdálená silueta") with the
+	// terrain massif within massif_r_m of its anchor.
+	Silhouette bool    `yaml:"silhouette"`
+	MassifRM   float64 `yaml:"massif_r_m"`
 	// v4: role overrides of one part of a source building (IPR parts have no gml:id): the part
 	// whose footprint box is the smallest one containing `at` (lon, lat).
 	Parts []PartRole `yaml:"parts"`
@@ -242,6 +269,7 @@ type ManualShape struct {
 	Walls    string       `yaml:"walls"`    // role of the walls (default wall)
 	Roof     string       `yaml:"roof"`     // role of the roof, slopes and lathe (default roof)
 	Stripes  []string     `yaml:"stripes"`  // pyramid, lathe: roles alternating per side
+	Bottom   bool         `yaml:"bottom"`   // v10: a shape above the foot also gets its underside
 }
 
 // PartRole is one models.yaml `parts` entry (specs/models.md v4). XY is `at` in local metres,

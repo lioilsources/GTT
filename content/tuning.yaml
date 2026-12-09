@@ -1546,6 +1546,29 @@ models:
   bridge_below_m: 0.3           # validate (v3): … nor this close below it (depth fight with the road)
   ground_float_m: 20.0          # citypack (v4): source ground this high above the lowest is an underside (Žižkov pods), not the foot
   part_box_slack_m: 0.5         # citypack (v4): models.yaml `parts` also take faces of other groups inside the picked box + this
+  # v10: far-only landmark silhouette (Corcovado statue) in the 3D views of both clients.
+  silhouette:
+    draw_m: 1800.0              # vertices pulled in towards the eye to this distance (past the fog end, before the sky)
+    massif_min_m: 1500.0        # the terrain massif under it only when the car is farther than this (the far ring ends here)
+    massif_step_m: 80.0         # citypack: massif grid step
+    haze_max: 0.3               # statue: at most this much horizon colour mixed in (instead of the scene fog)
+    massif_haze_max: 0.55       # massif: the same
+    max_tris: 400               # validate: statue triangles
+  # v10: cable car as scenery (Sugarloaf), 3D views only, no boarding.
+  cableway:
+    gauge_m: 8.0                # between the two cables (one cabin each)
+    sag_frac: 0.03              # cable sag at mid-span / horizontal span length
+    cable_m: 0.6                # drawn cable thickness (thicker than real, visible from afar)
+    segments: 16                # cable prisms per span
+    speed_mps: 5.0              # cabin speed along the horizontal span
+    dwell_s: 40.0               # at each station
+    cabin_length_m: 5.5
+    cabin_width_m: 2.8
+    cabin_height_m: 2.6
+    hanger_m: 3.0               # cabin roof this far below the cable
+    station_m: 10.0             # station block side
+    view_m: 6000.0              # drawn while the car is this close to a station
+    haze_max: 0.3
 # Spolu, playing together (specs/coop.md, Prompts/07-METROPOLE_COOP_PLAN.md); colours in
 # design/tokens.json color.coop, texts i18n coop*. The server address is build configuration,
 # never here (C12). server/coop reads this block through metro gen (internal/shared).

@@ -842,12 +842,69 @@ const Models$json = {
       '6': '.citypack.Model',
       '10': 'models'
     },
+    {
+      '1': 'silhouettes',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.citypack.Silhouette',
+      '10': 'silhouettes'
+    },
+    {
+      '1': 'cableways',
+      '3': 3,
+      '4': 3,
+      '5': 11,
+      '6': '.citypack.Cableway',
+      '10': 'cableways'
+    },
   ],
 };
 
 /// Descriptor for `Models`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List modelsDescriptor = $convert.base64Decode(
-    'CgZNb2RlbHMSJwoGbW9kZWxzGAEgAygLMg8uY2l0eXBhY2suTW9kZWxSBm1vZGVscw==');
+    'CgZNb2RlbHMSJwoGbW9kZWxzGAEgAygLMg8uY2l0eXBhY2suTW9kZWxSBm1vZGVscxI2CgtzaW'
+    'xob3VldHRlcxgCIAMoCzIULmNpdHlwYWNrLlNpbGhvdWV0dGVSC3NpbGhvdWV0dGVzEjAKCWNh'
+    'Ymxld2F5cxgDIAMoCzISLmNpdHlwYWNrLkNhYmxld2F5UgljYWJsZXdheXM=');
+
+@$core.Deprecated('Use silhouetteDescriptor instead')
+const Silhouette$json = {
+  '1': 'Silhouette',
+  '2': [
+    {'1': 'landmark_id', '3': 1, '4': 1, '5': 9, '10': 'landmarkId'},
+    {
+      '1': 'part',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.citypack.ModelPart',
+      '10': 'part'
+    },
+    {'1': 'massif', '3': 3, '4': 3, '5': 17, '10': 'massif'},
+    {'1': 'massif_n', '3': 4, '4': 1, '5': 13, '10': 'massifN'},
+    {'1': 'massif_step_dm', '3': 5, '4': 1, '5': 17, '10': 'massifStepDm'},
+  ],
+};
+
+/// Descriptor for `Silhouette`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List silhouetteDescriptor = $convert.base64Decode(
+    'CgpTaWxob3VldHRlEh8KC2xhbmRtYXJrX2lkGAEgASgJUgpsYW5kbWFya0lkEicKBHBhcnQYAi'
+    'ABKAsyEy5jaXR5cGFjay5Nb2RlbFBhcnRSBHBhcnQSFgoGbWFzc2lmGAMgAygRUgZtYXNzaWYS'
+    'GQoIbWFzc2lmX24YBCABKA1SB21hc3NpZk4SJAoObWFzc2lmX3N0ZXBfZG0YBSABKBFSDG1hc3'
+    'NpZlN0ZXBEbQ==');
+
+@$core.Deprecated('Use cablewayDescriptor instead')
+const Cableway$json = {
+  '1': 'Cableway',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'stations', '3': 2, '4': 3, '5': 17, '10': 'stations'},
+  ],
+};
+
+/// Descriptor for `Cableway`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List cablewayDescriptor = $convert.base64Decode(
+    'CghDYWJsZXdheRIOCgJpZBgBIAEoCVICaWQSGgoIc3RhdGlvbnMYAiADKBFSCHN0YXRpb25z');
 
 @$core.Deprecated('Use modelDescriptor instead')
 const Model$json = {

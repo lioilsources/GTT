@@ -19,7 +19,7 @@ import (
 )
 
 // ModelsVersion is Manifest.models_version (specs/models.md).
-const ModelsVersion = 2
+const ModelsVersion = 3
 
 // modelSources maps models.yaml `source` to the enum and the attribution line (plan H9).
 var modelSources = map[string]struct {
@@ -192,6 +192,15 @@ func Models(e *Env) error {
 				sort.SliceStable(m.Parts, func(i, j int) bool { return d(m.Parts[i]) < d(m.Parts[j]) })
 			}
 		}
+		if mc.Silhouette {
+			sil, err := silhouette(id, m, mc, mt, tg)
+			if err != nil {
+				return err
+			}
+			res.Silhouettes = append(res.Silhouettes, sil)
+			slog.Info("models: silhouette", "id", id, "tris", m.Tris, "massif_n", sil.MassifN)
+			continue
+		}
 		total += int(m.Tris)
 		res.Models = append(res.Models, m)
 		slog.Info("models: built", "id", id, "buildings", len(m.Parts), "tris", m.Tris, "plan_polys", len(m.RoofPlan),
@@ -202,6 +211,14 @@ func Models(e *Env) error {
 	}
 	if total > mt.CityMaxTris {
 		return fmt.Errorf("models: %d triangles over models.city_max_tris %d", total, mt.CityMaxTris)
+	}
+	for _, cw := range mf.Cableways {
+		c, err := cableway(cw, e.Proj, tg)
+		if err != nil {
+			return err
+		}
+		res.Cableways = append(res.Cableways, c)
+		slog.Info("models: cableway", "id", cw.ID, "stations", len(cw.Stations))
 	}
 	return writePB(out, res, false)
 }
