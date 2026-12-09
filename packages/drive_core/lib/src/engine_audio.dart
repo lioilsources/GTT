@@ -313,8 +313,9 @@ class AudioRules extends MgRules<AudioState, AudioAction, Map<String, Object?>> 
 
   @override
   AudioState apply(AudioState state, AudioAction a) {
-    if (a.throttlePm < 0 || a.throttlePm > 1000 || a.slipCms < 0 || a.surface.isEmpty)
+    if (a.throttlePm < 0 || a.throttlePm > 1000 || a.slipCms < 0 || a.surface.isEmpty) {
       throw IllegalAction(id, a.toJson());
+    }
     return audioStep(config, state.copy(), a);
   }
 

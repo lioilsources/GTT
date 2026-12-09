@@ -116,10 +116,26 @@ void main() {
     c.dispose();
   });
 
-  testWidgets('Settings: switches and volumes are stored in sound.json', (tester) async {
+  test('setting changes are stored in sound.json', () async {
     final dir = Directory.systemTemp.createTempSync('sound');
     final c = EngineAudioController(device: FakeEngineDevice.new, dir: () async => dir, talking: () => false)
-      ..attach(tuning);
+      ..attach(tuning)
+      ..setTyres(false)
+      ..setEngineVolume(3);
+    await c.saved;
+    final stored = parseSoundPrefs(File('${dir.path}/sound.json').readAsStringSync(), tuning.engineAudio);
+    expect(stored.tyres, isFalse);
+    expect(stored.engine, isTrue);
+    expect(stored.engineVolume, 1);
+    c.dispose();
+  });
+
+  testWidgets('Settings: two rows, a tap on the tyres switch turns the tyres off', (tester) async {
+    final c = EngineAudioController(
+      device: FakeEngineDevice.new,
+      dir: () async => Directory.systemTemp,
+      talking: () => false,
+    )..attach(tuning);
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('cs'),
@@ -133,10 +149,6 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('sound_tyres_on')));
     await tester.pump();
     expect(c.prefs.tyres, isFalse);
-    await tester.runAsync(() => c.saved);
-    final stored = parseSoundPrefs(File('${dir.path}/sound.json').readAsStringSync(), tuning.engineAudio);
-    expect(stored.tyres, isFalse);
-    expect(stored.engine, isTrue);
     c.dispose();
   });
 }
