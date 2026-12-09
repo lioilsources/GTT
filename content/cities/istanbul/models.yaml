@@ -219,3 +219,71 @@ models:
             - {kind: prism, at: [-0.5, 2.0], sides: 8, r: 2.0, z: 15, h: 3, walls: glass, roof: slate}
             - {kind: pyramid, at: [-0.5, 2.0], sides: 8, r: 2.3, z: 18, h: 4, roof: copper}
             - {kind: pyramid, at: [-0.5, 2.0], sides: 6, r: 0.3, z: 22, h: 1.2, roof: gold}
+  suleymaniye:
+    # Süleymaniye Mosque (1557), second batch (gate K1, plans/M7_PAMATKY.md "H8"): the prayer hall
+    # (59 × 58 m, its qibla wall on the Overture footprint's south-east edge) with the central dome
+    # (26.5 m across, 53 m high) on its drum, the two semi-domes on the qibla axis and four corner
+    # domes; the courtyard is the rest of the Overture footprint at 10 m. Four minarets at the OSM
+    # building-part points: the two at the hall 76 m, the two at the far courtyard corners 56 m.
+    manual:
+      origin: [28.96390, 41.01620]
+      parts:
+        - id: suleymaniye
+          shapes:
+            - {kind: prism, from: 8676e30f-9421-4c88-9800-1d57c673f0ea, simplify: 0.5, h: 10, walls: wall, roof: slate}
+            - {kind: prism, at: [11.2, -18.2], size: [58, 56], rot: 42, h: 24, walls: wall, roof: slate}
+            - {kind: prism, at: [11.2, -18.2], sides: 16, r: 14.2, z: 24, h: 14, walls: wall, roof: slate}
+            - {kind: lathe, at: [11.2, -18.2], sides: 16, r: 13.3, z: 38, h: 15, profile: dome, roof: copper}
+            - {kind: pyramid, at: [11.2, -18.2], sides: 6, r: 0.6, z: 53, h: 3, roof: gold}
+            - {kind: lathe, at: [2.3, -8.4], sides: 12, r: 12.0, z: 24, h: 11, profile: dome, roof: copper}
+            - {kind: lathe, at: [20.1, -28.0], sides: 12, r: 12.0, z: 24, h: 11, profile: dome, roof: copper}
+            - {kind: lathe, at: [12.6, 8.6], sides: 10, r: 4.5, z: 24, h: 5, profile: dome, roof: copper}
+            - {kind: lathe, at: [38.0, -19.6], sides: 10, r: 4.5, z: 24, h: 5, profile: dome, roof: copper}
+            - {kind: lathe, at: [-15.6, -16.8], sides: 10, r: 4.5, z: 24, h: 5, profile: dome, roof: copper}
+            - {kind: lathe, at: [9.8, -45.0], sides: 10, r: 4.5, z: 24, h: 5, profile: dome, roof: copper}
+            - {kind: prism, at: [-35.5, -15.0], sides: 10, r: 2.0, h: 64, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-35.5, -15.0], sides: 10, r: 2.0, z: 64, h: 12, roof: copper}
+            - {kind: prism, at: [15.9, 31.2], sides: 10, r: 2.0, h: 64, walls: stone, roof: stone}
+            - {kind: pyramid, at: [15.9, 31.2], sides: 10, r: 2.0, z: 64, h: 12, roof: copper}
+            - {kind: prism, at: [-66.6, 19.0], sides: 10, r: 1.8, h: 46, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-66.6, 19.0], sides: 10, r: 1.8, z: 46, h: 10, roof: copper}
+            - {kind: prism, at: [-15.0, 65.1], sides: 10, r: 1.8, h: 46, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-15.0, 65.1], sides: 10, r: 1.8, z: 46, h: 10, roof: copper}
+  ortakoy_mosque:
+    # Ortaköy (Büyük Mecidiye) Mosque (1856) on the Bosphorus shore: the square prayer hall
+    # (21 m, Overture footprint's south-east block) under a dome 12.25 m across on a drum to 25 m,
+    # two slender minarets at the hall's landward corners and the sultan's pavilion (the rest of
+    # the footprint, 10 m).
+    manual:
+      origin: [29.02700, 41.04730]
+      parts:
+        - id: ortakoy_mosque
+          shapes:
+            - {kind: prism, from: 1f68fffb-6278-4a1c-b600-01eea34df5c3, simplify: 0.4, h: 10, walls: wall, roof: slate}
+            - {kind: prism, at: [-9.0, -8.5], size: [21, 21], rot: 38.7, h: 15, walls: wall, roof: slate}
+            - {kind: prism, at: [-9.0, -8.5], sides: 16, r: 7.0, z: 15, h: 3, walls: wall, roof: slate}
+            - {kind: lathe, at: [-9.0, -8.5], sides: 16, r: 6.6, z: 18, h: 7, profile: dome, roof: copper}
+            - {kind: pyramid, at: [-9.0, -8.5], sides: 6, r: 0.4, z: 25, h: 2, roof: gold}
+            - {kind: prism, at: [-21.0, -4.0], sides: 10, r: 1.3, h: 30, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-21.0, -4.0], sides: 10, r: 1.3, z: 30, h: 6, roof: copper}
+            - {kind: prism, at: [-5.0, 4.5], sides: 10, r: 1.3, h: 30, walls: stone, roof: stone}
+            - {kind: pyramid, at: [-5.0, 4.5], sides: 10, r: 1.3, z: 30, h: 6, roof: copper}
+  dolmabahce_palace:
+    # Dolmabahçe Palace (1856) on the Bosphorus: the Selamlık, the Ceremonial Hall and the Harem on
+    # their Overture footprints (three storeys, 20 m; the hall 24 m) under lead roofs, and the
+    # Ceremonial Hall's dome on its square body to 36 m.
+    manual:
+      origin: [29.00040, 41.03910]
+      parts:
+        - id: ceremonial_hall
+          shapes:
+            - {kind: prism, from: d2ba7288-141a-4706-81b9-ae92fece6747, simplify: 0.5, h: 24, walls: wall, roof: slate}
+            - {kind: prism, at: [12.0, 7.0], sides: 16, r: 16.0, z: 24, h: 2, walls: wall, roof: slate}
+            - {kind: lathe, at: [12.0, 7.0], sides: 16, r: 15.5, z: 26, h: 10, profile: dome, roof: copper}
+            - {kind: pyramid, at: [12.0, 7.0], sides: 6, r: 0.5, z: 36, h: 2, roof: gold}
+        - id: selamlik
+          shapes:
+            - {kind: prism, from: 418ab673-cc85-4bda-abcb-ece710df9aeb, simplify: 0.5, h: 20, walls: wall, roof: slate}
+        - id: harem
+          shapes:
+            - {kind: prism, from: 96a2b452-5576-4ff0-9740-773cdf26a6d8, simplify: 0.8, h: 18, walls: wall, roof: slate}
