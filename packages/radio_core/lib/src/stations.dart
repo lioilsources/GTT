@@ -157,6 +157,15 @@ String serializeRadioPrefs(RadioPrefs p) =>
 
 /// The HUD tap (spec "UI"): off → on with the last station; playing → the next station; after the
 /// last one → off.
+/// The HUD cycle backwards (specs/radio.md "UI", controller d-pad left): off → the last station
+/// played, playing → the previous one, before the first → off (the next "on" starts at the end).
+RadioPrefs radioHudCycleBack(RadioPrefs p, List<String> ids) {
+  if (!p.on) return p.copyWith(on: true);
+  final i = ids.indexOf(p.station);
+  if (i <= 0) return p.copyWith(on: false, station: ids.isEmpty ? p.station : ids.last);
+  return p.copyWith(station: ids[i - 1]);
+}
+
 RadioPrefs radioHudCycle(RadioPrefs p, List<String> ids) {
   if (!p.on) return p.copyWith(on: true);
   final i = ids.indexOf(p.station);

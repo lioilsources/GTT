@@ -7,6 +7,9 @@ import '../diag/error_ui.dart';
 import '../diag/perf_ui.dart';
 import '../game/metropole_game.dart';
 import '../game/pause.dart';
+import '../gamepad/gamepad_service.dart';
+import '../gamepad/pad_ui.dart';
+import '../phone/phone_sheet.dart' show phoneText;
 import '../l10n/app_localizations.dart';
 import '../minigames/gallery.dart';
 import '../dialogue/skits.dart';
@@ -159,6 +162,9 @@ class _TuningPanelState extends State<_TuningPanel> {
             selected: {g.scheme.id},
             onSelectionChanged: (s) => setState(() => widget.onScheme(s.first)),
           ),
+          // Controller (specs/gamepad.md "Ladění"): raw keys and state for the owner's report.
+          header(phoneText(context, MessageKey.gamepadTitle)),
+          PadDebugRow(pad: g.pad, service: gamepad),
           header(l.worldSection),
           slider('car_scale', t.carScale, 1, 4, (v) {
             t.carScale = v;

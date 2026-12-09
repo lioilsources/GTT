@@ -19,6 +19,7 @@ export 'src/controls.dart';
 export 'src/drive_world.dart';
 export 'src/drivetrain.dart';
 export 'src/engine_audio.dart';
+export 'src/gamepad.dart';
 export 'src/gps.dart';
 export 'src/hop.dart';
 export 'src/nature.dart';

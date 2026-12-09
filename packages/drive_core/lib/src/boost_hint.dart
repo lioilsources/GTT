@@ -34,7 +34,9 @@ class BoostHint {
   }
 
   /// The hint text for the active scheme; [keyboard] = a desktop platform.
-  static MessageKey textFor(ControlSchemeId scheme, {required bool keyboard}) {
+  /// [pad]: the controller is the active device (specs/controls.md v5).
+  static MessageKey textFor(ControlSchemeId scheme, {required bool keyboard, bool pad = false}) {
+    if (pad) return MessageKey.boostHintPad;
     if (keyboard) return MessageKey.boostHintKeys;
     return switch (scheme) {
       ControlSchemeId.a => MessageKey.boostHintA,

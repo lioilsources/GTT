@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../gamepad/pad_drive.dart' show coopPadHorn;
 import '../loop/loop_controller.dart';
 import '../phone/phone_controller.dart' show PhoneAppId;
 import '../phone/phone_sheet.dart' show phoneApps, registerPhoneApp;
@@ -46,12 +47,17 @@ VoidCallback installCoopModules(CoopController coop, LoopController loop) {
     if (!social.joinParty(code)) coop.showToast(coop.t(MessageKey.coopPartyBad));
   }
 
+  // The controller's L3 honks like a short press of the horn (specs/gamepad.md "Akce jízdy").
+  coopPadHorn = () {
+    if (coop.on) social.honk();
+  };
   pendingPartyCode.addListener(link);
   link();
   Widget? people(BuildContext context) => coop.on ? peopleSection(context, social) : null;
   passportSections.add(people);
   return () {
     pendingPartyCode.removeListener(link);
+    coopPadHorn = null;
     coopHudParts.clear();
     coopSettingsParts.clear();
     wheelExtra.clear();
@@ -83,7 +89,9 @@ class DuoStrip extends StatelessWidget {
                   key: const ValueKey('coop_duo_bar'),
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Flexible(child: coopPill(b.text, bg: Tokens.colorCoopInvite, ink: Tokens.colorCoopNoteInk)),
+                    Flexible(
+                      child: coopPill(b.text, bg: Tokens.colorCoopInvite, ink: Tokens.colorCoopNoteInk),
+                    ),
                     if (b.canLeave)
                       TextButton(
                         onPressed: duo.leave,

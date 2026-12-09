@@ -45,7 +45,9 @@ class UturnHint {
   }
 
   /// The hint text for the active scheme; [keyboard] = a desktop platform.
-  static MessageKey textFor(ControlSchemeId scheme, {required bool keyboard}) {
+  /// [pad]: the controller is the active device (specs/controls.md v5).
+  static MessageKey textFor(ControlSchemeId scheme, {required bool keyboard, bool pad = false}) {
+    if (pad) return MessageKey.uturnHintPad;
     if (keyboard) return MessageKey.uturnHintKeys;
     return switch (scheme) {
       ControlSchemeId.a => MessageKey.uturnHintA,

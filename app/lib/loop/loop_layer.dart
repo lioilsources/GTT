@@ -66,7 +66,15 @@ class _LoopLayerState extends State<LoopLayer> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return ListenableBuilder(
-      listenable: Listenable.merge([loop, loop.playSpot, loop.soon, loop.noTaxi, loop.outcome, loop.game.hud]),
+      listenable: Listenable.merge([
+        loop,
+        loop.playSpot,
+        loop.soon,
+        loop.noTaxi,
+        loop.outcome,
+        loop.game.hud,
+        loop.game.pad.hudHidden,
+      ]),
       builder: (context, _) {
         final o = loop.outcome.value;
         final spot = loop.playSpot.value;
@@ -74,11 +82,13 @@ class _LoopLayerState extends State<LoopLayer> {
         return SafeArea(
           child: Stack(
             children: [
-              Positioned(
-                left: 12,
-                bottom: 92,
-                child: _Pill(text: l.cashHud(loop.game.fleet.state.cash), color: const Color(Tokens.colorLoopCash)),
-              ),
+              // The cash label hides with the HUD (controller `hud`, specs/gamepad.md "HUD").
+              if (!loop.game.pad.hudHidden.value)
+                Positioned(
+                  left: 12,
+                  bottom: 92,
+                  child: _Pill(text: l.cashHud(loop.game.fleet.state.cash), color: const Color(Tokens.colorLoopCash)),
+                ),
               if (spot != null && o == null)
                 Positioned(
                   left: 0,
