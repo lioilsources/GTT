@@ -226,6 +226,10 @@ Kreslí se jen v pohledech za autem a z kokpitu (oba klienti), ne shora a ne v t
   `E + (P − E) · k`: stejnolehlost se středem v oku nemění průmět, jen hloubku, takže socha
   i hora 3–5 km daleko se vejdou před vzdálenou rovinu. Výška vrcholu sochy `base_z + z`
   (skutečné metry, bez zobrazovací škály budov), masivu přímo z mřížky.
+- **Zvětšení v dálce:** skutečná socha (38 m) je ze 3 km jen pár pixelů; dominanta je ve skutečnosti
+  vidět díky bílé barvě proti nebi. Socha se proto zvětší kolem kotvy (x, y i z, proporce stejné)
+  o `s = clamp(d / statue_scale_ref_m, 1, statue_scale_max)` (`models.silhouette`), až potom vtažení.
+  Zblízka (d ≤ ref) skutečná velikost.
 - **Barva:** socha `color.silhouette.<day|night>.statue` (v noci nasvícená), masiv
   `color.silhouette.<day|night>.massif`; světlo po trojúhelnících jako modely. Opar místo mlhy
   scény (ta by ji za `FOG_END` celou zakryla): `h = min(haze_max, fog(d))`, `fog` = mlha šikmého
@@ -259,6 +263,9 @@ Pão de Açúcar, `plans/M10_RIO.md` X9: „Kulisa teď“). Bez kolizí, bez mi
   `cabin_width_m` × `cabin_height_m` delší stranou podél úseku, horní stěna `hanger_m` pod lanem,
   závěs jako tenký hranol `cable_m` k lanu.
 - **Stanice:** hranol `station_m` × `station_m` od terénu pod stanicí do kotvy lana.
+- **Zvětšení v dálce:** lano 0,6 m a kabinka 5 m jsou ze 2 km pod pixelem. Na úseku s kotvou ve
+  vzdálenosti `d` od oka se průřez lana a závěsu a rozměry kabinky násobí
+  `s = clamp(d / scale_ref_m, 1, scale_max)` (`models.cableway`); poloha na laně ani rozchod se nemění.
 - **Barvy:** `color.cableway.cable`, `cabin`, `station`; světlo po stěnách jako lodě.
 - **Výběr:** kreslí se, když je auto vodorovně do `models.cableway.view_m` od nejbližší stanice;
   mimo mlhu scény platí opar jako u siluety (`haze_max`), takže je lanovka vidět i za koncem mlhy,

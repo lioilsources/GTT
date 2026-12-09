@@ -8328,6 +8328,10 @@ export class TuningModelsSilhouette {
   massifHazeMax: number;
   /** validate: statue triangles */
   maxTris: number;
+  /** far statue scaled up by clamp(d / this, 1, statue_scale_max) about its anchor */
+  statueScaleRefM: number;
+  /** (38 m real; ~150 m drawn from Copacabana, a dominant like the floodlit original) */
+  statueScaleMax: number;
 
   constructor(r: R) {
     this.drawM = r.d('draw_m');
@@ -8336,6 +8340,8 @@ export class TuningModelsSilhouette {
     this.hazeMax = r.d('haze_max');
     this.massifHazeMax = r.d('massif_haze_max');
     this.maxTris = r.i('max_tris');
+    this.statueScaleRefM = r.d('statue_scale_ref_m');
+    this.statueScaleMax = r.d('statue_scale_max');
   }
 
   toJson(): Record<string, unknown> {
@@ -8346,6 +8352,8 @@ export class TuningModelsSilhouette {
       haze_max: this.hazeMax,
       massif_haze_max: this.massifHazeMax,
       max_tris: this.maxTris,
+      statue_scale_ref_m: this.statueScaleRefM,
+      statue_scale_max: this.statueScaleMax,
     };
   }
 }
@@ -8373,6 +8381,9 @@ export class TuningModelsCableway {
   stationM: number;
   /** drawn while the car is this close to a station */
   viewM: number;
+  /** cable section, hanger and cabin scaled by clamp(d / this, 1, scale_max) far away */
+  scaleRefM: number;
+  scaleMax: number;
   hazeMax: number;
 
   constructor(r: R) {
@@ -8388,6 +8399,8 @@ export class TuningModelsCableway {
     this.hangerM = r.d('hanger_m');
     this.stationM = r.d('station_m');
     this.viewM = r.d('view_m');
+    this.scaleRefM = r.d('scale_ref_m');
+    this.scaleMax = r.d('scale_max');
     this.hazeMax = r.d('haze_max');
   }
 
@@ -8405,6 +8418,8 @@ export class TuningModelsCableway {
       hanger_m: this.hangerM,
       station_m: this.stationM,
       view_m: this.viewM,
+      scale_ref_m: this.scaleRefM,
+      scale_max: this.scaleMax,
       haze_max: this.hazeMax,
     };
   }

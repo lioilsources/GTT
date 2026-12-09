@@ -1554,6 +1554,8 @@ models:
     haze_max: 0.3               # statue: at most this much horizon colour mixed in (instead of the scene fog)
     massif_haze_max: 0.55       # massif: the same
     max_tris: 400               # validate: statue triangles
+    statue_scale_ref_m: 800.0   # far statue scaled up by clamp(d / this, 1, statue_scale_max) about its anchor
+    statue_scale_max: 4.0       # (38 m real; ~150 m drawn from Copacabana, a dominant like the floodlit original)
   # v10: cable car as scenery (Sugarloaf), 3D views only, no boarding.
   cableway:
     gauge_m: 8.0                # between the two cables (one cabin each)
@@ -1568,6 +1570,8 @@ models:
     hanger_m: 3.0               # cabin roof this far below the cable
     station_m: 10.0             # station block side
     view_m: 6000.0              # drawn while the car is this close to a station
+    scale_ref_m: 500.0          # cable section, hanger and cabin scaled by clamp(d / this, 1, scale_max) far away
+    scale_max: 4.0
     haze_max: 0.3
 # Spolu, playing together (specs/coop.md, Prompts/07-METROPOLE_COOP_PLAN.md); colours in
 # design/tokens.json color.coop, texts i18n coop*. The server address is build configuration,
