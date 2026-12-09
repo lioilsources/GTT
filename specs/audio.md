@@ -118,20 +118,22 @@ slyšet jako krátké ubrání plynu). `R = rpm / maxRpm`. Šum je xorshift32 se
 `Math.random`, render je v obou klientech stejný).
 
 - **Pístový motor** (`kind: piston`): frekvence zážehů `f = rpm / 60 · cyl / 2 · pitch`. Každý zážeh
-  je impulz `a · e^(−d·φ)` (φ = fáze 0 … 1 mezi zážehy, strmost `d = 4 + 6·L`, odečtená střední
-  hodnota), síla `a = 1 − rough · (0,5 · c_k + 0,5 · u)`, kde `c_k` je pevná nerovnost válce `k`
+  je jeden vzorek budicího impulzu o síle `a · √(30 / max(f, 30))` (stejná energie za sekundu při
+  každých otáčkách), `a = 1 − rough · (0,5 · c_k + 0,5 · u)`, kde `c_k` je pevná nerovnost válce `k`
   (z šumu při startu) a `u` náhoda zážehu – nízký počet válců a vysoké `rough` dají „brblání“.
-  Přidá se sinus otáček klikovky (`rpm / 60 · pitch`) s podílem `0,25 · (rough + 0,3)` a šum sání
-  `(0,05 + 0,25·L) · R`. Vše jde dvěma jednopólovými dolními propustmi s mezní frekvencí
-  `tone · (300 + 2200 · R · (0,4 + 0,6·L))` Hz (víc otáček a plynu = jasnější zvuk), hlasitost
-  `gain · (0,35 + 0,65·L) · (0,6 + 0,4·R)`. Volnoběh při stání má otáčky `idle_rpm`.
+  K buzení se přidá šum sání `(0,03 + 0,12·L) · (0,3 + R)`. Buzení rozezní dvě rezonance těla
+  (dvoupólové rezonátory, přeladění každých 64 vzorků): výfuk `tone · (220 + 260·R)` Hz s Q 4 a blok
+  `tone · (650 + 1400 · R · (0,5 + 0,5·L))` Hz s Q 3; směs `0,15 · impulz e^(−12φ) + výfuk +
+  (1,5 + L) · blok` (φ = fáze mezi zážehy). Dvě jednopólové dolní propusti `tone · (1500 + 3000·R)` Hz,
+  hlasitost `3 · gain · (0,7 + 0,3·L) · (0,85 + 0,15·R)`. Volnoběh při stání má otáčky `idle_rpm`;
+  rezonance drží zvuk i na reproduktoru telefonu nad 300 Hz.
 - **Elektromotor** (`kind: electric`): kvílení měniče `sin(2πψ) + 0,3 · sin(4πψ)` na frekvenci
-  `rpm / 60 · pitch` a trocha šumu, hlasitost `gain · (0,15 + 0,85·L) · min(1, 20·R)` (v klidu ticho).
+  `rpm / 60 · pitch` a trocha šumu, hlasitost `0,45 · gain · (0,15 + 0,85·L) · min(1, 20·R)` (v klidu ticho).
 - **Bez motoru** (`kind: none`, kolo, koloběžka, rikša): motor mlčí, pneumatiky zní.
 - **Kvílení pneumatik**: tón ~1,1 kHz (`1100 + 400 · squeal/1000` Hz plus pomalá náhodná procházka
   ±120 Hz) se 2. a 3. harmonickou, drsná amplituda (dolní propust šumu) a syčení (horní propust
-  šumu); hlasitost `(squeal/1000)^1,5`.
-- **Dunění** mimo asfalt: šum přes dvě dolní propusti ~150 Hz, hlasitost `rumble / 1000`.
+  šumu); hlasitost `(squeal/1000)^1,5`, tón × 0,5, syčení × 0,2.
+- **Dunění** mimo asfalt: šum přes dvě dolní propusti 150 Hz, hlasitost `4 · rumble / 1000`.
 - **Výstup**: `master · (motor · hlasitost motoru + (kvílení + dunění) · hlasitost pneumatik)`,
   měkké omezení `x · (27 + x²) / (27 + 9x²)` a ořez na ±1 (nikdy nepřebudí).
 
@@ -167,12 +169,15 @@ slyšet jako krátké ubrání plynu). `R = rpm / maxRpm`. Šum je xorshift32 se
   `latencyHint: "interactive"`. Hlavní vlákno jednou za snímek pošle `{rpm, load, shift, squeal,
   rumble}` a při změně profil, hlasitosti a běh.
 - **F:** syntéza v hlavním izolátu po blocích 512 vzorků (bez kopírování mezi izoláty, nízká
-  latence), výstup `flutter_soloud` buffer stream jako rádio s předstihem `engine_audio.buffer_s`
-  s; čerpá se ze snímku hry a z časovače 20 ms. Pauza = ztišení hlasu a jeho pozastavení (nic se
+  latence), výstup `flutter_soloud` buffer stream (mono) jako rádio s předstihem `engine_audio.buffer_s`
+  s; čerpá se ze snímku hry a z časovače 20 ms. Rádio a zvuk motoru sdílí jednu audio session a
+  jeden engine SoLoud (`app/lib/audio/audio_out.dart`). Pauza = ztišení hlasu a jeho pozastavení (nic se
   nepočítá).
 - Přepínač výkonu `audio` (`specs/diag.md` v2 „Přepínače výkonu“, popisek `perfOffAudio`):
   vypnuto = syntéza i hlas stojí (W zavře svůj `AudioContext`), modul `audio` dál nekrokuje.
   Úrovně kvality (`specs/quality.md`) zvuk nemění.
+- Hlasitost (offline render `scripts/engineRender.ts`, výchozí hlasitosti): volnoběh ≈ −32 dBFS RMS,
+  plný plyn ≈ −22, smyk ≈ −20, dunění ≈ −26; rádio hraje kolem −19 LUFS. Doladění sluchem je na Ol1novi.
 
 ## Testy
 

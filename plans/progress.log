@@ -31,3 +31,4 @@
 2026-12-07 | 02:05–07:45 (340 min) | M11-S3 grafika Hongkongu: style board H, 30 portrétů NPC, textury, sprity 2 aut, 25 pohlednic, 8 fotomíst, 3 suvenýry; SPARK Qwen-Image 126 obrázků, vlajky přebarveny (PR #553, #554, #565, #570 + tento)
 2026-12-07 | 17:00–17:30 (30 min) | M11 evidence: M11-S5 spoty v balíčku (čeká na Ol1na, obtížnost NPC), M11-A4 parita F-140…F-145 zelená (hotovo)
 2026-12-07 | 16:45–18:10 (85 min) | M11 Hongkong: terrain v6 (hrana křížící sama sebe rozdělena, terén pod mostovkami, dorovnání mřížky u vraceček), balíček ad56d8962afe, podjezdy Hung Hom, KNOWN 5 → 2
+2026-12-09 | 06:00–07:45 (105 min) | L-D20 zvuk motoru a pneumatik: specs/audio.md v1, tuning engine_audio, vektory audio, W AudioWorklet, F drive_core + SoLoud, Nastavení → Zvuk, přepínač výkonu audio (PR #589, #592, #595 + tento)
