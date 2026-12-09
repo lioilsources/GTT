@@ -64,23 +64,28 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 - 25 pohlednic Hongkongu v pasu, žádná bez obrázku.
 - Matice parity pro rozsah M11 zelená.
 
-## Výchozí volby (dokud Ol1n neřekne jinak)
+## Volby (potvrzeno Ol1nem 2026-12-09)
 
-| # | Otázka | Default |
-|---|---|---|
-| X1 | Rozsah mapy | ostrov: Sheung Wan (Hollywood Road, Western Market), Central, Admiralty, Wan Chai, Causeway Bay po Victoria Park, Mid-Levels a Peak Road / Stubbs Road po Victoria Peak; přístav s Cross-Harbour Tunnel a Hung Homem; Kowloon: Tsim Sha Tsui, Jordan, Yau Ma Tei, Mong Kok po Prince Edward. Lantau, Nové teritorium, Western a Eastern Harbour Crossing až v rozšíření |
-| X2 | Start | Connaught Road Central u přístaviště v Central, směr Admiralty |
-| X3 | Styl | H – neonová noc nad přístavem (jiný než A, C, D, E, F; G má Rio) |
-| X4 | Výšky budov | Overture, default 30 m (hustá vysoká zástavba); terén AWS Terrain Tiles (povrchový model, krok `clean`) |
-| X5 | Jména podniků | fiktivní (R10); veřejné stavby a památky skutečným jménem, mrakodrapy s firemním jménem popisně („věž s trojúhelníkovou fasádou“), bez jmen bank a dopravců |
-| X6 | Jména ulic | anglicky z Overture (`name_langs: [en]`), čínské znaky klienti nemají (žádné CJK písmo, jako Tokio); titulky pohlednic anglicky |
-| X7 | Citlivá místa | jen historické, kulturní a přístavní stavby; žádné vlajky, politické symboly (Golden Bauhinia Square ne), vládní a vojenské objekty |
-| X8 | Místní minihry | Mahjong zjednodušený, Čínské šachy, Dračí lodě (katalog 9.4 č. 92–94); výběr potvrdí Ol1n |
-| X9 | Trajekt | rychlý přesun jako metro a Istanbul (`specs/travel.md` v2), řídit loď hráč nebude |
-| X10 | Přejezd přístavu | Cross-Harbour Tunnel (Hung Hom) je v balíčku jako tunel, ať jde do Kowloonu dojet autem; trajekt je rychlejší a levnější cesta. Další tunely ne |
-| X11 | Hustota a velikost | strop velikosti balíčku 40 MB, cíl pod 12 MB; při překročení se zjednoduší půdorysy (jako NYC) a zúží Kowloon; vysoké věže nad 200 m se kreslí jako ostatní budovy, LOD a kvalita podle `specs/quality.md` |
-| X12 | Jazyk rádia | kantonština, pokud ji TTS model na SPARKu umí; jinak mandarínština (`zh`), zdokumentovat v `specs/radiotalk.md` |
-| X13 | Tramvaje | patrové tramvaje na kolejích z balíčku (Kennedy Town – Causeway Bay v rámci oblasti), jen vzhled navíc (patro), pravidla `specs/trams.md` beze změny |
+| # | Otázka | Volba | Ol1n |
+|---|---|---|---|
+| X1 | Rozsah mapy | ostrov: Sheung Wan (Hollywood Road, Western Market), Central, Admiralty, Wan Chai, Causeway Bay po Victoria Park, Mid-Levels a Peak Road / Stubbs Road po Victoria Peak; přístav s Cross-Harbour Tunnel a Hung Homem; Kowloon: Tsim Sha Tsui, Jordan, Yau Ma Tei, Mong Kok po Prince Edward. Lantau, Nové teritorium, Western a Eastern Harbour Crossing až v rozšíření | potvrzeno 2026-12-09 |
+| X2 | Start | Connaught Road Central u přístaviště v Central, směr Admiralty | potvrzeno 2026-12-09 |
+| X3 | Styl | H – neonová noc nad přístavem (jiný než A, C, D, E, F; G má Rio) | potvrzeno 2026-12-09 |
+| X4 | Výšky budov | Overture, default 30 m (hustá vysoká zástavba); terén AWS Terrain Tiles (povrchový model, krok `clean`) | potvrzeno 2026-12-09 |
+| X5 | Jména podniků | fiktivní (R10); veřejné stavby a památky skutečným jménem, mrakodrapy s firemním jménem popisně („věž s trojúhelníkovou fasádou“), bez jmen bank a dopravců | potvrzeno 2026-12-09 |
+| X6 | Jména ulic | anglicky z Overture (`name_langs: [en]`), čínské znaky klienti nemají (žádné CJK písmo, jako Tokio); titulky pohlednic anglicky | potvrzeno 2026-12-09 |
+| X7 | Citlivá místa | jen historické, kulturní a přístavní stavby; žádné vlajky, politické symboly (Golden Bauhinia Square ne), vládní a vojenské objekty | potvrzeno 2026-12-09 |
+| X8 | Místní minihry | Mahjong zjednodušený, Čínské šachy, Dračí lodě (katalog 9.4 č. 92–94) | potvrzeno 2026-12-09 |
+| X9 | Trajekt | rychlý přesun jako metro a Istanbul (`specs/travel.md` v2), řídit loď hráč nebude | potvrzeno 2026-12-09 |
+| X10 | Přejezd přístavu | Cross-Harbour Tunnel (Hung Hom) je v balíčku jako tunel, ať jde do Kowloonu dojet autem; trajekt je rychlejší a levnější cesta. Další tunely ne | potvrzeno 2026-12-09 |
+| X11 | Hustota a velikost | strop velikosti balíčku 40 MB, cíl pod 12 MB; při překročení se zjednoduší půdorysy (jako NYC) a zúží Kowloon; vysoké věže nad 200 m se kreslí jako ostatní budovy, LOD a kvalita podle `specs/quality.md` | potvrzeno 2026-12-09 |
+| X12 | Jazyk rádia | mandarínština (`zh`): XTTS s pypinyin (kantonštinu model na SPARKu neumí), `specs/radiotalk.md` | rozhodnuto 2026-12-09: XTTS + pypinyin, mandarínsky |
+| X13 | Tramvaje | patrové tramvaje na kolejích z balíčku (Kennedy Town – Causeway Bay v rámci oblasti), jen vzhled navíc (patro), pravidla `specs/trams.md` beze změny | potvrzeno 2026-12-09, i užší kolize patrového vozu (`decker_width_frac`) |
+
+**Rozhodnutí Ol1na 2026-12-09:** X1–X11 a X13 potvrzeny, X12 mandarínsky přes XTTS s pypinyin
+(namlouvá jiná session); jména aut Fung 88 Cab a Pak Hok 16 zůstávají; skity Hongkongu schváleny
+(bez DRAFT); obtížnost NPC v Mahjongu, xiangqi a Dračích lodích zůstává výchozí, Ol1n ji doladí
+po jednotlivých hrách po zahrání.
 
 ## Stav (2026-12-07)
 
