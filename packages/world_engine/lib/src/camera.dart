@@ -34,6 +34,25 @@ class CameraRig {
   /// Ground height under a point for the 3D projection (null = 0).
   double Function(double x, double y)? groundZ;
 
+  /// Look with the right stick (specs/camera.md v4 "Pohled páčkou"), presentation only: the yaw
+  /// (rad, + = left, counter-clockwise like the heading) of the 3D views, the pitch (rad, + = up) of
+  /// the chase view, the horizon shift of the cockpit (fraction of the screen height, + = horizon
+  /// lower) and the pan of the views from above (fractions of the view width, + = right / forward).
+  /// [snap] zeroes them (a teleport straightens the look).
+  double lookYaw = 0;
+  double lookPitch = 0;
+  double lookShift = 0;
+  double lookPanX = 0;
+  double lookPanY = 0;
+
+  void resetLook() {
+    lookYaw = 0;
+    lookPitch = 0;
+    lookShift = 0;
+    lookPanX = 0;
+    lookPanY = 0;
+  }
+
   /// View width factor of the current view (1, or `camera.high.view_scale` in the high view).
   double viewScale(Tuning t) => high ? t.camera.high.viewScale : 1.0;
 
@@ -42,6 +61,7 @@ class CameraRig {
     y = py;
     heading = h;
     viewWidth = t.viewWidthM.slow * viewScale(t);
+    resetLook();
   }
 
   /// Follows the car; heading and zoom are smoothed so drifts do not whip the map around.
@@ -63,7 +83,7 @@ class CameraRig {
   /// Applies world → screen to [canvas]. World y points north, screen y down.
   void apply(Canvas canvas, Size size, Tuning t) {
     final ppm = pixelsPerMetre(size);
-    canvas.translate(size.width * t.carAnchor.x, size.height * t.carAnchor.y);
+    canvas.translate(size.width * (t.carAnchor.x - lookPanX), size.height * t.carAnchor.y + size.width * lookPanY);
     canvas.scale(ppm, -ppm);
     canvas.rotate(math.pi / 2 - heading);
     canvas.translate(-x - shakeX, -y - shakeY);
@@ -77,7 +97,10 @@ class CameraRig {
     final dx = wx - x - shakeX, dy = wy - y - shakeY;
     final rx = dx * math.cos(a) - dy * math.sin(a);
     final ry = dx * math.sin(a) + dy * math.cos(a);
-    return Offset(size.width * t.carAnchor.x + rx * ppm, size.height * t.carAnchor.y - ry * ppm);
+    return Offset(
+      size.width * (t.carAnchor.x - lookPanX) + rx * ppm,
+      size.height * t.carAnchor.y + size.width * lookPanY - ry * ppm,
+    );
   }
 
   /// 3D: the projected point; a point behind the eye or farther than [nearM] lies far off screen
@@ -88,7 +111,8 @@ class CameraRig {
       final p = v.toScreen(wx, wy, groundZ?.call(wx, wy) ?? 0);
       if (p != null) return Offset(p.$1, p.$2);
     }
-    final a = screenAngle(math.atan2(dy, dx));
+    // Edge arrows aim by the real direction of the turned look.
+    final a = screenAngle(math.atan2(dy, dx)) + lookYaw;
     const far = 1e5;
     return Offset(size.width * t.carAnchor.x + math.cos(a) * far, size.height * t.carAnchor.y + math.sin(a) * far);
   }
@@ -102,7 +126,9 @@ class CameraRig {
     final w = viewWidth * zoom, h = w * size.height / size.width;
     final dx = math.max(t.carAnchor.x, 1 - t.carAnchor.x) * w;
     final dy = math.max(t.carAnchor.y, 1 - t.carAnchor.y) * h;
-    return math.sqrt(dx * dx + dy * dy);
+    // A panned look shows ground farther from the car.
+    final pan = math.sqrt(lookPanX * lookPanX + lookPanY * lookPanY) * w;
+    return math.sqrt(dx * dx + dy * dy) + pan;
   }
 
   static double _wrap(double a) {

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -30,6 +31,9 @@ import '../diag/error_log.dart';
 import '../diag/frame_profile.dart';
 import '../audio/engine_audio.dart' show EngineAudioFrame;
 import '../diag/perf_switches.dart';
+import '../gamepad/gamepad_service.dart';
+import '../gamepad/input_mix.dart';
+import '../gamepad/pad_drive.dart';
 import 'camera_view.dart';
 import 'pause.dart';
 import 'quality.dart';
@@ -208,6 +212,8 @@ class MetropoleGame extends Game {
   MetropoleGame(this.data) {
     final city = data.city;
     tuning = data.tuning;
+    // Installed at once: the keyboard tracker must see the key events from the first frame on.
+    pad = PadDrive(tuning, gamepad);
     // Picture quality (specs/quality.md): one per app run, a new city starts calm.
     quality = sharedQuality(tuning.quality)..settle();
     drive = DriveWorld(city: city, spec: data.cars[tuning.cars.startCar] ?? data.car, tuning: tuning);
@@ -293,6 +299,11 @@ class MetropoleGame extends Game {
   late final String _boostLabel;
   late final String _handLabel;
   late final Tuning tuning;
+
+  /// The controller in this game (specs/gamepad.md "Ve hře").
+  late final PadDrive pad;
+  final ControlInput _touchInput = ControlInput();
+  final ControlInput _keyInput = ControlInput();
   late final DriveWorld drive;
   late final CarFleet fleet;
   late final Police police;
@@ -617,7 +628,10 @@ class MetropoleGame extends Game {
 
   // Pointer events arrive from a Listener wrapping the GameWidget.
   void pointerDown(int id, ui.Offset p, {ui.PointerDeviceKind kind = ui.PointerDeviceKind.touch}) {
-    if (kind == ui.PointerDeviceKind.touch) touchSeen = true;
+    if (kind == ui.PointerDeviceKind.touch) {
+      touchSeen = true;
+      pad.active.value = InputDevice.touch;
+    }
     scheme.down(id, (x: p.dx, y: p.dy), _size.width, _size.height);
   }
 
@@ -658,13 +672,20 @@ class MetropoleGame extends Game {
       // overlay opened never reaches the scheme's up event (specs/pause.md).
       if (!pause) scheme = ControlScheme.create(scheme.id, tuning.controls);
     }
+    // One step of the controller module before the drive step (specs/gamepad.md "Ve hře"); the
+    // benchmark autopilot ignores the controller.
+    final mode = padMode(pauseOverlays.open);
+    if (pilot == null) pad.step(dt, mode, hop: hop);
     final input = drive.input;
     if (pause) {
       input.reset();
     } else if (pilot == null) {
-      input.reset();
-      scheme.update(input);
-      _keyboard(input);
+      // Touch, keyboard and controller composed in one place (specs/controls.md v5).
+      _touchInput.reset();
+      scheme.update(_touchInput);
+      _keyInput.reset();
+      _keyboard(_keyInput);
+      composeInput(input, [_touchInput, _keyInput, pad.input]);
       inputHook?.call(input);
     }
     t = pf.lap(FrameSection.input, t);
@@ -742,6 +763,23 @@ class MetropoleGame extends Game {
     _hookDrove = cameraHook?.call(dt) ?? false;
     if (!_hookDrove) {
       camera.follow(car.x, car.y, car.heading, car.speed, dt, tuning, reversing: car.forwardSpeed < -0.5);
+    }
+    // Look with the right stick (specs/camera.md v4): only while driving; an overlay, a Camera
+    // shot and the autopilot straighten it.
+    if (_hookDrove || pilot != null || mode != 'drive') {
+      camera.resetLook();
+    } else {
+      final st = pad.state;
+      pad.look.update(
+        camera,
+        lookView,
+        rx: st.rx,
+        ry: st.ry,
+        back: st.lookBack,
+        dt: dt,
+        l: tuning.gamepad.look,
+        invertY: gamepad.prefs.invertY,
+      );
     }
     _followRelief(dt);
     t = pf.lap(FrameSection.camera, t);
@@ -883,8 +921,13 @@ class MetropoleGame extends Game {
     return d != null && d < tuning.hud.borderNoticeM;
   }
 
+  /// The view the look works in: a 3D view the device cannot draw is drawn from above.
+  CameraView get lookView =>
+      isPerspective(_view) && !(scene3d != null && !scene3d!.failed) ? CameraView.topdown : _view;
+
+  /// Keys of a real keyboard only: key events from a controller do not steer (specs/controls.md v5).
   void _keyboard(ControlInput input) {
-    final keys = HardwareKeyboard.instance.logicalKeysPressed;
+    final keys = pad.keyboard.pressed;
     bool any(List<LogicalKeyboardKey> k) => k.any(keys.contains);
     if (any([LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.keyA])) input.steer = -1;
     if (any([LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.keyD])) input.steer = 1;
@@ -1044,7 +1087,10 @@ class MetropoleGame extends Game {
     _streetLabels(canvas);
     paintScreen?.call(canvas, _size);
     _pedBubbles.paint(canvas, _size, peds, camera, tuning);
-    if (touchSeen) paintControls(canvas, _size, scheme, _boostLabel, _handLabel);
+    // Touch pads: not while the controller is the active device or the HUD is hidden (v5).
+    if (touchSeen && pad.active.value != InputDevice.gamepad && !pad.hudHidden.value) {
+      paintControls(canvas, _size, scheme, _boostLabel, _handLabel);
+    }
   }
 
   /// Lift and roll of the car while it hops (specs/hop.md "Kreslení"), null on the ground.
@@ -1113,7 +1159,11 @@ class MetropoleGame extends Game {
   @override
   void lifecycleStateChange(ui.AppLifecycleState state) {
     super.lifecycleStateChange(state);
-    if (state == ui.AppLifecycleState.resumed) quality.settle();
+    if (state == ui.AppLifecycleState.resumed) {
+      quality.settle();
+      // Controllers may have come or gone in the background (specs/gamepad.md "Připojení").
+      unawaited(gamepad.resumed());
+    }
   }
 
   @override
@@ -1121,6 +1171,7 @@ class MetropoleGame extends Game {
     quality.removeListener(_applyQuality);
     perf.removeListener(_applyQuality);
     scene3d?.dispose();
+    pad.dispose();
     streamer.dispose();
     police.dispose();
     drive.dispose();

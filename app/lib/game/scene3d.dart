@@ -166,7 +166,9 @@ class Scene3D {
     final zRef = rel.on ? rel.zRef : 0.0;
     if (cockpit) {
       final c = t.camera.cockpit;
-      final p = cockpitPose(car.x, car.y, carZ(), rig.heading, c);
+      // Look with the right stick (specs/camera.md v4): yaw, and the horizon moved by an
+      // off-axis shift (the camera does not tilt, vertical edges stay vertical).
+      final p = cockpitPose(car.x, car.y, carZ(), rig.heading + rig.lookYaw, c);
       return View3(
         p,
         size.width,
@@ -174,7 +176,7 @@ class Scene3D {
         cockpitFovDeg(c, size.width, size.height),
         near: c.nearM,
         horizontalFov: true,
-        shift: cockpitShift(c),
+        shift: cockpitShift(c) - 2 * rig.lookShift,
       );
     }
     final c = t.camera.chase;
@@ -182,12 +184,18 @@ class Scene3D {
       car.x + rig.shakeX,
       car.y + rig.shakeY,
       zRef,
-      rig.heading,
+      rig.heading + rig.lookYaw,
       c,
       zoom: rig.zoom,
       groundAt: ter.enabled ? ter.terrainAt : null,
     );
-    return View3(p, size.width, size.height, c.fovDeg);
+    // Pitch of the look (specs/camera.md v4): the aim point rises over the horizon.
+    final pitch = rig.lookPitch;
+    if (pitch == 0) return View3(p, size.width, size.height, c.fovDeg);
+    final e = p.eye, tg = p.target;
+    final d = math.sqrt((tg.x - e.x) * (tg.x - e.x) + (tg.y - e.y) * (tg.y - e.y));
+    final up = Pose3(e, P3(tg.x, tg.y, tg.z + d * math.tan(pitch)));
+    return View3(up, size.width, size.height, c.fovDeg);
   }
 
   /// Height of the player's car body base: the ride surface with a jump, plus a hop.

@@ -1,4 +1,5 @@
 import Flutter
+import GameController
 import UIKit
 
 @main
@@ -13,6 +14,30 @@ import UIKit
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     registerAppIconChannel(messenger: engineBridge.applicationRegistrar.messenger())
+    observeGameControllers()
+  }
+
+  /// Game controllers (specs/gamepad.md, plans/M12_GAMEPAD.md "Systémová gesta"): Menu and Options
+  /// always reach the app (the system may still run its gesture). Home and Capture are never
+  /// touched: they belong to the system and the controller maker's app.
+  private func observeGameControllers() {
+    NotificationCenter.default.addObserver(
+      forName: .GCControllerDidConnect, object: nil, queue: .main
+    ) { note in
+      if let controller = note.object as? GCController {
+        AppDelegate.receiveMenuButtons(controller)
+      }
+    }
+    // Controllers connected before launch send no notification.
+    for controller in GCController.controllers() {
+      AppDelegate.receiveMenuButtons(controller)
+    }
+  }
+
+  private static func receiveMenuButtons(_ controller: GCController) {
+    guard #available(iOS 14.0, *), let pad = controller.extendedGamepad else { return }
+    pad.buttonMenu.preferredSystemGestureState = .alwaysReceive
+    pad.buttonOptions?.preferredSystemGestureState = .alwaysReceive
   }
 
   /// App icon colour mode (specs/appicon.md "F na iOS"): `sunset` is the primary icon, the other

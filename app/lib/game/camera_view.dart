@@ -25,6 +25,13 @@ CameraView nextCameraView(CameraView v, {bool has3d = true}) {
   return list[(i + 1) % list.length];
 }
 
+/// The previous view of the cycle (specs/camera.md v4: the d-pad down of a controller).
+CameraView prevCameraView(CameraView v, {bool has3d = true}) {
+  final list = cameraViewsOf(has3d: has3d);
+  final i = list.indexOf(v);
+  return list[(i - 1 + list.length) % list.length];
+}
+
 /// i18n key of a camera view's name (specs/camera.md).
 MessageKey cameraViewKey(CameraView v) => switch (v) {
   CameraView.topdown => MessageKey.cameraTopdown,
@@ -125,6 +132,8 @@ class CameraViewController extends ChangeNotifier {
   }
 
   Future<void> next() => pick(nextCameraView(shown, has3d: has3d));
+
+  Future<void> prev() => pick(prevCameraView(shown, has3d: has3d));
 }
 
 /// The app's camera view (one per app; a city switch keeps it). main() loads it at start.

@@ -25,6 +25,10 @@ import '../coop/coop_env.dart';
 import '../coop/coop_install.dart';
 import '../coop/coop_layer.dart';
 import '../game/boost_hint_store.dart';
+import '../gamepad/gamepad_service.dart';
+import '../gamepad/input_mix.dart';
+import '../gamepad/pad_drive.dart';
+import '../gamepad/pad_ui.dart';
 import '../game/camera_view.dart';
 import '../game/perf_probe.dart';
 import '../diag/error_log.dart';
@@ -71,7 +75,14 @@ import 'police_hud.dart';
 import 'tuning_panel.dart';
 
 class GameScreen extends StatefulWidget {
-  const GameScreen({super.key, this.city = CityId.nyc, this.car = CarId.m0Coupe, this.from, this.intro, this.noIntro = false});
+  const GameScreen({
+    super.key,
+    this.city = CityId.nyc,
+    this.car = CarId.m0Coupe,
+    this.from,
+    this.intro,
+    this.noIntro = false,
+  });
 
   final CityId city;
   final CarId car;
@@ -136,7 +147,12 @@ class _GameScreenState extends State<GameScreen> {
     radio.suspended = !perfSwitches.on(PerfSwitch.radio);
     engineAudio.suspended = !perfSwitches.on(PerfSwitch.audio);
   }
+
   MetropoleGame? _radioGame;
+  // Controller (specs/gamepad.md "Ve hře"): the Settings block and the connection hooks.
+  Widget Function(BuildContext)? _padSettings;
+  VoidCallback? _padConnected;
+  VoidCallback? _padDisconnected;
 
   @override
   void initState() {
@@ -170,6 +186,9 @@ class _GameScreenState extends State<GameScreen> {
     if (!_shown) _game.then((g) => g.onRemove(), onError: (_) {});
     _loop?.save();
     if (_coopSettings != null) settingsSections.remove(_coopSettings);
+    if (_padSettings != null) settingsSections.remove(_padSettings);
+    gamepad.onConnected.remove(_padConnected);
+    gamepad.onDisconnected.remove(_padDisconnected);
     _coopUninstall?.call();
     _coop?.dispose();
     _weather?.dispose();
@@ -275,6 +294,102 @@ class _GameScreenState extends State<GameScreen> {
     loop.start(s.id);
   }
 
+  /// The controller in this game (specs/gamepad.md "Ve hře"): the Settings block, the actions, the
+  /// context buttons X / Y report into (the same conditions their layers draw them by) and the
+  /// connection (toast; a disconnect past the grace pauses with the phone and shows the HUD).
+  void _wirePad(
+    MetropoleGame game,
+    PhoneController phone, {
+    required LoopController loop,
+    required BoothsController booths,
+    required FastTravelController travel,
+    required PhotoController photo,
+    required ShopsController shops,
+    required Future<void> Function() openGarage,
+  }) {
+    gamepad.graceS = game.tuning.gamepad.disconnectGraceS;
+    final ps = _padSettings = gamepadSettings(game.tuning);
+    settingsSections.insert(settingsSections.contains(soundSettings) ? 1 : 0, ps);
+    final pad = game.pad;
+    pad
+      ..onHorn = (() => coopPadHorn?.call())
+      ..onAction = (a) => _padAction(game, phone, a);
+    pad.context
+      ..register(
+        CtxKind.boothAnswer,
+        () => booths.answerable.value && booths.card.value == null
+            ? () {
+                if (booths.canAnswer()) booths.answer();
+              }
+            : null,
+      )
+      ..register(CtxKind.photo, () => photo.mode == null && photo.openable.value ? photo.tryOpen : null)
+      ..register(CtxKind.shop, () => shops.here.value != null && shops.card.value == null ? shops.tryOpen : null)
+      ..register(CtxKind.play, () {
+        final spot = loop.playSpot.value;
+        return spot != null && loop.outcome.value == null ? () => loop.start(spot.id) : null;
+      })
+      ..register(CtxKind.car, () {
+        final a = game.hud.value.carAction;
+        if (a == null) return null;
+        return () => a == CarAction.board ? game.boardCandidate() : unawaited(openGarage());
+      })
+      ..register(
+        CtxKind.travel,
+        () => travel.metroHere.value != null && travel.metroCard.value == null && travel.cut.value == null
+            ? travel.openMetro
+            : null,
+      )
+      ..register(CtxKind.toRoad, () => game.hud.value.flowButton ? () => game.toRoad() : null);
+    final on = _padConnected = () => phone.showToast(MessageKey.gamepadConnected);
+    final off = _padDisconnected = () {
+      phone.showToast(MessageKey.gamepadDisconnected);
+      // Nothing stays held, the HUD is back and the car does not drive on without a driver.
+      pad
+        ..reset()
+        ..hudHidden.value = false
+        ..active.value = InputDevice.touch;
+      if (!game.worldPaused) phone.open();
+    };
+    gamepad.onConnected.add(on);
+    gamepad.onDisconnected.add(off);
+  }
+
+  /// Edge actions of the controller (specs/gamepad.md "Akce jízdy", "Překryv"; the overlay focus
+  /// of J4 is not here: `close` and `back` only close the phone or the top route).
+  void _padAction(MetropoleGame game, PhoneController phone, String a) {
+    switch (a) {
+      case 'ctx1' || 'ctx2':
+        final v = game.pad.context.visible();
+        final i = a == 'ctx1' ? 0 : 1;
+        if (i < v.length) {
+          v[i]();
+        } else if (a == 'ctx2') {
+          phone.open(PhoneAppId.map);
+        }
+      case 'view_next' || 'view_prev':
+        unawaited(a == 'view_next' ? cameraViews.next() : cameraViews.prev());
+        // The HUD may be hidden: the name of the view as a toast (specs/camera.md v4).
+        phone.showToast(cameraViewKey(cameraViews.shown));
+      case 'radio_next':
+        radio.cycle();
+      case 'radio_prev':
+        radio.cycleBack();
+      case 'phone':
+        phone.open();
+      case 'hud':
+        game.pad.hudHidden.value = !game.pad.hudHidden.value;
+      case 'back' when phone.isOpen && phone.app != null:
+        phone.launch(null);
+      case 'close' || 'back':
+        if (phone.isOpen) {
+          phone.close();
+        } else {
+          unawaited(Navigator.of(context).maybePop());
+        }
+    }
+  }
+
   void _setSettings(MetropoleGame game, LoopSettings s) {
     _scheme = ControlSchemeId.values.firstWhere((c) => c.name == s.scheme, orElse: () => ControlSchemeId.a);
     game.setScheme(_scheme);
@@ -342,7 +457,10 @@ class _GameScreenState extends State<GameScreen> {
             perfSwitches.addListener(_radioSwitch);
             final timings = _timings = (ts) {
               for (final f in ts) {
-                game.profile.flutterFrame(f.buildDuration.inMicroseconds / 1000, f.rasterDuration.inMicroseconds / 1000);
+                game.profile.flutterFrame(
+                  f.buildDuration.inMicroseconds / 1000,
+                  f.rasterDuration.inMicroseconds / 1000,
+                );
               }
             };
             SchedulerBinding.instance.addTimingsCallback(timings);
@@ -352,10 +470,9 @@ class _GameScreenState extends State<GameScreen> {
             engineAudio.attach(game.tuning);
             game.audioHook = engineAudio.frame;
             if (!settingsSections.contains(soundSettings)) settingsSections.insert(0, soundSettings);
-            final sync = _radioSync = () => radio.setContext(
-              [for (final o in game.pauseOverlays.open) o.name],
-              phone.isOpen ? phone.app?.name : null,
-            );
+            final sync = _radioSync = () => radio.setContext([
+              for (final o in game.pauseOverlays.open) o.name,
+            ], phone.isOpen ? phone.app?.name : null);
             _radioGame = game;
             game.pauseOverlays.addListener(sync);
             phone.addListener(sync);
@@ -366,17 +483,26 @@ class _GameScreenState extends State<GameScreen> {
           // Boost hint (specs/controls.md v2): toast for the active scheme, count kept on the device.
           if (game.boostHint == null) {
             final hint = game.boostHint = BoostHint(game.tuning.controls, _boostHintShown);
-            final keyboard = const {TargetPlatform.macOS, TargetPlatform.windows, TargetPlatform.linux}
-                .contains(defaultTargetPlatform);
+            final keyboard = const {
+              TargetPlatform.macOS,
+              TargetPlatform.windows,
+              TargetPlatform.linux,
+            }.contains(defaultTargetPlatform);
+            // The controller as the active device has its own texts (specs/controls.md v5).
+            bool pad() => game.pad.active.value == InputDevice.gamepad;
             game.onBoostHint = (e) {
               unawaited(_boostHints.write(hint.shown));
-              if (e == BoostHintEvent.show) phone.showToast(BoostHint.textFor(game.scheme.id, keyboard: keyboard));
+              if (e == BoostHintEvent.show) {
+                phone.showToast(BoostHint.textFor(game.scheme.id, keyboard: keyboard, pad: pad()));
+              }
             };
             // U-turn hint (specs/drive.md v4): handbrake held at speed without a turn.
             final uturn = game.uturnHint = UturnHint(game.tuning.drive, _uturnHintShown);
             game.onUturnHint = (e) {
               unawaited(_uturnHints.write(uturn.shown));
-              if (e == BoostHintEvent.show) phone.showToast(UturnHint.textFor(game.scheme.id, keyboard: keyboard));
+              if (e == BoostHintEvent.show) {
+                phone.showToast(UturnHint.textFor(game.scheme.id, keyboard: keyboard, pad: pad()));
+              }
             };
           }
           // Quick 180 (specs/drive.md v3 "HUD"): "Otočka!" for drive.uturn.toast_s.
@@ -469,6 +595,18 @@ class _GameScreenState extends State<GameScreen> {
                 loop.request.value?.id ??
                 loop.worldGames.entries.where((e) => e.value.active).map((e) => e.key).firstOrNull;
             _coopUninstall = installCoopModules(coop, loop);
+          }
+          if (_padSettings == null) {
+            _wirePad(
+              game,
+              phone,
+              loop: loop,
+              booths: booths,
+              travel: fastTravel,
+              photo: photo,
+              shops: shops,
+              openGarage: openGarage,
+            );
           }
           return Stack(
             fit: StackFit.expand,

@@ -14,6 +14,8 @@ import 'diag/error_log.dart';
 import 'package:world_engine/world_engine.dart' show World3D;
 import 'game/camera_view.dart';
 import 'game/paint/car_sprites.dart';
+import 'game/perf_probe.dart' show autoBench;
+import 'gamepad/gamepad_service.dart';
 import 'l10n/app_localizations.dart';
 import 'phone/phone_controller.dart' show PhoneAppId;
 import 'phone/phone_sheet.dart' show registerPhoneApp;
@@ -32,7 +34,10 @@ Future<void> main() async {
   // Release diagnostics (specs/diag.md): the last error with its stack, for the debug panel.
   errorLog.install();
   unawaited(errorLog.load());
-  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  // Orientation (specs/gamepad.md "Orientace (F)"): portrait as before; a phone with a controller
+  // connected at start is landscape before the first frame. The benchmark ignores the controller.
+  gamepad.enabled = !autoBench;
+  await gamepad.start();
   // Generated art (specs/art.md): what exists comes from index.json only; missing = placeholders.
   final art = await loadArtIndex(rootBundle);
   // Car sprites (specs/art.md v2 "Auta"): decoded lazily on first use, procedural until then.

@@ -1,10 +1,12 @@
 import 'package:drive_core/drive_core.dart';
 import 'package:flutter/material.dart';
 
-import '../phone/phone_sheet.dart' show phoneText;
+import '../phone/phone_sheet.dart' show messageKey, phoneText;
 import '../game/camera_view.dart';
 import '../diag/perf_ui.dart';
 import '../game/metropole_game.dart';
+import '../gamepad/input_mix.dart';
+import '../gamepad/pad_drive.dart' show padButtonFor;
 import '../l10n/app_localizations.dart';
 import 'package:shared_gen/shared_gen.dart';
 
@@ -53,9 +55,20 @@ class Hud extends StatelessWidget {
     return IgnorePointer(
       ignoring: false,
       child: SafeArea(
-        child: ValueListenableBuilder<HudState>(
-          valueListenable: game.hud,
-          builder: (context, s, _) {
+        child: ListenableBuilder(
+          listenable: Listenable.merge([game.hud, game.pad.hudHidden, game.pad.active]),
+          builder: (context, _) {
+            final s = game.hud.value;
+            // The controller's `hud` hides the round buttons and the labels; context buttons,
+            // notices and the debug overlay stay (specs/gamepad.md "HUD").
+            final shown = !game.pad.hudHidden.value;
+            // With the controller active, buttons that have a controller button carry its letter.
+            String? badge(String action) {
+              if (game.pad.active.value != InputDevice.gamepad) return null;
+              final id = padButtonFor(game.tuning, action);
+              return id == null ? null : phoneText(context, messageKey('gamepadBtn_$id'));
+            }
+
             final street = s.street.isEmpty ? l.unnamedRoad : s.street;
             final tag = s.layer > 0
                 ? ' · ${l.bridgeTag}'
@@ -68,27 +81,28 @@ class Hud extends StatelessWidget {
                 : l.speedKmh((s.speedMps * 3.6).round());
             return Stack(
               children: [
-                Positioned(
-                  top: 8,
-                  left: 12,
-                  right: 12,
-                  child: IgnorePointer(
-                    child: Center(
-                      child: _Pill(
-                        child: Text(
-                          [street + tag, ?s.district].join('  ·  '),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Color(Tokens.colorUiText),
-                            fontSize: Tokens.fontHud,
-                            fontWeight: FontWeight.w600,
+                if (shown)
+                  Positioned(
+                    top: 8,
+                    left: 12,
+                    right: 12,
+                    child: IgnorePointer(
+                      child: Center(
+                        child: _Pill(
+                          child: Text(
+                            [street + tag, ?s.district].join('  ·  '),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Color(Tokens.colorUiText),
+                              fontSize: Tokens.fontHud,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
                 if (s.nearBorder)
                   Positioned(
                     top: 56,
@@ -106,7 +120,7 @@ class Hud extends StatelessWidget {
                       ),
                     ),
                   ),
-                if (s.altitudeM case final alt?)
+                if (s.altitudeM case final alt? when shown)
                   Positioned(
                     left: 12,
                     bottom: 104,
@@ -125,7 +139,7 @@ class Hud extends StatelessWidget {
                       ),
                     ),
                   ),
-                if (s.carName.isNotEmpty)
+                if (s.carName.isNotEmpty && shown)
                   Positioned(
                     left: 12,
                     bottom: 60,
@@ -175,23 +189,24 @@ class Hud extends StatelessWidget {
                       ),
                     ),
                   ),
-                Positioned(
-                  left: 12,
-                  bottom: 12,
-                  child: IgnorePointer(
-                    child: _Pill(
-                      child: Text(
-                        speed,
-                        style: const TextStyle(
-                          color: Color(Tokens.colorUiText),
-                          fontSize: Tokens.fontSpeed,
-                          fontWeight: FontWeight.w800,
-                          fontFeatures: [FontFeature.tabularFigures()],
+                if (shown)
+                  Positioned(
+                    left: 12,
+                    bottom: 12,
+                    child: IgnorePointer(
+                      child: _Pill(
+                        child: Text(
+                          speed,
+                          style: const TextStyle(
+                            color: Color(Tokens.colorUiText),
+                            fontSize: Tokens.fontSpeed,
+                            fontWeight: FontWeight.w800,
+                            fontFeatures: [FontFeature.tabularFigures()],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
                 Positioned(
                   right: 8,
                   top: 52,
@@ -217,65 +232,119 @@ class Hud extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (s.hopFull case final full?)
+                if (s.hopFull case final full? when shown)
                   Positioned(
                     right: 8,
                     bottom: 80,
-                    child: _HopButton(
-                      label: l.hopButton,
-                      empty: l.hopEmpty,
-                      charges: s.hopCharges,
-                      full: full,
-                      onTap: s.hopReady ? onHop : null,
+                    child: _Badged(
+                      label: badge('hop'),
+                      child: _HopButton(
+                        label: l.hopButton,
+                        empty: l.hopEmpty,
+                        charges: s.hopCharges,
+                        full: full,
+                        onTap: s.hopReady ? onHop : null,
+                      ),
                     ),
                   ),
-                if (onPassport != null)
+                if (onPassport != null && shown)
                   Positioned(
                     right: 8,
                     bottom: 24,
                     child: _RoundButton(icon: Icons.menu_book, tooltip: l.passport, onTap: onPassport!),
                   ),
-                Positioned(
-                  right: 8,
-                  top: 4,
-                  child: Row(
-                    children: [
-                      if (radioButton case final r?) ...[r, const SizedBox(width: 6)],
-                      if (onPhone != null) ...[
-                        _RoundButton(icon: Icons.smartphone, tooltip: l.phone, onTap: onPhone!),
-                        const SizedBox(width: 6),
-                      ],
-                      if (camera != null) ...[
-                        ListenableBuilder(
-                          listenable: camera!,
-                          builder: (context, _) => _RoundButton(
-                            key: const ValueKey('btn-camera'),
-                            icon: switch (camera!.shown) {
-                              CameraView.topdown => Icons.center_focus_strong,
-                              CameraView.high => Icons.zoom_out_map,
-                              CameraView.chase => Icons.videocam,
-                              CameraView.cockpit => Icons.airline_seat_recline_normal,
-                            },
-                            tooltip: phoneText(
-                              context,
-                              cameraViewKey(nextCameraView(camera!.shown, has3d: camera!.has3d)),
-                            ),
-                            onTap: camera!.next,
+                if (shown)
+                  Positioned(
+                    right: 8,
+                    top: 4,
+                    child: Row(
+                      children: [
+                        if (radioButton case final r?) ...[
+                          _Badged(label: badge('radio_next'), child: r),
+                          const SizedBox(width: 6),
+                        ],
+                        if (onPhone != null) ...[
+                          _Badged(
+                            label: badge('phone'),
+                            child: _RoundButton(icon: Icons.smartphone, tooltip: l.phone, onTap: onPhone!),
                           ),
-                        ),
+                          const SizedBox(width: 6),
+                        ],
+                        if (camera != null) ...[
+                          ListenableBuilder(
+                            listenable: camera!,
+                            builder: (context, _) => _Badged(
+                              label: badge('view_next'),
+                              child: _RoundButton(
+                                key: const ValueKey('btn-camera'),
+                                icon: switch (camera!.shown) {
+                                  CameraView.topdown => Icons.center_focus_strong,
+                                  CameraView.high => Icons.zoom_out_map,
+                                  CameraView.chase => Icons.videocam,
+                                  CameraView.cockpit => Icons.airline_seat_recline_normal,
+                                },
+                                tooltip: phoneText(
+                                  context,
+                                  cameraViewKey(nextCameraView(camera!.shown, has3d: camera!.has3d)),
+                                ),
+                                onTap: camera!.next,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                        ],
+                        _RoundButton(icon: Icons.brightness_4, tooltip: l.dayNight, onTap: onNight),
                         const SizedBox(width: 6),
+                        _RoundButton(icon: Icons.tune, tooltip: l.debugPanel, onTap: onTuning),
                       ],
-                      _RoundButton(icon: Icons.brightness_4, tooltip: l.dayNight, onTap: onNight),
-                      const SizedBox(width: 6),
-                      _RoundButton(icon: Icons.tune, tooltip: l.debugPanel, onTap: onTuning),
-                    ],
+                    ),
                   ),
-                ),
               ],
             );
           },
         ),
       ),
+    );
+  }
+}
+
+/// A HUD button with the small letter of its controller button (specs/gamepad.md "HUD").
+class _Badged extends StatelessWidget {
+  const _Badged({required this.label, required this.child});
+  final String? label;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = label;
+    if (t == null) return child;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        Positioned(
+          right: -4,
+          bottom: -4,
+          child: IgnorePointer(
+            child: Container(
+              key: ValueKey('padBadge_$t'),
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+              decoration: BoxDecoration(
+                color: const Color(Tokens.colorGamepadBadge),
+                borderRadius: BorderRadius.circular(Tokens.radiusPill),
+              ),
+              child: Text(
+                t,
+                style: const TextStyle(
+                  color: Color(Tokens.colorGamepadBadgeText),
+                  fontSize: Tokens.fontFaint,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

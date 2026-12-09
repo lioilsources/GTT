@@ -141,6 +141,8 @@ dependencies:
   # <0.15.2 of drive_core still resolves) and the OS audio session.
   flutter_soloud: ^4.1.7
   audio_session: ^0.2.4
+  # Game controllers (specs/gamepad.md, plans/M12_GAMEPAD.md): raw events of GCController.
+  gamepads: ^0.1.15
 
 dev_dependencies:
   flutter_test:

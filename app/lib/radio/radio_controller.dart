@@ -244,6 +244,9 @@ class RadioController extends ChangeNotifier {
   /// HUD tap: off → on, next station, off after the last (spec "UI"); shows the toast.
   void cycle() => _set(radioHudCycle(prefs, ids), toast: true);
 
+  /// The same backwards (controller d-pad left, specs/radio.md "UI").
+  void cycleBack() => _set(radioHudCycleBack(prefs, ids), toast: true);
+
   /// The Radio app: tune [id] and play.
   void select(String id) => _set(prefs.copyWith(on: true, station: id));
 
