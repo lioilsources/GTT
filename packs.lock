@@ -31,10 +31,10 @@ packs:
         sha256: 8a8b3c940ff0f8abf47b130db38e81bdb9e6ae5f84c29f9501de673681d6e94f
         overture_release: 2026-11-18.0
     rio:
-        version: 0ffa415e2ada
-        tag: pack-rio-0ffa415e2ada
-        asset: rio-0ffa415e2ada.tar.gz
-        sha256: 0ffa415e2adaa25b7205e21c85fa943a4439ebd650a627a0dd7147021e47e8b5
+        version: d2be82e26088
+        tag: pack-rio-d2be82e26088
+        asset: rio-d2be82e26088.tar.gz
+        sha256: d2be82e260882e74745f82461613ab6916262dfd0cc5cdbe9fbe5e80bea1bce5
         overture_release: 2026-11-18.0
     tokyo:
         version: abb963a8320e

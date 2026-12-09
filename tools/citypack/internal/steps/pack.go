@@ -206,6 +206,9 @@ func Pack(e *Env) error {
 	for _, ei := range alleys.Micro {
 		g.Edges[ei].MicroOnly = true
 	}
+	if raw, err := e.LoadGraph(); err == nil {
+		markSplitMicro(g, len(raw.Edges))
+	}
 	masses, err := e.LoadMasses()
 	if err != nil {
 		return err
