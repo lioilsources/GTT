@@ -93,9 +93,11 @@ camera:
   topdown: {height_m: 250.0}    # specs/terrain.md: camera height above the smoothed ground (projection H)
   chase: {distance_m: 55.0, height_m: 40.0, look_ahead_m: 25.0, fov_deg: 40.0}   # oblique view, web only (T2)
   high: {view_scale: 2.6}        # specs/camera.md: the top-down view, this many times wider (both clients)
-  # specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
-  # of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
-  cockpit: {eye_height_m: 1.2, forward_m: 0.4, pitch_deg: 6.0, fov_deg: 66.0, near_m: 0.3, near_world_m: 300.0}
+  # specs/camera.md v3: first person from the driver's seat: eye over the ride surface and ahead of the
+  # car's centre, level; the horizon at this fraction of the screen height from the top (off-axis);
+  # horizontal fov in portrait and in landscape; near plane; detail drawn this far.
+  cockpit: {eye_height_m: 1.2, forward_m: 0.4, horizon_frac: 0.6, fov_deg: 66.0, fov_landscape_deg: 80.0, near_m: 0.3, near_world_m: 300.0}
+  tree_clear_m: 2.5             # specs/camera.md v3: 3D views draw no trunk this close to the eye
 
 # Tyre model and car handling (METROPOLE_PLAN 7.2). Per-car values live in content/cars/.
 drive:
@@ -1458,6 +1460,7 @@ nature:
   wood: {canopy_height_m: 14.0}   # lod ring only; the forest itself is single trees (FLOW F1)
   shore_band_m: 6.0
   trunk_radius_m: 0.8
+  trunk_draw_radius_m: 0.3       # specs/camera.md v3: trunk posts of the 3D views (drawing only)
   grip: {asphalt: 1.0, dirt: 0.8, grass: 0.75, sand: 0.6}
   crown_fade: {radius_m: 14.0, alpha: 0.35}
   water_fall: {sink_s: 1.2}
