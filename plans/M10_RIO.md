@@ -120,6 +120,7 @@ Stav bodů vede `plans/progress.yaml` (M10-S1 až M10-S10, M10-A1 až M10-A5).
 | 8 rádio | #527, F #558, W #559 | čeká na Ol1na (Chatterbox Multilingual, MIT) |
 | 9 Spolu | #538, server na JODA | čeká na Ol1na (/v1/cities má rio) |
 | 10 3D památky | #557, #575 | čeká na Ol1na (6 modelů v balíčku) |
+| 12 socha Krista (X7) a lanovka (X9) | #594, W #598, F #599 | čeká na Ol1na (models.md v10, balíček `pack-rio-7b108ca15de0`, F-126 a F-127) |
 | 11 kopce | #546, #547, #548, #556 | čeká na Ol1na (rioHills test, climb_33, hold_33) |
 
 Zbývá: grafika (bod 4) a F přibalení balíčku s portréty, 60 fps na telefonech (A2), Ol1novo

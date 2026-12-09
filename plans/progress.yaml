@@ -403,10 +403,10 @@ items:
      evidence: "models.yaml: Metropolitní katedrála (komolý kužel s vitrážemi), Candelária, Městské divadlo a Lapské oblouky z částí budov OSM v Overture, kostel Glória, pevnost Copacabana; 6 modelů, 3 342 trojúhelníků, models.pb 26 kB; bod pevnosti posunut k budově pevnosti; validate projde; v balíčku pack-rio-0ffa415e2ada (PR #575, build: 6 modelů nahrazuje 30 hmot budov); na Ol1novi: pohled na památky v telefonu"}
   - {id: M10-S10, milestone: M10, name: "strmé kopce: Santa Teresa a silnice na Corcovado bez výjimek, scénáře a ověřovací trasy", size: L, status: "čeká na Ol1na", started: 2026-12-07T01:20, done: 2026-12-07T02:50,
      evidence: "trasy content/bench/rio-santa-teresa, rio-corcovado, rio-dona-marta, docs/rio-hills.md (PR #546); web/test/rioHills.test.ts (PR #547): 0 vyproštění, přeskoků a pádů do vody, z klidu na nejprudším úseku (33–43 % herních) vyjede s plným plynem, v klidu nesjede; scénáře climb_33 a hold_33 v W i F; tolerance validate jen pro Rio (docs/citypack.md); na Ol1novi: jízda na telefonu"}
-  - {id: M10-S11, milestone: M10, name: "socha Krista Spasitele jako vzdálená silueta nad masivem Corcovada (X7, F-126)", size: M, status: wip, started: 2026-12-09T06:00,
-     evidence: "specs/models.md v10 „Vzdálená silueta“, models.yaml silhouette, citypack TestSilhouetteMassif"}
-  - {id: M10-S12, milestone: M10, name: "lanovka na Cukrovou homoli jako kulisa (X9, F-127)", size: M, status: wip, started: 2026-12-09T06:00,
-     evidence: "specs/models.md v10 „Lanovka“, models.yaml cableways, citypack TestCablewayStations"}
+  - {id: M10-S11, milestone: M10, name: "socha Krista Spasitele jako vzdálená silueta nad masivem Corcovada (X7, F-126)", size: M, status: "čeká na Ol1na", started: 2026-12-09T06:00, done: 2026-12-09T07:30,
+     evidence: "specs/models.md v10 „Vzdálená silueta“ (#594): socha 132 trojúhelníků, masiv 31 × 31, vtažení k oku, opar, zvětšení v dálce; balíček pack-rio-7b108ca15de0 (validate projde, i masiv Cukrové homole); W #598 (web/test/cableway.test.ts), F #599 (packages/world_engine/test/cableway_test.dart), parita F-126 obě done; W kokpit z Copacabany: socha s rozpaženými pažemi na vrcholu masivu, 60 fps, +2 draw cally; v pohledu za autem jen masiv u horního okraje; na Ol1novi: pohled na telefonu"}
+  - {id: M10-S12, milestone: M10, name: "lanovka na Cukrovou homoli jako kulisa (X9, F-127)", size: M, status: "čeká na Ol1na", started: 2026-12-09T06:00, done: 2026-12-09T07:30,
+     evidence: "specs/models.md v10 „Lanovka“ (#594): Praia Vermelha → Morro da Urca → Pão de Açúcar, 2 úseky 467 a 963 m, validate: kabinka nad terénem (rezerva 7,5 a 10,4 m); kabinky deterministicky v herním čase (tabulka ve spec, testy W #598 a F #599), parita F-127 obě done; W snímky z 800 a 1 500 m: lana, stanice, kabinky, 60 fps; na Ol1novi: pohled na telefonu"}
   - {id: M10-A1, milestone: M10, name: "citypack validate rio projde", size: S, status: hotovo, started: 2026-12-07T01:20, done: 2026-12-07T02:20, evidence: "run/bin/citypack validate rio: validate ok (balíček de9a6b4b9541, 8,8 MB pod limitem 40 MB)"}
   - {id: M10-A2, milestone: M10, name: "60 fps v Riu na obou telefonech", size: S, status: todo}
   - {id: M10-A3, milestone: M10, name: "přepnutí šesti měst 10× bez pádu", size: S, status: "čeká na Ol1na", started: 2026-12-07T02:30, done: 2026-12-07T02:50, evidence: "web/test/citySoak.test.ts v CI PR #547: soak city switch 10× přes všech šest CityId (NYC → Praha → Tokio → Moskva → Istanbul → Rio) zelený; na Ol1novi: přepnutí v Cestách na telefonu"}
@@ -440,7 +440,7 @@ items:
   - {id: M11-A4, milestone: M11, name: "matice parity pro rozsah M11 zelená", size: M, status: hotovo, started: 2026-12-07T17:05, done: 2026-12-07T17:10, evidence: "run/bin/metro parity report: parity green; F-140…F-145 (Hongkong v klientech, místní auta, patrová tramvaj, Mahjong, xiangqi, Dračí lodě) done ve W i F"}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 3159, passing: 3159, measured: 2026-12-07T17:17}   # metro progress --tests
+  tests: {total: 3204, passing: 3202, measured: 2026-12-09T07:28}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}
