@@ -17,6 +17,10 @@ files:
   - 13107_53394654_bldg_6697_op.gml   # Sumida: Tokyo Skytree
   - 13106_53394653_bldg_6697_op.gml   # Taitō: Sensō-ji (Kaminarimon, Hōzōmon, main hall, pagoda)
   - 13101_53394611_bldg_6697_op.gml   # Chiyoda: Tokyo Station (Marunouchi building)
+  # Second batch (gate K1 approved 2026-12-09, plans/M7_PAMATKY.md "H8").
+  - 13103_53393589_bldg_6697_op.gml   # Minato: Zōjō-ji
+  - 13102_53394601_bldg_6697_op.gml   # Chūō: Kabuki-za, Ginza clock tower (same file as Chiyoda's)
+  - 13106_53394662_bldg_6697_op.gml   # Taitō: Tokyo National Museum
 models:
   tokyo_tower:
     # One PLATEAU building: four legs on the ground, then a closed tapering shell (no lattice in
@@ -67,3 +71,52 @@ models:
     exclude: [bldg_2b101e06-9f9c-488b-b833-26e3ece73683]   # platform roof east of it (inside the Overture footprint)
     roles: {bldg_6af58cef-669e-4aca-bc01-355e870d1ad5: slate}
     towers: {bldg_6af58cef-669e-4aca-bc01-355e870d1ad5: slate}
+  zojoji:
+    # Zōjō-ji: the main hall (Daiden) with its joined halls, white walls (glass = Skytree white)
+    # under dark tiled roofs, and Sangedatsumon, the vermilion two-storey gate 200 m east on the
+    # temple axis (hence max_offset_m, as Sensō-ji; select.area around the gate so the source is
+    # read that far, the gate lies outside the landmark's own buildings).
+    select:
+      buffer_m: 0
+      area: [[139.74970, 35.65700], [139.75020, 35.65700], [139.75020, 35.65760], [139.74970, 35.65760]]
+    include:
+      - bldg_e1565e4f-fbc8-48d5-80b3-a0cc4dbe9602   # main hall complex
+      - bldg_9cd7634f-6649-40a6-855c-07e5e53d7cc5   # Sangedatsumon
+    exclude: []
+    max_offset_m: 300
+    roles:
+      bldg_e1565e4f-fbc8-48d5-80b3-a0cc4dbe9602: slate
+      bldg_9cd7634f-6649-40a6-855c-07e5e53d7cc5: slate
+    walls:
+      bldg_e1565e4f-fbc8-48d5-80b3-a0cc4dbe9602: glass
+      bldg_9cd7634f-6649-40a6-855c-07e5e53d7cc5: copper
+    towers:
+      bldg_e1565e4f-fbc8-48d5-80b3-a0cc4dbe9602: slate
+      bldg_9cd7634f-6649-40a6-855c-07e5e53d7cc5: slate
+  kabukiza:
+    # Kabuki-za (2013): PLATEAU files the theatre with the office tower rising behind it as one
+    # building (they are joined); white walls (glass), dark tiled roofs of the theatre front.
+    select: {buffer_m: 0}
+    include: [bldg_9d98f2ab-e2a6-45c4-ba4f-b13684ae4ad8]
+    exclude: []
+    roles: {bldg_9d98f2ab-e2a6-45c4-ba4f-b13684ae4ad8: slate}
+    walls: {bldg_9d98f2ab-e2a6-45c4-ba4f-b13684ae4ad8: glass}
+    towers: {bldg_9d98f2ab-e2a6-45c4-ba4f-b13684ae4ad8: slate}
+  ginza_clock:
+    # The Ginza 4-chōme corner building with its clock tower (39.7 m); light granite (glass =
+    # Skytree white), dark roofs. No signs in LOD2 (R10).
+    select: {buffer_m: 0}
+    include: [bldg_c91075d1-ef7c-4a93-bdbb-d3fe22d0956b]
+    exclude: []
+    roles: {bldg_c91075d1-ef7c-4a93-bdbb-d3fe22d0956b: slate}
+    walls: {bldg_c91075d1-ef7c-4a93-bdbb-d3fe22d0956b: glass}
+    towers: {bldg_c91075d1-ef7c-4a93-bdbb-d3fe22d0956b: slate}
+  tokyo_national_museum:
+    # Tokyo National Museum, the Honkan (1938) in Ueno Park: the long block in the Imperial Crown
+    # style under its dark tiled hipped roofs; light walls (glass = Skytree white).
+    select: {buffer_m: 0}
+    include: [bldg_984b34d2-1a73-43f4-8bdf-a05120fff432]
+    exclude: []
+    roles: {bldg_984b34d2-1a73-43f4-8bdf-a05120fff432: slate}
+    walls: {bldg_984b34d2-1a73-43f4-8bdf-a05120fff432: glass}
+    towers: {bldg_984b34d2-1a73-43f4-8bdf-a05120fff432: slate}

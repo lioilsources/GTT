@@ -5,7 +5,7 @@ Rozsah tohoto kola: jen `prague_castle` (areál Hradu s katedrálou sv. Víta, K
 Defaulty kap. 11: bez textur (K2), F až po vystřelení (K3, K6).
 
 **Brána K1 (Ol1n 2026-12-09):** ano, pokračovat na další 3D památky. Zaznamenáno jen rozhodnutí;
-další dávka památek je samostatný úkol (M7-H2 dál čeká jen na pohled a 60 fps na telefonu).
+další dávka památek je samostatný úkol (M7-H2 dál čeká jen na pohled a 60 fps na telefonu); první je H8 níže.
 
 ## H0 – ověření dat (Praha, 2026-11-27)
 
@@ -507,3 +507,115 @@ přepínáním `max_full` 8 ↔ 0, mediány oken po 240 snímcích, ms):
 
 Rozpočet 120 Hz (8,3 ms) drží; LOD ani nižší `max_full` ve F nejsou potřeba. Telefony ověří Ol1n
 (`plans/verify.yaml` M7-H7).
+
+## H8 – další památky po bráně K1 (2026-12-09)
+
+Ol1n schválil K1 („Ano, další památky“). Plán 06 další pořadí neuvádí, dávka = nejznámější hero
+památky bez modelu ve městech, kde chybí nejvíc (New York, Tokio, Istanbul, Hongkong, Rio). Formát,
+pipeline ani spec se nemění (specs/models.md v10, `models_version` 3): jen `models.yaml`, nové
+soubory zdroje v `raw/models/` (Tokio) a vydané balíčky. Barvy jen existující role a přepisy měst.
+
+### New York (NYC OTI 3-D Building Model, oblast DA12)
+
+Stejný soubor DA12 jako H5, výběr po BIN (nejbližší budova zdroje k bodu památky, výška ze zdroje):
+
+| Památka | Zdroj (BIN) | Materiály | Trojúhelníky |
+|---|---|---|---|
+| `woolworth` | 1087167: 233 Broadway, novogotický dřík se setbacky a špičatou korunou | krémová terakota (`gold`), měděná pyramida koruny (`copper`), tmavé ploché střechy | 971 |
+| `un_hq` | 1083875: budova sekretariátu OSN (158 m) | sklo (`glass`), tmavá střecha | 78 |
+| `nypl` | 1034194: budova na 5th Avenue se světlíky a střechou čítárny | bílý mramor (`wall`), tmavé střechy | 521 |
+| `trinity_church` | 1001028: novogotický kostel s věží 86 m | hnědý pískovec (barva `roof` na zdech, jako rezavá Petřínská rozhledna), břidlice | 625 |
+| `city_hall` | 1079147: radnice s křídly a kopulkou | bílý mramor (`wall`), tmavé střechy | 536 |
+| `one57` | 1088565: věž na 57. ulici (302 m) se zaoblenými stupni střechy | sklo | 133 |
+| `one_bryant_park` | 1087268: fasetovaná věž na 6th Avenue se špicí (369 m) | sklo | 417 |
+
+Celkem **14 modelů, 11 851 trojúhelníků** (limit města 120 000), `models.pb` **89,1 kB** po gzipu.
+Balíček `pack-nyc-debf16aabd39`. **Co nejde z dat:** One Vanderbilt (2020; ve snímkování 2014 stará
+budova), 432 Park Avenue (ve zdroji rozestavěná 262 m), Central Park Tower (výkop). Zdroj je per
+město jeden (`source: nyc_3d`), ruční model by potřeboval smíšený zdroj (změna pipeline a spec v11) –
+zůstává na další kolo.
+
+### Istanbul (ruční modely, jako H6)
+
+| Památka | Tvary | Trojúhelníky |
+|---|---|---|
+| `suleymaniye` | nádvoří = půdorys Overture 10 m; modlitebna 58 × 56 m (qibla na jihovýchodní hraně) 24 m, buben a kupole 26,5 m do 53 m, dvě poloviční kupole na ose a čtyři nárožní; čtyři minarety v bodech částí OSM: dva u modlitebny 76 m, dva v rozích nádvoří 56 m | 786 |
+| `ortakoy_mosque` | pavilon sultána = půdorys Overture 10 m; čtvercová modlitebna 21 m, buben a kupole 12,25 m do 25 m, dva štíhlé minarety 36 m | 296 |
+| `dolmabahce_palace` | Selamlık, obřadní sál a Harém na půdorysech Overture (20, 24 a 18 m, olověné střechy), kupole obřadního sálu do 36 m (tři části, každá na terénu) | 509 |
+
+Celkem **8 modelů, 7 518 trojúhelníků**, `models.pb` **67,0 kB**. Balíček `pack-istanbul-5b9b7f217b55`.
+
+### Tokio (PLATEAU, tři nové meshe)
+
+Nové soubory `13103_53393589` (Zōjō-ji), `13102_53394601` (Kabuki-za, Ginza), `13106_53394662`
+(muzeum), `docs/citypack.md`. Výběr po `gml:id` (nejbližší LOD2 budova k bodu památky):
+
+| Památka | Zdroj | Materiály (Tokio) | Trojúhelníky |
+|---|---|---|---|
+| `zojoji` | hlavní síň s přistavěnými síněmi `bldg_e1565e4f…` a brána Sangedatsumon `bldg_9cd7634f…` (200 m východně, `select.area` kolem brány, `max_offset_m` 300) | síň bílá (`glass` = bílá Skytree), brána rumělková (`copper`), tmavé taškové střechy | 773 |
+| `kabukiza` | `bldg_9d98f2ab…`: divadlo a kancelářská věž za ním jsou v PLATEAU jedna budova (spojené) | bílé zdi, tmavé střechy | 563 |
+| `ginza_clock` | `bldg_c91075d1…`: nárožní budova s hodinovou věží (39,7 m), bez nápisů (R10) | světlá žula (`glass`), tmavé střechy | 141 |
+| `tokyo_national_museum` | `bldg_984b34d2…` (東京国立博物館): Honkan s valbovými střechami | světlé zdi, tmavé taškové střechy | 497 |
+
+Celkem **8 modelů, 5 501 trojúhelníků**, `models.pb` **45,8 kB**. Balíček `pack-tokyo-636a57e7c794`.
+**Co nejde z dat:** Tokyo Dome a Nippon Budōkan v PLATEAU mají jen LOD0/LOD1 (bez LOD2 ploch),
+sněmovna v datech není (H5); zdroj je per město jeden, ruční model by potřeboval smíšený zdroj.
+
+### Hongkong (ruční modely, jako M11)
+
+| Památka | Tvary | Trojúhelníky |
+|---|---|---|
+| `space_museum` | vejčitá kupole planetária (`lathe` s vlastním profilem, 47 m, 25 m, bílé dlaždice `stone`) na půdorysu East Wing, nízké West Wing 10 m | 249 |
+| `st_johns_cathedral` | novogotický kostel na půdorysu Overture 11 m, sedlová střecha lodi podél delší osy, čtvercová věž 22 m | 64 |
+| `old_supreme_court` | žulový blok 12 m a části budov OSM: střední blok 19 m, valbová křídla 21 m, sedlový portik 16 m, kupole na bubnu do 33 m | 226 |
+| `convention_centre` | New Wing: skleněné haly na půdorysu Overture 22 m pod zakřivenou hliníkovou střechou do 36 m (dva komolé hranoly nad týmž půdorysem; `lathe` nad nekonvexním prstencem se překládal) | 219 |
+
+Celkem **10 modelů, 1 452 trojúhelníků**, `models.pb` **12,1 kB**. Balíček `pack-hongkong-9690285913e5`.
+
+### Rio (ruční modely, jako M10)
+
+| Památka | Tvary | Trojúhelníky |
+|---|---|---|
+| `museum_of_tomorrow` | bílá hala na molu Mauá na půdorysu Overture 10 m, nad ní střecha zužující se podél mola do 18 m (komolý jehlan nad týmž půdorysem); pohyblivé sluneční lamely vynechané | 50 |
+| `national_library` | blok na půdorysu Overture 23,4 m, části OSM: vyšší střed 30,8 m, jehlanové nárožní pavilony, nízké valby křídel | 380 |
+| `paco_imperial` | koloniální palác 11 m, bílé vápno, tašková valbová střecha (komolý jehlan) | 24 |
+| `catete_palace` | třípatrový blok 17 m, nízká břidlicová valba do 20 m | 44 |
+
+Celkem **10 modelů, 3 840 trojúhelníků** (všech 10 budovových hero památek Ria má model; socha a
+Cukrová homole jsou siluety), `models.pb` **33,8 kB**. Balíček `pack-rio-6894479d34ad`.
+
+### Ověření
+
+`citypack validate` všech čtyř měst projde (rozpočty, pata, poloha, `replaces`). Varování
+„bridge samples below the full clearance“ a v Hongkongu „bridge too low over road Robinson Road“
+jsou starší (mosty, ne modely). Každý balíček je přestavěný celou současnou pipeline (`-force`),
+terén v6 prošel bez chyby (hrany křížící samy sebe se dělí s příznaky).
+**Past:** cache `fetch` nesleduje `area.geojson` (docs/citypack.md). První přestavba New Yorku vzala
+surové vrstvy z 22. 11., ještě bez rozšíření k Tillary Street (balíček 1474376be4b8): graf bez
+nájezdů Brooklyn Bridge a test W „no car drives through a red light“ padl. Přestavěno s `-refetch`
+(`pack-nyc-debf16aabd39`, uzly 17 234, hrany 20 233), test projde; modely beze změny.
+
+F: `packages/world_engine/test/models3d_test.dart` – počty trojúhelníků po sítích a součet výšek
+shodné s W u 10 nových památek (Woolworth, Trinity, Zōjō-ji, Kabuki-za, Süleymaniye, Dolmabahçe,
+Space Museum, Old Supreme Court, Museum of Tomorrow, Národní knihovna; staré hodnoty po přestavbě beze změny), render Süleymaniye,
+233 Broadway, Zōjō-ji, Old Supreme Court a Národní knihovny.
+
+**Čas snímku W** (vite dev, headless Chromium s Metal, 390 × 844 @2, auto 230 m od památky
+čelem k ní, kamera za autem 70 m nad, 110 m za; p50 / p90 ze 120 snímků po 5 s):
+
+| Město | Místa | p50 / p90 ms | modelů naráz |
+|---|---|---|---|
+| New York | 233 Broadway, Trinity, radnice, knihovna, OSN, One Bryant Park | 16,7 / 16,7–16,8 (60 fps) | 2–4 |
+| New York | One57 (57. ulice u Central Parku) | 16,5 / 52 | 1 – stejně s vypnutými modely (17,6 / 54,7, `max_full` 0): místo, ne modely |
+| Istanbul | Süleymaniye, Ortaköy, Dolmabahçe | 16,7 / 16,7–17,7 | 1–2 |
+| Tokio | Zōjō-ji, Kabuki-za, Ginza, muzeum | 16,6–16,7 / 16,8–17,5 | 1–2 |
+| Hongkong | Space Museum, sv. Jan, Old Supreme Court, výstaviště | 16,7–16,8 / 17,6–17,8 | 2–3 |
+| Rio | Museum of Tomorrow, Národní knihovna, Paço Imperial, Catete | 16,7 / 16,8 | 1–4 |
+
+Na telefonech měří Ol1n (`plans/verify.yaml` M7-H8 … M7-H12).
+
+**Zbývá:** One Vanderbilt, 432 Park Avenue, Central Park Tower (NY) a Tokyo Dome, Budōkan (Tokio)
+jen ručně – smíšený zdroj (`manual` vedle `nyc_3d`/`plateau`) je změna pipeline a spec v11;
+Moskva má ručních modelů 6 = strop K7 (sedm sester až po rozhodnutí Ol1na); další hero památky
+Istanbulu (Topkapı, Fatih, Rüstem Paša, Mihrimah, Haydarpaşa …) a Hongkongu (Tai Kwun, Man Mo,
+přístaviště TST …) a v Tokiu Akasaka.

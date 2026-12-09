@@ -225,6 +225,53 @@ models:
         - id: upper_station
           shapes:
             - {kind: prism, size: [6.0, 4.0], h: 3.0}
+  museum_of_tomorrow:
+    # Museum of Tomorrow (2015), second batch (gate K1, plans/M7_PAMATKY.md "H8"): the long white
+    # hall on the Pier Mauá on its Overture footprint (10 m) under the tapering roof that runs
+    # along the pier to 18 m (a truncated pyramid over the same footprint; the moving solar
+    # spines are left out).
+    manual:
+      origin: [-43.17950, -22.89420]
+      parts:
+        - id: museum_of_tomorrow
+          shapes:
+            - {kind: prism, from: 90ce9669-810c-417c-9caf-6c1265311e99, simplify: 0.8, h: 10, walls: wall, roof: wall}
+            - {kind: pyramid, from: 90ce9669-810c-417c-9caf-6c1265311e99, simplify: 0.8, z: 10, h: 8, top: 0.35, roof: stone}
+  national_library:
+    # National Library (1910) on Cinelândia: the block on its Overture footprint (23.4 m) with the
+    # OSM building parts: the raised centre (30.8 m), pyramidal corner pavilions and the hipped
+    # wing roofs (low pyramids over the parts).
+    manual:
+      origin: [-43.17540, -22.90990]
+      parts:
+        - id: national_library
+          shapes:
+            - {kind: prism, from: 03aefa54-dfa1-47a0-ac1e-c7e7e134b351, simplify: 0.4, h: 23.4, walls: wall, roof: slate}
+            - {kind: prism, from: f392fd88-68dd-321e-9b2e-3ad4d8964f79, simplify: 0.4, h: 30.8, walls: wall, roof: slate}
+            - {kind: pyramid, from: 11bf917b-2595-3974-b9b5-de27811be8ed, z: 23.4, h: 5, roof: slate}
+            - {kind: pyramid, from: b8f58f97-f01c-3f97-8a1e-5158b5954baf, z: 23.4, h: 5, roof: slate}
+            - {kind: pyramid, from: d4d2d258-cb06-3475-9f09-9fba877315b4, z: 23.4, h: 3, top: 0.5, roof: slate}
+            - {kind: pyramid, from: 242a12c1-3316-366b-9232-4f293b119539, z: 23.4, h: 3, top: 0.5, roof: slate}
+  paco_imperial:
+    # Paço Imperial (1743) on Praça XV: the two-storey colonial palace on its Overture footprint
+    # (11 m, white lime) under its tiled hipped roof (a truncated pyramid over the footprint).
+    manual:
+      origin: [-43.17420, -22.90350]
+      parts:
+        - id: paco_imperial
+          shapes:
+            - {kind: prism, from: dee3b9c2-0658-4829-ae3a-c50e243cab08, simplify: 0.5, h: 11, walls: wall, roof: roof}
+            - {kind: pyramid, from: dee3b9c2-0658-4829-ae3a-c50e243cab08, simplify: 0.5, z: 11, h: 4, top: 0.6, roof: roof}
+  catete_palace:
+    # Catete Palace (1867), the former presidential palace: the three-storey block on its Overture
+    # footprint (17 m) under a low slate hipped roof to 20 m.
+    manual:
+      origin: [-43.17660, -22.92540]
+      parts:
+        - id: catete_palace
+          shapes:
+            - {kind: prism, from: cc98282c-474d-49b9-a935-26027a51c0dc, simplify: 0.4, h: 17, walls: wall, roof: slate}
+            - {kind: pyramid, from: cc98282c-474d-49b9-a935-26027a51c0dc, simplify: 0.4, z: 17, h: 3, top: 0.7, roof: slate}
 # Cable cars as scenery (v10 "Lanovka", plan X9 "Kulisa teď"): the Sugarloaf cable car in two
 # spans, Praia Vermelha → Morro da Urca → Pão de Açúcar; no boarding, no travel. Stations after
 # the hilltops of the pack terrain (Morro da Urca and Pão de Açúcar) and the foot at Praia

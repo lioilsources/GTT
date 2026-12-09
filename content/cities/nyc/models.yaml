@@ -14,6 +14,9 @@
 # glass and stainless steel (One World Trade Center, the Chrysler crown). Flat roofs are `slate`.
 # The towers are one source building each and pass the slender rule (copper), hence `towers`.
 # No signs or logos are in the data (R10).
+# Second batch (gate K1 approved 2026-12-09, plans/M7_PAMATKY.md "H8"): the towers and civic
+# buildings of the same delivery area that stood in 2014. One Vanderbilt, 432 Park Avenue and
+# Central Park Tower are not finished in the 2014 survey (old building, 262 m shell, excavation).
 source: nyc_3d
 files:
   - DA12_3D_Buildings_Merged.gml   # Manhattan below ~59th St: all landmarks of this batch
@@ -79,3 +82,62 @@ models:
     walls: {gml_JYH0SMXYHPV4HEBUVLYC9X1030L37X47FB0O: glass}
     roles: {gml_JYH0SMXYHPV4HEBUVLYC9X1030L37X47FB0O: slate}
     towers: {gml_JYH0SMXYHPV4HEBUVLYC9X1030L37X47FB0O: slate}
+  woolworth:
+    # BIN 1087167: 233 Broadway, the neo-Gothic shaft with its setbacks and the pointed crown; cream
+    # glazed terracotta (gold), the green copper pyramid of the crown (copper), dark flat roofs.
+    select: {buffer_m: 0}
+    include: [gml_8VPYNWUFV506WPE9M9V7CRRJBKCC2YOLG7JA]
+    exclude: []
+    walls: {gml_8VPYNWUFV506WPE9M9V7CRRJBKCC2YOLG7JA: gold}
+    roles: {gml_8VPYNWUFV506WPE9M9V7CRRJBKCC2YOLG7JA: slate}
+    towers: {gml_8VPYNWUFV506WPE9M9V7CRRJBKCC2YOLG7JA: copper}
+  un_hq:
+    # BIN 1083875: the Secretariat slab on the East River (158 m), green-blue glass curtain wall
+    # (glass), dark roof.
+    select: {buffer_m: 0}
+    include: [gml_ZKNGCF4QNVCDYWKXEFPUR12MBPKAIXPC2QOU]
+    exclude: []
+    walls: {gml_ZKNGCF4QNVCDYWKXEFPUR12MBPKAIXPC2QOU: glass}
+    roles: {gml_ZKNGCF4QNVCDYWKXEFPUR12MBPKAIXPC2QOU: slate}
+    towers: {gml_ZKNGCF4QNVCDYWKXEFPUR12MBPKAIXPC2QOU: slate}
+  nypl:
+    # BIN 1034194: the Stephen A. Schwarzman Building on Fifth Avenue, the Beaux-Arts block with its
+    # light courts and the reading-room roof; white marble (wall), dark roofs.
+    select: {buffer_m: 0}
+    include: [gml_DFFUTGQK8WYPZMI7VQX6Y6Q55G8FIYDEOEVP]
+    exclude: []
+    roles: {gml_DFFUTGQK8WYPZMI7VQX6Y6Q55G8FIYDEOEVP: slate}
+  trinity_church:
+    # BIN 1001028: the Gothic Revival church on Broadway at Wall Street with its 86 m spire;
+    # brownstone walls (roof colour on the walls as Petřín's rust brown), slate roofs and spire.
+    select: {buffer_m: 0}
+    include: [gml_A5F1JRE0BMB4EMABLFGAHIO59WQG1FT8TN1B]
+    exclude: []
+    walls: {gml_A5F1JRE0BMB4EMABLFGAHIO59WQG1FT8TN1B: roof}
+    roles: {gml_A5F1JRE0BMB4EMABLFGAHIO59WQG1FT8TN1B: slate}
+    towers: {gml_A5F1JRE0BMB4EMABLFGAHIO59WQG1FT8TN1B: slate}
+  city_hall:
+    # BIN 1079147: New York City Hall, the French Renaissance block with its wings and the cupola;
+    # white marble and limestone (wall), dark roofs.
+    select: {buffer_m: 0}
+    include: [gml_IUFW20AIMWWAPFXM5Q0WAJRE30JKS8EPWQCT]
+    exclude: []
+    roles: {gml_IUFW20AIMWWAPFXM5Q0WAJRE30JKS8EPWQCT: slate}
+    towers: {gml_IUFW20AIMWWAPFXM5Q0WAJRE30JKS8EPWQCT: slate}
+  one57:
+    # BIN 1088565: the 302 m tower on West 57th Street, stepped curved roofs; blue glass (glass).
+    select: {buffer_m: 0}
+    include: [gml_GR6C9UL2D36YYJ7RMRRHAJGCIC4ETAXTBZJ2]
+    exclude: []
+    walls: {gml_GR6C9UL2D36YYJ7RMRRHAJGCIC4ETAXTBZJ2: glass}
+    roles: {gml_GR6C9UL2D36YYJ7RMRRHAJGCIC4ETAXTBZJ2: slate}
+    towers: {gml_GR6C9UL2D36YYJ7RMRRHAJGCIC4ETAXTBZJ2: slate}
+  one_bryant_park:
+    # BIN 1087268: the faceted glass tower on Sixth Avenue at 42nd Street with its spire (369 m);
+    # glass, dark roofs.
+    select: {buffer_m: 0}
+    include: [gml_JZ6DAQSJSYM1DLHJ93ZB7JUYF42Y7QR80GV1]
+    exclude: []
+    walls: {gml_JZ6DAQSJSYM1DLHJ93ZB7JUYF42Y7QR80GV1: glass}
+    roles: {gml_JZ6DAQSJSYM1DLHJ93ZB7JUYF42Y7QR80GV1: slate}
+    towers: {gml_JZ6DAQSJSYM1DLHJ93ZB7JUYF42Y7QR80GV1: slate}
