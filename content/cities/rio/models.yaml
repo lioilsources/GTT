@@ -197,7 +197,9 @@ models:
     massif_r_m: 1200
     max_tris: 400
     manual:
-      origin: [-43.21050, -22.95192]
+      # On the summit of the pack terrain (AWS Terrain Tiles put the top ~130 m west of the
+      # statue's real point, -43.2105; on the real point it would stand 165 game metres down the slope).
+      origin: [-43.21240, -22.95210]
       rot: 75
       parts:
         - id: christ_the_redeemer
@@ -211,10 +213,11 @@ models:
             - {kind: lathe, sides: 8, r: 1.6, z: 33.2, h: 4.8, prof: [[0.75, 0], [1, 0.3], [0.95, 0.7], [0.55, 0.92], [0, 1]]}
 # Cable cars as scenery (v10 "Lanovka", plan X9 "Kulisa teď"): the Sugarloaf cable car in two
 # spans, Praia Vermelha → Morro da Urca → Pão de Açúcar; no boarding, no travel. Stations after
-# OSM (aerialway=cable_car), `h` = cable anchor above the terrain.
+# the hilltops of the pack terrain (Morro da Urca and Pão de Açúcar) and the foot at Praia
+# Vermelha, `h` = cable anchor above the terrain.
 cableways:
   - id: sugarloaf
     stations:
-      - {at: [-43.16473, -22.95484], h: 12.0}
-      - {at: [-43.16099, -22.95007], h: 14.0}
-      - {at: [-43.15648, -22.94914], h: 14.0}
+      - {at: [-43.16530, -22.95490], h: 12.0}
+      - {at: [-43.16400, -22.95120], h: 14.0}
+      - {at: [-43.15570, -22.94940], h: 14.0}
