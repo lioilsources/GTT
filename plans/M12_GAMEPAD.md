@@ -9,10 +9,10 @@ Kap. 12 (K1–K10) zatím nerozhodnutá, platí defaulty.
 
 | Fáze | Stav | PR |
 |---|---|---|
-| J0 ověření | hotovo (nálezy níže) | shared |
-| J1 sdílená vrstva | hotovo: spec, tuning `gamepad`, i18n `gamepad*`, tokeny `color.gamepad`, vektory, parita, postup | shared |
-| J2 W jízda ovladačem | viz `plans/progress.yaml` M12-J2 | web |
-| J3 F jízda a na šířku | viz `plans/progress.yaml` M12-J3 | flutter |
+| J0 ověření | hotovo (nálezy níže) | #605 |
+| J1 sdílená vrstva | hotovo: spec, tuning `gamepad`, i18n `gamepad*`, tokeny `color.gamepad`, vektory, parita, postup | #605 |
+| J2 W jízda ovladačem | hotovo, čeká na K1 | #606 |
+| J3 F jízda a na šířku | hotovo, čeká na K1 | #607 |
 | J4–J7 | čeká na bránu K1 | – |
 
 ## J0 – nálezy (ověřeno ve zdrojích a dokumentaci, bez zařízení)
@@ -133,3 +133,14 @@ Zdroje `gamepads` 0.1.15, `gamepads_darwin` 0.1.4 (iOS i macOS, ne samostatný `
 3. Kříž neřídí auto (žádné klávesy z ovladače v ladicím řádku).
 4. Mapování a citlivost (K1): mrtvá zóna, křivka řízení, rychlost pohledu, hystereze R2.
 5. Rozpočet snímku na šířku (p99 ≤ 8,3 ms) na iPhonu a iPadu 6.
+
+## Po J2 a J3 (známá omezení do J4)
+
+- V překryvu funguje jen Menu (zavře telefon) a ve F B v telefonu (zpět); karty budky, obchodu a další
+  se ovladačem zatím nezavřou – fáze J4.
+- F: popisek s písmenem mají kulatá tlačítka a Skok, kontextová tlačítka (X/Y) zatím ne; W je
+  ukazuje zmenšená s písmenem.
+- F: klíče ovladače na Androidu se nemapují (J7). Rozhodnutí telefon / tablet: kratší strana < 600
+  logických px, jen iOS a Android.
+- W: zámek zvuku se pozná z `navigator.userActivation`; toast otočení se ukáže na každém okně na
+  výšku s aktivním ovladačem (i mimo telefon).

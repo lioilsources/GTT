@@ -454,16 +454,18 @@ items:
      evidence: "plans/M12_GAMEPAD.md (nálezy ze zdrojů gamepads 0.1.15 / gamepads_darwin 0.1.4, WebKit GameControllerGamepad.mm, Flutter hardware_keyboard.dart, dokumentace Apple); O6 = balíček gamepads se surovými událostmi + Menu/Options .alwaysReceive v AppDelegate"}
   - {id: M12-J1, milestone: M12, name: "sdílená vrstva: specs/gamepad.md v1, controls v5, camera v4, pause v2, phone v9, minigames v3, tuning gamepad, i18n gamepad*, tokeny color.gamepad, vektory gamepad, parita F-160…F-166", size: M, status: hotovo, started: 2026-12-09T11:05, done: 2026-12-09T11:25,
      evidence: "run/bin/metro validate, metro vectors check (17 případů vectors/gamepad.json nahraných klientem W), metro gen --check"}
-  - {id: M12-J2, milestone: M12, name: "W: jízda ovladačem – modul, čtení getGamepads, skládání vstupu, pohled páčkou, předchozí pohled, rádio, HUD, nápovědy, oddíl Ovladač v Nastavení, ladicí řádek", size: L, status: todo}
-  - {id: M12-J3, milestone: M12, name: "F: jízda ovladačem a na šířku – zdroj gamepads, skládání vstupu, orientace s ovladačem, rozvržení hry a HUD na šířku, pohled, rádio, HUD, Nastavení, ladicí řádek", size: L, status: todo}
-  - {id: M12-K1, milestone: M12, name: "brána K1: mapování a citlivost s Backbone na iPhonu (W v Safari i F)", size: S, status: todo}
+  - {id: M12-J2, milestone: M12, name: "W: jízda ovladačem – modul, čtení getGamepads, skládání vstupu, pohled páčkou, předchozí pohled, rádio, HUD, nápovědy, oddíl Ovladač v Nastavení, ladicí řádek", size: L, status: "čeká na Ol1na", started: 2026-12-09T11:25, done: 2026-12-09T11:45,
+     evidence: "PR #606: web/test/gamepad.test.ts (41: vektory, config, podvržené getGamepads, skládání vstupu, pohled, kontextová tlačítka, headless jízda 200 m); parita F-160…F-163, F-166 web done; na Ol1novi: Safari s Backbone (verify M12-J2)"}
+  - {id: M12-J3, milestone: M12, name: "F: jízda ovladačem a na šířku – zdroj gamepads, skládání vstupu, orientace s ovladačem, rozvržení hry a HUD na šířku, pohled, rádio, HUD, Nastavení, ladicí řádek", size: L, status: "čeká na Ol1na", started: 2026-12-09T11:25, done: 2026-12-09T11:45,
+     evidence: "PR #607: drive_core gamepad_test (vektory), app gamepad_test + gamepad_layout_test (adaptér klíčů iOS, orientace s falešným zdrojem, klávesnice z ovladače, pojistka, pohled, rozvržení 852×393, 932×430, 667×375), flutter build ios --no-codesign; parita F-160…F-163, F-166 flutter done; na Ol1novi: aplikace s Backbone (verify M12-J3), TestFlight až na pokyn"}
+  - {id: M12-K1, milestone: M12, name: "brána K1: mapování a citlivost s Backbone na iPhonu (W v Safari i F)", size: S, status: "čeká na Ol1na", started: 2026-12-09T11:45, done: 2026-12-09T11:45, evidence: "J2 (#606) a J3 (#607) hotové; rozhodnutí K1, K3–K9 z plánu 08 kap. 12"}
   - {id: M12-J4, milestone: M12, name: "překryvy ovladačem: A, B, fokus a záložky, všechny překryvy na šířku (F-164)", size: L, status: todo}
   - {id: M12-J5, milestone: M12, name: "minihry na šířku: virtuální okno, kurzor, přímé mapování her s klávesnicí (F-165), brána K2", size: L, status: todo}
   - {id: M12-J6, milestone: M12, name: "minihry přestavěné na šířku (jen po K2)", size: L, status: todo}
   - {id: M12-J7, milestone: M12, name: "Android s ovladačem, Info.plist GCSupportedGameControllers, zmínka v popisu aplikace", size: M, status: todo}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 3241, passing: 3241, measured: 2026-12-09T09:32}   # metro progress --tests
+  tests: {total: 3342, passing: 3342, measured: 2026-12-09T12:03}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}
