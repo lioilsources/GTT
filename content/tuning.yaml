@@ -1548,7 +1548,7 @@ models:
   part_box_slack_m: 0.5         # citypack (v4): models.yaml `parts` also take faces of other groups inside the picked box + this
   # v10: far-only landmark silhouette (Corcovado statue) in the 3D views of both clients.
   silhouette:
-    draw_m: 1800.0              # vertices pulled in towards the eye to this distance (past the fog end, before the sky)
+    draw_m: 1850.0              # k = min(1, draw_m / (d + r)): nothing past this from the eye (W sky dome 1900 m)
     massif_min_m: 1500.0        # the terrain massif under it only when the car is farther than this (the far ring ends here)
     massif_step_m: 80.0         # citypack: massif grid step
     haze_max: 0.3               # statue: at most this much horizon colour mixed in (instead of the scene fog)
