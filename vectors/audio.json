@@ -1,0 +1,4795 @@
+{
+ "module": "audio",
+ "specVersion": 1,
+ "$comment": "specs/audio.md v1 (engine and tyre sound: virtual gearbox, rpm, load, squeal, rumble); one action per fixed drive step; recorded by web (metro vectors record --client web --module audio).",
+ "cases": [
+  {
+   "name": "standing: idle, free rev with full throttle up to revRpm, back to idle",
+   "config": {
+    "gearCms": [
+     1000,
+     2000,
+     3000
+    ],
+    "idleRpm": 800,
+    "maxRpm": 6000,
+    "upLowRpm": 2700,
+    "upHighRpm": 5520,
+    "downRpm": 1500,
+    "revRpm": 3300,
+    "stopCms": 50,
+    "loadStepPm": 250,
+    "rpmUpStep": 1000,
+    "rpmDownStep": 1500,
+    "shiftSteps": 2,
+    "slipMinCms": 250,
+    "slipFullCms": 700,
+    "squealMinPm": 250,
+    "brakePm": 600,
+    "brakeMinCms": 1200,
+    "attackPm": 300,
+    "releasePm": 100
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 800,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 800,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1425,
+      "load": 250,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2050,
+      "load": 500,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2675,
+      "load": 750,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3300,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3300,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3300,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2675,
+      "load": 750,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2050,
+      "load": 500,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1425,
+      "load": 250,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 800,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 800,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 800,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "full throttle from a stop: clutch slip in first, upshifts near upHighRpm, no shift during the shift time",
+   "config": {
+    "gearCms": [
+     1000,
+     2000,
+     3000
+    ],
+    "idleRpm": 800,
+    "maxRpm": 6000,
+    "upLowRpm": 2700,
+    "upHighRpm": 5520,
+    "downRpm": 1500,
+    "revRpm": 3300,
+    "stopCms": 50,
+    "loadStepPm": 250,
+    "rpmUpStep": 1000,
+    "rpmDownStep": 1500,
+    "shiftSteps": 2,
+    "slipMinCms": 250,
+    "slipFullCms": 700,
+    "squealMinPm": 250,
+    "brakePm": 600,
+    "brakeMinCms": 1200,
+    "attackPm": 300,
+    "releasePm": 100
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1425,
+      "load": 250,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 150,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2050,
+      "load": 500,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 300,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2675,
+      "load": 750,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 450,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3300,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 600,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3600,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 750,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 4500,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 900,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 5400,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1050,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 3900,
+      "load": 1000,
+      "shift": 2,
+      "squeal": 0,
+      "rumble": 0,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 3600,
+      "load": 1000,
+      "shift": 1,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1350,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 4050,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 4500,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1650,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 4950,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1800,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 5400,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1950,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3900,
+      "load": 1000,
+      "shift": 2,
+      "squeal": 0,
+      "rumble": 0,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2100,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 4200,
+      "load": 1000,
+      "shift": 1,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2250,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 4500,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 4800,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2550,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 5100,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2700,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 5400,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2850,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 5700,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 3000,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 6000,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 3150,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 6000,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "light load: early upshifts; rolling down to a stop: downshifts one at a time, first gear below stopCms",
+   "config": {
+    "gearCms": [
+     1000,
+     2000,
+     3000
+    ],
+    "idleRpm": 800,
+    "maxRpm": 6000,
+    "upLowRpm": 2700,
+    "upHighRpm": 5520,
+    "downRpm": 1500,
+    "revRpm": 3300,
+    "stopCms": 50,
+    "loadStepPm": 250,
+    "rpmUpStep": 1000,
+    "rpmDownStep": 1500,
+    "shiftSteps": 2,
+    "slipMinCms": 250,
+    "slipFullCms": 700,
+    "squealMinPm": 250,
+    "brakePm": 600,
+    "brakeMinCms": 1200,
+    "attackPm": 300,
+    "releasePm": 100
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 100,
+      "throttlePm": 150,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1175,
+      "load": 150,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 300,
+      "throttlePm": 150,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1800,
+      "load": 150,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 500,
+      "throttlePm": 150,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2800,
+      "load": 150,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 700,
+      "throttlePm": 150,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 2100,
+      "load": 150,
+      "shift": 2,
+      "squeal": 0,
+      "rumble": 0,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 900,
+      "throttlePm": 150,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 2700,
+      "load": 150,
+      "shift": 1,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1100,
+      "throttlePm": 150,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 2200,
+      "load": 150,
+      "shift": 2,
+      "squeal": 0,
+      "rumble": 0,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1300,
+      "throttlePm": 150,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 2600,
+      "load": 150,
+      "shift": 1,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 150,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 150,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1700,
+      "throttlePm": 150,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3400,
+      "load": 150,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1800,
+      "throttlePm": 150,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3600,
+      "load": 150,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1800,
+      "throttlePm": 150,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3600,
+      "load": 150,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1800,
+      "throttlePm": 150,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3600,
+      "load": 150,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1800,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3600,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1650,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3300,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1350,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 2700,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 2400,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1050,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 2100,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 900,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 1800,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 750,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 1500,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 600,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 1800,
+      "load": 0,
+      "shift": 2,
+      "squeal": 0,
+      "rumble": 0,
+      "last": "down"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 450,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 1350,
+      "load": 0,
+      "shift": 1,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 300,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1800,
+      "load": 0,
+      "shift": 2,
+      "squeal": 0,
+      "rumble": 0,
+      "last": "down"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 150,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 900,
+      "load": 0,
+      "shift": 1,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 800,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 800,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "reverse: first gear, rpm from the reverse speed; throttle clamped to loadStepPm per step",
+   "config": {
+    "gearCms": [
+     1000,
+     2000,
+     3000
+    ],
+    "idleRpm": 800,
+    "maxRpm": 6000,
+    "upLowRpm": 2700,
+    "upHighRpm": 5520,
+    "downRpm": 1500,
+    "revRpm": 3300,
+    "stopCms": 50,
+    "loadStepPm": 250,
+    "rpmUpStep": 1000,
+    "rpmDownStep": 1500,
+    "shiftSteps": 2,
+    "slipMinCms": 250,
+    "slipFullCms": 700,
+    "squealMinPm": 250,
+    "brakePm": 600,
+    "brakeMinCms": 1200,
+    "attackPm": 300,
+    "releasePm": 100
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": -100,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1425,
+      "load": 250,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": -300,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2050,
+      "load": 500,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": -600,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3050,
+      "load": 750,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": -600,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3600,
+      "load": 500,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2100,
+      "load": 250,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "squeal: below slipMinCms nothing, at the threshold squealMinPm, full at slipFullCms; attack and release limits",
+   "config": {
+    "gearCms": [
+     1000,
+     2000,
+     3000
+    ],
+    "idleRpm": 800,
+    "maxRpm": 6000,
+    "upLowRpm": 2700,
+    "upHighRpm": 5520,
+    "downRpm": 1500,
+    "revRpm": 3300,
+    "stopCms": 50,
+    "loadStepPm": 250,
+    "rpmUpStep": 1000,
+    "rpmDownStep": 1500,
+    "shiftSteps": 2,
+    "slipMinCms": 250,
+    "slipFullCms": 700,
+    "squealMinPm": 250,
+    "brakePm": 600,
+    "brakeMinCms": 1200,
+    "attackPm": 300,
+    "releasePm": 100
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 249,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 1800,
+      "load": 0,
+      "shift": 2,
+      "squeal": 0,
+      "rumble": 0,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 250,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 2800,
+      "load": 0,
+      "shift": 1,
+      "squeal": 250,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 250,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 0,
+      "shift": 2,
+      "squeal": 250,
+      "rumble": 0,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 475,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 0,
+      "shift": 1,
+      "squeal": 550,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 700,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 0,
+      "shift": 0,
+      "squeal": 850,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 900,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 0,
+      "shift": 0,
+      "squeal": 1000,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 900,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 0,
+      "shift": 0,
+      "squeal": 1000,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 900,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 0,
+      "shift": 0,
+      "squeal": 1000,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 0,
+      "shift": 0,
+      "squeal": 900,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 0,
+      "shift": 0,
+      "squeal": 800,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 0,
+      "shift": 0,
+      "squeal": 700,
+      "rumble": 0,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "hard braking: brakePm above brakeMinCms, none at or below it; slip beats braking when stronger",
+   "config": {
+    "gearCms": [
+     1000,
+     2000,
+     3000
+    ],
+    "idleRpm": 800,
+    "maxRpm": 6000,
+    "upLowRpm": 2700,
+    "upHighRpm": 5520,
+    "downRpm": 1500,
+    "revRpm": 3300,
+    "stopCms": 50,
+    "loadStepPm": 250,
+    "rpmUpStep": 1000,
+    "rpmDownStep": 1500,
+    "shiftSteps": 2,
+    "slipMinCms": 250,
+    "slipFullCms": 700,
+    "squealMinPm": 250,
+    "brakePm": 600,
+    "brakeMinCms": 1200,
+    "attackPm": 300,
+    "releasePm": 100
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2000,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 1800,
+      "load": 0,
+      "shift": 2,
+      "squeal": 300,
+      "rumble": 0,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2000,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 2800,
+      "load": 0,
+      "shift": 1,
+      "squeal": 600,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 600,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 0,
+      "shift": 2,
+      "squeal": 833,
+      "rumble": 0,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1300,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 2600,
+      "load": 0,
+      "shift": 1,
+      "squeal": 733,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 2400,
+      "load": 0,
+      "shift": 0,
+      "squeal": 633,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 2400,
+      "load": 0,
+      "shift": 0,
+      "squeal": 533,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1100,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 2200,
+      "load": 0,
+      "shift": 0,
+      "squeal": 433,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1000,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 2000,
+      "load": 0,
+      "shift": 0,
+      "squeal": 333,
+      "rumble": 0,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "surface: on grass the slip rumbles instead of squealing, back on asphalt it squeals",
+   "config": {
+    "gearCms": [
+     1000,
+     2000,
+     3000
+    ],
+    "idleRpm": 800,
+    "maxRpm": 6000,
+    "upLowRpm": 2700,
+    "upHighRpm": 5520,
+    "downRpm": 1500,
+    "revRpm": 3300,
+    "stopCms": 50,
+    "loadStepPm": 250,
+    "rpmUpStep": 1000,
+    "rpmDownStep": 1500,
+    "shiftSteps": 2,
+    "slipMinCms": 250,
+    "slipFullCms": 700,
+    "squealMinPm": 250,
+    "brakePm": 600,
+    "brakeMinCms": 1200,
+    "attackPm": 300,
+    "releasePm": 100
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 500,
+      "slipCms": 700,
+      "brake": false,
+      "surface": "grass"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 1800,
+      "load": 250,
+      "shift": 2,
+      "squeal": 0,
+      "rumble": 300,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 500,
+      "slipCms": 700,
+      "brake": false,
+      "surface": "grass"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 2800,
+      "load": 500,
+      "shift": 1,
+      "squeal": 0,
+      "rumble": 600,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 500,
+      "slipCms": 700,
+      "brake": false,
+      "surface": "dirt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 500,
+      "shift": 2,
+      "squeal": 0,
+      "rumble": 900,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 500,
+      "slipCms": 700,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 500,
+      "shift": 1,
+      "squeal": 300,
+      "rumble": 800,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 500,
+      "slipCms": 700,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 500,
+      "shift": 0,
+      "squeal": 600,
+      "rumble": 700,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 500,
+      "slipCms": 700,
+      "brake": false,
+      "surface": "forest"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 500,
+      "shift": 0,
+      "squeal": 500,
+      "rumble": 1000,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 500,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "sand"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 3000,
+      "load": 500,
+      "shift": 0,
+      "squeal": 400,
+      "rumble": 900,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "taxi_metro from tuning (5 gears): launch, cruise, braking, a drift, stop",
+   "config": {
+    "gearCms": [
+     1260,
+     2047,
+     2719,
+     3326,
+     3888
+    ],
+    "idleRpm": 750,
+    "maxRpm": 6000,
+    "upLowRpm": 2700,
+    "upHighRpm": 5520,
+    "downRpm": 1500,
+    "revRpm": 3300,
+    "stopCms": 50,
+    "loadStepPm": 111,
+    "rpmUpStep": 167,
+    "rpmDownStep": 250,
+    "shiftSteps": 11,
+    "slipMinCms": 250,
+    "slipFullCms": 700,
+    "squealMinPm": 250,
+    "brakePm": 600,
+    "brakeMinCms": 1200,
+    "attackPm": 278,
+    "releasePm": 67
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 750,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 750,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 750,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 917,
+      "load": 111,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 60,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1084,
+      "load": 222,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 120,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1251,
+      "load": 333,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 180,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1418,
+      "load": 444,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 240,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1585,
+      "load": 555,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 300,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1752,
+      "load": 666,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 360,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1919,
+      "load": 777,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 420,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2086,
+      "load": 888,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 480,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2253,
+      "load": 999,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 540,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2420,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 600,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2587,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 660,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2754,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 720,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2921,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 780,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3088,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 840,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3255,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 900,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3422,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 960,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3589,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1020,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3756,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1080,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3923,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1140,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 4090,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 3840,
+      "load": 1000,
+      "shift": 11,
+      "squeal": 0,
+      "rumble": 0,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1260,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 3693,
+      "load": 1000,
+      "shift": 10,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1320,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 3860,
+      "load": 1000,
+      "shift": 9,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1380,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 4027,
+      "load": 1000,
+      "shift": 8,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1440,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 4194,
+      "load": 1000,
+      "shift": 7,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 4361,
+      "load": 1000,
+      "shift": 6,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1560,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 4528,
+      "load": 1000,
+      "shift": 5,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1620,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 4695,
+      "load": 1000,
+      "shift": 4,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1680,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 4862,
+      "load": 1000,
+      "shift": 3,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1740,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 5029,
+      "load": 1000,
+      "shift": 2,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1800,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 5196,
+      "load": 1000,
+      "shift": 1,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1860,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 2,
+      "rpm": 5363,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1920,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 5113,
+      "load": 1000,
+      "shift": 11,
+      "squeal": 0,
+      "rumble": 0,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1980,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 4863,
+      "load": 1000,
+      "shift": 10,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2040,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 4613,
+      "load": 1000,
+      "shift": 9,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2100,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 4634,
+      "load": 1000,
+      "shift": 8,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2160,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 4766,
+      "load": 1000,
+      "shift": 7,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2220,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 4898,
+      "load": 1000,
+      "shift": 6,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2280,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 5031,
+      "load": 1000,
+      "shift": 5,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2340,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 5163,
+      "load": 1000,
+      "shift": 4,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 5296,
+      "load": 889,
+      "shift": 3,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 5296,
+      "load": 778,
+      "shift": 2,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 3,
+      "rpm": 5296,
+      "load": 667,
+      "shift": 1,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 5046,
+      "load": 556,
+      "shift": 11,
+      "squeal": 0,
+      "rumble": 0,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 4796,
+      "load": 445,
+      "shift": 10,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 4546,
+      "load": 334,
+      "shift": 9,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 4329,
+      "load": 300,
+      "shift": 8,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 4329,
+      "load": 300,
+      "shift": 7,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 4329,
+      "load": 300,
+      "shift": 6,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 4329,
+      "load": 300,
+      "shift": 5,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 4329,
+      "load": 300,
+      "shift": 4,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 4329,
+      "load": 300,
+      "shift": 3,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 4329,
+      "load": 300,
+      "shift": 2,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 4329,
+      "load": 300,
+      "shift": 1,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 4079,
+      "load": 300,
+      "shift": 11,
+      "squeal": 0,
+      "rumble": 0,
+      "last": "up"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3829,
+      "load": 300,
+      "shift": 10,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 9,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 8,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 7,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 6,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 5,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 4,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 3,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 2,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 1,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 300,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 300,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2400,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3703,
+      "load": 189,
+      "shift": 0,
+      "squeal": 278,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2300,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3549,
+      "load": 78,
+      "shift": 0,
+      "squeal": 556,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2200,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3395,
+      "load": 0,
+      "shift": 0,
+      "squeal": 600,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2100,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3240,
+      "load": 0,
+      "shift": 0,
+      "squeal": 600,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2000,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 3086,
+      "load": 0,
+      "shift": 0,
+      "squeal": 600,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1900,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 2932,
+      "load": 0,
+      "shift": 0,
+      "squeal": 600,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1800,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 2777,
+      "load": 0,
+      "shift": 0,
+      "squeal": 600,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1700,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 2623,
+      "load": 0,
+      "shift": 0,
+      "squeal": 600,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1600,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 2469,
+      "load": 0,
+      "shift": 0,
+      "squeal": 600,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 2314,
+      "load": 0,
+      "shift": 0,
+      "squeal": 600,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1400,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 2160,
+      "load": 0,
+      "shift": 0,
+      "squeal": 600,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1300,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": true,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 2006,
+      "load": 0,
+      "shift": 0,
+      "squeal": 600,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 200,
+      "slipCms": 300,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 1851,
+      "load": 111,
+      "shift": 0,
+      "squeal": 533,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 200,
+      "slipCms": 340,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 1851,
+      "load": 200,
+      "shift": 0,
+      "squeal": 466,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 200,
+      "slipCms": 380,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 1851,
+      "load": 200,
+      "shift": 0,
+      "squeal": 466,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 200,
+      "slipCms": 420,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 1851,
+      "load": 200,
+      "shift": 0,
+      "squeal": 533,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 200,
+      "slipCms": 460,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 1851,
+      "load": 200,
+      "shift": 0,
+      "squeal": 600,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 200,
+      "slipCms": 500,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 1851,
+      "load": 200,
+      "shift": 0,
+      "squeal": 666,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 200,
+      "slipCms": 540,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 1851,
+      "load": 200,
+      "shift": 0,
+      "squeal": 733,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 200,
+      "slipCms": 580,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 1851,
+      "load": 200,
+      "shift": 0,
+      "squeal": 800,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 200,
+      "slipCms": 620,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 1851,
+      "load": 200,
+      "shift": 0,
+      "squeal": 866,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 200,
+      "slipCms": 660,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 1851,
+      "load": 200,
+      "shift": 0,
+      "squeal": 933,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1200,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 1851,
+      "load": 89,
+      "shift": 0,
+      "squeal": 866,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1080,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 5,
+      "rpm": 1666,
+      "load": 0,
+      "shift": 0,
+      "squeal": 799,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 960,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 1731,
+      "load": 0,
+      "shift": 11,
+      "squeal": 732,
+      "rumble": 0,
+      "last": "down"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 840,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 1515,
+      "load": 0,
+      "shift": 10,
+      "squeal": 665,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 720,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 1298,
+      "load": 0,
+      "shift": 9,
+      "squeal": 598,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 600,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 1082,
+      "load": 0,
+      "shift": 8,
+      "squeal": 531,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 480,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 865,
+      "load": 0,
+      "shift": 7,
+      "squeal": 464,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 360,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 750,
+      "load": 0,
+      "shift": 6,
+      "squeal": 397,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 240,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 750,
+      "load": 0,
+      "shift": 5,
+      "squeal": 330,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 120,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 4,
+      "rpm": 750,
+      "load": 0,
+      "shift": 4,
+      "squeal": 263,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 750,
+      "load": 0,
+      "shift": 3,
+      "squeal": 196,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 750,
+      "load": 0,
+      "shift": 2,
+      "squeal": 129,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 750,
+      "load": 0,
+      "shift": 1,
+      "squeal": 62,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 750,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 750,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 750,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "super_lumen from tuning (electric, one gear): rpm follows speed, silent idle",
+   "config": {
+    "gearCms": [
+     5400
+    ],
+    "idleRpm": 0,
+    "maxRpm": 16000,
+    "upLowRpm": 7200,
+    "upHighRpm": 14720,
+    "downRpm": 4000,
+    "revRpm": 8800,
+    "stopCms": 50,
+    "loadStepPm": 111,
+    "rpmUpStep": 444,
+    "rpmDownStep": 667,
+    "shiftSteps": 11,
+    "slipMinCms": 250,
+    "slipFullCms": 700,
+    "squealMinPm": 250,
+    "brakePm": 600,
+    "brakeMinCms": 1200,
+    "attackPm": 278,
+    "releasePm": 67
+   },
+   "seed": 3,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 0,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 0,
+      "load": 0,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 444,
+      "load": 111,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 250,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 888,
+      "load": 222,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 500,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1332,
+      "load": 333,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 750,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 1776,
+      "load": 444,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1000,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2220,
+      "load": 555,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1250,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 2664,
+      "load": 666,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1500,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3108,
+      "load": 777,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 1750,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3552,
+      "load": 888,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2000,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 3996,
+      "load": 999,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2250,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 4440,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2500,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 4884,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 2750,
+      "throttlePm": 1000,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 5328,
+      "load": 1000,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 3000,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 5772,
+      "load": 889,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 3000,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 6216,
+      "load": 778,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 3000,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 6660,
+      "load": 667,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 3000,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 7104,
+      "load": 556,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 6437,
+      "load": 445,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 5770,
+      "load": 334,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "speedCms": 0,
+      "throttlePm": 0,
+      "slipCms": 0,
+      "brake": false,
+      "surface": "asphalt"
+     },
+     "state": {
+      "gear": 1,
+      "rpm": 5103,
+      "load": 223,
+      "shift": 0,
+      "squeal": 0,
+      "rumble": 0,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  }
+ ]
+}
