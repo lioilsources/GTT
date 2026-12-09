@@ -8264,6 +8264,10 @@ export class TuningModels {
   groundFloatM: number;
   /** citypack (v4): models.yaml `parts` also take faces of other groups inside the picked box + this */
   partBoxSlackM: number;
+  /** v10: far-only landmark silhouette (Corcovado statue) in the 3D views of both clients. */
+  readonly silhouette: TuningModelsSilhouette;
+  /** v10: cable car as scenery (Sugarloaf), 3D views only, no boarding. */
+  readonly cableway: TuningModelsCableway;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
@@ -8293,6 +8297,8 @@ export class TuningModels {
     this.bridgeBelowM = r.d('bridge_below_m');
     this.groundFloatM = r.d('ground_float_m');
     this.partBoxSlackM = r.d('part_box_slack_m');
+    this.silhouette = new TuningModelsSilhouette(r.sub('silhouette'));
+    this.cableway = new TuningModelsCableway(r.sub('cableway'));
   }
 
   toJson(): Record<string, unknown> {
@@ -8324,6 +8330,119 @@ export class TuningModels {
       bridge_below_m: this.bridgeBelowM,
       ground_float_m: this.groundFloatM,
       part_box_slack_m: this.partBoxSlackM,
+      silhouette: this.silhouette.toJson(),
+      cableway: this.cableway.toJson(),
+    };
+  }
+}
+
+/** v10: far-only landmark silhouette (Corcovado statue) in the 3D views of both clients. */
+export class TuningModelsSilhouette {
+  /** k = min(1, draw_m / (d + r)): nothing past this from the eye (W sky dome 1900 m) */
+  drawM: number;
+  /** the terrain massif under it only when the car is farther than this (the far ring ends here) */
+  massifMinM: number;
+  /** citypack: massif grid step */
+  massifStepM: number;
+  /** statue: at most this much horizon colour mixed in (instead of the scene fog) */
+  hazeMax: number;
+  /** massif: the same */
+  massifHazeMax: number;
+  /** validate: statue triangles */
+  maxTris: number;
+  /** far statue scaled up by clamp(d / this, 1, statue_scale_max) about its anchor */
+  statueScaleRefM: number;
+  /** (38 m real; ~150 m drawn from Copacabana, a dominant like the floodlit original) */
+  statueScaleMax: number;
+
+  constructor(r: R) {
+    this.drawM = r.d('draw_m');
+    this.massifMinM = r.d('massif_min_m');
+    this.massifStepM = r.d('massif_step_m');
+    this.hazeMax = r.d('haze_max');
+    this.massifHazeMax = r.d('massif_haze_max');
+    this.maxTris = r.i('max_tris');
+    this.statueScaleRefM = r.d('statue_scale_ref_m');
+    this.statueScaleMax = r.d('statue_scale_max');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      draw_m: this.drawM,
+      massif_min_m: this.massifMinM,
+      massif_step_m: this.massifStepM,
+      haze_max: this.hazeMax,
+      massif_haze_max: this.massifHazeMax,
+      max_tris: this.maxTris,
+      statue_scale_ref_m: this.statueScaleRefM,
+      statue_scale_max: this.statueScaleMax,
+    };
+  }
+}
+
+/** v10: cable car as scenery (Sugarloaf), 3D views only, no boarding. */
+export class TuningModelsCableway {
+  /** between the two cables (one cabin each) */
+  gaugeM: number;
+  /** cable sag at mid-span / horizontal span length */
+  sagFrac: number;
+  /** drawn cable thickness (thicker than real, visible from afar) */
+  cableM: number;
+  /** cable prisms per span */
+  segments: number;
+  /** cabin speed along the horizontal span */
+  speedMps: number;
+  /** at each station */
+  dwellS: number;
+  cabinLengthM: number;
+  cabinWidthM: number;
+  cabinHeightM: number;
+  /** cabin roof this far below the cable */
+  hangerM: number;
+  /** station block side */
+  stationM: number;
+  /** drawn while the car is this close to a station */
+  viewM: number;
+  /** cable section, hanger and cabin scaled by clamp(d / this, 1, scale_max) far away */
+  scaleRefM: number;
+  scaleMax: number;
+  hazeMax: number;
+
+  constructor(r: R) {
+    this.gaugeM = r.d('gauge_m');
+    this.sagFrac = r.d('sag_frac');
+    this.cableM = r.d('cable_m');
+    this.segments = r.i('segments');
+    this.speedMps = r.d('speed_mps');
+    this.dwellS = r.d('dwell_s');
+    this.cabinLengthM = r.d('cabin_length_m');
+    this.cabinWidthM = r.d('cabin_width_m');
+    this.cabinHeightM = r.d('cabin_height_m');
+    this.hangerM = r.d('hanger_m');
+    this.stationM = r.d('station_m');
+    this.viewM = r.d('view_m');
+    this.scaleRefM = r.d('scale_ref_m');
+    this.scaleMax = r.d('scale_max');
+    this.hazeMax = r.d('haze_max');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      gauge_m: this.gaugeM,
+      sag_frac: this.sagFrac,
+      cable_m: this.cableM,
+      segments: this.segments,
+      speed_mps: this.speedMps,
+      dwell_s: this.dwellS,
+      cabin_length_m: this.cabinLengthM,
+      cabin_width_m: this.cabinWidthM,
+      cabin_height_m: this.cabinHeightM,
+      hanger_m: this.hangerM,
+      station_m: this.stationM,
+      view_m: this.viewM,
+      scale_ref_m: this.scaleRefM,
+      scale_max: this.scaleMax,
+      haze_max: this.hazeMax,
     };
   }
 }

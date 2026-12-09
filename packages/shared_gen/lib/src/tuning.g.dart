@@ -8876,7 +8876,9 @@ class TuningModels {
         bridgeClearM = r.d('bridge_clear_m'),
         bridgeBelowM = r.d('bridge_below_m'),
         groundFloatM = r.d('ground_float_m'),
-        partBoxSlackM = r.d('part_box_slack_m');
+        partBoxSlackM = r.d('part_box_slack_m'),
+        silhouette = TuningModelsSilhouette._(r.sub('silhouette')),
+        cableway = TuningModelsCableway._(r.sub('cableway'));
 
   bool enabled;
 
@@ -8955,6 +8957,12 @@ class TuningModels {
   /// citypack (v4): models.yaml `parts` also take faces of other groups inside the picked box + this
   double partBoxSlackM;
 
+  /// v10: far-only landmark silhouette (Corcovado statue) in the 3D views of both clients.
+  final TuningModelsSilhouette silhouette;
+
+  /// v10: cable car as scenery (Sugarloaf), 3D views only, no boarding.
+  final TuningModelsCableway cableway;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'max_tris': maxTris,
@@ -8983,6 +8991,134 @@ class TuningModels {
         'bridge_below_m': bridgeBelowM,
         'ground_float_m': groundFloatM,
         'part_box_slack_m': partBoxSlackM,
+        'silhouette': silhouette.toJson(),
+        'cableway': cableway.toJson(),
+      };
+}
+
+/// v10: far-only landmark silhouette (Corcovado statue) in the 3D views of both clients.
+class TuningModelsSilhouette {
+  TuningModelsSilhouette._(_R r)
+      : drawM = r.d('draw_m'),
+        massifMinM = r.d('massif_min_m'),
+        massifStepM = r.d('massif_step_m'),
+        hazeMax = r.d('haze_max'),
+        massifHazeMax = r.d('massif_haze_max'),
+        maxTris = r.i('max_tris'),
+        statueScaleRefM = r.d('statue_scale_ref_m'),
+        statueScaleMax = r.d('statue_scale_max');
+
+  /// k = min(1, draw_m / (d + r)): nothing past this from the eye (W sky dome 1900 m)
+  double drawM;
+
+  /// the terrain massif under it only when the car is farther than this (the far ring ends here)
+  double massifMinM;
+
+  /// citypack: massif grid step
+  double massifStepM;
+
+  /// statue: at most this much horizon colour mixed in (instead of the scene fog)
+  double hazeMax;
+
+  /// massif: the same
+  double massifHazeMax;
+
+  /// validate: statue triangles
+  int maxTris;
+
+  /// far statue scaled up by clamp(d / this, 1, statue_scale_max) about its anchor
+  double statueScaleRefM;
+
+  /// (38 m real; ~150 m drawn from Copacabana, a dominant like the floodlit original)
+  double statueScaleMax;
+
+  Map<String, Object> toJson() => {
+        'draw_m': drawM,
+        'massif_min_m': massifMinM,
+        'massif_step_m': massifStepM,
+        'haze_max': hazeMax,
+        'massif_haze_max': massifHazeMax,
+        'max_tris': maxTris,
+        'statue_scale_ref_m': statueScaleRefM,
+        'statue_scale_max': statueScaleMax,
+      };
+}
+
+/// v10: cable car as scenery (Sugarloaf), 3D views only, no boarding.
+class TuningModelsCableway {
+  TuningModelsCableway._(_R r)
+      : gaugeM = r.d('gauge_m'),
+        sagFrac = r.d('sag_frac'),
+        cableM = r.d('cable_m'),
+        segments = r.i('segments'),
+        speedMps = r.d('speed_mps'),
+        dwellS = r.d('dwell_s'),
+        cabinLengthM = r.d('cabin_length_m'),
+        cabinWidthM = r.d('cabin_width_m'),
+        cabinHeightM = r.d('cabin_height_m'),
+        hangerM = r.d('hanger_m'),
+        stationM = r.d('station_m'),
+        viewM = r.d('view_m'),
+        scaleRefM = r.d('scale_ref_m'),
+        scaleMax = r.d('scale_max'),
+        hazeMax = r.d('haze_max');
+
+  /// between the two cables (one cabin each)
+  double gaugeM;
+
+  /// cable sag at mid-span / horizontal span length
+  double sagFrac;
+
+  /// drawn cable thickness (thicker than real, visible from afar)
+  double cableM;
+
+  /// cable prisms per span
+  int segments;
+
+  /// cabin speed along the horizontal span
+  double speedMps;
+
+  /// at each station
+  double dwellS;
+
+  double cabinLengthM;
+
+  double cabinWidthM;
+
+  double cabinHeightM;
+
+  /// cabin roof this far below the cable
+  double hangerM;
+
+  /// station block side
+  double stationM;
+
+  /// drawn while the car is this close to a station
+  double viewM;
+
+  /// cable section, hanger and cabin scaled by clamp(d / this, 1, scale_max) far away
+  double scaleRefM;
+
+  double scaleMax;
+
+  double hazeMax;
+
+  Map<String, Object> toJson() => {
+        'gauge_m': gaugeM,
+        'sag_frac': sagFrac,
+        'cable_m': cableM,
+        'segments': segments,
+        'speed_mps': speedMps,
+        'dwell_s': dwellS,
+        'cabin_length_m': cabinLengthM,
+        'cabin_width_m': cabinWidthM,
+        'cabin_height_m': cabinHeightM,
+        'hanger_m': hangerM,
+        'station_m': stationM,
+        'view_m': viewM,
+        'scale_ref_m': scaleRefM,
+        'scale_max': scaleMax,
+        'haze_max': hazeMax,
       };
 }
 

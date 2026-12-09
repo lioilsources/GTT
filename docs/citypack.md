@@ -423,9 +423,9 @@ Laranjeiras, Cosme Velho, silnice Paineiras – Corcovado, Botafogo, Urca s Prai
 Copacabana, Arpoador, Ipanema, Lagoa, Jardim Botânico a Humaitá (`plans/M10_RIO.md` X1):
 9 866 uzlů, 11 871 hran (4 760 ponechaných, z toho 163 spojek kvůli jednosměrkám), 40 722 hmot
 budov (výchozí výška 9 m, X4), 918 chunků, 52 spotů (vč. místních miniher futevôlei na Copacabaně u Posto 4, botão ve fiktivní
-kavárně v Botafogu a pipa na Aterru), 6 ručních 3D modelů památek (`models.yaml`), 374 hran tramvají (bondinho Santa Teresy přes
+kavárně v Botafogu a pipa na Aterru), 6 ručních 3D modelů památek, silueta sochy a lanovka (`models.yaml`), 374 hran tramvají (bondinho Santa Teresy přes
 Lapské oblouky, X11) a 29 zastávek, 93 093 stromů (OSM 6 %, zbytek Poissonův výsev v lese Tijuky
-na svazích Corcovada), 7 tras trajektů, balíček 8,8 MB, archiv 6,9 MB (chunky 7,3 MB, hlavně les; verze `0ffa415e2ada`). Build s fetch
+na svazích Corcovada), 7 tras trajektů, balíček 8,8 MB, archiv 6,9 MB (chunky 7,3 MB, hlavně les; verze `7b108ca15de0`: terrain v6, socha Krista jako vzdálená silueta nad masivem Corcovada, masiv Cukrové homole a lanovka na Cukrovou homoli, `models.md` v10; kusy rozdělené smyčky dědí `micro_only` uličky). Build s fetch
 ~10 min.
 
 - **Moře:** záliv Guanabara a Atlantik jsou v Overture jen popisky (`physical`) nebo vůbec (popisek

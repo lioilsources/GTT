@@ -2591,6 +2591,8 @@ func (x *FerryRoute) GetZDm() int32 {
 type Models struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Models        []*Model               `protobuf:"bytes,1,rep,name=models,proto3" json:"models,omitempty"`
+	Silhouettes   []*Silhouette          `protobuf:"bytes,2,rep,name=silhouettes,proto3" json:"silhouettes,omitempty"` // v10 (models_version 3): far-only landmark silhouettes
+	Cableways     []*Cableway            `protobuf:"bytes,3,rep,name=cableways,proto3" json:"cableways,omitempty"`     // v10 (models_version 3): cable cars as scenery
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2632,6 +2634,151 @@ func (x *Models) GetModels() []*Model {
 	return nil
 }
 
+func (x *Models) GetSilhouettes() []*Silhouette {
+	if x != nil {
+		return x.Silhouettes
+	}
+	return nil
+}
+
+func (x *Models) GetCableways() []*Cableway {
+	if x != nil {
+		return x.Cableways
+	}
+	return nil
+}
+
+// v10: a landmark seen from afar (specs/models.md "Vzdálená silueta"): one hand-built part drawn
+// in one colour in the 3D views, and the terrain massif under it drawn when the car is far.
+type Silhouette struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	LandmarkId    string                 `protobuf:"bytes,1,opt,name=landmark_id,json=landmarkId,proto3" json:"landmark_id,omitempty"`
+	Part          *ModelPart             `protobuf:"bytes,2,opt,name=part,proto3" json:"part,omitempty"`                       // anchor, base_z_dm, positions, triangles (roles unused)
+	Massif        []int32                `protobuf:"zigzag32,3,rep,packed,name=massif,proto3" json:"massif,omitempty"`         // massif_n × massif_n game heights (dm), rows from the south, west to east
+	MassifN       uint32                 `protobuf:"varint,4,opt,name=massif_n,json=massifN,proto3" json:"massif_n,omitempty"` // odd; centre sample at the part's anchor
+	MassifStepDm  int32                  `protobuf:"zigzag32,5,opt,name=massif_step_dm,json=massifStepDm,proto3" json:"massif_step_dm,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Silhouette) Reset() {
+	*x = Silhouette{}
+	mi := &file_citypack_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Silhouette) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Silhouette) ProtoMessage() {}
+
+func (x *Silhouette) ProtoReflect() protoreflect.Message {
+	mi := &file_citypack_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Silhouette.ProtoReflect.Descriptor instead.
+func (*Silhouette) Descriptor() ([]byte, []int) {
+	return file_citypack_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *Silhouette) GetLandmarkId() string {
+	if x != nil {
+		return x.LandmarkId
+	}
+	return ""
+}
+
+func (x *Silhouette) GetPart() *ModelPart {
+	if x != nil {
+		return x.Part
+	}
+	return nil
+}
+
+func (x *Silhouette) GetMassif() []int32 {
+	if x != nil {
+		return x.Massif
+	}
+	return nil
+}
+
+func (x *Silhouette) GetMassifN() uint32 {
+	if x != nil {
+		return x.MassifN
+	}
+	return 0
+}
+
+func (x *Silhouette) GetMassifStepDm() int32 {
+	if x != nil {
+		return x.MassifStepDm
+	}
+	return 0
+}
+
+// v10: a cable car as scenery (specs/models.md "Lanovka"): one span between consecutive stations.
+type Cableway struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Stations      []int32                `protobuf:"zigzag32,2,rep,packed,name=stations,proto3" json:"stations,omitempty"` // x, y, z per station: dm, z = game height of the cable anchor
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Cableway) Reset() {
+	*x = Cableway{}
+	mi := &file_citypack_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Cableway) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Cableway) ProtoMessage() {}
+
+func (x *Cableway) ProtoReflect() protoreflect.Message {
+	mi := &file_citypack_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Cableway.ProtoReflect.Descriptor instead.
+func (*Cableway) Descriptor() ([]byte, []int) {
+	return file_citypack_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *Cableway) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Cableway) GetStations() []int32 {
+	if x != nil {
+		return x.Stations
+	}
+	return nil
+}
+
 type Model struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	LandmarkId    string                 `protobuf:"bytes,1,opt,name=landmark_id,json=landmarkId,proto3" json:"landmark_id,omitempty"` // Landmarks.items[].id
@@ -2646,7 +2793,7 @@ type Model struct {
 
 func (x *Model) Reset() {
 	*x = Model{}
-	mi := &file_citypack_proto_msgTypes[25]
+	mi := &file_citypack_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2658,7 +2805,7 @@ func (x *Model) String() string {
 func (*Model) ProtoMessage() {}
 
 func (x *Model) ProtoReflect() protoreflect.Message {
-	mi := &file_citypack_proto_msgTypes[25]
+	mi := &file_citypack_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2671,7 +2818,7 @@ func (x *Model) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Model.ProtoReflect.Descriptor instead.
 func (*Model) Descriptor() ([]byte, []int) {
-	return file_citypack_proto_rawDescGZIP(), []int{25}
+	return file_citypack_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *Model) GetLandmarkId() string {
@@ -2734,7 +2881,7 @@ type ModelPart struct {
 
 func (x *ModelPart) Reset() {
 	*x = ModelPart{}
-	mi := &file_citypack_proto_msgTypes[26]
+	mi := &file_citypack_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2746,7 +2893,7 @@ func (x *ModelPart) String() string {
 func (*ModelPart) ProtoMessage() {}
 
 func (x *ModelPart) ProtoReflect() protoreflect.Message {
-	mi := &file_citypack_proto_msgTypes[26]
+	mi := &file_citypack_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2759,7 +2906,7 @@ func (x *ModelPart) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ModelPart.ProtoReflect.Descriptor instead.
 func (*ModelPart) Descriptor() ([]byte, []int) {
-	return file_citypack_proto_rawDescGZIP(), []int{26}
+	return file_citypack_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ModelPart) GetAnchorX() int32 {
@@ -2836,7 +2983,7 @@ type BuildingRef struct {
 
 func (x *BuildingRef) Reset() {
 	*x = BuildingRef{}
-	mi := &file_citypack_proto_msgTypes[27]
+	mi := &file_citypack_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2848,7 +2995,7 @@ func (x *BuildingRef) String() string {
 func (*BuildingRef) ProtoMessage() {}
 
 func (x *BuildingRef) ProtoReflect() protoreflect.Message {
-	mi := &file_citypack_proto_msgTypes[27]
+	mi := &file_citypack_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2861,7 +3008,7 @@ func (x *BuildingRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildingRef.ProtoReflect.Descriptor instead.
 func (*BuildingRef) Descriptor() ([]byte, []int) {
-	return file_citypack_proto_rawDescGZIP(), []int{27}
+	return file_citypack_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *BuildingRef) GetChunkX() int32 {
@@ -2900,7 +3047,7 @@ type PlanPoly struct {
 
 func (x *PlanPoly) Reset() {
 	*x = PlanPoly{}
-	mi := &file_citypack_proto_msgTypes[28]
+	mi := &file_citypack_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2912,7 +3059,7 @@ func (x *PlanPoly) String() string {
 func (*PlanPoly) ProtoMessage() {}
 
 func (x *PlanPoly) ProtoReflect() protoreflect.Message {
-	mi := &file_citypack_proto_msgTypes[28]
+	mi := &file_citypack_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2925,7 +3072,7 @@ func (x *PlanPoly) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanPoly.ProtoReflect.Descriptor instead.
 func (*PlanPoly) Descriptor() ([]byte, []int) {
-	return file_citypack_proto_rawDescGZIP(), []int{28}
+	return file_citypack_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *PlanPoly) GetPoints() []int32 {
@@ -3161,9 +3308,22 @@ const file_citypack_proto_rawDesc = "" +
 	"FerryRoute\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x16\n" +
 	"\x06points\x18\x02 \x03(\x11R\x06points\x12\x11\n" +
-	"\x04z_dm\x18\x03 \x01(\x11R\x03zDm\"1\n" +
+	"\x04z_dm\x18\x03 \x01(\x11R\x03zDm\"\x9b\x01\n" +
 	"\x06Models\x12'\n" +
-	"\x06models\x18\x01 \x03(\v2\x0f.citypack.ModelR\x06models\"\xfa\x01\n" +
+	"\x06models\x18\x01 \x03(\v2\x0f.citypack.ModelR\x06models\x126\n" +
+	"\vsilhouettes\x18\x02 \x03(\v2\x14.citypack.SilhouetteR\vsilhouettes\x120\n" +
+	"\tcableways\x18\x03 \x03(\v2\x12.citypack.CablewayR\tcableways\"\xaf\x01\n" +
+	"\n" +
+	"Silhouette\x12\x1f\n" +
+	"\vlandmark_id\x18\x01 \x01(\tR\n" +
+	"landmarkId\x12'\n" +
+	"\x04part\x18\x02 \x01(\v2\x13.citypack.ModelPartR\x04part\x12\x16\n" +
+	"\x06massif\x18\x03 \x03(\x11R\x06massif\x12\x19\n" +
+	"\bmassif_n\x18\x04 \x01(\rR\amassifN\x12$\n" +
+	"\x0emassif_step_dm\x18\x05 \x01(\x11R\fmassifStepDm\"6\n" +
+	"\bCableway\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
+	"\bstations\x18\x02 \x03(\x11R\bstations\"\xfa\x01\n" +
 	"\x05Model\x12\x1f\n" +
 	"\vlandmark_id\x18\x01 \x01(\tR\n" +
 	"landmarkId\x12-\n" +
@@ -3279,7 +3439,7 @@ func file_citypack_proto_rawDescGZIP() []byte {
 }
 
 var file_citypack_proto_enumTypes = make([]protoimpl.EnumInfo, 9)
-var file_citypack_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
+var file_citypack_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
 var file_citypack_proto_goTypes = []any{
 	(RoadClass)(0),      // 0: citypack.RoadClass
 	(WaterClass)(0),     // 1: citypack.WaterClass
@@ -3315,10 +3475,12 @@ var file_citypack_proto_goTypes = []any{
 	(*FerryRoutes)(nil), // 31: citypack.FerryRoutes
 	(*FerryRoute)(nil),  // 32: citypack.FerryRoute
 	(*Models)(nil),      // 33: citypack.Models
-	(*Model)(nil),       // 34: citypack.Model
-	(*ModelPart)(nil),   // 35: citypack.ModelPart
-	(*BuildingRef)(nil), // 36: citypack.BuildingRef
-	(*PlanPoly)(nil),    // 37: citypack.PlanPoly
+	(*Silhouette)(nil),  // 34: citypack.Silhouette
+	(*Cableway)(nil),    // 35: citypack.Cableway
+	(*Model)(nil),       // 36: citypack.Model
+	(*ModelPart)(nil),   // 37: citypack.ModelPart
+	(*BuildingRef)(nil), // 38: citypack.BuildingRef
+	(*PlanPoly)(nil),    // 39: citypack.PlanPoly
 }
 var file_citypack_proto_depIdxs = []int32{
 	10, // 0: citypack.Manifest.bounds:type_name -> citypack.Rect
@@ -3347,16 +3509,19 @@ var file_citypack_proto_depIdxs = []int32{
 	29, // 23: citypack.TramGraph.edges:type_name -> citypack.TramEdge
 	30, // 24: citypack.TramGraph.stops:type_name -> citypack.TramStop
 	32, // 25: citypack.FerryRoutes.routes:type_name -> citypack.FerryRoute
-	34, // 26: citypack.Models.models:type_name -> citypack.Model
-	6,  // 27: citypack.Model.source:type_name -> citypack.ModelSource
-	35, // 28: citypack.Model.parts:type_name -> citypack.ModelPart
-	36, // 29: citypack.Model.replaces:type_name -> citypack.BuildingRef
-	37, // 30: citypack.Model.roof_plan:type_name -> citypack.PlanPoly
-	31, // [31:31] is the sub-list for method output_type
-	31, // [31:31] is the sub-list for method input_type
-	31, // [31:31] is the sub-list for extension type_name
-	31, // [31:31] is the sub-list for extension extendee
-	0,  // [0:31] is the sub-list for field type_name
+	36, // 26: citypack.Models.models:type_name -> citypack.Model
+	34, // 27: citypack.Models.silhouettes:type_name -> citypack.Silhouette
+	35, // 28: citypack.Models.cableways:type_name -> citypack.Cableway
+	37, // 29: citypack.Silhouette.part:type_name -> citypack.ModelPart
+	6,  // 30: citypack.Model.source:type_name -> citypack.ModelSource
+	37, // 31: citypack.Model.parts:type_name -> citypack.ModelPart
+	38, // 32: citypack.Model.replaces:type_name -> citypack.BuildingRef
+	39, // 33: citypack.Model.roof_plan:type_name -> citypack.PlanPoly
+	34, // [34:34] is the sub-list for method output_type
+	34, // [34:34] is the sub-list for method input_type
+	34, // [34:34] is the sub-list for extension type_name
+	34, // [34:34] is the sub-list for extension extendee
+	0,  // [0:34] is the sub-list for field type_name
 }
 
 func init() { file_citypack_proto_init() }
@@ -3370,7 +3535,7 @@ func file_citypack_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_citypack_proto_rawDesc), len(file_citypack_proto_rawDesc)),
 			NumEnums:      9,
-			NumMessages:   29,
+			NumMessages:   31,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

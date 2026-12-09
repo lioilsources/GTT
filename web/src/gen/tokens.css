@@ -296,6 +296,13 @@
   --color-model-night-glass: #C8D8FF;
   --color-model-night-gold: #E8C868;
   --color-model-night-slate: #34384A;
+  --color-silhouette-day-statue: #D8D5C8;
+  --color-silhouette-day-massif: #46624C;
+  --color-silhouette-night-statue: #F2ECD8;
+  --color-silhouette-night-massif: #27303C;
+  --color-cableway-cable: #3A3B42;
+  --color-cableway-cabin: #E07A5F;
+  --color-cableway-station: #EDE6D6;
   --color-model-facade-day-base: #FFFFFF;
   --color-model-facade-day-window: #4E5870;
   --color-model-facade-day-tracery: #8A93A6;

@@ -1,6 +1,6 @@
 # Modely památek
 
-**version: 9** · P2 (vzhled), data v citypacku · plán `Prompts/06-METROPOLE_LANDMARKS3D_PLAN.md` ·
+**version: 10** · P2 (vzhled), data v citypacku · plán `Prompts/06-METROPOLE_LANDMARKS3D_PLAN.md` ·
 pod-plán `plans/M7_PAMATKY.md` · parita F-085 · bez vektorů
 
 ## Účel
@@ -39,6 +39,9 @@ nemění: jen limit `models.max_full` v šikmém pohledu W (3 → 8). V9 formát
 nemění: modely kreslí i F ve 3D pohledech (za autem, kokpit; specs/camera.md v2 „Klient F (3D)“)
 stejně jako W. Části jsou seřazené podle vzdálenosti kotvy od bodu památky (první je
 nejblíž; klient staví sítě s chunkem první části). Část mostu má `source_id` = `bridge:<ID_BUD>`.
+V10 (`models_version` 3): `Models.silhouettes[]` (vzdálená silueta, socha na Corcovadu) a
+`Models.cableways[]` (lanovka jako kulisa, Cukrová homole), viz níže; `models[]` beze změny.
+Klient v9 je ignoruje (nová pole protobufu), balíček v3 tedy čte dál.
 
 ## Pravidla
 **Pata.** Terén je převýšený (`Manifest.exaggeration`), zdroj ne. Pipeline proto zvedne každý
@@ -200,6 +203,79 @@ výšky změřené na částech budov OSM v Overture (ODbL jako budovy balíčku
 - Chyby (krok selže): neznámý druh, role nebo profil, chybějící půdorys, `h` ≤ 0, `gable`/`hip`
   bez obdélníku, id `from` mimo surové vrstvy Overture, památka mimo `landmarks.yaml`.
 
+## Vzdálená silueta (v10, `silhouettes`)
+Dominanta, která má být vidět z dálky, ne zblízka: socha Krista Spasitele na Corcovadu (Rio,
+`plans/M10_RIO.md` X7: „Skutečná, ale jen v dálce“). Věrné proporce (podstavec, roucho, rozpažené
+paže, hlava), jedna barva mastku, málo trojúhelníků; žádný detail zblízka, pohlednice zůstává hora.
+Kreslí se jen v pohledech za autem a z kokpitu (oba klienti), ne shora a ne v tunelu.
+- **Obsah:** `models.yaml` u položky `silhouette: true` a `massif_r_m`; tvar jako ruční model
+  (`manual`, jedna část; v10 `bottom: true` u tvaru nad patou přidá jeho spodní plochu, ať jsou
+  paže zespodu zavřené). Pipeline ji staví stejně (svaření, triangulace, pata na terénu), ale
+  zapíše ji do `Models.silhouettes[]` (`Silhouette`: `landmark_id`, `part` = `ModelPart`, role se
+  nečtou), ne do `models[]`: žádný střešní plán, `replaces`, model zblízka ani rozpočet města.
+- **Masiv:** mřížka herních výšek terénu (dm) `massif_n × massif_n` s krokem `massif_step_dm`,
+  střed v kotvě části, řádky od jihu, ve řádku od západu; `massif_n` = 2 · round(`massif_r_m` /
+  `models.silhouette.massif_step_m`) + 1. Krajní vzorky se sníží na nejnižší výšku mřížky (sukně,
+  žádná visící hrana). Dva trojúhelníky na buňku (úhlopříčka z jihozápadu na severovýchod).
+- **Kdy:** socha vždy (v 3D pohledu, mimo tunel); masiv jen, když je auto vodorovně dál než
+  `models.silhouette.massif_min_m` od kotvy (bližší hora je v terénu chunků a vzdáleného prstence).
+- **Vtažení (obraz se nemění):** oko `E`, kotva `A` = (anchor_x, anchor_y, base_z) v m,
+  `d = |A − E|`, `r` = poloměr masivu k rohu (`√2 · (massif_n − 1) / 2 · massif_step`, 0 když se
+  masiv nekreslí), `k = min(1, draw_m / (d + r))` (`models.silhouette.draw_m`, před oblohou W (1 900 m)
+  a vzdálenou rovinou obou klientů (W 2 280 m, F 2 400 m): ani zadní okraj masivu za ni nesahá). Každý vrchol `P` sochy i masivu se kreslí v
+  `E + (P − E) · k`: stejnolehlost se středem v oku nemění průmět, jen hloubku, takže socha
+  i hora 3–5 km daleko se vejdou před vzdálenou rovinu. Výška vrcholu sochy `base_z + z`
+  (skutečné metry, bez zobrazovací škály budov), masivu přímo z mřížky.
+- **Zvětšení v dálce:** skutečná socha (38 m) je ze 3 km jen pár pixelů; dominanta je ve skutečnosti
+  vidět díky bílé barvě proti nebi. Socha se proto zvětší kolem kotvy (x, y i z, proporce stejné)
+  o `s = clamp(d / statue_scale_ref_m, 1, statue_scale_max)` (`models.silhouette`), až potom vtažení.
+  Zblízka (d ≤ ref) skutečná velikost.
+- **Barva:** socha `color.silhouette.<day|night>.statue` (v noci nasvícená), masiv
+  `color.silhouette.<day|night>.massif`; světlo po trojúhelnících jako modely. Opar místo mlhy
+  scény (ta by ji za `FOG_END` celou zakryla): `h = min(haze_max, fog(d))`, `fog` = mlha šikmého
+  pohledu (((d − 500) / 1000)², 0–1), barva = mix(osvětlená, obzor, h); masiv s `massif_haze_max`.
+  Hloubkový test i zápis jako budovy, bez zprůhlednění u auta.
+- **Rozpočet:** socha nejvýš `models.silhouette.max_tris`, masiv nejvýš 2 · (`massif_n` − 1)²
+  (validate: `massif_n` ≤ 41). Jedno vykreslení na siluetu (sloučená síť).
+- **Validate:** landmark existuje, `massif_n` liché 3–41, kotva do `max_offset_m` od bodu památky
+  (`models.yaml` `max_offset_m` u siluety bez stropu `near_m`: Cukrová homole stojí ~1 km od pohlednice u dolní stanice),
+  pata sochy na terénu (`foot_tolerance_m`).
+- **Rio:** socha na Corcovadu a Cukrová homole (malá bouda horní stanice lanovky na vrcholu, hlavně
+  masiv, aby lanovka z dálky nekončila v prázdném nebi).
+- **Viditelnost (Rio, převýšení 2):** socha stojí ~1,4 km nad mořem herně, z Copacabany a Botafoga
+  (3–4 km) 20–25° nad obzorem: v kokpitu je v záběru, v pohledu za autem (sklon ~27° dolů, na výšku
+  horní okraj ~12° nad obzorem) jen z větší dálky nebo při pohledu z kopce.
+
+## Lanovka (v10, `cableways`)
+Kulisa bez nástupu a přesunu: lanovka na Cukrovou homoli (Praia Vermelha → Morro da Urca →
+Pão de Açúcar, `plans/M10_RIO.md` X9: „Kulisa teď“). Bez kolizí, bez minimapy, jen 3D pohledy
+(za autem, kokpit; shora a v tunelu ne).
+- **Obsah:** `models.yaml` `cableways: [{id, stations: [{at: [lon, lat], h}]}]`; pipeline:
+  `Cableway` (`id`, `stations` = x, y, z po stanicích v dm, z = herní výška terénu + `h` metrů:
+  kotva lana). Úsek = dvě po sobě jdoucí stanice.
+- **Lano:** na úseku délky `L` (vodorovně, m) a parametru `u` ∈ [0, 1]: bod = lerp(stanice a, b, u),
+  `z(u) = lerp(z_a, z_b, u) − sag_frac · L · 4u(1 − u)`; dvě lana ve vzdálenosti
+  `models.cableway.gauge_m` (vlevo a vpravo od směru a → b), každé `segments` hranolů průřezu
+  `cable_m` × `cable_m` (kreslí se silnější než skutečné, ať jsou vidět z dálky).
+- **Kabinky (deterministicky v čase, stejně v obou klientech):** na úseku `i` (pořadí přes všechny
+  lanovky a jejich úseky) dvě kabinky. `run = L / speed_mps`, `w = dwell_s`, `T = 2 · (run + w)`,
+  `φ = frac(i · 0,618034) · T`, `τ = (t + φ) mod T` (t = herní čas světa v s jako lodě):
+  `τ < w` → `u = 0`; `τ < w + run` → `u = (τ − w) / run`; `τ < 2w + run` → `u = 1`; jinak
+  `u = 1 − (τ − 2w − run) / run`. Kabinka A jede po levém laně v `u`, kabinka B po pravém v
+  `1 − u` (kyvadlová lanovka: míjejí se uprostřed). Kabinka = kvádr `cabin_length_m` ×
+  `cabin_width_m` × `cabin_height_m` delší stranou podél úseku, horní stěna `hanger_m` pod lanem,
+  závěs jako tenký hranol `cable_m` k lanu.
+- **Stanice:** hranol `station_m` × `station_m` od terénu pod stanicí do kotvy lana.
+- **Zvětšení v dálce:** lano 0,6 m a kabinka 5 m jsou ze 2 km pod pixelem. Na úseku s kotvou ve
+  vzdálenosti `d` od oka se průřez lana a závěsu a rozměry kabinky násobí
+  `s = clamp(d / scale_ref_m, 1, scale_max)` (`models.cableway`); poloha na laně ani rozchod se nemění.
+- **Barvy:** `color.cableway.cable`, `cabin`, `station`; světlo po stěnách jako lodě.
+- **Výběr:** kreslí se, když je auto vodorovně do `models.cableway.view_m` od nejbližší stanice;
+  mimo mlhu scény platí opar jako u siluety (`haze_max`), takže je lanovka vidět i za koncem mlhy,
+  vtažení jako u siluety (kotva = první stanice úseku, `r` = vodorovná délka úseku).
+- **Validate:** aspoň dvě stanice, každá nad terénem, úsek delší než 50 m, lano (s průvěsem a
+  kabinkou) v celé délce nad terénem.
+
 ## Mosty (v3)
 Most je dopravní stavba, ale model je jen obraz: graf, zóny, kolize a hladina se nemění (Karlův
 most zůstává pěší zónou, auto na něj nesmí). Zdroj IPR „Mosty 3D“ (`mosty_shp`, polygonZ v
@@ -235,9 +311,14 @@ silnicí v rozsahu `bridge_below_m` … `bridge_clear_m` (zakrytí, boj o hloubk
 - Teleport: přepnutí model ↔ půdorys proběhne v dalším snímku podle nové polohy.
 
 ## Scénář
+Tabulka kabinek (v10, `run` = 100 s, `w` = 20 s, `T` = 240 s): úsek 0 (φ = 0): t = 0 → u = 0;
+t = 70 → 0,5; t = 125 → 1; t = 180 → 0,6; t = 240 → 0. Úsek 1 (φ = frac(0,618034) · 240 =
+148,328 16 s): t = 0 → u = 0,916 718 4 (τ = 148,328 16, zpáteční jízda).
 Žádné vektory (P2, vzhled bez pravidel; vektory `vectors/` jsou jen P0). Pravidla rolí a
 štíhlosti hlídají tabulkové testy `tools/citypack` (`TestSurfaceRole`, v3 `TestSurfaceRoleTowers`,
 mosty `TestBuildBridgePart`, `TestClipBridgeRoads`, v4 `TestBuildPartPartRoles`, `TestBuildPartFloatingGround`), UV a barvy testy W
 (`web/test/models.test.ts`). V5: čtečka `TestReadLOD` (výběr LOD, podhled jako střecha). V6: `TestDropPolys`, `TestUSFoot`. V7: `TestManualShapes`, `TestManualGableHip`, `TestManualHoles`,
-`TestManualErrors`, `TestRoofPlanOverlapEdge`. Ruční kontrola (`plans/verify.yaml`): u Hradu v šikmém pohledu je model,
+`TestManualErrors`, `TestRoofPlanOverlapEdge`. V10: `TestSilhouetteMassif`, `TestCablewayStations` (citypack); poloha kabinek
+`cabinU` proti tabulce níže v testech obou klientů (W `web/test/cableway.test.ts`, F
+`packages/world_engine/test/cableway_test.dart`), vtažení siluety (`k`, průmět beze změny). Ruční kontrola (`plans/verify.yaml`): u Hradu v šikmém pohledu je model,
 1 km od něj půdorys, přepnutí bez probliknutí; shora střešní plán.

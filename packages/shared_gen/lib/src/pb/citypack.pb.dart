@@ -2637,9 +2637,13 @@ class FerryRoute extends $pb.GeneratedMessage {
 class Models extends $pb.GeneratedMessage {
   factory Models({
     $core.Iterable<Model>? models,
+    $core.Iterable<Silhouette>? silhouettes,
+    $core.Iterable<Cableway>? cableways,
   }) {
     final result = Models._();
     if (models != null) result.models.addAll(models);
+    if (silhouettes != null) result.silhouettes.addAll(silhouettes);
+    if (cableways != null) result.cableways.addAll(cableways);
     return result;
   }
 
@@ -2658,6 +2662,10 @@ class Models extends $pb.GeneratedMessage {
       createEmptyInstance: Models.$_createMessage)
     ..pPM<Model>(1, _omitFieldNames ? '' : 'models',
         subBuilder: Model.$_createMessage)
+    ..pPM<Silhouette>(2, _omitFieldNames ? '' : 'silhouettes',
+        subBuilder: Silhouette.$_createMessage)
+    ..pPM<Cableway>(3, _omitFieldNames ? '' : 'cableways',
+        subBuilder: Cableway.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2682,6 +2690,177 @@ class Models extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(1)
   $pb.PbList<Model> get models => $_getList(0);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<Silhouette> get silhouettes => $_getList(1);
+
+  @$pb.TagNumber(3)
+  $pb.PbList<Cableway> get cableways => $_getList(2);
+}
+
+/// v10: a landmark seen from afar (specs/models.md "Vzdálená silueta"): one hand-built part drawn
+/// in one colour in the 3D views, and the terrain massif under it drawn when the car is far.
+class Silhouette extends $pb.GeneratedMessage {
+  factory Silhouette({
+    $core.String? landmarkId,
+    ModelPart? part,
+    $core.Iterable<$core.int>? massif,
+    $core.int? massifN,
+    $core.int? massifStepDm,
+  }) {
+    final result = Silhouette._();
+    if (landmarkId != null) result.landmarkId = landmarkId;
+    if (part != null) result.part = part;
+    if (massif != null) result.massif.addAll(massif);
+    if (massifN != null) result.massifN = massifN;
+    if (massifStepDm != null) result.massifStepDm = massifStepDm;
+    return result;
+  }
+
+  Silhouette._();
+
+  factory Silhouette.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Silhouette()..mergeFromBuffer(data, registry);
+  factory Silhouette.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Silhouette()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Silhouette',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'citypack'),
+      createEmptyInstance: Silhouette.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'landmarkId')
+    ..aOM<ModelPart>(2, _omitFieldNames ? '' : 'part',
+        subBuilder: ModelPart.$_createMessage)
+    ..p<$core.int>(3, _omitFieldNames ? '' : 'massif', $pb.PbFieldType.KS3)
+    ..aI(4, _omitFieldNames ? '' : 'massifN', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'massifStepDm',
+        fieldType: $pb.PbFieldType.OS3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Silhouette clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Silhouette copyWith(void Function(Silhouette) updates) =>
+      super.copyWith((message) => updates(message as Silhouette)) as Silhouette;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Silhouette() / Silhouette.new instead')
+  static Silhouette create() => Silhouette._();
+  static $pb.GeneratedMessage $_createMessage() => Silhouette._();
+  @$core.override
+  Silhouette createEmptyInstance() => Silhouette._();
+  @$core.pragma('dart2js:noInline')
+  static Silhouette getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Silhouette>(Silhouette.$_createMessage);
+  static Silhouette? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get landmarkId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set landmarkId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasLandmarkId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearLandmarkId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  ModelPart get part => $_getN(1);
+  @$pb.TagNumber(2)
+  set part(ModelPart value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPart() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPart() => $_clearField(2);
+  @$pb.TagNumber(2)
+  ModelPart ensurePart() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $pb.PbList<$core.int> get massif => $_getList(2);
+
+  @$pb.TagNumber(4)
+  $core.int get massifN => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set massifN($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMassifN() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMassifN() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get massifStepDm => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set massifStepDm($core.int value) => $_setSignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMassifStepDm() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMassifStepDm() => $_clearField(5);
+}
+
+/// v10: a cable car as scenery (specs/models.md "Lanovka"): one span between consecutive stations.
+class Cableway extends $pb.GeneratedMessage {
+  factory Cableway({
+    $core.String? id,
+    $core.Iterable<$core.int>? stations,
+  }) {
+    final result = Cableway._();
+    if (id != null) result.id = id;
+    if (stations != null) result.stations.addAll(stations);
+    return result;
+  }
+
+  Cableway._();
+
+  factory Cableway.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Cableway()..mergeFromBuffer(data, registry);
+  factory Cableway.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Cableway()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Cableway',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'citypack'),
+      createEmptyInstance: Cableway.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..p<$core.int>(2, _omitFieldNames ? '' : 'stations', $pb.PbFieldType.KS3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Cableway clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Cableway copyWith(void Function(Cableway) updates) =>
+      super.copyWith((message) => updates(message as Cableway)) as Cableway;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Cableway() / Cableway.new instead')
+  static Cableway create() => Cableway._();
+  static $pb.GeneratedMessage $_createMessage() => Cableway._();
+  @$core.override
+  Cableway createEmptyInstance() => Cableway._();
+  @$core.pragma('dart2js:noInline')
+  static Cableway getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Cableway>(Cableway.$_createMessage);
+  static Cableway? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<$core.int> get stations => $_getList(1);
 }
 
 class Model extends $pb.GeneratedMessage {
