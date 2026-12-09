@@ -18,6 +18,7 @@ export 'src/boost_hint.dart';
 export 'src/controls.dart';
 export 'src/drive_world.dart';
 export 'src/drivetrain.dart';
+export 'src/engine_audio.dart';
 export 'src/gps.dart';
 export 'src/hop.dart';
 export 'src/nature.dart';

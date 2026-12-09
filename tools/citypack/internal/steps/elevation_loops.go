@@ -125,3 +125,23 @@ func deckSegments(g *pb.Graph, edges []terrain.Edge, res terrain.Result, gapM, g
 	}
 	return out
 }
+
+// markSplitMicro gives the pieces of a split self-crossing edge (appended after the first
+// `orig` edges of graph.pb, each starting where its predecessor piece ends) the micro_only flag
+// of the edge they were cut from: the alleys step indexes graph.pb, before the split, and its
+// bollard lines would otherwise cross the unflagged pieces. Returns the edges marked.
+func markSplitMicro(g *pb.Graph, orig int) int {
+	n := 0
+	for j := orig; j < len(g.Edges); j++ {
+		for k := 0; k < j; k++ {
+			if g.Edges[k].To == g.Edges[j].From && g.Edges[k].MicroOnly && g.Edges[k].Name == g.Edges[j].Name {
+				if !g.Edges[j].MicroOnly {
+					g.Edges[j].MicroOnly = true
+					n++
+				}
+				break
+			}
+		}
+	}
+	return n
+}

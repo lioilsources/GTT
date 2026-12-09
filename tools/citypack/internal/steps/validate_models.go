@@ -37,7 +37,8 @@ func (e *Env) validateModels(p *PackData, fail func(string, ...any)) {
 		fail("models.pb: %v", err)
 		return
 	}
-	if p.Manifest.ModelsVersion != ModelsVersion {
+	// v10: a pack built before silhouettes and cableways (models_version 2) stays valid.
+	if v := p.Manifest.ModelsVersion; v != ModelsVersion && (v != 2 || len(ms.Silhouettes) > 0 || len(ms.Cableways) > 0) {
 		fail("manifest models_version %d, want %d", p.Manifest.ModelsVersion, ModelsVersion)
 	}
 	mt := e.C.Tuning.Models
@@ -187,6 +188,118 @@ func (e *Env) validateModels(p *PackData, fail func(string, ...any)) {
 		fail("models: %d triangles over models.city_max_tris %d", total, mt.CityMaxTris)
 	}
 	slog.Info("validate: models", "count", len(ms.Models), "tris", total, "bytes", len(raw))
+	e.validateFar(p, ms, pt, exag, fail)
+}
+
+// validateFar checks the v10 silhouettes and cableways (specs/models.md "Vzdálená silueta", "Lanovka").
+func (e *Env) validateFar(p *PackData, ms *pb.Models, pt *packTerrain, exag float64, fail func(string, ...any)) {
+	mt := e.C.Tuning.Models
+	for _, s := range ms.Silhouettes {
+		lm := -1
+		for i, l := range p.Landmarks.Items {
+			if l.Id == s.LandmarkId {
+				lm = i
+			}
+		}
+		part := s.Part
+		if lm < 0 || part == nil {
+			fail("silhouette %s: no such landmark or no part", s.LandmarkId)
+			continue
+		}
+		nv := uint32(len(part.Positions) / 3)
+		nt := len(part.Triangles) / 3
+		if len(part.Triangles)%3 != 0 || len(part.Positions)%3 != 0 || nt == 0 {
+			fail("silhouette %s: %d indices, %d coordinates", s.LandmarkId, len(part.Triangles), len(part.Positions))
+			continue
+		}
+		for _, i := range part.Triangles {
+			if i >= nv {
+				fail("silhouette %s: index %d over %d vertices", s.LandmarkId, i, nv)
+				break
+			}
+		}
+		if mt.Silhouette.MaxTris > 0 && nt > mt.Silhouette.MaxTris {
+			fail("silhouette %s: %d triangles over models.silhouette.max_tris %d", s.LandmarkId, nt, mt.Silhouette.MaxTris)
+		}
+		l := p.Landmarks.Items[lm]
+		anchor := geo.Pt{X: float64(part.AnchorX) / 10, Y: float64(part.AnchorY) / 10}
+		maxOff := mt.MaxOffsetM
+		if e.C.Models != nil {
+			// A far-only silhouette may sit on the summit above its landmark (Sugarloaf: postcard
+			// at the lower station), so models.yaml max_offset_m is not capped at near_m here.
+			if mc, ok := e.C.Models.Models[s.LandmarkId]; ok && mc.MaxOffsetM > 0 {
+				maxOff = mc.MaxOffsetM
+			}
+		}
+		if d := anchor.Dist(geo.Pt{X: float64(l.X) / 10, Y: float64(l.Y) / 10}); d > maxOff {
+			fail("silhouette %s: anchor %.0f m from the landmark point (> %.0f)", s.LandmarkId, d, maxOff)
+		}
+		n := int(s.MassifN)
+		if n != 0 && (n < 3 || n > maxMassifN || n%2 == 0 || len(s.Massif) != n*n || s.MassifStepDm <= 0) {
+			fail("silhouette %s: massif %d × %d with %d samples, step %d dm", s.LandmarkId, n, n, len(s.Massif), s.MassifStepDm)
+		}
+		if pt != nil {
+			if float, _, ok := footGap(part, pt, exag); ok && float > mt.FootTolM {
+				fail("silhouette %s: foot %.1f m above the terrain (> %.1f)", s.LandmarkId, float, mt.FootTolM)
+			}
+		}
+		slog.Info("validate: silhouette", "id", s.LandmarkId, "tris", nt, "massif_n", n)
+	}
+	cw := mt.Cableway
+	for _, c := range ms.Cableways {
+		ns := len(c.Stations) / 3
+		if len(c.Stations)%3 != 0 || ns < 2 {
+			fail("cableway %s: %d coordinates, needs at least two stations", c.Id, len(c.Stations))
+			continue
+		}
+		st := func(k int) (geo.Pt, float64) {
+			return geo.Pt{X: float64(c.Stations[3*k]) / 10, Y: float64(c.Stations[3*k+1]) / 10}, float64(c.Stations[3*k+2]) / 10
+		}
+		for k := 0; k < ns; k++ {
+			a, za := st(k)
+			if pt != nil {
+				if g, ok := pt.at(a); !ok {
+					fail("cableway %s station %d: no terrain under it", c.Id, k)
+				} else if za <= g {
+					fail("cableway %s station %d: anchor %.1f m not above the terrain %.1f m", c.Id, k, za, g)
+				}
+			}
+			if k+1 == ns {
+				break
+			}
+			b, zb := st(k + 1)
+			L := a.Dist(b)
+			if L < 50 {
+				fail("cableway %s span %d: %.0f m long (< 50)", c.Id, k, L)
+				continue
+			}
+			if pt == nil {
+				continue
+			}
+			// The cable with its sag and a hanging cabin stays above the terrain over the whole span
+			// (the first and last 5 % run into the stations).
+			worst, at := math.Inf(1), 0.0
+			for i := 1; i < 100; i++ {
+				u := float64(i) / 100
+				if u < 0.05 || u > 0.95 {
+					continue
+				}
+				q := geo.Pt{X: a.X + (b.X-a.X)*u, Y: a.Y + (b.Y-a.Y)*u}
+				g, ok := pt.at(q)
+				if !ok {
+					continue
+				}
+				z := za + (zb-za)*u - cw.SagFrac*L*4*u*(1-u) - cw.HangerM - cw.CabinHeightM
+				if z-g < worst {
+					worst, at = z-g, u
+				}
+			}
+			if worst < 0 {
+				fail("cableway %s span %d: cabin %.1f m into the terrain at u = %.2f", c.Id, k, -worst, at)
+			}
+			slog.Info("validate: cableway span", "id", c.Id, "span", k, "length_m", fmt.Sprintf("%.0f", L), "min_clearance_m", fmt.Sprintf("%.1f", worst))
+		}
+	}
 }
 
 func decodeModels(gz []byte) (*pb.Models, error) {

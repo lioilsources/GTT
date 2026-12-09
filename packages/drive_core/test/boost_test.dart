@@ -53,7 +53,7 @@ void main() {
       var o = read(c);
       expect(o.boost, isTrue);
       expect(o.brake, 0);
-      final ctr = SchemeC.wheelCentre(w, h), r = SchemeC.wheelRadius(w);
+      final ctr = SchemeC.wheelCentre(w, h), r = SchemeC.wheelRadius(w, h);
       c.down(2, (x: ctr.x, y: ctr.y - r), w, h);
       c.move(2, (x: ctr.x + r, y: ctr.y), w, h);
       o = read(c);

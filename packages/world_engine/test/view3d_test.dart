@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/citypack_pb.dart' as pb;
 import 'package:world_engine/world_engine.dart';
 
-// specs/camera.md v2 "Klient F (3D)", specs/terrain.md "Upřesnění T2": the pure part of the 3D
+// specs/camera.md v3 "Klient F (3D)", specs/terrain.md "Upřesnění T2": the pure part of the 3D
 // views of client F (poses, projection, fog, occluder test, mesh building). The GPU part needs a
 // device with Flutter GPU and is checked by running the app.
 
@@ -30,13 +30,31 @@ void main() {
     expect(zoomed.eye.z, closeTo(10 + c.heightM * 1.15, 1e-9));
   });
 
-  test('cockpit pose: eye ahead of the centre at eye height, pitched down', () {
+  test('cockpit pose: eye ahead of the centre at eye height, looking level (v3)', () {
     final c = t.camera.cockpit;
     final p = cockpitPose(0, 0, 5, 0, c);
     expect(p.eye.x, closeTo(c.forwardM, 1e-9));
     expect(p.eye.z, closeTo(5 + c.eyeHeightM, 1e-9));
-    final pitch = math.atan2(p.eye.z - p.target.z, p.target.x - p.eye.x);
-    expect(pitch * 180 / math.pi, closeTo(c.pitchDeg, 1e-6));
+    expect(p.target.z, closeTo(p.eye.z, 1e-9));
+    expect(p.target.x, greaterThan(p.eye.x + 50));
+  });
+
+  test('cockpit projection: the horizon at horizon_frac from the top, horizontal fov (v3)', () {
+    final c = t.camera.cockpit;
+    for (final (w, h) in [(400.0, 800.0), (1920.0, 1080.0)]) {
+      final p = cockpitPose(0, 0, 0, math.pi / 2, c);
+      final v = View3(p, w, h, cockpitFovDeg(c, w, h), near: c.nearM, horizontalFov: true, shift: cockpitShift(c));
+      // A far point at eye height is on the horizon.
+      final far = v.toScreen(0, 5000, p.eye.z)!;
+      expect(far.$1, closeTo(w / 2, 1e-6));
+      expect(far.$2 / h, closeTo(c.horizonFrac, 1e-6));
+      // The fov is horizontal in both orientations.
+      final fov = cockpitFovDeg(c, w, h);
+      final edge = v.toScreen(math.tan(fov * math.pi / 360) * 100, p.eye.y + 100, p.eye.z)!;
+      expect(edge.$1, closeTo(w, 1e-6));
+    }
+    expect(cockpitFovDeg(c, 400, 800), c.fovDeg);
+    expect(cockpitFovDeg(c, 800, 400), c.fovLandscapeDeg);
   });
 
   test('projection: the target is the screen centre, ahead is up, behind the eye is null', () {

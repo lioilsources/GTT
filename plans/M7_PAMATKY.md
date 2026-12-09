@@ -4,6 +4,9 @@ Plán: `Prompts/06-METROPOLE_LANDMARKS3D_PLAN.md`. Spec: `specs/models.md` v1. P
 Rozsah tohoto kola: jen `prague_castle` (areál Hradu s katedrálou sv. Víta, K4), fáze H0 → H2 ve W.
 Defaulty kap. 11: bez textur (K2), F až po vystřelení (K3, K6).
 
+**Brána K1 (Ol1n 2026-12-09):** ano, pokračovat na další 3D památky. Zaznamenáno jen rozhodnutí;
+další dávka památek je samostatný úkol (M7-H2 dál čeká jen na pohled a 60 fps na telefonu).
+
 ## H0 – ověření dat (Praha, 2026-11-27)
 
 | OVĚŘ | Zjištění |

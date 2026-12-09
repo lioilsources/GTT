@@ -4,13 +4,14 @@
 // (audio_session) mixes with other music, follows the silent switch on iOS and reports
 // interruptions (a call) and system ducking.
 import 'dart:async';
-import 'dart:io' show Platform;
 import 'dart:isolate';
 
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:radio_core/radio_core.dart';
+
+import '../audio/audio_out.dart';
 
 /// What the controller needs from an output; a fake in tests.
 abstract class RadioDevice {
@@ -53,7 +54,7 @@ class _FeedConfig {
 /// specs/diag.md v2); null while no synth runs.
 double? radioSynthLoad;
 
-const _rate = 48000;
+const _rate = audioRate;
 const _chunk = 1024;
 
 /// The radio isolate: owns the synthesiser. An int message `tune:<n>` tunes; a plain int n
@@ -165,9 +166,6 @@ class SoloudRadioDevice implements RadioDevice {
     try {
       await _session();
       final so = SoLoud.instance;
-      if (!so.isInitialized) {
-        await so.init(sampleRate: _rate, channels: Channels.stereo, lowLatency: false);
-      }
       final source = so.setBufferStream(
         maxBufferSizeDuration: const Duration(seconds: 10),
         bufferingType: BufferingType.released,
@@ -207,24 +205,8 @@ class SoloudRadioDevice implements RadioDevice {
   }
 
   Future<void> _session() async {
-    final s = await AudioSession.instance;
-    await s.configure(
-      const AudioSessionConfiguration(
-        // Ambient: mixes with other music and is muted by the silent switch (iOS).
-        avAudioSessionCategory: AVAudioSessionCategory.ambient,
-        avAudioSessionCategoryOptions: AVAudioSessionCategoryOptions.mixWithOthers,
-        avAudioSessionMode: AVAudioSessionMode.defaultMode,
-        androidAudioAttributes: AndroidAudioAttributes(
-          contentType: AndroidAudioContentType.music,
-          usage: AndroidAudioUsage.media,
-        ),
-        androidAudioFocusGainType: AndroidAudioFocusGainType.gainTransientMayDuck,
-        androidWillPauseWhenDucked: false,
-      ),
-    );
-    // iOS: activating an ambient session never stops other audio. Android: no focus request, so
-    // music of other apps keeps playing.
-    if (Platform.isIOS) await s.setActive(true);
+    // One session and one SoLoud engine with the engine sound (app/lib/audio/audio_out.dart).
+    final s = await ensureAudioOutput();
     _subs
       ..add(
         s.interruptionEventStream.listen((e) {

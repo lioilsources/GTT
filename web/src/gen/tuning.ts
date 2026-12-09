@@ -891,10 +891,13 @@ export class TuningCamera {
   /** specs/camera.md: the top-down view, this many times wider (both clients) */
   readonly high: TuningCameraHigh;
   /**
-   * specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
-   * of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
+   * specs/camera.md v3: first person from the driver's seat: eye over the ride surface and ahead of the
+   * car's centre, level; the horizon at this fraction of the screen height from the top (off-axis);
+   * horizontal fov in portrait and in landscape; near plane; detail drawn this far.
    */
   readonly cockpit: TuningCameraCockpit;
+  /** specs/camera.md v3: 3D views draw no trunk this close to the eye */
+  treeClearM: number;
 
   constructor(r: R) {
     this.headingFollowRate = r.d('heading_follow_rate');
@@ -903,6 +906,7 @@ export class TuningCamera {
     this.chase = new TuningCameraChase(r.sub('chase'));
     this.high = new TuningCameraHigh(r.sub('high'));
     this.cockpit = new TuningCameraCockpit(r.sub('cockpit'));
+    this.treeClearM = r.d('tree_clear_m');
   }
 
   toJson(): Record<string, unknown> {
@@ -913,6 +917,7 @@ export class TuningCamera {
       chase: this.chase.toJson(),
       high: this.high.toJson(),
       cockpit: this.cockpit.toJson(),
+      tree_clear_m: this.treeClearM,
     };
   }
 }
@@ -1014,22 +1019,25 @@ export class TuningCameraHigh {
 }
 
 /**
- * specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
- * of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
+ * specs/camera.md v3: first person from the driver's seat: eye over the ride surface and ahead of the
+ * car's centre, level; the horizon at this fraction of the screen height from the top (off-axis);
+ * horizontal fov in portrait and in landscape; near plane; detail drawn this far.
  */
 export class TuningCameraCockpit {
   eyeHeightM: number;
   forwardM: number;
-  pitchDeg: number;
+  horizonFrac: number;
   fovDeg: number;
+  fovLandscapeDeg: number;
   nearM: number;
   nearWorldM: number;
 
   constructor(r: R) {
     this.eyeHeightM = r.d('eye_height_m');
     this.forwardM = r.d('forward_m');
-    this.pitchDeg = r.d('pitch_deg');
+    this.horizonFrac = r.d('horizon_frac');
     this.fovDeg = r.d('fov_deg');
+    this.fovLandscapeDeg = r.d('fov_landscape_deg');
     this.nearM = r.d('near_m');
     this.nearWorldM = r.d('near_world_m');
   }
@@ -1038,8 +1046,9 @@ export class TuningCameraCockpit {
     return {
       eye_height_m: this.eyeHeightM,
       forward_m: this.forwardM,
-      pitch_deg: this.pitchDeg,
+      horizon_frac: this.horizonFrac,
       fov_deg: this.fovDeg,
+      fov_landscape_deg: this.fovLandscapeDeg,
       near_m: this.nearM,
       near_world_m: this.nearWorldM,
     };
@@ -1052,10 +1061,12 @@ export class TuningCameraCockpit {
         return this.eyeHeightM;
       case 'forward_m':
         return this.forwardM;
-      case 'pitch_deg':
-        return this.pitchDeg;
+      case 'horizon_frac':
+        return this.horizonFrac;
       case 'fov_deg':
         return this.fovDeg;
+      case 'fov_landscape_deg':
+        return this.fovLandscapeDeg;
       case 'near_m':
         return this.nearM;
       case 'near_world_m':
@@ -1065,7 +1076,7 @@ export class TuningCameraCockpit {
     }
   }
 
-  static readonly keys = ['eye_height_m', 'forward_m', 'pitch_deg', 'fov_deg', 'near_m', 'near_world_m'] as const;
+  static readonly keys = ['eye_height_m', 'forward_m', 'horizon_frac', 'fov_deg', 'fov_landscape_deg', 'near_m', 'near_world_m'] as const;
 }
 
 /** Tyre model and car handling (METROPOLE_PLAN 7.2). Per-car values live in content/cars/. */
@@ -7561,6 +7572,8 @@ export class TuningNature {
   readonly wood: TuningNatureWood;
   shoreBandM: number;
   trunkRadiusM: number;
+  /** specs/camera.md v3: trunk posts of the 3D views (drawing only) */
+  trunkDrawRadiusM: number;
   readonly grip: TuningNatureGrip;
   readonly crownFade: TuningNatureCrownFade;
   readonly waterFall: TuningNatureWaterFall;
@@ -7576,6 +7589,7 @@ export class TuningNature {
     this.wood = new TuningNatureWood(r.sub('wood'));
     this.shoreBandM = r.d('shore_band_m');
     this.trunkRadiusM = r.d('trunk_radius_m');
+    this.trunkDrawRadiusM = r.d('trunk_draw_radius_m');
     this.grip = new TuningNatureGrip(r.sub('grip'));
     this.crownFade = new TuningNatureCrownFade(r.sub('crown_fade'));
     this.waterFall = new TuningNatureWaterFall(r.sub('water_fall'));
@@ -7591,6 +7605,7 @@ export class TuningNature {
       wood: this.wood.toJson(),
       shore_band_m: this.shoreBandM,
       trunk_radius_m: this.trunkRadiusM,
+      trunk_draw_radius_m: this.trunkDrawRadiusM,
       grip: this.grip.toJson(),
       crown_fade: this.crownFade.toJson(),
       water_fall: this.waterFall.toJson(),
@@ -8249,6 +8264,10 @@ export class TuningModels {
   groundFloatM: number;
   /** citypack (v4): models.yaml `parts` also take faces of other groups inside the picked box + this */
   partBoxSlackM: number;
+  /** v10: far-only landmark silhouette (Corcovado statue) in the 3D views of both clients. */
+  readonly silhouette: TuningModelsSilhouette;
+  /** v10: cable car as scenery (Sugarloaf), 3D views only, no boarding. */
+  readonly cableway: TuningModelsCableway;
 
   constructor(r: R) {
     this.enabled = r.b('enabled');
@@ -8278,6 +8297,8 @@ export class TuningModels {
     this.bridgeBelowM = r.d('bridge_below_m');
     this.groundFloatM = r.d('ground_float_m');
     this.partBoxSlackM = r.d('part_box_slack_m');
+    this.silhouette = new TuningModelsSilhouette(r.sub('silhouette'));
+    this.cableway = new TuningModelsCableway(r.sub('cableway'));
   }
 
   toJson(): Record<string, unknown> {
@@ -8309,6 +8330,119 @@ export class TuningModels {
       bridge_below_m: this.bridgeBelowM,
       ground_float_m: this.groundFloatM,
       part_box_slack_m: this.partBoxSlackM,
+      silhouette: this.silhouette.toJson(),
+      cableway: this.cableway.toJson(),
+    };
+  }
+}
+
+/** v10: far-only landmark silhouette (Corcovado statue) in the 3D views of both clients. */
+export class TuningModelsSilhouette {
+  /** k = min(1, draw_m / (d + r)): nothing past this from the eye (W sky dome 1900 m) */
+  drawM: number;
+  /** the terrain massif under it only when the car is farther than this (the far ring ends here) */
+  massifMinM: number;
+  /** citypack: massif grid step */
+  massifStepM: number;
+  /** statue: at most this much horizon colour mixed in (instead of the scene fog) */
+  hazeMax: number;
+  /** massif: the same */
+  massifHazeMax: number;
+  /** validate: statue triangles */
+  maxTris: number;
+  /** far statue scaled up by clamp(d / this, 1, statue_scale_max) about its anchor */
+  statueScaleRefM: number;
+  /** (38 m real; ~150 m drawn from Copacabana, a dominant like the floodlit original) */
+  statueScaleMax: number;
+
+  constructor(r: R) {
+    this.drawM = r.d('draw_m');
+    this.massifMinM = r.d('massif_min_m');
+    this.massifStepM = r.d('massif_step_m');
+    this.hazeMax = r.d('haze_max');
+    this.massifHazeMax = r.d('massif_haze_max');
+    this.maxTris = r.i('max_tris');
+    this.statueScaleRefM = r.d('statue_scale_ref_m');
+    this.statueScaleMax = r.d('statue_scale_max');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      draw_m: this.drawM,
+      massif_min_m: this.massifMinM,
+      massif_step_m: this.massifStepM,
+      haze_max: this.hazeMax,
+      massif_haze_max: this.massifHazeMax,
+      max_tris: this.maxTris,
+      statue_scale_ref_m: this.statueScaleRefM,
+      statue_scale_max: this.statueScaleMax,
+    };
+  }
+}
+
+/** v10: cable car as scenery (Sugarloaf), 3D views only, no boarding. */
+export class TuningModelsCableway {
+  /** between the two cables (one cabin each) */
+  gaugeM: number;
+  /** cable sag at mid-span / horizontal span length */
+  sagFrac: number;
+  /** drawn cable thickness (thicker than real, visible from afar) */
+  cableM: number;
+  /** cable prisms per span */
+  segments: number;
+  /** cabin speed along the horizontal span */
+  speedMps: number;
+  /** at each station */
+  dwellS: number;
+  cabinLengthM: number;
+  cabinWidthM: number;
+  cabinHeightM: number;
+  /** cabin roof this far below the cable */
+  hangerM: number;
+  /** station block side */
+  stationM: number;
+  /** drawn while the car is this close to a station */
+  viewM: number;
+  /** cable section, hanger and cabin scaled by clamp(d / this, 1, scale_max) far away */
+  scaleRefM: number;
+  scaleMax: number;
+  hazeMax: number;
+
+  constructor(r: R) {
+    this.gaugeM = r.d('gauge_m');
+    this.sagFrac = r.d('sag_frac');
+    this.cableM = r.d('cable_m');
+    this.segments = r.i('segments');
+    this.speedMps = r.d('speed_mps');
+    this.dwellS = r.d('dwell_s');
+    this.cabinLengthM = r.d('cabin_length_m');
+    this.cabinWidthM = r.d('cabin_width_m');
+    this.cabinHeightM = r.d('cabin_height_m');
+    this.hangerM = r.d('hanger_m');
+    this.stationM = r.d('station_m');
+    this.viewM = r.d('view_m');
+    this.scaleRefM = r.d('scale_ref_m');
+    this.scaleMax = r.d('scale_max');
+    this.hazeMax = r.d('haze_max');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      gauge_m: this.gaugeM,
+      sag_frac: this.sagFrac,
+      cable_m: this.cableM,
+      segments: this.segments,
+      speed_mps: this.speedMps,
+      dwell_s: this.dwellS,
+      cabin_length_m: this.cabinLengthM,
+      cabin_width_m: this.cabinWidthM,
+      cabin_height_m: this.cabinHeightM,
+      hanger_m: this.hangerM,
+      station_m: this.stationM,
+      view_m: this.viewM,
+      scale_ref_m: this.scaleRefM,
+      scale_max: this.scaleMax,
+      haze_max: this.hazeMax,
     };
   }
 }

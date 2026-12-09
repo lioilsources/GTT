@@ -251,6 +251,13 @@ abstract final class Tokens {
   static const int colorModelNightGlass = 0xFFC8D8FF;
   static const int colorModelNightGold = 0xFFE8C868;
   static const int colorModelNightSlate = 0xFF34384A;
+  static const int colorSilhouetteDayStatue = 0xFFD8D5C8;
+  static const int colorSilhouetteDayMassif = 0xFF46624C;
+  static const int colorSilhouetteNightStatue = 0xFFF2ECD8;
+  static const int colorSilhouetteNightMassif = 0xFF27303C;
+  static const int colorCablewayCable = 0xFF3A3B42;
+  static const int colorCablewayCabin = 0xFFE07A5F;
+  static const int colorCablewayStation = 0xFFEDE6D6;
   static const int colorModelFacadeDayBase = 0xFFFFFFFF;
   static const int colorModelFacadeDayWindow = 0xFF4E5870;
   static const int colorModelFacadeDayTracery = 0xFF8A93A6;

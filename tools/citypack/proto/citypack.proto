@@ -311,6 +311,24 @@ message FerryRoute {
 // applies the building display height); z is never exaggerated inside a part.
 message Models {
   repeated Model models = 1;
+  repeated Silhouette silhouettes = 2;  // v10 (models_version 3): far-only landmark silhouettes
+  repeated Cableway cableways = 3;      // v10 (models_version 3): cable cars as scenery
+}
+
+// v10: a landmark seen from afar (specs/models.md "Vzdálená silueta"): one hand-built part drawn
+// in one colour in the 3D views, and the terrain massif under it drawn when the car is far.
+message Silhouette {
+  string landmark_id = 1;
+  ModelPart part = 2;              // anchor, base_z_dm, positions, triangles (roles unused)
+  repeated sint32 massif = 3;      // massif_n × massif_n game heights (dm), rows from the south, west to east
+  uint32 massif_n = 4;             // odd; centre sample at the part's anchor
+  sint32 massif_step_dm = 5;
+}
+
+// v10: a cable car as scenery (specs/models.md "Lanovka"): one span between consecutive stations.
+message Cableway {
+  string id = 1;
+  repeated sint32 stations = 2;    // x, y, z per station: dm, z = game height of the cable anchor
 }
 
 enum ModelSource {

@@ -69,16 +69,22 @@ Pose3 chasePose(
   return Pose3(P3(ex, ey, ez), P3(x + dx * c.lookAheadM, y + dy * c.lookAheadM, zRef));
 }
 
-/// Cockpit (specs/camera.md): the eye `forward_m` ahead of the car's centre along [heading],
-/// `eye_height_m` over [zCar] (ride surface with jump and hop), looking along [heading]
-/// `pitch_deg` down.
+/// Cockpit (specs/camera.md v3): the eye `forward_m` ahead of the car's centre along [heading],
+/// `eye_height_m` over [zCar] (ride surface with jump and hop), looking level along [heading]; the
+/// horizon is placed by the off-axis [cockpitShift], not by a pitch.
 Pose3 cockpitPose(double x, double y, double zCar, double heading, TuningCameraCockpit c) {
   final dx = math.cos(heading), dy = math.sin(heading);
   final eye = P3(x + dx * c.forwardM, y + dy * c.forwardM, zCar + c.eyeHeightM);
-  final pitch = c.pitchDeg * math.pi / 180;
-  final k = math.cos(pitch) * 100;
-  return Pose3(eye, P3(eye.x + dx * k, eye.y + dy * k, eye.z - math.sin(pitch) * 100));
+  return Pose3(eye, P3(eye.x + dx * 100, eye.y + dy * 100, eye.z));
 }
+
+/// Cockpit fov (degrees, specs/camera.md v3): horizontal, `fov_deg` in portrait, `fov_landscape_deg`
+/// in landscape.
+double cockpitFovDeg(TuningCameraCockpit c, double w, double h) => w <= h ? c.fovDeg : c.fovLandscapeDeg;
+
+/// Off-axis shift of the cockpit projection (clip y per unit of view depth): the level horizon lands
+/// at `horizon_frac` of the screen height from the top.
+double cockpitShift(TuningCameraCockpit c) => 1 - 2 * c.horizonFrac;
 
 /// Occluder test of the fade: [p] is nearer the camera than the car, at most [fadeRadiusM] from
 /// the eye–car segment and above half the car ([car] is 1 m over its base).
@@ -95,7 +101,18 @@ bool occludes(P3 eye, P3 car, P3 p) {
 /// A perspective view of one frame: [m] is the column-major view-projection matrix with clip z in
 /// 0..1 (Metal / Vulkan), screen in logical pixels of [width] × [height].
 class View3 {
-  View3(this.pose, this.width, this.height, double fovDeg, {this.near = chaseNearPlaneM, this.far = 2400}) {
+  /// [fovDeg] holds for the shorter screen side, or horizontally with [horizontalFov] (cockpit);
+  /// [shift] moves the view axis off the screen centre vertically (clip units, + = up).
+  View3(
+    this.pose,
+    this.width,
+    this.height,
+    double fovDeg, {
+    this.near = chaseNearPlaneM,
+    this.far = 2400,
+    bool horizontalFov = false,
+    double shift = 0,
+  }) {
     final e = pose.eye, t = pose.target;
     // View: right-handed look-at with z up.
     var fx = t.x - e.x, fy = t.y - e.y, fz = t.z - e.z;
@@ -118,11 +135,11 @@ class View3 {
     forwardX = fx;
     forwardY = fy;
     forwardZ = fz;
-    // fov holds for the shorter screen side.
+    // fov holds for the shorter screen side (or horizontally).
     final f = 1 / math.tan(fovDeg * math.pi / 360);
     final aspect = width / height;
     final double xs, ys;
-    if (width <= height) {
+    if (horizontalFov || width <= height) {
       xs = f;
       ys = f * aspect;
     } else {
@@ -139,10 +156,11 @@ class View3 {
     m[4] = xs * sy;
     m[8] = xs * sz;
     m[12] = xs * sd;
-    m[1] = ys * ux;
-    m[5] = ys * uy;
-    m[9] = ys * uz;
-    m[13] = ys * ud;
+    // Off-axis: y' gains shift · w (w = f·d below).
+    m[1] = ys * ux + shift * fx;
+    m[5] = ys * uy + shift * fy;
+    m[9] = ys * uz + shift * fz;
+    m[13] = ys * ud + shift * fd;
     m[3] = fx;
     m[7] = fy;
     m[11] = fz;

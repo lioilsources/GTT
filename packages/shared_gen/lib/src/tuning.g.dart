@@ -909,7 +909,8 @@ class TuningCamera {
         topdown = TuningCameraTopdown._(r.sub('topdown')),
         chase = TuningCameraChase._(r.sub('chase')),
         high = TuningCameraHigh._(r.sub('high')),
-        cockpit = TuningCameraCockpit._(r.sub('cockpit'));
+        cockpit = TuningCameraCockpit._(r.sub('cockpit')),
+        treeClearM = r.d('tree_clear_m');
 
   /// 1/s, exponential smoothing of the map rotation
   double headingFollowRate;
@@ -926,9 +927,13 @@ class TuningCamera {
   /// specs/camera.md: the top-down view, this many times wider (both clients)
   final TuningCameraHigh high;
 
-  /// specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
-  /// of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
+  /// specs/camera.md v3: first person from the driver's seat: eye over the ride surface and ahead of the
+  /// car's centre, level; the horizon at this fraction of the screen height from the top (off-axis);
+  /// horizontal fov in portrait and in landscape; near plane; detail drawn this far.
   final TuningCameraCockpit cockpit;
+
+  /// specs/camera.md v3: 3D views draw no trunk this close to the eye
+  double treeClearM;
 
   Map<String, Object> toJson() => {
         'heading_follow_rate': headingFollowRate,
@@ -937,6 +942,7 @@ class TuningCamera {
         'chase': chase.toJson(),
         'high': high.toJson(),
         'cockpit': cockpit.toJson(),
+        'tree_clear_m': treeClearM,
       };
 }
 
@@ -1015,14 +1021,16 @@ class TuningCameraHigh {
   static const keys = ['view_scale'];
 }
 
-/// specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
-/// of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
+/// specs/camera.md v3: first person from the driver's seat: eye over the ride surface and ahead of the
+/// car's centre, level; the horizon at this fraction of the screen height from the top (off-axis);
+/// horizontal fov in portrait and in landscape; near plane; detail drawn this far.
 class TuningCameraCockpit {
   TuningCameraCockpit._(_R r)
       : eyeHeightM = r.d('eye_height_m'),
         forwardM = r.d('forward_m'),
-        pitchDeg = r.d('pitch_deg'),
+        horizonFrac = r.d('horizon_frac'),
         fovDeg = r.d('fov_deg'),
+        fovLandscapeDeg = r.d('fov_landscape_deg'),
         nearM = r.d('near_m'),
         nearWorldM = r.d('near_world_m');
 
@@ -1030,9 +1038,11 @@ class TuningCameraCockpit {
 
   double forwardM;
 
-  double pitchDeg;
+  double horizonFrac;
 
   double fovDeg;
+
+  double fovLandscapeDeg;
 
   double nearM;
 
@@ -1041,8 +1051,9 @@ class TuningCameraCockpit {
   Map<String, Object> toJson() => {
         'eye_height_m': eyeHeightM,
         'forward_m': forwardM,
-        'pitch_deg': pitchDeg,
+        'horizon_frac': horizonFrac,
         'fov_deg': fovDeg,
+        'fov_landscape_deg': fovLandscapeDeg,
         'near_m': nearM,
         'near_world_m': nearWorldM,
       };
@@ -1051,14 +1062,15 @@ class TuningCameraCockpit {
   double? operator [](String key) => switch (key) {
         'eye_height_m' => eyeHeightM,
         'forward_m' => forwardM,
-        'pitch_deg' => pitchDeg,
+        'horizon_frac' => horizonFrac,
         'fov_deg' => fovDeg,
+        'fov_landscape_deg' => fovLandscapeDeg,
         'near_m' => nearM,
         'near_world_m' => nearWorldM,
         _ => null,
       };
 
-  static const keys = ['eye_height_m', 'forward_m', 'pitch_deg', 'fov_deg', 'near_m', 'near_world_m'];
+  static const keys = ['eye_height_m', 'forward_m', 'horizon_frac', 'fov_deg', 'fov_landscape_deg', 'near_m', 'near_world_m'];
 }
 
 /// Tyre model and car handling (METROPOLE_PLAN 7.2). Per-car values live in content/cars/.
@@ -8245,6 +8257,7 @@ class TuningNature {
         wood = TuningNatureWood._(r.sub('wood')),
         shoreBandM = r.d('shore_band_m'),
         trunkRadiusM = r.d('trunk_radius_m'),
+        trunkDrawRadiusM = r.d('trunk_draw_radius_m'),
         grip = TuningNatureGrip._(r.sub('grip')),
         crownFade = TuningNatureCrownFade._(r.sub('crown_fade')),
         waterFall = TuningNatureWaterFall._(r.sub('water_fall')),
@@ -8265,6 +8278,9 @@ class TuningNature {
 
   double trunkRadiusM;
 
+  /// specs/camera.md v3: trunk posts of the 3D views (drawing only)
+  double trunkDrawRadiusM;
+
   final TuningNatureGrip grip;
 
   final TuningNatureCrownFade crownFade;
@@ -8284,6 +8300,7 @@ class TuningNature {
         'wood': wood.toJson(),
         'shore_band_m': shoreBandM,
         'trunk_radius_m': trunkRadiusM,
+        'trunk_draw_radius_m': trunkDrawRadiusM,
         'grip': grip.toJson(),
         'crown_fade': crownFade.toJson(),
         'water_fall': waterFall.toJson(),
@@ -8859,7 +8876,9 @@ class TuningModels {
         bridgeClearM = r.d('bridge_clear_m'),
         bridgeBelowM = r.d('bridge_below_m'),
         groundFloatM = r.d('ground_float_m'),
-        partBoxSlackM = r.d('part_box_slack_m');
+        partBoxSlackM = r.d('part_box_slack_m'),
+        silhouette = TuningModelsSilhouette._(r.sub('silhouette')),
+        cableway = TuningModelsCableway._(r.sub('cableway'));
 
   bool enabled;
 
@@ -8938,6 +8957,12 @@ class TuningModels {
   /// citypack (v4): models.yaml `parts` also take faces of other groups inside the picked box + this
   double partBoxSlackM;
 
+  /// v10: far-only landmark silhouette (Corcovado statue) in the 3D views of both clients.
+  final TuningModelsSilhouette silhouette;
+
+  /// v10: cable car as scenery (Sugarloaf), 3D views only, no boarding.
+  final TuningModelsCableway cableway;
+
   Map<String, Object> toJson() => {
         'enabled': enabled,
         'max_tris': maxTris,
@@ -8966,6 +8991,134 @@ class TuningModels {
         'bridge_below_m': bridgeBelowM,
         'ground_float_m': groundFloatM,
         'part_box_slack_m': partBoxSlackM,
+        'silhouette': silhouette.toJson(),
+        'cableway': cableway.toJson(),
+      };
+}
+
+/// v10: far-only landmark silhouette (Corcovado statue) in the 3D views of both clients.
+class TuningModelsSilhouette {
+  TuningModelsSilhouette._(_R r)
+      : drawM = r.d('draw_m'),
+        massifMinM = r.d('massif_min_m'),
+        massifStepM = r.d('massif_step_m'),
+        hazeMax = r.d('haze_max'),
+        massifHazeMax = r.d('massif_haze_max'),
+        maxTris = r.i('max_tris'),
+        statueScaleRefM = r.d('statue_scale_ref_m'),
+        statueScaleMax = r.d('statue_scale_max');
+
+  /// k = min(1, draw_m / (d + r)): nothing past this from the eye (W sky dome 1900 m)
+  double drawM;
+
+  /// the terrain massif under it only when the car is farther than this (the far ring ends here)
+  double massifMinM;
+
+  /// citypack: massif grid step
+  double massifStepM;
+
+  /// statue: at most this much horizon colour mixed in (instead of the scene fog)
+  double hazeMax;
+
+  /// massif: the same
+  double massifHazeMax;
+
+  /// validate: statue triangles
+  int maxTris;
+
+  /// far statue scaled up by clamp(d / this, 1, statue_scale_max) about its anchor
+  double statueScaleRefM;
+
+  /// (38 m real; ~150 m drawn from Copacabana, a dominant like the floodlit original)
+  double statueScaleMax;
+
+  Map<String, Object> toJson() => {
+        'draw_m': drawM,
+        'massif_min_m': massifMinM,
+        'massif_step_m': massifStepM,
+        'haze_max': hazeMax,
+        'massif_haze_max': massifHazeMax,
+        'max_tris': maxTris,
+        'statue_scale_ref_m': statueScaleRefM,
+        'statue_scale_max': statueScaleMax,
+      };
+}
+
+/// v10: cable car as scenery (Sugarloaf), 3D views only, no boarding.
+class TuningModelsCableway {
+  TuningModelsCableway._(_R r)
+      : gaugeM = r.d('gauge_m'),
+        sagFrac = r.d('sag_frac'),
+        cableM = r.d('cable_m'),
+        segments = r.i('segments'),
+        speedMps = r.d('speed_mps'),
+        dwellS = r.d('dwell_s'),
+        cabinLengthM = r.d('cabin_length_m'),
+        cabinWidthM = r.d('cabin_width_m'),
+        cabinHeightM = r.d('cabin_height_m'),
+        hangerM = r.d('hanger_m'),
+        stationM = r.d('station_m'),
+        viewM = r.d('view_m'),
+        scaleRefM = r.d('scale_ref_m'),
+        scaleMax = r.d('scale_max'),
+        hazeMax = r.d('haze_max');
+
+  /// between the two cables (one cabin each)
+  double gaugeM;
+
+  /// cable sag at mid-span / horizontal span length
+  double sagFrac;
+
+  /// drawn cable thickness (thicker than real, visible from afar)
+  double cableM;
+
+  /// cable prisms per span
+  int segments;
+
+  /// cabin speed along the horizontal span
+  double speedMps;
+
+  /// at each station
+  double dwellS;
+
+  double cabinLengthM;
+
+  double cabinWidthM;
+
+  double cabinHeightM;
+
+  /// cabin roof this far below the cable
+  double hangerM;
+
+  /// station block side
+  double stationM;
+
+  /// drawn while the car is this close to a station
+  double viewM;
+
+  /// cable section, hanger and cabin scaled by clamp(d / this, 1, scale_max) far away
+  double scaleRefM;
+
+  double scaleMax;
+
+  double hazeMax;
+
+  Map<String, Object> toJson() => {
+        'gauge_m': gaugeM,
+        'sag_frac': sagFrac,
+        'cable_m': cableM,
+        'segments': segments,
+        'speed_mps': speedMps,
+        'dwell_s': dwellS,
+        'cabin_length_m': cabinLengthM,
+        'cabin_width_m': cabinWidthM,
+        'cabin_height_m': cabinHeightM,
+        'hanger_m': hangerM,
+        'station_m': stationM,
+        'view_m': viewM,
+        'scale_ref_m': scaleRefM,
+        'scale_max': scaleMax,
+        'haze_max': hazeMax,
       };
 }
 

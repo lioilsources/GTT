@@ -28,6 +28,7 @@ import '../phone/map_nature.dart';
 import '../ui/passport.dart' show passportCityOf;
 import '../diag/error_log.dart';
 import '../diag/frame_profile.dart';
+import '../audio/engine_audio.dart' show EngineAudioFrame;
 import '../diag/perf_switches.dart';
 import 'camera_view.dart';
 import 'pause.dart';
@@ -327,6 +328,9 @@ class MetropoleGame extends Game {
   /// Feature hooks (the phone, specs/phone.md): per-frame update with the real dt (read [worldPaused]
   /// for world clocks), drawing in world metres on layer 0 and on top of the screen.
   void Function(double dt)? afterUpdate;
+
+  /// Engine and tyre sound (specs/audio.md): once per frame after the drive, also while paused.
+  void Function(EngineAudioFrame f)? audioHook;
   void Function(ui.Canvas canvas)? paintWorld;
   void Function(ui.Canvas canvas, ui.Size size)? paintScreen;
 
@@ -607,8 +611,16 @@ class MetropoleGame extends Game {
     _size = ui.Size(size.x, size.y);
   }
 
+  /// Keyboard devices (specs/controls.md v4: desktop platforms) draw the touch pads only after the
+  /// first touch; phones and tablets draw them from the start.
+  bool touchSeen = !const {TargetPlatform.macOS, TargetPlatform.windows, TargetPlatform.linux}.contains(defaultTargetPlatform);
+
   // Pointer events arrive from a Listener wrapping the GameWidget.
-  void pointerDown(int id, ui.Offset p) => scheme.down(id, (x: p.dx, y: p.dy), _size.width, _size.height);
+  void pointerDown(int id, ui.Offset p, {ui.PointerDeviceKind kind = ui.PointerDeviceKind.touch}) {
+    if (kind == ui.PointerDeviceKind.touch) touchSeen = true;
+    scheme.down(id, (x: p.dx, y: p.dy), _size.width, _size.height);
+  }
+
   void pointerMove(int id, ui.Offset p) => scheme.move(id, (x: p.dx, y: p.dy), _size.width, _size.height);
   void pointerUp(int id) => scheme.up(id);
 
@@ -698,6 +710,27 @@ class MetropoleGame extends Game {
       if (fleet.tickTest(stepDt)) testDriveOverS = tuning.nav.toastS;
     }
     if (testDriveOverS > 0) testDriveOverS -= dt;
+    if (audioHook case final hook?) {
+      final c = drive.car;
+      hook(
+        EngineAudioFrame(
+          carId: c.spec.id,
+          carClass: c.spec.class_,
+          topSpeed: c.spec.topSpeed,
+          steps: pause ? 0 : drive.stats.steps,
+          paused: pause,
+          action: audioAction(
+            forwardSpeed: c.forwardSpeed,
+            accel: c.accel,
+            power: c.spec.power * c.powerScale,
+            fullThrottle: input.boost || input.throttle > 0,
+            rearSlip: c.rearSlip,
+            braking: c.braking,
+            surface: c.layer == 0 ? drive.surface.name : 'asphalt',
+          ),
+        ),
+      );
+    }
     t = pf.lap(FrameSection.police, t);
     // Spolu measures its own part (coop); the rest of the hooks is "hooks".
     final coop0 = pf.cur(FrameSection.coop);
@@ -1011,7 +1044,7 @@ class MetropoleGame extends Game {
     _streetLabels(canvas);
     paintScreen?.call(canvas, _size);
     _pedBubbles.paint(canvas, _size, peds, camera, tuning);
-    paintControls(canvas, _size, scheme, _boostLabel, _handLabel);
+    if (touchSeen) paintControls(canvas, _size, scheme, _boostLabel, _handLabel);
   }
 
   /// Lift and roll of the car while it hops (specs/hop.md "Kreslení"), null on the ground.

@@ -5,9 +5,10 @@
 # (building_part: footprints, heights, min heights, ODbL, NOTICE): the aqueduct's 43 lower and
 # 43 upper piers, the band between them and the water channel on top; the theatre's hall, stage
 # tower, dome and crown. The Metropolitan Cathedral, Candelária, the Glória church and the
-# Copacabana Fort are drawn after public dimensions on their Overture footprints. No statue model
-# (plan X7), no third-party 3-D models, no signs, letters or emblems (R10). Generator: measured
-# with DuckDB on the raw layers.
+# Copacabana Fort are drawn after public dimensions on their Overture footprints. The Christ the
+# Redeemer statue on the Corcovado is a far-only silhouette (v10, plan X7 changed 2026-12-09:
+# "Skutečná, ale jen v dálce"), the Sugarloaf cable car scenery (v10, X9). No third-party 3-D
+# models, no signs, letters or emblems (R10). Generator: measured with DuckDB on the raw layers.
 #
 # Colours (design/tokens.json color.city.rio.model<Role>, by day): wall = white lime plaster and
 # concrete, stone = pale lioz limestone, copper = green dome patina, gold = gilded crowns,
@@ -186,3 +187,51 @@ models:
             - {kind: prism, from: a8a9d431-354c-4fdc-b64c-516bec915a67, simplify: 0.5, h: 7.0, walls: wall, roof: stone}
             - {kind: lathe, at: [30.0, -6.0], sides: 16, r: 6.0, z: 7.0, h: 3.0, profile: dome, roof: slate}
             - {kind: lathe, at: [16.0, -14.0], sides: 12, r: 4.5, z: 7.0, h: 2.5, profile: dome, roof: slate}
+  corcovado_summit:
+    # Christ the Redeemer (1931) as a far-only silhouette (specs/models.md v10 "Vzdálená silueta"):
+    # public dimensions only, 8 m pedestal, 30 m statue, arms 28 m tip to tip at three quarters of
+    # its height, the robe narrowing to the shoulders, sleeves draping under the forearms, head.
+    # One soapstone colour, low detail; the arms face the city (front to the east-south-east).
+    # The massif is the pack terrain within massif_r_m, drawn when the car is far.
+    silhouette: true
+    massif_r_m: 1200
+    max_tris: 400
+    manual:
+      # On the summit of the pack terrain (AWS Terrain Tiles put the top ~130 m west of the
+      # statue's real point, -43.2105; on the real point it would stand 165 game metres down the slope).
+      origin: [-43.21240, -22.95210]
+      rot: 75
+      parts:
+        - id: christ_the_redeemer
+          shapes:
+            - {kind: prism, size: [9.5, 9.5], h: 8.0}
+            - {kind: prism, size: [5.6, 3.8], z: 8.0, h: 22.0, top: 0.82}
+            - {kind: prism, size: [12.0, 2.6], z: 25.0, h: 4.0, top: 1.0, bottom: true}
+            - {kind: prism, size: [28.0, 2.0], z: 29.0, h: 2.0, bottom: true}
+            - {kind: prism, size: [5.0, 3.2], z: 30.0, h: 2.0, top: 0.7}
+            - {kind: prism, sides: 8, r: 0.9, z: 32.0, h: 1.2}
+            - {kind: lathe, sides: 8, r: 1.6, z: 33.2, h: 4.8, prof: [[0.75, 0], [1, 0.3], [0.95, 0.7], [0.55, 0.92], [0, 1]]}
+  sugarloaf:
+    # Pão de Açúcar as a far silhouette too (v10): from Botafogo and the Aterro it stands 2–3 km
+    # away, past the fog and the far ring, and the cable car would end in empty sky. The part is
+    # the small upper station hut on the summit; the massif carries the mountain. The landmark
+    # point (postcard) is the lower station at Praia Vermelha, ~1 km away.
+    silhouette: true
+    massif_r_m: 560
+    max_offset_m: 1200
+    manual:
+      origin: [-43.15570, -22.94940]
+      parts:
+        - id: upper_station
+          shapes:
+            - {kind: prism, size: [6.0, 4.0], h: 3.0}
+# Cable cars as scenery (v10 "Lanovka", plan X9 "Kulisa teď"): the Sugarloaf cable car in two
+# spans, Praia Vermelha → Morro da Urca → Pão de Açúcar; no boarding, no travel. Stations after
+# the hilltops of the pack terrain (Morro da Urca and Pão de Açúcar) and the foot at Praia
+# Vermelha, `h` = cable anchor above the terrain.
+cableways:
+  - id: sugarloaf
+    stations:
+      - {at: [-43.16650, -22.95550], h: 12.0}
+      - {at: [-43.16480, -22.95160], h: 20.0}
+      - {at: [-43.15570, -22.94940], h: 14.0}

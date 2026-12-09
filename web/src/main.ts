@@ -31,6 +31,7 @@ import { drawPedBubbles, PedView } from './render/pedView';
 import { Tuning } from './gen/tuning';
 import { TrafficView } from './render/trafficView';
 import { ShipView } from './render/shipView';
+import { FarSceneryView } from './render/farScenery';
 import { TramView } from './render/tramView';
 import { installPassport } from './passport/hud';
 import { overlays, PauseGate } from './pause';
@@ -222,6 +223,17 @@ async function main(): Promise<void> {
   if (tramView) tramView.terrain = city.terrain;
   // Ships on the ferry routes (specs/nature.md v2 "Lodě"): scenery, none without ferries.pb.
   const shipView = city.ferries.length > 0 ? new ShipView(view.scene, city.ferries, tuning) : null;
+  // Far scenery (specs/models.md v10): the Corcovado silhouette and the Sugarloaf cable car, 3D views only.
+  const farScenery = city.silhouettes.length + city.cableways.length > 0
+    ? new FarSceneryView(view.scene, city.silhouettes, city.cableways, tuning, (x, y) => city.terrain.terrainAt(x, y))
+    : null;
+  // After WorldView.render placed the camera, before the scene draws: the pull-in is centred in the eye.
+  if (farScenery) {
+    view.scene.onBeforeRenderObservable.add(() => {
+      const e = view.camera.position, c = drive.car;
+      farScenery.update(drive.time, e.x, e.z, e.y, c.x, c.y, view.chase, c.layer, view.palette);
+    });
+  }
   pedView.terrain = city.terrain;
   // Police and wanted level (specs/police.md).
   const police = installPolice({ drive, cars: fleet, tuning, t, hud: $('hud'), scene: view.scene });
@@ -376,7 +388,16 @@ async function main(): Promise<void> {
   let coopTap = (_x: number, _y: number): boolean => false;
   const pt = (e: PointerEvent): { x: number; y: number } => ({ x: e.clientX, y: e.clientY });
   const taps = new TwoFingerTap();
+  // Keyboard devices (specs/controls.md v4): the touch pads are drawn only after the first touch.
+  let touchSeen = (() => {
+    try {
+      return !window.matchMedia('(pointer: fine)').matches;
+    } catch {
+      return true;
+    }
+  })();
   canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') touchSeen = true;
     // A tap on a Spolu name tag opens the peer card (specs/coop.md v4), not the controls.
     if (coopTap(e.clientX, e.clientY)) return;
     canvas.setPointerCapture(e.pointerId);
@@ -925,6 +946,7 @@ async function main(): Promise<void> {
   }
 
   function controlHints(): void {
+    if (!touchSeen) return;
     const { w, h } = size;
     if (scheme instanceof SchemeA && scheme.active) {
       ctx.strokeStyle = ctx.fillStyle = tokens.colorUiControlHint;
@@ -946,7 +968,7 @@ async function main(): Promise<void> {
       boostButton(SchemeB.boostButton(w, h), scheme.boostHeld);
       handButton(scheme.handHeld);
     } else if (scheme instanceof SchemeC) {
-      const ctr = SchemeC.wheelCentre(w, h), r = SchemeC.wheelRadius(w);
+      const ctr = SchemeC.wheelCentre(w, h), r = SchemeC.wheelRadius(w, h);
       ctx.strokeStyle = tokens.colorUiControlWheel;
       ctx.lineWidth = r * 0.16;
       ctx.beginPath();
@@ -1043,7 +1065,7 @@ async function main(): Promise<void> {
   }
   if (import.meta.env.DEV || params.has('debug')) {
     (window as unknown as Record<string, unknown>)['metro'] = {
-      engine, view, drive, fleet, city, tuning, frameTimes, pilot, quality, switches, profile, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView, engineAudio,
+      engine, view, drive, fleet, city, tuning, frameTimes, pilot, quality, switches, profile, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView, engineAudio, farScenery,
       timing: () => ({ firstFrameMs, loadMs }),
       setCamera,
       appIcon,

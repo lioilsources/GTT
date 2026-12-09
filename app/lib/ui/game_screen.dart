@@ -18,6 +18,8 @@ import '../booths/booths_layer.dart';
 import '../cities/cities.dart';
 import '../cities/passport_percent.dart';
 import '../appicon/settings_screen.dart' show settingsSections;
+import '../audio/engine_audio.dart' show engineAudio;
+import '../audio/sound_settings.dart' show soundSettings;
 import '../coop/coop_controller.dart';
 import '../coop/coop_env.dart';
 import '../coop/coop_install.dart';
@@ -130,7 +132,10 @@ class _GameScreenState extends State<GameScreen> {
   TimingsCallback? _timings;
   final VoidCallback _radioSwitch = _applyRadioSwitch;
 
-  static void _applyRadioSwitch() => radio.suspended = !perfSwitches.on(PerfSwitch.radio);
+  static void _applyRadioSwitch() {
+    radio.suspended = !perfSwitches.on(PerfSwitch.radio);
+    engineAudio.suspended = !perfSwitches.on(PerfSwitch.audio);
+  }
   MetropoleGame? _radioGame;
 
   @override
@@ -155,6 +160,10 @@ class _GameScreenState extends State<GameScreen> {
     if (_radioSync case final f?) {
       _radioGame?.pauseOverlays.removeListener(f);
       _phone?.removeListener(f);
+    }
+    if (_radioGame case final g? when g.audioHook != null) {
+      g.audioHook = null;
+      engineAudio.standBy();
     }
     // A game that never reached the GameWidget (still loading) is released when it arrives; a shown
     // one is released by the GameWidget (onRemove: streamer, police, physics).
@@ -339,6 +348,10 @@ class _GameScreenState extends State<GameScreen> {
             SchedulerBinding.instance.addTimingsCallback(timings);
             radio.attach(game.tuning.radio);
             unawaited(radio.setCity(game.city.id));
+            // Engine and tyre sound (specs/audio.md): one per app; this game feeds it every frame.
+            engineAudio.attach(game.tuning);
+            game.audioHook = engineAudio.frame;
+            if (!settingsSections.contains(soundSettings)) settingsSections.insert(0, soundSettings);
             final sync = _radioSync = () => radio.setContext(
               [for (final o in game.pauseOverlays.open) o.name],
               phone.isOpen ? phone.app?.name : null,
@@ -462,7 +475,7 @@ class _GameScreenState extends State<GameScreen> {
             children: [
               Listener(
                 behavior: HitTestBehavior.opaque,
-                onPointerDown: (e) => game.pointerDown(e.pointer, e.localPosition),
+                onPointerDown: (e) => game.pointerDown(e.pointer, e.localPosition, kind: e.kind),
                 onPointerMove: (e) => game.pointerMove(e.pointer, e.localPosition),
                 onPointerUp: (e) => game.pointerUp(e.pointer),
                 onPointerCancel: (e) => game.pointerUp(e.pointer),

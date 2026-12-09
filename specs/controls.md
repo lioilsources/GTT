@@ -1,6 +1,6 @@
 # Ovládání A/B/C
 
-**version: 3** · P1 · čísla v `content/tuning.yaml` (`controls`)
+**version: 4** · P1 · čísla v `content/tuning.yaml` (`controls`)
 
 ## Účel
 Tři schémata pro jeden palec na výšku; výchozí je A. Vstup = dotyky v logických pixelech, výstup
@@ -30,6 +30,21 @@ steer = úhel / `c_max_wheel_rad`; pedál brzdy vpravo dole, ruční brzda vlevo
 - v2: tlačítko **Boost** vpravo nad pedálem brzdy (`left = 0,8 w`, `top = h − 0,64 w`,
   `0,17 w × 0,17 w`, přesah 8 px), drženo = boost. Pořadí zásahu: pedál, Boost, ruční brzda, volant.
 Rozvržení v násobcích šířky obrazovky je prezentace (P2), mapování na vstup je P1.
+
+## Na šířku a s klávesnicí (v4)
+Hra je stavěná na výšku; W ale běží i na šířku (telefon otočený, okno počítače) a na počítači s
+klávesnicí. Dotykové prvky nesmí zakrývat hru tam, kde je nikdo nepoužívá.
+- **Rozvržení na šířku:** všechny vzorce výše počítají místo šířky `w` s kratší stranou
+  `u = min(w, h)` (na výšku je `u = w` a nic se nemění). Tlačítka drží svůj okraj: vlevo
+  `left = 0,03 u` (ruční brzda), vpravo `left = w − 0,2 u` (C: pedál a Boost), uprostřed střed
+  `w / 2` (B: Boost `left = w / 2 − 0,12 u`, C: volant). Rozměry a odsazení od spodního okraje jsou
+  v násobcích `u` (ruční brzda `top = h − 0,3 u`, `0,17 u × 0,17 u`; volant `y = h − 0,26 u`,
+  poloměr `0,2 u`; …). A: plný rejd při posunu o `a_full_steer_width · u`. B: poloviny zůstávají
+  poloviny šířky obrazovky.
+- **Zařízení s klávesnicí** (W: primární ukazatel je jemný, `(pointer: fine)`; F: desktopová
+  platforma): dotykové prvky (tlačítka, volant, pedál, poloviny B, kroužek A) se nekreslí, dokud
+  hráč nesáhne na obrazovku (W: první `pointerdown` s `pointerType = touch`). Od té chvíle se
+  kreslí jako na telefonu až do konce relace. Mapování vstupu se nemění, klávesnice platí vždy.
 
 ## Klávesnice (desktop)
 Šipky/WASD: doleva/doprava steer ∓1, dolů brake 1, nahoru boost; mezerník handbrake.
@@ -69,6 +84,8 @@ Po `show` i `used` klient uloží `shown` mimo uložení hry (nastavení zaříz
 (`{"shown": n}`) v dokumentech aplikace. Bez nápovědy jede autopilot (`?bench`, `?demo`).
 
 ## Změny verzí
+- v4: rozvržení na šířku v násobcích kratší strany, na zařízení s klávesnicí se dotykové prvky
+  kreslí až po prvním dotyku.
 - v3: tlačítko ruční brzdy i v A a B (otočka `specs/drive.md` v4 jde ve všech schématech), popisek
   `handbrakeButton`.
 - v2: tlačítka Boost v B a C, nápověda boostu.

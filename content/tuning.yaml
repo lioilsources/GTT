@@ -93,9 +93,11 @@ camera:
   topdown: {height_m: 250.0}    # specs/terrain.md: camera height above the smoothed ground (projection H)
   chase: {distance_m: 55.0, height_m: 40.0, look_ahead_m: 25.0, fov_deg: 40.0}   # oblique view, web only (T2)
   high: {view_scale: 2.6}        # specs/camera.md: the top-down view, this many times wider (both clients)
-  # specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
-  # of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
-  cockpit: {eye_height_m: 1.2, forward_m: 0.4, pitch_deg: 6.0, fov_deg: 66.0, near_m: 0.3, near_world_m: 300.0}
+  # specs/camera.md v3: first person from the driver's seat: eye over the ride surface and ahead of the
+  # car's centre, level; the horizon at this fraction of the screen height from the top (off-axis);
+  # horizontal fov in portrait and in landscape; near plane; detail drawn this far.
+  cockpit: {eye_height_m: 1.2, forward_m: 0.4, horizon_frac: 0.6, fov_deg: 66.0, fov_landscape_deg: 80.0, near_m: 0.3, near_world_m: 300.0}
+  tree_clear_m: 2.5             # specs/camera.md v3: 3D views draw no trunk this close to the eye
 
 # Tyre model and car handling (METROPOLE_PLAN 7.2). Per-car values live in content/cars/.
 drive:
@@ -1458,6 +1460,7 @@ nature:
   wood: {canopy_height_m: 14.0}   # lod ring only; the forest itself is single trees (FLOW F1)
   shore_band_m: 6.0
   trunk_radius_m: 0.8
+  trunk_draw_radius_m: 0.3       # specs/camera.md v3: trunk posts of the 3D views (drawing only)
   grip: {asphalt: 1.0, dirt: 0.8, grass: 0.75, sand: 0.6}
   crown_fade: {radius_m: 14.0, alpha: 0.35}
   water_fall: {sink_s: 1.2}
@@ -1546,6 +1549,33 @@ models:
   bridge_below_m: 0.3           # validate (v3): … nor this close below it (depth fight with the road)
   ground_float_m: 20.0          # citypack (v4): source ground this high above the lowest is an underside (Žižkov pods), not the foot
   part_box_slack_m: 0.5         # citypack (v4): models.yaml `parts` also take faces of other groups inside the picked box + this
+  # v10: far-only landmark silhouette (Corcovado statue) in the 3D views of both clients.
+  silhouette:
+    draw_m: 1850.0              # k = min(1, draw_m / (d + r)): nothing past this from the eye (W sky dome 1900 m)
+    massif_min_m: 1500.0        # the terrain massif under it only when the car is farther than this (the far ring ends here)
+    massif_step_m: 80.0         # citypack: massif grid step
+    haze_max: 0.3               # statue: at most this much horizon colour mixed in (instead of the scene fog)
+    massif_haze_max: 0.55       # massif: the same
+    max_tris: 400               # validate: statue triangles
+    statue_scale_ref_m: 800.0   # far statue scaled up by clamp(d / this, 1, statue_scale_max) about its anchor
+    statue_scale_max: 4.0       # (38 m real; ~150 m drawn from Copacabana, a dominant like the floodlit original)
+  # v10: cable car as scenery (Sugarloaf), 3D views only, no boarding.
+  cableway:
+    gauge_m: 8.0                # between the two cables (one cabin each)
+    sag_frac: 0.03              # cable sag at mid-span / horizontal span length
+    cable_m: 0.6                # drawn cable thickness (thicker than real, visible from afar)
+    segments: 16                # cable prisms per span
+    speed_mps: 5.0              # cabin speed along the horizontal span
+    dwell_s: 40.0               # at each station
+    cabin_length_m: 5.5
+    cabin_width_m: 2.8
+    cabin_height_m: 2.6
+    hanger_m: 3.0               # cabin roof this far below the cable
+    station_m: 10.0             # station block side
+    view_m: 6000.0              # drawn while the car is this close to a station
+    scale_ref_m: 500.0          # cable section, hanger and cabin scaled by clamp(d / this, 1, scale_max) far away
+    scale_max: 4.0
+    haze_max: 0.3
 # Spolu, playing together (specs/coop.md, Prompts/07-METROPOLE_COOP_PLAN.md); colours in
 # design/tokens.json color.coop, texts i18n coop*. The server address is build configuration,
 # never here (C12). server/coop reads this block through metro gen (internal/shared).
