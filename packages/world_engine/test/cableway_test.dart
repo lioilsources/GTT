@@ -160,8 +160,7 @@ void main() {
       final dx = v[o] - eye.x, dy = v[o + 1] - eye.y, dz = v[o + 2] - eye.z;
       maxD = math.max(maxD, math.sqrt(dx * dx + dy * dy + dz * dz));
     }
-    // r is the massif's half side (spec): its corners (r · √2 away) may end a hair past draw_m.
-    expect(maxD, lessThanOrEqualTo(t.models.silhouette.drawM * 1.01));
+    expect(maxD, lessThanOrEqualTo(t.models.silhouette.drawM + 1e-3));
   });
 
   const rio = '../../build/packs/rio/';

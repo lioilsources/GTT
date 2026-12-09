@@ -74,8 +74,8 @@ class FarScenery {
       final d = math.sqrt(dx * dx + dy * dy + dz * dz);
       final cx = s.ax - carX, cy = s.ay - carY;
       final withMassif = s.massifN >= 2 && cx * cx + cy * cy > st.massifMinM * st.massifMinM;
-      // The massif's reach keeps its back edge within draw_m; the statue shares its k.
-      final r = withMassif ? (s.massifN - 1) / 2 * s.massifStepM : 0.0;
+      // The massif's reach (to its corner) keeps its back edge within draw_m; the statue shares its k.
+      final r = withMassif ? math.sqrt2 * (s.massifN - 1) / 2 * s.massifStepM : 0.0;
       final k = pullInK(st.drawM, d, r);
       if (withMassif) {
         _lit(m, _massifs[i], massif, eye, k, horizon, farHaze(d, st.massifHazeMax));
