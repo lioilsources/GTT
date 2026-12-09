@@ -1,0 +1,266 @@
+import type { MessageKey } from '../gen/i18n';
+import type { Tuning } from '../gen/tuning';
+import { h } from '../minigames/dom';
+import type { CameraMode } from '../render/chase';
+import { ActiveDevice, padInput, padPart, type Device, type InputPart } from './compose';
+import { visibleCtx } from './ctx';
+import type { LookState } from './look';
+import { gamepadConfig, GamepadRules, gamepadStep, type GamepadConfig, type GamepadMode, type GamepadState } from './rules';
+import { buttonFor, buttonKey, controlRows, readGamepadPrefs, writeGamepadPrefs, type GamepadPrefs } from './settings';
+import { GamepadSource, idlePad, type RawPad } from './source';
+import './gamepad.css';
+
+/**
+ * Controller in client W (specs/gamepad.md v1 P1/P2, plan 08 phase J2): reads the pad once per
+ * frame, steps the P0 module, hands the drive part to the input composition, runs the edge actions,
+ * drives the stick look, the HUD toggle and the button badges, the connect / disconnect toasts, the
+ * Settings section and the debug row.
+ */
+type T = (k: MessageKey, a?: Record<string, string | number>) => string;
+
+/** Edge actions of the drive mode plus the held horn (on its press) and overlay `close`. */
+export type PadHandlers = Partial<Record<string, () => void>>;
+
+export interface GamepadEnv {
+  tuning: Tuning;
+  t: T;
+  /** False for ?bench, ?demo and the autopilot: the controller is ignored (no source at all). */
+  enabled: boolean;
+  /** Stick look state (the camera rig's). */
+  look: LookState;
+  cameraMode: () => CameraMode;
+  toast: (text: string) => void;
+  /** Action handlers by module action name (`hop`, `ctx1`, …, `horn`, `close`). */
+  handlers: PadHandlers;
+  /** The pad went away for longer than the grace in [mode] (drive: open the phone). */
+  onDisconnect: (mode: GamepadMode) => void;
+  /** The active device at start (touch on touch screens, keyboard with a fine pointer). */
+  initialDevice: Device;
+  /** Source override (tests); default the browser's navigator.getGamepads. */
+  source?: GamepadSource | null;
+}
+
+export interface GamepadFeature {
+  readonly state: GamepadState;
+  /** The drive part of this frame's step (zero outside `drive` and without a pad). */
+  readonly part: InputPart;
+  readonly active: ActiveDevice;
+  readonly prefs: GamepadPrefs;
+  /** The HUD is hidden by the controller's `hud` action (not saved). */
+  readonly hudHidden: boolean;
+  /** The raw frame last read (zeros without a pad). */
+  readonly raw: RawPad;
+  readonly connected: boolean;
+  /** Once per frame of the game loop before the drive step; [dt] real seconds. */
+  frame(dt: number, mode: GamepadMode): void;
+  setHudHidden(hidden: boolean): void;
+  /** The Settings app section (specs/phone.md v9 "Ovladač"). */
+  settings(): HTMLElement;
+  /** Text of the debug row "Ovladač" (specs/gamepad.md "Ladění"). */
+  debugLines(): string;
+}
+
+const ZERO: InputPart = { steer: 0, brake: 0, boost: false, handbrake: false };
+
+/** Drive actions that have a round HUD button and the button's element id. */
+const BADGED: ReadonlyArray<[action: string, id: string]> = [
+  ['phone', 'btn-phone'], ['view_next', 'btn-camera'], ['radio_next', 'btn-radio'], ['hop', 'hop'], ['horn', 'btn-horn'],
+];
+
+export function installGamepad(env: GamepadEnv): GamepadFeature {
+  const { tuning, t } = env;
+  const cfg: GamepadConfig = gamepadConfig(tuning);
+  const rules = new GamepadRules();
+  let state = rules.init(cfg, 0);
+  let part: InputPart = ZERO;
+  let raw = idlePad();
+  let mode: GamepadMode = 'drive';
+  let hudHidden = false;
+  let prefs = readGamepadPrefs();
+  const active = new ActiveDevice(env.initialDevice);
+  const source = env.enabled ? (env.source !== undefined ? env.source : GamepadSource.browser(tuning.gamepad.disconnectGraceS)) : null;
+  const hasDom = typeof document !== 'undefined';
+
+  // The pad is invisible to the page until a button press (plans/M12_GAMEPAD.md J0): poll only after
+  // a pad was announced, or right away when one is already there.
+  let armed = env.source !== undefined;
+  // A user gesture unlocks audio; a pad press is none (specs/gamepad.md P2).
+  let gesture = false;
+  if (hasDom && typeof window !== 'undefined' && source) {
+    window.addEventListener('gamepadconnected', () => (armed = true));
+    window.addEventListener('gamepaddisconnected', () => (armed = true));
+    try {
+      armed ||= (navigator.getGamepads?.() ?? []).some((p) => p !== null);
+    } catch {
+      // No Gamepad API in this context: stay unarmed.
+    }
+    window.addEventListener('pointerdown', (e) => {
+      if (!e.isTrusted) return;
+      gesture = true;
+      if (e.pointerType === 'touch') active.set('touch');
+    }, true);
+    window.addEventListener('keydown', (e) => {
+      if (!e.isTrusted) return;
+      gesture = true;
+      active.set('keyboard');
+    }, true);
+  }
+  const audioLocked = (): boolean => {
+    if (gesture) return false;
+    const ua = typeof navigator !== 'undefined' ? (navigator as unknown as { userActivation?: { hasBeenActive: boolean } }).userActivation : undefined;
+    return !(ua?.hasBeenActive ?? false);
+  };
+
+  // ---------- HUD classes and badges
+  const body = hasDom ? document.body : null;
+  const setHudHidden = (hidden: boolean): void => {
+    hudHidden = hidden;
+    body?.classList.toggle('hud-hidden', hidden);
+  };
+  const label = (action: string): string | null => {
+    const id = buttonFor(tuning, action);
+    return id ? t(buttonKey(id)) : null;
+  };
+  const ctxLabels = [label('ctx1'), label('ctx2')];
+  const paintDevice = (d: Device): void => void body?.classList.toggle('pad-active', d === 'gamepad');
+  active.listeners.push(paintDevice);
+  paintDevice(active.device);
+  const badges = (): void => {
+    if (!hasDom) return;
+    for (const [action, id] of BADGED) {
+      const el = document.getElementById(id);
+      const l = label(action);
+      if (el && l && el.dataset['pad'] !== l) el.dataset['pad'] = l;
+    }
+    const ctx = visibleCtx((id) => document.getElementById(id));
+    for (const el of document.querySelectorAll<HTMLElement>('[data-pad-ctx]')) {
+      if (!ctx.includes(el)) {
+        delete el.dataset['pad'];
+        delete el.dataset['padCtx'];
+      }
+    }
+    ctx.slice(0, 2).forEach((el, i) => {
+      const l = ctxLabels[i];
+      if (!l) return;
+      el.dataset['pad'] = l;
+      el.dataset['padCtx'] = '';
+    });
+  };
+
+  // ---------- toasts: one slot on screen, so the controller's own toasts queue (nav.toast_s each)
+  const queue: string[] = [];
+  let toastLeft = 0;
+  const toast = (text: string): void => void queue.push(text);
+  const flushToasts = (dt: number): void => {
+    toastLeft -= dt;
+    if (toastLeft > 0 || queue.length === 0) return;
+    env.toast(queue.shift()!);
+    toastLeft = tuning.nav.toastS;
+  };
+
+  // ---------- hints
+  let audioHinted = false, rotateHinted = false;
+  let tick = 0;
+  let wasHorn = false;
+  const dispatch = (a: string): void => env.handlers[a]?.();
+
+  const frame = (dt: number, m: GamepadMode): void => {
+    if (!source) return;
+    mode = m;
+    const { pad, event } = armed ? source.poll(dt) : { pad: null, event: null };
+    if (event === 'connected') toast(t('gamepadConnected'));
+    raw = pad ?? idlePad();
+    const dtMs = Math.max(0, Math.round(dt * 1000));
+    state = gamepadStep(cfg, state, { by: 'player', op: 'step', dtMs, mode: m, axes: raw.axes, buttons: raw.buttons });
+    if (event === 'disconnected') {
+      // The zero step above released everything; a fresh init, the HUD back, the phone over the drive.
+      state = rules.init(cfg, 0);
+      part = ZERO;
+      wasHorn = false;
+      env.look.snap();
+      setHudHidden(false);
+      queue.length = 0;
+      toastLeft = 0;
+      toast(t('gamepadDisconnected'));
+      flushToasts(0);
+      env.onDisconnect(m);
+      if (active.pad) active.set(env.initialDevice);
+      return;
+    }
+    part = m === 'drive' ? padPart(state) : ZERO;
+    if (padInput(state)) {
+      active.set('gamepad');
+      if (!audioHinted && audioLocked()) {
+        audioHinted = true;
+        toast(t('gamepadAudioHint'));
+      }
+    }
+    if (active.pad && !rotateHinted && typeof window !== 'undefined' && window.innerHeight > window.innerWidth) {
+      rotateHinted = true;
+      toast(t('gamepadRotateHint'));
+    }
+    if (state.horn && !wasHorn) dispatch('horn');
+    wasHorn = state.horn;
+    for (const a of state.actions) dispatch(a);
+    // Look (specs/camera.md v4): only while driving; an overlay or a minigame straightens it at once.
+    if (m === 'drive') env.look.step(dt, state.rx, state.ry, state.lookBack, env.cameraMode(), prefs.invertY, tuning.gamepad.look);
+    else env.look.snap();
+    flushToasts(dt);
+    tick += dt;
+    if (tick >= 0.1) {
+      tick = 0;
+      if (active.pad) badges();
+    }
+  };
+
+  return {
+    get state() {
+      return state;
+    },
+    get part() {
+      return part;
+    },
+    active,
+    get prefs() {
+      return prefs;
+    },
+    get hudHidden() {
+      return hudHidden;
+    },
+    get raw() {
+      return raw;
+    },
+    get connected() {
+      return source?.connected ?? false;
+    },
+    frame,
+    setHudHidden,
+    settings() {
+      const status = source?.connected ? source.id : t('gamepadNone');
+      const box = h('input.sound-on', { type: 'checkbox', 'aria-label': t('gamepadInvertY') });
+      box.checked = prefs.invertY;
+      box.addEventListener('change', () => {
+        prefs = { ...prefs, invertY: box.checked };
+        writeGamepadPrefs(prefs);
+      });
+      const rows = controlRows(tuning).map(([b, a]) => h('tr', {}, h('td.gp-btn', {}, t(b)), h('td', {}, t(a))));
+      return h('div.sound-settings.gp-settings', {},
+        h('p.sound-title', {}, t('gamepadTitle')),
+        h('p.gp-status', {}, status),
+        h('div.sound-row', {}, h('label.sound-label', {}, box, h('span', {}, t('gamepadInvertY')))),
+        h('p.sound-title.gp-controls-title', {}, t('gamepadControls')),
+        h('table.gp-controls', {}, h('tbody', {}, ...rows)));
+    },
+    debugLines() {
+      const s = state;
+      const down = raw.buttons.map((v, i) => (v > 0 ? `${i}:${v}` : '')).filter(Boolean).join(' ');
+      const flags = [s.boost && 'boost', s.handbrake && 'hand', s.horn && 'horn', s.lookBack && 'back', s.pointer && 'ptr'].filter(Boolean).join(' ');
+      return [
+        `${t('gamepadTitle')}: ${source?.connected ? source.id : '—'}`,
+        `axes ${raw.axes.join(' ')}  btn ${down || '—'}`,
+        `mode ${mode}  device ${active.device}`,
+        `steer ${s.steer} brake ${s.brake} ${flags}  look ${s.rx} ${s.ry}  act ${s.actions.join(' ') || '—'}`,
+      ].join('\n');
+    },
+  };
+}

@@ -14,7 +14,7 @@ import { parsePerfOff, PerfSwitches } from './diag/perfSwitches';
 import { perfLines, perfOverlayLines, perfPanel } from './diag/perfUi';
 import { BoostHint, boostHintKey, readBoostHint, writeBoostHint } from './drive/boostHint';
 import { readUturnHint, UturnHint, uturnHintKey, writeUturnHint } from './drive/uturnHint';
-import { applyKeys, createScheme, handButton as handButtonRect, SchemeA, SchemeB, SchemeC, type ControlScheme, type ControlSchemeId } from './drive/controls';
+import { applyKeys, ControlInput, createScheme, handButton as handButtonRect, SchemeA, SchemeB, SchemeC, type ControlScheme, type ControlSchemeId } from './drive/controls';
 import { DriveWorld } from './drive/driveWorld';
 import { installFlowHud } from './drive/flowHud';
 import { TERRAIN_SPEC } from './drive/slope';
@@ -64,7 +64,11 @@ import { ChunkStreamer } from './world/streaming';
 import { MapNatureSource } from './phone/mapNature';
 import { drawNatureLabels } from './render/natureLabels';
 import { treeHitSound } from './render/treeSound';
-import { CAMERA_MODES, cameraGlyph, cameraLabelKey, isPerspective, nextCameraMode, readCameraMode, TwoFingerTap, writeCameraMode, type CameraMode } from './render/chase';
+import { CAMERA_MODES, cameraGlyph, cameraLabelKey, isPerspective, nextCameraMode, prevCameraMode, readCameraMode, TwoFingerTap, writeCameraMode, type CameraMode } from './render/chase';
+import { installGamepad, type GamepadFeature } from './gamepad';
+import { composeInput } from './gamepad/compose';
+import { visibleCtx } from './gamepad/ctx';
+import type { GamepadMode } from './gamepad/rules';
 import { registerPhoneApp } from './phone';
 import { h } from './minigames/dom';
 import { AppIconChoice, appIconLinks, appIconSection } from './appicon';
@@ -362,6 +366,8 @@ async function main(): Promise<void> {
   };
   const setCamera = (m: CameraMode): void => {
     view.setCameraMode(m);
+    // A view switch straightens the stick look (specs/camera.md v4 "Srovnání").
+    view.rig.look.snap();
     quality.settle();
     writeCameraMode(m);
     cameraLabel();
@@ -378,7 +384,7 @@ async function main(): Promise<void> {
       modes.forEach((k, j) => (names[j]!.textContent = label(k)));
     } }, names[i]!));
     // App icon mode under the camera rows (specs/appicon.md "Výběr ve hře").
-    host.append(h('div.taxi-app', {}, ...rows), appIconSection(appIcon, t), engineAudio.settings());
+    host.append(h('div.taxi-app', {}, ...rows), appIconSection(appIcon, t), engineAudio.settings(), gamepad.settings());
     // Spolu switch, name and state (specs/coop.md v2 "Klient"); nothing without Spolu.
     return coop.settings(host);
   });
@@ -636,6 +642,45 @@ async function main(): Promise<void> {
   // Police fines take cash through the economy (specs/economy.md).
   police.police.onFined((e) => loop.fine(e.amount));
 
+  // ---------- controller (specs/gamepad.md v1, plan 08 J2): ignored by ?bench, ?demo and the autopilot.
+  const gamepad: GamepadFeature = installGamepad({
+    tuning, t, enabled: !auto, look: view.rig.look,
+    cameraMode: () => view.cameraMode,
+    toast: (text) => phone.toast(text),
+    initialDevice: touchSeen ? 'touch' : 'keyboard',
+    onDisconnect: (mode) => {
+      // The car must not drive on without its driver: the phone pauses (specs/gamepad.md P1).
+      if (mode === 'drive') phone.phone.open();
+    },
+    handlers: {
+      hop: () => hopHud.press(),
+      ctx1: () => visibleCtx((id) => document.getElementById(id))[0]?.click(),
+      ctx2: () => {
+        const b = visibleCtx((id) => document.getElementById(id))[1];
+        if (b) b.click();
+        else phone.phone.open('map');
+      },
+      view_next: () => padCamera(nextCameraMode(view.cameraMode)),
+      view_prev: () => padCamera(prevCameraMode(view.cameraMode)),
+      radio_next: () => radio.cycle(1),
+      radio_prev: () => radio.cycle(-1),
+      phone: () => phone.phone.open(),
+      hud: () => gamepad.setHudHidden(!gamepad.hudHidden),
+      // Spolu only (specs/coop.md); nothing without it.
+      horn: () => coop.social?.honk(),
+      // Overlay mode (J2 only `close`; focus navigation is J4): Menu closes the phone it opened.
+      close: () => {
+        if (phone.phone.isOpen) phone.phone.close();
+      },
+    },
+  });
+  /** Controller view switch: the view and a toast with its name (the HUD may be hidden). */
+  const padCamera = (m: CameraMode): void => {
+    setCamera(m);
+    phone.toast(t(cameraLabelKey(m)));
+  };
+  const touchIn = new ControlInput(), keyIn = new ControlInput();
+
   // ---------- loop
   /**
    * Demo: steps until duration_s, or until the og.png moment when web/scripts/demo.ts asks for the
@@ -675,6 +720,9 @@ async function main(): Promise<void> {
     pausedNow = gate.paused;
     coop.update(now, dt);
     pt0 = profile.lap('coop', pt0);
+    // Controller: one module step per frame before the drive step (specs/gamepad.md P1).
+    const padMode: GamepadMode = loop.busy ? 'minigame' : gate.paused ? 'overlay' : 'drive';
+    gamepad.frame(Math.min(rawDt, tuning.drive.maxFrameDtS), padMode);
     radio.update(dt);
     pt0 = profile.lap('hooks', pt0);
     if (loop.busy) {
@@ -693,8 +741,12 @@ async function main(): Promise<void> {
     if (!auto && !gate.paused) {
       const input = drive.input;
       input.reset();
-      scheme.update(input);
-      applyKeys(keys, input);
+      touchIn.reset();
+      scheme.update(touchIn);
+      keyIn.reset();
+      applyKeys(keys, keyIn);
+      // One composition of touch, keyboard and controller (specs/controls.md v5).
+      composeInput(input, [touchIn, keyIn, gamepad.part]);
       // Too many beers (specs/shops.md "Piva"): input ignored, the car brakes to a stop.
       shops.brake();
       // Sprint countdown: the car stands on the start line.
@@ -718,11 +770,11 @@ async function main(): Promise<void> {
     if (!auto) {
       const ev = boostHint.step(stepDt, drive.car.speed, drive.input.boost);
       if (ev) writeBoostHint(store, boostHint.shown);
-      if (ev === 'show') phone.toast(t(boostHintKey(scheme.id, finePointer)));
+      if (ev === 'show') phone.toast(t(gamepad.active.pad ? 'boostHintPad' : boostHintKey(scheme.id, finePointer)));
       const u = drive.car.uturn;
       const uev = uturnHint.step(stepDt, drive.input.handbrake, drive.car.speed, u.phase === 'spin' || u.turns > 0);
       if (uev) writeUturnHint(store, uturnHint.shown);
-      if (uev === 'show') phone.toast(t(uturnHintKey(scheme.id, finePointer)));
+      if (uev === 'show') phone.toast(t(gamepad.active.pad ? 'uturnHintPad' : uturnHintKey(scheme.id, finePointer)));
     }
     // Test drive countdown in game time (specs/testdrive.md "Odpočet").
     carsHud.tick(stepDt);
@@ -946,7 +998,8 @@ async function main(): Promise<void> {
   }
 
   function controlHints(): void {
-    if (!touchSeen) return;
+    // Touch pads: after the first touch (v4), not while the controller is active or the HUD hidden (v5).
+    if (!touchSeen || gamepad.active.pad || gamepad.hudHidden) return;
     const { w, h } = size;
     if (scheme instanceof SchemeA && scheme.active) {
       ctx.strokeStyle = ctx.fillStyle = tokens.colorUiControlHint;
@@ -1036,8 +1089,17 @@ async function main(): Promise<void> {
       },
     });
     let releaseDebug: (() => void) | null = null;
+    // Debug row "Ovladač" (specs/gamepad.md "Ladění"): raw pad, mode, active device, module output.
+    const padRow = h('pre.gp-debug', {});
+    let padRowTimer = 0;
+    engine.onEndFrameObservable.add(() => {
+      if (++padRowTimer < 6) return;
+      padRowTimer = 0;
+      if (!padRow.isConnected || padRow.offsetParent === null) return;
+      padRow.textContent = gamepad.debugLines();
+    });
     const hp = hillPanel(tuning, { title: t('debugPanel'), copy: t('copyYaml'), copied: t('copied') }, {
-      extra: [pp.el],
+      extra: [pp.el, padRow],
       onToggle: (open) => {
         releaseDebug?.();
         releaseDebug = open ? overlays.open('debug') : null;
@@ -1065,7 +1127,7 @@ async function main(): Promise<void> {
   }
   if (import.meta.env.DEV || params.has('debug')) {
     (window as unknown as Record<string, unknown>)['metro'] = {
-      engine, view, drive, fleet, city, tuning, frameTimes, pilot, quality, switches, profile, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView, engineAudio, farScenery,
+      engine, view, drive, fleet, city, tuning, frameTimes, pilot, quality, gamepad, switches, profile, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView, engineAudio, farScenery,
       timing: () => ({ firstFrameMs, loadMs }),
       setCamera,
       appIcon,

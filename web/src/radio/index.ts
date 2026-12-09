@@ -9,7 +9,7 @@ import { h } from '../minigames/dom';
 import type { OverlayRegistry } from '../pause';
 import { registerPhoneApp } from '../phone/phone';
 import {
-  hudCycle, parsePrefs, RADIO_PREFS_KEY, radioMix, radioOutput, radioStations, serializePrefs, stationGenreKey, stationNameKey,
+  hudCycle, hudCyclePrev, parsePrefs, RADIO_PREFS_KEY, radioMix, radioOutput, radioStations, serializePrefs, stationGenreKey, stationNameKey,
   type RadioOutput, type RadioPrefs,
 } from './stations';
 import { ASSET_BASE_URL } from '../config';
@@ -48,6 +48,8 @@ export interface RadioFeature {
   readonly load: number | null;
   /** True while a host break plays (specs/radiotalk.md); the engine sound ducks under it. */
   readonly talking: boolean;
+  /** Controller → / ← (specs/radio.md "UI"): the HUD tap forwards (1) or backwards (−1), with its toast. */
+  cycle(dir: 1 | -1): void;
 }
 
 const NOTE_SVG =
@@ -248,10 +250,11 @@ export function installRadio(env: RadioEnv): RadioFeature {
     if (p.on) ensureAudio();
     changed();
   };
-  btn.addEventListener('click', () => {
-    if (supported) setPrefs(hudCycle(prefs, ids));
+  const cycle = (dir: 1 | -1): void => {
+    if (supported) setPrefs(dir > 0 ? hudCycle(prefs, ids) : hudCyclePrev(prefs, ids));
     showToast();
-  });
+  };
+  btn.addEventListener('click', () => cycle(1));
 
   // Saved as on: start with the first gesture anywhere (autoplay policy).
   const firstGesture = (): void => {
@@ -317,6 +320,7 @@ export function installRadio(env: RadioEnv): RadioFeature {
     get talking() {
       return talking !== null;
     },
+    cycle,
     setDisabled(off) {
       if (off === disabled) return;
       disabled = off;

@@ -90,6 +90,8 @@ export interface SocialApi {
   /** The feed card "X is driving N m from you", or null. */
   feedCard(): HTMLElement | null;
   openWheel(to: number): void;
+  /** Honk now (the HUD tap; controller L3, specs/gamepad.md "Akce jízdy"). */
+  honk(): void;
   /** S3: a short honk (thanks for a sign). */
   onHonk: Array<() => void>;
   /** S3: more groups at the end of the signal wheel to everyone (the signs); close shuts the wheel. */
@@ -759,6 +761,7 @@ export function installSocial(env: SocialEnv): SocialApi {
 
   const api: SocialApi = {
     horn: (nowMs) => nowMs < hornUntil,
+    honk,
     update,
     bubble: (slot, nowMs) => {
       const b = bubbles.get(slot);

@@ -1,0 +1,93 @@
+/* Controller in client W (specs/gamepad.md P2): button badges, the hidden HUD, the Settings section. */
+
+/* Badges: the controller button of a round HUD button, only while the controller is the active device. */
+body.pad-active #buttons [data-pad] {
+  position: relative;
+}
+body.pad-active [data-pad]::after {
+  content: attr(data-pad);
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  min-width: 14px;
+  padding: 1px var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-gamepad-badge);
+  color: var(--color-gamepad-badge-text);
+  font-size: var(--font-hud-small);
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/*
+ * Hidden HUD (the `hud` action): round buttons and the labels (speed, cash, street, car, relief,
+ * weather) go; toasts and cards, the context prompt (small, with its button letter), the wanted
+ * level and the navigation instruction stay.
+ */
+body.hud-hidden #buttons,
+body.hud-hidden #street,
+body.hud-hidden #speed,
+body.hud-hidden #terrain,
+body.hud-hidden #loop-cash,
+body.hud-hidden #car-name,
+body.hud-hidden #weather-icon,
+body.hud-hidden #hop,
+body.hud-hidden #btn-horn,
+body.hud-hidden #btn-passport,
+body.hud-hidden #about {
+  display: none;
+}
+body.hud-hidden [data-pad-ctx] {
+  min-width: 0;
+  height: 28px;
+  padding: 0 var(--space-md);
+  font-size: var(--font-hud-small);
+}
+body.hud-hidden [data-pad-ctx]::after {
+  content: attr(data-pad);
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  min-width: 14px;
+  padding: 1px var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-gamepad-badge);
+  color: var(--color-gamepad-badge-text);
+  font-size: var(--font-hud-small);
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+}
+
+/* Settings section (specs/phone.md v9 "Ovladač"); the rows reuse the Sound block styles. */
+.gp-status {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-ui-text);
+  font-size: var(--font-hud-small);
+}
+.gp-controls-title {
+  margin-top: var(--space-md);
+}
+.gp-controls {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--color-ui-text);
+  font-size: var(--font-hud-small);
+}
+.gp-controls td {
+  padding: 2px var(--space-xs);
+}
+.gp-btn {
+  width: 7em;
+  color: var(--color-ui-text-muted);
+  font-weight: 700;
+}
+
+/* Debug row "Ovladač" in the ?debug panel (specs/gamepad.md "Ladění"). */
+.gp-debug {
+  margin: var(--space-sm) 0 0;
+  white-space: pre-wrap;
+  font-size: var(--font-hud-small);
+}
