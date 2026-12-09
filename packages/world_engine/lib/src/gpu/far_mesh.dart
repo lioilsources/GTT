@@ -80,11 +80,23 @@ class FarScenery {
       if (withMassif) {
         _lit(m, _massifs[i], massif, eye, k, horizon, farHaze(d, st.massifHazeMax));
       }
-      _lit(m, _statues[i], statue, eye, k, horizon, farHaze(d, st.hazeMax));
+      // The statue grows about its anchor with the distance, then is pulled in.
+      final sc = farScale(d, st.statueScaleRefM, st.statueScaleMax);
+      _lit(m, _statues[i], statue, eye, k, horizon, farHaze(d, st.hazeMax), anchor: P3(s.ax, s.ay, s.baseZ), scale: sc);
     }
   }
 
-  void _lit(Mesh3 m, LitTris tr, ui.Color c, P3 eye, double k, ui.Color horizon, double h) {
+  void _lit(
+    Mesh3 m,
+    LitTris tr,
+    ui.Color c,
+    P3 eye,
+    double k,
+    ui.Color horizon,
+    double h, {
+    P3 anchor = const P3(0, 0, 0),
+    double scale = 1,
+  }) {
     final v = tr.v;
     final n = tr.vertexCount;
     if (n == 0) return;
@@ -94,10 +106,13 @@ class FarScenery {
     for (var i = 0; i < n; i++) {
       final o = 4 * i;
       final l = v[o + 3];
+      final x = anchor.x + (v[o] - anchor.x) * scale;
+      final y = anchor.y + (v[o + 1] - anchor.y) * scale;
+      final z = anchor.z + (v[o + 2] - anchor.z) * scale;
       m.vert(
-        ex + (v[o] - ex) * k,
-        ey + (v[o + 1] - ey) * k,
-        ez + (v[o + 2] - ez) * k,
+        ex + (x - ex) * k,
+        ey + (y - ey) * k,
+        ez + (z - ez) * k,
         0,
         mix(math.min(1.0, c.r * l), horizon.r),
         mix(math.min(1.0, c.g * l), horizon.g),
@@ -151,6 +166,10 @@ class FarScenery {
       }
       for (var i = spans0; i < span; i++) {
         final sp = spans[i];
+        // Cable and hanger section and cabin size grow with the anchor's distance (not the gauge).
+        final ax = sp.ax - eye.x, ay = sp.ay - eye.y, az = sp.az - eye.z;
+        final sc = farScale(math.sqrt(ax * ax + ay * ay + az * az), ct.scaleRefM, ct.scaleMax);
+        final cableW = ct.cableM * sc;
         final from = m.vertexCount;
         final segs = math.max(1, ct.segments);
         for (final side in const [1.0, -1.0]) {
@@ -160,7 +179,7 @@ class FarScenery {
             final u = q / segs;
             final (qx, qy) = sp.cableXY(u, side, ct.gaugeM);
             final qz = sp.cableZ(u, ct.sagFrac);
-            m.beam(px, py, pz, qx, qy, qz, ct.cableM, cable, sunX: ux, sunY: uy);
+            m.beam(px, py, pz, qx, qy, qz, cableW, cable, sunX: ux, sunY: uy);
             px = qx;
             py = qy;
             pz = qz;
@@ -176,16 +195,16 @@ class FarScenery {
           m.box(
             cx,
             cy,
-            top - ct.cabinHeightM,
+            top - ct.cabinHeightM * sc,
             sp.heading,
-            ct.cabinLengthM / 2,
-            ct.cabinWidthM / 2,
-            ct.cabinHeightM,
+            ct.cabinLengthM / 2 * sc,
+            ct.cabinWidthM / 2 * sc,
+            ct.cabinHeightM * sc,
             cabin,
             sunX: ux,
             sunY: uy,
           );
-          m.beam(cx, cy, top, cx, cy, cz, ct.cableM, cable, sunX: ux, sunY: uy);
+          m.beam(cx, cy, top, cx, cy, cz, cableW, cable, sunX: ux, sunY: uy);
         }
         _farFix(m, from, eye, sp, horizon);
       }

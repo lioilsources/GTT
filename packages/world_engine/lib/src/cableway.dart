@@ -90,3 +90,8 @@ double pullInK(double drawM, double d, [double r = 0]) => d + r > drawM ? drawM 
 
 /// Haze instead of the scene fog: h = min(hazeMax, fog(d)).
 double farHaze(double d, double hazeMax) => math.min(hazeMax, fogFactor(d));
+
+/// Far enlargement (specs/models.md "Zvětšení v dálce"): s = clamp(d / refM, 1, maxScale), real
+/// size up to [refM] from the eye.
+double farScale(double d, double refM, double maxScale) =>
+    refM > 0 ? (d / refM).clamp(1.0, math.max(1.0, maxScale)) : 1.0;

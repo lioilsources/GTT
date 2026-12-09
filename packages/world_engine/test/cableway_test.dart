@@ -66,6 +66,15 @@ void main() {
     expect(sp.dirX * ly - sp.dirY * lx, greaterThan(0));
   });
 
+  test('far enlargement: real size near, d / ref beyond, capped far', () {
+    expect(farScale(0, 800, 4), 1);
+    expect(farScale(800, 800, 4), 1);
+    expect(farScale(2000, 800, 4), closeTo(2.5, 1e-12));
+    expect(farScale(10000, 800, 4), 4);
+    expect(farScale(1500, 500, 4), closeTo(3, 1e-12));
+    expect(farScale(5000, 500, 4), 4);
+  });
+
   test('spans count over all cableways', () {
     final a = CablewayData('a', Float64List.fromList([0, 0, 0, 100, 0, 0, 200, 0, 0]));
     final b = CablewayData('b', Float64List.fromList([0, 0, 0, 0, 100, 0]));
