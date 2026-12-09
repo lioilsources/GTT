@@ -34,6 +34,7 @@ String perfSwitchName(AppLocalizations l, PerfSwitch s) => switch (s) {
   PerfSwitch.peds => l.perfOffPeds,
   PerfSwitch.trams => l.perfOffTrams,
   PerfSwitch.trees => l.perfOffTrees,
+  PerfSwitch.audio => l.perfOffAudio,
 };
 
 String _ms(double v) => v.toStringAsFixed(v < 10 ? 2 : 1);

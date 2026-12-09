@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// Systems the debug panel can switch off (specs/diag.md v2 "Přepínače výkonu").
-enum PerfSwitch { radio, coop, traffic, peds, trams, trees }
+enum PerfSwitch { radio, coop, traffic, peds, trams, trees, audio }
 
 /// Build parameter `--dart-define=PERF_OFF=radio,traffic`: off from the start, not stored.
 const perfOffDefine = String.fromEnvironment('PERF_OFF');
