@@ -1,0 +1,135 @@
+# M12 – Ovladač (pod-plán)
+
+Zadání: `Prompts/08-METROPOLE_GAMEPAD_PLAN.md` (pokyn Ol1na 2026-12-09: Backbone k iPhonu, s ovladačem
+na šířku). Spec `specs/gamepad.md` v1, parita **F-160…F-166**, vektory `vectors/gamepad.json`.
+Fáze J0–J7 podle kap. 9 plánu; po J3 **brána K1** (Ol1n zkouší s Backbone), po J5 brána K2.
+Kap. 12 (K1–K10) zatím nerozhodnutá, platí defaulty.
+
+## Stav fází
+
+| Fáze | Stav | PR |
+|---|---|---|
+| J0 ověření | hotovo (nálezy níže) | shared |
+| J1 sdílená vrstva | hotovo: spec, tuning `gamepad`, i18n `gamepad*`, tokeny `color.gamepad`, vektory, parita, postup | shared |
+| J2 W jízda ovladačem | viz `plans/progress.yaml` M12-J2 | web |
+| J3 F jízda a na šířku | viz `plans/progress.yaml` M12-J3 | flutter |
+| J4–J7 | čeká na bránu K1 | – |
+
+## J0 – nálezy (ověřeno ve zdrojích a dokumentaci, bez zařízení)
+
+### Balíček `gamepads` (F, O6)
+
+Zdroje `gamepads` 0.1.15, `gamepads_darwin` 0.1.4 (iOS i macOS, ne samostatný `gamepads_ios`),
+`gamepads_platform_interface` 0.1.4, `gamepads_android` 0.1.12 z pub.dev:
+
+- **Připojení a odpojení:** nativní strana poslouchá `GCControllerDidConnect` / `DidDisconnect` a
+  posílá `onGamepadConnectionEvent` (Dart `Gamepads.connectionEvents`). Ovladače připojené už před
+  registrací pluginu se přidají v konstruktoru, ale **událost připojení nepošlou** (posluchač ještě
+  není nastavený) → při startu a po návratu z pozadí volat `Gamepads.list()`.
+- **Události:** `valueChangedHandler` rozšířeného profilu (`GCExtendedGamepad`) → jedna zpráva
+  kanálu na změněný prvek, typ `analog` podle `element.isAnalog`, jinak `button`. Klíč je jméno SF
+  Symbolu prvku (`a.circle`, `l1.rectangle.roundedbottom`, `lt.rectangle.roundedtop`,
+  `l.joystick.press.down`, …), páčky a kříž `"<symbol> - xAxis"` / `"- yAxis"`; Menu, Options, Home
+  mají pevné klíče `buttonMenu`, `buttonOptions`, `buttonHome`. Bez dotazování, jen události; stav
+  si drží adaptér. Hodnoty os −1 … 1, nahoru kladně; spouště 0 … 1 plynule (L2/R2 jsou analogové
+  `GCControllerButtonInput`).
+- **L3, R3** chodí (symbol `l.joystick.press.down` / `r.joystick.press.down`, mapování balíčku je
+  zná jako `leftStick` / `rightStick`). **Menu, Options** chodí pod pevnými klíči.
+- **Časová značka** je `Int(lastEventTimestamp)` v sekundách (nepoužitelná) → adaptér bere vlastní
+  hodiny; zpoždění = jeden skok kanálu na hlavním vlákně, stav se čte ve snímku hry.
+- **Normalizace balíčku** (`Gamepads.normalizedEvents`, `AppleMapping`) hledá podle podřetězců, ale
+  analogová tlačítka (`isAnalog` = true, u některých ovladačů i A/B/X/Y) posílá jen do os, kde je
+  nenajde, a zahodí je. Proto **F používá surové `Gamepads.events` a vlastní převod** podle
+  podřetězců (stejné vzory jako `AppleMapping` + pevné klíče), který bere `analog` i `button` u
+  tlačítek stejně. Ladicí řádek ukazuje surové klíče, takže neznámé jméno Backbone jde doplnit bez
+  dalšího buildu ovladače.
+- **Android:** `MainActivity` musí implementovat `GamepadsCompatibleActivity` (přeposlat
+  `dispatchKeyEvent` / `dispatchGenericMotionEvent`); pak plugin herní klávesy spotřebuje a Flutter
+  klávesnice je nevidí. Fáze J7 (K10).
+- **Rozhodnutí O6:** balíček `gamepads` stačí na vše z kap. 6.1. Doplněk: ~20 řádků Swiftu v
+  `AppDelegate` (vedle kanálu ikony), viz systémová gesta. Vlastní platform channel nad
+  `GCController` není potřeba.
+
+### Systémová gesta (iOS)
+
+- `GCControllerElement.preferredSystemGestureState` (iOS 14+): systém si smí vzít prvky svázané se
+  systémovým gestem (Home, Share/Capture, u některých ovladačů dlouhý stisk Options); výchozí stav
+  gesto zpracuje a aplikace vstup nedostane. Systém volbu nemusí respektovat.
+- WebKit (`GameControllerGamepad.mm`) nastavuje Home, Options a Menu na `disabled`, takže Safari je
+  stránce předá. `gamepads_darwin` stav nemění.
+- **F:** `AppDelegate` při připojení ovladače nastaví `buttonMenu` a `buttonOptions` na
+  `.alwaysReceive` (systém může gesto provést, aplikace vstup dostane vždy). Home / Backbone a
+  Capture se nemění (patří systému a aplikaci Backbone, R10 a plán kap. 2).
+- **Na zařízení ověřit:** že Menu a Options s Backbone do aplikace dojdou (ladicí řádek). Když ne,
+  Options → HUD přesunout na dlouhý stisk R3 a zapsat sem (kap. 6.1 plánu).
+
+### Orientace za běhu (F)
+
+- Flutter engine na iOS 16+ při `SystemChrome.setPreferredOrientations` volá
+  `setNeedsUpdateOfSupportedInterfaceOrientations` a, když aktuální orientace v nové masce není,
+  `requestGeometryUpdate` scény → rozhraní se otočí bez fyzického otočení telefonu (telefon v
+  Backbone už leží na šířku). **Na zařízení ověřit** (K1).
+- `Info.plist`: iPhone povoluje portrait + obě landscape; iPad všechny čtyři a **nemá
+  `UIRequiresFullScreen`** → iPad podporuje multitasking a systém mu zámek orientace z aplikace
+  ignoruje: iPad se dnes otáčí volně i přes `portraitUp` v `main.dart`. K9 (iPad beze změny) tím
+  platí samo; `orientations()` pro tablet nic nemění.
+- Stavový řádek a indikátor domovské obrazovky: `SystemChrome.setEnabledSystemUIMode(
+  SystemUiMode.immersiveSticky)` skryje stavový řádek a engine nastaví `prefersHomeIndicatorAutoHidden`
+  (indikátor se schová po chvíli bez dotyku); návrat `SystemUiMode.edgeToEdge`.
+- Start s připojeným ovladačem: `Gamepads.list()` před `runApp` (plugin je zaregistrovaný v
+  `didInitializeImplicitFlutterEngine`) a podle výsledku nastavit orientaci před prvním snímkem.
+
+### Dvojí vstup z kříže (F)
+
+- `KeyEvent.deviceType` plní Flutter **jen na Androidu** (z `RawKeyEventDataAndroid.eventSource`)
+  a jen při přesné shodě zdroje (`0x401` gamepad, `0x201` dpad, `0x01000010` joystick); složený
+  zdroj (např. `0x501`) vyjde jako `keyboard`. Na iOS a jinde je vždy `keyboard`.
+- iOS: embedder předává do `HardwareKeyboard` jen `UIPress` s `UIKey` (klávesnice); stisky ovladače
+  `UIKey` nemají, takže kříž Backbone do klávesnice nechodí. **Na zařízení ověřit** ladicím řádkem
+  (ukazuje i poslední klávesu).
+- Android (J7): s `GamepadsCompatibleActivity` plugin herní klávesy spotřebuje sám. F přesto
+  ignoruje klávesy s `deviceType ≠ keyboard`.
+
+### Safari a Gamepad API (W)
+
+- WebKit mapuje rozšířený profil na `mapping = "standard"`: A, B, X, Y = 0 … 3, L1 / R1 = 4 / 5,
+  L2 / R2 = 6 / 7 (analogová `value`), **Options = 8, Menu = 9**, L3 / R3 = 10 / 11, kříž 12 … 15,
+  Home 16. Osy 0 … 3, Y obráceně (nahoru záporně).
+- Ovladač připojený už před načtením stránky je pro stránku **neviditelný, dokud hráč nezmáčkne
+  tlačítko nebo nepohne páčkou** (ochrana proti fingerprintingu); teprve pak `gamepadconnected`.
+- `navigator.getGamepads()` vrací snímek stavu → číst jednou za snímek herní smyčky.
+- Stisk tlačítka ovladače není gesto uživatele (autoplay): `AudioContext` se odemkne až dotykem
+  nebo klávesou → toast `gamepadAudioHint`.
+- Vyžaduje zabezpečený kontext (Pages je HTTPS). Safari zámek orientace neumí → toast
+  `gamepadRotateHint`, když je ovladač aktivní a okno na výšku.
+
+### Hra (oba klienti)
+
+- **Kontextová tlačítka:** každá vrstva má vlastní tlačítko a vlastní podmínku (W `booth-answer`,
+  `photo-open`, obchod / bar, Hrát, akce auta Přesednout / Garáž, `travel-metro`, Na silnici z
+  `flowHud`; F `booths_layer`, `photo_layer`, `shops`, `hud.dart`, `fast_travel_layer`, …). Řetěz
+  Zvednout > Foťák > Bar / Koupit > Hrát > Přesednout ukazuje podle specs/photo.md a shops.md jedno
+  tlačítko, Metro / Trajekt a Na silnici jsou nezávislé → naráz nejvýš ~3. X = první viditelné v
+  pořadí z `specs/gamepad.md`, Y = druhé, jinak Mapa.
+- **Umístění modulu:** F `packages/drive_core/lib/src/gamepad.dart` (vedle `engine_audio.dart`),
+  W `web/src/gamepad/rules.ts` (vedle `web/src/audio/rules.ts`), oba v registru vektorů.
+- **Pohled a streamování:** okno `streaming` (3 vpřed, 1 vzad, 1 do stran, `keep` 3, chunk 256 m).
+  Pohled dozadu za jízdy kreslí projeté, ještě držené chunky; okraj hrozí jen těsně po startu nebo
+  teleportu a kryje ho prstenec `lod/` a mlha. Posun výřezu shora ≤ 0,35 · 221 m ≈ 77 m nepřekročí
+  boční chunk. Okno se nemění (`specs/camera.md` v4); klienti ověří snímkem.
+- **Popisky a šipky** se promítají přes kameru (F `CameraRig.toScreen` v `metropole_game.dart`,
+  `nature_labels.dart`, `scene3d.dart`), natočení přeberou samy.
+- **`Info.plist` klíče:** `GCSupportsControllerUserInteraction = YES` spolu s profilem
+  `GCSupportedGameControllers` → `ExtendedGamepad` dává odznak podpory ovladače v App Store a
+  uživatel si může mapování upravit v Nastavení systému (pak chodí přemapované prvky). Doplní se
+  ve fázi J7 spolu s popisem v obchodě.
+
+## Na zařízení zbývá ověřit (brána K1, `plans/verify.yaml` M12-J2, M12-J3)
+
+1. Jména prvků Backbone v ladicím řádku F (surové klíče) a že A/B/X/Y, L1/R1, L2/R2 plynule, L3/R3,
+   kříž, Menu, Options do aplikace dojdou; ve W totéž v Safari (indexy 0 … 15).
+2. Otočení na šířku za běhu bez fyzického otočení, start s ovladačem bez probliknutí, odpojení →
+   pauza a na výšku.
+3. Kříž neřídí auto (žádné klávesy z ovladače v ladicím řádku).
+4. Mapování a citlivost (K1): mrtvá zóna, křivka řízení, rychlost pohledu, hystereze R2.
+5. Rozpočet snímku na šířku (p99 ≤ 8,3 ms) na iPhonu a iPadu 6.

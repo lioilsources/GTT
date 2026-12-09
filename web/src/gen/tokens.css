@@ -391,6 +391,12 @@
   --color-radio-button: #0E0E12B3;
   --color-radio-row: #FFFFFF0F;
   --color-radio-row-on: #5CF2C226;
+  --color-gamepad-focus: #FFD23F;
+  --color-gamepad-focus-glow: #FFD23F55;
+  --color-gamepad-cursor: #FFFFFFEE;
+  --color-gamepad-cursor-ring: #0E0E12CC;
+  --color-gamepad-badge: #0E0E12CC;
+  --color-gamepad-badge-text: #FFFFFF;
   --color-weather-rain: #C8D8EC8C;
   --color-weather-fog: #D9DEE3;
   --color-weather-icon: #F2F4F7;

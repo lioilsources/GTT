@@ -1,6 +1,6 @@
 # Ovládání A/B/C
 
-**version: 4** · P1 · čísla v `content/tuning.yaml` (`controls`)
+**version: 5** · P1 · čísla v `content/tuning.yaml` (`controls`, ovladač `gamepad`)
 
 ## Účel
 Tři schémata pro jeden palec na výšku; výchozí je A. Vstup = dotyky v logických pixelech, výstup
@@ -49,6 +49,17 @@ klávesnicí. Dotykové prvky nesmí zakrývat hru tam, kde je nikdo nepoužív�
 ## Klávesnice (desktop)
 Šipky/WASD: doleva/doprava steer ∓1, dolů brake 1, nahoru boost; mezerník handbrake.
 
+## Ovladač a skládání vstupu (v5)
+Čtvrtý zdroj vstupu je ovladač (`specs/gamepad.md`): levá páčka řídí, A / R2 boost, B / L2 brzda
+(L2 plynule), L1 ruční brzda. Vstup se skládá z dotyku, klávesnice a ovladače na jednom místě:
+`steer` = hodnota s největší absolutní hodnotou (při shodě dotyk, klávesnice, ovladač), `brake` =
+maximum, `boost` a `handbrake` = logický součet. Klávesnice ignoruje události, které přišly z ovladače
+(F na Androidu `KeyEvent.deviceType ≠ keyboard`).
+- **Aktivní zařízení** (`touch | keyboard | gamepad`) je zdroj posledního vstupu a řídí jen
+  prezentaci. Rozšiřuje pravidlo v4: dokud je aktivní ovladač, dotykové prvky řízení se nekreslí;
+  po dotyku se kreslí zase. Kulatá tlačítka HUD zůstávají a s ovladačem nesou popisek tlačítka.
+- **Otočka a donut ovladačem:** páčka do strany + L1 (držet).
+
 ## Otočka (v3)
 Rychlé otočení o 180° (`specs/drive.md` v4 krok 3b) = ruční brzda + řízení do strany v jízdě aspoň
 `drive.uturn.min_mps`: A – palec do strany a druhým prstem (nebo tlačítkem Ruční brzda) ťuknout;
@@ -65,7 +76,8 @@ brzdy nebo srovnání řízení auto chytí. Vstup se nemění, jen popis.
 Městské tempo je jen `speed_mps.cruise` (`specs/drive.md` v2), rychleji jede jen boost, a ten
 hráč sám nenajde. Nápověda je krátký toast (stejný jako toast trasy, `nav.toast_s`) s textem
 podle aktivního ovládání: `boostHintA`, `boostHintB`, `boostHintC`; na zařízení s klávesnicí
-(W: primární ukazatel je jemný, `(pointer: fine)`; F: desktopová platforma) `boostHintKeys`.
+(W: primární ukazatel je jemný, `(pointer: fine)`; F: desktopová platforma) `boostHintKeys`; když je
+aktivní zařízení ovladač (v5) `boostHintPad`. Nápověda otočky stejně `uturnHintPad`.
 
 Čistý modul `BoostHint(tuning, shown)` (`shown` = kolikrát už se ukázala na tomto zařízení),
 `step(dt, speed, boost)` jednou za snímek s herním časem (pauza a minihra = 0) vrací
@@ -84,6 +96,8 @@ Po `show` i `used` klient uloží `shown` mimo uložení hry (nastavení zaříz
 (`{"shown": n}`) v dokumentech aplikace. Bez nápovědy jede autopilot (`?bench`, `?demo`).
 
 ## Změny verzí
+- v5: ovladač jako čtvrtý zdroj vstupu, skládání vstupu, aktivní zařízení, nápovědy `boostHintPad`
+  a `uturnHintPad` (`specs/gamepad.md`).
 - v4: rozvržení na šířku v násobcích kratší strany, na zařízení s klávesnicí se dotykové prvky
   kreslí až po prvním dotyku.
 - v3: tlačítko ruční brzdy i v A a B (otočka `specs/drive.md` v4 jde ve všech schématech), popisek

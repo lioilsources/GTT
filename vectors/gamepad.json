@@ -1,0 +1,8251 @@
+{
+ "module": "gamepad",
+ "specVersion": 1,
+ "$comment": "specs/gamepad.md v1 (game controller: dead zones, steering curve, triggers, hysteresis, edge actions, focus repeat, safety latch after a mode change); one action per frame; recorded by web (metro vectors record --client web --module gamepad).",
+ "cases": [
+  {
+   "name": "rest: nothing pressed, sticks centred",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 0,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "steering: full lock both ways, left stick Y does nothing while driving",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       1000,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 1000,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 1000,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       -1000,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": -1000,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": -1000,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       1000,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 1000,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       -1000,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": -1000,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       1000,
+       1000,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 603,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 707,
+      "ly": 707,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "steering curve: expo 500 softens the middle of the stick",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       160,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 5,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 11,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       250,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 65,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 117,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       500,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 289,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 411,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       750,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 601,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 705,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       900,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 829,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 882,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       -500,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": -289,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": -411,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       -160,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": -5,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": -11,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "radial dead zone: diagonal at the edge, square-range diagonal clipped to 1000",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       106,
+       106,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       107,
+       107,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       120,
+       120,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 7,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 15,
+      "ly": 15,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       1000,
+       1000,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 603,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 707,
+      "ly": 707,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       -1000,
+       -1000,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": -603,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": -707,
+      "ly": -707,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       150,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       151,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 1,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       -700,
+       700
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": -698,
+      "ry": 698,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "boost on R2 with hysteresis and on A",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       250,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       300,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       301,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 128,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": true,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       250,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 128,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": true,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       200,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 128,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": true,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       199,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       250,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 128,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": true,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 1,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": true,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       150,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 1,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": true,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "brake: B full, L2 analog over its dead zone, maximum of both",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       30,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       50,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       51,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 1,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       525,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 64,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 500,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 64,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 1000,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 2,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 1000,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       525,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 66,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 1000,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       525,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 64,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 500,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "edge actions while driving: hop, context, views, radio, phone, HUD; holding repeats nothing",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 32,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "hop"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 32,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 32,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "hop"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       1000,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 12,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "ctx1",
+       "ctx2"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 4096,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "view_next"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       1000,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 12288,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "view_prev"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 16384,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "radio_prev"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 32768,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "radio_next"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 512,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "phone"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 256,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "hud"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "held states: handbrake, horn, look back; right stick looks",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 16,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": true,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       -1000,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 16,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": -1000,
+      "brake": 0,
+      "boost": false,
+      "handbrake": true,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": -1000,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 1024,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": true,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       1000,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 2048,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": true,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 1000,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       500,
+       -400
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 450,
+      "ry": -360,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "overlay: A confirm, B back, Menu close, L1 / R1 tabs; no drive input",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 1,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "confirm"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 2,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "back"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 512,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "close"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 16,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "tab_prev"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 32,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "tab_next"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       1000,
+       0,
+       300,
+       -900
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 128,
+      "blocked": 0,
+      "navDir": "right",
+      "navMs": 400,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 1000,
+      "ly": 0,
+      "rx": 296,
+      "ry": -890,
+      "actions": [
+       "nav_right"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "focus repeat: d-pad held, first repeat after 400 ms, then every 120 ms",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 100,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 8192,
+      "blocked": 0,
+      "navDir": "down",
+      "navMs": 400,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_down"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 100,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 8192,
+      "blocked": 0,
+      "navDir": "down",
+      "navMs": 300,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 100,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 8192,
+      "blocked": 0,
+      "navDir": "down",
+      "navMs": 200,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 100,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 8192,
+      "blocked": 0,
+      "navDir": "down",
+      "navMs": 100,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 100,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 8192,
+      "blocked": 0,
+      "navDir": "down",
+      "navMs": 120,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_down"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 100,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 8192,
+      "blocked": 0,
+      "navDir": "down",
+      "navMs": 20,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 100,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 8192,
+      "blocked": 0,
+      "navDir": "down",
+      "navMs": 40,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_down"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 100,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 8192,
+      "blocked": 0,
+      "navDir": "down",
+      "navMs": 60,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_down"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 100,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 8192,
+      "blocked": 0,
+      "navDir": "down",
+      "navMs": 80,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_down"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 100,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 8192,
+      "blocked": 0,
+      "navDir": "down",
+      "navMs": 100,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_down"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 100,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 100,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 32768,
+      "blocked": 0,
+      "navDir": "right",
+      "navMs": 400,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_right"
+      ]
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "focus from the left stick: dominant axis over nav_on_pm, d-pad wins",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       -800,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "down",
+      "navMs": 400,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": -764,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_down"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       -800,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "down",
+      "navMs": 384,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": -764,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       600,
+       500,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "right",
+      "navMs": 400,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 570,
+      "ly": 475,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_right"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       500,
+       500,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 463,
+      "ly": 463,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       400,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 294,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       -900,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 4096,
+      "blocked": 0,
+      "navDir": "up",
+      "navMs": 400,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": -882,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_up"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "no catch-up: a long frame makes at most one focus step",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 16384,
+      "blocked": 0,
+      "navDir": "left",
+      "navMs": 400,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_left"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 1000,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 16384,
+      "blocked": 0,
+      "navDir": "left",
+      "navMs": 120,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_left"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 1000,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 16384,
+      "blocked": 0,
+      "navDir": "left",
+      "navMs": 120,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_left"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 0,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 16384,
+      "blocked": 0,
+      "navDir": "left",
+      "navMs": 120,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "safety latch: A that closed a card does not boost until released",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 1,
+      "blocked": 1,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 1,
+      "blocked": 1,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 1,
+      "blocked": 1,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 1,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": true,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 1,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": true,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "safety latch: B held while braking does not go back in the phone; R2 trigger latched too",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       800,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 130,
+      "blocked": 130,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       800,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 130,
+      "blocked": 130,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       250,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 130,
+      "blocked": 130,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       100,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 2,
+      "blocked": 2,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 2,
+      "blocked": 2,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "overlay",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "overlay",
+      "down": 2,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "back"
+      ]
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "controller already held at start: the first step blocks pressed buttons, axes count at once",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       1000,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       1000,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 17,
+      "blocked": 17,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 1000,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 1000,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       1000,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 1,
+      "blocked": 1,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 1000,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 1000,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       1000,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 1000,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 1000,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 1,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": true,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "minigame: A is the pointer (hold = drag), B and Menu pause, d-pad and stick move by steps",
+   "config": {
+    "deadPm": 150,
+    "expoPm": 500,
+    "trigDeadPm": 50,
+    "onPm": 300,
+    "offPm": 200,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "minigame",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "minigame",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "minigame",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "minigame",
+      "down": 1,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": true,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "minigame",
+      "axes": [
+       700,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "minigame",
+      "down": 1,
+      "blocked": 0,
+      "navDir": "right",
+      "navMs": 400,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": true,
+      "lx": 647,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_right"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "minigame",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "minigame",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "minigame",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "minigame",
+      "down": 2,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "pause"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "minigame",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "minigame",
+      "down": 512,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "pause"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "minigame",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1000,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "minigame",
+      "down": 4096,
+      "blocked": 0,
+      "navDir": "up",
+      "navMs": 400,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": [
+       "nav_up"
+      ]
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "minigame",
+      "axes": [
+       0,
+       900,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "minigame",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "up",
+      "navMs": 384,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 882,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "minigame",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       1000,
+       1000,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "minigame",
+      "down": 48,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "linear config: no dead zone, no curve, plain threshold",
+   "config": {
+    "deadPm": 0,
+    "expoPm": 0,
+    "trigDeadPm": 0,
+    "onPm": 500,
+    "offPm": 500,
+    "navOnPm": 500,
+    "navFirstMs": 400,
+    "navRepeatMs": 120,
+    "map": {
+     "drive": [
+      "boost",
+      "brake",
+      "ctx1",
+      "ctx2",
+      "handbrake",
+      "hop",
+      "brake",
+      "boost",
+      "hud",
+      "phone",
+      "horn",
+      "look_back",
+      "view_next",
+      "view_prev",
+      "radio_prev",
+      "radio_next"
+     ],
+     "overlay": [
+      "confirm",
+      "back",
+      "none",
+      "none",
+      "tab_prev",
+      "tab_next",
+      "none",
+      "none",
+      "none",
+      "close",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ],
+     "minigame": [
+      "pointer",
+      "pause",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "pause",
+      "none",
+      "none",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+     ]
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 1,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 1,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       333,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 333,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 333,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       -999,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": -999,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": -999,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 1,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       500,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       501,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 128,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": true,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "dtMs": 16,
+      "mode": "drive",
+      "axes": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "buttons": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       499,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "state": {
+      "mode": "drive",
+      "down": 0,
+      "blocked": 0,
+      "navDir": "",
+      "navMs": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": false,
+      "handbrake": false,
+      "horn": false,
+      "lookBack": false,
+      "pointer": false,
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "actions": []
+     }
+    }
+   ],
+   "result": null
+  }
+ ]
+}

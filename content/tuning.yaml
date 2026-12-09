@@ -2118,3 +2118,35 @@ engine_audio:
     mini_momiji: {kind: piston, cyl: 3, idle_rpm: 900, max_rpm: 7500, gears: 5, pitch: 1.0, rough: 0.2, tone: 1.3, gain: 0.75}
     taxi_kumo: {kind: piston, cyl: 4, idle_rpm: 700, max_rpm: 5500, gears: 4, pitch: 1.0, rough: 0.1, tone: 0.85, gain: 0.85}
     taxi_hk_red: {kind: piston, cyl: 4, idle_rpm: 700, max_rpm: 5500, gears: 5, pitch: 1.0, rough: 0.1, tone: 0.85, gain: 0.85}
+
+# Game controller (specs/gamepad.md v1, Prompts/08-METROPOLE_GAMEPAD_PLAN.md). Axes and buttons in
+# per mille in the P0 module; defaults to be tuned on the device (gate K1).
+gamepad:
+  stick_dead_pm: 150            # radial dead zone of both sticks, per mille
+  steer_expo_pm: 500            # 0 = linear, 1000 = quadratic
+  trigger_dead_pm: 50           # L2 / R2 below this = 0
+  boost_on_pm: 300              # a button (R2 for boost) counts as pressed above this
+  boost_off_pm: 200             # ... and released below this (hysteresis)
+  nav_on_pm: 500                # stick deflection that counts as one focus step
+  nav_repeat_first_ms: 400
+  nav_repeat_ms: 120
+  disconnect_grace_s: 1.0       # short Bluetooth drop-outs are ignored
+  look:
+    yaw_max_deg: {chase: 120.0, cockpit: 100.0}
+    pitch_max_deg: 12.0         # chase
+    horizon_shift: 0.12         # cockpit, fraction of the screen height
+    pan_frac: 0.35              # topdown / high, fraction of the view width
+    follow_rate: 10.0           # 1/s towards the stick target
+    return_rate: 6.0            # 1/s back to zero after the stick is released
+  cursor: {speed_px_s: 700.0, step_px: 24}
+  minigame: {min_height_px: 560, virtual_w: 400, virtual_h: 640}
+  # Button → action per mode (specs/gamepad.md "Config"); ids by position: A bottom, B right, X left,
+  # Y top. Home and Capture are never read.
+  map:
+    drive: {a: boost, b: brake, x: ctx1, y: ctx2, l1: handbrake, r1: hop, l2: brake, r2: boost,
+            options: hud, menu: phone, l3: horn, r3: look_back, up: view_next, down: view_prev,
+            left: radio_prev, right: radio_next}
+    overlay: {a: confirm, b: back, x: none, y: none, l1: tab_prev, r1: tab_next, l2: none, r2: none,
+              options: none, menu: close, l3: none, r3: none, up: nav, down: nav, left: nav, right: nav}
+    minigame: {a: pointer, b: pause, x: none, y: none, l1: none, r1: none, l2: none, r2: none,
+               options: none, menu: pause, l3: none, r3: none, up: nav, down: nav, left: nav, right: nav}

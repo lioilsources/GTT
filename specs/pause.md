@@ -1,6 +1,7 @@
 # Pauza hry pod překryvy
 
-**version: 1** · P2 (kdy se hra zastaví, oba klienti) · dogfooding Ol1na 2026-11-22 · parita F-034
+**version: 2** · P2 (kdy se hra zastaví, oba klienti) · dogfooding Ol1na 2026-11-22 · parita F-034 ·
+v2: ovladač (`specs/gamepad.md`)
 
 ## Účel
 
@@ -42,6 +43,16 @@ hru nezastaví.
 - Kreslení běží dál (svět stojí, překryv se animuje). Rádio se zastaví nebo ztiší podle
   `specs/radio.md` „Kdy hraje“ (aplikace Rádio v telefonu hraje dál).
 - Telefon už jízdu jen nezpomaluje (`phone.time_scale` se nepoužívá), zastaví ji.
+
+## Ovladač (v2)
+
+- Registr překryvů dává modulu `gamepad` režim: otevřený překryv = `overlay`, minihra mimo auto =
+  `minigame`, jinak `drive`. Vstup jízdy z ovladače je mimo `drive` nulový, shodně s pravidlem výše.
+- **Pojistka:** tlačítko ovladače držené ve chvíli změny režimu se nepočítá, dokud ho hráč nepustí
+  (`specs/gamepad.md` „Pravidla step“ 2), takže A, které zavřelo kartu, nezapne boost.
+- **Odpojení ovladače za jízdy** (po `gamepad.disconnect_grace_s`): otevře se telefon (pauza, auto
+  nesmí jet bez řidiče), F na telefonu se otočí na výšku, HUD je vidět.
+- Při otevření překryvu se pohled páčkou srovná (`specs/camera.md` v4).
 
 ## Implementace
 

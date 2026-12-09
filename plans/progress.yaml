@@ -6,7 +6,7 @@
 # reopened: list of {date, reason} when an item went back from hotovo/ověřeno (regression).
 # Dropped scope: M0 point 5 (Flutter web build) – replaced by D1, see docs/m0.md.
 
-milestones: [M0, D0, D1, D2, M1, D3, M3, M2, M4, M5, L, M6, M7, M8, M9, M10, M11]
+milestones: [M0, D0, D1, D2, M1, D3, M3, M2, M4, M5, L, M6, M7, M8, M9, M10, M11, M12]
 
 items:
   # ---------- M0 – Hračka (scope)
@@ -449,6 +449,18 @@ items:
   - {id: M11-A2, milestone: M11, name: "60 fps v Hongkongu na obou telefonech, iPad 6 hratelný", size: S, status: todo}
   - {id: M11-A3, milestone: M11, name: "přepnutí všech měst 10× bez pádu", size: S, status: "čeká na Ol1na", started: 2026-12-07T04:00, done: 2026-12-07T04:45, evidence: "web/test/citySoak.test.ts se sedmi balíčky (NYC → … → Rio → Hongkong) 10× bez pádu a úniku těl (#564); na Ol1novi: totéž v appce na telefonu"}
   - {id: M11-A4, milestone: M11, name: "matice parity pro rozsah M11 zelená", size: M, status: hotovo, started: 2026-12-07T17:05, done: 2026-12-07T17:10, evidence: "run/bin/metro parity report: parity green; F-140…F-145 (Hongkong v klientech, místní auta, patrová tramvaj, Mahjong, xiangqi, Dračí lodě) done ve W i F"}
+  # ---------- M12 – Ovladač (plans/M12_GAMEPAD.md, Prompts/08-METROPOLE_GAMEPAD_PLAN.md)
+  - {id: M12-J0, milestone: M12, name: "ověření bez zařízení: balíček gamepads (iOS jména, L2/R2, L3/R3, Menu/Options, připojení), systémová gesta, orientace za běhu, KeyEvent.deviceType, Safari Gamepad API; volba O6", size: S, status: hotovo, started: 2026-12-09T11:00, done: 2026-12-09T11:20,
+     evidence: "plans/M12_GAMEPAD.md (nálezy ze zdrojů gamepads 0.1.15 / gamepads_darwin 0.1.4, WebKit GameControllerGamepad.mm, Flutter hardware_keyboard.dart, dokumentace Apple); O6 = balíček gamepads se surovými událostmi + Menu/Options .alwaysReceive v AppDelegate"}
+  - {id: M12-J1, milestone: M12, name: "sdílená vrstva: specs/gamepad.md v1, controls v5, camera v4, pause v2, phone v9, minigames v3, tuning gamepad, i18n gamepad*, tokeny color.gamepad, vektory gamepad, parita F-160…F-166", size: M, status: hotovo, started: 2026-12-09T11:05, done: 2026-12-09T11:25,
+     evidence: "run/bin/metro validate, metro vectors check (17 případů vectors/gamepad.json nahraných klientem W), metro gen --check"}
+  - {id: M12-J2, milestone: M12, name: "W: jízda ovladačem – modul, čtení getGamepads, skládání vstupu, pohled páčkou, předchozí pohled, rádio, HUD, nápovědy, oddíl Ovladač v Nastavení, ladicí řádek", size: L, status: todo}
+  - {id: M12-J3, milestone: M12, name: "F: jízda ovladačem a na šířku – zdroj gamepads, skládání vstupu, orientace s ovladačem, rozvržení hry a HUD na šířku, pohled, rádio, HUD, Nastavení, ladicí řádek", size: L, status: todo}
+  - {id: M12-K1, milestone: M12, name: "brána K1: mapování a citlivost s Backbone na iPhonu (W v Safari i F)", size: S, status: todo}
+  - {id: M12-J4, milestone: M12, name: "překryvy ovladačem: A, B, fokus a záložky, všechny překryvy na šířku (F-164)", size: L, status: todo}
+  - {id: M12-J5, milestone: M12, name: "minihry na šířku: virtuální okno, kurzor, přímé mapování her s klávesnicí (F-165), brána K2", size: L, status: todo}
+  - {id: M12-J6, milestone: M12, name: "minihry přestavěné na šířku (jen po K2)", size: L, status: todo}
+  - {id: M12-J7, milestone: M12, name: "Android s ovladačem, Info.plist GCSupportedGameControllers, zmínka v popisu aplikace", size: M, status: todo}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
   tests: {total: 3241, passing: 3241, measured: 2026-12-09T09:32}   # metro progress --tests
