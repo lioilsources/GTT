@@ -173,6 +173,32 @@ void main() {
       s.update(out..reset());
       expect(out.brake, 1);
     });
+
+    // specs/controls.md v4: in landscape the pads are laid out in units of the shorter side.
+    test('landscape layout: sizes from the height, edges kept; portrait unchanged', () {
+      final p = handbrakeButtonRect(w, h);
+      expect(p.left, closeTo(w * 0.03, 1e-9));
+      expect(p.top, closeTo(h - w * 0.3, 1e-9));
+      expect(p.width, closeTo(w * 0.17, 1e-9));
+      expect(SchemeB.boostButton(w, h).left, closeTo(w * 0.38, 1e-9));
+      expect(SchemeC.pedal(w, h).left, closeTo(w * 0.8, 1e-9));
+      const lw = 915.0, lh = 412.0;
+      final l = handbrakeButtonRect(lw, lh);
+      expect(l.width, closeTo(lh * 0.17, 1e-9));
+      expect(l.top, closeTo(lh - lh * 0.3, 1e-9));
+      final b = SchemeB.boostButton(lw, lh);
+      expect(b.left + b.width / 2, closeTo(lw / 2, 1e-9));
+      final pd = SchemeC.pedal(lw, lh);
+      expect(pd.left + pd.width, closeTo(lw - lh * 0.03, 1e-9));
+      expect(SchemeC.wheelRadius(lw, lh), closeTo(lh * 0.2, 1e-9));
+      expect(SchemeC.wheelCentre(lw, lh).y - SchemeC.wheelRadius(lw, lh), greaterThan(lh / 2));
+      final a = SchemeA(c);
+      final out = ControlInput();
+      a.down(1, (x: 400, y: 200), lw, lh);
+      a.move(1, (x: 400 + c.aFullSteerWidth * lh, y: 200), lw, lh);
+      a.update(out);
+      expect(out.steer, closeTo(1, 1e-9));
+    });
   });
 
   test('layer tracker never lifts a ground car onto a crossing bridge', () {

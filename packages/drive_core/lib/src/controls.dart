@@ -41,8 +41,15 @@ bool _inRect(ScreenRect r, ScreenPt p, double pad) =>
 
 enum ControlSchemeId { a, b, c }
 
-/// The handbrake button bottom left, the same rect in A, B and C (specs/controls.md v3).
-ScreenRect handbrakeButtonRect(double w, double h) => (left: w * 0.03, top: h - w * 0.3, width: w * 0.17, height: w * 0.17);
+/// Layout unit (specs/controls.md v4): the shorter screen side, so in landscape the pads keep their
+/// portrait size instead of growing with the width; in portrait it is the width.
+double layoutUnit(double w, double h) => math.min(w, h);
+
+/// The handbrake button bottom left, the same rect in A, B and C (specs/controls.md v3, v4).
+ScreenRect handbrakeButtonRect(double w, double h) {
+  final u = layoutUnit(w, h);
+  return (left: u * 0.03, top: h - u * 0.3, width: u * 0.17, height: u * 0.17);
+}
 
 /// A touch layout: pointer events in, [ControlInput] out. Pure logic; the app draws the hints
 /// from the read-only state each scheme exposes.
@@ -123,7 +130,7 @@ class SchemeA extends ControlScheme {
     if (_hand.isNotEmpty) out.handbrake = true;
     if (_main == null) return;
     final t = tuning;
-    out.steer = ((pos.x - origin.x) / (t.aFullSteerWidth * _w)).clamp(-1.0, 1.0);
+    out.steer = ((pos.x - origin.x) / (t.aFullSteerWidth * layoutUnit(_w, _h))).clamp(-1.0, 1.0);
     final v = (pos.y - origin.y) / _h;
     if (v > t.aDeadZoneHeight) out.brake = ((v - t.aDeadZoneHeight) / t.aFullBrakeHeight).clamp(0.0, 1.0);
     if (v < -t.aDeadZoneHeight) out.boost = true;
@@ -149,9 +156,11 @@ class SchemeB extends ControlScheme {
   @override
   ControlSchemeId get id => ControlSchemeId.b;
 
-  /// Layout in screen-width units (presentation, specs/controls.md v2).
-  static ScreenRect boostButton(double w, double h) =>
-      (left: w * 0.38, top: h - w * 0.28, width: w * 0.24, height: w * 0.2);
+  /// Layout in layout units (presentation, specs/controls.md v2, v4), centred.
+  static ScreenRect boostButton(double w, double h) {
+    final u = layoutUnit(w, h);
+    return (left: w / 2 - u * 0.12, top: h - u * 0.28, width: u * 0.24, height: u * 0.2);
+  }
 
   @override
   void down(int pointer, ScreenPt p, double screenW, double screenH) {
@@ -212,12 +221,19 @@ class SchemeC extends ControlScheme {
   @override
   ControlSchemeId get id => ControlSchemeId.c;
 
-  static ScreenPt wheelCentre(double w, double h) => (x: w / 2, y: h - w * 0.26);
-  static double wheelRadius(double w) => w * 0.2;
-  static ScreenRect pedal(double w, double h) => (left: w * 0.8, top: h - w * 0.42, width: w * 0.17, height: w * 0.3);
+  // Layout in layout units (specs/controls.md v4): wheel centred, pedal and Boost right.
+  static ScreenPt wheelCentre(double w, double h) => (x: w / 2, y: h - layoutUnit(w, h) * 0.26);
+  static double wheelRadius(double w, double h) => layoutUnit(w, h) * 0.2;
+  static ScreenRect pedal(double w, double h) {
+    final u = layoutUnit(w, h);
+    return (left: w - u * 0.2, top: h - u * 0.42, width: u * 0.17, height: u * 0.3);
+  }
+
   static ScreenRect handButton(double w, double h) => handbrakeButtonRect(w, h);
-  static ScreenRect boostButton(double w, double h) =>
-      (left: w * 0.8, top: h - w * 0.64, width: w * 0.17, height: w * 0.17);
+  static ScreenRect boostButton(double w, double h) {
+    final u = layoutUnit(w, h);
+    return (left: w - u * 0.2, top: h - u * 0.64, width: u * 0.17, height: u * 0.17);
+  }
 
   double _angle(ScreenPt p, double w, double h) {
     final c = wheelCentre(w, h);
@@ -233,7 +249,7 @@ class SchemeC extends ControlScheme {
       _boost.add(pointer);
     } else if (_inRect(handButton(screenW, screenH), p, 8)) {
       _hand.add(pointer);
-    } else if (_wheel == null && math.sqrt(math.pow(p.x - c.x, 2) + math.pow(p.y - c.y, 2)) < wheelRadius(screenW) * 1.6) {
+    } else if (_wheel == null && math.sqrt(math.pow(p.x - c.x, 2) + math.pow(p.y - c.y, 2)) < wheelRadius(screenW, screenH) * 1.6) {
       _wheel = pointer;
       _grabAngle = _angle(p, screenW, screenH) - wheelAngle;
     }

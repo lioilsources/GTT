@@ -31,6 +31,7 @@ import { drawPedBubbles, PedView } from './render/pedView';
 import { Tuning } from './gen/tuning';
 import { TrafficView } from './render/trafficView';
 import { ShipView } from './render/shipView';
+import { FarSceneryView } from './render/farScenery';
 import { TramView } from './render/tramView';
 import { installPassport } from './passport/hud';
 import { overlays, PauseGate } from './pause';
@@ -222,6 +223,17 @@ async function main(): Promise<void> {
   if (tramView) tramView.terrain = city.terrain;
   // Ships on the ferry routes (specs/nature.md v2 "Lodě"): scenery, none without ferries.pb.
   const shipView = city.ferries.length > 0 ? new ShipView(view.scene, city.ferries, tuning) : null;
+  // Far scenery (specs/models.md v10): the Corcovado silhouette and the Sugarloaf cable car, 3D views only.
+  const farScenery = city.silhouettes.length + city.cableways.length > 0
+    ? new FarSceneryView(view.scene, city.silhouettes, city.cableways, tuning, (x, y) => city.terrain.terrainAt(x, y))
+    : null;
+  // After WorldView.render placed the camera, before the scene draws: the pull-in is centred in the eye.
+  if (farScenery) {
+    view.scene.onBeforeRenderObservable.add(() => {
+      const e = view.camera.position, c = drive.car;
+      farScenery.update(drive.time, e.x, e.z, e.y, c.x, c.y, view.chase, c.layer, view.palette);
+    });
+  }
   pedView.terrain = city.terrain;
   // Police and wanted level (specs/police.md).
   const police = installPolice({ drive, cars: fleet, tuning, t, hud: $('hud'), scene: view.scene });
@@ -1053,7 +1065,7 @@ async function main(): Promise<void> {
   }
   if (import.meta.env.DEV || params.has('debug')) {
     (window as unknown as Record<string, unknown>)['metro'] = {
-      engine, view, drive, fleet, city, tuning, frameTimes, pilot, quality, switches, profile, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView, engineAudio,
+      engine, view, drive, fleet, city, tuning, frameTimes, pilot, quality, switches, profile, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView, engineAudio, farScenery,
       timing: () => ({ firstFrameMs, loadMs }),
       setCamera,
       appIcon,

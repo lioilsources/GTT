@@ -167,7 +167,15 @@ class Scene3D {
     if (cockpit) {
       final c = t.camera.cockpit;
       final p = cockpitPose(car.x, car.y, carZ(), rig.heading, c);
-      return View3(p, size.width, size.height, c.fovDeg, near: c.nearM);
+      return View3(
+        p,
+        size.width,
+        size.height,
+        cockpitFovDeg(c, size.width, size.height),
+        near: c.nearM,
+        horizontalFov: true,
+        shift: cockpitShift(c),
+      );
     }
     final c = t.camera.chase;
     final p = chasePose(
@@ -573,10 +581,14 @@ class Scene3D {
       _trees.removeRange(cap, _trees.length);
     }
     final camH = t.camera.topdown.heightM;
+    // specs/camera.md v3: no trunk within tree_clear_m of the eye (the car drives through soft trees).
+    final clear = t.camera.treeClearM;
     for (final tr in _trees) {
       final dx = tr.x - car.x, dy = tr.y - car.y;
+      final ex = tr.x - e.x, ey = tr.y - e.y;
       final zg = _heightAt(tr.x, tr.y, 0);
-      addTree(m, tr, zg, pal, t, camH, trunk: dx * dx + dy * dy < trunkPostM * trunkPostM);
+      addTree(m, tr, zg, pal, t, camH,
+          trunk: dx * dx + dy * dy < trunkPostM * trunkPostM && ex * ex + ey * ey >= clear * clear);
     }
   }
 
