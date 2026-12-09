@@ -220,8 +220,8 @@ Kreslí se jen v pohledech za autem a z kokpitu (oba klienti), ne shora a ne v t
 - **Kdy:** socha vždy (v 3D pohledu, mimo tunel); masiv jen, když je auto vodorovně dál než
   `models.silhouette.massif_min_m` od kotvy (bližší hora je v terénu chunků a vzdáleného prstence).
 - **Vtažení (obraz se nemění):** oko `E`, kotva `A` = (anchor_x, anchor_y, base_z) v m,
-  `d = |A − E|`, `r` = poloměr masivu (`(massif_n − 1) / 2 · massif_step`, 0 když se masiv
-  nekreslí), `k = min(1, draw_m / (d + r))` (`models.silhouette.draw_m`, před oblohou W (1 900 m)
+  `d = |A − E|`, `r` = poloměr masivu k rohu (`√2 · (massif_n − 1) / 2 · massif_step`, 0 když se
+  masiv nekreslí), `k = min(1, draw_m / (d + r))` (`models.silhouette.draw_m`, před oblohou W (1 900 m)
   a vzdálenou rovinou obou klientů (W 2 280 m, F 2 400 m): ani zadní okraj masivu za ni nesahá). Každý vrchol `P` sochy i masivu se kreslí v
   `E + (P − E) · k`: stejnolehlost se středem v oku nemění průmět, jen hloubku, takže socha
   i hora 3–5 km daleko se vejdou před vzdálenou rovinu. Výška vrcholu sochy `base_z + z`
