@@ -451,7 +451,7 @@ items:
   - {id: M11-A4, milestone: M11, name: "matice parity pro rozsah M11 zelená", size: M, status: hotovo, started: 2026-12-07T17:05, done: 2026-12-07T17:10, evidence: "run/bin/metro parity report: parity green; F-140…F-145 (Hongkong v klientech, místní auta, patrová tramvaj, Mahjong, xiangqi, Dračí lodě) done ve W i F"}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 3232, passing: 3232, measured: 2026-12-09T07:52}   # metro progress --tests
+  tests: {total: 3241, passing: 3241, measured: 2026-12-09T09:32}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}
