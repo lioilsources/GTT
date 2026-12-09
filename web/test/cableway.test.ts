@@ -226,7 +226,7 @@ describe.skipIf(rioModelsVersion() < 3)('Rio pack (models_version 3)', () => {
 
   it('has the Corcovado silhouette and the Sugarloaf cable car', async () => {
     const city = await City.load(src);
-    expect(city.silhouettes.map((s) => s.landmarkId)).toEqual(['corcovado_summit']);
+    expect(city.silhouettes.map((s) => s.landmarkId)).toEqual(['corcovado_summit', 'sugarloaf']);
     const s = city.silhouettes[0]!;
     expect(s.tris.length / 3).toBeLessThanOrEqual(tuning.models.silhouette.maxTris);
     expect(s.massifN % 2).toBe(1);
