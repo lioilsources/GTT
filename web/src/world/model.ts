@@ -2,7 +2,7 @@ import type { Graph, Landmarks, Manifest, Spots, TramGraph } from '../gen/pb/cit
 import { RoadClass } from '../gen/pb/citypack_pb';
 import { decodeFerries, decodeGraph, decodeLandmarks, decodeManifest, decodeSpots, decodeTrams, type PackSource } from './citypack';
 import { ferryRoutesFromPb, type FerryRoute } from './ferries';
-import { loadModels, type ModelData } from './models';
+import { loadModelsPack, type CablewayData, type ModelData, type SilhouetteData } from './models';
 import { Terrain } from './terrain';
 
 /** A drivable road edge in world metres (port of world_engine model.dart). */
@@ -414,6 +414,10 @@ export class City {
     readonly models: ModelData[] = [],
     /** Ferry routes for the ships (specs/nature.md v2 "Lodě", ferries.pb); empty without them. */
     readonly ferries: FerryRoute[] = [],
+    /** Far-only landmark silhouettes (specs/models.md v10); empty without them. */
+    readonly silhouettes: SilhouetteData[] = [],
+    /** Cable cars as scenery (specs/models.md v10); empty without them. */
+    readonly cableways: CablewayData[] = [],
   ) {
     this.chunkKeys = new Set(manifest.chunks.map((c) => chunkKey(c.x, c.y)));
     this.terrain = new Terrain(manifest, graph);
@@ -464,7 +468,7 @@ export class City {
     const manifest = await decodeManifest(m!);
     if (manifest.formatVersion !== 1) throw new Error(`citypack format ${manifest.formatVersion} is not supported`);
     const graph = await decodeGraph(g!);
-    const models = await loadModels(src, manifest.modelsVersion, manifest.chunkM);
+    const mp = await loadModelsPack(src, manifest.modelsVersion, manifest.chunkM);
     return new City(
       manifest,
       RoadGraph.fromPb(graph),
@@ -474,8 +478,10 @@ export class City {
       ringM(manifest.area),
       graph,
       trams,
-      models,
+      mp.models,
       ferries,
+      mp.silhouettes,
+      mp.cableways,
     );
   }
 }
