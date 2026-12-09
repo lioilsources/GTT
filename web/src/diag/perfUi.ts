@@ -13,7 +13,7 @@ const PART_KEY: Record<FrameSection, MessageKey> = {
 };
 
 const SWITCH_KEY: Record<PerfSwitch, MessageKey> = {
-  radio: 'perfOffRadio', coop: 'perfOffCoop', traffic: 'perfOffTraffic', peds: 'perfOffPeds', trams: 'perfOffTrams', trees: 'perfOffTrees',
+  radio: 'perfOffRadio', coop: 'perfOffCoop', traffic: 'perfOffTraffic', peds: 'perfOffPeds', trams: 'perfOffTrams', trees: 'perfOffTrees', audio: 'perfOffAudio',
 };
 
 export const perfPartName = (t: T, s: FrameSection): string => t(PART_KEY[s]);

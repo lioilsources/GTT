@@ -46,6 +46,8 @@ export interface RadioFeature {
   setDisabled(off: boolean): void;
   /** Share of one core the synthesis takes (0..1), null when it does not run. */
   readonly load: number | null;
+  /** True while a host break plays (specs/radiotalk.md); the engine sound ducks under it. */
+  readonly talking: boolean;
 }
 
 const NOTE_SVG =
@@ -311,6 +313,9 @@ export function installRadio(env: RadioEnv): RadioFeature {
     get load() {
       const m = mode();
       return node && (m === 'play' || m === 'duck') ? load : null;
+    },
+    get talking() {
+      return talking !== null;
     },
     setDisabled(off) {
       if (off === disabled) return;
