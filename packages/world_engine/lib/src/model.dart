@@ -1,10 +1,12 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'cableway.dart';
 import 'citypack.dart';
 import 'models.dart';
 import 'nature.dart';
 import 'ships.dart';
+import 'silhouette.dart';
 import 'terrain.dart';
 import 'tracks.dart';
 import 'package:shared_gen/citypack_pb.dart' as pb;
@@ -311,14 +313,36 @@ Float32List _ringM(List<int> dm) {
 
 /// The models of a pack (specs/models.md): none when the manifest has `models_version` 0, the file
 /// is missing or it does not decode; the pack still works with its footprints.
-List<ModelData> loadModels(int modelsVersion, Uint8List? gz) {
-  if (modelsVersion < 1 || gz == null) return const [];
+List<ModelData> loadModels(int modelsVersion, Uint8List? gz) => loadModelsPack(modelsVersion, gz).models;
+
+/// What `models.pb` holds for F.
+typedef ModelsPack = ({List<ModelData> models, List<SilhouetteData> silhouettes, List<CablewayData> cableways});
+
+const ModelsPack _noModels = (models: [], silhouettes: [], cableways: []);
+
+/// The models of a pack and (v10, models_version 3) its far silhouettes and cableways; an older
+/// pack has none of the latter (empty lists).
+ModelsPack loadModelsPack(int modelsVersion, Uint8List? gz) {
+  if (modelsVersion < 1 || gz == null) return _noModels;
   try {
-    return prepareModels(decodeModels(gz));
+    return modelsPackOf(decodeModels(gz));
   } catch (_) {
-    return const [];
+    return _noModels;
   }
 }
+
+/// [ModelsPack] of a decoded `models.pb`.
+ModelsPack modelsPackOf(pb.Models m) => (
+  models: prepareModels(m),
+  silhouettes: [
+    for (final s in m.silhouettes)
+      if (s.hasPart() && s.part.triangles.isNotEmpty) SilhouetteData.fromPb(s),
+  ],
+  cableways: [
+    for (final c in m.cableways)
+      if (c.stations.length >= 6) CablewayData.fromPb(c),
+  ],
+);
 
 /// The static, always-loaded part of a citypack.
 class City {
@@ -333,6 +357,8 @@ class City {
     this.trams,
     this.models,
     this.ferries,
+    this.silhouettes,
+    this.cableways,
   );
 
   final pb.Manifest manifest;
@@ -351,6 +377,12 @@ class City {
   /// Landmark models (`models.pb`, specs/models.md): the roof plans F draws from above; empty
   /// without the file, with `Manifest.models_version` 0 or when it fails to decode.
   final List<ModelData> models;
+
+  /// Far landmark silhouettes (specs/models.md v10 "Vzdálená silueta"); empty in an older pack.
+  final List<SilhouetteData> silhouettes;
+
+  /// Cable cars as scenery (specs/models.md v10 "Lanovka"); empty in an older pack.
+  final List<CablewayData> cableways;
 
   /// Ferry routes the ships sail (`ferries.pb`, specs/nature.md v2 "Lodě"); empty in an older pack.
   final List<FerryRoute> ferries;
@@ -403,6 +435,7 @@ class City {
       throw StateError('citypack format ${m.formatVersion} is not supported');
     }
     final graph = decodeGraph(files[1]!);
+    final mp = loadModelsPack(m.modelsVersion, files[5]);
     return City._(
       m,
       RoadGraph.fromPb(graph),
@@ -412,8 +445,10 @@ class City {
       _ringM(m.area),
       graph,
       files[4] == null ? TrackGraph.empty() : TrackGraph.fromPb(decodeTrams(files[4]!)),
-      loadModels(m.modelsVersion, files[5]),
+      mp.models,
       files[6] == null ? const [] : ferryRoutesOf(decodeFerries(files[6]!)),
+      mp.silhouettes,
+      mp.cableways,
     );
   }
 }

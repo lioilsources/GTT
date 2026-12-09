@@ -74,6 +74,83 @@ class Mesh3 {
     return _nv++;
   }
 
+  /// Far scenery (specs/models.md v10 "Vtažení"): vertices from [from] on are moved to
+  /// E + (P − E) · [k] around the eye ([ex], [ey], [ez]); the picture stays, the depth shrinks.
+  void pullIn(int from, double ex, double ey, double ez, double k) {
+    if (k >= 1) return;
+    final buf = _v;
+    for (var o = from * stride; o < _nv * stride; o += stride) {
+      buf[o] = ex + (buf[o] - ex) * k;
+      buf[o + 1] = ey + (buf[o + 1] - ey) * k;
+      buf[o + 2] = ez + (buf[o + 2] - ez) * k;
+    }
+  }
+
+  /// Mixes the colour of the vertices from [from] on with [c] by [h] (haze instead of the fog).
+  void haze(int from, ui.Color c, double h) {
+    if (h <= 0) return;
+    final buf = _v;
+    final r = c.r, g = c.g, b = c.b;
+    for (var o = from * stride; o < _nv * stride; o += stride) {
+      buf[o + 4] += (r - buf[o + 4]) * h;
+      buf[o + 5] += (g - buf[o + 5]) * h;
+      buf[o + 6] += (b - buf[o + 6]) * h;
+    }
+  }
+
+  /// A square beam of side [w] from ([x0], [y0], [z0]) to ([x1], [y1], [z1]) (cables, hangers):
+  /// four side faces lit like [box] walls, open ends.
+  void beam(
+    double x0,
+    double y0,
+    double z0,
+    double x1,
+    double y1,
+    double z1,
+    double w,
+    ui.Color c, {
+    double sunX = -0.6,
+    double sunY = 0.8,
+  }) {
+    final dx = x1 - x0, dy = y1 - y0, dz = z1 - z0;
+    final l = math.sqrt(dx * dx + dy * dy + dz * dz);
+    if (l < 1e-9) return;
+    final fx = dx / l, fy = dy / l, fz = dz / l;
+    // Side axis: horizontal, across the beam (east for a vertical one); up = side × forward.
+    var sx = fy, sy = -fx;
+    final sl = math.sqrt(sx * sx + sy * sy);
+    if (sl < 1e-6) {
+      sx = 1;
+      sy = 0;
+    } else {
+      sx /= sl;
+      sy /= sl;
+    }
+    final ux = sy * fz, uy = -sx * fz, uz = sx * fy - sy * fx;
+    final h = w / 2;
+    final ql = math.sqrt(sunX * sunX + sunY * sunY);
+    final lx = ql > 1e-6 ? sunX / ql : 0.0, ly = ql > 1e-6 ? sunY / ql : 0.0;
+    // Corner offsets around the axis, counter-clockwise seen from the start.
+    for (var k = 0; k < 4; k++) {
+      final (a1, b1) = _beamCorner[k];
+      final (a2, b2) = _beamCorner[(k + 1) & 3];
+      final ox1 = (sx * a1 + ux * b1) * h, oy1 = (sy * a1 + uy * b1) * h, oz1 = uz * b1 * h;
+      final ox2 = (sx * a2 + ux * b2) * h, oy2 = (sy * a2 + uy * b2) * h, oz2 = uz * b2 * h;
+      // Face normal: the mean of the two corner offsets.
+      final nx = ox1 + ox2, ny = oy1 + oy2;
+      final nl = math.sqrt(nx * nx + ny * ny + (oz1 + oz2) * (oz1 + oz2));
+      final li = nl > 1e-9 ? wallLight((nx * lx + ny * ly) / nl) : 1.0;
+      final r = c.r * li, g = c.g * li, b = c.b * li;
+      final v0 = vert(x0 + ox1, y0 + oy1, z0 + oz1, 0, r, g, b, c.a);
+      final v1 = vert(x0 + ox2, y0 + oy2, z0 + oz2, 0, r, g, b, c.a);
+      final v2 = vert(x1 + ox2, y1 + oy2, z1 + oz2, 0, r, g, b, c.a);
+      final v3 = vert(x1 + ox1, y1 + oy1, z1 + oz1, 0, r, g, b, c.a);
+      quad(v0, v1, v2, v3);
+    }
+  }
+
+  static const _beamCorner = [(1.0, 1.0), (-1.0, 1.0), (-1.0, -1.0), (1.0, -1.0)];
+
   void tri(int a, int b, int c) {
     _growI(3);
     _i[_ni++] = a;

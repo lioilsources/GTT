@@ -103,6 +103,13 @@ class Scene3D {
   final _treeMesh = Mesh3(8192, 24576);
   double _clock = 0;
 
+  // Far scenery (specs/models.md v10): landmark silhouettes and cable cars, drawn without the fog.
+  late final FarScenery _farScenery = FarScenery(game.city.silhouettes, game.city.cableways, t.models);
+  final _far = Mesh3(4096, 12288);
+
+  /// Far scenery triangles of the last frame (HUD, tests).
+  int farTriangles = 0;
+
   // Landmark models (specs/models.md "Šikmý pohled"): the ones drawn in full (last frame's set for
   // the hysteresis), their GPU meshes, and the model textures (stone bays, roof seams).
   Set<int> _full = {};
@@ -283,6 +290,11 @@ class Scene3D {
     _marks(car.x + fx * _marksM * 0.3, car.y + fy * _marksM * 0.3);
     final night = pal.night;
     final horizon = ui.Color(night ? Tokens.colorWorldSkyNightHorizon : Tokens.colorWorldSkyHorizon);
+    _far.clear();
+    // Not in a tunnel; the top view never comes here.
+    farTriangles = inTunnel || _farScenery.isEmpty
+        ? 0
+        : _farScenery.build(_far, pal, view.pose.eye, car.x, car.y, game.drive.time, horizon, game.city.terrain.terrainAt);
     final zenith = ui.Color(night ? Tokens.colorWorldSkyNightZenith : Tokens.colorWorldSkyZenith);
     final zc = carZ();
     final facade = night ? _nightTex : _dayTex;
@@ -303,6 +315,7 @@ class Scene3D {
       models: models,
       trees: _treeMesh,
       dynamic: _dynamic,
+      far: _far.isEmpty ? null : _far,
       decal: inTunnel ? null : _decal,
       ring: inTunnel ? const [] : _ring(pal, car.x, car.y),
       ringMask: nx1 < nx0 ? null : (nx0 * cm, ny0 * cm, (nx1 + 1) * cm, (ny1 + 1) * cm),

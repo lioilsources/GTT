@@ -1052,16 +1052,16 @@
   level: P2
   spec: specs/models.md@10
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-127
   name: "Rio: Sugarloaf cable car as scenery, cables and cabins on a deterministic time function (specs/models.md v10)"
   level: P2
   spec: specs/models.md@10
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-122
   name: "Futevôlei (Rio local, engine sport, plážový nohejbal bez rukou, poloha v písku)"
