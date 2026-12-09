@@ -30,7 +30,7 @@ void paintControls(Canvas canvas, Size screen, ControlScheme scheme, String boos
     case SchemeC c:
       final ctr = SchemeC.wheelCentre(screen.width, screen.height);
       final centre = Offset(ctr.x, ctr.y);
-      final r = SchemeC.wheelRadius(screen.width);
+      final r = SchemeC.wheelRadius(screen.width, screen.height);
       canvas.drawCircle(
         centre,
         r,

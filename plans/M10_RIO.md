@@ -33,7 +33,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 4. **Grafika (ComfyUI na SPARKu přes `sparkctl`, Qwen-Image):** style check G, 25 pohlednic
    `assets/postcards/rio/<id>.png`, textury `assets/cities/rio/`, fotomísta `assets/photos/rio/`,
    suvenýry, portréty NPC `assets/npc/rio/`, sprity místních aut. Bez čitelného textu, log, vlajek,
-   klubových barev a dresů; socha na Corcovadu jen jako malá silueta na vrcholu (X7).
+   klubových barev a dresů; socha na Corcovadu na pohlednici jen jako malá silueta na vrcholu (X7, pohlednice zůstává hora).
 5. **Místní vozidla** (`content/cars/`): fiktivní „brouk“ `mini_tatu` (Tatu 1300), dodávka
    `van_jangada` (Jangada Lotação, kombi) a moto-taxi `spec_mototaxi` (Moto Morro). Do té doby
    v Riu parkuje 12 obecných aut (`tags` obsahuje `rio`).
@@ -49,13 +49,13 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
    na JODA (`docker compose`, jako u Istanbulu).
 10. **3D památky** (`content/cities/rio/models.yaml`, specs/models.md): ruční parametrické modely
     jako v Moskvě a Istanbulu (Metropolitní katedrála, Candelária, Městské divadlo, Lapské oblouky,
-    Kostel Glória, Pevnost Copacabana; volitelně Muzeum zítřka). Socha na Corcovadu bez modelu (X7).
+    Kostel Glória, Pevnost Copacabana; volitelně Muzeum zítřka). Socha na Corcovadu jako vzdálená silueta (X7, specs/models.md v10).
 11. **Strmé kopce** (zvláštnost Ria, samostatná fáze po základu města, specs/terrain.md):
     Santa Teresa (Ladeira de Santa Teresa, Rua Almirante Alexandrino), Cosme Velho a silnice
     Paineiras – Corcovado až k horní stanici. Silnice drží terén bez výjimek nad tolerance
     `validate_terrain`, auto vyjede nejprudší úsek s plným plynem a nesjede z kopce v klidu
     (scénáře a ověřovací trasy jako Praha L-S1), serpentiny bez děr mezi hranami. Lanovka na
-    Cukrovou homoli není přesun (X9).
+    Cukrovou homoli není přesun, jen kulisa (X9).
 
 ## Akceptace
 
@@ -83,22 +83,26 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 - Parita: F-120 klienti, F-121 auta, F-122 futevôlei, F-123 knoflíkový fotbal, F-124 souboj draků,
   F-125 kopce (jen když bod 11 potřebuje kód klientů), F-126 až F-139 rezerva.
 
-## Výchozí volby (dokud Ol1n neřekne jinak)
+## Volby (potvrzeno Ol1nem 2026-12-09)
 
-| # | Otázka | Default |
-|---|---|---|
-| X1 | Rozsah mapy | Centro (Praça Mauá, Candelária, Praça XV, Cinelândia, Sambódromo), Lapa, Santa Teresa, Glória, Catete, Flamengo s Aterrem, Laranjeiras, Cosme Velho, silnice Paineiras – Corcovado, Botafogo, Urca s Praia Vermelha, Leme, Copacabana, Arpoador, Ipanema, Lagoa, Jardim Botânico, Humaitá; Leblon, Gávea, Rocinha, Vidigal, Barra, Niterói a most Rio–Niterói až v rozšíření |
-| X2 | Start | Avenida Atlântica v Leme, směr Copacabana podél pláže |
-| X3 | Styl | G – tropický plakát (jiný než A, C, D, E, F; H má Hongkong) |
-| X4 | Výšky budov | Overture, default 9 m (nízká a nepravidelná zástavba svahů); terén AWS Terrain Tiles (povrchový model, krok `clean`) |
-| X5 | Jména podniků | fiktivní (R10); veřejné stavby, pláže a památky skutečným jménem |
-| X6 | Jména ulic | portugalsky z Overture (ã, ç, é renderují systémová písma); titulky pohlednic anglicky jako v ostatních městech |
-| X7 | Socha na Corcovadu | památka se jmenuje podle hory (`Corcovado`), pohlednice ukazuje horu a malou obecnou siluetu sochy na vrcholu, bez detailní podoby; 3D model sochy se nedělá (práva k vyobrazení uplatňuje arcidiecéze) |
-| X8 | Favely | čtvrti jako ostatní (nepravidelná zástavba z Overture, barevné fasády), skity a pohlednice bez kriminality, zbraní, drog a policie; vyhlídka Dona Marta jako hero |
-| X9 | Lanovka na Cukrovou homoli | v M10 ne: vrchol není dosažitelný po silnici a balíček nahoře nemá síť; Cukrová homole je pohlednice u dolní stanice Praia Vermelha. Lanovka jako přesun nebo kulisa (kabinky na laně) až v rozšíření, rozhodne Ol1n |
-| X10 | Místní minihry | Futevôlei, Knoflíkový fotbal, Souboj draků (katalog 9.4 č. 95–97); výběr potvrdí Ol1n |
-| X11 | Tramvaj Santa Teresa | jen pokud ji `specs/trams.md` vezme z dat sama; jinak kulisa až v rozšíření |
-| X12 | Kluby a fotbal | knoflíkový fotbal s fiktivními barvami týmů, žádné skutečné kluby ani dresy |
+| # | Otázka | Volba | Ol1n |
+|---|---|---|---|
+| X1 | Rozsah mapy | Centro (Praça Mauá, Candelária, Praça XV, Cinelândia, Sambódromo), Lapa, Santa Teresa, Glória, Catete, Flamengo s Aterrem, Laranjeiras, Cosme Velho, silnice Paineiras – Corcovado, Botafogo, Urca s Praia Vermelha, Leme, Copacabana, Arpoador, Ipanema, Lagoa, Jardim Botânico, Humaitá; Leblon, Gávea, Rocinha, Vidigal, Barra, Niterói a most Rio–Niterói až v rozšíření | potvrzeno 2026-12-09 |
+| X2 | Start | Avenida Atlântica v Leme, směr Copacabana podél pláže | potvrzeno 2026-12-09 |
+| X3 | Styl | G – tropický plakát (jiný než A, C, D, E, F; H má Hongkong) | potvrzeno 2026-12-09 |
+| X4 | Výšky budov | Overture, default 9 m (nízká a nepravidelná zástavba svahů); terén AWS Terrain Tiles (povrchový model, krok `clean`) | potvrzeno 2026-12-09 |
+| X5 | Jména podniků | fiktivní (R10); veřejné stavby, pláže a památky skutečným jménem | potvrzeno 2026-12-09 |
+| X6 | Jména ulic | portugalsky z Overture (ã, ç, é renderují systémová písma); titulky pohlednic anglicky jako v ostatních městech | potvrzeno 2026-12-09 |
+| X7 | Socha na Corcovadu | památka se jmenuje podle hory (`Corcovado`); socha Krista Spasitele jako věrná silueta jen v dálce: dominanta viditelná z města (rozpažené paže, podstavec, jednobarevný mastek, málo detailů), bez detailu zblízka; pohlednice zůstává hora (specs/models.md v10 „Vzdálená silueta“). Brazilský zákon 9.610/98 čl. 48 vyobrazení díla na veřejném místě dovoluje, arcidiecéze ale licencování uplatňuje, proto jen v dálce | změněno 2026-12-09: „Skutečná, ale jen v dálce“ (dřív obecná silueta jen na pohlednici, bez 3D) |
+| X8 | Favely | čtvrti jako ostatní (nepravidelná zástavba z Overture, barevné fasády), skity a pohlednice bez kriminality, zbraní, drog a policie; vyhlídka Dona Marta jako hero | potvrzeno 2026-12-09 |
+| X9 | Lanovka na Cukrovou homoli | lanovka jako kulisa teď: lana a jezdící kabinky na trase Praia Vermelha → Morro da Urca → Pão de Açúcar, bez nástupu a bez přesunu (specs/models.md v10 „Lanovka“); Cukrová homole je dál pohlednice u dolní stanice Praia Vermelha | změněno 2026-12-09: „Kulisa teď“ (dřív až v rozšíření) |
+| X10 | Místní minihry | Futevôlei, Knoflíkový fotbal, Souboj draků (katalog 9.4 č. 95–97) | potvrzeno 2026-12-09 (všechny tři) |
+| X11 | Tramvaj Santa Teresa | jen pokud ji `specs/trams.md` vezme z dat sama; jinak kulisa až v rozšíření | potvrzeno 2026-12-09 |
+| X12 | Kluby a fotbal | knoflíkový fotbal s fiktivními barvami týmů, žádné skutečné kluby ani dresy | potvrzeno 2026-12-09 |
+
+**Rozhodnutí Ol1na 2026-12-09:** X1–X6, X8, X10 (všechny tři hry), X11 a X12 potvrzeny, X7 a X9
+změněny (viz tabulka); skity Ria schváleny (bez DRAFT); obtížnost NPC v minihrách zůstává výchozí,
+Ol1n ji doladí po jednotlivých hrách po zahrání.
 
 ## Stav (2026-12-07)
 

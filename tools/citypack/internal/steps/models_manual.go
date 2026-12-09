@@ -216,6 +216,9 @@ func shapePolys(s config.ManualShape, ring []geo.Pt, holes [][]geo.Pt, group int
 			g.Rings = append(g.Rings, lift(h, z0, true))
 		}
 		polys, roles = append(polys, g), append(roles, -1)
+	} else if s.Bottom {
+		// v10: the underside of a shape above the foot (a statue's arms seen from below).
+		add(citygml.Roof, roof, lift(ring, z0, true)...)
 	}
 	c := ringCentroid(ring)
 	// band joins two scaled copies of the ring (frustum or lathe step); kind and roles per side.

@@ -611,8 +611,16 @@ class MetropoleGame extends Game {
     _size = ui.Size(size.x, size.y);
   }
 
+  /// Keyboard devices (specs/controls.md v4: desktop platforms) draw the touch pads only after the
+  /// first touch; phones and tablets draw them from the start.
+  bool touchSeen = !const {TargetPlatform.macOS, TargetPlatform.windows, TargetPlatform.linux}.contains(defaultTargetPlatform);
+
   // Pointer events arrive from a Listener wrapping the GameWidget.
-  void pointerDown(int id, ui.Offset p) => scheme.down(id, (x: p.dx, y: p.dy), _size.width, _size.height);
+  void pointerDown(int id, ui.Offset p, {ui.PointerDeviceKind kind = ui.PointerDeviceKind.touch}) {
+    if (kind == ui.PointerDeviceKind.touch) touchSeen = true;
+    scheme.down(id, (x: p.dx, y: p.dy), _size.width, _size.height);
+  }
+
   void pointerMove(int id, ui.Offset p) => scheme.move(id, (x: p.dx, y: p.dy), _size.width, _size.height);
   void pointerUp(int id) => scheme.up(id);
 
@@ -1036,7 +1044,7 @@ class MetropoleGame extends Game {
     _streetLabels(canvas);
     paintScreen?.call(canvas, _size);
     _pedBubbles.paint(canvas, _size, peds, camera, tuning);
-    paintControls(canvas, _size, scheme, _boostLabel, _handLabel);
+    if (touchSeen) paintControls(canvas, _size, scheme, _boostLabel, _handLabel);
   }
 
   /// Lift and roll of the car while it hops (specs/hop.md "Kreslení"), null on the ground.

@@ -1,0 +1,27 @@
+/* Sound block of the Settings app (specs/audio.md "Ve hře"). */
+.sound-settings {
+  margin-top: var(--space-md);
+}
+.sound-title {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-ui-text-muted);
+  font-size: var(--font-hud-small);
+}
+.sound-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+.sound-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 9em;
+  color: var(--color-ui-text);
+  font-size: var(--font-hud-small);
+}
+.sound-volume {
+  flex: 1;
+  accent-color: var(--color-radio-accent);
+}

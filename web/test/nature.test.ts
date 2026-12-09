@@ -18,7 +18,7 @@ import { prepareChunk, type ChunkData } from '../src/world/chunk';
 import { decodeTrees, inPiece, NatureMap, prepareNature } from '../src/world/nature';
 import { City } from '../src/world/model';
 import { groundTris, Tris } from '../src/render/geometry';
-import { bankTris, crownJitter, greenTris, visibleTrees, waterTris } from '../src/render/natureGeometry';
+import { bankTris, CROWN_BASE, crownJitter, crownSolidTris, greenTris, visibleTrees, waterTris } from '../src/render/natureGeometry';
 import { dayPalette, rgba } from '../src/render/palette';
 import { tokens } from '../src/gen/tokens';
 
@@ -415,5 +415,24 @@ describe('nature drawing geometry (specs/nature.md "Vykreslení shora", P2)', ()
     expect(visibleTrees(m, 0, 0, 300, 2, () => false).map((t) => t.key)).toEqual(['0_0/0', '0_0/2']);
     expect(visibleTrees(m, 0, 0, 300, 10, (t) => t.size === 0).length).toBe(2);
     for (let j = 0; j < 64; j++) for (const c of crownJitter(j)) expect(c).toBeGreaterThan(0.8);
+  });
+});
+
+// specs/camera.md v3 "Stromy v 3D pohledech": the solid crown hangs from the tree top.
+describe('3D crown', () => {
+  it('a six-sided double pyramid from 35 % of the height to the top, widest at crown_r', () => {
+    const t = new Tris();
+    crownSolidTris(6, 14, dayPalette, t);
+    expect(t.vertexCount).toBe(8);
+    expect(t.idx.length).toBe(12 * 3);
+    const zs: number[] = [], rs: number[] = [];
+    for (let i = 0; i < t.vertexCount; i++) {
+      // Tris stores (x, height, y) per vertex.
+      zs.push(t.pos[3 * i + 1]!);
+      rs.push(Math.hypot(t.pos[3 * i]!, t.pos[3 * i + 2]!));
+    }
+    expect(Math.max(...zs)).toBeCloseTo(0);
+    expect(Math.min(...zs)).toBeCloseTo(-(1 - CROWN_BASE) * 14);
+    expect(Math.max(...rs)).toBeCloseTo(6);
   });
 });
