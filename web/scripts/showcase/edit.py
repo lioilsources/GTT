@@ -672,20 +672,43 @@ def motion(src):
     return np.concatenate([[0], d])
 
 
+def sheet_frames(src, count):
+    """Frames of a minigame clip that show a sheet (result "Prohra"/"Výhra", pause), from its json
+    (showcase.ts `sheets`), each widened by SHEET_MARGIN_S so a cut never catches one sliding in."""
+    bad = np.zeros(count, bool)
+    try:
+        with open(src[:-4] + '.json') as f:
+            idx = json.load(f).get('sheets', [])
+    except (OSError, ValueError):
+        return bad
+    pad = int(SHEET_MARGIN_S * FPS)
+    for i in idx:
+        bad[max(0, i - pad): i + pad + 1] = True
+    return bad
+
+
+SHEET_MARGIN_S = 0.2
+
+
 def moments(src, n, dur):
-    """n distinct clip start times with the most motion in a `dur` window."""
+    """n distinct clip start times with the most motion in a `dur` window, never over a result or
+    pause sheet (when every window has one, the plain motion pick)."""
     m = motion(src)
     k = max(1, int(dur * FPS))
     if len(m) <= k:
         return [0.0] * n
-    sc = np.convolve(m, np.ones(k), 'valid')
+    base = np.convolve(m, np.ones(k), 'valid')
+    bad = np.convolve(sheet_frames(src, len(m)).astype(np.float32), np.ones(k), 'valid') > 0
+    if not bad.all():
+        base[bad] = -1
+    sc = base.copy()
     out = []
     for _ in range(n):
         i = int(np.argmax(sc))
         out.append(i / FPS)
         sc[max(0, i - k): i + k] = -1
         if sc.max() < 0:
-            sc = np.convolve(m, np.ones(k), 'valid')
+            sc = base.copy()
     return out
 
 

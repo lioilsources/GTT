@@ -15,7 +15,7 @@ import type { City } from '../world/model';
 import { TREE_S, type Tree } from '../world/nature';
 import { displayHeight, extrusionScale } from '../world/camera';
 import { Tris } from './geometry';
-import { bridgeShadowTris, crownJitter, crownTris, trunkTris, visibleTrees, waterTris } from './natureGeometry';
+import { bridgeShadowTris, CROWN_BASE, crownJitter, crownSolidTris, crownTris, trunkTris, visibleTrees, waterTris } from './natureGeometry';
 import { rgba, type Palette, type Rgba } from './palette';
 
 /**
@@ -158,7 +158,9 @@ export class NatureView {
     this.posts?.dispose();
     this.crowns = [sizes.s, sizes.m, sizes.l].map((s, i) => {
       const t = new Tris();
-      crownTris(i, s.crownR, this.pal, t);
+      // 3D views (specs/camera.md v3): a double pyramid hanging from the instance at the tree top.
+      if (this.chase) crownSolidTris(s.crownR, this.crownY(i), this.pal, t);
+      else crownTris(i, s.crownR, this.pal, t);
       const m = e.world(e.mesh(`crowns-${i}`, t, this.crownMat, true, false));
       // Crowns go over the ground and buildings by depth, after the opaque world; taller sizes last.
       m.alphaIndex = 10 + i;
@@ -178,7 +180,7 @@ export class NatureView {
     this.leaves.alwaysSelectAsActiveMesh = true;
     this.leaves.setEnabled(false);
     const pt = new Tris();
-    postTris(e.tuning.nature.trunkRadiusM, this.pal, pt);
+    postTris(e.tuning.nature.trunkDrawRadiusM, this.pal, pt);
     this.posts = e.world(e.mesh('trunk-posts', pt, this.trunkMat, false, false));
     this.posts.alwaysSelectAsActiveMesh = true;
     this.posts.setEnabled(false);
@@ -202,12 +204,40 @@ export class NatureView {
     if (on === this.chase) return;
     this.chase = on;
     this.treeVersion = -1;
+    // Crowns change shape (flat from above, solid in 3D).
+    this.buildModels();
   }
 
-  /** The chase camera's eye (world x east, y north, z up) for the water fog. */
+  /**
+   * The 3D camera's eye (world x east, y north, z up) for the water fog; trunk posts within
+   * camera.tree_clear_m of it are hidden (specs/camera.md v3 "Stromy v 3D pohledech").
+   */
   setEye(x: number, y: number, z: number): void {
     this.waterMat.setVector3('eye', new Vector3(x, z, y));
+    const r = this.env.tuning.camera.treeClearM;
+    const near = new Set<number>();
+    for (let i = 0; i < this.postCount; i++) {
+      const dx = this.postData[4 * i]! - x, dy = this.postData[4 * i + 2]! - y;
+      if (dx * dx + dy * dy < r * r) near.add(i);
+    }
+    let dirty = false;
+    for (const i of this.postHidden) if (!near.has(i)) {
+      this.postMats[16 * i + 5] = this.postData[4 * i + 3]!;
+      dirty = true;
+    }
+    for (const i of near) if (!this.postHidden.has(i)) {
+      this.postMats[16 * i + 5] = 0;
+      dirty = true;
+    }
+    this.postHidden = near;
+    if (dirty) this.posts.thinInstanceBufferUpdated('matrix');
   }
+
+  /** Trunk posts: x, ground z, y, height per post; their matrices; posts hidden at the eye. */
+  private postData = new Float32Array(0);
+  private postMats = new Float32Array(0);
+  private postCount = 0;
+  private postHidden = new Set<number>();
 
   setPalette(pal: Palette): void {
     this.pal = pal;
@@ -297,7 +327,8 @@ export class NatureView {
         cols.set([j[0], j[1], j[2], 1], 4 * i);
         this.slots.set(t.key, { size: s, index: i, tree: t });
         writeMatrix(trunk, ti++, t.x, TRUNK_Z + this.groundAt(t.x, t.y), t.y, 0, 1);
-        if (this.chase && (t.x - px) ** 2 + (t.y - py) ** 2 < POST_M * POST_M) posts.push(t.x, this.groundAt(t.x, t.y), t.y, y);
+        // 3D views (specs/camera.md v3): the post ends 0.5 m inside the crown base.
+        if (this.chase && (t.x - px) ** 2 + (t.y - py) ** 2 < POST_M * POST_M) posts.push(t.x, this.groundAt(t.x, t.y), t.y, y * CROWN_BASE + 0.5);
       });
       this.mats[s] = mats;
       this.cols[s] = cols;
@@ -315,6 +346,10 @@ export class NatureView {
     }
     this.posts.thinInstanceSetBuffer('matrix', n ? pm : null, 16, false);
     this.posts.setEnabled(n > 0);
+    this.postData = new Float32Array(posts);
+    this.postMats = pm;
+    this.postCount = n;
+    this.postHidden = new Set();
   }
 
   /** Crowns within crown_fade.radius_m (in a forest flow.forest.crown_fade_radius_m) of the car get crown_fade.alpha. */

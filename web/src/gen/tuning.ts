@@ -891,10 +891,13 @@ export class TuningCamera {
   /** specs/camera.md: the top-down view, this many times wider (both clients) */
   readonly high: TuningCameraHigh;
   /**
-   * specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
-   * of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
+   * specs/camera.md v3: first person from the driver's seat: eye over the ride surface and ahead of the
+   * car's centre, level; the horizon at this fraction of the screen height from the top (off-axis);
+   * horizontal fov in portrait and in landscape; near plane; detail drawn this far.
    */
   readonly cockpit: TuningCameraCockpit;
+  /** specs/camera.md v3: 3D views draw no trunk this close to the eye */
+  treeClearM: number;
 
   constructor(r: R) {
     this.headingFollowRate = r.d('heading_follow_rate');
@@ -903,6 +906,7 @@ export class TuningCamera {
     this.chase = new TuningCameraChase(r.sub('chase'));
     this.high = new TuningCameraHigh(r.sub('high'));
     this.cockpit = new TuningCameraCockpit(r.sub('cockpit'));
+    this.treeClearM = r.d('tree_clear_m');
   }
 
   toJson(): Record<string, unknown> {
@@ -913,6 +917,7 @@ export class TuningCamera {
       chase: this.chase.toJson(),
       high: this.high.toJson(),
       cockpit: this.cockpit.toJson(),
+      tree_clear_m: this.treeClearM,
     };
   }
 }
@@ -1014,22 +1019,25 @@ export class TuningCameraHigh {
 }
 
 /**
- * specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
- * of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
+ * specs/camera.md v3: first person from the driver's seat: eye over the ride surface and ahead of the
+ * car's centre, level; the horizon at this fraction of the screen height from the top (off-axis);
+ * horizontal fov in portrait and in landscape; near plane; detail drawn this far.
  */
 export class TuningCameraCockpit {
   eyeHeightM: number;
   forwardM: number;
-  pitchDeg: number;
+  horizonFrac: number;
   fovDeg: number;
+  fovLandscapeDeg: number;
   nearM: number;
   nearWorldM: number;
 
   constructor(r: R) {
     this.eyeHeightM = r.d('eye_height_m');
     this.forwardM = r.d('forward_m');
-    this.pitchDeg = r.d('pitch_deg');
+    this.horizonFrac = r.d('horizon_frac');
     this.fovDeg = r.d('fov_deg');
+    this.fovLandscapeDeg = r.d('fov_landscape_deg');
     this.nearM = r.d('near_m');
     this.nearWorldM = r.d('near_world_m');
   }
@@ -1038,8 +1046,9 @@ export class TuningCameraCockpit {
     return {
       eye_height_m: this.eyeHeightM,
       forward_m: this.forwardM,
-      pitch_deg: this.pitchDeg,
+      horizon_frac: this.horizonFrac,
       fov_deg: this.fovDeg,
+      fov_landscape_deg: this.fovLandscapeDeg,
       near_m: this.nearM,
       near_world_m: this.nearWorldM,
     };
@@ -1052,10 +1061,12 @@ export class TuningCameraCockpit {
         return this.eyeHeightM;
       case 'forward_m':
         return this.forwardM;
-      case 'pitch_deg':
-        return this.pitchDeg;
+      case 'horizon_frac':
+        return this.horizonFrac;
       case 'fov_deg':
         return this.fovDeg;
+      case 'fov_landscape_deg':
+        return this.fovLandscapeDeg;
       case 'near_m':
         return this.nearM;
       case 'near_world_m':
@@ -1065,7 +1076,7 @@ export class TuningCameraCockpit {
     }
   }
 
-  static readonly keys = ['eye_height_m', 'forward_m', 'pitch_deg', 'fov_deg', 'near_m', 'near_world_m'] as const;
+  static readonly keys = ['eye_height_m', 'forward_m', 'horizon_frac', 'fov_deg', 'fov_landscape_deg', 'near_m', 'near_world_m'] as const;
 }
 
 /** Tyre model and car handling (METROPOLE_PLAN 7.2). Per-car values live in content/cars/. */
@@ -7561,6 +7572,8 @@ export class TuningNature {
   readonly wood: TuningNatureWood;
   shoreBandM: number;
   trunkRadiusM: number;
+  /** specs/camera.md v3: trunk posts of the 3D views (drawing only) */
+  trunkDrawRadiusM: number;
   readonly grip: TuningNatureGrip;
   readonly crownFade: TuningNatureCrownFade;
   readonly waterFall: TuningNatureWaterFall;
@@ -7576,6 +7589,7 @@ export class TuningNature {
     this.wood = new TuningNatureWood(r.sub('wood'));
     this.shoreBandM = r.d('shore_band_m');
     this.trunkRadiusM = r.d('trunk_radius_m');
+    this.trunkDrawRadiusM = r.d('trunk_draw_radius_m');
     this.grip = new TuningNatureGrip(r.sub('grip'));
     this.crownFade = new TuningNatureCrownFade(r.sub('crown_fade'));
     this.waterFall = new TuningNatureWaterFall(r.sub('water_fall'));
@@ -7591,6 +7605,7 @@ export class TuningNature {
       wood: this.wood.toJson(),
       shore_band_m: this.shoreBandM,
       trunk_radius_m: this.trunkRadiusM,
+      trunk_draw_radius_m: this.trunkDrawRadiusM,
       grip: this.grip.toJson(),
       crown_fade: this.crownFade.toJson(),
       water_fall: this.waterFall.toJson(),

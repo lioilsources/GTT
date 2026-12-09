@@ -42,6 +42,7 @@ import { installPhoto } from './photo';
 import { installShops } from './shops';
 import { installWeather } from './weather';
 import { installRadio } from './radio';
+import { installEngineAudio } from './audio';
 import { installGarage } from './garage';
 import { installLoop } from './loop';
 import { MemorySaveStore } from './loop/store';
@@ -365,7 +366,7 @@ async function main(): Promise<void> {
       modes.forEach((k, j) => (names[j]!.textContent = label(k)));
     } }, names[i]!));
     // App icon mode under the camera rows (specs/appicon.md "Výběr ve hře").
-    host.append(h('div.taxi-app', {}, ...rows), appIconSection(appIcon, t));
+    host.append(h('div.taxi-app', {}, ...rows), appIconSection(appIcon, t), engineAudio.settings());
     // Spolu switch, name and state (specs/coop.md v2 "Klient"); nothing without Spolu.
     return coop.settings(host);
   });
@@ -375,7 +376,16 @@ async function main(): Promise<void> {
   let coopTap = (_x: number, _y: number): boolean => false;
   const pt = (e: PointerEvent): { x: number; y: number } => ({ x: e.clientX, y: e.clientY });
   const taps = new TwoFingerTap();
+  // Keyboard devices (specs/controls.md v4): the touch pads are drawn only after the first touch.
+  let touchSeen = (() => {
+    try {
+      return !window.matchMedia('(pointer: fine)').matches;
+    } catch {
+      return true;
+    }
+  })();
   canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') touchSeen = true;
     // A tap on a Spolu name tag opens the peer card (specs/coop.md v4), not the controls.
     if (coopTap(e.clientX, e.clientY)) return;
     canvas.setPointerCapture(e.pointerId);
@@ -497,6 +507,8 @@ async function main(): Promise<void> {
   const weather = installWeather({ cityId, tuning, t, drive, view, hud: $('hud'), params });
   // Car radio (specs/radio.md): HUD button, Radio app, play / duck / pause under overlays.
   const radio = installRadio({ tuning: tuning.radio, t, overlays, buttons: $('buttons'), phoneApp: () => phone.phone.currentApp, cityId });
+  // Engine and tyre sound (specs/audio.md): starts with the first gesture, pauses with the world.
+  const engineAudio = installEngineAudio({ tuning, t, drive, talking: () => radio.talking });
   const travelPeople: { counts: (() => Promise<import('./coop/meetUi').CitiesInfo | null>) | null } = { counts: null };
   installTravel({ cityId, tuning, t, phone, tracker: passport.tracker, store: loop.store, save: () => loop.save(), onSwitch: () => booths.clear(), people: travelPeople });
   const store = introStore();
@@ -543,6 +555,7 @@ async function main(): Promise<void> {
     drive.tramsOn = switches.on('trams');
     if (!switches.on('peds')) peds.clear();
     radio.setDisabled(!switches.on('radio'));
+    engineAudio.setDisabled(!switches.on('audio'));
     coop.setSuspended(!switches.on('coop'));
     resize();
   };
@@ -652,7 +665,10 @@ async function main(): Promise<void> {
     pt0 = profile.lap('coop', pt0);
     radio.update(dt);
     pt0 = profile.lap('hooks', pt0);
-    if (loop.busy) return; // minigame up: the world neither steps nor renders (DUALSTACK 6.5)
+    if (loop.busy) {
+      engineAudio.update(0, true);
+      return; // minigame up: the world neither steps nor renders (DUALSTACK 6.5)
+    }
     profiled = !gate.paused;
     if (firstFrameMs === 0) firstFrameMs = now;
     // The first frame is on screen from the previous iteration on: only now Spolu may connect.
@@ -677,6 +693,7 @@ async function main(): Promise<void> {
     weather.update(stepDt, dt);
     pt0 = profile.lap('hooks', pt0);
     drive.update(stepDt);
+    engineAudio.update(drive.stats.steps, gate.paused);
     {
       const st = drive.stats;
       profile.add('box2d', st.box2dMs);
@@ -917,6 +934,7 @@ async function main(): Promise<void> {
   }
 
   function controlHints(): void {
+    if (!touchSeen) return;
     const { w, h } = size;
     if (scheme instanceof SchemeA && scheme.active) {
       ctx.strokeStyle = ctx.fillStyle = tokens.colorUiControlHint;
@@ -938,7 +956,7 @@ async function main(): Promise<void> {
       boostButton(SchemeB.boostButton(w, h), scheme.boostHeld);
       handButton(scheme.handHeld);
     } else if (scheme instanceof SchemeC) {
-      const ctr = SchemeC.wheelCentre(w, h), r = SchemeC.wheelRadius(w);
+      const ctr = SchemeC.wheelCentre(w, h), r = SchemeC.wheelRadius(w, h);
       ctx.strokeStyle = tokens.colorUiControlWheel;
       ctx.lineWidth = r * 0.16;
       ctx.beginPath();
@@ -1035,7 +1053,7 @@ async function main(): Promise<void> {
   }
   if (import.meta.env.DEV || params.has('debug')) {
     (window as unknown as Record<string, unknown>)['metro'] = {
-      engine, view, drive, fleet, city, tuning, frameTimes, pilot, quality, switches, profile, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView,
+      engine, view, drive, fleet, city, tuning, frameTimes, pilot, quality, switches, profile, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView, engineAudio,
       timing: () => ({ firstFrameMs, loadMs }),
       setCamera,
       appIcon,

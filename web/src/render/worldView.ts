@@ -50,7 +50,7 @@ import { lookPaint } from '../garage/looks';
 import { paintHex } from '../cars/shape';
 import { NatureView } from './natureView';
 import { bankTris, greenTris } from './natureGeometry';
-import { CHASE_BODY_M, CHASE_NEAR_M, chaseFov, chasePose, cockpitPose, FOG_END_M, FOG_START_M, isPerspective, type CameraMode, type ChasePose } from './chase';
+import { CHASE_BODY_M, CHASE_NEAR_M, chaseFov, chasePose, cockpitFov, cockpitPose, cockpitShift, FOG_END_M, FOG_START_M, isPerspective, type CameraMode, type ChasePose } from './chase';
 import { FarRing, SKY_R } from './farRing';
 import { OccluderFadePlugin, type FadeState } from './occluderFade';
 import { SURFACE_ATTRIBUTE, surfaceCityOn, surfaceMaps, surfaceSize, surfaceUniforms } from './surface';
@@ -1392,7 +1392,8 @@ export class WorldView {
       ? cockpitPose(car.x, car.y, zCar, rig.heading, t.camera.cockpit)
       : chasePose(car.x + rig.shakeX, car.y + rig.shakeY, rig.z, rig.heading, t.camera.chase, rig.zoom, ground));
     const w = this.engine.getRenderWidth(), h = this.engine.getRenderHeight();
-    const f = chaseFov(this.cockpitOn ? t.camera.cockpit : t.camera.chase, w, h);
+    // Cockpit (specs/camera.md v3): horizontal fov, the level horizon shifted off-axis to horizon_frac.
+    const f = this.cockpitOn ? { fov: cockpitFov(t.camera.cockpit, w, h), horizontal: true } : chaseFov(t.camera.chase, w, h);
     if (this.cockpitOn) for (const c of this.riso ? [cam, this.topCamera] : [cam]) c.minZ = t.camera.cockpit.nearM;
     const target = new Vector3(p.target.x, p.target.z, p.target.y);
     for (const c of this.riso ? [cam, this.topCamera] : [cam]) {
@@ -1400,6 +1401,13 @@ export class WorldView {
       c.fov = f.fov;
       c.position.set(p.eye.x, p.eye.z, p.eye.y);
       c.setTarget(target);
+    }
+    if (this.cockpitOn) {
+      cam.unfreezeProjectionMatrix();
+      this.projArr.set(cam.getProjectionMatrix(true).m);
+      this.projArr[9]! += cockpitShift(t.camera.cockpit);
+      Matrix.FromArrayToRef(this.projArr, 0, this.proj);
+      for (const c of this.riso ? [cam, this.topCamera] : [cam]) c.freezeProjectionMatrix(this.proj);
     }
     const lift = this.carRoot.position.y;
     this.fade.eye = [p.eye.x, p.eye.z, p.eye.y];
