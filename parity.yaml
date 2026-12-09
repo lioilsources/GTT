@@ -37,8 +37,8 @@
   level: P1
   spec: specs/controls.md@4
   lead: flutter
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
   checks: {flutter: pass, web: pass}
 - id: F-006
   name: D1 benchmark (route, autopilot, measurement)
@@ -856,8 +856,8 @@
   level: P2
   spec: specs/camera.md@3
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
 
 - id: F-097
   name: "Pohon RWD/FWD/AWD: přesun zatížení, třecí kružnice hnané nápravy, stáčivý moment plynu (RWD power oversteer), asistence protismyku a otočka/donut podle pohonu, štítek pohonu v garáži (dogfooding 2026-12)"
@@ -1088,3 +1088,28 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-150
+  name: "Zvuk motoru a pneumatik – pravidla: virtuální převodovka, otáčky, zatížení, kvílení ze smyku a prudkého brzdění, dunění mimo asfalt (dogfooding 2026-12)"
+  level: P0
+  spec: specs/audio.md@1
+  vectors: vectors/audio.json
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-151
+  name: "Zvuk motoru a pneumatik ve hře: pauza se světem a na pozadí, ztlumení pod řečí rádia, nastavení zařízení a oddíl Zvuk v Nastavení, přepínač výkonu audio"
+  level: P1
+  spec: specs/audio.md@1
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-152
+  name: "Zvuk motoru a pneumatik – barva: syntéza podle profilu auta (válce, nerovnost, jas), elektromotor, kvílení a dunění"
+  level: P2
+  spec: specs/audio.md@1
+  lead: web
+  flutter: todo
+  web: todo

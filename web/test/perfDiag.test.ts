@@ -98,7 +98,7 @@ describe('frame breakdown (specs/diag.md v2 "Rozpis snímku")', () => {
 
 describe('perf switches (specs/diag.md v2 "Přepínače výkonu", W)', () => {
   it('parses the stored text and the address parameter; unknown names are ignored', () => {
-    expect([...PERF_SWITCHES]).toEqual(['radio', 'coop', 'traffic', 'peds', 'trams', 'trees']);
+    expect([...PERF_SWITCHES]).toEqual(['radio', 'coop', 'traffic', 'peds', 'trams', 'trees', 'audio']);
     expect([...parsePerfSwitches('{"off":["traffic","x","peds"]}')]).toEqual(['traffic', 'peds']);
     for (const bad of [null, '', 'x', '{"off":"traffic"}', '[]']) expect(parsePerfSwitches(bad).size).toBe(0);
     expect([...parsePerfOff('radio, traffic,nope')]).toEqual(['radio', 'traffic']);
