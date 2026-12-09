@@ -8983,7 +8983,7 @@ class TuningModelsSilhouette {
         massifHazeMax = r.d('massif_haze_max'),
         maxTris = r.i('max_tris');
 
-  /// vertices pulled in towards the eye to this distance (past the fog end, before the sky)
+  /// k = min(1, draw_m / (d + r)): nothing past this from the eye (W sky dome 1900 m)
   double drawM;
 
   /// the terrain massif under it only when the car is farther than this (the far ring ends here)

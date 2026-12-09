@@ -8316,7 +8316,7 @@ export class TuningModels {
 
 /** v10: far-only landmark silhouette (Corcovado statue) in the 3D views of both clients. */
 export class TuningModelsSilhouette {
-  /** vertices pulled in towards the eye to this distance (past the fog end, before the sky) */
+  /** k = min(1, draw_m / (d + r)): nothing past this from the eye (W sky dome 1900 m) */
   drawM: number;
   /** the terrain massif under it only when the car is farther than this (the far ring ends here) */
   massifMinM: number;
