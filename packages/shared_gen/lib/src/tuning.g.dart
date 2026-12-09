@@ -122,7 +122,8 @@ class Tuning {
         flow = TuningFlow._(r.sub('flow')),
         models = TuningModels._(r.sub('models')),
         coop = TuningCoop._(r.sub('coop')),
-        radio = TuningRadio._(r.sub('radio'));
+        radio = TuningRadio._(r.sub('radio')),
+        engineAudio = TuningEngineAudio._(r.sub('engine_audio'));
 
   factory Tuning.fromYaml(String src) {
     final y = loadYaml(src);
@@ -297,6 +298,10 @@ class Tuning {
   /// specs/radio.md; names in i18n (radioStation_<id>), colours in design/tokens.json color.radio
   final TuningRadio radio;
 
+  /// Engine and tyre sound (specs/audio.md): synthesised in the client, no samples. P0 (module `audio`,
+  /// vectors/audio.json): virtual gearbox, rpm, load, squeal and rumble per fixed drive step. P2: the rest.
+  final TuningEngineAudio engineAudio;
+
   Map<String, Object> toJson() => {
         'car_scale': carScale,
         'lane_width_m': laneWidthM,
@@ -353,6 +358,7 @@ class Tuning {
         'models': models.toJson(),
         'coop': coop.toJson(),
         'radio': radio.toJson(),
+        'engine_audio': engineAudio.toJson(),
       };
 
   /// Dotted YAML path → value, for diffs against the loaded file.
@@ -10989,5 +10995,2090 @@ class TuningRadioStationsSynthwave {
         'reverb_mix': reverbMix,
         'pump': pump,
         'gain_db': gainDb,
+      };
+}
+
+/// Engine and tyre sound (specs/audio.md): synthesised in the client, no samples. P0 (module `audio`,
+/// vectors/audio.json): virtual gearbox, rpm, load, squeal and rumble per fixed drive step. P2: the rest.
+class TuningEngineAudio {
+  TuningEngineAudio._(_R r)
+      : enabled = r.b('enabled'),
+        engineVolume = r.d('engine_volume'),
+        tyresVolume = r.d('tyres_volume'),
+        master = r.d('master'),
+        talkDuck = r.d('talk_duck'),
+        pauseFadeS = r.d('pause_fade_s'),
+        smoothS = r.d('smooth_s'),
+        bufferS = r.d('buffer_s'),
+        topMargin = r.d('top_margin'),
+        gearCurve = r.d('gear_curve'),
+        stopMps = r.d('stop_mps'),
+        upLow = r.d('up_low'),
+        upHigh = r.d('up_high'),
+        down = r.d('down'),
+        rev = r.d('rev'),
+        loadS = r.d('load_s'),
+        rpmUpS = r.d('rpm_up_s'),
+        rpmDownS = r.d('rpm_down_s'),
+        shiftS = r.d('shift_s'),
+        fullSlipMps = r.d('full_slip_mps'),
+        squealMin = r.d('squeal_min'),
+        brakeSqueal = r.d('brake_squeal'),
+        attackS = r.d('attack_s'),
+        releaseS = r.d('release_s'),
+        classes = TuningEngineAudioClasses._(r.sub('classes')),
+        cars = TuningEngineAudioCars._(r.sub('cars'));
+
+  bool enabled;
+
+  /// default of the device setting "Zvuk motoru" 0..1
+  double engineVolume;
+
+  /// default of the device setting "Pneumatiky" 0..1
+  double tyresVolume;
+
+  /// output level before the soft clip
+  double master;
+
+  /// × engine and tyres while the radio speaks (specs/radiotalk.md)
+  double talkDuck;
+
+  /// fade out before the voice pauses (world paused, background)
+  double pauseFadeS;
+
+  /// per-sample glide of rpm and levels between steps (no zipper)
+  double smoothS;
+
+  /// F: PCM queued ahead of playback (latency)
+  double bufferS;
+
+  /// Gearbox (P0 config from the driven car, specs/audio.md "Config").
+  /// top gear reaches max_rpm at top_speed × top_margin
+  double topMargin;
+
+  /// gear g tops out at (g / gears)^gear_curve of the top gear
+  double gearCurve;
+
+  /// below: clutch open, the engine idles or revs freely
+  double stopMps;
+
+  /// upshift at this × max_rpm with no load …
+  double upLow;
+
+  /// … and at this × max_rpm under full load
+  double upHigh;
+
+  /// downshift below this × max_rpm
+  double down;
+
+  /// free rev at full load while standing, × max_rpm
+  double rev;
+
+  /// load 0 → 1 in this time
+  double loadS;
+
+  /// rpm 0 → max_rpm in this time (at most)
+  double rpmUpS;
+
+  /// rpm max_rpm → 0 in this time (at most)
+  double rpmDownS;
+
+  /// a shift cuts the load for this long
+  double shiftS;
+
+  /// Tyres: the skid mark condition (skids.min_slip_mps, skids.brake_min_mps) starts the squeal.
+  /// rear slip with the full squeal
+  double fullSlipMps;
+
+  /// squeal right at skids.min_slip_mps
+  double squealMin;
+
+  /// squeal of hard braking (braking above skids.brake_min_mps)
+  double brakeSqueal;
+
+  /// squeal / rumble 0 → 1 at most this fast
+  double attackS;
+
+  /// and 1 → 0
+  double releaseS;
+
+  /// Engine character: classes (car class) and cars (overrides by car id). kind piston | electric | none;
+  /// cyl = cylinders (firing frequency = rpm / 60 × cyl / 2 × pitch); rough 0..1 = irregular firing;
+  /// tone × brightness of the filter; gain × level. Electric: whine at rpm / 60 × pitch, one gear.
+  final TuningEngineAudioClasses classes;
+
+  final TuningEngineAudioCars cars;
+
+  Map<String, Object> toJson() => {
+        'enabled': enabled,
+        'engine_volume': engineVolume,
+        'tyres_volume': tyresVolume,
+        'master': master,
+        'talk_duck': talkDuck,
+        'pause_fade_s': pauseFadeS,
+        'smooth_s': smoothS,
+        'buffer_s': bufferS,
+        'top_margin': topMargin,
+        'gear_curve': gearCurve,
+        'stop_mps': stopMps,
+        'up_low': upLow,
+        'up_high': upHigh,
+        'down': down,
+        'rev': rev,
+        'load_s': loadS,
+        'rpm_up_s': rpmUpS,
+        'rpm_down_s': rpmDownS,
+        'shift_s': shiftS,
+        'full_slip_mps': fullSlipMps,
+        'squeal_min': squealMin,
+        'brake_squeal': brakeSqueal,
+        'attack_s': attackS,
+        'release_s': releaseS,
+        'classes': classes.toJson(),
+        'cars': cars.toJson(),
+      };
+}
+
+/// Engine character: classes (car class) and cars (overrides by car id). kind piston | electric | none;
+/// cyl = cylinders (firing frequency = rpm / 60 × cyl / 2 × pitch); rough 0..1 = irregular firing;
+/// tone × brightness of the filter; gain × level. Electric: whine at rpm / 60 × pitch, one gear.
+class TuningEngineAudioClasses {
+  TuningEngineAudioClasses._(_R r)
+      : mini = TuningEngineAudioClassesMini._(r.sub('mini')),
+        hatchback = TuningEngineAudioClassesHatchback._(r.sub('hatchback')),
+        sedan = TuningEngineAudioClassesSedan._(r.sub('sedan')),
+        kombi = TuningEngineAudioClassesKombi._(r.sub('kombi')),
+        coupe = TuningEngineAudioClassesCoupe._(r.sub('coupe')),
+        muscle = TuningEngineAudioClassesMuscle._(r.sub('muscle')),
+        supersport = TuningEngineAudioClassesSupersport._(r.sub('supersport')),
+        veteran = TuningEngineAudioClassesVeteran._(r.sub('veteran')),
+        offroad = TuningEngineAudioClassesOffroad._(r.sub('offroad')),
+        pickup = TuningEngineAudioClassesPickup._(r.sub('pickup')),
+        van = TuningEngineAudioClassesVan._(r.sub('van')),
+        taxi = TuningEngineAudioClassesTaxi._(r.sub('taxi')),
+        limo = TuningEngineAudioClassesLimo._(r.sub('limo')),
+        bus = TuningEngineAudioClassesBus._(r.sub('bus')),
+        micro = TuningEngineAudioClassesMicro._(r.sub('micro')),
+        special = TuningEngineAudioClassesSpecial._(r.sub('special'));
+
+  final TuningEngineAudioClassesMini mini;
+
+  final TuningEngineAudioClassesHatchback hatchback;
+
+  final TuningEngineAudioClassesSedan sedan;
+
+  final TuningEngineAudioClassesKombi kombi;
+
+  final TuningEngineAudioClassesCoupe coupe;
+
+  final TuningEngineAudioClassesMuscle muscle;
+
+  final TuningEngineAudioClassesSupersport supersport;
+
+  final TuningEngineAudioClassesVeteran veteran;
+
+  final TuningEngineAudioClassesOffroad offroad;
+
+  final TuningEngineAudioClassesPickup pickup;
+
+  final TuningEngineAudioClassesVan van;
+
+  final TuningEngineAudioClassesTaxi taxi;
+
+  final TuningEngineAudioClassesLimo limo;
+
+  final TuningEngineAudioClassesBus bus;
+
+  final TuningEngineAudioClassesMicro micro;
+
+  final TuningEngineAudioClassesSpecial special;
+
+  Map<String, Object> toJson() => {
+        'mini': mini.toJson(),
+        'hatchback': hatchback.toJson(),
+        'sedan': sedan.toJson(),
+        'kombi': kombi.toJson(),
+        'coupe': coupe.toJson(),
+        'muscle': muscle.toJson(),
+        'supersport': supersport.toJson(),
+        'veteran': veteran.toJson(),
+        'offroad': offroad.toJson(),
+        'pickup': pickup.toJson(),
+        'van': van.toJson(),
+        'taxi': taxi.toJson(),
+        'limo': limo.toJson(),
+        'bus': bus.toJson(),
+        'micro': micro.toJson(),
+        'special': special.toJson(),
+      };
+}
+
+class TuningEngineAudioClassesMini {
+  TuningEngineAudioClassesMini._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesHatchback {
+  TuningEngineAudioClassesHatchback._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesSedan {
+  TuningEngineAudioClassesSedan._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesKombi {
+  TuningEngineAudioClassesKombi._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesCoupe {
+  TuningEngineAudioClassesCoupe._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesMuscle {
+  TuningEngineAudioClassesMuscle._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesSupersport {
+  TuningEngineAudioClassesSupersport._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesVeteran {
+  TuningEngineAudioClassesVeteran._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesOffroad {
+  TuningEngineAudioClassesOffroad._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesPickup {
+  TuningEngineAudioClassesPickup._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesVan {
+  TuningEngineAudioClassesVan._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesTaxi {
+  TuningEngineAudioClassesTaxi._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesLimo {
+  TuningEngineAudioClassesLimo._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesBus {
+  TuningEngineAudioClassesBus._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesMicro {
+  TuningEngineAudioClassesMicro._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioClassesSpecial {
+  TuningEngineAudioClassesSpecial._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCars {
+  TuningEngineAudioCars._(_R r)
+      : kolo = TuningEngineAudioCarsKolo._(r.sub('kolo')),
+        microCruiser = TuningEngineAudioCarsMicroCruiser._(r.sub('micro_cruiser')),
+        specRickshaw = TuningEngineAudioCarsSpecRickshaw._(r.sub('spec_rickshaw')),
+        kolobezka = TuningEngineAudioCarsKolobezka._(r.sub('kolobezka')),
+        microScoot = TuningEngineAudioCarsMicroScoot._(r.sub('micro_scoot')),
+        miniBolt = TuningEngineAudioCarsMiniBolt._(r.sub('mini_bolt')),
+        superLumen = TuningEngineAudioCarsSuperLumen._(r.sub('super_lumen')),
+        busIskra = TuningEngineAudioCarsBusIskra._(r.sub('bus_iskra')),
+        microSuzume = TuningEngineAudioCarsMicroSuzume._(r.sub('micro_suzume')),
+        specMototaxi = TuningEngineAudioCarsSpecMototaxi._(r.sub('spec_mototaxi')),
+        specTrike = TuningEngineAudioCarsSpecTrike._(r.sub('spec_trike')),
+        vetTourer = TuningEngineAudioCarsVetTourer._(r.sub('vet_tourer')),
+        miniTatu = TuningEngineAudioCarsMiniTatu._(r.sub('mini_tatu')),
+        vanJangada = TuningEngineAudioCarsVanJangada._(r.sub('van_jangada')),
+        lidovka = TuningEngineAudioCarsLidovka._(r.sub('lidovka')),
+        sedanSokol = TuningEngineAudioCarsSedanSokol._(r.sub('sedan_sokol')),
+        taxiSokol = TuningEngineAudioCarsTaxiSokol._(r.sub('taxi_sokol')),
+        sedanCeylan = TuningEngineAudioCarsSedanCeylan._(r.sub('sedan_ceylan')),
+        taxiCeylan = TuningEngineAudioCarsTaxiCeylan._(r.sub('taxi_ceylan')),
+        vanDolmus = TuningEngineAudioCarsVanDolmus._(r.sub('van_dolmus')),
+        vanHkMinibus = TuningEngineAudioCarsVanHkMinibus._(r.sub('van_hk_minibus')),
+        vanKotori = TuningEngineAudioCarsVanKotori._(r.sub('van_kotori')),
+        miniMomiji = TuningEngineAudioCarsMiniMomiji._(r.sub('mini_momiji')),
+        taxiKumo = TuningEngineAudioCarsTaxiKumo._(r.sub('taxi_kumo')),
+        taxiHkRed = TuningEngineAudioCarsTaxiHkRed._(r.sub('taxi_hk_red'));
+
+  final TuningEngineAudioCarsKolo kolo;
+
+  final TuningEngineAudioCarsMicroCruiser microCruiser;
+
+  final TuningEngineAudioCarsSpecRickshaw specRickshaw;
+
+  final TuningEngineAudioCarsKolobezka kolobezka;
+
+  final TuningEngineAudioCarsMicroScoot microScoot;
+
+  final TuningEngineAudioCarsMiniBolt miniBolt;
+
+  final TuningEngineAudioCarsSuperLumen superLumen;
+
+  final TuningEngineAudioCarsBusIskra busIskra;
+
+  final TuningEngineAudioCarsMicroSuzume microSuzume;
+
+  final TuningEngineAudioCarsSpecMototaxi specMototaxi;
+
+  final TuningEngineAudioCarsSpecTrike specTrike;
+
+  final TuningEngineAudioCarsVetTourer vetTourer;
+
+  final TuningEngineAudioCarsMiniTatu miniTatu;
+
+  final TuningEngineAudioCarsVanJangada vanJangada;
+
+  final TuningEngineAudioCarsLidovka lidovka;
+
+  final TuningEngineAudioCarsSedanSokol sedanSokol;
+
+  final TuningEngineAudioCarsTaxiSokol taxiSokol;
+
+  final TuningEngineAudioCarsSedanCeylan sedanCeylan;
+
+  final TuningEngineAudioCarsTaxiCeylan taxiCeylan;
+
+  final TuningEngineAudioCarsVanDolmus vanDolmus;
+
+  final TuningEngineAudioCarsVanHkMinibus vanHkMinibus;
+
+  final TuningEngineAudioCarsVanKotori vanKotori;
+
+  final TuningEngineAudioCarsMiniMomiji miniMomiji;
+
+  final TuningEngineAudioCarsTaxiKumo taxiKumo;
+
+  final TuningEngineAudioCarsTaxiHkRed taxiHkRed;
+
+  Map<String, Object> toJson() => {
+        'kolo': kolo.toJson(),
+        'micro_cruiser': microCruiser.toJson(),
+        'spec_rickshaw': specRickshaw.toJson(),
+        'kolobezka': kolobezka.toJson(),
+        'micro_scoot': microScoot.toJson(),
+        'mini_bolt': miniBolt.toJson(),
+        'super_lumen': superLumen.toJson(),
+        'bus_iskra': busIskra.toJson(),
+        'micro_suzume': microSuzume.toJson(),
+        'spec_mototaxi': specMototaxi.toJson(),
+        'spec_trike': specTrike.toJson(),
+        'vet_tourer': vetTourer.toJson(),
+        'mini_tatu': miniTatu.toJson(),
+        'van_jangada': vanJangada.toJson(),
+        'lidovka': lidovka.toJson(),
+        'sedan_sokol': sedanSokol.toJson(),
+        'taxi_sokol': taxiSokol.toJson(),
+        'sedan_ceylan': sedanCeylan.toJson(),
+        'taxi_ceylan': taxiCeylan.toJson(),
+        'van_dolmus': vanDolmus.toJson(),
+        'van_hk_minibus': vanHkMinibus.toJson(),
+        'van_kotori': vanKotori.toJson(),
+        'mini_momiji': miniMomiji.toJson(),
+        'taxi_kumo': taxiKumo.toJson(),
+        'taxi_hk_red': taxiHkRed.toJson(),
+      };
+}
+
+class TuningEngineAudioCarsKolo {
+  TuningEngineAudioCarsKolo._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsMicroCruiser {
+  TuningEngineAudioCarsMicroCruiser._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsSpecRickshaw {
+  TuningEngineAudioCarsSpecRickshaw._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsKolobezka {
+  TuningEngineAudioCarsKolobezka._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsMicroScoot {
+  TuningEngineAudioCarsMicroScoot._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsMiniBolt {
+  TuningEngineAudioCarsMiniBolt._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsSuperLumen {
+  TuningEngineAudioCarsSuperLumen._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsBusIskra {
+  TuningEngineAudioCarsBusIskra._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsMicroSuzume {
+  TuningEngineAudioCarsMicroSuzume._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsSpecMototaxi {
+  TuningEngineAudioCarsSpecMototaxi._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsSpecTrike {
+  TuningEngineAudioCarsSpecTrike._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsVetTourer {
+  TuningEngineAudioCarsVetTourer._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsMiniTatu {
+  TuningEngineAudioCarsMiniTatu._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsVanJangada {
+  TuningEngineAudioCarsVanJangada._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsLidovka {
+  TuningEngineAudioCarsLidovka._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsSedanSokol {
+  TuningEngineAudioCarsSedanSokol._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsTaxiSokol {
+  TuningEngineAudioCarsTaxiSokol._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsSedanCeylan {
+  TuningEngineAudioCarsSedanCeylan._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsTaxiCeylan {
+  TuningEngineAudioCarsTaxiCeylan._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsVanDolmus {
+  TuningEngineAudioCarsVanDolmus._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsVanHkMinibus {
+  TuningEngineAudioCarsVanHkMinibus._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsVanKotori {
+  TuningEngineAudioCarsVanKotori._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsMiniMomiji {
+  TuningEngineAudioCarsMiniMomiji._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsTaxiKumo {
+  TuningEngineAudioCarsTaxiKumo._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
+      };
+}
+
+class TuningEngineAudioCarsTaxiHkRed {
+  TuningEngineAudioCarsTaxiHkRed._(_R r)
+      : kind = r.s('kind'),
+        cyl = r.i('cyl'),
+        idleRpm = r.i('idle_rpm'),
+        maxRpm = r.i('max_rpm'),
+        gears = r.i('gears'),
+        pitch = r.d('pitch'),
+        rough = r.d('rough'),
+        tone = r.d('tone'),
+        gain = r.d('gain');
+
+  String kind;
+
+  int cyl;
+
+  int idleRpm;
+
+  int maxRpm;
+
+  int gears;
+
+  double pitch;
+
+  double rough;
+
+  double tone;
+
+  double gain;
+
+  Map<String, Object> toJson() => {
+        'kind': kind,
+        'cyl': cyl,
+        'idle_rpm': idleRpm,
+        'max_rpm': maxRpm,
+        'gears': gears,
+        'pitch': pitch,
+        'rough': rough,
+        'tone': tone,
+        'gain': gain,
       };
 }
