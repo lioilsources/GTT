@@ -37,8 +37,8 @@
   level: P1
   spec: specs/controls.md@4
   lead: flutter
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
   checks: {flutter: pass, web: pass}
 - id: F-006
   name: D1 benchmark (route, autopilot, measurement)
@@ -856,8 +856,8 @@
   level: P2
   spec: specs/camera.md@3
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
 
 - id: F-097
   name: "Pohon RWD/FWD/AWD: přesun zatížení, třecí kružnice hnané nápravy, stáčivý moment plynu (RWD power oversteer), asistence protismyku a otočka/donut podle pohonu, štítek pohonu v garáži (dogfooding 2026-12)"
