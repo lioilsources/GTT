@@ -169,7 +169,7 @@ void main() {
       boost = await tester.startGesture(Offset(b.left + b.width / 2, b.top + b.height / 2), pointer: 3);
     }
     frames(g, 600, until: () => g.drive.car.forwardSpeed >= want, log: log);
-    final c = SchemeC.wheelCentre(size.width, size.height), rad = SchemeC.wheelRadius(size.width);
+    final c = SchemeC.wheelCentre(size.width, size.height), rad = SchemeC.wheelRadius(size.width, size.height);
     final wheel = await tester.startGesture(Offset(c.x, c.y - rad), pointer: 1);
     for (var k = 1; k <= 6; k++) {
       final a = math.pi / 2 * k / 6;
@@ -237,7 +237,7 @@ void main() {
     final log = <String>[];
     final r = handbrakeButtonRect(size.width, size.height);
     final hand = await tester.startGesture(Offset(r.left + r.width / 2, r.top + r.height / 2), pointer: 2);
-    final c = SchemeC.wheelCentre(size.width, size.height), rad = SchemeC.wheelRadius(size.width);
+    final c = SchemeC.wheelCentre(size.width, size.height), rad = SchemeC.wheelRadius(size.width, size.height);
     TestGesture? wheel;
     await donut(tester, g, () async {
       wheel = await tester.startGesture(Offset(c.x, c.y - rad), pointer: 1);
