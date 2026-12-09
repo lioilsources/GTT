@@ -273,6 +273,9 @@ V manifestu (hra nemá písmo CJK) anglicky: „3D model: Source: MLIT Project P
 | `13107_53394654` (Sumida) | Tokyo Skytree | 60 MB | `ca0d97fb6178ca0e…` |
 | `13106_53394653` (Taitō) | Sensō-ji (Kaminarimon, Hōzōmon, hlavní síň, pagoda) | 143 MB | `57e8a933ccf054d5…` |
 | `13101_53394611` (Chiyoda) | nádraží Tokio (Marunouchi) | 166 MB | `3448bec01ea01591…` |
+| `13103_53393589` (Minato, H8) | Zōjō-ji (hlavní síň, Sangedatsumon) | 74 MB | `ee6474d1d783a883…` |
+| `13102_53394601` (Chūō, H8) | Kabuki-za, hodinová věž v Ginze (Chiyoda vydává týž soubor) | 219 MB | `f2ed9a5be5bfeabe…` |
+| `13106_53394662` (Taitō, H8) | Tokijské národní muzeum (Honkan) | 105 MB | `b0c2850ea3972ca8…` |
 | `13101_53394519` (Chiyoda) | Národní sněmovna – budova **v datech není**, soubor se nepoužívá (není v `files`) | 11 MB | `69d22f506861b245…` |
 
 ```
