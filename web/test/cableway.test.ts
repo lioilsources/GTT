@@ -12,7 +12,7 @@ import { faceLight, silhouetteTris } from '../src/render/farScenery';
 import { Tris } from '../src/render/geometry';
 import { dayPalette, nightPalette } from '../src/render/palette';
 import {
-  cablePoint, cableZ, cablewaySpans, cabinPoses, cabinU, hazeAt, pullIn, pullScale, type CablePoint,
+  cablePoint, cableZ, cablewaySpans, cabinPoses, cabinU, hazeAt, pullIn, pullScale, silhouetteReach, type CablePoint,
 } from '../src/world/cableway';
 import type { PackSource } from '../src/world/citypack';
 import { City } from '../src/world/model';
@@ -100,13 +100,22 @@ describe('pull-in (spec "Vtažení")', () => {
   const E = { x: 120, y: -40, z: 35 };
   const A = { x: -2200, y: -1300, z: 1400 };
 
-  it('k = min(1, draw_m / d): the anchor lands at draw_m from the eye', () => {
+  it('k = min(1, draw_m / d) without a reach: the anchor lands at draw_m from the eye', () => {
     const k = pullScale(A.x, A.y, A.z, E.x, E.y, E.z, drawM);
     const d = Math.hypot(A.x - E.x, A.y - E.y, A.z - E.z);
     expect(k).toBeCloseTo(drawM / d, 12);
     const p = pullIn(A.x, A.y, A.z, E.x, E.y, E.z, k, { x: 0, y: 0, z: 0 });
     expect(Math.hypot(p.x - E.x, p.y - E.y, p.z - E.z)).toBeCloseTo(drawM, 6);
     expect(pullScale(E.x + 10, E.y, E.z, E.x, E.y, E.z, drawM)).toBe(1);
+  });
+
+  it('with a reach r: k = draw_m / (d + r), the far edge lands at draw_m', () => {
+    const r = 1200;
+    const k = pullScale(A.x, A.y, A.z, E.x, E.y, E.z, drawM, r);
+    const d = Math.hypot(A.x - E.x, A.y - E.y, A.z - E.z);
+    expect(k).toBeCloseTo(drawM / (d + r), 12);
+    expect((d + r) * k).toBeCloseTo(drawM, 6);
+    expect(pullScale(E.x + 10, E.y, E.z, E.x, E.y, E.z, drawM, 100)).toBe(1);
   });
 
   it('every vertex keeps its direction from the eye (the picture does not change)', () => {
@@ -163,6 +172,11 @@ describe('silhouette geometry', () => {
     let top = -Infinity;
     for (let i = sv; i < t.vertexCount; i++) top = Math.max(top, t.pos[3 * i + 1]!);
     expect(top).toBe(300);
+  });
+
+  it('pull-in reach: the massif corner while drawn, else 0', () => {
+    expect(silhouetteReach(s!, true)).toBeCloseTo(Math.SQRT2 * 80, 9);
+    expect(silhouetteReach(s!, false)).toBe(0);
   });
 
   it('per-face light like models, night colours with the night palette', () => {

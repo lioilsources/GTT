@@ -1,6 +1,6 @@
 import type { TuningModelsCableway } from '../gen/tuning';
 import { fogFactor } from '../render/chase';
-import type { CablewayData } from './models';
+import type { CablewayData, SilhouetteData } from './models';
 
 /**
  * Pure part of the far scenery (specs/models.md v10 "Vzdálená silueta", "Lanovka"): cable car
@@ -88,13 +88,20 @@ export function cabinPoses(s: CableSpan, t: number, c: TuningModelsCableway, a: 
 }
 
 /**
- * Pull-in scale (spec "Vtažení"): k = min(1, draw_m / |A − E|) for the anchor A and the eye E.
+ * Pull-in scale (spec "Vtažení"): k = min(1, draw_m / (|A − E| + r)) for the anchor A, the eye E
+ * and the reach r of the drawn shape beyond its anchor (massif radius while the massif is drawn,
+ * the span length for a cableway span, else 0), so even its far edge stays within draw_m.
  * Every vertex P is drawn at E + (P − E) · k: a homothety centred in the eye keeps the projection
  * and only shortens the depth.
  */
-export function pullScale(ax: number, ay: number, az: number, ex: number, ey: number, ez: number, drawM: number): number {
-  const d = Math.hypot(ax - ex, ay - ey, az - ez);
+export function pullScale(ax: number, ay: number, az: number, ex: number, ey: number, ez: number, drawM: number, r = 0): number {
+  const d = Math.hypot(ax - ex, ay - ey, az - ez) + r;
   return d > drawM && d > 0 ? drawM / d : 1;
+}
+
+/** Pull-in reach of a silhouette: the massif grid's corner (√2 · half side) while it is drawn, else 0. */
+export function silhouetteReach(s: SilhouetteData, massifDrawn: boolean): number {
+  return massifDrawn && s.massifN > 0 ? Math.SQRT2 * ((s.massifN - 1) / 2) * s.massifStep : 0;
 }
 
 /** E + (P − E) · k, written to `out`. */

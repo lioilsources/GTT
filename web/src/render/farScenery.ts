@@ -8,7 +8,7 @@ import type { Scene } from '@babylonjs/core/scene';
 
 import { tokens } from '../gen/tokens';
 import type { Tuning, TuningModelsCableway, TuningModelsSilhouette } from '../gen/tuning';
-import { cablePoint, cablewaySpans, cabinPoses, hazeAt, pullScale, type CablePoint, type CableSpan } from '../world/cableway';
+import { cablePoint, cablewaySpans, cabinPoses, hazeAt, pullScale, silhouetteReach, type CablePoint, type CableSpan } from '../world/cableway';
 import type { CablewayData, SilhouetteData } from '../world/models';
 import { Tris } from './geometry';
 import { rgba, type Palette, type Rgba } from './palette';
@@ -143,7 +143,11 @@ class SilhouetteMesh {
       m.setEnabled(false);
       return;
     }
-    const k = pullScale(s.ax, s.ay, s.baseZ, ex, ey, ez, c.drawM);
+    // The massif only when the car is far: the nearer mountain is in the chunk terrain and far ring.
+    const massif = s.massifN > 0 && Math.hypot(carX - s.ax, carY - s.ay) > c.massifMinM;
+    // While the massif is drawn its far corner (r beyond the anchor) must stay within draw_m.
+    const r = silhouetteReach(s, massif);
+    const k = pullScale(s.ax, s.ay, s.baseZ, ex, ey, ez, c.drawM, r);
     // P' = E + (P − E) k = k P + (1 − k) E (Babylon: x, height, y).
     m.scaling.set(k, k, k);
     m.position.set((1 - k) * ex, (1 - k) * ez, (1 - k) * ey);
@@ -161,8 +165,6 @@ class SilhouetteMesh {
       }
       m.updateVerticesData(VertexBuffer.ColorKind, o, false, false);
     }
-    // The massif only when the car is far: the nearer mountain is in the chunk terrain and far ring.
-    const massif = s.massifN > 0 && Math.hypot(carX - s.ax, carY - s.ay) > c.massifMinM;
     const sub = m.subMeshes?.[0];
     if (sub) sub.indexCount = massif ? this.allIdx : this.statueIdx;
     m.setEnabled(true);
@@ -264,7 +266,8 @@ class CablewayMesh {
     }
     this.ex = ex; this.ey = ey; this.ez = ez;
     for (const s of this.spans) {
-      this.k[s.index] = pullScale(s.ax, s.ay, s.az, ex, ey, ez, drawM);
+      // r = the span length: the far station stays within draw_m too.
+      this.k[s.index] = pullScale(s.ax, s.ay, s.az, ex, ey, ez, drawM, s.length);
       this.h[s.index] = hazeAt(Math.hypot(s.ax - ex, s.ay - ey, s.az - ez), hazeMax);
     }
     this.v = 0;
