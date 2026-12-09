@@ -28,6 +28,7 @@ import '../phone/map_nature.dart';
 import '../ui/passport.dart' show passportCityOf;
 import '../diag/error_log.dart';
 import '../diag/frame_profile.dart';
+import '../audio/engine_audio.dart' show EngineAudioFrame;
 import '../diag/perf_switches.dart';
 import 'camera_view.dart';
 import 'pause.dart';
@@ -327,6 +328,9 @@ class MetropoleGame extends Game {
   /// Feature hooks (the phone, specs/phone.md): per-frame update with the real dt (read [worldPaused]
   /// for world clocks), drawing in world metres on layer 0 and on top of the screen.
   void Function(double dt)? afterUpdate;
+
+  /// Engine and tyre sound (specs/audio.md): once per frame after the drive, also while paused.
+  void Function(EngineAudioFrame f)? audioHook;
   void Function(ui.Canvas canvas)? paintWorld;
   void Function(ui.Canvas canvas, ui.Size size)? paintScreen;
 
@@ -698,6 +702,27 @@ class MetropoleGame extends Game {
       if (fleet.tickTest(stepDt)) testDriveOverS = tuning.nav.toastS;
     }
     if (testDriveOverS > 0) testDriveOverS -= dt;
+    if (audioHook case final hook?) {
+      final c = drive.car;
+      hook(
+        EngineAudioFrame(
+          carId: c.spec.id,
+          carClass: c.spec.class_,
+          topSpeed: c.spec.topSpeed,
+          steps: pause ? 0 : drive.stats.steps,
+          paused: pause,
+          action: audioAction(
+            forwardSpeed: c.forwardSpeed,
+            accel: c.accel,
+            power: c.spec.power * c.powerScale,
+            fullThrottle: input.boost || input.throttle > 0,
+            rearSlip: c.rearSlip,
+            braking: c.braking,
+            surface: c.layer == 0 ? drive.surface.name : 'asphalt',
+          ),
+        ),
+      );
+    }
     t = pf.lap(FrameSection.police, t);
     // Spolu measures its own part (coop); the rest of the hooks is "hooks".
     final coop0 = pf.cur(FrameSection.coop);
