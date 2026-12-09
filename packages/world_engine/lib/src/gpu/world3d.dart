@@ -156,14 +156,20 @@ class World3D {
     vert[18] = v.pose.eye.z;
     vert[19] = layerBias;
     final vu = _host.emplace(ByteData.sublistView(vert));
-    gpu.BufferView fragOf({required bool fade, double clipR = 0, (double, double, double, double)? mask}) {
+    gpu.BufferView fragOf({
+      required bool fade,
+      double clipR = 0,
+      (double, double, double, double)? mask,
+      bool fog = true,
+    }) {
       final d = Float32List(32);
       d[0] = f.fogColor.r;
       d[1] = f.fogColor.g;
       d[2] = f.fogColor.b;
       d[3] = 1;
-      d[4] = f.fogStart;
-      d[5] = f.fogEnd;
+      // Far scenery hazes its own colours (specs/models.md v10): the fog never reaches it.
+      d[4] = fog ? f.fogStart : _noFogM;
+      d[5] = fog ? f.fogEnd : 2 * _noFogM;
       d[6] = clipR;
       d[7] = fade ? 1 : 0;
       d[8] = f.car.x;
@@ -325,6 +331,14 @@ class World3D {
     drawDynamic(f.dynamic, plain);
     calls += 2;
     tris += (f.trees.indexCount + f.dynamic.indexCount) ~/ 3;
+    // Far scenery (silhouettes, cable cars): pulled in past the fog end, without the scene fog,
+    // with depth like buildings.
+    final far = f.far;
+    if (far != null && !far.isEmpty) {
+      drawDynamic(far, fragOf(fade: false, fog: false));
+      calls++;
+      tris += far.indexCount ~/ 3;
+    }
     // Ground marks: the top-down texture over the ground, depth tested, not written.
     final decal = f.decal;
     if (decal != null && decal.indices.isNotEmpty) {
@@ -361,6 +375,9 @@ class World3D {
   }
 
   final stats = Stats3();
+
+  /// Fog start of a draw without the scene fog (m): far beyond any view.
+  static const double _noFogM = 1e7;
   static final _zero = vm.Vector4.zero();
 
   /// Blending that keeps the colour: a draw that only writes depth.
@@ -430,6 +447,7 @@ class Frame3 {
     this.decal,
     this.surface,
     this.surfaceParams,
+    this.far,
   });
 
   final View3 view;
@@ -457,6 +475,9 @@ class Frame3 {
   final (double, double, double, double)? ringMask;
   final Mesh3 trees;
   final Mesh3 dynamic;
+
+  /// Far scenery (FarScenery): drawn without the scene fog; null = none.
+  final Mesh3? far;
   final Decal3? decal;
 
   /// Surface maps (World3D.surfaceTexture) and their strengths; null = plain surfaces.
