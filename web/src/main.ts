@@ -375,7 +375,16 @@ async function main(): Promise<void> {
   let coopTap = (_x: number, _y: number): boolean => false;
   const pt = (e: PointerEvent): { x: number; y: number } => ({ x: e.clientX, y: e.clientY });
   const taps = new TwoFingerTap();
+  // Keyboard devices (specs/controls.md v4): the touch pads are drawn only after the first touch.
+  let touchSeen = (() => {
+    try {
+      return !window.matchMedia('(pointer: fine)').matches;
+    } catch {
+      return true;
+    }
+  })();
   canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') touchSeen = true;
     // A tap on a Spolu name tag opens the peer card (specs/coop.md v4), not the controls.
     if (coopTap(e.clientX, e.clientY)) return;
     canvas.setPointerCapture(e.pointerId);
@@ -917,6 +926,7 @@ async function main(): Promise<void> {
   }
 
   function controlHints(): void {
+    if (!touchSeen) return;
     const { w, h } = size;
     if (scheme instanceof SchemeA && scheme.active) {
       ctx.strokeStyle = ctx.fillStyle = tokens.colorUiControlHint;
@@ -938,7 +948,7 @@ async function main(): Promise<void> {
       boostButton(SchemeB.boostButton(w, h), scheme.boostHeld);
       handButton(scheme.handHeld);
     } else if (scheme instanceof SchemeC) {
-      const ctr = SchemeC.wheelCentre(w, h), r = SchemeC.wheelRadius(w);
+      const ctr = SchemeC.wheelCentre(w, h), r = SchemeC.wheelRadius(w, h);
       ctx.strokeStyle = tokens.colorUiControlWheel;
       ctx.lineWidth = r * 0.16;
       ctx.beginPath();

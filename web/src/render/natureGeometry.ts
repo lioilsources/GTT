@@ -180,6 +180,39 @@ export function crownTris(size: number, r: number, pal: Palette, out: Tris): voi
   }
 }
 
+/** 3D views (specs/camera.md v3): the crown base at this share of the displayed tree height. */
+export const CROWN_BASE = 0.35;
+/** The widest ring of the solid crown, this share of the way from its base to the top. */
+const CROWN_WIDEST = 0.45;
+
+/**
+ * The crown of the 3D views (specs/camera.md v3, as client F): a six-sided double pyramid of
+ * radius r hanging below the instance origin at the tree top [top] (displayed height over the
+ * ground): base at −(1 − CROWN_BASE)·top, widest at CROWN_WIDEST of the way up; lit by the sun.
+ */
+export function crownSolidTris(r: number, top: number, pal: Palette, out: Tris): void {
+  const base = pal.night ? pal.park : rgba(tokens.colorGreenCrown);
+  const shade = (k: number): Rgba => [Math.min(1, base[0] * k), Math.min(1, base[1] * k), Math.min(1, base[2] * k), 1];
+  const sl = Math.hypot(pal.sunX, pal.sunY);
+  const ux = sl > 1e-6 ? pal.sunX / sl : 0, uy = sl > 1e-6 ? pal.sunY / sl : 0;
+  const bot = -(1 - CROWN_BASE) * top;
+  const mid = bot * (1 - CROWN_WIDEST);
+  const segs = 6;
+  const topV = out.vertex(0, 0, 0, shade(1.15));
+  const botV = out.vertex(0, 0, bot, shade(0.7));
+  const ring = out.vertexCount;
+  for (let k = 0; k < segs; k++) {
+    const a = (k * 2 * Math.PI) / segs;
+    const ca = Math.cos(a), sa = Math.sin(a);
+    out.vertex(r * ca, r * sa, mid, shade(0.82 + 0.18 * (ca * ux + sa * uy)));
+  }
+  for (let k = 0; k < segs; k++) {
+    const a = ring + k, b = ring + ((k + 1) % segs);
+    out.tri(topV, a, b);
+    out.tri(botV, b, a);
+  }
+}
+
 /** Trunk dot: a dark disc of radius r on the ground. */
 export function trunkTris(r: number, pal: Palette, out: Tris): void {
   out.disc(0, 0, r, 0, pal.night ? pal.land : rgba(tokens.colorGreenTrunk), 8);

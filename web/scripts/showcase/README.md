@@ -15,11 +15,14 @@ a ladicí prvky HUD skryje. Videa, snímky ani zvuk nepatří do gitu.
 - **Záběr** = město, orientace (portrait 1080 × 1920, landscape 1920 × 1080, telefon s DPR 3),
   pohled kamery a časované akce (`camera`, `drive`, `donut`, `drift`, `radio`, `phone`, `hop`, …).
   Pohlednice z Pasu se po `postcardS` s odklepne (hra by ji držela 6 s). `tune` mění jen
-  prezentační čísla záběru (např. sklon kokpitu na výšku), pravidla ne.
+  prezentační čísla záběru (např. výšku horizontu kokpitu), pravidla ne. Kokpit už žádné ladění
+  nepotřebuje (`specs/camera.md` v3).
 - Ke každému záběru vznikne `<id>.json`: rychlost a poloha auta po snímcích, snímky, kdy hra
   přidala smyk (podle nich se do zvuku kladou pneumatiky), a události (rádio, pohlednice).
 - **Minihry**: `?mg=<id>` z Galerie, „opička“ kliká na živé ovládací prvky, ťuká na desku
   (deskové a karetní hry, dvojité ťuknutí kvůli potvrzení tahu) nebo švihá po plátně (hody, sport).
+  Snímky s listem výsledku nebo pauzy (`.mg-sheet`, „Prohra“) zapíše do `sheets` v `<id>.json`
+  a stroboskop z nich nikdy nevybere okno.
 - **Střih** (`edit.py`, Python + ffmpeg + numpy + Pillow): vybere okna záběrů (smyky, pohlednice,
   rychlost), titulky a karty v barvách `design/tokens.json`, text `appTitle`, `introTitle`,
   `gallery`, `mg_<id>` z `i18n/cs.json`, jména měst z `content/cities/<id>/city.yaml`.

@@ -88,8 +88,6 @@ for c in cities:
         d = {'id': f"{c}_{s['k']}_{orient[0]}", 'city': c, 'orient': orient, 'seconds': s['seconds'], 'camera': s['camera'], 'from': s['frm'], 'to': s['to'], 'speed': s['speed'], 'preroll': 1.5, 'car': C[c]['car']}
         for k in ('drift','skipM','startBeforeM','actions'):
             if k in s: d[k] = s[k]
-        if s['camera'] == 'cockpit':
-            d['tune'] = {'camera.cockpit.pitchDeg': -11.0 if orient == 'portrait' else -3.0, 'camera.cockpit.eyeHeightM': 1.5}
         d['postcardS'] = 1.6
         out.append(d)
 json.dump(out, sys.stdout, indent=0)
