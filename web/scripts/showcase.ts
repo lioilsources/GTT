@@ -83,10 +83,7 @@ export interface Shot {
   weather?: string;
   /** Car id from content/cars (default: the save's car). */
   car?: string;
-  /**
-   * Presentation-only tuning overrides for this shot, e.g. {"camera.cockpit.pitchDeg": -10}: the
-   * portrait cockpit sees mostly road at the game's 6° down, the video tilts it up. Rules untouched.
-   */
+  /** Presentation-only tuning overrides for this shot, e.g. {"camera.cockpit.horizonFrac": 0.65}. Rules untouched. */
   tune?: Record<string, number>;
   actions?: Action[];
 }
@@ -366,12 +363,13 @@ function ffmpeg(out: string, fps: number): { proc: ChildProcess; closed: Promise
 async function shoot(browser: Browser, base: string, shot: Shot, outDir: string): Promise<void> {
   const fps = shot.fps ?? 30;
   const portrait = shot.orient === 'portrait';
-  // A phone at DPR 3: portrait 360 × 640 (1080 × 1920), landscape 640 × 360 (1920 × 1080).
+  // Portrait: a phone at DPR 3, 360 × 640 (1080 × 1920). Landscape: a keyboard device at DPR 3,
+  // 640 × 360 (1920 × 1080), so the touch pads stay hidden (specs/controls.md v4).
   const ctx = await browser.newContext({
     viewport: portrait ? { width: 360, height: 640 } : { width: 640, height: 360 },
     deviceScaleFactor: 3,
-    isMobile: true,
-    hasTouch: true,
+    isMobile: portrait,
+    hasTouch: portrait,
     locale: 'cs-CZ',
   });
   await ctx.addInitScript(CLEAN);
@@ -593,16 +591,19 @@ async function shootMinigame(browser: Browser, base: string, shot: MgShot, outDi
   const ff = ffmpeg(out, fps);
   const frames = Math.round(shot.seconds * fps);
   const moves: { t: number; kind: string }[] = [];
+  // Frames that show a sheet (result "Prohra"/"Výhra", pause): the editor never cuts into them.
+  const sheets: number[] = [];
   for (let i = 0; i < frames; i++) {
     if (i % every === 0) moves.push({ t: i / fps, kind: await monkeyMove(page, (shot.seed ?? 7) * 1000 + k++, fps, shot.mode) });
     await page.clock.runFor(1000 / fps);
+    if (await page.evaluate(`!!document.querySelector('.mg-sheet:not([hidden])')`)) sheets.push(i);
     const jpg = await page.screenshot({ type: 'jpeg', quality: 93 });
     if (!ff.proc.stdin!.write(jpg)) await new Promise((r) => ff.proc.stdin!.once('drain', r));
   }
   ff.proc.stdin!.end();
   const code = await ff.closed;
   await ctx.close();
-  writeFileSync(join(outDir, `${shot.id}.json`), JSON.stringify({ shot, fps, moves, errors }));
+  writeFileSync(join(outDir, `${shot.id}.json`), JSON.stringify({ shot, fps, moves, sheets, errors }));
   if (code !== 0) throw new Error(`ffmpeg exit ${code}`);
   console.log(`minigame ${shot.id}: ${out}${errors.length ? ` page errors: ${errors.join('; ')}` : ''}`);
 }

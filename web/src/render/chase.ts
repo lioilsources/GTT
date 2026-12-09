@@ -76,15 +76,27 @@ export function chasePose(
 }
 
 /**
- * Cockpit view (specs/camera.md): the eye `forward_m` ahead of the car's centre along [heading],
- * `eye_height_m` over [zCar] (ride surface with jump and hop), looking along [heading] `pitch_deg` down.
+ * Cockpit view (specs/camera.md v3): the eye `forward_m` ahead of the car's centre along [heading],
+ * `eye_height_m` over [zCar] (ride surface with jump and hop), looking level along [heading]; the
+ * horizon is placed by the off-axis shift of [cockpitShift], not by a pitch.
  */
 export function cockpitPose(x: number, y: number, zCar: number, heading: number, c: TuningCameraCockpit): ChasePose {
   const dx = Math.cos(heading), dy = Math.sin(heading);
   const eye = { x: x + dx * c.forwardM, y: y + dy * c.forwardM, z: zCar + c.eyeHeightM };
-  const pitch = (c.pitchDeg * Math.PI) / 180;
-  const k = Math.cos(pitch) * 100;
-  return { eye, target: { x: eye.x + dx * k, y: eye.y + dy * k, z: eye.z - Math.sin(pitch) * 100 } };
+  return { eye, target: { x: eye.x + dx * 100, y: eye.y + dy * 100, z: eye.z } };
+}
+
+/** Cockpit fov (radians, specs/camera.md v3): horizontal, `fov_deg` in portrait, `fov_landscape_deg` in landscape. */
+export function cockpitFov(c: TuningCameraCockpit, w: number, h: number): number {
+  return ((w <= h ? c.fovDeg : c.fovLandscapeDeg) * Math.PI) / 180;
+}
+
+/**
+ * Off-axis shift of the cockpit projection in clip units (added to the clip y per unit of view
+ * depth): the level horizon lands at `horizon_frac` of the screen height from the top.
+ */
+export function cockpitShift(c: TuningCameraCockpit): number {
+  return 1 - 2 * c.horizonFrac;
 }
 
 /** Pitch below the horizon (radians) of the default pose: atan(height / (distance + look ahead)). */

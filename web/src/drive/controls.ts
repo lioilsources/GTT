@@ -44,9 +44,18 @@ const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.m
 
 export type ControlSchemeId = 'a' | 'b' | 'c';
 
-/** The handbrake button bottom left, the same rect in A, B and C (specs/controls.md v3). */
+/**
+ * Layout unit (specs/controls.md v4): the shorter screen side, so in landscape the pads keep their
+ * portrait size instead of growing with the width; in portrait it is the width.
+ */
+export function layoutUnit(w: number, h: number): number {
+  return Math.min(w, h);
+}
+
+/** The handbrake button bottom left, the same rect in A, B and C (specs/controls.md v3, v4). */
 export function handButton(w: number, h: number): ScreenRect {
-  return { left: w * 0.03, top: h - w * 0.3, width: w * 0.17, height: w * 0.17 };
+  const u = layoutUnit(w, h);
+  return { left: u * 0.03, top: h - u * 0.3, width: u * 0.17, height: u * 0.17 };
 }
 
 /** A touch layout: pointer events in, ControlInput out. Pure logic (port of drive_core controls.dart). */
@@ -123,7 +132,7 @@ export class SchemeA implements ControlScheme {
     if (this.hand.size > 0) out.handbrake = true;
     if (this.main === null) return;
     const t = this.t;
-    out.steer = clamp((this.pos.x - this.origin.x) / (t.aFullSteerWidth * this.w), -1, 1);
+    out.steer = clamp((this.pos.x - this.origin.x) / (t.aFullSteerWidth * layoutUnit(this.w, this.h)), -1, 1);
     const v = (this.pos.y - this.origin.y) / this.h;
     if (v > t.aDeadZoneHeight) out.brake = clamp((v - t.aDeadZoneHeight) / t.aFullBrakeHeight, 0, 1);
     if (v < -t.aDeadZoneHeight) out.boost = true;
@@ -157,9 +166,10 @@ export class SchemeB implements ControlScheme {
     return this.hand.size > 0;
   }
 
-  // Layout in screen-width units (presentation, specs/controls.md v2).
+  // Layout in layout units (presentation, specs/controls.md v2, v4), centred.
   static boostButton(w: number, h: number): ScreenRect {
-    return { left: w * 0.38, top: h - w * 0.28, width: w * 0.24, height: w * 0.2 };
+    const u = layoutUnit(w, h);
+    return { left: w / 2 - u * 0.12, top: h - u * 0.28, width: u * 0.24, height: u * 0.2 };
   }
 
   down(pointer: number, p: ScreenPt, w: number, h: number): void {
@@ -210,21 +220,23 @@ export class SchemeC implements ControlScheme {
     return this.boost.size > 0;
   }
 
-  // Layout in screen-width units (presentation, specs/controls.md).
+  // Layout in layout units (presentation, specs/controls.md v4): wheel centred, pedal and Boost right.
   static wheelCentre(w: number, h: number): ScreenPt {
-    return { x: w / 2, y: h - w * 0.26 };
+    return { x: w / 2, y: h - layoutUnit(w, h) * 0.26 };
   }
-  static wheelRadius(w: number): number {
-    return w * 0.2;
+  static wheelRadius(w: number, h: number): number {
+    return layoutUnit(w, h) * 0.2;
   }
   static pedal(w: number, h: number): ScreenRect {
-    return { left: w * 0.8, top: h - w * 0.42, width: w * 0.17, height: w * 0.3 };
+    const u = layoutUnit(w, h);
+    return { left: w - u * 0.2, top: h - u * 0.42, width: u * 0.17, height: u * 0.3 };
   }
   static handButton(w: number, h: number): ScreenRect {
     return handButton(w, h);
   }
   static boostButton(w: number, h: number): ScreenRect {
-    return { left: w * 0.8, top: h - w * 0.64, width: w * 0.17, height: w * 0.17 };
+    const u = layoutUnit(w, h);
+    return { left: w - u * 0.2, top: h - u * 0.64, width: u * 0.17, height: u * 0.17 };
   }
 
   private angle(p: ScreenPt, w: number, h: number): number {
@@ -237,7 +249,7 @@ export class SchemeC implements ControlScheme {
     if (inRect(SchemeC.pedal(w, h), p, 8)) this.brake.add(pointer);
     else if (inRect(SchemeC.boostButton(w, h), p, 8)) this.boost.add(pointer);
     else if (inRect(SchemeC.handButton(w, h), p, 8)) this.hand.add(pointer);
-    else if (this.wheel === null && Math.hypot(p.x - c.x, p.y - c.y) < SchemeC.wheelRadius(w) * 1.6) {
+    else if (this.wheel === null && Math.hypot(p.x - c.x, p.y - c.y) < SchemeC.wheelRadius(w, h) * 1.6) {
       this.wheel = pointer;
       this.grabAngle = this.angle(p, w, h) - this.wheelAngle;
     }

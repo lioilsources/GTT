@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { messages } from '../src/gen/i18n';
 import { Tuning } from '../src/gen/tuning';
 import {
-  CAMERA_KEY, CAMERA_MODES, cameraGlyph, cameraLabelKey, chaseFov, cockpitPose, isPerspective, nextCameraMode, readCameraMode, writeCameraMode, type CameraMode,
+  CAMERA_KEY, CAMERA_MODES, cameraGlyph, cameraLabelKey, chaseFov, cockpitFov, cockpitShift, cockpitPose, isPerspective, nextCameraMode, readCameraMode, writeCameraMode, type CameraMode,
 } from '../src/render/chase';
 import { CameraRig } from '../src/render/worldView';
 
@@ -67,7 +67,7 @@ describe('camera views (specs/camera.md)', () => {
     expect(vh * (1 - tuning.carAnchor.y)).toBeLessThan(tuning.chunkM * tuning.streaming.behind);
   });
 
-  it('cockpit: eye forward_m ahead at eye_height_m over the car, looking ahead pitch_deg down', () => {
+  it('cockpit: eye forward_m ahead at eye_height_m over the car, looking level (v3)', () => {
     const c = tuning.camera.cockpit;
     const p = cockpitPose(100, 50, 7, Math.PI / 2, c);
     expect(p.eye.x).toBeCloseTo(100);
@@ -75,12 +75,25 @@ describe('camera views (specs/camera.md)', () => {
     expect(p.eye.z).toBeCloseTo(7 + c.eyeHeightM);
     expect(p.target.x).toBeCloseTo(100);
     expect(p.target.y).toBeGreaterThan(p.eye.y + 50);
-    const pitch = Math.atan2(p.eye.z - p.target.z, p.target.y - p.eye.y);
-    expect((pitch * 180) / Math.PI).toBeCloseTo(c.pitchDeg);
+    expect(p.target.z).toBeCloseTo(p.eye.z);
     // Near plane well inside the car's half width: the eye never shows a building's inside.
     expect(c.nearM).toBeLessThan(0.8);
     expect(c.nearM).toBeGreaterThan(0.05);
-    expect(chaseFov(c, 400, 800)).toEqual({ fov: (c.fovDeg * Math.PI) / 180, horizontal: true });
+    // Horizontal fov: fov_deg in portrait, fov_landscape_deg in landscape.
+    expect(cockpitFov(c, 400, 800)).toBeCloseTo((c.fovDeg * Math.PI) / 180);
+    expect(cockpitFov(c, 800, 400)).toBeCloseTo((c.fovLandscapeDeg * Math.PI) / 180);
+  });
+
+  it('cockpit: the level horizon sits at horizon_frac from the top, street and sky above it (v3)', () => {
+    const c = tuning.camera.cockpit;
+    // Clip y of a point on the view axis is the shift; screen y from the top = (1 − ndc) / 2.
+    const fromTop = (1 - cockpitShift(c)) / 2;
+    expect(fromTop).toBeCloseTo(c.horizonFrac);
+    expect(c.horizonFrac).toBeGreaterThan(0.5);
+    // Landscape 16:9: the bottom edge sees the road at least 2.5 m ahead of the eye (v2: ~1 m).
+    const tanX = Math.tan(cockpitFov(c, 1920, 1080) / 2), tanY = (tanX * 1080) / 1920;
+    const below = (1 + cockpitShift(c)) * tanY;
+    expect(c.eyeHeightM / below).toBeGreaterThan(2.5);
   });
 
   it('3D views: the visible radius is the near world reach', () => {
