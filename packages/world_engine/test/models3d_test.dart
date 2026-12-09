@@ -189,10 +189,14 @@ void main() {
     'nyc': {
       'empire_state': ([936, 0, 811], 642260.9),
       'st_patricks': ([0, 388, 241], 127083.0),
+      'woolworth': ([510, 0, 461], 284438.9),
+      'trinity_church': ([384, 0, 241], 88576.3),
     },
     'tokyo': {
       'skytree': ([1169, 0, 874], 301196.5),
       'kaminarimon': ([154, 0, 120], 20903.4),
+      'zojoji': ([464, 0, 309], 55701.3),
+      'kabukiza': ([309, 0, 254], 64393.3),
     },
     'moscow': {
       'st_basils': ([370, 32, 1675], 458044.8),
@@ -201,6 +205,12 @@ void main() {
     'istanbul': {
       'blue_mosque': ([378, 296, 3309], 1130329.9),
       'hagia_sophia': ([382, 80, 699], 382684.2),
+      'suleymaniye': ([50, 80, 656], 325090.3),
+      'dolmabahce_palace': ([266, 0, 243], 49124.0),
+    },
+    'hongkong': {
+      'space_museum': ([22, 0, 227], 25840.6),
+      'old_supreme_court': ([74, 0, 152], 35752.1),
     },
   };
 
@@ -227,6 +237,10 @@ void main() {
     ('prague', 'bridge', ['bridge_tower'], 200),
     ('moscow', 'red_square', ['spasskaya_tower', 'st_basils', 'upper_trading_rows', 'historical_museum'], 225),
     ('istanbul', 'sultanahmet', ['blue_mosque', 'hagia_sophia'], 200),
+    ('istanbul', 'suleymaniye', ['suleymaniye'], 200),
+    ('nyc', 'woolworth', ['woolworth'], 200),
+    ('tokyo', 'zojoji', ['zojoji'], 200),
+    ('hongkong', 'supreme_court', ['old_supreme_court'], 200),
   ];
   for (final (city, name, ids, az) in scenes) {
     test('render $city $name', () async {
