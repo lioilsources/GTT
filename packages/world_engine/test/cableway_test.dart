@@ -77,20 +77,36 @@ void main() {
     );
   });
 
-  test('pull-in: direction from the eye unchanged, distance draw_m when far', () {
-    const drawM = 1800.0;
+  test('pull-in: direction from the eye unchanged, nothing within r of the anchor past draw_m', () {
+    const drawM = 1850.0;
     const e = P3(10, -20, 30);
     final view = View3(const Pose3(e, P3(1000, 3000, 300)), 400, 800, 60);
-    for (final p in const [P3(1500, 4000, 900), P3(-200, 5200, 1400), P3(300, 600, 40)]) {
-      final d = math.sqrt(math.pow(p.x - e.x, 2) + math.pow(p.y - e.y, 2) + math.pow(p.z - e.z, 2));
-      final k = pullInK(drawM, d);
-      final q = P3(e.x + (p.x - e.x) * k, e.y + (p.y - e.y) * k, e.z + (p.z - e.z) * k);
-      final dq = math.sqrt(math.pow(q.x - e.x, 2) + math.pow(q.y - e.y, 2) + math.pow(q.z - e.z, 2));
-      expect(dq, closeTo(math.min(d, drawM), 1e-6));
-      final s0 = view.toScreen(p.x, p.y, p.z)!;
-      final s1 = view.toScreen(q.x, q.y, q.z)!;
-      expect(s1.$1, closeTo(s0.$1, 1e-6));
-      expect(s1.$2, closeTo(s0.$2, 1e-6));
+    double dist(P3 p) => math.sqrt(math.pow(p.x - e.x, 2) + math.pow(p.y - e.y, 2) + math.pow(p.z - e.z, 2));
+    for (final a in const [P3(1500, 4000, 900), P3(-200, 5200, 1400), P3(300, 600, 40)]) {
+      for (final r in const [0.0, 400.0, 1200.0]) {
+        final d = dist(a);
+        final k = pullInK(drawM, d, r);
+        expect(k, closeTo(math.min(1, drawM / (d + r)), 1e-12));
+        // The anchor and vertices r away from it in all axis directions.
+        for (final (ox, oy, oz) in [
+          (0.0, 0.0, 0.0),
+          (r, 0.0, 0.0),
+          (-r, 0.0, 0.0),
+          (0.0, r, 0.0),
+          (0.0, -r, 0.0),
+          (0.0, 0.0, r),
+        ]) {
+          final p = P3(a.x + ox, a.y + oy, a.z + oz);
+          final q = P3(e.x + (p.x - e.x) * k, e.y + (p.y - e.y) * k, e.z + (p.z - e.z) * k);
+          expect(dist(q), lessThanOrEqualTo(math.max(drawM, dist(p)) + 1e-6));
+          if (d + r > drawM) expect(dist(q), lessThanOrEqualTo(drawM + 1e-6));
+          final s0 = view.toScreen(p.x, p.y, p.z), s1 = view.toScreen(q.x, q.y, q.z);
+          if (s0 == null) continue;
+          expect(s1!.$1, closeTo(s0.$1, 1e-6));
+          expect(s1.$2, closeTo(s0.$2, 1e-6));
+        }
+        if (d + r > drawM) expect(d * k, closeTo(drawM * d / (d + r), 1e-6));
+      }
     }
     expect(farHaze(200, 0.3), 0);
     expect(farHaze(1000, 0.3), closeTo(0.25, 1e-9));
@@ -144,7 +160,8 @@ void main() {
       final dx = v[o] - eye.x, dy = v[o + 1] - eye.y, dz = v[o + 2] - eye.z;
       maxD = math.max(maxD, math.sqrt(dx * dx + dy * dy + dz * dz));
     }
-    expect(maxD, lessThan(t.models.silhouette.drawM * 1.2));
+    // r is the massif's half side (spec): its corners (r · √2 away) may end a hair past draw_m.
+    expect(maxD, lessThanOrEqualTo(t.models.silhouette.drawM * 1.01));
   });
 
   const rio = '../../build/packs/rio/';

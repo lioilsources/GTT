@@ -82,9 +82,11 @@ double cabinU(int i, double t, double run, double dwell) {
   return run > 0 ? 1 - (tau - 2 * dwell - run) / run : 0;
 }
 
-/// Pull-in factor of far scenery (specs/models.md "Vtažení"): k = min(1, drawM / d); every vertex
-/// P is drawn at E + (P − E) · k (same projection, nearer depth).
-double pullInK(double drawM, double d) => d > drawM ? drawM / d : 1.0;
+/// Pull-in factor of far scenery (specs/models.md "Vtažení"): k = min(1, drawM / (d + r)), [d] the
+/// anchor's distance from the eye, [r] the reach of the geometry around the anchor (massif radius,
+/// span length), so no vertex lies farther than drawM; every vertex P is drawn at E + (P − E) · k
+/// (same projection, nearer depth).
+double pullInK(double drawM, double d, [double r = 0]) => d + r > drawM ? drawM / (d + r) : 1.0;
 
 /// Haze instead of the scene fog: h = min(hazeMax, fog(d)).
 double farHaze(double d, double hazeMax) => math.min(hazeMax, fogFactor(d));

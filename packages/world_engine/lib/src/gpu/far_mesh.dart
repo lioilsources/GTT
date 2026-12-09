@@ -72,9 +72,12 @@ class FarScenery {
       final s = silhouettes[i];
       final dx = s.ax - eye.x, dy = s.ay - eye.y, dz = s.baseZ - eye.z;
       final d = math.sqrt(dx * dx + dy * dy + dz * dz);
-      final k = pullInK(st.drawM, d);
       final cx = s.ax - carX, cy = s.ay - carY;
-      if (cx * cx + cy * cy > st.massifMinM * st.massifMinM) {
+      final withMassif = s.massifN >= 2 && cx * cx + cy * cy > st.massifMinM * st.massifMinM;
+      // The massif's reach keeps its back edge within draw_m; the statue shares its k.
+      final r = withMassif ? (s.massifN - 1) / 2 * s.massifStepM : 0.0;
+      final k = pullInK(st.drawM, d, r);
+      if (withMassif) {
         _lit(m, _massifs[i], massif, eye, k, horizon, farHaze(d, st.massifHazeMax));
       }
       _lit(m, _statues[i], statue, eye, k, horizon, farHaze(d, st.hazeMax));
@@ -189,12 +192,13 @@ class FarScenery {
     }
   }
 
-  /// Pull-in and haze of the vertices from [from] on, anchored at the span's first station.
+  /// Pull-in and haze of the vertices from [from] on, anchored at the span's first station with the
+  /// span's length as its reach.
   void _farFix(Mesh3 m, int from, P3 eye, CableSpan sp, ui.Color horizon) {
     final dx = sp.ax - eye.x, dy = sp.ay - eye.y, dz = sp.az - eye.z;
     final d = math.sqrt(dx * dx + dy * dy + dz * dz);
     m
-      ..pullIn(from, eye.x, eye.y, eye.z, pullInK(t.silhouette.drawM, d))
+      ..pullIn(from, eye.x, eye.y, eye.z, pullInK(t.silhouette.drawM, d, sp.length))
       ..haze(from, horizon, farHaze(d, t.cableway.hazeMax));
   }
 
