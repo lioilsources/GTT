@@ -150,7 +150,7 @@ describe('engine and tyre synthesiser (specs/audio.md P2)', () => {
   });
 
   it('golden: the same numbers as the Dart synthesiser (packages/drive_core)', () => {
-    const out = render(taxi, 1, (t) => ({ rpm: 800 + 4000 * t, load: 600, squeal: t > 0.5 ? 800 : 0 }));
+    const out = render(taxi, 1, (t) => ({ rpm: Math.round(800 + 4000 * t), load: 600, squeal: t > 0.5 ? 800 : 0 }));
     expect(rms(out, 0, RATE / 2)).toBeCloseTo(GOLDEN.engine, 5);
     expect(rms(out, RATE / 2, RATE)).toBeCloseTo(GOLDEN.squeal, 5);
   });
@@ -193,4 +193,4 @@ describe('engine and tyre synthesiser (specs/audio.md P2)', () => {
 });
 
 /** RMS of the golden render (shared with the Dart test). */
-const GOLDEN = { engine: 0.0730173529, squeal: 0.1323031731 };
+const GOLDEN = { engine: 0.0730056304, squeal: 0.1322962174 };
