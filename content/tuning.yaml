@@ -2039,3 +2039,79 @@ radio:                          # specs/radio.md; names in i18n (radioStation_<i
       reverb_mix: 0.7
       pump: 0.25
       gain_db: -5.5
+
+# Engine and tyre sound (specs/audio.md): synthesised in the client, no samples. P0 (module `audio`,
+# vectors/audio.json): virtual gearbox, rpm, load, squeal and rumble per fixed drive step. P2: the rest.
+engine_audio:
+  enabled: true
+  engine_volume: 0.6            # default of the device setting "Zvuk motoru" 0..1
+  tyres_volume: 0.7             # default of the device setting "Pneumatiky" 0..1
+  master: 0.5                   # output level before the soft clip
+  talk_duck: 0.35               # × engine and tyres while the radio speaks (specs/radiotalk.md)
+  pause_fade_s: 0.12            # fade out before the voice pauses (world paused, background)
+  smooth_s: 0.02                # per-sample glide of rpm and levels between steps (no zipper)
+  buffer_s: 0.06                # F: PCM queued ahead of playback (latency)
+  # Gearbox (P0 config from the driven car, specs/audio.md "Config").
+  top_margin: 1.08              # top gear reaches max_rpm at top_speed × top_margin
+  gear_curve: 0.7               # gear g tops out at (g / gears)^gear_curve of the top gear
+  stop_mps: 0.5                 # below: clutch open, the engine idles or revs freely
+  up_low: 0.45                  # upshift at this × max_rpm with no load …
+  up_high: 0.92                 # … and at this × max_rpm under full load
+  down: 0.25                    # downshift below this × max_rpm
+  rev: 0.55                     # free rev at full load while standing, × max_rpm
+  load_s: 0.15                  # load 0 → 1 in this time
+  rpm_up_s: 0.6                 # rpm 0 → max_rpm in this time (at most)
+  rpm_down_s: 0.4               # rpm max_rpm → 0 in this time (at most)
+  shift_s: 0.18                 # a shift cuts the load for this long
+  # Tyres: the skid mark condition (skids.min_slip_mps, skids.brake_min_mps) starts the squeal.
+  full_slip_mps: 7.0            # rear slip with the full squeal
+  squeal_min: 0.25              # squeal right at skids.min_slip_mps
+  brake_squeal: 0.6             # squeal of hard braking (braking above skids.brake_min_mps)
+  attack_s: 0.06                # squeal / rumble 0 → 1 at most this fast
+  release_s: 0.25               # and 1 → 0
+  # Engine character: classes (car class) and cars (overrides by car id). kind piston | electric | none;
+  # cyl = cylinders (firing frequency = rpm / 60 × cyl / 2 × pitch); rough 0..1 = irregular firing;
+  # tone × brightness of the filter; gain × level. Electric: whine at rpm / 60 × pitch, one gear.
+  classes:
+    mini: {kind: piston, cyl: 4, idle_rpm: 850, max_rpm: 6200, gears: 5, pitch: 1.0, rough: 0.15, tone: 1.0, gain: 0.8}
+    hatchback: {kind: piston, cyl: 4, idle_rpm: 800, max_rpm: 6500, gears: 5, pitch: 1.0, rough: 0.1, tone: 1.1, gain: 0.85}
+    sedan: {kind: piston, cyl: 6, idle_rpm: 700, max_rpm: 6000, gears: 5, pitch: 1.0, rough: 0.08, tone: 0.9, gain: 0.85}
+    kombi: {kind: piston, cyl: 4, idle_rpm: 750, max_rpm: 5800, gears: 5, pitch: 1.0, rough: 0.1, tone: 0.9, gain: 0.85}
+    coupe: {kind: piston, cyl: 6, idle_rpm: 850, max_rpm: 7200, gears: 6, pitch: 1.0, rough: 0.08, tone: 1.2, gain: 0.9}
+    muscle: {kind: piston, cyl: 8, idle_rpm: 700, max_rpm: 5800, gears: 4, pitch: 1.0, rough: 0.35, tone: 1.0, gain: 1.0}
+    supersport: {kind: piston, cyl: 8, idle_rpm: 1000, max_rpm: 8500, gears: 6, pitch: 1.0, rough: 0.05, tone: 1.4, gain: 1.0}
+    veteran: {kind: piston, cyl: 4, idle_rpm: 550, max_rpm: 3600, gears: 3, pitch: 1.0, rough: 0.45, tone: 0.7, gain: 0.9}
+    offroad: {kind: piston, cyl: 6, idle_rpm: 700, max_rpm: 5200, gears: 5, pitch: 1.0, rough: 0.2, tone: 0.85, gain: 0.95}
+    pickup: {kind: piston, cyl: 8, idle_rpm: 650, max_rpm: 5200, gears: 4, pitch: 1.0, rough: 0.25, tone: 0.85, gain: 0.95}
+    van: {kind: piston, cyl: 4, idle_rpm: 750, max_rpm: 4800, gears: 5, pitch: 1.0, rough: 0.25, tone: 0.8, gain: 0.9}
+    taxi: {kind: piston, cyl: 4, idle_rpm: 750, max_rpm: 6000, gears: 5, pitch: 1.0, rough: 0.1, tone: 0.9, gain: 0.85}
+    limo: {kind: piston, cyl: 8, idle_rpm: 600, max_rpm: 5600, gears: 4, pitch: 1.0, rough: 0.05, tone: 0.7, gain: 0.8}
+    bus: {kind: piston, cyl: 6, idle_rpm: 550, max_rpm: 2600, gears: 4, pitch: 1.0, rough: 0.3, tone: 0.6, gain: 1.0}
+    micro: {kind: none, cyl: 0, idle_rpm: 0, max_rpm: 1000, gears: 1, pitch: 1.0, rough: 0.0, tone: 1.0, gain: 0.0}
+    special: {kind: piston, cyl: 4, idle_rpm: 800, max_rpm: 5000, gears: 4, pitch: 1.0, rough: 0.2, tone: 0.9, gain: 0.9}
+  cars:
+    kolo: {kind: none, cyl: 0, idle_rpm: 0, max_rpm: 1000, gears: 1, pitch: 1.0, rough: 0.0, tone: 1.0, gain: 0.0}
+    micro_cruiser: {kind: none, cyl: 0, idle_rpm: 0, max_rpm: 1000, gears: 1, pitch: 1.0, rough: 0.0, tone: 1.0, gain: 0.0}
+    spec_rickshaw: {kind: none, cyl: 0, idle_rpm: 0, max_rpm: 1000, gears: 1, pitch: 1.0, rough: 0.0, tone: 1.0, gain: 0.0}
+    kolobezka: {kind: electric, cyl: 0, idle_rpm: 0, max_rpm: 9000, gears: 1, pitch: 6.0, rough: 0.0, tone: 1.0, gain: 0.35}
+    micro_scoot: {kind: electric, cyl: 0, idle_rpm: 0, max_rpm: 9000, gears: 1, pitch: 6.0, rough: 0.0, tone: 1.0, gain: 0.35}
+    mini_bolt: {kind: electric, cyl: 0, idle_rpm: 0, max_rpm: 12000, gears: 1, pitch: 4.0, rough: 0.0, tone: 1.0, gain: 0.5}
+    super_lumen: {kind: electric, cyl: 0, idle_rpm: 0, max_rpm: 16000, gears: 1, pitch: 3.5, rough: 0.0, tone: 1.2, gain: 0.6}
+    bus_iskra: {kind: electric, cyl: 0, idle_rpm: 0, max_rpm: 4000, gears: 1, pitch: 9.0, rough: 0.0, tone: 0.8, gain: 0.6}
+    micro_suzume: {kind: piston, cyl: 1, idle_rpm: 1700, max_rpm: 8500, gears: 1, pitch: 1.0, rough: 0.35, tone: 1.3, gain: 0.6}
+    spec_mototaxi: {kind: piston, cyl: 1, idle_rpm: 1300, max_rpm: 9000, gears: 4, pitch: 1.0, rough: 0.3, tone: 1.2, gain: 0.7}
+    spec_trike: {kind: piston, cyl: 2, idle_rpm: 900, max_rpm: 6500, gears: 4, pitch: 1.0, rough: 0.35, tone: 1.1, gain: 0.8}
+    vet_tourer: {kind: piston, cyl: 4, idle_rpm: 500, max_rpm: 3000, gears: 3, pitch: 1.0, rough: 0.5, tone: 0.65, gain: 0.9}
+    mini_tatu: {kind: piston, cyl: 4, idle_rpm: 900, max_rpm: 5000, gears: 4, pitch: 0.9, rough: 0.45, tone: 0.9, gain: 0.85}
+    van_jangada: {kind: piston, cyl: 4, idle_rpm: 850, max_rpm: 4600, gears: 4, pitch: 0.9, rough: 0.45, tone: 0.85, gain: 0.9}
+    lidovka: {kind: piston, cyl: 4, idle_rpm: 800, max_rpm: 5200, gears: 4, pitch: 1.0, rough: 0.35, tone: 0.9, gain: 0.85}
+    sedan_sokol: {kind: piston, cyl: 4, idle_rpm: 650, max_rpm: 4500, gears: 3, pitch: 0.95, rough: 0.4, tone: 0.75, gain: 0.9}
+    taxi_sokol: {kind: piston, cyl: 4, idle_rpm: 650, max_rpm: 4500, gears: 3, pitch: 0.95, rough: 0.4, tone: 0.75, gain: 0.9}
+    sedan_ceylan: {kind: piston, cyl: 4, idle_rpm: 750, max_rpm: 5000, gears: 4, pitch: 1.0, rough: 0.35, tone: 0.85, gain: 0.85}
+    taxi_ceylan: {kind: piston, cyl: 4, idle_rpm: 750, max_rpm: 5000, gears: 4, pitch: 1.0, rough: 0.35, tone: 0.85, gain: 0.85}
+    van_dolmus: {kind: piston, cyl: 4, idle_rpm: 700, max_rpm: 4200, gears: 4, pitch: 0.95, rough: 0.45, tone: 0.7, gain: 0.95}
+    van_hk_minibus: {kind: piston, cyl: 4, idle_rpm: 650, max_rpm: 4000, gears: 5, pitch: 0.95, rough: 0.3, tone: 0.7, gain: 0.95}
+    van_kotori: {kind: piston, cyl: 3, idle_rpm: 900, max_rpm: 7000, gears: 4, pitch: 1.0, rough: 0.25, tone: 1.2, gain: 0.75}
+    mini_momiji: {kind: piston, cyl: 3, idle_rpm: 900, max_rpm: 7500, gears: 5, pitch: 1.0, rough: 0.2, tone: 1.3, gain: 0.75}
+    taxi_kumo: {kind: piston, cyl: 4, idle_rpm: 700, max_rpm: 5500, gears: 4, pitch: 1.0, rough: 0.1, tone: 0.85, gain: 0.85}
+    taxi_hk_red: {kind: piston, cyl: 4, idle_rpm: 700, max_rpm: 5500, gears: 5, pitch: 1.0, rough: 0.1, tone: 0.85, gain: 0.85}

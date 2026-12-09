@@ -62,6 +62,7 @@ export type MessageKey =
   | "perfOffPeds"
   | "perfOffTrams"
   | "perfOffTrees"
+  | "perfOffAudio"
   | "perfPartInput"
   | "perfPartBox2d"
   | "perfPartTraffic"
@@ -1120,6 +1121,9 @@ export type MessageKey =
   | "radioPlay"
   | "radioStop"
   | "radioVolume"
+  | "soundTitle"
+  | "soundEngine"
+  | "soundTyres"
   | "radioPrivacy"
   | "radioOff"
   | "radioToast"
@@ -1483,6 +1487,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     perfOffPeds: "Chodci",
     perfOffTrams: "Tramvaje",
     perfOffTrees: "Stromy",
+    perfOffAudio: "Motor a pneumatiky",
     perfPartInput: "vstup",
     perfPartBox2d: "box2d",
     perfPartTraffic: "provoz",
@@ -2541,6 +2546,9 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     radioPlay: "Hrát",
     radioStop: "Vypnout",
     radioVolume: "Hlasitost",
+    soundTitle: "Zvuk",
+    soundEngine: "Zvuk motoru",
+    soundTyres: "Pneumatiky",
     radioPrivacy: "Hudba se skládá přímo v zařízení – nic se nestahuje ani neodesílá.",
     radioOff: "Rádio vypnuto",
     radioToast: "{station} · {genre}",
@@ -2902,6 +2910,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     perfOffPeds: "Pedestrians",
     perfOffTrams: "Trams",
     perfOffTrees: "Trees",
+    perfOffAudio: "Engine and tyres",
     perfPartInput: "input",
     perfPartBox2d: "box2d",
     perfPartTraffic: "traffic",
@@ -3960,6 +3969,9 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     radioPlay: "Play",
     radioStop: "Stop",
     radioVolume: "Volume",
+    soundTitle: "Sound",
+    soundEngine: "Engine sound",
+    soundTyres: "Tyres",
     radioPrivacy: "The music is composed right here on your device – nothing streams, nothing is sent.",
     radioOff: "Radio off",
     radioToast: "{station} · {genre}",
