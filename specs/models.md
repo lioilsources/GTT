@@ -237,8 +237,11 @@ Kreslí se jen v pohledech za autem a z kokpitu (oba klienti), ne shora a ne v t
   Hloubkový test i zápis jako budovy, bez zprůhlednění u auta.
 - **Rozpočet:** socha nejvýš `models.silhouette.max_tris`, masiv nejvýš 2 · (`massif_n` − 1)²
   (validate: `massif_n` ≤ 41). Jedno vykreslení na siluetu (sloučená síť).
-- **Validate:** landmark existuje, `massif_n` liché 3–41, kotva do `max_offset_m` od bodu památky,
+- **Validate:** landmark existuje, `massif_n` liché 3–41, kotva do `max_offset_m` od bodu památky
+  (`models.yaml` `max_offset_m` u siluety bez stropu `near_m`: Cukrová homole stojí ~1 km od pohlednice u dolní stanice),
   pata sochy na terénu (`foot_tolerance_m`).
+- **Rio:** socha na Corcovadu a Cukrová homole (malá bouda horní stanice lanovky na vrcholu, hlavně
+  masiv, aby lanovka z dálky nekončila v prázdném nebi).
 - **Viditelnost (Rio, převýšení 2):** socha stojí ~1,4 km nad mořem herně, z Copacabany a Botafoga
   (3–4 km) 20–25° nad obzorem: v kokpitu je v záběru, v pohledu za autem (sklon ~27° dolů, na výšku
   horní okraj ~12° nad obzorem) jen z větší dálky nebo při pohledu z kopce.

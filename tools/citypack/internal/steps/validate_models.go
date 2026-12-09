@@ -223,8 +223,16 @@ func (e *Env) validateFar(p *PackData, ms *pb.Models, pt *packTerrain, exag floa
 		}
 		l := p.Landmarks.Items[lm]
 		anchor := geo.Pt{X: float64(part.AnchorX) / 10, Y: float64(part.AnchorY) / 10}
-		if d := anchor.Dist(geo.Pt{X: float64(l.X) / 10, Y: float64(l.Y) / 10}); d > mt.MaxOffsetM {
-			fail("silhouette %s: anchor %.0f m from the landmark point (> %.0f)", s.LandmarkId, d, mt.MaxOffsetM)
+		maxOff := mt.MaxOffsetM
+		if e.C.Models != nil {
+			// A far-only silhouette may sit on the summit above its landmark (Sugarloaf: postcard
+			// at the lower station), so models.yaml max_offset_m is not capped at near_m here.
+			if mc, ok := e.C.Models.Models[s.LandmarkId]; ok && mc.MaxOffsetM > 0 {
+				maxOff = mc.MaxOffsetM
+			}
+		}
+		if d := anchor.Dist(geo.Pt{X: float64(l.X) / 10, Y: float64(l.Y) / 10}); d > maxOff {
+			fail("silhouette %s: anchor %.0f m from the landmark point (> %.0f)", s.LandmarkId, d, maxOff)
 		}
 		n := int(s.MassifN)
 		if n != 0 && (n < 3 || n > maxMassifN || n%2 == 0 || len(s.Massif) != n*n || s.MassifStepDm <= 0) {
