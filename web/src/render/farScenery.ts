@@ -8,7 +8,7 @@ import type { Scene } from '@babylonjs/core/scene';
 
 import { tokens } from '../gen/tokens';
 import type { Tuning, TuningModelsCableway, TuningModelsSilhouette } from '../gen/tuning';
-import { cablePoint, cablewaySpans, cabinPoses, hazeAt, pullScale, silhouetteReach, type CablePoint, type CableSpan } from '../world/cableway';
+import { cablePoint, cablewaySpans, cabinPoses, distanceScale, hazeAt, pullScale, silhouetteReach, type CablePoint, type CableSpan } from '../world/cableway';
 import type { CablewayData, SilhouetteData } from '../world/models';
 import { Tris } from './geometry';
 import { rgba, type Palette, type Rgba } from './palette';
@@ -25,6 +25,8 @@ import { WORLD_LAYER } from './risograph';
 
 /** Colour change below which the haze is not rewritten (a fraction of one 8-bit step). */
 const HAZE_EPS = 1 / 512;
+/** Statue scale change below which its vertices are not rewritten. */
+const SCALE_EPS = 1e-3;
 
 /** Flat per-face light as landmark models (modelGeometry.ts): walls by the sun, tops by roofLight. */
 export function faceLight(pal: Palette, nx: number, ny: number, nz: number): number {
@@ -107,6 +109,10 @@ class SilhouetteMesh {
   private pal: Palette | null = null;
   private base = new Float32Array(0);
   private col = new Float32Array(0);
+  /** Unscaled positions (Babylon order) and the buffer the statue's far scale-up is written to. */
+  private pos0 = new Float32Array(0);
+  private pos = new Float32Array(0);
+  private scale = -1;
   private statueVerts = 0;
   private statueIdx = 0;
   private allIdx = 0;
@@ -122,7 +128,9 @@ class SilhouetteMesh {
     const t = new Tris();
     this.statueVerts = silhouetteTris(this.s, pal, t);
     const vd = new VertexData();
-    vd.positions = new Float32Array(t.pos);
+    this.pos0 = new Float32Array(t.pos);
+    this.pos = new Float32Array(t.pos);
+    vd.positions = this.pos;
     this.base = new Float32Array(t.col);
     this.col = new Float32Array(t.col);
     vd.colors = this.col;
@@ -134,6 +142,7 @@ class SilhouetteMesh {
     this.statueIdx = this.statueVerts;
     this.pal = pal;
     this.hs = this.hm = -1;
+    this.scale = 1;
   }
 
   update(ex: number, ey: number, ez: number, carX: number, carY: number, pal: Palette, c: TuningModelsSilhouette): void {
@@ -152,6 +161,18 @@ class SilhouetteMesh {
     m.scaling.set(k, k, k);
     m.position.set((1 - k) * ex, (1 - k) * ez, (1 - k) * ey);
     const d = Math.hypot(s.ax - ex, s.ay - ey, s.baseZ - ez);
+    // Far scale-up of the statue about its anchor (x, y and z), before the pull-in; the massif stays.
+    const sc = distanceScale(d, c.statueScaleRefM, c.statueScaleMax);
+    if (Math.abs(sc - this.scale) > SCALE_EPS) {
+      this.scale = sc;
+      const p0 = this.pos0, p = this.pos, ax = s.ax, az = s.baseZ, ay = s.ay;
+      for (let i = 0; i < 3 * this.statueVerts; i += 3) {
+        p[i] = ax + (p0[i]! - ax) * sc;
+        p[i + 1] = az + (p0[i + 1]! - az) * sc;
+        p[i + 2] = ay + (p0[i + 2]! - ay) * sc;
+      }
+      m.updateVerticesData(VertexBuffer.PositionKind, p, false, false);
+    }
     const hs = hazeAt(d, c.hazeMax), hm = hazeAt(d, c.massifHazeMax);
     if (Math.abs(hs - this.hs) > HAZE_EPS || Math.abs(hm - this.hm) > HAZE_EPS) {
       this.hs = hs;
@@ -202,6 +223,7 @@ class CablewayMesh {
   private readonly stations: StationRef[] = [];
   private readonly k: Float64Array;
   private readonly h: Float64Array;
+  private readonly sz: Float64Array;
   private readonly c: TuningModelsCableway;
   private readonly pa: CablePoint = { x: 0, y: 0, z: 0 };
   private readonly pb: CablePoint = { x: 0, y: 0, z: 0 };
@@ -214,7 +236,7 @@ class CablewayMesh {
   private pal: Palette | null = null;
   private v = 0;
   private ex = 0; private ey = 0; private ez = 0;
-  private kk = 1; private hh = 0;
+  private kk = 1; private hh = 0; private sc = 1;
 
   constructor(scene: Scene, mat: Material, ways: readonly CablewayData[], tuning: Tuning, private readonly ground: (x: number, y: number) => number | null) {
     this.c = tuning.models.cableway;
@@ -231,6 +253,7 @@ class CablewayMesh {
     }
     this.k = new Float64Array(this.spans.length);
     this.h = new Float64Array(this.spans.length);
+    this.sz = new Float64Array(this.spans.length);
     const verts = boxCount(this.spans.length, this.stations.length, this.c.segments) * BOX_VERTS;
     this.pos = new Float32Array(verts * 3);
     this.col = new Float32Array(verts * 4);
@@ -268,13 +291,18 @@ class CablewayMesh {
     for (const s of this.spans) {
       // r = the span length: the far station stays within draw_m too.
       this.k[s.index] = pullScale(s.ax, s.ay, s.az, ex, ey, ez, drawM, s.length);
-      this.h[s.index] = hazeAt(Math.hypot(s.ax - ex, s.ay - ey, s.az - ez), hazeMax);
+      const d = Math.hypot(s.ax - ex, s.ay - ey, s.az - ez);
+      this.h[s.index] = hazeAt(d, hazeMax);
+      // Far scale-up: cable and hanger section and the cabin × s; positions and gauge unchanged.
+      this.sz[s.index] = distanceScale(d, c.scaleRefM, c.scaleMax);
     }
     this.v = 0;
-    const seg = Math.max(1, c.segments), pa = this.pa, pb = this.pb, w = c.cableM / 2;
+    const seg = Math.max(1, c.segments), pa = this.pa, pb = this.pb;
     for (const s of this.spans) {
       this.kk = this.k[s.index]!;
       this.hh = this.h[s.index]!;
+      this.sc = this.sz[s.index]!;
+      const w = (c.cableM / 2) * this.sc;
       for (let side = 1; side >= -1; side -= 2) {
         for (let j = 0; j < seg; j++) {
           cablePoint(s, j / seg, side, c, pa);
@@ -309,8 +337,8 @@ class CablewayMesh {
 
   /** A cabin hanging hanger_m under cable point q, its long side along the span, and its hanger. */
   private cabin(s: CableSpan, q: CablePoint): void {
-    const c = this.c, w = c.cableM / 2;
-    const hl = c.cabinLengthM / 2, hw = c.cabinWidthM / 2, hh = c.cabinHeightM / 2;
+    const c = this.c, sc = this.sc, w = (c.cableM / 2) * sc;
+    const hl = (c.cabinLengthM / 2) * sc, hw = (c.cabinWidthM / 2) * sc, hh = (c.cabinHeightM / 2) * sc;
     this.box(q.x, q.y, q.z - c.hangerM - hh, s.dx * hl, s.dy * hl, 0, s.lx * hw, s.ly * hw, 0, 0, 0, hh, this.cabinC);
     this.box(q.x, q.y, q.z - c.hangerM / 2, s.dx * w, s.dy * w, 0, s.lx * w, s.ly * w, 0, 0, 0, c.hangerM / 2, this.cableC);
   }

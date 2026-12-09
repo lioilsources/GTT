@@ -12,7 +12,7 @@ import { faceLight, silhouetteTris } from '../src/render/farScenery';
 import { Tris } from '../src/render/geometry';
 import { dayPalette, nightPalette } from '../src/render/palette';
 import {
-  cablePoint, cableZ, cablewaySpans, cabinPoses, cabinU, hazeAt, pullIn, pullScale, silhouetteReach, type CablePoint,
+  cablePoint, cableZ, cablewaySpans, cabinPoses, cabinU, distanceScale, hazeAt, pullIn, pullScale, silhouetteReach, type CablePoint,
 } from '../src/world/cableway';
 import type { PackSource } from '../src/world/citypack';
 import { City } from '../src/world/model';
@@ -137,6 +137,23 @@ describe('pull-in (spec "Vtažení")', () => {
     expect(hazeAt(800, s.hazeMax)).toBeCloseTo(Math.min(s.hazeMax, fogFactor(800)), 12);
     expect(hazeAt(4000, s.hazeMax)).toBe(s.hazeMax);
     expect(hazeAt(4000, s.massifHazeMax)).toBe(s.massifHazeMax);
+  });
+});
+
+describe('far scale-up (spec "Zvětšení v dálce")', () => {
+  it('statue: real size near, d / ref in between, capped far', () => {
+    const s = tuning.models.silhouette;
+    expect(distanceScale(0, s.statueScaleRefM, s.statueScaleMax)).toBe(1);
+    expect(distanceScale(s.statueScaleRefM, s.statueScaleRefM, s.statueScaleMax)).toBe(1);
+    expect(distanceScale(2 * s.statueScaleRefM, s.statueScaleRefM, s.statueScaleMax)).toBeCloseTo(Math.min(2, s.statueScaleMax), 12);
+    expect(distanceScale(100 * s.statueScaleRefM, s.statueScaleRefM, s.statueScaleMax)).toBe(s.statueScaleMax);
+  });
+
+  it('cableway: the same rule with its own ref and cap', () => {
+    const c = tuning.models.cableway;
+    expect(distanceScale(c.scaleRefM / 2, c.scaleRefM, c.scaleMax)).toBe(1);
+    expect(distanceScale(1.5 * c.scaleRefM, c.scaleRefM, c.scaleMax)).toBeCloseTo(Math.min(1.5, c.scaleMax), 12);
+    expect(distanceScale(1e6, c.scaleRefM, c.scaleMax)).toBe(c.scaleMax);
   });
 });
 

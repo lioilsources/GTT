@@ -112,6 +112,14 @@ export function pullIn(px: number, py: number, pz: number, ex: number, ey: numbe
   return out;
 }
 
+/**
+ * Far scale-up (spec "Zvětšení v dálce"): s = clamp(d / ref, 1, max); real size up to ref.
+ */
+export function distanceScale(d: number, refM: number, max: number): number {
+  if (!(refM > 0)) return 1;
+  return Math.min(Math.max(1, max), Math.max(1, d / refM));
+}
+
 /** Haze instead of the scene fog: h = min(hazeMax, fog(d)) with the chase view's fog curve. */
 export function hazeAt(d: number, hazeMax: number): number {
   return Math.min(hazeMax, fogFactor(d));
