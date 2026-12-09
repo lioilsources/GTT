@@ -1,16 +1,16 @@
 # Written by `citypack publish`; read by `citypack pull` and `metro sync`. Do not edit by hand.
 packs:
     hongkong:
-        version: ad56d8962afe
-        tag: pack-hongkong-ad56d8962afe
-        asset: hongkong-ad56d8962afe.tar.gz
-        sha256: ad56d8962afe2815ebd03620f6d1cc3bcf5d5c92832ceecea1b892b429d22e50
+        version: "9690285913e5"
+        tag: pack-hongkong-9690285913e5
+        asset: hongkong-9690285913e5.tar.gz
+        sha256: 9690285913e532dbcc6eb7908617117879ad705882add8f3f4cbaafba85eac12
         overture_release: 2026-11-18.0
     istanbul:
-        version: 39c85156409f
-        tag: pack-istanbul-39c85156409f
-        asset: istanbul-39c85156409f.tar.gz
-        sha256: 39c85156409f8fa7693697e631dd59dc68a04af4fab4f99bd295b4eb2148f27e
+        version: 5b9b7f217b55
+        tag: pack-istanbul-5b9b7f217b55
+        asset: istanbul-5b9b7f217b55.tar.gz
+        sha256: 5b9b7f217b55af3988a1b360bc602a070ac7603bd59db21e758bf33412eb228a
         overture_release: 2026-11-18.0
     moscow:
         version: b843c3f733af
@@ -19,10 +19,10 @@ packs:
         sha256: b843c3f733afea27297674066fdce0acb8312e7ef7bf7db63ae668d18f8124c7
         overture_release: 2026-11-18.0
     nyc:
-        version: 1474376be4b8
-        tag: pack-nyc-1474376be4b8
-        asset: nyc-1474376be4b8.tar.gz
-        sha256: 1474376be4b82cd98e1e04613df419be5483bcf966f70846b4a9184dd1950af7
+        version: 34ac083fb683
+        tag: pack-nyc-34ac083fb683
+        asset: nyc-34ac083fb683.tar.gz
+        sha256: 34ac083fb68322a198c6ca47787bf2b4549c6252dc0d2b3664fbd54de07b0a8a
         overture_release: 2026-11-18.0
     prague:
         version: 8a8b3c940ff0
@@ -37,8 +37,8 @@ packs:
         sha256: 7b108ca15de0673d4b14f679d6b54b99d9b81e51190a819c12e520432f7ca168
         overture_release: 2026-11-18.0
     tokyo:
-        version: abb963a8320e
-        tag: pack-tokyo-abb963a8320e
-        asset: tokyo-abb963a8320e.tar.gz
-        sha256: abb963a8320ef2b829b3c42783b7d097f59ac28538f2454201caf85c33359892
+        version: 636a57e7c794
+        tag: pack-tokyo-636a57e7c794
+        asset: tokyo-636a57e7c794.tar.gz
+        sha256: 636a57e7c794e16b87edd9144a7673576b8efb995a90725b22dbd9b818231f45
         overture_release: 2026-11-18.0
