@@ -8981,7 +8981,9 @@ class TuningModelsSilhouette {
         massifStepM = r.d('massif_step_m'),
         hazeMax = r.d('haze_max'),
         massifHazeMax = r.d('massif_haze_max'),
-        maxTris = r.i('max_tris');
+        maxTris = r.i('max_tris'),
+        statueScaleRefM = r.d('statue_scale_ref_m'),
+        statueScaleMax = r.d('statue_scale_max');
 
   /// k = min(1, draw_m / (d + r)): nothing past this from the eye (W sky dome 1900 m)
   double drawM;
@@ -9001,6 +9003,12 @@ class TuningModelsSilhouette {
   /// validate: statue triangles
   int maxTris;
 
+  /// far statue scaled up by clamp(d / this, 1, statue_scale_max) about its anchor
+  double statueScaleRefM;
+
+  /// (38 m real; ~150 m drawn from Copacabana, a dominant like the floodlit original)
+  double statueScaleMax;
+
   Map<String, Object> toJson() => {
         'draw_m': drawM,
         'massif_min_m': massifMinM,
@@ -9008,6 +9016,8 @@ class TuningModelsSilhouette {
         'haze_max': hazeMax,
         'massif_haze_max': massifHazeMax,
         'max_tris': maxTris,
+        'statue_scale_ref_m': statueScaleRefM,
+        'statue_scale_max': statueScaleMax,
       };
 }
 
@@ -9026,6 +9036,8 @@ class TuningModelsCableway {
         hangerM = r.d('hanger_m'),
         stationM = r.d('station_m'),
         viewM = r.d('view_m'),
+        scaleRefM = r.d('scale_ref_m'),
+        scaleMax = r.d('scale_max'),
         hazeMax = r.d('haze_max');
 
   /// between the two cables (one cabin each)
@@ -9061,6 +9073,11 @@ class TuningModelsCableway {
   /// drawn while the car is this close to a station
   double viewM;
 
+  /// cable section, hanger and cabin scaled by clamp(d / this, 1, scale_max) far away
+  double scaleRefM;
+
+  double scaleMax;
+
   double hazeMax;
 
   Map<String, Object> toJson() => {
@@ -9076,6 +9093,8 @@ class TuningModelsCableway {
         'hanger_m': hangerM,
         'station_m': stationM,
         'view_m': viewM,
+        'scale_ref_m': scaleRefM,
+        'scale_max': scaleMax,
         'haze_max': hazeMax,
       };
 }
