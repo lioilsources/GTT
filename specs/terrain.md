@@ -270,7 +270,8 @@ gestem (dvojí klepnutí dvěma prsty); výchozí je pohled shora (K1 = A). Rozp
   `parkland` jako zelené hmoty `color.green.wood` / `color.green.parkland` do zobrazené `height_m`;
   voda jako jedna plocha v barvě třídy ve výšce `z_dm` + 0,3 m, vzorky mřížky pod vodou nejvýš
   hladina − `terrain.pipeline.underwater_m` (jako zblízka).
-- **Stromy:** kmeny se v šikmém pohledu kreslí jako sloupky od země ke koruně do 150 m od auta.
+- **Stromy:** kmeny se v šikmém pohledu kreslí jako sloupky od země ke koruně do 150 m od auta
+  (tvar kmene a koruny a stromy u oka: `specs/camera.md` v3 „Stromy v 3D pohledech“).
 - **Mlha a obloha:** mlha jen na prstenci a vodní ploše, podíl `((d − 0,5 km) / 1 km)²` oříznutý
   do 0–1, barva `color.world.sky.horizon` (v noci `nightHorizon`); obloha přechodem od horizontu k
   `color.world.sky.zenith` (`nightZenith`). Shora mlha ani obloha nejsou.

@@ -903,7 +903,8 @@ class TuningCamera {
         topdown = TuningCameraTopdown._(r.sub('topdown')),
         chase = TuningCameraChase._(r.sub('chase')),
         high = TuningCameraHigh._(r.sub('high')),
-        cockpit = TuningCameraCockpit._(r.sub('cockpit'));
+        cockpit = TuningCameraCockpit._(r.sub('cockpit')),
+        treeClearM = r.d('tree_clear_m');
 
   /// 1/s, exponential smoothing of the map rotation
   double headingFollowRate;
@@ -920,9 +921,13 @@ class TuningCamera {
   /// specs/camera.md: the top-down view, this many times wider (both clients)
   final TuningCameraHigh high;
 
-  /// specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
-  /// of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
+  /// specs/camera.md v3: first person from the driver's seat: eye over the ride surface and ahead of the
+  /// car's centre, level; the horizon at this fraction of the screen height from the top (off-axis);
+  /// horizontal fov in portrait and in landscape; near plane; detail drawn this far.
   final TuningCameraCockpit cockpit;
+
+  /// specs/camera.md v3: 3D views draw no trunk this close to the eye
+  double treeClearM;
 
   Map<String, Object> toJson() => {
         'heading_follow_rate': headingFollowRate,
@@ -931,6 +936,7 @@ class TuningCamera {
         'chase': chase.toJson(),
         'high': high.toJson(),
         'cockpit': cockpit.toJson(),
+        'tree_clear_m': treeClearM,
       };
 }
 
@@ -1009,14 +1015,16 @@ class TuningCameraHigh {
   static const keys = ['view_scale'];
 }
 
-/// specs/camera.md: first person from the driver's seat (web only): eye over the ride surface and ahead
-/// of the car's centre, pitched down; fov for the shorter screen side; near plane; detail drawn this far.
+/// specs/camera.md v3: first person from the driver's seat: eye over the ride surface and ahead of the
+/// car's centre, level; the horizon at this fraction of the screen height from the top (off-axis);
+/// horizontal fov in portrait and in landscape; near plane; detail drawn this far.
 class TuningCameraCockpit {
   TuningCameraCockpit._(_R r)
       : eyeHeightM = r.d('eye_height_m'),
         forwardM = r.d('forward_m'),
-        pitchDeg = r.d('pitch_deg'),
+        horizonFrac = r.d('horizon_frac'),
         fovDeg = r.d('fov_deg'),
+        fovLandscapeDeg = r.d('fov_landscape_deg'),
         nearM = r.d('near_m'),
         nearWorldM = r.d('near_world_m');
 
@@ -1024,9 +1032,11 @@ class TuningCameraCockpit {
 
   double forwardM;
 
-  double pitchDeg;
+  double horizonFrac;
 
   double fovDeg;
+
+  double fovLandscapeDeg;
 
   double nearM;
 
@@ -1035,8 +1045,9 @@ class TuningCameraCockpit {
   Map<String, Object> toJson() => {
         'eye_height_m': eyeHeightM,
         'forward_m': forwardM,
-        'pitch_deg': pitchDeg,
+        'horizon_frac': horizonFrac,
         'fov_deg': fovDeg,
+        'fov_landscape_deg': fovLandscapeDeg,
         'near_m': nearM,
         'near_world_m': nearWorldM,
       };
@@ -1045,14 +1056,15 @@ class TuningCameraCockpit {
   double? operator [](String key) => switch (key) {
         'eye_height_m' => eyeHeightM,
         'forward_m' => forwardM,
-        'pitch_deg' => pitchDeg,
+        'horizon_frac' => horizonFrac,
         'fov_deg' => fovDeg,
+        'fov_landscape_deg' => fovLandscapeDeg,
         'near_m' => nearM,
         'near_world_m' => nearWorldM,
         _ => null,
       };
 
-  static const keys = ['eye_height_m', 'forward_m', 'pitch_deg', 'fov_deg', 'near_m', 'near_world_m'];
+  static const keys = ['eye_height_m', 'forward_m', 'horizon_frac', 'fov_deg', 'fov_landscape_deg', 'near_m', 'near_world_m'];
 }
 
 /// Tyre model and car handling (METROPOLE_PLAN 7.2). Per-car values live in content/cars/.
@@ -8239,6 +8251,7 @@ class TuningNature {
         wood = TuningNatureWood._(r.sub('wood')),
         shoreBandM = r.d('shore_band_m'),
         trunkRadiusM = r.d('trunk_radius_m'),
+        trunkDrawRadiusM = r.d('trunk_draw_radius_m'),
         grip = TuningNatureGrip._(r.sub('grip')),
         crownFade = TuningNatureCrownFade._(r.sub('crown_fade')),
         waterFall = TuningNatureWaterFall._(r.sub('water_fall')),
@@ -8259,6 +8272,9 @@ class TuningNature {
 
   double trunkRadiusM;
 
+  /// specs/camera.md v3: trunk posts of the 3D views (drawing only)
+  double trunkDrawRadiusM;
+
   final TuningNatureGrip grip;
 
   final TuningNatureCrownFade crownFade;
@@ -8278,6 +8294,7 @@ class TuningNature {
         'wood': wood.toJson(),
         'shore_band_m': shoreBandM,
         'trunk_radius_m': trunkRadiusM,
+        'trunk_draw_radius_m': trunkDrawRadiusM,
         'grip': grip.toJson(),
         'crown_fade': crownFade.toJson(),
         'water_fall': waterFall.toJson(),

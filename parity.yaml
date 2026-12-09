@@ -33,12 +33,12 @@
   flutter: done
   web: done
 - id: F-005
-  name: M0 controls A/B/C (v3 handbrake button in A and B)
+  name: M0 controls A/B/C (v3 handbrake button in A and B, v4 landscape layout and keyboard devices)
   level: P1
-  spec: specs/controls.md@3
+  spec: specs/controls.md@4
   lead: flutter
-  flutter: done
-  web: done
+  flutter: wip
+  web: wip
   checks: {flutter: pass, web: pass}
 - id: F-006
   name: D1 benchmark (route, autopilot, measurement)
@@ -854,10 +854,10 @@
 - id: F-096
   name: "Pohledy kamery: výš (shora širší), za autem a z kokpitu (F i W, F od v2 přes Flutter GPU), cyklické přepínání tlačítkem, dvěma prsty a klávesou C, volba v Nastavení a v zařízení (dogfooding 2026-12)"
   level: P2
-  spec: specs/camera.md@2
+  spec: specs/camera.md@3
   lead: web
-  flutter: done
-  web: done
+  flutter: wip
+  web: wip
 
 - id: F-097
   name: "Pohon RWD/FWD/AWD: přesun zatížení, třecí kružnice hnané nápravy, stáčivý moment plynu (RWD power oversteer), asistence protismyku a otočka/donut podle pohonu, štítek pohonu v garáži (dogfooding 2026-12)"
