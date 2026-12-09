@@ -106,6 +106,7 @@ Pro půlení příčiny přímo na zařízení má sekce „Výkon“ přepína�
 | `peds` | chodci zmizí a nevznikají |
 | `trams` | tramvaje zmizí a nevznikají (koleje zůstanou) |
 | `trees` | stromy se nekreslí (shora ani ve 3D); kmeny dál brzdí auto |
+| `audio` | zvuk motoru a pneumatik stojí i se syntézou (`specs/audio.md` „Výkon“) |
 
 - Panel pauzuje hru (`specs/pause.md`), proto jde ovládat i při nízkém FPS.
 - Stav se uloží do `perf_switches.json` (app support, `{"off": ["traffic", …]}`) a platí od dalšího

@@ -211,6 +211,20 @@ models:
             - {kind: prism, size: [5.0, 3.2], z: 30.0, h: 2.0, top: 0.7}
             - {kind: prism, sides: 8, r: 0.9, z: 32.0, h: 1.2}
             - {kind: lathe, sides: 8, r: 1.6, z: 33.2, h: 4.8, prof: [[0.75, 0], [1, 0.3], [0.95, 0.7], [0.55, 0.92], [0, 1]]}
+  sugarloaf:
+    # Pão de Açúcar as a far silhouette too (v10): from Botafogo and the Aterro it stands 2–3 km
+    # away, past the fog and the far ring, and the cable car would end in empty sky. The part is
+    # the small upper station hut on the summit; the massif carries the mountain. The landmark
+    # point (postcard) is the lower station at Praia Vermelha, ~1 km away.
+    silhouette: true
+    massif_r_m: 560
+    max_offset_m: 1200
+    manual:
+      origin: [-43.15570, -22.94940]
+      parts:
+        - id: upper_station
+          shapes:
+            - {kind: prism, size: [6.0, 4.0], h: 3.0}
 # Cable cars as scenery (v10 "Lanovka", plan X9 "Kulisa teď"): the Sugarloaf cable car in two
 # spans, Praia Vermelha → Morro da Urca → Pão de Açúcar; no boarding, no travel. Stations after
 # the hilltops of the pack terrain (Morro da Urca and Pão de Açúcar) and the foot at Praia
@@ -218,6 +232,6 @@ models:
 cableways:
   - id: sugarloaf
     stations:
-      - {at: [-43.16530, -22.95490], h: 12.0}
-      - {at: [-43.16400, -22.95120], h: 14.0}
+      - {at: [-43.16650, -22.95550], h: 12.0}
+      - {at: [-43.16480, -22.95160], h: 20.0}
       - {at: [-43.15570, -22.94940], h: 14.0}
