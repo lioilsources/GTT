@@ -252,7 +252,7 @@ var TableGames = []string{"piskvorky", "ctyri", "reversi", "dama", "mlyn", "sach
 var Cities = []City{
 	{
 		ID: "nyc", OriginLat: 40.758, OriginLon: -73.9855,
-		MinXDm: -31164, MinYDm: -67829, MaxXDm: 44219, MaxYDm: 55042,
+		MinXDm: -31164, MinYDm: -70275, MaxXDm: 44219, MaxYDm: 55042,
 		Landmarks: []Place{
 			{ID: "empire_state", XDm: -135, YDm: -10630},
 			{ID: "chrysler", XDm: 8465, YDm: -7094},

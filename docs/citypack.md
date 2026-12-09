@@ -141,7 +141,9 @@ skutečného sklonu; strop dává `max_grade.alley` 0,33 / převýšení 2,0).
 ## Manhattan v číslech (M1)
 
 Manhattan jižně od 110th St s mosty Brooklyn, Manhattan, Williamsburg a Queensboro a krátkými předmostími
-(DUMBO, Williamsburg, Long Island City): 17 065 uzlů, 20 037 hran, 32 246 hmot budov, 896 chunků,
+(DUMBO, Williamsburg, Long Island City); brooklynské předmostí Brooklyn Bridge sahá po Tillary Street,
+takže sjezd i nájezd tvoří smyčku (balíček 1474376be4b8, 2026-12): 17 234 uzlů, 20 233 hran, 897 chunků
+(dřív 17 065 uzlů, 20 037 hran, 32 246 hmot budov, 896 chunků),
 90 spotů (30 se minihrou, 8 budek, 12 vstupů do metra, 20 fotomíst, 6 občerstvení, 5 obchodů se suvenýry, 1 bar bez minihry), balíček 2,6 MB. Build s `-refetch` ~5 min.
 
 ## Praha v číslech (M3)

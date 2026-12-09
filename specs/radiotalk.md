@@ -35,8 +35,8 @@ Zkouška 7. 12. 2026, kontrola Whisperem large-v3-turbo (podobnost znaků přepi
 - XTTS v2 `zh-cn`: služba hlásí chybějící balíček `pypinyin`.
 - Kokoro (espeak `cmn`, hlasy `zm_*`, `zf_*`, i vstup v pinyinu): srozumitelné jen místy,
   podobnost 0,44–0,90 (průměr ≈ 0,6), špatné tóny a slabiky („蛇“ zní jako „suo“).
-Namluví se, až bude na SPARKu použitelná mandarínská TTS (doplnit závislosti Chatterboxu nebo
-XTTS v AiStacku, rozhodne Ol1n); pak `zh` do `tools/radio/voice.py`, licence do
+**Rozhodnutí Ol1na 2026-12-09:** mandarínština (`zh`) přes XTTS v2 `zh-cn` s doplněným
+`pypinyin` (závislost v AiStacku). Po namluvení `zh` do `tools/radio/voice.py`, licence do
 `assets/LICENSES.md` a do testů klientů jako u Istanbulu.
 
 ## Stav (P0, modul `radiotalk`)
