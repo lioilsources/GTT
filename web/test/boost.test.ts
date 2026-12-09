@@ -5,7 +5,7 @@ import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 
 import { BOOST_HINT_KEY, BoostHint, boostHintKey, readBoostHint, writeBoostHint } from '../src/drive/boostHint';
-import { ControlInput, createScheme, SchemeB, SchemeC, type ControlScheme } from '../src/drive/controls';
+import { ControlInput, createScheme, handButton, SchemeB, SchemeC, type ControlScheme } from '../src/drive/controls';
 import { Tuning } from '../src/gen/tuning';
 
 // specs/controls.md v2: Boost in schemes B and C, the boost hint.
@@ -56,7 +56,7 @@ describe('scheme C boost', () => {
     let o = read(c);
     expect(o.boost).toBe(true);
     expect(o.brake).toBe(0);
-    const ctr = SchemeC.wheelCentre(W, H), r = SchemeC.wheelRadius(W);
+    const ctr = SchemeC.wheelCentre(W, H), r = SchemeC.wheelRadius(W, H);
     c.down(2, { x: ctr.x, y: ctr.y - r }, W, H);
     c.move(2, { x: ctr.x + r, y: ctr.y }, W, H);
     o = read(c);
@@ -127,5 +127,36 @@ describe('boost hint', () => {
     expect(boostHintKey('b', false)).toBe('boostHintB');
     expect(boostHintKey('c', false)).toBe('boostHintC');
     expect(boostHintKey('b', true)).toBe('boostHintKeys');
+  });
+});
+
+// specs/controls.md v4: in landscape the pads are laid out in units of the shorter side.
+describe('landscape layout', () => {
+  it('portrait keeps the v3 rects, landscape scales by the height and keeps the edges', () => {
+    const p = handButton(W, H);
+    expect(p.left).toBeCloseTo(W * 0.03);
+    expect(p.top).toBeCloseTo(H - W * 0.3);
+    expect(p.width).toBeCloseTo(W * 0.17);
+    expect(SchemeB.boostButton(W, H).left).toBeCloseTo(W * 0.38);
+    expect(SchemeC.pedal(W, H).left).toBeCloseTo(W * 0.8);
+    const LW = 915, LH = 412;
+    const l = handButton(LW, LH);
+    expect(l.width).toBeCloseTo(LH * 0.17);
+    expect(l.top).toBeCloseTo(LH - LH * 0.3);
+    expect(l.top).toBeGreaterThan(0);
+    const b = SchemeB.boostButton(LW, LH);
+    expect(b.left + b.width / 2).toBeCloseTo(LW / 2);
+    const pd = SchemeC.pedal(LW, LH);
+    expect(pd.left + pd.width).toBeCloseTo(LW - LH * 0.03);
+    expect(SchemeC.wheelRadius(LW, LH)).toBeCloseTo(LH * 0.2);
+    // The wheel stays on screen and below the middle.
+    expect(SchemeC.wheelCentre(LW, LH).y - SchemeC.wheelRadius(LW, LH)).toBeGreaterThan(LH / 2);
+  });
+
+  it('scheme A steers fully over a_full_steer_width of the shorter side', () => {
+    const a = createScheme('a', t);
+    a.down(1, { x: 400, y: 200 }, 915, 412);
+    a.move(1, { x: 400 + t.aFullSteerWidth * 412, y: 200 }, 915, 412);
+    expect(read(a).steer).toBeCloseTo(1);
   });
 });

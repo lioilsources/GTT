@@ -1,7 +1,7 @@
 # Pohledy kamery – shora, výš, za autem, z kokpitu
 
-**version: 2** · P2 (jen prezentace; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
-dogfooding 2026-12 (v2: 3D pohledy i ve F, fáze T4) · parita F-096, F-074 · čísla `content/tuning.yaml` → `camera`, texty `i18n/` (`camera*`)
+**version: 3** · P2 (jen prezentace; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
+dogfooding 2026-12 (v2: 3D pohledy i ve F, fáze T4; v3: kokpit s horizontem pod středem, stromy v 3D) · parita F-096, F-074 · čísla `content/tuning.yaml` → `camera`, texty `i18n/` (`camera*`)
 
 ## Účel
 Hráč si vybere, odkud se dívá: zblízka shora (výchozí), shora z větší výšky (vidí širší kus
@@ -33,15 +33,35 @@ F kreslí 3D pohledy od v2 (fáze T4, `Prompts/02-METROPOLE_TERRAIN_PLAN.md` 7.3
   jako shora; při couvání se nedotáčí), ve výšce `z_auta + eye_height_m`, kde `z_auta` je výška
   vozovky pod autem včetně skoku (terén, `specs/terrain.md`) a výskoku (`specs/hop.md`, bez rotace).
   Oddálení na hraně a třes při dopadu (`specs/terrain.md`) kokpit nemá, oko je pevně v autě.
-- **Směr:** vodorovně ve směru kamery, skloněný o `pitch_deg` dolů. `fov_deg` platí pro kratší stranu
-  obrazovky (na výšku vodorovně) jako u `chase`. Přední rovina ořezu `near_m`; auto nevjede do budovy,
-  takže se vnitřky budov neukážou.
+- **Směr (v3):** vodorovně ve směru kamery, bez sklonu, takže svislé hrany budov zůstanou svislé.
+  Horizont leží ve `horizon_frac` výšky obrazovky od horního okraje: promítání je posunuté mimo osu
+  (jako kotva auta shora, DUALSTACK 6.2), kamera se nenaklání. Ulice s budovami a obloha tak zaberou
+  horních `horizon_frac` obrazu, vozovka jen zbytek a začíná až pár metrů před autem.
+- **Zorný úhel (v3):** `fov_deg` vodorovně na výšku (`w ≤ h`), `fov_landscape_deg` vodorovně na šířku.
+  Přední rovina ořezu `near_m`; auto nevjede do budovy, takže se vnitřky budov neukážou.
+- *Proč v3:* ve v2 platil `fov_deg` pro kratší stranu (na šířku tedy svisle 66°, vodorovně ~98°) a
+  kamera byla skloněná o 6° dolů. Na šířku tak dolních ~60 % obrazu zabrala vozovka těsně před autem.
 - **Auto hráče se nekreslí** (karoserie, obrázek, stín, světla). Ostatní auta, chodci a stromy ano.
 - **Blízko a daleko:** jako `chase`, jen hranice detailu je `near_world_m` (místo 300 m); dál
   prstenec `lod/`, mlha a obloha. Zprůhlednění budov mezi kamerou a autem se nepoužívá.
+- **Stromy u oka:** viz „Stromy v 3D pohledech“.
 - **Překryvy:** popisky, ikony, trasa GPS, jmenovky Spolu a šipky se promítají jako u `chase`
   (bod dál než hranice detailu nebo za okem se nekreslí). Šipky na okraji (Spolu, sraz) míří od
   kotvy auta na obrazovce podle směru kamery; dopředu je nahoru jako shora.
+
+### Stromy v 3D pohledech (v3, `chase` i `cockpit`, F i W)
+Shora se strom kreslí dál jako tečka kmene a placatá koruna ve výšce stromu (`specs/nature.md`). V 3D
+pohledech (`specs/terrain.md` „Upřesnění T2“: kmeny do 150 m od auta):
+- **Kmen:** čtyřboký sloupek o poloměru `nature.trunk_draw_radius_m` (jen kreslení; náraz dál počítá
+  s `nature.trunk_radius_m`, `specs/flow.md`) od země do spodku koruny + 0,5 m.
+- **Koruna:** dvojitý jehlan o 6 stranách. Spodek je v 35 % zobrazené výšky stromu, vrchol v
+  zobrazené výšce, nejširší místo (poloměr `crown_r` velikosti) leží ve 45 % mezi spodkem a vrcholem.
+  Zprůhlednění korun u auta (`nature.crown_fade`) a zatřesení po nárazu platí dál.
+- **U oka:** kmen stromu, jehož střed je vodorovně blíž než `camera.tree_clear_m` k oku kamery, se
+  nekreslí. Stromy jsou měkké (`specs/flow.md`), auto jimi projede a oko kokpitu by jinak bylo uvnitř
+  kmene; koruna nad hlavou zůstává.
+- *Proč v3:* W kreslil kmen 1,6 m široký až k placaté koruně ve výšce stromu, takže z kokpitu
+  vypadaly stromy podél nábřeží jako obří hnědé sloupy.
 
 ## Klient F (3D)
 F nemá v Flame hloubkový buffer, 3D pohledy proto kreslí přes Flutter GPU (Impeller) do vlastní
@@ -54,7 +74,7 @@ textury s hloubkovým bufferem a obrázek vloží pod HUD; shora se kreslí dál
   zem, zeleň a voda, silnice, mosty a estakády ve skutečné výšce (hloubkový buffer, proto bez
   artefaktů řazení), budovy jako hmoty od `base_z` do zobrazené výšky, stromy (kmen a koruna do 150 m),
   auta provozu, policie, tramvaje, zaparkovaná auta a duchové Spolu jako kvádry, chodci jako sloupky,
-  obloha, mlha a prstenec `lod/`. Zprůhlednění budov mezi kamerou a autem jako W (rastr 4 × 4,
+  obloha, mlha a prstenec `lod/`. Stromy podle „Stromy v 3D pohledech“. Zprůhlednění budov mezi kamerou a autem jako W (rastr 4 × 4,
   pokrytí 0,3). Načtený chunk se zblízka kreslí do 300 m (kokpit `near_world_m`).
 - **Značky na zemi:** všechno, co se shora kreslí do světa (trasa GPS, zóny miniher, kroužky budek a
   obchodů, smyky, sloupky zón, semafory, zastávky), se kreslí do průhledné textury shora kolem auta
@@ -96,3 +116,9 @@ Volba je nastavení zařízení, ne hry: uložení hry (`specs/save.md`, P0) se 
 - Tunel v kokpitu: tmavá vrstva tunelu leží jako u `chase` pod okem.
 - Teleport (metro, vyproštění, přesun města): kamera se srovná (`snap`) i s `view_scale`.
 - Otevřený telefon, pauza: pohled zůstává.
+
+## Změny verzí
+- v3: kokpit bez sklonu s horizontem ve `horizon_frac` (posun promítání), zorný úhel vodorovně
+  (`fov_deg` na výšku, `fov_landscape_deg` na šířku); stromy v 3D pohledech jako sloupek a dvojitý
+  jehlan v obou klientech, tenčí kmen (`trunk_draw_radius_m`), kmen u oka se nekreslí.
+- v2: 3D pohledy i ve F (Flutter GPU).

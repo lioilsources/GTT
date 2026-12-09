@@ -1,5 +1,5 @@
 /** Systems the debug panel can switch off (specs/diag.md v2 "Přepínače výkonu"). */
-export const PERF_SWITCHES = ['radio', 'coop', 'traffic', 'peds', 'trams', 'trees'] as const;
+export const PERF_SWITCHES = ['radio', 'coop', 'traffic', 'peds', 'trams', 'trees', 'audio'] as const;
 export type PerfSwitch = (typeof PERF_SWITCHES)[number];
 
 /** W storage of the switches (specs/diag.md "Klient W"): `{"off": [...]}`. */
