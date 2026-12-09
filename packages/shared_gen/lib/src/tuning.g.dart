@@ -123,7 +123,8 @@ class Tuning {
         models = TuningModels._(r.sub('models')),
         coop = TuningCoop._(r.sub('coop')),
         radio = TuningRadio._(r.sub('radio')),
-        engineAudio = TuningEngineAudio._(r.sub('engine_audio'));
+        engineAudio = TuningEngineAudio._(r.sub('engine_audio')),
+        gamepad = TuningGamepad._(r.sub('gamepad'));
 
   factory Tuning.fromYaml(String src) {
     final y = loadYaml(src);
@@ -302,6 +303,10 @@ class Tuning {
   /// vectors/audio.json): virtual gearbox, rpm, load, squeal and rumble per fixed drive step. P2: the rest.
   final TuningEngineAudio engineAudio;
 
+  /// Game controller (specs/gamepad.md v1, Prompts/08-METROPOLE_GAMEPAD_PLAN.md). Axes and buttons in
+  /// per mille in the P0 module; defaults to be tuned on the device (gate K1).
+  final TuningGamepad gamepad;
+
   Map<String, Object> toJson() => {
         'car_scale': carScale,
         'lane_width_m': laneWidthM,
@@ -359,6 +364,7 @@ class Tuning {
         'coop': coop.toJson(),
         'radio': radio.toJson(),
         'engine_audio': engineAudio.toJson(),
+        'gamepad': gamepad.toJson(),
       };
 
   /// Dotted YAML path → value, for diffs against the loaded file.
@@ -13233,5 +13239,413 @@ class TuningEngineAudioCarsTaxiHkRed {
         'rough': rough,
         'tone': tone,
         'gain': gain,
+      };
+}
+
+/// Game controller (specs/gamepad.md v1, Prompts/08-METROPOLE_GAMEPAD_PLAN.md). Axes and buttons in
+/// per mille in the P0 module; defaults to be tuned on the device (gate K1).
+class TuningGamepad {
+  TuningGamepad._(_R r)
+      : stickDeadPm = r.i('stick_dead_pm'),
+        steerExpoPm = r.i('steer_expo_pm'),
+        triggerDeadPm = r.i('trigger_dead_pm'),
+        boostOnPm = r.i('boost_on_pm'),
+        boostOffPm = r.i('boost_off_pm'),
+        navOnPm = r.i('nav_on_pm'),
+        navRepeatFirstMs = r.i('nav_repeat_first_ms'),
+        navRepeatMs = r.i('nav_repeat_ms'),
+        disconnectGraceS = r.d('disconnect_grace_s'),
+        look = TuningGamepadLook._(r.sub('look')),
+        cursor = TuningGamepadCursor._(r.sub('cursor')),
+        minigame = TuningGamepadMinigame._(r.sub('minigame')),
+        map = TuningGamepadMap._(r.sub('map'));
+
+  /// radial dead zone of both sticks, per mille
+  int stickDeadPm;
+
+  /// 0 = linear, 1000 = quadratic
+  int steerExpoPm;
+
+  /// L2 / R2 below this = 0
+  int triggerDeadPm;
+
+  /// a button (R2 for boost) counts as pressed above this
+  int boostOnPm;
+
+  /// ... and released below this (hysteresis)
+  int boostOffPm;
+
+  /// stick deflection that counts as one focus step
+  int navOnPm;
+
+  int navRepeatFirstMs;
+
+  int navRepeatMs;
+
+  /// short Bluetooth drop-outs are ignored
+  double disconnectGraceS;
+
+  final TuningGamepadLook look;
+
+  final TuningGamepadCursor cursor;
+
+  final TuningGamepadMinigame minigame;
+
+  /// Button → action per mode (specs/gamepad.md "Config"); ids by position: A bottom, B right, X left,
+  /// Y top. Home and Capture are never read.
+  final TuningGamepadMap map;
+
+  Map<String, Object> toJson() => {
+        'stick_dead_pm': stickDeadPm,
+        'steer_expo_pm': steerExpoPm,
+        'trigger_dead_pm': triggerDeadPm,
+        'boost_on_pm': boostOnPm,
+        'boost_off_pm': boostOffPm,
+        'nav_on_pm': navOnPm,
+        'nav_repeat_first_ms': navRepeatFirstMs,
+        'nav_repeat_ms': navRepeatMs,
+        'disconnect_grace_s': disconnectGraceS,
+        'look': look.toJson(),
+        'cursor': cursor.toJson(),
+        'minigame': minigame.toJson(),
+        'map': map.toJson(),
+      };
+}
+
+class TuningGamepadLook {
+  TuningGamepadLook._(_R r)
+      : yawMaxDeg = TuningGamepadLookYawMaxDeg._(r.sub('yaw_max_deg')),
+        pitchMaxDeg = r.d('pitch_max_deg'),
+        horizonShift = r.d('horizon_shift'),
+        panFrac = r.d('pan_frac'),
+        followRate = r.d('follow_rate'),
+        returnRate = r.d('return_rate');
+
+  final TuningGamepadLookYawMaxDeg yawMaxDeg;
+
+  /// chase
+  double pitchMaxDeg;
+
+  /// cockpit, fraction of the screen height
+  double horizonShift;
+
+  /// topdown / high, fraction of the view width
+  double panFrac;
+
+  /// 1/s towards the stick target
+  double followRate;
+
+  /// 1/s back to zero after the stick is released
+  double returnRate;
+
+  Map<String, Object> toJson() => {
+        'yaw_max_deg': yawMaxDeg.toJson(),
+        'pitch_max_deg': pitchMaxDeg,
+        'horizon_shift': horizonShift,
+        'pan_frac': panFrac,
+        'follow_rate': followRate,
+        'return_rate': returnRate,
+      };
+}
+
+class TuningGamepadLookYawMaxDeg {
+  TuningGamepadLookYawMaxDeg._(_R r)
+      : chase = r.d('chase'),
+        cockpit = r.d('cockpit');
+
+  double chase;
+
+  double cockpit;
+
+  Map<String, Object> toJson() => {
+        'chase': chase,
+        'cockpit': cockpit,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'chase' => chase,
+        'cockpit' => cockpit,
+        _ => null,
+      };
+
+  static const keys = ['chase', 'cockpit'];
+}
+
+class TuningGamepadCursor {
+  TuningGamepadCursor._(_R r)
+      : speedPxS = r.d('speed_px_s'),
+        stepPx = r.i('step_px');
+
+  double speedPxS;
+
+  int stepPx;
+
+  Map<String, Object> toJson() => {
+        'speed_px_s': speedPxS,
+        'step_px': stepPx,
+      };
+}
+
+class TuningGamepadMinigame {
+  TuningGamepadMinigame._(_R r)
+      : minHeightPx = r.i('min_height_px'),
+        virtualW = r.i('virtual_w'),
+        virtualH = r.i('virtual_h');
+
+  int minHeightPx;
+
+  int virtualW;
+
+  int virtualH;
+
+  Map<String, Object> toJson() => {
+        'min_height_px': minHeightPx,
+        'virtual_w': virtualW,
+        'virtual_h': virtualH,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  int? operator [](String key) => switch (key) {
+        'min_height_px' => minHeightPx,
+        'virtual_w' => virtualW,
+        'virtual_h' => virtualH,
+        _ => null,
+      };
+
+  static const keys = ['min_height_px', 'virtual_w', 'virtual_h'];
+}
+
+/// Button → action per mode (specs/gamepad.md "Config"); ids by position: A bottom, B right, X left,
+/// Y top. Home and Capture are never read.
+class TuningGamepadMap {
+  TuningGamepadMap._(_R r)
+      : drive = TuningGamepadMapDrive._(r.sub('drive')),
+        overlay = TuningGamepadMapOverlay._(r.sub('overlay')),
+        minigame = TuningGamepadMapMinigame._(r.sub('minigame'));
+
+  final TuningGamepadMapDrive drive;
+
+  final TuningGamepadMapOverlay overlay;
+
+  final TuningGamepadMapMinigame minigame;
+
+  Map<String, Object> toJson() => {
+        'drive': drive.toJson(),
+        'overlay': overlay.toJson(),
+        'minigame': minigame.toJson(),
+      };
+}
+
+class TuningGamepadMapDrive {
+  TuningGamepadMapDrive._(_R r)
+      : a = r.s('a'),
+        b = r.s('b'),
+        x = r.s('x'),
+        y = r.s('y'),
+        l1 = r.s('l1'),
+        r1 = r.s('r1'),
+        l2 = r.s('l2'),
+        r2 = r.s('r2'),
+        options = r.s('options'),
+        menu = r.s('menu'),
+        l3 = r.s('l3'),
+        r3 = r.s('r3'),
+        up = r.s('up'),
+        down = r.s('down'),
+        left = r.s('left'),
+        right = r.s('right');
+
+  String a;
+
+  String b;
+
+  String x;
+
+  String y;
+
+  String l1;
+
+  String r1;
+
+  String l2;
+
+  String r2;
+
+  String options;
+
+  String menu;
+
+  String l3;
+
+  String r3;
+
+  String up;
+
+  String down;
+
+  String left;
+
+  String right;
+
+  Map<String, Object> toJson() => {
+        'a': a,
+        'b': b,
+        'x': x,
+        'y': y,
+        'l1': l1,
+        'r1': r1,
+        'l2': l2,
+        'r2': r2,
+        'options': options,
+        'menu': menu,
+        'l3': l3,
+        'r3': r3,
+        'up': up,
+        'down': down,
+        'left': left,
+        'right': right,
+      };
+}
+
+class TuningGamepadMapOverlay {
+  TuningGamepadMapOverlay._(_R r)
+      : a = r.s('a'),
+        b = r.s('b'),
+        x = r.s('x'),
+        y = r.s('y'),
+        l1 = r.s('l1'),
+        r1 = r.s('r1'),
+        l2 = r.s('l2'),
+        r2 = r.s('r2'),
+        options = r.s('options'),
+        menu = r.s('menu'),
+        l3 = r.s('l3'),
+        r3 = r.s('r3'),
+        up = r.s('up'),
+        down = r.s('down'),
+        left = r.s('left'),
+        right = r.s('right');
+
+  String a;
+
+  String b;
+
+  String x;
+
+  String y;
+
+  String l1;
+
+  String r1;
+
+  String l2;
+
+  String r2;
+
+  String options;
+
+  String menu;
+
+  String l3;
+
+  String r3;
+
+  String up;
+
+  String down;
+
+  String left;
+
+  String right;
+
+  Map<String, Object> toJson() => {
+        'a': a,
+        'b': b,
+        'x': x,
+        'y': y,
+        'l1': l1,
+        'r1': r1,
+        'l2': l2,
+        'r2': r2,
+        'options': options,
+        'menu': menu,
+        'l3': l3,
+        'r3': r3,
+        'up': up,
+        'down': down,
+        'left': left,
+        'right': right,
+      };
+}
+
+class TuningGamepadMapMinigame {
+  TuningGamepadMapMinigame._(_R r)
+      : a = r.s('a'),
+        b = r.s('b'),
+        x = r.s('x'),
+        y = r.s('y'),
+        l1 = r.s('l1'),
+        r1 = r.s('r1'),
+        l2 = r.s('l2'),
+        r2 = r.s('r2'),
+        options = r.s('options'),
+        menu = r.s('menu'),
+        l3 = r.s('l3'),
+        r3 = r.s('r3'),
+        up = r.s('up'),
+        down = r.s('down'),
+        left = r.s('left'),
+        right = r.s('right');
+
+  String a;
+
+  String b;
+
+  String x;
+
+  String y;
+
+  String l1;
+
+  String r1;
+
+  String l2;
+
+  String r2;
+
+  String options;
+
+  String menu;
+
+  String l3;
+
+  String r3;
+
+  String up;
+
+  String down;
+
+  String left;
+
+  String right;
+
+  Map<String, Object> toJson() => {
+        'a': a,
+        'b': b,
+        'x': x,
+        'y': y,
+        'l1': l1,
+        'r1': r1,
+        'l2': l2,
+        'r2': r2,
+        'options': options,
+        'menu': menu,
+        'l3': l3,
+        'r3': r3,
+        'up': up,
+        'down': down,
+        'left': left,
+        'right': right,
       };
 }

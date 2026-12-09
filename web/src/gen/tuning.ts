@@ -204,6 +204,11 @@ export class Tuning {
    * vectors/audio.json): virtual gearbox, rpm, load, squeal and rumble per fixed drive step. P2: the rest.
    */
   readonly engineAudio: TuningEngineAudio;
+  /**
+   * Game controller (specs/gamepad.md v1, Prompts/08-METROPOLE_GAMEPAD_PLAN.md). Axes and buttons in
+   * per mille in the P0 module; defaults to be tuned on the device (gate K1).
+   */
+  readonly gamepad: TuningGamepad;
 
   private constructor(r: R) {
     this.carScale = r.d('car_scale');
@@ -262,6 +267,7 @@ export class Tuning {
     this.coop = new TuningCoop(r.sub('coop'));
     this.radio = new TuningRadio(r.sub('radio'));
     this.engineAudio = new TuningEngineAudio(r.sub('engine_audio'));
+    this.gamepad = new TuningGamepad(r.sub('gamepad'));
   }
 
   toJson(): Record<string, unknown> {
@@ -322,6 +328,7 @@ export class Tuning {
       coop: this.coop.toJson(),
       radio: this.radio.toJson(),
       engine_audio: this.engineAudio.toJson(),
+      gamepad: this.gamepad.toJson(),
     };
   }
 
@@ -11914,6 +11921,390 @@ export class TuningEngineAudioCarsTaxiHkRed {
       rough: this.rough,
       tone: this.tone,
       gain: this.gain,
+    };
+  }
+}
+
+/**
+ * Game controller (specs/gamepad.md v1, Prompts/08-METROPOLE_GAMEPAD_PLAN.md). Axes and buttons in
+ * per mille in the P0 module; defaults to be tuned on the device (gate K1).
+ */
+export class TuningGamepad {
+  /** radial dead zone of both sticks, per mille */
+  stickDeadPm: number;
+  /** 0 = linear, 1000 = quadratic */
+  steerExpoPm: number;
+  /** L2 / R2 below this = 0 */
+  triggerDeadPm: number;
+  /** a button (R2 for boost) counts as pressed above this */
+  boostOnPm: number;
+  /** ... and released below this (hysteresis) */
+  boostOffPm: number;
+  /** stick deflection that counts as one focus step */
+  navOnPm: number;
+  navRepeatFirstMs: number;
+  navRepeatMs: number;
+  /** short Bluetooth drop-outs are ignored */
+  disconnectGraceS: number;
+  readonly look: TuningGamepadLook;
+  readonly cursor: TuningGamepadCursor;
+  readonly minigame: TuningGamepadMinigame;
+  /**
+   * Button → action per mode (specs/gamepad.md "Config"); ids by position: A bottom, B right, X left,
+   * Y top. Home and Capture are never read.
+   */
+  readonly map: TuningGamepadMap;
+
+  constructor(r: R) {
+    this.stickDeadPm = r.i('stick_dead_pm');
+    this.steerExpoPm = r.i('steer_expo_pm');
+    this.triggerDeadPm = r.i('trigger_dead_pm');
+    this.boostOnPm = r.i('boost_on_pm');
+    this.boostOffPm = r.i('boost_off_pm');
+    this.navOnPm = r.i('nav_on_pm');
+    this.navRepeatFirstMs = r.i('nav_repeat_first_ms');
+    this.navRepeatMs = r.i('nav_repeat_ms');
+    this.disconnectGraceS = r.d('disconnect_grace_s');
+    this.look = new TuningGamepadLook(r.sub('look'));
+    this.cursor = new TuningGamepadCursor(r.sub('cursor'));
+    this.minigame = new TuningGamepadMinigame(r.sub('minigame'));
+    this.map = new TuningGamepadMap(r.sub('map'));
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      stick_dead_pm: this.stickDeadPm,
+      steer_expo_pm: this.steerExpoPm,
+      trigger_dead_pm: this.triggerDeadPm,
+      boost_on_pm: this.boostOnPm,
+      boost_off_pm: this.boostOffPm,
+      nav_on_pm: this.navOnPm,
+      nav_repeat_first_ms: this.navRepeatFirstMs,
+      nav_repeat_ms: this.navRepeatMs,
+      disconnect_grace_s: this.disconnectGraceS,
+      look: this.look.toJson(),
+      cursor: this.cursor.toJson(),
+      minigame: this.minigame.toJson(),
+      map: this.map.toJson(),
+    };
+  }
+}
+
+export class TuningGamepadLook {
+  readonly yawMaxDeg: TuningGamepadLookYawMaxDeg;
+  /** chase */
+  pitchMaxDeg: number;
+  /** cockpit, fraction of the screen height */
+  horizonShift: number;
+  /** topdown / high, fraction of the view width */
+  panFrac: number;
+  /** 1/s towards the stick target */
+  followRate: number;
+  /** 1/s back to zero after the stick is released */
+  returnRate: number;
+
+  constructor(r: R) {
+    this.yawMaxDeg = new TuningGamepadLookYawMaxDeg(r.sub('yaw_max_deg'));
+    this.pitchMaxDeg = r.d('pitch_max_deg');
+    this.horizonShift = r.d('horizon_shift');
+    this.panFrac = r.d('pan_frac');
+    this.followRate = r.d('follow_rate');
+    this.returnRate = r.d('return_rate');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      yaw_max_deg: this.yawMaxDeg.toJson(),
+      pitch_max_deg: this.pitchMaxDeg,
+      horizon_shift: this.horizonShift,
+      pan_frac: this.panFrac,
+      follow_rate: this.followRate,
+      return_rate: this.returnRate,
+    };
+  }
+}
+
+export class TuningGamepadLookYawMaxDeg {
+  chase: number;
+  cockpit: number;
+
+  constructor(r: R) {
+    this.chase = r.d('chase');
+    this.cockpit = r.d('cockpit');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      chase: this.chase,
+      cockpit: this.cockpit,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'chase':
+        return this.chase;
+      case 'cockpit':
+        return this.cockpit;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['chase', 'cockpit'] as const;
+}
+
+export class TuningGamepadCursor {
+  speedPxS: number;
+  stepPx: number;
+
+  constructor(r: R) {
+    this.speedPxS = r.d('speed_px_s');
+    this.stepPx = r.i('step_px');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      speed_px_s: this.speedPxS,
+      step_px: this.stepPx,
+    };
+  }
+}
+
+export class TuningGamepadMinigame {
+  minHeightPx: number;
+  virtualW: number;
+  virtualH: number;
+
+  constructor(r: R) {
+    this.minHeightPx = r.i('min_height_px');
+    this.virtualW = r.i('virtual_w');
+    this.virtualH = r.i('virtual_h');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      min_height_px: this.minHeightPx,
+      virtual_w: this.virtualW,
+      virtual_h: this.virtualH,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'min_height_px':
+        return this.minHeightPx;
+      case 'virtual_w':
+        return this.virtualW;
+      case 'virtual_h':
+        return this.virtualH;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['min_height_px', 'virtual_w', 'virtual_h'] as const;
+}
+
+/**
+ * Button → action per mode (specs/gamepad.md "Config"); ids by position: A bottom, B right, X left,
+ * Y top. Home and Capture are never read.
+ */
+export class TuningGamepadMap {
+  readonly drive: TuningGamepadMapDrive;
+  readonly overlay: TuningGamepadMapOverlay;
+  readonly minigame: TuningGamepadMapMinigame;
+
+  constructor(r: R) {
+    this.drive = new TuningGamepadMapDrive(r.sub('drive'));
+    this.overlay = new TuningGamepadMapOverlay(r.sub('overlay'));
+    this.minigame = new TuningGamepadMapMinigame(r.sub('minigame'));
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      drive: this.drive.toJson(),
+      overlay: this.overlay.toJson(),
+      minigame: this.minigame.toJson(),
+    };
+  }
+}
+
+export class TuningGamepadMapDrive {
+  a: string;
+  b: string;
+  x: string;
+  y: string;
+  l1: string;
+  r1: string;
+  l2: string;
+  r2: string;
+  options: string;
+  menu: string;
+  l3: string;
+  r3: string;
+  up: string;
+  down: string;
+  left: string;
+  right: string;
+
+  constructor(r: R) {
+    this.a = r.s('a');
+    this.b = r.s('b');
+    this.x = r.s('x');
+    this.y = r.s('y');
+    this.l1 = r.s('l1');
+    this.r1 = r.s('r1');
+    this.l2 = r.s('l2');
+    this.r2 = r.s('r2');
+    this.options = r.s('options');
+    this.menu = r.s('menu');
+    this.l3 = r.s('l3');
+    this.r3 = r.s('r3');
+    this.up = r.s('up');
+    this.down = r.s('down');
+    this.left = r.s('left');
+    this.right = r.s('right');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      a: this.a,
+      b: this.b,
+      x: this.x,
+      y: this.y,
+      l1: this.l1,
+      r1: this.r1,
+      l2: this.l2,
+      r2: this.r2,
+      options: this.options,
+      menu: this.menu,
+      l3: this.l3,
+      r3: this.r3,
+      up: this.up,
+      down: this.down,
+      left: this.left,
+      right: this.right,
+    };
+  }
+}
+
+export class TuningGamepadMapOverlay {
+  a: string;
+  b: string;
+  x: string;
+  y: string;
+  l1: string;
+  r1: string;
+  l2: string;
+  r2: string;
+  options: string;
+  menu: string;
+  l3: string;
+  r3: string;
+  up: string;
+  down: string;
+  left: string;
+  right: string;
+
+  constructor(r: R) {
+    this.a = r.s('a');
+    this.b = r.s('b');
+    this.x = r.s('x');
+    this.y = r.s('y');
+    this.l1 = r.s('l1');
+    this.r1 = r.s('r1');
+    this.l2 = r.s('l2');
+    this.r2 = r.s('r2');
+    this.options = r.s('options');
+    this.menu = r.s('menu');
+    this.l3 = r.s('l3');
+    this.r3 = r.s('r3');
+    this.up = r.s('up');
+    this.down = r.s('down');
+    this.left = r.s('left');
+    this.right = r.s('right');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      a: this.a,
+      b: this.b,
+      x: this.x,
+      y: this.y,
+      l1: this.l1,
+      r1: this.r1,
+      l2: this.l2,
+      r2: this.r2,
+      options: this.options,
+      menu: this.menu,
+      l3: this.l3,
+      r3: this.r3,
+      up: this.up,
+      down: this.down,
+      left: this.left,
+      right: this.right,
+    };
+  }
+}
+
+export class TuningGamepadMapMinigame {
+  a: string;
+  b: string;
+  x: string;
+  y: string;
+  l1: string;
+  r1: string;
+  l2: string;
+  r2: string;
+  options: string;
+  menu: string;
+  l3: string;
+  r3: string;
+  up: string;
+  down: string;
+  left: string;
+  right: string;
+
+  constructor(r: R) {
+    this.a = r.s('a');
+    this.b = r.s('b');
+    this.x = r.s('x');
+    this.y = r.s('y');
+    this.l1 = r.s('l1');
+    this.r1 = r.s('r1');
+    this.l2 = r.s('l2');
+    this.r2 = r.s('r2');
+    this.options = r.s('options');
+    this.menu = r.s('menu');
+    this.l3 = r.s('l3');
+    this.r3 = r.s('r3');
+    this.up = r.s('up');
+    this.down = r.s('down');
+    this.left = r.s('left');
+    this.right = r.s('right');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      a: this.a,
+      b: this.b,
+      x: this.x,
+      y: this.y,
+      l1: this.l1,
+      r1: this.r1,
+      l2: this.l2,
+      r2: this.r2,
+      options: this.options,
+      menu: this.menu,
+      l3: this.l3,
+      r3: this.r3,
+      up: this.up,
+      down: this.down,
+      left: this.left,
+      right: this.right,
     };
   }
 }

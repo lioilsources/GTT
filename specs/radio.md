@@ -156,6 +156,9 @@ nové měření (`web/scripts/radioRender.ts`, viz „Testy“).
   stanici; hrající → další stanice; po poslední → vypnout. Toast `radioToast` (jméno · žánr) nebo
   `radioOff` na `radio.toast_s` s. Hrající rádio = ikona v `color.radio.accent`, vypnuté
   `color.radio.off`. Tlačítko pauzu nespouští.
+- **Ovladač** (`specs/gamepad.md`): kříž → = ťuk na kulaté tlačítko; kříž ← totéž pozpátku:
+  vypnuté → poslední stanice, hrající → předchozí stanice, před první → vypnout. Toasty stejné.
+  Jen UI (P2): pravidla P0 a vektory se nemění (stanici ladí dosavadní `tune`), proto bez nové verze.
 
 ## Klienti
 

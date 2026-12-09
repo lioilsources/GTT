@@ -1,6 +1,6 @@
 # Pohledy kamery – shora, výš, za autem, z kokpitu
 
-**version: 3** · P2 (jen prezentace; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
+**version: 4** · P2 (jen prezentace; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
 dogfooding 2026-12 (v2: 3D pohledy i ve F, fáze T4; v3: kokpit s horizontem pod středem, stromy v 3D) · parita F-096, F-074 · čísla `content/tuning.yaml` → `camera`, texty `i18n/` (`camera*`)
 
 ## Účel
@@ -89,11 +89,39 @@ textury s hloubkovým bufferem a obrázek vloží pod HUD; shora se kreslí dál
 ## Přepínání
 - Pořadí v cyklu: `topdown → high → chase → cockpit → topdown` v obou klientech (F bez Flutter GPU:
   `topdown ↔ high`, viz „Klient F (3D)“).
+- **Předchozí pohled** (v4): stejný cyklus pozpátku; kříž ↓ na ovladači (`specs/gamepad.md`), kříž ↑
+  = další. Přepnutí ovladačem ukáže krátký toast se jménem pohledu (`camera*`, `nav.toast_s`),
+  protože HUD může být skrytý.
 - **Kulaté tlačítko v HUD** (W: dosavadní `btn-camera`, F: nové kulaté tlačítko vedle ostatních)
   přepne na další pohled; ikona ukazuje aktuální pohled, popisek (`title`, F `tooltip`) název dalšího.
 - **Dvojí klepnutí dvěma prsty** (W, `specs/terrain.md`) a **klávesa C** (W, klávesnice) = další pohled.
 - **Aplikace Nastavení** v telefonu: řádek pro každý pohled klienta, zvolený má ✓.
 - Přepnutí za jízdy je okamžité (`high` doplyne šířkou pohledu).
+
+## Pohled páčkou (v4)
+Pravá páčka ovladače (`specs/gamepad.md`, výstup `rx, ry` v promile po mrtvé zóně) natáčí nebo posouvá
+pohled. Je to jen prezentace; jízda, provoz ani streamování se nemění. Čísla `gamepad.look`.
+
+| Pohled | Osa X | Osa Y | Pohled dozadu (R3 držet) |
+|---|---|---|---|
+| `chase` | natočení kamery kolem auta, cíl `rx/1000 · yaw_max_deg.chase` | sklon kamery o `ry/1000 · pitch_max_deg` (nahoru = víc nad obzor) | natočení 180° |
+| `cockpit` | natočení pohledu, cíl `rx/1000 · yaw_max_deg.cockpit` | posun horizontu o `ry/1000 · horizon_shift` výšky obrazovky (promítání mimo osu, kamera se nenaklání, svislé hrany zůstanou svislé; nahoru = horizont níž) | natočení 180° |
+| `topdown`, `high` | posun výřezu do strany o `rx/1000 · pan_frac` šířky pohledu | posun výřezu dopředu o `ry/1000 · pan_frac` šířky pohledu | výřez za auto (`−pan_frac`) |
+
+- Nastavení `invertY` (`specs/gamepad.md`, výchozí vypnuto) obrátí znaménko `ry`.
+- Pohled dozadu má přednost před osou X (v `topdown`, `high` před osou Y).
+- Skutečný pohled `p` (úhel, sklon, posun) jde k cíli `c` exponenciálně: `p += (c − p) · (1 − e^(−k·dt))`,
+  `k = look.follow_rate`, když je páčka mimo mrtvou zónu nebo se drží R3, jinak `look.return_rate`
+  (cíl 0: po puštění se pohled sám vrátí). Natočení mezi 120° a 180° jde kratší cestou.
+- **Srovnání:** při otevření překryvu (`specs/pause.md`), teleportu a přepnutí pohledu je pohled
+  okamžitě nulový.
+- Popisky, ikony, šipky a jmenovky se promítají přes kameru (`CameraRig.toScreen` ve F, kamera W),
+  natočení tedy přeberou samy; šipky na okraji míří podle skutečného natočení.
+- **Streamování:** okno `streaming` (3 chunky vpřed, 1 vzad, 1 do stran, `keep` 3) se nemění. Chunky
+  projeté v posledních 3 chuncích zůstávají načtené, takže pohled dozadu za jízdy kreslí načtené
+  město; těsně po startu nebo teleportu může být za autem v dálce vidět okraj (prstenec `lod/` a
+  mlha ho kryjí). Posun výřezu shora nejvýš `pan_frac` · 221 m ≈ 77 m nepřekročí ani boční chunk.
+  Klient to ověří snímkem; rozpočet snímku se nesmí zhoršit.
 
 ## Uložení volby
 Volba je nastavení zařízení, ne hry: uložení hry (`specs/save.md`, P0) se nemění.
@@ -118,6 +146,8 @@ Volba je nastavení zařízení, ne hry: uložení hry (`specs/save.md`, P0) se 
 - Otevřený telefon, pauza: pohled zůstává.
 
 ## Změny verzí
+- v4: pohled pravou páčkou ovladače (natočení, sklon, posun horizontu, posun výřezu, pohled dozadu),
+  předchozí pohled, toast při přepnutí ovladačem.
 - v3: kokpit bez sklonu s horizontem ve `horizon_frac` (posun promítání), zorný úhel vodorovně
   (`fov_deg` na výšku, `fov_landscape_deg` na šířku); stromy v 3D pohledech jako sloupek a dvojitý
   jehlan v obou klientech, tenčí kmen (`trunk_draw_radius_m`), kmen u oka se nekreslí.

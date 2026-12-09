@@ -1,6 +1,6 @@
 # Herní telefon, mapa a navigace
 
-**version: 8** · P2 · plán: METROPOLE_PLAN 8, M1 body 1 a 7 · navazuje na `specs/feed.md`, `specs/route.md`
+**version: 9** · P2 · plán: METROPOLE_PLAN 8, M1 body 1 a 7 · navazuje na `specs/feed.md`, `specs/route.md`
 
 ## Účel
 
@@ -132,7 +132,18 @@ parkovacího bodu je před autem), čára vede rovnou po hraně.
 - W: `?goto=<spotId>` spustí po načtení navigaci ke spotu; `?feedSeed=<n>` dá prvnímu balíčku seed;
   `?route=<id>` vede navigaci po pevné trase z `content/bench/` (`specs/bench.md` v2).
 
+## Ovladač (v9)
+
+- Aplikace **Nastavení** má oddíl `gamepadTitle` (`specs/gamepad.md` „Pohled, HUD a orientace“): stav
+  ovladače, přepínače `gamepadRotate` (jen F na telefonu) a `gamepadInvertY`, tabulka ovládání za
+  jízdy `gamepadControls`.
+- Akce `ctx2` bez druhého kontextového tlačítka otevře telefon rovnou v aplikaci **Mapa**.
+- Akce `phone` (Menu ≡) telefon otevře, v telefonu ho zavře (`close`). B = zpět: z aplikace na domovskou
+  obrazovku, z domovské obrazovky zavřít. Ovládání fokusem (A, B, kříž, L1 / R1) je fáze J4.
+- Na šířku (F s ovladačem) smí telefon zabrat celou výšku obrazovky (místo `phone.height_pct`).
+
 ## Verze
+- 9 – oddíl Ovladač v Nastavení, Mapa z ovladače, telefon na šířku (`specs/gamepad.md`).
 
 - 8 – aplikace Rádio před Nastavením (`specs/radio.md`).
 - 7 – Spolu: karty výzev lidí nad feedem, hostitelem je člověk (`specs/coop.md` v5).

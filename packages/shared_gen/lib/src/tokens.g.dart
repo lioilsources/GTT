@@ -323,6 +323,12 @@ abstract final class Tokens {
   static const int colorRadioButton = 0xB30E0E12;
   static const int colorRadioRow = 0x0FFFFFFF;
   static const int colorRadioRowOn = 0x265CF2C2;
+  static const int colorGamepadFocus = 0xFFFFD23F;
+  static const int colorGamepadFocusGlow = 0x55FFD23F;
+  static const int colorGamepadCursor = 0xEEFFFFFF;
+  static const int colorGamepadCursorRing = 0xCC0E0E12;
+  static const int colorGamepadBadge = 0xCC0E0E12;
+  static const int colorGamepadBadgeText = 0xFFFFFFFF;
   static const int colorWeatherRain = 0x8CC8D8EC;
   static const int colorWeatherFog = 0xFFD9DEE3;
   static const int colorWeatherIcon = 0xFFF2F4F7;

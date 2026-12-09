@@ -1425,6 +1425,51 @@ export type MessageKey =
   | "pipaCut"
   | "pipaLost"
   | "pipaDraw"
+  | "gamepadTitle"
+  | "gamepadNone"
+  | "gamepadConnected"
+  | "gamepadDisconnected"
+  | "gamepadRotate"
+  | "gamepadInvertY"
+  | "gamepadRotateHint"
+  | "gamepadAudioHint"
+  | "gamepadControls"
+  | "boostHintPad"
+  | "uturnHintPad"
+  | "gamepadBtn_a"
+  | "gamepadBtn_b"
+  | "gamepadBtn_x"
+  | "gamepadBtn_y"
+  | "gamepadBtn_l1"
+  | "gamepadBtn_r1"
+  | "gamepadBtn_l2"
+  | "gamepadBtn_r2"
+  | "gamepadBtn_options"
+  | "gamepadBtn_menu"
+  | "gamepadBtn_l3"
+  | "gamepadBtn_r3"
+  | "gamepadBtn_up"
+  | "gamepadBtn_down"
+  | "gamepadBtn_left"
+  | "gamepadBtn_right"
+  | "gamepadBtn_ls"
+  | "gamepadBtn_rs"
+  | "gamepadAct_steer"
+  | "gamepadAct_look"
+  | "gamepadAct_boost"
+  | "gamepadAct_brake"
+  | "gamepadAct_handbrake"
+  | "gamepadAct_horn"
+  | "gamepadAct_look_back"
+  | "gamepadAct_hop"
+  | "gamepadAct_ctx1"
+  | "gamepadAct_ctx2"
+  | "gamepadAct_view_next"
+  | "gamepadAct_view_prev"
+  | "gamepadAct_radio_next"
+  | "gamepadAct_radio_prev"
+  | "gamepadAct_phone"
+  | "gamepadAct_hud"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -2850,6 +2895,51 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     pipaCut: "Přeřízl jsi šňůru!",
     pipaLost: "Tvůj drak odletěl",
     pipaDraw: "Čas vypršel, nikdo nepřeřízl",
+    gamepadTitle: "Ovladač",
+    gamepadNone: "Ovladač není připojený",
+    gamepadConnected: "Ovladač připojen · ≡ telefon · ⋯ HUD",
+    gamepadDisconnected: "Ovladač odpojen",
+    gamepadRotate: "S ovladačem otočit na šířku",
+    gamepadInvertY: "Obrátit osu Y pohledu",
+    gamepadRotateHint: "S ovladačem otoč telefon na šířku",
+    gamepadAudioHint: "Zvuk zapneš klepnutím na obrazovku",
+    gamepadControls: "Ovládání za jízdy",
+    boostHintPad: "Drž A nebo R2 = rychleji",
+    uturnHintPad: "Otočka: páčka do strany + L1",
+    gamepadBtn_a: "A",
+    gamepadBtn_b: "B",
+    gamepadBtn_x: "X",
+    gamepadBtn_y: "Y",
+    gamepadBtn_l1: "L1",
+    gamepadBtn_r1: "R1",
+    gamepadBtn_l2: "L2",
+    gamepadBtn_r2: "R2",
+    gamepadBtn_options: "⋯",
+    gamepadBtn_menu: "≡",
+    gamepadBtn_l3: "L3",
+    gamepadBtn_r3: "R3",
+    gamepadBtn_up: "↑",
+    gamepadBtn_down: "↓",
+    gamepadBtn_left: "←",
+    gamepadBtn_right: "→",
+    gamepadBtn_ls: "Levá páčka",
+    gamepadBtn_rs: "Pravá páčka",
+    gamepadAct_steer: "Řízení",
+    gamepadAct_look: "Rozhlížení",
+    gamepadAct_boost: "Rychleji",
+    gamepadAct_brake: "Brzda",
+    gamepadAct_handbrake: "Ruční brzda",
+    gamepadAct_horn: "Klakson (Spolu)",
+    gamepadAct_look_back: "Pohled dozadu",
+    gamepadAct_hop: "Skok",
+    gamepadAct_ctx1: "Kontextové tlačítko",
+    gamepadAct_ctx2: "Druhé kontextové tlačítko, jinak Mapa",
+    gamepadAct_view_next: "Další pohled kamery",
+    gamepadAct_view_prev: "Předchozí pohled kamery",
+    gamepadAct_radio_next: "Další stanice rádia",
+    gamepadAct_radio_prev: "Předchozí stanice rádia",
+    gamepadAct_phone: "Telefon (pauza)",
+    gamepadAct_hud: "Skrýt / ukázat HUD",
   },
   "en": {
     appTitle: "Metropole",
@@ -4273,6 +4363,51 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     pipaCut: "You cut the line!",
     pipaLost: "Your kite drifted away",
     pipaDraw: "Time's up, no cut",
+    gamepadTitle: "Controller",
+    gamepadNone: "No controller connected",
+    gamepadConnected: "Controller connected · ≡ phone · ⋯ HUD",
+    gamepadDisconnected: "Controller disconnected",
+    gamepadRotate: "Rotate to landscape with a controller",
+    gamepadInvertY: "Invert look Y axis",
+    gamepadRotateHint: "Turn your phone sideways to play with the controller",
+    gamepadAudioHint: "Tap the screen to turn the sound on",
+    gamepadControls: "Driving controls",
+    boostHintPad: "Hold A or R2 = faster",
+    uturnHintPad: "U-turn: stick to the side + L1",
+    gamepadBtn_a: "A",
+    gamepadBtn_b: "B",
+    gamepadBtn_x: "X",
+    gamepadBtn_y: "Y",
+    gamepadBtn_l1: "L1",
+    gamepadBtn_r1: "R1",
+    gamepadBtn_l2: "L2",
+    gamepadBtn_r2: "R2",
+    gamepadBtn_options: "⋯",
+    gamepadBtn_menu: "≡",
+    gamepadBtn_l3: "L3",
+    gamepadBtn_r3: "R3",
+    gamepadBtn_up: "↑",
+    gamepadBtn_down: "↓",
+    gamepadBtn_left: "←",
+    gamepadBtn_right: "→",
+    gamepadBtn_ls: "Left stick",
+    gamepadBtn_rs: "Right stick",
+    gamepadAct_steer: "Steering",
+    gamepadAct_look: "Look around",
+    gamepadAct_boost: "Faster",
+    gamepadAct_brake: "Brake",
+    gamepadAct_handbrake: "Handbrake",
+    gamepadAct_horn: "Horn (Together)",
+    gamepadAct_look_back: "Look back",
+    gamepadAct_hop: "Hop",
+    gamepadAct_ctx1: "Context button",
+    gamepadAct_ctx2: "Second context button, else Map",
+    gamepadAct_view_next: "Next camera view",
+    gamepadAct_view_prev: "Previous camera view",
+    gamepadAct_radio_next: "Next radio station",
+    gamepadAct_radio_prev: "Previous radio station",
+    gamepadAct_phone: "Phone (pause)",
+    gamepadAct_hud: "Hide / show HUD",
   },
 };
 

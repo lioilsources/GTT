@@ -1129,3 +1129,60 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-160
+  name: "Ovladač – modul gamepad: mrtvá zóna páček, křivka řízení, brzda a boost ze spouští s hysterezí, akce na hranu, pohyb fokusem s opakováním, pojistka po změně režimu (M12)"
+  level: P0
+  spec: specs/gamepad.md@1
+  vectors: vectors/gamepad.json
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-161
+  name: "Jízda ovladačem: čtení ovladače, skládání vstupu s dotykem a klávesnicí, aktivní zařízení, akce (skok, kontextová tlačítka, telefon, rádio, pohledy), připojení a odpojení, nastavení zařízení, ladicí řádek"
+  level: P1
+  spec: specs/gamepad.md@1
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-162
+  name: "Pohled pravou páčkou ve všech čtyřech pohledech, pohled dozadu, předchozí pohled a toast pohledu (camera v4)"
+  level: P2
+  spec: specs/camera.md@4
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-163
+  name: "HUD s ovladačem: skrytí HUD, popisky tlačítek, nápovědy boostHintPad a uturnHintPad, oddíl Ovladač v Nastavení (controls v5, phone v9)"
+  level: P2
+  spec: specs/gamepad.md@1
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-164
+  name: "Překryvy ovladačem: A potvrdit, B zpět, fokus a záložky, všechny překryvy na šířku (fáze J4)"
+  level: P2
+  spec: specs/pause.md@2
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-165
+  name: "Minihry na šířku a s ovladačem: virtuální okno, virtuální kurzor, přímé mapování her s klávesnicí (fáze J5)"
+  level: P2
+  spec: specs/minigames/README.md@3
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-166
+  name: "Orientace s ovladačem: F na telefonu na šířku jen s připojeným ovladačem, rozvržení hry a HUD na šířku; W nevynucuje, toast gamepadRotateHint"
+  level: P2
+  spec: specs/gamepad.md@1
+  lead: flutter
+  flutter: todo
+  web: todo

@@ -1,7 +1,8 @@
 # Kontrakt miniher
 
-**version: 2** · platí pro všechny `specs/minigames/<id>.md` · plán: METROPOLE_PLAN 9.1–9.2, DUALSTACK 5.4, 6.5 ·
-v2: místo u stolu (dva lidé u jedné partie, `specs/coop.md` v6, `Prompts/07-METROPOLE_COOP_PLAN.md` 4.6)
+**version: 3** · platí pro všechny `specs/minigames/<id>.md` · plán: METROPOLE_PLAN 9.1–9.2, DUALSTACK 5.4, 6.5 ·
+v2: místo u stolu (dva lidé u jedné partie, `specs/coop.md` v6, `Prompts/07-METROPOLE_COOP_PLAN.md` 4.6) ·
+v3: na šířku a s ovladačem (`specs/gamepad.md`, plán 08 kap. 5.3, fáze J5); pravidla ani vektory her se nemění
 
 ## Dvě vrstvy
 
@@ -95,6 +96,22 @@ jde hrát ve dvou u jednoho stolu (Spolu, `specs/coop.md` v6 „Krok 2“). Prav
 - před první hrou nejvýš 3 karty návodu (`<id>Rules1..3` v `i18n/`)
 - konec: obrazovka výsledku (hvězdy, skóre, Znovu, Zpět)
 - texty jen z `i18n/`, čísla jen z `content/tuning.yaml` (`minigames.<id>`), barvy z `design/tokens.json`
+
+## Na šířku a s ovladačem (v3, fáze J5)
+
+Řeší shell jednou pro všechny hry (F `packages/mg_api` `MinigameShell`, W `web/src/minigames/shell.ts`),
+jednotlivé hry se nemění. Minihry v autě (drift, sprint, taxi) jsou jízda a ovladač je řídí jako jízdu.
+- **Virtuální okno:** když je pro tělo minihry méně než `gamepad.minigame.min_height_px` výšky, rozvrhne
+  se do okna `virtual_w × virtual_h` (logické pixely) a celé se zmenší do středu obrazovky.
+- **Virtuální kurzor** (režim `minigame` modulu `gamepad`): levá páčka hýbe kurzorem rychlostí
+  `gamepad.cursor.speed_px_s` · `lx/1000` (resp. `ly`), akce `nav_*` o `cursor.step_px`; `pointer`
+  (A, držet = tah) je stisk a puštění ukazatele v místě kurzoru, posílané do těla hry jako syntetické
+  události ukazatele (F `GestureBinding.handlePointerEvent`, W `PointerEvent` a `click` na prvek pod
+  kurzorem); `pause` (B, Menu) = pauza minihry. Kurzor (`color.gamepad.cursor`) se kreslí, jen když je
+  aktivní zařízení ovladač; po dotyku prstem zmizí.
+- **Hry s klávesnicí** (W: had, dragonboat, kendama, doubledutch) dostanou přímé mapování: kříž a levá
+  páčka = šipky, A = akce. Seznam ve F ověří fáze J5.
+- Po J5 brána K2: Ol1n rozhodne, jestli zmenšení stačí, nebo se hry přestaví na šířku (fáze J6).
 
 ## Galerie
 
