@@ -50,7 +50,7 @@ import { lookPaint } from '../garage/looks';
 import { paintHex } from '../cars/shape';
 import { NatureView } from './natureView';
 import { bankTris, greenTris } from './natureGeometry';
-import { CHASE_BODY_M, CHASE_NEAR_M, chaseFov, chasePose, cockpitFov, cockpitPose, cockpitShift, FOG_END_M, FOG_START_M, isPerspective, type CameraMode, type ChasePose } from './chase';
+import { CHASE_BODY_M, CHASE_NEAR_M, chaseFov, chasePose, cockpitFov, cockpitPose, cockpitShift, lookPitch, FOG_END_M, FOG_START_M, isPerspective, type CameraMode, type ChasePose } from './chase';
 import { FarRing, SKY_R } from './farRing';
 import { OccluderFadePlugin, type FadeState } from './occluderFade';
 import { SURFACE_ATTRIBUTE, surfaceCityOn, surfaceMaps, surfaceSize, surfaceUniforms } from './surface';
@@ -59,6 +59,7 @@ import { ASSET_BASE_URL } from '../config';
 import type { PackSource } from '../world/citypack';
 import { fullModels, modelDistance } from '../world/models';
 import { modelTris, newModelTris, planBuildings, planTris } from './modelGeometry';
+import { LookState } from '../gamepad/look';
 
 /** Rotating follow camera state (port of world_engine camera.dart). */
 export class CameraRig {
@@ -84,6 +85,8 @@ export class CameraRig {
   nearM = CHASE_NEAR_M;
   /** High view (specs/camera.md): the top-down view width × camera.high.view_scale. */
   high = false;
+  /** Look with the right stick (specs/camera.md v4 "Pohled páčkou"); straight ahead after a snap. */
+  readonly look = new LookState();
 
   /** View width factor of the current view (1, or camera.high.view_scale in the high view). */
   viewScale(t: Tuning): number {
@@ -95,6 +98,21 @@ export class CameraRig {
     this.y = py;
     this.heading = h;
     this.viewWidth = t.viewWidthM.slow * this.viewScale(t);
+    // A teleport straightens the look (specs/camera.md v4 "Srovnání").
+    this.look.snap();
+  }
+
+  /**
+   * Pan of the top-down view by the stick look (specs/camera.md v4): world metres of `x` · pan_frac
+   * view widths to screen right and `y` · pan_frac forward (screen up); zero in the 3D views.
+   */
+  panOffset(t: Tuning): { x: number; y: number } {
+    const l = this.look;
+    if (this.project || (l.x === 0 && l.y === 0)) return { x: 0, y: 0 };
+    const k = t.gamepad.look.panFrac * this.viewWidth * this.zoom;
+    const fx = Math.cos(this.heading), fy = Math.sin(this.heading);
+    // Screen right is the up direction turned clockwise: (sin h, −cos h).
+    return { x: (l.x * fy + l.y * fx) * k, y: (-l.x * fx + l.y * fy) * k };
   }
 
   /** Heading and zoom are smoothed so drifts do not whip the map around. */
@@ -118,7 +136,8 @@ export class CameraRig {
     if (this.project) return this.project(wx, wy, wz ?? this.zAt?.(wx, wy) ?? this.z, w, h);
     const ppm = w / (this.viewWidth * this.zoom);
     const a = Math.PI / 2 - this.heading;
-    let dx = wx - this.x - this.shakeX, dy = wy - this.y - this.shakeY;
+    const pan = this.panOffset(t);
+    let dx = wx - this.x - this.shakeX - pan.x, dy = wy - this.y - this.shakeY - pan.y;
     const z = wz ?? this.zAt?.(wx, wy);
     if (z !== undefined) {
       const H = t.camera.topdown.heightM;
@@ -133,7 +152,8 @@ export class CameraRig {
 
   /** Screen angle (radians, clockwise from screen-right) of a world direction. */
   screenAngle(worldAngle: number): number {
-    return -(worldAngle - this.heading + Math.PI / 2);
+    // The 3D views turn with the stick look as well.
+    return -(worldAngle - this.heading - (this.project ? this.look.yaw : 0) + Math.PI / 2);
   }
 
   /** Radius around the car (metres) that covers the whole screen. */
@@ -143,7 +163,8 @@ export class CameraRig {
     const vw = this.viewWidth * this.zoom, vh = (vw * h) / w;
     const dx = Math.max(t.carAnchor.x, 1 - t.carAnchor.x) * vw;
     const dy = Math.max(t.carAnchor.y, 1 - t.carAnchor.y) * vh;
-    return Math.sqrt(dx * dx + dy * dy);
+    const pan = this.panOffset(t);
+    return Math.sqrt(dx * dx + dy * dy) + Math.hypot(pan.x, pan.y);
   }
 }
 
@@ -1322,8 +1343,9 @@ export class WorldView {
       return;
     }
     const cam = this.camera, rig = this.rig, t = this.tuning;
-    // Straight above the car at z_ref + H (specs/terrain.md), with the shake offset.
-    const cx = rig.x + rig.shakeX, cy = rig.y + rig.shakeY;
+    // Straight above the car at z_ref + H (specs/terrain.md), with the shake offset and the stick pan.
+    const pan = rig.panOffset(t);
+    const cx = rig.x + rig.shakeX + pan.x, cy = rig.y + rig.shakeY + pan.y;
     cam.position.set(cx, rig.z + this.H, cy);
     cam.upVector.set(Math.cos(rig.heading), 0, Math.sin(rig.heading));
     cam.setTarget(new Vector3(cx, rig.z, cy));
@@ -1388,9 +1410,11 @@ export class WorldView {
     const ground = this.relief ? (x: number, y: number): number | null => this.city.terrain.terrainAt(x, y) : null;
     // Cockpit (specs/camera.md): the eye rides with the body (jump and hop lift), no zoom-out or shake.
     const zCar = this.carRoot.position.y - Z.car + this.carParts.lift.position.y;
+    // Stick look (specs/camera.md v4): the pose turns round the car by the look yaw.
+    const look = rig.look, heading = rig.heading + look.yaw;
     const p = (this.pose = this.cockpitOn
-      ? cockpitPose(car.x, car.y, zCar, rig.heading, t.camera.cockpit)
-      : chasePose(car.x + rig.shakeX, car.y + rig.shakeY, rig.z, rig.heading, t.camera.chase, rig.zoom, ground));
+      ? cockpitPose(car.x, car.y, zCar, heading, t.camera.cockpit)
+      : lookPitch(chasePose(car.x + rig.shakeX, car.y + rig.shakeY, rig.z, heading, t.camera.chase, rig.zoom, ground), look.y * t.gamepad.look.pitchMaxDeg));
     const w = this.engine.getRenderWidth(), h = this.engine.getRenderHeight();
     // Cockpit (specs/camera.md v3): horizontal fov, the level horizon shifted off-axis to horizon_frac.
     const f = this.cockpitOn ? { fov: cockpitFov(t.camera.cockpit, w, h), horizontal: true } : chaseFov(t.camera.chase, w, h);
@@ -1405,7 +1429,7 @@ export class WorldView {
     if (this.cockpitOn) {
       cam.unfreezeProjectionMatrix();
       this.projArr.set(cam.getProjectionMatrix(true).m);
-      this.projArr[9]! += cockpitShift(t.camera.cockpit);
+      this.projArr[9]! += cockpitShift(t.camera.cockpit, look.y * t.gamepad.look.horizonShift);
       Matrix.FromArrayToRef(this.projArr, 0, this.proj);
       for (const c of this.riso ? [cam, this.topCamera] : [cam]) c.freezeProjectionMatrix(this.proj);
     }

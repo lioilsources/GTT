@@ -110,3 +110,14 @@ export function hudCycle(p: RadioPrefs, ids: readonly string[]): RadioPrefs {
   if (i < 0 || i + 1 >= ids.length) return { ...p, on: false, station: ids[0] ?? p.station };
   return { ...p, station: ids[i + 1] as string };
 }
+
+/**
+ * The HUD tap backwards (controller ←, spec "UI"): off → on with the last station; playing → the
+ * previous station; before the first one → off (a further ← starts from the last station).
+ */
+export function hudCyclePrev(p: RadioPrefs, ids: readonly string[]): RadioPrefs {
+  if (!p.on) return { ...p, on: true };
+  const i = ids.indexOf(p.station);
+  if (i <= 0) return { ...p, on: false, station: ids[ids.length - 1] ?? p.station };
+  return { ...p, station: ids[i - 1] as string };
+}

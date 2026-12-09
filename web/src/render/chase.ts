@@ -15,6 +15,11 @@ export function nextCameraMode(m: CameraMode): CameraMode {
   return CAMERA_MODES[(CAMERA_MODES.indexOf(m) + 1) % CAMERA_MODES.length]!;
 }
 
+/** The previous view of the cycle (controller ↓, specs/camera.md v4 "Předchozí pohled"). */
+export function prevCameraMode(m: CameraMode): CameraMode {
+  return CAMERA_MODES[(CAMERA_MODES.indexOf(m) + CAMERA_MODES.length - 1) % CAMERA_MODES.length]!;
+}
+
 /** The 3D views (chase, cockpit) draw through a perspective camera; the others from above. */
 export function isPerspective(m: CameraMode): boolean {
   return m === 'chase' || m === 'cockpit';
@@ -95,8 +100,21 @@ export function cockpitFov(c: TuningCameraCockpit, w: number, h: number): number
  * Off-axis shift of the cockpit projection in clip units (added to the clip y per unit of view
  * depth): the level horizon lands at `horizon_frac` of the screen height from the top.
  */
-export function cockpitShift(c: TuningCameraCockpit): number {
-  return 1 - 2 * c.horizonFrac;
+export function cockpitShift(c: TuningCameraCockpit, lower = 0): number {
+  // Stick look (specs/camera.md v4): [lower] moves the horizon down by that fraction of the screen height.
+  return 1 - 2 * (c.horizonFrac + lower);
+}
+
+/**
+ * Stick look in the chase view (specs/camera.md v4): the target is raised so the camera looks
+ * [deg] degrees more above the horizon (negative = below); the eye stays.
+ */
+export function lookPitch(p: ChasePose, deg: number): ChasePose {
+  if (deg === 0) return p;
+  const d = Math.hypot(p.target.x - p.eye.x, p.target.y - p.eye.y);
+  const base = Math.atan2(p.target.z - p.eye.z, d);
+  const a = Math.max(-1.4, Math.min(1.4, base + (deg * Math.PI) / 180));
+  return { eye: p.eye, target: { x: p.target.x, y: p.target.y, z: p.eye.z + Math.tan(a) * d } };
 }
 
 /** Pitch below the horizon (radians) of the default pose: atan(height / (distance + look ahead)). */

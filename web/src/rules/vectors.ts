@@ -65,6 +65,7 @@ import { UturnRules } from '../drive/uturn';
 import { RadioRules } from '../radio/rules';
 import { RadioTalkRules } from '../radio/talk';
 import { AudioRules } from '../audio/rules';
+import { GamepadRules } from '../gamepad/rules';
 import { Prng } from './prng';
 import { coopReplayer } from '../coop/rules';
 
@@ -161,6 +162,7 @@ export const rulesModules: Record<string, () => AnyRules> = {
   radio: () => new RadioRules() as unknown as AnyRules,
   radiotalk: () => new RadioTalkRules() as unknown as AnyRules,
   audio: () => new AudioRules() as unknown as AnyRules,
+  gamepad: () => new GamepadRules() as unknown as AnyRules,
 };
 
 /** Final result of a rules case (compared with case.result). */

@@ -142,7 +142,7 @@ export function installPhone(env: PhoneEnv): PhoneApi {
 
   // ---------- phone
   const phone = new Phone(env.parent, tuning.phone, t);
-  const phoneBtn = h('button.round', { type: 'button', title: t('phone'), onclick: () => phone.toggle() }, '☎');
+  const phoneBtn = h('button.round', { id: 'btn-phone', type: 'button', title: t('phone'), onclick: () => phone.toggle() }, '☎');
   env.buttons.append(phoneBtn);
 
   registerPhoneApp('feed', (host) => {
