@@ -21,8 +21,8 @@ Zadání: [Prompts/](Prompts/) (00–07), postup: [plans/PROGRESS.md](plans/PROG
 | Auta | 58 |
 | Památky | 187 |
 | Skity NPC | 150 |
-| Testy | 3159 / 3159 prochází (2026-12-07T17:17) |
-| Funkce (`parity.yaml`) | 125 v obou klientech, 0 jen web, 0 jen Flutter, 5 rozpracováno |
+| Testy | 3202 / 3204 prochází (2026-12-09T07:28) |
+| Funkce (`parity.yaml`) | 127 v obou klientech, 0 jen web, 0 jen Flutter, 3 rozpracováno |
 
 _Stav k 2026-12-09, generuje `metro progress`._
 <!-- /metro:status -->
