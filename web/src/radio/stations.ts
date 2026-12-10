@@ -112,12 +112,20 @@ export function hudCycle(p: RadioPrefs, ids: readonly string[]): RadioPrefs {
 }
 
 /**
- * The HUD tap backwards (controller ←, spec "UI"): off → on with the last station; playing → the
- * previous station; before the first one → off (a further ← starts from the last station).
+ * Controller d-pad → / ← (spec "UI", specs/gamepad.md v2): no "off" position. Off → on with the last
+ * station; playing → the next / previous station, wrapping around (after the last the first, before
+ * the first the last).
  */
-export function hudCyclePrev(p: RadioPrefs, ids: readonly string[]): RadioPrefs {
-  if (!p.on) return { ...p, on: true };
+export function padCycle(p: RadioPrefs, ids: readonly string[], dir: 1 | -1): RadioPrefs {
+  if (!p.on) return { ...p, on: true, station: ids.includes(p.station) ? p.station : (ids[0] ?? p.station) };
+  const n = ids.length;
+  if (n === 0) return p;
   const i = ids.indexOf(p.station);
-  if (i <= 0) return { ...p, on: false, station: ids[ids.length - 1] ?? p.station };
-  return { ...p, station: ids[i - 1] as string };
+  const next = i < 0 ? 0 : (i + dir + n) % n;
+  return { ...p, station: ids[next] as string };
+}
+
+/** Controller X (spec "UI"): off → on with the last station, on → off. */
+export function padToggle(p: RadioPrefs): RadioPrefs {
+  return { ...p, on: !p.on };
 }
