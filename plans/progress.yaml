@@ -469,7 +469,7 @@ items:
   - {id: M12-G4A, milestone: M12, name: "akceptace G4: scénáře 5.5 ve W i F, rozpočet snímku v hromadné srážce, snímky a video pro Ol1na; doladění K10", size: S, status: todo}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 3342, passing: 3342, measured: 2026-12-09T12:03}   # metro progress --tests
+  tests: {total: 3343, passing: 3343, measured: 2026-12-10T20:50}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}
