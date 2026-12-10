@@ -45,6 +45,88 @@ const int _buildsPerFrame = 1;
 /// Trees of the 3D views: at most this many, the nearest (specs/nature.md budget).
 const int _treeCap3 = 1200;
 
+/// The 3D view of this frame (chase or [cockpit], specs/camera.md) for a [size] screen.
+View3 scene3dPose(MetropoleGame game, ui.Size size, {required bool cockpit}) {
+  final t = game.tuning;
+  final car = game.drive.car, rig = game.camera;
+  final ter = game.city.terrain;
+  final rel = game.renderer.relief;
+  final zRef = rel.on ? rel.zRef : 0.0;
+  if (cockpit) {
+    final c = t.camera.cockpit;
+    // Look with the right stick (specs/camera.md v4): yaw, and the horizon moved by an
+    // off-axis shift (the camera does not tilt, vertical edges stay vertical).
+    final p = cockpitPose(car.x, car.y, scene3dCarZ(game), rig.heading + rig.lookYaw, c);
+    return View3(
+      p,
+      size.width,
+      size.height,
+      cockpitFovDeg(c, size.width, size.height),
+      near: c.nearM,
+      horizontalFov: true,
+      shift: cockpitShift(c) - 2 * rig.lookShift,
+    );
+  }
+  final c = t.camera.chase;
+  final p = chasePose(
+    car.x + rig.shakeX,
+    car.y + rig.shakeY,
+    zRef,
+    rig.heading + rig.lookYaw,
+    c,
+    zoom: rig.zoom,
+    groundAt: ter.enabled ? ter.terrainAt : null,
+  );
+  // Pitch of the look (specs/camera.md v4): the aim point rises over the horizon.
+  final pitch = rig.lookPitch;
+  if (pitch == 0) return View3(p, size.width, size.height, c.fovDeg);
+  final e = p.eye, tg = p.target;
+  final d = math.sqrt((tg.x - e.x) * (tg.x - e.x) + (tg.y - e.y) * (tg.y - e.y));
+  final up = Pose3(e, P3(tg.x, tg.y, tg.z + d * math.tan(pitch)));
+  return View3(up, size.width, size.height, c.fovDeg);
+}
+
+/// Height of the player's car body base: the ride surface with a jump, plus a hop.
+double scene3dCarZ(MetropoleGame game) {
+  final d = game.drive, t = game.tuning;
+  var z = game.city.terrain.enabled ? d.jump.z : 0.0;
+  if (d.hop.airborne) z += hopArc(d.hop.t, t.hop.airS, t.hop.heightM);
+  return z;
+}
+
+/// Which moving things the 3D views draw (specs/camera.md "Klient F (3D)"): those within the
+/// detail box of [nearM] around the car (`near_world_m` in the cockpit), in a tunnel only the
+/// tunnel layer, outside it all the others. Every body the player's car can collide with passes
+/// this pick when it stands in the view (D4, plan 09; test cockpit_bodies_test.dart).
+class DynamicPick {
+  const DynamicPick({required this.carX, required this.carY, required this.nearM, required this.inTunnel});
+
+  /// The pick of [game] this frame; [cockpit] selects the cockpit's detail limit.
+  factory DynamicPick.of(MetropoleGame game, {required bool cockpit}) {
+    final car = game.drive.car;
+    return DynamicPick(
+      carX: car.x,
+      carY: car.y,
+      nearM: cockpit ? game.tuning.camera.cockpit.nearWorldM : chaseNearM,
+      inTunnel: car.layer < 0,
+    );
+  }
+
+  final double carX, carY, nearM;
+  final bool inTunnel;
+
+  bool near(double x, double y) => (x - carX).abs() < nearM && (y - carY).abs() < nearM;
+
+  /// A thing on road [layer]: in a tunnel only the tunnel layer is drawn (like the top view).
+  bool shown(int layer) => (layer < 0) == inTunnel;
+
+  bool traffic(TrafficCar c) => shown(c.layer) && near(c.x, c.y);
+  bool tram(TramCarPose c) => shown(c.layer) && near(c.x, c.y);
+
+  /// Parked cars stand on the ground layer.
+  bool parked(ParkedCar p) => !inTunnel && near(p.x, p.y);
+}
+
 class _LodGpu {
   Lod? data;
   bool loading = false;
@@ -159,52 +241,10 @@ class Scene3D {
   }
 
   /// The pose of this frame (chase or [cockpit]).
-  View3 pose(ui.Size size, {required bool cockpit}) {
-    final car = game.drive.car, rig = game.camera;
-    final ter = game.city.terrain;
-    final rel = game.renderer.relief;
-    final zRef = rel.on ? rel.zRef : 0.0;
-    if (cockpit) {
-      final c = t.camera.cockpit;
-      // Look with the right stick (specs/camera.md v4): yaw, and the horizon moved by an
-      // off-axis shift (the camera does not tilt, vertical edges stay vertical).
-      final p = cockpitPose(car.x, car.y, carZ(), rig.heading + rig.lookYaw, c);
-      return View3(
-        p,
-        size.width,
-        size.height,
-        cockpitFovDeg(c, size.width, size.height),
-        near: c.nearM,
-        horizontalFov: true,
-        shift: cockpitShift(c) - 2 * rig.lookShift,
-      );
-    }
-    final c = t.camera.chase;
-    final p = chasePose(
-      car.x + rig.shakeX,
-      car.y + rig.shakeY,
-      zRef,
-      rig.heading + rig.lookYaw,
-      c,
-      zoom: rig.zoom,
-      groundAt: ter.enabled ? ter.terrainAt : null,
-    );
-    // Pitch of the look (specs/camera.md v4): the aim point rises over the horizon.
-    final pitch = rig.lookPitch;
-    if (pitch == 0) return View3(p, size.width, size.height, c.fovDeg);
-    final e = p.eye, tg = p.target;
-    final d = math.sqrt((tg.x - e.x) * (tg.x - e.x) + (tg.y - e.y) * (tg.y - e.y));
-    final up = Pose3(e, P3(tg.x, tg.y, tg.z + d * math.tan(pitch)));
-    return View3(up, size.width, size.height, c.fovDeg);
-  }
+  View3 pose(ui.Size size, {required bool cockpit}) => scene3dPose(game, size, cockpit: cockpit);
 
   /// Height of the player's car body base: the ride surface with a jump, plus a hop.
-  double carZ() {
-    final d = game.drive;
-    var z = game.city.terrain.enabled ? d.jump.z : 0.0;
-    if (d.hop.airborne) z += hopArc(d.hop.t, t.hop.airS, t.hop.heightM);
-    return z;
-  }
+  double carZ() => scene3dCarZ(game);
 
   double _heightAt(double x, double y, int layer) {
     final ter = game.city.terrain;
@@ -604,11 +644,10 @@ class Scene3D {
   void _buildDynamic(Palette pal, {required bool cockpit, required bool inTunnel}) {
     final m = _dynamic..clear();
     final car = game.drive.car;
-    final r = game.camera.nearM;
+    final pick = DynamicPick(carX: car.x, carY: car.y, nearM: game.camera.nearM, inTunnel: inTunnel);
+    final near = pick.near, shown = pick.shown;
     final sl = math.sqrt(pal.sunX * pal.sunX + pal.sunY * pal.sunY);
     final ux = sl > 1e-6 ? pal.sunX / sl : 0.0, uy = sl > 1e-6 ? pal.sunY / sl : 0.0;
-    bool near(double x, double y) => (x - car.x).abs() < r && (y - car.y).abs() < r;
-    bool shown(int layer) => (layer < 0) == inTunnel;
     void carBox(double x, double y, double z, double h, double hl, double hw, ui.Color body, {double a = 1}) {
       // Body and cabin (the cabin a bit narrower and set back), lit by the sun.
       m.box(x, y, z + 0.25, h, hl, hw, 0.75, body, sunX: ux, sunY: uy, a: a);
@@ -639,7 +678,7 @@ class Scene3D {
       const bodies = Tokens.colorTrafficBodies;
       final blink = (_clock / math.max(t.police.lightBlinkS, 0.05)).floor() & 1;
       for (final c in tr.cars) {
-        if (!shown(c.layer) || !near(c.x, c.y)) continue;
+        if (!pick.traffic(c)) continue;
         final z = _heightAt(c.x, c.y, c.layer);
         if (c.ram.shows) {
           final body = c.police ? Tokens.colorPoliceBody : bodies[c.colour % bodies.length];
@@ -656,7 +695,7 @@ class Scene3D {
       }
     }
     for (final p in game.fleet.parked) {
-      if (inTunnel || !near(p.x, p.y)) continue;
+      if (!pick.parked(p)) continue;
       final spec = game.data.cars[p.carId];
       if (spec == null) continue;
       final lk = game.parkedLook?.call(p);
@@ -673,7 +712,7 @@ class Scene3D {
       final decker = tramDecker(t.trams, game.city.id);
       final hl = t.trams.carLengthM / 2, hw = t.trams.carWidthM / 2 * (decker ? t.trams.deckerWidthFrac : 1.0);
       for (final c in trams.items) {
-        if (!shown(c.layer) || !near(c.x, c.y)) continue;
+        if (!pick.tram(c)) continue;
         final z = _heightAt(c.x, c.y, c.layer);
         if (decker) {
           m.box(c.x, c.y, z + 0.3, c.heading, hl, hw, 5.2, const ui.Color(Tokens.colorTramsDeckerBody),

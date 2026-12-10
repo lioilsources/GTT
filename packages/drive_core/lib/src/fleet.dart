@@ -84,9 +84,9 @@ class CarFleet {
     }
   }
 
-  /// Forgets cars the player left behind once they are far away (cars.parked.forget_m).
-  void update() {
-    // Pushed cars: copy the pose of awake bodies back (specs/cars.md).
+  /// Pushed cars: copies the pose of awake bodies back (specs/cars.md "after the physics step").
+  /// Called after every physics update, so a pushed car is drawn where its body is.
+  void syncPoses() {
     for (final MapEntry(key: p, value: b) in _bodies.entries) {
       if (!b.isAwake) continue;
       final q = b.position, a = b.angle;
@@ -97,6 +97,12 @@ class CarFleet {
         ..heading = a;
       version++;
     }
+  }
+
+  /// Syncs the poses and forgets cars the player left behind once they are far away
+  /// (cars.parked.forget_m).
+  void update() {
+    syncPoses();
     final c = drive.car, f = tuning.cars.parked.forgetM;
     for (final p in parked.toList()) {
       if (p.chunk == null && (p.x - c.x) * (p.x - c.x) + (p.y - c.y) * (p.y - c.y) > f * f) _remove(p);

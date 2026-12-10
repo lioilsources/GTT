@@ -747,6 +747,9 @@ class MetropoleGame extends Game {
     final stepDt = worldDt(dt);
     if (!pause) {
       drive.update(stepDt);
+      // A pushed parked car is drawn where its body is after this step, not up to the HUD tick
+      // later (D4, plan 09: the 3D views drew it up to a metre off its collision body).
+      fleet.syncPoses();
       final ds = drive.stats;
       pf
         ..add(FrameSection.box2d, ds.box2dUs)
