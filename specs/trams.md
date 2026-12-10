@@ -1,9 +1,11 @@
 # Tramvaje
 
-**version: 4** · P1 (jízda po kolejích, testy deterministických částí v obou klientech) / P2
+**version: 5** · P1 (jízda po kolejích, testy deterministických částí v obou klientech) / P2
 (kreslení) · plán: METROPOLE_PLAN 5.6 (Praha: tramvaje), `plans/M3_PRAHA.md` bod 5 · parita F-030
 · v3 pojistka skoku článku (`traffic.max_body_mps`) · v4 patrová tramvaj jako vzhled podle města
-(`plans/M11_HONGKONG.md` X13, parita F-142; jen kreslení, pravidla beze změny)
+(`plans/M11_HONGKONG.md` X13, parita F-142; jen kreslení, pravidla beze změny) · v5 tank
+(`specs/ram.md` kap. 6: hráč po článku sklouzne s `ram.keep.heavy` rychlosti, tramvaj se zhoupne;
+články se srážejí i s letícími auty `CAT_FLYING`)
 
 ## Účel
 

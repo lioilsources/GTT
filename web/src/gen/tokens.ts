@@ -391,6 +391,7 @@ export const tokens = {
   colorTrafficLightRed: "#FF3B30",
   colorTrafficLightAmber: "#FFB020",
   colorTrafficLightGreen: "#34D058",
+  colorTrafficUnderside: "#1B1C20",
   colorPassportCard: "#F6EFE0",
   colorPassportCardEdge: "#D9CBB0",
   colorPassportInk: "#2B2A33",

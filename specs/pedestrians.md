@@ -1,8 +1,8 @@
 # Chodci
 
-**version: 2** · P1 (uskakování, testy v obou klientech) / P2 (chůze, hustota, kreslení) ·
+**version: 3** · P1 (uskakování, testy v obou klientech) / P2 (chůze, hustota, kreslení) ·
 plán: METROPOLE_PLAN 7.3, R7, M1 bod 3 · parita F-017 (v1), v2 cizí auta Spolu F-087
-(`specs/coop.md` v2, C5)
+(`specs/coop.md` v2, C5), v3 letící auta tanku (`specs/ram.md`)
 
 ## Účel
 
@@ -38,7 +38,10 @@ Každé auto, kterému se uhýbá: střed `x, y`, `heading`, `halfLength`, `half
 `car_scale`), rychlost `vx, vy`. Poloměr chodce `r = radius_m · car_scale`. Seznam aut v kroku:
 první je auto hráče (střed vzniku a zániku), za ním cizí auta Spolu do `coop.ped_range_m` od
 hráče (v2), s polohou a směrem z prokládání (`specs/coop.md`) a rychlostí
-`(cos heading, sin heading) · speed`. Provoz se do seznamu nedává (beze změny proti v1).
+`(cos heading, sin heading) · speed`. Provoz se do seznamu nedává (beze změny proti v1), kromě
+letících aut (v3, `specs/ram.md`, stav `fly`): auta provozu a zaparkovaná auta ve vzduchu se
+přidají za cizí auta s polohou, natočením a rychlostí tělesa, takže před nimi chodci uskočí
+a pojistka je vytlačí z jejich obdélníku (R7).
 
 ## Uskočení (P1, čistá funkce `dodge(px, py, auto)`)
 

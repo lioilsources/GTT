@@ -1,0 +1,28 @@
+{
+  "module": "ram",
+  "name": "ram_car_20",
+  "car": "sedan_regent",
+  "inputs": [
+    {
+      "t": 0,
+      "throttle": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": 1
+    }
+  ],
+  "expect": {
+    "keep_ratio": {
+      "value": null,
+      "tol": 0.05
+    },
+    "clear_1s_m": {
+      "value": null,
+      "tol": 0.3
+    },
+    "rest_m": {
+      "value": null,
+      "tol": 0.3
+    }
+  }
+}
