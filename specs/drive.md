@@ -33,7 +33,7 @@ krok 2 a definici plného plynu, `throttle ∈ [0, 1]` je poloha plynu (R2 po mr
   (s boostem `throttle` = 1). Nad `want` + `overspeed_mps` brzdí `engine_brake_mps2`, v pásmu
   `want … want + overspeed` nic.
 - Bez plynu (`throttle = 0`, bez boostu): **auto dojíždí** – motor brzdí `drive.pedal.coast_mps2`
-  při podélné rychlosti > `brake_min_mps`, pod ní nic; samo se nerozjede. Držení tempa z kopce
+  při podélné rychlosti > 0, nejvýš `v / dt` (auto zastaví a necouvá); samo se nerozjede. Držení tempa z kopce
   (krok 2, v2) s `pedal` neplatí.
 - Brzda a couvání beze změny (L2 ze stání couvá), ruční brzda beze změny.
 - **Plný plyn** (kroky 2b, 3c, 5b, brána, zvuk) = boost nebo `throttle ≥ drive.pedal.full`.
