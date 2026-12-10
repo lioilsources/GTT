@@ -532,11 +532,11 @@ class EngineSynth {
   }
 
   /// True when faded out: the caller may stop calling [render].
-  bool get silent => _tRun == 0 && _run < 1e-4 && _hits.every((h) => h.t < 0);
+  bool get silent => _tRun == 0 && _run < 1e-4 && _hitsOn == 0;
 
   // Impact voices (specs/audio.md "Rána", tank specs/ram.md): up to four at once.
   final List<_Hit> _hits = List.generate(4, (_) => _Hit());
-  int _hitRng = 7;
+  int _hitRng = 7, _hitsOn = 0;
   double _hitLp = 0, _hitHp = 0, _hitPrev = 0;
 
   /// A thump of strength [a] (0…1) now; it goes to the tyre branch (tyre volume and toggle).
@@ -550,6 +550,7 @@ class EngineSynth {
       }
       if (h.t > v.t) v = h;
     }
+    if (v.t < 0) _hitsOn++;
     v
       ..t = 0
       ..a = a;
@@ -566,17 +567,18 @@ class EngineSynth {
 
   /// One sample of the impact voices.
   double _impactSample(double sr) {
+    if (_hitsOn == 0) return 0;
     var out = 0.0;
-    var any = false;
     for (final h in _hits) {
       if (h.t < 0) continue;
-      any = true;
       final t = h.t;
       out += h.a * math.sin(_tau * 70 * t) * math.exp(-t / 0.09);
       h.t += 1 / sr;
-      if (h.t >= 0.25) h.t = -1;
+      if (h.t >= 0.25) {
+        h.t = -1;
+        _hitsOn--;
+      }
     }
-    if (!any) return 0;
     final n = _hitNoise();
     _hitLp += (n - _hitLp) * (1 - math.exp(-_tau * 400 / sr));
     final hp = n - _hitPrev + _hitHp * math.exp(-_tau * 2000 / sr);
