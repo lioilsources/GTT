@@ -1,0 +1,300 @@
+{
+  "module": "ram",
+  "specVersion": 1,
+  "$comment": "specs/ram.md v1: flight style draw (seed from car id and impact tick, weights ball/barrel/flip, then turns and side); computed from specs/prng.md, one action per step.",
+  "cases": [
+    {
+      "name": "default weights, first cars and ticks",
+      "config": {
+        "weights": [
+          50,
+          30,
+          20
+        ]
+      },
+      "seed": 2654435761,
+      "steps": [
+        {
+          "action": {
+            "id": 1,
+            "tick": 0
+          },
+          "state": {
+            "style": "ball",
+            "turns": 2,
+            "dir": 1
+          }
+        },
+        {
+          "action": {
+            "id": 1,
+            "tick": 1
+          },
+          "state": {
+            "style": "flip",
+            "turns": 2,
+            "dir": 0
+          }
+        },
+        {
+          "action": {
+            "id": 2,
+            "tick": 600
+          },
+          "state": {
+            "style": "ball",
+            "turns": 2,
+            "dir": 1
+          }
+        },
+        {
+          "action": {
+            "id": 3,
+            "tick": 601
+          },
+          "state": {
+            "style": "barrel",
+            "turns": 1,
+            "dir": 0
+          }
+        },
+        {
+          "action": {
+            "id": 7,
+            "tick": 12345
+          },
+          "state": {
+            "style": "barrel",
+            "turns": 1,
+            "dir": 1
+          }
+        },
+        {
+          "action": {
+            "id": 12,
+            "tick": 99999
+          },
+          "state": {
+            "style": "ball",
+            "turns": 2,
+            "dir": 0
+          }
+        }
+      ],
+      "result": null
+    },
+    {
+      "name": "large ids and ticks wrap to 32 bits",
+      "config": {
+        "weights": [
+          50,
+          30,
+          20
+        ]
+      },
+      "seed": 4067703039,
+      "steps": [
+        {
+          "action": {
+            "id": 4000000,
+            "tick": 4294967295
+          },
+          "state": {
+            "style": "barrel",
+            "turns": 2,
+            "dir": 0
+          }
+        },
+        {
+          "action": {
+            "id": 123456789,
+            "tick": 2000000000
+          },
+          "state": {
+            "style": "flip",
+            "turns": 3,
+            "dir": 0
+          }
+        },
+        {
+          "action": {
+            "id": 2147483647,
+            "tick": 1
+          },
+          "state": {
+            "style": "ball",
+            "turns": 2,
+            "dir": 1
+          }
+        }
+      ],
+      "result": null
+    },
+    {
+      "name": "seed zero is replaced (prng.md)",
+      "config": {
+        "weights": [
+          50,
+          30,
+          20
+        ]
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "action": {
+            "id": 0,
+            "tick": 0
+          },
+          "state": {
+            "style": "barrel",
+            "turns": 1,
+            "dir": 0
+          }
+        }
+      ],
+      "result": null
+    },
+    {
+      "name": "only barrels",
+      "config": {
+        "weights": [
+          0,
+          1,
+          0
+        ]
+      },
+      "seed": 2654435761,
+      "steps": [
+        {
+          "action": {
+            "id": 1,
+            "tick": 0
+          },
+          "state": {
+            "style": "barrel",
+            "turns": 2,
+            "dir": 1
+          }
+        },
+        {
+          "action": {
+            "id": 5,
+            "tick": 77
+          },
+          "state": {
+            "style": "barrel",
+            "turns": 1,
+            "dir": 1
+          }
+        },
+        {
+          "action": {
+            "id": 9,
+            "tick": 1000
+          },
+          "state": {
+            "style": "barrel",
+            "turns": 3,
+            "dir": 0
+          }
+        }
+      ],
+      "result": null
+    },
+    {
+      "name": "ball and flip only",
+      "config": {
+        "weights": [
+          1,
+          0,
+          3
+        ]
+      },
+      "seed": 2654435761,
+      "steps": [
+        {
+          "action": {
+            "id": 1,
+            "tick": 0
+          },
+          "state": {
+            "style": "flip",
+            "turns": 2,
+            "dir": 1
+          }
+        },
+        {
+          "action": {
+            "id": 2,
+            "tick": 0
+          },
+          "state": {
+            "style": "flip",
+            "turns": 3,
+            "dir": 0
+          }
+        },
+        {
+          "action": {
+            "id": 3,
+            "tick": 0
+          },
+          "state": {
+            "style": "flip",
+            "turns": 3,
+            "dir": 0
+          }
+        },
+        {
+          "action": {
+            "id": 4,
+            "tick": 0
+          },
+          "state": {
+            "style": "flip",
+            "turns": 1,
+            "dir": 1
+          }
+        },
+        {
+          "action": {
+            "id": 5,
+            "tick": 0
+          },
+          "state": {
+            "style": "ball",
+            "turns": 1,
+            "dir": 0
+          }
+        }
+      ],
+      "result": null
+    },
+    {
+      "name": "parked car id from its position",
+      "config": {
+        "weights": [
+          50,
+          30,
+          20
+        ]
+      },
+      "seed": 2260966704,
+      "steps": [
+        {
+          "action": {
+            "id": 1246377887,
+            "tick": 321
+          },
+          "state": {
+            "style": "ball",
+            "turns": 1,
+            "dir": 1
+          }
+        }
+      ],
+      "result": null
+    }
+  ]
+}

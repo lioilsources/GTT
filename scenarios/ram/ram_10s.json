@@ -1,0 +1,31 @@
+{
+  "module": "ram",
+  "name": "ram_10s",
+  "car": "sedan_regent",
+  "inputs": [
+    {
+      "t": 0,
+      "throttle": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": 1
+    },
+    {
+      "t": 1,
+      "throttle": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": 0
+    }
+  ],
+  "expect": {
+    "stray_10s": {
+      "value": null,
+      "tol": 0
+    },
+    "in_building": {
+      "value": null,
+      "tol": 0
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Benchmark D1 – autopilot a měření
 
-**version: 3** · P1 (trasa a autopilot), P2 (čísla měření, demo záběr) · trasa `content/bench/<city>.json`,
+**version: 4** · P1 (trasa a autopilot), P2 (čísla měření, demo záběr) · trasa `content/bench/<city>.json`,
 další trasy `content/bench/<city>-<id>.json` (v2), demo `content/bench/demo-roadster.json` (v3)
 (`schema/bench.schema.json`), výsledek `schema/bench_result.schema.json`, čísla `bench` v `content/tuning.yaml`
 
@@ -61,6 +61,15 @@ které klient čte každý krok nebo snímek, takže změna platí hned: `slope_
 `klíč: hodnota` (desetinná čísla vždy s tečkou). Změna se neukládá. Čísla balíčku
 (`terrain.exaggeration`, `terrain.max_grade`, `terrain.pipeline.shade_strength`) panel nemá: platí až
 po novém `citypack build`.
+
+## Scéna Tank (v4, `specs/ram.md`)
+Měří hromadnou srážku. W `?city=nyc&bench=ram`, F ladicí panel → Benchmark → Tank. Auto stojí na
+začátku trasy NYC (`content/bench/nyc.json`, první úsek) a autopilot ho rozjede na 25 m/s
+(boost); `ram.max_flying + 3` aut provozu stojí v pruzích před ním ve třech řadách po 5 m
+(`blocking`, bez hlídky). Měří se 6 s od prvního odpalu: `fps_avg`, `frame_ms_p50`,
+`frame_ms_p99` (jako výše, bez zahřívání) a `flying_max` (nejvíc letících aut naráz, má dosáhnout
+`max_flying`). Rozpočet: `frame_ms_p99` do 1,5 × p99 téže trasy bez scény (D1) a žádný snímek nad
+50 ms. Výsledek `route = "ram"`.
 
 ## Spuštění
 - W: `?bench` (volitelně `&scheme=…`); výsledek se ukáže na konci s tlačítkem Kopírovat.
