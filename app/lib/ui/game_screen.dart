@@ -306,6 +306,7 @@ class _GameScreenState extends State<GameScreen> {
     required PhotoController photo,
     required ShopsController shops,
     required Future<void> Function() openGarage,
+    required VoidCallback openPassport,
   }) {
     gamepad.graceS = game.tuning.gamepad.disconnectGraceS;
     final ps = _padSettings = gamepadSettings(game.tuning);
@@ -313,7 +314,7 @@ class _GameScreenState extends State<GameScreen> {
     final pad = game.pad;
     pad
       ..onHorn = (() => coopPadHorn?.call())
-      ..onAction = (a) => _padAction(game, phone, a);
+      ..onAction = (a) => _padAction(game, phone, a, openPassport: openPassport);
     pad.context
       ..register(
         CtxKind.boothAnswer,
@@ -357,7 +358,7 @@ class _GameScreenState extends State<GameScreen> {
 
   /// Edge actions of the controller (specs/gamepad.md "Akce jízdy", "Překryv"; the overlay focus
   /// of J4 is not here: `close` and `back` only close the phone or the top route).
-  void _padAction(MetropoleGame game, PhoneController phone, String a) {
+  void _padAction(MetropoleGame game, PhoneController phone, String a, {required VoidCallback openPassport}) {
     switch (a) {
       case 'ctx1' || 'ctx2':
         final v = game.pad.context.visible();
@@ -371,10 +372,15 @@ class _GameScreenState extends State<GameScreen> {
         unawaited(a == 'view_next' ? cameraViews.next() : cameraViews.prev());
         // The HUD may be hidden: the name of the view as a toast (specs/camera.md v4).
         phone.showToast(cameraViewKey(cameraViews.shown));
-      case 'radio_next':
-        radio.cycle();
-      case 'radio_prev':
-        radio.cycleBack();
+      // v2: the d-pad has no "off" position, X switches the radio (specs/radio.md "UI").
+      case 'radio_next' || 'radio_prev':
+        radio.padStep(a == 'radio_next' ? 1 : -1);
+      case 'radio_toggle':
+        radio.padToggle();
+      case 'daynight':
+        setState(() => game.setNight(!game.night));
+      case 'passport':
+        openPassport();
       case 'phone':
         phone.open();
       case 'hud':
@@ -505,6 +511,8 @@ class _GameScreenState extends State<GameScreen> {
               }
             };
           }
+          // Throttle hint (specs/gamepad.md v2 "Nápověda plynu"): standing with the controller, no R2.
+          game.onThrottleHint ??= () => phone.showToast(MessageKey.throttleHintPad);
           // Quick 180 (specs/drive.md v3 "HUD"): "Otočka!" for drive.uturn.toast_s.
           game.onUturn ??= () => phone.showToast(MessageKey.uturnDone, seconds: game.tuning.drive.uturn.toastS);
           // Donut (specs/drive.md v5 "HUD"): "Donut!" after the first full lap.
@@ -596,6 +604,15 @@ class _GameScreenState extends State<GameScreen> {
                 loop.worldGames.entries.where((e) => e.value.active).map((e) => e.key).firstOrNull;
             _coopUninstall = installCoopModules(coop, loop);
           }
+          // The Passport from the HUD and the controller's Options (pauses like the phone).
+          void openPassport() => PassportScreen.open(
+            context,
+            game.passport,
+            game.city.manifest.name,
+            AboutInfo.of(game.city),
+            city: game.city.id,
+            overlays: game.pauseOverlays,
+          );
           if (_padSettings == null) {
             _wirePad(
               game,
@@ -606,9 +623,10 @@ class _GameScreenState extends State<GameScreen> {
               photo: photo,
               shops: shops,
               openGarage: openGarage,
+              openPassport: openPassport,
             );
           }
-          return Stack(
+          final view = Stack(
             fit: StackFit.expand,
             children: [
               Listener(
@@ -646,14 +664,7 @@ class _GameScreenState extends State<GameScreen> {
                   onDebugCash: loop.grantDebugCash,
                   weather: weather,
                 ),
-                onPassport: () => PassportScreen.open(
-                  context,
-                  game.passport,
-                  game.city.manifest.name,
-                  AboutInfo.of(game.city),
-                  city: game.city.id,
-                  overlays: game.pauseOverlays,
-                ),
+                onPassport: openPassport,
               ),
               // Release diagnostics (specs/diag.md): shown while the game loop keeps throwing.
               Positioned(
@@ -692,6 +703,8 @@ class _GameScreenState extends State<GameScreen> {
               if (_introGate?.isOpen ?? false) IntroCard(current: widget.city, onClose: _closeIntro),
             ],
           );
+          // The pad scope gives the context buttons of every layer their controller letter.
+          return PadScope(pad: game.pad, child: view);
         },
       ),
     );

@@ -19,7 +19,8 @@ import 'package:metropole/gamepad/pad_settings.dart';
 import 'package:metropole/gamepad/pad_source.dart';
 import 'package:metropole/gamepad/pad_ui.dart';
 import 'package:radio_core/radio_core.dart';
-import 'package:shared_gen/shared_gen.dart' show Tuning;
+import 'package:metropole/phone/phone_sheet.dart' show messageKey;
+import 'package:shared_gen/shared_gen.dart' show Tuning, tr;
 import 'package:world_engine/world_engine.dart' show CameraRig;
 
 /// A timer the test fires by hand.
@@ -257,14 +258,29 @@ void main() {
       await dir.delete(recursive: true);
     });
 
-    test('controls table from map.drive without none, plus the sticks', () {
+    test('controls table: map.drive in index order without none, then the left and right stick', () {
       final rows = padControlRows(tuning);
-      expect(rows.first, ('gamepadBtn_a', 'gamepadAct_${tuning.gamepad.map.drive.a}'));
+      final drive = gamepadConfig(tuning).map['drive']!;
+      final buttons = [
+        for (var i = 0; i < 16; i++)
+          if (drive[i] != 'none') ('gamepadBtn_${gamepadButtonIds[i]}', 'gamepadAct_${drive[i]}'),
+      ];
+      expect(rows.sublist(0, buttons.length), buttons);
+      expect(rows.first, ('gamepadBtn_a', 'gamepadAct_ctx1'));
       expect(rows.where((r) => r.$2 == 'gamepadAct_none'), isEmpty);
-      expect(rows.sublist(rows.length - 2), [
+      expect(rows.sublist(buttons.length), [
         ('gamepadBtn_ls', 'gamepadAct_steer'),
+        ('gamepadBtn_ls_up', 'gamepadAct_${tuning.gamepad.map.stick.up}'),
+        ('gamepadBtn_ls_down', 'gamepadAct_${tuning.gamepad.map.stick.down}'),
         ('gamepadBtn_rs', 'gamepadAct_look'),
       ]);
+      expect(rows, contains(('gamepadBtn_ls_up', 'gamepadAct_boost')));
+      expect(rows, contains(('gamepadBtn_r2', 'gamepadAct_throttle')));
+      // Every row has its text in i18n (generated l10n only).
+      for (final (b, a) in rows) {
+        expect(tr('cs', messageKey(b)), isNotEmpty);
+        expect(tr('en', messageKey(a)), isNotEmpty);
+      }
     });
   });
 
@@ -334,7 +350,7 @@ void main() {
       return PadDrive(tuning, svc);
     }
 
-    test('safety latch: A that closed a card does not boost until released', () async {
+    test('safety latch: A that closed a card does not fire the context action until released', () async {
       final p = await drive();
       final actions = <String>[];
       p.onAction = actions.add;
@@ -345,17 +361,17 @@ void main() {
       // The card closed; A is still held.
       p.step(1 / 60, 'drive');
       p.step(1 / 60, 'drive');
-      expect(p.input.boost, isFalse);
+      expect(actions, ['confirm']);
       src.send('0', 'a.circle', 0);
       p.step(1 / 60, 'drive');
       src.send('0', 'a.circle', 1);
       p.step(1 / 60, 'drive');
-      expect(p.input.boost, isTrue);
+      expect(actions, ['confirm', 'ctx1']);
       expect(p.active.value, InputDevice.gamepad);
       p.dispose();
     });
 
-    test('drive: stick steers, L2 brakes gradually, R1 hops, d-pad up is the next view', () async {
+    test('drive v2: stick steers, L2 brakes, R2 throttles, B hops, the face and shoulder actions', () async {
       final p = await drive();
       final actions = <String>[];
       var hops = 0;
@@ -367,12 +383,58 @@ void main() {
       p.step(1 / 60, 'drive', hop: () => hops++);
       expect(p.input.steer, 1);
       expect(p.input.brake, closeTo(0.47, 0.01));
+      expect(p.input.throttle, 0);
+      expect(p.input.pedal, isTrue);
       src
-        ..send('0', 'r1.rectangle.roundedbottom', 1)
-        ..send('0', 'dpad - yAxis', 1);
+        ..send('0', 'lt.rectangle.roundedtop', 0)
+        ..send('0', 'rt.rectangle.roundedtop', 0.5);
+      p.step(1 / 60, 'drive', hop: () => hops++);
+      expect(p.input.brake, 0);
+      expect(p.input.throttle, closeTo(0.47, 0.01));
+      expect(p.input.boost, isFalse);
+      // Left stick up = boost and full throttle; down = handbrake (hysteresis in the module).
+      src
+        ..send('0', 'l.joystick - xAxis', 0)
+        ..send('0', 'l.joystick - yAxis', 1);
+      p.step(1 / 60, 'drive');
+      expect((p.input.boost, p.input.throttle, p.input.handbrake), (true, 1.0, false));
+      src.send('0', 'l.joystick - yAxis', -1);
+      p.step(1 / 60, 'drive');
+      expect((p.input.boost, p.input.handbrake), (false, true));
+      src
+        ..send('0', 'l.joystick - yAxis', 0)
+        ..send('0', 'rt.rectangle.roundedtop', 0);
+      for (final (key, action) in [
+        ('a.circle', 'ctx1'),
+        ('r1.rectangle.roundedbottom', 'ctx2'),
+        ('x.circle', 'radio_toggle'),
+        ('y.circle', 'hud'),
+        ('l1.rectangle.roundedbottom', 'daynight'),
+        ('buttonOptions', 'passport'),
+        ('buttonMenu', 'phone'),
+      ]) {
+        actions.clear();
+        src.send('0', key, 1);
+        p.step(1 / 60, 'drive');
+        src.send('0', key, 0);
+        p.step(1 / 60, 'drive');
+        expect(actions, [action], reason: key);
+      }
+      actions.clear();
+      src.send('0', 'b.circle', 1);
       p.step(1 / 60, 'drive', hop: () => hops++);
       expect(hops, 1);
+      expect(actions, isEmpty);
+      src
+        ..send('0', 'b.circle', 0)
+        ..send('0', 'dpad - yAxis', 1);
+      p.step(1 / 60, 'drive', hop: () => hops++);
       expect(actions, ['view_next']);
+      src
+        ..send('0', 'dpad - yAxis', 0)
+        ..send('0', 'dpad - xAxis', 1);
+      p.step(1 / 60, 'drive');
+      expect(actions, ['view_next', 'radio_next']);
       // A disconnect drops everything held.
       src.disconnect('0');
       p.reset();
@@ -381,9 +443,68 @@ void main() {
       p.dispose();
     });
 
-    test('the button letter of an action for the HUD badges', () {
-      expect(padButtonFor(tuning, 'hop'), 'r1');
+    test('throttle (pedal) only while the controller is the active device and the service is on', () async {
+      final p = await drive();
+      p.step(1 / 60, 'drive'); // the first step blocks what is held at start
+      src.send('0', 'rt.rectangle.roundedtop', 1);
+      p.step(1 / 60, 'drive');
+      expect((p.input.pedal, p.input.throttle), (true, 1.0));
+      // A key on a real keyboard makes the keyboard the active device: auto cruise again.
+      p.keyboard.handle(
+        const KeyDownEvent(
+          physicalKey: PhysicalKeyboardKey.arrowLeft,
+          logicalKey: LogicalKeyboardKey.arrowLeft,
+          timeStamp: Duration.zero,
+        ),
+      );
+      src.send('0', 'rt.rectangle.roundedtop', 0);
+      p.step(1 / 60, 'drive');
+      expect(p.active.value, InputDevice.keyboard);
+      expect(p.input.pedal, isFalse);
+      // Touch as the active device (the game sets it on a pointer down).
+      p.active.value = InputDevice.touch;
+      p.step(1 / 60, 'drive');
+      expect(p.input.pedal, isFalse);
+      // `?bench`: the service is off, nothing from the controller.
+      svc.enabled = false;
+      p.active.value = InputDevice.gamepad;
+      p.step(1 / 60, 'drive');
+      expect(p.input.pedal, isFalse);
+      // The composed input carries the pedal of the controller.
+      final out = ControlInput();
+      composeInput(out, [ControlInput(), ControlInput(), ControlInput()..pedal = true]);
+      expect(out.pedal, isTrue);
+      p.dispose();
+    });
+
+    test('context buttons: ctx1 / ctx2 follow the visible order while the controller is active', () async {
+      final p = await drive();
+      var shop = true;
+      p.context
+        ..register(CtxKind.shop, () => shop ? () {} : null)
+        ..register(CtxKind.photo, () => () {});
+      p.step(1 / 60, 'drive');
+      expect(p.ctxShown.value, isEmpty); // not the active device yet
+      p.active.value = InputDevice.gamepad;
+      p.step(1 / 60, 'drive');
+      expect(p.ctxShown.value, [CtxKind.photo, CtxKind.shop]);
+      expect((p.ctxAction(CtxKind.photo), p.ctxAction(CtxKind.shop), p.ctxAction(CtxKind.car)), ('ctx1', 'ctx2', null));
+      shop = false;
+      p.step(1 / 60, 'drive');
+      expect(p.ctxShown.value, [CtxKind.photo]);
+      p.dispose();
+    });
+
+    test('the button letter of an action for the HUD badges (map v2)', () {
+      expect(padButtonFor(tuning, 'ctx1'), 'a');
+      expect(padButtonFor(tuning, 'hop'), 'b');
+      expect(padButtonFor(tuning, 'radio_toggle'), 'x');
+      expect(padButtonFor(tuning, 'hud'), 'y');
+      expect(padButtonFor(tuning, 'daynight'), 'l1');
+      expect(padButtonFor(tuning, 'ctx2'), 'r1');
       expect(padButtonFor(tuning, 'phone'), 'menu');
+      expect(padButtonFor(tuning, 'passport'), 'options');
+      expect(padButtonFor(tuning, 'boost'), isNull);
       expect(padButtonFor(tuning, 'nonsense'), isNull);
     });
   });
@@ -459,15 +580,24 @@ void main() {
     });
   });
 
-  test('radio d-pad left: the HUD cycle backwards', () {
+  test('radio on the d-pad: no off position, off → the last station, wraps round both ways', () {
     const ids = ['a', 'b', 'c'];
     var p = const RadioPrefs(on: false, station: 'b', volume: 1);
-    p = radioHudCycleBack(p, ids);
+    p = radioPadStep(p, ids, -1);
     expect((p.on, p.station), (true, 'b'));
-    p = radioHudCycleBack(p, ids);
+    p = radioPadStep(p, ids, -1);
     expect(p.station, 'a');
-    p = radioHudCycleBack(p, ids);
-    expect(p.on, isFalse);
+    p = radioPadStep(p, ids, -1);
+    expect((p.on, p.station), (true, 'c'));
+    p = radioPadStep(p, ids, 1);
+    expect((p.on, p.station), (true, 'a'));
+    p = radioPadStep(radioPadStep(p, ids, 1), ids, 1);
+    expect((p.on, p.station), (true, 'c'));
+    // An unknown stored station starts at the end the step points to.
+    expect(radioPadStep(p.copyWith(station: 'x'), ids, 1).station, 'a');
+    expect(radioPadStep(p.copyWith(station: 'x'), ids, -1).station, 'c');
+    // The HUD tap keeps its off position after the last station.
+    expect(radioHudCycle(p, ids).on, isFalse);
   });
 
   test('previous camera view: the cycle backwards', () {

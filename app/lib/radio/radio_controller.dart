@@ -57,9 +57,8 @@ class RadioController extends ChangeNotifier {
   TuningRadio get tuning => _t!;
 
   /// play / duck / pause now, or null when off.
-  RadioOutput? get output => prefs.on
-      ? radioOutput(_overlays, _phoneApp, hidden: _background || _interrupted, systemDuck: _systemDuck)
-      : null;
+  RadioOutput? get output =>
+      prefs.on ? radioOutput(_overlays, _phoneApp, hidden: _background || _interrupted, systemDuck: _systemDuck) : null;
 
   Future<File> _file() async => File('${(await _dir()).path}/radio.json');
 
@@ -98,10 +97,12 @@ class RadioController extends ChangeNotifier {
     // Debugging (spec "Ladění"): --dart-define=RADIO=<station id> plays it from the start, not saved.
     const debugStation = String.fromEnvironment('RADIO');
     if (ids.contains(debugStation)) prefs = prefs.copyWith(on: true, station: debugStation);
-    _life ??= AppLifecycleListener(onStateChange: (s) {
-      _background = s != AppLifecycleState.resumed && s != AppLifecycleState.inactive;
-      _apply();
-    });
+    _life ??= AppLifecycleListener(
+      onStateChange: (s) {
+        _background = s != AppLifecycleState.resumed && s != AppLifecycleState.inactive;
+        _apply();
+      },
+    );
     if (prefs.on && t.enabled) unawaited(_ensure());
     notifyListeners();
   }
@@ -244,8 +245,12 @@ class RadioController extends ChangeNotifier {
   /// HUD tap: off → on, next station, off after the last (spec "UI"); shows the toast.
   void cycle() => _set(radioHudCycle(prefs, ids), toast: true);
 
-  /// The same backwards (controller d-pad left, specs/radio.md "UI").
-  void cycleBack() => _set(radioHudCycleBack(prefs, ids), toast: true);
+  /// Controller d-pad right / left (specs/radio.md "UI"): the next / previous station without the
+  /// "off" position; shows the toast.
+  void padStep(int dir) => _set(radioPadStep(prefs, ids, dir), toast: true);
+
+  /// Controller X (specs/radio.md "UI"): on with the last station / off; shows the toast.
+  void padToggle() => _set(prefs.copyWith(on: !prefs.on), toast: true);
 
   /// The Radio app: tune [id] and play.
   void select(String id) => _set(prefs.copyWith(on: true, station: id));

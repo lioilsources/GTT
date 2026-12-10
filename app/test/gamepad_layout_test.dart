@@ -168,25 +168,29 @@ void main() {
       if (!has) return markTestSkipped('no NYC pack');
       final (g, phone) = await start(tester);
       src.connect('0', 'Pad');
-      src.send('0', 'a.circle', 1);
+      // v2: the left stick up boosts.
+      src.send('0', 'l.joystick - yAxis', 1);
       g.update(1 / 60);
       g.update(1 / 60);
       expect(g.drive.input.boost, isTrue);
       expect(g.pad.active.value, InputDevice.gamepad);
       src
-        ..send('0', 'a.circle', 0)
+        ..send('0', 'l.joystick - yAxis', 0)
         ..send('0', 'l.joystick - xAxis', -1);
       g.update(1 / 60);
       expect(g.drive.input.steer, -1);
       expect(g.drive.input.boost, isFalse);
-      // The phone opens with A held: closing it, A does not boost until released.
+      // The phone opens with the stick up: closing it, the stick does not boost until it returns.
       phone.open();
-      src.send('0', 'a.circle', 1);
+      src
+        ..send('0', 'l.joystick - xAxis', 0)
+        ..send('0', 'l.joystick - yAxis', 1);
       g.update(1 / 60);
       phone.close();
       g.update(1 / 60);
       g.update(1 / 60);
       expect(g.drive.input.boost, isFalse);
+      src.send('0', 'l.joystick - yAxis', 0);
       // The look straightens while an overlay is open.
       src.send('0', 'r.joystick - xAxis', 1);
       for (var i = 0; i < 30; i++) {

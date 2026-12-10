@@ -157,18 +157,19 @@ String serializeRadioPrefs(RadioPrefs p) =>
 
 /// The HUD tap (spec "UI"): off → on with the last station; playing → the next station; after the
 /// last one → off.
-/// The HUD cycle backwards (specs/radio.md "UI", controller d-pad left): off → the last station
-/// played, playing → the previous one, before the first → off (the next "on" starts at the end).
-RadioPrefs radioHudCycleBack(RadioPrefs p, List<String> ids) {
-  if (!p.on) return p.copyWith(on: true);
-  final i = ids.indexOf(p.station);
-  if (i <= 0) return p.copyWith(on: false, station: ids.isEmpty ? p.station : ids.last);
-  return p.copyWith(station: ids[i - 1]);
-}
-
 RadioPrefs radioHudCycle(RadioPrefs p, List<String> ids) {
   if (!p.on) return p.copyWith(on: true);
   final i = ids.indexOf(p.station);
   if (i < 0 || i + 1 >= ids.length) return p.copyWith(on: false, station: ids.isEmpty ? p.station : ids.first);
   return p.copyWith(station: ids[i + 1]);
+}
+
+/// The controller d-pad (specs/radio.md "UI", specs/gamepad.md v2): no "off" position. Off → on with
+/// the last station played; playing → the next ([dir] 1) or previous ([dir] −1) station, wrapping
+/// round at both ends.
+RadioPrefs radioPadStep(RadioPrefs p, List<String> ids, int dir) {
+  if (!p.on || ids.isEmpty) return p.copyWith(on: true);
+  final i = ids.indexOf(p.station);
+  if (i < 0) return p.copyWith(station: dir > 0 ? ids.first : ids.last);
+  return p.copyWith(station: ids[(i + dir) % ids.length]);
 }
