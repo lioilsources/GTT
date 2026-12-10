@@ -123,7 +123,18 @@ export class CarFleet {
 
   /** Forgets cars the player left behind once they are far away (cars.parked.forget_m). */
   update(): void {
-    // Pushed cars: copy the pose of awake bodies back (specs/cars.md).
+    this.syncPoses();
+    const c = this.drive.car, f = this.tuning.cars.parked.forgetM;
+    for (const p of [...this.parked]) {
+      if (p.chunk === null && (p.x - c.x) ** 2 + (p.y - c.y) ** 2 > f * f) this.removeParked(p);
+    }
+  }
+
+  /**
+   * Pushed cars: copy the pose of awake bodies back after every physics step (specs/cars.md), so the
+   * drawing never lags behind the collision body (plan 09 D4).
+   */
+  syncPoses(): void {
     for (const [p, b] of this.bodies) {
       if (!b.isAwake()) continue;
       const q = b.getPosition(), a = b.getAngle();
@@ -132,10 +143,6 @@ export class CarFleet {
       p.y = q.y;
       p.heading = a;
       this.version++;
-    }
-    const c = this.drive.car, f = this.tuning.cars.parked.forgetM;
-    for (const p of [...this.parked]) {
-      if (p.chunk === null && (p.x - c.x) ** 2 + (p.y - c.y) ** 2 > f * f) this.removeParked(p);
     }
   }
 

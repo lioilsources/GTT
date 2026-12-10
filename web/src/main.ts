@@ -767,6 +767,7 @@ async function main(): Promise<void> {
     weather.update(stepDt, dt);
     pt0 = profile.lap('hooks', pt0);
     drive.update(stepDt);
+    fleet.syncPoses();
     engineAudio.update(drive.stats.steps, gate.paused);
     {
       const st = drive.stats;
