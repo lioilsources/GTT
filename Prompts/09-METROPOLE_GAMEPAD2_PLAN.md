@@ -2,7 +2,7 @@
 
 **Stav:** inkrement po dogfoodingu ovladače (TestFlight 2026-12-09, Backbone na iPhonu). Doplňuje plán 08; kde se liší, platí tento (mapování z 08 kap. 4.1, rozhodnutí O2 a K5).
 **Datum:** 2026-12-10
-**Pro:** kódovací model (Opus, střední effort). **OVĚŘ** = ověř v kódu nebo měřením, než na tom postavíš kód. Kapitola 8 = rozhoduje Ol1n, do té doby platí default.
+**Pro:** kódovací model (Opus, střední effort). **OVĚŘ** = ověř v kódu nebo měřením, než na tom postavíš kód. Kapitola 8: K1, K3 a K5 potvrdil Ol1n 2026-12-10, u K2 a K4 platí default, dokud nerozhodne.
 
 ---
 
@@ -20,7 +20,7 @@
 
 | # | Rozhodnutí | Proč |
 |---|---|---|
-| P1 | **S ovladačem má hra plyn.** R2 je plyn, L2 brzda a pod `brake_min_mps` couvání. Bez plynu auto dojíždí (motor brzdí), samo se nerozjede. Dotyk a klávesnice mají dál automatické městské tempo. | Zadání Ol1na („jako GTA“). Mění O2 plánu 08 jen pro ovladač. |
+| P1 | **S ovladačem má hra plyn.** R2 je plyn, L2 brzda a pod `brake_min_mps` couvání. Bez plynu auto dojíždí (motor brzdí), samo se nerozjede. Dotyk a klávesnice mají dál automatické městské tempo. | Zadání Ol1na („jako GTA“), potvrzeno 2026-12-10 (K3). Mění O2 plánu 08 jen pro ovladač. |
 | P2 | Plyn je plynulý: chtěná rychlost je `cruise × R2` (po mrtvé zóně), boost ji zvedá na `top` jako dnes. | Spoušť je analogová; ve městě jde jet pomalu. |
 | P3 | **Levá páčka nese celé auto:** osa X řízení, nahoru boost, dolů ruční brzda. Osy Y mají vlastní práh `stick_y_on_pm` s hysterezí, aby je obyčejné zatáčení nespouštělo. | Otočka o 180° jedním palcem: nahoru, dolů a do strany. |
 | P4 | Boost na páčce znamená i plný plyn (hráč nemusí držet R2). | Jinak by boost bez R2 nic nedělal. |
@@ -28,7 +28,7 @@
 | P6 | Změna pravidel jízdy jde přes `specs/drive.md` (vyšší verze, nové vektory `vectors/drive.json`) a `specs/gamepad.md` v2 (`vectors/gamepad.json`). | Invarianty repa. |
 | P7 | Fáze J4 z plánu 08 (překryvy ovladačem) se dělá hned, jako fáze G3 níže. | D2. |
 
-## 3. Nové mapování (default, K1)
+## 3. Nové mapování (potvrzeno 2026-12-10, K1)
 
 | Prvek | Za jízdy |
 |---|---|
@@ -86,10 +86,10 @@ Vše z plánu 08 kap. 11 platí. Navíc: přehrání nových vektorů jízdy a o
 
 ## 8. Otevřené otázky pro Ol1na
 
-| # | Otázka | Default |
+| # | Otázka | Stav |
 |---|---|---|
-| K1 | Sedí tabulka v kap. 3 (A, B, X, L1, R1, ⋯)? | Ano. |
-| K2 | Plyn plynulý, nebo jen zapnuto / vypnuto? | Plynulý. |
-| K3 | Má auto s ovladačem bez plynu stát? | Ano (jako GTA). Dotyk jede sám dál. |
-| K4 | Jak moc má náraz brzdit? | Čelní do stejně těžkého auta zhruba polovina rychlosti. |
-| K5 | Došla tlačítka ≡ a ⋯ do aplikace? | Předpokládá se ano; jinak Pas a telefon přesunout. |
+| K1 | Sedí tabulka v kap. 3 (A, B, X, L1, R1, ⋯)? | **Potvrzeno 2026-12-10:** ano, beze změn. |
+| K2 | Plyn plynulý, nebo jen zapnuto / vypnuto? | Default: plynulý. |
+| K3 | Má auto s ovladačem bez plynu stát? | **Potvrzeno 2026-12-10:** ano, jako GTA. Dotyk a klávesnice jedou samy dál. |
+| K4 | Jak moc má náraz brzdit? | Default: čelní do stejně těžkého auta zhruba polovina rychlosti. |
+| K5 | Došla tlačítka ≡ a ⋯ do aplikace? | **Potvrzeno 2026-12-10:** ano, na iPhonu s Backbone obě do aplikace dojdou. ≡ zůstává telefon, ⋯ je Pas; záložní přesun HUD na dlouhý stisk R3 z plánu 08 není potřeba. |
