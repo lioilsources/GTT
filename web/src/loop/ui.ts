@@ -1,4 +1,5 @@
 import type { MessageKey } from '../gen/i18n';
+import { padRoot } from '../gamepad/focus';
 import { h } from '../minigames/dom';
 import { overlays } from '../pause';
 import type { LoopOutcome } from './logic';
@@ -32,6 +33,8 @@ export function mountLoopResult(
       h('button.mg-btn', { type: 'button', onclick: () => { close(); on.drive(); } }, t('loopDrive')),
       h('button.mg-btn.ghost', { type: 'button', onclick: () => { close(); on.feed(); } }, t('loopFeed'))),
   );
+  // Controller (specs/gamepad.md v2): no Close here, so B / Menu confirm the main button "Jet dál".
+  padRoot(sheet, 'result');
   parent.append(sheet);
   const release = overlays.open('result');
   const close = (): void => {
