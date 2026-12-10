@@ -5,7 +5,7 @@ Mobilní hra na výšku: volné ježdění po skutečných metropolích + minihr
 F (Flutter, story) a W (TypeScript + Babylon.js, GitHub Pages) nad jednou sdílenou vrstvou.
 Zadání: `Prompts/00-METROPOLE_PLAN.md`, `Prompts/01-METROPOLE_DUALSTACK_PLAN.md`, dodatky
 `Prompts/02-METROPOLE_TERRAIN_PLAN.md`, `03-METROPOLE_NATURE_PLAN.md`, `04-METROPOLE_FLOW_PLAN.md`, `05-METROPOLE_LAUNCH_PLAN.md`, `06-METROPOLE_LANDMARKS3D_PLAN.md`,
-`07-METROPOLE_COOP_PLAN.md`, `08-METROPOLE_GAMEPAD_PLAN.md` (při rozporu platí novější: 00 < 01 < … < 08; pod-plány
+`07-METROPOLE_COOP_PLAN.md`, `08-METROPOLE_GAMEPAD_PLAN.md`, `09-METROPOLE_GAMEPAD2_PLAN.md` (při rozporu platí novější: 00 < 01 < … < 09; pod-plány
 `plans/M5_TEREN_PRIRODA.md`, `plans/L_LAUNCH.md`, `plans/M8_SPOLU.md`);
 uzavřená rozhodnutí neotvírej. Stav: `docs/m0.md`, postup: `plans/PROGRESS.md`.
 
