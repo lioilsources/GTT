@@ -5,6 +5,7 @@ import 'car.dart';
 import 'cars_rules.dart';
 import 'drive_world.dart';
 import 'parked.dart';
+import 'ram.dart';
 
 /// Hook payloads for later features: police reads `stolen`, dialogues play the owner's quip.
 typedef CarEvent = ({String car, double x, double y});
@@ -20,6 +21,8 @@ class CarFleet {
     state = rules.start(CarsConfig.fromTuning(tuning.cars, {for (final e in specs.entries) e.key: e.value.price}));
     // Traffic drives round parked cars (specs/traffic.md step 8).
     drive.traffic?.parked = parked;
+    // A parked car the tank threw somewhere it cannot stay is forgotten (specs/ram.md "Mizení").
+    drive.ram.onParkedVanish = _remove;
   }
 
   final DriveWorld drive;
@@ -117,21 +120,23 @@ class CarFleet {
         angularDamping: t.angularDamping,
       ),
     );
-    body.createShape(
+    final shape = body.createShape(
       Polygon.box(hl, hw),
       ShapeDef(
         density: s.mass * t.massFactor / (4 * hl * hw),
-        filter: Filter(categoryBits: catParked, maskBits: catCar | catBuildings | catParked | catTraffic | catTram),
+        filter: Filter(categoryBits: catParked, maskBits: Ram.parkedMask),
         material: SurfaceMaterial(friction: d.carFriction, restitution: d.carRestitution),
       ),
     );
     _bodies[p] = body;
+    drive.ram.parked.add(RamParked(p, body, shape));
     parked.add(p);
     version++;
   }
 
   void _remove(ParkedCar p) {
     if (!parked.remove(p)) return;
+    drive.ram.parked.removeWhere((r) => identical(r.car, p));
     _bodies.remove(p)?.destroy();
     version++;
   }
@@ -144,7 +149,8 @@ class CarFleet {
   ParkedCar? candidate() {
     final t = tuning.cars;
     if (!_stopped(t.boardSpeedMps)) return null;
-    return boardCandidate(parked, drive.car.x, drive.car.y, t.boardDistanceM);
+    // Not while it flies or lands (specs/ram.md "Hraniční případy").
+    return boardCandidate(parked.where((p) => !p.ram.airborne), drive.car.x, drive.car.y, t.boardDistanceM);
   }
 
   ParkedCar? _seen;

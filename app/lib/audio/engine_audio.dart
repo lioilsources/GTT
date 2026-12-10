@@ -130,6 +130,7 @@ class EngineAudioFrame {
     required this.steps,
     required this.paused,
     required this.action,
+    this.impacts = const [],
   });
 
   final String carId, carClass;
@@ -141,6 +142,9 @@ class EngineAudioFrame {
   /// The world stands (specs/pause.md: an overlay, a minigame).
   final bool paused;
   final AudioAction action;
+
+  /// Tank impacts this frame, strength 0…1 (specs/audio.md "Rána").
+  final List<double> impacts;
 }
 
 /// One per app (device setting, keeps going across city switches).
@@ -259,6 +263,9 @@ class EngineAudioController extends ChangeNotifier {
       }
       _state = s;
       _synth?.set(rpm: s.rpm, load: s.load, shift: s.shift, squeal: s.squeal, rumble: s.rumble);
+      for (final a in f.impacts) {
+        _synth?.impact(a);
+      }
     }
     _apply();
     _fill();
