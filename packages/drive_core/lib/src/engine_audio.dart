@@ -532,7 +532,62 @@ class EngineSynth {
   }
 
   /// True when faded out: the caller may stop calling [render].
-  bool get silent => _tRun == 0 && _run < 1e-4;
+  bool get silent => _tRun == 0 && _run < 1e-4 && _hits.every((h) => h.t < 0);
+
+  // Impact voices (specs/audio.md "Rána", tank specs/ram.md): up to four at once.
+  final List<_Hit> _hits = List.generate(4, (_) => _Hit());
+  int _hitRng = 7;
+  double _hitLp = 0, _hitHp = 0, _hitPrev = 0;
+
+  /// A thump of strength [a] (0…1) now; it goes to the tyre branch (tyre volume and toggle).
+  void impact(double a) {
+    if (a <= 0) return;
+    var v = _hits.first;
+    for (final h in _hits) {
+      if (h.t < 0) {
+        v = h;
+        break;
+      }
+      if (h.t > v.t) v = h;
+    }
+    v
+      ..t = 0
+      ..a = a;
+  }
+
+  double _hitNoise() {
+    var x = _hitRng;
+    x = (x ^ (x << 13)) & 0xFFFFFFFF;
+    x ^= x >> 17;
+    x = (x ^ (x << 5)) & 0xFFFFFFFF;
+    _hitRng = x;
+    return x / 4294967296 * 2 - 1;
+  }
+
+  /// One sample of the impact voices.
+  double _impactSample(double sr) {
+    var out = 0.0;
+    var any = false;
+    for (final h in _hits) {
+      if (h.t < 0) continue;
+      any = true;
+      final t = h.t;
+      out += h.a * math.sin(_tau * 70 * t) * math.exp(-t / 0.09);
+      h.t += 1 / sr;
+      if (h.t >= 0.25) h.t = -1;
+    }
+    if (!any) return 0;
+    final n = _hitNoise();
+    _hitLp += (n - _hitLp) * (1 - math.exp(-_tau * 400 / sr));
+    final hp = n - _hitPrev + _hitHp * math.exp(-_tau * 2000 / sr);
+    _hitPrev = n;
+    _hitHp = hp;
+    for (final h in _hits) {
+      if (h.t < 0) continue;
+      out += h.a * (_hitLp * 3 * math.exp(-h.t / 0.06) + 0.3 * _hitHp * math.exp(-h.t / 0.02));
+    }
+    return out;
+  }
 
   void render(Float32List out, int n, [int offset = 0]) {
     final p = _profile, k = _k, sr = rate;
@@ -603,6 +658,7 @@ class EngineSynth {
         _rum2 += (_rum1 - _rum2) * c;
         tyres += _rum2 * _rum * 4;
       }
+      tyres += _impactSample(sr);
       final x = master * _run * (eng * _engineVol + tyres * _tyresVol);
       final y = x * (27 + x * x) / (27 + 9 * x * x);
       out[offset + i] = y > 1
@@ -612,4 +668,10 @@ class EngineSynth {
           : y;
     }
   }
+}
+
+/// One impact voice: time since its start (s, −1 = idle) and strength.
+class _Hit {
+  double t = -1;
+  double a = 0;
 }

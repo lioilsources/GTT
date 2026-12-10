@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:rules_core/rules_core.dart' show Prng;
 import 'package:world_engine/core.dart';
 
+import 'ram.dart' show RamState;
 import 'traffic/traffic.dart' show ParkedPose;
 
 /// A parked car at a curb (specs/cars.md "Zaparkovaná auta"). The fleet keeps the pose in sync with
@@ -15,7 +16,8 @@ class ParkedCar implements ParkedPose {
     required this.y,
     required this.heading,
     this.chunk,
-  });
+  }) : x0 = x,
+       y0 = y;
 
   final String carId;
 
@@ -30,6 +32,12 @@ class ParkedCar implements ParkedPose {
 
   /// Chunk key it was generated for; null for a car the player left behind (kept until forget_m).
   final int? chunk;
+
+  /// Where it was parked (the tank's draw id, specs/ram.md).
+  final double x0, y0;
+
+  /// Tank state (specs/ram.md): woken, flying, landed; the visual arc.
+  final RamState ram = RamState();
 
   @override
   String toString() => 'ParkedCar($carId, $owner, ${x.toStringAsFixed(1)}, ${y.toStringAsFixed(1)})';

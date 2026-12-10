@@ -8,7 +8,9 @@ import 'controls.dart';
 import 'flow.dart';
 import 'hop.dart';
 import 'nature.dart';
+import 'pedestrians.dart' show CarPose;
 import 'props.dart';
+import 'ram.dart';
 import 'slope.dart';
 import 'traffic/traffic.dart';
 import 'trams/trams.dart';
@@ -108,6 +110,12 @@ class DriveWorld {
     // (specs/flow.md "Náraz do pevné překážky"); only the car shape has pre-solve events on.
     world.preSolveCallback = _preSolve;
     zones = Zones(world, tuning);
+    ram = Ram(tuning)
+      ..inBuilding = _inBuilding
+      ..inWater = (x, y) {
+        final w = city.nature.isEmpty ? null : city.nature.waterAt(x, y);
+        return w != null && w.cls != WaterClass.WATER_SMALL;
+      };
     layers = LayerTracker(city.graph, tuning.layers);
     terrain = city.terrain;
     spawn(city.startX, city.startY, city.startHeading);
@@ -119,6 +127,8 @@ class DriveWorld {
       tr.tramCars = tm.items;
       tm.traffic = tr.cars;
     }
+    // A tram hit sounds like a launch (specs/ram.md 6, specs/audio.md "Rána").
+    tm?.onHit((_, impact) => ram.tramHit(impact));
   }
 
   final City city;
@@ -139,7 +149,14 @@ class DriveWorld {
   /// Trams on the track graph (specs/trams.md); null when `trams.enabled` is off or the city has
   /// no tracks.
   late final Trams? trams;
+
+  /// Tank (specs/ram.md): the player's car plows on, struck cars fly.
+  late final Ram ram;
   final input = ControlInput();
+  final Map<int, ChunkData> _chunks = {};
+
+  /// Tram contact normals (tram → car) of this step, filled by [_preSolve] (specs/ram.md 6).
+  final List<double> _tramN = [];
 
   /// Air-tank hop of the driven car (specs/hop.md); full on load and after switching cars.
   final hop = HopState();
@@ -253,6 +270,10 @@ class DriveWorld {
     final mine = a == s;
     if (!mine && b != s) return true;
     final other = mine ? b : a;
+    if (other.filter.categoryBits == catTram) {
+      _tramN.addAll(mine ? [-normal.x, -normal.y] : [normal.x, normal.y]);
+      return true;
+    }
     if (other.filter.categoryBits & (catBuildings | catZone) == 0) return true;
     // Box2D's normal points from A to B; n must point from the wall to the car.
     _contactN.addAll(mine ? [-normal.x, -normal.y] : [normal.x, normal.y]);
@@ -282,6 +303,7 @@ class DriveWorld {
     car.setLayer(_structureLayer(free: true));
     _zoneMask();
     flow.reset();
+    if (_spawned) ram.cancelKeep();
     wallContact = false;
     _bounceArmed = true;
     _freeT = 0;
@@ -467,7 +489,7 @@ class DriveWorld {
     terrain.addChunk(c);
     final body = world.createBody(BodyDef(type: BodyType.static));
     // Pushed parked cars and loose traffic cars stop at walls.
-    final filter = Filter(categoryBits: catBuildings, maskBits: catCar | catParked | catTraffic);
+    final filter = Filter(categoryBits: catBuildings, maskBits: catCar | catParked | catTraffic | catFlying);
     // Static contacts use flow.wall friction and restitution (specs/flow.md), not drive.building_*.
     final w = tuning.flow.wall;
     final material = SurfaceMaterial(friction: w.friction, restitution: w.restitution);
@@ -490,6 +512,7 @@ class DriveWorld {
       }
     }
     _colliders[key] = body;
+    _chunks[key] = c;
     props[key] = generateProps(city.graph, c.x, c.y, tuning);
     zones.add(c);
     // Off without nature_version: NatureMap.add ignores it.
@@ -499,6 +522,7 @@ class DriveWorld {
   void removeChunk(ChunkData c) {
     final key = City.chunkKey(c.x, c.y);
     _colliders.remove(key)?.destroy();
+    _chunks.remove(key);
     props.remove(key);
     zones.remove(c);
     terrain.removeChunk(c);
@@ -582,6 +606,8 @@ class DriveWorld {
     if (_tramsOn) trams?.preStep(step, car);
     t = _sw.elapsedMicroseconds;
     st.tramsUs += t - t2;
+    ram.pre(step, _trafficOn ? traffic : null, car, solid: traffic?.solid ?? true, airborne: flying);
+    _tramN.clear();
     final pv = car.velocity;
     _preVx = pv.x;
     _preVy = pv.y;
@@ -627,9 +653,11 @@ class DriveWorld {
     } else {
       // Order of specs/flow.md FL2 and specs/nature.md N1: walls, then trees, then water.
       _wallStep(step, rail);
+      _tramStep(step, flying);
       _treeStep(step);
       _waterStep();
     }
+    ram.keep(step, car, active: !flying && !sinking && !frozen && !water.sinking);
     _speedGuard();
     _rescueStep(step);
   }
@@ -641,7 +669,43 @@ class DriveWorld {
     final t2 = _sw.elapsedMicroseconds;
     st.trafficUs += t2 - t;
     if (_tramsOn) trams?.postStep(car, airborne: airborne);
-    st.tramsUs += _sw.elapsedMicroseconds - t2;
+    final t3 = _sw.elapsedMicroseconds;
+    st.tramsUs += t3 - t2;
+    ram.post(1 / _d.stepHz, _trafficOn ? traffic : null, car, solid: traffic?.solid ?? true, airborne: airborne);
+    st.trafficUs += _sw.elapsedMicroseconds - t3;
+  }
+
+  /// Slide along a tram (specs/ram.md 6): at any angle, keeping `ram.keep.heavy` of the speed.
+  void _tramStep(double step, bool flying) {
+    final tm = trams;
+    if (flying || tm == null || _tramN.isEmpty || !(traffic?.solid ?? true)) return;
+    if (!ram.tramSlide(step, car, _tramN, tm.items, _preVx, _preVy)) return;
+    final body = car.body, v = body.linearVelocity, s = v.length;
+    if (s > 1e-6) {
+      body.setTransform(body.position.clone(), Rot.fromAngle(easeHeading(body.angle, v.x / s, v.y / s, step)));
+    }
+    body.angularVelocity = body.angularVelocity * slideSpinKeep;
+  }
+
+  /// Is (x, y) inside the outline of a colliding building of a loaded chunk (specs/ram.md "Mizení").
+  bool _inBuilding(double x, double y) {
+    for (final c in _chunks.values) {
+      for (final b in c.buildings) {
+        if (!b.collide) continue;
+        final dx = x - b.cx, dy = y - b.cy;
+        if (dx * dx + dy * dy > b.radius * b.radius) continue;
+        var start = 0, inside = false;
+        for (final end in b.ringEnds) {
+          for (var i = start, j = end - 1; i < end; j = i++) {
+            final xi = b.xy[2 * i], yi = b.xy[2 * i + 1], xj = b.xy[2 * j], yj = b.xy[2 * j + 1];
+            if ((yi > y) != (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+          }
+          start = end;
+        }
+        if (inside) return true;
+      }
+    }
+    return false;
   }
 
   /// Bodies this world keeps (specs/diag.md v2): the car, a static body per loaded chunk, zone
@@ -819,6 +883,7 @@ class DriveWorld {
     final z = jump.z;
     car.body.setTransform(Vector2(x, y), Rot.fromAngle(heading));
     _hold();
+    ram.cancelKeep();
     car.wheelAngle = 0;
     layers.reset(
       x,
@@ -1014,4 +1079,26 @@ class DriveStats {
     steps = 0;
     totalUs = box2dUs = trafficUs = tramsUs = 0;
   }
+}
+
+/// Flying cars of the tank as cars pedestrians dodge (specs/pedestrians.md v3, specs/ram.md): traffic
+/// and parked cars in `fly`, with the pose and velocity of their bodies.
+List<CarPose> ramPedCars(DriveWorld d) {
+  final out = <CarPose>[];
+  final tr = d.traffic;
+  if (tr != null) {
+    for (final c in tr.cars) {
+      if (!c.ram.flying || c.layer != 0) continue;
+      final v = c.body.linearVelocity;
+      out.add(
+        CarPose(x: c.x, y: c.y, heading: c.heading, halfLength: c.halfLength, halfWidth: c.halfWidth, vx: v.x, vy: v.y),
+      );
+    }
+  }
+  for (final p in d.ram.parked) {
+    if (!p.ram.flying) continue;
+    final q = p.car, v = p.body.linearVelocity;
+    out.add(CarPose(x: q.x, y: q.y, heading: q.heading, halfLength: q.hl ?? 0, halfWidth: q.hw ?? 0, vx: v.x, vy: v.y));
+  }
+  return out;
 }

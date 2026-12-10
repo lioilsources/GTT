@@ -618,6 +618,22 @@ class Scene3D {
       m.box(x, y, z, h, hl * 0.86, hw * 0.92, 0.25, const ui.Color(Tokens.colorCarTyre), sunX: ux, sunY: uy, a: a);
     }
 
+    // A car of the tank in the air (specs/ram.md "Podívaná"): the same three boxes turned by the
+    // pitch and roll about the car's centre, lifted by the arc and so that it never sinks in.
+    void ramBox(double x, double y, double zg, double h, double hl, double hw, ui.Color body, RamState r) {
+      final a = (1 - r.fade).clamp(0.0, 1.0);
+      if (a <= 0) return;
+      const hz = 0.75;
+      final tm = turnMatrix(h, r.pitch, r.roll);
+      final low = tm[6].abs() * hl + tm[7].abs() * hw + tm[8].abs() * hz;
+      final cz = zg + r.z + math.max(hz, low);
+      m.turnedBox(x, y, cz, h, r.pitch, r.roll, 0, 0, -0.125, hl, hw, 0.375, body, sunX: ux, sunY: uy, a: a);
+      m.turnedBox(x, y, cz, h, r.pitch, r.roll, -hl * 0.08, 0, 0.5, hl * 0.5, hw * 0.82, 0.25,
+          const ui.Color(Tokens.colorCarCabin), sunX: ux, sunY: uy, a: a);
+      m.turnedBox(x, y, cz, h, r.pitch, r.roll, 0, 0, -0.625, hl * 0.86, hw * 0.92, 0.125,
+          const ui.Color(Tokens.colorTrafficUnderside), sunX: ux, sunY: uy, a: a);
+    }
+
     final tr = game.drive.traffic;
     if (tr != null) {
       const bodies = Tokens.colorTrafficBodies;
@@ -625,6 +641,11 @@ class Scene3D {
       for (final c in tr.cars) {
         if (!shown(c.layer) || !near(c.x, c.y)) continue;
         final z = _heightAt(c.x, c.y, c.layer);
+        if (c.ram.shows) {
+          final body = c.police ? Tokens.colorPoliceBody : bodies[c.colour % bodies.length];
+          ramBox(c.x, c.y, z, c.heading, c.halfLength, c.halfWidth, ui.Color(body), c.ram);
+          continue;
+        }
         if (c.police) {
           carBox(c.x, c.y, z, c.heading, c.halfLength, c.halfWidth, const ui.Color(Tokens.colorPoliceBody));
           final lc = ui.Color(blink == 0 ? Tokens.colorPoliceLightRed : Tokens.colorPoliceLightBlue);
@@ -640,6 +661,10 @@ class Scene3D {
       if (spec == null) continue;
       final lk = game.parkedLook?.call(p);
       final body = ui.Color(lk?.paint ?? paintArgb(spec));
+      if (p.ram.shows) {
+        ramBox(p.x, p.y, _heightAt(p.x, p.y, 0), p.heading, spec.lengthM / 2, spec.widthM / 2, body, p.ram);
+        continue;
+      }
       carBox(p.x, p.y, _heightAt(p.x, p.y, 0), p.heading, spec.lengthM / 2, spec.widthM / 2, body);
     }
     final trams = game.drive.trams;
@@ -661,6 +686,13 @@ class Scene3D {
               sunX: ux, sunY: uy, topLight: 0.8);
           m.box(c.x, c.y, z + 5.5, c.heading, hl * 0.9, hw * 0.8, 0.05, const ui.Color(Tokens.colorTramsDeckerRoof),
               sunX: ux, sunY: uy, topLight: 1);
+        } else if (c.tram.swayAge >= 0 && c.tram.sway(t.ram.tramSwayRad, t.ram.tramSwayS) != 0) {
+          // Sway after a hit (specs/ram.md 6): the body tilts about its long axis.
+          final roll = c.tram.sway(t.ram.tramSwayRad, t.ram.tramSwayS);
+          m.turnedBox(c.x, c.y, z + 0.3, c.heading, 0, roll, 0, 0, 1.3, hl, hw, 1.3, const ui.Color(Tokens.colorTramsBody),
+              sunX: ux, sunY: uy);
+          m.turnedBox(c.x, c.y, z + 0.3, c.heading, 0, roll, 0, 0, 1.7, hl * 0.97, hw * 1.01, 0.4,
+              const ui.Color(Tokens.colorTramsWindow), sunX: ux, sunY: uy, topLight: 0.8);
         } else {
           m.box(c.x, c.y, z + 0.3, c.heading, hl, hw, 2.6, const ui.Color(Tokens.colorTramsBody), sunX: ux, sunY: uy);
           m.box(c.x, c.y, z + 1.6, c.heading, hl * 0.97, hw * 1.01, 0.8, const ui.Color(Tokens.colorTramsWindow),
