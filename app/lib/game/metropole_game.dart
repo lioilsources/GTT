@@ -744,7 +744,7 @@ class MetropoleGame extends Game {
             forwardSpeed: c.forwardSpeed,
             accel: c.accel,
             power: c.spec.power * c.powerScale,
-            fullThrottle: input.boost || input.throttle > 0,
+            fullThrottle: fullThrottle(input, tuning.drive),
             rearSlip: c.rearSlip,
             braking: c.braking,
             surface: c.layer == 0 ? drive.surface.name : 'asphalt',

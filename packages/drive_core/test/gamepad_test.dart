@@ -6,12 +6,12 @@ import 'package:rules_core/rules_core.dart' show IllegalAction;
 import 'package:rules_core/vector_test_support.dart';
 import 'package:shared_gen/shared_gen.dart' show Tuning;
 
-/// Game controller (specs/gamepad.md v1); the same cases as the web module.
+/// Game controller (specs/gamepad.md v2); the same cases as the web module.
 final tuning = Tuning.fromYaml(File('../../content/tuning.yaml').readAsStringSync());
 
 void main() {
   test('vectors/gamepad.json', () {
-    expect(GamepadRules().specVersion, 1);
+    expect(GamepadRules().specVersion, 2);
     expect(checkVectors(GamepadRules()), isEmpty);
   });
 
