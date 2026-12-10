@@ -1,8 +1,9 @@
 # Provoz a semafory
 
-**version: 6** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
+**version: 7** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
 · plán: METROPOLE_PLAN 7.3, M1 bod 2 · parita F-016 (v3), v4 cizí auta Spolu F-087
-(`specs/coop.md` v2, C5), v5 hustota `density` (dogfooding 2026-12), v6 pojistka skoku těla
+(`specs/coop.md` v2, C5), v5 hustota `density` (dogfooding 2026-12), v6 pojistka skoku těla,
+v7 tank (`specs/ram.md`: probuzení před dotykem, odpal, let, řetěz, mizení; parita F-168)
 
 ## Účel
 
@@ -107,6 +108,13 @@ Bez kandidátů: otočka zpět po `e`, když z `n` po ní lze vyjet, jinak −1 
    + hl + phl` a `|ly| < need`: vpravo (`ly ≥ 0`) posun `ly − need` (doleva), vlevo `ly + need`.
    `shift` = posun s největší absolutní hodnotou; je-li větší než `swerve_max_m`, `shift = 0`
    (auto se neobjíždí a odsune ho těleso). Funkce `swerveShift` je čistá a testovaná v obou klientech.
+
+9. **Tank (v7, `specs/ram.md`):** auto před rychle jedoucím hráčem (nebo letícím autem) se
+   probudí ještě před dotykem (dynamické těleso, jede dál po pruhu), náraz od `ram.launch_min_mps`
+   ho odpálí (stav `fly`, kategorie `CAT_FLYING`, sráží se i s auty provozu), po dopadu stojí
+   `hit_stop_s` jako po nárazu a vrátí se do pruhu krokem 7, nebo zmizí (`stray`). Pod
+   `ram.launch_min_mps` platí kroky 6 a 7 beze změny. Událost „auto trefené hráčem“ chodí dál,
+   u letícího auta už ne.
 
 ## Hustota a vznik
 

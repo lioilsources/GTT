@@ -100,6 +100,7 @@ class Tuning {
         feed = TuningFeed._(r.sub('feed')),
         nav = TuningNav._(r.sub('nav')),
         traffic = TuningTraffic._(r.sub('traffic')),
+        ram = TuningRam._(r.sub('ram')),
         passport = TuningPassport._(r.sub('passport')),
         npc = TuningNpc._(r.sub('npc')),
         cars = TuningCars._(r.sub('cars')),
@@ -223,6 +224,10 @@ class Tuning {
   /// (unknown, motorway, trunk, primary, secondary, tertiary, residential, service).
   final TuningTraffic traffic;
 
+  /// Tank (specs/ram.md, plan 09 chapter 5): the player's car plows on, struck cars fly and come back.
+  /// Underside colour in design/tokens.json color.traffic.underside.
+  final TuningRam ram;
+
   /// Tourist passport (specs/passport.md). weights: points per stamp kind (landmark, district,
   /// minigame, photo); percent = floor(100 × points / all points).
   final TuningPassport passport;
@@ -340,6 +345,7 @@ class Tuning {
         'feed': feed.toJson(),
         'nav': nav.toJson(),
         'traffic': traffic.toJson(),
+        'ram': ram.toJson(),
         'passport': passport.toJson(),
         'npc': npc.toJson(),
         'cars': cars.toJson(),
@@ -5949,6 +5955,315 @@ class TuningTraffic {
         'light_radius_m': lightRadiusM,
         'light_draw_max': lightDrawMax,
       };
+}
+
+/// Tank (specs/ram.md, plan 09 chapter 5): the player's car plows on, struck cars fly and come back.
+/// Underside colour in design/tokens.json color.traffic.underside.
+class TuningRam {
+  TuningRam._(_R r)
+      : launchMinMps = r.d('launch_min_mps'),
+        wakeM = r.d('wake_m'),
+        wakeHoldS = r.d('wake_hold_s'),
+        massRatio = r.d('mass_ratio'),
+        keep = TuningRamKeep._(r.sub('keep')),
+        keepS = r.d('keep_s'),
+        launch = TuningRamLaunch._(r.sub('launch')),
+        classFactor = TuningRamClassFactor._(r.sub('class_factor')),
+        chainFactor = r.d('chain_factor'),
+        maxFlying = r.i('max_flying'),
+        flyLinearDamping = r.d('fly_linear_damping'),
+        flyRestitution = r.d('fly_restitution'),
+        flyMaxS = r.d('fly_max_s'),
+        settleMps = r.d('settle_mps'),
+        despawnM = r.d('despawn_m'),
+        vanishViewM = r.d('vanish_view_m'),
+        strayMaxS = r.d('stray_max_s'),
+        styles = TuningRamStyles._(r.sub('styles')),
+        shakeMinMps = r.d('shake_min_mps'),
+        gravityMps2 = r.d('gravity_mps2'),
+        ballHop = r.d('ball_hop'),
+        bounce = r.d('bounce'),
+        maxBounces = r.i('max_bounces'),
+        roofS = r.d('roof_s'),
+        flipBackS = r.d('flip_back_s'),
+        scalePerM = r.d('scale_per_m'),
+        shadowPerM = r.d('shadow_per_m'),
+        tramSwayRad = r.d('tram_sway_rad'),
+        tramSwayS = r.d('tram_sway_s'),
+        sound = TuningRamSound._(r.sub('sound'));
+
+  /// slower contact = today's pushing (specs/traffic.md step 7)
+  double launchMinMps;
+
+  /// cars this far ahead become loose before contact
+  double wakeM;
+
+  /// a woken car turns kinematic again this long after the wake condition ends
+  double wakeHoldS;
+
+  /// woken / flying car mass = this × the player's mass
+  double massRatio;
+
+  /// fraction of the player's speed kept after a hit
+  final TuningRamKeep keep;
+
+  /// the kept speed is enforced this long after a hit
+  double keepS;
+
+  final TuningRamLaunch launch;
+
+  final TuningRamClassFactor classFactor;
+
+  double chainFactor;
+
+  int maxFlying;
+
+  double flyLinearDamping;
+
+  double flyRestitution;
+
+  double flyMaxS;
+
+  double settleMps;
+
+  /// landed farther than this from its edge = vanishes
+  double despawnM;
+
+  /// a stray car vanishes once this far from the player
+  double vanishViewM;
+
+  /// or at the latest after this
+  double strayMaxS;
+
+  /// weights (integers, P0 draw)
+  final TuningRamStyles styles;
+
+  double shakeMinMps;
+
+  /// Visual arc (P2)
+  double gravityMps2;
+
+  /// a ball-style car barely leaves the ground
+  double ballHop;
+
+  double bounce;
+
+  int maxBounces;
+
+  double roofS;
+
+  double flipBackS;
+
+  /// top-down outline grows with height
+  double scalePerM;
+
+  /// top-down shadow offset per metre of height
+  double shadowPerM;
+
+  double tramSwayRad;
+
+  double tramSwayS;
+
+  final TuningRamSound sound;
+
+  Map<String, Object> toJson() => {
+        'launch_min_mps': launchMinMps,
+        'wake_m': wakeM,
+        'wake_hold_s': wakeHoldS,
+        'mass_ratio': massRatio,
+        'keep': keep.toJson(),
+        'keep_s': keepS,
+        'launch': launch.toJson(),
+        'class_factor': classFactor.toJson(),
+        'chain_factor': chainFactor,
+        'max_flying': maxFlying,
+        'fly_linear_damping': flyLinearDamping,
+        'fly_restitution': flyRestitution,
+        'fly_max_s': flyMaxS,
+        'settle_mps': settleMps,
+        'despawn_m': despawnM,
+        'vanish_view_m': vanishViewM,
+        'stray_max_s': strayMaxS,
+        'styles': styles.toJson(),
+        'shake_min_mps': shakeMinMps,
+        'gravity_mps2': gravityMps2,
+        'ball_hop': ballHop,
+        'bounce': bounce,
+        'max_bounces': maxBounces,
+        'roof_s': roofS,
+        'flip_back_s': flipBackS,
+        'scale_per_m': scalePerM,
+        'shadow_per_m': shadowPerM,
+        'tram_sway_rad': tramSwayRad,
+        'tram_sway_s': tramSwayS,
+        'sound': sound.toJson(),
+      };
+}
+
+/// fraction of the player's speed kept after a hit
+class TuningRamKeep {
+  TuningRamKeep._(_R r)
+      : light = r.d('light'),
+        heavy = r.d('heavy');
+
+  double light;
+
+  double heavy;
+
+  Map<String, Object> toJson() => {
+        'light': light,
+        'heavy': heavy,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'light' => light,
+        'heavy' => heavy,
+        _ => null,
+      };
+
+  static const keys = ['light', 'heavy'];
+}
+
+class TuningRamLaunch {
+  TuningRamLaunch._(_R r)
+      : speedFactor = r.d('speed_factor'),
+        sideBias = r.d('side_bias'),
+        spinRadS = r.d('spin_rad_s'),
+        hopMps = r.d('hop_mps');
+
+  /// struck car speed = player speed × this × class factor
+  double speedFactor;
+
+  /// share of the launch pushed sideways off the player's path
+  double sideBias;
+
+  /// at a 20 m/s hit on the car's edge
+  double spinRadS;
+
+  /// vertical speed of the visual arc at a 20 m/s hit
+  double hopMps;
+
+  Map<String, Object> toJson() => {
+        'speed_factor': speedFactor,
+        'side_bias': sideBias,
+        'spin_rad_s': spinRadS,
+        'hop_mps': hopMps,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'speed_factor' => speedFactor,
+        'side_bias' => sideBias,
+        'spin_rad_s' => spinRadS,
+        'hop_mps' => hopMps,
+        _ => null,
+      };
+
+  static const keys = ['speed_factor', 'side_bias', 'spin_rad_s', 'hop_mps'];
+}
+
+class TuningRamClassFactor {
+  TuningRamClassFactor._(_R r)
+      : car = r.d('car'),
+        parked = r.d('parked'),
+        police = r.d('police'),
+        bus = r.d('bus'),
+        tram = r.d('tram');
+
+  double car;
+
+  double parked;
+
+  double police;
+
+  double bus;
+
+  double tram;
+
+  Map<String, Object> toJson() => {
+        'car': car,
+        'parked': parked,
+        'police': police,
+        'bus': bus,
+        'tram': tram,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'car' => car,
+        'parked' => parked,
+        'police' => police,
+        'bus' => bus,
+        'tram' => tram,
+        _ => null,
+      };
+
+  static const keys = ['car', 'parked', 'police', 'bus', 'tram'];
+}
+
+/// weights (integers, P0 draw)
+class TuningRamStyles {
+  TuningRamStyles._(_R r)
+      : ball = r.i('ball'),
+        barrel = r.i('barrel'),
+        flip = r.i('flip');
+
+  int ball;
+
+  int barrel;
+
+  int flip;
+
+  Map<String, Object> toJson() => {
+        'ball': ball,
+        'barrel': barrel,
+        'flip': flip,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  int? operator [](String key) => switch (key) {
+        'ball' => ball,
+        'barrel' => barrel,
+        'flip' => flip,
+        _ => null,
+      };
+
+  static const keys = ['ball', 'barrel', 'flip'];
+}
+
+class TuningRamSound {
+  TuningRamSound._(_R r)
+      : gain = r.d('gain'),
+        fullMps = r.d('full_mps'),
+        chainGain = r.d('chain_gain'),
+        minGapS = r.d('min_gap_s');
+
+  double gain;
+
+  double fullMps;
+
+  double chainGain;
+
+  double minGapS;
+
+  Map<String, Object> toJson() => {
+        'gain': gain,
+        'full_mps': fullMps,
+        'chain_gain': chainGain,
+        'min_gap_s': minGapS,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'gain' => gain,
+        'full_mps' => fullMps,
+        'chain_gain' => chainGain,
+        'min_gap_s' => minGapS,
+        _ => null,
+      };
+
+  static const keys = ['gain', 'full_mps', 'chain_gain', 'min_gap_s'];
 }
 
 /// Tourist passport (specs/passport.md). weights: points per stamp kind (landmark, district,
