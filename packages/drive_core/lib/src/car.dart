@@ -247,7 +247,7 @@ class Car {
     } else if (pedal) {
       // v8: throttle up to the wanted speed, engine braking above it; off the throttle it coasts.
       if (pedalThr <= 0) {
-        accel = speedF > t.brakeMinMps ? -t.pedal.coastMps2 : 0;
+        accel = speedF > 0 ? -math.min(t.pedal.coastMps2, speedF / dt) : 0.0;
       } else if (speedF > wantSpeed + t.overspeedMps) {
         accel = -t.engineBrakeMps2;
       } else if (speedF < wantSpeed) {
