@@ -74,7 +74,8 @@ jednoho kroku. Pro auto jedoucí rovně stálou rychlostí se chodec krabice aut
 4. `walk`/`cross` posunou bod cesty (viz níž); `leap`/`stun`/`recover` ho drží.
 5. **Pojistka:** leží-li kruh chodce (poloměr `r`) v krabici některého auta, chodec se okamžitě
    posune kolmo ven přes nejbližší stranu krabice na vzdálenost `r + dodge_margin_m` a odsazení
-   se tomu přizpůsobí. Počítá se `clamps`; u auta jedoucího rovně musí zůstat 0 (test).
+   se tomu přizpůsobí (v3: opakuje se nejvýš 4× za krok, dokud chodec leží v některé krabici).
+   Počítá se `clamps`; u auta jedoucího rovně musí zůstat 0 (test).
 6. `bubble` klesá o `dt` k nule.
 
 ## Chůze, odbočování, přecházení (P2)

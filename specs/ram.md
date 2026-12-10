@@ -247,13 +247,13 @@ Metriky se počítají jen z polohy a rychlosti (žádné náhodné hodnoty).
 
 | scénář | start hráče (x, v) | auta | délka | metriky (akceptace) |
 |---|---|---|---|---|
-| `ram_car_20` | −190, 20 | stojící auto v (−150, −2) | 4 s | `keep_ratio` = nejmenší `|v|` hráče v 0,5 s od prvního kontaktu / `|v|` v kroku před ním (≥ 0,95); `clear_1s_m` = `|y_c + 2,5| − (hw_p + hw_c)` 1 s po kontaktu (> 0: mimo dráhu); `rest_m` = vzdálenost auta při konci letu od místa kontaktu (≥ 15) |
-| `ram_row_5` | −200, 20 | pět stojících aut v x = −160, −145, −130, −115, −100, y střídavě −2, −3 | 5 s | `keep_end_ratio` = `|v|` hráče v x = −60 / `|v|` před 1. kontaktem (≥ 0,85); `chain` = počet odpalů letícím autem (≥ 2); `flying_max` |
-| `ram_police_20` | −190, 20 | stojící hlídka v (−150, −2) | 4 s | `keep_ratio` (≥ 0,80); `moved_m` = posun hlídky do konce letu (≥ 3); `clear_1s_m` (> 0) |
+| `ram_car_20` | −190, 20 | stojící auto v (−150, −2) | 6 s | `keep_ratio` = nejmenší `|v|` hráče v 0,5 s od prvního kontaktu / `|v|` v kroku před ním (≥ 0,95); `clear_1s_m` = `|y_c + 2,5| − (hw_p + hw_c)` 1 s po kontaktu (> 0: mimo dráhu); `rest_m` = vzdálenost auta při konci letu (nebo na konci scénáře, letí-li ještě) od místa kontaktu (≥ 15) |
+| `ram_row_5` | −200, 20 | pět stojících aut v x = −160, −145, −130, −115, −100, y střídavě −2, −3 | 7 s | `keep_end_ratio` = `|v|` hráče v x = −60 / `|v|` před 1. kontaktem (≥ 0,85); `chain` = počet odpalů letícím autem (≥ 2); `flying_max` |
+| `ram_police_20` | −190, 20 | stojící hlídka v (−150, −2) | 6 s | `keep_ratio` (≥ 0,80); `moved_m` = posun hlídky na konci scénáře (≥ 3); `clear_1s_m` (> 0) |
 | `ram_tram` | (−175, −2), natočení 20°, 20 | stojící tramvaj (jeden vůz, `trams.cars_per_tram` článků) na rovné koleji y = 12 od x = −165 ve směru +x; hráč najede pod 20° do jejího boku | 6 s | `keep_ratio` (≥ 0,80); `passed` = 1, když hráč do 6 s projede za konec tramvaje; `tram_offset_m` = největší vzdálenost článku od koleje (= 0) |
 | `ram_tap_2` | −165, 2 (bez boostu, `throttle` 0,15) | stojící auto v (−150, −2) | 3 s | `launched` = 0; `flying_max` = 0; `pushed_m` = posun auta (odstrčení jako dnes, > 0) |
-| `ram_10s` | −200, 20 (boost 1 s, pak bez vstupu) | stojící auta v x = −160, −120 (y −2), −80 (y −3) a v protisměru (−140, 2,5, natočení π) | 11 s od 1. odpalu | `stray_10s` = počet odpalených aut, která 10 s po prvním odpalu nejsou zpátky v pruhu (kinematická, do 1 m od bodu pruhu) ani nezmizela (= 0); `in_building` = počet kroků, kdy střed letícího auta leží v budově (= 0) |
-| `ram_peds` | jako `ram_row_5` | jako `ram_row_5` + chodci (`pedestrians` z tuningu, aspoň 8 do 60 m od x = −130) | 5 s | `ped_hits` = počet kroků, kdy kruh chodce leží v obdélníku hráče nebo letícího auta (= 0); `ped_dodges` ≥ 1 |
+| `ram_10s` | −200, 20 (boost 1 s, pak bez vstupu) | stojící auta v x = −160, −120 (y −2), −80 (y −3) a v protisměru (−140, 2,5, natočení π) | do 10 s po posledním odpalu | `stray_10s` = počet odpalených aut, která 10 s po **vlastním** odpalu nejsou zpátky v pruhu (kinematická, do 1 m od bodu pruhu) ani nezmizela (= 0); `in_building` = počet kroků, kdy střed letícího auta leží v budově (= 0) |
+| `ram_peds` | jako `ram_row_5` | jako `ram_row_5` + chodci (`pedestrians` z tuningu, aspoň 8 do 60 m od x = −130) | 7 s | `ped_hits` = počet kroků, kdy kruh chodce leží v obdélníku hráče nebo letícího auta (= 0); `ped_dodges` ≥ 1 |
 | `ram_chase` | test policie | hledanost 1, honící hlídka proti hráči, 20 m/s | 12 s | `launched_police` ≥ 1; `wanted_up` = 1 (přestupek `crash` zvedl hledanost); `caught` = 1 (hráč pak stojí a dopadení proběhne jako dnes) |
 
 Hodnoty nahrává vedoucí klient (W); F musí projít akceptací ze sloupce a hodnotami v toleranci
@@ -268,6 +268,24 @@ strop `max_flying` (13. náraz se řeší jako dnes); kreslení: oblouk `barrel`
 `flip` na střeše a po `roof_s + flip_back_s` na kolech; vodu a budovu u mizení.
 Benchmark scéna `ram` (`specs/bench.md` v4).
 
+## Upřesnění v1 z klientů (F-168, F-169)
+
+- Délky scénářů: `ram_car_20` a `ram_police_20` 6 s (let končí až po `fly_max_s`), `ram_row_5`
+  a `ram_peds` 7 s (hráč z x = −200 nedojede do x = −60 za 5 s). `ram_10s` měří každé auto 10 s po
+  jeho vlastním odpalu (návrat trvá až 8,5 s: let 4 s, střecha 1,5 s, přehoupnutí 0,5 s,
+  `hit_stop_s` 2,5 s, a odpaly řetězem přicházejí až ~3 s po prvním).
+- Chodci (`specs/pedestrians.md` krok 5, pojistka): vytlačení z obdélníku auta se opakuje nejvýš
+  4× za krok, aby chodec vytlačený z letícího auta neskončil v obdélníku hráče.
+- Benchmark Tank: `flying_max` se jen vypisuje (ladicí log / konzole `[metro bench ram]`), schéma
+  výsledku se nemění. F tlačítko scény má popisek `benchStart` + `ram`.
+- Kreslení (P2): zaparkovaná auta létají ve fyzice, ale W je kreslí bez oblouku a přetočení
+  (statická síť); F zhoupnutí tramvaje kreslí jen ve 3D pohledech; W otřes kamery jen tam, kde běží
+  kód reliéfu (jako tvrdý dopad).
+- Ověření probuzení: test porovnává s kinematickým autem s `traffic.hit_margin_m = −0,8` (s běžnou
+  rezervou se auto při nárazu uvolní o krok dřív a srovnání by nic neměřilo).
+- Hodnoty scénářů nahrál W; F se liší u vzdáleností o 10–100 % (planck vs. forge2d), proto široké
+  tolerance. Akceptace ze sloupce platí v obou klientech beze změny.
+
 ## Hraniční případy
 
 - Hráč couvá do auta: `û` je směr rychlosti, ne natočení – couváním jde odpálit taky.
@@ -275,6 +293,10 @@ Benchmark scéna `ram` (`specs/bench.md` v4).
 - Auto na semaforu v koloně: probudí se jen auta před hráčem v jeho pásu; ostatní stojí kinematicky.
 - Letící auto dopadne na hráče: fyzika (je lehké), žádná událost.
 - Hráč stojí u letícího auta: odpal ani dorovnání nenastane (rychlost pod prahem).
+- **Hráč projíždí už letícím autem** (upřesnění v1 z klientů): začátek překryvu s letícím autem při
+  relativní rychlosti ≥ `launch_min_mps` nastaví `keepMps = |v₀| · keep.light` (`keep.heavy` pro
+  hlídku) a `keepT = keep_s` jako odpal, bez události a bez nového odpalu. Jinak pomalejší letící auto
+  na dráze hráče zbrzdí (F `ram_row_5` jen 11 m/s).
 - Přesun hráče (vyproštění, metro, teleport provozu) zruší `keepT`; letící auta dál dopadnou.
 - Zaparkované auto, do kterého hráč nastoupí (`specs/cars.md`), nesmí být `fly` ani `land`
   (nabídka Přesednout se ukáže až po dopadu).

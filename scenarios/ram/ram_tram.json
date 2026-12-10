@@ -13,15 +13,15 @@
   ],
   "expect": {
     "keep_ratio": {
-      "value": null,
-      "tol": 0.08
+      "value": 0.949,
+      "tol": 0.05
     },
     "passed": {
-      "value": null,
+      "value": 1,
       "tol": 0
     },
     "tram_offset_m": {
-      "value": null,
+      "value": 0,
       "tol": 0
     }
   }

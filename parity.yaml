@@ -1193,8 +1193,8 @@
   spec: specs/ram.md@1
   vectors: vectors/ram.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-168
   name: "Tank – fyzika: probuzení před dotykem, odpal, hráč drží rychlost, řetěz, let, návrat do pruhu a mizení, skluz po tramvaji, letící auta a chodci (plán 09 G4)"
@@ -1202,13 +1202,13 @@
   spec: specs/ram.md@1
   scenarios: scenarios/ram
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-169
   name: "Tank – podívaná: oblouk, sudy a salto, střecha, stín, pohledy shora i 3D, otřes, zvuk rány, zhoupnutí tramvaje, scéna Tank v benchmarku (plán 09 G4)"
   level: P2
   spec: specs/ram.md@1
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done

@@ -20,11 +20,11 @@
   ],
   "expect": {
     "stray_10s": {
-      "value": null,
+      "value": 0,
       "tol": 0
     },
     "in_building": {
-      "value": null,
+      "value": 0,
       "tol": 0
     }
   }
