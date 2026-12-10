@@ -1,7 +1,7 @@
 {
  "module": "drive",
- "specVersion": 7,
- "$comment": "specs/drive.md v6 \"Brána otočky a donutu\" (v7 changes no gate rule, cases unchanged) (quick 180 / J-turn and donut gate); one action per fixed drive step; recorded by web (metro vectors record --client web --module drive).",
+ "specVersion": 8,
+ "$comment": "specs/drive.md v6 \"Brána otočky a donutu\" (v7 and v8 change no gate rule, earlier cases unchanged; v8 adds cases for the controller: one-thumb U-turn, throttle from the trigger) (quick 180 / J-turn and donut gate); one action per fixed drive step; recorded by web (metro vectors record --client web --module drive).",
  "cases": [
   {
    "name": "left turn: press at speed with full left steer, half a turn done, held handbrake starts nothing more",
@@ -14771,6 +14771,746 @@
       "donuts": 2,
       "lap": 0,
       "laps": 0,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "v8 one-thumb U-turn from the left stick: sideways and down gives the handbrake and a 678 steer in the same step at city speed",
+   "config": {
+    "minSpeedCms": 1000,
+    "minSteerPm": 500,
+    "windowSteps": 30,
+    "maxSteps": 90,
+    "turnMrad": 3130,
+    "cooldownSteps": 60,
+    "donutMaxCms": 800,
+    "donutSteerPm": 800,
+    "lapMrad": 6283,
+    "throttleHold": false
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1400,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 0,
+      "dir": -1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": "start"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1300,
+      "rotMrad": 200,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 1,
+      "dir": -1,
+      "spin": 1,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1280,
+      "rotMrad": 400,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 2,
+      "dir": -1,
+      "spin": 2,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1260,
+      "rotMrad": 600,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 3,
+      "dir": -1,
+      "spin": 3,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1240,
+      "rotMrad": 800,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 4,
+      "dir": -1,
+      "spin": 4,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1220,
+      "rotMrad": 1000,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 5,
+      "dir": -1,
+      "spin": 5,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1200,
+      "rotMrad": 1200,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 6,
+      "dir": -1,
+      "spin": 6,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1180,
+      "rotMrad": 1400,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 7,
+      "dir": -1,
+      "spin": 7,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1160,
+      "rotMrad": 1600,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 8,
+      "dir": -1,
+      "spin": 8,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1140,
+      "rotMrad": 1800,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 9,
+      "dir": -1,
+      "spin": 9,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1120,
+      "rotMrad": 2000,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 10,
+      "dir": -1,
+      "spin": 10,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1100,
+      "rotMrad": 2200,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 11,
+      "dir": -1,
+      "spin": 11,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1080,
+      "rotMrad": 2400,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 12,
+      "dir": -1,
+      "spin": 12,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1060,
+      "rotMrad": 2600,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 13,
+      "dir": -1,
+      "spin": 13,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1040,
+      "rotMrad": 2800,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 14,
+      "dir": -1,
+      "spin": 14,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": 1020,
+      "rotMrad": 3000,
+      "hit": false
+     },
+     "state": {
+      "phase": "spin",
+      "hb": true,
+      "held": 15,
+      "dir": -1,
+      "spin": 15,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": 678,
+      "speedCms": -200,
+      "rotMrad": 3150,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 16,
+      "dir": 0,
+      "spin": 0,
+      "cool": 60,
+      "turns": 1,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": "turn"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "throttle": false,
+      "steerPm": 0,
+      "speedCms": -300,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 59,
+      "turns": 1,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "v8 controller throttle: a trigger at full (drive.pedal.full) holds an RWD donut like the throttle key; easing off ends it, pressing again alone starts nothing",
+   "config": {
+    "minSpeedCms": 1000,
+    "minSteerPm": 500,
+    "windowSteps": 30,
+    "maxSteps": 90,
+    "turnMrad": 3130,
+    "cooldownSteps": 60,
+    "donutMaxCms": 800,
+    "donutSteerPm": 800,
+    "lapMrad": 6283,
+    "throttleHold": true
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "throttle": false,
+      "steerPm": 0,
+      "speedCms": 0,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 0,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": false,
+      "steerPm": -1000,
+      "speedCms": 0,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 0,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": "donut"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": true,
+      "steerPm": -1000,
+      "speedCms": 120,
+      "rotMrad": 2000,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": true,
+      "held": 1,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "throttle": true,
+      "steerPm": -1000,
+      "speedCms": 120,
+      "rotMrad": 4000,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": false,
+      "held": 0,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 0,
+      "laps": 0,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "throttle": true,
+      "steerPm": -1000,
+      "speedCms": 120,
+      "rotMrad": 6400,
+      "hit": false
+     },
+     "state": {
+      "phase": "donut",
+      "hb": false,
+      "held": 0,
+      "dir": 1,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": "lap"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "throttle": false,
+      "steerPm": -1000,
+      "speedCms": 120,
+      "rotMrad": 7000,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": "donutEnd"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": false,
+      "throttle": true,
+      "steerPm": -1000,
+      "speedCms": 120,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": false,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
+      "last": ""
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "step",
+      "handbrake": true,
+      "throttle": true,
+      "steerPm": -795,
+      "speedCms": 100,
+      "rotMrad": 0,
+      "hit": false
+     },
+     "state": {
+      "phase": "drive",
+      "hb": true,
+      "held": 0,
+      "dir": 0,
+      "spin": 0,
+      "cool": 0,
+      "turns": 0,
+      "aborts": 0,
+      "donuts": 1,
+      "lap": 1,
+      "laps": 1,
       "last": ""
      }
     }

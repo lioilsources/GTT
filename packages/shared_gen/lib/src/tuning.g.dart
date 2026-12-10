@@ -1101,6 +1101,7 @@ class TuningDrive {
         engineBrakeMps2 = r.d('engine_brake_mps2'),
         overspeedMps = r.d('overspeed_mps'),
         cruiseHoldMps2 = r.d('cruise_hold_mps2'),
+        pedal = TuningDrivePedal._(r.sub('pedal')),
         dragLinear = r.d('drag_linear'),
         dragQuadratic = r.d('drag_quadratic'),
         handbrakeDecelMps2 = r.d('handbrake_decel_mps2'),
@@ -1169,6 +1170,9 @@ class TuningDrive {
 
   /// auto-cruise cancels the downhill slope pull up to this (specs/drive.md v2)
   double cruiseHoldMps2;
+
+  /// throttle from a game controller (specs/drive.md v8)
+  final TuningDrivePedal pedal;
 
   /// 1/s
   double dragLinear;
@@ -1239,6 +1243,7 @@ class TuningDrive {
         'engine_brake_mps2': engineBrakeMps2,
         'overspeed_mps': overspeedMps,
         'cruise_hold_mps2': cruiseHoldMps2,
+        'pedal': pedal.toJson(),
         'drag_linear': dragLinear,
         'drag_quadratic': dragQuadratic,
         'handbrake_decel_mps2': handbrakeDecelMps2,
@@ -1258,6 +1263,33 @@ class TuningDrive {
         'donut': donut.toJson(),
         'drivetrain': drivetrain.toJson(),
       };
+}
+
+/// throttle from a game controller (specs/drive.md v8)
+class TuningDrivePedal {
+  TuningDrivePedal._(_R r)
+      : coastMps2 = r.d('coast_mps2'),
+        full = r.d('full');
+
+  /// engine braking off the throttle above brake_min_mps
+  double coastMps2;
+
+  /// trigger at or above this counts as full throttle
+  double full;
+
+  Map<String, Object> toJson() => {
+        'coast_mps2': coastMps2,
+        'full': full,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'coast_mps2' => coastMps2,
+        'full' => full,
+        _ => null,
+      };
+
+  static const keys = ['coast_mps2', 'full'];
 }
 
 /// Quick 180 (J-turn) combo, specs/drive.md v4 step 3b: handbrake + steer at speed spins the car
@@ -13255,6 +13287,9 @@ class TuningGamepad {
         navRepeatFirstMs = r.i('nav_repeat_first_ms'),
         navRepeatMs = r.i('nav_repeat_ms'),
         disconnectGraceS = r.d('disconnect_grace_s'),
+        stickYOnPm = r.i('stick_y_on_pm'),
+        stickYOffPm = r.i('stick_y_off_pm'),
+        throttleHintS = r.d('throttle_hint_s'),
         look = TuningGamepadLook._(r.sub('look')),
         cursor = TuningGamepadCursor._(r.sub('cursor')),
         minigame = TuningGamepadMinigame._(r.sub('minigame')),
@@ -13269,7 +13304,7 @@ class TuningGamepad {
   /// L2 / R2 below this = 0
   int triggerDeadPm;
 
-  /// a button (R2 for boost) counts as pressed above this
+  /// a button counts as pressed above this (triggers are analog)
   int boostOnPm;
 
   /// ... and released below this (hysteresis)
@@ -13284,6 +13319,15 @@ class TuningGamepad {
 
   /// short Bluetooth drop-outs are ignored
   double disconnectGraceS;
+
+  /// left stick up / down while driving (boost / handbrake) above this (v2)
+  int stickYOnPm;
+
+  /// ... and released below this (hysteresis)
+  int stickYOffPm;
+
+  /// standing still without throttle this long shows throttleHintPad
+  double throttleHintS;
 
   final TuningGamepadLook look;
 
@@ -13305,6 +13349,9 @@ class TuningGamepad {
         'nav_repeat_first_ms': navRepeatFirstMs,
         'nav_repeat_ms': navRepeatMs,
         'disconnect_grace_s': disconnectGraceS,
+        'stick_y_on_pm': stickYOnPm,
+        'stick_y_off_pm': stickYOffPm,
+        'throttle_hint_s': throttleHintS,
         'look': look.toJson(),
         'cursor': cursor.toJson(),
         'minigame': minigame.toJson(),
@@ -13421,10 +13468,15 @@ class TuningGamepadMinigame {
 class TuningGamepadMap {
   TuningGamepadMap._(_R r)
       : drive = TuningGamepadMapDrive._(r.sub('drive')),
+        stick = TuningGamepadMapStick._(r.sub('stick')),
         overlay = TuningGamepadMapOverlay._(r.sub('overlay')),
         minigame = TuningGamepadMapMinigame._(r.sub('minigame'));
 
+  /// v2 (plan 09 ch. 3, confirmed 2026-12-10): one action per button, throttle on R2.
   final TuningGamepadMapDrive drive;
+
+  /// left stick Y while driving
+  final TuningGamepadMapStick stick;
 
   final TuningGamepadMapOverlay overlay;
 
@@ -13432,11 +13484,13 @@ class TuningGamepadMap {
 
   Map<String, Object> toJson() => {
         'drive': drive.toJson(),
+        'stick': stick.toJson(),
         'overlay': overlay.toJson(),
         'minigame': minigame.toJson(),
       };
 }
 
+/// v2 (plan 09 ch. 3, confirmed 2026-12-10): one action per button, throttle on R2.
 class TuningGamepadMapDrive {
   TuningGamepadMapDrive._(_R r)
       : a = r.s('a'),
@@ -13505,6 +13559,22 @@ class TuningGamepadMapDrive {
         'down': down,
         'left': left,
         'right': right,
+      };
+}
+
+/// left stick Y while driving
+class TuningGamepadMapStick {
+  TuningGamepadMapStick._(_R r)
+      : up = r.s('up'),
+        down = r.s('down');
+
+  String up;
+
+  String down;
+
+  Map<String, Object> toJson() => {
+        'up': up,
+        'down': down,
       };
 }
 

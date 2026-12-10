@@ -1,6 +1,6 @@
 # Jízda – model auta (M0)
 
-**version: 7** · P1 (±5 %) · scénáře `scenarios/drive/`, `scenarios/flow/`, `scenarios/nature/`, `scenarios/terrain/`
+**version: 8** · P1 (±5 %) · scénáře `scenarios/drive/`, `scenarios/flow/`, `scenarios/nature/`, `scenarios/terrain/`
 · brána otočky P0 (vektory `vectors/drive.json`, modul `drive`) · parita F-004, F-095, pohon F-097
 
 ## Účel
@@ -23,6 +23,22 @@ Charakter (cíl ladění; ověřuje `web/test/drivetrain.test.ts` a `packages/dr
   ruční brzda vyhodí záď slaběji a auto se samo srovná; donut je pomalejší a jen s ruční brzdou.
 - **AWD** je neutrální: síla se dělí mezi nápravy (`front_share`), obě ztrácejí přilnavost málo.
 - Bez plynu (automatické městské tempo) se pohony liší jen nepatrně (`cruise_use`).
+
+## Plyn z ovladače (v8)
+Vstup jízdy má pole `pedal` (bool). `pedal = false` (dotyk, klávesnice, autopilot, scénáře) = jízda
+přesně jako ve v7. `pedal = true` (aktivní zařízení je ovladač, `specs/gamepad.md` v2 „Plyn“) mění jen
+krok 2 a definici plného plynu, `throttle ∈ [0, 1]` je poloha plynu (R2 po mrtvé zóně, boost = 1):
+- Chtěná rychlost `want = boost ? top : cruise · throttle` (spoušť je plynulá, ve městě jde jet pomalu).
+- `throttle > 0` nebo boost a `v < want`: síla `power · throttle · (1 − (v/top)²)` ve směru nosu
+  (s boostem `throttle` = 1). Nad `want` + `overspeed_mps` brzdí `engine_brake_mps2`, v pásmu
+  `want … want + overspeed` nic.
+- Bez plynu (`throttle = 0`, bez boostu): **auto dojíždí** – motor brzdí `drive.pedal.coast_mps2`
+  při podélné rychlosti > `brake_min_mps`, pod ní nic; samo se nerozjede. Držení tempa z kopce
+  (krok 2, v2) s `pedal` neplatí.
+- Brzda a couvání beze změny (L2 ze stání couvá), ruční brzda beze změny.
+- **Plný plyn** (kroky 2b, 3c, 5b, brána, zvuk) = boost nebo `throttle ≥ drive.pedal.full`.
+- Zvuk motoru (`specs/audio.md`) bere `throttlePm` jako dosud (plný plyn = 1000, jinak ze zrychlení
+  motoru): bez plynu je zrychlení ≤ 0, takže motor klesne na volnoběh.
 
 ## Stav
 2D tuhé těleso (Box2D v3 ve F, planck.js ve W): poloha, natočení, rychlost, úhlová rychlost;
@@ -203,6 +219,10 @@ Seznam vlastních aut i aut na prodej ukáže u každého auta štítek pohonu (
 seznam řadí třída a pohon s třídou souvisí, filtr by na telefonu jen ubral místo. Ekonomika se nemění.
 
 ## Změny verzí
+- v8 (plán 09, dogfooding s ovladačem 2026-12-09, „plyn a brzda jako v GTA“): oddíl „Plyn z
+  ovladače“ – vstup `pedal`, `drive.pedal` (`coast_mps2`, `full`). Bez ovladače se jízda nemění:
+  scénáře beze změny, vektory brány beze změny (pravidla brány se nemění), přidané případy brány pro
+  plný plyn z ovladače.
 - v7 (výkon na slabém zařízení 2026-12, iPad 6. gen. „dost se seká“, iPhone 12 mini 199 m/s): krok 7
   pojistka rychlosti `drive.max_body_mps`, oddíl „Snímek a pevný krok“ s `drive.max_frame_dt_s`
   (W měl ořez 0,1 s natvrdo v `main.ts`, F neměl žádný). Jízda v mezích se nemění, scénáře ani

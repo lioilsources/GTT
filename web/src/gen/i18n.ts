@@ -1470,6 +1470,13 @@ export type MessageKey =
   | "gamepadAct_radio_prev"
   | "gamepadAct_phone"
   | "gamepadAct_hud"
+  | "throttleHintPad"
+  | "gamepadBtn_ls_up"
+  | "gamepadBtn_ls_down"
+  | "gamepadAct_throttle"
+  | "gamepadAct_radio_toggle"
+  | "gamepadAct_daynight"
+  | "gamepadAct_passport"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -2897,15 +2904,15 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     pipaDraw: "Čas vypršel, nikdo nepřeřízl",
     gamepadTitle: "Ovladač",
     gamepadNone: "Ovladač není připojený",
-    gamepadConnected: "Ovladač připojen · ≡ telefon · ⋯ HUD",
+    gamepadConnected: "Ovladač připojen · ≡ telefon · ⋯ Pas · R2 plyn",
     gamepadDisconnected: "Ovladač odpojen",
     gamepadRotate: "S ovladačem otočit na šířku",
     gamepadInvertY: "Obrátit osu Y pohledu",
     gamepadRotateHint: "S ovladačem otoč telefon na šířku",
     gamepadAudioHint: "Zvuk zapneš klepnutím na obrazovku",
     gamepadControls: "Ovládání za jízdy",
-    boostHintPad: "Drž A nebo R2 = rychleji",
-    uturnHintPad: "Otočka: páčka do strany + L1",
+    boostHintPad: "Levá páčka nahoru = rychleji",
+    uturnHintPad: "Otočka: levá páčka do strany a dolů",
     gamepadBtn_a: "A",
     gamepadBtn_b: "B",
     gamepadBtn_x: "X",
@@ -2926,8 +2933,8 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     gamepadBtn_rs: "Pravá páčka",
     gamepadAct_steer: "Řízení",
     gamepadAct_look: "Rozhlížení",
-    gamepadAct_boost: "Rychleji",
-    gamepadAct_brake: "Brzda",
+    gamepadAct_boost: "Rychleji (boost)",
+    gamepadAct_brake: "Brzda, ze stání couvání",
     gamepadAct_handbrake: "Ruční brzda",
     gamepadAct_horn: "Klakson (Spolu)",
     gamepadAct_look_back: "Pohled dozadu",
@@ -2940,6 +2947,13 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     gamepadAct_radio_prev: "Předchozí stanice rádia",
     gamepadAct_phone: "Telefon (pauza)",
     gamepadAct_hud: "Skrýt / ukázat HUD",
+    throttleHintPad: "Plyn je na R2",
+    gamepadBtn_ls_up: "Levá páčka ↑",
+    gamepadBtn_ls_down: "Levá páčka ↓",
+    gamepadAct_throttle: "Plyn",
+    gamepadAct_radio_toggle: "Rádio zapnout / vypnout",
+    gamepadAct_daynight: "Den / noc",
+    gamepadAct_passport: "Pas",
   },
   "en": {
     appTitle: "Metropole",
@@ -4365,15 +4379,15 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     pipaDraw: "Time's up, no cut",
     gamepadTitle: "Controller",
     gamepadNone: "No controller connected",
-    gamepadConnected: "Controller connected · ≡ phone · ⋯ HUD",
+    gamepadConnected: "Controller connected · ≡ phone · ⋯ passport · R2 throttle",
     gamepadDisconnected: "Controller disconnected",
     gamepadRotate: "Rotate to landscape with a controller",
     gamepadInvertY: "Invert look Y axis",
     gamepadRotateHint: "Turn your phone sideways to play with the controller",
     gamepadAudioHint: "Tap the screen to turn the sound on",
     gamepadControls: "Driving controls",
-    boostHintPad: "Hold A or R2 = faster",
-    uturnHintPad: "U-turn: stick to the side + L1",
+    boostHintPad: "Left stick up = faster",
+    uturnHintPad: "U-turn: left stick sideways and down",
     gamepadBtn_a: "A",
     gamepadBtn_b: "B",
     gamepadBtn_x: "X",
@@ -4394,8 +4408,8 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     gamepadBtn_rs: "Right stick",
     gamepadAct_steer: "Steering",
     gamepadAct_look: "Look around",
-    gamepadAct_boost: "Faster",
-    gamepadAct_brake: "Brake",
+    gamepadAct_boost: "Faster (boost)",
+    gamepadAct_brake: "Brake, reverse from standstill",
     gamepadAct_handbrake: "Handbrake",
     gamepadAct_horn: "Horn (Together)",
     gamepadAct_look_back: "Look back",
@@ -4408,6 +4422,13 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     gamepadAct_radio_prev: "Previous radio station",
     gamepadAct_phone: "Phone (pause)",
     gamepadAct_hud: "Hide / show HUD",
+    throttleHintPad: "Throttle is on R2",
+    gamepadBtn_ls_up: "Left stick ↑",
+    gamepadBtn_ls_down: "Left stick ↓",
+    gamepadAct_throttle: "Throttle",
+    gamepadAct_radio_toggle: "Radio on / off",
+    gamepadAct_daynight: "Day / night",
+    gamepadAct_passport: "Passport",
   },
 };
 
