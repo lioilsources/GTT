@@ -137,6 +137,14 @@ slyšet jako krátké ubrání plynu). `R = rpm / maxRpm`. Šum je xorshift32 se
 - **Výstup**: `master · (motor · hlasitost motoru + (kvílení + dunění) · hlasitost pneumatik)`,
   měkké omezení `x · (27 + x²) / (27 + 9x²)` a ořez na ±1 (nikdy nepřebudí).
 
+- **Rána** (P2, tank `specs/ram.md` v1; pravidla modulu `audio` beze změny): jednorázový zvuk při odpalu auta nebo nárazu do tramvaje
+  se silou `a = ram.sound.gain · min(1, rychlost / ram.sound.full_mps)` (× `ram.sound.chain_gain`
+  u řetězu). Směs po dobu 0,25 s: dunivý sinus 70 Hz s obálkou `e^(−t/0,09)`, šum přes dolní
+  propust 400 Hz s obálkou `e^(−t/0,06)` a plechové cvaknutí (šum přes horní propust 2 kHz,
+  `e^(−t/0,02)`, × 0,3). Šum je xorshift32 se seedem 7. Jde do větve pneumatik (× hlasitost
+  pneumatik, vypne se přepínačem Pneumatiky), nejvýš jedna rána za `ram.sound.min_gap_s`, a při
+  pauze nehraje. Bez nahrávek (plán 09 K9).
+
 ## Ve hře (P1)
 
 - **Kdy hraje** (čistá funkce `engineOutput(paused, hidden, talking) → play | duck | pause`):
