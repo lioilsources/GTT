@@ -469,7 +469,7 @@ items:
   - {id: M12-G4A, milestone: M12, name: "akceptace G4: scénáře 5.5 ve W i F, rozpočet snímku v hromadné srážce, snímky a video pro Ol1na; doladění K10", size: S, status: "čeká na Ol1na", started: 2026-12-10T21:45, done: 2026-12-10T21:50, evidence: "scénáře kap. 5.5 projdou ve W i F (hodnoty nahrál W, upřesnění v specs/ram.md); W bench Tank 60 fps; snímky a video pro Ol1na mimo repo; doladit K10 (síla odpalu, podíl stylů) po zahrání; autobus ve hře není"}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 3343, passing: 3343, measured: 2026-12-10T20:50}   # metro progress --tests
+  tests: {total: 3408, passing: 3408, measured: 2026-12-10T21:51}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}
