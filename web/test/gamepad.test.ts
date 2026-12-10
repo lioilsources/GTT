@@ -550,9 +550,9 @@ describe('headless drive with a fake controller: throttle on R2 (specs/drive.md 
     d.run(1, fakePad());
     expect(d.speed()).toBeLessThan(v0);
     expect(d.sound().throttlePm).toBe(0);
-    // Engine braking stops at brake_min_mps, then only the drag slows it (specs/drive.md v8).
+    // Engine braking brings it to a stop without reversing (specs/drive.md v8).
     d.run(20, fakePad());
-    expect(Math.abs(d.speed())).toBeLessThanOrEqual(T.brakeMinMps);
+    expect(Math.abs(d.speed())).toBeLessThan(T.stopSpeedMps);
     expect(d.sound().throttlePm).toBe(0);
   });
   it('with touch or keyboard (no pedal) it drives by itself to cruise as before', () => {
