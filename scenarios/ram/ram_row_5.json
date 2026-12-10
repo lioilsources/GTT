@@ -1,0 +1,28 @@
+{
+  "module": "ram",
+  "name": "ram_row_5",
+  "car": "sedan_regent",
+  "inputs": [
+    {
+      "t": 0,
+      "throttle": 0,
+      "steer": 0,
+      "brake": 0,
+      "boost": 1
+    }
+  ],
+  "expect": {
+    "keep_end_ratio": {
+      "value": null,
+      "tol": 0.08
+    },
+    "chain": {
+      "value": null,
+      "tol": 0.5
+    },
+    "flying_max": {
+      "value": null,
+      "tol": 0.5
+    }
+  }
+}

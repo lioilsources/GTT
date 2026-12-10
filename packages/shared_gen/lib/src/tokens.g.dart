@@ -392,6 +392,7 @@ abstract final class Tokens {
   static const int colorTrafficLightRed = 0xFFFF3B30;
   static const int colorTrafficLightAmber = 0xFFFFB020;
   static const int colorTrafficLightGreen = 0xFF34D058;
+  static const int colorTrafficUnderside = 0xFF1B1C20;
   static const int colorPassportCard = 0xFFF6EFE0;
   static const int colorPassportCardEdge = 0xFFD9CBB0;
   static const int colorPassportInk = 0xFF2B2A33;
