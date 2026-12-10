@@ -14,6 +14,7 @@ import type { Trams } from '../trams/trams';
 import { baseHeight, Tris, Z } from './geometry';
 import { rgba, type Rgba } from './palette';
 import { setCount, setShadowColour } from './shadow';
+import { tramSway } from '../drive/ramState';
 
 /** Whether [cityId] draws its trams as double-deckers (`trams.double_decker`, specs/trams.md v4). */
 export function tramDecker(tuning: Tuning, cityId: string): boolean {
@@ -38,6 +39,7 @@ export class TramView {
   private readonly winDay: Rgba;
   private readonly winNight: Rgba;
   private readonly m = Matrix.Identity();
+  private readonly tmp = Matrix.Identity();
   private night = false;
   private nightDirty = true;
 
@@ -140,8 +142,16 @@ export class TramView {
     for (const c of this.trams.items) {
       if (c.layer < 0 !== inTunnel || n >= max) continue;
       const h = baseHeight(this.terrain, c.x, c.y, c.layer, lift) + Z.car;
-      // Babylon rotates about +Y clockwise seen from above; world headings are CCW.
-      Matrix.RotationYToRef(-c.heading, this.m);
+      // Babylon rotates about +Y clockwise seen from above; world headings are CCW. A hit sways
+      // the whole tram about its long axis (specs/ram.md 6).
+      const sway = tramSway(c.tram.swayT, this.tuning.ram);
+      if (sway !== 0) {
+        Matrix.RotationXToRef(sway, this.m);
+        Matrix.RotationYToRef(-c.heading, this.tmp);
+        this.m.multiplyToRef(this.tmp, this.m);
+      } else {
+        Matrix.RotationYToRef(-c.heading, this.m);
+      }
       this.m.setTranslationFromFloats(c.x, h, c.y);
       this.m.copyToArray(this.carM, 16 * n);
       n++;

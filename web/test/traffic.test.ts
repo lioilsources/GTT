@@ -215,6 +215,11 @@ describe.skipIf(!existsSync(pack))('traffic in the NYC pack', () => {
       for (const c of tr.cars) {
         const a = c.dir > 0 ? tr.signals.approachTo[c.edge.index]! : tr.signals.approachFrom[c.edge.index]!;
         const prev = last.get(c.id);
+        // A car the tank flung (specs/ram.md) comes back by projection, wherever it landed.
+        if (c.ram.launchTick >= 0 || c.loose) {
+          last.delete(c.id);
+          continue;
+        }
         if (a >= 0 && prev && prev.edge === c.edge.index && tr.light(a) === LIGHT_RED) {
           const extra = c.dir > 0 ? tr.signals.extraTo[c.edge.index]! : tr.signals.extraFrom[c.edge.index]!;
           const line = c.edge.length + extra - tr.signals.approaches[a]!.stopM - c.halfLength;
@@ -264,7 +269,8 @@ describe.skipIf(!existsSync(pack))('traffic in the NYC pack', () => {
       if (target.speed === 0) stopped = true;
     }
     expect(stopped).toBe(true);
-    expect(target.hitTimer).toBeGreaterThan(0);
+    // At boost speed the tank flings it (specs/ram.md); it stands hit_stop_s only after landing.
+    expect(target.hitTimer > 0 || target.ram.airborne).toBe(true);
   });
 
   it('the player pushes a car it touches; it settles back into its lane (step 7)', () => {

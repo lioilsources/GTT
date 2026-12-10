@@ -48,6 +48,7 @@ import { BotaoRules } from '../minigames/botao/rules';
 import { MahjongRules } from '../minigames/mahjong/rules';
 import { XiangqiRules } from '../minigames/xiangqi/rules';
 import { RouteRules } from '../drive/gps';
+import { drawStyle, ramSeed } from '../drive/ramState';
 import { FeedRules } from '../phone/feed';
 import { PassportRules } from '../passport/rules';
 import { DialogueRules } from '../dialogue/rules';
@@ -178,6 +179,11 @@ export const replayers: Record<string, Replayer> = {
   ...Object.fromEntries(Object.entries(rulesModules).map(([k, make]) => [k, rulesReplayer(make)])),
   // Spolu (specs/coop.md): queries, not a rules module.
   coop: (c) => coopReplayer(c),
+  // Tank style draw (specs/ram.md): one draw per action {id, tick}.
+  ram: (c) => {
+    const w = (c.config as { weights: [number, number, number] }).weights;
+    return c.steps.map(({ action }) => ({ ...drawStyle(ramSeed(action['id'] as number, action['tick'] as number), w) }));
+  },
   prng: (c) => {
     const r = new Prng(c.seed);
     return c.steps.map(({ action }) => {
