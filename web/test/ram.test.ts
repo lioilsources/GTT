@@ -244,8 +244,8 @@ async function run(name: string): Promise<Record<string, number>> {
     start(d, -190, -2.5, 0, 20);
     const ct = new Contact([c]);
     let clear = NaN, rest = NaN;
-    // 4 s, longer while the car still flies (rest_m is read when its flight ends).
-    for (let i = 0; i < 10 / dt && (i < 4 / dt || Number.isNaN(rest)); i++) {
+    // 6 s (shared with the F test; rest_m when the flight ends, else at the end).
+    for (let i = 0; i < 6 / dt; i++) {
       input(d, sc.inputs);
       ct.pre(d);
       d.update(dt);
@@ -253,10 +253,11 @@ async function run(name: string): Promise<Record<string, number>> {
       if (ct.at >= 0 && Number.isNaN(clear) && d.time >= ct.at + 1 - 1e-9) clear = Math.abs(c.y + 2.5) - (d.car.halfWidth + c.halfWidth);
       if (c.ram.launchTick >= 0 && Number.isNaN(rest) && c.ram.mode !== RAM_FLY) rest = Math.hypot(c.x - c.ram.launchX, c.y - c.ram.launchY);
     }
+    if (Number.isNaN(rest)) rest = Math.hypot(c.x - c.ram.launchX, c.y - c.ram.launchY);
     m['keep_ratio'] = round(ct.minAfter / ct.before);
     m['clear_1s_m'] = round(clear);
     if (name === 'ram_car_20') m['rest_m'] = round(rest);
-    else m['moved_m'] = round(Number.isNaN(rest) ? Math.hypot(c.x - c0.x, c.y - c0.y) : Math.hypot(c.x - c0.x, c.y - c0.y));
+    else m['moved_m'] = round(Math.hypot(c.x - c0.x, c.y - c0.y));
   } else if (name === 'ram_row_5') {
     Object.assign(m, (await row5(sc, false)).m);
   } else if (name === 'ram_tram') {

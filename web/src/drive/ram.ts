@@ -300,7 +300,17 @@ export class Ram {
       const touch = same && obbOverlap(player.x, player.y, pc, ps, phl, phw, c.x, c.y, Math.cos(c.heading), Math.sin(c.heading), c.halfLength, c.halfWidth, margin);
       const start = touch && !s.touching;
       s.touching = touch;
-      if (!start || s.airborne || flying >= r.maxFlying) continue;
+      if (!start) continue;
+      if (s.airborne) {
+        // Through an already flying car: the player keeps its speed, no hit event, no relaunch.
+        const fv = Math.hypot(this.v0x - s.preVx, this.v0y - s.preVy);
+        if (fv >= r.launchMinMps) {
+          const v0 = Math.hypot(this.v0x, this.v0y);
+          keep = Math.min(keep, v0 * (classOf(g) === 'police' ? r.keep.heavy : r.keep.light));
+        }
+        continue;
+      }
+      if (flying >= r.maxFlying) continue;
       let cvx: number, cvy: number;
       if (g.t && !g.t.loose) {
         cvx = Math.cos(g.t.heading) * g.t.speed;
