@@ -4,6 +4,7 @@ import 'package:shared_gen/shared_gen.dart';
 import '../l10n/app_localizations.dart';
 import 'fast_travel.dart';
 import '../gamepad/pad_drive.dart' show CtxKind;
+import '../gamepad/pad_overlay.dart';
 import '../gamepad/pad_ui.dart' show PadCtxBadge;
 
 /// Fast travel HUD over the world (specs/travel.md): the "Metro" context button, the "station
@@ -79,9 +80,16 @@ class FastTravelLayer extends StatelessWidget {
             ),
             if (from != null)
               Positioned.fill(
-                child: _MetroCard(travel: travel, from: from.name, pier: from.pier),
+                child: PadOverlay(
+                  onClose: travel.closeMetro,
+                  child: _MetroCard(travel: travel, from: from.name, pier: from.pier),
+                ),
               ),
-            if (cut != null) Positioned.fill(child: _LineCard(cut: cut)),
+            // The line card ends by itself; it only keeps the controller from the game below.
+            if (cut != null)
+              Positioned.fill(
+                child: PadOverlay(child: _LineCard(cut: cut)),
+              ),
           ],
         );
       },

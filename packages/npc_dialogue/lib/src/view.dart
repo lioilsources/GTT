@@ -87,6 +87,10 @@ class DialogueView extends StatefulWidget {
   final String locale;
   final VoidCallback onClose;
 
+  /// Wraps every dialogue for the app's controller (specs/gamepad.md v2 "Překryvy ovladačem"):
+  /// [close] walks away like the button, a new [step] (a reply) focuses the first element again.
+  static Widget Function(Widget view, {required VoidCallback close, required Object step})? padWrap;
+
   /// Street chat entry for other features: starts a skit and pushes the dialogue as a route.
   /// Returns false when no skit fits the character and context.
   static bool startSkit(
@@ -170,7 +174,7 @@ class _DialogueViewState extends State<DialogueView> {
     const muted = TextStyle(color: Color(Tokens.colorUiTextMuted), fontSize: 13);
     final beat = s.beat;
     final r = s.result();
-    return PopScope(
+    final view = PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _close();
@@ -287,6 +291,7 @@ class _DialogueViewState extends State<DialogueView> {
         ),
       ),
     );
+    return DialogueView.padWrap?.call(view, close: _close, step: _log.length) ?? view;
   }
 }
 

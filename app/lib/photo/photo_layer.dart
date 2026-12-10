@@ -4,6 +4,7 @@ import 'package:shared_gen/shared_gen.dart';
 import '../phone/phone_sheet.dart' show phoneText;
 import 'photo_controller.dart';
 import '../gamepad/pad_drive.dart' show CtxKind;
+import '../gamepad/pad_overlay.dart';
 import '../gamepad/pad_ui.dart' show PadCtxBadge;
 
 /// Camera HUD over the world (specs/photo.md): the "Foťák" context button (in the place of "Hrát",
@@ -54,11 +55,16 @@ class PhotoLayer extends StatelessWidget {
                     left: 0,
                     right: 0,
                     bottom: 96,
-                    child: Center(
-                      child: FilledButton(
-                        key: const Key('photo-back'),
-                        onPressed: photo.close,
-                        child: Text(phoneText(context, MessageKey.photoClose)),
+                    // The controller: "Zpět" has the focus, B and ≡ close the Camera (framing stays a
+                    // touch drag, plans/M12_GAMEPAD.md).
+                    child: PadOverlay(
+                      onClose: photo.close,
+                      child: Center(
+                        child: FilledButton(
+                          key: const Key('photo-back'),
+                          onPressed: photo.close,
+                          child: Text(phoneText(context, MessageKey.photoClose)),
+                        ),
                       ),
                     ),
                   ),

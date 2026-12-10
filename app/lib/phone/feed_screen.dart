@@ -7,6 +7,7 @@ import 'package:mg_api/mg_api.dart';
 import 'package:npc_dialogue/npc_dialogue.dart';
 import 'package:shared_gen/shared_gen.dart';
 
+import '../gamepad/pad_overlay.dart';
 import 'phone_controller.dart';
 import 'phone_sheet.dart';
 
@@ -34,7 +35,9 @@ class _FeedScreenState extends State<FeedScreen> with SingleTickerProviderStateM
   Widget build(BuildContext context) {
     final phone = widget.phone;
     String tx(MessageKey k, [Map<String, Object> a = const {}]) => phoneText(context, k, a);
-    final top = [for (final f in [...phone.feedTop]) ?f(context)];
+    final top = [
+      for (final f in [...phone.feedTop]) ?f(context),
+    ];
     final pager = LayoutBuilder(
       builder: (context, box) => FeedPager(
         state: phone.deck,
@@ -46,10 +49,30 @@ class _FeedScreenState extends State<FeedScreen> with SingleTickerProviderStateM
         done: () => _done(context),
       ),
     );
-    if (top.isEmpty) return pager;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [...top, Expanded(child: pager)],
+    // The controller (specs/gamepad.md v2 "Překryvy ovladačem"): "Jedu" has the focus; down and up
+    // page the cards like a swipe, left is "Méně"; B and ≡ go to the phone.
+    return PadOverlay(
+      onNav: (d) {
+        final op = switch (d) {
+          'down' => FeedOp.next,
+          'up' => FeedOp.prev,
+          'left' => FeedOp.less,
+          _ => null,
+        };
+        if (op == null || !phone.rules.legalActions(phone.deck).contains(op)) return false;
+        phone.act(op);
+        return true;
+      },
+      focusKey: phone.deck.at,
+      child: top.isEmpty
+          ? pager
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ...top,
+                Expanded(child: pager),
+              ],
+            ),
     );
   }
 
@@ -106,83 +129,101 @@ class _FeedScreenState extends State<FeedScreen> with SingleTickerProviderStateM
       ),
       child: Padding(
         padding: const EdgeInsets.all(Tokens.spaceLg),
-        child: Column(
-          children: [
-            Expanded(
-              child: AnimatedBuilder(
-                animation: _bob,
-                builder: (context, child) =>
-                    Transform.translate(offset: Offset(0, -5 * Curves.easeInOut.transform(_bob.value)), child: child),
-                child: _HostPortrait(id: hostId, cardHeight: cardHeight),
-              ),
-            ),
-            const SizedBox(height: Tokens.spaceSm),
-            Text(
-              tx(messageKey('feedHost${c.host + 1}')),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Color(Tokens.colorUiText),
-                fontSize: Tokens.fontHud,
-                fontStyle: FontStyle.italic,
-              ),
-            ),
-            const SizedBox(height: Tokens.spaceXs),
-            Text.rich(
-              TextSpan(
-                text: name,
-                children: [
-                  if (liked)
-                    TextSpan(
-                      text: '  ♥ ${tx(MessageKey.feedLiked)}',
-                      style: const TextStyle(color: Color(Tokens.colorPhoneLiked), fontSize: Tokens.fontHudSmall),
+        // Short phones on landscape (the controller, specs/gamepad.md "Orientace (F)"): the card keeps
+        // at least its natural height, the portrait gives way and the rest scrolls with the right
+        // stick instead of overflowing; tall cards are unchanged (the portrait fills the rest).
+        child: LayoutBuilder(
+          builder: (context, box) => SingleChildScrollView(
+            physics: const NeverScrollableScrollPhysics(),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: box.maxHeight),
+              child: IntrinsicHeight(
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: AnimatedBuilder(
+                        animation: _bob,
+                        builder: (context, child) => Transform.translate(
+                          offset: Offset(0, -5 * Curves.easeInOut.transform(_bob.value)),
+                          child: child,
+                        ),
+                        child: _HostPortrait(id: hostId, cardHeight: cardHeight),
+                      ),
                     ),
-                ],
-              ),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Color(Tokens.colorUiText),
-                fontSize: Tokens.fontSpeed,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            const SizedBox(height: Tokens.spaceSm),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: Tokens.spaceXs,
-              runSpacing: Tokens.spaceXs,
-              children: [for (final (text, local) in tags) _Tag(text: text, local: local)],
-            ),
-            const SizedBox(height: Tokens.spaceMd),
-            FractionallySizedBox(
-              widthFactor: 0.7,
-              // "Jedu" never starts a drag (specs/phone.md v5).
-              child: FeedNoDrag(
-                child: FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: const Color(Tokens.colorPhoneGo),
-                    minimumSize: const Size.fromHeight(48),
-                  ),
-                  onPressed: () {
-                    if (phone.deck.at == at && !phone.deck.over) phone.act(FeedOp.accept);
-                  },
-                  child: Text(
-                    tx(MessageKey.feedGo),
-                    style: const TextStyle(
-                      color: Color(Tokens.colorUiText),
-                      fontSize: Tokens.fontHud,
-                      fontWeight: FontWeight.w800,
+                    const SizedBox(height: Tokens.spaceSm),
+                    Text(
+                      tx(messageKey('feedHost${c.host + 1}')),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Color(Tokens.colorUiText),
+                        fontSize: Tokens.fontHud,
+                        fontStyle: FontStyle.italic,
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: Tokens.spaceXs),
+                    Text.rich(
+                      TextSpan(
+                        text: name,
+                        children: [
+                          if (liked)
+                            TextSpan(
+                              text: '  ♥ ${tx(MessageKey.feedLiked)}',
+                              style: const TextStyle(
+                                color: Color(Tokens.colorPhoneLiked),
+                                fontSize: Tokens.fontHudSmall,
+                              ),
+                            ),
+                        ],
+                      ),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Color(Tokens.colorUiText),
+                        fontSize: Tokens.fontSpeed,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: Tokens.spaceSm),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: Tokens.spaceXs,
+                      runSpacing: Tokens.spaceXs,
+                      children: [for (final (text, local) in tags) _Tag(text: text, local: local)],
+                    ),
+                    const SizedBox(height: Tokens.spaceMd),
+                    FractionallySizedBox(
+                      widthFactor: 0.7,
+                      // "Jedu" never starts a drag (specs/phone.md v5).
+                      child: FeedNoDrag(
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(Tokens.colorPhoneGo),
+                            minimumSize: const Size.fromHeight(48),
+                          ),
+                          onPressed: () {
+                            if (phone.deck.at == at && !phone.deck.over) phone.act(FeedOp.accept);
+                          },
+                          child: Text(
+                            tx(MessageKey.feedGo),
+                            style: const TextStyle(
+                              color: Color(Tokens.colorUiText),
+                              fontSize: Tokens.fontHud,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: Tokens.spaceSm),
+                    Text(
+                      '${tx(MessageKey.feedCount, {'n': at + 1, 'total': s.deck.length})} · ${tx(MessageKey.feedHint)}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Color(Tokens.colorUiTextFaint), fontSize: Tokens.fontHudSmall),
+                    ),
+                  ],
                 ),
               ),
             ),
-            const SizedBox(height: Tokens.spaceSm),
-            Text(
-              '${tx(MessageKey.feedCount, {'n': at + 1, 'total': s.deck.length})} · ${tx(MessageKey.feedHint)}',
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Color(Tokens.colorUiTextFaint), fontSize: Tokens.fontHudSmall),
-            ),
-          ],
+          ),
         ),
       ),
     );

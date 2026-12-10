@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../loop/loop_controller.dart';
 import 'booths_controller.dart';
 import '../gamepad/pad_drive.dart' show CtxKind;
+import '../gamepad/pad_overlay.dart';
 import '../gamepad/pad_ui.dart' show PadCtxBadge;
 
 /// Booth HUD over the world (specs/booths.md): the "Zvednout" context button (in the place of
@@ -72,7 +73,11 @@ class BoothsLayer extends StatelessWidget {
                 ),
               if (c != null)
                 Positioned.fill(
-                  child: _OfferCard(booths: booths, card: c, locale: locale),
+                  // "Nechat být" is the card's close (B, ≡; specs/gamepad.md v2 "Překryvy ovladačem").
+                  child: PadOverlay(
+                    onClose: booths.skip,
+                    child: _OfferCard(booths: booths, card: c, locale: locale),
+                  ),
                 ),
             ],
           );

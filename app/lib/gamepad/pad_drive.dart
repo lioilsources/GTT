@@ -102,6 +102,10 @@ class PadDrive {
   /// Edge actions except `hop` (the game hops itself), e.g. `ctx1`, `view_next`, `close`.
   void Function(String action)? onAction;
 
+  /// Right stick scroll in an overlay (specs/gamepad.md v2 "Překryvy ovladačem"): logical px this
+  /// frame, positive = down.
+  bool Function(double dy)? onScroll;
+
   /// The Spolu horn (pressed edge of the held `horn`); null without Spolu.
   VoidCallback? onHorn;
   bool _horn = false;
@@ -147,6 +151,11 @@ class PadDrive {
     if (pad) {
       final k = context.visibleKinds();
       if (!listEquals(k, ctxShown.value)) ctxShown.value = k;
+    }
+    // The right stick scrolls the overlay content (stick up = towards the top); the cursor speed of
+    // the tuning (`gamepad.cursor.speed_px_s`) at full deflection.
+    if (mode == 'overlay' && state.ry != 0) {
+      onScroll?.call(-state.ry / 1000 * tuning.gamepad.cursor.speedPxS * dt);
     }
     if (state.horn && !_horn) onHorn?.call();
     _horn = state.horn;
