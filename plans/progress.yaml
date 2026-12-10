@@ -463,6 +463,10 @@ items:
   - {id: M12-J5, milestone: M12, name: "minihry na šířku: virtuální okno, kurzor, přímé mapování her s klávesnicí (F-165), brána K2", size: L, status: todo}
   - {id: M12-J6, milestone: M12, name: "minihry přestavěné na šířku (jen po K2)", size: L, status: todo}
   - {id: M12-J7, milestone: M12, name: "Android s ovladačem, Info.plist GCSupportedGameControllers, zmínka v popisu aplikace", size: M, status: todo}
+  - {id: M12-G4S, milestone: M12, name: "tank – sdílená vrstva: specs/ram.md v1, traffic v7, trams v5, pedestrians v3, audio v2, bench v4, tuning ram, token underside, vektory ram, scénáře scenarios/ram, parita F-167…F-169", size: S, status: hotovo, started: 2026-12-10T20:35, done: 2026-12-10T21:30, evidence: "specs/ram.md; probuzení před dotykem ověřené v planck i forge2d (kinematické auto hráče odrazí, probuzené ne); vectors/ram.json z specs/prng.md"}
+  - {id: M12-G4W, milestone: M12, name: "W: tank – fyzika, řetěz, návrat, mizení, tramvaj, chodci, oblouk a přetočení v pohledech, otřes, zvuk, scéna ?bench=ram", size: L, status: todo}
+  - {id: M12-G4F, milestone: M12, name: "F: tank – fyzika (forge2d), řetěz, návrat, mizení, tramvaj, chodci, oblouk a přetočení shora i ve scene3d, otřes, zvuk, scéna Tank v benchmarku", size: L, status: todo}
+  - {id: M12-G4A, milestone: M12, name: "akceptace G4: scénáře 5.5 ve W i F, rozpočet snímku v hromadné srážce, snímky a video pro Ol1na; doladění K10", size: S, status: todo}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
   tests: {total: 3342, passing: 3342, measured: 2026-12-09T12:03}   # metro progress --tests

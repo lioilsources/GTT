@@ -1135,6 +1135,44 @@ traffic:
   light_side_m: 1.2             # indicator outside the carriageway edge
   light_radius_m: 1.1
   light_draw_max: 160
+# Tank (specs/ram.md, plan 09 chapter 5): the player's car plows on, struck cars fly and come back.
+# Underside colour in design/tokens.json color.traffic.underside.
+ram:
+  launch_min_mps: 6.0          # slower contact = today's pushing (specs/traffic.md step 7)
+  wake_m: 6.0                  # cars this far ahead become loose before contact
+  wake_hold_s: 0.5             # a woken car turns kinematic again this long after the wake condition ends
+  mass_ratio: 0.2              # woken / flying car mass = this × the player's mass
+  keep: {light: 0.97, heavy: 0.85}   # fraction of the player's speed kept after a hit
+  keep_s: 0.3                  # the kept speed is enforced this long after a hit
+  launch:
+    speed_factor: 1.4          # struck car speed = player speed × this × class factor
+    side_bias: 0.35            # share of the launch pushed sideways off the player's path
+    spin_rad_s: 6.0            # at a 20 m/s hit on the car's edge
+    hop_mps: 5.0               # vertical speed of the visual arc at a 20 m/s hit
+  class_factor: {car: 1.0, parked: 1.0, police: 0.7, bus: 0.5, tram: 0.0}
+  chain_factor: 0.7
+  max_flying: 12
+  fly_linear_damping: 0.6
+  fly_restitution: 0.7
+  fly_max_s: 4.0
+  settle_mps: 1.0
+  despawn_m: 60.0              # landed farther than this from its edge = vanishes
+  vanish_view_m: 50.0          # a stray car vanishes once this far from the player
+  stray_max_s: 6.0             # or at the latest after this
+  styles: {ball: 50, barrel: 30, flip: 20}   # weights (integers, P0 draw)
+  shake_min_mps: 15.0
+  # Visual arc (P2)
+  gravity_mps2: 18.0
+  ball_hop: 0.3                # a ball-style car barely leaves the ground
+  bounce: 0.35
+  max_bounces: 2
+  roof_s: 1.5
+  flip_back_s: 0.5
+  scale_per_m: 0.06            # top-down outline grows with height
+  shadow_per_m: 0.5            # top-down shadow offset per metre of height
+  tram_sway_rad: 0.05
+  tram_sway_s: 1.2
+  sound: {gain: 0.8, full_mps: 30.0, chain_gain: 0.6, min_gap_s: 0.08}
 # Tourist passport (specs/passport.md). weights: points per stamp kind (landmark, district,
 # minigame, photo); percent = floor(100 × points / all points).
 passport:
