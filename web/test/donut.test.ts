@@ -32,7 +32,7 @@ const forward = (c: Car): number => {
 };
 
 describe('donut (specs/drive.md v5 step 3c)', () => {
-  it('gate spec version 7', () => expect(new UturnRules().specVersion).toBe(7));
+  it('gate spec version 8', () => expect(new UturnRules().specVersion).toBe(8));
 
   for (const steer of [1, -1]) {
     it(`from a standstill, handbrake + full ${steer > 0 ? 'right' : 'left'} lock spins on the spot round the front`, () => {
