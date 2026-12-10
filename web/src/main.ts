@@ -30,9 +30,11 @@ import { carPose, PedestrianWorld } from './peds/pedestrians';
 import { drawPedBubbles, PedView } from './render/pedView';
 import { Tuning } from './gen/tuning';
 import { TrafficView } from './render/trafficView';
+import { baseHeight } from './render/geometry';
 import { ShipView } from './render/shipView';
 import { FarSceneryView } from './render/farScenery';
-import { TramView } from './render/tramView';
+import { TramView, tramDecker } from './render/tramView';
+import { CockpitBodyView, type BodySources } from './render/cockpitBodies';
 import { installPassport } from './passport/hud';
 import { overlays, PauseGate } from './pause';
 import { WorldView } from './render/worldView';
@@ -225,6 +227,11 @@ async function main(): Promise<void> {
   const tramView = drive.trams ? new TramView(view.scene, drive.trams, tuning, cityId) : null;
   // Heights (specs/terrain.md): trams and pedestrians stand on the terrain or their bridge.
   if (tramView) tramView.terrain = city.terrain;
+  // Cockpit (specs/camera.md, plan 09 D4): collision bodies as boxes, flat cars are edge-on from the eye.
+  const cockpitBodies = new CockpitBodyView(view.scene, tuning, tramDecker(tuning, cityId));
+  const bodySources: BodySources = { traffic: drive.traffic?.cars ?? [], trams: drive.trams?.items ?? [], parked: fleet.parked, specs: fleet.specs };
+  const bodyHeight = (x: number, y: number, layer: number, z: number | null): number =>
+    baseHeight(city.terrain, x, y, layer, tuning.layers.deckLiftM, z);
   // Ships on the ferry routes (specs/nature.md v2 "Lodě"): scenery, none without ferries.pb.
   const shipView = city.ferries.length > 0 ? new ShipView(view.scene, city.ferries, tuning) : null;
   // Far scenery (specs/models.md v10): the Corcovado silhouette and the Sugarloaf cable car, 3D views only.
@@ -821,6 +828,7 @@ async function main(): Promise<void> {
     pt0 = profile.lap('peds', pt0);
     trafficView?.update(view.rig.x, view.rig.y, view.rig.visibleRadius(size.w, size.h, tuning), c.layer);
     tramView?.update(c.layer);
+    cockpitBodies.update(view.cockpit, bodySources, c.layer, c.x, c.y, tuning.camera.cockpit.nearWorldM + tuning.camera.cockpit.forwardM, bodyHeight);
     shipView?.update(drive.time, c.x, c.y, view.chase, city.terrain.enabled, c.layer);
     view.render();
     pt0 = profile.lap(view.chase ? 'world3d' : 'world2d', pt0);

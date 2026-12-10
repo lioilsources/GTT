@@ -133,6 +133,11 @@ export class Tuning {
    */
   readonly traffic: TuningTraffic;
   /**
+   * Tank (specs/ram.md, plan 09 chapter 5): the player's car plows on, struck cars fly and come back.
+   * Underside colour in design/tokens.json color.traffic.underside.
+   */
+  readonly ram: TuningRam;
+  /**
    * Tourist passport (specs/passport.md). weights: points per stamp kind (landmark, district,
    * minigame, photo); percent = floor(100 × points / all points).
    */
@@ -243,6 +248,7 @@ export class Tuning {
     this.feed = new TuningFeed(r.sub('feed'));
     this.nav = new TuningNav(r.sub('nav'));
     this.traffic = new TuningTraffic(r.sub('traffic'));
+    this.ram = new TuningRam(r.sub('ram'));
     this.passport = new TuningPassport(r.sub('passport'));
     this.npc = new TuningNpc(r.sub('npc'));
     this.cars = new TuningCars(r.sub('cars'));
@@ -304,6 +310,7 @@ export class Tuning {
       feed: this.feed.toJson(),
       nav: this.nav.toJson(),
       traffic: this.traffic.toJson(),
+      ram: this.ram.toJson(),
       passport: this.passport.toJson(),
       npc: this.npc.toJson(),
       cars: this.cars.toJson(),
@@ -5334,6 +5341,326 @@ export class TuningTraffic {
       light_draw_max: this.lightDrawMax,
     };
   }
+}
+
+/**
+ * Tank (specs/ram.md, plan 09 chapter 5): the player's car plows on, struck cars fly and come back.
+ * Underside colour in design/tokens.json color.traffic.underside.
+ */
+export class TuningRam {
+  /** slower contact = today's pushing (specs/traffic.md step 7) */
+  launchMinMps: number;
+  /** cars this far ahead become loose before contact */
+  wakeM: number;
+  /** a woken car turns kinematic again this long after the wake condition ends */
+  wakeHoldS: number;
+  /** woken / flying car mass = this × the player's mass */
+  massRatio: number;
+  /** fraction of the player's speed kept after a hit */
+  readonly keep: TuningRamKeep;
+  /** the kept speed is enforced this long after a hit */
+  keepS: number;
+  readonly launch: TuningRamLaunch;
+  readonly classFactor: TuningRamClassFactor;
+  chainFactor: number;
+  maxFlying: number;
+  flyLinearDamping: number;
+  flyRestitution: number;
+  flyMaxS: number;
+  settleMps: number;
+  /** landed farther than this from its edge = vanishes */
+  despawnM: number;
+  /** a stray car vanishes once this far from the player */
+  vanishViewM: number;
+  /** or at the latest after this */
+  strayMaxS: number;
+  /** weights (integers, P0 draw) */
+  readonly styles: TuningRamStyles;
+  shakeMinMps: number;
+  /** Visual arc (P2) */
+  gravityMps2: number;
+  /** a ball-style car barely leaves the ground */
+  ballHop: number;
+  bounce: number;
+  maxBounces: number;
+  roofS: number;
+  flipBackS: number;
+  /** top-down outline grows with height */
+  scalePerM: number;
+  /** top-down shadow offset per metre of height */
+  shadowPerM: number;
+  tramSwayRad: number;
+  tramSwayS: number;
+  readonly sound: TuningRamSound;
+
+  constructor(r: R) {
+    this.launchMinMps = r.d('launch_min_mps');
+    this.wakeM = r.d('wake_m');
+    this.wakeHoldS = r.d('wake_hold_s');
+    this.massRatio = r.d('mass_ratio');
+    this.keep = new TuningRamKeep(r.sub('keep'));
+    this.keepS = r.d('keep_s');
+    this.launch = new TuningRamLaunch(r.sub('launch'));
+    this.classFactor = new TuningRamClassFactor(r.sub('class_factor'));
+    this.chainFactor = r.d('chain_factor');
+    this.maxFlying = r.i('max_flying');
+    this.flyLinearDamping = r.d('fly_linear_damping');
+    this.flyRestitution = r.d('fly_restitution');
+    this.flyMaxS = r.d('fly_max_s');
+    this.settleMps = r.d('settle_mps');
+    this.despawnM = r.d('despawn_m');
+    this.vanishViewM = r.d('vanish_view_m');
+    this.strayMaxS = r.d('stray_max_s');
+    this.styles = new TuningRamStyles(r.sub('styles'));
+    this.shakeMinMps = r.d('shake_min_mps');
+    this.gravityMps2 = r.d('gravity_mps2');
+    this.ballHop = r.d('ball_hop');
+    this.bounce = r.d('bounce');
+    this.maxBounces = r.i('max_bounces');
+    this.roofS = r.d('roof_s');
+    this.flipBackS = r.d('flip_back_s');
+    this.scalePerM = r.d('scale_per_m');
+    this.shadowPerM = r.d('shadow_per_m');
+    this.tramSwayRad = r.d('tram_sway_rad');
+    this.tramSwayS = r.d('tram_sway_s');
+    this.sound = new TuningRamSound(r.sub('sound'));
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      launch_min_mps: this.launchMinMps,
+      wake_m: this.wakeM,
+      wake_hold_s: this.wakeHoldS,
+      mass_ratio: this.massRatio,
+      keep: this.keep.toJson(),
+      keep_s: this.keepS,
+      launch: this.launch.toJson(),
+      class_factor: this.classFactor.toJson(),
+      chain_factor: this.chainFactor,
+      max_flying: this.maxFlying,
+      fly_linear_damping: this.flyLinearDamping,
+      fly_restitution: this.flyRestitution,
+      fly_max_s: this.flyMaxS,
+      settle_mps: this.settleMps,
+      despawn_m: this.despawnM,
+      vanish_view_m: this.vanishViewM,
+      stray_max_s: this.strayMaxS,
+      styles: this.styles.toJson(),
+      shake_min_mps: this.shakeMinMps,
+      gravity_mps2: this.gravityMps2,
+      ball_hop: this.ballHop,
+      bounce: this.bounce,
+      max_bounces: this.maxBounces,
+      roof_s: this.roofS,
+      flip_back_s: this.flipBackS,
+      scale_per_m: this.scalePerM,
+      shadow_per_m: this.shadowPerM,
+      tram_sway_rad: this.tramSwayRad,
+      tram_sway_s: this.tramSwayS,
+      sound: this.sound.toJson(),
+    };
+  }
+}
+
+/** fraction of the player's speed kept after a hit */
+export class TuningRamKeep {
+  light: number;
+  heavy: number;
+
+  constructor(r: R) {
+    this.light = r.d('light');
+    this.heavy = r.d('heavy');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      light: this.light,
+      heavy: this.heavy,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'light':
+        return this.light;
+      case 'heavy':
+        return this.heavy;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['light', 'heavy'] as const;
+}
+
+export class TuningRamLaunch {
+  /** struck car speed = player speed × this × class factor */
+  speedFactor: number;
+  /** share of the launch pushed sideways off the player's path */
+  sideBias: number;
+  /** at a 20 m/s hit on the car's edge */
+  spinRadS: number;
+  /** vertical speed of the visual arc at a 20 m/s hit */
+  hopMps: number;
+
+  constructor(r: R) {
+    this.speedFactor = r.d('speed_factor');
+    this.sideBias = r.d('side_bias');
+    this.spinRadS = r.d('spin_rad_s');
+    this.hopMps = r.d('hop_mps');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      speed_factor: this.speedFactor,
+      side_bias: this.sideBias,
+      spin_rad_s: this.spinRadS,
+      hop_mps: this.hopMps,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'speed_factor':
+        return this.speedFactor;
+      case 'side_bias':
+        return this.sideBias;
+      case 'spin_rad_s':
+        return this.spinRadS;
+      case 'hop_mps':
+        return this.hopMps;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['speed_factor', 'side_bias', 'spin_rad_s', 'hop_mps'] as const;
+}
+
+export class TuningRamClassFactor {
+  car: number;
+  parked: number;
+  police: number;
+  bus: number;
+  tram: number;
+
+  constructor(r: R) {
+    this.car = r.d('car');
+    this.parked = r.d('parked');
+    this.police = r.d('police');
+    this.bus = r.d('bus');
+    this.tram = r.d('tram');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      car: this.car,
+      parked: this.parked,
+      police: this.police,
+      bus: this.bus,
+      tram: this.tram,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'car':
+        return this.car;
+      case 'parked':
+        return this.parked;
+      case 'police':
+        return this.police;
+      case 'bus':
+        return this.bus;
+      case 'tram':
+        return this.tram;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['car', 'parked', 'police', 'bus', 'tram'] as const;
+}
+
+/** weights (integers, P0 draw) */
+export class TuningRamStyles {
+  ball: number;
+  barrel: number;
+  flip: number;
+
+  constructor(r: R) {
+    this.ball = r.i('ball');
+    this.barrel = r.i('barrel');
+    this.flip = r.i('flip');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      ball: this.ball,
+      barrel: this.barrel,
+      flip: this.flip,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'ball':
+        return this.ball;
+      case 'barrel':
+        return this.barrel;
+      case 'flip':
+        return this.flip;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['ball', 'barrel', 'flip'] as const;
+}
+
+export class TuningRamSound {
+  gain: number;
+  fullMps: number;
+  chainGain: number;
+  minGapS: number;
+
+  constructor(r: R) {
+    this.gain = r.d('gain');
+    this.fullMps = r.d('full_mps');
+    this.chainGain = r.d('chain_gain');
+    this.minGapS = r.d('min_gap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      gain: this.gain,
+      full_mps: this.fullMps,
+      chain_gain: this.chainGain,
+      min_gap_s: this.minGapS,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'gain':
+        return this.gain;
+      case 'full_mps':
+        return this.fullMps;
+      case 'chain_gain':
+        return this.chainGain;
+      case 'min_gap_s':
+        return this.minGapS;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['gain', 'full_mps', 'chain_gain', 'min_gap_s'] as const;
 }
 
 /**
