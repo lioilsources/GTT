@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """GTT dávka gtt-npc-cities (docs/art-requests.md kap. 8): šest NPC v podobě Prahy, Tokia, Moskvy, Istanbulu, Ria a Hongkongu
 (Istanbul: dávka istanbul-npc, seedy 1401–1406; Rio: dávka rio-npc, seedy 1501–1506;
-Hongkong: dávka hongkong-npc, seedy 1701–1706).
+Hongkong: dávka hongkong-npc, seedy 1701–1706;
+Havana, Paříž, Londýn, Berlín, Řím: dávka cities8-npc, seedy 2161–2166, 2261–…, 2561–2566).
 Styl a ořez jako várka 1 (make_batch1.py): styl A, manga, šedé pozadí (alfa pak BiRefNet, run_rmbg.py).
 Stejný popis + seed na postavu a město, mění se jen výraz. Dospělí, fiktivní, současné oblečení, bez textu,
 značek a politických symbolů. Vypíše JSONL pro run_board.py.
@@ -15,7 +16,7 @@ NEG = ("text, letters, words, caption, name, watermark, signature, logo, brand n
        "emblem, flag, political symbol, photo, photorealistic, blurry, low quality, deformed, extra limbs, extra fingers, "
        "child, teenager, nsfw, nudity, cleavage, caricature, stereotype, traditional costume, kimono, folk costume, "
        "ushanka, uniform patch")
-NEG_CITY = {"rio": ", football jersey, team colors, club crest, sports shirt, bikini, swimwear"}
+NEG_CITY = {"rio": ", football jersey, team colors, club crest, sports shirt, bikini, swimwear", "havana": ", baseball jersey, team colors, club crest, guayabera with embroidery, cigar, beret with star, military cap, revolutionary imagery, crop top, bare midriff", "paris": ", beret, striped breton shirt, marinière, baguette, neckerchief, football jersey, club crest", "london": ", football shirt, club crest, team colors, union flag, union jack, flag print, crown, bowler hat, flat cap, bearskin hat, guard uniform, police uniform", "berlin": ", football jersey, team colors, club crest, military jacket, uniform, badge, pin, patch, flag", "rome": ", football jersey, team colors, club crest, football scarf, sports shirt", "tehran": ", chador, black chador, niqab, burqa, face veil, tight hijab covering the whole face, turban, cleric robe, military uniform, flag, flag pin, badge with a portrait, football jersey, team colors, club crest", "jakarta": ", football jersey, team colors, club crest, batik uniform shirt, military uniform, peci cap with badge, ride hailing jacket, app logo, flag, red and white pin, badge, emblem", "buenosaires": ", football jersey, team colors, club crest, football scarf, sports shirt, gaucho hat, poncho, beret, tango costume, fedora, mate cup, flag, sun emblem"}
 EXPR = {"happy": "big warm genuine smile", "neutral": "calm neutral expression, slight smile",
         "annoyed": "annoyed expression, raised eyebrow, slight frown, unimpressed"}
 STYLE = f"anime manga character art, attractive, clearly adult, fully clothed, dignified. Style: {A}, harmonious palette"
@@ -112,8 +113,166 @@ NPC = {
   "dana": "Dana, a 38-year-old adult Hong Kong Chinese woman, busy corporate manager, sleek chin-length black bob, "
           "tailored charcoal blazer over a silk ivory blouse, small pearl stud earrings, holding a smartphone",
  },
+ "havana": {
+  "maya": "Maya, a 24-year-old adult Cuban woman from Havana, lifestyle influencer, long dark brown curly hair "
+          "worn loose, warm light brown skin, pastel turquoise linen shirt tucked into high-waisted white "
+          "trousers, small gold hoop earrings, sunglasses pushed up on her head, holding a smartphone",
+  "theo": "Theo, a 27-year-old adult Cuban man, barista in a small cafe, short black curly hair with a neat fade, "
+          "neat short beard, medium brown skin, plain mint green t-shirt under a sand-coloured canvas apron",
+  "ray":  "Ray, a 58-year-old Cuban man, veteran Havana taxi driver of an old classic car, short grey hair, grey "
+          "moustache, tanned weathered kind face with crow's feet, short-sleeved cream button-up shirt, a plain "
+          "wristwatch",
+  "iris": "Iris, a 29-year-old adult Cuban woman, bookworm, shoulder-length dark wavy hair tied half up, olive "
+          "skin, round thin gold-framed glasses, loose pale yellow linen blouse, the strap of a plain canvas tote "
+          "bag on her shoulder",
+  "jules": "Jules, a 31-year-old adult Cuban man, street musician, short dark curly hair, light stubble, dark "
+           "brown skin, loose short-sleeved white linen shirt over plain light trousers, the strap of an acoustic "
+           "guitar across the chest",
+  "dana": "Dana, a 38-year-old adult Cuban woman, busy corporate manager, sleek dark hair in a low bun, medium "
+          "brown skin, tailored pale pink linen blazer over a cream blouse, small gold stud earrings, holding a "
+          "smartphone",
+ },
+ "paris": {
+  "maya": "Maya, a 24-year-old adult French woman, lifestyle influencer, long wavy chestnut brown hair with a "
+          "middle part, hazel eyes, light natural makeup, oversized camel trench coat over a cream ribbed knit "
+          "top, small gold hoop earrings, holding a smartphone",
+  "theo": "Theo, a 27-year-old adult French man, specialty coffee barista, messy dark brown curly hair, short "
+          "trimmed beard, thin black rectangular glasses, plain rust orange t-shirt under a grey canvas apron",
+  "ray":  "Ray, a 58-year-old French man, veteran Paris taxi driver, short grey hair receding at the temples, "
+          "grey stubble, warm weathered face with laugh lines, navy quilted vest over a light blue collared "
+          "shirt, a plain wristwatch",
+  "iris": "Iris, a 29-year-old adult French woman, bookworm, dark auburn hair in a loose low bun with a few "
+          "loose strands, thin gold round glasses, soft forest green cardigan over a white collared blouse, the "
+          "strap of a plain canvas tote bag on her shoulder",
+  "jules": "Jules, a 31-year-old adult French man of North African descent, street musician, short black curly "
+           "hair, light stubble, open dark olive overshirt over a plain white t-shirt, the strap of an acoustic "
+           "guitar across the chest",
+  "dana": "Dana, a 38-year-old adult French woman, busy corporate manager, sleek straight shoulder-length dark "
+          "blonde hair, tailored navy blazer over a silk ivory blouse, small pearl stud earrings, holding a "
+          "smartphone",
+ },
+ "london": {
+  "maya": "Maya, a 24-year-old adult Black British woman from London, lifestyle influencer, shoulder-length dark "
+          "brown braids gathered in a loose half-up bun, warm brown eyes, oversized camel trench coat open over a "
+          "cream ribbed jumper, small gold hoop earrings, holding a smartphone",
+  "theo": "Theo, a 27-year-old adult white English man from London, specialty coffee barista, tousled light brown "
+          "hair, neat short ginger-brown beard, thin round tortoiseshell glasses, rust brown cord overshirt over a "
+          "plain grey t-shirt, a dark canvas apron",
+  "ray":  "Ray, a 58-year-old white English man from London, veteran London cab driver, short receding grey hair, "
+          "clean-shaven, warm weathered face with crow's feet, navy V-neck jumper over a pale blue collared shirt, "
+          "a plain wristwatch",
+  "iris": "Iris, a 29-year-old adult British Indian woman from London, bookworm, long dark wavy hair in a loose "
+          "low plait over one shoulder, large round tortoiseshell glasses, mustard knitted cardigan over a white "
+          "collared blouse, the strap of a plain canvas tote bag on her shoulder",
+  "jules": "Jules, a 31-year-old adult British man of mixed Caribbean and English heritage from London, street "
+           "musician, short curly dark hair, light stubble, faded olive green field jacket over a plain white "
+           "t-shirt, the strap of an acoustic guitar across the chest",
+  "dana": "Dana, a 38-year-old adult white English woman from London, busy corporate manager, sleek shoulder-length "
+          "auburn hair, tailored navy blazer over a crisp white shirt, small silver stud earrings, holding a "
+          "smartphone",
+ },
+ "berlin": {
+  "maya": "Maya, a 24-year-old adult German woman from Berlin, lifestyle influencer, shoulder-length wavy dark blonde "
+          "hair with a centre parting, light freckles, oversized cobalt blue denim shirt over a plain white t-shirt, "
+          "small silver hoop earrings, holding a smartphone",
+  "theo": "Theo, a 27-year-old adult German man from Berlin, specialty coffee barista, short dark brown curly hair, "
+          "neat short beard, thin black round glasses, plain charcoal t-shirt under a rust brown canvas apron, a "
+          "small plain tattoo of a geometric line on the forearm",
+  "ray":  "Ray, a 58-year-old German man from Berlin, veteran Berlin taxi driver, short grey hair thinning on top, "
+          "trimmed grey stubble, warm weathered face with laugh lines, navy blue fleece jacket over a light grey "
+          "collared shirt, a plain wristwatch",
+  "iris": "Iris, a 29-year-old adult German woman of Turkish descent from Berlin, bookworm, long dark brown wavy "
+          "hair loosely tied back, thick-rimmed tortoiseshell glasses, mustard yellow cardigan over a black "
+          "turtleneck, the strap of a plain canvas tote bag on her shoulder",
+  "jules": "Jules, a 31-year-old adult German man from Berlin, street musician, chin-length light brown hair, light "
+           "stubble, faded black denim jacket over a plain grey hoodie, knitted dark green beanie, the strap of an "
+           "acoustic guitar across the chest",
+  "dana": "Dana, a 38-year-old adult German woman from Berlin, busy corporate manager, short sleek platinum blonde "
+          "pixie cut, minimal black tailored blazer over a plain white shirt, small geometric silver earrings, "
+          "holding a smartphone",
+ },
+ "rome": {
+  "maya": "Maya, a 24-year-old adult Italian woman from Rome, lifestyle influencer, long wavy dark brown hair worn "
+          "loose over one shoulder, warm olive skin, brown eyes, oversized cream linen shirt over a terracotta "
+          "ribbed top, small gold hoop earrings, holding a smartphone",
+  "theo": "Theo, a 27-year-old adult Italian man from Rome, specialty coffee barista, short dark curly hair, "
+          "neatly trimmed dark beard, thin tortoiseshell glasses, rolled-up sleeves of a plain navy t-shirt under "
+          "a tan canvas apron",
+  "ray":  "Ray, a 58-year-old Italian man from Rome, veteran Rome taxi driver, short salt-and-pepper hair, a neat "
+          "grey moustache, tanned kind weathered face with laugh lines, light blue short-sleeved linen shirt, "
+          "aviator-style sunglasses tucked into the shirt pocket",
+  "iris": "Iris, a 29-year-old adult Italian woman from Rome, bookworm, dark chestnut hair in a loose low bun with "
+          "a pencil tucked in it, large round tortoiseshell glasses, soft mustard yellow cardigan over a white "
+          "blouse, the strap of a plain canvas tote bag on her shoulder",
+  "jules": "Jules, a 31-year-old adult Italian man from Rome, street musician, shoulder-length wavy dark hair, "
+           "light stubble, faded olive green shirt with rolled sleeves under an open brown suede jacket, the strap "
+           "of an acoustic guitar across the chest",
+  "dana": "Dana, a 38-year-old adult Italian woman from Rome, busy corporate manager, sleek shoulder-length dark "
+          "brown hair, tailored camel blazer over a silk ivory blouse, small gold stud earrings, holding a "
+          "smartphone",
+ },
+ "tehran": {
+  "maya": "Maya, a 24-year-old adult Iranian woman from Tehran, lifestyle influencer, long dark brown hair with soft "
+          "caramel highlights showing at the front under a loose pastel lilac silk headscarf draped casually "
+          "over the back of her head, warm light olive skin, dark eyes, oversized open cream trench coat over a "
+          "plain white t-shirt, small gold hoop earrings, holding a smartphone",
+  "theo": "Theo, a 27-year-old adult Iranian man from Tehran, specialty coffee barista, short dark wavy hair, neatly "
+          "trimmed short dark beard, thin black-rimmed glasses, plain sand-coloured t-shirt under a dark brown "
+          "canvas apron",
+  "ray":  "Ray, a 58-year-old Iranian man from Tehran, veteran Tehran taxi driver, short grey hair, a neat grey "
+          "moustache, kind weathered face with laugh lines, light blue short-sleeved collared shirt, a plain "
+          "wristwatch, a grey knitted vest open over the shirt",
+  "iris": "Iris, a 29-year-old adult Iranian woman from Tehran, bookworm, dark hair in a low ponytail partly "
+          "showing under a loose soft sage green cotton headscarf, large round tortoiseshell glasses, a long "
+          "light beige linen coat over a white blouse, the strap of a plain canvas tote bag on her shoulder",
+  "jules": "Jules, a 31-year-old adult Iranian man from Tehran, street musician, shoulder-length dark wavy hair, "
+           "light stubble, loose white linen shirt under an open faded olive green jacket, the strap of an "
+           "acoustic guitar across the chest",
+  "dana": "Dana, a 38-year-old adult Iranian woman from Tehran, busy corporate manager, sleek dark hair partly "
+          "showing under a loose plain navy silk headscarf, tailored long charcoal blazer coat over a silk ivory "
+          "blouse, small pearl stud earrings, holding a smartphone",
+ },
+ "jakarta": {
+  "maya": "Maya, a 24-year-old adult Indonesian woman from Jakarta, lifestyle influencer, long straight black hair "
+          "worn loose with soft waves at the ends, warm light brown skin, oversized pastel peach linen shirt over a "
+          "plain white t-shirt, small gold hoop earrings, holding a smartphone",
+  "theo": "Theo, a 27-year-old adult Indonesian man, specialty coffee barista, short black textured hair with a "
+          "neat undercut, clean-shaven, medium brown skin, plain dark green t-shirt under a brown canvas apron",
+  "ray":  "Ray, a 58-year-old Indonesian man, veteran Jakarta taxi driver, short grey hair neatly combed, thin grey "
+          "moustache, warm weathered brown face with laugh lines, light blue short-sleeved collared shirt, a plain "
+          "wristwatch",
+  "iris": "Iris, a 29-year-old adult Indonesian woman, bookworm, wearing a soft dusty rose hijab neatly wrapped, "
+          "warm light brown skin, large round clear-framed glasses, loose cream long-sleeved blouse, the strap of a "
+          "plain canvas tote bag on her shoulder",
+  "jules": "Jules, a 31-year-old adult Indonesian man, street musician, shoulder-length wavy black hair tucked "
+           "behind the ears, light stubble, medium brown skin, loose white linen shirt with rolled sleeves, the "
+           "strap of an acoustic guitar across the chest",
+  "dana": "Dana, a 38-year-old adult Indonesian woman, busy corporate manager, wearing a sleek plain navy hijab, "
+          "warm brown skin, tailored charcoal blazer over a silk ivory blouse, small pearl stud earrings, holding a "
+          "smartphone",
+ },
+ "buenosaires": {
+  "maya": "Maya, a 24-year-old adult Argentine woman from Buenos Aires, lifestyle influencer, long wavy dark brown "
+          "hair with honey highlights and a middle part, warm brown eyes, light natural makeup, oversized soft "
+          "lilac linen shirt open over a plain white tank top, small gold hoop earrings, holding a smartphone",
+  "theo": "Theo, a 27-year-old adult Argentine man from Buenos Aires, specialty coffee barista, messy dark brown "
+          "wavy hair pushed back, short trimmed dark beard, thin round black metal glasses, plain mustard yellow "
+          "t-shirt under a brown canvas apron",
+  "ray":  "Ray, a 58-year-old Argentine man from Buenos Aires, veteran Buenos Aires taxi driver, thick grey hair "
+          "combed back, neat grey moustache, warm weathered face with laugh lines, light blue short-sleeved "
+          "collared shirt, a plain wristwatch",
+  "iris": "Iris, a 29-year-old adult Argentine woman from Buenos Aires, bookworm, dark brown hair in a loose low "
+          "bun with a few loose strands, thin tortoiseshell round glasses, soft terracotta cardigan over a white "
+          "collared blouse, the strap of a plain canvas tote bag on her shoulder",
+  "jules": "Jules, a 31-year-old adult Argentine man from Buenos Aires, street musician, shoulder-length dark "
+           "brown wavy hair tucked behind the ears, light stubble, open faded denim shirt over a plain charcoal "
+           "t-shirt, the strap of an acoustic guitar across the chest",
+  "dana": "Dana, a 38-year-old adult Argentine woman from Buenos Aires, busy corporate manager, sleek straight "
+          "shoulder-length black hair, tailored charcoal grey blazer over a silk cream blouse, small gold stud "
+          "earrings, holding a smartphone",
+ },
 }
-SEED0 = {"prague": 1101, "tokyo": 1201, "moscow": 1301, "istanbul": 1401, "rio": 1501, "hongkong": 1701}
+SEED0 = {"prague": 1101, "tokyo": 1201, "moscow": 1301, "istanbul": 1401, "rio": 1501, "hongkong": 1701, "havana": 2161, "paris": 2261, "london": 2361, "berlin": 2461, "rome": 2561, "tehran": 2661, "jakarta": 2761, "buenosaires": 2861}
 IDS = ["maya", "theo", "ray", "iris", "jules", "dana"]
 out = []
 
@@ -143,6 +302,23 @@ if mode == "fix-rio":  # rio-npc oprava (stejné seedy): bust Mayi s odhaleným 
         f"head and shoulders portrait of {NPC['rio']['ray']}, {EXPR['happy']}, facing the viewer, centered, nothing "
         f"else in the picture, plain flat light grey background. {STYLE}. {NOTXT}.",
         NEG + NEG_CITY["rio"] + ", taxi sign, roof sign, car")
+    for j in out:
+        print(json.dumps(j))
+    sys.exit()
+if mode == "fix-cities8":  # cities8-npc review: Ray's taxi roof sign with letters (Havana 3x, London annoyed),
+    # Jules' bust in Rome drawn inside a card frame. Same seeds, nothing else in the picture.
+    for city, nid, ex in (("havana", "ray", "happy"), ("havana", "ray", "neutral"), ("havana", "ray", "bust"),
+                          ("london", "ray", "annoyed"), ("rome", "jules", "bust")):
+        desc, seed = NPC[city][nid], SEED0[city] + IDS.index(nid)
+        neg = NEG + NEG_CITY.get(city, "") + ", taxi sign, roof sign, car, steering wheel, frame, border, card"
+        if ex == "bust":
+            job(f"npc/{city}/{nid}_bust", 768, 1280, seed,
+                f"waist-up character card of {desc}, {EXPR['happy']}, confident pose, centered, nothing else in the "
+                f"picture, plain flat light grey background edge to edge. {STYLE}. {NOTXT}.", neg)
+        else:
+            job(f"npc/{city}/{nid}_{ex}", 1024, 1024, seed,
+                f"head and shoulders portrait of {desc}, {EXPR[ex]}, facing the viewer, centered, nothing else in "
+                f"the picture, plain flat light grey background. {STYLE}. {NOTXT}.", neg)
     for j in out:
         print(json.dumps(j))
     sys.exit()

@@ -4,7 +4,7 @@ import 'package:drive_core/drive_core.dart';
 import 'package:shared_gen/shared_gen.dart';
 
 import 'car_sprites.dart';
-import 'traffic_painter.dart' show addTrafficSprite;
+import 'traffic_painter.dart' show addTrafficSprite, paintRamCar;
 import 'relief.dart';
 
 /// Sprite id of the patrols (specs/art.md v2 "Auta"; not tinted, same in every city).
@@ -29,6 +29,22 @@ void paintPolice(
   for (final c in traffic.cars) {
     if (!c.police || c.layer != layer) continue;
     final hl = c.halfLength, hw = c.halfWidth;
+    if (c.ram.shows) {
+      paintRamCar(
+        canvas,
+        c.x,
+        c.y,
+        c.layer,
+        c.heading,
+        hl,
+        hw,
+        c.ram,
+        const Color(Tokens.colorPoliceBody),
+        tuning.ram,
+        shadow: shadow,
+      );
+      continue;
+    }
     final (px, py) = mapRelief.onMap(c.x, c.y, c.layer);
     canvas.save();
     canvas.translate(px, py);

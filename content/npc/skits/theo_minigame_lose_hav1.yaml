@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo right after he beat the player at a dice game at a table outside Café Plaza Vieja, the fountain splashing nearby.
+id: theo_minigame_lose_hav1
+character: theo
+context: minigame_lose
+city: havana
+beats:
+  - npc:
+      en: "Ten thousand. I got there first. Sorry. The dice love me. They're the only ones in this square who do."
+      cs: "Deset tisíc. Byl jsem tam první. Promiň. Kostky mě milují. Jsou jediné na tomhle náměstí, kdo mě miluje."
+    replies:
+      flirt:
+        en: "Not the only ones, maybe."
+        cs: "Možná ne jediné."
+      joke:
+        en: "The dice are bribed. With coffee."
+        cs: "Kostky jsou podplacené. Kafem."
+      dry:
+        en: "Good game. You took some risks."
+        cs: "Dobrá hra. Riskoval jsi."
+    reactions:
+      flirt:
+        en: "Maybe. Careful. I'm on a winning streak."
+        cs: "Možná. Opatrně. Mám vítěznou šňůru."
+      joke:
+        en: "Only espresso. They have standards."
+        cs: "Jen espressem. Mají nároky."
+      dry:
+        en: "Risk is like an extra shot. Sometimes it pays."
+        cs: "Riziko je jako dvojitá dávka. Někdy se vyplatí."
+  - npc:
+      en: "The square is so pretty it's distracting. Pink, yellow, turquoise. I lost two rounds just looking at the windows."
+      cs: "To náměstí je tak hezké, že rozptyluje. Růžová, žlutá, tyrkysová. Dvě kola jsem prohrál jen tím, že jsem koukal na okna."
+    replies:
+      flirt:
+        en: "I lost all of them looking at you."
+        cs: "Já prohrál všechna, protože jsem koukal na tebe."
+      joke:
+        en: "The windows are cheating for me. Clearly."
+        cs: "Okna podvádějí v můj prospěch. Jasně."
+      dry:
+        en: "It's a beautiful place to play."
+        cs: "Je to krásné místo na hru."
+    reactions:
+      flirt:
+        en: "That's a terrible strategy. I approve."
+        cs: "To je příšerná strategie. Schvaluju."
+      joke:
+        en: "Then they're bad at it. You still lost."
+        cs: "Tak jim to moc nejde. Stejně jsi prohrál."
+      dry:
+        en: "The best. Even losing is pretty here."
+        cs: "Nejlepší. I prohrávat je tu hezké."
+  - npc:
+      en: "The coffee here is good. Not as good as mine. But the view adds two points. View is part of the flavour."
+      cs: "Kafe tu je dobré. Ne tak dobré jako moje. Ale výhled přidává dva body. Výhled je součást chuti."
+    replies:
+      flirt:
+        en: "And the company?"
+        cs: "A společnost?"
+      joke:
+        en: "So your coffee needs a better view."
+        cs: "Takže tvoje kafe potřebuje lepší výhled."
+      dry:
+        en: "That's a fair way to rate it."
+        cs: "To je fér hodnocení."
+    reactions:
+      flirt:
+        en: "Company adds one point. Today. Ask again tomorrow."
+        cs: "Společnost přidává jeden bod. Dneska. Zeptej se zítra."
+      joke:
+        en: "My view is a wall and a fridge. You're right."
+        cs: "Můj výhled je zeď a lednice. Máš pravdu."
+      dry:
+        en: "It's science. Coffee science. I made it up."
+        cs: "To je věda. Kávová věda. Vymyslel jsem ji."
+  - npc:
+      en: "The pigeons are getting brave. One is eyeing the sugar. Rematch, or do we defend the sugar first?"
+      cs: "Holubi začínají být odvážní. Jeden pokukuje po cukru. Odveta, nebo nejdřív ubráníme cukr?"
+    replies:
+      flirt:
+        en: "Rematch. I'll protect you from the pigeon."
+        cs: "Odveta. Před holubem tě ochráním."
+      joke:
+        en: "Let the pigeon play. It can't be worse than me."
+        cs: "Ať hraje holub. Horší než já být nemůže."
+      dry:
+        en: "Sugar first. Then rematch."
+        cs: "Nejdřív cukr. Pak odveta."
+    reactions:
+      flirt:
+        en: "My hero. With a napkin as a shield."
+        cs: "Můj hrdina. S ubrouskem jako štítem."
+      joke:
+        en: "The pigeon would win. I've seen it play."
+        cs: "Holub by vyhrál. Viděl jsem ho hrát."
+      dry:
+        en: "Priorities. Very good. You'd make a fine barista."
+        cs: "Priority. Velmi dobře. Byl by z tebe dobrý barista."
+  - npc:
+      en: "Okay, my break is over. Twenty minutes, one win, zero pigeons fed. Perfect break. See you around."
+      cs: "Dobře, pauza skončila. Dvacet minut, jedna výhra, nula nakrmených holubů. Dokonalá pauza. Uvidíme se."
+    replies:
+      flirt:
+        en: "Next break, same table?"
+        cs: "Příští pauzu u stejného stolu?"
+      joke:
+        en: "I'll practise on the pigeon."
+        cs: "Budu trénovat s holubem."
+      dry:
+        en: "Thanks for the game. See you."
+        cs: "Díky za hru. Uvidíme se."
+    reactions:
+      flirt:
+        en: "Same table. Bring luck. See you."
+        cs: "Stejný stůl. Přines štěstí. Uvidíme se."
+      joke:
+        en: "Good. He's better than you. See you."
+        cs: "Dobře. Je lepší než ty. Uvidíme se."
+      dry:
+        en: "See you. Tip the dice next time."
+        cs: "Uvidíme se. Příště dej kostkám spropitné."

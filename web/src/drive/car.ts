@@ -2,7 +2,7 @@ import { Body, Fixture, Polygon, World, type Vec2Value } from 'planck';
 
 import type { TuningDrive } from '../gen/tuning';
 import type { CarSpec } from '../gen/schema';
-import type { ControlInput } from './controls';
+import { fullThrottle, type ControlInput } from './controls';
 import { axleGrips, drivetrainOf, type AxleGrips, type Drivetrain } from './drivetrain';
 import { uturnConfig, uturnInit, uturnStep, type UturnAction, type UturnConfig, type UturnState } from './uturn';
 
@@ -17,6 +17,8 @@ export const CAT_PARKED = 8;
 export const CAT_TRAM = 64;
 /** Pedestrian-zone bollard lines (specs/zones.md): static, layer 0, collide with the player only. */
 export const CAT_ZONE = 32;
+/** A car flung by the player's tank (specs/ram.md): collides with traffic, parked cars, trams, buildings and the player. */
+export const CAT_FLYING = 128;
 
 /**
  * Whether the player's mask contains CAT_ZONE (specs/zones.md "Kdo smí do zóny"): micro vehicles
@@ -111,7 +113,7 @@ export class Car {
       friction: t.carFriction,
       restitution: t.carRestitution,
       filterCategoryBits: CAT_CAR,
-      filterMaskBits: CAT_BUILDINGS | CAT_TRAFFIC | CAT_PARKED | CAT_TRAM,
+      filterMaskBits: CAT_BUILDINGS | CAT_TRAFFIC | CAT_PARKED | CAT_TRAM | CAT_FLYING,
     });
     // Same mass as client F: its density over the area of the rounded box, not of the chamfer.
     const density = spec.mass / (4 * this.halfLength * this.halfWidth);
@@ -184,7 +186,7 @@ export class Car {
     // Buildings, parked cars and bollards only exist on the ground layer; bridges and tunnels use
     // rails instead. Traffic cars and trams switch their own masks by layer (traffic.ts, trams.ts).
     const ground = CAT_BUILDINGS | CAT_PARKED | (this.zone ? CAT_ZONE : 0);
-    this.fixture.setFilterData({ groupIndex: 0, categoryBits: CAT_CAR, maskBits: (this.layer === 0 ? ground : 0) | CAT_TRAFFIC | CAT_TRAM });
+    this.fixture.setFilterData({ groupIndex: 0, categoryBits: CAT_CAR, maskBits: (this.layer === 0 ? ground : 0) | CAT_TRAFFIC | CAT_TRAM | CAT_FLYING });
   }
 
   /**
@@ -220,7 +222,10 @@ export class Car {
     if (spec.class !== 'micro' && this.uturnSpin(input, dt, speedF, vx, vy, fx, fy)) return;
 
     // Longitudinal: auto-throttle to cruise (or top with boost), brake, reverse.
-    const wantSpeed = input.boost ? topSpeed : Math.min(cruise, topSpeed);
+    // v8: with a controller throttle the wanted speed follows the trigger.
+    const pedal = input.pedal;
+    const pedalThr = input.boost ? 1 : clamp(input.throttle, 0, 1);
+    const wantSpeed = input.boost ? topSpeed : Math.min(cruise * (pedal ? pedalThr : 1), topSpeed);
     let accel = 0;
     this.braking = false;
     this.reversing = false;
@@ -232,6 +237,11 @@ export class Car {
         this.reversing = true;
         accel = speedF > -t.reverseMaxMps ? -spec.power * this.powerScale * t.reversePower : 0;
       }
+    } else if (pedal) {
+      // v8: throttle up to the wanted speed, engine braking above it; off the throttle it coasts.
+      if (pedalThr <= 0) accel = speedF > 0 ? -Math.min(t.pedal.coastMps2, speedF / dt) : 0;
+      else if (speedF > wantSpeed + t.overspeedMps) accel = -t.engineBrakeMps2;
+      else if (speedF < wantSpeed) accel = spec.power * this.powerScale * pedalThr * (1 - clamp(speedF / topSpeed, 0, 1) ** 2);
     } else if (!input.coast) {
       const auto = input.throttle <= 0;
       const thr = auto ? (speedF < wantSpeed ? 1 : 0) : input.throttle;
@@ -256,7 +266,7 @@ export class Car {
     this.accel = accel;
     const rearOff = -this.axleOffset;
     const d = this.drivetrain;
-    const full = input.boost || input.throttle > 0;
+    const full = fullThrottle(input, t);
     // v6 power yaw: full throttle on a driven rear axle kicks the tail towards the steer, like the
     // handbrake, until the slip angle into the turn reaches power_yaw_max_slip_rad.
     if (d !== null && d.powerYaw > 0 && full && accel > 0 && !input.handbrake && speedF > t.handbrakeMinMps &&
@@ -301,7 +311,7 @@ export class Car {
     const g = this.uturn, a = this.uturnAct, u = this.t.uturn, body = this.body;
     const spinning = g.phase === 'spin' || g.phase === 'donut';
     a.handbrake = input.handbrake;
-    a.throttle = input.boost || input.throttle > 0;
+    a.throttle = fullThrottle(input, this.t);
     a.steerPm = Math.round(clamp(input.steer, -1, 1) * 1000);
     a.speedCms = Math.floor(speedF * 100);
     a.rotMrad = spinning ? Math.floor(this.uturnRot * 1000) : 0;
@@ -326,7 +336,7 @@ export class Car {
       body.setAngularVelocity(0);
     }
     if (g.phase === 'donut') {
-      this.donutStep(input.boost || input.throttle > 0, dt, fx, fy);
+      this.donutStep(fullThrottle(input, this.t), dt, fx, fy);
       return true;
     }
     if (g.phase !== 'spin') return false;

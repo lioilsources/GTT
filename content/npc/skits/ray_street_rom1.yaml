@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray drinking from a street fountain by the Circo Massimo on a scorching August afternoon, his white taxi parked in the shade of the pines.
+id: ray_street_rom1
+character: ray
+context: street
+city: rome
+beats:
+  - npc:
+      en: "Come, come. The fountain is free and the water is cold. August in Rome. The asphalt is soft like cheese. My taxi is in the shade, resting. Like a smart animal."
+      cs: "Pojď, pojď. Kašna je zdarma a voda studená. Srpen v Římě. Asfalt je měkký jako sýr. Taxík mám ve stínu, odpočívá. Jako chytré zvíře."
+    replies:
+      flirt:
+        en: "Cold water and good company. Perfect."
+        cs: "Studená voda a dobrá společnost. Dokonalé."
+      joke:
+        en: "Cheese asphalt. Do you sell it by the weight?"
+        cs: "Sýrový asfalt. Prodáváš ho na váhu?"
+      dry:
+        en: "Thanks. Is it really safe to drink?"
+        cs: "Díky. Dá se to opravdu pít?"
+    reactions:
+      flirt:
+        en: "Good company? I'm sweating like a radiator. You're too kind."
+        cs: "Dobrá společnost? Potím se jako radiátor. Jsi moc hodný."
+      joke:
+        en: "Ha! By the kilometre. Very cheap. Nobody wants it."
+        cs: "Cha! Na kilometry. Velmi levně. Nikdo ho nechce."
+      dry:
+        en: "Safe? Rome drinks from these for a hundred and fifty years. From the aqueducts for two thousand."
+        cs: "Jestli se to dá pít? Řím z nich pije sto padesát let. Z akvaduktů dva tisíce."
+  - npc:
+      en: "Watch. You put your finger here, on the end. The water jumps up from the little hole on top. Straight into your mouth. Roman engineering."
+      cs: "Dívej. Prst sem, na konec. Voda vyskočí nahoru dírkou na vrchu. Rovnou do pusy. Římské inženýrství."
+    replies:
+      flirt:
+        en: "Show me again. I'm a slow learner. On purpose."
+        cs: "Ukaž mi to znovu. Učím se pomalu. Schválně."
+      joke:
+        en: "And if I miss, free shower."
+        cs: "A když minu, sprcha zdarma."
+      dry:
+        en: "Clever. Let me try."
+        cs: "Chytré. Nech mě to zkusit."
+    reactions:
+      flirt:
+        en: "Slow on purpose? Ha. At my age everything is slow. Not on purpose."
+        cs: "Pomalu schválně? Cha. V mém věku je pomalé všechno. Ne schválně."
+      joke:
+        en: "In August that is not a mistake. That is a gift."
+        cs: "V srpnu to není chyba. To je dar."
+      dry:
+        en: "Good. Bend a little. Not your nose. Your mouth. There."
+        cs: "Dobře. Trochu se předkloň. Ne nos. Pusu. Tak."
+  - npc:
+      en: "Down there, the Circo Massimo. Now grass and joggers. Once chariots and huge crowds shouting. My theory: Romans always liked traffic. They just made it a sport."
+      cs: "Tamhle dole je Circo Massimo. Dnes tráva a běžci. Kdysi vozy a obrovské křičící davy. Moje teorie: Římané měli dopravu vždycky rádi. Jen z ní udělali sport."
+    replies:
+      flirt:
+        en: "You'd have been a champion."
+        cs: "Ty bys byl šampion."
+      joke:
+        en: "And today it's still a sport. With horns."
+        cs: "A dneska je to pořád sport. S klaksony."
+      dry:
+        en: "The joggers look hot."
+        cs: "Ti běžci vypadají uvařeně."
+    reactions:
+      flirt:
+        en: "A champion of the taxi rank. Gold medal in waiting."
+        cs: "Šampion stanoviště taxíků. Zlatá medaile v čekání."
+      joke:
+        en: "With horns and no rules. More exciting than chariots."
+        cs: "S klaksony a bez pravidel. Napínavější než vozy."
+      dry:
+        en: "Running at three o'clock in August. The only thing crazier is driving a taxi."
+        cs: "Běhat ve tři odpoledne v srpnu. Šílenější je jen řídit taxík."
+  - npc:
+      en: "My wife packed me a sandwich. Mortadella. She says if I eat in the taxi, I eat in traffic, and that's bad for the soul. So I eat here."
+      cs: "Žena mi zabalila sendvič. S mortadelou. Říká, že když jím v taxíku, jím v dopravě, a to je špatné pro duši. Tak jím tady."
+    replies:
+      flirt:
+        en: "Your wife is a lucky woman."
+        cs: "Tvoje žena má štěstí."
+      joke:
+        en: "Is a fountain good for the soul?"
+        cs: "A kašna je dobrá pro duši?"
+      dry:
+        en: "She's right. Take a break."
+        cs: "Má pravdu. Dej si pauzu."
+    reactions:
+      flirt:
+        en: "Lucky? She'd laugh. She says I'm a good man and a terrible parker."
+        cs: "Štěstí? Ta by se smála. Říká, že jsem dobrý chlap a hrozný parkovač."
+      joke:
+        en: "Water and shade and a sandwich. Better than a doctor."
+        cs: "Voda, stín a sendvič. Lepší než doktor."
+      dry:
+        en: "She's always right. Thirty-two years. I'm still checking."
+        cs: "Má pravdu vždycky. Třicet dva let. Pořád to ověřuju."
+  - npc:
+      en: "Okay. Ten minutes of soul, finished. Back to the taxi. Drink from the fountains, stay in the shade, and never park on the tram tracks. Ciao."
+      cs: "Dobře. Deset minut pro duši, hotovo. Zpátky do taxíku. Pij z kašen, drž se ve stínu a nikdy neparkuj na kolejích tramvaje. Ciao."
+    replies:
+      flirt:
+        en: "See you at the next fountain, Ray."
+        cs: "Uvidíme se u další kašny, Rayi."
+      joke:
+        en: "Never on the tracks. Only on the cheese."
+        cs: "Nikdy na kolejích. Jen na sýru."
+      dry:
+        en: "Thanks for the tips. Drive safe."
+        cs: "Díky za rady. Jeď opatrně."
+    reactions:
+      flirt:
+        en: "There are two thousand. You'll find me at one of them. Ciao."
+        cs: "Je jich dva tisíce. U jedné z nich mě najdeš. Ciao."
+      joke:
+        en: "Ha! On the cheese is fine. It's soft. Ciao!"
+        cs: "Cha! Na sýru je to v pořádku. Je měkký. Ciao!"
+      dry:
+        en: "Always. Thirty years without a ticket. Almost. Ciao."
+        cs: "Vždycky. Třicet let bez pokuty. Skoro. Ciao."

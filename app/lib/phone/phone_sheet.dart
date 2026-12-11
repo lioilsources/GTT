@@ -227,6 +227,34 @@ class _BarButton extends StatelessWidget {
   );
 }
 
+/// Columns, icon cell and vertical padding of the phone home screen so that all [apps] icons and
+/// the optional full-width row of height [extraH] fit [h] (D1, plan 09: on a landscape phone the
+/// 4-column grid ran below the sheet and its last row was clipped). Portrait keeps 4 columns of up
+/// to 80 px and the wide padding; a short sheet first drops to the narrow padding, then adds
+/// columns. [labelH] is the height of one icon label.
+({int cols, double cell, double padV}) phoneHomeLayout(
+  double w,
+  double h,
+  int apps, {
+  double extraH = 0,
+  double labelH = Tokens.fontFaint * 1.5,
+}) {
+  double need(int cols, double padV) {
+    final cell = math.min(80.0, w / cols);
+    final rows = (apps / cols).ceil();
+    final extra = extraH > 0 ? Tokens.spaceLg + extraH : 0.0;
+    return 2 * padV + rows * (cell * 0.7 + Tokens.spaceXs + labelH) + (rows - 1) * Tokens.spaceLg + extra;
+  }
+
+  for (var cols = 4; cols <= math.max(4, apps); cols++) {
+    for (final padV in const [Tokens.spaceXl, Tokens.spaceSm]) {
+      if (need(cols, padV) <= h) return (cols: cols, cell: math.min(80.0, w / cols), padV: padV);
+    }
+  }
+  final cols = math.max(4, apps);
+  return (cols: cols, cell: math.min(80.0, w / cols), padV: Tokens.spaceSm);
+}
+
 class _Home extends StatelessWidget {
   const _Home({required this.phone});
   final PhoneController phone;
@@ -234,19 +262,27 @@ class _Home extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final cell = math.min(80.0, box.maxWidth / 4);
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: Tokens.spaceXl, horizontal: Tokens.spaceSm),
+      final label = MediaQuery.textScalerOf(context).scale(Tokens.fontFaint) * 1.5;
+      final g = phoneHomeLayout(
+        box.maxWidth,
+        box.maxHeight,
+        PhoneAppId.values.length,
+        labelH: label,
+        extraH: phone.onToRoad == null ? 0 : kMinInteractiveDimension,
+      );
+      // The scroll view is only a safety net (large text): the layout above fits the icons.
+      return SingleChildScrollView(
+        padding: EdgeInsets.symmetric(vertical: g.padV, horizontal: Tokens.spaceSm),
         child: Wrap(
           runSpacing: Tokens.spaceLg,
           children: [
             for (final id in PhoneAppId.values)
               SizedBox(
-                width: (box.maxWidth - 2 * Tokens.spaceSm) / 4,
+                width: (box.maxWidth - 2 * Tokens.spaceSm) / g.cols,
                 child: _AppIcon(
                   id: id,
                   icon: _icons[id]!,
-                  size: cell * 0.7,
+                  size: g.cell * 0.7,
                   label: phoneText(context, messageKey('app_${id.name}')),
                   onTap: phoneApps.containsKey(id) ? () => phone.launch(id) : null,
                 ),

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo sitting on the riverside wall outside Tate Modern on a grey morning, judging a takeaway coffee while the Thames runs brown and fast below.
+id: theo_street_lon1
+character: theo
+context: street
+city: london
+beats:
+  - npc:
+      en: "Careful, the wall's wet. Everything's wet. It's London. I'm judging this coffee. From the stall by the bridge. It's... fine. That's the cruellest word I know."
+      cs: "Opatrně, zeď je mokrá. Všechno je mokré. Je to Londýn. Hodnotím tohle kafe. Je ze stánku u mostu. Je… v pohodě. To je to nejkrutější slovo, které znám."
+    replies:
+      flirt:
+        en: "You look good judging things."
+        cs: "Při hodnocení vypadáš dobře."
+      joke:
+        en: "Fine? Should I call an ambulance for it?"
+        cs: "V pohodě? Mám mu zavolat sanitku?"
+      dry:
+        en: "Is the gallery open yet?"
+        cs: "Je už galerie otevřená?"
+    reactions:
+      flirt:
+        en: "Thanks. I've had practice. Mostly with coffee."
+        cs: "Díky. Mám praxi. Hlavně s kafem."
+      joke:
+        en: "It's beyond help. Let it go peacefully."
+        cs: "Tomu už není pomoci. Ať odejde v klidu."
+      dry:
+        en: "Ten o'clock. I come early to sit here. The building looks better when it's empty. Like me."
+        cs: "V deset. Chodím sem dřív, abych tu poseděl. Ta budova vypadá líp, když je prázdná. Jako já."
+  - npc:
+      en: "That chimney behind us. This used to be a power station. Now it's art. I find that hopeful. Maybe one day I'll stop being a barista and become a gallery."
+      cs: "Ten komín za námi. Tohle bývala elektrárna. Teď je to umění. To mi přijde nadějné. Třeba jednou přestanu být baristou a stanu se galerií."
+    replies:
+      flirt:
+        en: "You're already a work of art."
+        cs: "Už teď jsi umělecké dílo."
+      joke:
+        en: "You'd need a bigger chimney."
+        cs: "Potřeboval bys větší komín."
+      dry:
+        en: "The turbine hall inside is huge."
+        cs: "Turbínová hala uvnitř je obrovská."
+    reactions:
+      flirt:
+        en: "That's the corniest thing I've heard this week. I liked it. Don't tell anyone."
+        cs: "To je ta nejkýčovitější věc, co jsem tenhle týden slyšel. Líbila se mi. Nikomu to neříkej."
+      joke:
+        en: "I have a very tall hat. It's at home."
+        cs: "Mám hodně vysoký klobouk. Je doma."
+      dry:
+        en: "Huge. It used to hold the generators. Now it holds echoes. And school trips."
+        cs: "Obrovská. Bývaly v ní generátory. Teď v ní je ozvěna. A školní výlety."
+  - npc:
+      en: "Look at the river. Brown, fast, completely unbothered. Two tides a day. It doesn't care about anyone's coffee. I envy it."
+      cs: "Podívej se na řeku. Hnědá, rychlá, úplně v klidu. Dvakrát denně příliv. Nezajímá ji ničí kafe. Závidím jí."
+    replies:
+      flirt:
+        en: "I'd sit here and watch it with you."
+        cs: "Klidně ji tu s tebou budu pozorovat."
+      joke:
+        en: "It's the colour of a bad flat white."
+        cs: "Má barvu špatného flat white."
+      dry:
+        en: "It moves fast here. Strong current."
+        cs: "Teče tu rychle. Silný proud."
+    reactions:
+      flirt:
+        en: "Then sit. On the dry bit. There's one dry bit. I found it."
+        cs: "Tak si sedni. Na suchý kousek. Je tu jeden suchý kousek. Našel jsem ho."
+      joke:
+        en: "Exactly. That's why I can't stop looking. It's research."
+        cs: "Přesně. Proto se nemůžu přestat dívat. Je to výzkum."
+      dry:
+        en: "Strong current, low tide. You can see the beach down there. Mud and old clay pipes."
+        cs: "Silný proud, odliv. Dole je vidět pláž. Bahno a staré hliněné dýmky."
+  - npc:
+      en: "A boat just went past. No name I could read, just white and fast. Commuters on the river. The only way to commute. With a view and no traffic lights."
+      cs: "Zrovna proplula loď. Žádné jméno, co bych přečetl, jen bílá a rychlá. Dojíždění po řece. Jediný správný způsob. S výhledem a bez semaforů."
+    replies:
+      flirt:
+        en: "I'd take the boat if you were on it."
+        cs: "Lodí jen s tebou."
+      joke:
+        en: "Do they serve coffee on the boat?"
+        cs: "Podávají na lodi kafe?"
+      dry:
+        en: "The river boats are quick. Good for getting across town."
+        cs: "Říční lodě jsou rychlé. Dobré na přejezd přes město."
+    reactions:
+      flirt:
+        en: "I'm on it on Sundays. The nine fifteen. Not that you'd remember."
+        cs: "V neděli jím jezdím. V devět patnáct. Nepamatuj si to."
+      joke:
+        en: "They do. I've reviewed it. One star. The view gets four."
+        cs: "Podávají. Ohodnotil jsem ho. Jedna hvězdička. Výhled dostal čtyři."
+      dry:
+        en: "Quick, quiet, and nobody hogs the armrest. Best transport in London."
+        cs: "Rychlé, tiché a nikdo vám nebere opěrku. Nejlepší doprava v Londýně."
+  - npc:
+      en: "Right, ten o'clock. The doors are opening. I'm going to stand in front of one painting for forty minutes. Don't wait for me. Bye."
+      cs: "Tak jo, deset hodin. Otevírají. Jdu se postavit před jeden obraz na čtyřicet minut. Nečekej na mě. Ahoj."
+    replies:
+      flirt:
+        en: "I'll wait. Forty minutes isn't long."
+        cs: "Počkám. Čtyřicet minut není dlouho."
+      joke:
+        en: "Which painting? I'll stand behind you."
+        cs: "Který obraz? Postavím se za tebe."
+      dry:
+        en: "Enjoy the gallery. Bye, Theo."
+        cs: "Užij si galerii. Ahoj, Theo."
+    reactions:
+      flirt:
+        en: "It is when the coffee's only fine. But okay. Bye."
+        cs: "Je, když je kafe jen v pohodě. Ale dobře. Ahoj."
+      joke:
+        en: "A big grey one. It's grey on purpose. Like the sky. Bye."
+        cs: "Velký šedý. Je šedý schválně. Jako obloha. Ahoj."
+      dry:
+        en: "I will. Slowly. Bye."
+        cs: "Užiju. Pomalu. Ahoj."

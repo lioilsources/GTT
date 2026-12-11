@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris at a corner table in Bar Son de Obispo with a paperback and a lemonade, trying to read while a son band plays three metres away.
+id: iris_bar_hav1
+character: iris
+context: bar
+city: havana
+beats:
+  - npc:
+      en: "Hi. I came in to read. Then a band started three metres from my table. I've been on the same page for twenty minutes."
+      cs: "Ahoj. Přišla jsem si sem číst. Pak tři metry od mého stolu začala hrát kapela. Už dvacet minut jsem na stejné stránce."
+    replies:
+      flirt:
+        en: "Maybe the page is just that good. Or the company could be better."
+        cs: "Možná je ta stránka tak dobrá. Nebo by mohla být lepší společnost."
+      joke:
+        en: "Read in rhythm. One sentence per bar."
+        cs: "Čti do rytmu. Jedna věta na takt."
+      dry:
+        en: "A bar on Obispo isn't the quietest spot."
+        cs: "Bar na Obispu není zrovna nejtišší místo."
+    reactions:
+      flirt:
+        en: "The page is fine. The company is... still being evaluated."
+        cs: "Stránka je v pořádku. Společnost se... ještě hodnotí."
+      joke:
+        en: "I tried. I ended up reading the bass line."
+        cs: "Zkoušela jsem to. Skončila jsem u čtení basové linky."
+      dry:
+        en: "I know. I'm stubborn. And the lemonade is good."
+        cs: "Já vím. Jsem tvrdohlavá. A limonáda je dobrá."
+  - npc:
+      en: "It's a novel about a lighthouse keeper. Very quiet book. Wrong place for it, I suppose. Or exactly the right one."
+      cs: "Je to román o strážci majáku. Velmi tichá kniha. Asi na špatném místě. Nebo právě na tom správném."
+    replies:
+      flirt:
+        en: "I'd keep a lighthouse with you."
+        cs: "S tebou bych hlídal maják."
+      joke:
+        en: "The El Morro lighthouse is just across the bay. Research trip?"
+        cs: "Maják na El Morru je hned přes záliv. Výzkumná cesta?"
+      dry:
+        en: "Contrast helps sometimes."
+        cs: "Kontrast někdy pomáhá."
+    reactions:
+      flirt:
+        en: "It's a lonely job. That's the whole point of the book."
+        cs: "Je to osamělá práce. O tom celá ta kniha je."
+      joke:
+        en: "I'd take the ferry. With the book. Not with you. Maybe."
+        cs: "Jela bych lodičkou. S knihou. Ne s tebou. Možná."
+      dry:
+        en: "That's what I'm telling myself. It's working a little."
+        cs: "To si říkám taky. Trochu to funguje."
+  - npc:
+      en: "The singer keeps looking at my book. I think he's offended. Should I applaud? I lost count of the songs."
+      cs: "Zpěvák se pořád dívá na mou knihu. Myslím, že se urazil. Mám zatleskat? Ztratila jsem počet písní."
+    replies:
+      flirt:
+        en: "Clap for him. Smile for me."
+        cs: "Zatleskej jemu. Usměj se na mě."
+      joke:
+        en: "Hold the book up. Let him read along."
+        cs: "Zvedni knihu. Ať si čte s tebou."
+      dry:
+        en: "Clap at the end of this one. It's almost over."
+        cs: "Zatleskej na konci téhle. Už končí."
+    reactions:
+      flirt:
+        en: "That's two tasks. I can manage one at a time."
+        cs: "To jsou dva úkoly. Zvládnu jeden po druhém."
+      joke:
+        en: "Ha. He'd probably sing it better than I read it."
+        cs: "Cha. Nejspíš by ji zazpíval líp, než ji čtu já."
+      dry:
+        en: "Good. I'll trust you. You've been counting."
+        cs: "Dobře. Budu ti věřit. Ty jsi počítal."
+  - npc:
+      en: "I'll admit something. I tapped my foot during the last song. The lighthouse keeper would be disappointed."
+      cs: "Něco přiznám. Při poslední písni jsem podupávala. Strážce majáku by byl zklamaný."
+    replies:
+      flirt:
+        en: "I wouldn't be. I'd ask you to dance."
+        cs: "Já bych nebyl. Já bych tě vyzval k tanci."
+      joke:
+        en: "Lighthouse keepers tap their feet too. Secretly."
+        cs: "Strážci majáků taky podupávají. Tajně."
+      dry:
+        en: "The music's good. It's allowed."
+        cs: "Hudba je dobrá. Je to dovolené."
+    reactions:
+      flirt:
+        en: "Dance? Here? With people watching? ...Maybe one song."
+        cs: "Tančit? Tady? Před lidmi? ...Možná jednu písničku."
+      joke:
+        en: "Alone at night, in a big empty tower. I like that theory."
+        cs: "Sami v noci, ve velké prázdné věži. Ta teorie se mi líbí."
+      dry:
+        en: "Allowed. Okay. I'll stop feeling guilty."
+        cs: "Dovolené. Dobře. Přestanu mít výčitky."
+  - npc:
+      en: "They're taking a break. Silence. Finally. And now I don't want to read. I'll finish the chapter at home. Bye."
+      cs: "Mají pauzu. Ticho. Konečně. A teď se mi číst nechce. Kapitolu dočtu doma. Ahoj."
+    replies:
+      flirt:
+        en: "Come back for the second set. I'll save you a seat."
+        cs: "Přijď na druhý set. Podržím ti místo."
+      joke:
+        en: "That's the music's revenge."
+        cs: "To je pomsta hudby."
+      dry:
+        en: "Good night. Enjoy the book."
+        cs: "Dobrou noc. Užij si knihu."
+    reactions:
+      flirt:
+        en: "Maybe. If the lighthouse keeper allows it. Bye."
+        cs: "Možná. Jestli to strážce majáku dovolí. Ahoj."
+      joke:
+        en: "A sweet revenge. I'll forgive it. Bye."
+        cs: "Sladká pomsta. Odpustím jí. Ahoj."
+      dry:
+        en: "Thank you. Quiet night, finally. Bye."
+        cs: "Děkuju. Konečně tichá noc. Ahoj."

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana walking fast along the arcades of Rue de Rivoli on a bright cold morning, a coffee in hand, heading to a meeting near the Opéra.
+id: dana_street_par1
+character: dana
+context: street
+city: paris
+beats:
+  - npc:
+      en: "Excuse me, walking. Walking and talking. You can walk with me if you keep up. I have a meeting by the Opéra in eleven minutes."
+      cs: "Pardon, jdu. Jdu a mluvím. Můžeš jít se mnou, jestli stačíš. Za jedenáct minut mám schůzku u Opéry."
+    replies:
+      flirt:
+        en: "I'd keep up with you anywhere."
+        cs: "Stačím ti kamkoli."
+      joke:
+        en: "Eleven minutes? That's a whole holiday."
+        cs: "Jedenáct minut? To je celá dovolená."
+      dry:
+        en: "Sure. Which way?"
+        cs: "Jasně. Kudy?"
+    reactions:
+      flirt:
+        en: "Anywhere? I walk fast. We'll see."
+        cs: "Kamkoli? Chodím rychle. Uvidíme."
+      joke:
+        en: "Ha. For me, it's a long weekend."
+        cs: "Cha. Pro mě je to prodloužený víkend."
+      dry:
+        en: "Under the arcades, then up the Avenue de l'Opéra. Straight line. I like straight lines."
+        cs: "Pod podloubím a pak nahoru po Avenue de l'Opéra. Rovná čára. Mám ráda rovné čáry."
+  - npc:
+      en: "The arcades of Rivoli are my secret. Dry when it rains, shade when it's hot, and nobody stops to take photos here. Unlike the Louvre side."
+      cs: "Podloubí v Rivoli je moje tajemství. Sucho, když prší, stín, když je horko, a nikdo se tu nezastavuje fotit. Na rozdíl od strany u Louvru."
+    replies:
+      flirt:
+        en: "Your secret is safe with me."
+        cs: "Tvoje tajemství je u mě v bezpečí."
+      joke:
+        en: "I'll take a photo right now. Just to annoy you."
+        cs: "Teď tu udělám fotku. Naschvál."
+      dry:
+        en: "It's a smart route."
+        cs: "Je to chytrá trasa."
+    reactions:
+      flirt:
+        en: "Good. I don't share secrets with just anyone. Today is an exception."
+        cs: "Dobře. Tajemství neříkám jen tak někomu. Dneska je výjimka."
+      joke:
+        en: "Ha! Do it. I'll be in the next arcade already."
+        cs: "Cha! Jen do toho. Já už budu v dalším oblouku."
+      dry:
+        en: "Smart is efficient. Efficient is beautiful."
+        cs: "Chytré je efektivní. Efektivní je krásné."
+  - npc:
+      en: "In Paris, everyone thinks a meeting starts five minutes late. Not mine. Mine start on time. My team calls it the Dana quarter of an hour. Minus fifteen."
+      cs: "V Paříži si všichni myslí, že schůzka začíná o pět minut později. Moje ne. Moje začínají načas. Tým tomu říká Danina čtvrthodinka. Mínus patnáct."
+    replies:
+      flirt:
+        en: "I'd always be early for you."
+        cs: "Na tebe vždycky dorazím dřív."
+      joke:
+        en: "Your team must run on espresso."
+        cs: "Tvůj tým musí jet na espresso."
+      dry:
+        en: "Punctuality is rare."
+        cs: "Dochvilnost je vzácná."
+    reactions:
+      flirt:
+        en: "Early is good. Early with croissants is better."
+        cs: "Dřív je dobré. Dřív s croissanty je lepší."
+      joke:
+        en: "Espresso and fear. Mostly espresso."
+        cs: "Espresso a strach. Hlavně espresso."
+      dry:
+        en: "Rare and underrated. Like a parking spot in the Marais."
+        cs: "Vzácná a podceňovaná. Jako parkovací místo v Marais."
+  - npc:
+      en: "Look. The Opéra. Every morning I look at that gold on the roof and think: somebody finished this on time. Probably not. But it's still standing."
+      cs: "Koukni. Opéra. Každé ráno se dívám na to zlato na střeše a říkám si: tohle někdo dokončil včas. Asi ne. Ale pořád stojí."
+    replies:
+      flirt:
+        en: "It's beautiful. Like the person showing it to me."
+        cs: "Je nádherná. Jako ten, kdo mi ji ukazuje."
+      joke:
+        en: "Maybe they had a Dana quarter of an hour too."
+        cs: "Možná měli taky Daninu čtvrthodinku."
+      dry:
+        en: "It's an impressive building."
+        cs: "Je to působivá budova."
+    reactions:
+      flirt:
+        en: "Smooth. At this pace, smooth is impressive."
+        cs: "Uhlazené. V tomhle tempu je uhlazenost obdivuhodná."
+      joke:
+        en: "Fifteen years late. I checked. I'd have fired the architect. Kindly."
+        cs: "Patnáct let zpoždění. Ověřila jsem si to. Architekta bych propustila. Vlídně."
+      dry:
+        en: "It is. I come for the roof, I stay for nothing. I have meetings."
+        cs: "To je. Chodím sem kvůli střeše, nezůstávám kvůli ničemu. Mám schůzky."
+  - npc:
+      en: "Here's my building. Two minutes early. Thank you for walking. You were quick. Not bad. If you're around at six, I walk back the same way."
+      cs: "Tady je moje budova. Dvě minuty náskok. Díky za doprovod. Svižné tempo. Není špatné. Jestli tu budeš v šest, jdu zpátky stejnou cestou."
+    replies:
+      flirt:
+        en: "I'll be here at six. Exactly."
+        cs: "V šest tu budu. Přesně."
+      joke:
+        en: "Six or six minus fifteen?"
+        cs: "V šest, nebo v šest mínus patnáct?"
+      dry:
+        en: "Good luck with the meeting."
+        cs: "Hodně štěstí na schůzce."
+    reactions:
+      flirt:
+        en: "Exactly is my favourite word. See you at six."
+        cs: "Přesně je moje oblíbené slovo. V šest na viděnou."
+      joke:
+        en: "Ha! Minus fifteen. Obviously. Bye!"
+        cs: "Cha! Mínus patnáct. Samozřejmě. Ahoj!"
+      dry:
+        en: "Luck is for people without agendas. Thanks. Bye!"
+        cs: "Štěstí je pro lidi bez programu. Díky. Ahoj!"

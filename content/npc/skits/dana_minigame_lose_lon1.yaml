@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana right after she beat the player at darts in a narrow old tavern off Fleet Street on a wet evening, with a lime and soda because she's driving.
+id: dana_minigame_lose_lon1
+character: dana
+context: minigame_lose
+city: london
+beats:
+  - npc:
+      en: "Double top. Game over. I learned darts in my first job. Every Friday, this lane, these boards. Some skills don't expire."
+      cs: "Dvojitá dvacítka. Konec hry. Šipky jsem se naučila v první práci. Každý pátek, tahle ulička, tyhle terče. Některé dovednosti neexpirují."
+    replies:
+      flirt:
+        en: "You throw like you make decisions. Straight to the point."
+        cs: "Házíš, jako se rozhoduješ. Rovnou do terče."
+      joke:
+        en: "The board leans toward you. I could see it."
+        cs: "Ten terč se k tobě naklání. Bylo to vidět."
+      dry:
+        en: "Good game. Your finish was clean."
+        cs: "Dobrá hra. Zakončení bylo čisté."
+    reactions:
+      flirt:
+        en: "Straight to the point. I'll put that in my next review."
+        cs: "Rovnou do terče. Dám si to do příštího hodnocení."
+      joke:
+        en: "Then my darts would bounce your way. They didn't."
+        cs: "Pak by moje šipky odskakovaly k tobě. Neodskakovaly."
+      dry:
+        en: "Clean finish, clean exit. Same as projects."
+        cs: "Čisté zakončení, čistý odchod. Stejně jako u projektů."
+  - npc:
+      en: "Lime and soda for me. I'm driving home later. This place has been pouring drinks since before cars existed. It's earned some respect."
+      cs: "Pro mě limetka se sodou. Domů pak řídím. Tady točí pití od dob, kdy ještě nebyla auta. To si zaslouží respekt."
+    replies:
+      flirt:
+        en: "Then I'll respect you both. You and the tavern."
+        cs: "Tak budu respektovat oba. Tebe i tuhle krčmu."
+      joke:
+        en: "Was the dartboard here before cars too? It feels like it."
+        cs: "A terč tu byl taky před auty? Působí tak."
+      dry:
+        en: "Sensible. I'll have the same."
+        cs: "Rozumné. Dám si to samé."
+    reactions:
+      flirt:
+        en: "The tavern is older. I'm better at darts. Keep that in order."
+        cs: "Krčma je starší. Já jsem lepší v šipkách. Drž si to v pořadí."
+      joke:
+        en: "The board is new. The wall behind it is the original. Look at the holes."
+        cs: "Terč je nový. Zeď za ním je původní. Podívej se na ty díry."
+      dry:
+        en: "Good. Two sensible people. Statistically rare on a Friday."
+        cs: "Dobře. Dva rozumní lidé. V pátek statisticky vzácné."
+  - npc:
+      en: "My phone is buzzing on the bar. Four emails since we started. I'm ignoring them. That's my real victory tonight."
+      cs: "Na pultu mi bzučí telefon. Čtyři e-maily, co hrajeme. Ignoruju je. To je moje skutečná výhra večera."
+    replies:
+      flirt:
+        en: "At least I beat your phone for attention."
+        cs: "Aspoň jsem ti zajímavější než telefon."
+      joke:
+        en: "Your phone wants a rematch."
+        cs: "Tvůj telefon chce odvetu."
+      dry:
+        en: "Answer them if they matter."
+        cs: "Jestli jsou důležité, odpověz."
+    reactions:
+      flirt:
+        en: "More interesting than the phone. Worse at darts than me. Keep perspective."
+        cs: "Zajímavější než telefon. Horší v šipkách než já. Drž si perspektivu."
+      joke:
+        en: "My phone loses to everyone. That's why I keep it."
+        cs: "Můj telefon prohrává se všemi. Proto ho mám."
+      dry:
+        en: "They don't. Not until Monday."
+        cs: "Nejsou. Až do pondělí ne."
+  - npc:
+      en: "Rematch, or the chips they bring round at nine? They're thick, they're hot, and they're the only thing I don't schedule."
+      cs: "Odveta, nebo hranolky, které tu nosí v devět? Jsou tlusté, horké a jsou jediná věc, kterou si neplánuju."
+    replies:
+      flirt:
+        en: "Chips. My chances are better against chips."
+        cs: "Hranolky. Proti hranolkům mám větší šanci."
+      joke:
+        en: "Rematch. Loser buys the chips. Which is me. Again."
+        cs: "Odveta. Kdo prohraje, platí hranolky. Což budu já. Zase."
+      dry:
+        en: "Chips first. Then we'll see."
+        cs: "Nejdřív hranolky. Pak se uvidí."
+    reactions:
+      flirt:
+        en: "Sensible. Chips don't hit double top."
+        cs: "Rozumné. Hranolky netrefí dvojitou dvacítku."
+      joke:
+        en: "At least you know your forecast. I like realistic people."
+        cs: "Aspoň znáš svou prognózu. Mám ráda realisty."
+      dry:
+        en: "Sequencing. Good. That's how my team works."
+        cs: "Správné pořadí. Dobře. Tak to dělá můj tým."
+  - npc:
+      en: "Rain's stopped. Fleet Street is shiny and empty. My car is two streets away. Good game. Practise your wrist. Bye."
+      cs: "Přestalo pršet. Fleet Street je lesklá a prázdná. Auto mám dvě ulice odsud. Dobrá hra. Procvič si zápěstí. Ahoj."
+    replies:
+      flirt:
+        en: "I'll practise. Then I'll come and find you."
+        cs: "Procvičím. A pak si tě najdu."
+      joke:
+        en: "I'll practise on the chips. Throwing them."
+        cs: "Budu trénovat na hranolkách. Házet je."
+      dry:
+        en: "Thanks for the game. Drive safely."
+        cs: "Díky za hru. Jeď opatrně."
+    reactions:
+      flirt:
+        en: "Find me with a better score. Bye."
+        cs: "Najdi mě s lepším skóre. Ahoj."
+      joke:
+        en: "Not in here. They'll ban you. They banned a duke once. Allegedly. Bye."
+        cs: "Tady ne. Vyhodí tě. Prý jednou vyhodili i vévodu. Ahoj."
+      dry:
+        en: "Always. Lime and soda, remember. Bye."
+        cs: "Vždycky. Limetka se sodou, pamatuješ. Ahoj."

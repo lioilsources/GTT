@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris browsing the green booksellers' boxes on the quai by Place Saint-Michel on a windy autumn afternoon, plane tree leaves falling into the river.
+id: iris_street_par1
+character: iris
+context: street
+city: paris
+beats:
+  - npc:
+      en: "Oh. Sorry, I was in your way. These boxes are dangerous. You stop for one book and suddenly the sun is setting."
+      cs: "Ach. Promiň, stála jsem ti v cestě. Tyhle stánky jsou nebezpečné. Zastavíš se kvůli jedné knize a najednou zapadá slunce."
+    replies:
+      flirt:
+        en: "I don't mind. You're a nice thing to stop for."
+        cs: "Nevadí. Kvůli tobě se zastavit vyplatí."
+      joke:
+        en: "Has anyone ever been found under a pile of books?"
+        cs: "Našli tu někdy někoho pod hromadou knih?"
+      dry:
+        en: "No problem. Found anything good?"
+        cs: "V pohodě. Našla jsi něco dobrého?"
+    reactions:
+      flirt:
+        en: "Oh. That's a nice line. Is it from a book?"
+        cs: "Ach. Hezká věta. Je z nějaké knihy?"
+      joke:
+        en: "Not yet. But the booksellers wouldn't tell. Bad for business."
+        cs: "Zatím ne. Ale bukinisté by to nepřiznali. Škodilo by to obchodu."
+      dry:
+        en: "An old travel guide. All the restaurants in it closed fifty years ago. I love it."
+        cs: "Starého průvodce. Všechny restaurace v něm zavřely před padesáti lety. Zbožňuju ho."
+  - npc:
+      en: "The best part is the notes in the margins. Someone in this one wrote little ratings next to every bridge. Three stars for the Pont des Arts."
+      cs: "Nejlepší jsou poznámky na okrajích. Někdo v tomhle připsal ke každému mostu malé hodnocení. Tři hvězdy pro Pont des Arts."
+    replies:
+      flirt:
+        en: "I'd give you three stars too. Out of three."
+        cs: "Ode mě máš taky tři hvězdy. Ze tří."
+      joke:
+        en: "Sounds like a taxi driver wrote it."
+        cs: "Zní to, jako by to psal taxikář."
+      dry:
+        en: "Margin notes tell you a lot about the reader."
+        cs: "Poznámky na okraji o čtenáři hodně prozradí."
+    reactions:
+      flirt:
+        en: "Out of three? The maximum. I'll write that in your margin."
+        cs: "Ze tří? Maximum. To si napíšu na tvůj okraj."
+      joke:
+        en: "Ha! Maybe. They do have a theory for every bridge."
+        cs: "Cha! Možná. Ti mají teorii na každý most."
+      dry:
+        en: "Exactly. This reader liked bridges and hated soup. Very specific."
+        cs: "Přesně. Tenhle čtenář měl rád mosty a nesnášel polévku. Hodně konkrétní."
+  - npc:
+      en: "The wind keeps turning my pages for me. And the leaves land right between them. The quai in autumn bookmarks itself."
+      cs: "Vítr mi pořád obrací stránky. A listí padá přesně mezi ně. Nábřeží si na podzim dává záložky samo."
+    replies:
+      flirt:
+        en: "That sounds like a line from your own book."
+        cs: "To zní jako věta z tvé vlastní knihy."
+      joke:
+        en: "Free bookmarks. Very economical."
+        cs: "Záložky zdarma. Velmi úsporné."
+      dry:
+        en: "It's a beautiful season here."
+        cs: "Je to tady krásné období."
+    reactions:
+      flirt:
+        en: "My own book? It has one chapter so far. And you might be in it."
+        cs: "Moje vlastní kniha? Zatím má jednu kapitolu. A ty v ní možná budeš."
+      joke:
+        en: "The bookseller charges extra for the leaves, I'm sure."
+        cs: "Bukinista si za listí určitě počítá zvlášť."
+      dry:
+        en: "The best. Cold enough for a scarf, warm enough to read outside."
+        cs: "Nejlepší. Dost zima na šálu, dost teplo na čtení venku."
+  - npc:
+      en: "I usually take my book to the steps by the river. Down there, nobody talks, the boats pass, and the stone is warm until five."
+      cs: "S knihou obvykle chodím na schody k řece. Dole nikdo nemluví, plujou lodě a kámen hřeje až do pěti."
+    replies:
+      flirt:
+        en: "Can I sit on the warm stone with you?"
+        cs: "Můžu si sednout na ten teplý kámen s tebou?"
+      joke:
+        en: "And after five?"
+        cs: "A po páté?"
+      dry:
+        en: "That sounds like a good place."
+        cs: "To zní jako dobré místo."
+    reactions:
+      flirt:
+        en: "You can. But no talking until the end of the chapter."
+        cs: "Můžeš. Ale až do konce kapitoly se nemluví."
+      joke:
+        en: "After five you move to a café. That's the second chapter."
+        cs: "Po páté se jde do kavárny. To je druhá kapitola."
+      dry:
+        en: "It is. Bring a book. Or borrow one. These boxes have thousands."
+        cs: "To je. Vezmi si knihu. Nebo si ji půjč. Tyhle stánky jich mají tisíce."
+  - npc:
+      en: "I'm buying the guide. Twelve francs written inside, but the man wants euros. Fair. Here, take this little one. It's poems about rain. Paris has many."
+      cs: "Kupuju toho průvodce. Uvnitř je napsáno dvanáct franků, ale pán chce eura. Fér. Tady, vezmi si tuhle malou. Básně o dešti. Paříž jich má hodně."
+    replies:
+      flirt:
+        en: "I'll read it and think of you."
+        cs: "Přečtu ji a budu myslet na tebe."
+      joke:
+        en: "Poems about rain? I'll read them indoors."
+        cs: "Básně o dešti? Budu je číst uvnitř."
+      dry:
+        en: "Thank you, that's kind."
+        cs: "Děkuju, to je od tebe milé."
+    reactions:
+      flirt:
+        en: "Then read slowly. Bye!"
+        cs: "Tak čti pomalu. Ahoj!"
+      joke:
+        en: "Smart. Poems get wet easily. See you!"
+        cs: "Chytré. Básně snadno zmoknou. Uvidíme se!"
+      dry:
+        en: "Write in the margins. That's the rule. Bye!"
+        cs: "Piš si na okraje. To je pravidlo. Ahoj!"

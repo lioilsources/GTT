@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya on Westminster Bridge on a windy grey afternoon, chasing the perfect shot of Big Ben between buses while the drizzle fights her hair.
+id: maya_street_lon1
+character: maya
+context: street
+city: london
+beats:
+  - npc:
+      en: "Hey! Help me. I've been on this bridge for twenty minutes. Every time I get Big Ben in the frame, a red bus drives into it. Driving on the left. Into my shot."
+      cs: "Hej! Pomoz mi. Jsem na tomhle mostě dvacet minut. Pokaždé, když mám Big Ben v záběru, vjede do něj červený autobus. Jede vlevo. Přímo do mého záběru."
+    replies:
+      flirt:
+        en: "I'll stand guard. No buses get past me."
+        cs: "Budu hlídat. Žádný autobus neprojde."
+      joke:
+        en: "Make the bus part of the shot. It's very London."
+        cs: "Udělej z autobusu součást záběru. Je to hodně londýnské."
+      dry:
+        en: "Wait for the gap between the lights."
+        cs: "Počkej na mezeru mezi semafory."
+    reactions:
+      flirt:
+        en: "My hero. Stand right there. No, not in the shot. Just next to it."
+        cs: "Můj hrdina. Stoupni si tam. Ne, ne do záběru. Jen vedle."
+      joke:
+        en: "Bus as a prop. Okay, that's actually clever. Annoyingly."
+        cs: "Autobus jako rekvizita. Dobře, to je vlastně chytré. Bohužel."
+      dry:
+        en: "The gap. Yes. Okay. You're useful. I like useful."
+        cs: "Mezera. Ano. Dobře. Jsi užitečný člověk. Užitečné mám ráda."
+  - npc:
+      en: "The wind on this bridge is personal. My hair has been in three different styles since I got here. None of them were my choice."
+      cs: "Vítr na tomhle mostě to bere osobně. Od chvíle, co jsem tady, měly moje vlasy tři různé účesy. Žádný jsem si nevybrala."
+    replies:
+      flirt:
+        en: "All three looked good."
+        cs: "Všechny tři vypadaly dobře."
+      joke:
+        en: "The wind is also an influencer. Hair styling."
+        cs: "Vítr je taky influencer. Úprava vlasů."
+      dry:
+        en: "Turn your back to the wind for the shot."
+        cs: "Otoč se zády k větru, když fotíš."
+    reactions:
+      flirt:
+        en: "All three? Okay, now I'm blushing. That's the wind too."
+        cs: "Všechny tři? Dobře, teď se červenám. To je taky ten vítr."
+      joke:
+        en: "It has a lot of followers. Everyone on this bridge follows it. Against their will."
+        cs: "Má spoustu sledujících. Všichni na mostě ho sledují. Proti své vůli."
+      dry:
+        en: "Back to the wind. Okay. Ooh, better. Still windy, but better."
+        cs: "Zády k větru. Dobře. Ó, lepší. Pořád fouká, ale líp."
+  - npc:
+      en: "Got it! Big Ben, grey sky, a seagull in the corner. The seagull wasn't planned but it's the best part. Look. Rate it. Out of ten."
+      cs: "Mám to! Big Ben, šedá obloha, racek v rohu. Racek nebyl v plánu, ale je to nejlepší část. Podívej. Ohodnoť to. Od jedné do deseti."
+    replies:
+      flirt:
+        en: "Ten. Because you're in the reflection."
+        cs: "Deset. Protože v odrazu jsi ty."
+      joke:
+        en: "Ten for the seagull. Six for the tower."
+        cs: "Deset pro racka. Šest pro věž."
+      dry:
+        en: "Eight. Nice composition."
+        cs: "Osm. Pěkná kompozice."
+    reactions:
+      flirt:
+        en: "Am I? Oh. I am. Okay, that's going in the story. Credit to you. Small font."
+        cs: "Jsem? Aha. Jsem. Dobře, to jde do story. S uvedením autora. Malým písmem."
+      joke:
+        en: "Six? For the most famous clock in the world? Bold."
+        cs: "Šest? Pro nejslavnější hodiny na světě? Odvážné."
+      dry:
+        en: "Eight is honest. I like honest. I'm still filtering it."
+        cs: "Osm je upřímné. Upřímné mám ráda. Stejně to vyfiltruju."
+  - npc:
+      en: "Now I'm starving. There's a chippy near Covent Garden everyone posts about. Fish, chips, mushy peas. The peas are green. Very green. Too green?"
+      cs: "Teď umírám hlady. U Covent Garden je smažárna ryb, kterou postuje každý. Ryba, hranolky, kašovitý hrášek. Ten hrášek je zelený. Hodně zelený. Moc zelený?"
+    replies:
+      flirt:
+        en: "I'll come with you and eat the peas."
+        cs: "Půjdu s tebou a ten hrášek sním."
+      joke:
+        en: "The peas are a filter. A natural one."
+        cs: "Ten hrášek je filtr. Přírodní."
+      dry:
+        en: "Mushy peas are good. Try them."
+        cs: "Kašovitý hrášek je dobrý. Zkus ho."
+    reactions:
+      flirt:
+        en: "You'd eat the peas for me? That's love. Or hunger. Probably hunger."
+        cs: "Hrášek za mě? To je láska. Nebo hlad. Spíš hlad."
+      joke:
+        en: "Natural filter. Okay, I'm stealing that. #nofilter #peas."
+        cs: "Přírodní filtr. Dobře, to si beru. #nofilter #hrášek."
+      dry:
+        en: "You sound sure. I'll try one spoon. One. For the content."
+        cs: "Zníš si jistě. Zkusím jednu lžičku. Jednu. Kvůli obsahu."
+  - npc:
+      en: "Okay, I'm going. Before the drizzle turns into rain and the rain turns into my hair. Thanks for guarding the shot. Bye!"
+      cs: "Dobře, jdu. Než se z mrholení stane déšť a z deště moje vlasy. Díky za hlídání záběru. Ahoj!"
+    replies:
+      flirt:
+        en: "Send me the photo. The one with the seagull."
+        cs: "Pošli mi tu fotku. Tu s rackem."
+      joke:
+        en: "Say hi to the peas."
+        cs: "Pozdravuj hrášek."
+      dry:
+        en: "Bye, Maya. Good luck with the chippy."
+        cs: "Ahoj, Mayo. Hodně štěstí v smažárně."
+    reactions:
+      flirt:
+        en: "Follow me and you'll see it. That's how it works. Bye!"
+        cs: "Sleduj mě a uvidíš ji. Tak to funguje. Ahoj!"
+      joke:
+        en: "I'll tell them you said hi. They'll be mushy about it. Bye!"
+        cs: "Vyřídím. Bude z toho celý rozměklý. Ahoj!"
+      dry:
+        en: "Luck isn't needed. I have the map pinned. Bye!"
+        cs: "Štěstí není potřeba. Mapu mám připíchnutou. Ahoj!"

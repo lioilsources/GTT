@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules right after the player beat him at pool in a basement pool hall in Soho, rain running down the small street-level windows.
+id: jules_minigame_win_lon1
+character: jules
+context: minigame_win
+city: london
+beats:
+  - npc:
+      en: "You potted the black. Clean. I play guitar every day, my hands should be magic. Apparently they're only magic with strings."
+      cs: "Černá je v díře. Čistě. Každý den hraju na kytaru, moje ruce by měly být kouzelné. Zjevně jsou kouzelné jen se strunami."
+    replies:
+      flirt:
+        en: "Your hands look magic to me."
+        cs: "Mně tvoje ruce kouzelné připadají."
+      joke:
+        en: "Maybe hit the ball with a guitar next time."
+        cs: "Příště to zkus kytarou."
+      dry:
+        en: "Good game. You were close."
+        cs: "Dobrá hra. Bylo to těsné."
+    reactions:
+      flirt:
+        en: "Smooth. You say that to everyone who loses?"
+        cs: "Hladce řečeno. Tohle říkáš každému, kdo prohraje?"
+      joke:
+        en: "I'd win. The guitar would lose. We'd have a long talk afterwards."
+        cs: "Já bych vyhrál. Kytara by prohrála. Pak bychom si to dlouho vyříkávali."
+      dry:
+        en: "Close is a nice word for it. Thanks."
+        cs: "Těsné je hezké slovo. Díky."
+  - npc:
+      en: "This place has been under Soho forever. The cloth is green, the lamps are yellow, and the carpet has a story. I don't want to know it."
+      cs: "Tenhle podnik je pod Soho odjakživa. Sukno zelené, lampy žluté a koberec má svůj příběh. Ten slyšet nechci."
+    replies:
+      flirt:
+        en: "I'd like to hear your story instead."
+        cs: "Raději slyším tvůj příběh."
+      joke:
+        en: "The carpet has a better story than my career."
+        cs: "Ten koberec má lepší příběh než moje kariéra."
+      dry:
+        en: "It's a good hall. Quiet tables."
+        cs: "Je to dobrá herna. Klidné stoly."
+    reactions:
+      flirt:
+        en: "Mine is shorter. Guitar, busking, rain. And now pool. Badly."
+        cs: "Ten můj je kratší. Kytara, hraní na ulici, déšť. A teď kulečník. Špatně."
+      joke:
+        en: "Yours has applause in it. The carpet's only has spilled cola."
+        cs: "V tvém je potlesk. V tom kobercovém jen rozlitá kola."
+      dry:
+        en: "Quiet, cheap, and the jukebox works. Three out of three."
+        cs: "Klid, levně a jukebox funguje. Tři ze tří."
+  - npc:
+      en: "There's a song in this, I can feel it. A guy loses at pool in the rain. Minor key. Very sad. Very catchy."
+      cs: "Je v tom písnička, cítím to. Chlap prohraje kulečník v dešti. Moll. Hodně smutná. Hodně chytlavá."
+    replies:
+      flirt:
+        en: "Put me in the song."
+        cs: "Dej mě do té písničky."
+      joke:
+        en: "Rhyme 'black' with 'never coming back'."
+        cs: "Rýmuj „černá koule“ na „smutek v duši“."
+      dry:
+        en: "Write it down before you forget."
+        cs: "Zapiš si to, než to zapomeneš."
+    reactions:
+      flirt:
+        en: "You're already the second verse. The one who wins."
+        cs: "Už jsi druhá sloka. Ta, co vyhrává."
+      joke:
+        en: "That doesn't rhyme. That's why it's perfect."
+        cs: "To se nerýmuje. Proto je to dokonalé."
+      dry:
+        en: "On a beer mat. All my best songs start on beer mats."
+        cs: "Na pivní tácek. Všechny moje nejlepší písničky začínají na pivních táccích."
+  - npc:
+      en: "Rematch? Or do you want chips from the place across the street? They're open late, they're greasy, and they've seen me at my lowest. Which is now."
+      cs: "Odveta? Nebo chceš hranolky z podniku přes ulici? Mají otevřeno dlouho, jsou mastné a viděly mě v mých nejhorších chvílích. Což je teď."
+    replies:
+      flirt:
+        en: "Chips. Then I'll cheer you up."
+        cs: "Hranolky. Pak tě rozveselím."
+      joke:
+        en: "Rematch. Then chips. Then another rematch."
+        cs: "Odveta. Pak hranolky. Pak další odveta."
+      dry:
+        en: "Chips sound good. It's late."
+        cs: "Hranolky zní dobře. Je pozdě."
+    reactions:
+      flirt:
+        en: "Deal. I'm cheered up already. A bit."
+        cs: "Platí. Už jsem rozveselený. Trochu."
+      joke:
+        en: "That's a whole evening. I like it. I'll lose all of it."
+        cs: "To je celý večer. Líbí se mi to. Prohraju ho celý."
+      dry:
+        en: "Late, wet, and chips. Classic Soho."
+        cs: "Pozdě, mokro a hranolky. Klasické Soho."
+  - npc:
+      en: "Okay, I'm off up the stairs before the rain finds my guitar case again. Good game. You owe me a rematch. And a chorus. Later!"
+      cs: "Dobře, jdu po schodech nahoru, než déšť znovu najde moje pouzdro na kytaru. Dobrá hra. Dlužíš mi odvetu. A refrén. Zatím!"
+    replies:
+      flirt:
+        en: "I'll pay you back. With interest."
+        cs: "Vrátím ti to. I s úroky."
+      joke:
+        en: "I'll write the chorus. It'll be about you losing."
+        cs: "Napíšu ten refrén. Bude o tom, jak prohráváš."
+      dry:
+        en: "Later, Jules. Good luck with the song."
+        cs: "Zatím, Julesi. Hodně štěstí s písničkou."
+    reactions:
+      flirt:
+        en: "Interest? I like the sound of that. Later!"
+        cs: "S úroky? To zní dobře. Zatím!"
+      joke:
+        en: "It'll be a hit. Everyone loves a loser song. Later!"
+        cs: "Bude to hit. Písničky o poražených má každý rád. Zatím!"
+      dry:
+        en: "Luck and a beer mat. That's all I need. Later!"
+        cs: "Štěstí a pivní tácek. Nic víc nepotřebuju. Zatím!"

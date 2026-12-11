@@ -24,6 +24,7 @@ void showTuningPanel(
   MetropoleGame game, {
   required void Function(ControlSchemeId) onScheme,
   required Future<void> Function()? onBench,
+  Future<void> Function()? onBenchRam,
   Future<void> Function()? onResetSave,
   void Function()? onDebugCash,
   WeatherController? weather,
@@ -42,6 +43,7 @@ void showTuningPanel(
         game: game,
         onScheme: onScheme,
         onBench: onBench,
+        onBenchRam: onBenchRam,
         onResetSave: onResetSave,
         onDebugCash: onDebugCash,
         weather: weather,
@@ -56,6 +58,7 @@ class _TuningPanel extends StatefulWidget {
     required this.game,
     required this.onScheme,
     required this.onBench,
+    this.onBenchRam,
     this.onResetSave,
     this.onDebugCash,
     this.weather,
@@ -69,6 +72,9 @@ class _TuningPanel extends StatefulWidget {
 
   /// Null when the city has no `content/bench/<cityId>.json` (specs/cities.md): the button is disabled.
   final Future<void> Function()? onBench;
+
+  /// The Tank scene of the benchmark (specs/bench.md v4); null like [onBench].
+  final Future<void> Function()? onBenchRam;
 
   /// Debug "reset save" (specs/save.md).
   final Future<void> Function()? onResetSave;
@@ -273,6 +279,19 @@ class _TuningPanelState extends State<_TuningPanel> {
                 icon: const Icon(Icons.speed, size: 16),
                 label: Text(l.benchStart),
                 onPressed: switch (widget.onBench) {
+                  final bench? => () {
+                    Navigator.of(context).pop();
+                    bench();
+                  },
+                  null => null,
+                },
+              ),
+              // Label: the bench text plus the route id `ram` (an id, like the YAML keys here).
+              OutlinedButton.icon(
+                key: const ValueKey('benchRam'),
+                icon: const Icon(Icons.car_crash, size: 16),
+                label: Text('${l.benchStart} ram'),
+                onPressed: switch (widget.onBenchRam) {
                   final bench? => () {
                     Navigator.of(context).pop();
                     bench();

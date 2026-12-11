@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules right after the player beat him at darts in a corner pub on Oranienstraße, a basket of pretzels on the bar.
+id: jules_minigame_win_ber1
+character: jules
+context: minigame_win
+city: berlin
+beats:
+  - npc:
+      en: "Bullseye. On the last throw. That's not fair, that's theatre. I'm a musician, I recognise a good finale."
+      cs: "Střed terče. Posledním hodem. To není fér, to je divadlo. Jsem muzikant, dobrý závěr poznám."
+    replies:
+      flirt:
+        en: "I want to impress you."
+        cs: "Chci na tebe udělat dojem."
+      joke:
+        en: "Eyes closed. Seriously."
+        cs: "Oči zavřené. Vážně."
+      dry:
+        en: "Lucky throw. Good game."
+        cs: "Šťastný hod. Dobrá hra."
+    reactions:
+      flirt:
+        en: "Mission accomplished. Don't tell anyone."
+        cs: "Mise splněna. Nikomu to neříkej."
+      joke:
+        en: "Then never open them again. It's working."
+        cs: "Tak je už nikdy neotvírej. Funguje to."
+      dry:
+        en: "Luck counts. It's half of all music too."
+        cs: "Štěstí se počítá. Je to taky půlka vší hudby."
+  - npc:
+      en: "Rematch? No. I know when to stop. Musicians know when the song is over. Usually. Sometimes I play one more chorus."
+      cs: "Odveta? Ne. Vím, kdy přestat. Muzikanti poznají, kdy píseň končí. Většinou. Občas přidám ještě jeden refrén."
+    replies:
+      flirt:
+        en: "One more chorus with you sounds nice."
+        cs: "Ještě jeden refrén s tebou zní hezky."
+      joke:
+        en: "One more round. One more loss for you."
+        cs: "Ještě jedno kolo. Ještě jedna prohra pro tebe."
+      dry:
+        en: "Fair. Know when to stop."
+        cs: "Fér. Vědět, kdy přestat."
+    reactions:
+      flirt:
+        en: "Careful. Choruses with me last until closing time."
+        cs: "Opatrně. Refrény se mnou trvají do zavíračky."
+      joke:
+        en: "Ouch. That's a minor chord right there."
+        cs: "Au. To byl mollový akord."
+      dry:
+        en: "Wise words. I'll put them on a T-shirt. Without letters."
+        cs: "Moudrá slova. Dám si je na tričko. Bez písmen."
+  - npc:
+      en: "The barkeeper here plays darts every Monday. He's terrible. That's why he plays. He says it keeps him humble."
+      cs: "Barman tady hraje šipky každé pondělí. Je hrozný. Proto hraje. Prý ho to drží při zemi."
+    replies:
+      flirt:
+        en: "You're humble too. I like that."
+        cs: "Ty jsi taky skromný. To se mi líbí."
+      joke:
+        en: "Then I'll play him. For his humility."
+        cs: "Tak si s ním zahraju. Pro jeho skromnost."
+      dry:
+        en: "Healthy attitude."
+        cs: "Zdravý přístup."
+    reactions:
+      flirt:
+        en: "Humble tonight. Tomorrow I'm playing the Oberbaum Bridge for thousands. Okay, dozens."
+        cs: "Dneska skromný. Zítra hraju na Oberbaumbrücke pro tisíce. Dobře, pro desítky."
+      joke:
+        en: "Please don't. His humility is already very strong."
+        cs: "Prosím ne. Jeho skromnost je už tak hodně silná."
+      dry:
+        en: "Healthy for him. Painful for the wall behind the board."
+        cs: "Zdravý pro něj. Bolestivý pro zeď za terčem."
+  - npc:
+      en: "Pretzel? They're fresh. Well, fresh this morning. In a Kneipe, that's practically now."
+      cs: "Preclík? Jsou čerstvé. No, čerstvé dnes ráno. V hospodě je to prakticky teď."
+    replies:
+      flirt:
+        en: "I'll share one with you."
+        cs: "Rozdělíme se o jeden."
+      joke:
+        en: "Ten hours. Practically still warm."
+        cs: "Deset hodin. Prakticky ještě teplé."
+      dry:
+        en: "Thanks. Salt is good after darts."
+        cs: "Díky. Po šipkách se sůl hodí."
+    reactions:
+      flirt:
+        en: "Half a pretzel. Very romantic. In Kreuzberg, anyway."
+        cs: "Půl preclíku. Velmi romantické. Aspoň v Kreuzbergu."
+      joke:
+        en: "Warm in spirit. That's what matters."
+        cs: "Teplé v duchu. To je hlavní."
+      dry:
+        en: "Salt after darts, music after salt. That's the order."
+        cs: "Po šipkách sůl, po soli hudba. To je pořadí."
+  - npc:
+      en: "I'll play one song outside before the last U-Bahn. For the winner. It's the rules. I just made them up."
+      cs: "Před posledním U-Bahnem zahraju venku jednu písničku. Pro vítěze. Taková jsou pravidla. Právě jsem si je vymyslel."
+    replies:
+      flirt:
+        en: "Then I'll stay and listen."
+        cs: "Tak tu zůstanu a budu poslouchat."
+      joke:
+        en: "Can I request a song about bullseyes?"
+        cs: "Můžu si přát písničku o středu terče?"
+      dry:
+        en: "Thanks. That's generous."
+        cs: "Díky. To je velkorysé."
+    reactions:
+      flirt:
+        en: "Good. A song is better with one person really listening. Bye after the last note."
+        cs: "Dobře. Píseň je lepší, když ji někdo opravdu poslouchá. Ahoj po posledním tónu."
+      joke:
+        en: "I'll improvise one. It'll be terrible. It'll be about you. Bye."
+        cs: "Jednu zaimprovizuju. Bude hrozná. Bude o tobě. Ahoj."
+      dry:
+        en: "Generous is free. Like the rules. Bye."
+        cs: "Velkorysost je zdarma. Jako ta pravidla. Ahoj."

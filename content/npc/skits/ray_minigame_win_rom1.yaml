@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray right after the player beat him at draughts on a bench under the umbrella pines of Villa Borghese, on his lunch break, a paper bag of pizza al taglio between them.
+id: ray_minigame_win_rom1
+character: ray
+context: minigame_win
+city: rome
+beats:
+  - npc:
+      en: "Ah. You jumped three of mine in one move. Bravo. I didn't see it coming. Like a scooter on the right."
+      cs: "Ach. Přeskočil jsi mi tři kameny jedním tahem. Bravo. Neviděl jsem to přicházet. Jako skútr zprava."
+    replies:
+      flirt:
+        en: "You played beautifully until the end."
+        cs: "Až do konce jsi hrál krásně."
+      joke:
+        en: "I'm the scooter. Sorry."
+        cs: "Já jsem ten skútr. Promiň."
+      dry:
+        en: "Good game. You were strong in the middle."
+        cs: "Dobrá hra. Uprostřed jsi byl silný."
+    reactions:
+      flirt:
+        en: "Until the end. The end is where it counts. You're kind, though."
+        cs: "Až do konce. Na konci to ale počítá. Jsi hodný."
+      joke:
+        en: "Ha! A polite scooter. That's rarer than a free parking spot."
+        cs: "Cha! Zdvořilý skútr. To je vzácnější než volné parkovací místo."
+      dry:
+        en: "Strong in the middle, weak at the edges. Like my knees."
+        cs: "Uprostřed silný, na krajích slabý. Jako moje kolena."
+  - npc:
+      en: "Every lunch break I play here. Taxi by the gate, one hour under the pines. These old men beat me every day. You, today. My theory: Rome humbles you daily."
+      cs: "Hraju tu každou polední pauzu. Taxík u brány, hodina pod piniemi. Tihle staříci mě porážejí každý den. Ty dneska. Moje teorie: Řím tě pokoří denně."
+    replies:
+      flirt:
+        en: "You don't look humbled. You look happy."
+        cs: "Nevypadáš pokořeně. Vypadáš šťastně."
+      joke:
+        en: "Rome humbles me in traffic. Draughts was my revenge."
+        cs: "Mě Řím pokořuje v dopravě. Dáma byla moje pomsta."
+      dry:
+        en: "Good place for it. Shady."
+        cs: "Dobré místo na to. Je tu stín."
+    reactions:
+      flirt:
+        en: "Humble and happy. The two are friends. Remember that."
+        cs: "Pokořený a šťastný. Ti dva jsou kamarádi. Pamatuj si to."
+      joke:
+        en: "Revenge on me? I'm not the traffic. I'm only part of it."
+        cs: "Pomsta na mně? Já nejsem doprava. Jsem jen její část."
+      dry:
+        en: "Shade is the most valuable thing in Rome in summer. More than gold."
+        cs: "Stín je v Římě v létě to nejcennější. Víc než zlato."
+  - npc:
+      en: "Have a piece. Pizza al taglio, potato and rosemary. You buy by the weight, they cut with scissors. Simple. Like this game should be."
+      cs: "Vezmi si kousek. Pizza al taglio, brambory s rozmarýnem. Kupuje se na váhu, stříhá se nůžkami. Jednoduché. Jako by tahle hra měla být."
+    replies:
+      flirt:
+        en: "Food from you tastes better."
+        cs: "Jídlo od tebe chutná líp."
+      joke:
+        en: "With scissors? Like a haircut?"
+        cs: "Nůžkami? Jako při stříhání vlasů?"
+      dry:
+        en: "Thanks. It's good."
+        cs: "Díky. Je dobrá."
+    reactions:
+      flirt:
+        en: "It tastes the same. You're just hungry. But thank you."
+        cs: "Chutná stejně. Máš jen hlad. Ale děkuju."
+      joke:
+        en: "Ha! My barber uses the same ones. I'm not joking."
+        cs: "Cha! Můj holič používá ty stejné. Nedělám si legraci."
+      dry:
+        en: "Good. The bakery by Piazza del Popolo. Don't tell anyone."
+        cs: "Dobrá. Pekárna u Piazza del Popolo. Nikomu to neříkej."
+  - npc:
+      en: "Listen. The pines make a sound when the wind comes. Like the sea, far away. Thirty years of traffic, and this is where I rest my ears."
+      cs: "Poslouchej. Piniím šumí vítr ve větvích. Jako moře, daleko. Třicet let dopravy, a tady si odpočinou uši."
+    replies:
+      flirt:
+        en: "I'd rest here with you any day."
+        cs: "Tady s tebou můžu odpočívat kdykoli."
+      joke:
+        en: "And your horn? Does it rest too?"
+        cs: "A tvůj klakson? Ten taky odpočívá?"
+      dry:
+        en: "It's peaceful. I see why you come."
+        cs: "Je tu klid. Chápu, proč sem chodíš."
+    reactions:
+      flirt:
+        en: "Any day at lunch. After lunch, Rome needs me."
+        cs: "Kdykoli v poledne. Po obědě mě Řím potřebuje."
+      joke:
+        en: "My horn never rests. It's Roman. It has opinions."
+        cs: "Můj klakson neodpočívá nikdy. Je římský. Má názory."
+      dry:
+        en: "Everybody needs one quiet place. This is mine. Now a little bit yours."
+        cs: "Každý potřebuje jedno tiché místo. Tohle je moje. Teď trochu i tvoje."
+  - npc:
+      en: "Time. The taxi is calling. Rematch tomorrow, same bench, same pines. This time I'm watching your jumps. Ciao."
+      cs: "Čas. Taxík volá. Odveta zítra, stejná lavička, stejné pinie. Tentokrát budu hlídat tvoje skoky. Ciao."
+    replies:
+      flirt:
+        en: "I'll be here. Save me the shady side."
+        cs: "Budu tu. Nech mi stinnou stranu."
+      joke:
+        en: "I'll bring scissors. And potatoes."
+        cs: "Přinesu nůžky. A brambory."
+      dry:
+        en: "Deal. Thanks for the game."
+        cs: "Platí. Díky za hru."
+    reactions:
+      flirt:
+        en: "The shady side is mine. Thirty years. But for you, half. Ciao."
+        cs: "Stinná strana je moje. Třicet let. Ale tobě půlku. Ciao."
+      joke:
+        en: "Bring the bakery. Then I'll let you win again. Ciao!"
+        cs: "Přines celou pekárnu. Pak tě nechám zase vyhrát. Ciao!"
+      dry:
+        en: "Thank you. Good game. Ciao."
+        cs: "Děkuju. Dobrá hra. Ciao."

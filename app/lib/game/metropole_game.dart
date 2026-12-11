@@ -539,13 +539,26 @@ class MetropoleGame extends Game {
   void setScheme(ControlSchemeId id) => scheme = ControlScheme.create(id, tuning.controls);
 
   /// Starts the D1 benchmark: the autopilot takes over and drives the route of content/bench.
-  Future<void> startBench() async {
+  /// [ram]: the Tank scene of specs/bench.md v4 (a pile-up of standing cars on the first metres).
+  Future<void> startBench({bool ram = false}) async {
     final json = await rootBundle.loadString('${GameAssets.shared}content/bench/${city.id}.json');
     final def = BenchRoute.fromJson(jsonDecode(json) as Map<String, Object?>);
-    _benchRoute = def.id;
+    _benchRoute = ram ? 'ram' : def.id;
+    _ramBench = ram;
+    _ramFirst = -1;
     final route = resolveRoute(city.graph, def);
     final p = pilot = Autopilot(route, tuning)..start(drive);
-    drive.beforeStep = (step) => p.step(drive, drive.input, step);
+    if (ram) {
+      drive.traffic?.solid = true;
+      drive.trams?.solid = true;
+      drive.ram.flyingMax = 0;
+      _ramPile(route);
+    }
+    drive.beforeStep = (step) {
+      p.step(drive, drive.input, step);
+      // 25 m/s into the pile (specs/bench.md v4): boost until then, the autopilot steers.
+      if (ram && !p.finished) drive.input.boost = drive.car.speed < 25;
+    };
     camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
     await streamer.preload(drive.car.x, drive.car.y, drive.car.heading);
     _benchMs.clear();
@@ -554,14 +567,51 @@ class MetropoleGame extends Game {
     benchProgress.value = 0;
   }
 
+  bool _ramBench = false;
+  double _ramFirst = -1;
+
+  /// Tank scene (specs/bench.md v4): max_flying + 3 standing cars ahead on the route, three rows.
+  void _ramPile(RoutePath route) {
+    final tr = drive.traffic;
+    if (tr == null) return;
+    tr.reset();
+    final n = tuning.ram.maxFlying + 3;
+    for (var i = 0; i < n; i++) {
+      final row = i % 3, k = i ~/ 3;
+      final q = route.at(60 + k * 18.0);
+      final side = (row - 1) * 5.0;
+      final x = q.x - math.sin(q.dir) * side, y = q.y + math.cos(q.dir) * side;
+      final hit = city.graph.nearest(x, y, maxDist: 60, where: (e) => e.kept);
+      if (hit == null) continue;
+      final c =
+          tr.addCar(hit.edge.index, 1, hit.t * hit.edge.length, 0) ??
+          tr.addCar(hit.edge.index, -1, (1 - hit.t) * hit.edge.length, 0);
+      if (c == null) continue;
+      tr.setPose(c, x, y, q.dir);
+      c.blocking = true;
+    }
+  }
+
   void _benchFrame(double dt) {
     final p = pilot;
     if (p == null || benchResult.value != null) return;
     _benchClock += dt;
-    if (_benchClock >= tuning.bench.warmupS) _benchMs.add(dt * 1000);
-    if (!p.finished) {
-      benchProgress.value = p.s / p.route.length;
-      return;
+    if (_ramBench) {
+      // Measured for 6 s from the first launch (specs/bench.md v4).
+      if (_ramFirst < 0 && drive.ram.launches > 0) _ramFirst = _benchClock;
+      if (_ramFirst >= 0) _benchMs.add(dt * 1000);
+      final done = (_ramFirst >= 0 && _benchClock - _ramFirst >= 6) || p.finished || _benchClock > 30;
+      if (!done) {
+        benchProgress.value = _ramFirst < 0 ? 0 : (_benchClock - _ramFirst) / 6;
+        return;
+      }
+      debugPrint('bench ram: flying_max ${drive.ram.flyingMax}');
+    } else {
+      if (_benchClock >= tuning.bench.warmupS) _benchMs.add(dt * 1000);
+      if (!p.finished) {
+        benchProgress.value = p.s / p.route.length;
+        return;
+      }
     }
     final s = frameStats(_benchMs);
     double r(double v, int d) => (v * math.pow(10, d)).round() / math.pow(10, d);
@@ -584,6 +634,11 @@ class MetropoleGame extends Game {
     benchProgress.value = null;
     drive.beforeStep = null;
     pilot = null;
+    if (_ramBench) {
+      _ramBench = false;
+      drive.traffic?.solid = true;
+      drive.trams?.solid = true;
+    }
   }
 
   /// A context button with priority ("Zvednout", specs/booths.md): while true, the car button hides.
@@ -703,6 +758,9 @@ class MetropoleGame extends Game {
     final stepDt = worldDt(dt);
     if (!pause) {
       drive.update(stepDt);
+      // A pushed parked car is drawn where its body is after this step, not up to the HUD tick
+      // later (D4, plan 09: the 3D views drew it up to a metre off its collision body).
+      fleet.syncPoses();
       final ds = drive.stats;
       pf
         ..add(FrameSection.box2d, ds.box2dUs)
@@ -771,9 +829,11 @@ class MetropoleGame extends Game {
             braking: c.braking,
             surface: c.layer == 0 ? drive.surface.name : 'asphalt',
           ),
+          impacts: pause ? const [] : List.of(drive.ram.impacts),
         ),
       );
     }
+    drive.ram.impacts.clear();
     t = pf.lap(FrameSection.police, t);
     // Spolu measures its own part (coop); the rest of the hooks is "hooks".
     final coop0 = pf.cur(FrameSection.coop);
@@ -815,7 +875,8 @@ class MetropoleGame extends Game {
         _pedsFrame = 0;
         peds.update(
           _pedsDt,
-          [CarPose.of(car), ...?pedPeers?.call()],
+          // Flying cars of the tank too (specs/pedestrians.md v3, specs/ram.md).
+          [CarPose.of(car), ...?pedPeers?.call(), ...ramPedCars(drive)],
           camera.visibleRadius(_size, tuning),
           night: night,
         );
@@ -894,7 +955,10 @@ class MetropoleGame extends Game {
   /// which also shakes.
   void _followRelief(double dt) {
     final rel = renderer.relief;
-    if (!rel.on) return;
+    if (!rel.on) {
+      _shake();
+      return;
+    }
     mapRelief = rel;
     final car = drive.car, j = drive.jump;
     final moved = !(((car.x - _reliefX).abs() + (car.y - _reliefY).abs()) < 60);
@@ -907,7 +971,13 @@ class MetropoleGame extends Game {
     }
 
     camera.zoom = 1 + (TerrainSpec.zoomOut - 1) * math.max(pulse(drive.takeoffAt), pulse(drive.hardLandingAt));
-    final sh = drive.time - drive.hardLandingAt;
+    _shake();
+  }
+
+  /// Camera shake of a hard landing (specs/terrain.md) or a heavy tank hit (specs/ram.md): same
+  /// mechanism, 0.3 s; with or without relief.
+  void _shake() {
+    final sh = drive.time - math.max(drive.hardLandingAt, drive.ram.shakeAt);
     if (sh >= 0 && sh < TerrainSpec.shakeS) {
       final amp = 0.8 * (1 - sh / TerrainSpec.shakeS);
       final ms = DateTime.now().millisecondsSinceEpoch.toDouble();

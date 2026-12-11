@@ -5,6 +5,7 @@ import 'package:rules_core/rules_core.dart';
 import 'package:world_engine/core.dart';
 
 import '../car.dart';
+import '../ram.dart';
 import '../slope.dart';
 import '../trams/trams.dart';
 import 'road_rules.dart';
@@ -75,6 +76,15 @@ class TrafficCar {
   int seg = 0;
   double segStart = 0;
   bool touching = false;
+
+  /// The player's box started to overlap this car in the last post step (specs/ram.md 2).
+  bool touchBegan = false;
+
+  /// Tank state (specs/ram.md): woken, flying, landed; the visual arc.
+  final RamState ram = RamState();
+
+  /// Current filter category (catTraffic, or catFlying in the air).
+  int cat = catTraffic;
 
   /// Current filter mask (switched by layer, solidity and looseness).
   int mask = -1;
@@ -230,13 +240,16 @@ class Traffic {
     final ph = player.heading, pc = math.cos(ph), ps = math.sin(ph);
     final round = tuning.drive.bodyRoundM;
     final phl = player.halfLength + round, phw = player.halfWidth + round;
+    playerLayer = player.layer;
     for (final c in cars) {
       final same = solid && !airborne && c.layer == player.layer;
       final ch = math.cos(c.heading), sh = math.sin(c.heading);
       final touch =
           same &&
           obbOverlap(player.x, player.y, pc, ps, phl, phw, c.x, c.y, ch, sh, c.halfLength, c.halfWidth, t.hitMarginM);
-      if (touch && !c.touching) {
+      c.touchBegan = touch && !c.touching;
+      // A car already in the air gives no new hit (specs/ram.md 2).
+      if (touch && !c.touching && !c.ram.airborne) {
         final rvx = pv.x - ch * c.speed, rvy = pv.y - sh * c.speed;
         final impact = math.sqrt(rvx * rvx + rvy * rvy);
         if (impact >= t.hitMinMps) {
@@ -250,7 +263,7 @@ class Traffic {
       }
       if (touch) c.pushTimer = t.pushHoldS;
       c.touching = touch;
-      _setLoose(c, c.hitTimer > 0 || c.pushTimer > 0);
+      _setLoose(c, c.ram.airborne || c.hitTimer > 0 || c.pushTimer > 0);
       _setMask(c, same);
     }
   }
@@ -274,10 +287,48 @@ class Traffic {
 
   void _setMask(TrafficCar c, bool same) {
     final ground = c.layer == 0;
-    final mask = (same ? catCar : 0) | (ground ? catParked | catTram : 0) | (ground && c.loose ? catBuildings : 0);
-    if (mask == c.mask) return;
+    final fly = c.ram.flying;
+    final cat = fly ? catFlying : catTraffic;
+    // Flying cars hit everything; the others also meet flying cars (specs/ram.md "Kategorie kolizí").
+    final mask = fly
+        ? ramFlyMask(c.layer, same: same)
+        : (same ? catCar : 0) | (ground ? catParked | catTram : 0) | (ground && c.loose ? catBuildings : 0) | catFlying;
+    if (mask == c.mask && cat == c.cat) return;
     c.mask = mask;
-    c.shape.filter = Filter(categoryBits: catTraffic, maskBits: mask);
+    c.cat = cat;
+    c.shape.filter = Filter(categoryBits: cat, maskBits: mask);
+  }
+
+  /// Tank (specs/ram.md): the car becomes loose now (a launch); the body stays dynamic.
+  void ramLoosen(TrafficCar c) {
+    if (c.loose) return;
+    c.loose = true;
+    c.body
+      ..type = BodyType.dynamic
+      ..isAwake = true;
+  }
+
+  /// Tank: the filter follows the flight now (not only in the next post step).
+  void ramFilter(TrafficCar c) => _setMask(c, solid && c.layer == playerLayer);
+
+  /// Layer of the player in the last post step (for [ramFilter]).
+  int playerLayer = 0;
+
+  /// Tank: a woken car that was not hit turns kinematic again and finds its lane position.
+  void ramRelease(TrafficCar c) {
+    c.body.type = BodyType.kinematic;
+    c.s = _projectS(c);
+  }
+
+  /// Distance of the car's centre from its own edge (nearest segment), m.
+  double distToEdge(TrafficCar c) {
+    final e = c.edge;
+    var best = double.infinity;
+    for (var seg = 0; seg + 1 < e.pointCount; seg++) {
+      final h = graph.project(e, seg, c.x, c.y);
+      if (h.dist < best) best = h.dist;
+    }
+    return best;
   }
 
   /// Distance along the travel direction of the car's own edge nearest to its position.
@@ -366,7 +417,7 @@ class Traffic {
       ShapeDef(
         density: _t.massKg / (4 * _halfLength * _halfWidth),
         material: SurfaceMaterial(friction: tuning.drive.carFriction, restitution: tuning.drive.carRestitution),
-        filter: Filter(categoryBits: catTraffic, maskBits: catCar | catParked | catTram),
+        filter: Filter(categoryBits: catTraffic, maskBits: catCar | catParked | catTram | catFlying),
       ),
     );
     final ln = lane.clamp(0, lanesPerDir(e, tuning) - 1);
@@ -432,7 +483,7 @@ class Traffic {
     if (c.loose) {
       // Pushed or knocked: physics owns the pose until it settles (specs/traffic.md step 7).
       c
-        ..hitTimer = math.max(0, c.hitTimer - dt)
+        ..hitTimer = c.ram.airborne && !c.ram.onWheels ? c.hitTimer : math.max(0, c.hitTimer - dt)
         ..speed = 0
         ..braking = false
         ..x = c.body.position.x

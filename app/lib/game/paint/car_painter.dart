@@ -10,6 +10,7 @@ import 'package:world_engine/world_engine.dart' show extrusionScale;
 import 'car_shape.dart';
 import 'car_sprites.dart';
 import 'relief.dart';
+import 'traffic_painter.dart' show paintRamCar;
 import 'night_lights.dart';
 
 /// How a car in a hop is drawn (specs/hop.md "Kreslení"): centre lifted towards the viewer,
@@ -136,6 +137,22 @@ void paintParked(
     final s = specs[p.carId];
     if (s == null) continue;
     final hl = s.lengthM * t.carScale / 2, hw = s.widthM * t.carScale / 2;
+    if (p.ram.shows) {
+      paintRamCar(
+        canvas,
+        p.x,
+        p.y,
+        0,
+        p.heading,
+        hl,
+        hw,
+        p.ram,
+        Color(lookOf?.call(p)?.look.paint ?? paintArgb(s)),
+        t.ram,
+        shadow: shadow,
+      );
+      continue;
+    }
     final (px, py) = mapRelief.onMap(p.x, p.y);
     _paintShape(
       canvas,

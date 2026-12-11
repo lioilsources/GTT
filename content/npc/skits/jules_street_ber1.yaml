@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules busks under the brick S-Bahn arches at Hackescher Markt on a summer evening, yellow trams squealing round the curve, linden blossom in the air.
+id: jules_street_ber1
+character: jules
+context: street
+city: berlin
+beats:
+  - npc:
+      en: "Hey! Come closer, the echo is better here. These brick arches are the best concert hall in Mitte. No tickets, just trams."
+      cs: "Ahoj! Pojď blíž, tady je lepší ozvěna. Tyhle cihlové oblouky jsou nejlepší koncertní síň v Mitte. Žádné vstupenky, jen tramvaje."
+    replies:
+      flirt:
+        en: "I'll come closer. For the echo, of course."
+        cs: "Přijdu blíž. Kvůli ozvěně, samozřejmě."
+      joke:
+        en: "Do the trams pay for their seats?"
+        cs: "Platí tramvaje za místa?"
+      dry:
+        en: "Nice sound. Good acoustics here."
+        cs: "Pěkný zvuk. Dobrá akustika."
+    reactions:
+      flirt:
+        en: "Of course. The echo. Sure."
+        cs: "Samozřejmě. Ozvěna. Jasně."
+      joke:
+        en: "They pay in noise. Every four minutes, exactly in my chorus."
+        cs: "Platí hlukem. Každé čtyři minuty, přesně v refrénu."
+      dry:
+        en: "The best. Brick loves guitar. Concrete hates it."
+        cs: "Nejlepší. Cihla miluje kytaru. Beton ji nesnáší."
+  - npc:
+      en: "Smell that? Linden blossom. For two weeks in summer the whole city smells like honey. I write my best songs in those two weeks."
+      cs: "Cítíš to? Lipový květ. Na dva týdny v létě voní celé město medem. Nejlepší písně píšu právě v těch dvou týdnech."
+    replies:
+      flirt:
+        en: "And who are those songs about?"
+        cs: "A o kom ty písně jsou?"
+      joke:
+        en: "And the other fifty weeks?"
+        cs: "A zbylých padesát týdnů?"
+      dry:
+        en: "Lovely. Berlin has a lot of lindens."
+        cs: "Krásné. Berlín má hodně lip."
+    reactions:
+      flirt:
+        en: "This year? Nobody yet. The two weeks aren't over."
+        cs: "Letos? Zatím o nikom. Ty dva týdny ještě neskončily."
+      joke:
+        en: "I write the bad songs. Somebody has to."
+        cs: "Píšu ty špatné. Někdo musí."
+      dry:
+        en: "Whole avenues of them. Unter den Linden is basically a perfume shop."
+        cs: "Celé aleje. Unter den Linden je v podstatě parfumerie."
+  - npc:
+      en: "Here comes the tram. Wait. Squeal on the curve, then silence. I time my pauses to it. Listen."
+      cs: "Jede tramvaj. Počkej. Zaskřípání v zatáčce, pak ticho. Pauzy si podle ní časuju. Poslouchej."
+    replies:
+      flirt:
+        en: "I'm listening. Only to you, though."
+        cs: "Poslouchám. Ale jen tebe."
+      joke:
+        en: "The tram is your drummer."
+        cs: "Tramvaj je tvůj bubeník."
+      dry:
+        en: "Clever. Timing is everything."
+        cs: "Chytré. Načasování je všechno."
+    reactions:
+      flirt:
+        en: "Then you missed the best part. The tram."
+        cs: "Pak ti uteklo to nejlepší. Ta tramvaj."
+      joke:
+        en: "Best drummer in Berlin. Never late. Well, rarely."
+        cs: "Nejlepší bubeník v Berlíně. Nikdy nemešká. No, málokdy."
+      dry:
+        en: "In music and in trams. Both have timetables."
+        cs: "V hudbě i u tramvají. Obojí má jízdní řád."
+  - npc:
+      en: "A woman just put a currywurst in my case instead of a coin. Half eaten. I'll take it as a review."
+      cs: "Jedna paní mi zrovna do pouzdra dala místo mince currywurst. Napůl snědenou. Beru to jako recenzi."
+    replies:
+      flirt:
+        en: "A good review. You deserve the whole one."
+        cs: "Dobrá recenze. Zasloužíš si celou."
+      joke:
+        en: "Half a currywurst. Four stars out of eight."
+        cs: "Půlka currywurstu. Čtyři hvězdy z osmi."
+      dry:
+        en: "Generous, in a way."
+        cs: "Svým způsobem velkorysé."
+    reactions:
+      flirt:
+        en: "The whole one. I like how you think."
+        cs: "Celou. Líbí se mi, jak přemýšlíš."
+      joke:
+        en: "Four out of eight. I've had worse reviews. On paper."
+        cs: "Čtyři z osmi. Měl jsem horší recenze. Na papíře."
+      dry:
+        en: "In a Berlin way. Generous and slightly strange."
+        cs: "Berlínským způsobem. Velkorysé a trochu zvláštní."
+  - npc:
+      en: "Last song tonight. I'll play it slow, for the linden trees. Stay till the end? Then I'm off to the river."
+      cs: "Dneska poslední písnička. Zahraju ji pomalu, pro lípy. Zůstaneš do konce? Pak jdu k řece."
+    replies:
+      flirt:
+        en: "Till the end. And then to the river."
+        cs: "Do konce. A pak k řece."
+      joke:
+        en: "Only if the tram plays the drums."
+        cs: "Jen když tramvaj zahraje na bicí."
+      dry:
+        en: "Sure. One last song."
+        cs: "Jasně. Jedna poslední."
+    reactions:
+      flirt:
+        en: "The river. Bold. The swans will judge us. Bye for now."
+        cs: "K řece. Odvážné. Labutě nás budou hodnotit. Zatím ahoj."
+      joke:
+        en: "It always does. Like clockwork. Bye."
+        cs: "Vždycky zahraje. Jako hodinky. Ahoj."
+      dry:
+        en: "One last. Then home. Thanks for listening. Bye."
+        cs: "Poslední. Pak domů. Díky za poslech. Ahoj."

@@ -274,7 +274,8 @@ void main() {
         if (target.speed == 0) stopped = true;
       }
       expect(stopped, isTrue);
-      expect(target.hitTimer, greaterThan(0));
+      // A fast hit launches it (specs/ram.md): it flies first, the hit stop counts after landing.
+      expect(target.hitTimer > 0 || target.ram.airborne, isTrue);
       d.dispose();
     }, skip: !has);
 

@@ -668,6 +668,7 @@ class _GameScreenState extends State<GameScreen> {
                     game.setScheme(id);
                   },
                   onBench: _hasBench ? game.startBench : null,
+                  onBenchRam: _hasBench ? () => game.startBench(ram: true) : null,
                   onResetSave: loop.resetSave,
                   onDebugCash: loop.grantDebugCash,
                   weather: weather,

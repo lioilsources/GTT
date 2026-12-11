@@ -242,6 +242,57 @@ class Mesh3 {
     quad(t0, t1, t2, t3);
   }
 
+  /// A box turned in 3D (a car of the tank in the air, specs/ram.md "Podívaná"): the frame at
+  /// ([x], [y], [z]) turned by [heading] about the vertical, [pitch] about its cross axis and
+  /// [roll] about its long axis; the box centre sits at the local offset ([ox], [oy], [oz])
+  /// (x forward, y left, z up) with half sizes [hx], [hy], [hz]. Faces lit like [box].
+  void turnedBox(
+    double x,
+    double y,
+    double z,
+    double heading,
+    double pitch,
+    double roll,
+    double ox,
+    double oy,
+    double oz,
+    double hx,
+    double hy,
+    double hz,
+    ui.Color c, {
+    double sunX = -0.6,
+    double sunY = 0.8,
+    double layer = 0,
+    double a = 1,
+    double topLight = 1.08,
+  }) {
+    final m = turnMatrix(heading, pitch, roll);
+    final sl = math.sqrt(sunX * sunX + sunY * sunY);
+    final ux = sl > 1e-6 ? sunX / sl : 0.0, uy = sl > 1e-6 ? sunY / sl : 0.0;
+    (double, double, double) w(double lx, double ly, double lz) => (
+      x + m[0] * lx + m[1] * ly + m[2] * lz,
+      y + m[3] * lx + m[4] * ly + m[5] * lz,
+      z + m[6] * lx + m[7] * ly + m[8] * lz,
+    );
+    // Faces: local normal axis (0 x, 1 y, 2 z) and side, corners from the signs of the other two.
+    for (var axis = 0; axis < 3; axis++) {
+      for (final side in const [1.0, -1.0]) {
+        final nx = m[axis] * side, ny = m[3 + axis] * side, nz = m[6 + axis] * side;
+        final l = nz > 0.7 ? topLight : wallLight(nx * ux + ny * uy);
+        final r = c.r * l, g = c.g * l, b = c.b * l;
+        final ids = <int>[];
+        for (final (p, q) in const [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)]) {
+          final lx = ox + (axis == 0 ? side * hx : (axis == 1 ? p * hx : p * hx));
+          final ly = oy + (axis == 1 ? side * hy : (axis == 0 ? p * hy : q * hy));
+          final lz = oz + (axis == 2 ? side * hz : q * hz);
+          final (vx, vy, vz) = w(lx, ly, lz);
+          ids.add(vert(vx, vy, vz, layer, r, g, b, a));
+        }
+        quad(ids[0], ids[1], ids[2], ids[3]);
+      }
+    }
+  }
+
   /// An upright prism on its base: the convex counter-clockwise outline [outline] (x, y pairs in
   /// metres, x along the heading) placed at ([x], [y]) turned by [heading], at height [z], [h]
   /// tall; walls lit from ([sunX], [sunY]) like [box], the top in [top] (null = [c]).
@@ -294,3 +345,15 @@ class Mesh3 {
 
 /// Brightness of a wall whose outward normal makes cosine [d] with the sun direction.
 double wallLight(double d) => 0.74 + 0.26 * d.clamp(-1.0, 1.0);
+
+/// Rotation matrix (row-major 3 × 3) of yaw [heading] · pitch · roll (x forward, y left, z up).
+List<double> turnMatrix(double heading, double pitch, double roll) {
+  final ch = math.cos(heading), sh = math.sin(heading);
+  final cp = math.cos(pitch), sp = math.sin(pitch);
+  final cr = math.cos(roll), sr = math.sin(roll);
+  return [
+    ch * cp, ch * sp * sr - sh * cr, ch * sp * cr + sh * sr,
+    sh * cp, sh * sp * sr + ch * cr, sh * sp * cr - ch * sr,
+    -sp, cp * sr, cp * cr,
+  ];
+}

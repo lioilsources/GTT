@@ -200,8 +200,20 @@ export function stepAvoid(p: Pedestrian, cars: readonly CarPose[], r: number, dt
 export function settle(p: Pedestrian, cars: readonly CarPose[], r: number, t: TuningPedestrians, stats: PedStats): void {
   p.x = p.bx + p.ox;
   p.y = p.by + p.oy;
+  // Several passes: a push out of one car (a flung car, specs/ram.md) may land in another.
+  for (let pass = 0; pass < SETTLE_PASSES; pass++) {
+    if (!settleOnce(p, cars, r, t, stats)) return;
+  }
+}
+
+/** Passes of the safety push-out; one is enough unless cars crowd the pedestrian. */
+const SETTLE_PASSES = 4;
+
+function settleOnce(p: Pedestrian, cars: readonly CarPose[], r: number, t: TuningPedestrians, stats: PedStats): boolean {
+  let moved = false;
   for (const c of cars) {
     if (!overlapsBox(p.x, p.y, r, c)) continue;
+    moved = true;
     stats.clamps++;
     const q = pushOut(p.x, p.y, r + t.dodgeMarginM, c);
     p.x = q.x;
@@ -216,6 +228,7 @@ export function settle(p: Pedestrian, cars: readonly CarPose[], r: number, t: Tu
       p.timer = t.stunS;
     }
   }
+  return moved;
 }
 
 /** All pedestrians of a city around the player (specs/pedestrians.md). */

@@ -23,6 +23,54 @@ bambusová žluť středových čar, šedozelené ploché střechy; plné ploch�
 jako styl A). Neonová purpurová je vyhrazená pro akcenty vlastního efektu (neonové okraje nočních
 štítů bez textu), který přijde až s vyšší verzí po style checku; zatím jen paleta a přepínače
 v `style` (`plans/M11_HONGKONG.md`).
+Havana (M13) = **I, koloniální pastel a art deco** (sluncem vybledlé pastelové fasády tyrkysová,
+růžová, kanárkově žlutá a mátová, opotřebovaný vápenec, mořská modř u Malecónu, vybledlý asfalt,
+terakotové střechy s bílými okraji, chromově stříbrné sklo modelů jako předzvěst klasických aut;
+plné ploché výplně, vržené stíny a zebry jako styl A). Oproti G (Rio) chladnější modré moře
+a šedší vápenec místo písku; zatím jen paleta a přepínače v `style`, vlastní efekt (chromové
+odlesky klasických aut) až s vyšší verzí po style checku (`plans/M13_HAVANA.md`).
+Paříž (M14) = **J, pařížský akvarel / Haussmann** (krémový vápencový podklad, smetanové a pískové
+haussmannovské fasády, modrošedé zinkové a břidlicové střechy s tmavším okrajem, kaštanově zelené
+parky a aleje, šedozelená Seina, teplý šedý asfalt s bledými značkami, zlacené akcenty památek;
+plné ploché výplně, vržené stíny do modrošeda a zebry jako styl A). Vlastní efekt (akvarelové
+rozpití okrajů a zrno papíru) přijde až s vyšší verzí po style checku; zatím jen paleta a přepínače
+v `style` (`plans/M14_PARIZ.md`).
+Londýn (M15) = **K, londýnská cihla a dvoupatrák** (teplý podklad portlandského kamene, sazemi
+ztmavlé červené a žlutošedé cihly, krémové štukové fasády, tmavé břidlicové střechy, závodní zeleň
+parků, hnědošedá Temže, červeň poštovních schránek a dvoupatrových autobusů jen na památky; bílé
+středové čáry a zebry, plné ploché výplně, vržené stíny a zebry jako styl A). Žluté okrajové čáry
+britských silnic paleta zatím nemá (chybí token pro okraj vozovky); zatím jen paleta a přepínače
+v `style` (`plans/M15_LONDYN.md`).
+Berlín (M16) = **L, Bauhaus a beton** (světle šedý betonový podklad, břidlicová voda Sprévy, lipová
+zeleň parků, bauhausová červeň památek, fasády z bílé omítky a pohledového betonu s kobaltovou
+modří a žlutým okrem, signální žluť středových čar, ploché střechy s černými okraji; plné ploché
+výplně, vržené stíny a zebry jako styl A); zatím jen paleta a přepínače v `style`, vlastní efekt
+(černé linky a geometrické akcenty) až s vyšší verzí po style checku (`plans/M16_BERLIN.md`).
+Řím (M17) = **M, římská terakota a travertin** (travertinově krémový podklad, okrové a pálené
+sienové fasády s římskou růžovou a umbrou, terakotové střechy, piniová zeleň parků, olivově
+zelená Tibera, šedý asfalt sampietrini, pompejská červeň památek; plné ploché výplně, vržené stíny
+a zebry jako styl A); zatím jen paleta a přepínače v `style`, vlastní efekt až s vyšší verzí po
+style checku (`plans/M17_RIM.md`).
+Teherán (M18) = **N, perská dlaždice a tyrkys** (písková a nepálená hliněná půda, prašný šedohnědý
+asfalt, cihlové a pískové fasády s tyrkysovými a lapisově modrými dlaždicovými akcenty, šafránově
+žluté středové čáry, granátově červené památky, platanová zeleň parků, tyrkysová voda bazénů,
+světlé ploché střechy; plné ploché výplně, vržené stíny do lapisové modři a zebry jako styl A).
+Oproti F (Istanbul) teplejší pouštní podklad, tmavší lapis a červeň místo tyrkysových památek;
+zatím jen paleta a přepínače v `style`, vlastní efekt (vzor dlaždic na kupolích a portálech)
+až s vyšší verzí po style checku (`plans/M18_TEHERAN.md`).
+Jakarta (M19) = **O, batika a tropická zeleň** (teplý krémový podklad jako nebarvené plátno,
+indigová modř batiky na vodě a na fasádách, hnědá soga, tmavá tropická zeleň parků, terakotové
+střechy, monzunově šedý asfalt, zlaté akcenty památek jako zlatý plamen na Monasu; plné ploché
+výplně, vržené stíny a zebry jako styl A); zatím jen paleta a přepínače v `style`, vlastní efekt
+(batikový vzor parang na plochách náměstí) až s vyšší verzí po style checku (`plans/M19_JAKARTA.md`).
+Buenos Aires (M20) = **P, tango a filete porteño** (krémová omítka a pařížský pískovec
+haussmannovských bloků, barvy plechových domků z Caminita kobaltová, červená, žlutá a zelená jako
+akcenty fasád, kalně hnědá Río de la Plata „barvy lva“, tmavě okrový asfalt s filetovou žlutí
+středových čar, jakarandová fialová na památkách, břidlicové mansardové střechy, měděnková zeleň
+kupolí modelů; plné ploché výplně, vržené stíny a zebry jako styl A). Oproti J (Paříž) teplejší
+okrový podklad a pestré akcenty z La Boca; zatím jen paleta a přepínače v `style`, vlastní efekt
+(filetové ornamenty a linky na štítech bez textu) až s vyšší verzí po style checku
+(`plans/M20_BUENOS_AIRES.md`).
 Barvy jsou v `design/tokens.json` → `color.city.<city>`, čísla efektu v `content/tuning.yaml` →
 `style`. Pole `style: style.yaml` v `city.yaml` je zatím jen odkaz na tento dokument; soubor
 nevzniká, protože barvy a čísla mají svá místa.

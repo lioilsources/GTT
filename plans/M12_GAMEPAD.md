@@ -144,3 +144,27 @@ Zdroje `gamepads` 0.1.15, `gamepads_darwin` 0.1.4 (iOS i macOS, ne samostatný `
   logických px, jen iOS a Android.
 - W: zámek zvuku se pozná z `navigator.userActivation`; toast otočení se ukáže na každém okně na
   výšku s aktivním ovladačem (i mimo telefon).
+
+## Plán 09 (dogfooding 2026-12-09) – fáze G1–G3
+
+### G1 – příčiny
+
+- **D1 (F, spodní sada ikon na šířku):** tlačítka HUD zůstávají v bezpečné oblasti (změřeno s výřezem
+  i indikátorem domovské obrazovky). Ořezávala se **domovská obrazovka telefonu**: `_Home` kreslil vždy
+  4 sloupce po 80 px, list telefonu má na šířku jen ~240–255 px výšky, takže třetí řada ikon a „Na
+  silnici“ vyjely pod list (852 × 393: y 318–458 při viditelném okraji ~364). Test z plánu 08 padding
+  nastavoval, ale hlídal jen výjimky přetečení; `Wrap` v `ClipRRect` tiše ořízne. Oprava
+  `phoneHomeLayout()` (na šířku 6–7 sloupců ve 2 řadách), test `app/test/hud_safe_area_test.dart`
+  (iPhone na šířku, výřez vlevo i vpravo, spodní okraj 21 px, všechny vrstvy HUD). W je v pořádku
+  (jedna řada tlačítek nahoře, `env(safe-area-inset-*)`). Snímek ze zařízení chybí (verify M12-G1).
+- **D4 W (auta v kokpitu nejsou vidět):** W kreslil auta provozu, policii, tramvaje i zaparkovaná auta
+  jako ploché obdélníky 0,3 m nad vozovkou; oko kokpitu je 1,2 m nad vozovkou, takže je vidělo skoro z
+  boku (auto 6 m před hráčem = značka na silnici, dál pod 1 px). Oprava `web/src/render/cockpitBodies.ts`:
+  v kokpitu každé kolizní těleso do `near_world_m` jako kvádr (#612). Zápis póz odstrčených
+  zaparkovaných aut po každém kroku fyziky přijde s G3 (#620). F: #621.
+- **D4 F:** výběr a promítání kokpitu nic neztrácí (ověřeno proti maskám Box2D, `near_m` neořezává).
+  Opraveno zpoždění pózy odstrčeného zaparkovaného auta (až 1 m, zápis jen v HUD tiku → `syncPoses()` po
+  kroku fyziky). Zbytek je **geometrie**: oko je 0,4 m před středem auta 11,25 m dlouhého (`car_scale`
+  2,5), boky a záď jsou mimo zorné pole; ~25 % nárazů na autopilotu bylo mimo záběr (z boku a zezadu,
+  hlavně autobusy na křižovatkách). Posun oka k nárazníku nepomohl. **Rozhodnutí pro Ol1na:** širší
+  `fov_landscape_deg`, nebo výška oka a FOV podle `car_scale` (camera spec, obě klienti).
