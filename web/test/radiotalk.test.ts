@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -50,22 +50,39 @@ describe('radio talk rules (specs/radiotalk.md P0)', () => {
 });
 
 describe('radio talk content (specs/radiotalk.md "Obsah")', () => {
-  const cities: Record<string, string> = { prague: 'cs', nyc: 'en', tokyo: 'ja', moscow: 'ru', istanbul: 'tr', rio: 'pt' };
-  it.each(Object.entries(cities))('%s speaks %s: 10 jokes, intros, every clip on disk', (city, lang) => {
-    const src = parse(readFileSync(join(root, 'content', 'radio', `jokes.${lang}.yaml`), 'utf8')) as {
-      lang: string; city: string; intros: Array<{ id: string; text: string }>; jokes: Array<{ id: string; text: string }>;
-    };
-    expect([src.lang, src.city]).toEqual([lang, city]);
+  type Source = { lang: string; city: string; intros: Array<{ id: string; text: string }>; jokes: Array<{ id: string; text: string }> };
+  const dir = join(root, 'content', 'radio');
+  const sources = readdirSync(dir)
+    .filter((f) => /^jokes\.[a-z]+\.yaml$/.test(f))
+    .map((f) => parse(readFileSync(join(dir, f), 'utf8')) as Source);
+  const cities = (manifest as { cities: Record<string, unknown> }).cities;
+
+  it('the first six cities speak their language', () => {
+    const langs: Record<string, string> = { prague: 'cs', nyc: 'en', tokyo: 'ja', moscow: 'ru', istanbul: 'tr', rio: 'pt' };
+    for (const [city, lang] of Object.entries(langs)) expect(talkCity(manifest, city)?.lang, city).toBe(lang);
+  });
+
+  it('one content file per city, every city in talk.json has one', () => {
+    const own = sources.map((s) => s.city);
+    expect(new Set(own).size).toBe(own.length);
+    for (const city of Object.keys(cities)) expect(own, city).toContain(city);
+  });
+
+  it.each(sources.map((s) => [s.city, s] as const))('%s: 10 jokes, intros, voiced clips on disk', (_, src) => {
     expect(src.jokes).toHaveLength(10);
-    const c = talkCity(manifest, city)!;
-    expect(c.lang).toBe(lang);
-    expect(c.intros).toEqual(src.intros.map((i) => `radio/${lang}/${i.id}.mp3`));
-    expect(c.jokes).toEqual(src.jokes.map((j) => `radio/${lang}/${j.id}.mp3`));
+    expect(src.intros.length).toBeGreaterThan(0);
+    const c = talkCity(manifest, src.city);
+    if (!c) return; // not voiced yet: the city plays without breaks
+    expect(c.lang).toBe(src.lang);
+    // radio/<folder>/<id>.mp3, one folder per city, in the order of the YAML
+    const folder = c.intros[0]!.split('/')[1];
+    expect(c.intros).toEqual(src.intros.map((i) => `radio/${folder}/${i.id}.mp3`));
+    expect(c.jokes).toEqual(src.jokes.map((j) => `radio/${folder}/${j.id}.mp3`));
     for (const p of [...c.intros, ...c.jokes]) expect(existsSync(join(root, 'assets', p)), p).toBe(true);
   });
 
   it('an unknown city or a broken manifest has no breaks', () => {
-    expect(talkCity(manifest, 'paris')).toBeNull();
+    expect(talkCity(manifest, 'atlantis')).toBeNull();
     expect(talkCity(null, 'nyc')).toBeNull();
     expect(talkCity({ cities: { nyc: { lang: 'en', intros: [], jokes: [] } } }, 'nyc')).toBeNull();
   });
