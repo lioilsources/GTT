@@ -1,6 +1,7 @@
 # Praha – kameňáky a vtipy o Pepíčkovi, převyprávěné (specs/radiotalk.md).
 lang: cs
 city: prague
+dir: cs   # clips recorded under version 1 stay in assets/radio/cs/
 voice: {engine: piper, model: piper-cs-kasandra-medium, voice: cs_CZ-kasandra-medium, language: cs, speed: 0.95}
 intros:
   - {id: i1, text: "A teď chvilka pro dobrou náladu."}

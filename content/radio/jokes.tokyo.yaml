@@ -1,6 +1,7 @@
 # 東京 – おやじギャグ・ダジャレ (specs/radiotalk.md)
 lang: ja
 city: tokyo
+dir: ja   # clips recorded under version 1 stay in assets/radio/ja/
 voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: ja, speed: 1.0}
 intros:
   - {id: i1, text: "さて、ここでひとつダジャレをどうぞ。"}
