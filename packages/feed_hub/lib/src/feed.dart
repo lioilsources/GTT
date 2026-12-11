@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:rules_core/rules_core.dart';
 import 'package:shared_gen/shared_gen.dart';
 
-/// Feed deck selection, specs/feed.md version 2 (P0, integers only). Mirrors web/src/phone/feed.ts.
+/// Feed deck selection, specs/feed.md version 3 (P0, integers only). Mirrors web/src/phone/feed.ts.
 class FeedCandidate {
   const FeedCandidate({
     required this.spot,
@@ -129,15 +129,21 @@ class FeedState {
 
   FeedCard? get card => at < deck.length ? deck[at] : null;
 
-  FeedState copyWith({int? at, Map<String, int>? prefs, List<String>? liked, String? accepted, bool? over}) =>
-      FeedState(
-        deck: deck,
-        at: at ?? this.at,
-        prefs: prefs ?? this.prefs,
-        liked: liked ?? this.liked,
-        accepted: accepted ?? this.accepted,
-        over: over ?? this.over,
-      );
+  FeedState copyWith({
+    List<FeedCard>? deck,
+    int? at,
+    Map<String, int>? prefs,
+    List<String>? liked,
+    String? accepted,
+    bool? over,
+  }) => FeedState(
+    deck: deck ?? this.deck,
+    at: at ?? this.at,
+    prefs: prefs ?? this.prefs,
+    liked: liked ?? this.liked,
+    accepted: accepted ?? this.accepted,
+    over: over ?? this.over,
+  );
 
   Map<String, Object?> toJson() => {
     'deck': [for (final c in deck) c.toJson()],
@@ -166,7 +172,7 @@ class FeedRules extends MgRules<FeedState, FeedOp, Never> {
   @override
   String get id => 'feed';
   @override
-  int get specVersion => 2;
+  int get specVersion => 3;
 
   FeedConfig get _c => _cfg ?? (throw StateError('feed: init first'));
 
@@ -227,28 +233,40 @@ class FeedRules extends MgRules<FeedState, FeedOp, Never> {
   List<FeedOp> legalActions(FeedState s) {
     if (s.over) return const [];
     final liked = s.liked.contains(s.deck[s.at].spot);
-    return [FeedOp.next, if (s.at > 0) FeedOp.prev, if (!liked) FeedOp.like, FeedOp.less, FeedOp.accept];
+    // v3: the deck is a ring, paging needs a second card.
+    return [
+      if (s.deck.length > 1) ...[FeedOp.next, FeedOp.prev],
+      if (!liked) FeedOp.like,
+      FeedOp.less,
+      FeedOp.accept,
+    ];
   }
 
   @override
   FeedState apply(FeedState s, FeedOp a) {
     if (!legalActions(s).contains(a)) throw IllegalAction(id, a.name);
     final card = s.deck[s.at];
-    FeedState step(FeedState n) => n.copyWith(at: n.at + 1, over: n.at + 1 >= n.deck.length);
+    final n = s.deck.length;
+    // v3: only a confirmed card (less, accept) leaves the deck; over once the deck is empty.
+    FeedState remove(FeedState x) {
+      final deck = [...x.deck]..removeAt(x.at);
+      return deck.isEmpty ? x.copyWith(deck: deck, at: 0, over: true) : x.copyWith(deck: deck, at: x.at % deck.length);
+    }
+
     final prefs = Map.of(s.prefs);
     switch (a) {
       case FeedOp.next:
-        return step(s);
+        return s.copyWith(at: (s.at + 1) % n);
       case FeedOp.prev:
-        return s.copyWith(at: s.at - 1);
+        return s.copyWith(at: (s.at - 1 + n) % n);
       case FeedOp.like:
         prefs[card.engine] = math.min(_c['prefMax'], (prefs[card.engine] ?? 0) + 1);
         return s.copyWith(prefs: prefs, liked: [...s.liked, card.spot]);
       case FeedOp.less:
         prefs[card.engine] = math.max(_c['prefMin'], (prefs[card.engine] ?? 0) - 1);
-        return step(s.copyWith(prefs: prefs));
+        return remove(s.copyWith(prefs: prefs));
       case FeedOp.accept:
-        return s.copyWith(accepted: card.spot, over: true);
+        return remove(s.copyWith(accepted: card.spot));
     }
   }
 

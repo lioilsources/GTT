@@ -11,8 +11,8 @@ import '../gamepad/pad_overlay.dart';
 import 'phone_controller.dart';
 import 'phone_sheet.dart';
 
-/// The Feed app (specs/phone.md v5 "Gesta karty"): a [FeedPager] of host cards; gestures map
-/// to feed rules actions (specs/feed.md v2).
+/// The Feed app (specs/phone.md v10 "Gesta karty"): a [FeedPager] of host cards in a ring; gestures
+/// map to feed rules actions (specs/feed.md v3).
 class FeedScreen extends StatefulWidget {
   const FeedScreen({super.key, required this.phone});
   final PhoneController phone;
@@ -45,7 +45,7 @@ class _FeedScreenState extends State<FeedScreen> with SingleTickerProviderStateM
         onAction: phone.act,
         goLabel: tx(MessageKey.feedGo),
         lessLabel: tx(MessageKey.feedLess),
-        card: (s, at) => _card(context, s, at, box.maxHeight),
+        card: (s, at) => _card(context, s, at, box.biggest),
         done: () => _done(context),
       ),
     );
@@ -100,7 +100,7 @@ class _FeedScreenState extends State<FeedScreen> with SingleTickerProviderStateM
     );
   }
 
-  Widget _card(BuildContext context, FeedState s, int at, double cardHeight) {
+  Widget _card(BuildContext context, FeedState s, int at, Size size) {
     final phone = widget.phone;
     final c = s.deck[at];
     String tx(MessageKey k, [Map<String, Object> a = const {}]) => phoneText(context, k, a);
@@ -119,6 +119,118 @@ class _FeedScreenState extends State<FeedScreen> with SingleTickerProviderStateM
     // Host = characters[fnv1a(spotId) mod n], as the minigame rival and the booth host.
     final hi = opponentIndex(c.spot, chars.length);
     final hostId = hi < 0 ? null : chars[hi].id;
+    final ph = phone.tuning.phone;
+    Widget portrait(double bustHeight) => AnimatedBuilder(
+      animation: _bob,
+      builder: (context, child) =>
+          Transform.translate(offset: Offset(0, -5 * Curves.easeInOut.transform(_bob.value)), child: child),
+      child: _HostPortrait(id: hostId, height: bustHeight),
+    );
+    final info = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          tx(messageKey('feedHost${c.host + 1}')),
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: Color(Tokens.colorUiText),
+            fontSize: Tokens.fontHud,
+            fontStyle: FontStyle.italic,
+          ),
+        ),
+        const SizedBox(height: Tokens.spaceXs),
+        Text.rich(
+          TextSpan(
+            text: name,
+            children: [
+              if (liked)
+                TextSpan(
+                  text: '  ♥ ${tx(MessageKey.feedLiked)}',
+                  style: const TextStyle(color: Color(Tokens.colorPhoneLiked), fontSize: Tokens.fontHudSmall),
+                ),
+            ],
+          ),
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: Color(Tokens.colorUiText),
+            fontSize: Tokens.fontSpeed,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: Tokens.spaceSm),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: Tokens.spaceXs,
+          runSpacing: Tokens.spaceXs,
+          children: [for (final (text, local) in tags) _Tag(text: text, local: local)],
+        ),
+        const SizedBox(height: Tokens.spaceMd),
+        FractionallySizedBox(
+          widthFactor: 0.7,
+          // "Jedu" never starts a drag (specs/phone.md v5).
+          child: FeedNoDrag(
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(Tokens.colorPhoneGo),
+                minimumSize: const Size.fromHeight(48),
+              ),
+              onPressed: () {
+                if (phone.deck.at == at && !phone.deck.over) phone.act(FeedOp.accept);
+              },
+              child: Text(
+                tx(MessageKey.feedGo),
+                style: const TextStyle(
+                  color: Color(Tokens.colorUiText),
+                  fontSize: Tokens.fontHud,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: Tokens.spaceSm),
+        Text(
+          '${tx(MessageKey.feedCount, {'n': at + 1, 'total': s.deck.length})} · ${tx(MessageKey.feedHint)}',
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: Color(Tokens.colorUiTextFaint), fontSize: Tokens.fontHudSmall),
+        ),
+      ],
+    );
+    return FeedCardLayout(size: size, tuning: ph, portrait: portrait, info: info);
+  }
+}
+
+/// Card layout (specs/phone.md v10 "Rozvržení karty"): a narrow card has the portrait on top with at
+/// least `feed_host_min_pct` of the height; a wide card (landscape) has the portrait column on the left
+/// (`feed_wide_host_pct` of the width, full height) and the text on the right. The text never pushes
+/// the portrait out: it is scaled down as a whole.
+class FeedCardLayout extends StatelessWidget {
+  const FeedCardLayout({
+    super.key,
+    required this.size,
+    required this.tuning,
+    required this.portrait,
+    required this.info,
+  });
+
+  /// The feed area (one page).
+  final Size size;
+  final TuningPhone tuning;
+
+  /// The host portrait for a bust at most `bustHeight` tall.
+  final Widget Function(double bustHeight) portrait;
+  final Widget info;
+
+  @override
+  Widget build(BuildContext context) {
+    const pad = Tokens.spaceLg;
+    final ph = tuning;
+    final wide = feedWideCard(size.width, size.height);
+    Widget fit(double width) => FittedBox(
+      fit: BoxFit.scaleDown,
+      child: SizedBox(width: width, child: info),
+    );
+    final inner = Size(math.max(0, size.width - 2 * pad), math.max(0, size.height - 2 * pad));
     return DecoratedBox(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -128,103 +240,32 @@ class _FeedScreenState extends State<FeedScreen> with SingleTickerProviderStateM
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(Tokens.spaceLg),
-        // Short phones on landscape (the controller, specs/gamepad.md "Orientace (F)"): the card keeps
-        // at least its natural height, the portrait gives way and the rest scrolls with the right
-        // stick instead of overflowing; tall cards are unchanged (the portrait fills the rest).
-        child: LayoutBuilder(
-          builder: (context, box) => SingleChildScrollView(
-            physics: const NeverScrollableScrollPhysics(),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: box.maxHeight),
-              child: IntrinsicHeight(
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: AnimatedBuilder(
-                        animation: _bob,
-                        builder: (context, child) => Transform.translate(
-                          offset: Offset(0, -5 * Curves.easeInOut.transform(_bob.value)),
-                          child: child,
-                        ),
-                        child: _HostPortrait(id: hostId, cardHeight: cardHeight),
-                      ),
+        padding: const EdgeInsets.all(pad),
+        child: wide
+            // Wide card (landscape, v10): the portrait column on the left over the full height, text on the right.
+            ? Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(width: inner.width * ph.feedWideHostPct / 100, child: portrait(inner.height)),
+                  const SizedBox(width: Tokens.spaceMd),
+                  Expanded(
+                    child: LayoutBuilder(builder: (context, box) => Center(child: fit(box.maxWidth))),
+                  ),
+                ],
+              )
+            // Narrow card: the portrait on top keeps at least feed_host_min_pct of the card height.
+            : Column(
+                children: [
+                  Expanded(child: portrait(size.height * hostBustHeight)),
+                  const SizedBox(height: Tokens.spaceSm),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: math.max(0, inner.height * (100 - ph.feedHostMinPct) / 100 - Tokens.spaceSm),
                     ),
-                    const SizedBox(height: Tokens.spaceSm),
-                    Text(
-                      tx(messageKey('feedHost${c.host + 1}')),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Color(Tokens.colorUiText),
-                        fontSize: Tokens.fontHud,
-                        fontStyle: FontStyle.italic,
-                      ),
-                    ),
-                    const SizedBox(height: Tokens.spaceXs),
-                    Text.rich(
-                      TextSpan(
-                        text: name,
-                        children: [
-                          if (liked)
-                            TextSpan(
-                              text: '  ♥ ${tx(MessageKey.feedLiked)}',
-                              style: const TextStyle(
-                                color: Color(Tokens.colorPhoneLiked),
-                                fontSize: Tokens.fontHudSmall,
-                              ),
-                            ),
-                        ],
-                      ),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Color(Tokens.colorUiText),
-                        fontSize: Tokens.fontSpeed,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: Tokens.spaceSm),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: Tokens.spaceXs,
-                      runSpacing: Tokens.spaceXs,
-                      children: [for (final (text, local) in tags) _Tag(text: text, local: local)],
-                    ),
-                    const SizedBox(height: Tokens.spaceMd),
-                    FractionallySizedBox(
-                      widthFactor: 0.7,
-                      // "Jedu" never starts a drag (specs/phone.md v5).
-                      child: FeedNoDrag(
-                        child: FilledButton(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: const Color(Tokens.colorPhoneGo),
-                            minimumSize: const Size.fromHeight(48),
-                          ),
-                          onPressed: () {
-                            if (phone.deck.at == at && !phone.deck.over) phone.act(FeedOp.accept);
-                          },
-                          child: Text(
-                            tx(MessageKey.feedGo),
-                            style: const TextStyle(
-                              color: Color(Tokens.colorUiText),
-                              fontSize: Tokens.fontHud,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: Tokens.spaceSm),
-                    Text(
-                      '${tx(MessageKey.feedCount, {'n': at + 1, 'total': s.deck.length})} · ${tx(MessageKey.feedHint)}',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Color(Tokens.colorUiTextFaint), fontSize: Tokens.fontHudSmall),
-                    ),
-                  ],
-                ),
+                    child: fit(inner.width),
+                  ),
+                ],
               ),
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -273,6 +314,22 @@ FeedOp? feedSideRelease(double dx, double v, TuningPhone ph) {
 /// Card tilt (degrees) around its bottom edge centre for a sideways drag over a `w` wide feed.
 double feedTiltDeg(double dx, double w, TuningPhone ph) => w > 0 ? ph.feedTiltDeg * dx / w : 0;
 
+/// Card layout (v10): wide (portrait left) when the feed is at least as wide as tall.
+bool feedWideCard(double w, double h) => w > 0 && h > 0 && w >= h;
+
+/// Page pitch (v10): card height plus the gap between pages.
+double feedPagePitch(double h, TuningPhone ph) => h + ph.feedGapPx;
+
+/// Outgoing card (v10) at strip offset `y`: scale towards feed_scale_pct and dim overlay opacity.
+({double scale, double dim}) feedOutgoing(double y, double pitch, TuningPhone ph) {
+  final q = pitch > 0 ? math.min(1.0, y.abs() / pitch) : 0.0;
+  return (scale: 1 - q * (100 - ph.feedScalePct) / 100, dim: q);
+}
+
+/// Ring neighbours (specs/feed.md v3): previous and next index, null in a deck of one.
+({int prev, int next})? feedRingNeighbours(int at, int n) =>
+    n > 1 ? (prev: (at - 1 + n) % n, next: (at + 1) % n) : null;
+
 /// Opacity of the sideways action hint.
 double feedHintOpacity(double dx, TuningPhone ph) => math.min(1, dx.abs() / ph.swipePx);
 
@@ -291,8 +348,9 @@ class FeedNoDrag extends StatelessWidget {
   );
 }
 
-/// TikTok-like vertical strip of pages (previous card, current card, next card or feedDone):
-/// dragging only changes transforms; the pages are rebuilt only when [state] changes.
+/// TikTok-like vertical ring of pages (previous card, current card, next card; feedDone only after
+/// `over`, specs/phone.md v10): dragging only changes transforms; the pages are rebuilt only when
+/// [state] changes.
 class FeedPager extends StatefulWidget {
   const FeedPager({
     super.key,
@@ -333,8 +391,13 @@ class _FeedPagerState extends State<FeedPager> with SingleTickerProviderStateMix
   Size _size = Size.zero;
 
   TuningPhone get _ph => widget.tuning;
-  bool get _hasNext => !widget.state.over && widget.state.card != null;
-  bool get _hasPrev => _hasNext && widget.state.at > 0;
+
+  /// Paging needs a second card (specs/feed.md v3 ring); a deck of one and feedDone rubber-band.
+  bool get _ring => !widget.state.over && widget.state.card != null && widget.state.deck.length > 1;
+  bool get _hasNext => _ring;
+  bool get _hasPrev => _ring;
+  bool get _hasCard => !widget.state.over && widget.state.card != null;
+  double get _pitch => feedPagePitch(_size.height, _ph);
   bool get _busy => _snap.isAnimating;
 
   @override
@@ -404,7 +467,7 @@ class _FeedPagerState extends State<FeedPager> with SingleTickerProviderStateMix
     }
     if (axis == FeedAxis.vertical) {
       _offset.value = Offset(0, feedStripOffset(_d, _hasPrev, _hasNext, _ph));
-    } else if (_hasNext) {
+    } else if (_hasCard) {
       _offset.value = Offset(_d, 0);
     }
   }
@@ -420,7 +483,7 @@ class _FeedPagerState extends State<FeedPager> with SingleTickerProviderStateMix
     final axis = _axis;
     if (axis == null) {
       // A tap: two within double_tap_ms = like.
-      if (_hasNext && (e.timeStamp - _lastTap).inMilliseconds <= _ph.doubleTapMs) {
+      if (_hasCard && (e.timeStamp - _lastTap).inMilliseconds <= _ph.doubleTapMs) {
         _lastTap = const Duration(days: -1);
         widget.onAction(FeedOp.like);
       } else {
@@ -432,10 +495,10 @@ class _FeedPagerState extends State<FeedPager> with SingleTickerProviderStateMix
     if (axis == FeedAxis.vertical) {
       final op = feedVerticalRelease(_d, v, _size.height, _hasPrev, _hasNext, _ph);
       if (op == null) return _tween(Offset.zero);
-      _tween(Offset(0, op == FeedOp.next ? -_size.height : _size.height), () => widget.onAction(op));
+      _tween(Offset(0, op == FeedOp.next ? -_pitch : _pitch), () => widget.onAction(op));
       return;
     }
-    if (!_hasNext) return;
+    if (!_hasCard) return;
     final op = feedSideRelease(_d, v, _ph);
     if (op == null) return _tween(Offset.zero);
     _tween(Offset((op == FeedOp.accept ? 1 : -1) * _size.width * 1.5, 0), () => widget.onAction(op));
@@ -454,11 +517,19 @@ class _FeedPagerState extends State<FeedPager> with SingleTickerProviderStateMix
     _builtFor = s;
     final c = s.card;
     if (s.over || c == null) return _pages = [_Page(k: 0, key: const ValueKey('done'), child: widget.done())];
+    // A ring (specs/feed.md v3): the first card's previous is the last one, the last card's next the
+    // first. Pages are keyed by spot, so the incoming page is reused as the new current one; in a deck
+    // of two the card above and below is the same, the one above gets its own key.
+    final ring = feedRingNeighbours(s.at, s.deck.length);
+    Key key(int i, String role) => ValueKey('$role${s.deck[i].spot}');
     return _pages = [
-      if (s.at > 0) _Page(k: -1, key: ValueKey(s.at - 1), child: widget.card(s, s.at - 1)),
+      if (ring != null)
+        _Page(k: -1, key: key(ring.prev, ring.prev == ring.next ? 'above:' : ''), child: widget.card(s, ring.prev)),
+      if (ring != null) _Page(k: 1, key: key(ring.next, ''), child: widget.card(s, ring.next)),
+      // The current page last: on top of its neighbours while it shrinks.
       _Page(
         k: 0,
-        key: ValueKey(s.at),
+        key: key(s.at, ''),
         current: true,
         child: Stack(
           fit: StackFit.expand,
@@ -469,10 +540,6 @@ class _FeedPagerState extends State<FeedPager> with SingleTickerProviderStateMix
           ],
         ),
       ),
-      if (s.at + 1 < s.deck.length)
-        _Page(k: 1, key: ValueKey(s.at + 1), child: widget.card(s, s.at + 1))
-      else
-        _Page(k: 1, key: const ValueKey('done'), child: widget.done()),
     ];
   }
 
@@ -488,11 +555,15 @@ class _FeedPagerState extends State<FeedPager> with SingleTickerProviderStateMix
         onPointerUp: _up,
         onPointerCancel: _cancel,
         child: ClipRect(
+          // The gap between pages shows the phone screen (v10).
           child: _FeedOffset(
             offset: _offset,
             size: _size,
             tuning: _ph,
-            child: Stack(fit: StackFit.expand, children: pages),
+            child: ColoredBox(
+              color: const Color(Tokens.colorPhoneScreen),
+              child: Stack(fit: StackFit.expand, children: pages),
+            ),
           ),
         ),
       );
@@ -513,7 +584,8 @@ class _FeedOffset extends InheritedWidget {
   bool updateShouldNotify(_FeedOffset old) => old.offset != offset || old.size != size || old.tuning != tuning;
 }
 
-/// One page of the strip at k × height; the current page also follows sideways drags.
+/// One page of the strip at k × pitch (height + gap); the current page also follows sideways drags
+/// and shrinks and dims while it leaves (v10).
 class _Page extends StatelessWidget {
   const _Page({super.key, required this.k, required this.child, this.current = false});
   final int k;
@@ -528,8 +600,27 @@ class _Page extends StatelessWidget {
       valueListenable: f.offset,
       child: content,
       builder: (context, o, content) {
-        final y = k * f.size.height + o.dy;
+        final pitch = feedPagePitch(f.size.height, f.tuning);
+        final y = k * pitch + o.dy;
         Widget w = content!;
+        if (current && o.dy != 0) {
+          final out = feedOutgoing(o.dy, pitch, f.tuning);
+          w = Transform.scale(
+            scale: out.scale,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                w,
+                IgnorePointer(
+                  child: Opacity(
+                    opacity: out.dim,
+                    child: const ColoredBox(color: Color(Tokens.colorPhoneFeedDim)),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
         if (current && o.dx != 0) {
           w = Transform.translate(
             offset: Offset(o.dx, 0),
@@ -608,19 +699,20 @@ class _Tag extends StatelessWidget {
 }
 
 /// The host (specs/phone.md, specs/art.md): the bust `<id>_bust.png` of the current city (v4:
-/// `npc/<city>/` first, then the shared `npc/`) anchored at the bottom, about [hostBustHeight] of
-/// the card tall; without the file a soft silhouette (head and shoulders).
+/// `npc/<city>/` first, then the shared `npc/`) anchored at the bottom, [height] tall at most (about
+/// [hostBustHeight] of a narrow card, the full column of a wide one); without the file a soft
+/// silhouette (head and shoulders).
 class _HostPortrait extends StatelessWidget {
-  const _HostPortrait({required this.id, required this.cardHeight});
+  const _HostPortrait({required this.id, required this.height});
   final String? id;
-  final double cardHeight;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
     final silhouette = CustomPaint(painter: _HostPainter(), child: const SizedBox.expand());
     final path = id == null ? null : artIndex.bust(id!);
     if (path == null) return silhouette;
-    return HostBust(path: path, height: cardHeight * hostBustHeight, fallback: silhouette);
+    return HostBust(path: path, height: height, fallback: silhouette);
   }
 }
 

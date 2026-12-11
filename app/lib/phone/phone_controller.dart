@@ -146,7 +146,8 @@ class PhoneController extends ChangeNotifier {
 
   FeedState get deck {
     final d = _deck;
-    if (d == null || (d.over && (_driven >= tuning.feed.redealM || _arrivedSinceDeal))) _deal();
+    // specs/feed.md v3 "Po balíčku": a new place = new tips, even while the old deck has cards.
+    if (d == null || _driven >= tuning.feed.redealM || _arrivedSinceDeal) _deal();
     return _deck!;
   }
 
@@ -193,12 +194,13 @@ class PhoneController extends ChangeNotifier {
   void act(FeedOp op) {
     final s = deck;
     if (!_rules.legalActions(s).contains(op)) return;
+    // v3: accept removes the card from the deck, so take it before.
+    final card = s.deck[s.at];
     final next = _rules.apply(s, op);
     _deck = next;
     _prefs = next.prefs;
     if (op == FeedOp.accept) {
-      final card = next.deck.where((c) => c.spot == next.accepted).firstOrNull;
-      accepted = card == null ? null : (spot: card.spot, distDm: card.distDm, difficulty: card.difficulty);
+      accepted = (spot: card.spot, distDm: card.distDm, difficulty: card.difficulty);
       close();
       navigate(next.accepted);
       for (final f in [...onAccept]) {
