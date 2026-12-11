@@ -36,7 +36,11 @@
   "photo_sudirman_towers": 2732,
   "photo_thamrin_skyline": 2736
  },
- "souvenirs": {},
+ "souvenirs": {
+  "souvenir_batik_pasar_baru": 2741,
+  "souvenir_kites_glodok": 2741,
+  "souvenir_wayang_kota": 2741
+ },
  "_fix": {
   "postcards/national_museum_jakarta": [
    [

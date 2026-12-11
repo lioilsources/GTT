@@ -36,7 +36,11 @@
   "photo_recoleta_tombs": 2832,
   "photo_torre_retiro": 2831
  },
- "souvenirs": {},
+ "souvenirs": {
+  "souvenir_antiguedades_defensa": 2841,
+  "souvenir_filete_taller": 2841,
+  "souvenir_mate_caminito": 2841
+ },
  "_fix": {
   "postcards/galerias_pacifico": [
    [
