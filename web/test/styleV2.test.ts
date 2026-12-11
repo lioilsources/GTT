@@ -217,6 +217,57 @@ describe('style A flat vector (specs/style.md v2)', () => {
     expect(cityFlag(st.risograph, 'rome', false)).toBe(false);
   });
 
+  it('tehran (style N): own skin from color.city.tehran; shadows and zebras on, risograph off', () => {
+    const p = cityPalette('tehran');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('hongkong'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCityTehranLand));
+    expect(p.water).toEqual(rgba(tokens.colorCityTehranWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCityTehranAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCityTehranLandmark));
+    expect(p.facades).toEqual(tokens.colorCityTehranFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCityTehranRoof));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCityTehranCastShadow));
+    expect(cityFlag(st.castShadow, 'tehran', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'tehran', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'tehran', false)).toBe(false);
+  });
+
+  it('jakarta (style O): own skin from color.city.jakarta; shadows and zebras on, risograph off', () => {
+    const p = cityPalette('jakarta');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('hongkong'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCityJakartaLand));
+    expect(p.water).toEqual(rgba(tokens.colorCityJakartaWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCityJakartaAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCityJakartaLandmark));
+    expect(p.facades).toEqual(tokens.colorCityJakartaFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCityJakartaRoof));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCityJakartaCastShadow));
+    expect(cityFlag(st.castShadow, 'jakarta', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'jakarta', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'jakarta', false)).toBe(false);
+  });
+
+  it('buenosaires (style P): own skin from color.city.buenosaires; shadows and zebras on, risograph off', () => {
+    const p = cityPalette('buenosaires');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('hongkong'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCityBuenosairesLand));
+    expect(p.water).toEqual(rgba(tokens.colorCityBuenosairesWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCityBuenosairesAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCityBuenosairesLandmark));
+    expect(p.facades).toEqual(tokens.colorCityBuenosairesFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCityBuenosairesRoof));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCityBuenosairesCastShadow));
+    expect(cityFlag(st.castShadow, 'buenosaires', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'buenosaires', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'buenosaires', false)).toBe(false);
+  });
+
   it('hongkong (style H): own skin from color.city.hongkong (dark harbour water, vermilion landmarks, grey-green roofs); shadows and zebras on, risograph off', () => {
     const p = cityPalette('hongkong');
     expect(p).not.toBe(dayPalette);
