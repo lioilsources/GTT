@@ -153,3 +153,10 @@ s omezující licencí (Illustrious-XL).
 | `postcards/paris/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8 s2211–2212 (`tools/art/make_paris1.py postcards` + `clean_jobs.py` v2), výběr, automatický ořez nakresleného papírového okraje (`_autocrop`, `tools/art/post_cities8.py`), 1080×1350, 256 barev |
 | `photos/paris/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2231–2232, výběr, 1080×1350, 256 barev |
 
+## Londýn (styl K, londýnská cihla a dvoupatrák)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/london/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8 s2311–2312 (`tools/art/make_london1.py postcards` + `clean_jobs.py` v2), výběr, ploché přebarvení log metra (kruh s pruhem), vlajek, korun a cedulí, ořez papírového okraje (`tools/art/london_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+| `photos/london/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2331–2332, výběr a ploché přebarvení log metra, vlajky a koruny, 1080×1350, 256 barev |
+
