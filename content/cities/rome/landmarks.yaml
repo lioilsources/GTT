@@ -1,0 +1,31 @@
+# Hand-curated Rome landmarks (same rules as nyc/landmarks.yaml). Coordinates approximate; Ol1n checks (M17).
+# R10 / X5: monuments, churches, squares and parks by their Italian name; no shops, hotels or brands.
+# X7: no flags or political symbols; the Vittoriano is here for its architecture only. The Vatican
+# City is another state and outside the area: Piazza San Pietro is a plaza at its eastern mouth
+# (Piazza Pio XII, end of Via della Conciliazione).
+landmarks:
+  - {id: colosseo, name: Colosseo, lat: 41.89021, lon: 12.49223, height_m: 48, hero: true}
+  - {id: foro_romano, name: Foro Romano, lat: 41.89246, lon: 12.48533, kind: plaza, hero: true}
+  - {id: pantheon, name: Pantheon, lat: 41.89861, lon: 12.47687, height_m: 43, hero: true}
+  - {id: fontana_di_trevi, name: Fontana di Trevi, lat: 41.90093, lon: 12.48331, kind: plaza, hero: true}
+  - {id: piazza_navona, name: Piazza Navona, lat: 41.89892, lon: 12.47309, kind: plaza, hero: true}
+  - {id: scalinata_trinita_dei_monti, name: Scalinata di Trinità dei Monti, lat: 41.90598, lon: 12.48278, kind: plaza, hero: true}
+  - {id: castel_sant_angelo, name: Castel Sant'Angelo, lat: 41.90306, lon: 12.46631, height_m: 48, hero: true}
+  - {id: piazza_san_pietro, name: Piazza San Pietro, lat: 41.90215, lon: 12.45990, kind: plaza, hero: true}
+  - {id: vittoriano, name: Vittoriano, lat: 41.89464, lon: 12.48323, height_m: 70, hero: true}
+  - {id: piazza_del_popolo, name: Piazza del Popolo, lat: 41.91071, lon: 12.47636, kind: plaza, hero: true}
+  - {id: campidoglio, name: Campidoglio, lat: 41.89338, lon: 12.48263, kind: plaza, hero: true}
+  - {id: bocca_della_verita, name: Bocca della Verità, lat: 41.88814, lon: 12.48160, height_m: 34, hero: true}
+  - {id: circo_massimo, name: Circo Massimo, lat: 41.88611, lon: 12.48514, kind: plaza, hero: true}
+  - {id: arco_di_costantino, name: Arco di Costantino, lat: 41.88980, lon: 12.49065, height_m: 21, hero: true}
+  - {id: terme_di_caracalla, name: Terme di Caracalla, lat: 41.87890, lon: 12.49250, height_m: 30, hero: true}
+  - {id: isola_tiberina, name: Isola Tiberina, lat: 41.89060, lon: 12.47760, kind: plaza, hero: true}
+  - {id: ponte_sant_angelo, name: Ponte Sant'Angelo, lat: 41.90180, lon: 12.46680, kind: plaza, hero: true}
+  - {id: santa_maria_in_trastevere, name: Santa Maria in Trastevere, lat: 41.88950, lon: 12.46970, height_m: 30, hero: true}
+  - {id: gianicolo, name: Gianicolo, lat: 41.89170, lon: 12.46150, kind: plaza, hero: true}
+  - {id: campo_de_fiori, name: Campo de' Fiori, lat: 41.89560, lon: 12.47220, kind: plaza, hero: true}
+  - {id: teatro_di_marcello, name: Teatro di Marcello, lat: 41.89170, lon: 12.47980, height_m: 32, hero: true}
+  - {id: piramide_cestia, name: Piramide Cestia, lat: 41.87640, lon: 12.48080, height_m: 37, hero: true}
+  - {id: villa_borghese, name: Villa Borghese, lat: 41.91350, lon: 12.48400, kind: plaza, hero: true}
+  - {id: santa_maria_maggiore, name: Santa Maria Maggiore, lat: 41.89760, lon: 12.49840, height_m: 75, hero: true}
+  - {id: mercati_di_traiano, name: Mercati di Traiano, lat: 41.89580, lon: 12.48610, height_m: 25, hero: true}

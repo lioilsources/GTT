@@ -11,6 +11,14 @@ enum CityId {
   istanbul('istanbul', "Istanbul"),
   rio('rio', "Rio de Janeiro"),
   hongkong('hongkong', "Hong Kong"),
+  havana('havana', "La Habana"),
+  paris('paris', "Paris"),
+  london('london', "London"),
+  berlin('berlin', "Berlin"),
+  rome('rome', "Roma"),
+  tehran('tehran', "Tehran"),
+  jakarta('jakarta', "Jakarta"),
+  buenosaires('buenosaires', "Buenos Aires"),
   ;
 
   const CityId(this.id, this.name);

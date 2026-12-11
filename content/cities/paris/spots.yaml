@@ -1,0 +1,60 @@
+# Curated Paris spots (same rules as nyc/spots.yaml). Only generic catalog games (no kviz: no Paris
+# bank yet); Paris's own games come with their PRs. Commercial places keep a fictional name (R10);
+# the point is a real location of that kind. No ferry piers: the Seine river shuttle carries no cars
+# and the bridges are close together (specs/travel.md v2 ferries cross large water with the car).
+spots:
+  - {id: champ_de_mars_lawn, kind: park, name: Champ de Mars, lat: 48.85560, lon: 2.29860}
+  - {id: tuileries_gate, kind: park, name: Jardin des Tuileries, lat: 48.86330, lon: 2.32500}
+  - {id: luxembourg_gate, kind: park, name: Jardin du Luxembourg, lat: 48.84800, lon: 2.33500}
+  - {id: place_saint_michel, kind: plaza, name: Place Saint-Michel, lat: 48.85330, lon: 2.34370}
+  # Minigames (9.5): each on a fitting place
+  - {id: pigalle_matches, kind: bar, name: Bar des Allumettes, lat: 48.88230, lon: 2.33700, minigame: sirky}
+  - {id: buci_cards, kind: bar, name: Café de la Carte, lat: 48.85350, lon: 2.33600, minigame: oko}
+  - {id: luxembourg_draughts, kind: park, name: Luxembourg Chess Tables, lat: 48.84550, lon: 2.33850, minigame: dama}
+  - {id: tuileries_mill, kind: park, name: Tuileries Benches, lat: 48.86250, lon: 2.33000, minigame: mlyn}
+  - {id: marais_dice, kind: cafe, name: Café des Rosiers, lat: 48.85750, lon: 2.35800, minigame: desetitisic}
+  - {id: lappe_darts, kind: bar, name: Bar de la Lappe, lat: 48.85350, lon: 2.37250, minigame: sipky}
+  - {id: tuileries_fair_shooting, kind: stand, name: Tuileries Fair Shooting Gallery, lat: 48.86420, lon: 2.32500, minigame: strelnice}
+  - {id: saint_lazare_taxi, kind: stand, name: Saint-Lazare Taxi Rank, lat: 48.87600, lon: 2.32500, minigame: taxi}
+  - {id: latin_tictactoe, kind: cafe, name: Café de la Sorbonne Vieille, lat: 48.85000, lon: 2.34600, minigame: piskvorky}
+  - {id: boulevards_billiards, kind: bar, name: Billard des Boulevards, lat: 48.87150, lon: 2.34400, minigame: kulecnik}
+  - {id: tertre_cards, kind: cafe, name: Café du Tertre, lat: 48.88550, lon: 2.33850, minigame: prsi}
+  - {id: champs_sprint, kind: plaza, name: Avenue des Champs-Élysées, lat: 48.87050, lon: 2.30600, minigame: sprint}
+  - {id: etoile_drift, kind: plaza, name: Place de l'Étoile, lat: 48.87300, lon: 2.29700, minigame: drift}
+  - {id: odeon_reversi, kind: cafe, name: Café de l'Odéon Noir, lat: 48.85100, lon: 2.33900, minigame: reversi}
+  # Player garage (specs/cars.md)
+  - {id: madeleine_garage, kind: garage, name: Garage des Boulevards, lat: 48.87050, lon: 2.32700}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_montmartre, kind: booth, name: Phone booth Montmartre, lat: 48.88450, lon: 2.34000}
+  - {id: booth_quartier_latin, kind: booth, name: Phone booth Quartier latin, lat: 48.84900, lon: 2.34400}
+  # Subway entrances (specs/travel.md): no official logos, line as a label only
+  - {id: subway_concorde, kind: subway, name: Concorde, lat: 48.86560, lon: 2.32100}
+  - {id: subway_etoile, kind: subway, name: Charles de Gaulle – Étoile, lat: 48.87420, lon: 2.29600}
+  - {id: subway_trocadero, kind: subway, name: Trocadéro, lat: 48.86300, lon: 2.28750}
+  - {id: subway_ecole_militaire, kind: subway, name: École Militaire, lat: 48.85490, lon: 2.30620}
+  - {id: subway_invalides, kind: subway, name: Invalides, lat: 48.86100, lon: 2.31450}
+  - {id: subway_opera, kind: subway, name: Opéra, lat: 48.87060, lon: 2.33200}
+  - {id: subway_louvre_rivoli, kind: subway, name: Louvre – Rivoli, lat: 48.86080, lon: 2.34090}
+  - {id: subway_chatelet, kind: subway, name: Châtelet, lat: 48.85840, lon: 2.34740}
+  - {id: subway_saint_michel, kind: subway, name: Saint-Michel, lat: 48.85350, lon: 2.34400}
+  - {id: subway_saint_germain, kind: subway, name: Saint-Germain-des-Prés, lat: 48.85380, lon: 2.33360}
+  - {id: subway_bastille, kind: subway, name: Bastille, lat: 48.85310, lon: 2.36910}
+  - {id: subway_abbesses, kind: subway, name: Abbesses, lat: 48.88440, lon: 2.33840}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_eiffel_trocadero, kind: photo, name: The Eiffel Tower from the Trocadéro terrace, lat: 48.86200, lon: 2.28850, look: {lat: 48.85830, lon: 2.29450}, subject_m: 330}
+  - {id: photo_notre_dame_tournelle, kind: photo, name: Notre-Dame from the Pont de la Tournelle, lat: 48.85060, lon: 2.35420, look: {lat: 48.85300, lon: 2.34990}, subject_m: 120}
+  - {id: photo_champs_elysees, kind: photo, name: The Champs-Élysées up to the Arc, lat: 48.86910, lon: 2.31000, look: {lat: 48.87380, lon: 2.29500}, subject_m: 60}
+  - {id: photo_sacre_coeur_steps, kind: photo, name: Sacré-Cœur above the steps, lat: 48.88400, lon: 2.34350, look: {lat: 48.88670, lon: 2.34310}, subject_m: 90}
+  - {id: photo_louvre_courtyard, kind: photo, name: The pyramid in the Louvre courtyard, lat: 48.86180, lon: 2.33750, look: {lat: 48.86110, lon: 2.33580}, subject_m: 40}
+  - {id: photo_alexandre_invalides, kind: photo, name: The Invalides dome over the Pont Alexandre III, lat: 48.86450, lon: 2.31350, look: {lat: 48.85600, lon: 2.31250}, subject_m: 120}
+  - {id: photo_vosges_arcades, kind: photo, name: Arcades of the Place des Vosges, lat: 48.85500, lon: 2.36500, look: {lat: 48.85560, lon: 2.36550}, subject_m: 40}
+  - {id: photo_bouquinistes, kind: photo, name: Booksellers' boxes on the quai, lat: 48.85400, lon: 2.34600, look: {lat: 48.85450, lon: 2.34800}, subject_m: 30}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_crepes_huchette, kind: food, name: Crêperie du Petit Pont, lat: 48.85150, lon: 2.34500}
+  - {id: food_bakery_marais, kind: food, name: Boulangerie des Rosiers, lat: 48.85700, lon: 2.35900}
+  - {id: food_ice_cream_ile, kind: food, name: Glacier de l'Île, lat: 48.85200, lon: 2.35650}
+  - {id: food_brasserie_halles, kind: food, name: Brasserie des Halles, lat: 48.86050, lon: 2.34950}
+  - {id: souvenir_bouquiniste, kind: souvenir, name: Bouquiniste du Quai, lat: 48.85550, lon: 2.34200}
+  - {id: souvenir_tertre_painter, kind: souvenir, name: Painter's Stall Tertre, lat: 48.88650, lon: 2.34050}
+  - {id: souvenir_champ_de_mars, kind: souvenir, name: Little Tower Stand, lat: 48.85650, lon: 2.29750}
+  - {id: bar_saint_germain, kind: bar, name: Bar Rue de Buci, lat: 48.85320, lon: 2.33750}

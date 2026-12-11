@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo right after beating the player at darts in a bar on Rue de Lappe near Bastille, then on the pavement outside with a paper cone of fries.
+id: theo_minigame_lose_par1
+character: theo
+context: minigame_lose
+city: paris
+beats:
+  - npc:
+      en: "Double top. Game. Sorry. Actually, not sorry. Darts and espresso are the same thing. Steady hands, no hesitation."
+      cs: "Dvojitá dvacítka. Konec. Promiň. Vlastně ne. Šipky a espresso jsou totéž. Pevná ruka, žádné váhání."
+    replies:
+      flirt:
+        en: "Your steady hands are impressive."
+        cs: "Tvoje pevná ruka je působivá."
+      joke:
+        en: "My hands were steady. The board moved."
+        cs: "Moje ruka byla pevná. Hýbal se terč."
+      dry:
+        en: "Well played. You were too good."
+        cs: "Dobře zahrané. Byl jsi moc dobrý."
+    reactions:
+      flirt:
+        en: "Impressive enough for a rematch? Maybe."
+        cs: "Dost působivá na odvetu? Možná."
+      joke:
+        en: "The board on Rue de Lappe moves for everyone. Except me."
+        cs: "Terč v Rue de Lappe se hýbe všem. Kromě mě."
+      dry:
+        en: "Too good is a compliment. I'll frame it."
+        cs: "Moc dobrý je kompliment. Zarámuju si ho."
+  - npc:
+      en: "Come outside. There's a fries window on the corner. Loser chooses the sauce. Winner holds the cone. That's the rule."
+      cs: "Pojď ven. Na rohu je okénko s hranolky. Poražený vybírá omáčku. Vítěz drží kornout. Takové je pravidlo."
+    replies:
+      flirt:
+        en: "I'll follow the winner anywhere."
+        cs: "Za vítězem půjdu kamkoli."
+      joke:
+        en: "Who made that rule?"
+        cs: "Kdo to pravidlo vymyslel?"
+      dry:
+        en: "Mayonnaise, then."
+        cs: "Tak majonézu."
+    reactions:
+      flirt:
+        en: "Anywhere is a lot. Let's start with the corner."
+        cs: "Kamkoli je hodně. Začneme rohem."
+      joke:
+        en: "Me. Just now. Winners make rules."
+        cs: "Já. Právě teď. Vítězové dělají pravidla."
+      dry:
+        en: "Mayonnaise. Classic. A safe choice for someone who lost."
+        cs: "Majonéza. Klasika. Bezpečná volba pro poraženého."
+  - npc:
+      en: "Bastille on a Friday night. Everybody on the pavement, music from every door. Ten bars on one street, each with a different playlist. Chaos. I love it."
+      cs: "Bastille v pátek večer. Všichni na chodníku, z každých dveří hudba. Deset barů v jedné ulici, každý s jiným playlistem. Chaos. Miluju to."
+    replies:
+      flirt:
+        en: "Your playlist would be my favourite."
+        cs: "Tvůj playlist by byl můj oblíbený."
+      joke:
+        en: "Which bar has the worst music?"
+        cs: "Který bar má nejhorší hudbu?"
+      dry:
+        en: "It's lively here."
+        cs: "Je tu živo."
+    reactions:
+      flirt:
+        en: "Mine is all vinyl and B-sides. Not for everyone. For you, maybe."
+        cs: "Můj je samý vinyl a béčka. Není pro každého. Pro tebe možná."
+      joke:
+        en: "The one with the darts. They play stadium rock. I win to survive."
+        cs: "Ten se šipkami. Hrají stadionový rock. Vyhrávám, abych přežil."
+      dry:
+        en: "Lively is polite. Loud is honest."
+        cs: "Živo je zdvořilé. Hlučno je upřímné."
+  - npc:
+      en: "Here, have the last fry. Winner's mercy. You threw well, actually. Your third dart was almost a bullseye. Almost."
+      cs: "Tady, vezmi si poslední hranolku. Vítězova milost. Házet ti šlo, fakt. Třetí šipka byla skoro do středu. Skoro."
+    replies:
+      flirt:
+        en: "Almost is enough when it's you saying it."
+        cs: "Skoro stačí, když to říkáš ty."
+      joke:
+        en: "Almost is my middle name."
+        cs: "Skoro je moje druhé jméno."
+      dry:
+        en: "Thanks. I'll practise."
+        cs: "Díky. Budu trénovat."
+    reactions:
+      flirt:
+        en: "Smooth. That one went straight in the middle."
+        cs: "Hladké. Tohle šlo rovnou do středu."
+      joke:
+        en: "Nice to meet you, Almost. I'm Theo."
+        cs: "Těší mě, Skoro. Já jsem Theo."
+      dry:
+        en: "Practise. Or bring me a better coffee. Bribes work."
+        cs: "Trénuj. Nebo mi přines lepší kafe. Úplatky fungují."
+  - npc:
+      en: "Next Friday, same bar. I'll give you a two-dart head start. Don't tell anyone. It ruins my reputation."
+      cs: "Příští pátek, stejný bar. Dám ti náskok dvě šipky. Nikomu to neříkej. Kazí mi to pověst."
+    replies:
+      flirt:
+        en: "Your reputation is safe with me."
+        cs: "Tvoje pověst je u mě v bezpečí."
+      joke:
+        en: "Three darts and you have a deal."
+        cs: "Tři šipky a platí."
+      dry:
+        en: "Next Friday. Thanks for the fries."
+        cs: "Příští pátek. Díky za hranolky."
+    reactions:
+      flirt:
+        en: "Is it? We'll see on Friday. Bye!"
+        cs: "Je? Uvidíme v pátek. Měj se!"
+      joke:
+        en: "Two and a half. Final offer. See you!"
+        cs: "Dvě a půl. Poslední nabídka. Uvidíme se!"
+      dry:
+        en: "Winner's mercy. Don't get used to it. Bye!"
+        cs: "Vítězova milost. Nezvykej si. Ahoj!"

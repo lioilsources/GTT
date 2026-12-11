@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo right after beating the player at pool in a billiard hall near the Spree in Friedrichshain, celebrating with a lemonade and a pretzel.
+id: theo_minigame_lose_ber1
+character: theo
+context: minigame_lose
+city: berlin
+beats:
+  - npc:
+      en: "Eight ball, corner pocket. Called it. I called it! I'm going to tell the whole café about this."
+      cs: "Osmička, rohová kapsa. Ohlášená. Ohlásil jsem ji! Řeknu o tom celé kavárně."
+    replies:
+      flirt:
+        en: "I only have eyes for you. And maybe the ball."
+        cs: "Dívám se jen na tebe. Možná na kouli."
+      joke:
+        en: "You called it after it went in. Everyone heard."
+        cs: "Ohlásil jsi ji, až když spadla. Všichni to slyšeli."
+      dry:
+        en: "Good shot. Clean game."
+        cs: "Dobrá rána. Čistá hra."
+    reactions:
+      flirt:
+        en: "Smooth. We need people who talk like that at the café."
+        cs: "Uhlazené. Do kavárny potřebujeme lidi, co takhle mluví."
+      joke:
+        en: "Timing is everything. In coffee and pool."
+        cs: "Načasování je všechno. U kávy i u kulečníku."
+      dry:
+        en: "Clean like a pour-over. Thank you."
+        cs: "Čistá jako překapávaná. Díky."
+  - npc:
+      en: "I learned pool in a hall like this when I was nineteen. I was terrible. I mean, coffee-from-a-machine terrible. Now look at me."
+      cs: "Kulečník jsem se naučil v takovéhle herně v devatenácti. Byl jsem hrozný. Myslím jako káva z automatu hrozný. A teď se na mě podívej."
+    replies:
+      flirt:
+        en: "I'm looking. Happily."
+        cs: "Dívám se. S radostí."
+      joke:
+        en: "Now you're terrible at losing. Progress."
+        cs: "Teď ti nejde prohrávat. Pokrok."
+      dry:
+        en: "Practice pays off."
+        cs: "Trénink se vyplácí."
+    reactions:
+      flirt:
+        en: "Happily is a good word. I'll take it."
+        cs: "S radostí je dobré slovo. Beru."
+      joke:
+        en: "Ha. I'm very good at not losing. That's different."
+        cs: "Cha. Jsem moc dobrý v neprohrávání. To je rozdíl."
+      dry:
+        en: "Practice and good chalk. Never cheap chalk. Like cheap beans."
+        cs: "Trénink a dobrá křída. Nikdy levná křída. Jako levná zrnka."
+  - npc:
+      en: "This window looks onto the Spree and the lit-up Oberbaum Bridge. I play worse when the yellow train goes over. Today it didn't help you."
+      cs: "Okno kouká na Sprévu a osvětlený Oberbaumbrücke. Když přes něj jede žlutý vlak, hraju hůř. Tobě to dneska nepomohlo."
+    replies:
+      flirt:
+        en: "I'm watching you, not the train."
+        cs: "Nesleduju vlak. Sleduju tebe."
+      joke:
+        en: "The train was on your side. Bribed."
+        cs: "Vlak byl na tvé straně. Uplacený."
+      dry:
+        en: "Great view. Hard to concentrate."
+        cs: "Skvělý výhled. Těžko se soustředí."
+    reactions:
+      flirt:
+        en: "Then the train never stood a chance."
+        cs: "Tak to vlak neměl šanci."
+      joke:
+        en: "With a pretzel. That's how they work in Friedrichshain."
+        cs: "Preclíkem. Tak to ve Friedrichshainu chodí."
+      dry:
+        en: "That's why I sit with my back to it. Professional trick."
+        cs: "Proto sedím zády k němu. Profesionální trik."
+  - npc:
+      en: "Winner's snack: a pretzel and a lemonade. You can have half. Losers get half in this hall. It's an old rule. I made it up just now."
+      cs: "Svačina vítěze: preclík a limonáda. Půlku můžeš mít. Poražení dostávají v téhle herně půlku. Staré pravidlo. Právě jsem si ho vymyslel."
+    replies:
+      flirt:
+        en: "Half with you beats a whole one alone."
+        cs: "Půlka s tebou je lepší než celý o samotě."
+      joke:
+        en: "Very old rule. Ancient. Three seconds."
+        cs: "Velmi staré pravidlo. Prastaré. Tři vteřiny."
+      dry:
+        en: "Thanks. Fair rule."
+        cs: "Díky. Férové pravidlo."
+    reactions:
+      flirt:
+        en: "That's a nice line. Did you rehearse it? Don't answer."
+        cs: "Hezká hláška. Nacvičená? Neodpovídej."
+      joke:
+        en: "Pool halls age fast. Three seconds is a long time here."
+        cs: "Herny stárnou rychle. Tři vteřiny jsou tu dlouhá doba."
+      dry:
+        en: "Fair rules make good rematches."
+        cs: "Férová pravidla dělají dobré odvety."
+  - npc:
+      en: "I need to go, I open the café at seven. Come by. I'll make you a flat white and you can tell everyone how I won. Accurately, please."
+      cs: "Musím jít, v sedm otevírám kavárnu. Zastav se. Udělám ti flat white a můžeš všem vyprávět, jak jsem vyhrál. Přesně, prosím."
+    replies:
+      flirt:
+        en: "I'll come by. For you, not the story."
+        cs: "Zastavím se. Kvůli tobě, ne kvůli příběhu."
+      joke:
+        en: "I'll tell them you called it after it went in."
+        cs: "Řeknu jim, že jsi ji ohlásil, až když spadla."
+      dry:
+        en: "Deal. Rematch soon."
+        cs: "Platí. Brzo odveta."
+    reactions:
+      flirt:
+        en: "Good. The story is mostly about me anyway. Bye."
+        cs: "Dobře. Ten příběh je stejně hlavně o mně. Ahoj."
+      joke:
+        en: "Then no foam heart for you. Just foam. Bye."
+        cs: "Tak pro tebe žádné srdíčko v pěně. Jen pěna. Ahoj."
+      dry:
+        en: "Rematch soon. Bring better chalk. Bye."
+        cs: "Brzo odveta. Přines lepší křídu. Ahoj."

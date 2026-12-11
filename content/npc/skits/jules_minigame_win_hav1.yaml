@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player just beat Jules at darts in Bar San Lázaro in Centro Habana, a ceiling fan wobbling above the board.
+id: jules_minigame_win_hav1
+character: jules
+context: minigame_win
+city: havana
+beats:
+  - npc:
+      en: "Bullseye. Again. Who taught you that? My arm is fine, by the way. It's the fan. It blows my darts."
+      cs: "Střed. Zase. Kdo tě to naučil? Mimochodem, ruku mám v pořádku. To ten větrák. Odfukuje mi šipky."
+    replies:
+      flirt:
+        en: "Nobody. I was just trying to impress you."
+        cs: "Nikdo. Jen jsem se tě snažil ohromit."
+      joke:
+        en: "The fan is on my side. We have a deal."
+        cs: "Větrák je na mé straně. Máme dohodu."
+      dry:
+        en: "Practice. You threw well too."
+        cs: "Trénink. Ty jsi házel taky dobře."
+    reactions:
+      flirt:
+        en: "It worked. Don't tell my ego."
+        cs: "Povedlo se. Neříkej to mému egu."
+      joke:
+        en: "I knew it. Fans can't be trusted."
+        cs: "Věděl jsem to. Větrákům se nedá věřit."
+      dry:
+        en: "Well, but not like that. Respect."
+        cs: "Dobře, ale ne takhle. Respekt."
+  - npc:
+      en: "I play guitar all day. My fingers are strong but my aim is for chords, not for boards. That's my excuse. A good one."
+      cs: "Celý den hraju na kytaru. Prsty mám silné, ale mířím na akordy, ne na terče. To je moje výmluva. Dobrá."
+    replies:
+      flirt:
+        en: "Your fingers are good for something else, then."
+        cs: "Tak jsou tvoje prsty dobré na něco jiného."
+      joke:
+        en: "Throw the guitar next time. Bigger target."
+        cs: "Příště hoď kytaru. Větší terč."
+      dry:
+        en: "Fair. Different skills."
+        cs: "Fér. Jiné dovednosti."
+    reactions:
+      flirt:
+        en: "For music. Let's keep it at music. For now."
+        cs: "Na hudbu. Zůstaňme u hudby. Zatím."
+      joke:
+        en: "Never. She's worth more than this bar."
+        cs: "Nikdy. Má větší cenu než celý tenhle bar."
+      dry:
+        en: "Different skills. You can't play a bolero, I bet."
+        cs: "Jiné dovednosti. Bolero zahrát neumíš, vsadím se."
+  - npc:
+      en: "Loser buys. That's the rule. What do you want? Lime soda? Something with mint? The bartender makes magic with mint."
+      cs: "Poražený platí. To je pravidlo. Co si dáš? Limetkovou sodu? Něco s mátou? Barman dělá s mátou zázraky."
+    replies:
+      flirt:
+        en: "Whatever you're having. I trust your taste."
+        cs: "Co si dáš ty. Věřím tvému vkusu."
+      joke:
+        en: "Something with mint. And a pity song."
+        cs: "Něco s mátou. A písničku z lítosti."
+      dry:
+        en: "Lime soda, thanks. It's hot."
+        cs: "Limetkovou sodu, díky. Je horko."
+    reactions:
+      flirt:
+        en: "My taste is cheap. You'll be disappointed. Or delighted."
+        cs: "Můj vkus je levný. Budeš zklamaný. Nebo nadšený."
+      joke:
+        en: "A pity song. I have three. All in minor."
+        cs: "Písnička z lítosti. Mám tři. Všechny v moll."
+      dry:
+        en: "Good call. The ice here is the best in Centro."
+        cs: "Dobrá volba. Led mají nejlepší v Centru."
+  - npc:
+      en: "Outside a cocotaxi just went by with a speaker on the back. Salsa at full volume. Competition. Everyone in this city is a musician."
+      cs: "Venku zrovna projelo kokotaxi s reproduktorem vzadu. Salsa na plné pecky. Konkurence. V tomhle městě je muzikant každý."
+    replies:
+      flirt:
+        en: "You're still my favourite."
+        cs: "Ty jsi pořád můj nejoblíbenější."
+      joke:
+        en: "You should play on the back of a cocotaxi. Mobile concert."
+        cs: "Měl bys hrát vzadu na kokotaxi. Pojízdný koncert."
+      dry:
+        en: "The music is everywhere here."
+        cs: "Hudba je tu všude."
+    reactions:
+      flirt:
+        en: "Favourite. I'll play that word in a song tonight."
+        cs: "Nejoblíbenější. To slovo dnes večer zazpívám."
+      joke:
+        en: "I tried once. Lost a capo on the Malecón."
+        cs: "Jednou jsem to zkoušel. Na Malecónu jsem ztratil kapodastr."
+      dry:
+        en: "Everywhere. That's why I never feel alone."
+        cs: "Všude. Proto se nikdy necítím sám."
+  - npc:
+      en: "Okay, champion. I'm playing on Obispo in an hour. Come and throw something. Coins, not darts. Ciao!"
+      cs: "Dobře, šampione. Za hodinu hraju na Obispu. Přijď něco hodit. Mince, ne šipky. Čau!"
+    replies:
+      flirt:
+        en: "I'll throw you a smile. I aim well."
+        cs: "Hodím ti úsměv. Mířím dobře."
+      joke:
+        en: "Coins. Bullseye in the guitar case."
+        cs: "Mince. Přímo do středu pouzdra na kytaru."
+      dry:
+        en: "Maybe. Good luck tonight."
+        cs: "Možná. Hodně štěstí večer."
+    reactions:
+      flirt:
+        en: "Bullseye, then. Ciao!"
+        cs: "Tak přesně do středu. Čau!"
+      joke:
+        en: "If you hit the case from the door, you win again. Ciao!"
+        cs: "Když trefíš pouzdro ode dveří, zase vyhraješ. Čau!"
+      dry:
+        en: "Thanks. I'll need it with five strings. Ciao!"
+        cs: "Díky. S pěti strunami se bude hodit. Čau!"

@@ -2800,7 +2800,15 @@
      "moscow",
      "istanbul",
      "rio",
-     "hongkong"
+     "hongkong",
+     "havana",
+     "paris",
+     "london",
+     "berlin",
+     "rome",
+     "tehran",
+     "jakarta",
+     "buenosaires"
     ]
    },
    "seed": 0,
@@ -2823,7 +2831,7 @@
       "t": 1795910400
      },
      "state": {
-      "city": "moscow",
+      "city": "rome",
       "day": 20786
      }
     },
@@ -2834,7 +2842,7 @@
       "t": 1795996799
      },
      "state": {
-      "city": "moscow",
+      "city": "rome",
       "day": 20786
      }
     },
@@ -2845,7 +2853,7 @@
       "t": 1795996800
      },
      "state": {
-      "city": "istanbul",
+      "city": "tehran",
       "day": 20787
      }
     },
@@ -2856,7 +2864,7 @@
       "t": 1796126400
      },
      "state": {
-      "city": "rio",
+      "city": "jakarta",
       "day": 20788
      }
     },
@@ -2867,7 +2875,7 @@
       "t": 1796193000
      },
      "state": {
-      "city": "hongkong",
+      "city": "buenosaires",
       "day": 20789
      }
     },
@@ -2878,7 +2886,7 @@
       "t": 1798761600
      },
      "state": {
-      "city": "prague",
+      "city": "buenosaires",
       "day": 20819
      }
     }
@@ -5252,6 +5260,1150 @@
      "state": {
       "hour": 498925,
       "landmark": "triangle_tower",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in havana (v7)",
+   "config": {
+    "city": "havana",
+    "landmarks": [
+     "capitolio",
+     "gran_teatro",
+     "catedral",
+     "plaza_de_armas",
+     "plaza_vieja",
+     "real_fuerza",
+     "el_morro",
+     "la_cabana",
+     "la_punta",
+     "malecon",
+     "paseo_del_prado",
+     "hotel_nacional",
+     "plaza_de_la_revolucion",
+     "bellas_artes",
+     "torre_art_deco",
+     "callejon_de_hamel",
+     "coppelia",
+     "escalinata",
+     "parque_central",
+     "fuente_india",
+     "barrio_chino_gate",
+     "santo_angel",
+     "lonja",
+     "estacion_central",
+     "torreon_chorrera"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "torreon_chorrera",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "real_fuerza",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "real_fuerza",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "estacion_central",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "estacion_central",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "paseo_del_prado",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "paseo_del_prado",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "parque_central",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in paris (v7)",
+   "config": {
+    "city": "paris",
+    "landmarks": [
+     "tour_eiffel",
+     "trocadero",
+     "arc_de_triomphe",
+     "grand_palais",
+     "pont_alexandre_iii",
+     "invalides",
+     "place_concorde",
+     "madeleine",
+     "opera_garnier",
+     "tuileries",
+     "musee_orsay",
+     "louvre",
+     "palais_royal",
+     "pont_neuf",
+     "sainte_chapelle",
+     "notre_dame",
+     "hotel_de_ville",
+     "centre_pompidou",
+     "place_des_vosges",
+     "colonne_juillet",
+     "pantheon_paris",
+     "jardin_luxembourg",
+     "saint_germain_des_pres",
+     "moulin_rouge",
+     "sacre_coeur"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "place_des_vosges",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "pantheon_paris",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "pantheon_paris",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "pont_neuf",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "pont_neuf",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "jardin_luxembourg",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "jardin_luxembourg",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "louvre",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in london (v7)",
+   "config": {
+    "city": "london",
+    "landmarks": [
+     "big_ben",
+     "westminster_abbey",
+     "london_eye",
+     "buckingham_palace",
+     "st_jamess_park",
+     "hyde_park",
+     "marble_arch",
+     "trafalgar_square",
+     "national_gallery",
+     "piccadilly_circus",
+     "covent_garden_market",
+     "somerset_house",
+     "british_museum",
+     "st_pauls_cathedral",
+     "the_monument",
+     "leadenhall_market",
+     "st_mary_axe",
+     "tower_of_london",
+     "tower_bridge",
+     "the_shard",
+     "southwark_cathedral",
+     "borough_market",
+     "shakespeares_globe",
+     "millennium_bridge",
+     "tate_modern"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "big_ben",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "st_jamess_park",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "st_jamess_park",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "st_mary_axe",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "st_mary_axe",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "tower_bridge",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "tower_bridge",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "hyde_park",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in berlin (v7)",
+   "config": {
+    "city": "berlin",
+    "landmarks": [
+     "brandenburger_tor",
+     "reichstag",
+     "siegessaeule",
+     "tiergarten",
+     "haus_der_kulturen",
+     "holocaust_mahnmal",
+     "potsdamer_platz",
+     "philharmonie",
+     "checkpoint_charlie",
+     "gendarmenmarkt",
+     "bebelplatz",
+     "staatsoper",
+     "st_hedwig",
+     "humboldt_forum",
+     "altes_museum",
+     "berliner_dom",
+     "neue_synagoge",
+     "hackesche_hoefe",
+     "rotes_rathaus",
+     "fernsehturm",
+     "alexanderplatz",
+     "weltzeituhr",
+     "mauer_gedenkstaette",
+     "east_side_gallery",
+     "oberbaumbruecke"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "bebelplatz",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "neue_synagoge",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "neue_synagoge",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "rotes_rathaus",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "rotes_rathaus",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "berliner_dom",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "berliner_dom",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "holocaust_mahnmal",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in rome (v7)",
+   "config": {
+    "city": "rome",
+    "landmarks": [
+     "colosseo",
+     "foro_romano",
+     "pantheon",
+     "fontana_di_trevi",
+     "piazza_navona",
+     "scalinata_trinita_dei_monti",
+     "castel_sant_angelo",
+     "piazza_san_pietro",
+     "vittoriano",
+     "piazza_del_popolo",
+     "campidoglio",
+     "bocca_della_verita",
+     "circo_massimo",
+     "arco_di_costantino",
+     "terme_di_caracalla",
+     "isola_tiberina",
+     "ponte_sant_angelo",
+     "santa_maria_in_trastevere",
+     "gianicolo",
+     "campo_de_fiori",
+     "teatro_di_marcello",
+     "piramide_cestia",
+     "villa_borghese",
+     "santa_maria_maggiore",
+     "mercati_di_traiano"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "vittoriano",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "arco_di_costantino",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "arco_di_costantino",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "santa_maria_maggiore",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "santa_maria_maggiore",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "colosseo",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "colosseo",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "piazza_del_popolo",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in tehran (v7)",
+   "config": {
+    "city": "tehran",
+    "landmarks": [
+     "azadi_tower",
+     "university_tehran_gate",
+     "laleh_park",
+     "carpet_museum",
+     "contemporary_art_museum",
+     "daneshjoo_park",
+     "city_theater_tehran",
+     "valiasr_street",
+     "artists_forum",
+     "saint_sarkis",
+     "tabiat_bridge",
+     "ferdowsi_square",
+     "lalehzar_street",
+     "negarestan_garden",
+     "sepahsalar_mosque",
+     "masoudieh_palace",
+     "abgineh_museum",
+     "national_museum_iran",
+     "bagh_e_melli_gate",
+     "hasan_abad_square",
+     "toopkhaneh_square",
+     "golestan_palace",
+     "shams_ol_emareh",
+     "sabzeh_meydan",
+     "grand_bazaar_tehran"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "laleh_park",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "tabiat_bridge",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "tabiat_bridge",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "carpet_museum",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "carpet_museum",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "artists_forum",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "artists_forum",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "azadi_tower",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in jakarta (v7)",
+   "config": {
+    "city": "jakarta",
+    "landmarks": [
+     "monas",
+     "istiqlal",
+     "jakarta_cathedral",
+     "fatahillah_square",
+     "jakarta_history_museum",
+     "wayang_museum",
+     "ceramics_museum_jakarta",
+     "toko_merah",
+     "kota_intan_bridge",
+     "sunda_kelapa",
+     "menara_syahbandar",
+     "museum_bahari",
+     "jakarta_kota_station",
+     "gereja_sion",
+     "vihara_dharma_bhakti",
+     "national_museum_jakarta",
+     "national_gallery_jakarta",
+     "gedung_kesenian_jakarta",
+     "pasar_baru",
+     "lapangan_banteng",
+     "gambir_station",
+     "taman_suropati",
+     "taman_ismail_marzuki",
+     "selamat_datang",
+     "gelora_bung_karno"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "sunda_kelapa",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "toko_merah",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "toko_merah",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "wayang_museum",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "wayang_museum",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "jakarta_history_museum",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "jakarta_history_museum",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "fatahillah_square",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in buenosaires (v7)",
+   "config": {
+    "city": "buenosaires",
+    "landmarks": [
+     "obelisco_ba",
+     "teatro_colon",
+     "plaza_de_mayo",
+     "catedral_metropolitana_ba",
+     "cabildo_ba",
+     "palacio_barolo",
+     "plaza_del_congreso",
+     "plaza_lavalle",
+     "caminito",
+     "la_bombonera",
+     "puente_de_la_mujer",
+     "diques_puerto_madero",
+     "reserva_ecologica",
+     "mercado_san_telmo",
+     "plaza_dorrego",
+     "plaza_san_martin_ba",
+     "torre_monumental",
+     "edificio_kavanagh",
+     "galerias_pacifico",
+     "cementerio_recoleta",
+     "basilica_del_pilar",
+     "floralis_generica",
+     "museo_bellas_artes_ba",
+     "palacio_aguas_corrientes",
+     "teatro_grand_splendid"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "caminito",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "edificio_kavanagh",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "edificio_kavanagh",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "mercado_san_telmo",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "mercado_san_telmo",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "plaza_del_congreso",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "plaza_del_congreso",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "palacio_barolo",
       "phase": "soon",
       "startS": 1796130000
      }

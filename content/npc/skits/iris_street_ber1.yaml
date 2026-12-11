@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris on a bench in the Lustgarten in the morning sun, reading while she waits for the Altes Museum to open, a Schrippe in a paper bag on her lap.
+id: iris_street_ber1
+character: iris
+context: street
+city: berlin
+beats:
+  - npc:
+      en: "Oh. Sorry, is this your bench? No? Good. I'm waiting for the museum to open. Twenty minutes. Perfect for one chapter."
+      cs: "Ach. Promiň, to je tvoje lavička? Ne? Dobře. Čekám, až otevřou muzeum. Dvacet minut. Přesně na jednu kapitolu."
+    replies:
+      flirt:
+        en: "Can I sit for one chapter too?"
+        cs: "Můžu si tu taky na jednu kapitolu sednout?"
+      joke:
+        en: "Which chapter? I'll tell you how it ends."
+        cs: "Jaká kapitola? Řeknu ti, jak to skončí."
+      dry:
+        en: "Nice spot. The Lustgarten is calm this early."
+        cs: "Pěkné místo. Lustgarten je takhle brzo klidný."
+    reactions:
+      flirt:
+        en: "One chapter. Quietly. I read with my lips moving, sorry."
+        cs: "Jednu kapitolu. Potichu. Čtu s pohybujícími se rty, promiň."
+      joke:
+        en: "Don't you dare. I'd follow you to the cathedral to stop you."
+        cs: "Opovaž se. Šla bych za tebou až ke katedrále, abych tě zastavila."
+      dry:
+        en: "It is. Only pigeons and the fountain. My favourite audience."
+        cs: "To je. Jen holubi a fontána. Moje oblíbené publikum."
+  - npc:
+      en: "I come for the columns. Eighteen of them across the front. I count them every time, in case one went missing in the night."
+      cs: "Chodím kvůli sloupům. Osmnáct vepředu. Pokaždé je počítám, kdyby jeden v noci zmizel."
+    replies:
+      flirt:
+        en: "Has one ever gone missing?"
+        cs: "Zmizel někdy nějaký?"
+      joke:
+        en: "Eighteen. I count seventeen and a pigeon."
+        cs: "Osmnáct. Já napočítám sedmnáct a holuba."
+      dry:
+        en: "Classic architecture. Very calm."
+        cs: "Klasická architektura. Velmi klidná."
+    reactions:
+      flirt:
+        en: "Not yet. But I like being ready for adventure."
+        cs: "Zatím ne. Ale ráda jsem připravená na dobrodružství."
+      joke:
+        en: "That pigeon has been a column for years. Respect it."
+        cs: "Ten holub dělá sloup už roky. Respektuj ho."
+      dry:
+        en: "Calm and stubborn. Like a good librarian."
+        cs: "Klidná a tvrdohlavá. Jako dobrá knihovnice."
+  - npc:
+      en: "My breakfast is a Schrippe with butter. Plain. People bring fancy coffee here. I bring bread and a pencil."
+      cs: "Moje snídaně je žemle s máslem. Obyčejná. Lidi sem nosí luxusní kávu. Já nosím chleba a tužku."
+    replies:
+      flirt:
+        en: "Simple suits you."
+        cs: "Jednoduchost ti sluší."
+      joke:
+        en: "Share half and I'll owe you a chapter."
+        cs: "Dej mi půlku a budu ti dlužit kapitolu."
+      dry:
+        en: "Simple breakfasts are the best."
+        cs: "Jednoduché snídaně jsou nejlepší."
+    reactions:
+      flirt:
+        en: "Simple is underrated. Thank you."
+        cs: "Jednoduchost je podceňovaná. Díky."
+      joke:
+        en: "Half a Schrippe for a chapter. That's a fair exchange rate."
+        cs: "Půl žemle za kapitolu. To je férový kurz."
+      dry:
+        en: "Butter, bread, quiet. That's the whole recipe."
+        cs: "Máslo, chleba, klid. To je celý recept."
+  - npc:
+      en: "Look, the doors are opening. The guard is very punctual. Do you like museums, or do you just like benches?"
+      cs: "Koukej, otevírají dveře. Hlídač je velmi přesný. Líbí se ti muzea, nebo jen lavičky?"
+    replies:
+      flirt:
+        en: "I like this bench. Right now."
+        cs: "Líbí se mi tahle lavička. Teď hned."
+      joke:
+        en: "Benches. They don't charge entry."
+        cs: "Lavičky. Nechtějí vstupné."
+      dry:
+        en: "Both. Today, benches."
+        cs: "Obojí. Dneska lavičky."
+    reactions:
+      flirt:
+        en: "Right now is a good answer. Not a long one, but good."
+        cs: "Teď hned je dobrá odpověď. Ne dlouhá, ale dobrá."
+      joke:
+        en: "Fair. The benches have better opening hours."
+        cs: "Fér. Lavičky mají lepší otevírací dobu."
+      dry:
+        en: "A bench person. I knew it."
+        cs: "Lavičkový typ. Věděla jsem to."
+  - npc:
+      en: "I'm going in. If you ever want a guide who talks too much about columns, I'm usually here on Fridays."
+      cs: "Jdu dovnitř. Kdyby tě někdy lákala průvodkyně, co moc mluví o sloupech, v pátek tu většinou jsem."
+    replies:
+      flirt:
+        en: "Fridays. I'll remember that."
+        cs: "Pátky. Zapamatuju si to."
+      joke:
+        en: "I'll bring a pigeon as a reference."
+        cs: "Přinesu holuba jako referenci."
+      dry:
+        en: "Thanks. Enjoy the museum."
+        cs: "Díky. Užij si muzeum."
+    reactions:
+      flirt:
+        en: "Good. I'll save a column for you. Bye."
+        cs: "Dobře. Schovám ti jeden sloup. Ahoj."
+      joke:
+        en: "The pigeon is welcome. It knows the building better than me. Bye."
+        cs: "Holub je vítán. Zná budovu líp než já. Ahoj."
+      dry:
+        en: "I will. Chapter seven awaits. Bye."
+        cs: "Užiju. Čeká sedmá kapitola. Ahoj."

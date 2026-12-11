@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules busking under the portico in the Covent Garden piazza on a grey afternoon, a small crowd drifting between him and the market hall.
+id: jules_street_lon1
+character: jules
+context: street
+city: london
+beats:
+  - npc:
+      en: "Hey, perfect timing! I just finished a song and nobody clapped. A juggler started across the piazza and stole my crowd. Clap now, it still counts."
+      cs: "Hej, přesně včas! Zrovna jsem dohrál písničku a nikdo netleskal. Na druhé straně náměstí začal žonglér a ukradl mi publikum. Zatleskej teď, pořád se to počítá."
+    replies:
+      flirt:
+        en: "I'd clap for you anytime."
+        cs: "Tleskám ti kdykoli."
+      joke:
+        en: "The juggler has three balls. You only have one guitar."
+        cs: "Žonglér má tři míčky. Ty máš jen jednu kytaru."
+      dry:
+        en: "Sorry I missed it. Play another one?"
+        cs: "Promiň, že mi to uteklo. Zahraješ další?"
+    reactions:
+      flirt:
+        en: "Anytime? I'll hold you to that. Same time tomorrow."
+        cs: "Kdykoli? Beru tě za slovo. Zítra ve stejnou dobu."
+      joke:
+        en: "And six strings. That's double. He should be worried."
+        cs: "A šest strun. To je dvakrát víc. Měl by se bát."
+      dry:
+        en: "Another one, yes. This one's about the river. Slower than the juggler."
+        cs: "Další, jo. Tahle je o řece. Pomalejší než žonglér."
+  - npc:
+      en: "Performers here have to pass an audition. Seriously. I passed on my second try. The first time, I played too fast. Nerves. And coffee."
+      cs: "Účinkující tady musí projít konkurzem. Vážně. Prošel jsem napodruhé. Poprvé jsem hrál moc rychle. Nervy. A kafe."
+    replies:
+      flirt:
+        en: "You'd pass mine on the first try."
+        cs: "U mě bys prošel napoprvé."
+      joke:
+        en: "Did the juggler have to audition too?"
+        cs: "Musel na konkurz i ten žonglér?"
+      dry:
+        en: "An audition for busking? Didn't know that."
+        cs: "Konkurz na hraní na ulici? To je novinka."
+    reactions:
+      flirt:
+        en: "That's a very easy audition. I'm suspicious."
+        cs: "To je hodně snadný konkurz. Mám podezření."
+      joke:
+        en: "He juggled through it. They couldn't stop him."
+        cs: "Prožongloval to. Nedokázali ho zastavit."
+      dry:
+        en: "Most people don't. It's why this spot feels like a stage."
+        cs: "Většina lidí ne. Proto tohle místo působí jako jeviště."
+  - npc:
+      en: "See the old market hall behind me? Glass roof, iron columns. It used to sell fruit and flowers. Now it sells everything, and me, for free, out here."
+      cs: "Vidíš tu starou tržnici za mnou? Skleněná střecha, litinové sloupy. Dřív se tu prodávalo ovoce a květiny. Teď tu prodávají všechno a já venku hraju zadarmo."
+    replies:
+      flirt:
+        en: "You're the best thing in the market."
+        cs: "Jsi to nejlepší na celém trhu."
+      joke:
+        en: "Free? Your hat says otherwise."
+        cs: "Zadarmo? Tvůj klobouk tvrdí něco jiného."
+      dry:
+        en: "It's a beautiful building."
+        cs: "Je to krásná budova."
+    reactions:
+      flirt:
+        en: "That's a lot of competition. There's a cheese shop."
+        cs: "To je velká konkurence. Je tu obchod se sýry."
+      joke:
+        en: "The hat is optional. Strongly suggested. But optional."
+        cs: "Klobouk je dobrovolný. Důrazně doporučený. Ale dobrovolný."
+      dry:
+        en: "In the rain the roof sounds like applause. My best audience."
+        cs: "V dešti ta střecha zní jako potlesk. Moje nejlepší publikum."
+  - npc:
+      en: "Uh-oh. It's starting to drizzle. Under the portico, everyone. That's my favourite thing about London. The rain brings the crowd closer."
+      cs: "Jejda. Začíná mrholit. Všichni pod portikus. To mám na Londýně nejradši. Déšť přižene lidi blíž."
+    replies:
+      flirt:
+        en: "I'll stand right next to you."
+        cs: "Postavím se hned vedle tebe."
+      joke:
+        en: "So you secretly love the rain."
+        cs: "Takže déšť tajně miluješ."
+      dry:
+        en: "Good spot. The columns keep it dry."
+        cs: "Dobré místo. Sloupy drží sucho."
+    reactions:
+      flirt:
+        en: "Right next to me. Mind the guitar neck. And my feet."
+        cs: "Hned vedle mě. Pozor na krk kytary. A na moje nohy."
+      joke:
+        en: "It's my manager. It works for free and never answers emails."
+        cs: "Je to můj manažer. Pracuje zadarmo a nikdy neodpovídá na e-maily."
+      dry:
+        en: "Two hundred years of shelter. Old buildings know what they're doing."
+        cs: "Dvě stě let úkrytu. Staré budovy vědí, co dělají."
+  - npc:
+      en: "Okay, last song, then I'm going for a coffee before my fingers freeze. Thanks for staying through the drizzle. That's real loyalty. See you around!"
+      cs: "Dobře, poslední písnička a pak jdu na kafe, než mi zmrznou prsty. Díky za věrnost i v mrholení. To je skutečná oddanost. Uvidíme se!"
+    replies:
+      flirt:
+        en: "I'll be here for the next one too."
+        cs: "Na další budu taky tady."
+      joke:
+        en: "I stayed because it was dry under here."
+        cs: "Tady pod střechou je hlavně sucho."
+      dry:
+        en: "Good song. Warm up your hands."
+        cs: "Dobrá písnička. Zahřej si ruce."
+    reactions:
+      flirt:
+        en: "Then I'll write a better one. For the front row. See you!"
+        cs: "Tak napíšu lepší. Pro první řadu. Uvidíme se!"
+      joke:
+        en: "Honest. I respect it. And it still counts. See you!"
+        cs: "Upřímné. Respektuju. A pořád se to počítá. Uvidíme se!"
+      dry:
+        en: "Coffee first, then gloves, then fame. See you!"
+        cs: "Nejdřív kafe, pak rukavice, pak sláva. Uvidíme se!"

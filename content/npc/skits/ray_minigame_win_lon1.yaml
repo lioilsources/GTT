@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray right after the player beat him at draughts on a folding table by the deckchairs in St James's Park, with pelicans watching from the lake.
+id: ray_minigame_win_lon1
+character: ray
+context: minigame_win
+city: london
+beats:
+  - npc:
+      en: "Well, I'll be. You took my last king. On my own board. In my own park. The pelicans saw everything."
+      cs: "No teda. Můj poslední král je pryč. Na mé vlastní desce. V mém vlastním parku. Pelikáni viděli všechno."
+    replies:
+      flirt:
+        en: "You let me win. I could tell."
+        cs: "Nechal jsi mě vyhrát. Bylo to poznat."
+      joke:
+        en: "The pelicans were giving me signals."
+        cs: "Pelikáni mi dávali znamení."
+      dry:
+        en: "Good game. Your middle game was strong."
+        cs: "Dobrá hra. Střed hry jsi měl silný."
+    reactions:
+      flirt:
+        en: "Let you? Ha! I don't let anyone win. Not even my wife."
+        cs: "Nechal? Cha! Nenechávám vyhrát nikoho. Ani manželku."
+      joke:
+        en: "That big one blinked at you twice. I saw it. Traitor."
+        cs: "Ten velký na tebe dvakrát mrkl. Viděl jsem to. Zrádce."
+      dry:
+        en: "Strong, and then you came along. Well played."
+        cs: "Silný, a pak přišel tvůj tah. Dobře zahráno."
+  - npc:
+      en: "I play here every Sunday with a retired postman. He's beaten me for eleven years. You did it in twenty minutes. He'll want to meet you."
+      cs: "Hraju tu každou neděli s postarším pošťákem v důchodu. Poráží mě jedenáct let. Tobě to trvalo dvacet minut. Bude tě chtít poznat."
+    replies:
+      flirt:
+        en: "Introduce us. I'll beat him for you."
+        cs: "Seznam nás. Porazím ho za tebe."
+      joke:
+        en: "Eleven years. Have you tried losing on purpose?"
+        cs: "Jedenáct let. Zkoušel jsi prohrát schválně?"
+      dry:
+        en: "Sunday? I could come by."
+        cs: "V neděli? Můžu se zastavit."
+    reactions:
+      flirt:
+        en: "For me? That's the nicest thing anyone's said in this park."
+        cs: "Za mě? To je to nejhezčí, co mi kdo v tomhle parku řekl."
+      joke:
+        en: "I've tried winning on purpose. Doesn't work either."
+        cs: "Zkoušel jsem vyhrát schválně. Taky to nefunguje."
+      dry:
+        en: "Ten o'clock. Bring a flask. He brings the biscuits."
+        cs: "V deset. Přines termosku. On nosí sušenky."
+  - npc:
+      en: "Look at that. The lake, the willows, the palace at the end of the path. And I'm sitting in a striped deckchair losing at draughts. That's a good Sunday."
+      cs: "Podívej se. Jezero, vrby, palác na konci cesty. A já sedím ve pruhovaném lehátku a prohrávám v dámě. To je dobrá neděle."
+    replies:
+      flirt:
+        en: "It's even better with company."
+        cs: "Ve společnosti je ještě lepší."
+      joke:
+        en: "Losing in a deckchair is still sitting down."
+        cs: "Prohrávat v lehátku je pořád sezení."
+      dry:
+        en: "The park's beautiful today."
+        cs: "Park je dnes krásný."
+    reactions:
+      flirt:
+        en: "With company, the deckchair's a bit small. Ha!"
+        cs: "Ve společnosti je to lehátko trochu malé. Cha!"
+      joke:
+        en: "That's my philosophy. Thirty years of driving. Sitting is winning."
+        cs: "To je moje filozofie. Třicet let za volantem. Sedět je výhra."
+      dry:
+        en: "Even under grey sky. Especially under grey sky. The green comes out."
+        cs: "I pod šedou oblohou. Hlavně pod šedou oblohou. Zeleň vynikne."
+  - npc:
+      en: "Pelican's coming over. That one steals sandwiches. Hold your bag. I lost a ham and cheese to him in June. I still think about it."
+      cs: "Jde sem pelikán. Tenhle krade sendviče. Drž si tašku. V červnu mi sebral šunkový se sýrem. Pořád na to myslím."
+    replies:
+      flirt:
+        en: "I'll protect you from the pelican."
+        cs: "Ochráním tě před pelikánem."
+      joke:
+        en: "Maybe he wants a rematch too."
+        cs: "Možná chce taky odvetu."
+      dry:
+        en: "Bag's closed. Thanks for the warning."
+        cs: "Taška je zavřená. Díky za varování."
+    reactions:
+      flirt:
+        en: "Protect the sandwich. I can look after myself."
+        cs: "Chraň ten sendvič. O sebe se postarám sám."
+      joke:
+        en: "He'd beat me too. He's got that look."
+        cs: "I on by mě porazil. Má ten pohled."
+      dry:
+        en: "Good. He's patient. Like the postman."
+        cs: "Dobře. Je trpělivý. Jako ten pošťák."
+  - npc:
+      en: "Right. My cab's on the meter in my head. Good game. Come back Sunday, and bring that middle game. The postman needs humbling."
+      cs: "Tak jo. Můj taxík už mi v hlavě počítá. Dobrá hra. Přijď v neděli a přines tu hru středem. Pošťák potřebuje pokořit."
+    replies:
+      flirt:
+        en: "I'll come for you, not the postman."
+        cs: "Přijdu kvůli tobě, ne kvůli pošťákovi."
+      joke:
+        en: "I'll bring biscuits as a bribe."
+        cs: "Přinesu sušenky jako úplatek."
+      dry:
+        en: "Sunday at ten. I'll be there."
+        cs: "Neděle v deset. Budu tam."
+    reactions:
+      flirt:
+        en: "Ha! Come for the draughts. Stay for the tea. See you."
+        cs: "Cha! Přijď na dámu. Zůstaň na čaj. Uvidíme se."
+      joke:
+        en: "He takes bribes. Bring two packets. See you."
+        cs: "Úplatky bere. Přines dva balíčky. Uvidíme se."
+      dry:
+        en: "Good. Don't be early. Nobody likes early. See you."
+        cs: "Dobře. Nechoď brzo. Brzo nemá nikdo rád. Uvidíme se."

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya covering a friend's toastie stall in Borough Market for an hour, more interested in the cheese pull and the lighting than in the till.
+id: maya_shop_lon1
+character: maya
+context: shop
+city: london
+beats:
+  - npc:
+      en: "Hi! Welcome to the toastie stall. A friend's, I'm covering for an hour. And the lighting. Mostly the lighting. See how the cheese glows under these bulbs."
+      cs: "Ahoj! Vítej u stánku s toasty. Patří kamarádce, hodinu ji zastupuju. A dělám světlo. Hlavně světlo. Podívej, jak ten sýr pod těmi žárovkami září."
+    replies:
+      flirt:
+        en: "The cheese is nice. You glow more."
+        cs: "Sýr je pěkný. Ty záříš víc."
+      joke:
+        en: "Do you also know how to make toasties?"
+        cs: "Umíš toasty taky dělat?"
+      dry:
+        en: "One toastie, please. Cheese and onion."
+        cs: "Jeden toast, prosím. Sýr s cibulí."
+    reactions:
+      flirt:
+        en: "Okay, smooth. You get extra cheese. Don't tell my friend."
+        cs: "Dobře, hladce řečeno. Dostaneš sýra navíc. Neříkej to kamarádce."
+      joke:
+        en: "I know how to film them. That's half the job. The other half is a press."
+        cs: "Umím je natáčet. To je půlka práce. Druhá půlka je lis."
+      dry:
+        en: "Cheese and onion. Classic. Five minutes. It's worth it."
+        cs: "Sýr s cibulí. Klasika. Pět minut. Stojí to za to."
+  - npc:
+      en: "Wait. Before you bite. Let me film the cheese pull. It's the best content in the whole market. Hold it up. Slowly. Slower. Perfect. Oh, that's gorgeous."
+      cs: "Počkej. Než kousneš. Nech mě natočit, jak se táhne sýr. Je to nejlepší obsah na celém trhu. Zvedni to. Pomalu. Pomaleji. Dokonalé. To je nádhera."
+    replies:
+      flirt:
+        en: "Only if you take a bite too."
+        cs: "Jen když si taky kousneš."
+      joke:
+        en: "My toastie is now an influencer."
+        cs: "Můj toast je teď influencer."
+      dry:
+        en: "Can I eat it now? It's getting cold."
+        cs: "Můžu to už jíst? Stydne to."
+    reactions:
+      flirt:
+        en: "One bite. For the content. Okay, two. Mm. Don't film me chewing."
+        cs: "Jedno kousnutí. Kvůli obsahu. Dobře, dvě. Mm. Netoč mě, jak žvýkám."
+      joke:
+        en: "It has more followers than you already. Sorry."
+        cs: "Už má víc sledujících než ty. Promiň."
+      dry:
+        en: "Yes, eat. The cheese won't wait and neither will the algorithm."
+        cs: "Ano, jez. Sýr nepočká a algoritmus taky ne."
+  - npc:
+      en: "A train just rumbled over the arch above us. The whole stall shook. My friend says you stop noticing. I've been here forty minutes and I've noticed nine trains."
+      cs: "Nad námi po oblouku zrovna zahřměl vlak. Celý stánek se otřásl. Prý si toho člověk přestane všímat. Jsem tu čtyřicet minut a všimla jsem si devíti vlaků."
+    replies:
+      flirt:
+        en: "I'd only notice you."
+        cs: "Já si všímám jen tebe."
+      joke:
+        en: "Nine trains. Did you film them too?"
+        cs: "Devět vlaků. Natočila jsi je taky?"
+      dry:
+        en: "Trains go over here all day."
+        cs: "Vlaky tu jezdí celý den."
+    reactions:
+      flirt:
+        en: "Okay, that's a good line. Too good. Have you used it before?"
+        cs: "Dobře, to je dobrá hláška. Až moc dobrá. Není recyklovaná?"
+      joke:
+        en: "Three of them. The fourth one was too fast. Rude train."
+        cs: "Tři. Čtvrtý byl moc rychlý. Drzý vlak."
+      dry:
+        en: "All day. It's like a heartbeat. A loud, metal heartbeat."
+        cs: "Celý den. Je to jako tep. Hlasitý, kovový tep."
+  - npc:
+      en: "Someone just asked me for gluten-free bread and I said I'd check. I don't know what I'm checking. I'm checking my phone. I'm going to text my friend."
+      cs: "Někdo se mě zrovna zeptal na bezlepkový chleba a já řekla, že se podívám. Nevím, kam se dívám. Dívám se do telefonu. Napíšu kamarádce."
+    replies:
+      flirt:
+        en: "You're doing great. Better than great."
+        cs: "Jde ti to skvěle. Víc než skvěle."
+      joke:
+        en: "Tell them the cheese is gluten-free. Technically."
+        cs: "Řekni jim, že sýr je bez lepku. Technicky vzato."
+      dry:
+        en: "There's a bag on the shelf behind you."
+        cs: "Na polici za tebou je pytlík."
+    reactions:
+      flirt:
+        en: "Better than great? Rate my customer service out of ten. Honestly. Okay, lie."
+        cs: "Víc než skvěle? Ohodnoť můj zákaznický servis od jedné do deseti. Upřímně. Dobře, zalži."
+      joke:
+        en: "Technically true, completely useless. You'd be great in marketing."
+        cs: "Technicky pravda, úplně k ničemu. Marketing by tě miloval."
+      dry:
+        en: "Oh! There is. You saw that before me. You're hired."
+        cs: "Ó! Je tam. Všímáš si rychleji než já. Bereme tě."
+  - npc:
+      en: "My friend's back. Thank goodness. I made eleven toasties and two hundred photos. Not bad for an hour. Bye! Tag the stall!"
+      cs: "Kamarádka je zpátky. Zaplaťpánbůh. Udělala jsem jedenáct toastů a dvě stě fotek. Na hodinu slušné. Ahoj! Označ stánek!"
+    replies:
+      flirt:
+        en: "I'll come back when you're covering again."
+        cs: "Přijdu zas, až budeš zaskakovat."
+      joke:
+        en: "Two hundred photos, eleven toasties. Good ratio."
+        cs: "Dvě stě fotek, jedenáct toastů. Dobrý poměr."
+      dry:
+        en: "Thanks for the toastie, Maya."
+        cs: "Díky za toast, Mayo."
+    reactions:
+      flirt:
+        en: "Then I'll do the lighting just for you. Bye!"
+        cs: "Pak udělám světlo jen pro tebe. Ahoj!"
+      joke:
+        en: "For content, the best ratio. For business, maybe not. Bye!"
+        cs: "Pro obsah nejlepší poměr. Pro byznys možná ne. Ahoj!"
+      dry:
+        en: "You're welcome. Tag it. Tag me. In that order. Bye!"
+        cs: "Není zač. Označ stánek. Označ mě. V tomhle pořadí. Ahoj!"

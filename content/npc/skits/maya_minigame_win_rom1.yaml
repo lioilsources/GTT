@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya right after the player beat her at the shooting stall of the winter fair on Piazza Navona; she drags them off for gelato by the Pantheon anyway.
+id: maya_minigame_win_rom1
+character: maya
+context: minigame_win
+city: rome
+beats:
+  - npc:
+      en: "No way. Five out of five? I was filming you for my story to show how bad you'd be. Now the story is about how bad I am."
+      cs: "To není možný. Pět z pěti? Natáčela jsem tě do storky, abych ukázala, jak ti to nepůjde. Teď je ta storka o tom, jak mi to nejde."
+    replies:
+      flirt:
+        en: "You can film me anytime."
+        cs: "Natáčet mě můžeš kdykoli."
+      joke:
+        en: "Post it anyway. Plot twist content."
+        cs: "Stejně to postni. Obsah s nečekaným zvratem."
+      dry:
+        en: "Good game. Your third shot was close."
+        cs: "Dobrá hra. Tvoje třetí rána byla blízko."
+    reactions:
+      flirt:
+        en: "Anytime? Careful, I have a lot of followers and zero chill."
+        cs: "Kdykoli? Opatrně, mám hodně sledujících a nulový klid."
+      joke:
+        en: "Plot twist content does really well, actually. Ugh. You're right."
+        cs: "Obsah se zvratem vlastně funguje skvěle. Fuj. Máš pravdu."
+      dry:
+        en: "Close doesn't get a prize. It gets a sympathy emoji."
+        cs: "Blízko nedostane cenu. Dostane soucitné emoji."
+  - npc:
+      en: "And look, you won the big plush donkey. It's enormous. It's ugly. I want it so much."
+      cs: "A podívej, vyhrál jsi velkého plyšového osla. Je obrovský. Je ošklivý. Strašně ho chci."
+    replies:
+      flirt:
+        en: "It's yours. On one condition. Dinner."
+        cs: "Je tvůj. Pod jednou podmínkou. Večeře."
+      joke:
+        en: "He has your eyes, actually."
+        cs: "Má vlastně tvoje oči."
+      dry:
+        en: "Take it. I don't have room in the car."
+        cs: "Vezmi si ho. Nemám v autě místo."
+    reactions:
+      flirt:
+        en: "Dinner? With the donkey? He'll need his own chair."
+        cs: "Večeře? S oslem? Bude potřebovat vlastní židli."
+      joke:
+        en: "Rude. Accurate, but rude. I'm keeping him."
+        cs: "Drzé. Přesné, ale drzé. Nechám si ho."
+      dry:
+        en: "Thank you! He's the new face of my page. Sorry, followers."
+        cs: "Děkuju! Je to nová tvář mého profilu. Promiňte, sledující."
+  - npc:
+      en: "Okay, loser buys gelato. That's me. Come, the place by the Pantheon has fig and ricotta. The light on the columns right now is unreal."
+      cs: "Dobře, kdo prohraje, platí zmrzlinu. To jsem já. Pojď, podnik u Pantheonu má fíky s ricottou. Světlo na sloupech je teď neskutečný."
+    replies:
+      flirt:
+        en: "Gelato with you? Best prize of the night."
+        cs: "Zmrzlina s tebou? Nejlepší cena večera."
+      joke:
+        en: "Does the donkey get a cone too?"
+        cs: "Dostane osel taky kornout?"
+      dry:
+        en: "Sure. Fig sounds good."
+        cs: "Jasně. Fíky zní dobře."
+    reactions:
+      flirt:
+        en: "Better than the donkey? He's listening. Be nice."
+        cs: "Lepší než osel? Poslouchá. Buď milý."
+      joke:
+        en: "Pistachio. He's a sophisticated donkey."
+        cs: "Pistáciový. Je to sofistikovaný osel."
+      dry:
+        en: "Fig and ricotta. Trust me. I've rated every flavour in this street."
+        cs: "Fíky s ricottou. Věř mi. Ohodnotila jsem každou příchuť v téhle ulici."
+  - npc:
+      en: "Hold the cone next to the columns. A little left. Perfect. Gelato, ancient temple, golden hour. Nine and a half."
+      cs: "Podrž kornout vedle sloupů. Trochu doleva. Dokonalý. Zmrzlina, antický chrám, zlatá hodinka. Devět a půl."
+    replies:
+      flirt:
+        en: "Only nine and a half? You're not in the shot."
+        cs: "Jen devět a půl? Nejsi v záběru."
+      joke:
+        en: "The half point is the donkey's fault."
+        cs: "Ta půlka bodu je vina osla."
+      dry:
+        en: "It's melting. Hurry."
+        cs: "Teče to. Pospěš."
+    reactions:
+      flirt:
+        en: "Okay, okay, selfie. Now it's ten. You did that."
+        cs: "Dobře, dobře, selfie. Teď je to deset. To je tvoje zásluha."
+      joke:
+        en: "He photobombed. Every single frame. Professional."
+        cs: "Vlezl do záběru. Do každého. Profesionál."
+      dry:
+        en: "Melting is authentic. Authentic does numbers. Got it."
+        cs: "Tající je autentické. Autentické má čísla. Mám to."
+  - npc:
+      en: "Okay, I'm posting it. You beat me, you bought me a donkey, I bought you gelato. Best loss ever. Follow me, I'll tag you."
+      cs: "Dobře, postuju. Porazil jsi mě, dal mi osla, já ti koupila zmrzlinu. Nejlepší prohra vůbec. Sleduj mě, označím tě."
+    replies:
+      flirt:
+        en: "Following. Now we're officially connected."
+        cs: "Sleduju. Teď jsme oficiálně propojení."
+      joke:
+        en: "Tag the donkey. He did the real work."
+        cs: "Označ osla. Odvedl hlavní práci."
+      dry:
+        en: "Sure. See you around."
+        cs: "Jasně. Uvidíme se."
+    reactions:
+      flirt:
+        en: "Officially. I'm writing 'my new shooting coach'. Ciao!"
+        cs: "Oficiálně. Napíšu „můj nový trenér střelby“. Ciao!"
+      joke:
+        en: "He already has his own account. Okay, ciao!"
+        cs: "Už má vlastní účet. Dobře, ciao!"
+      dry:
+        en: "See you around. Next time I win. Ciao!"
+        cs: "Uvidíme se. Příště vyhraju já. Ciao!"

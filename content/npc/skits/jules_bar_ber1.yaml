@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules shelters from cold rain in a small bar on Oranienstraße, drying his guitar case by the radiator after busking at Kottbusser Tor. Nobody drives after drinking.
+id: jules_bar_ber1
+character: jules
+context: bar
+city: berlin
+beats:
+  - npc:
+      en: "Hey. Mind if I take the radiator spot? My guitar case is soaked. Kottbusser Tor in the rain is a tough crowd."
+      cs: "Ahoj. Nevadí, když si sednu k topení? Pouzdro od kytary mám promočené. Kottbusser Tor v dešti je tvrdé publikum."
+    replies:
+      flirt:
+        en: "Take it. I'll keep you warm company."
+        cs: "Sedni si. Budu ti dělat teplou společnost."
+      joke:
+        en: "Tough crowd? Or just wet?"
+        cs: "Tvrdé publikum? Nebo jen mokré?"
+      dry:
+        en: "Go ahead. It's a cold night."
+        cs: "Jen do toho. Je studená noc."
+    reactions:
+      flirt:
+        en: "Warm company and a radiator. Tonight is improving."
+        cs: "Teplá společnost a topení. Večer se lepší."
+      joke:
+        en: "Both. Wet and tough. They threw coins anyway. Wet coins."
+        cs: "Obojí. Mokré i tvrdé. Stejně házeli mince. Mokré mince."
+      dry:
+        en: "Cold, but honest. Berlin doesn't pretend about November."
+        cs: "Studená, ale upřímná. Berlín si s listopadem nic nenalhává."
+  - npc:
+      en: "I played under the U-Bahn bridge for two hours. Great echo, terrible draught. My fingers are still somewhere on the platform."
+      cs: "Dvě hodiny jsem hrál pod mostem U-Bahnu. Skvělá ozvěna, příšerný průvan. Prsty mám pořád někde na nástupišti."
+    replies:
+      flirt:
+        en: "Give me your hands. I'll warm them."
+        cs: "Dej mi ruce. Zahřeju je."
+      joke:
+        en: "Fingers lost on the platform. Sounds like a song title."
+        cs: "Prsty ztracené na nástupišti. Zní to jako název písně."
+      dry:
+        en: "A hot drink will help."
+        cs: "Pomůže teplé pití."
+    reactions:
+      flirt:
+        en: "Careful. Warm hands play love songs. Dangerous ones."
+        cs: "Opatrně. Zahřáté ruce hrají písně o lásce. Nebezpečné."
+      joke:
+        en: "It does. Slow tempo. Minor key. Very Berlin."
+        cs: "To jo. Pomalé tempo. Moll. Velmi berlínské."
+      dry:
+        en: "Mulled wine. The barkeeper is already heating it."
+        cs: "Svařák. Barman už ho ohřívá."
+  - npc:
+      en: "There's a regular here who always asks for the same song. A sea shanty. In Kreuzberg. Nobody knows why."
+      cs: "Chodí sem štamgast, co chce pořád stejnou písničku. Námořnickou. V Kreuzbergu. Nikdo neví proč."
+    replies:
+      flirt:
+        en: "Play it for me instead."
+        cs: "Zahraj ji místo něj mně."
+      joke:
+        en: "Maybe he's a sailor on the Landwehr Canal."
+        cs: "Možná je námořník na Landwehrkanalu."
+      dry:
+        en: "Every bar has a regular like that."
+        cs: "Každý bar má takového štamgasta."
+    reactions:
+      flirt:
+        en: "For you I'd play something better. Something with fewer whales."
+        cs: "Tobě bych zahrál něco lepšího. Něco s menším počtem velryb."
+      joke:
+        en: "Captain of the Landwehr Canal. Two swans and a paddle boat."
+        cs: "Kapitán Landwehrkanalu. Dvě labutě a šlapadlo."
+      dry:
+        en: "They're the best part. Free requests, every Thursday."
+        cs: "Ti jsou to nejlepší. Přání zdarma, každý čtvrtek."
+  - npc:
+      en: "The case is drying. The guitar inside is fine, I checked. It's survived worse. A whole summer on the Oberbaum Bridge."
+      cs: "Pouzdro schne. Kytara uvnitř je v pořádku, zkontroloval jsem to. Zažila horší věci. Celé léto na Oberbaumbrücke."
+    replies:
+      flirt:
+        en: "Tough guitar. Tough musician."
+        cs: "Odolná kytara. Odolný muzikant."
+      joke:
+        en: "What happens on the bridge?"
+        cs: "Co se děje na mostě?"
+      dry:
+        en: "Good case. Worth the money."
+        cs: "Dobré pouzdro. Stojí za ty peníze."
+    reactions:
+      flirt:
+        en: "Tough on the outside. Soft on the inside. Like a good Pfannkuchen."
+        cs: "Tvrdý navenek. Měkký uvnitř. Jako dobrá kobliha."
+      joke:
+        en: "Wind, sun, sunset crowds and one very loud yellow train every three minutes."
+        cs: "Vítr, slunce, davy u západu slunce a každé tři minuty jeden hodně hlasitý žlutý vlak."
+      dry:
+        en: "Second-hand. Third, actually. Survives everything."
+        cs: "Z druhé ruky. Vlastně ze třetí. Přežije všechno."
+  - npc:
+      en: "I should go. Last U-Bahn home, the guitar and I. Nobody drives after a mulled wine. Same bar next week?"
+      cs: "Měl bych jít. Poslední U-Bahn domů, já a kytara. Po svařáku nikdo neřídí. Příští týden stejný bar?"
+    replies:
+      flirt:
+        en: "Same bar. Same radiator. You save me a song."
+        cs: "Stejný bar. Stejné topení. Schováš mi písničku."
+      joke:
+        en: "If the sailor's here, I'll request the shanty."
+        cs: "Jestli tu bude ten námořník, objednám si tu námořnickou."
+      dry:
+        en: "Sure. Get home safe."
+        cs: "Jasně. Dojeď v pořádku."
+    reactions:
+      flirt:
+        en: "One song. Saved. Not the shanty."
+        cs: "Jednu písničku. Schovanou. Ne tu námořnickou."
+      joke:
+        en: "Please don't. I've played it nine times this month. Bye."
+        cs: "Prosím ne. Tenhle měsíc jsem ji hrál devětkrát. Ahoj."
+      dry:
+        en: "Will do. Thanks for the radiator. Bye."
+        cs: "Dojedu. Díky za topení. Ahoj."

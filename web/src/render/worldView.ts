@@ -1476,7 +1476,8 @@ export class WorldView {
       return a >= 0 && a < 1 ? Math.sin(Math.PI * a) : 0;
     };
     rig.zoom = 1 + (TERRAIN_SPEC.zoomOut - 1) * Math.max(pulse(d.takeoffAt), pulse(d.hardLandingAt));
-    const sh = d.time - d.hardLandingAt;
+    // The tank's heavy hits shake the same way (specs/ram.md "Kamera").
+    const sh = d.time - Math.max(d.hardLandingAt, d.ram.shakeAt);
     if (sh >= 0 && sh < TERRAIN_SPEC.shakeS) {
       const amp = 0.8 * (1 - sh / TERRAIN_SPEC.shakeS);
       rig.shakeX = amp * Math.sin(now * 0.09);

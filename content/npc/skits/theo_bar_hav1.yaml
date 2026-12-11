@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo off shift at Bar Esquina Rampa in Vedado, critically inspecting the coffee the bartender serves after midnight.
+id: theo_bar_hav1
+character: theo
+context: bar
+city: havana
+beats:
+  - npc:
+      en: "Hi. I'm off shift. So naturally I ordered a coffee. At midnight. In a bar. Don't judge me."
+      cs: "Ahoj. Mám po směně. Takže jsem si samozřejmě objednal kafe. O půlnoci. V baru. Nesuď mě."
+    replies:
+      flirt:
+        en: "I'd never judge you. I'd join you."
+        cs: "Nikdy bych tě nesoudil. Přidal bych se."
+      joke:
+        en: "A barista drinking coffee off shift. That's overtime."
+        cs: "Barista pije kafe po směně. To jsou přesčasy."
+      dry:
+        en: "Coffee at midnight? Bold."
+        cs: "Kafe o půlnoci? Odvážné."
+    reactions:
+      flirt:
+        en: "Then order one. Misery loves company. So does caffeine."
+        cs: "Tak si objednej. Neštěstí miluje společnost. Kofein taky."
+      joke:
+        en: "Unpaid overtime. The worst kind."
+        cs: "Neplacené přesčasy. Ten nejhorší druh."
+      dry:
+        en: "Bold is the right word. Here, coffee is a lifestyle."
+        cs: "Odvážné je správné slovo. Tady je kafe životní styl."
+  - npc:
+      en: "Here it's sweet. Very sweet. They whip the sugar with the first drops until it foams. I'd never do that. I love it anyway."
+      cs: "Tady je sladké. Hodně sladké. Cukr šlehají s prvními kapkami, dokud nezpění. Já bych to nikdy neudělal. Stejně to miluju."
+    replies:
+      flirt:
+        en: "You can be sweet too. I can tell."
+        cs: "Ty taky umíš být sladký. Je to poznat."
+      joke:
+        en: "A barista with a guilty pleasure. Scandal."
+        cs: "Barista s tajnou neřestí. Skandál."
+      dry:
+        en: "How do they make the foam?"
+        cs: "Jak tu pěnu dělají?"
+    reactions:
+      flirt:
+        en: "Only after midnight. And only a little."
+        cs: "Jen po půlnoci. A jen trochu."
+      joke:
+        en: "Don't tell my customers. They think I'm a purist."
+        cs: "Neříkej to mým zákazníkům. Myslí si, že jsem purista."
+      dry:
+        en: "Spoon, cup, patience. And a strong wrist. Very traditional."
+        cs: "Lžička, šálek, trpělivost. A silné zápěstí. Velmi tradiční."
+  - npc:
+      en: "The bartender is watching me taste it. He knows I'm a barista. It's a professional duel. Silent. Intense."
+      cs: "Barman se dívá, jak ochutnávám. Ví, že jsem barista. Je to profesionální souboj. Tichý. Intenzivní."
+    replies:
+      flirt:
+        en: "I'm watching you too. For different reasons."
+        cs: "Já se na tebe dívám taky. Z jiných důvodů."
+      joke:
+        en: "Give him a score. Out of ten. Hold up fingers."
+        cs: "Dej mu známku. Z deseti. Ukaž na prstech."
+      dry:
+        en: "And? Is it good?"
+        cs: "A? Je dobré?"
+    reactions:
+      flirt:
+        en: "Different reasons. Hm. I'll allow that. For now."
+        cs: "Z jiných důvodů. Hm. To povolím. Zatím."
+      joke:
+        en: "Nine. Don't tell him. He'll get arrogant."
+        cs: "Devět. Neříkej mu to. Zpychne."
+      dry:
+        en: "Very good. I'm annoyed how good it is."
+        cs: "Moc dobré. Štve mě, jak je dobré."
+  - npc:
+      en: "Outside the city is still awake. Music from the Malecón, cars with open windows, someone singing badly. I love this hour."
+      cs: "Venku je město pořád vzhůru. Hudba z Malecónu, auta s otevřenými okny, někdo falešně zpívá. Miluju tuhle hodinu."
+    replies:
+      flirt:
+        en: "Walk me along the Malecón later?"
+        cs: "Projdeš se se mnou potom po Malecónu?"
+      joke:
+        en: "The bad singer is me. Sorry. Earlier."
+        cs: "Ten falešný zpěvák jsem já. Promiň. Předtím."
+      dry:
+        en: "It's a lively city at night."
+        cs: "V noci je to živé město."
+    reactions:
+      flirt:
+        en: "Later. After I finish this masterpiece."
+        cs: "Potom. Až dopiju tohle mistrovské dílo."
+      joke:
+        en: "You? Ha! You hit at least half the notes."
+        cs: "Ty? Cha! Trefil ses aspoň do poloviny tónů."
+      dry:
+        en: "Lively. And nobody sleeps before two."
+        cs: "Živé. A nikdo nespí před druhou."
+  - npc:
+      en: "Okay. I'm wide awake now. Great decision. Opening shift at seven. Good night. Don't order the coffee. Or do."
+      cs: "Dobře. Teď jsem úplně vzhůru. Skvělé rozhodnutí. Ranní směna v sedm. Dobrou noc. Kafe si neobjednávej. Nebo jo."
+    replies:
+      flirt:
+        en: "Come by my table tomorrow. I'll order your coffee."
+        cs: "Zítra se zastav u mého stolu. Objednám si tvoje kafe."
+      joke:
+        en: "See you at seven. Bring the bags under your eyes."
+        cs: "Uvidíme se v sedm. Přines si kruhy pod očima."
+      dry:
+        en: "Good night. Sleep if you can."
+        cs: "Dobrou noc. Vyspi se, jestli to půjde."
+    reactions:
+      flirt:
+        en: "Tomorrow it's on the house. Small one. Good night."
+        cs: "Zítra na účet podniku. Malé. Dobrou noc."
+      joke:
+        en: "They come free with the shift. Good night."
+        cs: "Ty jsou ke směně zdarma. Dobrou noc."
+      dry:
+        en: "I can't. But thank you. Good night."
+        cs: "Nepůjde. Ale díky. Dobrou noc."

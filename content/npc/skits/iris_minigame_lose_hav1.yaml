@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris right after she beat the player at reversi in the Casa de Té Dragones tea house in Havana's Chinatown.
+id: iris_minigame_lose_hav1
+character: iris
+context: minigame_lose
+city: havana
+beats:
+  - npc:
+      en: "Forty-one to twenty-three. Sorry. I counted twice. I always count twice. It's a habit from library inventories."
+      cs: "Čtyřicet jedna ku dvaceti třem. Promiň. Počítala jsem dvakrát. Vždycky počítám dvakrát. Zvyk z inventur v knihovně."
+    replies:
+      flirt:
+        en: "You can count my losses as often as you like."
+        cs: "Moje prohry můžeš počítat, kolikrát chceš."
+      joke:
+        en: "Count a third time. Maybe it changes."
+        cs: "Spočítej to potřetí. Třeba se to změní."
+      dry:
+        en: "Good game. You saw the corners early."
+        cs: "Dobrá hra. Rohy jsi viděla brzy."
+    reactions:
+      flirt:
+        en: "That would take a long time. You have a lot of them."
+        cs: "To by trvalo dlouho. Máš jich hodně."
+      joke:
+        en: "It changes. Forty-two. I missed one."
+        cs: "Změní. Čtyřicet dva. Jeden mi utekl."
+      dry:
+        en: "Corners first. Everything else follows. Like a good index."
+        cs: "Nejdřív rohy. Ostatní přijde samo. Jako u dobrého rejstříku."
+  - npc:
+      en: "The tea here is jasmine, the street outside is Havana, the gate at the corner is Chinese. I love a place that mixes things."
+      cs: "Čaj je tu jasmínový, ulice venku je havanská, brána na rohu čínská. Miluju místa, která věci míchají."
+    replies:
+      flirt:
+        en: "Like us. Different, but at the same table."
+        cs: "Jako my. Jiní, ale u jednoho stolu."
+      joke:
+        en: "Like my strategy. Mixed and confused."
+        cs: "Jako moje strategie. Namíchaná a zmatená."
+      dry:
+        en: "The tea is good. Do you come here often?"
+        cs: "Čaj je dobrý. Chodíš sem často?"
+    reactions:
+      flirt:
+        en: "At the same table. I'll allow that sentence."
+        cs: "U jednoho stolu. Tu větu povolím."
+      joke:
+        en: "Confused, yes. But you flipped some nice rows."
+        cs: "Zmatená, to ano. Ale pár pěkných řad jsi otočil."
+      dry:
+        en: "Every Thursday. The owner knows my order."
+        cs: "Každý čtvrtek. Majitel zná mou objednávku."
+  - npc:
+      en: "Reversi is like reading a mystery. Everything can turn on the last page. Black, white, black again."
+      cs: "Reversi je jako číst detektivku. Na poslední stránce se může všechno otočit. Černá, bílá, zase černá."
+    replies:
+      flirt:
+        en: "I'm hoping for a twist on the last page with you."
+        cs: "S tebou doufám ve zvrat na poslední stránce."
+      joke:
+        en: "My story had no twist. Just white all the way."
+        cs: "Můj příběh žádný zvrat neměl. Jen samá bílá."
+      dry:
+        en: "Is that why you like it?"
+        cs: "Proto tě baví?"
+    reactions:
+      flirt:
+        en: "We're not even past the first chapter."
+        cs: "Nejsme ani za první kapitolou."
+      joke:
+        en: "A tragedy, then. Short and honest."
+        cs: "Tak tragédie. Krátká a upřímná."
+      dry:
+        en: "Yes. And because nobody talks during a game."
+        cs: "Ano. A protože během hry nikdo nemluví."
+  - npc:
+      en: "There's a rain shower coming. You can smell it. Rematch while we wait, or another pot of tea?"
+      cs: "Blíží se přeháňka. Je to cítit. Odveta, než přejde, nebo další konvička čaje?"
+    replies:
+      flirt:
+        en: "Tea. I'd rather listen to you than lose to you."
+        cs: "Čaj. Radši tě poslouchám, než s tebou prohrávám."
+      joke:
+        en: "Rematch. I'll lose more slowly this time."
+        cs: "Odveta. Tentokrát budu prohrávat pomaleji."
+      dry:
+        en: "Tea first. Then maybe a rematch."
+        cs: "Nejdřív čaj. Pak možná odveta."
+    reactions:
+      flirt:
+        en: "That's... a nice thing to say. Tea it is."
+        cs: "To je... hezky řečeno. Tak čaj."
+      joke:
+        en: "Slowly is a strategy. I'll take notes."
+        cs: "Pomalu je taky strategie. Budu si psát poznámky."
+      dry:
+        en: "Sensible. Tea is never a mistake."
+        cs: "Rozumné. Čaj není nikdy chyba."
+  - npc:
+      en: "The rain's over. The street steams. I should get back to the library before it closes. Thanks for the game. Bye."
+      cs: "Déšť přešel. Ulice se kouří. Měla bych se vrátit do knihovny, než zavřou. Díky za hru. Ahoj."
+    replies:
+      flirt:
+        en: "Next Thursday? Same table?"
+        cs: "Příští čtvrtek? Stejný stůl?"
+      joke:
+        en: "I'll study. Reversi for beginners."
+        cs: "Budu se učit. Reversi pro začátečníky."
+      dry:
+        en: "Thanks. See you around."
+        cs: "Díky. Uvidíme se."
+    reactions:
+      flirt:
+        en: "Same table. Bring a strategy. Bye."
+        cs: "Stejný stůl. Přines strategii. Ahoj."
+      joke:
+        en: "The library has that book. Shelf three. Bye."
+        cs: "Knihovna tu knihu má. Třetí regál. Ahoj."
+      dry:
+        en: "See you. Watch the puddles. Bye."
+        cs: "Uvidíme se. Pozor na louže. Ahoj."

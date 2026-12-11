@@ -1,0 +1,31 @@
+# Hand-curated Berlin landmarks (same rules as nyc/landmarks.yaml). Coordinates approximate; Ol1n checks (M16).
+# R10 / X5: public buildings, churches, museums, memorials and parks by their real German name; no
+# company names (Potsdamer Platz is the square). X7: no flags, political or military symbols;
+# memorials and the Wall sites are places of remembrance (plaza), texts factual and respectful.
+# Bridges are plaza points (like the Galata Bridge).
+landmarks:
+  - {id: brandenburger_tor, name: Brandenburger Tor, lat: 52.51627, lon: 13.37770, height_m: 26, hero: true}
+  - {id: reichstag, name: Reichstag, lat: 52.51862, lon: 13.37618, height_m: 47, hero: true}
+  - {id: siegessaeule, name: Siegessäule, lat: 52.51451, lon: 13.35012, kind: plaza, hero: true}
+  - {id: tiergarten, name: Tiergarten, lat: 52.51450, lon: 13.36300, kind: plaza, hero: true}
+  - {id: haus_der_kulturen, name: Haus der Kulturen der Welt, lat: 52.51860, lon: 13.36490, height_m: 18, hero: true}
+  - {id: holocaust_mahnmal, name: Denkmal für die ermordeten Juden Europas, lat: 52.51390, lon: 13.37870, kind: plaza, hero: true}
+  - {id: potsdamer_platz, name: Potsdamer Platz, lat: 52.50960, lon: 13.37590, kind: plaza, hero: true}
+  - {id: philharmonie, name: Philharmonie, lat: 52.51000, lon: 13.36990, height_m: 30, hero: true}
+  - {id: checkpoint_charlie, name: Checkpoint Charlie, lat: 52.50752, lon: 13.39039, kind: plaza, hero: true}
+  - {id: gendarmenmarkt, name: Gendarmenmarkt, lat: 52.51370, lon: 13.39270, kind: plaza, hero: true}
+  - {id: bebelplatz, name: Bebelplatz, lat: 52.51640, lon: 13.39380, kind: plaza, hero: true}
+  - {id: staatsoper, name: Staatsoper Unter den Linden, lat: 52.51690, lon: 13.39530, height_m: 25, hero: true}
+  - {id: st_hedwig, name: St. Hedwigs-Kathedrale, lat: 52.51570, lon: 13.39480, height_m: 38, hero: true}
+  - {id: humboldt_forum, name: Humboldt Forum, lat: 52.51730, lon: 13.40240, height_m: 35, hero: true}
+  - {id: altes_museum, name: Altes Museum, lat: 52.51949, lon: 13.39845, height_m: 25, hero: true}
+  - {id: berliner_dom, name: Berliner Dom, lat: 52.51908, lon: 13.40108, height_m: 98, hero: true}
+  - {id: neue_synagoge, name: Neue Synagoge, lat: 52.52480, lon: 13.39460, height_m: 50, hero: true}
+  - {id: hackesche_hoefe, name: Hackesche Höfe, lat: 52.52430, lon: 13.40230, height_m: 22, hero: true}
+  - {id: rotes_rathaus, name: Rotes Rathaus, lat: 52.51845, lon: 13.40847, height_m: 74, hero: true}
+  - {id: fernsehturm, name: Fernsehturm, lat: 52.52082, lon: 13.40942, height_m: 368, hero: true}
+  - {id: alexanderplatz, name: Alexanderplatz, lat: 52.52190, lon: 13.41320, kind: plaza, hero: true}
+  - {id: weltzeituhr, name: Weltzeituhr, lat: 52.52120, lon: 13.41340, kind: plaza, hero: true}
+  - {id: mauer_gedenkstaette, name: Gedenkstätte Berliner Mauer, lat: 52.53500, lon: 13.39000, kind: plaza, hero: true}
+  - {id: east_side_gallery, name: East Side Gallery, lat: 52.50500, lon: 13.43970, kind: plaza, hero: true}
+  - {id: oberbaumbruecke, name: Oberbaumbrücke, lat: 52.50177, lon: 13.44567, kind: plaza, hero: true}

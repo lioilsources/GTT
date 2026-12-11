@@ -2,7 +2,8 @@ import { Box, type Body, type Fixture, type Vec2Value, type World } from 'planck
 
 import { tokens } from '../gen/tokens';
 import type { Tuning } from '../gen/tuning';
-import { CAT_BUILDINGS, CAT_CAR, CAT_PARKED, CAT_TRAFFIC, CAT_TRAM, type Car } from '../drive/car';
+import { CAT_BUILDINGS, CAT_CAR, CAT_FLYING, CAT_PARKED, CAT_TRAFFIC, CAT_TRAM, type Car } from '../drive/car';
+import { RAM_NONE, RAM_WOKEN, RamState } from '../drive/ramState';
 import { TERRAIN_SPEC } from '../drive/slope';
 import { Prng } from '../rules/prng';
 import type { City, RoadEdge, RoadGraph } from '../world/model';
@@ -60,6 +61,8 @@ export class TrafficCar {
    * never despawns with distance; the police module removes it.
    */
   blocking = false;
+  /** Tank state (specs/ram.md): woken, flying, landing. */
+  readonly ram = new RamState();
 
   /** @internal path state */
   edge: RoadEdge;
@@ -234,6 +237,15 @@ export class Traffic {
     const air = this.playerAirborne;
     for (const c of this.cars) {
       const same = this.solid && c.layer === player.layer;
+      if (c.ram.airborne) {
+        // The tank owns flying and landing cars (specs/ram.md); a player launch is a hit once.
+        if (c.ram.hitNow) {
+          this.hits++;
+          for (const fn of this.listeners) fn(c, c.ram.hitImpact);
+        }
+        c.touching = c.ram.touching;
+        continue;
+      }
       const touch = same && obbOverlap(
         player.x, player.y, pc, ps, phl, phw,
         c.x, c.y, Math.cos(c.heading), Math.sin(c.heading), c.halfLength, c.halfWidth, t.hitMarginM,
@@ -250,13 +262,23 @@ export class Traffic {
       }
       if (touch && !air) c.pushTimer = t.pushHoldS;
       c.touching = touch;
+      // A woken car (specs/ram.md 1) that is pushed the old way gets its own mass back.
+      if ((c.hitTimer > 0 || c.pushTimer > 0) && c.ram.mode === RAM_WOKEN) this.dropWake(c);
       this.setLoose(c, c.hitTimer > 0 || c.pushTimer > 0);
       this.setMask(c, same && !air);
     }
   }
 
+  private dropWake(c: TrafficCar): void {
+    c.ram.mode = RAM_NONE;
+    c.ram.wakeT = 0;
+    c.fixture.setDensity(this.tuning.traffic.massKg / (4 * c.halfLength * c.halfWidth));
+    c.body.resetMassData();
+  }
+
   /** Dynamic while loose, kinematic otherwise (specs/traffic.md step 7). */
   private setLoose(c: TrafficCar, loose: boolean): void {
+    if (c.ram.mode === RAM_WOKEN && !loose) return;
     if (loose === c.loose) return;
     c.loose = loose;
     if (loose) {
@@ -274,10 +296,23 @@ export class Traffic {
   private setMask(c: TrafficCar, same: boolean): void {
     const ground = c.layer === 0;
     // A loose car on the ground also stops at tram cars (they never move for it).
-    const mask = (same ? CAT_CAR : 0) | (ground ? CAT_PARKED : 0) | (ground && c.loose ? CAT_BUILDINGS | CAT_TRAM : 0);
+    const mask = (same ? CAT_CAR : 0) | (ground ? CAT_PARKED : 0) | (ground && c.loose ? CAT_BUILDINGS | CAT_TRAM : 0) | CAT_FLYING;
     if (mask === c.mask) return;
     c.mask = mask;
     c.fixture.setFilterData({ groupIndex: 0, categoryBits: CAT_TRAFFIC, maskBits: mask });
+  }
+
+  /** Distance from the car's position to its own edge's polyline, metres (specs/ram.md "Mizení"). */
+  edgeDistance(c: TrafficCar): number {
+    const e = c.edge;
+    let best = Infinity;
+    for (let seg = 0; seg + 1 < e.pointCount; seg++) best = Math.min(best, this.graph.project(e, seg, c.x, c.y).dist);
+    return best;
+  }
+
+  /** Distance along the travel direction of the car's own edge nearest to its position. */
+  projectOnEdge(c: TrafficCar): number {
+    return this.projectS(c);
   }
 
   /** Distance along the travel direction of the car's own edge nearest to its position. */
@@ -357,7 +392,7 @@ export class Traffic {
       friction: this.tuning.drive.carFriction,
       restitution: this.tuning.drive.carRestitution,
       filterCategoryBits: CAT_TRAFFIC,
-      filterMaskBits: CAT_CAR | CAT_PARKED,
+      filterMaskBits: CAT_CAR | CAT_PARKED | CAT_FLYING,
     });
     const ln = Math.max(0, Math.min(lane, lanesPerDir(e, this.tuning) - 1));
     const c = new TrafficCar(this.nextId++, e, dir, Math.max(0, Math.min(s, e.length)), ln, carRng, colour, this.halfLength, this.halfWidth, body, fixture);

@@ -4,6 +4,7 @@ import 'package:forge2d/forge2d.dart';
 import 'package:world_engine/core.dart';
 
 import 'controls.dart';
+import 'ram.dart' show catFlying;
 import 'drivetrain.dart';
 import 'uturn.dart';
 
@@ -140,7 +141,7 @@ class Car {
   // Buildings, parked cars and zone bollards only exist on the ground layer; bridges and tunnels
   // use rails instead. Traffic cars switch their own mask by layer (traffic.dart).
   static int _mask(int layer, int zone) =>
-      (layer == 0 ? catBuildings | catParked | zone : 0) | catTraffic | catTram;
+      (layer == 0 ? catBuildings | catParked | zone : 0) | catTraffic | catTram | catFlying;
 
   /// Airborne in a hop (specs/hop.md v2): only buildings collide, and only on the ground layer.
   bool airborne = false;

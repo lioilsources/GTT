@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray finds the player in his ivory taxi at the Potsdamer Platz rank; he has a fare waiting at Warschauer Straße and they cross the Oberbaum Bridge together.
+id: ray_car_owner_ber1
+character: ray
+context: car_owner
+city: berlin
+beats:
+  - npc:
+      en: "Well, well. That's my taxi. Ivory, a dent on the back door, a little bear hanging from the mirror. And usually me behind the wheel."
+      cs: "No vida. To je můj taxík. Slonovinový, důlek na zadních dveřích, malý medvídek na zrcátku. A za volantem obvykle já."
+    replies:
+      flirt:
+        en: "Nice taxi. Nice owner."
+        cs: "Pěkný taxík. Pěkný majitel."
+      joke:
+        en: "The bear let me in."
+        cs: "Medvídek mě pustil dovnitř."
+      dry:
+        en: "Sorry. I need a ride. I'll move over."
+        cs: "Promiň. Potřebuju se svézt. Přesednu si."
+    reactions:
+      flirt:
+        en: "Nice and old, both of us. Thirty years on these streets."
+        cs: "Pěkní a staří, oba dva. Třicet let na těchhle ulicích."
+      joke:
+        en: "That bear has no loyalty. I'll have a word with him."
+        cs: "Ten medvídek nemá žádnou věrnost. Promluvím si s ním."
+      dry:
+        en: "Good. Passenger seat. Best seat for thinking."
+        cs: "Dobře. Na místo spolujezdce. Nejlepší místo na přemýšlení."
+  - npc:
+      en: "I've got a fare waiting at Warschauer Straße. You're coming along. We take the Spree, the long way, the beautiful way."
+      cs: "Na Warschauer Straße na mě čeká zákazník. Jedeš se mnou. Vezmeme to podél Sprévy, delší cestou, tou krásnou."
+    replies:
+      flirt:
+        en: "The beautiful way sounds right."
+        cs: "Krásná cesta zní správně."
+      joke:
+        en: "Is the long way on the meter?"
+        cs: "Je ta delší cesta na taxametru?"
+      dry:
+        en: "Fine by me. Thanks."
+        cs: "Mně to vyhovuje. Díky."
+    reactions:
+      flirt:
+        en: "Everything sounds right at this hour. Sun low, traffic thin."
+        cs: "V tuhle hodinu zní všechno správně. Slunce nízko, provoz řídký."
+      joke:
+        en: "For you, the meter is resting. It's had a long day too."
+        cs: "Pro tebe taxametr odpočívá. Měl taky dlouhý den."
+      dry:
+        en: "Don't thank me. Thank the river. It makes the city make sense."
+        cs: "Neděkuj mně. Poděkuj řece. Díky ní dává město smysl."
+  - npc:
+      en: "Thirty years I've driven here. I've seen this square as a field of sand and cranes. Now look. Glass everywhere. The city never sits still."
+      cs: "Třicet let tady jezdím. Viděl jsem tohle náměstí jako pole písku a jeřábů. A teď koukej. Všude sklo. Město nikdy nesedí na místě."
+    replies:
+      flirt:
+        en: "Neither do you, I guess."
+        cs: "Ty asi taky ne."
+      joke:
+        en: "And still no parking here."
+        cs: "A pořád tu není kde zaparkovat."
+      dry:
+        en: "It changed a lot."
+        cs: "Hodně se změnilo."
+    reactions:
+      flirt:
+        en: "Me? I sit all day. It's the city that moves. I just watch."
+        cs: "Já? Já sedím celý den. To město se hýbe. Já se jen dívám."
+      joke:
+        en: "Never. It's a legend. Like a quiet Saturday night."
+        cs: "Nikdy. Je to legenda. Jako klidná sobotní noc."
+      dry:
+        en: "Changed and still the same. The same wind. The same wonderful grumbling."
+        cs: "Změnilo a pořád stejné. Stejný vítr. Stejné krásné bručení."
+  - npc:
+      en: "Here's the Oberbaum Bridge. Red brick, two towers, the yellow train rumbling on top. I slow down here every time. Thirty years, every time."
+      cs: "Tady je Oberbaumbrücke. Červená cihla, dvě věže, nahoře rachotí žlutý vlak. Tady pokaždé zpomalím. Třicet let, pokaždé."
+    replies:
+      flirt:
+        en: "I'll slow down too. With you."
+        cs: "Zpomalím taky. S tebou."
+      joke:
+        en: "The train is showing off again."
+        cs: "Ten vlak se zase předvádí."
+      dry:
+        en: "It's a beautiful bridge."
+        cs: "Je to krásný most."
+    reactions:
+      flirt:
+        en: "Slow down with me, then. We're not in a hurry. Not on this bridge."
+        cs: "Tak zpomal se mnou. Nespěcháme. Na tomhle mostě ne."
+      joke:
+        en: "It always does. It thinks it's the main character."
+        cs: "Vždycky. Myslí si, že je hlavní postava."
+      dry:
+        en: "The most beautiful one. Don't tell the other bridges."
+        cs: "Nejkrásnější. Neříkej to ostatním mostům."
+  - npc:
+      en: "Warschauer Straße. There's my fare, the man with the cello case. Out you hop. Next time, ask before you borrow a taxi. Or just wave."
+      cs: "Warschauer Straße. Tamhle je můj zákazník, pán s pouzdrem na violoncello. Vyskoč. Příště se zeptej, než si půjčíš taxík. Nebo prostě zamávej."
+    replies:
+      flirt:
+        en: "I'll wave. Every time I see an ivory taxi."
+        cs: "Zamávám. Pokaždé, když uvidím slonovinový taxík."
+      joke:
+        en: "Say hi to the bear for me."
+        cs: "Pozdravuj ode mě medvídka."
+      dry:
+        en: "Thanks for the ride. Sorry again."
+        cs: "Díky za svezení. Ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "There are a lot of ivory taxis. You'll have a tired arm. Bye."
+        cs: "Slonovinových taxíků je hodně. Bude tě bolet ruka. Ahoj."
+      joke:
+        en: "He'll pretend he doesn't know you. He's like that. Bye."
+        cs: "Bude dělat, že tě nezná. Takový on je. Ahoj."
+      dry:
+        en: "Apology accepted. The bridge was worth it. Bye."
+        cs: "Omluva přijata. Ten most za to stál. Ahoj."

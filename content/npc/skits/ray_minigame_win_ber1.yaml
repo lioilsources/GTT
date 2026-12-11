@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray right after the player beat him at Nine Men's Morris on a bench board by Kollwitzplatz, with a paper bag of warm Pfannkuchen between them.
+id: ray_minigame_win_ber1
+character: ray
+context: minigame_win
+city: berlin
+beats:
+  - npc:
+      en: "Mill! And another. That's it, my pieces are gone. Thirty years I've played on this bench, and I lose to someone with jam on their sleeve."
+      cs: "Mlýn! A další. To je konec, kameny mi došly. Třicet let hraju na téhle lavičce a prohraju s někým, kdo má marmeládu na rukávu."
+    replies:
+      flirt:
+        en: "The jam is my lucky charm."
+        cs: "Ta marmeláda je můj talisman."
+      joke:
+        en: "The jam is strategic. It distracts the opponent."
+        cs: "Marmeláda je strategická. Rozptyluje soupeře."
+      dry:
+        en: "Good game. You made it hard."
+        cs: "Dobrá hra. Nedal jsi mi to zadarmo."
+    reactions:
+      flirt:
+        en: "Lucky charm. Fine. Tomorrow I'm bringing plum jam."
+        cs: "Talisman. Dobře. Zítra přinesu švestkovou."
+      joke:
+        en: "It worked. I looked at your sleeve for three moves."
+        cs: "Fungovalo to. Tři tahy jsem koukal na tvůj rukáv."
+      dry:
+        en: "Hard for you, easy for me. That's what I thought, anyway."
+        cs: "Pro tebe těžké, pro mě lehké. Aspoň jsem si to myslel."
+  - npc:
+      en: "My grandfather taught me this game. He said it's like driving. You plan three moves ahead, but there's always a fool in a corner."
+      cs: "Tuhle hru mě naučil děda. Říkal, že je to jako řízení. Plánuješ tři tahy dopředu, ale v rohu vždycky číhá nějaký blázen."
+    replies:
+      flirt:
+        en: "Smart grandfather. Smart grandson."
+        cs: "Chytrý děda. Chytrý vnuk."
+      joke:
+        en: "Am I the fool in the corner?"
+        cs: "Ten blázen v rohu, to jsem já?"
+      dry:
+        en: "He was right. It's all about planning."
+        cs: "Měl pravdu. Jde o plánování."
+    reactions:
+      flirt:
+        en: "Smart grandson who just lost. But thank you."
+        cs: "Chytrý vnuk, který zrovna prohrál. Ale díky."
+      joke:
+        en: "No. The fool was me. You've got the mills."
+        cs: "Ne. Blázen jsem byl já. Ty máš mlýny."
+      dry:
+        en: "Planning and patience. Patience I have. Planning, apparently not today."
+        cs: "Plánování a trpělivost. Trpělivost mám. Plánování dneska zřejmě ne."
+  - npc:
+      en: "Pfannkuchen? From the bakery on the corner. Here they're Pfannkuchen. Elsewhere in Germany, they're Berliner. Only Berlin calls them something else."
+      cs: "Koblihu? Z pekárny na rohu. Tady jim říkají Pfannkuchen. Všude jinde v Německu jsou to berlíňany. Jen Berlín sám sobě říká jinak."
+    replies:
+      flirt:
+        en: "I'll take one. Only if you take one too."
+        cs: "Vezmu si. Jen když si vezmeš taky."
+      joke:
+        en: "A city that doesn't call itself by name. Very Berlin."
+        cs: "Město, co se samo nejmenuje. Velmi berlínské."
+      dry:
+        en: "Thanks. They're still warm."
+        cs: "Díky. Ještě jsou teplé."
+    reactions:
+      flirt:
+        en: "Deal. Diet starts next week. Has done for thirty years."
+        cs: "Platí. Dieta začíná příští týden. Už třicet let."
+      joke:
+        en: "Exactly. We like to be complicated. It's our charm."
+        cs: "Přesně. Rádi jsme složití. To je naše kouzlo."
+      dry:
+        en: "Warm until four. After four, they're for the pigeons."
+        cs: "Teplé do čtyř. Po čtvrté jsou pro holuby."
+  - npc:
+      en: "The market here on Saturdays is the best in the east. I buy apples, eggs, and an argument with the cheese man. Every week."
+      cs: "Trh tady o sobotách je nejlepší na východě. Kupuju jablka, vejce a hádku se sýrařem. Každý týden."
+    replies:
+      flirt:
+        en: "I want to see you argue with the cheese man."
+        cs: "Hádku se sýrařem chci vidět."
+      joke:
+        en: "What do you argue about?"
+        cs: "O čem se hádáte?"
+      dry:
+        en: "Sounds like a good tradition."
+        cs: "Zní to jako dobrá tradice."
+    reactions:
+      flirt:
+        en: "Come on Saturday. Ten o'clock. Bring popcorn."
+        cs: "Přijď v sobotu. V deset. Vezmi popcorn."
+      joke:
+        en: "The weather, the government of cheese, and whether Gouda is a real cheese."
+        cs: "O počasí, o sýrové vládě a o tom, jestli je gouda pravý sýr."
+      dry:
+        en: "The best kind. Nobody wins. Everybody buys cheese."
+        cs: "Ta nejlepší. Nikdo nevyhraje. Každý koupí sýr."
+  - npc:
+      en: "Right. My taxi's waiting and the meter doesn't sleep. Rematch next week, same bench. Bring jam. I'll bring revenge."
+      cs: "Tak. Taxík čeká a taxametr nespí. Odveta příští týden, stejná lavička. Přines marmeládu. Já přinesu odvetu."
+    replies:
+      flirt:
+        en: "I'll bring jam. And maybe a smile for you."
+        cs: "Přinesu marmeládu. A možná úsměv pro tebe."
+      joke:
+        en: "I'll bring a second sleeve. For extra jam."
+        cs: "Přinesu druhý rukáv. Na víc marmelády."
+      dry:
+        en: "Next week. Good game, Ray."
+        cs: "Příští týden. Dobrá hra, Rayi."
+    reactions:
+      flirt:
+        en: "A smile I'll take. The jam, I'll manage. Bye."
+        cs: "Úsměv beru. Marmeládu zvládnu. Ahoj."
+      joke:
+        en: "Clever. Two sleeves, two mills. Bye."
+        cs: "Chytré. Dva rukávy, dva mlýny. Ahoj."
+      dry:
+        en: "Good game. Next time I plan. Bye."
+        cs: "Dobrá hra. Příště plánuju. Ahoj."

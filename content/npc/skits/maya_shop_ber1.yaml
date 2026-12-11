@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya covering a friend's currywurst stand by Warschauer Straße station for an hour, in a borrowed apron, very proud of her sauce technique.
+id: maya_shop_ber1
+character: maya
+context: shop
+city: berlin
+beats:
+  - npc:
+      en: "Hi! Welcome to the best currywurst under the Warschauer bridge. Today's staff: me. My friend's at the dentist. I've had a crash course."
+      cs: "Ahoj! Vítej u nejlepšího currywurstu pod Warschauer mostem. Dnešní obsluha: já. Kamarádka je u zubaře. Prošla jsem rychlokurzem."
+    replies:
+      flirt:
+        en: "Then it's the best currywurst for sure."
+        cs: "Pak je to určitě nejlepší currywurst."
+      joke:
+        en: "A crash course? How long?"
+        cs: "Rychlokurz? Jak dlouhý?"
+      dry:
+        en: "One currywurst, please."
+        cs: "Jeden currywurst, prosím."
+    reactions:
+      flirt:
+        en: "Flattery gets you extra curry powder. It's the house rule. Since now."
+        cs: "Za lichotky je kari koření navíc. Pravidlo podniku. Od teď."
+      joke:
+        en: "Twelve minutes. Including the apron."
+        cs: "Dvanáct minut. Včetně zástěry."
+      dry:
+        en: "Coming up. With or without skin? My friend said that's the big question."
+        cs: "Hned to bude. Se střívkem, nebo bez? Kamarádka říkala, že to je ta velká otázka."
+  - npc:
+      en: "Watch this. Cut, sauce, powder, little wooden fork. I've filmed it four times. The fork keeps falling over."
+      cs: "Koukej. Nakrájet, omáčka, koření, malá dřevěná vidlička. Natočila jsem to čtyřikrát. Vidlička pořád padá."
+    replies:
+      flirt:
+        en: "Your technique is perfect. Forget the fork."
+        cs: "Technika je dokonalá. Na vidličku zapomeň."
+      joke:
+        en: "The fork is camera shy. Like me."
+        cs: "Vidlička se stydí před kamerou. Jako já."
+      dry:
+        en: "Looks good. Nice and quick."
+        cs: "Vypadá to dobře. Pěkně rychle."
+    reactions:
+      flirt:
+        en: "Perfect? Okay, now I'm blushing into the sauce."
+        cs: "Dokonalá? Dobře, teď se červenám do omáčky."
+      joke:
+        en: "Shy fork, shy hands. A whole series."
+        cs: "Stydlivá vidlička, stydlivé ruce. Celá série."
+      dry:
+        en: "Quick is the secret. The trains don't wait."
+        cs: "Rychlost je tajemství. Vlaky nečekají."
+  - npc:
+      en: "From here you can see the Oberbaum Bridge at sunset. The red bricks go orange. Best free light in Friedrichshain."
+      cs: "Odsud je při západu slunce vidět Oberbaumbrücke. Červené cihly zoranžoví. Nejlepší světlo zdarma ve Friedrichshainu."
+    replies:
+      flirt:
+        en: "Orange light suits you."
+        cs: "Oranžové světlo ti sluší."
+      joke:
+        en: "Brick, sunset, currywurst. That's your whole aesthetic."
+        cs: "Cihla, západ slunce, currywurst. To je celá tvoje estetika."
+      dry:
+        en: "Nice view for a food stand."
+        cs: "Pěkný výhled na stánek."
+    reactions:
+      flirt:
+        en: "Everything suits me at golden hour. That's the trick."
+        cs: "Při zlaté hodince mi sluší všechno. V tom je ten trik."
+      joke:
+        en: "And the bridge. Never forget the bridge."
+        cs: "A most. Na most nikdy nezapomeň."
+      dry:
+        en: "Better than most restaurants. Don't tell them."
+        cs: "Lepší než většina restaurací. Neříkej jim to."
+  - npc:
+      en: "Oh no. A queue. Three people. Is that a lot? It feels like a lot. Can you hold the plates while I panic?"
+      cs: "Ale ne. Fronta. Tři lidi. Je to hodně? Připadá mi to jako hodně. Podržíš mi talířky, než dopanikařím?"
+    replies:
+      flirt:
+        en: "I'll hold the plates and you."
+        cs: "Podržím talířky i tebe."
+      joke:
+        en: "Three is a crowd. Four is a festival."
+        cs: "Tři je dav. Čtyři je festival."
+      dry:
+        en: "Sure. Plates are ready."
+        cs: "Jasně. Talířky jsou připravené."
+    reactions:
+      flirt:
+        en: "Just the plates. My hands are full of sauce."
+        cs: "Jen talířky. Ruce mám plné omáčky."
+      joke:
+        en: "Then pray nobody else comes. I only have one apron."
+        cs: "Tak se modli, ať nikdo další nepřijde. Mám jen jednu zástěru."
+      dry:
+        en: "Teamwork. My friend will never know I needed help."
+        cs: "Týmová práce. Kamarádka se nikdy nedozví, že jsem potřebovala pomoc."
+  - npc:
+      en: "Done! Three happy customers. And you. Your currywurst is on the house, for emergency assistance. Come back tomorrow, I'm a professional now."
+      cs: "Hotovo! Tři spokojení zákazníci. A ty. Tvůj currywurst je na účet podniku, za pomoc v nouzi. Přijď zítra, teď už jsem profík."
+    replies:
+      flirt:
+        en: "Tomorrow. I'll come for the staff."
+        cs: "Zítra. Přijdu kvůli obsluze."
+      joke:
+        en: "Will the fork stand up by tomorrow?"
+        cs: "Bude ta vidlička do zítřka stát?"
+      dry:
+        en: "Thanks. That was really good."
+        cs: "Díky. Bylo to fakt dobré."
+    reactions:
+      flirt:
+        en: "The staff is only here till five. Plan accordingly. Bye."
+        cs: "Obsluha je tu jen do pěti. Plánuj podle toho. Ahoj."
+      joke:
+        en: "Never. It's a lifestyle. Bye."
+        cs: "Nikdy. To je životní styl. Ahoj."
+      dry:
+        en: "Really good? I'm putting that in my bio. Bye."
+        cs: "Fakt dobré? Dám si to do bia. Ahoj."
