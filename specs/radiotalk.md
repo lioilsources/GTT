@@ -64,6 +64,10 @@ large-v3-turbo):
   (britská angličtina, `en-gb`), jiná sada i hlas než New York.
 - Jakarta `id`: indonéštinu žádný model na SPARKu nemá; Chatterbox čte indonéský text
   malajským hlasem (`ms`, jazyky jsou si blízké), přijato podle přepisu Whisperem v `id`.
+- Whisper large-v3-turbo (podobnost znaků přepisu se zdrojem): Londýn 1,00, Havana 0,99, Paříž 0,99,
+  Berlín 0,99, Řím 0,99, Buenos Aires 0,98, Jakarta 0,95 (min. 0,92; „Kancil“ zní jako „kansil“).
+  Přenamluveno: Paříž j03, j05 (seed 11; pointa j05 byla zkomolená), Berlín j03 (seed 23 a „legt …
+  weg“ místo „räumt … weg“, které model komolil).
 - Teherán `fa`: perštinu žádný model na SPARKu neumí (Kokoro, Piper jen `cs`, Chatterbox, XTTS
   v2), proto podle `plans/M18_TEHERAN.md` bez nahrávek (`voiced: false`); text je v perském
   písmu pro budoucí model.

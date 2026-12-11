@@ -14,8 +14,8 @@ jokes:
   # cs: Učitelka: „Fritzchene, vyjmenuj pět zvířat z Afriky.“ Fritzchen chvíli přemýšlí: „Čtyři sloni a jeden lev.“
   - {id: j02, text: "„Frau Lehrerin, kann man für etwas bestraft werden, das man nicht gemacht hat?“ „Natürlich nicht, Fritzchen.“ „Gut. Ich habe meine Hausaufgaben nicht gemacht.“"}
   # cs: „Paní učitelko, může být člověk potrestán za něco, co neudělal?“ „Samozřejmě že ne, Fritzchene.“ „Dobře. Já jsem neudělal úkol.“
-  - {id: j03, text: "„Papa, wo liegen eigentlich die Alpen?“ „Frag die Mama, die räumt doch immer alles weg.“"}
-  # cs: „Tati, kde vlastně leží Alpy?“ „Zeptej se mámy, ta pořád všechno uklízí.“
+  - {id: j03, seed: 23, text: "„Papa, wo liegen eigentlich die Alpen?“ „Weiß ich nicht. Frag die Mama, die legt doch immer alles weg.“"}
+  # cs: „Tati, kde vlastně leží Alpy?“ „Nevím. Zeptej se mámy, ta pořád všechno někam uklízí.“ (liegen = ležet, weglegen = uklidit)
   - {id: j04, text: "Fritzchen kommt nach Hause: „Papa, ich habe dir heute zwei Euro gespart! Ich bin nicht mit dem Bus gefahren, sondern hinter dem Bus hergelaufen.“ „Und warum bist du nicht hinter einem Taxi hergelaufen? Dann hättest du zwanzig gespart!“"}
   # cs: Fritzchen přijde domů: „Tati, dneska jsem ti ušetřil dvě eura! Nejel jsem autobusem, běžel jsem za ním.“ „A proč jsi neběžel za taxíkem? To bys ušetřil dvacet!“
   - {id: j05, text: "Ein Häschen kommt in die Bäckerei: „Hattu Möhren?“ „Nein, das hier ist eine Bäckerei.“ Am nächsten Tag: „Hattu Möhren?“ „Nein! Wenn du noch einmal fragst, klebe ich dir die Ohren an die Theke!“ Am dritten Tag: „Hattu Kleber?“ „Nein.“ „Hattu Möhren?“"}

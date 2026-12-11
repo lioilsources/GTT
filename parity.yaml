@@ -1299,5 +1299,5 @@
   spec: specs/radiotalk.md@2
   vectors: vectors/radiotalk.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
