@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules after a sunset set at Bar La Chorrera by the mouth of the Almendares river, guitar on his knee, a cold drink in hand.
+id: jules_bar_hav1
+character: jules
+context: bar
+city: havana
+beats:
+  - npc:
+      en: "Hey! You heard the last song? I played it to the sunset. The sunset didn't tip. You could fix that."
+      cs: "Hej! Slyšel jsi poslední písničku? Hrál jsem ji západu slunce. Západ slunce nedal spropitné. Ty bys to mohl napravit."
+    replies:
+      flirt:
+        en: "I'd tip you just for the smile."
+        cs: "Dal bych ti spropitné jen za ten úsměv."
+      joke:
+        en: "I'll tip you in applause. Very valuable currency."
+        cs: "Zaplatím ti potleskem. Velmi cenná měna."
+      dry:
+        en: "It was good. Here, a few coins."
+        cs: "Bylo to dobré. Tady je pár mincí."
+    reactions:
+      flirt:
+        en: "The smile is free. The song costs extra."
+        cs: "Úsměv je zdarma. Písnička stojí něco navíc."
+      joke:
+        en: "Applause doesn't buy drinks. I've tried. Many times."
+        cs: "Za potlesk se pití koupit nedá. Zkoušel jsem to. Mnohokrát."
+      dry:
+        en: "Thank you. Honest pay for honest music."
+        cs: "Díky. Poctivá mzda za poctivou hudbu."
+  - npc:
+      en: "This spot is the best stage in the city. The river meets the sea right there. The old tower watches. Nobody books it."
+      cs: "Tohle místo je nejlepší pódium ve městě. Hned tamhle se řeka potkává s mořem. Stará věž se dívá. Nikdo si ho nerezervuje."
+    replies:
+      flirt:
+        en: "The view is great. The musician isn't bad either."
+        cs: "Výhled je skvělý. Muzikant taky není špatný."
+      joke:
+        en: "The tower is your most loyal fan."
+        cs: "Věž je tvůj nejvěrnější fanoušek."
+      dry:
+        en: "It's quieter than the old town."
+        cs: "Je tu klid oproti starému městu."
+    reactions:
+      flirt:
+        en: "Not bad? I'll take not bad. From you."
+        cs: "Není špatný? Beru. Od tebe."
+      joke:
+        en: "Four hundred years in the front row. Never left early."
+        cs: "Čtyři sta let v první řadě. Nikdy neodešla dřív."
+      dry:
+        en: "Quieter. I can hear my own mistakes here."
+        cs: "Klidnější. Slyším tu vlastní chyby."
+  - npc:
+      en: "I broke a string in the second song. Played the rest on five. Don't tell anyone. Well, you can tell the crabs."
+      cs: "Ve druhé písničce mi praskla struna. Zbytek jsem hrál na pět. Nikomu to neříkej. Krabům to říct můžeš."
+    replies:
+      flirt:
+        en: "Your secret's safe with me. I like secrets."
+        cs: "Tvoje tajemství je u mě v bezpečí. Mám rád tajemství."
+      joke:
+        en: "The crabs already know. They were dancing."
+        cs: "Krabi to už vědí. Tančili."
+      dry:
+        en: "Nobody noticed. It sounded fine."
+        cs: "Nikdo si toho nevšiml. Znělo to dobře."
+    reactions:
+      flirt:
+        en: "Then I'll tell you another one later. Slowly."
+        cs: "Tak ti později řeknu další. Pomalu."
+      joke:
+        en: "Sideways. That's crab for applause."
+        cs: "Bokem. To je krabí potlesk."
+      dry:
+        en: "Five strings, full heart. That's the trick."
+        cs: "Pět strun, plné srdce. V tom je trik."
+  - npc:
+      en: "The sky goes pink, then orange, then that deep blue. I've tried to write a song for each colour. Blue is the hardest."
+      cs: "Nebe zrůžoví, pak zoranžoví a pak přijde ta tmavá modrá. Zkoušel jsem napsat písničku na každou barvu. Modrá je nejtěžší."
+    replies:
+      flirt:
+        en: "Maybe blue needs company."
+        cs: "Možná modrá potřebuje společnost."
+      joke:
+        en: "Blue has no rhymes. That's the problem."
+        cs: "Na modrou se nic nerýmuje. V tom je problém."
+      dry:
+        en: "Which one did you play last?"
+        cs: "Kterou jsi hrál naposled?"
+    reactions:
+      flirt:
+        en: "Company. Hm. I'll write that down. Next to your name."
+        cs: "Společnost. Hm. Zapíšu si to. Vedle tvého jména."
+      joke:
+        en: "Exactly! Except 'true'. Everyone uses 'true'."
+        cs: "Přesně! Kromě slova „pravá“. To používá každý."
+      dry:
+        en: "Orange. Easy one. Everyone sings along to orange."
+        cs: "Oranžovou. Ta je snadná. Na oranžovou zpívají všichni."
+  - npc:
+      en: "Okay. I'll buy a new string tomorrow and play the Prado at noon. Come by. Bring the coins and the smile. Bye!"
+      cs: "Dobře. Zítra koupím novou strunu a v poledne hraju na Pradu. Přijď. Přines mince a úsměv. Ahoj!"
+    replies:
+      flirt:
+        en: "I'll come for the musician, not the music."
+        cs: "Přijdu kvůli muzikantovi, ne kvůli hudbě."
+      joke:
+        en: "I'll bring the crabs too."
+        cs: "Přivedu i kraby."
+      dry:
+        en: "I'll try. Good night."
+        cs: "Zkusím to. Dobrou noc."
+    reactions:
+      flirt:
+        en: "Bad for my career, good for my ego. Bye!"
+        cs: "Špatné pro kariéru, dobré pro ego. Ahoj!"
+      joke:
+        en: "Front row reserved for crabs. Bye!"
+        cs: "První řada rezervovaná pro kraby. Ahoj!"
+      dry:
+        en: "Good night. The blue one is coming. Bye!"
+        cs: "Dobrou noc. Ta modrá už přichází. Ahoj!"

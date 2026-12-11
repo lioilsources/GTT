@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player just beat Ray at draughts on the stone benches of the Paseo del Prado; the regulars around the board are laughing at him.
+id: ray_minigame_win_hav1
+character: ray
+context: minigame_win
+city: havana
+beats:
+  - npc:
+      en: "Crowned! You crowned three pieces. On my bench. In front of my friends. I've played here every Sunday for thirty years."
+      cs: "Dáma! Udělal jsi tři dámy. Na mé lavičce. Před mými kamarády. Hraju tu každou neděli už třicet let."
+    replies:
+      flirt:
+        en: "You let me win. I could see it in your eyes."
+        cs: "Nechal jsi mě vyhrát. Viděl jsem ti to na očích."
+      joke:
+        en: "Thirty years of practice and one lucky stranger."
+        cs: "Třicet let tréninku a jeden cizinec s klikou."
+      dry:
+        en: "Good game. You made it hard."
+        cs: "Dobrá hra. Nedal jsi mi to zadarmo."
+    reactions:
+      flirt:
+        en: "I didn't. My eyes are old. They lie sometimes."
+        cs: "Nenechal. Oči mám staré. Občas lžou."
+      joke:
+        en: "Luck! Ha! Say it louder, so they hear."
+        cs: "Klika! Cha! Řekni to hlasitěji, ať to slyší."
+      dry:
+        en: "Hard, but not hard enough. Respect."
+        cs: "Těžkou, ale ne dost těžkou. Respekt."
+  - npc:
+      en: "Listen to them. Pedro says I'm getting soft. Pedro lost to me four hundred times. Today he laughs."
+      cs: "Poslouchej je. Pedro říká, že měknu. Pedro se mnou prohrál čtyřistakrát. Dneska se směje."
+    replies:
+      flirt:
+        en: "You're not soft. You're generous."
+        cs: "Neměkneš. Jsi velkorysý."
+      joke:
+        en: "Let him laugh. Tomorrow you beat him twice."
+        cs: "Ať se směje. Zítra ho porazíš dvakrát."
+      dry:
+        en: "He'll forget by next week."
+        cs: "Do příštího týdne zapomene."
+    reactions:
+      flirt:
+        en: "Generous! I'll tell him that. He'll laugh louder."
+        cs: "Velkorysý! To mu řeknu. Bude se smát ještě víc."
+      joke:
+        en: "Twice! Yes. You're a good coach. Bad opponent."
+        cs: "Dvakrát! Ano. Jsi dobrý trenér. Špatný soupeř."
+      dry:
+        en: "Pedro never forgets. He still talks about 1998."
+        cs: "Pedro nikdy nezapomíná. Pořád mluví o roce 1998."
+  - npc:
+      en: "The laurel trees give the best shade in the city. Here, the whole city comes to argue. Chess, draughts, baseball, rain."
+      cs: "Ty vavříny tu dělají nejlepší stín ve městě. Sem se chodí hádat celé město. Šachy, dáma, baseball, déšť."
+    replies:
+      flirt:
+        en: "Argue with me any time."
+        cs: "Se mnou se můžeš hádat kdykoli."
+      joke:
+        en: "Rain? What's there to argue about rain?"
+        cs: "Déšť? Co se dá hádat o dešti?"
+      dry:
+        en: "It's a nice place to spend Sunday."
+        cs: "Je to hezké místo na neděli."
+    reactions:
+      flirt:
+        en: "You argue with your moves. And you win. Not fair."
+        cs: "Ty se hádáš tahy. A vyhráváš. Není to fér."
+      joke:
+        en: "Whether it comes at three or at four. Very serious."
+        cs: "Jestli přijde ve tři, nebo ve čtyři. Velmi vážné."
+      dry:
+        en: "Every Sunday. My wife knows where to find me."
+        cs: "Každou neděli. Žena ví, kde mě najít."
+  - npc:
+      en: "My taxi is parked by the Parque Central. If I lose again, I drive home ashamed. Rematch? One game. Small one."
+      cs: "Taxík mám zaparkovaný u Parque Central. Když zase prohraju, pojedu domů zahanbený. Odveta? Jedna hra. Malá."
+    replies:
+      flirt:
+        en: "For you, two games."
+        cs: "Pro tebe dvě hry."
+      joke:
+        en: "Loser drives the winner home?"
+        cs: "Poražený veze vítěze domů?"
+      dry:
+        en: "One game, sure."
+        cs: "Jedna hra, jasně."
+    reactions:
+      flirt:
+        en: "Two! Generous too. Careful, it's contagious."
+        cs: "Dvě! Taky velkorysý. Pozor, je to nakažlivé."
+      joke:
+        en: "Ha! In my taxi, I always drive. Deal anyway."
+        cs: "Cha! V mém taxíku řídím vždycky já. I tak platí."
+      dry:
+        en: "Good. Set up the pieces. Black is mine."
+        cs: "Dobře. Postav kameny. Černé jsou moje."
+  - npc:
+      en: "Draw! A draw is a win for an old man. Pedro, see? Okay, I go. My fares won't wait. Take care, champion."
+      cs: "Remíza! Remíza je pro starého pána výhra. Pedro, vidíš? Dobře, jdu. Zákazníci nepočkají. Opatruj se, šampione."
+    replies:
+      flirt:
+        en: "Next Sunday. Same bench."
+        cs: "Příští neděli. Stejná lavička."
+      joke:
+        en: "Tell Pedro I'm available as a coach."
+        cs: "Vyřiď Pedrovi, že jsem k mání jako trenér."
+      dry:
+        en: "Thanks for the games, Ray."
+        cs: "Díky za hry, Rayi."
+    reactions:
+      flirt:
+        en: "Same bench. Bring humility. Take care."
+        cs: "Stejná lavička. Přines pokoru. Opatruj se."
+      joke:
+        en: "He can't afford you. Nobody can. Take care."
+        cs: "Na tebe nemá. Nikdo nemá. Opatruj se."
+      dry:
+        en: "Anytime. You play honest. Rare. Take care."
+        cs: "Kdykoli. Hraješ poctivě. Vzácné. Opatruj se."

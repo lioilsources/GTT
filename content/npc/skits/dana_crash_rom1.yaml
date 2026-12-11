@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player tapped Dana's car on the slippery cobbles of the Piazza Venezia roundabout in a sudden rain shower, scooters swarming past. Light scratch, nobody hurt.
+id: dana_crash_rom1
+character: dana
+context: crash
+city: rome
+beats:
+  - npc:
+      en: "Stop. Piazza Venezia, rain on the cobbles, forty scooters, and now you. I had exactly one goal this morning: get round this roundabout once."
+      cs: "Stůj. Piazza Venezia, déšť na dlažbě, čtyřicet skútrů a teď ještě ty. Měla jsem dnes ráno jediný cíl: objet tenhle kruháč jednou."
+    replies:
+      flirt:
+        en: "You still made it look elegant."
+        cs: "I tak to vypadalo elegantně."
+      joke:
+        en: "Technically you got round it. With help."
+        cs: "Technicky vzato jsi ho objela. S pomocí."
+      dry:
+        en: "Sorry, my fault. Are you hurt?"
+        cs: "Promiň, moje chyba. Nejsi zraněná?"
+    reactions:
+      flirt:
+        en: "Elegant is what I do when I'm furious. Remember that."
+        cs: "Elegantní jsem, když zuřím. Zapamatuj si to."
+      joke:
+        en: "Help is when someone holds the door. This was a bumper."
+        cs: "Pomoc je, když ti někdo podrží dveře. Tohle byl nárazník."
+      dry:
+        en: "I'm fine. Nobody's hurt. Good question to ask first."
+        cs: "Jsem v pořádku. Nikomu nic není. Dobrá otázka na začátek."
+  - npc:
+      en: "Cobblestones in the rain are ice with history. Small scratch on the rear. A scooter just went between us. Let's pull over by the kerb."
+      cs: "Kostky v dešti jsou led s historií. Malý škrábanec vzadu. Mezi námi zrovna projel skútr. Zajeďme ke kraji."
+    replies:
+      flirt:
+        en: "After you. I'll stay close. Carefully close."
+        cs: "Až po tobě. Budu se držet blízko. Opatrně blízko."
+      joke:
+        en: "Ice with history. You should write guidebooks."
+        cs: "Led s historií. Měla bys psát průvodce."
+      dry:
+        en: "Pulling over. Hazards on."
+        cs: "Zajíždím ke kraji. Výstražná světla zapnutá."
+    reactions:
+      flirt:
+        en: "Carefully close. Finally, someone who reads the brief."
+        cs: "Opatrně blízko. Konečně někdo, kdo čte zadání."
+      joke:
+        en: "Guidebooks don't pay overtime. Pull over."
+        cs: "Průvodce neplatí přesčasy. Zajeď ke kraji."
+      dry:
+        en: "Hazards on. Thank you. That's how it should go."
+        cs: "Výstražná světla svítí. Děkuju. Tak se to má dělat."
+  - npc:
+      en: "I'm carrying a tray of maritozzi for my team. Cream buns. Let me look. All eight. Cream intact. The morning survives."
+      cs: "Vezu týmu tác maritozzi. Bulky se šlehačkou. Ukaž. Všech osm. Šlehačka v pořádku. Ráno přežilo."
+    replies:
+      flirt:
+        en: "Lucky team. Lucky buns."
+        cs: "Šťastný tým. Šťastné bulky."
+      joke:
+        en: "Can I have one as compensation? For the shock."
+        cs: "Můžu si jednu vzít jako odškodné? Za ten šok."
+      dry:
+        en: "Good. The important cargo is fine."
+        cs: "Dobře. Důležitý náklad je v pořádku."
+    reactions:
+      flirt:
+        en: "The team is lucky. The buns are about to be eaten. Different kinds of luck."
+        cs: "Tým má štěstí. Bulky budou za chvíli snědené. Různé druhy štěstí."
+      joke:
+        en: "The shock was mine. The compensation stays with me."
+        cs: "Ten šok byl můj. Odškodné zůstává u mě."
+      dry:
+        en: "Exactly. The bumper is a detail. Cream isn't."
+        cs: "Přesně. Nárazník je detail. Šlehačka ne."
+  - npc:
+      en: "Photos of both cars, numbers, done. Quickly, the rain is getting heavier and my umbrella is a small one."
+      cs: "Fotky obou aut, čísla, hotovo. Rychle, déšť sílí a deštník mám malý."
+    replies:
+      flirt:
+        en: "Small umbrella, two people. We'll manage."
+        cs: "Malý deštník, dva lidi. To zvládneme."
+      joke:
+        en: "In Rome even the rain is in a hurry."
+        cs: "V Římě spěchá i déšť."
+      dry:
+        en: "Sending my number now."
+        cs: "Posílám ti číslo."
+    reactions:
+      flirt:
+        en: "We'll manage for exactly as long as the paperwork takes."
+        cs: "Zvládneme to přesně tak dlouho, jak trvají papíry."
+      joke:
+        en: "Then it has something in common with me. Photo, please."
+        cs: "Pak máme něco společného. Fotku, prosím."
+      dry:
+        en: "Received. Saved as 'Piazza Venezia'. Accurate."
+        cs: "Došlo. Uložené jako „Piazza Venezia“. Přesné."
+  - npc:
+      en: "Done. Eight minutes, in the rain, in this traffic. A record. Brake earlier on the cobbles. Bye."
+      cs: "Hotovo. Osm minut, v dešti, v tomhle provozu. Rekord. Na kostkách brzdi dřív. Ahoj."
+    replies:
+      flirt:
+        en: "Save me a maritozzo next time."
+        cs: "Příště mi schovej jedno maritozzo."
+      joke:
+        en: "I'll brake at the hotel. Just to be safe."
+        cs: "Začnu brzdit už u hotelu. Pro jistotu."
+      dry:
+        en: "Will do. Sorry again."
+        cs: "Budu. Ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "Next time without bumpers. Then we'll discuss pastry. Bye."
+        cs: "Příště bez nárazníků. Pak probereme pečivo. Ahoj."
+      joke:
+        en: "Just brake at the right moment. That's enough. Bye."
+        cs: "Stačí brzdit ve správnou chvíli. To stačí. Ahoj."
+      dry:
+        en: "Accepted. Bye."
+        cs: "Přijato. Ahoj."

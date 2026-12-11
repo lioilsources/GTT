@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana walking fast along Friedrichstraße from the S-Bahn in the cold morning wind, a coffee in one hand and her phone in the other.
+id: dana_street_ber1
+character: dana
+context: street
+city: berlin
+beats:
+  - npc:
+      en: "Excuse me, coming through. Friedrichstraße at eight is a race. The S-Bahn was late, the wind is early."
+      cs: "Pardon, projdu. Friedrichstraße v osm je závod. S-Bahn měl zpoždění, vítr přišel brzo."
+    replies:
+      flirt:
+        en: "I'll walk with you. I can keep up."
+        cs: "Půjdu s tebou. Stačím ti."
+      joke:
+        en: "Who's winning the race?"
+        cs: "Kdo vede?"
+      dry:
+        en: "Busy morning?"
+        cs: "Hektické ráno?"
+    reactions:
+      flirt:
+        en: "We'll see. I walk at meeting speed."
+        cs: "Uvidíme. Chodím rychlostí porady."
+      joke:
+        en: "The wind. Always the wind. It has no meetings."
+        cs: "Vítr. Vždycky vítr. Ten nemá porady."
+      dry:
+        en: "Every morning is. Today has a board review."
+        cs: "Každé ráno je. Dneska je navíc revize s vedením."
+  - npc:
+      en: "My coffee is already cold. I bought it at the station four minutes ago. Berlin in November doesn't negotiate."
+      cs: "Kafe mám už studené. Koupila jsem ho na nádraží před čtyřmi minutami. Berlín v listopadu nevyjednává."
+    replies:
+      flirt:
+        en: "Your hands must be cold too."
+        cs: "Ruce musíš mít taky studené."
+      joke:
+        en: "Iced coffee. Very modern."
+        cs: "Ledová káva. Velmi moderní."
+      dry:
+        en: "There's a café on the corner."
+        cs: "Na rohu je kavárna."
+    reactions:
+      flirt:
+        en: "They are. That's what pockets are for. Nice try."
+        cs: "Jsou. Od toho jsou kapsy. Pěkný pokus."
+      joke:
+        en: "Iced coffee by accident. My specialty."
+        cs: "Ledová káva omylem. Moje specialita."
+      dry:
+        en: "I know it. Their queue is a seven minute investment."
+        cs: "Znám ji. Jejich fronta je investice sedmi minut."
+  - npc:
+      en: "I used to drive to work. Then I counted the hours looking for parking in Mitte. Forty a year. Now I walk."
+      cs: "Dřív jsem jezdila do práce autem. Pak jsem spočítala hodiny hledání parkování v Mitte. Čtyřicet ročně. Teď chodím."
+    replies:
+      flirt:
+        en: "Walking suits you."
+        cs: "Chůze ti sluší."
+      joke:
+        en: "You counted. Of course you counted."
+        cs: "Spočítala sis to. Samozřejmě, že sis to spočítala."
+      dry:
+        en: "Smart. Parking here is a nightmare."
+        cs: "Chytré. Parkování tady je noční můra."
+    reactions:
+      flirt:
+        en: "Flattery at walking speed. Bold."
+        cs: "Lichotky v chůzi. Odvážné."
+      joke:
+        en: "I count everything. It's calming. Mostly."
+        cs: "Počítám všechno. Uklidňuje to. Většinou."
+      dry:
+        en: "A nightmare with a meter. Exactly."
+        cs: "Noční můra s parkovacím automatem. Přesně tak."
+  - npc:
+      en: "This is my building. Glass, steel, a lift that thinks. Two minutes early. The wind helped, I suppose."
+      cs: "Tohle je moje budova. Sklo, ocel, výtah, který přemýšlí. Dvě minuty náskok. Vítr asi pomohl."
+    replies:
+      flirt:
+        en: "Two minutes. Enough for a quick hello."
+        cs: "Dvě minuty. Dost na krátké ahoj."
+      joke:
+        en: "Spend them on a warm coffee."
+        cs: "Utrať je za teplé kafe."
+      dry:
+        en: "Good luck with the review."
+        cs: "Hodně štěstí na revizi."
+    reactions:
+      flirt:
+        en: "A quick hello is thirty seconds. You have ninety left. Use them well."
+        cs: "Krátké ahoj je třicet vteřin. Zbývá ti devadesát. Využij je dobře."
+      joke:
+        en: "Two minutes is not enough for warm coffee in Berlin."
+        cs: "Dvě minuty na teplé kafe v Berlíně nestačí."
+      dry:
+        en: "Thanks. I'll need it. And a heater."
+        cs: "Díky. Budu ho potřebovat. A topení."
+  - npc:
+      en: "Right. In I go. If you see a woman walking fast tomorrow at eight, that's me. Wave. Don't stop me."
+      cs: "Tak. Jdu dovnitř. Jestli zítra v osm uvidíš rychle jdoucí ženskou, to jsem já. Zamávej. Nezastavuj mě."
+    replies:
+      flirt:
+        en: "I'll wave. And maybe walk along."
+        cs: "Zamávám. A možná se přidám."
+      joke:
+        en: "I'll bring warm coffee as a toll."
+        cs: "Přinesu teplé kafe jako mýtné."
+      dry:
+        en: "Got it. Wave, don't stop."
+        cs: "Rozumím. Zamávat, nezastavovat."
+    reactions:
+      flirt:
+        en: "Walk along at my speed and we'll talk. Bye."
+        cs: "Přidej se v mém tempu a promluvíme si. Ahoj."
+      joke:
+        en: "A toll I'd pay. Bye."
+        cs: "Takové mýtné bych zaplatila. Ahoj."
+      dry:
+        en: "Exactly. Clear instructions. Bye."
+        cs: "Přesně tak. Jasné instrukce. Ahoj."

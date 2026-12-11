@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules shelters from a sudden summer thunderstorm in a crowded little bar on a lane in Trastevere, drying his guitar case with paper napkins. Nobody drives after drinking.
+id: jules_bar_rom1
+character: jules
+context: bar
+city: rome
+beats:
+  - npc:
+      en: "Hey! Get in, quick, before the sky falls on you too. Five minutes ago it was sunny. Rome in summer: forty degrees, then a waterfall."
+      cs: "Ahoj! Rychle dovnitř, než nebe spadne i na tebe. Před pěti minutami svítilo slunce. Řím v létě: čtyřicet stupňů, a pak vodopád."
+    replies:
+      flirt:
+        en: "Good thing I ran into you, then."
+        cs: "Ještě že tu jsi zrovna ty."
+      joke:
+        en: "Free shower. Rome takes care of tourists."
+        cs: "Sprcha zdarma. Řím se o turisty stará."
+      dry:
+        en: "Thanks. How's the guitar?"
+        cs: "Díky. Jak je na tom kytara?"
+    reactions:
+      flirt:
+        en: "Ran in, more like. Soaked. It's a good look on you."
+        cs: "Spíš vběhl. Promočený. Sluší ti to."
+      joke:
+        en: "With extra thunder. Very generous city."
+        cs: "S hromy navíc. Velmi štědré město."
+      dry:
+        en: "Dry inside. The case took the hit. It's tougher than me."
+        cs: "Uvnitř suchá. Pouzdro to schytalo. Je odolnější než já."
+  - npc:
+      en: "I was playing on the corner. Twenty people listening. Then the first drop, and they all vanished into the bars. My audience is in here now. Drinking."
+      cs: "Hrál jsem na rohu uličky. Dvacet lidí poslouchalo. Pak první kapka a všichni zmizeli po barech. Moje publikum je teď tady. Pije."
+    replies:
+      flirt:
+        en: "Play for me, then. Audience of one."
+        cs: "Tak hraj pro mě. Publikum o jednom člověku."
+      joke:
+        en: "Pass the hat round the bar. They owe you."
+        cs: "Pošli klobouk kolem baru. Dluží ti to."
+      dry:
+        en: "It'll stop soon. Summer storms are short."
+        cs: "Brzy to přestane. Letní bouřky jsou krátké."
+    reactions:
+      flirt:
+        en: "One is the best audience. You can see their face. Let me tune."
+        cs: "Jeden je nejlepší publikum. Vidíš mu do tváře. Nech mě naladit."
+      joke:
+        en: "Ha! I'd get three olives and a bottle cap."
+        cs: "Cha! Dostal bych tři olivy a víčko od piva."
+      dry:
+        en: "Twenty minutes, the barman says. He's never wrong about rain."
+        cs: "Dvacet minut, říká barman. V dešti se nikdy nemýlí."
+  - npc:
+      en: "The barman gave me a beer and a plate of olives for free. 'For the music,' he said. I didn't play here yet. That's trust."
+      cs: "Barman mi dal pivo a talířek oliv zadarmo. „Za muziku,“ řekl. Ještě jsem tu nehrál. To je důvěra."
+    replies:
+      flirt:
+        en: "He has good taste. In musicians."
+        cs: "Má dobrý vkus. Na muzikanty."
+      joke:
+        en: "Better play now, or he'll want the olives back."
+        cs: "Radši hraj hned, než bude chtít olivy zpátky."
+      dry:
+        en: "Nice of him. Share the olives?"
+        cs: "Hezké od něj. Podělíš se o olivy?"
+    reactions:
+      flirt:
+        en: "In musicians, and in company, apparently. Have an olive."
+        cs: "Na muzikanty a zjevně i na společnost. Vezmi si olivu."
+      joke:
+        en: "He'd have to fight me. I'm faster with olives than with chords."
+        cs: "Musel by se se mnou poprat. S olivami jsem rychlejší než s akordy."
+      dry:
+        en: "Half each. Musicians always share food. It's the law."
+        cs: "Půl na půl. Muzikanti se o jídlo vždycky dělí. To je zákon."
+  - npc:
+      en: "Listen to the rain on the vine roof outside. And the cobbles turning into a little river. That's a rhythm. I'm stealing it for a song."
+      cs: "Poslouchej ten déšť na loubí venku. A jak se z kostek dělá potůček. To je rytmus. Ukradnu ho do písničky."
+    replies:
+      flirt:
+        en: "Put me in the song too."
+        cs: "Dej do té písničky i mě."
+      joke:
+        en: "Will the rain get royalties?"
+        cs: "Dostane déšť autorské honoráře?"
+      dry:
+        en: "It does sound good. Go on."
+        cs: "Opravdu to zní dobře. Pokračuj."
+    reactions:
+      flirt:
+        en: "Verse two: someone soaked walks in and smiles. Done. You're in."
+        cs: "Druhá sloka: vejde někdo promočený a usměje se. Hotovo. Jsi tam."
+      joke:
+        en: "The rain gets the same as me. Nothing, and an olive."
+        cs: "Déšť dostane totéž co já. Nic a olivu."
+      dry:
+        en: "Tap the beat on the table. One, two, drip. Like that."
+        cs: "Ťukej rytmus na stůl. Raz, dva, kap. Takhle."
+  - npc:
+      en: "It stopped. See? The whole lane is steaming. Everyone's coming back out. I'm going back to my corner. Walk me there?"
+      cs: "Přestalo. Vidíš? Celá ulička se kouří. Všichni zase vycházejí ven. Jdu zpátky na svůj roh. Doprovodíš mě?"
+    replies:
+      flirt:
+        en: "Anywhere you're playing."
+        cs: "Kamkoli, kde hraješ."
+      joke:
+        en: "Only if I can hold the hat."
+        cs: "Jen když budu držet klobouk."
+      dry:
+        en: "Sure. It's on my way."
+        cs: "Jasně. Mám to po cestě."
+    reactions:
+      flirt:
+        en: "Then stand in the front row. It's a small corner, the front row is you."
+        cs: "Tak stůj v první řadě. Je to malý roh, první řada jsi ty."
+      joke:
+        en: "Hold it upside down. Then nobody can see it's empty. Come on."
+        cs: "Drž ho dnem vzhůru. Pak nikdo neuvidí, že je prázdný. Pojď."
+      dry:
+        en: "Good. Mind the puddles. They're deeper than they look."
+        cs: "Dobře. Pozor na louže. Jsou hlubší, než vypadají."

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana at the counter of a small bakery in Monti, ordering pizza bianca by weight for a morning meeting.
+id: dana_shop_rom1
+character: dana
+context: shop
+city: rome
+beats:
+  - npc:
+      en: "Two metres of pizza bianca, please. Cut in squares. Sorry, I'm in your way. This bakery is the size of my office and I'm ordering for a whole meeting."
+      cs: "Dva metry pizzy bianca, prosím. Nakrájet na čtverce. Promiň, překážím. Tahle pekárna je velká jako moje kancelář a já objednávám pro celou poradu."
+    replies:
+      flirt:
+        en: "I don't mind waiting behind you."
+        cs: "Čekat za tebou mi nevadí."
+      joke:
+        en: "Two metres? Is it a long table?"
+        cs: "Dva metry? To je tak dlouhý stůl?"
+      dry:
+        en: "Take your time. I just want one slice."
+        cs: "V klidu. Já chci jen jeden kousek."
+    reactions:
+      flirt:
+        en: "You'll mind in three minutes. They cut slowly here. On purpose."
+        cs: "Za tři minuty ti to vadit bude. Krájí tu pomalu. Schválně."
+      joke:
+        en: "Twelve people. The pizza is the only reason they come."
+        cs: "Dvanáct lidí. Pizza je jediný důvod, proč přijdou."
+      dry:
+        en: "One slice. That's a refreshing scope."
+        cs: "Jeden kousek. To je osvěžující rozsah."
+  - npc:
+      en: "It's just dough, olive oil and salt. No tomato, no cheese. People ask where the pizza is. I explain every quarter to someone new."
+      cs: "Je to jen těsto, olivový olej a sůl. Žádná rajčata, žádný sýr. Lidi se ptají, kde je ta pizza. Každé čtvrtletí to vysvětluju někomu novému."
+    replies:
+      flirt:
+        en: "I'd happily sit through that briefing."
+        cs: "Tuhle prezentaci si poslechnu kdykoli."
+      joke:
+        en: "So it's pizza without the pizza. Minimalist."
+        cs: "Takže pizza bez pizzy. Minimalismus."
+      dry:
+        en: "Good to know. That was my next question."
+        cs: "Dobré vědět. To byla moje další otázka."
+    reactions:
+      flirt:
+        en: "It's a one-slide briefing. You'd be bored at slide one."
+        cs: "Ta prezentace má jeden slajd. Nudil by ses už u prvního."
+      joke:
+        en: "Minimalist and still the best thing in Monti. Like a good report."
+        cs: "Minimalismus, a pořád nejlepší věc v Monti. Jako dobrá zpráva."
+      dry:
+        en: "Everyone asks. Now you don't have to."
+        cs: "Ptá se každý. Teď už nemusíš."
+  - npc:
+      en: "The baker is weighing it on a scale from another century and arguing about football with the man behind you. Nobody's in a hurry here except me."
+      cs: "Pekař to váží na váze z minulého století a hádá se o fotbale s pánem za tebou. Nikdo tu nespěchá, kromě mě."
+    replies:
+      flirt:
+        en: "You're allowed to slow down. For a minute."
+        cs: "Smíš na chvíli zpomalit. Na minutu."
+      joke:
+        en: "Should I pick a team to speed things up?"
+        cs: "Mám si vybrat tým, aby to šlo rychleji?"
+      dry:
+        en: "Mornings are slow in Rome."
+        cs: "Rána jsou v Římě pomalá."
+    reactions:
+      flirt:
+        en: "One minute. I'm setting a timer."
+        cs: "Jednu minutu. Nastavuju si časovač."
+      joke:
+        en: "Don't. Then we'll be here till lunch."
+        cs: "Nedělej to. To tu budeme do oběda."
+      dry:
+        en: "Slower than my emails. Better smell, though."
+        cs: "Pomalejší než moje e-maily. Zato líp voní."
+  - npc:
+      en: "Two paper parcels, still warm, oil already coming through. I have to carry these down the hill before they turn transparent."
+      cs: "Dva papírové balíky, ještě teplé, olej už prosakuje. Musím je snést z kopce, než zprůhlední."
+    replies:
+      flirt:
+        en: "Let me carry one. I'm good with warm things."
+        cs: "Dej mi jeden. S teplými věcmi to umím."
+      joke:
+        en: "Transparent pizza. Very honest pizza."
+        cs: "Průhledná pizza. Velmi upřímná pizza."
+      dry:
+        en: "Hold them flat. The oil will stay put."
+        cs: "Drž je naplocho. Olej zůstane na místě."
+    reactions:
+      flirt:
+        en: "Smooth. You can carry one to the corner. No further."
+        cs: "Hladce řečeno. Jeden můžeš donést na roh. Ne dál."
+      joke:
+        en: "Honesty is fine. Grease on my blazer isn't."
+        cs: "Upřímnost je fajn. Mastnota na saku ne."
+      dry:
+        en: "Flat. Yes. First useful advice today."
+        cs: "Naplocho. Ano. První užitečná rada dneška."
+  - npc:
+      en: "Your turn. Ask for the edge piece, it's the crispiest. Meeting in eleven minutes. Bye."
+      cs: "Jsi na řadě. Řekni si o kousek z okraje, je nejkřupavější. Porada za jedenáct minut. Ahoj."
+    replies:
+      flirt:
+        en: "Save me a square after the meeting."
+        cs: "Po poradě mi schovej jeden čtverec."
+      joke:
+        en: "Good luck. Twelve people, two metres, zero crumbs."
+        cs: "Hodně štěstí. Dvanáct lidí, dva metry, nula drobků."
+      dry:
+        en: "Edge piece. Noted. Good meeting."
+        cs: "Kousek z okraje. Zapsáno. Ať se porada vydaří."
+    reactions:
+      flirt:
+        en: "There won't be any left. There never is. Bye."
+        cs: "Nic nezbude. Nikdy nezbude. Ahoj."
+      joke:
+        en: "Zero crumbs is unrealistic. I'll take fewer. Bye."
+        cs: "Nula drobků je nereálné. Spokojím se s méně. Ahoj."
+      dry:
+        en: "It will. It's short. Bye."
+        cs: "Vydaří. Je krátká. Ahoj."

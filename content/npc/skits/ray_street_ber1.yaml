@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray by the World Time Clock on Alexanderplatz on a windy autumn afternoon, eating a currywurst while his ivory taxi waits at the rank.
+id: ray_street_ber1
+character: ray
+context: street
+city: berlin
+beats:
+  - npc:
+      en: "Hello there. Meeting someone under the clock? Everyone in Berlin meets under the clock. Half of them are late."
+      cs: "Ahoj. Čekáš tu na někoho pod hodinami? Všichni v Berlíně se scházejí pod hodinami. Půlka z nich má zpoždění."
+    replies:
+      flirt:
+        en: "I think the right person is right here."
+        cs: "Myslím, že správná osoba stojí přímo tady."
+      joke:
+        en: "I'm here for the clock. It's always on time."
+        cs: "Jsem tu kvůli hodinám. Ty vždycky přijdou včas."
+      dry:
+        en: "Just passing through. Windy day."
+        cs: "Jen procházím. Větrný den."
+    reactions:
+      flirt:
+        en: "Ha. Smooth. That's the wind talking."
+        cs: "Cha. Uhlazené. To mluví ten vítr."
+      joke:
+        en: "It's showing the time in twenty cities. It can't be late anywhere."
+        cs: "Ukazuje čas ve dvaceti městech. Nikde nemůže mít zpoždění."
+      dry:
+        en: "Alexanderplatz is always windy. The wind lives here. Pays no rent."
+        cs: "Na Alexanderplatzu je vždycky větrno. Vítr tu bydlí. Neplatí nájem."
+  - npc:
+      en: "Currywurst? Every Thursday, here. Sauce, curry powder, a little wooden fork. The fork matters. Never trust a metal fork with currywurst."
+      cs: "Currywurst? Každý čtvrtek si tu jeden dám. Omáčka, kari koření, malá dřevěná vidlička. Vidlička je to důležité. Kovové vidličce u currywurstu nikdy nevěř."
+    replies:
+      flirt:
+        en: "I trust you. Fork or no fork."
+        cs: "Tobě věřím. S vidličkou i bez."
+      joke:
+        en: "What did the metal fork do to you?"
+        cs: "Co ti ta kovová vidlička udělala?"
+      dry:
+        en: "Thursday tradition. Nice."
+        cs: "Čtvrteční tradice. Pěkné."
+    reactions:
+      flirt:
+        en: "Careful. Taxi drivers know all the routes. Including to the heart."
+        cs: "Opatrně. Taxikáři znají všechny trasy. I k srdci."
+      joke:
+        en: "It's a long story. It involves a tablecloth and a fancy restaurant in 1994."
+        cs: "Dlouhý příběh. Je v něm ubrus a luxusní restaurace v devadesátém čtvrtém."
+      dry:
+        en: "Thirty years of Thursdays. That's a lot of sauce."
+        cs: "Třicet let čtvrtků. To je hodně omáčky."
+  - npc:
+      en: "That clock shows the time all over the world. I think: somewhere it's night, somewhere someone's waking up. And I'm here, with sauce."
+      cs: "Ty hodiny ukazují čas po celém světě. Říkám si: někde je noc, někde se někdo probouzí. A já jsem tady, s omáčkou."
+    replies:
+      flirt:
+        en: "Here is a good place to be. With you."
+        cs: "Tady je to dobré místo. S tebou."
+      joke:
+        en: "Somewhere it's currywurst time, too. Probably here."
+        cs: "Někde je taky čas na currywurst. Asi tady."
+      dry:
+        en: "That's a nice way to see it."
+        cs: "To je hezký pohled na věc."
+    reactions:
+      flirt:
+        en: "With me and the wind. Don't forget the wind."
+        cs: "Se mnou a s větrem. Na vítr nezapomeň."
+      joke:
+        en: "It's always currywurst time here. That's the secret of the clock."
+        cs: "Tady je vždycky čas na currywurst. To je tajemství těch hodin."
+      dry:
+        en: "A taxi driver's philosophy. You sit a lot, you think a lot."
+        cs: "Taxikářská filozofie. Hodně sedíš, hodně přemýšlíš."
+  - npc:
+      en: "When the sun hits the TV tower's sphere, you get a cross of light. Berliners have a joke about it. Ask anyone. They'll pretend not to know it."
+      cs: "Když slunce dopadne na kouli věže, objeví se světelný kříž. Berlíňani o tom mají vtip. Zeptej se kohokoli. Budou dělat, že ho neznají."
+    replies:
+      flirt:
+        en: "Tell me the joke. Just for me."
+        cs: "Řekni mi ten vtip. Jen pro mě."
+      joke:
+        en: "I'll ask the tower. It must know."
+        cs: "Zeptám se věže. Ta to musí vědět."
+      dry:
+        en: "I see it. The light on the sphere."
+        cs: "Vidím to. To světlo na kouli."
+    reactions:
+      flirt:
+        en: "Some jokes are only for passengers. Book a ride."
+        cs: "Některé vtipy jsou jen pro pasažéry. Objednej si jízdu."
+      joke:
+        en: "The tower knows. It just never talks. Very Berlin."
+        cs: "Věž to ví. Jen nikdy nemluví. Velmi berlínské."
+      dry:
+        en: "Beautiful, isn't it? Even on a grey day."
+        cs: "Krásné, ne? I za šedého dne."
+  - npc:
+      en: "Right. My break's over. Taxi's waiting, the meter's sulking. If you ever need a ride, look for the ivory one with the dent. That's me."
+      cs: "Tak. Pauza skončila. Taxík čeká, taxametr trucuje. Až bude potřeba svézt, hledej ten slonovinový s důlkem. To jsem já."
+    replies:
+      flirt:
+        en: "I'll look for you. Dent and all."
+        cs: "Budu tě hledat. I s důlkem."
+      joke:
+        en: "I'll recognise you by the sauce on your sleeve."
+        cs: "Poznám tě podle omáčky na rukávu."
+      dry:
+        en: "Thanks, Ray. Safe driving."
+        cs: "Díky, Rayi. Šťastnou cestu."
+    reactions:
+      flirt:
+        en: "The dent is on the car. Not on me. Mostly. Bye."
+        cs: "Důlek má auto. Já ne. Většinou. Ahoj."
+      joke:
+        en: "That's my trademark. Every Thursday. Bye."
+        cs: "To je moje poznávací znamení. Každý čtvrtek. Ahoj."
+      dry:
+        en: "Safe, always. Slow, sometimes. Bye."
+        cs: "Bezpečně vždycky. Pomalu občas. Ahoj."

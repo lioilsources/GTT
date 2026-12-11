@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana right after she beat the player at bowling in an alley near Ostkreuz, between two meetings, still in her blazer.
+id: dana_minigame_lose_ber1
+character: dana
+context: minigame_lose
+city: berlin
+beats:
+  - npc:
+      en: "Strike, spare, strike. Bowling near Ostkreuz at lunchtime. I had forty minutes between calls. I used thirty-five."
+      cs: "Strike, spare, strike. Bowling u Ostkreuzu v poledne. Mezi hovory jsem měla čtyřicet minut. Využila jsem třicet pět."
+    replies:
+      flirt:
+        en: "You bowl like you run meetings. Straight down the middle."
+        cs: "Házíš, jako vedeš porady. Přímo středem."
+      joke:
+        en: "My ball has a curve. It's a feature."
+        cs: "Moje koule zatáčí. To je funkce."
+      dry:
+        en: "Good game. Your aim is scary."
+        cs: "Dobrá hra. Míříš až děsivě."
+    reactions:
+      flirt:
+        en: "Straight down the middle. I'll put that in my next review."
+        cs: "Přímo středem. Dám si to do příštího hodnocení."
+      joke:
+        en: "Features are planned. That was a bug."
+        cs: "Funkce se plánují. Tohle byla chyba."
+      dry:
+        en: "Scary is efficient. Efficient is good."
+        cs: "Děsivé je efektivní. Efektivní je dobré."
+  - npc:
+      en: "I bowled in a league in my twenties. Tuesday nights. Then came the career. Now the league is my calendar."
+      cs: "Ve dvaceti jsem hrála ligu. V úterý večer. Pak přišla kariéra. Teď je moje liga kalendář."
+    replies:
+      flirt:
+        en: "I want to watch you play on a Tuesday."
+        cs: "Na tvoje úterní zápasy se chci dívat."
+      joke:
+        en: "Who wins in the calendar league?"
+        cs: "Kdo vyhrává v kalendářové lize?"
+      dry:
+        en: "You've still got the throw."
+        cs: "Hod ti pořád zůstal."
+    reactions:
+      flirt:
+        en: "Wanting is easy. Tuesdays are for budgets now."
+        cs: "Chtít je snadné. Úterky teď patří rozpočtům."
+      joke:
+        en: "Nobody. Everyone loses an hour a week."
+        cs: "Nikdo. Každý týdně ztratí hodinu."
+      dry:
+        en: "The throw stays. The free evenings left."
+        cs: "Hod zůstal. Volné večery odešly."
+  - npc:
+      en: "The shoes here are a crime. I wear a size thirty-eight and they gave me a thirty-nine. I won in borrowed shoes."
+      cs: "Zdejší boty jsou zločin. Nosím osmatřicítky a dali mi devětatřicítky. Vyhrála jsem v půjčených botách."
+    replies:
+      flirt:
+        en: "In any shoes. Impressive."
+        cs: "V jakýchkoli botách. Působivé."
+      joke:
+        en: "Imagine what you'd do in your own."
+        cs: "Představ si, co bys dokázala ve vlastních."
+      dry:
+        en: "Rental shoes are always a size off."
+        cs: "Půjčené boty jsou vždycky o číslo vedle."
+    reactions:
+      flirt:
+        en: "Impressive is my default. It's tiring."
+        cs: "Působivá jsem automaticky. Je to únavné."
+      joke:
+        en: "I'd win the league. Then I'd have to go on Tuesdays. No."
+        cs: "Vyhrála bych ligu. Pak bych musela chodit v úterý. Ne."
+      dry:
+        en: "Always. It's a law of nature. Like delayed S-Bahns."
+        cs: "Vždycky. Přírodní zákon. Jako zpožděný S-Bahn."
+  - npc:
+      en: "Here's the deal. Loser buys the currywurst on Warschauer Straße. I don't have time to eat it sitting down."
+      cs: "Dohoda. Poražený platí currywurst na Warschauer Straße. Nemám čas jíst ji vsedě."
+    replies:
+      flirt:
+        en: "Deal. Standing next to you is fine by me."
+        cs: "Platí. Stát vedle tebe mi nevadí."
+      joke:
+        en: "With or without curry powder on top?"
+        cs: "S kari kořením navrch, nebo bez?"
+      dry:
+        en: "Fair. I'll pay."
+        cs: "Fér. Zaplatím."
+    reactions:
+      flirt:
+        en: "Standing is efficient. And the company is acceptable."
+        cs: "Vestoje je to efektivní. A společnost je přijatelná."
+      joke:
+        en: "With. Always with. I'm not an animal."
+        cs: "S kořením. Vždycky s kořením. Nejsem barbar."
+      dry:
+        en: "Good. And quick. My next call starts in nineteen minutes."
+        cs: "Dobře. A rychle. Další hovor mi začíná za devatenáct minut."
+  - npc:
+      en: "Done. That was the best lunch break this month. Don't tell anyone I said that. Rematch when I find a gap."
+      cs: "Hotovo. Nejlepší polední pauza tohohle měsíce. Nikomu neříkej, že jsem to řekla. Odveta, až najdu mezeru."
+    replies:
+      flirt:
+        en: "I'll keep your secret. And a free evening."
+        cs: "Tvoje tajemství si nechám. A jeden volný večer taky."
+      joke:
+        en: "Gaps happen. Usually after delays."
+        cs: "Mezery se dějí. Obvykle po zpožděních."
+      dry:
+        en: "Rematch. I'll practise."
+        cs: "Odveta. Budu trénovat."
+    reactions:
+      flirt:
+        en: "A free evening. That's a dangerous offer. I'll check."
+        cs: "Volný večer. To je nebezpečná nabídka. Prověřím to."
+      joke:
+        en: "Then pray for delays. First time I'd welcome one."
+        cs: "Tak se modli za zpoždění. Poprvé bych nějaké uvítala."
+      dry:
+        en: "Practise. It won't help. Bye."
+        cs: "Trénuj. Nepomůže to. Ahoj."

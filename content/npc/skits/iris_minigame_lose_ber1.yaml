@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris has just beaten the player at draughts on a bench in Monbijoupark, autumn leaves on the board and a bag of roasted chestnuts between them.
+id: iris_minigame_lose_ber1
+character: iris
+context: minigame_lose
+city: berlin
+beats:
+  - npc:
+      en: "That's the last piece. Draughts in Monbijoupark, autumn leaves on the board, and I win. A good afternoon."
+      cs: "Poslední kámen. Dáma v Monbijouparku, podzimní listí na desce a já vyhrávám. Dobré odpoledne."
+    replies:
+      flirt:
+        en: "A good afternoon because of the company."
+        cs: "Dobré odpoledne díky společnosti."
+      joke:
+        en: "The leaves covered my best piece. Unfair."
+        cs: "Listí mi zakrylo nejlepší kámen. Nefér."
+      dry:
+        en: "Well played. Clean finish."
+        cs: "Dobře zahrané. Čistý konec."
+    reactions:
+      flirt:
+        en: "The company was fine. The draughts were better."
+        cs: "Společnost byla fajn. Dáma byla lepší."
+      joke:
+        en: "The leaves were neutral. I checked under each one."
+        cs: "Listí bylo neutrální. Pod každým jsem se podívala."
+      dry:
+        en: "Thank you. I read a book of endgames last winter."
+        cs: "Díky. Loni v zimě jsem přečetla knížku o koncovkách."
+  - npc:
+      en: "You opened well. Then came greed on the left. It's like a novel. The first chapter promises, the middle wanders."
+      cs: "Začátek dobrý. Pak přišla chamtivost vlevo. Je to jako román. První kapitola slibuje, prostředek bloudí."
+    replies:
+      flirt:
+        en: "Then let's write a better middle. Together."
+        cs: "Tak napišme lepší prostředek. Společně."
+      joke:
+        en: "Your middles must be short, then."
+        cs: "Tvoje prostředky pak musí být krátké."
+      dry:
+        en: "Fair. Too fast."
+        cs: "Fér. Moc rychle."
+    reactions:
+      flirt:
+        en: "Co-authors. Dangerous. Someone always wants the last word."
+        cs: "Spoluautoři. Nebezpečné. Někdo vždycky chce poslední slovo."
+      joke:
+        en: "My middles are long and slow. Like this park on a Sunday."
+        cs: "Moje prostředky jsou dlouhé a pomalé. Jako tenhle park v neděli."
+      dry:
+        en: "Everyone rushes against me. I look so harmless."
+        cs: "Proti mně spěchá každý. Vypadám tak neškodně."
+  - npc:
+      en: "Chestnut? They're from the stand by the bridge. Half are burnt. That's how you know they're real."
+      cs: "Kaštan? Jsou ze stánku u mostu. Půlka je spálená. Tak se pozná, že jsou opravdové."
+    replies:
+      flirt:
+        en: "Only if you peel one for me."
+        cs: "Jen když mi jeden oloupeš."
+      joke:
+        en: "I'll take a burnt one. For authenticity."
+        cs: "Vezmu si spálený. Kvůli autentičnosti."
+      dry:
+        en: "Thanks. Still warm."
+        cs: "Díky. Ještě teplé."
+    reactions:
+      flirt:
+        en: "Peeling is your job. I just beat you."
+        cs: "Loupání je tvoje práce. Právě jsem tě porazila."
+      joke:
+        en: "That one's mostly charcoal. Very authentic."
+        cs: "Ten je skoro celý uhel. Velmi autentický."
+      dry:
+        en: "Warm hands, cold bench. A perfect balance."
+        cs: "Teplé ruce, studená lavička. Dokonalá rovnováha."
+  - npc:
+      en: "The museum on the island across the water closes soon. I like to watch the dome go dark from here. It's my little ritual."
+      cs: "Muzeum na ostrově naproti brzo zavírá. Ráda se odsud dívám, jak kopule potemní. Je to můj malý rituál."
+    replies:
+      flirt:
+        en: "Can I share the ritual today?"
+        cs: "Můžu se dneska k rituálu přidat?"
+      joke:
+        en: "Does the dome know it has a fan?"
+        cs: "Ví ta kopule, že má fanynku?"
+      dry:
+        en: "It's a beautiful building."
+        cs: "Krásná stavba."
+    reactions:
+      flirt:
+        en: "Today, yes. Quietly. Rituals don't like commentary."
+        cs: "Dneska ano. Potichu. Rituály nemají rády komentáře."
+      joke:
+        en: "It knows. It glows a little brighter when I come."
+        cs: "Ví to. Když přijdu, trochu víc svítí."
+      dry:
+        en: "It is. Especially in this light. Grey on grey on gold."
+        cs: "To je. Hlavně v tomhle světle. Šedá na šedé na zlaté."
+  - npc:
+      en: "There. Dark. Thank you for the game. Same bench next Sunday, if it isn't raining. Bring your own chestnuts."
+      cs: "Tak. Zhasla. Díky za hru. Stejná lavička příští neděli, jestli nebude pršet. Kaštany si přines vlastní."
+    replies:
+      flirt:
+        en: "I'll bring two bags. One is for you."
+        cs: "Přinesu dva pytlíky. Jeden pro tebe."
+      joke:
+        en: "I'll bring an umbrella. Just in case."
+        cs: "Přinesu deštník. Pro jistotu."
+      dry:
+        en: "Next Sunday. Deal."
+        cs: "Příští neděli. Platí."
+    reactions:
+      flirt:
+        en: "Two bags. Now you're playing a strategy. Bye."
+        cs: "Dva pytlíky. Teď hraješ strategii. Ahoj."
+      joke:
+        en: "Optimist. In Berlin, that's rare. Bye."
+        cs: "Optimismus. V Berlíně vzácnost. Ahoj."
+      dry:
+        en: "Deal. Just no greed on the left. Bye."
+        cs: "Platí. Jen žádná chamtivost vlevo. Ahoj."

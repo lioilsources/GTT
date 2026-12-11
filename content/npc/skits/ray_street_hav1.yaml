@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray leaning on his classic taxi at the rank by Parque Central with the bonnet open, waiting for the radiator to cool after a hot afternoon.
+id: ray_street_hav1
+character: ray
+context: street
+city: havana
+beats:
+  - npc:
+      en: "Afternoon. Don't worry, she's not broken. She's resting. Thirty-four degrees, she needs a break. Like me."
+      cs: "Dobré odpoledne. Neboj, není rozbitá. Odpočívá. Třicet čtyři stupňů, potřebuje pauzu. Jako já."
+    replies:
+      flirt:
+        en: "You both look good resting."
+        cs: "Oba vypadáte dobře, když odpočíváte."
+      joke:
+        en: "Should I fan her? I have a magazine."
+        cs: "Mám ji ovívat? Mám časopis."
+      dry:
+        en: "Is the radiator overheating?"
+        cs: "Přehřívá se chladič?"
+    reactions:
+      flirt:
+        en: "We look old resting. But thank you."
+        cs: "Když odpočíváme, vypadáme staře. Ale děkuju."
+      joke:
+        en: "Ha! She'd like that. She's spoiled."
+        cs: "Cha! To by se jí líbilo. Je rozmazlená."
+      dry:
+        en: "A little. Ten minutes, then we go again."
+        cs: "Trochu. Deset minut a jedeme dál."
+  - npc:
+      en: "Every afternoon at four, a rain shower. Ten minutes. Then sun again. You can set your watch by it. I did."
+      cs: "Každé odpoledne ve čtyři přeháňka. Deset minut. Pak zase slunce. Můžeš si podle toho řídit hodinky. Já to tak dělám."
+    replies:
+      flirt:
+        en: "Then I'll stay under your umbrella until four."
+        cs: "Tak zůstanu pod tvým deštníkem do čtyř."
+      joke:
+        en: "The rain is more punctual than the buses."
+        cs: "Déšť je přesnější než autobusy."
+      dry:
+        en: "Good to know. I'll find shelter."
+        cs: "Dobré vědět. Najdu si úkryt."
+    reactions:
+      flirt:
+        en: "I have no umbrella. I have a car roof. Old one."
+        cs: "Deštník nemám. Mám střechu auta. Starou."
+      joke:
+        en: "Everything is more punctual than the buses."
+        cs: "Všechno je přesnější než autobusy."
+      dry:
+        en: "The arcades across the street. Best roof in town."
+        cs: "Podloubí přes ulici. Nejlepší střecha ve městě."
+  - npc:
+      en: "Tourists ask me which year she is. I say: older than your grandmother, younger than my jokes. They always take a photo."
+      cs: "Turisti se ptají, z jakého je roku. Říkám: starší než tvoje babička, mladší než moje vtipy. Vždycky si ji vyfotí."
+    replies:
+      flirt:
+        en: "They should take a photo of the driver too."
+        cs: "Měli by si vyfotit i řidiče."
+      joke:
+        en: "Your jokes are vintage too, then."
+        cs: "Tak tvoje vtipy jsou taky veteráni."
+      dry:
+        en: "She's in great condition."
+        cs: "Je ve skvělém stavu."
+    reactions:
+      flirt:
+        en: "The driver is not photogenic. The car does the work."
+        cs: "Řidič není fotogenický. Práci odvede auto."
+      joke:
+        en: "Classic! Not vintage. Classic. There's a difference."
+        cs: "Klasika! Ne veterán. Klasika. To je rozdíl."
+      dry:
+        en: "Forty years of work. And a lot of wax."
+        cs: "Čtyřicet let práce. A spousta vosku."
+  - npc:
+      en: "Here it comes. Smell it? Rain on hot stone. Best smell in Havana. Better than coffee. Don't tell my wife."
+      cs: "Už jde. Cítíš to? Déšť na rozpáleném kameni. Nejlepší vůně v Havaně. Lepší než kafe. Neříkej to ženě."
+    replies:
+      flirt:
+        en: "Your secret is safe with me."
+        cs: "Tvoje tajemství je u mě v bezpečí."
+      joke:
+        en: "Is your wife a coffee person?"
+        cs: "Tvoje žena je kávový člověk?"
+      dry:
+        en: "It's a good smell. Fresh."
+        cs: "Je to dobrá vůně. Svěží."
+    reactions:
+      flirt:
+        en: "You know a lot of my secrets now. Dangerous."
+        cs: "Teď už znáš spoustu mých tajemství. Nebezpečné."
+      joke:
+        en: "Three cups before eight. I married a volcano."
+        cs: "Tři šálky před osmou. Oženil jsem se se sopkou."
+      dry:
+        en: "Fresh. And it cools my car for free."
+        cs: "Svěží. A chladí mi auto zdarma."
+  - npc:
+      en: "Sun's back. Radiator's cool. A customer is waving. Off we go, old girl. Take care, my friend."
+      cs: "Slunce je zpátky. Chladič vychladl. Zákazník mává. Jedeme, stará holka. Opatruj se, příteli."
+    replies:
+      flirt:
+        en: "Wave at me next time you pass."
+        cs: "Příště, až pojedeš kolem, zamávej mi."
+      joke:
+        en: "Tell her to drink some water."
+        cs: "Řekni jí, ať se napije."
+      dry:
+        en: "Take care. Drive safe."
+        cs: "Opatruj se. Jezdi bezpečně."
+    reactions:
+      flirt:
+        en: "I'll honk. She has a beautiful horn. Take care."
+        cs: "Zatroubím. Má krásný klakson. Opatruj se."
+      joke:
+        en: "She drinks only the best water. Expensive girl. Take care."
+        cs: "Pije jen tu nejlepší vodu. Drahá holka. Opatruj se."
+      dry:
+        en: "Always. Forty years, no scratches. Almost. Take care."
+        cs: "Vždycky. Čtyřicet let bez škrábnutí. Skoro. Opatruj se."

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo at a small bar on Oranienstraße on his night off, complaining about the coffee and ordering a Berliner Weisse. Nobody drives after drinking.
+id: theo_bar_ber1
+character: theo
+context: bar
+city: berlin
+beats:
+  - npc:
+      en: "Oh, hey. Sit, sit. Night off. I'm not allowed near an espresso machine until Tuesday. My doctor's orders. My doctor is my manager."
+      cs: "Ahoj. Sedni, sedni. Mám volno. K espresso kávovaru nesmím až do úterý. Na příkaz lékaře. Můj lékař je můj šéf."
+    replies:
+      flirt:
+        en: "Then let me order for you tonight."
+        cs: "Tak dneska večer objednávám za tebe."
+      joke:
+        en: "What happens if you touch one?"
+        cs: "Co se stane, když na nějaký sáhneš?"
+      dry:
+        en: "Night off. Good. You deserve it."
+        cs: "Volno. Dobře. Zasloužíš si ho."
+    reactions:
+      flirt:
+        en: "Dangerous. I'm very particular. But fine. Surprise me."
+        cs: "Nebezpečné. Jsem hodně vybíravý. Ale dobře. Překvap mě."
+      joke:
+        en: "I start descaling it. Then I start descaling the whole bar."
+        cs: "Začnu ho odvápňovat. Pak začnu odvápňovat celý bar."
+      dry:
+        en: "I know. I made three hundred flat whites this week. My wrists are vinyl now."
+        cs: "Já vím. Tenhle týden jsem udělal tři sta flat white. Mám zápěstí jako z vinylu."
+  - npc:
+      en: "The coffee here is terrible. Burnt, bitter, served in a glass. I love it. It's honest. It doesn't pretend to come from a single farm."
+      cs: "Káva je tu hrozná. Spálená, hořká, podávaná ve skle. Miluju ji. Je upřímná. Nepředstírá, že pochází z jediné farmy."
+    replies:
+      flirt:
+        en: "Honest suits you too."
+        cs: "Upřímnost ti sluší taky."
+      joke:
+        en: "Do you leave it a review? One star, full heart?"
+        cs: "Napíšeš jí recenzi? Jedna hvězda, celé srdce?"
+      dry:
+        en: "Not everything has to be perfect."
+        cs: "Ne všechno musí být dokonalé."
+    reactions:
+      flirt:
+        en: "Careful. I'm honest about latte art too. Brutal."
+        cs: "Opatrně. U latte artu jsem upřímný taky. Krutě."
+      joke:
+        en: "One star, full heart, and a sketch of the glass."
+        cs: "Jedna hvězda, celé srdce a skica té sklenice."
+      dry:
+        en: "Exactly. Sometimes you just want something hot and loud."
+        cs: "Přesně. Někdy chceš prostě něco horkého a hlasitého."
+  - npc:
+      en: "The record player in the corner only plays one side of one album. The barkeeper lost the other records in a flood. It's been six years."
+      cs: "Gramofon v rohu hraje jen jednu stranu jednoho alba. Barman přišel o ostatní desky při povodni. Už šest let."
+    replies:
+      flirt:
+        en: "I'd bring you a record. Any one you want."
+        cs: "Přinesu ti desku. Jakoukoli chceš."
+      joke:
+        en: "Six years of side A. Do you know it by heart?"
+        cs: "Šest let strany A. Umíš ji nazpaměť?"
+      dry:
+        en: "That's a shame. Flood damage is the worst."
+        cs: "To je škoda. Škody po povodni jsou nejhorší."
+    reactions:
+      flirt:
+        en: "Any one? That's dangerous. My list is two metres long."
+        cs: "Jakoukoli? To je nebezpečné. Můj seznam má dva metry."
+      joke:
+        en: "Every crackle. I could hum the scratches."
+        cs: "Každé lupnutí. Umím zabroukat i škrábance."
+      dry:
+        en: "It is. But this side is good. Probably the best side."
+        cs: "To jsou. Ale tahle strana je dobrá. Nejspíš ta nejlepší."
+  - npc:
+      en: "I ordered a Berliner Weisse. Red syrup. Don't judge. It's like a sour cherry soda for adults. I needed something with no foam art."
+      cs: "Objednal jsem si Berliner Weisse. S červeným sirupem. Nesuď mě. Je to jako višňová limonáda pro dospělé. Potřeboval jsem něco bez obrázku v pěně."
+    replies:
+      flirt:
+        en: "You look cute with a pink drink."
+        cs: "S růžovým pitím vypadáš roztomile."
+      joke:
+        en: "A barista drinking syrup. Scandal."
+        cs: "Barista pije sirup. Skandál."
+      dry:
+        en: "Fair. Something different."
+        cs: "Fér. Něco jiného."
+    reactions:
+      flirt:
+        en: "Cute? It's raspberry. And I'm off duty. Cute is allowed."
+        cs: "Roztomile? Je malinový. A mám volno. Roztomilost je povolená."
+      joke:
+        en: "Don't tell the specialty coffee community. They'll take my apron."
+        cs: "Neříkej to komunitě výběrové kávy. Vezmou mi zástěru."
+      dry:
+        en: "Different is the point of a night off."
+        cs: "Jiné je smyslem volného večera."
+  - npc:
+      en: "Okay, that's me. U-Bahn home, nobody drives after a Weisse. If you're ever near my café, I'll make you a cortado. Properly. Not burnt."
+      cs: "Tak, končím. U-Bahnem domů, po Weisse nikdo neřídí. Až budeš někdy u mé kavárny, udělám ti cortado. Pořádně. Ne spálené."
+    replies:
+      flirt:
+        en: "I'll come by. For you and the cortado."
+        cs: "Zastavím se. Kvůli tobě a kvůli cortadu."
+      joke:
+        en: "Make it burnt. I'm nostalgic now."
+        cs: "Udělej ho spálené. Teď mám nostalgii."
+      dry:
+        en: "Deal. Get home safe."
+        cs: "Platí. Dojeď domů v pořádku."
+    reactions:
+      flirt:
+        en: "For me first. Then the cortado. Good order. Bye."
+        cs: "Nejdřív kvůli mně. Pak cortado. Dobré pořadí. Ahoj."
+      joke:
+        en: "Never. I have principles. Mostly. Bye."
+        cs: "Nikdy. Mám zásady. Většinou. Ahoj."
+      dry:
+        en: "Will do. Thanks for the company. Bye."
+        cs: "Dojedu. Díky za společnost. Ahoj."

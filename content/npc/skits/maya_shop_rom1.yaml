@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya covering the counter of a friend's gelateria by the Pantheon for an afternoon, scooping gelato with more enthusiasm than skill.
+id: maya_shop_rom1
+character: maya
+context: shop
+city: rome
+beats:
+  - npc:
+      en: "Ciao! Welcome! I'm covering for my friend for an hour. I know where the cones are. Everything else is an adventure."
+      cs: "Ciao! Vítej! Zaskakuju tu za kamarádku na hodinu. Vím, kde jsou kornouty. Všechno ostatní je dobrodružství."
+    replies:
+      flirt:
+        en: "I'll take an adventure. And you can choose."
+        cs: "Beru dobrodružství. A vyber ty."
+      joke:
+        en: "Is that a flavour? 'Adventure'?"
+        cs: "To je příchuť? „Dobrodružství“?"
+      dry:
+        en: "Just a small cone, please."
+        cs: "Jen malý kornout, prosím."
+    reactions:
+      flirt:
+        en: "Me choosing? Dangerous. I choose by colour."
+        cs: "Já vybírat? Nebezpečné. Vybírám podle barvy."
+      joke:
+        en: "It should be. Pistachio, chili and regret."
+        cs: "Měla by být. Pistácie, chilli a lítost."
+      dry:
+        en: "Small cone. Two flavours. Easy. I think."
+        cs: "Malý kornout. Dvě příchutě. Jednoduché. Myslím."
+  - npc:
+      en: "Okay. The rule here is: the real pistachio is the ugly grey-green one, not the bright green. Bright green is lying. My friend told me twice."
+      cs: "Dobře. Pravidlo zní: pravá pistácie je ta ošklivá šedozelená, ne ta zářivě zelená. Zářivě zelená lže. Kamarádka mi to říkala dvakrát."
+    replies:
+      flirt:
+        en: "So the honest ones look plain. Unlike you."
+        cs: "Takže ty upřímné vypadají obyčejně. Na rozdíl od tebe."
+      joke:
+        en: "A gelato lie detector. Useful."
+        cs: "Detektor lži na zmrzlinu. Užitečné."
+      dry:
+        en: "Grey-green pistachio, then."
+        cs: "Tak šedozelenou pistácii."
+    reactions:
+      flirt:
+        en: "Smooth. I'm adding an extra scoop. Don't tell her."
+        cs: "Hladce řečeno. Přidávám kopeček navíc. Neříkej jí to."
+      joke:
+        en: "Works on gelato. Doesn't work on influencers. We're all bright green."
+        cs: "Na zmrzlinu funguje. Na influencery ne. My jsme všichni zářivě zelení."
+      dry:
+        en: "Grey-green. The ugly truth. Coming up."
+        cs: "Šedozelenou. Ošklivou pravdu. Hned to bude."
+  - npc:
+      en: "Second flavour? Stracciatella, lemon, or zabaione. Zabaione is egg and wine. Don't look at me like that, it's amazing."
+      cs: "Druhá příchuť? Stracciatella, citron, nebo zabaione. Zabaione je vejce a víno. Nedívej se tak na mě, je to úžasný."
+    replies:
+      flirt:
+        en: "Whatever you'd pick for yourself."
+        cs: "Cokoli, co by sis vybrala sama."
+      joke:
+        en: "Wine in gelato. Can I still drive?"
+        cs: "Víno ve zmrzlině. Můžu pak ještě řídit?"
+      dry:
+        en: "Lemon. It's hot."
+        cs: "Citron. Je horko."
+    reactions:
+      flirt:
+        en: "For myself? Zabaione. And now you know my secret. Don't post it."
+        cs: "Pro sebe? Zabaione. A teď znáš moje tajemství. Nepostuj to."
+      joke:
+        en: "It's cooked. Zero percent. But I like that you asked."
+        cs: "Je vařené. Nula procent. Ale líbí se mi, že se ptáš."
+      dry:
+        en: "Lemon. Smart. It cleans the pistachio off your tongue."
+        cs: "Citron. Chytré. Spláchne pistácii z jazyka."
+  - npc:
+      en: "Look out the door. The Pantheon is right there, two thousand years old, and people sit on the fountain eating cones from here. Best view any shop ever had."
+      cs: "Podívej ze dveří. Pantheon je hned tamhle, dva tisíce let starý, a lidi sedí na kašně a jedí kornouty odsud. Nejlepší výhled, jaký kdy měl nějaký obchod."
+    replies:
+      flirt:
+        en: "The view inside is better."
+        cs: "Výhled uvnitř je lepší."
+      joke:
+        en: "The Pantheon came for the gelato too. It just never left."
+        cs: "Pantheon sem taky přišel na zmrzlinu. Jen už neodešel."
+      dry:
+        en: "It's a good spot. Busy, though."
+        cs: "Je to dobré místo. Ale rušné."
+    reactions:
+      flirt:
+        en: "Stop, I'll drop the scoop. Okay, I dropped the scoop. New scoop."
+        cs: "Přestaň, upustím kopeček. Tak, upustila jsem kopeček. Nový kopeček."
+      joke:
+        en: "Relatable. I came for one hour. It's been two."
+        cs: "Chápu ho. Přišla jsem na hodinu. Jsou to dvě."
+      dry:
+        en: "Busy is good. Busy means my friend can pay me in gelato."
+        cs: "Rušné je dobré. Rušné znamená, že mi kamarádka zaplatí zmrzlinou."
+  - npc:
+      en: "Here. Grey-green pistachio, lemon, a little crooked. On the house, because I'm not sure how the till works. Ciao!"
+      cs: "Tady. Šedozelená pistácie, citron, trochu nakřivo. Na účet podniku, protože nevím, jak funguje pokladna. Ciao!"
+    replies:
+      flirt:
+        en: "I'll come back when you're on shift again."
+        cs: "Vrátím se, až tu zase budeš mít směnu."
+      joke:
+        en: "Crooked is authentic. Authentic does numbers."
+        cs: "Nakřivo je autentické. Autentické má čísla."
+      dry:
+        en: "Thanks. I'll pay next time."
+        cs: "Díky. Příště zaplatím."
+    reactions:
+      flirt:
+        en: "Then I'll have to ask my friend for more shifts. Worth it. Ciao!"
+        cs: "Tak budu muset kamarádku poprosit o víc směn. Stojí to za to. Ciao!"
+      joke:
+        en: "You've been studying me. I love it. Ciao!"
+        cs: "Ty mě studuješ. To se mi líbí. Ciao!"
+      dry:
+        en: "Next time the till and I will be friends. Maybe. Ciao!"
+        cs: "Příště už budu s pokladnou kamarádka. Možná. Ciao!"

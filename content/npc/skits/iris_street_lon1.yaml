@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris walking up Charing Cross Road in light drizzle with a bag of second-hand books, heading to the British Museum's reading benches.
+id: iris_street_lon1
+character: iris
+context: street
+city: london
+beats:
+  - npc:
+      en: "Oh, hi! Careful, my bag is very heavy. Four books from the shops on this road. I came in for one. That's how it always goes here."
+      cs: "Ahoj! Opatrně, taška je hrozně těžká. Čtyři knížky z obchodů na téhle ulici. Přišla jsem pro jednu. Tady to tak chodí vždycky."
+    replies:
+      flirt:
+        en: "Let me carry it. I like heavy reading."
+        cs: "Dej mi ji. Těžké čtení mi nevadí."
+      joke:
+        en: "Four books? Is it a library or a bag?"
+        cs: "Čtyři knížky? To je taška, nebo knihovna?"
+      dry:
+        en: "This street is full of bookshops."
+        cs: "Tahle ulice je plná knihkupectví."
+    reactions:
+      flirt:
+        en: "That's a very bookish line. I approve. You can carry it to the crossing."
+        cs: "To je hodně knižní hláška. Schvaluju. Můžeš ji donést k přechodu."
+      joke:
+        en: "A bag that wants to be a library. Ambitious bag."
+        cs: "Taška, která chce být knihovnou. Ambiciózní taška."
+      dry:
+        en: "Full, and getting emptier every year. So I buy four. It's a duty."
+        cs: "Plná, a každý rok trochu prázdnější. Tak kupuju čtyři. Je to povinnost."
+  - npc:
+      en: "One is a book of old London maps. In one of them this street is fields. Imagine. Cows where the bus stops are."
+      cs: "Jedna je kniha starých map Londýna. Na jedné z nich je tahle ulice ještě pole. Představ si to. Krávy tam, kde jsou zastávky."
+    replies:
+      flirt:
+        en: "I'd follow that map anywhere with you."
+        cs: "S tebou podle té mapy kamkoli."
+      joke:
+        en: "The cows would still beat the traffic."
+        cs: "Krávy by pořád byly rychlejší než provoz."
+      dry:
+        en: "How old are the maps?"
+        cs: "Jak staré ty mapy jsou?"
+    reactions:
+      flirt:
+        en: "Into a field with cows? Romantic, but muddy."
+        cs: "Do pole s kravami? Romantické, ale blátivé."
+      joke:
+        en: "They'd keep left. Cows are very polite."
+        cs: "Držely by se vlevo. Krávy jsou velmi zdvořilé."
+      dry:
+        en: "Some three hundred years. The paper smells like it. In a good way."
+        cs: "Některé tři sta let. Papír tak voní. V dobrém."
+  - npc:
+      en: "I'm going to the British Museum. Not for the mummies. There's a bench by the big glass roof where the light is perfect for reading. And it's free. And dry."
+      cs: "Jdu do British Museum. Ne kvůli mumiím. Pod velkou skleněnou střechou je lavička, kde je světlo na čtení dokonalé. A je to zdarma. A v suchu."
+    replies:
+      flirt:
+        en: "Save me a spot on that bench."
+        cs: "Nech mi kousek té lavičky."
+      joke:
+        en: "So you go to a museum to read your own books."
+        cs: "Takže chodíš do muzea číst vlastní knížky."
+      dry:
+        en: "Good place to wait out the rain."
+        cs: "Dobré místo, kde přečkat déšť."
+    reactions:
+      flirt:
+        en: "It's a long bench. You'll have to bring your own book."
+        cs: "Je to dlouhá lavička. Vlastní knížku si ale přines."
+      joke:
+        en: "Exactly. The museum doesn't mind. I've asked. Well, I haven't."
+        cs: "Přesně. Muzeu to nevadí. Ptala jsem se. No, neptala."
+      dry:
+        en: "The best place. Two million years of history and a bench."
+        cs: "Nejlepší. Dva miliony let historie a lavička."
+  - npc:
+      en: "Ah, the drizzle's getting heavier. My books! I always forget a plastic bag. A bookworm in London without a plastic bag. Ridiculous."
+      cs: "Ach, mrholení sílí. Moje knížky! Vždycky zapomenu igelitku. Knihomolka v Londýně bez igelitky. Směšné."
+    replies:
+      flirt:
+        en: "Take my jacket over them."
+        cs: "Přikryj je mou bundou."
+      joke:
+        en: "Teach them to swim. They're very clever books."
+        cs: "Nauč je plavat. Jsou to velmi chytré knížky."
+      dry:
+        en: "Walk under the shop awnings. It's dry there."
+        cs: "Jdi pod markýzami obchodů. Tam je sucho."
+    reactions:
+      flirt:
+        en: "Your jacket? Then you get wet. That's a bad trade. And very sweet."
+        cs: "Tvou bundou? Pak zmokneš ty. To je špatný obchod. A moc milý."
+      joke:
+        en: "Old maps can't swim. Historically, that's how a lot of them were lost."
+        cs: "Staré mapy plavat neumí. Historicky se tak spousta z nich ztratila."
+      dry:
+        en: "Awnings. Yes. Shop to shop. Like stepping stones."
+        cs: "Markýzy. Ano. Od obchodu k obchodu. Jako kameny přes potok."
+  - npc:
+      en: "Here's my turn. Up the side streets to the museum. Thank you for listening to me talk about maps. Most people run away at the cows. Bye!"
+      cs: "Tady odbočuju. Bočními uličkami k muzeu. Díky za vyslechnutí těch řečí o mapách. Většina lidí uteče u krav. Ahoj!"
+    replies:
+      flirt:
+        en: "I'd listen to you talk about anything."
+        cs: "Poslechnu si tě o čemkoli."
+      joke:
+        en: "The cows were the best part."
+        cs: "Krávy byly nejlepší část."
+      dry:
+        en: "It was interesting. Enjoy your books."
+        cs: "Bylo to zajímavé. Užij si knížky."
+    reactions:
+      flirt:
+        en: "Anything? I have a lot about paper. Careful what you wish for. Bye."
+        cs: "O čemkoli? O papíru toho mám hodně. Opatrně s přáním. Ahoj."
+      joke:
+        en: "They usually are. Bye!"
+        cs: "Obvykle jsou. Ahoj!"
+      dry:
+        en: "I will. All four. Maybe five. Bye."
+        cs: "Užiju. Všechny čtyři. Možná pět. Ahoj."
