@@ -188,6 +188,26 @@ elif mode == "photos":
                 f"composition, full bleed illustration, calm and uncluttered. Style: {P_STYLE}, {PAL}. "
                 f"{NOSIGN}, {NOCAR}.",
                 NEG + ", car, taxi, bus, vehicle")
+elif mode == "fix1":
+    # Review of b4 (2026-12-11, with clean_jobs.py): names on theatres, the gallery and the stadium, club
+    # crest, garbled shop signs, prams. Re-render with blank signage (seeds 2821-2822, 2833-2834).
+    CLEAN = ("full bleed illustration edge to edge with no border and no frame, no flags, no bunting, no banners, "
+             "blank facades without names or plaques, shopfronts and awnings plain with no lettering at all, no "
+             "marquee letters, no crest or emblem, no prams or strollers")
+    NEGF = (NEG + ", flag, flagpole, bunting, banner, plaque, name on the facade, signboard, shop sign, marquee, "
+            "lettering, crest, emblem, club badge, frame, border, pram, stroller")
+    for k in ("galerias_pacifico", "la_bombonera", "mercado_san_telmo", "museo_bellas_artes_ba",
+              "palacio_aguas_corrientes", "plaza_dorrego", "plaza_lavalle", "plaza_san_martin_ba",
+              "teatro_grand_splendid", "torre_monumental"):
+        for s in (2821, 2822):
+            job(f"postcards/buenosaires/{k}_s{s}", 1088, 1360, s,
+                f"illustrated travel postcard of {P[k]} in Buenos Aires in warm late afternoon sun, vertical "
+                f"composition, the landmark is the main subject. Style: {P_STYLE}, {PAL}. {CLEAN}. {NOSIGN}.", NEGF)
+    for k in ("photo_barolo_mayo", "photo_obelisco_nueve_de_julio", "photo_puente_dique"):
+        for s in (2833, 2834):
+            job(f"photos/buenosaires/{k}_s{s}", 1088, 1360, s,
+                f"illustrated scenic view of {PHOTO[k]} in Buenos Aires in warm late afternoon sun, vertical "
+                f"composition, calm and uncluttered. Style: {P_STYLE}, {PAL}. {CLEAN}. {NOSIGN}.", NEGF)
 elif mode == "souvenirs":
     for k, v in SOUV.items():
         for s in (2841, 2842):

@@ -21,6 +21,14 @@ def fill(a, x0, y0, x1, y1, sample=None):
     """Rectangle -> dominant colour of the surroundings; with `sample` [x, y] -> colour of that point,
     with "row" -> per row the colour left of the rectangle, ["row", x] -> per row the colour at column x,
     "vert" -> per column a blend from the pixel above to the pixel below."""
+    if isinstance(sample, list) and sample and sample[0] == "match":
+        # ["match", [sx, sy], [tx, ty], tol]: only pixels close to the colour at (sx, sy) take the colour at
+        # (tx, ty), e.g. bare skin -> the shirt (no hard rectangle on a portrait)
+        src = a[sample[1][1], sample[1][0]].astype(np.int32); dst = a[sample[2][1], sample[2][0]].copy()
+        r = a[y0:y1, x0:x1].astype(np.int32)
+        m = np.abs(r - src).sum(axis=2) <= sample[3]
+        a[y0:y1, x0:x1][m] = dst
+        return
     if sample == "vert":  # each column blends from the pixel above to the pixel below (sky gradient)
         top, bot = a[max(y0 - 2, 0), x0:x1].astype(np.float32), a[min(y1 + 1, a.shape[0] - 1), x0:x1].astype(np.float32)
         t = ((np.arange(y0, y1) - y0 + 0.5) / (y1 - y0))[:, None, None]
@@ -68,6 +76,9 @@ if os.path.isdir(src):
     for f in sorted(os.listdir(src)):
         if f.endswith(".png"):
             im = Image.open(os.path.join(src, f)).convert("RGBA")
+            c = CROP.get(f"npc/{CITY}/{f[:-4]}")
+            if c:  # cut away what the model would not leave out (bare midriff), keep the card size
+                im = im.crop(tuple(c)).resize(im.size, Image.LANCZOS)
             fx = FIX.get(f"npc/{CITY}/{f[:-4]}", [])
             if fx:  # flat repaint of RGB, alpha kept
                 a = np.asarray(im).copy(); rgb = a[..., :3].copy()
