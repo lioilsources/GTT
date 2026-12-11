@@ -19,6 +19,7 @@ není uvedeno jinak. Reprodukce: `tools/art/` (prompty, seedy, parametry workflo
 | `npc/rome/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2561–2566, jeden na postavu (`tools/art/make_npc_cities.py all rome`, oprava `fix-cities8` (rámeček u Julese)), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
 | `npc/buenosaires/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2861–2866 (`tools/art/make_npc_cities.py all buenosaires`, oprava `fix-cities8b`), alfa přes BiRefNet; bust Mayi oříznutý nad pasem (`_crop`), 256 barev; `<id>.png` = kopie `_neutral` |
 | `npc/jakarta/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2761–2766 (`tools/art/make_npc_cities.py all jakarta`), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
+| `npc/tehran/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2661–2666 (`tools/art/make_npc_cities.py all tehran`), současné oblečení, ženy s volným šátkem, alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
 | `postcards/nyc/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | várka 1, seed 201 (carnegie_hall 203, federal_hall a met_museum 202), styl A, ořez 1080×1350, 256 barev |
 | `postcards/prague/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | várka 1, seed 201, styl C, ořez 1080×1350, 256 barev |
 | `postcards/nyc/{guggenheim,msg}.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | oprava 2, seed 214 (guggenheim) a 211 (msg), styl A, `tools/art/make_fix2.py` |
@@ -134,3 +135,10 @@ s omezující licencí (Illustrious-XL).
 |---|---|---|---|---|
 | `postcards/jakarta/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8: várka s2711–2712, opravy s2721–2722 a s2723–2724 (`make_jakarta1.py fix1`, `fix2`: zákazy jen v negativním promptu, jinak je Qwen-Image kreslí), výběr a ploché přebarvení nápisu na muzeu (`tools/art/jakarta_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
 | `photos/jakarta/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2731–2736, výběr a ploché přebarvení praporu a cedulí, 1080×1350, 256 barev |
+
+## Teherán (styl N, perská dlaždice a tyrkys)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/tehran/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8: várka s2611–2612 (9 karet) a třetí oprava s2625–2626 (`make_tehran1.py fix3`: bez jména města a dlaždicových slov, zákazy jen v negativním promptu; `fix1` a `fix2` přinesly rámečky, perské písmo a vlajky), výběr, ořez rámečků, ploché přebarvení dvou nápisů (`tools/art/tehran_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+| `photos/tehran/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2631–2638, výběr, 1080×1350, 256 barev |
