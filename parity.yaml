@@ -1221,3 +1221,66 @@
   lead: web
   flutter: wip
   web: wip
+- id: F-180
+  name: La Habana in the clients (bundled pack, palette style I, city switching)
+  level: P2
+  spec: specs/cities.md@4
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-181
+  name: Paris in the clients (bundled pack, palette style J, city switching)
+  level: P2
+  spec: specs/cities.md@4
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-182
+  name: London in the clients (bundled pack, palette style K, left-hand traffic, city switching)
+  level: P2
+  spec: specs/cities.md@4
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-183
+  name: Berlin in the clients (bundled pack, palette style L, city switching)
+  level: P2
+  spec: specs/cities.md@4
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-184
+  name: Rome in the clients (bundled pack, palette style M, city switching)
+  level: P2
+  spec: specs/cities.md@4
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-185
+  name: Tehran in the clients (bundled pack, palette style N, city switching)
+  level: P2
+  spec: specs/cities.md@4
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-186
+  name: Jakarta in the clients (bundled pack, palette style O, left-hand traffic, city switching)
+  level: P2
+  spec: specs/cities.md@4
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-187
+  name: Buenos Aires in the clients (bundled pack, palette style P, city switching)
+  level: P2
+  spec: specs/cities.md@4
+  lead: web
+  flutter: done
+  web: done

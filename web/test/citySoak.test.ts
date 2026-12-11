@@ -50,7 +50,8 @@ class FakeStorage implements KeyValue {
   }
 }
 
-const ROUNDS = 10;
+// At least 10 switches, and every city at least once when there are more than ten (M13–M17).
+const ROUNDS = Math.max(10, cityIdValues.length);
 /** Every city of the build, in CityId order (no hardcoded list, plans/M4_TOKIO.md bod 2). */
 const cities: readonly string[] = cityIdValues;
 const roundsOf = (i: number): number => Math.ceil((ROUNDS - i) / cities.length);

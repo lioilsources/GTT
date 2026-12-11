@@ -1,0 +1,21 @@
+id: london
+name: London
+origin: {lat: 51.5073, lon: -0.1277}   # Charing Cross, the traditional centre of London
+drive_side: left
+units: imperial              # UK road signs in miles and mph, like nyc
+area: area.geojson           # M15: Westminster, St James's, Mayfair and east Hyde Park, Soho, Covent Garden, Bloomsbury, the City to the Tower, South Bank from Lambeth to Bermondsey (plans/M15_LONDYN.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+# Streets that carry central London but are residential, unclassified or pedestrian-ish in Overture.
+road_keep_names: [The Mall, Horse Guards Road, Birdcage Walk, Constitution Hill, Old Compton Street, Dean Street, Wardour Street, Long Acre, Drury Lane, Cornhill, Lombard Street, Leadenhall Street, Gracechurch Street, Cannon Street, Queen Victoria Street, Southwark Street, Borough High Street, Tooley Street, Upper Ground, Belvedere Road, Great Russell Street]
+name_langs: [en]
+style: style.yaml            # style K (soot brick and the double-decker), specs/style.md
+start: {lat: 51.50420, lon: -0.12640, heading_deg: 170, street: Whitehall}   # X2: Whitehall towards Parliament Square and Big Ben
+default_height_m: 15         # X4: Georgian and Victorian terraces, 4–6 storeys
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): no open local DEM checked yet; AWS Terrain Tiles (SRTM blend, a
+# surface model, so `clean` removes buildings). Flat Thames basin, Ludgate Hill and Tower Hill only.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false

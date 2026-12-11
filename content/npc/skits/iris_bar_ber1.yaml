@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris in a window seat of a small bar on Oranienstraße on a rainy evening, a paperback and a Berliner Weisse with green syrup in front of her. Nobody drives after drinking.
+id: iris_bar_ber1
+character: iris
+context: bar
+city: berlin
+beats:
+  - npc:
+      en: "Oh, hi. Sit, if you like. The window seat on Oranienstraße is the best seat in Kreuzberg. You watch the rain and nobody watches you."
+      cs: "Ahoj. Sedni si, jestli chceš. Místo u okna na Oranienstraße je nejlepší místo v Kreuzbergu. Koukáš na déšť a na tebe nikdo."
+    replies:
+      flirt:
+        en: "I'd rather watch you than the rain."
+        cs: "Radši se dívám na tebe než na déšť."
+      joke:
+        en: "Nobody watches you? I'm watching you right now."
+        cs: "Nikdo se nedívá? Já se teď dívám."
+      dry:
+        en: "Thanks. Rainy night."
+        cs: "Díky. Deštivá noc."
+    reactions:
+      flirt:
+        en: "That's a terrible line. I'm writing it in the margin."
+        cs: "To je strašná hláška. Píšu si ji na okraj."
+      joke:
+        en: "Then you've ruined the best seat in Kreuzberg. Congratulations."
+        cs: "Tak máš na svědomí nejlepší místo v Kreuzbergu. Gratuluju."
+      dry:
+        en: "The best kind. The street gets quiet and shiny."
+        cs: "Ta nejlepší. Ulice ztichne a leskne se."
+  - npc:
+      en: "My drink is green. It's a Berliner Weisse with woodruff syrup. Nobody orders it except tourists and me. I'm loyal."
+      cs: "Můj drink je zelený. Berliner Weisse s mařinkovým sirupem. Nikdo si ho neobjednává, jen turisti a já. Jsem věrná."
+    replies:
+      flirt:
+        en: "Loyal is a good quality."
+        cs: "Věrnost je dobrá vlastnost."
+      joke:
+        en: "It looks like a potion. Should I worry?"
+        cs: "Vypadá jako lektvar. Mám se bát?"
+      dry:
+        en: "I'll try the red one, then."
+        cs: "Tak já zkusím ten červený."
+    reactions:
+      flirt:
+        en: "In drinks, yes. In books, I cheat on everyone."
+        cs: "U pití ano. U knih podvádím všechny."
+      joke:
+        en: "Only if you start reading my thoughts."
+        cs: "Jen jestli mi začneš číst myšlenky."
+      dry:
+        en: "Raspberry. Brave. Sweeter than it looks."
+        cs: "Malinový. Odvážné. Sladší, než vypadá."
+  - npc:
+      en: "I'm reading a novel set in this street. Same bar, same window, fifty years ago. It's strange to look up and see the same rain."
+      cs: "Čtu román, který se odehrává v téhle ulici. Stejný bar, stejné okno, před padesáti lety. Je zvláštní zvednout oči a vidět stejný déšť."
+    replies:
+      flirt:
+        en: "Is there a love story in it?"
+        cs: "Je v něm láska?"
+      joke:
+        en: "Same rain. Better prices back then, I bet."
+        cs: "Stejný déšť. Tehdy ale určitě s lepšími cenami."
+      dry:
+        en: "What's it about?"
+        cs: "O čem je?"
+    reactions:
+      flirt:
+        en: "There's always one. Usually in the rain. Usually in a window."
+        cs: "Vždycky nějaká je. Obvykle v dešti. Obvykle u okna."
+      joke:
+        en: "The prices are in chapter three. I cried a little."
+        cs: "Ceny jsou ve třetí kapitole. Trochu jsem brečela."
+      dry:
+        en: "A bookseller and a bus driver. Nothing happens, beautifully."
+        cs: "O knihkupkyni a řidiči autobusu. Nic se neděje, krásně."
+  - npc:
+      en: "My pencil keeps rolling off the table. The floor here slopes. Everything in old Kreuzberg leans a little."
+      cs: "Tužka mi pořád padá ze stolu. Podlaha tu je šikmá. Všechno ve starém Kreuzbergu se trochu naklání."
+    replies:
+      flirt:
+        en: "I'll catch it next time."
+        cs: "Příště ji chytím."
+      joke:
+        en: "It's not the floor. It's the syrup."
+        cs: "To není podlaha. To je ten sirup."
+      dry:
+        en: "Old buildings. They settle."
+        cs: "Staré domy. Sedají si."
+    reactions:
+      flirt:
+        en: "Fast hands. Noted."
+        cs: "Rychlé ruce. Zapsáno."
+      joke:
+        en: "Two sips of syrup do not make a floor tilt. Three might."
+        cs: "Dva loky sirupu podlahu nenakloní. Tři možná."
+      dry:
+        en: "A hundred and twenty years of settling. I respect that."
+        cs: "Sto dvacet let sedání. To respektuju."
+  - npc:
+      en: "The rain is stopping. I'll walk to the U-Bahn at Moritzplatz. Nobody here drives home, and the bike stays locked tonight."
+      cs: "Déšť ustává. Dojdu na U-Bahn na Moritzplatz. Domů tu nikdo neřídí a kolo dneska zůstane zamčené."
+    replies:
+      flirt:
+        en: "I'll walk you there."
+        cs: "Doprovodím tě."
+      joke:
+        en: "Take the pencil. Leave the syrup."
+        cs: "Vezmi si tužku. Sirup nech tady."
+      dry:
+        en: "Good night. Enjoy the book."
+        cs: "Dobrou noc. Ať se kniha čte."
+    reactions:
+      flirt:
+        en: "Halfway. The second half I need for thinking."
+        cs: "Napůl cesty. Druhou půlku potřebuju na přemýšlení."
+      joke:
+        en: "The pencil comes. The syrup is in me already. Bye."
+        cs: "Tužka jde se mnou. Sirup už je ve mně. Ahoj."
+      dry:
+        en: "Thank you. Same window next time. Bye."
+        cs: "Díky. Příště stejné okno. Ahoj."

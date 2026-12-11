@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray right after the player beat him at draughts on a stone table in the Jardin du Luxembourg, under the chestnut trees, with a paper bag of madeleines between the moves.
+id: ray_minigame_win_par1
+character: ray
+context: minigame_win
+city: paris
+beats:
+  - npc:
+      en: "Three kings. You made three kings against me. In my own garden. The pigeons saw everything."
+      cs: "Tři dámy. Udělat proti mně tři dámy. V mé vlastní zahradě. Holubi viděli všechno."
+    replies:
+      flirt:
+        en: "The pigeons will keep your secret. So will I."
+        cs: "Holubi tvoje tajemství udrží. Já taky."
+      joke:
+        en: "Your garden? Does the Senate know?"
+        cs: "Tvoje zahrada? Ví o tom Senát?"
+      dry:
+        en: "Good game, Ray. It was close."
+        cs: "Dobrá hra, Rayi. Bylo to těsné."
+    reactions:
+      flirt:
+        en: "The pigeons, maybe. You, I'm not sure yet."
+        cs: "Holubi možná. U tebe si ještě nejsem jistý."
+      joke:
+        en: "Ha! They rent it. I've been coming longer."
+        cs: "Cha! Oni ji mají v nájmu. Já sem chodím déle."
+      dry:
+        en: "Close? Kind. It was a massacre. A polite one."
+        cs: "Těsné? Milé. Byl to masakr. Zdvořilý."
+  - npc:
+      en: "Have a madeleine. Losers share. That's my theory: you lose a game, you win a friend. Cheaper than winning."
+      cs: "Vezmi si madlenku. Poražení se dělí. To je moje teorie: prohraješ hru, vyhraješ přítele. Levnější než výhra."
+    replies:
+      flirt:
+        en: "Then I'm glad you lost."
+        cs: "Tak to tvoje prohra stála za to."
+      joke:
+        en: "What do I win if you lose twice?"
+        cs: "Co vyhraju, když prohraješ dvakrát?"
+      dry:
+        en: "Thank you. They're still warm."
+        cs: "Děkuju. Jsou ještě teplé."
+    reactions:
+      flirt:
+        en: "Glad? Careful. I'm a sensitive man. With madeleines."
+        cs: "Stála za to? Opatrně. Jsem citlivý muž. S madlenkami."
+      joke:
+        en: "A second madeleine. And my respect. Not in that order."
+        cs: "Druhou madlenku. A můj respekt. Ne v tomhle pořadí."
+      dry:
+        en: "Warm from my coat pocket. Thirty years of experience."
+        cs: "Teplé z kapsy kabátu. Třicet let praxe."
+  - npc:
+      en: "Look over there. The old men at the next table have been playing the same game since spring. I think nobody remembers whose turn it is."
+      cs: "Koukni támhle. Ti staří páni u vedlejšího stolu hrají stejnou partii od jara. Myslím, že nikdo neví, kdo je na tahu."
+    replies:
+      flirt:
+        en: "That could be us one day."
+        cs: "To bychom jednou mohli být my."
+      joke:
+        en: "Maybe they're waiting for the pigeons to move."
+        cs: "Třeba čekají, až táhnou holubi."
+      dry:
+        en: "That's a long game."
+        cs: "To je dlouhá partie."
+    reactions:
+      flirt:
+        en: "Ha! With your three kings, I'd lose for thirty years."
+        cs: "Cha! S tvými třemi dámami bych prohrával třicet let."
+      joke:
+        en: "The pigeons are better players. Ask me how I know."
+        cs: "Holubi hrají líp. Zeptej se, jak to vím."
+      dry:
+        en: "Long, slow and with a view. The best kind."
+        cs: "Dlouhá, pomalá a s výhledem. Nejlepší druh."
+  - npc:
+      en: "In the Luxembourg, time moves like the toy boats on the basin. Slowly, in circles, pushed by children with sticks. Grown-ups too, sometimes."
+      cs: "V Lucemburské zahradě plyne čas jako lodičky na nádrži. Pomalu, v kruzích, postrkované holí. Občas i dospělými."
+    replies:
+      flirt:
+        en: "You make even slowness sound nice."
+        cs: "I pomalost u tebe zní hezky."
+      joke:
+        en: "Have you ever pushed a boat, Ray?"
+        cs: "Postrkoval jsi někdy lodičku, Rayi?"
+      dry:
+        en: "It's peaceful here."
+        cs: "Je tu klid."
+    reactions:
+      flirt:
+        en: "That's the taxi driver in me. I'm only slow off duty."
+        cs: "To je ve mně taxikář. Pomalý jsem jen mimo službu."
+      joke:
+        en: "Once. It sank. I still have a theory about it."
+        cs: "Jednou. Potopila se. Pořád o tom mám teorii."
+      dry:
+        en: "Peaceful. After the Étoile, this is my holiday."
+        cs: "Klid. Po Étoile je tohle moje dovolená."
+  - npc:
+      en: "Same table next Sunday? I'll study. I'll bring more madeleines. And a strategy. Mainly madeleines."
+      cs: "Stejný stůl příští neděli? Budu se učit. Přinesu víc madlenek. A strategii. Hlavně madlenky."
+    replies:
+      flirt:
+        en: "I'll be here. For you and the madeleines."
+        cs: "Budu tu. Kvůli tobě a madlenkám."
+      joke:
+        en: "Bring the strategy in a bag too."
+        cs: "Strategii přines taky v sáčku."
+      dry:
+        en: "Next Sunday. Thanks for the game."
+        cs: "Příští neděli. Díky za hru."
+    reactions:
+      flirt:
+        en: "In that order? Good. See you Sunday."
+        cs: "V tomhle pořadí? Dobře. V neděli na shledanou."
+      joke:
+        en: "Ha! In a bag. Like my dignity today. Bye!"
+        cs: "Cha! V sáčku. Jako dneska moji důstojnost. Měj se!"
+      dry:
+        en: "Thank the pigeons. They cheered for you. Bye!"
+        cs: "Poděkuj holubům. Fandili tobě. Ahoj!"

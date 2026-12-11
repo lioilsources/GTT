@@ -6626,7 +6626,15 @@ class TuningWeatherCities {
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
         rio = r.b('rio'),
-        hongkong = r.b('hongkong');
+        hongkong = r.b('hongkong'),
+        havana = r.b('havana'),
+        paris = r.b('paris'),
+        london = r.b('london'),
+        berlin = r.b('berlin'),
+        rome = r.b('rome'),
+        tehran = r.b('tehran'),
+        jakarta = r.b('jakarta'),
+        buenosaires = r.b('buenosaires');
 
   bool nyc;
 
@@ -6642,6 +6650,22 @@ class TuningWeatherCities {
 
   bool hongkong;
 
+  bool havana;
+
+  bool paris;
+
+  bool london;
+
+  bool berlin;
+
+  bool rome;
+
+  bool tehran;
+
+  bool jakarta;
+
+  bool buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -6650,6 +6674,14 @@ class TuningWeatherCities {
         'istanbul': istanbul,
         'rio': rio,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 }
 
@@ -6714,7 +6746,15 @@ class TuningShopsCities {
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
         rio = r.b('rio'),
-        hongkong = r.b('hongkong');
+        hongkong = r.b('hongkong'),
+        havana = r.b('havana'),
+        paris = r.b('paris'),
+        london = r.b('london'),
+        berlin = r.b('berlin'),
+        rome = r.b('rome'),
+        tehran = r.b('tehran'),
+        jakarta = r.b('jakarta'),
+        buenosaires = r.b('buenosaires');
 
   bool nyc;
 
@@ -6730,6 +6770,22 @@ class TuningShopsCities {
 
   bool hongkong;
 
+  bool havana;
+
+  bool paris;
+
+  bool london;
+
+  bool berlin;
+
+  bool rome;
+
+  bool tehran;
+
+  bool jakarta;
+
+  bool buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -6738,6 +6794,14 @@ class TuningShopsCities {
         'istanbul': istanbul,
         'rio': rio,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 }
 
@@ -6938,7 +7002,15 @@ class TuningStyleRisograph {
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
         rio = r.b('rio'),
-        hongkong = r.b('hongkong');
+        hongkong = r.b('hongkong'),
+        havana = r.b('havana'),
+        paris = r.b('paris'),
+        london = r.b('london'),
+        berlin = r.b('berlin'),
+        rome = r.b('rome'),
+        tehran = r.b('tehran'),
+        jakarta = r.b('jakarta'),
+        buenosaires = r.b('buenosaires');
 
   bool nyc;
 
@@ -6954,6 +7026,22 @@ class TuningStyleRisograph {
 
   bool hongkong;
 
+  bool havana;
+
+  bool paris;
+
+  bool london;
+
+  bool berlin;
+
+  bool rome;
+
+  bool tehran;
+
+  bool jakarta;
+
+  bool buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -6962,6 +7050,14 @@ class TuningStyleRisograph {
         'istanbul': istanbul,
         'rio': rio,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 }
 
@@ -6974,7 +7070,15 @@ class TuningStyleCastShadow {
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
         rio = r.b('rio'),
-        hongkong = r.b('hongkong');
+        hongkong = r.b('hongkong'),
+        havana = r.b('havana'),
+        paris = r.b('paris'),
+        london = r.b('london'),
+        berlin = r.b('berlin'),
+        rome = r.b('rome'),
+        tehran = r.b('tehran'),
+        jakarta = r.b('jakarta'),
+        buenosaires = r.b('buenosaires');
 
   bool nyc;
 
@@ -6990,6 +7094,22 @@ class TuningStyleCastShadow {
 
   bool hongkong;
 
+  bool havana;
+
+  bool paris;
+
+  bool london;
+
+  bool berlin;
+
+  bool rome;
+
+  bool tehran;
+
+  bool jakarta;
+
+  bool buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -6998,6 +7118,14 @@ class TuningStyleCastShadow {
         'istanbul': istanbul,
         'rio': rio,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 }
 
@@ -7009,7 +7137,15 @@ class TuningStyleCrosswalks {
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
         rio = r.b('rio'),
-        hongkong = r.b('hongkong');
+        hongkong = r.b('hongkong'),
+        havana = r.b('havana'),
+        paris = r.b('paris'),
+        london = r.b('london'),
+        berlin = r.b('berlin'),
+        rome = r.b('rome'),
+        tehran = r.b('tehran'),
+        jakarta = r.b('jakarta'),
+        buenosaires = r.b('buenosaires');
 
   bool nyc;
 
@@ -7025,6 +7161,22 @@ class TuningStyleCrosswalks {
 
   bool hongkong;
 
+  bool havana;
+
+  bool paris;
+
+  bool london;
+
+  bool berlin;
+
+  bool rome;
+
+  bool tehran;
+
+  bool jakarta;
+
+  bool buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7033,6 +7185,14 @@ class TuningStyleCrosswalks {
         'istanbul': istanbul,
         'rio': rio,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 }
 
@@ -7099,7 +7259,15 @@ class TuningSurfaceCities {
         tokyo = r.b('tokyo'),
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
-        hongkong = r.b('hongkong');
+        hongkong = r.b('hongkong'),
+        havana = r.b('havana'),
+        paris = r.b('paris'),
+        london = r.b('london'),
+        berlin = r.b('berlin'),
+        rome = r.b('rome'),
+        tehran = r.b('tehran'),
+        jakarta = r.b('jakarta'),
+        buenosaires = r.b('buenosaires');
 
   bool nyc;
 
@@ -7113,6 +7281,22 @@ class TuningSurfaceCities {
 
   bool hongkong;
 
+  bool havana;
+
+  bool paris;
+
+  bool london;
+
+  bool berlin;
+
+  bool rome;
+
+  bool tehran;
+
+  bool jakarta;
+
+  bool buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7120,6 +7304,14 @@ class TuningSurfaceCities {
         'moscow': moscow,
         'istanbul': istanbul,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 }
 
@@ -7161,7 +7353,15 @@ class TuningSurfaceRoadTileM {
         tokyo = r.d('tokyo'),
         moscow = r.d('moscow'),
         istanbul = r.d('istanbul'),
-        hongkong = r.d('hongkong');
+        hongkong = r.d('hongkong'),
+        havana = r.d('havana'),
+        paris = r.d('paris'),
+        london = r.d('london'),
+        berlin = r.d('berlin'),
+        rome = r.d('rome'),
+        tehran = r.d('tehran'),
+        jakarta = r.d('jakarta'),
+        buenosaires = r.d('buenosaires');
 
   double nyc;
 
@@ -7175,6 +7375,22 @@ class TuningSurfaceRoadTileM {
 
   double hongkong;
 
+  double havana;
+
+  double paris;
+
+  double london;
+
+  double berlin;
+
+  double rome;
+
+  double tehran;
+
+  double jakarta;
+
+  double buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7182,6 +7398,14 @@ class TuningSurfaceRoadTileM {
         'moscow': moscow,
         'istanbul': istanbul,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 
   /// Value by YAML key, null when the key is unknown.
@@ -7192,10 +7416,18 @@ class TuningSurfaceRoadTileM {
         'moscow' => moscow,
         'istanbul' => istanbul,
         'hongkong' => hongkong,
+        'havana' => havana,
+        'paris' => paris,
+        'london' => london,
+        'berlin' => berlin,
+        'rome' => rome,
+        'tehran' => tehran,
+        'jakarta' => jakarta,
+        'buenosaires' => buenosaires,
         _ => null,
       };
 
-  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong'];
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires'];
 }
 
 class TuningSurfaceSidewalkTileM {
@@ -7205,7 +7437,15 @@ class TuningSurfaceSidewalkTileM {
         tokyo = r.d('tokyo'),
         moscow = r.d('moscow'),
         istanbul = r.d('istanbul'),
-        hongkong = r.d('hongkong');
+        hongkong = r.d('hongkong'),
+        havana = r.d('havana'),
+        paris = r.d('paris'),
+        london = r.d('london'),
+        berlin = r.d('berlin'),
+        rome = r.d('rome'),
+        tehran = r.d('tehran'),
+        jakarta = r.d('jakarta'),
+        buenosaires = r.d('buenosaires');
 
   double nyc;
 
@@ -7219,6 +7459,22 @@ class TuningSurfaceSidewalkTileM {
 
   double hongkong;
 
+  double havana;
+
+  double paris;
+
+  double london;
+
+  double berlin;
+
+  double rome;
+
+  double tehran;
+
+  double jakarta;
+
+  double buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7226,6 +7482,14 @@ class TuningSurfaceSidewalkTileM {
         'moscow': moscow,
         'istanbul': istanbul,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 
   /// Value by YAML key, null when the key is unknown.
@@ -7236,10 +7500,18 @@ class TuningSurfaceSidewalkTileM {
         'moscow' => moscow,
         'istanbul' => istanbul,
         'hongkong' => hongkong,
+        'havana' => havana,
+        'paris' => paris,
+        'london' => london,
+        'berlin' => berlin,
+        'rome' => rome,
+        'tehran' => tehran,
+        'jakarta' => jakarta,
+        'buenosaires' => buenosaires,
         _ => null,
       };
 
-  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong'];
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires'];
 }
 
 class TuningSurfaceRoofTileM {
@@ -7249,7 +7521,15 @@ class TuningSurfaceRoofTileM {
         tokyo = r.d('tokyo'),
         moscow = r.d('moscow'),
         istanbul = r.d('istanbul'),
-        hongkong = r.d('hongkong');
+        hongkong = r.d('hongkong'),
+        havana = r.d('havana'),
+        paris = r.d('paris'),
+        london = r.d('london'),
+        berlin = r.d('berlin'),
+        rome = r.d('rome'),
+        tehran = r.d('tehran'),
+        jakarta = r.d('jakarta'),
+        buenosaires = r.d('buenosaires');
 
   double nyc;
 
@@ -7263,6 +7543,22 @@ class TuningSurfaceRoofTileM {
 
   double hongkong;
 
+  double havana;
+
+  double paris;
+
+  double london;
+
+  double berlin;
+
+  double rome;
+
+  double tehran;
+
+  double jakarta;
+
+  double buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7270,6 +7566,14 @@ class TuningSurfaceRoofTileM {
         'moscow': moscow,
         'istanbul': istanbul,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 
   /// Value by YAML key, null when the key is unknown.
@@ -7280,10 +7584,18 @@ class TuningSurfaceRoofTileM {
         'moscow' => moscow,
         'istanbul' => istanbul,
         'hongkong' => hongkong,
+        'havana' => havana,
+        'paris' => paris,
+        'london' => london,
+        'berlin' => berlin,
+        'rome' => rome,
+        'tehran' => tehran,
+        'jakarta' => jakarta,
+        'buenosaires' => buenosaires,
         _ => null,
       };
 
-  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong'];
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires'];
 }
 
 /// Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").

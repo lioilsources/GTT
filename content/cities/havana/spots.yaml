@@ -1,0 +1,51 @@
+# Curated La Habana spots (same rules as nyc/spots.yaml). City-only catalog games of other cities
+# are not used; kviz has no Havana bank yet. Havana's own games come with their PRs.
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+# No subway entrances: La Habana has no metro (specs/travel.md: a city without stations has no
+# Metro button); the bay ferry and the taxi are the fast travel here.
+spots:
+  - {id: plaza_de_armas_square, kind: plaza, name: Plaza de Armas, lat: 23.14020, lon: -82.35060}
+  - {id: parque_central_gate, kind: park, name: Parque Central, lat: 23.13720, lon: -82.35810}
+  - {id: parque_maceo_lawn, kind: park, name: Parque Maceo, lat: 23.14210, lon: -82.37020}
+  - {id: parque_almendares_gate, kind: park, name: Parque Almendares, lat: 23.11900, lon: -82.40420}
+  # Minigames (9.5): each on a fitting place
+  - {id: obispo_matches, kind: bar, name: Bar La Bodeguita Azul, lat: 23.13980, lon: -82.35300, minigame: sirky}
+  - {id: vedado_cards, kind: bar, name: Bar Esquina Rampa, lat: 23.14080, lon: -82.38420, minigame: oko}
+  - {id: prado_draughts, kind: park, name: Prado Benches, lat: 23.14000, lon: -82.35830, minigame: dama}
+  - {id: maceo_mill, kind: park, name: Parque Maceo Tables, lat: 23.14180, lon: -82.37000, minigame: mlyn}
+  - {id: plaza_vieja_dice, kind: cafe, name: Café Plaza Vieja, lat: 23.13620, lon: -82.35080, minigame: desetitisic}
+  - {id: centro_darts, kind: bar, name: Bar San Lázaro, lat: 23.14100, lon: -82.36800, minigame: sipky}
+  - {id: malecon_shooting, kind: stand, name: Malecón Shooting Booth, lat: 23.14380, lon: -82.37450, minigame: strelnice}
+  - {id: parque_central_taxi, kind: stand, name: Parque Central Classic Taxi Rank, lat: 23.13780, lon: -82.35870, minigame: taxi}
+  - {id: vedado_tictactoe, kind: cafe, name: Café Calle 23, lat: 23.13700, lon: -82.38800, minigame: piskvorky}
+  - {id: chino_reversi, kind: cafe, name: Casa de Té Dragones, lat: 23.13560, lon: -82.36300, minigame: reversi}
+  - {id: neptuno_billiards, kind: bar, name: Billar Neptuno, lat: 23.13850, lon: -82.36500, minigame: kulecnik}
+  - {id: chorrera_dominoes_dice, kind: bar, name: Bar La Chorrera, lat: 23.13300, lon: -82.40750, minigame: kostky}
+  - {id: revolucion_drift, kind: plaza, name: Avenida Paseo Car Park, lat: 23.12450, lon: -82.38800, minigame: drift}
+  - {id: malecon_sprint, kind: plaza, name: Malecón Start Line, lat: 23.14520, lon: -82.36300, minigame: sprint}
+  # Player garage (specs/cars.md)
+  - {id: centro_garage, kind: garage, name: Centro Habana Garage, lat: 23.13600, lon: -82.37000}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_obispo, kind: booth, name: Phone booth Obispo, lat: 23.13850, lon: -82.35500}
+  - {id: booth_vedado, kind: booth, name: Phone booth Vedado, lat: 23.13800, lon: -82.39300}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_morro_from_punta, kind: photo, name: El Morro across the bay mouth, lat: 23.14650, lon: -82.35950, look: {lat: 23.15010, lon: -82.35640}, subject_m: 300}
+  - {id: photo_malecon_waves, kind: photo, name: Waves over the Malecón, lat: 23.14300, lon: -82.37200, look: {lat: 23.14500, lon: -82.37300}, subject_m: 60}
+  - {id: photo_city_from_cabana, kind: photo, name: Old Havana from La Cabaña, lat: 23.14460, lon: -82.34660, look: {lat: 23.14130, lon: -82.35180}, subject_m: 500}
+  - {id: photo_classic_cars_prado, kind: photo, name: Classic cars by the Capitolio, lat: 23.13650, lon: -82.35870, look: {lat: 23.13530, lon: -82.35950}, subject_m: 80}
+  - {id: photo_pastel_facades, kind: photo, name: Pastel facades of Plaza Vieja, lat: 23.13560, lon: -82.35080, look: {lat: 23.13620, lon: -82.35020}, subject_m: 40}
+  - {id: photo_centro_balconies, kind: photo, name: Balconies of Centro Habana, lat: 23.13900, lon: -82.36700, look: {lat: 23.13950, lon: -82.36650}, subject_m: 30}
+  - {id: photo_malecon_vedado, kind: photo, name: The Malecón curve towards Vedado, lat: 23.14230, lon: -82.36440, look: {lat: 23.14350, lon: -82.37400}, subject_m: 600}
+  - {id: photo_almendares_mouth, kind: photo, name: The Almendares river mouth, lat: 23.13250, lon: -82.40650, look: {lat: 23.13100, lon: -82.40950}, subject_m: 150}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_churros_obispo, kind: food, name: Churrería Obispo, lat: 23.13880, lon: -82.35400}
+  - {id: food_cafe_vedado, kind: food, name: Cafetería La Rampa, lat: 23.14150, lon: -82.38300}
+  - {id: food_paladar_centro, kind: food, name: Paladar Los Balcones, lat: 23.13800, lon: -82.36300}
+  - {id: food_ice_cream_malecon, kind: food, name: Helados del Malecón, lat: 23.14350, lon: -82.37800}
+  - {id: souvenir_almacenes, kind: souvenir, name: Artisan Market by the Bay, lat: 23.12990, lon: -82.34920}
+  - {id: souvenir_cigar_box, kind: souvenir, name: Casa del Abanico, lat: 23.13750, lon: -82.35150}
+  - {id: souvenir_hamel, kind: souvenir, name: Taller de Hamel, lat: 23.13650, lon: -82.37600}
+  - {id: bar_obispo, kind: bar, name: Bar Son de Obispo, lat: 23.13900, lon: -82.35600}
+  # Ferry piers (specs/travel.md v2): the bay boat from Muelle Luz to Casablanca, no operator name (R10)
+  - {id: ferry_muelle_luz, kind: ferry, name: Muelle Luz, lat: 23.13390, lon: -82.34640}
+  - {id: ferry_casablanca, kind: ferry, name: Casablanca Pier, lat: 23.14190, lon: -82.34450}

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana at the counter of a small bakery by Kollwitzplatz early in the morning, ordering a box of Pfannkuchen and rolls for a team breakfast.
+id: dana_shop_ber1
+character: dana
+context: shop
+city: berlin
+beats:
+  - npc:
+      en: "Twenty rolls and twelve Pfannkuchen, please. Oh, sorry. Is it your turn? No, it isn't. I checked."
+      cs: "Dvacet žemlí a dvanáct koblih, prosím. Jé, promiň. Jsi na řadě ty? Ne, nejsi. Ověřila jsem si to."
+    replies:
+      flirt:
+        en: "I'd let you go first anyway."
+        cs: "Stejně tě pouštím napřed."
+      joke:
+        en: "Twenty rolls. Big team or big appetite?"
+        cs: "Dvacet žemlí. Velký tým, nebo velký hlad?"
+      dry:
+        en: "Go ahead. I'm in no rush."
+        cs: "Jen do toho. Nespěchám."
+    reactions:
+      flirt:
+        en: "Generous. Thank you. I'm in a hurry, as always."
+        cs: "Velkorysé. Díky. Spěchám, jako vždycky."
+      joke:
+        en: "Big team. Small appetite. Mostly coffee and anxiety."
+        cs: "Velký tým. Malý hlad. Hlavně káva a nervy."
+      dry:
+        en: "No rush. I envy that."
+        cs: "Nespěcháš. Závidím."
+  - npc:
+      en: "Team breakfast. It's quarterly. They expect doughnuts. If there are no doughnuts, morale drops eleven percent. I measured."
+      cs: "Týmová snídaně. Jednou za čtvrtletí. Čekají koblihy. Bez koblih klesne morálka o jedenáct procent. Změřila jsem to."
+    replies:
+      flirt:
+        en: "You measure everything? Even this conversation?"
+        cs: "Měříš všechno? I tenhle rozhovor?"
+      joke:
+        en: "What happens with jam inside?"
+        cs: "A co když je uvnitř marmeláda?"
+      dry:
+        en: "Sounds like good management."
+        cs: "Zní to jako dobré vedení."
+    reactions:
+      flirt:
+        en: "This conversation is currently above average. Don't ruin it."
+        cs: "Tenhle rozhovor je zatím nadprůměrný. Nezkaz to."
+      joke:
+        en: "Plus four percent. Plum jam, plus six."
+        cs: "Plus čtyři procenta. Švestková, plus šest."
+      dry:
+        en: "It's cheap management. Doughnuts cost less than raises."
+        cs: "Je to levné vedení. Koblihy stojí míň než přidání."
+  - npc:
+      en: "The baker here starts at four. Four. I respect anyone who is awake before my first email. Very few people are."
+      cs: "Pekař tady začíná ve čtyři. Ve čtyři. Respektuju každého, kdo je vzhůru před mým prvním e-mailem. Takových moc není."
+    replies:
+      flirt:
+        en: "When do you send your first email?"
+        cs: "Kdy posíláš první e-mail?"
+      joke:
+        en: "I'm awake before your first email. In my dreams."
+        cs: "Před tvým prvním e-mailem jsem vzhůru. Ve snu."
+      dry:
+        en: "Bakers keep the city going."
+        cs: "Pekaři drží město v chodu."
+    reactions:
+      flirt:
+        en: "Five forty. Don't tell me you reply at that hour."
+        cs: "V pět čtyřicet. Neříkej mi, že v tu dobu odpovídáš."
+      joke:
+        en: "Dreams don't count. I need timestamps."
+        cs: "Sny se nepočítají. Potřebuju časová razítka."
+      dry:
+        en: "They do. Bakers and trams. Everything else is optional."
+        cs: "To jo. Pekaři a tramvaje. Všechno ostatní je volitelné."
+  - npc:
+      en: "The box is heavier than I thought. And the tram is in three minutes. Could you hold the door?"
+      cs: "Krabice je těžší, než jsem myslela. A tramvaj jede za tři minuty. Podržíš mi dveře?"
+    replies:
+      flirt:
+        en: "I'll hold the door and the box."
+        cs: "Podržím dveře i krabici."
+      joke:
+        en: "Only if I get the broken one."
+        cs: "Jen když dostanu tu rozmačkanou."
+      dry:
+        en: "Sure. Got it."
+        cs: "Jasně. Mám to."
+    reactions:
+      flirt:
+        en: "Both? Ambitious. Just the door. I don't share boxes."
+        cs: "Obojí? Ambiciózní. Jen dveře. Krabice nesdílím."
+      joke:
+        en: "There's no broken one. Quality control. But fine, one."
+        cs: "Žádná rozmačkaná není. Kontrola kvality. Ale dobře, jednu."
+      dry:
+        en: "Thanks. Smooth handover."
+        cs: "Díky. Hladké předání."
+  - npc:
+      en: "Thank you. The tram's here. If you're ever on Kollwitzplatz this early again, the second coffee is on me."
+      cs: "Díky. Tramvaj je tady. Jestli tu na Kollwitzplatzu někdy budeš zase takhle brzo, druhé kafe platím já."
+    replies:
+      flirt:
+        en: "I'll set an alarm for that."
+        cs: "Kvůli tomu si nastavím budík."
+      joke:
+        en: "Only if you measure the morale afterwards."
+        cs: "Jen když potom změříš morálku."
+      dry:
+        en: "Deal. Good luck with the team."
+        cs: "Platí. Hodně štěstí s týmem."
+    reactions:
+      flirt:
+        en: "Set two. One always fails. Bye."
+        cs: "Nastav si dva. Jeden vždycky selže. Ahoj."
+      joke:
+        en: "Morale measured. Already up. Bye."
+        cs: "Morálka změřená. Už teď stoupla. Ahoj."
+      dry:
+        en: "Luck is not a strategy. But thanks. Bye."
+        cs: "Štěstí není strategie. Ale díky. Ahoj."

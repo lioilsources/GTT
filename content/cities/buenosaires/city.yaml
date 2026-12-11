@@ -1,0 +1,30 @@
+id: buenosaires
+name: Buenos Aires
+origin: {lat: -34.6080, lon: -58.3780}   # Avenida de Mayo between Plaza de Mayo and the 9 de Julio, middle of the area
+drive_side: right
+units: metric
+area: area.geojson           # M20: Retiro, Recoleta, Palermo edge, Microcentro, 9 de Julio, Plaza de Mayo to Congreso, Puerto Madero, San Telmo, La Boca (plans/M20_BUENOS_AIRES.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+road_keep_names: []
+name_langs: [es]             # X6: Spanish (á, é, í, ó, ú, ñ render with the system fonts)
+style: style.yaml            # style P (tango and filete porteño), specs/style.md
+start: {lat: -34.61000, lon: -58.38080, heading_deg: 355, street: Avenida 9 de Julio}   # X2: 9 de Julio at Avenida de Mayo, north towards the Obelisco
+default_height_m: 18         # X4: dense mid-rise blocks of six to eight floors
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes
+# buildings). Flat pampa; only the old river bluff (barranca) drops a few metres from Plaza San
+# Martín, Plaza de Mayo and Parque Lezama to the port.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+# Real heights (x1, not tuning's x2): the city is flat and the surface model still leaves a few metres
+# of block-shaped noise on the plateau of Recoleta and the Microcentro; doubled, the barranca streets
+# (Suipacha, Posadas, Avenida Presidente Manuel Quintana) became 25 % ramps.
+terrain_exaggeration: 1.0
+# Overture has the Río de la Plata as one real `river` polygon over the whole estuary (and an unnamed
+# ocean polygon offshore): no sea_from_land needed. The estuary is 40 km wide here and reads as sea
+# (waves, colour); the Riachuelo and the Puerto Madero docks (Dique 1-4, Dársena Norte/Sur) stay river.
+water_class_by_name:
+  Río de la Plata: sea

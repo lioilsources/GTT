@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana at the counter of a small pâtisserie near the Opéra early in the morning, ordering a box of éclairs for her team meeting.
+id: dana_shop_par1
+character: dana
+context: shop
+city: paris
+beats:
+  - npc:
+      en: "Good morning. Sorry, I'm in a hurry. Twelve éclairs. Six chocolate, six coffee. Oh, you're not the shop assistant. Well. Help me count."
+      cs: "Dobré ráno. Promiň, spěchám. Dvanáct éclairů. Šest čokoládových, šest kávových. Aha, ty tu neprodáváš. No nic. Pomoz mi počítat."
+    replies:
+      flirt:
+        en: "I'll count anything for you."
+        cs: "Pro tebe spočítám cokoli."
+      joke:
+        en: "Twelve? How big is your team?"
+        cs: "Dvanáct? Jak velký máš tým?"
+      dry:
+        en: "Sure. Six and six."
+        cs: "Jasně. Šest a šest."
+    reactions:
+      flirt:
+        en: "Just the éclairs, please. And maybe the minutes until my meeting."
+        cs: "Jen éclairy, prosím. A možná minuty do mé schůzky."
+      joke:
+        en: "Eight people. The extra four are for morale. Mine."
+        cs: "Osm lidí. Ty čtyři navíc jsou na morálku. Moji."
+      dry:
+        en: "Good. Precise. You could work for me."
+        cs: "Dobře. Přesně. Mohlo by se ti u mě pracovat."
+  - npc:
+      en: "The meeting is about the budget. Nobody likes budget meetings. But nobody says no to an éclair. That's my strategy. Sugar diplomacy."
+      cs: "Schůzka je o rozpočtu. Rozpočtové schůzky nikdo nemá rád. Ale éclair nikdo neodmítne. To je moje strategie. Cukrová diplomacie."
+    replies:
+      flirt:
+        en: "Your strategy works on me too."
+        cs: "Tvoje strategie zabírá i na mě."
+      joke:
+        en: "Should the éclairs vote too?"
+        cs: "Budou éclairy taky hlasovat?"
+      dry:
+        en: "That's clever."
+        cs: "To je chytré."
+    reactions:
+      flirt:
+        en: "Good. Then you won't argue about the budget."
+        cs: "Dobře. Pak se o rozpočet hádat nebudeš."
+      joke:
+        en: "Ha! They'd vote for coffee. Always coffee."
+        cs: "Cha! Hlasovaly by pro kávu. Vždycky kávu."
+      dry:
+        en: "Clever is a compliment. I'll put it in my calendar."
+        cs: "Chytré je kompliment. Zapíšu si ho do kalendáře."
+  - npc:
+      en: "The lady here wraps the box like a gift. Ribbon, bow, the whole show. It takes four minutes. I timed it. I've decided to accept it."
+      cs: "Paní tady balí krabici jako dárek. Stuha, mašle, celé představení. Trvá to čtyři minuty. Změřila jsem to. Rozhodla jsem se to přijmout."
+    replies:
+      flirt:
+        en: "Some beautiful things take time."
+        cs: "Některé krásné věci chtějí čas."
+      joke:
+        en: "Four minutes? You could answer twelve emails."
+        cs: "Čtyři minuty? Stihla bys dvanáct e-mailů."
+      dry:
+        en: "It does look nice."
+        cs: "Vypadá to hezky."
+    reactions:
+      flirt:
+        en: "Some. Not my train. But éclairs, yes."
+        cs: "Některé. Můj vlak ne. Ale éclairy ano."
+      joke:
+        en: "Eleven. I tried. The ribbon distracted me."
+        cs: "Jedenáct. Zkusila jsem to. Stuha mě rozptýlila."
+      dry:
+        en: "Nice matters. A team opens a pretty box slower. And happier."
+        cs: "Na hezkém záleží. Tým otevírá hezkou krabici pomaleji. A šťastněji."
+  - npc:
+      en: "Do you want one? I'll add a thirteenth. A baker's dozen. Don't tell my team. They count. Accountants."
+      cs: "Chceš jeden? Přidám třináctý. Pekařský tucet. Neříkej to mému týmu. Počítají. Účetní."
+    replies:
+      flirt:
+        en: "From you, I'd take one gladly."
+        cs: "Od tebe si ho vezmu s radostí."
+      joke:
+        en: "Thirteen. Unlucky for the budget."
+        cs: "Třináct. Smůla pro rozpočet."
+      dry:
+        en: "That's kind. Thank you."
+        cs: "To je milé. Děkuju."
+    reactions:
+      flirt:
+        en: "Gladly. Good. I like a quick yes."
+        cs: "S radostí. Dobře. Mám ráda rychlé ano."
+      joke:
+        en: "Ha! The budget has had worse days."
+        cs: "Cha! Rozpočet už zažil horší dny."
+      dry:
+        en: "Kind? No. Efficient. Now you owe me a favour."
+        cs: "Milé? Ne. Efektivní. Teď mi dlužíš laskavost."
+  - npc:
+      en: "Box done. Five minutes early. Thank you for counting. If you're ever near the Opéra at eight, the coffee éclairs come out of the oven. Bonne journée!"
+      cs: "Krabice je hotová. Pět minut náskok. Díky za počítání. Jestli budeš někdy u Opéry v osm, zrovna vyjdou z trouby kávové éclairy. Bonne journée!"
+    replies:
+      flirt:
+        en: "I'll be there at eight. For you."
+        cs: "V osm tam budu. Kvůli tobě."
+      joke:
+        en: "I'll bring an accountant."
+        cs: "Přivedu účetního."
+      dry:
+        en: "Thanks. Good luck with the budget."
+        cs: "Díky. Hodně štěstí s rozpočtem."
+    reactions:
+      flirt:
+        en: "For me and the éclairs. I accept. Bye!"
+        cs: "Kvůli mně a éclairům. Beru. Ahoj!"
+      joke:
+        en: "Ha! Bring two. One to count, one to eat. Bye!"
+        cs: "Cha! Přiveď dva. Jeden počítá, druhý jí. Ahoj!"
+      dry:
+        en: "The budget needs it. Thanks!"
+        cs: "Rozpočet ho potřebuje. Díky!"

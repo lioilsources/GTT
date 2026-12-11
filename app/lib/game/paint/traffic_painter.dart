@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:drive_core/drive_core.dart';
@@ -34,6 +35,22 @@ void paintTraffic(
     // Patrols are drawn by police_painter.dart.
     if (c.layer != layer || c.police) continue;
     final hl = c.halfLength, hw = c.halfWidth;
+    if (c.ram.shows) {
+      paintRamCar(
+        canvas,
+        c.x,
+        c.y,
+        c.layer,
+        c.heading,
+        hl,
+        hw,
+        c.ram,
+        _bodies[c.colour % _bodies.length],
+        tuning.ram,
+        shadow: shadow,
+      );
+      continue;
+    }
     final (px, py) = mapRelief.onMap(c.x, c.y, c.layer);
     canvas.save();
     canvas.translate(px, py);
@@ -137,4 +154,58 @@ void paintTrafficLights(Canvas canvas, Traffic traffic, double x, double y, doub
     canvas.drawCircle(o, s * 0.7, _p);
     n++;
   }
+}
+
+/// A car of the tank in the air or turned over (specs/ram.md "Podívaná", top-down): the shadow
+/// moves off and shrinks with the height, the outline grows with it and narrows with the roll
+/// (width) and the pitch (length); upside down it shows the dark underside, no lights.
+void paintRamCar(
+  Canvas canvas,
+  double x,
+  double y,
+  int layer,
+  double heading,
+  double hl,
+  double hw,
+  RamState r,
+  Color body,
+  TuningRam t, {
+  Color shadow = const Color(Tokens.colorCarShadow),
+}) {
+  final a = (1 - r.fade).clamp(0.0, 1.0);
+  if (a <= 0) return;
+  final z = r.z;
+  final grow = 1 + z * t.scalePerM;
+  final off = z * t.shadowPerM / math.sqrt2;
+  final (px, py) = mapRelief.onMap(x, y, layer);
+  // Shadow on the ground: moved towards (+1, −1), smaller as the car rises.
+  canvas.save();
+  canvas.translate(px + off, py - off);
+  canvas.rotate(heading);
+  canvas.scale(1 / grow);
+  _p.color = shadow.withValues(alpha: shadow.a * a);
+  canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTRB(-hl, -hw, hl, hw), Radius.circular(hw * 0.5)), _p);
+  canvas.restore();
+  // The car: scaled by height, narrowed by the roll (width) and the pitch (length).
+  final kw = math.max(0.15, math.cos(r.roll).abs()), kl = math.max(0.15, math.cos(r.pitch).abs());
+  canvas.save();
+  canvas.translate(px, py);
+  canvas.rotate(heading);
+  canvas.scale(grow * kl, grow * kw);
+  final under = r.underside;
+  _p.color = (under ? const Color(Tokens.colorTrafficUnderside) : body).withValues(alpha: a);
+  canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTRB(-hl, -hw, hl, hw), Radius.circular(hw * 0.45)), _p);
+  if (!under) {
+    _p.color = const Color(Tokens.colorCarCabin).withValues(alpha: a);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Rect.fromLTRB(-hl * 0.42, -hw * 0.78, hl * 0.3, hw * 0.78), Radius.circular(hw * 0.25)),
+      _p,
+    );
+  } else {
+    // Axles of the underside.
+    _p.color = const Color(Tokens.colorCarTyre).withValues(alpha: a);
+    canvas.drawRect(Rect.fromLTRB(hl * 0.55, -hw, hl * 0.75, hw), _p);
+    canvas.drawRect(Rect.fromLTRB(-hl * 0.75, -hw, -hl * 0.55, hw), _p);
+  }
+  canvas.restore();
 }

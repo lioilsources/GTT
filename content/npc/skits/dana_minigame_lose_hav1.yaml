@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana right after she beat the player at billiards in the Billar Neptuno hall in Centro Habana, ceiling fans turning overhead.
+id: dana_minigame_lose_hav1
+character: dana
+context: minigame_lose
+city: havana
+beats:
+  - npc:
+      en: "Eight ball, corner pocket. Game. I learned on a table exactly this crooked. You can't surprise me with a crooked table."
+      cs: "Osmička, rohová kapsa. Konec. Učila jsem se na stole přesně takhle křivém. Křivým stolem mě nepřekvapíš."
+    replies:
+      flirt:
+        en: "You play like you negotiate. Patient, then deadly."
+        cs: "Hraješ, jak vyjednáváš. Trpělivě a pak smrtelně."
+      joke:
+        en: "The table leans your way. I checked."
+        cs: "Stůl se naklání k tobě. Zkontrolováno."
+      dry:
+        en: "Good game. Your positioning was sharp."
+        cs: "Dobrá hra. Postavení koule jsi měla přesné."
+    reactions:
+      flirt:
+        en: "Patient, then deadly. I'll put that on my business card."
+        cs: "Trpělivě a pak smrtelně. Dám si to na vizitku."
+      joke:
+        en: "It leans everyone's way. I just know where."
+        cs: "Naklání se ke všem. Já jen vím, kam."
+      dry:
+        en: "Positioning is everything. In pool and in budgets."
+        cs: "Postavení je všechno. V kulečníku i v rozpočtech."
+  - npc:
+      en: "The fan above us turns so slowly it's practically decoration. It's thirty-three degrees in here. I won in a sauna."
+      cs: "Větrák nad námi se točí tak pomalu, že je to spíš dekorace. Je tu třicet tři stupňů. Vyhrála jsem v sauně."
+    replies:
+      flirt:
+        en: "The heat suits you. You glow."
+        cs: "Horko ti sluší. Záříš."
+      joke:
+        en: "I lost because of the heat. That's my official statement."
+        cs: "Prohrál jsem kvůli vedru. To je moje oficiální prohlášení."
+      dry:
+        en: "Want some water? There's a cooler by the door."
+        cs: "Dáš si vodu? U dveří je chladicí box."
+    reactions:
+      flirt:
+        en: "I sweat. Glow is the polite word. Thank you for using it."
+        cs: "Potím se. Zářit je zdvořilé slovo. Díky, že jsi ho použil."
+      joke:
+        en: "Rejected. I played in the same heat."
+        cs: "Zamítnuto. Hrála jsem ve stejném vedru."
+      dry:
+        en: "Water. Yes. That's the best offer today."
+        cs: "Vodu. Ano. To je dnes nejlepší nabídka."
+  - npc:
+      en: "My phone has buzzed eleven times since the break. I put it in my bag. Rare event. Witness it."
+      cs: "Od rozstřelu mi telefon zabzučel jedenáctkrát. Dala jsem ho do tašky. Vzácná událost. Buď svědkem."
+    replies:
+      flirt:
+        en: "I'm honoured to have your full attention."
+        cs: "Je mi ctí mít tvou plnou pozornost."
+      joke:
+        en: "Eleven? Your phone also wants a rematch."
+        cs: "Jedenáctkrát? Tvůj telefon taky chce odvetu."
+      dry:
+        en: "Check it if it's important."
+        cs: "Jestli je to důležité, podívej se."
+    reactions:
+      flirt:
+        en: "Full attention. Fewer points. Keep perspective."
+        cs: "Plná pozornost. Míň bodů. Drž si perspektivu."
+      joke:
+        en: "My phone loses to me too. Every evening."
+        cs: "Můj telefon se mnou taky prohrává. Každý večer."
+      dry:
+        en: "It isn't. Not for another fifteen minutes."
+        cs: "Není. Ještě patnáct minut ne."
+  - npc:
+      en: "So. Rematch, or a cold guava juice from the stand on the corner? I'm buying. Winner's privilege."
+      cs: "Tak co. Odveta, nebo studený guávový džus ze stánku na rohu? Platím. Výsada vítěze."
+    replies:
+      flirt:
+        en: "Juice. With you, I'd rather talk than lose."
+        cs: "Džus. S tebou radši mluvím, než prohrávám."
+      joke:
+        en: "Rematch. Loser buys the juice. Which is me. Again."
+        cs: "Odveta. Kdo prohraje, platí džus. Což budu já. Zase."
+      dry:
+        en: "Juice first. Then we'll see."
+        cs: "Nejdřív džus. Pak se uvidí."
+    reactions:
+      flirt:
+        en: "Sensible. You can't lose at juice."
+        cs: "Rozumné. V džusu se prohrát nedá."
+      joke:
+        en: "At least you know your forecast. I like realists."
+        cs: "Aspoň znáš svou prognózu. Mám ráda realisty."
+      dry:
+        en: "Sequencing. Good. That's how my team works."
+        cs: "Správné pořadí. Dobře. Tak to dělá můj tým."
+  - npc:
+      en: "It's getting dark and I have a dinner in Vedado. Good game. Practise your bridge hand, it wobbles. Bye."
+      cs: "Stmívá se a já mám večeři ve Vedadu. Dobrá hra. Procvič si ruku na tágu, třese se. Ahoj."
+    replies:
+      flirt:
+        en: "I'll practise. Then I'll come find you."
+        cs: "Procvičím. A pak si tě najdu."
+      joke:
+        en: "It wobbles on purpose. It's a strategy."
+        cs: "Třese se schválně. To je strategie."
+      dry:
+        en: "Thanks for the game. Enjoy dinner."
+        cs: "Díky za hru. Dobrou chuť."
+    reactions:
+      flirt:
+        en: "Find me with a steadier hand. Bye."
+        cs: "Najdi mě s pevnější rukou. Ahoj."
+      joke:
+        en: "A strategy for losing. Effective. Bye."
+        cs: "Strategie na prohru. Účinná. Ahoj."
+      dry:
+        en: "Thank you. It's a work dinner. Wish me patience. Bye."
+        cs: "Děkuju. Je to pracovní večeře. Popřej mi trpělivost. Ahoj."

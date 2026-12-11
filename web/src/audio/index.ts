@@ -69,6 +69,20 @@ export function installEngineAudio(env: EngineAudioEnv): EngineAudioFeature {
   let paused = false;
 
   const post = (m: EngineMessage): void => node?.port.postMessage(m);
+  // Tank thumps (specs/audio.md "Rána"): drained every frame, one per ram.sound.min_gap_s, none in a pause.
+  let lastThump = -Infinity;
+  const thumps = (isPaused: boolean): void => {
+    const imp = drive.ram.impacts;
+    const r = tuning.ram.sound;
+    if (!isPaused) {
+      for (const i of imp) {
+        if (drive.time - lastThump < r.minGapS) continue;
+        lastThump = drive.time;
+        post({ type: 'thump', a: r.gain * Math.min(1, i.mps / r.fullMps) * (i.chain ? r.chainGain : 1) });
+      }
+    }
+    imp.length = 0;
+  };
   const on = (): boolean => prefs.engine || prefs.tyres;
   const mode = (): EngineOutput | 'off' =>
     !on() || disabled ? 'off' : engineOutput(paused, typeof document !== 'undefined' && document.hidden, env.talking());
@@ -165,6 +179,7 @@ export function installEngineAudio(env: EngineAudioEnv): EngineAudioFeature {
         return;
       }
       syncCar();
+      thumps(isPaused);
       const s = state;
       if (s && steps > 0 && !isPaused) {
         const c = drive.car, inp = drive.input;

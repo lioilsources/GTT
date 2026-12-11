@@ -1,0 +1,60 @@
+# Curated Jakarta spots (same rules as nyc/spots.yaml). Only generic catalog games (no kviz);
+# Jakarta's own games come with their PRs. Commercial places keep a fictional name (R10); the point
+# is a real location of that kind. No ferry: the island boats leave from Muara Angke and Ancol,
+# outside the area.
+spots:
+  - {id: merdeka_square_park, kind: park, name: Lapangan Merdeka, lat: -6.17800, lon: 106.82500}
+  - {id: lapangan_banteng_park, kind: park, name: Lapangan Banteng, lat: -6.17100, lon: 106.83500}
+  - {id: taman_suropati_park, kind: park, name: Taman Suropati, lat: -6.19950, lon: 106.83280}
+  - {id: fatahillah_plaza, kind: plaza, name: Taman Fatahillah, lat: -6.13520, lon: 106.81330}
+  # Minigames (9.5): each on a fitting place
+  - {id: glodok_matches, kind: cafe, name: Warung Kopi Pancoran, lat: -6.14500, lon: 106.81450, minigame: sirky}
+  - {id: kota_cards, kind: bar, name: Bar Kali Besar, lat: -6.13600, lon: 106.81200, minigame: oko}
+  - {id: suropati_draughts, kind: park, name: Taman Suropati Benches, lat: -6.19900, lon: 106.83200, minigame: dama}
+  - {id: glodok_dice, kind: cafe, name: Kedai Teh Petak Sembilan, lat: -6.14300, lon: 106.81450, minigame: desetitisic}
+  - {id: cikini_darts, kind: bar, name: Cikini Darts Corner, lat: -6.19050, lon: 106.83820, minigame: sipky}
+  - {id: pasar_baru_shooting, kind: stand, name: Pasar Baru Shooting Stall, lat: -6.16300, lon: 106.83450, minigame: strelnice}
+  - {id: gambir_taxi, kind: stand, name: Gambir Taxi Rank, lat: -6.17700, lon: 106.83150, minigame: taxi}
+  - {id: mangga_besar_billiards, kind: bar, name: Mangga Besar Billiard Hall, lat: -6.14900, lon: 106.82100, minigame: kulecnik}
+  - {id: sawah_besar_hockey, kind: cafe, name: Sawah Besar Arcade, lat: -6.15900, lon: 106.82750, minigame: hokej}
+  - {id: senayan_drift, kind: plaza, name: Senayan Parking Field, lat: -6.21380, lon: 106.80560, minigame: drift}
+  - {id: medan_merdeka_sprint, kind: plaza, name: Jalan Medan Merdeka Selatan, lat: -6.18150, lon: 106.82700, minigame: sprint}
+  - {id: banteng_mill, kind: park, name: Lapangan Banteng Pavilion, lat: -6.17000, lon: 106.83600, minigame: mlyn}
+  - {id: menteng_reversi, kind: cafe, name: Kedai Kopi Menteng, lat: -6.19500, lon: 106.83400, minigame: reversi}
+  - {id: monas_whack, kind: stand, name: Monas Night Fair Stall, lat: -6.17950, lon: 106.82900, minigame: krtek}
+  # Player garage (specs/cars.md)
+  - {id: harmoni_garage, kind: garage, name: Harmoni Car Park, lat: -6.16550, lon: 106.82000}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_kota_tua, kind: booth, name: Phone booth Kota Tua, lat: -6.13700, lon: 106.81350}
+  - {id: booth_menteng, kind: booth, name: Phone booth Menteng, lat: -6.19400, lon: 106.83150}
+  # Subway entrances (specs/travel.md): MRT and commuter rail stations, no official logos
+  - {id: subway_jakarta_kota, kind: subway, name: Jakarta Kota, lat: -6.13780, lon: 106.81500}
+  - {id: subway_mangga_besar, kind: subway, name: Mangga Besar, lat: -6.14970, lon: 106.82700}
+  - {id: subway_sawah_besar, kind: subway, name: Sawah Besar, lat: -6.16060, lon: 106.82760}
+  - {id: subway_juanda, kind: subway, name: Juanda, lat: -6.16670, lon: 106.83040}
+  - {id: subway_gambir, kind: subway, name: Gambir, lat: -6.17650, lon: 106.83100}
+  - {id: subway_gondangdia, kind: subway, name: Gondangdia, lat: -6.18600, lon: 106.83250}
+  - {id: subway_cikini, kind: subway, name: Cikini, lat: -6.19850, lon: 106.84130}
+  - {id: subway_tanah_abang, kind: subway, name: Tanah Abang, lat: -6.18560, lon: 106.81050}
+  - {id: subway_bundaran_hi, kind: subway, name: Bundaran HI, lat: -6.19150, lon: 106.82300}
+  - {id: subway_dukuh_atas, kind: subway, name: Dukuh Atas, lat: -6.20050, lon: 106.82270}
+  - {id: subway_setiabudi, kind: subway, name: Setiabudi, lat: -6.20900, lon: 106.82170}
+  - {id: subway_bendungan_hilir, kind: subway, name: Bendungan Hilir, lat: -6.21530, lon: 106.81780}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_monas_lawn, kind: photo, name: Monas across Merdeka Square, lat: -6.18100, lon: 106.82600, look: {lat: -6.17540, lon: 106.82715}, subject_m: 140}
+  - {id: photo_istiqlal_cathedral, kind: photo, name: The mosque and the cathedral face to face, lat: -6.16950, lon: 106.83200, look: {lat: -6.16960, lon: 106.83100}, subject_m: 80}
+  - {id: photo_pinisi_harbour, kind: photo, name: Pinisi schooners at Sunda Kelapa, lat: -6.12500, lon: 106.81000, look: {lat: -6.12250, lon: 106.80950}, subject_m: 60}
+  - {id: photo_fatahillah_bikes, kind: photo, name: Colourful bicycles on Fatahillah Square, lat: -6.13560, lon: 106.81340, look: {lat: -6.13460, lon: 106.81300}, subject_m: 40}
+  - {id: photo_kota_intan, kind: photo, name: The old drawbridge over Kali Besar, lat: -6.12980, lon: 106.81150, look: {lat: -6.12900, lon: 106.81170}, subject_m: 30}
+  - {id: photo_thamrin_skyline, kind: photo, name: Towers around the welcome fountain, lat: -6.19300, lon: 106.82300, look: {lat: -6.19600, lon: 106.82300}, subject_m: 150}
+  - {id: photo_petak_sembilan, kind: photo, name: Incense lanes of Petak Sembilan, lat: -6.14350, lon: 106.81400, look: {lat: -6.14390, lon: 106.81310}, subject_m: 30}
+  - {id: photo_sudirman_towers, kind: photo, name: Skyscrapers along Sudirman, lat: -6.21500, lon: 106.81850, look: {lat: -6.20800, lon: 106.82100}, subject_m: 200}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_kerak_telor_monas, kind: food, name: Kerak Telor Cart, lat: -6.18000, lon: 106.83000}
+  - {id: food_bakmi_glodok, kind: food, name: Bakmi Gang Gloria, lat: -6.14450, lon: 106.81550}
+  - {id: food_soto_menteng, kind: food, name: Soto Betawi Menteng, lat: -6.19200, lon: 106.83600}
+  - {id: food_nasi_goreng_kota, kind: food, name: Nasi Goreng Kali Besar, lat: -6.13350, lon: 106.81200}
+  - {id: souvenir_batik_pasar_baru, kind: souvenir, name: Batik House Pasar Baru, lat: -6.16200, lon: 106.83400}
+  - {id: souvenir_wayang_kota, kind: souvenir, name: Wayang Puppet Stall, lat: -6.13500, lon: 106.81250}
+  - {id: souvenir_kites_glodok, kind: souvenir, name: Glodok Kite and Lantern Shop, lat: -6.14650, lon: 106.81500}
+  - {id: bar_cikini, kind: bar, name: Bar Cikini Raya, lat: -6.18900, lon: 106.83750}

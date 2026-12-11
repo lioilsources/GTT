@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player tapped Dana's car on the Malecón when a big wave sprayed over the sea wall and blinded both windscreens. Light scratch, nobody hurt.
+id: dana_crash_hav1
+character: dana
+context: crash
+city: havana
+beats:
+  - npc:
+      en: "Stop. A wave just came over the Malecón wall, I saw nothing but salt water, and then I felt you. Lovely."
+      cs: "Stůj. Přes zídku Malecónu se zrovna přelila vlna, neviděla jsem nic než slanou vodu a pak jsem ucítila tebe. Krása."
+    replies:
+      flirt:
+        en: "At least we met in style. With sea spray."
+        cs: "Aspoň jsme se potkali stylově. S mořskou tříští."
+      joke:
+        en: "The sea started it. I just finished it."
+        cs: "Začalo to moře. Já to jen dokončil."
+      dry:
+        en: "Sorry, that was me. Are you all right?"
+        cs: "Promiň, to jsem byl já. Jsi v pořádku?"
+    reactions:
+      flirt:
+        en: "Style is a dry car and an on-time arrival. We have neither."
+        cs: "Styl je suché auto a příjezd včas. Nemáme ani jedno."
+      joke:
+        en: "The sea doesn't pay for bumpers. Unfortunately."
+        cs: "Moře nárazníky neplatí. Bohužel."
+      dry:
+        en: "I'm fine. Wet, but fine. Thank you for asking first."
+        cs: "Jsem v pořádku. Mokrá, ale v pořádku. Díky, že ses zeptal nejdřív."
+  - npc:
+      en: "Let's pull over by the wall. Not too close. The next wave is already lining up, I can see it."
+      cs: "Zajeďme ke kraji u zídky. Ne moc blízko. Další vlna už se řadí, vidím ji."
+    replies:
+      flirt:
+        en: "Lead the way. I'll follow, carefully this time."
+        cs: "Veď. Pojedu za tebou, tentokrát opatrně."
+      joke:
+        en: "Should we wait for it to apologise too?"
+        cs: "Počkáme, až se omluví i ona?"
+      dry:
+        en: "Pulling over now. Hazards on."
+        cs: "Zajíždím ke kraji. Výstražná světla zapnutá."
+    reactions:
+      flirt:
+        en: "Carefully this time. Good. That's the right lesson."
+        cs: "Tentokrát opatrně. Dobře. To je správné poučení."
+      joke:
+        en: "Waves don't apologise. They schedule."
+        cs: "Vlny se neomlouvají. Ty plánují."
+      dry:
+        en: "Hazards on. Efficient. I appreciate efficient."
+        cs: "Výstražná světla svítí. Efektivní. Efektivitu oceňuju."
+  - npc:
+      en: "Small scratch on the bumper. And salt everywhere. In this city salt eats cars faster than accidents do."
+      cs: "Malý škrábanec na nárazníku. A všude sůl. V tomhle městě sůl sežere auto rychleji než nehody."
+    replies:
+      flirt:
+        en: "You stay remarkably calm for someone covered in salt."
+        cs: "Na někoho od soli zůstáváš pozoruhodně klidná."
+      joke:
+        en: "So technically I'm not the worst thing that happened to your car today."
+        cs: "Takže technicky nejsem to nejhorší, co dnes tvé auto potkalo."
+      dry:
+        en: "I'll pay for the bumper. And a car wash."
+        cs: "Nárazník zaplatím. A mytí taky."
+    reactions:
+      flirt:
+        en: "Calm is a skill. I practise it in meetings."
+        cs: "Klid je dovednost. Trénuju ho na poradách."
+      joke:
+        en: "Technically, no. Practically, you're the one I can talk to."
+        cs: "Technicky ne. Prakticky jsi ten, se kterým můžu mluvit."
+      dry:
+        en: "A bumper and a car wash. That's a complete proposal."
+        cs: "Nárazník a mytí. To je úplný návrh."
+  - npc:
+      en: "Photos, numbers, done. Quickly, please. I have a client at the Hotel Nacional in twenty minutes and I smell like the ocean."
+      cs: "Fotky, čísla, hotovo. Rychle, prosím. Za dvacet minut mám klienta v Hotelu Nacional a voním jako oceán."
+    replies:
+      flirt:
+        en: "The ocean is a good look on you."
+        cs: "Oceán ti sluší."
+      joke:
+        en: "Tell the client it's a new perfume."
+        cs: "Řekni klientovi, že je to nový parfém."
+      dry:
+        en: "Sending my number now."
+        cs: "Posílám ti číslo."
+    reactions:
+      flirt:
+        en: "Noted. Not useful, but noted."
+        cs: "Zapsáno. Ne užitečné, ale zapsáno."
+      joke:
+        en: "Eau de Malecón. He'd probably buy it."
+        cs: "Eau de Malecón. Nejspíš by si ho koupil."
+      dry:
+        en: "Received. Saved as 'wave'. Fitting."
+        cs: "Došlo. Uložené jako „vlna“. Sedí to."
+  - npc:
+      en: "Done. Nine minutes. Drive further from the wall when the sea is like this. The waves don't care who you are. Bye."
+      cs: "Hotovo. Devět minut. Když je moře takhle, jezdi dál od zídky. Vlnám je jedno, kdo jsi. Ahoj."
+    replies:
+      flirt:
+        en: "Maybe next time we meet without the sea in between."
+        cs: "Třeba se příště potkáme bez moře mezi námi."
+      joke:
+        en: "I'll keep to the middle lane. The safe lane."
+        cs: "Budu se držet prostředního pruhu. Toho bezpečného."
+      dry:
+        en: "Will do. Sorry again. Good luck with the client."
+        cs: "Budu. Ještě jednou promiň. Hodně štěstí s klientem."
+    reactions:
+      flirt:
+        en: "Next time, dry and on purpose. Then maybe. Bye."
+        cs: "Příště suše a schválně. Pak možná. Ahoj."
+      joke:
+        en: "The middle lane is also wet. Drive slowly. Bye."
+        cs: "Prostřední pruh je taky mokrý. Jezdi pomalu. Ahoj."
+      dry:
+        en: "Thank you. I'll need it. Bye."
+        cs: "Děkuju. Bude se hodit. Ahoj."

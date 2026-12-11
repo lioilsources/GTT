@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris strolls down Via dei Coronari among the antique shops towards Piazza Navona on a sunny winter morning, a second-hand book under her arm and a cornetto in hand.
+id: iris_street_rom1
+character: iris
+context: street
+city: rome
+beats:
+  - npc:
+      en: "Oh, hello. Sorry, I wasn't looking. I was reading and walking. On cobblestones. My ankles are very brave."
+      cs: "Á, ahoj. Promiň, nedívala jsem se. Četla jsem a šla zároveň. Po kostkách. Moje kotníky jsou velmi statečné."
+    replies:
+      flirt:
+        en: "I'd catch you if you tripped."
+        cs: "Kdybys zakopla, chytím tě."
+      joke:
+        en: "Reading on cobbles. Extreme sport."
+        cs: "Čtení na kostkách. Adrenalinový sport."
+      dry:
+        en: "No harm done. Mind the step there."
+        cs: "Nic se nestalo. Pozor tamhle na schod."
+    reactions:
+      flirt:
+        en: "That's kind. Also a little dramatic. I like it."
+        cs: "To je milé. A trochu dramatické. Líbí se mi to."
+      joke:
+        en: "Rome has eight hundred years of practice tripping readers."
+        cs: "Řím má osm set let praxe v podrážení čtenářů."
+      dry:
+        en: "Thanks. I've met that step before. We have history."
+        cs: "Díky. S tím schodem se znám. Máme spolu historii."
+  - npc:
+      en: "This street is all antique shops. Old mirrors, clocks, chairs nobody sits on. I come for the one shop with a box of old books by the door."
+      cs: "Tahle ulice je samý starožitník. Stará zrcadla, hodiny, židle, na kterých nikdo nesedí. Já chodím kvůli jednomu obchodu, co má u dveří krabici starých knih."
+    replies:
+      flirt:
+        en: "Show me the box. I trust your taste."
+        cs: "Ukaž mi tu krabici. Věřím tvému vkusu."
+      joke:
+        en: "The chairs are resting. They've earned it."
+        cs: "Ty židle odpočívají. Zasloužily si to."
+      dry:
+        en: "What did you find today?"
+        cs: "Co jsi dnes našla?"
+    reactions:
+      flirt:
+        en: "My taste is mostly dusty. But you can borrow it."
+        cs: "Můj vkus je hlavně zaprášený. Ale můžeš si ho půjčit."
+      joke:
+        en: "For three hundred years. I hope I'm that rested one day."
+        cs: "Tři sta let. Doufám, že jednou budu taky tak odpočatá."
+      dry:
+        en: "A travel diary from 1890. Someone walked this street and complained about the mud."
+        cs: "Cestovní deník z roku 1890. Někdo šel touhle ulicí a stěžoval si na bláto."
+  - npc:
+      en: "The cornetto is from the bar on the corner. Apricot jam. It's the third one this week. I'm counting it as research."
+      cs: "Cornetto je z baru na rohu. S meruňkovou marmeládou. Je to třetí tento týden. Počítám to jako výzkum."
+    replies:
+      flirt:
+        en: "There's sugar on your lip. Here, let me."
+        cs: "Máš cukr na rtu. Počkej, já."
+      joke:
+        en: "Research. Into what?"
+        cs: "Výzkum. Čeho?"
+      dry:
+        en: "Three a week is reasonable."
+        cs: "Tři za týden je rozumné."
+    reactions:
+      flirt:
+        en: "Oh. Thank you. That was more romantic than the whole diary."
+        cs: "Ó. Děkuju. To bylo romantičtější než celý ten deník."
+      joke:
+        en: "Into whether apricot beats cream. The study is ongoing."
+        cs: "Jestli meruňka porazí krém. Studie pokračuje."
+      dry:
+        en: "Thank you. I needed a second opinion."
+        cs: "Děkuju. Potřebovala jsem druhý názor."
+  - npc:
+      en: "At the end of the street it opens up into Piazza Navona. It's an old stadium, you know. The square still has the shape of the racetrack."
+      cs: "Na konci ulice se to otevře do Piazza Navona. Je to starý stadion, víš. Náměstí má pořád tvar závodní dráhy."
+    replies:
+      flirt:
+        en: "Then let's walk a lap together."
+        cs: "Tak spolu obejděme jedno kolo."
+      joke:
+        en: "So I can race my car there?"
+        cs: "Takže tam můžu závodit autem?"
+      dry:
+        en: "I didn't know that. Good to know."
+        cs: "To je pro mě novinka. Dobré vědět."
+    reactions:
+      flirt:
+        en: "A slow lap. I walk at reading speed."
+        cs: "Pomalé kolo. Chodím rychlostí čtení."
+      joke:
+        en: "No. Only pigeons and painters race there now. The painters are slower."
+        cs: "Ne. Dnes tam závodí jen holubi a malíři. Malíři jsou pomalejší."
+      dry:
+        en: "Most people walk across it and never notice. Now you'll notice every time."
+        cs: "Většina lidí jím projde a nikdy si nevšimne. Ty si teď všimneš pokaždé."
+  - npc:
+      en: "I have to go. I promised myself one chapter on the fountain steps before lunch. If I see you there, I'll pretend I'm not shy."
+      cs: "Musím jít. Slíbila jsem si jednu kapitolu na schodech u kašny před obědem. Jestli tě tam uvidím, budu dělat, že nejsem stydlivá."
+    replies:
+      flirt:
+        en: "I'll pretend I'm just passing by."
+        cs: "Budu dělat, že jdu jen kolem."
+      joke:
+        en: "I'll bring a cornetto. For the research."
+        cs: "Přinesu cornetto. Pro výzkum."
+      dry:
+        en: "Enjoy the chapter. See you."
+        cs: "Užij si kapitolu. Uvidíme se."
+    reactions:
+      flirt:
+        en: "Then we'll both be pretending. That's practically a date. Bye."
+        cs: "Tak budeme předstírat oba. To je skoro rande. Ahoj."
+      joke:
+        en: "Apricot. The study needs controls. Bye."
+        cs: "Meruňkové. Studie potřebuje kontrolní vzorek. Ahoj."
+      dry:
+        en: "Thank you. See you. Maybe at the fountain."
+        cs: "Děkuju. Uvidíme se. Možná u kašny."

@@ -11,7 +11,8 @@ export type EngineMessage =
   | { type: 'profile'; profile: EngineProfile }
   | ({ type: 'control' } & SynthControl)
   | { type: 'volumes'; engine: number; tyres: number }
-  | { type: 'run'; on: boolean; fadeS: number };
+  | { type: 'run'; on: boolean; fadeS: number }
+  | { type: 'thump'; a: number };
 
 // Minimal typings of the AudioWorkletGlobalScope (not in lib.dom).
 interface WorkletPort {
@@ -38,6 +39,7 @@ class EngineProcessor extends AudioWorkletProcessor {
       else if (m.type === 'profile') this.synth.setProfile(m.profile);
       else if (m.type === 'control') this.synth.set(m);
       else if (m.type === 'volumes') this.synth.setVolumes(m.engine, m.tyres);
+      else if (m.type === 'thump') this.synth.thump(m.a);
       else this.synth.setRunning(m.on, m.fadeS);
     };
   }

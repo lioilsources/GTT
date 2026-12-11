@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya right after the player beat her at air hockey in an arcade by Alexanderplatz; she drags them out into the cold wind for a currywurst.
+id: maya_minigame_win_ber1
+character: maya
+context: minigame_win
+city: berlin
+beats:
+  - npc:
+      en: "No way. Seven to five? I had a whole video planned. \"Maya wins at Alex.\" Now it's \"Maya loses at Alex.\" Less catchy."
+      cs: "To snad ne. Sedm ku pěti? Měla jsem naplánované celé video. „Maya vyhrává na Alexu.“ Teď je to „Maya prohrává na Alexu.“ Méně chytlavé."
+    replies:
+      flirt:
+        en: "Post it anyway. You look great losing."
+        cs: "Stejně ho dej ven. Prohrávat ti sluší."
+      joke:
+        en: "Call it \"Maya lets someone win at Alex.\""
+        cs: "Nazvi to „Maya nechá někoho vyhrát na Alexu“."
+      dry:
+        en: "Good game. You were fast."
+        cs: "Dobrá hra. Bylas rychlá."
+    reactions:
+      flirt:
+        en: "Okay, that's going in the caption. Without your face. Privacy."
+        cs: "Dobře, to dám do popisku. Bez tvého obličeje. Soukromí."
+      joke:
+        en: "Ooh. Generous Maya. My followers will love her."
+        cs: "Óóó. Velkorysá Maya. Sledující ji budou milovat."
+      dry:
+        en: "Fast, but you were faster. Annoying."
+        cs: "Rychlá, ale ty rychlejší. Otravné."
+  - npc:
+      en: "Okay, loser buys. That's me. Come on, there's a currywurst stand outside. The wind on Alexanderplatz is brutal, so eat fast."
+      cs: "Dobře, poražený platí. To jsem já. Pojď, venku je stánek s currywurstem. Vítr na Alexanderplatzu je brutální, tak jez rychle."
+    replies:
+      flirt:
+        en: "Wind and you. I can handle both."
+        cs: "Vítr a ty. Zvládnu obojí."
+      joke:
+        en: "Currywurst with a view of the TV tower. Very fancy."
+        cs: "Currywurst s výhledem na televizní věž. Velmi luxusní."
+      dry:
+        en: "Thanks. I'm hungry anyway."
+        cs: "Díky. Stejně mám hlad."
+    reactions:
+      flirt:
+        en: "Bold words for someone without a hat."
+        cs: "Odvážná slova od někoho bez čepice."
+      joke:
+        en: "The tower is free. The sauce is extra."
+        cs: "Věž je zdarma. Omáčka se platí zvlášť."
+      dry:
+        en: "Good. Hungry people are honest."
+        cs: "Dobře. Hladoví lidi jsou upřímní."
+  - npc:
+      en: "Pommes or bread? Always pommes. Bread is for people who've given up. Also my hair is now officially a sculpture. Thanks, wind."
+      cs: "Hranolky, nebo chleba? Vždycky hranolky. Chleba je pro lidi, co to vzdali. A moje vlasy jsou teď oficiálně socha. Díky, větře."
+    replies:
+      flirt:
+        en: "A beautiful sculpture. Museum quality."
+        cs: "Krásná socha. Muzejní kvalita."
+      joke:
+        en: "Very Bauhaus. Clean lines."
+        cs: "Velmi bauhausové. Čisté linie."
+      dry:
+        en: "Pommes, then. Agreed."
+        cs: "Tak hranolky. Souhlas."
+    reactions:
+      flirt:
+        en: "Museum quality? Museum Island is right there. Don't tempt me."
+        cs: "Muzejní kvalita? Muzejní ostrov je hned tady. Nepokoušej mě."
+      joke:
+        en: "Clean lines? It's a bird's nest. A Bauhaus bird's nest."
+        cs: "Čisté linie? Je to ptačí hnízdo. Bauhausové ptačí hnízdo."
+      dry:
+        en: "Agreed. Pommes is the only correct answer."
+        cs: "Souhlas. Hranolky jsou jediná správná odpověď."
+  - npc:
+      en: "Can I at least film you eating? Just your hands and the sauce. \"Today's winning hands at Alexanderplatz.\" No face, promise."
+      cs: "Můžu tě aspoň natočit, jak jíš? Jen ruce a omáčku. „Dnešní vítězné ruce Alexanderplatzu.“ Bez obličeje, slibuju."
+    replies:
+      flirt:
+        en: "Only if you're in the next shot."
+        cs: "Jen když budeš v dalším záběru."
+      joke:
+        en: "My hands are shy. They need a manager."
+        cs: "Moje ruce se stydí. Potřebují manažera."
+      dry:
+        en: "Fine. Hands only."
+        cs: "Dobře. Jen ruce."
+    reactions:
+      flirt:
+        en: "Deal. But my hair stays out of it."
+        cs: "Platí. Ale vlasy do toho nepleť."
+      joke:
+        en: "I'm the manager now. Ten percent of the fries."
+        cs: "Teď jsem manažerka já. Deset procent hranolek."
+      dry:
+        en: "Hands only. Professional. I like that."
+        cs: "Jen ruce. Profesionální. To se mi líbí."
+  - npc:
+      en: "Done. It's cute. The tower is lit up behind your fork. Rematch next week, same table. I'll be practising every night."
+      cs: "Hotovo. Je to roztomilé. Za tvou vidličkou svítí věž. Odveta příští týden, stejný stůl. Budu trénovat každý večer."
+    replies:
+      flirt:
+        en: "Every night? Then I'll come watch."
+        cs: "Každý večer? Tak se přijdu dívat."
+      joke:
+        en: "Practise on the wind first. It's undefeated."
+        cs: "Trénuj nejdřív na větru. Ten je neporažený."
+      dry:
+        en: "Next week. I'll be there."
+        cs: "Příští týden. Budu tam."
+    reactions:
+      flirt:
+        en: "Watching is distracting. That's the point, isn't it? Bye."
+        cs: "Dívání rozptyluje. O to ti jde, co? Ahoj."
+      joke:
+        en: "The wind cheats. It's on everybody's side. Bye."
+        cs: "Vítr podvádí. Je na straně všech. Ahoj."
+      dry:
+        en: "Good. Bring your fast hands. Bye."
+        cs: "Dobře. Přines rychlé ruce. Ahoj."
