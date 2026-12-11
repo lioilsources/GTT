@@ -498,3 +498,167 @@ balíček 4,1 MB (archiv 3,0 MB, chunky 2,7 MB), daleko pod cílem 12 MB (X11). 
   Aberdeen Tunnel končí na hranici oblasti a jako slepý tunel vypadne.
 - **Trajekty:** 30 tras v `ferries.pb` (linky přes přístav i k ostrovům, jen jako čáry, bez jmen
   dopravců v klientech); přístaviště Central, Wan Chai a Tsim Sha Tsui jsou spoty `kind: ferry`.
+
+## Havana v číslech (M13)
+
+Habana Vieja, Centro Habana, celý Malecón, Vedado po Plaza de la Revolución a ústí řeky Almendares
+(Torreón de La Chorrera), přes vjezd do zálivu El Morro, La Cabaña a Casablanca
+(`plans/M13_HAVANA.md` X1): 4 888 uzlů, 7 160 hran (2 877 ponechaných), 19 398 hmot budov,
+432 chunků, 39 spotů, žádné tramvaje, 7 770 stromů (OSM 1 164, zbytek Poissonův výsev),
+2 trasy lodiček (Casablanca, Regla), balíček 3,4 MB (archiv 2,5 MB, chunky 2,8 MB), daleko pod cílem
+12 MB (X11). Build bez fetch ~20 s; fetch ~23 min (souběžně s dalšími čtyřmi městy).
+
+- **Jména:** `name_langs: [es]` (X6); Overture vede Malecón jako „Malecón (Avenida de Antonio Maceo)“.
+- **Výšky budov:** Overture, `default_height_m` 10 (nízká koloniální zástavba); 15 hero budov
+  spárovaných s hmotou. Tři pevnosti (Real Fuerza, La Punta, Torreón de La Chorrera) a Hotel
+  Nacional, nádraží a Bacardího věž musely na těžiště budovy z Overture (body z paměti padaly
+  vedle; na původním bodu Muzea výtvarných umění stála jiná budova).
+- **Moře:** oceánský polygon Overture oblast mine a Bahía de La Habana je jen popisek
+  (`physical`), proto `sea_from_land: true`; `water_labels` pojmenují Estrecho de Florida u
+  Malecónu a záliv, `water_class_by_name` obojí → `sea` (145 kusů moře).
+- **Staré město:** ulice Habana Vieja jsou v Overture `residential` nebo `pedestrian`, spoty u Plaza
+  Vieja a Obispa byly přes 250 m od ponechané silnice; `road_keep_names` Cuba, O'Reilly, Compostela,
+  Muralla, Lamparilla (Obispo zůstává pěší).
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), terén −3…104 m; převýšení výchozí
+  2,0. Nejstrmější Carretera de la Cabaña 12,2 %; validate projde bez `validate_terrain`
+  (okraj silnice mimo terén 91 vzorků z 56 595, nejhůř 4,4 m Estrada Palma v Casablance).
+- **Túnel de la Bahía de La Habana:** motorway s `is_tunnel`, ponechaný; El Morro, La Cabaña a
+  Casablanca jsou dosažitelné autem ze startu na Malecónu (validate). Tunely Malecónu a Avenidy 31
+  pod Almendares končí na hranici oblasti.
+- **Metro:** Havana nemá metro, spoty `kind: subway` nejsou (tlačítko Metro se neukáže,
+  `specs/travel.md`); rychlý přesun je taxi a lodička Muelle Luz – Casablanca (`kind: ferry`).
+
+## Paříž v číslech (M14)
+
+Trocadéro a Champ de Mars s Eiffelovou věží, Étoile a Champs-Élysées, Concorde, Tuileries a Louvre,
+Île de la Cité a Île Saint-Louis, Marais po Bastilu, Latinská čtvrť, Saint-Germain a Lucemburská
+zahrada, Invalidovna, Opéra, Pigalle a Montmartre (`plans/M14_PARIZ.md` X1, ~25 km²): 13 381 uzlů,
+15 455 hran (5 290 ponechaných, z toho 22 spojek a 274 spojek kvůli jednosměrkám), 10 632 hmot
+budov, 419 chunků, 49 spotů, žádné tramvaje (v oblasti nejsou), 26 047 stromů (OSM 24 653, Poissonův
+výsev 1 676), 3 trasy lodí po Seině (jen kulisa, žádná přístaviště), balíček 3,8 MB (chunky 2,9 MB,
+LOD 0,3 MB), daleko pod cílem 12 MB (X10). Build s fetch ~23 min (stahování souběžně s dalšími
+městy), `-force` bez stahování ~35 s.
+
+- **Jména:** `name_langs: [fr]` (X6), diakritika (é, è, ç, œ) se systémovými písmy.
+- **Silnice:** Champs-Élysées je v Overture `primary`; Montmartre (Rue Lepic, Rue Lamarck, Rue
+  Norvins, Rue des Abbesses) a ostrovy (Rue Saint-Louis en l'Île) jsou `residential`
+  / `living_street`, ponechané přes `road_keep_names`. Rue de Rivoli je od 2024 skoro celá
+  `residential` (auta omezená), zůstává uličkou.
+- **Výšky budov:** Overture, `default_height_m` 20 (haussmannovské bloky); 17 z 17 budovových hero
+  památek našlo budovu, 8 památek jsou náměstí, mosty a zahrady (`kind: plaza`). Kotvy velkých
+  zahrad (Tuileries, Lucemburská zahrada) a Eiffelovky posunuté k okraji, ať jsou do
+  `discover_radius_m` od silnice.
+- **Terén:** AWS Terrain Tiles z15 (120 dlaždic), DEM 22–132 m (Seina ~27 m, Montmartre 130 m),
+  převýšení 2 z `tuning.yaml`. Nejprudší úseky ve `steepest.json` jsou ze strmých ulic Passy pod
+  Trocadérem (Rue Beethoven 13 %) a Montmartru (Rue Caulaincourt 10 %); Place Saint-Michel
+  a Rue Dauphine (~10 %) jsou artefakt povrchového modelu u nábřeží (skutečně rovné).
+- **Mosty:** 80 hran na mostovkách, 14 nájezdů rozdělených u břehu. Pont Marie pokračuje rovně do
+  Rue des Deux Ponts přes 7 m kus bez příznaku mostu, takže jeden vzorek mostovky u přistání se
+  počítá „nad“ ulicí, do které vede (0,2 m): `validate_terrain: {low_deck_samples: 1}` jen pro
+  Paříž. Quai de l'Archevêché (jižně od Notre-Dame) leží v Overture kus nad vodou Seiny a terén ho
+  bere jako nevyznačený most (46 m nad vodou). 150 vzorků pod plnou světlostí (jen varování).
+- **Voda:** Seina (`La Seine`, ramena `Bras de la Monnaie` a `Bras Marie`) jako řeka, Bassin de
+  l'Arsenal jako kanál; žádné `water_class_by_name` ani `sea_from_land` nebylo potřeba.
+
+## Londýn v číslech (M15)
+
+Westminster a Whitehall, St James's a Buckinghamský palác, Mayfair a východní Hyde Park s Hyde
+Park Corner a Marble Arch, Soho, Covent Garden, Bloomsbury, Holborn, City po Tower a Tower Bridge
+se St Katharine Docks, jižní břeh od Lambethu přes Waterloo a Southwark po Bermondsey
+(`plans/M15_LONDYN.md` X1, asi 26 km²): 17 078 uzlů, 19 304 hran (6 337 ponechaných),
+15 939 hmot budov, 442 chunků, 54 spotů, žádné tramvaje, 21 223 stromů (OSM 14 074, Poissonův
+výsev 7 149), 21 tras lodí po Temži, balíček 3,8 MB (chunky 2,8 MB, LOD 36 dlaždic 327 kB), daleko
+pod cílem 12 MB (X10). Build ~25 min, z toho stahování Overture ~24 min (pět měst souběžně);
+kroky bez fetch ~25 s.
+
+- **Jízda a jednotky:** `drive_side: left` jako Tokio a Hongkong, `units: imperial` (mph) jako
+  New York.
+- **Jména:** `name_langs: [en]`; `road_keep_names` drží ulice, které Overture vede jako
+  residential nebo unclassified (The Mall, Birdcage Walk, Constitution Hill, Old Compton Street,
+  Cornhill, Southwark Street, Tooley Street, …).
+- **Výšky budov:** Overture, `default_height_m` 15; landmark matcher spároval všech 18 budov.
+  Tower Bridge má v Overture dvě věže jako samostatné budovy nad řekou, bod památky proto leží
+  na severní věži (bod uprostřed mostu nad vozovkou budovu nenašel).
+- **Voda:** Temže je v Overture řeka (`WATER_RIVER` 65 kusů), bez `water_class_by_name`
+  a `sea_from_land`; validate: terén ve vodě 0 vzorků nad hladinou.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), DEM −8,2–43,0 m, terén po
+  převýšení 2 z `tuning.yaml` −4,4–71,2 m; nejstrmější King William Street 6,8 %. Bez tolerancí
+  `validate_terrain`: okraj silnice mimo terén 32 z 81 547 vzorků, pás vozovky 4 vzorky
+  (nejvýš 0,18 m: Park Lane, City Road, Waterloo Place).
+- **Mosty:** Lambeth, Westminster, Waterloo, Blackfriars, Southwark, London Bridge a Tower
+  Bridge jako mostovky (82 hran); u Blackfriars, Waterloo, Lambeth a London Bridge se nájezd
+  dělí na hraně břehu. 59 vzorků mostovek je pod plnou podjezdnou výškou (jen varování).
+- **Lodě po Temži:** 21 tras v `ferries.pb`; přístaviště Westminster, Embankment, Bankside
+  a London Bridge City jsou spoty `kind: ferry` (bez jména dopravce). Tower Pier vypadl: leží
+  ~300 m od ponechané silnice za hradbami Toweru.
+
+## Berlín v číslech (M16)
+
+Mitte (Unter den Linden, Muzejní ostrov, Alexanderplatz, Hackescher Markt, Spandauer Vorstadt),
+Tiergarten s Braniborskou bránou, Reichstagem a Siegessäule, Potsdamer Platz a Kulturforum,
+Gedenkstätte Berliner Mauer na Bernauer Straße, jih Prenzlauer Bergu, sever Kreuzbergu (Checkpoint
+Charlie, Oranienstraße) a Friedrichshain podél Sprévy s East Side Gallery a Oberbaumbrücke
+(`plans/M16_BERLIN.md` X1, asi 26 km²): 12 037 uzlů, 13 176 hran (4 617 ponechaných, po rozdělení
+nájezdů mostů 12 043 / 13 182), 10 207 hmot budov (8 duplicit vypadlo), 443 chunků, 49 spotů,
+1 136 hran tramvají a 69 zastávek (východní síť), 31 023 stromů (OSM 20 184, Poissonův výsev
+10 839), žádné trajekty, 13 z 13 památek-budov přichycených k půdorysu. Balíček 3,4 MB (archiv
+2,6 MB, chunky 2,6 MB, LOD 38 dlaždic 369 kB), daleko pod cílem 12 MB (X11). Build s fetch ~21 min
+(stahování souběžně s dalšími čtyřmi městy), `-force` bez stahování ~30 s.
+
+- **Jména:** `name_langs: [de]` (X6); ä, ö, ü a ß vykreslí systémová písma.
+- **Výšky budov:** Overture, `default_height_m` 20 (berlínská římsa kolem 22 m); Fernsehturm 368 m
+  se kreslí jako ostatní budovy.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), DEM 23,6–83,3 m, z0 28 m;
+  rovina údolí Sprévy, jen Prenzlauer Berg mírně stoupá. Výchozí tolerance `validate_terrain`
+  stačí, žádná výjimka.
+- **Voda:** Spréva je řeka ve dvou úrovních podle odhadu z břehů (pod Mühlendammem ~30 m n. m.,
+  nad ním ~32 m), Spreekanal, Landwehrkanal a Flutgraben jsou kanály (60 kusů řeky, 36 kanálu,
+  62 jezer a rybníků, 45 malých). Odhad z břehů povrchového modelu dal Landwehrkanalu 35,7 m, nad
+  mostovku Köthener Brücke (validate: 2 vzorky mostu méně než 2 m nad vodou); `water_level_m`
+  Landwehrkanal 32,3 m (skutečná hladina horní Sprévy) to spraví. Zůstává 24 vzorků mostů pod
+  plnou světlostí (jen varování, nízké berlínské mosty).
+- **Start:** Unter den Linden u Braniborské brány a Pariser Platz jsou v Overture `residential`
+  jen pro dopravní obsluhu; ponechaná primární silnice začíná u Wilhelmstraße. Start je na jižním
+  (východním směrem) jízdním pásu za Wilhelmstraße, směr Muzejní ostrov.
+- **Prenzlauer Berg:** Kollwitzplatz leží 300 m uvnitř rezidenčních ulic; `road_keep_names`
+  Wörther Straße, Kollwitzstraße a Knaackstraße ho napojí na Prenzlauer Allee.
+- **Mosty:** nájezdy rozdělené u břehu (Moltkebrücke, Köthener Brücke, Paulstraße,
+  Konrad-Adenauer-Straße, Tucholskystraße); 66 hran mostovek, terén pod mostovkami 0 vzorků nad.
+
+## Řím v číslech (M17)
+
+Centro Storico (Pantheon, Piazza Navona, Campo de' Fiori, Trevi, Piazza di Spagna, Piazza del
+Popolo), Fóra a Koloseum, Palatino a Circo Massimo, Aventino, Testaccio po Piramide, Caracalla,
+Trastevere a Gianicolo, Borgo a Prati po Castel Sant'Angelo, Monti, Esquilino a Termini a jižní
+část Villa Borghese, ~25 km² (`plans/M17_RIM.md` X1): 11 664 uzlů, 14 049 hran (5 153
+ponechaných), 9 405 hmot budov, 423 chunků, 48 spotů, 411 hran tramvají a 20 zastávek, 21 242
+stromů (OSM 4 817, zbytek Poissonův výsev), 1 trasa lodí, balíček 4,0 MB (archiv 3,1 MB, chunky
+3,0 MB, LOD 33 dlaždic 378 kB), daleko pod cílem 12 MB. Fetch ~21 min (pět měst souběžně),
+build bez fetch ~35 s.
+
+- **Jména:** `name_langs: [it]` (X6); titulky pohlednic italsky v obou jazycích.
+- **Výšky budov:** Overture, `default_height_m` 16 (pěti- a šestipatrové paláce); všech 12 hero
+  památek s výškou má budovu (Koloseum, Pantheon, Castel Sant'Angelo, Vittoriano, Piramide…),
+  zbylých 13 jsou náměstí a parky (`kind: plaza`).
+- **Start:** Via dei Fori Imperiali je v Overture `service` se zákazem motorových vozidel (jen
+  bus, taxi a zásobování), proto start na jednosměrné Via di San Gregorio od Circo Massimo směr
+  Konstantinův oblouk a Koloseum (X2). Via Labicana je jednosměrka od Kolosea.
+- **Ponechané podle jména:** Via del Corso (v Overture `unclassified`/`living_street`, ZTL),
+  Via del Babuino, Via di Ripetta, Via Giulia, Via della Conciliazione, Via di Santa Sabina.
+  Centrum kolem Pantheonu a Piazza Navona nemá ponechanou silnici: spoty tam jsou až 257 m od ní
+  (varování, dojede se uličkami).
+- **Vatikán:** oblast končí na hranici u Piazza Pio XII (lon 12,459); Piazza San Pietro je
+  památka `kind: plaza` na okraji, silnice za vatikánskými zdmi v balíčku nejsou.
+- **Voda:** Tibera je v Overture `Tevere`, `river` (57 kusů řeky), bez `water_class_by_name`
+  a `sea_from_land`; 12 jezírek, 212 malých vod (kašny).
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), terén 6,8–143,5 m, převýšení 2
+  z `tuning.yaml`. Sedm pahorků i Gianicolo a Monteverde jsou v terénu vidět.
+- **Tolerance `validate_terrain`** (jen Řím): Viale Gabriele D'Annunzio stoupá z Piazza del Popolo
+  na Pincio ve vracečkách pod Valadierovými opěrnými zdmi, jedna mřížka 8 m neunese obě ramena:
+  pás vozovky nejvýš 8,97 m od terénu (`road_strip_max_m` 9,5); podíly zůstávají ve výchozích
+  (okraj silnice mimo terén 241 z 54 764 vzorků, pás 235 z 83 101, terén nad silnicí 548
+  z 261 447, nejvýš 5,5 m na Via Ambrogio Traversari v Monteverde).
+- **Mosty:** 52 hran mostovek (mosty přes Tiberu), 131 vzorků pod plnou světlostí (jen varování); Overture
+  nemá jako most úsek Lungotevere Arnaldo da Brescia nad vodou (82 m, `unflagged bridge`).
+- **Lodě:** v `ferries.pb` jedna trasa (výletní lodě po Tibeře), jen jako kulisa; spoty
+  `kind: ferry` nejsou, pravidelná osobní linka v oblasti není (X9).

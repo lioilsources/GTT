@@ -1,0 +1,30 @@
+# Hand-curated La Habana landmarks (same rules as nyc/landmarks.yaml). Coordinates approximate; Ol1n checks (M13).
+# R10 / X5: public buildings, churches, forts, squares and parks by their real name; the art deco
+# tower of a rum company is named descriptively (Torre Art Déco), no shops or brands. X7: no flags,
+# political symbols, murals or memorials; Plaza de la Revolución only as the open square.
+landmarks:
+  - {id: capitolio, name: El Capitolio, lat: 23.13524, lon: -82.35971, height_m: 92, hero: true}
+  - {id: gran_teatro, name: Gran Teatro de La Habana, lat: 23.13690, lon: -82.35958, height_m: 35, hero: true}
+  - {id: catedral, name: Catedral de La Habana, lat: 23.14135, lon: -82.35185, height_m: 34, hero: true}
+  - {id: plaza_de_armas, name: Plaza de Armas, lat: 23.14030, lon: -82.35030, kind: plaza, hero: true}
+  - {id: plaza_vieja, name: Plaza Vieja, lat: 23.13600, lon: -82.35050, kind: plaza, hero: true}
+  - {id: real_fuerza, name: Castillo de la Real Fuerza, lat: 23.14109, lon: -82.34969, height_m: 20, hero: true}
+  - {id: el_morro, name: Castillo del Morro, lat: 23.15050, lon: -82.35667, height_m: 30, hero: true}
+  - {id: la_cabana, name: Fortaleza de La Cabaña, lat: 23.14598, lon: -82.34865, height_m: 15, hero: true}
+  - {id: la_punta, name: Castillo de San Salvador de la Punta, lat: 23.14617, lon: -82.35758, height_m: 12, hero: true}
+  - {id: malecon, name: Malecón, lat: 23.14400, lon: -82.36900, kind: plaza, hero: true}
+  - {id: paseo_del_prado, name: Paseo del Prado, lat: 23.14080, lon: -82.35820, kind: plaza, hero: true}
+  - {id: hotel_nacional, name: Hotel Nacional, lat: 23.14349, lon: -82.38069, height_m: 60, hero: true}
+  - {id: plaza_de_la_revolucion, name: Plaza de la Revolución, lat: 23.12260, lon: -82.38640, kind: plaza, hero: true}
+  - {id: bellas_artes, name: Museo de Bellas Artes, lat: 23.14002, lon: -82.35734, height_m: 20, hero: true}
+  - {id: torre_art_deco, name: Torre Art Déco, lat: 23.13889, lon: -82.35706, height_m: 47, hero: true}
+  - {id: callejon_de_hamel, name: Callejón de Hamel, lat: 23.13670, lon: -82.37660, kind: plaza, hero: true}
+  - {id: coppelia, name: Parque Coppelia, lat: 23.13950, lon: -82.38340, kind: plaza, hero: true}
+  - {id: escalinata, name: Escalinata de la Universidad, lat: 23.13500, lon: -82.38170, kind: plaza, hero: true}
+  - {id: parque_central, name: Parque Central, lat: 23.13740, lon: -82.35840, kind: plaza, hero: true}
+  - {id: fuente_india, name: Fuente de la India, lat: 23.13380, lon: -82.35830, kind: plaza, hero: true}
+  - {id: barrio_chino_gate, name: Pórtico del Barrio Chino, lat: 23.13368, lon: -82.36113, height_m: 10, hero: true}
+  - {id: santo_angel, name: Iglesia del Santo Ángel Custodio, lat: 23.14174, lon: -82.35589, height_m: 40, hero: true}
+  - {id: lonja, name: Lonja del Comercio, lat: 23.13813, lon: -82.34853, height_m: 35, hero: true}
+  - {id: estacion_central, name: Estación Central, lat: 23.12768, lon: -82.35210, height_m: 30, hero: true}
+  - {id: torreon_chorrera, name: Torreón de La Chorrera, lat: 23.13208, lon: -82.40955, height_m: 12, hero: true}

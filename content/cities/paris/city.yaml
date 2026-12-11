@@ -1,0 +1,28 @@
+id: paris
+name: Paris
+origin: {lat: 48.8656, lon: 2.3212}   # Place de la Concorde
+drive_side: right
+units: metric
+area: area.geojson           # M14: Trocadéro and the Eiffel Tower, Étoile, Champs-Élysées, Louvre, the islands, Marais to Bastille, Latin Quarter, Saint-Germain, Montmartre (plans/M14_PARIZ.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+# Montmartre lanes, the islands and the Marais are residential or unclassified in Overture: kept by
+# name so the car reaches Sacré-Cœur, Île Saint-Louis and Place des Vosges on the main streets.
+road_keep_names: [Rue Lepic, Rue Caulaincourt, Rue Lamarck, Rue Custine, Rue des Abbesses, Rue Norvins, Rue Saint-Louis en l'Île, Rue des Francs-Bourgeois, Rue de Birague]
+name_langs: [fr]             # X6: French names (é, è, ç, œ render with the system fonts)
+style: style.yaml            # style J (Paris watercolour / Haussmann), specs/style.md
+start: {lat: 48.86680, lon: 2.31780, heading_deg: 295, street: Avenue des Champs-Élysées}   # X2: lower Champs-Élysées by Concorde, towards the Arc de Triomphe
+default_height_m: 20         # X4: Haussmann blocks, six to seven storeys
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes
+# buildings). The Seine at ~27 m, the butte Montmartre rises to 130 m, the Montagne
+# Sainte-Geneviève to ~60 m.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+# Validate tolerance for this city only (tuning.yaml terrain.pipeline keeps the strict defaults):
+# the Pont Marie deck runs straight on into Rue des Deux Ponts on Île Saint-Louis (a 7 m unflagged
+# piece of the bridge in Overture between them), so one deck sample next to the landing is counted
+# as "over" the street it continues into, 0.2 m above it (docs/citypack.md "Paříž v číslech").
+validate_terrain: {low_deck_samples: 1}

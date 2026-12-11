@@ -1,0 +1,59 @@
+# Curated Rome spots (same rules as nyc/spots.yaml). Generic catalog games only (no kviz, no
+# city-only games of other cities); Rome's own games come with their PRs.
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+# No ferry: the Tiber has no regular passenger line inside the area (plans/M17_RIM.md).
+spots:
+  - {id: piazza_navona_square, kind: plaza, name: Piazza Navona, lat: 41.89950, lon: 12.47320}
+  - {id: pincio_gardens, kind: park, name: Pincio, lat: 41.91150, lon: 12.47950}
+  - {id: colle_oppio_park, kind: park, name: Parco del Colle Oppio, lat: 41.89300, lon: 12.49550}
+  - {id: giardino_degli_aranci, kind: park, name: Giardino degli Aranci, lat: 41.88480, lon: 12.47920}
+  # Minigames (9.5): each on a fitting place
+  - {id: testaccio_matches, kind: bar, name: Bar del Mattatoio, lat: 41.87750, lon: 12.47550, minigame: sirky}
+  - {id: trastevere_cards, kind: bar, name: Bar Vicolo del Cinque, lat: 41.89050, lon: 12.46950, minigame: oko}
+  - {id: borghese_draughts, kind: park, name: Villa Borghese Benches, lat: 41.91250, lon: 12.48400, minigame: dama}
+  - {id: oppio_mill, kind: park, name: Colle Oppio Pergola, lat: 41.89250, lon: 12.49700, minigame: mlyn}
+  - {id: campo_dice, kind: cafe, name: Caffè del Rione, lat: 41.89500, lon: 12.47180, minigame: desetitisic}
+  - {id: monti_darts, kind: bar, name: Bar Salita dei Gatti, lat: 41.89550, lon: 12.49300, minigame: sipky}
+  - {id: navona_shooting, kind: stand, name: Navona Shooting Stall, lat: 41.89850, lon: 12.47300, minigame: strelnice}
+  - {id: prati_cards, kind: cafe, name: Caffè Cola di Rienzo, lat: 41.90700, lon: 12.46600, minigame: prsi}
+  - {id: esquilino_billiards, kind: bar, name: Sala Biliardo Esquilino, lat: 41.89600, lon: 12.50400, minigame: kulecnik}
+  - {id: termini_taxi, kind: stand, name: Piazza dei Cinquecento Taxi Rank, lat: 41.90100, lon: 12.49900, minigame: taxi}
+  - {id: circo_sprint, kind: plaza, name: Circo Massimo, lat: 41.88550, lon: 12.48600, minigame: sprint}
+  - {id: porta_capena_drift, kind: plaza, name: Piazza di Porta Capena, lat: 41.88350, lon: 12.48900, minigame: drift}
+  - {id: ghetto_reversi, kind: cafe, name: Caffè del Portico, lat: 41.89250, lon: 12.47750, minigame: reversi}
+  - {id: termini_hockey, kind: cafe, name: Sala Giochi Marsala, lat: 41.90050, lon: 12.50300, minigame: hokej}
+  # Player garage (specs/cars.md)
+  - {id: ludovisi_garage, kind: garage, name: Rimessa Ludovisi, lat: 41.90800, lon: 12.49000}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_trastevere, kind: booth, name: Phone booth Trastevere, lat: 41.88850, lon: 12.47150}
+  - {id: booth_monti, kind: booth, name: Phone booth Monti, lat: 41.89650, lon: 12.49250}
+  # Subway entrances (specs/travel.md): no official logos, line as a label only
+  - {id: subway_lepanto, kind: subway, name: Lepanto, lat: 41.91350, lon: 12.46650}
+  - {id: subway_flaminio, kind: subway, name: Flaminio, lat: 41.91160, lon: 12.47570}
+  - {id: subway_spagna, kind: subway, name: Spagna, lat: 41.90600, lon: 12.48300}
+  - {id: subway_barberini, kind: subway, name: Barberini, lat: 41.90380, lon: 12.48850}
+  - {id: subway_repubblica, kind: subway, name: Repubblica, lat: 41.90200, lon: 12.49550}
+  - {id: subway_termini, kind: subway, name: Termini, lat: 41.90080, lon: 12.50100}
+  - {id: subway_vittorio_emanuele, kind: subway, name: Vittorio Emanuele, lat: 41.89500, lon: 12.50450}
+  - {id: subway_cavour, kind: subway, name: Cavour, lat: 41.89450, lon: 12.49350}
+  - {id: subway_colosseo, kind: subway, name: Colosseo, lat: 41.89130, lon: 12.49270}
+  - {id: subway_circo_massimo, kind: subway, name: Circo Massimo, lat: 41.88380, lon: 12.48900}
+  - {id: subway_piramide, kind: subway, name: Piramide, lat: 41.87500, lon: 12.48250}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_gianicolo_view, kind: photo, name: The domes of Rome from the Gianicolo, lat: 41.89150, lon: 12.46250, look: {lat: 41.89500, lon: 12.47100}, subject_m: 300}
+  - {id: photo_pincio_terrace, kind: photo, name: Piazza del Popolo from the Pincio terrace, lat: 41.91100, lon: 12.47850, look: {lat: 41.91070, lon: 12.47640}, subject_m: 120}
+  - {id: photo_aventine_keyhole, kind: photo, name: A dome through the Aventine keyhole, lat: 41.88300, lon: 12.47850, look: {lat: 41.88500, lon: 12.47500}, subject_m: 40}
+  - {id: photo_colosseo_oppio, kind: photo, name: The Colosseum from the Oppian Hill, lat: 41.89250, lon: 12.49450, look: {lat: 41.89020, lon: 12.49220}, subject_m: 100}
+  - {id: photo_ponte_angeli, kind: photo, name: The castle from the bridge of angels, lat: 41.90100, lon: 12.46700, look: {lat: 41.90300, lon: 12.46630}, subject_m: 60}
+  - {id: photo_forum_terrace, kind: photo, name: The Forum from the Capitoline terrace, lat: 41.89280, lon: 12.48380, look: {lat: 41.89220, lon: 12.48600}, subject_m: 100}
+  - {id: photo_trastevere_lanes, kind: photo, name: Ivy lanes of Trastevere, lat: 41.88950, lon: 12.47050, look: {lat: 41.88900, lon: 12.47100}, subject_m: 30}
+  - {id: photo_tiber_island, kind: photo, name: The Tiber Island from Ponte Palatino, lat: 41.88900, lon: 12.47950, look: {lat: 41.89060, lon: 12.47760}, subject_m: 60}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_pizza_campo, kind: food, name: Pizza al Taglio Campo, lat: 41.89550, lon: 12.47270}
+  - {id: food_suppli_trastevere, kind: food, name: Supplì di Trastevere, lat: 41.88900, lon: 12.46900}
+  - {id: food_gelato_pantheon, kind: food, name: Gelateria della Rotonda, lat: 41.89950, lon: 12.47700}
+  - {id: food_forno_monti, kind: food, name: Forno di Monti, lat: 41.89500, lon: 12.49200}
+  - {id: souvenir_coronari, kind: souvenir, name: Bottega dei Coronari, lat: 41.90050, lon: 12.47050}
+  - {id: souvenir_porta_portese, kind: souvenir, name: Bancarella Porta Portese, lat: 41.88300, lon: 12.47400}
+  - {id: souvenir_margutta, kind: souvenir, name: Stampe di Via Margutta, lat: 41.90800, lon: 12.48000}
+  - {id: bar_trilussa, kind: bar, name: Bar Piazza Trilussa, lat: 41.89150, lon: 12.47000}

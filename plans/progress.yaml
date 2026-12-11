@@ -6,7 +6,7 @@
 # reopened: list of {date, reason} when an item went back from hotovo/ověřeno (regression).
 # Dropped scope: M0 point 5 (Flutter web build) – replaced by D1, see docs/m0.md.
 
-milestones: [M0, D0, D1, D2, M1, D3, M3, M2, M4, M5, L, M6, M7, M8, M9, M10, M11, M12]
+milestones: [M0, D0, D1, D2, M1, D3, M3, M2, M4, M5, L, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17]
 
 items:
   # ---------- M0 – Hračka (scope)
@@ -467,6 +467,81 @@ items:
   - {id: M12-G4W, milestone: M12, name: "W: tank – fyzika, řetěz, návrat, mizení, tramvaj, chodci, oblouk a přetočení v pohledech, otřes, zvuk, scéna ?bench=ram", size: L, status: todo}
   - {id: M12-G4F, milestone: M12, name: "F: tank – fyzika (forge2d), řetěz, návrat, mizení, tramvaj, chodci, oblouk a přetočení shora i ve scene3d, otřes, zvuk, scéna Tank v benchmarku", size: L, status: todo}
   - {id: M12-G4A, milestone: M12, name: "akceptace G4: scénáře 5.5 ve W i F, rozpočet snímku v hromadné srážce, snímky a video pro Ol1na; doladění K10", size: S, status: todo}
+
+  # ---------- M13 – Havana (plans/M13_HAVANA.md)
+  - {id: M13-S1, milestone: M13, name: "balíček Havana: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-11T00:10, done: 2026-12-11T01:45,
+     evidence: "PR shared/cities-4 (obsah, paleta stylu I, plán); balíček pack-havana-c17629f7fe84, citypack validate havana projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1 a volby v plánu"}
+  - {id: M13-S2, milestone: M13, name: "Havana v klientech: registrace, balíček, paleta stylu I (F-180)", size: M, status: todo}
+  - {id: M13-S3, milestone: M13, name: "grafika Havana: style check I, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
+  - {id: M13-S4, milestone: M13, name: "místní vozidla (Havana)", size: M, status: todo}
+  - {id: M13-S5, milestone: M13, name: "místní minihry (Havana), výběr potvrdí Ol1n", size: L, status: todo}
+  - {id: M13-S6, milestone: M13, name: "skity a pas (Havana)", size: M, status: todo}
+  - {id: M13-S7, milestone: M13, name: "rádio (Havana)", size: S, status: todo}
+  - {id: M13-S8, milestone: M13, name: "Spolu: místnost (Havana), nasazení serveru", size: S, status: todo}
+  - {id: M13-A1, milestone: M13, name: "citypack validate havana projde", size: S, status: hotovo, started: 2026-12-11T00:10, done: 2026-12-11T01:45, evidence: "run/bin/citypack validate havana: validate ok (balíček c17629f7fe84)"}
+  - {id: M13-A2, milestone: M13, name: "60 fps (Havana) na obou telefonech", size: S, status: todo}
+  - {id: M13-A3, milestone: M13, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
+  - {id: M13-A4, milestone: M13, name: "matice parity pro rozsah M13 zelená", size: M, status: todo}
+
+  # ---------- M14 – Paříž (plans/M14_PARIZ.md)
+  - {id: M14-S1, milestone: M14, name: "balíček Paříž: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-11T00:10, done: 2026-12-11T01:45,
+     evidence: "PR shared/cities-4 (obsah, paleta stylu J, plán); balíček pack-paris-c563bc2b24c5, citypack validate paris projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1 a volby v plánu"}
+  - {id: M14-S2, milestone: M14, name: "Paříž v klientech: registrace, balíček, paleta stylu J (F-181)", size: M, status: todo}
+  - {id: M14-S3, milestone: M14, name: "grafika Paříž: style check J, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
+  - {id: M14-S4, milestone: M14, name: "místní vozidla (Paříž)", size: M, status: todo}
+  - {id: M14-S5, milestone: M14, name: "místní minihry (Paříž), výběr potvrdí Ol1n", size: L, status: todo}
+  - {id: M14-S6, milestone: M14, name: "skity a pas (Paříž)", size: M, status: todo}
+  - {id: M14-S7, milestone: M14, name: "rádio (Paříž)", size: S, status: todo}
+  - {id: M14-S8, milestone: M14, name: "Spolu: místnost (Paříž), nasazení serveru", size: S, status: todo}
+  - {id: M14-A1, milestone: M14, name: "citypack validate paris projde", size: S, status: hotovo, started: 2026-12-11T00:10, done: 2026-12-11T01:45, evidence: "run/bin/citypack validate paris: validate ok (balíček c563bc2b24c5)"}
+  - {id: M14-A2, milestone: M14, name: "60 fps (Paříž) na obou telefonech", size: S, status: todo}
+  - {id: M14-A3, milestone: M14, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
+  - {id: M14-A4, milestone: M14, name: "matice parity pro rozsah M14 zelená", size: M, status: todo}
+
+  # ---------- M15 – Londýn (plans/M15_LONDYN.md)
+  - {id: M15-S1, milestone: M15, name: "balíček Londýn: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-11T00:10, done: 2026-12-11T01:45,
+     evidence: "PR shared/cities-4 (obsah, paleta stylu K, plán); balíček pack-london-02e7d51cf8b5, citypack validate london projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1 a volby v plánu"}
+  - {id: M15-S2, milestone: M15, name: "Londýn v klientech: registrace, balíček, paleta stylu K (F-182)", size: M, status: todo}
+  - {id: M15-S3, milestone: M15, name: "grafika Londýn: style check K, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
+  - {id: M15-S4, milestone: M15, name: "místní vozidla (Londýn)", size: M, status: todo}
+  - {id: M15-S5, milestone: M15, name: "místní minihry (Londýn), výběr potvrdí Ol1n", size: L, status: todo}
+  - {id: M15-S6, milestone: M15, name: "skity a pas (Londýn)", size: M, status: todo}
+  - {id: M15-S7, milestone: M15, name: "rádio (Londýn)", size: S, status: todo}
+  - {id: M15-S8, milestone: M15, name: "Spolu: místnost (Londýn), nasazení serveru", size: S, status: todo}
+  - {id: M15-A1, milestone: M15, name: "citypack validate london projde", size: S, status: hotovo, started: 2026-12-11T00:10, done: 2026-12-11T01:45, evidence: "run/bin/citypack validate london: validate ok (balíček 02e7d51cf8b5)"}
+  - {id: M15-A2, milestone: M15, name: "60 fps (Londýn) na obou telefonech", size: S, status: todo}
+  - {id: M15-A3, milestone: M15, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
+  - {id: M15-A4, milestone: M15, name: "matice parity pro rozsah M15 zelená", size: M, status: todo}
+
+  # ---------- M16 – Berlín (plans/M16_BERLIN.md)
+  - {id: M16-S1, milestone: M16, name: "balíček Berlín: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-11T00:10, done: 2026-12-11T01:45,
+     evidence: "PR shared/cities-4 (obsah, paleta stylu L, plán); balíček pack-berlin-405939926ad4, citypack validate berlin projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1 a volby v plánu"}
+  - {id: M16-S2, milestone: M16, name: "Berlín v klientech: registrace, balíček, paleta stylu L (F-183)", size: M, status: todo}
+  - {id: M16-S3, milestone: M16, name: "grafika Berlín: style check L, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
+  - {id: M16-S4, milestone: M16, name: "místní vozidla (Berlín)", size: M, status: todo}
+  - {id: M16-S5, milestone: M16, name: "místní minihry (Berlín), výběr potvrdí Ol1n", size: L, status: todo}
+  - {id: M16-S6, milestone: M16, name: "skity a pas (Berlín)", size: M, status: todo}
+  - {id: M16-S7, milestone: M16, name: "rádio (Berlín)", size: S, status: todo}
+  - {id: M16-S8, milestone: M16, name: "Spolu: místnost (Berlín), nasazení serveru", size: S, status: todo}
+  - {id: M16-A1, milestone: M16, name: "citypack validate berlin projde", size: S, status: hotovo, started: 2026-12-11T00:10, done: 2026-12-11T01:45, evidence: "run/bin/citypack validate berlin: validate ok (balíček 405939926ad4)"}
+  - {id: M16-A2, milestone: M16, name: "60 fps (Berlín) na obou telefonech", size: S, status: todo}
+  - {id: M16-A3, milestone: M16, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
+  - {id: M16-A4, milestone: M16, name: "matice parity pro rozsah M16 zelená", size: M, status: todo}
+
+  # ---------- M17 – Řím (plans/M17_RIM.md)
+  - {id: M17-S1, milestone: M17, name: "balíček Řím: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-11T00:10, done: 2026-12-11T01:45,
+     evidence: "PR shared/cities-4 (obsah, paleta stylu M, plán); balíček pack-rome-d45b4f558d69, citypack validate rome projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1 a volby v plánu"}
+  - {id: M17-S2, milestone: M17, name: "Řím v klientech: registrace, balíček, paleta stylu M (F-184)", size: M, status: todo}
+  - {id: M17-S3, milestone: M17, name: "grafika Řím: style check M, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
+  - {id: M17-S4, milestone: M17, name: "místní vozidla (Řím)", size: M, status: todo}
+  - {id: M17-S5, milestone: M17, name: "místní minihry (Řím), výběr potvrdí Ol1n", size: L, status: todo}
+  - {id: M17-S6, milestone: M17, name: "skity a pas (Řím)", size: M, status: todo}
+  - {id: M17-S7, milestone: M17, name: "rádio (Řím)", size: S, status: todo}
+  - {id: M17-S8, milestone: M17, name: "Spolu: místnost (Řím), nasazení serveru", size: S, status: todo}
+  - {id: M17-A1, milestone: M17, name: "citypack validate rome projde", size: S, status: hotovo, started: 2026-12-11T00:10, done: 2026-12-11T01:45, evidence: "run/bin/citypack validate rome: validate ok (balíček d45b4f558d69)"}
+  - {id: M17-A2, milestone: M17, name: "60 fps (Řím) na obou telefonech", size: S, status: todo}
+  - {id: M17-A3, milestone: M17, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
+  - {id: M17-A4, milestone: M17, name: "matice parity pro rozsah M17 zelená", size: M, status: todo}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
   tests: {total: 3343, passing: 3343, measured: 2026-12-10T20:50}   # metro progress --tests

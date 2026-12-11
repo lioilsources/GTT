@@ -1,5 +1,17 @@
 # Written by `citypack publish`; read by `citypack pull` and `metro sync`. Do not edit by hand.
 packs:
+    berlin:
+        version: 405939926ad4
+        tag: pack-berlin-405939926ad4
+        asset: berlin-405939926ad4.tar.gz
+        sha256: 405939926ad4ac95b03d386b7d11595e082ceca1c0242d4466f8c1caacda90bf
+        overture_release: 2026-11-18.0
+    havana:
+        version: c17629f7fe84
+        tag: pack-havana-c17629f7fe84
+        asset: havana-c17629f7fe84.tar.gz
+        sha256: c17629f7fe84f846ba8a0b6985c5401955461127cc4b0c3c9a6b895f5c20e313
+        overture_release: 2026-11-18.0
     hongkong:
         version: "9690285913e5"
         tag: pack-hongkong-9690285913e5
@@ -11,6 +23,12 @@ packs:
         tag: pack-istanbul-5b9b7f217b55
         asset: istanbul-5b9b7f217b55.tar.gz
         sha256: 5b9b7f217b55af3988a1b360bc602a070ac7603bd59db21e758bf33412eb228a
+        overture_release: 2026-11-18.0
+    london:
+        version: 02e7d51cf8b5
+        tag: pack-london-02e7d51cf8b5
+        asset: london-02e7d51cf8b5.tar.gz
+        sha256: 02e7d51cf8b5df04d5b7076e7e549b19b69bc46986c9510164e9b5d37fbba0c9
         overture_release: 2026-11-18.0
     moscow:
         version: b843c3f733af
@@ -24,6 +42,12 @@ packs:
         asset: nyc-debf16aabd39.tar.gz
         sha256: debf16aabd39e8aac5f479b91af0672bf228b48a8221f3e2fba0542bc5f5260b
         overture_release: 2026-11-18.0
+    paris:
+        version: c563bc2b24c5
+        tag: pack-paris-c563bc2b24c5
+        asset: paris-c563bc2b24c5.tar.gz
+        sha256: c563bc2b24c53fde8fc52b2231704afc763997d28a59a7d40712531ce7ec5318
+        overture_release: 2026-11-18.0
     prague:
         version: 8a8b3c940ff0
         tag: pack-prague-8a8b3c940ff0
@@ -35,6 +59,12 @@ packs:
         tag: pack-rio-6894479d34ad
         asset: rio-6894479d34ad.tar.gz
         sha256: 6894479d34ad7c7245520c79b0dd98c3f6e99824f5e24bd490814fac1d926668
+        overture_release: 2026-11-18.0
+    rome:
+        version: d45b4f558d69
+        tag: pack-rome-d45b4f558d69
+        asset: rome-d45b4f558d69.tar.gz
+        sha256: d45b4f558d69f9ae94af20b6bb13be9db65bffa1b6e2e9aabe52d49c22d1ce0f
         overture_release: 2026-11-18.0
     tokyo:
         version: 636a57e7c794
