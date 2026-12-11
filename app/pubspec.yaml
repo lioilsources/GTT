@@ -237,6 +237,7 @@ flutter:
     - assets/shared/assets/postcards/jakarta/
     - assets/shared/assets/postcards/tehran/
     - assets/shared/assets/postcards/paris/
+    - assets/shared/assets/postcards/london/
     # Surface detail maps (specs/style.md v3): only surface/, not the colour sources of the city.
     - assets/shared/assets/cities/nyc/surface/
     - assets/shared/assets/cities/prague/surface/
