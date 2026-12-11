@@ -145,3 +145,11 @@ s omezující licencí (Illustrious-XL).
 | `souvenirs/souvenir_{carpet_bazaar,miniature_ferdowsi,turquoise_manouchehri}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | seedy 2641–2642 (`tools/art/make_tehran1.py souvenirs`): koberec, miniatura s ptáčkem bez písma, tyrkysový talíř; alfa přes BiRefNet, ořez 512² |
 | `souvenirs/souvenir_{batik_pasar_baru,kites_glodok,wayang_kota}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | Jakarta, seedy 2741–2742 (`tools/art/make_jakarta1.py souvenirs`): složená batika, drak, loutka wayang; alfa přes BiRefNet, ořez 512² |
 | `souvenirs/souvenir_{antiguedades_defensa,filete_taller,mate_caminito}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | Buenos Aires, seedy 2841–2842 (`tools/art/make_buenosaires1.py souvenirs`): sifonová láhev, tabulka filete bez písma, maté; alfa přes BiRefNet, ořez 512² |
+
+## Paříž (styl J, pařížský akvarel / Haussmann)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/paris/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8 s2211–2212 (`tools/art/make_paris1.py postcards` + `clean_jobs.py` v2), výběr, automatický ořez nakresleného papírového okraje (`_autocrop`, `tools/art/post_cities8.py`), 1080×1350, 256 barev |
+| `photos/paris/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2231–2232, výběr, 1080×1350, 256 barev |
+
