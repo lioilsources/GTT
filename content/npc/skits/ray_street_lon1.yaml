@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray outside a pie and mash shop on Tower Bridge Road on a cold drizzly lunchtime, his black cab parked on the left kerb.
+id: ray_street_lon1
+character: ray
+context: street
+city: london
+beats:
+  - npc:
+      en: "Hello! Mind the puddle, it's deeper than it looks. Everything in London is. I'm on my lunch. Pie and mash. Same shop since I was nine."
+      cs: "Ahoj! Pozor na louži, je hlubší, než vypadá. Všechno v Londýně je. Mám oběd. Koláč s kaší. Stejný podnik od mých devíti let."
+    replies:
+      flirt:
+        en: "You look happy. It suits you."
+        cs: "Vypadáš spokojeně. Sluší ti to."
+      joke:
+        en: "Since you were nine? Is it the same pie?"
+        cs: "Od devíti? Je to pořád ten samý koláč?"
+      dry:
+        en: "Is it good? I've never tried it."
+        cs: "Je to dobré? Neznám to."
+    reactions:
+      flirt:
+        en: "Happy is a pie and a dry seat. Today I've got the pie."
+        cs: "Spokojenost je koláč a suché místo. Dneska mám ten koláč."
+      joke:
+        en: "Ha! Same recipe. The pie's younger than me. Just."
+        cs: "Cha! Stejný recept. Koláč je mladší než já. Tak tak."
+      dry:
+        en: "Never? Then today's your day. Go in, ask for the green sauce. Trust me."
+        cs: "Nikdy? Tak dneska je tvůj den. Jdi dovnitř a řekni si o zelenou omáčku. Věř mi."
+  - npc:
+      en: "The cab's on the left kerb, see? Nose toward the river. In this city the left is home. I drove abroad once. Everything felt backwards. Even the coffee."
+      cs: "Taxík stojí u levého obrubníku, vidíš? Čumákem k řece. V tomhle městě je levá strana domov. Jednou jsem jel do ciziny. Všechno bylo pozpátku. I kafe."
+    replies:
+      flirt:
+        en: "I'd ride with you on any side."
+        cs: "Svezu se s tebou po kterékoli straně."
+      joke:
+        en: "Backwards coffee. Did you drink it from the bottom?"
+        cs: "Kafe pozpátku. Pil jsi ho ode dna?"
+      dry:
+        en: "Driving on the right takes getting used to."
+        cs: "Na jízdu vpravo si člověk musí zvyknout."
+    reactions:
+      flirt:
+        en: "Any side, he says. Left, please. I'm old."
+        cs: "Po kterékoli, prý. Po levé, prosím. Jsem starý."
+      joke:
+        en: "Tasted like it. I came home and had a tea to fix it."
+        cs: "Tak chutnalo. Vrátil jsem se domů a spravil si to čajem."
+      dry:
+        en: "Two weeks. Then I came home and kissed the kerb. Not literally. Almost."
+        cs: "Dva týdny. Pak jsem se vrátil domů a políbil obrubník. Ne doslova. Skoro."
+  - npc:
+      en: "Tower Bridge is just up the road. Thirty years I've driven over it. When it opens for a tall ship, everybody sighs. I smile. Best ten minutes of my week."
+      cs: "Tower Bridge je kousek odsud. Třicet let přes něj jezdím. Když se zvedá kvůli vysoké lodi, všichni vzdychají. Já se usmívám. Nejlepších deset minut týdne."
+    replies:
+      flirt:
+        en: "I'd wait with you. Gladly."
+        cs: "Počkám s tebou. S radostí."
+      joke:
+        en: "You smile because the meter keeps running."
+        cs: "Usmíváš se, protože taxametr běží dál."
+      dry:
+        en: "How often does it open?"
+        cs: "Jak často se zvedá?"
+    reactions:
+      flirt:
+        en: "Then bring a pie. It's ten minutes."
+        cs: "Tak přines koláč. Je to deset minut."
+      joke:
+        en: "Ha! Caught. Partly. Mostly it's the ship."
+        cs: "Cha! Prokouknuto. Zčásti. Hlavně je to kvůli té lodi."
+      dry:
+        en: "Few times a week. You can look it up. I never do. Surprises are better."
+        cs: "Párkrát týdně. Dá se to dohledat. Já to nikdy nedělám. Překvapení jsou lepší."
+  - npc:
+      en: "Drizzle's getting thicker. It does that. Starts polite, ends serious. Like my mother-in-law. Lovely woman. Very serious."
+      cs: "Mrholení houstne. To dělá. Začne zdvořile a skončí vážně. Jako moje tchyně. Milá paní. Velmi vážná."
+    replies:
+      flirt:
+        en: "Stand under the awning with me."
+        cs: "Postav se se mnou pod markýzu."
+      joke:
+        en: "Does she make pie and mash?"
+        cs: "Dělá taky koláč s kaší?"
+      dry:
+        en: "I'll get my umbrella from the car."
+        cs: "Dojdu si do auta pro deštník."
+    reactions:
+      flirt:
+        en: "Under the awning, yes. That's what it's for."
+        cs: "Pod markýzu, jo. Na to tam je."
+      joke:
+        en: "She makes a trifle. Seven layers. Each one a warning."
+        cs: "Dělá trifle. Sedm vrstev. Každá je varování."
+      dry:
+        en: "Good idea. Here the umbrella is part of your clothing."
+        cs: "Dobrý nápad. Deštník je tu součást oblečení."
+  - npc:
+      en: "Right, lunch is getting cold and I've got a fare at Waterloo at two. Go and try that pie. Green sauce. Then tell me I was right."
+      cs: "Tak jo, oběd mi stydne a ve dvě mám zákazníka na Waterloo. Jdi ochutnat ten koláč. Se zelenou omáčkou. A pak mi řekni, že jsem měl pravdu."
+    replies:
+      flirt:
+        en: "I'll tell you anything you like."
+        cs: "Řeknu ti, cokoli budeš chtít."
+      joke:
+        en: "And if you're wrong, I'll tell the pigeons."
+        cs: "A jestli se pleteš, řeknu to holubům."
+      dry:
+        en: "I'll try it. Thanks, Ray."
+        cs: "Ochutnám. Díky, Rayi."
+    reactions:
+      flirt:
+        en: "Just tell me about the pie. Ha! See you."
+        cs: "Řekni mi jen o tom koláči. Cha! Uvidíme se."
+      joke:
+        en: "The pigeons know. They eat the crumbs. See you."
+        cs: "Holubi to vědí. Jedí drobky. Uvidíme se."
+      dry:
+        en: "Good. Eat it hot. Life's too short for cold pie. See you."
+        cs: "Dobře. Jez to horké. Život je moc krátký na studený koláč. Uvidíme se."

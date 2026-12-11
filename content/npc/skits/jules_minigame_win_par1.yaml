@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules right after the player beat him at the shooting gallery of the summer fair in the Tuileries, with candy floss and the big wheel turning above them.
+id: jules_minigame_win_par1
+character: jules
+context: minigame_win
+city: paris
+beats:
+  - npc:
+      en: "Ten out of ten! You knocked down every tin duck. I hit three, and one of them was my own guitar strap."
+      cs: "Deset z deseti! Shodit každou plechovou kachnu. Já trefil tři a jedna z nich byl můj popruh od kytary."
+    replies:
+      flirt:
+        en: "I was trying to impress you."
+        cs: "Chtělo se mi na tebe udělat dojem."
+      joke:
+        en: "Your strap will never be the same."
+        cs: "Tvůj popruh už nikdy nebude jako dřív."
+      dry:
+        en: "Good game. The rifles are a bit crooked."
+        cs: "Dobrá hra. Ty pušky jsou trochu křivé."
+    reactions:
+      flirt:
+        en: "It worked. I'm impressed. And a little scared."
+        cs: "Povedlo se. Jsem ohromený. A trochu vyděšený."
+      joke:
+        en: "It's emotionally hurt. I'll write a song about it."
+        cs: "Je citově zraněný. Napíšu o tom písničku."
+      dry:
+        en: "Crooked for me, straight for you. Suspicious."
+        cs: "Pro mě křivé, pro tebe rovné. Podezřelé."
+  - npc:
+      en: "You won the big prize. The giant plush pigeon. Very Parisian. Do you want it, or shall we give it to the man at the candy floss stand?"
+      cs: "Hlavní cena je tvoje. Obří plyšový holub. Velmi pařížské. Chceš ho, nebo ho dáme pánovi u cukrové vaty?"
+    replies:
+      flirt:
+        en: "Keep it. Something to remember me by."
+        cs: "Nech si ho. Na památku."
+      joke:
+        en: "A pigeon? Real Parisians have those for free."
+        cs: "Holuba? Praví Pařížané je mají zadarmo."
+      dry:
+        en: "Give it to the candy floss man."
+        cs: "Dej ho pánovi s cukrovou vatou."
+    reactions:
+      flirt:
+        en: "A pigeon to remember you by. That's the strangest gift I've ever had. I love it."
+        cs: "Holub na památku. Nejpodivnější dárek, co jsem kdy dostal. Zbožňuju ho."
+      joke:
+        en: "Ha! True. This one doesn't steal crêpes, though."
+        cs: "Cha! Pravda. Tenhle ale nekrade palačinky."
+      dry:
+        en: "Good choice. He gives us a free candy floss in return. Trade!"
+        cs: "Dobrá volba. Dá nám za něj cukrovou vatu zdarma. Obchod!"
+  - npc:
+      en: "Look up. The big wheel stops at the top every few minutes. From there you can see the whole garden, the Louvre and the river. And it's only slightly terrifying."
+      cs: "Koukni nahoru. Ruské kolo se každých pár minut zastaví úplně nahoře. Odtamtud je vidět celá zahrada, Louvre i řeka. A je to jen trochu děsivé."
+    replies:
+      flirt:
+        en: "Only if we ride it together."
+        cs: "Jen když pojedeme spolu."
+      joke:
+        en: "Slightly terrifying? You just lost to me. That's terrifying."
+        cs: "Trochu děsivé? Zrovna jsi se mnou prohrál. To je děsivé."
+      dry:
+        en: "I'm fine on the ground."
+        cs: "Mně stačí zem."
+    reactions:
+      flirt:
+        en: "Together. In one gondola. I'll hold the candy floss."
+        cs: "Spolu. V jedné gondole. Já budu držet cukrovou vatu."
+      joke:
+        en: "Ha! True. I'll ride with my eyes closed. Like I shoot."
+        cs: "Cha! Pravda. Pojedu se zavřenýma očima. Jako střílím."
+      dry:
+        en: "Me too. Down here the candy floss doesn't blow away."
+        cs: "Mně taky. Tady dole cukrovou vatu neodfoukne vítr."
+  - npc:
+      en: "I'll write a song about today. A fair, a pigeon and a sharpshooter. Working title: Ten Out of Ten. Or: The Day I Lost to a Stranger."
+      cs: "O dnešku napíšu písničku. Pouť, holub a ostrostřelec. Pracovní název: Deset z deseti. Nebo: Den, kdy jsem prohrál s cizím člověkem."
+    replies:
+      flirt:
+        en: "I'd rather not be a stranger."
+        cs: "Cizí člověk už snad nejsem."
+      joke:
+        en: "Call it: Revenge of the Tin Ducks."
+        cs: "Pojmenuj ji: Pomsta plechových kachen."
+      dry:
+        en: "The first title is better."
+        cs: "První název je lepší."
+    reactions:
+      flirt:
+        en: "Then come back tomorrow. And the day after. Then you're not a stranger."
+        cs: "Tak přijď zítra. A pozítří. Pak cizí člověk nejsi."
+      joke:
+        en: "Ha! That's a better title. And the ducks will love it."
+        cs: "Cha! To je lepší název. A kachny ho budou milovat."
+      dry:
+        en: "Short and true. Like a good chorus."
+        cs: "Krátké a pravdivé. Jako dobrý refrén."
+  - npc:
+      en: "Rematch next week? Not shooting. Something I'm good at. Guitar. Or eating candy floss without getting sticky. Okay, just guitar."
+      cs: "Odveta příští týden? Ne střelba. Něco, v čem jsem dobrý. Kytara. Nebo jíst cukrovou vatu a neulepit se. Dobře, jen kytara."
+    replies:
+      flirt:
+        en: "I'll lose at guitar happily. With you."
+        cs: "V kytaře klidně prohraju. S tebou."
+      joke:
+        en: "You're sticky right now."
+        cs: "Teď jsi celý ulepený."
+      dry:
+        en: "Next week. See you, Jules."
+        cs: "Příští týden. Měj se, Jules."
+    reactions:
+      flirt:
+        en: "Happily? You haven't heard me tune. See you soon!"
+        cs: "Klidně? Moje ladění znáš zatím jen z doslechu. Brzy na viděnou!"
+      joke:
+        en: "I know. It's part of the act. Bye!"
+        cs: "Já vím. Patří to k číslu. Ahoj!"
+      dry:
+        en: "See you. Take good care of the pigeon. Bye!"
+        cs: "Ahoj. Dobře se o toho holuba starej. Měj se!"

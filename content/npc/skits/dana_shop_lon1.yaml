@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana at the counter of a tiny sandwich bar in Leadenhall Market, ordering lunch for a meeting under the painted iron roof.
+id: dana_shop_lon1
+character: dana
+context: shop
+city: london
+beats:
+  - npc:
+      en: "Twelve sandwiches, please. Six cheese and pickle, six egg and cress. Sorry, I'm in your way. This shop fits two people and I'm ordering for twelve."
+      cs: "Dvanáct sendvičů, prosím. Šest se sýrem a čatní, šest s vajíčkem a řeřichou. Promiň, překážím. Sem se vejdou dva lidé a já objednávám pro dvanáct."
+    replies:
+      flirt:
+        en: "I don't mind waiting behind you."
+        cs: "Čekat za tebou mi nevadí."
+      joke:
+        en: "Twelve? Is the meeting that long?"
+        cs: "Dvanáct? Tak dlouhá je ta porada?"
+      dry:
+        en: "Take your time. I just want one."
+        cs: "V klidu. Já chci jen jeden."
+    reactions:
+      flirt:
+        en: "You'll mind in about four minutes. Egg and cress takes time."
+        cs: "Za čtyři minuty ti to vadit bude. Vajíčko s řeřichou chce čas."
+      joke:
+        en: "Two hours. Sandwiches are the only reason people come."
+        cs: "Dvě hodiny. Sendviče jsou jediný důvod, proč lidi přijdou."
+      dry:
+        en: "One. That's a refreshing scope."
+        cs: "Jeden. To je osvěžující rozsah."
+  - npc:
+      en: "Look up. That roof. Painted iron, glass, all those colours. I walk under it every day and I only look up when I'm waiting for sandwiches."
+      cs: "Podívej se nahoru. Ta střecha. Malované železo, sklo, všechny ty barvy. Chodím pod ní každý den a nahoru se dívám, jen když čekám na sendviče."
+    replies:
+      flirt:
+        en: "I'm looking at something else right now."
+        cs: "Já se teď dívám na něco jiného."
+      joke:
+        en: "So the sandwiches are good for your culture."
+        cs: "Takže sendviče ti prospívají kulturně."
+      dry:
+        en: "It's Victorian. People film here all the time."
+        cs: "Je viktoriánská. Pořád se tu natáčí."
+    reactions:
+      flirt:
+        en: "Look at the roof. It's in better condition."
+        cs: "Dívej se na střechu. Je v lepším stavu."
+      joke:
+        en: "Exactly. Culture with pickle."
+        cs: "Přesně. Kultura s čatní."
+      dry:
+        en: "They do. They block the lane. I walk round them. Efficiently."
+        cs: "Natáčí. Zatarasí uličku. Obcházím je. Efektivně."
+  - npc:
+      en: "Somebody on my team is vegan, somebody is gluten-free, and somebody only eats crisps. I've solved two of them."
+      cs: "Někdo z mého týmu je vegan, někdo nejí lepek a někdo jí jen chipsy. Dva z nich mám vyřešené."
+    replies:
+      flirt:
+        en: "You solve people well. I can tell."
+        cs: "Lidi řešíš dobře. To je vidět."
+      joke:
+        en: "Buy the crisps person a sandwich-shaped bag of crisps."
+        cs: "Tomu s chipsy kup chipsy ve tvaru sendviče."
+      dry:
+        en: "Fruit bowl. Nobody argues with a fruit bowl."
+        cs: "Mísa ovoce. S mísou ovoce se nikdo nehádá."
+    reactions:
+      flirt:
+        en: "People are easy. Sandwiches are the hard part."
+        cs: "Lidi jsou snadní. Sendviče jsou to těžké."
+      joke:
+        en: "That's not a joke. That's a procurement plan."
+        cs: "To není vtip. To je plán nákupu."
+      dry:
+        en: "Fruit bowl. Yes. That's the first useful advice today."
+        cs: "Mísa ovoce. Ano. To je dnes první užitečná rada."
+  - npc:
+      en: "Two bags. Still cool, thank goodness. Now I carry them past three other offices without anyone stealing one. That's the real job."
+      cs: "Dvě tašky. Pořád chladné, zaplaťpánbůh. Teď je musím donést kolem tří dalších kanceláří, aniž by mi někdo jeden ukradl. To je ta skutečná práce."
+    replies:
+      flirt:
+        en: "Let me carry one. I'm trustworthy. Mostly."
+        cs: "Dej mi jednu. Jsem důvěryhodný člověk. Většinou."
+      joke:
+        en: "Twelve sandwiches, eleven at the meeting. Classic City maths."
+        cs: "Dvanáct sendvičů, jedenáct na poradě. Klasická matematika City."
+      dry:
+        en: "Hold them flat. They'll stay neat."
+        cs: "Drž je naplocho. Zůstanou úhledné."
+    reactions:
+      flirt:
+        en: "Mostly. You can carry one to the corner. Not further."
+        cs: "Většinou. Jednu můžeš donést na roh. Ne dál."
+      joke:
+        en: "Not on my budget. Not this quarter."
+        cs: "Ne v mém rozpočtu. Tohle čtvrtletí ne."
+      dry:
+        en: "Flat. Yes. You'd be good in operations."
+        cs: "Naplocho. Ano. Talent na provoz. To se cení."
+  - npc:
+      en: "Your turn at the counter. Get the cheese and pickle, trust me. Meeting in eight minutes. Bye."
+      cs: "Jsi na řadě. Vezmi si sýr s čatní, věř mi. Porada za osm minut. Ahoj."
+    replies:
+      flirt:
+        en: "Save me a sandwich after the meeting."
+        cs: "Po poradě mi jeden schovej."
+      joke:
+        en: "Good luck. Twelve people, twelve sandwiches, zero crumbs."
+        cs: "Hodně štěstí. Dvanáct lidí, dvanáct sendvičů, nula drobků."
+      dry:
+        en: "Cheese and pickle. Noted. Good meeting."
+        cs: "Sýr s čatní. Zapsáno. Ať se porada vydaří."
+    reactions:
+      flirt:
+        en: "There won't be any left. There never are. Bye."
+        cs: "Žádný nezbude. Nikdy nezbude. Ahoj."
+      joke:
+        en: "Zero crumbs is unrealistic. I'll accept fewer. Bye."
+        cs: "Nula drobků je nereálné. Spokojím se s méně. Ahoj."
+      dry:
+        en: "It will. It's short. Bye."
+        cs: "Vydaří. Je krátká. Ahoj."

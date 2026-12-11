@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player bumped Ray's black cab on the Hyde Park Corner roundabout in heavy rain. Light scratch, nobody hurt; they wait in the cab with tea from his flask.
+id: ray_crash_lon1
+character: ray
+context: crash
+city: london
+beats:
+  - npc:
+      en: "Whoa, whoa! Easy! Hyde Park Corner in the rain is a washing machine with traffic lights. Your bumper just said hello to mine. Everyone all right?"
+      cs: "Hej, hej! Klid! Hyde Park Corner v dešti je pračka se semafory. Tvůj nárazník zrovna pozdravil ten můj. Všichni v pořádku?"
+    replies:
+      flirt:
+        en: "I'm fine. Better now I'm talking to you."
+        cs: "Jsem v pořádku. Teď, když mluvím s tebou, ještě líp."
+      joke:
+        en: "Your cab just wanted a hug."
+        cs: "Tvůj taxík se chtěl jen obejmout."
+      dry:
+        en: "I'm fine. Sorry, that was my fault."
+        cs: "Jsem v pořádku. Promiň, to byla moje chyba."
+    reactions:
+      flirt:
+        en: "Ha! Charming, in a car that just hit me."
+        cs: "Cha! Šarmantní, v autě, které do mě zrovna narazilo."
+      joke:
+        en: "She's had worse hugs. From buses."
+        cs: "Zažil horší objetí. Od autobusů."
+      dry:
+        en: "Fault, schmault. Nobody's hurt, that's what counts."
+        cs: "Chyba sem, chyba tam. Nikomu nic není, to je hlavní."
+  - npc:
+      en: "Pull in behind me by the park gate. Slowly. On a roundabout you go round, not across. Clockwise. You'll learn."
+      cs: "Zajeď za mě k bráně parku. Pomalu. Na kruháči se jezdí dokola, ne napříč. Po směru hodinových ručiček. Naučíš se."
+    replies:
+      flirt:
+        en: "I'll follow you anywhere. Clockwise."
+        cs: "Pojedu za tebou kamkoli. Po směru hodinových ručiček."
+      joke:
+        en: "Across looked shorter."
+        cs: "Napříč to vypadalo kratší."
+      dry:
+        en: "Behind you. Hazards on."
+        cs: "Za tebe. Výstražná světla zapnutá."
+    reactions:
+      flirt:
+        en: "Anywhere, he says. Start with the kerb."
+        cs: "Kamkoli, prý. Začni u obrubníku."
+      joke:
+        en: "Shorter, yes. Through a cab. Not recommended."
+        cs: "Kratší, jo. Skrz taxík. Nedoporučuju."
+      dry:
+        en: "Good. Calm. Better than half of London."
+        cs: "Dobře. V klidu. Lepší než půl Londýna."
+  - npc:
+      en: "Hop in the back, it's dry. I've got a flask. Tea, milk, two sugars. Thirty years, the same flask. It's seen more crashes than both of us."
+      cs: "Naskoč dozadu, je tam sucho. Mám termosku. Čaj, mléko, dvě kostky cukru. Třicet let ta samá termoska. Viděla víc bouraček než my dva."
+    replies:
+      flirt:
+        en: "Tea with you in the rain? Sounds like a date."
+        cs: "Čaj s tebou v dešti? Zní to jako rande."
+      joke:
+        en: "Two sugars for the shock. Very scientific."
+        cs: "Dvě kostky na šok. Velmi vědecké."
+      dry:
+        en: "Thanks. Tea would be good."
+        cs: "Díky. Čaj by bodl."
+    reactions:
+      flirt:
+        en: "A date with a flask and a scratched bumper. Romance isn't dead. It's parked."
+        cs: "Rande s termoskou a poškrábaným nárazníkem. Romantika neumřela. Parkuje."
+      joke:
+        en: "Science and tradition. Same thing, in a cab."
+        cs: "Věda a tradice. V taxíku jedno a totéž."
+      dry:
+        en: "Here. Hold it with both hands. It's hot, unlike the weather."
+        cs: "Tady. Drž ho oběma rukama. Je horký, na rozdíl od počasí."
+  - npc:
+      en: "Scratch on the bumper, nothing more. Photos done, numbers swapped. The wipers on this cab are older than you, and they still win."
+      cs: "Škrábanec na nárazníku, víc nic. Fotky hotové, čísla vyměněná. Stěrače tohohle taxíku jsou starší než ty a pořád vyhrávají."
+    replies:
+      flirt:
+        en: "Old and reliable. I like that."
+        cs: "Staré a spolehlivé. To se mi líbí."
+      joke:
+        en: "Can they do my car next?"
+        cs: "Můžou pak vzít i moje auto?"
+      dry:
+        en: "Thanks for keeping it simple."
+        cs: "Díky, že je to tak jednoduché."
+    reactions:
+      flirt:
+        en: "Careful. Old and reliable blushes too."
+        cs: "Opatrně. I staré a spolehlivé se umí začervenat."
+      joke:
+        en: "For a cup of tea, they'll do anything."
+        cs: "Za šálek čaje udělají cokoli."
+      dry:
+        en: "Simple is best. Paperwork is for people who hit buses."
+        cs: "Jednoduché je nejlepší. Papíry jsou pro ty, kdo nabourají autobus."
+  - npc:
+      en: "Rain's easing. Off you go. Round the roundabout, clockwise, all the way. Keep left, look right. That's London. Mind how you go."
+      cs: "Déšť polevuje. Jeď. Kolem kruháče, po směru hodinových ručiček, celou cestu. Drž se vlevo, dívej se doprava. To je Londýn. Opatruj se."
+    replies:
+      flirt:
+        en: "I'll come back for more tea. Without the bump."
+        cs: "Na čaj se vrátím. Bez ťukance."
+      joke:
+        en: "Look right, keep left. Got it. Mostly."
+        cs: "Dívat se doprava, držet se vlevo. Jasně. Většinou."
+      dry:
+        en: "Thanks, Ray. Drive safe."
+        cs: "Díky, Rayi. Jeď opatrně."
+    reactions:
+      flirt:
+        en: "Bring biscuits. Then we'll talk. Ha! Mind how you go."
+        cs: "Přines sušenky. Pak se domluvíme. Cha! Opatruj se."
+      joke:
+        en: "Mostly is how bumpers get scratched. All the way, please."
+        cs: "Většinou je přesně to, jak se škrábou nárazníky. Celou dobu, prosím."
+      dry:
+        en: "Always. Thirty years, one scratch. Today's. Off you go."
+        cs: "Vždycky. Třicet let, jeden škrábanec. Ten dnešní. Jeď."

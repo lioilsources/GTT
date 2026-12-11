@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris has just beaten the player at reversi at an outdoor table of a small cafe by the old Portico of Octavia ruins, with two artichokes fried the Roman way cooling on a plate.
+id: iris_minigame_lose_rom1
+character: iris
+context: minigame_lose
+city: rome
+beats:
+  - npc:
+      en: "Oh. That's all my colour. The whole board. I'm sorry. Well, I'm a little sorry. Mostly I'm surprised."
+      cs: "Ó. To je celé moje barva. Celá deska. Promiň. No, trochu mě to mrzí. Hlavně jsem překvapená."
+    replies:
+      flirt:
+        en: "Being beaten by you isn't so bad."
+        cs: "Prohrát s tebou není tak zlé."
+      joke:
+        en: "My pieces defected. Traitors."
+        cs: "Moje kameny přeběhly. Zrádci."
+      dry:
+        en: "Well played. You took the corners early."
+        cs: "Dobře zahrané. Rohy jsi zabrala brzy."
+    reactions:
+      flirt:
+        en: "Not so bad? I'll take that as a quiet compliment. I collect those."
+        cs: "Není tak zlé? Beru to jako tichý kompliment. Ty sbírám."
+      joke:
+        en: "They didn't defect. They were persuaded. There's a difference in every novel."
+        cs: "Nepřeběhly. Byly přesvědčené. V každém románu je v tom rozdíl."
+      dry:
+        en: "Corners first. I read it in a book once. It turned out to be true."
+        cs: "Nejdřív rohy. Četla jsem to jednou v knize. Ukázalo se, že je to pravda."
+  - npc:
+      en: "Look behind us. Those columns are two thousand years old and somebody built a fish market into them in the Middle Ages. Rome reuses everything."
+      cs: "Podívej se za nás. Ty sloupy jsou dva tisíce let staré a ve středověku do nich někdo postavil rybí trh. Řím všechno používá znovu."
+    replies:
+      flirt:
+        en: "I'm only looking at you. The columns can wait."
+        cs: "Dívám se jen na tebe. Sloupy počkají."
+      joke:
+        en: "Like my strategy. Also reused. Also ancient."
+        cs: "Jako moje strategie. Taky recyklovaná. Taky prastará."
+      dry:
+        en: "Impressive. Are they safe to sit under?"
+        cs: "Působivé. Dá se pod nimi bezpečně sedět?"
+    reactions:
+      flirt:
+        en: "They've waited two thousand years. You're right. Another minute won't hurt them."
+        cs: "Čekají dva tisíce let. Máš pravdu. Další minuta jim neublíží."
+      joke:
+        en: "Ancient strategies are respectable. They just lose to corners."
+        cs: "Prastaré strategie jsou úctyhodné. Jen prohrávají s rohy."
+      dry:
+        en: "They've survived everything so far. I trust them more than my bookshelf."
+        cs: "Zatím přežily všechno. Věřím jim víc než své knihovně."
+  - npc:
+      en: "Try the artichoke. Fried whole, like a flower. Crispy leaves outside, soft heart inside. It's the most famous thing in this neighbourhood."
+      cs: "Ochutnej artyčok. Smažený celý, jako květina. Venku křupavé lístky, uvnitř měkké srdce. Je to nejslavnější věc v téhle čtvrti."
+    replies:
+      flirt:
+        en: "Crispy outside, soft inside. Sounds like someone I know."
+        cs: "Venku křupavá, uvnitř měkká. Zní to jako někdo, koho znám."
+      joke:
+        en: "Eating a flower. Very poetic. Very crunchy."
+        cs: "Jíst květinu. Velmi poetické. Velmi křupavé."
+      dry:
+        en: "Good. Salty. I'd order it again."
+        cs: "Dobré. Slané. Dám si znovu."
+    reactions:
+      flirt:
+        en: "I'm blushing into an artichoke. That's a first. Write it down."
+        cs: "Červenám se do artyčoku. To je poprvé. Zapiš si to."
+      joke:
+        en: "Poetry should crunch a little. Otherwise nobody remembers it."
+        cs: "Poezie by měla trochu křupat. Jinak si ji nikdo nepamatuje."
+      dry:
+        en: "Then order two next time. I'll read while you eat."
+        cs: "Tak si příště objednej dva. Budu číst, zatímco jíš."
+  - npc:
+      en: "I play reversi like I read mysteries. Quietly, for a long time, and then everything turns over at once on the last page."
+      cs: "Reversi hraju, jako čtu detektivky. Potichu, dlouho, a pak se na poslední stránce všechno najednou otočí."
+    replies:
+      flirt:
+        en: "I'd like to be in your next chapter."
+        cs: "Chci se objevit v tvé příští kapitole."
+      joke:
+        en: "So the butler did it. The butler was you."
+        cs: "Takže to udělal zahradník. Zahradník jsi byla ty."
+      dry:
+        en: "I noticed. Too late, but I noticed."
+        cs: "Došlo mi to. Pozdě, ale došlo."
+    reactions:
+      flirt:
+        en: "Next chapter is on Thursday. Same cafe. Same columns."
+        cs: "Příští kapitola je ve čtvrtek. Stejná kavárna. Stejné sloupy."
+      joke:
+        en: "Always the quiet one in the corner. Literally, this time."
+        cs: "Vždycky ten tichý v rohu. Tentokrát doslova."
+      dry:
+        en: "Late is still noticing. Most readers skip to the end."
+        cs: "Pozdě je pořád všimnout si. Většina čtenářů přeskočí na konec."
+  - npc:
+      en: "I should go. The library on the island closes at seven. Rematch? I'll let you take a corner. One."
+      cs: "Měla bych jít. Knihovna na ostrově zavírá v sedm. Odveta? Nechám tě vzít si roh. Jeden."
+    replies:
+      flirt:
+        en: "Give me your number instead of the corner."
+        cs: "Dej mi místo rohu svoje číslo."
+      joke:
+        en: "One corner. I'll build an empire on it."
+        cs: "Jeden roh. Postavím na něm říši."
+      dry:
+        en: "Rematch, yes. Thanks for the game."
+        cs: "Odveta ano. Díky za hru."
+    reactions:
+      flirt:
+        en: "That's a bold move. Bolder than any you played tonight. Here."
+        cs: "To je odvážný tah. Odvážnější než všechny, co jsi dnes zahrál. Tady."
+      joke:
+        en: "Rome tried that on one hill. Took centuries. Good luck. Bye."
+        cs: "Řím to zkusil na jednom kopci. Trvalo to staletí. Hodně štěstí. Ahoj."
+      dry:
+        en: "Thank you. It was a good book. I mean game. Bye."
+        cs: "Děkuju. Byla to dobrá kniha. Totiž hra. Ahoj."

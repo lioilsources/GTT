@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana walking fast along Via dei Fori Imperiali on an August morning, refilling her bottle at a street drinking fountain on her way to the office.
+id: dana_street_rom1
+character: dana
+context: street
+city: rome
+beats:
+  - npc:
+      en: "Morning. I walk from the Colosseum to the office every day. Twenty minutes past two thousand years of ruins. I mostly look at my calendar."
+      cs: "Dobré ráno. Každý den chodím od Kolosea do kanceláře. Dvacet minut kolem dvou tisíc let ruin. Většinou se dívám do kalendáře."
+    replies:
+      flirt:
+        en: "The ruins are missing out."
+        cs: "Ruiny o hodně přicházejí."
+      joke:
+        en: "The ruins have deadlines too. They missed them."
+        cs: "Ruiny měly taky termíny. Nestihly je."
+      dry:
+        en: "Mind the tourists. They stop without warning."
+        cs: "Pozor na turisty. Zastavují bez varování."
+    reactions:
+      flirt:
+        en: "They've been here two thousand years. They can wait for my attention."
+        cs: "Jsou tu dva tisíce let. Na mou pozornost počkají."
+      joke:
+        en: "And look how they ended up. I take the lesson seriously."
+        cs: "A podívej, jak dopadly. Beru si z toho ponaučení."
+      dry:
+        en: "I know. I walk on the left. Risk managed."
+        cs: "Vím. Chodím vlevo. Riziko pod kontrolou."
+  - npc:
+      en: "It's eight fifteen and thirty-one degrees. August in Rome is an oven with a view. So I refill at the fountains."
+      cs: "Je osm patnáct a jednatřicet stupňů. Srpen v Římě je trouba s výhledem. Tak si doplňuju vodu u kašen."
+    replies:
+      flirt:
+        en: "You still look cool. Somehow."
+        cs: "Pořád vypadáš svěže. Nějak."
+      joke:
+        en: "An oven with a view. I'd rent it."
+        cs: "Trouba s výhledem. Pronajal bych si ji."
+      dry:
+        en: "Is the water safe to drink?"
+        cs: "Dá se ta voda pít?"
+    reactions:
+      flirt:
+        en: "Linen and discipline. That's the whole secret."
+        cs: "Len a disciplína. To je celé tajemství."
+      joke:
+        en: "Everyone wants to. Nobody can afford the electricity."
+        cs: "To chce každý. Nikdo si nemůže dovolit elektřinu."
+      dry:
+        en: "Cold, clean and free. The best service in the city."
+        cs: "Studená, čistá a zdarma. Nejlepší služba ve městě."
+  - npc:
+      en: "Here. A nasone. Watch: you plug the spout with your finger and the water shoots up from the little hole on top. Like a drinking fountain."
+      cs: "Tady. Nasone. Dívej: ucpeš prstem výtok a voda vystříkne nahoru dírkou na vrchu. Jako pítko."
+    replies:
+      flirt:
+        en: "Show me again. Slower."
+        cs: "Ukaž mi to znovu. Pomaleji."
+      joke:
+        en: "And if I press too hard, I get a shower. Bonus."
+        cs: "A když zmáčknu moc, dostanu sprchu. Bonus."
+      dry:
+        en: "Clever. Thanks."
+        cs: "Chytré. Díky."
+    reactions:
+      flirt:
+        en: "It's a finger and a pipe. There's no slow version. Try."
+        cs: "Je to prst a trubka. Pomalá verze neexistuje. Zkus to."
+      joke:
+        en: "In August, that's not a bug. That's a feature."
+        cs: "V srpnu to není chyba. To je funkce."
+      dry:
+        en: "Clever and two thousand years tested."
+        cs: "Chytré a dva tisíce let vyzkoušené."
+  - npc:
+      en: "My phone just buzzed four times. A meeting moved, a meeting cancelled, a meeting about the meeting. Rome is the calm part of my day."
+      cs: "Telefon mi zrovna čtyřikrát zabzučel. Přesunutá porada, zrušená porada, porada o poradě. Řím je klidná část mého dne."
+    replies:
+      flirt:
+        en: "Cancel the one about the meeting. Walk slower with me."
+        cs: "Zruš tu o poradě. Jdi se mnou pomaleji."
+      joke:
+        en: "Next, a meeting about the ruins."
+        cs: "Příště porada o ruinách."
+      dry:
+        en: "One cancelled is a good start."
+        cs: "Jedna zrušená je dobrý začátek."
+    reactions:
+      flirt:
+        en: "Slower until the next corner. That's my offer."
+        cs: "Pomaleji do příštího rohu. To je moje nabídka."
+      joke:
+        en: "Don't. Someone will actually book it."
+        cs: "Neříkej to. Někdo ji fakt naplánuje."
+      dry:
+        en: "Yes. I'll take any good start before nine."
+        cs: "Ano. Před devátou beru každý dobrý začátek."
+  - npc:
+      en: "Bottle full, eight minutes left. Drink from the fountains, wear a hat and don't drive in the centre after eleven. Bye."
+      cs: "Láhev plná, zbývá osm minut. Pij z kašen, nos klobouk a po jedenácté v centru nejezdi. Ahoj."
+    replies:
+      flirt:
+        en: "I'll find you at the next fountain."
+        cs: "Najdu tě u další kašny."
+      joke:
+        en: "Hat, water, no car. Like an ancient Roman."
+        cs: "Klobouk, voda, žádné auto. Jako starý Říman."
+      dry:
+        en: "Thanks for the tips. Have a good day."
+        cs: "Díky za rady. Hezký den."
+    reactions:
+      flirt:
+        en: "There are two thousand of them. Good luck. Bye."
+        cs: "Je jich dva tisíce. Hodně štěstí. Ahoj."
+      joke:
+        en: "Like someone who survives August. Bye."
+        cs: "Jako někdo, kdo přežije srpen. Ahoj."
+      dry:
+        en: "You too. Stay in the shade. Bye."
+        cs: "Ty taky. Drž se ve stínu. Ahoj."

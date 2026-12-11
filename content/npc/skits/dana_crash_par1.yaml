@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player tapped Dana's car on the wet cobbles of the Quai du Louvre in morning rain, in slow traffic along the Seine. Light scratch, nobody hurt.
+id: dana_crash_par1
+character: dana
+context: crash
+city: paris
+beats:
+  - npc:
+      en: "Seriously? On the Quai du Louvre? At walking speed? I'm late for nothing in my life and now this. Are you alright?"
+      cs: "Vážně? Na Quai du Louvre? Rychlostí chůze? Nikdy nikam nechodím pozdě a teď tohle. Jsi v pořádku?"
+    replies:
+      flirt:
+        en: "I'm fine. Better now that I've met you."
+        cs: "Jsem v pořádku. Teď, když tě potkávám, ještě líp."
+      joke:
+        en: "The cobbles did it. They're slippery. And old."
+        cs: "To ta dlažba. Klouže. A je stará."
+      dry:
+        en: "I'm fine. Sorry, the cobbles were wet."
+        cs: "Jsem v pořádku. Promiň, dlažba byla mokrá."
+    reactions:
+      flirt:
+        en: "Charm at a crash scene. Bold. Not unwelcome."
+        cs: "Šarm na místě nehody. Troufalé. Ne nevítané."
+      joke:
+        en: "Old, slippery and on the river. Like my last project."
+        cs: "Stará, kluzká a u řeky. Jako můj poslední projekt."
+      dry:
+        en: "They're always wet. It's the Seine. It's a feature."
+        cs: "Ta je mokrá vždycky. Je to Seina. To je vlastnost."
+  - npc:
+      en: "Let's pull over by the bridge. Not here. People are already looking. Parisians love a small accident. It's free theatre."
+      cs: "Zastavíme u mostu. Tady ne. Lidi se už dívají. Pařížané milujou malé nehody. Je to divadlo zdarma."
+    replies:
+      flirt:
+        en: "Then let's give them a nice show."
+        cs: "Tak jim dáme hezké představení."
+      joke:
+        en: "Should we bow?"
+        cs: "Máme se uklonit?"
+      dry:
+        en: "Okay. By the bridge."
+        cs: "Dobře. U mostu."
+    reactions:
+      flirt:
+        en: "Nice show? This is a budget production. One scratch."
+        cs: "Hezké představení? Tohle je nízkonákladová inscenace. Jeden škrábanec."
+      joke:
+        en: "Ha! After the paperwork. Applause is optional."
+        cs: "Cha! Až po papírech. Potlesk je dobrovolný."
+      dry:
+        en: "Good. Indicator. Slowly. The bridge is not going anywhere."
+        cs: "Dobře. Blinkr. Pomalu. Most nikam neuteče."
+  - npc:
+      en: "Okay. A scratch on the bumper. Small. My car is a company car. The company has a form for this. It has eight pages."
+      cs: "Dobře. Škrábanec na nárazníku. Malý. Moje auto je služební. Firma na to má formulář. Má osm stran."
+    replies:
+      flirt:
+        en: "Eight pages with you doesn't sound bad."
+        cs: "Osm stran s tebou nezní špatně."
+      joke:
+        en: "Eight pages for a scratch? What do they use for a dent?"
+        cs: "Osm stran kvůli škrábanci? A co mají na promáčklinu?"
+      dry:
+        en: "I'll give you my details."
+        cs: "Dám ti svoje údaje."
+    reactions:
+      flirt:
+        en: "You haven't seen page five. It asks about the weather."
+        cs: "Pátou stranu ještě neznáš. Ptá se na počasí."
+      joke:
+        en: "A book. With chapters. I've read it twice."
+        cs: "Knihu. S kapitolami. Četla jsem ji dvakrát."
+      dry:
+        en: "Thank you. Clear handwriting, please. Capital letters."
+        cs: "Díky. Čitelně, prosím. Hůlkovým písmem."
+  - npc:
+      en: "You know what? It's raining, the river's beautiful, and it's a scratch. I'll take a photo for the form. No pages. Just this once."
+      cs: "Víš co? Prší, řeka je krásná a je to škrábanec. Vyfotím to do formuláře. Žádné stránky. Jen tentokrát."
+    replies:
+      flirt:
+        en: "You're kinder than you look."
+        cs: "Jsi laskavější, než vypadáš."
+      joke:
+        en: "Is this the famous Paris effect?"
+        cs: "To je ten slavný pařížský efekt?"
+      dry:
+        en: "Thank you. That's generous."
+        cs: "Děkuju. To je velkorysé."
+    reactions:
+      flirt:
+        en: "I look kind. You just haven't seen me before coffee."
+        cs: "Laskavě vypadám. Jen mě ještě neznáš před kávou."
+      joke:
+        en: "The river makes everyone soft. Don't tell my team."
+        cs: "Řeka každého obměkčí. Neříkej to mému týmu."
+      dry:
+        en: "Generous is a strong word. Efficient. That's the word."
+        cs: "Velkorysé je silné slovo. Efektivní. To je to slovo."
+  - npc:
+      en: "Done. Drive slowly on the cobbles. And next time, if you want to meet me, try a coffee by the Pont Neuf. It's cheaper."
+      cs: "Hotovo. Na dlažbě jezdi pomalu. A příště, jestli se chceš potkat, zkus kafe u Pont Neuf. Vyjde to levněji."
+    replies:
+      flirt:
+        en: "Coffee by the Pont Neuf. I'll be there."
+        cs: "Kafe u Pont Neuf. Budu tam."
+      joke:
+        en: "Cheaper and with fewer forms."
+        cs: "Levněji a s méně formuláři."
+      dry:
+        en: "Thanks, Dana. Sorry again. Drive safe."
+        cs: "Díky, Dano. Ještě jednou promiň. Jeď opatrně."
+    reactions:
+      flirt:
+        en: "Eight o'clock. Not one minute later. Bye!"
+        cs: "V osm. Ani o minutu později. Ahoj!"
+      joke:
+        en: "Zero forms. My favourite number. Bye!"
+        cs: "Nula formulářů. Moje oblíbené číslo. Ahoj!"
+      dry:
+        en: "I always do. Today was your exception. Bye!"
+        cs: "Já vždycky. Dneska byla výjimka tvoje. Ahoj!"

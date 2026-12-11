@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya on the Pincio terrace above Piazza del Popolo, hunting golden hour, after being told off for sitting on the Spanish Steps.
+id: maya_street_rom1
+character: maya
+context: street
+city: rome
+beats:
+  - npc:
+      en: "Hi! Quick question: did you know you're not allowed to sit on the Spanish Steps? Because I didn't. A very polite man with a whistle told me."
+      cs: "Ahoj! Rychlá otázka: věděl jsi, že se na Španělských schodech nesmí sedět? Protože já ne. Řekl mi to jeden velmi zdvořilý pán s píšťalkou."
+    replies:
+      flirt:
+        en: "Standing suits you better anyway."
+        cs: "Stejně ti víc sluší stát."
+      joke:
+        en: "So you got whistled at. Congratulations."
+        cs: "Takže na tebe pískali. Gratuluju."
+      dry:
+        en: "Yes, there's a fine. It protects the steps."
+        cs: "Ano, je za to pokuta. Chrání to schody."
+    reactions:
+      flirt:
+        en: "Okay, you're getting a nine for that line."
+        cs: "Dobře, za tuhle větu dostáváš devítku."
+      joke:
+        en: "Not the fun kind of whistle. It was very official."
+        cs: "Ne tím zábavným způsobem. Bylo to velmi úřední."
+      dry:
+        en: "I know that now. My story from the steps is me standing awkwardly."
+        cs: "To už teď vím. Moje storka ze schodů je, jak tam trapně stojím."
+  - npc:
+      en: "So I climbed up here, to the Pincio. The terrace looks over the whole Piazza del Popolo, the obelisk, the twin churches. Golden hour in eleven minutes."
+      cs: "Tak jsem vylezla sem nahoru, na Pincio. Z terasy je vidět celá Piazza del Popolo, obelisk, dvojčata kostelů. Zlatá hodinka za jedenáct minut."
+    replies:
+      flirt:
+        en: "I'll wait with you. Eleven minutes isn't long."
+        cs: "Počkám s tebou. Jedenáct minut není dlouho."
+      joke:
+        en: "Eleven minutes. You've timed the sun?"
+        cs: "Jedenáct minut. Ty máš stopnuté slunce?"
+      dry:
+        en: "Nice view. Worth the climb."
+        cs: "Hezký výhled. Stojí za ten výstup."
+    reactions:
+      flirt:
+        en: "With you it'll feel like five. That's a compliment, I think."
+        cs: "S tebou to bude jako pět. To je kompliment, myslím."
+      joke:
+        en: "I have three apps for it. The sun has never been late. Unlike me."
+        cs: "Mám na to tři appky. Slunce nikdy nepřišlo pozdě. Na rozdíl ode mě."
+      dry:
+        en: "Worth it. My legs disagree, but they don't post."
+        cs: "Stojí. Moje nohy nesouhlasí, ale ty nepostují."
+  - npc:
+      en: "Hold this, please. It's a maritozzo. A bun cut open and filled with this much cream. I bought it for the photo. I'm going to eat it after the photo."
+      cs: "Podrž mi to, prosím. Je to maritozzo. Rozkrojená bulka naplněná tolika šlehačkou. Koupila jsem ho kvůli fotce. Sním ho po fotce."
+    replies:
+      flirt:
+        en: "Only if I get a bite after."
+        cs: "Jen když pak dostanu kousnout."
+      joke:
+        en: "That's not a bun. That's a cream delivery system."
+        cs: "To není bulka. To je systém na doručování šlehačky."
+      dry:
+        en: "Holding it. Don't take long, it's warm."
+        cs: "Držím. Nezdržuj se, je teplo."
+    reactions:
+      flirt:
+        en: "One bite. A small one. I'm watching you."
+        cs: "Jedno kousnutí. Malé. Sleduju tě."
+      joke:
+        en: "Okay, that's my caption now. You're stealing my job."
+        cs: "Dobře, to je teď můj popisek. Kradeš mi práci."
+      dry:
+        en: "Cream is a ticking clock. I know. Three shots."
+        cs: "Šlehačka jsou tikající hodiny. Vím. Tři fotky."
+  - npc:
+      en: "There. The sun's on the domes. Everything's gold and pink. Don't move. You're in the corner of the frame and it actually works."
+      cs: "Teď. Slunce je na kopulích. Všechno je zlaté a růžové. Nehýbej se. Jsi v rohu záběru a vlastně to funguje."
+    replies:
+      flirt:
+        en: "I'd rather be in the middle."
+        cs: "Raději uprostřed."
+      joke:
+        en: "Am I a ruin? Ancient and photogenic?"
+        cs: "Jsem ruina? Starobylá a fotogenická?"
+      dry:
+        en: "Not moving."
+        cs: "Nehýbu se."
+    reactions:
+      flirt:
+        en: "The middle is the obelisk. Fine. Next shot is a selfie. You're in the middle."
+        cs: "Uprostřed je obelisk. Tak jo. Další fotka je selfie. Ty uprostřed."
+      joke:
+        en: "Photogenic, yes. Ancient, give it a few centuries."
+        cs: "Fotogenický ano. Starobylý, dej tomu pár staletí."
+      dry:
+        en: "Perfect. You'd be a great tripod. That's a compliment."
+        cs: "Dokonalý. Byl bys skvělý stativ. To je kompliment."
+  - npc:
+      en: "Okay, golden hour done, maritozzo time. Thanks for being a model and a cream holder. Follow me, I'll tag you as 'Pincio local'. Ciao!"
+      cs: "Dobře, zlatá hodinka hotová, teď maritozzo. Díky, žes byl model i držák na šlehačku. Sleduj mě, označím tě jako „místní z Pincia“. Ciao!"
+    replies:
+      flirt:
+        en: "I'll follow. And maybe bring two maritozzi next time."
+        cs: "Budu sledovat. A příště možná přinesu dvě maritozza."
+      joke:
+        en: "Pincio local. I'll put it on my business card."
+        cs: "Místní z Pincia. Napíšu si to na vizitku."
+      dry:
+        en: "Sure. Enjoy the bun."
+        cs: "Jasně. Dobrou chuť."
+    reactions:
+      flirt:
+        en: "Two? Okay, that's a date in pastry language. Ciao!"
+        cs: "Dvě? Dobře, to je v jazyce pečiva rande. Ciao!"
+      joke:
+        en: "Put 'golden hour assistant' under it. Ciao!"
+        cs: "Pod to napiš „asistent zlaté hodinky“. Ciao!"
+      dry:
+        en: "I will. Every bite. Ciao!"
+        cs: "Užiju. Každé sousto. Ciao!"

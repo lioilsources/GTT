@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana at the counter of Cafetería La Rampa in Vedado, ordering coffees and guava pastries for a morning meeting.
+id: dana_shop_hav1
+character: dana
+context: shop
+city: havana
+beats:
+  - npc:
+      en: "Twelve coffees, small and strong, and twelve guava pastries, please. Sorry, I'm blocking the counter. I'm ordering for a whole meeting."
+      cs: "Dvanáct káv, malých a silných, a dvanáct guávových taštiček, prosím. Promiň, blokuju pult. Objednávám pro celou poradu."
+    replies:
+      flirt:
+        en: "I don't mind waiting behind you."
+        cs: "Čekat za tebou mi nevadí."
+      joke:
+        en: "Twelve? Is the meeting that long?"
+        cs: "Dvanáct? Tak dlouhá je ta porada?"
+      dry:
+        en: "Take your time. I just want one coffee."
+        cs: "V klidu. Já chci jen jedno kafe."
+    reactions:
+      flirt:
+        en: "You'll mind in about four minutes. The pastries take time."
+        cs: "Za čtyři minuty ti to vadit bude. Taštičky chtějí čas."
+      joke:
+        en: "Ninety minutes. The coffee is the only reason people come."
+        cs: "Devadesát minut. Kafe je jediný důvod, proč lidi přijdou."
+      dry:
+        en: "One coffee. That's a refreshing scope."
+        cs: "Jedno kafe. To je osvěžující rozsah."
+  - npc:
+      en: "The coffee here comes in cups the size of a thimble. Sweet as syrup, strong as a deadline. My team runs on it."
+      cs: "Kafe tu nosí v šálcích velkých jako náprstek. Sladké jako sirup, silné jako termín. Můj tým na něm jede."
+    replies:
+      flirt:
+        en: "You must be strong too, then."
+        cs: "Pak musíš být silná i ty."
+      joke:
+        en: "A thimble of fuel. Very efficient."
+        cs: "Náprstek paliva. Velmi efektivní."
+      dry:
+        en: "Good to know. I'll order one of those."
+        cs: "Dobré vědět. Dám si takové."
+    reactions:
+      flirt:
+        en: "Strong, yes. Sweet, depends on the quarter."
+        cs: "Silná ano. Sladká, záleží na čtvrtletí."
+      joke:
+        en: "Exactly. Highest output per millilitre."
+        cs: "Přesně. Nejvyšší výkon na mililitr."
+      dry:
+        en: "Good choice. Don't add sugar. It's already in."
+        cs: "Dobrá volba. Necukruj. Cukr už tam je."
+  - npc:
+      en: "Listen. The fans, the radio, the street outside. And the barista hasn't stopped smiling. That's a skill I'd hire."
+      cs: "Poslouchej. Větráky, rádio, ulice venku. A barista se pořád usmívá. To je dovednost, kterou bych najala."
+    replies:
+      flirt:
+        en: "Nothing shakes you either, I bet."
+        cs: "Tebou taky nic neotřese, vsadím se."
+      joke:
+        en: "Are you poaching staff from the café?"
+        cs: "To přetahuješ personál z kavárny?"
+      dry:
+        en: "It's busy here every morning."
+        cs: "Ráno je tu vždycky plno."
+    reactions:
+      flirt:
+        en: "Noise, no. Late deliveries, yes."
+        cs: "Hluk ne. Pozdní dodávky ano."
+      joke:
+        en: "Only in my head. Legally, I'm buying pastries."
+        cs: "Jen v hlavě. Právně kupuju taštičky."
+      dry:
+        en: "Every morning. Better frequency than my emails."
+        cs: "Každé ráno. Lepší frekvence než moje e-maily."
+  - npc:
+      en: "Two bags, still warm. The guava is sticky already. I have to get these up La Rampa before the heat melts them."
+      cs: "Dvě tašky, ještě teplé. Guáva už se lepí. Musím je dostat nahoru po La Rampě, než je vedro rozpustí."
+    replies:
+      flirt:
+        en: "Let me carry one. I'm good with sweet things."
+        cs: "Dej mi jednu. Se sladkými věcmi to umím."
+      joke:
+        en: "Guava soup. Could be a trend."
+        cs: "Guávová polévka. Mohl by z toho být trend."
+      dry:
+        en: "Hold them flat and walk in the shade."
+        cs: "Drž je naplocho a jdi stínem."
+    reactions:
+      flirt:
+        en: "Smooth. You can carry one to the corner. Not further."
+        cs: "Hladce řečeno. Jednu můžeš donést na roh. Ne dál."
+      joke:
+        en: "Not on my agenda. Not this quarter."
+        cs: "Na mé agendě ne. Tohle čtvrtletí ne."
+      dry:
+        en: "Flat and in the shade. The first useful advice today."
+        cs: "Naplocho a stínem. Dnes první užitečná rada."
+  - npc:
+      en: "Your turn. Get a pastry with the coffee, trust me. Meeting in eight minutes. Bye."
+      cs: "Jsi na řadě. Ke kafi si vezmi taštičku, věř mi. Porada za osm minut. Ahoj."
+    replies:
+      flirt:
+        en: "Save me a pastry after the meeting."
+        cs: "Po poradě mi jednu schovej."
+      joke:
+        en: "Good luck. Twelve people, twelve pastries, zero crumbs."
+        cs: "Hodně štěstí. Dvanáct lidí, dvanáct taštiček, nula drobků."
+      dry:
+        en: "Coffee and a pastry. Noted. Good meeting."
+        cs: "Kafe a taštička. Zapsáno. Ať se porada vydaří."
+    reactions:
+      flirt:
+        en: "There won't be any left. There never are. Bye."
+        cs: "Žádná nezbude. Nikdy nezbude. Ahoj."
+      joke:
+        en: "Zero crumbs is unrealistic. I'll accept fewer. Bye."
+        cs: "Nula drobků je nereálné. Spokojím se s méně. Ahoj."
+      dry:
+        en: "It will. It's short. Bye."
+        cs: "Vydaří. Je krátká. Ahoj."

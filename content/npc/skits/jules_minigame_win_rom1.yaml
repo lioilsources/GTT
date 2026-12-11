@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules right after the player beat him at billiards in an old pool hall near Piazza Vittorio in Esquilino, ceiling fans turning and a pizza slice waiting on the windowsill.
+id: jules_minigame_win_rom1
+character: jules
+context: minigame_win
+city: rome
+beats:
+  - npc:
+      en: "The black ball. In the corner. Clean. Okay, I'm officially impressed. And a little bit destroyed."
+      cs: "Černá koule. Do rohu. Čistě. Dobře, jsem oficiálně ohromený. A trochu zničený."
+    replies:
+      flirt:
+        en: "I'll make it up to you. Somehow."
+        cs: "Nějak ti to vynahradím."
+      joke:
+        en: "The table was on my side. It's an old table."
+        cs: "Stůl byl na mojí straně. Je to starý stůl."
+      dry:
+        en: "Good game. Your break was strong."
+        cs: "Dobrá hra. Rozstřel jsi měl silný."
+    reactions:
+      flirt:
+        en: "Somehow sounds promising. I'll hold you to it."
+        cs: "Nějak zní slibně. Budu tě za slovo brát."
+      joke:
+        en: "Old tables have favourites. I'm not one of them. Clearly."
+        cs: "Staré stoly mají oblíbence. Já mezi ně nepatřím. Zjevně."
+      dry:
+        en: "Strong break, weak everything after. Story of my career."
+        cs: "Silný rozstřel, pak všechno slabé. Příběh mé kariéry."
+  - npc:
+      en: "This hall is older than both of us together. Green cloth, wooden cues, fans on the ceiling that just move the heat around. I love it."
+      cs: "Tahle herna je starší než my dva dohromady. Zelené sukno, dřevěná tága, větráky na stropě, co jen přehánějí horko sem a tam. Miluju to tu."
+    replies:
+      flirt:
+        en: "I love it more with you in it."
+        cs: "S tebou je to tu ještě lepší."
+      joke:
+        en: "The fans are playing defence for the heat."
+        cs: "Ty větráky hrajou obranu za horko."
+      dry:
+        en: "It's a good place. Quiet."
+        cs: "Je to dobré místo. Klidné."
+    reactions:
+      flirt:
+        en: "Careful. I'll write a song about pool halls and you'll be in it."
+        cs: "Opatrně. Napíšu písničku o hernách a budeš v ní."
+      joke:
+        en: "Undefeated since 1970. Unlike me."
+        cs: "Neporažené od roku 1970. Na rozdíl ode mě."
+      dry:
+        en: "Quiet except for the old guys in the corner arguing about football. That's the soundtrack."
+        cs: "Klidné, až na staříky v rohu, co se hádají o fotbal. To je soundtrack."
+  - npc:
+      en: "Loser pays. That's the rule. So, one slice of potato pizza from the place downstairs, the best in Esquilino. Coming right up."
+      cs: "Kdo prohraje, platí. To je pravidlo. Takže jeden kousek pizzy s bramborami z podniku dole, nejlepší v Esquilinu. Hned to bude."
+    replies:
+      flirt:
+        en: "Then lose to me more often."
+        cs: "Tak se mnou prohrávej častěji."
+      joke:
+        en: "Potato on pizza? Carbs on carbs."
+        cs: "Brambory na pizze? Sacharidy na sacharidech."
+      dry:
+        en: "Thanks. I accept."
+        cs: "Díky. Přijímám."
+    reactions:
+      flirt:
+        en: "That's the plan anyway. I'm very good at losing."
+        cs: "To je stejně plán. Prohrávat umím výborně."
+      joke:
+        en: "Carbs on carbs, rosemary on top. Musician food. Trust me."
+        cs: "Sacharidy na sacharidech, rozmarýn navrch. Jídlo muzikantů. Věř mi."
+      dry:
+        en: "Good. Gracious winner. That's rare in this hall."
+        cs: "Dobře. Velkorysý vítěz. To je v téhle herně vzácnost."
+  - npc:
+      en: "You know what? I'm going to play that black ball shot in my head all week. Like a song that won't leave."
+      cs: "Víš co? Ten šťouch na černou si budu celý týden přehrávat v hlavě. Jako písničku, která nechce odejít."
+    replies:
+      flirt:
+        en: "Better than forgetting me."
+        cs: "Lepší, než kdybys na mě zapomněl."
+      joke:
+        en: "I'll hum it for you. Click. Clack. Pocket."
+        cs: "Zabručím ti ji. Cvak. Cvak. Kapsa."
+      dry:
+        en: "It was a lucky shot, honestly."
+        cs: "Upřímně, bylo to štěstí."
+    reactions:
+      flirt:
+        en: "Forgetting you isn't on the setlist. Not tonight."
+        cs: "Zapomenout na tebe není na playlistu. Dnes ne."
+      joke:
+        en: "Ha! Catchy. Terrible lyrics. Number one hit."
+        cs: "Cha! Chytlavé. Hrozný text. Hit číslo jedna."
+      dry:
+        en: "Lucky or not, it went in. That's all the table remembers."
+        cs: "Štěstí nebo ne, spadla. Stůl si pamatuje jen to."
+  - npc:
+      en: "Okay. I've got a gig at the market in Piazza Vittorio tomorrow morning. Come by. If you beat me at pool, you can at least clap for me."
+      cs: "Dobře. Zítra ráno hraju u tržiště na Piazza Vittorio. Stav se. Když mě porážíš v kulečníku, můžeš mi aspoň zatleskat."
+    replies:
+      flirt:
+        en: "I'll clap the loudest."
+        cs: "Budu tleskat nejhlasitěji."
+      joke:
+        en: "Will there be pizza for the audience?"
+        cs: "Bude pro publikum pizza?"
+      dry:
+        en: "Maybe. What time?"
+        cs: "Možná. V kolik?"
+    reactions:
+      flirt:
+        en: "Loudest wins. You know how to win, apparently. See you."
+        cs: "Nejhlasitější vyhrává. Vyhrávat zjevně umíš. Uvidíme se."
+      joke:
+        en: "There'll be tomatoes. For throwing. I hope not at me. Bye."
+        cs: "Budou rajčata. Na házení. Doufám, že ne po mně. Ahoj."
+      dry:
+        en: "Nine. When the fruit sellers start shouting. You'll hear me between them."
+        cs: "V devět. Když začnou pokřikovat prodavači ovoce. Uslyšíš mě mezi nimi."

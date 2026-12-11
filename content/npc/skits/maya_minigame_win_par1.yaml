@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya right after the player beat her at reversi in a café near the Odéon; she drags them across the bridge for ice cream on Île Saint-Louis.
+id: maya_minigame_win_par1
+character: maya
+context: minigame_win
+city: paris
+beats:
+  - npc:
+      en: "No. No, no. The whole board went your colour in three moves. I was filming my side. That's my excuse and I'm keeping it."
+      cs: "Ne. Ne, ne. Celá deska se ti během tří tahů přebarvila. Natáčela jsem svoji stranu. To je moje výmluva a držím se jí."
+    replies:
+      flirt:
+        en: "Your side was very photogenic."
+        cs: "Tvoje strana byla moc fotogenická."
+      joke:
+        en: "The camera adds ten mistakes."
+        cs: "Kamera přidává deset chyb."
+      dry:
+        en: "Good game. Your corners were strong."
+        cs: "Dobrá hra. Rohy jsi měla silné."
+    reactions:
+      flirt:
+        en: "Photogenic and losing. That's my brand."
+        cs: "Fotogenická a prohrávající. To je moje značka."
+      joke:
+        en: "Ha! Ten mistakes. That explains everything."
+        cs: "Cha! Deset chyb. To všechno vysvětluje."
+      dry:
+        en: "Until you took all of them. Thanks, I suppose."
+        cs: "Dokud nebyly všechny tvoje. Asi díky."
+  - npc:
+      en: "Okay. A loser pays tradition. Come on. There's an ice cream counter on Île Saint-Louis with a queue that's worth it. I promise."
+      cs: "Dobře. Kdo prohraje, platí. Pojď. Na Île Saint-Louis je zmrzlinárna s frontou, která za to stojí. Slibuju."
+    replies:
+      flirt:
+        en: "Ice cream with you is my prize."
+        cs: "Zmrzlina s tebou je moje výhra."
+      joke:
+        en: "Does the queue count as a second game?"
+        cs: "Počítá se fronta jako druhá hra?"
+      dry:
+        en: "That's kind of you. Let's go."
+        cs: "To je od tebe hezké. Pojďme."
+    reactions:
+      flirt:
+        en: "Careful. I might lose on purpose next time."
+        cs: "Pozor. Příště můžu prohrát schválně."
+      joke:
+        en: "Only if you win that one too. Then I'm going home."
+        cs: "Jen jestli vyhraješ i tu. Pak jdu domů."
+      dry:
+        en: "Kind? No. I just need to walk off the shame."
+        cs: "Hezké? Ne. Jen potřebuju rozchodit tu ostudu."
+  - npc:
+      en: "Look at the river from this bridge. The stone, the water, the domes. Even after losing, Paris makes me look good."
+      cs: "Koukni z toho mostu na řeku. Kámen, voda, kopule. I po prohře mi Paříž dělá dobrou figuru."
+    replies:
+      flirt:
+        en: "You don't need Paris for that."
+        cs: "Na to Paříž nepotřebuješ."
+      joke:
+        en: "Paris is your best filter."
+        cs: "Paříž je tvůj nejlepší filtr."
+      dry:
+        en: "It's a beautiful view."
+        cs: "Je to krásný výhled."
+    reactions:
+      flirt:
+        en: "Oh, stop. Okay, don't stop. Continue later."
+        cs: "Ale přestaň. Dobře, nepřestávej. Pokračuj pak."
+      joke:
+        en: "And it's free. Unlike the ice cream."
+        cs: "A je zadarmo. Na rozdíl od zmrzliny."
+      dry:
+        en: "It is. Okay, that one goes in the story. With you. Blurry."
+        cs: "Je. Dobře, tohle jde do storíčka. I s tebou. Rozmazaně."
+  - npc:
+      en: "Here. Two scoops each. I'm having salted caramel. Rate yours honestly. I rate everything out of ten."
+      cs: "Tady. Dva kopečky pro každého. Já mám slaný karamel. Ohodnoť ten svůj upřímně. Já všechno hodnotím do deseti."
+    replies:
+      flirt:
+        en: "Ten. Mostly because of the company."
+        cs: "Deset. Hlavně kvůli společnosti."
+      joke:
+        en: "Seven. Minus three for melting."
+        cs: "Sedm. Mínus tři za to, že teče."
+      dry:
+        en: "Nine. It's very good."
+        cs: "Devět. Je moc dobrá."
+    reactions:
+      flirt:
+        en: "The company gives you a ten back. Don't let it go to your head."
+        cs: "Společnost ti taky dává desítku. Ať ti to nestoupne do hlavy."
+      joke:
+        en: "You're harsh. I like that in a rival."
+        cs: "Přísné hodnocení. To mám na soupeřích ráda."
+      dry:
+        en: "Agreed. Nine. Ten would make it boring."
+        cs: "Souhlas. Devět. Deset by byla nuda."
+  - npc:
+      en: "Fine. You win at reversi, I win at ice cream. Rematch next week? I'm practising corners. Ruthlessly."
+      cs: "Fajn. Ty vyhráváš v reversi, já ve zmrzlině. Odveta příští týden? Trénuju rohy. Nemilosrdně."
+    replies:
+      flirt:
+        en: "It's a date."
+        cs: "Platí, je to rande."
+      joke:
+        en: "I'll practise my excuses."
+        cs: "Já budu trénovat výmluvy."
+      dry:
+        en: "Next week. Good luck with practice."
+        cs: "Příští týden. Hodně štěstí s tréninkem."
+    reactions:
+      flirt:
+        en: "A date with a rematch. Very Parisian. See you!"
+        cs: "Rande s odvetou. Velmi pařížské. Uvidíme se!"
+      joke:
+        en: "You'll need them. Bye!"
+        cs: "Budeš je potřebovat. Ahoj!"
+      dry:
+        en: "Luck is for amateurs. See you!"
+        cs: "Štěstí je pro amatéry. Uvidíme se!"

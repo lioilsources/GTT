@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo right after beating the player at dice at a café table by Borough Market, with a flat white and a toastie between rolls.
+id: theo_minigame_lose_lon1
+character: theo
+context: minigame_lose
+city: london
+beats:
+  - npc:
+      en: "Ten thousand. Done. Sorry. Actually, not sorry, I've been practising at this table every Tuesday. The table has a slight slope. I know where the dice end up."
+      cs: "Deset tisíc. Hotovo. Promiň. Vlastně mě to nemrzí, trénuju u tohohle stolu každé úterý. Stůl je trochu z kopce. Vím, kam kostky dopadnou."
+    replies:
+      flirt:
+        en: "You win with style. I'll give you that."
+        cs: "Vyhráváš se stylem. To se ti musí nechat."
+      joke:
+        en: "So the table is on your team. That's cheating."
+        cs: "Takže stůl hraje za tebe. To je podvod."
+      dry:
+        en: "Good game. You rolled well at the end."
+        cs: "Dobrá hra. Na konci ti padalo."
+    reactions:
+      flirt:
+        en: "Style is ninety percent of it. The other ten is the slope."
+        cs: "Styl dělá devadesát procent. Zbylých deset je ten sklon."
+      joke:
+        en: "It's local knowledge. That's different. Totally."
+        cs: "To je místní znalost. To je něco jiného. Úplně."
+      dry:
+        en: "Thanks. Three fives at the end. The slope helped. Spiritually."
+        cs: "Díky. Tři pětky na konci. Sklon pomohl. Duchovně."
+  - npc:
+      en: "The flat white here is the best in the market. I've tried all eleven stalls. Twice. This one doesn't burn the milk. Low bar. Most people limbo under it."
+      cs: "Flat white je tady nejlepší na celém trhu. Zkoušel jsem všech jedenáct stánků. Dvakrát. Tady nepřipalují mléko. Laťka je nízko. Většina pod ní podleze."
+    replies:
+      flirt:
+        en: "You know so much about coffee. It's charming."
+        cs: "Tolik toho víš o kafi. Je to okouzlující."
+      joke:
+        en: "Eleven stalls, twice. Do you sleep?"
+        cs: "Jedenáct stánků, dvakrát. Spíš vůbec?"
+      dry:
+        en: "What makes the milk burn?"
+        cs: "Proč se mléko připálí?"
+    reactions:
+      flirt:
+        en: "Charming. Usually people say exhausting. I'll take charming."
+        cs: "Okouzlující. Obvykle lidi říkají vyčerpávající. Beru okouzlující."
+      joke:
+        en: "Not after the second round. That's the research cost."
+        cs: "Po druhém kole ne. To je cena výzkumu."
+      dry:
+        en: "Too hot. Over sixty-five degrees. Then it tastes like a sad pudding."
+        cs: "Moc horko. Přes šedesát pět stupňů. Pak chutná jako smutný pudink."
+  - npc:
+      en: "The toastie's here. Cheese, leeks, onions. The cheese pull alone is worth the queue. People film it. I eat it. That's the difference between us."
+      cs: "Je tu toastie. Sýr, pórek, cibule. Jen to, jak se táhne sýr, stojí za frontu. Lidi si to natáčejí. Já to jím. To je rozdíl mezi námi."
+    replies:
+      flirt:
+        en: "Share it with me? I'll trade you a rematch."
+        cs: "Dáš mi kousek? Vyměním za odvetu."
+      joke:
+        en: "Can I film you eating it?"
+        cs: "Můžu tě natočit, jak to jíš?"
+      dry:
+        en: "Looks good. Where's the stall?"
+        cs: "Vypadá dobře. Kde je ten stánek?"
+    reactions:
+      flirt:
+        en: "Half for a rematch. You drive a hard bargain. Deal."
+        cs: "Půlka za odvetu. Tvrdě vyjednáváš. Platí."
+      joke:
+        en: "No. My chewing is private."
+        cs: "Ne. Moje žvýkání je soukromé."
+      dry:
+        en: "Under the railway arch, left of the cheese stall. Follow the smell. And the queue."
+        cs: "Pod železničním obloukem, nalevo od stánku se sýry. Jdi po vůni. A po frontě."
+  - npc:
+      en: "A train just went over the arch and the whole table shook. The dice moved. My score didn't. Some things are fixed."
+      cs: "Nad obloukem projel vlak a celý stůl se otřásl. Kostky se pohnuly. Moje skóre ne. Některé věci jsou pevné."
+    replies:
+      flirt:
+        en: "Some things should stay fixed. Like this table. Us at it."
+        cs: "Některé věci by měly zůstat. Jako tenhle stůl. My u něj."
+      joke:
+        en: "The train wanted to help me. It was too late."
+        cs: "Ten vlak mi chtěl pomoct. Přijel pozdě."
+      dry:
+        en: "The trains here run every few minutes."
+        cs: "Vlaky tu jezdí každých pár minut."
+    reactions:
+      flirt:
+        en: "That's... almost poetic. Don't let it go to your head."
+        cs: "To je… skoro poetické. Ať ti to nestoupne do hlavy."
+      joke:
+        en: "Trains are always late for you. That's not their fault."
+        cs: "Vlaky na tebe vždycky přijedou pozdě. To není jejich chyba."
+      dry:
+        en: "Every few minutes. The cups have learned to dance."
+        cs: "Každých pár minut. Hrnky se naučily tančit."
+  - npc:
+      en: "I'm off. I have a shift at six and I need to check a new bean that just came in. It's from a farm with one goat. Very small batch. Bye."
+      cs: "Jdu. V šest mám směnu a musím zkontrolovat nové zrno, co zrovna přišlo. Z farmy s jednou kozou. Velmi malá várka. Ahoj."
+    replies:
+      flirt:
+        en: "Save me a cup from the goat farm."
+        cs: "Schovej mi šálek z té kozí farmy."
+      joke:
+        en: "Does the goat drink the coffee too?"
+        cs: "Pije ta koza kafe taky?"
+      dry:
+        en: "Good luck with the beans."
+        cs: "Hodně štěstí se zrnem."
+    reactions:
+      flirt:
+        en: "One cup. Small batch. Don't tell anyone. Bye."
+        cs: "Jeden šálek. Malá várka. Nikomu to neříkej. Ahoj."
+      joke:
+        en: "The goat is the quality control. Bye."
+        cs: "Koza je kontrola kvality. Ahoj."
+      dry:
+        en: "Luck is irrelevant. Water temperature isn't. Bye."
+        cs: "Na štěstí nezáleží. Na teplotě vody ano. Ahoj."

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris at an outdoor table of a bar on Piazza Trilussa in Trastevere on a warm evening, reading by the fountain steps while the evening breeze comes off the Tiber. Nobody drives after drinking.
+id: iris_bar_rom1
+character: iris
+context: bar
+city: rome
+beats:
+  - npc:
+      en: "Oh, hi. Sit, if you like. I'm reading by streetlight and the fountain is splashing my margins. It's the best reading spot in Trastevere and the worst for paper."
+      cs: "Á, ahoj. Klidně si sedni. Čtu u pouliční lampy a kašna mi cáká na okraje stránek. Je to nejlepší místo na čtení v Trasteveru a nejhorší pro papír."
+    replies:
+      flirt:
+        en: "I'd sit anywhere you're reading."
+        cs: "Sednu si kamkoli, kde čteš."
+      joke:
+        en: "The fountain is leaving its own margin notes."
+        cs: "Ta kašna ti tam píše vlastní poznámky."
+      dry:
+        en: "Thanks. What are you reading?"
+        cs: "Díky. Co čteš?"
+    reactions:
+      flirt:
+        en: "Anywhere? Even a library basement with no windows? Careful, I might test that."
+        cs: "Kamkoli? I do sklepa knihovny bez oken? Opatrně, to bych mohla vyzkoušet."
+      joke:
+        en: "Mostly drops. Very wet commentary. I disagree with all of it."
+        cs: "Hlavně kapky. Hodně mokré komentáře. Se všemi nesouhlasím."
+      dry:
+        en: "Letters of a Roman poet to his friends. Mostly complaints about the noise. Some things never change."
+        cs: "Dopisy jednoho římského básníka přátelům. Hlavně stížnosti na hluk. Některé věci se nemění."
+  - npc:
+      en: "Do you feel that? The ponentino. The evening breeze from the sea. After a day of forty degrees, it's like someone opened a window over the whole city."
+      cs: "Cítíš to? Ponentino. Večerní vánek od moře. Po dni se čtyřiceti stupni je to, jako by někdo otevřel okno nad celým městem."
+    replies:
+      flirt:
+        en: "It's moving your hair. I'm not complaining."
+        cs: "Čechrá ti vlasy. Nestěžuju si."
+      joke:
+        en: "Someone should close it in winter."
+        cs: "V zimě by ho měl někdo zavřít."
+      dry:
+        en: "It's nice. Does it come every evening?"
+        cs: "Je to příjemné. Fouká každý večer?"
+    reactions:
+      flirt:
+        en: "It's moving my pages too. Now I've lost my place. Your fault, somehow."
+        cs: "Čechrá mi i stránky. Ztratila jsem, kde jsem. Nějak je to tvoje vina."
+      joke:
+        en: "In winter it's called the tramontana and nobody likes it."
+        cs: "V zimě se tomu říká tramontana a nikdo ji nemá rád."
+      dry:
+        en: "Most summer evenings. Romans plan dinners around it. I plan chapters."
+        cs: "Většinu letních večerů. Římané podle něj plánují večeře. Já kapitoly."
+  - npc:
+      en: "I ordered a spritz because it's orange and it matches the sunset. I don't really like the taste. Don't tell the waiter."
+      cs: "Objednala jsem si spritz, protože je oranžový a ladí se západem slunce. Moc mi nechutná. Neříkej to číšníkovi."
+    replies:
+      flirt:
+        en: "Your secret's safe. I'll drink it for you."
+        cs: "Tvoje tajemství je v bezpečí. Vypiju ho za tebe."
+      joke:
+        en: "Order a book next time. It matches everything."
+        cs: "Příště si objednej knihu. Ta se hodí ke všemu."
+      dry:
+        en: "Get a lemonade. Nobody will judge."
+        cs: "Dej si limonádu. Nikdo tě nebude soudit."
+    reactions:
+      flirt:
+        en: "Generous. Half of it. Then we're accomplices."
+        cs: "Velkorysé. Polovinu. Pak jsme komplicové."
+      joke:
+        en: "Books stain. I know. Ask my margins."
+        cs: "Knihy se špiní. Vím to. Zeptej se mých okrajů."
+      dry:
+        en: "The waiter will judge. He's been judging me since chapter two."
+        cs: "Číšník bude soudit. Soudí mě už od druhé kapitoly."
+  - npc:
+      en: "Across the bridge the lamps are coming on along the river. Ponte Sisto at night looks like a sentence that ends exactly where it should."
+      cs: "Za mostem se podél řeky rozsvěcují lampy. Ponte Sisto v noci vypadá jako věta, která končí přesně tam, kde má."
+    replies:
+      flirt:
+        en: "You say things that should be underlined."
+        cs: "Říkáš věci, které by se měly podtrhnout."
+      joke:
+        en: "With a full stop in the middle. A lamp post."
+        cs: "S tečkou uprostřed. Lampou."
+      dry:
+        en: "It does look good from here."
+        cs: "Odsud to vypadá dobře."
+    reactions:
+      flirt:
+        en: "Underlined in pencil. So I can erase it if I'm embarrassed. I'm a little embarrassed."
+        cs: "Podtrhnout tužkou. Abych to mohla vygumovat, když se stydím. Trochu se stydím."
+      joke:
+        en: "A semicolon. Rome would never use a full stop."
+        cs: "Středník. Řím by nikdy nepoužil tečku."
+      dry:
+        en: "It looks good from everywhere. That's Rome's main problem for my reading speed."
+        cs: "Vypadá dobře odevšad. To je hlavní problém Říma pro mou rychlost čtení."
+  - npc:
+      en: "Last chapter, last sip. Then I'm walking home along the river. Nobody's driving tonight. Will you be here next week?"
+      cs: "Poslední kapitola, poslední doušek. Pak jdu domů podél řeky. Dneska nikdo neřídí. Budeš tu příští týden?"
+    replies:
+      flirt:
+        en: "If you're here, I'll be here."
+        cs: "Když tu budeš ty, budu tu i já."
+      joke:
+        en: "If the fountain lets me sit dry."
+        cs: "Když mě kašna nechá sedět v suchu."
+      dry:
+        en: "Probably. Same table?"
+        cs: "Asi ano. Stejný stůl?"
+    reactions:
+      flirt:
+        en: "Then I'll bring a book with a bookmark. In case you distract me again."
+        cs: "Tak přinesu knihu se záložkou. Kdybys mě zase rozptyloval."
+      joke:
+        en: "Bring an umbrella. Or a thicker book. Good night."
+        cs: "Přines deštník. Nebo tlustší knihu. Dobrou noc."
+      dry:
+        en: "Same table. I've grown attached to it. Good night."
+        cs: "Stejný stůl. Přirostl mi k srdci. Dobrou noc."

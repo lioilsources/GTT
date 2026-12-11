@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player bumped Ray's old classic car near the Capitolio while he was crawling through traffic. A small dent in the big chrome bumper, nobody hurt.
+id: ray_crash_hav1
+character: ray
+context: crash
+city: havana
+beats:
+  - npc:
+      en: "Hey, hey, hey! Easy! That's seventy-year-old chrome you just kissed. Everybody all right?"
+      cs: "Hej, hej, hej! Pomalu! To, co jsi právě políbil, je sedmdesát let starý chrom. Všichni v pořádku?"
+    replies:
+      flirt:
+        en: "I'm fine. Sorry about the kiss."
+        cs: "Jsem v pořádku. Promiň ten polibek."
+      joke:
+        en: "She kissed me first. I have witnesses."
+        cs: "Ona políbila mě první. Mám svědky."
+      dry:
+        en: "I'm fine. Sorry, that was my fault."
+        cs: "Jsem v pořádku. Promiň, byla to moje chyba."
+    reactions:
+      flirt:
+        en: "Save your kisses for someone younger. Me included."
+        cs: "Šetři si polibky pro někoho mladšího. Pro mě taky."
+      joke:
+        en: "Ha! She's a flirt. I know. Still."
+        cs: "Cha! Je koketa. Já vím. Stejně."
+      dry:
+        en: "Good. Honest. That makes everything easier."
+        cs: "Dobře. Upřímně. To všechno usnadní."
+  - npc:
+      en: "Let me look. A small dent in the bumper. This bumper survived hurricanes. It'll survive you."
+      cs: "Ukaž, podívám se. Malý důlek v nárazníku. Tenhle nárazník přežil hurikány. Přežije i tebe."
+    replies:
+      flirt:
+        en: "Then she's as tough as you are."
+        cs: "Tak je stejně tvrdý jako ty."
+      joke:
+        en: "I'm a small hurricane. Category one."
+        cs: "Jsem malý hurikán. První kategorie."
+      dry:
+        en: "I'll pay for the repair."
+        cs: "Opravu zaplatím."
+    reactions:
+      flirt:
+        en: "Tougher. I creak more."
+        cs: "Tvrdší. Já vrzám víc."
+      joke:
+        en: "Category half. Don't flatter yourself."
+        cs: "Kategorie půl. Nelichoť si."
+      dry:
+        en: "Kind of you. My cousin fixes chrome. Cheap. Very cheap."
+        cs: "To je od tebe hezké. Bratranec opravuje chrom. Levně. Hodně levně."
+  - npc:
+      en: "Nobody here has spare parts. You know how we fix things? With patience. And whatever fits. That's a Havana skill."
+      cs: "Náhradní díly tu nikdo nemá. Víš, jak to tu opravujeme? Trpělivostí. A tím, co pasuje. To je havanská dovednost."
+    replies:
+      flirt:
+        en: "I admire people who can fix anything."
+        cs: "Obdivuju lidi, co umí opravit cokoli."
+      joke:
+        en: "So my bumper might end up on your car?"
+        cs: "Takže můj nárazník možná skončí na tvém autě?"
+      dry:
+        en: "Good to hear it's fixable."
+        cs: "Dobře, že se to dá spravit."
+    reactions:
+      flirt:
+        en: "Anything except my back. That needs a doctor."
+        cs: "Cokoli kromě mých zad. Na ta je potřeba doktor."
+      joke:
+        en: "If it fits! Ha! Don't tempt me."
+        cs: "Když bude pasovat! Cha! Nepokoušej mě."
+      dry:
+        en: "Everything is fixable. Except a bad mood."
+        cs: "Spravit se dá všechno. Kromě špatné nálady."
+  - npc:
+      en: "Photos, number, done. There. Now the people in the shade are clapping. Free show. Bow, so they go away."
+      cs: "Fotky, číslo, hotovo. Tak. Teď lidi ve stínu tleskají. Představení zdarma. Ukloň se, ať odejdou."
+    replies:
+      flirt:
+        en: "Bow with me. We're a duo now."
+        cs: "Ukloň se se mnou. Teď jsme duo."
+      joke:
+        en: "Should I do an encore? Another little bump?"
+        cs: "Mám dát přídavek? Další malý ťukanec?"
+      dry:
+        en: "Sending my number now."
+        cs: "Posílám ti číslo."
+    reactions:
+      flirt:
+        en: "A duo. Old man and small hurricane. Good name."
+        cs: "Duo. Starý pán a malý hurikán. Dobré jméno."
+      joke:
+        en: "No encores! The bumper has seen enough art."
+        cs: "Žádné přídavky! Nárazník už viděl dost umění."
+      dry:
+        en: "Got it. Saved as 'chrome kisser'."
+        cs: "Mám ho. Uložené jako „líbač chromu“."
+  - npc:
+      en: "Okay. Drive slower around the Capitolio, everybody looks at the dome and not the road. Me too. Take care."
+      cs: "Dobře. Kolem Capitolia jezdi pomaleji, každý kouká na kupoli a ne na silnici. Já taky. Opatruj se."
+    replies:
+      flirt:
+        en: "I was looking at you, not the dome."
+        cs: "Já se díval na tebe, ne na kupoli."
+      joke:
+        en: "The dome is very distracting. Too shiny."
+        cs: "Ta kupole hodně rozptyluje. Moc se leskne."
+      dry:
+        en: "Will do. Sorry again."
+        cs: "Budu. Ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "Then look at the road next time. Take care."
+        cs: "Tak se příště dívej na silnici. Opatruj se."
+      joke:
+        en: "So is my bumper. Now with a dent. Take care."
+        cs: "Můj nárazník taky. Teď s důlkem. Opatruj se."
+      dry:
+        en: "Accepted. It happens. Take care."
+        cs: "Přijato. Stává se. Opatruj se."
