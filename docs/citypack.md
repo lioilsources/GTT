@@ -662,3 +662,76 @@ build bez fetch ~35 s.
   nemá jako most úsek Lungotevere Arnaldo da Brescia nad vodou (82 m, `unflagged bridge`).
 - **Lodě:** v `ferries.pb` jedna trasa (výletní lodě po Tibeře), jen jako kulisa; spoty
   `kind: ferry` nejsou, pravidelná osobní linka v oblasti není (X9).
+
+## Teherán v číslech (M18)
+
+Náměstí Azadí a pás podél Azadi Street k univerzitě, park Laleh s muzei, Valiasr a Keshavarz,
+Ferdowsi a Lalehzar, historické jádro (Toopkhaneh, palác Golestán, Velký bazar, Baharestan) a pás
+podél Valiasr na sever do Abbas Abadu k mostu Tabiat (`plans/M18_TEHERAN.md` X1, ~44 km²):
+17 508 uzlů, 20 465 hran (7 055 ponechaných), 27 310 hmot budov, 762 chunků, 48 spotů, žádné
+tramvaje ani trajekty, 13 673 stromů (OSM 1 286, zbytek Poissonův výsev v parcích), balíček
+4,0 MB (adresář 6,2 MB, chunky 4,9 MB), daleko pod cílem 12 MB. Fetch Overture 18 min (pomalé
+vrstvy water, land_cover a division_area při souběžných buildech), build bez fetch ~40 s.
+
+- **Jména:** `name_langs: [en]` (X6); perská jména v arabském písmu padají (jako Istanbul).
+  Latinkou má jméno 72 % délky ponechaných silnic, ale jen 23 % uliček; 1 161 různých jmen.
+  Overture vede jména tříd jako „Enqelab-e Eslami Street“ nebo „Emam Khomeini Street“; jsou to
+  data, ne symboly, klienti je ukážou jako ostatní jména ulic.
+- **Výšky budov:** Overture, `default_height_m` 12; 14 ze 14 budovových hero památek našlo budovu,
+  11 památek jsou náměstí, parky, ulice a most (`kind: plaza`): brána Teheránské univerzity jako
+  stavba v Overture není, most Tabiat stojí nad dálnicí Modarres.
+- **Staré jádro:** palác Golestán, Sabzeh Meydan a bazar jsou v bloku pěších uliček přes 250 m od
+  ponechané silnice; `road_keep_names` Naser Khosro Street a Panzdah-e Khordad Street (`service`,
+  auta povolena) je zpřístupní.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), terén 1 108–1 512 m, z0 1 127 m,
+  převýšení výchozí 2,0, 0 schodů; nejstrmější Alvand Street 11,2 % v Abbas Abadu, Valiasr 7,8 %.
+  Validate projde bez `validate_terrain` (pás vozovky nejhůř 0,79 m, terén nad silnicí 749 vzorků
+  z 530 124). Povrchový model nechává na svazích Abbas Abadu terasy po blocích budov (náhled reliéfu).
+- **Voda:** jen bazény a jezírka v parcích (51 jezer, 93 malých ploch), žádná řeka ani moře,
+  `water_class_by_name` ani `sea_from_land` nejsou potřeba.
+
+## Jakarta v číslech (M19)
+
+Centrální Jakarta od Monasu a Merdeka Square na sever ke Kota Tua, Sunda Kelapě a Glodoku, na jih
+po Thamrinu a Sudirmanu k Bundaran HI a Senayanu (`plans/M19_JAKARTA.md` X1): 16 669 uzlů, 21 356 hran,
+72 505 hmot budov (hustá nízká zástavba kampungů), 681 chunků, 49 spotů, 8 662 stromů, bez tramvají
+a trajektů, balíček 6,4 MB (lod 573 kB). Jízda vlevo. Build s fetch ~22 min.
+
+- **Řeky:** odhad z břehů dal Ciliwung, Krukut a Cideng 4 m nad mořem, stejně vysoko jako mostovky
+  u Jalan Pakin; `water_level_m` 1,5 m (jako Landwehrkanal v Berlíně).
+- **Moře:** oceánský polygon Overture má prázdné `source_tags` a filtr tunelů v `nature.go` ho
+  zahodí (NULL); `sea_from_land` nepomůže, Jáva je třída `island`. Severní okraj oblasti je proto
+  oříznutý k pobřeží a kanál Sunda Kelapy kreslí řeka Kali Besar. Oprava pipeline otevřená.
+
+## Buenos Aires v číslech (M20)
+
+Microcentro a Plaza de Mayo, Avenida de Mayo po Plaza del Congreso, Avenida 9 de Julio s Obeliskem,
+Retiro, Recoleta a jižní okraj Palerma, Puerto Madero s Reserva Ecológica a břehem Río de la Plata,
+San Telmo, Constitución a La Boca po Riachuelo (`plans/M20_BUENOS_AIRES.md` X1, asi 37 km²):
+8 889 uzlů, 11 076 hran (4 241 ponechaných), 21 360 hmot budov, 618 chunků, 49 spotů, žádné
+tramvaje, 33 460 stromů (OSM 5 619, zbytek Poissonův výsev), 3 trasy trajektů z Overture (vedou
+z oblasti do Colonie a Montevidea, přístaviště nejsou), balíček 4,6 MB (log `pack` 2,9 MB, chunky
+3,7 MB, LOD 417 kB), daleko pod cílem 12 MB (X11). Build bez fetch ~25 s; fetch ~17 min
+(souběžně s dalšími městy).
+
+- **Jména:** `name_langs: [es]` (X6). Overture nese i politická jména ulic a náměstí (Teniente
+  General Juan Domingo Perón, Plaza Eva Perón, Paseo del Bajo – Presidente Dr. Raúl R. Alfonsín);
+  zůstávají jako data, skrývání by chtělo funkci pipeline.
+- **Výšky budov:** Overture, `default_height_m` 18; všech 13 hero budov spárovaných s hmotou.
+  Body Cabilda, Mercado de San Telmo, Basílica del Pilar a Palacio de Aguas Corrientes posunuté
+  na pojmenované budovy Overture (z paměti padaly 35–170 m vedle). Obelisco (půdorys 50 m² mezi
+  jízdními pásy 9 de Julio) ořízne koridor silnice, proto `kind: plaza` jako Siegessäule; Torre
+  Monumental má v Overture jméno „Torre de los Ingleses“ 46 m od původního bodu.
+- **Voda:** Río de la Plata je v Overture jeden skutečný polygon `river` přes celé ústí (bez
+  `sea_from_land`); `water_class_by_name` ho dělá mořem (66 kusů moře), doky Puerto Madera
+  (Dique 1–4, Dársena Norte a Sur) a Riachuelo zůstávají řekou (89 kusů). Oblast sahá přes
+  Reserva Ecológica až k břehu, jinak by řeka v mapě nebyla vidět.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), terén −3…49 m. Na plošině Recolety
+  a Microcentra zůstává po budovách blokový šum několika metrů a barranca u Retira je ostrá:
+  s výchozím převýšením 2,0 měla Suipacha, Posadas a Quintana rampy přes 25 %, proto
+  `terrain_exaggeration: 1.0` (jako Hongkong); nejstrmější Avenida Alvear 14,9 % na 64 m (šum
+  povrchového modelu, ve skutečnosti mírnější). Validate projde bez `validate_terrain` (okraj
+  silnice mimo terén 23 vzorků z 82 188, terén nad silnicí 103 z 352 123, nejhůř 1,9 m Avenida
+  Ingeniero Huergo); 16 vzorků mostů pod plnou podjezdnou výškou (jen varování).
+- **Subte:** 12 vstupů (`kind: subway`, jen jméno stanice), trajekty přes Río de la Plata vedou
+  mimo oblast, proto bez `kind: ferry`.

@@ -51,6 +51,26 @@ sienové fasády s římskou růžovou a umbrou, terakotové střechy, piniová 
 zelená Tibera, šedý asfalt sampietrini, pompejská červeň památek; plné ploché výplně, vržené stíny
 a zebry jako styl A); zatím jen paleta a přepínače v `style`, vlastní efekt až s vyšší verzí po
 style checku (`plans/M17_RIM.md`).
+Teherán (M18) = **N, perská dlaždice a tyrkys** (písková a nepálená hliněná půda, prašný šedohnědý
+asfalt, cihlové a pískové fasády s tyrkysovými a lapisově modrými dlaždicovými akcenty, šafránově
+žluté středové čáry, granátově červené památky, platanová zeleň parků, tyrkysová voda bazénů,
+světlé ploché střechy; plné ploché výplně, vržené stíny do lapisové modři a zebry jako styl A).
+Oproti F (Istanbul) teplejší pouštní podklad, tmavší lapis a červeň místo tyrkysových památek;
+zatím jen paleta a přepínače v `style`, vlastní efekt (vzor dlaždic na kupolích a portálech)
+až s vyšší verzí po style checku (`plans/M18_TEHERAN.md`).
+Jakarta (M19) = **O, batika a tropická zeleň** (teplý krémový podklad jako nebarvené plátno,
+indigová modř batiky na vodě a na fasádách, hnědá soga, tmavá tropická zeleň parků, terakotové
+střechy, monzunově šedý asfalt, zlaté akcenty památek jako zlatý plamen na Monasu; plné ploché
+výplně, vržené stíny a zebry jako styl A); zatím jen paleta a přepínače v `style`, vlastní efekt
+(batikový vzor parang na plochách náměstí) až s vyšší verzí po style checku (`plans/M19_JAKARTA.md`).
+Buenos Aires (M20) = **P, tango a filete porteño** (krémová omítka a pařížský pískovec
+haussmannovských bloků, barvy plechových domků z Caminita kobaltová, červená, žlutá a zelená jako
+akcenty fasád, kalně hnědá Río de la Plata „barvy lva“, tmavě okrový asfalt s filetovou žlutí
+středových čar, jakarandová fialová na památkách, břidlicové mansardové střechy, měděnková zeleň
+kupolí modelů; plné ploché výplně, vržené stíny a zebry jako styl A). Oproti J (Paříž) teplejší
+okrový podklad a pestré akcenty z La Boca; zatím jen paleta a přepínače v `style`, vlastní efekt
+(filetové ornamenty a linky na štítech bez textu) až s vyšší verzí po style checku
+(`plans/M20_BUENOS_AIRES.md`).
 Barvy jsou v `design/tokens.json` → `color.city.<city>`, čísla efektu v `content/tuning.yaml` →
 `style`. Pole `style: style.yaml` v `city.yaml` je zatím jen odkaz na tento dokument; soubor
 nevzniká, protože barvy a čísla mají svá místa.

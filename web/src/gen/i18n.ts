@@ -1720,6 +1720,156 @@ export type MessageKey =
   | "lm_santa_maria_maggiore_text"
   | "lm_mercati_di_traiano_title"
   | "lm_mercati_di_traiano_text"
+  | "lm_azadi_tower_title"
+  | "lm_azadi_tower_text"
+  | "lm_university_tehran_gate_title"
+  | "lm_university_tehran_gate_text"
+  | "lm_laleh_park_title"
+  | "lm_laleh_park_text"
+  | "lm_carpet_museum_title"
+  | "lm_carpet_museum_text"
+  | "lm_contemporary_art_museum_title"
+  | "lm_contemporary_art_museum_text"
+  | "lm_daneshjoo_park_title"
+  | "lm_daneshjoo_park_text"
+  | "lm_city_theater_tehran_title"
+  | "lm_city_theater_tehran_text"
+  | "lm_valiasr_street_title"
+  | "lm_valiasr_street_text"
+  | "lm_artists_forum_title"
+  | "lm_artists_forum_text"
+  | "lm_saint_sarkis_title"
+  | "lm_saint_sarkis_text"
+  | "lm_tabiat_bridge_title"
+  | "lm_tabiat_bridge_text"
+  | "lm_ferdowsi_square_title"
+  | "lm_ferdowsi_square_text"
+  | "lm_lalehzar_street_title"
+  | "lm_lalehzar_street_text"
+  | "lm_negarestan_garden_title"
+  | "lm_negarestan_garden_text"
+  | "lm_sepahsalar_mosque_title"
+  | "lm_sepahsalar_mosque_text"
+  | "lm_masoudieh_palace_title"
+  | "lm_masoudieh_palace_text"
+  | "lm_abgineh_museum_title"
+  | "lm_abgineh_museum_text"
+  | "lm_national_museum_iran_title"
+  | "lm_national_museum_iran_text"
+  | "lm_bagh_e_melli_gate_title"
+  | "lm_bagh_e_melli_gate_text"
+  | "lm_hasan_abad_square_title"
+  | "lm_hasan_abad_square_text"
+  | "lm_toopkhaneh_square_title"
+  | "lm_toopkhaneh_square_text"
+  | "lm_golestan_palace_title"
+  | "lm_golestan_palace_text"
+  | "lm_shams_ol_emareh_title"
+  | "lm_shams_ol_emareh_text"
+  | "lm_sabzeh_meydan_title"
+  | "lm_sabzeh_meydan_text"
+  | "lm_grand_bazaar_tehran_title"
+  | "lm_grand_bazaar_tehran_text"
+  | "lm_monas_title"
+  | "lm_monas_text"
+  | "lm_istiqlal_title"
+  | "lm_istiqlal_text"
+  | "lm_jakarta_cathedral_title"
+  | "lm_jakarta_cathedral_text"
+  | "lm_fatahillah_square_title"
+  | "lm_fatahillah_square_text"
+  | "lm_jakarta_history_museum_title"
+  | "lm_jakarta_history_museum_text"
+  | "lm_wayang_museum_title"
+  | "lm_wayang_museum_text"
+  | "lm_ceramics_museum_jakarta_title"
+  | "lm_ceramics_museum_jakarta_text"
+  | "lm_toko_merah_title"
+  | "lm_toko_merah_text"
+  | "lm_kota_intan_bridge_title"
+  | "lm_kota_intan_bridge_text"
+  | "lm_sunda_kelapa_title"
+  | "lm_sunda_kelapa_text"
+  | "lm_menara_syahbandar_title"
+  | "lm_menara_syahbandar_text"
+  | "lm_museum_bahari_title"
+  | "lm_museum_bahari_text"
+  | "lm_jakarta_kota_station_title"
+  | "lm_jakarta_kota_station_text"
+  | "lm_gereja_sion_title"
+  | "lm_gereja_sion_text"
+  | "lm_vihara_dharma_bhakti_title"
+  | "lm_vihara_dharma_bhakti_text"
+  | "lm_national_museum_jakarta_title"
+  | "lm_national_museum_jakarta_text"
+  | "lm_national_gallery_jakarta_title"
+  | "lm_national_gallery_jakarta_text"
+  | "lm_gedung_kesenian_jakarta_title"
+  | "lm_gedung_kesenian_jakarta_text"
+  | "lm_pasar_baru_title"
+  | "lm_pasar_baru_text"
+  | "lm_lapangan_banteng_title"
+  | "lm_lapangan_banteng_text"
+  | "lm_gambir_station_title"
+  | "lm_gambir_station_text"
+  | "lm_taman_suropati_title"
+  | "lm_taman_suropati_text"
+  | "lm_taman_ismail_marzuki_title"
+  | "lm_taman_ismail_marzuki_text"
+  | "lm_selamat_datang_title"
+  | "lm_selamat_datang_text"
+  | "lm_gelora_bung_karno_title"
+  | "lm_gelora_bung_karno_text"
+  | "lm_obelisco_ba_title"
+  | "lm_obelisco_ba_text"
+  | "lm_teatro_colon_title"
+  | "lm_teatro_colon_text"
+  | "lm_plaza_de_mayo_title"
+  | "lm_plaza_de_mayo_text"
+  | "lm_catedral_metropolitana_ba_title"
+  | "lm_catedral_metropolitana_ba_text"
+  | "lm_cabildo_ba_title"
+  | "lm_cabildo_ba_text"
+  | "lm_palacio_barolo_title"
+  | "lm_palacio_barolo_text"
+  | "lm_plaza_del_congreso_title"
+  | "lm_plaza_del_congreso_text"
+  | "lm_plaza_lavalle_title"
+  | "lm_plaza_lavalle_text"
+  | "lm_caminito_title"
+  | "lm_caminito_text"
+  | "lm_la_bombonera_title"
+  | "lm_la_bombonera_text"
+  | "lm_puente_de_la_mujer_title"
+  | "lm_puente_de_la_mujer_text"
+  | "lm_diques_puerto_madero_title"
+  | "lm_diques_puerto_madero_text"
+  | "lm_reserva_ecologica_title"
+  | "lm_reserva_ecologica_text"
+  | "lm_mercado_san_telmo_title"
+  | "lm_mercado_san_telmo_text"
+  | "lm_plaza_dorrego_title"
+  | "lm_plaza_dorrego_text"
+  | "lm_plaza_san_martin_ba_title"
+  | "lm_plaza_san_martin_ba_text"
+  | "lm_torre_monumental_title"
+  | "lm_torre_monumental_text"
+  | "lm_edificio_kavanagh_title"
+  | "lm_edificio_kavanagh_text"
+  | "lm_galerias_pacifico_title"
+  | "lm_galerias_pacifico_text"
+  | "lm_cementerio_recoleta_title"
+  | "lm_cementerio_recoleta_text"
+  | "lm_basilica_del_pilar_title"
+  | "lm_basilica_del_pilar_text"
+  | "lm_floralis_generica_title"
+  | "lm_floralis_generica_text"
+  | "lm_museo_bellas_artes_ba_title"
+  | "lm_museo_bellas_artes_ba_text"
+  | "lm_palacio_aguas_corrientes_title"
+  | "lm_palacio_aguas_corrientes_text"
+  | "lm_teatro_grand_splendid_title"
+  | "lm_teatro_grand_splendid_text"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -2539,7 +2689,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_komsomolskaya_title: "Komsomolskaya Square",
     lm_komsomolskaya_text: "Náměstí, kde stojí vedle sebe tři velká nádraží, každé v jiném stylu. Vlaky odtud jezdí na sever, na východ i na Dálný východ.",
     ogTitle: "Metropole (GTT) – volná jízda po skutečných metropolích",
-    ogDescription: "New York, Praha, Tokio, Moskva, Istanbul, Rio, Hongkong, Havana, Paříž, Londýn, Berlín a Řím v prohlížeči. Minihry z feedu, žádné násilí.",
+    ogDescription: "New York, Praha, Tokio, Moskva, Istanbul, Rio, Hongkong, Havana, Paříž, Londýn, Berlín, Řím, Teherán, Jakarta a Buenos Aires v prohlížeči. Minihry z feedu, žádné násilí.",
     mg_sachy: "Bulvárové šachy",
     mg_gorodki: "Gorodki",
     mg_durak: "Durak",
@@ -3440,6 +3590,156 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_santa_maria_maggiore_text: "Jedna z velkých římských bazilik s mozaikami z pátého století uvnitř. Její středověká zvonice je nejvyšší ve městě a podle legendy kostel vznikl po sněžení v srpnu.",
     lm_mercati_di_traiano_title: "Mercati di Traiano",
     lm_mercati_di_traiano_text: "Zakřivený blok cihlových sálů zasazený do pahorku Quirinal kolem roku 110. Často se mu říká nejstarší obchodní centrum světa, kdysi v něm byly obchody a kanceláře v několika patrech.",
+    lm_azadi_tower_title: "Azadi Tower",
+    lm_azadi_tower_text: "Pětačtyřicetimetrová brána z bílého mramoru, dokončená roku 1971 podle návrhu mladého architekta Hosejna Amanata. Její rozeklaný oblouk spojuje sásánovské a islámské klenby a vítá každého, kdo přijíždí do města od západu.",
+    lm_university_tehran_gate_title: "University of Tehran Gate",
+    lm_university_tehran_gate_text: "Dvě zakřivená betonová žebra na třídě Enghelab tvoří bránu nejstarší moderní univerzity v zemi, založené roku 1934. Na protějším chodníku se táhnou knihkupectví plná učebnic a starých vydání.",
+    lm_laleh_park_title: "Laleh Park",
+    lm_laleh_park_text: "Velký park s platany, trávníky a fontánami mezi bulvárem Kešavarz a ulicí Fatemí. O víkendech tu rodiny piknikují na trávě a pod stromy se scházejí šachisté.",
+    lm_carpet_museum_title: "Carpet Museum of Iran",
+    lm_carpet_museum_text: "Muzeum bylo otevřeno roku 1978 a jeho bílá fasáda napodobuje tkalcovský stav s napnutými nitěmi. Uvnitř visí perské koberce a kilimy od sedmnáctého století po současnost.",
+    lm_contemporary_art_museum_title: "Museum of Contemporary Art",
+    lm_contemporary_art_museum_text: "Budova Kamrana Diby byla otevřena roku 1977 a její věže napodobují větrné lapače pouštních měst. Patří jí jedna z největších sbírek západního moderního umění mimo Evropu a Ameriku.",
+    lm_daneshjoo_park_title: "Daneshjoo Park",
+    lm_daneshjoo_park_text: "Stinný park na rohu ulic Valiasr a Enghelab, kde se potkávají studenti a návštěvníci divadel. Jeho cesty vedou ke kulatému Městskému divadlu uprostřed zeleně.",
+    lm_city_theater_tehran_title: "City Theater",
+    lm_city_theater_tehran_text: "Kulaté divadlo bylo otevřeno roku 1972 a jeho válec obíhá kolonáda štíhlých sloupů. Je srdcem městského divadelního života a jeho sály hrají skoro každý večer.",
+    lm_valiasr_street_title: "Valiasr Street",
+    lm_valiasr_street_text: "S téměř osmnácti kilometry patří k nejdelším ulicím Blízkého východu a stoupá od nádraží až do Tadžríše pod horami. Chodníky a vodní kanálky podél nich stíní řady starých platanů.",
+    lm_artists_forum_title: "Iranian Artists Forum",
+    lm_artists_forum_text: "Galerie, sály a zahradní kavárna se scházejí uprostřed parku Honarmandan. Malíři, fotografové a hudebníci z celého města se tu potkávají u čaje.",
+    lm_saint_sarkis_title: "Saint Sarkis Cathedral",
+    lm_saint_sarkis_text: "Arménská katedrála byla dokončena roku 1970 a patří k největším kostelům ve městě. Její světlá kamenná fasáda a zvonice se zvedají nad tichým nádvořím v ulici Villa.",
+    lm_tabiat_bridge_title: "Tabiat Bridge",
+    lm_tabiat_bridge_text: "Lávka dlouhá 270 metrů podle návrhu Leily Araghian byla otevřena roku 2014 a spojuje dva parky nad rušnou dálnicí. Její tři patra chodníků, laviček a kaváren jsou plná chodců až do pozdní noci.",
+    lm_ferdowsi_square_title: "Ferdowsi Square",
+    lm_ferdowsi_square_text: "Náměstí nese jméno básníka Knihy králů, jehož bílá socha stojí uprostřed. Kolem jsou směnárny a starožitníci z ulice Manučehrí.",
+    lm_lalehzar_street_title: "Lalehzar Street",
+    lm_lalehzar_street_text: "Na začátku dvacátého století to byl městský bulvár divadel, kin a velkých kaváren. Dnes ho lemují obchody s lampami a lustry, ale staré fasády dosud prozrazují někdejší lesk.",
+    lm_negarestan_garden_title: "Negarestan Garden",
+    lm_negarestan_garden_text: "Tuto kádžárovskou zahradu založil Fath Alí Šáh na začátku devatenáctého století jako letní sídlo. Dnes patří Teheránské univerzitě a v jejích pavilonech mezi bazény a starými stromy sídlí muzeum.",
+    lm_sepahsalar_mosque_title: "Sepahsalar Mosque",
+    lm_sepahsalar_mosque_text: "Mešita se školou postavená v letech 1879 až 1890 obklopuje velké zahradní nádvoří. Osm minaretů a tyrkysové dlaždicové kupole z ní dělají jednu z nejbohatěji zdobených staveb kádžárovské doby.",
+    lm_masoudieh_palace_title: "Masoudieh Palace",
+    lm_masoudieh_palace_text: "Tento kádžárovský palác vznikl roku 1879 pro prince, s malovanými sály a dlaždicovými nádvořími za vysokými zdmi. Jeho zahrady, bazény a pavilony jsou opravené a otevřené návštěvníkům.",
+    lm_abgineh_museum_title: "Glassware and Ceramic Museum",
+    lm_abgineh_museum_text: "Sídlo z kádžárovské doby s půvabným zakřiveným schodištěm, jehož interiér v sedmdesátých letech přestavěl rakouský architekt Hans Hollein. Ve vitrínách jsou nádoby a dlaždice z několika tisíciletí íránského řemesla.",
+    lm_national_museum_iran_title: "National Museum of Iran",
+    lm_national_museum_iran_text: "Muzeum bylo otevřeno roku 1937 za cihlovým obloukem podle sásánovského paláce v Ktésifóntu, který navrhl francouzský architekt André Godard. Jeho sály ukazují nálezy od pravěkých vesnic přes Persepolis po islámská staletí.",
+    lm_bagh_e_melli_gate_title: "Bagh-e Melli Gate",
+    lm_bagh_e_melli_gate_text: "Cihlová brána s dlaždicemi z počátku dvacátých let kdysi vedla do zahrady v srdci starého města. Její lomené oblouky a tyrkysové a žluté dlaždice připomínají brány kádžárovské doby.",
+    lm_hasan_abad_square_title: "Hasan Abad Square",
+    lm_hasan_abad_square_text: "Náměstí rámují čtyři stejné budovy s kupolemi a podloubím z třicátých let. Jejich cihlové oblouky mísí evropský klasicismus s perskými motivy.",
+    lm_toopkhaneh_square_title: "Toopkhaneh Square",
+    lm_toopkhaneh_square_text: "Náměstí založené za Kádžárovců bylo srdcem Teheránu devatenáctého století a brány z něj vedly do hlavních ulic. Dnes jeho široké prostranství spojuje bazar s ulicemi novějšího města.",
+    lm_golestan_palace_title: "Golestan Palace",
+    lm_golestan_palace_text: "Kádžárovský královský palác, od roku 2013 na seznamu světového dědictví UNESCO, patří k nejstarším souborům staveb v Teheránu. Jeho zrcadlové sály, dlaždicové stěny a zahrada s bazény ukazují setkání perského řemesla s evropským vkusem.",
+    lm_shams_ol_emareh_title: "Shams-ol-Emareh",
+    lm_shams_ol_emareh_text: "Budova slunce byla dokončena roku 1867 a byla tehdy nejvyšší stavbou ve městě. Její dvě štíhlé věže s hodinami mezi sebou se zvedají nad zahradami paláce Golestán.",
+    lm_sabzeh_meydan_title: "Sabzeh Meydan",
+    lm_sabzeh_meydan_text: "Malé náměstí před hlavním vchodem do bazaru bylo kdysi trhem se zeleninou, odtud jeho jméno Zelené náměstí. Od časného rána se tu tlačí nosiči s vozíky a prodavači čaje.",
+    lm_grand_bazaar_tehran_title: "Grand Bazaar",
+    lm_grand_bazaar_tehran_text: "Přes deset kilometrů klenutých cihlových uliček z něj dělá jeden z největších krytých trhů na světě. Každá chodba má své řemeslo, od koberců a mědi po koření, zlato a látky.",
+    lm_monas_title: "Monumen Nasional",
+    lm_monas_text: "Obelisk vysoký 132 metrů uprostřed náměstí Merdeka, završený bronzovým plamenem pokrytým plátkovým zlatem. Výtah vyveze návštěvníky na vyhlídkovou plošinu vysoko nad městem.",
+    lm_istiqlal_title: "Masjid Istiqlal",
+    lm_istiqlal_text: "Největší mešita jihovýchodní Asie, otevřená roku 1978 pod bílou kupolí širokou 45 metrů. Navrhl ji Friedrich Silaban, křesťanský architekt ze Sumatry.",
+    lm_jakarta_cathedral_title: "Gereja Katedral Jakarta",
+    lm_jakarta_cathedral_text: "Novogotická katedrála vysvěcená roku 1901, její štíhlé věže jsou ze železa, ne z kamene. Stojí přes ulici naproti mešitě Istiqlal a o velkých svátcích si obě půjčují parkoviště.",
+    lm_fatahillah_square_title: "Taman Fatahillah",
+    lm_fatahillah_square_text: "Dlážděné srdce staré Batavie, kdysi náměstí před holandskou radnicí. Dnes ho plní půjčená kola natřená zářivými barvami a k nim ladící slaměné klobouky.",
+    lm_jakarta_history_museum_title: "Museum Sejarah Jakarta",
+    lm_jakarta_history_museum_text: "Stará radnice Batavie dokončená roku 1710 s malou hodinovou věžičkou na střeše. Její sklepy kdysi sloužily jako těsné vězení, které se za vysoké vody zaplavovalo.",
+    lm_wayang_museum_title: "Museum Wayang",
+    lm_wayang_museum_text: "Muzeum indonéských loutek, od plochých kožených stínových figur po vyřezávané dřevěné. Stojí na místě starého holandského kostela Batavie.",
+    lm_ceramics_museum_jakarta_title: "Museum Seni Rupa dan Keramik",
+    lm_ceramics_museum_jakarta_text: "Bílá budova se sloupořadím z roku 1870, která nejprve sloužila jako soudní dvůr. Dnes vystavuje indonéské obrazy a keramiku z celého souostroví.",
+    lm_toko_merah_title: "Toko Merah",
+    lm_toko_merah_text: "Červený obchod, cihlové sídlo z roku 1730 postavené pro budoucího generálního guvernéra Nizozemské Východoindické společnosti. Jeho sytě rudé zdi dodnes září podél kanálu Kali Besar.",
+    lm_kota_intan_bridge_title: "Jembatan Kota Intan",
+    lm_kota_intan_bridge_text: "Dřevěný zvedací most přes kanál Kali Besar, jehož příběh sahá do roku 1628. Byl několikrát přestavěn a pořád vypadá jako most ze starého holandského obrazu.",
+    lm_sunda_kelapa_title: "Pelabuhan Sunda Kelapa",
+    lm_sunda_kelapa_text: "Starý přístav Jakarty, kde dodnes kotví bok po boku dřevěné škunery pinisi. Přístavní dělníci snášejí po úzkých prknech pytle cementu a dřevo skoro stejně jako před staletími.",
+    lm_menara_syahbandar_title: "Menara Syahbandar",
+    lm_menara_syahbandar_text: "Věž přístavního kapitána z roku 1839, postavená k hlídání lodí vplouvajících do přístavu. Mírně se naklání, a tak jí místní rádi říkají šikmá věž Jakarty.",
+    lm_museum_bahari_title: "Museum Bahari",
+    lm_museum_bahari_text: "Námořní muzeum v dlouhých holandských skladištích, kde Východoindická společnost kdysi skladovala koření, čaj a kávu. Trámové síně dnes plní modely lodí a staré mapy.",
+    lm_jakarta_kota_station_title: "Stasiun Jakarta Kota",
+    lm_jakarta_kota_station_text: "Nádraží ve stylu art deco otevřené roku 1929 s velkou klenutou halou nad nástupišti. Místní mu dodnes říkají Beos podle železniční společnosti, která tu provozovala první nádraží.",
+    lm_gereja_sion_title: "Gereja Sion",
+    lm_gereja_sion_text: "Nejstarší stále stojící kostel v Jakartě, dokončený roku 1695 pro portugalsky mluvící obyvatele Batavie. Vyřezávaná kazatelna i měděné lustry jsou původní.",
+    lm_vihara_dharma_bhakti_title: "Vihara Dharma Bhakti",
+    lm_vihara_dharma_bhakti_text: "Nejstarší čínský chrám v Jakartě, založený roku 1650 v uličkách Glodoku. Nádvoří plní rudé lampiony a oblaka kadidla, nejvíc ze všeho o čínském Novém roce.",
+    lm_national_museum_jakarta_title: "Museum Nasional",
+    lm_national_museum_jakarta_text: "Národní muzeum otevřené roku 1868 za bílým klasicistním portikem. Všichni mu říkají Sloní muzeum podle bronzového slona, kterého roku 1871 daroval siamský král.",
+    lm_national_gallery_jakarta_title: "Galeri Nasional Indonesia",
+    lm_national_gallery_jakarta_text: "Národní galerie umění v koloniální budově z počátku devatenáctého století. Od roku 1999 vystavuje moderní indonéskou malbu a sochařství.",
+    lm_gedung_kesenian_jakarta_title: "Gedung Kesenian Jakarta",
+    lm_gedung_kesenian_jakarta_text: "Bílé divadlo z roku 1821, postavené jako městská scéna Batavie. Pod starými lustry se na jeho jevišti dodnes hrají koncerty, činohra i tanec.",
+    lm_pasar_baru_title: "Pasar Baru",
+    lm_pasar_baru_text: "Jedna z nejstarších obchodních ulic Jakarty, obchoduje se tu od roku 1820 za vlastní branou. Obě strany úzké uličky lemují krejčí, obchody s látkami a stánky s botami.",
+    lm_lapangan_banteng_title: "Lapangan Banteng",
+    lm_lapangan_banteng_text: "Park, který začínal jako holandské cvičiště jménem Waterlooplein. Večer tu fontány tančí v barevném světle do rytmu hudby.",
+    lm_gambir_station_title: "Stasiun Gambir",
+    lm_gambir_station_text: "Hlavní nádraží dálkových vlaků s nástupišti vysoko nad ulicí. Z jeho oken je vidět přes koruny stromů rovnou na Monas.",
+    lm_taman_suropati_title: "Taman Suropati",
+    lm_taman_suropati_text: "Zelený park v Mentengu pod obrovskými starými stromy se sochami, které darovaly země jihovýchodní Asie. O víkendových odpoledních tu na lavičkách cvičí mladí houslisté.",
+    lm_taman_ismail_marzuki_title: "Taman Ismail Marzuki",
+    lm_taman_ismail_marzuki_text: "Kulturní centrum v Cikini, otevřené roku 1968 a pojmenované po skladateli Ismailu Marzukim. Divadla, kina a planetárium sdílejí jeden areál.",
+    lm_selamat_datang_title: "Monumen Selamat Datang",
+    lm_selamat_datang_text: "Bronzová dvojice mávající z fontány uprostřed kruhového objezdu, postavená pro Asijské hry roku 1962. Její jméno znamená prostě vítejte.",
+    lm_gelora_bung_karno_title: "Stadion Utama Gelora Bung Karno",
+    lm_gelora_bung_karno_text: "Národní stadion postavený pro Asijské hry roku 1962 pod velkým oválným prstencem střechy. Pro Asijské hry roku 2018 ho obnovili a dodnes se plní na fotbal i koncerty.",
+    lm_obelisco_ba_title: "Obelisco",
+    lm_obelisco_ba_text: "Postaven roku 1936 během několika týdnů ke čtyřstému výročí prvního založení města. Bílá jehla vysoká 67 metrů stojí tam, kde Avenida Corrientes křižuje 9 de Julio.",
+    lm_teatro_colon_title: "Teatro Colón",
+    lm_teatro_colon_text: "Otevřeno roku 1908 po dvaceti letech stavby a patří mezi velké operní domy světa. Pěvci i dirigenti řadí jeho sál ve tvaru podkovy k místům s nejlepší akustikou vůbec.",
+    lm_plaza_de_mayo_title: "Plaza de Mayo",
+    lm_plaza_de_mayo_text: "Zakládací náměstí města, pojmenované po Květnové revoluci roku 1810. Bílá Pirámide de Mayo uprostřed je nejstarší památník Buenos Aires.",
+    lm_catedral_metropolitana_ba_title: "Catedral Metropolitana",
+    lm_catedral_metropolitana_ba_text: "Za průčelím s dvanácti sloupy připomíná spíš řecký chrám než kostel. Uvnitř spočívá v mramorovém mauzoleu José de San Martín, hrdina jihoamerické nezávislosti.",
+    lm_cabildo_ba_title: "Cabildo",
+    lm_cabildo_ba_text: "Bílá koloniální radnice, kde roku 1810 začala Květnová revoluce. Dvě nové avenidy z ní ukrojily krajní oblouky, takže z jedenácti zbylo jen pět.",
+    lm_palacio_barolo_title: "Palacio Barolo",
+    lm_palacio_barolo_text: "Dokončený roku 1923, jeho sto metrů sleduje Dantovu Božskou komedii od pekla ve sklepě po ráj v kopuli s majákem. Až do roku 1936 to byla nejvyšší budova Buenos Aires.",
+    lm_plaza_del_congreso_title: "Plaza del Congreso",
+    lm_plaza_del_congreso_text: "Široké náměstí na západním konci Avenida de Mayo s fontánami a raným bronzovým odlitkem Rodinova Myslitele. Malý kamenný monolit tu označuje nultý kilometr argentinských státních silnic.",
+    lm_plaza_lavalle_title: "Plaza Lavalle",
+    lm_plaza_lavalle_text: "Dlouhé zelené náměstí mezi Teatro Colón a starým soudním palácem. Staré fíkusy a jakarandy stíní lavičky, kde návštěvníci opery čekají, až se otevřou dveře.",
+    lm_caminito_title: "Caminito",
+    lm_caminito_text: "Krátká ulička domků z vlnitého plechu natřených všemi barvami, jako je kdysi natírali přístavní dělníci zbytky lodních barev. Jméno má podle tanga z roku 1926 a muzeem pod širým nebem je od roku 1959.",
+    lm_la_bombonera_title: "La Bombonera",
+    lm_la_bombonera_text: "Stadion otevřený roku 1940 dostal přezdívku bonboniéra podle svého tvaru. Jeho tribuny jsou tak strmé, že se prý chvěje zem, když fanoušci skáčou.",
+    lm_puente_de_la_mujer_title: "Puente de la Mujer",
+    lm_puente_de_la_mujer_text: "Bílá lávka od Santiaga Calatravy, otevřená roku 2001 přes Dique 3. Šikmý stožár prý připomíná pár tančící tango a střední část se otáčí, aby mohly proplout lodě.",
+    lm_diques_puerto_madero_title: "Diques de Puerto Madero",
+    lm_diques_puerto_madero_text: "Čtyři doky přístavu otevřeného v devadesátých letech devatenáctého století, na nové lodě byl brzy malý. V jeho skladech z červených cihel jsou dnes restaurace a kanceláře u vody.",
+    lm_reserva_ecologica_title: "Reserva Ecológica Costanera Sur",
+    lm_reserva_ecologica_text: "Ze sutí vysypaných do řeky v sedmdesátých letech vyrostly mokřady, laguny a vrbové háje. Dnes tu kousek od kancelářských věží žije přes tři sta druhů ptáků.",
+    lm_mercado_san_telmo_title: "Mercado de San Telmo",
+    lm_mercado_san_telmo_text: "Tržnice ze železa a skla, otevřená od roku 1897. Řezníci a zelináři se v ní dělí o místo se stánky starožitností a kávy.",
+    lm_plaza_dorrego_title: "Plaza Dorrego",
+    lm_plaza_dorrego_text: "Druhé nejstarší náměstí ve městě, obklopené koloniálními domy. V neděli ho zaplní trh se starožitnostmi a tanečníci tanga na dlažbě.",
+    lm_plaza_san_martin_ba_title: "Plaza San Martín",
+    lm_plaza_san_martin_ba_text: "Zelený park na vrcholu starého říčního srázu, s trávníky svažujícími se k Retiru. Jeho obří fíkusy patří k nejstarším a největším ve městě.",
+    lm_torre_monumental_title: "Torre Monumental",
+    lm_torre_monumental_text: "Cihlová hodinová věž, kterou městu darovala britská komunita ke stému výročí nezávislosti roku 1916. Mnoho místních jí dodnes říká Anglická věž.",
+    lm_edificio_kavanagh_title: "Edificio Kavanagh",
+    lm_edificio_kavanagh_text: "Art decový mrakodrap dokončený roku 1936 byl se 120 metry tehdy nejvyšší betonovou stavbou světa. Podle legendy ho majitelka postavila, aby soupeřící rodině zakryla výhled na jejich kostel.",
+    lm_galerias_pacifico_title: "Galerías Pacífico",
+    lm_galerias_pacifico_text: "Postaveno v devadesátých letech devatenáctého století jako obchodní dům po pařížském vzoru na Calle Florida. Centrální kupoli pokrývají nástěnné malby pěti argentinských malířů z roku 1946.",
+    lm_cementerio_recoleta_title: "Cementerio de la Recoleta",
+    lm_cementerio_recoleta_text: "Otevřený roku 1822 je mramorovým městem s více než čtyřmi tisíci hrobek podél úzkých alejí. Andělé, kupole a malé kaple se tu tísní jako domy v ulici.",
+    lm_basilica_del_pilar_title: "Basílica del Pilar",
+    lm_basilica_del_pilar_text: "Dokončena roku 1732 rekolektskými mnichy, po nichž dostala jméno celá čtvrť. Bílé zdi a koloniální zvonice stojí hned vedle brány hřbitova.",
+    lm_floralis_generica_title: "Floralis Genérica",
+    lm_floralis_generica_text: "Obří květina z oceli a hliníku, vysoká 23 metrů, kterou městu roku 2002 daroval architekt Eduardo Catalano. Její okvětní plátky se měly na noc zavírat a každé ráno znovu otevírat.",
+    lm_museo_bellas_artes_ba_title: "Museo Nacional de Bellas Artes",
+    lm_museo_bellas_artes_ba_text: "Sídlí od roku 1933 v bývalé čerpací stanici městských vodáren. Má největší veřejnou sbírku umění v Argentině, od Goyi a Rodina po malíře z La Boca.",
+    lm_palacio_aguas_corrientes_title: "Palacio de Aguas Corrientes",
+    lm_palacio_aguas_corrientes_text: "Za touto pohádkovou fasádou z glazované terakoty, dokončenou roku 1894, se skrývají obří nádrže pitné vody. Průčelí tvoří asi 170 tisíc keramických dílů dovezených z Anglie.",
+    lm_teatro_grand_splendid_title: "Teatro Grand Splendid",
+    lm_teatro_grand_splendid_text: "Divadlo s malovanou kupolí otevřené roku 1919 později hostilo jedno z prvních rozhlasových studií ve městě. Dnes jsou jeho hlediště, lóže i jeviště plné knihoven.",
   },
   "en": {
     appTitle: "Metropole",
@@ -4257,7 +4557,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_komsomolskaya_title: "Komsomolskaya Square",
     lm_komsomolskaya_text: "A square where three grand railway stations stand side by side, each in its own style. Trains leave from here for the north, the east and the far east.",
     ogTitle: "Metropole (GTT) – free driving through real cities",
-    ogDescription: "New York, Prague, Tokyo, Moscow, Istanbul, Rio, Hong Kong, Havana, Paris, London, Berlin and Rome in your browser. Minigames from a feed, no violence.",
+    ogDescription: "New York, Prague, Tokyo, Moscow, Istanbul, Rio, Hong Kong, Havana, Paris, London, Berlin, Rome, Tehran, Jakarta and Buenos Aires in your browser. Minigames from a feed, no violence.",
     mg_sachy: "Boulevard chess",
     mg_gorodki: "Gorodki",
     mg_durak: "Durak",
@@ -5158,6 +5458,156 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_santa_maria_maggiore_text: "One of the great basilicas of Rome, with mosaics from the fifth century inside. Its medieval bell tower is the tallest in the city, and legend places its founding after a snowfall in August.",
     lm_mercati_di_traiano_title: "Mercati di Traiano",
     lm_mercati_di_traiano_text: "A curved block of brick halls cut into the Quirinal Hill around the year 110. Often called the oldest shopping centre in the world, it once held shops and offices on several floors.",
+    lm_azadi_tower_title: "Azadi Tower",
+    lm_azadi_tower_text: "A 45-metre gateway of white marble finished in 1971 to a design by the young architect Hossein Amanat. Its split arch joins the curves of Sasanian and Islamic vaults and greets everyone who enters the city from the west.",
+    lm_university_tehran_gate_title: "University of Tehran Gate",
+    lm_university_tehran_gate_text: "Two curved concrete fins on Enghelab Street form the gate of the country's oldest modern university, founded in 1934. Bookshops full of textbooks and old editions line the pavement opposite.",
+    lm_laleh_park_title: "Laleh Park",
+    lm_laleh_park_text: "A large park of plane trees, lawns and fountains between Keshavarz Boulevard and Fatemi Street. On weekends families picnic on the grass while chess players gather under the trees.",
+    lm_carpet_museum_title: "Carpet Museum of Iran",
+    lm_carpet_museum_text: "The museum opened in 1978 and its white facade imitates a carpet loom with threads stretched across it. Inside hang Persian carpets and kilims from the seventeenth century to the present day.",
+    lm_contemporary_art_museum_title: "Museum of Contemporary Art",
+    lm_contemporary_art_museum_text: "Kamran Diba's building opened in 1977 with towers modelled on the windcatchers of the desert cities. It holds one of the largest collections of Western modern art outside Europe and America.",
+    lm_daneshjoo_park_title: "Daneshjoo Park",
+    lm_daneshjoo_park_text: "A shady park at the corner of Valiasr and Enghelab streets, a meeting place for students and theatregoers. Its paths lead to the round City Theater in the middle of the greenery.",
+    lm_city_theater_tehran_title: "City Theater",
+    lm_city_theater_tehran_text: "The round theatre opened in 1972, its drum ringed by a colonnade of slender columns. It is the heart of the city's stage life and its halls host plays almost every evening.",
+    lm_valiasr_street_title: "Valiasr Street",
+    lm_valiasr_street_text: "At almost eighteen kilometres it is one of the longest streets in the Middle East, climbing from the railway station to Tajrish at the foot of the mountains. Rows of old plane trees shade its pavements and the water channels beside them.",
+    lm_artists_forum_title: "Iranian Artists Forum",
+    lm_artists_forum_text: "Galleries, halls and a garden café gather in the middle of Honarmandan Park. Painters, photographers and musicians from all over the city meet here over tea.",
+    lm_saint_sarkis_title: "Saint Sarkis Cathedral",
+    lm_saint_sarkis_text: "The Armenian cathedral was completed in 1970 and is one of the largest churches in the city. Its pale stone facade and bell tower rise above a quiet courtyard on Villa Street.",
+    lm_tabiat_bridge_title: "Tabiat Bridge",
+    lm_tabiat_bridge_text: "The 270-metre footbridge designed by Leila Araghian opened in 2014 and links two parks over a busy highway. Its three levels of walkways, benches and cafés are full of walkers until late at night.",
+    lm_ferdowsi_square_title: "Ferdowsi Square",
+    lm_ferdowsi_square_text: "The square takes its name from the poet of the Shahnameh, whose white statue stands in its middle. Around it lie money changers and the antique dealers of Manouchehri Street.",
+    lm_lalehzar_street_title: "Lalehzar Street",
+    lm_lalehzar_street_text: "In the early twentieth century this was the city's boulevard of theatres, cinemas and grand cafés. Today it is lined with shops selling lamps and chandeliers, while the old facades still hint at its glamour.",
+    lm_negarestan_garden_title: "Negarestan Garden",
+    lm_negarestan_garden_text: "Fath-Ali Shah laid out this Qajar garden in the early nineteenth century as a summer retreat. Today it belongs to the University of Tehran and its pavilions house a museum among pools and old trees.",
+    lm_sepahsalar_mosque_title: "Sepahsalar Mosque",
+    lm_sepahsalar_mosque_text: "Built between 1879 and 1890, the mosque and its school surround a large garden courtyard. Its eight minarets and turquoise tiled domes make it one of the most richly decorated buildings of the Qajar era.",
+    lm_masoudieh_palace_title: "Masoudieh Palace",
+    lm_masoudieh_palace_text: "This Qajar palace was built in 1879 for a prince, with painted halls and tiled courtyards behind high walls. Its gardens, pools and pavilions have been restored and are open to visitors.",
+    lm_abgineh_museum_title: "Glassware and Ceramic Museum",
+    lm_abgineh_museum_text: "A Qajar-era mansion with a graceful curving staircase, redesigned inside by the Austrian architect Hans Hollein in the 1970s. Its glass cases hold vessels and tiles from several thousand years of Iranian craft.",
+    lm_national_museum_iran_title: "National Museum of Iran",
+    lm_national_museum_iran_text: "The museum opened in 1937 behind a brick arch inspired by the Sasanian palace at Ctesiphon, designed by the French architect André Godard. Its halls show finds from prehistoric villages to Persepolis and the Islamic centuries.",
+    lm_bagh_e_melli_gate_title: "Bagh-e Melli Gate",
+    lm_bagh_e_melli_gate_text: "The tiled brick gate from the early 1920s once led into a garden at the heart of the old city. Its pointed arches and turquoise and yellow tiles recall the gateways of the Qajar era.",
+    lm_hasan_abad_square_title: "Hasan Abad Square",
+    lm_hasan_abad_square_text: "Four matching buildings with domes and arcades frame this square, built in the 1930s. Their brick arches mix European classicism with Persian motifs.",
+    lm_toopkhaneh_square_title: "Toopkhaneh Square",
+    lm_toopkhaneh_square_text: "Laid out in the Qajar era, the square was the heart of nineteenth-century Tehran, with gates leading to the main streets. Today its wide plaza links the bazaar with the streets of the newer city.",
+    lm_golestan_palace_title: "Golestan Palace",
+    lm_golestan_palace_text: "The Qajar royal palace, a UNESCO World Heritage Site since 2013, is one of the oldest groups of buildings in Tehran. Its halls of mirrors, tiled walls and garden of pools show Persian craft meeting European taste.",
+    lm_shams_ol_emareh_title: "Shams-ol-Emareh",
+    lm_shams_ol_emareh_text: "The Edifice of the Sun was finished in 1867 and was then the tallest building in the city. Its two slender towers with a clock between them rise above the gardens of the Golestan Palace.",
+    lm_sabzeh_meydan_title: "Sabzeh Meydan",
+    lm_sabzeh_meydan_text: "The small square in front of the main entrance to the bazaar was once a vegetable market, which gave it its name, the Green Square. Porters with carts and tea sellers crowd here from early morning.",
+    lm_grand_bazaar_tehran_title: "Grand Bazaar",
+    lm_grand_bazaar_tehran_text: "More than ten kilometres of vaulted brick lanes make it one of the largest covered markets in the world. Each corridor has its own trade, from carpets and copperware to spices, gold and fabrics.",
+    lm_monas_title: "Monumen Nasional",
+    lm_monas_text: "A 132-metre obelisk in the middle of Merdeka Square, crowned by a bronze flame covered in gold leaf. A lift takes visitors up to a viewing deck high above the city.",
+    lm_istiqlal_title: "Masjid Istiqlal",
+    lm_istiqlal_text: "The largest mosque in Southeast Asia, opened in 1978 under a white dome 45 metres wide. It was designed by Friedrich Silaban, a Christian architect from Sumatra.",
+    lm_jakarta_cathedral_title: "Gereja Katedral Jakarta",
+    lm_jakarta_cathedral_text: "A neo-Gothic cathedral consecrated in 1901, its slender spires made of iron rather than stone. It stands right across the street from the Istiqlal Mosque, and the two share parking on big holidays.",
+    lm_fatahillah_square_title: "Taman Fatahillah",
+    lm_fatahillah_square_text: "The cobbled heart of old Batavia, once the square in front of the Dutch city hall. Today it fills with rented bicycles painted in bright colours and with matching straw hats.",
+    lm_jakarta_history_museum_title: "Museum Sejarah Jakarta",
+    lm_jakarta_history_museum_text: "The old city hall of Batavia, completed in 1710 with a small clock tower on its roof. Its cellars once served as a cramped prison that flooded at high water.",
+    lm_wayang_museum_title: "Museum Wayang",
+    lm_wayang_museum_text: "A museum of Indonesian puppets, from flat leather shadow figures to carved wooden ones. It stands on the site of an old Dutch church of Batavia.",
+    lm_ceramics_museum_jakarta_title: "Museum Seni Rupa dan Keramik",
+    lm_ceramics_museum_jakarta_text: "A white colonnaded building from 1870 that first served as a court of justice. Today it shows Indonesian paintings and ceramics from across the archipelago.",
+    lm_toko_merah_title: "Toko Merah",
+    lm_toko_merah_text: "The Red Shop, a brick mansion from 1730 built for a future governor-general of the Dutch East India Company. Its deep red walls still glow along the Kali Besar canal.",
+    lm_kota_intan_bridge_title: "Jembatan Kota Intan",
+    lm_kota_intan_bridge_text: "A wooden drawbridge over the Kali Besar canal whose story goes back to 1628. Rebuilt several times, it still looks like a bridge from an old Dutch painting.",
+    lm_sunda_kelapa_title: "Pelabuhan Sunda Kelapa",
+    lm_sunda_kelapa_text: "The old harbour of Jakarta, where wooden pinisi schooners still moor side by side. Dockers carry sacks of cement and timber down narrow planks, much as they did centuries ago.",
+    lm_menara_syahbandar_title: "Menara Syahbandar",
+    lm_menara_syahbandar_text: "The harbourmaster's tower from 1839, built to watch the ships coming into the port. It leans slightly, so locals like to call it the leaning tower of Jakarta.",
+    lm_museum_bahari_title: "Museum Bahari",
+    lm_museum_bahari_text: "A maritime museum in long Dutch warehouses where the East India Company once stored spices, tea and coffee. Boat models and old charts now fill the timber halls.",
+    lm_jakarta_kota_station_title: "Stasiun Jakarta Kota",
+    lm_jakarta_kota_station_text: "An Art Deco railway terminus opened in 1929, with a great arched hall over the platforms. Locals still call it Beos, after the railway company that ran the first station here.",
+    lm_gereja_sion_title: "Gereja Sion",
+    lm_gereja_sion_text: "The oldest church still standing in Jakarta, completed in 1695 for the Portuguese-speaking community of Batavia. Its carved pulpit and copper chandeliers are original.",
+    lm_vihara_dharma_bhakti_title: "Vihara Dharma Bhakti",
+    lm_vihara_dharma_bhakti_text: "The oldest Chinese temple in Jakarta, founded in 1650 in the lanes of Glodok. Red lanterns and clouds of incense fill its courtyard, busiest of all at the Chinese New Year.",
+    lm_national_museum_jakarta_title: "Museum Nasional",
+    lm_national_museum_jakarta_text: "The national museum, opened in 1868 behind a white classical portico. Everyone calls it the Elephant Museum, after the bronze elephant given by the King of Siam in 1871.",
+    lm_national_gallery_jakarta_title: "Galeri Nasional Indonesia",
+    lm_national_gallery_jakarta_text: "The national art gallery, housed in a colonial building from the early nineteenth century. It has shown modern Indonesian painting and sculpture since 1999.",
+    lm_gedung_kesenian_jakarta_title: "Gedung Kesenian Jakarta",
+    lm_gedung_kesenian_jakarta_text: "A white theatre from 1821, built as the city playhouse of Batavia. Concerts, plays and dance still take its stage under the old chandeliers.",
+    lm_pasar_baru_title: "Pasar Baru",
+    lm_pasar_baru_text: "One of the oldest shopping streets in Jakarta, trading since 1820 behind its own gateway. Tailors, fabric shops and shoe stalls line both sides of the narrow lane.",
+    lm_lapangan_banteng_title: "Lapangan Banteng",
+    lm_lapangan_banteng_text: "A park that began as a Dutch parade ground called Waterlooplein. In the evening its fountains dance to music in coloured light.",
+    lm_gambir_station_title: "Stasiun Gambir",
+    lm_gambir_station_text: "The main station for long-distance trains, with platforms raised high above the street. From its windows you look straight across the trees to Monas.",
+    lm_taman_suropati_title: "Taman Suropati",
+    lm_taman_suropati_text: "A leafy park in Menteng under huge old trees, with sculptures given by Southeast Asian countries. On weekend afternoons young musicians practise the violin on its benches.",
+    lm_taman_ismail_marzuki_title: "Taman Ismail Marzuki",
+    lm_taman_ismail_marzuki_text: "An arts centre in Cikini, opened in 1968 and named after the composer Ismail Marzuki. Theatres, cinemas and a planetarium share one campus.",
+    lm_selamat_datang_title: "Monumen Selamat Datang",
+    lm_selamat_datang_text: "A bronze pair waving from a fountain in the middle of the roundabout, raised for the Asian Games of 1962. Its name simply means welcome.",
+    lm_gelora_bung_karno_title: "Stadion Utama Gelora Bung Karno",
+    lm_gelora_bung_karno_text: "The national stadium, built for the Asian Games of 1962 under a great oval ring of a roof. It was renovated for the Asian Games of 2018 and still fills for football and concerts.",
+    lm_obelisco_ba_title: "Obelisco",
+    lm_obelisco_ba_text: "Raised in 1936 in a matter of weeks to mark four hundred years since the first founding of the city. The 67-metre white needle stands where Avenida Corrientes crosses the 9 de Julio.",
+    lm_teatro_colon_title: "Teatro Colón",
+    lm_teatro_colon_text: "Opened in 1908 after twenty years of building, it is one of the great opera houses of the world. Singers and conductors rank its horseshoe hall among the best acoustics anywhere.",
+    lm_plaza_de_mayo_title: "Plaza de Mayo",
+    lm_plaza_de_mayo_text: "The founding square of the city, named after the May Revolution of 1810. The white Pirámide de Mayo in its centre is the oldest monument in Buenos Aires.",
+    lm_catedral_metropolitana_ba_title: "Catedral Metropolitana",
+    lm_catedral_metropolitana_ba_text: "Behind its front of twelve columns it looks more like a Greek temple than a church. Inside, a marble mausoleum holds the tomb of José de San Martín, hero of South American independence.",
+    lm_cabildo_ba_title: "Cabildo",
+    lm_cabildo_ba_text: "The whitewashed colonial town hall where the May Revolution of 1810 began. Two new avenues cut away its outer arches, so only five of the eleven remain.",
+    lm_palacio_barolo_title: "Palacio Barolo",
+    lm_palacio_barolo_text: "Completed in 1923, its 100 metres follow Dante's Divine Comedy from hell in the basement to paradise in the lighthouse dome. It was the tallest building in Buenos Aires until 1936.",
+    lm_plaza_del_congreso_title: "Plaza del Congreso",
+    lm_plaza_del_congreso_text: "The broad square at the western end of Avenida de Mayo, with fountains and an early bronze cast of Rodin's The Thinker. A small stone monolith here marks kilometre zero of the national roads of Argentina.",
+    lm_plaza_lavalle_title: "Plaza Lavalle",
+    lm_plaza_lavalle_text: "A long green square between the Teatro Colón and the old palace of the law courts. Old rubber fig trees and jacarandas shade the benches where opera-goers wait for the doors to open.",
+    lm_caminito_title: "Caminito",
+    lm_caminito_text: "A short lane of corrugated-iron houses painted in every colour, as dockworkers once did with leftover ship paint. It took its name from a tango of 1926 and became an open-air museum in 1959.",
+    lm_la_bombonera_title: "La Bombonera",
+    lm_la_bombonera_text: "Opened in 1940, the stadium got its nickname, the chocolate box, from its shape. Its stands are so steep that the ground is said to tremble when the crowd jumps.",
+    lm_puente_de_la_mujer_title: "Puente de la Mujer",
+    lm_puente_de_la_mujer_text: "A white footbridge by Santiago Calatrava, opened in 2001 across Dique 3. Its leaning mast is said to recall a couple dancing tango, and the middle swings aside to let boats through.",
+    lm_diques_puerto_madero_title: "Diques de Puerto Madero",
+    lm_diques_puerto_madero_text: "Four docks of a port opened in the 1890s, which soon proved too small for the new ships. Its red-brick warehouses now hold restaurants and offices along the water.",
+    lm_reserva_ecologica_title: "Reserva Ecológica Costanera Sur",
+    lm_reserva_ecologica_text: "Rubble dumped into the river in the 1970s grew into marshes, lagoons and willow woods. Today more than 300 species of birds live a short walk from the office towers.",
+    lm_mercado_san_telmo_title: "Mercado de San Telmo",
+    lm_mercado_san_telmo_text: "A market hall of iron and glass, open since 1897. Butchers and greengrocers share it with antique stalls and coffee counters.",
+    lm_plaza_dorrego_title: "Plaza Dorrego",
+    lm_plaza_dorrego_text: "The second-oldest square in the city, ringed by colonial houses. On Sundays it fills with an antiques fair and tango dancers on the cobbles.",
+    lm_plaza_san_martin_ba_title: "Plaza San Martín",
+    lm_plaza_san_martin_ba_text: "A green park on top of the old river bluff, with lawns sloping down towards Retiro. Its giant rubber fig trees are among the oldest and largest in the city.",
+    lm_torre_monumental_title: "Torre Monumental",
+    lm_torre_monumental_text: "A brick clock tower given to the city by the British community for the centenary of independence in 1916. Many locals still call it the Tower of the English.",
+    lm_edificio_kavanagh_title: "Edificio Kavanagh",
+    lm_edificio_kavanagh_text: "Finished in 1936, this 120-metre art deco tower was then the tallest concrete building in the world. Legend says its owner built it to block a rival family's view of their church.",
+    lm_galerias_pacifico_title: "Galerías Pacífico",
+    lm_galerias_pacifico_text: "Built in the 1890s as a Parisian-style department store on Calle Florida. Its central dome is covered with murals painted by five Argentine artists in 1946.",
+    lm_cementerio_recoleta_title: "Cementerio de la Recoleta",
+    lm_cementerio_recoleta_text: "Opened in 1822, it is a city of marble with more than four thousand vaults along narrow avenues. Angels, domes and little chapels crowd together like houses on a street.",
+    lm_basilica_del_pilar_title: "Basílica del Pilar",
+    lm_basilica_del_pilar_text: "Finished in 1732 by Recollect friars, who gave the whole district its name. Its white walls and colonial bell tower stand right beside the gates of the cemetery.",
+    lm_floralis_generica_title: "Floralis Genérica",
+    lm_floralis_generica_text: "A giant flower of steel and aluminium, 23 metres tall, given to the city by the architect Eduardo Catalano in 2002. Its petals were designed to close at night and open again every morning.",
+    lm_museo_bellas_artes_ba_title: "Museo Nacional de Bellas Artes",
+    lm_museo_bellas_artes_ba_text: "Housed since 1933 in a former pumping station of the city waterworks. It holds the largest public art collection in Argentina, from Goya and Rodin to the painters of La Boca.",
+    lm_palacio_aguas_corrientes_title: "Palacio de Aguas Corrientes",
+    lm_palacio_aguas_corrientes_text: "Behind this fairy-tale palace of glazed terracotta, finished in 1894, hide giant tanks of drinking water. Its facade is made of some 170,000 ceramic pieces shipped from England.",
+    lm_teatro_grand_splendid_title: "Teatro Grand Splendid",
+    lm_teatro_grand_splendid_text: "Opened in 1919 as a theatre with a painted ceiling dome, it later became one of the first radio studios in the city. Today its stalls, boxes and stage are filled with bookshelves.",
   },
 };
 

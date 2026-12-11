@@ -1,0 +1,61 @@
+# Curated Tehran spots (same rules as nyc/spots.yaml). Generic catalog games only (no kviz, no
+# city-only games of other cities); Tehran's own games come with their PRs.
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+# Iran has no alcohol bars: games sit in teahouses and cafés, the one bar is a juice bar.
+# No ferry: no passenger boat line in Tehran. Metro stations by their Latin name, no logos;
+# stations named after political figures or events are left out (X7).
+spots:
+  - {id: azadi_square_plaza, kind: plaza, name: Azadi Square, lat: 35.69900, lon: 51.34050}
+  - {id: toopkhaneh_plaza, kind: plaza, name: Toopkhaneh Square, lat: 35.68600, lon: 51.42100}
+  - {id: laleh_park_gate, kind: park, name: Laleh Park, lat: 35.70900, lon: 51.39200}
+  - {id: daneshjoo_park_gate, kind: park, name: Daneshjoo Park, lat: 35.70030, lon: 51.40720}
+  # Minigames (9.5): each on a fitting place
+  - {id: bazaar_matches, kind: cafe, name: Teahouse Bazaar Lane, lat: 35.67650, lon: 51.42350, minigame: sirky}
+  - {id: lalehzar_cards, kind: cafe, name: Lalehzar Teahouse, lat: 35.69300, lon: 51.42330, minigame: oko}
+  - {id: laleh_draughts, kind: park, name: Laleh Park Benches, lat: 35.70950, lon: 51.39300, minigame: dama}
+  - {id: daneshjoo_mill, kind: park, name: Daneshjoo Park Pavilion, lat: 35.69990, lon: 51.40700, minigame: mlyn}
+  - {id: hasan_abad_dice, kind: cafe, name: Café Hasan Abad, lat: 35.68700, lon: 51.40850, minigame: desetitisic}
+  - {id: keshavarz_darts, kind: cafe, name: Keshavarz Game Café, lat: 35.71000, lon: 51.40500, minigame: sipky}
+  - {id: abbas_abad_shooting, kind: stand, name: Abbas Abad Shooting Stall, lat: 35.75200, lon: 51.42300, minigame: strelnice}
+  - {id: university_taxi, kind: stand, name: University Taxi Rank, lat: 35.70080, lon: 51.39100, minigame: taxi}
+  - {id: haft_e_tir_tictactoe, kind: cafe, name: Café Haft-e Tir, lat: 35.71500, lon: 51.42500, minigame: piskvorky}
+  - {id: karimkhan_billiards, kind: cafe, name: Karimkhan Billiard Hall, lat: 35.71250, lon: 51.41300, minigame: kulecnik}
+  - {id: azadi_drift, kind: plaza, name: Azadi Square Ring, lat: 35.70050, lon: 51.33650, minigame: drift}
+  - {id: azadi_street_sprint, kind: plaza, name: Azadi Street, lat: 35.70050, lon: 51.36000, minigame: sprint}
+  - {id: ferdowsi_hockey, kind: cafe, name: Ferdowsi Game Hall, lat: 35.69800, lon: 51.41950, minigame: hokej}
+  - {id: abbas_abad_bowling, kind: cafe, name: Abbas Abad Bowling Hall, lat: 35.74000, lon: 51.41800, minigame: bowling}
+  # Player garage (specs/cars.md)
+  - {id: lalehzar_garage, kind: garage, name: Lalehzar North Car Park, lat: 35.69650, lon: 51.41700}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_baharestan, kind: booth, name: Phone booth Baharestan, lat: 35.69250, lon: 51.42950}
+  - {id: booth_yusef_abad, kind: booth, name: Phone booth Yusef Abad, lat: 35.73000, lon: 51.40700}
+  # Subway entrances (specs/travel.md): no official logos, line as a label only
+  - {id: subway_meydan_e_azadi, kind: subway, name: Meydan-e Azadi, lat: 35.70120, lon: 51.33450}
+  - {id: subway_shademan, kind: subway, name: Shademan, lat: 35.70063, lon: 51.36368}
+  - {id: subway_towhid, kind: subway, name: Towhid, lat: 35.70080, lon: 51.37850}
+  - {id: subway_teatr_e_shahr, kind: subway, name: Teatr-e Shahr, lat: 35.69813, lon: 51.40680}
+  - {id: subway_ferdowsi, kind: subway, name: Ferdowsi, lat: 35.70167, lon: 51.41917}
+  - {id: subway_darvazeh_dowlat, kind: subway, name: Darvazeh Dowlat, lat: 35.70153, lon: 51.42584}
+  - {id: subway_saadi, kind: subway, name: Saadi, lat: 35.69289, lon: 51.42474}
+  - {id: subway_baharestan, kind: subway, name: Baharestan, lat: 35.69167, lon: 51.43278}
+  - {id: subway_hasan_abad, kind: subway, name: Hasan Abad, lat: 35.68634, lon: 51.40974}
+  - {id: subway_haft_e_tir, kind: subway, name: Haft-e Tir, lat: 35.71533, lon: 51.42581}
+  - {id: subway_meydan_e_valiasr, kind: subway, name: Meydan-e Valiasr, lat: 35.71206, lon: 51.40808}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_azadi_tower, kind: photo, name: Azadi Tower from Azadi Street, lat: 35.70000, lon: 51.34500, look: {lat: 35.69972, lon: 51.33806}, subject_m: 60}
+  - {id: photo_golestan_tiles, kind: photo, name: Tiled towers of the Golestan Palace, lat: 35.67850, lon: 51.42300, look: {lat: 35.67880, lon: 51.42150}, subject_m: 40}
+  - {id: photo_bazaar_lanes, kind: photo, name: Vaulted lanes of the bazaar, lat: 35.67650, lon: 51.42250, look: {lat: 35.67500, lon: 51.42280}, subject_m: 30}
+  - {id: photo_valiasr_planes, kind: photo, name: Plane trees of Valiasr Street, lat: 35.73000, lon: 51.41100, look: {lat: 35.73400, lon: 51.41040}, subject_m: 50}
+  - {id: photo_tabiat_bridge, kind: photo, name: Tabiat Bridge over the highway, lat: 35.75250, lon: 51.41900, look: {lat: 35.75430, lon: 51.42050}, subject_m: 50}
+  - {id: photo_alborz, kind: photo, name: The Alborz over Abbas Abad, lat: 35.74800, lon: 51.41500, look: {lat: 35.75700, lon: 51.41500}, subject_m: 400}
+  - {id: photo_sepahsalar, kind: photo, name: Minarets of the Sepahsalar Mosque, lat: 35.69020, lon: 51.43150, look: {lat: 35.68850, lon: 51.43230}, subject_m: 50}
+  - {id: photo_university_gate, kind: photo, name: The University gate on Enghelab Street, lat: 35.70060, lon: 51.39550, look: {lat: 35.70119, lon: 51.39619}, subject_m: 25}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_kabab_bazaar, kind: food, name: Chelo Kabab House, lat: 35.67750, lon: 51.42000}
+  - {id: food_ash_reshteh, kind: food, name: Ash Reshteh Stall, lat: 35.68800, lon: 51.41000}
+  - {id: food_bastani_lalehzar, kind: food, name: Saffron Ice Cream Shop, lat: 35.69600, lon: 51.42380}
+  - {id: food_sangak_yusef_abad, kind: food, name: Sangak Bakery, lat: 35.73300, lon: 51.40800}
+  - {id: souvenir_carpet_bazaar, kind: souvenir, name: Carpet Stall Sabzeh Meydan, lat: 35.67600, lon: 51.42150}
+  - {id: souvenir_miniature_ferdowsi, kind: souvenir, name: Miniature Painting Shop, lat: 35.69650, lon: 51.41950}
+  - {id: souvenir_turquoise_manouchehri, kind: souvenir, name: Turquoise and Enamel Shop, lat: 35.69750, lon: 51.42100}
+  - {id: bar_juice_valiasr, kind: bar, name: Pomegranate Juice Bar, lat: 35.71750, lon: 51.40850}

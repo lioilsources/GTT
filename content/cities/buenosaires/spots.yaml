@@ -1,0 +1,59 @@
+# Curated Buenos Aires spots (same rules as nyc/spots.yaml). City-only catalog games of other cities
+# are not used; kviz has no Buenos Aires bank yet. Buenos Aires' own games come with their PRs.
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+spots:
+  - {id: plaza_de_mayo_square, kind: plaza, name: Plaza de Mayo, lat: -34.60840, lon: -58.37180}
+  - {id: plaza_san_martin_park, kind: park, name: Plaza San Martín, lat: -34.59500, lon: -58.37600}
+  - {id: parque_lezama_park, kind: park, name: Parque Lezama, lat: -34.62800, lon: -58.36950}
+  - {id: plaza_francia_park, kind: park, name: Plaza Francia, lat: -34.58500, lon: -58.39250}
+  # Minigames (9.5): each on a fitting place
+  - {id: san_telmo_matches, kind: bar, name: Bar El Farol de Defensa, lat: -34.61900, lon: -58.37180, minigame: sirky}
+  - {id: balcarce_cards, kind: bar, name: Almacén Esquina Balcarce, lat: -34.61600, lon: -58.37000, minigame: oko}
+  - {id: dorrego_draughts, kind: park, name: Mesas de Plaza Dorrego, lat: -34.62070, lon: -58.37100, minigame: dama}
+  - {id: mayo_dice, kind: cafe, name: Café de los Dados, lat: -34.60880, lon: -58.38000, minigame: desetitisic}
+  - {id: reconquista_darts, kind: bar, name: Pub Reconquista, lat: -34.59750, lon: -58.37300, minigame: sipky}
+  - {id: boca_shooting, kind: stand, name: Tiro al Blanco Vuelta de Rocha, lat: -34.63850, lon: -58.36250, minigame: strelnice}
+  - {id: retiro_taxi, kind: stand, name: Parada de taxis Retiro, lat: -34.59050, lon: -58.37550, minigame: taxi}
+  - {id: recoleta_piskvorky, kind: cafe, name: Café de la Plaza Francia, lat: -34.58680, lon: -58.39250, minigame: piskvorky}
+  - {id: lezama_mill, kind: park, name: Bancos de Parque Lezama, lat: -34.62750, lon: -58.37000, minigame: mlyn}
+  - {id: mayo_billiards, kind: bar, name: Salón de Billar Mayo, lat: -34.60900, lon: -58.38300, minigame: kulecnik}
+  - {id: corrientes_cards, kind: cafe, name: Confitería Corrientes, lat: -34.60350, lon: -58.38600, minigame: prsi}
+  - {id: madero_bowling, kind: cafe, name: Bolos del Dique, lat: -34.61600, lon: -58.36500, minigame: bowling}
+  - {id: madero_drift, kind: pier, name: Explanada del Dique 4, lat: -34.60450, lon: -58.36700, minigame: drift}
+  - {id: nueve_de_julio_start, kind: plaza, name: Avenida 9 de Julio, lat: -34.60600, lon: -58.38120, minigame: sprint}
+  # Player garage (specs/cars.md)
+  - {id: tucuman_garage, kind: garage, name: Garaje Tucumán, lat: -34.60000, lon: -58.37800}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_san_telmo, kind: booth, name: Phone booth San Telmo, lat: -34.61800, lon: -58.37300}
+  - {id: booth_recoleta, kind: booth, name: Phone booth Recoleta, lat: -34.58900, lon: -58.39500}
+  # Subte entrances (specs/travel.md): no official logos, station name only
+  - {id: subway_plaza_de_mayo, kind: subway, name: Plaza de Mayo, lat: -34.60880, lon: -58.37090}
+  - {id: subway_lima, kind: subway, name: Lima, lat: -34.60900, lon: -58.38260}
+  - {id: subway_congreso, kind: subway, name: Congreso, lat: -34.60920, lon: -58.39230}
+  - {id: subway_carlos_pellegrini, kind: subway, name: Carlos Pellegrini, lat: -34.60360, lon: -58.38070}
+  - {id: subway_florida, kind: subway, name: Florida, lat: -34.60300, lon: -58.37470}
+  - {id: subway_lavalle, kind: subway, name: Lavalle, lat: -34.60200, lon: -58.37810}
+  - {id: subway_tribunales, kind: subway, name: Tribunales, lat: -34.60170, lon: -58.38460}
+  - {id: subway_facultad_de_medicina, kind: subway, name: Facultad de Medicina, lat: -34.59980, lon: -58.39760}
+  - {id: subway_san_martin, kind: subway, name: San Martín, lat: -34.59540, lon: -58.37730}
+  - {id: subway_retiro, kind: subway, name: Retiro, lat: -34.59150, lon: -58.37460}
+  - {id: subway_independencia, kind: subway, name: Independencia, lat: -34.61810, lon: -58.38020}
+  - {id: subway_constitucion, kind: subway, name: Constitución, lat: -34.62760, lon: -58.38140}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_obelisco_nueve_de_julio, kind: photo, name: The Obelisco down the 9 de Julio, lat: -34.60800, lon: -58.38100, look: {lat: -34.60372, lon: -58.38159}, subject_m: 70}
+  - {id: photo_caminito_colours, kind: photo, name: Painted tin houses of Caminito, lat: -34.63880, lon: -58.36320, look: {lat: -34.63930, lon: -58.36260}, subject_m: 30}
+  - {id: photo_puente_dique, kind: photo, name: The bridge over Dique 3, lat: -34.61000, lon: -58.36500, look: {lat: -34.60810, lon: -58.36560}, subject_m: 60}
+  - {id: photo_plaza_de_mayo, kind: photo, name: The Cabildo across Plaza de Mayo, lat: -34.60850, lon: -58.37150, look: {lat: -34.60862, lon: -58.37403}, subject_m: 60}
+  - {id: photo_floralis, kind: photo, name: The steel flower in its pool, lat: -34.58250, lon: -58.39300, look: {lat: -34.58160, lon: -58.39410}, subject_m: 30}
+  - {id: photo_recoleta_tombs, kind: photo, name: Marble tombs of Recoleta, lat: -34.58800, lon: -58.39200, look: {lat: -34.58750, lon: -58.39330}, subject_m: 40}
+  - {id: photo_barolo_mayo, kind: photo, name: Palacio Barolo over Avenida de Mayo, lat: -34.60910, lon: -58.38300, look: {lat: -34.60953, lon: -58.38563}, subject_m: 100}
+  - {id: photo_torre_retiro, kind: photo, name: The clock tower from Plaza San Martín, lat: -34.59450, lon: -58.37500, look: {lat: -34.59190, lon: -58.37410}, subject_m: 80}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_parrilla_dique, kind: food, name: Parrilla del Dique, lat: -34.61200, lon: -58.36450}
+  - {id: food_choripan_costanera, kind: food, name: Choripán de la Costanera, lat: -34.61500, lon: -58.36000}
+  - {id: food_empanadas_san_telmo, kind: food, name: Empanadas de San Telmo, lat: -34.62150, lon: -58.37200}
+  - {id: food_heladeria_recoleta, kind: food, name: Heladería Recoleta, lat: -34.58850, lon: -58.39050}
+  - {id: souvenir_mate_caminito, kind: souvenir, name: Mate y Cuero Caminito, lat: -34.63900, lon: -58.36220}
+  - {id: souvenir_antiguedades_defensa, kind: souvenir, name: Antigüedades de Defensa, lat: -34.61950, lon: -58.37150}
+  - {id: souvenir_filete_taller, kind: souvenir, name: Taller de Filete Porteño, lat: -34.61700, lon: -58.37120}
+  - {id: bar_milonga_sur, kind: bar, name: Milonga del Sur, lat: -34.62250, lon: -58.37000}
