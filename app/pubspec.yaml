@@ -217,6 +217,7 @@ flutter:
     - assets/shared/assets/npc/istanbul/
     - assets/shared/assets/npc/rio/
     - assets/shared/assets/npc/hongkong/
+    - assets/shared/assets/npc/havana/
     - assets/shared/assets/postcards/nyc/
     - assets/shared/assets/postcards/prague/
     - assets/shared/assets/postcards/tokyo/
@@ -224,6 +225,7 @@ flutter:
     - assets/shared/assets/postcards/istanbul/
     - assets/shared/assets/postcards/hongkong/
     - assets/shared/assets/postcards/rio/
+    - assets/shared/assets/postcards/havana/
     # Surface detail maps (specs/style.md v3): only surface/, not the colour sources of the city.
     - assets/shared/assets/cities/nyc/surface/
     - assets/shared/assets/cities/prague/surface/
@@ -232,6 +234,11 @@ flutter:
     - assets/shared/assets/cities/istanbul/surface/
     - assets/shared/assets/cities/rio/surface/
     - assets/shared/assets/cities/hongkong/surface/
+    - assets/shared/assets/cities/havana/surface/
+    - assets/shared/assets/cities/paris/surface/
+    - assets/shared/assets/cities/london/surface/
+    - assets/shared/assets/cities/berlin/surface/
+    - assets/shared/assets/cities/rome/surface/
     - assets/shared/assets/souvenirs/
     - assets/shared/assets/garage/decals/
     - assets/shared/assets/garage/wheels/
