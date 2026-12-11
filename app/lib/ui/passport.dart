@@ -9,6 +9,7 @@ import 'package:meta_progress/meta_progress.dart';
 import 'package:world_engine/world_engine.dart';
 
 import '../game/pause.dart';
+import '../gamepad/pad_overlay.dart';
 import '../l10n/app_localizations.dart';
 
 /// Plain passport data from a loaded City (specs/passport.md "Katalog razítek").
@@ -124,53 +125,56 @@ class PostcardCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     const ink = Color(Tokens.colorPassportInk);
-    return GestureDetector(
-      onTap: onTap,
-      child: Transform.rotate(
-        angle: -0.035,
-        child: Container(
-          width: _cardW,
-          padding: const EdgeInsets.all(Tokens.spaceMd),
-          decoration: BoxDecoration(
-            color: const Color(Tokens.colorPassportCard),
-            border: Border.all(color: const Color(Tokens.colorPassportCardEdge), width: 2),
-            borderRadius: BorderRadius.circular(Tokens.radiusButton),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              PostcardPicture(id: landmark.id, heightM: landmark.heightM, city: city),
-              const SizedBox(height: Tokens.spaceSm),
-              Text(
-                _lm(context, postcardTitleKey(landmark.id), landmark.name),
-                style: const TextStyle(color: ink, fontSize: 17, fontWeight: FontWeight.w800),
-              ),
-              const SizedBox(height: Tokens.spaceXs),
-              Text(
-                _lm(context, postcardTextKey(landmark.id), ''),
-                style: const TextStyle(color: ink, fontSize: 14, height: 1.35),
-              ),
-              const SizedBox(height: Tokens.spaceSm),
-              Transform.rotate(
-                angle: -0.07,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: Tokens.spaceSm, vertical: 2),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: const Color(Tokens.colorPassportStamp), width: 2),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Text(
-                    l.postcardStamped.toUpperCase(),
-                    style: const TextStyle(
-                      color: Color(Tokens.colorPassportStamp),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
+    return PadFocusable(
+      onActivate: onTap,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Transform.rotate(
+          angle: -0.035,
+          child: Container(
+            width: _cardW,
+            padding: const EdgeInsets.all(Tokens.spaceMd),
+            decoration: BoxDecoration(
+              color: const Color(Tokens.colorPassportCard),
+              border: Border.all(color: const Color(Tokens.colorPassportCardEdge), width: 2),
+              borderRadius: BorderRadius.circular(Tokens.radiusButton),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                PostcardPicture(id: landmark.id, heightM: landmark.heightM, city: city),
+                const SizedBox(height: Tokens.spaceSm),
+                Text(
+                  _lm(context, postcardTitleKey(landmark.id), landmark.name),
+                  style: const TextStyle(color: ink, fontSize: 17, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: Tokens.spaceXs),
+                Text(
+                  _lm(context, postcardTextKey(landmark.id), ''),
+                  style: const TextStyle(color: ink, fontSize: 14, height: 1.35),
+                ),
+                const SizedBox(height: Tokens.spaceSm),
+                Transform.rotate(
+                  angle: -0.07,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: Tokens.spaceSm, vertical: 2),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: const Color(Tokens.colorPassportStamp), width: 2),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Text(
+                      l.postcardStamped.toUpperCase(),
+                      style: const TextStyle(
+                        color: Color(Tokens.colorPassportStamp),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -278,7 +282,10 @@ class _PassportOverlayState extends State<PassportOverlay> {
                       widthFactor: 0.88,
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
-                        child: PostcardCard(landmark: _card!, city: widget.city, onTap: () => _setCard(null)),
+                        child: PadOverlay(
+                          onClose: () => _setCard(null),
+                          child: PostcardCard(landmark: _card!, city: widget.city, onTap: () => _setCard(null)),
+                        ),
                       ),
                     ),
             ),
@@ -323,8 +330,11 @@ class PassportScreen extends StatelessWidget {
   }) {
     final f = Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) =>
-            PassportScreen(tracker: tracker, cityName: cityName, city: city, about: about, overlays: overlays),
+        // The controller (specs/gamepad.md v2 "Překryvy ovladačem"): the first stamp has the focus.
+        builder: (route) => PadOverlay(
+          onClose: () => Navigator.of(route).maybePop(),
+          child: PassportScreen(tracker: tracker, cityName: cityName, city: city, about: about, overlays: overlays),
+        ),
       ),
     );
     return overlays?.hold(GameOverlay.passport, f) ?? f;
@@ -359,76 +369,81 @@ class PassportScreen extends StatelessWidget {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(Tokens.spaceMd, 0, Tokens.spaceMd, Tokens.spaceXl),
-            children: [
-              Text(
-                l.passportProgress(cityName, r.percent),
-                style: const TextStyle(color: Color(Tokens.colorUiText), fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: Tokens.spaceSm),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
-                  value: r.percent / 100,
-                  minHeight: 8,
-                  color: const Color(Tokens.colorPassportProgress),
-                  backgroundColor: const Color(Tokens.colorPassportStampEmpty),
-                ),
-              ),
-              for (final kind in stampKinds) ...[
-                const SizedBox(height: Tokens.spaceLg),
-                Row(
-                  children: [
-                    Text(
-                      sections[kind]!,
-                      style: const TextStyle(
-                        color: Color(Tokens.colorUiText),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const Spacer(),
-                    Text(
-                      l.passportCount(r.kinds[kind]!.$1, r.kinds[kind]!.$2),
-                      style: const TextStyle(color: Color(Tokens.colorUiTextMuted), fontSize: 13),
-                    ),
-                  ],
+          child: PadPrimary(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(Tokens.spaceMd, 0, Tokens.spaceMd, Tokens.spaceXl),
+              children: [
+                Text(
+                  l.passportProgress(cityName, r.percent),
+                  style: const TextStyle(color: Color(Tokens.colorUiText), fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: Tokens.spaceSm),
-                if (tracker.state.catalog[kind]!.isEmpty)
-                  Text(
-                    l.passportPhotosLater,
-                    style: const TextStyle(color: Color(Tokens.colorUiTextMuted), fontSize: 13),
-                  )
-                else
-                  Wrap(
-                    spacing: Tokens.spaceSm,
-                    runSpacing: Tokens.spaceSm,
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: r.percent / 100,
+                    minHeight: 8,
+                    color: const Color(Tokens.colorPassportProgress),
+                    backgroundColor: const Color(Tokens.colorPassportStampEmpty),
+                  ),
+                ),
+                for (final kind in stampKinds) ...[
+                  const SizedBox(height: Tokens.spaceLg),
+                  Row(
                     children: [
-                      for (final id in tracker.state.catalog[kind]!)
-                        _StampTile(
-                          label: name(kind, id),
-                          got: tracker.has(kind, id),
-                          thumb: kind == 'landmark' && city != null && tracker.has(kind, id)
-                              ? artIndex.postcard(city!, id)
-                              : null,
-                          onTap: kind == 'landmark' && tracker.has(kind, id)
-                              ? () => _showPostcard(context, tracker.landmarks.firstWhere((x) => x.id == id))
-                              : null,
+                      Text(
+                        sections[kind]!,
+                        style: const TextStyle(
+                          color: Color(Tokens.colorUiText),
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
                         ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        l.passportCount(r.kinds[kind]!.$1, r.kinds[kind]!.$2),
+                        style: const TextStyle(color: Color(Tokens.colorUiTextMuted), fontSize: 13),
+                      ),
                     ],
                   ),
+                  const SizedBox(height: Tokens.spaceSm),
+                  if (tracker.state.catalog[kind]!.isEmpty)
+                    Text(
+                      l.passportPhotosLater,
+                      style: const TextStyle(color: Color(Tokens.colorUiTextMuted), fontSize: 13),
+                    )
+                  else
+                    // The first stamp is the main element (specs/gamepad.md v2 "Překryvy ovladačem").
+                    PadPrimary(
+                      child: Wrap(
+                        spacing: Tokens.spaceSm,
+                        runSpacing: Tokens.spaceSm,
+                        children: [
+                          for (final id in tracker.state.catalog[kind]!)
+                            _StampTile(
+                              label: name(kind, id),
+                              got: tracker.has(kind, id),
+                              thumb: kind == 'landmark' && city != null && tracker.has(kind, id)
+                                  ? artIndex.postcard(city!, id)
+                                  : null,
+                              onTap: kind == 'landmark' && tracker.has(kind, id)
+                                  ? () => _showPostcard(context, tracker.landmarks.firstWhere((x) => x.id == id))
+                                  : null,
+                            ),
+                        ],
+                      ),
+                    ),
+                ],
+                for (final f in [...passportSections]) ?f(context),
+                if (about != null) ...[
+                  const SizedBox(height: Tokens.spaceXl),
+                  FilledButton.tonal(
+                    onPressed: () => AboutMapsScreen.open(context, about!, overlays: overlays),
+                    child: Text(l.aboutTitle),
+                  ),
+                ],
               ],
-              for (final f in [...passportSections]) ?f(context),
-              if (about != null) ...[
-                const SizedBox(height: Tokens.spaceXl),
-                FilledButton.tonal(
-                  onPressed: () => AboutMapsScreen.open(context, about!, overlays: overlays),
-                  child: Text(l.aboutTitle),
-                ),
-              ],
-            ],
+            ),
           ),
         ),
       ),
@@ -442,7 +457,10 @@ class PassportScreen extends StatelessWidget {
         widthFactor: 0.88,
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          child: PostcardCard(landmark: lm, city: city, onTap: () => Navigator.of(ctx).pop()),
+          child: PadOverlay(
+            onClose: () => Navigator.of(ctx).pop(),
+            child: PostcardCard(landmark: lm, city: city, onTap: () => Navigator.of(ctx).pop()),
+          ),
         ),
       ),
     ),
@@ -535,7 +553,14 @@ class AboutMapsScreen extends StatelessWidget {
   final AboutInfo info;
 
   static Future<void> open(BuildContext context, AboutInfo info, {OverlayRegistry? overlays}) {
-    final f = Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AboutMapsScreen(info: info)));
+    final f = Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (route) => PadOverlay(
+          onClose: () => Navigator.of(route).maybePop(),
+          child: AboutMapsScreen(info: info),
+        ),
+      ),
+    );
     return overlays?.hold(GameOverlay.about, f) ?? f;
   }
 

@@ -4,6 +4,7 @@ import 'package:mg_api/mg_api.dart' show artAssetRoot;
 import 'package:shared_gen/shared_gen.dart';
 
 import '../game/camera_view.dart';
+import '../gamepad/pad_overlay.dart';
 import '../phone/phone_sheet.dart' show messageKey, phoneText;
 import 'app_icon.dart';
 
@@ -87,47 +88,50 @@ class _Tile extends StatelessWidget {
       selected: selected,
       label: name,
       excludeSemantics: true,
-      child: GestureDetector(
-        key: ValueKey('appIcon_${mode.name}'),
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Tokens.spaceXs),
-          child: Column(
-            children: [
-              AspectRatio(
-                aspectRatio: 1,
-                child: Container(
-                  padding: const EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: Color(selected ? Tokens.colorPhoneApp : Tokens.colorPhoneScreen),
-                      width: 3,
+      child: PadFocusable(
+        onActivate: onTap,
+        child: GestureDetector(
+          key: ValueKey('appIcon_${mode.name}'),
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Tokens.spaceXs),
+            child: Column(
+              children: [
+                AspectRatio(
+                  aspectRatio: 1,
+                  child: Container(
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: Color(selected ? Tokens.colorPhoneApp : Tokens.colorPhoneScreen),
+                        width: 3,
+                      ),
                     ),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.asset(
-                      appIconAsset(mode),
-                      cacheWidth: 192,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => const ColoredBox(color: Color(Tokens.colorPhoneBar)),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        appIconAsset(mode),
+                        cacheWidth: 192,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => const ColoredBox(color: Color(Tokens.colorPhoneBar)),
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(height: Tokens.spaceXs),
-              Text(
-                name,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Color(selected ? Tokens.colorUiText : Tokens.colorUiTextMuted),
-                  fontSize: Tokens.fontFaint,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+                const SizedBox(height: Tokens.spaceXs),
+                Text(
+                  name,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Color(selected ? Tokens.colorUiText : Tokens.colorUiTextMuted),
+                    fontSize: Tokens.fontFaint,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

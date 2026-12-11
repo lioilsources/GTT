@@ -8,6 +8,7 @@ import '../l10n/app_localizations.dart';
 import '../loop/loop_controller.dart';
 import 'shops_controller.dart';
 import '../gamepad/pad_drive.dart' show CtxKind;
+import '../gamepad/pad_overlay.dart';
 import '../gamepad/pad_ui.dart' show PadCtxBadge;
 
 /// Shops HUD over the world (specs/shops.md): the "Koupit" / "Bar" context button, the beers pill,
@@ -74,7 +75,10 @@ class ShopsLayer extends StatelessWidget {
                 ),
               if (c != null)
                 Positioned.fill(
-                  child: ShopCard(shops: shops, shop: c, locale: locale),
+                  child: PadOverlay(
+                    onClose: shops.close,
+                    child: ShopCard(shops: shops, shop: c, locale: locale),
+                  ),
                 ),
               if (c != null && shops.chat && shops.loop.npc != null)
                 Positioned.fill(

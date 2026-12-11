@@ -28,6 +28,7 @@ import '../game/boost_hint_store.dart';
 import '../gamepad/gamepad_service.dart';
 import '../gamepad/input_mix.dart';
 import '../gamepad/pad_drive.dart';
+import '../gamepad/pad_overlay.dart';
 import '../gamepad/pad_ui.dart';
 import '../game/camera_view.dart';
 import '../game/perf_probe.dart';
@@ -314,7 +315,12 @@ class _GameScreenState extends State<GameScreen> {
     final pad = game.pad;
     pad
       ..onHorn = (() => coopPadHorn?.call())
-      ..onAction = (a) => _padAction(game, phone, a, openPassport: openPassport);
+      ..onAction = ((a) => _padAction(game, phone, a, openPassport: openPassport))
+      ..onScroll = padOverlays.scroll;
+    // The overlay focus ring follows the active device (specs/gamepad.md v2 "Rámeček fokusu").
+    void device() => padOverlays.device.value = pad.active.value;
+    pad.active.addListener(device);
+    device();
     pad.context
       ..register(
         CtxKind.boothAnswer,
@@ -356,9 +362,11 @@ class _GameScreenState extends State<GameScreen> {
     gamepad.onDisconnected.add(off);
   }
 
-  /// Edge actions of the controller (specs/gamepad.md "Akce jízdy", "Překryv"; the overlay focus
-  /// of J4 is not here: `close` and `back` only close the phone or the top route).
+  /// Edge actions of the controller (specs/gamepad.md "Akce jízdy", "Překryv"). Overlay actions go
+  /// to the top [PadOverlay] first (specs/gamepad.md v2 "Překryvy ovladačem"); without one `close`
+  /// and `back` close the phone or the top route.
   void _padAction(MetropoleGame game, PhoneController phone, String a, {required VoidCallback openPassport}) {
+    if (_overlayActions.contains(a) && padOverlays.handle(a)) return;
     switch (a) {
       case 'ctx1' || 'ctx2':
         final v = game.pad.context.visible();
@@ -713,6 +721,19 @@ class _GameScreenState extends State<GameScreen> {
 }
 
 /// Progress pill while the benchmark runs, then the result with a copy button (specs/bench.md).
+/// Actions of the `overlay` mode the top [PadOverlay] takes.
+const _overlayActions = {
+  'confirm',
+  'back',
+  'close',
+  'tab_prev',
+  'tab_next',
+  'nav_up',
+  'nav_down',
+  'nav_left',
+  'nav_right',
+};
+
 class _BenchOverlay extends StatelessWidget {
   const _BenchOverlay({required this.game});
   final MetropoleGame game;

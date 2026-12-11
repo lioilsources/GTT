@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mg_api/mg_api.dart';
 import 'package:shared_gen/shared_gen.dart';
 
+import '../gamepad/pad_overlay.dart';
+
 /// Shared pieces of the world minigame HUDs (Drift, Sprint): pills, the end button, a flash line
 /// and the Gallery card.
 
@@ -113,43 +115,45 @@ class WorldCardGame implements Minigame {
   Widget build(MinigameContext ctx, MinigameEnv env, void Function(MinigameResult) onFinish) => Builder(
     builder: (context) {
       final start = startInCity[id];
-      return Scaffold(
-        backgroundColor: const Color(Tokens.colorUiBackground),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(Tokens.spaceLg),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  env.t(MessageKey.values.firstWhere((k) => k.key == 'mg_${id.id}')),
-                  style: const TextStyle(
-                    color: Color(Tokens.colorUiText),
-                    fontSize: Tokens.fontHud,
-                    fontWeight: FontWeight.w700,
+      void back() => onFinish(MinigameResult(stars: 0, score: 0, playedMs: 0, aborted: true));
+      // The controller (specs/gamepad.md v2 "Překryvy ovladačem"): the start button has the focus.
+      return PadOverlay(
+        onClose: back,
+        child: Scaffold(
+          backgroundColor: const Color(Tokens.colorUiBackground),
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(Tokens.spaceLg),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    env.t(MessageKey.values.firstWhere((k) => k.key == 'mg_${id.id}')),
+                    style: const TextStyle(
+                      color: Color(Tokens.colorUiText),
+                      fontSize: Tokens.fontHud,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-                const SizedBox(height: Tokens.spaceMd),
-                Text(
-                  env.t(text),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Color(Tokens.colorUiTextMuted)),
-                ),
-                const SizedBox(height: Tokens.spaceLg),
-                FilledButton(
-                  onPressed: start == null
-                      ? null
-                      : () {
-                          Navigator.of(context).popUntil((r) => r.isFirst);
-                          start();
-                        },
-                  child: Text(env.t(go)),
-                ),
-                TextButton(
-                  onPressed: () => onFinish(MinigameResult(stars: 0, score: 0, playedMs: 0, aborted: true)),
-                  child: Text(env.t(MessageKey.back)),
-                ),
-              ],
+                  const SizedBox(height: Tokens.spaceMd),
+                  Text(
+                    env.t(text),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Color(Tokens.colorUiTextMuted)),
+                  ),
+                  const SizedBox(height: Tokens.spaceLg),
+                  FilledButton(
+                    onPressed: start == null
+                        ? null
+                        : () {
+                            Navigator.of(context).popUntil((r) => r.isFirst);
+                            start();
+                          },
+                    child: Text(env.t(go)),
+                  ),
+                  TextButton(onPressed: back, child: Text(env.t(MessageKey.back))),
+                ],
+              ),
             ),
           ),
         ),

@@ -6,6 +6,7 @@ import 'package:npc_dialogue/npc_dialogue.dart';
 import 'package:shared_gen/shared_gen.dart';
 
 import '../l10n/app_localizations.dart';
+import '../gamepad/pad_overlay.dart';
 import 'registry.dart';
 
 /// Debug Gallery (METROPOLE_PLAN 9.2): every catalog minigame, playable without driving.
@@ -74,71 +75,77 @@ class _GalleryScreenState extends State<GalleryScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     const muted = TextStyle(color: Color(Tokens.colorUiTextMuted));
-    return Scaffold(
-      backgroundColor: const Color(Tokens.colorUiBackground),
-      appBar: AppBar(
+    // The controller (specs/gamepad.md v2 "Překryvy ovladačem"): the first minigame has the focus.
+    return PadOverlay(
+      onClose: () => Navigator.of(context).maybePop(),
+      child: Scaffold(
         backgroundColor: const Color(Tokens.colorUiBackground),
-        foregroundColor: const Color(Tokens.colorUiText),
-        title: Text(l.gallery, style: const TextStyle(color: Color(Tokens.colorBrandAccent))),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(Tokens.spaceMd),
-        children: [
-          Row(
-            children: [
-              IconButton(
-                icon: const Icon(Icons.tune, color: Color(Tokens.colorUiText)),
-                onPressed: () => setState(() => _level = _level % 5 + 1),
-              ),
-              Text(l.difficulty(_level), style: muted),
-              const SizedBox(width: Tokens.spaceMd),
-              IconButton(
-                icon: const Icon(Icons.casino, color: Color(Tokens.colorUiText)),
-                onPressed: () => setState(() => _seed = _newSeed()),
-              ),
-              Text(l.seed(_seed), style: muted),
-            ],
-          ),
-          if (_npc case final npc?)
+        appBar: AppBar(
+          backgroundColor: const Color(Tokens.colorUiBackground),
+          foregroundColor: const Color(Tokens.colorUiText),
+          title: Text(l.gallery, style: const TextStyle(color: Color(Tokens.colorBrandAccent))),
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(Tokens.spaceMd),
+          children: [
             Row(
               children: [
                 IconButton(
-                  icon: const Icon(Icons.face, color: Color(Tokens.colorUiText)),
-                  onPressed: () => setState(() => _opponent = (_opponent + 1) % _opponents.length),
+                  icon: const Icon(Icons.tune, color: Color(Tokens.colorUiText)),
+                  onPressed: () => setState(() => _level = _level % 5 + 1),
                 ),
-                Text(
-                  _opponents[_opponent % _opponents.length].isEmpty
-                      ? l.npcNoOpponent
-                      : l.npcOpponent(npc.character(_opponents[_opponent % _opponents.length])!.name),
-                  style: muted,
+                Text(l.difficulty(_level), style: muted),
+                const SizedBox(width: Tokens.spaceMd),
+                IconButton(
+                  icon: const Icon(Icons.casino, color: Color(Tokens.colorUiText)),
+                  onPressed: () => setState(() => _seed = _newSeed()),
                 ),
+                Text(l.seed(_seed), style: muted),
               ],
             ),
-          for (final id in MinigameId.values)
-            Padding(
-              padding: const EdgeInsets.only(bottom: Tokens.spaceSm),
-              child: Material(
-                color: const Color(Tokens.colorUiPill),
-                borderRadius: BorderRadius.circular(Tokens.radiusButton),
-                child: ListTile(
-                  enabled: minigames.containsKey(id),
-                  title: Text(
-                    _name(context, id),
-                    style: TextStyle(
-                      color: Color(minigames.containsKey(id) ? Tokens.colorUiText : Tokens.colorUiTextFaint),
-                    ),
+            if (_npc case final npc?)
+              Row(
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.face, color: Color(Tokens.colorUiText)),
+                    onPressed: () => setState(() => _opponent = (_opponent + 1) % _opponents.length),
                   ),
-                  trailing: Text(
-                    minigames.containsKey(id)
-                        ? '${minigameCatalog[id]!.engine} · ${minigameCatalog[id]!.targetLengthS ~/ 60} min'
-                        : l.notYet,
+                  Text(
+                    _opponents[_opponent % _opponents.length].isEmpty
+                        ? l.npcNoOpponent
+                        : l.npcOpponent(npc.character(_opponents[_opponent % _opponents.length])!.name),
                     style: muted,
                   ),
-                  onTap: minigames[id] == null ? null : () => _open(id, minigames[id]!),
+                ],
+              ),
+            for (final id in MinigameId.values)
+              PadPrimary(
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: Tokens.spaceSm),
+                  child: Material(
+                    color: const Color(Tokens.colorUiPill),
+                    borderRadius: BorderRadius.circular(Tokens.radiusButton),
+                    child: ListTile(
+                      enabled: minigames.containsKey(id),
+                      title: Text(
+                        _name(context, id),
+                        style: TextStyle(
+                          color: Color(minigames.containsKey(id) ? Tokens.colorUiText : Tokens.colorUiTextFaint),
+                        ),
+                      ),
+                      trailing: Text(
+                        minigames.containsKey(id)
+                            ? '${minigameCatalog[id]!.engine} · ${minigameCatalog[id]!.targetLengthS ~/ 60} min'
+                            : l.notYet,
+                        style: muted,
+                      ),
+                      onTap: minigames[id] == null ? null : () => _open(id, minigames[id]!),
+                    ),
+                  ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

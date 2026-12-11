@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:mg_api/mg_api.dart' show artAssetRoot, loadArtIndex;
+import 'package:npc_dialogue/npc_dialogue.dart' show DialogueView;
 
 import 'appicon/app_icon.dart';
 import 'appicon/settings_screen.dart';
@@ -16,6 +17,7 @@ import 'game/camera_view.dart';
 import 'game/paint/car_sprites.dart';
 import 'game/perf_probe.dart' show autoBench;
 import 'gamepad/gamepad_service.dart';
+import 'gamepad/pad_overlay.dart';
 import 'l10n/app_localizations.dart';
 import 'phone/phone_controller.dart' show PhoneAppId;
 import 'phone/phone_sheet.dart' show registerPhoneApp;
@@ -38,6 +40,8 @@ Future<void> main() async {
   // connected at start is landscape before the first frame. The benchmark ignores the controller.
   gamepad.enabled = !autoBench;
   await gamepad.start();
+  // NPC dialogues take the controller like every overlay (specs/gamepad.md v2 "Překryvy ovladačem").
+  DialogueView.padWrap = padWrapClose;
   // Generated art (specs/art.md): what exists comes from index.json only; missing = placeholders.
   final art = await loadArtIndex(rootBundle);
   // Car sprites (specs/art.md v2 "Auta"): decoded lazily on first use, procedural until then.
