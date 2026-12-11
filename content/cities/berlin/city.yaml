@@ -1,0 +1,27 @@
+id: berlin
+name: Berlin
+origin: {lat: 52.5180, lon: 13.4000}   # Museum Island, middle of the area
+drive_side: right
+units: metric
+area: area.geojson           # M16: Tiergarten, Potsdamer Platz, Mitte, south Prenzlauer Berg, north Kreuzberg, Friedrichshain on the Spree (plans/M16_BERLIN.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+# Kollwitzplatz (park, minigame) lies 300 m inside residential Prenzlauer Berg: kept by name so the
+# car reaches it from Prenzlauer Allee.
+road_keep_names: [Wörther Straße, Kollwitzstraße, Knaackstraße]
+name_langs: [de]             # X6: German names (ä, ö, ü, ß render with the system fonts)
+style: style.yaml            # style L (Bauhaus and concrete), specs/style.md
+start: {lat: 52.51648, lon: 13.38300, heading_deg: 80, street: Unter den Linden}   # X2: eastbound (south) carriageway past Wilhelmstrasse (the stretch at the gate is access-only), towards Museum Island
+default_height_m: 20         # X4: Berlin eaves height (Traufhöhe ~22 m)
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes
+# buildings). The Spree valley is flat (30–50 m); only Prenzlauer Berg rises gently to the north.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+# The Landwehrkanal shares the upper Spree level (~32.3 m above sea level, the Unterschleuse in the
+# Tiergarten drops it to the lower Spree only at its west end); the bank estimate of the surface
+# model put it at 35.7 m, above the Köthener Brücke deck.
+water_level_m:
+  Landwehrkanal: 32.3

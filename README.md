@@ -16,22 +16,22 @@ Zadání: [Prompts/](Prompts/) (00–07), postup: [plans/PROGRESS.md](plans/PROG
 <!-- metro:status -->
 | | |
 |---|---|
-| Města s balíčkem | 7 |
+| Města s balíčkem | 12 |
 | Minihry v katalogu | 48 (web 48, Flutter 48) |
 | Auta | 58 |
-| Památky | 187 |
+| Památky | 312 |
 | Skity NPC | 150 |
 | Testy | 3343 / 3343 prochází (2026-12-10T20:50) |
-| Funkce (`parity.yaml`) | 135 v obou klientech, 0 jen web, 0 jen Flutter, 5 rozpracováno |
+| Funkce (`parity.yaml`) | 135 v obou klientech, 0 jen web, 0 jen Flutter, 10 rozpracováno |
 
-_Stav k 2026-12-10, generuje `metro progress`._
+_Stav k 2026-12-11, generuje `metro progress`._
 <!-- /metro:status -->
 
 ## Parametry URL (web)
 
 | Parametr | Co dělá |
 |---|---|
-| `?city=nyc` · `prague` · `tokyo` · `moscow` · `istanbul` · `hongkong` | start ve městě |
+| `?city=nyc` · `prague` · `tokyo` · `moscow` · `istanbul` · `hongkong` · `havana` · `paris` · `london` · `berlin` · `rome` | start ve městě |
 | `?spot=<id>` | start u místa z `content/cities/<id>/spots.yaml` |
 | `?gallery` | galerie miniher bez jízdy |
 | `?mg=<id>` | rovnou jedna minihra z `content/minigames/catalog.yaml` |
