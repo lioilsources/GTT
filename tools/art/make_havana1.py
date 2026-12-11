@@ -165,6 +165,27 @@ elif mode == "photos":
                 f"bleed illustration, calm and uncluttered. Style: {I}, {PAL}. {NOSIGN}"
                 + ("." if cars else f", {NOCAR}."),
                 NEG if cars else NEG + ", car, taxi, bus, vehicle")
+elif mode == "fix1":
+    # Review of b1 (2026-12-11): the same mint car in nearly every postcard, small flags on roofs and poles,
+    # readable names on facades. Re-render without cars, flags or signs (seeds 2121-2122, 2133-2134).
+    NOFLAG = ("no flags, no flagpoles, no banners, no pennants on roofs or towers, blank facades without any "
+              "names or plaques, no signboards")
+    NEGF = NEG + ", car, taxi, bus, vehicle, flag, flagpole, pennant, banner, plaque, name on the facade, frame, border"
+    for k in ("bellas_artes", "callejon_de_hamel", "capitolio", "el_morro", "escalinata", "parque_central",
+              "real_fuerza", "torreon_chorrera"):
+        for s in (2121, 2122):
+            job(f"postcards/havana/{k}_s{s}", 1088, 1360, s,
+                f"illustrated travel postcard of {P[k]} in Havana in warm late afternoon sun, vertical composition, "
+                f"full bleed illustration edge to edge, the landmark is the main subject, empty street. "
+                f"Style: {I}, {PAL}. {NOSIGN}, {NOCAR}, {NOFLAG}.", NEGF)
+    for k in ("photo_centro_balconies", "photo_city_from_cabana", "photo_classic_cars_prado"):
+        cars = k == "photo_classic_cars_prado"
+        for s in (2133, 2134):
+            job(f"photos/havana/{k}_s{s}", 1088, 1360, s,
+                f"illustrated scenic view of {PHOTO[k]} in Havana in warm late afternoon sun, vertical composition, "
+                f"full bleed illustration edge to edge, calm and uncluttered. Style: {I}, {PAL}. {NOSIGN}, {NOFLAG}"
+                + ("." if cars else f", {NOCAR}."),
+                (NEG if cars else NEG + ", car, taxi, bus, vehicle") + ", flag, flagpole, pennant, banner, plaque")
 elif mode == "souvenirs":
     for k, v in SOUV.items():
         for s in (2141, 2142):
