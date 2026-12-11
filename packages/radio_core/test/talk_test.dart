@@ -9,7 +9,7 @@ import 'package:rules_core/vector_test_support.dart';
 import 'package:shared_gen/shared_gen.dart';
 import 'package:test/test.dart';
 
-// specs/radiotalk.md v1.
+// specs/radiotalk.md v2.
 void main() {
   final tuning = Tuning.fromYaml(File('$repoRoot/content/tuning.yaml').readAsStringSync());
   final manifest = jsonDecode(File('$repoRoot/assets/radio/talk.json').readAsStringSync());
@@ -69,6 +69,18 @@ void main() {
     final (intro, joke) = s.song()!;
     expect(intro, startsWith('radio/ja/i'));
     expect(joke, startsWith('radio/ja/j'));
+  });
+
+  test('v2: jokes per city, not per language', () {
+    String folder(String city) => talkCity(manifest, city)!.jokes.first.split('/')[1];
+    for (final (a, b, lang) in [('havana', 'buenosaires', 'es'), ('london', 'nyc', 'en')]) {
+      expect([talkCity(manifest, a)?.lang, talkCity(manifest, b)?.lang], [lang, lang]);
+      expect(folder(a), isNot(folder(b)));
+    }
+    for (final c in ['havana', 'paris', 'london', 'berlin', 'rome', 'jakarta', 'buenosaires']) {
+      expect(folder(c), c);
+    }
+    expect(talkCity(manifest, 'tehran'), isNull); // no Persian TTS: plays without breaks
   });
 
   test('the synth counts songs on the tuned station', () {

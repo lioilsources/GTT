@@ -1,4 +1,4 @@
-// specs/radiotalk.md, version 1: which host break comes after a song (P0, module `radiotalk`).
+// specs/radiotalk.md, version 2: which host break comes after a song (P0, module `radiotalk`).
 // Bit-identical to web/src/radio/talk.ts.
 import 'package:rules_core/rules_core.dart';
 
@@ -41,7 +41,7 @@ class RadioTalkRules extends MgRules<RadioTalkState, RadioTalkAction, Map<String
   @override
   String get id => 'radiotalk';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
 
   int _jokes = 0, _intros = 0, _every = 0;
 
@@ -114,7 +114,7 @@ class RadioTalkRules extends MgRules<RadioTalkState, RadioTalkAction, Map<String
   Map<String, Object?> resultToJson(Map<String, Object?> r) => r;
 }
 
-/// Host breaks of one city: the clips of assets/radio/talk.json (`radio/<lang>/<id>.mp3`).
+/// Host breaks of one city: the clips of assets/radio/talk.json (`radio/<city>/<id>.mp3`; v1 clips in `radio/<lang>/`).
 class TalkCity {
   const TalkCity({required this.lang, required this.intros, required this.jokes});
   final String lang;
