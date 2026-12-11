@@ -132,6 +132,91 @@ describe('style A flat vector (specs/style.md v2)', () => {
     expect(cityFlag(st.risograph, 'rio', false)).toBe(false);
   });
 
+  it('havana (style I): own skin from color.city.havana; shadows and zebras on, risograph off', () => {
+    const p = cityPalette('havana');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('hongkong'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCityHavanaLand));
+    expect(p.water).toEqual(rgba(tokens.colorCityHavanaWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCityHavanaAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCityHavanaLandmark));
+    expect(p.facades).toEqual(tokens.colorCityHavanaFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCityHavanaRoof));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCityHavanaCastShadow));
+    expect(cityFlag(st.castShadow, 'havana', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'havana', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'havana', false)).toBe(false);
+  });
+
+  it('paris (style J): own skin from color.city.paris; shadows and zebras on, risograph off', () => {
+    const p = cityPalette('paris');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('hongkong'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCityParisLand));
+    expect(p.water).toEqual(rgba(tokens.colorCityParisWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCityParisAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCityParisLandmark));
+    expect(p.facades).toEqual(tokens.colorCityParisFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCityParisRoof));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCityParisCastShadow));
+    expect(cityFlag(st.castShadow, 'paris', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'paris', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'paris', false)).toBe(false);
+  });
+
+  it('london (style K): own skin from color.city.london; shadows and zebras on, risograph off', () => {
+    const p = cityPalette('london');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('hongkong'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCityLondonLand));
+    expect(p.water).toEqual(rgba(tokens.colorCityLondonWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCityLondonAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCityLondonLandmark));
+    expect(p.facades).toEqual(tokens.colorCityLondonFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCityLondonRoof));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCityLondonCastShadow));
+    expect(cityFlag(st.castShadow, 'london', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'london', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'london', false)).toBe(false);
+  });
+
+  it('berlin (style L): own skin from color.city.berlin; shadows and zebras on, risograph off', () => {
+    const p = cityPalette('berlin');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('hongkong'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCityBerlinLand));
+    expect(p.water).toEqual(rgba(tokens.colorCityBerlinWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCityBerlinAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCityBerlinLandmark));
+    expect(p.facades).toEqual(tokens.colorCityBerlinFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCityBerlinRoof));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCityBerlinCastShadow));
+    expect(cityFlag(st.castShadow, 'berlin', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'berlin', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'berlin', false)).toBe(false);
+  });
+
+  it('rome (style M): own skin from color.city.rome; shadows and zebras on, risograph off', () => {
+    const p = cityPalette('rome');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('hongkong'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCityRomeLand));
+    expect(p.water).toEqual(rgba(tokens.colorCityRomeWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCityRomeAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCityRomeLandmark));
+    expect(p.facades).toEqual(tokens.colorCityRomeFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCityRomeRoof));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCityRomeCastShadow));
+    expect(cityFlag(st.castShadow, 'rome', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'rome', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'rome', false)).toBe(false);
+  });
+
   it('hongkong (style H): own skin from color.city.hongkong (dark harbour water, vermilion landmarks, grey-green roofs); shadows and zebras on, risograph off', () => {
     const p = cityPalette('hongkong');
     expect(p).not.toBe(dayPalette);

@@ -504,7 +504,7 @@ describe.skipIf(cities.length === 0)('bridge railings keep the car on the deck',
 // Bank to bank over every bridge keeps the car on the deck; onto a deck only from its ramp (a
 // road under it passes through on layer 0); driving off the bank into water is a fall and a tow.
 
-const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
+const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
 const isGroundRoad = (e: RoadEdge): boolean => e.isGround && !e.bridge && !e.stairs;
 
 /** A shared world per city (chunks stay loaded); each run spawns the car anew. */
@@ -740,11 +740,18 @@ function underpasses(city: City, max: number): { e: RoadEdge; deck: RoadEdge; x:
   return out.filter((_, i) => i % step === 0).slice(0, max);
 }
 
+const NO_UNDERPASS = new Set(['paris', 'berlin']);
+
 describe.skipIf(ALL.length === 0)('L-S11: onto a deck only from its ramp; under it along the road', () => {
   for (const id of ALL) {
     it(`${id}: roads under bridges pass through on layer 0`, async () => {
       const city = await cityOf(id);
       const list = underpasses(city, 40);
+      // Paris and Berlin (M14, M16): every deck in the pack crosses water (Seine, Spree, canals), no road runs under one.
+      if (NO_UNDERPASS.has(id)) {
+        expect(list.length, `${id}: underpasses`).toBe(0);
+        return;
+      }
       expect(list.length, `${id}: underpasses`).toBeGreaterThan(0);
       const bad: string[] = [];
       for (const u of list) {
