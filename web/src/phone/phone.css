@@ -135,13 +135,15 @@
 }
 
 /* Feed */
-/* Feed: a vertical strip of pages (prev / current / next), moved by transforms only (specs/phone.md v5). */
+/* Feed: a vertical ring of pages (prev / current / next), moved by transforms only (specs/phone.md v10);
+   the pages are a gap apart, so the phone screen shows between two cards. */
 .feed {
   position: absolute;
   inset: 0;
   overflow: hidden;
   touch-action: none;
   user-select: none;
+  background: var(--color-phone-screen);
 }
 
 .feed-strip,
@@ -149,6 +151,10 @@
   position: absolute;
   inset: 0;
   will-change: transform;
+}
+
+.feed-page {
+  transform-origin: 50% 50%;
 }
 
 .feed-card {
@@ -162,8 +168,52 @@
   gap: var(--space-sm);
   padding: var(--space-lg);
   box-sizing: border-box;
+  overflow: hidden;
   background: linear-gradient(var(--color-phone-card-top), var(--color-phone-card));
   touch-action: none;
+}
+
+/* Wide card (landscape, v10): portrait column on the left (flex-basis inline), text on the right. */
+.feed-card.wide {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+/* The text block; shrinks below its content and its inner .feed-fit is scaled to fit (v10). */
+.feed-info {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.feed-card.wide .feed-info {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+}
+
+.feed-fit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  transform-origin: 50% 0;
+}
+
+.feed-card.wide .feed-fit {
+  transform-origin: 50% 50%;
+}
+
+/* The outgoing card darkens while it leaves (opacity set inline, v10). */
+.feed-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-phone-feed-dim);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .feed-host {
@@ -199,11 +249,20 @@
   box-shadow: inset -12px -8px 0 var(--color-phone-host-shade);
 }
 
-/* Generated host bust (specs/art.md): ≈ 45 % of the card, anchored at the bottom, bobs as the silhouette. */
+/* Generated host bust (specs/art.md): ≈ 45 % of the card, anchored at the bottom, bobs as the silhouette;
+   min-height (narrow) or flex-basis (wide) is set inline from tuning (v10). */
 .feed-host.art {
   flex: 0 1 45%;
   width: 100%;
   min-height: 0;
+  max-height: none;
+}
+
+.feed-card.wide .feed-host {
+  flex-grow: 0;
+  flex-shrink: 0;
+  width: auto;
+  height: 100%;
   max-height: none;
 }
 

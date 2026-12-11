@@ -268,8 +268,9 @@ describe('overlays with the controller', () => {
     expect(state.at).toBe(1);
     const cur = pad.focused!;
     expect(cur.classList.contains('feed-go')).toBe(true);
+    const want = state.deck[1]!.spot;
     pad.press('a');
-    expect(accepted).toEqual([state.deck[1]!.spot]);
+    expect(accepted).toEqual([want]);
     pad.press('b', 'b');
     expect(phone.isOpen).toBe(false);
   });
