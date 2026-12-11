@@ -260,7 +260,8 @@ flutter:
     - assets/shared/assets/garage/decals/
     - assets/shared/assets/garage/wheels/
     - assets/shared/assets/ui/
-    # Radio host breaks (specs/radiotalk.md): spoken clips per language and talk.json.
+    # Radio host breaks (specs/radiotalk.md v2): talk.json and the clips, one folder per city
+    # (the v1 cities keep their language folders); app/test/radio_folders_test.dart checks the list.
     - assets/shared/assets/radio/
     - assets/shared/assets/radio/cs/
     - assets/shared/assets/radio/en/
@@ -268,6 +269,13 @@ flutter:
     - assets/shared/assets/radio/ru/
     - assets/shared/assets/radio/tr/
     - assets/shared/assets/radio/pt/
+    - assets/shared/assets/radio/havana/
+    - assets/shared/assets/radio/paris/
+    - assets/shared/assets/radio/london/
+    - assets/shared/assets/radio/berlin/
+    - assets/shared/assets/radio/rome/
+    - assets/shared/assets/radio/jakarta/
+    - assets/shared/assets/radio/buenosaires/
     # App icon previews for the Settings picker (specs/appicon.md): the whole icons only.
     - assets/shared/assets/ui/app_icon/day.png
     - assets/shared/assets/ui/app_icon/night.png
