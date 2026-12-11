@@ -17,6 +17,7 @@ není uvedeno jinak. Reprodukce: `tools/art/` (prompty, seedy, parametry workflo
 | `npc/london/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2361–2366, jeden na postavu (`tools/art/make_npc_cities.py all london`, oprava `fix-cities8` (cedule taxíku u Raye)), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
 | `npc/berlin/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2461–2466, jeden na postavu (`tools/art/make_npc_cities.py all berlin`), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
 | `npc/rome/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2561–2566, jeden na postavu (`tools/art/make_npc_cities.py all rome`, oprava `fix-cities8` (rámeček u Julese)), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
+| `npc/buenosaires/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2861–2866 (`tools/art/make_npc_cities.py all buenosaires`, oprava `fix-cities8b`), alfa přes BiRefNet; bust Mayi oříznutý nad pasem (`_crop`), 256 barev; `<id>.png` = kopie `_neutral` |
 | `postcards/nyc/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | várka 1, seed 201 (carnegie_hall 203, federal_hall a met_museum 202), styl A, ořez 1080×1350, 256 barev |
 | `postcards/prague/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | várka 1, seed 201, styl C, ořez 1080×1350, 256 barev |
 | `postcards/nyc/{guggenheim,msg}.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | oprava 2, seed 214 (guggenheim) a 211 (msg), styl A, `tools/art/make_fix2.py` |
@@ -118,3 +119,10 @@ s omezující licencí (Illustrious-XL).
 | `postcards/havana/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8: várka s2111–2112 a oprava s2121–2122 (`tools/art/make_havana1.py postcards`, `fix1`: bez aut, vlajek a nápisů), výběr a ploché přebarvení zbylých vlajek a cedulek (`tools/art/havana_pick.json`, `tools/art/post_cities8.py`), ořez rámečku u El Morro a Real Fuerza, 1080×1350, 256 barev |
 | `photos/havana/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2131–2134 (`tools/art/make_havana1.py photos`, `fix1`), výběr a ploché přebarvení vlajek a cedulek, 1080×1350, 256 barev |
 | `souvenirs/souvenir_{almacenes,cigar_box,hamel}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | seedy 2141–2142 (`tools/art/make_havana1.py souvenirs`): dřevěný model klasického auta bez SPZ, vějíř s ibišky, maracas; alfa přes BiRefNet, ořez 512² |
+
+## Buenos Aires (styl P, tango a filete porteño)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/buenosaires/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8: várka s2811–2812 s dovětkem `tools/art/clean_jobs.py` a oprava s2821–2822 (`make_buenosaires1.py fix1`), výběr, ploché přebarvení nápisů, erbu, vlajek a kočárků, ořez nakreslených rámečků (`tools/art/buenosaires_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+| `photos/buenosaires/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2831–2834, výběr a ploché přebarvení, 1080×1350, 256 barev |

@@ -305,6 +305,20 @@ if mode == "fix-rio":  # rio-npc oprava (stejné seedy): bust Mayi s odhaleným 
     for j in out:
         print(json.dumps(j))
     sys.exit()
+if mode == "fix-cities8b":  # cities8-npc review of b4: Maya's bust in Buenos Aires with a bare midriff, Ray's
+    # bust with a taxi roof sign with letters. Same seeds.
+    d = NPC["buenosaires"]["maya"] + ", top tucked into high-waisted trousers, midriff covered"
+    job("npc/buenosaires/maya_bust", 768, 1280, SEED0["buenosaires"],
+        f"waist-up character card of {d}, {EXPR['happy']}, confident pose, centered, "
+        f"plain flat light grey background. {STYLE}. {NOTXT}.",
+        NEG + NEG_CITY.get("buenosaires", "") + ", crop top, bare midriff, navel")
+    job("npc/buenosaires/ray_bust", 768, 1280, SEED0["buenosaires"] + IDS.index("ray"),
+        f"waist-up character card of {NPC['buenosaires']['ray']}, {EXPR['happy']}, confident pose, centered, nothing "
+        f"else in the picture, plain flat light grey background edge to edge. {STYLE}. {NOTXT}.",
+        NEG + NEG_CITY.get("buenosaires", "") + ", taxi sign, roof sign, car")
+    for j in out:
+        print(json.dumps(j))
+    sys.exit()
 if mode == "fix-cities8":  # cities8-npc review: Ray's taxi roof sign with letters (Havana 3x, London annoyed),
     # Jules' bust in Rome drawn inside a card frame. Same seeds, nothing else in the picture.
     for city, nid, ex in (("havana", "ray", "happy"), ("havana", "ray", "neutral"), ("havana", "ray", "bust"),
