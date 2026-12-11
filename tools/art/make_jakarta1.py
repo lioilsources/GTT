@@ -49,7 +49,7 @@ P = {
  "fatahillah_square": "Fatahillah Square in Old Batavia, a wide open cobbled square with a small domed bronze "
                       "fountain pavilion in the middle, surrounded by white Dutch colonial buildings with "
                       "terracotta roofs and green shutters, rows of colorful old bicycles for rent and small adult "
-                      "strollers wearing wide straw hats",
+                      "walkers wearing wide straw hats",
  "jakarta_history_museum": "the old Batavia city hall, a long white two-storey Dutch colonial building with a "
                            "steep terracotta hipped roof, rows of tall green-shuttered windows, a central porch "
                            "and a small white octagonal cupola with a dome on top, a cobbled square in front",
@@ -181,7 +181,7 @@ elif mode == "fix1":
     # names on facades, prams in Fatahillah Square. Re-render without them (seeds 2721-2722, 2733-2734).
     CLEAN = ("full bleed illustration edge to edge with no border, no flags anywhere, no flagpoles, no bunting, no "
              "pennants, no red-and-white banners or streamers, blank facades without names or plaques, no shop "
-             "signs, plain blank shopfronts, no prams or strollers")
+             "signs, plain blank shopfronts, no prams or walkers")
     NEGF = (NEG + ", flag, national flag, flagpole, bunting, pennant, banner, streamer, red and white stripes "
             "hanging, plaque, name on the facade, signboard, lettering, frame, border, pram, stroller")
     for k in ("ceramics_museum_jakarta", "fatahillah_square", "istiqlal", "jakarta_cathedral", "jakarta_history_museum",
@@ -197,6 +197,27 @@ elif mode == "fix1":
             job(f"photos/jakarta/{k}_s{s}", 1088, 1360, s,
                 f"illustrated scenic view of {PHOTO[k]} in Jakarta in warm late afternoon sun, vertical composition, "
                 f"calm and uncluttered. Style: {O}, {PAL}. {CLEAN}. {NOSIGN}.", NEGF)
+elif mode == "fix2":
+    # fix1 named the unwanted things in the positive prompt and Qwen-Image drew them (frames, prams, more flags).
+    # fix2: a positive prompt that only describes what to draw; everything unwanted in the negative prompt only
+    # (seeds 2723-2724, 2735-2736).
+    NEGF = (NEG + ", flag, national flag, flagpole, bunting, pennant, banner, streamer, red and white stripes "
+            "hanging, plaque, name on the facade, signboard, shop sign, lettering, frame, border, margin, ornamental "
+            "frame, pram, stroller, baby carriage, car, motorbike, vehicle")
+    for k in ("ceramics_museum_jakarta", "fatahillah_square", "istiqlal", "jakarta_cathedral", "jakarta_history_museum",
+              "jakarta_kota_station", "kota_intan_bridge", "lapangan_banteng", "menara_syahbandar", "museum_bahari",
+              "national_gallery_jakarta", "national_museum_jakarta", "pasar_baru", "selamat_datang",
+              "taman_ismail_marzuki", "toko_merah"):
+        for s in (2723, 2724):
+            job(f"postcards/jakarta/{k}_s{s}", 1088, 1360, s,
+                f"illustrated travel postcard of {P[k]}, warm late afternoon sun, clear sky, vertical composition, "
+                f"full bleed illustration, the landmark is the main subject, a few small adult people walking. "
+                f"Style: {O}, {PAL}.", NEGF)
+    for k in ("photo_istiqlal_cathedral", "photo_kota_intan", "photo_pinisi_harbour", "photo_thamrin_skyline"):
+        for s in (2735, 2736):
+            job(f"photos/jakarta/{k}_s{s}", 1088, 1360, s,
+                f"illustrated scenic view of {PHOTO[k]}, warm late afternoon sun, clear sky, vertical composition, "
+                f"full bleed illustration, calm and uncluttered. Style: {O}, {PAL}.", NEGF)
 elif mode == "souvenirs":
     for k, v in SOUV.items():
         for s in (2741, 2742):

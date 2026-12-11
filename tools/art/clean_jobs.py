@@ -5,10 +5,11 @@ Tehran, Jakarta reviews, 2026-12-11), so the later cities got this clause up fro
   python3 clean_jobs.py IN.jsonl > OUT.jsonl"""
 import json, sys
 
-CLEAN = (" Full bleed illustration edge to edge with no border and no frame around the picture. No flags anywhere, "
-         "no flagpoles, no bunting, no pennants, no banners, blank facades without names or plaques, no shop signs.")
-NEG = (", flag, national flag, flagpole, bunting, pennant, banner, plaque, name on the facade, signboard, lettering, "
-       "frame, border, ornamental frame")
+# v2 (2026-12-11): Qwen-Image draws what the positive prompt names even when negated ("no prams, no border" brought
+# prams and frames to Jakarta), so the unwanted things go only into the negative prompt.
+CLEAN = " Full bleed illustration."
+NEG = (", flag, national flag, flagpole, bunting, pennant, banner, streamer, plaque, name on the facade, signboard, "
+       "shop sign, lettering, frame, border, margin, ornamental frame, pram, stroller, baby carriage")
 for line in open(sys.argv[1]):
     j = json.loads(line)
     if j["name"].startswith(("postcards/", "photos/")):

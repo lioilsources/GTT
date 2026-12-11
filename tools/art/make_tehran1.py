@@ -203,6 +203,59 @@ elif mode == "fix1":
             job(f"photos/tehran/{k}_s{s}", 1088, 1360, s,
                 f"illustrated scenic view of {PHOTO[k]} in Tehran in warm late afternoon sun, vertical composition, "
                 f"calm and uncluttered. Style: {N2}, {PAL}. {CLEAN}. {NOSIGN}, {NOCAR}.", NEGF)
+elif mode == "fix2":
+    # fix1 brought ornamental tile frames on nearly every card, script and flags stayed: the city name and the
+    # tile cue pull them in. fix2 drops "Tehran" and every tile/Persian word from the prompt (seeds 2623-2624).
+    import re as _re
+    def plain(v):
+        v = _re.sub(r"(?i)\b(tehran|persian|iranian|tile[sd]?|tilework|calligraph\w*|inscription\w*|arabesque\w*)\b", "", v)
+        return _re.sub(r"\s+", " ", v).strip(" ,")
+    S2 = ("flat vector illustration, mid-century travel poster, flat solid color fills, clean geometric shapes, "
+          "crisp edges, simple plain surfaces")
+    CLEAN = ("one single picture filling the whole canvas edge to edge, no border, no frame, no margin, no flags, "
+             "no flagpoles, no signs, no text, plain blank walls and shopfronts, empty clear sky")
+    NEGF = (NEG + ", car, vehicle, flag, flagpole, banner, frame, border, margin, ornamental frame, decorative border, "
+            "tile border, mosaic frame, inscription band, calligraphy, shop sign, signboard, lettering, persian script, "
+            "arabic script")
+    for k in ("azadi_tower", "bagh_e_melli_gate", "city_theater_tehran", "contemporary_art_museum", "daneshjoo_park",
+              "ferdowsi_square", "golestan_palace", "grand_bazaar_tehran", "laleh_park", "lalehzar_street",
+              "national_museum_iran", "sabzeh_meydan", "saint_sarkis", "shams_ol_emareh", "toopkhaneh_square",
+              "valiasr_street"):
+        for s in (2623, 2624):
+            job(f"postcards/tehran/{k}_s{s}", 1088, 1360, s,
+                f"{CLEAN}. A sunny illustration of {plain(P[k])}, warm late afternoon light, vertical composition. "
+                f"Style: {S2}, {plain(PAL)}.", NEGF)
+    for k in ("photo_golestan_tiles", "photo_tabiat_bridge"):
+        for s in (2635, 2636):
+            job(f"photos/tehran/{k}_s{s}", 1088, 1360, s,
+                f"{CLEAN}. A calm sunny view of {plain(PHOTO[k])}, vertical composition. Style: {S2}, {plain(PAL)}.", NEGF)
+elif mode == "fix3":
+    # fix2 lost the frames and the script, but naming "no flags, no border" in the positive prompt still drew
+    # flags: fix3 keeps fix2's plain descriptions and puts every unwanted thing only in the negative prompt
+    # (seeds 2625-2626, 2637-2638).
+    import re as _re
+    def plain(v):
+        v = _re.sub(r"(?i)\b(tehran|persian|iranian|tile[sd]?|tilework|calligraph\w*|inscription\w*|arabesque\w*)\b", "", v)
+        v = _re.sub(r"(?i),?\s*\bno [^,.]*", "", v)
+        return _re.sub(r"\s+", " ", v).strip(" ,")
+    S2 = ("flat vector illustration, mid-century travel poster, flat solid color fills, clean geometric shapes, "
+          "crisp edges, simple plain surfaces")
+    NEGF = (NEG + ", car, vehicle, flag, national flag, flagpole, pennant, banner, frame, border, margin, ornamental "
+            "frame, decorative border, tile border, inscription band, calligraphy, shop sign, signboard, lettering, "
+            "name on the facade, persian script, arabic script")
+    for k in ("azadi_tower", "bagh_e_melli_gate", "city_theater_tehran", "contemporary_art_museum", "daneshjoo_park",
+              "ferdowsi_square", "golestan_palace", "grand_bazaar_tehran", "laleh_park", "lalehzar_street",
+              "national_museum_iran", "sabzeh_meydan", "saint_sarkis", "shams_ol_emareh", "toopkhaneh_square",
+              "valiasr_street"):
+        for s in (2625, 2626):
+            job(f"postcards/tehran/{k}_s{s}", 1088, 1360, s,
+                f"A sunny full bleed illustration of {plain(P[k])}, warm late afternoon light, clear empty blue sky, "
+                f"vertical composition, a few small adult people walking. Style: {S2}, {plain(PAL)}.", NEGF)
+    for k in ("photo_golestan_tiles", "photo_tabiat_bridge"):
+        for s in (2637, 2638):
+            job(f"photos/tehran/{k}_s{s}", 1088, 1360, s,
+                f"A calm sunny full bleed view of {plain(PHOTO[k])}, clear empty blue sky, vertical composition. "
+                f"Style: {S2}, {plain(PAL)}.", NEGF)
 elif mode == "souvenirs":
     for k, v in SOUV.items():
         for s in (2641, 2642):

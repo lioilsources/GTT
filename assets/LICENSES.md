@@ -18,6 +18,7 @@ není uvedeno jinak. Reprodukce: `tools/art/` (prompty, seedy, parametry workflo
 | `npc/berlin/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2461–2466, jeden na postavu (`tools/art/make_npc_cities.py all berlin`), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
 | `npc/rome/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2561–2566, jeden na postavu (`tools/art/make_npc_cities.py all rome`, oprava `fix-cities8` (rámeček u Julese)), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
 | `npc/buenosaires/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2861–2866 (`tools/art/make_npc_cities.py all buenosaires`, oprava `fix-cities8b`), alfa přes BiRefNet; bust Mayi oříznutý nad pasem (`_crop`), 256 barev; `<id>.png` = kopie `_neutral` |
+| `npc/jakarta/*.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general | Apache 2.0 / MIT | vlastní dílo projektu GTT | dávka cities8 (L40S), 11. 12. 2026, seedy 2761–2766 (`tools/art/make_npc_cities.py all jakarta`), alfa přes BiRefNet, 256 barev; `<id>.png` = kopie `_neutral` |
 | `postcards/nyc/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | várka 1, seed 201 (carnegie_hall 203, federal_hall a met_museum 202), styl A, ořez 1080×1350, 256 barev |
 | `postcards/prague/*.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | várka 1, seed 201, styl C, ořez 1080×1350, 256 barev |
 | `postcards/nyc/{guggenheim,msg}.png` | Qwen-Image (fp8), ComfyUI | Apache 2.0 | vlastní dílo projektu GTT | oprava 2, seed 214 (guggenheim) a 211 (msg), styl A, `tools/art/make_fix2.py` |
@@ -126,3 +127,10 @@ s omezující licencí (Illustrious-XL).
 |---|---|---|---|---|
 | `postcards/buenosaires/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8: várka s2811–2812 s dovětkem `tools/art/clean_jobs.py` a oprava s2821–2822 (`make_buenosaires1.py fix1`), výběr, ploché přebarvení nápisů, erbu, vlajek a kočárků, ořez nakreslených rámečků (`tools/art/buenosaires_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
 | `photos/buenosaires/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2831–2834, výběr a ploché přebarvení, 1080×1350, 256 barev |
+
+## Jakarta (styl O, batik a tropická zeleň)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/jakarta/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8: várka s2711–2712, opravy s2721–2722 a s2723–2724 (`make_jakarta1.py fix1`, `fix2`: zákazy jen v negativním promptu, jinak je Qwen-Image kreslí), výběr a ploché přebarvení nápisu na muzeu (`tools/art/jakarta_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+| `photos/jakarta/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2731–2736, výběr a ploché přebarvení praporu a cedulí, 1080×1350, 256 barev |
