@@ -551,7 +551,8 @@ items:
   # ---------- M18 – Teherán (plans/M18_TEHERAN.md)
   - {id: M18-S1, milestone: M18, name: "balíček Teherán: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-11T04:40, done: 2026-12-11T05:30,
      evidence: "PR shared/cities-3 (obsah, paleta stylu N, plán); balíček pack-tehran-1b73e4a28198, citypack validate tehran projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1 a volby v plánu"}
-  - {id: M18-S2, milestone: M18, name: "Teherán v klientech: registrace, balíček, paleta stylu N (F-185)", size: M, status: todo}
+  - {id: M18-S2, milestone: M18, name: "Teherán v klientech: registrace, balíček, paleta stylu N (F-185)", size: M, status: "čeká na Ol1na", started: 2026-12-11T05:40, done: 2026-12-11T06:50,
+     evidence: "PR #632 (CityId, bundle_cities, paleta), #633 (F: balíček, paleta), #634 (W: testy palety, balíčku a mostů; testy mostů uvolňují balíčky mezi městy); parita done v obou klientech; na Ol1novi: pohled na telefonu"}
   - {id: M18-S3, milestone: M18, name: "grafika Teherán: style check N, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: wip, started: 2026-12-11T05:10}
   - {id: M18-S4, milestone: M18, name: "místní vozidla (Teherán)", size: M, status: todo}
   - {id: M18-S5, milestone: M18, name: "místní minihry (Teherán), výběr potvrdí Ol1n", size: L, status: todo}
@@ -566,7 +567,8 @@ items:
   # ---------- M19 – Jakarta (plans/M19_JAKARTA.md)
   - {id: M19-S1, milestone: M19, name: "balíček Jakarta: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-11T04:40, done: 2026-12-11T05:30,
      evidence: "PR shared/cities-3 (obsah, paleta stylu O, plán); balíček pack-jakarta-d7508a646d54, citypack validate jakarta projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1 a volby v plánu"}
-  - {id: M19-S2, milestone: M19, name: "Jakarta v klientech: registrace, balíček, paleta stylu O (F-186)", size: M, status: todo}
+  - {id: M19-S2, milestone: M19, name: "Jakarta v klientech: registrace, balíček, paleta stylu O (F-186)", size: M, status: "čeká na Ol1na", started: 2026-12-11T05:40, done: 2026-12-11T06:50,
+     evidence: "PR #632 (CityId, bundle_cities, paleta), #633 (F: balíček, paleta), #634 (W: testy palety, balíčku a mostů; testy mostů uvolňují balíčky mezi městy); parita done v obou klientech; na Ol1novi: pohled na telefonu"}
   - {id: M19-S3, milestone: M19, name: "grafika Jakarta: style check O, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: wip, started: 2026-12-11T05:10}
   - {id: M19-S4, milestone: M19, name: "místní vozidla (Jakarta)", size: M, status: todo}
   - {id: M19-S5, milestone: M19, name: "místní minihry (Jakarta), výběr potvrdí Ol1n", size: L, status: todo}
@@ -581,7 +583,8 @@ items:
   # ---------- M20 – Buenos Aires (plans/M20_BUENOS_AIRES.md)
   - {id: M20-S1, milestone: M20, name: "balíček Buenos Aires: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-11T04:40, done: 2026-12-11T05:30,
      evidence: "PR shared/cities-3 (obsah, paleta stylu P, plán); balíček pack-buenosaires-58b53dc231ed, citypack validate buenosaires projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1 a volby v plánu"}
-  - {id: M20-S2, milestone: M20, name: "Buenos Aires v klientech: registrace, balíček, paleta stylu P (F-187)", size: M, status: todo}
+  - {id: M20-S2, milestone: M20, name: "Buenos Aires v klientech: registrace, balíček, paleta stylu P (F-187)", size: M, status: "čeká na Ol1na", started: 2026-12-11T05:40, done: 2026-12-11T06:50,
+     evidence: "PR #632 (CityId, bundle_cities, paleta), #633 (F: balíček, paleta), #634 (W: testy palety, balíčku a mostů; testy mostů uvolňují balíčky mezi městy); parita done v obou klientech; na Ol1novi: pohled na telefonu"}
   - {id: M20-S3, milestone: M20, name: "grafika Buenos Aires: style check P, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: wip, started: 2026-12-11T05:10}
   - {id: M20-S4, milestone: M20, name: "místní vozidla (Buenos Aires)", size: M, status: todo}
   - {id: M20-S5, milestone: M20, name: "místní minihry (Buenos Aires), výběr potvrdí Ol1n", size: L, status: todo}

@@ -78,8 +78,8 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | shared/cities-3 | čeká na Ol1na (balíček v packs.lock, validate projde) |
-| 2 klienti | – | čeká |
+| 1 balíček | #632 | čeká na Ol1na (balíček v packs.lock, validate projde) |
+| 2 klienti | #632 #633 #634 | čeká na Ol1na (parita done ve W i F) |
 | 3 styl P | – | paleta připravená (fragment), čeká na bod 2 |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
@@ -87,3 +87,9 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
+
+## Známé (otevřené po bodech 1–2)
+
+- **Podjezd v Retiru:** hrana 10981 pod nepojmenovanou mostovkou 10982, řidič testu potřebuje
+  záchranu (`web/test/bridges.test.ts`, `KNOWN_UNDER`).
+- **Trajekty do Colonie:** `ferries.pb` nese jména dopravců z Overture; klienti je nezobrazují.
