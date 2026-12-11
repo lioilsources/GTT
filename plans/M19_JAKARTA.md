@@ -75,8 +75,8 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | shared/cities-3 | čeká na Ol1na (balíček v packs.lock, validate projde) |
-| 2 klienti | – | čeká |
+| 1 balíček | #632 | čeká na Ol1na (balíček v packs.lock, validate projde) |
+| 2 klienti | #632 #633 #634 | čeká na Ol1na (parita done ve W i F) |
 | 3 styl O | – | paleta připravená (fragment), čeká na bod 2 |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
@@ -84,3 +84,13 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
+
+## Známé (otevřené po bodech 1–2)
+
+- **Mosty v Kota a Pekojan:** tři krátké mosty přes kanály (Jalan Pangeran Tubagus Angke #16100,
+  Jalan Pekapuran VIII #16763, most #19528) mají v Overture schod mezi mostovkou a nábřežní
+  silnicí; řidič testu z opěry spadne. `web/test/bridges.test.ts` je vede jako `KNOWN`.
+- **Podjezd pod estakádami Satrio a Hamka:** hrana 3786 vede těsně vedle pilířů nájezdů, řidič testu
+  potřebuje záchranu (`KNOWN_UNDER`).
+- **Jakartský záliv:** mořský polygon Overture padá ve filtru tunelů v `nature.go` (NULL
+  `source_tags`); oblast je oříznutá k pobřeží (`docs/citypack.md`).
