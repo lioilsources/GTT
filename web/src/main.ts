@@ -4,6 +4,7 @@ import { WebGPUEngine } from '@babylonjs/core/Engines/webgpuEngine';
 
 import { ASSET_BASE_URL } from './config';
 import { Autopilot, benchResult } from './drive/autopilot';
+import { RamBench } from './drive/ramBench';
 import { assignParams, demoParams, isDemo, ogMoment } from './demo/demo';
 import { DemoPilot } from './demo/demoPilot';
 import { resolveRoute, routeFile } from './drive/route';
@@ -278,7 +279,8 @@ async function main(): Promise<void> {
     })
     : null;
   const routePath = benchRoute ? resolveRoute(city.graph, benchRoute) : null;
-  const pilot = routePath && params.has('bench') ? new Autopilot(routePath, tuning) : null;
+  // ?bench=ram (bench v4): the tank scene on the same route.
+  const pilot = routePath && params.has('bench') ? (params.get('bench') === 'ram' ? new RamBench(routePath, tuning) : new Autopilot(routePath, tuning)) : null;
   // Demo shot: its own route and pilot, the tram and the queue ahead (specs/bench.md v3).
   const demoRoute = demoMode
     ? await json<BenchRoute>(`content/bench/${tuning.demo.route}.json`).then((r) => resolveRoute(city.graph, r))
@@ -820,6 +822,8 @@ async function main(): Promise<void> {
         pedCars.length = 0;
         pedCars.push(carPose(c));
         coop.pedCars(pedCars);
+        // Cars the tank flung (specs/pedestrians.md v3).
+        drive.ram.pedCars(pedCars, drive.traffic);
         peds.update(pedsDt, pedCars, view.rig.visibleRadius(size.w, size.h, tuning), night);
         pedsDt = 0;
       }
@@ -926,11 +930,15 @@ async function main(): Promise<void> {
   }
 
   // ---------- benchmark (specs/bench.md)
-  const bench = { start: 0, times: [] as number[], done: false };
+  const bench = { start: 0, times: [] as number[], done: false, flyingMax: 0 };
   function benchFrame(now: number, dt: number): void {
     if (!pilot || bench.done) return;
     if (bench.start === 0) bench.start = now;
-    if (now - bench.start >= tuning.bench.warmupS * 1000) bench.times.push(dt * 1000);
+    if (pilot instanceof RamBench) {
+      // The tank scene measures from the first launch (specs/bench.md v4).
+      if (pilot.measuring) bench.times.push(dt * 1000);
+      bench.flyingMax = Math.max(bench.flyingMax, drive.ram.flying);
+    } else if (now - bench.start >= tuning.bench.warmupS * 1000) bench.times.push(dt * 1000);
     if (!pilot.finished) {
       noticeEl.hidden = false;
       noticeEl.textContent = t('benchRunning', { percent: Math.floor((100 * pilot.s) / pilot.route.length) });
@@ -938,8 +946,9 @@ async function main(): Promise<void> {
     }
     bench.done = true;
     const mem = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
+    if (pilot instanceof RamBench) console.info('[metro bench ram]', JSON.stringify({ flying_max: bench.flyingMax, placed: pilot.placed, max_frame_ms: Math.max(...bench.times) }));
     showBench(benchResult({
-      route: benchRoute!.id,
+      route: pilot instanceof RamBench ? 'ram' : benchRoute!.id,
       device: navigator.userAgent,
       renderer: engine.isWebGPU ? 'WebGPU' : 'WebGL2',
       durationS: (now - bench.start) / 1000,

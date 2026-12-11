@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana walking fast along Calle 23 in Vedado in the morning heat, phone in hand, looking for the one shady side of the street.
+id: dana_street_hav1
+character: dana
+context: street
+city: havana
+beats:
+  - npc:
+      en: "Morning. I'm walking on the shady side of the street. It's half a metre wide. I've optimised my route around it."
+      cs: "Dobré ráno. Jdu po stinné straně ulice. Je široká půl metru. Optimalizovala jsem podle ní celou trasu."
+    replies:
+      flirt:
+        en: "Mind if I share your half metre?"
+        cs: "Nevadí, když se o tvůj půlmetr podělím?"
+      joke:
+        en: "Shade is the real currency here."
+        cs: "Stín je tady skutečná měna."
+      dry:
+        en: "Smart. The sun's already strong."
+        cs: "Chytré. Slunce už je silné."
+    reactions:
+      flirt:
+        en: "Twenty centimetres. That's my offer."
+        cs: "Dvacet centimetrů. To je moje nabídka."
+      joke:
+        en: "And I'm rich until about ten o'clock."
+        cs: "A já jsem bohatá zhruba do desíti."
+      dry:
+        en: "Strong and rising. I have the forecast open."
+        cs: "Silné a sílí. Mám otevřenou předpověď."
+  - npc:
+      en: "Thirty-one degrees at eight in the morning. My blazer is linen, my patience is cotton. Both are thin."
+      cs: "Třicet jedna stupňů v osm ráno. Sako mám lněné, trpělivost bavlněnou. Obojí je tenké."
+    replies:
+      flirt:
+        en: "The blazer looks good. The patience I'll test carefully."
+        cs: "Sako vypadá dobře. Trpělivost budu zkoušet opatrně."
+      joke:
+        en: "Take the blazer off. Declare casual Friday."
+        cs: "Sundej sako. Vyhlas pátek bez kravaty."
+      dry:
+        en: "Want my water? I haven't opened it."
+        cs: "Chceš mou vodu? Ještě jsem ji neotevřel."
+    reactions:
+      flirt:
+        en: "Carefully is the right word. Thank you."
+        cs: "Opatrně je správné slovo. Děkuju."
+      joke:
+        en: "It's Tuesday. Nice try."
+        cs: "Je úterý. Pěkný pokus."
+      dry:
+        en: "That's kind. I have one. But thank you."
+        cs: "To je milé. Mám svou. Ale děkuju."
+  - npc:
+      en: "The signal keeps dropping. I've sent the same email three times. Somewhere a client gets three of me."
+      cs: "Signál pořád vypadává. Poslala jsem stejný e-mail třikrát. Někde klient dostane tři mě."
+    replies:
+      flirt:
+        en: "Lucky client."
+        cs: "Šťastný klient."
+      joke:
+        en: "Three of you. That's a full board meeting."
+        cs: "Tři ty. To je celá správní rada."
+      dry:
+        en: "It's better up by the hotel. Try there."
+        cs: "Nahoře u hotelu je to lepší. Zkus to tam."
+    reactions:
+      flirt:
+        en: "He won't feel lucky. He'll feel managed."
+        cs: "Šťastný si připadat nebude. Bude si připadat řízený."
+      joke:
+        en: "And all three of us want an answer by noon."
+        cs: "A všechny tři chceme odpověď do poledne."
+      dry:
+        en: "Good tip. I'll try at the corner."
+        cs: "Dobrý tip. Zkusím to na rohu."
+  - npc:
+      en: "A classic car just passed. Pink, enormous, slower than me. I'm overtaking a 1950s car on foot. Put that in my review."
+      cs: "Zrovna projelo klasické auto. Růžové, obrovské, pomalejší než já. Předbíhám pěšky auto z padesátých let. Dejte mi to do hodnocení."
+    replies:
+      flirt:
+        en: "You'd overtake anyone."
+        cs: "Ty bys předběhla kohokoli."
+      joke:
+        en: "It's not slow. It's cruising."
+        cs: "Není pomalé. Ono se kochá."
+      dry:
+        en: "The traffic is always slow here at eight."
+        cs: "V osm je tu doprava vždycky pomalá."
+    reactions:
+      flirt:
+        en: "Not anyone. But most people. Before ten."
+        cs: "Ne kohokoli. Ale většinu lidí. Do desíti."
+      joke:
+        en: "Cruising. I've never done that. Not once."
+        cs: "Kochat se. To jsem nikdy nedělala. Ani jednou."
+      dry:
+        en: "Always. That's why I walk."
+        cs: "Vždycky. Proto chodím pěšky."
+  - npc:
+      en: "My building. Air conditioning in three, two... Have a good day. Walk on the shady side. Bye."
+      cs: "Moje budova. Klimatizace za tři, dva... Hezký den. Choď po stinné straně. Ahoj."
+    replies:
+      flirt:
+        en: "Save me some of that air conditioning."
+        cs: "Schovej mi trochu té klimatizace."
+      joke:
+        en: "I'll follow your optimised route."
+        cs: "Půjdu po tvé optimalizované trase."
+      dry:
+        en: "Will do. Good meeting."
+        cs: "Budu. Ať se porada vydaří."
+    reactions:
+      flirt:
+        en: "It's not transferable. Find your own building. Bye."
+        cs: "Není přenosná. Najdi si vlastní budovu. Ahoj."
+      joke:
+        en: "It's patented. Mostly. Bye."
+        cs: "Je patentovaná. Skoro. Ahoj."
+      dry:
+        en: "It's at nine. It will. Bye."
+        cs: "Je v devět. Vydaří se. Ahoj."

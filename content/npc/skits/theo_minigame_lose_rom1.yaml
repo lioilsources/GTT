@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo right after beating the player at dice at an outdoor table of a cafe on Campo de' Fiori, then celebrating with pizza al taglio from the bakery on the square.
+id: theo_minigame_lose_rom1
+character: theo
+context: minigame_lose
+city: rome
+beats:
+  - npc:
+      en: "Ten thousand. Exactly. I didn't even look excited. That's important. Winning loudly is very mainstream."
+      cs: "Deset tisíc. Přesně. Ani jsem nevypadal nadšeně. To je důležité. Vyhrávat nahlas je hrozně mainstream."
+    replies:
+      flirt:
+        en: "You look a little excited. Just at the corners of your mouth."
+        cs: "Trochu nadšeně vypadáš. V koutcích úst."
+      joke:
+        en: "The dice were vintage. They liked you."
+        cs: "Ty kostky byly vintage. Měly tě rády."
+      dry:
+        en: "Good game. You got lucky with the fives."
+        cs: "Dobrá hra. S pětkami jsi měl štěstí."
+    reactions:
+      flirt:
+        en: "The corners of my mouth are off the record."
+        cs: "Koutky mých úst jsou mimo záznam."
+      joke:
+        en: "Vintage dice prefer vintage souls. It makes sense."
+        cs: "Vintage kostky mají rády vintage duše. Dává to smysl."
+      dry:
+        en: "Lucky is a strong word. I'd say I was spiritually aligned with the fives."
+        cs: "Štěstí je silné slovo. Řekl bych, že jsem byl s pětkami duchovně v souladu."
+  - npc:
+      en: "This square is a market in the morning. Flowers, vegetables, men shouting prices. In the evening, tables and dice. Same cobbles. Different noise."
+      cs: "Na tomhle náměstí je ráno trh. Květiny, zelenina, chlapi vykřikují ceny. Večer stoly a kostky. Stejné kostky v dlažbě. Jiný hluk."
+    replies:
+      flirt:
+        en: "I'd come back in the morning. If you're here."
+        cs: "Ráno se vrátím. Když tu budeš."
+      joke:
+        en: "Two kinds of dice. Square ones and cobble ones."
+        cs: "Dva druhy kostek. Hrací a dlažební."
+      dry:
+        en: "It's a nice square. Lively."
+        cs: "Je to hezké náměstí. Živé."
+    reactions:
+      flirt:
+        en: "I'm here at eight. Buying zucchini flowers. That's not a metaphor."
+        cs: "Jsem tu v osm. Kupuju cuketové květy. To není metafora."
+      joke:
+        en: "That's the best thing anyone's said tonight. I'm annoyed I didn't say it."
+        cs: "To je nejlepší věc, co tu dnes kdo řekl. Štve mě, že jsem to neřekl já."
+      dry:
+        en: "Lively is the polite word. Loud is the honest one."
+        cs: "Živé je to zdvořilé slovo. Hlučné to upřímné."
+  - npc:
+      en: "Winner's tradition: pizza al taglio from the bakery on the corner. Pizza rossa. Just tomato and oil. No cheese. Very purist. Very me."
+      cs: "Tradice vítěze: pizza al taglio z pekárny na rohu. Pizza rossa. Jen rajčata a olej. Žádný sýr. Velmi puristické. Velmi já."
+    replies:
+      flirt:
+        en: "Share it with the loser?"
+        cs: "Podělíš se s tím, kdo prohrál?"
+      joke:
+        en: "No cheese. You really are a hipster."
+        cs: "Bez sýra. Ty jsi fakt hipster."
+      dry:
+        en: "Good choice. I'll get one too."
+        cs: "Dobrá volba. Dám si taky."
+    reactions:
+      flirt:
+        en: "With the loser, yes. You're my favourite loser tonight. That's a compliment."
+        cs: "S poraženým ano. Jsi dnes můj nejoblíbenější poražený. To je kompliment."
+      joke:
+        en: "The tomato is from Lazio. I asked. Of course I asked."
+        cs: "Rajčata jsou z Lazia. Ptal jsem se. Samozřejmě, že jsem se ptal."
+      dry:
+        en: "Get the edge piece. Crispier. I've done the research."
+        cs: "Vezmi si kousek z okraje. Je křupavější. Mám to prozkoumané."
+  - npc:
+      en: "There's a dark hooded statue in the middle of the square. Everyone meets under it. 'Meet you at the statue.' Even I say it. Very not underground."
+      cs: "Uprostřed náměstí stojí tmavá socha v kápi. Všichni se pod ní scházejí. „Sejdeme se u sochy.“ Říkám to i já. Vůbec ne underground."
+    replies:
+      flirt:
+        en: "Meet me at the statue tomorrow, then."
+        cs: "Tak se sejdeme u sochy zítra."
+      joke:
+        en: "Meet me at the third cobble from the left. Underground."
+        cs: "Sejdeme se u třetí kostky zleva. Underground."
+      dry:
+        en: "It's a useful landmark."
+        cs: "Je to užitečný orientační bod."
+    reactions:
+      flirt:
+        en: "Tomorrow at eight. After the zucchini flowers. Don't be late, the statue judges."
+        cs: "Zítra v osm. Po cuketových květech. Nepřijď pozdě, socha soudí."
+      joke:
+        en: "Which left? It's a square. I respect the confusion."
+        cs: "Kterou zleva? Je to náměstí. Respektuju ten zmatek."
+      dry:
+        en: "Useful, yes. Also very good at standing still. Like my queue on Mondays."
+        cs: "Užitečný, ano. A velmi dobře stojí na místě. Jako fronta u mě v pondělí."
+  - npc:
+      en: "Okay. Rematch next week. I'll bring my own dice. Hand-carved. Slightly uneven. That's the charm. Ciao."
+      cs: "Dobře. Odveta příští týden. Přinesu vlastní kostky. Ručně vyřezávané. Trochu nepravidelné. V tom je to kouzlo. Ciao."
+    replies:
+      flirt:
+        en: "I'll come just to see your dice. And you."
+        cs: "Přijdu jen kvůli tvým kostkám. A kvůli tobě."
+      joke:
+        en: "Uneven dice. So you can still win."
+        cs: "Nepravidelné kostky. Abys pořád mohl vyhrávat."
+      dry:
+        en: "Deal. Next week."
+        cs: "Platí. Příští týden."
+    reactions:
+      flirt:
+        en: "The dice are the main attraction. I'm the supporting act. Ciao."
+        cs: "Kostky jsou hlavní atrakce. Já jsem předskokan. Ciao."
+      joke:
+        en: "Accusation noted. Denied. Ciao."
+        cs: "Obvinění zaznamenáno. Zamítnuto. Ciao."
+      dry:
+        en: "Next week. Same table. Ciao."
+        cs: "Příští týden. Stejný stůl. Ciao."

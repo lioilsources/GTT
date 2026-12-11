@@ -248,7 +248,13 @@ describe.skipIf(!existsSync(pack))('police in the NYC pack', () => {
       p.update(1 / 60);
     }
     expect(busted).toBe(0);
-    // The card is gone; the player lets the auto-throttle drive for 15 s.
+    // The card is gone; the player lets the auto-throttle drive for 15 s. With the tank
+    // (specs/ram.md) the player plows through a patrol in the way at full pace, and that hit is a
+    // crash offence that raises the wanted level again (plan 09 K7); only then may it be above 0.
+    let policeHits = 0;
+    tr.onHit((c) => {
+      if (c.police) policeHits++;
+    });
     const bx = d.car.x, by = d.car.y;
     let far = 0;
     for (let i = 0; i < 15 * 60; i++) {
@@ -257,7 +263,7 @@ describe.skipIf(!existsSync(pack))('police in the NYC pack', () => {
       p.update(1 / 60);
       far = Math.max(far, Math.hypot(d.car.x - bx, d.car.y - by));
     }
-    expect(p.wantedLevel).toBe(0);
+    if (policeHits === 0) expect(p.wantedLevel).toBe(0);
     expect(far).toBeGreaterThan(30);
   }, 60000);
 

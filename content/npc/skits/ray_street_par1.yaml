@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray at the taxi rank by Saint-Lazare station in the morning drizzle, eating a ham and butter sandwich and waiting for the next fare.
+id: ray_street_par1
+character: ray
+context: street
+city: paris
+beats:
+  - npc:
+      en: "Morning. You're looking for a taxi? Wait. Let me finish my sandwich. Ham, butter, bread. Thirty years, same breakfast."
+      cs: "Dobré ráno. Hledáš taxík? Počkej. Nech mě dojíst sendvič. Šunka, máslo, chleba. Třicet let, stejná snídaně."
+    replies:
+      flirt:
+        en: "Take your time. I like the company."
+        cs: "Nespěchej. Společnost se mi líbí."
+      joke:
+        en: "Same sandwich for thirty years? Must be stale."
+        cs: "Stejný sendvič třicet let? To už musí být tvrdý."
+      dry:
+        en: "No hurry. I can wait."
+        cs: "Nespěchám. Počkám."
+    reactions:
+      flirt:
+        en: "Company at a taxi rank. That's new. Usually people want the car."
+        cs: "Společnost na stanovišti taxíků. To je novinka. Lidi většinou chtějí auto."
+      joke:
+        en: "Ha! New one every day. Same recipe. Like me."
+        cs: "Cha! Každý den nový. Stejný recept. Jako já."
+      dry:
+        en: "Patience. Rare at Saint-Lazare. I like you already."
+        cs: "Trpělivost. U Saint-Lazare vzácnost. Už teď tě mám rád."
+  - npc:
+      en: "I have a theory for every bridge in this city. Pont Neuf: the oldest one is called new. That's life. Nothing stays new, only the name."
+      cs: "Na každý most v tomhle městě mám teorii. Pont Neuf: nejstarší se jmenuje nový. Takový je život. Nic nezůstane nové, jen jméno."
+    replies:
+      flirt:
+        en: "You sound like a poet, Ray."
+        cs: "Mluvíš jako básník, Rayi."
+      joke:
+        en: "What's the theory for the Alexandre III?"
+        cs: "A jaká je teorie na most Alexandra III.?"
+      dry:
+        en: "That's a nice way to see it."
+        cs: "To je hezký pohled."
+    reactions:
+      flirt:
+        en: "A poet with a meter running. Very expensive poetry."
+        cs: "Básník s běžícím taxametrem. Hodně drahá poezie."
+      joke:
+        en: "Too much gold. Like a wedding. Everyone is happy, nobody can afford it."
+        cs: "Moc zlata. Jako svatba. Všichni jsou šťastní, nikdo si to nemůže dovolit."
+      dry:
+        en: "Thank you. I have time to think. Mostly at red lights."
+        cs: "Díky. Mám čas přemýšlet. Hlavně na červenou."
+  - npc:
+      en: "The worst place to drive? The Étoile. Twelve avenues, one roundabout, no lanes. You don't drive there. You negotiate."
+      cs: "Nejhorší místo na řízení? Étoile. Dvanáct tříd, jeden kruhový objezd, žádné pruhy. Tam se neřídí. Tam se vyjednává."
+    replies:
+      flirt:
+        en: "I'd let you negotiate for me."
+        cs: "Klidně vyjednávej za mě."
+      joke:
+        en: "Can I bring a lawyer?"
+        cs: "Smím si vzít advokáta?"
+      dry:
+        en: "I've heard it's dangerous."
+        cs: "Prý je to nebezpečné."
+    reactions:
+      flirt:
+        en: "Good. I always win. Mostly."
+        cs: "Dobře. Vždycky vyhraju. Většinou."
+      joke:
+        en: "Ha! The lawyers drive there too. They lose."
+        cs: "Cha! Advokáti tam jezdí taky. Prohrávají."
+      dry:
+        en: "Not dangerous. Slow. Everyone is too scared to be fast."
+        cs: "Ne nebezpečné. Pomalé. Všichni se moc bojí jet rychle."
+  - npc:
+      en: "Rain again. Good for business. In the rain, everybody in Paris suddenly remembers taxis exist. In the sun, nobody loves me."
+      cs: "Zase prší. Dobré pro kšeft. Když prší, celá Paříž si najednou vzpomene, že existují taxíky. Za sluníčka mě nikdo nemiluje."
+    replies:
+      flirt:
+        en: "I'd love you in the sun too."
+        cs: "U mě máš místo i za sluníčka."
+      joke:
+        en: "You need a sad sign. Will drive for sunshine."
+        cs: "Potřebuješ smutnou cedulku. Vozím i za slunce."
+      dry:
+        en: "Rain helps everyone's business here."
+        cs: "Déšť tu pomáhá všem."
+    reactions:
+      flirt:
+        en: "Ha! Careful. My wife reads my phone."
+        cs: "Cha! Opatrně. Žena mi čte telefon."
+      joke:
+        en: "No signs on my taxi. Only my face. That's sad enough."
+        cs: "Žádné cedulky na taxíku. Jen můj obličej. Ten je smutný dost."
+      dry:
+        en: "The umbrella sellers. Me. And the cafés. Everyone but the pigeons."
+        cs: "Prodejci deštníků. Já. A kavárny. Všichni kromě holubů."
+  - npc:
+      en: "Sandwich finished. Now I'm a taxi again. Where to? Anywhere but the Étoile at rush hour. That's my only rule."
+      cs: "Sendvič je dojedený. Teď jsem zase taxík. Kam to bude? Kamkoli, jen ne na Étoile ve špičce. To je moje jediné pravidlo."
+    replies:
+      flirt:
+        en: "Wherever you'd take me."
+        cs: "Kam bys mě vzal ty."
+      joke:
+        en: "The Étoile, please. Twice around."
+        cs: "Na Étoile, prosím. Dvakrát dokola."
+      dry:
+        en: "Montmartre, please."
+        cs: "Na Montmartre, prosím."
+    reactions:
+      flirt:
+        en: "Then Montmartre. The view up there is worth a theory. Get in."
+        cs: "Tak Montmartre. Ten výhled nahoře stojí za teorii. Nastup."
+      joke:
+        en: "Ha! Out. Out of my taxi. ... I'm joking. Get in."
+        cs: "Cha! Ven. Ven z mého taxíku. ... Dělám si legraci. Nastup."
+      dry:
+        en: "Montmartre. Uphill, cobbles, tourists. My favourite. Get in."
+        cs: "Montmartre. Do kopce, dlažba, turisti. Můj oblíbený. Nastup."

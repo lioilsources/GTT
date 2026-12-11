@@ -2,14 +2,18 @@ import { Body, Box } from 'planck';
 
 import type { CarSpec } from '../gen/schema';
 import type { Tuning } from '../gen/tuning';
-import { CAT_BUILDINGS, CAT_CAR, CAT_PARKED, CAT_TRAFFIC, CAT_TRAM } from '../drive/car';
+import { CAT_BUILDINGS, CAT_CAR, CAT_FLYING, CAT_PARKED, CAT_TRAFFIC, CAT_TRAM } from '../drive/car';
 import type { DriveWorld } from '../drive/driveWorld';
+import { ParkedRam } from '../drive/ram';
 import { hopCharges } from '../drive/hop';
 import type { ChunkData } from '../world/chunk';
 import { chunkKey } from '../world/model';
 import { tunedSpec, type Levels } from '../garage/rules';
 import { boardCandidate, generateParked, type ParkedCar } from './parked';
 import { carsConfig, CarsRules, type CarOwner, type CarsAction, type CarsState } from './rules';
+
+/** Collision mask of a parked car (specs/cars.md; CAT_FLYING: specs/ram.md). */
+export const PARKED_MASK = CAT_CAR | CAT_BUILDINGS | CAT_PARKED | CAT_TRAFFIC | CAT_TRAM | CAT_FLYING;
 
 /** Hooks for later features: police reads `stolen`, dialogues play the owner's quip. */
 export interface CarEventMap {
@@ -53,6 +57,8 @@ export class CarFleet {
     this.state = this.rules.init(carsConfig(tuning.cars, prices), 0);
     // Traffic drives round parked cars (specs/traffic.md step 8).
     if (drive.traffic) drive.traffic.parked = this.parked;
+    // A flung parked car that ended in water or a building vanishes (specs/ram.md "Mizení").
+    drive.ram.onParkedVanish = (pr) => this.removeParked(pr.key as ParkedCar);
   }
 
   /** The car driven now: the test-drive car while one runs, else the car of the state. */
@@ -158,9 +164,10 @@ export class CarFleet {
       friction: d.carFriction,
       restitution: d.carRestitution,
       filterCategoryBits: CAT_PARKED,
-      filterMaskBits: CAT_CAR | CAT_BUILDINGS | CAT_PARKED | CAT_TRAFFIC | CAT_TRAM,
+      filterMaskBits: PARKED_MASK,
     });
     this.bodies.set(p, body);
+    this.drive.ram.addParked(new ParkedRam(p, body, body.getFixtureList()!, p.hl, p.hw, p.x, p.y, t.linearDamping, t.angularDamping));
     this.parked.push(p);
     this.version++;
   }
@@ -169,6 +176,7 @@ export class CarFleet {
     const i = this.parked.indexOf(p);
     if (i < 0) return;
     this.parked.splice(i, 1);
+    this.drive.ram.removeParked(p);
     const b = this.bodies.get(p);
     if (b) this.drive.world.destroyBody(b);
     this.bodies.delete(p);
@@ -187,7 +195,9 @@ export class CarFleet {
     const t = this.tuning.cars;
     if (!this.stopped(t.boardSpeedMps)) return null;
     const c = this.drive.car;
-    return boardCandidate(this.parked, c.x, c.y, t.boardDistanceM);
+    // Not a car still in the air or rolling back onto its wheels (specs/ram.md).
+    const ram = this.drive.ram;
+    return boardCandidate(this.parked.filter((p) => !(ram.parkedOf(p)?.ram.airborne ?? false)), c.x, c.y, t.boardDistanceM);
   }
 
   private seen: ParkedCar | null = null;

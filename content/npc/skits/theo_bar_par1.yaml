@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo at a narrow bar on Rue de Buci in Saint-Germain in the evening rain, explaining his coffee cocktail. Nobody drives after drinking.
+id: theo_bar_par1
+character: theo
+context: bar
+city: paris
+beats:
+  - npc:
+      en: "Hey. Sit, the stool by the window is the only dry one. I'm ordering something with espresso in it. Don't judge."
+      cs: "Ahoj. Sedni si, stolička u okna je jediná suchá. Objednávám si něco s espressem. Nesuď mě."
+    replies:
+      flirt:
+        en: "I'll sit wherever you are."
+        cs: "Sednu si, kamkoli sedneš ty."
+      joke:
+        en: "Espresso at night? Bold."
+        cs: "Espresso večer? Odvážné."
+      dry:
+        en: "Thanks. What are you having?"
+        cs: "Díky. Co si dáváš?"
+    reactions:
+      flirt:
+        en: "Then we're both on the dry stool. Cosy."
+        cs: "Tak jsme oba na té suché stoličce. Útulné."
+      joke:
+        en: "Sleep is overrated. Coffee is not."
+        cs: "Spánek je přeceňovaný. Kafe ne."
+      dry:
+        en: "Espresso, vanilla, a little something. The barman knows."
+        cs: "Espresso, vanilka, trochu něčeho. Barman ví."
+  - npc:
+      en: "I'm walking home tonight, by the way. Along the quai, past the closed bookseller boxes. Best walk in the city after a drink."
+      cs: "Mimochodem, domů dneska jdu pěšky. Po nábřeží, kolem zavřených stánků bukinistů. Nejhezčí procházka ve městě po skleničce."
+    replies:
+      flirt:
+        en: "Can I walk part of it with you?"
+        cs: "Můžu jít kus s tebou?"
+      joke:
+        en: "Do the boxes have night shifts?"
+        cs: "Mají ty stánky noční směny?"
+      dry:
+        en: "Good idea. I'll get a taxi later."
+        cs: "Dobrý nápad. Já si pak vezmu taxík."
+    reactions:
+      flirt:
+        en: "The part with the river. That's the good part."
+        cs: "Ten kus u řeky. To je ten hezký."
+      joke:
+        en: "Ha! Just the pigeons. They guard the books."
+        cs: "Cha! Jen holubi. Hlídají knihy."
+      dry:
+        en: "Smart. Cars and cocktails don't mix. Not even good ones."
+        cs: "Chytré. Auta a koktejly k sobě nepatří. Ani ty dobré."
+  - npc:
+      en: "This bar has a record player behind the counter. The barman only plays old French jazz. He thinks I don't notice when he skips a song."
+      cs: "Tenhle bar má za pultem gramofon. Barman pouští jen starý francouzský jazz. Myslí si, že si nevšimnu, když písničku přeskočí."
+    replies:
+      flirt:
+        en: "You notice everything, don't you?"
+        cs: "Ty si všimneš všeho, že?"
+      joke:
+        en: "Maybe he's protecting you from a bad song."
+        cs: "Třeba tě chrání před špatnou písničkou."
+      dry:
+        en: "Do you know the record?"
+        cs: "Znáš tu desku?"
+    reactions:
+      flirt:
+        en: "Everything. For example, you've been smiling since you sat down."
+        cs: "Všeho. Třeba toho, že se usmíváš, co tu sedíš."
+      joke:
+        en: "There are no bad songs on vinyl. Only misunderstood ones."
+        cs: "Na vinylu nejsou špatné písničky. Jen nepochopené."
+      dry:
+        en: "I have three copies. Different pressings. Don't ask."
+        cs: "Mám tři kopie. Různé lisování. Neptej se."
+  - npc:
+      en: "Okay, the drink is here. Try it. It tastes like a café closing time. Sweet, a bit tired, very French."
+      cs: "Dobře, pití je tu. Ochutnej. Chutná jako zavírací hodina v kavárně. Sladce, trochu unaveně, velmi francouzsky."
+    replies:
+      flirt:
+        en: "It tastes better because you ordered it."
+        cs: "Chutná líp, protože ho objednal ty."
+      joke:
+        en: "Tastes like you'll be awake till three."
+        cs: "Chutná, jako že budeš vzhůru do tří."
+      dry:
+        en: "It's good. Strong, though."
+        cs: "Je dobré. Ale silné."
+    reactions:
+      flirt:
+        en: "Careful. That's the vanilla talking."
+        cs: "Opatrně. To z tebe mluví vanilka."
+      joke:
+        en: "Three is early. I'll be reorganising my records."
+        cs: "Tři je brzo. Budu přerovnávat desky."
+      dry:
+        en: "Strong is the point. Sip it. Slowly."
+        cs: "O tu sílu jde. Upíjej. Pomalu."
+  - npc:
+      en: "Rain's stopping. I'm going to walk. If you pass by the café tomorrow, I'll make you the morning version. No alcohol. Same attitude."
+      cs: "Déšť ustává. Jdu pěšky. Jestli půjdeš zítra kolem kavárny, udělám ti ranní verzi. Bez alkoholu. Stejný přístup."
+    replies:
+      flirt:
+        en: "I'll be there first thing."
+        cs: "Budu tam hned po otevření."
+      joke:
+        en: "I'll bring the attitude."
+        cs: "Přístup přinesu já."
+      dry:
+        en: "Sounds good. Good night, Theo."
+        cs: "To zní dobře. Dobrou noc, Theo."
+    reactions:
+      flirt:
+        en: "First thing is seven. Prove it. Good night!"
+        cs: "Po otevření je sedm. Dokaž to. Dobrou!"
+      joke:
+        en: "You already have plenty. Good night!"
+        cs: "Toho máš dost. Dobrou noc!"
+      dry:
+        en: "Good night. Enjoy the quai."
+        cs: "Dobrou noc. Užij si nábřeží."

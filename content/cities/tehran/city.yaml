@@ -1,0 +1,24 @@
+id: tehran
+name: Tehran
+origin: {lat: 35.7000, lon: 51.4000}   # Enghelab Street by Daneshjoo Park, middle of the area
+drive_side: right
+units: metric
+area: area.geojson           # M18: Azadi Square and Azadi Street, Enghelab and the University, Laleh Park, the historic centre, Valiasr Street to Abbas Abad (plans/M18_TEHERAN.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+# The bazaar and the Golestan Palace sit inside a block of pedestrian lanes: the service roads
+# Naser Khosro Street (south of Toopkhaneh) and Panzdah-e Khordad Street (along the bazaar's north
+# edge, motor vehicles allowed) carry the old core.
+road_keep_names: [Naser Khosro Street, Panzdah-e Khordad Street]
+name_langs: [en]             # X6: English/Latin names; Persian-script names are dropped (no Arabic-script font, like Istanbul)
+style: style.yaml            # style N (Persian tile and turquoise), specs/style.md
+start: {lat: 35.70000, lon: 51.34700, heading_deg: 85, street: Azadi Street}   # X2: east of Azadi Square, towards Enghelab Square
+default_height_m: 12         # X4: four-storey brick and concrete blocks
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes
+# buildings). The city slopes up steadily to the Alborz foothills in the north: the bazaar lies
+# at ~1 100 m, Abbas Abad and the Tabiat Bridge at ~1 350 m.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false

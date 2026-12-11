@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya at the East Side Gallery by the Spree in the late afternoon, hunting the perfect golden hour shot along the painted wall.
+id: maya_street_ber1
+character: maya
+context: street
+city: berlin
+beats:
+  - npc:
+      en: "Hey! Can you stand there? No, a bit left. Perfect. You're blocking the cyclists, so I get a clean shot of the wall. Thank you!"
+      cs: "Ahoj! Můžeš se postavit tamhle? Ne, kousek doleva. Dokonalé. Blokuješ cyklisty, takže mám čistý záběr na zeď. Děkuju!"
+    replies:
+      flirt:
+        en: "I'd block cyclists all day for you."
+        cs: "Pro tebe blokuju cyklisty celý den."
+      joke:
+        en: "Am I a human traffic cone now?"
+        cs: "To jsem teď živý dopravní kužel?"
+      dry:
+        en: "Sure. Is this fine?"
+        cs: "Jasně. Takhle dobrý?"
+    reactions:
+      flirt:
+        en: "All day? Bold. The cyclists here are fast."
+        cs: "Celý den? Odvážné. Cyklisti jsou tady rychlí."
+      joke:
+        en: "The cutest traffic cone in Friedrichshain."
+        cs: "Nejroztomilejší dopravní kužel ve Friedrichshainu."
+      dry:
+        en: "Perfect. Don't move. Breathe if you have to."
+        cs: "Dokonalé. Nehýbej se. Dýchej, jestli musíš."
+  - npc:
+      en: "The light is going gold on the river. Twenty minutes of magic, then it's just grey Berlin again. I love grey Berlin too, but it doesn't get likes."
+      cs: "Světlo na řece zlátne. Dvacet minut kouzel a pak je to zase šedý Berlín. Šedý Berlín mám ráda taky, ale nemá lajky."
+    replies:
+      flirt:
+        en: "Grey Berlin with you is still nice."
+        cs: "Šedý Berlín s tebou je pořád hezký."
+      joke:
+        en: "Grey is a colour. Call it 'concrete chic'."
+        cs: "Šedá je barva. Říkej tomu „betonový šik“."
+      dry:
+        en: "Golden hour is short here in autumn."
+        cs: "Na podzim je tu zlatá hodinka krátká."
+    reactions:
+      flirt:
+        en: "Okay, that one was smooth. Smooth like the river."
+        cs: "Dobře, tohle bylo uhlazené. Uhlazené jako řeka."
+      joke:
+        en: "Concrete chic. I'm stealing that. Credit in the caption."
+        cs: "Betonový šik. To si beru. Zmíním tě v popisku."
+      dry:
+        en: "Short and precious. Like a good espresso."
+        cs: "Krátká a vzácná. Jako dobré espresso."
+  - npc:
+      en: "I'm not even showing the paintings much. They belong to the artists. I shoot the colours, the river, the people walking. Like a mood."
+      cs: "Ty malby skoro neukazuju. Patří malířům. Fotím barvy, řeku, lidi, co jdou kolem. Jako náladu."
+    replies:
+      flirt:
+        en: "You're the best part of the mood."
+        cs: "Ty jsi na té náladě to nejlepší."
+      joke:
+        en: "So I'm a mood now. Upgrade from traffic cone."
+        cs: "Takže teď jsem nálada. Povýšení z dopravního kuželu."
+      dry:
+        en: "That's respectful. I like that."
+        cs: "To je ohleduplné. To se mi líbí."
+    reactions:
+      flirt:
+        en: "I'm behind the camera. That's the rule. But thank you."
+        cs: "Já jsem za foťákem. To je pravidlo. Ale díky."
+      joke:
+        en: "Huge career jump. Next stop: postcard."
+        cs: "Obrovský kariérní skok. Další zastávka: pohlednice."
+      dry:
+        en: "Thanks. Not everything needs to be mine to be beautiful."
+        cs: "Díky. Nic nemusí být moje, aby to bylo krásné."
+  - npc:
+      en: "I'm starving. After this I'm getting a Pfannkuchen from the bakery near the bridge. The jam ones. They explode. Every time."
+      cs: "Umírám hlady. Potom si dám koblihu z pekárny u mostu. Ty s marmeládou. Vybuchují. Pokaždé."
+    replies:
+      flirt:
+        en: "Explosions are better shared."
+        cs: "Výbuchy jsou lepší ve dvou."
+      joke:
+        en: "Film the explosion. That's content."
+        cs: "Natoč ten výbuch. To je obsah."
+      dry:
+        en: "Sounds good. Jam ones are the best."
+        cs: "Zní to dobře. S marmeládou jsou nejlepší."
+    reactions:
+      flirt:
+        en: "Shared explosions. I'm writing that down. Okay, come along."
+        cs: "Výbuchy ve dvou. To si zapíšu. Dobře, pojď taky."
+      joke:
+        en: "I did once. Slow motion. Two million views. I'm kidding. Two hundred."
+        cs: "Jednou jsem natočila. Zpomaleně. Dva miliony zhlédnutí. Dělám si legraci. Dvě stě."
+      dry:
+        en: "The best and the messiest. Napkins are mandatory."
+        cs: "Nejlepší a nejvíc patlavé. Ubrousky jsou povinné."
+  - npc:
+      en: "Got it! The perfect shot. Gold river, bright wall, and a cyclist who looks very annoyed. Thanks, traffic cone. See you around?"
+      cs: "Mám to! Dokonalý záběr. Zlatá řeka, barevná zeď a cyklista, který vypadá hodně naštvaně. Díky, kuželi. Uvidíme se?"
+    replies:
+      flirt:
+        en: "Definitely. I'll be your traffic cone anytime."
+        cs: "Určitě. Budu tvůj kužel kdykoli."
+      joke:
+        en: "Send me the annoyed cyclist. Framed."
+        cs: "Pošli mi toho naštvaného cyklistu. Zarámovaného."
+      dry:
+        en: "See you. Good shot."
+        cs: "Uvidíme se. Dobrý záběr."
+    reactions:
+      flirt:
+        en: "Anytime is a long time. I'll call. Bye!"
+        cs: "Kdykoli je dlouhá doba. Zavolám. Ahoj!"
+      joke:
+        en: "He's the star now. He doesn't even know it. Bye!"
+        cs: "Je teď hvězda. Ani o tom neví. Ahoj!"
+      dry:
+        en: "Thanks for standing still. Rare skill. Bye!"
+        cs: "Díky za stání na místě. Vzácná dovednost. Ahoj!"

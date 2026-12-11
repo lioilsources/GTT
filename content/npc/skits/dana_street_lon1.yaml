@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana crossing the Millennium Bridge in a cold river wind on her way to the City, a coffee in one hand and her phone in the other.
+id: dana_street_lon1
+character: dana
+context: street
+city: london
+beats:
+  - npc:
+      en: "Morning. This bridge is the fastest way to the office and the windiest place in London. I've lost two scarves here. Not the same year."
+      cs: "Dobré ráno. Tenhle most je nejrychlejší cesta do kanceláře a největrnější místo v Londýně. Ztratila jsem tu dvě šály. Ne ve stejném roce."
+    replies:
+      flirt:
+        en: "The wind has good taste, then."
+        cs: "Ten vítr má tedy dobrý vkus."
+      joke:
+        en: "The river has a scarf collection now."
+        cs: "Řeka má teď sbírku šál."
+      dry:
+        en: "Hold the coffee tight. The wind's strong today."
+        cs: "Drž to kafe pevně. Dneska fouká silně."
+    reactions:
+      flirt:
+        en: "The wind is a thief. Good taste doesn't excuse it."
+        cs: "Vítr je zloděj. Dobrý vkus ho neomlouvá."
+      joke:
+        en: "Somewhere in the Thames there's a very warm fish."
+        cs: "Někde v Temži je jedna velmi zahřátá ryba."
+      dry:
+        en: "I know. Lid on, both hands. I've done the risk analysis."
+        cs: "Vím. Víčko, obě ruce. Analýzu rizik mám hotovou."
+  - npc:
+      en: "Look ahead. St Paul's, right at the end of the bridge, like someone planned it. Someone did. Three hundred years ago. Good planning."
+      cs: "Podívej se dopředu. St Paul's, přesně na konci mostu, jako by to někdo naplánoval. Někdo to naplánoval. Před třemi sty lety. Dobré plánování."
+    replies:
+      flirt:
+        en: "I prefer the view this side of the bridge."
+        cs: "Mně se víc líbí výhled na tomhle konci mostu."
+      joke:
+        en: "Three hundred years and still on schedule. Impressive."
+        cs: "Tři sta let a pořád podle harmonogramu. Působivé."
+      dry:
+        en: "The dome is beautiful in this light."
+        cs: "Ta kopule je v tomhle světle krásná."
+    reactions:
+      flirt:
+        en: "This side has a coffee and a deadline. Not much of a view."
+        cs: "Na tomhle konci je kafe a termín. Žádný výhled."
+      joke:
+        en: "My projects take three weeks and they're late. I'm jealous."
+        cs: "Moje projekty trvají tři týdny a jsou pozdě. Závidím."
+      dry:
+        en: "It is. I look at it every morning for four seconds. That's my mindfulness."
+        cs: "Je. Každé ráno se na ni dívám čtyři vteřiny. To je moje mindfulness."
+  - npc:
+      en: "Behind us, the power station turned gallery. I've been inside once. In six years. There's always a deadline between me and art."
+      cs: "Za námi elektrárna, ze které je galerie. Byla jsem uvnitř jednou. Za šest let. Mezi mnou a uměním je vždycky nějaký termín."
+    replies:
+      flirt:
+        en: "Skip a deadline. Go with me."
+        cs: "Vynech jeden termín. Pojď tam se mnou."
+      joke:
+        en: "The art will wait. It's very patient. It's hanging on a wall."
+        cs: "Umění počká. Je trpělivé. Visí na zdi."
+      dry:
+        en: "It's open late on Fridays."
+        cs: "V pátek má otevřeno dlouho."
+    reactions:
+      flirt:
+        en: "Skip a deadline. That's the most dangerous thing anyone's said to me this week."
+        cs: "Vynechat termín. To je to nejnebezpečnější, co mi kdo tento týden řekl."
+      joke:
+        en: "Unlike me. I'm walking very fast across a bridge."
+        cs: "Na rozdíl ode mě. Já jdu velmi rychle přes most."
+      dry:
+        en: "Late on Fridays. Noted. Calendar. Maybe."
+        cs: "Dlouho v pátek. Zapsáno. Do kalendáře. Možná."
+  - npc:
+      en: "The drizzle's starting. Of course. It's a London morning, the forecast said dry, so naturally it's wet. My umbrella is at the office. Where it's dry."
+      cs: "Začíná mrholit. Samozřejmě. Londýnské ráno, předpověď hlásila sucho, takže je přirozeně mokro. Deštník mám v kanceláři. Kde je sucho."
+    replies:
+      flirt:
+        en: "I'll walk on your windy side. Free shelter."
+        cs: "Půjdu po tvé návětrné straně. Úkryt zdarma."
+      joke:
+        en: "Your umbrella is having a lovely morning."
+        cs: "Tvůj deštník má krásné ráno."
+      dry:
+        en: "It's light. You'll be fine to the other side."
+        cs: "Je to slabé. Na druhou stranu to zvládneš."
+    reactions:
+      flirt:
+        en: "Very gallant. Also useless. The rain comes from above."
+        cs: "Velmi galantní. A taky zbytečné. Déšť padá shora."
+      joke:
+        en: "Better than mine. It's warm, dry and has no meetings."
+        cs: "Lepší než já. Je v teple, v suchu a nemá porady."
+      dry:
+        en: "Light. Yes. Everything here is light. For hours."
+        cs: "Slabé. Ano. Všechno je tu slabé. Celé hodiny."
+  - npc:
+      en: "End of the bridge. I go left, up the steps and into the City. Have a good day, and keep away from my scarf. Bye."
+      cs: "Konec mostu. Já jdu doleva, po schodech nahoru a do City. Hezký den a drž se dál od mé šály. Ahoj."
+    replies:
+      flirt:
+        en: "I'll keep it warm if the wind takes it."
+        cs: "Kdyby ji vítr vzal, zahřeju ji."
+      joke:
+        en: "If I find two scarves in the river, I'll call you."
+        cs: "Jestli v řece najdu dvě šály, zavolám ti."
+      dry:
+        en: "Have a good day. Good luck with the deadlines."
+        cs: "Hezký den. Hodně štěstí s termíny."
+    reactions:
+      flirt:
+        en: "It's tied twice today. Bye."
+        cs: "Dnes je uvázaná dvakrát. Ahoj."
+      joke:
+        en: "Dry them first. Bye."
+        cs: "Nejdřív je usuš. Ahoj."
+      dry:
+        en: "Luck doesn't do deadlines. I do. Bye."
+        cs: "Štěstí termíny neplní. Já ano. Ahoj."

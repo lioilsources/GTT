@@ -16,6 +16,7 @@ import { rgba, type Rgba } from './palette';
 import { setCount, setShadowColour } from './shadow';
 import { LIGHTS_BRAKE, LIGHTS_FULL, LIGHTS_OFF, type CarSpriteView } from './carSprites';
 import { stretchedSize, TRAFFIC_SPRITE } from '../cars/sprites';
+import { ramShadow, ramWorld } from './ramPose';
 
 /**
  * Traffic cars and traffic-light indicators (specs/traffic.md "Kreslení"): thin instances with
@@ -26,6 +27,13 @@ export class TrafficView {
   private readonly paint: Mesh;
   private readonly details: Mesh;
   private readonly brake: Mesh;
+  /** Underside of an upside-down flung car (specs/ram.md, color.traffic.underside), patrols too. */
+  private readonly under: Mesh;
+  private readonly underMat: StandardMaterial;
+  private readonly underM: Float32Array;
+  private readonly detailsM: Float32Array;
+  private readonly tmp = Matrix.Identity();
+  private readonly tmp2 = Matrix.Identity();
   private readonly housing: Mesh;
   private readonly lamp: Mesh;
   private readonly carM: Float32Array;
@@ -86,20 +94,33 @@ export class TrafficView {
     this.brake = this.mesh(scene, 'traffic-brake', br, false);
     this.housing = this.mesh(scene, 'traffic-light-housing', hous, false);
     this.lamp = this.mesh(scene, 'traffic-light-lamp', lamp, false);
+    const um = (this.underMat = new StandardMaterial('traffic-under', scene));
+    um.disableLighting = true;
+    um.emissiveColor = Color3.White();
+    um.diffuseColor = Color3.Black();
+    um.specularColor = Color3.Black();
+    um.backFaceCulling = false;
+    const ut = new Tris();
+    ut.rect(0, 0, 0, -hl, -hw, hl, hw, 0.02, rgba(tokens.colorTrafficUnderside));
+    this.under = this.mesh(scene, 'traffic-under', ut, false);
+    this.under.material = um;
     this.carM = new Float32Array(n * 16);
     this.carC = new Float32Array(n * 4).fill(1);
     this.brakeM = new Float32Array(n * 16);
+    this.underM = new Float32Array(n * 16);
+    this.detailsM = new Float32Array(n * 16);
     this.housingM = new Float32Array(nl * 16);
     this.lampM = new Float32Array(nl * 16);
     this.lampC = new Float32Array(nl * 4).fill(1);
     this.paint.thinInstanceSetBuffer('matrix', this.carM, 16, false);
     this.paint.thinInstanceSetBuffer('color', this.carC, 4, false);
-    this.details.thinInstanceSetBuffer('matrix', this.carM, 16, false);
+    this.details.thinInstanceSetBuffer('matrix', this.detailsM, 16, false);
+    this.under.thinInstanceSetBuffer('matrix', this.underM, 16, false);
     this.brake.thinInstanceSetBuffer('matrix', this.brakeM, 16, false);
     this.housing.thinInstanceSetBuffer('matrix', this.housingM, 16, false);
     this.lamp.thinInstanceSetBuffer('matrix', this.lampM, 16, false);
     this.lamp.thinInstanceSetBuffer('color', this.lampC, 4, false);
-    for (const mesh of [this.paint, this.details, this.brake, this.housing, this.lamp]) setCount(mesh, 0);
+    for (const mesh of [this.paint, this.details, this.brake, this.housing, this.lamp, this.under]) setCount(mesh, 0);
     this.bodies = tokens.colorTrafficBodies.map((c) => rgba(c));
     this.lightCols = [rgba(tokens.colorTrafficLightGreen), rgba(tokens.colorTrafficLightAmber), rgba(tokens.colorTrafficLightRed)];
   }
@@ -143,7 +164,8 @@ export class TrafficView {
     const tr = this.traffic, t = this.tuning;
     const lift = t.layers.deckLiftM;
     const inTunnel = playerLayer < 0;
-    let n = 0, nb = 0;
+    let n = 0, nb = 0, nu = 0;
+    const r = t.ram;
     const sp = this.sprites;
     if (!this.spriteOn && sp?.has(TRAFFIC_SPRITE)) this.useSprite();
     const sprite = this.spriteOn && sp !== null;
@@ -152,13 +174,35 @@ export class TrafficView {
     const hl = (t.traffic.carLengthM * t.carScale) / 2, hw = (t.traffic.carWidthM * t.carScale) / 2;
     if (sprite) sp.begin('traffic');
     for (const c of tr.cars) {
-      // Patrols are drawn by police/view.ts.
-      if (c.layer < 0 !== inTunnel || c.police) continue;
+      if (c.layer < 0 !== inTunnel) continue;
+      const arc = c.ram.airborne ? c.ram.arc : null;
+      // A stray car vanishing out of view (specs/ram.md "Mizení"): gone below half.
+      if (c.ram.fade < 0.5) continue;
       const h = baseHeight(tr.city.terrain, c.x, c.y, c.layer, lift, c.z) + Z.car;
       // Babylon rotates about +Y clockwise seen from above; world headings are CCW.
-      Matrix.RotationYToRef(-c.heading, this.m);
-      this.m.setTranslationFromFloats(c.x, h, c.y);
+      ramWorld(this.m, this.tmp, c.x, h, c.y, c.heading, arc, hl, hw, r);
+      if (arc !== null && arc.upsideDown) {
+        // Upside down: the underside instead of the body (patrols too).
+        this.m.copyToArray(this.underM, 16 * nu++);
+        if (!c.police) {
+          ramShadow(this.m, this.tmp, c.x, h, c.y, c.heading, arc, r);
+          this.m.copyToArray(this.detailsM, 16 * n);
+          // No body: a degenerate instance (the shadow stays).
+          this.carM.fill(0, 16 * n, 16 * n + 16);
+          n++;
+        }
+        continue;
+      }
+      // Patrols are drawn by police/view.ts.
+      if (c.police) continue;
       this.m.copyToArray(this.carM, 16 * n);
+      if (sprite) {
+        // Sprite mode: the details mesh is only the ground shadow, it stays on the ground.
+        ramShadow(this.tmp, this.tmp2, c.x, h, c.y, c.heading, arc, r);
+        this.tmp.copyToArray(this.detailsM, 16 * n);
+      } else {
+        this.m.copyToArray(this.detailsM, 16 * n);
+      }
       this.carC.set(this.bodies[c.colour % this.bodies.length]!, 4 * n);
       const braking = c.braking || c.hitTimer > 0;
       if (sprite) {
@@ -174,9 +218,12 @@ export class TrafficView {
     setCount(this.paint, sprite ? 0 : n);
     setCount(this.details, n);
     setCount(this.brake, nb);
+    setCount(this.under, nu);
+    this.under.thinInstanceBufferUpdated('matrix');
     this.paint.thinInstanceBufferUpdated('matrix');
     this.paint.thinInstanceBufferUpdated('color');
     this.details.thinInstanceBufferUpdated('matrix');
+    this.paint.thinInstanceBufferUpdated('color');
     this.brake.thinInstanceBufferUpdated('matrix');
 
     let nl = 0;
@@ -202,8 +249,9 @@ export class TrafficView {
   }
 
   dispose(): void {
-    for (const mesh of [this.paint, this.details, this.brake, this.housing, this.lamp]) mesh.dispose();
+    for (const mesh of [this.paint, this.details, this.brake, this.housing, this.lamp, this.under]) mesh.dispose();
     this.mat.dispose();
+    this.underMat.dispose();
   }
 }
 

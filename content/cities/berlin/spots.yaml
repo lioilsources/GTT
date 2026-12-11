@@ -1,0 +1,59 @@
+# Curated Berlin spots (same rules as nyc/spots.yaml). Only generic catalog games (no city games of
+# other cities, no kviz: Berlin has no bank yet). Berlin's own games come with their PRs.
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+spots:
+  - {id: lustgarten, kind: plaza, name: Lustgarten, lat: 52.51880, lon: 13.39950}
+  - {id: tiergarten_lawn, kind: park, name: Tiergarten, lat: 52.51500, lon: 13.36200}
+  - {id: monbijoupark, kind: park, name: Monbijoupark, lat: 52.52350, lon: 13.39750}
+  - {id: kollwitzplatz, kind: park, name: Kollwitzplatz, lat: 52.53620, lon: 13.41750}
+  # Minigames (9.5): each on a fitting place
+  - {id: oranienstrasse_darts, kind: bar, name: Kneipe Oranienhof, lat: 52.50150, lon: 13.42000, minigame: sipky}
+  - {id: friedrichshain_billiards, kind: bar, name: Billardsalon Spreeblick, lat: 52.50750, lon: 13.44850, minigame: kulecnik}
+  - {id: monbijou_draughts, kind: park, name: Monbijoupark Benches, lat: 52.52300, lon: 13.39850, minigame: dama}
+  - {id: kollwitz_mill, kind: park, name: Kollwitzplatz Benches, lat: 52.53580, lon: 13.41700, minigame: mlyn}
+  - {id: hackescher_dice, kind: cafe, name: Café Rosenhof, lat: 52.52280, lon: 13.40150, minigame: desetitisic}
+  - {id: alex_shooting, kind: stand, name: Alexanderplatz Shooting Booth, lat: 52.52240, lon: 13.41250, minigame: strelnice}
+  - {id: potsdamer_taxi, kind: stand, name: Potsdamer Platz Taxi Rank, lat: 52.50920, lon: 13.37680, minigame: taxi}
+  - {id: spreeufer_drift, kind: plaza, name: Spreeufer Car Park, lat: 52.50900, lon: 13.43000, minigame: drift}
+  - {id: tiergarten_sprint, kind: plaza, name: Straße des 17. Juni, lat: 52.51420, lon: 13.35800, minigame: sprint}
+  - {id: friedrichshain_bowling, kind: bar, name: Bowlingbahn Ostkreuz, lat: 52.51300, lon: 13.45000, minigame: bowling}
+  - {id: prenzlauer_reversi, kind: cafe, name: Café Senefelder, lat: 52.53200, lon: 13.41300, minigame: reversi}
+  - {id: kreuzberg_hearts, kind: bar, name: Eckkneipe Moritz, lat: 52.50330, lon: 13.41000, minigame: srdce}
+  - {id: mitte_connect, kind: cafe, name: Café Linden, lat: 52.51680, lon: 13.38900, minigame: ctyri}
+  - {id: alex_hockey, kind: cafe, name: Spielhalle Alex, lat: 52.52350, lon: 13.41500, minigame: hokej}
+  # Player garage (specs/cars.md)
+  - {id: jannowitz_garage, kind: garage, name: Parkhaus Jannowitzbrücke, lat: 52.51400, lon: 13.41900}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_friedrichstrasse, kind: booth, name: Phone booth Friedrichstraße, lat: 52.51300, lon: 13.38980}
+  - {id: booth_warschauer, kind: booth, name: Phone booth Warschauer Straße, lat: 52.50950, lon: 13.44950}
+  # Subway entrances (specs/travel.md): U-Bahn and S-Bahn, no official logos, station name only
+  - {id: subway_bundestag, kind: subway, name: Bundestag, lat: 52.52030, lon: 13.37290}
+  - {id: subway_brandenburger_tor, kind: subway, name: Brandenburger Tor, lat: 52.51640, lon: 13.38120}
+  - {id: subway_potsdamer_platz, kind: subway, name: Potsdamer Platz, lat: 52.50940, lon: 13.37660}
+  - {id: subway_stadtmitte, kind: subway, name: Stadtmitte, lat: 52.51170, lon: 13.38970}
+  - {id: subway_kochstrasse, kind: subway, name: Kochstraße, lat: 52.50620, lon: 13.39060}
+  - {id: subway_museumsinsel, kind: subway, name: Museumsinsel, lat: 52.51720, lon: 13.40050}
+  - {id: subway_hackescher_markt, kind: subway, name: Hackescher Markt, lat: 52.52250, lon: 13.40240}
+  - {id: subway_rosenthaler_platz, kind: subway, name: Rosenthaler Platz, lat: 52.52970, lon: 13.40130}
+  - {id: subway_alexanderplatz, kind: subway, name: Alexanderplatz, lat: 52.52150, lon: 13.41150}
+  - {id: subway_senefelderplatz, kind: subway, name: Senefelderplatz, lat: 52.53230, lon: 13.41250}
+  - {id: subway_moritzplatz, kind: subway, name: Moritzplatz, lat: 52.50350, lon: 13.41060}
+  - {id: subway_warschauer_strasse, kind: subway, name: Warschauer Straße, lat: 52.50580, lon: 13.44970}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_fernsehturm_spree, kind: photo, name: The TV tower over the Spree, lat: 52.51700, lon: 13.40450, look: {lat: 52.52082, lon: 13.40942}, subject_m: 300}
+  - {id: photo_tor_pariser_platz, kind: photo, name: The gate from Pariser Platz, lat: 52.51625, lon: 13.38000, look: {lat: 52.51627, lon: 13.37770}, subject_m: 30}
+  - {id: photo_dom_lustgarten, kind: photo, name: The cathedral dome from the Lustgarten, lat: 52.51880, lon: 13.39900, look: {lat: 52.51908, lon: 13.40108}, subject_m: 100}
+  - {id: photo_oberbaum_bank, kind: photo, name: The Oberbaum Bridge from the Kreuzberg bank, lat: 52.50000, lon: 13.44300, look: {lat: 52.50177, lon: 13.44567}, subject_m: 150}
+  - {id: photo_wall_murals, kind: photo, name: Murals on the East Side Gallery, lat: 52.50600, lon: 13.43800, look: {lat: 52.50500, lon: 13.43950}, subject_m: 40}
+  - {id: photo_reichstag_dome, kind: photo, name: The glass dome from Platz der Republik, lat: 52.51950, lon: 13.37350, look: {lat: 52.51862, lon: 13.37618}, subject_m: 100}
+  - {id: photo_trams_hackescher, kind: photo, name: Trams at Hackescher Markt, lat: 52.52280, lon: 13.40150, look: {lat: 52.52240, lon: 13.40300}, subject_m: 40}
+  - {id: photo_bode_spree, kind: photo, name: The tip of Museum Island from Monbijou Bridge, lat: 52.52250, lon: 13.39600, look: {lat: 52.52180, lon: 13.39450}, subject_m: 60}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_currywurst_warschauer, kind: food, name: Currywurst Stand Warschauer, lat: 52.50700, lon: 13.44700}
+  - {id: food_doener_kotti, kind: food, name: Döner Imbiss Kotti, lat: 52.49950, lon: 13.41800}
+  - {id: food_bakery_prenzlauer, kind: food, name: Bäckerei Kollwitz, lat: 52.53450, lon: 13.41550}
+  - {id: food_imbiss_alex, kind: food, name: Imbiss am Alex, lat: 52.52050, lon: 13.41500}
+  - {id: souvenir_checkpoint, kind: souvenir, name: Postkarten Friedrichstraße, lat: 52.50800, lon: 13.39000}
+  - {id: souvenir_hackescher, kind: souvenir, name: Hof Souvenirs, lat: 52.52400, lon: 13.40150}
+  - {id: souvenir_linden, kind: souvenir, name: Berliner Bär Laden, lat: 52.51720, lon: 13.38500}
+  - {id: bar_oranienstrasse, kind: bar, name: Bar Oranienkiez, lat: 52.50100, lon: 13.41800}

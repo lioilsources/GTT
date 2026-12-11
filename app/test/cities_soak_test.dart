@@ -123,8 +123,10 @@ void main() {
       final rounds = <CityId, int>{};
       var current = CityId.nyc;
       var state = <String, Object?>{};
+      // At least 10 switches, and every city at least once when there are more than ten (M13–M17).
+      final last = cities.length > 10 ? cities.length - 1 : 10;
 
-      for (var round = 0; round <= 10; round++) {
+      for (var round = 0; round <= last; round++) {
         final c = cities[round % cities.length];
         if (round > 0) {
           await switchCity(current, c, saveCurrent: () => saves.write(current.id, state));
@@ -171,8 +173,8 @@ void main() {
       }
       await saves.write(current.id, state);
 
-      expect(await cityStore.read(), cities[10 % cities.length].id);
-      final visits = {for (final c in cities) c: (10 - c.index) ~/ cities.length + 1};
+      expect(await cityStore.read(), cities[last % cities.length].id);
+      final visits = {for (final c in cities) c: (last - c.index) ~/ cities.length + 1};
       expect(rounds, visits);
       for (final c in cities) {
         final s = saveOf(normalizeSave(cfg(c), await saves.read(c.id)));

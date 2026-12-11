@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player bumped Ray's ivory taxi at a red light on Leipziger Straße in cold evening rain. Light scratch, nobody hurt; they sort it out under a bakery awning.
+id: ray_crash_ber1
+character: ray
+context: crash
+city: berlin
+beats:
+  - npc:
+      en: "Easy, easy. Nobody's hurt? Good. That's the only question that matters. The rest is paint."
+      cs: "Klid, klid. Nikomu nic není? Dobře. To je jediná otázka, na které záleží. Zbytek je lak."
+    replies:
+      flirt:
+        en: "I'm fine. Better now that you're here."
+        cs: "Jsem v pořádku. Teď, když jsi tady, ještě líp."
+      joke:
+        en: "The rain pushed me. I have witnesses. Raindrops."
+        cs: "Strčil do mě déšť. Mám svědky. Kapky."
+      dry:
+        en: "Nobody's hurt. I'm sorry, my fault."
+        cs: "Nikomu nic není. Promiň, moje chyba."
+    reactions:
+      flirt:
+        en: "Ha. Thirty years, and nobody's said that after a bump."
+        cs: "Cha. Třicet let mi tohle po ťukanci nikdo neřekl."
+      joke:
+        en: "Raindrops make terrible witnesses. They all look the same."
+        cs: "Kapky jsou mizerní svědci. Všechny vypadají stejně."
+      dry:
+        en: "Owning it. Good. Half the city blames the weather."
+        cs: "Přiznat si to. Dobře. Půlka města to svádí na počasí."
+  - npc:
+      en: "Let's get out of the rain. That bakery has an awning. We'll do the paperwork there, like civilised people. With pastry."
+      cs: "Pojďme z deště. Ta pekárna má markýzu. Papíry vyřídíme tam, jako civilizovaní lidé. S pečivem."
+    replies:
+      flirt:
+        en: "Paperwork and pastry with you. Not a bad evening."
+        cs: "Papíry a pečivo s tebou. Není to špatný večer."
+      joke:
+        en: "Do they sell insurance with the doughnuts?"
+        cs: "Prodávají tam k koblihám i pojištění?"
+      dry:
+        en: "Good idea. Let's go."
+        cs: "Dobrý nápad. Pojďme."
+    reactions:
+      flirt:
+        en: "Not bad at all. Just slightly dented."
+        cs: "Vůbec ne špatný. Jen trochu promáčklý."
+      joke:
+        en: "Jam insurance. Covers everything except shirts."
+        cs: "Marmeládové pojištění. Kryje všechno kromě košil."
+      dry:
+        en: "Always under an awning. That's my thirty years of advice."
+        cs: "Vždycky pod markýzou. To je moje rada za třicet let."
+  - npc:
+      en: "Look at that. A scratch the size of my thumb. My taxi has worse scars. She got the big one on the Oberbaum Bridge in 1998. A swan. Long story."
+      cs: "Podívej se. Škrábanec velký jako můj palec. Můj taxík má horší jizvy. Tu velkou dostal na Oberbaumbrücke v devadesátém osmém. Labuť. Dlouhý příběh."
+    replies:
+      flirt:
+        en: "Tell me the swan story. I've got time."
+        cs: "Povídej o té labuti. Mám čas."
+      joke:
+        en: "The swan won, I assume."
+        cs: "Labuť vyhrála, předpokládám."
+      dry:
+        en: "Small scratch. Good."
+        cs: "Malý škrábanec. Dobře."
+    reactions:
+      flirt:
+        en: "The swan was crossing. I stopped. The car behind me didn't. The swan just walked away. Very proud."
+        cs: "Labuť přecházela. Zastavil jsem. Auto za mnou ne. Labuť prostě odkráčela. Velmi hrdě."
+      joke:
+        en: "The swans always win in Berlin. Remember that."
+        cs: "Labutě v Berlíně vždycky vyhrají. Pamatuj si to."
+      dry:
+        en: "Small scratch, small paperwork. The best kind of evening."
+        cs: "Malý škrábanec, málo papírování. Nejlepší druh večera."
+  - npc:
+      en: "Here. My number, your number, two photos. Done. And a Pfannkuchen for you. You look like you need sugar. Shaky hands."
+      cs: "Tady. Moje číslo, tvoje číslo, dvě fotky. Hotovo. A kobliha pro tebe. Vypadáš, že potřebuješ cukr. Třesou se ti ruce."
+    replies:
+      flirt:
+        en: "Shaky because of you, maybe."
+        cs: "Možná se třesou kvůli tobě."
+      joke:
+        en: "Shaky from the cold. And guilt. Mostly cold."
+        cs: "Třesou se zimou. A pocitem viny. Hlavně zimou."
+      dry:
+        en: "Thank you. That's kind."
+        cs: "Děkuju. To je od tebe hezké."
+    reactions:
+      flirt:
+        en: "Ha! At my age, I'll take it. But eat the doughnut."
+        cs: "Cha! V mém věku to beru. Ale sněz tu koblihu."
+      joke:
+        en: "Guilt passes. Cold too. Doughnuts help with both."
+        cs: "Vina přejde. Zima taky. Kobliha pomáhá na obojí."
+      dry:
+        en: "Kind costs nothing. The doughnut cost one euro twenty."
+        cs: "Laskavost nic nestojí. Kobliha stála euro dvacet."
+  - npc:
+      en: "Right. The rain is easing. Drive slow on Leipziger, the cobbles at the edges get slippery. And look out for swans. You never know."
+      cs: "Tak. Déšť polevuje. Na Leipziger jezdi pomalu, dlažba u krajnic klouže. A dávej pozor na labutě. Člověk nikdy neví."
+    replies:
+      flirt:
+        en: "I'll look out for you, too."
+        cs: "Budu dávat pozor i na tebe."
+      joke:
+        en: "Swans on Leipziger? I'll keep my eyes open."
+        cs: "Labutě na Leipziger? Budu mít oči otevřené."
+      dry:
+        en: "Will do. Sorry again, and thanks."
+        cs: "Budu. Ještě jednou promiň a díky."
+    reactions:
+      flirt:
+        en: "Look out for ivory taxis. We're everywhere. Bye."
+        cs: "Dávej pozor na slonovinové taxíky. Jsme všude. Ahoj."
+      joke:
+        en: "Good. They're out there. Watching. Bye."
+        cs: "Dobře. Jsou tam venku. Dívají se. Ahoj."
+      dry:
+        en: "No more sorries. Just drive well. Bye."
+        cs: "Už žádné omluvy. Prostě jezdi dobře. Ahoj."

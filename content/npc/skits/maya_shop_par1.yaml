@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya covering the counter of a tiny bakery on Rue des Rosiers in the Marais for a friend, serving croissants and fresh bread at seven in the morning.
+id: maya_shop_par1
+character: maya
+context: shop
+city: paris
+beats:
+  - npc:
+      en: "Bonjour! Welcome. My friend owns this bakery, I'm just covering the counter. And the window display. Mostly the window display."
+      cs: "Bonjour! Vítej. Pekárna je kamarádky, já jen hlídám pult. A výlohu. Hlavně výlohu."
+    replies:
+      flirt:
+        en: "The view at the counter is the best thing here."
+        cs: "Nejlepší výhled je tady na pult."
+      joke:
+        en: "Do you bake, or just photograph?"
+        cs: "Ty pečeš, nebo jen fotíš?"
+      dry:
+        en: "One croissant, please."
+        cs: "Jeden croissant, prosím."
+    reactions:
+      flirt:
+        en: "Flattery at seven in the morning? Brave."
+        cs: "Lichotky v sedm ráno? Odvážné."
+      joke:
+        en: "I photograph. The oven doesn't trust me."
+        cs: "Fotím. Trouba mi nevěří."
+      dry:
+        en: "Coming up. Warm or very warm?"
+        cs: "Hned to bude. Teplý, nebo hodně teplý?"
+  - npc:
+      en: "These came out ten minutes ago. Listen. If you squeeze a baguette it crackles. That's how you know. I learned that yesterday."
+      cs: "Tyhle vyšly před deseti minutami. Poslouchej. Když zmáčkneš bagetu, zapraská. Podle toho to poznáš. Naučila jsem se to včera."
+    replies:
+      flirt:
+        en: "I'd listen to you explain bread all morning."
+        cs: "Výklad o chlebu od tebe? Klidně celé dopoledne."
+      joke:
+        en: "Yesterday? So you're the expert now."
+        cs: "Včera? Takže teď jsi expertka."
+      dry:
+        en: "Then a baguette too, please."
+        cs: "Tak i bagetu, prosím."
+    reactions:
+      flirt:
+        en: "All morning? The queue behind you disagrees."
+        cs: "Celé dopoledne? Fronta za tebou nesouhlasí."
+      joke:
+        en: "In the Marais, one day makes you a local."
+        cs: "V Marais tě jeden den udělá místní."
+      dry:
+        en: "Good choice. It crackled. I checked."
+        cs: "Dobrá volba. Zapraskala. Ověřila jsem to."
+  - npc:
+      en: "Can I ask a favour? Hold this croissant next to the window. The morning light on Rue des Rosiers is unreal. Five seconds."
+      cs: "Můžu poprosit? Podrž tenhle croissant u okna. Ranní světlo v Rue des Rosiers je neskutečné. Pět vteřin."
+    replies:
+      flirt:
+        en: "For you, ten seconds."
+        cs: "Pro tebe deset vteřin."
+      joke:
+        en: "Do I get to eat the model afterwards?"
+        cs: "Smím pak sníst modelku?"
+      dry:
+        en: "Fine. Five seconds."
+        cs: "Dobře. Pět vteřin."
+    reactions:
+      flirt:
+        en: "Ten! Generous. The croissant is blushing."
+        cs: "Deset! Štědré. Croissant se červená."
+      joke:
+        en: "The model is yours. It's the best-paid job in Paris."
+        cs: "Modelka je tvoje. Nejlíp placená práce v Paříži."
+      dry:
+        en: "Perfect. A little higher. ... Got it. You're a natural."
+        cs: "Perfektní. Trochu výš. ... Mám to. Jsi rozený talent."
+  - npc:
+      en: "The regulars come at half past seven. One gentleman buys the same thing every day and says nothing. It's the most Parisian thing I've seen."
+      cs: "Stálí zákazníci chodí v půl osmé. Jeden pán si každý den koupí totéž a neřekne ani slovo. Nic paříštějšího jsem neviděla."
+    replies:
+      flirt:
+        en: "I'd come every day too. For the service."
+        cs: "Tak sem budu chodit každý den. Kvůli obsluze."
+      joke:
+        en: "Maybe he's saving his words for lunch."
+        cs: "Možná si šetří slova na oběd."
+      dry:
+        en: "A routine is a good thing."
+        cs: "Pravidelnost je dobrá věc."
+    reactions:
+      flirt:
+        en: "Then I'd have to cover the counter every day. Hmm. Tempting."
+        cs: "To bych tu musela hlídat pult každý den. Hm. Lákavé."
+      joke:
+        en: "Ha! Lunch is a very serious matter here."
+        cs: "Cha! Oběd je tady velmi vážná věc."
+      dry:
+        en: "He tips in coins. Always exact. I adore him."
+        cs: "Dýško dává v drobných. Vždycky přesně. Zbožňuju ho."
+  - npc:
+      en: "That's a croissant, a baguette and a modelling contract. On the house today. Don't tell my friend. Bonne journée!"
+      cs: "Takže croissant, bageta a modelingová smlouva. Dneska na účet podniku. Neříkej to kamarádce. Bonne journée!"
+    replies:
+      flirt:
+        en: "Same time tomorrow?"
+        cs: "Zítra ve stejnou dobu?"
+      joke:
+        en: "My lips are sealed. With butter."
+        cs: "Mlčím jako hrob. Zalepený máslem."
+      dry:
+        en: "Thank you. Have a good shift."
+        cs: "Děkuju. Ať se směna daří."
+    reactions:
+      flirt:
+        en: "Tomorrow I'm back to influencing. But I'll leave you a croissant."
+        cs: "Zítra už zase influencuju. Ale croissant ti tu nechám."
+      joke:
+        en: "Ha! The best kind of secret. Bye!"
+        cs: "Cha! Nejlepší druh tajemství. Ahoj!"
+      dry:
+        en: "Thanks! Enjoy the crackle."
+        cs: "Díky! Užij si to praskání."

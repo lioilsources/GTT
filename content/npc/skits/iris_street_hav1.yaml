@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris browsing the second-hand book stalls under the trees of Plaza de Armas in Old Havana on a hot afternoon.
+id: iris_street_hav1
+character: iris
+context: street
+city: havana
+beats:
+  - npc:
+      en: "Hi. Don't move. You're standing in front of a stall with a 1940s poetry book. I've been looking for it for a year."
+      cs: "Ahoj. Nehýbej se. Stojíš před stánkem s knihou básní ze čtyřicátých let. Hledám ji rok."
+    replies:
+      flirt:
+        en: "I'll stand here as long as you want."
+        cs: "Budu tu stát, jak dlouho budeš chtít."
+      joke:
+        en: "Should I guard it? I'm a very good bookshelf."
+        cs: "Mám ji hlídat? Jsem velmi dobrá knihovna."
+      dry:
+        en: "Sorry. Here, I'll step aside."
+        cs: "Promiň. Uhnu ti."
+    reactions:
+      flirt:
+        en: "Just until I pay. Then you're free."
+        cs: "Jen dokud nezaplatím. Pak jsi volný."
+      joke:
+        en: "You're a bookshelf that blocks the books. Step aside, please."
+        cs: "Jsi knihovna, která zakrývá knihy. Uhni, prosím."
+      dry:
+        en: "Thank you. Very polite."
+        cs: "Děkuju. Velmi zdvořilé."
+  - npc:
+      en: "The pages are yellow and soft, like old napkins. The seller says it smells of the sea. Everything here smells of the sea."
+      cs: "Stránky jsou žluté a měkké jako staré ubrousky. Prodavač říká, že voní mořem. Tady voní mořem všechno."
+    replies:
+      flirt:
+        en: "You smell of the sea too. In a good way."
+        cs: "Ty taky voníš mořem. V dobrém."
+      joke:
+        en: "Even the ice cream?"
+        cs: "I zmrzlina?"
+      dry:
+        en: "Old paper lasts surprisingly well here."
+        cs: "Starý papír tu vydrží překvapivě dobře."
+    reactions:
+      flirt:
+        en: "That's... sunscreen. But thank you."
+        cs: "To je... opalovací krém. Ale díky."
+      joke:
+        en: "Especially the ice cream. Salted coconut."
+        cs: "Zmrzlina obzvlášť. Slaný kokos."
+      dry:
+        en: "Surprisingly. With all this humidity. It's a small miracle."
+        cs: "Překvapivě. Při té vlhkosti. Je to malý zázrak."
+  - npc:
+      en: "I'll read it on a bench in the shade. The ceiba trees here are older than the book. Older than everything."
+      cs: "Budu ji číst na lavičce ve stínu. Zdejší ceiby jsou starší než ta kniha. Starší než všechno."
+    replies:
+      flirt:
+        en: "Mind if I sit at the other end of the bench?"
+        cs: "Nevadí, když si sednu na druhý konec lavičky?"
+      joke:
+        en: "Older than the jokes I'm about to make."
+        cs: "Starší než vtipy, které se chystám říct."
+      dry:
+        en: "The shade is the best place in this heat."
+        cs: "V tomhle vedru je stín nejlepší místo."
+    reactions:
+      flirt:
+        en: "The other end. It's a long bench. Fine."
+        cs: "Druhý konec. Je to dlouhá lavička. Dobře."
+      joke:
+        en: "That's not possible. But I'll accept the warning."
+        cs: "To není možné. Ale varování beru."
+      dry:
+        en: "The only place. I've tested them all."
+        cs: "Jediné místo. Vyzkoušela jsem všechna."
+  - npc:
+      en: "Listen to this line: 'the city leans on the sea like a tired friend.' That's the Malecón. Exactly that."
+      cs: "Poslechni si tenhle verš: „město se opírá o moře jako unavený přítel.“ To je Malecón. Přesně to."
+    replies:
+      flirt:
+        en: "You read poetry beautifully."
+        cs: "Čteš poezii krásně."
+      joke:
+        en: "And the sea leans back. With waves."
+        cs: "A moře se opírá zpátky. Vlnami."
+      dry:
+        en: "That's a good line. Who wrote it?"
+        cs: "To je dobrý verš. Kdo ho napsal?"
+    reactions:
+      flirt:
+        en: "I read it quietly. You were listening carefully. That's the trick."
+        cs: "Četla jsem potichu. Ty jsi pozorně poslouchal. V tom je trik."
+      joke:
+        en: "Ha. Every evening. People get wet. Friendship is complicated."
+        cs: "Cha. Každý večer. Lidi zmoknou. Přátelství je složité."
+      dry:
+        en: "Someone nobody remembers. That's why it was so cheap."
+        cs: "Někdo, koho si nikdo nepamatuje. Proto byla tak levná."
+  - npc:
+      en: "Okay. I'm going to the bench. Thank you for moving. And for listening. Bye."
+      cs: "Dobře. Jdu na lavičku. Díky, že jsi uhnul. A že jsi poslouchal. Ahoj."
+    replies:
+      flirt:
+        en: "Read me another line next time."
+        cs: "Příště mi přečti další verš."
+      joke:
+        en: "I'll be the bookshelf next to the bench."
+        cs: "Budu knihovna vedle lavičky."
+      dry:
+        en: "Enjoy the book. See you around."
+        cs: "Užij si knihu. Uvidíme se."
+    reactions:
+      flirt:
+        en: "Maybe. If you find me another lost book. Bye."
+        cs: "Možná. Když mi najdeš další ztracenou knihu. Ahoj."
+      joke:
+        en: "Bookshelves don't talk. Practise that. Bye."
+        cs: "Knihovny nemluví. Trénuj to. Ahoj."
+      dry:
+        en: "I will. It's a good one. Bye."
+        cs: "Užiju. Je dobrá. Ahoj."

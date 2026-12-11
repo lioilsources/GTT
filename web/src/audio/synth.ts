@@ -39,6 +39,9 @@ function resonator(f: number, q: number, sr: number): Res {
   return { g: (1 - r * r) * 0.5, a1: 2 * r * Math.cos(w), a2: r * r };
 }
 
+/** Length of the tank thump (specs/audio.md "Rána"). */
+const THUMP_S = 0.25;
+
 export class EngineSynth {
   private profile: EngineProfile;
   private maxRpm: number;
@@ -83,6 +86,12 @@ export class EngineSynth {
   private rum1 = 0;
   private rum2 = 0;
   private rng = 1;
+  /** Tank impact thump (specs/audio.md "Rána"): time since start (s), strength, own noise and filters. */
+  private thT = 1;
+  private thA = 0;
+  private thRng = 7;
+  private thLp = 0;
+  private thHpLp = 0;
 
   constructor(private readonly rate: number, profile: EngineProfile, private readonly mix: SynthMix) {
     this.profile = profile;
@@ -127,6 +136,21 @@ export class EngineSynth {
   setVolumes(engine: number, tyres: number): void {
     this.tEngineVol = engine;
     this.tTyresVol = tyres;
+  }
+
+  /** One thump of strength a (0…1): 70 Hz boom, low noise, a tinny click; 0.25 s. */
+  thump(a: number): void {
+    this.thT = 0;
+    this.thA = Math.max(0, Math.min(1, a));
+  }
+
+  private thNoise(): number {
+    let x = this.thRng;
+    x ^= x << 13;
+    x ^= x >>> 17;
+    x ^= x << 5;
+    this.thRng = x >>> 0;
+    return (this.thRng / 4294967296) * 2 - 1;
   }
 
   /** Run (1) or fade to silence over [fadeS] (0). */
@@ -210,6 +234,13 @@ export class EngineSynth {
         this.rum1 += (noise - this.rum1) * c;
         this.rum2 += (this.rum1 - this.rum2) * c;
         tyres += this.rum2 * this.rum * 4;
+      }
+      if (this.thT < THUMP_S) {
+        const t = this.thT, nz = this.thNoise();
+        this.thLp += (nz - this.thLp) * (1 - Math.exp((-TAU * 400) / sr));
+        this.thHpLp += (nz - this.thHpLp) * (1 - Math.exp((-TAU * 2000) / sr));
+        tyres += this.thA * (Math.sin(TAU * 70 * t) * Math.exp(-t / 0.09) + this.thLp * 2 * Math.exp(-t / 0.06) + 0.3 * (nz - this.thHpLp) * Math.exp(-t / 0.02));
+        this.thT += 1 / sr;
       }
       const x = this.mix.master * this.run * (eng * this.engineVol + tyres * this.tyresVol);
       const y = (x * (27 + x * x)) / (27 + 9 * x * x);

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player nudged Dana's car at the lights on the Strand by Somerset House in grey drizzle, both keeping left. Light scratch, nobody hurt.
+id: dana_crash_lon1
+character: dana
+context: crash
+city: london
+beats:
+  - npc:
+      en: "Okay. Stop. The Strand, drizzle, a red light, and now a bump. I was keeping left. You were keeping close."
+      cs: "Dobře. Stůj. Strand, mrholení, červená a teď ještě ťukanec. Já se držím vlevo. Ty se držíš blízko. Moc blízko."
+    replies:
+      flirt:
+        en: "At least I picked a car with a calm driver."
+        cs: "Aspoň mám štěstí na klidnou řidičku."
+      joke:
+        en: "The drizzle made me do it. Ask anyone."
+        cs: "Za to může mrholení. Zeptej se kohokoli."
+      dry:
+        en: "Sorry, that was me. Are you all right?"
+        cs: "Promiň, to je moje chyba. Jsi v pořádku?"
+    reactions:
+      flirt:
+        en: "Calm is a skill. Today it's on overtime."
+        cs: "Klid je dovednost. Dnes jede přesčas."
+      joke:
+        en: "The drizzle has an alibi. It's always here."
+        cs: "Mrholení má alibi. Je tu pořád."
+      dry:
+        en: "I'm fine. Nobody's hurt. Thank you for asking that first."
+        cs: "Jsem v pořádku. Nikomu nic není. Díky, že tohle byla první otázka."
+  - npc:
+      en: "A scratch on the bumper. Small. The bus behind us is very patient, which in London means it isn't. Let's pull in by Somerset House."
+      cs: "Škrábanec na nárazníku. Malý. Autobus za námi je velmi trpělivý, což v Londýně znamená, že není. Zajeďme ke kraji u Somerset House."
+    replies:
+      flirt:
+        en: "Lead the way. I'll follow. At a polite distance."
+        cs: "Veď. Pojedu za tebou. V zdvořilé vzdálenosti."
+      joke:
+        en: "The bus is just jealous it wasn't involved."
+        cs: "Autobus jen žárlí, že u toho nebyl."
+      dry:
+        en: "Pulling in now. Hazards on."
+        cs: "Zajíždím ke kraji. Výstražná světla zapnutá."
+    reactions:
+      flirt:
+        en: "A polite distance. Finally, the right number."
+        cs: "Zdvořilá vzdálenost. Konečně to správné číslo."
+      joke:
+        en: "That bus has seen worse. It has seen everything."
+        cs: "Ten autobus viděl horší věci. Viděl všechno."
+      dry:
+        en: "Hazards on. Thank you. Efficient."
+        cs: "Výstražná světla svítí. Děkuju. Efektivní."
+  - npc:
+      en: "I'm carrying the slides for a board meeting at nine. On paper. Somebody up there still prints. Let me check. Dry. Every page."
+      cs: "Vezu podklady na poradu vedení v devět. Na papíře. Někdo nahoře pořád tiskne. Moment, zkontroluju. Suché. Všechny stránky."
+    replies:
+      flirt:
+        en: "Lucky slides. They get to be with you all morning."
+        cs: "Šťastné slajdy. Budou s tebou celé dopoledne."
+      joke:
+        en: "Tell the board the crash was a team-building exercise."
+        cs: "Řekni vedení, že ťukanec byl teambuilding."
+      dry:
+        en: "Good. The important part survived."
+        cs: "Dobře. To důležité přežilo."
+    reactions:
+      flirt:
+        en: "They'll be with the board. I'll be explaining them. Not romantic."
+        cs: "Budou s vedením. Já je budu vysvětlovat. Nic romantického."
+      joke:
+        en: "They'd ask for a follow-up. They always ask for a follow-up."
+        cs: "Chtěli by navazující schůzku. Vždycky chtějí navazující schůzku."
+      dry:
+        en: "Exactly. A bumper can wait. Paper can't."
+        cs: "Přesně. Nárazník počká. Papír ne."
+  - npc:
+      en: "Photos of both cars, numbers exchanged, done. Quickly, before the drizzle turns into proper rain. It's thinking about it."
+      cs: "Fotky obou aut, výměna čísel, hotovo. Rychle, než se z mrholení stane pořádný déšť. Už o tom přemýšlí."
+    replies:
+      flirt:
+        en: "Stand closer to the wall. It's drier next to you."
+        cs: "Stoupni si blíž ke zdi. Vedle tebe je sucho."
+      joke:
+        en: "London rain thinks about everything for hours."
+        cs: "Londýnský déšť přemýšlí o všem celé hodiny."
+      dry:
+        en: "Sending my number now."
+        cs: "Posílám ti číslo."
+    reactions:
+      flirt:
+        en: "Drier, yes. Closer, no. Nice try."
+        cs: "Sušší ano. Blíž ne. Pěkný pokus."
+      joke:
+        en: "Then it decides at the worst moment. Like my CEO."
+        cs: "A pak se rozhodne v nejhorší chvíli. Jako můj ředitel."
+      dry:
+        en: "Received. Saved as 'Strand, bumper'. Fitting."
+        cs: "Došlo. Uložené jako „Strand, nárazník“. Sedí to."
+  - npc:
+      en: "Done. Six minutes. With a bus breathing on us, that's a record. Keep left and keep your distance. Bye."
+      cs: "Hotovo. Šest minut. S autobusem za zády je to rekord. Drž se vlevo a drž odstup. Ahoj."
+    replies:
+      flirt:
+        en: "Next time I'll keep left of you. Close, but legal."
+        cs: "Příště se budu držet vlevo od tebe. Blízko, ale podle předpisů."
+      joke:
+        en: "I'll keep my distance. From buses, from drizzle, from bumpers."
+        cs: "Budu držet odstup. Od autobusů, od mrholení, od nárazníků."
+      dry:
+        en: "Will do. Sorry again."
+        cs: "Budu. Ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "Legal is a good start. Bye."
+        cs: "Podle předpisů je dobrý začátek. Ahoj."
+      joke:
+        en: "From the drizzle? Good luck. This is London. Bye."
+        cs: "Od mrholení? Hodně štěstí. Tohle je Londýn. Ahoj."
+      dry:
+        en: "Apology accepted. Twice. Bye."
+        cs: "Omluva přijata. Dvakrát. Ahoj."

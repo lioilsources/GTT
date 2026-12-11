@@ -1,0 +1,30 @@
+# Hand-curated Jakarta landmarks (same rules as nyc/landmarks.yaml). Coordinates approximate; Ol1n checks (M19).
+# R10 / X5: public buildings, mosques, churches, temples, museums and parks by their real Indonesian
+# name; no banks, hotels, malls or brands (Bundaran HI is named by its monument). X7: no flags,
+# political symbols or government and military sites (the Presidential Palace is not a landmark).
+landmarks:
+  - {id: monas, name: Monumen Nasional, lat: -6.17539, lon: 106.82715, height_m: 132, hero: true}
+  - {id: istiqlal, name: Masjid Istiqlal, lat: -6.16994, lon: 106.83093, height_m: 60, hero: true}
+  - {id: jakarta_cathedral, name: Gereja Katedral Jakarta, lat: -6.16925, lon: 106.83313, height_m: 60, hero: true}
+  - {id: fatahillah_square, name: Taman Fatahillah, lat: -6.13505, lon: 106.81325, kind: plaza, hero: true}
+  - {id: jakarta_history_museum, name: Museum Sejarah Jakarta, lat: -6.13450, lon: 106.81300, height_m: 25, hero: true}
+  - {id: wayang_museum, name: Museum Wayang, lat: -6.13465, lon: 106.81220, height_m: 12, hero: true}
+  - {id: ceramics_museum_jakarta, name: Museum Seni Rupa dan Keramik, lat: -6.13470, lon: 106.81400, height_m: 15, hero: true}
+  - {id: toko_merah, name: Toko Merah, lat: -6.13440, lon: 106.81130, height_m: 14, hero: true}
+  - {id: kota_intan_bridge, name: Jembatan Kota Intan, lat: -6.12900, lon: 106.81170, kind: plaza, hero: true}
+  - {id: sunda_kelapa, name: Pelabuhan Sunda Kelapa, lat: -6.12290, lon: 106.80960, kind: plaza, hero: true}
+  - {id: menara_syahbandar, name: Menara Syahbandar, lat: -6.12860, lon: 106.80860, height_m: 12, hero: true}
+  - {id: museum_bahari, name: Museum Bahari, lat: -6.12690, lon: 106.80800, height_m: 12, hero: true}
+  - {id: jakarta_kota_station, name: Stasiun Jakarta Kota, lat: -6.13760, lon: 106.81470, height_m: 18, hero: true}
+  - {id: gereja_sion, name: Gereja Sion, lat: -6.13780, lon: 106.81850, height_m: 14, hero: true}
+  - {id: vihara_dharma_bhakti, name: Vihara Dharma Bhakti, lat: -6.14390, lon: 106.81310, height_m: 9, hero: true}
+  - {id: national_museum_jakarta, name: Museum Nasional, lat: -6.17640, lon: 106.82170, height_m: 15, hero: true}
+  - {id: national_gallery_jakarta, name: Galeri Nasional Indonesia, lat: -6.17850, lon: 106.83280, height_m: 12, hero: true}
+  - {id: gedung_kesenian_jakarta, name: Gedung Kesenian Jakarta, lat: -6.16660, lon: 106.83420, height_m: 15, hero: true}
+  - {id: pasar_baru, name: Pasar Baru, lat: -6.16400, lon: 106.83500, kind: plaza, hero: true}
+  - {id: lapangan_banteng, name: Lapangan Banteng, lat: -6.17080, lon: 106.83550, kind: plaza, hero: true}
+  - {id: gambir_station, name: Stasiun Gambir, lat: -6.17670, lon: 106.83060, height_m: 20, hero: true}
+  - {id: taman_suropati, name: Taman Suropati, lat: -6.19960, lon: 106.83250, kind: plaza, hero: true}
+  - {id: taman_ismail_marzuki, name: Taman Ismail Marzuki, lat: -6.18970, lon: 106.83930, height_m: 25, hero: true}
+  - {id: selamat_datang, name: Monumen Selamat Datang, lat: -6.19500, lon: 106.82310, kind: plaza, hero: true}
+  - {id: gelora_bung_karno, name: Stadion Utama Gelora Bung Karno, lat: -6.21850, lon: 106.80190, height_m: 40, hero: true}

@@ -1,0 +1,30 @@
+# Hand-curated Paris landmarks (same rules as nyc/landmarks.yaml). Coordinates approximate; Ol1n checks (M14).
+# R10 / X5: monuments, churches, museums, bridges, gardens and squares by their real French name;
+# the Moulin Rouge only as the historic place by its name, no logo. X7: no flags or political
+# symbols; the Hôtel de Ville and the Invalides as historic buildings (square, dome), not as offices.
+landmarks:
+  - {id: tour_eiffel, name: Tour Eiffel, lat: 48.85880, lon: 2.29380, height_m: 330, hero: true}
+  - {id: trocadero, name: Trocadéro, lat: 48.86250, lon: 2.28750, kind: plaza, hero: true}
+  - {id: arc_de_triomphe, name: Arc de Triomphe, lat: 48.87380, lon: 2.29500, height_m: 50, hero: true}
+  - {id: grand_palais, name: Grand Palais, lat: 48.86610, lon: 2.31250, height_m: 45, hero: true}
+  - {id: pont_alexandre_iii, name: Pont Alexandre III, lat: 48.86390, lon: 2.31360, kind: plaza, hero: true}
+  - {id: invalides, name: Hôtel des Invalides, lat: 48.85450, lon: 2.31250, height_m: 107, hero: true}
+  - {id: place_concorde, name: Place de la Concorde, lat: 48.86560, lon: 2.32120, kind: plaza, hero: true}
+  - {id: madeleine, name: La Madeleine, lat: 48.87000, lon: 2.32450, height_m: 30, hero: true}
+  - {id: opera_garnier, name: Opéra Garnier, lat: 48.87200, lon: 2.33160, height_m: 56, hero: true}
+  - {id: tuileries, name: Jardin des Tuileries, lat: 48.86270, lon: 2.32700, kind: plaza, hero: true}
+  - {id: musee_orsay, name: Musée d'Orsay, lat: 48.86000, lon: 2.32660, height_m: 35, hero: true}
+  - {id: louvre, name: Pyramide du Louvre, lat: 48.86110, lon: 2.33580, height_m: 22, hero: true}
+  - {id: palais_royal, name: Palais-Royal, lat: 48.86500, lon: 2.33770, kind: plaza, hero: true}
+  - {id: pont_neuf, name: Pont Neuf, lat: 48.85710, lon: 2.34130, kind: plaza, hero: true}
+  - {id: sainte_chapelle, name: Sainte-Chapelle, lat: 48.85540, lon: 2.34500, height_m: 42, hero: true}
+  - {id: notre_dame, name: Notre-Dame de Paris, lat: 48.85300, lon: 2.34990, height_m: 69, hero: true}
+  - {id: hotel_de_ville, name: Hôtel de Ville, lat: 48.85660, lon: 2.35220, height_m: 50, hero: true}
+  - {id: centre_pompidou, name: Centre Pompidou, lat: 48.86060, lon: 2.35220, height_m: 42, hero: true}
+  - {id: place_des_vosges, name: Place des Vosges, lat: 48.85560, lon: 2.36550, kind: plaza, hero: true}
+  - {id: colonne_juillet, name: Colonne de Juillet, lat: 48.85320, lon: 2.36920, height_m: 52, hero: true}
+  - {id: pantheon_paris, name: Panthéon, lat: 48.84620, lon: 2.34640, height_m: 83, hero: true}
+  - {id: jardin_luxembourg, name: Jardin du Luxembourg, lat: 48.84830, lon: 2.33950, kind: plaza, hero: true}
+  - {id: saint_germain_des_pres, name: Saint-Germain-des-Prés, lat: 48.85400, lon: 2.33430, height_m: 50, hero: true}
+  - {id: moulin_rouge, name: Moulin Rouge, lat: 48.88410, lon: 2.33220, height_m: 15, hero: true}
+  - {id: sacre_coeur, name: Sacré-Cœur, lat: 48.88670, lon: 2.34310, height_m: 83, hero: true}
