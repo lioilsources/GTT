@@ -218,6 +218,10 @@ flutter:
     - assets/shared/assets/npc/rio/
     - assets/shared/assets/npc/hongkong/
     - assets/shared/assets/npc/havana/
+    - assets/shared/assets/npc/paris/
+    - assets/shared/assets/npc/london/
+    - assets/shared/assets/npc/berlin/
+    - assets/shared/assets/npc/rome/
     - assets/shared/assets/postcards/nyc/
     - assets/shared/assets/postcards/prague/
     - assets/shared/assets/postcards/tokyo/
@@ -239,6 +243,9 @@ flutter:
     - assets/shared/assets/cities/london/surface/
     - assets/shared/assets/cities/berlin/surface/
     - assets/shared/assets/cities/rome/surface/
+    - assets/shared/assets/cities/tehran/surface/
+    - assets/shared/assets/cities/jakarta/surface/
+    - assets/shared/assets/cities/buenosaires/surface/
     - assets/shared/assets/souvenirs/
     - assets/shared/assets/garage/decals/
     - assets/shared/assets/garage/wheels/
