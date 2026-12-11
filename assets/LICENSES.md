@@ -167,3 +167,10 @@ s omezující licencí (Illustrious-XL).
 | `postcards/berlin/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8 s2411–2412 (`tools/art/make_berlin1.py postcards` + `clean_jobs.py` v2), výběr, ploché přebarvení vlajek (i na Reichstagu), orlice u Památníku zdi, písmene „M“ ve fontáně u Rudé radnice a nápisu na muzeu, ořez rámečků (`tools/art/berlin_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
 | `photos/berlin/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2431–2432, výběr a ploché přebarvení vlajek, 1080×1350, 256 barev |
 
+## Řím (styl M, římská terakota a travertin)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/rome/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8 s2511–2512 (`tools/art/make_rome1.py postcards` + `clean_jobs.py` v2), výběr, ploché přebarvení kulatých log podobných metru, cedulí, erbu a malých vlajek, ořez papírového okraje (`tools/art/rome_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+| `photos/rome/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2531–2532, výběr a ploché přebarvení log, cedulí a vlajek, 1080×1350, 256 barev |
+
