@@ -41,7 +41,7 @@ def job(name, w, h, seed, prompt, neg=NEG):
 P = {
  "tour_eiffel": "the Eiffel Tower, a tall wrought iron lattice tower in warm bronze brown rising on four curved "
                 "arched legs above the long green lawns of the Champ de Mars, rows of clipped chestnut trees, "
-                "a few small adult strollers on gravel paths",
+                "a few small adult walkers on gravel paths",
  "trocadero": "the Trocadéro gardens, two long curved pale stone wings of a 1930s palace framing a wide terrace, "
               "terraced fountains with water jets cascading toward the river, the iron lattice tower across the "
               "water",

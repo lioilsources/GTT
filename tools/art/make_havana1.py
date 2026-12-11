@@ -60,7 +60,7 @@ P = {
              "the start of the seafront, the bay entrance and the lighthouse on the far headland behind",
  "malecon": "the Malecón seafront in Havana, a long curving sea wall with waves splashing over it, a wide "
             "seaside avenue and a row of weathered pastel colonial buildings with arcades, a few small adult "
-            "strollers on the wall",
+            "walkers on the wall",
  "paseo_del_prado": "the Paseo del Prado in Havana, a raised tree-lined promenade with a marble floor, stone "
                     "benches, ornate iron lamps and bronze lion statues on low pedestals, pastel buildings on "
                     "both sides",

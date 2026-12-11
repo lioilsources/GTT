@@ -90,7 +90,7 @@ P = {
                   "adult tango dancers, old colonial houses with iron balconies around",
  "plaza_san_martin_ba": "the Plaza San Martín, a large hilly park with huge old ombú and rubber trees, sloping "
                         "lawns, curved paths and benches, an ornate French style palace and tall towers on the "
-                        "edge, small adult strollers, no statue",
+                        "edge, small adult walkers, no statue",
  "torre_monumental": "the Torre Monumental, an English style red brick and white stone clock tower with a green "
                      "copper cupola, plain round clock faces with simple marks and no numerals, standing in a "
                      "small plaza near a big railway station with palm trees",
@@ -193,7 +193,7 @@ elif mode == "fix1":
     # crest, garbled shop signs, prams. Re-render with blank signage (seeds 2821-2822, 2833-2834).
     CLEAN = ("full bleed illustration edge to edge with no border and no frame, no flags, no bunting, no banners, "
              "blank facades without names or plaques, shopfronts and awnings plain with no lettering at all, no "
-             "marquee letters, no crest or emblem, no prams or strollers")
+             "marquee letters, no crest or emblem, no prams or walkers")
     NEGF = (NEG + ", flag, flagpole, bunting, banner, plaque, name on the facade, signboard, shop sign, marquee, "
             "lettering, crest, emblem, club badge, frame, border, pram, stroller")
     for k in ("galerias_pacifico", "la_bombonera", "mercado_san_telmo", "museo_bellas_artes_ba",

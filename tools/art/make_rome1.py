@@ -52,7 +52,7 @@ P = {
                      "turquoise pool, the attic above completely blank, small adult visitors on the steps",
  "piazza_navona": "Piazza Navona, a long oval baroque square lined with ochre and pink palazzi, a fountain with "
                   "large marble river figures around a rocky base supporting a tall obelisk with a plain pointed "
-                  "tip, a church facade with a dome and two bell towers, small adult strollers",
+                  "tip, a church facade with a dome and two bell towers, small adult walkers",
  "scalinata_trinita_dei_monti": "the Spanish Steps, a wide sweeping baroque stairway in travertine climbing a "
                                 "hillside in curved flights and terraces to a church with two bell towers and "
                                 "a plain obelisk, pink azaleas in pots on the steps, a small boat-shaped "
@@ -111,7 +111,7 @@ P = {
                     "towers, umbrella pines and cypresses behind",
  "villa_borghese": "the park of Villa Borghese, wide green lawns and alleys of tall umbrella pines, a small "
                    "Ionic temple on an island in a little lake with rowing boats, a white villa with a loggia in "
-                   "the distance, small adult strollers",
+                   "the distance, small adult walkers",
  "santa_maria_maggiore": "the basilica of Santa Maria Maggiore, a broad baroque facade with a two-storey loggia "
                          "of arches in cream travertine, two small domes and the tallest Romanesque brick bell "
                          "tower in Rome, a tall column on a pedestal in the square in front",

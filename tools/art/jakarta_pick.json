@@ -1,22 +1,71 @@
 {
  "postcards": {
+  "ceramics_museum_jakarta": 2724,
+  "fatahillah_square": 2724,
   "gambir_station": 2712,
   "gedung_kesenian_jakarta": 2712,
   "gelora_bung_karno": 2711,
   "gereja_sion": 2711,
+  "istiqlal": 2724,
+  "jakarta_cathedral": 2724,
+  "jakarta_history_museum": 2724,
+  "jakarta_kota_station": 2724,
+  "kota_intan_bridge": 2724,
+  "lapangan_banteng": 2724,
+  "menara_syahbandar": 2724,
   "monas": 2711,
+  "museum_bahari": 2723,
+  "national_gallery_jakarta": 2724,
+  "national_museum_jakarta": 2724,
+  "pasar_baru": 2724,
+  "selamat_datang": 2724,
   "sunda_kelapa": 2711,
+  "taman_ismail_marzuki": 2724,
   "taman_suropati": 2712,
+  "toko_merah": 2724,
   "vihara_dharma_bhakti": 2711,
   "wayang_museum": 2711
  },
  "photos": {
   "photo_fatahillah_bikes": 2732,
+  "photo_istiqlal_cathedral": 2735,
+  "photo_kota_intan": 2735,
   "photo_monas_lawn": 2731,
   "photo_petak_sembilan": 2731,
-  "photo_sudirman_towers": 2732
+  "photo_pinisi_harbour": 2735,
+  "photo_sudirman_towers": 2732,
+  "photo_thamrin_skyline": 2736
  },
  "souvenirs": {},
- "_fix": {},
+ "_fix": {
+  "postcards/national_museum_jakarta": [
+   [
+    430,
+    370,
+    780,
+    496
+   ]
+  ],
+  "photos/photo_fatahillah_bikes": [
+   [
+    212,
+    360,
+    254,
+    518
+   ],
+   [
+    958,
+    368,
+    1088,
+    428
+   ],
+   [
+    778,
+    458,
+    938,
+    498
+   ]
+  ]
+ },
  "_crop": {}
 }
