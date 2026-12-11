@@ -2,23 +2,79 @@
  "postcards": {
   "abgineh_museum": 2612,
   "artists_forum": 2612,
+  "azadi_tower": 2625,
+  "bagh_e_melli_gate": 2626,
   "carpet_museum": 2612,
+  "city_theater_tehran": 2626,
+  "contemporary_art_museum": 2626,
+  "daneshjoo_park": 2625,
+  "ferdowsi_square": 2626,
+  "golestan_palace": 2626,
+  "grand_bazaar_tehran": 2625,
   "hasan_abad_square": 2612,
+  "laleh_park": 2625,
+  "lalehzar_street": 2625,
   "masoudieh_palace": 2611,
+  "national_museum_iran": 2625,
   "negarestan_garden": 2612,
+  "sabzeh_meydan": 2625,
+  "saint_sarkis": 2626,
   "sepahsalar_mosque": 2611,
+  "shams_ol_emareh": 2626,
   "tabiat_bridge": 2612,
-  "university_tehran_gate": 2611
+  "toopkhaneh_square": 2626,
+  "university_tehran_gate": 2611,
+  "valiasr_street": 2625
  },
  "photos": {
   "photo_alborz": 2631,
   "photo_azadi_tower": 2631,
   "photo_bazaar_lanes": 2631,
+  "photo_golestan_tiles": 2637,
   "photo_sepahsalar": 2631,
+  "photo_tabiat_bridge": 2638,
   "photo_university_gate": 2631,
   "photo_valiasr_planes": 2632
  },
- "souvenirs": {},
- "_fix": {},
- "_crop": {}
+ "souvenirs": {
+  "souvenir_carpet_bazaar": 2641,
+  "souvenir_miniature_ferdowsi": 2641,
+  "souvenir_turquoise_manouchehri": 2641
+ },
+ "_fix": {
+  "postcards/city_theater_tehran": [
+   [
+    400,
+    812,
+    752,
+    868,
+    [
+     330,
+     840
+    ]
+   ]
+  ],
+  "postcards/national_museum_iran": [
+   [
+    446,
+    394,
+    728,
+    440
+   ]
+  ]
+ },
+ "_crop": {
+  "postcards/masoudieh_palace": [
+   44,
+   44,
+   1043,
+   1313
+  ],
+  "postcards/sepahsalar_mosque": [
+   43,
+   43,
+   1044,
+   1316
+  ]
+ }
 }
