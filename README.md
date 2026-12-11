@@ -20,9 +20,9 @@ Zadání: [Prompts/](Prompts/) (00–07), postup: [plans/PROGRESS.md](plans/PROG
 | Minihry v katalogu | 48 (web 48, Flutter 48) |
 | Auta | 58 |
 | Památky | 387 |
-| Skity NPC | 150 |
+| Skity NPC | 250 |
 | Testy | 3343 / 3343 prochází (2026-12-10T20:50) |
-| Funkce (`parity.yaml`) | 143 v obou klientech, 0 jen web, 0 jen Flutter, 5 rozpracováno |
+| Funkce (`parity.yaml`) | 140 v obou klientech, 0 jen web, 0 jen Flutter, 9 rozpracováno |
 
 _Stav k 2026-12-11, generuje `metro progress`._
 <!-- /metro:status -->

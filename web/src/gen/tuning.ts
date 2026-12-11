@@ -1126,6 +1126,8 @@ export class TuningDrive {
   overspeedMps: number;
   /** auto-cruise cancels the downhill slope pull up to this (specs/drive.md v2) */
   cruiseHoldMps2: number;
+  /** throttle from a game controller (specs/drive.md v8) */
+  readonly pedal: TuningDrivePedal;
   /** 1/s */
   dragLinear: number;
   /** 1/m */
@@ -1184,6 +1186,7 @@ export class TuningDrive {
     this.engineBrakeMps2 = r.d('engine_brake_mps2');
     this.overspeedMps = r.d('overspeed_mps');
     this.cruiseHoldMps2 = r.d('cruise_hold_mps2');
+    this.pedal = new TuningDrivePedal(r.sub('pedal'));
     this.dragLinear = r.d('drag_linear');
     this.dragQuadratic = r.d('drag_quadratic');
     this.handbrakeDecelMps2 = r.d('handbrake_decel_mps2');
@@ -1225,6 +1228,7 @@ export class TuningDrive {
       engine_brake_mps2: this.engineBrakeMps2,
       overspeed_mps: this.overspeedMps,
       cruise_hold_mps2: this.cruiseHoldMps2,
+      pedal: this.pedal.toJson(),
       drag_linear: this.dragLinear,
       drag_quadratic: this.dragQuadratic,
       handbrake_decel_mps2: this.handbrakeDecelMps2,
@@ -1245,6 +1249,40 @@ export class TuningDrive {
       drivetrain: this.drivetrain.toJson(),
     };
   }
+}
+
+/** throttle from a game controller (specs/drive.md v8) */
+export class TuningDrivePedal {
+  /** engine braking off the throttle above brake_min_mps */
+  coastMps2: number;
+  /** trigger at or above this counts as full throttle */
+  full: number;
+
+  constructor(r: R) {
+    this.coastMps2 = r.d('coast_mps2');
+    this.full = r.d('full');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      coast_mps2: this.coastMps2,
+      full: this.full,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'coast_mps2':
+        return this.coastMps2;
+      case 'full':
+        return this.full;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['coast_mps2', 'full'] as const;
 }
 
 /**
@@ -12527,7 +12565,7 @@ export class TuningGamepad {
   steerExpoPm: number;
   /** L2 / R2 below this = 0 */
   triggerDeadPm: number;
-  /** a button (R2 for boost) counts as pressed above this */
+  /** a button counts as pressed above this (triggers are analog) */
   boostOnPm: number;
   /** ... and released below this (hysteresis) */
   boostOffPm: number;
@@ -12537,6 +12575,12 @@ export class TuningGamepad {
   navRepeatMs: number;
   /** short Bluetooth drop-outs are ignored */
   disconnectGraceS: number;
+  /** left stick up / down while driving (boost / handbrake) above this (v2) */
+  stickYOnPm: number;
+  /** ... and released below this (hysteresis) */
+  stickYOffPm: number;
+  /** standing still without throttle this long shows throttleHintPad */
+  throttleHintS: number;
   readonly look: TuningGamepadLook;
   readonly cursor: TuningGamepadCursor;
   readonly minigame: TuningGamepadMinigame;
@@ -12556,6 +12600,9 @@ export class TuningGamepad {
     this.navRepeatFirstMs = r.i('nav_repeat_first_ms');
     this.navRepeatMs = r.i('nav_repeat_ms');
     this.disconnectGraceS = r.d('disconnect_grace_s');
+    this.stickYOnPm = r.i('stick_y_on_pm');
+    this.stickYOffPm = r.i('stick_y_off_pm');
+    this.throttleHintS = r.d('throttle_hint_s');
     this.look = new TuningGamepadLook(r.sub('look'));
     this.cursor = new TuningGamepadCursor(r.sub('cursor'));
     this.minigame = new TuningGamepadMinigame(r.sub('minigame'));
@@ -12573,6 +12620,9 @@ export class TuningGamepad {
       nav_repeat_first_ms: this.navRepeatFirstMs,
       nav_repeat_ms: this.navRepeatMs,
       disconnect_grace_s: this.disconnectGraceS,
+      stick_y_on_pm: this.stickYOnPm,
+      stick_y_off_pm: this.stickYOffPm,
+      throttle_hint_s: this.throttleHintS,
       look: this.look.toJson(),
       cursor: this.cursor.toJson(),
       minigame: this.minigame.toJson(),
@@ -12704,12 +12754,16 @@ export class TuningGamepadMinigame {
  * Y top. Home and Capture are never read.
  */
 export class TuningGamepadMap {
+  /** v2 (plan 09 ch. 3, confirmed 2026-12-10): one action per button, throttle on R2. */
   readonly drive: TuningGamepadMapDrive;
+  /** left stick Y while driving */
+  readonly stick: TuningGamepadMapStick;
   readonly overlay: TuningGamepadMapOverlay;
   readonly minigame: TuningGamepadMapMinigame;
 
   constructor(r: R) {
     this.drive = new TuningGamepadMapDrive(r.sub('drive'));
+    this.stick = new TuningGamepadMapStick(r.sub('stick'));
     this.overlay = new TuningGamepadMapOverlay(r.sub('overlay'));
     this.minigame = new TuningGamepadMapMinigame(r.sub('minigame'));
   }
@@ -12717,12 +12771,14 @@ export class TuningGamepadMap {
   toJson(): Record<string, unknown> {
     return {
       drive: this.drive.toJson(),
+      stick: this.stick.toJson(),
       overlay: this.overlay.toJson(),
       minigame: this.minigame.toJson(),
     };
   }
 }
 
+/** v2 (plan 09 ch. 3, confirmed 2026-12-10): one action per button, throttle on R2. */
 export class TuningGamepadMapDrive {
   a: string;
   b: string;
@@ -12778,6 +12834,24 @@ export class TuningGamepadMapDrive {
       down: this.down,
       left: this.left,
       right: this.right,
+    };
+  }
+}
+
+/** left stick Y while driving */
+export class TuningGamepadMapStick {
+  up: string;
+  down: string;
+
+  constructor(r: R) {
+    this.up = r.s('up');
+    this.down = r.s('down');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      up: this.up,
+      down: this.down,
     };
   }
 }

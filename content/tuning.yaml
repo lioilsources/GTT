@@ -120,6 +120,9 @@ drive:
   engine_brake_mps2: 2.0
   overspeed_mps: 1.0            # engine braking starts this far above the wanted speed
   cruise_hold_mps2: 4.0         # auto-cruise cancels the downhill slope pull up to this (specs/drive.md v2)
+  pedal:                        # throttle from a game controller (specs/drive.md v8)
+    coast_mps2: 1.2             # engine braking off the throttle above brake_min_mps
+    full: 0.95                  # trigger at or above this counts as full throttle
   drag_linear: 0.04             # 1/s
   drag_quadratic: 0.0012        # 1/m
   handbrake_decel_mps2: 3.5
@@ -2163,12 +2166,15 @@ gamepad:
   stick_dead_pm: 150            # radial dead zone of both sticks, per mille
   steer_expo_pm: 500            # 0 = linear, 1000 = quadratic
   trigger_dead_pm: 50           # L2 / R2 below this = 0
-  boost_on_pm: 300              # a button (R2 for boost) counts as pressed above this
+  boost_on_pm: 300              # a button counts as pressed above this (triggers are analog)
   boost_off_pm: 200             # ... and released below this (hysteresis)
   nav_on_pm: 500                # stick deflection that counts as one focus step
   nav_repeat_first_ms: 400
   nav_repeat_ms: 120
   disconnect_grace_s: 1.0       # short Bluetooth drop-outs are ignored
+  stick_y_on_pm: 600            # left stick up / down while driving (boost / handbrake) above this (v2)
+  stick_y_off_pm: 400           # ... and released below this (hysteresis)
+  throttle_hint_s: 3.0          # standing still without throttle this long shows throttleHintPad
   look:
     yaw_max_deg: {chase: 120.0, cockpit: 100.0}
     pitch_max_deg: 12.0         # chase
@@ -2181,9 +2187,11 @@ gamepad:
   # Button → action per mode (specs/gamepad.md "Config"); ids by position: A bottom, B right, X left,
   # Y top. Home and Capture are never read.
   map:
-    drive: {a: boost, b: brake, x: ctx1, y: ctx2, l1: handbrake, r1: hop, l2: brake, r2: boost,
-            options: hud, menu: phone, l3: horn, r3: look_back, up: view_next, down: view_prev,
+    # v2 (plan 09 ch. 3, confirmed 2026-12-10): one action per button, throttle on R2.
+    drive: {a: ctx1, b: hop, x: radio_toggle, y: hud, l1: daynight, r1: ctx2, l2: brake, r2: throttle,
+            options: passport, menu: phone, l3: horn, r3: look_back, up: view_next, down: view_prev,
             left: radio_prev, right: radio_next}
+    stick: {up: boost, down: handbrake}   # left stick Y while driving
     overlay: {a: confirm, b: back, x: none, y: none, l1: tab_prev, r1: tab_next, l2: none, r2: none,
               options: none, menu: close, l3: none, r3: none, up: nav, down: nav, left: nav, right: nav}
     minigame: {a: pointer, b: pause, x: none, y: none, l1: none, r1: none, l2: none, r2: none,

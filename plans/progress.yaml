@@ -463,6 +463,10 @@ items:
   - {id: M12-J5, milestone: M12, name: "minihry na šířku: virtuální okno, kurzor, přímé mapování her s klávesnicí (F-165), brána K2", size: L, status: todo}
   - {id: M12-J6, milestone: M12, name: "minihry přestavěné na šířku (jen po K2)", size: L, status: todo}
   - {id: M12-J7, milestone: M12, name: "Android s ovladačem, Info.plist GCSupportedGameControllers, zmínka v popisu aplikace", size: M, status: todo}
+  # Plan 09 (Prompts/09-METROPOLE_GAMEPAD2_PLAN.md), dogfooding 2026-12-09
+  - {id: M12-G1, milestone: M12, name: "plán 09 G1: spodní řada HUD na šířku (D1, F) a neviditelná auta v kokpitu (D4, oba klienti), testy se skutečnými okraji iPhonu a viditelnosti těles", size: M, status: wip, started: 2026-12-10T20:40}
+  - {id: M12-G2, milestone: M12, name: "plán 09 G2: mapování v2 – plyn R2 (drive v8), brzda L2, boost a ruční na levé páčce s hysterezí, gamepad v2, oba klienti, Nastavení, nápovědy", size: L, status: wip, started: 2026-12-10T20:42}
+  - {id: M12-G3, milestone: M12, name: "plán 09 G3 (= J4): překryvy ovladačem – fokus křížem a páčkou, A, B, L1/R1, rámeček fokusu, všechny překryvy (F-164)", size: L, status: todo}
   - {id: M12-G4S, milestone: M12, name: "tank – sdílená vrstva: specs/ram.md v1, traffic v7, trams v5, pedestrians v3, audio v2, bench v4, tuning ram, token underside, vektory ram, scénáře scenarios/ram, parita F-167…F-169", size: S, status: hotovo, started: 2026-12-10T20:35, done: 2026-12-10T21:30, evidence: "specs/ram.md; probuzení před dotykem ověřené v planck i forge2d (kinematické auto hráče odrazí, probuzené ne); vectors/ram.json z specs/prng.md"}
   - {id: M12-G4W, milestone: M12, name: "W: tank – fyzika, řetěz, návrat, mizení, tramvaj, chodci, oblouk a přetočení v pohledech, otřes, zvuk, scéna ?bench=ram", size: L, status: todo}
   - {id: M12-G4F, milestone: M12, name: "F: tank – fyzika (forge2d), řetěz, návrat, mizení, tramvaj, chodci, oblouk a přetočení shora i ve scene3d, otřes, zvuk, scéna Tank v benchmarku", size: L, status: todo}
