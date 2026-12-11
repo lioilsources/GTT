@@ -142,9 +142,9 @@
   spec: specs/feed.md@2
   vectors: vectors/feed.json
   lead: web
-  flutter: done
-  web: done
-  checks: {flutter: pass, web: pass}
+  flutter: wip
+  web: wip
+  checks: {flutter: pending, web: pending}
 - id: F-023
   name: Phone, Map and GPS navigation UI (v5 TikTok feed swipe)
   level: P2
