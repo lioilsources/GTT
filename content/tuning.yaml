@@ -1045,6 +1045,10 @@ phone:
   feed_snap_ms: 240         # snap / spring-back / fly-off duration (ease-out cubic)
   feed_rubber: 0.3          # drag factor where there is no page (first card down, feedDone)
   feed_tilt_deg: 10.0       # sideways tilt at a full-width drag
+  feed_gap_px: 12.0         # gap between feed pages (specs/phone.md v10); page pitch = card height + gap
+  feed_scale_pct: 90        # the outgoing card shrinks to this % at a full page of travel (v10)
+  feed_host_min_pct: 30     # narrow card: the host portrait never gets less than this % of the card height (v10)
+  feed_wide_host_pct: 40    # wide card (landscape): the portrait column is this % of the card width (v10)
   double_tap_ms: 300
   map_padding_px: 14.0
   map_spot_px: 5.0

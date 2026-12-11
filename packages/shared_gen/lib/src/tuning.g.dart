@@ -5520,6 +5520,10 @@ class TuningPhone {
         feedSnapMs = r.i('feed_snap_ms'),
         feedRubber = r.d('feed_rubber'),
         feedTiltDeg = r.d('feed_tilt_deg'),
+        feedGapPx = r.d('feed_gap_px'),
+        feedScalePct = r.i('feed_scale_pct'),
+        feedHostMinPct = r.i('feed_host_min_pct'),
+        feedWideHostPct = r.i('feed_wide_host_pct'),
         doubleTapMs = r.i('double_tap_ms'),
         mapPaddingPx = r.d('map_padding_px'),
         mapSpotPx = r.d('map_spot_px'),
@@ -5562,6 +5566,18 @@ class TuningPhone {
   /// sideways tilt at a full-width drag
   double feedTiltDeg;
 
+  /// gap between feed pages (specs/phone.md v10); page pitch = card height + gap
+  double feedGapPx;
+
+  /// the outgoing card shrinks to this % at a full page of travel (v10)
+  int feedScalePct;
+
+  /// narrow card: the host portrait never gets less than this % of the card height (v10)
+  int feedHostMinPct;
+
+  /// wide card (landscape): the portrait column is this % of the card width (v10)
+  int feedWideHostPct;
+
   int doubleTapMs;
 
   double mapPaddingPx;
@@ -5585,6 +5601,10 @@ class TuningPhone {
         'feed_snap_ms': feedSnapMs,
         'feed_rubber': feedRubber,
         'feed_tilt_deg': feedTiltDeg,
+        'feed_gap_px': feedGapPx,
+        'feed_scale_pct': feedScalePct,
+        'feed_host_min_pct': feedHostMinPct,
+        'feed_wide_host_pct': feedWideHostPct,
         'double_tap_ms': doubleTapMs,
         'map_padding_px': mapPaddingPx,
         'map_spot_px': mapSpotPx,

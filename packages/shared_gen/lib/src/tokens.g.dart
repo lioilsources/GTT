@@ -587,6 +587,7 @@ abstract final class Tokens {
   static const int colorPhoneMapGame = 0xFFF4C430;
   static const int colorPhoneMapPlayer = 0xFFFF2A2A;
   static const int colorPhoneToast = 0xEE2E9E5B;
+  static const int colorPhoneFeedDim = 0x8C000000;
   static const List<int> colorTrafficBodies = [0xFF3A6EA5, 0xFFE8E4DA, 0xFF2F2F36, 0xFF8C9AA6, 0xFFB5482F, 0xFF4F7F52, 0xFFD9A441, 0xFF6B4E8C];
   static const int colorTrafficLightHousing = 0xFF1E1F24;
   static const int colorTrafficLightRed = 0xFFFF3B30;

@@ -1284,3 +1284,12 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-188
+  name: "Feed dogfood 0.2.0: balíček jako kruh, viděná ≠ vyřízená (feed.md v3), mezera a zmenšení odcházející karty, karta na šířku s portrétem (phone.md v10)"
+  level: P0
+  spec: specs/feed.md@3
+  vectors: vectors/feed.json
+  lead: web
+  flutter: todo
+  web: todo
