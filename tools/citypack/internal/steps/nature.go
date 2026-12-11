@@ -100,7 +100,7 @@ CREATE TABLE wraw AS
   WHERE ST_GeometryType(geometry) IN ('POLYGON', 'MULTIPOLYGON') AND subtype NOT IN ('physical')
     AND class NOT IN ('swimming_pool')
     -- Underground water (tunnel, culvert: Rudolfova štola under Letná) is not on the map.
-    AND coalesce(level, 0) >= 0 AND NOT list_contains(map_keys(source_tags), 'tunnel');
+    AND coalesce(level, 0) >= 0 AND NOT coalesce(list_contains(map_keys(source_tags), 'tunnel'), false);
 DELETE FROM wraw WHERE NOT ST_Intersects(g, (SELECT g FROM env));
 CREATE TABLE wcls0 AS SELECT CASE
     -- A bay mapped as plain water (OSM water=bay: Tokyo's inner harbour off Harumi) is sea.
@@ -132,7 +132,7 @@ CREATE TABLE wnames AS
   FROM read_parquet(%[8]s)
   WHERE %[39]s IS NOT NULL AND (ST_GeometryType(geometry) IN ('LINESTRING', 'MULTILINESTRING')
     OR (subtype = 'physical' AND class IN ('bay', 'strait', 'harbour', 'sound'%[41]s)))
-    AND coalesce(level, 0) >= 0 AND NOT list_contains(map_keys(source_tags), 'tunnel');
+    AND coalesce(level, 0) >= 0 AND NOT coalesce(list_contains(map_keys(source_tags), 'tunnel'), false);
 %[42]sDELETE FROM wnames WHERE NOT ST_Intersects(g, (SELECT g FROM env));
 CREATE TABLE wpiece0 AS
   SELECT cx, cy, cls, name, d.geom AS g FROM (
@@ -282,6 +282,9 @@ func (e *Env) LoadNaturePieces(name string) ([]NaturePiece, error) {
 		if err := json.Unmarshal(sc.Bytes(), &r); err != nil {
 			return nil, err
 		}
+		if e.C.City.NameBlocked(r.Name) {
+			r.Name = "" // city.yaml name_block
+		}
 		p := NaturePiece{CX: r.CX, CY: r.CY, Class: r.Cls, Name: r.Name, Rings: rings(r.Geom.Coordinates)}
 		if len(p.Rings) > 0 {
 			out = append(out, p)
@@ -310,6 +313,9 @@ func (e *Env) LoadNatureNames() ([]NatureName, error) {
 		}
 		if err := json.Unmarshal(sc.Bytes(), &r); err != nil {
 			return nil, err
+		}
+		if e.C.City.NameBlocked(r.Name) {
+			continue // city.yaml name_block: no label, no area name for spots
 		}
 		polys, err := geoJSONPolygons(r.Geom)
 		if err != nil {

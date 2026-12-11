@@ -92,5 +92,6 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
   silnicí; řidič testu z opěry spadne. `web/test/bridges.test.ts` je vede jako `KNOWN`.
 - **Podjezd pod estakádami Satrio a Hamka:** hrana 3786 vede těsně vedle pilířů nájezdů, řidič testu
   potřebuje záchranu (`KNOWN_UNDER`).
-- **Jakartský záliv:** mořský polygon Overture padá ve filtru tunelů v `nature.go` (NULL
-  `source_tags`); oblast je oříznutá k pobřeží (`docs/citypack.md`).
+- ~~**Jakartský záliv:**~~ opraveno: mořský polygon Overture s NULL `source_tags` filtr tunelů
+  v `nature.go` už nezahodí, přístav Sunda Kelapy je moře (Teluk Jakarta). Oblast končí u pobřeží
+  podle X1; posunout ji na sever do zálivu jde, ale mění graf (`docs/citypack.md`).

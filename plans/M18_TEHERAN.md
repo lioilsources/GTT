@@ -67,7 +67,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | X4 | Výšky budov | Overture, default 12 m (čtyřpatrové cihlové a betonové domy); terén AWS Terrain Tiles (povrchový model, krok `clean`) |
 | X5 | Jména podniků | fiktivní (R10); paláce, muzea, náměstí a parky skutečným jménem v obvyklém anglickém přepisu |
 | X6 | Jména ulic | anglicky / latinkou z Overture (`name_langs: [en]`); perská jména v arabském písmu padají, klienti to písmo nemají (jako Istanbul); titulky pohlednic latinkou v obou jazycích |
-| X7 | Citlivá místa | jen architektura a kultura; žádné vládní, vojenské a nábožensko-politické objekty, nástěnné malby, svatyně spojené s politickými osobnostmi, bývalé velvyslanectví ani vlajky; mešita Sepahsalar jen jako architektura; stanice metra pojmenované po politických osobnostech nebo událostech nejsou spoty |
+| X7 | Citlivá místa | jen architektura a kultura; žádné vládní, vojenské a nábožensko-politické objekty, nástěnné malby, svatyně spojené s politickými osobnostmi, bývalé velvyslanectví ani vlajky; mešita Sepahsalar jen jako architektura; stanice metra pojmenované po politických osobnostech nebo událostech nejsou spoty; jména ulic, parků a vody po politických a vojenských osobnostech a politických událostech klienti neukazují (Ol1n 2026-12-11, `city.yaml` `name_block`, seznam a zdůvodnění v `docs/citypack.md`) |
 | X8 | Místní minihry | nápady z bodu 6, výběr na Ol1novi |
 | X9 | Trajekt | ne: Teherán nemá osobní lodní linku, přesun jen metrem |
 | X10 | Tramvaje | ne: Teherán tramvaje nemá |
