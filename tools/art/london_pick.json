@@ -36,7 +36,11 @@
   "photo_st_pauls_bridge": 2332,
   "photo_tower_bridge_south": 2331
  },
- "souvenirs": {},
+ "souvenirs": {
+  "souvenir_carnaby": 2341,
+  "souvenir_charing_cross_books": 2341,
+  "souvenir_tower_hill": 2342
+ },
  "_fix": {
   "postcards/big_ben": [
    [
@@ -326,6 +330,18 @@
     1000,
     736,
     1050
+   ]
+  ],
+  "souvenirs/souvenir_tower_hill": [
+   [
+    460,
+    140,
+    565,
+    210,
+    [
+     420,
+     180
+    ]
    ]
   ]
  },

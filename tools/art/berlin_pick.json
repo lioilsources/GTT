@@ -36,7 +36,11 @@
   "photo_trams_hackescher": 2431,
   "photo_wall_murals": 2431
  },
- "souvenirs": {},
+ "souvenirs": {
+  "souvenir_checkpoint": 2441,
+  "souvenir_hackescher": 2441,
+  "souvenir_linden": 2441
+ },
  "_fix": {
   "postcards/altes_museum": [
    [

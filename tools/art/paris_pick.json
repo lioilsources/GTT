@@ -36,7 +36,11 @@
   "photo_sacre_coeur_steps": 2231,
   "photo_vosges_arcades": 2231
  },
- "souvenirs": {},
+ "souvenirs": {
+  "souvenir_bouquiniste": 2241,
+  "souvenir_champ_de_mars": 2241,
+  "souvenir_tertre_painter": 2242
+ },
  "_fix": {},
  "_crop": {},
  "_autocrop": true

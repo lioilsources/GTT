@@ -167,3 +167,13 @@ s omezující licencí (Illustrious-XL).
 | `postcards/berlin/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8 s2411–2412 (`tools/art/make_berlin1.py postcards` + `clean_jobs.py` v2), výběr, ploché přebarvení vlajek (i na Reichstagu), orlice u Památníku zdi, písmene „M“ ve fontáně u Rudé radnice a nápisu na muzeu, ořez rámečků (`tools/art/berlin_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
 | `photos/berlin/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2431–2432, výběr a ploché přebarvení vlajek, 1080×1350, 256 barev |
 
+## Řím (styl M, římská terakota a travertin)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/rome/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8 s2511–2512 (`tools/art/make_rome1.py postcards` + `clean_jobs.py` v2), výběr, ploché přebarvení kulatých log podobných metru, cedulí, erbu a malých vlajek, ořez papírového okraje (`tools/art/rome_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+| `photos/rome/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2531–2532, výběr a ploché přebarvení log, cedulí a vlajek, 1080×1350, 256 barev |
+| `souvenirs/souvenir_{bouquiniste,champ_de_mars,tertre_painter}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | paris, seedy 2241–2242 (`tools/art/make_paris1.py souvenirs`): kniha v kůži, zlatá miniatura věže, akvarel střech na stojánku; alfa přes BiRefNet, ořez 512² |
+| `souvenirs/souvenir_{carnaby,charing_cross_books,tower_hill}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | london, seedy 2341–2342 (`tools/art/make_london1.py souvenirs`): model dvoupatráku, svázané knihy, telefonní budka (koruna přebarvená); alfa přes BiRefNet, ořez 512² |
+| `souvenirs/souvenir_{checkpoint,hackescher,linden}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | berlin, seedy 2441–2442 (`tools/art/make_berlin1.py souvenirs`): úlomek pomalovaného betonu, model věže, plyšový medvěd; alfa přes BiRefNet, ořez 512² |
+| `souvenirs/souvenir_{coronari,margutta,porta_portese}.png` | Qwen-Image (fp8), ComfyUI + BiRefNet-general (L40S) | Apache 2.0 / MIT | vlastní dílo projektu GTT | rome, seedy 2541–2542 (`tools/art/make_rome1.py souvenirs`): mosazný klíč, akvarel střech, moka konvička bez značky; alfa přes BiRefNet, ořez 512² |
