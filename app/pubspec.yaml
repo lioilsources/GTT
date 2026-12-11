@@ -183,6 +183,21 @@ flutter:
     - assets/shared/packs/hongkong/
     - assets/shared/packs/hongkong/chunks/
     - assets/shared/packs/hongkong/lod/
+    - assets/shared/packs/havana/
+    - assets/shared/packs/havana/chunks/
+    - assets/shared/packs/havana/lod/
+    - assets/shared/packs/paris/
+    - assets/shared/packs/paris/chunks/
+    - assets/shared/packs/paris/lod/
+    - assets/shared/packs/london/
+    - assets/shared/packs/london/chunks/
+    - assets/shared/packs/london/lod/
+    - assets/shared/packs/berlin/
+    - assets/shared/packs/berlin/chunks/
+    - assets/shared/packs/berlin/lod/
+    - assets/shared/packs/rome/
+    - assets/shared/packs/rome/chunks/
+    - assets/shared/packs/rome/lod/
     # Generated art (specs/art.md); asset dirs are not recursive, one line per folder.
     - assets/shared/assets/
     - assets/shared/assets/npc/
