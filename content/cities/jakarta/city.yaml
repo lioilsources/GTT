@@ -18,9 +18,9 @@ districts: districts.yaml
 # surface model, so `clean` removes buildings). Flat coastal plain, 0–10 m above the Java Sea.
 elevation_sources: [terrain_tiles]
 elevation_is_bare_earth: false
-# Overture's ocean polygon off Sunda Kelapa has no source_tags, so the nature step drops it, and
-# sea_from_land cannot help (Java is land class `island`, not `land`): the area follows the
-# coastline instead and the harbour channel is the Kali Besar river polygon (docs/citypack.md).
+# Overture's ocean polygon off Sunda Kelapa has no source_tags; the nature step keeps it since the
+# tunnel filter treats NULL tags as no tunnel, so the harbour basin is sea (Teluk Jakarta). The area
+# still ends at the coastline (X1) and the harbour channel is the Kali Besar river (docs/citypack.md).
 # The surface model's bank estimate put the lower Ciliwung, Krukut and Cideng 4 m above sea level,
 # level with the low bridges of Jalan Pakin; near the harbour they are tidal, about 1.5 m.
 water_level_m:

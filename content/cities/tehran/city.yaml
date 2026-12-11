@@ -12,6 +12,81 @@ road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
 # edge, motor vehicles allowed) carry the old core.
 road_keep_names: [Naser Khosro Street, Panzdah-e Khordad Street]
 name_langs: [en]             # X6: English/Latin names; Persian-script names are dropped (no Arabic-script font, like Istanbul)
+# Owner decision 2026-12-11 (X7): street, park and water names that honour political or military
+# figures or political events are not shown (the road stays, unnamed). Go regexps, any case,
+# anywhere in the name; road_keep_names still matches the real name. Rationale: docs/citypack.md.
+name_block:
+  # martyrs, war dead and veterans (titles, not surnames: Shahidi stays)
+  - '\bshahid\b'
+  - '\bsh\.\s'
+  - '\bmartyrs?\b'
+  - 'shohada'
+  - 'unknown soldier'
+  - '\bgomnam\b'
+  - 'janbazan'
+  # the revolution, the Islamic Republic and its dates
+  - 'khomeini'
+  - 'khamenei'
+  - 'yadegar-e emam'
+  - 'ayat[ou]llah'
+  - 'bot shekan'
+  - 'neauphle'
+  - 'enqelab|enghelab|revolution'
+  - 'jomhur|jomhour'
+  - 'vahdat-e eslami'
+  - 'mojahedin'
+  - 'valfajr'
+  - '15 khordad|panzdah-?e ?khordad'
+  - '\b17(th)? shahrivar'
+  - 'haft-?e ?tir|\b7(th)? tir\b'
+  - '\b30(th)? tir\b'
+  - '\b16(th)? azar\b'
+  - '\b22(nd)? bahman\b'
+  - '\b13(th)? aban\b'
+  - '\b12 farvardin|farvardin 12'
+  # political, clerical-political and military figures since the constitutional revolution
+  - 'beheshti'
+  - 'motah+ari'
+  - 'tale(gh|q)ani'
+  - 'modarres'
+  - 'navvab'
+  - 'chamran'
+  - '\bhemmat\b'
+  - '\bhakim\b'
+  - '\bba(gh|q)eri\b'
+  - 'soleimani'
+  - 'haghani'
+  - 'lashgari'
+  - 'motevaselian'
+  - 'mofat+eh'
+  - 'raeisi'
+  - 'nejatollahi'
+  - 'fatemi'
+  - 'fazlollah noori'
+  - 'qarani'
+  - 'shiroudi'
+  - 'shariati|sharyati'
+  - 'ashrafi esfahani'
+  - '\bsadughi\b'
+  - 'dastqeyb|dastgheib'
+  - 'lajevardi'
+  - 'teimoortaash'
+  - "sattar ?'?khan"
+  - 'sour esrafil'
+  - '\bsarhang\b'
+  # foreign political figures and causes in street names
+  - 'islamboli'
+  - '\b(gasir|qasir)\b'
+  - 'bobby sands'
+  - 'rachel corrie'
+  - 'sinwar'
+  - 'haniyeh'
+  - 'nasr[ua]llah'
+  - 'felestin|palestine'
+  - 'lumumba'
+  - 'mandela'
+  - 'gandhi|\bgandi\b'
+  - '\bjenah\b'
 style: style.yaml            # style N (Persian tile and turquoise), specs/style.md
 start: {lat: 35.70000, lon: 51.34700, heading_deg: 85, street: Azadi Street}   # X2: east of Azadi Square, towards Enghelab Square
 default_height_m: 12         # X4: four-storey brick and concrete blocks

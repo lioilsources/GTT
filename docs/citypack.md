@@ -15,7 +15,7 @@ Cache nesleduje změny konfigurace: po úpravě `city.yaml`, `tuning.yaml` (ší
 | Krok | Vstup → výstup | Poznámka |
 |---|---|---|
 | `fetch` | Overture release → `raw/<vrstva>.parquet` | Z STAC indexu releasu (`collections.parquet`) vybere jen soubory, které protínají bbox oblasti. Midtown: ~5 min místo ~9 min na samotné budovy. |
-| `roads` | segmenty + konektory → `graph.pb` | Rozdělí segmenty v konektorech, ořízne hranicí oblasti (konec = uzavírka), zahodí slepé mosty/tunely, nechá největší komponentu, vyznačí ponechané silnice (`road_keep_classes`, `road_keep_names`) a doplní nejkratší spojky: nejdřív bez ohledu na směr, pak po směru jízdy tam i zpět, aby se z každé ponechané silnice dalo dojet k ostatním i s jednosměrkami (silnice ven z oblasti bez cesty zpět zůstanou). Ostatní silnice jsou uličky. |
+| `roads` | segmenty + konektory → `graph.pb` | Rozdělí segmenty v konektorech, ořízne hranicí oblasti (konec = uzavírka), zahodí slepé mosty/tunely, nechá největší komponentu, vyznačí ponechané silnice (`road_keep_classes`, `road_keep_names`) a doplní nejkratší spojky: nejdřív bez ohledu na směr, pak po směru jízdy tam i zpět, aby se z každé ponechané silnice dalo dojet k ostatním i s jednosměrkami (silnice ven z oblasti bez cesty zpět zůstanou). Ostatní silnice jsou uličky. Jména podle `city.yaml` `name_block` do `graph.pb` nejdou (Teherán). |
 | `widen` | budovy − koridory silnic | Šířka = pruhy × `lane_width_m` + 2 × `sidewalk_width_m`, uličky 1,5 × pruh. Jen silnice ve vrstvě 0 a pozemní polovina nájezdů (klient ji jede ve vrstvě 0; tunely vedou pod budovami, estakády nad nimi). |
 | `buildings` | → `buildings.jsonl` | Výška: `height` → `num_floors` × 3,2 → `default_height_m`. Zjednodušení 1,5 m, sloučení sousedů ve stejném výškovém pásmu (DBSCAN 0,5 m). Památky a části budov (`building_part`) se neslučují; části památky se přeškálují na ruční výšku. |
 | `ground` | voda, parky, náměstí, kolejiště → `ground.jsonl` | Sjednocení po druhu, ořez oblastí a mřížkou chunků. |
@@ -675,8 +675,22 @@ vrstvy water, land_cover a division_area při souběžných buildech), build bez
 
 - **Jména:** `name_langs: [en]` (X6); perská jména v arabském písmu padají (jako Istanbul).
   Latinkou má jméno 72 % délky ponechaných silnic, ale jen 23 % uliček; 1 161 různých jmen.
-  Overture vede jména tříd jako „Enqelab-e Eslami Street“ nebo „Emam Khomeini Street“; jsou to
-  data, ne symboly, klienti je ukážou jako ostatní jména ulic.
+- **Skrytá jména (X7, rozhodnutí Ol1na 2026-12-11):** jména ulic, parků a vody, která oslavují
+  politické nebo vojenské osobnosti a politické události, balíček nenese; silnice zůstane bez
+  jména. `city.yaml` `name_block` je seznam regulárních výrazů Go (bez ohledu na velikost
+  písmen, kdekoli ve jméně); krok `roads` je vynechá z `graph.pb`, `nature` z ploch a popisků,
+  `road_keep_names` ale pořád hledá skutečné jméno (Panzdah-e Khordad Street zůstane ponechaná).
+  Teheránský seznam: tituly mučedníků a veteránů (`Shahid`, `Martyr`, `Shohada`, `Janbazan`,
+  Neznámý voják; příjmení jako Shahidi zůstávají), revoluce a Islámská republika (Khomeini,
+  Enqelab, Jomhuri-ye Eslami, data 15 Khordad, 17 Shahrivar, 7 a 30 Tir, 16 Azar, 12 Farvardin,
+  operace Valfajr), politici, duchovní-politici a velitelé od konstituční revoluce (Beheshti,
+  Motahhari, Taleqani, Modarres, Navvab Safavi, Chamran, Hemmat, Hakim, Bagheri, Soleimani,
+  Fatemi, Shariati, Sattar Khan aj.) a zahraniční politické postavy a kauzy (Palestina, Bobby
+  Sands, Mandela, Lumumba, Gándhí, Džinnáh aj.). Zůstávají místa, básníci, vědci, panovníci
+  a starší státníci (Ferdowsi, Hafez, Karim Khan Zand, Amir Kabir) i náboženské tituly
+  (Valiasr) a obecná slova (Azadi = svoboda). V balíčku tak chybí 92 z 1 161 jmen ulic
+  (Emam Khomeini Street, Enqelab Street, Shahid Chamran Expressway, Motahhari Street, Taleqani,
+  Panzdah-e Khordad Street…). Ručně psaná jména (spoty, čtvrti) filtr nemění.
 - **Výšky budov:** Overture, `default_height_m` 12; 14 ze 14 budovových hero památek našlo budovu,
   11 památek jsou náměstí, parky, ulice a most (`kind: plaza`): brána Teheránské univerzity jako
   stavba v Overture není, most Tabiat stojí nad dálnicí Modarres.
@@ -699,9 +713,11 @@ a trajektů, balíček 6,4 MB (lod 573 kB). Jízda vlevo. Build s fetch ~22 min.
 
 - **Řeky:** odhad z břehů dal Ciliwung, Krukut a Cideng 4 m nad mořem, stejně vysoko jako mostovky
   u Jalan Pakin; `water_level_m` 1,5 m (jako Landwehrkanal v Berlíně).
-- **Moře:** oceánský polygon Overture má prázdné `source_tags` a filtr tunelů v `nature.go` ho
-  zahodí (NULL); `sea_from_land` nepomůže, Jáva je třída `island`. Severní okraj oblasti je proto
-  oříznutý k pobřeží a kanál Sunda Kelapy kreslí řeka Kali Besar. Oprava pipeline otevřená.
+- **Moře:** oceánský polygon Overture má prázdné `source_tags`; filtr tunelů v `nature.go` ho
+  dřív zahodil (`list_contains` nad NULL je NULL), od opravy (`coalesce(…, false)`) projde.
+  Přístavní bazén Sunda Kelapy je teď moře s popiskem Teluk Jakarta (5 kusů `WATER_SEA`),
+  kanál dál kreslí řeka Kali Besar. Severní okraj oblasti zůstává u pobřeží (X1, otevřený záliv
+  za ním je mimo oblast); rozšíření na sever už pipeline nebrání, jen by změnilo graf.
 
 ## Buenos Aires v číslech (M20)
 

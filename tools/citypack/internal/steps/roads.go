@@ -652,11 +652,15 @@ func (e *Env) toProto(g *workGraph) *pb.Graph {
 		if !ed.kept {
 			width = t.Roads.AlleyWidthLanes * t.LaneWidthM
 		}
-		ni, ok := nameIdx[ed.name]
+		name := ed.name
+		if e.C.City.NameBlocked(name) {
+			name = "" // city.yaml name_block: kept by its real name, shown unnamed
+		}
+		ni, ok := nameIdx[name]
 		if !ok {
 			ni = uint32(len(gp.Names))
-			gp.Names = append(gp.Names, ed.name)
-			nameIdx[ed.name] = ni
+			gp.Names = append(gp.Names, name)
+			nameIdx[name] = ni
 		}
 		pts := make([]int32, 0, 2*len(ed.pts))
 		for _, p := range ed.pts {

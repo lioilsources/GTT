@@ -7,6 +7,8 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"regexp"
+	"strings"
 
 	"gopkg.in/yaml.v3"
 )
@@ -28,11 +30,16 @@ type City struct {
 	RoadKeepClasses []string `yaml:"road_keep_classes"`
 	RoadKeepNames   []string `yaml:"road_keep_names"`
 	NameLangs       []string `yaml:"name_langs"` // e.g. [en, ja-Latn]: Overture names.common first, Latin-script primary last
-	Style           string   `yaml:"style"`
-	Start           Start    `yaml:"start"`
-	DefaultHeightM  float64  `yaml:"default_height_m"`
-	MaxChunkKB      int      `yaml:"max_chunk_kb"`
-	DistrictsFile   string   `yaml:"districts"`
+	// NameBlock: Go regexps, matched case-insensitively anywhere in a display name; a matching
+	// street, water or park name is left out of the pack (the feature is unnamed). Tehran:
+	// political figures and events (plans/M18_TEHERAN.md X7, docs/citypack.md).
+	NameBlock      []string       `yaml:"name_block"`
+	nameBlock      *regexp.Regexp `yaml:"-"`
+	Style          string         `yaml:"style"`
+	Start          Start          `yaml:"start"`
+	DefaultHeightM float64        `yaml:"default_height_m"`
+	MaxChunkKB     int            `yaml:"max_chunk_kb"`
+	DistrictsFile  string         `yaml:"districts"`
 	// Terrain (specs/terrain.md): sources in order of preference; `local` reads
 	// content/cities/<id>/dem/*.asc, `terrain_tiles` AWS Terrain Tiles. Empty = no elevation.
 	ElevationSources     []string `yaml:"elevation_sources"`
@@ -532,6 +539,10 @@ func Load(contentDir, cityID string) (*Content, error) {
 	if c.City.OvertureRelease == "" {
 		return nil, fmt.Errorf("city.yaml: overture_release must be pinned")
 	}
+	var err error
+	if c.City.nameBlock, err = c.City.nameBlockRE(); err != nil {
+		return nil, err
+	}
 	if c.City.DefaultHeightM == 0 {
 		c.City.DefaultHeightM = 12
 	}
@@ -665,4 +676,37 @@ func (c *City) NameSQL() string {
 	}
 	expr += `CASE WHEN regexp_full_match(names.primary, '[\x{20}-\x{7E}\x{A0}-\x{24F}\x{1E00}-\x{1EFF}]*') THEN names.primary END)`
 	return expr
+}
+
+// nameBlockPattern joins name_block into one case-insensitive alternation.
+func (c *City) nameBlockPattern() string {
+	return "(?i)(?:" + strings.Join(c.NameBlock, "|") + ")"
+}
+
+func (c *City) nameBlockRE() (*regexp.Regexp, error) {
+	if len(c.NameBlock) == 0 {
+		return nil, nil
+	}
+	for _, p := range c.NameBlock {
+		if _, err := regexp.Compile(p); err != nil || p == "" {
+			return nil, fmt.Errorf("city.yaml name_block: bad pattern %q: %v", p, err)
+		}
+	}
+	return regexp.Compile(c.nameBlockPattern())
+}
+
+// NameBlocked reports whether name_block drops this display name. Road keeping
+// (road_keep_names) still sees the real name; only what reaches the pack is blanked.
+func (c *City) NameBlocked(name string) bool {
+	if len(c.NameBlock) == 0 || name == "" {
+		return false
+	}
+	if c.nameBlock == nil {
+		re, err := c.nameBlockRE()
+		if err != nil {
+			panic(err) // Load rejects bad patterns
+		}
+		c.nameBlock = re
+	}
+	return c.nameBlock.MatchString(name)
 }
