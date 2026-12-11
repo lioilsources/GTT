@@ -160,3 +160,10 @@ s omezující licencí (Illustrious-XL).
 | `postcards/london/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8 s2311–2312 (`tools/art/make_london1.py postcards` + `clean_jobs.py` v2), výběr, ploché přebarvení log metra (kruh s pruhem), vlajek, korun a cedulí, ořez papírového okraje (`tools/art/london_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
 | `photos/london/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2331–2332, výběr a ploché přebarvení log metra, vlajky a koruny, 1080×1350, 256 barev |
 
+## Berlín (styl L, Bauhaus a beton)
+
+| Cesta | Model / nástroj | Licence modelu | Licence výstupu | Poznámka |
+|---|---|---|---|---|
+| `postcards/berlin/*.png` | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | 11. 12. 2026, dávka cities8 s2411–2412 (`tools/art/make_berlin1.py postcards` + `clean_jobs.py` v2), výběr, ploché přebarvení vlajek (i na Reichstagu), orlice u Památníku zdi, písmene „M“ ve fontáně u Rudé radnice a nápisu na muzeu, ořez rámečků (`tools/art/berlin_pick.json`, `post_cities8.py`), 1080×1350, 256 barev |
+| `photos/berlin/*.png` (8 fotomíst) | Qwen-Image (fp8), ComfyUI (L40S) | Apache 2.0 | vlastní dílo projektu GTT | seedy 2431–2432, výběr a ploché přebarvení vlajek, 1080×1350, 256 barev |
+
