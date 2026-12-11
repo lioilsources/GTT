@@ -111,17 +111,17 @@ describe('start city (specs/cities.md "Výchozí město")', () => {
     expect(city.graph.edges.some((e) => e.kept && e.name === 'Estrada do Corcovado')).toBe(true);
   });
 
-  it('M13–M17 cities follow Hong Kong in CityId order: Havana, Paris, London, Berlin, Rome', () => {
-    const order = ['hongkong', 'havana', 'paris', 'london', 'berlin', 'rome'].map((id) => cityIdValues.indexOf(id as never));
+  it('M13–M20 cities follow Hong Kong in CityId order: Havana, Paris, London, Berlin, Rome, Tehran, Jakarta, Buenos Aires', () => {
+    const order = ['hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires'].map((id) => cityIdValues.indexOf(id as never));
     expect(order.every((x) => x >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    for (const id of ['havana', 'paris', 'london', 'berlin', 'rome']) {
+    for (const id of ['havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires']) {
       expect(pickStartCity(id, 'hongkong', cityIdValues)).toBe(id);
       expect(new URL(cityUrl('https://example.test/?city=nyc', id)).searchParams.get('city')).toBe(id);
     }
   });
 
-  for (const [id, side] of [['havana', 'right'], ['paris', 'right'], ['london', 'left'], ['berlin', 'right'], ['rome', 'right']] as const) {
+  for (const [id, side] of [['havana', 'right'], ['paris', 'right'], ['london', 'left'], ['berlin', 'right'], ['rome', 'right'], ['tehran', 'right'], ['jakarta', 'left'], ['buenosaires', 'right']] as const) {
     it.skipIf(!existsSync(join(root, 'build', 'packs', id, 'manifest.pb')))(`${id} pack: own cityId, ${side}-hand traffic, garage and spots`, async () => {
       const dir = join(root, 'build', 'packs', id);
       const city = await City.load({ read: async (p) => new Uint8Array(readFileSync(join(dir, p))) });
