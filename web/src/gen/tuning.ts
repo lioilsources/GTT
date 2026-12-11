@@ -4995,6 +4995,14 @@ export class TuningPhone {
   feedRubber: number;
   /** sideways tilt at a full-width drag */
   feedTiltDeg: number;
+  /** gap between feed pages (specs/phone.md v10); page pitch = card height + gap */
+  feedGapPx: number;
+  /** the outgoing card shrinks to this % at a full page of travel (v10) */
+  feedScalePct: number;
+  /** narrow card: the host portrait never gets less than this % of the card height (v10) */
+  feedHostMinPct: number;
+  /** wide card (landscape): the portrait column is this % of the card width (v10) */
+  feedWideHostPct: number;
   doubleTapMs: number;
   mapPaddingPx: number;
   mapSpotPx: number;
@@ -5014,6 +5022,10 @@ export class TuningPhone {
     this.feedSnapMs = r.i('feed_snap_ms');
     this.feedRubber = r.d('feed_rubber');
     this.feedTiltDeg = r.d('feed_tilt_deg');
+    this.feedGapPx = r.d('feed_gap_px');
+    this.feedScalePct = r.i('feed_scale_pct');
+    this.feedHostMinPct = r.i('feed_host_min_pct');
+    this.feedWideHostPct = r.i('feed_wide_host_pct');
     this.doubleTapMs = r.i('double_tap_ms');
     this.mapPaddingPx = r.d('map_padding_px');
     this.mapSpotPx = r.d('map_spot_px');
@@ -5035,6 +5047,10 @@ export class TuningPhone {
       feed_snap_ms: this.feedSnapMs,
       feed_rubber: this.feedRubber,
       feed_tilt_deg: this.feedTiltDeg,
+      feed_gap_px: this.feedGapPx,
+      feed_scale_pct: this.feedScalePct,
+      feed_host_min_pct: this.feedHostMinPct,
+      feed_wide_host_pct: this.feedWideHostPct,
       double_tap_ms: this.doubleTapMs,
       map_padding_px: this.mapPaddingPx,
       map_spot_px: this.mapSpotPx,

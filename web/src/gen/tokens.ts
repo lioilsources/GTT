@@ -586,6 +586,7 @@ export const tokens = {
   colorPhoneMapGame: "#F4C430",
   colorPhoneMapPlayer: "#FF2A2A",
   colorPhoneToast: "#2E9E5BEE",
+  colorPhoneFeedDim: "#0000008C",
   colorTrafficBodies: ["#3A6EA5", "#E8E4DA", "#2F2F36", "#8C9AA6", "#B5482F", "#4F7F52", "#D9A441", "#6B4E8C"],
   colorTrafficLightHousing: "#1E1F24",
   colorTrafficLightRed: "#FF3B30",

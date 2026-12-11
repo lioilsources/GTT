@@ -1,6 +1,6 @@
 # Feed: výběr balíčku karet
 
-**version: 2** · P0 · vektory `vectors/feed.json` · plán: METROPOLE_PLAN 8 („Výběr karet“), M1 bod 7
+**version: 3** · P0 · vektory `vectors/feed.json` · plán: METROPOLE_PLAN 8 („Výběr karet“), M1 bod 7
 
 ## Účel
 
@@ -83,23 +83,34 @@ ve `spots.pb`.
 
 ### Akce
 
-`{"by": "player", "op": …}`; `legalActions` v pořadí `next`, `prev` (jen když `at > 0`), `like`
-(jen když karta ještě není v `liked`), `less`, `accept`; po `over` žádné.
+`{"by": "player", "op": …}`; `legalActions` v pořadí `next`, `prev` (obě jen když má balíček
+víc než jednu kartu), `like` (jen když karta ještě není v `liked`), `less`, `accept`; po `over` žádné.
 
-- `next` (tah nahoru) – `at + 1`; když `at` = délka balíčku, `over = true`.
-- `prev` (tah dolů, v2) – `at − 1`. Nelegální na první kartě (`at = 0`) a po `over` (obrazovka
-  „Běž si zajezdit“ je konečná, zpět z ní nevede). Nemění `prefs`, `liked`, `accepted` ani `over`.
-  Karta na novém `at` se ukáže znovu jako už viděná: srdíčko zůstává, když je v `liked` (`like`
-  na ní je dál nelegální). Stav si viděné karty nepočítá, takže `next` po `prev` nic nepřičítá
-  znovu – jen posune `at` (přes poslední kartu zase `over = true`). `less` a `accept` na vrácené
-  kartě platí jako na nové (`less` znovu sníží `prefs[engine]` až k `prefMin`).
+**Viděná ≠ vyřízená (v3).** Balíček je kruh: listování kartu nikdy neodebere, viděné karty zůstávají
+a za poslední kartou je zase první (a před první poslední). Z balíčku zmizí jen karta, kterou hráč
+**potvrdil**: přijal (`accept`) nebo odmítl (`less`). Feed tak listováním nikdy nezůstane prázdný.
+`n` = délka balíčku.
+
+- `next` (tah nahoru) – `at = (at + 1) mod n`. Nemění nic jiného, ani na poslední kartě (`over`
+  zůstává `false`).
+- `prev` (tah dolů, v2) – `at = (at − 1 + n) mod n` (z první karty na poslední). Nemění `prefs`,
+  `liked`, `accepted` ani `over`. Karta na novém `at` se ukáže znovu jako už viděná: srdíčko zůstává,
+  když je v `liked` (`like` na ní je dál nelegální). Stav si viděné karty nepočítá, takže `next` po
+  `prev` nic nepřičítá znovu.
 - `like` (dvojité klepnutí) – spot karty do `liked`, `prefs[engine] = min(prefMax, prefs[engine] + 1)`
   (chybějící klíč = 0); karta zůstává.
-- `less` (tah vlevo) – `prefs[engine] = max(prefMin, prefs[engine] − 1)`, pak jako `next`.
-- `accept` (tah vpravo nebo „Jedu“) – `accepted` = spot karty, `over = true`. Klient spustí
-  navigaci ke spotu (`specs/phone.md`).
+- `less` (tah vlevo) – `prefs[engine] = max(prefMin, prefs[engine] − 1)` a karta se z balíčku
+  **odebere** (potvrzené odmítnutí); viz „Odebrání karty“.
+- `accept` (tah vpravo nebo „Jedu“) – `accepted` = spot karty a karta se z balíčku odebere; viz
+  „Odebrání karty“. Klient spustí navigaci ke spotu (`specs/phone.md`).
 
-Jiná akce (neznámé `op`, `like` podruhé, `prev` na první kartě, cokoli po `over`) je nelegální.
+**Odebrání karty** (`less`, `accept`): karta na `at` zmizí z `deck`, ostatní drží pořadí. Zbyl-li
+balíček prázdný, `at = 0` a `over = true`. Jinak `at = at mod n'` (`n'` = nová délka): ukáže se karta,
+která byla za odebranou, za poslední odebranou zase první. `liked` se nemění (spot odebrané karty
+v něm může zůstat).
+
+Jiná akce (neznámé `op`, `like` podruhé, `next` nebo `prev` v balíčku o jedné kartě, cokoli po `over`)
+je nelegální.
 
 ### result(state)
 
@@ -115,20 +126,26 @@ Nejsou.
 
 ## Po balíčku (klient, P2)
 
-Po poslední kartě nebo po přijetí feed ukáže „Běž si zajezdit“ a další karty nenabízí (žádné
-nekonečné scrollování). Nový balíček se rozdá při dalším otevření feedu, až hráč od posledního
-rozdání ujede `feed.redeal_m` nebo dojede do cíle. Seed balíčku volí klient náhodně; `prefs` se
-přenášejí z posledního stavu do dalšího configu.
+Obrazovka „Běž si zajezdit“ (`feedDone`) přijde jen po `over`, tedy když hráč všechny karty potvrdil
+(přijal nebo odmítl); listováním se na ni nedostane (v3). Nový balíček se rozdá při dalším otevření
+feedu, až hráč od posledního rozdání ujede `feed.redeal_m` nebo dojede do cíle – i když starý
+balíček ještě karty má (nové místo = nové tipy). Do té doby feed ukazuje rozehraný balíček na
+stejné kartě. Seed balíčku volí klient náhodně; `prefs` se přenášejí z posledního stavu do dalšího
+configu.
 
 ## Hraniční případy
 
 - Žádný kandidát → prázdný balíček, `over = true`, feed rovnou ukáže „Běž si zajezdit“.
 - Méně kandidátů než `deckSize` → balíček má všechny.
 - Kandidát bez místní hry nebo jízdní výzvy ve městě → povinná karta se vynechá.
-- Balíček o jedné kartě → `prev` není nikdy legální.
+- Balíček o jedné kartě → `next` ani `prev` nejsou legální (klient tah táhne s gumou).
+- Odmítnutí nebo přijetí poslední zbývající karty → `over = true`, feed ukáže „Běž si zajezdit“.
 
 ## Verze
 
+- 3 – viděná ≠ vyřízená: balíček je kruh (`next` za poslední kartou na první, `prev` z první na
+  poslední), `over` jen po odebrání poslední karty; `less` a `accept` kartu odebírají. Výběr balíčku
+  se nemění; vektory v3 (dogfood 0.2.0).
 - 2 – akce `prev` (zpět na předchozí kartu, `specs/phone.md` v5). Stav ani výběr balíčku se nemění,
   vektory v1 platí beze změny stavů.
 - 1 – výběr balíčku, akce `next`, `like`, `less`, `accept`.
