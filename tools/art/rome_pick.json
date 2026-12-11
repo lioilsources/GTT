@@ -36,7 +36,11 @@
   "photo_tiber_island": 2532,
   "photo_trastevere_lanes": 2531
  },
- "souvenirs": {},
+ "souvenirs": {
+  "souvenir_coronari": 2541,
+  "souvenir_margutta": 2542,
+  "souvenir_porta_portese": 2541
+ },
  "_fix": {
   "postcards/bocca_della_verita": [
    [
