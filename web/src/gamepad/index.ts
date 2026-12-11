@@ -2,19 +2,21 @@ import type { MessageKey } from '../gen/i18n';
 import type { Tuning } from '../gen/tuning';
 import { h } from '../minigames/dom';
 import type { CameraMode } from '../render/chase';
+import type { ControlInput } from '../drive/controls';
 import { ActiveDevice, padInput, padPart, type Device, type InputPart } from './compose';
 import { visibleCtx } from './ctx';
 import type { LookState } from './look';
 import { gamepadConfig, GamepadRules, gamepadStep, type GamepadConfig, type GamepadMode, type GamepadState } from './rules';
 import { buttonFor, buttonKey, controlRows, readGamepadPrefs, writeGamepadPrefs, type GamepadPrefs } from './settings';
 import { GamepadSource, idlePad, type RawPad } from './source';
+import { ThrottleHint } from './throttleHint';
 import './gamepad.css';
 
 /**
- * Controller in client W (specs/gamepad.md v1 P1/P2, plan 08 phase J2): reads the pad once per
- * frame, steps the P0 module, hands the drive part to the input composition, runs the edge actions,
- * drives the stick look, the HUD toggle and the button badges, the connect / disconnect toasts, the
- * Settings section and the debug row.
+ * Controller in client W (specs/gamepad.md v2 P1/P2, plan 08 phase J2, plan 09 G2): reads the pad
+ * once per frame, steps the P0 module, hands the drive part and the pedal flag to the input
+ * composition, runs the edge actions, drives the stick look, the HUD toggle and the button badges,
+ * the connect / disconnect toasts, the throttle hint, the Settings section and the debug row.
  */
 type T = (k: MessageKey, a?: Record<string, string | number>) => string;
 
@@ -44,6 +46,11 @@ export interface GamepadFeature {
   readonly state: GamepadState;
   /** The drive part of this frame's step (zero outside `drive` and without a pad). */
   readonly part: InputPart;
+  /**
+   * v2 (specs/gamepad.md "Plyn"): the controller throttle drives the car — the active device is the
+   * controller while driving. False when disabled (?bench, ?demo, autopilot).
+   */
+  readonly pedal: boolean;
   readonly active: ActiveDevice;
   readonly prefs: GamepadPrefs;
   /** The HUD is hidden by the controller's `hud` action (not saved). */
@@ -53,6 +60,11 @@ export interface GamepadFeature {
   readonly connected: boolean;
   /** Once per frame of the game loop before the drive step; [dt] real seconds. */
   frame(dt: number, mode: GamepadMode): void;
+  /**
+   * After the drive step: the throttle hint (specs/gamepad.md v2 "Nápověda plynu"). [stepDt] game
+   * seconds (0 while paused), [speed] the car speed (m/s), [input] the composed drive input.
+   */
+  afterDrive(stepDt: number, speed: number, input: Pick<ControlInput, 'throttle' | 'brake' | 'boost'>): void;
   setHudHidden(hidden: boolean): void;
   /** The Settings app section (specs/phone.md v9 "Ovladač"). */
   settings(): HTMLElement;
@@ -60,11 +72,15 @@ export interface GamepadFeature {
   debugLines(): string;
 }
 
-const ZERO: InputPart = { steer: 0, brake: 0, boost: false, handbrake: false };
+const ZERO: InputPart = { steer: 0, brake: 0, throttle: 0, boost: false, handbrake: false };
 
-/** Drive actions that have a round HUD button and the button's element id. */
-const BADGED: ReadonlyArray<[action: string, id: string]> = [
-  ['phone', 'btn-phone'], ['view_next', 'btn-camera'], ['radio_next', 'btn-radio'], ['hop', 'hop'], ['horn', 'btn-horn'],
+/**
+ * Drive actions whose HUD button gets the controller letter (specs/gamepad.md v2 "Mapování za
+ * jízdy": context 1 and 2 via [visibleCtx], Skok, radio, day / night, phone, Passport; the HUD
+ * toggle has no button in W).
+ */
+export const BADGED: ReadonlyArray<[action: string, id: string]> = [
+  ['hop', 'hop'], ['radio_toggle', 'btn-radio'], ['daynight', 'btn-night'], ['phone', 'btn-phone'], ['passport', 'btn-passport'],
 ];
 
 export function installGamepad(env: GamepadEnv): GamepadFeature {
@@ -160,6 +176,7 @@ export function installGamepad(env: GamepadEnv): GamepadFeature {
 
   // ---------- hints
   let audioHinted = false, rotateHinted = false;
+  const throttleHint = new ThrottleHint(tuning.gamepad.throttleHintS, tuning.drive.stopSpeedMps);
   let tick = 0;
   let wasHorn = false;
   const dispatch = (a: string): void => env.handlers[a]?.();
@@ -220,6 +237,9 @@ export function installGamepad(env: GamepadEnv): GamepadFeature {
     get part() {
       return part;
     },
+    get pedal() {
+      return source !== null && mode === 'drive' && active.pad;
+    },
     active,
     get prefs() {
       return prefs;
@@ -234,6 +254,10 @@ export function installGamepad(env: GamepadEnv): GamepadFeature {
       return source?.connected ?? false;
     },
     frame,
+    afterDrive(stepDt, speed, input) {
+      const eligible = source !== null && mode === 'drive' && active.pad;
+      if (throttleHint.step(stepDt, eligible, speed, input)) toast(t('throttleHintPad'));
+    },
     setHudHidden,
     settings() {
       const status = source?.connected ? source.id : t('gamepadNone');
@@ -259,7 +283,7 @@ export function installGamepad(env: GamepadEnv): GamepadFeature {
         `${t('gamepadTitle')}: ${source?.connected ? source.id : '—'}`,
         `axes ${raw.axes.join(' ')}  btn ${down || '—'}`,
         `mode ${mode}  device ${active.device}`,
-        `steer ${s.steer} brake ${s.brake} ${flags}  look ${s.rx} ${s.ry}  act ${s.actions.join(' ') || '—'}`,
+        `steer ${s.steer} brake ${s.brake} throttle ${s.throttle} stick ${s.stickY || '—'} ${flags}  look ${s.rx} ${s.ry}  act ${s.actions.join(' ') || '—'}`,
       ].join('\n');
     },
   };

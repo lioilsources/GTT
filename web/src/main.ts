@@ -651,7 +651,7 @@ async function main(): Promise<void> {
   // Police fines take cash through the economy (specs/economy.md).
   police.police.onFined((e) => loop.fine(e.amount));
 
-  // ---------- controller (specs/gamepad.md v1, plan 08 J2): ignored by ?bench, ?demo and the autopilot.
+  // ---------- controller (specs/gamepad.md v2, plans 08 J2 and 09 G2): ignored by ?bench, ?demo and the autopilot.
   const gamepad: GamepadFeature = installGamepad({
     tuning, t, enabled: !auto, look: view.rig.look,
     cameraMode: () => view.cameraMode,
@@ -671,8 +671,12 @@ async function main(): Promise<void> {
       },
       view_next: () => padCamera(nextCameraMode(view.cameraMode)),
       view_prev: () => padCamera(prevCameraMode(view.cameraMode)),
-      radio_next: () => radio.cycle(1),
-      radio_prev: () => radio.cycle(-1),
+      radio_next: () => radio.padCycle(1),
+      radio_prev: () => radio.padCycle(-1),
+      radio_toggle: () => radio.toggle(),
+      // The HUD day / night button and the Passport entry (it pauses like the phone, specs/pause.md).
+      daynight: () => $('btn-night').click(),
+      passport: () => passport.openPassport(),
       phone: () => phone.phone.open(),
       hud: () => gamepad.setHudHidden(!gamepad.hudHidden),
       // Spolu only (specs/coop.md); nothing without it.
@@ -754,8 +758,9 @@ async function main(): Promise<void> {
       scheme.update(touchIn);
       keyIn.reset();
       applyKeys(keys, keyIn);
-      // One composition of touch, keyboard and controller (specs/controls.md v5).
-      composeInput(input, [touchIn, keyIn, gamepad.part]);
+      // One composition of touch, keyboard and controller (specs/controls.md v5); the controller
+      // throttle only while it is the active device (specs/gamepad.md v2 "Plyn").
+      composeInput(input, [touchIn, keyIn, gamepad.part], gamepad.pedal);
       // Too many beers (specs/shops.md "Piva"): input ignored, the car brakes to a stop.
       shops.brake();
       // Sprint countdown: the car stands on the start line.
@@ -784,6 +789,7 @@ async function main(): Promise<void> {
       const uev = uturnHint.step(stepDt, drive.input.handbrake, drive.car.speed, u.phase === 'spin' || u.turns > 0);
       if (uev) writeUturnHint(store, uturnHint.shown);
       if (uev === 'show') phone.toast(t(gamepad.active.pad ? 'uturnHintPad' : uturnHintKey(scheme.id, finePointer)));
+      gamepad.afterDrive(stepDt, drive.car.speed, drive.input);
     }
     // Test drive countdown in game time (specs/testdrive.md "Odpočet").
     carsHud.tick(stepDt);
