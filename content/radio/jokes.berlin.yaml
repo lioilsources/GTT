@@ -1,0 +1,32 @@
+# Berlin – Fritzchen-Witze, Häschen-Witze und Berliner Schnauze, mit eigenen Worten erzählt (specs/radiotalk.md).
+lang: de
+city: berlin
+voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: de, speed: 1.0}
+intros:
+  - {id: i1, text: "Und jetzt ein kleiner Witz."}
+  # cs: A teď malý vtip.
+  - {id: i2, text: "Vor dem nächsten Lied: ein Witz von Fritzchen."}
+  # cs: Před další písničkou vtip o Fritzchenovi (německý Pepíček).
+  - {id: i3, text: "Berlin, dieser alte Witz ist für euch."}
+  # cs: Berlíne, tenhle starý vtip je pro vás.
+jokes:
+  - {id: j01, text: "Die Lehrerin fragt: „Fritzchen, nenne mir fünf Tiere aus Afrika.“ Fritzchen überlegt kurz: „Vier Elefanten und ein Löwe.“"}
+  # cs: Učitelka: „Fritzchene, vyjmenuj pět zvířat z Afriky.“ Fritzchen chvíli přemýšlí: „Čtyři sloni a jeden lev.“
+  - {id: j02, text: "„Frau Lehrerin, kann man für etwas bestraft werden, das man nicht gemacht hat?“ „Natürlich nicht, Fritzchen.“ „Gut. Ich habe meine Hausaufgaben nicht gemacht.“"}
+  # cs: „Paní učitelko, může být člověk potrestán za něco, co neudělal?“ „Samozřejmě že ne, Fritzchene.“ „Dobře. Já jsem neudělal úkol.“
+  - {id: j03, text: "„Papa, wo liegen eigentlich die Alpen?“ „Frag die Mama, die räumt doch immer alles weg.“"}
+  # cs: „Tati, kde vlastně leží Alpy?“ „Zeptej se mámy, ta pořád všechno uklízí.“
+  - {id: j04, text: "Fritzchen kommt nach Hause: „Papa, ich habe dir heute zwei Euro gespart! Ich bin nicht mit dem Bus gefahren, sondern hinter dem Bus hergelaufen.“ „Und warum bist du nicht hinter einem Taxi hergelaufen? Dann hättest du zwanzig gespart!“"}
+  # cs: Fritzchen přijde domů: „Tati, dneska jsem ti ušetřil dvě eura! Nejel jsem autobusem, běžel jsem za ním.“ „A proč jsi neběžel za taxíkem? To bys ušetřil dvacet!“
+  - {id: j05, text: "Ein Häschen kommt in die Bäckerei: „Hattu Möhren?“ „Nein, das hier ist eine Bäckerei.“ Am nächsten Tag: „Hattu Möhren?“ „Nein! Wenn du noch einmal fragst, klebe ich dir die Ohren an die Theke!“ Am dritten Tag: „Hattu Kleber?“ „Nein.“ „Hattu Möhren?“"}
+  # cs: Zajíček přijde do pekárny: „Máš mlkev?“ „Ne, tohle je pekárna.“ Druhý den: „Máš mlkev?“ „Ne! Jestli se zeptáš ještě jednou, přilepím ti uši k pultu!“ Třetí den: „Máš lepidlo?“ „Ne.“ „Máš mlkev?“ (zajíček šišlá)
+  - {id: j06, text: "Ein Tourist fragt einen Berliner: „Entschuldigung, wie komme ich am schnellsten ins Krankenhaus?“ „Ganz einfach: Gehen Sie bei Rot über die Kreuzung.“"}
+  # cs: Turista se ptá Berlíňana: „Promiňte, jak se nejrychleji dostanu do nemocnice?“ „Úplně jednoduše: přejděte křižovatku na červenou.“ – berlínská huba (Berliner Schnauze)
+  - {id: j07, text: "Zwei Kühe stehen auf der Weide. Sagt die eine: „Muh.“ Sagt die andere: „Das wollte ich auch gerade sagen.“"}
+  # cs: Dvě krávy stojí na pastvě. Jedna řekne: „Bú.“ Druhá: „Zrovna to jsem chtěla říct.“
+  - {id: j08, text: "Was ist grün und klopft an die Tür? Ein Klopfsalat."}
+  # cs: Co je zelené a klepe na dveře? Klepací salát (Klopfsalat × Kopfsalat = hlávkový salát). – slovní hříčka
+  - {id: j09, text: "Was macht ein Pirat am Computer? Er drückt die Enter-Taste."}
+  # cs: Co dělá pirát u počítače? Mačká Enter (entern = vzít loď abordáží). – slovní hříčka
+  - {id: j10, text: "„Fritzchen, wenn ich sage: Ich bin schön, welche Zeitform ist das?“ „Vergangenheit, Frau Lehrerin!“"}
+  # cs: „Fritzchene, když řeknu: jsem krásná, jaký je to čas?“ „Minulý, paní učitelko!“

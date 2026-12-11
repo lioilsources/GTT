@@ -1,0 +1,33 @@
+# Buenos Aires – chistes de Jaimito y de todos los días, con voseo, contados con nuestras palabras (specs/radiotalk.md).
+# No TTS on SPARK has a porteño accent: the voseo carries it in the text.
+lang: es
+city: buenosaires
+voice: {engine: kokoro, model: kokoro-82m, voice: em_alex, language: es, speed: 1.0}
+intros:
+  - {id: i1, text: "Y ahora, che, un chiste."}
+  # cs: A teď, hele (che), vtip.
+  - {id: i2, text: "Antes del próximo tema, uno de Jaimito."}
+  # cs: Před další písničkou jeden o Jaimitovi (argentinský Pepíček).
+  - {id: i3, text: "Buenos Aires, este chiste viejo es para ustedes."}
+  # cs: Buenos Aires, tenhle starý vtip je pro vás.
+jokes:
+  - {id: j01, text: "La maestra pregunta: «Jaimito, ¿qué queda más lejos, la Luna o Mar del Plata?» «Mar del Plata, señorita. La Luna la vemos todas las noches, y Mar del Plata no la vemos nunca.»"}
+  # cs: Učitelka se ptá: „Jaimito, co je dál, Měsíc, nebo Mar del Plata?“ „Mar del Plata, paní učitelko. Měsíc vidíme každou noc, ale Mar del Plata nikdy.“
+  - {id: j02, text: "«Jaimito, ¿quién te ayudó con la tarea?» «Nadie, señorita.» «¿Seguro?» «Seguro. Mi papá la hizo solito.»"}
+  # cs: „Jaimito, kdo ti pomáhal s úkolem?“ „Nikdo, paní učitelko.“ „Určitě?“ „Určitě. Táta ho udělal úplně sám.“
+  - {id: j03, text: "«Jaimito, ¿cuándo naciste?» «El día de mi cumpleaños, señorita.»"}
+  # cs: „Jaimito, kdy ses narodil?“ „V den svých narozenin, paní učitelko.“
+  - {id: j04, text: "«Jaimito, si tenés cinco alfajores y yo te pido dos, ¿cuántos te quedan?» «Cinco, señorita.»"}
+  # cs: „Jaimito, když máš pět alfajores (sušenky s karamelem) a já si řeknu o dva, kolik ti zbude?“ „Pět, paní učitelko.“
+  - {id: j05, text: "«Mamá, en la escuela me dicen mentiroso.» «¿A vos? Si vos ni siquiera vas a la escuela.»"}
+  # cs: „Mami, ve škole mi říkají lhář.“ „Tobě? Vždyť ty do školy ani nechodíš.“
+  - {id: j06, text: "¿Qué le dijo una uva verde a una uva violeta? ¡Respirá, che, respirá!"}
+  # cs: Co řekl zelený hrozen fialovému? Dýchej, hele, dýchej!
+  - {id: j07, text: "¿Por qué está triste el libro de matemática? Porque tiene demasiados problemas."}
+  # cs: Proč je učebnice matematiky smutná? Má moc problémů (příkladů).
+  - {id: j08, text: "«¡Mozo, mozo, hay una mosca en mi sopa!» «Hable más bajo, señor, que si no, todos van a querer una.»"}
+  # cs: „Pane vrchní, v polévce mám mouchu!“ „Mluvte potichu, pane, nebo ji budou chtít všichni.“
+  - {id: j09, text: "¿Por qué el bandoneón está siempre triste? Porque todo el mundo lo aprieta."}
+  # cs: Proč je bandoneon (tangová tahací harmonika) pořád smutný? Protože ho všichni mačkají.
+  - {id: j10, text: "Un señor espera el colectivo una hora y por fin llegan tres juntos. «¿Cómo puede ser?», le pregunta al chofer del primero. «Y bueno, señor, viajamos en grupo porque solos nos aburrimos.»"}
+  # cs: Pán čeká na autobus (colectivo) hodinu a nakonec přijedou tři najednou. „Jak je to možné?“ ptá se řidiče prvního. „No, pane, jezdíme ve skupině, protože sami se nudíme.“

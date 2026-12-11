@@ -1,0 +1,32 @@
+# Roma – barzellette di Pierino, colmi e storielle romane, raccontate con parole nostre (specs/radiotalk.md).
+lang: it
+city: rome
+voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: it, speed: 1.0}
+intros:
+  - {id: i1, text: "E adesso, una barzelletta."}
+  # cs: A teď vtip.
+  - {id: i2, text: "Prima della prossima canzone, una storiella di Pierino."}
+  # cs: Před další písničkou historka o Pierinovi (italský Pepíček).
+  - {id: i3, text: "Roma, questa vecchia barzelletta è per voi."}
+  # cs: Říme, tenhle starý vtip je pro vás.
+jokes:
+  - {id: j01, text: "«Papà, mi compri un tamburo?» «No, Pierino, poi fai troppo rumore.» «Ma no, papà, prometto che lo suono solo quando dormi!»"}
+  # cs: „Tati, koupíš mi buben?“ „Ne, Pierino, budeš moc hlučet.“ „Ale ne, tati, slibuju, že na něj budu bubnovat, jen když spíš!“
+  - {id: j02, text: "La maestra: «Pierino, il tuo tema sul cane è identico a quello di tuo fratello!» «Per forza, maestra, il cane è lo stesso.»"}
+  # cs: Učitelka: „Pierino, tvůj sloh o psovi je úplně stejný jako bratrův!“ „No jasně, paní učitelko, je to tentýž pes.“
+  - {id: j03, text: "«Dottore, quando mi toglierà il gesso, potrò suonare il pianoforte?» «Ma certo!» «Che bello, prima non lo sapevo suonare!»"}
+  # cs: „Pane doktore, až mi sundáte sádru, budu moct hrát na klavír?“ „Ale jistě!“ „Skvělé, předtím jsem to neuměl!“
+  - {id: j04, text: "«Mamma, mamma, a scuola mi chiamano distratto!» «Pierino, tu abiti nella casa di fronte!»"}
+  # cs: „Mami, mami, ve škole mi říkají, že jsem roztržitý!“ „Pierino, ty bydlíš v domě naproti!“
+  - {id: j05, text: "Qual è il colmo per un idraulico? Non capire un tubo."}
+  # cs: Co je vrcholem smůly pro instalatéra? Nerozumět ani trubce (non capire un tubo = nerozumět ani zbla). – slovní hříčka
+  - {id: j06, text: "Qual è il colmo per un sarto? Perdere il filo del discorso."}
+  # cs: Co je vrcholem smůly pro krejčího? Ztratit nit (perdere il filo del discorso = ztratit nit hovoru). – slovní hříčka
+  - {id: j07, text: "Perché il pomodoro non riesce a dormire? Perché l'insalata russa."}
+  # cs: Proč rajče nemůže usnout? Protože salát chrápe (insalata russa = vlašský salát i „salát chrápe“). – slovní hříčka
+  - {id: j08, text: "Che cosa dice un muro a un altro muro? Ci vediamo all'angolo!"}
+  # cs: Co řekne zeď druhé zdi? Uvidíme se na rohu!
+  - {id: j09, text: "Un turista chiede a un romano: «Scusi, quanto ci vuole per arrivare al Colosseo?» «A piedi dieci minuti. In macchina, un'oretta.»"}
+  # cs: Turista se ptá Římana: „Promiňte, jak dlouho to trvá ke Koloseu?“ „Pěšky deset minut. Autem tak hodinku.“
+  - {id: j10, text: "Un signore in pizzeria: «Me la tagli in quattro fette, per favore, non in otto.» «Perché?» «Otto fette non riuscirei mai a mangiarle.»"}
+  # cs: Pán v pizzerii: „Nakrájejte mi ji na čtyři kousky, prosím, ne na osm.“ „Proč?“ „Osm kousků bych nikdy nesnědl.“

@@ -1,0 +1,32 @@
+# Paris – blagues de Toto, monsieur et madame, combles, racontées avec nos mots (specs/radiotalk.md).
+lang: fr
+city: paris
+voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: fr, speed: 1.0}
+intros:
+  - {id: i1, text: "Et maintenant, une petite blague."}
+  # cs: A teď malý vtip.
+  - {id: i2, text: "Avant la prochaine chanson, une histoire de Toto."}
+  # cs: Před další písničkou historka o Totovi (francouzský Pepíček).
+  - {id: i3, text: "Paris, cette vieille blague est pour vous."}
+  # cs: Paříži, tenhle starý vtip je pro vás.
+jokes:
+  - {id: j01, text: "Monsieur et Madame Térieur ont deux fils. Comment s'appellent-ils ? Alain et Alex. Alain Térieur et Alex Térieur."}
+  # cs: Pan a paní Térieurovi mají dva syny. Jak se jmenují? Alain a Alex Térieurovi (à l'intérieur = uvnitř, à l'extérieur = venku). – slovní hříčka
+  - {id: j02, text: "Monsieur et Madame Covert ont un fils. Comment s'appelle-t-il ? Harry. Harry Covert."}
+  # cs: Pan a paní Covertovi mají syna. Jak se jmenuje? Harry Covert (haricot vert = zelená fazolka). – slovní hříčka
+  - {id: j03, text: "La maîtresse dit : « Toto, conjugue le verbe marcher au présent. » « Je marche, tu marches, il marche… » « Plus vite, Toto ! » « Nous courons, vous courez, ils courent ! »"}
+  # cs: Učitelka: „Toto, časuj sloveso jít v přítomném čase.“ „Já jdu, ty jdeš, on jde…“ „Rychleji, Toto!“ „My běžíme, vy běžíte, oni běží!“
+  - {id: j04, text: "« Toto, pourquoi es-tu en retard ? » « C'est à cause du panneau, maîtresse. » « Quel panneau ? » « Celui qui dit : école, ralentir ! »"}
+  # cs: „Toto, proč jdeš pozdě?“ „Kvůli té ceduli, paní učitelko.“ „Jaké ceduli?“ „Té, co říká: Škola, zpomalte!“
+  - {id: j05, text: "« Toto, si j'ai cinq pommes dans une main et six pommes dans l'autre, qu'est-ce que j'ai ? » « De très grandes mains, maîtresse ! »"}
+  # cs: „Toto, když mám v jedné ruce pět jablek a v druhé šest, co mám?“ „Hodně velké ruce, paní učitelko!“
+  - {id: j06, text: "Pourquoi les poissons n'aiment-ils pas jouer au tennis ? Parce qu'ils ont peur du filet."}
+  # cs: Proč ryby nehrají rády tenis? Bojí se sítě (le filet = tenisová i rybářská síť).
+  - {id: j07, text: "Qu'est-ce qui est jaune et qui attend ? Jonathan."}
+  # cs: Co je žluté a čeká? Jonathan (jaune attend = žlutý čeká). – slovní hříčka
+  - {id: j08, text: "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon, ils tombent dans le bateau."}
+  # cs: Proč se potápěči potápějí vždycky pozpátku? Protože jinak by spadli do lodi.
+  - {id: j09, text: "Quel est le comble pour un boulanger ? C'est d'être dans le pétrin."}
+  # cs: Co je vrcholem smůly pro pekaře? Být v díži (être dans le pétrin = být v bryndě, le pétrin = díž na těsto). – slovní hříčka
+  - {id: j10, text: "Quel est le comble pour un électricien ? Ne pas être au courant."}
+  # cs: Co je vrcholem smůly pro elektrikáře? Nebýt v obraze (être au courant = vědět o věci, le courant = proud). – slovní hříčka

@@ -1,6 +1,7 @@
 # Rio de Janeiro – causos de Pedro Malasartes, contados com as nossas palavras (specs/radiotalk.md).
 lang: pt
 city: rio
+dir: pt   # clips recorded under version 1 stay in assets/radio/pt/
 voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: pt, speed: 1.0}
 intros:
   - {id: i1, text: "E agora, uma piada."}

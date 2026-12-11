@@ -2,6 +2,7 @@
 # Not voiced yet: no TTS on SPARK reads Mandarin well enough (specs/radiotalk.md "Hongkong").
 lang: zh
 city: hongkong
+voiced: false   # Mandarin via XTTS v2 with pypinyin, decision 2026-12-09
 voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: zh, speed: 1.0}
 intros:
   - {id: i1, text: "现在，我们来听一个笑话。"}

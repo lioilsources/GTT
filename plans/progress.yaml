@@ -483,7 +483,8 @@ items:
   - {id: M13-S4, milestone: M13, name: "místní vozidla (Havana)", size: M, status: todo}
   - {id: M13-S5, milestone: M13, name: "místní minihry (Havana), výběr potvrdí Ol1n", size: L, status: todo}
   - {id: M13-S6, milestone: M13, name: "skity a pas (Havana)", size: M, status: todo}
-  - {id: M13-S7, milestone: M13, name: "rádio (Havana)", size: S, status: todo}
+  - {id: M13-S7, milestone: M13, name: "rádio (Havana)", size: S, status: "čeká na Ol1na", started: 2026-12-11T17:45, done: 2026-12-11T18:40,
+     evidence: "jokes.havana.yaml: 3 úvody, 10 kubánských vtipů (Pepito, guagua, Varadero, domino) s českými překlady; Chatterbox Multilingual es; specs/radiotalk.md v2 (vtipy po městech, F-189); na Ol1novi: poslech klipů"}
   - {id: M13-S8, milestone: M13, name: "Spolu: místnost (Havana), nasazení serveru", size: S, status: todo}
   - {id: M13-A1, milestone: M13, name: "citypack validate havana projde", size: S, status: hotovo, started: 2026-12-11T00:10, done: 2026-12-11T01:45, evidence: "run/bin/citypack validate havana: validate ok (balíček c17629f7fe84)"}
   - {id: M13-A2, milestone: M13, name: "60 fps (Havana) na obou telefonech", size: S, status: todo}
@@ -499,7 +500,8 @@ items:
   - {id: M14-S4, milestone: M14, name: "místní vozidla (Paříž)", size: M, status: todo}
   - {id: M14-S5, milestone: M14, name: "místní minihry (Paříž), výběr potvrdí Ol1n", size: L, status: todo}
   - {id: M14-S6, milestone: M14, name: "skity a pas (Paříž)", size: M, status: todo}
-  - {id: M14-S7, milestone: M14, name: "rádio (Paříž)", size: S, status: todo}
+  - {id: M14-S7, milestone: M14, name: "rádio (Paříž)", size: S, status: "čeká na Ol1na", started: 2026-12-11T17:45, done: 2026-12-11T18:40,
+     evidence: "jokes.paris.yaml: 3 úvody, 10 francouzských vtipů (Toto, „Monsieur et Madame“, combles) s českými překlady; Chatterbox Multilingual fr; specs/radiotalk.md v2 (vtipy po městech, F-189); na Ol1novi: poslech klipů"}
   - {id: M14-S8, milestone: M14, name: "Spolu: místnost (Paříž), nasazení serveru", size: S, status: todo}
   - {id: M14-A1, milestone: M14, name: "citypack validate paris projde", size: S, status: hotovo, started: 2026-12-11T00:10, done: 2026-12-11T01:45, evidence: "run/bin/citypack validate paris: validate ok (balíček c563bc2b24c5)"}
   - {id: M14-A2, milestone: M14, name: "60 fps (Paříž) na obou telefonech", size: S, status: todo}
@@ -515,7 +517,8 @@ items:
   - {id: M15-S4, milestone: M15, name: "místní vozidla (Londýn)", size: M, status: todo}
   - {id: M15-S5, milestone: M15, name: "místní minihry (Londýn), výběr potvrdí Ol1n", size: L, status: todo}
   - {id: M15-S6, milestone: M15, name: "skity a pas (Londýn)", size: M, status: todo}
-  - {id: M15-S7, milestone: M15, name: "rádio (Londýn)", size: S, status: todo}
+  - {id: M15-S7, milestone: M15, name: "rádio (Londýn)", size: S, status: "čeká na Ol1na", started: 2026-12-11T17:45, done: 2026-12-11T18:40,
+     evidence: "jokes.london.yaml: 3 úvody, 10 britských vtipů (Doctor, doctor, cracker jokes, počasí, fronta) s českými překlady, jiná sada než New York; Kokoro bm_george en-gb; specs/radiotalk.md v2 (vtipy po městech, F-189); na Ol1novi: poslech klipů"}
   - {id: M15-S8, milestone: M15, name: "Spolu: místnost (Londýn), nasazení serveru", size: S, status: todo}
   - {id: M15-A1, milestone: M15, name: "citypack validate london projde", size: S, status: hotovo, started: 2026-12-11T00:10, done: 2026-12-11T01:45, evidence: "run/bin/citypack validate london: validate ok (balíček 02e7d51cf8b5)"}
   - {id: M15-A2, milestone: M15, name: "60 fps (Londýn) na obou telefonech", size: S, status: todo}
@@ -531,7 +534,8 @@ items:
   - {id: M16-S4, milestone: M16, name: "místní vozidla (Berlín)", size: M, status: todo}
   - {id: M16-S5, milestone: M16, name: "místní minihry (Berlín), výběr potvrdí Ol1n", size: L, status: todo}
   - {id: M16-S6, milestone: M16, name: "skity a pas (Berlín)", size: M, status: todo}
-  - {id: M16-S7, milestone: M16, name: "rádio (Berlín)", size: S, status: todo}
+  - {id: M16-S7, milestone: M16, name: "rádio (Berlín)", size: S, status: "čeká na Ol1na", started: 2026-12-11T17:45, done: 2026-12-11T18:40,
+     evidence: "jokes.berlin.yaml: 3 úvody, 10 německých vtipů (Fritzchen, Häschen, Berliner Schnauze) s českými překlady; Chatterbox Multilingual de; specs/radiotalk.md v2 (vtipy po městech, F-189); na Ol1novi: poslech klipů"}
   - {id: M16-S8, milestone: M16, name: "Spolu: místnost (Berlín), nasazení serveru", size: S, status: todo}
   - {id: M16-A1, milestone: M16, name: "citypack validate berlin projde", size: S, status: hotovo, started: 2026-12-11T00:10, done: 2026-12-11T01:45, evidence: "run/bin/citypack validate berlin: validate ok (balíček 405939926ad4)"}
   - {id: M16-A2, milestone: M16, name: "60 fps (Berlín) na obou telefonech", size: S, status: todo}
@@ -547,7 +551,8 @@ items:
   - {id: M17-S4, milestone: M17, name: "místní vozidla (Řím)", size: M, status: todo}
   - {id: M17-S5, milestone: M17, name: "místní minihry (Řím), výběr potvrdí Ol1n", size: L, status: todo}
   - {id: M17-S6, milestone: M17, name: "skity a pas (Řím)", size: M, status: todo}
-  - {id: M17-S7, milestone: M17, name: "rádio (Řím)", size: S, status: todo}
+  - {id: M17-S7, milestone: M17, name: "rádio (Řím)", size: S, status: "čeká na Ol1na", started: 2026-12-11T17:45, done: 2026-12-11T18:40,
+     evidence: "jokes.rome.yaml: 3 úvody, 10 italských vtipů (Pierino, colmi, Koloseum autem) s českými překlady; Chatterbox Multilingual it; specs/radiotalk.md v2 (vtipy po městech, F-189); na Ol1novi: poslech klipů"}
   - {id: M17-S8, milestone: M17, name: "Spolu: místnost (Řím), nasazení serveru", size: S, status: todo}
   - {id: M17-A1, milestone: M17, name: "citypack validate rome projde", size: S, status: hotovo, started: 2026-12-11T00:10, done: 2026-12-11T01:45, evidence: "run/bin/citypack validate rome: validate ok (balíček d45b4f558d69)"}
   - {id: M17-A2, milestone: M17, name: "60 fps (Řím) na obou telefonech", size: S, status: todo}
@@ -563,7 +568,8 @@ items:
   - {id: M18-S4, milestone: M18, name: "místní vozidla (Teherán)", size: M, status: todo}
   - {id: M18-S5, milestone: M18, name: "místní minihry (Teherán), výběr potvrdí Ol1n", size: L, status: todo}
   - {id: M18-S6, milestone: M18, name: "skity a pas (Teherán)", size: M, status: wip, started: 2026-12-11T05:10}
-  - {id: M18-S7, milestone: M18, name: "rádio (Teherán)", size: S, status: todo}
+  - {id: M18-S7, milestone: M18, name: "rádio (Teherán)", size: S, status: "čeká na Ol1na", started: 2026-12-11T17:45, done: 2026-12-11T18:40,
+     evidence: "jokes.tehran.yaml: 3 úvody, 10 příběhů o Mullovi Nasreddinovi persky (jiné než Istanbul) s českými překlady; nenamluveno: perštinu žádný model na SPARKu neumí (Kokoro, Piper jen cs, Chatterbox, XTTS v2), podle plánu bez nahrávek (voiced: false), Teherán hraje bez vstupů; na Ol1novi: rozhodnout o perském hlasu"}
   - {id: M18-S8, milestone: M18, name: "Spolu: místnost (Teherán), nasazení serveru", size: S, status: todo}
   - {id: M18-A1, milestone: M18, name: "citypack validate tehran projde", size: S, status: hotovo, started: 2026-12-11T04:40, done: 2026-12-11T05:30, evidence: "run/bin/citypack validate tehran: validate ok (balíček 1b73e4a28198)"}
   - {id: M18-A2, milestone: M18, name: "60 fps (Teherán) na obou telefonech", size: S, status: todo}
@@ -579,7 +585,8 @@ items:
   - {id: M19-S4, milestone: M19, name: "místní vozidla (Jakarta)", size: M, status: todo}
   - {id: M19-S5, milestone: M19, name: "místní minihry (Jakarta), výběr potvrdí Ol1n", size: L, status: todo}
   - {id: M19-S6, milestone: M19, name: "skity a pas (Jakarta)", size: M, status: wip, started: 2026-12-11T05:10}
-  - {id: M19-S7, milestone: M19, name: "rádio (Jakarta)", size: S, status: todo}
+  - {id: M19-S7, milestone: M19, name: "rádio (Jakarta)", size: S, status: "čeká na Ol1na", started: 2026-12-11T17:45, done: 2026-12-11T18:40,
+     evidence: "jokes.jakarta.yaml: 3 úvody, 10 indonéských příběhů (Si Kancil, Abu Nawas, jakartská zácpa) s českými překlady; indonéštinu žádný model nemá, Chatterbox malajsky (ms); specs/radiotalk.md v2 (vtipy po městech, F-189); na Ol1novi: poslech klipů"}
   - {id: M19-S8, milestone: M19, name: "Spolu: místnost (Jakarta), nasazení serveru", size: S, status: todo}
   - {id: M19-A1, milestone: M19, name: "citypack validate jakarta projde", size: S, status: hotovo, started: 2026-12-11T04:40, done: 2026-12-11T05:30, evidence: "run/bin/citypack validate jakarta: validate ok (balíček d7508a646d54)"}
   - {id: M19-A2, milestone: M19, name: "60 fps (Jakarta) na obou telefonech", size: S, status: todo}
@@ -595,7 +602,8 @@ items:
   - {id: M20-S4, milestone: M20, name: "místní vozidla (Buenos Aires)", size: M, status: todo}
   - {id: M20-S5, milestone: M20, name: "místní minihry (Buenos Aires), výběr potvrdí Ol1n", size: L, status: todo}
   - {id: M20-S6, milestone: M20, name: "skity a pas (Buenos Aires)", size: M, status: wip, started: 2026-12-11T05:10}
-  - {id: M20-S7, milestone: M20, name: "rádio (Buenos Aires)", size: S, status: todo}
+  - {id: M20-S7, milestone: M20, name: "rádio (Buenos Aires)", size: S, status: "čeká na Ol1na", started: 2026-12-11T17:45, done: 2026-12-11T18:40,
+     evidence: "jokes.buenosaires.yaml: 3 úvody, 10 argentinských vtipů s voseem (Jaimito, alfajores, colectivo, bandoneón) s českými překlady, jiná sada i hlas než Havana; Kokoro em_alex es, porteño přízvuk žádný model neumí; specs/radiotalk.md v2 (vtipy po městech, F-189); na Ol1novi: poslech klipů"}
   - {id: M20-S8, milestone: M20, name: "Spolu: místnost (Buenos Aires), nasazení serveru", size: S, status: todo}
   - {id: M20-A1, milestone: M20, name: "citypack validate buenosaires projde", size: S, status: hotovo, started: 2026-12-11T04:40, done: 2026-12-11T05:30, evidence: "run/bin/citypack validate buenosaires: validate ok (balíček 58b53dc231ed)"}
   - {id: M20-A2, milestone: M20, name: "60 fps (Buenos Aires) na obou telefonech", size: S, status: todo}

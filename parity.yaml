@@ -880,7 +880,6 @@
   name: "Rádio – mluvené slovo: po skladbě úvod moderátora a lidový vtip v jazyce města (cs Praha, en New York, ja Tokio – dadžare, ru Moskva – anekdoty), 10 vtipů na jazyk bez opakování, namluveno offline (Piper/Kokoro/Chatterbox na SPARKu), hudba pod řečí ztlumená (dogfooding 2026-12)"
   level: P0
   spec: specs/radiotalk.md@1
-  vectors: vectors/radiotalk.json
   lead: web
   flutter: done
   web: done
@@ -1293,3 +1292,12 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-189
+  name: "Rádio – mluvené slovo v2: vtipy po městech (jokes.<city>.yaml, klipy assets/radio/<city>/), 8 nových měst: Havana, Paříž, Londýn, Berlín, Řím, Jakarta, Buenos Aires namluvené, Teherán bez nahrávek; pravidla P0 beze změny (rozhodnutí Ol1na 2026-12-11)"
+  level: P0
+  spec: specs/radiotalk.md@2
+  vectors: vectors/radiotalk.json
+  lead: web
+  flutter: todo
+  web: todo

@@ -1,0 +1,33 @@
+# Jakarta – dongeng Si Kancil, cerita Abu Nawas dan lelucon Jakarta, diceritakan dengan kata-kata kami (specs/radiotalk.md).
+# No TTS on SPARK has Indonesian; Chatterbox reads it with its Malay voice (ms), checked with Whisper (specs/radiotalk.md "Jakarta").
+lang: id
+city: jakarta
+voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: ms, speed: 1.0}
+intros:
+  - {id: i1, text: "Dan sekarang, satu cerita lucu."}
+  # cs: A teď jedna veselá historka.
+  - {id: i2, text: "Sebelum lagu berikutnya, ada dongeng singkat tentang Si Kancil."}
+  # cs: Před další písničkou krátká pohádka o Kančilovi (malý jelínek, chytrák indonéských bajek).
+  - {id: i3, text: "Jakarta, lelucon lama ini untuk kalian."}
+  # cs: Jakarto, tenhle starý vtip je pro vás.
+jokes:
+  - {id: j01, text: "Si Kancil ingin menyeberang sungai, tapi sungainya penuh buaya. Kancil berteriak: “Raja menyuruhku menghitung semua buaya di sungai ini! Ayo berbaris dari tepi ke tepi!” Para buaya pun berbaris rapi. Kancil melompat dari punggung ke punggung sambil menghitung: “Satu, dua, tiga…” Sampai di seberang, ia melambai: “Terima kasih jembatannya!”"}
+  # cs: Kančil chce přes řeku, jenže je plná krokodýlů. Zavolá: „Král mi nařídil spočítat všechny krokodýly v řece! Seřaďte se od břehu ke břehu!“ Krokodýli se pěkně seřadí. Kančil skáče ze hřbetu na hřbet a počítá: „Jedna, dva, tři…“ Na druhém břehu zamává: „Díky za most!“
+  - {id: j02, text: "Harimau hampir menangkap Si Kancil. Kancil cepat berkata: “Jangan ganggu aku, aku sedang menjaga ikat pinggang Raja.” Di dekatnya ada ular yang tidur melingkar. “Boleh aku memakainya sebentar?” tanya Harimau. “Boleh, tapi tunggu aku pergi dulu.” Begitu Kancil sudah jauh, Harimau mencoba memakai ikat pinggang itu, dan ular yang terbangun langsung membelitnya."}
+  # cs: Tygr už už chytá Kančila. Kančil rychle řekne: „Neruš mě, hlídám královský opasek.“ Opodál spí stočený had. „Můžu si ho na chvilku vzít?“ ptá se Tygr. „Můžeš, ale počkej, až odejdu.“ Když je Kančil daleko, Tygr si „opasek“ zkusí připnout a probuzený had se kolem něj hned omotá.
+  - {id: j03, text: "Lain kali Harimau bertemu Kancil lagi. Kancil duduk di bawah pohon, dan di atasnya bergantung sarang lebah. “Ini gendang pusaka Raja, aku menjaganya,” kata Kancil. “Bunyinya merdu sekali kalau dipukul.” Harimau ingin mencoba. “Tunggu aku pergi dulu,” kata Kancil. Harimau memukul gendang itu, dan semua lebah mengejarnya sampai ke sungai."}
+  # cs: Jindy Tygr Kančila potká znovu. Kančil sedí pod stromem a nad ním visí včelí hnízdo. „To je královský buben, hlídám ho,“ říká. „Když se do něj udeří, krásně zní.“ Tygr si to chce zkusit. „Počkej, až odejdu.“ Tygr do „bubnu“ udeří a všechny včely ho honí až k řece.
+  - {id: j04, text: "Kancil yang sombong menantang Siput lomba lari. Siput setuju, lalu diam-diam mengajak teman-temannya berjajar di sepanjang tepi sungai. Setiap kali Kancil berhenti dan memanggil: “Siput, kamu di mana?”, terdengar suara dari depan: “Aku di sini!” Kancil berlari sampai kehabisan napas, dan di garis akhir Siput sudah menunggunya."}
+  # cs: Kančil se vytahuje a vyzve Šneka na závod. Šnek souhlasí a potají rozestaví kamarády podél celého břehu. Kdykoli Kančil zastaví a zavolá: „Šneku, kde jsi?“, ozve se zepředu: „Tady!“ Kančil běží, až mu dojde dech, a v cíli už na něj Šnek čeká.
+  - {id: j05, text: "Si Kancil jatuh ke dalam sumur dan tidak bisa naik. Gajah lewat dan bertanya: “Sedang apa kamu di situ?” “Langit akan runtuh! Di dalam sumur inilah tempat paling aman,” jawab Kancil. Gajah ketakutan dan ikut melompat masuk. Kancil naik ke punggung Gajah, lalu melompat keluar. “Tenang saja, langitnya tidak jadi runtuh!”"}
+  # cs: Kančil spadne do studny a nemůže ven. Jde kolem Slon: „Co tam děláš?“ „Spadne nebe! Tady ve studni je nejbezpečněji.“ Slon se vyleká a skočí za ním. Kančil mu vyleze na hřbet a vyskočí ven. „Klid, nebe nakonec nespadne!“
+  - {id: j06, text: "Raja ingin menguji Abu Nawas: “Besok bawakan aku susu sapi jantan!” Esok paginya Abu Nawas datang tanpa membawa apa-apa. “Maaf, Baginda, semalam ayah saya melahirkan, jadi saya sibuk.” “Jangan mengada-ada! Laki-laki tidak bisa melahirkan!” “Nah, Baginda, sapi jantan juga tidak bisa memberi susu.”"}
+  # cs: Král chce Abu Nawase vyzkoušet: „Zítra mi přines mléko od býka!“ Ráno Abu Nawas přijde s prázdnou. „Promiňte, Veličenstvo, v noci můj otec rodil, tak jsem neměl čas.“ „Nevymýšlej si! Muži přece nerodí!“ „No právě, Veličenstvo, a býci zase nedávají mléko.“
+  - {id: j07, text: "Raja memasang papan di ujung jembatan: “Dilarang lewat di tepi jembatan ini.” Lalu ia memanggil Abu Nawas dan menyuruhnya menyeberang. Abu Nawas berjalan santai tepat di tengah jembatan. “Kenapa kamu melanggar larangan?” tanya Raja. “Saya tidak melanggar, Baginda. Saya tidak lewat di tepi, saya lewat di tengah.”"}
+  # cs: Král dá na začátek mostu ceduli „Zakázáno chodit po kraji mostu“ a pak Abu Nawasovi poručí, ať most přejde. Abu Nawas jde v klidu přesně prostředkem. „Proč porušuješ zákaz?“ „Neporušuji, Veličenstvo. Nešel jsem po kraji, šel jsem prostředkem.“
+  - {id: j08, text: "Raja bertanya kepada Abu Nawas: “Berapa jumlah bintang di langit?” Abu Nawas membawa seekor domba berbulu lebat. “Jumlah bintang sama dengan jumlah bulu domba ini, Baginda.” “Bagaimana kamu tahu?” “Kalau Baginda tidak percaya, silakan hitung sendiri.”"}
+  # cs: Král se ptá Abu Nawase: „Kolik je hvězd na nebi?“ Abu Nawas přivede huňatou ovci. „Hvězd je přesně tolik, kolik má tahle ovce chlupů, Veličenstvo.“ „Jak to víš?“ „Jestli nevěříte, spočítejte si to sami.“
+  - {id: j09, text: "Raja mengumumkan: “Siapa yang bisa membuatku berkata bohong, akan mendapat sekantong emas.” Abu Nawas maju: “Baginda, dulu ayah Baginda meminjam sekantong emas dari ayah saya.” “Bohong!” seru Raja. Abu Nawas tersenyum: “Terima kasih, Baginda, berarti hadiahnya untuk saya. Kalau tidak bohong, Baginda harus membayar utangnya.”"}
+  # cs: Král vyhlásí: „Kdo mě přiměje říct ‚lež‘, dostane měšec zlata.“ Abu Nawas předstoupí: „Veličenstvo, kdysi si váš otec půjčil od mého otce měšec zlata.“ „Lež!“ zvolá král. Abu Nawas se usměje: „Děkuji, Veličenstvo, odměna je tedy moje. A kdyby to lež nebyla, museli byste vrátit dluh.“
+  - {id: j10, text: "Seorang karyawan di Jakarta tiba di kantor jam dua belas siang. Atasannya bertanya: “Kenapa terlambat? Rumahmu cuma sepuluh kilometer dari sini.” “Saya sudah berangkat jam enam pagi, Pak. Tapi macetnya berangkat lebih pagi lagi.”"}
+  # cs: Úředník v Jakartě přijde do kanceláře ve dvanáct v poledne. Šéf se ptá: „Proč jdeš pozdě? Bydlíš jen deset kilometrů odsud.“ „Vyjel jsem už v šest ráno, pane. Jenže zácpa vyjela ještě dřív.“
