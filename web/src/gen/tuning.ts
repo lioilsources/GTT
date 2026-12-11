@@ -6503,7 +6503,7 @@ export class TuningStyleCrosswalks {
 export class TuningSurface {
   /** debug switch; off = the plain colours of v2 */
   enabled: boolean;
-  /** hongkong on with its detail maps (M11 art) */
+  /** M13–M20 on with their detail maps (art cities8) */
   readonly cities: TuningSurfaceCities;
   /** colour × (1 − k × (1 − detail)) */
   readonly intensity: TuningSurfaceIntensity;
@@ -6548,7 +6548,7 @@ export class TuningSurface {
   }
 }
 
-/** hongkong on with its detail maps (M11 art) */
+/** M13–M20 on with their detail maps (art cities8) */
 export class TuningSurfaceCities {
   nyc: boolean;
   prague: boolean;

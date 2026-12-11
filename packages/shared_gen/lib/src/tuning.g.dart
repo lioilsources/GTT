@@ -7233,7 +7233,7 @@ class TuningSurface {
   /// debug switch; off = the plain colours of v2
   bool enabled;
 
-  /// hongkong on with its detail maps (M11 art)
+  /// M13–M20 on with their detail maps (art cities8)
   final TuningSurfaceCities cities;
 
   /// colour × (1 − k × (1 − detail))
@@ -7271,7 +7271,7 @@ class TuningSurface {
       };
 }
 
-/// hongkong on with its detail maps (M11 art)
+/// M13–M20 on with their detail maps (art cities8)
 class TuningSurfaceCities {
   TuningSurfaceCities._(_R r)
       : nyc = r.b('nyc'),
