@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo at the bar of a narrow old tavern on Dean Street in Soho on a wet evening, critiquing the coffee machine and ordering a ginger beer. Nobody drives after drinking.
+id: theo_bar_lon1
+character: theo
+context: bar
+city: london
+beats:
+  - npc:
+      en: "Shut the door, it's chucking it down. I've been here since six. I ordered an espresso. They brought me an espresso. It was a crime scene."
+      cs: "Zavři, leje jako z konve. Jsem tu od šesti. Objednal jsem si espresso. Přinesli mi espresso. Bylo to místo činu."
+    replies:
+      flirt:
+        en: "You've got good taste. In coffee and in bars."
+        cs: "Máš dobrý vkus. Na kafe i na bary."
+      joke:
+        en: "Did you call the coffee police?"
+        cs: "Volal jsi kávovou policii?"
+      dry:
+        en: "It's a pub. Order a drink."
+        cs: "Je to hospoda. Objednej si pití."
+    reactions:
+      flirt:
+        en: "In bars, maybe. This place is two hundred years old. It survived worse than that espresso. Barely."
+        cs: "Na bary možná. Tenhle podnik je dvě stě let starý. Přežil horší věci než to espresso. Tak tak."
+      joke:
+        en: "I am the coffee police. I'm off duty. That's the tragedy."
+        cs: "Já jsem kávová policie. Mám volno. To je ta tragédie."
+      dry:
+        en: "Correct. Ginger beer. Very cold. My penance."
+        cs: "Správně. Zázvorové pivo. Hodně studené. Moje pokání."
+  - npc:
+      en: "Soho used to be full of coffee bars. Old ones, with jukeboxes. Musicians, writers, the lot. Now it's full of people taking pictures of coffee bars."
+      cs: "Soho bývalo plné kaváren. Starých, s jukeboxy. Hudebníci, spisovatelé, všichni. Teď je plné lidí, co fotí kavárny."
+    replies:
+      flirt:
+        en: "You'd have fitted right in back then."
+        cs: "Tehdy by to byl tvůj svět."
+      joke:
+        en: "And you're taking pictures of their pictures."
+        cs: "A ty fotíš jejich fotky."
+      dry:
+        en: "There are still a few old ones left."
+        cs: "Pár starých tu pořád zbývá."
+    reactions:
+      flirt:
+        en: "I fit in now. I just complain more."
+        cs: "Zapadám i teď. Jen víc remcám."
+      joke:
+        en: "Only the good ones. I'm a curator."
+        cs: "Jen ty dobré. Jsem kurátor."
+      dry:
+        en: "Three. I go to all three. On rotation. They don't know I'm comparing them."
+        cs: "Tři. Chodím do všech tří. Na střídačku. Nevědí, že je porovnávám."
+  - npc:
+      en: "The jukebox in the corner only plays records from before I was born. Which is the correct way to have a jukebox. Somebody just put on something good."
+      cs: "Jukebox v rohu hraje jen desky z doby před mým narozením. Což je jediný správný způsob, jak mít jukebox. Někdo zrovna pustil něco dobrého."
+    replies:
+      flirt:
+        en: "Dance with me. Just one song."
+        cs: "Zatancuj si se mnou. Jen jednu písničku."
+      joke:
+        en: "You know this song before it was cool, I bet."
+        cs: "Tuhle písničku jsi znal dřív, než byla cool, vsadím se."
+      dry:
+        en: "It sounds good. Old speakers."
+        cs: "Zní to dobře. Staré reproduktory."
+    reactions:
+      flirt:
+        en: "I don't dance. I nod. Strongly. That's my offer."
+        cs: "Netančím. Kývám hlavou. Důrazně. To je moje nabídka."
+      joke:
+        en: "It was always cool. People just found out late."
+        cs: "Vždycky byla cool. Lidi se to jen dozvěděli pozdě."
+      dry:
+        en: "Old speakers, old wiring, old carpet. Everything sounds better old. Except milk."
+        cs: "Staré reproduktory, staré dráty, starý koberec. Všechno zní líp staré. Kromě mléka."
+  - npc:
+      en: "I'm cycling home later, so no beer. Ginger beer is the grown-up version of lemonade. I tell myself that. Every time."
+      cs: "Domů pojedu na kole, takže žádné pivo. Zázvorové pivo je dospělá verze limonády. Říkám si to. Pokaždé."
+    replies:
+      flirt:
+        en: "Grown-up looks good on you."
+        cs: "Dospělost ti sluší."
+      joke:
+        en: "Ginger beer has the word beer in it. That's half a beer."
+        cs: "Zázvorové pivo má v názvu pivo. To je půl piva."
+      dry:
+        en: "Smart. These streets are slippery tonight."
+        cs: "Chytré. Ulice jsou dnes kluzké."
+    reactions:
+      flirt:
+        en: "Thanks. It's the beard. It does most of the work."
+        cs: "Díky. To dělají vousy. Udělají většinu práce."
+      joke:
+        en: "By that logic, I've had four. I feel nothing."
+        cs: "Podle té logiky mám za sebou čtyři. Nic necítím."
+      dry:
+        en: "Slippery, dark, full of taxis. Lights on, helmet on. I'm boring and alive."
+        cs: "Kluzké, tmavé, plné taxíků. Světla, helma. Jsem nudný a živý."
+  - npc:
+      en: "The rain's easing off. I'm going to try one more place on the way home. They have a new grinder. I don't trust it yet. Night."
+      cs: "Déšť ustává. Cestou domů zkusím ještě jeden podnik. Mají nový mlýnek. Zatím mu nevěřím. Dobrou."
+    replies:
+      flirt:
+        en: "Take me with you. I'll hold your helmet."
+        cs: "Vezmi mě s sebou. Podržím ti helmu."
+      joke:
+        en: "Review it gently. It's new."
+        cs: "Hodnoť ho jemně. Je nový."
+      dry:
+        en: "Night, Theo. Ride safely."
+        cs: "Dobrou, Theo. Jeď opatrně."
+    reactions:
+      flirt:
+        en: "You'd have to listen to me talk about grind size for an hour. Still in? Night."
+        cs: "Hodinu poslouchat řeči o hrubosti mletí. Pořád chceš? Dobrou."
+      joke:
+        en: "I'm gentle. I write the reviews in pencil. Night."
+        cs: "Jsem jemný. Recenze píšu tužkou. Dobrou."
+      dry:
+        en: "Always. Lights on. Night."
+        cs: "Vždycky. Světla svítí. Dobrou."

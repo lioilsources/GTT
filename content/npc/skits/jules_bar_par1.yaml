@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules shelters from a sudden shower in a small bar in Pigalle, drying his guitar case with paper napkins at the counter. Nobody drives after drinking.
+id: jules_bar_par1
+character: jules
+context: bar
+city: paris
+beats:
+  - npc:
+      en: "Ah, the rain got you too? Sit, there's space. I'm drying my guitar case with napkins. The barman is not impressed."
+      cs: "Á, tebe taky chytil déšť? Sedni si, je tu místo. Suším pouzdro od kytary ubrousky. Barman není nadšený."
+    replies:
+      flirt:
+        en: "I'm glad the rain sent me here."
+        cs: "Díky dešti, že mě sem poslal."
+      joke:
+        en: "Is the guitar okay? Or does it need a drink too?"
+        cs: "Je kytara v pořádku? Nebo potřebuje taky panáka?"
+      dry:
+        en: "Thanks. Is it bad outside?"
+        cs: "Díky. Je venku hodně zle?"
+    reactions:
+      flirt:
+        en: "Grateful to the rain. That's a first. Usually people curse it."
+        cs: "Vděčnost dešti. To je poprvé. Obvykle ho lidi proklínají."
+      joke:
+        en: "Ha! Just a lemonade. She's driving. ... No, she's not. Nobody drinks and drives in this bar."
+        cs: "Cha! Jen limonádu. Ona řídí. ... Ne, neřídí. V tomhle baru po pití nikdo neřídí."
+      dry:
+        en: "Bad? The street became a river. The scooters became boats."
+        cs: "Zle? Z ulice je řeka. Ze skútrů lodě."
+  - npc:
+      en: "I was playing by the Abbesses metro when it started. Everyone ran. I ran. My guitar ran faster. Pigalle in the rain is pure cinema."
+      cs: "Hrál jsem u metra Abbesses, když to začalo. Všichni utíkali. Já utíkal. Kytara utíkala rychleji. Pigalle v dešti je čistý film."
+    replies:
+      flirt:
+        en: "And I'd buy a ticket to any film with you in it."
+        cs: "Na každý film, kde hraješ, beru lístek."
+      joke:
+        en: "What's the genre? Comedy?"
+        cs: "Jaký žánr? Komedie?"
+      dry:
+        en: "Did you get any tips before the rain?"
+        cs: "Dostal jsi nějaké dýško, než začalo pršet?"
+    reactions:
+      flirt:
+        en: "Ha! The film is short. Two songs and a shower."
+        cs: "Cha! Ten film je krátký. Dvě písničky a liják."
+      joke:
+        en: "Romantic comedy. With wet socks."
+        cs: "Romantická komedie. S mokrýma ponožkama."
+      dry:
+        en: "Enough for a hot chocolate. That's my business plan."
+        cs: "Na horkou čokoládu. To je můj podnikatelský plán."
+  - npc:
+      en: "The barman is from the south. He says the rain in Paris is lazy. It never falls hard, it just never stops. I think he's right."
+      cs: "Barman je z jihu. Říká, že pařížský déšť je líný. Nikdy pořádně neleje, jen nikdy nepřestane. Myslím, že má pravdu."
+    replies:
+      flirt:
+        en: "Then let's be lazy with it for a while."
+        cs: "Tak buďme chvíli líní s ním."
+      joke:
+        en: "Maybe the rain is also waiting for a tip."
+        cs: "Možná i déšť čeká na dýško."
+      dry:
+        en: "It's been raining all week."
+        cs: "Prší celý týden."
+    reactions:
+      flirt:
+        en: "Lazy with you sounds like a good evening."
+        cs: "Líně s tebou to zní jako dobrý večer."
+      joke:
+        en: "Ha! Nobody tips the rain. That's why it's sad."
+        cs: "Cha! Dešti nikdo dýško nedá. Proto je smutný."
+      dry:
+        en: "All week, all month. Paris in November. A long song in a minor key."
+        cs: "Celý týden, celý měsíc. Paříž v listopadu. Dlouhá písnička v moll."
+  - npc:
+      en: "Okay. I'm playing a quiet one, just for the bar. The barman allows one song if I order something. I ordered a hot chocolate. Very rock and roll."
+      cs: "Dobře. Zahraju jednu potichu, jen pro bar. Barman dovolí jednu písničku, když si něco objednám. Objednal jsem si horkou čokoládu. Hodně rock and roll."
+    replies:
+      flirt:
+        en: "Play it for me. I'm listening."
+        cs: "Zahraj ji pro mě. Poslouchám."
+      joke:
+        en: "Hot chocolate. The drink of rebels."
+        cs: "Horká čokoláda. Nápoj rebelů."
+      dry:
+        en: "Go ahead. I'd like to hear it."
+        cs: "Do toho. Poslechnu si ji."
+    reactions:
+      flirt:
+        en: "For you, then. The barman will pretend not to listen."
+        cs: "Tak pro tebe. Barman bude dělat, že neposlouchá."
+      joke:
+        en: "With cream. I'm not completely wild."
+        cs: "Se šlehačkou. Úplně divoký zase nejsem."
+      dry:
+        en: "Here we go. Quietly. The napkins are the audience."
+        cs: "Jdeme na to. Potichu. Ubrousky jsou publikum."
+  - npc:
+      en: "Thank you. You clapped. The barman almost smiled. The rain is easing. I'll walk home by the boulevard. Same time tomorrow, under the arcades if it rains?"
+      cs: "Díky. Tleskalo se. Barman se skoro usmál. Déšť polevuje. Domů půjdu pěšky po bulváru. Zítra ve stejnou dobu, pod podloubím, jestli bude pršet?"
+    replies:
+      flirt:
+        en: "Rain or not, I'll come."
+        cs: "Ať prší, nebo ne, přijdu."
+      joke:
+        en: "I'll bring dry napkins."
+        cs: "Přinesu suché ubrousky."
+      dry:
+        en: "Maybe. Good night, Jules."
+        cs: "Možná. Dobrou noc, Jules."
+    reactions:
+      flirt:
+        en: "Rain or not. I'll hold you to that. Bonne nuit!"
+        cs: "Ať prší, nebo ne. Beru tě za slovo. Bonne nuit!"
+      joke:
+        en: "Ha! My hero. Good night!"
+        cs: "Cha! Můj hrdina. Dobrou noc!"
+      dry:
+        en: "Maybe is good. Maybe is how songs start. Good night!"
+        cs: "Možná je dobré. Takhle začínají písničky. Dobrou noc!"

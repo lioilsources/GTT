@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya filming the pastel facades of Plaza Vieja in Old Havana in the late afternoon, looking for the perfect angle.
+id: maya_street_hav1
+character: maya
+context: street
+city: havana
+beats:
+  - npc:
+      en: "Hi! Sorry, could you step two metres left? You're standing in front of the pinkest building in Havana."
+      cs: "Ahoj! Promiň, můžeš ustoupit o dva metry doleva? Stojíš před nejrůžovějším domem v Havaně."
+    replies:
+      flirt:
+        en: "Only if you tell me your name first."
+        cs: "Jen když mi nejdřív řekneš, jak se jmenuješ."
+      joke:
+        en: "Maybe I'm the pinkest thing here."
+        cs: "Možná jsem tu nejrůžovější já."
+      dry:
+        en: "Sure. Sorry."
+        cs: "Jasně. Promiň."
+    reactions:
+      flirt:
+        en: "Maya. Now two metres. Please."
+        cs: "Maya. A teď dva metry. Prosím."
+      joke:
+        en: "You're a little red. That's sunburn. Different category."
+        cs: "Jsi trochu červený. To je spálení. Jiná kategorie."
+      dry:
+        en: "Thank you! Perfect."
+        cs: "Díky! Perfektní."
+  - npc:
+      en: "The light hits the stained glass windows at exactly this time. Half-moons of red, blue and yellow. Five minutes, then it's gone."
+      cs: "Světlo dopadá na barevná okna přesně v tuhle dobu. Půlměsíce červené, modré a žluté. Pět minut, pak je pryč."
+    replies:
+      flirt:
+        en: "Then let's not waste it talking."
+        cs: "Tak to neztrácejme povídáním."
+      joke:
+        en: "Five minutes of fame for the windows."
+        cs: "Pět minut slávy pro okna."
+      dry:
+        en: "It's a beautiful square."
+        cs: "Je to krásné náměstí."
+    reactions:
+      flirt:
+        en: "Wise. Stand there and look interesting."
+        cs: "Moudré. Stoupni si tam a tvař se zajímavě."
+      joke:
+        en: "Every day. They're more famous than me."
+        cs: "Každý den. Jsou slavnější než já."
+      dry:
+        en: "The most beautiful. I've filmed it a hundred times."
+        cs: "Nejkrásnější. Natočila jsem ho stokrát."
+  - npc:
+      en: "Okay, quick favour. Walk slowly past the fountain. Don't look at the camera. Just... be a mysterious stranger."
+      cs: "Dobře, rychlá laskavost. Projdi pomalu kolem kašny. Nedívej se do kamery. Prostě... buď tajemný cizinec."
+    replies:
+      flirt:
+        en: "I can be mysterious. For you."
+        cs: "Umím být tajemný. Pro tebe."
+      joke:
+        en: "I'll trip on purpose. Comedy content."
+        cs: "Schválně zakopnu. Komediální obsah."
+      dry:
+        en: "Okay. Slowly. Like this?"
+        cs: "Dobře. Pomalu. Takhle?"
+    reactions:
+      flirt:
+        en: "You looked at the camera. Twice. Again."
+        cs: "Podíval ses do kamery. Dvakrát. Znovu."
+      joke:
+        en: "Don't. The pigeons will follow you. It's chaos."
+        cs: "To ne. Holubi půjdou za tebou. To je chaos."
+      dry:
+        en: "Perfect. Really. You're a natural."
+        cs: "Perfektní. Fakt. Jsi talent."
+  - npc:
+      en: "The classic car parked over there is turquoise. The house is pink. It's like the city was colour graded by a dessert."
+      cs: "To klasické auto zaparkované tamhle je tyrkysové. Dům je růžový. Jako by to město barevně upravoval dezert."
+    replies:
+      flirt:
+        en: "And you fit right in."
+        cs: "A ty sem přesně zapadáš."
+      joke:
+        en: "A coconut ice cream with mint and strawberry."
+        cs: "Kokosová zmrzlina s mátou a jahodou."
+      dry:
+        en: "The colours here are unreal."
+        cs: "Barvy jsou tu neskutečné."
+    reactions:
+      flirt:
+        en: "I'm wearing turquoise. That was planned. Obviously."
+        cs: "Mám na sobě tyrkysovou. Bylo to naplánované. Samozřejmě."
+      joke:
+        en: "Now I'm hungry. Thanks a lot."
+        cs: "Teď mám hlad. Díky moc."
+      dry:
+        en: "Unreal. And no filter. I promise."
+        cs: "Neskutečné. A bez filtru. Slibuju."
+  - npc:
+      en: "Got it! Light's gone. You're in the background of my best video this month. Thank you, mysterious stranger. Bye!"
+      cs: "Mám to! Světlo je pryč. Jsi v pozadí mého nejlepšího videa tohoto měsíce. Děkuju, tajemný cizinče. Ahoj!"
+    replies:
+      flirt:
+        en: "Not a stranger anymore, I hope."
+        cs: "Doufám, že už ne cizinec."
+      joke:
+        en: "I want royalties. In ice cream."
+        cs: "Chci tantiémy. Ve zmrzlině."
+      dry:
+        en: "Glad I could help. Bye."
+        cs: "Rád jsem pomohl. Ahoj."
+    reactions:
+      flirt:
+        en: "Slightly less of a stranger. Bye!"
+        cs: "O kousek méně cizinec. Ahoj!"
+      joke:
+        en: "One scoop. That's the industry rate. Bye!"
+        cs: "Jeden kopeček. To je standardní sazba. Ahoj!"
+      dry:
+        en: "You did. Thanks! Bye!"
+        cs: "Pomohl. Díky! Ahoj!"

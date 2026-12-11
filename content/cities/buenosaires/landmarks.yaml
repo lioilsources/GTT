@@ -1,0 +1,31 @@
+# Hand-curated Buenos Aires landmarks (same rules as nyc/landmarks.yaml). Building points checked against named Overture buildings (M20); Ol1n checks.
+# R10 / X5: public buildings, churches, theatres, plazas and parks by their real name; the stadium by its
+# popular place name (La Bombonera), no club names; the bookshop theatre by its historic theatre name,
+# no shops, cafés or hotels. X7: no flags, political symbols or government and military sites
+# (no Casa Rosada, no Congress building; Plaza de Mayo and Plaza del Congreso only as squares).
+landmarks:
+  - {id: obelisco_ba, name: Obelisco, lat: -34.60372, lon: -58.38159, kind: plaza, hero: true}   # 50 m² footprint between the 9 de Julio carriageways is clipped by the road corridor (like the Siegessäule)
+  - {id: teatro_colon, name: Teatro Colón, lat: -34.60110, lon: -58.38306, height_m: 30, hero: true}
+  - {id: plaza_de_mayo, name: Plaza de Mayo, lat: -34.60830, lon: -58.37220, kind: plaza, hero: true}
+  - {id: catedral_metropolitana_ba, name: Catedral Metropolitana, lat: -34.60746, lon: -58.37334, height_m: 35, hero: true}
+  - {id: cabildo_ba, name: Cabildo, lat: -34.60881, lon: -58.37368, height_m: 25, hero: true}
+  - {id: palacio_barolo, name: Palacio Barolo, lat: -34.60953, lon: -58.38563, height_m: 100, hero: true}
+  - {id: plaza_del_congreso, name: Plaza del Congreso, lat: -34.60950, lon: -58.39000, kind: plaza, hero: true}
+  - {id: plaza_lavalle, name: Plaza Lavalle, lat: -34.60200, lon: -58.38500, kind: plaza, hero: true}
+  - {id: caminito, name: Caminito, lat: -34.63930, lon: -58.36260, kind: plaza, hero: true}
+  - {id: la_bombonera, name: La Bombonera, lat: -34.63560, lon: -58.36470, height_m: 30, hero: true}
+  - {id: puente_de_la_mujer, name: Puente de la Mujer, lat: -34.60810, lon: -58.36560, kind: plaza, hero: true}
+  - {id: diques_puerto_madero, name: Diques de Puerto Madero, lat: -34.61150, lon: -58.36580, kind: plaza, hero: true}
+  - {id: reserva_ecologica, name: Reserva Ecológica Costanera Sur, lat: -34.61450, lon: -58.36050, kind: plaza, hero: true}
+  - {id: mercado_san_telmo, name: Mercado de San Telmo, lat: -34.61906, lon: -58.37223, height_m: 12, hero: true}
+  - {id: plaza_dorrego, name: Plaza Dorrego, lat: -34.62070, lon: -58.37130, kind: plaza, hero: true}
+  - {id: plaza_san_martin_ba, name: Plaza San Martín, lat: -34.59530, lon: -58.37560, kind: plaza, hero: true}
+  - {id: torre_monumental, name: Torre Monumental, lat: -34.59218, lon: -58.37374, height_m: 76, hero: true}
+  - {id: edificio_kavanagh, name: Edificio Kavanagh, lat: -34.59580, lon: -58.37450, height_m: 120, hero: true}
+  - {id: galerias_pacifico, name: Galerías Pacífico, lat: -34.59910, lon: -58.37460, height_m: 25, hero: true}
+  - {id: cementerio_recoleta, name: Cementerio de la Recoleta, lat: -34.58750, lon: -58.39330, kind: plaza, hero: true}
+  - {id: basilica_del_pilar, name: Basílica del Pilar, lat: -34.58674, lon: -58.39227, height_m: 30, hero: true}
+  - {id: floralis_generica, name: Floralis Genérica, lat: -34.58160, lon: -58.39410, kind: plaza, hero: true}
+  - {id: museo_bellas_artes_ba, name: Museo Nacional de Bellas Artes, lat: -34.58390, lon: -58.39310, height_m: 18, hero: true}
+  - {id: palacio_aguas_corrientes, name: Palacio de Aguas Corrientes, lat: -34.60033, lon: -58.39498, height_m: 30, hero: true}
+  - {id: teatro_grand_splendid, name: Teatro Grand Splendid, lat: -34.59580, lon: -58.39400, height_m: 25, hero: true}

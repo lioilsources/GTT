@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris in a corner seat by the fire of an old pub at Seven Dials on a rainy evening, a book open and a hot apple juice in hand. Nobody drives after drinking.
+id: iris_bar_lon1
+character: iris
+context: bar
+city: london
+beats:
+  - npc:
+      en: "Oh, hi. Come in, close the door, the rain is coming in sideways. I got the seat by the fire. It took me forty minutes and half a novel."
+      cs: "Ahoj. Pojď dál, zavři dveře, déšť sem jde bokem. Mám místo u krbu. Stálo mě to čtyřicet minut a půl románu."
+    replies:
+      flirt:
+        en: "Worth it. The fire suits you."
+        cs: "Stálo to za to. Ten oheň ti sluší."
+      joke:
+        en: "Forty minutes? Did you have to fight someone?"
+        cs: "Čtyřicet minut? Byla nutná rvačka?"
+      dry:
+        en: "Mind if I sit here? The rest is full."
+        cs: "Můžu si přisednout? Jinde je plno."
+    reactions:
+      flirt:
+        en: "The fire suits everyone. That's why the seat is so popular."
+        cs: "Oheň sluší každému. Proto je to místo tak oblíbené."
+      joke:
+        en: "Only with patience. I'm very good at patience. I read."
+        cs: "Jen trpělivostí. V trpělivosti jsem dobrá. Čtu."
+      dry:
+        en: "Sit. Just don't block the heat. It's the whole point."
+        cs: "Sedni si. Jen mi nestíněj teplo. O to tu jde."
+  - npc:
+      en: "Seven streets meet outside, did you notice? Seven Dials. There's a pillar in the middle with sundials on it. In this weather, it's mostly decorative."
+      cs: "Venku se sbíhá sedm ulic, víš? Seven Dials. Uprostřed je sloup se slunečními hodinami. V tomhle počasí je spíš na ozdobu."
+    replies:
+      flirt:
+        en: "I only noticed you."
+        cs: "Všímám si jen tebe."
+      joke:
+        en: "Seven streets and every one of them is wet."
+        cs: "Sedm ulic a každá je mokrá."
+      dry:
+        en: "Sundials in London. Optimistic."
+        cs: "Sluneční hodiny v Londýně. Optimistické."
+    reactions:
+      flirt:
+        en: "That's a line from a book. A bad one. I liked it anyway."
+        cs: "To je hláška z knížky. Ze špatné. Stejně se mi líbila."
+      joke:
+        en: "Seven ways to get rained on. Very democratic."
+        cs: "Sedm způsobů, jak zmoknout. Velmi demokratické."
+      dry:
+        en: "Optimistic is the nicest word for it. I've read about it. Twice."
+        cs: "Optimistické je to nejlaskavější slovo. Četla jsem o tom. Dvakrát."
+  - npc:
+      en: "I'm drinking hot apple juice. With cinnamon. The barman looked at me like I'd ordered a poem. I sort of did."
+      cs: "Piju horký jablečný džus. Se skořicí. Barman se na mě díval, jako bych si objednala báseň. Svým způsobem jsem si ji objednala."
+    replies:
+      flirt:
+        en: "Order me one too. I'd like a poem with you."
+        cs: "Objednej mi taky. Báseň s tebou zní dobře."
+      joke:
+        en: "Is it a long poem or a short one?"
+        cs: "Je to dlouhá báseň, nebo krátká?"
+      dry:
+        en: "Sounds good on a night like this."
+        cs: "V takový večer to zní dobře."
+    reactions:
+      flirt:
+        en: "Then we'll need a second chair. And a second poem."
+        cs: "Pak budeme potřebovat druhou židli. A druhou báseň."
+      joke:
+        en: "A sonnet. Fourteen sips. I've counted."
+        cs: "Sonet. Čtrnáct doušků. Počítala jsem to."
+      dry:
+        en: "It is. Warm hands, clear head. I'm walking home anyway."
+        cs: "Je. Teplé ruce, čistá hlava. Domů stejně jdu pěšky."
+  - npc:
+      en: "This book is about a lighthouse keeper. Nothing happens for two hundred pages. It's wonderful. Then it rains in the book and it rains outside. Perfect timing."
+      cs: "Tahle knížka je o strážci majáku. Dvě stě stran se nic neděje. Je to nádherné. A pak v knize prší a venku taky. Dokonalé načasování."
+    replies:
+      flirt:
+        en: "Read me a page. I'd listen."
+        cs: "Přečti mi stránku. Poslechnu si to."
+      joke:
+        en: "Two hundred pages of nothing? I could write that."
+        cs: "Dvě stě stran ničeho? To zvládnu taky."
+      dry:
+        en: "Who wrote it?"
+        cs: "Kdo ji napsal?"
+    reactions:
+      flirt:
+        en: "One page. Out loud. In a pub. You're braver than me."
+        cs: "Jednu stránku. Nahlas. V hospodě. Jsi odvážnější než já."
+      joke:
+        en: "Everyone thinks so. Then they try. It's very hard to write nothing well."
+        cs: "To si myslí každý. Pak to zkusí. Psát dobře o ničem je hrozně těžké."
+      dry:
+        en: "A woman from Cornwall. Her first book. I'll lend it to you when I finish."
+        cs: "Jedna paní z Cornwallu. Její první kniha. Až ji dočtu, půjčím ti ji."
+  - npc:
+      en: "The rain's stopped. Suddenly, like it got bored. I should walk home before it remembers. Covent Garden, then two streets, then my sofa. Goodnight."
+      cs: "Přestalo pršet. Najednou, jako by ho to přestalo bavit. Měla bych jít domů, než si vzpomene. Covent Garden, pak dvě ulice a pak gauč. Dobrou noc."
+    replies:
+      flirt:
+        en: "Can I walk you to the corner?"
+        cs: "Můžu tě doprovodit na roh?"
+      joke:
+        en: "Tell the sofa I said hello."
+        cs: "Pozdravuj ode mě gauč."
+      dry:
+        en: "Goodnight. Enjoy the lighthouse."
+        cs: "Dobrou noc. Užij si maják."
+    reactions:
+      flirt:
+        en: "To the corner. Then I go alone, with the lighthouse keeper. Goodnight."
+        cs: "Na roh. Pak jdu sama, se strážcem majáku. Dobrou noc."
+      joke:
+        en: "It'll be thrilled. It never gets messages. Goodnight."
+        cs: "Bude nadšený. Nikdy nedostává vzkazy. Dobrou noc."
+      dry:
+        en: "I will. Something might even happen. Goodnight."
+        cs: "Užiju. Možná se i něco stane. Dobrou noc."

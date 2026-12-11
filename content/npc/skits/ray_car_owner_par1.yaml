@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray finds the player in his taxi at the rank by Saint-Lazare; he has a fare waiting in Montmartre, so they drive up there together along the boulevards.
+id: ray_car_owner_par1
+character: ray
+context: car_owner
+city: paris
+beats:
+  - npc:
+      en: "Bonjour. Hm. That's my taxi. I know her by the scratch on the back door. And by the man who is supposed to be behind the wheel. Me."
+      cs: "Bonjour. Hm. To je můj taxík. Poznám ho podle škrábance na zadních dveřích. A podle chlapa, který má sedět za volantem. Podle mě."
+    replies:
+      flirt:
+        en: "Sorry. It's very comfortable. Like you, probably."
+        cs: "Promiň. Je moc pohodlný. Jako ty, asi."
+      joke:
+        en: "I'm just keeping the seat warm for you."
+        cs: "Jen ti držím sedačku v teple."
+      dry:
+        en: "Sorry. I'll get out right away."
+        cs: "Promiň. Hned vystoupím."
+    reactions:
+      flirt:
+        en: "Comfortable? Thirty years of sitting. It shaped itself to me."
+        cs: "Pohodlný? Třicet let sezení. Přizpůsobil se mi."
+      joke:
+        en: "Warm, yes. Mine, no. Interesting arrangement."
+        cs: "V teple ano. Můj ne. Zajímavé uspořádání."
+      dry:
+        en: "Wait. I have a fare in Montmartre. You drive, I'll navigate. Let's see what you can do."
+        cs: "Počkej. Mám zakázku na Montmartru. Ty řídíš, já naviguju. Uvidíme, co umíš."
+  - npc:
+      en: "Okay. Up the Rue d'Amsterdam, then the boulevards. Clichy, then up. And mind the scooters. In Paris, they come from inside the walls."
+      cs: "Dobře. Nahoru Rue d'Amsterdam, pak bulváry. Clichy a pak do kopce. A pozor na skútry. V Paříži vyjíždějí ze zdí."
+    replies:
+      flirt:
+        en: "I'll listen to every word you say."
+        cs: "Budu poslouchat každé tvoje slovo."
+      joke:
+        en: "From inside the walls? Like ghosts?"
+        cs: "Ze zdí? Jako duchové?"
+      dry:
+        en: "Got it. Rue d'Amsterdam, then the boulevards."
+        cs: "Rozumím. Rue d'Amsterdam, pak bulváry."
+    reactions:
+      flirt:
+        en: "Every word? Then left. Now. Not that left."
+        cs: "Každé? Tak doleva. Teď. Ne tahle levá."
+      joke:
+        en: "Ghosts with helmets and no patience."
+        cs: "Duchové s helmou a bez trpělivosti."
+      dry:
+        en: "Good. A passenger who listens. Very rare."
+        cs: "Dobře. Pasažér, který poslouchá. Hodně vzácné."
+  - npc:
+      en: "My theory about Montmartre: the hill is there so the city has a place to look down on itself. Humble from below, proud from the top."
+      cs: "Moje teorie o Montmartru: kopec je tu proto, aby se město mělo odkud dívat samo na sebe. Pokorné zdola, pyšné shora."
+    replies:
+      flirt:
+        en: "You're quite the philosopher, Ray."
+        cs: "Ty jsi pořádný filozof, Rayi."
+      joke:
+        en: "And the cobbles are there to wake you up."
+        cs: "A dlažba je tu, aby tě probudila."
+      dry:
+        en: "I like that theory."
+        cs: "Ta teorie se mi líbí."
+    reactions:
+      flirt:
+        en: "Philosopher, taxi driver, navigator. Today all three."
+        cs: "Filozof, taxikář, navigátor. Dneska všechno tři."
+      joke:
+        en: "Ha! Exactly. The cobbles are the alarm clock of Montmartre."
+        cs: "Cha! Přesně. Dlažba je budík Montmartru."
+      dry:
+        en: "Thank you. I made it up at a red light. In 1998."
+        cs: "Díky. Vymyslel jsem ji na červenou. V roce devadesát osm."
+  - npc:
+      en: "Slow down here. The streets get narrow, and the painters' stalls are around the corner. My fare is the lady by the steps. She always tips in coins."
+      cs: "Tady zpomal. Ulice se zužují a za rohem jsou stánky malířů. Moje zakázka je ta paní u schodů. Dýško dává vždycky v drobných."
+    replies:
+      flirt:
+        en: "I'd tip you with more than coins."
+        cs: "Ode mě by bylo větší dýško než drobné."
+      joke:
+        en: "Do I get a share of the tip?"
+        cs: "Dostanu podíl z dýška?"
+      dry:
+        en: "I'll stop by the steps."
+        cs: "Zastavím u schodů."
+    reactions:
+      flirt:
+        en: "Ha! Keep your coins. A coffee one day is enough."
+        cs: "Cha! Nech si drobné. Stačí jednou kafe."
+      joke:
+        en: "A share? You get a free driving lesson. That's worth more."
+        cs: "Podíl? Máš lekci řízení zdarma. To má větší cenu."
+      dry:
+        en: "Gently. She has a cake on her knees. Every Thursday."
+        cs: "Opatrně. Má na klíně dort. Každý čtvrtek."
+  - npc:
+      en: "Very good. Not bad for a stranger in my seat. Now out, my taxi is mine again. Take the steps up, the view is free today."
+      cs: "Výborně. Na cizího člověka na mém místě vůbec ne špatné. A teď ven, taxík je zase můj. Vyjdi po schodech nahoru, výhled je dneska zadarmo."
+    replies:
+      flirt:
+        en: "Thanks, Ray. Maybe I'll see you at the top."
+        cs: "Díky, Rayi. Třeba se uvidíme nahoře."
+      joke:
+        en: "Free? In Paris? I'll take two."
+        cs: "Zadarmo? V Paříži? Beru dva."
+      dry:
+        en: "Thanks for the ride. And sorry again."
+        cs: "Díky za svezení. A ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "At the top? I'm working. But I'll look up. Bye!"
+        cs: "Nahoře? Já pracuju. Ale podívám se nahoru. Ahoj!"
+      joke:
+        en: "Ha! Two views, one hill. Enjoy!"
+        cs: "Cha! Dva výhledy, jeden kopec. Užij si to!"
+      dry:
+        en: "Next time, ask first. I might even say yes. Bye!"
+        cs: "Příště se nejdřív zeptej. Možná řeknu i ano. Ahoj!"

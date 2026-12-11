@@ -1,0 +1,339 @@
+{
+ "postcards": {
+  "barrio_chino_gate": 2112,
+  "bellas_artes": 2122,
+  "callejon_de_hamel": 2122,
+  "capitolio": 2121,
+  "catedral": 2112,
+  "coppelia": 2111,
+  "el_morro": 2122,
+  "escalinata": 2122,
+  "estacion_central": 2112,
+  "fuente_india": 2111,
+  "gran_teatro": 2112,
+  "hotel_nacional": 2112,
+  "la_cabana": 2112,
+  "la_punta": 2111,
+  "lonja": 2111,
+  "malecon": 2111,
+  "parque_central": 2121,
+  "paseo_del_prado": 2111,
+  "plaza_de_armas": 2111,
+  "plaza_de_la_revolucion": 2111,
+  "plaza_vieja": 2112,
+  "real_fuerza": 2122,
+  "santo_angel": 2112,
+  "torre_art_deco": 2112,
+  "torreon_chorrera": 2111
+ },
+ "photos": {
+  "photo_almendares_mouth": 2131,
+  "photo_centro_balconies": 2133,
+  "photo_city_from_cabana": 2133,
+  "photo_classic_cars_prado": 2133,
+  "photo_malecon_vedado": 2131,
+  "photo_malecon_waves": 2132,
+  "photo_morro_from_punta": 2131,
+  "photo_pastel_facades": 2131
+ },
+ "souvenirs": {
+  "souvenir_almacenes": 2142,
+  "souvenir_cigar_box": 2141,
+  "souvenir_hamel": 2142
+ },
+ "_fix": {
+  "postcards/bellas_artes": [
+   [
+    432,
+    118,
+    514,
+    198,
+    "vert"
+   ],
+   [
+    436,
+    190,
+    452,
+    292,
+    "vert"
+   ],
+   [
+    938,
+    925,
+    988,
+    972
+   ]
+  ],
+  "postcards/callejon_de_hamel": [
+   [
+    746,
+    148,
+    812,
+    212,
+    "vert"
+   ],
+   [
+    746,
+    205,
+    760,
+    305,
+    "vert"
+   ],
+   [
+    818,
+    388,
+    872,
+    438,
+    "vert"
+   ],
+   [
+    818,
+    430,
+    828,
+    470,
+    "vert"
+   ],
+   [
+    872,
+    503,
+    912,
+    548,
+    "vert"
+   ],
+   [
+    872,
+    540,
+    880,
+    590,
+    "vert"
+   ],
+   [
+    922,
+    626,
+    1018,
+    688
+   ]
+  ],
+  "postcards/capitolio": [
+   [
+    252,
+    486,
+    298,
+    562,
+    "vert"
+   ],
+   [
+    866,
+    915,
+    934,
+    980
+   ]
+  ],
+  "postcards/el_morro": [
+   [
+    744,
+    256,
+    802,
+    302,
+    "vert"
+   ],
+   [
+    743,
+    256,
+    757,
+    390,
+    "vert"
+   ],
+   [
+    286,
+    406,
+    324,
+    444,
+    "vert"
+   ],
+   [
+    286,
+    440,
+    298,
+    492,
+    "vert"
+   ],
+   [
+    938,
+    790,
+    1012,
+    834
+   ]
+  ],
+  "postcards/escalinata": [
+   [
+    436,
+    276,
+    674,
+    308
+   ],
+   [
+    756,
+    156,
+    834,
+    204,
+    "vert"
+   ],
+   [
+    755,
+    198,
+    768,
+    272,
+    "vert"
+   ],
+   [
+    982,
+    876,
+    1048,
+    912
+   ]
+  ],
+  "postcards/parque_central": [
+   [
+    846,
+    316,
+    900,
+    358,
+    "vert"
+   ],
+   [
+    845,
+    352,
+    858,
+    402,
+    "vert"
+   ],
+   [
+    946,
+    260,
+    1010,
+    312,
+    "vert"
+   ],
+   [
+    945,
+    260,
+    959,
+    372,
+    "vert"
+   ],
+   [
+    1034,
+    198,
+    1080,
+    286,
+    "vert"
+   ],
+   [
+    1049,
+    198,
+    1065,
+    322,
+    "vert"
+   ],
+   [
+    918,
+    368,
+    1002,
+    412
+   ],
+   [
+    1036,
+    720,
+    1078,
+    764
+   ]
+  ],
+  "postcards/real_fuerza": [
+   [
+    876,
+    842,
+    964,
+    900
+   ]
+  ],
+  "postcards/torreon_chorrera": [
+   [
+    812,
+    606,
+    948,
+    676
+   ]
+  ],
+  "photos/photo_centro_balconies": [
+   [
+    676,
+    356,
+    722,
+    398,
+    "vert"
+   ],
+   [
+    674,
+    392,
+    686,
+    424,
+    "vert"
+   ],
+   [
+    556,
+    646,
+    614,
+    702
+   ],
+   [
+    796,
+    880,
+    884,
+    928
+   ]
+  ],
+  "photos/photo_classic_cars_prado": [
+   [
+    264,
+    366,
+    326,
+    428,
+    "vert"
+   ],
+   [
+    308,
+    348,
+    326,
+    514,
+    "vert"
+   ]
+  ],
+  "npc/havana/ray_happy": [
+   [
+    628,
+    872,
+    872,
+    948,
+    [
+     600,
+     910
+    ]
+   ]
+  ]
+ },
+ "_crop": {
+  "postcards/real_fuerza": [
+   26,
+   22,
+   1062,
+   1334
+  ],
+  "postcards/el_morro": [
+   22,
+   22,
+   1066,
+   1338
+  ]
+ }
+}

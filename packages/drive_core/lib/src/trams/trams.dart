@@ -6,6 +6,7 @@ import 'package:rules_core/rules_core.dart';
 import 'package:world_engine/core.dart';
 
 import '../car.dart';
+import '../ram.dart' show catFlying;
 import '../traffic/traffic.dart';
 import 'tram_rules.dart';
 
@@ -62,6 +63,17 @@ class Tram {
   /// Next polyline point of [edge] (in travel order) the nose has not passed yet.
   int nextPoint = 1;
   bool touching = false;
+
+  /// Seconds since the player hit it (the sway of specs/ram.md 6), −1 = none.
+  double swayAge = -1;
+
+  /// Sideways tilt of the sway (rad, drawing only): `tram_sway_rad · sin(2π t / 0,6) · (1 − t / tram_sway_s)`.
+  double sway(double rad, double durS) {
+    final a = swayAge;
+    if (a < 0 || a >= durS) return 0;
+    return rad * math.sin(2 * math.pi * a / 0.6) * (1 - a / durS);
+  }
+
   final Prng rng;
   final TramTrail trail;
   final List<TramCar> cars = [];
@@ -220,6 +232,9 @@ class Trams {
   void preStep(double dt, Car player) {
     final t = _t;
     stepCount++;
+    for (final tr in trams) {
+      if (tr.swayAge >= 0) tr.swayAge += dt;
+    }
     final px = player.x, py = player.y;
     final jx = px - _lastPX, jy = py - _lastPY;
     // A jump past the despawn radius (respawn, travel) leaves nothing to keep.
@@ -267,7 +282,8 @@ class Trams {
       if (touch && !tr.touching && impact >= t.hitMinMps) {
         tr
           ..hitTimer = t.hitStopS
-          ..speed = 0;
+          ..speed = 0
+          ..swayAge = 0;
         hits++;
         for (final fn in _listeners) {
           fn(tr, impact);
@@ -279,7 +295,7 @@ class Trams {
 
   void _setMask(TramCar c, bool same) {
     final ground = c.layer == 0;
-    final mask = (same ? catCar : 0) | (ground ? catTraffic | catParked : 0);
+    final mask = (same ? catCar : 0) | (ground ? catTraffic | catParked | catFlying : 0);
     if (mask == c.mask) return;
     c.mask = mask;
     c.shape.filter = Filter(categoryBits: catTram, maskBits: mask);
@@ -357,7 +373,7 @@ class Trams {
             friction: tuning.drive.buildingFriction,
             restitution: tuning.drive.buildingRestitution,
           ),
-          filter: Filter(categoryBits: catTram, maskBits: catCar | catTraffic | catParked),
+          filter: Filter(categoryBits: catTram, maskBits: catCar | catTraffic | catParked | catFlying),
         ),
       );
       final c = TramCar(tr, k, _halfLength, _halfWidth, body, shape);

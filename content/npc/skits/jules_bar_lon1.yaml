@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules shelters from a sudden downpour in a riverside tavern on Bankside after busking by the Globe, drying his guitar case by the radiator. Nobody drives after drinking.
+id: jules_bar_lon1
+character: jules
+context: bar
+city: london
+beats:
+  - npc:
+      en: "Hey! Come in. I was mid-song outside the Globe and the sky just opened. Four hundred years of theatre next door and the rain still steals the show."
+      cs: "Hej! Pojď dál, oklepej se. Byl jsem uprostřed písničky před Globe a nebe se otevřelo. Vedle čtyři sta let divadla a déšť stejně ukradne celou show."
+    replies:
+      flirt:
+        en: "You'd steal the show from anyone."
+        cs: "Ty bys ukradl show komukoli."
+      joke:
+        en: "Did the rain at least pay you?"
+        cs: "Zaplatil ti ten déšť aspoň?"
+      dry:
+        en: "Is the guitar okay?"
+        cs: "Je kytara v pořádku?"
+    reactions:
+      flirt:
+        en: "Except clouds. Clouds have better timing."
+        cs: "Kromě mraků. Mraky mají lepší načasování."
+      joke:
+        en: "It threw a lot of coins. Wet ones. From the sky."
+        cs: "Hodil hodně mincí. Mokrých. Z nebe."
+      dry:
+        en: "She's fine. The case is waterproof. I'm not. That's the trade-off."
+        cs: "Je v pohodě. Pouzdro je voděodolné. Já ne. To je ten kompromis."
+  - npc:
+      en: "I'm drinking a pint. Just the one. I'm walking home along the river later, the guitar on my back. Nobody drives with a guitar. It sulks."
+      cs: "Piju pivo. Jen jedno. Domů pak jdu pěšky podél řeky s kytarou na zádech. S kytarou nikdo neřídí. Urazí se."
+    replies:
+      flirt:
+        en: "I'd walk the river with you."
+        cs: "Podél řeky půjdu s tebou."
+      joke:
+        en: "The guitar sulks? What does it do?"
+        cs: "Kytara se urazí? Co dělá?"
+      dry:
+        en: "Good plan. The river path is nice at night."
+        cs: "Dobrý plán. Cesta podél řeky je v noci pěkná."
+    reactions:
+      flirt:
+        en: "The path's narrow. We'd have to walk very close. I'm just saying."
+        cs: "Ta cesta je úzká. Museli bychom jít hodně blízko. Jen říkám."
+      joke:
+        en: "Goes out of tune on purpose. Usually in the chorus."
+        cs: "Schválně se rozladí. Obvykle v refrénu."
+      dry:
+        en: "All lit up. The bridges glow. Best walk home in London."
+        cs: "Všechno nasvícené. Mosty svítí. Nejlepší cesta domů v Londýně."
+  - npc:
+      en: "The barman says if I play one song, the next pint's free. That's the best deal I've had all week. Request something. Anything. Within reason."
+      cs: "Barman říká, že když zahraju jednu písničku, další pivo mám zdarma. To je nejlepší nabídka za celý týden. Řekni si o něco. O cokoli. V rozumných mezích."
+    replies:
+      flirt:
+        en: "Play something slow. For me."
+        cs: "Zahraj něco pomalého. Pro mě."
+      joke:
+        en: "Play the rain song. It seems to know it."
+        cs: "Zahraj tu písničku o dešti. Ten déšť ji asi zná."
+      dry:
+        en: "Play whatever you play best."
+        cs: "Zahraj to, co ti jde nejlíp."
+    reactions:
+      flirt:
+        en: "Slow, for you. Okay. Don't look at me while I play, I'll miss chords."
+        cs: "Pomalou, pro tebe. Dobře. Nedívej se na mě, když hraju, spletu akordy."
+      joke:
+        en: "Every song is a rain song in this city. Pick any."
+        cs: "V tomhle městě je každá písnička o dešti. Vyber si kteroukoli."
+      dry:
+        en: "The one about the river. I wrote it on Westminster Bridge. In the rain. Obviously."
+        cs: "Tu o řece. Napsal jsem ji na Westminster Bridge. V dešti. Pochopitelně."
+  - npc:
+      en: "Okay, that went well. Two people clapped. One of them was the barman, he had to. The other one was you. I counted."
+      cs: "Dobře, to šlo. Tleskali dva lidi. Jeden byl barman, ten musel. Druhý potlesk byl tvůj. Počítal jsem."
+    replies:
+      flirt:
+        en: "I'd clap for you every night."
+        cs: "Tleskat ti budu každý večer."
+      joke:
+        en: "The barman clapped louder. Just saying."
+        cs: "Barman tleskal hlasitěji. Jen říkám."
+      dry:
+        en: "It was a good song. Really."
+        cs: "Byla to dobrá písnička. Vážně."
+    reactions:
+      flirt:
+        en: "Every night? I'll need more songs. And more pints."
+        cs: "Každý večer? Budu potřebovat víc písniček. A víc piv."
+      joke:
+        en: "He was paid to. You weren't. Yours counts double."
+        cs: "Byl za to placený. Ty ne. Tvůj se počítá dvakrát."
+      dry:
+        en: "Thanks. Coming from someone who wasn't paid, that means a lot."
+        cs: "Díky. Od někoho, kdo za to nedostal zaplaceno, to hodně znamená."
+  - npc:
+      en: "The rain's stopped. The river is all silver now. I'll walk home while it lasts. Thanks for the company. And the clap. Night!"
+      cs: "Přestalo pršet. Řeka je teď celá stříbrná. Půjdu domů, dokud to vydrží. Díky za společnost. A za potlesk. Dobrou!"
+    replies:
+      flirt:
+        en: "Same place tomorrow?"
+        cs: "Zítra na stejném místě?"
+      joke:
+        en: "Tell the guitar I said goodnight."
+        cs: "Řekni kytaře dobrou noc ode mě."
+      dry:
+        en: "Night, Jules. Get home dry."
+        cs: "Dobrou, Julesi. Dojdi domů v suchu."
+    reactions:
+      flirt:
+        en: "Same place, same time, same rain, probably. Night!"
+        cs: "Stejné místo, stejný čas, nejspíš stejný déšť. Dobrou!"
+      joke:
+        en: "She'll ignore you. She's like that. Night!"
+        cs: "Bude tě ignorovat. Taková je. Dobrou!"
+      dry:
+        en: "Dry is optimistic. I'll aim for damp. Night!"
+        cs: "V suchu je optimistické. Budu mířit na vlhko. Dobrou!"

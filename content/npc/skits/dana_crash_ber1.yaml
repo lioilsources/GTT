@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player just tapped Dana's car on wet tram tracks by Hackescher Markt in grey drizzle. Light scratch, nobody hurt.
+id: dana_crash_ber1
+character: dana
+context: crash
+city: berlin
+beats:
+  - npc:
+      en: "Stop. Please. Tram tracks, drizzle, Hackescher Markt, and now this. I had exactly four minutes of buffer. Had."
+      cs: "Stůj. Prosím. Tramvajové koleje, mrholení, Hackescher Markt a teď ještě tohle. Měla jsem přesně čtyři minuty rezervu. Měla."
+    replies:
+      flirt:
+        en: "You still look perfectly organised."
+        cs: "Pořád vypadáš dokonale zorganizovaně."
+      joke:
+        en: "The rails were slippery. I blame the rails."
+        cs: "Koleje klouzaly. Viním koleje."
+      dry:
+        en: "Sorry, that was me. Are you hurt?"
+        cs: "Promiň, to je moje chyba. Nejsi zraněná?"
+    reactions:
+      flirt:
+        en: "Organised is a mask. Underneath, it's spreadsheets screaming."
+        cs: "Zorganizovanost je maska. Pod ní křičí tabulky."
+      joke:
+        en: "The rails were here before both of us. They win every time."
+        cs: "Ty koleje tu byly dřív než my oba. Vyhrávají pokaždé."
+      dry:
+        en: "I'm fine. Nobody's hurt. Thank you for asking that first."
+        cs: "Jsem v pořádku. Nikomu nic není. Díky, že tohle byla první otázka."
+  - npc:
+      en: "Small scratch on the bumper. And a yellow tram is ringing at us right now. Let's pull over before it rings again."
+      cs: "Malý škrábanec na nárazníku. A zrovna na nás zvoní žlutá tramvaj. Zajeďme ke kraji, než zazvoní znovu."
+    replies:
+      flirt:
+        en: "Lead the way. I'll follow. Not too closely."
+        cs: "Veď. Pojedu za tebou. Ne moc těsně."
+      joke:
+        en: "It's ringing for us. Like a little applause."
+        cs: "Zvoní na nás. Jako malý potlesk."
+      dry:
+        en: "Pulling over now. Hazards on."
+        cs: "Zajíždím ke kraji. Výstražná světla zapnutá."
+    reactions:
+      flirt:
+        en: "Not too closely is the correct distance. Good."
+        cs: "Ne moc těsně je správná vzdálenost. Dobře."
+      joke:
+        en: "That's not applause. That's a complaint with a bell."
+        cs: "To není potlesk. To je stížnost se zvonkem."
+      dry:
+        en: "Hazards on. Thank you. Efficient."
+        cs: "Výstražná světla svítí. Díky. Efektivní."
+  - npc:
+      en: "I was bringing a box of Pfannkuchen to my team. Twelve. Let me check. Still twelve. Still round. The day isn't lost."
+      cs: "Vezla jsem týmu krabici koblih. Dvanáct. Moment, zkontroluju. Pořád dvanáct. Pořád kulaté. Den není ztracený."
+    replies:
+      flirt:
+        en: "Lucky team. Lucky doughnuts."
+        cs: "Šťastný tým. Šťastné koblihy."
+      joke:
+        en: "One for the witness? For the report."
+        cs: "Jednu pro svědka? Do protokolu."
+      dry:
+        en: "Good. Nothing that matters is broken."
+        cs: "Dobře. Nic důležitého se nerozbilo."
+    reactions:
+      flirt:
+        en: "The doughnuts are lucky. The team is on a deadline."
+        cs: "Koblihy mají štěstí. Tým má termín."
+      joke:
+        en: "Twelve people, twelve doughnuts. The math doesn't allow witnesses."
+        cs: "Dvanáct lidí, dvanáct koblih. Matematika svědky nepřipouští."
+      dry:
+        en: "Exactly. A bumper can wait. Pastry can't."
+        cs: "Přesně. Nárazník počká. Pečivo ne."
+  - npc:
+      en: "Photos of both cars, numbers exchanged, done. Under the S-Bahn arches, at least it's dry there."
+      cs: "Fotky obou aut, výměna čísel, hotovo. Pod oblouky S-Bahnu, tam aspoň neprší."
+    replies:
+      flirt:
+        en: "Good spot. Almost cosy."
+        cs: "Dobré místo. Skoro útulné."
+      joke:
+        en: "Best meeting room in Mitte. Free, too."
+        cs: "Nejlepší zasedačka v Mitte. A zadarmo."
+      dry:
+        en: "Sending my number now."
+        cs: "Posílám ti číslo."
+    reactions:
+      flirt:
+        en: "Cosy is a strong word for a railway bridge. But fine."
+        cs: "Útulné je silné slovo pro železniční most. Ale dobře."
+      joke:
+        en: "And no one books it for a two-hour status update."
+        cs: "A nikdo si ji nezamluví na dvouhodinový status."
+      dry:
+        en: "Received. Saved as 'tram tracks'. Fitting."
+        cs: "Došlo. Uložené jako „koleje“. Sedí to."
+  - npc:
+      en: "Done. Six minutes. In this drizzle, a record. Cross the tracks at an angle, they don't forgive. Bye."
+      cs: "Hotovo. Šest minut. V tomhle mrholení rekord. Koleje přejížděj šikmo, ty neodpouštějí. Ahoj."
+    replies:
+      flirt:
+        en: "Save me a doughnut next time."
+        cs: "Příště mi schovej koblihu."
+      joke:
+        en: "Next time I'll ring a bell before I hit anything."
+        cs: "Příště zazvoním, než do něčeho narazím."
+      dry:
+        en: "Will do. Sorry again."
+        cs: "Budu. Ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "Next time, no bumpers involved. Then we'll talk doughnuts. Bye."
+        cs: "Příště bez nárazníků. Pak se pobavíme o koblihách. Ahoj."
+      joke:
+        en: "Better plan: don't hit anything. Bye."
+        cs: "Lepší plán: do ničeho nenaraz. Ahoj."
+      dry:
+        en: "Apology accepted. Twice. Bye."
+        cs: "Omluva přijata. Dvakrát. Ahoj."

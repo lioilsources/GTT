@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana right after she beat the player at darts in a small bar on a steep lane in Monti, on a hot evening after work.
+id: dana_minigame_lose_rom1
+character: dana
+context: minigame_lose
+city: rome
+beats:
+  - npc:
+      en: "Three darts, one bullseye, game over. I came into this bar in Monti for a glass of water and some silence. I'm leaving with a win."
+      cs: "Tři šipky, jeden střed, konec hry. Přišla jsem do tohohle baru v Monti na sklenici vody a trochu ticha. Odcházím s výhrou."
+    replies:
+      flirt:
+        en: "You aim like you run projects. Straight at the target."
+        cs: "Míříš, jako vedeš projekty. Přímo na cíl."
+      joke:
+        en: "The board is tilted. Uphill. Like the street."
+        cs: "Ten terč je nakřivo. Do kopce. Jako ulice venku."
+      dry:
+        en: "Good game. Your finish was clean."
+        cs: "Dobrá hra. Zakončení jsi měla čisté."
+    reactions:
+      flirt:
+        en: "Straight at the target. I'll put that in my next self-review."
+        cs: "Přímo na cíl. Dám si to do příštího sebehodnocení."
+      joke:
+        en: "Then gravity would help you. It didn't."
+        cs: "Pak by ti gravitace pomáhala. Nepomáhala."
+      dry:
+        en: "Clean finish, clear objective. Same as a deadline."
+        cs: "Čisté zakončení, jasný cíl. Stejně jako u termínu."
+  - npc:
+      en: "The owner keeps a cat on the windowsill. She watched every throw. She looked more disappointed in you than I did."
+      cs: "Majitel má na parapetu kočku. Sledovala každý hod. Vypadala tebou zklamanější než já."
+    replies:
+      flirt:
+        en: "I was distracted. And it wasn't the cat."
+        cs: "Něco mě rozptylovalo. A nebyla to kočka."
+      joke:
+        en: "The cat was cheering for you. I saw the bribe."
+        cs: "Ta kočka fandila tobě. Ten úplatek mi neunikl."
+      dry:
+        en: "Fair. I'd be disappointed too."
+        cs: "Férové. To zklamání je zasloužené."
+    reactions:
+      flirt:
+        en: "Distraction isn't a strategy. But I'll note it."
+        cs: "Rozptýlení není strategie. Ale poznamenám si to."
+      joke:
+        en: "One olive. She's cheap. I respect that."
+        cs: "Jedna oliva. Je levná. To respektuju."
+      dry:
+        en: "Honest. Rarer than a bullseye."
+        cs: "Upřímné. Vzácnější než střed terče."
+  - npc:
+      en: "It's still thirty degrees outside at nine. So, rematch, or a supplì from the place on the corner?"
+      cs: "Venku je v devět večer pořád třicet stupňů. Takže odveta, nebo supplì z podniku na rohu?"
+    replies:
+      flirt:
+        en: "Supplì. Better odds for me against a rice ball."
+        cs: "Supplì. Proti rýžové kouli mám větší šanci."
+      joke:
+        en: "Rematch. Loser buys. Which means me. Again."
+        cs: "Odveta. Kdo prohraje, platí. Což jsem já. Zase."
+      dry:
+        en: "Supplì first. Then we'll see."
+        cs: "Nejdřív supplì. Pak se uvidí."
+    reactions:
+      flirt:
+        en: "Sensible. Rice doesn't throw darts."
+        cs: "Rozumné. Rýže šipky nehází."
+      joke:
+        en: "At least you know your forecast. I like realists."
+        cs: "Aspoň znáš svou prognózu. Mám ráda realisty."
+      dry:
+        en: "Right order. That's how my team works."
+        cs: "Správné pořadí. Tak pracuje můj tým."
+  - npc:
+      en: "Look. You pull it apart and the cheese stretches like a phone cord. Supplì al telefono, they call it. I haven't had one in years."
+      cs: "Podívej. Když ho rozlomíš, sýr se natáhne jako šňůra od telefonu. Říkají tomu supplì al telefono. Neměla jsem ho celé roky."
+    replies:
+      flirt:
+        en: "Then tonight is special. I'm glad I'm here for it."
+        cs: "Tak je dnešní večer výjimečný. Těší mě, že jsem u toho."
+      joke:
+        en: "The only phone you don't answer."
+        cs: "Jediný telefon, který nezvedáš."
+      dry:
+        en: "Years is too long. Eat."
+        cs: "Roky jsou moc dlouho. Jez."
+    reactions:
+      flirt:
+        en: "Special is a strong word. Hot, yes. Special, we'll see."
+        cs: "Výjimečný je silné slovo. Horký ano. Výjimečný se uvidí."
+      joke:
+        en: "Careful. Jokes about my phone are a sensitive topic."
+        cs: "Opatrně. Vtipy o mém telefonu jsou citlivé téma."
+      dry:
+        en: "Agreed. Eating. No emails for three minutes."
+        cs: "Souhlasím. Jím. Tři minuty žádné e-maily."
+  - npc:
+      en: "My metro leaves from Cavour in six minutes. Downhill, I'll make it. Good game. Work on your wrist. Bye."
+      cs: "Metro mi jede z Cavour za šest minut. Z kopce to stihnu. Dobrá hra. Zapracuj na zápěstí. Ahoj."
+    replies:
+      flirt:
+        en: "I'll practise. Then I'll find you."
+        cs: "Procvičím. A pak si tě najdu."
+      joke:
+        en: "Mind the cobbles. They're uphill too."
+        cs: "Pozor na kostky. Ty jsou taky do kopce."
+      dry:
+        en: "Thanks for the game. Good night."
+        cs: "Díky za hru. Dobrou noc."
+    reactions:
+      flirt:
+        en: "Find me with a better score. Bye."
+        cs: "Najdi mě s lepším skóre. Ahoj."
+      joke:
+        en: "Downhill, I said. Listen to the brief. Bye."
+        cs: "Z kopce, říkala jsem. Poslouchej zadání. Ahoj."
+      dry:
+        en: "Good night. Thank you. Bye."
+        cs: "Dobrou noc. Děkuju. Ahoj."

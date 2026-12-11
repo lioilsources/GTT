@@ -1,7 +1,7 @@
 import { Box, type Body, type Fixture, type Vec2Value, type World } from 'planck';
 
 import type { Tuning } from '../gen/tuning';
-import { CAT_CAR, CAT_PARKED, CAT_TRAFFIC, CAT_TRAM, type Car } from '../drive/car';
+import { CAT_CAR, CAT_FLYING, CAT_PARKED, CAT_TRAFFIC, CAT_TRAM, type Car } from '../drive/car';
 import { Prng } from '../rules/prng';
 import { obbOverlap, type Traffic } from '../traffic/traffic';
 import type { TrackEdge, TrackGraph, TrackStop } from '../world/model';
@@ -37,6 +37,8 @@ export class Tram {
   dwellTimer = 0;
   /** Seconds left standing after the player hit it. */
   hitTimer = 0;
+  /** Seconds since the last player hit (sway, specs/ram.md 6); < 0 = none. */
+  swayT = -1;
   readonly cars: TramCar[] = [];
   readonly trail: Trail;
   /** Ends changed at termini so far. */
@@ -241,7 +243,9 @@ export class Trams {
     }
     this.spawn(dt, px, py);
     for (let i = this.trams.length - 1; i >= 0; i--) {
-      if (!this.drive(this.trams[i]!, dt, player)) this.remove(i);
+      const tr = this.trams[i]!;
+      if (tr.swayT >= 0) tr.swayT += dt;
+      if (!this.drive(tr, dt, player)) this.remove(i);
     }
   }
 
@@ -281,7 +285,7 @@ export class Trams {
   /** Same layer as the player: CAT_CAR; on the ground also traffic and parked cars (step 4). */
   private setMask(c: TramCar, same: boolean): void {
     const ground = c.layer === 0;
-    const mask = (same ? CAT_CAR : 0) | (ground ? CAT_TRAFFIC | CAT_PARKED : 0);
+    const mask = (same ? CAT_CAR : 0) | (ground ? CAT_TRAFFIC | CAT_PARKED : 0) | CAT_FLYING;
     if (mask === c.mask) return;
     c.mask = mask;
     c.fixture.setFilterData({ groupIndex: 0, categoryBits: CAT_TRAM, maskBits: mask });
@@ -351,7 +355,7 @@ export class Trams {
         friction: this.tuning.drive.carFriction,
         restitution: this.tuning.drive.carRestitution,
         filterCategoryBits: CAT_TRAM,
-        filterMaskBits: CAT_CAR | CAT_TRAFFIC | CAT_PARKED,
+        filterMaskBits: CAT_CAR | CAT_TRAFFIC | CAT_PARKED | CAT_FLYING,
       });
       const car = new TramCar(tr, k, this.halfLength, this.halfWidth, body, fixture);
       tr.cars.push(car);

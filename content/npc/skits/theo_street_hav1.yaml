@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo walking down Obispo street in Old Havana with a heavy bag of coffee beans on his shoulder, past the smell of fresh churros.
+id: theo_street_hav1
+character: theo
+context: street
+city: havana
+beats:
+  - npc:
+      en: "Hi. Sorry, can I pass? Ten kilos of coffee beans. My shoulder is filing a complaint."
+      cs: "Ahoj. Promiň, můžu projít? Deset kilo kávových zrn. Moje rameno podává stížnost."
+    replies:
+      flirt:
+        en: "Let me carry it. I'm good with heavy things."
+        cs: "Dej to sem. S těžkými věcmi to umím."
+      joke:
+        en: "Ten kilos? That's one day of your customers."
+        cs: "Deset kilo? To je jeden den tvých zákazníků."
+      dry:
+        en: "Sure, go ahead."
+        cs: "Jasně, projdi."
+    reactions:
+      flirt:
+        en: "Smooth. But the beans stay with me. Trust issues."
+        cs: "Hladce řečeno. Ale zrna zůstanou u mě. Problémy s důvěrou."
+      joke:
+        en: "Half a day. They're very dedicated."
+        cs: "Půl dne. Jsou velmi oddaní."
+      dry:
+        en: "Thanks. Obispo at noon is a crowd sport."
+        cs: "Díky. Obispo v poledne je kolektivní sport."
+  - npc:
+      en: "Do you smell that? Churros. Fresh. Every morning I pass this stall and every morning I lose the fight."
+      cs: "Cítíš to? Churros. Čerstvé. Každé ráno jdu kolem tohohle stánku a každé ráno ten souboj prohraju."
+    replies:
+      flirt:
+        en: "Let's lose together. I'll buy."
+        cs: "Prohrajme spolu. Platím."
+      joke:
+        en: "Churros and coffee. You're already halfway there."
+        cs: "Churros a kafe. Polovinu už máš."
+      dry:
+        en: "They do smell good."
+        cs: "Voní opravdu dobře."
+    reactions:
+      flirt:
+        en: "Together. Fine. Small bag. Very small."
+        cs: "Spolu. Dobře. Malý sáček. Hodně malý."
+      joke:
+        en: "Exactly. The universe wants this."
+        cs: "Přesně. Vesmír to chce."
+      dry:
+        en: "Good is an understatement. They're dangerous."
+        cs: "Dobře je slabé slovo. Jsou nebezpečné."
+  - npc:
+      en: "The street is so narrow the sun only reaches the bottom at noon. That's why everybody walks here. Natural shade."
+      cs: "Ulice je tak úzká, že slunce dosáhne na dlažbu jen v poledne. Proto tu chodí všichni. Přírodní stín."
+    replies:
+      flirt:
+        en: "And natural company."
+        cs: "A přírodní společnost."
+      joke:
+        en: "Ancient air conditioning. Built in."
+        cs: "Starobylá klimatizace. Vestavěná."
+      dry:
+        en: "That makes sense in this heat."
+        cs: "V tom vedru to dává smysl."
+    reactions:
+      flirt:
+        en: "Natural company. That's a new one. I'll allow it."
+        cs: "Přírodní společnost. To je novinka. Povolím."
+      joke:
+        en: "The best kind. Never breaks. No noise."
+        cs: "Ten nejlepší druh. Nikdy se nerozbije. Žádný hluk."
+      dry:
+        en: "Total sense. Old builders were smart."
+        cs: "Naprostý smysl. Staří stavitelé byli chytří."
+  - npc:
+      en: "These beans are from the mountains in the east. Grown in the shade, roasted dark. I'll do them lighter. Don't tell anyone."
+      cs: "Ta zrna jsou z hor na východě. Rostou ve stínu, praží se do tmava. Já je upražím světleji. Nikomu to neříkej."
+    replies:
+      flirt:
+        en: "Your secrets are safe with me."
+        cs: "Tvoje tajemství jsou u mě v bezpečí."
+      joke:
+        en: "Rebel barista. Light roast in a dark roast city."
+        cs: "Rebelský barista. Světlé pražení ve městě tmavého pražení."
+      dry:
+        en: "I'd like to try them."
+        cs: "Rád bych je ochutnal."
+    reactions:
+      flirt:
+        en: "Good. I have a lot of them. Mostly about coffee."
+        cs: "Dobře. Mám jich hodně. Většinou o kafi."
+      joke:
+        en: "Very small rebel. Very small batch."
+        cs: "Hodně malý rebel. Hodně malá várka."
+      dry:
+        en: "Come by on Friday. First batch. Free cup."
+        cs: "Přijď v pátek. První várka. Šálek zdarma."
+  - npc:
+      en: "My café is around the corner. My shoulder thanks you for the distraction. Come by. Ask for the light roast. Bye."
+      cs: "Moje kavárna je za rohem. Rameno ti děkuje za rozptýlení. Zastav se. Řekni si o světlé pražení. Ahoj."
+    replies:
+      flirt:
+        en: "I'll come for the barista, not the roast."
+        cs: "Přijdu kvůli baristovi, ne kvůli pražení."
+      joke:
+        en: "Secret password: light roast. Got it."
+        cs: "Tajné heslo: světlé pražení. Mám to."
+      dry:
+        en: "Will do. Bye."
+        cs: "Zastavím se. Ahoj."
+    reactions:
+      flirt:
+        en: "The barista comes with the roast. Package deal. Bye."
+        cs: "Barista je k pražení přibalený. Balíček. Ahoj."
+      joke:
+        en: "Whisper it. Bye."
+        cs: "Pošeptej to. Ahoj."
+      dry:
+        en: "Good. See you. Bye."
+        cs: "Dobře. Uvidíme se. Ahoj."

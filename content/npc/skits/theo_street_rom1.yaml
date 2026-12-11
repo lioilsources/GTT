@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo on a morning lane in Trastevere with a cornetto and a takeaway cup, while the number 8 tram rings along Viale di Trastevere.
+id: theo_street_rom1
+character: theo
+context: street
+city: rome
+beats:
+  - npc:
+      en: "Morning. Yes, it's a takeaway cup. In Rome. People are staring. Nobody walks with coffee here. I'm a rebel before nine."
+      cs: "Dobré ráno. Ano, je to kelímek s sebou. V Římě. Lidi zírají. S kávou tu nikdo nechodí. Jsem rebel ještě před devátou."
+    replies:
+      flirt:
+        en: "Rebels look good in the morning light."
+        cs: "Rebelům ranní světlo sluší."
+      joke:
+        en: "Rebel with a paper cup. Very dangerous."
+        cs: "Rebel s papírovým kelímkem. Velmi nebezpečné."
+      dry:
+        en: "Why not drink it at the bar?"
+        cs: "Proč ji nevypiješ u baru?"
+    reactions:
+      flirt:
+        en: "The light is doing the work. I'm just standing in it."
+        cs: "Práci dělá světlo. Já v něm jen stojím."
+      joke:
+        en: "Compostable. I'm a responsible rebel."
+        cs: "Kompostovatelný. Jsem zodpovědný rebel."
+      dry:
+        en: "Because I'm late. And because the bar is full of men who've drunk espresso standing up for fifty years. It's intimidating."
+        cs: "Protože jdu pozdě. A protože bar je plný chlapů, co padesát let pijí espresso ve stoje. Je to zastrašující."
+  - npc:
+      en: "Hear that bell? The number 8 tram. Old green and new white, rattling down the viale. Best soundtrack in Trastevere. I've thought about sampling it."
+      cs: "Slyšíš ten zvonek? Tramvaj číslo 8. Staré zelené a nové bílé, drkotají po třídě. Nejlepší soundtrack Trasteveru. Uvažoval jsem, že bych ho samploval."
+    replies:
+      flirt:
+        en: "Sample it. I'd listen to anything you make."
+        cs: "Nasampluj ho. Poslechnu si cokoli, co uděláš."
+      joke:
+        en: "Tram 8, featuring Theo. Limited vinyl."
+        cs: "Tramvaj 8, featuring Theo. Limitovaný vinyl."
+      dry:
+        en: "Does it go to the centre?"
+        cs: "Jede do centra?"
+    reactions:
+      flirt:
+        en: "Anything? Even ambient tram noise? Okay. Now I have one listener."
+        cs: "Cokoli? I ambientní zvuk tramvaje? Dobře. Teď mám jednoho posluchače."
+      joke:
+        en: "Fifty copies. Forty-nine for me. One for the driver."
+        cs: "Padesát kusů. Čtyřicet devět pro mě. Jeden pro řidiče."
+      dry:
+        en: "To Largo Argentina. Ruins with cats in the middle of a square. Very on-brand for Rome."
+        cs: "Na Largo Argentina. Ruiny s kočkami uprostřed náměstí. Na Řím velmi typické."
+  - npc:
+      en: "And this cornetto. Apricot. In Rome breakfast is sweet and small. A pastry and a coffee. That's it. My stomach is still processing the lack of avocado."
+      cs: "A tohle cornetto. Meruňkové. Snídaně je v Římě sladká a malá. Pečivo a káva. To je všechno. Můj žaludek pořád zpracovává absenci avokáda."
+    replies:
+      flirt:
+        en: "You're sweet enough without the avocado."
+        cs: "Ty jsi dost sladký i bez avokáda."
+      joke:
+        en: "Avocado in Rome would be a scandal."
+        cs: "Avokádo v Římě by byl skandál."
+      dry:
+        en: "Small breakfast, big lunch. Makes sense."
+        cs: "Malá snídaně, velký oběd. Dává to smysl."
+    reactions:
+      flirt:
+        en: "Sweet? I'm bitter with notes of cocoa. Ask my exes. But okay."
+        cs: "Sladký? Já jsem hořký s tóny kakaa. Zeptej se mých bývalých. Ale dobře."
+      joke:
+        en: "A national scandal. I'd do it. Rebel, remember."
+        cs: "Národní skandál. Udělal bych to. Rebel, pamatuješ."
+      dry:
+        en: "Big lunch, then a nap. The Romans figured out life before anyone."
+        cs: "Velký oběd, pak šlofík. Římané život vymysleli dřív než kdokoli jiný."
+  - npc:
+      en: "These lanes are all ivy, laundry and scooters parked in impossible places. Everything is orange. Even the shadows. I'm wearing the wrong colours."
+      cs: "Tyhle uličky jsou samý břečťan, prádlo a skútry zaparkované na nemožných místech. Všechno je oranžové. I stíny jsou trochu oranžové. Mám na sobě špatné barvy."
+    replies:
+      flirt:
+        en: "You look right to me."
+        cs: "Mně připadáš akorát."
+      joke:
+        en: "Navy and orange. Complementary colours. It's art."
+        cs: "Námořnická modrá a oranžová. Doplňkové barvy. To je umění."
+      dry:
+        en: "It's a nice neighbourhood."
+        cs: "Je to hezká čtvrť."
+    reactions:
+      flirt:
+        en: "Right is a nice word. I'll take it to work and tell my espresso machine."
+        cs: "Akorát je hezké slovo. Vezmu si ho do práce a řeknu ho kávovaru."
+      joke:
+        en: "You're right. I'm a walking colour theory lesson. Intentionally. Obviously."
+        cs: "Máš pravdu. Jsem chodící lekce teorie barev. Záměrně. Samozřejmě."
+      dry:
+        en: "Nice and loud from seven a.m. The ivy is the only quiet resident."
+        cs: "Hezká a hlučná od sedmi ráno. Jediný tichý obyvatel je břečťan."
+  - npc:
+      en: "I'm late. I'm covering a shift at a tiny roastery near the bridge. Come by. I'll make you a filter coffee and the Romans can stare at both of us."
+      cs: "Jdu pozdě. Zaskakuju na směně v malé pražírně u mostu. Stav se. Udělám ti překapávanou kávu a Římané můžou zírat na nás oba."
+    replies:
+      flirt:
+        en: "Staring together sounds nice."
+        cs: "Nechat na sebe zírat spolu zní hezky."
+      joke:
+        en: "Filter coffee in Rome. You really are a rebel."
+        cs: "Překapávaná káva v Římě. Ty jsi fakt rebel."
+      dry:
+        en: "Maybe later. Good luck with the shift."
+        cs: "Možná později. Ať se směna vydaří."
+    reactions:
+      flirt:
+        en: "Being stared at in company is a good start. Ciao."
+        cs: "Nechat na sebe zírat ve společnosti je dobrý začátek. Ciao."
+      joke:
+        en: "I told you. Before nine. Ciao."
+        cs: "Říkal jsem ti to. Před devátou. Ciao."
+      dry:
+        en: "Thanks. It's three customers and a cat. I'll survive. Ciao."
+        cs: "Díky. Jsou to tři zákazníci a kočka. Přežiju to. Ciao."

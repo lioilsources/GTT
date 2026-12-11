@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana right after she beat the player at billiards in an old billiard hall on the Grands Boulevards, sheltering from the evening rain.
+id: dana_minigame_lose_par1
+character: dana
+context: minigame_lose
+city: paris
+beats:
+  - npc:
+      en: "Black ball, corner pocket. Game. I came in here to get out of the rain. Winning was not on the agenda. But I'll add it."
+      cs: "Černá koule, rohová kapsa. Konec. Přišla jsem se sem schovat před deštěm. Výhra nebyla v programu. Ale připíšu ji tam."
+    replies:
+      flirt:
+        en: "Watching you play was worth losing."
+        cs: "Dívat se, jak hraješ, za tu prohru stálo."
+      joke:
+        en: "The agenda is flexible today."
+        cs: "Program je dneska pružný."
+      dry:
+        en: "Well played. Your safety shots were strong."
+        cs: "Dobře zahrané. Bezpečnostní šťouchy ti šly."
+    reactions:
+      flirt:
+        en: "Careful. Compliments make me play even better."
+        cs: "Opatrně. Po komplimentech hraju ještě líp."
+      joke:
+        en: "Flexible, but organised. Like my cue."
+        cs: "Pružný, ale uspořádaný. Jako moje tágo."
+      dry:
+        en: "Thank you. Strategy beats power. In billiards and in budgets."
+        cs: "Díky. Strategie poráží sílu. V kulečníku i v rozpočtech."
+  - npc:
+      en: "My father taught me in a hall like this one. Green lamps, old wood, men in vests who never talk. I play once a year. Today was that day."
+      cs: "Táta mě to naučil v takové herně, jako je tahle. Zelené lampy, staré dřevo, chlapi ve vestách, co nikdy nemluví. Hraju jednou za rok. Dneska byl ten den."
+    replies:
+      flirt:
+        en: "I'm lucky it was today."
+        cs: "Mám štěstí, že to bylo dneska."
+      joke:
+        en: "Once a year and you play like that? Unfair."
+        cs: "Jednou za rok a takhle hraješ? Nefér."
+      dry:
+        en: "It's a beautiful old hall."
+        cs: "Je to krásná stará herna."
+    reactions:
+      flirt:
+        en: "Lucky? You lost. But I see what you mean."
+        cs: "Štěstí? Prohra je tvoje. Ale chápu, jak to myslíš."
+      joke:
+        en: "Once a year. Fully planned. That's the secret."
+        cs: "Jednou za rok. Úplně naplánované. V tom je tajemství."
+      dry:
+        en: "Beautiful and silent. The best meeting room in Paris."
+        cs: "Krásná a tichá. Nejlepší zasedačka v Paříži."
+  - npc:
+      en: "The rain on the boulevards is getting worse. The taxis disappear when it rains. Every single one. I think they hide under the Opéra."
+      cs: "Déšť na bulvárech sílí. Když prší, taxíky zmizí. Všechny do jednoho. Myslím, že se schovávají pod Opérou."
+    replies:
+      flirt:
+        en: "Then let's stay and play another game."
+        cs: "Tak zůstaňme a dejme si další hru."
+      joke:
+        en: "Under the Opéra? With the ghost?"
+        cs: "Pod Opérou? S fantomem?"
+      dry:
+        en: "The metro is close, at least."
+        cs: "Aspoň je blízko metro."
+    reactions:
+      flirt:
+        en: "Another one? You enjoy losing to me. I can tell."
+        cs: "Další? Prohrávat se mnou tě baví. To je vidět."
+      joke:
+        en: "Ha! The ghost drives a taxi. That explains the prices."
+        cs: "Cha! Fantom jezdí taxíkem. To vysvětluje ceny."
+      dry:
+        en: "Close and dry. My favourite kind of transport."
+        cs: "Blízko a v suchu. Můj oblíbený druh dopravy."
+  - npc:
+      en: "Let me show you one thing. Lower your cue. Hit softer. Billiards is like a negotiation. The softest touch wins."
+      cs: "Ukážu ti jednu věc. Sniž tágo. Hraj jemněji. Kulečník je jako vyjednávání. Vyhrává nejjemnější dotek."
+    replies:
+      flirt:
+        en: "Your soft touch is very convincing."
+        cs: "Tvůj jemný dotek je hodně přesvědčivý."
+      joke:
+        en: "So I should negotiate with the balls?"
+        cs: "Takže mám s koulemi vyjednávat?"
+      dry:
+        en: "Thanks. I'll try that."
+        cs: "Díky. Zkusím to."
+    reactions:
+      flirt:
+        en: "It's convinced better people than you. Not many, though."
+        cs: "Přesvědčil už lepší lidi. Ale ne moc."
+      joke:
+        en: "Ha! Politely. They respond well to politeness."
+        cs: "Cha! Zdvořile. Na zdvořilost reagují dobře."
+      dry:
+        en: "Good. There. Better already. Much better."
+        cs: "Dobře. Tak. Už je to lepší. Mnohem lepší."
+  - npc:
+      en: "The rain stopped. I have one email to send and then I'm off. Same hall next year? Or maybe sooner. My agenda has space. Surprisingly."
+      cs: "Přestalo pršet. Musím poslat jeden e-mail a pak jdu. Stejná herna příští rok? Nebo možná dřív. V programu mám místo. Překvapivě."
+    replies:
+      flirt:
+        en: "Sooner. Much sooner."
+        cs: "Dřív. Mnohem dřív."
+      joke:
+        en: "Put me in the agenda. In pen."
+        cs: "Zapiš mě do programu. Propiskou."
+      dry:
+        en: "Sooner works for me. Good night, Dana."
+        cs: "Dřív mi vyhovuje. Dobrou noc, Dano."
+    reactions:
+      flirt:
+        en: "Sooner, then. I'll send you an invitation. Bye!"
+        cs: "Tak dřív. Pošlu ti pozvánku. Ahoj!"
+      joke:
+        en: "In pen. That's a big commitment. Bye!"
+        cs: "Propiskou. To je velký závazek. Ahoj!"
+      dry:
+        en: "Good. I'll check my calendar. Good night!"
+        cs: "Dobře. Mrknu do kalendáře. Dobrou noc!"

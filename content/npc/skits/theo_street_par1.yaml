@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo in the morning queue at a bakery in the Marais on a drizzly day, judging the coffee and holding the place for a warm croissant.
+id: theo_street_par1
+character: theo
+context: street
+city: paris
+beats:
+  - npc:
+      en: "Morning. Careful, this queue is sacred. You stand behind the man with the umbrella and you don't say a word about the rain."
+      cs: "Dobré ráno. Pozor, tahle fronta je posvátná. Stoupneš si za pána s deštníkem a o dešti ani slovo."
+    replies:
+      flirt:
+        en: "I'd queue anywhere if you're in it."
+        cs: "V jakékoli frontě, když v ní jsi ty."
+      joke:
+        en: "What happens if I mention the rain?"
+        cs: "Co se stane, když zmíním déšť?"
+      dry:
+        en: "Understood. Is the bakery good?"
+        cs: "Rozumím. Je ta pekárna dobrá?"
+    reactions:
+      flirt:
+        en: "Smooth. But the queue still doesn't move faster."
+        cs: "Hladké. Ale fronta se tím nezrychlí."
+      joke:
+        en: "The baker gives you yesterday's croissant."
+        cs: "Pekař ti dá včerejší croissant."
+      dry:
+        en: "Good? It's the reason I live on this street."
+        cs: "Dobrá? Kvůli ní bydlím v téhle ulici."
+  - npc:
+      en: "Their bread is perfect. Their coffee, though. It's from a machine. A machine! I make better espresso with my eyes closed."
+      cs: "Chleba mají dokonalý. Ale kafe... Z automatu. Z automatu! Já dělám lepší espresso se zavřenýma očima."
+    replies:
+      flirt:
+        en: "I'd like to see that. With your eyes open."
+        cs: "To chci vidět. S otevřenýma očima."
+      joke:
+        en: "Have you told them? Politely?"
+        cs: "Řekl jsi jim to? Zdvořile?"
+      dry:
+        en: "So you only come for the bread."
+        cs: "Takže chodíš jen kvůli chlebu."
+    reactions:
+      flirt:
+        en: "Come by the café. I'll keep them open. Probably."
+        cs: "Stav se v kavárně. Nechám je otevřené. Asi."
+      joke:
+        en: "Politely? Here? I'd lose my place in the queue."
+        cs: "Zdvořile? Tady? Přišel bych o místo ve frontě."
+      dry:
+        en: "Bread, and the smell. The smell is free."
+        cs: "Kvůli chlebu a vůni. Vůně je zadarmo."
+  - npc:
+      en: "You know the best part of Paris in the rain? Nobody sits on the terraces, so the café owners finally look relaxed."
+      cs: "Víš, co je na Paříži v dešti nejlepší? Na terasách nikdo nesedí, takže majitelé kaváren konečně vypadají v klidu."
+    replies:
+      flirt:
+        en: "The best part is this queue right now."
+        cs: "Nejlepší je teď tahle fronta."
+      joke:
+        en: "You just mentioned the rain."
+        cs: "Zrovna jsi zmínil déšť."
+      dry:
+        en: "It does feel calmer today."
+        cs: "Dneska je to opravdu klidnější."
+    reactions:
+      flirt:
+        en: "You're really committed to this queue thing. I respect it."
+        cs: "Ty tu frontu bereš fakt vážně. Respekt."
+      joke:
+        en: "... Don't tell the man with the umbrella."
+        cs: "... Neříkej to pánovi s deštníkem."
+      dry:
+        en: "Calm, grey, and smelling of butter. My favourite weather."
+        cs: "Klidné, šedé a voní máslem. Moje oblíbené počasí."
+  - npc:
+      en: "Okay, we're almost in. Pro tip. Don't ask for the croissant. Point at it. Pointing is respected. Words are suspicious."
+      cs: "Dobře, už jsme skoro uvnitř. Rada od profíka. Neříkej si o croissant. Ukaž na něj. Ukazování se respektuje. Slova jsou podezřelá."
+    replies:
+      flirt:
+        en: "Can I point at you instead?"
+        cs: "Můžu místo toho ukázat na tebe?"
+      joke:
+        en: "What if I point at the wrong one?"
+        cs: "Co když ukážu na špatný?"
+      dry:
+        en: "Thanks for the tip."
+        cs: "Díky za radu."
+    reactions:
+      flirt:
+        en: "I'm not for sale. But I'm open for coffee at four."
+        cs: "Nejsem na prodej. Ale ve čtyři mám otevřeno na kafe."
+      joke:
+        en: "Then you eat it with dignity and pretend you meant it."
+        cs: "Pak ho sníš s důstojností a tváříš se, že to tak bylo myšleno."
+      dry:
+        en: "You're welcome. Also, say bonjour first. Always."
+        cs: "Není zač. A nejdřív řekni bonjour. Vždycky."
+  - npc:
+      en: "My turn. Two croissants, one for you. Don't argue. Then come to the café later. I'll show you real coffee. No machines."
+      cs: "Jsem na řadě. Dva croissanty, jeden pro tebe. Nehádej se. A pak se stav v kavárně. Ukážu ti pravé kafe. Žádné automaty."
+    replies:
+      flirt:
+        en: "I'll be there. For the coffee. Mostly."
+        cs: "Přijdu. Kvůli kafi. Hlavně."
+      joke:
+        en: "I'll bring an umbrella. Just in case."
+        cs: "Vezmu deštník. Pro jistotu."
+      dry:
+        en: "Thank you. I'll come by."
+        cs: "Děkuju. Stavím se."
+    reactions:
+      flirt:
+        en: "Mostly? I'll take it. See you at four."
+        cs: "Hlavně? Beru. Uvidíme se ve čtyři."
+      joke:
+        en: "Don't mention it. Literally. See you!"
+        cs: "Ani to nezmiňuj. Doslova. Měj se!"
+      dry:
+        en: "Good. Bring your nose. You'll need it."
+        cs: "Dobře. Vezmi si s sebou nos. Bude se hodit."

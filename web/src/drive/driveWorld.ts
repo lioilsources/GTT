@@ -4,7 +4,8 @@ import type { CarSpec } from '../gen/schema';
 import type { Tuning, TuningLayers } from '../gen/tuning';
 import type { ChunkData } from '../world/chunk';
 import { chunkKey, type City, type EdgeHit, type RoadEdge, type RoadGraph } from '../world/model';
-import { CAT_BUILDINGS, CAT_CAR, CAT_PARKED, CAT_TRAFFIC, CAT_ZONE, Car, zoneMask } from './car';
+import { CAT_BUILDINGS, CAT_CAR, CAT_PARKED, CAT_TRAFFIC, CAT_TRAM, CAT_ZONE, Car, zoneMask } from './car';
+import { Ram } from './ram';
 import { ControlInput } from './controls';
 import { easeHeading, FlowState, roadSpot, SLIDE_SPIN_KEEP, UNSTICK_M, wallResponse, type StuckKind } from './flow';
 import { canHop, HopState } from './hop';
@@ -148,6 +149,8 @@ export class DriveWorld {
   readonly trams: Trams | null;
   /** Pedestrian zones and bollards (specs/zones.md). */
   readonly zones: ZoneWorld;
+  /** The tank (specs/ram.md): wake, launch, chain, flight, return; the player's speed hold. */
+  readonly ram: Ram;
   /** Air-tank hop (specs/hop.md): charges and flight, per session. */
   readonly hop = new HopState();
   /** Wall response, trail and rescue (specs/flow.md, F-069). */
@@ -212,6 +215,16 @@ export class DriveWorld {
     this.traffic = tuning.traffic.enabled ? new Traffic(this.world, city, tuning) : null;
     this.trams = tuning.trams.enabled && !city.trams.isEmpty ? new Trams(this.world, city.trams, tuning, this.traffic) : null;
     if (this.traffic && this.trams) this.traffic.trams = this.trams.items;
+    this.ram = new Ram(this.world, tuning);
+    this.ram.inWater = (x, y) => {
+      const w = this.nature.empty ? null : this.nature.waterAt(x, y);
+      return w !== null && w.cls !== WaterClass.WATER_SMALL;
+    };
+    // A tram hit fast enough sways the tram, thumps and maybe shakes (specs/ram.md 6).
+    this.trams?.onHit((tr, mps) => {
+      tr.swayT = 0;
+      if (mps >= tuning.ram.launchMinMps) this.ram.tramHit(mps);
+    });
     this.hop.fill(spec);
   }
 
@@ -235,6 +248,7 @@ export class DriveWorld {
     this.hop.t = 0;
     this.setPlayerAirborne(false);
     this.groundReset();
+    this.ram.cancelKeep();
   }
 
   /**
@@ -520,6 +534,9 @@ export class DriveWorld {
     if (this.trafficOn_) this.traffic?.preStep(step, this.car);
     let t2 = performance.now();
     st.trafficMs += t2 - t;
+    const solid = this.traffic?.solid ?? true;
+    this.ram.time = this.time;
+    this.ram.preStep(step, this.car, this.trafficOn_ ? this.traffic : null, solid, air);
     if (this.tramsOn_) this.trams?.preStep(step, this.car);
     t = performance.now();
     st.tramsMs += t - t2;
@@ -545,6 +562,7 @@ export class DriveWorld {
       this.jumpStep(step);
     }
     t = performance.now();
+    this.ram.postStep(step, this.car, this.trafficOn_ ? this.traffic : null, solid, air);
     if (this.trafficOn_) this.traffic?.postStep(this.car);
     t2 = performance.now();
     st.trafficMs += t2 - t;
@@ -559,9 +577,12 @@ export class DriveWorld {
       this.car.body.setAngularVelocity(0);
     } else {
       this.wallStep(step, rail);
+      this.tramSlide(step);
       this.treeStep(step);
       this.waterStep();
     }
+    if (sinking || frozen || air) this.ram.cancelKeep();
+    else this.ram.keepStep(step, this.car);
     this.stepProps(step);
     this.skidMarks();
     this.speedGuard();
@@ -664,6 +685,46 @@ export class DriveWorld {
   }
 
   /**
+   * Tank slide along a tram (specs/ram.md 6): touching a tram car while driving into it, the
+   * player keeps max(tangential, ram.keep.heavy × |v₀|) along the car's axis at any angle.
+   */
+  private tramSlide(step: number): void {
+    if (!this.trams) return;
+    const car = this.car, body = car.body;
+    const vx = this.preVx, vy = this.preVy;
+    let nx = 0, ny = 0, best = Infinity, ax = 0, ay = 0;
+    for (let ce = body.getContactList(); ce; ce = ce.next) {
+      const c = ce.contact;
+      if (!c.isTouching()) continue;
+      const fa = c.getFixtureA(), fb = c.getFixtureB();
+      const mine = fa.getBody() === body;
+      const other = mine ? fb : fa;
+      if ((other.getFilterCategoryBits() & CAT_TRAM) === 0) continue;
+      const wm = c.getWorldManifold(null);
+      if (!wm) continue;
+      const sx = mine ? -wm.normal.x : wm.normal.x, sy = mine ? -wm.normal.y : wm.normal.y;
+      const vn = vx * sx + vy * sy;
+      if (vn < best) {
+        best = vn;
+        nx = sx;
+        ny = sy;
+        const a = other.getBody().getAngle();
+        ax = Math.cos(a);
+        ay = Math.sin(a);
+      }
+    }
+    if (best >= 0) return;
+    const v = Math.hypot(vx, vy);
+    const tvx = vx - best * nx, tvy = vy - best * ny;
+    const sgn = vx * ax + vy * ay >= 0 ? 1 : -1;
+    const tx = ax * sgn, ty = ay * sgn;
+    const sp = Math.max(Math.hypot(tvx, tvy), this.tuning.ram.keep.heavy * v);
+    body.setLinearVelocity({ x: tx * sp, y: ty * sp });
+    body.setTransform(body.getPosition(), easeHeading(body.getAngle(), tx, ty, step));
+    body.setAngularVelocity(body.getAngularVelocity() * SLIDE_SPIN_KEEP);
+  }
+
+  /**
    * Soft trees (specs/flow.md "Strom jako měkká překážka"): trunks are sensors on the ground layer;
    * the start of an overlap slows the car (and fells a sapling), the overlap pushes it aside.
    */
@@ -756,6 +817,7 @@ export class DriveWorld {
     body.setLinearVelocity({ x: 0, y: 0 });
     body.setAngularVelocity(0);
     car.wheelAngle = 0;
+    this.ram.cancelKeep();
     const deck = onDeck && this.terrain.enabled
       ? (h: EdgeHit): boolean => !h.edge.isGround && h.edge.z !== null && Math.abs(this.terrain.edgeZ(h.edge, x, y) - z) <= this.clearM
       : undefined;

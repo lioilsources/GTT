@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris has just beaten the player at five-in-a-row on a park bench in Lincoln's Inn Fields, a paper grid on her knee and the plane trees dripping after rain.
+id: iris_minigame_lose_lon1
+character: iris
+context: minigame_lose
+city: london
+beats:
+  - npc:
+      en: "Five in a row. Diagonal. I'm so sorry. Well, a little sorry. I read a whole chapter on this in a book about puzzles. It was the best chapter."
+      cs: "Pět v řadě. Šikmo. Moc mě to mrzí. No, trochu mě to mrzí. Četla jsem o tom celou kapitolu v knížce o hlavolamech. Byla to nejlepší kapitola."
+    replies:
+      flirt:
+        en: "You can win anything you like with that smile."
+        cs: "S tímhle úsměvem vyhraješ cokoli."
+      joke:
+        en: "A book about puzzles? That's cheating with footnotes."
+        cs: "Knížka o hlavolamech? To je podvádění s poznámkami pod čarou."
+      dry:
+        en: "Well played. I didn't see that diagonal."
+        cs: "Dobře zahráno. Tahle úhlopříčka mi utekla."
+    reactions:
+      flirt:
+        en: "Not anything. I lost to a pigeon at chess once. It walked over the board."
+        cs: "Ne cokoli. Jednou jsem prohrála šachy s holubem. Prošel se po šachovnici."
+      joke:
+        en: "Footnotes are legal. I checked. In another book."
+        cs: "Poznámky pod čarou jsou povolené. Ověřila jsem si to. V jiné knížce."
+      dry:
+        en: "Nobody sees diagonals. That's why they work."
+        cs: "Úhlopříčky nikdo nevidí. Proto fungují."
+  - npc:
+      en: "This is the biggest square in London, did you know? Lawyers walk through it all day. They look very serious. I think they'd lose at five in a row."
+      cs: "Tohle je největší náměstí v Londýně, víš? Celý den tudy chodí právníci. Vypadají velmi vážně. Myslím, že v pěti v řadě by prohráli."
+    replies:
+      flirt:
+        en: "I'd lose to you at anything. Happily."
+        cs: "Prohru s tebou beru u čehokoli. S radostí."
+      joke:
+        en: "Lawyers would read the rules for an hour first."
+        cs: "Právníci by si nejdřív hodinu četli pravidla."
+      dry:
+        en: "It's beautiful after the rain."
+        cs: "Po dešti je tu krásně."
+    reactions:
+      flirt:
+        en: "Happily is not a strategy. But thank you."
+        cs: "S radostí není strategie. Ale děkuju."
+      joke:
+        en: "And then argue about them. I'd still win. Probably."
+        cs: "A pak se o ně hádali. Stejně bych vyhrála. Asi."
+      dry:
+        en: "It smells like wet leaves and old paper. My two favourite smells."
+        cs: "Voní to mokrým listím a starým papírem. Moje dvě oblíbené vůně."
+  - npc:
+      en: "I brought cheese scones from Covent Garden. They're a bit squashed. They were in my bag under a dictionary. Would you like one?"
+      cs: "Přinesla jsem sýrové scones z Covent Garden. Jsou trochu rozmačkané. Byly v tašce pod slovníkem. Dáš si jeden?"
+    replies:
+      flirt:
+        en: "I'd love one. Shared with you, even better."
+        cs: "Dám si. A s tebou ještě raději."
+      joke:
+        en: "Squashed by a dictionary. Very educated scones."
+        cs: "Rozmačkané slovníkem. Velmi vzdělané scones."
+      dry:
+        en: "Yes, please. Thank you."
+        cs: "Ano, prosím. Děkuju."
+    reactions:
+      flirt:
+        en: "Half each. That's fair. I won, so I get the bigger half."
+        cs: "Napůl. To je fér. Vyhrála jsem, takže mám větší půlku."
+      joke:
+        en: "They know eleven words for crumb now."
+        cs: "Teď znají jedenáct slov pro drobek."
+      dry:
+        en: "You're welcome. The flatter one is better. More cheese per bite."
+        cs: "Není zač. Ten placatější je lepší. Víc sýra na sousto."
+  - npc:
+      en: "Want to play again? I'll explain the diagonal trick first. That's only fair. Actually, maybe not. I'm keeping a few secrets."
+      cs: "Chceš hrát znovu? Nejdřív ti vysvětlím ten trik s úhlopříčkou. To je jen fér. Vlastně ne. Nějaká tajemství si nechám."
+    replies:
+      flirt:
+        en: "Keep your secrets. I'll keep coming back."
+        cs: "Nech si svá tajemství. Budu se vracet."
+      joke:
+        en: "I'll find the book. Chapter four, right?"
+        cs: "Najdu tu knížku. Kapitola čtyři, že?"
+      dry:
+        en: "One more. I'll watch the diagonals."
+        cs: "Ještě jednu. Budu hlídat úhlopříčky."
+    reactions:
+      flirt:
+        en: "That's the plan. Secrets keep people interesting."
+        cs: "To je ten plán. Tajemství dělají lidi zajímavými."
+      joke:
+        en: "Chapter six. Now you know too much."
+        cs: "Kapitola šest. Teď víš příliš."
+      dry:
+        en: "Watch the corners too. Oh, I've said too much."
+        cs: "Hlídej i rohy. Ach, prozradila jsem moc."
+  - npc:
+      en: "The trees are dripping on the grid. The ink's running. I think that's the universe saying we should go. Thank you for playing. You were a very good loser."
+      cs: "Stromy kapou na tabulku. Inkoust se rozpíjí. Myslím, že to vesmír říká, že bychom měli jít. Díky za hru. Prohrávat ti jde moc hezky."
+    replies:
+      flirt:
+        en: "Only because you were the winner."
+        cs: "Jen protože vyhrávala ty."
+      joke:
+        en: "A good loser. Put it on my gravestone."
+        cs: "Hezky prohrává. Dejte mi to na náhrobek."
+      dry:
+        en: "Thanks for the game, Iris."
+        cs: "Díky za hru, Iris."
+    reactions:
+      flirt:
+        en: "That's sweet. Wrong, but sweet. Bye."
+        cs: "To je milé. Nepravdivé, ale milé. Ahoj."
+      joke:
+        en: "Not yet. You need more practice first. Bye."
+        cs: "Ještě ne. Nejdřív potřebuješ víc tréninku. Ahoj."
+      dry:
+        en: "Any time. I'm here most Thursdays. With scones. Bye."
+        cs: "Kdykoli. Bývám tu většinou ve čtvrtek. Se scones. Ahoj."

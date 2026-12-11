@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules busks on Ponte Sant'Angelo at sunset between the marble angels, the round castle glowing behind him and the Tiber below.
+id: jules_street_rom1
+character: jules
+context: street
+city: rome
+beats:
+  - npc:
+      en: "Hey, you stopped! Most people walk across this bridge looking at the castle. I'm the only thing on it that isn't marble."
+      cs: "Ahoj, zastavil ses! Většina lidí jde přes tenhle most a kouká na hrad. Jsem tu jediný, kdo není z mramoru."
+    replies:
+      flirt:
+        en: "You're the best thing on the bridge."
+        cs: "Jsi tu to nejlepší na mostě."
+      joke:
+        en: "The angels have better posture, though."
+        cs: "Andělé mají ale lepší držení těla."
+      dry:
+        en: "Nice spot. Good acoustics?"
+        cs: "Hezké místo. Dobrá akustika?"
+    reactions:
+      flirt:
+        en: "Better than ten angels? I'm putting that on my case."
+        cs: "Lepší než deset andělů? To si napíšu na pouzdro."
+      joke:
+        en: "They've been standing still for three hundred years. I can't compete."
+        cs: "Stojí bez hnutí tři sta let. S tím nemůžu soutěžit."
+      dry:
+        en: "Water below, stone all around. The river carries the sound. Best stage in Rome."
+        cs: "Dole voda, všude kámen. Řeka nese zvuk. Nejlepší pódium v Římě."
+  - npc:
+      en: "Look at the castle now. The sun hits it and the brick goes all orange. Every evening I try to finish a song exactly then."
+      cs: "Podívej se teď na hrad. Slunce na něj dopadne a cihly zoranžoví. Každý večer se snažím dohrát písničku přesně v tu chvíli."
+    replies:
+      flirt:
+        en: "Then play one for me now. Timing's perfect."
+        cs: "Tak mi teď jednu zahraj. Načasování je dokonalé."
+      joke:
+        en: "Do you ever make it?"
+        cs: "Povede se ti to někdy?"
+      dry:
+        en: "It does look good."
+        cs: "Opravdu to vypadá dobře."
+    reactions:
+      flirt:
+        en: "For you, with a castle on fire behind it. Okay. No pressure."
+        cs: "Pro tebe, s hořícím hradem v pozadí. Dobře. Žádný tlak."
+      joke:
+        en: "Twice a year. The sun is a terrible drummer."
+        cs: "Dvakrát do roka. Slunce je hrozný bubeník."
+      dry:
+        en: "Every postcard of Rome is jealous of this bridge at eight o'clock."
+        cs: "Každá pohlednice Říma závidí tomuhle mostu v osm večer."
+  - npc:
+      en: "A tourist asked me to play something Roman. So I played an old song about the Tiber. Then he asked for a famous pop song. Can't win."
+      cs: "Jeden turista mě poprosil o něco římského. Tak jsem zahrál starou písničku o Tibeře. Pak chtěl slavný pop. Nejde to vyhrát."
+    replies:
+      flirt:
+        en: "Play the Tiber one again. For me."
+        cs: "Zahraj tu o Tibeře znovu. Pro mě."
+      joke:
+        en: "Play the pop song badly. Then he'll ask for the Tiber one."
+        cs: "Zahraj ten pop špatně. Pak bude chtít tu o Tibeře."
+      dry:
+        en: "Did he tip?"
+        cs: "Dal ti něco?"
+    reactions:
+      flirt:
+        en: "With pleasure. The river likes it too. Listen."
+        cs: "Rád. Řece se líbí taky. Poslouchej."
+      joke:
+        en: "Ha! Genius. Reverse psychology on the bridge of angels."
+        cs: "Cha! Geniální. Obrácená psychologie na andělském mostě."
+      dry:
+        en: "One coin and a gelato spoon. I'm keeping the spoon."
+        cs: "Jednu minci a lžičku od zmrzliny. Lžičku si nechám."
+  - npc:
+      en: "My dinner tonight is a supplì from Trastevere. Fried rice ball with mozzarella. I save one coin for it before I play. Priorities."
+      cs: "Večeře je dnes supplì z Trasteveru. Smažená rýžová koule s mozzarellou. Než začnu hrát, odložím si na ni jednu minci. Priority."
+    replies:
+      flirt:
+        en: "Let me buy you two. You earned it."
+        cs: "Koupím ti dvě. Zasloužíš si je."
+      joke:
+        en: "And the second coin? Supplì number two."
+        cs: "A druhá mince? Supplì číslo dvě."
+      dry:
+        en: "Smart. Food first."
+        cs: "Chytré. Nejdřív jídlo."
+    reactions:
+      flirt:
+        en: "Two? Okay, now you're the best thing on the bridge."
+        cs: "Dvě? Dobře, teď jsi na mostě to nejlepší ty."
+      joke:
+        en: "The second coin is for strings. Food first, music second, rent never."
+        cs: "Druhá mince je na struny. Nejdřív jídlo, pak muzika, nájem nikdy."
+      dry:
+        en: "Food first. Every musician learns it. Usually the hard way."
+        cs: "Nejdřív jídlo. Každý muzikant se to naučí. Většinou tvrdě."
+  - npc:
+      en: "The lamps are coming on. Last song, then supplì. Stay for it? It's the one about the river. It's short. Like the sunset."
+      cs: "Rozsvěcují se lampy. Poslední písnička, pak supplì. Zůstaneš? Je to ta o řece. Krátká. Jako západ slunce."
+    replies:
+      flirt:
+        en: "I'll stay. For the song and for you."
+        cs: "Zůstanu. Kvůli písničce i kvůli tobě."
+      joke:
+        en: "If it's short, play it twice."
+        cs: "Když je krátká, zahraj ji dvakrát."
+      dry:
+        en: "Sure. Go ahead."
+        cs: "Jasně. Do toho."
+    reactions:
+      flirt:
+        en: "Then the angels can take the night off. I've got a better audience."
+        cs: "Tak si andělé můžou vzít volno. Mám lepší publikum."
+      joke:
+        en: "Encore before the show. Very Roman. Okay."
+        cs: "Přídavek před koncertem. Velmi římské. Dobře."
+      dry:
+        en: "Here we go. One, two. Ciao, sun."
+        cs: "Jdeme na to. Raz, dva. Ciao, slunce."

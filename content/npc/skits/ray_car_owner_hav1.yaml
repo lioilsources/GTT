@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray finds the player sitting in his old turquoise classic taxi at the rank by Parque Central; he has a fare to the Hotel Nacional and they drive the Malecón together.
+id: ray_car_owner_hav1
+character: ray
+context: car_owner
+city: havana
+beats:
+  - npc:
+      en: "Hello there. That's my car. Turquoise, chrome, seventy years old. Older than me, almost. And I'm supposed to be the one behind the wheel."
+      cs: "Ahoj. To je moje auto. Tyrkysové, chrom, sedmdesát let. Skoro starší než já. A za volantem bych měl sedět já."
+    replies:
+      flirt:
+        en: "She's beautiful. Like her owner."
+        cs: "Je nádherné. Jako jeho majitel."
+      joke:
+        en: "She winked at me. With the headlights."
+        cs: "Mrklo na mě. Světly."
+      dry:
+        en: "Sorry. I need a ride. I'll move over."
+        cs: "Promiň. Potřebuju se svézt. Přesednu si."
+    reactions:
+      flirt:
+        en: "Beautiful and old, both of us. Don't push it."
+        cs: "Krásní a staří, oba dva. Nepřeháněj to."
+      joke:
+        en: "Ha! She does that. Flirts with everybody. No loyalty."
+        cs: "Cha! To dělá. Flirtuje s každým. Žádná věrnost."
+      dry:
+        en: "Good. Passenger seat. The best seat in Havana."
+        cs: "Dobře. Na místo spolujezdce. Nejlepší místo v Havaně."
+  - npc:
+      en: "I have a fare at the Hotel Nacional. We take the Malecón. Window down. This car has no air conditioning. It has the sea."
+      cs: "Mám jízdu k Hotelu Nacional. Pojedeme po Malecónu. Okno dolů. Tohle auto nemá klimatizaci. Má moře."
+    replies:
+      flirt:
+        en: "The sea and good company. Lucky me."
+        cs: "Moře a dobrou společnost. Mám štěstí."
+      joke:
+        en: "Natural air conditioning. Salt included."
+        cs: "Přírodní klimatizace. Sůl v ceně."
+      dry:
+        en: "Fine. I'm not in a hurry."
+        cs: "Dobře. Nespěchám."
+    reactions:
+      flirt:
+        en: "The company is a grumpy old driver. Lower your expectations."
+        cs: "Společnost je bručoun za volantem. Sniž očekávání."
+      joke:
+        en: "Salt and spray. Free of charge. Every day."
+        cs: "Sůl a tříšť. Zdarma. Každý den."
+      dry:
+        en: "Good. Nobody hurries on the Malecón. Only fools and waves."
+        cs: "Dobře. Na Malecónu nikdo nespěchá. Jen blázni a vlny."
+  - npc:
+      en: "The engine isn't original. Neither are the seats. Or the gearbox. But the soul is original. I check it every morning."
+      cs: "Motor není původní. Sedadla taky ne. Ani převodovka. Ale duše je původní. Každé ráno ji kontroluju."
+    replies:
+      flirt:
+        en: "You can tell. She has character. Like you."
+        cs: "To je znát. Má charakter. Jako ty."
+      joke:
+        en: "How do you check a soul? Oil dipstick?"
+        cs: "Jak se kontroluje duše? Měrkou na olej?"
+      dry:
+        en: "Impressive she still runs so well."
+        cs: "Je úctyhodné, že pořád tak dobře jezdí."
+    reactions:
+      flirt:
+        en: "Character. That's the polite word for creaky."
+        cs: "Charakter. To je zdvořilé slovo pro vrzavý."
+      joke:
+        en: "You turn the key and listen. If she coughs, she's happy."
+        cs: "Otočíš klíčkem a posloucháš. Když zakašle, je spokojená."
+      dry:
+        en: "Every bolt is a story. Most of them are about me swearing."
+        cs: "Každý šroub je příběh. Většina je o tom, jak nadávám."
+  - npc:
+      en: "Look left. The wall, the waves, the fishermen. I've driven this road forty years. Still the best view in the city."
+      cs: "Podívej se doleva. Zídka, vlny, rybáři. Tudy jezdím čtyřicet let. Pořád nejlepší výhled ve městě."
+    replies:
+      flirt:
+        en: "I prefer the view on my left right now."
+        cs: "Mně se teď víc líbí výhled po mé levici."
+      joke:
+        en: "Forty years. Do the waves know you by now?"
+        cs: "Čtyřicet let. Znají tě už vlny?"
+      dry:
+        en: "It's a beautiful road."
+        cs: "Je to krásná silnice."
+    reactions:
+      flirt:
+        en: "Ha! Look at the sea, smooth talker. It's free."
+        cs: "Cha! Dívej se na moře, ty lichotníku. Je zadarmo."
+      joke:
+        en: "They splash me every winter. That's how they say hello."
+        cs: "Každou zimu mě postříkají. Tak zdraví."
+      dry:
+        en: "The most beautiful. Long, slow, salty. Like a good life."
+        cs: "Nejkrásnější. Dlouhá, pomalá, slaná. Jako dobrý život."
+  - npc:
+      en: "Here we are. Hotel Nacional, up on the hill with the palms. My fare is waiting. You can walk from here. Take care."
+      cs: "Jsme tady. Hotel Nacional, nahoře na kopci s palmami. Můj zákazník čeká. Odsud dojdeš pěšky. Opatruj se."
+    replies:
+      flirt:
+        en: "I'll miss the ride. And the driver."
+        cs: "Bude mi chybět ta jízda. A řidič."
+      joke:
+        en: "Five stars. One deducted for the salt."
+        cs: "Pět hvězdiček. Jedna dolů za sůl."
+      dry:
+        en: "Thanks for the ride, Ray."
+        cs: "Díky za svezení, Rayi."
+    reactions:
+      flirt:
+        en: "The driver will be at Parque Central. Every day. Take care."
+        cs: "Řidič bude u Parque Central. Každý den. Opatruj se."
+      joke:
+        en: "The salt was a bonus. No refunds. Take care."
+        cs: "Sůl byla bonus. Peníze nevracím. Opatruj se."
+      dry:
+        en: "Anytime. The car liked you. Rare. Take care."
+        cs: "Kdykoli. Autu ses líbil. Vzácné. Opatruj se."

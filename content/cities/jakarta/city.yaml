@@ -1,0 +1,29 @@
+id: jakarta
+name: Jakarta
+origin: {lat: -6.1754, lon: 106.8272}   # Monas, middle of Merdeka Square
+drive_side: left
+units: metric
+area: area.geojson           # M19: Sunda Kelapa, Kota Tua, Glodok, Pasar Baru, Merdeka Square, Menteng and Cikini, Thamrin and Sudirman to Senayan (plans/M19_JAKARTA.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+road_keep_names: []
+name_langs: [id]             # X6: Indonesian (plain Latin script)
+style: style.yaml            # style O (batik and tropical green), specs/style.md
+start: {lat: -6.19150, lon: 106.82290, heading_deg: 0, street: Jalan Mohammad Husni Thamrin}   # X2: north from Bundaran HI towards Monas
+default_height_m: 15         # X4: low kampung and shophouses, towers along Thamrin and Sudirman come from Overture
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): no open local DEM checked yet; AWS Terrain Tiles (SRTM blend, a
+# surface model, so `clean` removes buildings). Flat coastal plain, 0–10 m above the Java Sea.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+# Overture's ocean polygon off Sunda Kelapa has no source_tags, so the nature step drops it, and
+# sea_from_land cannot help (Java is land class `island`, not `land`): the area follows the
+# coastline instead and the harbour channel is the Kali Besar river polygon (docs/citypack.md).
+# The surface model's bank estimate put the lower Ciliwung, Krukut and Cideng 4 m above sea level,
+# level with the low bridges of Jalan Pakin; near the harbour they are tidal, about 1.5 m.
+water_level_m:
+  Ciliwung: 1.5
+  Krukut: 1.5
+  Cideng: 1.5

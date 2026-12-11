@@ -1,0 +1,31 @@
+# Hand-curated Tehran landmarks (same rules as nyc/landmarks.yaml). Coordinates approximate; Ol1n checks (M18).
+# R10 / X5: palaces, museums, squares, parks and historic buildings by their usual English name; no
+# shops, hotels or brands. X7: architecture and culture only; no government, military or
+# religious-political sites, murals, shrines or flags (the mosque is here for its architecture).
+# The Milad Tower and Mellat Park lie outside the compact area (X1).
+landmarks:
+  - {id: azadi_tower, name: Azadi Tower, lat: 35.69972, lon: 51.33806, height_m: 45, hero: true}
+  - {id: university_tehran_gate, name: University of Tehran Gate, lat: 35.70119, lon: 51.39619, kind: plaza, hero: true}
+  - {id: laleh_park, name: Laleh Park, lat: 35.70950, lon: 51.39250, kind: plaza, hero: true}
+  - {id: carpet_museum, name: Carpet Museum of Iran, lat: 35.71428, lon: 51.39082, height_m: 12, hero: true}
+  - {id: contemporary_art_museum, name: Museum of Contemporary Art, lat: 35.71115, lon: 51.39050, height_m: 10, hero: true}
+  - {id: daneshjoo_park, name: Daneshjoo Park, lat: 35.70055, lon: 51.40663, kind: plaza, hero: true}
+  - {id: city_theater_tehran, name: City Theater, lat: 35.70000, lon: 51.40600, height_m: 18, hero: true}
+  - {id: valiasr_street, name: Valiasr Street, lat: 35.73400, lon: 51.41040, kind: plaza, hero: true}
+  - {id: artists_forum, name: Iranian Artists Forum, lat: 35.70930, lon: 51.42086, height_m: 10, hero: true}
+  - {id: saint_sarkis, name: Saint Sarkis Cathedral, lat: 35.71500, lon: 51.41500, height_m: 25, hero: true}
+  - {id: tabiat_bridge, name: Tabiat Bridge, lat: 35.75437, lon: 51.42000, kind: plaza, hero: true}
+  - {id: ferdowsi_square, name: Ferdowsi Square, lat: 35.70155, lon: 51.41909, kind: plaza, hero: true}
+  - {id: lalehzar_street, name: Lalehzar Street, lat: 35.69000, lon: 51.42270, kind: plaza, hero: true}
+  - {id: negarestan_garden, name: Negarestan Garden, lat: 35.69516, lon: 51.43257, kind: plaza, hero: true}
+  - {id: sepahsalar_mosque, name: Sepahsalar Mosque, lat: 35.68850, lon: 51.43230, height_m: 37, hero: true}
+  - {id: masoudieh_palace, name: Masoudieh Palace, lat: 35.68946, lon: 51.42794, height_m: 12, hero: true}
+  - {id: abgineh_museum, name: Glassware and Ceramic Museum, lat: 35.69345, lon: 51.41449, height_m: 10, hero: true}
+  - {id: national_museum_iran, name: National Museum of Iran, lat: 35.68730, lon: 51.41440, height_m: 18, hero: true}
+  - {id: bagh_e_melli_gate, name: Bagh-e Melli Gate, lat: 35.68640, lon: 51.41700, height_m: 18, hero: true}
+  - {id: hasan_abad_square, name: Hasan Abad Square, lat: 35.68670, lon: 51.40999, kind: plaza, hero: true}
+  - {id: toopkhaneh_square, name: Toopkhaneh Square, lat: 35.68567, lon: 51.42155, kind: plaza, hero: true}
+  - {id: golestan_palace, name: Golestan Palace, lat: 35.67978, lon: 51.42049, height_m: 15, hero: true}
+  - {id: shams_ol_emareh, name: Shams-ol-Emareh, lat: 35.67880, lon: 51.42150, height_m: 35, hero: true}
+  - {id: sabzeh_meydan, name: Sabzeh Meydan, lat: 35.67689, lon: 51.42125, kind: plaza, hero: true}
+  - {id: grand_bazaar_tehran, name: Grand Bazaar, lat: 35.67480, lon: 51.42280, height_m: 12, hero: true}

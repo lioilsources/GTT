@@ -232,6 +232,31 @@ void main() {
       expect(rms(a, rate ~/ 2), lessThan(1e-4));
     });
 
+    test('impact (tank, specs/audio.md "Rána"): a short thump on the tyre branch', () {
+      double peak(double tyres) {
+        final syn = EngineSynth(rate.toDouble(), taxi, master: e.master, smoothS: e.smoothS)
+          ..setVolumes(0, tyres)
+          ..set(rpm: 750, load: 0, shift: 0, squeal: 0, rumble: 0);
+        final warm = Float32List(rate);
+        syn.render(warm, warm.length);
+        syn.impact(1);
+        final a = Float32List(rate ~/ 2);
+        syn.render(a, a.length);
+        var p = 0.0;
+        for (final x in a) {
+          expect(x.isFinite, isTrue);
+          p = math.max(p, x.abs());
+        }
+        // Over after 0.25 s.
+        expect(a.sublist(rate * 3 ~/ 10).every((x) => x.abs() < 1e-3), isTrue);
+        return p;
+      }
+
+      expect(peak(1), greaterThan(0.05));
+      expect(peak(1), lessThanOrEqualTo(1));
+      expect(peak(0), lessThan(1e-4));
+    });
+
     test('renders far faster than real time (spec "Výkon")', () {
       final syn = EngineSynth(rate.toDouble(), taxi, master: e.master, smoothS: e.smoothS)
         ..setVolumes(1, 1)

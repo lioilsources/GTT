@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules playing guitar under the laurel trees of the Paseo del Prado between the bronze lions, mid-morning.
+id: jules_street_hav1
+character: jules
+context: street
+city: havana
+beats:
+  - npc:
+      en: "Hey! You stopped. Nobody stops before eleven. You're my first audience today. Sit next to the lion, he doesn't bite."
+      cs: "Hej! Zastavil ses. Před jedenáctou nikdo nezastavuje. Jsi dnes moje první publikum. Sedni si vedle lva, nekouše."
+    replies:
+      flirt:
+        en: "I'd stop anywhere you play."
+        cs: "Zastavil bych se všude, kde hraješ."
+      joke:
+        en: "Are you sure? He looks hungry."
+        cs: "Určitě? Vypadá hladově."
+      dry:
+        en: "Sure. I have a few minutes."
+        cs: "Jasně. Mám pár minut."
+    reactions:
+      flirt:
+        en: "Careful. I play everywhere."
+        cs: "Opatrně. Já hraju všude."
+      joke:
+        en: "He's bronze. He only eats pigeons. Slowly."
+        cs: "Je bronzový. Jí jen holuby. Pomalu."
+      dry:
+        en: "A few minutes is two songs. Perfect."
+        cs: "Pár minut jsou dvě písničky. Ideální."
+  - npc:
+      en: "This is a bolero my grandfather played. Slow, sad, beautiful. Tourists want fast. I play slow first. It's a test."
+      cs: "Tohle je bolero, které hrával můj děda. Pomalé, smutné, krásné. Turisti chtějí rychlé. Já hraju nejdřív pomalé. Je to zkouška."
+    replies:
+      flirt:
+        en: "Did I pass?"
+        cs: "Prošel jsem?"
+      joke:
+        en: "A test? I didn't study."
+        cs: "Zkouška? Neučil jsem se."
+      dry:
+        en: "It's a good song."
+        cs: "Je to dobrá písnička."
+    reactions:
+      flirt:
+        en: "You're still here. That's a pass. With honours."
+        cs: "Pořád jsi tady. To je prošel. S vyznamenáním."
+      joke:
+        en: "Nobody does. That's the fun."
+        cs: "Nikdo se neučí. V tom je zábava."
+      dry:
+        en: "It's the best song. Grandfather had good taste."
+        cs: "Je to nejlepší písnička. Děda měl vkus."
+  - npc:
+      en: "Under these trees it's three degrees cooler. Musicians, chess players, students on skates. Everybody knows it."
+      cs: "Pod těmi stromy je o tři stupně chladněji. Muzikanti, šachisti, studenti s bruslemi. Ví to každý."
+    replies:
+      flirt:
+        en: "Three degrees cooler, and one musician hotter."
+        cs: "O tři stupně chladněji a o jednoho muzikanta tepleji."
+      joke:
+        en: "The lions came for the shade too."
+        cs: "Lvi sem taky přišli kvůli stínu."
+      dry:
+        en: "It's nice here. Good spot."
+        cs: "Je tu příjemně. Dobré místo."
+    reactions:
+      flirt:
+        en: "Ha! I'll use that line on stage. You get no credit."
+        cs: "Cha! Tu hlášku použiju na pódiu. Autorství nedostaneš."
+      joke:
+        en: "A hundred years ago. They never left."
+        cs: "Před sto lety. Už nikdy neodešli."
+      dry:
+        en: "The best. I fought a saxophone player for it."
+        cs: "Nejlepší. Vybojoval jsem ho se saxofonistou."
+  - npc:
+      en: "Now something fast. A son. Clap on two and four, not one and three. One and three is for marching. We don't march here."
+      cs: "Teď něco rychlého. Son. Tleskej na dvojku a čtyřku, ne na jedničku a trojku. Jednička a trojka je na pochodování. Tady se nepochoduje."
+    replies:
+      flirt:
+        en: "I'll clap wherever you tell me."
+        cs: "Budu tleskat, kam mi řekneš."
+      joke:
+        en: "I clap on five. Is that allowed?"
+        cs: "Já tleskám na pětku. Smí se to?"
+      dry:
+        en: "Two and four. Got it."
+        cs: "Dvojka a čtyřka. Jasně."
+    reactions:
+      flirt:
+        en: "Obedient. I like that in an audience."
+        cs: "Poslušný. To mám u publika rád."
+      joke:
+        en: "There is no five. You invented a new rhythm."
+        cs: "Pětka neexistuje. Vymyslel jsi nový rytmus."
+      dry:
+        en: "You got it. Natural rhythm. Almost."
+        cs: "Máš to. Přirozený rytmus. Skoro."
+  - npc:
+      en: "That's it. Four people stopped behind you. You brought luck. Come back at sunset, the Prado glows. Ciao!"
+      cs: "A je to. Za tebou se zastavili čtyři lidi. Přinesl jsi štěstí. Přijď při západu slunce, Prado září. Čau!"
+    replies:
+      flirt:
+        en: "I'll come back for the glow. And you."
+        cs: "Vrátím se kvůli záři. A kvůli tobě."
+      joke:
+        en: "I charge ten percent for the luck."
+        cs: "Za štěstí si účtuju deset procent."
+      dry:
+        en: "Maybe. Good luck today."
+        cs: "Možná. Ať se ti dnes daří."
+    reactions:
+      flirt:
+        en: "Both are available at sunset. Ciao!"
+        cs: "Obojí je k mání při západu slunce. Čau!"
+      joke:
+        en: "Ten percent of four coins. Here's your coin. Ciao!"
+        cs: "Deset procent ze čtyř mincí. Tady máš svou minci. Čau!"
+      dry:
+        en: "Thanks. With you, it already is. Ciao!"
+        cs: "Díky. S tebou už se daří. Čau!"

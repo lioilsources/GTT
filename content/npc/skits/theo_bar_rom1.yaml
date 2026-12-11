@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo at a bar in Testaccio during aperitivo hour, judging the espresso machine and eating far too many free snacks. Nobody drives after drinking.
+id: theo_bar_rom1
+character: theo
+context: bar
+city: rome
+beats:
+  - npc:
+      en: "Hey. Aperitivo hour. You buy one drink and they keep bringing food. Crisps, olives, tiny pizzas. It's the best business model in Europe."
+      cs: "Ahoj. Aperitivo. Koupíš si jeden drink a oni pořád nosí jídlo. Chipsy, olivy, malinké pizzy. Nejlepší obchodní model v Evropě."
+    replies:
+      flirt:
+        en: "Mind if I share your tiny pizzas?"
+        cs: "Nevadí, když se přidám k tvým malým pizzám?"
+      joke:
+        en: "So the drink is the entry ticket."
+        cs: "Takže drink je vstupenka."
+      dry:
+        en: "Sounds good. What are you drinking?"
+        cs: "Zní to dobře. Co piješ?"
+    reactions:
+      flirt:
+        en: "Share the pizzas, fine. The olives are personal."
+        cs: "O pizzy se podělím. Olivy jsou osobní."
+      joke:
+        en: "And the buffet is the show. I'm on my third act."
+        cs: "A bufet je představení. Já jsem u třetího dějství."
+      dry:
+        en: "A bitter red aperitif with soda. Tastes like medicine with ambition. I like it."
+        cs: "Hořký červený aperitiv se sodou. Chutná jako lék s ambicemi. Mám ho rád."
+  - npc:
+      en: "I've watched the barman make espresso all evening. Twenty seconds, one euro, people drink it standing up in two sips. No latte art. No conversation. Respect."
+      cs: "Celý večer sleduju, jak barman dělá espresso. Dvacet vteřin, jedno euro, lidi ho vypijou ve stoje na dva loky. Žádný latte art. Žádná konverzace. Respekt."
+    replies:
+      flirt:
+        en: "You'd make one better. And talk to me while you do it."
+        cs: "Ty bys ho udělal líp. A mluvil bys u toho se mnou."
+      joke:
+        en: "Two sips? You take twelve minutes per cup."
+        cs: "Na dva loky? Ty máš na šálek dvanáct minut."
+      dry:
+        en: "Fast and cheap. Is it good?"
+        cs: "Rychlé a levné. Je dobré?"
+    reactions:
+      flirt:
+        en: "Talking is a Roman espresso crime. But for you, a small crime."
+        cs: "Mluvit je u římského espressa zločin. Ale kvůli tobě malý zločin."
+      joke:
+        en: "Eleven. I've been working on it. Rome is teaching me humility."
+        cs: "Jedenáct. Pracuju na tom. Řím mě učí pokoře."
+      dry:
+        en: "Darker roast than I'd do. But honest. I hate admitting it."
+        cs: "Tmavší pražení, než bych udělal já. Ale poctivé. Nerad to přiznávám."
+  - npc:
+      en: "This was the old slaughterhouse district. Now bars and a food market. Locals still cook the parts tourists won't. Oxtail. Tripe. I tried it. I'm a changed man."
+      cs: "Tohle bývala čtvrť starých jatek. Teď bary a tržnice. Místní pořád vaří části, které turisti nechtějí. Oháňku. Dršťky. Zkusil jsem to. Jsem jiný člověk."
+    replies:
+      flirt:
+        en: "I liked the old you. I'll probably like the new one too."
+        cs: "Ten starý ty se mi líbil. Ten nový se mi asi bude líbit taky."
+      joke:
+        en: "Changed how? Hungrier?"
+        cs: "Jiný jak? Hladovější?"
+      dry:
+        en: "Oxtail stew is good. I'd try it."
+        cs: "Dušená oháňka je dobrá. Dám si ji."
+    reactions:
+      flirt:
+        en: "The new one tried tripe. Bold. Not sure it's attractive."
+        cs: "Ten nový zkusil dršťky. Odvážné. Nejsem si jistý, že přitažlivé."
+      joke:
+        en: "Humbler. And yes, hungrier. Pass the crisps."
+        cs: "Pokornější. A ano, hladovější. Podej chipsy."
+      dry:
+        en: "Good call. Tripe is next level. Start with oxtail."
+        cs: "Dobrá volba. Dršťky jsou další level. Začni oháňkou."
+  - npc:
+      en: "The barman just told me he's been making coffee here for thirty-one years. I've been a barista for six. I'm basically an intern."
+      cs: "Barman mi právě řekl, že tu dělá kafe jednatřicet let. Já jsem baristou šest. V podstatě jsem praktikant."
+    replies:
+      flirt:
+        en: "The cutest intern in Testaccio."
+        cs: "Nejroztomilejší praktikant v Testacciu."
+      joke:
+        en: "Ask him for an internship. Unpaid, of course."
+        cs: "Požádej ho o stáž. Neplacenou, samozřejmě."
+      dry:
+        en: "Six years is still a lot."
+        cs: "Šest let je pořád dost."
+    reactions:
+      flirt:
+        en: "The bar for 'cute' in this room is the barman's moustache. I accept second place."
+        cs: "Laťka roztomilosti je v téhle místnosti barmanův knír. Beru druhé místo."
+      joke:
+        en: "Unpaid but with crisps. That's my current deal anyway."
+        cs: "Neplacenou, ale s chipsy. To je stejně moje současná dohoda."
+      dry:
+        en: "Six years and a lot of opinions. He has thirty-one years and none. Interesting."
+        cs: "Šest let a spousta názorů. On má jednatřicet let a žádné. Zajímavé."
+  - npc:
+      en: "Okay. Last drink, then I'm walking home along the river. Nobody's driving tonight. Same bar next week? I'll bring my own beans. As a gift. For him."
+      cs: "Dobře. Poslední drink, pak jdu domů podél řeky. Dneska nikdo neřídí. Stejný bar příští týden? Přinesu vlastní zrnka. Jako dárek. Pro něj."
+    replies:
+      flirt:
+        en: "Bring some for me too."
+        cs: "Přines nějaká i pro mě."
+      joke:
+        en: "He'll put them in the bin. Politely."
+        cs: "Vyhodí je do koše. Zdvořile."
+      dry:
+        en: "Same bar. See you."
+        cs: "Stejný bar. Uvidíme se."
+    reactions:
+      flirt:
+        en: "For you, the good ones. Light roast. Don't tell him."
+        cs: "Pro tebe ta dobrá. Světlé pražení. Neříkej mu to."
+      joke:
+        en: "Politely is fine. Romans are very polite about my beans. Ciao."
+        cs: "Zdvořile je v pohodě. Římané jsou k mým zrnkům velmi zdvořilí. Ciao."
+      dry:
+        en: "See you. Bring an appetite. The buffet doesn't end. Ciao."
+        cs: "Uvidíme se. Přines si chuť k jídlu. Bufet nekončí. Ciao."

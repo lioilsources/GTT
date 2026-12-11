@@ -15,6 +15,7 @@ import { setCount, setShadowColour } from '../render/shadow';
 import type { Traffic } from '../traffic/traffic';
 import { LIGHTS_BRAKE, LIGHTS_FULL, LIGHTS_OFF, type CarSpriteView } from '../render/carSprites';
 import { POLICE_SPRITE, stretchedSize } from '../cars/sprites';
+import { ramWorld } from '../render/ramPose';
 
 /** Mesh data of a Tris (for swapping a mesh's geometry). */
 function vertexData(t: Tris): VertexData {
@@ -51,6 +52,7 @@ export class PoliceView {
   private readonly blue: Rgba;
   private readonly off: Rgba;
   private readonly m = Matrix.Identity();
+  private readonly tmp = Matrix.Identity();
   private time = 0;
   /** Car sprites (specs/art.md v2): `police_patrol` in the atlas replaces the livery. */
   private sprites: CarSpriteView | null = null;
@@ -164,9 +166,11 @@ export class PoliceView {
     if (sprite) sp.begin('police');
     for (const c of this.traffic.cars) {
       if (!c.police || c.layer < 0 !== inTunnel) continue;
+      // Flung by the tank (specs/ram.md): tumbles and lifts; upside down the traffic view draws the underside.
+      const arc = c.ram.airborne ? c.ram.arc : null;
+      if ((arc !== null && arc.upsideDown) || c.ram.fade < 0.5) continue;
       const h = baseHeight(this.traffic.city.terrain, c.x, c.y, c.layer, lift, c.z) + Z.car;
-      Matrix.RotationYToRef(-c.heading, this.m);
-      this.m.setTranslationFromFloats(c.x, h, c.y);
+      ramWorld(this.m, this.tmp, c.x, h, c.y, c.heading, arc, hl, hw, t.ram);
       this.m.copyToArray(this.carM, 16 * n);
       if (sprite) {
         // The patrol is never tinted (specs/art.md "Lak").

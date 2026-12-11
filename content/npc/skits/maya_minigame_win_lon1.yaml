@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya right after the player beat her at mini golf on the putting green in Potters Fields Park, with Tower Bridge right behind the last hole.
+id: maya_minigame_win_lon1
+character: maya
+context: minigame_win
+city: london
+beats:
+  - npc:
+      en: "Wait, you won? On the Tower Bridge hole? I chose this course because the bridge makes the perfect background. Not so you could beat me in front of it."
+      cs: "Počkej, výhra je tvoje? Na jamce s Tower Bridge? Tohle hřiště jsem vybrala, protože ten most je dokonalé pozadí. Ne aby mě tu někdo před ním porazil."
+    replies:
+      flirt:
+        en: "You still look great in front of the bridge."
+        cs: "Před tím mostem pořád vypadáš skvěle."
+      joke:
+        en: "The bridge was on my side. It opened up for me."
+        cs: "Most byl na mé straně. Otevřel se mi."
+      dry:
+        en: "Good game. Your putting was solid."
+        cs: "Dobrá hra. Patování ti šlo."
+    reactions:
+      flirt:
+        en: "I know. That's why I'm filming the bridge and not the scoreboard."
+        cs: "Já vím. Proto natáčím most, a ne výsledkovou tabulku."
+      joke:
+        en: "It does that for boats, not for you. Don't flatter yourself."
+        cs: "To dělá pro lodě, ne pro tebe. Nelichoť si."
+      dry:
+        en: "Solid. That's what my followers call my outfits when they're being polite."
+        cs: "Šlo. Tak moji sledující hodnotí moje outfity, když jsou zdvořilí."
+  - npc:
+      en: "Okay, you're getting a victory story. Ten seconds. I'll film. Stand there, with the bridge behind you. No, chin up. More. Perfect. Now look like a winner."
+      cs: "Dobře, dostaneš vítězné story. Deset vteřin. Natáčím. Stoupni si tam, ať máš za sebou most. Ne, bradu nahoru. Víc. Dokonalé. A teď se tvař jako vítěz."
+    replies:
+      flirt:
+        en: "Only if you're in it with me."
+        cs: "Jen když v něm budeš se mnou."
+      joke:
+        en: "I am a winner. This is my face."
+        cs: "Já vítěz jsem. Tohle je můj obličej."
+      dry:
+        en: "Ten seconds. Fine."
+        cs: "Deset vteřin. Dobře."
+    reactions:
+      flirt:
+        en: "With me? Okay, but I'm on the good side. The bridge side."
+        cs: "Se mnou? Dobře, ale já jsem na té lepší straně. Na straně mostu."
+      joke:
+        en: "Then relax it. Winners look relaxed. You look like you're queuing."
+        cs: "Tak ho uvolni. Vítězové vypadají uvolněně. Tohle vypadá jako čekání ve frontě."
+      dry:
+        en: "Eight. Nine. Done. You blinked. It's fine. It's authentic."
+        cs: "Osm. Devět. Hotovo. Mrknutí tam je. To nevadí. Je to autentické."
+  - npc:
+      en: "Look, a tall ship's coming and the bridge is lifting. This happens maybe once a week. And I'm here losing at mini golf. Actually, that's a great caption."
+      cs: "Podívej, připlouvá vysoká loď a most se zvedá. To se stává tak jednou týdně. A já tu prohrávám minigolf. Vlastně je to skvělý popisek."
+    replies:
+      flirt:
+        en: "The bridge is opening for you."
+        cs: "Ten most se otevírá pro tebe."
+      joke:
+        en: "The bridge saw your score and needed air."
+        cs: "Most viděl tvoje skóre a potřeboval se nadechnout."
+      dry:
+        en: "It doesn't happen often. Get the shot."
+        cs: "Nestává se to často. Vyfoť si to."
+    reactions:
+      flirt:
+        en: "Smooth. I'm keeping that for the caption. Credit to you. Small font."
+        cs: "Hladce řečeno. Nechám si to na popisek. S uvedením autora. Malým písmem."
+      joke:
+        en: "Rude. True, but rude."
+        cs: "Drzé. Pravdivé, ale drzé."
+      dry:
+        en: "Getting it. Shh. Golden light, grey sky, raised bridge. This is the one."
+        cs: "Fotím. Pst. Zlaté světlo, šedá obloha, zvednutý most. Tohle je ona."
+  - npc:
+      en: "Okay, losing costs me something. There's a kiosk by the river with hot chocolate. The sort with whipped cream you have to eat with a spoon. My treat."
+      cs: "Dobře, prohra mě něco stojí. U řeky je stánek s horkou čokoládou. Ten druh se šlehačkou, kterou musíš jíst lžičkou. Zvu tě."
+    replies:
+      flirt:
+        en: "A date with hot chocolate? I accept."
+        cs: "Rande s horkou čokoládou? Přijímám."
+      joke:
+        en: "You lose, I get chocolate. Let's play every day."
+        cs: "Ty prohraješ, já dostanu čokoládu. Hrajme každý den."
+      dry:
+        en: "Thanks. That's kind of you."
+        cs: "Díky. To je od tebe milé."
+    reactions:
+      flirt:
+        en: "It's not a date. It's a forfeit. With whipped cream. Okay, it's a bit of a date."
+        cs: "Není to rande. Je to trest. Se šlehačkou. Dobře, trochu rande to je."
+      joke:
+        en: "Every day I'd lose all my followers. And my dignity."
+        cs: "Každý den bych přišla o všechny sledující. A o důstojnost."
+      dry:
+        en: "Kind and strategic. Next time I'll be the one getting the chocolate."
+        cs: "Milé a strategické. Příště čokoládu dostanu já."
+  - npc:
+      en: "Okay, chocolate is done, the story has two thousand views already, and the bridge is down again. Good day. Next time I win. Bye!"
+      cs: "Dobře, čokoláda vypitá, story má už dva tisíce zhlédnutí a most je zase dole. Dobrý den. Příště vyhraju já. Ahoj!"
+    replies:
+      flirt:
+        en: "Next time we play as a team."
+        cs: "Příště hrajeme jako tým."
+      joke:
+        en: "Two thousand people saw me win. I'm famous."
+        cs: "Dva tisíce lidí vidělo, jak vyhrávám. Mám slávu."
+      dry:
+        en: "Thanks for the chocolate. See you, Maya."
+        cs: "Díky za čokoládu. Ahoj, Mayo."
+    reactions:
+      flirt:
+        en: "A team? Okay. But I'm captain. Bye!"
+        cs: "Tým? Dobře. Ale já jsem kapitánka. Ahoj!"
+      joke:
+        en: "You're in the background. Blurry. Very famous blur. Bye!"
+        cs: "Jsi v pozadí. Rozmazaně. Velmi slavná šmouha. Ahoj!"
+      dry:
+        en: "You're welcome. You can thank me with a rematch. Bye!"
+        cs: "Není zač. Poděkovat můžeš odvetou. Ahoj!"

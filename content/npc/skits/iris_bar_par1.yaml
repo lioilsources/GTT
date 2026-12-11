@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris in a window seat of a small wine bar on Rue de Buci in Saint-Germain, with a glass of red and a paperback, rain on the glass. Nobody drives after drinking.
+id: iris_bar_par1
+character: iris
+context: bar
+city: paris
+beats:
+  - npc:
+      en: "Hi. You can sit here, I'm only reading. Well. I'm on the same page for twenty minutes. The rain on the window is more interesting."
+      cs: "Ahoj. Klidně si sedni, jen čtu. No. Dvacet minut jsem na stejné stránce. Déšť na okně je zajímavější."
+    replies:
+      flirt:
+        en: "Maybe the company will be even more interesting."
+        cs: "Možná bude ještě zajímavější společnost."
+      joke:
+        en: "Is the book about rain? That would explain it."
+        cs: "Je ta kniha o dešti? To by to vysvětlovalo."
+      dry:
+        en: "Thanks. What are you reading?"
+        cs: "Díky. Co čteš?"
+    reactions:
+      flirt:
+        en: "Bold. The rain will be offended."
+        cs: "Troufalé. Déšť se urazí."
+      joke:
+        en: "It's a love story. So, yes, also about rain."
+        cs: "Je to milostný příběh. Takže ano, i o dešti."
+      dry:
+        en: "A novel set in this street, a hundred years ago. Same cobbles. Different coats."
+        cs: "Román z téhle ulice, před sto lety. Stejná dlažba. Jiné kabáty."
+  - npc:
+      en: "I'm walking home after this. Along the river, under an umbrella. I never drive after wine. The book waits, the car can wait too."
+      cs: "Pak jdu domů pěšky. Podél řeky, pod deštníkem. Po víně nikdy neřídím. Kniha počká, auto počká taky."
+    replies:
+      flirt:
+        en: "Can I share the umbrella with you?"
+        cs: "Můžu se s tebou podělit o deštník?"
+      joke:
+        en: "Does the book come with an umbrella?"
+        cs: "Je ke knize přibalený deštník?"
+      dry:
+        en: "Same for me. I'll take the metro."
+        cs: "Já taky. Pojedu metrem."
+    reactions:
+      flirt:
+        en: "It's a small umbrella. We'd have to walk very close. Hmm."
+        cs: "Je to malý deštník. Museli bychom jít hodně blízko. Hm."
+      joke:
+        en: "Only the paperback edition. Hardbacks are on their own."
+        cs: "Jen brožované vydání. Vázané se musí ohánět samo."
+      dry:
+        en: "Good. Wine and wheels. Bad story."
+        cs: "Dobře. Víno a kola. Špatný příběh."
+  - npc:
+      en: "In the book, the heroine sits in this exact bar. Same window. She waits for someone who never comes. Ten pages of waiting. Very French."
+      cs: "V té knize sedí hrdinka přesně v tomhle baru. Stejné okno. Čeká na někoho, kdo nikdy nepřijde. Deset stránek čekání. Velmi francouzské."
+    replies:
+      flirt:
+        en: "Lucky for you, someone came today."
+        cs: "Máš štěstí, dneska někdo přišel."
+      joke:
+        en: "Maybe he was stuck at the Étoile."
+        cs: "Možná uvízl na Étoile."
+      dry:
+        en: "Does he come in the end?"
+        cs: "Přijde nakonec?"
+    reactions:
+      flirt:
+        en: "Someone did. I'll tell the heroine. She'll be jealous."
+        cs: "Někdo přišel. Řeknu to hrdince. Bude žárlit."
+      joke:
+        en: "Ha! That would explain a hundred years of waiting."
+        cs: "Cha! To by vysvětlovalo sto let čekání."
+      dry:
+        en: "I don't know yet. I'm stuck on page 112. Because of the rain."
+        cs: "Ještě nevím. Visím na straně sto dvanáct. Kvůli dešti."
+  - npc:
+      en: "The barman just put on an old chanson. The record crackles more than the rain. I swear this bar is a time machine with a wine list."
+      cs: "Barman zrovna pustil starý šanson. Deska praská víc než déšť. Přísahám, že tenhle bar je stroj času s vinným lístkem."
+    replies:
+      flirt:
+        en: "Then let's stay in this time a little longer."
+        cs: "Tak tu v tomhle čase zůstaňme ještě chvíli."
+      joke:
+        en: "Can it go forward to dessert?"
+        cs: "Umí to i dopředu, k dezertu?"
+      dry:
+        en: "It's a nice place."
+        cs: "Je to hezké místo."
+    reactions:
+      flirt:
+        en: "A little longer. One more glass. Then the umbrella."
+        cs: "Ještě chvíli. Jedna sklenka. Pak deštník."
+      joke:
+        en: "Ha! Only in one direction. Backwards. Dessert was in 1920."
+        cs: "Cha! Jen jedním směrem. Dozadu. Dezert byl v roce dvacet."
+      dry:
+        en: "It is. I come for the window and stay for the record."
+        cs: "Je. Chodím sem kvůli oknu a zůstávám kvůli desce."
+  - npc:
+      en: "The rain stopped. I should go before it changes its mind. It was nice. I'll find out what happens on page 113 at home."
+      cs: "Přestalo pršet. Měla bych jít, než si to déšť rozmyslí. Bylo to hezké. Co se stane na straně sto třináct, zjistím doma."
+    replies:
+      flirt:
+        en: "Tell me how it ends. Next time, here."
+        cs: "Řekni mi, jak to skončí. Příště, tady."
+      joke:
+        en: "Spoiler: the rain comes back."
+        cs: "Spoiler: déšť se vrátí."
+      dry:
+        en: "Good night, Iris. Enjoy the walk."
+        cs: "Dobrou noc, Iris. Užij si procházku."
+    reactions:
+      flirt:
+        en: "Same window? Deal. I'll save the last chapter for you."
+        cs: "Stejné okno? Platí. Poslední kapitolu si nechám pro tebe."
+      joke:
+        en: "It always does in Paris. Good night!"
+        cs: "V Paříži se vždycky vrátí. Dobrou noc!"
+      dry:
+        en: "Good night. Take the long way. It's the best part."
+        cs: "Dobrou noc. Jdi tou delší cestou. Je to nejhezčí kus."
