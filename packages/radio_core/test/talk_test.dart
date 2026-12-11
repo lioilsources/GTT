@@ -48,17 +48,22 @@ void main() {
     expect(() => r.actionFromJson({'by': 'ai', 'op': 'song'}), throwsA(isA<IllegalAction>()));
   });
 
-  test('cities: six languages, every clip on disk', () {
+  test('cities: the first six speak their language, every clip on disk', () {
     const langs = {'prague': 'cs', 'nyc': 'en', 'tokyo': 'ja', 'moscow': 'ru', 'istanbul': 'tr', 'rio': 'pt'};
     for (final e in langs.entries) {
-      final c = talkCity(manifest, e.key)!;
-      expect(c.lang, e.value);
-      expect(c.jokes, hasLength(10));
+      expect(talkCity(manifest, e.key)?.lang, e.value, reason: e.key);
+    }
+    for (final id in ((manifest as Map)['cities'] as Map).keys.cast<String>()) {
+      final c = talkCity(manifest, id)!;
+      expect(c.jokes, hasLength(10), reason: id);
+      // radio/<folder>/<id>.mp3, one folder per city
+      final folder = c.intros.first.split('/')[1];
       for (final p in [...c.intros, ...c.jokes]) {
+        expect(p, startsWith('radio/$folder/'), reason: id);
         expect(File('$repoRoot/assets/$p').existsSync(), isTrue, reason: p);
       }
     }
-    expect(talkCity(manifest, 'paris'), isNull);
+    expect(talkCity(manifest, 'atlantis'), isNull);
     expect(talkCity('nope', 'nyc'), isNull);
     final s = TalkSession(talkCity(manifest, 'tokyo')!, everySongs: 1, seed: 3);
     final (intro, joke) = s.song()!;
