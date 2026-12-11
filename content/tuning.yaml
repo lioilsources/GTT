@@ -1320,7 +1320,7 @@ style:                        # city skins (specs/style.md); colours in design/t
 
 surface:                        # surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/
   enabled: true                 # debug switch; off = the plain colours of v2
-  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, hongkong: false, havana: false, paris: false, london: false, berlin: false, rome: false, tehran: false, jakarta: false, buenosaires: false}   # hongkong on with its detail maps (M11 art)
+  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, hongkong: false, havana: true, paris: true, london: true, berlin: true, rome: true, tehran: true, jakarta: true, buenosaires: true}   # M13–M20 on with their detail maps (art cities8)
   intensity: {road: 0.45, sidewalk: 0.5, roof: 0.4}   # colour × (1 − k × (1 − detail))
   night_scale: 0.6              # k × this at night
   road_tile_m: {nyc: 8.0, prague: 6.0, tokyo: 8.0, moscow: 8.0, istanbul: 8.0, hongkong: 8.0, havana: 8.0, paris: 8.0, london: 8.0, berlin: 8.0, rome: 8.0, tehran: 8.0, jakarta: 8.0, buenosaires: 8.0}       # one texture tile in metres
