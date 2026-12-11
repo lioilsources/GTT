@@ -14,11 +14,11 @@ jokes:
   # cs: Pan a paní Térieurovi mají dva syny. Jak se jmenují? Alain a Alex Térieurovi (à l'intérieur = uvnitř, à l'extérieur = venku). – slovní hříčka
   - {id: j02, text: "Monsieur et Madame Covert ont un fils. Comment s'appelle-t-il ? Harry. Harry Covert."}
   # cs: Pan a paní Covertovi mají syna. Jak se jmenuje? Harry Covert (haricot vert = zelená fazolka). – slovní hříčka
-  - {id: j03, text: "La maîtresse dit : « Toto, conjugue le verbe marcher au présent. » « Je marche, tu marches, il marche… » « Plus vite, Toto ! » « Nous courons, vous courez, ils courent ! »"}
+  - {id: j03, seed: 11, text: "La maîtresse dit : « Toto, conjugue le verbe marcher au présent. » « Je marche, tu marches, il marche… » « Plus vite, Toto ! » « Nous courons, vous courez, ils courent ! »"}
   # cs: Učitelka: „Toto, časuj sloveso jít v přítomném čase.“ „Já jdu, ty jdeš, on jde…“ „Rychleji, Toto!“ „My běžíme, vy běžíte, oni běží!“
   - {id: j04, text: "« Toto, pourquoi es-tu en retard ? » « C'est à cause du panneau, maîtresse. » « Quel panneau ? » « Celui qui dit : école, ralentir ! »"}
   # cs: „Toto, proč jdeš pozdě?“ „Kvůli té ceduli, paní učitelko.“ „Jaké ceduli?“ „Té, co říká: Škola, zpomalte!“
-  - {id: j05, text: "« Toto, si j'ai cinq pommes dans une main et six pommes dans l'autre, qu'est-ce que j'ai ? » « De très grandes mains, maîtresse ! »"}
+  - {id: j05, seed: 11, text: "« Toto, si j'ai cinq pommes dans une main et six pommes dans l'autre, qu'est-ce que j'ai ? » « De très grandes mains, maîtresse ! »"}
   # cs: „Toto, když mám v jedné ruce pět jablek a v druhé šest, co mám?“ „Hodně velké ruce, paní učitelko!“
   - {id: j06, text: "Pourquoi les poissons n'aiment-ils pas jouer au tennis ? Parce qu'ils ont peur du filet."}
   # cs: Proč ryby nehrají rády tenis? Bojí se sítě (le filet = tenisová i rybářská síť).
