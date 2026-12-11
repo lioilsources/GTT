@@ -9,6 +9,7 @@ import { minigameCatalog } from '../gen/ids';
 import { tokens } from '../gen/tokens';
 import type { Tuning } from '../gen/tuning';
 import type { LoopApi } from '../loop';
+import { padRoot } from '../gamepad/focus';
 import { h } from '../minigames/dom';
 import { overlays } from '../pause';
 import { registerPhoneApp, type PhoneApi } from '../phone';
@@ -119,12 +120,13 @@ export function installFastTravel(env: FastTravelEnv): FastTravelFeature {
           travel(ch.point, from.pier ? '⛴' : 'M');
         },
       }, t('travelFare', { name: ch.point.name, fare: ch.fare })));
-    const sheet = h('div.mg-sheet.travel-card', {},
+    // Controller (specs/gamepad.md v2): the first line has the focus, B / Menu = Close.
+    const sheet = padRoot(h('div.mg-sheet.travel-card', {},
       h('div.mg-card', {},
         h('h2', {}, from.name),
         ...rows,
         (from.pier ? world.anyPierLocked : world.anyLocked) ? h('p.travel-hint', {}, t(from.pier ? 'travelFerryLocked' : 'travelLocked')) : null,
-        h('button.mg-btn.ghost', { type: 'button', onclick: close }, t('travelClose'))));
+        h('button.mg-btn.ghost', { type: 'button', 'data-pad-close': '', onclick: close }, t('travelClose')))), 'travel');
     document.body.append(sheet);
     closeCard = close;
   };

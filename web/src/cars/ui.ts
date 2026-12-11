@@ -2,6 +2,7 @@ import './cars.css';
 import { drawCarPreview } from '../garage/preview';
 import type { MessageKey } from '../gen/i18n';
 import type { CarSpec } from '../gen/schema';
+import { padRoot } from '../gamepad/focus';
 import { h } from '../minigames/dom';
 import { overlays } from '../pause';
 import type { CarFleet } from './fleet';
@@ -110,6 +111,9 @@ export class CarsHud {
     hud.append(this.name, this.action, this.testBox);
     this.testBox.querySelector('button')!.title = t('testDriveEnd');
     document.body.append(this.sheet);
+    // Controller (specs/gamepad.md v2): L1 / R1 = the tabs ([data-pad-tab]), a tab switch focuses
+    // its first element, B / Menu close the list.
+    padRoot(this.sheet, 'garage', { close: () => this.closeGarage(), scope: () => this.tab });
     this.action.addEventListener('click', () => this.press());
   }
 
@@ -210,6 +214,8 @@ export class CarsHud {
       ? h('div.garage-tabs', {}, ...tabs.map((x) => h(x.id === this.tab ? 'button.garage-tab.on' : 'button.garage-tab', {
         type: 'button',
         'data-tab': x.id,
+        'data-pad-tab': '',
+        'data-pad-chrome': '',
         onclick: () => this.openGarage(x.id),
       }, t(x.label))))
       : null;
@@ -217,7 +223,7 @@ export class CarsHud {
     this.sheet.replaceChildren(
       h('div.mg-card.garage-card', {}, bar, body,
         h('p', {}, t('cashHud', { cash: this.fleet.state.cash })),
-        h('button.mg-btn.ghost', { type: 'button', onclick: () => this.closeGarage() }, t('close'))),
+        h('button.mg-btn.ghost', { type: 'button', 'data-pad-close': '', onclick: () => this.closeGarage() }, t('close'))),
     );
     this.sheet.hidden = false;
     this.release ??= overlays.open('garage');

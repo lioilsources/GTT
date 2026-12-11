@@ -8,12 +8,13 @@ import { visibleCtx } from './ctx';
 import type { LookState } from './look';
 import { gamepadConfig, GamepadRules, gamepadStep, type GamepadConfig, type GamepadMode, type GamepadState } from './rules';
 import { buttonFor, buttonKey, controlRows, readGamepadPrefs, writeGamepadPrefs, type GamepadPrefs } from './settings';
+import type { PadNav } from './focus';
 import { GamepadSource, idlePad, type RawPad } from './source';
 import { ThrottleHint } from './throttleHint';
 import './gamepad.css';
 
 /**
- * Controller in client W (specs/gamepad.md v2 P1/P2, plan 08 phase J2, plan 09 G2): reads the pad
+ * Controller in client W (specs/gamepad.md v2 P1/P2, plan 08 phases J2 and J4, plan 09 G2 and G3): reads the pad
  * once per frame, steps the P0 module, hands the drive part and the pedal flag to the input
  * composition, runs the edge actions, drives the stick look, the HUD toggle and the button badges,
  * the connect / disconnect toasts, the throttle hint, the Settings section and the debug row.
@@ -40,6 +41,11 @@ export interface GamepadEnv {
   initialDevice: Device;
   /** Source override (tests); default the browser's navigator.getGamepads. */
   source?: GamepadSource | null;
+  /**
+   * Overlay focus and actions (specs/gamepad.md v2 "Překryvy ovladačem"): in overlay mode the
+   * module's overlay actions and the right stick go here first; unhandled ones to [handlers].
+   */
+  nav?: PadNav | null;
 }
 
 export interface GamepadFeature {
@@ -138,7 +144,10 @@ export function installGamepad(env: GamepadEnv): GamepadFeature {
     return id ? t(buttonKey(id)) : null;
   };
   const ctxLabels = [label('ctx1'), label('ctx2')];
-  const paintDevice = (d: Device): void => void body?.classList.toggle('pad-active', d === 'gamepad');
+  const paintDevice = (d: Device): void => {
+    body?.classList.toggle('pad-active', d === 'gamepad');
+    body?.classList.toggle('kbd-active', d === 'keyboard');
+  };
   active.listeners.push(paintDevice);
   paintDevice(active.device);
   const badges = (): void => {
@@ -218,7 +227,14 @@ export function installGamepad(env: GamepadEnv): GamepadFeature {
     }
     if (state.horn && !wasHorn) dispatch('horn');
     wasHorn = state.horn;
-    for (const a of state.actions) dispatch(a);
+    // Overlays (J4 / G3): focus on open, the right stick scrolls, the overlay actions act on the
+    // topmost overlay; Menu falls back to [handlers].close when no overlay took it.
+    const overlay = m === 'overlay';
+    env.nav?.frame(dt, overlay ? state.ry : 0, overlay && active.pad);
+    for (const a of state.actions) {
+      if (overlay && env.nav?.action(a)) continue;
+      dispatch(a);
+    }
     // Look (specs/camera.md v4): only while driving; an overlay or a minigame straightens it at once.
     if (m === 'drive') env.look.step(dt, state.rx, state.ry, state.lookBack, env.cameraMode(), prefs.invertY, tuning.gamepad.look);
     else env.look.snap();

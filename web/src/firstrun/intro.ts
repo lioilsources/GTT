@@ -1,4 +1,5 @@
 import type { MessageKey } from '../gen/i18n';
+import { padRoot } from '../gamepad/focus';
 
 /**
  * The intro card of the first run (specs/firstrun.md "Úvodní karta"): controls in three lines and
@@ -142,6 +143,10 @@ export function showIntro(d: IntroDeps): () => void {
   go.className = 'intro-go';
   go.textContent = d.t('introGo');
   go.addEventListener('click', () => close(null));
+  // Controller (specs/gamepad.md v2): "Jedeme" has the focus and is also what B / Menu press.
+  go.dataset['padMain'] = '';
+  go.dataset['padClose'] = '';
+  padRoot(card, 'intro');
   box.append(go);
   card.append(box);
   d.parent.append(card);

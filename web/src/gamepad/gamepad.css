@@ -91,3 +91,18 @@ body.hud-hidden [data-pad-ctx]::after {
   white-space: pre-wrap;
   font-size: var(--font-hud-small);
 }
+
+/*
+ * Overlay focus ring (specs/gamepad.md v2 "Překryvy ovladačem"): the controller focus (`.pad-focus`,
+ * gamepad/focus.ts) while the controller is the active device, the native :focus-visible while the
+ * keyboard is; never for touch.
+ */
+body.pad-active .pad-focus,
+body.kbd-active :focus-visible {
+  outline: 3px solid var(--color-gamepad-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--color-gamepad-focus-glow);
+}
+body:not(.kbd-active) :focus-visible:not(.pad-focus) {
+  outline: none;
+}

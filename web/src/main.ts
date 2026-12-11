@@ -71,6 +71,7 @@ import { CAMERA_MODES, cameraGlyph, cameraLabelKey, isPerspective, nextCameraMod
 import { installGamepad, type GamepadFeature } from './gamepad';
 import { composeInput } from './gamepad/compose';
 import { visibleCtx } from './gamepad/ctx';
+import { padModeOf, PadNav } from './gamepad/focus';
 import type { GamepadMode } from './gamepad/rules';
 import { registerPhoneApp } from './phone';
 import { h } from './minigames/dom';
@@ -652,8 +653,10 @@ async function main(): Promise<void> {
   police.police.onFined((e) => loop.fine(e.amount));
 
   // ---------- controller (specs/gamepad.md v2, plans 08 J2 and 09 G2): ignored by ?bench, ?demo and the autopilot.
+  // Overlays with the controller (specs/gamepad.md v2 "Překryvy ovladačem", plan 09 G3).
+  const padNav = new PadNav({ registry: overlays, scrollPxS: tuning.gamepad.cursor.speedPxS });
   const gamepad: GamepadFeature = installGamepad({
-    tuning, t, enabled: !auto, look: view.rig.look,
+    tuning, t, enabled: !auto, look: view.rig.look, nav: padNav,
     cameraMode: () => view.cameraMode,
     toast: (text) => phone.toast(text),
     initialDevice: touchSeen ? 'touch' : 'keyboard',
@@ -681,7 +684,7 @@ async function main(): Promise<void> {
       hud: () => gamepad.setHudHidden(!gamepad.hudHidden),
       // Spolu only (specs/coop.md); nothing without it.
       horn: () => coop.social?.honk(),
-      // Overlay mode (J2 only `close`; focus navigation is J4): Menu closes the phone it opened.
+      // Overlay mode: Menu without an overlay root (debug panel) still closes the phone.
       close: () => {
         if (phone.phone.isOpen) phone.phone.close();
       },
@@ -734,7 +737,9 @@ async function main(): Promise<void> {
     coop.update(now, dt);
     pt0 = profile.lap('coop', pt0);
     // Controller: one module step per frame before the drive step (specs/gamepad.md P1).
-    const padMode: GamepadMode = loop.busy ? 'minigame' : gate.paused ? 'overlay' : 'drive';
+    // The result card after a minigame keeps loop.busy but is an overlay; Spolu sheets do not pause
+    // yet take the controller (padNav.active).
+    const padMode: GamepadMode = padModeOf(overlays.isOpen('minigame'), gate.paused, () => padNav.active);
     gamepad.frame(Math.min(rawDt, tuning.drive.maxFrameDtS), padMode);
     radio.update(dt);
     pt0 = profile.lap('hooks', pt0);
@@ -771,6 +776,7 @@ async function main(): Promise<void> {
     weather.update(stepDt, dt);
     pt0 = profile.lap('hooks', pt0);
     drive.update(stepDt);
+    fleet.syncPoses();
     engineAudio.update(drive.stats.steps, gate.paused);
     {
       const st = drive.stats;

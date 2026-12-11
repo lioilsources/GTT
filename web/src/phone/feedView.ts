@@ -1,6 +1,7 @@
 import type { MessageKey } from '../gen/i18n';
 import type { TuningPhone } from '../gen/tuning';
 import { art, artImage, usable } from '../art';
+import { padHooks } from '../gamepad/focus';
 import { h } from '../minigames/dom';
 import { FeedRules, type FeedCard, type FeedOp, type FeedState } from './feed';
 import { driveMinutes, formatDistance } from './nav';
@@ -98,6 +99,18 @@ export function mountFeed(host: HTMLElement, env: FeedViewEnv): () => void {
   const ph = env.phone;
   const root = h('div.feed', {});
   host.append(root);
+  // Controller (specs/gamepad.md v2): the current card's "Jedu" has the focus, the cross / stick
+  // pages like a swipe (up / down = previous / next card, left = less of this).
+  padHooks(root, {
+    main: () => cur?.el.querySelector<HTMLElement>('.feed-go') ?? null,
+    nav: (d) => {
+      if (busy || drag) return true;
+      if (d === 'down' && hasNext) act('next');
+      else if (d === 'up' && hasPrev) act('prev');
+      else if (d === 'left' && cur) act('less');
+      return true;
+    },
+  });
   let lastTap = 0;
   /** A snap / spring-back / fly-off is running: new touches are ignored. */
   let busy = false;
