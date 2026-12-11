@@ -2805,7 +2805,10 @@
      "paris",
      "london",
      "berlin",
-     "rome"
+     "rome",
+     "tehran",
+     "jakarta",
+     "buenosaires"
     ]
    },
    "seed": 0,
@@ -2828,7 +2831,7 @@
       "t": 1795910400
      },
      "state": {
-      "city": "tokyo",
+      "city": "rome",
       "day": 20786
      }
     },
@@ -2839,7 +2842,7 @@
       "t": 1795996799
      },
      "state": {
-      "city": "tokyo",
+      "city": "rome",
       "day": 20786
      }
     },
@@ -2850,7 +2853,7 @@
       "t": 1795996800
      },
      "state": {
-      "city": "moscow",
+      "city": "tehran",
       "day": 20787
      }
     },
@@ -2861,7 +2864,7 @@
       "t": 1796126400
      },
      "state": {
-      "city": "istanbul",
+      "city": "jakarta",
       "day": 20788
      }
     },
@@ -2872,7 +2875,7 @@
       "t": 1796193000
      },
      "state": {
-      "city": "rio",
+      "city": "buenosaires",
       "day": 20789
      }
     },
@@ -2883,7 +2886,7 @@
       "t": 1798761600
      },
      "state": {
-      "city": "rome",
+      "city": "buenosaires",
       "day": 20819
      }
     }
@@ -5972,6 +5975,435 @@
      "state": {
       "hour": 498925,
       "landmark": "piazza_del_popolo",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in tehran (v7)",
+   "config": {
+    "city": "tehran",
+    "landmarks": [
+     "azadi_tower",
+     "university_tehran_gate",
+     "laleh_park",
+     "carpet_museum",
+     "contemporary_art_museum",
+     "daneshjoo_park",
+     "city_theater_tehran",
+     "valiasr_street",
+     "artists_forum",
+     "saint_sarkis",
+     "tabiat_bridge",
+     "ferdowsi_square",
+     "lalehzar_street",
+     "negarestan_garden",
+     "sepahsalar_mosque",
+     "masoudieh_palace",
+     "abgineh_museum",
+     "national_museum_iran",
+     "bagh_e_melli_gate",
+     "hasan_abad_square",
+     "toopkhaneh_square",
+     "golestan_palace",
+     "shams_ol_emareh",
+     "sabzeh_meydan",
+     "grand_bazaar_tehran"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "laleh_park",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "tabiat_bridge",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "tabiat_bridge",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "carpet_museum",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "carpet_museum",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "artists_forum",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "artists_forum",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "azadi_tower",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in jakarta (v7)",
+   "config": {
+    "city": "jakarta",
+    "landmarks": [
+     "monas",
+     "istiqlal",
+     "jakarta_cathedral",
+     "fatahillah_square",
+     "jakarta_history_museum",
+     "wayang_museum",
+     "ceramics_museum_jakarta",
+     "toko_merah",
+     "kota_intan_bridge",
+     "sunda_kelapa",
+     "menara_syahbandar",
+     "museum_bahari",
+     "jakarta_kota_station",
+     "gereja_sion",
+     "vihara_dharma_bhakti",
+     "national_museum_jakarta",
+     "national_gallery_jakarta",
+     "gedung_kesenian_jakarta",
+     "pasar_baru",
+     "lapangan_banteng",
+     "gambir_station",
+     "taman_suropati",
+     "taman_ismail_marzuki",
+     "selamat_datang",
+     "gelora_bung_karno"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "sunda_kelapa",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "toko_merah",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "toko_merah",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "wayang_museum",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "wayang_museum",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "jakarta_history_museum",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "jakarta_history_museum",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "fatahillah_square",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in buenosaires (v7)",
+   "config": {
+    "city": "buenosaires",
+    "landmarks": [
+     "obelisco_ba",
+     "teatro_colon",
+     "plaza_de_mayo",
+     "catedral_metropolitana_ba",
+     "cabildo_ba",
+     "palacio_barolo",
+     "plaza_del_congreso",
+     "plaza_lavalle",
+     "caminito",
+     "la_bombonera",
+     "puente_de_la_mujer",
+     "diques_puerto_madero",
+     "reserva_ecologica",
+     "mercado_san_telmo",
+     "plaza_dorrego",
+     "plaza_san_martin_ba",
+     "torre_monumental",
+     "edificio_kavanagh",
+     "galerias_pacifico",
+     "cementerio_recoleta",
+     "basilica_del_pilar",
+     "floralis_generica",
+     "museo_bellas_artes_ba",
+     "palacio_aguas_corrientes",
+     "teatro_grand_splendid"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "caminito",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "edificio_kavanagh",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "edificio_kavanagh",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "mercado_san_telmo",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "mercado_san_telmo",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "plaza_del_congreso",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "plaza_del_congreso",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "palacio_barolo",
       "phase": "soon",
       "startS": 1796130000
      }
