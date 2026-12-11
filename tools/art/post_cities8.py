@@ -49,6 +49,27 @@ def fill(a, x0, y0, x1, y1, sample=None):
     a[y0:y1, x0:x1] = np.median(ring[keys == u[c.argmax()]], axis=0).astype(np.uint8)
 
 
+# _autocrop: true cuts a plain paper margin (colour of the corner) that Qwen-Image drew around the picture
+AUTOCROP = PICK.pop("_autocrop", False)
+
+
+def autocrop(a, tol=40, share=0.5, min_px=8):
+    """Inner box without a uniform margin in the corner colour, None when there is no margin."""
+    c = a[4, 4].astype(int); d = np.abs(a.astype(int) - c).sum(axis=2) > tol
+    edge = np.concatenate([d[:6].ravel(), d[-6:].ravel(), d[:, :6].ravel(), d[:, -6:].ravel()])
+    if edge.mean() > 0.03: return None  # the outer band is not one plain paper colour: no margin
+    rows = np.where(d.mean(axis=1) > share)[0]; cols = np.where(d.mean(axis=0) > share)[0]
+    if not len(rows) or not len(cols): return None
+    x0, x1, y0, y1 = cols.min(), cols.max(), rows.min(), rows.max()
+    if max(x0, y0, a.shape[1] - 1 - x1, a.shape[0] - 1 - y1) < min_px: return None
+    x0, y0, x1, y1 = x0 + 4, y0 + 4, x1 - 4, y1 - 4
+    h = y1 - y0; w = int(h * 0.8)  # keep 4:5 around the centre of the inner box
+    cx = (x0 + x1) // 2
+    if w > x1 - x0: w = x1 - x0; h = int(w / 0.8); cy = (y0 + y1) // 2; y0, y1 = cy - h // 2, cy + h // 2
+    else: x0, x1 = cx - w // 2, cx + w // 2
+    return [int(x0), int(y0), int(x1), int(y1)]
+
+
 root, assets = sys.argv[2], sys.argv[3]
 for kind in ("postcards", "photos"):
     out = os.path.join(assets, kind, CITY)
@@ -57,7 +78,7 @@ for kind in ("postcards", "photos"):
         a = np.asarray(Image.open(f"{root}/png/{kind}/{CITY}/{k}_s{s}.png").convert("RGB")).copy()
         for b in FIX.get(f"{kind}/{k}", []): fill(a, *b)
         im = Image.fromarray(a); w, h = im.size; l, t = (w - 1080) // 2, (h - 1350) // 2
-        c = CROP.get(f"{kind}/{k}")
+        c = CROP.get(f"{kind}/{k}") or (autocrop(a) if AUTOCROP else None)
         im = im.crop(tuple(c)).resize((1080, 1350), Image.LANCZOS) if c else im.crop((l, t, l + 1080, t + 1350))
         im.quantize(256, method=Image.Quantize.MEDIANCUT).save(f"{out}/{k}.png", optimize=True)
         print(kind, k, s)
