@@ -13,16 +13,16 @@
   ],
   "expect": {
     "keep_end_ratio": {
-      "value": null,
-      "tol": 0.08
+      "value": 1.138,
+      "tol": 0.2
     },
     "chain": {
-      "value": null,
-      "tol": 0.5
+      "value": 4,
+      "tol": 0
     },
     "flying_max": {
-      "value": null,
-      "tol": 0.5
+      "value": 5,
+      "tol": 0
     }
   }
 }

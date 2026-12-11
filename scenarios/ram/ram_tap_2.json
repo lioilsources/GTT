@@ -13,16 +13,16 @@
   ],
   "expect": {
     "launched": {
-      "value": null,
+      "value": 0,
       "tol": 0
     },
     "flying_max": {
-      "value": null,
+      "value": 0,
       "tol": 0
     },
     "pushed_m": {
-      "value": null,
-      "tol": 0.5
+      "value": 2.922,
+      "tol": 0.1
     }
   }
 }

@@ -13,16 +13,16 @@
   ],
   "expect": {
     "keep_ratio": {
-      "value": null,
-      "tol": 0.05
+      "value": 0.971,
+      "tol": 0.1
     },
     "moved_m": {
-      "value": null,
-      "tol": 0.4
+      "value": 54.239,
+      "tol": 0.3
     },
     "clear_1s_m": {
-      "value": null,
-      "tol": 0.4
+      "value": 3.972,
+      "tol": 0.7
     }
   }
 }

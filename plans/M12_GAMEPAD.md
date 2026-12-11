@@ -168,3 +168,15 @@ Zdroje `gamepads` 0.1.15, `gamepads_darwin` 0.1.4 (iOS i macOS, ne samostatný `
   2,5), boky a záď jsou mimo zorné pole; ~25 % nárazů na autopilotu bylo mimo záběr (z boku a zezadu,
   hlavně autobusy na křižovatkách). Posun oka k nárazníku nepomohl. **Rozhodnutí pro Ol1na:** širší
   `fov_landscape_deg`, nebo výška oka a FOV podle `car_scale` (camera spec, obě klienti).
+
+## G4 – Tank (plán 09 kap. 5, `specs/ram.md`)
+
+- **Uvolnění předem ověřeno 2026-12-10** v obou enginech (syntetická trať, 20–28 m/s): kinematické
+  auto provozu hráče odrazí (planck −4,2 m/s, forge2d −4,9 m/s po nárazu); auto přepnuté na dynamické
+  ještě před dotykem hráče nezastaví (54 % rychlosti při stejné hmotnosti, 84 % při čtvrtinové). Zbytek
+  dorovnává `ram.mass_ratio` a pravidlo `keep` po kroku fyziky. Test v `web/test/ram.test.ts`
+  a `packages/drive_core/test/ram_test.dart`.
+- PR #613 (sdílená vrstva), #617 (W), #614 (F) a tento sdílený PR (hodnoty scénářů, upřesnění).
+- Autobus ve hře není; `ram.class_factor.bus` je rezerva. Scénář „autobus a policie“ ověřuje hlídku.
+- Na Ol1novi: vyzkoušet a doladit K10 (`plans/verify.yaml` M12-G4W, M12-G4F).
+
