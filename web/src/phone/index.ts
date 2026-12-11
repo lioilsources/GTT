@@ -136,7 +136,8 @@ export function installPhone(env: PhoneEnv): PhoneApi {
     arrivedSinceDeal = false;
   };
   const currentDeck = (): { rules: FeedRules; state: FeedState } => {
-    if (!deck || (deck.state.over && (driven >= tuning.feed.redealM || arrivedSinceDeal))) deal();
+    // specs/feed.md v3 "Po balíčku": a new place = new tips, even while the old deck has cards.
+    if (!deck || driven >= tuning.feed.redealM || arrivedSinceDeal) deal();
     return deck!;
   };
 
@@ -160,9 +161,8 @@ export function installPhone(env: PhoneEnv): PhoneApi {
       },
       spotName: (id) => spotById.get(id)?.name ?? id,
       hostOf: (id) => api.feedHost?.(id) ?? null,
-      onAccept: (id) => {
-        const card = deck?.state.deck.find((c) => c.spot === id);
-        api.accepted = card ? { spot: id, distDm: card.distDm, difficulty: card.difficulty } : null;
+      onAccept: (id, card) => {
+        api.accepted = { spot: id, distDm: card.distDm, difficulty: card.difficulty };
         phone.close();
         navigate(id);
         for (const f of api.onAccept) f(id);

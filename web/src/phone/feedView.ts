@@ -8,9 +8,9 @@ import { driveMinutes, formatDistance } from './nav';
 import type { TuningNav } from '../gen/tuning';
 
 /**
- * The Feed app UI (specs/phone.md v5 "Gesta karty"): a vertical strip of pages (previous card,
- * current card, next card or feedDone) that follows the finger like TikTok; gestures map to
- * feed rules actions (specs/feed.md v2). Dragging only changes transforms, never the layout.
+ * The Feed app UI (specs/phone.md v10 "Gesta karty"): a vertical ring of pages (previous card,
+ * current card, next card; feedDone only after `over`) that follows the finger like TikTok; gestures
+ * map to feed rules actions (specs/feed.md v3). Dragging only changes transforms, never the layout.
  */
 export interface FeedViewEnv {
   t: (k: MessageKey, a?: Record<string, string | number>) => string;
@@ -21,7 +21,8 @@ export interface FeedViewEnv {
   deck: () => { rules: FeedRules; state: FeedState };
   setState: (s: FeedState) => void;
   spotName: (id: string) => string;
-  onAccept: (spotId: string) => void;
+  /** The accepted card (v3: no longer in the deck once accepted). */
+  onAccept: (spotId: string, card: FeedCard) => void;
   /** NPC character hosting a card of this spot (its bust replaces the silhouette, specs/art.md). */
   hostOf?: (spotId: string) => string | null;
 }
@@ -79,6 +80,23 @@ export function sideRelease(dx: number, v: number, ph: TuningPhone): 'accept' | 
 /** Card tilt (deg) around its bottom edge centre for a sideways drag over a `w` wide feed. */
 export const tiltDeg = (dx: number, w: number, ph: TuningPhone): number => (w > 0 ? (ph.feedTiltDeg * dx) / w : 0);
 
+/** Page pitch (v10): card height plus the gap between pages. */
+export const pagePitch = (h: number, ph: TuningPhone): number => h + ph.feedGapPx;
+
+/** Outgoing card (v10) at strip offset `y`: scale towards feed_scale_pct and dim overlay opacity. */
+export function outgoing(y: number, pitch: number, ph: TuningPhone): { scale: number; dim: number } {
+  const q = pitch > 0 ? Math.min(1, Math.abs(y) / pitch) : 0;
+  return { scale: 1 - (q * (100 - ph.feedScalePct)) / 100, dim: q };
+}
+
+/** Ring neighbours (specs/feed.md v3): previous and next index, null in a deck of one. */
+export function ringNeighbours(at: number, n: number): { prev: number; next: number } | null {
+  return n > 1 ? { prev: (at - 1 + n) % n, next: (at + 1) % n } : null;
+}
+
+/** Card layout (v10): wide (portrait left) when the feed is at least as wide as tall. */
+export const wideCard = (w: number, h: number): boolean => w > 0 && h > 0 && w >= h;
+
 /** Opacity of the sideways action hint. */
 export const hintOpacity = (dx: number, ph: TuningPhone): number => Math.min(1, Math.abs(dx) / ph.swipePx);
 
@@ -116,17 +134,18 @@ export function mountFeed(host: HTMLElement, env: FeedViewEnv): () => void {
   let busy = false;
   let raf = 0;
   let strip: HTMLElement = h('div.feed-strip', {});
-  /** Current card (null on feedDone) and its two hints. */
-  let cur: { el: HTMLElement; go: HTMLElement; less: HTMLElement } | null = null;
+  /** Current card (null on feedDone), its page, dim overlay and two hints. */
+  let cur: { el: HTMLElement; page: HTMLElement; dim: HTMLElement; go: HTMLElement; less: HTMLElement } | null = null;
   let hasPrev = false;
   let hasNext = false;
 
   const act = (op: FeedOp): void => {
     const { rules, state } = env.deck();
     if (!rules.legalActions(state).some((a) => a.op === op)) return render();
+    const card = state.deck[state.at]!;
     const next = rules.apply(state, { by: 'player', op });
     env.setState(next);
-    if (op === 'accept') env.onAccept(next.accepted);
+    if (op === 'accept') env.onAccept(next.accepted, card);
     else render();
   };
 
@@ -150,6 +169,11 @@ export function mountFeed(host: HTMLElement, env: FeedViewEnv): () => void {
 
   const setStrip = (y: number): void => {
     strip.style.transform = y ? `translate3d(0, ${y}px, 0)` : '';
+    if (!cur) return;
+    // The outgoing card shrinks and dims (v10); the incoming one stays at full size.
+    const o = outgoing(y, pagePitch(root.clientHeight, ph), ph);
+    cur.page.style.transform = o.scale < 1 ? `scale(${o.scale})` : '';
+    cur.dim.style.opacity = String(o.dim);
   };
   const setSide = (dx: number): void => {
     if (!cur) return;
@@ -180,8 +204,13 @@ export function mountFeed(host: HTMLElement, env: FeedViewEnv): () => void {
     const d = formatDistance(c.distDm / 10, env.imperial, env.nav);
     const name = c.game === 'challenge' ? t('feedChallenge') : t(`mg_${c.game}` as MessageKey);
     const liked = s.liked.includes(c.spot);
-    return h('div.feed-card', {},
-      hostEl(c.spot),
+    const host = hostEl(c.spot);
+    // v10: the portrait never collapses – a minimum share of a narrow card, a column of a wide one.
+    if (wide) host.style.flexBasis = `${ph.feedWideHostPct}%`;
+    else host.style.minHeight = `${ph.feedHostMinPct}%`;
+    return h(wide ? 'div.feed-card.wide' : 'div.feed-card', {},
+      host,
+      h('div.feed-info', {}, h('div.feed-fit', {},
       h('div.feed-line', {}, t(`feedHost${c.host + 1}` as MessageKey)),
       h('div.feed-name', {}, name, liked ? h('span.feed-liked', {}, ` ♥ ${t('feedLiked')}`) : null),
       h('div.feed-tags', {},
@@ -200,41 +229,60 @@ export function mountFeed(host: HTMLElement, env: FeedViewEnv): () => void {
           if (!busy && !drag && at === env.deck().state.at) act('accept');
         },
       }, t('feedGo')),
-      h('div.feed-foot', {}, t('feedCount', { n: at + 1, total: s.deck.length }), ' · ', t('feedHint')));
+      h('div.feed-foot', {}, t('feedCount', { n: at + 1, total: s.deck.length }), ' · ', t('feedHint')))));
+  }
+
+  /** Text that does not fit next to (or under) the portrait is scaled down as a whole (v10). */
+  function fit(): void {
+    for (const box of root.querySelectorAll<HTMLElement>('.feed-info')) {
+      const inner = box.firstElementChild as HTMLElement | null;
+      if (!inner) continue;
+      inner.style.transform = '';
+      const k = inner.scrollHeight > 0 && box.clientHeight > 0 ? Math.min(1, box.clientHeight / inner.scrollHeight) : 1;
+      if (k < 1) inner.style.transform = `scale(${k})`;
+    }
   }
 
   const done = (): HTMLElement =>
     h('div.feed-done', {}, h('div.feed-done-title', {}, t('feedDone')), h('div', {}, t('feedDoneHint')));
   const page = (k: number, el: HTMLElement): HTMLElement => {
     const p = h('div.feed-page', {}, el);
-    if (k) p.style.transform = `translate3d(0, ${k * 100}%, 0)`;
+    // Page pitch = height + feed_gap_px (v10); the gap shows the phone screen between cards.
+    if (k) p.style.top = `calc(${k} * (100% + ${ph.feedGapPx}px))`;
     return p;
   };
+  let wide = false;
 
   /** Rebuilds the three neighbouring pages for the current state, strip centred at 0. */
   function render(): void {
     const { state } = env.deck();
     const c = state.deck[state.at];
+    wide = wideCard(root.clientWidth, root.clientHeight);
     strip = h('div.feed-strip', {});
     cur = null;
+    const ring = ringNeighbours(state.at, state.deck.length);
     if (state.over || !c) {
       hasPrev = false;
       hasNext = false;
       strip.append(page(0, done()));
     } else {
-      hasPrev = state.at > 0;
-      hasNext = true;
-      if (hasPrev) strip.append(page(-1, card(state.deck[state.at - 1]!, state, state.at - 1)));
+      // v3: a ring – the last card's next is the first, the first card's previous the last.
+      hasPrev = ring !== null;
+      hasNext = ring !== null;
+      if (ring) strip.append(page(-1, card(state.deck[ring.prev]!, state, ring.prev)));
       const el = card(c, state, state.at);
       const go = h('div.feed-hint.go', {}, t('feedGo'));
       const less = h('div.feed-hint.less', {}, t('feedLess'));
       el.append(go, less);
-      cur = { el, go, less };
-      strip.append(page(0, el));
-      const n = state.deck[state.at + 1];
-      strip.append(page(1, n ? card(n, state, state.at + 1) : done()));
+      const dim = h('div.feed-dim', {});
+      const p = page(0, el);
+      p.append(dim);
+      cur = { el, page: p, dim, go, less };
+      if (ring) strip.append(page(1, card(state.deck[ring.next]!, state, ring.next)));
+      strip.append(p);
     }
     root.replaceChildren(strip);
+    fit();
   }
 
   // ---------- gestures (one pointer at a time)
@@ -292,7 +340,8 @@ export function mountFeed(host: HTMLElement, env: FeedViewEnv): () => void {
       const from = stripOffset(d.d, hasPrev, hasNext, ph);
       const hgt = root.clientHeight;
       const op = verticalRelease(d.d, v, hgt, hasPrev, hasNext, ph);
-      if (op) tween(from, op === 'next' ? -hgt : hgt, setStrip, () => act(op));
+      const pitch = pagePitch(hgt, ph);
+      if (op) tween(from, op === 'next' ? -pitch : pitch, setStrip, () => act(op));
       else tween(from, 0, setStrip);
       return;
     }
@@ -303,8 +352,16 @@ export function mountFeed(host: HTMLElement, env: FeedViewEnv): () => void {
   });
 
   render();
+  // A rotation or a resized phone (v10): switch between the narrow and the wide card, refit the text.
+  const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => {
+    if (busy || drag) return;
+    if (wideCard(root.clientWidth, root.clientHeight) !== wide) render();
+    else fit();
+  });
+  ro?.observe(root);
   return () => {
     if (raf) cancelAnimationFrame(raf);
+    ro?.disconnect();
     root.remove();
   };
 }

@@ -55,48 +55,73 @@ describe('feed rules (specs/feed.md)', () => {
     expect(orders.size).toBeGreaterThan(1);
   });
 
-  it('handles actions and ends the deck without endless scrolling', () => {
+  it('pages the deck as a ring; only less and accept remove a card (v3)', () => {
     const r = new FeedRules();
     let s = r.init(cfg([cand('a', 'board', 9000), cand('b', 'dice', 9000)]), 1);
-    expect(r.legalActions(s).map((a) => a.op)).toEqual(['next', 'like', 'less', 'accept']);
-    s = r.apply(s, { by: 'player', op: 'like' });
-    expect(r.legalActions(s).map((a) => a.op)).toEqual(['next', 'less', 'accept']);
-    expect(() => r.apply(s, { by: 'player', op: 'like' })).toThrow();
-    s = r.apply(s, { by: 'player', op: 'next' });
     expect(r.legalActions(s).map((a) => a.op)).toEqual(['next', 'prev', 'like', 'less', 'accept']);
+    s = r.apply(s, { by: 'player', op: 'like' });
+    expect(r.legalActions(s).map((a) => a.op)).toEqual(['next', 'prev', 'less', 'accept']);
+    expect(() => r.apply(s, { by: 'player', op: 'like' })).toThrow();
+    const first = s.deck[0]!.spot;
+    // Swiping past the last card wraps to the first; nothing disappears, the feed never ends.
+    s = r.apply(s, { by: 'player', op: 'next' });
+    s = r.apply(s, { by: 'player', op: 'next' });
+    expect(s.at).toBe(0);
+    expect(s.over).toBe(false);
+    expect(s.deck).toHaveLength(2);
+    // prev from the first card goes to the last.
+    s = r.apply(s, { by: 'player', op: 'prev' });
+    expect(s.at).toBe(1);
     s = r.apply(s, { by: 'player', op: 'less' });
+    expect(s.deck.map((c) => c.spot)).toEqual([first]);
+    expect(s.at).toBe(0);
+    expect(s.over).toBe(false);
+    expect(r.legalActions(s).map((a) => a.op)).toEqual(['less', 'accept']);
+    s = r.apply(s, { by: 'player', op: 'accept' });
+    expect(s.accepted).toBe(first);
+    expect(s.deck).toEqual([]);
     expect(s.over).toBe(true);
-    expect(() => r.apply(s, { by: 'player', op: 'prev' })).toThrow();
-    expect(s.accepted).toBe('');
     expect(r.legalActions(s)).toEqual([]);
     expect(r.result()).toBeNull();
   });
 
-  it('prev goes back without re-counting (v2), illegal on the first card', () => {
+  it('prev goes back without re-counting (v2)', () => {
     const r = new FeedRules();
     const s0 = r.init(cfg([cand('a', 'board', 9000), cand('b', 'dice', 9000), cand('c', 'flick', 9000)]), 2);
-    expect(r.legalActions(s0).map((a) => a.op)).not.toContain('prev');
-    expect(() => r.apply(s0, { by: 'player', op: 'prev' })).toThrow();
     let s = r.apply(s0, { by: 'player', op: 'like' });
-    const liked = s.deck[0]!.spot;
-    s = r.apply(s, { by: 'player', op: 'less' });
+    s = r.apply(s, { by: 'player', op: 'next' });
     const prefs = { ...s.prefs };
     s = r.apply(s, { by: 'player', op: 'prev' });
     expect(s.at).toBe(0);
     expect(s.prefs).toEqual(prefs);
-    expect(s.liked).toEqual([liked]);
-    expect(r.legalActions(s).map((a) => a.op)).toEqual(['next', 'less', 'accept']);
+    expect(s.liked).toEqual([s0.deck[0]!.spot]);
+    expect(r.legalActions(s).map((a) => a.op)).toEqual(['next', 'prev', 'less', 'accept']);
     s = r.apply(s, { by: 'player', op: 'next' });
     expect(s.at).toBe(1);
     expect(s.prefs).toEqual(prefs);
     expect(s.over).toBe(false);
   });
 
-  it('a one-card deck never allows prev', () => {
+  it('accept removes the card and keeps the rest of the deck', () => {
+    const r = new FeedRules();
+    let s = r.init(cfg([cand('a', 'board', 9000), cand('b', 'dice', 9000), cand('c', 'flick', 9000)]), 2);
+    s = r.apply(s, { by: 'player', op: 'prev' });
+    const last = s.deck[2]!.spot;
+    s = r.apply(s, { by: 'player', op: 'accept' });
+    expect(s.accepted).toBe(last);
+    expect(s.deck.map((c) => c.spot)).not.toContain(last);
+    expect(s.deck).toHaveLength(2);
+    expect(s.at).toBe(0);
+    expect(s.over).toBe(false);
+  });
+
+  it('a one-card deck does not page', () => {
     const r = new FeedRules();
     const s = r.init(cfg([cand('a', 'board', 9000)]), 1);
-    expect(r.legalActions(s).map((a) => a.op)).toEqual(['next', 'like', 'less', 'accept']);
-    expect(r.apply(s, { by: 'player', op: 'next' }).over).toBe(true);
+    expect(r.legalActions(s).map((a) => a.op)).toEqual(['like', 'less', 'accept']);
+    expect(() => r.apply(s, { by: 'player', op: 'next' })).toThrow();
+    expect(() => r.apply(s, { by: 'player', op: 'prev' })).toThrow();
+    expect(r.apply(s, { by: 'player', op: 'less' }).over).toBe(true);
   });
 
   it('an empty city gives an empty, finished deck', () => {
