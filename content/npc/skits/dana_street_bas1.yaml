@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana walking fast along the docks of Puerto Madero between two meetings, a strong wind from the river, by the Puente de la Mujer.
+id: dana_street_bas1
+character: dana
+context: street
+city: buenosaires
+beats:
+  - npc:
+      en: "Walk with me, I have eleven minutes. The wind from the river is ruining my hair and I'm pretending it's on purpose."
+      cs: "Pojď se mnou, mám jedenáct minut. Vítr od řeky mi ničí vlasy a já dělám, že je to schválně."
+    replies:
+      flirt:
+        en: "It looks great on purpose."
+        cs: "Schválně to vypadá skvěle."
+      joke:
+        en: "Very windswept executive."
+        cs: "Hodně rozevlátá manažerka."
+      dry:
+        en: "Eleven minutes. Let's go."
+        cs: "Jedenáct minut. Jdeme."
+    reactions:
+      flirt:
+        en: "On purpose. Good. That's the story we tell."
+        cs: "Schválně. Dobře. Tohle budeme vyprávět."
+      joke:
+        en: "Windswept executive. Put it on my business card."
+        cs: "Rozevlátá manažerka. Dej mi to na vizitku."
+      dry:
+        en: "Good. Keep pace. Nobody strolls in Puerto Madero on a weekday."
+        cs: "Dobře. Drž tempo. V Puerto Maderu se ve všední den nikdo neloudá."
+  - npc:
+      en: "That bridge. The white one with the needle. It swings open for boats. I've watched it from my window for a year and never once seen it move."
+      cs: "Ten most. Ten bílý s jehlou. Otáčí se, aby propustil lodě. Rok se na něj dívám z okna a ještě jsem neviděla, že by se pohnul."
+    replies:
+      flirt:
+        en: "Maybe it waits for you to look away."
+        cs: "Možná čeká, až se podíváš jinam."
+      joke:
+        en: "It's shy. Like a lot of bridges."
+        cs: "Je stydlivý. Jako spousta mostů."
+      dry:
+        en: "It's the Puente de la Mujer."
+        cs: "To je Puente de la Mujer."
+    reactions:
+      flirt:
+        en: "Then it will wait forever. I don't look away."
+        cs: "Tak počká navždy. Já se jinam nedívám."
+      joke:
+        en: "Shy bridges. That's the analysis I needed today."
+        cs: "Stydlivé mosty. Přesně tuhle analýzu jsem dneska potřebovala."
+      dry:
+        en: "The Woman's Bridge. And she does nothing on schedule. Respect."
+        cs: "Most ženy. A nic nedělá podle plánu. Respekt."
+  - npc:
+      en: "The old cranes on the quay are red. I like them. They don't move either. Everything here is retired and well dressed."
+      cs: "Staré jeřáby na nábřeží jsou červené. Mám je ráda. Taky se nehýbou. Všechno tady je v důchodu a dobře oblečené."
+    replies:
+      flirt:
+        en: "You're well dressed too. Not retired."
+        cs: "Ty jsi taky dobře oblečená. Ne v důchodu."
+      joke:
+        en: "Your dream retirement, then."
+        cs: "Tvůj vysněný důchod, tedy."
+      dry:
+        en: "Old warehouses, new offices."
+        cs: "Staré sklady, nové kanceláře."
+    reactions:
+      flirt:
+        en: "Not retired. Not for twenty more years. Thank you, though."
+        cs: "Ne v důchodu. Ještě dvacet let ne. Ale díky."
+      joke:
+        en: "Standing still, painted red, by the water? Yes. Exactly that."
+        cs: "Stát na místě, natřená načerveno, u vody? Ano. Přesně tohle."
+      dry:
+        en: "Brick outside, glass inside. Like most managers."
+        cs: "Zvenku cihly, uvnitř sklo. Jako většina manažerů."
+  - npc:
+      en: "Lunch was a coffee standing up. Tonight, though, a steak at the parrilla on the dock. Late. Very late. That's the plan keeping me alive."
+      cs: "Oběd bylo kafe ve stoje. Dnes večer ale steak v parrille na doku. Pozdě. Hodně pozdě. Tenhle plán mě drží naživu."
+    replies:
+      flirt:
+        en: "Need company for that steak?"
+        cs: "Nechceš k tomu steaku společnost?"
+      joke:
+        en: "Steak as a survival strategy."
+        cs: "Steak jako strategie přežití."
+      dry:
+        en: "What time is very late?"
+        cs: "Kolik je hodně pozdě?"
+    reactions:
+      flirt:
+        en: "Company that is on time. Ten thirty. Maybe."
+        cs: "Společnost, která dorazí včas. V deset třicet. Možná."
+      joke:
+        en: "The only strategy that has never failed me."
+        cs: "Jediná strategie, která mě nikdy nezklamala."
+      dry:
+        en: "Ten thirty. Early for this city, honestly."
+        cs: "Deset třicet. Na tohle město upřímně brzy."
+  - npc:
+      en: "This is my building. Two minutes early. Thank you for walking. And for not talking about work."
+      cs: "Tady je moje budova. Dvě minuty předem. Díky za doprovod. A za to, že jsme nemluvili o práci."
+    replies:
+      flirt:
+        en: "Anytime. Good luck in there."
+        cs: "Kdykoli. Hodně štěstí tam uvnitř."
+      joke:
+        en: "Fix your hair. Or don't. It's on purpose."
+        cs: "Uprav si vlasy. Nebo ne. Je to schválně."
+      dry:
+        en: "See you around the docks."
+        cs: "Uvidíme se u doků."
+    reactions:
+      flirt:
+        en: "Thanks. If the bridge moves, text me."
+        cs: "Díky. Kdyby se ten most pohnul, napiš mi."
+      joke:
+        en: "On purpose. Exactly. Bye!"
+        cs: "Schválně. Přesně tak. Ahoj!"
+      dry:
+        en: "Around the docks. Walking fast. Bye."
+        cs: "U doků. Rychlou chůzí. Ahoj."

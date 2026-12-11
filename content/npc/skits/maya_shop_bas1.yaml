@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya at the counter of an ice cream shop in Recoleta on a cool winter evening, unable to choose between dulce de leche flavours.
+id: maya_shop_bas1
+character: maya
+context: shop
+city: buenosaires
+beats:
+  - npc:
+      en: "Help. They have five kinds of dulce de leche. Plain, with chocolate, with brownie, granizado, 'super'. What is super?"
+      cs: "Pomoc. Mají pět druhů dulce de leche. Obyčejné, s čokoládou, s brownie, granizado, „super“. Co je super?"
+    replies:
+      flirt:
+        en: "You're super. Get that."
+        cs: "Super jsi ty. Vezmi si to."
+      joke:
+        en: "Super is the one with a cape."
+        cs: "Super je ta s pláštěnkou."
+      dry:
+        en: "Super has extra caramel, I think."
+        cs: "Super má navíc karamel, myslím."
+    reactions:
+      flirt:
+        en: "Okay, smooth. Very smooth. Like the ice cream."
+        cs: "Dobře, hladce řečeno. Velmi hladce. Jako ta zmrzlina."
+      joke:
+        en: "Dulce de leche with a cape. I'd follow that account."
+        cs: "Dulce de leche s pláštěnkou. Takový účet bych sledovala."
+      dry:
+        en: "Extra caramel. In winter. Respect for this city."
+        cs: "Navíc karamel. V zimě. Respekt pro tohle město."
+  - npc:
+      en: "It's eleven degrees and the place is full. People here eat ice cream like it's soup. I love them."
+      cs: "Je jedenáct stupňů a je tu plno. Lidi tady jedí zmrzlinu jako polévku. Zbožňuju je."
+    replies:
+      flirt:
+        en: "Warm hands, cold ice cream. Perfect."
+        cs: "Teplé ruce, studená zmrzlina. Dokonalé."
+      joke:
+        en: "Ice cream soup. Next trend."
+        cs: "Zmrzlinová polévka. Další trend."
+      dry:
+        en: "They deliver it too, right?"
+        cs: "Rozvážejí ji taky, ne?"
+    reactions:
+      flirt:
+        en: "Whose warm hands? Careful."
+        cs: "Čí teplé ruce? Opatrně."
+      joke:
+        en: "Don't joke. Someone will post it by midnight."
+        cs: "Nežertuj. Do půlnoci to někdo pošle ven."
+      dry:
+        en: "By the kilo. On a motorbike. At midnight. This city is my dream."
+        cs: "Na kila. Na motorce. O půlnoci. Tohle město je můj sen."
+  - npc:
+      en: "I'm going to film the scoop. The guy does this spatula swirl, like a little sculpture. Hold the cone? Just for a second."
+      cs: "Natočím ten kopeček. Ten pán dělá takový vír špachtlí, jako malou sochu. Podržíš kornout? Jen na vteřinu."
+    replies:
+      flirt:
+        en: "For you, as long as needed."
+        cs: "Pro tebe, jak dlouho bude potřeba."
+      joke:
+        en: "I'll try not to eat it."
+        cs: "Zkusím ho nesníst."
+      dry:
+        en: "Sure. Go."
+        cs: "Jasně. Natáčej."
+    reactions:
+      flirt:
+        en: "Careful, that's a long time for ice cream."
+        cs: "Opatrně, to je na zmrzlinu dlouhá doba."
+      joke:
+        en: "Try hard. I'll be counting the scoops."
+        cs: "Snaž se. Budu počítat kopečky."
+      dry:
+        en: "Steady. Lower. Perfect. You're a natural cone holder."
+        cs: "Klidně. Níž. Dokonalé. Rozený držák kornoutů."
+  - npc:
+      en: "Got it. Swirl, crunch, dulce de leche shine. And your hand in the frame. Very artistic. Very anonymous."
+      cs: "Mám to. Vír, křupnutí, lesk dulce de leche. A tvoje ruka v záběru. Velmi umělecké. Velmi anonymní."
+    replies:
+      flirt:
+        en: "Tag the hand."
+        cs: "Označ tu ruku."
+      joke:
+        en: "My hand has a career now."
+        cs: "Moje ruka teď má kariéru."
+      dry:
+        en: "Looks good. Can I eat now?"
+        cs: "Vypadá to dobře. Můžu jíst?"
+    reactions:
+      flirt:
+        en: "The hand gets a tag. The face has to earn it."
+        cs: "Ruka dostane označení. Obličej si to musí zasloužit."
+      joke:
+        en: "A hand model. Recoleta's finest."
+        cs: "Model rukou. To nejlepší z Recolety."
+      dry:
+        en: "Eat. It's melting. Even in winter it's melting."
+        cs: "Jez. Taje. I v zimě taje."
+  - npc:
+      en: "Okay. I'm walking to the cemetery wall for the night shot. Old lamps, cold air, ice cream. Thanks, cone holder."
+      cs: "Dobře. Jdu ke zdi hřbitova na noční záběr. Staré lampy, studený vzduch, zmrzlina. Díky, držáku kornoutů."
+    replies:
+      flirt:
+        en: "Anytime. Call me for the next cone."
+        cs: "Kdykoli. Zavolej mi na další kornout."
+      joke:
+        en: "Spooky ice cream content. Nice."
+        cs: "Strašidelný zmrzlinový obsah. Hezké."
+      dry:
+        en: "Have fun. Bye."
+        cs: "Užij si to. Ahoj."
+    reactions:
+      flirt:
+        en: "Next cone, maybe your face is in the frame."
+        cs: "U dalšího kornoutu bude v záběru možná i tvůj obličej."
+      joke:
+        en: "Cosy spooky. That's the vibe. Ciao!"
+        cs: "Útulně strašidelné. Takový je vibe. Čau!"
+      dry:
+        en: "Bye! Try the super. You need a cape."
+        cs: "Ahoj! Ochutnej to super. Potřebuješ pláštěnku."

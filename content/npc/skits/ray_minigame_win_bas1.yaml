@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray right after the player beat him at draughts on the stone tables of Plaza Dorrego in San Telmo, with a thermos of mate next to the board.
+id: ray_minigame_win_bas1
+character: ray
+context: minigame_win
+city: buenosaires
+beats:
+  - npc:
+      en: "You took my last king. In San Telmo. On my table. The old men are laughing at me. Listen."
+      cs: "Přišel jsem o poslední dámu. V San Telmu. U mého stolu. Staří pánové se mi smějou. Poslouchej."
+    replies:
+      flirt:
+        en: "Your table looks good on you."
+        cs: "Ten stůl ti sluší."
+      joke:
+        en: "Let them laugh. I'll sign autographs."
+        cs: "Ať se smějou. Budu rozdávat podpisy."
+      dry:
+        en: "Good game. Close at the end."
+        cs: "Dobrá hra. Na konci těsně."
+    reactions:
+      flirt:
+        en: "Flattery won't give me my king back."
+        cs: "Lichotky mi dámu nevrátí."
+      joke:
+        en: "Ha! Sign one for me too. I'll frame it next to my licence."
+        cs: "Cha! Podepiš jeden i mně. Dám si ho do rámečku k licenci."
+      dry:
+        en: "Close. Yes. Like a taxi to a red light."
+        cs: "Těsně. Ano. Jako taxík k červené."
+  - npc:
+      en: "Thirty years I play here on Sundays. Draughts is like driving. You never go straight. You wait for a gap."
+      cs: "Třicet let tady hraju v neděli. Dáma je jako řízení. Nikdy nejedeš rovně. Čekáš na mezeru."
+    replies:
+      flirt:
+        en: "You'd make a good teacher."
+        cs: "Byl bys dobrý učitel."
+      joke:
+        en: "I just honked and went."
+        cs: "Já prostě zatroubím a jedu."
+      dry:
+        en: "Wait for the gap. I'll remember."
+        cs: "Čekat na mezeru. Zapamatuju si to."
+    reactions:
+      flirt:
+        en: "I'd be a bad teacher. I'd let you win. Apparently."
+        cs: "Byl bych špatný učitel. Nechal bych tě vyhrát. Zřejmě."
+      joke:
+        en: "Ha! That's how half this city drives."
+        cs: "Cha! Tak jezdí polovina tohohle města."
+      dry:
+        en: "Remember it. In traffic and in life. Gaps come."
+        cs: "Pamatuj si to. V dopravě i v životě. Mezery přijdou."
+  - npc:
+      en: "Mate? Here. It's bitter. Bitter is good after losing. You sip, you pass it back, you don't say thank you until you're done."
+      cs: "Maté? Tady. Je hořké. Hořké je dobré po prohře. Usrkneš, vrátíš, a díky neříkáš, dokud nemáš dost."
+    replies:
+      flirt:
+        en: "Sharing with you is nice."
+        cs: "Dělit se s tebou je hezké."
+      joke:
+        en: "I'll never say thank you, then."
+        cs: "Tak to nikdy neřeknu díky."
+      dry:
+        en: "Bitter. Strong. Good."
+        cs: "Hořké. Silné. Dobré."
+    reactions:
+      flirt:
+        en: "It's a gourd, not a date. Pass it back."
+        cs: "Je to tykev, ne rande. Vrať ji."
+      joke:
+        en: "Ha! Then you're stuck with me all afternoon."
+        cs: "Cha! Tak tu se mnou trčíš celé odpoledne."
+      dry:
+        en: "Good. You're learning faster than at draughts. Ha!"
+        cs: "Dobře. Učíš se rychleji než dámu. Cha!"
+  - npc:
+      en: "The tango couple is dancing again. Same couple, same song, every Sunday. Like me losing. Except I don't get coins."
+      cs: "Ten tango pár zase tančí. Stejný pár, stejná písnička, každou neděli. Jako já prohrávám. Jen já mince nedostávám."
+    replies:
+      flirt:
+        en: "I'd give you a coin."
+        cs: "Já ti minci dám."
+      joke:
+        en: "Dance with me, Ray. We'll get coins."
+        cs: "Zatancuj si se mnou, Rayi. Dostaneme mince."
+      dry:
+        en: "They're very good."
+        cs: "Jsou moc dobří."
+    reactions:
+      flirt:
+        en: "Keep it. Buy a book on draughts. For me. Ha!"
+        cs: "Nech si ji. Kup si knížku o dámě. Pro mě. Cha!"
+      joke:
+        en: "With my knees? They'd pay us to stop. Ha!"
+        cs: "S mými koleny? Zaplatili by nám, ať přestaneme. Cha!"
+      dry:
+        en: "Very good. And very patient. Like a good taxi driver."
+        cs: "Moc dobří. A moc trpěliví. Jako dobrý taxikář."
+  - npc:
+      en: "Right. I have a shift at four. Revenge next Sunday. Same table. Bring your own mate."
+      cs: "Tak. Ve čtyři mám šichtu. Odveta příští neděli. Stejný stůl. Přines si vlastní maté."
+    replies:
+      flirt:
+        en: "I'll bring it for both of us."
+        cs: "Přinesu ho pro nás oba."
+      joke:
+        en: "I'll bring a sweeter one. For your mood."
+        cs: "Přinesu sladší. Kvůli tvé náladě."
+      dry:
+        en: "Next Sunday. Deal."
+        cs: "Příští neděli. Platí."
+    reactions:
+      flirt:
+        en: "For both. Fine. No flirting with the board, though."
+        cs: "Pro oba. Dobře. Ale s deskou neflirtuj."
+      joke:
+        en: "Sweet mate? You'll be thrown out of the square. Ha! Bye!"
+        cs: "Sladké maté? Z náměstí tě vyhodí. Cha! Měj se!"
+      dry:
+        en: "Deal. And I'll be waiting for the gap."
+        cs: "Platí. A já budu čekat na mezeru."

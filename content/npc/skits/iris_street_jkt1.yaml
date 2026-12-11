@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris walking from Cikini station toward the library at Taman Ismail Marzuki, reading while she walks and eating a pastel pastry, the air heavy before the afternoon rain.
+id: iris_street_jkt1
+character: iris
+context: street
+city: jakarta
+beats:
+  - npc:
+      en: "Oh, sorry, I wasn't looking. I'm reading and walking. In Jakarta that's a sport. With motorbikes as referees."
+      cs: "Promiň, nedívala jsem se. Čtu a chodím. V Jakartě je to sport. S motorkami jako rozhodčími."
+    replies:
+      flirt:
+        en: "I'd watch that sport. Especially the reader."
+        cs: "Na ten sport se dá koukat. Hlavně na čtenářku."
+      joke:
+        en: "Who's winning? You or the motorbikes?"
+        cs: "Kdo vede? Ty, nebo motorky?"
+      dry:
+        en: "No problem. Careful at the crossing."
+        cs: "V pohodě. Pozor na přechodu."
+    reactions:
+      flirt:
+        en: "Watching is free. Commentary is extra."
+        cs: "Dívat se je zdarma. Komentář se platí zvlášť."
+      joke:
+        en: "The motorbikes. Always. I just survive with dignity."
+        cs: "Motorky. Vždycky. Já jen důstojně přežívám."
+      dry:
+        en: "I know. I stop at every corner. Then I read the next page."
+        cs: "Já vím. Na každém rohu stojím. Pak čtu další stránku."
+  - npc:
+      en: "I'm going to the library at Taman Ismail Marzuki. It has a whole archive of Indonesian writers. Letters, manuscripts, coffee stains."
+      cs: "Jdu do knihovny v Taman Ismail Marzuki. Má celý archiv indonéských spisovatelů. Dopisy, rukopisy, skvrny od kávy."
+    replies:
+      flirt:
+        en: "Coffee stains from famous writers. Very romantic."
+        cs: "Skvrny od kávy slavných spisovatelů. Hodně romantické."
+      joke:
+        en: "My letters only have stains. No manuscripts."
+        cs: "Moje dopisy mají jen skvrny. Žádné rukopisy."
+      dry:
+        en: "Is it open to everyone?"
+        cs: "Je to otevřené pro všechny?"
+    reactions:
+      flirt:
+        en: "It is. A stain is proof someone was really there."
+        cs: "Je. Skvrna je důkaz, že tam někdo opravdu byl."
+      joke:
+        en: "That's the first draft. Keep going."
+        cs: "To je první verze. Pokračuj."
+      dry:
+        en: "Yes. And it's air-conditioned. That's half the attraction."
+        cs: "Ano. A je tam klimatizace. To je polovina lákadla."
+  - npc:
+      en: "This is a pastel. Fried pastry, vegetables and egg inside, and a little green chilli on the side. I bite the chilli last. For courage."
+      cs: "Tohle je pastel. Smažená taštička, uvnitř zelenina a vejce, k tomu malá zelená chilli. Chilli kousnu nakonec. Pro odvahu."
+    replies:
+      flirt:
+        en: "You don't need chilli for courage."
+        cs: "Ty na odvahu chilli nepotřebuješ."
+      joke:
+        en: "Courage for what? The library?"
+        cs: "Odvahu na co? Na knihovnu?"
+      dry:
+        en: "Looks good. Where is it from?"
+        cs: "Vypadá dobře. Odkud je?"
+    reactions:
+      flirt:
+        en: "Says someone who hasn't seen me try to cross Cikini Raya."
+        cs: "Říká někdo, kdo mě neviděl přecházet Cikini Raya."
+      joke:
+        en: "The quiet room. Everyone stares if you turn a page loudly."
+        cs: "Na tichou studovnu. Všichni zírají, když hlasitě otočíš stránku."
+      dry:
+        en: "A cart by the station. Two thousand rupiah more than last year. Inflation is real."
+        cs: "Vozík u nádraží. O dva tisíce rupií dráž než loni. Inflace je skutečná."
+  - npc:
+      en: "The sky is going grey. In about twenty minutes it will pour. I always carry the book in a plastic bag for that."
+      cs: "Obloha šedne. Asi za dvacet minut se spustí liják. Knížku proto nosím vždycky v igelitce."
+    replies:
+      flirt:
+        en: "And who protects you?"
+        cs: "A kdo ochrání tebe?"
+      joke:
+        en: "The book is better protected than I am."
+        cs: "Ta knížka je chráněná líp než já."
+      dry:
+        en: "Smart. Paper and rain don't mix."
+        cs: "Chytré. Papír a déšť nejdou dohromady."
+    reactions:
+      flirt:
+        en: "The library roof. If I walk fast. Which I don't."
+        cs: "Střecha knihovny. Když půjdu rychle. Což nejdu."
+      joke:
+        en: "Correct. It's a first edition. I'm a second."
+        cs: "Správně. Ona je první vydání. Já jsem druhé."
+      dry:
+        en: "Never. I learned that with a very expensive book."
+        cs: "Nikdy. To jsem se naučila na hodně drahé knížce."
+  - npc:
+      en: "Here's the gate. I'll make it before the rain. If you're ever bored, come find me in the archive. I'll be the one with the chilli."
+      cs: "Tady je brána. Stihnu to před deštěm. Kdyby přišla nuda, najdi mě v archivu. Budu ta s chilli."
+    replies:
+      flirt:
+        en: "I'm never bored when you're reading nearby."
+        cs: "Když poblíž čteš, nikdy se nenudím."
+      joke:
+        en: "I'll follow the smell of fried pastry."
+        cs: "Půjdu po vůni smažené taštičky."
+      dry:
+        en: "Thanks. Enjoy the library."
+        cs: "Díky. Užij si knihovnu."
+    reactions:
+      flirt:
+        en: "That's a good line. I'll steal it for a margin. Bye."
+        cs: "To je dobrá věta. Ukradnu si ji na okraj. Ahoj."
+      joke:
+        en: "Not in the archive. Nobody eats in the archive. Bye."
+        cs: "V archivu ne. V archivu nikdo nejí. Ahoj."
+      dry:
+        en: "I will. Stay dry. Bye."
+        cs: "Užiju. Ať nezmokneš. Ahoj."

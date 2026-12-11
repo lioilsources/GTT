@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya on the top level of the Tabiat Bridge at golden hour, the Alborz turning pink behind her, trying to get the perfect shot before the lights come on.
+id: maya_street_teh1
+character: maya
+context: street
+city: tehran
+beats:
+  - npc:
+      en: "Hi! Don't move. You're in my shot. Actually, stay. The bridge looks better with a stranger on it."
+      cs: "Ahoj! Nehýbej se. Stojíš mi v záběru. Vlastně zůstaň. Most vypadá líp, když na něm někdo stojí."
+    replies:
+      flirt:
+        en: "I'll stay as long as you need me."
+        cs: "Zůstanu, jak dlouho bude potřeba."
+      joke:
+        en: "Do I get paid in ice cream?"
+        cs: "Platíš ve zmrzlině?"
+      dry:
+        en: "Sorry. I'll step aside."
+        cs: "Promiň. Uhnu."
+    reactions:
+      flirt:
+        en: "Careful. That's how people end up in my stories for a week."
+        cs: "Pozor. Takhle lidi skončí v mých storíčkách na celý týden."
+      joke:
+        en: "Half a cone. Saffron. Final offer."
+        cs: "Půl kornoutu. Šafránový. Poslední nabídka."
+      dry:
+        en: "No, no, stay! Look at the mountains. Like you're thinking deep thoughts."
+        cs: "Ne, ne, zůstaň! Koukej na hory. Jako že přemýšlíš o něčem hlubokém."
+  - npc:
+      en: "In ten minutes the Alborz turns pink. Five minutes later, the bridge lights up. I need both in one shot. Nobody has ever done it. Well, everybody has."
+      cs: "Za deset minut Alborz zrůžoví. O pět minut později se rozsvítí most. Potřebuju obojí v jednom záběru. Nikdo to ještě nedokázal. No, vlastně všichni."
+    replies:
+      flirt:
+        en: "Then you'll do it better than all of them."
+        cs: "Tak to uděláš líp než všichni."
+      joke:
+        en: "Pink mountains. Very on brand."
+        cs: "Růžové hory. Velmi v tvém stylu."
+      dry:
+        en: "Fifteen minutes. That's a narrow window."
+        cs: "Patnáct minut. To je úzké okno."
+    reactions:
+      flirt:
+        en: "Smooth. The light is golden, so I'll allow it."
+        cs: "Uhlazené. Je zlaté světlo, tak to projde."
+      joke:
+        en: "I am the brand. The mountains are just a guest."
+        cs: "Ten styl jsem já. Hory jsou jen host."
+      dry:
+        en: "The window is my whole career. Fifteen minutes at a time."
+        cs: "To okno je celá moje kariéra. Po patnácti minutách."
+  - npc:
+      en: "This bridge has three levels. Everyone takes photos from the middle. I go to the top. Different angle, same view. And a bench."
+      cs: "Tenhle most má tři patra. Všichni fotí z prostředního. Já jdu nahoru. Jiný úhel, stejný výhled. A lavička."
+    replies:
+      flirt:
+        en: "I'd follow you up any stairs."
+        cs: "Za tebou po jakýchkoli schodech."
+      joke:
+        en: "Strategy. I respect it."
+        cs: "Strategie. Respekt."
+      dry:
+        en: "The view from up here is better anyway."
+        cs: "Odsud je ten výhled stejně lepší."
+    reactions:
+      flirt:
+        en: "Any stairs? Then come hiking on Friday. Two hours up."
+        cs: "Jakýchkoli? Tak pojď v pátek na túru. Dvě hodiny nahoru."
+      joke:
+        en: "Years of influencer training. And comfortable shoes."
+        cs: "Roky influencerského tréninku. A pohodlné boty."
+      dry:
+        en: "Exactly. And nobody's elbow in my lens."
+        cs: "Přesně. A nikdo mi tu necpe loket do objektivu."
+  - npc:
+      en: "Okay, two minutes to go. Quick question. Pink mountains or lit bridge, if I can only have one? I need a second opinion."
+      cs: "Dobře, ještě dvě minuty. Rychlá otázka. Růžové hory, nebo rozsvícený most, když můžu mít jen jedno? Potřebuju druhý názor."
+    replies:
+      flirt:
+        en: "Whichever one you're standing in front of."
+        cs: "To, před kterým stojíš ty."
+      joke:
+        en: "Ice cream. Always ice cream."
+        cs: "Zmrzlina. Vždycky zmrzlina."
+      dry:
+        en: "The mountains. The bridge lights up every night."
+        cs: "Hory. Most se rozsvěcí každý večer."
+    reactions:
+      flirt:
+        en: "Smooth. Very smooth. I'm putting that in a caption."
+        cs: "Uhlazené. Hodně uhlazené. Dám to do popisku."
+      joke:
+        en: "Ice cream doesn't light up. That's its only weakness."
+        cs: "Zmrzlina nesvítí. To je její jediná slabina."
+      dry:
+        en: "Practical. Okay. Mountains it is. Thank you, consultant."
+        cs: "Prakticky. Dobře. Tak hory. Díky za radu."
+  - npc:
+      en: "There! Pink! And... the lights! Both! Look, not at me, at the mountains! ... Okay. That was the one. Perfect."
+      cs: "Teď! Růžová! A... světla! Obojí! Koukej, ne na mě, na hory! ... Dobře. Tohle bylo ono. Dokonalé."
+    replies:
+      flirt:
+        en: "I wasn't looking at the mountains. Sorry."
+        cs: "Na hory ne. Promiň."
+      joke:
+        en: "Will you film it again tomorrow?"
+        cs: "Zítra to natočíš znovu?"
+      dry:
+        en: "Congratulations. It looked great."
+        cs: "Gratuluju. Vypadalo to skvěle."
+    reactions:
+      flirt:
+        en: "Then you missed the show. Lucky there's another one tomorrow."
+        cs: "Tak ti uteklo představení. Ještě že zítra je další."
+      joke:
+        en: "Obviously. Perfect is just a warm-up. See you!"
+        cs: "Samozřejmě. Dokonalost je jen rozcvička. Měj se!"
+      dry:
+        en: "It did. You're in it, by the way. Bye!"
+        cs: "Vypadalo. Mimochodem, jsi v tom taky. Ahoj!"

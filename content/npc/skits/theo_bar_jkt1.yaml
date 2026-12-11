@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo at the bar on Cikini Raya after his shift, talking Indonesian coffee regions with the bartender and ordering an iced ginger soda. Nobody drives after drinking.
+id: theo_bar_jkt1
+character: theo
+context: bar
+city: jakarta
+beats:
+  - npc:
+      en: "Hi. I'm off duty. Officially. But I've been reading the bar's coffee menu for ten minutes. They have Gayo beans. From Aceh. Here. In a bar."
+      cs: "Ahoj. Mám padla. Oficiálně. Ale už deset minut čtu kávový lístek baru. Mají zrna Gayo. Z Acehu. Tady. V baru."
+    replies:
+      flirt:
+        en: "You light up when you talk about coffee."
+        cs: "Když mluvíš o kávě, rozzáříš se."
+      joke:
+        en: "Off duty. Sure. Your eyes are still on shift."
+        cs: "Padla. Jasně. Tvoje oči mají pořád směnu."
+      dry:
+        en: "Are they good beans?"
+        cs: "Jsou to dobrá zrna?"
+    reactions:
+      flirt:
+        en: "It's the beans. Also the lighting here. Mostly the beans."
+        cs: "To dělají zrna. A taky světlo tady. Hlavně zrna."
+      joke:
+        en: "My eyes are always on shift. They don't have a union."
+        cs: "Moje oči mají směnu pořád. Nemají odbory."
+      dry:
+        en: "Excellent. Chocolate, spice, a bit of forest. Wasted in a bar."
+        cs: "Výborná. Čokoláda, koření, trochu lesa. V baru promrhaná."
+  - npc:
+      en: "Indonesia has too many good coffees. Gayo, Toraja, Kintamani, Flores. I've tasted forty kinds. I want to taste four hundred."
+      cs: "Indonésie má příliš mnoho dobrých káv. Gayo, Toraja, Kintamani, Flores. Ochutnal jsem čtyřicet druhů. Chci ochutnat čtyři sta."
+    replies:
+      flirt:
+        en: "I'd help you with the next three hundred and sixty."
+        cs: "S dalšími třemi sty šedesáti ti pomůžu."
+      joke:
+        en: "That's a lot of sleepless nights."
+        cs: "To je hodně bezesných nocí."
+      dry:
+        en: "Which one is your favourite?"
+        cs: "Která je tvoje nejoblíbenější?"
+    reactions:
+      flirt:
+        en: "Careful. That's a lot of dates. I mean tastings."
+        cs: "Opatrně. To je hodně rande. Teda ochutnávek."
+      joke:
+        en: "Sleep is for people who drink tea."
+        cs: "Spánek je pro ty, co pijou čaj."
+      dry:
+        en: "Toraja. Earthy, low acid, smells like rain on a mountain."
+        cs: "Toraja. Zemitá, málo kyselá, voní jako déšť na hoře."
+  - npc:
+      en: "But tonight: ginger soda, lots of ice. No coffee after nine. I have a strict rule. I broke it twice this week."
+      cs: "Ale dnes večer: zázvorová limonáda, hodně ledu. Po deváté žádná káva. Mám přísné pravidlo. Tento týden jsem ho porušil dvakrát."
+    replies:
+      flirt:
+        en: "Rules are more fun with someone to break them with."
+        cs: "Pravidla jsou zábavnější, když je s kým je porušit."
+      joke:
+        en: "Twice is basically a tradition."
+        cs: "Dvakrát je v podstatě tradice."
+      dry:
+        en: "Ginger soda is a good choice."
+        cs: "Zázvorová limonáda je dobrá volba."
+    reactions:
+      flirt:
+        en: "Break one with me, then. A small one. Like this soda."
+        cs: "Tak jedno porušme spolu. Malé. Jako tahle limonáda."
+      joke:
+        en: "Then I'm a very traditional man."
+        cs: "Pak jsem hodně tradiční chlap."
+      dry:
+        en: "Good. Ginger is coffee for people who want to sleep."
+        cs: "Dobrá. Zázvor je káva pro ty, co chtějí spát."
+  - npc:
+      en: "Listen. The rain started. On this street it sounds like someone grinding beans on the roof. Coarse grind. French press."
+      cs: "Poslouchej. Začalo pršet. V téhle ulici to zní, jako by někdo na střeše mlel zrna. Hrubé mletí. French press."
+    replies:
+      flirt:
+        en: "Only you could make rain sound like coffee."
+        cs: "Jen ty dokážeš, aby déšť zněl jako káva."
+      joke:
+        en: "You need a holiday. Without coffee."
+        cs: "Potřebuješ dovolenou. Bez kávy."
+      dry:
+        en: "It's raining hard. I'll wait it out."
+        cs: "Hodně prší. Počkám, až to přejde."
+    reactions:
+      flirt:
+        en: "It's a gift. Or a problem. My friends say problem."
+        cs: "Je to dar. Nebo problém. Kamarádi říkají problém."
+      joke:
+        en: "A holiday without coffee is just tiredness in a new place."
+        cs: "Dovolená bez kávy je jen únava na novém místě."
+      dry:
+        en: "Same. In Jakarta, waiting out the rain is a social activity."
+        cs: "Já taky. V Jakartě je čekání, až přejde déšť, společenská aktivita."
+  - npc:
+      en: "It's easing. I'll walk to the train, no driving after a bar, even with ginger. Come by the café sometime. I'll make you the Toraja."
+      cs: "Polevuje to. Půjdu pěšky na vlak, po baru se neřídí, ani po zázvoru. Zastav se někdy v kavárně. Udělám ti tu Torajinu."
+    replies:
+      flirt:
+        en: "I'll come tomorrow. Before nine."
+        cs: "Přijdu zítra. Před devátou."
+      joke:
+        en: "I'll come after nine. To test your rule."
+        cs: "Přijdu po deváté. Vyzkoušet tvoje pravidlo."
+      dry:
+        en: "Sounds good. Have a good night."
+        cs: "Zní to dobře. Dobrou noc."
+    reactions:
+      flirt:
+        en: "Before nine. Good. I'll even smile. Bye."
+        cs: "Před devátou. Dobře. Dokonce se usměju. Ahoj."
+      joke:
+        en: "It will fail. It always fails. Bye."
+        cs: "Selže. Vždycky selže. Ahoj."
+      dry:
+        en: "You too. Mind the puddles. Bye."
+        cs: "Tobě taky. Pozor na louže. Ahoj."

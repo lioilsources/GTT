@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana at the counter of the Sangak Bakery in Yusef Abad on an early morning, ordering hot sangak bread for an office breakfast.
+id: dana_shop_teh1
+character: dana
+context: shop
+city: tehran
+beats:
+  - npc:
+      en: "Ten sangak, please. Ten. Sorry, I'm in your way. The queue fits three people and I'm ordering for a whole department."
+      cs: "Deset sangaků, prosím. Deset. Promiň, stojím ti v cestě. Fronta je na tři lidi a já objednávám za celé oddělení."
+    replies:
+      flirt:
+        en: "I don't mind waiting behind you."
+        cs: "Nevadí mi čekat za tebou."
+      joke:
+        en: "Ten? Is the department hungry or is it a strategy?"
+        cs: "Deset? Má oddělení hlad, nebo je to strategie?"
+      dry:
+        en: "No problem. I'm not in a hurry."
+        cs: "V pohodě. Nespěchám."
+    reactions:
+      flirt:
+        en: "Good. It'll take a while. The oven only fits four at a time."
+        cs: "Dobře. Bude to chvíli trvat. Do pece se vejdou jen čtyři najednou."
+      joke:
+        en: "Both. Fed people agree faster."
+        cs: "Obojí. Najedení lidé rychleji souhlasí."
+      dry:
+        en: "Lucky you. I'm always in a hurry, even when I'm standing still."
+        cs: "Máš štěstí. Já spěchám pořád, i když stojím."
+  - npc:
+      en: "See the hot pebbles inside the oven? The dough bakes right on them. Some always stick to the bread. You pick them off. Carefully."
+      cs: "Vidíš ty horké oblázky v peci? Těsto se peče přímo na nich. Pár jich vždycky zůstane v chlebu. Vybereš je. Opatrně."
+    replies:
+      flirt:
+        en: "I'll pick yours off for you."
+        cs: "Vyberu je za tebe."
+      joke:
+        en: "Bread with a bonus level."
+        cs: "Chleba s bonusovým levelem."
+      dry:
+        en: "Good to know. I'll check every bite."
+        cs: "Dobré vědět. Budu kontrolovat každé sousto."
+    reactions:
+      flirt:
+        en: "Very gallant. And very slow. I like it."
+        cs: "Velmi galantní. A velmi pomalé. Líbí se mi to."
+      joke:
+        en: "The pebble is the boss fight. Watch your teeth."
+        cs: "Oblázek je boss fight. Pozor na zuby."
+      dry:
+        en: "Do. My dentist sends a card every New Year."
+        cs: "Kontroluj. Můj zubař mi posílá přání každý Nový rok."
+  - npc:
+      en: "In the office, they'll tear the bread with feta and walnuts and sweet tea. Ten minutes of silence. My best meeting of the week."
+      cs: "V kanceláři chleba natrhají se sýrem, vlašskými ořechy a sladkým čajem. Deset minut ticha. Moje nejlepší porada týdne."
+    replies:
+      flirt:
+        en: "Can I join this meeting?"
+        cs: "Můžu se přidat na tu poradu?"
+      joke:
+        en: "A meeting with food and no slides. Revolutionary."
+        cs: "Porada s jídlem a bez slajdů. Převratné."
+      dry:
+        en: "Smart. Nobody argues with warm bread."
+        cs: "Chytré. S teplým chlebem se nikdo nehádá."
+    reactions:
+      flirt:
+        en: "Only if you bring walnuts. Entry fee."
+        cs: "Jen když přineseš ořechy. Vstupné."
+      joke:
+        en: "Slides are banned. Crumbs are allowed."
+        cs: "Slajdy jsou zakázané. Drobky povolené."
+      dry:
+        en: "Exactly. Bread first, budget later."
+        cs: "Přesně. Napřed chleba, pak rozpočet."
+  - npc:
+      en: "Last month I ordered twelve and carried them on the metro. The whole carriage smelled of bread. Three people asked where the bakery is. I'm a walking advert."
+      cs: "Minulý měsíc jsem objednala dvanáct a vezla je metrem. Celý vagon voněl chlebem. Tři lidi se ptali, kde je ta pekárna. Jsem chodící reklama."
+    replies:
+      flirt:
+        en: "I'd follow that smell anywhere."
+        cs: "Za tou vůní kamkoli."
+      joke:
+        en: "Did the carriage applaud?"
+        cs: "Tleskal vagon?"
+      dry:
+        en: "Smart way to advertise."
+        cs: "Chytrá reklama."
+    reactions:
+      flirt:
+        en: "You already did. It's right here. Smell it."
+        cs: "To už se stalo. Je přímo tady. Přivoněj."
+      joke:
+        en: "No. But one man tore off a corner. I let it go. Fair price."
+        cs: "Ne. Ale jeden pán si utrhl roh. Nechala jsem ho. Férová cena."
+      dry:
+        en: "Free, too. The baker gives me the crispy ones now. Good partnership."
+        cs: "A zdarma. Pekař mi teď dává ty křupavé. Dobré partnerství."
+  - npc:
+      en: "There. Ten. They're still steaming. I'll fold them over my arm like towels. Your turn, I've made you wait long enough."
+      cs: "Tak. Deset. Ještě se z nich kouří. Přehodím si je přes ruku jako ručníky. Jsi na řadě, čekáš už dost dlouho."
+    replies:
+      flirt:
+        en: "Worth every minute."
+        cs: "Stálo to za každou minutu."
+      joke:
+        en: "Careful, you look like a bakery on legs."
+        cs: "Opatrně, vypadáš jako pekárna na nohou."
+      dry:
+        en: "Thanks. One sangak for me."
+        cs: "Díky. Jeden sangak pro mě."
+    reactions:
+      flirt:
+        en: "Every minute? In the queue? You have to get out more. Bye."
+        cs: "Každou minutu? Ve frontě? Musíš víc chodit ven. Ahoj."
+      joke:
+        en: "A bakery with a deadline. Bye."
+        cs: "Pekárna s termínem. Ahoj."
+      dry:
+        en: "One. The rational choice. Have a good morning."
+        cs: "Jeden. Rozumná volba. Hezké ráno."

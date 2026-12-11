@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana walking fast under the plane trees of Valiasr Street toward the Meydan-e Valiasr metro station in the morning, a tea in a paper cup in hand.
+id: dana_street_teh1
+character: dana
+context: street
+city: tehran
+beats:
+  - npc:
+      en: "Morning. The traffic on Valiasr isn't moving, so I walk. Two kilometres under the plane trees. Faster than any taxi before nine."
+      cs: "Dobré ráno. Doprava na Valiasru stojí, tak jdu pěšky. Dva kilometry pod platany. Před devátou rychlejší než kterékoli taxi."
+    replies:
+      flirt:
+        en: "Mind if I walk with you?"
+        cs: "Můžu jít s tebou?"
+      joke:
+        en: "Walking. Old technology. Still works."
+        cs: "Chůze. Stará technologie. Pořád funguje."
+      dry:
+        en: "The metro is better?"
+        cs: "Metro je lepší?"
+    reactions:
+      flirt:
+        en: "If you keep up. I don't slow down for company."
+        cs: "Když stačíš. Kvůli společnosti nezpomaluju."
+      joke:
+        en: "Zero updates since the Stone Age. Very stable."
+        cs: "Od doby kamenné žádná aktualizace. Velmi stabilní."
+      dry:
+        en: "From Meydan-e Valiasr, yes. Two stops, then a short walk."
+        cs: "Z Meydan-e Valiasr ano. Dvě stanice a kousek pěšky."
+  - npc:
+      en: "Look up. The snow on the Alborz is still there this morning. On a clear day you see the mountains at the end of every street up here."
+      cs: "Podívej se nahoru. Sníh na Alborzu tam dnes ráno pořád je. Za jasného dne vidíš hory na konci každé ulice."
+    replies:
+      flirt:
+        en: "I was looking at something else."
+        cs: "Koukám na něco jiného."
+      joke:
+        en: "Mountains as a clock. Snow means coat."
+        cs: "Hory jako hodiny. Sníh znamená kabát."
+      dry:
+        en: "Beautiful. Do you ever go up there?"
+        cs: "Krásné. Chodíš tam někdy?"
+    reactions:
+      flirt:
+        en: "Mountains first. Flattery second. We're walking."
+        cs: "Napřed hory. Lichotky potom. Jdeme."
+      joke:
+        en: "And smog means the mountains took a day off."
+        cs: "A smog znamená, že hory mají volno."
+      dry:
+        en: "Friday mornings. Two hours up, one tea, two hours down. My only unscheduled time."
+        cs: "V pátek ráno. Dvě hodiny nahoru, jeden čaj, dvě hodiny dolů. Můj jediný neplánovaný čas."
+  - npc:
+      en: "Careful, the water channel. Everyone falls into it once. I did. In heels. In front of a client."
+      cs: "Pozor, strouha. Každý do ní jednou spadne. Já taky. Na podpatcích. Před klientem."
+    replies:
+      flirt:
+        en: "I'd have caught you."
+        cs: "Já tě chytím, kdyby něco."
+      joke:
+        en: "Did the client sign?"
+        cs: "Podepsal ten klient?"
+      dry:
+        en: "Thanks. Noted."
+        cs: "Díky. Beru na vědomí."
+    reactions:
+      flirt:
+        en: "Too late. That was four years ago. I caught myself."
+        cs: "Pozdě. To bylo před čtyřmi lety. Chytila jsem se sama."
+      joke:
+        en: "He did. Out of pity. I'll take it."
+        cs: "Podepsal. Ze soucitu. Beru to."
+      dry:
+        en: "Good. Keep left of the trees, the channel is on the right."
+        cs: "Dobře. Drž se nalevo od stromů, strouha je napravo."
+  - npc:
+      en: "There's a kiosk on the corner that sells hot boiled beetroot in winter. I buy one every morning. Don't laugh. It's my vitamin plan."
+      cs: "Na rohu je stánek, kde v zimě prodávají horkou vařenou červenou řepu. Každé ráno si jednu koupím. Nesměj se. Je to můj vitamínový plán."
+    replies:
+      flirt:
+        en: "I'll buy you one tomorrow."
+        cs: "Zítra ti jednu koupím."
+      joke:
+        en: "Beetroot for breakfast. Very purple of you."
+        cs: "Řepa k snídani. Velmi fialové."
+      dry:
+        en: "Sounds healthy."
+        cs: "Zní to zdravě."
+    reactions:
+      flirt:
+        en: "Tomorrow I walk at seven forty. Be fast."
+        cs: "Zítra jdu v sedm čtyřicet. Přijď včas."
+      joke:
+        en: "Purple fingers in every meeting. Nobody asks anymore."
+        cs: "Fialové prsty na každé poradě. Už se nikdo neptá."
+      dry:
+        en: "It is. And warm. Cheaper than gloves."
+        cs: "Je. A hřeje. Levnější než rukavice."
+  - npc:
+      en: "Here's the metro. Seven fifty-two. Eight minutes ahead. I'll buy a second tea for the platform. Have a good day."
+      cs: "Tady je metro. Sedm padesát dva. Osm minut napřed. Koupím si druhý čaj na nástupiště. Hezký den."
+    replies:
+      flirt:
+        en: "Same time tomorrow?"
+        cs: "Zítra ve stejnou dobu?"
+      joke:
+        en: "Eight minutes. You could have walked slower."
+        cs: "Osm minut. Mohla jsi jít pomaleji."
+      dry:
+        en: "You too. Good luck with the day."
+        cs: "Tobě taky. Hodně štěstí s dnem."
+    reactions:
+      flirt:
+        en: "Seven fifty. Two minutes earlier. Don't be late. Bye."
+        cs: "Sedm padesát. O dvě minuty dřív. Nepřijď pozdě. Ahoj."
+      joke:
+        en: "Slower is not a feature I have. Bye."
+        cs: "Pomaleji není funkce, kterou mám. Ahoj."
+      dry:
+        en: "Thanks. Luck I'll accept. Bye."
+        cs: "Díky. Štěstí přijmu. Ahoj."

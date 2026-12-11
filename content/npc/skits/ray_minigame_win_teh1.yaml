@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray right after the player beat him at nine men's morris in the Daneshjoo Park Pavilion, with glasses of tea going cold between moves.
+id: ray_minigame_win_teh1
+character: ray
+context: minigame_win
+city: tehran
+beats:
+  - npc:
+      en: "A mill. And another one. On my own board. The old men at the next table saw it. They will tell the pigeons, and the pigeons talk."
+      cs: "Mlýn. A další. Na mé vlastní desce. Pánové od vedlejšího stolu to viděli. Řeknou to holubům, a holubi mluví."
+    replies:
+      flirt:
+        en: "I'll tell the pigeons you played beautifully."
+        cs: "Řeknu holubům, že tvoje hra byla krásná."
+      joke:
+        en: "Pigeons don't gossip. They just sit on statues."
+        cs: "Holubi nedrbou. Jen sedí na sochách."
+      dry:
+        en: "Good game. You played the middle well."
+        cs: "Dobrá hra. Střed ti šel."
+    reactions:
+      flirt:
+        en: "Too late. They already know. Look at that one. Smiling."
+        cs: "Pozdě. Už to vědí. Koukni na tamtoho. Usmívá se."
+      joke:
+        en: "Ha! You don't know these pigeons. They gossip in three languages."
+        cs: "Ha! Ty tyhle holuby neznáš. Drbou ve třech jazycích."
+      dry:
+        en: "The middle, yes. The corners, no. That's my whole life, really."
+        cs: "Střed ano. Rohy ne. To je vlastně celý můj život."
+  - npc:
+      en: "I've played this game in this park for twenty years. On Fridays, after a week of driving. My hands miss the steering wheel, so I give them stones."
+      cs: "Hraju tuhle hru v tomhle parku dvacet let. V pátek, po týdnu za volantem. Ruce mi chybí volant, tak jim dám kameny."
+    replies:
+      flirt:
+        en: "Your hands look good with stones too."
+        cs: "Tvoje ruce vypadají dobře i s kameny."
+      joke:
+        en: "Stones don't honk. Very relaxing."
+        cs: "Kameny netroubí. Velmi uklidňující."
+      dry:
+        en: "Twenty years. You must be good."
+        cs: "Dvacet let. To musíš být dobrý."
+    reactions:
+      flirt:
+        en: "Ha! My wife says the same. Different hands, different stones."
+        cs: "Ha! Moje žena říká totéž. Jiné ruce, jiné kameny."
+      joke:
+        en: "No horns, no mirrors, no passengers in a hurry. Paradise."
+        cs: "Žádné klaksony, žádná zrcátka, žádní spěchající pasažéři. Ráj."
+      dry:
+        en: "Good, yes. Today, not good enough. Twenty years and still learning."
+        cs: "Dobrý ano. Dneska ne dost. Dvacet let a pořád se učím."
+  - npc:
+      en: "The tea is cold. In this park, the tea always gets cold during a good game. That's how you know it was good."
+      cs: "Čaj vystydl. V tomhle parku čaj při dobré hře vždycky vystydne. Podle toho poznáš, že byla dobrá."
+    replies:
+      flirt:
+        en: "Then this was a very good game."
+        cs: "Tak tohle byla moc dobrá hra."
+      joke:
+        en: "My tea got cold three moves ago."
+        cs: "Můj čaj vystydl už před třemi tahy."
+      dry:
+        en: "I'll get two fresh ones."
+        cs: "Dojdu pro dva čerstvé."
+    reactions:
+      flirt:
+        en: "Very good. And very cold. I'll remember both."
+        cs: "Moc dobrá. A moc studená. Zapamatuju si obojí."
+      joke:
+        en: "Three moves ago you were winning. Coincidence?"
+        cs: "Před třemi tahy jsi vyhrával. Náhoda?"
+      dry:
+        en: "Good. From the kiosk by the theater. Tell him it's for Ray. Two sugars."
+        cs: "Dobře. Z kiosku u divadla. Řekni mu, že je to pro Raye. Dva cukry."
+  - npc:
+      en: "Rematch next Friday? I'll bring cherries. Fresh from the market. If you win again, you get the cherries. If I win, you get the stones."
+      cs: "Odveta příští pátek? Přinesu třešně. Čerstvé z trhu. Když zase vyhraješ, dostaneš třešně. Když vyhraju já, dostaneš kameny."
+    replies:
+      flirt:
+        en: "I'd lose just to see you smile."
+        cs: "Prohrát kvůli tvému úsměvu? Klidně."
+      joke:
+        en: "Cherries or stones. Tough choice."
+        cs: "Třešně, nebo kameny. Těžká volba."
+      dry:
+        en: "Deal. Next Friday."
+        cs: "Platí. Příští pátek."
+    reactions:
+      flirt:
+        en: "Don't. I want to win honestly. Twenty years, I've earned it."
+        cs: "Nedělej to. Chci vyhrát poctivě. Dvacet let, zasloužím si to."
+      joke:
+        en: "Cherry stones. The perfect compromise."
+        cs: "Třešňové pecky. Dokonalý kompromis."
+      dry:
+        en: "Deal. Four o'clock. The bench by the fountain."
+        cs: "Platí. Ve čtyři. Lavička u fontány."
+  - npc:
+      en: "Okay. My taxi is waiting by the theater. Thank you for the game. Go, before the pigeons start gossiping again."
+      cs: "Dobře. Taxi čeká u divadla. Díky za hru. Jdi, než holubi zase začnou drbat."
+    replies:
+      flirt:
+        en: "Thanks. Next Friday, then."
+        cs: "Díky. Tak příští pátek."
+      joke:
+        en: "Say hello to the pigeons for me."
+        cs: "Pozdravuj za mě holuby."
+      dry:
+        en: "Thanks. Good game."
+        cs: "Díky. Dobrá hra."
+    reactions:
+      flirt:
+        en: "Friday. Don't forget the cherries. Bye."
+        cs: "Pátek. Nezapomeň na třešně. Ahoj."
+      joke:
+        en: "They already know you. Go. Bye."
+        cs: "Ty už znají. Jdi. Ahoj."
+      dry:
+        en: "Good game. Next time, the corners. Bye."
+        cs: "Dobrá hra. Příště rohy. Ahoj."

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray right after the player beat him at pool in an old billiard hall in Mangga Besar, ceiling fans turning slowly over the tables.
+id: ray_minigame_win_jkt1
+character: ray
+context: minigame_win
+city: jakarta
+beats:
+  - npc:
+      en: "Eight ball in the corner. Clean. You beat me. I used to play here every Thursday when I was thirty. I was very good. In my memory."
+      cs: "Osmička v rohu. Čistě. Prohrál jsem. Ve třiceti jsem tu hrál každý čtvrtek. Byl jsem hodně dobrý. Ve vzpomínkách."
+    replies:
+      flirt:
+        en: "You still play with style."
+        cs: "Pořád hraješ se stylem."
+      joke:
+        en: "Your memory is a generous referee."
+        cs: "Tvoje paměť je štědrý rozhodčí."
+      dry:
+        en: "Good game. That last shot was hard."
+        cs: "Dobrá hra. Ta poslední koule byla těžká."
+    reactions:
+      flirt:
+        en: "Style is what is left when the eyes go. Thank you."
+        cs: "Styl je to, co zbude, když odejdou oči. Děkuju."
+      joke:
+        en: "The best kind. It also remembers my hair."
+        cs: "Ten nejlepší. Pamatuje si i moje vlasy."
+      dry:
+        en: "Hard for me. Easy for you, apparently."
+        cs: "Pro mě těžká. Pro tebe zřejmě snadná."
+  - npc:
+      en: "Look at this table. The felt is older than you. The owner says he'll replace it next year. He has said that for fifteen years."
+      cs: "Podívej na ten stůl. Sukno je starší než ty. Majitel říká, že ho příští rok vymění. Říká to patnáct let."
+    replies:
+      flirt:
+        en: "Old things have charm. Like you."
+        cs: "Staré věci mají kouzlo. Jako ty."
+      joke:
+        en: "Next year is a very long year here."
+        cs: "Příští rok je tady hodně dlouhý rok."
+      dry:
+        en: "It still plays well, though."
+        cs: "Pořád se na něm ale dobře hraje."
+    reactions:
+      flirt:
+        en: "Careful. My wife says the same, then makes me fix the roof."
+        cs: "Opatrně. Žena říká totéž a pak mě pošle opravit střechu."
+      joke:
+        en: "Like the road works on Gajah Mada. Next year since I was young."
+        cs: "Jako opravy na Gajah Madě. Příští rok od mého mládí."
+      dry:
+        en: "It knows every ball. The table helps the regulars. Not tonight."
+        cs: "Zná každou kouli. Stůl pomáhá štamgastům. Dnes ne."
+  - npc:
+      en: "Mangga Besar at night. Outside, the street is all food. Seafood grills, durian carts, fried rice in big woks. I'm hungry from losing."
+      cs: "Mangga Besar v noci. Venku je celá ulice jídlo. Grily s mořskými plody, vozíky s durianem, smažená rýže ve velkých wocích. Z prohry mám hlad."
+    replies:
+      flirt:
+        en: "Let's eat together. Winner chooses."
+        cs: "Najezme se spolu. Vybírá vítěz."
+      joke:
+        en: "Durian? Brave. Even for a taxi driver."
+        cs: "Durian? Odvážné. I na taxikáře."
+      dry:
+        en: "Sounds good. What do you recommend?"
+        cs: "Zní to dobře. Co doporučíš?"
+    reactions:
+      flirt:
+        en: "Winner chooses, loser pays. That's the rule in this hall."
+        cs: "Vybírá vítěz, platí poražený. Takové je pravidlo téhle herny."
+      joke:
+        en: "Never in the taxi. Passengers complain for a week."
+        cs: "Nikdy v taxíku. Pasažéři si stěžují týden."
+      dry:
+        en: "The grilled fish with sambal. And a cold sweet tea."
+        cs: "Grilovanou rybu se sambalem. A studený sladký čaj."
+  - npc:
+      en: "My theory: billiards is like driving in Jakarta. You plan three shots ahead, and then something rolls where it wants."
+      cs: "Moje teorie: kulečník je jako řízení v Jakartě. Plánuješ tři rány dopředu a pak se něco odkutálí, kam chce."
+    replies:
+      flirt:
+        en: "I could listen to your theories all night."
+        cs: "Tvoje teorie by se daly poslouchat celou noc."
+      joke:
+        en: "Usually a motorbike."
+        cs: "Většinou motorka."
+      dry:
+        en: "True. You can only control the first shot."
+        cs: "Pravda. Ovládáš jen první ránu."
+    reactions:
+      flirt:
+        en: "All night costs extra. Ask my passengers."
+        cs: "Celá noc stojí příplatek. Zeptej se mých pasažérů."
+      joke:
+        en: "Always a motorbike. They are the cue ball of this city."
+        cs: "Vždycky motorka. To jsou bílé koule tohohle města."
+      dry:
+        en: "Exactly. The rest is patience and a good horn."
+        cs: "Přesně. Zbytek je trpělivost a dobrý klakson."
+  - npc:
+      en: "Thursday. Same table. I want a rematch. I'll practise. I'll pretend I'm thirty again. Good night."
+      cs: "Čtvrtek. Stejný stůl. Chci odvetu. Budu trénovat. Budu předstírat, že je mi zase třicet. Dobrou noc."
+    replies:
+      flirt:
+        en: "Thursday. I'll be here."
+        cs: "Čtvrtek. Budu tu."
+      joke:
+        en: "I'll pretend I'm bad. To make it fair."
+        cs: "Budu předstírat, že hraju špatně. Aby to bylo fér."
+      dry:
+        en: "Good night. Thanks for the game."
+        cs: "Dobrou noc. Díky za hru."
+    reactions:
+      flirt:
+        en: "Good. Bring your luck. I'll bring my old memories."
+        cs: "Dobře. Přines štěstí. Já přinesu staré vzpomínky."
+      joke:
+        en: "Don't you dare. I want to lose honestly. Or win. Good night."
+        cs: "Opovaž se. Chci prohrát poctivě. Nebo vyhrát. Dobrou noc."
+      dry:
+        en: "Good night. Mind the puddles on the way home."
+        cs: "Dobrou noc. Cestou domů pozor na louže."

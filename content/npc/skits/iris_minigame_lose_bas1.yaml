@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris has just beaten the player at tic-tac-toe on a paper napkin in a café by Plaza Francia in Recoleta, on a bright Sunday afternoon.
+id: iris_minigame_lose_bas1
+character: iris
+context: minigame_lose
+city: buenosaires
+beats:
+  - npc:
+      en: "Five in a row. On a napkin. I think that's my first victory written on something you'd wipe your mouth with."
+      cs: "Pět v řadě. Na ubrousku. Myslím, že to je moje první vítězství zapsané na něčem, čím si utíráš pusu."
+    replies:
+      flirt:
+        en: "I'll keep the napkin. As a souvenir."
+        cs: "Ten ubrousek si nechám. Na památku."
+      joke:
+        en: "Napkins are serious documents."
+        cs: "Ubrousky jsou vážné dokumenty."
+      dry:
+        en: "Well played. I missed the diagonal."
+        cs: "Dobře zahrané. Ta úhlopříčka mi utekla."
+    reactions:
+      flirt:
+        en: "A souvenir of losing. That's sweet. And a bit sad."
+        cs: "Památka na prohru. To je milé. A trochu smutné."
+      joke:
+        en: "In this café? Poets wrote whole books on them. Probably."
+        cs: "V téhle kavárně? Básníci na ně psali celé knihy. Asi."
+      dry:
+        en: "Everyone misses the diagonal. It hides in plain sight."
+        cs: "Úhlopříčku přehlédne každý. Schovává se na očích."
+  - npc:
+      en: "The fair on the square is closing. I bought two old books for less than this coffee. One has someone's notes in the margins."
+      cs: "Trh na náměstí končí. Koupila jsem dvě staré knížky levněji než tohle kafe. V jedné jsou na okrajích cizí poznámky."
+    replies:
+      flirt:
+        en: "Maybe they're love notes."
+        cs: "Možná jsou to milostné vzkazy."
+      joke:
+        en: "Notes like 'buy milk'?"
+        cs: "Poznámky typu „koupit mléko“?"
+      dry:
+        en: "What do the notes say?"
+        cs: "Co v těch poznámkách stojí?"
+    reactions:
+      flirt:
+        en: "To a character. Who doesn't answer. Very romantic."
+        cs: "Postavě. Která neodpovídá. Velmi romantické."
+      joke:
+        en: "Worse. 'Disagree.' On every page. In pencil."
+        cs: "Horší. „Nesouhlasím.“ Na každé stránce. Tužkou."
+      dry:
+        en: "Mostly arguments with the author. The author is losing."
+        cs: "Hlavně hádky s autorem. Autor prohrává."
+  - npc:
+      en: "From here you can see the giant steel flower. It's supposed to close at night. I read that it got stuck once. Open for years."
+      cs: "Odsud je vidět ta obří ocelová květina. Na noc se má zavírat. Četla jsem, že se jednou zasekla. Roky zůstala otevřená."
+    replies:
+      flirt:
+        en: "Like me around you."
+        cs: "Jako já, když jsi poblíž."
+      joke:
+        en: "Insomnia. I relate."
+        cs: "Nespavost. Chápu ji."
+      dry:
+        en: "The Floralis Genérica. It's huge."
+        cs: "Floralis Genérica. Je obrovská."
+    reactions:
+      flirt:
+        en: "Stuck open. That's a nice line. Did you read it somewhere?"
+        cs: "Zaseknutá otevřená. Hezká věta. Odkud ji máš?"
+      joke:
+        en: "Same. My lamp is also stuck open at two in the morning."
+        cs: "Já taky. Moje lampa je taky ve dvě ráno zaseklá zapnutá."
+      dry:
+        en: "Huge and silver. It reflects the whole sky. Show-off."
+        cs: "Obří a stříbrná. Odráží celou oblohu. Předváděčka."
+  - npc:
+      en: "I'll be honest. I wanted to win because the waiter was watching. He always brings me the medialuna before I ask."
+      cs: "Budu upřímná. Chtěla jsem vyhrát, protože se díval číšník. Medialunu mi vždycky přinese dřív, než si řeknu."
+    replies:
+      flirt:
+        en: "I'd bring you two."
+        cs: "Ode mě by byly dvě."
+      joke:
+        en: "So I lost to a waiter's opinion."
+        cs: "Takže prohra s názorem číšníka."
+      dry:
+        en: "A regular. Nice."
+        cs: "Stálá zákaznice. Hezké."
+    reactions:
+      flirt:
+        en: "Two. Now you're just trying to win the rematch."
+        cs: "Dvě. Teď už se jen snažíš vyhrát odvetu."
+      joke:
+        en: "To a medialuna, really. It's always about pastry here."
+        cs: "Spíš s medialunou. Tady jde vždycky o pečivo."
+      dry:
+        en: "Four years. Same table. Same pastry. Same book, sometimes."
+        cs: "Čtyři roky. Stejný stůl. Stejné pečivo. Někdy i stejná kniha."
+  - npc:
+      en: "The sun is going behind the cemetery wall. That's my sign to go. Keep the napkin. Practise the diagonal."
+      cs: "Slunce zapadá za zeď hřbitova. To je pro mě znamení jít. Nech si ten ubrousek. Trénuj úhlopříčku."
+    replies:
+      flirt:
+        en: "Next Sunday, a new napkin?"
+        cs: "Příští neděli nový ubrousek?"
+      joke:
+        en: "I'll study it all week."
+        cs: "Budu ho celý týden studovat."
+      dry:
+        en: "Thanks for the game."
+        cs: "Díky za hru."
+    reactions:
+      flirt:
+        en: "A new napkin. Same table. Yes."
+        cs: "Nový ubrousek. Stejný stůl. Ano."
+      joke:
+        en: "Take notes in the margins. Disagree with me."
+        cs: "Dělej si poznámky na okraj. Nesouhlas se mnou."
+      dry:
+        en: "Thank you. It was a good chapter."
+        cs: "Děkuju. Byla to dobrá kapitola."

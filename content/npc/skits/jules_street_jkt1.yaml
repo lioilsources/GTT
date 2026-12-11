@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules busks on Fatahillah Square at dusk among rows of pastel bicycles for rent, the old city hall glowing white behind him.
+id: jules_street_jkt1
+character: jules
+context: street
+city: jakarta
+beats:
+  - npc:
+      en: "Hey. Stop for one song. The square is golden right now and the bicycles are listening. That's my best audience."
+      cs: "Hej. Zastav se na jednu písničku. Náměstí je teď zlaté a kola poslouchají. To je moje nejlepší publikum."
+    replies:
+      flirt:
+        en: "I'd stop for more than one."
+        cs: "Zastavím se i na víc než jednu."
+      joke:
+        en: "The bicycles don't tip, though."
+        cs: "Jenže kola nedávají spropitné."
+      dry:
+        en: "Sure. What are you playing?"
+        cs: "Jasně. Co hraješ?"
+    reactions:
+      flirt:
+        en: "Then I'll play slowly. Make it last."
+        cs: "Pak budu hrát pomalu. Ať to vydrží."
+      joke:
+        en: "They do. They bring tourists. Tourists tip."
+        cs: "Dávají. Přivezou turisty. A turisti dávají."
+      dry:
+        en: "An old keroncong tune. Ukulele style, but on guitar. It's slow and sweet."
+        cs: "Starou melodii keroncong. Ve stylu ukulele, ale na kytaru. Je pomalá a sladká."
+  - npc:
+      en: "Every evening the bike guys line up the pink and yellow bikes with matching hats. Tourists ride in circles. I play the circles."
+      cs: "Každý večer kluci od kol seřadí růžová a žlutá kola s klobouky do páru. Turisti jezdí dokola. Já hraju to dokola."
+    replies:
+      flirt:
+        en: "I'd ride in circles if you played for me."
+        cs: "Kdybys hrál pro mě, jezdím dokola klidně celý večer."
+      joke:
+        en: "Do the hats come in my size?"
+        cs: "Mají ty klobouky moji velikost?"
+      dry:
+        en: "Nice routine."
+        cs: "Pěkná rutina."
+    reactions:
+      flirt:
+        en: "Pick a pink one. I'll play faster when you pass."
+        cs: "Vyber si růžové. Když projedeš kolem, zrychlím."
+      joke:
+        en: "One size. Wide brim. Everyone looks like a painting."
+        cs: "Jedna velikost. Široká krempa. Každý vypadá jako obraz."
+      dry:
+        en: "It's the most reliable job I've had. The square never cancels."
+        cs: "Je to nejspolehlivější práce, co jsem měl. Náměstí nikdy neruší."
+  - npc:
+      en: "Behind me, the old city hall. White walls, green shutters, three hundred years. It has heard worse musicians. Probably."
+      cs: "Za mnou stará radnice. Bílé zdi, zelené okenice, tři sta let. Slyšela horší muzikanty. Nejspíš."
+    replies:
+      flirt:
+        en: "It's never heard a better one, I bet."
+        cs: "Lepšího ještě neslyšela, vsadím se."
+      joke:
+        en: "Three hundred years of tuning. Very patient building."
+        cs: "Tři sta let ladění. Hodně trpělivá budova."
+      dry:
+        en: "It's beautiful at this hour."
+        cs: "V tuhle hodinu je krásná."
+    reactions:
+      flirt:
+        en: "Careful. The building might get jealous."
+        cs: "Opatrně. Budova by mohla začít žárlit."
+      joke:
+        en: "Patient and humid. My guitar goes out of tune in ten minutes."
+        cs: "Trpělivá a vlhká. Kytara se mi rozladí za deset minut."
+      dry:
+        en: "The light hits it sideways. Five minutes of gold, then blue."
+        cs: "Světlo na ni dopadá z boku. Pět minut zlaté, pak modrá."
+  - npc:
+      en: "A kerak telor man just parked his cart next to me. Egg, rice, coconut, fried on charcoal. The smell sells more than my music."
+      cs: "Vedle mě právě zaparkoval pán s vozíkem kerak telor. Vejce, rýže, kokos, smažené na dřevěném uhlí. Ta vůně prodá víc než moje hudba."
+    replies:
+      flirt:
+        en: "Then let's share one. Music and food."
+        cs: "Tak si jeden rozdělme. Hudba a jídlo."
+      joke:
+        en: "Team up with him. Song and omelette combo."
+        cs: "Spoj se s ním. Kombo písnička a omeleta."
+      dry:
+        en: "What does it taste like?"
+        cs: "Jak to chutná?"
+    reactions:
+      flirt:
+        en: "Half for you. The crispy half. I'm generous tonight."
+        cs: "Půlka pro tebe. Ta křupavá půlka. Dnes jsem štědrý."
+      joke:
+        en: "I've asked him. He says my songs make people too relaxed to buy."
+        cs: "Ptal jsem se ho. Říká, že po mých písničkách jsou lidi moc uvolnění na nakupování."
+      dry:
+        en: "Smoky, sweet, crunchy. Like this square at dusk."
+        cs: "Kouřově, sladce, křupavě. Jako tohle náměstí za soumraku."
+  - npc:
+      en: "The lamps are coming on. That's my last song. Thanks for staying. Most people stop for half a verse and ride off on a pink bike."
+      cs: "Rozsvěcují se lampy. To je moje poslední písnička. Díky za vytrvalost. Většina lidí se zastaví na půl sloky a odjede na růžovém kole."
+    replies:
+      flirt:
+        en: "I'll stay for the next last song too."
+        cs: "Zůstanu i na další poslední písničku."
+      joke:
+        en: "Next time I'll take the pink bike. And the hat."
+        cs: "Příště si vezmu růžové kolo. I klobouk."
+      dry:
+        en: "Thanks. Good music."
+        cs: "Díky. Dobrá hudba."
+    reactions:
+      flirt:
+        en: "There's always a next last song. For you, two."
+        cs: "Vždycky je další poslední písnička. Pro tebe dvě."
+      joke:
+        en: "Then I'll play a song about you. Short. Fast. Bye."
+        cs: "Pak zahraju písničku o tobě. Krátkou. Rychlou. Ahoj."
+      dry:
+        en: "Thank you. Come back on a dry evening. Bye."
+        cs: "Děkuju. Přijď zas za suchého večera. Ahoj."

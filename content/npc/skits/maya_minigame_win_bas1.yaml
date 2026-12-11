@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya right after the player beat her at bowling in a bowling hall by the docks of Puerto Madero, in the evening.
+id: maya_minigame_win_bas1
+character: maya
+context: minigame_win
+city: buenosaires
+beats:
+  - npc:
+      en: "Okay, that was rude. Three strikes in a row? I had my phone up for my strike and filmed yours instead."
+      cs: "Dobře, to bylo nezdvořilé. Tři strajky za sebou? Měla jsem mobil připravený na svůj strajk a natočila jsem ten tvůj."
+    replies:
+      flirt:
+        en: "Post it. Tag me."
+        cs: "Pošli to ven. Označ mě."
+      joke:
+        en: "I was showing off for the camera."
+        cs: "To bylo předvádění pro kameru."
+      dry:
+        en: "You'll get a strike next time."
+        cs: "Příště strajk dáš."
+    reactions:
+      flirt:
+        en: "Tag you? You'd get more likes than me. Absolutely not."
+        cs: "Označit tě? Tvoje lajky by přerostly moje. To v žádném případě."
+      joke:
+        en: "It worked. The camera loves you. I'm annoyed."
+        cs: "Fungovalo to. Kamera tě miluje. Štve mě to."
+      dry:
+        en: "Next time. Different lane. This one is cursed."
+        cs: "Příště. Jiná dráha. Tahle je prokletá."
+  - npc:
+      en: "Fine. The rental shoes are the real problem. Two-tone. Who designed these? They clash with everything I own."
+      cs: "Dobře. Skutečný problém jsou půjčené boty. Dvoubarevné. Kdo je navrhoval? Nehodí se k ničemu, co mám."
+    replies:
+      flirt:
+        en: "You make them look good."
+        cs: "Ty jim dodáváš styl."
+      joke:
+        en: "They're a tango shoe tribute."
+        cs: "To je pocta tanečním botám."
+      dry:
+        en: "They're comfortable, though."
+        cs: "Jsou ale pohodlné."
+    reactions:
+      flirt:
+        en: "Okay, that's a good line. I'll steal it for the caption."
+        cs: "Dobře, to je dobrá věta. Ukradnu ji do popisku."
+      joke:
+        en: "Tango bowling. That's actually a concept."
+        cs: "Tango bowling. To je vlastně koncept."
+      dry:
+        en: "Comfortable is not an aesthetic. But my feet agree."
+        cs: "Pohodlné není estetika. Ale moje nohy souhlasí."
+  - npc:
+      en: "Outside, the docks are lit up. The red brick warehouses at night, the water like glass. That's my next shot."
+      cs: "Venku jsou doky rozsvícené. Ty cihlové sklady v noci, voda jako sklo. To je můj příští záběr."
+    replies:
+      flirt:
+        en: "Need someone in the frame?"
+        cs: "Nechceš někoho do záběru?"
+      joke:
+        en: "And bowling was just the warm-up."
+        cs: "A bowling byl jen rozcvička."
+      dry:
+        en: "The water is very still tonight."
+        cs: "Voda je dnes večer úplně klidná."
+    reactions:
+      flirt:
+        en: "Maybe. Back to the camera. Mysterious. Don't look at it."
+        cs: "Možná. Zády ke kameře. Tajemně. Nedívej se do ní."
+      joke:
+        en: "Bowling was content. Badly lit content."
+        cs: "Bowling byl obsah. Špatně nasvícený obsah."
+      dry:
+        en: "Still water, perfect reflections. The universe owes me after that game."
+        cs: "Klidná voda, dokonalé odrazy. Vesmír mi po té hře něco dluží."
+  - npc:
+      en: "And after that, ice cream. Dulce de leche. In this city it's a food group. Don't argue."
+      cs: "A potom zmrzlina. Dulce de leche. V tomhle městě je to samostatná skupina potravin. Nehádej se."
+    replies:
+      flirt:
+        en: "I'll buy. Winner pays."
+        cs: "Platím já. Vítěz platí."
+      joke:
+        en: "I never argue with caramel."
+        cs: "S karamelem se nikdy nehádám."
+      dry:
+        en: "Dulce de leche sounds good."
+        cs: "Dulce de leche zní dobře."
+    reactions:
+      flirt:
+        en: "Winner pays? That's a new rule. I love new rules."
+        cs: "Vítěz platí? To je nové pravidlo. Nová pravidla miluju."
+      joke:
+        en: "Smart. Caramel always wins. Like you, apparently."
+        cs: "Chytré. Karamel vždycky vyhraje. Jako ty, zřejmě."
+      dry:
+        en: "Good. Two scoops. One for the photo, one for me."
+        cs: "Dobře. Dva kopečky. Jeden na fotku, jeden pro mě."
+  - npc:
+      en: "Okay. I'm going to shoot the docks before the light changes. Rematch soon. I'll bring my own shoes."
+      cs: "Dobře. Jdu fotit doky, než se změní světlo. Odveta brzy. Přinesu si vlastní boty."
+    replies:
+      flirt:
+        en: "I'll bring the camera then."
+        cs: "Tak já přinesu kameru."
+      joke:
+        en: "Bring your own ball too."
+        cs: "Přines si i vlastní kouli."
+      dry:
+        en: "Rematch. Deal."
+        cs: "Odveta. Platí."
+    reactions:
+      flirt:
+        en: "Deal. But you only film my strikes."
+        cs: "Platí. Ale natáčíš jen moje strajky."
+      joke:
+        en: "A matching one. Purple. Watch me."
+        cs: "Ladící. Fialovou. Uvidíš."
+      dry:
+        en: "Deal. Ciao!"
+        cs: "Platí. Čau!"

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player bumped Ray's taxi in the slow evening traffic around Azadi Square, the white tower lit up above them. Light scratch, nobody hurt; Ray pours tea from his thermos.
+id: ray_crash_teh1
+character: ray
+context: crash
+city: tehran
+beats:
+  - npc:
+      en: "Whoa, whoa! Easy! The Azadi roundabout at seven is a carousel without music. My bumper just kissed yours. Everyone okay?"
+      cs: "Hola, hola! Klid! Kruháč u Azadí v sedm je kolotoč bez muziky. Můj nárazník právě políbil ten tvůj. Všichni v pořádku?"
+    replies:
+      flirt:
+        en: "I'm fine. Better now that I've met you."
+        cs: "V pohodě. Teď ještě líp, když se známe."
+      joke:
+        en: "It was a friendly kiss. On the cheek."
+        cs: "Byla to přátelská pusa. Na tvář."
+      dry:
+        en: "I'm fine. Sorry. Are you okay?"
+        cs: "V pohodě. Promiň. Jsi v pořádku?"
+    reactions:
+      flirt:
+        en: "Charming. At my age, I'll take any compliment. Even at a crash."
+        cs: "Okouzlující. V mém věku vezmu každou poklonu. I u nehody."
+      joke:
+        en: "Friendly, yes. But my bumper is married."
+        cs: "Přátelská, to ano. Ale můj nárazník je ženatý."
+      dry:
+        en: "I'm fine. Fifty-eight years old and still in one piece. Let's look."
+        cs: "Jsem v pořádku. Osmapadesát let a pořád vcelku. Podíváme se."
+  - npc:
+      en: "Small scratch. A memory, not a wound. Let's pull over by the lawn. The tower watches all of this every evening. It's seen worse."
+      cs: "Malý škrábanec. Vzpomínka, ne rána. Zajeďme ke kraji u trávníku. Ta věž tohle sleduje každý večer. Viděla horší věci."
+    replies:
+      flirt:
+        en: "Lead the way."
+        cs: "Veď."
+      joke:
+        en: "The tower is judging us. I can feel it."
+        cs: "Ta věž nás soudí. Cítím to."
+      dry:
+        en: "Pulling over now."
+        cs: "Zajíždím ke kraji."
+    reactions:
+      flirt:
+        en: "Follow me. Slowly. The carousel doesn't stop for anyone."
+        cs: "Jeď za mnou. Pomalu. Kolotoč nezastaví kvůli nikomu."
+      joke:
+        en: "It's been standing there since before you were born. It judges everybody."
+        cs: "Stojí tam od doby před tvým narozením. Soudí každého."
+      dry:
+        en: "Good. Hazards on. Like a professional."
+        cs: "Dobře. Výstražná světla. Profesionálně."
+  - npc:
+      en: "Tea? I always have a thermos. Thirty years of driving, I've learned: first tea, then papers. Never the other way."
+      cs: "Čaj? Termosku mám vždycky. Za třicet let za volantem jsem se naučil: napřed čaj, pak papíry. Nikdy obráceně."
+    replies:
+      flirt:
+        en: "Tea with you? Gladly."
+        cs: "Čaj s tebou? S radostí."
+      joke:
+        en: "Is the tea part of the insurance?"
+        cs: "Je čaj součástí pojištění?"
+      dry:
+        en: "Thanks. Just a little."
+        cs: "Díky. Jen trochu."
+    reactions:
+      flirt:
+        en: "Sugar cube between the teeth. Drink through it. That's the proper way."
+        cs: "Kostku cukru mezi zuby. Pij přes ni. Tak je to správně."
+      joke:
+        en: "It's the best part of the insurance. The rest is just paper."
+        cs: "Je to nejlepší část pojištění. Zbytek je jen papír."
+      dry:
+        en: "A little. Good. More tea for me."
+        cs: "Trochu. Dobře. Víc čaje pro mě."
+  - npc:
+      en: "Photos of both cars, numbers exchanged. Done. You know, a scratch in Tehran is like a stamp in a passport. Now the taxi has visited you."
+      cs: "Fotky obou aut, výměna čísel. Hotovo. Víš, škrábanec v Teheránu je jako razítko v pase. Teď tě to taxi navštívilo."
+    replies:
+      flirt:
+        en: "Then I hope it visits again. Without the scratch."
+        cs: "Tak doufám, že přijede znovu. Bez škrábance."
+      joke:
+        en: "My car has a new souvenir."
+        cs: "Moje auto má nový suvenýr."
+      dry:
+        en: "Sending my number now."
+        cs: "Posílám ti číslo."
+    reactions:
+      flirt:
+        en: "Next time, just wave. No bumpers needed."
+        cs: "Příště stačí zamávat. Nárazníky nejsou potřeba."
+      joke:
+        en: "Souvenirs are free here. The repairs are not."
+        cs: "Suvenýry jsou tu zdarma. Opravy ne."
+      dry:
+        en: "Got it. Saved as 'Azadi tea'."
+        cs: "Mám to. Uložené jako „čaj u Azadí“."
+  - npc:
+      en: "Good. Drive slowly on the roundabout. It's not a race, it's a dance. A slow dance with honking. Goodnight."
+      cs: "Dobře. Na kruháči jezdi pomalu. Není to závod, je to tanec. Pomalý tanec s troubením. Dobrou noc."
+    replies:
+      flirt:
+        en: "Thanks for the tea. And the calm."
+        cs: "Díky za čaj. A za klid."
+      joke:
+        en: "I'll honk in rhythm."
+        cs: "Budu troubit do rytmu."
+      dry:
+        en: "Will do. Sorry again."
+        cs: "Budu. Ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "The calm comes free with the tea. Goodnight."
+        cs: "Klid je k čaji zdarma. Dobrou noc."
+      joke:
+        en: "Everyone here honks in rhythm. Nobody agrees on which one. Goodnight."
+        cs: "Tady troubí do rytmu všichni. Jen se nikdo neshodne, do jakého. Dobrou noc."
+      dry:
+        en: "Apology accepted. With tea. Goodnight."
+        cs: "Omluva přijata. S čajem. Dobrou noc."

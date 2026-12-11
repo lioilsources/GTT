@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya on the old red Kota Intan drawbridge at golden hour, trying to frame the canal and the wooden schooners of Sunda Kelapa in one shot.
+id: maya_street_jkt1
+character: maya
+context: street
+city: jakarta
+beats:
+  - npc:
+      en: "Don't move! You're in my frame. Actually, stay. The old red bridge, the canal, you. It's better with a person."
+      cs: "Nehýbej se! Jsi mi v záběru. Vlastně zůstaň. Starý červený most, kanál, ty. S člověkem je to lepší."
+    replies:
+      flirt:
+        en: "I'll stay as long as you need."
+        cs: "Zůstanu, jak dlouho budeš potřebovat."
+      joke:
+        en: "Do I get paid for modelling?"
+        cs: "Dostanu zaplaceno za modeling?"
+      dry:
+        en: "Sure. Should I look somewhere?"
+        cs: "Jasně. Mám se někam dívat?"
+    reactions:
+      flirt:
+        en: "Careful. My shoots can take hours."
+        cs: "Opatrně. Moje focení umí trvat hodiny."
+      joke:
+        en: "In fame. Small fame. Eight hundred likes, maybe."
+        cs: "Slávou. Malou slávou. Osm set lajků, možná."
+      dry:
+        en: "At the water. Like you're thinking about something deep."
+        cs: "Na vodu. Jako by tě napadlo něco hlubokého."
+  - npc:
+      en: "This bridge is three hundred years old. It used to lift for ships. Now it just stands here and lets people like me pose on it."
+      cs: "Ten most je tři sta let starý. Dřív se zvedal kvůli lodím. Teď tu jen stojí a nechá lidi jako já, ať na něm pózují."
+    replies:
+      flirt:
+        en: "It has good taste in visitors."
+        cs: "Má dobrý vkus na návštěvníky."
+      joke:
+        en: "Lucky bridge. Easy retirement."
+        cs: "Šťastný most. Snadný důchod."
+      dry:
+        en: "It's in great shape for its age."
+        cs: "Na svůj věk je ve skvělé kondici."
+    reactions:
+      flirt:
+        en: "Some visitors. Not the ones who stand in my frame. Except you."
+        cs: "Na některé. Ne na ty, co mi stojí v záběru. Kromě tebe."
+      joke:
+        en: "Easy? Try being photographed eight hundred times a day."
+        cs: "Snadný? Zkus se nechat vyfotit osm setkrát za den."
+      dry:
+        en: "They restored it. The red paint is new. The wood is still the old wood."
+        cs: "Opravili ho. Červená barva je nová. Dřevo je pořád to staré."
+  - npc:
+      en: "Down there, Sunda Kelapa. Those wooden schooners, the pinisi. Hand-built, still sailing to the islands. They're like giant shoes made of boat."
+      cs: "Tam dole je Sunda Kelapa. Ty dřevěné škunery, pinisi. Stavěné ručně, pořád plují na ostrovy. Vypadají jako obří boty z lodě."
+    replies:
+      flirt:
+        en: "Let's watch them sail at sunset together."
+        cs: "Pojďme se spolu dívat, jak při západu vyplouvají."
+      joke:
+        en: "Giant shoes. Very technical description."
+        cs: "Obří boty. Velmi odborný popis."
+      dry:
+        en: "They're huge. Do they still carry cargo?"
+        cs: "Jsou obrovské. Pořád vozí náklad?"
+    reactions:
+      flirt:
+        en: "Sunset is in twenty minutes. I'll allow it."
+        cs: "Západ je za dvacet minut. Povoluju."
+      joke:
+        en: "I'm an influencer, not a sailor. Shoes is my best."
+        cs: "Jsem influencerka, ne námořnice. Boty jsou to nejlepší, co mám."
+      dry:
+        en: "Cement, wood, rice. Men carry it on their shoulders up a single plank. Respect."
+        cs: "Cement, dřevo, rýži. Chlapi to nosí na ramenou po jediném prkně. Respekt."
+  - npc:
+      en: "My es cendol is melting. Green rice jelly, coconut milk, palm sugar. It was photogenic five minutes ago. Now it's soup."
+      cs: "Můj es cendol taje. Zelené rýžové želé, kokosové mléko, palmový cukr. Před pěti minutami byl fotogenický. Teď je to polévka."
+    replies:
+      flirt:
+        en: "Soup that sweet is still a treat."
+        cs: "Tak sladká polévka je pořád pochoutka."
+      joke:
+        en: "Post it anyway. Melting is a trend."
+        cs: "Stejně to dej ven. Tání je trend."
+      dry:
+        en: "Drink it before it gets warm."
+        cs: "Vypij to, než se to ohřeje."
+    reactions:
+      flirt:
+        en: "Sweet talker. Fine, you can have a sip. One."
+        cs: "Lichotník. Dobře, můžeš si usrknout. Jednou."
+      joke:
+        en: "Melting cendol, golden hour, a stranger on a bridge. You're right. It's a story."
+        cs: "Tající cendol, zlatá hodina, neznámá tvář na mostě. Máš pravdu. Je to příběh."
+      dry:
+        en: "Good advice. In Jakarta, everything is warm in ten minutes."
+        cs: "Dobrá rada. V Jakartě je všechno za deset minut teplé."
+  - npc:
+      en: "Got it! The light, the bridge, the boats. You were perfect. Can I tag you? Never mind, I'll write 'a mysterious stranger'."
+      cs: "Mám to! Světlo, most, lodě. Bylo to dokonalé. Můžu tě označit? To nic, napíšu „tajemná postava“."
+    replies:
+      flirt:
+        en: "Mysterious for now. Ask me again tomorrow."
+        cs: "Zatím tajemná. Zeptej se mě zítra."
+      joke:
+        en: "Mysterious. I like that. Very cinematic."
+        cs: "Tajemná. To se mi líbí. Hodně filmové."
+      dry:
+        en: "That's fine. Nice to meet you."
+        cs: "To je v pohodě. Těší mě."
+    reactions:
+      flirt:
+        en: "Tomorrow. Same bridge, same hour. Bring your mystery."
+        cs: "Zítra. Stejný most, stejná hodina. Přines si to tajemství."
+      joke:
+        en: "Cinematic is my brand. Ugh, I said brand. Bye."
+        cs: "Filmové je můj styl. Fuj, řekla jsem styl. Ahoj."
+      dry:
+        en: "Same. Watch the planks on your way down. Bye."
+        cs: "Taky. Cestou dolů dávej pozor na prkna. Ahoj."

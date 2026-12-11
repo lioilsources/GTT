@@ -29,6 +29,9 @@ SOURCES = {
     "london": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
     "berlin": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
     "rome": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "tehran": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "jakarta": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "buenosaires": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
     "rio": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
 }
 

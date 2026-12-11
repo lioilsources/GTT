@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo outside a small coffee stall in Glodok in the morning, with a plate of bakmi and an iced coffee, while bajaj three-wheelers putter past on the left.
+id: theo_street_jkt1
+character: theo
+context: street
+city: jakarta
+beats:
+  - npc:
+      en: "Morning. Careful, the bajaj drivers don't brake, they just honk with confidence. I'm having breakfast. Bakmi and coffee. Don't judge."
+      cs: "Dobré ráno. Pozor, řidiči bajajů nebrzdí, jen sebevědomě troubí. Snídám. Bakmi a kávu. Nesuď."
+    replies:
+      flirt:
+        en: "I'd never judge you. I'd join you."
+        cs: "Soudit tě? Nikdy. Spíš se přidám."
+      joke:
+        en: "Noodles for breakfast. Brave. Or hungry."
+        cs: "Nudle k snídani. Odvážné. Nebo hladové."
+      dry:
+        en: "Looks good. Is it from this stall?"
+        cs: "Vypadá to dobře. Je to z tohohle stánku?"
+    reactions:
+      flirt:
+        en: "Then sit. There's room on the bench. Just."
+        cs: "Tak si sedni. Na lavičce je místo. Tak tak."
+      joke:
+        en: "Both. Baristas wake up hungry and leave hungry."
+        cs: "Obojí. Baristé se budí hladoví a odcházejí hladoví."
+      dry:
+        en: "From next door. The coffee is from here. Cross-stall breakfast."
+        cs: "Od vedle. Káva je odtud. Snídaně přes dva stánky."
+  - npc:
+      en: "This coffee stall is eighty years old. Same family. They roast the beans with a bit of margarine. I'd never do that. It's delicious."
+      cs: "Tenhle kávový stánek je osmdesát let starý. Stejná rodina. Praží zrna s trochou margarínu. To bych nikdy neudělal. Je to výborné."
+    replies:
+      flirt:
+        en: "You're very honest. I like that."
+        cs: "Jsi hodně upřímný. To se mi líbí."
+      joke:
+        en: "Your café would be scandalised."
+        cs: "Tvoje kavárna by byla pohoršená."
+      dry:
+        en: "Interesting. Does it change the taste a lot?"
+        cs: "Zajímavé. Mění to hodně chuť?"
+    reactions:
+      flirt:
+        en: "Honest about coffee. About other things, I'm still practising."
+        cs: "Upřímný u kávy. U jiných věcí ještě trénuju."
+      joke:
+        en: "My café is scandalised by everything. It's very sensitive."
+        cs: "Moje kavárna je pohoršená vším. Je hodně citlivá."
+      dry:
+        en: "It goes caramel. Slightly smoky. Wrong in theory, right in the mouth."
+        cs: "Zkaramelizuje se. Trochu kouřová. V teorii špatně, v puse správně."
+  - npc:
+      en: "Glodok in the morning is the best. Temple smoke, people sweeping, the market opening. The city before it gets loud."
+      cs: "Glodok ráno je nejlepší. Kouř z chrámu, lidi zametají, trh otevírá. Město předtím, než začne být hlasité."
+    replies:
+      flirt:
+        en: "I'd wake up early for this. And for you."
+        cs: "Kvůli tomuhle stojí za to vstát brzo. A kvůli tobě."
+      joke:
+        en: "When does it get loud?"
+        cs: "Kdy začne být hlasité?"
+      dry:
+        en: "It's very peaceful now."
+        cs: "Teď je to hodně klidné."
+    reactions:
+      flirt:
+        en: "Early is six. Think about it."
+        cs: "Brzo je šest. Promysli si to."
+      joke:
+        en: "In about four minutes. When the bajaj fleet wakes up."
+        cs: "Asi za čtyři minuty. Až se probudí flotila bajajů."
+      dry:
+        en: "Enjoy it. In an hour you won't hear yourself."
+        cs: "Užij si to. Za hodinu se nebudeš slyšet."
+  - npc:
+      en: "Here they come. Three bajaj in a row, orange, smoking slightly. Like a small parade that's late for something."
+      cs: "Už jedou. Tři bajaje za sebou, oranžové, trochu kouří. Jako malá přehlídka, která někam spěchá."
+    replies:
+      flirt:
+        en: "Sharing a parade with you is a good start to the day."
+        cs: "Sdílet s tebou přehlídku je dobrý začátek dne."
+      joke:
+        en: "They're late for breakfast. Like me."
+        cs: "Jdou pozdě na snídani. Jako já."
+      dry:
+        en: "They're loud."
+        cs: "Jsou hlasité."
+    reactions:
+      flirt:
+        en: "Strange start. Good, though. I'll allow it."
+        cs: "Zvláštní začátek. Ale dobrý. Povoluju."
+      joke:
+        en: "Then sit. Bakmi waits for no one, but the bench does."
+        cs: "Tak si sedni. Bakmi na nikoho nečeká, lavička ano."
+      dry:
+        en: "Loud and slow. A perfect combination. Somehow."
+        cs: "Hlasité a pomalé. Dokonalá kombinace. Nějak."
+  - npc:
+      en: "I have to open my café. Try the coffee here, tell them the barista sent you. They won't care. But try it."
+      cs: "Musím otevřít kavárnu. Zkus tady kávu a řekni jim, že tě posílá barista. Bude jim to jedno. Ale zkus ji."
+    replies:
+      flirt:
+        en: "I'll try it. Then come find your café."
+        cs: "Zkusím. Pak najdu tvoji kavárnu."
+      joke:
+        en: "I'll say the margarine barista sent me."
+        cs: "Řeknu, že mě posílá margarínový barista."
+      dry:
+        en: "Thanks. Have a good day."
+        cs: "Díky. Hezký den."
+    reactions:
+      flirt:
+        en: "Good. I'll make you something without margarine. Probably. Bye."
+        cs: "Dobře. Udělám ti něco bez margarínu. Asi. Ahoj."
+      joke:
+        en: "They'll laugh. Good. Bye."
+        cs: "Budou se smát. Dobře. Ahoj."
+      dry:
+        en: "You too. Mind the bajaj. Bye."
+        cs: "Tobě taky. Pozor na bajaje. Ahoj."

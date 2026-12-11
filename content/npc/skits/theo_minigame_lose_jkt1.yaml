@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo right after beating the player at reversi at a coffee house in Menteng, the board wet from the iced coffee glasses.
+id: theo_minigame_lose_jkt1
+character: theo
+context: minigame_lose
+city: jakarta
+beats:
+  - npc:
+      en: "Forty-one to twenty-three. Reversi in Menteng with es kopi susu. I play this every morning with the owner. He hates me now."
+      cs: "Čtyřicet jedna ku dvaceti třem. Reversi v Mentengu s es kopi susu. Hraju to každé ráno s majitelem. Teď mě nesnáší."
+    replies:
+      flirt:
+        en: "I can see why you win. You're very focused."
+        cs: "Chápu, proč vyhráváš. Jsi hodně soustředěný."
+      joke:
+        en: "The board was wet. My pieces slipped."
+        cs: "Deska byla mokrá. Moje kameny klouzaly."
+      dry:
+        en: "Good game. You took the corners early."
+        cs: "Dobrá hra. Rohy jsi zabral brzo."
+    reactions:
+      flirt:
+        en: "Focused on the board. Mostly. The board was easy tonight."
+        cs: "Soustředěný na desku. Většinou. Deska byla dnes snadná."
+      joke:
+        en: "Slipped onto my colour. Interesting physics."
+        cs: "Sklouzly na moji barvu. Zajímavá fyzika."
+      dry:
+        en: "Corners first. Like espresso. Get the basics right."
+        cs: "Nejdřív rohy. Jako u espressa. Základy musí sedět."
+  - npc:
+      en: "Menteng is my favourite part of the city. Old Dutch houses, big trees, quiet streets. Even the motorbikes whisper here."
+      cs: "Menteng je moje nejoblíbenější část města. Staré holandské domy, velké stromy, tiché ulice. I motorky tu šeptají."
+    replies:
+      flirt:
+        en: "I can see why you'd like it. It suits you."
+        cs: "Chápu, proč se ti líbí. Sedí ti."
+      joke:
+        en: "Whispering motorbikes. You've had too much coffee."
+        cs: "Šeptající motorky. Měl jsi moc kávy."
+      dry:
+        en: "It's very green. A nice change."
+        cs: "Je to hodně zelené. Příjemná změna."
+    reactions:
+      flirt:
+        en: "Quiet and slightly overpriced. Yes, that's me."
+        cs: "Tichý a trochu předražený. Jo, to jsem já."
+      joke:
+        en: "Too much coffee is not a thing. It's a lifestyle."
+        cs: "Moc kávy neexistuje. To je životní styl."
+      dry:
+        en: "Green and shady. In this heat, shade is the real luxury."
+        cs: "Zelené a stinné. V tomhle horku je stín ten pravý luxus."
+  - npc:
+      en: "The owner is bringing klepon. Green rice balls, palm sugar inside, coconut outside. Bite it whole or the sugar explodes."
+      cs: "Majitel nese klepon. Zelené rýžové kuličky, uvnitř palmový cukr, venku kokos. Kousni ji celou, jinak cukr vybuchne."
+    replies:
+      flirt:
+        en: "I'll follow your instructions exactly."
+        cs: "Budu se řídit tvými pokyny přesně."
+      joke:
+        en: "Explodes? Is it safe in a coffee house?"
+        cs: "Vybuchne? Je to v kavárně bezpečné?"
+      dry:
+        en: "Thanks. Whole bite. Got it."
+        cs: "Díky. Celé sousto. Jasně."
+    reactions:
+      flirt:
+        en: "Good. I like when people listen. Rare in a café."
+        cs: "Dobře. Mám rád, když lidi poslouchají. V kavárně vzácnost."
+      joke:
+        en: "Not on my shirt last week. Learn from me."
+        cs: "Minulý týden na mou košili ne. Pouč se ze mě."
+      dry:
+        en: "Perfect. That's the only correct way."
+        cs: "Perfektní. To je jediný správný způsob."
+  - npc:
+      en: "Let me tell you a secret. The owner roasts his own beans in the backyard. Every Saturday the whole street smells like toast."
+      cs: "Řeknu ti tajemství. Majitel si praží zrna sám na dvorku. Každou sobotu voní celá ulice jako toust."
+    replies:
+      flirt:
+        en: "Then I'll come back on Saturday. With you."
+        cs: "Pak se vrátím v sobotu. S tebou."
+      joke:
+        en: "So that's why he beats you at reversi. Caffeine."
+        cs: "Tak proto tě poráží v reversi. Kofein."
+      dry:
+        en: "I'd like to smell that."
+        cs: "Tohle si chci přičichnout."
+    reactions:
+      flirt:
+        en: "Saturday. Early. Before the street wakes up. Deal."
+        cs: "Sobota. Brzo. Než se ulice probudí. Platí."
+      joke:
+        en: "He doesn't beat me. I let him. Sometimes. Rarely."
+        cs: "Neporáží mě. Nechávám ho. Někdy. Zřídka."
+      dry:
+        en: "Saturday morning. Best smell in Jakarta. After rain."
+        cs: "Sobotní ráno. Nejlepší vůně v Jakartě. Po dešti."
+  - npc:
+      en: "I have to open my own café in twenty minutes. Thanks for the game. You'll beat me someday. Not soon. But someday."
+      cs: "Za dvacet minut musím otevřít svoji kavárnu. Díky za hru. Jednou mě porazíš. Ne brzo. Ale jednou."
+    replies:
+      flirt:
+        en: "I'll keep coming until I do."
+        cs: "Budu chodit, dokud to nedokážu."
+      joke:
+        en: "Someday is my favourite day."
+        cs: "Jednou je můj nejoblíbenější den."
+      dry:
+        en: "Thanks. Have a good shift."
+        cs: "Díky. Ať se směna vydaří."
+    reactions:
+      flirt:
+        en: "Good. Then I'll keep winning slowly. Bye."
+        cs: "Dobře. Tak budu vyhrávat pomalu. Ahoj."
+      joke:
+        en: "Mine too. It never arrives. Bye."
+        cs: "Můj taky. Nikdy nepřijde. Ahoj."
+      dry:
+        en: "Thanks. Corners first. Remember. Bye."
+        cs: "Díky. Nejdřív rohy. Pamatuj. Ahoj."

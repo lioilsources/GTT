@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player tapped Dana's car in slow Monday morning traffic on the Avenida 9 de Julio, right by the Obelisco. Light scratch, nobody hurt.
+id: dana_crash_bas1
+character: dana
+context: crash
+city: buenosaires
+beats:
+  - npc:
+      en: "Really? On the 9 de Julio? It has twenty lanes. Twenty. And you found mine. Are you alright?"
+      cs: "Vážně? Na 9 de Julio? Má dvacet pruhů. Dvacet. A ty najdeš zrovna ten můj. Jsi v pořádku?"
+    replies:
+      flirt:
+        en: "I'm fine. I just wanted to meet you."
+        cs: "Jsem v pořádku. Jen tě chci poznat."
+      joke:
+        en: "So many lanes. I got confused."
+        cs: "Tolik pruhů. Zamotalo se mi to."
+      dry:
+        en: "I'm fine. Sorry, I misjudged the gap."
+        cs: "Jsem v pořádku. Promiň, špatný odhad mezery."
+    reactions:
+      flirt:
+        en: "Twenty lanes of options and you chose a fender. Bold strategy."
+        cs: "Dvacet pruhů na výběr a ty zvolíš blatník. Odvážná strategie."
+      joke:
+        en: "Everyone is confused here. The trick is to look confident while confused."
+        cs: "Tady je zmatený každý. Trik je tvářit se při tom sebejistě."
+      dry:
+        en: "Misjudged. Fine. Everyone misjudges this avenue once. Usually not with me."
+        cs: "Špatně odhadnutá. Dobře. Tuhle třídu odhadne špatně každý jednou. Obvykle ne se mnou."
+  - npc:
+      en: "I have a board meeting in Puerto Madero in twenty minutes. The Obelisco is staring at us. It looks disappointed."
+      cs: "Za dvacet minut mám poradu v Puerto Maderu. Obelisk na nás zírá. Vypadá zklamaně."
+    replies:
+      flirt:
+        en: "It's jealous. It's only looking at you."
+        cs: "Žárlí. Dívá se jen na tebe."
+      joke:
+        en: "It's an obelisk. It always looks like that."
+        cs: "Je to obelisk. Tváří se tak pořád."
+      dry:
+        en: "Let's exchange details quickly, then."
+        cs: "Tak si rychle vyměňme údaje."
+    reactions:
+      flirt:
+        en: "At eight in the morning? Smooth. Still late, though."
+        cs: "V osm ráno? Hladce řečeno. Pořád ale pozdě."
+      joke:
+        en: "True. Sixty-eight metres of permanent disappointment. I relate."
+        cs: "Pravda. Šedesát osm metrů trvalého zklamání. Chápu ho."
+      dry:
+        en: "Yes. Efficient. I like efficient. My insurance app does the rest."
+        cs: "Ano. Efektivně. Efektivitu mám ráda. Zbytek udělá aplikace pojišťovny."
+  - npc:
+      en: "Let me look. A small scratch. The car is fine. My morning is not. I had a perfect plan. Coffee at seven, slides at seven fifteen."
+      cs: "Ukaž. Malý škrábanec. Autu nic není. Mému ránu ano. Měla jsem dokonalý plán. Kafe v sedm, slajdy v sedm patnáct."
+    replies:
+      flirt:
+        en: "Let me buy you that coffee."
+        cs: "Dovol mi koupit ti to kafe."
+      joke:
+        en: "Add a slide: unexpected meeting."
+        cs: "Přidej slajd: nečekaná schůzka."
+      dry:
+        en: "It's minor. Good news."
+        cs: "Je to drobnost. Dobrá zpráva."
+    reactions:
+      flirt:
+        en: "A cortado. Small. Maybe. If you're quick."
+        cs: "Cortado. Malé. Možná. Když budeš rychle."
+      joke:
+        en: "Slide nine: risk assessment. You'd be the main risk."
+        cs: "Slajd devět: hodnocení rizik. Hlavní riziko: ty."
+      dry:
+        en: "Minor. Yes. The only minor thing about this Monday."
+        cs: "Drobnost. Ano. Jediná drobná věc na tomhle pondělí."
+  - npc:
+      en: "And now the buses are honking. Twenty lanes and they all honk in the same key. It's almost tango."
+      cs: "A teď troubí autobusy. Dvacet pruhů a všechny troubí ve stejné tónině. Skoro tango."
+    replies:
+      flirt:
+        en: "Dance with me while we wait?"
+        cs: "Zatančíš si se mnou, než to přejde?"
+      joke:
+        en: "Tango in traffic. Very local."
+        cs: "Tango v zácpě. Hodně místní."
+      dry:
+        en: "Let's move to the side lane."
+        cs: "Přesuňme se do krajního pruhu."
+    reactions:
+      flirt:
+        en: "On the 9 de Julio? In heels? Ask me on a Saturday."
+        cs: "Na 9 de Julio? Na podpatcích? Zeptej se v sobotu."
+      joke:
+        en: "Very local. My grandmother would approve. My boss would not."
+        cs: "Hodně místní. Babička by to schválila. Šéf ne."
+      dry:
+        en: "Yes. Good. Practical person. Follow me."
+        cs: "Ano. Dobře. Praktický člověk. Za mnou."
+  - npc:
+      en: "Done. Details exchanged, scratch photographed. I'll make it to Puerto Madero if every light is green. They never are."
+      cs: "Hotovo. Údaje vyměněné, škrábanec vyfocený. Do Puerta Madera to stihnu, když budou všechny semafory zelené. Nikdy nejsou."
+    replies:
+      flirt:
+        en: "Call me when the meeting ends."
+        cs: "Zavolej mi, až porada skončí."
+      joke:
+        en: "I'll drive in front and clear the way."
+        cs: "Pojedu před tebou a udělám ti cestu."
+      dry:
+        en: "Good luck with the meeting."
+        cs: "Hodně štěstí na poradě."
+    reactions:
+      flirt:
+        en: "If it ends before nine tonight. In this city, dinner starts at ten anyway."
+        cs: "Jestli skončí před devátou večer. V tomhle městě se stejně večeří až v deset."
+      joke:
+        en: "Please don't. Drive behind me. Far behind me."
+        cs: "To radši ne. Jeď za mnou. Hodně daleko za mnou."
+      dry:
+        en: "Thanks. And watch the lanes. All twenty of them."
+        cs: "Díky. A hlídej si pruhy. Všech dvacet."

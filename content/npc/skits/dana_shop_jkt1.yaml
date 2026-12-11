@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana at the counter of a busy soto Betawi place in Menteng at lunchtime, ordering takeaway bowls for a working lunch.
+id: dana_shop_jkt1
+character: dana
+context: shop
+city: jakarta
+beats:
+  - npc:
+      en: "Eight soto Betawi to take away, broth separate, no spilling, and I need them in ten minutes. Oh. You're next in line? Sorry."
+      cs: "Osm soto Betawi s sebou, vývar zvlášť, nic nevylít a potřebuju to za deset minut. Aha. Ty jsi další na řadě? Pardon."
+    replies:
+      flirt:
+        en: "Go ahead. I like watching you negotiate."
+        cs: "Klidně jdi. Na tvoje vyjednávání je radost se dívat."
+      joke:
+        en: "Eight bowls. Is the whole office hungry or just you?"
+        cs: "Osm misek. Má hlad celá kancelář, nebo jen ty?"
+      dry:
+        en: "No problem. I'm not in a hurry."
+        cs: "V pohodě. Nikam nespěchám."
+    reactions:
+      flirt:
+        en: "It's not negotiation. It's lunch logistics. But thank you."
+        cs: "To není vyjednávání. To je obědová logistika. Ale děkuju."
+      joke:
+        en: "The office. I only eat one. Usually."
+        cs: "Kancelář. Já sním jen jednu. Většinou."
+      dry:
+        en: "Lucky you. Nobody in Menteng is not in a hurry at noon."
+        cs: "Ty se máš. V poledne v Mentengu nespěchá nikdo."
+  - npc:
+      en: "The coconut milk broth is the whole point. If it spills in the taxi, the taxi smells like lunch for a week."
+      cs: "Celý smysl je ve vývaru s kokosovým mlékem. Když se v taxíku vylije, taxík voní obědem celý týden."
+    replies:
+      flirt:
+        en: "Lucky taxi driver."
+        cs: "Šťastný taxikář."
+      joke:
+        en: "Sounds like a feature, not a problem."
+        cs: "To zní jako výhoda, ne problém."
+      dry:
+        en: "Tight lids. Put them flat on the floor."
+        cs: "Pevná víčka. Polož je naplocho na podlahu."
+    reactions:
+      flirt:
+        en: "He wouldn't think so. He'd be hungry for a week."
+        cs: "On by si to nemyslel. Měl by týden hlad."
+      joke:
+        en: "Tell that to my driver. Last time he opened all the windows in the rain."
+        cs: "Řekni to mému řidiči. Minule otevřel v dešti všechna okna."
+      dry:
+        en: "Flat on the floor. Yes. You think like a project manager."
+        cs: "Naplocho na podlahu. Ano. To je myšlení projektového řízení."
+  - npc:
+      en: "The owner is adding crackers on top. Emping, the bitter ones. My team either loves them or hates them. No middle ground."
+      cs: "Majitel přidává navrch krekry. Emping, ty hořké. Můj tým je buď miluje, nebo nesnáší. Nic mezi tím."
+    replies:
+      flirt:
+        en: "Which side are you on?"
+        cs: "Na které straně jsi ty?"
+      joke:
+        en: "Sounds like a good way to test new hires."
+        cs: "To zní jako dobrý test pro nové kolegy."
+      dry:
+        en: "I'd try one."
+        cs: "Jeden zkusím."
+    reactions:
+      flirt:
+        en: "The loving side. Bitter things grow on you."
+        cs: "Na té milující. Hořké věci si člověka získají."
+      joke:
+        en: "Don't give me ideas. HR already watches me."
+        cs: "Nedávej mi nápady. Personální už mě hlídá."
+      dry:
+        en: "Here. Take one. Tell me your verdict."
+        cs: "Tady. Vezmi si jeden. Řekni mi verdikt."
+  - npc:
+      en: "Seven minutes. Eight bowls, broth separate, crackers in a bag. I could run a country with this team. Well, a lunch."
+      cs: "Sedm minut. Osm misek, vývar zvlášť, krekry v sáčku. S tímhle týmem bych mohla řídit cokoli. Tedy oběd."
+    replies:
+      flirt:
+        en: "You'd run anything well."
+        cs: "Ty bys dobře řídila cokoli."
+      joke:
+        en: "Run the jam on Sudirman next. Please."
+        cs: "Teď prosím řiď kolonu na Sudirmanu."
+      dry:
+        en: "Impressive timing."
+        cs: "Působivé načasování."
+    reactions:
+      flirt:
+        en: "Flattery is fine. Data is better. But thank you."
+        cs: "Lichotky jsou fajn. Data jsou lepší. Ale děkuju."
+      joke:
+        en: "Nobody runs that jam. The jam runs us."
+        cs: "Tu kolonu neřídí nikdo. Ta kolona řídí nás."
+      dry:
+        en: "Timing is the only thing I'm proud of. And the broth."
+        cs: "Načasování je jediné, na co jsem pyšná. A ten vývar."
+  - npc:
+      en: "My taxi is here. Light blue, already honking. Thanks for letting me cut in. Order the soto. Trust me."
+      cs: "Taxík je tu. Světle modrý, už troubí. Díky za puštění dopředu. Objednej si soto. Věř mi."
+    replies:
+      flirt:
+        en: "Next lunch, we eat it here together."
+        cs: "Příští oběd ho sníme tady spolu."
+      joke:
+        en: "I'll order eight. Just to see the owner's face."
+        cs: "Objednám osm. Jen kvůli výrazu majitele."
+      dry:
+        en: "I will. Enjoy your meeting."
+        cs: "Objednám. Ať se porada vydaří."
+    reactions:
+      flirt:
+        en: "Here, sitting down, with a spoon. That would be new. Maybe."
+        cs: "Tady, vsedě, se lžící. To by bylo něco nového. Možná."
+      joke:
+        en: "He wouldn't blink. Bye."
+        cs: "Ani by nemrkl. Ahoj."
+      dry:
+        en: "Thanks. I'll try. Bye."
+        cs: "Díky. Zkusím to. Ahoj."

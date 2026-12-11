@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo at the Sunday street fair on Calle Defensa by the Mercado de San Telmo, carrying a crate of old records he just bought.
+id: theo_street_bas1
+character: theo
+context: street
+city: buenosaires
+beats:
+  - npc:
+      en: "Careful. This crate is my rent. Forty old tango records from a stall on Defensa. I don't own a turntable that plays 78s. Details."
+      cs: "Opatrně. Tahle bedna je můj nájem. Čtyřicet starých tango desek ze stánku na Defense. Nemám gramofon na 78 otáček. Detaily."
+    replies:
+      flirt:
+        en: "I'll help you carry it."
+        cs: "Pomůžu ti ji nést."
+      joke:
+        en: "Buy a turntable next Sunday."
+        cs: "Příští neděli si kup gramofon."
+      dry:
+        en: "Forty records. Heavy."
+        cs: "Čtyřicet desek. Těžké."
+    reactions:
+      flirt:
+        en: "Thanks. Hold the bottom. That's where the 1930s are."
+        cs: "Díky. Drž spodek. Tam jsou třicátá léta."
+      joke:
+        en: "Next Sunday I'll buy forty more. That's how it works."
+        cs: "Příští neděli koupím dalších čtyřicet. Tak to funguje."
+      dry:
+        en: "Heavy like history. And shellac."
+        cs: "Těžké jako dějiny. A šelak."
+  - npc:
+      en: "The market hall has a coffee stall now. Specialty. Single origin. In a hundred-year-old iron hall. I'm conflicted."
+      cs: "V tržnici je teď stánek s kávou. Specialty. Single origin. V sto let staré železné hale. Mám smíšené pocity."
+    replies:
+      flirt:
+        en: "Let's be conflicted together over a coffee."
+        cs: "Buďme rozpolcení spolu u kafe."
+      joke:
+        en: "Competition. Go spy on them."
+        cs: "Konkurence. Jdi je špehovat."
+      dry:
+        en: "Is it any good?"
+        cs: "Je to dobré?"
+    reactions:
+      flirt:
+        en: "Fine. But I judge the foam out loud."
+        cs: "Dobře. Ale pěnu budu hodnotit nahlas."
+      joke:
+        en: "I already did. Twice. In disguise. A hat."
+        cs: "To už jsem udělal. Dvakrát. V převleku. S kloboukem."
+      dry:
+        en: "It's good. Annoyingly good. Don't tell anyone I said so."
+        cs: "Je. Otravně dobré. Neříkej nikomu, že jsem to řekl."
+  - npc:
+      en: "Everyone here sells siphons. Blue, green, clear. Old soda bottles. Somebody in 1950 had a lot of soda."
+      cs: "Všichni tady prodávají sifony. Modré, zelené, průhledné. Staré lahve na sodu. Někdo v roce 1950 měl hodně sody."
+    replies:
+      flirt:
+        en: "I'll buy you a blue one."
+        cs: "Koupím ti modrý."
+      joke:
+        en: "A whole decade of fizz."
+        cs: "Celé desetiletí bublinek."
+      dry:
+        en: "They're pretty."
+        cs: "Jsou hezké."
+    reactions:
+      flirt:
+        en: "A blue one. To match my records. Thank you."
+        cs: "Modrý. K mým deskám. Děkuju."
+      joke:
+        en: "And now we're all collecting the fizz. Late."
+        cs: "A teď ty bublinky sbíráme všichni. Pozdě."
+      dry:
+        en: "Pretty and useless. My favourite kind of object."
+        cs: "Hezké a k ničemu. Můj oblíbený druh předmětu."
+  - npc:
+      en: "Oh. The rain is coming. Look at the sky over the river. When it's that brown-grey, you have ten minutes."
+      cs: "Ou. Jde déšť. Podívej na nebe nad řekou. Když je takhle hnědošedé, máš deset minut."
+    replies:
+      flirt:
+        en: "Ten minutes with you. Enough."
+        cs: "Deset minut s tebou. To stačí."
+      joke:
+        en: "Records and rain. Bad combination."
+        cs: "Desky a déšť. Špatná kombinace."
+      dry:
+        en: "Let's get under the market roof."
+        cs: "Schovejme se pod střechu tržnice."
+    reactions:
+      flirt:
+        en: "Enough for coffee. Not for the records. Hurry."
+        cs: "Na kafe stačí. Na desky ne. Rychle."
+      joke:
+        en: "The worst. Shellac swims badly."
+        cs: "Nejhorší. Šelak plave špatně."
+      dry:
+        en: "Good idea. The iron roof sounds great in rain. Like brushes on a drum."
+        cs: "Dobrý nápad. Železná střecha v dešti zní skvěle. Jako metličky na bubnu."
+  - npc:
+      en: "We made it. Dry records, wet shoes. I'll wait out the rain here. Thanks for carrying my rent."
+      cs: "Stihli jsme to. Suché desky, mokré boty. Tady přečkám déšť. Díky za nesení mého nájmu."
+    replies:
+      flirt:
+        en: "Play me one when you find a turntable."
+        cs: "Zahraj mi jednu, až najdeš gramofon."
+      joke:
+        en: "I'll send you the bill for my arms."
+        cs: "Pošlu ti účet za svoje ruce."
+      dry:
+        en: "No problem. See you, Theo."
+        cs: "Není zač. Ahoj, Theo."
+    reactions:
+      flirt:
+        en: "Deal. First listen is yours. Scratches included."
+        cs: "Platí. První poslech je tvůj. Včetně škrábanců."
+      joke:
+        en: "Pay it in records. Bye!"
+        cs: "Zaplatím deskami. Ahoj!"
+      dry:
+        en: "See you. Drive slowly, Defensa is a river now."
+        cs: "Ahoj. Jeď pomalu, z Defensy je teď řeka."
