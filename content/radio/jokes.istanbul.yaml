@@ -1,6 +1,7 @@
 # İstanbul – Nasreddin Hoca fıkraları, kendi sözlerimizle (specs/radiotalk.md).
 lang: tr
 city: istanbul
+dir: tr   # clips recorded under version 1 stay in assets/radio/tr/
 voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: tr, speed: 1.0}
 intros:
   - {id: i1, text: "Ve şimdi, bir fıkra."}

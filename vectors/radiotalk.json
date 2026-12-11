@@ -1,6 +1,6 @@
 {
  "module": "radiotalk",
- "specVersion": 1,
+ "specVersion": 2,
  "cases": [
   {
    "name": "a joke after every song, two full rounds",

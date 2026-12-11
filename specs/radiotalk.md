@@ -1,32 +1,47 @@
 # Rádio: mluvené slovo mezi skladbami
 
-**version: 1** · P0 výběr vtipu (`vectors/radiotalk.json`) · P2 přehrávání, ztlumení hudby ·
-dogfooding Ol1na 2026-12 · parita F-099 · navazuje na `specs/radio.md`
+**version: 2** · P0 výběr vtipu (`vectors/radiotalk.json`) · P2 přehrávání, ztlumení hudby ·
+dogfooding Ol1na 2026-12 · parita F-099 (v1), F-189 (v2) · navazuje na `specs/radio.md`
+
+**v2 (rozhodnutí Ol1na 2026-12-11):** vtipy po městech, ne po jazycích. Havana a Buenos Aires
+mluví obě španělsky, ale mají vlastní sadu (kubánskou a argentinskou), Londýn má jinou anglickou
+sadu než New York. Obsah `jokes.<city>.yaml`, klipy `assets/radio/<city>/`. Pravidla P0 se
+nemění, vektory jen nesou `specVersion: 2`.
 
 ## Účel
 
 Rádio (`specs/radio.md`) po každých `radio.talk.every_songs` skladbách vloží krátký vstup
 moderátora: úvodní větu („A teď vtip…“) a jeden lidový vtip v jazyce města, ve kterém hráč jede
 (Praha česky, New York anglicky, Tokio japonsky – dadžare, Moskva rusky – anekdoty, Istanbul turecky – fíkry o Nasreddinu Hodžovi, Rio portugalsky – příhody o Pedru Malasartesovi, Hongkong
-mandarínsky – staré čínské anekdoty a bajky, zatím nenamluvené, viz níže). Hudba se pod
-řečí ztlumí. Vtipy se v jednom městě neopakují, dokud nezazní všechny.
+mandarínsky – staré čínské anekdoty a bajky, zatím nenamluvené, viz níže; Havana kubánsky –
+Pepito, Paříž francouzsky – Toto a slovní hříčky, Londýn britsky – „Doctor, doctor“ a vtipy
+z crackerů, Berlín německy – Fritzchen a Berliner Schnauze, Řím italsky – Pierino a „colmi“,
+Teherán persky – Mulla Nasreddin, nenamluvené, Jakarta indonésky – Kančil a Abu Nawas, Buenos
+Aires argentinsky – Jaimito s voseem). Hudba se pod řečí ztlumí. Vtipy se v jednom městě
+neopakují, dokud nezazní všechny.
 
 ## Obsah
 
-- `content/radio/jokes.<lang>.yaml`: `lang`, `city`, `voice` (stroj a hlas pro nahrávání),
-  `intros` a `jokes` (pole `{id, text}`). Jsou to texty obsahu jako dialogy NPC
-  (`docs/metro.md`), ne texty UI, proto nejsou v `i18n/`; u cizích jazyků je ke každé položce
-  komentář `# cs:` s českým překladem pro revizi.
-- Jen lidové anonymní vtipy převyprávěné vlastními slovy; bez urážek skupin, politiky a sprostot.
+- `content/radio/jokes.<city>.yaml` (jeden soubor = jedno město, `<city>` = id města):
+  `lang`, `city`, `voice` (stroj a hlas pro nahrávání), volitelně `dir` a `voiced`, `intros`
+  a `jokes` (pole `{id, text}`, položka smí mít `seed` pro přenamluvení). Jsou to texty obsahu
+  jako dialogy NPC (`docs/metro.md`), ne texty UI, proto nejsou v `i18n/`; u cizích jazyků je ke
+  každé položce komentář `# cs:` s českým překladem pro revizi. Dvě města téhož jazyka mají každé
+  svou sadu i hlas.
+- Jen lidové anonymní vtipy převyprávěné vlastními slovy; bez urážek skupin, politiky,
+  náboženství, fotbalových klubů, sprostot a skutečných značek (R10).
 - Řeč se namlouvá offline (`tools/radio/voice.py`, služby TTS na SPARKu) do
-  `assets/radio/<lang>/<id>.mp3` (mono 24 kHz, 40 kbit/s, −16 LUFS, true peak −1,5 dBTP) a
+  `assets/radio/<city>/<id>.mp3` (mono 24 kHz, 40 kbit/s, −16 LUFS, true peak −1,5 dBTP) a
   `assets/radio/talk.json` (`cities.<city> = {lang, intros: [cesty], jokes: [cesty]}`, pořadí =
-  pořadí v YAML). Klienti dostanou soubory přes `metro sync` jako ostatní assety; za běhu se nic
-  nesyntetizuje (R9). Licence hlasů v `assets/LICENSES.md`.
+  pořadí v YAML). Klipy šesti měst namluvené ve v1 zůstávají ve složce jazyka
+  (`assets/radio/<lang>/`, v YAML `dir: <lang>`); klienti berou cesty jen z `talk.json`.
+  `voiced: false` = město zatím bez nahrávek, v `talk.json` chybí a hraje bez vstupů. Klienti
+  dostanou soubory přes `metro sync` jako ostatní assety; za běhu se nic nesyntetizuje (R9).
+  Licence hlasů v `assets/LICENSES.md`.
 
 ### Hongkong (M11, `plans/M11_HONGKONG.md` X12)
 
-`content/radio/jokes.zh.yaml`: 3 úvody a 10 starých čínských anekdot a bajek (zajíc u pařezu,
+`content/radio/jokes.hongkong.yaml` (`lang: zh`): 3 úvody a 10 starých čínských anekdot a bajek (zajíc u pařezu,
 značka na lodi, had s nohama, kopí a štít, …) vlastními slovy, mandarínsky, zjednodušené znaky
 jen pro TTS (klienti text nezobrazují). Kantonsky na SPARKu neumí žádný model, proto mandarínština.
 **Zatím bez nahrávek**, Hongkong v `talk.json` chybí a hraje bez vstupů (pravidlo výše).
@@ -38,6 +53,20 @@ Zkouška 7. 12. 2026, kontrola Whisperem large-v3-turbo (podobnost znaků přepi
 **Rozhodnutí Ol1na 2026-12-09:** mandarínština (`zh`) přes XTTS v2 `zh-cn` s doplněným
 `pypinyin` (závislost v AiStacku). Po namluvení `zh` do `tools/radio/voice.py`, licence do
 `assets/LICENSES.md` a do testů klientů jako u Istanbulu.
+
+### Osm měst M13–M20 (v2)
+
+Každé město 3 úvody a 10 vtipů. Hlasy na SPARKu (namluveno 11. 12. 2026, kontrola Whisperem
+large-v3-turbo):
+- Havana `es`: Chatterbox Multilingual `es`. Buenos Aires `es`: Kokoro `em_alex` – jiný hlas než
+  Havana; porteño přízvuk žádný model neumí, argentinskou příchuť nese voseo v textu.
+- Paříž `fr`, Berlín `de`, Řím `it`: Chatterbox Multilingual. Londýn `en`: Kokoro `bm_george`
+  (britská angličtina, `en-gb`), jiná sada i hlas než New York.
+- Jakarta `id`: indonéštinu žádný model na SPARKu nemá; Chatterbox čte indonéský text
+  malajským hlasem (`ms`, jazyky jsou si blízké), přijato podle přepisu Whisperem v `id`.
+- Teherán `fa`: perštinu žádný model na SPARKu neumí (Kokoro, Piper jen `cs`, Chatterbox, XTTS
+  v2), proto podle `plans/M18_TEHERAN.md` bez nahrávek (`voiced: false`); text je v perském
+  písmu pro budoucí model.
 
 ## Stav (P0, modul `radiotalk`)
 
