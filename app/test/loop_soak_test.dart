@@ -175,13 +175,16 @@ void main() {
         distDm: (id) => 5000 + 700 * spotIds.indexOf(id),
       );
       var deck = feed.deal(FeedConfig.fromTuning(tuning.feed, candidates, prefs, const []), 100 + loop);
-      while (!deck.over && !games.containsKey(deck.deck[deck.at].game)) {
+      // v3: the deck is a ring, so look at each card once.
+      for (var i = 0; i < deck.deck.length && !games.containsKey(deck.deck[deck.at].game); i++) {
         deck = feed.apply(deck, FeedOp.next);
       }
+      expect(games.containsKey(deck.deck[deck.at].game), isTrue);
       expect(deck.over, isFalse);
+      // v3: accept removes the card from the deck, so take it before.
+      final card = deck.deck[deck.at];
       deck = feed.apply(deck, FeedOp.accept);
       prefs = deck.prefs;
-      final card = deck.deck.firstWhere((c) => c.spot == deck.accepted);
       visits[card.spot] = (visits[card.spot] ?? 0) + 1;
       final game = spotGames[card.spot]!;
       final level = loopDifficulty(card.difficulty, book.plays[card.spot] ?? 0, tuning.feed);

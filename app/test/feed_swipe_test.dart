@@ -4,9 +4,11 @@ import 'package:feed_hub/feed_hub.dart' hide Navigator;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:metropole/phone/feed_screen.dart';
+import 'package:mg_api/mg_api.dart' show ArtImage, HostBust;
 import 'package:shared_gen/shared_gen.dart';
 
-/// Feed card gestures (specs/phone.md v5) on the [FeedPager] with plain test cards.
+/// Feed card gestures (specs/phone.md v5, v10 ring) on the [FeedPager] with plain test cards, and the
+/// card layout on a narrow and a wide (landscape) feed.
 void main() {
   final tuning = Tuning.fromYaml(File('../content/tuning.yaml').readAsStringSync());
   final ph = tuning.phone;
@@ -53,6 +55,20 @@ void main() {
       expect(feedTiltDeg(400, 400, ph), closeTo(ph.feedTiltDeg, 1e-9));
       expect(feedHintOpacity(ph.swipePx / 2, ph), closeTo(0.5, 1e-9));
       expect(feedHintOpacity(-3 * ph.swipePx, ph), 1);
+    });
+
+    test('ring neighbours, page pitch, outgoing card, wide card (v10)', () {
+      expect(feedRingNeighbours(0, 4), (prev: 3, next: 1));
+      expect(feedRingNeighbours(3, 4), (prev: 2, next: 0));
+      expect(feedRingNeighbours(0, 1), isNull);
+      final p = feedPagePitch(600, ph);
+      expect(p, 600 + ph.feedGapPx);
+      expect(feedOutgoing(0, p, ph), (scale: 1.0, dim: 0.0));
+      expect(feedOutgoing(-p / 2, p, ph).scale, closeTo(1 - (100 - ph.feedScalePct) / 200, 1e-9));
+      expect(feedOutgoing(2 * p, p, ph), (scale: ph.feedScalePct / 100, dim: 1.0));
+      expect(feedWideCard(460, 300), isTrue);
+      expect(feedWideCard(400, 700), isFalse);
+      expect(feedWideCard(0, 0), isFalse);
     });
   });
 
@@ -112,11 +128,12 @@ void main() {
       await g.moveBy(const Offset(0, -180));
       await tester.pump();
       Rect page(String t) => tester.getRect(find.ancestor(of: find.text(t), matching: find.byType(ColoredBox)).first);
-      final cur = page('card 0').intersect(screen), next = page('card 1').intersect(screen);
-      // Both cards are on screen, the current one moved up 1:1 with the finger.
-      expect(cur.height, closeTo(screen.height - 200, 0.5));
-      expect(next.height, closeTo(200, 0.5));
-      expect(next.top, closeTo(cur.bottom, 0.5));
+      final cur = page('card 0'), next = page('card 1').intersect(screen);
+      // Both cards are on screen: the next one follows the finger 1:1 a gap below the current one,
+      // which shrinks and dims while it leaves (v10).
+      expect(next.top, closeTo(screen.bottom + ph.feedGapPx - 200, 0.5));
+      expect(cur.height, lessThan(screen.height));
+      expect(cur.bottom, lessThan(next.top));
       await g.moveBy(Offset(0, -screen.height * ph.feedCommitPct / 100));
       await g.up();
       await tester.pumpAndSettle();
@@ -125,10 +142,42 @@ void main() {
       expect(screen.contains(tester.getRect(find.text('card 1')).center), isTrue);
     });
 
-    testWidgets('drag down goes back (prev), but rubber-bands on the first card', (tester) async {
+    Future<void> swipe(WidgetTester tester, double dy) async {
+      final screen = tester.getRect(find.byType(FeedPager));
+      final g = await tester.startGesture(screen.center);
+      await g.moveBy(Offset(0, dy.sign * 20));
+      await g.moveBy(Offset(0, dy.sign * (screen.height * ph.feedCommitPct / 100 + 10)));
+      await g.up();
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('drag down goes back (prev), from the first card to the last one (v3 ring)', (tester) async {
+      await pump(tester);
+      await swipe(tester, 1);
+      expect(ops, [FeedOp.prev]);
+      expect(state.at, 2);
+      await swipe(tester, 1);
+      expect(state.at, 1);
+      final screen = tester.getRect(find.byType(FeedPager));
+      expect(screen.contains(tester.getRect(find.text('card 1')).center), isTrue);
+    });
+
+    testWidgets('swiping up past the last card shows the first again, never feedDone (v3)', (tester) async {
+      await pump(tester);
+      for (var i = 0; i < 4; i++) {
+        await swipe(tester, -1);
+      }
+      expect(ops, List.filled(4, FeedOp.next));
+      expect(state.at, 1);
+      expect(state.over, isFalse);
+      expect(find.text('done'), findsNothing);
+    });
+
+    testWidgets('a deck of one rubber-bands both ways', (tester) async {
+      state = rules.deal(FeedConfig.fromTuning(tuning.feed, [cand('a')], {}, []), 4);
       await pump(tester);
       final screen = tester.getRect(find.byType(FeedPager));
-      var g = await tester.startGesture(screen.center);
+      final g = await tester.startGesture(screen.center);
       await g.moveBy(const Offset(0, 20));
       await g.moveBy(const Offset(0, 300));
       await tester.pump();
@@ -137,17 +186,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(ops, isEmpty);
       expect(tester.getRect(find.text('card 0')).center, screen.center);
-
-      state = rules.apply(state, FeedOp.next);
-      await pump(tester);
-      await tester.pump();
-      g = await tester.startGesture(screen.center);
-      await g.moveBy(const Offset(0, 20));
-      await g.moveBy(Offset(0, screen.height * ph.feedCommitPct / 100 + 10));
-      await g.up();
-      await tester.pumpAndSettle();
-      expect(ops, [FeedOp.prev]);
-      expect(state.at, 0);
     });
 
     testWidgets('sideways drag tilts with a hint; small moves spring back; past swipe_px = less', (tester) async {
@@ -167,7 +205,10 @@ void main() {
       await g.up();
       await tester.pumpAndSettle();
       expect(ops, [FeedOp.less]);
-      expect(state.at, 1);
+      // v3: only a confirmed card leaves the deck; the next one takes its place.
+      expect(state.deck, hasLength(2));
+      expect(state.at, 0);
+      expect(state.over, isFalse);
     });
 
     testWidgets('double tap likes; the heart stays after going back', (tester) async {
@@ -179,6 +220,52 @@ void main() {
       await tester.pump();
       expect(ops, [FeedOp.like]);
       expect(find.text('card 0 liked'), findsOneWidget);
+    });
+  });
+
+  group('card layout (specs/phone.md v10)', () {
+    Future<Rect> bust(WidgetTester tester, Size size) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: LayoutBuilder(
+              builder: (context, box) => FeedCardLayout(
+                size: box.biggest,
+                tuning: ph,
+                portrait: (h) => HostBust(path: 'npc/dana_bust.png', height: h, fallback: const SizedBox.expand()),
+                info: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < 8; i++) const SizedBox(height: 48, child: Text('line')),
+                    FilledButton(onPressed: () {}, child: const Text('GO')),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      return tester.getRect(find.byType(ArtImage));
+    }
+
+    testWidgets('landscape: the wide card lays the portrait out left over the full height', (tester) async {
+      // A landscape phone (specs/gamepad.md 852 × 393): the feed is wider than tall.
+      final r = await bust(tester, const Size(852, 393));
+      expect(r.height, greaterThan(393 * 0.7));
+      expect(r.width, greaterThan(0));
+      expect(r.center.dx, lessThan(852 / 2));
+      expect(find.text('GO'), findsOneWidget);
+    });
+
+    testWidgets('portrait: tall text never squeezes the portrait below feed_host_min_pct', (tester) async {
+      final r = await bust(tester, const Size(360, 520));
+      expect(r.height, greaterThanOrEqualTo((520 - 2 * Tokens.spaceLg) * ph.feedHostMinPct / 100 - 1));
+      expect(r.top, lessThan(520 / 2));
     });
   });
 }
