@@ -1,4 +1,4 @@
-/// Game controller, specs/gamepad.md v1 (P0, vector module `gamepad`): raw controller state in per
+/// Game controller, specs/gamepad.md v2 (P0, vector module `gamepad`): raw controller state in per
 /// mille (axes, buttons in W3C standard order 0..15) to the drive input, the look vector and edge
 /// actions. Integers only; one step per frame of the game loop. The same code as
 /// web/src/gamepad/rules.ts.
@@ -19,19 +19,25 @@ const gamepadButtonIds = [
 
 /// Held actions per mode (spec "Config").
 const gamepadHeld = <String, List<String>>{
-  'drive': ['boost', 'brake', 'handbrake', 'horn', 'look_back'],
+  'drive': ['boost', 'brake', 'throttle', 'handbrake', 'horn', 'look_back'],
   'overlay': [],
   'minigame': ['pointer'],
 };
 
 /// Edge actions per mode (spec "Config").
 const gamepadEdge = <String, List<String>>{
-  'drive': ['hop', 'ctx1', 'ctx2', 'view_next', 'view_prev', 'radio_next', 'radio_prev', 'phone', 'hud'],
+  'drive': [
+    'hop', 'ctx1', 'ctx2', 'view_next', 'view_prev', 'radio_next', 'radio_prev', 'radio_toggle', 'daynight', //
+    'passport', 'phone', 'hud',
+  ],
   'overlay': ['confirm', 'back', 'close', 'tab_prev', 'tab_next', 'nav'],
   'minigame': ['pause', 'nav'],
 };
 
 const _navDirs = ['up', 'down', 'left', 'right'];
+
+/// v2: allowed left stick Y actions while driving.
+const gamepadStickActions = ['boost', 'handbrake', 'none'];
 
 class GamepadConfig {
   const GamepadConfig({
@@ -43,10 +49,16 @@ class GamepadConfig {
     required this.navOnPm,
     required this.navFirstMs,
     required this.navRepeatMs,
+    required this.yOnPm,
+    required this.yOffPm,
+    required this.stickUp,
+    required this.stickDown,
     required this.map,
   });
 
-  static const _ints = ['deadPm', 'expoPm', 'trigDeadPm', 'onPm', 'offPm', 'navOnPm', 'navFirstMs', 'navRepeatMs'];
+  static const _ints = [
+    'deadPm', 'expoPm', 'trigDeadPm', 'onPm', 'offPm', 'navOnPm', 'navFirstMs', 'navRepeatMs', 'yOnPm', 'yOffPm', //
+  ];
 
   /// Throws [ArgumentError] when a field is missing or not an integer, or the spec's "init selže" list.
   factory GamepadConfig.fromJson(Map<String, Object?> j) {
@@ -62,6 +74,8 @@ class GamepadConfig {
       if (row is! List || row.any((a) => a is! String)) bad();
       map[mode] = List.unmodifiable(row.cast<String>());
     }
+    final stick = j['stick'];
+    if (stick is! Map || stick['up'] is! String || stick['down'] is! String) bad();
     int i(String k) => j[k]! as int;
     return GamepadConfig(
       deadPm: i('deadPm'),
@@ -72,11 +86,21 @@ class GamepadConfig {
       navOnPm: i('navOnPm'),
       navFirstMs: i('navFirstMs'),
       navRepeatMs: i('navRepeatMs'),
+      yOnPm: i('yOnPm'),
+      yOffPm: i('yOffPm'),
+      stickUp: stick['up']! as String,
+      stickDown: stick['down']! as String,
       map: Map.unmodifiable(map),
     )..check();
   }
 
   final int deadPm, expoPm, trigDeadPm, onPm, offPm, navOnPm, navFirstMs, navRepeatMs;
+
+  /// v2: left stick Y hysteresis while driving.
+  final int yOnPm, yOffPm;
+
+  /// v2: left stick up / down action while driving (`boost`, `handbrake` or `none`).
+  final String stickUp, stickDown;
 
   /// Mode → 16 action names in button index order.
   final Map<String, List<String>> map;
@@ -86,6 +110,8 @@ class GamepadConfig {
     if (deadPm < 0 || deadPm >= 1000 || expoPm < 0 || expoPm > 1000) bad();
     if (trigDeadPm < 0 || trigDeadPm >= 1000 || offPm < 0 || offPm > onPm || onPm >= 1000) bad();
     if (navOnPm <= 0 || navOnPm > 1000 || navFirstMs < 1 || navRepeatMs < 1) bad();
+    if (yOffPm < 0 || yOffPm > yOnPm || yOnPm > 1000 || yOnPm <= 0) bad();
+    if (!gamepadStickActions.contains(stickUp) || !gamepadStickActions.contains(stickDown)) bad();
     for (final mode in gamepadModes) {
       final row = map[mode];
       if (row == null || row.length != 16) bad();
@@ -107,6 +133,9 @@ class GamepadConfig {
     'navOnPm': navOnPm,
     'navFirstMs': navFirstMs,
     'navRepeatMs': navRepeatMs,
+    'yOnPm': yOnPm,
+    'yOffPm': yOffPm,
+    'stick': {'up': stickUp, 'down': stickDown},
     'map': {for (final m in gamepadModes) m: map[m]},
   };
 }
@@ -125,6 +154,10 @@ GamepadConfig gamepadConfig(Tuning t) {
     navOnPm: g.navOnPm,
     navFirstMs: g.navRepeatFirstMs,
     navRepeatMs: g.navRepeatMs,
+    yOnPm: g.stickYOnPm,
+    yOffPm: g.stickYOffPm,
+    stickUp: g.map.stick.up,
+    stickDown: g.map.stick.down,
     map: {for (final mode in gamepadModes) mode: row(mode)},
   )..check();
 }
@@ -136,8 +169,10 @@ class GamepadState {
     this.blocked = 0,
     this.navDir = '',
     this.navMs = 0,
+    this.stickY = '',
     this.steer = 0,
     this.brake = 0,
+    this.throttle = 0,
     this.boost = false,
     this.handbrake = false,
     this.horn = false,
@@ -157,7 +192,13 @@ class GamepadState {
   /// `''`, `up`, `down`, `left`, `right`.
   String navDir;
   int navMs;
+
+  /// v2: left stick Y while driving with hysteresis: `''`, `up`, `down`, `held` (deflected at a mode change).
+  String stickY;
   int steer, brake;
+
+  /// v2: throttle 0..1000 (R2 analog, boost = full).
+  int throttle;
   bool boost, handbrake, horn, lookBack, pointer;
   int lx, ly, rx, ry;
   List<String> actions;
@@ -168,8 +209,10 @@ class GamepadState {
     'blocked': blocked,
     'navDir': navDir,
     'navMs': navMs,
+    'stickY': stickY,
     'steer': steer,
     'brake': brake,
+    'throttle': throttle,
     'boost': boost,
     'handbrake': handbrake,
     'horn': horn,
@@ -267,25 +310,48 @@ GamepadState gamepadStep(GamepadConfig c, GamepadState prev, GamepadAction a) {
     final ax = lx.abs();
     final st = (ax * (1000 - c.expoPm) * 1000 + c.expoPm * ax * ax) ~/ 1000000;
     s.steer = lx < 0 ? -st : st;
-    var brake = 0;
-    for (var i = 0; i < 16; i++) {
-      if (map[i] != 'brake' || (blocked & (1 << i)) != 0) continue;
-      final v = a.buttons[i];
-      // Triggers brake gradually from their own dead zone, not from the press threshold.
-      final analog = i == 6 || i == 7;
-      final b = analog
-          ? (v <= c.trigDeadPm ? 0 : ((v - c.trigDeadPm) * 1000) ~/ (1000 - c.trigDeadPm))
-          : (live & (1 << i)) != 0
-          ? 1000
-          : 0;
-      brake = math.max(brake, b);
+    // Max over the buttons with [action]: triggers gradually from their own dead zone, not from the
+    // press threshold; other buttons 1000 while live.
+    int pedal(String action) {
+      var out = 0;
+      for (var i = 0; i < 16; i++) {
+        if (map[i] != action || (blocked & (1 << i)) != 0) continue;
+        final v = a.buttons[i];
+        final analog = i == 6 || i == 7;
+        final b = analog
+            ? (v <= c.trigDeadPm ? 0 : ((v - c.trigDeadPm) * 1000) ~/ (1000 - c.trigDeadPm))
+            : (live & (1 << i)) != 0
+            ? 1000
+            : 0;
+        out = math.max(out, b);
+      }
+      return out;
     }
+
+    // v2: left stick Y with hysteresis.
+    var y = prev.stickY;
+    if (a.mode != prev.mode) {
+      y = ly.abs() > c.yOffPm ? 'held' : '';
+    } else if (y == 'held') {
+      y = ly.abs() <= c.yOffPm ? '' : 'held';
+    } else {
+      if (y == 'up' && ly < c.yOffPm) {
+        y = '';
+      } else if (y == 'down' && ly > -c.yOffPm) {
+        y = '';
+      }
+      if (y.isEmpty) y = ly >= c.yOnPm ? 'up' : (ly <= -c.yOnPm ? 'down' : '');
+    }
+    final p = y == 'up' ? c.stickUp : (y == 'down' ? c.stickDown : 'none');
     s
-      ..brake = brake
-      ..boost = held('boost')
-      ..handbrake = held('handbrake')
+      ..stickY = y
+      ..brake = pedal('brake')
+      ..throttle = pedal('throttle')
+      ..boost = held('boost') || p == 'boost'
+      ..handbrake = held('handbrake') || p == 'handbrake'
       ..horn = held('horn')
       ..lookBack = held('look_back');
+    if (s.boost) s.throttle = 1000;
   }
   // 5. pointer
   s.pointer = a.mode == 'minigame' && held('pointer');
@@ -347,7 +413,7 @@ class GamepadRules extends MgRules<GamepadState, GamepadAction, Map<String, Obje
   @override
   String get id => 'gamepad';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
 
   GamepadConfig? _cfg;
   GamepadConfig get config => _cfg ?? (throw StateError('gamepad: init first'));

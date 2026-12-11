@@ -230,7 +230,10 @@ class Car {
     if (!isMicro(spec) && _uturnSpin(input, dt, speedF, v.x, v.y, fx, fy)) return;
 
     // Longitudinal: auto-throttle to cruise (or top with boost), brake, reverse.
-    final wantSpeed = input.boost ? topSpeed : math.min(cruise, topSpeed);
+    // v8: with a controller throttle the wanted speed follows the trigger.
+    final pedal = input.pedal;
+    final pedalThr = input.boost ? 1.0 : input.throttle.clamp(0.0, 1.0).toDouble();
+    final wantSpeed = input.boost ? topSpeed : math.min(cruise * (pedal ? pedalThr : 1.0), topSpeed);
     var accel = 0.0;
     braking = false;
     reversing = false;
@@ -241,6 +244,16 @@ class Car {
       } else {
         reversing = true;
         accel = speedF > -t.reverseMaxMps ? -spec.power * powerScale * t.reversePower : 0;
+      }
+    } else if (pedal) {
+      // v8: throttle up to the wanted speed, engine braking above it; off the throttle it coasts.
+      if (pedalThr <= 0) {
+        accel = speedF > 0 ? -math.min(t.pedal.coastMps2, speedF / dt) : 0.0;
+      } else if (speedF > wantSpeed + t.overspeedMps) {
+        accel = -t.engineBrakeMps2;
+      } else if (speedF < wantSpeed) {
+        final k = 1 - math.pow((speedF / topSpeed).clamp(0.0, 1.0), 2).toDouble();
+        accel = spec.power * powerScale * pedalThr * k;
       }
     } else if (!input.coast) {
       final auto = input.throttle <= 0;
@@ -267,7 +280,7 @@ class Car {
     }
     this.accel = accel;
     final rearOff = -axleOffset;
-    final full = input.boost || input.throttle > 0;
+    final full = fullThrottle(input, t);
     // v6 power yaw: full throttle on a driven rear axle kicks the tail towards the steer, like the
     // handbrake, until the slip angle into the turn reaches power_yaw_max_slip_rad.
     if (d != null &&
@@ -308,7 +321,7 @@ class Car {
     final dvx = vx - _uturnVx, dvy = vy - _uturnVy;
     a
       ..handbrake = input.handbrake
-      ..throttle = input.boost || input.throttle > 0
+      ..throttle = fullThrottle(input, t)
       ..steerPm = (input.steer.clamp(-1.0, 1.0) * 1000).round()
       ..speedCms = (speedF * 100).floor()
       ..rotMrad = spinning ? (_uturnRot * 1000).floor() : 0
@@ -333,7 +346,7 @@ class Car {
       body.angularVelocity = 0;
     }
     if (g.phase == 'donut') {
-      _donutStep(input.boost || input.throttle > 0, dt, fx, fy);
+      _donutStep(fullThrottle(input, t), dt, fx, fy);
       return true;
     }
     if (g.phase != 'spin') return false;

@@ -34,6 +34,7 @@ import '../diag/perf_switches.dart';
 import '../gamepad/gamepad_service.dart';
 import '../gamepad/input_mix.dart';
 import '../gamepad/pad_drive.dart';
+import '../gamepad/throttle_hint.dart';
 import 'camera_view.dart';
 import 'pause.dart';
 import 'quality.dart';
@@ -264,7 +265,9 @@ class MetropoleGame extends Game {
     renderer.treeHidden = drive.treeFallen;
     // Tracks are part of the city even with trams switched off (specs/trams.md).
     _applySkin();
-    _tramsPainter = city.trams.isEmpty ? null : TramsPainter(city.trams, tuning.trams, decker: tramDecker(tuning.trams, city.id));
+    _tramsPainter = city.trams.isEmpty
+        ? null
+        : TramsPainter(city.trams, tuning.trams, decker: tramDecker(tuning.trams, city.id));
     camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
     // Every rescue move (specs/flow.md) puts the car elsewhere at once: the camera follows.
     drive.onRescue = (_) => camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
@@ -401,6 +404,10 @@ class MetropoleGame extends Game {
   /// U-turn hint (specs/drive.md v4 "Nápověda otočky"): set by the screen like [boostHint].
   UturnHint? uturnHint;
   void Function(BoostHintEvent e)? onUturnHint;
+
+  /// Throttle hint (specs/gamepad.md v2 "Nápověda plynu"): the screen shows `throttleHintPad`.
+  late final throttleHint = ThrottleHint(afterS: tuning.gamepad.throttleHintS, stopMps: tuning.drive.stopSpeedMps);
+  VoidCallback? onThrottleHint;
 
   /// A finished quick 180 (specs/drive.md v3 "HUD"): the screen shows "Otočka!". Finished turns
   /// of the current car are counted, so several fixed steps per frame never lose one.
@@ -679,7 +686,11 @@ class MetropoleGame extends Game {
 
   /// Keyboard devices (specs/controls.md v4: desktop platforms) draw the touch pads only after the
   /// first touch; phones and tablets draw them from the start.
-  bool touchSeen = !const {TargetPlatform.macOS, TargetPlatform.windows, TargetPlatform.linux}.contains(defaultTargetPlatform);
+  bool touchSeen = !const {
+    TargetPlatform.macOS,
+    TargetPlatform.windows,
+    TargetPlatform.linux,
+  }.contains(defaultTargetPlatform);
 
   // Pointer events arrive from a Listener wrapping the GameWidget.
   void pointerDown(int id, ui.Offset p, {ui.PointerDeviceKind kind = ui.PointerDeviceKind.touch}) {
@@ -783,6 +794,17 @@ class MetropoleGame extends Game {
         final e = uh.step(stepDt, input.handbrake, car.speed, u.phase == 'spin' || u.turns > 0);
         if (e != null) onUturnHint?.call(e);
       }
+      if (pilot == null &&
+          throttleHint.step(
+            stepDt,
+            pad: mode == 'drive' && pad.active.value == InputDevice.gamepad,
+            speed: car.speed,
+            throttle: input.throttle,
+            brake: input.brake,
+            boost: input.boost,
+          )) {
+        onThrottleHint?.call();
+      }
       police.update(stepDt);
       _policeClock += stepDt;
       // Test drive countdown in game time (specs/testdrive.md "Odpočet").
@@ -802,7 +824,7 @@ class MetropoleGame extends Game {
             forwardSpeed: c.forwardSpeed,
             accel: c.accel,
             power: c.spec.power * c.powerScale,
-            fullThrottle: input.boost || input.throttle > 0,
+            fullThrottle: fullThrottle(input, tuning.drive),
             rearSlip: c.rearSlip,
             braking: c.braking,
             surface: c.layer == 0 ? drive.surface.name : 'asphalt',
@@ -885,9 +907,7 @@ class MetropoleGame extends Game {
         gradePct: gradePct,
         altitudeM: altitudeM,
         quality: quality.label,
-        perfTop: [
-          for (final s in profile.ranked().take(tuning.diag.perfTop)) (s, profile.avgMs[s.index]),
-        ],
+        perfTop: [for (final s in profile.ranked().take(tuning.diag.perfTop)) (s, profile.avgMs[s.index])],
         steps: profile.stepsAvg.ceil(),
         bodies: bodyCount,
         street: edge?.name ?? '',

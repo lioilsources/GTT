@@ -6,12 +6,12 @@ import 'package:rules_core/rules_core.dart' show IllegalAction;
 import 'package:rules_core/vector_test_support.dart';
 import 'package:shared_gen/shared_gen.dart' show Tuning;
 
-/// Game controller (specs/gamepad.md v1); the same cases as the web module.
+/// Game controller (specs/gamepad.md v2); the same cases as the web module.
 final tuning = Tuning.fromYaml(File('../../content/tuning.yaml').readAsStringSync());
 
 void main() {
   test('vectors/gamepad.json', () {
-    expect(GamepadRules().specVersion, 1);
+    expect(GamepadRules().specVersion, 2);
     expect(checkVectors(GamepadRules()), isEmpty);
   });
 
@@ -50,7 +50,7 @@ void main() {
     expect(() => r.apply(s, const GamepadAction(dtMs: -1)), throwsA(isA<IllegalAction>()));
   });
 
-  test('safety latch: A held while a card closes does not boost until released', () {
+  test('safety latch: A held while a card closes does not fire the context action until released', () {
     final r = GamepadRules();
     var s = r.initWith(gamepadConfig(tuning));
     final a = List.filled(16, 0)..[0] = 1000;
@@ -58,9 +58,9 @@ void main() {
     s = r.apply(s, GamepadAction(mode: 'overlay', buttons: a));
     expect(s.actions, ['confirm']);
     s = r.apply(s, GamepadAction(buttons: a));
-    expect(s.boost, isFalse);
+    expect(s.actions, isEmpty);
     s = r.apply(s, const GamepadAction());
     s = r.apply(s, GamepadAction(buttons: a));
-    expect(s.boost, isTrue);
+    expect(s.actions, ['ctx1']);
   });
 }

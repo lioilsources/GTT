@@ -35,7 +35,7 @@ void main() {
       expect(c.minSpeedCms, (t.uturn.minMps * 100).round());
       expect(c.windowSteps, (t.uturn.windowS * t.stepHz).round());
       expect(c.maxSteps, (t.uturn.maxS * t.stepHz).round());
-      expect(UturnRules().specVersion, 7);
+      expect(UturnRules().specVersion, 8);
     });
 
     test('illegal steer is rejected', () {

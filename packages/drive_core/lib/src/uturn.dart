@@ -252,7 +252,7 @@ class UturnRules extends MgRules<UturnState, UturnAction, Map<String, Object?>> 
   @override
   String get id => 'drive';
   @override
-  int get specVersion => 7;
+  int get specVersion => 8;
 
   UturnConfig? _cfg;
   UturnConfig get config => _cfg ?? (throw StateError('drive: init first'));

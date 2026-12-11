@@ -19,8 +19,8 @@ String padMode(Iterable<GameOverlay> open) {
 /// no horn, the button does nothing.
 VoidCallback? coopPadHorn;
 
-/// Context buttons in the order of specs/gamepad.md "Akce jízdy": X = the first visible one, Y =
-/// the second.
+/// Context buttons in the order of specs/gamepad.md "Akce jízdy": `ctx1` (A) = the first visible
+/// one, `ctx2` (R1) = the second.
 enum CtxKind { boothAnswer, photo, shop, play, car, travel, toRoad }
 
 /// The registry the context buttons report into: each kind gives its action while its button is
@@ -33,6 +33,12 @@ class ContextButtons {
 
   /// The visible buttons' actions in priority order.
   List<VoidCallback> visible() => [for (final k in CtxKind.values) ?_visible[k]?.call()];
+
+  /// The kinds of the visible buttons in the same order (the HUD badges).
+  List<CtxKind> visibleKinds() => [
+    for (final k in CtxKind.values)
+      if (_visible[k]?.call() != null) k,
+  ];
 }
 
 /// The button id (`a`, `r1`, …) that does [action] while driving, null when none
@@ -78,6 +84,18 @@ class PadDrive {
   /// The HUD hidden by the `hud` action; not saved, visible after start and after a disconnect.
   final hudHidden = ValueNotifier<bool>(false);
 
+  /// Kinds of the visible context buttons in `ctx1`, `ctx2` order; refreshed every step while the
+  /// controller is the active device (the letters of the context buttons).
+  final ctxShown = ValueNotifier<List<CtxKind>>(const []);
+
+  /// The edge action that triggers the context button [kind] now (`ctx1`, `ctx2`), null when it
+  /// is neither the first nor the second visible one.
+  String? ctxAction(CtxKind kind) => switch (ctxShown.value.indexOf(kind)) {
+    0 => 'ctx1',
+    1 => 'ctx2',
+    _ => null,
+  };
+
   /// Mode of the last step.
   String mode = 'drive';
 
@@ -107,18 +125,28 @@ class PadDrive {
         buttons: live ? List.of(r.buttons) : _zeroButtons,
       ),
     );
-    input
-      ..reset()
-      ..steer = state.steer / 1000
-      ..brake = state.brake / 1000
-      ..boost = state.boost
-      ..handbrake = state.handbrake;
     if (state.down != 0 || state.lx != 0 || state.ly != 0 || state.rx != 0 || state.ry != 0) {
       active.value = InputDevice.gamepad;
     }
     if (keyboard.downs != _keyDowns) {
       _keyDowns = keyboard.downs;
       active.value = InputDevice.keyboard;
+    }
+    // Throttle from the controller (specs/gamepad.md v2 "Plyn", specs/drive.md v8) only while it is
+    // the active device; touch and keyboard keep the automatic cruise. The game does not step the
+    // pad under the autopilot, and `?bench` disables the service.
+    final pad = service.enabled && active.value == InputDevice.gamepad;
+    input
+      ..reset()
+      ..steer = state.steer / 1000
+      ..brake = state.brake / 1000
+      ..throttle = state.throttle / 1000
+      ..pedal = pad
+      ..boost = state.boost
+      ..handbrake = state.handbrake;
+    if (pad) {
+      final k = context.visibleKinds();
+      if (!listEquals(k, ctxShown.value)) ctxShown.value = k;
     }
     if (state.horn && !_horn) onHorn?.call();
     _horn = state.horn;
@@ -145,5 +173,6 @@ class PadDrive {
     keyboard.dispose();
     active.dispose();
     hudHidden.dispose();
+    ctxShown.dispose();
   }
 }
