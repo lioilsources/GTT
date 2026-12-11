@@ -36,7 +36,11 @@
   "photo_university_gate": 2631,
   "photo_valiasr_planes": 2632
  },
- "souvenirs": {},
+ "souvenirs": {
+  "souvenir_carpet_bazaar": 2641,
+  "souvenir_miniature_ferdowsi": 2641,
+  "souvenir_turquoise_manouchehri": 2641
+ },
  "_fix": {
   "postcards/city_theater_tehran": [
    [
