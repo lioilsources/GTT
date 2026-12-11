@@ -28,7 +28,8 @@ a ladicí prvky HUD skryje. Videa, snímky ani zvuk nepatří do gitu.
   `gallery`, `mg_<id>` z `i18n/cs.json`, jména měst z `content/cities/<id>/city.yaml`.
   Rádio: offline render stanice (`web/scripts/radioRender.ts`), úvod a vtip z `assets/radio/`
   se ztlumením hudby podle `radio.talk` a českými titulky (u cizích jazyků z komentářů `# cs:`
-  v `content/radio/jokes.<lang>.yaml`). Hongkong nemá namluvené vtipy, hraje jen rádio.
+  v `content/radio/jokes.<city>.yaml`, cesty klipů z `assets/radio/talk.json`). Hongkong nemá
+  namluvené vtipy, hraje jen rádio.
   Pneumatiky: syntetické kvílení vrstvené s efektem ze SPARKu, na snímcích se smykem.
   Hlasitost −14 LUFS (dvouprůchodový `loudnorm`). Záblesky ve stroboskopu jen bílé, nejvýš
   60 % na jeden snímek a nejvýš 2 za sekundu.

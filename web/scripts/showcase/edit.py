@@ -75,9 +75,9 @@ def city_names():
     return names
 
 
-def joke_texts(lang, intro, joke):
-    """(intro, joke) Czech text: the line itself for cs, else its `# cs:` comment."""
-    lines = open(os.path.join(A.repo, 'content', 'radio', f'jokes.{lang}.yaml')).read().splitlines()
+def joke_texts(city, lang, intro, joke):
+    """(intro, joke) Czech text: the line itself for cs, else its `# cs:` comment (one file per city)."""
+    lines = open(os.path.join(A.repo, 'content', 'radio', f'jokes.{city}.yaml')).read().splitlines()
     out = []
     for want in (intro, joke):
         for i, l in enumerate(lines):
@@ -479,9 +479,12 @@ def radio_parts(city):
     parts = []
     if city in JOKES:
         lang, i, j = JOKES[city]
-        texts = joke_texts(lang, i, j)
+        texts = joke_texts(city, lang, i, j)
+        # Clip paths from talk.json: the clips of a city live in its own folder (specs/radiotalk.md v2).
+        talk = json.load(open(os.path.join(A.repo, 'assets', 'radio', 'talk.json')))['cities'][city]
+        clips = {os.path.splitext(os.path.basename(p))[0]: p for p in talk['intros'] + talk['jokes']}
         for cid, txt in zip((i, j), texts):
-            parts.append((load(os.path.join(A.repo, 'assets', 'radio', lang, f'{cid}.mp3')), txt))
+            parts.append((load(os.path.join(A.repo, 'assets', clips[cid])), txt))
     return station, parts
 
 
