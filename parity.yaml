@@ -137,14 +137,14 @@
   web: done
   checks: {flutter: pass, web: pass}
 - id: F-022
-  name: Feed deck selection (6 cards; v2 prev = back to the previous card)
+  name: Feed deck selection (6 cards; v3 ring both ways, only less/accept remove a card)
   level: P0
-  spec: specs/feed.md@2
+  spec: specs/feed.md@3
   vectors: vectors/feed.json
   lead: web
-  flutter: wip
-  web: wip
-  checks: {flutter: pending, web: pending}
+  flutter: done
+  web: done
+  checks: {flutter: pass, web: pass}
 - id: F-023
   name: Phone, Map and GPS navigation UI (v5 TikTok feed swipe)
   level: P2
@@ -1291,5 +1291,5 @@
   spec: specs/feed.md@3
   vectors: vectors/feed.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
