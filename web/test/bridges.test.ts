@@ -515,6 +515,16 @@ const worldOf = (city: City): Promise<DriveWorld> => {
   return w;
 };
 
+/**
+ * Drops the cached packs, chunks and worlds of every other city before a per-city test: with 14 packs
+ * (M13–M20) the caches outgrew the 4 GB heap of the CI runner. A city that comes back is loaded again.
+ */
+function keepOnly(id: string): void {
+  for (const k of [...chunkCache.keys()]) if (!k.startsWith(`${id}/`)) chunkCache.delete(k);
+  for (const k of [...loaded.keys()]) if (k !== id) loaded.delete(k);
+  for (const k of [...worlds.keys()]) if (k !== id) worlds.delete(k);
+}
+
 /** Polyline of edges walked from node to node, as a Route; the chain = the structure edges. */
 function routeOf(steps: { e: RoadEdge; from: number }[]): Route {
   const pts: number[] = [];
@@ -700,6 +710,7 @@ const known = (id: string, label: string, rev: boolean): boolean => (KNOWN[id] ?
 describe.skipIf(ALL.length === 0)('L-S11: bank to bank over every bridge of every pack', () => {
   for (const id of ALL) {
     it(`${id}: every bridge, both ways, on the deck`, async () => {
+      keepOnly(id);
       const city = await cityOf(id);
       const { list, oneFoot } = bridgeCrossings(city);
       expect(list.length, `${id}: bridges with two ramps`).toBeGreaterThan(0);
@@ -761,6 +772,7 @@ const NO_UNDERPASS = new Set(['paris', 'berlin']);
 describe.skipIf(ALL.length === 0)('L-S11: onto a deck only from its ramp; under it along the road', () => {
   for (const id of ALL) {
     it(`${id}: roads under bridges pass through on layer 0`, async () => {
+      keepOnly(id);
       const city = await cityOf(id);
       const list = underpasses(city, 40);
       // Paris and Berlin (M14, M16): every deck in the pack crosses water (Seine, Spree, canals), no road runs under one.
@@ -858,6 +870,7 @@ const NATURE = ALL.filter((id) => id !== 'tokyo');
 describe.skipIf(NATURE.length === 0)('L-S11: off the bank into the water = fall and tow', () => {
   for (const id of NATURE) {
     it(`${id}: driving off the bank anywhere falls in`, async () => {
+      keepOnly(id);
       const city = await cityOf(id);
       if (city.manifest.natureVersion === 0) return;
       const d = await worldOf(city);
@@ -866,7 +879,8 @@ describe.skipIf(NATURE.length === 0)('L-S11: off the bank into the water = fall 
       for (const ch of city.manifest.chunks) all.pts.push((ch.x + 0.5) * city.chunkM, (ch.y + 0.5) * city.chunkM);
       await loadAround(d, city, all, 0);
       const spots = bankSpots(city, d, 60);
-      expect(spots.length, `${id}: bank spots`).toBeGreaterThan(10);
+      // Tehran (M18) has only park ponds and pools, no river or sea: fewer banks to drive off.
+      expect(spots.length, `${id}: bank spots`).toBeGreaterThan(id === 'tehran' ? 4 : 10);
       const bad: string[] = [];
       let reached = 0;
       for (const sp of spots) {
