@@ -1,0 +1,32 @@
+# La Habana – chistes de Pepito y cuentos cubanos, contados con nuestras palabras (specs/radiotalk.md).
+lang: es
+city: havana
+voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: es, speed: 1.0}
+intros:
+  - {id: i1, text: "Y ahora, un chiste."}
+  # cs: A teď vtip.
+  - {id: i2, text: "Antes de la próxima canción, un cuento de Pepito."}
+  # cs: Před další písničkou historka o Pepitovi (kubánský Pepíček).
+  - {id: i3, text: "La Habana, este chiste viejo es para ustedes."}
+  # cs: Havano, tenhle starý vtip je pro vás.
+jokes:
+  - {id: j01, text: "«Pepito, ¿por qué llegas tarde?» «Es que soñé que me iba de paseo a Varadero, maestra, y la guagua de regreso se demoró muchísimo.»"}
+  # cs: „Pepito, proč jdeš pozdě?“ „Zdálo se mi, že jedu na výlet do Varadera, paní učitelko, a autobus (guagua, kubánsky) zpátky strašně dlouho nejel.“
+  - {id: j02, text: "«Pepito, si tienes diez mangos y te comes cuatro, ¿qué tienes?» «¡Una barriga muy contenta, maestra!»"}
+  # cs: „Pepito, když máš deset mang a čtyři sníš, co máš?“ „Moc spokojené břicho, paní učitelko!“
+  - {id: j03, text: "«Mamá, ¿me das un peso para un viejito que está gritando en la esquina?» «¡Qué niño tan bueno! ¿Y qué grita el viejito?» «¡Coquitos, coquitos, a peso el coquito!»"}
+  # cs: „Mami, dáš mi peso pro jednoho dědečka, co křičí na rohu?“ „Ty jsi ale hodný kluk! A co ten dědeček křičí?“ „Kokosky, kokosky, kokoska za peso!“
+  - {id: j04, text: "«Papá, ¿tú sabes escribir con los ojos cerrados?» «Claro que sí, Pepito.» «Entonces cierra los ojos y fírmame las notas.»"}
+  # cs: „Tati, umíš psát se zavřenýma očima?“ „Jasně, Pepito.“ „Tak zavři oči a podepiš mi vysvědčení.“
+  - {id: j05, text: "«Pepito, ¿cuál es el animal más antiguo?» «La cebra, maestra, porque está en blanco y negro.»"}
+  # cs: „Pepito, které zvíře je nejstarší?“ „Zebra, paní učitelko, protože je černobílá.“
+  - {id: j06, text: "¿Qué le dijo un pez a otro pez? Nada."}
+  # cs: Co řekla jedna ryba druhé? Nic (nada = nic i plave). – slovní hříčka
+  - {id: j07, text: "¿Qué le dijo el número uno al número diez? Para ser como yo, tienes que ser sincero."}
+  # cs: Co řekla jednička desítce? Abys byla jako já, musíš být upřímná (sincero = upřímný i „bez nuly“). – slovní hříčka
+  - {id: j08, text: "¿Cuál es el colmo de un jardinero? Que su novia lo deje plantado."}
+  # cs: Co je vrcholem smůly pro zahradníka? Když ho dívka nechá stát (dejar plantado = nechat čekat i zasadit). – slovní hříčka
+  - {id: j09, text: "En La Habana hace tanto calor que las gallinas ponen los huevos ya fritos."}
+  # cs: V Havaně je takové horko, že slepice snášejí vejce rovnou smažená.
+  - {id: j10, text: "Un viejito juega dominó en el parque con su perro. Un turista se asombra: «¡Qué perro tan inteligente!» «No crea, ya perdió tres partidas seguidas.»"}
+  # cs: Dědeček hraje v parku domino se svým psem. Turista žasne: „To je ale chytrý pes!“ „Ale kdepak, prohrál už tři partie po sobě.“

@@ -1,0 +1,33 @@
+# London – doctor, doctor jokes, cracker jokes and a bit of British weather, retold (specs/radiotalk.md).
+# Not the New York set: a British voice and British jokes (one set per city, version 2).
+lang: en
+city: london
+voice: {engine: kokoro, model: kokoro-82m, voice: bm_george, language: en-gb, speed: 1.0}
+intros:
+  - {id: i1, text: "Right then, here's a little joke for you."}
+  # cs: Tak jo, tady je pro vás malý vtip.
+  - {id: i2, text: "Before the next song, one from the cracker box."}
+  # cs: Před další písničkou jeden z krabice crackerů (vánoční papírové bonbóny s vtipy).
+  - {id: i3, text: "London, this old one's for you."}
+  # cs: Londýne, tenhle starý je pro vás.
+jokes:
+  - {id: j01, text: "Doctor, doctor, I feel like a pair of curtains! Oh, pull yourself together."}
+  # cs: Pane doktore, připadám si jako záclony! – Tak se seberte (pull yourself together = seberte se i zatáhněte se). – slovní hříčka
+  - {id: j02, text: "Doctor, doctor, I keep thinking I'm invisible. Who said that?"}
+  # cs: Pane doktore, pořád si myslím, že jsem neviditelný. – Kdo to řekl?
+  - {id: j03, text: "Doctor, doctor, I think I'm a bridge. Goodness, what's come over you? Two cars, a lorry and a bus."}
+  # cs: Pane doktore, myslím, že jsem most. – Proboha, co vás to popadlo (what's come over you = co vás popadlo i co přes vás přejelo)? – Dvě auta, náklaďák a autobus.
+  - {id: j04, text: "Doctor, doctor, I've broken my arm in two places. Well, I wouldn't go back to either of them."}
+  # cs: Pane doktore, zlomil jsem si ruku na dvou místech. – Tak bych se na ta místa už nevracel.
+  - {id: j05, text: "What do you call a dinosaur with a very big vocabulary? A thesaurus."}
+  # cs: Jak se říká dinosaurovi s obrovskou slovní zásobou? Thesaurus (slovník synonym). – slovní hříčka
+  - {id: j06, text: "Why did the tomato blush? Because it saw the salad dressing."}
+  # cs: Proč se rajče začervenalo? Vidělo, jak se salát obléká (dressing = zálivka i oblékání). – slovní hříčka
+  - {id: j07, text: "A tourist stops a Londoner and asks: excuse me, how do I get to the Royal Albert Hall? The Londoner thinks for a moment and says: practise, practise, practise."}
+  # cs: Turista zastaví Londýňana: „Promiňte, jak se dostanu do Royal Albert Hall (koncertní síň)?“ Londýňan chvíli přemýšlí: „Cvičit, cvičit, cvičit.“
+  - {id: j08, text: "In Britain we have two seasons: winter, and the third week of July."}
+  # cs: V Británii máme dvě roční období: zimu a třetí týden v červenci.
+  - {id: j09, text: "An Englishman sees a long queue. He has no idea what it's for, so he joins it anyway. After all, it looks like a very good queue."}
+  # cs: Angličan uvidí dlouhou frontu. Netuší, na co je, tak se do ní stejně postaví. Vypadá totiž jako moc dobrá fronta.
+  - {id: j10, text: "I used to be a train driver, but I got sidetracked."}
+  # cs: Býval jsem strojvůdcem, ale odbočil jsem (sidetracked = odvedený na vedlejší kolej i rozptýlený). – slovní hříčka

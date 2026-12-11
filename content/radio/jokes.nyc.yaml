@@ -1,6 +1,7 @@
 # New York – dad jokes and knock-knock jokes, retold (specs/radiotalk.md).
 lang: en
 city: nyc
+dir: en   # clips recorded under version 1 stay in assets/radio/en/
 voice: {engine: kokoro, model: kokoro-82m, voice: am_michael, language: en-us, speed: 1.0}
 intros:
   - {id: i1, text: "And now, a little something to make you smile."}

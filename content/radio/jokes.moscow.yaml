@@ -1,6 +1,7 @@
 # Москва – анекдоты про Штирлица, Вовочку и Чапаева, пересказанные (specs/radiotalk.md).
 lang: ru
 city: moscow
+dir: ru   # clips recorded under version 1 stay in assets/radio/ru/
 voice: {engine: chatterbox, model: chatterbox-multilingual, voice: default, language: ru, speed: 1.0}
 intros:
   - {id: i1, text: "А сейчас — анекдот."}

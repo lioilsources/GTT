@@ -1,0 +1,34 @@
+# تهران – قصه‌های ملا نصرالدین، به زبان خودمان (specs/radiotalk.md). Persian (fa), not the Istanbul stories.
+# Not voiced: no TTS on SPARK speaks Persian (specs/radiotalk.md "Teherán"); the city plays without breaks.
+lang: fa
+city: tehran
+voiced: false   # no Persian TTS on SPARK
+voice: null
+intros:
+  - {id: i1, text: "و حالا، یک لطیفه."}
+  # cs: A teď vtip.
+  - {id: i2, text: "پیش از آهنگ بعدی، یک قصه‌ی کوتاه از ملا نصرالدین."}
+  # cs: Před další písničkou krátký příběh o Mullovi Nasreddinovi.
+  - {id: i3, text: "تهران، این لطیفه‌ی قدیمی تقدیم به شما."}
+  # cs: Teheráne, tahle stará anekdota je pro vás.
+jokes:
+  - {id: j01, text: "مردی فقیر نانش را روی بخار دیگِ یک آشپزخانه گرفت تا بوی غذا به آن بخورد. آشپز پول بو را خواست. کار به ملا نصرالدین کشید. ملا چند سکه از جیبش درآورد، کنار گوش آشپز تکان داد و گفت: «بوی غذا را با صدای پول حساب کردیم.»"}
+  # cs: Chudák drží chleba nad párou z hrnce v kuchyni, aby nasákl vůni jídla. Kuchař po něm chce zaplatit za vůni. Spor rozsuzuje Mulla Nasreddin. Vytáhne z kapsy pár mincí, zacinká jimi kuchaři u ucha a řekne: „Za vůni jídla jsme zaplatili zvukem peněz.“
+  - {id: j02, text: "ملا سه کیلو گوشت خرید و به خانه برد. شب زنش گفت: «گربه همه‌ی گوشت را خورد.» ملا گربه را گرفت و وزن کرد: درست سه کیلو. گفت: «اگر این گربه است، پس گوشت کجاست؟ و اگر این گوشت است، پس گربه کجاست؟»"}
+  # cs: Mulla koupí tři kila masa. Večer mu žena řekne: „Kočka všechno maso snědla.“ Mulla kočku chytí a zváží: přesně tři kila. „Jestli je tohle kočka, kde je maso? A jestli je tohle maso, kde je kočka?“
+  - {id: j03, text: "ملا سوار الاغش بود و یک کیسه‌ی سنگین گندم را روی شانه‌ی خودش گذاشته بود. پرسیدند: «چرا کیسه را روی الاغ نمی‌گذاری؟» گفت: «این حیوان بیچاره خودِ مرا می‌برد، دیگر بار کیسه را هم بکشد؟ انصاف نیست.»"}
+  # cs: Mulla jede na oslu a těžký pytel pšenice nese na vlastním rameni. „Proč ten pytel nepoložíš na osla?“ „Chudák zvíře už nese mě, má táhnout ještě pytel? To by nebylo spravedlivé.“
+  - {id: j04, text: "ملا قاضی شده بود. اولی شکایتش را گفت و ملا گفت: «حق با توست.» دومی جوابش را گفت و ملا گفت: «حق با توست.» زنش از پشت در گفت: «هر دو که نمی‌توانند حق داشته باشند!» ملا گفت: «زن، حق با تو هم هست.»"}
+  # cs: Mulla je soudcem. První si stěžuje a Mulla řekne: „Máš pravdu.“ Druhý odpoví a Mulla řekne: „Máš pravdu.“ Žena za dveřmi namítne: „Oba přece nemůžou mít pravdu!“ „Ženo, i ty máš pravdu.“
+  - {id: j05, text: "ملا روی شاخه‌ی درختی نشسته بود و همان شاخه را از طرف تنه اره می‌کرد. رهگذری گفت: «ملا، الان می‌افتی!» ملا اعتنا نکرد و چند لحظه بعد با شاخه به زمین افتاد. بلند شد، دنبال رهگذر دوید و گفت: «تو که آینده را می‌دانی، بگو فردا باران می‌آید یا نه؟»"}
+  # cs: Mulla sedí na větvi stromu a řeže ji u kmene. Kolemjdoucí volá: „Mullo, hned spadneš!“ Mulla si ho nevšímá a za chvíli s větví spadne na zem. Vstane, doběhne kolemjdoucího: „Když ty znáš budoucnost, řekni mi, jestli zítra bude pršet?“
+  - {id: j06, text: "از ملا پرسیدند: «چند سال داری؟» گفت: «چهل.» ده سال بعد دوباره پرسیدند و باز گفت: «چهل.» گفتند: «ده سال پیش هم گفتی چهل!» ملا گفت: «مرد یک حرف می‌زند، نه دو حرف.»"}
+  # cs: „Kolik ti je let?“ „Čtyřicet.“ Za deset let se zeptají znovu: „Čtyřicet.“ „Vždyť před deseti lety jsi taky říkal čtyřicet!“ „Chlap má jedno slovo, ne dvě.“
+  - {id: j07, text: "همسایه آمد طناب ملا را قرض بگیرد. ملا گفت: «نمی‌شود، رویش آرد پهن کرده‌ام.» همسایه گفت: «آرد را که روی طناب پهن نمی‌کنند!» ملا گفت: «وقتی آدم نخواهد طنابش را قرض بدهد، می‌کنند.»"}
+  # cs: Soused si chce půjčit Mullův provaz. „Nejde, suším na něm mouku.“ „Mouka se přece na provaze nesuší!“ „Když člověk nechce provaz půjčit, tak se suší.“
+  - {id: j08, text: "از ملا پرسیدند: «ماه مفیدتر است یا خورشید؟» گفت: «معلوم است، ماه. خورشید روز درمی‌آید که هوا خودش روشن است، ولی ماه شب درمی‌آید که تاریک است و به نورش احتیاج داریم.»"}
+  # cs: „Co je užitečnější, měsíc, nebo slunce?“ „To je jasné, měsíc. Slunce vychází ve dne, kdy je i tak světlo, ale měsíc svítí v noci, kdy je tma a jeho světlo potřebujeme.“
+  - {id: j09, text: "ملا ده الاغ را به بازار می‌برد. سوار یکی شد و شمرد: نه تا! پیاده شد و شمرد: ده تا. دوباره سوار شد: نه تا. آخر سر گفت: «پیاده می‌روم. پیاده که باشم، یک الاغ بیشتر دارم.»"}
+  # cs: Mulla žene na trh deset oslů. Sedne na jednoho a počítá: devět! Sesedne a počítá: deset. Znovu nasedne: devět. Nakonec řekne: „Půjdu pěšky. Když jdu pěšky, mám o osla víc.“
+  - {id: j10, text: "الاغ ملا گم شد. ملا در کوچه‌ها می‌گشت و می‌گفت: «چه خوب شد! چه خوب شد!» پرسیدند: «الاغت گم شده، چه چیزش خوب است؟» گفت: «خوب شد که خودم سوارش نبودم، وگرنه من هم گم می‌شدم.»"}
+  # cs: Mullovi se ztratí osel. Mulla chodí po uličkách a volá: „To je dobře! To je dobře!“ „Ztratil se ti osel, co je na tom dobrého?“ „Dobře, že jsem na něm zrovna neseděl, jinak bych se ztratil taky.“

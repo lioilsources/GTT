@@ -1,83 +1,63 @@
 {
  "cities": {
-  "prague": {
-   "lang": "cs",
+  "berlin": {
+   "lang": "de",
    "intros": [
-    "radio/cs/i1.mp3",
-    "radio/cs/i2.mp3",
-    "radio/cs/i3.mp3"
+    "radio/berlin/i1.mp3",
+    "radio/berlin/i2.mp3",
+    "radio/berlin/i3.mp3"
    ],
    "jokes": [
-    "radio/cs/j01.mp3",
-    "radio/cs/j02.mp3",
-    "radio/cs/j03.mp3",
-    "radio/cs/j04.mp3",
-    "radio/cs/j05.mp3",
-    "radio/cs/j06.mp3",
-    "radio/cs/j07.mp3",
-    "radio/cs/j08.mp3",
-    "radio/cs/j09.mp3",
-    "radio/cs/j10.mp3"
+    "radio/berlin/j01.mp3",
+    "radio/berlin/j02.mp3",
+    "radio/berlin/j03.mp3",
+    "radio/berlin/j04.mp3",
+    "radio/berlin/j05.mp3",
+    "radio/berlin/j06.mp3",
+    "radio/berlin/j07.mp3",
+    "radio/berlin/j08.mp3",
+    "radio/berlin/j09.mp3",
+    "radio/berlin/j10.mp3"
    ]
   },
-  "nyc": {
-   "lang": "en",
+  "buenosaires": {
+   "lang": "es",
    "intros": [
-    "radio/en/i1.mp3",
-    "radio/en/i2.mp3",
-    "radio/en/i3.mp3"
+    "radio/buenosaires/i1.mp3",
+    "radio/buenosaires/i2.mp3",
+    "radio/buenosaires/i3.mp3"
    ],
    "jokes": [
-    "radio/en/j01.mp3",
-    "radio/en/j02.mp3",
-    "radio/en/j03.mp3",
-    "radio/en/j04.mp3",
-    "radio/en/j05.mp3",
-    "radio/en/j06.mp3",
-    "radio/en/j07.mp3",
-    "radio/en/j08.mp3",
-    "radio/en/j09.mp3",
-    "radio/en/j10.mp3"
+    "radio/buenosaires/j01.mp3",
+    "radio/buenosaires/j02.mp3",
+    "radio/buenosaires/j03.mp3",
+    "radio/buenosaires/j04.mp3",
+    "radio/buenosaires/j05.mp3",
+    "radio/buenosaires/j06.mp3",
+    "radio/buenosaires/j07.mp3",
+    "radio/buenosaires/j08.mp3",
+    "radio/buenosaires/j09.mp3",
+    "radio/buenosaires/j10.mp3"
    ]
   },
-  "tokyo": {
-   "lang": "ja",
+  "havana": {
+   "lang": "es",
    "intros": [
-    "radio/ja/i1.mp3",
-    "radio/ja/i2.mp3",
-    "radio/ja/i3.mp3"
+    "radio/havana/i1.mp3",
+    "radio/havana/i2.mp3",
+    "radio/havana/i3.mp3"
    ],
    "jokes": [
-    "radio/ja/j01.mp3",
-    "radio/ja/j02.mp3",
-    "radio/ja/j03.mp3",
-    "radio/ja/j04.mp3",
-    "radio/ja/j05.mp3",
-    "radio/ja/j06.mp3",
-    "radio/ja/j07.mp3",
-    "radio/ja/j08.mp3",
-    "radio/ja/j09.mp3",
-    "radio/ja/j10.mp3"
-   ]
-  },
-  "moscow": {
-   "lang": "ru",
-   "intros": [
-    "radio/ru/i1.mp3",
-    "radio/ru/i2.mp3",
-    "radio/ru/i3.mp3"
-   ],
-   "jokes": [
-    "radio/ru/j01.mp3",
-    "radio/ru/j02.mp3",
-    "radio/ru/j03.mp3",
-    "radio/ru/j04.mp3",
-    "radio/ru/j05.mp3",
-    "radio/ru/j06.mp3",
-    "radio/ru/j07.mp3",
-    "radio/ru/j08.mp3",
-    "radio/ru/j09.mp3",
-    "radio/ru/j10.mp3"
+    "radio/havana/j01.mp3",
+    "radio/havana/j02.mp3",
+    "radio/havana/j03.mp3",
+    "radio/havana/j04.mp3",
+    "radio/havana/j05.mp3",
+    "radio/havana/j06.mp3",
+    "radio/havana/j07.mp3",
+    "radio/havana/j08.mp3",
+    "radio/havana/j09.mp3",
+    "radio/havana/j10.mp3"
    ]
   },
   "istanbul": {
@@ -100,6 +80,126 @@
     "radio/tr/j10.mp3"
    ]
   },
+  "jakarta": {
+   "lang": "id",
+   "intros": [
+    "radio/jakarta/i1.mp3",
+    "radio/jakarta/i2.mp3",
+    "radio/jakarta/i3.mp3"
+   ],
+   "jokes": [
+    "radio/jakarta/j01.mp3",
+    "radio/jakarta/j02.mp3",
+    "radio/jakarta/j03.mp3",
+    "radio/jakarta/j04.mp3",
+    "radio/jakarta/j05.mp3",
+    "radio/jakarta/j06.mp3",
+    "radio/jakarta/j07.mp3",
+    "radio/jakarta/j08.mp3",
+    "radio/jakarta/j09.mp3",
+    "radio/jakarta/j10.mp3"
+   ]
+  },
+  "london": {
+   "lang": "en",
+   "intros": [
+    "radio/london/i1.mp3",
+    "radio/london/i2.mp3",
+    "radio/london/i3.mp3"
+   ],
+   "jokes": [
+    "radio/london/j01.mp3",
+    "radio/london/j02.mp3",
+    "radio/london/j03.mp3",
+    "radio/london/j04.mp3",
+    "radio/london/j05.mp3",
+    "radio/london/j06.mp3",
+    "radio/london/j07.mp3",
+    "radio/london/j08.mp3",
+    "radio/london/j09.mp3",
+    "radio/london/j10.mp3"
+   ]
+  },
+  "moscow": {
+   "lang": "ru",
+   "intros": [
+    "radio/ru/i1.mp3",
+    "radio/ru/i2.mp3",
+    "radio/ru/i3.mp3"
+   ],
+   "jokes": [
+    "radio/ru/j01.mp3",
+    "radio/ru/j02.mp3",
+    "radio/ru/j03.mp3",
+    "radio/ru/j04.mp3",
+    "radio/ru/j05.mp3",
+    "radio/ru/j06.mp3",
+    "radio/ru/j07.mp3",
+    "radio/ru/j08.mp3",
+    "radio/ru/j09.mp3",
+    "radio/ru/j10.mp3"
+   ]
+  },
+  "nyc": {
+   "lang": "en",
+   "intros": [
+    "radio/en/i1.mp3",
+    "radio/en/i2.mp3",
+    "radio/en/i3.mp3"
+   ],
+   "jokes": [
+    "radio/en/j01.mp3",
+    "radio/en/j02.mp3",
+    "radio/en/j03.mp3",
+    "radio/en/j04.mp3",
+    "radio/en/j05.mp3",
+    "radio/en/j06.mp3",
+    "radio/en/j07.mp3",
+    "radio/en/j08.mp3",
+    "radio/en/j09.mp3",
+    "radio/en/j10.mp3"
+   ]
+  },
+  "paris": {
+   "lang": "fr",
+   "intros": [
+    "radio/paris/i1.mp3",
+    "radio/paris/i2.mp3",
+    "radio/paris/i3.mp3"
+   ],
+   "jokes": [
+    "radio/paris/j01.mp3",
+    "radio/paris/j02.mp3",
+    "radio/paris/j03.mp3",
+    "radio/paris/j04.mp3",
+    "radio/paris/j05.mp3",
+    "radio/paris/j06.mp3",
+    "radio/paris/j07.mp3",
+    "radio/paris/j08.mp3",
+    "radio/paris/j09.mp3",
+    "radio/paris/j10.mp3"
+   ]
+  },
+  "prague": {
+   "lang": "cs",
+   "intros": [
+    "radio/cs/i1.mp3",
+    "radio/cs/i2.mp3",
+    "radio/cs/i3.mp3"
+   ],
+   "jokes": [
+    "radio/cs/j01.mp3",
+    "radio/cs/j02.mp3",
+    "radio/cs/j03.mp3",
+    "radio/cs/j04.mp3",
+    "radio/cs/j05.mp3",
+    "radio/cs/j06.mp3",
+    "radio/cs/j07.mp3",
+    "radio/cs/j08.mp3",
+    "radio/cs/j09.mp3",
+    "radio/cs/j10.mp3"
+   ]
+  },
   "rio": {
    "lang": "pt",
    "intros": [
@@ -118,6 +218,46 @@
     "radio/pt/j08.mp3",
     "radio/pt/j09.mp3",
     "radio/pt/j10.mp3"
+   ]
+  },
+  "rome": {
+   "lang": "it",
+   "intros": [
+    "radio/rome/i1.mp3",
+    "radio/rome/i2.mp3",
+    "radio/rome/i3.mp3"
+   ],
+   "jokes": [
+    "radio/rome/j01.mp3",
+    "radio/rome/j02.mp3",
+    "radio/rome/j03.mp3",
+    "radio/rome/j04.mp3",
+    "radio/rome/j05.mp3",
+    "radio/rome/j06.mp3",
+    "radio/rome/j07.mp3",
+    "radio/rome/j08.mp3",
+    "radio/rome/j09.mp3",
+    "radio/rome/j10.mp3"
+   ]
+  },
+  "tokyo": {
+   "lang": "ja",
+   "intros": [
+    "radio/ja/i1.mp3",
+    "radio/ja/i2.mp3",
+    "radio/ja/i3.mp3"
+   ],
+   "jokes": [
+    "radio/ja/j01.mp3",
+    "radio/ja/j02.mp3",
+    "radio/ja/j03.mp3",
+    "radio/ja/j04.mp3",
+    "radio/ja/j05.mp3",
+    "radio/ja/j06.mp3",
+    "radio/ja/j07.mp3",
+    "radio/ja/j08.mp3",
+    "radio/ja/j09.mp3",
+    "radio/ja/j10.mp3"
    ]
   }
  }
