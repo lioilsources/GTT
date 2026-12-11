@@ -471,7 +471,8 @@ items:
   # ---------- M13 – Havana (plans/M13_HAVANA.md)
   - {id: M13-S1, milestone: M13, name: "balíček Havana: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-11T00:10, done: 2026-12-11T01:45,
      evidence: "PR shared/cities-4 (obsah, paleta stylu I, plán); balíček pack-havana-c17629f7fe84, citypack validate havana projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1 a volby v plánu"}
-  - {id: M13-S2, milestone: M13, name: "Havana v klientech: registrace, balíček, paleta stylu I (F-180)", size: M, status: todo}
+  - {id: M13-S2, milestone: M13, name: "Havana v klientech: registrace, balíček, paleta stylu I (F-180)", size: M, status: "čeká na Ol1na", started: 2026-12-11T01:50, done: 2026-12-11T02:50,
+     evidence: "PR #625 (CityId, bundle_cities, paleta), #626 a #627 (soak přes víc než 10 měst, test kokpitu), #628 (F: balíček, paleta), #629 (W: testy palety, balíčku a mostů); parita done v obou klientech; na Ol1novi: pohled na telefonu"}
   - {id: M13-S3, milestone: M13, name: "grafika Havana: style check I, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M13-S4, milestone: M13, name: "místní vozidla (Havana)", size: M, status: todo}
   - {id: M13-S5, milestone: M13, name: "místní minihry (Havana), výběr potvrdí Ol1n", size: L, status: todo}
@@ -486,7 +487,8 @@ items:
   # ---------- M14 – Paříž (plans/M14_PARIZ.md)
   - {id: M14-S1, milestone: M14, name: "balíček Paříž: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-11T00:10, done: 2026-12-11T01:45,
      evidence: "PR shared/cities-4 (obsah, paleta stylu J, plán); balíček pack-paris-c563bc2b24c5, citypack validate paris projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1 a volby v plánu"}
-  - {id: M14-S2, milestone: M14, name: "Paříž v klientech: registrace, balíček, paleta stylu J (F-181)", size: M, status: todo}
+  - {id: M14-S2, milestone: M14, name: "Paříž v klientech: registrace, balíček, paleta stylu J (F-181)", size: M, status: "čeká na Ol1na", started: 2026-12-11T01:50, done: 2026-12-11T02:50,
+     evidence: "PR #625 (CityId, bundle_cities, paleta), #626 a #627 (soak přes víc než 10 měst, test kokpitu), #628 (F: balíček, paleta), #629 (W: testy palety, balíčku a mostů); parita done v obou klientech; na Ol1novi: pohled na telefonu"}
   - {id: M14-S3, milestone: M14, name: "grafika Paříž: style check J, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M14-S4, milestone: M14, name: "místní vozidla (Paříž)", size: M, status: todo}
   - {id: M14-S5, milestone: M14, name: "místní minihry (Paříž), výběr potvrdí Ol1n", size: L, status: todo}
@@ -501,7 +503,8 @@ items:
   # ---------- M15 – Londýn (plans/M15_LONDYN.md)
   - {id: M15-S1, milestone: M15, name: "balíček Londýn: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-11T00:10, done: 2026-12-11T01:45,
      evidence: "PR shared/cities-4 (obsah, paleta stylu K, plán); balíček pack-london-02e7d51cf8b5, citypack validate london projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1 a volby v plánu"}
-  - {id: M15-S2, milestone: M15, name: "Londýn v klientech: registrace, balíček, paleta stylu K (F-182)", size: M, status: todo}
+  - {id: M15-S2, milestone: M15, name: "Londýn v klientech: registrace, balíček, paleta stylu K (F-182)", size: M, status: "čeká na Ol1na", started: 2026-12-11T01:50, done: 2026-12-11T02:50,
+     evidence: "PR #625 (CityId, bundle_cities, paleta), #626 a #627 (soak přes víc než 10 měst, test kokpitu), #628 (F: balíček, paleta), #629 (W: testy palety, balíčku a mostů); parita done v obou klientech; na Ol1novi: pohled na telefonu"}
   - {id: M15-S3, milestone: M15, name: "grafika Londýn: style check K, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M15-S4, milestone: M15, name: "místní vozidla (Londýn)", size: M, status: todo}
   - {id: M15-S5, milestone: M15, name: "místní minihry (Londýn), výběr potvrdí Ol1n", size: L, status: todo}
@@ -516,7 +519,8 @@ items:
   # ---------- M16 – Berlín (plans/M16_BERLIN.md)
   - {id: M16-S1, milestone: M16, name: "balíček Berlín: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-11T00:10, done: 2026-12-11T01:45,
      evidence: "PR shared/cities-4 (obsah, paleta stylu L, plán); balíček pack-berlin-405939926ad4, citypack validate berlin projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1 a volby v plánu"}
-  - {id: M16-S2, milestone: M16, name: "Berlín v klientech: registrace, balíček, paleta stylu L (F-183)", size: M, status: todo}
+  - {id: M16-S2, milestone: M16, name: "Berlín v klientech: registrace, balíček, paleta stylu L (F-183)", size: M, status: "čeká na Ol1na", started: 2026-12-11T01:50, done: 2026-12-11T02:50,
+     evidence: "PR #625 (CityId, bundle_cities, paleta), #626 a #627 (soak přes víc než 10 měst, test kokpitu), #628 (F: balíček, paleta), #629 (W: testy palety, balíčku a mostů); parita done v obou klientech; na Ol1novi: pohled na telefonu"}
   - {id: M16-S3, milestone: M16, name: "grafika Berlín: style check L, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M16-S4, milestone: M16, name: "místní vozidla (Berlín)", size: M, status: todo}
   - {id: M16-S5, milestone: M16, name: "místní minihry (Berlín), výběr potvrdí Ol1n", size: L, status: todo}
@@ -531,7 +535,8 @@ items:
   # ---------- M17 – Řím (plans/M17_RIM.md)
   - {id: M17-S1, milestone: M17, name: "balíček Řím: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-11T00:10, done: 2026-12-11T01:45,
      evidence: "PR shared/cities-4 (obsah, paleta stylu M, plán); balíček pack-rome-d45b4f558d69, citypack validate rome projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1 a volby v plánu"}
-  - {id: M17-S2, milestone: M17, name: "Řím v klientech: registrace, balíček, paleta stylu M (F-184)", size: M, status: todo}
+  - {id: M17-S2, milestone: M17, name: "Řím v klientech: registrace, balíček, paleta stylu M (F-184)", size: M, status: "čeká na Ol1na", started: 2026-12-11T01:50, done: 2026-12-11T02:50,
+     evidence: "PR #625 (CityId, bundle_cities, paleta), #626 a #627 (soak přes víc než 10 měst, test kokpitu), #628 (F: balíček, paleta), #629 (W: testy palety, balíčku a mostů); parita done v obou klientech; na Ol1novi: pohled na telefonu"}
   - {id: M17-S3, milestone: M17, name: "grafika Řím: style check M, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M17-S4, milestone: M17, name: "místní vozidla (Řím)", size: M, status: todo}
   - {id: M17-S5, milestone: M17, name: "místní minihry (Řím), výběr potvrdí Ol1n", size: L, status: todo}

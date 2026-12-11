@@ -75,8 +75,8 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | shared/cities-4 | čeká na Ol1na (balíček v packs.lock, validate projde) |
-| 2 klienti | – | čeká |
+| 1 balíček | #625 | čeká na Ol1na (balíček v packs.lock, validate projde) |
+| 2 klienti | #626 #627 #628 #629 | čeká na Ol1na (parita done ve W i F) |
 | 3 styl J | – | čeká (paleta připravená) |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
