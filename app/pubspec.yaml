@@ -1,7 +1,7 @@
 name: metropole
 description: "Metropole – free driving through real world cities, one thumb, portrait."
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+1
 resolution: workspace
 
 environment:
