@@ -1,0 +1,22 @@
+{
+ "postcards": {
+  "gambir_station": 2712,
+  "gedung_kesenian_jakarta": 2712,
+  "gelora_bung_karno": 2711,
+  "gereja_sion": 2711,
+  "monas": 2711,
+  "sunda_kelapa": 2711,
+  "taman_suropati": 2712,
+  "vihara_dharma_bhakti": 2711,
+  "wayang_museum": 2711
+ },
+ "photos": {
+  "photo_fatahillah_bikes": 2732,
+  "photo_monas_lawn": 2731,
+  "photo_petak_sembilan": 2731,
+  "photo_sudirman_towers": 2732
+ },
+ "souvenirs": {},
+ "_fix": {},
+ "_crop": {}
+}

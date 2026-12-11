@@ -1,0 +1,309 @@
+{
+ "postcards": {
+  "basilica_del_pilar": 2811,
+  "cabildo_ba": 2811,
+  "caminito": 2811,
+  "catedral_metropolitana_ba": 2811,
+  "cementerio_recoleta": 2812,
+  "diques_puerto_madero": 2811,
+  "edificio_kavanagh": 2812,
+  "floralis_generica": 2812,
+  "galerias_pacifico": 2822,
+  "la_bombonera": 2821,
+  "mercado_san_telmo": 2822,
+  "museo_bellas_artes_ba": 2821,
+  "obelisco_ba": 2811,
+  "palacio_aguas_corrientes": 2821,
+  "palacio_barolo": 2811,
+  "plaza_de_mayo": 2811,
+  "plaza_del_congreso": 2811,
+  "plaza_dorrego": 2822,
+  "plaza_lavalle": 2821,
+  "plaza_san_martin_ba": 2821,
+  "puente_de_la_mujer": 2812,
+  "reserva_ecologica": 2811,
+  "teatro_colon": 2811,
+  "teatro_grand_splendid": 2821,
+  "torre_monumental": 2821
+ },
+ "photos": {
+  "photo_barolo_mayo": 2833,
+  "photo_caminito_colours": 2831,
+  "photo_floralis": 2832,
+  "photo_obelisco_nueve_de_julio": 2833,
+  "photo_plaza_de_mayo": 2831,
+  "photo_puente_dique": 2833,
+  "photo_recoleta_tombs": 2832,
+  "photo_torre_retiro": 2831
+ },
+ "souvenirs": {},
+ "_fix": {
+  "postcards/galerias_pacifico": [
+   [
+    410,
+    625,
+    710,
+    680
+   ],
+   [
+    360,
+    855,
+    670,
+    895,
+    "row"
+   ],
+   [
+    815,
+    1025,
+    945,
+    1135,
+    "row"
+   ],
+   [
+    668,
+    852,
+    770,
+    902,
+    "row"
+   ]
+  ],
+  "postcards/la_bombonera": [
+   [
+    800,
+    10,
+    980,
+    100,
+    "vert"
+   ],
+   [
+    850,
+    140,
+    990,
+    320
+   ],
+   [
+    755,
+    1040,
+    835,
+    1125,
+    "row"
+   ]
+  ],
+  "postcards/mercado_san_telmo": [
+   [
+    700,
+    660,
+    890,
+    712,
+    [
+     650,
+     680
+    ]
+   ],
+   [
+    855,
+    995,
+    975,
+    1110,
+    "row"
+   ]
+  ],
+  "postcards/museo_bellas_artes_ba": [
+   [
+    400,
+    450,
+    890,
+    482
+   ],
+   [
+    545,
+    212,
+    605,
+    295,
+    "vert"
+   ]
+  ],
+  "postcards/palacio_aguas_corrientes": [
+   [
+    475,
+    120,
+    540,
+    210,
+    "vert"
+   ],
+   [
+    135,
+    1015,
+    205,
+    1085,
+    "row"
+   ]
+  ],
+  "postcards/plaza_dorrego": [
+   [
+    955,
+    730,
+    1045,
+    775
+   ],
+   [
+    905,
+    845,
+    975,
+    945
+   ],
+   [
+    596,
+    772,
+    640,
+    804
+   ],
+   [
+    232,
+    760,
+    404,
+    788
+   ]
+  ],
+  "postcards/plaza_lavalle": [
+   [
+    895,
+    30,
+    955,
+    140,
+    "vert"
+   ],
+   [
+    875,
+    925,
+    965,
+    1010,
+    "row"
+   ]
+  ],
+  "postcards/plaza_san_martin_ba": [
+   [
+    530,
+    300,
+    580,
+    370,
+    "vert"
+   ],
+   [
+    778,
+    20,
+    830,
+    100,
+    "vert"
+   ],
+   [
+    510,
+    1005,
+    605,
+    1115,
+    "row"
+   ]
+  ],
+  "postcards/teatro_grand_splendid": [
+   [
+    410,
+    525,
+    640,
+    580
+   ],
+   [
+    895,
+    1065,
+    995,
+    1165,
+    "row"
+   ],
+   [
+    875,
+    905,
+    935,
+    1000
+   ]
+  ],
+  "postcards/torre_monumental": [
+   [
+    15,
+    595,
+    60,
+    660,
+    "vert"
+   ],
+   [
+    172,
+    732,
+    220,
+    800
+   ],
+   [
+    765,
+    1060,
+    835,
+    1118,
+    "row"
+   ]
+  ],
+  "photos/photo_puente_dique": [
+   [
+    20,
+    1300,
+    200,
+    1350
+   ],
+   [
+    880,
+    1300,
+    1088,
+    1350
+   ]
+  ]
+ },
+ "_crop": {
+  "postcards/diques_puerto_madero": [
+   24,
+   22,
+   1064,
+   1338
+  ],
+  "postcards/reserva_ecologica": [
+   24,
+   22,
+   1064,
+   1338
+  ],
+  "postcards/galerias_pacifico": [
+   30,
+   24,
+   1058,
+   1330
+  ],
+  "postcards/mercado_san_telmo": [
+   72,
+   66,
+   1014,
+   1294
+  ],
+  "postcards/plaza_dorrego": [
+   74,
+   72,
+   1014,
+   1288
+  ],
+  "photos/photo_puente_dique": [
+   26,
+   26,
+   1060,
+   1334
+  ],
+  "npc/buenosaires/maya_bust": [
+   132,
+   0,
+   636,
+   840
+  ]
+ }
+}

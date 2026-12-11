@@ -1,0 +1,24 @@
+{
+ "postcards": {
+  "abgineh_museum": 2612,
+  "artists_forum": 2612,
+  "carpet_museum": 2612,
+  "hasan_abad_square": 2612,
+  "masoudieh_palace": 2611,
+  "negarestan_garden": 2612,
+  "sepahsalar_mosque": 2611,
+  "tabiat_bridge": 2612,
+  "university_tehran_gate": 2611
+ },
+ "photos": {
+  "photo_alborz": 2631,
+  "photo_azadi_tower": 2631,
+  "photo_bazaar_lanes": 2631,
+  "photo_sepahsalar": 2631,
+  "photo_university_gate": 2631,
+  "photo_valiasr_planes": 2632
+ },
+ "souvenirs": {},
+ "_fix": {},
+ "_crop": {}
+}
