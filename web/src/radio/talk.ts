@@ -2,7 +2,7 @@ import { IllegalAction, type Rules, type RulesResult } from '../minigames/rules'
 import { Prng } from '../rules/prng';
 
 /**
- * specs/radiotalk.md, version 1: which host break comes after a song (P0, module `radiotalk`).
+ * specs/radiotalk.md, version 2: which host break comes after a song (P0, module `radiotalk`).
  * Jokes of a city go round in a shuffled order without repeats until all have played.
  */
 export interface RadioTalkConfig {
@@ -24,7 +24,7 @@ export type RadioTalkAction = { by: 'player'; op: 'song' };
 
 export class RadioTalkRules implements Rules<RadioTalkState, RadioTalkAction, RulesResult, RadioTalkConfig> {
   readonly id = 'radiotalk';
-  readonly specVersion = 1;
+  readonly specVersion = 2;
   private cfg: RadioTalkConfig | null = null;
 
   get config(): RadioTalkConfig {

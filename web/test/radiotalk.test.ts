@@ -19,7 +19,7 @@ const song = { by: 'player', op: 'song' } as const;
 
 describe('radio talk rules (specs/radiotalk.md P0)', () => {
   it('is registered and replays vectors/radiotalk.json', () => {
-    expect(rulesModules['radiotalk']!().specVersion).toBe(1);
+    expect(rulesModules['radiotalk']!().specVersion).toBe(2);
     const v = JSON.parse(readFileSync(join(root, 'vectors', 'radiotalk.json'), 'utf8')) as VectorFile;
     for (const c of v.cases) {
       const got = replay(new RadioTalkRules() as never, c).states;
@@ -79,6 +79,19 @@ describe('radio talk content (specs/radiotalk.md "Obsah")', () => {
     expect(c.intros).toEqual(src.intros.map((i) => `radio/${folder}/${i.id}.mp3`));
     expect(c.jokes).toEqual(src.jokes.map((j) => `radio/${folder}/${j.id}.mp3`));
     for (const p of [...c.intros, ...c.jokes]) expect(existsSync(join(root, 'assets', p)), p).toBe(true);
+  });
+
+  it('v2: jokes per city, not per language', () => {
+    const folder = (city: string) => talkCity(manifest, city)!.jokes[0]!.split('/')[1];
+    // Cuban and Argentine Spanish, British and American English: own sets in own folders.
+    for (const [a, b, lang] of [['havana', 'buenosaires', 'es'], ['london', 'nyc', 'en']] as const) {
+      expect([talkCity(manifest, a)?.lang, talkCity(manifest, b)?.lang]).toEqual([lang, lang]);
+      expect(folder(a)).not.toBe(folder(b));
+    }
+    for (const c of ['havana', 'paris', 'london', 'berlin', 'rome', 'jakarta', 'buenosaires']) expect(folder(c), c).toBe(c);
+    // Not voiced (no Persian TTS): plays without breaks.
+    expect(sources.find((s) => s.city === 'tehran')?.lang).toBe('fa');
+    expect(talkCity(manifest, 'tehran')).toBeNull();
   });
 
   it('an unknown city or a broken manifest has no breaks', () => {
