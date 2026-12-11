@@ -4,6 +4,7 @@ import type { Locale, MessageKey } from '../gen/i18n';
 import type { NpcCharacter } from '../gen/schema';
 import type { MinigameOpponent } from '../minigames/api';
 import { art, artImage, expressionFor, usable } from '../art';
+import { padRoot } from '../gamepad/focus';
 import { h } from '../minigames/dom';
 import { overlays } from '../pause';
 import { text, tones, type Tone } from './rules';
@@ -78,6 +79,9 @@ export function mountDialogue(host: HTMLElement, session: DialogueSession, env: 
         h('div.npc-vibe', {}, h('div.npc-vibe-track', {}, vibeFill), vibeLabel))),
     log,
     actions);
+  // Controller (specs/gamepad.md v2): the first reply has the focus, B / Menu = "Odejít"; after the
+  // last beat (no Leave) B confirms "Hotovo"; the right stick scrolls the log.
+  padRoot(root, 'dialogue');
 
   const say = (who: 'them' | 'me', s: string, tag?: string): void => {
     log.append(h(`div.npc-line.${who}`, {}, tag ? h('span.npc-tag', {}, tag) : null, s));
@@ -105,7 +109,7 @@ export function mountDialogue(host: HTMLElement, session: DialogueSession, env: 
         ...tones.map((tone) =>
           h('button.npc-reply', { type: 'button', onclick: () => pick(tone) },
             h('span.npc-tag', {}, t(toneKey[tone])), text(beat.replies[tone], locale))),
-        h('button.mg-btn.ghost', { type: 'button', onclick: close }, t('npcLeave')),
+        h('button.mg-btn.ghost', { type: 'button', 'data-pad-close': '', onclick: close }, t('npcLeave')),
       );
       return;
     }

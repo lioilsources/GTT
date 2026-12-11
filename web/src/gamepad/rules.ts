@@ -3,7 +3,7 @@ import type { Tuning } from '../gen/tuning';
 import { IllegalAction, type Rules, type RulesResult } from '../minigames/rules';
 
 /**
- * Game controller, specs/gamepad.md v1 (P0, vector module `gamepad`): raw controller state in per
+ * Game controller, specs/gamepad.md v2 (P0, vector module `gamepad`): raw controller state in per
  * mille (axes, buttons in W3C standard order 0..15) to the drive input, the look vector and edge
  * actions. Integers only; one step per frame of the game loop.
  */
@@ -24,8 +24,16 @@ export interface GamepadConfig {
   navOnPm: number;
   navFirstMs: number;
   navRepeatMs: number;
+  /** v2: left stick Y hysteresis while driving. */
+  yOnPm: number;
+  yOffPm: number;
+  /** v2: left stick up / down action while driving (`boost`, `handbrake` or `none`). */
+  stick: { up: string; down: string };
   map: Record<GamepadMode, string[]>;
 }
+
+/** v2: allowed left stick Y actions while driving. */
+export const STICK_ACTIONS: readonly string[] = ['boost', 'handbrake', 'none'];
 
 export interface GamepadState {
   mode: '' | GamepadMode;
@@ -33,8 +41,12 @@ export interface GamepadState {
   blocked: number;
   navDir: '' | 'up' | 'down' | 'left' | 'right';
   navMs: number;
+  /** v2: left stick Y while driving with hysteresis; `held` = deflected at a mode change. */
+  stickY: '' | 'up' | 'down' | 'held';
   steer: number;
   brake: number;
+  /** v2: throttle 0..1000 (R2 analog, boost = full). */
+  throttle: number;
   boost: boolean;
   handbrake: boolean;
   horn: boolean;
@@ -58,12 +70,12 @@ export type GamepadAction = {
 
 /** Held actions and edge actions allowed per mode (spec "Config"). */
 export const HELD: Record<GamepadMode, readonly string[]> = {
-  drive: ['boost', 'brake', 'handbrake', 'horn', 'look_back'],
+  drive: ['boost', 'brake', 'throttle', 'handbrake', 'horn', 'look_back'],
   overlay: [],
   minigame: ['pointer'],
 };
 export const EDGE: Record<GamepadMode, readonly string[]> = {
-  drive: ['hop', 'ctx1', 'ctx2', 'view_next', 'view_prev', 'radio_next', 'radio_prev', 'phone', 'hud'],
+  drive: ['hop', 'ctx1', 'ctx2', 'view_next', 'view_prev', 'radio_next', 'radio_prev', 'radio_toggle', 'daynight', 'passport', 'phone', 'hud'],
   overlay: ['confirm', 'back', 'close', 'tab_prev', 'tab_next', 'nav'],
   minigame: ['pause', 'nav'],
 };
@@ -73,7 +85,7 @@ const NAV_DIRS = ['up', 'down', 'left', 'right'] as const;
 /** The P0 config from `gamepad` in content/tuning.yaml. */
 export function gamepadConfig(t: Tuning): GamepadConfig {
   const g = t.gamepad;
-  const m = g.map.toJson() as Record<GamepadMode, Record<ButtonId, string>>;
+  const m = g.map.toJson() as unknown as Record<GamepadMode, Record<ButtonId, string>> & { stick: { up: string; down: string } };
   const row = (mode: GamepadMode): string[] => BUTTON_IDS.map((id) => m[mode][id] as string);
   return {
     deadPm: g.stickDeadPm,
@@ -84,6 +96,9 @@ export function gamepadConfig(t: Tuning): GamepadConfig {
     navOnPm: g.navOnPm,
     navFirstMs: g.navRepeatFirstMs,
     navRepeatMs: g.navRepeatMs,
+    yOnPm: g.stickYOnPm,
+    yOffPm: g.stickYOffPm,
+    stick: { up: m.stick.up, down: m.stick.down },
     map: { drive: row('drive'), overlay: row('overlay'), minigame: row('minigame') },
   };
 }
@@ -95,12 +110,14 @@ export function checkGamepadConfig(c: GamepadConfig): void {
   const bad = (): never => {
     throw new Error('gamepad: bad config');
   };
-  for (const k of ['deadPm', 'expoPm', 'trigDeadPm', 'onPm', 'offPm', 'navOnPm', 'navFirstMs', 'navRepeatMs'] as const) {
+  for (const k of ['deadPm', 'expoPm', 'trigDeadPm', 'onPm', 'offPm', 'navOnPm', 'navFirstMs', 'navRepeatMs', 'yOnPm', 'yOffPm'] as const) {
     if (!isInt(c[k])) bad();
   }
   if (c.deadPm < 0 || c.deadPm >= 1000 || c.expoPm < 0 || c.expoPm > 1000) bad();
   if (c.trigDeadPm < 0 || c.trigDeadPm >= 1000 || c.offPm < 0 || c.offPm > c.onPm || c.onPm >= 1000) bad();
   if (c.navOnPm <= 0 || c.navOnPm > 1000 || c.navFirstMs < 1 || c.navRepeatMs < 1) bad();
+  if (c.yOffPm < 0 || c.yOffPm > c.yOnPm || c.yOnPm > 1000 || c.yOnPm <= 0) bad();
+  if (!c.stick || typeof c.stick !== 'object' || !STICK_ACTIONS.includes(c.stick.up) || !STICK_ACTIONS.includes(c.stick.down)) bad();
   if (!c.map || typeof c.map !== 'object') bad();
   for (const mode of MODES) {
     const row = c.map[mode];
@@ -116,8 +133,8 @@ export function checkGamepadConfig(c: GamepadConfig): void {
 
 export function gamepadInit(): GamepadState {
   return {
-    mode: '', down: 0, blocked: 0, navDir: '', navMs: 0,
-    steer: 0, brake: 0, boost: false, handbrake: false, horn: false, lookBack: false, pointer: false,
+    mode: '', down: 0, blocked: 0, navDir: '', navMs: 0, stickY: '',
+    steer: 0, brake: 0, throttle: 0, boost: false, handbrake: false, horn: false, lookBack: false, pointer: false,
     lx: 0, ly: 0, rx: 0, ry: 0, actions: [],
   };
 }
@@ -163,25 +180,43 @@ export function gamepadStep(c: GamepadConfig, prev: GamepadState, a: GamepadActi
   const map = c.map[a.mode];
   const held = (action: string): boolean => map.some((m, i) => m === action && (live & (1 << i)) !== 0);
   // 4. drive
-  s.steer = 0; s.brake = 0; s.boost = false; s.handbrake = false; s.horn = false; s.lookBack = false;
+  s.steer = 0; s.brake = 0; s.throttle = 0; s.boost = false; s.handbrake = false; s.horn = false; s.lookBack = false;
+  s.stickY = '';
   if (a.mode === 'drive') {
     const ax = Math.abs(lx);
     const st = trunc(ax * (1000 - c.expoPm) * 1000 + c.expoPm * ax * ax, 1_000_000);
     s.steer = lx < 0 ? -st : st;
-    let brake = 0;
-    map.forEach((m, i) => {
-      if (m !== 'brake' || (blocked & (1 << i)) !== 0) return;
-      const v = a.buttons[i] as number;
-      // Triggers brake gradually from their own dead zone, not from the press threshold.
-      const analog = i === 6 || i === 7;
-      const b = analog ? (v <= c.trigDeadPm ? 0 : trunc((v - c.trigDeadPm) * 1000, 1000 - c.trigDeadPm)) : (live & (1 << i)) !== 0 ? 1000 : 0;
-      brake = Math.max(brake, b);
-    });
-    s.brake = brake;
-    s.boost = held('boost');
-    s.handbrake = held('handbrake');
+    // Max over the buttons with [action]: triggers gradually from their own dead zone, not from the
+    // press threshold; other buttons 1000 while live.
+    const pedal = (action: string): number => {
+      let out = 0;
+      map.forEach((m, i) => {
+        if (m !== action || (blocked & (1 << i)) !== 0) return;
+        const v = a.buttons[i] as number;
+        const analog = i === 6 || i === 7;
+        const b = analog ? (v <= c.trigDeadPm ? 0 : trunc((v - c.trigDeadPm) * 1000, 1000 - c.trigDeadPm)) : (live & (1 << i)) !== 0 ? 1000 : 0;
+        out = Math.max(out, b);
+      });
+      return out;
+    };
+    s.brake = pedal('brake');
+    s.throttle = pedal('throttle');
+    // v2: left stick Y with hysteresis.
+    let y = prev.stickY;
+    if (a.mode !== prev.mode) y = Math.abs(ly) > c.yOffPm ? 'held' : '';
+    else if (y === 'held') y = Math.abs(ly) <= c.yOffPm ? '' : 'held';
+    else {
+      if (y === 'up' && ly < c.yOffPm) y = '';
+      else if (y === 'down' && ly > -c.yOffPm) y = '';
+      if (y === '') y = ly >= c.yOnPm ? 'up' : ly <= -c.yOnPm ? 'down' : '';
+    }
+    s.stickY = y;
+    const p = y === 'up' ? c.stick.up : y === 'down' ? c.stick.down : 'none';
+    s.boost = held('boost') || p === 'boost';
+    s.handbrake = held('handbrake') || p === 'handbrake';
     s.horn = held('horn');
     s.lookBack = held('look_back');
+    if (s.boost) s.throttle = 1000;
   }
   // 5. pointer
   s.pointer = a.mode === 'minigame' && held('pointer');
@@ -232,7 +267,7 @@ export function gamepadStep(c: GamepadConfig, prev: GamepadState, a: GamepadActi
 
 export class GamepadRules implements Rules<GamepadState, GamepadAction, RulesResult, GamepadConfig> {
   readonly id = 'gamepad';
-  readonly specVersion = 1;
+  readonly specVersion = 2;
   private cfg: GamepadConfig | null = null;
 
   get config(): GamepadConfig {

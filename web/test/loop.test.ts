@@ -133,11 +133,16 @@ describe('soak: 10 loops in a row (M1-A1)', () => {
         landmarkRadiusDm: tuning.feed.landmarkRadiusDm, distDm: (id) => 5000 + 700 * spots.findIndex((s) => s.id === id),
       });
       let deck = feed.init(feedConfig(tuning.feed, candidates, prefs, []), 100 + loop);
-      while (!deck.over && !(deck.deck[deck.at]!.game in games)) deck = feed.apply(deck, { by: 'player', op: 'next' });
+      // v3: the deck is a ring, so look at each card once.
+      for (let i = 0; i < deck.deck.length && !(deck.deck[deck.at]!.game in games); i++) {
+        deck = feed.apply(deck, { by: 'player', op: 'next' });
+      }
+      expect(deck.deck[deck.at]!.game in games).toBe(true);
       expect(deck.over).toBe(false);
+      // v3: accept removes the card from the deck, so take it before.
+      const card = deck.deck[deck.at]!;
       deck = feed.apply(deck, { by: 'player', op: 'accept' });
       prefs = deck.prefs;
-      const card = deck.deck.find((c) => c.spot === deck.accepted)!;
       // "Teleport" to the spot = arrived.
       visits.set(card.spot, (visits.get(card.spot) ?? 0) + 1);
       const spot = spots.find((s) => s.id === card.spot)!;

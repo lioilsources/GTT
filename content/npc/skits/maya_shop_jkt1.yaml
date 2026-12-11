@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya covering the counter of a friend's batik house in Pasar Baru for an afternoon, folding cloth and filming everything.
+id: maya_shop_jkt1
+character: maya
+context: shop
+city: jakarta
+beats:
+  - npc:
+      en: "Welcome! I don't work here. My friend runs this batik shop and she went to the bank. I'm in charge. Of everything. For an hour."
+      cs: "Vítej! Nepracuju tu. Tenhle obchod s batikou vede kamarádka a odešla do banky. Velím já. Všemu. Na hodinu."
+    replies:
+      flirt:
+        en: "Then I'm in good hands."
+        cs: "Pak jsem v dobrých rukou."
+      joke:
+        en: "What could go wrong in an hour?"
+        cs: "Co se může za hodinu pokazit?"
+      dry:
+        en: "Hi. Just looking."
+        cs: "Ahoj. Jen se dívám."
+    reactions:
+      flirt:
+        en: "The best hands in Pasar Baru. Today."
+        cs: "V nejlepších rukou na Pasar Baru. Dnes."
+      joke:
+        en: "I already sold a scarf for the wrong price. Too low. Don't tell her."
+        cs: "Už jsem prodala šátek za špatnou cenu. Moc nízkou. Neříkej jí to."
+      dry:
+        en: "Look all you want. Everything is folded. By me. Badly."
+        cs: "Dívej se, kolik chceš. Všechno je složené. Mnou. Špatně."
+  - npc:
+      en: "This pattern is parang. Diagonal waves, like a river or a knife. Each one is drawn by hand with wax. One cloth takes weeks."
+      cs: "Tenhle vzor je parang. Šikmé vlny, jako řeka nebo čepel. Každá se kreslí ručně voskem. Jedna látka trvá týdny."
+    replies:
+      flirt:
+        en: "It suits you. You should wear it."
+        cs: "Sluší ti. Měla bys ho nosit."
+      joke:
+        en: "Weeks? I can't even fold one in a minute."
+        cs: "Týdny? Já jednu nedokážu složit ani za minutu."
+      dry:
+        en: "It's beautiful. Very fine lines."
+        cs: "Je nádherná. Hodně jemné linky."
+    reactions:
+      flirt:
+        en: "I tried it on already. For a video. Purely professional."
+        cs: "Už jsem si ji zkusila. Kvůli videu. Čistě pracovně."
+      joke:
+        en: "Same. Folding is a separate art. I failed it."
+        cs: "Já taky ne. Skládání je samostatné umění. Propadla jsem."
+      dry:
+        en: "The lady who drew it is seventy. Steady hands. I can't even hold a pen that still."
+        cs: "Paní, co ji kreslila, je sedmdesát. Pevné ruce. Já neudržím tak klidně ani pero."
+  - npc:
+      en: "Pasar Baru is a hundred years old as a market. Tailors upstairs, cloth downstairs. You buy fabric here and wear it by Friday."
+      cs: "Pasar Baru je trh starý sto let. Nahoře krejčí, dole látky. Látku si koupíš tady a v pátek ji nosíš."
+    replies:
+      flirt:
+        en: "I'd wear anything you picked for me."
+        cs: "Vezmu na sebe cokoli, co mi vybereš."
+      joke:
+        en: "Friday? My laundry takes longer."
+        cs: "V pátek? Moje prádlo trvá déle."
+      dry:
+        en: "That's fast. Are the tailors good?"
+        cs: "To je rychlé. Jsou ti krejčí dobří?"
+    reactions:
+      flirt:
+        en: "Careful. I'd pick something bold. Indigo. Very bold."
+        cs: "Opatrně. Vybrala bych něco odvážného. Indigo. Hodně odvážné."
+      joke:
+        en: "Then go upstairs. They'll fix your laundry too."
+        cs: "Tak jdi nahoru. Spraví ti i prádlo."
+      dry:
+        en: "The best. The man on the second floor measured me in ten seconds. Without asking."
+        cs: "Nejlepší. Pán ve druhém patře mě změřil za deset vteřin. Bez ptaní."
+  - npc:
+      en: "Do you want something? I can give you the friend price. I just don't know what the friend price is. I'll invent one."
+      cs: "Chceš něco? Můžu ti dát cenu pro přátele. Jen nevím, kolik ta cena pro přátele je. Nějakou vymyslím."
+    replies:
+      flirt:
+        en: "I'll take whatever you recommend."
+        cs: "Vezmu cokoli, co doporučíš."
+      joke:
+        en: "Invent a low one. I'm a very good friend."
+        cs: "Vymysli nízkou. Přátelství je přátelství."
+      dry:
+        en: "That small indigo scarf, please."
+        cs: "Ten malý indigový šátek, prosím."
+    reactions:
+      flirt:
+        en: "This one. Indigo and brown. It goes with your eyes. And my content."
+        cs: "Tenhle. Indigo a hnědá. Jde ti k očím. A k mému obsahu."
+      joke:
+        en: "You've known me five minutes. Medium price, then."
+        cs: "Známe se pět minut. Tak střední cena."
+      dry:
+        en: "Good choice. I'll even fold it properly. I'll try."
+        cs: "Dobrá volba. Dokonce ho pořádně složím. Zkusím to."
+  - npc:
+      en: "My friend is back. She's checking the book. She's frowning at the scarf price. I think it's time for you to go. Quickly."
+      cs: "Kamarádka je zpátky. Kontroluje sešit. Mračí se na cenu šátku. Myslím, že je čas jít. Rychle."
+    replies:
+      flirt:
+        en: "Come with me. Let's escape together."
+        cs: "Pojď se mnou. Utečeme spolu."
+      joke:
+        en: "Run! Leave the folding!"
+        cs: "Utíkej! Nech to skládání!"
+      dry:
+        en: "Thanks for the help. Good luck."
+        cs: "Díky za pomoc. Hodně štěstí."
+    reactions:
+      flirt:
+        en: "Tempting. But I have to explain the scarf. Later?"
+        cs: "Lákavé. Ale musím vysvětlit ten šátek. Později?"
+      joke:
+        en: "I'll be fine. I'll tell her it was marketing. Bye."
+        cs: "Já to zvládnu. Řeknu jí, že to byl marketing. Ahoj."
+      dry:
+        en: "I'll need it. Wear the scarf. Tag me. Bye."
+        cs: "Budu ho potřebovat. Nos ten šátek. Označ mě. Ahoj."

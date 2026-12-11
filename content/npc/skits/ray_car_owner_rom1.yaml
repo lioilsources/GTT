@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray finds the player in his white taxi at the rank outside Termini; he has a fare waiting in Trastevere and they drive there together past the Colosseum and along the Tiber.
+id: ray_car_owner_rom1
+character: ray
+context: car_owner
+city: rome
+beats:
+  - npc:
+      en: "Buongiorno. That's my white taxi. I know her by the little scratch on the mirror. A scooter, 2019. And by the man who usually sits there. Me."
+      cs: "Buongiorno. To je můj bílý taxík. Poznám ho podle škrábance na zrcátku. Skútr, rok 2019. A podle chlapa, co tam obvykle sedí. Mě."
+    replies:
+      flirt:
+        en: "She's beautiful. Like her driver."
+        cs: "Je krásný. Jako jeho řidič."
+      joke:
+        en: "She was lonely. I kept her company."
+        cs: "Byl sám. Tak má teď společnost."
+      dry:
+        en: "Sorry. I need a ride. I'll move over."
+        cs: "Promiň. Potřebuju se svézt. Přesednu si."
+    reactions:
+      flirt:
+        en: "Beautiful and old, both of us. Let's not exaggerate."
+        cs: "Krásní a staří, oba dva. Nepřehánějme to."
+      joke:
+        en: "Ha! At Termini nobody is lonely. Too many people."
+        cs: "Cha! Na Termini nikdo není sám. Moc lidí."
+      dry:
+        en: "Good. The passenger seat. Best seat for watching Rome go wrong."
+        cs: "Dobře. Místo spolujezdce. Nejlepší místo na pozorování, jak se Řím pokazí."
+  - npc:
+      en: "I have a fare in Trastevere. We go past the Colosseum, then the Circo Massimo, then along the river. The scenic route. Also the only route."
+      cs: "Mám zakázku v Trasteveru. Pojedeme kolem Kolosea, pak kolem Circo Massimo, pak podél řeky. Vyhlídková trasa. A taky jediná trasa."
+    replies:
+      flirt:
+        en: "Scenic with you sounds perfect."
+        cs: "Vyhlídková trasa s tebou zní dokonale."
+      joke:
+        en: "The only route has the best view. Lucky."
+        cs: "Jediná trasa má nejlepší výhled. Štěstí."
+      dry:
+        en: "Fine by me. How long?"
+        cs: "Mně to vyhovuje. Jak dlouho?"
+    reactions:
+      flirt:
+        en: "Perfect is the Colosseum. I'm just the man driving past it."
+        cs: "Dokonalé je Koloseum. Já jsem jen chlap, co kolem něj jede."
+      joke:
+        en: "In Rome every route has a view. Some have only views and no road."
+        cs: "V Římě má výhled každá trasa. Některé mají jen výhled a žádnou silnici."
+      dry:
+        en: "Twenty minutes. Or forty. Depends on the scooters and their mood."
+        cs: "Dvacet minut. Nebo čtyřicet. Záleží na skútrech a jejich náladě."
+  - npc:
+      en: "There. The Colosseum. Thirty years I drive past it. Every time I think: those men built that without a single app. And I can't find parking."
+      cs: "Tady. Koloseum. Třicet let kolem něj jezdím. Pokaždé si říkám: tohle postavili bez jediné appky. A já nemůžu najít parkování."
+    replies:
+      flirt:
+        en: "You found me. That's something."
+        cs: "Mě jsi našel. To je něco."
+      joke:
+        en: "They had parking. Look how big it is."
+        cs: "Oni parkování měli. Podívej, jak je velké."
+      dry:
+        en: "It's impressive. Every time."
+        cs: "Je to působivé. Pokaždé."
+    reactions:
+      flirt:
+        en: "In my own taxi. Not the parking I meant."
+        cs: "Ve vlastním taxíku. To není to parkování, co jsem myslel."
+      joke:
+        en: "Ha! Fifty thousand seats and no parking. Typical Rome."
+        cs: "Cha! Padesát tisíc míst k sezení a žádné parkování. Typický Řím."
+      dry:
+        en: "Every time. That's the trick of old things. They don't get boring."
+        cs: "Pokaždé. To je trik starých věcí. Neomrzí se."
+  - npc:
+      en: "Now the Lungotevere, the river road. Plane trees, the Tiber below, green like olive oil. My theory: slow river, patient people. Except in traffic."
+      cs: "Teď Lungotevere. Silnice podél řeky. Platany, dole Tibera, zelená jako olivový olej. Moje teorie: město s pomalou řekou má trpělivé lidi. Kromě dopravy."
+    replies:
+      flirt:
+        en: "You're patient. I've noticed."
+        cs: "Ty trpělivý jsi. To je vidět."
+      joke:
+        en: "In traffic they're a fast river."
+        cs: "V dopravě jsou rychlá řeka."
+      dry:
+        en: "Good theory. Mostly true."
+        cs: "Dobrá teorie. Většinou platí."
+    reactions:
+      flirt:
+        en: "Patient with passengers. Not with the man in front. Look at him."
+        cs: "S pasažéry. Ne s chlapem přede mnou. Podívej se na něj."
+      joke:
+        en: "With rapids. And horns. Yes."
+        cs: "S peřejemi. A klaksony. Ano."
+      dry:
+        en: "Mostly. Like all good theories. The rest is exceptions."
+        cs: "Většinou. Jako všechny dobré teorie. Zbytek jsou výjimky."
+  - npc:
+      en: "Trastevere. Here's my fare. You get out here. No charge, you kept the seat warm. Next time, wait outside like a normal passenger."
+      cs: "Trastevere. Tady je můj zákazník. Ty vystupuješ tady. Zadarmo, udržel jsi mi sedadlo teplé. Příště počkej venku jako normální pasažér."
+    replies:
+      flirt:
+        en: "I'll wait. For you, I'll wait."
+        cs: "Počkám. Na tebe počkám."
+      joke:
+        en: "Outside? Where's the fun in that?"
+        cs: "Venku? Kde je v tom zábava?"
+      dry:
+        en: "Thanks for the ride. Sorry about the seat."
+        cs: "Díky za svezení. Promiň to sedadlo."
+    reactions:
+      flirt:
+        en: "Careful. My wife says the same and she means it. Ciao."
+        cs: "Opatrně. Moje žena říká totéž a myslí to vážně. Ciao."
+      joke:
+        en: "The fun is that I don't call the police. Ciao!"
+        cs: "Zábava je v tom, že nevolám policii. Ciao!"
+      dry:
+        en: "No problem. Rome is full of surprises. You're today's. Ciao."
+        cs: "Žádný problém. Řím je plný překvapení. Ty jsi dnešní. Ciao."

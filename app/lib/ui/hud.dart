@@ -6,7 +6,8 @@ import '../game/camera_view.dart';
 import '../diag/perf_ui.dart';
 import '../game/metropole_game.dart';
 import '../gamepad/input_mix.dart';
-import '../gamepad/pad_drive.dart' show padButtonFor;
+import '../gamepad/pad_drive.dart' show CtxKind, padButtonFor;
+import '../gamepad/pad_ui.dart' show PadBadged, PadCtxBadge;
 import '../l10n/app_localizations.dart';
 import 'package:shared_gen/shared_gen.dart';
 
@@ -162,13 +163,17 @@ class Hud extends StatelessWidget {
                     right: 0,
                     bottom: 96,
                     child: Center(
-                      child: FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: const Color(Tokens.colorBrandAccent),
-                          foregroundColor: const Color(Tokens.colorUiBackground),
+                      child: PadCtxBadge(
+                        pad: game.pad,
+                        kind: CtxKind.car,
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(Tokens.colorBrandAccent),
+                            foregroundColor: const Color(Tokens.colorUiBackground),
+                          ),
+                          onPressed: () => onCarAction?.call(action),
+                          child: Text(action == CarAction.board ? l.boardCar : l.garage),
                         ),
-                        onPressed: () => onCarAction?.call(action),
-                        child: Text(action == CarAction.board ? l.boardCar : l.garage),
                       ),
                     ),
                   ),
@@ -178,14 +183,18 @@ class Hud extends StatelessWidget {
                     right: 0,
                     bottom: 148,
                     child: Center(
-                      child: FilledButton(
-                        key: const ValueKey('flowToRoad'),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: const Color(Tokens.colorUiPill),
-                          foregroundColor: const Color(Tokens.colorUiText),
+                      child: PadCtxBadge(
+                        pad: game.pad,
+                        kind: CtxKind.toRoad,
+                        child: FilledButton(
+                          key: const ValueKey('flowToRoad'),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(Tokens.colorUiPill),
+                            foregroundColor: const Color(Tokens.colorUiText),
+                          ),
+                          onPressed: onToRoad,
+                          child: Text(l.flowToRoad),
                         ),
-                        onPressed: onToRoad,
-                        child: Text(l.flowToRoad),
                       ),
                     ),
                   ),
@@ -251,7 +260,10 @@ class Hud extends StatelessWidget {
                   Positioned(
                     right: 8,
                     bottom: 24,
-                    child: _RoundButton(icon: Icons.menu_book, tooltip: l.passport, onTap: onPassport!),
+                    child: _Badged(
+                      label: badge('passport'),
+                      child: _RoundButton(icon: Icons.menu_book, tooltip: l.passport, onTap: onPassport!),
+                    ),
                   ),
                 if (shown)
                   Positioned(
@@ -260,7 +272,7 @@ class Hud extends StatelessWidget {
                     child: Row(
                       children: [
                         if (radioButton case final r?) ...[
-                          _Badged(label: badge('radio_next'), child: r),
+                          _Badged(label: badge('radio_toggle'), child: r),
                           const SizedBox(width: 6),
                         ],
                         if (onPhone != null) ...[
@@ -293,7 +305,10 @@ class Hud extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                         ],
-                        _RoundButton(icon: Icons.brightness_4, tooltip: l.dayNight, onTap: onNight),
+                        _Badged(
+                          label: badge('daynight'),
+                          child: _RoundButton(icon: Icons.brightness_4, tooltip: l.dayNight, onTap: onNight),
+                        ),
                         const SizedBox(width: 6),
                         _RoundButton(icon: Icons.tune, tooltip: l.debugPanel, onTap: onTuning),
                       ],
@@ -309,45 +324,7 @@ class Hud extends StatelessWidget {
 }
 
 /// A HUD button with the small letter of its controller button (specs/gamepad.md "HUD").
-class _Badged extends StatelessWidget {
-  const _Badged({required this.label, required this.child});
-  final String? label;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = label;
-    if (t == null) return child;
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        child,
-        Positioned(
-          right: -4,
-          bottom: -4,
-          child: IgnorePointer(
-            child: Container(
-              key: ValueKey('padBadge_$t'),
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-              decoration: BoxDecoration(
-                color: const Color(Tokens.colorGamepadBadge),
-                borderRadius: BorderRadius.circular(Tokens.radiusPill),
-              ),
-              child: Text(
-                t,
-                style: const TextStyle(
-                  color: Color(Tokens.colorGamepadBadgeText),
-                  fontSize: Tokens.fontFaint,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
+typedef _Badged = PadBadged;
 
 class _Pill extends StatelessWidget {
   const _Pill({required this.child, this.color = const Color(Tokens.colorUiPill)});

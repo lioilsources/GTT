@@ -7,6 +7,9 @@ import 'package:shared_gen/shared_gen.dart';
 import '../l10n/app_localizations.dart';
 import '../loop/loop_controller.dart';
 import 'shops_controller.dart';
+import '../gamepad/pad_drive.dart' show CtxKind;
+import '../gamepad/pad_overlay.dart';
+import '../gamepad/pad_ui.dart' show PadCtxBadge;
 
 /// Shops HUD over the world (specs/shops.md): the "Koupit" / "Bar" context button, the beers pill,
 /// the drunk banner, toasts and the shop / bar card.
@@ -56,18 +59,27 @@ class ShopsLayer extends StatelessWidget {
                   right: 0,
                   bottom: 148,
                   child: Center(
-                    child: FilledButton(
-                      key: const ValueKey('shopOpen'),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: Color(ShopsController.kindColor(h.kind)),
-                        foregroundColor: const Color(Tokens.colorUiText),
+                    child: PadCtxBadge(
+                      kind: CtxKind.shop,
+                      child: FilledButton(
+                        key: const ValueKey('shopOpen'),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: Color(ShopsController.kindColor(h.kind)),
+                          foregroundColor: const Color(Tokens.colorUiText),
+                        ),
+                        onPressed: shops.tryOpen,
+                        child: Text(h.isBar ? l.barOpen : l.shopOpen),
                       ),
-                      onPressed: shops.tryOpen,
-                      child: Text(h.isBar ? l.barOpen : l.shopOpen),
                     ),
                   ),
                 ),
-              if (c != null) Positioned.fill(child: ShopCard(shops: shops, shop: c, locale: locale)),
+              if (c != null)
+                Positioned.fill(
+                  child: PadOverlay(
+                    onClose: shops.close,
+                    child: ShopCard(shops: shops, shop: c, locale: locale),
+                  ),
+                ),
               if (c != null && shops.chat && shops.loop.npc != null)
                 Positioned.fill(
                   child: DialogueView(session: shops.loop.npc!, locale: locale, onClose: shops.skitDone),
@@ -231,8 +243,7 @@ class ShopCard extends StatelessWidget {
                       ),
                     ),
                 ],
-                if (!can && !shops.owns(shop))
-                  Text(l.shopNoCash, textAlign: TextAlign.center, style: muted),
+                if (!can && !shops.owns(shop)) Text(l.shopNoCash, textAlign: TextAlign.center, style: muted),
                 Text(l.cashHud(cash), textAlign: TextAlign.center, style: muted),
                 const SizedBox(height: Tokens.spaceSm),
                 SizedBox(
@@ -266,7 +277,9 @@ class _PriceRow extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: Tokens.spaceSm),
     child: Row(
       children: [
-        Expanded(child: Text(label, style: const TextStyle(color: Color(Tokens.colorUiText)))),
+        Expanded(
+          child: Text(label, style: const TextStyle(color: Color(Tokens.colorUiText))),
+        ),
         Text(
           price,
           style: const TextStyle(color: Color(Tokens.colorLoopCash), fontWeight: FontWeight.w700),

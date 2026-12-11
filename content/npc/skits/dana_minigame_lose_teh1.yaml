@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana right after she beat the player at air hockey in the Ferdowsi Game Hall, on a short lunch break from her office nearby.
+id: dana_minigame_lose_teh1
+character: dana
+context: minigame_lose
+city: tehran
+beats:
+  - npc:
+      en: "Seven to three. Air hockey at Ferdowsi, in a lunch break of forty minutes. I came in for the air conditioning. Winning was a bonus."
+      cs: "Sedm ku třem. Vzdušný hokej na Ferdowsí, v polední pauze na čtyřicet minut. Přišla jsem kvůli klimatizaci. Výhra byla bonus."
+    replies:
+      flirt:
+        en: "You play like you run meetings. Fast and ruthless."
+        cs: "Hraješ, jako vedeš porady. Rychle a nemilosrdně."
+      joke:
+        en: "The table tilts toward me. I checked."
+        cs: "Ten stůl se naklání ke mně. Zkontrolováno."
+      dry:
+        en: "Good game. Your defence was solid."
+        cs: "Dobrá hra. Obranu máš pevnou."
+    reactions:
+      flirt:
+        en: "Fast and ruthless. I'll put that in my next review."
+        cs: "Rychle a nemilosrdně. Dám si to do příštího hodnocení."
+      joke:
+        en: "Then the puck would slide your way. It didn't."
+        cs: "Pak by puk jezdil k tobě. Nejezdil."
+      dry:
+        en: "Thank you. I defend the budget all week. This is easier."
+        cs: "Děkuju. Celý týden bráním rozpočet. Tohle je jednodušší."
+  - npc:
+      en: "Twenty-two minutes left. I planned a kebab, but the queue at the corner is long. So it's a cheese sandwich and a rematch."
+      cs: "Zbývá dvacet dva minut. Plánovala jsem kebab, ale fronta na rohu je dlouhá. Takže sendvič se sýrem a odveta."
+    replies:
+      flirt:
+        en: "I'll stand in the queue for you."
+        cs: "Postavím se za tebe do fronty."
+      joke:
+        en: "A rematch? You want to beat me twice before two o'clock?"
+        cs: "Odveta? Chceš mě porazit dvakrát před druhou?"
+      dry:
+        en: "One more game, then you eat. Deal."
+        cs: "Ještě jedna hra, pak se najíš. Platí."
+    reactions:
+      flirt:
+        en: "Generous. The kebab line here is a full-time job."
+        cs: "Velkorysé. Fronta na kebab je tady práce na plný úvazek."
+      joke:
+        en: "Twice before two. It's in my calendar now."
+        cs: "Dvakrát před druhou. Už to mám v kalendáři."
+      dry:
+        en: "Deal. One game, one sandwich, back by quarter past."
+        cs: "Platí. Jedna hra, jeden sendvič, zpátky ve čtvrt."
+  - npc:
+      en: "You know why I win? I don't watch the puck. I watch your shoulders. They tell me everything a second early."
+      cs: "Víš, proč vyhrávám? Nesleduju puk. Sleduju tvoje ramena. Řeknou mi všechno o vteřinu dřív."
+    replies:
+      flirt:
+        en: "What are my shoulders saying now?"
+        cs: "Co ti ramena říkají teď?"
+      joke:
+        en: "My shoulders are traitors."
+        cs: "Moje ramena jsou zrádci."
+      dry:
+        en: "Useful. I'll try to watch yours."
+        cs: "Užitečné. Zkusím sledovat tvoje."
+    reactions:
+      flirt:
+        en: "That you lost and don't mind much. Good shoulders."
+        cs: "Že prohra moc nebolí. Dobrá ramena."
+      joke:
+        en: "Most are. Mine are on a strict contract."
+        cs: "Většinou jsou. Moje mají přísnou smlouvu."
+      dry:
+        en: "Try. Mine say nothing. Years of practice in meetings."
+        cs: "Zkus to. Moje neřeknou nic. Roky praxe z porad."
+  - npc:
+      en: "Last point. Hm. A good one, from the left. That's your first goal I didn't see coming. Eight minutes to the office."
+      cs: "Poslední bod. Hm. Dobrý, zleva. To je tvůj první gól, který jsem neviděla přicházet. Osm minut do kanceláře."
+    replies:
+      flirt:
+        en: "I was watching your shoulders."
+        cs: "Sleduju tvoje ramena."
+      joke:
+        en: "I closed my eyes. Strategy."
+        cs: "Zavřené oči. Strategie."
+      dry:
+        en: "I'll take that as progress."
+        cs: "Beru to jako pokrok."
+    reactions:
+      flirt:
+        en: "Then you learn fast. Dangerous. I'll note that."
+        cs: "Tak se učíš rychle. Nebezpečné. Poznamenám si to."
+      joke:
+        en: "Closed eyes, open goal. Nice method."
+        cs: "Zavřené oči, otevřená branka. Pěkná metoda."
+      dry:
+        en: "It is. Small progress. Most projects never get there."
+        cs: "To je. Malý pokrok. Většina projektů se tam nikdy nedostane."
+  - npc:
+      en: "Back to work. The ninth floor waits. Next lunch break, same table. I'll bring the sandwiches. Bye."
+      cs: "Zpátky do práce. Deváté patro čeká. Příští polední pauza, stejný stůl. Sendviče přinesu já. Ahoj."
+    replies:
+      flirt:
+        en: "I'll bring the kebab. And patience."
+        cs: "Já přinesu kebab. A trpělivost."
+      joke:
+        en: "I'll train my shoulders until then."
+        cs: "Do té doby vytrénuju ramena."
+      dry:
+        en: "Same table. See you."
+        cs: "Stejný stůl. Uvidíme se."
+    reactions:
+      flirt:
+        en: "Patience is rare on Ferdowsi. I'll take both. Bye."
+        cs: "Trpělivost je na Ferdowsí vzácná. Beru obojí. Ahoj."
+      joke:
+        en: "Train them to lie. That's the next level. Bye."
+        cs: "Vytrénuj je, aby lhala. To je další level. Ahoj."
+      dry:
+        en: "See you. Forty minutes, not one more."
+        cs: "Uvidíme se. Čtyřicet minut, ani o jednu víc."

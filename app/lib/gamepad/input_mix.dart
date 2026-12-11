@@ -9,21 +9,24 @@ enum InputDevice { touch, keyboard, gamepad }
 
 /// Composes [sources] (in the tie order touch, keyboard, gamepad) into [out]: `steer` = the value
 /// with the largest magnitude (the first on a tie), `brake` and `throttle` = maximum, `boost` and
-/// `handbrake` = or (specs/controls.md v5 "Ovladač a skládání vstupu").
+/// `handbrake` = or (specs/controls.md v5 "Ovladač a skládání vstupu"); `pedal` = or (only the
+/// controller sets it, while it is the active device, specs/gamepad.md v2 "Plyn").
 void composeInput(ControlInput out, List<ControlInput> sources) {
   var steer = 0.0, brake = 0.0, throttle = 0.0;
-  var boost = false, hand = false;
+  var boost = false, hand = false, pedal = false;
   for (final s in sources) {
     if (s.steer.abs() > steer.abs()) steer = s.steer;
     if (s.brake > brake) brake = s.brake;
     if (s.throttle > throttle) throttle = s.throttle;
     boost = boost || s.boost;
     hand = hand || s.handbrake;
+    pedal = pedal || s.pedal;
   }
   out
     ..steer = steer
     ..brake = brake
     ..throttle = throttle
+    ..pedal = pedal
     ..boost = boost
     ..handbrake = hand;
 }

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray finds the player in his black and yellow taxi at the rank by the Torre Monumental in Retiro; he has a fare in La Boca, and they drive south past Plaza de Mayo and Parque Lezama.
+id: ray_car_owner_bas1
+character: ray
+context: car_owner
+city: buenosaires
+beats:
+  - npc:
+      en: "Well, well. That's my taxi. Black and yellow, a dent on the back, a little saint of the road on the dashboard. And no driver. Until now."
+      cs: "No vida. To je můj taxík. Černožlutý, důlek vzadu, na palubce malý svatý ochránce cest. A žádný řidič. Až doteď."
+    replies:
+      flirt:
+        en: "She's beautiful. Like her driver."
+        cs: "Je krásný. Jako jeho řidič."
+      joke:
+        en: "The door was open. She invited me."
+        cs: "Dveře byly otevřené. Pozval mě."
+      dry:
+        en: "Sorry. I'll move over."
+        cs: "Promiň. Přesednu si."
+    reactions:
+      flirt:
+        en: "Beautiful? She's forty. I'm older. Don't flatter old things."
+        cs: "Krásný? Je mu čtyřicet. Já jsem starší. Starým věcem nelichoť."
+      joke:
+        en: "Ha! She does that. Black and yellow and no loyalty."
+        cs: "Cha! To dělá. Černožlutý a žádná věrnost."
+      dry:
+        en: "Good. Passenger seat. The seat with the best view."
+        cs: "Dobře. Místo spolujezdce. Místo s nejlepším výhledem."
+  - npc:
+      en: "I have a fare in La Boca. We take Paseo Colón south. Past Plaza de Mayo, through San Telmo. My favourite route. Long and straight. Like a good argument."
+      cs: "Mám zákazníka v La Boce. Pojedeme Paseo Colón na jih. Kolem Plaza de Mayo, přes San Telmo. Moje oblíbená trasa. Dlouhá a rovná. Jako dobrý argument."
+    replies:
+      flirt:
+        en: "I'd ride any route with you."
+        cs: "S tebou pojedu jakoukoli trasou."
+      joke:
+        en: "Do arguments have traffic lights?"
+        cs: "Mají argumenty semafory?"
+      dry:
+        en: "Straight south. Got it."
+        cs: "Rovně na jih. Rozumím."
+    reactions:
+      flirt:
+        en: "Any route costs money. This one too. Ha!"
+        cs: "Každá trasa stojí peníze. Tahle taky. Cha!"
+      joke:
+        en: "Every one. And they're all red when you're right."
+        cs: "Každý. A všechny jsou červené, když máš pravdu."
+      dry:
+        en: "Straight south. You know the city. Good."
+        cs: "Rovně na jih. Znáš to tu. Dobře."
+  - npc:
+      en: "Here's my theory. In this city the streets are a grid. Perfect squares. So people make their lives complicated instead. Somebody has to."
+      cs: "Mám teorii. Ulice v tomhle městě jsou mřížka. Dokonalé čtverce. Tak si lidi komplikujou život místo nich. Někdo musí."
+    replies:
+      flirt:
+        en: "You make mine less complicated."
+        cs: "Ty mi ho děláš jednodušším."
+      joke:
+        en: "And the diagonal avenues?"
+        cs: "A co ty diagonální třídy?"
+      dry:
+        en: "A grid is easy for driving."
+        cs: "Mřížka se snadno jezdí."
+    reactions:
+      flirt:
+        en: "That's because I do the driving. Sit back."
+        cs: "To proto, že řídím já. Opři se."
+      joke:
+        en: "Ha! The diagonals are for people who changed their mind."
+        cs: "Cha! Diagonály jsou pro lidi, kteří změnili názor."
+      dry:
+        en: "Easy for the car. For the heart, never. Ha!"
+        cs: "Snadno pro auto. Pro srdce nikdy. Cha!"
+  - npc:
+      en: "Parque Lezama. Old trees, old men playing cards, old me driving past. I proposed to my wife on that bench. She said 'later'. Took her a year."
+      cs: "Parque Lezama. Staré stromy, staří pánové hrají karty, starý já jedu kolem. Na té lavičce jsem požádal ženu o ruku. Řekla „později“. Trvalo jí to rok."
+    replies:
+      flirt:
+        en: "Worth the wait, I bet."
+        cs: "Určitě to stálo za to čekání."
+      joke:
+        en: "A year of traffic, then green."
+        cs: "Rok zácpy a pak zelená."
+      dry:
+        en: "A nice park."
+        cs: "Hezký park."
+    reactions:
+      flirt:
+        en: "Thirty-two years. Still worth it. Don't tell her I said so."
+        cs: "Třicet dva let. Pořád to stojí za to. Neříkej jí, že jsem to řekl."
+      joke:
+        en: "Ha! Exactly. Best green light of my life."
+        cs: "Cha! Přesně. Nejlepší zelená mého života."
+      dry:
+        en: "Nice and patient. Like my wife."
+        cs: "Hezký a trpělivý. Jako moje žena."
+  - npc:
+      en: "La Boca. There's my fare, waving by the coloured houses. Out you go. Next time you want my taxi, just ask. I like a passenger who listens."
+      cs: "La Boca. Tamhle je můj zákazník, mává u barevných domů. Vystupovat. Příště, až budeš chtít můj taxík, prostě se zeptej. Mám rád pasažéry, kteří poslouchají."
+    replies:
+      flirt:
+        en: "Save me the passenger seat."
+        cs: "Drž mi místo spolujezdce."
+      joke:
+        en: "Say hi to the little saint."
+        cs: "Pozdravuj toho malého svatého."
+      dry:
+        en: "Thanks for the ride, Ray."
+        cs: "Díky za svezení, Rayi."
+    reactions:
+      flirt:
+        en: "It's yours. The wheel stays mine. Go well."
+        cs: "Je tvoje. Volant zůstává mně. Šťastnou cestu."
+      joke:
+        en: "He heard you. He's been watching your driving. Ha! Bye!"
+        cs: "Slyšel tě. Sledoval, jak řídíš. Cha! Měj se!"
+      dry:
+        en: "Thank Paseo Colón. It did the work. Bye!"
+        cs: "Poděkuj Paseo Colón. Odvedla tu práci. Měj se!"

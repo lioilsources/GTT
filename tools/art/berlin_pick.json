@@ -1,0 +1,251 @@
+{
+ "postcards": {
+  "alexanderplatz": 2412,
+  "altes_museum": 2412,
+  "bebelplatz": 2412,
+  "berliner_dom": 2412,
+  "brandenburger_tor": 2412,
+  "checkpoint_charlie": 2412,
+  "east_side_gallery": 2411,
+  "fernsehturm": 2412,
+  "gendarmenmarkt": 2411,
+  "hackesche_hoefe": 2411,
+  "haus_der_kulturen": 2411,
+  "holocaust_mahnmal": 2411,
+  "humboldt_forum": 2412,
+  "mauer_gedenkstaette": 2411,
+  "neue_synagoge": 2411,
+  "oberbaumbruecke": 2412,
+  "philharmonie": 2412,
+  "potsdamer_platz": 2411,
+  "reichstag": 2411,
+  "rotes_rathaus": 2412,
+  "siegessaeule": 2411,
+  "st_hedwig": 2412,
+  "staatsoper": 2412,
+  "tiergarten": 2412,
+  "weltzeituhr": 2412
+ },
+ "photos": {
+  "photo_bode_spree": 2431,
+  "photo_dom_lustgarten": 2431,
+  "photo_fernsehturm_spree": 2431,
+  "photo_oberbaum_bank": 2431,
+  "photo_reichstag_dome": 2431,
+  "photo_tor_pariser_platz": 2431,
+  "photo_trams_hackescher": 2431,
+  "photo_wall_murals": 2431
+ },
+ "souvenirs": {
+  "souvenir_checkpoint": 2441,
+  "souvenir_hackescher": 2441,
+  "souvenir_linden": 2441
+ },
+ "_fix": {
+  "postcards/altes_museum": [
+   [
+    345,
+    100,
+    420,
+    230,
+    "vert"
+   ],
+   [
+    445,
+    325,
+    650,
+    380
+   ]
+  ],
+  "postcards/bebelplatz": [
+   [
+    518,
+    250,
+    562,
+    310,
+    "vert"
+   ]
+  ],
+  "postcards/checkpoint_charlie": [
+   [
+    485,
+    440,
+    570,
+    600,
+    "vert"
+   ]
+  ],
+  "postcards/fernsehturm": [
+   [
+    925,
+    645,
+    985,
+    705,
+    "vert"
+   ],
+   [
+    785,
+    788,
+    830,
+    830,
+    "vert"
+   ],
+   [
+    40,
+    812,
+    92,
+    905,
+    "vert"
+   ]
+  ],
+  "postcards/gendarmenmarkt": [
+   [
+    536,
+    410,
+    600,
+    515,
+    "vert"
+   ]
+  ],
+  "postcards/mauer_gedenkstaette": [
+   [
+    275,
+    300,
+    372,
+    372,
+    "vert"
+   ]
+  ],
+  "postcards/potsdamer_platz": [
+   [
+    755,
+    340,
+    810,
+    430,
+    "vert"
+   ],
+   [
+    858,
+    260,
+    918,
+    350,
+    "vert"
+   ]
+  ],
+  "postcards/reichstag": [
+   [
+    142,
+    200,
+    202,
+    322,
+    "vert"
+   ],
+   [
+    858,
+    312,
+    905,
+    428,
+    "vert"
+   ]
+  ],
+  "postcards/rotes_rathaus": [
+   [
+    488,
+    888,
+    632,
+    950
+   ],
+   [
+    488,
+    950,
+    632,
+    996
+   ]
+  ],
+  "postcards/staatsoper": [
+   [
+    485,
+    120,
+    570,
+    240,
+    "vert"
+   ]
+  ],
+  "postcards/tiergarten": [
+   [
+    800,
+    72,
+    856,
+    215,
+    "vert"
+   ],
+   [
+    555,
+    298,
+    580,
+    330,
+    "vert"
+   ],
+   [
+    1015,
+    298,
+    1045,
+    330,
+    "vert"
+   ]
+  ],
+  "postcards/weltzeituhr": [
+   [
+    912,
+    335,
+    998,
+    525,
+    "vert"
+   ],
+   [
+    88,
+    525,
+    160,
+    655,
+    "vert"
+   ]
+  ],
+  "photos/photo_bode_spree": [
+   [
+    266,
+    840,
+    312,
+    990
+   ],
+   [
+    985,
+    840,
+    1045,
+    965
+   ]
+  ],
+  "photos/photo_fernsehturm_spree": [
+   [
+    798,
+    872,
+    842,
+    960
+   ],
+   [
+    1005,
+    852,
+    1056,
+    950
+   ]
+  ]
+ },
+ "_crop": {
+  "postcards/berliner_dom": [
+   128,
+   150,
+   960,
+   1190
+  ]
+ },
+ "_autocrop": true
+}

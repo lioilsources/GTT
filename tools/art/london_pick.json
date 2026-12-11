@@ -1,0 +1,350 @@
+{
+ "postcards": {
+  "big_ben": 2311,
+  "borough_market": 2311,
+  "british_museum": 2311,
+  "buckingham_palace": 2311,
+  "covent_garden_market": 2311,
+  "hyde_park": 2312,
+  "leadenhall_market": 2312,
+  "london_eye": 2311,
+  "marble_arch": 2311,
+  "millennium_bridge": 2311,
+  "national_gallery": 2311,
+  "piccadilly_circus": 2311,
+  "shakespeares_globe": 2311,
+  "somerset_house": 2312,
+  "southwark_cathedral": 2312,
+  "st_jamess_park": 2312,
+  "st_mary_axe": 2311,
+  "st_pauls_cathedral": 2311,
+  "tate_modern": 2312,
+  "the_monument": 2311,
+  "the_shard": 2311,
+  "tower_bridge": 2311,
+  "tower_of_london": 2312,
+  "trafalgar_square": 2312,
+  "westminster_abbey": 2311
+ },
+ "photos": {
+  "photo_big_ben_bridge": 2331,
+  "photo_city_from_london_bridge": 2331,
+  "photo_eye_embankment": 2332,
+  "photo_leadenhall_roof": 2331,
+  "photo_mall_palace": 2331,
+  "photo_regent_street_curve": 2331,
+  "photo_st_pauls_bridge": 2332,
+  "photo_tower_bridge_south": 2331
+ },
+ "souvenirs": {
+  "souvenir_carnaby": 2341,
+  "souvenir_charing_cross_books": 2341,
+  "souvenir_tower_hill": 2342
+ },
+ "_fix": {
+  "postcards/big_ben": [
+   [
+    128,
+    705,
+    178,
+    800,
+    "vert"
+   ],
+   [
+    250,
+    980,
+    300,
+    1008
+   ]
+  ],
+  "postcards/buckingham_palace": [
+   [
+    560,
+    180,
+    610,
+    365,
+    "vert"
+   ]
+  ],
+  "postcards/millennium_bridge": [
+   [
+    365,
+    585,
+    430,
+    642
+   ],
+   [
+    800,
+    335,
+    856,
+    410,
+    "vert"
+   ]
+  ],
+  "postcards/piccadilly_circus": [
+   [
+    825,
+    85,
+    885,
+    140,
+    "vert"
+   ],
+   [
+    712,
+    958,
+    752,
+    998
+   ],
+   [
+    1050,
+    1000,
+    1088,
+    1030
+   ],
+   [
+    905,
+    880,
+    945,
+    905
+   ]
+  ],
+  "postcards/shakespeares_globe": [
+   [
+    368,
+    250,
+    418,
+    330,
+    "vert"
+   ],
+   [
+    95,
+    930,
+    135,
+    965
+   ]
+  ],
+  "postcards/somerset_house": [
+   [
+    950,
+    280,
+    990,
+    345,
+    "vert"
+   ]
+  ],
+  "postcards/southwark_cathedral": [
+   [
+    295,
+    905,
+    345,
+    962
+   ]
+  ],
+  "postcards/st_jamess_park": [
+   [
+    785,
+    505,
+    846,
+    566
+   ],
+   [
+    540,
+    358,
+    570,
+    400,
+    "vert"
+   ]
+  ],
+  "postcards/st_mary_axe": [
+   [
+    465,
+    1020,
+    505,
+    1068
+   ],
+   [
+    185,
+    1040,
+    215,
+    1070
+   ],
+   [
+    290,
+    1010,
+    318,
+    1035
+   ]
+  ],
+  "postcards/tate_modern": [
+   [
+    298,
+    915,
+    342,
+    962
+   ],
+   [
+    858,
+    995,
+    897,
+    1045
+   ]
+  ],
+  "postcards/the_monument": [
+   [
+    795,
+    875,
+    852,
+    925
+   ]
+  ],
+  "postcards/the_shard": [
+   [
+    58,
+    672,
+    110,
+    740,
+    "vert"
+   ],
+   [
+    288,
+    1015,
+    322,
+    1053
+   ],
+   [
+    195,
+    1040,
+    220,
+    1070
+   ]
+  ],
+  "postcards/trafalgar_square": [
+   [
+    605,
+    228,
+    638,
+    300,
+    "vert"
+   ],
+   [
+    310,
+    532,
+    362,
+    552
+   ]
+  ],
+  "postcards/westminster_abbey": [
+   [
+    965,
+    752,
+    1040,
+    815
+   ],
+   [
+    0,
+    955,
+    125,
+    1000
+   ],
+   [
+    150,
+    968,
+    192,
+    1012
+   ]
+  ],
+  "photos/photo_leadenhall_roof": [
+   [
+    985,
+    752,
+    1088,
+    805
+   ],
+   [
+    855,
+    845,
+    958,
+    950
+   ]
+  ],
+  "photos/photo_st_pauls_bridge": [
+   [
+    765,
+    398,
+    842,
+    460
+   ],
+   [
+    62,
+    395,
+    96,
+    495,
+    "vert"
+   ]
+  ],
+  "photos/photo_city_from_london_bridge": [
+   [
+    972,
+    500,
+    1028,
+    552,
+    "vert"
+   ],
+   [
+    768,
+    928,
+    805,
+    965
+   ],
+   [
+    848,
+    915,
+    925,
+    945
+   ],
+   [
+    940,
+    912,
+    965,
+    935
+   ]
+  ],
+  "photos/photo_regent_street_curve": [
+   [
+    818,
+    860,
+    910,
+    940
+   ]
+  ],
+  "postcards/tower_of_london": [
+   [
+    372,
+    185,
+    420,
+    235,
+    "vert"
+   ],
+   [
+    678,
+    1000,
+    736,
+    1050
+   ]
+  ],
+  "souvenirs/souvenir_tower_hill": [
+   [
+    460,
+    140,
+    565,
+    210,
+    [
+     420,
+     180
+    ]
+   ]
+  ]
+ },
+ "_crop": {},
+ "_autocrop": true
+}

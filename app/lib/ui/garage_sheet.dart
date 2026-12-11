@@ -8,6 +8,7 @@ import 'package:shared_gen/shared_gen.dart';
 
 import '../garage/garage_controller.dart';
 import '../garage/garage_tabs.dart';
+import '../gamepad/pad_overlay.dart';
 import '../l10n/app_localizations.dart';
 
 /// Garage list (specs/cars.md "Garáž") with the tabs of specs/garage.md: **Auta** (owned cars,
@@ -26,7 +27,11 @@ Future<void> showGarage(
   context: context,
   backgroundColor: const Color(Tokens.colorUiSheet),
   isScrollControlled: true,
-  builder: (context) => GarageSheet(fleet: fleet, shelf: shelf, garage: garage, testBlocked: testBlocked, here: here),
+  // The controller (specs/gamepad.md v2 "Překryvy ovladačem"): L1 / R1 switch the tabs, B and ≡ close.
+  builder: (context) => PadOverlay(
+    onClose: () => Navigator.of(context).pop(),
+    child: GarageSheet(fleet: fleet, shelf: shelf, garage: garage, testBlocked: testBlocked, here: here),
+  ),
 );
 
 /// Tabs of the garage sheet, in order.
@@ -122,9 +127,14 @@ class _GarageSheetState extends State<GarageSheet> {
                     indicatorColor: const Color(Tokens.colorGarageLevel),
                     tabs: [for (final t in tabs) Tab(key: ValueKey('garageTab:${t.name}'), text: label(t))],
                   ),
-                SizedBox(
-                  height: MediaQuery.sizeOf(context).height * 0.6,
-                  child: tabs.length > 1 ? TabBarView(children: [for (final t in tabs) body(t)]) : body(tabs.first),
+                // Flexible: on a short landscape screen the tab body gives way instead of overflowing.
+                Flexible(
+                  child: SizedBox(
+                    height: MediaQuery.sizeOf(context).height * 0.6,
+                    child: PadPrimary(
+                      child: tabs.length > 1 ? TabBarView(children: [for (final t in tabs) body(t)]) : body(tabs.first),
+                    ),
+                  ),
                 ),
                 if (g != null && g.toast.value)
                   Container(
@@ -197,6 +207,7 @@ class _GarageSheetState extends State<GarageSheet> {
         ],
       );
     }
+
     return ListView(
       key: const ValueKey('garageCars'),
       children: [

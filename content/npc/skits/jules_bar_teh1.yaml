@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules at the Pomegranate Juice Bar on Valiasr Street after an evening of busking, his guitar case on the next stool and a carrot juice with ice cream in front of him.
+id: jules_bar_teh1
+character: jules
+context: bar
+city: tehran
+beats:
+  - npc:
+      en: "Hey! Sit, sit. That's my guitar on the stool, but she's polite, she'll move. Three hours of playing on the street. My fingers are made of rope now."
+      cs: "Hej! Sedni si. Na stoličce je moje kytara, ale je slušná, uhne. Tři hodiny hraní na ulici. Mám teď prsty z provazu."
+    replies:
+      flirt:
+        en: "I'd rather sit next to you than the guitar."
+        cs: "Radši si sednu k tobě než ke kytaře."
+      joke:
+        en: "Does the guitar pay for her own stool?"
+        cs: "Platí si kytara vlastní stoličku?"
+      dry:
+        en: "Long day?"
+        cs: "Dlouhý den?"
+    reactions:
+      flirt:
+        en: "Careful. She's the jealous type. Sit on the other side."
+        cs: "Pozor. Ona žárlí. Sedni si z druhé strany."
+      joke:
+        en: "She earned more than me today. So yes."
+        cs: "Vydělala dneska víc než já. Takže ano."
+      dry:
+        en: "Long and loud. The traffic plays in a different key than me."
+        cs: "Dlouhý a hlasitý. Doprava hraje v jiné tónině než já."
+  - npc:
+      en: "This is the best drink in the city. Carrot juice with a scoop of saffron ice cream on top. It sounds wrong. It tastes like a sunset."
+      cs: "Tohle je nejlepší pití ve městě. Mrkvový džus s kopečkem šafránové zmrzliny navrch. Zní to špatně. Chutná to jako západ slunce."
+    replies:
+      flirt:
+        en: "Can I taste your sunset?"
+        cs: "Můžu ochutnat tvůj západ slunce?"
+      joke:
+        en: "A vegetable and a dessert walked into a bar..."
+        cs: "Zelenina a dezert přijdou do baru..."
+      dry:
+        en: "I'll try one."
+        cs: "Dám si jeden."
+    reactions:
+      flirt:
+        en: "One spoon. Sunsets are expensive."
+        cs: "Jednu lžičku. Západy slunce jsou drahé."
+      joke:
+        en: "...and the vegetable won. Every time."
+        cs: "...a zelenina vyhraje. Pokaždé."
+      dry:
+        en: "Good. Eat the ice cream first, before it sinks. Rookie mistake."
+        cs: "Dobře. Zmrzlinu sněz napřed, než se potopí. Začátečnická chyba."
+  - npc:
+      en: "Today a man stopped at my spot under the plane trees and listened to the whole song. Then he gave me a bag of pistachios. Best tip this month."
+      cs: "Dneska se u mého místa pod platany zastavil jeden pán a poslechl si celou písničku. Pak mi dal pytlík pistácií. Nejlepší dýško měsíce."
+    replies:
+      flirt:
+        en: "Play me that song and I'll bring almonds."
+        cs: "Zahraj mi tu písničku a přinesu mandle."
+      joke:
+        en: "Paid in pistachios. The nut economy."
+        cs: "Placeno v pistáciích. Oříšková ekonomika."
+      dry:
+        en: "What did you play for him?"
+        cs: "Co jsi mu hrál?"
+    reactions:
+      flirt:
+        en: "Almonds? Now that's a serious offer."
+        cs: "Mandle? To je vážná nabídka."
+      joke:
+        en: "It's stable. Pistachios never crash."
+        cs: "Je stabilní. Pistácie nikdy nespadnou."
+      dry:
+        en: "An old love song, slow. He knew every word. I knew only the chords."
+        cs: "Starou písničku o lásce, pomalou. Znal každé slovo. Já jen akordy."
+  - npc:
+      en: "The guy behind the counter says I can play here on Thursdays if I keep it quiet. Quiet guitar. Like whispering with strings."
+      cs: "Ten pán za pultem říká, že tu můžu ve čtvrtek hrát, když budu potichu. Tichá kytara. Jako šeptat strunami."
+    replies:
+      flirt:
+        en: "Then I'm coming on Thursday."
+        cs: "Tak ve čtvrtek přijdu."
+      joke:
+        en: "Whispering with strings. Put that on a poster."
+        cs: "Šeptat strunami. Dej to na plakát."
+      dry:
+        en: "Sounds like a good deal."
+        cs: "Zní to jako dobrý obchod."
+    reactions:
+      flirt:
+        en: "Front stool. Next to the guitar. She'll get over it."
+        cs: "Přední stolička. Vedle kytary. Ona to přežije."
+      joke:
+        en: "No posters. Whispering is the whole marketing plan."
+        cs: "Žádné plakáty. Šeptání je celý marketingový plán."
+      dry:
+        en: "It is. Free juice and a roof. Musicians dream smaller than you think."
+        cs: "To je. Džus zdarma a střecha. Muzikanti sní skromněji, než si myslíš."
+  - npc:
+      en: "I should go. The last metro is at ten and the guitar doesn't fit in a taxi without complaining. Thanks for sitting with us."
+      cs: "Měl bych jít. Poslední metro jede v deset a kytara se do taxíku nevejde bez stížností. Díky za společnost u stolu."
+    replies:
+      flirt:
+        en: "Thanks for sharing the sunset."
+        cs: "Díky za ten kousek západu slunce."
+      joke:
+        en: "Say goodbye to the guitar for me."
+        cs: "Rozluč se za mě s kytarou."
+      dry:
+        en: "Good night. Good luck on Thursday."
+        cs: "Dobrou noc. Hodně štěstí ve čtvrtek."
+    reactions:
+      flirt:
+        en: "Any time. Next time you buy the sunset. Bye."
+        cs: "Kdykoli. Příště zveš na západ slunce ty. Ahoj."
+      joke:
+        en: "She says bye. Quietly. She's practising for Thursday."
+        cs: "Říká ahoj. Potichu. Trénuje na čtvrtek."
+      dry:
+        en: "Thanks. See you under the plane trees. Bye."
+        cs: "Díky. Uvidíme se pod platany. Ahoj."

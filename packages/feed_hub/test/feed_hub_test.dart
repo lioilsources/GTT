@@ -72,47 +72,72 @@ void main() {
       expect(s.deck.map((c) => c.spot), containsAll(['local', 'drive']));
     });
 
-    test('actions and the end of the deck', () {
+    test('pages the deck as a ring; only less and accept remove a card (v3)', () {
       final r = FeedRules();
       var s = r.deal(cfg([cand('a', 'board', 9000), cand('b', 'dice', 9000)]), 1);
-      expect(r.legalActions(s), [FeedOp.next, FeedOp.like, FeedOp.less, FeedOp.accept]);
-      s = r.apply(s, FeedOp.like);
-      expect(r.legalActions(s), [FeedOp.next, FeedOp.less, FeedOp.accept]);
-      expect(() => r.apply(s, FeedOp.like), throwsA(isA<IllegalAction>()));
-      s = r.apply(s, FeedOp.next);
       expect(r.legalActions(s), FeedOp.values);
+      s = r.apply(s, FeedOp.like);
+      expect(r.legalActions(s), [FeedOp.next, FeedOp.prev, FeedOp.less, FeedOp.accept]);
+      expect(() => r.apply(s, FeedOp.like), throwsA(isA<IllegalAction>()));
+      final first = s.deck[0].spot;
+      // Swiping past the last card wraps to the first; nothing disappears, the feed never ends.
+      s = r.apply(r.apply(s, FeedOp.next), FeedOp.next);
+      expect(s.at, 0);
+      expect(s.over, isFalse);
+      expect(s.deck, hasLength(2));
+      // prev from the first card goes to the last.
+      s = r.apply(s, FeedOp.prev);
+      expect(s.at, 1);
       s = r.apply(s, FeedOp.less);
+      expect(s.deck.map((c) => c.spot), [first]);
+      expect(s.at, 0);
+      expect(s.over, isFalse);
+      expect(r.legalActions(s), [FeedOp.less, FeedOp.accept]);
+      s = r.apply(s, FeedOp.accept);
+      expect(s.accepted, first);
+      expect(s.deck, isEmpty);
       expect(s.over, isTrue);
       expect(r.legalActions(s), isEmpty);
       expect(() => r.apply(s, FeedOp.prev), throwsA(isA<IllegalAction>()));
       expect(FeedRules().deal(cfg([]), 1).over, isTrue);
     });
 
-    test('prev goes back without re-counting (v2), illegal on the first card', () {
+    test('prev goes back without re-counting (v2)', () {
       final r = FeedRules();
       final s0 = r.deal(cfg([cand('a', 'board', 9000), cand('b', 'dice', 9000), cand('c', 'flick', 9000)]), 2);
-      expect(r.legalActions(s0), isNot(contains(FeedOp.prev)));
-      expect(() => r.apply(s0, FeedOp.prev), throwsA(isA<IllegalAction>()));
       var s = r.apply(s0, FeedOp.like);
-      final liked = s.deck[0].spot;
-      s = r.apply(s, FeedOp.less);
+      s = r.apply(s, FeedOp.next);
       final prefs = Map.of(s.prefs);
       s = r.apply(s, FeedOp.prev);
       expect(s.at, 0);
       expect(s.prefs, prefs);
-      expect(s.liked, [liked]);
-      expect(r.legalActions(s), [FeedOp.next, FeedOp.less, FeedOp.accept]);
+      expect(s.liked, [s0.deck[0].spot]);
+      expect(r.legalActions(s), [FeedOp.next, FeedOp.prev, FeedOp.less, FeedOp.accept]);
       s = r.apply(s, FeedOp.next);
       expect(s.at, 1);
       expect(s.prefs, prefs);
       expect(s.over, isFalse);
     });
 
-    test('a one-card deck never allows prev', () {
+    test('accept removes the card and keeps the rest of the deck', () {
+      final r = FeedRules();
+      var s = r.deal(cfg([cand('a', 'board', 9000), cand('b', 'dice', 9000), cand('c', 'flick', 9000)]), 2);
+      s = r.apply(s, FeedOp.prev);
+      final last = s.deck[2].spot;
+      s = r.apply(s, FeedOp.accept);
+      expect(s.accepted, last);
+      expect(s.deck.map((c) => c.spot), isNot(contains(last)));
+      expect(s.deck, hasLength(2));
+      expect(s.at, 0);
+      expect(s.over, isFalse);
+    });
+
+    test('a one-card deck does not page', () {
       final r = FeedRules();
       final s = r.deal(cfg([cand('a', 'board', 9000)]), 1);
-      expect(r.legalActions(s), [FeedOp.next, FeedOp.like, FeedOp.less, FeedOp.accept]);
-      expect(r.apply(s, FeedOp.next).over, isTrue);
+      expect(r.legalActions(s), [FeedOp.like, FeedOp.less, FeedOp.accept]);
+      expect(() => r.apply(s, FeedOp.next), throwsA(isA<IllegalAction>()));
+      expect(r.apply(s, FeedOp.less).over, isTrue);
     });
 
     test('candidates: local flag, challenge placeholder, landmark nearby', () {

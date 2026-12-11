@@ -4,6 +4,9 @@ import 'package:shared_gen/shared_gen.dart';
 
 import '../l10n/app_localizations.dart';
 import 'loop_controller.dart';
+import '../gamepad/pad_drive.dart' show CtxKind;
+import '../gamepad/pad_overlay.dart';
+import '../gamepad/pad_ui.dart' show PadCtxBadge;
 
 /// Loop UI over the world (specs/loop.md): cash pill, "Play" context button, "coming soon" toast,
 /// the minigame route and the loop result card.
@@ -95,10 +98,13 @@ class _LoopLayerState extends State<LoopLayer> {
                   right: 0,
                   bottom: 148,
                   child: Center(
-                    child: FilledButton(
-                      style: FilledButton.styleFrom(backgroundColor: const Color(Tokens.colorLoopPlay)),
-                      onPressed: () => loop.start(spot.id),
-                      child: Text(l.loopPlay(_mgName(spot.minigame))),
+                    child: PadCtxBadge(
+                      kind: CtxKind.play,
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(backgroundColor: const Color(Tokens.colorLoopPlay)),
+                        onPressed: () => loop.start(spot.id),
+                        child: Text(l.loopPlay(_mgName(spot.minigame))),
+                      ),
                     ),
                   ),
                 ),
@@ -114,7 +120,10 @@ class _LoopLayerState extends State<LoopLayer> {
                 ),
               if (o != null)
                 Positioned.fill(
-                  child: _ResultCard(outcome: o, name: _mgName(o.minigame), loop: loop),
+                  // No close: B and ≡ confirm "Jet dál" (specs/gamepad.md v2 "Překryvy ovladačem").
+                  child: PadOverlay(
+                    child: _ResultCard(outcome: o, name: _mgName(o.minigame), loop: loop),
+                  ),
                 ),
             ],
           ),

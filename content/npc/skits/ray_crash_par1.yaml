@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player tapped Ray's taxi on the Étoile roundabout around the Arc de Triomphe in light rain. Light scratch, nobody hurt; they sort it out on the pavement of the nearest avenue.
+id: ray_crash_par1
+character: ray
+context: crash
+city: paris
+beats:
+  - npc:
+      en: "Okay, okay. Nobody's hurt? Good. Welcome to the Étoile. Here everybody kisses bumpers sooner or later. Today was our turn."
+      cs: "Dobře, dobře. Nikdo se nezranil? Fajn. Vítej na Étoile. Tady se dřív nebo později políbí nárazníky všichni. Dneska jsme na řadě my."
+    replies:
+      flirt:
+        en: "Not a bad way to meet you, Ray."
+        cs: "Není to špatný způsob, jak se seznámit, Rayi."
+      joke:
+        en: "Does a kiss here count as a date?"
+        cs: "Počítá se tady pusa jako rande?"
+      dry:
+        en: "I'm fine. Sorry, I misjudged the gap."
+        cs: "Jsem v pořádku. Promiň, špatně se mi odhadla mezera."
+    reactions:
+      flirt:
+        en: "Next time, wave. Waving is cheaper."
+        cs: "Příště zamávej. Mávání vyjde levněji."
+      joke:
+        en: "Ha! In Paris, everything counts as a date."
+        cs: "Cha! V Paříži se počítá jako rande všechno."
+      dry:
+        en: "Everybody does. There are no gaps here. Only opinions."
+        cs: "To se stává každému. Tady nejsou mezery. Jen názory."
+  - npc:
+      en: "Let's move off the roundabout before someone else joins us. Pull up on the avenue. There. Slowly. Like a funeral."
+      cs: "Pojďme z objezdu, než se k nám přidá někdo další. Zastav na třídě. Tamhle. Pomalu. Jako pohřeb."
+    replies:
+      flirt:
+        en: "I'll follow you anywhere. Slowly."
+        cs: "Pojedu za tebou kamkoli. Pomalu."
+      joke:
+        en: "A funeral for my pride."
+        cs: "Pohřeb mé hrdosti."
+      dry:
+        en: "Okay. I'm following you."
+        cs: "Dobře. Jedu za tebou."
+    reactions:
+      flirt:
+        en: "Slowly is the right speed for following me."
+        cs: "Pomalu je správná rychlost, jak za mnou jet."
+      joke:
+        en: "Your pride will recover. My bumper too."
+        cs: "Hrdost se vzpamatuje. Můj nárazník taky."
+      dry:
+        en: "Good. Indicator on. They won't respect it, but it's polite."
+        cs: "Dobře. Blinkr. Nikdo ho respektovat nebude, ale je to zdvořilé."
+  - npc:
+      en: "Let me see. A scratch. Small. My taxi has scratches from every arrondissement. This one is from the eighth. Fancy."
+      cs: "Ukaž. Škrábanec. Malý. Můj taxík má škrábance ze všech obvodů. Tenhle je z osmého. Luxusní."
+    replies:
+      flirt:
+        en: "Then it's a scratch with good taste."
+        cs: "Tak je to škrábanec s dobrým vkusem."
+      joke:
+        en: "Should I sign it?"
+        cs: "Mám se ti tam podepsat?"
+      dry:
+        en: "Do you want my details for insurance?"
+        cs: "Chceš moje údaje kvůli pojišťovně?"
+    reactions:
+      flirt:
+        en: "Good taste. Like you, maybe. We'll see."
+        cs: "S dobrým vkusem. Jako ty, možná. Uvidíme."
+      joke:
+        en: "Ha! Sign small. The eighth is expensive, even for autographs."
+        cs: "Cha! Podepiš se malinko. Osmý obvod je drahý i na autogramy."
+      dry:
+        en: "For this? No. Paperwork in the rain ruins the soul."
+        cs: "Kvůli tomu? Ne. Papírování v dešti ničí duši."
+  - npc:
+      en: "My theory about the Étoile: priority to the right. Always. The arch watches everything and forgives nothing."
+      cs: "Moje teorie o Étoile: přednost zprava. Vždycky. Oblouk všechno vidí a nic neodpustí."
+    replies:
+      flirt:
+        en: "I'll remember. Your theories are good."
+        cs: "Zapamatuju si to. Tvoje teorie jsou dobré."
+      joke:
+        en: "The arch should get a driving licence."
+        cs: "Ten oblouk by si měl udělat řidičák."
+      dry:
+        en: "Priority to the right. Noted."
+        cs: "Přednost zprava. Zapsáno."
+    reactions:
+      flirt:
+        en: "Thirty years of theories. Some of them even true."
+        cs: "Třicet let teorií. Některé jsou dokonce pravdivé."
+      joke:
+        en: "Ha! It has been parked there for two hundred years. No licence needed."
+        cs: "Cha! Parkuje tam dvě stě let. Řidičák nepotřebuje."
+      dry:
+        en: "Write it big. The Étoile tests everybody once."
+        cs: "Napiš si to velkým písmem. Étoile prověří každého jednou."
+  - npc:
+      en: "Okay. No harm done. Go slowly, take the next avenue, not the roundabout again. And if you see a red light, believe it."
+      cs: "Dobře. Nic se nestalo. Jeď pomalu, vezmi to další třídou, ne zase objezdem. A když uvidíš červenou, věř jí."
+    replies:
+      flirt:
+        en: "I'll drive slowly. Maybe I'll find you again."
+        cs: "Pojedu pomalu. Třeba tě zase najdu."
+      joke:
+        en: "Avoiding the Étoile forever. Promise."
+        cs: "Étoile se vyhnu navždy. Slibuju."
+      dry:
+        en: "Thanks, Ray. Sorry again. Drive safe."
+        cs: "Díky, Rayi. Ještě jednou promiň. Jeď opatrně."
+    reactions:
+      flirt:
+        en: "Find me at Saint-Lazare. Not on my bumper. Bye!"
+        cs: "Najdi mě u Saint-Lazare. Ne na mém nárazníku. Ahoj!"
+      joke:
+        en: "Ha! Forever is long in Paris. Go well!"
+        cs: "Cha! Navždy je v Paříži dlouho. Šťastnou cestu!"
+      dry:
+        en: "Always. Thirty years, one new scratch. Bye!"
+        cs: "Vždycky. Třicet let, jeden nový škrábanec. Ahoj!"

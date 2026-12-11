@@ -36,7 +36,7 @@ describe('quick 180 (specs/drive.md v4 step 3b)', () => {
     expect(c.minSpeedCms).toBe(Math.round(t.uturn.minMps * 100));
     expect(c.windowSteps).toBe(Math.round(t.uturn.windowS * t.stepHz));
     expect(c.maxSteps).toBe(Math.round(t.uturn.maxS * t.stepHz));
-    expect(new UturnRules().specVersion).toBe(7);
+    expect(new UturnRules().specVersion).toBe(8);
   });
 
   for (const steer of [1, -1]) {

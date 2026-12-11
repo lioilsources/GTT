@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana at the counter of a small empanada shop in San Telmo on a Friday afternoon, ordering three dozen for her team.
+id: dana_shop_bas1
+character: dana
+context: shop
+city: buenosaires
+beats:
+  - npc:
+      en: "Three dozen. Beef, chicken, ham and cheese, humita. Labelled. My team argues about empanadas more than about budgets."
+      cs: "Tři tucty. Hovězí, kuřecí, šunka se sýrem, humita. Označené. Můj tým se o empanády hádá víc než o rozpočty."
+    replies:
+      flirt:
+        en: "Order one more for me?"
+        cs: "Objednáš jednu i pro mě?"
+      joke:
+        en: "You need a spreadsheet for this."
+        cs: "Na tohle potřebuješ tabulku."
+      dry:
+        en: "Humita is corn, right?"
+        cs: "Humita je kukuřice, ne?"
+    reactions:
+      flirt:
+        en: "One more. Ham and cheese. You look like a ham and cheese person."
+        cs: "Jednu navíc. Šunka se sýrem. Vypadáš na šunku se sýrem."
+      joke:
+        en: "I have one. Color coded. The humita column is yellow."
+        cs: "Mám ji. Barevně odlišenou. Sloupec humita je žlutý."
+      dry:
+        en: "Sweet corn. Creamy. The vegetarians fight for it."
+        cs: "Sladká kukuřice. Krémová. Vegetariáni se o ni perou."
+  - npc:
+      en: "You know how they tell them apart? The folds. Each filling has its own pattern on the edge. Like signatures."
+      cs: "Víš, jak se rozlišují? Podle přehybů. Každá náplň má na okraji jiný vzor. Jako podpis."
+    replies:
+      flirt:
+        en: "Your signature must be elegant."
+        cs: "Tvůj podpis bude elegantní."
+      joke:
+        en: "So the empanada signs its own contract."
+        cs: "Takže empanáda si podepíše vlastní smlouvu."
+      dry:
+        en: "That's clever. No labels needed."
+        cs: "To je chytré. Bez štítků."
+    reactions:
+      flirt:
+        en: "It is. Short and impossible to forge."
+        cs: "Je. Krátký a nedá se zfalšovat."
+      joke:
+        en: "Exactly. Legally binding pastry."
+        cs: "Přesně. Právně závazné pečivo."
+      dry:
+        en: "No labels. But I still label them. Trust, but verify."
+        cs: "Bez štítků. Já je stejně označuju. Důvěřuj, ale prověřuj."
+  - npc:
+      en: "The lady here has been folding them for thirty years. Her hands are faster than my whole department."
+      cs: "Paní tady je skládá třicet let. Její ruce jsou rychlejší než celé moje oddělení."
+    replies:
+      flirt:
+        en: "Hire her."
+        cs: "Najmi ji."
+      joke:
+        en: "Teach your department to fold."
+        cs: "Nauč oddělení skládat."
+      dry:
+        en: "Thirty years. Impressive."
+        cs: "Třicet let. Působivé."
+    reactions:
+      flirt:
+        en: "I tried. She laughed and gave me a free one."
+        cs: "Zkoušela jsem to. Zasmála se a dala mi jednu zdarma."
+      joke:
+        en: "Team building with dough. Actually not terrible."
+        cs: "Teambuilding s těstem. Vlastně nic hrozného."
+      dry:
+        en: "Impressive and calm. I'm only one of those."
+        cs: "Působivé a klidné. Já jsem jen jedno z toho."
+  - npc:
+      en: "They are still hot. The box is warming my hands. This is the best part of my week, and it's a box of pastry."
+      cs: "Jsou ještě horké. Krabice mi hřeje ruce. Nejlepší část mého týdne a je to krabice pečiva."
+    replies:
+      flirt:
+        en: "I can think of better parts."
+        cs: "Napadají mě lepší části."
+      joke:
+        en: "Eat one on the way. Nobody counts."
+        cs: "Jednu sněz cestou. Nikdo to nepočítá."
+      dry:
+        en: "Fridays deserve that."
+        cs: "Pátky si to zaslouží."
+    reactions:
+      flirt:
+        en: "Can you? Tell me after I deliver these."
+        cs: "Napadají? Řekni mi to, až je doručím."
+      joke:
+        en: "Everybody counts. Thirty-six. I counted twice."
+        cs: "Počítá každý. Třicet šest. Počítala jsem dvakrát."
+      dry:
+        en: "They do. Friday is the only day I leave before seven."
+        cs: "Zaslouží. V pátek jako jediný den odcházím před sedmou."
+  - npc:
+      en: "Right. Taxi to the office before the cheese gets cold. If my team asks, I chose the flavours democratically."
+      cs: "Tak. Taxíkem do kanceláře, než vystydne sýr. Kdyby se tým ptal, náplně jsem vybrala demokraticky."
+    replies:
+      flirt:
+        en: "Save me a humita."
+        cs: "Nech mi jednu humitu."
+      joke:
+        en: "Democratically. With one vote."
+        cs: "Demokraticky. S jedním hlasem."
+      dry:
+        en: "Enjoy. See you around."
+        cs: "Dobrou chuť. Tak zase."
+    reactions:
+      flirt:
+        en: "Not promised. But I'll try. Bye."
+        cs: "Neslibuju. Ale zkusím to. Ahoj."
+      joke:
+        en: "One vote is the most efficient democracy. Bye!"
+        cs: "Jeden hlas je nejefektivnější demokracie. Ahoj!"
+      dry:
+        en: "Thanks. Ham and cheese next time. I remember. Bye."
+        cs: "Díky. Příště šunka se sýrem. Pamatuju si to. Ahoj."

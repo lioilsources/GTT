@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mg_api/mg_api.dart' show ArtIcon;
 import 'package:shared_gen/shared_gen.dart';
 
+import '../gamepad/pad_overlay.dart';
 import 'feed_screen.dart';
 import 'map_screen.dart';
 import 'phone_controller.dart';
@@ -86,7 +87,18 @@ class PhoneLayer extends StatelessWidget {
                 heightFactor: t.heightPct / 100,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 460),
-                  child: _Sheet(phone: phone),
+                  // The controller (specs/gamepad.md v2 "Překryvy ovladačem"): B goes from an app back
+                  // home, at home and with ≡ it closes the phone.
+                  child: PadOverlay(
+                    onClose: phone.close,
+                    onBack: () {
+                      if (phone.app == null) return false;
+                      phone.launch(null);
+                      return true;
+                    },
+                    focusKey: phone.app,
+                    child: _Sheet(phone: phone),
+                  ),
                 ),
               ),
             ),
@@ -184,7 +196,7 @@ class _Sheet extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
                 child: ColoredBox(
                   color: const Color(Tokens.colorPhoneScreen),
-                  child: builder == null ? _Home(phone: phone) : builder(context, phone),
+                  child: PadPrimary(child: builder == null ? _Home(phone: phone) : builder(context, phone)),
                 ),
               ),
             ),
@@ -313,43 +325,46 @@ class _AppIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final on = onTap != null;
-    return GestureDetector(
-      onTap: onTap,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              color: Color(on ? Tokens.colorPhoneApp : Tokens.colorPhoneAppOff),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            // ui/<app id>.png (specs/art.md v3) in the tile's icon colour, else today's icon.
-            child: Center(
-              child: ArtIcon(
-                id.name,
-                size: size * 0.5,
-                color: Color(on ? Tokens.colorPhoneAppText : Tokens.colorUiTextFaint),
-                fallback: Icon(
-                  icon,
+    return PadFocusable(
+      onActivate: onTap,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: size,
+              height: size,
+              decoration: BoxDecoration(
+                color: Color(on ? Tokens.colorPhoneApp : Tokens.colorPhoneAppOff),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              // ui/<app id>.png (specs/art.md v3) in the tile's icon colour, else today's icon.
+              child: Center(
+                child: ArtIcon(
+                  id.name,
                   size: size * 0.5,
                   color: Color(on ? Tokens.colorPhoneAppText : Tokens.colorUiTextFaint),
+                  fallback: Icon(
+                    icon,
+                    size: size * 0.5,
+                    color: Color(on ? Tokens.colorPhoneAppText : Tokens.colorUiTextFaint),
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: Tokens.spaceXs),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Color(on ? Tokens.colorUiText : Tokens.colorUiTextFaint),
-              fontSize: Tokens.fontFaint,
+            const SizedBox(height: Tokens.spaceXs),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: Color(on ? Tokens.colorUiText : Tokens.colorUiTextFaint),
+                fontSize: Tokens.fontFaint,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

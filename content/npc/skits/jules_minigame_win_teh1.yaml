@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules right after the player beat him at darts in the Keshavarz Game Café, with two glasses of tea going cold on the high table.
+id: jules_minigame_win_teh1
+character: jules
+context: minigame_win
+city: tehran
+beats:
+  - npc:
+      en: "Three darts, three in the middle. In darts. I play guitar every day, my hands should be precise. Apparently they're decorative."
+      cs: "Tři šipky, tři doprostřed. V šipkách. Hraju na kytaru každý den, ruce bych měl mít přesné. Zřejmě jsou na ozdobu."
+    replies:
+      flirt:
+        en: "Decorative hands are still nice hands."
+        cs: "I ruce na ozdobu jsou hezké ruce."
+      joke:
+        en: "Maybe the board is out of tune."
+        cs: "Možná je terč rozladěný."
+      dry:
+        en: "Good game. Your first round was strong."
+        cs: "Dobrá hra. První kolo ti šlo."
+    reactions:
+      flirt:
+        en: "Nice try. They're still losing hands. But okay. Thanks."
+        cs: "Pěkný pokus. Pořád jsou to prohrávající ruce. Ale dobře. Díky."
+      joke:
+        en: "Out of tune. I'll tell the owner. He'll laugh at me."
+        cs: "Rozladěný. Řeknu to majiteli. Vysměje se mi."
+      dry:
+        en: "My first round is always strong. Then I start thinking."
+        cs: "První kolo mi jde vždycky. Pak začnu přemýšlet."
+  - npc:
+      en: "The tea got cold while I was losing. In this café, cold tea is a crime. The owner brings you a new glass with a look of disappointment."
+      cs: "Čaj mi vystydl, zatímco jsem prohrával. V téhle kavárně je studený čaj zločin. Majitel ti přinese novou sklenici s pohledem plným zklamání."
+    replies:
+      flirt:
+        en: "I'll drink the cold one. For you."
+        cs: "Vypiju ten studený. Kvůli tobě."
+      joke:
+        en: "The look is free?"
+        cs: "Ten pohled je zdarma?"
+      dry:
+        en: "Let's order two fresh ones."
+        cs: "Objednejme dva čerstvé."
+    reactions:
+      flirt:
+        en: "A hero. A tea hero. I'll write a song about it."
+        cs: "Hrdina. Čajový hrdina. Napíšu o tom písničku."
+      joke:
+        en: "The look is free. The tea is extra."
+        cs: "Pohled je zdarma. Čaj se platí."
+      dry:
+        en: "Good. With sugar cubes. You hold one in your teeth and drink through it."
+        cs: "Dobře. S kostkami cukru. Jednu si dáš mezi zuby a piješ přes ni."
+  - npc:
+      en: "You know what? Darts are like chords. You aim for one spot and hit the one next to it. Then you pretend it was the plan."
+      cs: "Víš co? Šipky jsou jako akordy. Míříš na jedno místo a trefíš to vedle. Pak předstíráš, že to byl plán."
+    replies:
+      flirt:
+        en: "Was talking to me the plan?"
+        cs: "Bylo mluvit se mnou v plánu?"
+      joke:
+        en: "That's also how I play the guitar."
+        cs: "Takhle taky hraju na kytaru."
+      dry:
+        en: "Aim lower. It worked for me."
+        cs: "Miř níž. Mně to fungovalo."
+    reactions:
+      flirt:
+        en: "It is now. I'll pretend it was from the start."
+        cs: "Teď už ano. Budu předstírat, že od začátku."
+      joke:
+        en: "I know. I've heard you on Valiasr."
+        cs: "Já vím. Tvoje hraní znám z Valiasru."
+      dry:
+        en: "Lower. Okay. Noted. Like a teacher."
+        cs: "Níž. Dobře. Zapsáno. Jako od učitele."
+  - npc:
+      en: "Rematch? Best of three. If I win, you listen to my new song. If you win, you also listen to my new song."
+      cs: "Odveta? Na dvě vítězné. Když vyhraju, posloucháš moji novou písničku. Když vyhraješ ty, posloucháš moji novou písničku taky."
+    replies:
+      flirt:
+        en: "That's a deal I like."
+        cs: "Taková dohoda se mi líbí."
+      joke:
+        en: "Is there an option where I don't listen?"
+        cs: "Existuje varianta, kde neposlouchám?"
+      dry:
+        en: "Sure. Best of three."
+        cs: "Jasně. Na dvě vítězné."
+    reactions:
+      flirt:
+        en: "Good. It's a love song. Don't make that face."
+        cs: "Dobře. Je to písnička o lásce. Netvař se tak."
+      joke:
+        en: "No. That's the bad ending. It doesn't exist."
+        cs: "Ne. To je špatný konec. Ten neexistuje."
+      dry:
+        en: "Good. Throw first. I need to warm up my decorative hands."
+        cs: "Dobře. Házíš první. Potřebuju rozehřát ruce na ozdobu."
+  - npc:
+      en: "Okay, I lost again. But I enjoyed it. I have to go, the guitar is waiting by the door like a dog. Thanks for the game."
+      cs: "Dobře, prohrál jsem znovu. Ale bavilo mě to. Musím jít, kytara čeká u dveří jako pes. Díky za hru."
+    replies:
+      flirt:
+        en: "Next time I'll let you win. Maybe."
+        cs: "Příště tě nechám vyhrát. Možná."
+      joke:
+        en: "Walk the guitar. She needs exercise."
+        cs: "Vyveď kytaru. Potřebuje pohyb."
+      dry:
+        en: "Thanks. Good game."
+        cs: "Díky. Dobrá hra."
+    reactions:
+      flirt:
+        en: "Don't. I want to win honestly. Someday. Bye."
+        cs: "Nenechávej. Chci vyhrát poctivě. Jednou. Ahoj."
+      joke:
+        en: "She's had enough exercise today. Three hours. Bye."
+        cs: "Pohybu měla dneska dost. Tři hodiny. Ahoj."
+      dry:
+        en: "Good game. I'll practise. On the guitar, not the darts. Bye."
+        cs: "Dobrá hra. Budu trénovat. Na kytaru, ne šipky. Ahoj."

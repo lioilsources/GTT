@@ -9,6 +9,7 @@ import { tokens } from '../gen/tokens';
 import type { Tuning } from '../gen/tuning';
 import type { LoopApi } from '../loop';
 import { art, artImage, usable } from '../art';
+import { padRoot } from '../gamepad/focus';
 import { h } from '../minigames/dom';
 import { overlays } from '../pause';
 import type { PhoneApi } from '../phone';
@@ -106,7 +107,8 @@ export function installBooths(env: BoothsEnv): BoothsFeature {
     const bust = hi >= 0 ? usable(art().bust(chars[hi]!.id)) : null;
     const hostPic = bust ? h('div.booth-host', {}) : null;
     if (hostPic && bust) hostPic.append(artImage(bust, 'booth-host-bust', () => hostPic.remove()));
-    const sheet = h('div.mg-sheet.booth-offer', {},
+    // Controller (specs/gamepad.md v2): "Jedu" has the focus, B / Menu = "Teď ne".
+    const sheet = padRoot(h('div.mg-sheet.booth-offer', {},
       h('div.mg-card', {},
         hostPic,
         h('h2', {}, booth.name),
@@ -116,10 +118,10 @@ export function installBooths(env: BoothsEnv): BoothsFeature {
           // "Jedu" = an accepted feed card: route, driveDm = route length, feed.difficulty_base.
           phone.acceptSpot(offer.spot, tuning.feed.difficultyBase);
         } }, t('boothGo')),
-        h('button.mg-btn.ghost', { type: 'button', onclick: () => {
+        h('button.mg-btn.ghost', { type: 'button', 'data-pad-close': '', onclick: () => {
           close();
           world.clear();
-        } }, t('boothSkip'))));
+        } }, t('boothSkip')))), 'booth');
     document.body.append(sheet);
     closeCard = close;
   };

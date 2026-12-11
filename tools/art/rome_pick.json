@@ -1,0 +1,352 @@
+{
+ "postcards": {
+  "arco_di_costantino": 2512,
+  "bocca_della_verita": 2512,
+  "campidoglio": 2511,
+  "campo_de_fiori": 2511,
+  "castel_sant_angelo": 2511,
+  "circo_massimo": 2511,
+  "colosseo": 2512,
+  "fontana_di_trevi": 2512,
+  "foro_romano": 2511,
+  "gianicolo": 2511,
+  "isola_tiberina": 2511,
+  "mercati_di_traiano": 2512,
+  "pantheon": 2512,
+  "piazza_del_popolo": 2512,
+  "piazza_navona": 2512,
+  "piazza_san_pietro": 2512,
+  "piramide_cestia": 2512,
+  "ponte_sant_angelo": 2512,
+  "santa_maria_in_trastevere": 2511,
+  "santa_maria_maggiore": 2512,
+  "scalinata_trinita_dei_monti": 2511,
+  "teatro_di_marcello": 2512,
+  "terme_di_caracalla": 2511,
+  "villa_borghese": 2511,
+  "vittoriano": 2511
+ },
+ "photos": {
+  "photo_aventine_keyhole": 2531,
+  "photo_colosseo_oppio": 2531,
+  "photo_forum_terrace": 2531,
+  "photo_gianicolo_view": 2531,
+  "photo_pincio_terrace": 2531,
+  "photo_ponte_angeli": 2532,
+  "photo_tiber_island": 2532,
+  "photo_trastevere_lanes": 2531
+ },
+ "souvenirs": {
+  "souvenir_coronari": 2541,
+  "souvenir_margutta": 2542,
+  "souvenir_porta_portese": 2541
+ },
+ "_fix": {
+  "postcards/bocca_della_verita": [
+   [
+    925,
+    972,
+    1088,
+    1025
+   ]
+  ],
+  "postcards/campidoglio": [
+   [
+    1010,
+    628,
+    1088,
+    678
+   ],
+   [
+    88,
+    646,
+    145,
+    678
+   ],
+   [
+    905,
+    640,
+    970,
+    675
+   ]
+  ],
+  "postcards/campo_de_fiori": [
+   [
+    905,
+    512,
+    978,
+    560
+   ],
+   [
+    745,
+    526,
+    830,
+    558
+   ]
+  ],
+  "postcards/foro_romano": [
+   [
+    886,
+    905,
+    940,
+    950
+   ],
+   [
+    158,
+    940,
+    232,
+    980
+   ],
+   [
+    966,
+    926,
+    1060,
+    966
+   ]
+  ],
+  "postcards/mercati_di_traiano": [
+   [
+    818,
+    860,
+    878,
+    892
+   ]
+  ],
+  "postcards/pantheon": [
+   [
+    25,
+    752,
+    124,
+    788
+   ],
+   [
+    978,
+    752,
+    1044,
+    806
+   ]
+  ],
+  "postcards/piazza_del_popolo": [
+   [
+    45,
+    760,
+    155,
+    802
+   ],
+   [
+    975,
+    766,
+    1034,
+    806
+   ]
+  ],
+  "postcards/piazza_navona": [
+   [
+    980,
+    766,
+    1034,
+    812
+   ]
+  ],
+  "postcards/piazza_san_pietro": [
+   [
+    658,
+    212,
+    698,
+    250,
+    "vert"
+   ]
+  ],
+  "postcards/piramide_cestia": [
+   [
+    932,
+    940,
+    1088,
+    1006
+   ],
+   [
+    806,
+    958,
+    855,
+    998
+   ],
+   [
+    886,
+    512,
+    902,
+    540,
+    "vert"
+   ],
+   [
+    152,
+    526,
+    170,
+    550,
+    "vert"
+   ]
+  ],
+  "postcards/ponte_sant_angelo": [
+   [
+    1012,
+    452,
+    1050,
+    495,
+    "vert"
+   ],
+   [
+    134,
+    420,
+    150,
+    440,
+    "vert"
+   ],
+   [
+    926,
+    432,
+    945,
+    452,
+    "vert"
+   ]
+  ],
+  "postcards/santa_maria_in_trastevere": [
+   [
+    30,
+    792,
+    110,
+    838
+   ],
+   [
+    178,
+    826,
+    230,
+    860
+   ],
+   [
+    964,
+    846,
+    1044,
+    886
+   ],
+   [
+    1030,
+    360,
+    1070,
+    410,
+    "vert"
+   ]
+  ],
+  "postcards/vittoriano": [
+   [
+    305,
+    833,
+    352,
+    880
+   ],
+   [
+    166,
+    932,
+    214,
+    980
+   ],
+   [
+    72,
+    975,
+    206,
+    1012
+   ],
+   [
+    912,
+    1012,
+    1034,
+    1060
+   ],
+   [
+    966,
+    460,
+    1020,
+    510,
+    "vert"
+   ]
+  ],
+  "photos/photo_colosseo_oppio": [
+   [
+    940,
+    912,
+    1012,
+    962
+   ],
+   [
+    625,
+    958,
+    692,
+    1025
+   ]
+  ],
+  "photos/photo_forum_terrace": [
+   [
+    916,
+    886,
+    1010,
+    945
+   ],
+   [
+    884,
+    1000,
+    1030,
+    1042
+   ]
+  ],
+  "photos/photo_pincio_terrace": [
+   [
+    966,
+    638,
+    1068,
+    678
+   ],
+   [
+    52,
+    628,
+    118,
+    668
+   ],
+   [
+    114,
+    628,
+    170,
+    658
+   ]
+  ],
+  "photos/photo_ponte_angeli": [
+   [
+    990,
+    452,
+    1038,
+    495,
+    "vert"
+   ],
+   [
+    34,
+    460,
+    52,
+    480,
+    "vert"
+   ],
+   [
+    578,
+    634,
+    628,
+    668
+   ]
+  ],
+  "photos/photo_trastevere_lanes": [
+   [
+    938,
+    600,
+    1062,
+    680
+   ]
+  ]
+ },
+ "_crop": {},
+ "_autocrop": true
+}

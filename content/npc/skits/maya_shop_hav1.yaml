@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya at the counter of Casa del Abanico in Old Havana, choosing a hand-painted fan for a video and trying them all.
+id: maya_shop_hav1
+character: maya
+context: shop
+city: havana
+beats:
+  - npc:
+      en: "Hi! Help me. Red with flowers or blue with waves? I need a fan for a video and they're all too pretty."
+      cs: "Ahoj! Pomoz mi. Červený s květy, nebo modrý s vlnami? Potřebuju vějíř do videa a všechny jsou moc hezké."
+    replies:
+      flirt:
+        en: "The red one. It matches your smile."
+        cs: "Ten červený. Hodí se k tvému úsměvu."
+      joke:
+        en: "Both. One for each hand. Double cooling."
+        cs: "Oba. Jeden do každé ruky. Dvojité chlazení."
+      dry:
+        en: "The blue one goes with the sea."
+        cs: "Modrý se hodí k moři."
+    reactions:
+      flirt:
+        en: "My smile isn't red. But I like the reasoning."
+        cs: "Můj úsměv není červený. Ale ten argument se mi líbí."
+      joke:
+        en: "Two fans. I'd look like a hummingbird."
+        cs: "Dva vějíře. Vypadala bych jako kolibřík."
+      dry:
+        en: "Good eye. The sea is in every shot here."
+        cs: "Dobré oko. Moře je tu v každém záběru."
+  - npc:
+      en: "Watch. You open it like this. Snap! The lady here says a good fan snaps like a castanet. Mine sounds like a sneeze."
+      cs: "Dívej. Otevírá se takhle. Cvak! Paní tady říká, že dobrý vějíř cvakne jako kastaněty. Můj zní jako kýchnutí."
+    replies:
+      flirt:
+        en: "Even your sneeze is cute."
+        cs: "I tvoje kýchnutí je roztomilé."
+      joke:
+        en: "Bless you, fan."
+        cs: "Na zdraví, vějíři."
+      dry:
+        en: "Try a flick of the wrist."
+        cs: "Zkus to švihnout zápěstím."
+    reactions:
+      flirt:
+        en: "Okay, that was cheesy. I'm keeping it for the outtakes."
+        cs: "Dobře, to bylo kýčovité. Nechám si to do vystřižených scén."
+      joke:
+        en: "Ha! I'm putting that in the caption."
+        cs: "Cha! To dám do popisku."
+      dry:
+        en: "Oh! It worked! You're a fan whisperer."
+        cs: "Ó! Funguje to! Ty umíš s vějíři."
+  - npc:
+      en: "It's hand-painted. Every hibiscus is a little different. The lady paints them in the back room while the radio plays boleros."
+      cs: "Je ručně malovaný. Každý ibišek je trochu jiný. Paní je maluje v zadní místnosti, zatímco rádio hraje bolera."
+    replies:
+      flirt:
+        en: "Something handmade for someone special."
+        cs: "Něco ručně dělaného pro někoho výjimečného."
+      joke:
+        en: "Does she take requests? A fan with my face?"
+        cs: "Bere zakázky? Vějíř s mým obličejem?"
+      dry:
+        en: "That's why it's worth the price."
+        cs: "Proto stojí za tu cenu."
+    reactions:
+      flirt:
+        en: "You're really trying today. It's kind of working."
+        cs: "Dneska se fakt snažíš. Trochu to funguje."
+      joke:
+        en: "Only flowers. Your face isn't a flower. Sorry."
+        cs: "Jen květiny. Tvůj obličej není květina. Promiň."
+      dry:
+        en: "Exactly. I'll film her hands. If she lets me."
+        cs: "Přesně. Natočím její ruce. Jestli mi to dovolí."
+  - npc:
+      en: "She said yes! Thirty seconds of painting, no face. That's the best content I've had all week. And it's so hot in here."
+      cs: "Řekla ano! Třicet vteřin malování, bez obličeje. To je nejlepší obsah za celý týden. A je tu takové vedro."
+    replies:
+      flirt:
+        en: "Good thing you have a fan now."
+        cs: "Ještě že teď máš vějíř."
+      joke:
+        en: "Fan yourself while filming. Multitasking."
+        cs: "Ovívej se při natáčení. Multitasking."
+      dry:
+        en: "Nice. She seemed happy too."
+        cs: "Pěkné. Vypadala taky spokojeně."
+    reactions:
+      flirt:
+        en: "Ha. Yes. Finally, a fan that's actually useful."
+        cs: "Cha. Jo. Konečně vějíř, který je k něčemu."
+      joke:
+        en: "I tried. Now there's a fan in the shot. Very meta."
+        cs: "Zkoušela jsem to. Teď je v záběru vějíř. Hodně meta."
+      dry:
+        en: "She did. She asked for a copy for her granddaughter."
+        cs: "Byla. Chtěla kopii pro vnučku."
+  - npc:
+      en: "Red one, final answer. You were right. Don't let it go to your head. I'm off to film it on Plaza Vieja. Bye!"
+      cs: "Červený, konečná odpověď. Měl jsi pravdu. Nenech si to stoupnout do hlavy. Jdu ho natočit na Plaza Vieja. Ahoj!"
+    replies:
+      flirt:
+        en: "Save me a spot in the video."
+        cs: "Nech mi místo ve videu."
+      joke:
+        en: "Too late. It's already in my head."
+        cs: "Pozdě. Už mi to stouplo do hlavy."
+      dry:
+        en: "Good choice. Have fun filming."
+        cs: "Dobrá volba. Ať se natáčení daří."
+    reactions:
+      flirt:
+        en: "Your hand holding the fan. Maybe. Bye!"
+        cs: "Tvoje ruka s vějířem. Možná. Ahoj!"
+      joke:
+        en: "Then fan it out. Bye!"
+        cs: "Tak si to vyvětrej. Ahoj!"
+      dry:
+        en: "Thanks! Bye!"
+        cs: "Díky! Ahoj!"

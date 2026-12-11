@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player bumped into Ray's taxi at walking speed on the wet cobbles by Plaza Dorrego in San Telmo on a Sunday. Light scratch, nobody hurt.
+id: ray_crash_bas1
+character: ray
+context: crash
+city: buenosaires
+beats:
+  - npc:
+      en: "Ay, ay, ay. On a Sunday. In San Telmo. With the antique fair watching. Are you alright?"
+      cs: "Ajajaj. V neděli. V San Telmu. Před celým starožitným trhem. Jsi v pořádku?"
+    replies:
+      flirt:
+        en: "I'm fine. Sorry, Ray."
+        cs: "Jsem v pořádku. Promiň, Rayi."
+      joke:
+        en: "The cobbles started it."
+        cs: "Začala to dlažba."
+      dry:
+        en: "I'm fine. The cobbles were slippery."
+        cs: "Jsem v pořádku. Dlažba klouzala."
+    reactions:
+      flirt:
+        en: "Good. A scratch I can fix. A person, not so easy."
+        cs: "Dobře. Škrábanec spravím. Člověka tak snadno ne."
+      joke:
+        en: "Ha! The cobbles start everything here. They're older than the arguments."
+        cs: "Cha! Dlažba tady začíná všechno. Je starší než hádky."
+      dry:
+        en: "Always. Two hundred years of slippery. It's a tradition."
+        cs: "Vždycky. Dvě stě let klouzání. To je tradice."
+  - npc:
+      en: "Look. The antique sellers are coming over. They want to sell me a new bumper. From 1920."
+      cs: "Podívej. Starožitníci jdou sem. Chtějí mi prodat nový nárazník. Z roku 1920."
+    replies:
+      flirt:
+        en: "You'd look good with a vintage bumper."
+        cs: "S historickým nárazníkem bys vypadal dobře."
+      joke:
+        en: "Ask if it comes with a siphon."
+        cs: "Zeptej se, jestli k tomu dají sifon."
+      dry:
+        en: "Let's exchange details first."
+        cs: "Nejdřív si vyměňme údaje."
+    reactions:
+      flirt:
+        en: "I'm already vintage. One per car is enough."
+        cs: "Já už historický jsem. Jeden na auto stačí."
+      joke:
+        en: "Everything here comes with a siphon. Ha!"
+        cs: "Všechno tady je se sifonem. Cha!"
+      dry:
+        en: "Details. Yes. Insurance first, antiques later."
+        cs: "Údaje. Ano. Nejdřív pojišťovna, starožitnosti potom."
+  - npc:
+      en: "Here's my theory. A small crash is a handshake between two cars. Rude, but honest. Big crashes are arguments."
+      cs: "Mám teorii. Malá nehoda je podání ruky mezi dvěma auty. Nezdvořilé, ale upřímné. Velké nehody jsou hádky."
+    replies:
+      flirt:
+        en: "Then nice to meet you, Ray."
+        cs: "Tak to tě rád poznávám, Rayi."
+      joke:
+        en: "So our cars are friends now."
+        cs: "Takže naše auta jsou teď kamarádi."
+      dry:
+        en: "Good theory. Small one, luckily."
+        cs: "Dobrá teorie. Naštěstí malá."
+    reactions:
+      flirt:
+        en: "Nice to meet you too. Next time, call first."
+        cs: "Taky tě rád poznávám. Příště napřed zavolej."
+      joke:
+        en: "Friends. They'll exchange numbers at the garage. Ha!"
+        cs: "Kamarádi. Čísla si vymění v dílně. Cha!"
+      dry:
+        en: "Small. Thank God and the cobbles. Mostly the cobbles."
+        cs: "Malá. Díky dlažbě. Hlavně dlažbě."
+  - npc:
+      en: "Now I need a coffee. There's a café on the square. Same waiter since I was young. He's slower than this traffic."
+      cs: "Teď potřebuju kafe. Na náměstí je kavárna. Stejný číšník, co jsem byl mladý. Je pomalejší než tahle doprava."
+    replies:
+      flirt:
+        en: "Coffee with you sounds good."
+        cs: "Kafe s tebou zní dobře."
+      joke:
+        en: "Slower than a crash? Impressive."
+        cs: "Pomalejší než nehoda? Působivé."
+      dry:
+        en: "I'll pay for the coffee."
+        cs: "Kafe zaplatím já."
+    reactions:
+      flirt:
+        en: "Coffee, yes. Charm, save it for the waiter."
+        cs: "Kafe ano. Šarm si nech pro číšníka."
+      joke:
+        en: "Impressive. He brings the bill before the coffee. Ha!"
+        cs: "Působivé. Účet nese dřív než kafe. Cha!"
+      dry:
+        en: "You pay? Then it's a good Sunday after all."
+        cs: "Ty platíš? Tak je to přece jen dobrá neděle."
+  - npc:
+      en: "Right. The tango couple is starting. I'll drink my coffee and watch. You go. Slowly. These cobbles have a long memory."
+      cs: "Tak. Tango pár začíná. Vypiju kafe a budu se dívat. Ty jeď. Pomalu. Tahle dlažba má dlouhou paměť."
+    replies:
+      flirt:
+        en: "Save me a seat next Sunday."
+        cs: "Příští neděli mi drž místo."
+      joke:
+        en: "I'll apologise to the cobbles."
+        cs: "Omluvím se dlažbě."
+      dry:
+        en: "Sorry again. Bye, Ray."
+        cs: "Ještě jednou promiň. Měj se, Rayi."
+    reactions:
+      flirt:
+        en: "Next Sunday. No crash, coffee only."
+        cs: "Příští neděli. Bez nehody, jen kafe."
+      joke:
+        en: "Do. They hold grudges. Ha! Bye!"
+        cs: "Udělej to. Jsou zlomyslné. Cha! Měj se!"
+      dry:
+        en: "Go well. And no more handshakes."
+        cs: "Šťastnou cestu. A už žádné podávání rukou."

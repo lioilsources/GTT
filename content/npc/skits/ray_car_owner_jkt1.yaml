@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray finds the player in his light blue taxi at the Gambir taxi rank; he has a fare waiting in Kota Tua and they drive up Gajah Mada together, keeping left.
+id: ray_car_owner_jkt1
+character: ray
+context: car_owner
+city: jakarta
+beats:
+  - npc:
+      en: "Hello there. That's my taxi. Light blue, dent on the back door, rosary of jasmine flowers on the mirror. And the driver is supposed to be me."
+      cs: "Ahoj. To je můj taxík. Světle modrý, promáčklina na zadních dveřích, na zrcátku věneček z jasmínu. A řidič mám být já."
+    replies:
+      flirt:
+        en: "It's a lovely taxi. I see why you're proud."
+        cs: "Je to krásný taxík. Chápu, proč jsi na něj pyšný."
+      joke:
+        en: "The jasmine smelled like an invitation."
+        cs: "Ten jasmín voněl jako pozvánka."
+      dry:
+        en: "Sorry. I'll move to the back."
+        cs: "Promiň. Přesednu si dozadu."
+    reactions:
+      flirt:
+        en: "Proud and protective. Twenty-two years together."
+        cs: "Pyšný a starostlivý. Dvaadvacet let spolu."
+      joke:
+        en: "Everyone says that. Then they find the meter."
+        cs: "To říkají všichni. Pak objeví taxametr."
+      dry:
+        en: "Back seat, then. Doors on the left. We drive on the left here. Don't forget."
+        cs: "Tak dozadu. Dveře vlevo. Tady se jezdí vlevo. Nezapomeň."
+  - npc:
+      en: "I have a fare in Kota Tua. Up Gajah Mada, past Glodok, to the old town. Twenty minutes if the city is kind. An hour if not."
+      cs: "Mám zákazníka v Kota Tua. Nahoru po Gajah Madě, kolem Glodoku, do starého města. Dvacet minut, když je město laskavé. Hodinu, když ne."
+    replies:
+      flirt:
+        en: "An hour with you sounds fine."
+        cs: "Hodina s tebou zní dobře."
+      joke:
+        en: "Is the city ever kind?"
+        cs: "Je město někdy laskavé?"
+      dry:
+        en: "I'll just ride along, then."
+        cs: "Tak se svezu s tebou."
+    reactions:
+      flirt:
+        en: "Then pray for traffic. Only a little."
+        cs: "Tak si přej kolonu. Jen trochu."
+      joke:
+        en: "On Sundays, at six in the morning. Once a year."
+        cs: "V neděli v šest ráno. Jednou za rok."
+      dry:
+        en: "Ride along. And keep your knees away from the meter."
+        cs: "Svez se. A drž kolena dál od taxametru."
+  - npc:
+      en: "See the canal next to the road? Old Dutch canal, Molenvliet. My grandfather sold ice along here from a bicycle. The canal is older than ice."
+      cs: "Vidíš kanál vedle silnice? Starý holandský kanál, Molenvliet. Můj děda tu na kole prodával led. Kanál je starší než led."
+    replies:
+      flirt:
+        en: "Your family has good stories. Tell me more."
+        cs: "Tvoje rodina má dobré příběhy. Vyprávěj víc."
+      joke:
+        en: "Ice from a bicycle in this heat. Fast grandfather."
+        cs: "Led z kola v tomhle horku. Rychlý děda."
+      dry:
+        en: "How long has the canal been here?"
+        cs: "Jak dlouho tu ten kanál je?"
+    reactions:
+      flirt:
+        en: "More stories need more traffic. We'll see what the city gives."
+        cs: "Víc příběhů potřebuje víc kolony. Uvidíme, co město dá."
+      joke:
+        en: "Very fast. The ice was half water by Glodok. He sold it as a drink."
+        cs: "Hodně rychlý. U Glodoku byl led napůl voda. Prodával ho jako nápoj."
+      dry:
+        en: "Over three hundred years. It saw ships. Now it sees me."
+        cs: "Přes tři sta let. Viděl lodě. Teď vidí mě."
+  - npc:
+      en: "Glodok. Smell that? Roasting coffee, incense from the temple, fried noodles. My fare can wait one minute. A man must breathe."
+      cs: "Glodok. Cítíš to? Pražená káva, kadidlo z chrámu, smažené nudle. Zákazník minutu počká. Člověk musí dýchat."
+    replies:
+      flirt:
+        en: "I like how you notice small joys."
+        cs: "Líbí se mi, jak si všímáš malých radostí."
+      joke:
+        en: "Your fare will smell it too. He'll understand."
+        cs: "Zákazník to ucítí taky. Pochopí to."
+      dry:
+        en: "It's a busy neighbourhood."
+        cs: "Je to rušná čtvrť."
+    reactions:
+      flirt:
+        en: "Small joys are free. The big ones cost petrol."
+        cs: "Malé radosti jsou zadarmo. Ty velké stojí benzín."
+      joke:
+        en: "He won't. He's a lawyer. But he'll pay."
+        cs: "Nepochopí. Je to právník. Ale zaplatí."
+      dry:
+        en: "Busy for four hundred years. It doesn't know another way."
+        cs: "Rušná už čtyři sta let. Jinak to neumí."
+  - npc:
+      en: "There's my fare, by the old station, waving like the rain is coming. It is coming. Out you go. Next time, just ask for a ride."
+      cs: "Tamhle je můj zákazník u starého nádraží, mává, jako by šel déšť. On jde. Ven s tebou. Příště prostě požádej o svezení."
+    replies:
+      flirt:
+        en: "I'll ask. I liked the company."
+        cs: "Požádám. Ta společnost se mi líbila."
+      joke:
+        en: "Next time I'll bring jasmine."
+        cs: "Příště přinesu jasmín."
+      dry:
+        en: "Thanks for the ride. Sorry about earlier."
+        cs: "Díky za svezení. A promiň za to předtím."
+    reactions:
+      flirt:
+        en: "Same here. Keep left in life, too. Bye."
+        cs: "Mně taky. I v životě se drž vlevo. Ahoj."
+      joke:
+        en: "Fresh jasmine. My wife will ask where I found it. Bye."
+        cs: "Čerstvý jasmín. Žena se zeptá, kde jsem ho vzal. Ahoj."
+      dry:
+        en: "Forgiven. Just don't borrow taxis. Bye."
+        cs: "Odpuštěno. Jen si nepůjčuj taxíky. Ahoj."

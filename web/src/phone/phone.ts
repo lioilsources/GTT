@@ -1,6 +1,7 @@
 import { art, artIcon } from '../art';
 import type { MessageKey } from '../gen/i18n';
 import type { TuningPhone } from '../gen/tuning';
+import { padRoot } from '../gamepad/focus';
 import { h } from '../minigames/dom';
 import { overlays } from '../pause';
 
@@ -47,11 +48,22 @@ export class Phone {
     private readonly t: (k: MessageKey, a?: Record<string, string | number>) => string,
   ) {
     this.title = h('div.phone-title', {}, t('phone'));
-    this.backBtn = h('button.phone-btn', { type: 'button', onclick: () => this.home() }, '‹');
-    const closeBtn = h('button.phone-btn', { type: 'button', onclick: () => this.close() }, '✕');
+    this.backBtn = h('button.phone-btn', { type: 'button', 'data-pad-chrome': '', onclick: () => this.home() }, '‹');
+    const closeBtn = h('button.phone-btn', { type: 'button', 'data-pad-close': '', onclick: () => this.close() }, '✕');
     const bar = h('div.phone-bar', {}, this.backBtn, this.title, closeBtn);
     this.screen = h('div.phone-screen', {});
     this.root = h('div.phone', { hidden: true, style: { height: `${tuning.heightPct}%` } }, h('div.phone-handle', {}), bar, this.screen);
+    // Controller (specs/gamepad.md v2): B in an app = the home screen, at home = close; the focus
+    // starts on the first tile or the app's main element.
+    padRoot(this.root, 'phone', {
+      back: () => {
+        if (!this.app) return false;
+        this.home();
+        return true;
+      },
+      close: () => this.close(),
+      scope: () => this.app ?? '',
+    });
     parent.append(this.root);
     this.swipe(bar, (dy) => dy > tuning.pullPx && this.close());
     // Bottom-edge grab zone: swipe up opens the phone.

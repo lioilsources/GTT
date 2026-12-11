@@ -3,6 +3,9 @@ import 'package:shared_gen/shared_gen.dart';
 
 import '../l10n/app_localizations.dart';
 import 'fast_travel.dart';
+import '../gamepad/pad_drive.dart' show CtxKind;
+import '../gamepad/pad_overlay.dart';
+import '../gamepad/pad_ui.dart' show PadCtxBadge;
 
 /// Fast travel HUD over the world (specs/travel.md): the "Metro" context button, the "station
 /// unlocked" toast, the metro card and the line card of a move (both pause the game).
@@ -57,15 +60,18 @@ class FastTravelLayer extends StatelessWidget {
                       right: 0,
                       bottom: 148,
                       child: Center(
-                        child: FilledButton(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: Color(
-                              travel.metroHere.value!.pier ? Tokens.colorTravelFerry : Tokens.colorTravelEntry,
+                        child: PadCtxBadge(
+                          kind: CtxKind.travel,
+                          child: FilledButton(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: Color(
+                                travel.metroHere.value!.pier ? Tokens.colorTravelFerry : Tokens.colorTravelEntry,
+                              ),
+                              foregroundColor: const Color(Tokens.colorTravelCardText),
                             ),
-                            foregroundColor: const Color(Tokens.colorTravelCardText),
+                            onPressed: travel.openMetro,
+                            child: Text(travel.metroHere.value!.pier ? l.travelFerry : l.travelMetro),
                           ),
-                          onPressed: travel.openMetro,
-                          child: Text(travel.metroHere.value!.pier ? l.travelFerry : l.travelMetro),
                         ),
                       ),
                     ),
@@ -74,9 +80,16 @@ class FastTravelLayer extends StatelessWidget {
             ),
             if (from != null)
               Positioned.fill(
-                child: _MetroCard(travel: travel, from: from.name, pier: from.pier),
+                child: PadOverlay(
+                  onClose: travel.closeMetro,
+                  child: _MetroCard(travel: travel, from: from.name, pier: from.pier),
+                ),
               ),
-            if (cut != null) Positioned.fill(child: _LineCard(cut: cut)),
+            // The line card ends by itself; it only keeps the controller from the game below.
+            if (cut != null)
+              Positioned.fill(
+                child: PadOverlay(child: _LineCard(cut: cut)),
+              ),
           ],
         );
       },

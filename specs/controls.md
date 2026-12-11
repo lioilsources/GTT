@@ -1,6 +1,6 @@
 # Ovládání A/B/C
 
-**version: 5** · P1 · čísla v `content/tuning.yaml` (`controls`, ovladač `gamepad`)
+**version: 6** · P1 · čísla v `content/tuning.yaml` (`controls`, ovladač `gamepad`)
 
 ## Účel
 Tři schémata pro jeden palec na výšku; výchozí je A. Vstup = dotyky v logických pixelech, výstup
@@ -50,15 +50,16 @@ klávesnicí. Dotykové prvky nesmí zakrývat hru tam, kde je nikdo nepoužív�
 Šipky/WASD: doleva/doprava steer ∓1, dolů brake 1, nahoru boost; mezerník handbrake.
 
 ## Ovladač a skládání vstupu (v5)
-Čtvrtý zdroj vstupu je ovladač (`specs/gamepad.md`): levá páčka řídí, A / R2 boost, B / L2 brzda
-(L2 plynule), L1 ruční brzda. Vstup se skládá z dotyku, klávesnice a ovladače na jednom místě:
+Čtvrtý zdroj vstupu je ovladač (`specs/gamepad.md` v2): levá páčka řídí, nahoru boost, dolů ruční
+brzda, R2 plyn, L2 brzda (obojí plynule). S aktivním ovladačem má auto plyn (`specs/drive.md` v8):
+bez R2 stojí, dotyk a klávesnice jezdí dál automatickým tempem. Vstup se skládá z dotyku, klávesnice a ovladače na jednom místě:
 `steer` = hodnota s největší absolutní hodnotou (při shodě dotyk, klávesnice, ovladač), `brake` =
 maximum, `boost` a `handbrake` = logický součet. Klávesnice ignoruje události, které přišly z ovladače
 (F na Androidu `KeyEvent.deviceType ≠ keyboard`).
 - **Aktivní zařízení** (`touch | keyboard | gamepad`) je zdroj posledního vstupu a řídí jen
   prezentaci. Rozšiřuje pravidlo v4: dokud je aktivní ovladač, dotykové prvky řízení se nekreslí;
   po dotyku se kreslí zase. Kulatá tlačítka HUD zůstávají a s ovladačem nesou popisek tlačítka.
-- **Otočka a donut ovladačem:** páčka do strany + L1 (držet).
+- **Otočka a donut ovladačem (v6):** levá páčka do strany a dolů (ruční brzda), jedním palcem.
 
 ## Otočka (v3)
 Rychlé otočení o 180° (`specs/drive.md` v4 krok 3b) = ruční brzda + řízení do strany v jízdě aspoň
@@ -96,6 +97,8 @@ Po `show` i `used` klient uloží `shown` mimo uložení hry (nastavení zaříz
 (`{"shown": n}`) v dokumentech aplikace. Bez nápovědy jede autopilot (`?bench`, `?demo`).
 
 ## Změny verzí
+- v6: mapování ovladače v2 (plán 09): plyn R2, brzda L2, boost a ruční brzda na levé páčce;
+  otočka jen levou páčkou; nápověda `throttleHintPad` (`specs/gamepad.md` v2).
 - v5: ovladač jako čtvrtý zdroj vstupu, skládání vstupu, aktivní zařízení, nápovědy `boostHintPad`
   a `uturnHintPad` (`specs/gamepad.md`).
 - v4: rozvržení na šířku v násobcích kratší strany, na zařízení s klávesnicí se dotykové prvky

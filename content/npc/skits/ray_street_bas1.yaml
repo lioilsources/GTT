@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray leaning on his taxi by the Avenida 9 de Julio in the afternoon, watching the player try to cross the widest avenue in the city.
+id: ray_street_bas1
+character: ray
+context: street
+city: buenosaires
+beats:
+  - npc:
+      en: "Hey! Not like that! Nobody crosses the 9 de Julio in one green light. You need two. Three if you stop to look at the Obelisco."
+      cs: "Hej! Takhle ne! Přes 9 de Julio nikdo nepřejde na jednu zelenou. Potřebuješ dvě. Tři, když se zastavíš kouknout na Obelisk."
+    replies:
+      flirt:
+        en: "Walk me across, then."
+        cs: "Tak mě převeď."
+      joke:
+        en: "I'll bring a sandwich for the journey."
+        cs: "Vezmu si na cestu svačinu."
+      dry:
+        en: "Two green lights. Got it."
+        cs: "Dvě zelené. Rozumím."
+    reactions:
+      flirt:
+        en: "I'm a taxi driver, not a guide. Wait for green. Ha!"
+        cs: "Jsem taxikář, ne průvodce. Počkej na zelenou. Cha!"
+      joke:
+        en: "Ha! Good idea. Some people camp in the middle."
+        cs: "Cha! Dobrý nápad. Někdo kempuje uprostřed."
+      dry:
+        en: "Good. Wait on the island. Enjoy the view."
+        cs: "Dobře. Počkej na ostrůvku. Užij si výhled."
+  - npc:
+      en: "Here's my theory. This avenue is so wide because the city wanted to show off. Like a man who buys a car too big for his garage."
+      cs: "Mám teorii. Tahle třída je tak široká, protože se město chtělo předvést. Jako chlap, co si koupí auto větší než garáž."
+    replies:
+      flirt:
+        en: "And you? Do you show off?"
+        cs: "A ty? Předvádíš se?"
+      joke:
+        en: "Like your taxi?"
+        cs: "Jako tvůj taxík?"
+      dry:
+        en: "It is huge."
+        cs: "Je opravdu obrovská."
+    reactions:
+      flirt:
+        en: "Only with my driving. Never with words. Ha!"
+        cs: "Jen řízením. Nikdy slovy. Cha!"
+      joke:
+        en: "Mine fits. Barely. I fold the mirrors."
+        cs: "Můj se vejde. Tak tak. Sklápím zrcátka."
+      dry:
+        en: "Huge. And still full at six. Show-off with traffic."
+        cs: "Obrovská. A v šest stejně plná. Předváděčka se zácpou."
+  - npc:
+      en: "In spring the median goes purple. Jacarandas. The whole avenue smells sweet. Even the buses look romantic."
+      cs: "Na jaře středový pás zfialoví. Jakarandy. Celá třída voní sladce. I autobusy vypadají romanticky."
+    replies:
+      flirt:
+        en: "Romantic buses. With you, maybe."
+        cs: "Romantické autobusy. S tebou možná."
+      joke:
+        en: "I'd like to see a romantic bus."
+        cs: "Romantický autobus chci vidět."
+      dry:
+        en: "I'd like to see that."
+        cs: "To chci vidět."
+    reactions:
+      flirt:
+        en: "With me? I'm married to a taxi. Ha!"
+        cs: "Se mnou? Jsem ženatý s taxíkem. Cha!"
+      joke:
+        en: "They honk in harmony. Almost."
+        cs: "Troubí v harmonii. Skoro."
+      dry:
+        en: "Come in November. Bring a camera."
+        cs: "Přijeď v listopadu. Vezmi si foťák."
+  - npc:
+      en: "You know what I miss? The old ticket machines in the Subte. Wood carriages on Line A. Now everything beeps."
+      cs: "Víš, co mi chybí? Staré automaty na lístky v Subte. Dřevěné vozy na lince A. Teď všechno pípá."
+    replies:
+      flirt:
+        en: "You don't beep. I like that."
+        cs: "Ty nepípáš. To se mi líbí."
+      joke:
+        en: "Your taxi beeps too."
+        cs: "Tvůj taxík taky pípá."
+      dry:
+        en: "The wooden carriages sound lovely."
+        cs: "Dřevěné vozy zní krásně."
+    reactions:
+      flirt:
+        en: "I creak. Different thing. Thank you."
+        cs: "Já vrzám. To je jiná věc. Díky."
+      joke:
+        en: "Only when I reverse. Like me in arguments. Ha!"
+        cs: "Jen když couvám. Jako já při hádkách. Cha!"
+      dry:
+        en: "They rattled like an old song. Now: silence and a screen."
+        cs: "Drnčely jako stará písnička. Teď: ticho a obrazovka."
+  - npc:
+      en: "Look, green. Go! First half now, second half next light. I'll watch. If you get stuck, I'll wave."
+      cs: "Koukej, zelená. Běž! První polovinu teď, druhou na příští. Budu se dívat. Kdyby se to zaseklo, zamávám."
+    replies:
+      flirt:
+        en: "Wave anyway. I'll wave back."
+        cs: "Zamávej stejně. Zamávám zpátky."
+      joke:
+        en: "Send a search party if I'm not back."
+        cs: "Když se nevrátím, pošli pátrací četu."
+      dry:
+        en: "Thanks, Ray. Bye."
+        cs: "Díky, Rayi. Měj se."
+    reactions:
+      flirt:
+        en: "Ha! Go, go. Don't stand there waving. Bye!"
+        cs: "Cha! Běž, běž. Nestůj tam a nemávej. Měj se!"
+      joke:
+        en: "The search party is me. In a taxi. With the meter on. Ha!"
+        cs: "Pátrací četa jsem já. V taxíku. Se zapnutým taxametrem. Cha!"
+      dry:
+        en: "Go well. Two lights. Never one."
+        cs: "Šťastnou cestu. Dvě zelené. Nikdy jedna."

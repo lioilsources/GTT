@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules busks near the City Theater in Daneshjoo Park in the evening, the round theater lit up behind the plane trees and students sitting on the benches.
+id: jules_street_teh1
+character: jules
+context: street
+city: tehran
+beats:
+  - npc:
+      en: "Hey, perfect timing! I just finished a song and nobody clapped. A bus passed during the last chord. Clap now, it still counts."
+      cs: "Hej, skvělé načasování! Zrovna jsem dohrál písničku a nikdo netleskal. Při posledním akordu projel autobus. Zatleskej teď, pořád se to počítá."
+    replies:
+      flirt:
+        en: "I'll clap for you anytime."
+        cs: "Zatleskám ti kdykoli."
+      joke:
+        en: "I'll clap twice. Once for you, once for the bus."
+        cs: "Zatleskám dvakrát. Jednou tobě, jednou autobusu."
+      dry:
+        en: "Okay. Nice song."
+        cs: "Dobře. Pěkná písnička."
+    reactions:
+      flirt:
+        en: "Anytime? Careful, I play a lot of songs."
+        cs: "Kdykoli? Pozor, hraju hodně písniček."
+      joke:
+        en: "The bus doesn't need it. It has an engine."
+        cs: "Autobus to nepotřebuje. Má motor."
+      dry:
+        en: "Thanks. Polite clapping. I'll take it."
+        cs: "Díky. Zdvořilý potlesk. Beru."
+  - npc:
+      en: "The City Theater behind me. Round like a drum. The actors come out at nine and sometimes they sing along. Badly. Loudly. Happily."
+      cs: "Za mnou je Městské divadlo. Kulaté jako buben. Herci vycházejí v devět a někdy si se mnou zazpívají. Špatně. Nahlas. Šťastně."
+    replies:
+      flirt:
+        en: "I'll stay until nine."
+        cs: "Zůstanu do devíti."
+      joke:
+        en: "Actors singing for free. Now that's rare."
+        cs: "Herci zpívají zadarmo. To je vzácnost."
+      dry:
+        en: "Do you play here every night?"
+        cs: "Hraješ tady každý večer?"
+    reactions:
+      flirt:
+        en: "Good. I'll need someone who sings well. For balance."
+        cs: "Dobře. Budu potřebovat někoho, kdo zpívá dobře. Pro rovnováhu."
+      joke:
+        en: "Only after the show. Before, they charge for tickets."
+        cs: "Jen po představení. Předtím chtějí za lístky."
+      dry:
+        en: "Four nights a week. The other three I rest my fingers and my neighbours."
+        cs: "Čtyři večery v týdnu. Další tři nechávám odpočinout prsty a sousedy."
+  - npc:
+      en: "The students on those benches have exams tomorrow. They're listening instead of studying. I feel guilty. A little."
+      cs: "Ti studenti na lavičkách mají zítra zkoušky. Poslouchají místo učení. Mám výčitky. Trochu."
+    replies:
+      flirt:
+        en: "You're the better lesson."
+        cs: "Jsi lepší lekce."
+      joke:
+        en: "Play something with formulas. Then it's studying."
+        cs: "Zahraj něco se vzorečky. Pak je to učení."
+      dry:
+        en: "They need a break too."
+        cs: "Taky potřebují pauzu."
+    reactions:
+      flirt:
+        en: "Careful. I'll put that in the next song."
+        cs: "Opatrně. Dám to do příští písničky."
+      joke:
+        en: "A song about chemistry. Nobody would clap."
+        cs: "Písnička o chemii. Nikdo by netleskal."
+      dry:
+        en: "Exactly. Ten minutes of music, then back to the books. I'm the break."
+        cs: "Přesně. Deset minut hudby, pak zpátky ke knihám. Já jsem ta pauza."
+  - npc:
+      en: "One more song before the theater empties? Request something. If I know it, I play it. If I don't, I play something that sounds similar."
+      cs: "Ještě jednu, než se divadlo vyprázdní? Řekni si o něco. Když to znám, zahraju to. Když ne, zahraju něco, co zní podobně."
+    replies:
+      flirt:
+        en: "Play the one you'd play for someone special."
+        cs: "Zahraj tu, kterou bys hrál pro někoho výjimečného."
+      joke:
+        en: "Play the bus song. The one with the engine."
+        cs: "Zahraj tu autobusovou. Tu s motorem."
+      dry:
+        en: "Something slow."
+        cs: "Něco pomalého."
+    reactions:
+      flirt:
+        en: "That one is still being written. Here's a draft."
+        cs: "Ta se ještě píše. Tady je náčrt."
+      joke:
+        en: "Brrrm in G major. A classic."
+        cs: "Brrrm v G dur. Klasika."
+      dry:
+        en: "Slow. Good choice. The plane trees like slow."
+        cs: "Pomalou. Dobrá volba. Platany mají rády pomalé."
+  - npc:
+      en: "There. The theater doors are opening. My audience is about to get much bigger and much louder. Thanks for being first. Bye!"
+      cs: "Tak. Dveře divadla se otvírají. Moje publikum bude za chvíli mnohem větší a hlasitější. Díky, že jsi tu jako první. Ahoj!"
+    replies:
+      flirt:
+        en: "First and not the last time."
+        cs: "Poprvé a ne naposled."
+      joke:
+        en: "First fan. Do I get a badge?"
+        cs: "První fanoušek. Dostanu odznak?"
+      dry:
+        en: "Good luck. Bye."
+        cs: "Hodně štěstí. Ahoj."
+    reactions:
+      flirt:
+        en: "I'll hold you to that. Thursday. Same bench. Bye!"
+        cs: "Beru tě za slovo. Ve čtvrtek. Stejná lavička. Ahoj!"
+      joke:
+        en: "You get a seat on the bench. Best seat in the house. Bye!"
+        cs: "Dostaneš místo na lavičce. Nejlepší místo v sále. Ahoj!"
+      dry:
+        en: "Thanks. See you around the park. Bye!"
+        cs: "Díky. Uvidíme se v parku. Ahoj!"

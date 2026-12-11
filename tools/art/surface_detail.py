@@ -24,6 +24,14 @@ SOURCES = {
     "moscow": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
     "istanbul": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
     "hongkong": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "havana": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "paris": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "london": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "berlin": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "rome": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "tehran": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "jakarta": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
+    "buenosaires": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
     "rio": {"road": "asphalt.png", "sidewalk": "sidewalk.png", "roof": "roof.png"},
 }
 

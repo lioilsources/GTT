@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules right after the player beat him at darts in a small darts corner off Cikini Raya, a fan spinning slowly overhead.
+id: jules_minigame_win_jkt1
+character: jules
+context: minigame_win
+city: jakarta
+beats:
+  - npc:
+      en: "Bullseye. Again. That's the third one tonight. You either practise in secret or the fan is helping you."
+      cs: "Střed. Zase. Dnes večer už potřetí. Buď tajně trénuješ, nebo ti pomáhá ten větrák."
+    replies:
+      flirt:
+        en: "Maybe I just wanted to impress you."
+        cs: "Možná šlo o to tě ohromit."
+      joke:
+        en: "The fan is on my side. I tipped it."
+        cs: "Větrák je na mé straně. Dostal spropitné."
+      dry:
+        en: "Lucky night. Good game."
+        cs: "Šťastný večer. Dobrá hra."
+    reactions:
+      flirt:
+        en: "It worked. Don't let it go to your head."
+        cs: "Vyšlo to. Ať ti to nestoupne do hlavy."
+      joke:
+        en: "Smart. I only tipped the bartender. Wrong investment."
+        cs: "Chytré. Já dal spropitné jen barmanovi. Špatná investice."
+      dry:
+        en: "Lucky three times isn't luck. But thank you."
+        cs: "Třikrát štěstí už není štěstí. Ale díky."
+  - npc:
+      en: "My hands are made for strings, not darts. I aim with the rhythm. Bum, bum, throw. It works on stage. Not here."
+      cs: "Moje ruce jsou stvořené na struny, ne na šipky. Mířím do rytmu. Bum, bum, hod. Na pódiu to funguje. Tady ne."
+    replies:
+      flirt:
+        en: "Your rhythm works on me."
+        cs: "Na mě tvůj rytmus funguje."
+      joke:
+        en: "Try a slower song. A ballad dart."
+        cs: "Zkus pomalejší písničku. Šipku na baladu."
+      dry:
+        en: "Aim first, then rhythm."
+        cs: "Nejdřív zamiř, pak rytmus."
+    reactions:
+      flirt:
+        en: "Careful. I'll start throwing in time with you."
+        cs: "Opatrně. Začnu házet do tvého taktu."
+      joke:
+        en: "A ballad dart. That's my next album title."
+        cs: "Šipka na baladu. To je název mého dalšího alba."
+      dry:
+        en: "Aim first. Very wise. Very not me."
+        cs: "Nejdřív zamířit. Hodně moudré. Hodně ne já."
+  - npc:
+      en: "This place used to be a tailor's shop. You can still see the hooks on the ceiling where the cloth hung. Cikini keeps its old bones."
+      cs: "Tohle bývala krejčovská dílna. Na stropě jsou pořád háčky, kde viselo sukno. Cikini si drží staré kosti."
+    replies:
+      flirt:
+        en: "You notice the nicest details."
+        cs: "Všímáš si těch nejhezčích detailů."
+      joke:
+        en: "Maybe the hooks catch the bad darts."
+        cs: "Možná ty háčky chytají špatné šipky."
+      dry:
+        en: "I like old places that change use."
+        cs: "Stará místa, co změní účel, jsou nejlepší."
+    reactions:
+      flirt:
+        en: "Musicians notice. It's half the job. The other half is carrying things."
+        cs: "Muzikanti si všímají. To je půlka práce. Druhá půlka je nošení věcí."
+      joke:
+        en: "Then they caught most of mine."
+        cs: "Pak chytily většinu mých."
+      dry:
+        en: "Same. A building should get more than one life."
+        cs: "Taky. Budova by měla dostat víc než jeden život."
+  - npc:
+      en: "I owe you a drink. That's the rule here, loser pays. Es teh manis? It's the house speciality. Also the only thing they make well."
+      cs: "Dlužím ti pití. Takové je tu pravidlo, poražený platí. Es teh manis? To je specialita podniku. Taky jediné, co tu dělají dobře."
+    replies:
+      flirt:
+        en: "Sweet tea with you sounds right."
+        cs: "Sladký čaj s tebou zní správně."
+      joke:
+        en: "Only if I can throw a dart at the ice."
+        cs: "Jen když můžu hodit šipkou do ledu."
+      dry:
+        en: "Sure. Thanks."
+        cs: "Jasně. Díky."
+    reactions:
+      flirt:
+        en: "Then two. With extra ice. It's that kind of night."
+        cs: "Tak dva. S ledem navíc. Je to takový večer."
+      joke:
+        en: "You'd hit it. That's the scary part."
+        cs: "I do ledu by to byl zásah. To je na tom to děsivé."
+      dry:
+        en: "Two sweet teas. Coming up."
+        cs: "Dva sladké čaje. Hned to bude."
+  - npc:
+      en: "Next week I'm playing at Taman Ismail Marzuki, the small open stage. Come and watch. My aim with a guitar is much better."
+      cs: "Příští týden hraju v Taman Ismail Marzuki, na malé otevřené scéně. Přijď se podívat. S kytarou mířím mnohem líp."
+    replies:
+      flirt:
+        en: "I'll be in the front row."
+        cs: "Budu v první řadě."
+      joke:
+        en: "I'll bring darts. For the encore."
+        cs: "Přinesu šipky. Na přídavek."
+      dry:
+        en: "Sounds good. I'll try to come."
+        cs: "Zní to dobře. Zkusím přijít."
+    reactions:
+      flirt:
+        en: "Front row. Good. Then I'll aim the songs at you."
+        cs: "První řada. Dobře. Pak budu mířit písničky na tebe."
+      joke:
+        en: "No darts near the audience. House rule. Bye."
+        cs: "Žádné šipky u publika. Pravidlo podniku. Ahoj."
+      dry:
+        en: "Good. Bring the luck too. Bye."
+        cs: "Dobře. Přines i to štěstí. Ahoj."

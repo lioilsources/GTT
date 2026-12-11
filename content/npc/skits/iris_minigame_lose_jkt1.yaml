@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris has just beaten the player at draughts on a stone table in Taman Suropati in the warm evening, while students practise violin under the trees.
+id: iris_minigame_lose_jkt1
+character: iris
+context: minigame_lose
+city: jakarta
+beats:
+  - npc:
+      en: "That's the last piece. I win. I read a whole book on draughts openings last month. It's the most boring book I've ever loved."
+      cs: "To je poslední kámen. Vyhrála jsem. Minulý měsíc jsem přečetla celou knížku o zahájeních v dámě. Nejnudnější knížka, kterou miluju."
+    replies:
+      flirt:
+        en: "Boring books make dangerous opponents."
+        cs: "Z nudných knížek jsou nebezpeční soupeři."
+      joke:
+        en: "I let you win. To be polite. Mostly."
+        cs: "To bylo schválně. Ze slušnosti. Většinou."
+      dry:
+        en: "Well played. You saw that jump early."
+        cs: "Dobře zahrané. Ten skok jsi viděla brzo."
+    reactions:
+      flirt:
+        en: "Dangerous is a nice word. I'll write it on my bookmark."
+        cs: "Nebezpečná je hezké slovo. Napíšu si ho na záložku."
+      joke:
+        en: "Mostly polite, mostly losing. Very consistent."
+        cs: "Většinou slušně, většinou prohrávat. Hodně důsledné."
+      dry:
+        en: "Chapter six. Page forty. I could quote it."
+        cs: "Kapitola šest. Strana čtyřicet. Mohla bych to citovat."
+  - npc:
+      en: "Listen. The violin students are here again. Every evening they practise the same tune under the big trees. Slightly off. I love it."
+      cs: "Poslouchej. Studenti houslí jsou tu zas. Každý večer cvičí pod velkými stromy stejnou melodii. Trochu falešně. Miluju to."
+    replies:
+      flirt:
+        en: "Slightly off is my favourite kind of perfect."
+        cs: "Trochu falešně je můj oblíbený druh dokonalosti."
+      joke:
+        en: "Off by one note. Like my last move."
+        cs: "Vedle o jednu notu. Jako můj poslední tah."
+      dry:
+        en: "It's a nice park. Very calm."
+        cs: "Je to hezký park. Hodně klidný."
+    reactions:
+      flirt:
+        en: "Then you'll like my singing. Not now. Maybe never."
+        cs: "Pak se ti bude líbit, jak zpívám. Teď ne. Možná nikdy."
+      joke:
+        en: "Your move was off by three squares. But I appreciate the music."
+        cs: "Tvůj tah byl vedle o tři pole. Ale hudbu oceňuju."
+      dry:
+        en: "The calmest place in Menteng. Even the traffic goes quiet here."
+        cs: "Nejklidnější místo v Mentengu. I doprava tady ztichne."
+  - npc:
+      en: "I brought kue lapis from home. Layered rice cake, pink and green. You peel it one layer at a time. That's the rule."
+      cs: "Přinesla jsem z domu kue lapis. Vrstvený rýžový koláček, růžový a zelený. Loupe se po jedné vrstvě. To je pravidlo."
+    replies:
+      flirt:
+        en: "I'll follow your rules. All of them."
+        cs: "Budu se řídit tvými pravidly. Všemi."
+      joke:
+        en: "What happens if I bite it whole?"
+        cs: "Co se stane, když ho kousnu celý?"
+      dry:
+        en: "Thanks. One layer at a time."
+        cs: "Díky. Po jedné vrstvě."
+    reactions:
+      flirt:
+        en: "All of them is a big promise. Start with the cake."
+        cs: "Všemi je velký slib. Začni koláčkem."
+      joke:
+        en: "My grandmother would know. Somehow. She always knows."
+        cs: "Moje babička by to věděla. Nějak. Ona to ví vždycky."
+      dry:
+        en: "Good. Patience. That's also how you play draughts."
+        cs: "Dobře. Trpělivost. Takhle se hraje i dáma."
+  - npc:
+      en: "An old man on the next bench has been watching. He just said 'good game' to me. That's the biggest prize in this park."
+      cs: "Starý pán na vedlejší lavičce nás celou dobu sledoval. Právě mi řekl „dobrá hra“. To je v tomhle parku největší cena."
+    replies:
+      flirt:
+        en: "Bigger than playing with me?"
+        cs: "Větší než hrát se mnou?"
+      joke:
+        en: "Ask him if he'll play me. I need an easier opponent."
+        cs: "Zeptej se ho, jestli si zahraje se mnou. Potřebuju snazšího soupeře."
+      dry:
+        en: "You earned it."
+        cs: "Zasloužila sis to."
+    reactions:
+      flirt:
+        en: "Different prize. Different shelf. Both good."
+        cs: "Jiná cena. Jiná police. Obě dobré."
+      joke:
+        en: "He's the park champion. He'd finish you in four moves."
+        cs: "Je to šampion parku. Dorazil by tě za čtyři tahy."
+      dry:
+        en: "Thank you. I'll remember it longer than the score."
+        cs: "Děkuju. Budu si to pamatovat déle než skóre."
+  - npc:
+      en: "It's getting dark. The violins stopped. Same table tomorrow? I'll bring a different book and the same cake."
+      cs: "Stmívá se. Housle utichly. Zítra stejný stůl? Přinesu jinou knížku a stejný koláček."
+    replies:
+      flirt:
+        en: "Same table, same time. I'll be the one losing."
+        cs: "Stejný stůl, stejný čas. Prohrávat budu já."
+      joke:
+        en: "Bring the boring book. I need to read it."
+        cs: "Přines tu nudnou knížku. Potřebuju si ji přečíst."
+      dry:
+        en: "Sounds good. Thanks for the game."
+        cs: "Zní to dobře. Díky za hru."
+    reactions:
+      flirt:
+        en: "Then I'll bring two slices. Losing is hungry work. Bye."
+        cs: "Pak přinesu dva kousky. Prohrávání vyhladí. Ahoj."
+      joke:
+        en: "Chapter six. Page forty. Bye."
+        cs: "Kapitola šest. Strana čtyřicet. Ahoj."
+      dry:
+        en: "Thank you. See you under the trees."
+        cs: "Děkuju. Uvidíme se pod stromy."

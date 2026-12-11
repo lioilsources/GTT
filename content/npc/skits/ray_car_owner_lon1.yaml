@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray finds the player in his black cab on the rank by Charing Cross; he has a fare waiting at London Bridge and they ride along the Embankment together, keeping left.
+id: ray_car_owner_lon1
+character: ray
+context: car_owner
+city: london
+beats:
+  - npc:
+      en: "Hello there. That's my cab. I know her by the scuff on the back door. And by the man who's supposed to be behind the wheel. Me."
+      cs: "Ahoj. To je můj taxík. Poznám ho podle oděrky na zadních dveřích. A podle chlapa, co má sedět za volantem. Mě."
+    replies:
+      flirt:
+        en: "She's lovely. Like her owner."
+        cs: "Je krásný. Jako jeho majitel."
+      joke:
+        en: "She invited me in. The door was open."
+        cs: "Pozval mě dál. Dveře byly otevřené."
+      dry:
+        en: "Sorry. I need a ride. I'll move over."
+        cs: "Promiň. Potřebuju se svézt. Přesednu si."
+    reactions:
+      flirt:
+        en: "Lovely and old, both of us. Don't push it."
+        cs: "Krásní a staří, oba dva. Nepřeháněj to."
+      joke:
+        en: "Ha! She does that. Thirty years in London, no loyalty."
+        cs: "Cha! To dělá. Třicet let v Londýně a žádná věrnost."
+      dry:
+        en: "Good. Back seat. The best seat for thinking."
+        cs: "Dobře. Dozadu. Nejlepší místo na přemýšlení."
+  - npc:
+      en: "Now. I've got a fare waiting at London Bridge. We'll go along the Embankment. River on the right, keep left, mind the cyclists. Lesson one."
+      cs: "Tak. U London Bridge na mě čeká zákazník. Pojedeme po nábřeží. Řeka napravo, drž se vlevo, pozor na cyklisty. Lekce první."
+    replies:
+      flirt:
+        en: "I'll take any lesson from you."
+        cs: "Od tebe si vezmu jakoukoli lekci."
+      joke:
+        en: "Lesson two is the cyclists, isn't it?"
+        cs: "Lekce druhá jsou ti cyklisti, že?"
+      dry:
+        en: "Embankment. Fast this time of day?"
+        cs: "Nábřeží. Je teď rychlé?"
+    reactions:
+      flirt:
+        en: "Lesson two: don't flatter the driver while he's indicating."
+        cs: "Lekce druhá: nelichoť řidiči, když bliká."
+      joke:
+        en: "Lessons two to ten are the cyclists."
+        cs: "Lekce dvě až deset jsou cyklisti."
+      dry:
+        en: "Fast enough. Faster than the Strand. Everything is faster than the Strand."
+        cs: "Dost rychlé. Rychlejší než Strand. Všechno je rychlejší než Strand."
+  - npc:
+      en: "I learned every street in this city on a moped. Four years. Rain, wind, more rain. Twenty-five thousand streets in my head. Ask me one."
+      cs: "Každou ulici v tomhle městě jsem se naučil na mopedu. Čtyři roky. Déšť, vítr, ještě víc deště. Pětadvacet tisíc ulic v hlavě. Zeptej se mě na jednu."
+    replies:
+      flirt:
+        en: "Which street leads to your heart?"
+        cs: "Která ulice vede k tvému srdci?"
+      joke:
+        en: "Where's the nearest good chip shop?"
+        cs: "Kde je nejbližší dobrá smažárna ryb s hranolky?"
+      dry:
+        en: "How do you get to Borough Market from here?"
+        cs: "Jak se odsud dostanu na Borough Market?"
+    reactions:
+      flirt:
+        en: "Ha! One-way, no entry, roadworks since 1998."
+        cs: "Cha! Jednosměrka, zákaz vjezdu, rozkopaná od roku 1998."
+      joke:
+        en: "Drury Lane. Ask for extra vinegar. Don't tell my doctor."
+        cs: "Drury Lane. Řekni si o víc octa. Neříkej to mému doktorovi."
+      dry:
+        en: "Over London Bridge, first left, follow the smell of cheese. Done."
+        cs: "Přes London Bridge, první doleva a pak za vůní sýra. Hotovo."
+  - npc:
+      en: "Look out the window. The wheel across the river, the needle by the water, then the bridges one by one. I've driven this road ten thousand times. Still look."
+      cs: "Podívej se z okna. Kolo za řekou, obelisk u vody a pak mosty jeden po druhém. Touhle cestou jsem jel desettisíckrát. Pořád se dívám."
+    replies:
+      flirt:
+        en: "I'd rather look at the driver."
+        cs: "Raději se dívám na řidiče."
+      joke:
+        en: "Ten thousand times and still no shortcut?"
+        cs: "Desettisíckrát a pořád žádná zkratka?"
+      dry:
+        en: "It's a good road. Lots to see."
+        cs: "Je to dobrá cesta. Je na co koukat."
+    reactions:
+      flirt:
+        en: "Look at the river. It's younger than me. Slightly."
+        cs: "Dívej se na řeku. Je mladší než já. Trochu."
+      joke:
+        en: "The river is the shortcut. They won't let me drive on it."
+        cs: "Řeka je ta zkratka. Jenže po ní jezdit nesmím."
+      dry:
+        en: "Lots to see. And on a grey day, the best colours. Everything goes silver."
+        cs: "Je na co koukat. A za šedého dne nejhezčí barvy. Všechno zestříbří."
+  - npc:
+      en: "London Bridge. There's my fare by the railings with a suitcase the size of a fridge. Out you get, son, or daughter, or whoever you are. Keep left."
+      cs: "London Bridge. Támhle u zábradlí je můj zákazník s kufrem velkým jako lednice. Vystupuj, mladý člověče, ať jsi kdo jsi. Drž se vlevo."
+    replies:
+      flirt:
+        en: "Thanks for the ride. Same time tomorrow?"
+        cs: "Díky za svezení. Zítra ve stejnou dobu?"
+      joke:
+        en: "Want help lifting the fridge?"
+        cs: "Mám pomoct s tou lednicí?"
+      dry:
+        en: "Thanks, Ray. Keep left. Got it."
+        cs: "Díky, Rayi. Držet se vlevo. Jasně."
+    reactions:
+      flirt:
+        en: "Tomorrow you're on the moped. Four years. Ha! See you."
+        cs: "Zítra jedeš na mopedu. Čtyři roky. Cha! Uvidíme se."
+      joke:
+        en: "I'll manage. Thirty years of suitcases. See you."
+        cs: "Zvládnu to. Třicet let kufrů. Uvidíme se."
+      dry:
+        en: "Good. You'll make a cabbie yet. Maybe. See you."
+        cs: "Dobře. Ještě z tebe bude taxikář. Možná. Uvidíme se."

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya covering the counter of the Saffron Ice Cream Shop on Lalehzar Street for a friend, scooping saffron and pistachio ice cream between wafers.
+id: maya_shop_teh1
+character: maya
+context: shop
+city: tehran
+beats:
+  - npc:
+      en: "Hi! Welcome to the best ice cream on Lalehzar. My friend runs it, I'm just covering the counter. And the lighting. Mostly the lighting."
+      cs: "Ahoj! Vítej v nejlepší zmrzlinárně na Lalehzaru. Vede ji kamarádka, já jen držím pult. A světlo. Hlavně světlo."
+    replies:
+      flirt:
+        en: "The lighting is perfect. So is the view."
+        cs: "Světlo je dokonalé. Výhled taky."
+      joke:
+        en: "Can I order the lighting?"
+        cs: "Můžu si objednat to světlo?"
+      dry:
+        en: "Hi. What do you recommend?"
+        cs: "Ahoj. Co doporučuješ?"
+    reactions:
+      flirt:
+        en: "The view is not on the menu. Order ice cream."
+        cs: "Výhled není v nabídce. Objednej si zmrzlinu."
+      joke:
+        en: "It comes free with every scoop. Today only."
+        cs: "Je zdarma ke každému kopečku. Jen dneska."
+      dry:
+        en: "Saffron ice cream with pistachios. Between two wafers. Always."
+        cs: "Šafránová zmrzlina s pistáciemi. Mezi dvěma oplatkami. Vždycky."
+  - npc:
+      en: "See the little frozen pieces of cream inside? That's the secret. My friend won't tell me how she makes them. I've asked eleven times."
+      cs: "Vidíš ty malé zmrzlé kousky smetany uvnitř? To je to tajemství. Kamarádka mi neprozradí, jak je dělá. Ptala jsem se jedenáctkrát."
+    replies:
+      flirt:
+        en: "Ask a twelfth time. I'll stay and watch."
+        cs: "Zeptej se podvanácté. Zůstanu a budu se dívat."
+      joke:
+        en: "Eleven times? Have you tried a bribe?"
+        cs: "Jedenáctkrát? Zkoušela jsi úplatek?"
+      dry:
+        en: "Some secrets should stay secret."
+        cs: "Některá tajemství mají zůstat tajemstvím."
+    reactions:
+      flirt:
+        en: "You'd be waiting a long time. She's tougher than me."
+        cs: "To by bylo dlouhé čekání. Je tvrdší než já."
+      joke:
+        en: "I offered a photo shoot. She said no. Brutal."
+        cs: "Nabídla jsem focení. Řekla ne. Drsné."
+      dry:
+        en: "Wise. Then it tastes better."
+        cs: "Moudré. Pak to chutná líp."
+  - npc:
+      en: "Lalehzar was the street of cinemas once. Now it's lamps and chandeliers in every window. At night it glows like a jewellery box. Great backdrop."
+      cs: "Lalehzar byla kdysi ulice kin. Teď jsou v každé výloze lampy a lustry. V noci září jako šperkovnice. Skvělá kulisa."
+    replies:
+      flirt:
+        en: "Then let's take a photo here. Together."
+        cs: "Tak se tu vyfoťme. Spolu."
+      joke:
+        en: "A street of chandeliers. Very bright idea."
+        cs: "Ulice lustrů. Velmi světlý nápad."
+      dry:
+        en: "I'll walk down it after this."
+        cs: "Potom se po ní projdu."
+    reactions:
+      flirt:
+        en: "Together? Fine. But the ice cream is in front. It's the star."
+        cs: "Spolu? Fajn. Ale zmrzlina je vepředu. Ona je hvězda."
+      joke:
+        en: "Oh no. That pun is staying in the shop."
+        cs: "Ale ne. Tahle slovní hříčka zůstává v obchodě."
+      dry:
+        en: "Do. Start from the square, so the lights get brighter as you go."
+        cs: "Projdi se. Začni od náměstí, ať světla sílí, jak jdeš."
+  - npc:
+      en: "Quick, pose with me. I need a photo of a customer with the ice cream. Smile like it's your first summer. Or your last. Either works."
+      cs: "Rychle, zapózuj se mnou. Potřebuju fotku zákazníka se zmrzlinou. Usmívej se, jako by to bylo tvoje první léto. Nebo poslední. Obojí funguje."
+    replies:
+      flirt:
+        en: "With you, smiling is easy."
+        cs: "S tebou je úsměv snadný."
+      joke:
+        en: "My first summer. I'll look confused."
+        cs: "Moje první léto. Budu vypadat zmateně."
+      dry:
+        en: "Okay. One photo."
+        cs: "Dobře. Jedna fotka."
+    reactions:
+      flirt:
+        en: "Good answer. Keep that face. Don't move."
+        cs: "Dobrá odpověď. Drž ten výraz. Nehýbej se."
+      joke:
+        en: "Confused is very authentic. My followers will love it."
+        cs: "Zmatenost je velmi autentická. Sledující to budou milovat."
+      dry:
+        en: "One. Done. You're a natural. Don't let it go to your head."
+        cs: "Jedna. Hotovo. Máš talent. Ať ti to nestoupne do hlavy."
+  - npc:
+      en: "Here. One saffron sandwich, extra pistachio, because you stood still while I filmed it. Eat it fast, it melts in about forty seconds."
+      cs: "Tady. Jeden šafránový sendvič, pistácie navíc za klid při natáčení. Sněz to rychle, roztaje asi za čtyřicet vteřin."
+    replies:
+      flirt:
+        en: "Worth every second."
+        cs: "Stojí za každou vteřinu."
+      joke:
+        en: "Forty seconds. Challenge accepted."
+        cs: "Čtyřicet vteřin. Výzva přijata."
+      dry:
+        en: "Thanks. How much?"
+        cs: "Díky. Kolik to dělá?"
+    reactions:
+      flirt:
+        en: "Watch your fingers. And your heart. Bye!"
+        cs: "Pozor na prsty. A na srdce. Ahoj!"
+      joke:
+        en: "Go! I'm counting. One, two... Bye!"
+        cs: "Běž! Počítám. Jedna, dvě... Ahoj!"
+      dry:
+        en: "For you, the normal price. And a tag in my story. Bye!"
+        cs: "Pro tebe normální cena. A označení v mé story. Ahoj!"

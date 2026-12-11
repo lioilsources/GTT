@@ -5,6 +5,9 @@ import 'package:shared_gen/shared_gen.dart';
 import '../l10n/app_localizations.dart';
 import '../loop/loop_controller.dart';
 import 'booths_controller.dart';
+import '../gamepad/pad_drive.dart' show CtxKind;
+import '../gamepad/pad_overlay.dart';
+import '../gamepad/pad_ui.dart' show PadCtxBadge;
 
 /// Booth HUD over the world (specs/booths.md): the "Zvednout" context button (in the place of
 /// "Hrát", which yields to it), the ringing toast and the offer card.
@@ -53,21 +56,28 @@ class BoothsLayer extends StatelessWidget {
                   right: 0,
                   bottom: 148,
                   child: Center(
-                    child: FilledButton(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: const Color(Tokens.colorBoothBody),
-                        foregroundColor: const Color(Tokens.colorUiText),
+                    child: PadCtxBadge(
+                      kind: CtxKind.boothAnswer,
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: const Color(Tokens.colorBoothBody),
+                          foregroundColor: const Color(Tokens.colorUiText),
+                        ),
+                        onPressed: () {
+                          if (booths.canAnswer()) booths.answer();
+                        },
+                        child: Text(l.boothAnswer),
                       ),
-                      onPressed: () {
-                        if (booths.canAnswer()) booths.answer();
-                      },
-                      child: Text(l.boothAnswer),
                     ),
                   ),
                 ),
               if (c != null)
                 Positioned.fill(
-                  child: _OfferCard(booths: booths, card: c, locale: locale),
+                  // "Nechat být" is the card's close (B, ≡; specs/gamepad.md v2 "Překryvy ovladačem").
+                  child: PadOverlay(
+                    onClose: booths.skip,
+                    child: _OfferCard(booths: booths, card: c, locale: locale),
+                  ),
                 ),
             ],
           );

@@ -8,6 +8,7 @@ import type { MessageKey } from '../gen/i18n';
 import { tokens } from '../gen/tokens';
 import type { Tuning } from '../gen/tuning';
 import type { LoopApi } from '../loop';
+import { padRoot } from '../gamepad/focus';
 import { h } from '../minigames/dom';
 import type { PassportTracker } from '../passport/tracker';
 import { overlays } from '../pause';
@@ -192,6 +193,33 @@ export function installPhoto(env: PhotoEnv): PhotoFeature {
       shootFrame(d.x0, d.y0, e.clientX, e.clientY);
     });
     layer.addEventListener('pointercancel', () => (m.drag = null));
+    // Controller (specs/gamepad.md v2): A shows a square frame centred on the crosshair, the cross
+    // up / down make it larger / smaller (gamepad.cursor.step_px), the next A shoots it; B / Menu
+    // close the Camera like its button.
+    let half = pt.crossPx;
+    const padFrame = (): void => {
+      const { w, h: hh } = env.size();
+      half = Math.min(Math.max(half, tuning.gamepad.cursor.stepPx), Math.min(w, hh) / 2);
+      const c = rig.toScreen(p.lookX, p.lookY, w, hh, tuning);
+      m.drag = { id: -1, x0: c.x - half, y0: c.y - half, x1: c.x + half, y1: c.y + half };
+    };
+    padRoot(layer, 'photo', {
+      main: () => null,
+      confirm: () => {
+        const d = m.drag;
+        if (d && d.id === -1) shootFrame(d.x0, d.y0, d.x1, d.y1);
+        else padFrame();
+        return true;
+      },
+      nav: (d) => {
+        if (d === 'up' || d === 'down') {
+          half += (d === 'up' ? 1 : -1) * tuning.gamepad.cursor.stepPx;
+          padFrame();
+        }
+        return true;
+      },
+      close,
+    });
     document.body.append(layer);
     mode = m;
     openBtn.hidden = true;

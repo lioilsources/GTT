@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo at the Saturday market on Kollwitzplatz in the crisp morning, with a fresh Schrippe and a paper cup of coffee he is suspicious of.
+id: theo_street_ber1
+character: theo
+context: street
+city: berlin
+beats:
+  - npc:
+      en: "Morning. Try this coffee. No, actually, don't. It's from the stall by the playground. I'm doing research. It's going badly."
+      cs: "Dobré ráno. Ochutnej tuhle kávu. Ne, vlastně ne. Je ze stánku u hřiště. Dělám výzkum. Nejde to dobře."
+    replies:
+      flirt:
+        en: "I'd rather taste yours tomorrow."
+        cs: "Radši ochutnám zítra tu tvoji."
+      joke:
+        en: "Research? It looks like breakfast."
+        cs: "Výzkum? Vypadá to jako snídaně."
+      dry:
+        en: "Bad coffee? At a market? Surprising."
+        cs: "Špatná káva? Na trhu? Překvapivé."
+    reactions:
+      flirt:
+        en: "Bold. My café opens at seven. No pressure."
+        cs: "Odvážné. Kavárna otevírá v sedm. Žádný nátlak."
+      joke:
+        en: "Breakfast is research if you take notes. I take notes."
+        cs: "Snídaně je výzkum, když si děláš poznámky. Já si je dělám."
+      dry:
+        en: "Not surprising. Disappointing. There's a difference."
+        cs: "Ne překvapivé. Zklamání. To je rozdíl."
+  - npc:
+      en: "The bread, though. This Schrippe is perfect. Crunchy outside, soft inside, still warm. The baker here should run a coffee stall."
+      cs: "Ale ten chleba. Tahle žemle je dokonalá. Navrch křupavá, uvnitř měkká, ještě teplá. Ten pekař by měl provozovat stánek s kávou."
+    replies:
+      flirt:
+        en: "Crunchy outside, soft inside. Like you."
+        cs: "Navrch křupavý, uvnitř měkký. Jako ty."
+      joke:
+        en: "And you should run a bakery. Swap jobs."
+        cs: "A ty bys měl mít pekárnu. Vyměňte si práce."
+      dry:
+        en: "Good bread is everything."
+        cs: "Dobrý chleba je základ."
+    reactions:
+      flirt:
+        en: "Ha. I'll allow that. Once."
+        cs: "Cha. Tohle povolím. Jednou."
+      joke:
+        en: "I'd burn everything. Bread is a different craft. Not mine."
+        cs: "Spálil bych všechno. Chleba je jiné řemeslo. Ne moje."
+      dry:
+        en: "Bread and coffee. The two pillars of civilisation."
+        cs: "Chleba a káva. Dva pilíře civilizace."
+  - npc:
+      en: "See the stall with the vinyl crates? Every Saturday I tell myself I won't buy anything. Every Saturday I lie."
+      cs: "Vidíš ten stánek s bednami desek? Každou sobotu si říkám, že nic nekoupím. Každou sobotu lžu."
+    replies:
+      flirt:
+        en: "Let's lie together today."
+        cs: "Dneska lžeme spolu."
+      joke:
+        en: "How many records do you own? Roughly."
+        cs: "Kolik máš desek? Zhruba."
+      dry:
+        en: "Collecting is a healthy habit."
+        cs: "Sbírání je zdravý zvyk."
+    reactions:
+      flirt:
+        en: "Dangerous. I'd spend all my tips and blame you."
+        cs: "Nebezpečné. Utratil bych všechno spropitné a vinu bych dal tobě."
+      joke:
+        en: "More records than plates. More plates than chairs. I eat standing up."
+        cs: "Víc desek než talířů. Víc talířů než židlí. Jím vestoje."
+      dry:
+        en: "Healthy for the soul. Terrible for the shelves."
+        cs: "Zdravý pro duši. Hrozný pro police."
+  - npc:
+      en: "Found one. Jazz, 1971, no cover. The man wants five euros. I'd pay twenty. Don't tell him."
+      cs: "Mám jednu. Jazz, 1971, bez obalu. Pán chce pět eur. Dal bych dvacet. Neříkej mu to."
+    replies:
+      flirt:
+        en: "My lips are sealed. For a price."
+        cs: "Pusu mám zavřenou. Za určitou cenu."
+      joke:
+        en: "I'll tell him you'd pay thirty."
+        cs: "Řeknu mu, že dáš třicet."
+      dry:
+        en: "Five euros. A good deal."
+        cs: "Pět eur. Dobrý obchod."
+    reactions:
+      flirt:
+        en: "A price? A flat white. Final offer."
+        cs: "Cenu? Flat white. Konečná nabídka."
+      joke:
+        en: "Betrayal. I'll remember this. In my playlist."
+        cs: "Zrada. Tohle si zapamatuju. V playlistu."
+      dry:
+        en: "The best deals have no cover. Like the best people."
+        cs: "Nejlepší obchody jsou bez obalu. Jako nejlepší lidi."
+  - npc:
+      en: "Right. Records, bread, bad coffee. My Saturday is complete. If you're ever on Kollwitzplatz at seven, the good coffee is two streets away. Mine."
+      cs: "Tak. Desky, chleba, špatná káva. Moje sobota je kompletní. Až budeš někdy na Kollwitzplatzu v sedm, dobrá káva je o dvě ulice dál. Moje."
+    replies:
+      flirt:
+        en: "Seven tomorrow. Save me a cup."
+        cs: "Zítra v sedm. Schovej mi šálek."
+      joke:
+        en: "Does it come with a record?"
+        cs: "Je k ní deska?"
+      dry:
+        en: "Good to know. Have a nice Saturday."
+        cs: "Dobré vědět. Hezkou sobotu."
+    reactions:
+      flirt:
+        en: "Seven sharp. The first cup is always the best. Bye."
+        cs: "V sedm přesně. První šálek je vždycky nejlepší. Ahoj."
+      joke:
+        en: "The record you have to bring. The coffee I'll handle. Bye."
+        cs: "Desku musíš přinést. Kávu zařídím já. Ahoj."
+      dry:
+        en: "It's already nice. Bread helps. Bye."
+        cs: "Už je hezká. Chleba pomáhá. Ahoj."

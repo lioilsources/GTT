@@ -1,0 +1,47 @@
+{
+ "postcards": {
+  "arc_de_triomphe": 2211,
+  "centre_pompidou": 2211,
+  "colonne_juillet": 2211,
+  "grand_palais": 2211,
+  "hotel_de_ville": 2211,
+  "invalides": 2211,
+  "jardin_luxembourg": 2211,
+  "louvre": 2211,
+  "madeleine": 2211,
+  "moulin_rouge": 2211,
+  "musee_orsay": 2211,
+  "notre_dame": 2211,
+  "opera_garnier": 2211,
+  "palais_royal": 2211,
+  "pantheon_paris": 2211,
+  "place_concorde": 2211,
+  "place_des_vosges": 2211,
+  "pont_alexandre_iii": 2211,
+  "pont_neuf": 2211,
+  "sacre_coeur": 2211,
+  "saint_germain_des_pres": 2211,
+  "sainte_chapelle": 2211,
+  "tour_eiffel": 2211,
+  "trocadero": 2211,
+  "tuileries": 2211
+ },
+ "photos": {
+  "photo_alexandre_invalides": 2231,
+  "photo_bouquinistes": 2231,
+  "photo_champs_elysees": 2231,
+  "photo_eiffel_trocadero": 2231,
+  "photo_louvre_courtyard": 2232,
+  "photo_notre_dame_tournelle": 2231,
+  "photo_sacre_coeur_steps": 2231,
+  "photo_vosges_arcades": 2231
+ },
+ "souvenirs": {
+  "souvenir_bouquiniste": 2241,
+  "souvenir_champ_de_mars": 2241,
+  "souvenir_tertre_painter": 2242
+ },
+ "_fix": {},
+ "_crop": {},
+ "_autocrop": true
+}

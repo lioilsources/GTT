@@ -6,6 +6,7 @@ import './audio.css';
 import type { MessageKey } from '../gen/i18n';
 import type { Tuning } from '../gen/tuning';
 import type { DriveWorld } from '../drive/driveWorld';
+import { fullThrottle } from '../drive/controls';
 import { h } from '../minigames/dom';
 import { audioConfig, AudioRules, engineProfile, type AudioState, type EngineProfile } from './rules';
 import {
@@ -186,7 +187,7 @@ export function installEngineAudio(env: EngineAudioEnv): EngineAudioFeature {
           forwardSpeed: c.forwardSpeed,
           accel: c.accel,
           power: c.spec.power * c.powerScale,
-          fullThrottle: inp.boost || inp.throttle > 0,
+          fullThrottle: fullThrottle(inp, tuning.drive),
           rearSlip: c.rearSlip,
           braking: c.braking,
           surface: c.layer === 0 ? drive.surface : 'asphalt',

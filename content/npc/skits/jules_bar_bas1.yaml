@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules after his late set at an old corner bar on Defensa in San Telmo, past midnight, about to eat dinner. Nobody drives after drinking.
+id: jules_bar_bas1
+character: jules
+context: bar
+city: buenosaires
+beats:
+  - npc:
+      en: "Hey! You stayed for the whole set. Three people stayed. You, the barman, and a cat. The cat clapped the most."
+      cs: "Hej! Zůstalo se na celý set. Zůstali tři. Ty, barman a kočka. Kočka tleskala nejvíc."
+    replies:
+      flirt:
+        en: "I stayed for you."
+        cs: "Zůstávám kvůli tobě."
+      joke:
+        en: "The cat has good taste."
+        cs: "Kočka má dobrý vkus."
+      dry:
+        en: "It was a good set."
+        cs: "Byl to dobrý set."
+    reactions:
+      flirt:
+        en: "For me. Okay. I'll play the slow one again tomorrow. Just in case."
+        cs: "Kvůli mně. Dobře. Zítra zahraju tu pomalou znovu. Pro jistotu."
+      joke:
+        en: "She does. She left during the cover songs."
+        cs: "Má. Odešla během coverů."
+      dry:
+        en: "Thanks. The acoustics here are old wood and smoke from before the law."
+        cs: "Díky. Akustika tady je staré dřevo a kouř z doby před zákazem."
+  - npc:
+      en: "Now dinner. It's one in the morning, which in Buenos Aires is basically early. Milanesa as big as a guitar."
+      cs: "Teď večeře. Je jedna ráno, což je v Buenos Aires v podstatě brzy. Milanesa velká jako kytara."
+    replies:
+      flirt:
+        en: "Share it with me?"
+        cs: "Rozdělíš se se mnou?"
+      joke:
+        en: "Do you play it after?"
+        cs: "Pak na ni zahraješ?"
+      dry:
+        en: "One in the morning. Wow."
+        cs: "Jedna ráno. Páni."
+    reactions:
+      flirt:
+        en: "Half. The smaller half. I'm an artist, not a saint."
+        cs: "Napůl. Tu menší půlku. Jsem umělec, ne světec."
+      joke:
+        en: "Tried it once. Out of tune. Too much lemon."
+        cs: "Jednou jsem to zkusil. Rozladěná. Moc citronu."
+      dry:
+        en: "Wow, yes. People here have dinner when Prague is waking up."
+        cs: "Páni, ano. Lidi tu večeří, když se Praha probouzí."
+  - npc:
+      en: "You're driving, so soda for you. I'll have a small wine. One. My guitar judges me if I have two."
+      cs: "Řídíš, takže pro tebe soda. Já si dám malé víno. Jedno. Když si dám dvě, kytara mě soudí."
+    replies:
+      flirt:
+        en: "I'd rather your guitar judged me."
+        cs: "Radši ať soudí mě."
+      joke:
+        en: "Your guitar is a strict parent."
+        cs: "Tvoje kytara je přísný rodič."
+      dry:
+        en: "Soda is fine. Thanks."
+        cs: "Soda stačí. Díky."
+    reactions:
+      flirt:
+        en: "It would. It judges everyone who sits too close."
+        cs: "To by soudila. Soudí každého, kdo sedí moc blízko."
+      joke:
+        en: "Strict and out of tune. Like a real one."
+        cs: "Přísná a rozladěná. Jako skutečný rodič."
+      dry:
+        en: "Soda from the siphon. Very classic. Very cheap."
+        cs: "Soda ze sifonu. Velmi klasické. Velmi levné."
+  - npc:
+      en: "I wrote a song about this street. About the cobbles. It has no chorus, because the cobbles have no rhythm."
+      cs: "Napsal jsem písničku o téhle ulici. O dlažbě. Nemá refrén, protože dlažba nemá rytmus."
+    replies:
+      flirt:
+        en: "Play it just for me."
+        cs: "Zahraj ji jen pro mě."
+      joke:
+        en: "Add a chorus about potholes."
+        cs: "Přidej refrén o výmolech."
+      dry:
+        en: "A song without a chorus. Interesting."
+        cs: "Písnička bez refrénu. Zajímavé."
+    reactions:
+      flirt:
+        en: "Tomorrow. First song. Second row. The cat will be jealous."
+        cs: "Zítra. První písnička. Druhá řada. Kočka bude žárlit."
+      joke:
+        en: "Potholes. Every second bar. That's actually the rhythm."
+        cs: "Výmoly. Každý druhý takt. To je vlastně ten rytmus."
+      dry:
+        en: "Interesting is what people say before they leave. Like the cat."
+        cs: "Zajímavé říkají lidi, než odejdou. Jako ta kočka."
+  - npc:
+      en: "The milanesa is coming. You can go, or you can watch me eat for twenty minutes. Both are free."
+      cs: "Milanesa už jde. Můžeš jít, nebo se můžeš dvacet minut dívat, jak jím. Obojí zdarma."
+    replies:
+      flirt:
+        en: "I'll watch. Best show tonight."
+        cs: "Budu se dívat. Nejlepší představení večera."
+      joke:
+        en: "Twenty minutes? For that size? Optimistic."
+        cs: "Dvacet minut? Na takovou velikost? Optimistické."
+      dry:
+        en: "I'll go. Good night, Jules."
+        cs: "Pojedu. Dobrou noc, Julesi."
+    reactions:
+      flirt:
+        en: "Better than the set? Don't tell the barman."
+        cs: "Lepší než ten set? Neříkej to barmanovi."
+      joke:
+        en: "You're right. Forty. Sit down."
+        cs: "Máš pravdu. Čtyřicet. Sedni si."
+      dry:
+        en: "Night. Drive slow on Defensa, the cobbles bite."
+        cs: "Dobrou. Na Defense jeď pomalu, dlažba kouše."

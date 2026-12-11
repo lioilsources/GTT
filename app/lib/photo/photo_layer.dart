@@ -3,6 +3,9 @@ import 'package:shared_gen/shared_gen.dart';
 
 import '../phone/phone_sheet.dart' show phoneText;
 import 'photo_controller.dart';
+import '../gamepad/pad_drive.dart' show CtxKind;
+import '../gamepad/pad_overlay.dart';
+import '../gamepad/pad_ui.dart' show PadCtxBadge;
 
 /// Camera HUD over the world (specs/photo.md): the "Foťák" context button (in the place of "Hrát",
 /// which yields to it), the verdict toast and, while framing, the drag surface with the hint and
@@ -52,11 +55,16 @@ class PhotoLayer extends StatelessWidget {
                     left: 0,
                     right: 0,
                     bottom: 96,
-                    child: Center(
-                      child: FilledButton(
-                        key: const Key('photo-back'),
-                        onPressed: photo.close,
-                        child: Text(phoneText(context, MessageKey.photoClose)),
+                    // The controller: "Zpět" has the focus, B and ≡ close the Camera (framing stays a
+                    // touch drag, plans/M12_GAMEPAD.md).
+                    child: PadOverlay(
+                      onClose: photo.close,
+                      child: Center(
+                        child: FilledButton(
+                          key: const Key('photo-back'),
+                          onPressed: photo.close,
+                          child: Text(phoneText(context, MessageKey.photoClose)),
+                        ),
                       ),
                     ),
                   ),
@@ -66,24 +74,25 @@ class PhotoLayer extends StatelessWidget {
                     right: 0,
                     bottom: 148,
                     child: Center(
-                      child: FilledButton.icon(
-                        key: const Key('photo-open'),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: const Color(Tokens.colorPhotoSpot),
-                          foregroundColor: const Color(Tokens.colorUiText),
+                      child: PadCtxBadge(
+                        kind: CtxKind.photo,
+                        child: FilledButton.icon(
+                          key: const Key('photo-open'),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(Tokens.colorPhotoSpot),
+                            foregroundColor: const Color(Tokens.colorUiText),
+                          ),
+                          icon: const Icon(Icons.photo_camera, size: 18),
+                          onPressed: photo.tryOpen,
+                          label: Text(phoneText(context, MessageKey.photoOpen)),
                         ),
-                        icon: const Icon(Icons.photo_camera, size: 18),
-                        onPressed: photo.tryOpen,
-                        label: Text(phoneText(context, MessageKey.photoOpen)),
                       ),
                     ),
                   ),
                 if (toast != null)
                   Align(
                     alignment: const Alignment(0, -0.55),
-                    child: IgnorePointer(
-                      child: _Pill(text: phoneText(context, toast.key, {'name': toast.name})),
-                    ),
+                    child: IgnorePointer(child: _Pill(text: phoneText(context, toast.key, {'name': toast.name}))),
                   ),
               ],
             ),

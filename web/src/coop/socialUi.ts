@@ -8,6 +8,7 @@ import { tokens } from '../gen/tokens';
 import type { Tuning } from '../gen/tuning';
 import { readCoop } from '../loop/economy';
 import type { LoopBook, LoopOutcome } from '../loop/logic';
+import { padRoot } from '../gamepad/focus';
 import { h } from '../minigames/dom';
 import { registerPhoneApp, type PhoneApi } from '../phone';
 import type { CoopClient, Peer } from './client';
@@ -228,6 +229,9 @@ export function installSocial(env: SocialEnv): SocialApi {
   };
   const showSheet = (el: HTMLElement): void => {
     closeSheet();
+    // Controller (specs/gamepad.md v2): Spolu sheets do not pause, yet while one is up the
+    // controller works it like an overlay (kind `coop`, outside the pause registry).
+    padRoot(el, 'coop', { close: closeSheet });
     sheet = el;
     document.body.append(el);
   };
@@ -307,7 +311,7 @@ export function installSocial(env: SocialEnv): SocialApi {
     const after = now - lastGameEnd < ct.afterGameS * 1000;
     showSheet(h('div.coop-sheet.coop-wheel', {},
       h('div.coop-sheet-head', {}, h('span', {}, peer ? t('coopWheelTo', { name: env.nameOf(peer.name) }) : t('coopWheelTitle')),
-        h('button.round', { type: 'button', title: t('close'), onclick: closeSheet }, '✕')),
+        h('button.round', { type: 'button', title: t('close'), 'data-pad-close': '', onclick: closeSheet }, '✕')),
       ...group('coopWheelStanding', STANDING),
       h('div.coop-group-title', {}, t('coopWheelMode')), modeRow,
       ...group('coopWheelInvites', INVITES),
@@ -414,7 +418,7 @@ export function installSocial(env: SocialEnv): SocialApi {
     const key = hex(p.id), name = env.nameOf(p.name);
     const muted = lists.isMuted(key);
     showSheet(h('div.coop-sheet.coop-peer', {},
-      h('div.coop-sheet-head', {}, h('span', {}, name), h('button.round', { type: 'button', title: t('close'), onclick: closeSheet }, '✕')),
+      h('div.coop-sheet-head', {}, h('span', {}, name), h('button.round', { type: 'button', title: t('close'), 'data-pad-close': '', onclick: closeSheet }, '✕')),
       h('button.coop-btn.coop-peer-wheel', { type: 'button', onclick: () => openWheel(slot) }, t('coopWheelTitle')),
       eligible(key) && !isContact(key)
         ? h('button.coop-btn.coop-peer-add', { type: 'button', onclick: () => {

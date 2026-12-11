@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules playing guitar at the end of Caminito in La Boca on a sunny Saturday, next to a pair of tango dancers taking all the attention.
+id: jules_street_bas1
+character: jules
+context: street
+city: buenosaires
+beats:
+  - npc:
+      en: "Hi! Stay a second, you're my only audience. Everyone else is watching the tango couple. They have legs. I have chords."
+      cs: "Ahoj! Zůstaň chvilku, jsi moje jediné publikum. Všichni ostatní sledují ten tango pár. Oni mají nohy. Já akordy."
+    replies:
+      flirt:
+        en: "I prefer chords."
+        cs: "Já mám radši akordy."
+      joke:
+        en: "Learn to dance and play at once."
+        cs: "Nauč se tančit a hrát zároveň."
+      dry:
+        en: "Play something. I'm listening."
+        cs: "Zahraj něco. Poslouchám."
+    reactions:
+      flirt:
+        en: "Finally. Someone with taste. Stand closer, you're blocking nothing."
+        cs: "Konečně. Někdo s vkusem. Stoupni si blíž, nic nezakrýváš."
+      joke:
+        en: "I tried. The guitar ended up in the cobbles."
+        cs: "Zkoušel jsem to. Kytara skončila na dlažbě."
+      dry:
+        en: "Okay. Something slow. The dancers will steal it anyway."
+        cs: "Dobře. Něco pomalého. Tanečníci si to stejně přivlastní."
+  - npc:
+      en: "Fun fact. Their music comes from a speaker. Mine comes from me. And yet they get the coins."
+      cs: "Zajímavost. Jejich hudba jde z reproduktoru. Moje ze mě. A mince stejně dostávají oni."
+    replies:
+      flirt:
+        en: "I'll give you a coin. Maybe two."
+        cs: "Dám ti minci. Možná dvě."
+      joke:
+        en: "Get a red dress. Works for them."
+        cs: "Pořiď si červené šaty. Jim to funguje."
+      dry:
+        en: "Live music is better."
+        cs: "Živá hudba je lepší."
+    reactions:
+      flirt:
+        en: "Two coins? Now we're dating."
+        cs: "Dvě mince? Tak to už spolu chodíme."
+      joke:
+        en: "I considered it. Red doesn't suit me. Too loud."
+        cs: "Zvažoval jsem to. Červená mi nesluší. Moc křičí."
+      dry:
+        en: "Tell that to the hat. The hat is empty."
+        cs: "Řekni to klobouku. Klobouk je prázdný."
+  - npc:
+      en: "The houses here are painted with leftovers. Every wall a different colour. My songs are like that. Patches."
+      cs: "Domy tady jsou natřené ze zbytků. Každá stěna jinou barvou. Moje písničky jsou taky takové. Záplaty."
+    replies:
+      flirt:
+        en: "Colourful patches. I like it."
+        cs: "Barevné záplaty. Líbí se mi to."
+      joke:
+        en: "So your songs are made of tin."
+        cs: "Takže tvoje písničky jsou z plechu."
+      dry:
+        en: "The colours are bright today."
+        cs: "Barvy jsou dneska syté."
+    reactions:
+      flirt:
+        en: "You like patches. Good. I have twelve albums of them."
+        cs: "Záplaty se ti líbí. Dobře. Mám jich dvanáct alb."
+      joke:
+        en: "Corrugated tin. They rattle in the wind. Like my voice."
+        cs: "Z vlnitého plechu. Ve větru drnčí. Jako můj hlas."
+      dry:
+        en: "The sun does it. In winter they look sad. So do I."
+        cs: "To dělá slunce. V zimě vypadají smutně. Já taky."
+  - npc:
+      en: "I'm starving. There's a choripán stand by the river. Best thing on the menu is the smell."
+      cs: "Mám hlad jako vlk. U řeky je stánek s choripánem. Nejlepší na menu je ta vůně."
+    replies:
+      flirt:
+        en: "Let me buy you one."
+        cs: "Dovol mi jeden ti koupit."
+      joke:
+        en: "Smell is free. Very musician-friendly."
+        cs: "Vůně je zdarma. Velmi přátelské k muzikantům."
+      dry:
+        en: "Choripán is chorizo in bread, right?"
+        cs: "Choripán je klobása v chlebu, že?"
+    reactions:
+      flirt:
+        en: "With chimichurri? Then I'll play you a whole song."
+        cs: "S chimichurri? Tak ti zahraju celou písničku."
+      joke:
+        en: "Exactly. I live on smells and applause. Mostly smells."
+        cs: "Přesně. Žiju z vůní a potlesku. Hlavně z vůní."
+      dry:
+        en: "And chimichurri. Green sauce. Garlic. Your car will smell for days."
+        cs: "A chimichurri. Zelená omáčka. Česnek. Auto ti bude vonět celé dny."
+  - npc:
+      en: "The dancers are taking a break. That's my moment. Go, I need to win this corner. Wish me luck."
+      cs: "Tanečníci mají pauzu. To je moje chvíle. Jdi, musím tenhle roh dobýt. Drž mi palce."
+    replies:
+      flirt:
+        en: "Good luck. I'll be listening."
+        cs: "Hodně štěstí. Budu poslouchat."
+      joke:
+        en: "Play fast. They'll be back soon."
+        cs: "Hraj rychle. Brzy se vrátí."
+      dry:
+        en: "Good luck, Jules."
+        cs: "Hodně štěstí, Julesi."
+    reactions:
+      flirt:
+        en: "Then this one's for you. Don't tell the dancers."
+        cs: "Tak tahle je pro tebe. Neříkej to tanečníkům."
+      joke:
+        en: "Fast and loud. My two settings. Bye!"
+        cs: "Rychle a nahlas. Moje dvě nastavení. Ahoj!"
+      dry:
+        en: "Thanks. Come back on Saturday."
+        cs: "Díky. Přijď zase v sobotu."

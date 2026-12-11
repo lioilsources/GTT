@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo has just beaten the player at a card game in an old confitería on Avenida Corrientes at midnight, with a slice of pizza and fainá between them.
+id: theo_minigame_lose_bas1
+character: theo
+context: minigame_lose
+city: buenosaires
+beats:
+  - npc:
+      en: "I won. Quietly. With a seven. In a café that has seen better players. I hope it's proud of me."
+      cs: "Vyhrál jsem. Potichu. Sedmičkou. V kavárně, která viděla lepší hráče. Doufám, že je na mě pyšná."
+    replies:
+      flirt:
+        en: "I'm proud of you."
+        cs: "Mám z tebe radost."
+      joke:
+        en: "The café is indifferent. Very cool of it."
+        cs: "Kavárně je to jedno. Velmi cool."
+      dry:
+        en: "Well played. That seven was clever."
+        cs: "Dobře zahrané. Ta sedmička byla chytrá."
+    reactions:
+      flirt:
+        en: "That's... unexpectedly nice. I'll put it with my vinyl."
+        cs: "To je... nečekaně milé. Dám si to k vinylům."
+      joke:
+        en: "Indifference is the highest form of approval here."
+        cs: "Lhostejnost je tady nejvyšší forma uznání."
+      dry:
+        en: "Clever, or lucky. Lucky is more my aesthetic."
+        cs: "Chytrá, nebo šťastná. Štěstí je spíš moje estetika."
+  - npc:
+      en: "Pizza with fainá on top. Chickpea pancake on a pizza. It's carbs on carbs. Nobody here sees a problem. I respect it."
+      cs: "Pizza s fainá nahoře. Cizrnová placka na pizze. Sacharidy na sacharidech. Nikdo tady v tom nevidí problém. Respektuju to."
+    replies:
+      flirt:
+        en: "Share a slice?"
+        cs: "Dáme si kousek napůl?"
+      joke:
+        en: "Layers. Like your personality."
+        cs: "Vrstvy. Jako tvoje osobnost."
+      dry:
+        en: "I'll try it."
+        cs: "Ochutnám."
+    reactions:
+      flirt:
+        en: "Half. You lost, you get the smaller half."
+        cs: "Napůl. Prohrálo se, dostaneš menší půlku."
+      joke:
+        en: "Mostly dough. Yes. Fair."
+        cs: "Hlavně těsto. Ano. Fér."
+      dry:
+        en: "Good. Eat it upside down. Fainá down. It's the rule."
+        cs: "Dobře. Jez to obráceně. Fainá dolů. Je to pravidlo."
+  - npc:
+      en: "Corrientes never sleeps. Theatres, bookshops, pizza at two in the morning. It's the only street with worse hours than me."
+      cs: "Corrientes nikdy nespí. Divadla, knihkupectví, pizza ve dvě ráno. Jediná ulice s horší pracovní dobou než já."
+    replies:
+      flirt:
+        en: "I'd stay up with you."
+        cs: "Zůstanu s tebou vzhůru."
+      joke:
+        en: "You two should unionise."
+        cs: "Měli byste spolu založit odbory."
+      dry:
+        en: "It's very lively at midnight."
+        cs: "O půlnoci tu je hodně živo."
+    reactions:
+      flirt:
+        en: "Until seven? You'd make my coffee then. Deal."
+        cs: "Do sedmi? Pak mi uvaříš kafe. Platí."
+      joke:
+        en: "We'd demand naps. And better cortados."
+        cs: "Žádali bychom šlofíky. A lepší cortada."
+      dry:
+        en: "Lively. Loud. Smells of oregano. Basically home."
+        cs: "Živo. Hlučno. Voní to oreganem. V podstatě domov."
+  - npc:
+      en: "I'll be honest. I counted the cards. Not to cheat. I just count things. Beans, cards, regrets."
+      cs: "Budu upřímný. Počítal jsem karty. Ne kvůli podvádění. Prostě počítám věci. Zrnka, karty, výčitky."
+    replies:
+      flirt:
+        en: "Count me in too."
+        cs: "Započítej i mě."
+      joke:
+        en: "How many regrets tonight?"
+        cs: "Kolik výčitek dneska?"
+      dry:
+        en: "Counting cards is allowed here?"
+        cs: "Počítat karty se tu smí?"
+    reactions:
+      flirt:
+        en: "One. Already counted. A good one."
+        cs: "Jednou. Už započítán. Dobrá položka."
+      joke:
+        en: "One. The second slice. Wait, no. Zero."
+        cs: "Jedna. Druhý kousek. Počkej, ne. Nula."
+      dry:
+        en: "Nobody here cares. The waiter counts the napkins we steal."
+        cs: "Nikoho to tu nezajímá. Číšník počítá ukradené ubrousky."
+  - npc:
+      en: "Right. I need sleep. Four hours, then espresso. Rematch next week, same table. I'll bring my lucky seven."
+      cs: "Tak. Potřebuju spát. Čtyři hodiny a pak espresso. Odveta příští týden, stejný stůl. Přinesu svoji šťastnou sedmičku."
+    replies:
+      flirt:
+        en: "I'll bring the pizza."
+        cs: "Já přinesu pizzu."
+      joke:
+        en: "I'll bring a lucky eight."
+        cs: "Já přinesu šťastnou osmičku."
+      dry:
+        en: "Rematch. Deal."
+        cs: "Odveta. Platí."
+    reactions:
+      flirt:
+        en: "With fainá. Correctly placed. Then it's a date. Sort of."
+        cs: "S fainá. Správně položenou. Pak je to rande. Tak trochu."
+      joke:
+        en: "Eight is too mainstream. But fine. Night."
+        cs: "Osmička je moc mainstream. Ale dobře. Dobrou."
+      dry:
+        en: "Deal. Don't practise. It's more fun."
+        cs: "Platí. Netrénuj. Je to zábavnější."

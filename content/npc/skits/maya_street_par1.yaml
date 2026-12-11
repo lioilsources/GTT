@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya on the Trocadéro terrace at golden hour, a sugar and lemon crêpe in one hand, waiting for the Eiffel Tower to start sparkling.
+id: maya_street_par1
+character: maya
+context: street
+city: paris
+beats:
+  - npc:
+      en: "Hi! Don't move. You're in my shot. Actually, stay. The Tower looks better with a stranger in front of it."
+      cs: "Ahoj! Nehýbej se. Stojíš mi v záběru. Vlastně zůstaň. Věž vypadá líp, když před ní někdo stojí."
+    replies:
+      flirt:
+        en: "I'll stay as long as you need me."
+        cs: "Zůstanu, jak dlouho bude potřeba."
+      joke:
+        en: "Do I get paid in crêpes?"
+        cs: "Platíš v palačinkách?"
+      dry:
+        en: "Sorry. I'll step aside."
+        cs: "Promiň. Uhnu."
+    reactions:
+      flirt:
+        en: "Careful. That's how people end up in my stories for a week."
+        cs: "Pozor. Takhle lidi skončí v mých storíčkách na celý týden."
+      joke:
+        en: "Half a crêpe. Sugar and lemon. Final offer."
+        cs: "Půl palačinky. Cukr a citron. Poslední nabídka."
+      dry:
+        en: "No, no, stay! Just look at the river. Like you're thinking deep thoughts."
+        cs: "Ne, ne, zůstaň! Koukej na řeku. Jako že přemýšlíš o něčem hlubokém."
+  - npc:
+      en: "Every evening at the top of the hour the Tower sparkles for five minutes. I've filmed it forty times. It's never quite right."
+      cs: "Každý večer na celou hodinu se věž pět minut třpytí. Natočila jsem to čtyřicetkrát. Nikdy to není úplně ono."
+    replies:
+      flirt:
+        en: "Maybe it just needed better company."
+        cs: "Možná jen chyběla lepší společnost."
+      joke:
+        en: "Forty times? The Tower should be paying you."
+        cs: "Čtyřicetkrát? To by ti měla platit věž."
+      dry:
+        en: "What's wrong with the first thirty-nine?"
+        cs: "Co bylo špatně na prvních třicet devět?"
+    reactions:
+      flirt:
+        en: "Bold. The light is golden, so I'll allow it."
+        cs: "Troufalé. Je zlaté světlo, tak to projde."
+      joke:
+        en: "I sent them an invoice. They sent me a postcard."
+        cs: "Poslala jsem jim fakturu. Poslali mi pohled."
+      dry:
+        en: "Wind. Pigeons. A man selling tiny Towers walked into every frame."
+        cs: "Vítr. Holubi. Pán s malými věžičkami mi vlezl do každého záběru."
+  - npc:
+      en: "The fountains below just switched on. Everyone runs down the steps for the same photo. I go up. Different angle, same crêpe."
+      cs: "Dole zrovna pustili fontány. Všichni běží dolů po schodech pro stejnou fotku. Já jdu nahoru. Jiný úhel, stejná palačinka."
+    replies:
+      flirt:
+        en: "I'd follow you up any steps."
+        cs: "Za tebou po jakýchkoli schodech."
+      joke:
+        en: "Strategy. I respect it."
+        cs: "Strategie. Respekt."
+      dry:
+        en: "The view from up here is better anyway."
+        cs: "Odsud je ten výhled stejně lepší."
+    reactions:
+      flirt:
+        en: "Any steps? Montmartre has three hundred. I'll remember that."
+        cs: "Jakýchkoli? Montmartre jich má tři sta. Zapamatuju si to."
+      joke:
+        en: "Ten years of influencer training. And comfortable shoes."
+        cs: "Deset let influencerského tréninku. A pohodlné boty."
+      dry:
+        en: "Exactly. And nobody's elbow in my lens."
+        cs: "Přesně. A nikdo mi tu necpe loket do objektivu."
+  - npc:
+      en: "Okay, two minutes to go. Quick question. Golden hour light or blue hour light? I need a second opinion."
+      cs: "Dobře, ještě dvě minuty. Rychlá otázka. Zlatá hodinka, nebo modrá hodinka? Potřebuju druhý názor."
+    replies:
+      flirt:
+        en: "Whichever one you're standing in."
+        cs: "Ta, ve které stojíš ty."
+      joke:
+        en: "Crêpe hour."
+        cs: "Palačinková hodinka."
+      dry:
+        en: "Blue. The lights show up better."
+        cs: "Modrá. Světla jsou víc vidět."
+    reactions:
+      flirt:
+        en: "Smooth. Very smooth. I'm putting that in a caption."
+        cs: "Uhlazené. Hodně uhlazené. Dám to do popisku."
+      joke:
+        en: "Crêpe hour is every hour. That's the problem."
+        cs: "Palačinková hodinka je každou hodinu. V tom je ten problém."
+      dry:
+        en: "Practical. Okay. Blue it is. Thank you, consultant."
+        cs: "Prakticky. Dobře. Tak modrá. Díky za radu."
+  - npc:
+      en: "There! It's sparkling! Look, not at me, at the Tower! ... Okay. That was the one. Forty-one. Perfect."
+      cs: "Teď! Třpytí se! Koukej, ne na mě, na věž! ... Dobře. Tohle bylo ono. Čtyřicet jedna. Dokonalé."
+    replies:
+      flirt:
+        en: "I wasn't looking at the Tower. Sorry."
+        cs: "Na věž ne. Promiň."
+      joke:
+        en: "Will you film it a forty-second time tomorrow?"
+        cs: "Zítra to natočíš počtyřicátédruhé?"
+      dry:
+        en: "Congratulations. It looked great."
+        cs: "Gratuluju. Vypadalo to skvěle."
+    reactions:
+      flirt:
+        en: "Then you missed the show. Lucky you get a second one tomorrow."
+        cs: "Tak ti uteklo představení. Ještě že zítra je další."
+      joke:
+        en: "Obviously. Perfect is just a warm-up. See you!"
+        cs: "Samozřejmě. Dokonalost je jen rozcvička. Měj se!"
+      dry:
+        en: "It did. You were in it, by the way. Bye!"
+        cs: "Vypadalo. Mimochodem, jsi v tom taky. Ahoj!"

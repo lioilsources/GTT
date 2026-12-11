@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player bumped Ray's white taxi at Porta Capena by the Circo Massimo in an autumn downpour. Light scratch, nobody hurt; they wait it out with supplì from a bag on his dashboard.
+id: ray_crash_rom1
+character: ray
+context: crash
+city: rome
+beats:
+  - npc:
+      en: "Calma, calma. Everybody okay? Good. Rain in Rome, the roads turn to soap. Thirty years, I've seen this movie."
+      cs: "Calma, calma. Všichni v pořádku? Dobře. Když v Římě prší, silnice se změní v mýdlo. Třicet let, tenhle film už znám."
+    replies:
+      flirt:
+        en: "Are you okay? That's what matters."
+        cs: "Jsi v pořádku ty? To je hlavní."
+      joke:
+        en: "Did the movie end well?"
+        cs: "A dopadl ten film dobře?"
+      dry:
+        en: "Sorry, my fault. I braked too late."
+        cs: "Promiň, moje chyba. Zabrzdit se mi nepovedlo včas."
+    reactions:
+      flirt:
+        en: "I'm fine. My back is fifty-eight, but that was before you."
+        cs: "Jsem v pořádku. Záda mám osmapadesátiletá, ale to bylo už před tebou."
+      joke:
+        en: "Always. Nobody hurt, everybody shouts, then coffee."
+        cs: "Vždycky. Nikomu nic, všichni křičí, pak kafe."
+      dry:
+        en: "Honest. Good. In this rain, everyone brakes too late."
+        cs: "Upřímné. Dobře. V tomhle dešti brzdí pozdě všichni."
+  - npc:
+      en: "Small scratch on the bumper. My taxi has many. Each one has a story. This one will be called 'Porta Capena in the rain'."
+      cs: "Malý škrábanec na nárazníku. Můj taxík jich má hodně. Každý má svůj příběh. Tenhle se bude jmenovat „Porta Capena v dešti“."
+    replies:
+      flirt:
+        en: "Then I'm part of your story now."
+        cs: "Tak teď patřím do tvého příběhu."
+      joke:
+        en: "Better title than 'Scooter, 2019'."
+        cs: "Lepší název než „Skútr, rok 2019“."
+      dry:
+        en: "Let's take photos and exchange numbers."
+        cs: "Udělejme fotky a vyměňme si čísla."
+    reactions:
+      flirt:
+        en: "A short chapter. I hope. My insurance reads slowly."
+        cs: "Krátká kapitola. Doufám. Moje pojišťovna čte pomalu."
+      joke:
+        en: "Ha! You know my taxi already. Everybody does."
+        cs: "Cha! Ty už můj taxík znáš. Zná ho každý."
+      dry:
+        en: "Photos, numbers. But first, out of the rain. Get in the front."
+        cs: "Fotky, čísla. Ale nejdřív z deště. Sedni si dopředu."
+  - npc:
+      en: "Here, take one. Supplì. Rice, tomato, mozzarella inside, fried. I keep a bag on the dashboard for emergencies. This is an emergency."
+      cs: "Na, vezmi si. Supplì. Rýže, rajčata, uvnitř mozzarella, smažené. Mám na palubní desce sáček pro nouzové situace. Tohle je nouzová situace."
+    replies:
+      flirt:
+        en: "You really know how to treat people."
+        cs: "Ty fakt umíš s lidmi zacházet."
+      joke:
+        en: "If I crash again, do I get two?"
+        cs: "Když nabourám znovu, dostanu dvě?"
+      dry:
+        en: "Thanks. Still warm."
+        cs: "Díky. Ještě teplé."
+    reactions:
+      flirt:
+        en: "With food. Always food. Romans solve everything with food."
+        cs: "Jídlem. Vždycky jídlem. Římané všechno řeší jídlem."
+      joke:
+        en: "If you crash again, you get my cousin's phone number. He's a mechanic."
+        cs: "Když nabouráš znovu, dostaneš číslo na mého bratrance. Je automechanik."
+      dry:
+        en: "Warm from the engine. My secret oven."
+        cs: "Teplé od motoru. Moje tajná trouba."
+  - npc:
+      en: "Look out there. The Circo Massimo. Chariots raced here two thousand years ago. In the rain too, probably. My theory: they crashed more than us."
+      cs: "Podívej se ven. Circo Massimo. Před dvěma tisíci lety tu závodily vozy. Asi i v dešti. Moje teorie: bourali víc než my."
+    replies:
+      flirt:
+        en: "You'd have won every race."
+        cs: "Ty bys vyhrál každý závod."
+      joke:
+        en: "Did they exchange numbers too?"
+        cs: "Vyměňovali si taky čísla?"
+      dry:
+        en: "Probably. No brakes."
+        cs: "Asi ano. Neměli brzdy."
+    reactions:
+      flirt:
+        en: "With four horses? Maybe. With this taxi, I'd come fifth."
+        cs: "Se čtyřmi koňmi? Možná. S tímhle taxíkem bych byl pátý."
+      joke:
+        en: "Ha! Roman numerals. Very long phone numbers."
+        cs: "Cha! Římskými číslicemi. Hodně dlouhá čísla."
+      dry:
+        en: "No brakes, no insurance, no supplì. Terrible times."
+        cs: "Žádné brzdy, žádná pojišťovna, žádné supplì. Hrozná doba."
+  - npc:
+      en: "The rain is easing. Photos done, numbers done, supplì done. Drive slowly on the wet cobbles. Rome isn't going anywhere."
+      cs: "Déšť polevuje. Fotky hotové, čísla hotová, supplì hotová. Po mokrých kostkách jezdi pomalu. Řím nikam neuteče."
+    replies:
+      flirt:
+        en: "Thanks, Ray. For the supplì and the calm."
+        cs: "Díky, Rayi. Za supplì i za ten klid."
+      joke:
+        en: "Rome has had two thousand years to leave. It stayed."
+        cs: "Řím měl dva tisíce let na to odejít. Zůstal."
+      dry:
+        en: "I'll be careful. Sorry again."
+        cs: "Budu jezdit opatrně. Ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "The calm is free. The supplì you owe me. Ciao."
+        cs: "Klid je zdarma. Supplì mi dlužíš. Ciao."
+      joke:
+        en: "Exactly. The eternal city. Eternal traffic too. Ciao!"
+        cs: "Přesně. Věčné město. A věčná doprava. Ciao!"
+      dry:
+        en: "Good. Careful is the best thing a driver can be. Ciao."
+        cs: "Dobře. Opatrnost je to nejlepší, co řidič může mít. Ciao."

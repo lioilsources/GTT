@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris on the pavement of Avenida Santa Fe in light rain, sheltering under the entrance of the old Teatro Grand Splendid, now full of books.
+id: iris_street_bas1
+character: iris
+context: street
+city: buenosaires
+beats:
+  - npc:
+      en: "Hi. I'm hiding from the rain. Technically, I'm hiding in a theatre that is full of books. Best shelter in the city."
+      cs: "Ahoj. Schovávám se před deštěm. Technicky se schovávám v divadle plném knih. Nejlepší úkryt ve městě."
+    replies:
+      flirt:
+        en: "Can I hide with you?"
+        cs: "Můžu se schovat s tebou?"
+      joke:
+        en: "Rain is just an excuse here."
+        cs: "Déšť je tady jen záminka."
+      dry:
+        en: "It's a beautiful building."
+        cs: "Je to krásná budova."
+    reactions:
+      flirt:
+        en: "There's room. Under the dome. Between poetry and travel."
+        cs: "Místo je. Pod kupolí. Mezi poezií a cestopisy."
+      joke:
+        en: "Obviously. I'd come in a drought."
+        cs: "Samozřejmě. Přišla bych i v suchu."
+      dry:
+        en: "Look up. The ceiling is painted. Angels, clouds. Nobody reads up there."
+        cs: "Podívej nahoru. Strop je malovaný. Andělé, mraky. Tam nahoře nikdo nečte."
+  - npc:
+      en: "The old boxes are reading rooms now. You sit where the rich watched operas. I read a mystery in one. Felt like the villain."
+      cs: "Ze starých lóží jsou čítárny. Sedíš tam, kde boháči sledovali opery. Četla jsem v jedné detektivku. Připadala jsem si jako padouch."
+    replies:
+      flirt:
+        en: "A charming villain."
+        cs: "Okouzlující padouch."
+      joke:
+        en: "Did you solve it before the end?"
+        cs: "Vyřešila jsi to před koncem?"
+      dry:
+        en: "Reading in a theatre box. Nice."
+        cs: "Číst v divadelní lóži. Hezké."
+    reactions:
+      flirt:
+        en: "The charming ones are the worst. Read more mysteries."
+        cs: "Ti okouzlující jsou nejhorší. Čti víc detektivek."
+      joke:
+        en: "Page forty. I always do. It ruins everything."
+        cs: "Na straně čtyřicet. Vždycky. Všechno to zkazí."
+      dry:
+        en: "Very nice. Very quiet. The best seats were never this quiet."
+        cs: "Velmi hezké. Velmi tiché. Nejlepší místa nikdy nebyla tak tichá."
+  - npc:
+      en: "This rain is the warm kind. Buenos Aires does two rains. The warm one, and the sudestada, which wants to come inside with you."
+      cs: "Tohle je ten teplý déšť. Buenos Aires umí dva deště. Ten teplý a sudestadu, která chce jít dovnitř s tebou."
+    replies:
+      flirt:
+        en: "I'd prefer to come inside with you."
+        cs: "Já radši dovnitř s tebou."
+      joke:
+        en: "The sudestada has no manners."
+        cs: "Sudestada nemá žádné způsoby."
+      dry:
+        en: "The wind from the southeast, right?"
+        cs: "Vítr od jihovýchodu, že?"
+    reactions:
+      flirt:
+        en: "Better manners than the sudestada. Barely."
+        cs: "Lepší způsoby než sudestada. Těsně."
+      joke:
+        en: "None. It also floods the underpasses. Rude."
+        cs: "Žádné. A taky zaplavuje podjezdy. Nevychovaná."
+      dry:
+        en: "From the river. Three days of grey. Good reading weather."
+        cs: "Od řeky. Tři dny šedi. Dobré počasí na čtení."
+  - npc:
+      en: "I always buy one book here and promise it's the last. I have a shelf called 'the last books'. It's the longest one."
+      cs: "Vždycky si tu koupím jednu knihu a slíbím si, že je poslední. Mám polici „poslední knihy“. Je nejdelší."
+    replies:
+      flirt:
+        en: "Let me buy the next last one."
+        cs: "Dovol mi koupit tu příští poslední."
+      joke:
+        en: "That's how all promises end."
+        cs: "Tak končí všechny sliby."
+      dry:
+        en: "What did you buy today?"
+        cs: "Co sis koupila dneska?"
+    reactions:
+      flirt:
+        en: "Then it's not my fault. Good. Poetry, please."
+        cs: "Pak to není moje vina. Dobře. Poezii, prosím."
+      joke:
+        en: "On a shelf. Alphabetically. Under 'broken'."
+        cs: "Na polici. Abecedně. Pod písmenem „p“ jako porušené."
+      dry:
+        en: "Short stories. Short is a kind of promise too."
+        cs: "Povídky. Krátké je taky druh slibu."
+  - npc:
+      en: "The rain has stopped. Santa Fe is shining. Go, the streets are slippery, drive slowly. I'll stay for one more chapter."
+      cs: "Přestalo pršet. Santa Fe se leskne. Jeď, ulice kloužou, jeď pomalu. Já tu zůstanu na ještě jednu kapitolu."
+    replies:
+      flirt:
+        en: "Save me a seat in your box."
+        cs: "Nech mi místo ve své lóži."
+      joke:
+        en: "One chapter. I know that promise."
+        cs: "Jedna kapitola. Ten slib znám."
+      dry:
+        en: "Enjoy the book."
+        cs: "Užij si knihu."
+    reactions:
+      flirt:
+        en: "The box seats two. One reads, one doesn't talk."
+        cs: "V lóži jsou dvě místa. Jeden čte, druhý mlčí."
+      joke:
+        en: "It goes on the long shelf. Bye!"
+        cs: "Ten patří na tu dlouhou polici. Ahoj!"
+      dry:
+        en: "Thank you. Drive carefully. Wet cobbles in Palermo too."
+        cs: "Děkuju. Jeď opatrně. V Palermu je mokrá dlažba taky."

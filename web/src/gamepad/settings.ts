@@ -51,8 +51,8 @@ export function writeGamepadPrefs(p: GamepadPrefs, store: PrefStore | null = def
   }
 }
 
-/** Label key of a button id (`gamepadBtn_<id>`). */
-export function buttonKey(id: ButtonId | 'ls' | 'rs'): MessageKey {
+/** Label key of a button id (`gamepadBtn_<id>`, plus the stick rows `ls`, `ls_up`, `ls_down`, `rs`). */
+export function buttonKey(id: ButtonId | 'ls' | 'ls_up' | 'ls_down' | 'rs'): MessageKey {
   return `gamepadBtn_${id}` as MessageKey;
 }
 
@@ -62,16 +62,22 @@ export function actionKey(action: string): MessageKey {
 }
 
 /**
- * Rows of the "controls while driving" table (specs/gamepad.md "Nastavení"): the left stick steers,
- * the right one looks, then `map.drive` in index order without `none`.
+ * Rows of the "controls while driving" table (specs/gamepad.md v2 "Mapování za jízdy"): `map.drive`
+ * in index order without `none`, then the left stick (steer, up = `map.stick.up`, down =
+ * `map.stick.down`, a `none` direction has no row) and the right stick (look).
  */
 export function controlRows(t: Tuning): Array<[MessageKey, MessageKey]> {
   const m = t.gamepad.map.drive.toJson() as Record<ButtonId, string>;
-  const rows: Array<[MessageKey, MessageKey]> = [[buttonKey('ls'), actionKey('steer')], [buttonKey('rs'), actionKey('look')]];
+  const rows: Array<[MessageKey, MessageKey]> = [];
   for (const id of BUTTON_IDS) {
     const a = m[id];
     if (a && a !== 'none') rows.push([buttonKey(id), actionKey(a)]);
   }
+  rows.push([buttonKey('ls'), actionKey('steer')]);
+  const stick = t.gamepad.map.stick;
+  if (stick.up !== 'none') rows.push([buttonKey('ls_up'), actionKey(stick.up)]);
+  if (stick.down !== 'none') rows.push([buttonKey('ls_down'), actionKey(stick.down)]);
+  rows.push([buttonKey('rs'), actionKey('look')]);
   return rows;
 }
 

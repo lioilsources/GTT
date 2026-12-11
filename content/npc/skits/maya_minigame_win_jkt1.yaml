@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya right after the player beat her at the whack-a-mole stall of the Monas night fair; she drags them off for kerak telor.
+id: maya_minigame_win_jkt1
+character: maya
+context: minigame_win
+city: jakarta
+beats:
+  - npc:
+      en: "Okay, okay, you win. Your hands are faster than my phone camera. I couldn't even film the last round, it was a blur."
+      cs: "Dobře, dobře, vyhráváš. Tvoje ruce jsou rychlejší než můj foťák v telefonu. Poslední kolo jsem ani nenatočila, byla to šmouha."
+    replies:
+      flirt:
+        en: "I'd slow down if you wanted a better video."
+        cs: "Zpomalím, jestli chceš lepší video."
+      joke:
+        en: "The moles were scared of me. You could see it."
+        cs: "Krtci se mě báli. Bylo to vidět."
+      dry:
+        en: "Thanks. You were close."
+        cs: "Díky. Bylo to těsné."
+    reactions:
+      flirt:
+        en: "Don't. A blurry win is more authentic. My followers love authentic."
+        cs: "Nezpomaluj. Rozmazaná výhra je autentičtější. Moji sledující milujou autentičnost."
+      joke:
+        en: "They were. One hid for the whole round. I saw."
+        cs: "Báli. Jeden se schovával celé kolo. Viděla jsem to."
+      dry:
+        en: "Close is a nice word for losing. I'll use it in the caption."
+        cs: "Těsné je hezké slovo pro prohru. Použiju ho v popisku."
+  - npc:
+      en: "Look behind us. Monas lit up at night, the gold flame glowing over the whole park. I need a photo. With the winner. You."
+      cs: "Podívej za nás. Monas v noci nasvícený, zlatý plamen svítí nad celým parkem. Potřebuju fotku. S tím, kdo vyhrál. S tebou."
+    replies:
+      flirt:
+        en: "Only if you stand next to me."
+        cs: "Jen když budeš stát vedle mě."
+      joke:
+        en: "Make the flame look bigger than my head. Hard."
+        cs: "Ať je plamen větší než moje hlava. Těžký úkol."
+      dry:
+        en: "Sure. One photo."
+        cs: "Jasně. Jedna fotka."
+    reactions:
+      flirt:
+        en: "That was always the plan. Smile. Not like that. Better."
+        cs: "To byl celý plán. Usměj se. Takhle ne. Líp."
+      joke:
+        en: "Your head is fine. The flame is a hundred metres up. It wins."
+        cs: "Tvoje hlava je v pohodě. Plamen je sto metrů nahoře. Vyhrává."
+      dry:
+        en: "One. Then twelve more for safety. Influencer rules."
+        cs: "Jedna. Pak dvanáct dalších pro jistotu. Pravidla influencerky."
+  - npc:
+      en: "Now food. The losers buy kerak telor, that's the rule I just invented. The man at the cart flips them over the coals."
+      cs: "Teď jídlo. Poražení kupují kerak telor, to pravidlo jsem právě vymyslela. Pán u vozíku je obrací nad uhlíky."
+    replies:
+      flirt:
+        en: "Your rules are my favourite rules."
+        cs: "Tvoje pravidla jsou moje nejoblíbenější pravidla."
+      joke:
+        en: "Did you invent it just now? Suspicious."
+        cs: "Vymyslela jsi ho teď? Podezřelé."
+      dry:
+        en: "Thanks. I've never had one."
+        cs: "Díky. Tohle ochutnám poprvé."
+    reactions:
+      flirt:
+        en: "Good. I have more. They all end with you buying dessert."
+        cs: "Dobře. Mám jich víc. Všechna končí tím, že platíš dezert."
+      joke:
+        en: "Very suspicious. But I keep promises I just invented."
+        cs: "Hodně podezřelé. Ale sliby, které jsem právě vymyslela, dodržuju."
+      dry:
+        en: "Never? Then I'm filming your first bite. Content."
+        cs: "Nikdy? Tak natočím tvoje první sousto. Obsah."
+  - npc:
+      en: "Careful, it's hot. Egg, sticky rice, fried coconut on top. He cooks it upside down so the bottom gets crispy. Genius."
+      cs: "Pozor, je to horké. Vejce, lepkavá rýže, navrchu smažený kokos. Peče ho dnem vzhůru, aby spodek byl křupavý. Genialita."
+    replies:
+      flirt:
+        en: "You make everything sound delicious."
+        cs: "Všechno umíš popsat tak, že to zní lahodně."
+      joke:
+        en: "Upside down. Like my win against you. Unexpected."
+        cs: "Dnem vzhůru. Jako moje výhra nad tebou. Nečekané."
+      dry:
+        en: "It's really good. Smoky."
+        cs: "Je to fakt dobré. Kouřové."
+    reactions:
+      flirt:
+        en: "That's literally my job. But this one I mean."
+        cs: "To je doslova moje práce. Ale tohle myslím vážně."
+      joke:
+        en: "Unexpected for you. I let the moles win."
+        cs: "Nečekané pro tebe. Nechala jsem vyhrát krtky."
+      dry:
+        en: "Smoky is the coconut. You have good taste. For a winner."
+        cs: "Kouřové je to od kokosu. Máš dobrý vkus. I na výhru."
+  - npc:
+      en: "The fair is closing. Rematch next week? I'll practise on my phone. There's an app for everything except winning."
+      cs: "Pouť zavírá. Odveta příští týden? Budu trénovat v telefonu. Na všechno je aplikace, jen na vyhrávání ne."
+    replies:
+      flirt:
+        en: "Next week. Same stall. Same company."
+        cs: "Příští týden. Stejný stánek. Stejná společnost."
+      joke:
+        en: "I'll go slower. For the camera."
+        cs: "Půjdu pomaleji. Kvůli kameře."
+      dry:
+        en: "Sure. Good night."
+        cs: "Jasně. Dobrou noc."
+    reactions:
+      flirt:
+        en: "Same company, yes. Same result, no. Good night."
+        cs: "Stejná společnost ano. Stejný výsledek ne. Dobrou noc."
+      joke:
+        en: "Don't you dare. I want to win fairly. Bye."
+        cs: "Opovaž se. Chci vyhrát poctivě. Ahoj."
+      dry:
+        en: "Good night. Thanks for the game. And the flame photo."
+        cs: "Dobrou noc. Díky za hru. A za fotku s plamenem."

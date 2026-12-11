@@ -1,10 +1,18 @@
-import type { TuningControls } from '../gen/tuning';
+import type { TuningControls, TuningDrive } from '../gen/tuning';
 
 /** What the driver asks for this frame (specs/controls.md). steer > 0 turns right. */
 export class ControlInput {
   steer = 0;
-  /** 0..1; without it the car accelerates by itself up to cruise speed. */
+  /**
+   * 0..1; without it the car accelerates by itself up to cruise speed. With [pedal] it is the
+   * controller trigger (specs/drive.md v8).
+   */
   throttle = 0;
+  /**
+   * Throttle from a game controller (specs/drive.md v8 "Plyn z ovladače"): no automatic cruise,
+   * wanted speed = cruise × throttle, the car coasts without throttle.
+   */
+  pedal = false;
   /** 0..1; held while slow or stopped it reverses. */
   brake = 0;
   handbrake = false;
@@ -18,12 +26,18 @@ export class ControlInput {
 
   reset(): void {
     this.coast = false;
+    this.pedal = false;
     this.steer = 0;
     this.throttle = 0;
     this.brake = 0;
     this.handbrake = false;
     this.boost = false;
   }
+}
+
+/** Full throttle (specs/drive.md v6, v8): boost, the throttle key, or the trigger at `drive.pedal.full`. */
+export function fullThrottle(input: ControlInput, t: TuningDrive): boolean {
+  return input.boost || (input.pedal ? input.throttle >= t.pedal.full : input.throttle > 0);
 }
 
 export interface ScreenPt {

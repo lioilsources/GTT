@@ -2,7 +2,7 @@ import type { TuningFeed } from '../gen/tuning';
 import { Prng } from '../rules/prng';
 import { IllegalAction, type Rules, type RulesResult } from '../minigames/rules';
 
-/** Feed deck selection, specs/feed.md version 2 (P0, integers only). */
+/** Feed deck selection, specs/feed.md version 3 (P0, integers only). */
 export interface FeedCandidate {
   spot: string;
   game: string;
@@ -97,7 +97,7 @@ export function bandScore(c: FeedConfig, driveS: number): number {
 
 export class FeedRules implements Rules<FeedState, FeedAction, RulesResult, FeedConfig> {
   readonly id = 'feed';
-  readonly specVersion = 2;
+  readonly specVersion = 3;
   private cfg: FeedConfig | null = null;
 
   init(config: FeedConfig, seed: number): FeedState {
@@ -151,8 +151,8 @@ export class FeedRules implements Rules<FeedState, FeedAction, RulesResult, Feed
   legalActions(s: FeedState): FeedAction[] {
     if (s.over) return [];
     const card = s.deck[s.at]!;
-    const ops: FeedOp[] = ['next'];
-    if (s.at > 0) ops.push('prev');
+    // v3: the deck is a ring, paging needs a second card.
+    const ops: FeedOp[] = s.deck.length > 1 ? ['next', 'prev'] : [];
     if (!s.liked.includes(card.spot)) ops.push('like');
     ops.push('less', 'accept');
     return ops.map((op) => ({ by: 'player', op }));
@@ -162,20 +162,25 @@ export class FeedRules implements Rules<FeedState, FeedAction, RulesResult, Feed
     if (a.by !== 'player' || !this.legalActions(s).some((x) => x.op === a.op)) throw new IllegalAction(this.id, a);
     const card = s.deck[s.at]!;
     const prefs = { ...s.prefs };
-    const step = (n: FeedState): FeedState => ({ ...n, at: n.at + 1, over: n.at + 1 >= n.deck.length });
+    const n = s.deck.length;
+    // v3: only a confirmed card (less, accept) leaves the deck; over once the deck is empty.
+    const remove = (x: FeedState): FeedState => {
+      const deck = x.deck.filter((_, i) => i !== x.at);
+      return deck.length ? { ...x, deck, at: x.at % deck.length } : { ...x, deck, at: 0, over: true };
+    };
     switch (a.op) {
       case 'next':
-        return step(s);
+        return { ...s, at: (s.at + 1) % n };
       case 'prev':
-        return { ...s, at: s.at - 1 };
+        return { ...s, at: (s.at - 1 + n) % n };
       case 'like':
         prefs[card.engine] = Math.min(this.c.prefMax, (prefs[card.engine] ?? 0) + 1);
         return { ...s, prefs, liked: [...s.liked, card.spot] };
       case 'less':
         prefs[card.engine] = Math.max(this.c.prefMin, (prefs[card.engine] ?? 0) - 1);
-        return step({ ...s, prefs });
+        return remove({ ...s, prefs });
       case 'accept':
-        return { ...s, accepted: card.spot, over: true };
+        return remove({ ...s, accepted: card.spot });
     }
   }
 

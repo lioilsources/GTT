@@ -6,18 +6,104 @@ import 'package:shared_gen/shared_gen.dart';
 
 import '../phone/phone_sheet.dart' show messageKey, phoneText;
 import 'gamepad_service.dart';
+import 'input_mix.dart';
 import 'pad_drive.dart';
 
-/// Rows of the controls table (specs/gamepad.md "Nastavení"): `map.drive` without `none` as
-/// (`gamepadBtn_<id>`, `gamepadAct_<action>`), then the left stick → steer, right stick → look.
+/// Rows of the controls table (specs/gamepad.md v2 "Mapování za jízdy"): `map.drive` in index order
+/// without `none` as (`gamepadBtn_<id>`, `gamepadAct_<action>`), then the left stick (steer, up and
+/// down from `map.stick` unless `none`) and the right stick (look).
 List<(String, String)> padControlRows(Tuning t) {
-  final row = gamepadConfig(t).map['drive']!;
+  final c = gamepadConfig(t);
+  final row = c.map['drive']!;
   return [
     for (var i = 0; i < 16; i++)
       if (row[i] != 'none') ('gamepadBtn_${gamepadButtonIds[i]}', 'gamepadAct_${row[i]}'),
     ('gamepadBtn_ls', 'gamepadAct_steer'),
+    if (c.stickUp != 'none') ('gamepadBtn_ls_up', 'gamepadAct_${c.stickUp}'),
+    if (c.stickDown != 'none') ('gamepadBtn_ls_down', 'gamepadAct_${c.stickDown}'),
     ('gamepadBtn_rs', 'gamepadAct_look'),
   ];
+}
+
+/// The letter of the controller button that does [action] while driving, null when the
+/// controller is not the active device or no button has it (specs/gamepad.md "HUD").
+String? padBadgeLabel(BuildContext context, PadDrive pad, String? action) {
+  if (action == null || pad.active.value != InputDevice.gamepad) return null;
+  final id = padButtonFor(pad.tuning, action);
+  return id == null ? null : phoneText(context, messageKey('gamepadBtn_$id'));
+}
+
+/// Gives the layers above the game the controller of this game (context button letters).
+class PadScope extends InheritedWidget {
+  const PadScope({super.key, required this.pad, required super.child});
+  final PadDrive pad;
+
+  static PadDrive? maybeOf(BuildContext context) => context.dependOnInheritedWidgetOfExactType<PadScope>()?.pad;
+
+  @override
+  bool updateShouldNotify(PadScope old) => old.pad != pad;
+}
+
+/// A context button (specs/gamepad.md "Akce jízdy") with the letter of `ctx1` (A) or `ctx2` (R1)
+/// while it is the first or second visible one and the controller is the active device. [pad]
+/// defaults to the [PadScope]; without one the child is shown as is.
+class PadCtxBadge extends StatelessWidget {
+  const PadCtxBadge({super.key, required this.kind, required this.child, this.pad});
+  final CtxKind kind;
+  final Widget child;
+  final PadDrive? pad;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = pad ?? PadScope.maybeOf(context);
+    if (p == null) return child;
+    return ListenableBuilder(
+      listenable: Listenable.merge([p.active, p.ctxShown]),
+      builder: (context, child) => PadBadged(label: padBadgeLabel(context, p, p.ctxAction(kind)), child: child!),
+      child: child,
+    );
+  }
+}
+
+/// A HUD button with the small letter of its controller button (specs/gamepad.md "HUD").
+class PadBadged extends StatelessWidget {
+  const PadBadged({super.key, required this.label, required this.child});
+  final String? label;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = label;
+    if (t == null) return child;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        Positioned(
+          right: -4,
+          bottom: -4,
+          child: IgnorePointer(
+            child: Container(
+              key: ValueKey('padBadge_$t'),
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+              decoration: BoxDecoration(
+                color: const Color(Tokens.colorGamepadBadge),
+                borderRadius: BorderRadius.circular(Tokens.radiusPill),
+              ),
+              child: Text(
+                t,
+                style: const TextStyle(
+                  color: Color(Tokens.colorGamepadBadgeText),
+                  fontSize: Tokens.fontFaint,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 /// The "Ovladač" block of the Settings app (specs/phone.md v9 "Ovladač").
@@ -132,7 +218,7 @@ class _PadDebugRowState extends State<PadDebugRow> {
       'axes: ${r.axes.join(' ')}',
       'buttons: ${[for (var i = 0; i < 16; i++) '${gamepadButtonIds[i]}:${r.buttons[i]}'].join(' ')}',
       'mode: ${pad.mode}  active: ${pad.active.value.name}  hudHidden: ${pad.hudHidden.value}',
-      'out: steer ${s.steer} brake ${s.brake} boost ${s.boost} hand ${s.handbrake} horn ${s.horn} '
+      'out: steer ${s.steer} brake ${s.brake} throttle ${s.throttle} stickY ${s.stickY} boost ${s.boost} hand ${s.handbrake} horn ${s.horn} '
           'back ${s.lookBack} l ${s.lx},${s.ly} r ${s.rx},${s.ry} down ${s.down} blocked ${s.blocked}'
           '${s.actions.isEmpty ? '' : ' actions ${s.actions.join(',')}'}',
       'key: ${kb.lastKey.isEmpty ? '-' : '${kb.lastKey} (${kb.lastDevice?.name})'}',

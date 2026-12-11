@@ -1107,6 +1107,7 @@ class TuningDrive {
         engineBrakeMps2 = r.d('engine_brake_mps2'),
         overspeedMps = r.d('overspeed_mps'),
         cruiseHoldMps2 = r.d('cruise_hold_mps2'),
+        pedal = TuningDrivePedal._(r.sub('pedal')),
         dragLinear = r.d('drag_linear'),
         dragQuadratic = r.d('drag_quadratic'),
         handbrakeDecelMps2 = r.d('handbrake_decel_mps2'),
@@ -1175,6 +1176,9 @@ class TuningDrive {
 
   /// auto-cruise cancels the downhill slope pull up to this (specs/drive.md v2)
   double cruiseHoldMps2;
+
+  /// throttle from a game controller (specs/drive.md v8)
+  final TuningDrivePedal pedal;
 
   /// 1/s
   double dragLinear;
@@ -1245,6 +1249,7 @@ class TuningDrive {
         'engine_brake_mps2': engineBrakeMps2,
         'overspeed_mps': overspeedMps,
         'cruise_hold_mps2': cruiseHoldMps2,
+        'pedal': pedal.toJson(),
         'drag_linear': dragLinear,
         'drag_quadratic': dragQuadratic,
         'handbrake_decel_mps2': handbrakeDecelMps2,
@@ -1264,6 +1269,33 @@ class TuningDrive {
         'donut': donut.toJson(),
         'drivetrain': drivetrain.toJson(),
       };
+}
+
+/// throttle from a game controller (specs/drive.md v8)
+class TuningDrivePedal {
+  TuningDrivePedal._(_R r)
+      : coastMps2 = r.d('coast_mps2'),
+        full = r.d('full');
+
+  /// engine braking off the throttle above brake_min_mps
+  double coastMps2;
+
+  /// trigger at or above this counts as full throttle
+  double full;
+
+  Map<String, Object> toJson() => {
+        'coast_mps2': coastMps2,
+        'full': full,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'coast_mps2' => coastMps2,
+        'full' => full,
+        _ => null,
+      };
+
+  static const keys = ['coast_mps2', 'full'];
 }
 
 /// Quick 180 (J-turn) combo, specs/drive.md v4 step 3b: handbrake + steer at speed spins the car
@@ -5488,6 +5520,10 @@ class TuningPhone {
         feedSnapMs = r.i('feed_snap_ms'),
         feedRubber = r.d('feed_rubber'),
         feedTiltDeg = r.d('feed_tilt_deg'),
+        feedGapPx = r.d('feed_gap_px'),
+        feedScalePct = r.i('feed_scale_pct'),
+        feedHostMinPct = r.i('feed_host_min_pct'),
+        feedWideHostPct = r.i('feed_wide_host_pct'),
         doubleTapMs = r.i('double_tap_ms'),
         mapPaddingPx = r.d('map_padding_px'),
         mapSpotPx = r.d('map_spot_px'),
@@ -5530,6 +5566,18 @@ class TuningPhone {
   /// sideways tilt at a full-width drag
   double feedTiltDeg;
 
+  /// gap between feed pages (specs/phone.md v10); page pitch = card height + gap
+  double feedGapPx;
+
+  /// the outgoing card shrinks to this % at a full page of travel (v10)
+  int feedScalePct;
+
+  /// narrow card: the host portrait never gets less than this % of the card height (v10)
+  int feedHostMinPct;
+
+  /// wide card (landscape): the portrait column is this % of the card width (v10)
+  int feedWideHostPct;
+
   int doubleTapMs;
 
   double mapPaddingPx;
@@ -5553,6 +5601,10 @@ class TuningPhone {
         'feed_snap_ms': feedSnapMs,
         'feed_rubber': feedRubber,
         'feed_tilt_deg': feedTiltDeg,
+        'feed_gap_px': feedGapPx,
+        'feed_scale_pct': feedScalePct,
+        'feed_host_min_pct': feedHostMinPct,
+        'feed_wide_host_pct': feedWideHostPct,
         'double_tap_ms': doubleTapMs,
         'map_padding_px': mapPaddingPx,
         'map_spot_px': mapSpotPx,
@@ -6594,7 +6646,15 @@ class TuningWeatherCities {
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
         rio = r.b('rio'),
-        hongkong = r.b('hongkong');
+        hongkong = r.b('hongkong'),
+        havana = r.b('havana'),
+        paris = r.b('paris'),
+        london = r.b('london'),
+        berlin = r.b('berlin'),
+        rome = r.b('rome'),
+        tehran = r.b('tehran'),
+        jakarta = r.b('jakarta'),
+        buenosaires = r.b('buenosaires');
 
   bool nyc;
 
@@ -6610,6 +6670,22 @@ class TuningWeatherCities {
 
   bool hongkong;
 
+  bool havana;
+
+  bool paris;
+
+  bool london;
+
+  bool berlin;
+
+  bool rome;
+
+  bool tehran;
+
+  bool jakarta;
+
+  bool buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -6618,6 +6694,14 @@ class TuningWeatherCities {
         'istanbul': istanbul,
         'rio': rio,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 }
 
@@ -6682,7 +6766,15 @@ class TuningShopsCities {
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
         rio = r.b('rio'),
-        hongkong = r.b('hongkong');
+        hongkong = r.b('hongkong'),
+        havana = r.b('havana'),
+        paris = r.b('paris'),
+        london = r.b('london'),
+        berlin = r.b('berlin'),
+        rome = r.b('rome'),
+        tehran = r.b('tehran'),
+        jakarta = r.b('jakarta'),
+        buenosaires = r.b('buenosaires');
 
   bool nyc;
 
@@ -6698,6 +6790,22 @@ class TuningShopsCities {
 
   bool hongkong;
 
+  bool havana;
+
+  bool paris;
+
+  bool london;
+
+  bool berlin;
+
+  bool rome;
+
+  bool tehran;
+
+  bool jakarta;
+
+  bool buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -6706,6 +6814,14 @@ class TuningShopsCities {
         'istanbul': istanbul,
         'rio': rio,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 }
 
@@ -6906,7 +7022,15 @@ class TuningStyleRisograph {
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
         rio = r.b('rio'),
-        hongkong = r.b('hongkong');
+        hongkong = r.b('hongkong'),
+        havana = r.b('havana'),
+        paris = r.b('paris'),
+        london = r.b('london'),
+        berlin = r.b('berlin'),
+        rome = r.b('rome'),
+        tehran = r.b('tehran'),
+        jakarta = r.b('jakarta'),
+        buenosaires = r.b('buenosaires');
 
   bool nyc;
 
@@ -6922,6 +7046,22 @@ class TuningStyleRisograph {
 
   bool hongkong;
 
+  bool havana;
+
+  bool paris;
+
+  bool london;
+
+  bool berlin;
+
+  bool rome;
+
+  bool tehran;
+
+  bool jakarta;
+
+  bool buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -6930,6 +7070,14 @@ class TuningStyleRisograph {
         'istanbul': istanbul,
         'rio': rio,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 }
 
@@ -6942,7 +7090,15 @@ class TuningStyleCastShadow {
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
         rio = r.b('rio'),
-        hongkong = r.b('hongkong');
+        hongkong = r.b('hongkong'),
+        havana = r.b('havana'),
+        paris = r.b('paris'),
+        london = r.b('london'),
+        berlin = r.b('berlin'),
+        rome = r.b('rome'),
+        tehran = r.b('tehran'),
+        jakarta = r.b('jakarta'),
+        buenosaires = r.b('buenosaires');
 
   bool nyc;
 
@@ -6958,6 +7114,22 @@ class TuningStyleCastShadow {
 
   bool hongkong;
 
+  bool havana;
+
+  bool paris;
+
+  bool london;
+
+  bool berlin;
+
+  bool rome;
+
+  bool tehran;
+
+  bool jakarta;
+
+  bool buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -6966,6 +7138,14 @@ class TuningStyleCastShadow {
         'istanbul': istanbul,
         'rio': rio,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 }
 
@@ -6977,7 +7157,15 @@ class TuningStyleCrosswalks {
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
         rio = r.b('rio'),
-        hongkong = r.b('hongkong');
+        hongkong = r.b('hongkong'),
+        havana = r.b('havana'),
+        paris = r.b('paris'),
+        london = r.b('london'),
+        berlin = r.b('berlin'),
+        rome = r.b('rome'),
+        tehran = r.b('tehran'),
+        jakarta = r.b('jakarta'),
+        buenosaires = r.b('buenosaires');
 
   bool nyc;
 
@@ -6993,6 +7181,22 @@ class TuningStyleCrosswalks {
 
   bool hongkong;
 
+  bool havana;
+
+  bool paris;
+
+  bool london;
+
+  bool berlin;
+
+  bool rome;
+
+  bool tehran;
+
+  bool jakarta;
+
+  bool buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7001,6 +7205,14 @@ class TuningStyleCrosswalks {
         'istanbul': istanbul,
         'rio': rio,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 }
 
@@ -7021,7 +7233,7 @@ class TuningSurface {
   /// debug switch; off = the plain colours of v2
   bool enabled;
 
-  /// hongkong on with its detail maps (M11 art)
+  /// M13–M20 on with their detail maps (art cities8)
   final TuningSurfaceCities cities;
 
   /// colour × (1 − k × (1 − detail))
@@ -7059,7 +7271,7 @@ class TuningSurface {
       };
 }
 
-/// hongkong on with its detail maps (M11 art)
+/// M13–M20 on with their detail maps (art cities8)
 class TuningSurfaceCities {
   TuningSurfaceCities._(_R r)
       : nyc = r.b('nyc'),
@@ -7067,7 +7279,15 @@ class TuningSurfaceCities {
         tokyo = r.b('tokyo'),
         moscow = r.b('moscow'),
         istanbul = r.b('istanbul'),
-        hongkong = r.b('hongkong');
+        hongkong = r.b('hongkong'),
+        havana = r.b('havana'),
+        paris = r.b('paris'),
+        london = r.b('london'),
+        berlin = r.b('berlin'),
+        rome = r.b('rome'),
+        tehran = r.b('tehran'),
+        jakarta = r.b('jakarta'),
+        buenosaires = r.b('buenosaires');
 
   bool nyc;
 
@@ -7081,6 +7301,22 @@ class TuningSurfaceCities {
 
   bool hongkong;
 
+  bool havana;
+
+  bool paris;
+
+  bool london;
+
+  bool berlin;
+
+  bool rome;
+
+  bool tehran;
+
+  bool jakarta;
+
+  bool buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7088,6 +7324,14 @@ class TuningSurfaceCities {
         'moscow': moscow,
         'istanbul': istanbul,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 }
 
@@ -7129,7 +7373,15 @@ class TuningSurfaceRoadTileM {
         tokyo = r.d('tokyo'),
         moscow = r.d('moscow'),
         istanbul = r.d('istanbul'),
-        hongkong = r.d('hongkong');
+        hongkong = r.d('hongkong'),
+        havana = r.d('havana'),
+        paris = r.d('paris'),
+        london = r.d('london'),
+        berlin = r.d('berlin'),
+        rome = r.d('rome'),
+        tehran = r.d('tehran'),
+        jakarta = r.d('jakarta'),
+        buenosaires = r.d('buenosaires');
 
   double nyc;
 
@@ -7143,6 +7395,22 @@ class TuningSurfaceRoadTileM {
 
   double hongkong;
 
+  double havana;
+
+  double paris;
+
+  double london;
+
+  double berlin;
+
+  double rome;
+
+  double tehran;
+
+  double jakarta;
+
+  double buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7150,6 +7418,14 @@ class TuningSurfaceRoadTileM {
         'moscow': moscow,
         'istanbul': istanbul,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 
   /// Value by YAML key, null when the key is unknown.
@@ -7160,10 +7436,18 @@ class TuningSurfaceRoadTileM {
         'moscow' => moscow,
         'istanbul' => istanbul,
         'hongkong' => hongkong,
+        'havana' => havana,
+        'paris' => paris,
+        'london' => london,
+        'berlin' => berlin,
+        'rome' => rome,
+        'tehran' => tehran,
+        'jakarta' => jakarta,
+        'buenosaires' => buenosaires,
         _ => null,
       };
 
-  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong'];
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires'];
 }
 
 class TuningSurfaceSidewalkTileM {
@@ -7173,7 +7457,15 @@ class TuningSurfaceSidewalkTileM {
         tokyo = r.d('tokyo'),
         moscow = r.d('moscow'),
         istanbul = r.d('istanbul'),
-        hongkong = r.d('hongkong');
+        hongkong = r.d('hongkong'),
+        havana = r.d('havana'),
+        paris = r.d('paris'),
+        london = r.d('london'),
+        berlin = r.d('berlin'),
+        rome = r.d('rome'),
+        tehran = r.d('tehran'),
+        jakarta = r.d('jakarta'),
+        buenosaires = r.d('buenosaires');
 
   double nyc;
 
@@ -7187,6 +7479,22 @@ class TuningSurfaceSidewalkTileM {
 
   double hongkong;
 
+  double havana;
+
+  double paris;
+
+  double london;
+
+  double berlin;
+
+  double rome;
+
+  double tehran;
+
+  double jakarta;
+
+  double buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7194,6 +7502,14 @@ class TuningSurfaceSidewalkTileM {
         'moscow': moscow,
         'istanbul': istanbul,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 
   /// Value by YAML key, null when the key is unknown.
@@ -7204,10 +7520,18 @@ class TuningSurfaceSidewalkTileM {
         'moscow' => moscow,
         'istanbul' => istanbul,
         'hongkong' => hongkong,
+        'havana' => havana,
+        'paris' => paris,
+        'london' => london,
+        'berlin' => berlin,
+        'rome' => rome,
+        'tehran' => tehran,
+        'jakarta' => jakarta,
+        'buenosaires' => buenosaires,
         _ => null,
       };
 
-  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong'];
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires'];
 }
 
 class TuningSurfaceRoofTileM {
@@ -7217,7 +7541,15 @@ class TuningSurfaceRoofTileM {
         tokyo = r.d('tokyo'),
         moscow = r.d('moscow'),
         istanbul = r.d('istanbul'),
-        hongkong = r.d('hongkong');
+        hongkong = r.d('hongkong'),
+        havana = r.d('havana'),
+        paris = r.d('paris'),
+        london = r.d('london'),
+        berlin = r.d('berlin'),
+        rome = r.d('rome'),
+        tehran = r.d('tehran'),
+        jakarta = r.d('jakarta'),
+        buenosaires = r.d('buenosaires');
 
   double nyc;
 
@@ -7231,6 +7563,22 @@ class TuningSurfaceRoofTileM {
 
   double hongkong;
 
+  double havana;
+
+  double paris;
+
+  double london;
+
+  double berlin;
+
+  double rome;
+
+  double tehran;
+
+  double jakarta;
+
+  double buenosaires;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7238,6 +7586,14 @@ class TuningSurfaceRoofTileM {
         'moscow': moscow,
         'istanbul': istanbul,
         'hongkong': hongkong,
+        'havana': havana,
+        'paris': paris,
+        'london': london,
+        'berlin': berlin,
+        'rome': rome,
+        'tehran': tehran,
+        'jakarta': jakarta,
+        'buenosaires': buenosaires,
       };
 
   /// Value by YAML key, null when the key is unknown.
@@ -7248,10 +7604,18 @@ class TuningSurfaceRoofTileM {
         'moscow' => moscow,
         'istanbul' => istanbul,
         'hongkong' => hongkong,
+        'havana' => havana,
+        'paris' => paris,
+        'london' => london,
+        'berlin' => berlin,
+        'rome' => rome,
+        'tehran' => tehran,
+        'jakarta' => jakarta,
+        'buenosaires' => buenosaires,
         _ => null,
       };
 
-  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong'];
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires'];
 }
 
 /// Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").
@@ -13570,6 +13934,9 @@ class TuningGamepad {
         navRepeatFirstMs = r.i('nav_repeat_first_ms'),
         navRepeatMs = r.i('nav_repeat_ms'),
         disconnectGraceS = r.d('disconnect_grace_s'),
+        stickYOnPm = r.i('stick_y_on_pm'),
+        stickYOffPm = r.i('stick_y_off_pm'),
+        throttleHintS = r.d('throttle_hint_s'),
         look = TuningGamepadLook._(r.sub('look')),
         cursor = TuningGamepadCursor._(r.sub('cursor')),
         minigame = TuningGamepadMinigame._(r.sub('minigame')),
@@ -13584,7 +13951,7 @@ class TuningGamepad {
   /// L2 / R2 below this = 0
   int triggerDeadPm;
 
-  /// a button (R2 for boost) counts as pressed above this
+  /// a button counts as pressed above this (triggers are analog)
   int boostOnPm;
 
   /// ... and released below this (hysteresis)
@@ -13599,6 +13966,15 @@ class TuningGamepad {
 
   /// short Bluetooth drop-outs are ignored
   double disconnectGraceS;
+
+  /// left stick up / down while driving (boost / handbrake) above this (v2)
+  int stickYOnPm;
+
+  /// ... and released below this (hysteresis)
+  int stickYOffPm;
+
+  /// standing still without throttle this long shows throttleHintPad
+  double throttleHintS;
 
   final TuningGamepadLook look;
 
@@ -13620,6 +13996,9 @@ class TuningGamepad {
         'nav_repeat_first_ms': navRepeatFirstMs,
         'nav_repeat_ms': navRepeatMs,
         'disconnect_grace_s': disconnectGraceS,
+        'stick_y_on_pm': stickYOnPm,
+        'stick_y_off_pm': stickYOffPm,
+        'throttle_hint_s': throttleHintS,
         'look': look.toJson(),
         'cursor': cursor.toJson(),
         'minigame': minigame.toJson(),
@@ -13736,10 +14115,15 @@ class TuningGamepadMinigame {
 class TuningGamepadMap {
   TuningGamepadMap._(_R r)
       : drive = TuningGamepadMapDrive._(r.sub('drive')),
+        stick = TuningGamepadMapStick._(r.sub('stick')),
         overlay = TuningGamepadMapOverlay._(r.sub('overlay')),
         minigame = TuningGamepadMapMinigame._(r.sub('minigame'));
 
+  /// v2 (plan 09 ch. 3, confirmed 2026-12-10): one action per button, throttle on R2.
   final TuningGamepadMapDrive drive;
+
+  /// left stick Y while driving
+  final TuningGamepadMapStick stick;
 
   final TuningGamepadMapOverlay overlay;
 
@@ -13747,11 +14131,13 @@ class TuningGamepadMap {
 
   Map<String, Object> toJson() => {
         'drive': drive.toJson(),
+        'stick': stick.toJson(),
         'overlay': overlay.toJson(),
         'minigame': minigame.toJson(),
       };
 }
 
+/// v2 (plan 09 ch. 3, confirmed 2026-12-10): one action per button, throttle on R2.
 class TuningGamepadMapDrive {
   TuningGamepadMapDrive._(_R r)
       : a = r.s('a'),
@@ -13820,6 +14206,22 @@ class TuningGamepadMapDrive {
         'down': down,
         'left': left,
         'right': right,
+      };
+}
+
+/// left stick Y while driving
+class TuningGamepadMapStick {
+  TuningGamepadMapStick._(_R r)
+      : up = r.s('up'),
+        down = r.s('down');
+
+  String up;
+
+  String down;
+
+  Map<String, Object> toJson() => {
+        'up': up,
+        'down': down,
       };
 }
 

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules shelters from monsoon rain in the bar by the Kali Besar canal in Kota Tua, drying his guitar case with a napkin while the canal rises outside. Nobody drives after drinking.
+id: jules_bar_jkt1
+character: jules
+context: bar
+city: jakarta
+beats:
+  - npc:
+      en: "Look at this case. Soaked. Two minutes from Fatahillah Square to here and the sky emptied a whole river on me."
+      cs: "Podívej na to pouzdro. Promáčené. Dvě minuty z náměstí Fatahillah sem a nebe na mě vylilo celou řeku."
+    replies:
+      flirt:
+        en: "The rain has good taste. It followed the musician."
+        cs: "Déšť má vkus. Šel za muzikantem."
+      joke:
+        en: "Now your guitar knows how the canal feels."
+        cs: "Teď tvoje kytara ví, jak se cítí ten kanál."
+      dry:
+        en: "Is the guitar okay?"
+        cs: "Je kytara v pořádku?"
+    reactions:
+      flirt:
+        en: "Then the rain owes me a tip. I'll collect it in sunshine."
+        cs: "Pak mi déšť dluží spropitné. Vyberu si ho ve slunci."
+      joke:
+        en: "Full and slightly green. Yes. We bonded."
+        cs: "Plná a trochu zelená. Jo. Sblížily jsme se."
+      dry:
+        en: "Dry inside. The case suffered so she didn't have to. Hero case."
+        cs: "Uvnitř suchá. Pouzdro trpělo, aby ona nemusela. Hrdinské pouzdro."
+  - npc:
+      en: "The canal is rising. Kali Besar. In the old days, Dutch ships came up here. Now it's ducks and plastic bottles and me watching."
+      cs: "Kanál stoupá. Kali Besar. Kdysi sem připlouvaly holandské lodě. Teď kachny, plastové lahve a já, jak koukám."
+    replies:
+      flirt:
+        en: "Watching the rain with you beats any ship."
+        cs: "Koukat s tebou na déšť je lepší než jakákoli loď."
+      joke:
+        en: "If it rises more, I'll paddle home on the case."
+        cs: "Jestli to ještě stoupne, popádluju domů na pouzdře."
+      dry:
+        en: "Does it flood often?"
+        cs: "Zaplavuje to často?"
+    reactions:
+      flirt:
+        en: "That's a good line. I might write a song around it."
+        cs: "To je dobrá věta. Možná kolem ní napíšu písničku."
+      joke:
+        en: "It floats better than my career. Good plan."
+        cs: "Plave líp než moje kariéra. Dobrý plán."
+      dry:
+        en: "Every rainy season, a little. The old town is used to wet feet."
+        cs: "Každé období dešťů trochu. Staré město je zvyklé na mokré nohy."
+  - npc:
+      en: "I'm having a ginger drink. Wedang jahe, hot. In thirty degrees. My grandmother says ginger keeps your voice alive."
+      cs: "Dávám si zázvorový nápoj. Wedang jahe, horký. Ve třiceti stupních. Babička říká, že zázvor udržuje hlas naživu."
+    replies:
+      flirt:
+        en: "Your voice seems very alive to me."
+        cs: "Tvůj hlas mi přijde hodně živý."
+      joke:
+        en: "Hot drink in a hot city. Brave."
+        cs: "Horký nápoj v horkém městě. Odvážné."
+      dry:
+        en: "I'll have one too."
+        cs: "Dám si taky."
+    reactions:
+      flirt:
+        en: "Thank the ginger. And maybe a little the company."
+        cs: "Poděkuj zázvoru. A možná trochu i společnosti."
+      joke:
+        en: "The heat cancels out. Grandmother's physics."
+        cs: "To horko se vyruší. Babiččina fyzika."
+      dry:
+        en: "Good. Hot ginger, cold rain. The perfect balance."
+        cs: "Dobře. Horký zázvor, studený déšť. Dokonalá rovnováha."
+  - npc:
+      en: "The bar has an old piano in the corner. Slightly out of tune from the humidity. Everything here is slightly out of tune. It's charming."
+      cs: "V rohu baru je staré piano. Z vlhka trochu rozladěné. Všechno je tady trochu rozladěné. Má to kouzlo."
+    replies:
+      flirt:
+        en: "Play something for me. Out of tune is fine."
+        cs: "Zahraj mi něco. Rozladěné nevadí."
+      joke:
+        en: "Including me after this rain."
+        cs: "Včetně mě po tomhle dešti."
+      dry:
+        en: "Can you play piano too?"
+        cs: "Hraješ i na piano?"
+    reactions:
+      flirt:
+        en: "One song. In whatever key the humidity chooses."
+        cs: "Jednu písničku. V tónině, kterou vybere vlhkost."
+      joke:
+        en: "You sound fine. A bit damp, but fine."
+        cs: "Zníš dobře. Trochu vlhce, ale dobře."
+      dry:
+        en: "Badly. Which is the right level for this piano."
+        cs: "Špatně. Což je pro tohle piano přesně ta správná úroveň."
+  - npc:
+      en: "The rain's stopping. I'll walk to the station, no driving after a drink, even ginger. Thanks for the company. And the napkins."
+      cs: "Déšť ustává. Půjdu pěšky na nádraží, po pití se neřídí, ani po zázvoru. Díky za společnost. A za ubrousky."
+    replies:
+      flirt:
+        en: "Come back next rain. I'll be here."
+        cs: "Přijď zas při příštím dešti. Budu tu."
+      joke:
+        en: "Keep the napkins. Your case will need them."
+        cs: "Ubrousky si nech. Pouzdro je bude potřebovat."
+      dry:
+        en: "Good night. Take care of the guitar."
+        cs: "Dobrou noc. Opatruj kytaru."
+    reactions:
+      flirt:
+        en: "In Jakarta that's tomorrow. Deal."
+        cs: "V Jakartě je to zítra. Platí."
+      joke:
+        en: "It's already asking for more. Good night."
+        cs: "Už si o další říká. Dobrou noc."
+      dry:
+        en: "Always. She's the only one who never complains. Good night."
+        cs: "Vždycky. Je jediná, kdo si nikdy nestěžuje. Dobrou noc."

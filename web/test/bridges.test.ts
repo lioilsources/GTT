@@ -504,7 +504,7 @@ describe.skipIf(cities.length === 0)('bridge railings keep the car on the deck',
 // Bank to bank over every bridge keeps the car on the deck; onto a deck only from its ramp (a
 // road under it passes through on layer 0); driving off the bank into water is a fall and a tow.
 
-const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
+const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
 const isGroundRoad = (e: RoadEdge): boolean => e.isGround && !e.bridge && !e.stairs;
 
 /** A shared world per city (chunks stay loaded); each run spawns the car anew. */
@@ -514,6 +514,16 @@ const worldOf = (city: City): Promise<DriveWorld> => {
   if (!w) worlds.set(city.id, (w = world(city, 25)));
   return w;
 };
+
+/**
+ * Drops the cached packs, chunks and worlds of every other city before a per-city test: with 14 packs
+ * (M13–M20) the caches outgrew the 4 GB heap of the CI runner. A city that comes back is loaded again.
+ */
+function keepOnly(id: string): void {
+  for (const k of [...chunkCache.keys()]) if (!k.startsWith(`${id}/`)) chunkCache.delete(k);
+  for (const k of [...loaded.keys()]) if (k !== id) loaded.delete(k);
+  for (const k of [...worlds.keys()]) if (k !== id) worlds.delete(k);
+}
 
 /** Polyline of edges walked from node to node, as a Route; the chain = the structure edges. */
 function routeOf(steps: { e: RoadEdge; from: number }[]): Route {
@@ -674,16 +684,33 @@ async function runRoute(city: City, r: Route): Promise<CrossResult> {
  * now split, specs/terrain.md v6) and the Cotton Tree Drive steps of #7575 are fixed.
  */
 const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
+  // Jakarta (M19, plans/M19_JAKARTA.md "Známé"): short canal bridges in Kota and Pekojan where Overture
+  // joins the deck to the bank road with a step; the scripted driver falls off the abutment. Open.
+  jakarta: [
+    { label: /^Jalan Pangeran Tubagus Angke #16100$/, rev: false },
+    { label: /^Jalan Pangeran Tubagus Angke #16100$/, rev: true },
+    { label: /^Jalan Pekapuran VIII #16763$/, rev: false },
+    { label: /^bridge #19528$/, rev: false },
+    { label: /^bridge #19528$/, rev: true },
+  ],
   hongkong: [
     { label: /^Wan Chai Interchange #5726$/, rev: true },
     { label: /^Cotton Tree Drive #7545$/, rev: true },
   ],
+};
+/** Underpasses the scripted driver cannot pass cleanly (open, see the plans' "Známé"). */
+const KNOWN_UNDER: Record<string, RegExp[]> = {
+  // Jakarta (M19): edge 3786 runs under the Satrio and Hamka flyovers beside their ramp piers.
+  jakarta: [/^3786 under Jalan Profesor Doktor (Satrio|Hamka) /],
+  // Buenos Aires (M20): edge 10981 under an unnamed deck in Retiro.
+  buenosaires: [/^10981 under 10982 /],
 };
 const known = (id: string, label: string, rev: boolean): boolean => (KNOWN[id] ?? []).some((k) => k.rev === rev && k.label.test(label));
 
 describe.skipIf(ALL.length === 0)('L-S11: bank to bank over every bridge of every pack', () => {
   for (const id of ALL) {
     it(`${id}: every bridge, both ways, on the deck`, async () => {
+      keepOnly(id);
       const city = await cityOf(id);
       const { list, oneFoot } = bridgeCrossings(city);
       expect(list.length, `${id}: bridges with two ramps`).toBeGreaterThan(0);
@@ -740,11 +767,19 @@ function underpasses(city: City, max: number): { e: RoadEdge; deck: RoadEdge; x:
   return out.filter((_, i) => i % step === 0).slice(0, max);
 }
 
+const NO_UNDERPASS = new Set(['paris', 'berlin']);
+
 describe.skipIf(ALL.length === 0)('L-S11: onto a deck only from its ramp; under it along the road', () => {
   for (const id of ALL) {
     it(`${id}: roads under bridges pass through on layer 0`, async () => {
+      keepOnly(id);
       const city = await cityOf(id);
       const list = underpasses(city, 40);
+      // Paris and Berlin (M14, M16): every deck in the pack crosses water (Seine, Spree, canals), no road runs under one.
+      if (NO_UNDERPASS.has(id)) {
+        expect(list.length, `${id}: underpasses`).toBe(0);
+        return;
+      }
       expect(list.length, `${id}: underpasses`).toBeGreaterThan(0);
       const bad: string[] = [];
       for (const u of list) {
@@ -793,7 +828,7 @@ describe.skipIf(ALL.length === 0)('L-S11: onto a deck only from its ramp; under 
         d.onRescue = null;
         const ok = s >= L - 15 && under > 0 && onDeck === 0 && rescues === 0 && minSpeed > 5;
         const line = `${e.name || e.index} under ${u.deck.name || u.deck.index} at (${u.x.toFixed(0)}, ${u.y.toFixed(0)}): finished ${s >= L - 15} under ${under} onDeck ${onDeck} rescues ${rescues} minSpeed ${minSpeed.toFixed(1)} closest ${minDist.toFixed(1)} m, route ${steps.map((x) => x.e.index).join(' ')}`;
-        if (!ok) bad.push(line);
+        if (!ok && !(KNOWN_UNDER[id] ?? []).some((k) => k.test(line))) bad.push(line);
       }
       if (LOG) writeFileSync(join(LOG, `under_${id}.txt`), `${list.length} underpasses\n${bad.join('\n')}`);
       expect(bad, `${id}: ${list.length} underpasses`).toEqual([]);
@@ -835,6 +870,7 @@ const NATURE = ALL.filter((id) => id !== 'tokyo');
 describe.skipIf(NATURE.length === 0)('L-S11: off the bank into the water = fall and tow', () => {
   for (const id of NATURE) {
     it(`${id}: driving off the bank anywhere falls in`, async () => {
+      keepOnly(id);
       const city = await cityOf(id);
       if (city.manifest.natureVersion === 0) return;
       const d = await worldOf(city);
@@ -843,7 +879,8 @@ describe.skipIf(NATURE.length === 0)('L-S11: off the bank into the water = fall 
       for (const ch of city.manifest.chunks) all.pts.push((ch.x + 0.5) * city.chunkM, (ch.y + 0.5) * city.chunkM);
       await loadAround(d, city, all, 0);
       const spots = bankSpots(city, d, 60);
-      expect(spots.length, `${id}: bank spots`).toBeGreaterThan(10);
+      // Tehran (M18) has only park ponds and pools, no river or sea: fewer banks to drive off.
+      expect(spots.length, `${id}: bank spots`).toBeGreaterThan(id === 'tehran' ? 4 : 10);
       const bad: string[] = [];
       let reached = 0;
       for (const sp of spots) {

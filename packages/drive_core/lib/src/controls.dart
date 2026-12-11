@@ -6,8 +6,13 @@ import 'package:world_engine/core.dart';
 class ControlInput {
   double steer = 0;
 
-  /// 0..1; without it the car accelerates by itself up to cruise speed.
+  /// 0..1; without it the car accelerates by itself up to cruise speed. With [pedal] it is the
+  /// controller trigger (specs/drive.md v8).
   double throttle = 0;
+
+  /// Throttle from a game controller (specs/drive.md v8 "Plyn z ovladače"): no automatic cruise,
+  /// wanted speed = cruise × throttle, the car coasts without throttle.
+  bool pedal = false;
 
   /// 0..1; held while slow or stopped it reverses.
   double brake = 0;
@@ -22,6 +27,7 @@ class ControlInput {
 
   void reset() {
     coast = false;
+    pedal = false;
     steer = 0;
     throttle = 0;
     brake = 0;
@@ -29,6 +35,10 @@ class ControlInput {
     boost = false;
   }
 }
+
+/// Full throttle (specs/drive.md v6, v8): boost, the throttle key, or the trigger at `drive.pedal.full`.
+bool fullThrottle(ControlInput input, TuningDrive t) =>
+    input.boost || (input.pedal ? input.throttle >= t.pedal.full : input.throttle > 0);
 
 /// A screen point in logical pixels.
 typedef ScreenPt = ({double x, double y});

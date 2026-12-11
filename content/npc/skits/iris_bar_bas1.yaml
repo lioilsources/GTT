@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris on a bench at the edge of a milonga dance bar in San Telmo late at night, watching tango couples, with soda water from a siphon. Nobody drives after drinking.
+id: iris_bar_bas1
+character: iris
+context: bar
+city: buenosaires
+beats:
+  - npc:
+      en: "I come here every Wednesday. I don't dance. I watch. And I read between songs, which the dancers find deeply strange."
+      cs: "Chodím sem každou středu. Netančím. Dívám se. A mezi písničkami čtu, což tanečníci považují za hodně zvláštní."
+    replies:
+      flirt:
+        en: "I'd dance with you. Badly."
+        cs: "Zatančím si s tebou. Špatně."
+      joke:
+        en: "Reading at a milonga. Very rebellious."
+        cs: "Číst na milonze. Velká rebelie."
+      dry:
+        en: "Watching is fine too."
+        cs: "Dívat se je taky v pořádku."
+    reactions:
+      flirt:
+        en: "Badly is honest. I'd almost say yes to honest."
+        cs: "Špatně je upřímné. Upřímnosti bych skoro řekla ano."
+      joke:
+        en: "The only rebellion with good lighting."
+        cs: "Jediná rebelie s dobrým osvětlením."
+      dry:
+        en: "Thank you. Someone has to be the audience."
+        cs: "Děkuju. Někdo musí být publikum."
+  - npc:
+      en: "Look at that couple. Over seventy, both of them. They barely move. And they're the best in the room."
+      cs: "Podívej na ten pár. Oba přes sedmdesát. Skoro se nehýbou. A jsou v sále nejlepší."
+    replies:
+      flirt:
+        en: "We could be them one day."
+        cs: "Jednou bychom mohli být jako oni."
+      joke:
+        en: "Less movement, more points. I like it."
+        cs: "Méně pohybu, víc bodů. To se mi líbí."
+      dry:
+        en: "They look completely calm."
+        cs: "Vypadají úplně klidně."
+    reactions:
+      flirt:
+        en: "One day. Fifty years of practice first. Start Wednesday."
+        cs: "Jednou. Nejdřív padesát let tréninku. Začni ve středu."
+      joke:
+        en: "That's not how it works. But it's how it looks."
+        cs: "Tak to nefunguje. Ale tak to vypadá."
+      dry:
+        en: "Calm. Every step is a sentence. They don't waste words."
+        cs: "Klidně. Každý krok je věta. Neplýtvají slovy."
+  - npc:
+      en: "The soda comes from a blue glass siphon. Proper old style. It makes a sound like a small applause when you press it."
+      cs: "Soda teče z modrého skleněného sifonu. Pořádně postaru. Když ho zmáčkneš, zní to jako malý potlesk."
+    replies:
+      flirt:
+        en: "Pour me some. I'm driving."
+        cs: "Nalij mi taky. Řídím."
+      joke:
+        en: "Applause for every glass. Good for the ego."
+        cs: "Potlesk za každou sklenici. Dobré pro ego."
+      dry:
+        en: "A siphon. I haven't seen one for years."
+        cs: "Sifon. Ten už roky nevídám."
+    reactions:
+      flirt:
+        en: "Here. Soda for the driver. Applause included."
+        cs: "Tady. Soda pro řidiče. Potlesk v ceně."
+      joke:
+        en: "Mine needs it. I'm on chapter three and nobody has asked me to dance."
+        cs: "To moje to potřebuje. Jsem ve třetí kapitole a nikdo mě nevyzval."
+      dry:
+        en: "The antique stalls on Defensa sell them. I own two. Both empty."
+        cs: "Prodávají je ve starožitnostech na Defense. Mám dva. Oba prázdné."
+  - npc:
+      en: "My book is about a woman who waits forty years at the same café. I'm worried. I've been sitting on this bench for three."
+      cs: "Moje kniha je o ženě, která čtyřicet let čeká ve stejné kavárně. Mám obavy. Na téhle lavici sedím tři roky."
+    replies:
+      flirt:
+        en: "Then I came just in time."
+        cs: "Tak to přicházím právě včas."
+      joke:
+        en: "Three years is the prologue."
+        cs: "Tři roky jsou prolog."
+      dry:
+        en: "Does she get what she waits for?"
+        cs: "Dočká se toho, na co čeká?"
+    reactions:
+      flirt:
+        en: "Just in time for chapter four. Maybe."
+        cs: "Právě včas na čtvrtou kapitolu. Možná."
+      joke:
+        en: "Then I still have thirty-seven years of plot. Good to know."
+        cs: "Tak mám ještě třicet sedm let děje. Dobré vědět."
+      dry:
+        en: "I don't know yet. That's why I keep coming."
+        cs: "Ještě nevím. Proto sem pořád chodím."
+  - npc:
+      en: "It's two. The milonga will go on till dawn. I won't. Walk me to the corner? The cobbles here eat ankles."
+      cs: "Jsou dvě. Milonga pojede do svítání. Já ne. Doprovodíš mě na roh? Zdejší dlažba požírá kotníky."
+    replies:
+      flirt:
+        en: "Take my arm. Like tango."
+        cs: "Vezmi mě za ruku. Jako v tangu."
+      joke:
+        en: "I'll protect your ankles heroically."
+        cs: "Tvoje kotníky hrdinně ochráním."
+      dry:
+        en: "Sure. Watch your step."
+        cs: "Jasně. Dávej pozor, kam šlapeš."
+    reactions:
+      flirt:
+        en: "Your arm. Just to the corner. That's my whole tango."
+        cs: "Za ruku. Jen na roh. To je celé moje tango."
+      joke:
+        en: "Heroically and slowly, please. Night."
+        cs: "Hrdinně a pomalu, prosím. Dobrou."
+      dry:
+        en: "Thank you. Next Wednesday, chapter five."
+        cs: "Děkuju. Příští středu pátá kapitola."

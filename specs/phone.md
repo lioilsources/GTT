@@ -1,6 +1,6 @@
 # Herní telefon, mapa a navigace
 
-**version: 9** · P2 · plán: METROPOLE_PLAN 8, M1 body 1 a 7 · navazuje na `specs/feed.md`, `specs/route.md`
+**version: 10** · P2 · plán: METROPOLE_PLAN 8, M1 body 1 a 7 · navazuje na `specs/feed.md`, `specs/route.md`
 
 ## Účel
 
@@ -27,16 +27,26 @@ lomená čára trasy, postup po ní, formát vzdálenosti, šipka na okraji) maj
 - Karta přes celou obrazovku telefonu: portrét hostitele (busta z `specs/art.md`, bez grafiky zástupná
   silueta s jemným pohybem), zvací věta `feedHost1..6`, štítky: typ hry (`engine_<id>`), místo a čtvrť,
   vzdálenost a čas jízdy, odměna, obtížnost; u místní hry štítek `feedLocal`.
+- **Rozvržení karty (v10):** úzká karta (šířka plochy `W` < výška `H`) má portrét nahoře a pod ním
+  text; portrét nikdy nemá míň než `phone.feed_host_min_pct` % výšky karty – když se text nevejde,
+  zmenší se celý (poměr stran drží), neschová se portrét. Široká karta (`W ≥ H`, telefon na šířku
+  vedle hry, `specs/gamepad.md`) má portrét vlevo přes celou výšku karty v pruhu
+  `phone.feed_wide_host_pct` % šířky a text se štítky a „Jedu“ vpravo (svisle na střed, při nedostatku
+  místa zmenšený). Busta se kreslí v obou rozvrženích (dřív na šířku zabral text celou výšku a
+  portrét dostal 0 px).
 - Akce jdou přes pravidla `specs/feed.md`; UI jen kreslí stav a gesta překládá na akce:
   tah nahoru = `next`, tah dolů = `prev` (v5), tah vpravo nebo tlačítko „Jedu“ = `accept`,
   tah vlevo = `less`, dvojité klepnutí (do `phone.double_tap_ms`) = `like`.
 
 ### Gesta karty (v5, jako TikTok)
 
-Karty tvoří svislý pás stránek výšky `H` (výška plochy feedu): předchozí karta (`at − 1`) leží
-přímo nad aktuální, další (`at + 1`) přímo pod ní; za poslední kartou je jako další stránka
-obrazovka `feedDone`. Vykreslené jsou jen tyto tři sousední stránky (ostatní ne); tah mění jen
-transformace (posun, natočení, průhlednost), bez nového rozvržení, aby běžel v 60 fps.
+Karty tvoří svislý pás stránek výšky `H` (výška plochy feedu) s roztečí `P = H + phone.feed_gap_px`
+(mezera v barvě obrazovky telefonu odděluje karty): předchozí karta (v10 kruhově
+`(at − 1 + n) mod n`, `specs/feed.md` v3) leží nad aktuální, další (`(at + 1) mod n`) pod ní; v balíčku
+o dvou kartách je nad i pod stejná karta, v balíčku o jedné kartě sousedé nejsou. `feedDone` je jen
+samostatná obrazovka po `over`, ne stránka pásu (v10: listováním se na ni nedostane). Vykreslené jsou
+jen tyto tři sousední stránky (ostatní ne); tah mění jen transformace (posun, natočení, měřítko,
+průhlednost), bez nového rozvržení, aby běžel v 60 fps.
 
 - **Zámek osy**: dokud se prst od místa dotyku nepohne o `phone.feed_axis_lock_px` (v kterékoli
   ose), nic se nehýbe. Pak se osa zamkne podle větší složky (`|dy| ≥ |dx|` → svislá, jinak
@@ -44,11 +54,15 @@ transformace (posun, natočení, průhlednost), bez nového rozvržení, aby bě
 - **Rychlost** puštění = posun prstu v zamčené ose za posledních `phone.feed_velocity_ms` tahu
   (nejstarší bod v tom okně až poslední), v px/s.
 - **Svislý tah**: pás sleduje prst 1:1 (posun = `dy`), takže uprostřed tahu je vidět kus
-  aktuální i sousední karty. Není-li stránka ve směru tahu (dolů na první kartě; dolů i nahoru
-  na `feedDone`, protože po `over` žádná akce není), posun je `dy × phone.feed_rubber` (guma).
+  aktuální i sousední karty. Není-li stránka ve směru tahu (balíček o jedné kartě; `feedDone`,
+  protože po `over` žádná akce není), posun je `dy × phone.feed_rubber` (guma).
+- **Odcházející karta (v10)**: s postupem `q = min(1, |posun| ÷ P)` se aktuální karta zmenšuje
+  ke středu na `1 − q × (100 − phone.feed_scale_pct) ÷ 100` a tmavne překryvem barvy
+  `color.phone.feedDim` s průhledností `q` (barva už nese nejvyšší ztmavení). Přicházející karta
+  je v plné velikosti a jasu; po dojezdu je nová aktuální karta beze změny měřítka (bez skoku).
 - **Puštění svisle**: když sousední stránka ve směru tahu existuje a buď
   `|dy| > H × phone.feed_commit_pct ÷ 100`, nebo rychlost ve směru tahu `> phone.feed_flick_px_s`,
-  pás dojede o celou stránku (`−H` = `next`, `+H` = `prev`) a teprve pak se akce pošle pravidlům
+  pás dojede o celou stránku (`−P` = `next`, `+P` = `prev`) a teprve pak se akce pošle pravidlům
   a pás se bez skoku přecentruje na novou aktuální kartu. Jinak (i u gumy) se vrátí na 0.
   Dojezd i návrat trvají `phone.feed_snap_ms` s křivkou ease-out (kubická, bez překmitu);
   rychlé puštění dojíždí ze současné polohy, ne od nuly.
@@ -62,7 +76,8 @@ transformace (posun, natočení, průhlednost), bez nového rozvržení, aby bě
   (srdíčko zůstává na kartě i po návratu přes `prev`). Tlačítko „Jedu“ gesta nezačíná.
 - Během dojezdu se nový tah nezačne (dotyk se ignoruje), dvě akce se tak nikdy nesejdou.
 
-- Po balíčku obrazovka `feedDone` (viz `specs/feed.md` „Po balíčku“).
+- Po `over` (všechny karty přijaté nebo odmítnuté) obrazovka `feedDone` (viz `specs/feed.md` v3
+  „Po balíčku“); počítadlo `feedCount` ukazuje `at + 1` z aktuální délky balíčku.
 - **Karta Spolu (v6):** se zapnutým Spolu a viditelným peerem do `coop.feed_people_m` je nad
   balíčkem pruh `coopDistance` (štítek `coopFeedLabel`) s tlačítkem `coopGo` (tichá navigace k němu,
   telefon se zavře). Gesta balíčku a pravidla `specs/feed.md` se nemění.
@@ -143,6 +158,9 @@ parkovacího bodu je před autem), čára vede rovnou po hraně.
 - Na šířku (F s ovladačem) smí telefon zabrat celou výšku obrazovky (místo `phone.height_pct`).
 
 ## Verze
+- 10 – dogfood 0.2.0: kruhový pás feedu (`specs/feed.md` v3, `feedDone` jen po `over`), mezera mezi
+  kartami a zmenšení se ztmavením odcházející karty, rozvržení karty na šířku s portrétem vlevo a
+  nejmenší výška portrétu na výšku.
 - 9 – oddíl Ovladač v Nastavení, Mapa z ovladače, telefon na šířku (`specs/gamepad.md`).
 
 - 8 – aplikace Rádio před Nastavením (`specs/radio.md`).

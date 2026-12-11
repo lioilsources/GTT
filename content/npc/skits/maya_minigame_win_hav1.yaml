@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player just beat Maya at the shooting booth on the Malecón, with the sunset behind them and her phone still recording.
+id: maya_minigame_win_hav1
+character: maya
+context: minigame_win
+city: havana
+beats:
+  - npc:
+      en: "No way. Nine out of ten? I was filming the whole time. My followers just watched me lose live. Thanks a lot."
+      cs: "To snad ne. Devět z deseti? Celou dobu jsem natáčela. Moji sledující se právě živě dívali, jak prohrávám. Díky moc."
+    replies:
+      flirt:
+        en: "Then they also saw the best part. You."
+        cs: "Pak taky viděli to nejlepší. Tebe."
+      joke:
+        en: "Call it a collab. You're welcome."
+        cs: "Říkej tomu spolupráce. Není zač."
+      dry:
+        en: "You were close. Eight is good."
+        cs: "Bylas blízko. Osm je dobré."
+    reactions:
+      flirt:
+        en: "Smooth. I'm cutting that out. Or keeping it. Undecided."
+        cs: "Hladce řečeno. Vystřihnu to. Nebo nechám. Nevím."
+      joke:
+        en: "A collab where I lose? That's not how collabs work."
+        cs: "Spolupráce, kde prohrávám já? Tak spolupráce nefungují."
+      dry:
+        en: "Eight is good. Nine is better. I can count."
+        cs: "Osm je dobré. Devět je lepší. Počítat umím."
+  - npc:
+      en: "The chat says 'rematch' forty times. And one person asks who you are. That one I'm ignoring."
+      cs: "V chatu je čtyřicetkrát „odveta“. A jeden člověk se ptá, kdo jsi. Toho ignoruju."
+    replies:
+      flirt:
+        en: "Tell them I'm your lucky charm."
+        cs: "Řekni jim, že jsem tvůj talisman."
+      joke:
+        en: "Tell them I'm a professional. Of plastic ducks."
+        cs: "Řekni jim, že jsem profesionál. Na plastové kachničky."
+      dry:
+        en: "Rematch, then. If you want."
+        cs: "Tak odveta. Jestli chceš."
+    reactions:
+      flirt:
+        en: "A lucky charm that makes me lose. Defective."
+        cs: "Talisman, se kterým prohrávám. Vadný kus."
+      joke:
+        en: "Duck professional. That's actually a great bio."
+        cs: "Profesionál na kachničky. To je vlastně skvělé bio."
+      dry:
+        en: "Of course I want. But first, the sunset shot."
+        cs: "Jasně, že chci. Ale nejdřív záběr západu slunce."
+  - npc:
+      en: "Look behind you. The sun is sitting right on the sea wall. Orange on the water, pastel houses glowing. Don't move."
+      cs: "Podívej se za sebe. Slunce sedí přímo na zídce Malecónu. Oranžová na vodě, pastelové domy září. Nehýbej se."
+    replies:
+      flirt:
+        en: "Am I in the shot?"
+        cs: "Jsem v záběru?"
+      joke:
+        en: "I'll do my best statue impression."
+        cs: "Předvedu svou nejlepší sochu."
+      dry:
+        en: "Okay. Take your time."
+        cs: "Dobře. V klidu."
+    reactions:
+      flirt:
+        en: "Half of you. The good half."
+        cs: "Půlka. Ta lepší půlka."
+      joke:
+        en: "Statues don't blink. You blink. Stop it."
+        cs: "Sochy nemrkají. Ty mrkáš. Přestaň."
+      dry:
+        en: "Got it. Golden hour waits for nobody."
+        cs: "Mám to. Zlatá hodinka na nikoho nečeká."
+  - npc:
+      en: "The booth guy says I win a plastic flamingo if I get seven. Seven is my number. Rematch for the flamingo?"
+      cs: "Chlápek od střelnice říká, že při sedmi vyhraju plastového plameňáka. Sedmička je moje číslo. Odveta o plameňáka?"
+    replies:
+      flirt:
+        en: "I'll miss on purpose if you smile like that."
+        cs: "Když se takhle usmíváš, budu schválně minout."
+      joke:
+        en: "The flamingo is mine. I've already named him."
+        cs: "Plameňák je můj. Už jsem ho pojmenoval."
+      dry:
+        en: "Sure. Your turn first."
+        cs: "Jasně. Ty začínáš."
+    reactions:
+      flirt:
+        en: "Don't you dare. I win fair or not at all."
+        cs: "To se opovaž. Vyhraju poctivě, nebo vůbec."
+      joke:
+        en: "You named my flamingo? That's theft. Content theft."
+        cs: "Ty jsi pojmenoval mého plameňáka? To je krádež. Krádež obsahu."
+      dry:
+        en: "Seven. Watch. And film it, please."
+        cs: "Sedm. Dívej se. A natoč to, prosím."
+  - npc:
+      en: "Seven! Flamingo secured! Okay, I have to post this before the light goes. You were good. Annoyingly good. Bye!"
+      cs: "Sedm! Plameňák zajištěn! Dobře, musím to dát ven, než zmizí světlo. Byl jsi dobrý. Otravně dobrý. Ahoj!"
+    replies:
+      flirt:
+        en: "Tag me. I want to be famous."
+        cs: "Označ mě. Chci být slavný."
+      joke:
+        en: "Say hi to the flamingo from me."
+        cs: "Pozdravuj ode mě plameňáka."
+      dry:
+        en: "Congratulations. Enjoy the sunset."
+        cs: "Gratuluju. Užij si západ slunce."
+    reactions:
+      flirt:
+        en: "Maybe. If you behave. Bye!"
+        cs: "Možná. Když budeš hodný. Ahoj!"
+      joke:
+        en: "He says hi back. He's in my bag. Bye!"
+        cs: "Pozdravuje zpátky. Je v mé tašce. Ahoj!"
+      dry:
+        en: "Thanks! Same to you. Bye!"
+        cs: "Díky! Ty taky. Ahoj!"

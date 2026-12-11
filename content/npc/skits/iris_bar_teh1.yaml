@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris in a corner seat of the Pomegranate Juice Bar on Valiasr Street on a hot evening, a book open next to a tall glass of pomegranate juice.
+id: iris_bar_teh1
+character: iris
+context: bar
+city: tehran
+beats:
+  - npc:
+      en: "Oh, hi. Sit, if you like. Careful with the table, it's sticky. Pomegranate gets everywhere. On the book, too. Page ninety is pink now."
+      cs: "Ahoj. Sedni si, jestli chceš. Opatrně se stolem, lepí. Granátové jablko je všude. I na knize. Strana devadesát je teď růžová."
+    replies:
+      flirt:
+        en: "Pink suits the book. And you."
+        cs: "Růžová té knize sluší. A tobě taky."
+      joke:
+        en: "A book with juice stains. That's a well-loved book."
+        cs: "Kniha s fleky od džusu. To je milovaná kniha."
+      dry:
+        en: "What are you reading?"
+        cs: "Co čteš?"
+    reactions:
+      flirt:
+        en: "The book is pinker than me. For now."
+        cs: "Kniha je růžovější než já. Zatím."
+      joke:
+        en: "Exactly. Clean books are unread books."
+        cs: "Přesně. Čisté knihy jsou nepřečtené knihy."
+      dry:
+        en: "Poems. Old ones. Every line takes ten minutes to understand."
+        cs: "Básně. Staré. Každý verš trvá deset minut pochopit."
+  - npc:
+      en: "Here you order pomegranate or carrot juice with a scoop of ice cream in it. My friends say carrot with ice cream is for children. It's not. It's for me."
+      cs: "Tady si objednáš granátové jablko, nebo mrkvový džus s kopečkem zmrzliny. Kamarádi říkají, že mrkev se zmrzlinou je pro děti. Není. Je pro mě."
+    replies:
+      flirt:
+        en: "I'll order the same as you."
+        cs: "Dám si to samé co ty."
+      joke:
+        en: "Carrot with ice cream. A salad and a dessert in one."
+        cs: "Mrkev se zmrzlinou. Salát a dezert v jednom."
+      dry:
+        en: "I'll try the pomegranate."
+        cs: "Zkusím granátové jablko."
+    reactions:
+      flirt:
+        en: "Then I'll know your taste is good."
+        cs: "Tak budu vědět, že máš dobrý vkus."
+      joke:
+        en: "Efficient. Like a well-edited book."
+        cs: "Efektivní. Jako dobře zredigovaná kniha."
+      dry:
+        en: "Good choice. Sour first, then sweet. Like most good stories."
+        cs: "Dobrá volba. Napřed kyselé, pak sladké. Jako většina dobrých příběhů."
+  - npc:
+      en: "People come here to sit after the heat breaks. Nobody's in a hurry after eight. It's the best hour on Valiasr."
+      cs: "Lidi sem chodí posedět, když vedro poleví. Po osmé nikdo nespěchá. Je to nejlepší hodina na Valiasru."
+    replies:
+      flirt:
+        en: "It just got better."
+        cs: "Právě se zlepšila."
+      joke:
+        en: "After eight even the traffic sits down."
+        cs: "Po osmé si sedne i doprava."
+      dry:
+        en: "It's quieter than I expected."
+        cs: "Je tu klidněji, než by člověk čekal."
+    reactions:
+      flirt:
+        en: "Did it? We'll see. Ask me after the second glass."
+        cs: "Opravdu? Uvidíme. Zeptej se mě po druhé sklence."
+      joke:
+        en: "The traffic never sits down. It just slows down to complain."
+        cs: "Doprava si nesedne nikdy. Jen zpomalí, aby si stěžovala."
+      dry:
+        en: "The plane trees eat the noise. That's my theory."
+        cs: "Platany sní hluk. To je moje teorie."
+  - npc:
+      en: "Do you know the game where you open a book of poems at a random page and it answers your question? Want to try?"
+      cs: "Znáš tu hru, kdy otevřeš knihu básní na náhodné stránce a ona ti odpoví na otázku? Chceš to zkusit?"
+    replies:
+      flirt:
+        en: "Ask it if you'll see me again."
+        cs: "Zeptej se jí, jestli mě ještě uvidíš."
+      joke:
+        en: "Ask it if I should order a second ice cream."
+        cs: "Zeptej se jí, jestli si mám dát druhou zmrzlinu."
+      dry:
+        en: "Sure. Ask it about my week."
+        cs: "Jasně. Zeptej se jí na můj týden."
+    reactions:
+      flirt:
+        en: "It says... a garden, a cup, and patience. That's a yes. Probably."
+        cs: "Říká... zahrada, pohár a trpělivost. To je ano. Asi."
+      joke:
+        en: "It says the wine of the moment. Here, that's juice. So yes."
+        cs: "Říká víno okamžiku. Tady je to džus. Takže ano."
+      dry:
+        en: "It says the road is long but the company is good. Fair."
+        cs: "Říká, že cesta je dlouhá, ale společnost dobrá. Fér."
+  - npc:
+      en: "I should go. Twelve more pages before bed, and they're the hardest ones. Thanks for the company. And for not touching the book."
+      cs: "Měla bych jít. Před spaním ještě dvanáct stran, a ty jsou nejtěžší. Díky za společnost. A za to, že kniha zůstala netknutá."
+    replies:
+      flirt:
+        en: "Next time, read one poem to me."
+        cs: "Příště mi jeden verš přečti."
+      joke:
+        en: "I touched the table. Does that count?"
+        cs: "Na stůl sahám. Počítá se to?"
+      dry:
+        en: "Thanks. Good night."
+        cs: "Díky. Dobrou noc."
+    reactions:
+      flirt:
+        en: "One. Slowly. Next time. Good night."
+        cs: "Jeden. Pomalu. Příště. Dobrou noc."
+      joke:
+        en: "The table is beyond saving. Good night."
+        cs: "Stůl už nezachrání nikdo. Dobrou noc."
+      dry:
+        en: "Good night. Mind the channel on the way out."
+        cs: "Dobrou noc. Venku pozor na strouhu."

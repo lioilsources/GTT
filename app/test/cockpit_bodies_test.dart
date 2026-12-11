@@ -125,6 +125,14 @@ void main() {
                 kind = 'parked';
                 drawn = pick.parked(o!);
                 layer = 0;
+              } else if (fl.categoryBits == catFlying) {
+                // A rammed traffic or parked car in the air (specs/ram.md) is still drawn as that car.
+                final t = g.drive.traffic?.cars.where((o) => at(o.x, o.y)).firstOrNull;
+                final p = t == null ? g.fleet.parked.where((o) => at(o.x, o.y)).firstOrNull : null;
+                expect(t ?? p, isNotNull, reason: 'a flying body without its car at $b');
+                kind = t != null ? (t.police ? 'police' : 'traffic') : 'parked'; // still that car, just rammed
+                drawn = t != null ? pick.traffic(t) : pick.parked(p!);
+                layer = t?.layer ?? 0;
               } else {
                 fail('collision body of category ${fl.categoryBits} that the 3D views do not draw');
               }

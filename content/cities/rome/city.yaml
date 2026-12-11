@@ -1,0 +1,31 @@
+id: rome
+name: Roma
+origin: {lat: 41.8960, lon: 12.4830}   # Piazza Venezia, middle of the area
+drive_side: right
+units: metric
+area: area.geojson           # M17: Centro Storico, Fori and Colosseo, Palatino, Aventino, Trastevere, Gianicolo, Borgo and Prati, Monti, Esquilino, Villa Borghese south (plans/M17_RIM.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+# Iconic streets of lower class in Overture: Via del Corso (unclassified, limited traffic zone),
+# the Tridente (Babuino, Ripetta), Via Giulia, Via della Conciliazione to Piazza San Pietro and the
+# Aventine lane to the keyhole. Via dei Fori Imperiali is service with motor vehicles denied, not kept.
+road_keep_names: [Via del Corso, Via del Babuino, Via di Ripetta, Via Giulia, Via della Conciliazione, Via di Santa Sabina]
+name_langs: [it]             # X6: Italian (à, è, ò render with the system fonts)
+style: style.yaml            # style M (Roman terracotta and travertine), specs/style.md
+# X2: Via dei Fori Imperiali is closed to cars in Overture (service, motor_vehicle denied), so the
+# start is one-way Via di San Gregorio from Circo Massimo, towards the Arch of Constantine and the Colosseum.
+start: {lat: 41.88706, lon: 12.49117, heading_deg: 32, street: Via di San Gregorio}
+default_height_m: 16         # X4: five- and six-storey palazzi
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes
+# buildings). The seven hills (Palatino, Campidoglio, Aventino, Esquilino, Viminale, Quirinale,
+# Celio) rise 30–40 m over the Tiber valley; the Gianicolo ridge west of Trastevere reaches ~80 m.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+# Validate tolerances for this city only (tuning.yaml terrain.pipeline keeps the strict defaults):
+# Viale Gabriele D'Annunzio climbs from Piazza del Popolo to the Pincio terrace in tight hairpins
+# under Valadier's retaining walls; one 8 m grid cannot carry both legs of a hairpin there, so the
+# carriageway leaves the terrain by up to 9 m (docs/citypack.md "Řím v číslech").
+validate_terrain: {road_strip_max_m: 9.5}

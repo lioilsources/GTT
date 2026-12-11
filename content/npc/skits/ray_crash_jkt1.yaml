@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player bumped Ray's light blue taxi on Hayam Wuruk in heavy monsoon rain at night. Light scratch, nobody hurt; they wait out the rain under a noodle stall awning in Glodok.
+id: ray_crash_jkt1
+character: ray
+context: crash
+city: jakarta
+beats:
+  - npc:
+      en: "Whoa, whoa. Bump. In this rain, on Hayam Wuruk, at night. My wipers are fighting a river and you're fighting my bumper."
+      cs: "Hola, hola. Ťuk. V tomhle dešti, na Hayam Wuruku, v noci. Moje stěrače bojují s řekou a ty s mým nárazníkem."
+    replies:
+      flirt:
+        en: "Your bumper picked a good opponent, at least."
+        cs: "Tvůj nárazník si aspoň vybral dobrého soupeře."
+      joke:
+        en: "The river won. I just helped."
+        cs: "Řeka vyhrála. Já jen pomáhám."
+      dry:
+        en: "Sorry. Are you hurt?"
+        cs: "Promiň. Nejsi zraněný?"
+    reactions:
+      flirt:
+        en: "A good opponent pays for the paint. But you're polite. I'll take it."
+        cs: "Dobrý soupeř platí lak. Ale zdvořilost beru."
+      joke:
+        en: "The river always wins in December. Ask anyone."
+        cs: "Řeka v prosinci vyhrává vždycky. Zeptej se kohokoli."
+      dry:
+        en: "Not hurt. Only my patience, slightly. Thank you for asking."
+        cs: "Nezraněný. Jen moje trpělivost, trochu. Díky za optání."
+  - npc:
+      en: "Small scratch. She's had worse. Let's pull in under that noodle stall awning. Keep left. Slowly, there's a puddle deep enough for fish."
+      cs: "Malý škrábanec. Zažila horší. Zajeďme pod stříšku toho stánku s nudlemi. Drž se vlevo. Pomalu, je tam louže tak hluboká, že by v ní žily ryby."
+    replies:
+      flirt:
+        en: "Lead the way. I trust you."
+        cs: "Veď. Věřím ti."
+      joke:
+        en: "Fish? Maybe I'll catch dinner."
+        cs: "Ryby? Možná si chytím večeři."
+      dry:
+        en: "Pulling in. Hazards on."
+        cs: "Zajíždím. Výstražná světla."
+    reactions:
+      flirt:
+        en: "Twenty-two years on these roads. Trust is correct."
+        cs: "Dvaadvacet let na těchhle silnicích. Důvěra je správná."
+      joke:
+        en: "Dinner is under the awning already. Bakmi. Better than puddle fish."
+        cs: "Večeře už je pod stříškou. Bakmi. Lepší než ryby z louže."
+      dry:
+        en: "Good. Sensible. You'll go far. Slowly."
+        cs: "Dobře. Rozumné. Dojedeš daleko. Pomalu."
+  - npc:
+      en: "Bakmi, two bowls. Egg noodles, chicken, a bit of pork fat, a cup of broth on the side. Rain tastes better with noodles."
+      cs: "Bakmi, dvě misky. Vaječné nudle, kuře, trochu sádla, hrnek vývaru bokem. Déšť chutná líp s nudlemi."
+    replies:
+      flirt:
+        en: "Dinner with you counts as compensation."
+        cs: "Večeře s tebou se počítá jako odškodné."
+      joke:
+        en: "Is the rain part of the recipe?"
+        cs: "Je déšť součástí receptu?"
+      dry:
+        en: "Let me pay. It's the least I can do."
+        cs: "Nech mě zaplatit. To je to nejmenší."
+    reactions:
+      flirt:
+        en: "Compensation is the paint. Dinner is friendship. Different accounts."
+        cs: "Odškodné je lak. Večeře je přátelství. Jiné účty."
+      joke:
+        en: "Every December. Free seasoning."
+        cs: "Každý prosinec. Koření zdarma."
+      dry:
+        en: "You pay the noodles, I forgive the bumper. Fair trade."
+        cs: "Ty zaplatíš nudle, já odpustím nárazník. Férový obchod."
+  - npc:
+      en: "My theory: Jakarta is a city that floods every year and dries every year. Same for people. You bump, you dry, you drive."
+      cs: "Moje teorie: Jakarta je město, které se každý rok zaplaví a každý rok vyschne. S lidmi je to stejné. Ťukneš, uschneš, jedeš."
+    replies:
+      flirt:
+        en: "I like listening to your theories."
+        cs: "Tvoje teorie se dobře poslouchají."
+      joke:
+        en: "Write a book. Taxi philosophy."
+        cs: "Napiš knížku. Taxikářská filozofie."
+      dry:
+        en: "That's a good way to see it."
+        cs: "To je dobrý způsob, jak se na to dívat."
+    reactions:
+      flirt:
+        en: "Most passengers sleep through them. You're a rare one."
+        cs: "Většina pasažérů je prospí. Jsi vzácný úlovek."
+      joke:
+        en: "Chapter one: always keep left. Chapter two: always eat noodles."
+        cs: "Kapitola jedna: drž se vlevo. Kapitola dvě: jez nudle."
+      dry:
+        en: "Forty years of driving teach you a few things. Mostly patience."
+        cs: "Čtyřicet let za volantem tě pár věcí naučí. Hlavně trpělivost."
+  - npc:
+      en: "The rain is easing. Photos, numbers, done. Drive slowly, the puddles hide holes. And next time, bump someone with a cheaper car."
+      cs: "Déšť polevuje. Fotky, čísla, hotovo. Jeď pomalu, louže skrývají díry. A příště ťukni do někoho s levnějším autem."
+    replies:
+      flirt:
+        en: "Next time I'll just ride with you."
+        cs: "Příště pojedu rovnou s tebou."
+      joke:
+        en: "Is there a cheaper car than yours?"
+        cs: "Je nějaké auto levnější než tvoje?"
+      dry:
+        en: "Will do. Sorry again."
+        cs: "Budu. Ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "Then you pay the meter. And the noodles. Bye."
+        cs: "Pak platíš taxametr. A nudle. Ahoj."
+      joke:
+        en: "Careful. She hears you. Bye."
+        cs: "Opatrně. Ona tě slyší. Ahoj."
+      dry:
+        en: "Accepted. Twice. Go home dry."
+        cs: "Přijato. Dvakrát. Dojeď domů v suchu."

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris has just beaten the player at draughts on a stone table in the Jardin du Luxembourg, with a paper bag of madeleines between them and the toy boats on the basin.
+id: iris_minigame_lose_par1
+character: iris
+context: minigame_lose
+city: paris
+beats:
+  - npc:
+      en: "Oh. Sorry. That last jump took four of your pieces. I read a book about draughts once. Only one, but it was a long one."
+      cs: "Ach. Promiň. Ten poslední skok vzal čtyři tvoje kameny. Jednou jsem četla knihu o dámě. Jen jednu, ale dlouhou."
+    replies:
+      flirt:
+        en: "I'd lose to you every day."
+        cs: "S tebou klidně prohrávat každý den."
+      joke:
+        en: "Which chapter was the jump?"
+        cs: "Ve které kapitole byl ten skok?"
+      dry:
+        en: "Well played. That was clever."
+        cs: "Dobře zahrané. To bylo chytré."
+    reactions:
+      flirt:
+        en: "Every day? The tables here are free. Be careful what you promise."
+        cs: "Každý den? Stoly tady jsou zadarmo. Opatrně, co slibuješ."
+      joke:
+        en: "Chapter nine. Right after the chapter about losing gracefully."
+        cs: "Devátá. Hned po kapitole o tom, jak prohrávat s grácií."
+      dry:
+        en: "Thank you. You played the middle well. I just waited."
+        cs: "Děkuju. Střed se ti povedl. Já jen čekala."
+  - npc:
+      en: "Have a madeleine. They're from the bakery by the Odéon. I bought two for me, but winning makes me generous."
+      cs: "Vezmi si madlenku. Jsou z pekárny u Odéonu. Koupila jsem dvě pro sebe, ale výhra mě dělá štědrou."
+    replies:
+      flirt:
+        en: "A madeleine from you tastes like a memory already."
+        cs: "Madlenka od tebe chutná už teď jako vzpomínka."
+      joke:
+        en: "The loser takes both, right? Consolation prize."
+        cs: "Poražený bere obě, ne? Cena útěchy."
+      dry:
+        en: "Thanks. Just one."
+        cs: "Díky. Jen jednu."
+    reactions:
+      flirt:
+        en: "Oh. That's a very literary thing to say. I'm impressed."
+        cs: "Ach. To je hodně literární věta. Jsem ohromená."
+      joke:
+        en: "Nice try. One. The other one is my trophy."
+        cs: "Pěkný pokus. Jednu. Ta druhá je moje trofej."
+      dry:
+        en: "Good. One each. That's fair."
+        cs: "Dobře. Jedna pro každého. To je fér."
+  - npc:
+      en: "Look at the basin. The toy boats are racing again. That little blue one always wins. I think the wind likes it."
+      cs: "Koukni na nádrž. Lodičky zase závodí. Ta malá modrá vždycky vyhraje. Myslím, že ji vítr má rád."
+    replies:
+      flirt:
+        en: "The wind has good taste. Like me."
+        cs: "Vítr má dobrý vkus. Jako já."
+      joke:
+        en: "Maybe the blue one read a book about sailing."
+        cs: "Možná ta modrá četla knihu o plachtění."
+      dry:
+        en: "It's a lovely garden."
+        cs: "Je to krásná zahrada."
+    reactions:
+      flirt:
+        en: "You're very confident for someone who just lost. I like it."
+        cs: "Na čerstvou prohru hodně sebevědomí. To se mi líbí."
+      joke:
+        en: "Ha! Just one. But a long one."
+        cs: "Cha! Jen jednu. Ale dlouhou."
+      dry:
+        en: "My favourite in the city. I come here to read, and sometimes I play."
+        cs: "Moje nejoblíbenější ve městě. Chodím sem číst a občas hraju."
+  - npc:
+      en: "I keep a notebook of games. Here. Today's game. I'll write: a worthy opponent, a strong middle, too brave at the end."
+      cs: "Vedu si sešit partií. Tady. Dnešní hra. Napíšu: důstojný soupeř, silný střed, na konci příliš odvahy."
+    replies:
+      flirt:
+        en: "Write that I'll come back for you."
+        cs: "Napiš, že se vrátím kvůli tobě."
+      joke:
+        en: "Write: lost, but had the better madeleine."
+        cs: "Napiš: prohra, ale lepší madlenka."
+      dry:
+        en: "That's a fair review."
+        cs: "To je férové hodnocení."
+    reactions:
+      flirt:
+        en: "For me, or for a rematch? I'll write both. In pencil."
+        cs: "Kvůli mně, nebo kvůli odvetě? Napíšu obojí. Tužkou."
+      joke:
+        en: "Ha! I'll add it in the margin. Margins are for the truth."
+        cs: "Cha! Připíšu to na okraj. Okraje jsou na pravdu."
+      dry:
+        en: "Fair, yes. Next time, less bravery, more patience."
+        cs: "Férové, ano. Příště méně odvahy, víc trpělivosti."
+  - npc:
+      en: "Same table next week? It's the third from the fountain. Bring patience. I'll bring madeleines. And maybe a second book."
+      cs: "Stejný stůl příští týden? Třetí od fontány. Přines trpělivost. Já přinesu madlenky. A možná druhou knihu."
+    replies:
+      flirt:
+        en: "I'll be there. With patience and a smile."
+        cs: "Budu tam. S trpělivostí a úsměvem."
+      joke:
+        en: "I'll read the same book. Then we'll see."
+        cs: "Přečtu si tu stejnou knihu. Pak uvidíme."
+      dry:
+        en: "Next week. Thanks for the game, Iris."
+        cs: "Příští týden. Díky za hru, Iris."
+    reactions:
+      flirt:
+        en: "The smile is enough. Patience is optional. See you!"
+        cs: "Úsměv stačí. Trpělivost je volitelná. Uvidíme se!"
+      joke:
+        en: "It's out of print. Good luck. Bye!"
+        cs: "Už se netiskne. Hodně štěstí. Ahoj!"
+      dry:
+        en: "Thank you. The pigeons will save our table. Bye!"
+        cs: "Děkuju. Holubi nám stůl pohlídají. Ahoj!"

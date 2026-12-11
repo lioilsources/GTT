@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules busks on the steps below the Sacré-Cœur at sunset, the whole city spread out below and the zinc rooftops going pink.
+id: jules_street_par1
+character: jules
+context: street
+city: paris
+beats:
+  - npc:
+      en: "Hey! You stopped. That's a good sign. Most people on these steps only stop for the view. I'm competing with all of Paris here."
+      cs: "Ahoj! Ty stojíš. To je dobré znamení. Na těch schodech se lidi většinou zastaví jen kvůli výhledu. Tady soupeřím s celou Paříží."
+    replies:
+      flirt:
+        en: "You're winning. Easily."
+        cs: "Vyhráváš. S přehledem."
+      joke:
+        en: "Paris doesn't have a guitar, though."
+        cs: "Paříž ale nemá kytaru."
+      dry:
+        en: "The view is good. The music too."
+        cs: "Výhled je dobrý. Hudba taky."
+    reactions:
+      flirt:
+        en: "Easily? Look at that sunset. You're a generous judge."
+        cs: "S přehledem? Koukni na ten západ slunce. To je velkorysé hodnocení."
+      joke:
+        en: "True. It has accordions. Hundreds. I'm outnumbered."
+        cs: "Pravda. Má akordeony. Stovky. Mají přesilu."
+      dry:
+        en: "Thanks. I'll take second place to Paris. That's honest."
+        cs: "Díky. Druhé místo za Paříží beru. To je poctivé."
+  - npc:
+      en: "I play here every evening the sun is out. The rooftops turn pink, then grey, then the lights come on. I time the songs to it."
+      cs: "Hraju tu každý večer, kdy svítí slunce. Střechy zrůžoví, pak zešednou a pak se rozsvítí světla. Písničky načasuju podle toho."
+    replies:
+      flirt:
+        en: "Play me the pink song."
+        cs: "Zahraj mi tu růžovou písničku."
+      joke:
+        en: "What do you play when it rains?"
+        cs: "Co hraješ, když prší?"
+      dry:
+        en: "That's a nice idea."
+        cs: "To je hezký nápad."
+    reactions:
+      flirt:
+        en: "The pink one is slow. Sit down. It's three minutes long."
+        cs: "Ta růžová je pomalá. Sedni si. Má tři minuty."
+      joke:
+        en: "Rain songs. Under the arcades by the Place des Vosges. Best echo in town."
+        cs: "Deštivé písničky. Pod podloubím na Place des Vosges. Nejlepší ozvěna ve městě."
+      dry:
+        en: "The sky does the work. I just follow."
+        cs: "Práci dělá nebe. Já jen jdu za ním."
+  - npc:
+      en: "You know the funny thing? People climb three hundred steps to see Paris, then spend the whole time filming it. I play for the ones who put the phone away."
+      cs: "Víš, co je na tom legrační? Lidi vyšlapou tři sta schodů, aby viděli Paříž, a pak ji celou dobu natáčejí. Hraju pro ty, kdo telefon schovají."
+    replies:
+      flirt:
+        en: "My phone is away. I'm all yours."
+        cs: "Telefon mám schovaný. Patřím tobě."
+      joke:
+        en: "I'm filming you right now. Sorry."
+        cs: "Zrovna tě natáčím. Promiň."
+      dry:
+        en: "The view is better without a screen."
+        cs: "Bez displeje je výhled lepší."
+    reactions:
+      flirt:
+        en: "All mine? Then I'll need a longer song."
+        cs: "Jen mně? Pak budu potřebovat delší písničku."
+      joke:
+        en: "Ha! Fine. Get my good side. It's the guitar."
+        cs: "Cha! Dobře. Zaber moji lepší stránku. Je to kytara."
+      dry:
+        en: "It is. And the music doesn't fit on a screen anyway."
+        cs: "To je. A hudba se na displej stejně nevejde."
+  - npc:
+      en: "The lights are coming on. There. Watch the Eiffel Tower on the horizon. It always arrives right in the last chorus. I never planned it."
+      cs: "Rozsvěcuje se. Teď. Koukni na Eiffelovku na obzoru. Vždycky přijde přesně v posledním refrénu. Nikdy jsem to neplánoval."
+    replies:
+      flirt:
+        en: "Some things are just meant to be."
+        cs: "Některé věci prostě mají být."
+      joke:
+        en: "Maybe the Tower is your fan."
+        cs: "Možná je věž tvoje fanynka."
+      dry:
+        en: "It's beautiful. Perfect timing."
+        cs: "Je to krásné. Dokonalé načasování."
+    reactions:
+      flirt:
+        en: "Like stopping on these steps tonight? Maybe."
+        cs: "Jako zastavit se dneska na těch schodech? Možná."
+      joke:
+        en: "My biggest fan. And the tallest. She never tips, though."
+        cs: "Moje největší fanynka. A nejvyšší. Dýško ale nedává."
+      dry:
+        en: "Perfect timing is ninety percent luck. Ten percent sitting here every night."
+        cs: "Dokonalé načasování je z devadesáti procent štěstí. Z deseti sezení tady každý večer."
+  - npc:
+      en: "That's the last song. I go down to Abbesses for a crêpe after. If you're hungry, you can come. Or you can stay and watch the lights. Both are good."
+      cs: "To byla poslední písnička. Potom jdu dolů do Abbesses na palačinku. Jestli máš hlad, pojď. Nebo zůstaň a koukej na světla. Obojí je dobré."
+    replies:
+      flirt:
+        en: "A crêpe with you sounds better than the lights."
+        cs: "Palačinka s tebou zní líp než světla."
+      joke:
+        en: "Will you play the crêpe song?"
+        cs: "Zahraješ palačinkovou písničku?"
+      dry:
+        en: "Thanks, I'll stay a bit. Good night."
+        cs: "Díky, ještě chvíli zůstanu. Dobrou noc."
+    reactions:
+      flirt:
+        en: "Better than all of Paris? Okay. You win tonight. Come on."
+        cs: "Líp než celá Paříž? Dobře. Dneska vyhráváš. Pojď."
+      joke:
+        en: "There's no crêpe song. Yet. Give me ten minutes."
+        cs: "Palačinková písnička není. Zatím. Dej mi deset minut."
+      dry:
+        en: "Good choice. The lights are worth it. Bonne nuit!"
+        cs: "Dobrá volba. Ta světla za to stojí. Bonne nuit!"

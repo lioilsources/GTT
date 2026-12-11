@@ -1,0 +1,65 @@
+# Curated London spots (same rules as nyc/spots.yaml). Only generic catalog games (no city-only
+# games of other cities, no kviz: no London bank yet). London's own games come with their PRs.
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+spots:
+  - {id: trafalgar_square_plaza, kind: plaza, name: Trafalgar Square, lat: 51.50790, lon: -0.12800}
+  - {id: st_jamess_park_lake, kind: park, name: St James's Park, lat: 51.50280, lon: -0.13300}
+  - {id: hyde_park_corner_lawn, kind: park, name: Hyde Park, lat: 51.50450, lon: -0.15800}
+  - {id: potters_fields_park, kind: park, name: Potters Fields Park, lat: 51.50410, lon: -0.07870}
+  # Minigames (9.5): each on a fitting place
+  - {id: soho_matches, kind: bar, name: Dean Street Tavern, lat: 51.51350, lon: -0.13200, minigame: sirky}
+  - {id: seven_dials_cards, kind: bar, name: Seven Dials Arms, lat: 51.51390, lon: -0.12650, minigame: oko}
+  - {id: st_jamess_draughts, kind: park, name: St James's Park Deckchairs, lat: 51.50310, lon: -0.13050, minigame: dama}
+  - {id: borough_dice, kind: cafe, name: Stoney Street Café, lat: 51.50500, lon: -0.09150, minigame: desetitisic}
+  - {id: fleet_street_darts, kind: bar, name: Ludgate Darts Tavern, lat: 51.51400, lon: -0.10350, minigame: sipky}
+  - {id: jubilee_gardens_shooting, kind: stand, name: Jubilee Gardens Fair Stall, lat: 51.50400, lon: -0.11800, minigame: strelnice}
+  - {id: charing_cross_taxi, kind: stand, name: Charing Cross Cab Rank, lat: 51.50820, lon: -0.12480, minigame: taxi}
+  - {id: soho_pool, kind: bar, name: Old Compton Pool Hall, lat: 51.51300, lon: -0.13100, minigame: kulecnik}
+  - {id: druid_street_drift, kind: plaza, name: Druid Street Yard, lat: 51.50050, lon: -0.07700, minigame: drift}
+  - {id: the_mall_sprint, kind: plaza, name: The Mall, lat: 51.50420, lon: -0.13500, minigame: sprint}
+  - {id: fleet_street_cards, kind: cafe, name: Fleet Street Coffee House, lat: 51.51400, lon: -0.10800, minigame: prsi}
+  - {id: potters_fields_minigolf, kind: park, name: Potters Fields Putting Green, lat: 51.50380, lon: -0.07950, minigame: minigolf}
+  - {id: st_katharine_battleships, kind: pier, name: St Katharine Docks, lat: 51.50650, lon: -0.07150, minigame: lode}
+  - {id: bloomsbury_bowling, kind: cafe, name: Russell Square Lanes, lat: 51.51950, lon: -0.12350, minigame: bowling}
+  - {id: lincolns_inn_gomoku, kind: park, name: Lincoln's Inn Fields, lat: 51.51600, lon: -0.11700, minigame: piskvorky}
+  # Player garage (specs/cars.md)
+  - {id: south_bank_garage, kind: garage, name: Upper Ground Car Park, lat: 51.50750, lon: -0.11100}
+  # Ringing phone booths (specs/booths.md): the red kiosks
+  - {id: booth_soho, kind: booth, name: Phone booth Soho, lat: 51.51250, lon: -0.13300}
+  - {id: booth_st_pauls, kind: booth, name: Phone booth St Paul's, lat: 51.51350, lon: -0.09950}
+  # Subway entrances (specs/travel.md): no official logos or roundels, station name only
+  - {id: subway_westminster, kind: subway, name: Westminster, lat: 51.50100, lon: -0.12500}
+  - {id: subway_embankment, kind: subway, name: Embankment, lat: 51.50720, lon: -0.12230}
+  - {id: subway_piccadilly_circus, kind: subway, name: Piccadilly Circus, lat: 51.50980, lon: -0.13420}
+  - {id: subway_covent_garden, kind: subway, name: Covent Garden, lat: 51.51290, lon: -0.12430}
+  - {id: subway_tottenham_court_road, kind: subway, name: Tottenham Court Road, lat: 51.51630, lon: -0.13100}
+  - {id: subway_green_park, kind: subway, name: Green Park, lat: 51.50670, lon: -0.14280}
+  - {id: subway_hyde_park_corner, kind: subway, name: Hyde Park Corner, lat: 51.50270, lon: -0.15270}
+  - {id: subway_waterloo, kind: subway, name: Waterloo, lat: 51.50320, lon: -0.11480}
+  - {id: subway_bank, kind: subway, name: Bank, lat: 51.51330, lon: -0.08890}
+  - {id: subway_st_pauls, kind: subway, name: St Paul's, lat: 51.51460, lon: -0.09750}
+  - {id: subway_tower_hill, kind: subway, name: Tower Hill, lat: 51.50980, lon: -0.07650}
+  - {id: subway_london_bridge, kind: subway, name: London Bridge, lat: 51.50520, lon: -0.08640}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_big_ben_bridge, kind: photo, name: Big Ben from Westminster Bridge, lat: 51.50080, lon: -0.12100, look: {lat: 51.50073, lon: -0.12463}, subject_m: 100}
+  - {id: photo_tower_bridge_south, kind: photo, name: Tower Bridge from the south bank, lat: 51.50420, lon: -0.07850, look: {lat: 51.50546, lon: -0.07536}, subject_m: 80}
+  - {id: photo_st_pauls_bridge, kind: photo, name: St Paul's across the Millennium Bridge, lat: 51.50760, lon: -0.09880, look: {lat: 51.51381, lon: -0.09840}, subject_m: 120}
+  - {id: photo_eye_embankment, kind: photo, name: The wheel from the Embankment, lat: 51.50500, lon: -0.12280, look: {lat: 51.50330, lon: -0.11955}, subject_m: 140}
+  - {id: photo_city_from_london_bridge, kind: photo, name: The City towers from London Bridge, lat: 51.50800, lon: -0.08770, look: {lat: 51.51300, lon: -0.08300}, subject_m: 200}
+  - {id: photo_regent_street_curve, kind: photo, name: The curve of Regent Street, lat: 51.50970, lon: -0.13650, look: {lat: 51.51150, lon: -0.13800}, subject_m: 60}
+  - {id: photo_mall_palace, kind: photo, name: Down The Mall to the palace, lat: 51.50350, lon: -0.13500, look: {lat: 51.50136, lon: -0.14189}, subject_m: 60}
+  - {id: photo_leadenhall_roof, kind: photo, name: The painted roof of Leadenhall Market, lat: 51.51270, lon: -0.08380, look: {lat: 51.51290, lon: -0.08330}, subject_m: 20}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_pie_mash_bermondsey, kind: food, name: Tower Bridge Road Pie House, lat: 51.49600, lon: -0.07800}
+  - {id: food_fish_chips_drury, kind: food, name: Drury Lane Chippy, lat: 51.51500, lon: -0.12100}
+  - {id: food_toasties_borough, kind: food, name: Stoney Street Toasties, lat: 51.50540, lon: -0.09050}
+  - {id: food_sandwich_leadenhall, kind: food, name: Leadenhall Sandwich Bar, lat: 51.51300, lon: -0.08400}
+  - {id: souvenir_carnaby, kind: souvenir, name: Carnaby Corner Gifts, lat: 51.51300, lon: -0.13850}
+  - {id: souvenir_charing_cross_books, kind: souvenir, name: Charing Cross Road Bookshop, lat: 51.51200, lon: -0.12950}
+  - {id: souvenir_tower_hill, kind: souvenir, name: Tower Hill Postcard Kiosk, lat: 51.50950, lon: -0.07700}
+  - {id: bar_bankside, kind: bar, name: Bankside Riverside Tavern, lat: 51.50770, lon: -0.09600}
+  # River boat piers (specs/travel.md v2): Thames passenger boats, no operator name or logos (R10)
+  - {id: ferry_westminster, kind: ferry, name: Westminster Pier, lat: 51.50180, lon: -0.12300}
+  - {id: ferry_embankment, kind: ferry, name: Embankment Pier, lat: 51.50730, lon: -0.12200}
+  - {id: ferry_bankside, kind: ferry, name: Bankside Pier, lat: 51.50760, lon: -0.09710}
+  - {id: ferry_london_bridge, kind: ferry, name: London Bridge City Pier, lat: 51.50590, lon: -0.08380}

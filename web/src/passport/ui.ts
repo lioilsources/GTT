@@ -2,6 +2,7 @@
 // Each is a DOM component with mount → unmount, so the phone app can host it later.
 import type { MessageKey } from '../gen/i18n';
 import { art, artImage, usable } from '../art';
+import { padRoot } from '../gamepad/focus';
 import { h, svg } from '../minigames/dom';
 import { overlays } from '../pause';
 import { POSTCARD_H, POSTCARD_W, postcardShapes } from './postcard';
@@ -53,7 +54,7 @@ export function mountPostcard(
 ): () => void {
   const card = h(
     'div.pp-postcard',
-    { role: 'dialog' },
+    { role: 'dialog', 'data-pad-item': '' },
     postcardPic(env, lm),
     h('div.pp-postcard-title', {}, env.t(postcardTitleKey(lm.id))),
     h('div.pp-postcard-text', {}, env.t(postcardTextKey(lm.id))),
@@ -71,6 +72,8 @@ export function mountPostcard(
     onClose?.();
   };
   card.addEventListener('click', close);
+  // Controller (specs/gamepad.md v2): the card is its own button; A, B and Menu close it.
+  padRoot(card, 'postcard', { close });
   if (autoCloseS > 0) timer = window.setTimeout(close, autoCloseS * 1000);
   return close;
 }
@@ -143,24 +146,28 @@ export function mountPassport(host: HTMLElement, env: PassportEnv, tracker: Pass
     }
     return h(
       'section.pp-section',
-      {},
+      { 'data-pad-section': '' },
       h('h2', {}, t(sectionKey[kind]), h('span.pp-count', {}, t('passportCount', { got, of }))),
       ids.length ? grid : h('p.pp-muted', {}, t('passportPhotosLater')),
     );
   });
+  // Extra pages (Spolu People and cards) are sections like the stamps: L1 / R1 jump between them.
+  const extra = o.extra?.() ?? [];
+  for (const e of extra) e.dataset['padSection'] = '';
   const root = h(
     'div.pp-screen',
     {},
     h(
       'div.pp-head',
       {},
-      h('button.round', { type: 'button', title: t('close'), onclick: o.onClose }, '✕'),
+      h('button.round', { type: 'button', title: t('close'), 'data-pad-close': '', onclick: o.onClose }, '✕'),
       h('h1', {}, t('passport')),
     ),
     h('div.pp-body', {}, h('p.pp-percent', {}, t('passportProgress', { city: o.cityName, percent: r.percent })), bar, ...sections,
-      ...(o.extra?.() ?? []),
+      ...extra,
       h('button.pp-link', { type: 'button', onclick: o.onAbout }, t('aboutTitle'))),
   );
+  padRoot(root, 'passport');
   host.append(root);
   const release = overlays.open('passport');
   return () => {
@@ -182,7 +189,7 @@ export function mountAbout(host: HTMLElement, env: PassportEnv, info: AboutInfo,
   const root = h(
     'div.pp-screen.pp-about',
     {},
-    h('div.pp-head', {}, h('button.round', { type: 'button', title: t('close'), onclick: onClose }, '✕'), h('h1', {}, t('aboutTitle'))),
+    h('div.pp-head', {}, h('button.round', { type: 'button', title: t('close'), 'data-pad-close': '', onclick: onClose }, '✕'), h('h1', {}, t('aboutTitle'))),
     h(
       'div.pp-body',
       {},
@@ -201,6 +208,7 @@ export function mountAbout(host: HTMLElement, env: PassportEnv, info: AboutInfo,
       h('p', {}, h('a', { href: url, target: '_blank', rel: 'noopener' }, `${t('aboutSource')}: ${url}`)),
     ),
   );
+  padRoot(root, 'about');
   host.append(root);
   const release = overlays.open('about');
   return () => {

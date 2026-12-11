@@ -1,0 +1,33 @@
+id: havana
+name: La Habana
+origin: {lat: 23.1380, lon: -82.3700}   # Centro Habana, middle of the area
+drive_side: right
+units: metric
+area: area.geojson           # M13: Habana Vieja, Centro Habana, the Malecón, Vedado to Plaza de la Revolución and the Almendares mouth, El Morro and La Cabaña across the bay (plans/M13_HAVANA.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+# Old Havana's grid is residential or pedestrian in Overture: these residential streets are kept by
+# name so the car reaches Plaza Vieja, Obispo and the cathedral quarter (Obispo itself stays pedestrian).
+road_keep_names: [Cuba, "O'Reilly", Compostela, Muralla, Lamparilla]
+name_langs: [es]             # X6: Spanish (á, é, í, ó, ú, ñ render with the system fonts)
+style: style.yaml            # style I (colonial pastel and art deco), specs/style.md
+start: {lat: 23.14400, lon: -82.36090, heading_deg: 235, street: Malecón (Avenida de Antonio Maceo)}   # X2: Malecón near the Prado, towards Vedado
+default_height_m: 10         # X4: low colonial and eclectic blocks
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes
+# buildings). Mostly flat; Vedado rises to the university hill and the bay shore under La Cabaña.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+# The open sea is only coastline land in Overture (its ocean polygon misses the area) and the bay a
+# `physical` label polygon, like the Bosphorus: the sea is the area minus the land (specs/nature.md).
+sea_from_land: true
+# Name the open sea off the Malecón and the bay here (Overture has no sea label inside the area).
+water_labels:
+  - {name: Estrecho de Florida, lat: 23.1470, lon: -82.3720}
+  - {name: Estrecho de Florida, lat: 23.1455, lon: -82.3900}
+  - {name: Bahía de La Habana, lat: 23.1410, lon: -82.3460}
+water_class_by_name:
+  Estrecho de Florida: sea
+  Bahía de La Habana: sea

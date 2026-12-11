@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya right after the player beat her at bowling in the Abbas Abad Bowling Hall; she drags them out for faloodeh afterwards.
+id: maya_minigame_win_teh1
+character: maya
+context: minigame_win
+city: tehran
+beats:
+  - npc:
+      en: "One hundred sixty to ninety? At bowling? I picked this lane because the lights make my skin glow. Not so you could destroy me."
+      cs: "Sto šedesát ku devadesáti? V bowlingu? Vybrala jsem si tuhle dráhu, protože ve zdejším světle mi pleť září. Ne aby mě tu někdo rozdrtil."
+    replies:
+      flirt:
+        en: "You glowed the whole game."
+        cs: "Celou hru jsi zářila."
+      joke:
+        en: "I didn't destroy you. I just bowled near you."
+        cs: "Žádné drcení. Jen hra na vedlejší dráze."
+      dry:
+        en: "Good game. Your spare in the fifth was great."
+        cs: "Dobrá hra. Ten spare v páté byl skvělý."
+    reactions:
+      flirt:
+        en: "I glowed and lost. Not my content strategy."
+        cs: "Zářila jsem a prohrála. To není moje obsahová strategie."
+      joke:
+        en: "Near me. All ten pins. Every time. Sure."
+        cs: "Vedle mě. Všech deset kuželek. Pokaždé. Jasně."
+      dry:
+        en: "Thank you! That spare is going in my story. The rest isn't."
+        cs: "Děkuju! Ten spare půjde do story. Zbytek ne."
+  - npc:
+      en: "I filmed the whole game. Now I have twenty minutes of me losing beautifully. Should I post it or delete it? Be honest."
+      cs: "Natočila jsem celou hru. Teď mám dvacet minut toho, jak krásně prohrávám. Mám to dát ven, nebo smazat? Upřímně."
+    replies:
+      flirt:
+        en: "Post it. You look good losing."
+        cs: "Dej to ven. I prohra ti sluší."
+      joke:
+        en: "Post the spare. Delete the rest. Legend."
+        cs: "Dej ven spare. Zbytek smaž. Legenda."
+      dry:
+        en: "Delete it. Post the spare."
+        cs: "Smaž to. Dej ven ten spare."
+    reactions:
+      flirt:
+        en: "That's the nicest thing anyone said about my losing."
+        cs: "To je to nejhezčí, co mi kdo řekl o tom, jak prohrávám."
+      joke:
+        en: "That's what I said. But with more drama. I like it."
+        cs: "To jsem říkala. Ale s větším dramatem. Líbí se mi to."
+      dry:
+        en: "Practical. Fine. My followers don't need to know everything."
+        cs: "Prakticky. Fajn. Moji sledující nemusí vědět všechno."
+  - npc:
+      en: "Okay, new plan. You won, you come with me for faloodeh. Frozen rice noodles with rose water and lime. Cold, sour, sweet. Like this game."
+      cs: "Dobře, nový plán. Vyhráváš, takže jdeš se mnou na faloodeh. Zmrzlé rýžové nudličky s růžovou vodou a limetkou. Studené, kyselé, sladké. Jako tahle hra."
+    replies:
+      flirt:
+        en: "I'd follow you anywhere for that."
+        cs: "Za tímhle s tebou kamkoli."
+      joke:
+        en: "Frozen noodles? Is that a dessert or a punishment?"
+        cs: "Zmrzlé nudle? Je to dezert, nebo trest?"
+      dry:
+        en: "Sure. I've never tried it."
+        cs: "Jasně. Tohle bude poprvé."
+    reactions:
+      flirt:
+        en: "Anywhere is far. The shop is around the corner. Start there."
+        cs: "Kamkoli je daleko. Obchod je za rohem. Začni tam."
+      joke:
+        en: "A dessert. The punishment is that I'm paying."
+        cs: "Dezert. Trest je, že platím já."
+      dry:
+        en: "Never? Then I'm filming your face on the first spoon."
+        cs: "Nikdy? Tak natočím tvůj obličej při první lžičce."
+  - npc:
+      en: "From up here you can see the Tabiat Bridge lit up. Every colour, every evening. I have three hundred photos of it. They're all the same."
+      cs: "Odsud je vidět rozsvícený most Tabiat. Každou barvou, každý večer. Mám ho na třech stech fotkách. Všechny jsou stejné."
+    replies:
+      flirt:
+        en: "Take one more. With me in it."
+        cs: "Udělej ještě jednu. Se mnou."
+      joke:
+        en: "Three hundred and one. For the collection."
+        cs: "Tři sta jedna. Do sbírky."
+      dry:
+        en: "Why do you keep taking them?"
+        cs: "Proč je pořád fotíš?"
+    reactions:
+      flirt:
+        en: "Bold. Okay. Stand left. The bridge is your good side."
+        cs: "Troufalé. Dobře. Stoupni si doleva. Most je tvoje lepší strana."
+      joke:
+        en: "My followers would unfollow me. Or love it. Fifty-fifty."
+        cs: "Sledující by mě odsledovali. Nebo by to milovali. Půl na půl."
+      dry:
+        en: "Because one day one will be different. I'm waiting for that one."
+        cs: "Protože jednou bude jedna jiná. Na tu čekám."
+  - npc:
+      en: "The faloodeh is melting and my battery is at four percent. Perfect moment to leave. Thanks for the game. You win this time. Next time, no."
+      cs: "Faloodeh taje a baterka má čtyři procenta. Ideální chvíle odejít. Díky za hru. Tentokrát vyhráváš. Příště ne."
+    replies:
+      flirt:
+        en: "Next time, same lane, same glow."
+        cs: "Příště stejná dráha, stejná záře."
+      joke:
+        en: "Four percent. Enough for one more selfie."
+        cs: "Čtyři procenta. Dost na jedno selfie."
+      dry:
+        en: "Thanks. Rematch any time."
+        cs: "Díky. Odveta kdykoli."
+    reactions:
+      flirt:
+        en: "Same lane. Different result. Bye!"
+        cs: "Stejná dráha. Jiný výsledek. Ahoj!"
+      joke:
+        en: "You read my mind. Smile. Okay, bye!"
+        cs: "Čteš mi myšlenky. Úsměv. Tak, ahoj!"
+      dry:
+        en: "Any time. I'll train. Secretly. Bye!"
+        cs: "Kdykoli. Budu trénovat. Tajně. Ahoj!"

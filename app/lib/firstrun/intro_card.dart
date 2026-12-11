@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_gen/shared_gen.dart';
 
 import '../l10n/app_localizations.dart';
+import '../gamepad/pad_overlay.dart';
 
 /// The first run intro card (specs/firstrun.md "Úvodní karta"): the title, three control lines, the
 /// city choice in `CityId` order (the current city highlighted) and "Jedeme". [onClose] gets null to
@@ -44,80 +45,86 @@ class _IntroCardState extends State<IntroCard> {
     const text = TextStyle(color: Color(Tokens.colorUiText), fontSize: Tokens.fontHud);
     const muted = TextStyle(color: Color(Tokens.colorUiTextMuted), fontSize: Tokens.fontHud);
     return Positioned.fill(
-      child: ColoredBox(
-        // The card is modal: taps outside it do not reach the game.
-        color: const Color(Tokens.colorUiPill),
-        child: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(Tokens.spaceLg),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: Material(
-                  key: const ValueKey('intro'),
-                  color: const Color(Tokens.colorUiSheet),
-                  borderRadius: BorderRadius.circular(Tokens.radiusButton),
-                  child: Padding(
-                    padding: const EdgeInsets.all(Tokens.spaceLg),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          l.introTitle,
-                          style: const TextStyle(
-                            color: Color(Tokens.colorUiText),
-                            fontSize: Tokens.fontSpeed,
-                            fontWeight: FontWeight.w700,
+      // The controller (specs/gamepad.md v2 "Překryvy ovladačem"): "Jedeme" has the focus, B goes.
+      child: PadOverlay(
+        onClose: () => _close(null),
+        child: ColoredBox(
+          // The card is modal: taps outside it do not reach the game.
+          color: const Color(Tokens.colorUiPill),
+          child: SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(Tokens.spaceLg),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 420),
+                  child: Material(
+                    key: const ValueKey('intro'),
+                    color: const Color(Tokens.colorUiSheet),
+                    borderRadius: BorderRadius.circular(Tokens.radiusButton),
+                    child: Padding(
+                      padding: const EdgeInsets.all(Tokens.spaceLg),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            l.introTitle,
+                            style: const TextStyle(
+                              color: Color(Tokens.colorUiText),
+                              fontSize: Tokens.fontSpeed,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: Tokens.spaceMd),
-                        for (final line in [l.introLine1, l.introLine2, l.introLine3])
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: Tokens.spaceXs),
-                            child: Text(line, style: text),
+                          const SizedBox(height: Tokens.spaceMd),
+                          for (final line in [l.introLine1, l.introLine2, l.introLine3])
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: Tokens.spaceXs),
+                              child: Text(line, style: text),
+                            ),
+                          ...widget.extraLines,
+                          const SizedBox(height: Tokens.spaceLg),
+                          Text(l.introCity, style: muted.copyWith(fontWeight: FontWeight.w700)),
+                          const SizedBox(height: Tokens.spaceSm),
+                          Wrap(
+                            spacing: Tokens.spaceSm,
+                            runSpacing: Tokens.spaceSm,
+                            children: [
+                              for (final c in widget.cities)
+                                _CityButton(
+                                  city: c,
+                                  current: c == widget.current,
+                                  note: widget.cityNote?.call(c),
+                                  onTap: () => _close(c == widget.current ? null : c),
+                                ),
+                            ],
                           ),
-                        ...widget.extraLines,
-                        const SizedBox(height: Tokens.spaceLg),
-                        Text(l.introCity, style: muted.copyWith(fontWeight: FontWeight.w700)),
-                        const SizedBox(height: Tokens.spaceSm),
-                        Wrap(
-                          spacing: Tokens.spaceSm,
-                          runSpacing: Tokens.spaceSm,
-                          children: [
-                            for (final c in widget.cities)
-                              _CityButton(
-                                city: c,
-                                current: c == widget.current,
-                                note: widget.cityNote?.call(c),
-                                onTap: () => _close(c == widget.current ? null : c),
-                              ),
-                          ],
-                        ),
-                        const SizedBox(height: Tokens.spaceLg),
-                        Material(
-                          color: const Color(Tokens.colorUiRoute),
-                          borderRadius: BorderRadius.circular(Tokens.radiusPill),
-                          child: InkWell(
-                            key: const ValueKey('introGo'),
-                            borderRadius: BorderRadius.circular(Tokens.radiusPill),
-                            onTap: () => _close(null),
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(minHeight: 44),
-                              child: Center(
-                                child: Text(
-                                  l.introGo,
-                                  style: const TextStyle(
-                                    color: Color(Tokens.colorUiBackground),
-                                    fontSize: Tokens.fontHud,
-                                    fontWeight: FontWeight.w700,
+                          const SizedBox(height: Tokens.spaceLg),
+                          PadPrimary(
+                            child: Material(
+                              color: const Color(Tokens.colorUiRoute),
+                              borderRadius: BorderRadius.circular(Tokens.radiusPill),
+                              child: InkWell(
+                                key: const ValueKey('introGo'),
+                                borderRadius: BorderRadius.circular(Tokens.radiusPill),
+                                onTap: () => _close(null),
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(minHeight: 44),
+                                  child: Center(
+                                    child: Text(
+                                      l.introGo,
+                                      style: const TextStyle(
+                                        color: Color(Tokens.colorUiBackground),
+                                        fontSize: Tokens.fontHud,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -158,7 +165,10 @@ class _CityButton extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(city.name, style: const TextStyle(color: Color(Tokens.colorUiText), fontSize: Tokens.fontHud)),
+                Text(
+                  city.name,
+                  style: const TextStyle(color: Color(Tokens.colorUiText), fontSize: Tokens.fontHud),
+                ),
                 ?note,
               ],
             ),

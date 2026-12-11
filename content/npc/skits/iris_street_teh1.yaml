@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris walks along the bookshops of Enghelab Street opposite the University of Tehran gate, a bag of second-hand books on her shoulder.
+id: iris_street_teh1
+character: iris
+context: street
+city: tehran
+beats:
+  - npc:
+      en: "Oh, hi. Watch out, the books are heavy and the bag is wide. This street has a bookshop every ten steps. I've stopped at all of them. Twice."
+      cs: "Ahoj. Pozor, knihy jsou těžké a taška široká. Na téhle ulici je knihkupectví každých deset kroků. Zastavila jsem se ve všech. Dvakrát."
+    replies:
+      flirt:
+        en: "Can I carry the bag for you?"
+        cs: "Můžu ti tu tašku ponést?"
+      joke:
+        en: "Every ten steps? You'll be home next week."
+        cs: "Každých deset kroků? Doma budeš příští týden."
+      dry:
+        en: "What did you find?"
+        cs: "Co jsi našla?"
+    reactions:
+      flirt:
+        en: "You can carry half. Books don't like strangers."
+        cs: "Můžeš nést polovinu. Knihy nemají rády cizí."
+      joke:
+        en: "Next month. I still have the other side of the street."
+        cs: "Příští měsíc. Ještě mám druhou stranu ulice."
+      dry:
+        en: "A travel book from the sixties, a dictionary, and a novel without its last page."
+        cs: "Cestopis ze šedesátých let, slovník a román bez poslední stránky."
+  - npc:
+      en: "The best shops are the tiny ones in the passages. One shelf, one owner, one cat. The cat decides the prices."
+      cs: "Nejlepší obchůdky jsou ty malinké v pasážích. Jedna police, jeden majitel, jedna kočka. Ceny určuje kočka."
+    replies:
+      flirt:
+        en: "I'd let the cat decide everything about me."
+        cs: "Kočka smí rozhodnout o mně úplně všechno."
+      joke:
+        en: "Negotiating with a cat. Bold."
+        cs: "Smlouvat s kočkou. Odvážné."
+      dry:
+        en: "Show me one of them?"
+        cs: "Ukážeš mi jeden?"
+    reactions:
+      flirt:
+        en: "The cat would charge you double. It's picky."
+        cs: "Kočka by ti účtovala dvojnásobek. Je vybíravá."
+      joke:
+        en: "Don't. The cat always wins. It just blinks and you pay."
+        cs: "Nedělej to. Kočka vždycky vyhraje. Jen mrkne a zaplatíš."
+      dry:
+        en: "That one, behind the copy shop. Mind the step, it's older than the books."
+        cs: "Tamten, za kopírkou. Pozor na schod, je starší než ty knihy."
+  - npc:
+      en: "Students come out of the university gate at noon and the whole street fills up. It's the only time I walk faster than I read."
+      cs: "V poledne vyjdou studenti z univerzitní brány a celá ulice se zaplní. Je to jediná doba, kdy chodím rychleji, než čtu."
+    replies:
+      flirt:
+        en: "Walk slower with me. I'll keep the crowd away."
+        cs: "Jdi se mnou pomaleji. Udržím dav dál."
+      joke:
+        en: "You read while walking? In this traffic?"
+        cs: "Ty čteš za chůze? V téhle dopravě?"
+      dry:
+        en: "Did you study there?"
+        cs: "Studovala jsi tam?"
+    reactions:
+      flirt:
+        en: "Kind. Unrealistic, but kind."
+        cs: "Milé. Nereálné, ale milé."
+      joke:
+        en: "Only short poems. One per crossing."
+        cs: "Jen krátké básně. Jedna na přechod."
+      dry:
+        en: "Literature. Six years. I still come back for the books, not the lectures."
+        cs: "Literaturu. Šest let. Pořád se vracím kvůli knihám, ne kvůli přednáškám."
+  - npc:
+      en: "Look, the university gate across the street. Two concrete shells leaning together like an open book. I used to think it was built for me."
+      cs: "Podívej, univerzitní brána přes ulici. Dvě betonové skořepiny nakloněné k sobě jako otevřená kniha. Dřív jsem si myslela, že ji postavili kvůli mně."
+    replies:
+      flirt:
+        en: "Maybe it was."
+        cs: "Možná ano."
+      joke:
+        en: "A gate shaped like a book. Did they ever close it?"
+        cs: "Brána ve tvaru knihy. Zavřeli ji někdy?"
+      dry:
+        en: "It does look like a book."
+        cs: "Opravdu vypadá jako kniha."
+    reactions:
+      flirt:
+        en: "Then they built it a little late. But thank you."
+        cs: "Tak ji postavili trochu pozdě. Ale děkuju."
+      joke:
+        en: "Never. A closed book is a sad book."
+        cs: "Nikdy. Zavřená kniha je smutná kniha."
+      dry:
+        en: "Everyone sees something else. Engineers see a roof. I see chapter one."
+        cs: "Každý v tom vidí něco jiného. Inženýři střechu. Já první kapitolu."
+  - npc:
+      en: "Now the novel without the last page. I'll have to write my own ending. Or find the same book in another shop. Probably both."
+      cs: "A teď ten román bez poslední stránky. Budu si muset napsat vlastní konec. Nebo najít stejnou knihu v jiném obchodě. Asi obojí."
+    replies:
+      flirt:
+        en: "Give it a happy ending."
+        cs: "Dej mu šťastný konec."
+      joke:
+        en: "Maybe the last page was boring."
+        cs: "Třeba byla poslední stránka nudná."
+      dry:
+        en: "Good luck finding it."
+        cs: "Hodně štěstí při hledání."
+    reactions:
+      flirt:
+        en: "Maybe. It depends on who's reading it with me. Bye."
+        cs: "Možná. Záleží na tom, kdo ho bude číst se mnou. Ahoj."
+      joke:
+        en: "Then the shop did me a favour. Bye."
+        cs: "Tak mi ten obchod udělal službu. Ahoj."
+      dry:
+        en: "Thanks. Ten steps, then the next shop. Bye."
+        cs: "Díky. Deset kroků, pak další obchod. Ahoj."

@@ -13,6 +13,7 @@ import { tokens } from '../gen/tokens';
 import type { Tuning } from '../gen/tuning';
 import type { LoopApi } from '../loop';
 import { art, artImage, usable } from '../art';
+import { padRoot } from '../gamepad/focus';
 import { h } from '../minigames/dom';
 import { overlays } from '../pause';
 import { registerPhoneApp, type PhoneApi } from '../phone';
@@ -137,7 +138,8 @@ export function installShops(env: ShopsEnv): ShopsFeature {
 
   const openCard = (shop: Shop): void => {
     const release = overlays.open('shop');
-    const sheet = h('div.mg-sheet.shop-card', {});
+    // Controller (specs/gamepad.md v2): the first purchase has the focus, B / Menu = "Zpět".
+    const sheet = padRoot(h('div.mg-sheet.shop-card', {}), 'shop');
     const hi = shopHost(shop.id, chars.length);
     const host = hi >= 0 ? chars[hi]! : null;
     // Host bust (specs/art.md) and the skit under it, both kept across re-renders.
@@ -180,7 +182,7 @@ export function installShops(env: ShopsEnv): ShopsFeature {
         ...rows,
         beers > 0 ? h('p.shop-muted', {}, t('shopBeers', { n: beers })) : null,
         h('p.shop-muted', {}, t('cashHud', { cash: fleet.state.cash })),
-        h('button.mg-btn.ghost', { type: 'button', onclick: close }, t('shopBack'))));
+        h('button.mg-btn.ghost', { type: 'button', 'data-pad-close': '', onclick: close }, t('shopBack'))));
     };
     const buy = (id: string): void => {
       if (world.buy(id) === null) return;
