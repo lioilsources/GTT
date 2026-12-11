@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana walking fast along the wide Sudirman sidewalk from the Dukuh Atas MRT station in the morning heat, iced coffee in hand.
+id: dana_street_jkt1
+character: dana
+context: street
+city: jakarta
+beats:
+  - npc:
+      en: "Excuse me. Left side, please. Everyone walks on the left here, like the cars. Eight minutes to the office and it's already thirty-one degrees."
+      cs: "Promiň. Vlevo, prosím. Tady všichni chodí vlevo, jako auta. Osm minut do kanceláře a už je jednatřicet stupňů."
+    replies:
+      flirt:
+        en: "You make thirty-one degrees look easy."
+        cs: "S tebou vypadá jednatřicet stupňů snadno."
+      joke:
+        en: "Left side. Got it. My feet drive on the right."
+        cs: "Vlevo. Jasně. Moje nohy jezdí vpravo."
+      dry:
+        en: "Sorry. I'll move over."
+        cs: "Promiň. Uhnu."
+    reactions:
+      flirt:
+        en: "Easy is a performance. Underneath, I'm melting."
+        cs: "Snadné je to jen na pohled. Uvnitř se rozpouštím."
+      joke:
+        en: "Then retrain them. Quickly. The commuters won't wait."
+        cs: "Tak je přeuč. Rychle. Lidi do práce čekat nebudou."
+      dry:
+        en: "Thanks. Most people just stare at their phones."
+        cs: "Díky. Většina lidí jen zírá do telefonu."
+  - npc:
+      en: "The MRT was perfect. Cold, quiet, on time. Then you step out at Dukuh Atas and the city hits you like a hot towel."
+      cs: "Metro bylo dokonalé. Chladné, tiché, na čas. Pak vystoupíš na Dukuh Atas a město tě praští jako horký ručník."
+    replies:
+      flirt:
+        en: "A hot towel sounds relaxing with the right company."
+        cs: "S tou správnou společností zní horký ručník relaxačně."
+      joke:
+        en: "The city hugs everyone. Tightly."
+        cs: "Město objímá každého. Pevně."
+      dry:
+        en: "The station is impressive. Very new."
+        cs: "Ta stanice je působivá. Hodně nová."
+    reactions:
+      flirt:
+        en: "Relaxing is not on my schedule. Not before six."
+        cs: "Relaxace není v mém rozvrhu. Ne před šestou."
+      joke:
+        en: "Too tightly. I need a minute of air conditioning to recover."
+        cs: "Až moc pevně. Potřebuju minutu klimatizace, abych se vzpamatovala."
+      dry:
+        en: "Very new. I still enjoy it every morning. Don't tell anyone."
+        cs: "Hodně nová. Pořád si ji každé ráno užívám. Nikomu to neříkej."
+  - npc:
+      en: "My coffee is half ice by now. Es kopi susu, palm sugar, too sweet. I tell myself it's fuel."
+      cs: "Moje káva je teď napůl led. Es kopi susu, palmový cukr, moc sladká. Namlouvám si, že je to palivo."
+    replies:
+      flirt:
+        en: "Fuel that smells that good isn't fuel."
+        cs: "Palivo, co tak hezky voní, není palivo."
+      joke:
+        en: "Palm sugar is a vegetable. Technically."
+        cs: "Palmový cukr je zelenina. Technicky."
+      dry:
+        en: "Where do you get it?"
+        cs: "Kde ji bereš?"
+    reactions:
+      flirt:
+        en: "Fine. It's a treat. But I drink it fast, so it counts as fuel."
+        cs: "Dobře. Je to odměna. Ale piju ji rychle, takže se počítá jako palivo."
+      joke:
+        en: "I'm putting that in the next report. Without a source."
+        cs: "Dám to do příští zprávy. Bez zdroje."
+      dry:
+        en: "A cart by the station. Same man for six years. Same smile."
+        cs: "Vozík u stanice. Stejný pán šest let. Stejný úsměv."
+  - npc:
+      en: "Look at that. A pedestrian bridge, trees, people actually walking. Five years ago this was all just traffic."
+      cs: "Podívej. Lávka, stromy, lidi opravdu chodí pěšky. Před pěti lety tu byla jen doprava."
+    replies:
+      flirt:
+        en: "Then I picked a good year to be here."
+        cs: "Pak je tohle dobrý rok na návštěvu."
+      joke:
+        en: "Now it's traffic and people. Progress."
+        cs: "Teď je tu doprava a lidi. Pokrok."
+      dry:
+        en: "The sidewalks are wide. That helps."
+        cs: "Chodníky jsou široké. To pomáhá."
+    reactions:
+      flirt:
+        en: "A good year, and a good sidewalk. Don't push it."
+        cs: "Dobrý rok a dobrý chodník. Nepřeháněj to."
+      joke:
+        en: "Progress with sweat. Still progress."
+        cs: "Pokrok s potem. Pořád pokrok."
+      dry:
+        en: "Wide and shady. I could walk here every day. I do."
+        cs: "Široké a ve stínu. Mohla bych tu chodit každý den. A chodím."
+  - npc:
+      en: "That's my tower. Three minutes early. A miracle. Walk on the left, drink water, and don't stand still in the sun. Bye."
+      cs: "Tamto je moje věž. O tři minuty dřív. Zázrak. Chodit vlevo, pít vodu a nestát na slunci. Ahoj."
+    replies:
+      flirt:
+        en: "Same time tomorrow? I'll bring the coffee."
+        cs: "Zítra ve stejnou dobu? Přinesu kávu."
+      joke:
+        en: "Rules for survival. Noted."
+        cs: "Pravidla přežití. Zapsáno."
+      dry:
+        en: "Have a good day at work."
+        cs: "Ať se v práci daří."
+    reactions:
+      flirt:
+        en: "Too sweet, no straw. If you get it right, maybe. Bye."
+        cs: "Moc sladká, bez brčka. Když se trefíš, možná. Ahoj."
+      joke:
+        en: "Add one: never walk on the right. Bye."
+        cs: "Přidej jedno: nikdy nechodit vpravo. Ahoj."
+      dry:
+        en: "You too. Stay in the shade. Bye."
+        cs: "Tobě taky. Drž se ve stínu. Ahoj."

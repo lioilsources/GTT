@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo at the counter of an old corner bar on Balcarce in San Telmo late in the evening, ordering a bitter local herbal drink with cola. Nobody drives after drinking.
+id: theo_bar_bas1
+character: theo
+context: bar
+city: buenosaires
+beats:
+  - npc:
+      en: "I make coffee all day. At night I come here and drink something that tastes like a forest that has given up. Very relaxing."
+      cs: "Celý den dělám kafe. Večer sem chodím a piju něco, co chutná jako les, který to vzdal. Velmi uklidňující."
+    replies:
+      flirt:
+        en: "You make giving up look good."
+        cs: "Ty i vzdávání děláš přitažlivým."
+      joke:
+        en: "A depressed forest. Sounds healthy."
+        cs: "Depresivní les. Zní to zdravě."
+      dry:
+        en: "Herbal and bitter?"
+        cs: "Bylinné a hořké?"
+    reactions:
+      flirt:
+        en: "That's a nice thing to say about a bitter man."
+        cs: "To je hezké, co říct o hořkém člověku."
+      joke:
+        en: "It's medicinal. Allegedly. For everything except mornings."
+        cs: "Je to léčivé. Prý. Na všechno kromě rán."
+      dry:
+        en: "Herbal, bitter, with cola. The city's favourite contradiction."
+        cs: "Bylinné, hořké, s colou. Oblíbený rozpor tohohle města."
+  - npc:
+      en: "You're driving, so you get a soda. Or a cortado. They make a terrible cortado here. I love it. It has no ambition."
+      cs: "Řídíš, takže dostaneš sodu. Nebo cortado. Dělají tady hrozné cortado. Miluju ho. Nemá žádné ambice."
+    replies:
+      flirt:
+        en: "Order me what you'd drink."
+        cs: "Objednej mi, co bys pil ty."
+      joke:
+        en: "A coffee without ambition. Relatable."
+        cs: "Kafe bez ambicí. Chápu ho."
+      dry:
+        en: "Soda, thanks."
+        cs: "Sodu, díky."
+    reactions:
+      flirt:
+        en: "Cortado. Terrible. With love. Coming up."
+        cs: "Cortado. Hrozné. S láskou. Hned to bude."
+      joke:
+        en: "Exactly. It doesn't want to be photographed. Respect."
+        cs: "Přesně. Nechce být vyfocené. Respekt."
+      dry:
+        en: "Soda. From the siphon. The barman does it with a flourish."
+        cs: "Sodu. Ze sifonu. Barman to dělá s gestem."
+  - npc:
+      en: "This bar has been here a hundred years. The wood is dark from a century of elbows. No one has redesigned it. A miracle."
+      cs: "Tenhle bar tu je sto let. Dřevo ztmavlo od století loktů. Nikdo ho nepředělal. Zázrak."
+    replies:
+      flirt:
+        en: "Your elbow fits right in."
+        cs: "Tvůj loket sem přesně zapadá."
+      joke:
+        en: "Don't tell any designers."
+        cs: "Neříkej to žádným designérům."
+      dry:
+        en: "It feels old. In a good way."
+        cs: "Působí staře. V dobrém slova smyslu."
+    reactions:
+      flirt:
+        en: "My elbow has been here for three years. It's practically staff."
+        cs: "Můj loket tu je tři roky. Je to skoro zaměstnanec."
+      joke:
+        en: "I'd fight them. With a milk jug."
+        cs: "Bil bych se s nimi. Konvičkou na mléko."
+      dry:
+        en: "Old in the good way is the only way I accept."
+        cs: "Staře v dobrém je jediné, co přijímám."
+  - npc:
+      en: "There's a tango on the radio from 1940. Scratchy. The barman sings along. Badly. Nobody stops him. That's culture."
+      cs: "V rádiu hraje tango z roku 1940. Chraptivé. Barman si zpívá. Špatně. Nikdo ho nezastaví. To je kultura."
+    replies:
+      flirt:
+        en: "Sing with him. I'd listen."
+        cs: "Zazpívej s ním. Budu poslouchat."
+      joke:
+        en: "Badly in tune with a scratchy record. Perfect."
+        cs: "Špatně do chraptivé desky. Dokonalé."
+      dry:
+        en: "Old records sound warm."
+        cs: "Staré desky zní teple."
+    reactions:
+      flirt:
+        en: "No. My voice is for complaining about milk foam only."
+        cs: "Ne. Můj hlas je jen na stěžování si na mléčnou pěnu."
+      joke:
+        en: "Two wrongs make a classic. That's my philosophy."
+        cs: "Dvě chyby dají klasiku. To je moje filozofie."
+      dry:
+        en: "Warm, yes. I own that record. On vinyl. Obviously."
+        cs: "Teple, ano. Tu desku mám. Na vinylu. Samozřejmě."
+  - npc:
+      en: "Okay. I open the café at seven. One more forest, then home. Drive slowly on Balcarce, the cobbles eat tyres."
+      cs: "Dobře. V sedm otvírám kavárnu. Ještě jeden les a domů. Na Balcarce jeď pomalu, dlažba žere pneumatiky."
+    replies:
+      flirt:
+        en: "Come find me for coffee at seven?"
+        cs: "Najdu tě na kafe v sedm?"
+      joke:
+        en: "Say hi to the forest."
+        cs: "Pozdravuj ten les."
+      dry:
+        en: "Thanks. Night, Theo."
+        cs: "Díky. Dobrou, Theo."
+    reactions:
+      flirt:
+        en: "At seven I'm a different person. But yes. Come."
+        cs: "V sedm jsem jiný člověk. Ale ano. Přijď."
+      joke:
+        en: "It says hi back. Bitterly. Night."
+        cs: "Les pozdravuje zpátky. Hořce. Dobrou."
+      dry:
+        en: "Night. Remember: the terrible cortado. Ask for it by feeling."
+        cs: "Dobrou. Pamatuj: to hrozné cortado. Objednej si ho citem."

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana right after she beat the player at air hockey in an arcade in Sawah Besar, sheltering from the afternoon downpour.
+id: dana_minigame_lose_jkt1
+character: dana
+context: minigame_lose
+city: jakarta
+beats:
+  - npc:
+      en: "Seven to three. Air hockey in Sawah Besar while the afternoon rain floods the street outside. I came in to stay dry. Winning was a bonus."
+      cs: "Sedm ku třem. Vzdušný hokej v Sawah Besaru, zatímco odpolední liják venku zaplavuje ulici. Přišla jsem se schovat. Výhra byla bonus."
+    replies:
+      flirt:
+        en: "You play like you run meetings. Fast and ruthless."
+        cs: "Hraješ, jako vedeš porady. Rychle a nemilosrdně."
+      joke:
+        en: "The table tilts toward me. I checked."
+        cs: "Ten stůl se naklání ke mně. Zkontrolováno."
+      dry:
+        en: "Good game. Your defence was solid."
+        cs: "Dobrá hra. Obranu máš pevnou."
+    reactions:
+      flirt:
+        en: "Fast and ruthless. I'll put that in my next review."
+        cs: "Rychle a nemilosrdně. Dám si to do příštího hodnocení."
+      joke:
+        en: "Then the puck would slide your way. It didn't."
+        cs: "Pak by puk jezdil k tobě. Nejezdil."
+      dry:
+        en: "Defence first, then counterattack. Same as budgets."
+        cs: "Nejdřív obrana, pak protiútok. Stejně jako u rozpočtů."
+  - npc:
+      en: "I have a call in forty minutes. The rain will stop in thirty. It always stops just before I have to leave."
+      cs: "Za čtyřicet minut mám hovor. Déšť skončí za třicet. Vždycky skončí těsně předtím, než musím odejít."
+    replies:
+      flirt:
+        en: "Then we have thirty minutes."
+        cs: "Tak máme třicet minut."
+      joke:
+        en: "The rain has your calendar. It's spying on you."
+        cs: "Ten déšť má tvůj kalendář. Špehuje tě."
+      dry:
+        en: "Rematch while we wait?"
+        cs: "Odveta, než to přejde?"
+    reactions:
+      flirt:
+        en: "Thirty minutes is a long time for me. Don't waste it."
+        cs: "Třicet minut je pro mě dlouhá doba. Neplýtvej jí."
+      joke:
+        en: "Then it knows I'm free now. Smart rain."
+        cs: "Pak ví, že teď mám volno. Chytrý déšť."
+      dry:
+        en: "Rematch. Same rules. Same result, probably."
+        cs: "Odveta. Stejná pravidla. Nejspíš stejný výsledek."
+  - npc:
+      en: "The boy at the counter is selling iced sweet tea in plastic bags with a straw. Very Jakarta. I'm buying two."
+      cs: "Kluk u pultu prodává ledový sladký čaj v igelitových sáčcích s brčkem. Hodně jakartské. Kupuju dva."
+    replies:
+      flirt:
+        en: "One for me? I'll take it as a peace offering."
+        cs: "Jeden pro mě? Beru to jako mírovou nabídku."
+      joke:
+        en: "Tea in a bag. Your office would never allow that."
+        cs: "Čaj v sáčku. Tvoje kancelář by to nikdy nedovolila."
+      dry:
+        en: "Thanks. That's kind."
+        cs: "Díky. To je od tebe milé."
+    reactions:
+      flirt:
+        en: "It's not peace. It's hydration. But fine, call it peace."
+        cs: "Není to mír. Je to hydratace. Ale dobře, říkej tomu mír."
+      joke:
+        en: "My office doesn't know about this place. Keep it that way."
+        cs: "Moje kancelář o tomhle místě neví. Ať to tak zůstane."
+      dry:
+        en: "You lost. You need sugar. It's management."
+        cs: "Prohráno. Potřebuješ cukr. To je management."
+  - npc:
+      en: "Look at the machine next to us. Someone set the high score at nine in the morning. Who plays air hockey at nine?"
+      cs: "Podívej na automat vedle. Někdo tu nastavil rekord v devět ráno. Kdo hraje vzdušný hokej v devět?"
+    replies:
+      flirt:
+        en: "Someone avoiding a meeting, probably."
+        cs: "Asi někdo, kdo utíká před poradou."
+      joke:
+        en: "You, before work? Be honest."
+        cs: "Ty, před prací? Buď upřímná."
+      dry:
+        en: "Someone with free mornings. Lucky person."
+        cs: "Někdo, kdo má volná rána. Šťastlivec."
+    reactions:
+      flirt:
+        en: "If you find them, send them to me. I'll hire them."
+        cs: "Jestli ho najdeš, pošli mi ho. Najmu ho."
+      joke:
+        en: "I'm in the office at seven. Air hockey is evening work."
+        cs: "V sedm jsem v kanceláři. Vzdušný hokej je večerní práce."
+      dry:
+        en: "Free mornings. I've heard of them. In books."
+        cs: "Volná rána. Slyšela jsem o nich. V knížkách."
+  - npc:
+      en: "The rain stopped. Of course. Thirty minutes exactly. Thank you for the game. It was the best part of this Tuesday."
+      cs: "Přestalo pršet. Samozřejmě. Přesně třicet minut. Díky za hru. Byla to nejlepší část tohohle úterý."
+    replies:
+      flirt:
+        en: "Let's make it every Tuesday."
+        cs: "Udělejme z toho každé úterý."
+      joke:
+        en: "Next time I'll bring my own puck."
+        cs: "Příště si přinesu vlastní puk."
+      dry:
+        en: "Good luck with the call."
+        cs: "Hodně štěstí s tím hovorem."
+    reactions:
+      flirt:
+        en: "Every Tuesday is ambitious. I'll check my calendar. And the forecast."
+        cs: "Každé úterý je ambiciózní. Zkontroluju kalendář. A předpověď."
+      joke:
+        en: "The puck isn't the problem. Bye."
+        cs: "Puk není ten problém. Ahoj."
+      dry:
+        en: "Thanks. I'll need it. Bye."
+        cs: "Díky. Budu ho potřebovat. Ahoj."

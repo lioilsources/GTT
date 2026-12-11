@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Maya in Plaza San Martín in November under jacaranda trees in full purple bloom, trying to get a shot before the light goes.
+id: maya_street_bas1
+character: maya
+context: street
+city: buenosaires
+beats:
+  - npc:
+      en: "Stop! Don't step there. That purple carpet is jacaranda flowers and I need it untouched for five more minutes."
+      cs: "Stůj! Tam nešlapej. Ten fialový koberec jsou květy jakarandy a potřebuju ho nedotčený ještě pět minut."
+    replies:
+      flirt:
+        en: "For you, I'll float."
+        cs: "Kvůli tobě se budu vznášet."
+      joke:
+        en: "I'll walk on my hands."
+        cs: "Půjdu po rukou."
+      dry:
+        en: "Sorry. I'll go around."
+        cs: "Promiň. Obejdu to."
+    reactions:
+      flirt:
+        en: "Floating would be great content. Do it."
+        cs: "Vznášení by byl skvělý obsah. Do toho."
+      joke:
+        en: "Please do. And I film it. Viral by dinner."
+        cs: "Prosím. A já to natočím. Do večeře virál."
+      dry:
+        en: "Thank you. A person who respects flowers. Rare."
+        cs: "Děkuju. Člověk, který respektuje květiny. Vzácnost."
+  - npc:
+      en: "Two weeks a year the whole city turns purple. Two weeks. Every influencer in Buenos Aires is under one of these trees right now."
+      cs: "Dva týdny v roce celé město zfialoví. Dva týdny. Každá influencerka v Buenos Aires teď stojí pod jedním z těchhle stromů."
+    replies:
+      flirt:
+        en: "You're the only one I see."
+        cs: "Já vidím jen tebe."
+      joke:
+        en: "A tree shortage. Very serious."
+        cs: "Nedostatek stromů. Velmi vážné."
+      dry:
+        en: "It's beautiful. Short but beautiful."
+        cs: "Je to nádhera. Krátká, ale nádhera."
+    reactions:
+      flirt:
+        en: "Good. Keep it that way. Ignore the girl with the ring light."
+        cs: "Dobře. Tak to nech. Ignoruj tu holku s kruhovým světlem."
+      joke:
+        en: "I booked this one at seven in the morning. Mentally."
+        cs: "Tenhle jsem si zabrala v sedm ráno. Mentálně."
+      dry:
+        en: "Short and beautiful. That's also my ideal video length."
+        cs: "Krátké a krásné. To je i moje ideální délka videa."
+  - npc:
+      en: "The flowers fall in your hair, your coffee, your car. Sticky purple everywhere. Nobody complains. That's the magic."
+      cs: "Květy padají do vlasů, do kafe, do auta. Všude lepkavá fialová. Nikdo si nestěžuje. V tom je kouzlo."
+    replies:
+      flirt:
+        en: "You have one in your hair now."
+        cs: "Teď jednu máš ve vlasech."
+      joke:
+        en: "My car is purple now. Free paint job."
+        cs: "Moje auto je teď fialové. Lakování zdarma."
+      dry:
+        en: "Sticky. Good to know."
+        cs: "Lepkavé. Dobré vědět."
+    reactions:
+      flirt:
+        en: "Leave it. It's on brand."
+        cs: "Nech ji tam. Hodí se ke značce."
+      joke:
+        en: "Free paint job for two weeks. Then rust. Ha!"
+        cs: "Lakování zdarma na dva týdny. Pak rez. Cha!"
+      dry:
+        en: "Sticky and gorgeous. My two favourite things."
+        cs: "Lepkavé a nádherné. Moje dvě oblíbené věci."
+  - npc:
+      en: "The sun is behind the tower now. Look, the light comes through the leaves purple. Can you stand there? Back to me. Look at the Kavanagh."
+      cs: "Slunce je teď za tou věží. Podívej, světlo prochází listy fialově. Stoupneš si tam? Zády ke mně. Dívej se na Kavanagh."
+    replies:
+      flirt:
+        en: "Only if you're in the next one."
+        cs: "Jen když budeš v dalším ty."
+      joke:
+        en: "Mysterious stranger, purple edition."
+        cs: "Tajemná záda, fialová edice."
+      dry:
+        en: "Here? Okay."
+        cs: "Tady? Dobře."
+    reactions:
+      flirt:
+        en: "Deal. You hold the phone. Don't cut off my feet."
+        cs: "Platí. Ty držíš mobil. Neusekni mi nohy."
+      joke:
+        en: "Exactly that. That will be the caption."
+        cs: "Přesně tohle. To bude popisek."
+      dry:
+        en: "Perfect. Don't move. Don't breathe. Okay, breathe."
+        cs: "Dokonalé. Nehýbej se. Nedýchej. Dobře, dýchej."
+  - npc:
+      en: "Got it. Purple light, old tower, mysterious back. Thank you. I'm going to edit on a bench with a medialuna."
+      cs: "Mám to. Fialové světlo, stará věž, tajemná záda. Díky. Jdu to stříhat na lavičku s medialunou."
+    replies:
+      flirt:
+        en: "Send me the photo?"
+        cs: "Pošleš mi tu fotku?"
+      joke:
+        en: "Credit the back."
+        cs: "Uveď ta záda jako autora."
+      dry:
+        en: "Good luck with the edit."
+        cs: "Hodně štěstí se střihem."
+    reactions:
+      flirt:
+        en: "If it gets a thousand likes, yes. Maybe sooner."
+        cs: "Když dostane tisíc lajků, tak ano. Možná dřív."
+      joke:
+        en: "The back gets a tag. The face stays a secret. Ciao!"
+        cs: "Záda dostanou označení. Obličej zůstane tajemstvím. Čau!"
+      dry:
+        en: "Thanks. Mind the petals on your windscreen."
+        cs: "Díky. Pozor na okvětní lístky na předním skle."

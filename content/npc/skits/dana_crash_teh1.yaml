@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player just tapped Dana's car in stop-and-go evening traffic on Valiasr Street, under the plane trees. Light scratch, nobody hurt.
+id: dana_crash_teh1
+character: dana
+context: crash
+city: tehran
+beats:
+  - npc:
+      en: "Stop. Just stop. Valiasr at six in the evening moves at walking speed, and you still found a way to hit me. Impressive, honestly."
+      cs: "Stůj. Prostě stůj. Valiasr v šest večer jede krokem, a stejně se ti povedlo do mě ťuknout. Upřímně, obdivuhodné."
+    replies:
+      flirt:
+        en: "Maybe I just wanted to meet you."
+        cs: "Možná tě jen chci poznat."
+      joke:
+        en: "Walking speed is still a speed."
+        cs: "I krok je rychlost."
+      dry:
+        en: "Sorry, that was me. Are you hurt?"
+        cs: "Promiň, to je moje chyba. Nejsi zraněná?"
+    reactions:
+      flirt:
+        en: "There are easier ways. A hello, for example."
+        cs: "Jsou i jednodušší způsoby. Třeba pozdrav."
+      joke:
+        en: "Thank you, physics teacher. Noted."
+        cs: "Děkuju, pane učiteli fyziky. Zapsáno."
+      dry:
+        en: "I'm fine. Nobody's hurt. Thank you for asking first."
+        cs: "Jsem v pořádku. Nikomu nic není. Díky, že tohle byla první otázka."
+  - npc:
+      en: "Scratch on the bumper. Small. Let's pull in by the curb, there's room next to the water channel. Mind the channel, it's deeper than it looks."
+      cs: "Škrábanec na nárazníku. Malý. Zajeďme ke kraji, vedle strouhy je místo. Pozor na tu strouhu, je hlubší, než vypadá."
+    replies:
+      flirt:
+        en: "Lead the way. I'll follow closely. Not that closely."
+        cs: "Veď. Pojedu těsně za tebou. Ne zas tak těsně."
+      joke:
+        en: "One wheel in the channel and this becomes a much longer evening."
+        cs: "Jedno kolo ve strouze a z tohohle je mnohem delší večer."
+      dry:
+        en: "Pulling in now. Hazard lights on."
+        cs: "Zajíždím ke kraji. Výstražná světla zapnutá."
+    reactions:
+      flirt:
+        en: "Not that closely is exactly the right distance. Good."
+        cs: "Ne zas tak těsně je přesně ta správná vzdálenost. Dobře."
+      joke:
+        en: "I don't have a longer evening. I have a calendar."
+        cs: "Já nemám delší večer. Já mám kalendář."
+      dry:
+        en: "Hazards on. Thank you. Efficient."
+        cs: "Výstražná světla svítí. Děkuju. Efektivní."
+  - npc:
+      en: "I was taking a box of cream puffs to the office. Twenty-four. Let me check. Still twenty-four. Still round. The day isn't lost."
+      cs: "Vezla jsem do kanceláře krabici větrníčků. Dvacet čtyři. Moment, zkontroluju. Pořád dvacet čtyři. Pořád kulaté. Den není ztracený."
+    replies:
+      flirt:
+        en: "Lucky office. Lucky pastry."
+        cs: "Šťastná kancelář. Šťastné pečivo."
+      joke:
+        en: "One for the witness? For the report."
+        cs: "Jeden pro svědka? Do protokolu."
+      dry:
+        en: "Good. Nothing broke that matters."
+        cs: "Dobře. Nerozbilo se nic důležitého."
+    reactions:
+      flirt:
+        en: "The pastry is lucky. The office has a deadline."
+        cs: "Pečivo má štěstí. Kancelář má termín."
+      joke:
+        en: "Twenty-four people, twenty-four puffs. The math doesn't allow witnesses."
+        cs: "Dvacet čtyři lidí, dvacet čtyři větrníčků. Matematika svědky nepřipouští."
+      dry:
+        en: "Exactly. A bumper can wait. Pastry can't."
+        cs: "Přesně. Nárazník počká. Pečivo ne."
+  - npc:
+      en: "Photos of both cars, numbers exchanged, done. The traffic hasn't moved anyway. We could do this twice and still be ahead of it."
+      cs: "Fotky obou aut, výměna čísel, hotovo. Doprava se stejně nepohnula. Mohli bychom to udělat dvakrát a pořád být napřed."
+    replies:
+      flirt:
+        en: "Then let's take our time."
+        cs: "Tak si dejme na čas."
+      joke:
+        en: "Best traffic jam I've ever been in."
+        cs: "Nejlepší zácpa mého života."
+      dry:
+        en: "Sending my number now."
+        cs: "Posílám ti číslo."
+    reactions:
+      flirt:
+        en: "Our time is eleven minutes. Then the light turns green."
+        cs: "Náš čas je jedenáct minut. Pak naskočí zelená."
+      joke:
+        en: "Low bar. Valiasr at rush hour. Still, thank you."
+        cs: "Nízká laťka. Valiasr ve špičce. Stejně děkuju."
+      dry:
+        en: "Received. Saved as 'Valiasr bump'. Fitting."
+        cs: "Došlo. Uložené jako „ťukanec na Valiasru“. Sedí to."
+  - npc:
+      en: "Done. Nine minutes. On Valiasr, a record. Keep your distance under the plane trees, the shade hides brake lights. Bye."
+      cs: "Hotovo. Devět minut. Na Valiasru rekord. Pod platany drž odstup, ve stínu nejsou vidět brzdová světla. Ahoj."
+    replies:
+      flirt:
+        en: "Save me a cream puff next time."
+        cs: "Příště mi schovej jeden větrníček."
+      joke:
+        en: "I'll honk before I hit anything."
+        cs: "Než do něčeho narazím, zatroubím."
+      dry:
+        en: "Will do. Sorry again."
+        cs: "Budu. Ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "Next time, no bumpers involved. Then we'll talk pastry. Bye."
+        cs: "Příště bez nárazníků. Pak se pobavíme o pečivu. Ahoj."
+      joke:
+        en: "Everybody here honks. Better plan: don't hit anything. Bye."
+        cs: "Tady troubí všichni. Lepší plán: do ničeho nenaraz. Ahoj."
+      dry:
+        en: "Apology accepted. Twice. Bye."
+        cs: "Omluva přijata. Dvakrát. Ahoj."

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Jules right after the player beat him at the shooting gallery by the Vuelta de Rocha in La Boca, with painted tin houses all around.
+id: jules_minigame_win_bas1
+character: jules
+context: minigame_win
+city: buenosaires
+beats:
+  - npc:
+      en: "Six tin ducks for you, two for me. I aim like I tune. Roughly, and with a lot of confidence."
+      cs: "Šest plechových kachen pro tebe, dvě pro mě. Mířím, jako ladím. Zhruba a s velkou sebedůvěrou."
+    replies:
+      flirt:
+        en: "The confidence suits you."
+        cs: "Ta sebedůvěra ti sluší."
+      joke:
+        en: "The ducks felt sorry for you."
+        cs: "Kachnám tě bylo líto."
+      dry:
+        en: "You were close a few times."
+        cs: "Párkrát to bylo těsně."
+    reactions:
+      flirt:
+        en: "Thanks. It's the only thing in tune today."
+        cs: "Díky. Jediná věc, co je dneska naladěná."
+      joke:
+        en: "They did. One of them waved."
+        cs: "Bylo. Jedna mi zamávala."
+      dry:
+        en: "Close. In music, close is a wrong note."
+        cs: "Těsně. V hudbě je těsně falešný tón."
+  - npc:
+      en: "The guy at the stand gave you the prize. A plastic flower. Very serious ceremony. He even nodded."
+      cs: "Chlapík u stánku ti dal cenu. Plastovou květinu. Velmi vážný obřad. Dokonce kývl."
+    replies:
+      flirt:
+        en: "Here. It's yours now."
+        cs: "Tady. Teď je tvoje."
+      joke:
+        en: "I'll put it in a glass of soda."
+        cs: "Dám ji do sklenice se sodou."
+      dry:
+        en: "It's a nice flower."
+        cs: "Je to hezká květina."
+    reactions:
+      flirt:
+        en: "For me? I'll put it on the guitar. Instant romance."
+        cs: "Pro mě? Dám ji na kytaru. Okamžitá romantika."
+      joke:
+        en: "Good. It will outlive every real plant in my flat."
+        cs: "Dobře. Přežije každou skutečnou rostlinu v mém bytě."
+      dry:
+        en: "Nice and immortal. The best kind of flower."
+        cs: "Hezká a nesmrtelná. Nejlepší druh květiny."
+  - npc:
+      en: "I play on the corner here on weekends. The houses are so colourful the tourists don't look at me. I'm the beige thing."
+      cs: "O víkendech hraju tady na rohu. Domy jsou tak barevné, že se na mě turisti nedívají. Já jsem ta béžová věc."
+    replies:
+      flirt:
+        en: "I'd look at you."
+        cs: "Já se na tebe dívám."
+      joke:
+        en: "Paint your guitar blue and yellow."
+        cs: "Natři si kytaru modrožlutě."
+      dry:
+        en: "The houses are amazing."
+        cs: "Ty domy jsou úžasné."
+    reactions:
+      flirt:
+        en: "Then you're my audience. Come Saturday."
+        cs: "Tak jsi moje publikum. Přijď v sobotu."
+      joke:
+        en: "Then I'd match a wall. Still invisible."
+        cs: "Pak bych splýval se zdí. Pořád neviditelný."
+      dry:
+        en: "Old ship paint, they say. Whatever was left at the port."
+        cs: "Prý stará lodní barva. Co zbylo v přístavu."
+  - npc:
+      en: "The river smells today. They call the water lion-coloured. I call it coffee with too much milk."
+      cs: "Řeka dneska voní. Vodě se tu říká lví barva. Já tomu říkám kafe s moc mlékem."
+    replies:
+      flirt:
+        en: "Let's get real coffee instead."
+        cs: "Pojďme radši na skutečné kafe."
+      joke:
+        en: "A lion with milk. Poetic."
+        cs: "Lev s mlékem. Poetické."
+      dry:
+        en: "The river is huge here."
+        cs: "Řeka je tady obrovská."
+    reactions:
+      flirt:
+        en: "Real coffee. With you. I'll bring the flower."
+        cs: "Skutečné kafe. S tebou. Vezmu tu květinu."
+      joke:
+        en: "That's my next song title. Don't steal it."
+        cs: "To je název mé příští písničky. Neukradni ho."
+      dry:
+        en: "So huge it thinks it's the sea. It isn't. Don't tell it."
+        cs: "Tak obrovská, že si myslí, že je moře. Není. Neříkej jí to."
+  - npc:
+      en: "Okay. I'm going to practise. Guitar first, then aim. Rematch next week, same ducks."
+      cs: "Dobře. Jdu trénovat. Nejdřív kytaru, pak mušku. Odveta příští týden, stejné kachny."
+    replies:
+      flirt:
+        en: "I'll come to hear the guitar."
+        cs: "Přijdu si poslechnout tu kytaru."
+      joke:
+        en: "The ducks will be ready."
+        cs: "Kachny budou připravené."
+      dry:
+        en: "Next week. Deal."
+        cs: "Příští týden. Platí."
+    reactions:
+      flirt:
+        en: "Second row. Next to the flower."
+        cs: "Druhá řada. Vedle té květiny."
+      joke:
+        en: "The ducks are always ready. That's their whole job."
+        cs: "Kachny jsou připravené vždycky. To je celá jejich práce."
+      dry:
+        en: "Deal. Bring your steady hands."
+        cs: "Platí. Přines si klidné ruce."

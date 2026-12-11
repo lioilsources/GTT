@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo right after beating the player at billiards in the Karimkhan Billiard Hall, then celebrating with a glass of tea and a pastry.
+id: theo_minigame_lose_teh1
+character: theo
+context: minigame_lose
+city: tehran
+beats:
+  - npc:
+      en: "Eight ball, corner pocket. On the old table by the window, the one with the faded cloth. It rolls left. I know where the ball curves. Sorry. Not sorry."
+      cs: "Osmička, rohová kapsa. Na starém stole u okna, s vybledlým suknem. Táhne doleva. Vím, kam koule zahne. Promiň. Vlastně ne."
+    replies:
+      flirt:
+        en: "You can beat me any time."
+        cs: "Porážet mě můžeš kdykoli."
+      joke:
+        en: "The table is on your team. That's two against one."
+        cs: "Stůl hraje za tebe. To je dva na jednoho."
+      dry:
+        en: "Good game. You know the table well."
+        cs: "Dobrá hra. Ten stůl znáš."
+    reactions:
+      flirt:
+        en: "Careful. I'll take you up on that. Every Thursday."
+        cs: "Pozor. Beru tě za slovo. Každý čtvrtek."
+      joke:
+        en: "The table and me. We have an understanding."
+        cs: "Stůl a já. Máme dohodu."
+      dry:
+        en: "Two years on this table. It's like an old espresso machine. Moody, but honest."
+        cs: "Dva roky na tomhle stole. Je jako starý espresso kávovar. Náladový, ale poctivý."
+  - npc:
+      en: "The owner here makes the best tea in the area. In a samovar. Older than both of us. He says it's from his grandmother. I believe him."
+      cs: "Majitel tady dělá nejlepší čaj v okolí. V samovaru. Je starší než my oba. Říká, že je po babičce. Věřím mu."
+    replies:
+      flirt:
+        en: "Pour me a glass. From your hand."
+        cs: "Nalej mi sklenku. Svou rukou."
+      joke:
+        en: "A barista praising tea. Write that down."
+        cs: "Barista chválí čaj. Zapiš si to."
+      dry:
+        en: "I'll have one."
+        cs: "Dám si."
+    reactions:
+      flirt:
+        en: "From my hand. Two sugar cubes. And no spilling. Pressure."
+        cs: "Mou rukou. Dvě kostky cukru. A nic nevylít. Tlak."
+      joke:
+        en: "Write it down. Then burn it."
+        cs: "Zapiš si to. A pak to spal."
+      dry:
+        en: "Good. Let it steep. He gets upset if you rush the tea."
+        cs: "Dobře. Nech ho louhovat. Když čaj uspěcháš, naštve se."
+  - npc:
+      en: "You played well, though. That long shot in the third game. I didn't expect it. The whole hall went quiet. Then the samovar whistled."
+      cs: "Ale hraješ dobře. Ta dlouhá rána ve třetí hře. Tu jsem nečekal. Celá herna ztichla. Pak zapískal samovar."
+    replies:
+      flirt:
+        en: "I wanted to impress you."
+        cs: "Šlo mi o to udělat na tebe dojem."
+      joke:
+        en: "The samovar was cheering for me."
+        cs: "Samovar mi fandil."
+      dry:
+        en: "Thanks. Lucky shot."
+        cs: "Díky. Šťastná rána."
+    reactions:
+      flirt:
+        en: "Mission accomplished. Partly. You still lost."
+        cs: "Mise splněna. Částečně. Pořád je to prohra."
+      joke:
+        en: "The samovar cheers for everyone. It's a samovar."
+        cs: "Samovar fandí všem. Je to samovar."
+      dry:
+        en: "Lucky shots count. Ask any barista about latte art."
+        cs: "Šťastné rány se počítají. Zeptej se kteréhokoli baristy na latte art."
+  - npc:
+      en: "Here, have a pastry. Saffron and cardamom. I bring them from the bakery near the café. Peace offering for the beating."
+      cs: "Tady, vezmi si zákusek. Šafrán a kardamom. Nosím je z pekárny vedle kavárny. Smírčí dar za tu porážku."
+    replies:
+      flirt:
+        en: "Peace accepted. With sugar."
+        cs: "Smír přijat. S cukrem."
+      joke:
+        en: "I'll accept the pastry. Not the beating."
+        cs: "Zákusek beru. Porážku ne."
+      dry:
+        en: "Thanks. That smells great."
+        cs: "Díky. To voní skvěle."
+    reactions:
+      flirt:
+        en: "Good. Sugar makes everything easier. Even losing."
+        cs: "Dobře. Cukr všechno usnadní. I prohru."
+      joke:
+        en: "The beating comes with the pastry. Package deal."
+        cs: "Porážka je k zákusku. Balíček."
+      dry:
+        en: "Cardamom. It's the best smell in the city. Fight me."
+        cs: "Kardamom. Nejlepší vůně ve městě. Klidně se hádej."
+  - npc:
+      en: "Okay. I should go. I open the café at seven. Thanks for the game. Next Thursday, rematch, same table. Bring cardamom."
+      cs: "Dobře. Musím jít. Kavárnu otevírám v sedm. Díky za hru. Příští čtvrtek odveta, stejný stůl. Přines kardamom."
+    replies:
+      flirt:
+        en: "Thursday. I'll be here. For you."
+        cs: "Čtvrtek. Budu tady. Kvůli tobě."
+      joke:
+        en: "I'll bring a new table. One that rolls right."
+        cs: "Přinesu nový stůl. Takový, co táhne doprava."
+      dry:
+        en: "Deal. See you Thursday."
+        cs: "Platí. Uvidíme se ve čtvrtek."
+    reactions:
+      flirt:
+        en: "For me? Or for the rematch? Either way. Bye."
+        cs: "Kvůli mně? Nebo kvůli odvetě? Obojí platí. Ahoj."
+      joke:
+        en: "No. That's cheating. Bye."
+        cs: "Ne. To je podvod. Ahoj."
+      dry:
+        en: "Thursday. Seven sharp. Bye."
+        cs: "Čtvrtek. V sedm přesně. Ahoj."

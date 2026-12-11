@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – The player tapped Dana's car in a crawling monsoon-rain jam on Jalan Sudirman, motorbikes squeezing past on the left. Light scratch, nobody hurt.
+id: dana_crash_jkt1
+character: dana
+context: crash
+city: jakarta
+beats:
+  - npc:
+      en: "Stop. Just stop. Sudirman at rush hour, monsoon rain, we move one metre a minute, and you still found a way to hit me."
+      cs: "Stůj. Prostě stůj. Sudirman ve špičce, monzunový liják, jedeme metr za minutu a ty stejně najdeš způsob, jak do mě ťuknout."
+    replies:
+      flirt:
+        en: "You still look calm. Annoyingly calm."
+        cs: "Pořád vypadáš klidně. Až otravně klidně."
+      joke:
+        en: "Technically, that was the fastest anyone moved all morning."
+        cs: "Technicky vzato to byl nejrychlejší pohyb celého rána."
+      dry:
+        en: "Sorry, that's on me. Are you hurt?"
+        cs: "Promiň, to je moje chyba. Nejsi zraněná?"
+    reactions:
+      flirt:
+        en: "Calm is a skill. I practise it in this traffic every day."
+        cs: "Klid je dovednost. V téhle dopravě ji trénuju každý den."
+      joke:
+        en: "Then congratulations. You won the slowest race in Jakarta."
+        cs: "Pak gratuluju. Vítězství v nejpomalejším závodě Jakarty je tvoje."
+      dry:
+        en: "I'm fine. Nobody's hurt. Thank you for asking first."
+        cs: "Jsem v pořádku. Nikomu nic není. Díky, že tohle byla první otázka."
+  - npc:
+      en: "Scratch on the bumper. Small. Ten motorbikes are already squeezing past us on the left. Let's not block them all day."
+      cs: "Škrábanec na nárazníku. Malý. Vlevo kolem nás se už protlačuje deset motorek. Neblokujme je celý den."
+    replies:
+      flirt:
+        en: "Lead the way. I'll stay close. Not that close."
+        cs: "Veď. Budu se držet blízko. Ne zas tak blízko."
+      joke:
+        en: "They'll get through. They always get through."
+        cs: "Oni projedou. Oni projedou vždycky."
+      dry:
+        en: "Pulling over to the side lane. Hazards on."
+        cs: "Zajíždím do krajního pruhu. Výstražná světla zapnutá."
+    reactions:
+      flirt:
+        en: "Not that close is exactly the right distance. Good."
+        cs: "Ne zas tak blízko je přesně ta správná vzdálenost. Dobře."
+      joke:
+        en: "True. A motorbike in Jakarta could get through a keyhole."
+        cs: "Pravda. Motorka v Jakartě projede i klíčovou dírkou."
+      dry:
+        en: "Hazards on. Thank you. Efficient."
+        cs: "Výstražná světla svítí. Děkuju. Efektivní."
+  - npc:
+      en: "I had a box of martabak for my team on the seat. Let me check. Still warm. Still in one piece. The meeting is saved."
+      cs: "Na sedadle jsem vezla týmu krabici martabaku. Moment, zkontroluju. Pořád teplý. Pořád v celku. Porada je zachráněná."
+    replies:
+      flirt:
+        en: "Lucky team. Lucky martabak."
+        cs: "Šťastný tým. Šťastný martabak."
+      joke:
+        en: "One slice for the witness? For the report."
+        cs: "Jeden kousek pro svědka? Do protokolu."
+      dry:
+        en: "Good. Nothing that matters broke."
+        cs: "Dobře. Nerozbilo se nic důležitého."
+    reactions:
+      flirt:
+        en: "The martabak is lucky. The team has a deadline."
+        cs: "Martabak má štěstí. Tým má termín."
+      joke:
+        en: "It's sweet martabak, chocolate and cheese. Witnesses would talk."
+        cs: "Je to sladký martabak, čokoláda se sýrem. Svědci by mluvili."
+      dry:
+        en: "Exactly. A bumper can wait. Breakfast can't."
+        cs: "Přesně. Nárazník počká. Snídaně ne."
+  - npc:
+      en: "Photos of both cars, numbers exchanged, done. Under my umbrella. Your side is getting soaked, I can see that."
+      cs: "Fotky obou aut, výměna čísel, hotovo. Pod mým deštníkem. Vidím, že tvoje strana promoká."
+    replies:
+      flirt:
+        en: "Share the umbrella and nobody gets wet."
+        cs: "Půjč mi kus deštníku a nikdo nezmokne."
+      joke:
+        en: "It's thirty degrees. I'll dry in five minutes."
+        cs: "Je třicet stupňů. Uschnu za pět minut."
+      dry:
+        en: "Sending my number now."
+        cs: "Posílám ti číslo."
+    reactions:
+      flirt:
+        en: "Half the umbrella. For the duration of the paperwork."
+        cs: "Půlku deštníku. Po dobu vyřizování papírů."
+      joke:
+        en: "Five minutes, then the next shower. This is Jakarta. Come under here."
+        cs: "Pět minut, pak další přeprška. Tohle je Jakarta. Pojď sem pod."
+      dry:
+        en: "Received. Saved as 'Sudirman'. Fitting."
+        cs: "Došlo. Uložené jako „Sudirman“. Sedí to."
+  - npc:
+      en: "Done. Eight minutes, and the jam moved two cars forward. A record. Keep your distance in the rain. Bye."
+      cs: "Hotovo. Osm minut a kolona se posunula o dvě auta. Rekord. V dešti drž odstup. Ahoj."
+    replies:
+      flirt:
+        en: "Save me a slice of martabak next time."
+        cs: "Příště mi schovej kousek martabaku."
+      joke:
+        en: "I'll honk politely before I hit anything."
+        cs: "Než do něčeho narazím, slušně zatroubím."
+      dry:
+        en: "Will do. Sorry again."
+        cs: "Budu. Ještě jednou promiň."
+    reactions:
+      flirt:
+        en: "Next time, no bumpers involved. Then we'll talk martabak. Bye."
+        cs: "Příště bez nárazníků. Pak se pobavíme o martabaku. Ahoj."
+      joke:
+        en: "Better plan: don't hit anything. Bye."
+        cs: "Lepší plán: do ničeho nenaraz. Ahoj."
+      dry:
+        en: "Apology accepted. Twice. Bye."
+        cs: "Omluva přijata. Dvakrát. Ahoj."

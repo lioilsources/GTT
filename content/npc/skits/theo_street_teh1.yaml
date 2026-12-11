@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo at the Ash Reshteh Stall near Hasan Abad Square on a cold winter morning, warming his hands on a steaming bowl of noodle soup before opening his café.
+id: theo_street_teh1
+character: theo
+context: street
+city: tehran
+beats:
+  - npc:
+      en: "Careful, it's hot. Ash reshteh at eight in the morning. Noodles, beans, herbs, fried onions, a spoon of whey on top. Better than any espresso. Don't quote me."
+      cs: "Pozor, je to horké. Ash reshteh v osm ráno. Nudle, fazole, bylinky, smažená cibulka, navrch lžíce kyšky. Lepší než jakékoli espresso. Necituj mě."
+    replies:
+      flirt:
+        en: "I'd quote you anywhere."
+        cs: "Citovat tě budu kdekoli."
+      joke:
+        en: "Soup for breakfast. Bold life choice."
+        cs: "Polévka k snídani. Odvážné životní rozhodnutí."
+      dry:
+        en: "It smells great."
+        cs: "Voní to skvěle."
+    reactions:
+      flirt:
+        en: "Don't. My regulars would never forgive me."
+        cs: "Nedělej to. Štamgasti by mi to nikdy neodpustili."
+      joke:
+        en: "In winter, here, it's the only choice. Everything else is a mistake."
+        cs: "V zimě je tady jediná volba. Všechno ostatní je chyba."
+      dry:
+        en: "Order one. A small one. The small one is still huge."
+        cs: "Objednej si jednu. Malou. I malá je obří."
+  - npc:
+      en: "Look at Hasan Abad Square. Four buildings, all the same, with little domes. Like four cups on a saucer. I come here to think about café design."
+      cs: "Koukni na náměstí Hasan Abad. Čtyři budovy, všechny stejné, s malými kopulemi. Jako čtyři šálky na podšálku. Chodím sem přemýšlet o designu kavárny."
+    replies:
+      flirt:
+        en: "Your café must be beautiful."
+        cs: "Tvoje kavárna musí být krásná."
+      joke:
+        en: "Four cups. Is one of them decaf?"
+        cs: "Čtyři šálky. Je jeden z nich bez kofeinu?"
+      dry:
+        en: "Symmetry. I like it."
+        cs: "Symetrie. Líbí se mi."
+    reactions:
+      flirt:
+        en: "It's small. Four tables. But the light is good. Like you."
+        cs: "Je malá. Čtyři stoly. Ale světlo je dobré. Jako ty."
+      joke:
+        en: "The one on the left. It looks sleepy."
+        cs: "Ten vlevo. Vypadá ospale."
+      dry:
+        en: "Me too. Symmetry is underrated. Like cardamom."
+        cs: "Mně taky. Symetrie je podceňovaná. Jako kardamom."
+  - npc:
+      en: "The man at this stall has been making ash for thirty years. Same pot, same spoon. He doesn't measure anything. I measure my coffee to the gram."
+      cs: "Pán u tohohle stánku dělá ash třicet let. Stejný hrnec, stejná naběračka. Nic neváží. Já si kávu odvažuju na gram."
+    replies:
+      flirt:
+        en: "Maybe you need to relax more. With me."
+        cs: "Možná se potřebuješ víc uvolnit. Se mnou."
+      joke:
+        en: "Thirty years without a scale. Respect."
+        cs: "Třicet let bez váhy. Respekt."
+      dry:
+        en: "Experience instead of a scale."
+        cs: "Zkušenost místo váhy."
+    reactions:
+      flirt:
+        en: "Relax? Before opening? Ask me after seven."
+        cs: "Uvolnit? Před otevřením? Zeptej se mě po sedmé."
+      joke:
+        en: "He has a scale. It's in his wrist."
+        cs: "Má váhu. V zápěstí."
+      dry:
+        en: "Exactly. One day I'll get there. Thirty years from now."
+        cs: "Přesně. Jednou se tam dostanu. Za třicet let."
+  - npc:
+      en: "Everyone in the queue is in a hurry, but nobody leaves. The soup wins every argument. Even the taxi drivers wait."
+      cs: "Všichni ve frontě spěchají, ale nikdo neodejde. Polévka vyhraje každou hádku. I taxikáři počkají."
+    replies:
+      flirt:
+        en: "I'd wait anywhere with you."
+        cs: "S tebou počkám kdekoli."
+      joke:
+        en: "A soup with negotiating power."
+        cs: "Polévka s vyjednávací silou."
+      dry:
+        en: "Good food is worth the wait."
+        cs: "Dobré jídlo za to čekání stojí."
+    reactions:
+      flirt:
+        en: "Anywhere? This queue is a test. You pass. So far."
+        cs: "Kdekoli? Tahle fronta je zkouška. Zatím jo."
+      joke:
+        en: "More than my café. My customers check their phones and leave."
+        cs: "Víc než moje kavárna. Moji zákazníci se podívají do mobilu a odejdou."
+      dry:
+        en: "True. Same rule for coffee. That's what I tell people who complain."
+        cs: "Pravda. Pro kávu platí totéž. To říkám lidem, kteří si stěžují."
+  - npc:
+      en: "Okay, the bowl is empty and my hands are warm. Coffee time. Come by the café sometime. I'll make you something. Not soup."
+      cs: "Dobře, miska je prázdná a ruce mám teplé. Čas na kafe. Někdy se stav v kavárně. Něco ti udělám. Ne polévku."
+    replies:
+      flirt:
+        en: "I'll come. For you, not the coffee."
+        cs: "Přijdu. Kvůli tobě, ne kvůli kávě."
+      joke:
+        en: "Can I order ash reshteh there?"
+        cs: "Můžu si tam objednat ash reshteh?"
+      dry:
+        en: "Sure. Where is it?"
+        cs: "Jasně. Kde to je?"
+    reactions:
+      flirt:
+        en: "The coffee will be offended. I'll make it extra good. Bye."
+        cs: "Káva se urazí. Udělám ji extra dobrou. Ahoj."
+      joke:
+        en: "Only in my dreams. And on the menu of my rivals. Bye."
+        cs: "Jen ve snech. A v nabídce konkurence. Ahoj."
+      dry:
+        en: "Two streets up from Ferdowsi. Look for the green door. Bye."
+        cs: "Dvě ulice nad Ferdowsí. Hledej zelené dveře. Ahoj."

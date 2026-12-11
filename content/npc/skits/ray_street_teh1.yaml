@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray outside the Chelo Kabab House by the bazaar at lunchtime on a clear winter day, the snow on the Alborz visible above the roofs, waiting for his order.
+id: ray_street_teh1
+character: ray
+context: street
+city: tehran
+beats:
+  - npc:
+      en: "Come, stand in the sun. It's cold in the shade today. Look up there. The Alborz has its white hat on. Winter came overnight."
+      cs: "Pojď, stoupni si na slunce. Ve stínu je dneska zima. Podívej se tam nahoru. Alborz si nasadil bílou čepici. Zima přišla přes noc."
+    replies:
+      flirt:
+        en: "The view down here is nice too."
+        cs: "Výhled tady dole je taky pěkný."
+      joke:
+        en: "The mountains look cold. And expensive."
+        cs: "Hory vypadají zima. A draze."
+      dry:
+        en: "Beautiful. How far are they?"
+        cs: "Krásné. Jak jsou daleko?"
+    reactions:
+      flirt:
+        en: "Ha! Thirty years of passengers and nobody's said that. Thank you."
+        cs: "Ha! Třicet let pasažérů a tohle nikdo neřekl. Děkuju."
+      joke:
+        en: "Cold, yes. Expensive, only if you take a taxi there. Mine."
+        cs: "Zima ano. Draze jen, když tam jedeš taxíkem. Mým."
+      dry:
+        en: "An hour by car if the traffic is kind. It never is."
+        cs: "Hodinu autem, když je doprava laskavá. Což nikdy není."
+  - npc:
+      en: "Here is the best chelo kabab near the bazaar. Rice like a mountain, a tomato grilled black, butter melting on top. Twenty years I've eaten here."
+      cs: "Tady je nejlepší čelo kabáb u bazaru. Rýže jako hora, rajče grilované dočerna, navrchu se rozpouští máslo. Jím tady dvacet let."
+    replies:
+      flirt:
+        en: "Show me your favourite."
+        cs: "Ukaž mi svoje oblíbené."
+      joke:
+        en: "Rice like a mountain. Do you need a guide to finish it?"
+        cs: "Rýže jako hora. Potřebuješ průvodce, abys ji dojedl?"
+      dry:
+        en: "Twenty years. It must be good."
+        cs: "Dvacet let. To musí být dobré."
+    reactions:
+      flirt:
+        en: "My favourite is this one. With a raw egg yolk on the rice. Trust me."
+        cs: "Moje oblíbené je tohle. Se syrovým žloutkem na rýži. Věř mi."
+      joke:
+        en: "Only for the summit. Many brave men stopped halfway."
+        cs: "Jen na vrchol. Hodně statečných chlapů zastavilo v půlce."
+      dry:
+        en: "The cook changed three times. The taste, never. That's a secret."
+        cs: "Kuchař se vystřídal třikrát. Chuť nikdy. To je tajemství."
+  - npc:
+      en: "The bazaar behind us has more lanes than the city has streets. I've been driving for thirty years and I still get lost in there. On foot."
+      cs: "Bazar za námi má víc uliček, než má město ulic. Jezdím třicet let a pořád se v něm ztratím. Pěšky."
+    replies:
+      flirt:
+        en: "Get lost with me sometime."
+        cs: "Někdy se v něm se mnou ztrať."
+      joke:
+        en: "Can't you just honk your way out?"
+        cs: "Nemůžeš se z něj prostě vytroubit?"
+      dry:
+        en: "How do you find the way out?"
+        cs: "Jak najdeš cestu ven?"
+    reactions:
+      flirt:
+        en: "Ha! Then we need a third person to find us."
+        cs: "Ha! Tak potřebujeme třetího, aby nás našel."
+      joke:
+        en: "I tried. A carpet seller honked back."
+        cs: "Zkoušel jsem. Prodavač koberců zatroubil zpátky."
+      dry:
+        en: "Follow the smell of kebab. It always leads here."
+        cs: "Jdi za vůní kebabu. Vždycky vede sem."
+  - npc:
+      en: "My order is ready. Do you want to share the table? I tell stories, you listen. That's the price of the second chair."
+      cs: "Moje objednávka je hotová. Chceš si přisednout? Já vyprávím, ty posloucháš. To je cena druhé židle."
+    replies:
+      flirt:
+        en: "I'd pay that price any day."
+        cs: "Tuhle cenu zaplatím kdykoli."
+      joke:
+        en: "Do the stories come with rice?"
+        cs: "Jsou ty příběhy s rýží?"
+      dry:
+        en: "Thanks, but I have to go."
+        cs: "Díky, ale musím jít."
+    reactions:
+      flirt:
+        en: "Good. Today's story is the passenger with the goat. A true one."
+        cs: "Dobře. Dnešní příběh je o pasažérovi s kozou. Skutečný."
+      joke:
+        en: "Everything here comes with rice. Even stories. Sit."
+        cs: "Tady je všechno s rýží. I příběhy. Sedni si."
+      dry:
+        en: "Then next time. Here, at noon. The sun will be here too. Go well."
+        cs: "Tak příště. Tady, v poledne. Slunce tu bude taky. Šťastnou cestu."
+  - npc:
+      en: "Okay. Eat well, drive slowly. And look at the mountains once a day. They're the only thing in this city that's always calm."
+      cs: "Dobře. Dobře jez, pomalu jezdi. A jednou denně se podívej na hory. Jsou jediná věc v tomhle městě, která je pořád klidná."
+    replies:
+      flirt:
+        en: "I'll look at them and think of you."
+        cs: "Podívám se na ně a vzpomenu si na tebe."
+      joke:
+        en: "Calm and cold. Like my landlord."
+        cs: "Klidné a studené. Jako můj domácí."
+      dry:
+        en: "Thanks. Enjoy your lunch."
+        cs: "Díky. Dobrou chuť."
+    reactions:
+      flirt:
+        en: "Ha! Think of the kebab. It's more handsome. Go well."
+        cs: "Ha! Vzpomeň si na kebab. Je hezčí. Šťastnou cestu."
+      joke:
+        en: "Calm, cold and always there. Like a good landlord. Go well."
+        cs: "Klidné, studené a pořád na místě. Jako dobrý domácí. Šťastnou cestu."
+      dry:
+        en: "Thank you. My rice is waiting. Go well."
+        cs: "Děkuju. Rýže čeká. Šťastnou cestu."

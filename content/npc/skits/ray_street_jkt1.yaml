@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray at the edge of Merdeka Square in the late afternoon heat, eating kerak telor from a street cart while his light blue taxi cools in the shade of a big tree.
+id: ray_street_jkt1
+character: ray
+context: street
+city: jakarta
+beats:
+  - npc:
+      en: "Hello. Sit, if you want. The shade under this tree is the best real estate in Jakarta. My taxi agrees. Look, she's resting."
+      cs: "Ahoj. Sedni si, jestli chceš. Stín pod tímhle stromem je nejlepší nemovitost v Jakartě. Můj taxík souhlasí. Podívej, odpočívá."
+    replies:
+      flirt:
+        en: "Your company is better than the shade."
+        cs: "Tvoje společnost je lepší než ten stín."
+      joke:
+        en: "Does the tree charge rent?"
+        cs: "Účtuje si ten strom nájem?"
+      dry:
+        en: "Thanks. It's very hot today."
+        cs: "Díky. Dnes je hrozné horko."
+    reactions:
+      flirt:
+        en: "Careful. The shade is jealous."
+        cs: "Opatrně. Stín žárlí."
+      joke:
+        en: "Only a few leaves on my windscreen. Fair price."
+        cs: "Jen pár listů na čelním skle. Férová cena."
+      dry:
+        en: "Every day is very hot. Today is just honest about it."
+        cs: "Každý den je horko. Dnes je jen upřímný."
+  - npc:
+      en: "Kerak telor. The old Betawi snack. Egg and sticky rice cooked over charcoal, upside down. The man has been at this corner since I was young."
+      cs: "Kerak telor. Stará betawská pochoutka. Vejce a lepkavá rýže na dřevěném uhlí, dnem vzhůru. Ten pán stojí na tomhle rohu od mého mládí."
+    replies:
+      flirt:
+        en: "You know all the best places."
+        cs: "Znáš všechna nejlepší místa."
+      joke:
+        en: "Upside down? Like the traffic on Thamrin."
+        cs: "Dnem vzhůru? Jako doprava na Thamrinu."
+      dry:
+        en: "I'd like to try one."
+        cs: "Jeden si dám."
+    reactions:
+      flirt:
+        en: "Forty years of driving. You learn where to eat and where to wait."
+        cs: "Čtyřicet let za volantem. Naučíš se, kde jíst a kde čekat."
+      joke:
+        en: "Thamrin is right side up. Just very slow."
+        cs: "Thamrin je správnou stranou nahoru. Jen hodně pomalý."
+      dry:
+        en: "Pak, one more. With extra coconut. Trust me."
+        cs: "Pane, ještě jeden. S kokosem navíc. Věř mi."
+  - npc:
+      en: "See Monas over there? The golden flame on top. When I was a boy, we raced up the stairs inside. Now I take the lift and complain."
+      cs: "Vidíš tamhle Monas? Zlatý plamen nahoře. Jako kluci jsme vevnitř závodili po schodech. Teď jedu výtahem a stěžuju si."
+    replies:
+      flirt:
+        en: "I'd race you up the stairs."
+        cs: "Dáme spolu závod do schodů?"
+      joke:
+        en: "The lift is a race too. A slow one."
+        cs: "Výtah je taky závod. Pomalý."
+      dry:
+        en: "Is the view good from the top?"
+        cs: "Je odtamtud dobrý výhled?"
+    reactions:
+      flirt:
+        en: "You'd win. I'd wait at the top with a drink."
+        cs: "Výhra by byla tvoje. Já bych čekal nahoře s pitím."
+      joke:
+        en: "Slow, but I always finish. Like my taxi."
+        cs: "Pomalý, ale vždycky dojedu. Jako můj taxík."
+      dry:
+        en: "The whole city. Towers, roofs, the sea on a clear day. Clear days are rare."
+        cs: "Celé město. Věže, střechy, za jasného dne moře. Jasné dny jsou vzácné."
+  - npc:
+      en: "My theory: the best part of this job is waiting. Between fares, in the shade, with a snack. The driving is just the price you pay."
+      cs: "Moje teorie: nejlepší část téhle práce je čekání. Mezi jízdami, ve stínu, se svačinou. Řízení je jen cena, kterou za to platíš."
+    replies:
+      flirt:
+        en: "Then I'll wait with you."
+        cs: "Pak počkám s tebou."
+      joke:
+        en: "Most drivers would say the opposite."
+        cs: "Většina řidičů by řekla opak."
+      dry:
+        en: "That's a good philosophy."
+        cs: "To je dobrá filozofie."
+    reactions:
+      flirt:
+        en: "Good. Waiting is better with company. Rarely happens."
+        cs: "Dobře. Čekání je lepší ve společnosti. To se stává zřídka."
+      joke:
+        en: "Most drivers haven't found this tree."
+        cs: "Většina řidičů tenhle strom nenašla."
+      dry:
+        en: "Free, too. The best philosophies are."
+        cs: "A zdarma. Ty nejlepší filozofie jsou."
+  - npc:
+      en: "My phone. A fare at Gambir station. The shade was nice while it lasted. Finish my kerak telor if you want. It's the best on this square."
+      cs: "Telefon. Jízda z nádraží Gambir. Stín byl fajn, dokud trval. Dojez můj kerak telor, jestli chceš. Je nejlepší na celém náměstí."
+    replies:
+      flirt:
+        en: "Thank you. Come back to this tree soon."
+        cs: "Děkuju. Vrať se brzo k tomuhle stromu."
+      joke:
+        en: "I'll guard the tree until you return."
+        cs: "Budu ten strom hlídat, dokud se nevrátíš."
+      dry:
+        en: "Thanks. Safe driving."
+        cs: "Díky. Šťastnou cestu."
+    reactions:
+      flirt:
+        en: "Every afternoon at four. The tree and I have an agreement."
+        cs: "Každé odpoledne ve čtyři. Se stromem máme dohodu."
+      joke:
+        en: "Good. Some taxis would steal it. Bye."
+        cs: "Dobře. Některé taxíky by ho ukradly. Ahoj."
+      dry:
+        en: "Keep left, always. Bye."
+        cs: "Vždycky vlevo. Ahoj."

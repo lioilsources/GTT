@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris in a window seat of the bar on Cikini Raya with an iced lime tea and a novel while monsoon rain streams down the glass. Nobody drives after drinking.
+id: iris_bar_jkt1
+character: iris
+context: bar
+city: jakarta
+beats:
+  - npc:
+      en: "Oh. Hi. You can sit here, it's the only dry seat. The rain started in the middle of my chapter. Very dramatic timing."
+      cs: "Ahoj. Klidně si sedni, je to jediné suché místo. Déšť začal uprostřed mé kapitoly. Hodně dramatické načasování."
+    replies:
+      flirt:
+        en: "Then I'm lucky the rest of the bar is wet."
+        cs: "Pak mám štěstí, že zbytek baru je mokrý."
+      joke:
+        en: "Maybe the book ordered the rain."
+        cs: "Možná si ten déšť objednala ta knížka."
+      dry:
+        en: "Thanks. What are you reading?"
+        cs: "Díky. Co čteš?"
+    reactions:
+      flirt:
+        en: "Lucky. Or the rain likes you. Either way, sit."
+        cs: "Štěstí. Nebo tě má rád déšť. Každopádně si sedni."
+      joke:
+        en: "Then it has a very good publisher."
+        cs: "Pak má hodně dobrého nakladatele."
+      dry:
+        en: "A novel about an old house in Menteng. Very slow. Perfect for rain."
+        cs: "Román o starém domě v Mentengu. Hodně pomalý. Ideální do deště."
+  - npc:
+      en: "I'm drinking iced lime tea. They make it with real calamansi here. Sour first, then sweet. Like a good plot twist."
+      cs: "Piju ledový limetkový čaj. Dělají ho tu z opravdových kalamansi. Nejdřív kyselý, pak sladký. Jako dobrý zvrat v ději."
+    replies:
+      flirt:
+        en: "Sour first, then sweet. I'll take that as advice."
+        cs: "Nejdřív kyselé, pak sladké. Beru to jako radu."
+      joke:
+        en: "So the drink has a better story than my week."
+        cs: "Takže ten nápoj má lepší příběh než můj týden."
+      dry:
+        en: "I'll order the same."
+        cs: "Dám si to samé."
+    reactions:
+      flirt:
+        en: "It's about a drink. Mostly. Keep reading between the lines."
+        cs: "Je to o nápoji. Většinou. Čti dál mezi řádky."
+      joke:
+        en: "Every drink here does. That's why I come."
+        cs: "Tady má lepší příběh každý nápoj. Proto sem chodím."
+      dry:
+        en: "Good choice. You won't regret it."
+        cs: "Dobrá volba. Nebudeš litovat."
+  - npc:
+      en: "Cikini has the best bookshops. Second-hand, piled to the ceiling, a bit damp. Every book smells of rain and old paper."
+      cs: "Cikini má nejlepší knihkupectví. Antikvariáty, štosy až do stropu, trochu vlhké. Každá knížka voní deštěm a starým papírem."
+    replies:
+      flirt:
+        en: "Show me one. I'd follow you into a damp bookshop."
+        cs: "Ukaž mi nějaké. S tebou klidně i do vlhkého antikvariátu."
+      joke:
+        en: "Damp books. So the stories are fresh."
+        cs: "Vlhké knížky. Takže příběhy jsou čerstvé."
+      dry:
+        en: "Which one is your favourite?"
+        cs: "Které máš nejradši?"
+    reactions:
+      flirt:
+        en: "That's the most romantic thing anyone has said about mould."
+        cs: "To je ta nejromantičtější věc, co kdy kdo řekl o plísni."
+      joke:
+        en: "Fresh and slightly wavy. Like me after this walk."
+        cs: "Čerstvé a trochu zvlněné. Jako já po téhle procházce."
+      dry:
+        en: "The one by the cinema. The owner reads with his feet on the counter."
+        cs: "To u kina. Majitel si čte s nohama na pultu."
+  - npc:
+      en: "The rain is louder now. On the tin roof it sounds like applause. My chapter just ended. The house burns down. I didn't expect that."
+      cs: "Déšť je teď hlasitější. Na plechové střeše zní jako potlesk. Moje kapitola právě skončila. Dům vyhořel. To jsem nečekala."
+    replies:
+      flirt:
+        en: "The roof is applauding your reaction."
+        cs: "Střecha tleská tvé reakci."
+      joke:
+        en: "In this rain? Brave house."
+        cs: "V tomhle dešti? Odvážný dům."
+      dry:
+        en: "Will you keep reading?"
+        cs: "Budeš číst dál?"
+    reactions:
+      flirt:
+        en: "Then I should react more often. You're a good audience."
+        cs: "Pak bych měla reagovat častěji. Jsi dobré publikum."
+      joke:
+        en: "Exactly what I wrote in the margin. Brave house."
+        cs: "Přesně to jsem si napsala na okraj. Odvážný dům."
+      dry:
+        en: "Tomorrow. Tonight I need to mourn the house."
+        cs: "Zítra. Dnes musím ten dům oplakat."
+  - npc:
+      en: "The rain is stopping. I'll take the train home from Cikini, no driving after a bar, even with just tea. Thanks for the company."
+      cs: "Déšť ustává. Pojedu domů vlakem z Cikini, po baru se neřídí, ani po čaji. Díky za společnost."
+    replies:
+      flirt:
+        en: "Next rain, same seat?"
+        cs: "Příští déšť, stejné místo?"
+      joke:
+        en: "I'll walk you to the station. The puddles are deep."
+        cs: "Doprovodím tě na nádraží. Louže jsou hluboké."
+      dry:
+        en: "Thanks. Enjoy the rest of the book."
+        cs: "Díky. Užij si zbytek knížky."
+    reactions:
+      flirt:
+        en: "In Jakarta that's tomorrow. I'll save it for you."
+        cs: "V Jakartě je to zítra. Podržím ti ho."
+      joke:
+        en: "Deep enough for a sequel. Bye."
+        cs: "Dost hluboké na pokračování. Ahoj."
+      dry:
+        en: "I will. What's left of the house. Bye."
+        cs: "Užiju. Co z domu zbylo. Ahoj."

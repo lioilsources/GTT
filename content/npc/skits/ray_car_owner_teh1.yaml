@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Ray finds the player in his pale yellow taxi by Toopkhaneh Square; he has a fare waiting in Yusef Abad and they drive up Valiasr Street together.
+id: ray_car_owner_teh1
+character: ray
+context: car_owner
+city: tehran
+beats:
+  - npc:
+      en: "Hello there. That's my taxi. I know her by the dent on the back door. And by the man who's supposed to be behind the wheel. Me."
+      cs: "Dobrý den. To je moje taxi. Poznám ho podle důlku na zadních dveřích. A podle chlapa, který má sedět za volantem. Mě."
+    replies:
+      flirt:
+        en: "She's beautiful. Like her owner."
+        cs: "Je krásné. Jako jeho majitel."
+      joke:
+        en: "I was keeping the seat warm for you."
+        cs: "Jen ti tu hlídám teplé sedadlo."
+      dry:
+        en: "Sorry. I'll get out."
+        cs: "Promiň. Vystoupím."
+    reactions:
+      flirt:
+        en: "Flattery from a car thief. Thirty years of driving and that's new."
+        cs: "Lichotky od zloděje aut. Třicet let za volantem a tohle je nové."
+      joke:
+        en: "In July? The seat is warm enough, believe me."
+        cs: "V červenci? Sedadlo je teplé dost, věř mi."
+      dry:
+        en: "No, stay. I have a fare in Yusef Abad. Move over, you'll ride along."
+        cs: "Ne, zůstaň. Mám jízdu do Yusef Abadu. Posuň se, pojedeš se mnou."
+  - npc:
+      en: "Toopkhaneh to Yusef Abad. Straight up Valiasr. Twenty minutes at night, an hour at five. Let's see what the city gives us."
+      cs: "Z Toopkhaneh do Yusef Abadu. Rovně po Valiasru. V noci dvacet minut, v pět hodinu. Uvidíme, co nám město dá."
+    replies:
+      flirt:
+        en: "An hour with you sounds fine."
+        cs: "Hodina s tebou zní dobře."
+      joke:
+        en: "The city gives you traffic. Always."
+        cs: "Město dává zácpu. Vždycky."
+      dry:
+        en: "Why Valiasr and not the highway?"
+        cs: "Proč Valiasr a ne dálnici?"
+    reactions:
+      flirt:
+        en: "You say that now. Wait until the second red light."
+        cs: "To říkáš teď. Počkej na druhou červenou."
+      joke:
+        en: "Traffic and stories. That's the deal."
+        cs: "Zácpu a příběhy. Taková je dohoda."
+      dry:
+        en: "The highway is faster. Valiasr is shadier. At my age, I choose shade."
+        cs: "Dálnice je rychlejší. Valiasr je stinnější. V mém věku volím stín."
+  - npc:
+      en: "Valiasr is the longest street in the city. Eighteen kilometres of plane trees. Some of them are older than my grandfather. They've seen every traffic jam."
+      cs: "Valiasr je nejdelší ulice ve městě. Osmnáct kilometrů platanů. Některé jsou starší než můj děda. Viděly každou zácpu."
+    replies:
+      flirt:
+        en: "You know this city by heart."
+        cs: "Tohle město znáš nazpaměť."
+      joke:
+        en: "The trees must be very patient."
+        cs: "Ty stromy musí být hodně trpělivé."
+      dry:
+        en: "Eighteen kilometres. Impressive."
+        cs: "Osmnáct kilometrů. Působivé."
+    reactions:
+      flirt:
+        en: "By heart and by bumper. Every pothole has a name."
+        cs: "Nazpaměť a podle nárazníku. Každá díra má jméno."
+      joke:
+        en: "More patient than drivers. Trees don't honk."
+        cs: "Trpělivější než řidiči. Stromy netroubí."
+      dry:
+        en: "Twenty minutes if we're lucky. With the lights, a small eternity."
+        cs: "Dvacet minut, když máme štěstí. Se semafory malá věčnost."
+  - npc:
+      en: "My wife says I talk too much in the taxi. I say the passengers talk too little. One of us is right. We've been arguing for thirty-one years."
+      cs: "Žena říká, že v taxíku moc mluvím. Já říkám, že pasažéři mluví málo. Jeden z nás má pravdu. Hádáme se o tom třicet jedna let."
+    replies:
+      flirt:
+        en: "Your wife is a lucky woman."
+        cs: "Tvoje žena má štěstí."
+      joke:
+        en: "Thirty-one years. Who's winning?"
+        cs: "Třicet jedna let. Kdo vyhrává?"
+      dry:
+        en: "I don't mind the talking."
+        cs: "Mně to mluvení nevadí."
+    reactions:
+      flirt:
+        en: "I tell her every day. She says I'm late for dinner."
+        cs: "Říkám jí to každý den. Ona říká, že jdu pozdě na večeři."
+      joke:
+        en: "She is. She always is. But I keep talking."
+        cs: "Ona. Vždycky ona. Ale já mluvím dál."
+      dry:
+        en: "Good. Then you're my favourite passenger this month."
+        cs: "Dobře. Tak máš u mě titul nejlepší jízda měsíce."
+  - npc:
+      en: "Here we are, Yusef Abad. The sangak bakery is still open, look. Thanks for the company. Next time, ask before borrowing my car."
+      cs: "Tak jsme tady, Yusef Abad. Podívej, pekárna se sangakem má ještě otevřeno. Díky za společnost. Příště se zeptej, než si půjčíš moje auto."
+    replies:
+      flirt:
+        en: "I'll ask. Nicely."
+        cs: "Zeptám se. Hezky."
+      joke:
+        en: "I'll leave a note. With a bread."
+        cs: "Nechám ti vzkaz. S chlebem."
+      dry:
+        en: "Thanks for the ride."
+        cs: "Díky za svezení."
+    reactions:
+      flirt:
+        en: "Nicely works. Ask with tea, it works better. Goodnight."
+        cs: "Hezky funguje. S čajem funguje líp. Dobrou noc."
+      joke:
+        en: "A sangak note. Now that I'd read. Goodnight."
+        cs: "Vzkaz na sangaku. Ten bych si přečetl. Dobrou noc."
+      dry:
+        en: "Any time. Sit in the front, though. Goodnight."
+        cs: "Kdykoli. Ale příště sedni dopředu. Dobrou noc."

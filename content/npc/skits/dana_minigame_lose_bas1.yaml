@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Dana right after she beat the player at billiards in an old billiard hall on the Avenida de Mayo, during a long lunch break.
+id: dana_minigame_lose_bas1
+character: dana
+context: minigame_lose
+city: buenosaires
+beats:
+  - npc:
+      en: "Three balls left on your side. None on mine. I play here every Thursday at lunch. Under the old ceiling. It helps me think."
+      cs: "Na tvé straně tři koule. Na mojí žádná. Hraju tady každý čtvrtek o polední pauze. Pod tím starým stropem. Pomáhá mi to myslet."
+    replies:
+      flirt:
+        en: "You looked great doing it."
+        cs: "Vypadala jsi u toho skvěle."
+      joke:
+        en: "I was being polite. It got out of hand."
+        cs: "Ze zdvořilosti. Trochu se to vymklo."
+      dry:
+        en: "You play well. Clean shots."
+        cs: "Hraješ dobře. Čisté rány."
+    reactions:
+      flirt:
+        en: "Thank you. I also looked great in the quarterly report."
+        cs: "Děkuju. Skvěle jsem vypadala i ve čtvrtletní zprávě."
+      joke:
+        en: "Polite. Of course. You were politely losing for forty minutes."
+        cs: "Zdvořilost. Jasně. Čtyřicet minut zdvořilé prohry."
+      dry:
+        en: "Clean shots, clean inbox. Thursday is my good day."
+        cs: "Čisté rány, čistá schránka. Čtvrtek je můj dobrý den."
+  - npc:
+      en: "Billiards is like a meeting. Plan three shots ahead. Never trust the cushion. And never let anyone see you hesitate."
+      cs: "Kulečník je jako porada. Plánuj tři rány dopředu. Nikdy nevěř mantinelu. A nikdy nedej najevo, že váháš."
+    replies:
+      flirt:
+        en: "I never hesitate with you."
+        cs: "U tebe nikdy neváhám."
+      joke:
+        en: "My cushion betrayed me."
+        cs: "Mě mantinel zradil."
+      dry:
+        en: "Three shots ahead. Noted."
+        cs: "Tři rány dopředu. Zapsáno."
+    reactions:
+      flirt:
+        en: "Hm. You hesitated on the black, though. I saw it."
+        cs: "Hm. U černé ale přišlo zaváhání. Viděla jsem to."
+      joke:
+        en: "Cushions betray everyone. That's why I trust only angles."
+        cs: "Mantinel zradí každého. Proto věřím jen úhlům."
+      dry:
+        en: "Good. Write it down. I charge for consulting."
+        cs: "Dobře. Zapiš si to. Za konzultace si účtuju."
+  - npc:
+      en: "And now, the important part. A medialuna and a cortado at the bar next door. The billiards is the excuse."
+      cs: "A teď ta důležitá část. Medialuna a cortado ve vedlejším baru. Kulečník je jen záminka."
+    replies:
+      flirt:
+        en: "Can I join you for the excuse?"
+        cs: "Můžu se přidat k té zámince?"
+      joke:
+        en: "So I lost to a croissant."
+        cs: "Takže prohra s croissantem."
+      dry:
+        en: "Fair. The loser pays."
+        cs: "Fér. Platí poražený."
+    reactions:
+      flirt:
+        en: "You can join. You can also pay. Both are welcome."
+        cs: "Přidat se můžeš. Zaplatit taky. Obojí je vítané."
+      joke:
+        en: "A medialuna. Smaller and sweeter. Don't call it a croissant here."
+        cs: "S medialunou. Je menší a sladší. Tady jí croissant neříkej."
+      dry:
+        en: "Agreed. I like a person who knows the rules."
+        cs: "Platí. Mám ráda lidi, kteří znají pravidla."
+  - npc:
+      en: "My team thinks I have lunch at my desk. I have lunch on the Avenida de Mayo, with a cue in my hand. Don't tell anyone."
+      cs: "Můj tým si myslí, že obědvám u stolu. Já obědvám na Avenidě de Mayo s tágem v ruce. Nikomu to neříkej."
+    replies:
+      flirt:
+        en: "Your secret is safe with me."
+        cs: "Tvoje tajemství je u mě v bezpečí."
+      joke:
+        en: "For a rematch, I'll stay quiet."
+        cs: "Za odvetu budu mlčet."
+      dry:
+        en: "I won't say a word."
+        cs: "Neřeknu ani slovo."
+    reactions:
+      flirt:
+        en: "Good. Secrets are the only thing I don't delegate."
+        cs: "Dobře. Tajemství jsou jediná věc, kterou nedeleguju."
+      joke:
+        en: "Blackmail. Over billiards. You'd do well in my department."
+        cs: "Vydírání. Kvůli kulečníku. Do mého oddělení by se to hodilo."
+      dry:
+        en: "Thank you. Discretion is underrated."
+        cs: "Děkuju. Diskrétnost se podceňuje."
+  - npc:
+      en: "Two o'clock. I have to be back before anyone notices. Next Thursday, same table. Practise the black."
+      cs: "Dvě hodiny. Musím zpátky, než si toho někdo všimne. Příští čtvrtek, stejný stůl. Natrénuj si černou."
+    replies:
+      flirt:
+        en: "I'll be here. For you, not the black."
+        cs: "Budu tu. Kvůli tobě, ne kvůli černé."
+      joke:
+        en: "I'll bring a ruler for the angles."
+        cs: "Přinesu si pravítko na úhly."
+      dry:
+        en: "Next Thursday. Deal."
+        cs: "Příští čtvrtek. Platí."
+    reactions:
+      flirt:
+        en: "Then you'll lose again. But in good company."
+        cs: "Tak zase prohraješ. Ale v dobré společnosti."
+      joke:
+        en: "Bring two. You'll need them."
+        cs: "Přines dvě. Budeš je potřebovat."
+      dry:
+        en: "Deal. Put it in your calendar. I already did."
+        cs: "Platí. Dej si to do kalendáře. Já už to mám."

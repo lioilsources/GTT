@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Iris has just beaten the player at draughts on the stone benches of Laleh Park on a mild autumn afternoon, tea from her thermos between them.
+id: iris_minigame_lose_teh1
+character: iris
+context: minigame_lose
+city: tehran
+beats:
+  - npc:
+      en: "And that's the last piece. Crowned and everything. I read a whole book on endgames last month. It shows, doesn't it?"
+      cs: "A to je poslední kámen. Korunovaný a všechno. Minulý měsíc jsem přečetla celou knihu o koncovkách. Je to vidět, že?"
+    replies:
+      flirt:
+        en: "You're dangerous with a book."
+        cs: "S knihou jsi nebezpečná."
+      joke:
+        en: "I lost on purpose. I'm a very generous person."
+        cs: "Ta prohra byla schválně. Jsem velmi štědrý člověk."
+      dry:
+        en: "It shows. That endgame was clean."
+        cs: "Je to vidět. Ta koncovka byla čistá."
+    reactions:
+      flirt:
+        en: "Only with a book. Without one I'm just slightly dangerous."
+        cs: "Jen s knihou. Bez ní jsem jen trochu nebezpečná."
+      joke:
+        en: "Generous people don't sigh that loudly."
+        cs: "Štědří lidé tolik nahlas nevzdychají."
+      dry:
+        en: "Thank you. Chapter seven. The one with the diagrams."
+        cs: "Děkuju. Kapitola sedm. Ta s diagramy."
+  - npc:
+      en: "Tea? It's from my thermos, with a stick of saffron sugar. The old men at the next bench offered me theirs, but mine is better."
+      cs: "Čaj? Z mojí termosky, s tyčinkou šafránového cukru. Pánové z vedlejší lavičky mi nabízeli svůj, ale můj je lepší."
+    replies:
+      flirt:
+        en: "Tea from you tastes better anyway."
+        cs: "Čaj od tebe stejně chutná líp."
+      joke:
+        en: "Is it safe to accept tea from the winner?"
+        cs: "Je bezpečné přijmout čaj od vítěze?"
+      dry:
+        en: "Thanks. Saffron sugar sounds good."
+        cs: "Díky. Šafránový cukr zní dobře."
+    reactions:
+      flirt:
+        en: "Flattery won't change the score. But keep going."
+        cs: "Lichotky skóre nezmění. Ale jen pokračuj."
+      joke:
+        en: "Completely safe. I only poison the losers of rematches."
+        cs: "Úplně bezpečné. Otrávím jen ty, kdo prohrají odvetu."
+      dry:
+        en: "Stir with the sugar stick. That's the whole recipe."
+        cs: "Zamíchej tou cukrovou tyčinkou. To je celý recept."
+  - npc:
+      en: "You lost because you were watching the leaves fall. I saw you. The plane trees in autumn are very distracting."
+      cs: "Prohra přišla kvůli padajícímu listí. Viděla jsem, kam se díváš. Platany na podzim hodně rozptylují."
+    replies:
+      flirt:
+        en: "It wasn't the leaves I was watching."
+        cs: "Nekoukám na listí."
+      joke:
+        en: "A leaf landed on my piece. It was a tactical leaf."
+        cs: "Na můj kámen spadl list. Byl to taktický list."
+      dry:
+        en: "Fair. It's a beautiful park."
+        cs: "Fér. Je to krásný park."
+    reactions:
+      flirt:
+        en: "Then you lost to me fair and square. Good."
+        cs: "Tak to byla poctivá prohra. Dobře."
+      joke:
+        en: "Tactical leaf. I'll put that in my notes."
+        cs: "Taktický list. Dám si to do poznámek."
+      dry:
+        en: "It is. The museums are right behind the trees, too. Carpets and modern art."
+        cs: "To je. Hned za stromy jsou i muzea. Koberce a moderní umění."
+  - npc:
+      en: "The Carpet Museum is open until five. I go there to sit in front of one rug from the seventeenth century. It's better than most novels."
+      cs: "Muzeum koberců má otevřeno do pěti. Chodím si tam sednout před jeden koberec ze sedmnáctého století. Je lepší než většina románů."
+    replies:
+      flirt:
+        en: "Show me the rug some time."
+        cs: "Ukaž mi ten koberec někdy."
+      joke:
+        en: "A rug with a plot. I'd read that."
+        cs: "Koberec se zápletkou. To zní jako dobré čtení."
+      dry:
+        en: "What makes it so good?"
+        cs: "Co je na něm tak dobrého?"
+    reactions:
+      flirt:
+        en: "Some time. When you beat me at draughts. So, never."
+        cs: "Někdy. Až mě porazíš v dámě. Takže nikdy."
+      joke:
+        en: "It has a garden, a river and four seasons. Better plot than most."
+        cs: "Má zahradu, řeku a čtyři roční období. Lepší zápletka než většina."
+      dry:
+        en: "It's a whole garden. Rivers, trees, birds. You can walk in it with your eyes."
+        cs: "Je to celá zahrada. Řeky, stromy, ptáci. Můžeš se v ní procházet očima."
+  - npc:
+      en: "I should go before the light goes. Thanks for the game. And for losing so politely."
+      cs: "Měla bych jít, než zapadne světlo. Díky za hru. A za tak slušnou prohru."
+    replies:
+      flirt:
+        en: "Rematch next week? Same bench?"
+        cs: "Odveta příští týden? Stejná lavička?"
+      joke:
+        en: "Politely? I sighed four times."
+        cs: "Slušnou? Čtyři hlasité vzdechy."
+      dry:
+        en: "Thanks. I'll read chapter seven."
+        cs: "Díky. Přečtu si kapitolu sedm."
+    reactions:
+      flirt:
+        en: "Same bench. Bring your own thermos. Bye."
+        cs: "Stejná lavička. Přines si vlastní termosku. Ahoj."
+      joke:
+        en: "Four polite sighs. It's a record. Bye."
+        cs: "Čtyři slušné vzdechy. To je rekord. Ahoj."
+      dry:
+        en: "Read chapter six first. It's the one I skipped. Bye."
+        cs: "Napřed si přečti kapitolu šest. Tu jsem přeskočila. Ahoj."

@@ -1,0 +1,121 @@
+# DRAFT (Ol1n reads) – Theo at the Pomegranate Juice Bar on Valiasr Street on a scorching summer evening, critically comparing pomegranate varieties.
+id: theo_bar_teh1
+character: theo
+context: bar
+city: tehran
+beats:
+  - npc:
+      en: "Close the door. Outside it's thirty-eight and dry. My skin is a raisin. I came here for juice, not coffee. Don't tell anyone."
+      cs: "Zavři dveře. Venku je třicet osm a sucho. Moje kůže je rozinka. Přišel jsem na džus, ne na kafe. Nikomu to neříkej."
+    replies:
+      flirt:
+        en: "Your secret is safe with me."
+        cs: "Tvoje tajemství je u mě v bezpečí."
+      joke:
+        en: "A barista in a juice bar. Is that cheating?"
+        cs: "Barista v džusbaru. Není to podvádění?"
+      dry:
+        en: "Juice sounds good right now."
+        cs: "Džus teď zní dobře."
+    reactions:
+      flirt:
+        en: "Good. Secrets are like beans. Better when shared with the right person."
+        cs: "Dobře. Tajemství jsou jako zrnka kávy. Lepší, když je sdílíš se správným člověkem."
+      joke:
+        en: "It's research. Professional research. With a straw."
+        cs: "Je to výzkum. Profesionální výzkum. S brčkem."
+      dry:
+        en: "It does. Order the pomegranate. The sour one. Trust me."
+        cs: "To ano. Objednej si granátové jablko. To kyselé. Věř mi."
+  - npc:
+      en: "There are two kinds here. The sweet and the sour. The sweet is for tourists. The sour is for people who want to feel something."
+      cs: "Mají tu dva druhy. Sladké a kyselé. Sladké je pro turisty. Kyselé pro lidi, kteří chtějí něco cítit."
+    replies:
+      flirt:
+        en: "I'll take whatever you're having."
+        cs: "Dám si totéž co ty."
+      joke:
+        en: "I want to feel something. But gently."
+        cs: "Chci něco cítit. Ale jemně."
+      dry:
+        en: "The sour one, then."
+        cs: "Tak to kyselé."
+    reactions:
+      flirt:
+        en: "Sour. Bold. I like a person who can handle acidity."
+        cs: "Kyselé. Odvážné. Mám rád lidi, kteří zvládnou kyselost."
+      joke:
+        en: "Then half and half. Feelings with a safety net."
+        cs: "Tak půl na půl. Pocity se záchrannou sítí."
+      dry:
+        en: "Good. It tastes like the pomegranate is angry with you. In a nice way."
+        cs: "Dobře. Chutná to, jako by se na tebe granátové jablko zlobilo. Hezky."
+  - npc:
+      en: "You know what's funny? In my café we serve coffee all day. But after six, everyone in this city orders tea. Tea always wins."
+      cs: "Víš, co je vtipné? V mojí kavárně podáváme kávu celý den. Ale po šesté si všichni v tomhle městě dávají čaj. Čaj vždycky vyhraje."
+    replies:
+      flirt:
+        en: "Make me a coffee after six. I'll drink it."
+        cs: "Udělej mi kafe po šesté. Vypiju ho."
+      joke:
+        en: "Maybe the coffee needs a sugar cube."
+        cs: "Možná kávě chybí kostka cukru."
+      dry:
+        en: "Tea is a strong tradition here."
+        cs: "Čaj je tady silná tradice."
+    reactions:
+      flirt:
+        en: "After six? Brave. I'll make it small. Very small."
+        cs: "Po šesté? Odvážné. Udělám ho malé. Hodně malé."
+      joke:
+        en: "Sugar cube between the teeth. I tried it with espresso. Don't."
+        cs: "Kostku cukru mezi zuby. Zkoušel jsem to s espressem. Nedělej to."
+      dry:
+        en: "Strong. Older than coffee here. I respect the competition."
+        cs: "Silná. Starší než káva tady. Konkurenci respektuju."
+  - npc:
+      en: "I have a plan. Pomegranate cold brew. Coffee and pomegranate, layered. The owner here said no. Twice. Loudly."
+      cs: "Mám plán. Cold brew s granátovým jablkem. Káva a granátové jablko, ve vrstvách. Majitel tady řekl ne. Dvakrát. Nahlas."
+    replies:
+      flirt:
+        en: "I'd try anything you made."
+        cs: "Ochutnám cokoli, co uděláš."
+      joke:
+        en: "Some ideas are better as ideas."
+        cs: "Některé nápady jsou lepší jako nápady."
+      dry:
+        en: "It might work. Test it at home."
+        cs: "Mohlo by to fungovat. Vyzkoušej to doma."
+    reactions:
+      flirt:
+        en: "Anything? Careful. That's how I get test subjects."
+        cs: "Cokoli? Pozor. Takhle získávám pokusné osoby."
+      joke:
+        en: "Not this one. This one is genius. Misunderstood."
+        cs: "Tenhle ne. Tenhle je geniální. Nepochopený."
+      dry:
+        en: "At home. Yes. My kitchen has survived worse ideas."
+        cs: "Doma. Ano. Moje kuchyň přežila horší nápady."
+  - npc:
+      en: "The heat is breaking. I should get home and water my plants. They're thirstier than me. Thanks for the company."
+      cs: "Vedro polevuje. Měl bych jít domů zalít kytky. Mají větší žízeň než já. Díky za společnost."
+    replies:
+      flirt:
+        en: "Come back tomorrow. I'll be here."
+        cs: "Přijď zítra. Budu tady."
+      joke:
+        en: "Bring the plants next time. They'd like it here."
+        cs: "Příště vezmi kytky s sebou. Líbilo by se jim tu."
+      dry:
+        en: "Good night. Stay cool."
+        cs: "Dobrou noc. Ať ti není horko."
+    reactions:
+      flirt:
+        en: "Tomorrow. Same stool. Sour pomegranate. Bye."
+        cs: "Zítra. Stejná stolička. Kyselé granátové jablko. Ahoj."
+      joke:
+        en: "Sour or sweet? They'd argue. Bye."
+        cs: "Kyselé, nebo sladké? Hádaly by se. Ahoj."
+      dry:
+        en: "Cool isn't possible in July. But thanks. Bye."
+        cs: "V červenci to nejde. Ale díky. Ahoj."
