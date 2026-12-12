@@ -39,8 +39,10 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 5. **Místní vozidla** (`content/cars/`): fiktivní černožluté taxi porteño, barevně malovaný
    městský autobus s filetovými ornamenty (colectivo), starší rodinný sedan ze sedmdesátých let.
    Do té doby v Buenos Aires parkuje 12 obecných aut (`tags` obsahuje `buenosaires`).
-6. **Místní minihry** jen jako nápady (rozhodne Ol1n, X8): truco (karetní hra pro dva páry, jako
-   karetní hry), tango krok (rytmus, jako Double Dutch), penalty na plácku (sport, jako stickball).
+6. **Místní minihry** (rozhodnutí Ol1na 2026-12-12, X8): staví se **truco**
+   (`specs/minigames/truco.md`, F-192): argentinské truco se 40 kartami, jeden na jednoho (zdůvodnění
+   ve specifikaci), truco/retruco/vale cuatro a envido, do 15. Tango krok a penalty na plácku zůstávají
+   nápady.
 7. **Skity a pas Buenos Aires** (`content/npc/skits/*`, `city: buenosaires`), portréty z bodu 4.
 8. **Rádio:** `content/radio/jokes.es.yaml` (lidové argentinské vtipy a anekdoty, převyprávěné,
    bez politiky a fotbalových klubů), namluvení offline na SPARKu (`tools/radio/voice.py`),
@@ -68,7 +70,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | X5 | Jména podniků | fiktivní (R10); památky skutečným jménem, stadion lidovým jménem místa „La Bombonera“ bez jmen klubů, knihkupectví v divadle jako „Teatro Grand Splendid“, historické kavárny jen popisně |
 | X6 | Jména ulic | španělsky z Overture (`name_langs: [es]`); titulky pohlednic španělsky, v češtině „Buenos Aires“ |
 | X7 | Citlivá místa | bez sídla vlády (Casa Rosada) a budovy Kongresu jako památek; Plaza de Mayo a Plaza del Congreso jen jako náměstí, bez vlajek, politických nápisů a nástěnných maleb s politikou |
-| X8 | Místní minihry | jen nápady (truco, tango, penalty), žádná se teď nestaví |
+| X8 | Místní minihry | rozhodnuto 2026-12-12: truco (F-192) v obou klientech; tango a penalty zůstávají nápady |
 | X9 | Rychlý přesun | stanice Subte (`kind: subway`, jen jméno stanice, bez log), taxi ano; trajekty přes Río de la Plata (Colonia) vedou mimo oblast, přístaviště nejsou |
 | X10 | Řeka | Río de la Plata jako moře (`sea`) podle dat Overture, Riachuelo jako řeka; Reserva Ecológica jako zeleň a laguny |
 | X11 | Hustota a velikost | strop velikosti balíčku 40 MB, cíl pod 12 MB |

@@ -15,6 +15,8 @@ name_langs: [en]             # X6: English/Latin names; Persian-script names are
 # Owner decision 2026-12-11 (X7): street, park and water names that honour political or military
 # figures or political events are not shown (the road stays, unnamed). Go regexps, any case,
 # anywhere in the name; road_keep_names still matches the real name. Rationale: docs/citypack.md.
+# Owner decision 2026-12-12: Haft-e Tir, Sattar Khan, Fatemi, Shariati, Mandela, Gandhi, Lumumba
+# and Jinnah are shown again; name_replace below gives hidden streets their old names.
 name_block:
   # martyrs, war dead and veterans (titles, not surnames: Shahidi stays)
   - '\bshahid\b'
@@ -38,7 +40,6 @@ name_block:
   - 'valfajr'
   - '15 khordad|panzdah-?e ?khordad'
   - '\b17(th)? shahrivar'
-  - 'haft-?e ?tir|\b7(th)? tir\b'
   - '\b30(th)? tir\b'
   - '\b16(th)? azar\b'
   - '\b22(nd)? bahman\b'
@@ -61,17 +62,14 @@ name_block:
   - 'mofat+eh'
   - 'raeisi'
   - 'nejatollahi'
-  - 'fatemi'
   - 'fazlollah noori'
   - 'qarani'
   - 'shiroudi'
-  - 'shariati|sharyati'
   - 'ashrafi esfahani'
   - '\bsadughi\b'
   - 'dastqeyb|dastgheib'
   - 'lajevardi'
   - 'teimoortaash'
-  - "sattar ?'?khan"
   - 'sour esrafil'
   - '\bsarhang\b'
   # foreign political figures and causes in street names
@@ -83,10 +81,28 @@ name_block:
   - 'haniyeh'
   - 'nasr[ua]llah'
   - 'felestin|palestine'
-  - 'lumumba'
-  - 'mandela'
-  - 'gandhi|\bgandi\b'
-  - '\bjenah\b'
+# Owner decision 2026-12-12 (X7): a hidden street shows its earlier name when that name is
+# documented as pre-1979, covers the whole street and is neutral (not the Pahlavi dynasty or its
+# politicians and dates). Whole-name regexps, any case, checked before name_block. Sources and the
+# streets that stay unnamed: docs/citypack.md.
+name_replace:
+  - {match: 'taleqani', name: Takht-e Jamshid Street}
+  - {match: 'motahhari street', name: Takht-e Tavus Street}
+  - {match: 'beheshti', name: Abbas Abad Street}
+  - {match: '(north|south) mofateh street', name: Roosevelt Street}
+  - {match: 'nejatollahi street', name: Villa Street}
+  - {match: 'qarani street', name: Fisher Abad Street}
+  - {match: 'khaled islamboli avenue|shahid nasrullah avenue', name: Vozara Street}   # one street, renamed in 2025
+  - {match: 'palestine street|shahid ismail haniyeh( street)?', name: Kakh Street}     # Haniyeh: North Palestine Street until 2024
+  - {match: 'felestin square', name: Kakh Square}
+  - {match: 'bobby sands st\.', name: Churchill Street}
+  - {match: 'emam khomeini street', name: Sepah Street}
+  - {match: 'imam khomeini square', name: Toopkhaneh Square}
+  - {match: 'martyr fayyazbakhsh st\.', name: Varzesh Street}
+  - {match: 'mostafa khomeini', name: Sirus Street}
+  - {match: 'mojahedin eslam street', name: Zhaleh Street}
+  - {match: '(shahid )?chamran expressway', name: Parkway Expressway}
+  - {match: '(shahid )?lashgari expressway', name: Makhsus-e Karaj Road}
 style: style.yaml            # style N (Persian tile and turquoise), specs/style.md
 start: {lat: 35.70000, lon: 51.34700, heading_deg: 85, street: Azadi Street}   # X2: east of Azadi Square, towards Enghelab Square
 default_height_m: 12         # X4: four-storey brick and concrete blocks

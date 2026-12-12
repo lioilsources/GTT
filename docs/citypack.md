@@ -15,7 +15,7 @@ Cache nesleduje změny konfigurace: po úpravě `city.yaml`, `tuning.yaml` (ší
 | Krok | Vstup → výstup | Poznámka |
 |---|---|---|
 | `fetch` | Overture release → `raw/<vrstva>.parquet` | Z STAC indexu releasu (`collections.parquet`) vybere jen soubory, které protínají bbox oblasti. Midtown: ~5 min místo ~9 min na samotné budovy. |
-| `roads` | segmenty + konektory → `graph.pb` | Rozdělí segmenty v konektorech, ořízne hranicí oblasti (konec = uzavírka), zahodí slepé mosty/tunely, nechá největší komponentu, vyznačí ponechané silnice (`road_keep_classes`, `road_keep_names`) a doplní nejkratší spojky: nejdřív bez ohledu na směr, pak po směru jízdy tam i zpět, aby se z každé ponechané silnice dalo dojet k ostatním i s jednosměrkami (silnice ven z oblasti bez cesty zpět zůstanou). Ostatní silnice jsou uličky. Jména podle `city.yaml` `name_block` do `graph.pb` nejdou (Teherán). |
+| `roads` | segmenty + konektory → `graph.pb` | Rozdělí segmenty v konektorech, ořízne hranicí oblasti (konec = uzavírka), zahodí slepé mosty/tunely, nechá největší komponentu, vyznačí ponechané silnice (`road_keep_classes`, `road_keep_names`) a doplní nejkratší spojky: nejdřív bez ohledu na směr, pak po směru jízdy tam i zpět, aby se z každé ponechané silnice dalo dojet k ostatním i s jednosměrkami (silnice ven z oblasti bez cesty zpět zůstanou). Ostatní silnice jsou uličky. Jména podle `city.yaml` `name_block` do `graph.pb` nejdou, `name_replace` místo nich dá jiné jméno (Teherán). |
 | `widen` | budovy − koridory silnic | Šířka = pruhy × `lane_width_m` + 2 × `sidewalk_width_m`, uličky 1,5 × pruh. Jen silnice ve vrstvě 0 a pozemní polovina nájezdů (klient ji jede ve vrstvě 0; tunely vedou pod budovami, estakády nad nimi). |
 | `buildings` | → `buildings.jsonl` | Výška: `height` → `num_floors` × 3,2 → `default_height_m`. Zjednodušení 1,5 m, sloučení sousedů ve stejném výškovém pásmu (DBSCAN 0,5 m). Památky a části budov (`building_part`) se neslučují; části památky se přeškálují na ruční výšku. |
 | `ground` | voda, parky, náměstí, kolejiště → `ground.jsonl` | Sjednocení po druhu, ořez oblastí a mřížkou chunků. |
@@ -675,22 +675,75 @@ vrstvy water, land_cover a division_area při souběžných buildech), build bez
 
 - **Jména:** `name_langs: [en]` (X6); perská jména v arabském písmu padají (jako Istanbul).
   Latinkou má jméno 72 % délky ponechaných silnic, ale jen 23 % uliček; 1 161 různých jmen.
-- **Skrytá jména (X7, rozhodnutí Ol1na 2026-12-11):** jména ulic, parků a vody, která oslavují
-  politické nebo vojenské osobnosti a politické události, balíček nenese; silnice zůstane bez
-  jména. `city.yaml` `name_block` je seznam regulárních výrazů Go (bez ohledu na velikost
-  písmen, kdekoli ve jméně); krok `roads` je vynechá z `graph.pb`, `nature` z ploch a popisků,
-  `road_keep_names` ale pořád hledá skutečné jméno (Panzdah-e Khordad Street zůstane ponechaná).
-  Teheránský seznam: tituly mučedníků a veteránů (`Shahid`, `Martyr`, `Shohada`, `Janbazan`,
-  Neznámý voják; příjmení jako Shahidi zůstávají), revoluce a Islámská republika (Khomeini,
-  Enqelab, Jomhuri-ye Eslami, data 15 Khordad, 17 Shahrivar, 7 a 30 Tir, 16 Azar, 12 Farvardin,
-  operace Valfajr), politici, duchovní-politici a velitelé od konstituční revoluce (Beheshti,
-  Motahhari, Taleqani, Modarres, Navvab Safavi, Chamran, Hemmat, Hakim, Bagheri, Soleimani,
-  Fatemi, Shariati, Sattar Khan aj.) a zahraniční politické postavy a kauzy (Palestina, Bobby
-  Sands, Mandela, Lumumba, Gándhí, Džinnáh aj.). Zůstávají místa, básníci, vědci, panovníci
-  a starší státníci (Ferdowsi, Hafez, Karim Khan Zand, Amir Kabir) i náboženské tituly
-  (Valiasr) a obecná slova (Azadi = svoboda). V balíčku tak chybí 92 z 1 161 jmen ulic
-  (Emam Khomeini Street, Enqelab Street, Shahid Chamran Expressway, Motahhari Street, Taleqani,
-  Panzdah-e Khordad Street…). Ručně psaná jména (spoty, čtvrti) filtr nemění.
+- **Skrytá jména (X7, rozhodnutí Ol1na 2026-12-11, upravené 2026-12-12):** jména ulic, parků
+  a vody spojená s režimem, jeho postavami a politickými událostmi balíček nenese; silnice
+  zůstane bez jména, nebo ukáže doložené staré jméno. `city.yaml` `name_block` je seznam
+  regulárních výrazů Go (bez ohledu na velikost písmen, kdekoli ve jméně), `name_replace` seznam
+  dvojic `match` (výraz musí pokrýt celé jméno) a `name`. Pořadí: první shoda `name_replace`, pak
+  `name_block`, jinak skutečné jméno; totéž v kroku `roads` (`graph.pb`) i `nature` (plochy,
+  popisky). `road_keep_names` pořád hledá skutečné jméno (Panzdah-e Khordad Street zůstane
+  ponechaná). Chybný výraz, prázdné `match` nebo `name` a staré jméno, které by samo spadlo do
+  `name_block`, jsou chyba při načtení. Ručně psaná jména (spoty, čtvrti) filtr nemění.
+  - **Skryté:** tituly mučedníků a veteránů (`Shahid`, `Martyr`, `Shohada`, `Janbazan`, Neznámý
+    voják; příjmení jako Shahidi zůstávají), revoluce a Islámská republika (Khomeini, Enqelab,
+    Jomhuri-ye Eslami, data 15 Khordad, 17 Shahrivar, 30 Tir, 16 Azar, 12 Farvardin, operace
+    Valfajr), politici, duchovní-politici a velitelé (Modarres, Navvab Safavi, Hemmat, Hakim,
+    Bagheri, Soleimani aj.) a zahraniční politické kauzy (Palestina, Bobby Sands, Rachel Corrie,
+    Sinwar aj.).
+  - **Zůstávají:** místa, básníci, vědci, panovníci a starší státníci (Ferdowsi, Hafez, Karim
+    Khan Zand, Amir Kabir), náboženské tituly (Valiasr), obecná slova (Azadi = svoboda) a od
+    2026-12-12 znovu Haft-e Tir, Sattar Khan, Fatemi, Shariati, Mandela, Gándhí, Lumumba a Džinnáh
+    (`Jenah Highway`). S titulem mučedníka by je dál skryl vzor titulu, v datech tak nejsou.
+  - **Staré jméno** se ukáže, jen když je doložené z doby před rokem 1979, platí pro celou
+    dnešní ulici a je neutrální: ne dynastie Pahlaví, její politici, generálové a výročí.
+
+  V balíčku je z 1 161 jmen ulic 60 bez jména a 22 nahrazených starým jménem (dřív 92 skrytých).
+
+### Teherán: stará jména ulic a jejich zdroje
+
+Zdroje: **P** = fa.wikipedia „فهرست نام‌های گذرگاه‌های تهران در دوران پهلوی“ (jména za Pahlaví),
+**H** = fa.wikipedia „فهرست خیابان‌های اصلی تهران“ a „فهرست بزرگراه‌های تهران“ (sloupec „نام قبلی“,
+s konci ulice), **W** = vlastní článek ulice na fa.wikipedia. Ověřeno 2026-12-12.
+
+| Dnešní jméno v datech | Ukazuje se | Zdroj |
+|---|---|---|
+| Taleqani | Takht-e Jamshid Street | P, H, W; hamshahrionline.ir/news/819412 |
+| Motahhari Street | Takht-e Tavus Street | P, H, W |
+| Beheshti | Abbas Abad Street | P, H, W |
+| North / South Mofateh Street | Roosevelt Street | P, H, W |
+| Nejatollahi Street | Villa Street | P, H, W |
+| Qarani Street | Fisher Abad Street | H, W; mladší jméno Sepahbod Zahedi (generál a premiér) se nepoužije |
+| Khaled Islamboli Avenue, Shahid Nasrullah Avenue | Vozara Street | P, H, W (jedna ulice, od 2025 Nasrallah) |
+| Palestine Street, Shahid Ismail Haniyeh (Street) | Kakh Street | P (náměstí), H (až k náměstí Fatemi), W; hamshahrionline.ir/news/248552; Haniyeh je do 2024 severní Palestine Street (snn.ir/fa/news/1192319) |
+| Felestin Square | Kakh Square | P, W |
+| Bobby Sands St. | Churchill Street | en.wikipedia „Bobby Sands“; rte.ie (2014), bobbysandstrust.com |
+| Emam Khomeini Street | Sepah Street | P, H, W (za Pahlaví celá ulice) |
+| Imam Khomeini Square | Toopkhaneh Square | P, W; hamshahrionline.ir/x7zgn |
+| Martyr Fayyazbakhsh St. | Varzesh Street | kojaro.com/travel-photos/307028 (snímek ze 70. let); fa.wikipedia „رمضانعلی شاهرخ“ (1922) |
+| Mostafa Khomeini | Sirus Street | P, H, W |
+| Mojahedin Eslam Street | Zhaleh Street | H, W; fararu.com/fa/news/403993 |
+| (Shahid) Chamran Expressway | Parkway Expressway | P, H, W; hamshahrionline.ir/news/659104 |
+| (Shahid) Lashgari Expressway | Makhsus-e Karaj Road | H, W; fa.wikipedia „شهاب خودرو“ (adresa z roku 1966) |
+
+Doložené staré jméno se nepoužije:
+
+- **Dynastie Pahlaví:** Enqelab (Shah Reza), náměstí Enqelab (24 Esfand, narozeniny Rezy Šáha),
+  Jomhuri-ye Eslami (Shah; úseky Naderi a Shahabad jen pro část ulice) a její náměstí (Mohammad
+  Reza Shah), Modarres (Shahanshahi), 17 Shahrivar (Shahbaz, v oblasti jen uličky téhož jména),
+  Sarhang Sakhaee (3 Esfand, převrat Rezy Chána), 16 Azar (21 Azar, režimní výročí), Vahdat-e
+  Eslami (Shahpur, psané i jako titul prince; původ nedoložený).
+- **Politici a generálové té doby:** 15 Khordad (Buzarjomehri je Karim Buzarjomehri,
+  starosta Teheránu za Rezy Šáha, ne starověký Bozorgmehr), 30 Tir (premiér Qavam os-Saltaneh).
+- **Jen část ulice:** Neauphle-le-Château (východ Churchill, západ France), Soleimani (Daryush jen
+  od Seyyed Khandanu na východ, úsek v oblasti nedoložený).
+- **Předchozí jméno bez dokladu z doby před 1979:** Ahmad Gasir (Bokharest), Raeisi (východní
+  Pasteur, do 2024), Sinwar (Bisotoon, do 2024), Haghani (Jahan-e Kudak), Rachel Corrie (27.),
+  Yadegar-e Emam („100“).
+- **Bez nalezeného starého jména:** Navvab-e Safavi, 12 Farvardin, Keshvardoust, Gomnam, Hakim,
+  Hemmat, Mena, Tarasht a uličky pojmenované po mučednících.
+
+### Teherán: další čísla
+
 - **Výšky budov:** Overture, `default_height_m` 12; 14 ze 14 budovových hero památek našlo budovu,
   11 památek jsou náměstí, parky, ulice a most (`kind: plaza`): brána Teheránské univerzity jako
   stavba v Overture není, most Tabiat stojí nad dálnicí Modarres.
