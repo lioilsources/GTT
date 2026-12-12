@@ -387,6 +387,7 @@ class _FeedPagerState extends State<FeedPager> with SingleTickerProviderStateMix
   final _samples = <({double t, double p})>[];
   Duration _lastTap = const Duration(days: -1);
   FeedState? _builtFor;
+  Size _builtSize = Size.zero;
   List<Widget> _pages = const [];
   Size _size = Size.zero;
 
@@ -510,11 +511,13 @@ class _FeedPagerState extends State<FeedPager> with SingleTickerProviderStateMix
     if (_axis != null) _tween(Offset.zero);
   }
 
-  /// The three neighbouring pages, rebuilt only for a new state: (k, page) with k = −1, 0, +1.
+  /// The three neighbouring pages (k = −1, 0, +1), rebuilt only for a new state or a new size: a
+  /// card picks the narrow or the wide layout by its size, so a rotated phone needs new cards.
   List<Widget> _buildPages() {
     final s = widget.state;
-    if (identical(_builtFor, s)) return _pages;
+    if (identical(_builtFor, s) && _builtSize == _size) return _pages;
     _builtFor = s;
+    _builtSize = _size;
     final c = s.card;
     if (s.over || c == null) return _pages = [_Page(k: 0, key: const ValueKey('done'), child: widget.done())];
     // A ring (specs/feed.md v3): the first card's previous is the last one, the last card's next the
