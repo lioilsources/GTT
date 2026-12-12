@@ -3,6 +3,7 @@ import 'package:mg_balik/mg_balik.dart';
 import 'package:mg_bowling/mg_bowling.dart';
 import 'package:mg_cara/mg_cara.dart';
 import 'package:mg_cihly/mg_cihly.dart';
+import 'package:mg_congklak/mg_congklak.dart';
 import 'package:mg_ctyri/mg_ctyri.dart';
 import 'package:mg_dama/mg_dama.dart';
 import 'package:mg_desetitisic/mg_desetitisic.dart';
@@ -32,6 +33,7 @@ import 'package:mg_kviz/mg_kviz.dart';
 import 'package:mg_lode/mg_lode.dart';
 import 'package:mg_minigolf/mg_minigolf.dart';
 import 'package:mg_mlyn/mg_mlyn.dart';
+import 'package:mg_nard/mg_nard.dart';
 import 'package:mg_nohejbal/mg_nohejbal.dart';
 import 'package:mg_oko/mg_oko.dart';
 import 'package:mg_petanque/mg_petanque.dart';
@@ -41,6 +43,7 @@ import 'package:mg_posuvne/mg_posuvne.dart';
 import 'package:mg_prase/mg_prase.dart';
 import 'package:mg_prsi/mg_prsi.dart';
 import 'package:mg_reversi/mg_reversi.dart';
+import 'package:mg_scopa/mg_scopa.dart';
 import 'package:mg_sipky/mg_sipky.dart';
 import 'package:mg_sirky/mg_sirky.dart';
 import 'package:mg_skat/mg_skat.dart';
@@ -123,4 +126,8 @@ const Map<MinigameId, Minigame> minigames = {
   // Paris and London local games (specs/minigames/petanque.md, snooker.md).
   MinigameId.petanque: PetanqueGame(),
   MinigameId.snooker: SnookerGame(),
+  // Rome, Tehran and Jakarta local games (specs/minigames/scopa.md, nard.md, congklak.md).
+  MinigameId.scopa: ScopaGame(),
+  MinigameId.nard: NardGame(),
+  MinigameId.congklak: CongklakGame(),
 };

@@ -2,43 +2,16 @@ import { minigameCatalog } from '../../gen/ids';
 import type { MessageKey } from '../../gen/i18n';
 import type { Minigame, MinigameEnv } from '../api';
 import { dealSheet, sheetTimer } from '../dealSheet';
-import { h, svg } from '../dom';
+import { h } from '../dom';
+import { latinCard } from '../latinCards';
 import { aiPrng } from '../rules';
 import { mountShell } from '../shell';
 import { turnDriver } from '../turns';
-import { FIGURES, PLACES, SYMBOLS, type Shape } from './art';
 import { envidoOf, numberOf, strengthOf, suitOf, TrucoRules, trucoConfig, type TrucoAction, type TrucoState } from './rules';
-
-const SUITS = ['swords', 'clubs', 'coins', 'cups'];
-const color = (name: string): string => `var(--color-truco-${name.replace(/[A-Z]/g, (x) => `-${x.toLowerCase()}`)})`;
-
-function shape(s: Shape, suit: string): SVGElement {
-  const fill = color(s.f === 'suit' ? suit : s.f);
-  if ('c' in s) return svg('circle', { cx: s.c[0], cy: s.c[1], r: s.c[2], fill });
-  return svg('polygon', { points: s.p.join(' '), fill, stroke: fill, 'stroke-width': 0.6, 'stroke-linejoin': 'round' });
-}
-
-function symbol(suit: number, x: number, y: number, size: number): SVGGElement {
-  const g = svg('g', { transform: `translate(${x - size / 2} ${y - size / 2}) scale(${size / 20})` });
-  g.append(...SYMBOLS[suit]!.map((s) => shape(s, SUITS[suit]!)));
-  return g;
-}
 
 /** One Spanish card drawn procedurally: numbers in two corners, symbols for 1–7, a figure for 10–12. */
 export function cardEl(c: number): HTMLElement {
-  const n = numberOf(c);
-  const suit = suitOf(c);
-  const s = svg('svg', { viewBox: '0 0 60 92', class: 'truco-face' });
-  for (const [x, y] of [[4, 13], [56, 88]] as const) {
-    const label = svg('text', { x, y, 'font-size': 13, 'font-weight': 800, fill: color(SUITS[suit]!), 'text-anchor': x < 30 ? 'start' : 'end' });
-    label.textContent = String(n);
-    s.append(label);
-  }
-  if (n >= 10) s.append(...FIGURES[n - 10]!.map((x) => shape(x, SUITS[suit]!)), symbol(suit, 47, 15, 17));
-  else for (const [x, y, size] of PLACES[n - 1]!) s.append(symbol(suit, x!, y!, size!));
-  const el = h('div.truco-card', {}, s);
-  el.dataset['card'] = String(c);
-  return el;
+  return latinCard('truco', c, suitOf(c), numberOf(c), numberOf(c));
 }
 
 /** What a side said, as shown in its bubble. */
