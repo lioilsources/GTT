@@ -401,6 +401,9 @@ export class CarSpriteView {
     if (l.decal) l.mesh.thinInstanceSetBuffer('decalRect', l.dr, 4, false);
   }
 
+  /** True = the 3D views draw the cars as shapes (specs/cars3d.md): no sprites, they lie flat. */
+  hidden = false;
+
   /** Clears one section before its owner writes this frame's cars. */
   begin(s: SectionId): void {
     this.sections.get(s)!.clear();
@@ -471,7 +474,7 @@ export class CarSpriteView {
     if (!this.body) return;
     const layers = [this.body, this.wheels!, this.lights!];
     for (const l of layers) l.n = 0;
-    for (const s of SECTIONS) {
+    for (const s of this.hidden ? [] : SECTIONS) {
       const sec = this.sections.get(s)!;
       const count = sec.uv.length / 4;
       for (let i = 0; i < count; i++) {
