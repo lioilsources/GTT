@@ -70,3 +70,7 @@ minigames:
   - {id: petanque, engine: flick, target_min: 5, cities: [paris], casino_like: false}
   # M15 London local game (plans/M15_LONDYN.md bod 6)
   - {id: snooker, engine: flick, target_min: 8, cities: [london], casino_like: false}
+  # M17 Rome, M18 Tehran, M19 Jakarta local games (plans/M17_RIM.md, M18_TEHERAN.md, M19_JAKARTA.md bod 6)
+  - {id: scopa, engine: cards, target_min: 5, cities: [rome], casino_like: false}
+  - {id: nard, engine: board, target_min: 6, cities: [tehran], casino_like: false}
+  - {id: congklak, engine: board, target_min: 4, cities: [jakarta], casino_like: false}

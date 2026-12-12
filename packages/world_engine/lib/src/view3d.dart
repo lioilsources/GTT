@@ -48,6 +48,20 @@ class Pose3 {
   final P3 target;
 }
 
+/// The chase values of one screen shape (specs/camera.md v5).
+typedef ChaseView = ({double distanceM, double heightM, double lookAheadM, double fovDeg});
+
+/// Chase values for a [w] × [h] screen: the `*_landscape_*` ones when it is wider than tall
+/// (specs/camera.md v5).
+ChaseView chaseView(TuningCameraChase c, double w, double h) => w <= h
+    ? (distanceM: c.distanceM, heightM: c.heightM, lookAheadM: c.lookAheadM, fovDeg: c.fovDeg)
+    : (
+        distanceM: c.distanceLandscapeM,
+        heightM: c.heightLandscapeM,
+        lookAheadM: c.lookAheadLandscapeM,
+        fovDeg: c.fovLandscapeDeg,
+      );
+
 /// Camera `distance_m` behind the car along [heading] at `zRef + height_m`, aiming `look_ahead_m`
 /// ahead at [zRef]. [zoom] (edge / landing zoom-out) scales distance and height; [groundAt] lifts
 /// the eye over a hill behind the car.
@@ -56,7 +70,7 @@ Pose3 chasePose(
   double y,
   double zRef,
   double heading,
-  TuningCameraChase c, {
+  ChaseView c, {
   double zoom = 1,
   double? Function(double x, double y)? groundAt,
 }) {

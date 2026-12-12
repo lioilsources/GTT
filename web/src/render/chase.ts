@@ -62,13 +62,26 @@ export interface P3 { x: number; y: number; z: number }
 
 export interface ChasePose { eye: P3; target: P3 }
 
+/** The chase values of one screen shape (specs/camera.md v5). */
+export interface ChaseView { distanceM: number; heightM: number; lookAheadM: number; fovDeg: number }
+
+/** Chase values for a [w] × [h] screen: the `*_landscape_*` ones when it is wider than tall (specs/camera.md v5). */
+export function chaseView(c: TuningCameraChase, w: number, h: number): ChaseView {
+  return w <= h
+    ? { distanceM: c.distanceM, heightM: c.heightM, lookAheadM: c.lookAheadM, fovDeg: c.fovDeg }
+    : {
+      distanceM: c.distanceLandscapeM, heightM: c.heightLandscapeM,
+      lookAheadM: c.lookAheadLandscapeM, fovDeg: c.fovLandscapeDeg,
+    };
+}
+
 /**
  * Camera `distance_m` behind the car along [heading] at `zRef + height_m`, aiming `look_ahead_m`
  * ahead at zRef. [zoom] (the edge / landing zoom-out) scales distance and height; [groundAt] lifts
  * the eye over a hill behind the car.
  */
 export function chasePose(
-  x: number, y: number, zRef: number, heading: number, c: TuningCameraChase, zoom = 1,
+  x: number, y: number, zRef: number, heading: number, c: ChaseView, zoom = 1,
   groundAt: ((x: number, y: number) => number | null) | null = null,
 ): ChasePose {
   const dx = Math.cos(heading), dy = Math.sin(heading);
@@ -118,7 +131,7 @@ export function lookPitch(p: ChasePose, deg: number): ChasePose {
 }
 
 /** Pitch below the horizon (radians) of the default pose: atan(height / (distance + look ahead)). */
-export function chasePitch(c: TuningCameraChase): number {
+export function chasePitch(c: ChaseView): number {
   return Math.atan2(c.heightM, c.distanceM + c.lookAheadM);
 }
 

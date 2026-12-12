@@ -8,7 +8,7 @@ import { LodKind, LodMassSchema, LodSchema, MeshSchema } from '../src/gen/pb/cit
 import { Tuning } from '../src/gen/tuning';
 import { hopFlip, hopRoll } from '../src/drive/hop';
 import {
-  CAMERA_KEY, chaseFov, chasePitch, chasePose, DOUBLE_TAP_S, fogFactor, FOG_END_M, FOG_START_M, occludes, readCameraMode, TwoFingerTap, writeCameraMode,
+  CAMERA_KEY, chaseFov, chasePitch, chasePose, chaseView, DOUBLE_TAP_S, fogFactor, FOG_END_M, FOG_START_M, occludes, readCameraMode, TwoFingerTap, writeCameraMode,
 } from '../src/render/chase';
 import { gridAt, gridShade, lodGrid, lodTris, tilesWithin } from '../src/render/lodGeometry';
 import { dayPalette } from '../src/render/palette';
@@ -39,6 +39,22 @@ describe('chase camera pose (specs/terrain.md "Šikmý pohled")', () => {
   it('fov_deg holds for the shorter side', () => {
     expect(chaseFov(chase, 400, 800)).toEqual({ fov: (chase.fovDeg * Math.PI) / 180, horizontal: true });
     expect(chaseFov(chase, 800, 400).horizontal).toBe(false);
+  });
+
+  it('landscape (specs/camera.md v5): the horizon in the upper third, the car below the centre', () => {
+    expect(chaseView(chase, 393, 852)).toEqual({
+      distanceM: chase.distanceM, heightM: chase.heightM, lookAheadM: chase.lookAheadM, fovDeg: chase.fovDeg,
+    });
+    const v = chaseView(chase, 852, 393);
+    const f = chaseFov(v, 852, 393);
+    expect(f.horizontal).toBe(false);
+    const pitch = chasePitch(v), half = Math.tan(f.fov / 2);
+    const horizon = 0.5 - Math.tan(pitch) / half / 2;
+    const car = 0.5 + Math.tan(Math.atan2(v.heightM, v.distanceM) - pitch) / half / 2;
+    expect(horizon).toBeGreaterThan(0.25);
+    expect(horizon).toBeLessThan(0.35);
+    expect(car).toBeGreaterThan(0.7);
+    expect(car).toBeLessThan(0.85);
   });
 
   it('occluder test: only between the eye and the car, near the line, not below the car', () => {

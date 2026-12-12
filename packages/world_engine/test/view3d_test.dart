@@ -17,7 +17,7 @@ void main() {
   final t = loadTuning();
 
   test('chase pose: behind the car, above z_ref, aiming ahead; a hill behind lifts the eye', () {
-    final c = t.camera.chase;
+    final c = chaseView(t.camera.chase, 400, 800);
     final p = chasePose(100, 200, 10, math.pi / 2, c);
     expect(p.eye.x, closeTo(100, 1e-9));
     expect(p.eye.y, closeTo(200 - c.distanceM, 1e-9));
@@ -28,6 +28,18 @@ void main() {
     expect(hill.eye.z, 60 + eyeClearanceM);
     final zoomed = chasePose(100, 200, 10, math.pi / 2, c, zoom: 1.15);
     expect(zoomed.eye.z, closeTo(10 + c.heightM * 1.15, 1e-9));
+  });
+
+  test('chase in landscape (v5): the horizon in the upper third, the car below the centre', () {
+    final c = t.camera.chase;
+    expect(chaseView(c, 393, 852).distanceM, c.distanceM);
+    final l = chaseView(c, 852, 393);
+    expect(l.distanceM, c.distanceLandscapeM);
+    final p = chasePose(0, 0, 0, math.pi / 2, l);
+    final v = View3(p, 852, 393, l.fovDeg);
+    // A far point at eye height is on the horizon.
+    expect(v.toScreen(0, 1e6, p.eye.z)!.$2 / 393, inInclusiveRange(0.25, 0.35));
+    expect(v.toScreen(0, 0, 0)!.$2 / 393, inInclusiveRange(0.7, 0.85));
   });
 
   test('cockpit pose: eye ahead of the centre at eye height, looking level (v3)', () {
@@ -58,7 +70,7 @@ void main() {
   });
 
   test('projection: the target is the screen centre, ahead is up, behind the eye is null', () {
-    final c = t.camera.chase;
+    final c = chaseView(t.camera.chase, 400, 800);
     final p = chasePose(0, 0, 0, math.pi / 2, c);
     final v = View3(p, 400, 800, c.fovDeg);
     final centre = v.toScreen(p.target.x, p.target.y, p.target.z)!;
@@ -78,7 +90,7 @@ void main() {
   });
 
   test('clip depth runs 0 at the near plane to 1 at the far plane', () {
-    final c = t.camera.chase;
+    final c = chaseView(t.camera.chase, 400, 800);
     final p = chasePose(0, 0, 0, 0, c);
     final v = View3(p, 400, 800, c.fovDeg, near: 2, far: 1000);
     double zOf(double dist) {
@@ -151,7 +163,7 @@ void main() {
   test('camera rig: projects through the 3D view; far or behind points go off screen ahead/behind', () {
     final rig = CameraRig()..snap(0, 0, math.pi / 2, t);
     const size = ui.Size(400, 800);
-    final p = chasePose(0, 0, 0, math.pi / 2, t.camera.chase);
+    final p = chasePose(0, 0, 0, math.pi / 2, chaseView(t.camera.chase, 400, 800));
     rig.view3 = View3(p, size.width, size.height, t.camera.chase.fovDeg);
     final near = rig.toScreen(0, 50, size, t);
     expect(near.dx, closeTo(200, 1e-6));
