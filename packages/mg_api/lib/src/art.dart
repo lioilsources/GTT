@@ -32,7 +32,7 @@ class ArtIndex {
 
   final Set<String> _paths;
 
-  bool has(String path) => _paths.contains(path);
+  bool has(String path) => _paths.contains(path) && (artAvailable?.call(path) ?? true);
   bool get isEmpty => _paths.isEmpty;
 
   String? _first(List<String> candidates) {
@@ -80,6 +80,14 @@ class ArtIndex {
 /// Bundle prefix of the synced art (`metro sync` → app/assets/shared/assets/).
 const artAssetRoot = 'assets/shared/assets/';
 
+/// Where art is read from; null = the app's own assets. The app sets a bundle that also sees the
+/// downloaded cities (specs/cities.md v5).
+AssetBundle? artBundle;
+
+/// Whether a file of the index is on the phone now: art of a city that is not downloaded counts as
+/// missing (specs/cities.md v5 "Grafika"). null = everything is.
+bool Function(String path)? artAvailable;
+
 /// The app-wide index; [ArtIndex.empty] until [loadArtIndex] ran (tests keep the placeholders).
 ArtIndex artIndex = ArtIndex.empty;
 
@@ -110,7 +118,7 @@ class ArtCache {
   /// The provider of [path] decoded to [width] physical px; marks it as most recently used.
   ImageProvider provider(String path, int width) {
     final k = (path, width);
-    final p = _keys.remove(k) ?? ResizeImage(AssetImage('$artAssetRoot$path'), width: width, allowUpscaling: false);
+    final p = _keys.remove(k) ?? ResizeImage(AssetImage('$artAssetRoot$path', bundle: artBundle), width: width, allowUpscaling: false);
     _keys[k] = p;
     while (_keys.length > capacity) {
       final old = _keys.remove(_keys.keys.first)!;
