@@ -12,6 +12,7 @@ import (
 	"github.com/santhosh-tekuri/jsonschema/v6"
 	"gopkg.in/yaml.v3"
 
+	"metro/internal/carmesh"
 	"metro/internal/npc"
 	"metro/internal/repo"
 )
@@ -78,6 +79,7 @@ func Run(root string, only ...string) []error {
 	}
 	if len(only) == 0 {
 		errs = append(errs, npc.Check(root)...)
+		errs = append(errs, carmesh.Check(root)...)
 	}
 	if len(only) == 0 || contains(only, "car.schema.json") {
 		errs = append(errs, CarPaints(root)...)

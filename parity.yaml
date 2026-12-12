@@ -1445,3 +1445,11 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-208
+  name: "Tvary aut ve 3D pohledech: zaparkovaná auta, provoz, policie a auto hráče ze sdílených dat"
+  level: P2
+  spec: specs/cars3d.md@1
+  lead: web
+  flutter: todo
+  web: todo

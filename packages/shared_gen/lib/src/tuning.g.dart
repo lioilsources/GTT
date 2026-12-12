@@ -7046,6 +7046,7 @@ class TuningCars {
         actionHoldS = r.d('action_hold_s'),
         testDriveS = r.d('test_drive_s'),
         testDriveLowS = r.d('test_drive_low_s'),
+        shape = TuningCarsShape._(r.sub('shape')),
         parked = TuningCarsParked._(r.sub('parked'));
 
   String startCar;
@@ -7073,6 +7074,9 @@ class TuningCars {
   /// the countdown pill turns red below this
   double testDriveLowS;
 
+  /// 3D car shapes: small parts and wheels up to this far (specs/cars3d.md)
+  final TuningCarsShape shape;
+
   final TuningCarsParked parked;
 
   Map<String, Object> toJson() => {
@@ -7086,8 +7090,29 @@ class TuningCars {
         'action_hold_s': actionHoldS,
         'test_drive_s': testDriveS,
         'test_drive_low_s': testDriveLowS,
+        'shape': shape.toJson(),
         'parked': parked.toJson(),
       };
+}
+
+/// 3D car shapes: small parts and wheels up to this far (specs/cars3d.md)
+class TuningCarsShape {
+  TuningCarsShape._(_R r)
+      : detailM = r.d('detail_m');
+
+  double detailM;
+
+  Map<String, Object> toJson() => {
+        'detail_m': detailM,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'detail_m' => detailM,
+        _ => null,
+      };
+
+  static const keys = ['detail_m'];
 }
 
 class TuningCarsParked {
