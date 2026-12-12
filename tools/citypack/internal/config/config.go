@@ -33,13 +33,16 @@ type City struct {
 	// NameBlock: Go regexps, matched case-insensitively anywhere in a display name; a matching
 	// street, water or park name is left out of the pack (the feature is unnamed). Tehran:
 	// political figures and events (plans/M18_TEHERAN.md X7, docs/citypack.md).
-	NameBlock      []string       `yaml:"name_block"`
-	nameBlock      *regexp.Regexp `yaml:"-"`
-	Style          string         `yaml:"style"`
-	Start          Start          `yaml:"start"`
-	DefaultHeightM float64        `yaml:"default_height_m"`
-	MaxChunkKB     int            `yaml:"max_chunk_kb"`
-	DistrictsFile  string         `yaml:"districts"`
+	NameBlock []string       `yaml:"name_block"`
+	nameBlock *regexp.Regexp `yaml:"-"`
+	// NameReplace: another display name for a street, water or park, checked before name_block.
+	// Tehran: some hidden streets show their documented neutral pre-1979 name (docs/citypack.md).
+	NameReplace    []NameReplace `yaml:"name_replace"`
+	Style          string        `yaml:"style"`
+	Start          Start         `yaml:"start"`
+	DefaultHeightM float64       `yaml:"default_height_m"`
+	MaxChunkKB     int           `yaml:"max_chunk_kb"`
+	DistrictsFile  string        `yaml:"districts"`
 	// Terrain (specs/terrain.md): sources in order of preference; `local` reads
 	// content/cities/<id>/dem/*.asc, `terrain_tiles` AWS Terrain Tiles. Empty = no elevation.
 	ElevationSources     []string `yaml:"elevation_sources"`
@@ -543,6 +546,9 @@ func Load(contentDir, cityID string) (*Content, error) {
 	if c.City.nameBlock, err = c.City.nameBlockRE(); err != nil {
 		return nil, err
 	}
+	if err := c.City.compileNameReplace(); err != nil {
+		return nil, err
+	}
 	if c.City.DefaultHeightM == 0 {
 		c.City.DefaultHeightM = 12
 	}
@@ -695,8 +701,56 @@ func (c *City) nameBlockRE() (*regexp.Regexp, error) {
 	return regexp.Compile(c.nameBlockPattern())
 }
 
-// NameBlocked reports whether name_block drops this display name. Road keeping
-// (road_keep_names) still sees the real name; only what reaches the pack is blanked.
+// NameReplace shows Name for every real name that Match covers as a whole (Go regexp, any case):
+// the old name of a main street must not reach an alley whose name merely contains the pattern.
+type NameReplace struct {
+	Match string `yaml:"match"`
+	Name  string `yaml:"name"`
+	re    *regexp.Regexp
+}
+
+// compileNameReplace checks and compiles name_replace.
+func (c *City) compileNameReplace() error {
+	for i := range c.NameReplace {
+		r := &c.NameReplace[i]
+		if strings.TrimSpace(r.Match) == "" || strings.TrimSpace(r.Name) == "" {
+			return fmt.Errorf("city.yaml name_replace: entry %d (match %q, name %q) needs both match and name", i+1, r.Match, r.Name)
+		}
+		if _, err := regexp.Compile(r.Match); err != nil {
+			return fmt.Errorf("city.yaml name_replace: bad pattern %q: %v", r.Match, err)
+		}
+		re, err := regexp.Compile("(?i)^(?:" + r.Match + ")$")
+		if err != nil {
+			return fmt.Errorf("city.yaml name_replace: bad pattern %q: %v", r.Match, err)
+		}
+		if c.NameBlocked(r.Name) {
+			return fmt.Errorf("city.yaml name_replace: %q is itself hidden by name_block", r.Name)
+		}
+		r.re = re
+	}
+	return nil
+}
+
+// DisplayName is the name that reaches the pack: the first name_replace match, "" when name_block
+// hides the name, otherwise the name itself. Road keeping (road_keep_names) sees the real name.
+func (c *City) DisplayName(name string) string {
+	for i := range c.NameReplace {
+		if c.NameReplace[i].re == nil {
+			if err := c.compileNameReplace(); err != nil {
+				panic(err) // Load rejects bad entries
+			}
+		}
+		if c.NameReplace[i].re.MatchString(name) {
+			return c.NameReplace[i].Name
+		}
+	}
+	if c.NameBlocked(name) {
+		return ""
+	}
+	return name
+}
+
+// NameBlocked reports whether name_block matches this name.
 func (c *City) NameBlocked(name string) bool {
 	if len(c.NameBlock) == 0 || name == "" {
 		return false

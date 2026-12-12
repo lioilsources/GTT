@@ -39,8 +39,10 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
    kompakt z plastu (bez značky a jména modelu), žlutý patrový autobus jako kulisa; tramvaje
    v Berlíně ve žluté (systém `specs/trams.md`, koleje z balíčku). Do té doby v Berlíně parkuje
    12 obecných aut (`tags` obsahuje `berlin`).
-6. **Místní minihry** (jen nápady, ke schválení Ol1nem): Skat zjednodušený (karty, infrastruktura
-   Prší), stolní fotbal Kicker (jako hokej), Currywurst (stánek, skládání objednávek na čas).
+6. **Místní minihry** (rozhodnutí Ol1na 2026-12-12, X8): staví se **zjednodušený skat**
+   (`specs/minigames/skat.md`, F-191): tři hráči, 32 karet, sólista proti dvěma, jedno kolo dražby
+   (pas, barva, grand), kluci nejvyšší trumfy, 61 bodů. Stolní fotbal Kicker a Currywurst (stánek,
+   skládání objednávek na čas) zůstávají nápady.
 7. **Berlínské skity a pas** (`content/npc/skits/*`, `city: berlin`), portréty z bodu 4;
    pohlednice v pasu s německým jménem památky v obou jazycích (`specs/passport.md`).
 8. **Rádio:** `content/radio/jokes.de.yaml` (lidové berlínské vtipy a anekdoty, převyprávěné,
@@ -68,7 +70,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | X5 | Jména podniků | fiktivní (R10); veřejné stavby, kostely, muzea a památníky skutečným německým jménem, žádné firemní věže ani obchodní domy |
 | X6 | Jména ulic | německy z Overture (`name_langs: [de]`, ä, ö, ü, ß se vykreslí systémovými písmy); titulky pohlednic německy v obou jazycích |
 | X7 | Citlivá místa | dějiny faktograficky a s respektem: památník zavražděných Židů, Bebelplatz a místa Zdi jako místa paměti (plaza), Checkpoint Charlie jako historické místo bez vlajek a vojenských symbolů; žádné vládní a vojenské objekty jako cíl minihry |
-| X8 | Místní minihry | Skat, Kicker, Currywurst jen jako nápady (bod 6) |
+| X8 | Místní minihry | rozhodnuto 2026-12-12: zjednodušený skat (F-191) v obou klientech; Kicker a Currywurst zůstávají nápady |
 | X9 | Trajekt | ne: osobní přívozy jsou mimo oblast, vyhlídkové lodě na Sprévě nejsou linka |
 | X10 | Tramvaje | koleje z balíčku (východní síť kolem Alexanderplatzu, Hackescher Markt, Prenzlauer Berg, Warschauer Straße), pravidla `specs/trams.md` beze změny |
 | X11 | Hustota a velikost | strop 40 MB, cíl pod 12 MB; při překročení se zúží Friedrichshain nebo Prenzlauer Berg |

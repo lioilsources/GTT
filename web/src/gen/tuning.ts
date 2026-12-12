@@ -2186,6 +2186,10 @@ export class TuningMinigames {
   /** M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md) */
   readonly mahjong: TuningMinigamesMahjong;
   readonly xiangqi: TuningMinigamesXiangqi;
+  /** M13 Havana, M16 Berlin, M20 Buenos Aires local games (specs/minigames/domino.md, skat.md, truco.md) */
+  readonly domino: TuningMinigamesDomino;
+  readonly skat: TuningMinigamesSkat;
+  readonly truco: TuningMinigamesTruco;
   /** M10 Rio local games (plans/M10_RIO.md bod 6) */
   readonly futevolei: TuningMinigamesFutevolei;
   readonly pipa: TuningMinigamesPipa;
@@ -2240,6 +2244,9 @@ export class TuningMinigames {
     this.snooker = new TuningMinigamesSnooker(r.sub('snooker'));
     this.mahjong = new TuningMinigamesMahjong(r.sub('mahjong'));
     this.xiangqi = new TuningMinigamesXiangqi(r.sub('xiangqi'));
+    this.domino = new TuningMinigamesDomino(r.sub('domino'));
+    this.skat = new TuningMinigamesSkat(r.sub('skat'));
+    this.truco = new TuningMinigamesTruco(r.sub('truco'));
     this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
     this.pipa = new TuningMinigamesPipa(r.sub('pipa'));
   }
@@ -2295,6 +2302,9 @@ export class TuningMinigames {
       snooker: this.snooker.toJson(),
       mahjong: this.mahjong.toJson(),
       xiangqi: this.xiangqi.toJson(),
+      domino: this.domino.toJson(),
+      skat: this.skat.toJson(),
+      truco: this.truco.toJson(),
       futevolei: this.futevolei.toJson(),
       pipa: this.pipa.toJson(),
     };
@@ -4882,6 +4892,155 @@ export class TuningMinigamesXiangqi {
       ai_error_pct: this.aiErrorPct,
       max_plies: this.maxPlies,
       fast_plies: this.fastPlies,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M13 Havana, M16 Berlin, M20 Buenos Aires local games (specs/minigames/domino.md, skat.md, truco.md) */
+export class TuningMinigamesDomino {
+  /** tiles per player of the double-nine set (55), the rest stays face down */
+  hand: number;
+  /** a pair with this many points ends the game */
+  target: number;
+  maxDeals: number;
+  /** chance of a random legal move of the rivals by difficulty 1-5 */
+  aiErrorPct: number[];
+  /** the same for the player's partner at every difficulty */
+  partnerErrorPct: number;
+  /** pair score lead for 3 and 2 stars */
+  starMargins: number[];
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.hand = r.i('hand');
+    this.target = r.i('target');
+    this.maxDeals = r.i('max_deals');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.partnerErrorPct = r.i('partner_error_pct');
+    this.starMargins = r.il('star_margins');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      hand: this.hand,
+      target: this.target,
+      max_deals: this.maxDeals,
+      ai_error_pct: this.aiErrorPct,
+      partner_error_pct: this.partnerErrorPct,
+      star_margins: this.starMargins,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+export class TuningMinigamesSkat {
+  /** everyone is forehand twice */
+  deals: number;
+  /** game value: diamonds, hearts, spades, clubs, grand */
+  base: number[];
+  /** hand strength for a suit bid of the NPC by difficulty 1-5 */
+  bidSuit: number[];
+  /** hand strength for a grand bid */
+  bidGrand: number[];
+  /** chance of a random legal card by difficulty */
+  aiErrorPct: number[];
+  /** lead over the better rival for 3 and 2 stars */
+  starMargins: number[];
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+  /** UI only: a finished trick stays on the table this long */
+  trickHoldS: number;
+
+  constructor(r: R) {
+    this.deals = r.i('deals');
+    this.base = r.il('base');
+    this.bidSuit = r.il('bid_suit');
+    this.bidGrand = r.il('bid_grand');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.starMargins = r.il('star_margins');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+    this.trickHoldS = r.d('trick_hold_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      deals: this.deals,
+      base: this.base,
+      bid_suit: this.bidSuit,
+      bid_grand: this.bidGrand,
+      ai_error_pct: this.aiErrorPct,
+      star_margins: this.starMargins,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+      trick_hold_s: this.trickHoldS,
+    };
+  }
+}
+
+export class TuningMinigamesTruco {
+  /** the short game (the long one is 30) */
+  target: number;
+  /** chance of a random card or answer by difficulty 1-5 */
+  aiErrorPct: number[];
+  /** sampled rival hands per decision */
+  aiSamples: number[];
+  /** chance of a call without the cards for it */
+  aiBluffPct: number[];
+  /** win chance in % for calling truco */
+  callPct: number;
+  /** win chance in % for accepting it */
+  acceptPct: number;
+  /** win chance in % for raising it */
+  raisePct: number;
+  /** envido count for calling envido, real envido, falta envido */
+  envidoCall: number[];
+  /** envido count for accepting them */
+  envidoAccept: number[];
+  /** score lead for 3 and 2 stars */
+  starMargins: number[];
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.target = r.i('target');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.aiSamples = r.il('ai_samples');
+    this.aiBluffPct = r.il('ai_bluff_pct');
+    this.callPct = r.i('call_pct');
+    this.acceptPct = r.i('accept_pct');
+    this.raisePct = r.i('raise_pct');
+    this.envidoCall = r.il('envido_call');
+    this.envidoAccept = r.il('envido_accept');
+    this.starMargins = r.il('star_margins');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      target: this.target,
+      ai_error_pct: this.aiErrorPct,
+      ai_samples: this.aiSamples,
+      ai_bluff_pct: this.aiBluffPct,
+      call_pct: this.callPct,
+      accept_pct: this.acceptPct,
+      raise_pct: this.raisePct,
+      envido_call: this.envidoCall,
+      envido_accept: this.envidoAccept,
+      star_margins: this.starMargins,
       time_cap_s: this.timeCapS,
       ai_think_s: this.aiThinkS,
     };
