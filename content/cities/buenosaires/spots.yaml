@@ -21,6 +21,8 @@ spots:
   - {id: madero_bowling, kind: cafe, name: Bolos del Dique, lat: -34.61600, lon: -58.36500, minigame: bowling}
   - {id: madero_drift, kind: pier, name: Explanada del Dique 4, lat: -34.60450, lon: -58.36700, minigame: drift}
   - {id: nueve_de_julio_start, kind: plaza, name: Avenida 9 de Julio, lat: -34.60600, lon: -58.38120, minigame: sprint}
+  # Buenos Aires' own games (plans/M20_BUENOS_AIRES.md bod 6)
+  - {id: san_telmo_truco, kind: bar, name: Bodegón El Ancho, lat: -34.61400, lon: -58.37450, minigame: truco}
   # Player garage (specs/cars.md)
   - {id: tucuman_garage, kind: garage, name: Garaje Tucumán, lat: -34.60000, lon: -58.37800}
   # Ringing phone booths (specs/booths.md)

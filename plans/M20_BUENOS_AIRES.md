@@ -85,7 +85,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 3 styl P | – | paleta připravená (fragment), čeká na bod 2 |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | – | nápady |
+| 6 minihry | #668, #671, #672 | truco v obou klientech (F-192), čeká na zahrání |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
