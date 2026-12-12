@@ -51,6 +51,9 @@ workspace:
   - packages/mg_shogi
   - packages/mg_botao
   - packages/mg_mahjong
+  - packages/mg_domino
+  - packages/mg_skat
+  - packages/mg_truco
   - packages/mg_xiangqi
   - packages/mg_petanque
   - packages/mg_snooker

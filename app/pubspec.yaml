@@ -106,6 +106,12 @@ dependencies:
     path: ../packages/mg_botao
   mg_mahjong:
     path: ../packages/mg_mahjong
+  mg_domino:
+    path: ../packages/mg_domino
+  mg_skat:
+    path: ../packages/mg_skat
+  mg_truco:
+    path: ../packages/mg_truco
   mg_xiangqi:
     path: ../packages/mg_xiangqi
   mg_petanque:

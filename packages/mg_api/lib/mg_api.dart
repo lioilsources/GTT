@@ -4,6 +4,7 @@ library;
 export 'src/arcade.dart';
 export 'src/art.dart';
 export 'src/contract.dart';
+export 'src/deals.dart';
 export 'src/dice.dart';
 export 'src/shell.dart';
 export 'src/table.dart';
