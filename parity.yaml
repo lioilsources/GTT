@@ -1308,8 +1308,8 @@
   spec: specs/minigames/domino.md@1
   vectors: vectors/domino.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-191
   name: "Skat (Berlin local, engine cards, zjednodušený: jedno kolo dražby pas/barva/grand, sólista proti dvěma, kluci nejvyšší trumfy, 61 bodů)"
@@ -1317,8 +1317,8 @@
   spec: specs/minigames/skat.md@1
   vectors: vectors/skat.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-192
   name: "Truco (Buenos Aires local, engine cards, jeden na jednoho, 40 karet, truco/retruco/vale cuatro, envido, do 15)"
@@ -1326,5 +1326,5 @@
   spec: specs/minigames/truco.md@1
   vectors: vectors/truco.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done

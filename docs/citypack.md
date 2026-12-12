@@ -503,8 +503,8 @@ balíček 4,1 MB (archiv 3,0 MB, chunky 2,7 MB), daleko pod cílem 12 MB (X11). 
 
 Habana Vieja, Centro Habana, celý Malecón, Vedado po Plaza de la Revolución a ústí řeky Almendares
 (Torreón de La Chorrera), přes vjezd do zálivu El Morro, La Cabaña a Casablanca
-(`plans/M13_HAVANA.md` X1): 4 888 uzlů, 7 160 hran (2 877 ponechaných), 19 398 hmot budov,
-432 chunků, 39 spotů, žádné tramvaje, 7 770 stromů (OSM 1 164, zbytek Poissonův výsev),
+(`plans/M13_HAVANA.md` X1): 4 889 uzlů, 7 161 hran (2 878 ponechaných), 19 398 hmot budov,
+432 chunků, 40 spotů, žádné tramvaje, 7 770 stromů (OSM 1 164, zbytek Poissonův výsev),
 2 trasy lodiček (Casablanca, Regla), balíček 3,4 MB (archiv 2,5 MB, chunky 2,8 MB), daleko pod cílem
 12 MB (X11). Build bez fetch ~20 s; fetch ~23 min (souběžně s dalšími čtyřmi městy).
 
@@ -598,8 +598,8 @@ Mitte (Unter den Linden, Muzejní ostrov, Alexanderplatz, Hackescher Markt, Span
 Tiergarten s Braniborskou bránou, Reichstagem a Siegessäule, Potsdamer Platz a Kulturforum,
 Gedenkstätte Berliner Mauer na Bernauer Straße, jih Prenzlauer Bergu, sever Kreuzbergu (Checkpoint
 Charlie, Oranienstraße) a Friedrichshain podél Sprévy s East Side Gallery a Oberbaumbrücke
-(`plans/M16_BERLIN.md` X1, asi 26 km²): 12 037 uzlů, 13 176 hran (4 617 ponechaných, po rozdělení
-nájezdů mostů 12 043 / 13 182), 10 207 hmot budov (8 duplicit vypadlo), 443 chunků, 49 spotů,
+(`plans/M16_BERLIN.md` X1, asi 26 km²): 12 043 uzlů, 13 182 hran (4 621 ponechaných, po rozdělení
+nájezdů mostů), 10 207 hmot budov (8 duplicit vypadlo), 443 chunků, 50 spotů,
 1 136 hran tramvají a 69 zastávek (východní síť), 31 023 stromů (OSM 20 184, Poissonův výsev
 10 839), žádné trajekty, 13 z 13 památek-budov přichycených k půdorysu. Balíček 3,4 MB (archiv
 2,6 MB, chunky 2,6 MB, LOD 38 dlaždic 369 kB), daleko pod cílem 12 MB (X11). Build s fetch ~21 min
@@ -777,7 +777,7 @@ a trajektů, balíček 6,4 MB (lod 573 kB). Jízda vlevo. Build s fetch ~22 min.
 Microcentro a Plaza de Mayo, Avenida de Mayo po Plaza del Congreso, Avenida 9 de Julio s Obeliskem,
 Retiro, Recoleta a jižní okraj Palerma, Puerto Madero s Reserva Ecológica a břehem Río de la Plata,
 San Telmo, Constitución a La Boca po Riachuelo (`plans/M20_BUENOS_AIRES.md` X1, asi 37 km²):
-8 889 uzlů, 11 076 hran (4 241 ponechaných), 21 360 hmot budov, 618 chunků, 49 spotů, žádné
+8 911 uzlů, 11 115 hran (4 247 ponechaných), 21 595 hmot budov, 618 chunků, 50 spotů, žádné
 tramvaje, 33 460 stromů (OSM 5 619, zbytek Poissonův výsev), 3 trasy trajektů z Overture (vedou
 z oblasti do Colonie a Montevidea, přístaviště nejsou), balíček 4,6 MB (log `pack` 2,9 MB, chunky
 3,7 MB, LOD 417 kB), daleko pod cílem 12 MB (X11). Build bez fetch ~25 s; fetch ~17 min
