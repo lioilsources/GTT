@@ -1034,6 +1034,37 @@ minigames:
     star_margins: [8, 4]        # score lead for 3 and 2 stars
     time_cap_s: 540             # UI only
     ai_think_s: 0.9             # UI only
+  # M17 Rome, M18 Tehran, M19 Jakarta local games (specs/minigames/scopa.md, nard.md, congklak.md)
+  scopa:
+    target: 11                  # points that end the game after a deal, unless both have the same
+    max_deals: 9
+    ai_error_pct: [40, 25, 12, 5, 0]  # chance of a random legal play by difficulty 1-5
+    ai_samples: [4, 8, 16, 24, 32]    # sampled rival hands per decision
+    ai_depth: [1, 2, 2, 4, 6]         # plies of a sampled continuation, the own card included
+    ai_weights: [6, 10, 80, 4, 100]   # worth of a card, a coin, the settebello, a primiera step, a scopa
+    star_margins: [6, 3]        # score lead for 3 and 2 stars
+    time_cap_s: 540             # UI only
+    ai_think_s: 0.9             # UI only
+  nard:
+    max_turns: 200              # then fewer pips to go wins
+    ai_error_pct: [40, 25, 12, 5, 0]  # chance of a random legal step by difficulty 1-5
+    ai_replies: [0, 0, 0, 3, 5]       # best ends of the turn checked against all 36 answering rolls
+    ai_weights: [4, 6, 10, 6, 12, 3, 8]  # pip, blot, home point, prime, anchor, stacked man, man on the bar
+    star_pips: [60, 25]         # rival pips left for 3 and 2 stars (a mars is always 3)
+    time_cap_s: 600             # UI only
+    ai_think_s: 0.7             # UI only
+  congklak:
+    shells: 7                   # in each of the 14 holes
+    turn_moves: 2               # most moves in one turn; a last shell in the own store gives the next one
+    first_moves: 1              # the same for the very first turn (takes away the edge of starting)
+    ai_error_pct: [40, 25, 12, 5, 0]  # chance of a random hole by difficulty 1-5
+    ai_depth: [1, 2, 3, 4, 5]
+    ai_nodes: 20000             # search budget per decision
+    star_margins: [16, 6]       # shells ahead for 3 and 2 stars
+    time_cap_s: 420             # UI only
+    ai_think_s: 0.9             # UI only
+    sow_step_ms: 110            # UI only: one shell
+    sow_max_ms: 4200            # UI only: a long lap speeds up to fit
   # M10 Rio local games (plans/M10_RIO.md bod 6)
   futevolei:
     half_width: 450                    # cm, one half of the beach court

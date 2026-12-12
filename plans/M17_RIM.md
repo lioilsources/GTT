@@ -37,8 +37,10 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 5. **Místní vozidla** (`content/cars/`): fiktivní malý městský hatchback ve stylu italských
    šedesátek, skútr jako kulisa, bílý taxík; tramvaje Říma (linka 8 do Trasteveru) jako vzhled,
    systém `specs/trams.md`. Do té doby v Římě parkuje 12 obecných aut (`tags` obsahuje `rome`).
-6. **Místní minihry** (jen nápady, rozhodne Ol1n): Scopa (karetní, infrastruktura Prší), Bocce
-   (koulení na písku, jako bowling), Závod vozů v Circo Massimo (sprint na oválu).
+6. **Místní minihry** (Ol1n si je vyžádal 2026-12-12, X8): staví se **scopa**
+   (`specs/minigames/scopa.md`, F-203): klasická scopa ve dvou, 40 karet, settebello, primiera a scopy, do
+   11 bodů. Vybrána jako první nápad ze seznamu, Ol1n ji může změnit. Bocce (koulení na písku, jako bowling)
+   a Závod vozů v Circo Massimo (sprint na oválu) zůstávají nápady.
 7. **Římské skity a pas** (`content/npc/skits/*`, `city: rome`), portréty z bodu 4.
 8. **Rádio:** `content/radio/jokes.it.yaml` (lidové italské vtipy, převyprávěné), namluvení
    offline na SPARKu (`tools/radio/voice.py`), italsky.
@@ -65,7 +67,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | X5 | Jména podniků | fiktivní (R10); kostely, antické památky, náměstí a parky skutečným jménem |
 | X6 | Jména ulic | italsky z Overture (`name_langs: [it]`); titulky pohlednic italsky v obou jazycích |
 | X7 | Citlivá místa | jen historické, církevní a kulturní stavby; Vittoriano jen jako architektura (bez vlajek, stráží a politiky); žádné vládní a vojenské objekty |
-| X8 | Místní minihry | nápady z bodu 6, výběr na Ol1novi |
+| X8 | Místní minihry | Ol1n si minihry vyžádal 2026-12-12; staví se první nápad ze seznamu, scopa (F-203), v obou klientech; změna výběru je dál na něm, bocce a závod vozů zůstávají nápady |
 | X9 | Trajekt | ne: Tibera nemá uvnitř oblasti pravidelnou osobní linku, přesun jen metrem |
 | X10 | Tramvaje | koleje z balíčku (linka 8 Trastevere – Largo Argentina, linky kolem Termini), pravidla `specs/trams.md` beze změny |
 

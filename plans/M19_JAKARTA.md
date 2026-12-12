@@ -38,9 +38,10 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 5. **Místní vozidla** (`content/cars/`): fiktivní modrý taxík, trojkolka bajaj jako kulisa,
    minibus angkot; MRT a KRL jen jako vstupy do metra. Do té doby v Jakartě parkuje 12 obecných aut
    (`tags` obsahuje `jakarta`).
-6. **Místní minihry** (jen nápady, rozhodne Ol1n): Congklak (mancala s mušlemi, deskovka jako
-   Mlýn), Pouštění draků (rytmus a vítr, jako Double Dutch), Sepak takraw (žonglování míčem nohama
-   přes síť, obratnost).
+6. **Místní minihry** (Ol1n si je vyžádal 2026-12-12, X8): staví se **congklak**
+   (`specs/minigames/congklak.md`, F-205): mancala s mušlemi na desce 2 × 7, navazující rozdávání, zajímání
+   naproti, jedno kolo. Vybrán jako první nápad ze seznamu, Ol1n ho může změnit. Pouštění draků (rytmus
+   a vítr, jako Double Dutch) a Sepak takraw (žonglování míčem nohama přes síť, obratnost) zůstávají nápady.
 7. **Jakartské skity a pas** (`content/npc/skits/*`, `city: jakarta`), portréty z bodu 4.
 8. **Rádio:** `content/radio/jokes.id.yaml` (lidové indonéské vtipy a anekdoty, převyprávěné),
    namluvení offline na SPARKu (`tools/radio/voice.py`), indonésky, pokud to model umí.
@@ -67,7 +68,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | X5 | Jména podniků | fiktivní (R10); mešity, kostely, chrámy, muzea a parky skutečným jménem, bez obchodních domů, hotelů a bank (Bundaran HI jako pomník Selamat Datang) |
 | X6 | Jména ulic | indonésky z Overture (`name_langs: [id]`); titulky pohlednic indonésky v obou jazycích |
 | X7 | Citlivá místa | jen historické, náboženské, kulturní a přístavní stavby; Monas jen jako architektura, prezidentský palác a vládní a vojenské objekty ne, žádné vlajky ani politické symboly |
-| X8 | Místní minihry | nápady z bodu 6, výběr na Ol1novi |
+| X8 | Místní minihry | Ol1n si minihry vyžádal 2026-12-12; staví se první nápad ze seznamu, congklak (F-205), v obou klientech; změna výběru je dál na něm, draci a sepak takraw zůstávají nápady |
 | X9 | Trajekt | ne: lodě na Tisíc ostrovů jezdí z Muara Angke a Ancolu mimo oblast, přesun jen metrem |
 | X10 | Busway | pruhy TransJakarty jsou běžné silnice, autobusy jen jako provoz |
 
