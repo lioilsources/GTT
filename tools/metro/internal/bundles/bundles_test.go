@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"slices"
 	"testing"
+
+	"metro/internal/repo"
 )
 
 func fixture(t *testing.T) string {
@@ -116,5 +118,26 @@ func TestAppIndex(t *testing.T) {
 	}
 	if got := idx.Cities["tokyo"].URL; got != "https://example.test/dl/city-tokyo-v1/a.tar.gz" {
 		t.Errorf("url = %s", got)
+	}
+	if idx.Sell {
+		t.Error("cities are sold without sell_cities")
+	}
+
+	cfg := filepath.Join(root, repo.GuardConfig)
+	b, err := os.ReadFile(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(cfg, append(b, "\nsell_cities: true\n"...), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := AppIndex(root); err == nil {
+		t.Error("sell_cities without a product prefix passed")
+	}
+	if err := os.WriteFile(cfg, append(b, "\nsell_cities: true\ncity_product_prefix: x.city.\n"...), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if idx, err = AppIndex(root); err != nil || !idx.Sell || idx.ProductPrefix != "x.city." {
+		t.Errorf("index = %+v, %v", idx, err)
 	}
 }

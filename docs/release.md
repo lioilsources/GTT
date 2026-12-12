@@ -40,6 +40,9 @@ Distribution/scripts/setup-gh-secrets.sh --repo lioilsources/GTT --app Metropole
 Vytvoří i Android upload keystore (`Android/Metropole/upload-keystore.jks`), pokud ještě není,
 a heslo uloží do Bitwardenu.
 
+### Nákupy
+Produkty měst v obchodech: `docs/city-purchases.md`.
+
 ## Vydání
 ```bash
 git tag v0.1.0 && git push origin v0.1.0
