@@ -900,7 +900,6 @@ export class TuningCamera {
   zoomFollowRate: number;
   /** specs/terrain.md: camera height above the smoothed ground (projection H) */
   readonly topdown: TuningCameraTopdown;
-  /** oblique view, web only (T2) */
   readonly chase: TuningCameraChase;
   /** specs/camera.md: the top-down view, this many times wider (both clients) */
   readonly high: TuningCameraHigh;
@@ -963,18 +962,27 @@ export class TuningCameraTopdown {
   static readonly keys = ['height_m'] as const;
 }
 
-/** oblique view, web only (T2) */
 export class TuningCameraChase {
   distanceM: number;
   heightM: number;
   lookAheadM: number;
+  /** oblique view in portrait (T2) */
   fovDeg: number;
+  /** specs/camera.md v5: in landscape (w > h) lower, closer and aimed far ahead, so the horizon is in the picture */
+  distanceLandscapeM: number;
+  heightLandscapeM: number;
+  lookAheadLandscapeM: number;
+  fovLandscapeDeg: number;
 
   constructor(r: R) {
     this.distanceM = r.d('distance_m');
     this.heightM = r.d('height_m');
     this.lookAheadM = r.d('look_ahead_m');
     this.fovDeg = r.d('fov_deg');
+    this.distanceLandscapeM = r.d('distance_landscape_m');
+    this.heightLandscapeM = r.d('height_landscape_m');
+    this.lookAheadLandscapeM = r.d('look_ahead_landscape_m');
+    this.fovLandscapeDeg = r.d('fov_landscape_deg');
   }
 
   toJson(): Record<string, unknown> {
@@ -983,6 +991,10 @@ export class TuningCameraChase {
       height_m: this.heightM,
       look_ahead_m: this.lookAheadM,
       fov_deg: this.fovDeg,
+      distance_landscape_m: this.distanceLandscapeM,
+      height_landscape_m: this.heightLandscapeM,
+      look_ahead_landscape_m: this.lookAheadLandscapeM,
+      fov_landscape_deg: this.fovLandscapeDeg,
     };
   }
 
@@ -997,12 +1009,20 @@ export class TuningCameraChase {
         return this.lookAheadM;
       case 'fov_deg':
         return this.fovDeg;
+      case 'distance_landscape_m':
+        return this.distanceLandscapeM;
+      case 'height_landscape_m':
+        return this.heightLandscapeM;
+      case 'look_ahead_landscape_m':
+        return this.lookAheadLandscapeM;
+      case 'fov_landscape_deg':
+        return this.fovLandscapeDeg;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['distance_m', 'height_m', 'look_ahead_m', 'fov_deg'] as const;
+  static readonly keys = ['distance_m', 'height_m', 'look_ahead_m', 'fov_deg', 'distance_landscape_m', 'height_landscape_m', 'look_ahead_landscape_m', 'fov_landscape_deg'] as const;
 }
 
 /** specs/camera.md: the top-down view, this many times wider (both clients) */
