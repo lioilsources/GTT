@@ -23,6 +23,8 @@ spots:
   - {id: chorrera_dominoes_dice, kind: bar, name: Bar La Chorrera, lat: 23.13300, lon: -82.40750, minigame: kostky}
   - {id: revolucion_drift, kind: plaza, name: Avenida Paseo Car Park, lat: 23.12450, lon: -82.38800, minigame: drift}
   - {id: malecon_sprint, kind: plaza, name: Malecón Start Line, lat: 23.14520, lon: -82.36300, minigame: sprint}
+  # La Habana's own games (plans/M13_HAVANA.md bod 6)
+  - {id: cristo_domino, kind: plaza, name: Plaza del Cristo Tables, lat: 23.13700, lon: -82.35590, minigame: domino}
   # Player garage (specs/cars.md)
   - {id: centro_garage, kind: garage, name: Centro Habana Garage, lat: 23.13600, lon: -82.37000}
   # Ringing phone booths (specs/booths.md)
