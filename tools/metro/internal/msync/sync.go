@@ -15,6 +15,7 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"metro/internal/bundles"
+	"metro/internal/carmesh"
 	"metro/internal/npc"
 	"metro/internal/quiz"
 	"metro/internal/repo"
@@ -63,6 +64,20 @@ func Sync(root string) error {
 					return err
 				}
 			}
+		}
+	}
+	// 3D car shapes compiled into quads (specs/cars3d.md).
+	meshes, err := carmesh.Load(root)
+	if err != nil {
+		return err
+	}
+	mb, err := json.Marshal(meshes)
+	if err != nil {
+		return err
+	}
+	for _, d := range []string{app, web} {
+		if err := writeFile(filepath.Join(d, "content", "car_meshes.json"), mb); err != nil {
+			return err
 		}
 	}
 	// NPC dialogue content merged into one file for both clients (specs/dialogue.md).
