@@ -79,10 +79,10 @@ packs:
         sha256: d45b4f558d69f9ae94af20b6bb13be9db65bffa1b6e2e9aabe52d49c22d1ce0f
         overture_release: 2026-11-18.0
     tehran:
-        version: 645ae983ea86
-        tag: pack-tehran-645ae983ea86
-        asset: tehran-645ae983ea86.tar.gz
-        sha256: 645ae983ea8623e04febe332a4063799c1662d769ba3b7dba7efb37b4ea8bf4e
+        version: c2e1da694584
+        tag: pack-tehran-c2e1da694584
+        asset: tehran-c2e1da694584.tar.gz
+        sha256: c2e1da69458413dcdc2cebe43e75caa4394a3b5b3a1ca79e60e7664dfa23db31
         overture_release: 2026-11-18.0
     tokyo:
         version: 636a57e7c794
