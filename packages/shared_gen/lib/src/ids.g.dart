@@ -195,6 +195,9 @@ enum MinigameId {
   truco('truco'),
   petanque('petanque'),
   snooker('snooker'),
+  scopa('scopa'),
+  nard('nard'),
+  congklak('congklak'),
   ;
 
   const MinigameId(this.id);
@@ -265,4 +268,7 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.truco: MinigameMeta(id: 'truco', engine: 'cards', targetLengthS: 300, cities: ['buenosaires'], casinoLike: false),
   MinigameId.petanque: MinigameMeta(id: 'petanque', engine: 'flick', targetLengthS: 300, cities: ['paris'], casinoLike: false),
   MinigameId.snooker: MinigameMeta(id: 'snooker', engine: 'flick', targetLengthS: 480, cities: ['london'], casinoLike: false),
+  MinigameId.scopa: MinigameMeta(id: 'scopa', engine: 'cards', targetLengthS: 300, cities: ['rome'], casinoLike: false),
+  MinigameId.nard: MinigameMeta(id: 'nard', engine: 'board', targetLengthS: 360, cities: ['tehran'], casinoLike: false),
+  MinigameId.congklak: MinigameMeta(id: 'congklak', engine: 'board', targetLengthS: 240, cities: ['jakarta'], casinoLike: false),
 };

@@ -2230,6 +2230,9 @@ class TuningMinigames {
         domino = TuningMinigamesDomino._(r.sub('domino')),
         skat = TuningMinigamesSkat._(r.sub('skat')),
         truco = TuningMinigamesTruco._(r.sub('truco')),
+        scopa = TuningMinigamesScopa._(r.sub('scopa')),
+        nard = TuningMinigamesNard._(r.sub('nard')),
+        congklak = TuningMinigamesCongklak._(r.sub('congklak')),
         futevolei = TuningMinigamesFutevolei._(r.sub('futevolei')),
         pipa = TuningMinigamesPipa._(r.sub('pipa'));
 
@@ -2351,6 +2354,13 @@ class TuningMinigames {
 
   final TuningMinigamesTruco truco;
 
+  /// M17 Rome, M18 Tehran, M19 Jakarta local games (specs/minigames/scopa.md, nard.md, congklak.md)
+  final TuningMinigamesScopa scopa;
+
+  final TuningMinigamesNard nard;
+
+  final TuningMinigamesCongklak congklak;
+
   /// M10 Rio local games (plans/M10_RIO.md bod 6)
   final TuningMinigamesFutevolei futevolei;
 
@@ -2409,6 +2419,9 @@ class TuningMinigames {
         'domino': domino.toJson(),
         'skat': skat.toJson(),
         'truco': truco.toJson(),
+        'scopa': scopa.toJson(),
+        'nard': nard.toJson(),
+        'congklak': congklak.toJson(),
         'futevolei': futevolei.toJson(),
         'pipa': pipa.toJson(),
       };
@@ -5591,6 +5604,161 @@ class TuningMinigamesTruco {
         'star_margins': starMargins,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+/// M17 Rome, M18 Tehran, M19 Jakarta local games (specs/minigames/scopa.md, nard.md, congklak.md)
+class TuningMinigamesScopa {
+  TuningMinigamesScopa._(_R r)
+      : target = r.i('target'),
+        maxDeals = r.i('max_deals'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiSamples = r.il('ai_samples'),
+        aiDepth = r.il('ai_depth'),
+        aiWeights = r.il('ai_weights'),
+        starMargins = r.il('star_margins'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// points that end the game after a deal, unless both have the same
+  int target;
+
+  int maxDeals;
+
+  /// chance of a random legal play by difficulty 1-5
+  List<int> aiErrorPct;
+
+  /// sampled rival hands per decision
+  List<int> aiSamples;
+
+  /// plies of a sampled continuation, the own card included
+  List<int> aiDepth;
+
+  /// worth of a card, a coin, the settebello, a primiera step, a scopa
+  List<int> aiWeights;
+
+  /// score lead for 3 and 2 stars
+  List<int> starMargins;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'target': target,
+        'max_deals': maxDeals,
+        'ai_error_pct': aiErrorPct,
+        'ai_samples': aiSamples,
+        'ai_depth': aiDepth,
+        'ai_weights': aiWeights,
+        'star_margins': starMargins,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningMinigamesNard {
+  TuningMinigamesNard._(_R r)
+      : maxTurns = r.i('max_turns'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiReplies = r.il('ai_replies'),
+        aiWeights = r.il('ai_weights'),
+        starPips = r.il('star_pips'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// then fewer pips to go wins
+  int maxTurns;
+
+  /// chance of a random legal step by difficulty 1-5
+  List<int> aiErrorPct;
+
+  /// best ends of the turn checked against all 36 answering rolls
+  List<int> aiReplies;
+
+  /// pip, blot, home point, prime, anchor, stacked man, man on the bar
+  List<int> aiWeights;
+
+  /// rival pips left for 3 and 2 stars (a mars is always 3)
+  List<int> starPips;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'max_turns': maxTurns,
+        'ai_error_pct': aiErrorPct,
+        'ai_replies': aiReplies,
+        'ai_weights': aiWeights,
+        'star_pips': starPips,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningMinigamesCongklak {
+  TuningMinigamesCongklak._(_R r)
+      : shells = r.i('shells'),
+        turnMoves = r.i('turn_moves'),
+        firstMoves = r.i('first_moves'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiDepth = r.il('ai_depth'),
+        aiNodes = r.i('ai_nodes'),
+        starMargins = r.il('star_margins'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s'),
+        sowStepMs = r.i('sow_step_ms'),
+        sowMaxMs = r.i('sow_max_ms');
+
+  /// in each of the 14 holes
+  int shells;
+
+  /// most moves in one turn; a last shell in the own store gives the next one
+  int turnMoves;
+
+  /// the same for the very first turn (takes away the edge of starting)
+  int firstMoves;
+
+  /// chance of a random hole by difficulty 1-5
+  List<int> aiErrorPct;
+
+  List<int> aiDepth;
+
+  /// search budget per decision
+  int aiNodes;
+
+  /// shells ahead for 3 and 2 stars
+  List<int> starMargins;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  /// UI only: one shell
+  int sowStepMs;
+
+  /// UI only: a long lap speeds up to fit
+  int sowMaxMs;
+
+  Map<String, Object> toJson() => {
+        'shells': shells,
+        'turn_moves': turnMoves,
+        'first_moves': firstMoves,
+        'ai_error_pct': aiErrorPct,
+        'ai_depth': aiDepth,
+        'ai_nodes': aiNodes,
+        'star_margins': starMargins,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+        'sow_step_ms': sowStepMs,
+        'sow_max_ms': sowMaxMs,
       };
 }
 
