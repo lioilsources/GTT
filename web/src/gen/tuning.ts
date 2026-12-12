@@ -8486,6 +8486,8 @@ export class TuningTerrainPipeline {
   bridgeRampMinM: number;
   /** after grade_clamp: smooth the sawtooth on steep hills (then clamp again) */
   profileFairPasses: number;
+  /** ground roads drawn over each other share one height (v7); pairs further apart than max_m are real */
+  readonly parallelRoads: TuningTerrainPipelineParallelRoads;
   /** road strip samples that fit the grid nodes to the road profile */
   readonly conformFit: TuningTerrainPipelineConformFit;
   readonly sun: TuningTerrainPipelineSun;
@@ -8515,6 +8517,7 @@ export class TuningTerrainPipeline {
     this.bridgeOverWaterM = r.d('bridge_over_water_m');
     this.bridgeRampMinM = r.d('bridge_ramp_min_m');
     this.profileFairPasses = r.i('profile_fair_passes');
+    this.parallelRoads = new TuningTerrainPipelineParallelRoads(r.sub('parallel_roads'));
     this.conformFit = new TuningTerrainPipelineConformFit(r.sub('conform_fit'));
     this.sun = new TuningTerrainPipelineSun(r.sub('sun'));
     this.shadeStrength = r.d('shade_strength');
@@ -8544,6 +8547,7 @@ export class TuningTerrainPipeline {
       bridge_over_water_m: this.bridgeOverWaterM,
       bridge_ramp_min_m: this.bridgeRampMinM,
       profile_fair_passes: this.profileFairPasses,
+      parallel_roads: this.parallelRoads.toJson(),
       conform_fit: this.conformFit.toJson(),
       sun: this.sun.toJson(),
       shade_strength: this.shadeStrength,
@@ -8698,6 +8702,36 @@ export class TuningTerrainPipelineElevatedFlag {
   }
 
   static readonly keys = ['above_m', 'run_m', 'buried_m'] as const;
+}
+
+/** ground roads drawn over each other share one height (v7); pairs further apart than max_m are real */
+export class TuningTerrainPipelineParallelRoads {
+  passes: number;
+  marginM: number;
+  tolM: number;
+  maxM: number;
+  overM: number;
+  share: number;
+
+  constructor(r: R) {
+    this.passes = r.i('passes');
+    this.marginM = r.d('margin_m');
+    this.tolM = r.d('tol_m');
+    this.maxM = r.d('max_m');
+    this.overM = r.d('over_m');
+    this.share = r.d('share');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      passes: this.passes,
+      margin_m: this.marginM,
+      tol_m: this.tolM,
+      max_m: this.maxM,
+      over_m: this.overM,
+      share: this.share,
+    };
+  }
 }
 
 /** road strip samples that fit the grid nodes to the road profile */

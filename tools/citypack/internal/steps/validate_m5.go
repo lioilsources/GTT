@@ -265,6 +265,14 @@ func (e *Env) validateTerrain(p *PackData, fail func(string, ...any)) {
 	e.validateDeckTerrain(p, t, ground, fail)
 	e.validateRoadStrips(p, t, water, ground, ci, fail)
 	e.validateTrench(p, t, ground, fail)
+	pr := tp.ParallelRoads
+	o := roadOverlap(p.Graph, pr.OverM)
+	slog.Info("validate: road under a parallel road", "samples", o.Samples, "over_m", pr.OverM, "count", o.Over,
+		"share", fmt.Sprintf("%.2f %%", 100*o.Share()), "worst_m", fmt.Sprintf("%.1f", o.WorstM), "at", o.WorstAt)
+	if o.Share() > pr.Share {
+		fail("%.2f %% of ground road samples lie more than %.1f m under a parallel road (limit %.2f %%; worst %.1f m, %s)",
+			100*o.Share(), pr.OverM, 100*pr.Share, o.WorstM, o.WorstAt)
+	}
 	slog.Info("validate: terrain", "z0", m.Z0M, "exaggeration", m.Exaggeration, "stairs", stairs, "lods", len(m.Lods))
 }
 

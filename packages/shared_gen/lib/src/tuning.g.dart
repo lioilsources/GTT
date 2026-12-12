@@ -9296,6 +9296,7 @@ class TuningTerrainPipeline {
         bridgeOverWaterM = r.d('bridge_over_water_m'),
         bridgeRampMinM = r.d('bridge_ramp_min_m'),
         profileFairPasses = r.i('profile_fair_passes'),
+        parallelRoads = TuningTerrainPipelineParallelRoads._(r.sub('parallel_roads')),
         conformFit = TuningTerrainPipelineConformFit._(r.sub('conform_fit')),
         sun = TuningTerrainPipelineSun._(r.sub('sun')),
         shadeStrength = r.d('shade_strength');
@@ -9370,6 +9371,9 @@ class TuningTerrainPipeline {
   /// after grade_clamp: smooth the sawtooth on steep hills (then clamp again)
   int profileFairPasses;
 
+  /// ground roads drawn over each other share one height (v7); pairs further apart than max_m are real
+  final TuningTerrainPipelineParallelRoads parallelRoads;
+
   /// road strip samples that fit the grid nodes to the road profile
   final TuningTerrainPipelineConformFit conformFit;
 
@@ -9401,6 +9405,7 @@ class TuningTerrainPipeline {
         'bridge_over_water_m': bridgeOverWaterM,
         'bridge_ramp_min_m': bridgeRampMinM,
         'profile_fair_passes': profileFairPasses,
+        'parallel_roads': parallelRoads.toJson(),
         'conform_fit': conformFit.toJson(),
         'sun': sun.toJson(),
         'shade_strength': shadeStrength,
@@ -9522,6 +9527,38 @@ class TuningTerrainPipelineElevatedFlag {
       };
 
   static const keys = ['above_m', 'run_m', 'buried_m'];
+}
+
+/// ground roads drawn over each other share one height (v7); pairs further apart than max_m are real
+class TuningTerrainPipelineParallelRoads {
+  TuningTerrainPipelineParallelRoads._(_R r)
+      : passes = r.i('passes'),
+        marginM = r.d('margin_m'),
+        tolM = r.d('tol_m'),
+        maxM = r.d('max_m'),
+        overM = r.d('over_m'),
+        share = r.d('share');
+
+  int passes;
+
+  double marginM;
+
+  double tolM;
+
+  double maxM;
+
+  double overM;
+
+  double share;
+
+  Map<String, Object> toJson() => {
+        'passes': passes,
+        'margin_m': marginM,
+        'tol_m': tolM,
+        'max_m': maxM,
+        'over_m': overM,
+        'share': share,
+      };
 }
 
 /// road strip samples that fit the grid nodes to the road profile

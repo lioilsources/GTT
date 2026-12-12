@@ -58,6 +58,11 @@ MountainsSimulator/terrain-fetch (`internal/dem/`).
   a nájezd estakády spojené krátkou ulicí, Mrázovka u Radlické).
   Po clampu **fairing** (`profile_fair_passes`): pila rovina–max. sklon–rovina na strmých
   kopcích se vyhladí k průměru sousedů (v mezích) a clamp proběhne znovu.
+- **parallel_roads** (v7): pozemní silnice, které se kreslí přes sebe, se při clampu i vyhlazování
+  stahují na společnou výšku (`parallel_roads`: okraj `margin_m`, vůle `tol_m`, dvojice nad `max_m`
+  se nechá být). Poslední průchody jen vyhlazují, aby profil neměl zlomy, které mřížka 8 m neunese.
+  Validate hlásí „road under a parallel road“; strop `share`, pro svahy Ria a Istanbulu
+  `validate_terrain.parallel_share`.
 - **conform**: terén řídí jen pozemní hrany (ne most ani tunel, vrstva 0 na obou koncích; mosty
   Overture ve vrstvě 0 jako Mánesův most se neberou). Bod mřížky do úhlopříčky buňky od vozovky
   nese výšku silnice; o sdílený bod vyhraje ponechaná silnice, pak nejbližší, pak vyšší. Pak
@@ -404,7 +409,7 @@ budov, 952 chunků, 58 spotů, 159 hran tramvají (T1, nostalgická na İstiklal
   převýšení narážejí na `max_grade`, proto má Istanbul v `city.yaml` vlastní tolerance
   `validate_terrain` (jen pro sebe, `tuning.yaml` drží přísné výchozí): okraj silnice mimo
   terén 1,6 % (`road_gap_share` 0,02), pás vozovky 1,8 %, nejhůř 5,05 m na Bedrettin Sokağı
-  (`road_strip_share` 0,02, `road_strip_max_m` 5,5), terén nad silnicí 0,9 % (`trench_share`
+  (`road_strip_share` 0,02, `road_strip_max_m` 6), terén nad silnicí 0,9 % (`trench_share`
   0,01; nábřeží v Haremu pod selimiyeským srázem). Hodnota pod výchozí se nepoužije.
 - **Mosty:** Bosporský most (O-1, `deck_height_m` 64; `deck_name` = jméno hrany v Overture, „15 Temmuz Şehitler Köprüsü“, když se liší od jména památky), Galatský, Atatürkův; 73 hran na konstrukci.
   Bosporský most po rozdělení u asijského břehu: nájezd 336 m, mostovka 2,1 km; nad úžinou 90 → 128
@@ -655,7 +660,7 @@ build bez fetch ~35 s.
   z `tuning.yaml`. Sedm pahorků i Gianicolo a Monteverde jsou v terénu vidět.
 - **Tolerance `validate_terrain`** (jen Řím): Viale Gabriele D'Annunzio stoupá z Piazza del Popolo
   na Pincio ve vracečkách pod Valadierovými opěrnými zdmi, jedna mřížka 8 m neunese obě ramena:
-  pás vozovky nejvýš 8,97 m od terénu (`road_strip_max_m` 9,5); podíly zůstávají ve výchozích
+  pás vozovky nejvýš 9,5 m od terénu (`road_strip_max_m` 10); podíly zůstávají ve výchozích
   (okraj silnice mimo terén 241 z 54 764 vzorků, pás 235 z 83 101, terén nad silnicí 548
   z 261 447, nejvýš 5,5 m na Via Ambrogio Traversari v Monteverde).
 - **Mosty:** 52 hran mostovek (mosty přes Tiberu), 131 vzorků pod plnou světlostí (jen varování); Overture

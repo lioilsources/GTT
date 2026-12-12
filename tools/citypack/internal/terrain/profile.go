@@ -63,6 +63,8 @@ type Params struct {
 	// Couple: ground roads drawn over each other share one height (v7); 0 passes = off.
 	CouplePasses  int
 	CoupleMarginM float64 // beyond the covering road's corridor
+	CoupleFootM   float64 // ground this close to a bridge end keeps its height
+	CoupleTolM    float64 // a difference this small is left as it is
 	CoupleMaxM    float64 // pairs further apart than this stay apart
 	FairPasses    int     // fairing after the clamp: Laplacian passes on chain samples (0 = off)
 }
@@ -362,11 +364,13 @@ func Profile(in Input, p Params) Result {
 	// 6a. couple: roads drawn over each other are pulled to one height while the grades hold; the
 	// clamp that follows has the last word, so a pair the grades keep apart never makes stairs.
 	var cs []coupling
+	var hold []bool
 	if p.CouplePasses > 0 {
 		cs = couplings(vs, links, in.Edges, p.CoupleMarginM, p.CoupleMaxM)
+		hold = bridgeFeet(vs, links, adj, in.Edges, p.CoupleFootM)
 		res.Coupled = len(cs)
 		for pass := 0; pass < p.CouplePasses; pass++ {
-			pull(vs, cs, 0.5)
+			pull(vs, cs, hold, 0.5, p.CoupleTolM)
 			gradePass()
 		}
 	}
@@ -465,7 +469,9 @@ func Profile(in Input, p Params) Result {
 				}
 				v.z = math.Min(math.Max(0.5*v.z+0.5*sz/sw, v.lo), v.hi)
 			}
-			pull(vs, cs, 1)
+			if f < p.FairPasses-coupleRelease {
+				pull(vs, cs, hold, coupleFairPull, p.CoupleTolM)
+			}
 		}
 		clampPasses()
 	}

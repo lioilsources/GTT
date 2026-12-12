@@ -1,6 +1,6 @@
 # Terén – výšky, svahy a skoky
 
-**version: 6** · data P0 (citypack, shodná v obou klientech) · fyzika P1 (±5 %, scénáře
+**version: 7** · data P0 (citypack, shodná v obou klientech) · fyzika P1 (±5 %, scénáře
 `scenarios/terrain/`) · pohled shora s reliéfem P2 · plán `Prompts/02-METROPOLE_TERRAIN_PLAN.md`,
 pod-plán `plans/M5_TEREN_PRIRODA.md` · parita F-070 (svahy a skoky), F-071 (reliéf shora),
 F-074 (šikmý pohled, jen W)
@@ -83,6 +83,17 @@ Záruky dat (v2–v6, `citypack validate`):
   rozdělí na tři hrany v třetině a dvou třetinách smyčky mezi oběma průjezdy; prostřední uzly
   dostanou vrstvu konstrukce. Průmět na osu jedné hrany (`groundZ`) jinak skákal mezi průjezdy
   (schod 1,7 m vystřelil auto 250 m nad mostovku).
+- **Silnice kreslené přes sebe mají jednu výšku (v7).** Silnice jsou v mapě rozšířené, takže se
+  souběžné pozemní silnice (obě vozovky bulváru, obslužná ulice podél třídy) kreslí přes sebe.
+  Každá měla výšku vyhlazenou jen po své ose: vyšší pak zakryla nižší i s autem (Teherán, Azadi
+  Street: auto v 117,7 m pod sousední vozovkou ve 119,7 m). Vzorek pozemní hrany (ne most, tunel
+  ani konstrukce), který leží na jiné pozemní hraně (do její poloviny šířky +
+  `terrain.pipeline.parallel_roads.margin_m`), se s ní stáhne na společnou výšku s vůlí `tol_m`: dvě
+  ponechané silnice napůl, vedlejší k ponechané z 85 %. Dvojice vzdálenější než `max_m` (nábřeží pod zdí,
+  terasy na svahu) zůstanou. Poslední slovo má `max_grade`: co sklon nedovolí srovnat, zůstane a
+  schody kvůli tomu nevzniknou. Země do `foot_m` od konce mostu, nájezdu nebo tunelu drží svou
+  výšku a přizpůsobí se jí druhá silnice (pata rampy by jinak byla skok). Validate: podíl vzorků osy pozemní silnice víc než `over_m` pod
+  jinou pozemní silnicí je nejvýš `share`.
 
 Klient, který výšky nepodporuje, nová pole ignoruje (protobuf).
 

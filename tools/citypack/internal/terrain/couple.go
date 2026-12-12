@@ -18,6 +18,14 @@ type coupling struct {
 // minorShare is how much of a correction the kept road takes against a minor one.
 const minorShare = 0.15
 
+// While fairing, the pull works against the smoothing with coupleFairPull of the difference, and the
+// last coupleRelease passes only smooth: a road leaves a covered stretch in a curve the 8 m
+// terrain grid can follow, not in a kink.
+const (
+	coupleFairPull = 0.3
+	coupleRelease  = 4
+)
+
 // couplings finds, for every ground sample, the ground edges (no bridge, tunnel or structure) whose
 // corridor plus marginM covers it, one nearest link per edge. Pairs further apart than maxM in
 // height are left alone: a quay under an embankment or a terraced hillside is real.
@@ -100,16 +108,45 @@ func couplings(vs []vtx, links []link, edges []Edge, marginM, maxM float64) []co
 	return out
 }
 
-// pull moves every coupled pair together by the fraction k of its difference, within the bounds.
-func pull(vs []vtx, cs []coupling, k float64) {
+// bridgeFeet marks the ground samples within footM along the road of a structure's end. The pull
+// leaves them where they are: raising the street at a ramp foot turns the foot into a jump (Viaduto
+// San Tiago Dantas, Rio). The road drawn over them comes to their height instead.
+func bridgeFeet(vs []vtx, links []link, adj [][]int, edges []Edge, footM float64) []bool {
+	out := make([]bool, len(vs))
+	var starts []int
+	seen := map[int]bool{}
+	for _, e := range edges {
+		if !e.Bridge && !e.Tunnel && e.LayerFrom == 0 && e.LayerTo == 0 {
+			continue
+		}
+		for _, n := range [2]int{e.From, e.To} {
+			if !seen[n] {
+				seen[n] = true
+				starts = append(starts, n)
+			}
+		}
+	}
+	for _, v := range within(links, adj, starts, footM) {
+		out[v] = true
+	}
+	return out
+}
+
+// pull moves every coupled pair together by the fraction k of what it differs more than tol, within
+// the bounds. The slack keeps crossings, which fit anyway, free of kinks the terrain grid cannot follow.
+func pull(vs []vtx, cs []coupling, hold []bool, k, tol float64) {
 	move := func(i int, d float64) {
 		v := &vs[i]
-		if !v.fixed {
+		if !v.fixed && !hold[i] {
 			v.z = math.Min(math.Max(v.z+d, v.lo), v.hi)
 		}
 	}
 	for _, c := range cs {
-		d := k * (vs[c.a].z + (vs[c.b].z-vs[c.a].z)*c.t - vs[c.v].z)
+		d := vs[c.a].z + (vs[c.b].z-vs[c.a].z)*c.t - vs[c.v].z
+		if math.Abs(d) <= tol {
+			continue
+		}
+		d = k * (d - math.Copysign(tol, d))
 		move(c.v, c.wv*d)
 		// Least-norm split over the link ends, so the point at t moves by the whole share.
 		n := (1-c.t)*(1-c.t) + c.t*c.t
