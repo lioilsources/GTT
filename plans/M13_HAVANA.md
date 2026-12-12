@@ -81,7 +81,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 2 klienti | #626 #627 #628 #629 | čeká na Ol1na (parita done ve W i F) |
 | 3 styl I | – | paleta v1 připravená (fragment) |
 | 4 grafika | – | čeká |
-| 5 auta | – | čeká |
+| 5 auta | #682, #692, #693 | čeká na Ol1na (Almendra 56 Taxi, Salitre 57 Descapotable a Coco Caracol; parita F-195 done) |
 | 6 minihry | #668, #671, #672 | domino v obou klientech (F-190), čeká na zahrání |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
