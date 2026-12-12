@@ -6359,6 +6359,8 @@ export class TuningCars {
   testDriveS: number;
   /** the countdown pill turns red below this */
   testDriveLowS: number;
+  /** 3D car shapes: small parts and wheels up to this far (specs/cars3d.md) */
+  readonly shape: TuningCarsShape;
   readonly parked: TuningCarsParked;
 
   constructor(r: R) {
@@ -6372,6 +6374,7 @@ export class TuningCars {
     this.actionHoldS = r.d('action_hold_s');
     this.testDriveS = r.d('test_drive_s');
     this.testDriveLowS = r.d('test_drive_low_s');
+    this.shape = new TuningCarsShape(r.sub('shape'));
     this.parked = new TuningCarsParked(r.sub('parked'));
   }
 
@@ -6387,9 +6390,37 @@ export class TuningCars {
       action_hold_s: this.actionHoldS,
       test_drive_s: this.testDriveS,
       test_drive_low_s: this.testDriveLowS,
+      shape: this.shape.toJson(),
       parked: this.parked.toJson(),
     };
   }
+}
+
+/** 3D car shapes: small parts and wheels up to this far (specs/cars3d.md) */
+export class TuningCarsShape {
+  detailM: number;
+
+  constructor(r: R) {
+    this.detailM = r.d('detail_m');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      detail_m: this.detailM,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'detail_m':
+        return this.detailM;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['detail_m'] as const;
 }
 
 export class TuningCarsParked {

@@ -1339,6 +1339,7 @@ cars:
   action_hold_s: 1.5          # the context button stays this long after the stop (auto-throttle moves on)
   test_drive_s: 180.0         # garage test drive of a car for sale, game seconds (specs/testdrive.md)
   test_drive_low_s: 15.0      # the countdown pill turns red below this
+  shape: {detail_m: 120.0}    # 3D car shapes: small parts and wheels up to this far (specs/cars3d.md)
   parked:
     salt: 739982445
     per_chunk: 4
