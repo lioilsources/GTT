@@ -1410,3 +1410,11 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-206
+  name: "Kamera za autem na šířku: vlastní vzdálenost, výška, cíl a zorný úhel, horizont v obraze bez pravé páčky (dogfooding 0.4.0)"
+  level: P2
+  spec: specs/camera.md@5
+  lead: web
+  flutter: wip
+  web: wip
