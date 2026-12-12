@@ -1,0 +1,22 @@
+{
+  "id": "taxi_almendra",
+  "name": "Almendra 56 Taxi",
+  "class": "taxi",
+  "length_m": 5.3,
+  "width_m": 1.95,
+  "mass": 1750,
+  "power": 7.6,
+  "brake": 11.5,
+  "grip_front": 18.5,
+  "grip_rear": 17.5,
+  "drift_bias": 0.46,
+  "steer_speed": 4.8,
+  "top_speed": 31.0,
+  "drivetrain": "rwd",
+  "seats": 6,
+  "tags": ["havana"],
+  "price": 12000,
+  "rarity": "rare",
+  "tuning_slots": ["engine", "tyres", "brakes", "weight", "drift"],
+  "paint": "almendra_turquoise"
+}

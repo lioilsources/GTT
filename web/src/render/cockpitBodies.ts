@@ -12,6 +12,7 @@ import type { Tuning } from '../gen/tuning';
 import { CHASE_BODY_M } from './chase';
 import { rgba, type Rgba } from './palette';
 import { setCount } from './shadow';
+import { tramColours } from './tramView';
 
 /**
  * Cockpit bodies (specs/camera.md "Z kokpitu", plan 09 D4): traffic cars, patrols, trams and parked
@@ -66,11 +67,11 @@ export interface BodyColours {
   tram: Rgba;
 }
 
-export function bodyColours(tramDecker: boolean): BodyColours {
+export function bodyColours(tramDecker: boolean, cityId = ''): BodyColours {
   return {
     traffic: tokens.colorTrafficBodies.map((c) => rgba(c)),
     police: rgba(tokens.colorPoliceBody),
-    tram: rgba(tramDecker ? tokens.colorTramsDeckerBody : tokens.colorTramsBody),
+    tram: rgba(tramDecker ? tokens.colorTramsDeckerBody : tramColours(cityId).body),
   };
 }
 
@@ -174,7 +175,7 @@ export class CockpitBodyView {
   private readonly boxes: BodyBox[] = [];
   private readonly colours: BodyColours;
 
-  constructor(scene: Scene, readonly tuning: Tuning, tramDecker: boolean) {
+  constructor(scene: Scene, readonly tuning: Tuning, tramDecker: boolean, cityId = '') {
     const m = (this.mat = new StandardMaterial('cockpit-bodies', scene));
     m.disableLighting = true;
     m.emissiveColor = Color3.White();
@@ -192,7 +193,7 @@ export class CockpitBodyView {
     this.c = new Float32Array(this.cap * 4);
     this.bind();
     setCount(mesh, 0);
-    this.colours = bodyColours(tramDecker);
+    this.colours = bodyColours(tramDecker, cityId);
   }
 
   private bind(): void {

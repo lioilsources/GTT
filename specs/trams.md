@@ -1,11 +1,12 @@
 # Tramvaje
 
-**version: 5** · P1 (jízda po kolejích, testy deterministických částí v obou klientech) / P2
+**version: 6** · P1 (jízda po kolejích, testy deterministických částí v obou klientech) / P2
 (kreslení) · plán: METROPOLE_PLAN 5.6 (Praha: tramvaje), `plans/M3_PRAHA.md` bod 5 · parita F-030
 · v3 pojistka skoku článku (`traffic.max_body_mps`) · v4 patrová tramvaj jako vzhled podle města
 (`plans/M11_HONGKONG.md` X13, parita F-142; jen kreslení, pravidla beze změny) · v5 tank
 (`specs/ram.md` kap. 6: hráč po článku sklouzne s `ram.keep.heavy` rychlosti, tramvaj se zhoupne;
-články se srážejí i s letícími auty `CAT_FLYING`)
+články se srážejí i s letícími auty `CAT_FLYING`) · v6 barva tramvají
+podle města (Berlín žlutá, Řím zelená, parita F-198 a F-199; jen kreslení)
 
 ## Účel
 
@@ -134,6 +135,10 @@ stopy pokračuje přímka jako ve v1.
   pohledu (F) je skříň dvakrát vyšší než běžný článek a má dva pásy oken. Město, které v mapě
   není, kreslí běžné články. Těleso, srážky, počet článků i všechna čísla kroku zůstávají
   (`car_width_m`, `cars_per_tram`); patro je jen vzhled.
+- **Barva podle města (v6):** město v mapě `color.trams.cityBody` (Berlín, Řím) má karoserii článku
+  a kolečko zastávkové cedulky v téhle barvě místo `color.trams.body` a pruh a okraj cedulky
+  v `color.trams.cityStripe` místo `color.trams.stripe`; stejně karoserie ve 3D pohledech a v kokpitu.
+  Ostatní města a patrové tramvaje (v4) beze změny. Tvar, těleso a pravidla se nemění.
 
 ## API
 

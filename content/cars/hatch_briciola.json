@@ -1,0 +1,22 @@
+{
+  "id": "hatch_briciola",
+  "name": "Briciola 60",
+  "class": "hatchback",
+  "length_m": 3.0,
+  "width_m": 1.35,
+  "mass": 510,
+  "power": 5.2,
+  "brake": 11.0,
+  "grip_front": 18.5,
+  "grip_rear": 18.0,
+  "drift_bias": 0.5,
+  "steer_speed": 7.6,
+  "top_speed": 25.0,
+  "drivetrain": "rwd",
+  "seats": 4,
+  "tags": ["rome"],
+  "price": 4000,
+  "rarity": "common",
+  "tuning_slots": ["engine", "tyres", "brakes", "weight", "drift"],
+  "paint": "briciola_sage"
+}

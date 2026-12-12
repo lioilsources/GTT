@@ -1,0 +1,22 @@
+{
+  "id": "van_melati",
+  "name": "Melati Angkot",
+  "class": "van",
+  "length_m": 3.9,
+  "width_m": 1.6,
+  "mass": 1050,
+  "power": 6.4,
+  "brake": 11.5,
+  "grip_front": 18.5,
+  "grip_rear": 18.0,
+  "drift_bias": 0.44,
+  "steer_speed": 5.8,
+  "top_speed": 26.0,
+  "drivetrain": "rwd",
+  "seats": 12,
+  "tags": ["jakarta"],
+  "price": 7000,
+  "rarity": "common",
+  "tuning_slots": ["engine", "tyres", "brakes"],
+  "paint": "melati_red"
+}

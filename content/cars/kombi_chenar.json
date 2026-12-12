@@ -1,0 +1,22 @@
+{
+  "id": "kombi_chenar",
+  "name": "Chenar Savari",
+  "class": "kombi",
+  "length_m": 4.5,
+  "width_m": 1.68,
+  "mass": 1120,
+  "power": 7.0,
+  "brake": 12.5,
+  "grip_front": 19.5,
+  "grip_rear": 19.0,
+  "drift_bias": 0.45,
+  "steer_speed": 5.4,
+  "top_speed": 29.0,
+  "drivetrain": "rwd",
+  "seats": 5,
+  "tags": ["tehran"],
+  "price": 5600,
+  "rarity": "common",
+  "tuning_slots": ["engine", "tyres", "brakes", "weight", "drift"],
+  "paint": "chenar_orange"
+}

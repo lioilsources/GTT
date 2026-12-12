@@ -94,6 +94,44 @@ CARS = {
     "mini_tatu":      dict(cls="mini", L=4.05, W=1.55, cab=(-0.42, 0.22), r=(0.85, 0.80), beetle=True),
     "van_jangada":    dict(cls="van", L=4.5, W=1.75, cab=(0.70, 0.90), r=(0.55, 0.30), kombi_bus=True),
     "spec_mototaxi":  dict(cls="micro", L=2.0, W=0.75, moto=True),
+    # Osm měst M13–M20, dávka cities8-cars (fiktivní siluety, bez znaků značek). roof = nelakovaná střecha,
+    # plain = taxi bez šachovnice, side = barevný pruh po bocích, sign = cedule na střeše v jiné barvě
+    # Havana: americký sedan 50. let jako taxi, kabriolet pro turisty, kokotaxi
+    "taxi_almendra":  dict(cls="taxi", L=5.3, W=1.95, cab=(-0.46, 0.20), r=(0.34, 0.22), chrome=True, plain=True, fins=True,
+                           roof=(244, 240, 226, 255)),
+    "coupe_salitre":  dict(cls="sedan", L=5.2, W=1.95, cab=(-0.46, 0.20), r=(0.34, 0.22), chrome=True, fins=True, cabrio=True),
+    "spec_coco":      dict(cls="rickshaw", L=2.3, W=1.3, cab=(-0.90, 0.10), r=(0.25, 0.30), coco=True),
+    # Paříž: malé auto s plátěnou střechou, skútr
+    "mini_canette":   dict(cls="mini", L=3.8, W=1.5, cab=(-0.72, 0.30), r=(0.70, 0.55), canvas=True),
+    "micro_moineau":  dict(cls="micro", L=1.8, W=0.7, scooter=True),
+    # Londýn: oblý černý taxík, červený patrový autobus
+    "taxi_wexcombe":  dict(cls="taxi", L=4.6, W=1.75, cab=(-0.62, 0.22), r=(0.62, 0.55), chrome=True, plain=True, cabbie=True,
+                           sign=(246, 160, 48, 255)),
+    "bus_marchmont":  dict(cls="bus", L=10.5, W=2.5, cab=(0.94, 1.0), r=(0.30, 0.34), decker=-1),
+    # Berlín: slonovinové taxi, plastový kompakt, žlutý patrový autobus
+    "taxi_panke":     dict(cls="taxi", L=4.8, W=1.8, cab=(-0.42, 0.22), r=(0.26, 0.24), chrome=True, plain=True, hood=True),
+    "mini_fips":      dict(cls="mini", L=3.55, W=1.5, cab=(-0.50, 0.26), r=(0.36, 0.30), fips=True, roof=(238, 234, 220, 255)),
+    "bus_mueggel":    dict(cls="bus", L=12.0, W=2.55, cab=(0.94, 1.0), r=(0.20, 0.14), decker=1),
+    # Řím: malý hatchback s plátěným okénkem ve střeše, skútr pro dva, bílé taxi
+    "hatch_briciola": dict(cls="hatchback", L=3.0, W=1.35, cab=(-0.66, 0.30), r=(0.66, 0.60), sunroof=True),
+    "micro_ronzio":   dict(cls="micro", L=1.8, W=0.72, scooter=True, tandem=True),
+    "taxi_tevere":    dict(cls="taxi", L=4.5, W=1.75, cab=(-0.48, 0.26), r=(0.50, 0.40), plain=True),
+    # Teherán: hranatý sedan 70. let, jeho žluté taxi se zeleným pruhem a střechou, sdílené kombi
+    "sedan_alborz":   dict(cls="sedan", L=4.3, W=1.6, cab=(-0.44, 0.20), r=(0.20, 0.18), chrome=True, hood=True),
+    "taxi_alborz":    dict(cls="taxi", L=4.3, W=1.6, cab=(-0.44, 0.20), r=(0.20, 0.18), chrome=True, hood=True, plain=True,
+                           roof=(64, 140, 84, 255), side=(64, 140, 84, 255)),
+    "kombi_chenar":   dict(cls="kombi", L=4.5, W=1.68, cab=(-0.80, 0.22), r=(0.24, 0.16), chrome=True, hood=True,
+                           side=(244, 242, 234, 255)),
+    # Jakarta: modré taxi, tříkolka s plátěnou střechou, minibus
+    "taxi_nusa":      dict(cls="taxi", L=4.4, W=1.7, cab=(-0.46, 0.26), r=(0.46, 0.38), plain=True, side=(244, 246, 248, 255)),
+    "spec_tokek":     dict(cls="rickshaw", L=2.65, W=1.3, cab=(-0.90, 0.10), r=(0.25, 0.30), bajaj=True),
+    "van_melati":     dict(cls="van", L=3.9, W=1.6, cab=(0.66, 0.88), r=(0.40, 0.18), angkot=True),
+    # Buenos Aires: černožluté taxi, malovaný colectivo, rodinný sedan 70. let
+    "taxi_ceibo":     dict(cls="taxi", L=4.5, W=1.7, cab=(-0.44, 0.22), r=(0.28, 0.24), chrome=True, hood=True, plain=True,
+                           roof=(246, 200, 40, 255)),
+    "van_jacaranda":  dict(cls="van", L=7.2, W=2.2, cab=(0.80, 0.93), r=(0.40, 0.24), colectivo=True, chrome=True),
+    "sedan_ombu":     dict(cls="sedan", L=4.75, W=1.8, cab=(-0.44, 0.18), r=(0.22, 0.20), chrome=True, hood=True,
+                           roof=(52, 44, 42, 255)),
     "kolo":           dict(cls="micro", L=1.8, W=0.6),
     "micro_cruiser":  dict(cls="micro", L=1.8, W=0.6, cruiser=True),
     "kolobezka":      dict(cls="micro", L=1.2, W=0.55),
@@ -194,6 +232,10 @@ def sil_shapes(c, cls, rf, rr, inset_v=0.0):
         rear = rounded_poly(c, -1 + k, 0.36 - k, 1 - inset_v, max(rr - inset_v, 0.05), max(0.5 - inset_v, 0.05))
         nose = rounded_poly(c, 0.20, 0.52 - k, 0.45 - inset_v, 0.10, max(0.30 - inset_v, 0.05))
         return [rear, nose]
+    if cls == "rickshaw" and c.shell:
+        # uzavřená tříkolka (kokotaxi, bajaj): karoserie i přes přední kolo, vpředu zaoblená
+        rr_, rf_ = c.shell
+        return [rounded_poly(c, -1 + k, 1 - k, 1 - inset_v, max(rr_ - inset_v, 0.05), max(rf_ - inset_v, 0.05))]
     if cls == "rickshaw":
         rear = rounded_poly(c, -1 + k, 0.16 - k, 1 - inset_v, max(rr - inset_v, 0.05), max(0.25 - inset_v, 0.05))
         beam = rounded_poly(c, 0.05, 0.58 - k, 0.16 - inset_v, 0.06, 0.06)
@@ -223,6 +265,8 @@ def draw_car(cid, spec):
     cls = spec["cls"]
     if cls == "micro":
         return draw_micro(c, spec)
+    # uzavřená tříkolka: poloměry rohů (záď, předek) v hw; přední kolo je pod karoserií
+    c.shell = (0.98, 0.80) if spec.get("coco") else (0.22, 0.72) if spec.get("bajaj") else None
     rf, rr = spec["r"]
     police = cls == "police"
     S = SS
@@ -267,13 +311,15 @@ def draw_car(cid, spec):
         c.poly([(u1 - 0.02, 0.30), (u1 - 0.02, 0.10), (u1 - ws + 0.04, -0.05), (u1 - ws + 0.04, 0.18)], col=GLASS_HI)
         c.rect(u0 + rw, u1 - ws, -roof_half, roof_half, col=roof_col, paint=None if roof_col else roof_paint, rad=0.10)
 
-    roof_col = (244, 244, 240, 255) if police else (196, 200, 206, 255) if spec.get("hk_taxi") else None
-    if cls in ("coupe", "sedan", "taxi", "muscle", "police"):
+    roof_col = (244, 244, 240, 255) if police else (196, 200, 206, 255) if spec.get("hk_taxi") else spec.get("roof")
+    if spec.get("cabrio"):
+        cabrio(c, cab0, cab1)
+    elif cls in ("coupe", "sedan", "taxi", "muscle", "police"):
         cabin(cab0, cab1, roof_col=roof_col, ws=0.20 if cls != "muscle" else 0.16)
     elif cls == "hatchback":
         cabin(cab0, cab1, rw=0.08, ws=0.20)
     elif cls == "mini":
-        cabin(cab0, cab1, half=0.82, roof_half=0.66, rw=0.10, ws=0.20)
+        cabin(cab0, cab1, half=0.82, roof_half=0.66, rw=0.10, ws=0.20, roof_col=roof_col)
     elif cls == "pickup":
         cabin(cab0, cab1, rw=0.07, ws=0.14)
     elif cls in ("van", "foodtruck"):
@@ -338,6 +384,10 @@ def draw_car(cid, spec):
             c.rect(cab0 - 0.075, cab0 - 0.045, -0.46, 0.46, col=(232, 160, 48, 255), rad=0.06)
             c.rect(0.42, 0.66, -0.98, -0.93, col=OUT)
             c.rect(0.44, 0.64, -0.965, -0.945, col=(70, 72, 80, 255))
+        elif spec.get("angkot"):
+            angkot(c, cab0)
+        elif spec.get("colectivo"):
+            colectivo(c, cab0)
         elif spec.get("wander"):
             # obytná dodávka: zaoblená střecha, světlíky
             c.rect(-0.94, 0.56, -0.84, 0.84, paint=P_TOP, rad=0.30)
@@ -381,6 +431,8 @@ def draw_car(cid, spec):
         # nasávání po stranách za kabinou
         for s in (1, -1):
             c.rect(cab0 - 0.22, cab0 - 0.04, s * 0.70, s * 0.84, col=(36, 36, 42, 255), rad=0.10)
+    elif cls == "bus" and spec.get("decker"):
+        decker_bus(c, spec["decker"])
     elif cls == "bus":
         c.rect(-0.97, 0.90, -0.90, 0.90, paint=P_TOP, rad=0.04)
         c.rect(0.91, 0.99, -0.86, 0.86, col=GLASS, rad=0.06)
@@ -396,6 +448,8 @@ def draw_car(cid, spec):
         cabin(cab0, cab1, rw=0.10, ws=0.14)
         # řídítka a světlo na přídi
         c.rect(0.40, 0.44, -0.40, 0.40, col=(40, 40, 46, 255), rad=0.02)
+    elif cls == "rickshaw" and c.shell:
+        (coco if spec.get("coco") else bajaj)(c)
     elif cls == "rickshaw":
         # plachta v laku přes celou šířku, žebra; vpředu nosník a jezdec
         c.rect(-0.90, 0.10, -0.96, 0.96, col=OUT, rad=0.20)
@@ -417,16 +471,18 @@ def draw_car(cid, spec):
     if cls == "taxi":
         # šachovnicový pruh po bocích mezi koly (hongkongské taxi bez něj), cedule bez nápisu na střeše
         n, u0, u1 = 8, -0.40, 0.36
-        for s in ((1, -1) if not spec.get("hk_taxi") else ()):
+        for s in ((1, -1) if not (spec.get("hk_taxi") or spec.get("plain")) else ()):
             for i in range(n):
                 a = u0 + (u1 - u0) * i / n
                 b = u0 + (u1 - u0) * (i + 1) / n
                 for j, (v0, v1) in enumerate(((0.80, 0.87), (0.87, 0.94))):
                     col = (27, 27, 31, 255) if (i + j) % 2 == 0 else (246, 246, 240, 255)
                     c.rect(a, b, s * v0, s * v1, col=col)
-        c.rect(-0.15, 0.05, -0.37, 0.37, col=OUT, rad=0.10)
-        c.rect(-0.13, 0.03, -0.33, 0.33, col=(255, 246, 208, 255), rad=0.08)
-        c.rect(-0.05, 0.02, -0.30, 0.30, col=(250, 214, 92, 255), rad=0.05)
+        # (místní taxi osmi měst ji mají uprostřed střechy, aby nezasahovala do skla)
+        m = (cab0 + 0.13 + cab1 - 0.20) / 2 + 0.05 if spec.get("plain") else 0.0
+        c.rect(m - 0.15, m + 0.05, -0.37, 0.37, col=OUT, rad=0.10)
+        c.rect(m - 0.13, m + 0.03, -0.33, 0.33, col=(255, 246, 208, 255), rad=0.08)
+        c.rect(m - 0.05, m + 0.02, -0.30, 0.30, col=spec.get("sign", (250, 214, 92, 255)), rad=0.05)
     if cls == "pickup":
         # korba s lemem v laku, tmavé dno se žebry
         c.rect(-0.96, -0.02, -0.90, 0.90, paint=P_SIDE, rad=0.08)
@@ -515,6 +571,7 @@ def draw_car(cid, spec):
             c.rect(u, u + 0.025, -0.30, 0.30, col=OUT, rad=0.1)
         for s_ in (1, -1):
             c.rect(-AXLE + 0.20, AXLE - 0.20, s_ * 0.90, s_ * 0.98, col=(40, 42, 48, 255))
+    city_details(c, spec, cab0, cab1)
     if spec.get("chrome"):
         # chromová lišta mezi kapotou a maskou
         c.rect(0.93, 0.955, -0.70, 0.70, col=(200, 204, 210, 255))
@@ -541,6 +598,8 @@ def draw_car(cid, spec):
         x, y = c.p(u, v)
         s = 1 if v > 0 else -1
         gap = 0.6 * S
+        if v == 0 and c.shell:
+            continue
         if v == 0:
             # přední kolo uprostřed (tříkolka, rikša): průhledné okno přes celé kolo
             ImageDraw.Draw(sil).rounded_rectangle([x - ww_px / 2 - gap, y - wl_px / 2 - gap, x + ww_px / 2 + gap,
@@ -566,12 +625,209 @@ def draw_car(cid, spec):
     if cls == "rickshaw":
         del out["lights"]
         c.dm = ImageDraw.Draw(c.mask)  # maska je po ořezu nový obrázek
-        rider(c, 0.42, 0.62)
+        if not c.shell:
+            rider(c, 0.42, 0.62)
         out["body"] = c.body.resize((c.cw, c.ch), Image.LANCZOS)
     if not police:
         m = c.mask.resize((c.cw, c.ch), Image.LANCZOS)
         out["paint_mask"] = Image.merge("LA", (m, out["body"].getchannel("A")))
     return out
+
+
+CHROME = (200, 204, 210, 255)
+
+
+def cabrio(c, cab0, cab1):
+    """Kabriolet bez střechy: čelní sklo, dvě řady sedadel, složená plátěná střecha za nimi."""
+    SEAT, SEAT2, TUB = (238, 232, 216, 255), (206, 196, 176, 255), (44, 38, 38, 255)
+    c.rect(cab0 + 0.02, cab1 - 0.04, -0.80, 0.80, col=OUT, rad=0.16)
+    c.rect(cab0 + 0.04, cab1 - 0.06, -0.75, 0.75, col=TUB, rad=0.14)
+    c.poly([(cab1 + 0.02, 0.66), (cab1 + 0.02, -0.66), (cab1 - 0.07, -0.82), (cab1 - 0.07, 0.82)], col=GLASS)
+    c.poly([(cab1, 0.30), (cab1, 0.10), (cab1 - 0.05, -0.02), (cab1 - 0.05, 0.18)], col=GLASS_HI)
+    for a in (cab0 + 0.20, cab0 + 0.40):
+        c.rect(a, a + 0.12, -0.70, 0.70, col=SEAT, rad=0.12)
+        c.rect(a, a + 0.035, -0.70, 0.70, col=SEAT2, rad=0.08)
+        c.rect(a, a + 0.12, -0.02, 0.02, col=SEAT2)
+    # volant vlevo (v < 0)
+    c.fill(("ellipse", c.box(cab1 - 0.125, cab1 - 0.095, -0.56, -0.20)), (230, 230, 224, 255), None)
+    c.rect(cab0 - 0.02, cab0 + 0.16, -0.78, 0.78, col=OUT, rad=0.24)
+    c.rect(cab0, cab0 + 0.14, -0.73, 0.73, col=(240, 236, 224, 255), rad=0.22)
+    for u in (cab0 + 0.04, cab0 + 0.08):
+        c.rect(u, u + 0.012, -0.68, 0.68, col=(204, 198, 184, 255))
+
+
+def coco(c):
+    """Kokotaxi: kulatá skořápka v laku, za řidičem lavice pro dva; otevřená nahoře vpředu."""
+    c.rect(-0.94, 0.30, -0.90, 0.90, paint=P_TOP, rad=0.86)
+    for v in (-0.50, 0.0, 0.50):
+        c.rect(-0.90, -0.42, v - 0.015, v + 0.015, paint=P_SIDE)
+    c.rect(-0.44, 0.62, -0.72, 0.72, col=OUT, rad=0.50)
+    c.rect(-0.42, 0.60, -0.67, 0.67, col=(56, 52, 50, 255), rad=0.46)
+    c.rect(-0.38, -0.12, -0.60, 0.60, col=(176, 60, 48, 255), rad=0.20)
+    c.rect(-0.38, -0.30, -0.60, 0.60, col=(140, 44, 38, 255), rad=0.12)
+    c.rect(0.64, 0.90, -0.50, 0.50, paint=P_TOP, rad=0.40)
+    c.rect(0.86, 0.94, -0.20, 0.20, col=HEAD_OFF, rad=0.18)
+    c.light(0.86, 0.94, -0.20, 0.20, on=HEAD_ON)
+    c.rect(0.585, 0.625, -0.58, 0.58, col=DARK, rad=0.06)
+    rider(c, 0.22, 0.60, helmet=(244, 240, 228, 255), half=0.52)
+    tail_pair(c)
+
+
+def bajaj(c):
+    """Uzavřená tříkolka: plátěná střecha s oblouky, čelní sklo, zúžená příď s jedním světlem."""
+    CLOTH, RIB = (52, 56, 66, 255), (82, 88, 100, 255)
+    c.rect(-0.90, 0.40, -0.84, 0.84, col=OUT, rad=0.20)
+    c.rect(-0.875, 0.375, -0.78, 0.78, col=CLOTH, rad=0.17)
+    for u in (-0.62, -0.30, 0.02, 0.28):
+        c.rect(u, u + 0.028, -0.78, 0.78, col=RIB)
+    c.poly([(0.60, 0.52), (0.60, -0.52), (0.42, -0.76), (0.42, 0.76)], col=GLASS)
+    c.poly([(0.58, 0.28), (0.58, 0.10), (0.45, -0.04), (0.45, 0.16)], col=GLASS_HI)
+    c.rect(0.64, 0.88, -0.34, 0.34, paint=P_TOP, rad=0.26)
+    c.rect(0.86, 0.94, -0.18, 0.18, col=HEAD_OFF, rad=0.16)
+    c.light(0.86, 0.94, -0.18, 0.18, on=HEAD_ON)
+    tail_pair(c)
+
+
+def tail_pair(c):
+    for s in (1, -1):
+        c.rect(-0.97, -0.90, s * 0.34, s * 0.60, col=TAIL_OFF, rad=0.08)
+        c.light(-0.97, -0.90, s * 0.34, s * 0.60, on=TAIL_ON)
+
+
+def angkot(c, cab0):
+    """Jakartský minibus: střecha v laku s příčnými prolisy a větrákem, boční okna, dveře vlevo (v < 0,
+    jízda vlevo), krémový pruh po obvodu střechy."""
+    c.rect(-0.95, cab0 - 0.03, -0.74, 0.74, col=(240, 236, 224, 255), rad=0.12)
+    c.rect(-0.91, cab0 - 0.06, -0.64, 0.64, paint=P_TOP, rad=0.08)
+    for s in (1, -1):
+        c.rect(-0.86, cab0 - 0.08, s * 0.78, s * 0.90, col=GLASS)
+        for u in (-0.45, -0.02, 0.36):
+            c.rect(u, u + 0.035, s * 0.78, s * 0.90, paint=P_SIDE)
+    for u in (-0.70, 0.20, 0.42):
+        c.rect(u, u + 0.03, -0.58, 0.58, paint=P_SIDE)
+    c.rect(-0.46, -0.10, -0.28, 0.28, paint=P_SIDE, rad=0.10)
+    c.rect(-0.41, -0.15, -0.22, 0.22, col=(70, 72, 80, 255), rad=0.08)
+    c.rect(0.02, 0.42, -0.98, -0.92, col=OUT)
+    c.rect(0.05, 0.39, -0.965, -0.94, col=(70, 72, 80, 255))
+
+
+def colectivo(c, cab0):
+    """Malovaný městský autobus: krémová střecha s ornamentem filete (svinuté úponky, květ uprostřed),
+    barevné linky po obvodu, boční okna, dveře vpravo (v > 0). Bez čísel a nápisů."""
+    CREAM, RED, GOLD, GREEN = (242, 234, 212, 255), (198, 48, 44, 255), (226, 168, 44, 255), (52, 128, 84, 255)
+    c.rect(-0.95, cab0 - 0.02, -0.74, 0.74, col=RED, rad=0.16)
+    c.rect(-0.94, cab0 - 0.03, -0.70, 0.70, col=GOLD, rad=0.14)
+    c.rect(-0.93, cab0 - 0.04, -0.65, 0.65, col=CREAM, rad=0.12)
+    for s in (1, -1):
+        c.rect(-0.88, cab0 - 0.04, s * 0.79, s * 0.90, col=GLASS)
+        for u in (-0.64, -0.40, -0.16, 0.08, 0.32, 0.56):
+            c.rect(u, u + 0.022, s * 0.79, s * 0.90, paint=P_SIDE)
+
+    def curl(u, v, du, dv, col, turns=1.35, r=0.30):
+        """Úponka: spirála od (u, v) ve směru (du, dv), poloměr v hw."""
+        pts = []
+        for i in range(48):
+            t = i / 47
+            a = t * turns * 2 * math.pi
+            q = r * (1 - 0.86 * t)
+            pts.append(c.p(u + du * (r - q * math.cos(a)) * c.hw / c.hl, v + dv * q * math.sin(a)))
+        c.db.line(pts, fill=col, width=max(int(0.065 * c.hw), SS), joint="curve")
+
+    for uc in (-0.52, 0.28):
+        for du in (1, -1):
+            for dv in (1, -1):
+                curl(uc + du * 0.05, dv * 0.06, du, dv, RED)
+                curl(uc + du * 0.20, dv * 0.10, du, dv, GREEN, r=0.20)
+        k = c.hw / c.hl
+        for i in range(6):
+            a = i * math.pi / 3
+            pu, pv = uc + 0.13 * k * math.cos(a), 0.13 * math.sin(a)
+            c.fill(("ellipse", c.box(pu - 0.08 * k, pu + 0.08 * k, pv - 0.08, pv + 0.08)), RED, None)
+        c.fill(("ellipse", c.box(uc - 0.08 * k, uc + 0.08 * k, -0.08, 0.08)), GOLD, None)
+    for a in (-0.16, -0.08):
+        c.rect(a, a + 0.05, -0.34, 0.34, col=(198, 190, 168, 255), rad=0.10)
+    # dveře vpředu a uprostřed na pravém boku
+    for u in (0.60, -0.18):
+        c.rect(u, u + 0.16, 0.92, 0.98, col=OUT)
+        c.rect(u + 0.07, u + 0.085, 0.92, 0.98, col=(110, 114, 122, 255))
+
+
+def decker_bus(c, door):
+    """Patrový autobus: hladká střecha bez klimatizací, okna horního patra po celém obvodu, vpředu
+    široké sklo obou pater; dveře na straně chodníku (door: 1 vpravo, −1 vlevo)."""
+    for s in (1, -1):
+        c.rect(-0.93, 0.86, s * 0.80, s * 0.92, col=GLASS)
+        for i in range(9):
+            u = -0.76 + i * 0.185
+            c.rect(u, u + 0.014, s * 0.80, s * 0.92, paint=P_SIDE)
+    c.rect(-0.965, -0.94, -0.70, 0.70, col=GLASS, rad=0.04)
+    c.rect(0.89, 0.935, -0.84, 0.84, col=GLASS, rad=0.08)
+    c.rect(0.895, 0.93, -0.02, 0.02, paint=P_SIDE)
+    c.rect(0.945, 0.975, -0.80, 0.80, col=GLASS, rad=0.05)
+    c.rect(-0.92, 0.87, -0.72, 0.72, col=OUT, rad=0.16)
+    c.rect(-0.915, 0.865, -0.69, 0.69, paint=P_TOP, rad=0.14)
+    for i in range(8):
+        u = -0.78 + i * 0.21
+        c.rect(u, u + 0.008, -0.66, 0.66, paint=P_SIDE)
+    for u in (-0.62, 0.28):
+        c.rect(u, u + 0.09, -0.24, 0.24, col=(120, 124, 132, 255), rad=0.08)
+        c.rect(u + 0.01, u + 0.08, -0.20, 0.20, col=(176, 180, 188, 255), rad=0.06)
+    for u in (0.70, -0.06):
+        c.rect(u, u + 0.12, door * 0.94, door * 0.99, col=OUT)
+
+
+def city_details(c, spec, cab0, cab1):
+    """Detaily místních aut osmi měst (dávka cities8-cars)."""
+    if spec.get("fins"):
+        # americký křižník 50. let: chromové ploutve na zadních blatnících, lišty po bocích, ozdoba kapoty
+        for s in (1, -1):
+            c.poly([(-0.98, s * 0.80), (-0.98, s * 0.97), (-0.50, s * 0.93), (-0.50, s * 0.89)], col=CHROME)
+            c.rect(-0.92, -0.60, s * 0.855, s * 0.90, col=(236, 238, 242, 255))
+            c.rect(-0.46, 0.90, s * 0.93, s * 0.965, col=CHROME)
+        c.rect(0.52, 0.92, -0.025, 0.025, col=CHROME, rad=0.02)
+        c.rect(0.80, 0.90, -0.07, 0.07, col=CHROME, rad=0.06)
+        c.rect(-0.90, cab0 - 0.04, -0.015, 0.015, paint=P_SIDE)
+    if spec.get("canvas"):
+        # plátěná střecha přes celou kabinu: režná látka se švy, vzadu srolovaný okraj
+        CLOTH, SEAM = (84, 78, 72, 255), (112, 104, 94, 255)
+        c.rect(cab0 + 0.04, cab1 - 0.18, -0.66, 0.66, col=OUT, rad=0.12)
+        c.rect(cab0 + 0.055, cab1 - 0.195, -0.62, 0.62, col=CLOTH, rad=0.10)
+        n = 5
+        for i in range(1, n):
+            u = cab0 + 0.055 + (cab1 - 0.25 - cab0) * i / n
+            c.rect(u, u + 0.014, -0.60, 0.60, col=SEAM)
+        c.rect(cab1 - 0.245, cab1 - 0.195, -0.62, 0.62, col=SEAM, rad=0.06)
+        # samostatné blatníky a vroubkovaná kapota
+        for v in (-0.36, -0.18, 0.0, 0.18, 0.36):
+            c.rect(cab1 + 0.05, 0.90, v - 0.02, v + 0.02, paint=P_SIDE)
+        for s in (1, -1):
+            c.rect(0.40, 0.92, s * 0.60, s * 0.64, paint=P_DARK)
+    if spec.get("fips"):
+        # plastový kompakt: hladká kapota se středovým prolisem, světlá lišta po bocích
+        c.rect(cab1 + 0.05, 0.92, -0.20, -0.16, paint=P_SIDE)
+        c.rect(cab1 + 0.05, 0.92, 0.16, 0.20, paint=P_SIDE)
+        c.rect(0.93, 0.955, -0.50, 0.50, col=(52, 54, 60, 255))
+        for s in (1, -1):
+            c.rect(-0.94, 0.90, s * 0.93, s * 0.97, col=(238, 234, 220, 255))
+    if spec.get("sunroof"):
+        # shrnovací plátěné okénko ve střeše, mřížka motoru na zádi
+        c.rect(cab0 + 0.22, cab1 - 0.24, -0.46, 0.46, col=OUT, rad=0.12)
+        c.rect(cab0 + 0.245, cab1 - 0.265, -0.41, 0.41, col=(58, 56, 60, 255), rad=0.09)
+        c.rect(cab0 + 0.245, cab0 + 0.32, -0.41, 0.41, col=(92, 88, 90, 255), rad=0.09)
+        for u in (-0.90, -0.84, -0.78):
+            c.rect(u, u + 0.025, -0.34, 0.34, col=OUT, rad=0.08)
+        c.rect(cab1 + 0.06, 0.90, -0.03, 0.03, paint=P_SIDE)
+        c.rect(0.91, 0.945, -0.20, 0.20, col=CHROME, rad=0.10)
+    if spec.get("cabbie"):
+        # londýnský taxík: dlouhá střecha (prostor pro cestující), přepážka, úzká kapota mezi blatníky
+        c.rect(-0.30, -0.275, -0.62, 0.62, paint=P_DARK)
+        for s in (1, -1):
+            c.rect(cab1 + 0.04, 0.92, s * 0.50, s * 0.55, paint=P_DARK)
+        c.rect(cab1 + 0.05, 0.90, -0.02, 0.02, paint=P_DARK)
+    if spec.get("side"):
+        # barevný pruh po bocích mezi koly
+        for s in (1, -1):
+            c.rect(-0.94, 0.90, s * 0.86, s * 0.95, col=spec["side"])
 
 
 SKIN = (226, 186, 152, 255)
@@ -630,6 +886,23 @@ def draw_micro(c, spec):
         c.rect(0.82, 0.92, -0.18, 0.18, col=HEAD_OFF, rad=0.3)
         rider(c, -0.40, 0.0, helmet=(232, 232, 226, 255), half=0.82)
         rider(c, 0.02, 0.62, helmet=True, half=0.88)
+    elif spec.get("scooter"):
+        # skútr s oblými kapotami zadního kola a širokým štítem v laku; tandem = spolujezdec
+        for a, b in ((0.66, 0.98), (-0.98, -0.66)):
+            c.rect(a, b, -0.22, 0.22, col=tire, rad=0.20)
+        c.rect(-0.94, -0.08, -0.66, 0.66, col=OUT, rad=0.56)
+        c.rect(-0.92, -0.10, -0.60, 0.60, paint=P_TOP, rad=0.52)
+        c.rect(-0.20, 0.50, -0.38, 0.38, col=OUT, rad=0.10)
+        c.rect(-0.20, 0.50, -0.32, 0.32, paint=P_SIDE, rad=0.08)
+        c.rect(-0.80, -0.14, -0.28, 0.28, col=(96, 60, 42, 255) if spec.get("tandem") else DARK, rad=0.24)
+        c.rect(0.44, 0.66, -0.74, 0.74, col=OUT, rad=0.34)
+        c.rect(0.46, 0.64, -0.68, 0.68, paint=P_TOP, rad=0.30)
+        c.rect(0.64, 0.92, -0.28, 0.28, paint=P_MID, rad=0.24)
+        c.rect(0.66, 0.71, -0.95, 0.95, col=DARK, rad=0.3)
+        c.rect(0.72, 0.80, -0.16, 0.16, col=HEAD_OFF, rad=0.14)
+        if spec.get("tandem"):
+            rider(c, -0.46, -0.08, helmet=(236, 226, 196, 255), half=0.80)
+        rider(c, -0.04, 0.68, helmet=True, half=0.88)
     elif spec.get("moped"):
         # skútr: širší pneu, štít a podlážka v laku, sedlo, nosič s rozvážkovým boxem (nelakovaný)
         for a, b in ((0.62, 0.98), (-0.98, -0.62)):
