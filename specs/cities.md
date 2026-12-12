@@ -1,7 +1,7 @@
 # Města a přepínání mezi nimi
 
-**version: 4** · P2 (UI, kdy se přepíná, poslední město) · plán: METROPOLE_PLAN 15 (M3 „přepínání
-měst“), `plans/M3_PRAHA.md` bod 3, `plans/M4_TOKIO.md` · parita F-028, levostranný provoz F-046
+**version: 5** · P2 (UI, kdy se přepíná, poslední město) · plán: METROPOLE_PLAN 15 (M3 „přepínání
+měst“), `plans/M3_PRAHA.md` bod 3, `plans/M4_TOKIO.md` · parita F-028, levostranný provoz F-046, města ke stažení F-207
 
 ## Účel
 
@@ -12,8 +12,10 @@ vlastní postup (`specs/save.md`: jedno uložení na `cityId`) a hra si pamatuje
 
 - Města jsou složky `content/cities/<id>/` s `city.yaml`; `metro gen` z nich dělá `CityId`
   (pořadí podle id) a jméno z `city.yaml` `name` (`CityId.<id>.name`, TS `cityIdNames`).
-- Balíček města nese `manifest.pb`; klient ho načte stejně pro každé město. Aplikace má v sobě
-  všechna města z `metro.yaml` `bundle_cities`, web je stahuje z `packs/<id>/<verze>/`.
+- Balíček města nese `manifest.pb`; klient ho načte stejně pro každé město. Aplikace má od v5
+  v sobě jen města z `metro.yaml` `free_cities` (New York a Praha), ostatní se stahují jednotlivě
+  („Města ke stažení“). Web čte všechna města z `packs/<id>/<verze>/`.
+- Pořadí `CityId` (`bundle_cities`) se tím nemění: používá ho Spolu a uložení.
 
 ## Výchozí město
 
@@ -24,6 +26,9 @@ Při startu hry (pořadí, první platné vyhrává):
    (`{"city": "<id>"}`) v adresáři dokumentů aplikace. Neznámé id nebo nečitelný soubor = bez
    posledního města.
 3. První město z `bundle_cities` (`nyc`).
+
+F (v5): platí jen nainstalované město. Když poslední město v telefonu není (po aktualizaci ze
+starší verze, po smazání), začne se v prvním městě; uložení chybějícího města zůstává.
 
 Poslední město se zapíše při každém startu města (po načtení balíčku), ne až při odchodu.
 
@@ -46,6 +51,40 @@ Poslední město se zapíše při každém startu města (po načtení balíčku
 - W přepíná znovunačtením stránky s `?city=<id>` (zachová ostatní parametry kromě `city`).
   F nahradí obrazovku hry novou pro vybrané město (`Navigator.pushReplacement`); stará uvolní
   svět, fyziku a ovladače.
+
+## Města ke stažení (v5, jen F)
+
+Aplikace se 15 městy by měla přes 300 MB a každé nové přidá asi 20 MB. Proto má v sobě jen
+`free_cities` a ostatní jsou samostatné balíčky.
+
+- **Balíček** = jeden `tar.gz` se vším, co patří jen tomu městu: mapa (`packs/<id>/`), portréty
+  (`assets/npc/<id>/`), pohlednice (`assets/postcards/<id>/`), povrchy (`assets/cities/<id>/surface/`)
+  a vstupy rádia podle `talk.json`. Jména jsou relativní k `app/assets/shared/`. Texty, kvízy,
+  auta a minihry zůstávají v aplikaci.
+- **Verze:** `metro bundles publish` nahraje změněné balíčky jako přílohy GitHub Release
+  `city-<id>-<verze>` a zapíše je do `city_bundles.lock`. Verze = prvních 12 znaků otisku obsahu.
+  `metro sync` dá seznam aplikaci (`content/city_bundles.json`: `free`, u měst `version`, `url`,
+  `sha256`, `bytes`). Aplikace stahuje jen přesně tu verzi, se kterou byla sestavená; vydání
+  s neaktuálním zámkem neprojde (`metro bundles check`).
+- **Stavy města:** v aplikaci · ke stažení · stahuje se · nainstalované · ke stažení nová verze.
+  Starší verze se po aktualizaci aplikace nehraje (formát mapy se mohl změnit); smaže se, až je
+  nová nainstalovaná.
+- **Cesty:** nenainstalované město má místo Pasu řádek `travelGet` (`{mb}` zaokrouhleno nahoru),
+  starší verze `travelUpdate`. Klepnutí stáhne, ukazuje `travelDownloading` (celé procento, neklesá)
+  a pak `travelInstalling`; křížek stažení zruší. Hraje se dál, stahuje se i po zavření telefonu
+  ve hře. Po dokončení se nikam samo necestuje, řádek je běžné město. Stahuje se jedno město
+  naráz, další čekají ve frontě.
+- **Chyba:** `travelFailed`, u plného úložiště `travelNoSpace`; klepnutí zkusí znovu. Spojení bez
+  dat déle než `city_bundles.stall_timeout_s` je chyba. Přerušené stažení začíná znovu.
+- **Instalace:** soubor se po stažení ověří proti `sha256`, rozbalí do dočasné složky a přejmenuje
+  na `cities/<id>/<verze>/`; napůl rozbalené město tedy nikdy neexistuje. Jméno souboru mimo
+  složku (`..`, absolutní) instalaci zruší. Zbytky dočasných složek se při startu smažou.
+- **Místo:** adresář podpory aplikace, vyloučený ze zálohy iCloud (dá se stáhnout znovu).
+- **Smazání:** dlouhé podržení nainstalovaného města nabídne `travelRemove` s `travelRemoveHint`;
+  město, ve kterém hráč je, a města v aplikaci smazat nejde. Uložení zůstane.
+- **Grafika:** soubory nenainstalovaného města se chovají, jako by nebyly v `index.json`
+  (`specs/art.md`).
+- **Úvodní karta** (`specs/firstrun.md`) nabízí jen nainstalovaná města.
 
 ## Co je po městech
 
@@ -83,6 +122,10 @@ syntetickém grafu s `driveSide = left` stojí zaparkované auto a zákazník ta
   do předchozího města (W odkaz s jeho `?city=`, F návrat na předchozí obrazovku).
 
 ## Testy
+
+- F (v5): stažení proti místnímu serveru (průběh, zrušení, špatný otisk, výpadek, cesta mimo
+  složku), náhrada staré verze, smazání, výběr města při startu bez posledního města, seznam
+  `free_cities` odpovídá `app/pubspec.yaml`.
 
 - W i F: výběr výchozího města podle pořadí výše (čistá funkce `pickStartCity(param, last, bundled)`).
 - W i F: přepnutí NYC → Praha → NYC zachová obě uložení (hotovost a razítka každého města).
