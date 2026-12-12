@@ -1411,6 +1411,33 @@
   flutter: done
   web: done
 
+- id: F-203
+  name: "Scopa (Rome local, engine cards, klasická ve dvou, 40 karet, settebello, primiera, scopy, do 11)"
+  level: P0
+  spec: specs/minigames/scopa.md@1
+  vectors: vectors/scopa.json
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-204
+  name: "Takhte nard (Tehran local, engine board, backgammon na jednu partii, mars dvojnásob, bez sázek a zdvojovací kostky)"
+  level: P0
+  spec: specs/minigames/nard.md@1
+  vectors: vectors/nard.json
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-205
+  name: "Congklak (Jakarta local, engine board, mancala 2 × 7 po sedmi mušlích, navazující rozdávání, zajetí naproti)"
+  level: P0
+  spec: specs/minigames/congklak.md@1
+  vectors: vectors/congklak.json
+  lead: web
+  flutter: todo
+  web: todo
+
 - id: F-206
   name: "Kamera za autem na šířku: vlastní vzdálenost, výška, cíl a zorný úhel, horizont v obraze bez pravé páčky (dogfooding 0.4.0)"
   level: P2

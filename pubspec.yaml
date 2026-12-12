@@ -54,6 +54,9 @@ workspace:
   - packages/mg_domino
   - packages/mg_skat
   - packages/mg_truco
+  - packages/mg_scopa
+  - packages/mg_nard
+  - packages/mg_congklak
   - packages/mg_xiangqi
   - packages/mg_petanque
   - packages/mg_snooker

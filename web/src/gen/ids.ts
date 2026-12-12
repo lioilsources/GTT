@@ -32,7 +32,7 @@ export const engineIdValues = ['cards', 'board', 'dice', 'tiles', 'flick', 'rhyt
 export type EngineId = (typeof engineIdValues)[number];
 
 /** Minigames in content/minigames/catalog.yaml. */
-export const minigameIdValues = ['sirky', 'oko', 'dama', 'desetitisic', 'sipky', 'strelnice', 'taxi', 'koulena', 'kulicky', 'cara', 'nohejbal', 'piskvorky', 'ctyri', 'mlyn', 'reversi', 'lode', 'posuvne', 'kviz', 'prsi', 'srdce', 'kostky', 'prase', 'kulecnik', 'bowling', 'minigolf', 'had', 'cihly', 'krtek', 'hokej', 'drift', 'sprint', 'stickball', 'doubledutch', 'sachy', 'gorodki', 'durak', 'balik', 'dondurma', 'okey', 'daruma', 'kendama', 'shogi', 'botao', 'dragonboat', 'mahjong', 'xiangqi', 'futevolei', 'pipa', 'domino', 'skat', 'truco', 'petanque', 'snooker'] as const;
+export const minigameIdValues = ['sirky', 'oko', 'dama', 'desetitisic', 'sipky', 'strelnice', 'taxi', 'koulena', 'kulicky', 'cara', 'nohejbal', 'piskvorky', 'ctyri', 'mlyn', 'reversi', 'lode', 'posuvne', 'kviz', 'prsi', 'srdce', 'kostky', 'prase', 'kulecnik', 'bowling', 'minigolf', 'had', 'cihly', 'krtek', 'hokej', 'drift', 'sprint', 'stickball', 'doubledutch', 'sachy', 'gorodki', 'durak', 'balik', 'dondurma', 'okey', 'daruma', 'kendama', 'shogi', 'botao', 'dragonboat', 'mahjong', 'xiangqi', 'futevolei', 'pipa', 'domino', 'skat', 'truco', 'petanque', 'snooker', 'scopa', 'nard', 'congklak'] as const;
 export type MinigameId = (typeof minigameIdValues)[number];
 
 /** Contract metadata of every minigame in content/minigames/catalog.yaml. */
@@ -90,4 +90,7 @@ export const minigameCatalog: Record<MinigameId, MinigameMeta> = {
   truco: { id: 'truco', engine: 'cards', targetLengthS: 300, cities: ['buenosaires'], casinoLike: false },
   petanque: { id: 'petanque', engine: 'flick', targetLengthS: 300, cities: ['paris'], casinoLike: false },
   snooker: { id: 'snooker', engine: 'flick', targetLengthS: 480, cities: ['london'], casinoLike: false },
+  scopa: { id: 'scopa', engine: 'cards', targetLengthS: 300, cities: ['rome'], casinoLike: false },
+  nard: { id: 'nard', engine: 'board', targetLengthS: 360, cities: ['tehran'], casinoLike: false },
+  congklak: { id: 'congklak', engine: 'board', targetLengthS: 240, cities: ['jakarta'], casinoLike: false },
 };
