@@ -179,6 +179,7 @@ checks:
   M4-S4: {city: tokyo, q: "city=tokyo&passport", min: 5, client: decide, expect: "Grafika Tokia: 25 pohlednic v Pasu, textury asfaltu a chodníku, suvenýry, portréty NPC; bez čitelného textu a log."}
   M4-A2: {city: tokyo, q: "city=tokyo&bench", min: 5, client: decide, expect: "Tokio na Pixelu 8a a iPhonu 12 mini (W i F): průjezd Ginzou a kolem nádraží Tokio, fps_avg ≥ 60."}
   M4-A3: {city: tokyo, q: "city=tokyo", min: 5, client: w, expect: "10× přepnout NYC → Praha → Tokio → NYC přes Cesty bez pádu."}
+  M5-S13: {city: tehran, q: "city=tehran&camera=chase", min: 4, client: w, expect: "Od startu rovně po Azadi Street půl minuty: auto je pořád vidět, sousední vozovky nejsou nad ním. Totéž shora a z kokpitu. Aplikace F: totéž."}
   M5-A3: {city: prague, q: "city=prague&camera=chase&bench", min: 5, client: decide, expect: "Reliéf a stromy (Petřín, Stromovka) na obou telefonech, ve W i šikmo za autem; fps_avg ≥ 60."}
   M5-A4: {city: nyc, q: "city=nyc&debug", min: 10, client: decide, expect: "10 minut jízdy (parky, nábřeží, úzké uličky); počítadlo zaseknutí v ladicím overlay ukáže nejvýš 1."}
   M5-A6: {city: "", min: 10, client: decide, expect: "Slepý test: ukázat snímek shora (řeka, park) třem lidem; řeku a park poznají do 2 s."}

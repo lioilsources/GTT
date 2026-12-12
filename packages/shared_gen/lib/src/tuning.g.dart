@@ -9534,6 +9534,7 @@ class TuningTerrainPipelineParallelRoads {
   TuningTerrainPipelineParallelRoads._(_R r)
       : passes = r.i('passes'),
         marginM = r.d('margin_m'),
+        footM = r.d('foot_m'),
         tolM = r.d('tol_m'),
         maxM = r.d('max_m'),
         overM = r.d('over_m'),
@@ -9542,6 +9543,8 @@ class TuningTerrainPipelineParallelRoads {
   int passes;
 
   double marginM;
+
+  double footM;
 
   double tolM;
 
@@ -9554,6 +9557,7 @@ class TuningTerrainPipelineParallelRoads {
   Map<String, Object> toJson() => {
         'passes': passes,
         'margin_m': marginM,
+        'foot_m': footM,
         'tol_m': tolM,
         'max_m': maxM,
         'over_m': overM,

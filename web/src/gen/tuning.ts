@@ -8708,6 +8708,7 @@ export class TuningTerrainPipelineElevatedFlag {
 export class TuningTerrainPipelineParallelRoads {
   passes: number;
   marginM: number;
+  footM: number;
   tolM: number;
   maxM: number;
   overM: number;
@@ -8716,6 +8717,7 @@ export class TuningTerrainPipelineParallelRoads {
   constructor(r: R) {
     this.passes = r.i('passes');
     this.marginM = r.d('margin_m');
+    this.footM = r.d('foot_m');
     this.tolM = r.d('tol_m');
     this.maxM = r.d('max_m');
     this.overM = r.d('over_m');
@@ -8726,6 +8728,7 @@ export class TuningTerrainPipelineParallelRoads {
     return {
       passes: this.passes,
       margin_m: this.marginM,
+      foot_m: this.footM,
       tol_m: this.tolM,
       max_m: this.maxM,
       over_m: this.overM,
