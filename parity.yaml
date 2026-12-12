@@ -1135,16 +1135,16 @@
   spec: specs/gamepad.md@2
   vectors: vectors/gamepad.json
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
 
 - id: F-161
   name: "Jízda ovladačem: čtení ovladače, skládání vstupu s dotykem a klávesnicí, aktivní zařízení, akce (skok, kontextová tlačítka, telefon, rádio, pohledy), připojení a odpojení, nastavení zařízení, ladicí řádek; v2 mapování z plánu 09 (rádio X, HUD Y, den / noc L1, Pas ⋯)"
   level: P1
   spec: specs/gamepad.md@2
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
 
 - id: F-162
   name: "Pohled pravou páčkou ve všech čtyřech pohledech, pohled dozadu, předchozí pohled a toast pohledu (camera v4)"
@@ -1159,16 +1159,16 @@
   level: P2
   spec: specs/gamepad.md@2
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
 
 - id: F-164
   name: "Překryvy ovladačem: A potvrdit, B zpět, fokus a záložky, všechny překryvy na šířku (fáze J4 = plán 09 G3)"
   level: P2
   spec: specs/gamepad.md@2
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-165
   name: "Minihry na šířku a s ovladačem: virtuální okno, virtuální kurzor, přímé mapování her s klávesnicí (fáze J5)"
@@ -1218,8 +1218,8 @@
   spec: specs/drive.md@8
   vectors: vectors/drive.json
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
 - id: F-180
   name: La Habana in the clients (bundled pack, palette style I, city switching)
   level: P2
@@ -1443,5 +1443,5 @@
   level: P2
   spec: specs/camera.md@5
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
