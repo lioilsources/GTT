@@ -8,6 +8,7 @@ import 'package:mg_dama/mg_dama.dart';
 import 'package:mg_desetitisic/mg_desetitisic.dart';
 import 'package:mg_dondurma/mg_dondurma.dart';
 import 'package:mg_futevolei/mg_futevolei.dart';
+import 'package:mg_domino/mg_domino.dart';
 import 'package:mg_doubledutch/mg_doubledutch.dart';
 import 'package:mg_durak/mg_durak.dart';
 import 'package:mg_okey/mg_okey.dart';
@@ -41,9 +42,11 @@ import 'package:mg_prsi/mg_prsi.dart';
 import 'package:mg_reversi/mg_reversi.dart';
 import 'package:mg_sipky/mg_sipky.dart';
 import 'package:mg_sirky/mg_sirky.dart';
+import 'package:mg_skat/mg_skat.dart';
 import 'package:mg_srdce/mg_srdce.dart';
 import 'package:mg_stickball/mg_stickball.dart';
 import 'package:mg_strelnice/mg_strelnice.dart';
+import 'package:mg_truco/mg_truco.dart';
 import 'package:shared_gen/shared_gen.dart';
 
 import '../taxi/taxi_hud.dart' show TaxiGame;
@@ -111,4 +114,8 @@ const Map<MinigameId, Minigame> minigames = {
   // Rio local games (specs/minigames/futevolei.md, pipa.md).
   MinigameId.futevolei: FutevoleiGame(),
   MinigameId.pipa: PipaGame(),
+  // Havana, Berlin and Buenos Aires local games (specs/minigames/domino.md, skat.md, truco.md).
+  MinigameId.domino: DominoGame(),
+  MinigameId.skat: SkatGame(),
+  MinigameId.truco: TrucoGame(),
 };
