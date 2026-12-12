@@ -1,6 +1,6 @@
 # Města a přepínání mezi nimi
 
-**version: 5** · P2 (UI, kdy se přepíná, poslední město) · plán: METROPOLE_PLAN 15 (M3 „přepínání
+**version: 6** · P2 (UI, kdy se přepíná, poslední město) · plán: METROPOLE_PLAN 15 (M3 „přepínání
 měst“), `plans/M3_PRAHA.md` bod 3, `plans/M4_TOKIO.md` · parita F-028, levostranný provoz F-046, města ke stažení F-207
 
 ## Účel
@@ -86,6 +86,31 @@ Aplikace se 15 městy by měla přes 300 MB a každé nové přidá asi 20 MB. P
   (`specs/art.md`).
 - **Úvodní karta** (`specs/firstrun.md`) nabízí jen nainstalovaná města.
 
+## Nákup měst (v6, jen F)
+
+Města mimo `free_cities` jsou jednorázový nákup, každé zvlášť (0,99 USD). Web hraje všechna města
+zdarma. Zapíná to `metro.yaml` `sell_cities`; vypnuté = všechna města se stahují zdarma jako ve v5.
+
+- **Produkt** v App Store i Google Play: nespotřební, id `city_product_prefix` + `<cityId>`.
+  Aplikace ho dostane v `content/city_bundles.json` (`sell`, `productPrefix`). Cenu ukazuje
+  vždy ze storu (místní měna), nikdy ne z dat hry. Založení produktů: `docs/city-purchases.md`.
+- **Nárok:** koupené město se smí stáhnout kdykoli znovu, i nová verze balíčku a po smazání.
+  Seznam koupených měst si aplikace pamatuje v telefonu a doplní ho ze storu při startu, takže
+  funguje i bez sítě. Nákup se z telefonu neodebírá.
+- **Nainstalované město se hraje vždy**, i bez nákupu (stažené v době, kdy byla města zdarma).
+  Nákup se chce jen před stažením.
+- **Cesty:** nekoupené město má řádek `travelBuy` (`{price}`, `{mb}`). Klepnutí otevře platbu storu,
+  řádek ukazuje `travelBuying`; po zaplacení se město samo začne stahovat. Zrušená platba vrátí
+  `travelBuy` bez hlášky. Nákup čekající na schválení (rodič, hotovost) ukazuje `travelPending`
+  a město se odemkne, až ho store potvrdí. Chyba: `travelBuyFailed`, klepnutí zkusí znovu.
+- **Bez storu** (bez sítě, produkt neexistuje): `travelNoStore`; klepnutí se zeptá storu znovu.
+  Město se kvůli tomu zdarma nestáhne.
+- **Obnovení:** pod seznamem je tlačítko `travelRestore` (App Store ho vyžaduje). Doplní nákupy
+  stejného účtu; samo nic nestahuje. Výsledek: `travelRestored` (`{n}` koupených měst) nebo
+  `travelNoStore`.
+- Store dostane potvrzení nákupu až po zápisu nároku do telefonu. Nedokončený nákup (pád, výpadek)
+  store pošle při dalším startu.
+
 ## Co je po městech
 
 | Věc | Kde | Poznámka |
@@ -123,6 +148,8 @@ syntetickém grafu s `driveSide = left` stojí zaparkované auto a zákazník ta
 
 ## Testy
 
+- F (v6): zaplacení spustí stažení, zrušení, čekání na schválení, chyba, obnovení, start bez storu,
+  koupené město po restartu bez sítě, `sell_cities: false` nic neprodává.
 - F (v5): stažení proti místnímu serveru (průběh, zrušení, špatný otisk, výpadek, cesta mimo
   složku), náhrada staré verze, smazání, výběr města při startu bez posledního města, seznam
   `free_cities` odpovídá `app/pubspec.yaml`.

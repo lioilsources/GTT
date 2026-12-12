@@ -201,6 +201,13 @@ export type MessageKey =
   | "travelHere"
   | "travelGet"
   | "travelUpdate"
+  | "travelBuy"
+  | "travelBuying"
+  | "travelPending"
+  | "travelBuyFailed"
+  | "travelNoStore"
+  | "travelRestore"
+  | "travelRestored"
   | "travelDownloading"
   | "travelInstalling"
   | "travelFailed"
@@ -2233,6 +2240,13 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     travelHere: "Tady jsi",
     travelGet: "Stáhnout · {mb} MB",
     travelUpdate: "Aktualizovat · {mb} MB",
+    travelBuy: "Koupit za {price} · {mb} MB",
+    travelBuying: "Čekám na obchod…",
+    travelPending: "Nákup čeká na schválení.",
+    travelBuyFailed: "Nákup se nepovedl. Klepni a zkus to znovu.",
+    travelNoStore: "Obchod teď neodpovídá. Klepni a zkus to znovu.",
+    travelRestore: "Obnovit nákupy",
+    travelRestored: "Koupená města: {n}",
     travelDownloading: "Stahuju… {pct} %",
     travelInstalling: "Rozbaluju…",
     travelFailed: "Stažení se nepovedlo. Klepni a zkus to znovu.",
@@ -4263,6 +4277,13 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     travelHere: "You are here",
     travelGet: "Download · {mb} MB",
     travelUpdate: "Update · {mb} MB",
+    travelBuy: "Buy for {price} · {mb} MB",
+    travelBuying: "Waiting for the store…",
+    travelPending: "The purchase is waiting for approval.",
+    travelBuyFailed: "Purchase failed. Tap to try again.",
+    travelNoStore: "The store is not responding. Tap to try again.",
+    travelRestore: "Restore purchases",
+    travelRestored: "Cities you own: {n}",
     travelDownloading: "Downloading… {pct} %",
     travelInstalling: "Unpacking…",
     travelFailed: "Download failed. Tap to try again.",
