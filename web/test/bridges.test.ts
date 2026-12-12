@@ -702,8 +702,8 @@ const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
 const KNOWN_UNDER: Record<string, RegExp[]> = {
   // Jakarta (M19): edge 3786 runs under the Satrio and Hamka flyovers beside their ramp piers.
   jakarta: [/^3786 under Jalan Profesor Doktor (Satrio|Hamka) /],
-  // Buenos Aires (M20): edge 10981 under an unnamed deck in Retiro.
-  buenosaires: [/^10981 under 10982 /],
+  // Buenos Aires (M20): a slip road under an unnamed deck in Retiro, named by its place (edge numbers move with the pack).
+  buenosaires: [/^\d+ under \d+ at \(-814, 3361\)/],
 };
 const known = (id: string, label: string, rev: boolean): boolean => (KNOWN[id] ?? []).some((k) => k.rev === rev && k.label.test(label));
 
