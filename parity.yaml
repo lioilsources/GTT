@@ -1346,3 +1346,67 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-195
+  name: "Místní vozidla Havana: Salitre 57 Descapotable, Coco Caracol, Almendra 56 Taxi (M13-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-196
+  name: "Místní vozidla Paříž: Moineau 50, Canette 4 (M14-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-197
+  name: "Místní vozidla Londýn: Marchmont Twin 56, Wexcombe Cab (M15-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-198
+  name: "Místní vozidla Berlín: Müggel Doppel 80, Fips 26, Panke 82 Taxi; žluté tramvaje (trams v6) (M16-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-199
+  name: "Místní vozidla Řím: Briciola 60, Ronzio 125, Tevere 90 Taxi; zelené tramvaje (trams v6) (M17-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-200
+  name: "Místní vozidla Teherán: Chenar Savari, Alborz 54, Alborz 54 Taksi (M18-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-201
+  name: "Místní vozidla Jakarta: Tokek Tiga, Nusa 12 Taksi, Melati Angkot (M19-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-202
+  name: "Místní vozidla Buenos Aires: Ombú 71, Ceibo 78 Taxi, Jacarandá 60 Colectivo (M20-S4)"
+  level: P2
+  spec: specs/cars.md@2
+  lead: web
+  flutter: done
+  web: done

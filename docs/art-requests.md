@@ -214,6 +214,37 @@ a spolujezdec v body.png, bez wheel.png), nádrž a jezdcova helma v laku, vesta
 | rio-cars | van_jangada | Jangada Lotação | dodávka (kombi) | 4,5 × 1,75 | 62 × 159 | jangada_coral | rio |
 | rio-cars | spec_mototaxi | Moto Morro | mikro (moto-taxi) | 2 × 0,75 | 27 × 71 | morro_orange | rio |
 
+**Osm měst M13–M20, dávka cities8-cars** (bod 5 plánů `plans/M13_HAVANA.md` … `plans/M20_BUENOS_AIRES.md`):
+22 místních vozidel, siluety fiktivní (R10, žádné znaky, čísla ani nápisy), formát a vrstvy stejné jako
+výše. Místní taxi jsou bez šachovnice, cedule bez nápisu uprostřed střechy. Uzavřené tříkolky (kokotaxi,
+tokek): třída `special` pod 2,8 m, přední kolo je pod karoserií. Patrové autobusy: hladká střecha, okna
+horního patra po obvodu, dveře na straně chodníku. Colectivo: vlastní ornament filete na krémové střeše.
+
+| dávka | id | jméno (fiktivní) | třída | délka × šířka m | plátno px (š × v) | lak | města |
+|---|---|---|---|---|---|---|---|
+| cities8-cars | coupe_salitre | Salitre 57 Descapotable | coupe | 5,2 × 1,95 | 69 × 184 | salitre_pink | havana |
+| cities8-cars | spec_coco | Coco Caracol | special | 2,3 × 1,3 | 46 × 81 | coco_yellow | havana |
+| cities8-cars | taxi_almendra | Almendra 56 Taxi | taxi | 5,3 × 1,95 | 69 × 187 | almendra_turquoise | havana |
+| cities8-cars | micro_moineau | Moineau 50 | micro | 1,8 × 0,7 | 25 × 64 | moineau_blue | paris |
+| cities8-cars | mini_canette | Canette 4 | mini | 3,8 × 1,5 | 53 × 134 | canette_grey | paris |
+| cities8-cars | bus_marchmont | Marchmont Twin 56 | bus | 10,5 × 2,5 | 88 × 370 | marchmont_red | london |
+| cities8-cars | taxi_wexcombe | Wexcombe Cab | taxi | 4,6 × 1,75 | 62 × 162 | wexcombe_black | london |
+| cities8-cars | bus_mueggel | Müggel Doppel 80 | bus | 12 × 2,55 | 90 × 423 | mueggel_yellow | berlin |
+| cities8-cars | mini_fips | Fips 26 | mini | 3,55 × 1,5 | 53 × 125 | fips_blue | berlin |
+| cities8-cars | taxi_panke | Panke 82 Taxi | taxi | 4,8 × 1,8 | 64 × 169 | panke_ivory | berlin |
+| cities8-cars | hatch_briciola | Briciola 60 | hatchback | 3 × 1,35 | 48 × 106 | briciola_sage | rome |
+| cities8-cars | micro_ronzio | Ronzio 125 | micro | 1,8 × 0,72 | 26 × 64 | ronzio_red | rome |
+| cities8-cars | taxi_tevere | Tevere 90 Taxi | taxi | 4,5 × 1,75 | 62 × 159 | tevere_white | rome |
+| cities8-cars | kombi_chenar | Chenar Savari | kombi | 4,5 × 1,68 | 60 × 159 | chenar_orange | tehran |
+| cities8-cars | sedan_alborz | Alborz 54 | sedan | 4,3 × 1,6 | 57 × 152 | alborz_cream | tehran |
+| cities8-cars | taxi_alborz | Alborz 54 Taksi | taxi | 4,3 × 1,6 | 57 × 152 | alborz_yellow | tehran |
+| cities8-cars | spec_tokek | Tokek Tiga | special | 2,65 × 1,3 | 46 × 94 | tokek_orange | jakarta |
+| cities8-cars | taxi_nusa | Nusa 12 Taksi | taxi | 4,4 × 1,7 | 60 × 155 | nusa_blue | jakarta |
+| cities8-cars | van_melati | Melati Angkot | van | 3,9 × 1,6 | 57 × 138 | melati_red | jakarta |
+| cities8-cars | sedan_ombu | Ombú 71 | sedan | 4,75 × 1,8 | 64 × 168 | ombu_tan | buenosaires |
+| cities8-cars | taxi_ceibo | Ceibo 78 Taxi | taxi | 4,5 × 1,7 | 60 × 159 | ceibo_black | buenosaires |
+| cities8-cars | van_jacaranda | Jacarandá 60 Colectivo | van | 7,2 × 2,2 | 78 × 254 | jacaranda_blue | buenosaires |
+
 Lak = klíč barvy v `design/tokens.json` → `color.carPaint` (hra ho dosadí; sprite ho nemaluje).
 
 ### 4. Chodci a hlídka
@@ -350,5 +381,6 @@ Klient: výběr portrétu podle města s návratem na `assets/npc/<id>*.png` pop
 - **Textury Ria (styl G)**, 7. 12. 2026: `assets/cities/rio/{asphalt,sidewalk,roof}.png` 512² bezešvé procedurálně (`tools/art/proc_tex_rio.py`): teplý šedý asfalt, mozaiková dlažba z bílého vápence s tmavými vlnami (vlastní vzor), oranžové koloniální prejzy; `surface/` přes `tools/art/surface_detail.py`.
 - **Textury Hongkongu (styl H)**, 7. 12. 2026: `assets/cities/hongkong/{asphalt,sidewalk,roof}.png` 512² bezešvé procedurálně (`tools/art/proc_tex_hongkong.py`) z palety `color.city.hongkong` (asfalt #3E4449, chodník #D3D7CC, střecha #8FA39C): asfalt se dvěma plochými tóny skvrn a kamínky, čtvercová betonová dlažba 8 × 8, ploché betonové střechy se švy a větracími šachtami s tvrdým stínem; `surface/` přes `tools/art/surface_detail.py`.
 - **Auta, dávka rio-cars**, 7. 12. 2026: mini_tatu (55×143), van_jangada (62×159) a moto-taxi spec_mototaxi (27×71) procedurálně (`tools/art/cars_proc.py`, nové volby `beetle`, `kombi_bus`, `moto`). Bez znaků značek, cedulí a čísel.
+- **Auta, dávka cities8-cars**, 12. 12. 2026: 22 místních vozidel osmi měst procedurálně (`tools/art/cars_proc.py`, nové volby `fins`, `cabrio`, `coco`, `bajaj`, `canvas`, `scooter`, `cabbie`, `decker`, `fips`, `sunroof`, `angkot`, `colectivo`, `roof`, `side`, `plain`). Starší sprity beze změny.
 - **Portréty NPC Ria (rio-npc)**, 7. 12. 2026: `assets/npc/rio/<id>{,_happy,_neutral,_annoyed}.png` 1024² a `<id>_bust.png` 768×1280, 6 postav × 5 souborů = 30, styl a ořez jako gtt-npc-cities, seedy 1501–1506, průhledné pozadí (BiRefNet), 256 barev (`tools/art/post_rio.py`). Opraveno se stejným seedem: bust Mayi (odhalené břicho → zastrčený top) a `ray_happy` (za ramenem cedule taxi s nápisem).
 - **Rio (styl G), 7. 12. 2026:** 25 pohlednic `assets/postcards/rio/<id>.png` 1080×1350 (id z `content/cities/rio/landmarks.yaml`), style board `assets/styleboard/rio/` (2× křižovatka, 1 pohlednice), 8 fotomíst `assets/photos/rio/<id>.png` podle spotů `kind: photo` a 3 suvenýry `assets/souvenirs/<id>.png` 512² (dřevěný model tramvaje ze Santa Teresy, malovaný tukan, láhev s barevným pískem). Generováno na SPARKu (úlohy 1207-285 a 1207-292). Opakované potíže: vlajky na střechách a stožárech, jméno budovy na průčelí (divadlo, knihovna), znak na Paço Imperial, sambódromo jako fotbalové hřiště, logo a číslo na tramvaji, malá auta ve fotomístech. Řešeno opravnou várkou (s1011, „nothing on the roof“) a plochým přebarvením zbytků (řádkové přebarvení stožárů). Socha na Corcovadu je podle X7 jednobarevná silueta bez detailů (pohlednice i fotomísto).

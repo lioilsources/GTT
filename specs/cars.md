@@ -45,6 +45,46 @@ s hotovostí (M1-S11); pravidla na něj jsou připravená už teď.
   krémovou střechu dostane se spritem). Laky stylu H (`fung_red`, `pak_hok_green`). Patrová
   tramvaj není auto, je to vzhled tramvají v Hongkongu (`specs/trams.md` v4, F-142). Pravidla P0
   se nemění.
+- M13 (Havana, `plans/M13_HAVANA.md` bod 5, parita F-195): v Havaně parkuje 12 obecných aut
+  (`tags` obsahuje `havana`) a tři místní: `taxi_almendra` (americký sedan 50. let „Almendra 56 Taxi“
+  s chromem, ploutvemi a světlou střechou, třída `taxi`, bez šachovnice), `coupe_salitre` (kabriolet pro turisty
+  „Salitre 57 Descapotable“, třída `coupe`; bez spritu se kreslí jako kupé s pruhy) a `spec_coco` (kokotaxi
+  „Coco Caracol“, žlutý tříkolý skútr, třída `special` pod 2,8 m, bez spritu jako rikša, nejde tunit).
+  Laky: `salitre_pink`, `coco_yellow`, `almendra_turquoise`. Pravidla P0 se nemění.
+- M14 (Paříž, `plans/M14_PARIZ.md` bod 5, parita F-196): v Paříži parkuje 12 obecných aut
+  (`tags` obsahuje `paris`) a dvě místní: `mini_canette` („kachna“ „Canette 4“, malé auto
+  s plátěnou střechou, třída `mini`) a `micro_moineau` (skútr „Moineau 50“, třída `micro`).
+  Laky: `moineau_blue`, `canette_grey`. Pravidla P0 se nemění.
+- M15 (Londýn, `plans/M15_LONDYN.md` bod 5, parita F-197): v Londýně parkuje 12 obecných aut
+  (`tags` obsahuje `london`) a dvě místní: `taxi_wexcombe` (černý taxík „Wexcombe Cab“, bez
+  šachovnice) a `bus_marchmont` (červený patrový autobus „Marchmont Twin 56“, třída `bus`; jako ostatní autobusy
+  jen kulisa garáže: neparkuje, provoz ho nekreslí, koupit a řídit jde).
+  Laky: `marchmont_red`, `wexcombe_black`. Pravidla P0 se nemění.
+- M16 (Berlín, `plans/M16_BERLIN.md` bod 5, parita F-198): v Berlíně parkuje 12 obecných aut
+  (`tags` obsahuje `berlin`) a tři místní: `taxi_panke` (slonovinové taxi „Panke 82 Taxi“),
+  `mini_fips` (plastový kompakt „Fips 26“, třída `mini`) a `bus_mueggel` (žlutý patrový autobus „Müggel
+  Doppel 80“, třída `bus`, kulisa garáže jako `bus_marchmont`). Tramvaje jsou žluté (`specs/trams.md` v6).
+  Laky: `mueggel_yellow`, `fips_blue`, `panke_ivory`. Pravidla P0 se nemění.
+- M17 (Řím, `plans/M17_RIM.md` bod 5, parita F-199): v Římě parkuje 12 obecných aut
+  (`tags` obsahuje `rome`) a tři místní: `hatch_briciola` (malý hatchback „Briciola 60“),
+  `micro_ronzio` (skútr „Ronzio 125“ se spolujezdcem, třída `micro`, parkuje v ulicích) a `taxi_tevere` (bílé taxi
+  „Tevere 90 Taxi“). Tramvaje jsou zelené (`specs/trams.md` v6).
+  Laky: `briciola_sage`, `ronzio_red`, `tevere_white`. Pravidla P0 se nemění.
+- M18 (Teherán, `plans/M18_TEHERAN.md` bod 5, parita F-200): v Teheránu parkuje 12 obecných aut
+  (`tags` obsahuje `tehran`) a tři místní: `sedan_alborz` (malý hranatý sedan 70. let
+  „Alborz 54“), `taxi_alborz` (totéž auto jako žlutozelené taxi „Alborz 54 Taksi“) a `kombi_chenar` (sdílený
+  taxík „Chenar Savari“, oranžové kombi s bílým pruhem, parkuje v ulicích).
+  Laky: `chenar_orange`, `alborz_cream`, `alborz_yellow`. Pravidla P0 se nemění.
+- M19 (Jakarta, `plans/M19_JAKARTA.md` bod 5, parita F-201): v Jakartě parkuje 12 obecných aut
+  (`tags` obsahuje `jakarta`) a tři místní: `taxi_nusa` (modré taxi „Nusa 12 Taksi“), `spec_tokek`
+  (tříkolka „Tokek Tiga“, třída `special` pod 2,8 m, bez spritu jako rikša, parkuje v ulicích, nejde tunit)
+  a `van_melati` (minibus „Melati Angkot“, třída `van`).
+  Laky: `tokek_orange`, `nusa_blue`, `melati_red`. Pravidla P0 se nemění.
+- M20 (Buenos Aires, `plans/M20_BUENOS_AIRES.md` bod 5, parita F-202): v Buenos Aires parkuje 12 obecných aut
+  (`tags` obsahuje `buenosaires`) a tři místní: `taxi_ceibo` (černožluté taxi „Ceibo 78
+  Taxi“), `van_jacaranda` (malovaný autobus „Jacarandá 60 Colectivo“ s ornamenty filete, 7,2 m, třída `van`, aby
+  parkoval v ulicích jako minibusy) a `sedan_ombu` (rodinný sedan 70. let „Ombú 71“).
+  Laky: `ombu_tan`, `ceibo_black`, `jacaranda_blue`. Pravidla P0 se nemění.
 - `vega_roadster` („Vega Roadster“, supersport) má kontejner vzduchu na skok přes kolonu
   (`hop`, `specs/hop.md`); garáž ho zdarma doplní.
 - M2 (`plans/M2_NYC.md` bod 8): New York má 40 aut (`tags` obsahuje `nyc`), napříč všemi třídami

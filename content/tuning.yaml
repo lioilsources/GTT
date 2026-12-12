@@ -1318,7 +1318,15 @@ cars:
              van_courier, van_wander, van_box, taxi_classic, limo_stretch, limo_grand, micro_scoot, micro_cruiser, spec_grill, spec_trike, spec_rickshaw,
              sedan_sokol, taxi_sokol, sedan_ceylan, taxi_ceylan, van_dolmus, mini_momiji, taxi_kumo, van_kotori, micro_suzume,
              mini_tatu, van_jangada, spec_mototaxi,
-             taxi_hk_red, van_hk_minibus]
+             taxi_hk_red, van_hk_minibus,
+             taxi_almendra, coupe_salitre, spec_coco,
+             mini_canette, micro_moineau,
+             taxi_wexcombe,
+             taxi_panke, mini_fips,
+             hatch_briciola, micro_ronzio, taxi_tevere,
+             sedan_alborz, taxi_alborz, kombi_chenar,
+             taxi_nusa, spec_tokek, van_melati,
+             taxi_ceibo, van_jacaranda, sedan_ombu]
     segment_margin_m: 14.0
     curb_gap_m: 0.5
     min_inner_m: 2.0
@@ -2261,6 +2269,22 @@ engine_audio:
     mini_momiji: {kind: piston, cyl: 3, idle_rpm: 900, max_rpm: 7500, gears: 5, pitch: 1.0, rough: 0.2, tone: 1.3, gain: 0.75}
     taxi_kumo: {kind: piston, cyl: 4, idle_rpm: 700, max_rpm: 5500, gears: 4, pitch: 1.0, rough: 0.1, tone: 0.85, gain: 0.85}
     taxi_hk_red: {kind: piston, cyl: 4, idle_rpm: 700, max_rpm: 5500, gears: 5, pitch: 1.0, rough: 0.1, tone: 0.85, gain: 0.85}
+    taxi_almendra: {kind: piston, cyl: 6, idle_rpm: 600, max_rpm: 4200, gears: 3, pitch: 0.95, rough: 0.45, tone: 0.7, gain: 0.95}
+    coupe_salitre: {kind: piston, cyl: 8, idle_rpm: 600, max_rpm: 4600, gears: 3, pitch: 1.0, rough: 0.35, tone: 0.85, gain: 1.0}
+    spec_coco: {kind: piston, cyl: 1, idle_rpm: 1500, max_rpm: 7500, gears: 4, pitch: 1.0, rough: 0.35, tone: 1.2, gain: 0.7}
+    mini_canette: {kind: piston, cyl: 2, idle_rpm: 800, max_rpm: 5800, gears: 4, pitch: 1.0, rough: 0.5, tone: 1.1, gain: 0.8}
+    micro_moineau: {kind: piston, cyl: 1, idle_rpm: 1700, max_rpm: 8500, gears: 1, pitch: 1.0, rough: 0.3, tone: 1.3, gain: 0.6}
+    taxi_wexcombe: {kind: piston, cyl: 4, idle_rpm: 700, max_rpm: 4200, gears: 4, pitch: 0.95, rough: 0.35, tone: 0.7, gain: 0.9}
+    taxi_panke: {kind: piston, cyl: 5, idle_rpm: 700, max_rpm: 4600, gears: 4, pitch: 0.95, rough: 0.3, tone: 0.75, gain: 0.9}
+    mini_fips: {kind: piston, cyl: 2, idle_rpm: 900, max_rpm: 4800, gears: 4, pitch: 1.2, rough: 0.55, tone: 1.15, gain: 0.8}
+    hatch_briciola: {kind: piston, cyl: 2, idle_rpm: 900, max_rpm: 5200, gears: 4, pitch: 1.0, rough: 0.45, tone: 1.05, gain: 0.8}
+    micro_ronzio: {kind: piston, cyl: 1, idle_rpm: 1500, max_rpm: 7500, gears: 4, pitch: 1.0, rough: 0.4, tone: 1.2, gain: 0.65}
+    sedan_alborz: {kind: piston, cyl: 4, idle_rpm: 750, max_rpm: 5000, gears: 4, pitch: 0.95, rough: 0.35, tone: 0.8, gain: 0.85}
+    taxi_alborz: {kind: piston, cyl: 4, idle_rpm: 750, max_rpm: 5000, gears: 4, pitch: 0.95, rough: 0.35, tone: 0.8, gain: 0.85}
+    spec_tokek: {kind: piston, cyl: 1, idle_rpm: 1200, max_rpm: 5500, gears: 4, pitch: 1.0, rough: 0.5, tone: 1.0, gain: 0.8}
+    van_melati: {kind: piston, cyl: 4, idle_rpm: 850, max_rpm: 5800, gears: 5, pitch: 1.0, rough: 0.25, tone: 0.95, gain: 0.85}
+    van_jacaranda: {kind: piston, cyl: 6, idle_rpm: 550, max_rpm: 2900, gears: 5, pitch: 1.0, rough: 0.35, tone: 0.65, gain: 1.0}
+    sedan_ombu: {kind: piston, cyl: 6, idle_rpm: 650, max_rpm: 4800, gears: 3, pitch: 1.0, rough: 0.25, tone: 0.85, gain: 0.9}
 
 # Game controller (specs/gamepad.md v1, Prompts/08-METROPOLE_GAMEPAD_PLAN.md). Axes and buttons in
 # per mille in the P0 module; defaults to be tuned on the device (gate K1).

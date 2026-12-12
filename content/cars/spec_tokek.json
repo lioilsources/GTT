@@ -1,0 +1,22 @@
+{
+  "id": "spec_tokek",
+  "name": "Tokek Tiga",
+  "class": "special",
+  "length_m": 2.65,
+  "width_m": 1.3,
+  "mass": 390,
+  "power": 4.6,
+  "brake": 8.0,
+  "grip_front": 16.0,
+  "grip_rear": 15.5,
+  "drift_bias": 0.58,
+  "steer_speed": 6.8,
+  "top_speed": 12.5,
+  "drivetrain": "rwd",
+  "seats": 3,
+  "tags": ["jakarta"],
+  "price": 2000,
+  "rarity": "common",
+  "tuning_slots": [],
+  "paint": "tokek_orange"
+}
