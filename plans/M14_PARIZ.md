@@ -38,8 +38,9 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 5. **Místní vozidla** (`content/cars/`): fiktivní „kachna“ (malé auto s plátěnou střechou)
    a skútr, oba bez značky (R10). Do té doby v Paříži parkuje 12 obecných aut (`tags` obsahuje
    `paris`).
-6. **Místní minihry** z katalogu METROPOLE_PLAN 9.4 (č. 77–79), zatím jen jako nápady: Pétanque
-   (flick), 421 (barová kostková hra, dice), Závod číšníků (service, podnos v běhu).
+6. **Místní minihry** z katalogu METROPOLE_PLAN 9.4 (č. 77–79). Rozhodnutí Ol1na 2026-12-12: do 0.5.0
+   jde **Pétanque** (flick, `specs/minigames/petanque.md`, parita F-193, spot Place Dauphine). 421
+   (barová kostková hra, dice) a Závod číšníků (service, podnos v běhu) zůstávají jako nápady.
 7. **Pařížské skity a pas** (`content/npc/skits/*`, `city: paris`), portréty z bodu 4; titulky
    pohlednic francouzsky v obou jazycích (`specs/passport.md`).
 8. **Rádio:** `content/radio/jokes.fr.yaml` (lidové francouzské vtipy, převyprávěné), namluvení
@@ -67,7 +68,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | X5 | Jména podniků | fiktivní (R10); památky, kostely, muzea, mosty a zahrady skutečným jménem; Moulin Rouge jen jako historické místo podle jména, bez loga |
 | X6 | Jména ulic | francouzsky z Overture (`name_langs: [fr]`); titulky pohlednic francouzsky v obou jazycích |
 | X7 | Citlivá místa | žádné vlajky ani politické symboly; Hôtel de Ville a Invalidovna jako historické stavby (náměstí, kupole), ne jako úřady; hrob Neznámého vojína pod Vítězným obloukem se nezmiňuje |
-| X8 | Místní minihry | Pétanque, 421, Závod číšníků (katalog 9.4 č. 77–79) |
+| X8 | Místní minihry | rozhodnuto 2026-12-12: Pétanque (F-193); 421 a Závod číšníků zatím ne (katalog 9.4 č. 77–79) |
 | X9 | Lodě po Seině | bez trajektu: říční kyvadlová loď nevozí auta a mosty jsou blízko sebe (`specs/travel.md` v2 je přesun přes velkou vodu); lodě jako kulisa jen pokud je dá `ferries.pb` |
 | X10 | Hustota a velikost | strop 40 MB, cíl pod 12 MB; při překročení se zúží oblast (nejdřív okraje u Saint-Lazare a République) |
 

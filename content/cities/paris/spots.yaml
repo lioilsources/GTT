@@ -1,5 +1,5 @@
 # Curated Paris spots (same rules as nyc/spots.yaml). Only generic catalog games (no kviz: no Paris
-# bank yet); Paris's own games come with their PRs. Commercial places keep a fictional name (R10);
+# bank yet) and Paris's own petanque. Commercial places keep a fictional name (R10);
 # the point is a real location of that kind. No ferry piers: the Seine river shuttle carries no cars
 # and the bridges are close together (specs/travel.md v2 ferries cross large water with the car).
 spots:
@@ -22,6 +22,8 @@ spots:
   - {id: champs_sprint, kind: plaza, name: Avenue des Champs-Élysées, lat: 48.87050, lon: 2.30600, minigame: sprint}
   - {id: etoile_drift, kind: plaza, name: Place de l'Étoile, lat: 48.87300, lon: 2.29700, minigame: drift}
   - {id: odeon_reversi, kind: cafe, name: Café de l'Odéon Noir, lat: 48.85100, lon: 2.33900, minigame: reversi}
+  # Paris local game (plans/M14_PARIZ.md bod 6): the sandy square on the Île de la Cité where people do play
+  - {id: dauphine_petanque, kind: plaza, name: Place Dauphine, lat: 48.85655, lon: 2.34260, minigame: petanque}
   # Player garage (specs/cars.md)
   - {id: madeleine_garage, kind: garage, name: Garage des Boulevards, lat: 48.87050, lon: 2.32700}
   # Ringing phone booths (specs/booths.md)

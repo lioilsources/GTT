@@ -2223,6 +2223,8 @@ class TuningMinigames {
         dragonboat = TuningMinigamesDragonboat._(r.sub('dragonboat')),
         shogi = TuningMinigamesShogi._(r.sub('shogi')),
         botao = TuningMinigamesBotao._(r.sub('botao')),
+        petanque = TuningMinigamesPetanque._(r.sub('petanque')),
+        snooker = TuningMinigamesSnooker._(r.sub('snooker')),
         mahjong = TuningMinigamesMahjong._(r.sub('mahjong')),
         xiangqi = TuningMinigamesXiangqi._(r.sub('xiangqi')),
         domino = TuningMinigamesDomino._(r.sub('domino')),
@@ -2331,6 +2333,12 @@ class TuningMinigames {
   /// M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12)
   final TuningMinigamesBotao botao;
 
+  /// M14 Paris local game (specs/minigames/petanque.md); shortened lane, enlarged boules
+  final TuningMinigamesPetanque petanque;
+
+  /// M15 London local game (specs/minigames/snooker.md); six-red snooker on a seven-foot club table
+  final TuningMinigamesSnooker snooker;
+
   /// M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md)
   final TuningMinigamesMahjong mahjong;
 
@@ -2394,6 +2402,8 @@ class TuningMinigames {
         'dragonboat': dragonboat.toJson(),
         'shogi': shogi.toJson(),
         'botao': botao.toJson(),
+        'petanque': petanque.toJson(),
+        'snooker': snooker.toJson(),
         'mahjong': mahjong.toJson(),
         'xiangqi': xiangqi.toJson(),
         'domino': domino.toJson(),
@@ -5053,6 +5063,295 @@ class TuningMinigamesBotao {
         'ai_scatter': aiScatter,
         'ai_power_base': aiPowerBase,
         'ai_power_per_m': aiPowerPerM,
+        'star_margins': starMargins,
+        'steps_per_frame': stepsPerFrame,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+/// M14 Paris local game (specs/minigames/petanque.md); shortened lane, enlarged boules
+class TuningMinigamesPetanque {
+  TuningMinigamesPetanque._(_R r)
+      : laneW = r.i('lane_w'),
+        laneH = r.i('lane_h'),
+        circleY = r.i('circle_y'),
+        bouleR = r.i('boule_r'),
+        jackR = r.i('jack_r'),
+        bouleM = r.i('boule_m'),
+        jackM = r.i('jack_m'),
+        jackDx = r.i('jack_dx'),
+        jackY0 = r.i('jack_y0'),
+        jackY1 = r.i('jack_y1'),
+        boules = r.i('boules'),
+        target = r.i('target'),
+        maxEnds = r.i('max_ends'),
+        eBody = r.i('e_body'),
+        decBoule = r.i('dec_boule'),
+        decJack = r.i('dec_jack'),
+        lobSpeed = r.i('lob_speed'),
+        maxSteps = r.i('max_steps'),
+        scatterRoll = r.il('scatter_roll'),
+        scatterLob = r.il('scatter_lob'),
+        aiScatterRoll = r.il('ai_scatter_roll'),
+        aiScatterLob = r.il('ai_scatter_lob'),
+        aiRolls = r.il('ai_rolls'),
+        aiLobs = r.il('ai_lobs'),
+        aiLobCost = r.i('ai_lob_cost'),
+        starMargins = r.il('star_margins'),
+        aimGain = r.d('aim_gain'),
+        lobFrames = r.i('lob_frames'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        endShowS = r.d('end_show_s'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// u = 0.001 mm (finer than the other flick games: truer straight rolls)
+  int laneW;
+
+  int laneH;
+
+  /// centre of the throwing circle (x = lane_w / 2)
+  int circleY;
+
+  int bouleR;
+
+  int jackR;
+
+  int bouleM;
+
+  int jackM;
+
+  /// the jack lies within +-jack_dx of the centre line ...
+  int jackDx;
+
+  /// ... and between jack_y0 and jack_y1
+  int jackY0;
+
+  int jackY1;
+
+  /// per side and end
+  int boules;
+
+  int target;
+
+  int maxEnds;
+
+  /// per mille
+  int eBody;
+
+  /// u per step and step, 240 steps/s
+  int decBoule;
+
+  int decJack;
+
+  /// forward speed left after a lob lands
+  int lobSpeed;
+
+  int maxSteps;
+
+  /// player, by difficulty 1-5
+  List<int> scatterRoll;
+
+  List<int> scatterLob;
+
+  List<int> aiScatterRoll;
+
+  List<int> aiScatterLob;
+
+  /// aim points tried
+  List<int> aiRolls;
+
+  List<int> aiLobs;
+
+  /// a lob must be worth this much more than a roll
+  int aiLobCost;
+
+  /// winning margin for 3 and 2 stars
+  List<int> starMargins;
+
+  /// UI only: lane px per finger px
+  double aimGain;
+
+  /// UI only: flight time
+  int lobFrames;
+
+  /// UI only
+  int stepsPerFrame;
+
+  /// UI only: the measured end stays on screen
+  double endShowS;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'lane_w': laneW,
+        'lane_h': laneH,
+        'circle_y': circleY,
+        'boule_r': bouleR,
+        'jack_r': jackR,
+        'boule_m': bouleM,
+        'jack_m': jackM,
+        'jack_dx': jackDx,
+        'jack_y0': jackY0,
+        'jack_y1': jackY1,
+        'boules': boules,
+        'target': target,
+        'max_ends': maxEnds,
+        'e_body': eBody,
+        'dec_boule': decBoule,
+        'dec_jack': decJack,
+        'lob_speed': lobSpeed,
+        'max_steps': maxSteps,
+        'scatter_roll': scatterRoll,
+        'scatter_lob': scatterLob,
+        'ai_scatter_roll': aiScatterRoll,
+        'ai_scatter_lob': aiScatterLob,
+        'ai_rolls': aiRolls,
+        'ai_lobs': aiLobs,
+        'ai_lob_cost': aiLobCost,
+        'star_margins': starMargins,
+        'aim_gain': aimGain,
+        'lob_frames': lobFrames,
+        'steps_per_frame': stepsPerFrame,
+        'end_show_s': endShowS,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+/// M15 London local game (specs/minigames/snooker.md); six-red snooker on a seven-foot club table
+class TuningMinigamesSnooker {
+  TuningMinigamesSnooker._(_R r)
+      : tableW = r.i('table_w'),
+        tableH = r.i('table_h'),
+        ballR = r.i('ball_r'),
+        pockets = r.il('pockets'),
+        reds = r.i('reds'),
+        rackY = r.i('rack_y'),
+        rackDx = r.i('rack_dx'),
+        rackDy = r.i('rack_dy'),
+        baulkY = r.i('baulk_y'),
+        dR = r.i('d_r'),
+        spots = r.il('spots'),
+        maxSpeed = r.i('max_speed'),
+        dec = r.i('dec'),
+        eBall = r.i('e_ball'),
+        eCushion = r.i('e_cushion'),
+        maxSteps = r.i('max_steps'),
+        maxShots = r.i('max_shots'),
+        foulMin = r.i('foul_min'),
+        aiCandidates = r.il('ai_candidates'),
+        aiContacts = r.il('ai_contacts'),
+        aiScatter = r.il('ai_scatter'),
+        aiPowerBase = r.i('ai_power_base'),
+        aiPowerPerM = r.i('ai_power_per_m'),
+        aiSafePower = r.i('ai_safe_power'),
+        aiCaution = r.il('ai_caution'),
+        starMargins = r.il('star_margins'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// u = 0.001 mm, portrait table, baulk at the bottom
+  int tableW;
+
+  int tableH;
+
+  int ballR;
+
+  /// (x, y, capture radius)
+  List<int> pockets;
+
+  int reds;
+
+  /// the apex red, just above the pink
+  int rackY;
+
+  int rackDx;
+
+  int rackDy;
+
+  int baulkY;
+
+  int dR;
+
+  /// yellow, green, brown, blue, pink, black
+  List<int> spots;
+
+  /// u per step at power 100, 240 steps/s
+  int maxSpeed;
+
+  int dec;
+
+  /// per mille
+  int eBall;
+
+  int eCushion;
+
+  int maxSteps;
+
+  /// both sides together
+  int maxShots;
+
+  int foulMin;
+
+  List<int> aiCandidates;
+
+  List<int> aiContacts;
+
+  List<int> aiScatter;
+
+  int aiPowerBase;
+
+  int aiPowerPerM;
+
+  int aiSafePower;
+
+  List<int> aiCaution;
+
+  /// winning margin for 3 and 2 stars
+  List<int> starMargins;
+
+  /// UI only
+  int stepsPerFrame;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'table_w': tableW,
+        'table_h': tableH,
+        'ball_r': ballR,
+        'pockets': pockets,
+        'reds': reds,
+        'rack_y': rackY,
+        'rack_dx': rackDx,
+        'rack_dy': rackDy,
+        'baulk_y': baulkY,
+        'd_r': dR,
+        'spots': spots,
+        'max_speed': maxSpeed,
+        'dec': dec,
+        'e_ball': eBall,
+        'e_cushion': eCushion,
+        'max_steps': maxSteps,
+        'max_shots': maxShots,
+        'foul_min': foulMin,
+        'ai_candidates': aiCandidates,
+        'ai_contacts': aiContacts,
+        'ai_scatter': aiScatter,
+        'ai_power_base': aiPowerBase,
+        'ai_power_per_m': aiPowerPerM,
+        'ai_safe_power': aiSafePower,
+        'ai_caution': aiCaution,
         'star_margins': starMargins,
         'steps_per_frame': stepsPerFrame,
         'time_cap_s': timeCapS,

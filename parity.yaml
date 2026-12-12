@@ -1328,3 +1328,21 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-193
+  name: "Pétanque (Paris local, engine flick, 1 na 1 do 7 bodů, koulení a vyražení)"
+  level: P0
+  spec: specs/minigames/petanque.md@1
+  vectors: vectors/petanque.json
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-194
+  name: "Snooker (London local, engine flick, šest červených, vracení barev, fauly 4–7)"
+  level: P0
+  spec: specs/minigames/snooker.md@1
+  vectors: vectors/snooker.json
+  lead: web
+  flutter: todo
+  web: todo

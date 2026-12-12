@@ -920,6 +920,71 @@ minigames:
     steps_per_frame: 4          # UI only
     time_cap_s: 360             # UI only
     ai_think_s: 0.8             # UI only
+  # M14 Paris local game (specs/minigames/petanque.md); shortened lane, enlarged boules
+  petanque:
+    lane_w: 2400000             # u = 0.001 mm (finer than the other flick games: truer straight rolls)
+    lane_h: 4200000
+    circle_y: 260000            # centre of the throwing circle (x = lane_w / 2)
+    boule_r: 65000
+    jack_r: 28000
+    boule_m: 12
+    jack_m: 1
+    jack_dx: 650000             # the jack lies within +-jack_dx of the centre line ...
+    jack_y0: 2500000            # ... and between jack_y0 and jack_y1
+    jack_y1: 3500000
+    boules: 3                   # per side and end
+    target: 7
+    max_ends: 15
+    e_body: 700                 # per mille
+    dec_boule: 40               # u per step and step, 240 steps/s
+    dec_jack: 90
+    lob_speed: 7000             # forward speed left after a lob lands
+    max_steps: 1200
+    scatter_roll: [60000, 80000, 100000, 120000, 140000]   # player, by difficulty 1-5
+    scatter_lob: [60000, 80000, 100000, 120000, 140000]
+    ai_scatter_roll: [330000, 260000, 200000, 155000, 115000]
+    ai_scatter_lob: [260000, 200000, 150000, 120000, 90000]
+    ai_rolls: [1, 2, 4, 7, 9]   # aim points tried
+    ai_lobs: [0, 0, 1, 2, 3]
+    ai_lob_cost: 8000           # a lob must be worth this much more than a roll
+    star_margins: [5, 3]        # winning margin for 3 and 2 stars
+    aim_gain: 2.2               # UI only: lane px per finger px
+    lob_frames: 42              # UI only: flight time
+    steps_per_frame: 4          # UI only
+    end_show_s: 2.2             # UI only: the measured end stays on screen
+    time_cap_s: 540             # UI only
+    ai_think_s: 0.8             # UI only
+  # M15 London local game (specs/minigames/snooker.md); six-red snooker on a seven-foot club table
+  snooker:
+    table_w: 1070000            # u = 0.001 mm, portrait table, baulk at the bottom
+    table_h: 2140000
+    ball_r: 26250
+    pockets: [0, 0, 50000, 1070000, 0, 50000, 0, 1070000, 42000, 1070000, 1070000, 42000, 0, 2140000, 50000, 1070000, 2140000, 50000]  # (x, y, capture radius)
+    reds: 6
+    rack_y: 1666000             # the apex red, just above the pink
+    rack_dx: 53500
+    rack_dy: 46500
+    baulk_y: 442000
+    d_r: 175000
+    spots: [710000, 442000, 360000, 442000, 535000, 442000, 535000, 1070000, 535000, 1605000, 535000, 1945000]  # yellow, green, brown, blue, pink, black
+    max_speed: 25000            # u per step at power 100, 240 steps/s
+    dec: 40
+    e_ball: 950                 # per mille
+    e_cushion: 780
+    max_steps: 4800
+    max_shots: 120              # both sides together
+    foul_min: 4
+    ai_candidates: [4, 8, 12, 18, 24]
+    ai_contacts: [1, 2, 2, 3, 3]
+    ai_scatter: [3200, 2200, 1400, 850, 420]
+    ai_power_base: 22
+    ai_power_per_m: 22
+    ai_safe_power: 30
+    ai_caution: [900, 800, 700, 600, 500]
+    star_margins: [25, 12]      # winning margin for 3 and 2 stars
+    steps_per_frame: 4          # UI only
+    time_cap_s: 600             # UI only
+    ai_think_s: 0.8             # UI only
   # M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md)
   mahjong:
     ai_error_pct: [40, 25, 12, 5, 0]  # chance of a random legal action by difficulty 1-5
