@@ -479,6 +479,30 @@
       }
     }
   },
+  "travelBuy": "Buy for {price} · {mb} MB",
+  "@travelBuy": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "travelBuying": "Waiting for the store…",
+  "travelPending": "The purchase is waiting for approval.",
+  "travelBuyFailed": "Purchase failed. Tap to try again.",
+  "travelNoStore": "The store is not responding. Tap to try again.",
+  "travelRestore": "Restore purchases",
+  "travelRestored": "Cities you own: {n}",
+  "@travelRestored": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "travelDownloading": "Downloading… {pct} %",
   "@travelDownloading": {
     "placeholders": {

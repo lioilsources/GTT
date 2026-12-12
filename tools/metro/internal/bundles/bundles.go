@@ -32,6 +32,9 @@ type Config struct {
 	BundleCities []string `yaml:"bundle_cities"`
 	FreeCities   []string `yaml:"free_cities"`
 	BundleURL    string   `yaml:"bundle_url"`
+	// ProductPrefix + city id is the store product; SellCities turns the purchases on.
+	ProductPrefix string `yaml:"city_product_prefix"`
+	SellCities    bool   `yaml:"sell_cities"`
 }
 
 // Entry is one city in city_bundles.lock and in the app's content/city_bundles.json.
@@ -51,8 +54,11 @@ type Lock struct {
 
 // Index is what the app reads: the cities inside the app and where the others are.
 type Index struct {
-	Free   []string         `json:"free"`
-	Cities map[string]Entry `json:"cities"`
+	Free []string `json:"free"`
+	// Sell: the other cities are bought in the store, as product ProductPrefix + city id.
+	Sell          bool             `json:"sell"`
+	ProductPrefix string           `json:"productPrefix"`
+	Cities        map[string]Entry `json:"cities"`
 }
 
 const lockHeader = "# Written by `metro bundles publish`; `metro sync` gives it to the app. Do not edit by hand.\n"
@@ -118,7 +124,10 @@ func AppIndex(root string) (Index, error) {
 	if err != nil {
 		return Index{}, err
 	}
-	idx := Index{Free: c.FreeCities, Cities: map[string]Entry{}}
+	if c.SellCities && c.ProductPrefix == "" {
+		return Index{}, fmt.Errorf("metro.yaml: sell_cities needs city_product_prefix")
+	}
+	idx := Index{Free: c.FreeCities, Sell: c.SellCities, ProductPrefix: c.ProductPrefix, Cities: map[string]Entry{}}
 	for _, city := range c.Paid() {
 		if e, ok := l.Cities[city]; ok {
 			e.URL = strings.TrimSuffix(c.BundleURL, "/") + "/" + e.Tag + "/" + e.Asset
