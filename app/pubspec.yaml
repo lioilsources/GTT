@@ -108,6 +108,10 @@ dependencies:
     path: ../packages/mg_mahjong
   mg_xiangqi:
     path: ../packages/mg_xiangqi
+  mg_petanque:
+    path: ../packages/mg_petanque
+  mg_snooker:
+    path: ../packages/mg_snooker
   mg_kulecnik:
     path: ../packages/mg_kulecnik
   mg_bowling:

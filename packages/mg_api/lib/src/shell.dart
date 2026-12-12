@@ -324,7 +324,10 @@ class _MinigameShellState extends State<MinigameShell> with WidgetsBindingObserv
         color: const Color(Tokens.colorUiSheet),
         borderRadius: BorderRadius.circular(Tokens.radiusButton),
       ),
-      child: Column(mainAxisSize: MainAxisSize.min, children: children),
+      // Scrolls when a low landscape window or large text leaves too little height.
+      child: SingleChildScrollView(
+        child: Column(mainAxisSize: MainAxisSize.min, children: children),
+      ),
     );
   }
 }

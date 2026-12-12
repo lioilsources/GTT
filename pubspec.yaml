@@ -52,6 +52,8 @@ workspace:
   - packages/mg_botao
   - packages/mg_mahjong
   - packages/mg_xiangqi
+  - packages/mg_petanque
+  - packages/mg_snooker
   - packages/mg_physics
   - packages/mg_kulecnik
   - packages/mg_bowling
