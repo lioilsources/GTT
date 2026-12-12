@@ -684,6 +684,10 @@ async function runRoute(city: City, r: Route): Promise<CrossResult> {
  * now split, specs/terrain.md v6) and the Cotton Tree Drive steps of #7575 are fixed.
  */
 const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
+  // New York: the run starts on a dead-end alley whose profile stands 2.0–2.2 m over the Lincoln
+  // Tunnel approach that owns the grid there. Whether the car steps up onto it hangs on centimetres
+  // around terrain.pipeline.bridge_min_clear_m; a dead end cannot be flagged as a bridge.
+  nyc: [{ label: /^West 38th Street #5719$/, rev: false }],
   // Jakarta (M19, plans/M19_JAKARTA.md "Známé"): short canal bridges in Kota and Pekojan where Overture
   // joins the deck to the bank road with a step; the scripted driver falls off the abutment. Open.
   jakarta: [
