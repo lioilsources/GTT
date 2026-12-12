@@ -2,33 +2,6 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Cars whose sprites land in the shared layer next (batch cities8-cars, F-195 to F-202). The branch
-/// that adds their pubspec lines empties this set again.
-const _awaitedCars = {
-  'bus_marchmont',
-  'bus_mueggel',
-  'coupe_salitre',
-  'hatch_briciola',
-  'kombi_chenar',
-  'micro_moineau',
-  'micro_ronzio',
-  'mini_canette',
-  'mini_fips',
-  'sedan_alborz',
-  'sedan_ombu',
-  'spec_coco',
-  'spec_tokek',
-  'taxi_alborz',
-  'taxi_almendra',
-  'taxi_ceibo',
-  'taxi_nusa',
-  'taxi_panke',
-  'taxi_tevere',
-  'taxi_wexcombe',
-  'van_jacaranda',
-  'van_melati',
-};
-
 /// Flutter asset folders are not recursive: every art folder the client reads (specs/art.md:
 /// cars, postcards, souvenirs, npc, ui, garage) has to be listed in pubspec.yaml, or the app shows
 /// the placeholder although the art exists. A city's own folders (`npc/<city>`, `postcards/<city>`,
@@ -45,7 +18,6 @@ void main() {
       final parts = rel.split('/');
       if (parts.length < 2) return false;
       if (parts[0] == 'cars') {
-        if (_awaitedCars.contains(parts[1])) return true;
         final f = File('../content/cars/${parts[1]}.json');
         if (!f.existsSync()) return false;
         final tags = RegExp(r'"tags":\s*\[([^\]]*)\]').firstMatch(f.readAsStringSync())?.group(1) ?? '';
