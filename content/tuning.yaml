@@ -91,7 +91,9 @@ camera:
   heading_follow_rate: 5.5      # 1/s, exponential smoothing of the map rotation
   zoom_follow_rate: 1.8         # 1/s
   topdown: {height_m: 250.0}    # specs/terrain.md: camera height above the smoothed ground (projection H)
-  chase: {distance_m: 55.0, height_m: 40.0, look_ahead_m: 25.0, fov_deg: 40.0}   # oblique view, web only (T2)
+  chase: {distance_m: 55.0, height_m: 40.0, look_ahead_m: 25.0, fov_deg: 40.0,   # oblique view in portrait (T2)
+          # specs/camera.md v5: in landscape (w > h) lower, closer and aimed far ahead, so the horizon is in the picture
+          distance_landscape_m: 42.0, height_landscape_m: 18.0, look_ahead_landscape_m: 60.0, fov_landscape_deg: 45.0}
   high: {view_scale: 2.6}        # specs/camera.md: the top-down view, this many times wider (both clients)
   # specs/camera.md v3: first person from the driver's seat: eye over the ride surface and ahead of the
   # car's centre, level; the horizon at this fraction of the screen height from the top (off-axis);
