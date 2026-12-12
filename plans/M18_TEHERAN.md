@@ -82,7 +82,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 2 klienti | #632 #633 #634 | čeká na Ol1na (parita done ve W i F) |
 | 3 styl N | – | paleta připravená (fragment), čeká na bod 2 |
 | 4 grafika | – | čeká |
-| 5 auta | – | čeká |
+| 5 auta | #682, #692, #693 | čeká na Ol1na (Alborz 54, Alborz 54 Taksi a Chenar Savari; parita F-200 done) |
 | 6 minihry | #685, #687, #688 | takhte nard v obou klientech (F-204), čeká na zahrání |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |

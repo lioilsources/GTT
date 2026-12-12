@@ -79,7 +79,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 2 klienti | #626 #627 #628 #629 | čeká na Ol1na (parita done ve W i F) |
 | 3 styl M | – | paleta připravená (fragment), čeká na bod 2 |
 | 4 grafika | – | čeká |
-| 5 auta | – | čeká |
+| 5 auta | #682, #690, #691, #692, #693 | čeká na Ol1na (Briciola 60, Ronzio 125 a Tevere 90 Taxi; parita F-199 done) |
 | 6 minihry | #685, #687, #688 | scopa v obou klientech (F-203), čeká na zahrání |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
