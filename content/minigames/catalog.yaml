@@ -62,3 +62,7 @@ minigames:
   # M10 Rio local games (plans/M10_RIO.md bod 6)
   - {id: futevolei, engine: sport, target_min: 6, cities: [rio], casino_like: false}
   - {id: pipa, engine: arcade, target_min: 3, cities: [rio], casino_like: false}
+  # M13 Havana, M16 Berlin, M20 Buenos Aires local games (plans/M13_HAVANA.md, M16_BERLIN.md, M20_BUENOS_AIRES.md bod 6)
+  - {id: domino, engine: tiles, target_min: 6, cities: [havana], casino_like: false}
+  - {id: skat, engine: cards, target_min: 7, cities: [berlin], casino_like: false}
+  - {id: truco, engine: cards, target_min: 5, cities: [buenosaires], casino_like: false}

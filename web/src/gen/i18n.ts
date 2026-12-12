@@ -1360,6 +1360,83 @@ export type MessageKey =
   | "xiangqiRules3"
   | "xiangqiCheck"
   | "xiangqiMaterial"
+  | "mgSeatYou"
+  | "mgSeatLeft"
+  | "mgSeatRight"
+  | "mgDealOf"
+  | "mgDealTo"
+  | "mgNextDeal"
+  | "mgShowResult"
+  | "mg_domino"
+  | "dominoRules1"
+  | "dominoRules2"
+  | "dominoRules3"
+  | "dominoPartner"
+  | "dominoUs"
+  | "dominoThem"
+  | "dominoPass"
+  | "dominoEndLeft"
+  | "dominoEndRight"
+  | "dominoLead"
+  | "dominoPlay"
+  | "dominoPick"
+  | "dominoNoMove"
+  | "dominoOut"
+  | "dominoBlocked"
+  | "dominoTie"
+  | "dominoGain"
+  | "mg_skat"
+  | "skatRules1"
+  | "skatRules2"
+  | "skatRules3"
+  | "skatBidAsk"
+  | "skatBidPass"
+  | "skatBidSuit"
+  | "skatGrand"
+  | "skatBidWait"
+  | "skatPickTrump"
+  | "skatForced"
+  | "skatDiscard"
+  | "skatDiscardBtn"
+  | "skatTrump"
+  | "skatJacks"
+  | "skatSoloTag"
+  | "skatSoloNow"
+  | "skatHint"
+  | "skatScore"
+  | "skatMine"
+  | "skatDefence"
+  | "skatWon"
+  | "skatLost"
+  | "skatCards"
+  | "skatSchneider"
+  | "mg_truco"
+  | "trucoRules1"
+  | "trucoRules2"
+  | "trucoRules3"
+  | "trucoRival"
+  | "trucoCall2"
+  | "trucoCall3"
+  | "trucoCall4"
+  | "trucoEnvido"
+  | "trucoReal"
+  | "trucoFalta"
+  | "trucoYes"
+  | "trucoNo"
+  | "trucoAccept"
+  | "trucoDecline"
+  | "trucoAsk"
+  | "trucoStake"
+  | "trucoMano"
+  | "trucoCount"
+  | "trucoStrength"
+  | "trucoEnvidoShown"
+  | "trucoEnvidoRefused"
+  | "trucoGain"
+  | "trucoHandTricks"
+  | "trucoHandRefused"
+  | "trucoHandEnvido"
+  | "trucoTie"
   | "lm_corcovado_summit_title"
   | "lm_corcovado_summit_text"
   | "lm_sugarloaf_title"
@@ -3237,6 +3314,83 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     xiangqiRules3: "Dej černému generálovi mat. Generálové na sebe nesmí vidět ve volném sloupci. Kdo nemá tah, prohrál.",
     xiangqiCheck: "Šach!",
     xiangqiMaterial: "Materiál {player} : {ai}",
+    mgSeatYou: "Ty",
+    mgSeatLeft: "Vlevo",
+    mgSeatRight: "Vpravo",
+    mgDealOf: "Rozdání {n} z {total}",
+    mgDealTo: "Rozdání {n} · hraje se do {total}",
+    mgNextDeal: "Další rozdání",
+    mgShowResult: "Ukázat výsledek",
+    mg_domino: "Domino",
+    dominoRules1: "Kubánské domino ve dvojicích: ty a spoluhráč naproti proti druhým dvěma. Každý má deset kamenů do devítky, patnáct zůstane stranou.",
+    dominoRules2: "Přikládej stejné číslo na jeden z konců řady. Nic se nedobírá: když nic nepasuje, stojíš, a ostatní vědí, co ti chybí.",
+    dominoRules3: "Kdo položí poslední kámen, vyhrál rozdání pro svou dvojici. Když už nikdo nemůže, vyhrává nejlehčí ruka. Vítězové berou body z kamenů, které zbyly druhé dvojici. Hraje se do 100.",
+    dominoPartner: "Spoluhráč",
+    dominoUs: "Vaše dvojice",
+    dominoThem: "Soupeři",
+    dominoPass: "Stojím",
+    dominoEndLeft: "◀ Levý konec: {n}",
+    dominoEndRight: "Pravý konec: {n} ▶",
+    dominoLead: "Začínáš: polož libovolný kámen",
+    dominoPlay: "Ťukni na kámen, který pasuje",
+    dominoPick: "Na který konec?",
+    dominoNoMove: "Nic nepasuje",
+    dominoOut: "Domino! {name}",
+    dominoBlocked: "Zavřená hra",
+    dominoTie: "Shoda: nikdo neboduje",
+    dominoGain: "{team} +{n}",
+    mg_skat: "Skat",
+    skatRules1: "Tři hráči, 32 karet, každý deset. Jeden hraje sám proti dvěma a potřebuje 61 ze 120 bodů v kartách: eso 11, desítka 10, král 4, dáma 3, kluk 2.",
+    skatRules2: "Dražíš jen jednou: pas, barva, nebo grand, který ji přebije. Nejvyšší nabídka hraje sama, vezme dvě skryté karty, určí trumfy a dvě karty odloží.",
+    skatRules3: "Čtyři kluci jsou vždy nejvyšší trumfy: ♣ ♠ ♥ ♦. Pak eso, desítka, král, dáma, 9, 8, 7. Barva se přiznává, kluci patří k trumfům. Prohrané sólo stojí dvojnásobek.",
+    skatBidAsk: "Budeš hrát sám proti dvěma?",
+    skatBidPass: "Pas",
+    skatBidSuit: "Barva",
+    skatGrand: "Grand",
+    skatBidWait: "Draží ostatní",
+    skatPickTrump: "Hraješ sám: vyber trumfy",
+    skatForced: "Všichni pas, povinná hra: {name}",
+    skatDiscard: "Odlož dvě karty ({n} ze 2)",
+    skatDiscardBtn: "Odložit",
+    skatTrump: "Trumfy: {suit}",
+    skatJacks: "kluci",
+    skatSoloTag: "sólo",
+    skatSoloNow: "Sólo: {name}",
+    skatHint: "Rada: {bid}",
+    skatScore: "{n} b.",
+    skatMine: "Tvé body v kartách: {n} z 61",
+    skatDefence: "Body dvojice v kartách: {n} z 60",
+    skatWon: "Sólo vyhráno: {name}",
+    skatLost: "Sólo prohráno: {name}",
+    skatCards: "Body v kartách {solo} : {rest}",
+    skatSchneider: "Schneider: dvojnásobek",
+    mg_truco: "Truco",
+    trucoRules1: "Každý má tři karty, hraje se na dva vítězné zdvihy ze tří. Nejsilnější: 1 mečů, 1 holí, 7 mečů, 7 mincí, pak 3, 2, 1, 12, 11, 10, 7, 6, 5, 4. Sílu vidíš u každé karty.",
+    trucoRules2: "Truco zvedá hru na 2 body, retruco na 3, vale cuatro na 4. Quiero znamená přijmout; když odmítneš, soupeř bere, co bylo ve hře předtím.",
+    trucoRules3: "Před první kartou můžeš vsadit na envido: dvě karty jedné barvy dají 20 plus jejich čísla (10 až 12 jsou za nulu). Sázku bere vyšší součet. Hraje se do 15.",
+    trucoRival: "Soupeř",
+    trucoCall2: "Truco",
+    trucoCall3: "Retruco",
+    trucoCall4: "Vale cuatro",
+    trucoEnvido: "Envido",
+    trucoReal: "Real envido",
+    trucoFalta: "Falta envido",
+    trucoYes: "Quiero",
+    trucoNo: "No quiero",
+    trucoAccept: "Quiero (přijmout)",
+    trucoDecline: "No quiero (odmítnout)",
+    trucoAsk: "{call}! Přijmout: hraje se o {n}. Odmítnout: soupeř bere {m}.",
+    trucoStake: "Ve hře: {n}",
+    trucoMano: "Vynáší, bere remízy",
+    trucoCount: "Tvé envido: {n}",
+    trucoStrength: "Síla {n}",
+    trucoEnvidoShown: "Envido {you} : {rival}",
+    trucoEnvidoRefused: "Envido odmítnuto",
+    trucoGain: "{name} +{n}",
+    trucoHandTricks: "Rozhodly zdvihy",
+    trucoHandRefused: "Sázka odmítnuta",
+    trucoHandEnvido: "Rozhodlo envido",
+    trucoTie: "Remíza",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "Žulový štít 710 metrů nad městem, na jehož vrcholu stojí socha s rozpřaženými pažemi. Z terasy na konci lesní silnice vidíš záliv, lagunu i všechny pláže najednou.",
     lm_sugarloaf_title: "Sugarloaf Mountain",
@@ -5112,6 +5266,83 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     xiangqiRules3: "Checkmate the black general. The two generals may never face each other on an open file. A side with no legal move loses.",
     xiangqiCheck: "Check!",
     xiangqiMaterial: "Material {player} : {ai}",
+    mgSeatYou: "You",
+    mgSeatLeft: "Left",
+    mgSeatRight: "Right",
+    mgDealOf: "Deal {n} of {total}",
+    mgDealTo: "Deal {n} · first to {total}",
+    mgNextDeal: "Next deal",
+    mgShowResult: "Show the result",
+    mg_domino: "Dominoes",
+    dominoRules1: "Cuban dominoes in pairs: you and the partner across against the other two. Everyone gets ten tiles up to double nine, fifteen stay face down.",
+    dominoRules2: "Match a number at either end of the line. There is no drawing: if nothing fits, you pass, and everybody learns what you lack.",
+    dominoRules3: "Whoever plays the last tile wins the deal for the pair. When nobody can move, the lightest hand wins. The winners score the dots left in the other pair's hands; first to 100.",
+    dominoPartner: "Partner",
+    dominoUs: "Your pair",
+    dominoThem: "Other pair",
+    dominoPass: "Pass",
+    dominoEndLeft: "◀ Left end: {n}",
+    dominoEndRight: "Right end: {n} ▶",
+    dominoLead: "You start: play any tile",
+    dominoPlay: "Tap a tile that fits",
+    dominoPick: "Which end?",
+    dominoNoMove: "Nothing fits",
+    dominoOut: "Domino! {name}",
+    dominoBlocked: "Blocked game",
+    dominoTie: "Tie: nobody scores",
+    dominoGain: "{team} +{n}",
+    mg_skat: "Skat",
+    skatRules1: "Three players, 32 cards, ten each. One plays alone against the other two and needs 61 of the 120 card points: ace 11, ten 10, king 4, queen 3, jack 2.",
+    skatRules2: "Bid once: pass, a suit game, or a grand, which beats it. The highest bid plays alone, takes the two hidden cards, names trump and puts two cards away.",
+    skatRules3: "The four jacks are always the highest trumps: ♣ ♠ ♥ ♦. Then ace, ten, king, queen, 9, 8, 7. Follow suit; jacks count as trumps. A lost solo costs double.",
+    skatBidAsk: "Play alone against the two?",
+    skatBidPass: "Pass",
+    skatBidSuit: "Suit game",
+    skatGrand: "Grand",
+    skatBidWait: "The others are bidding",
+    skatPickTrump: "You play alone: choose trump",
+    skatForced: "Everybody passed, forced game: {name}",
+    skatDiscard: "Put two cards away ({n} of 2)",
+    skatDiscardBtn: "Put away",
+    skatTrump: "Trump: {suit}",
+    skatJacks: "jacks",
+    skatSoloTag: "solo",
+    skatSoloNow: "Solo: {name}",
+    skatHint: "Hint: {bid}",
+    skatScore: "{n} pts",
+    skatMine: "Your card points: {n} of 61",
+    skatDefence: "Card points of the two: {n} of 60",
+    skatWon: "Solo won: {name}",
+    skatLost: "Solo lost: {name}",
+    skatCards: "Card points {solo} : {rest}",
+    skatSchneider: "Schneider: doubled",
+    mg_truco: "Truco",
+    trucoRules1: "Three cards each, best of three tricks. Strongest: 1 of swords, 1 of clubs, 7 of swords, 7 of coins, then 3, 2, 1, 12, 11, 10, 7, 6, 5, 4. Each card shows its strength.",
+    trucoRules2: "Truco raises the hand to 2 points, retruco to 3, vale cuatro to 4. Say quiero to accept; refuse, and the rival takes what was at stake before.",
+    trucoRules3: "Before your first card you may bet on envido: two cards of one suit count 20 plus their numbers (10 to 12 count zero). The higher count wins the bet. First to 15.",
+    trucoRival: "Opponent",
+    trucoCall2: "Truco",
+    trucoCall3: "Retruco",
+    trucoCall4: "Vale cuatro",
+    trucoEnvido: "Envido",
+    trucoReal: "Real envido",
+    trucoFalta: "Falta envido",
+    trucoYes: "Quiero",
+    trucoNo: "No quiero",
+    trucoAccept: "Quiero (accept)",
+    trucoDecline: "No quiero (refuse)",
+    trucoAsk: "{call}! Accept: play for {n}. Refuse: lose {m}.",
+    trucoStake: "Hand worth {n}",
+    trucoMano: "Leads, wins ties",
+    trucoCount: "Your envido: {n}",
+    trucoStrength: "Strength {n}",
+    trucoEnvidoShown: "Envido {you} : {rival}",
+    trucoEnvidoRefused: "Envido refused",
+    trucoGain: "{name} +{n}",
+    trucoHandTricks: "Tricks decided",
+    trucoHandRefused: "Bet refused",
+    trucoHandEnvido: "Envido decided",
+    trucoTie: "Tie",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "A granite peak 710 metres above the city, crowned by a statue with open arms. From the terrace at the end of the forest road you see the bay, the lagoon and every beach at once.",
     lm_sugarloaf_title: "Sugarloaf Mountain",

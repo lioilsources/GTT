@@ -37,9 +37,10 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 5. **Místní vozidla** (`content/cars/`): fiktivní americký sedan z 50. let s chromem (taxi
    u Parque Central), kabriolet pro turisty, kokotaxi (žlutý tříkolý skútr). Do té doby
    v Havaně parkuje 12 obecných aut (`tags` obsahuje `havana`).
-6. **Místní minihry** jen jako nápady (rozhodne Ol1n, X8): domino (čtyři hráči, páry, jako
-   karetní hry), baseballový odpal (sport, jako stickball), rytmus bonga a claves (rhythm, jako
-   Double Dutch).
+6. **Místní minihry** (rozhodnutí Ol1na 2026-12-12, X8): staví se **domino**
+   (`specs/minigames/domino.md`, F-190): kubánské domino do devítky, čtyři hráči ve dvou párech,
+   bez dobírání, se stáním a zavřenou hrou, do 100 bodů. Baseballový odpal a rytmus bonga a claves
+   zůstávají nápady.
 7. **Havanské skity a pas** (`content/npc/skits/*`, `city: havana`), portréty z bodu 4.
 8. **Rádio:** `content/radio/jokes.es.yaml` (lidové kubánské vtipy a anekdoty, převyprávěné, bez
    politiky), namluvení offline na SPARKu (`tools/radio/voice.py`), španělsky.
@@ -66,7 +67,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | X5 | Jména podniků | fiktivní (R10); památky skutečným jménem, věž rumové firmy popisně („Torre Art Déco“), Hotel Nacional jako historická stavba, bez jmen značek rumu a doutníků |
 | X6 | Jména ulic | španělsky z Overture (`name_langs: [es]`); titulky pohlednic španělsky, v češtině „Havana“ |
 | X7 | Citlivá místa | jen historické, kulturní a přístavní stavby; Plaza de la Revolución jen jako náměstí, bez památníku, portrétů na fasádách, vlajek a politických nápisů |
-| X8 | Místní minihry | jen nápady (domino, baseball, bonga), žádná se teď nestaví |
+| X8 | Místní minihry | rozhodnuto 2026-12-12: domino (F-190) v obou klientech; baseball a bonga zůstávají nápady |
 | X9 | Rychlý přesun | Havana nemá metro: bez stanic (tlačítko Metro se neukáže, `specs/travel.md`), taxi ano; lodička z Muelle Luz do Casablanky jako trajekt (`specs/travel.md` v2), bez jména dopravce |
 | X10 | Přejezd zálivu | Túnel de La Habana k El Morru a La Cabañi, pokud ho Overture vede jako tunel; lodička je kratší cesta |
 | X11 | Hustota a velikost | strop velikosti balíčku 40 MB, cíl pod 12 MB |
