@@ -84,7 +84,7 @@ textury s hloubkovým bufferem a obrázek vloží pod HUD; shora se kreslí dál
 - **Scéna:** stejná jako ve W (`specs/terrain.md` „Šikmý pohled“, „Upřesnění T2“): terén se stínováním,
   zem, zeleň a voda, silnice, mosty a estakády ve skutečné výšce (hloubkový buffer, proto bez
   artefaktů řazení), budovy jako hmoty od `base_z` do zobrazené výšky, stromy (kmen a koruna do 150 m),
-  auta provozu, policie, tramvaje, zaparkovaná auta a duchové Spolu jako kvádry, chodci jako sloupky,
+  auta provozu, policie, zaparkovaná a duchové Spolu jako tvary (`specs/cars3d.md`), tramvaje jako kvádry, chodci jako sloupky,
   obloha, mlha a prstenec `lod/`. Stromy podle „Stromy v 3D pohledech“. Zprůhlednění budov mezi kamerou a autem jako W (rastr 4 × 4,
   pokrytí 0,3). Načtený chunk se zblízka kreslí do 300 m (kokpit `near_world_m`).
 - **Značky na zemi:** všechno, co se shora kreslí do světa (trasa GPS, zóny miniher, kroužky budek a

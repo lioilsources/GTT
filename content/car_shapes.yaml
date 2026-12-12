@@ -1,0 +1,575 @@
+# 3D shapes of the cars for the chase and cockpit views (specs/cars3d.md).
+# `metro sync` compiles them into content/car_meshes.json, one quad list per car.
+#
+# A part is a solid between a bottom rectangle `b` at height z[0] and a top rectangle `t` at z[1]
+# (default t = b). Rectangles: [x0, x1, y] = both sides of the axis, [x0, x1, y0, y1] = one side
+# (`mirror: true` adds the other). x in half lengths (front = 1), y in half widths (left = 1),
+# z in real metres. `c` is a name from `colors`, a key of color.carShape, or `paint` (the car's paint).
+# `near: true` parts are drawn only up to cars.shape.detail_m from the camera.
+height_scale: 1.8      # game metres per metre of height (the plan grows by car_scale 2.5)
+wheel_scale: 2.1       # wheel radius, game metres per metre
+max_quads: 175         # budget of one car close to the camera
+max_far_quads: 85      # and beyond cars.shape.detail_m
+
+# Parts named by what they are, with their default colour; a car may repaint them (`colors`).
+colors: {roof: paint, lower: paint, bumper: trim, bonnet: paint, sides: paint, rack: trim, band: glass}
+
+shapes:
+  # Floor and lights shared by everything on four wheels.
+  chassis:
+    parts:
+      - {c: under, b: [-0.9, 0.9, 0.9], z: [0.12, 0.34]}
+    wheels:
+      - {x: 0.62, r: 0.33, y: [0.78, 1.0]}
+      - {x: -0.62, r: 0.33, y: [0.78, 1.0]}
+  lights:
+    base: chassis
+    parts:
+      - {c: bumper, b: [0.9, 1.02, 0.93], z: [0.3, 0.48], near: true}
+      - {c: bumper, b: [-1.02, -0.9, 0.93], z: [0.3, 0.48], near: true}
+      - {c: head, b: [0.9, 1.012, 0.56, 0.92], t: [0.9, 1.0, 0.56, 0.9], z: [0.56, 0.74], mirror: true}
+      - {c: tail, b: [-1.012, -0.9, 0.58, 0.95], t: [-1.0, -0.9, 0.58, 0.93], z: [0.58, 0.76], mirror: true}
+      - {c: trim, b: [0.9, 1.008, 0.5], z: [0.54, 0.7], near: true}
+
+  sedan:
+    base: lights
+    parts:
+      - {c: lower, b: [-0.98, 0.98, 0.97], t: [-1, 1, 1], z: [0.28, 0.56]}
+      - {c: bonnet, b: [0.3, 1, 1], t: [0.24, 0.95, 0.9], z: [0.56, 0.82]}
+      - {c: paint, b: [-1, 0.3, 1], t: [-0.97, 0.36, 0.94], z: [0.56, 0.9]}
+      - {c: glass, b: [-0.68, 0.4, 0.9], t: [-0.46, 0.12, 0.74], z: [0.9, 1.36]}
+      - {c: roof, b: [-0.49, 0.15, 0.77], t: [-0.43, 0.08, 0.7], z: [1.34, 1.44]}
+      - {c: paint, b: [-0.17, -0.11, 0.91], t: [-0.19, -0.13, 0.75], z: [0.9, 1.35], near: true}
+      - {c: trim, b: [0.26, 0.33, 0.92, 1.05], z: [0.92, 1.04], mirror: true, near: true}
+  # Square saloons of the seventies (Lidka, Alborz, Sokol, Ombú, Ceylan, Panke).
+  boxy:
+    base: lights
+    parts:
+      - {c: lower, b: [-1, 1, 0.98], t: [-1, 1, 1], z: [0.28, 0.58]}
+      - {c: bonnet, b: [0.32, 1, 1], t: [0.32, 0.99, 0.95], z: [0.58, 0.86]}
+      - {c: paint, b: [-1, 0.32, 1], t: [-0.99, 0.34, 0.96], z: [0.58, 0.9]}
+      - {c: glass, b: [-0.58, 0.38, 0.9], t: [-0.48, 0.2, 0.8], z: [0.9, 1.38]}
+      - {c: roof, b: [-0.52, 0.23, 0.84], t: [-0.49, 0.18, 0.78], z: [1.36, 1.46]}
+      - {c: paint, b: [-0.15, -0.09, 0.92], t: [-0.16, -0.1, 0.82], z: [0.9, 1.37], near: true}
+      - {c: paint, b: [-0.585, -0.48, 0.74, 0.92], t: [-0.5, -0.42, 0.66, 0.82], z: [0.9, 1.37], mirror: true, near: true}
+      - {c: chrome, b: [0.9, 1.04, 0.96], z: [0.42, 0.5], near: true}
+      - {c: chrome, b: [-1.04, -0.9, 0.96], z: [0.42, 0.5], near: true}
+  hatchback:
+    base: lights
+    parts:
+      - {c: lower, b: [-0.98, 0.98, 0.97], t: [-1, 1, 1], z: [0.28, 0.58]}
+      - {c: bonnet, b: [0.35, 1, 1], t: [0.32, 0.92, 0.9], z: [0.58, 0.88]}
+      - {c: paint, b: [-1, 0.35, 1], t: [-0.98, 0.42, 0.94], z: [0.58, 0.94]}
+      - {c: glass, b: [-0.95, 0.46, 0.9], t: [-0.74, 0.14, 0.76], z: [0.94, 1.42]}
+      - {c: roof, b: [-0.8, 0.17, 0.79], t: [-0.74, 0.1, 0.72], z: [1.4, 1.5]}
+      - {c: paint, b: [-0.2, -0.13, 0.91], t: [-0.22, -0.15, 0.77], z: [0.94, 1.41], near: true}
+      - {c: paint, b: [-0.78, -0.62, 0.91], t: [-0.7, -0.56, 0.77], z: [0.94, 1.41], near: true}
+      - {c: trim, b: [0.3, 0.38, 0.92, 1.05], z: [0.94, 1.06], mirror: true, near: true}
+  mini:
+    base: lights
+    wheels:
+      - {x: 0.6, r: 0.3, y: [0.78, 1.0]}
+      - {x: -0.62, r: 0.3, y: [0.78, 1.0]}
+    parts:
+      - {c: lower, b: [-0.97, 0.97, 0.96], t: [-1, 1, 1], z: [0.28, 0.6]}
+      - {c: bonnet, b: [0.4, 1, 1], t: [0.38, 0.86, 0.86], z: [0.6, 0.94]}
+      - {c: paint, b: [-1, 0.4, 1], t: [-0.94, 0.5, 0.93], z: [0.6, 0.98]}
+      - {c: glass, b: [-0.88, 0.52, 0.9], t: [-0.66, 0.18, 0.76], z: [0.98, 1.46]}
+      - {c: roof, b: [-0.72, 0.22, 0.79], t: [-0.62, 0.1, 0.68], z: [1.44, 1.55]}
+      - {c: paint, b: [-0.28, -0.2, 0.91], t: [-0.28, -0.2, 0.77], z: [0.98, 1.45], near: true}
+  # Plastic two-box saloon (Fips).
+  fips:
+    base: boxy
+    wheels:
+      - {x: 0.6, r: 0.28, y: [0.78, 1.0]}
+      - {x: -0.6, r: 0.28, y: [0.78, 1.0]}
+  # Round car with the engine in the back (Tatu).
+  beetle:
+    base: chassis
+    parts:
+      - {c: lower, b: [-0.95, 0.95, 0.72], t: [-0.98, 0.98, 0.76], z: [0.28, 0.6]}
+      - {c: paint, b: [0.38, 0.92, 0.7, 1], t: [0.46, 0.84, 0.72, 0.94], z: [0.34, 0.8], mirror: true}
+      - {c: paint, b: [-0.94, -0.36, 0.7, 1], t: [-0.84, -0.46, 0.72, 0.94], z: [0.34, 0.8], mirror: true}
+      - {c: trim, b: [-0.36, 0.38, 0.7, 0.96], z: [0.28, 0.38], mirror: true, near: true}
+      - {c: bonnet, b: [0.3, 0.98, 0.72], t: [0.28, 0.7, 0.56], z: [0.6, 0.98]}
+      - {c: paint, b: [-0.98, 0.3, 0.76], t: [-0.74, 0.34, 0.72], z: [0.6, 1.0]}
+      - {c: glass, b: [-0.66, 0.32, 0.72], t: [-0.44, 0.14, 0.58], z: [1.0, 1.4]}
+      - {c: roof, b: [-0.5, 0.18, 0.62], t: [-0.34, 0.02, 0.46], z: [1.38, 1.52]}
+      - {c: head, b: [0.8, 0.95, 0.74, 0.94], z: [0.6, 0.78], mirror: true}
+      - {c: tail, b: [-0.96, -0.8, 0.76, 0.92], z: [0.58, 0.74], mirror: true}
+      - {c: chrome, b: [0.94, 1.02, 0.86], z: [0.36, 0.46], near: true}
+      - {c: chrome, b: [-1.02, -0.94, 0.86], z: [0.36, 0.46], near: true}
+      - {c: trim, b: [-0.95, -0.8, 0.3], t: [-0.86, -0.74, 0.3], z: [0.72, 0.88], near: true}
+  # Canvas-top "duck" with loose mudguards (Canette).
+  duck:
+    base: chassis
+    parts:
+      - {c: lower, b: [-0.92, 0.6, 0.78], t: [-0.94, 0.6, 0.8], z: [0.28, 0.7]}
+      - {c: bonnet, b: [0.4, 0.96, 0.56], t: [0.4, 0.84, 0.46], z: [0.34, 1.0]}
+      - {c: paint, b: [0.4, 0.94, 0.62, 1], t: [0.5, 0.84, 0.66, 0.94], z: [0.34, 0.8], mirror: true}
+      - {c: paint, b: [-0.94, 0.42, 0.8], t: [-0.84, 0.44, 0.76], z: [0.7, 1.02]}
+      - {c: paint, b: [-0.86, -0.36, 0.78, 0.98], t: [-0.8, -0.42, 0.76, 0.92], z: [0.36, 0.74], mirror: true}
+      - {c: glass, b: [-0.78, 0.42, 0.76], t: [-0.6, 0.2, 0.66], z: [1.02, 1.46]}
+      - {c: roof, b: [-0.82, 0.24, 0.7], t: [-0.48, 0.08, 0.56], z: [1.44, 1.6]}
+      - {c: head, b: [0.78, 0.9, 0.5, 0.72], z: [0.92, 1.1], mirror: true}
+      - {c: tail, b: [-0.97, -0.9, 0.6, 0.76], z: [0.62, 0.76], mirror: true}
+      - {c: chrome, b: [0.95, 1.02, 0.8], z: [0.36, 0.44], near: true}
+      - {c: paint, b: [-0.24, -0.17, 0.78], t: [-0.24, -0.17, 0.68], z: [1.02, 1.45], near: true}
+  kombi:
+    base: lights
+    parts:
+      - {c: lower, b: [-0.98, 0.98, 0.97], t: [-1, 1, 1], z: [0.28, 0.58]}
+      - {c: bonnet, b: [0.36, 1, 1], t: [0.32, 0.96, 0.92], z: [0.58, 0.86]}
+      - {c: sides, b: [-1, 0.36, 1], t: [-1, 0.38, 0.95], z: [0.58, 0.92]}
+      - {c: glass, b: [-0.97, 0.42, 0.9], t: [-0.88, 0.2, 0.78], z: [0.92, 1.4]}
+      - {c: roof, b: [-0.92, 0.23, 0.82], t: [-0.88, 0.16, 0.74], z: [1.38, 1.48]}
+      - {c: rack, b: [-0.8, 0.1, 0.62, 0.7], z: [1.48, 1.56], mirror: true, near: true}
+      - {c: paint, b: [-0.14, -0.08, 0.91], t: [-0.14, -0.08, 0.79], z: [0.92, 1.39], near: true}
+      - {c: paint, b: [-0.6, -0.53, 0.91], t: [-0.58, -0.51, 0.79], z: [0.92, 1.39], near: true}
+  coupe:
+    base: lights
+    parts:
+      - {c: lower, b: [-0.98, 0.98, 0.97], t: [-1, 1, 1], z: [0.24, 0.54]}
+      - {c: bonnet, b: [0.2, 1, 1], t: [0.16, 0.93, 0.88], z: [0.54, 0.78]}
+      - {c: paint, b: [-1, 0.2, 1], t: [-0.95, 0.28, 0.93], z: [0.54, 0.86]}
+      - {c: glass, b: [-0.74, 0.32, 0.88], t: [-0.38, 0.02, 0.7], z: [0.86, 1.24]}
+      - {c: roof, b: [-0.42, 0.05, 0.73], t: [-0.34, -0.02, 0.64], z: [1.22, 1.32]}
+      - {c: stripe, b: [0.2, 0.9, 0.06, 0.2], z: [0.78, 0.8], mirror: true, near: true}
+      - {c: stripe, b: [-0.4, 0.02, 0.06, 0.2], z: [1.3, 1.335], mirror: true, near: true}
+  muscle:
+    base: lights
+    parts:
+      - {c: lower, b: [-0.98, 0.98, 0.98], t: [-1, 1, 1], z: [0.26, 0.6]}
+      - {c: bonnet, b: [0.1, 1, 1], t: [0.08, 0.98, 0.92], z: [0.6, 0.88]}
+      - {c: paint, b: [-1, 0.1, 1], t: [-0.98, 0.16, 0.96], z: [0.6, 0.94]}
+      - {c: glass, b: [-0.7, 0.2, 0.88], t: [-0.42, -0.06, 0.72], z: [0.94, 1.28]}
+      - {c: roof, b: [-0.48, -0.03, 0.75], t: [-0.42, -0.1, 0.68], z: [1.26, 1.36]}
+      - {c: trim, b: [0.4, 0.66, 0.26], t: [0.4, 0.6, 0.22], z: [0.88, 1.0]}
+      - {c: checker, b: [0.66, 0.97, 0.14, 0.32], z: [0.87, 0.892], mirror: true, near: true}
+      - {c: trim, b: [-1.0, -0.86, 0.9], t: [-1.02, -0.9, 0.9], z: [0.94, 1.03]}
+  supersport:
+    base: chassis
+    wheels:
+      - {x: 0.62, r: 0.33, y: [0.76, 1.0]}
+      - {x: -0.6, r: 0.35, y: [0.74, 1.0]}
+    parts:
+      - {c: lower, b: [-0.96, 1, 0.96], t: [-1, 0.97, 1], z: [0.16, 0.46]}
+      - {c: bonnet, b: [0.14, 0.97, 1], t: [0.1, 0.6, 0.86], z: [0.46, 0.74]}
+      - {c: paint, b: [-1, 0.14, 1], t: [-0.96, 0.2, 0.92], z: [0.46, 0.84]}
+      - {c: glass, b: [-0.5, 0.42, 0.82], t: [-0.22, 0.0, 0.6], z: [0.72, 1.12]}
+      - {c: roof, b: [-0.62, 0.02, 0.62], t: [-0.3, -0.04, 0.54], z: [1.08, 1.17]}
+      - {c: trim, b: [-0.94, -0.86, 0.56, 0.64], z: [0.84, 1.06], mirror: true, near: true}
+      - {c: trim, b: [-1.02, -0.8, 0.94], z: [1.04, 1.12]}
+      - {c: head, b: [0.72, 0.94, 0.6, 0.86], t: [0.66, 0.84, 0.6, 0.84], z: [0.5, 0.64], mirror: true}
+      - {c: tail, b: [-1.01, -0.92, 0.4, 0.94], z: [0.6, 0.7], mirror: true}
+      - {c: trim, b: [-0.5, -0.24, 0.94, 1.005], z: [0.5, 0.72], mirror: true, near: true}
+  # Pre-war tourer: narrow bonnet, mudguards, upright cabin.
+  veteran:
+    base: chassis
+    wheels:
+      - {x: 0.64, r: 0.38, y: [0.8, 1.0]}
+      - {x: -0.6, r: 0.38, y: [0.8, 1.0]}
+    parts:
+      - {c: lower, b: [-0.9, 0.5, 0.78], z: [0.34, 0.66]}
+      - {c: bonnet, b: [0.18, 0.86, 0.46], t: [0.18, 0.84, 0.36], z: [0.4, 1.12]}
+      - {c: chrome, b: [0.86, 0.92, 0.44], t: [0.85, 0.9, 0.36], z: [0.4, 1.16]}
+      - {c: paint, b: [-0.92, 0.2, 0.8], t: [-0.86, 0.2, 0.78], z: [0.66, 1.08]}
+      - {c: glass, b: [-0.72, 0.2, 0.76], t: [-0.66, 0.14, 0.72], z: [1.08, 1.5]}
+      - {c: roof, b: [-0.78, 0.2, 0.78], t: [-0.66, 0.08, 0.66], z: [1.48, 1.62]}
+      - {c: trim, b: [0.4, 0.94, 0.72, 1], t: [0.48, 0.8, 0.74, 0.98], z: [0.6, 0.88], mirror: true}
+      - {c: trim, b: [-0.92, -0.32, 0.74, 1], t: [-0.8, -0.42, 0.76, 0.98], z: [0.6, 0.88], mirror: true}
+      - {c: trim, b: [-0.34, 0.42, 0.76, 0.98], z: [0.34, 0.42], mirror: true, near: true}
+      - {c: head, b: [0.84, 0.96, 0.46, 0.68], z: [0.84, 1.04], mirror: true}
+      - {c: tail, b: [-0.98, -0.9, 0.6, 0.76], z: [0.62, 0.74], mirror: true}
+      - {c: chrome, b: [0.96, 1.02, 0.9], z: [0.38, 0.48], near: true}
+      - {c: spare, b: [-1.02, -0.92, 0.36], z: [0.6, 1.12]}
+  offroad:
+    base: chassis
+    wheels:
+      - {x: 0.62, r: 0.42, y: [0.76, 1.0]}
+      - {x: -0.62, r: 0.42, y: [0.76, 1.0]}
+    parts:
+      - {c: lower, b: [-0.94, 0.98, 0.94], z: [0.42, 0.74]}
+      - {c: bonnet, b: [0.28, 0.98, 0.94], t: [0.28, 0.96, 0.88], z: [0.74, 1.14]}
+      - {c: paint, b: [-0.94, 0.28, 0.94], t: [-0.94, 0.3, 0.92], z: [0.74, 1.18]}
+      - {c: glass, b: [-0.9, 0.32, 0.88], t: [-0.86, 0.24, 0.82], z: [1.18, 1.66]}
+      - {c: roof, b: [-0.92, 0.28, 0.86], t: [-0.9, 0.24, 0.82], z: [1.64, 1.76]}
+      - {c: trim, b: [0.4, 0.84, 0.84, 1.02], z: [0.8, 0.9], mirror: true}
+      - {c: trim, b: [-0.84, -0.4, 0.84, 1.02], z: [0.8, 0.9], mirror: true}
+      - {c: head, b: [0.9, 0.995, 0.56, 0.84], z: [0.84, 1.04], mirror: true}
+      - {c: tail, b: [-0.965, -0.9, 0.7, 0.9], z: [0.8, 1.04], mirror: true}
+      - {c: trim, b: [0.94, 1.04, 0.9], z: [0.44, 0.64]}
+      - {c: spare, b: [-1.05, -0.94, 0.4], z: [0.74, 1.32]}
+      - {c: paint, b: [-0.2, -0.12, 0.9], t: [-0.2, -0.12, 0.84], z: [1.18, 1.65], near: true}
+      - {c: rack, b: [-0.8, 0.14, 0.68, 0.76], z: [1.76, 1.84], mirror: true, near: true}
+  pickup:
+    base: lights
+    wheels:
+      - {x: 0.62, r: 0.39, y: [0.78, 1.0]}
+      - {x: -0.6, r: 0.39, y: [0.78, 1.0]}
+    parts:
+      - {c: lower, b: [-0.98, 0.98, 0.98], t: [-1, 1, 1], z: [0.36, 0.74]}
+      - {c: bonnet, b: [0.46, 1, 1], t: [0.46, 0.97, 0.9], z: [0.74, 1.08]}
+      - {c: paint, b: [-0.04, 0.46, 1], t: [-0.02, 0.48, 0.94], z: [0.74, 1.12]}
+      - {c: glass, b: [0.0, 0.5, 0.9], t: [0.04, 0.32, 0.78], z: [1.12, 1.58]}
+      - {c: roof, b: [0.0, 0.35, 0.82], t: [0.03, 0.3, 0.76], z: [1.56, 1.68]}
+      - {c: bed, b: [-0.96, -0.06, 0.84], z: [0.74, 0.78]}
+      - {c: paint, b: [-1, -0.04, 0.86, 1], t: [-0.99, -0.04, 0.86, 0.97], z: [0.74, 1.06], mirror: true}
+      - {c: paint, b: [-1, -0.94, 0.86], z: [0.74, 1.06]}
+      - {c: trim, b: [0.38, 0.45, 0.92, 1.05], z: [1.14, 1.28], mirror: true, near: true}
+  # Panel van: windows only at the driver.
+  van:
+    base: lights
+    wheels:
+      - {x: 0.66, r: 0.34, y: [0.8, 1.0]}
+      - {x: -0.6, r: 0.34, y: [0.8, 1.0]}
+    parts:
+      - {c: lower, b: [-0.99, 0.99, 0.98], t: [-1, 1, 1], z: [0.3, 0.8]}
+      - {c: bonnet, b: [0.62, 1, 1], t: [0.62, 0.92, 0.92], z: [0.8, 1.08]}
+      - {c: sides, b: [-1, 0.62, 1], t: [-0.99, 0.64, 0.97], z: [0.8, 1.16]}
+      - {c: glass, b: [0.28, 0.82, 0.95], t: [0.28, 0.58, 0.86], z: [1.06, 1.74]}
+      - {c: sides, b: [-0.99, 0.3, 0.97], t: [-0.97, 0.3, 0.9], z: [1.16, 1.84]}
+      - {c: roof, b: [-0.97, 0.6, 0.9], t: [-0.93, 0.5, 0.82], z: [1.8, 1.94]}
+      - {c: glass, b: [-1.005, -0.9, 0.12, 0.8], t: [-0.985, -0.9, 0.12, 0.76], z: [1.26, 1.68], mirror: true, near: true}
+      - {c: trim, b: [0.5, 0.56, 0.95, 1.06], z: [1.2, 1.42], mirror: true, near: true}
+  # Minibus: a window band all round.
+  minibus:
+    base: lights
+    wheels:
+      - {x: 0.68, r: 0.32, y: [0.8, 1.0]}
+      - {x: -0.58, r: 0.32, y: [0.8, 1.0]}
+    parts:
+      - {c: lower, b: [-0.99, 0.99, 0.98], t: [-1, 1, 1], z: [0.3, 0.76]}
+      - {c: sides, b: [-1, 1, 1], t: [-0.99, 0.95, 0.97], z: [0.76, 1.14]}
+      - {c: glass, b: [-0.97, 0.93, 0.95], t: [-0.95, 0.76, 0.87], z: [1.14, 1.72]}
+      - {c: roof, b: [-0.97, 0.8, 0.9], t: [-0.92, 0.7, 0.8], z: [1.7, 1.9]}
+      - {c: paint, b: [0.46, 0.51, 0.96], t: [0.45, 0.5, 0.885], z: [1.14, 1.71], near: true}
+      - {c: paint, b: [0.02, 0.06, 0.96], t: [0.02, 0.06, 0.885], z: [1.14, 1.71], near: true}
+      - {c: paint, b: [-0.44, -0.4, 0.96], t: [-0.44, -0.4, 0.885], z: [1.14, 1.71], near: true}
+      - {c: paint, b: [-0.98, -0.9, 0.7, 0.96], t: [-0.96, -0.88, 0.64, 0.885], z: [1.14, 1.71], mirror: true, near: true}
+  limo:
+    base: lights
+    wheels:
+      - {x: 0.76, r: 0.34, y: [0.78, 1.0]}
+      - {x: -0.74, r: 0.34, y: [0.78, 1.0]}
+    parts:
+      - {c: lower, b: [-0.99, 0.99, 0.97], t: [-1, 1, 1], z: [0.28, 0.56]}
+      - {c: bonnet, b: [0.52, 1, 1], t: [0.5, 0.97, 0.92], z: [0.56, 0.84]}
+      - {c: paint, b: [-1, 0.52, 1], t: [-0.98, 0.54, 0.95], z: [0.56, 0.9]}
+      - {c: glass, b: [-0.74, 0.56, 0.9], t: [-0.62, 0.42, 0.76], z: [0.9, 1.34]}
+      - {c: roof, b: [-0.65, 0.44, 0.79], t: [-0.6, 0.4, 0.72], z: [1.32, 1.42]}
+      - {c: paint, b: [0.18, 0.22, 0.91], t: [0.18, 0.22, 0.77], z: [0.9, 1.33], near: true}
+      - {c: paint, b: [-0.14, -0.1, 0.91], t: [-0.14, -0.1, 0.77], z: [0.9, 1.33], near: true}
+      - {c: paint, b: [-0.46, -0.42, 0.91], t: [-0.46, -0.42, 0.77], z: [0.9, 1.33], near: true}
+      - {c: chrome, b: [-0.9, 0.9, 0.99, 1.01], z: [0.5, 0.55], mirror: true, near: true}
+  bus:
+    base: chassis
+    wheels:
+      - {x: 0.6, r: 0.48, y: [0.84, 1.0]}
+      - {x: -0.58, r: 0.48, y: [0.84, 1.0]}
+    parts:
+      - {c: lower, b: [-1, 1, 0.99], z: [0.34, 1.16]}
+      - {c: band, b: [-0.985, 0.995, 0.985], t: [-0.985, 0.96, 0.96], z: [1.16, 2.2]}
+      - {c: roof, b: [-1, 0.975, 0.99], t: [-0.98, 0.95, 0.92], z: [2.2, 2.72]}
+      - {c: paint, b: [-1, -0.93, 0.995], t: [-1, -0.93, 0.975], z: [1.16, 2.2]}
+      - {c: paint, b: [0.6, 0.63, 0.995], t: [0.6, 0.63, 0.97], z: [1.16, 2.2], near: true}
+      - {c: paint, b: [0.28, 0.31, 0.995], t: [0.28, 0.31, 0.97], z: [1.16, 2.2], near: true}
+      - {c: paint, b: [-0.04, -0.01, 0.995], t: [-0.04, -0.01, 0.97], z: [1.16, 2.2], near: true}
+      - {c: paint, b: [-0.36, -0.33, 0.995], t: [-0.36, -0.33, 0.97], z: [1.16, 2.2], near: true}
+      - {c: paint, b: [-0.66, -0.63, 0.995], t: [-0.66, -0.63, 0.97], z: [1.16, 2.2], near: true}
+      - {c: head, b: [0.96, 1.005, 0.6, 0.9], z: [0.62, 0.84], mirror: true}
+      - {c: tail, b: [-1.005, -0.96, 0.7, 0.92], z: [0.7, 1.0], mirror: true}
+      - {c: sign, b: [0.95, 0.99, 0.6], z: [2.3, 2.56]}
+      - {c: hub, b: [-0.35, -0.05, 0.44], z: [2.72, 2.9], near: true}
+  # Trolleybus: a city bus with two poles.
+  trolley:
+    base: bus
+    parts:
+      - {c: trim, b: [-0.3, -0.24, 0.3, 0.36], t: [-0.98, -0.94, 0.3, 0.36], z: [2.8, 3.8], mirror: true}
+  decker:
+    base: chassis
+    wheels:
+      - {x: 0.58, r: 0.48, y: [0.84, 1.0]}
+      - {x: -0.56, r: 0.48, y: [0.84, 1.0]}
+    parts:
+      - {c: lower, b: [-1, 1, 0.99], z: [0.34, 1.16]}
+      - {c: band, b: [-0.985, 0.99, 0.975], z: [1.16, 1.96]}
+      - {c: paint, b: [-1, 1, 0.99], z: [1.96, 2.62]}
+      - {c: band, b: [-0.985, 0.99, 0.975], t: [-0.975, 0.96, 0.95], z: [2.62, 3.4]}
+      - {c: roof, b: [-1, 0.98, 0.98], t: [-0.96, 0.93, 0.84], z: [3.4, 3.8]}
+      - {c: paint, b: [-1, -0.9, 0.99], z: [1.16, 3.4]}
+      - {c: paint, b: [0.6, 0.64, 0.985], z: [1.16, 3.4], near: true}
+      - {c: paint, b: [0.26, 0.3, 0.985], z: [1.16, 3.4], near: true}
+      - {c: paint, b: [-0.08, -0.04, 0.985], z: [1.16, 3.4], near: true}
+      - {c: paint, b: [-0.46, -0.42, 0.985], z: [1.16, 3.4], near: true}
+      - {c: sign, b: [0.97, 1.01, 0.62], z: [2.06, 2.46]}
+      - {c: glass, b: [-1.005, -0.97, 0.66], z: [2.7, 3.3], near: true}
+      - {c: head, b: [0.97, 1.01, 0.6, 0.9], z: [0.56, 0.8], mirror: true}
+      - {c: tail, b: [-1.01, -0.97, 0.7, 0.92], z: [0.66, 0.96], mirror: true}
+  foodtruck:
+    base: lights
+    wheels:
+      - {x: 0.66, r: 0.38, y: [0.8, 1.0]}
+      - {x: -0.6, r: 0.38, y: [0.8, 1.0]}
+    parts:
+      - {c: lower, b: [-1, 1, 1], z: [0.34, 0.86]}
+      - {c: paint, b: [0.6, 1, 1], t: [0.6, 0.95, 0.94], z: [0.86, 1.16]}
+      - {c: glass, b: [0.6, 0.92, 0.92], t: [0.6, 0.74, 0.86], z: [1.16, 1.86]}
+      - {c: paint, b: [-1, 0.6, 1], z: [0.86, 2.4]}
+      - {c: white, b: [-1, 0.64, 1], t: [-0.97, 0.6, 0.9], z: [2.4, 2.56]}
+      - {c: glass, b: [-0.6, 0.3, -1.01, -0.9], z: [1.2, 2.0]}
+      - {c: seat, b: [-0.62, 0.32, -1.05, -0.96], z: [1.12, 1.2], near: true}
+      - {c: white, b: [-0.6, -0.3, -1.06, -0.98], t: [-0.6, -0.3, -1.0, -0.98], z: [1.94, 2.2]}
+      - {c: red, b: [-0.3, 0, -1.06, -0.98], t: [-0.3, 0, -1.0, -0.98], z: [1.94, 2.2]}
+      - {c: white, b: [0, 0.3, -1.06, -0.98], t: [0, 0.3, -1.0, -0.98], z: [1.94, 2.2]}
+      - {c: hub, b: [-0.5, -0.2, 0.3], z: [2.56, 2.78], near: true}
+  # Delivery trike: one wheel in front, a small cabin and a box.
+  trike:
+    parts:
+      - {c: under, b: [-0.9, 0.7, 0.5], z: [0.18, 0.4]}
+      - {c: lower, b: [-0.98, 0.1, 0.98], z: [0.4, 1.0]}
+      - {c: paint, b: [0.1, 0.86, 0.8], t: [0.1, 0.66, 0.72], z: [0.34, 0.96]}
+      - {c: glass, b: [0.04, 0.62, 0.74], t: [0.06, 0.4, 0.62], z: [0.96, 1.42]}
+      - {c: roof, b: [0.02, 0.44, 0.68], t: [0.06, 0.36, 0.6], z: [1.4, 1.52]}
+      - {c: bed, b: [-0.92, 0.0, 0.86], z: [1.0, 1.03]}
+      - {c: head, b: [0.74, 0.88, 0.3, 0.54], z: [0.6, 0.78], mirror: true}
+      - {c: tail, b: [-1.0, -0.94, 0.7, 0.9], z: [0.6, 0.76], mirror: true}
+    wheels:
+      - {x: 0.7, r: 0.26, y: [-0.12, 0.12], one: true}
+      - {x: -0.6, r: 0.28, y: [0.78, 1.0]}
+  # Motor tricycle with a canopy (Tokek).
+  tuktuk:
+    parts:
+      - {c: under, b: [-0.92, 0.7, 0.6], z: [0.16, 0.34]}
+      - {c: lower, b: [-0.96, 0.4, 0.94], t: [-0.96, 0.4, 0.96], z: [0.34, 0.74]}
+      - {c: paint, b: [0.4, 0.96, 0.72], t: [0.4, 0.72, 0.64], z: [0.3, 1.0]}
+      - {c: glass, b: [0.4, 0.72, 0.66], t: [0.36, 0.5, 0.66], z: [1.0, 1.56]}
+      - {c: seat, b: [-0.6, -0.1, 0.74], z: [0.74, 0.9]}
+      - {c: canvas, b: [-0.94, -0.62, 0.92], t: [-0.86, -0.62, 0.86], z: [0.74, 1.58]}
+      - {c: canvas, b: [-0.94, 0.5, 0.92], t: [-0.8, 0.38, 0.74], z: [1.56, 1.74]}
+      - {c: paint, b: [-0.1, -0.02, 0.84, 0.92], z: [0.74, 1.57], mirror: true, near: true}
+      - {c: person, b: [0.1, 0.3, 0.2], z: [0.6, 1.2]}
+      - {c: skin, b: [0.12, 0.28, 0.12], z: [1.2, 1.46], near: true}
+      - {c: head, b: [0.8, 0.99, 0.18], z: [0.66, 0.86]}
+      - {c: tail, b: [-0.99, -0.94, 0.6, 0.86], z: [0.5, 0.66], mirror: true}
+    wheels:
+      - {x: 0.72, r: 0.25, y: [-0.12, 0.12], one: true}
+      - {x: -0.62, r: 0.27, y: [0.74, 0.98]}
+  # Cycle rickshaw: the cyclist in front, two seats under a canopy.
+  rickshaw:
+    parts:
+      - {c: trim, b: [-0.5, 0.74, 0.06], z: [0.42, 0.52]}
+      - {c: paint, b: [-0.94, -0.1, 0.8], t: [-0.98, -0.1, 0.86], z: [0.44, 0.8]}
+      - {c: seat, b: [-0.8, -0.2, 0.72], z: [0.8, 0.92]}
+      - {c: paint, b: [-0.98, -0.8, 0.84], t: [-0.94, -0.82, 0.84], z: [0.8, 1.6]}
+      - {c: green, b: [-0.98, 0.1, 0.9], t: [-0.84, -0.02, 0.76], z: [1.6, 1.76]}
+      - {c: person, b: [0.2, 0.46, 0.26], t: [0.28, 0.5, 0.3], z: [0.86, 1.42]}
+      - {c: skin, b: [0.34, 0.54, 0.16], z: [1.44, 1.7]}
+      - {c: trim, b: [0.62, 0.68, 0.36], z: [1.0, 1.08], near: true}
+      - {c: trim, b: [0.6, 0.7, 0.05], z: [0.5, 1.0], near: true}
+      - {c: tail, b: [-1.0, -0.96, 0.5, 0.7], z: [0.56, 0.68], mirror: true}
+    wheels:
+      - {x: 0.74, r: 0.33, y: [-0.07, 0.07], one: true, slim: true}
+      - {x: -0.56, r: 0.33, y: [0.86, 1.0]}
+  # Round scooter shell open at the front (Coco).
+  coco:
+    parts:
+      - {c: under, b: [-0.8, 0.7, 0.6], z: [0.14, 0.3]}
+      - {c: paint, b: [-0.78, 0.86, 0.72], t: [-0.98, 0.94, 1.0], z: [0.3, 0.66]}
+      - {c: paint, b: [0.5, 0.94, 1.0], t: [0.5, 0.74, 0.8], z: [0.66, 0.94]}
+      - {c: seat, b: [-0.56, 0.4, 0.8], z: [0.66, 0.74]}
+      - {c: red, b: [-0.6, -0.36, 0.72], t: [-0.64, -0.46, 0.7], z: [0.74, 1.12]}
+      - {c: paint, b: [-0.98, -0.6, 1.0], t: [-0.9, -0.6, 0.86], z: [0.66, 1.24]}
+      - {c: paint, b: [-0.9, -0.56, 0.86], t: [-0.6, -0.3, 0.6], z: [1.24, 1.66]}
+      - {c: paint, b: [-0.6, 0.02, 0.62], t: [-0.44, -0.14, 0.4], z: [1.6, 1.78]}
+      - {c: person, b: [0.02, 0.26, 0.28], z: [0.74, 1.2]}
+      - {c: helmet, b: [0.04, 0.26, 0.17], z: [1.22, 1.5]}
+      - {c: head, b: [0.84, 1.0, 0.18], z: [0.5, 0.68]}
+      - {c: tail, b: [-1.0, -0.92, 0.5, 0.76], z: [0.6, 0.72], mirror: true}
+    wheels:
+      - {x: 0.66, r: 0.22, y: [-0.12, 0.12], one: true}
+      - {x: -0.56, r: 0.22, y: [0.62, 0.86]}
+  # Motor scooter with a rider.
+  scooter:
+    parts:
+      - {c: under, b: [-0.66, 0.3, 0.3], z: [0.24, 0.36]}
+      - {c: paint, b: [-0.86, -0.06, 0.44], t: [-0.84, -0.1, 0.34], z: [0.36, 0.8]}
+      - {c: trim, b: [-0.8, -0.06, 0.34], z: [0.8, 0.88]}
+      - {c: paint, b: [0.32, 0.52, 0.5], t: [0.42, 0.56, 0.42], z: [0.3, 1.0]}
+      - {c: trim, b: [0.42, 0.5, 0.94], z: [1.04, 1.1]}
+      - {c: person, b: [-0.5, -0.2, 0.44], t: [-0.36, -0.06, 0.6], z: [0.88, 1.42]}
+      - {c: person, b: [-0.3, 0.2, 0.3, 0.5], z: [0.78, 0.92], mirror: true, near: true}
+      - {c: person, b: [-0.1, 0.44, 0.6, 0.76], t: [-0.16, 0.44, 0.5, 0.7], z: [1.1, 1.28], mirror: true, near: true}
+      - {c: helmet, b: [-0.34, -0.04, 0.32], t: [-0.3, -0.08, 0.24], z: [1.46, 1.76]}
+      - {c: head, b: [0.5, 0.6, 0.22], z: [0.84, 1.0]}
+      - {c: tail, b: [-0.92, -0.84, 0.2], z: [0.6, 0.74]}
+    wheels:
+      - {x: 0.7, r: 0.25, y: [-0.16, 0.16], one: true, slim: true}
+      - {x: -0.66, r: 0.25, y: [-0.16, 0.16], one: true, slim: true}
+  bike:
+    parts:
+      - {c: paint, b: [-0.2, 0.5, 0.07], t: [-0.16, 0.52, 0.07], z: [0.62, 0.72]}
+      - {c: paint, b: [-0.02, 0.06, 0.07], t: [-0.22, -0.14, 0.07], z: [0.3, 0.92]}
+      - {c: paint, b: [0.56, 0.64, 0.07], t: [0.48, 0.56, 0.07], z: [0.36, 1.0]}
+      - {c: trim, b: [0.44, 0.52, 0.9], z: [1.0, 1.06]}
+      - {c: person, b: [-0.28, -0.04, 0.36], t: [-0.06, 0.16, 0.5], z: [0.92, 1.42]}
+      - {c: person, b: [-0.16, 0.1, 0.16, 0.42], t: [-0.22, 0.06, 0.12, 0.36], z: [0.4, 0.96], mirror: true, near: true}
+      - {c: helmet, b: [0.02, 0.26, 0.26], t: [0.04, 0.2, 0.2], z: [1.46, 1.74]}
+    wheels:
+      - {x: 0.64, r: 0.34, y: [-0.08, 0.08], one: true, slim: true}
+      - {x: -0.62, r: 0.34, y: [-0.08, 0.08], one: true, slim: true}
+  kickscooter:
+    parts:
+      - {c: paint, b: [-0.7, 0.5, 0.3], z: [0.16, 0.22]}
+      - {c: paint, b: [0.6, 0.74, 0.08], t: [0.48, 0.6, 0.08], z: [0.2, 1.08]}
+      - {c: trim, b: [0.48, 0.6, 0.86], z: [1.08, 1.14]}
+      - {c: person, b: [-0.4, -0.06, 0.34], t: [-0.34, 0.0, 0.34], z: [0.22, 0.94]}
+      - {c: person, b: [-0.36, 0.0, 0.5], t: [-0.32, 0.04, 0.6], z: [0.94, 1.48]}
+      - {c: helmet, b: [-0.32, 0.06, 0.28], t: [-0.28, 0.02, 0.22], z: [1.52, 1.8]}
+    wheels:
+      - {x: 0.76, r: 0.12, y: [-0.1, 0.1], one: true, slim: true}
+      - {x: -0.82, r: 0.12, y: [-0.1, 0.1], one: true, slim: true}
+
+  # ---- local cars
+  # Saloon of the fifties: long bonnet, chrome, tail fins (Almendra).
+  fifties:
+    base: lights
+    parts:
+      - {c: lower, b: [-0.98, 0.98, 0.97], t: [-1, 1, 1], z: [0.28, 0.6]}
+      - {c: bonnet, b: [0.24, 1, 1], t: [0.24, 0.94, 0.86], z: [0.6, 0.94]}
+      - {c: paint, b: [-1, 0.24, 1], t: [-0.98, 0.26, 0.9], z: [0.6, 0.92]}
+      - {c: paint, b: [-1, -0.4, 0.84, 1], t: [-1.03, -0.9, 0.9, 0.98], z: [0.9, 1.14], mirror: true}
+      - {c: glass, b: [-0.6, 0.3, 0.86], t: [-0.44, 0.1, 0.72], z: [0.92, 1.36]}
+      - {c: roof, b: [-0.5, 0.14, 0.78], t: [-0.4, 0.04, 0.66], z: [1.34, 1.48]}
+      - {c: chrome, b: [0.94, 1.05, 0.98], z: [0.36, 0.52]}
+      - {c: chrome, b: [-1.05, -0.94, 0.98], z: [0.36, 0.52]}
+      - {c: chrome, b: [-0.95, 0.9, 1.0, 1.02], z: [0.66, 0.71], mirror: true, near: true}
+      - {c: chrome, b: [0.66, 0.9, 0.04], t: [0.7, 0.8, 0.02], z: [0.94, 1.04], near: true}
+  # The same decade without a roof (Salitre).
+  cabrio:
+    base: lights
+    parts:
+      - {c: lower, b: [-0.98, 0.98, 0.97], t: [-1, 1, 1], z: [0.28, 0.6]}
+      - {c: bonnet, b: [0.24, 1, 1], t: [0.24, 0.94, 0.86], z: [0.6, 0.92]}
+      - {c: paint, b: [-1, -0.46, 1], t: [-0.98, -0.46, 0.9], z: [0.6, 0.92]}
+      - {c: paint, b: [-0.46, 0.24, 0.84, 1], t: [-0.46, 0.24, 0.84, 0.94], z: [0.6, 0.9], mirror: true}
+      - {c: paint, b: [-1, -0.5, 0.84, 1], t: [-1.03, -0.9, 0.9, 0.98], z: [0.9, 1.1], mirror: true}
+      - {c: trim, b: [-0.46, 0.24, 0.84], z: [0.56, 0.64]}
+      - {c: seat, b: [-0.42, -0.22, 0.78], t: [-0.46, -0.32, 0.78], z: [0.64, 1.04]}
+      - {c: seat, b: [-0.06, 0.1, 0.78], t: [-0.1, -0.02, 0.78], z: [0.64, 1.04]}
+      - {c: person, b: [-0.02, 0.08, 0.2, 0.56], z: [0.8, 1.2], near: true}
+      - {c: skin, b: [-0.02, 0.07, 0.28, 0.48], z: [1.22, 1.46], near: true}
+      - {c: glass, b: [0.22, 0.28, 0.84], t: [0.14, 0.18, 0.72], z: [0.92, 1.24]}
+      - {c: chrome, b: [0.94, 1.05, 0.98], z: [0.36, 0.52], near: true}
+      - {c: chrome, b: [-1.05, -0.94, 0.98], z: [0.36, 0.52], near: true}
+      - {c: chrome, b: [-0.95, 0.9, 1.0, 1.02], z: [0.66, 0.71], mirror: true, near: true}
+  # Tall cab with a rounded back (Wexcombe).
+  blackcab:
+    base: lights
+    parts:
+      - {c: lower, b: [-0.97, 0.97, 0.97], t: [-1, 1, 1], z: [0.28, 0.62]}
+      - {c: bonnet, b: [0.4, 1, 0.8], t: [0.38, 0.95, 0.62], z: [0.62, 1.0]}
+      - {c: paint, b: [0.4, 0.98, 0.74, 1], t: [0.4, 0.9, 0.76, 0.94], z: [0.62, 0.82], mirror: true}
+      - {c: paint, b: [-1, 0.4, 1], t: [-0.95, 0.42, 0.94], z: [0.62, 1.04]}
+      - {c: glass, b: [-0.84, 0.44, 0.9], t: [-0.7, 0.2, 0.78], z: [1.04, 1.62]}
+      - {c: roof, b: [-0.78, 0.24, 0.82], t: [-0.6, 0.1, 0.66], z: [1.6, 1.78]}
+      - {c: paint, b: [-0.02, 0.05, 0.91], t: [-0.02, 0.05, 0.79], z: [1.04, 1.61], near: true}
+      - {c: paint, b: [-0.84, -0.6, 0.91], t: [-0.7, -0.54, 0.79], z: [1.04, 1.61], near: true}
+      - {c: sign, b: [0.02, 0.12, 0.34], z: [1.76, 1.9]}
+      - {c: chrome, b: [0.96, 1.015, 0.34], z: [0.56, 0.92], near: true}
+
+classes:
+  mini: mini
+  hatchback: hatchback
+  sedan: sedan
+  kombi: kombi
+  coupe: coupe
+  muscle: muscle
+  supersport: supersport
+  veteran: veteran
+  offroad: offroad
+  pickup: pickup
+  van: van
+  taxi: sedan
+  limo: limo
+  bus: bus
+  micro: bike
+
+cars:
+  kolobezka: {shape: kickscooter}
+  micro_scoot: {shape: kickscooter}
+  micro_moineau: {shape: scooter}
+  micro_ronzio: {shape: scooter}
+  micro_suzume: {shape: scooter}
+  spec_mototaxi: {shape: scooter}
+  spec_grill: {shape: foodtruck}
+  spec_trike: {shape: trike}
+  spec_rickshaw: {shape: rickshaw}
+  spec_coco: {shape: coco}
+  spec_tokek: {shape: tuktuk}
+  mini_tatu: {shape: beetle}
+  mini_canette: {shape: duck, colors: {roof: canvas}}
+  mini_fips: {shape: fips, colors: {roof: white}}
+  mini_momiji: {shape: hatchback, colors: {roof: white}}
+  hatch_briciola: {shape: mini}
+  lidovka: {shape: boxy}
+  sedan_sokol: {shape: boxy}
+  sedan_ceylan: {shape: boxy}
+  sedan_alborz: {shape: boxy}
+  sedan_ombu: {shape: boxy}
+  kombi_woody: {colors: {sides: wood}}
+  kombi_chenar:
+    parts: [{c: white, b: [-0.96, 0.92, 0.99, 1.01], z: [0.6, 0.74], mirror: true}]
+  coupe_salitre: {shape: cabrio}
+  van_dolmus: {shape: minibus}
+  van_hk_minibus: {shape: minibus, colors: {roof: cream, sides: cream}}
+  van_jangada: {shape: minibus, colors: {roof: white, sides: white}}
+  van_melati: {shape: minibus}
+  van_jacaranda:
+    shape: bus
+    colors: {roof: cream}
+    parts:
+      - {c: filete, b: [-0.98, 0.98, 0.985, 1.01], z: [0.96, 1.06], mirror: true}
+      - {c: yellow, b: [-0.98, 0.98, 0.985, 1.01], z: [0.8, 0.88], mirror: true, near: true}
+  bus_iskra: {shape: trolley, colors: {roof: white}}
+  bus_marchmont: {shape: decker}
+  bus_mueggel: {shape: decker}
+  # Taxis: the body and the lamp on its roof.
+  taxi_metro: {shape: sedan, parts: &taxi [
+    {c: sign, b: [-0.24, -0.1, 0.36], t: [-0.22, -0.12, 0.34], z: [1.44, 1.62]},
+    {c: checker, b: [-0.6, 0.3, 1.0, 1.015], z: [0.66, 0.76], mirror: true, near: true}]}
+  taxi_classic: {shape: fifties, parts: [
+    {c: sign, b: [-0.24, -0.1, 0.36], t: [-0.22, -0.12, 0.34], z: [1.48, 1.66]},
+    {c: checker, b: [-0.9, 0.86, 1.0, 1.025], z: [0.72, 0.82], mirror: true, near: true}]}
+  taxi_sokol: {shape: boxy, parts: &lamp [
+    {c: sign, b: [-0.24, -0.1, 0.34], t: [-0.22, -0.12, 0.32], z: [1.46, 1.64]},
+    {c: checker, b: [-0.6, 0.3, 1.0, 1.015], z: [0.68, 0.78], mirror: true, near: true}]}
+  taxi_ceylan: {shape: boxy, parts: *lamp}
+  taxi_alborz: {shape: boxy, colors: {roof: green, lower: green}, parts: [
+    {c: sign, b: [-0.24, -0.1, 0.34], t: [-0.22, -0.12, 0.32], z: [1.46, 1.64]}]}
+  taxi_ceibo: {shape: boxy, colors: {roof: yellow}, parts: [
+    {c: sign, b: [-0.24, -0.1, 0.34], t: [-0.22, -0.12, 0.32], z: [1.46, 1.64]}]}
+  taxi_panke: {shape: boxy, parts: [
+    {c: sign, b: [-0.24, -0.1, 0.34], t: [-0.22, -0.12, 0.32], z: [1.46, 1.64]}]}
+  taxi_hk_red: {shape: boxy, colors: {roof: white}, parts: [
+    {c: sign, b: [-0.24, -0.1, 0.34], t: [-0.22, -0.12, 0.32], z: [1.46, 1.64]}]}
+  taxi_almendra: {shape: fifties, colors: {roof: cream}, parts: [
+    {c: sign, b: [-0.24, -0.12, 0.3], t: [-0.22, -0.14, 0.28], z: [1.48, 1.64]}]}
+  taxi_kumo: {shape: boxy, colors: {roof: white}, parts: [
+    {c: sign, b: [-0.24, -0.1, 0.34], t: [-0.22, -0.12, 0.32], z: [1.46, 1.64]}]}
+  taxi_nusa: {shape: sedan, parts: [
+    {c: sign, b: [-0.24, -0.1, 0.34], t: [-0.22, -0.12, 0.32], z: [1.44, 1.62]}]}
+  taxi_tevere: {shape: sedan, parts: [
+    {c: sign, b: [-0.24, -0.1, 0.34], t: [-0.22, -0.12, 0.32], z: [1.44, 1.62]}]}
+  taxi_wexcombe: {shape: blackcab}
+
+# Traffic cars share one collision box; the shape goes by the colour (colour mod count).
+traffic: [sedan, hatchback, kombi]
+police:
+  shape: sedan
+  colors: {sides: door}
+  parts:
+    - {c: door, b: [-0.5, 0.3, 1.0, 1.012], t: [-0.5, 0.3, 0.95, 0.97], z: [0.5, 0.9], mirror: true}
+    - {c: bar, b: [-0.24, -0.1, 0.66], z: [1.44, 1.5]}
+    - {c: lampRed, b: [-0.23, -0.11, 0.06, 0.62], z: [1.5, 1.76]}
+    - {c: lampBlue, b: [-0.23, -0.11, -0.62, -0.06], z: [1.5, 1.76]}
