@@ -652,10 +652,8 @@ func (e *Env) toProto(g *workGraph) *pb.Graph {
 		if !ed.kept {
 			width = t.Roads.AlleyWidthLanes * t.LaneWidthM
 		}
-		name := ed.name
-		if e.C.City.NameBlocked(name) {
-			name = "" // city.yaml name_block: kept by its real name, shown unnamed
-		}
+		// city.yaml name_replace, name_block: kept by its real name, shown by another or unnamed
+		name := e.C.City.DisplayName(ed.name)
 		ni, ok := nameIdx[name]
 		if !ok {
 			ni = uint32(len(gp.Names))
