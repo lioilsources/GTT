@@ -28,8 +28,9 @@ Ve vrstvě, kterou hráč vidí (tunel zvlášť, `specs/camera.md`), se do dohl
 1. **Zaparkovaná auta** – tvar svého modelu, lak modelu nebo vlastní z garáže.
 2. **Provoz** – tvar `traffic[barva mod počet]` v barvě `color.traffic.bodies`.
 3. **Policie** – tvar `police` v `color.police.body`; na střeše maják, při pronásledování bliká
-   (`specs/police.md`).
+   (`specs/police.md`): svítí střídavě `lampRed` a `lampBlue`, zhaslá lampa je `lampOff`.
 4. **Auto hráče** – za autem (v kokpitu ne), s výskokem, přetočením a zatmíváním po vyproštění.
+5. **Duchové Spolu** – tvar modelu v laku hráče (F obecný tvar provozu), průhlednost jako dosud.
 
 - Rohy: `x · půldélka`, `y · půlšířka` kolizního obdélníku, `z` v herních metrech od vozovky.
 - Světlo plochy: svislá `0,74 + 0,26 · cos` úhlu ke slunci, vodorovná 1,08, mezi nimi podle svislé
@@ -42,5 +43,4 @@ Ve vrstvě, kterou hráč vidí (tunel zvlášť, `specs/camera.md`), se do dohl
 ## Omezení
 - Polepy a vlastní kola z garáže (`specs/garage.md`) 3D tvar neukazuje, jen lak.
 - Tramvaje, lodě a chodci zůstávají jako dosud.
-- Duchové Spolu: F kreslí obecný tvar provozu v barvě hráče, W dál placatý obrázek.
 - Když `car_meshes.json` chybí, klient kreslí původní kvádry.

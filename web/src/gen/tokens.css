@@ -862,6 +862,9 @@
   --color-car-shape-blue: #2B4C8C;
   --color-car-shape-bar: #2B2B33;
   --color-car-shape-door: #F2F2F2;
+  --color-car-shape-lampRed: #FF3B30;
+  --color-car-shape-lampBlue: #2F7BFF;
+  --color-car-shape-lampOff: #5A5F6B;
   --color-car-detail-muscle-stripe: #1B1B1FDD;
   --color-car-detail-taxi-sign: #FFF6D0;
   --color-car-detail-taxi-checker: #1B1B1F;
