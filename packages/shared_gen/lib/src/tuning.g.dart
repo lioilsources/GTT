@@ -2225,6 +2225,9 @@ class TuningMinigames {
         botao = TuningMinigamesBotao._(r.sub('botao')),
         mahjong = TuningMinigamesMahjong._(r.sub('mahjong')),
         xiangqi = TuningMinigamesXiangqi._(r.sub('xiangqi')),
+        domino = TuningMinigamesDomino._(r.sub('domino')),
+        skat = TuningMinigamesSkat._(r.sub('skat')),
+        truco = TuningMinigamesTruco._(r.sub('truco')),
         futevolei = TuningMinigamesFutevolei._(r.sub('futevolei')),
         pipa = TuningMinigamesPipa._(r.sub('pipa'));
 
@@ -2333,6 +2336,13 @@ class TuningMinigames {
 
   final TuningMinigamesXiangqi xiangqi;
 
+  /// M13 Havana, M16 Berlin, M20 Buenos Aires local games (specs/minigames/domino.md, skat.md, truco.md)
+  final TuningMinigamesDomino domino;
+
+  final TuningMinigamesSkat skat;
+
+  final TuningMinigamesTruco truco;
+
   /// M10 Rio local games (plans/M10_RIO.md bod 6)
   final TuningMinigamesFutevolei futevolei;
 
@@ -2386,6 +2396,9 @@ class TuningMinigames {
         'botao': botao.toJson(),
         'mahjong': mahjong.toJson(),
         'xiangqi': xiangqi.toJson(),
+        'domino': domino.toJson(),
+        'skat': skat.toJson(),
+        'truco': truco.toJson(),
         'futevolei': futevolei.toJson(),
         'pipa': pipa.toJson(),
       };
@@ -5111,6 +5124,172 @@ class TuningMinigamesXiangqi {
         'ai_error_pct': aiErrorPct,
         'max_plies': maxPlies,
         'fast_plies': fastPlies,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+/// M13 Havana, M16 Berlin, M20 Buenos Aires local games (specs/minigames/domino.md, skat.md, truco.md)
+class TuningMinigamesDomino {
+  TuningMinigamesDomino._(_R r)
+      : hand = r.i('hand'),
+        target = r.i('target'),
+        maxDeals = r.i('max_deals'),
+        aiErrorPct = r.il('ai_error_pct'),
+        partnerErrorPct = r.i('partner_error_pct'),
+        starMargins = r.il('star_margins'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// tiles per player of the double-nine set (55), the rest stays face down
+  int hand;
+
+  /// a pair with this many points ends the game
+  int target;
+
+  int maxDeals;
+
+  /// chance of a random legal move of the rivals by difficulty 1-5
+  List<int> aiErrorPct;
+
+  /// the same for the player's partner at every difficulty
+  int partnerErrorPct;
+
+  /// pair score lead for 3 and 2 stars
+  List<int> starMargins;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'hand': hand,
+        'target': target,
+        'max_deals': maxDeals,
+        'ai_error_pct': aiErrorPct,
+        'partner_error_pct': partnerErrorPct,
+        'star_margins': starMargins,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+class TuningMinigamesSkat {
+  TuningMinigamesSkat._(_R r)
+      : deals = r.i('deals'),
+        base = r.il('base'),
+        bidSuit = r.il('bid_suit'),
+        bidGrand = r.il('bid_grand'),
+        aiErrorPct = r.il('ai_error_pct'),
+        starMargins = r.il('star_margins'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s'),
+        trickHoldS = r.d('trick_hold_s');
+
+  /// everyone is forehand twice
+  int deals;
+
+  /// game value: diamonds, hearts, spades, clubs, grand
+  List<int> base;
+
+  /// hand strength for a suit bid of the NPC by difficulty 1-5
+  List<int> bidSuit;
+
+  /// hand strength for a grand bid
+  List<int> bidGrand;
+
+  /// chance of a random legal card by difficulty
+  List<int> aiErrorPct;
+
+  /// lead over the better rival for 3 and 2 stars
+  List<int> starMargins;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  /// UI only: a finished trick stays on the table this long
+  double trickHoldS;
+
+  Map<String, Object> toJson() => {
+        'deals': deals,
+        'base': base,
+        'bid_suit': bidSuit,
+        'bid_grand': bidGrand,
+        'ai_error_pct': aiErrorPct,
+        'star_margins': starMargins,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+        'trick_hold_s': trickHoldS,
+      };
+}
+
+class TuningMinigamesTruco {
+  TuningMinigamesTruco._(_R r)
+      : target = r.i('target'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiSamples = r.il('ai_samples'),
+        aiBluffPct = r.il('ai_bluff_pct'),
+        callPct = r.i('call_pct'),
+        acceptPct = r.i('accept_pct'),
+        raisePct = r.i('raise_pct'),
+        envidoCall = r.il('envido_call'),
+        envidoAccept = r.il('envido_accept'),
+        starMargins = r.il('star_margins'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// the short game (the long one is 30)
+  int target;
+
+  /// chance of a random card or answer by difficulty 1-5
+  List<int> aiErrorPct;
+
+  /// sampled rival hands per decision
+  List<int> aiSamples;
+
+  /// chance of a call without the cards for it
+  List<int> aiBluffPct;
+
+  /// win chance in % for calling truco
+  int callPct;
+
+  /// win chance in % for accepting it
+  int acceptPct;
+
+  /// win chance in % for raising it
+  int raisePct;
+
+  /// envido count for calling envido, real envido, falta envido
+  List<int> envidoCall;
+
+  /// envido count for accepting them
+  List<int> envidoAccept;
+
+  /// score lead for 3 and 2 stars
+  List<int> starMargins;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'target': target,
+        'ai_error_pct': aiErrorPct,
+        'ai_samples': aiSamples,
+        'ai_bluff_pct': aiBluffPct,
+        'call_pct': callPct,
+        'accept_pct': acceptPct,
+        'raise_pct': raisePct,
+        'envido_call': envidoCall,
+        'envido_accept': envidoAccept,
+        'star_margins': starMargins,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
       };
