@@ -331,7 +331,12 @@ type TerrainTuning struct {
 		BridgeOverWaterM  float64 `yaml:"bridge_over_water_m"`
 		ShadeStrength     float64 `yaml:"shade_strength"`
 		ProfileFairPasses int     `yaml:"profile_fair_passes"`
-		ElevatedFlag      struct {
+		ParallelRoads     struct {
+			Passes  int     `yaml:"passes"`
+			MarginM float64 `yaml:"margin_m"`
+			MaxM    float64 `yaml:"max_m"`
+		} `yaml:"parallel_roads"`
+		ElevatedFlag struct {
 			AboveM  float64 `yaml:"above_m"`
 			RunM    float64 `yaml:"run_m"`
 			BuriedM float64 `yaml:"buried_m"`
@@ -436,6 +441,7 @@ func (t *Tuning) check() error {
 		"terrain.pipeline.road_strip.max_m":      tp.RoadStrip.MaxM,
 		"terrain.pipeline.elevated_flag.above_m": tp.ElevatedFlag.AboveM, "terrain.pipeline.elevated_flag.run_m": tp.ElevatedFlag.RunM, "terrain.pipeline.elevated_flag.buried_m": tp.ElevatedFlag.BuriedM,
 		"terrain.pipeline.trench.margin_m": tp.Trench.MarginM, "terrain.pipeline.trench.max_m": tp.Trench.MaxM, "terrain.pipeline.trench.share": tp.Trench.Share,
+		"terrain.pipeline.parallel_roads.passes": float64(tp.ParallelRoads.Passes), "terrain.pipeline.parallel_roads.margin_m": tp.ParallelRoads.MarginM, "terrain.pipeline.parallel_roads.max_m": tp.ParallelRoads.MaxM,
 		"terrain.pipeline.conform_fit.passes": float64(tp.ConformFit.Passes), "terrain.pipeline.sun.altitude_deg": tp.Sun.AltitudeDeg,
 		"terrain.lod.grid_m": tt.Lod.GridM, "terrain.lod.chunks": float64(tt.Lod.Chunks), "terrain.lod.block_merge_m": tt.Lod.BlockMergeM,
 		"terrain.lod.simplify_m": tt.Lod.SimplifyM, "terrain.lod.parkland_height_m": tt.Lod.ParklandHeightM,

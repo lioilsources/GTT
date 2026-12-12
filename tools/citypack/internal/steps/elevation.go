@@ -243,6 +243,7 @@ func Elevation(e *Env) error {
 		DepthWaterM: tt.Tunnel.DepthWaterM, DepthLandM: tt.Tunnel.DepthLandM, TunnelGrade: tt.Tunnel.MaxGrade,
 		StepM: tp.ProfileStepM, WindowM: window, ElevatedM: tp.ElevatedM,
 		GradeTolM: tp.GradeTolM, GradePasses: tp.GradePasses, ZTolM: tp.ZTolM, FairPasses: tp.ProfileFairPasses,
+		CouplePasses: tp.ParallelRoads.Passes, CoupleMarginM: tp.ParallelRoads.MarginM, CoupleMaxM: tp.ParallelRoads.MaxM,
 	}
 	decks := map[string]float64{}
 	for _, l := range e.C.Landmarks {
@@ -350,6 +351,11 @@ func Elevation(e *Env) error {
 			}
 		}
 	}
+	for _, over := range []float64{0.6, 1.2} {
+		o := roadOverlap(gz, over)
+		slog.Info("elevation: road under a parallel road", "samples", o.Samples, "over_m", over, "count", o.Over,
+			"share", fmt.Sprintf("%.2f %%", 100*o.Share()), "worst_m", fmt.Sprintf("%.1f", o.WorstM), "at", o.WorstAt)
+	}
 	for k, l := range levels {
 		rep.WaterLevels[k] = (l - z0) * tt.Exaggeration
 	}
@@ -388,7 +394,7 @@ func Elevation(e *Env) error {
 	if res.Residual > tp.GradeTolM {
 		slog.Warn("elevation: grade conflict", "worst", res.Worst)
 	}
-	slog.Info("elevation", "source", rep.Source, "z0", z0, "clamped", rep.Clamped, "passes", rep.Passes, "relaxed_pins", res.Relaxed,
+	slog.Info("elevation", "source", rep.Source, "z0", z0, "clamped", rep.Clamped, "passes", rep.Passes, "relaxed_pins", res.Relaxed, "coupled", res.Coupled,
 		"residual_m", fmt.Sprintf("%.3f", rep.ResidualM), "stairs", len(rep.Stairs),
 		"terrain_m", fmt.Sprintf("%.1f..%.1f", rep.MinZ, rep.MaxZ))
 	return writeJSON(out, rep)

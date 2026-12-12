@@ -60,7 +60,11 @@ type Params struct {
 	GradeTolM    float64 // grade_clamp stops below this excess
 	GradePasses  int
 	ZTolM        float64 // inserted samples within this of the straight profile are dropped
-	FairPasses   int     // fairing after the clamp: Laplacian passes on chain samples (0 = off)
+	// Couple: ground roads drawn over each other share one height (v7); 0 passes = off.
+	CouplePasses  int
+	CoupleMarginM float64 // beyond the covering road's corridor
+	CoupleMaxM    float64 // pairs further apart than this stay apart
+	FairPasses    int     // fairing after the clamp: Laplacian passes on chain samples (0 = off)
 }
 
 // Edge is one graph edge as the profile sees it.
@@ -104,6 +108,7 @@ type Result struct {
 	Residual float64
 	Worst    string // the link with the residual, for the report
 	Relaxed  int    // pin bounds relaxed to resolve conflicts
+	Coupled  int    // ground samples tied to a road drawn over them
 	// Ground marks samples on layer 0 per edge vertex (for conform).
 	GroundPt [][]bool
 }
@@ -319,35 +324,50 @@ func Profile(in Input, p Params) Result {
 		start[i] = vs[i].z
 	}
 	res := Result{}
+	gradePass := func() float64 {
+		worst := 0.0
+		for _, l := range links {
+			a, b := &vs[l.a], &vs[l.b]
+			d := b.z - a.z
+			ex := math.Abs(d) - l.grade*l.l
+			if ex <= 0 {
+				continue
+			}
+			worst = math.Max(worst, ex)
+			sgn := math.Copysign(1, d) // b is higher when d > 0
+			switch {
+			case !a.fixed && !b.fixed:
+				a.z += sgn * ex / 2
+				b.z -= sgn * ex / 2
+			case !a.fixed:
+				a.z += sgn * ex
+			case !b.fixed:
+				b.z -= sgn * ex
+			}
+			a.z = math.Min(math.Max(a.z, a.lo), a.hi)
+			b.z = math.Min(math.Max(b.z, b.lo), b.hi)
+		}
+		return worst
+	}
 	clampPasses := func() {
 		for pass := 0; pass < p.GradePasses; pass++ {
-			worst := 0.0
-			for _, l := range links {
-				a, b := &vs[l.a], &vs[l.b]
-				d := b.z - a.z
-				ex := math.Abs(d) - l.grade*l.l
-				if ex <= 0 {
-					continue
-				}
-				worst = math.Max(worst, ex)
-				sgn := math.Copysign(1, d) // b is higher when d > 0
-				switch {
-				case !a.fixed && !b.fixed:
-					a.z += sgn * ex / 2
-					b.z -= sgn * ex / 2
-				case !a.fixed:
-					a.z += sgn * ex
-				case !b.fixed:
-					b.z -= sgn * ex
-				}
-				a.z = math.Min(math.Max(a.z, a.lo), a.hi)
-				b.z = math.Min(math.Max(b.z, b.lo), b.hi)
-			}
+			worst := gradePass()
 			res.Passes++
 			// Converge well below the tolerance so validated grades stay within max_grade.
 			if worst < p.GradeTolM/10 {
 				return
 			}
+		}
+	}
+	// 6a. couple: roads drawn over each other are pulled to one height while the grades hold; the
+	// clamp that follows has the last word, so a pair the grades keep apart never makes stairs.
+	var cs []coupling
+	if p.CouplePasses > 0 {
+		cs = couplings(vs, links, in.Edges, p.CoupleMarginM, p.CoupleMaxM)
+		res.Coupled = len(cs)
+		for pass := 0; pass < p.CouplePasses; pass++ {
+			pull(vs, cs, 0.5)
+			gradePass()
 		}
 	}
 	// Pins that cannot all hold (a deck meeting a tunnel, a clearance next to a steep portal)
@@ -445,6 +465,7 @@ func Profile(in Input, p Params) Result {
 				}
 				v.z = math.Min(math.Max(0.5*v.z+0.5*sz/sw, v.lo), v.hi)
 			}
+			pull(vs, cs, 1)
 		}
 		clampPasses()
 	}
