@@ -1,5 +1,5 @@
-# Curated Rome spots (same rules as nyc/spots.yaml). Generic catalog games only (no kviz, no
-# city-only games of other cities); Rome's own games come with their PRs.
+# Curated Rome spots (same rules as nyc/spots.yaml). Generic catalog games (no kviz, no
+# city-only games of other cities) and Rome's own game, scopa.
 # Commercial places keep a fictional name (R10); the point is a real location of that kind.
 # No ferry: the Tiber has no regular passenger line inside the area (plans/M17_RIM.md).
 spots:
@@ -22,6 +22,8 @@ spots:
   - {id: porta_capena_drift, kind: plaza, name: Piazza di Porta Capena, lat: 41.88350, lon: 12.48900, minigame: drift}
   - {id: ghetto_reversi, kind: cafe, name: Caffè del Portico, lat: 41.89250, lon: 12.47750, minigame: reversi}
   - {id: termini_hockey, kind: cafe, name: Sala Giochi Marsala, lat: 41.90050, lon: 12.50300, minigame: hokej}
+  # Local game of the city (specs/minigames/scopa.md, plans/M17_RIM.md 6)
+  - {id: cosimato_scopa, kind: bar, name: Bar del Settebello, lat: 41.88790, lon: 12.47010, minigame: scopa}
   # Player garage (specs/cars.md)
   - {id: ludovisi_garage, kind: garage, name: Rimessa Ludovisi, lat: 41.90800, lon: 12.49000}
   # Ringing phone booths (specs/booths.md)

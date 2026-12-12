@@ -31,10 +31,10 @@ packs:
         sha256: 5b9b7f217b55af3988a1b360bc602a070ac7603bd59db21e758bf33412eb228a
         overture_release: 2026-11-18.0
     jakarta:
-        version: 1869e077d242
-        tag: pack-jakarta-1869e077d242
-        asset: jakarta-1869e077d242.tar.gz
-        sha256: 1869e077d2424ac90f38dfcd84470efd51a8144363ff05350502bb47a3deada7
+        version: 39b68339fc7e
+        tag: pack-jakarta-39b68339fc7e
+        asset: jakarta-39b68339fc7e.tar.gz
+        sha256: 39b68339fc7e458551c0c0ef2b796f469b751dd5673279a5df074da455c7ba84
         overture_release: 2026-11-18.0
     london:
         version: 15e966f46b23
@@ -73,16 +73,16 @@ packs:
         sha256: 6894479d34ad7c7245520c79b0dd98c3f6e99824f5e24bd490814fac1d926668
         overture_release: 2026-11-18.0
     rome:
-        version: d45b4f558d69
-        tag: pack-rome-d45b4f558d69
-        asset: rome-d45b4f558d69.tar.gz
-        sha256: d45b4f558d69f9ae94af20b6bb13be9db65bffa1b6e2e9aabe52d49c22d1ce0f
+        version: 832172b4f7ee
+        tag: pack-rome-832172b4f7ee
+        asset: rome-832172b4f7ee.tar.gz
+        sha256: 832172b4f7ee247f231037d689861f9a984fa578c514180592bf5491ae74f45d
         overture_release: 2026-11-18.0
     tehran:
-        version: c2e1da694584
-        tag: pack-tehran-c2e1da694584
-        asset: tehran-c2e1da694584.tar.gz
-        sha256: c2e1da69458413dcdc2cebe43e75caa4394a3b5b3a1ca79e60e7664dfa23db31
+        version: f83b617c282d
+        tag: pack-tehran-f83b617c282d
+        asset: tehran-f83b617c282d.tar.gz
+        sha256: f83b617c282d4bc9254672bb5739cf35f6677b108ee6d4b9f6bf526dc623e749
         overture_release: 2026-11-18.0
     tokyo:
         version: 636a57e7c794
