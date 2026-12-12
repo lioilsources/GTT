@@ -17,14 +17,14 @@ Zadání: [Prompts/](Prompts/) (00–07), postup: [plans/PROGRESS.md](plans/PROG
 | | |
 |---|---|
 | Města s balíčkem | 15 |
-| Minihry v katalogu | 48 (web 48, Flutter 48) |
+| Minihry v katalogu | 51 (web 48, Flutter 48) |
 | Auta | 58 |
 | Památky | 387 |
 | Skity NPC | 310 |
 | Testy | 3408 / 3408 prochází (2026-12-10T21:51) |
-| Funkce (`parity.yaml`) | 145 v obou klientech, 0 jen web, 0 jen Flutter, 6 rozpracováno |
+| Funkce (`parity.yaml`) | 145 v obou klientech, 0 jen web, 0 jen Flutter, 9 rozpracováno |
 
-_Stav k 2026-12-11, generuje `metro progress`._
+_Stav k 2026-12-12, generuje `metro progress`._
 <!-- /metro:status -->
 
 ## Parametry URL (web)
