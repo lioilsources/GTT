@@ -11,7 +11,7 @@ import 'package:world_engine/world_engine.dart';
 
 import 'metropole_game.dart';
 import 'paint/relief.dart';
-import 'paint/trams_painter.dart' show tramDecker;
+import 'paint/trams_painter.dart' show tramBodyColor, tramDecker;
 
 /// A car-like box of the 3D views drawn for another module (Spolu ghosts): position, heading,
 /// road layer, half length and width, ARGB colour and opacity.
@@ -710,6 +710,7 @@ class Scene3D {
     if (trams != null) {
       // Double-decker (specs/trams.md v4): narrower, twice as tall, two window bands and a cream band.
       final decker = tramDecker(t.trams, game.city.id);
+      final tramBody = tramBodyColor(game.city.id);
       final hl = t.trams.carLengthM / 2, hw = t.trams.carWidthM / 2 * (decker ? t.trams.deckerWidthFrac : 1.0);
       for (final c in trams.items) {
         if (!pick.tram(c)) continue;
@@ -728,12 +729,12 @@ class Scene3D {
         } else if (c.tram.swayAge >= 0 && c.tram.sway(t.ram.tramSwayRad, t.ram.tramSwayS) != 0) {
           // Sway after a hit (specs/ram.md 6): the body tilts about its long axis.
           final roll = c.tram.sway(t.ram.tramSwayRad, t.ram.tramSwayS);
-          m.turnedBox(c.x, c.y, z + 0.3, c.heading, 0, roll, 0, 0, 1.3, hl, hw, 1.3, const ui.Color(Tokens.colorTramsBody),
+          m.turnedBox(c.x, c.y, z + 0.3, c.heading, 0, roll, 0, 0, 1.3, hl, hw, 1.3, tramBody,
               sunX: ux, sunY: uy);
           m.turnedBox(c.x, c.y, z + 0.3, c.heading, 0, roll, 0, 0, 1.7, hl * 0.97, hw * 1.01, 0.4,
               const ui.Color(Tokens.colorTramsWindow), sunX: ux, sunY: uy, topLight: 0.8);
         } else {
-          m.box(c.x, c.y, z + 0.3, c.heading, hl, hw, 2.6, const ui.Color(Tokens.colorTramsBody), sunX: ux, sunY: uy);
+          m.box(c.x, c.y, z + 0.3, c.heading, hl, hw, 2.6, tramBody, sunX: ux, sunY: uy);
           m.box(c.x, c.y, z + 1.6, c.heading, hl * 0.97, hw * 1.01, 0.8, const ui.Color(Tokens.colorTramsWindow),
               sunX: ux, sunY: uy, topLight: 0.8);
         }

@@ -267,7 +267,7 @@ class MetropoleGame extends Game {
     _applySkin();
     _tramsPainter = city.trams.isEmpty
         ? null
-        : TramsPainter(city.trams, tuning.trams, decker: tramDecker(tuning.trams, city.id));
+        : TramsPainter(city.trams, tuning.trams, decker: tramDecker(tuning.trams, city.id), cityId: city.id);
     camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
     // Every rescue move (specs/flow.md) puts the car elsewhere at once: the camera follows.
     drive.onRescue = (_) => camera.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
