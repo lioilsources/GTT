@@ -35,6 +35,8 @@ import { baseHeight } from './render/geometry';
 import { ShipView } from './render/shipView';
 import { FarSceneryView } from './render/farScenery';
 import { TramView, tramDecker } from './render/tramView';
+import type { CarMeshPack } from './render/carShapes';
+import { CarShapeScene } from './render/carShapeScene';
 import { CockpitBodyView, type BodySources } from './render/cockpitBodies';
 import { installPassport } from './passport/hud';
 import { overlays, PauseGate } from './pause';
@@ -248,6 +250,15 @@ async function main(): Promise<void> {
     });
   }
   pedView.terrain = city.terrain;
+  // 3D car shapes of the chase and cockpit views (specs/cars3d.md); without the file the old boxes stay.
+  void json<CarMeshPack>('content/car_meshes.json').then((pack) => {
+    view.setShapes(new CarShapeScene(view.scene, pack, {
+      traffic: drive.traffic?.cars ?? [], parked: fleet.parked, specs: fleet.specs,
+      parkedRam: (p) => drive.ram.parkedOf(p)?.ram ?? null, heightOf: bodyHeight, peers: () => view.shapePeers,
+    }, tuning));
+    // The cockpit boxes are left to the trams.
+    bodySources.traffic = bodySources.parked = [];
+  }).catch((e: unknown) => console.warn('no 3D car shapes', e));
   // Police and wanted level (specs/police.md).
   const police = installPolice({ drive, cars: fleet, tuning, t, hud: $('hud'), scene: view.scene });
   // Vehicle ground shadows in the city skin's colour by day (specs/style.md).
@@ -800,6 +811,7 @@ async function main(): Promise<void> {
     // Test drive countdown in game time (specs/testdrive.md "Odpočet").
     carsHud.tick(stepDt);
     pt0 = profile.lap('hooks', pt0);
+    police.setShadowsOnly(view.shapesOn);
     police.update(stepDt, dt);
     pt0 = profile.lap('police', pt0);
     phone.update(dt);
@@ -836,6 +848,7 @@ async function main(): Promise<void> {
     }
     pedView.update(peds);
     pt0 = profile.lap('peds', pt0);
+    if (trafficView) trafficView.shadowsOnly = view.shapesOn;
     trafficView?.update(view.rig.x, view.rig.y, view.rig.visibleRadius(size.w, size.h, tuning), c.layer);
     tramView?.update(c.layer);
     cockpitBodies.update(view.cockpit, bodySources, c.layer, c.x, c.y, tuning.camera.cockpit.nearWorldM + tuning.camera.cockpit.forwardM, bodyHeight);
