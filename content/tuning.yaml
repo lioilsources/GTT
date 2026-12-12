@@ -2355,3 +2355,8 @@ gamepad:
               options: none, menu: close, l3: none, r3: none, up: nav, down: nav, left: nav, right: nav}
     minigame: {a: pointer, b: pause, x: none, y: none, l1: none, r1: none, l2: none, r2: none,
                options: none, menu: pause, l3: none, r3: none, up: nav, down: nav, left: nav, right: nav}
+
+# Downloadable cities of the app (specs/cities.md v5), client F only.
+city_bundles:
+  connect_timeout_s: 15.0
+  stall_timeout_s: 30.0         # no data for this long = the download failed

@@ -1,0 +1,93 @@
+# Written by `metro bundles publish`; `metro sync` gives it to the app. Do not edit by hand.
+cities:
+    berlin:
+        version: eb48210a003d
+        content: eb48210a003da09adacddcc15e4d5ef36ebd0025e46a1fea18b598c868943a94
+        tag: city-berlin-eb48210a003d
+        asset: city-berlin-eb48210a003d.tar.gz
+        sha256: 760a1c1f560f055a3a0b07668fe4db1a1825a71fafc47431236acdb44072dd60
+        bytes: 19094339
+    buenosaires:
+        version: 29e33660e1a7
+        content: 29e33660e1a7768db09f2613dfb4d7cd5b07e367cc7ab4f66717cbdbf7db02a4
+        tag: city-buenosaires-29e33660e1a7
+        asset: city-buenosaires-29e33660e1a7.tar.gz
+        sha256: 7366514a7a7303316088c04678e7642112f3eebf7f4323b3bfc1032665079d20
+        bytes: 17415192
+    havana:
+        version: 049d8f6a0bc8
+        content: 049d8f6a0bc857e27817afabf9aa285f7ceb175a3f452c94959484169e42646f
+        tag: city-havana-049d8f6a0bc8
+        asset: city-havana-049d8f6a0bc8.tar.gz
+        sha256: beead5521ea65249d420c6ca5d3c487cb3671314638826f7c3f1414f6cb8717c
+        bytes: 16493206
+    hongkong:
+        version: b845baf46b37
+        content: b845baf46b37cc6194c002742723a7cc63312db9093ac47e07943feb42d7850f
+        tag: city-hongkong-b845baf46b37
+        asset: city-hongkong-b845baf46b37.tar.gz
+        sha256: c77e7dcd424c001c685bbc48c779d0439d36a89f1449ba927e028dde3a6628d8
+        bytes: 14802007
+    istanbul:
+        version: 5f58ac793b58
+        content: 5f58ac793b5844f1509f52138ae164e9a38c2cfced9a7ddf7f3abf456682ff9c
+        tag: city-istanbul-5f58ac793b58
+        asset: city-istanbul-5f58ac793b58.tar.gz
+        sha256: 35a3c5441e76c4be9dc2b9e83bddb6cd8b531c93abf4e1ccbf1d3f2a7c3b7ee5
+        bytes: 20180543
+    jakarta:
+        version: 001e3682b284
+        content: 001e3682b28402b124307f8f057a3de9bafe105c9a2e1ae1d1e501f7d63e0f0b
+        tag: city-jakarta-001e3682b284
+        asset: city-jakarta-001e3682b284.tar.gz
+        sha256: ecea8231f9e0b640214b21faa30dbfa5656a4472bf1699fc0771de2e264ab3ce
+        bytes: 23090349
+    london:
+        version: 1471e584dbfe
+        content: 1471e584dbfeb9d75c2bd85d809c5d5f3d0f42c7b2b67a53e6fe6c073982f763
+        tag: city-london-1471e584dbfe
+        asset: city-london-1471e584dbfe.tar.gz
+        sha256: 8be76e1d1191e169a45dbd9f4db0d4af95149e600cb57035c1b0a2d804ff62a1
+        bytes: 17263773
+    moscow:
+        version: d351bdd7d383
+        content: d351bdd7d38383d17707797262ea57e011440cc349dddd797c1ee34b382583b9
+        tag: city-moscow-d351bdd7d383
+        asset: city-moscow-d351bdd7d383.tar.gz
+        sha256: 8d374614deba5373f73e8a127949dd3be383a6491338c49d538dd4d72f2e25bf
+        bytes: 24123183
+    paris:
+        version: 72bfe39e08ca
+        content: 72bfe39e08ca86f7758f600ab0eecc7d093b8b5568e99ff8e99793e839eac093
+        tag: city-paris-72bfe39e08ca
+        asset: city-paris-72bfe39e08ca.tar.gz
+        sha256: 0737fd5a9e82b1232a2b2272f21be2ef704a71b62886bfd7bf7838cc611434a6
+        bytes: 19970068
+    rio:
+        version: 0c49f3549ffd
+        content: 0c49f3549ffd0c42737c95715e86fe9010e345ae25ef53d72ca4a74a8c06627c
+        tag: city-rio-0c49f3549ffd
+        asset: city-rio-0c49f3549ffd.tar.gz
+        sha256: ab25774927ceabfb2564f935c1771f550d7c77409fd4ba1c90509cded0ad7dbc
+        bytes: 20852826
+    rome:
+        version: b2784c40acf0
+        content: b2784c40acf03ef3ec9004a328d7605cecf2df0c1c64fc4412dc3e9a13fd1f15
+        tag: city-rome-b2784c40acf0
+        asset: city-rome-b2784c40acf0.tar.gz
+        sha256: 950ff246189ab234209e8b62d3e8db34e7f7ecb2efaea5cc61bfeb1202353afd
+        bytes: 17054723
+    tehran:
+        version: 29f398d210fc
+        content: 29f398d210fcb51b3e9ce10c9e83acdd90a6f80386891f58e38dfb2058e100fe
+        tag: city-tehran-29f398d210fc
+        asset: city-tehran-29f398d210fc.tar.gz
+        sha256: 57db767f81dc95c7e4758cf50a1461c1711c370a643412b61d9b165cda91acf4
+        bytes: 18333463
+    tokyo:
+        version: 8c3cab71e8db
+        content: 8c3cab71e8dbacac3d192fc53bf3c48eb0df79605dcf8e1b2fe972d5e42a1fe9
+        tag: city-tokyo-8c3cab71e8db
+        asset: city-tokyo-8c3cab71e8db.tar.gz
+        sha256: 5aea77318bf3eb3db3efe0b5db9cc247c43b900b45e106b16daffcf368c11fc8
+        bytes: 21588275

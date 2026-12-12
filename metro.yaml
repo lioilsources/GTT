@@ -11,5 +11,12 @@ owners:
 # One-off branches allowed to touch every path (the D0 bootstrap that wires both clients up).
 bootstrap_branches: [shared/d0]
 
-# Cities whose packs `metro sync` bundles into the app (the first city ships with the install).
+# Every playable city, in CityId order (coop rooms and saves use the index: only append). The web
+# and the tests get all of them from `metro sync`.
 bundle_cities: [nyc, prague, tokyo, moscow, istanbul, rio, hongkong, havana, paris, london, berlin, rome, tehran, jakarta, buenosaires]
+
+# Cities inside the app (specs/cities.md v5); the others are downloaded one by one. The Flutter
+# asset list (app/pubspec.yaml) must name exactly these.
+free_cities: [nyc, prague]
+# Release assets of `metro bundles publish`: <bundle_url>/<tag>/<asset>.
+bundle_url: https://github.com/lioilsources/GTT/releases/download

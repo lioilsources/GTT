@@ -2,6 +2,8 @@
 //
 //	metro gen [--check]                 generate shared_gen (Dart) and web/src/gen (TS)
 //	metro sync                          copy runtime files into app/assets/shared and web/public/shared
+//	metro bundles publish [city...]     upload changed city bundles of the app, pin them in city_bundles.lock
+//	metro bundles check                 fail when a bundle is older than its pack or art
 //	metro validate                      check content against schema/
 //	metro guard [--base origin/main]    fail when a branch touches paths of another session
 //	metro vectors check                 validate vector files
@@ -23,6 +25,7 @@ import (
 	"strings"
 	"time"
 
+	"metro/internal/bundles"
 	"metro/internal/gen"
 	"metro/internal/guard"
 	"metro/internal/msync"
@@ -52,6 +55,23 @@ func main() {
 		fail(runGen(root, *check))
 	case "sync":
 		fail(msync.Sync(root))
+	case "bundles":
+		if len(args) == 0 {
+			usage()
+		}
+		switch args[0] {
+		case "publish":
+			fail(bundles.Publish(root, args[1:]))
+		case "check":
+			stale, err := bundles.Check(root)
+			fail(err)
+			if len(stale) > 0 {
+				fail(fmt.Errorf("stale city bundles: %s (run `metro bundles publish`)", strings.Join(stale, ", ")))
+			}
+			slog.Info("bundles ok")
+		default:
+			usage()
+		}
 	case "validate":
 		failAll(validate.Run(root))
 		slog.Info("validate ok")
@@ -272,7 +292,7 @@ func runGuard(root, base string) error {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: metro gen [--check] | sync | validate | guard [--base B] | vectors check | vectors record --client C --module M | parity report [--release] | progress [--tests|--check] | stats | stuckmap <city> [stuck.log] [--drive-min M] [--out F]")
+	fmt.Fprintln(os.Stderr, "usage: metro gen [--check] | sync | bundles publish [city...] | bundles check | validate | guard [--base B] | vectors check | vectors record --client C --module M | parity report [--release] | progress [--tests|--check] | stats | stuckmap <city> [stuck.log] [--drive-min M] [--out F]")
 	os.Exit(2)
 }
 
