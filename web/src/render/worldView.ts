@@ -45,6 +45,8 @@ import type { Look } from '../garage/rules';
 import { RESCUE_ANIM_S } from '../drive/flow';
 import { hopArc, hopFlip, hopRoll } from '../drive/hop';
 import type { CarFleet } from '../cars/fleet';
+import type { CarShapeScene } from './carShapeScene';
+import type { GhostCar } from './coopView';
 import { CarSpriteView, LIGHTS_BRAKE, LIGHTS_FULL, LIGHTS_OFF } from './carSprites';
 import { lookPaint } from '../garage/looks';
 import { paintHex } from '../cars/shape';
@@ -298,6 +300,8 @@ export class WorldView {
     /** Box sides of the chase view and the mode the parts are set up for (null = not yet). */
     sides: Mesh;
     chase: boolean | null;
+    /** The flat body and wheels, hidden under the 3D shape. */
+    flat: TransformNode[];
   };
   /**
    * Looks of own cars (specs/garage.md "Kreslení"): the driven car's (null for a stolen car or no
@@ -323,6 +327,7 @@ export class WorldView {
   private fleet: CarFleet | null = null;
   private parkedMesh: Mesh | null = null;
   private parkedVersion = -1;
+  private parkedShaped = false;
   /**
    * Car sprites (specs/art.md v2 "Auta"): atlases and three thin-instance meshes shared with
    * traffic and patrols; null until the fleet is set. Cars without a sprite stay procedural.
@@ -488,6 +493,22 @@ export class WorldView {
   /** The chase view is drawn this frame. */
   get chase(): boolean {
     return this.chaseOn;
+  }
+
+  /** The 3D car shapes (specs/cars3d.md), set once content/car_meshes.json is in. */
+  private shapes: CarShapeScene | null = null;
+  /** Peer ghosts (Spolu) of this frame for the shapes. */
+  shapePeers: readonly GhostCar[] = [];
+
+  setShapes(s: CarShapeScene): void {
+    this.shapes = s;
+    this.carParts.chase = null;
+    this.parkedVersion = -1;
+  }
+
+  /** Cars are drawn as 3D shapes this frame; the flat drawings keep only their ground shadows. */
+  get shapesOn(): boolean {
+    return this.chaseOn && this.shapes !== null;
   }
 
   /** Puts a mesh in the world layer; [depth]: also drawn depth-only under the dynamic layer. */
@@ -980,7 +1001,13 @@ export class WorldView {
     if (sp && look) sp.requireDecals([[car.spec.id, look.decal ?? 0]]);
     const sprite = (this.carSprite = !!sp && sp.has(car.spec.id, look?.decal ?? 0));
     const top = sprite ? 0.035 : carTris(body, car.spec, hl, hw, car.axleOffset, 0, 0, 0, z - 0.01, night, false, false, undefined, look) - 0.01;
-    if (!sprite) this.mesh('car-body', body, this.flatMat, true, false).parent = root;
+    // What lies flat on the road and goes when the 3D shape is drawn (specs/cars3d.md).
+    const flat: TransformNode[] = [];
+    if (!sprite) {
+      const b = this.mesh('car-body', body, this.flatMat, true, false);
+      b.parent = root;
+      flat.push(b);
+    }
     const shadow = new Tris();
     carShadowTris(shadow, car.spec, hl, hw, z - 0.01, this.palette.shadow);
     this.mesh('car-shadow', shadow, this.flatMat, true, false).parent = shadowNode;
@@ -1049,10 +1076,11 @@ export class WorldView {
       w.parent = root;
       w.position.set(cx, 0, cy);
       this.mesh('tyre', tyre, this.flatMat, false, false).parent = w;
+      flat.push(w);
       if (r.front) wheels.push(w);
     }
     this.carParts = { wheels, brake, reverse, cone: coneMesh, root: holder, lights: !micro, lift, top: root, under, shadow: shadowNode, glow,
-      spriteLights, topH: top, sides, chase: null };
+      spriteLights, topH: top, sides, flat, chase: null };
   }
 
   setFleet(f: CarFleet): void {
@@ -1069,7 +1097,9 @@ export class WorldView {
 
   private updateParked(): void {
     const f = this.fleet;
-    if (!f || f.version === this.parkedVersion) return;
+    const shaped = this.shapesOn;
+    if (!f || (f.version === this.parkedVersion && shaped === this.parkedShaped)) return;
+    this.parkedShaped = shaped;
     this.parkedVersion = f.version;
     this.parkedMesh?.dispose();
     const looks = this.looks;
@@ -1079,7 +1109,7 @@ export class WorldView {
     if (sp && lookOf) sp.requireDecals(f.parked.map((p) => [p.carId, lookOf(p)?.decal ?? 0] as [string, number]));
     // Parked cars stand on the ground layer; on relief each mesh piece is moved to its car's height.
     const t = parkedTris(f.parked, f.specs, this.tuning.carScale, this.tuning.drive.axleOffset, Z.car, this.palette.shadow,
-      lookOf, glow, sp ? (p, look) => sp.has(p.carId, look?.decal ?? 0) : null,
+      lookOf, glow, shaped ? () => true : sp ? (p, look) => sp.has(p.carId, look?.decal ?? 0) : null,
       this.relief ? (p) => baseHeight(this.city.terrain, p.x, p.y, 0, 0) : null);
     this.parkedMesh = t.empty ? null : this.mesh('parked-cars', t, this.flatMat, true, false);
     if (!sp) return;
@@ -1133,10 +1163,32 @@ export class WorldView {
     }
     const glow = this.carParts.glow;
     if (glow) glow.visibility = glowStrength(this.palette.night, car.layer < 0, this.tuning.garage.glowDay) * alpha;
-    this.carParts.brake.setEnabled(this.carParts.lights && !this.carParts.spriteLights && car.braking && !car.reversing);
-    this.carParts.reverse.setEnabled(this.carParts.lights && car.reversing);
+    const shaped = this.shapesOn;
+    this.carParts.brake.setEnabled(!shaped && this.carParts.lights && !this.carParts.spriteLights && car.braking && !car.reversing);
+    this.carParts.reverse.setEnabled(!shaped && this.carParts.lights && car.reversing);
     this.updateHop();
     this.updateCarSprite(car);
+  }
+
+  /** The cars of the 3D views (specs/cars3d.md). */
+  private updateShapes(car: Car): void {
+    const s = this.shapes, on = this.shapesOn, p = this.carParts, pal = this.palette;
+    if (this.sprites) this.sprites.hidden = on;
+    if (!s) return;
+    if (!on) {
+      if (s.count > 0) s.clear();
+      return;
+    }
+    if (!this.cockpitOn) for (const n of [this.carRoot, p.root, p.lift]) n.computeWorldMatrix(true);
+    const looks = this.looks;
+    s.update({
+      x: car.x, y: car.y, reach: this.rig.nearM, inTunnel: car.layer < 0, night: pal.night, sunX: pal.sunX, sunY: pal.sunY, timeS: this.drive.time,
+      parkedLook: looks ? (c) => looks.parked(c) : null,
+      player: this.cockpitOn ? null : {
+        spec: car.spec, look: looks?.driven() ?? null, world: p.lift.getWorldMatrix(), hl: car.halfLength, hw: car.halfWidth,
+        braking: p.lights && car.braking && !car.reversing, alpha: Math.min(1, this.carAlpha),
+      },
+    });
   }
 
   /** The driven car's sprite instance, following the body node (lift and flip of a hop). */
@@ -1146,7 +1198,7 @@ export class WorldView {
     sp.begin('player');
     const top = this.carParts.top;
     // Cockpit (specs/camera.md): the driven car is not drawn.
-    if (!this.carSprite || !top.isEnabled(false) || this.cockpitOn) return;
+    if (!this.carSprite || !top.isEnabled(false) || this.cockpitOn || this.shapesOn) return;
     const look = this.looks?.driven() ?? null;
     const px = sp.size(car.spec.id)!, scale = this.tuning.carScale;
     const night = this.palette.night;
@@ -1179,11 +1231,15 @@ export class WorldView {
       // Chase view: the top drawing on the box's roof, the underside plate turned to face down at its
       // floor, the roll about the box's middle. From above: flat as before.
       const c = (p.chase = this.chaseOn);
-      p.top.position.y = c ? CHASE_BODY_M : 0;
+      // With the 3D shape nothing of it is drawn; the roll goes about the middle of the shape.
+      const shaped = this.shapesOn;
+      p.top.position.y = c && !shaped ? CHASE_BODY_M : 0;
       p.under.rotation.x = c ? Math.PI : 0;
       p.under.position.y = c ? p.topH : 0;
-      p.sides.setEnabled(c);
-      p.lift.setPivotPoint(new Vector3(0, c ? (CHASE_BODY_M + p.topH) / 2 : p.topH / 2, 0));
+      p.sides.setEnabled(c && !shaped);
+      for (const n of p.flat) n.setEnabled(!shaped);
+      const h = shaped ? this.shapes!.heightOf(this.drive.car.spec.id) : CHASE_BODY_M + p.topH;
+      p.lift.setPivotPoint(new Vector3(0, c ? h / 2 : p.topH / 2, 0));
     }
     if (this.chaseOn) {
       // Chase view (specs/terrain.md "Upřesnění T2"): a real 3D arc hopArc(t) metres over the ride
@@ -1213,7 +1269,8 @@ export class WorldView {
     // No headlight cone in the air (specs/world.md, as client F).
     const cone = coneShows({ night: this.palette.night, lights: p.lights, hop: hop.airborne, relief: this.relief, gap });
     if (p.cone.isEnabled(false) !== cone) p.cone.setEnabled(cone);
-    if (p.under.isEnabled(false) !== upside) p.under.setEnabled(upside);
+    const under = upside && !this.shapesOn;
+    if (p.under.isEnabled(false) !== under) p.under.setEnabled(under);
   }
 
   // ---------- props and skids
@@ -1536,6 +1593,7 @@ export class WorldView {
     const e = this.pose?.eye;
     this.ring.update(this.chaseOn, car.x, car.y, e?.x ?? 0, e?.y ?? 0, e?.z ?? 0, (t) => this.mesh('far-ring', t, this.flatMat));
     if (e) this.nature.setEye(e.x, e.y, e.z);
+    this.updateShapes(car);
     this.sprites?.flush();
     if (this.surface) this.surface.u = this.surfaceFrame();
     this.scene.render();
