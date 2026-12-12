@@ -933,7 +933,6 @@ class TuningCamera {
   /// specs/terrain.md: camera height above the smoothed ground (projection H)
   final TuningCameraTopdown topdown;
 
-  /// oblique view, web only (T2)
   final TuningCameraChase chase;
 
   /// specs/camera.md: the top-down view, this many times wider (both clients)
@@ -978,13 +977,16 @@ class TuningCameraTopdown {
   static const keys = ['height_m'];
 }
 
-/// oblique view, web only (T2)
 class TuningCameraChase {
   TuningCameraChase._(_R r)
       : distanceM = r.d('distance_m'),
         heightM = r.d('height_m'),
         lookAheadM = r.d('look_ahead_m'),
-        fovDeg = r.d('fov_deg');
+        fovDeg = r.d('fov_deg'),
+        distanceLandscapeM = r.d('distance_landscape_m'),
+        heightLandscapeM = r.d('height_landscape_m'),
+        lookAheadLandscapeM = r.d('look_ahead_landscape_m'),
+        fovLandscapeDeg = r.d('fov_landscape_deg');
 
   double distanceM;
 
@@ -992,13 +994,27 @@ class TuningCameraChase {
 
   double lookAheadM;
 
+  /// oblique view in portrait (T2)
   double fovDeg;
+
+  /// specs/camera.md v5: in landscape (w > h) lower, closer and aimed far ahead, so the horizon is in the picture
+  double distanceLandscapeM;
+
+  double heightLandscapeM;
+
+  double lookAheadLandscapeM;
+
+  double fovLandscapeDeg;
 
   Map<String, Object> toJson() => {
         'distance_m': distanceM,
         'height_m': heightM,
         'look_ahead_m': lookAheadM,
         'fov_deg': fovDeg,
+        'distance_landscape_m': distanceLandscapeM,
+        'height_landscape_m': heightLandscapeM,
+        'look_ahead_landscape_m': lookAheadLandscapeM,
+        'fov_landscape_deg': fovLandscapeDeg,
       };
 
   /// Value by YAML key, null when the key is unknown.
@@ -1007,10 +1023,14 @@ class TuningCameraChase {
         'height_m' => heightM,
         'look_ahead_m' => lookAheadM,
         'fov_deg' => fovDeg,
+        'distance_landscape_m' => distanceLandscapeM,
+        'height_landscape_m' => heightLandscapeM,
+        'look_ahead_landscape_m' => lookAheadLandscapeM,
+        'fov_landscape_deg' => fovLandscapeDeg,
         _ => null,
       };
 
-  static const keys = ['distance_m', 'height_m', 'look_ahead_m', 'fov_deg'];
+  static const keys = ['distance_m', 'height_m', 'look_ahead_m', 'fov_deg', 'distance_landscape_m', 'height_landscape_m', 'look_ahead_landscape_m', 'fov_landscape_deg'];
 }
 
 /// specs/camera.md: the top-down view, this many times wider (both clients)
