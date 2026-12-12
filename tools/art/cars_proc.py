@@ -107,7 +107,7 @@ CARS = {
     # Londýn: oblý černý taxík, červený patrový autobus
     "taxi_wexcombe":  dict(cls="taxi", L=4.6, W=1.75, cab=(-0.62, 0.22), r=(0.62, 0.55), chrome=True, plain=True, cabbie=True,
                            sign=(246, 160, 48, 255)),
-    "bus_marchmont":  dict(cls="bus", L=10.5, W=2.5, cab=(0.94, 1.0), r=(0.30, 0.34), decker=-1, deck_roof=(238, 234, 222, 255)),
+    "bus_marchmont":  dict(cls="bus", L=10.5, W=2.5, cab=(0.94, 1.0), r=(0.30, 0.34), decker=-1),
     # Berlín: slonovinové taxi, plastový kompakt, žlutý patrový autobus
     "taxi_panke":     dict(cls="taxi", L=4.8, W=1.8, cab=(-0.42, 0.22), r=(0.26, 0.24), chrome=True, plain=True, hood=True),
     "mini_fips":      dict(cls="mini", L=3.55, W=1.5, cab=(-0.50, 0.26), r=(0.36, 0.30), fips=True, roof=(238, 234, 220, 255)),
@@ -432,7 +432,7 @@ def draw_car(cid, spec):
         for s in (1, -1):
             c.rect(cab0 - 0.22, cab0 - 0.04, s * 0.70, s * 0.84, col=(36, 36, 42, 255), rad=0.10)
     elif cls == "bus" and spec.get("decker"):
-        decker_bus(c, spec["decker"], spec.get("deck_roof"))
+        decker_bus(c, spec["decker"])
     elif cls == "bus":
         c.rect(-0.97, 0.90, -0.90, 0.90, paint=P_TOP, rad=0.04)
         c.rect(0.91, 0.99, -0.86, 0.86, col=GLASS, rad=0.06)
@@ -752,7 +752,7 @@ def colectivo(c, cab0):
         c.rect(u + 0.07, u + 0.085, 0.92, 0.98, col=(110, 114, 122, 255))
 
 
-def decker_bus(c, door, roof):
+def decker_bus(c, door):
     """Patrový autobus: hladká střecha bez klimatizací, okna horního patra po celém obvodu, vpředu
     široké sklo obou pater; dveře na straně chodníku (door: 1 vpravo, −1 vlevo)."""
     for s in (1, -1):
@@ -765,11 +765,10 @@ def decker_bus(c, door, roof):
     c.rect(0.895, 0.93, -0.02, 0.02, paint=P_SIDE)
     c.rect(0.945, 0.975, -0.80, 0.80, col=GLASS, rad=0.05)
     c.rect(-0.92, 0.87, -0.72, 0.72, col=OUT, rad=0.16)
-    c.rect(-0.915, 0.865, -0.69, 0.69, col=roof, paint=None if roof else P_TOP, rad=0.14)
-    edge = tuple(int(x * 0.86) for x in roof[:3]) + (255,) if roof else None
+    c.rect(-0.915, 0.865, -0.69, 0.69, paint=P_TOP, rad=0.14)
     for i in range(8):
         u = -0.78 + i * 0.21
-        c.rect(u, u + 0.008, -0.66, 0.66, col=edge, paint=None if roof else P_SIDE)
+        c.rect(u, u + 0.008, -0.66, 0.66, paint=P_SIDE)
     for u in (-0.62, 0.28):
         c.rect(u, u + 0.09, -0.24, 0.24, col=(120, 124, 132, 255), rad=0.08)
         c.rect(u + 0.01, u + 0.08, -0.20, 0.20, col=(176, 180, 188, 255), rad=0.06)
