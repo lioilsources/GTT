@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:feed_hub/feed_hub.dart' hide Navigator;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:metropole/booths/booths_layer.dart';
 import 'package:metropole/phone/feed_screen.dart';
 import 'package:mg_api/mg_api.dart' show ArtImage, HostBust;
 import 'package:shared_gen/shared_gen.dart';
@@ -261,6 +262,69 @@ void main() {
       expect(r.center.dx, lessThan(852 / 2));
       expect(find.text('GO'), findsOneWidget);
     });
+
+    testWidgets('a phone rotated with the feed open gets the wide card (dogfood 0.4.0)', (tester) async {
+      tester.view.physicalSize = const Size(393, 852);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final state = FeedRules().deal(FeedConfig.fromTuning(tuning.feed, [cand('a'), cand('b')], {}, []), 4);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: LayoutBuilder(
+              builder: (context, box) => FeedPager(
+                state: state,
+                tuning: ph,
+                onAction: (_) {},
+                goLabel: 'go',
+                lessLabel: 'less',
+                done: () => const SizedBox(),
+                card: (s, at) => FeedCardLayout(
+                  size: box.biggest,
+                  tuning: ph,
+                  portrait: (h) => HostBust(path: 'npc/dana_bust.png', height: h, fallback: const SizedBox.expand()),
+                  info: const SizedBox(height: 420, child: Text('info')),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      tester.view.physicalSize = const Size(852, 393);
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      for (final e in find.byType(ArtImage).evaluate()) {
+        expect(e.size!.height, greaterThan(393 * 0.7));
+      }
+    });
+
+    for (final size in const [Size(852, 393), Size(667, 375), Size(393, 852)]) {
+      testWidgets('booth offer fits ${size.width.toInt()} × ${size.height.toInt()}: bust and both buttons', (
+        tester,
+      ) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: BoothOfferCard(
+                title: 'Piazza Navona',
+                bust: 'npc/dana_bust.png',
+                text: 'Hello, this is Dana. Finish the game at the long named place today and get a bonus of 150.',
+                goLabel: 'GO',
+                skipLabel: 'SKIP',
+                onGo: () {},
+                onSkip: () {},
+              ),
+            ),
+          ),
+        );
+        expect(tester.takeException(), isNull);
+        expect(tester.getSize(find.byType(ArtImage)).height, greaterThan(60));
+        expect(tester.getRect(find.byType(OutlinedButton)).bottom, lessThan(size.height));
+      });
+    }
 
     testWidgets('portrait: tall text never squeezes the portrait below feed_host_min_pct', (tester) async {
       final r = await bust(tester, const Size(360, 520));

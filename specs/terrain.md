@@ -254,7 +254,7 @@ gestem (dvojí klepnutí dvěma prsty); výchozí je pohled shora (K1 = A). Rozp
 - **Kamera:** směr za autem se vyhlazuje jako shora (`camera.heading_follow_rate`, při couvání se
   nedotáčí); kamera stojí `distance_m` za autem ve výšce `z_ref + height_m` (nejméně 4 m nad zemí
   pod sebou), cíl je `look_ahead_m` před autem ve výšce `z_ref`. `fov_deg` platí pro kratší stranu
-  obrazovky (na výšku vodorovně). Oddálení na hraně a při tvrdém dopadu násobí `distance_m` i
+  obrazovky (na výšku vodorovně); na šířku platí hodnoty `*_landscape_*` (`specs/camera.md` v5). Oddálení na hraně a při tvrdém dopadu násobí `distance_m` i
   `height_m`, třes posouvá kameru i cíl.
 - **Blízko a daleko:** načtený chunk se zblízka (terén, zem, budovy, silnice) kreslí jen do 300 m od
   auta (nejbližší bod chunku); dál ho kreslí prstenec. Provoz a chodci se drží do 300 m, popisky a
