@@ -481,7 +481,8 @@ items:
      evidence: "PR #625 (CityId, bundle_cities, paleta), #626 a #627 (soak přes víc než 10 měst, test kokpitu), #628 (F: balíček, paleta), #629 (W: testy palety, balíčku a mostů); parita done v obou klientech; na Ol1novi: pohled na telefonu"}
   - {id: M13-S3, milestone: M13, name: "grafika Havana: style check I, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M13-S4, milestone: M13, name: "místní vozidla (Havana)", size: M, status: todo}
-  - {id: M13-S5, milestone: M13, name: "místní minihry (Havana), výběr potvrdí Ol1n", size: L, status: todo}
+  - {id: M13-S5, milestone: M13, name: "místní minihra Havany: domino", size: L, status: "čeká na Ol1na", started: 2026-12-12T13:14, done: 2026-12-12T13:55,
+     evidence: "Domino (F-190): specs/minigames/domino.md v1, vectors/domino.json (6 případů); pravidla a AI shodné v obou klientech podle vektorů, celé hry přes obrazovku F v pěti velikostech a snímky W na výšku i na šířku; PR #668 (spec, tuning, texty, tokeny), #671 (F), #672 (W); spot cristo_domino (Plaza del Cristo) v balíčku 0fe7f1e40a1d; 12 000 simulovaných her vždy skončilo; baseball a bonga zůstávají nápady; na Ol1novi: zahrát si na telefonu a posoudit obtížnost"}
   - {id: M13-S6, milestone: M13, name: "skity a pas (Havana)", size: M, status: todo}
   - {id: M13-S7, milestone: M13, name: "rádio (Havana)", size: S, status: "čeká na Ol1na", started: 2026-12-11T17:45, done: 2026-12-11T18:40,
      evidence: "jokes.havana.yaml: 3 úvody, 10 kubánských vtipů (Pepito, guagua, Varadero, domino) s českými překlady; Chatterbox Multilingual es; Whisper large-v3-turbo 0,99; specs/radiotalk.md v2 (vtipy po městech, F-189): shared #662, klienti W #664 a F #665 (přípravné testy #660, #661); na Ol1novi: poslech klipů"}
@@ -532,7 +533,8 @@ items:
      evidence: "PR #625 (CityId, bundle_cities, paleta), #626 a #627 (soak přes víc než 10 měst, test kokpitu), #628 (F: balíček, paleta), #629 (W: testy palety, balíčku a mostů); parita done v obou klientech; na Ol1novi: pohled na telefonu"}
   - {id: M16-S3, milestone: M16, name: "grafika Berlín: style check L, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M16-S4, milestone: M16, name: "místní vozidla (Berlín)", size: M, status: todo}
-  - {id: M16-S5, milestone: M16, name: "místní minihry (Berlín), výběr potvrdí Ol1n", size: L, status: todo}
+  - {id: M16-S5, milestone: M16, name: "místní minihra Berlína: zjednodušený skat", size: L, status: "čeká na Ol1na", started: 2026-12-12T13:14, done: 2026-12-12T13:55,
+     evidence: "Skat (F-191): specs/minigames/skat.md v1 (zjednodušení vypsaná ve specifikaci), vectors/skat.json (7 případů); pravidla a AI shodné v obou klientech podle vektorů, celé hry přes obrazovku F v pěti velikostech a snímky W na výšku i na šířku; PR #668 (spec, tuning, texty, tokeny), #671 (F), #672 (W); spot zionskirch_skat v balíčku 6f3ecffae4fd; 12 000 simulovaných her vždy skončilo a každé rozdání má 120 bodů; Kicker a Currywurst zůstávají nápady; na Ol1novi: zahrát si na telefonu a posoudit obtížnost"}
   - {id: M16-S6, milestone: M16, name: "skity a pas (Berlín)", size: M, status: todo}
   - {id: M16-S7, milestone: M16, name: "rádio (Berlín)", size: S, status: "čeká na Ol1na", started: 2026-12-11T17:45, done: 2026-12-11T18:40,
      evidence: "jokes.berlin.yaml: 3 úvody, 10 německých vtipů (Fritzchen, Häschen, Berliner Schnauze) s českými překlady; Chatterbox Multilingual de; Whisper large-v3-turbo 0,99 (j03 přenamluven); specs/radiotalk.md v2 (vtipy po městech, F-189): shared #662, klienti W #664 a F #665 (přípravné testy #660, #661); na Ol1novi: poslech klipů"}
@@ -600,7 +602,8 @@ items:
      evidence: "PR #632 (CityId, bundle_cities, paleta), #633 (F: balíček, paleta), #634 (W: testy palety, balíčku a mostů; testy mostů uvolňují balíčky mezi městy); parita done v obou klientech; na Ol1novi: pohled na telefonu"}
   - {id: M20-S3, milestone: M20, name: "grafika Buenos Aires: style check P, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: wip, started: 2026-12-11T05:10}
   - {id: M20-S4, milestone: M20, name: "místní vozidla (Buenos Aires)", size: M, status: todo}
-  - {id: M20-S5, milestone: M20, name: "místní minihry (Buenos Aires), výběr potvrdí Ol1n", size: L, status: todo}
+  - {id: M20-S5, milestone: M20, name: "místní minihra Buenos Aires: truco", size: L, status: "čeká na Ol1na", started: 2026-12-12T13:14, done: 2026-12-12T13:55,
+     evidence: "Truco (F-192): specs/minigames/truco.md v1 (jeden na jednoho, bez floru), vectors/truco.json (8 případů); pravidla a AI shodné v obou klientech podle vektorů, celé hry přes obrazovku F v pěti velikostech a snímky W na výšku i na šířku; PR #668 (spec, tuning, texty, tokeny), #671 (F), #672 (W); #674 (test podjezdu podle místa); spot san_telmo_truco v balíčku 5d4311c96531; 12 000 simulovaných her vždy skončilo; tango a penalty zůstávají nápady; na Ol1novi: zahrát si na telefonu a posoudit obtížnost"}
   - {id: M20-S6, milestone: M20, name: "skity a pas (Buenos Aires)", size: M, status: wip, started: 2026-12-11T05:10}
   - {id: M20-S7, milestone: M20, name: "rádio (Buenos Aires)", size: S, status: "čeká na Ol1na", started: 2026-12-11T17:45, done: 2026-12-11T18:40,
      evidence: "jokes.buenosaires.yaml: 3 úvody, 10 argentinských vtipů s voseem (Jaimito, alfajores, colectivo, bandoneón) s českými překlady, jiná sada i hlas než Havana; Kokoro em_alex es, porteño přízvuk žádný model neumí; Whisper large-v3-turbo 0,98; specs/radiotalk.md v2 (vtipy po městech, F-189): shared #662, klienti W #664 a F #665 (přípravné testy #660, #661); na Ol1novi: poslech klipů"}
