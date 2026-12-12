@@ -85,7 +85,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 3 styl K | – | čeká (paleta připravená) |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | – | nápady |
+| 6 minihry | #670, #676, #677 | snooker v obou klientech (F-194), čeká na zahrání |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |

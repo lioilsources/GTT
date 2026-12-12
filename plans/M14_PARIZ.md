@@ -81,7 +81,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 3 styl J | – | čeká (paleta připravená) |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | – | nápady |
+| 6 minihry | #670, #676, #677 | pétanque v obou klientech (F-193), čeká na zahrání |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
