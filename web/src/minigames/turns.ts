@@ -13,6 +13,8 @@ export function turnDriver(opts: {
   /** Plays one opponent move (rules.apply, redraw, then `after()`). */
   aiMove(): void;
   result(): RulesResult | null;
+  /** A line under the result title, or ''. */
+  note?(): string;
 }): { after(): boolean; stop(): void } {
   let timer = 0;
   let ended = false;
@@ -34,7 +36,7 @@ export function turnDriver(opts: {
     if (r) {
       ended = true;
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => opts.api.finish(r), 900);
+      timer = window.setTimeout(() => opts.api.finish(r, { note: opts.note?.() }), 900);
       return true;
     }
     schedule();
