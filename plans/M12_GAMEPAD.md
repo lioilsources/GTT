@@ -13,7 +13,11 @@ Kap. 12 (K1–K10) zatím nerozhodnutá, platí defaulty.
 | J1 sdílená vrstva | hotovo: spec, tuning `gamepad`, i18n `gamepad*`, tokeny `color.gamepad`, vektory, parita, postup | #605 |
 | J2 W jízda ovladačem | hotovo, čeká na K1 | #606 |
 | J3 F jízda a na šířku | hotovo, čeká na K1 | #607 |
-| J4–J7 | čeká na bránu K1 | – |
+| J4 překryvy (= plán 09 G3) | hotovo, čeká na Ol1na | #620, #622 |
+| J5–J7 | nezačaté | – |
+| G1 HUD a kokpit | hotovo, čeká na Ol1na | #612, #621, #623 |
+| G2 mapování v2 | hotovo, čeká na Ol1na | #616, #618, #619 |
+| G4 tank | hotovo, čeká na Ol1na | #613, #614, #617, #624 |
 
 ## J0 – nálezy (ověřeno ve zdrojích a dokumentaci, bez zařízení)
 
@@ -168,6 +172,19 @@ Zdroje `gamepads` 0.1.15, `gamepads_darwin` 0.1.4 (iOS i macOS, ne samostatný `
   2,5), boky a záď jsou mimo zorné pole; ~25 % nárazů na autopilotu bylo mimo záběr (z boku a zezadu,
   hlavně autobusy na křižovatkách). Posun oka k nárazníku nepomohl. **Rozhodnutí pro Ol1na:** širší
   `fov_landscape_deg`, nebo výška oka a FOV podle `car_scale` (camera spec, obě klienti).
+
+### G3 – známá omezení
+
+- F: listy Spolu nejsou v registru překryvů (`specs/pause.md`), Foťák nemá rámování ovladačem (J5), Pas
+  a Galerie nemají přepínání záložek L1/R1.
+- W na šířku: štítek ulice zasahuje pod pravá horní tlačítka.
+
+### Dogfooding 0.4.0 (2026-12-12)
+
+- Ol1n: ovladač je v pořádku. Kamera za autem na šířku potřebovala držet pravou páčku nahoře → camera v5
+  (F-206, #681, #683, #684).
+- Portrét ve feedu na šířku chyběl, když se telefon otočil s otevřeným feedem: karty se skládaly jen podle
+  stavu balíčku, ne podle velikosti. Opraveno v #680 spolu s přetékající kartou budky.
 
 ## G4 – Tank (plán 09 kap. 5, `specs/ram.md`)
 
