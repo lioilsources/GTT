@@ -8,7 +8,7 @@
 # `near: true` parts are drawn only up to cars.shape.detail_m from the camera.
 height_scale: 1.8      # game metres per metre of height (the plan grows by car_scale 2.5)
 wheel_scale: 2.1       # wheel radius, game metres per metre
-max_quads: 170         # budget of one car close to the camera
+max_quads: 175         # budget of one car close to the camera
 max_far_quads: 85      # and beyond cars.shape.detail_m
 
 # Parts named by what they are, with their default colour; a car may repaint them (`colors`).

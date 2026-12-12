@@ -387,27 +387,24 @@ func (c *compiler) wheel(w Wheel, hl, hs float64, tyre, hub int, side float64) [
 		j := (k + 1) & 7
 		add(ring[k], ring[j], at(j, r, in), at(k, r, in), tyre)
 	}
-	disc := func(y float64, s float64) {
-		a, b := s, side
+	disc := func(rr, y, s float64, col int) {
 		q := func(i, j, k, l int) {
-			p := [4]vec{at(i, r, y), at(j, r, y), at(k, r, y), at(l, r, y)}
-			if a*b < 0 {
+			p := [4]vec{at(i, rr, y), at(j, rr, y), at(k, rr, y), at(l, rr, y)}
+			if s*side < 0 {
 				p[0], p[1], p[2], p[3] = p[3], p[2], p[1], p[0]
 			}
-			fs = append(fs, face{p, tyre, true})
+			fs = append(fs, face{p, col, true})
 		}
 		q(3, 2, 1, 0)
 		q(7, 4, 3, 0)
 		q(7, 6, 5, 4)
 	}
-	disc(out, 1)
+	disc(r, out, 1, tyre)
 	if w.One {
-		disc(in, -1)
+		disc(r, in, -1, tyre)
 	}
 	if !w.Slim {
-		y := out + 0.012*side
-		h := func(k int) vec { return at(2*k, r*0.55, y) }
-		add(h(3), h(2), h(1), h(0), hub)
+		disc(r*0.55, out+0.012*side, 1, hub)
 	}
 	return fs
 }
