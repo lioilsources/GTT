@@ -105,6 +105,40 @@ class _OfferCard extends StatelessWidget {
     final game = key == null ? o.spot : tr(locale, key);
     final id = booths.hostId(card.booth);
     final bust = id == null ? null : artIndex.bust(id);
+    return BoothOfferCard(
+      title: card.booth.name,
+      bust: bust,
+      text: l.boothCall(o.bonus, game, booths.hostName(card.booth), booths.phone.spotName(o.spot)),
+      goLabel: l.boothGo,
+      skipLabel: l.boothSkip,
+      onGo: booths.go,
+      onSkip: booths.skip,
+    );
+  }
+}
+
+/// The drawn offer card. On a short screen (landscape phone) the bust shrinks, never the text or the
+/// buttons.
+class BoothOfferCard extends StatelessWidget {
+  const BoothOfferCard({
+    super.key,
+    required this.title,
+    required this.bust,
+    required this.text,
+    required this.goLabel,
+    required this.skipLabel,
+    required this.onGo,
+    required this.onSkip,
+  });
+  final String title;
+
+  /// The host bust (specs/art.md); null keeps the card text only.
+  final String? bust;
+  final String text, goLabel, skipLabel;
+  final VoidCallback onGo, onSkip;
+
+  @override
+  Widget build(BuildContext context) {
     return ColoredBox(
       color: const Color(Tokens.colorUiPill),
       child: Center(
@@ -120,7 +154,7 @@ class _OfferCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                card.booth.name,
+                title,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: Color(Tokens.colorUiText),
@@ -129,22 +163,26 @@ class _OfferCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: Tokens.spaceSm),
-              // The host bust above the call (specs/art.md); without the file the card stays text only.
-              if (bust != null)
-                HostBust(path: bust, height: _cardW * hostBustHeight, fallback: const SizedBox.shrink()),
+              if (bust case final path?)
+                Flexible(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: _cardW * hostBustHeight),
+                    child: HostBust(path: path, height: _cardW * hostBustHeight, fallback: const SizedBox.shrink()),
+                  ),
+                ),
               Text(
-                l.boothCall(o.bonus, game, booths.hostName(card.booth), booths.phone.spotName(o.spot)),
+                text,
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: Color(Tokens.colorUiText)),
               ),
               const SizedBox(height: Tokens.spaceMd),
               SizedBox(
                 width: double.infinity,
-                child: FilledButton(onPressed: booths.go, child: Text(l.boothGo)),
+                child: FilledButton(onPressed: onGo, child: Text(goLabel)),
               ),
               SizedBox(
                 width: double.infinity,
-                child: OutlinedButton(onPressed: booths.skip, child: Text(l.boothSkip)),
+                child: OutlinedButton(onPressed: onSkip, child: Text(skipLabel)),
               ),
             ],
           ),

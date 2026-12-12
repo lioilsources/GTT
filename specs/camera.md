@@ -1,7 +1,7 @@
 # Pohledy kamery – shora, výš, za autem, z kokpitu
 
-**version: 4** · P2 (jen prezentace; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
-dogfooding 2026-12 (v2: 3D pohledy i ve F, fáze T4; v3: kokpit s horizontem pod středem, stromy v 3D) · parita F-096, F-074 · čísla `content/tuning.yaml` → `camera`, texty `i18n/` (`camera*`)
+**version: 5** · P2 (jen prezentace; pravidla, fyzika ani uložení hry se nemění, proto bez vektorů) ·
+dogfooding 2026-12 (v2: 3D pohledy i ve F, fáze T4; v3: kokpit s horizontem pod středem, stromy v 3D; v5: za autem na šířku s horizontem v obraze) · parita F-096, F-074 · čísla `content/tuning.yaml` → `camera`, texty `i18n/` (`camera*`)
 
 ## Účel
 Hráč si vybere, odkud se dívá: zblízka shora (výchozí), shora z větší výšky (vidí širší kus
@@ -27,6 +27,17 @@ F kreslí 3D pohledy od v2 (fáze T4, `Prompts/02-METROPOLE_TERRAIN_PLAN.md` 7.3
   a popisků v pixelech na metr), se přepočítá samo. Streamování chunků se nemění: okno
   `streaming` (3 chunky vpřed, 1 vzad a do stran) pokryje i nejširší pohled
   (`view_width_m.fast × view_scale` = 221 m na šířku, na výšku ~490 m, z toho ~350 m před autem).
+
+### Za autem (`chase`) na šířku (v5)
+- Když je obrazovka širší než vyšší (`w > h`), platí místo `distance_m`, `height_m`, `look_ahead_m`
+  a `fov_deg` hodnoty `distance_landscape_m`, `height_landscape_m`, `look_ahead_landscape_m`
+  a `fov_landscape_deg` (zorný úhel dál platí pro kratší stranu, tedy svisle). Ostatní pravidla
+  (`specs/terrain.md` „Upřesnění T2“: vyhlazení, zem pod kamerou, oddálení, třes, zprůhlednění) a pohled
+  páčkou se nemění. Na výšku zůstává všechno jako dřív.
+- Horizont na rovině leží v horní třetině obrazu (25–35 % výšky od horního okraje) a auto pod středem
+  (70–85 %), takže je bez pravé páčky vidět silnice daleko před autem i obloha.
+- *Proč v5 (dogfooding 0.4.0):* na šířku platil úhel 40° svisle a kamera mířila 26,6° dolů, horní okraj
+  obrazu tak končil 6,6° pod horizontem a hráč musel držet pravou páčku nahoře, aby viděl před sebe.
 
 ### Z kokpitu (`cockpit`)
 - **Oko:** `forward_m` před středem auta ve směru vyhlazeného směru kamery (`camera.heading_follow_rate`
@@ -146,6 +157,7 @@ Volba je nastavení zařízení, ne hry: uložení hry (`specs/save.md`, P0) se 
 - Otevřený telefon, pauza: pohled zůstává.
 
 ## Změny verzí
+- v5: pohled za autem má na šířku vlastní vzdálenost, výšku, cíl a zorný úhel (horizont v obraze).
 - v4: pohled pravou páčkou ovladače (natočení, sklon, posun horizontu, posun výřezu, pohled dozadu),
   předchozí pohled, toast při přepnutí ovladačem.
 - v3: kokpit bez sklonu s horizontem ve `horizon_frac` (posun promítání), zorný úhel vodorovně
