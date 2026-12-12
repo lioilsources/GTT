@@ -39,7 +39,24 @@ class World3D {
   final gpu.GpuContext _ctx;
   final gpu.RenderPipeline _world;
   final gpu.RenderPipeline _decal;
-  late final gpu.HostBuffer _host = _ctx.createHostBuffer();
+  /// Per-frame data: the moving things alone take up to ~2 MB (trees, 3D car shapes).
+  static const _hostBlock = 4 * 1024 * 1024;
+  late final gpu.HostBuffer _host = _ctx.createHostBuffer(blockLengthInBytes: _hostBlock);
+  int _hostUsed = 0;
+
+  /// HostBuffer opens a new block only once the current one is full; data that starts before its end
+  /// and reaches over it throws, and the game would lose the 3D views for good. Such data gets a
+  /// buffer of its own.
+  gpu.BufferView _emplace(ByteData d) {
+    final n = d.lengthInBytes, align = _ctx.minimumUniformByteAlignment;
+    final at = (_hostUsed + align - 1) ~/ align * align;
+    if (at + n > _hostBlock) {
+      return gpu.BufferView(_ctx.createDeviceBufferWithCopy(d), offsetInBytes: 0, lengthInBytes: n);
+    }
+    _hostUsed = at + n;
+    return _host.emplace(d);
+  }
+
   gpu.GpuImageSurface? _surface;
   gpu.Texture? _depth;
   gpu.Texture? _msaa;
@@ -155,7 +172,7 @@ class World3D {
     vert[17] = v.pose.eye.y;
     vert[18] = v.pose.eye.z;
     vert[19] = layerBias;
-    final vu = _host.emplace(ByteData.sublistView(vert));
+    final vu = _emplace(ByteData.sublistView(vert));
     gpu.BufferView fragOf({
       required bool fade,
       double clipR = 0,
@@ -196,7 +213,7 @@ class World3D {
       } else {
         d[29] = 1; // smoothstep(0, 1, ·) with k = 0: no texture
       }
-      return _host.emplace(ByteData.sublistView(d));
+      return _emplace(ByteData.sublistView(d));
     }
 
     final plain = fragOf(fade: false, clipR: f.clipR);
@@ -260,8 +277,8 @@ class World3D {
     void drawDynamic(Mesh3 m, gpu.BufferView frag) {
       if (m.isEmpty) return;
       drawMesh(
-        _host.emplace(ByteData.sublistView(m.vertices)),
-        _host.emplace(ByteData.sublistView(m.indices)),
+        _emplace(ByteData.sublistView(m.vertices)),
+        _emplace(ByteData.sublistView(m.indices)),
         m.indexCount,
         frag,
       );
@@ -354,9 +371,9 @@ class World3D {
       dvert[17] = v.pose.eye.y;
       dvert[18] = v.pose.eye.z;
       dvert[19] = 13.5 * layerBias;
-      pass.bindVertexBuffer(_host.emplace(ByteData.sublistView(decal.mesh)));
-      pass.bindIndexBuffer(_host.emplace(ByteData.sublistView(decal.indices)), gpu.IndexType.int32);
-      pass.bindUniform(_decal.vertexShader.getUniformSlot('VertInfo'), _host.emplace(ByteData.sublistView(dvert)));
+      pass.bindVertexBuffer(_emplace(ByteData.sublistView(decal.mesh)));
+      pass.bindIndexBuffer(_emplace(ByteData.sublistView(decal.indices)), gpu.IndexType.int32);
+      pass.bindUniform(_decal.vertexShader.getUniformSlot('VertInfo'), _emplace(ByteData.sublistView(dvert)));
       pass.bindTexture(
         _decal.fragmentShader.getUniformSlot('marks'),
         decal.texture,
@@ -368,6 +385,7 @@ class World3D {
     frame.present(cb);
     cb.submit();
     _host.reset();
+    _hostUsed = 0;
     stats
       ..drawCalls = calls
       ..triangles = tris;

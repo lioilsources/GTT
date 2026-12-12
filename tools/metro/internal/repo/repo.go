@@ -29,6 +29,7 @@ func Root() (string, error) {
 const (
 	Tuning        = "content/tuning.yaml"
 	Cars          = "content/cars"
+	CarShapes     = "content/car_shapes.yaml"
 	Bench         = "content/bench"
 	Quiz          = "content/quiz"
 	Cities        = "content/cities"
@@ -53,5 +54,6 @@ const (
 	WebShared     = "web/public/shared"
 	Packs         = "build/packs"
 	PacksLock     = "packs.lock"
+	BundlesLock   = "city_bundles.lock"
 	GuardConfig   = "metro.yaml"
 )

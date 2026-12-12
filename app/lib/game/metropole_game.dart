@@ -9,6 +9,8 @@ import 'package:flame/game.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
+
+import '../cities/city_library.dart';
 import 'package:game_loop/game_loop.dart' show CarLook;
 import 'package:meta_progress/meta_progress.dart';
 import 'package:world_engine/world_engine.dart';
@@ -50,6 +52,7 @@ class GameAssets {
     required this.cars,
     required this.textures,
     this.risograph,
+    this.shapes,
     SurfaceMaps? surface,
   }) : surface = surface ?? SurfaceMaps.none(),
        tuningBaseline = tuning.flatten(),
@@ -67,6 +70,9 @@ class GameAssets {
   /// Risograph shader (specs/style.md), null where shader filters are unsupported (no Impeller).
   final ui.FragmentProgram? risograph;
 
+  /// 3D car shapes (specs/cars3d.md), null when the app bundles none: plain boxes then.
+  final CarShapes? shapes;
+
   /// Surface detail maps of the city (specs/style.md v3), none where the app bundles none.
   final SurfaceMaps surface;
 
@@ -80,7 +86,7 @@ class GameAssets {
   /// [wrap] decorates the pack source, e.g. to count the bytes read (specs/firstrun.md).
   static Future<GameAssets> load(CityId city, CarId car, {PackSource Function(PackSource)? wrap}) async {
     await initializeForge2D();
-    final pack = AssetPackSource('${shared}packs/${city.id}/');
+    final pack = AssetPackSource('${shared}packs/${city.id}/', bundle: cityAssets);
     final source = wrap == null ? pack : wrap(pack);
     final results = await Future.wait([
       City.load(source),
@@ -88,6 +94,7 @@ class GameAssets {
       Future.wait([for (final c in CarId.values) rootBundle.loadString('${shared}content/cars/${c.id}.json')]),
       FacadeTextures.create(),
       _loadRisograph(),
+      _loadShapes(),
     ]);
     final cars = {
       for (final j in results[2] as List<String>)
@@ -104,6 +111,7 @@ class GameAssets {
       cars: cars,
       textures: results[3] as FacadeTextures,
       risograph: results[4] as ui.FragmentProgram?,
+      shapes: results[5] as CarShapes?,
     );
   }
 
@@ -112,7 +120,7 @@ class GameAssets {
   static Future<SurfaceMaps> _loadSurface(String city, Tuning t) async {
     final maps = await SurfaceMaps.load((file) async {
       try {
-        final d = await rootBundle.load('${shared}assets/cities/$city/surface/$file');
+        final d = await cityAssets.load('${shared}assets/cities/$city/surface/$file');
         return d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes);
       } catch (_) {
         return null;
@@ -124,6 +132,15 @@ class GameAssets {
       }
     }
     return maps;
+  }
+
+  static Future<CarShapes?> _loadShapes() async {
+    try {
+      return CarShapes.parse(await rootBundle.loadString('${shared}content/car_meshes.json', cache: false));
+    } catch (e) {
+      debugPrint('no 3D car shapes: $e');
+      return null;
+    }
   }
 
   static Future<ui.FragmentProgram?> _loadRisograph() async {

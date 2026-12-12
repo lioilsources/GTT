@@ -23,6 +23,8 @@ export interface PoliceFeature {
   setShadow(c: Rgba): void;
   /** Car sprites shared with the world (specs/art.md v2). */
   setSprites(sp: CarSpriteView): void;
+  /** The 3D views draw the patrols as shapes (specs/cars3d.md): only their shadows here. */
+  setShadowsOnly(on: boolean): void;
 }
 
 export function installPolice(o: {
@@ -48,5 +50,8 @@ export function installPolice(o: {
     },
     setShadow: (c) => view?.setShadow(c),
     setSprites: (sp) => view?.setSprites(sp),
+    setShadowsOnly(on) {
+      if (view) view.shadowsOnly = on;
+    },
   };
 }

@@ -58,6 +58,10 @@ export class PoliceView {
   private sprites: CarSpriteView | null = null;
   private spriteOn = false;
   private shadowCol: Rgba = rgba(tokens.colorCarShadow);
+  /** The 3D views draw the patrols as shapes (specs/cars3d.md): only their ground shadows here. */
+  shadowsOnly = false;
+  private bodyShadow = false;
+  private readonly vector: Tris;
   private readonly spriteGeo: { body: Tris; l: Tris; r: Tris };
 
   constructor(
@@ -85,6 +89,7 @@ export class PoliceView {
     b.rect(0, 0, 0, hl * 0.9, -hw * 0.85, hl, -hw * 0.5, 0.05, head);
     b.rect(0, 0, 0, -hl, hw * 0.5, -hl * 0.92, hw * 0.85, 0.05, tail);
     b.rect(0, 0, 0, -hl, -hw * 0.85, -hl * 0.92, -hw * 0.5, 0.05, tail);
+    this.vector = b;
     const white: Rgba = [1, 1, 1, 1];
     const l = new Tris();
     l.rect(0, 0, 0, -hl * 0.1, hw * 0.1, hl * 0.02, hw * 0.8, 0.05, white);
@@ -145,9 +150,14 @@ export class PoliceView {
 
   private useSprite(): void {
     this.spriteOn = true;
-    vertexData(this.spriteGeo.body).applyToMesh(this.body, false);
     vertexData(this.spriteGeo.l).applyToMesh(this.lampL, false);
     vertexData(this.spriteGeo.r).applyToMesh(this.lampR, false);
+  }
+
+  /** The body mesh with the vector livery or with the ground shadow alone. */
+  private setBody(shadow: boolean): void {
+    this.bodyShadow = shadow;
+    vertexData(shadow ? this.spriteGeo.body : this.vector).applyToMesh(this.body, false);
     setShadowColour(this.body, 4, this.shadowCol);
   }
 
@@ -159,7 +169,8 @@ export class PoliceView {
     let n = 0;
     const sp = this.sprites, t = this.tuning;
     if (!this.spriteOn && sp?.has(POLICE_SPRITE)) this.useSprite();
-    const sprite = this.spriteOn && sp !== null;
+    const sprite = this.spriteOn && sp !== null, shadow = sprite || this.shadowsOnly;
+    if (shadow !== this.bodyShadow) this.setBody(shadow);
     const spriteLights = sprite && sp.hasLights(POLICE_SPRITE);
     const size = stretchedSize(t.traffic.carLengthM, t.traffic.carWidthM, t.carScale);
     const hl = (t.traffic.carLengthM * t.carScale) / 2, hw = (t.traffic.carWidthM * t.carScale) / 2;
@@ -187,7 +198,7 @@ export class PoliceView {
       n++;
     }
     for (const mesh of [this.body, this.lampL, this.lampR]) {
-      setCount(mesh, n);
+      setCount(mesh, this.shadowsOnly && mesh !== this.body ? 0 : n);
       mesh.thinInstanceBufferUpdated('matrix');
     }
     this.lampL.thinInstanceBufferUpdated('color');

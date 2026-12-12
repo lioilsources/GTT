@@ -57,6 +57,8 @@ export class CoopView {
   sprites: CarSpriteView | null = null;
   terrain: Terrain | null = null;
   night = false;
+  /** The 3D views draw the cars as shapes (specs/cars3d.md): only the rings here. */
+  ringsOnly = false;
 
   constructor(scene: Scene, private readonly tuning: Tuning, private readonly specs: ReadonlyMap<string, CarSpec>) {
     const m = (this.mat = new StandardMaterial('coop', scene));
@@ -131,6 +133,7 @@ export class CoopView {
         this.ringC.set([rc[0], rc[1], rc[2], rc[3] * g.alpha], 4 * n);
         n++;
       }
+      if (this.ringsOnly) continue;
       Matrix.RotationYToRef(-g.heading, this.m);
       this.m.setTranslationFromFloats(g.x, base + Z.car, g.y);
       const id = carIdValues[g.car] ?? '';

@@ -14,12 +14,13 @@ import 'paint/relief.dart';
 import 'paint/trams_painter.dart' show tramBodyColor, tramDecker;
 
 /// A car-like box of the 3D views drawn for another module (Spolu ghosts): position, heading,
-/// road layer, half length and width, ARGB colour and opacity.
+/// road layer, car model (its 3D shape), half length and width, ARGB colour and opacity.
 typedef Box3 = ({
   double x,
   double y,
   double heading,
   int layer,
+  String carId,
   double hl,
   double hw,
   int color,
@@ -640,7 +641,8 @@ class Scene3D {
     }
   }
 
-  /// Cars, trams, ships, pedestrians and the player's car (not in the cockpit) as boxes.
+  /// Cars as their shapes (specs/cars3d.md); trams, ships and pedestrians as boxes. The player's
+  /// car not in the cockpit.
   void _buildDynamic(Palette pal, {required bool cockpit, required bool inTunnel}) {
     final m = _dynamic..clear();
     final car = game.drive.car;
@@ -648,7 +650,16 @@ class Scene3D {
     final near = pick.near, shown = pick.shown;
     final sl = math.sqrt(pal.sunX * pal.sunX + pal.sunY * pal.sunY);
     final ux = sl > 1e-6 ? pal.sunX / sl : 0.0, uy = sl > 1e-6 ? pal.sunY / sl : 0.0;
-    void carBox(double x, double y, double z, double h, double hl, double hw, ui.Color body, {double a = 1}) {
+    final shapes = game.data.shapes;
+    final detail2 = t.cars.shape.detailM * t.cars.shape.detailM;
+    void carBox(double x, double y, double z, double h, double hl, double hw, ui.Color body,
+        {double a = 1, CarShape? shape, bool braking = false, bool night = false, int lamp = -1}) {
+      if (shape != null) {
+        final dx = x - car.x, dy = y - car.y;
+        shapes!.add(m, shape, x, y, z, h, hl, hw, body,
+            sunX: ux, sunY: uy, detail: dx * dx + dy * dy < detail2, braking: braking, night: night, lamp: lamp, a: a);
+        return;
+      }
       // Body and cabin (the cabin a bit narrower and set back), lit by the sun.
       m.box(x, y, z + 0.25, h, hl, hw, 0.75, body, sunX: ux, sunY: uy, a: a);
       final cx = x - math.cos(h) * hl * 0.08, cy = y - math.sin(h) * hl * 0.08;
@@ -659,9 +670,13 @@ class Scene3D {
 
     // A car of the tank in the air (specs/ram.md "Podívaná"): the same three boxes turned by the
     // pitch and roll about the car's centre, lifted by the arc and so that it never sinks in.
-    void ramBox(double x, double y, double zg, double h, double hl, double hw, ui.Color body, RamState r) {
+    void ramBox(double x, double y, double zg, double h, double hl, double hw, ui.Color body, RamState r, CarShape? shape) {
       final a = (1 - r.fade).clamp(0.0, 1.0);
       if (a <= 0) return;
+      if (shape != null) {
+        shapes!.add(m, shape, x, y, zg, h, hl, hw, body, sunX: ux, sunY: uy, a: a, pitch: r.pitch, roll: r.roll, lift: r.z);
+        return;
+      }
       const hz = 0.75;
       final tm = turnMatrix(h, r.pitch, r.roll);
       final low = tm[6].abs() * hl + tm[7].abs() * hw + tm[8].abs() * hz;
@@ -680,17 +695,22 @@ class Scene3D {
       for (final c in tr.cars) {
         if (!pick.traffic(c)) continue;
         final z = _heightAt(c.x, c.y, c.layer);
+        final shape = c.police ? shapes?.police : shapes?.traffic[c.colour % shapes.traffic.length];
+        final braking = c.braking || c.hitTimer > 0;
         if (c.ram.shows) {
           final body = c.police ? Tokens.colorPoliceBody : bodies[c.colour % bodies.length];
-          ramBox(c.x, c.y, z, c.heading, c.halfLength, c.halfWidth, ui.Color(body), c.ram);
+          ramBox(c.x, c.y, z, c.heading, c.halfLength, c.halfWidth, ui.Color(body), c.ram, shape);
           continue;
         }
         if (c.police) {
-          carBox(c.x, c.y, z, c.heading, c.halfLength, c.halfWidth, const ui.Color(Tokens.colorPoliceBody));
+          carBox(c.x, c.y, z, c.heading, c.halfLength, c.halfWidth, const ui.Color(Tokens.colorPoliceBody),
+              shape: shape, braking: braking, night: pal.night, lamp: c.pursuing || c.blocking ? blink : -1);
+          if (shape != null) continue;
           final lc = ui.Color(blink == 0 ? Tokens.colorPoliceLightRed : Tokens.colorPoliceLightBlue);
           m.box(c.x, c.y, z + 1.5, c.heading, 0.25, c.halfWidth * 0.7, 0.22, lc, topLight: 1);
         } else {
-          carBox(c.x, c.y, z, c.heading, c.halfLength, c.halfWidth, ui.Color(bodies[c.colour % bodies.length]));
+          carBox(c.x, c.y, z, c.heading, c.halfLength, c.halfWidth, ui.Color(bodies[c.colour % bodies.length]),
+              shape: shape, braking: braking, night: pal.night);
         }
       }
     }
@@ -700,11 +720,12 @@ class Scene3D {
       if (spec == null) continue;
       final lk = game.parkedLook?.call(p);
       final body = ui.Color(lk?.paint ?? paintArgb(spec));
+      final hl = spec.lengthM * t.carScale / 2, hw = spec.widthM * t.carScale / 2, shape = shapes?.cars[p.carId];
       if (p.ram.shows) {
-        ramBox(p.x, p.y, _heightAt(p.x, p.y, 0), p.heading, spec.lengthM / 2, spec.widthM / 2, body, p.ram);
+        ramBox(p.x, p.y, _heightAt(p.x, p.y, 0), p.heading, hl, hw, body, p.ram, shape);
         continue;
       }
-      carBox(p.x, p.y, _heightAt(p.x, p.y, 0), p.heading, spec.lengthM / 2, spec.widthM / 2, body);
+      carBox(p.x, p.y, _heightAt(p.x, p.y, 0), p.heading, hl, hw, body, shape: shape);
     }
     final trams = game.drive.trams;
     if (trams != null) {
@@ -768,14 +789,16 @@ class Scene3D {
     for (final b in game.boxes3d?.call() ?? const <Box3>[]) {
       if (!shown(b.layer) || !near(b.x, b.y)) continue;
       final z = _heightAt(b.x, b.y, b.layer);
-      carBox(b.x, b.y, z, b.heading, b.hl, b.hw, ui.Color(b.color), a: b.alpha);
+      carBox(b.x, b.y, z, b.heading, b.hl, b.hw, ui.Color(b.color),
+          a: b.alpha, shape: shapes?.cars[b.carId], night: pal.night);
       if (b.ringR > 0) _groundRing(m, b.x, b.y, z + 0.15, b.ringR, b.ringW, ui.Color(b.ringColor), b.alpha);
     }
     if (!cockpit) {
       final look = game.playerLook?.call();
       final body = ui.Color(look?.paint ?? paintArgb(game.drive.spec));
       final a = game.drive.flow.animT > 0 ? 1 - game.drive.flow.animT / rescueAnimS : 1.0;
-      carBox(car.x, car.y, carZ(), car.heading, car.halfLength, car.halfWidth, body, a: a.clamp(0.0, 1.0));
+      carBox(car.x, car.y, carZ(), car.heading, car.halfLength, car.halfWidth, body,
+          a: a.clamp(0.0, 1.0), shape: shapes?.cars[game.drive.spec.id], braking: car.braking && !car.reversing, night: pal.night);
     }
   }
 

@@ -214,6 +214,8 @@ export class Tuning {
    * per mille in the P0 module; defaults to be tuned on the device (gate K1).
    */
   readonly gamepad: TuningGamepad;
+  /** Downloadable cities of the app (specs/cities.md v5), client F only. */
+  readonly cityBundles: TuningCityBundles;
 
   private constructor(r: R) {
     this.carScale = r.d('car_scale');
@@ -274,6 +276,7 @@ export class Tuning {
     this.radio = new TuningRadio(r.sub('radio'));
     this.engineAudio = new TuningEngineAudio(r.sub('engine_audio'));
     this.gamepad = new TuningGamepad(r.sub('gamepad'));
+    this.cityBundles = new TuningCityBundles(r.sub('city_bundles'));
   }
 
   toJson(): Record<string, unknown> {
@@ -336,6 +339,7 @@ export class Tuning {
       radio: this.radio.toJson(),
       engine_audio: this.engineAudio.toJson(),
       gamepad: this.gamepad.toJson(),
+      city_bundles: this.cityBundles.toJson(),
     };
   }
 
@@ -6359,6 +6363,8 @@ export class TuningCars {
   testDriveS: number;
   /** the countdown pill turns red below this */
   testDriveLowS: number;
+  /** 3D car shapes: small parts and wheels up to this far (specs/cars3d.md) */
+  readonly shape: TuningCarsShape;
   readonly parked: TuningCarsParked;
 
   constructor(r: R) {
@@ -6372,6 +6378,7 @@ export class TuningCars {
     this.actionHoldS = r.d('action_hold_s');
     this.testDriveS = r.d('test_drive_s');
     this.testDriveLowS = r.d('test_drive_low_s');
+    this.shape = new TuningCarsShape(r.sub('shape'));
     this.parked = new TuningCarsParked(r.sub('parked'));
   }
 
@@ -6387,9 +6394,37 @@ export class TuningCars {
       action_hold_s: this.actionHoldS,
       test_drive_s: this.testDriveS,
       test_drive_low_s: this.testDriveLowS,
+      shape: this.shape.toJson(),
       parked: this.parked.toJson(),
     };
   }
+}
+
+/** 3D car shapes: small parts and wheels up to this far (specs/cars3d.md) */
+export class TuningCarsShape {
+  detailM: number;
+
+  constructor(r: R) {
+    this.detailM = r.d('detail_m');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      detail_m: this.detailM,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'detail_m':
+        return this.detailM;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['detail_m'] as const;
 }
 
 export class TuningCarsParked {
@@ -14217,4 +14252,37 @@ export class TuningGamepadMapMinigame {
       right: this.right,
     };
   }
+}
+
+/** Downloadable cities of the app (specs/cities.md v5), client F only. */
+export class TuningCityBundles {
+  connectTimeoutS: number;
+  /** no data for this long = the download failed */
+  stallTimeoutS: number;
+
+  constructor(r: R) {
+    this.connectTimeoutS = r.d('connect_timeout_s');
+    this.stallTimeoutS = r.d('stall_timeout_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      connect_timeout_s: this.connectTimeoutS,
+      stall_timeout_s: this.stallTimeoutS,
+    };
+  }
+
+  /** Value by YAML key, undefined when the key is unknown. */
+  get(key: string): number | undefined {
+    switch (key) {
+      case 'connect_timeout_s':
+        return this.connectTimeoutS;
+      case 'stall_timeout_s':
+        return this.stallTimeoutS;
+      default:
+        return undefined;
+    }
+  }
+
+  static readonly keys = ['connect_timeout_s', 'stall_timeout_s'] as const;
 }

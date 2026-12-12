@@ -125,7 +125,8 @@ class Tuning {
         coop = TuningCoop._(r.sub('coop')),
         radio = TuningRadio._(r.sub('radio')),
         engineAudio = TuningEngineAudio._(r.sub('engine_audio')),
-        gamepad = TuningGamepad._(r.sub('gamepad'));
+        gamepad = TuningGamepad._(r.sub('gamepad')),
+        cityBundles = TuningCityBundles._(r.sub('city_bundles'));
 
   factory Tuning.fromYaml(String src) {
     final y = loadYaml(src);
@@ -312,6 +313,9 @@ class Tuning {
   /// per mille in the P0 module; defaults to be tuned on the device (gate K1).
   final TuningGamepad gamepad;
 
+  /// Downloadable cities of the app (specs/cities.md v5), client F only.
+  final TuningCityBundles cityBundles;
+
   Map<String, Object> toJson() => {
         'car_scale': carScale,
         'lane_width_m': laneWidthM,
@@ -371,6 +375,7 @@ class Tuning {
         'radio': radio.toJson(),
         'engine_audio': engineAudio.toJson(),
         'gamepad': gamepad.toJson(),
+        'city_bundles': cityBundles.toJson(),
       };
 
   /// Dotted YAML path → value, for diffs against the loaded file.
@@ -7046,6 +7051,7 @@ class TuningCars {
         actionHoldS = r.d('action_hold_s'),
         testDriveS = r.d('test_drive_s'),
         testDriveLowS = r.d('test_drive_low_s'),
+        shape = TuningCarsShape._(r.sub('shape')),
         parked = TuningCarsParked._(r.sub('parked'));
 
   String startCar;
@@ -7073,6 +7079,9 @@ class TuningCars {
   /// the countdown pill turns red below this
   double testDriveLowS;
 
+  /// 3D car shapes: small parts and wheels up to this far (specs/cars3d.md)
+  final TuningCarsShape shape;
+
   final TuningCarsParked parked;
 
   Map<String, Object> toJson() => {
@@ -7086,8 +7095,29 @@ class TuningCars {
         'action_hold_s': actionHoldS,
         'test_drive_s': testDriveS,
         'test_drive_low_s': testDriveLowS,
+        'shape': shape.toJson(),
         'parked': parked.toJson(),
       };
+}
+
+/// 3D car shapes: small parts and wheels up to this far (specs/cars3d.md)
+class TuningCarsShape {
+  TuningCarsShape._(_R r)
+      : detailM = r.d('detail_m');
+
+  double detailM;
+
+  Map<String, Object> toJson() => {
+        'detail_m': detailM,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'detail_m' => detailM,
+        _ => null,
+      };
+
+  static const keys = ['detail_m'];
 }
 
 class TuningCarsParked {
@@ -15783,4 +15813,30 @@ class TuningGamepadMapMinigame {
         'left': left,
         'right': right,
       };
+}
+
+/// Downloadable cities of the app (specs/cities.md v5), client F only.
+class TuningCityBundles {
+  TuningCityBundles._(_R r)
+      : connectTimeoutS = r.d('connect_timeout_s'),
+        stallTimeoutS = r.d('stall_timeout_s');
+
+  double connectTimeoutS;
+
+  /// no data for this long = the download failed
+  double stallTimeoutS;
+
+  Map<String, Object> toJson() => {
+        'connect_timeout_s': connectTimeoutS,
+        'stall_timeout_s': stallTimeoutS,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  double? operator [](String key) => switch (key) {
+        'connect_timeout_s' => connectTimeoutS,
+        'stall_timeout_s' => stallTimeoutS,
+        _ => null,
+      };
+
+  static const keys = ['connect_timeout_s', 'stall_timeout_s'];
 }

@@ -14,6 +14,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
+	"metro/internal/bundles"
+	"metro/internal/carmesh"
 	"metro/internal/npc"
 	"metro/internal/quiz"
 	"metro/internal/repo"
@@ -62,6 +64,20 @@ func Sync(root string) error {
 					return err
 				}
 			}
+		}
+	}
+	// 3D car shapes compiled into quads (specs/cars3d.md).
+	meshes, err := carmesh.Load(root)
+	if err != nil {
+		return err
+	}
+	mb, err := json.Marshal(meshes)
+	if err != nil {
+		return err
+	}
+	for _, d := range []string{app, web} {
+		if err := writeFile(filepath.Join(d, "content", "car_meshes.json"), mb); err != nil {
+			return err
 		}
 	}
 	// NPC dialogue content merged into one file for both clients (specs/dialogue.md).
@@ -122,6 +138,14 @@ func Sync(root string) error {
 		if err := writeFile(filepath.Join(d, "assets", "index.json"), idx); err != nil {
 			return err
 		}
+	}
+	// Where the app finds the cities that are not inside it (specs/cities.md v5).
+	bidx, err := bundles.AppIndex(root)
+	if err != nil {
+		return err
+	}
+	if err := writeJSON(filepath.Join(app, "content", "city_bundles.json"), bidx); err != nil {
+		return err
 	}
 	// City packs: bundled cities into the app, all built packs into the web under a version dir.
 	for _, city := range cfg.BundleCities {

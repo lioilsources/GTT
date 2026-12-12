@@ -1339,6 +1339,7 @@ cars:
   action_hold_s: 1.5          # the context button stays this long after the stop (auto-throttle moves on)
   test_drive_s: 180.0         # garage test drive of a car for sale, game seconds (specs/testdrive.md)
   test_drive_low_s: 15.0      # the countdown pill turns red below this
+  shape: {detail_m: 120.0}    # 3D car shapes: small parts and wheels up to this far (specs/cars3d.md)
   parked:
     salt: 739982445
     per_chunk: 4
@@ -2357,3 +2358,8 @@ gamepad:
               options: none, menu: close, l3: none, r3: none, up: nav, down: nav, left: nav, right: nav}
     minigame: {a: pointer, b: pause, x: none, y: none, l1: none, r1: none, l2: none, r2: none,
                options: none, menu: pause, l3: none, r3: none, up: nav, down: nav, left: nav, right: nav}
+
+# Downloadable cities of the app (specs/cities.md v5), client F only.
+city_bundles:
+  connect_timeout_s: 15.0
+  stall_timeout_s: 30.0         # no data for this long = the download failed

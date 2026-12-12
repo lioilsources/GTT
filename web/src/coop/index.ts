@@ -360,6 +360,8 @@ export function installCoop(env: CoopEnv): CoopApi {
     }
     if (drive.traffic) drive.traffic.peers = peerObs;
     coopView.night = env.night();
+    view.shapePeers = ghosts;
+    coopView.ringsOnly = view.shapesOn;
     coopView.sprites = view.sprites;
     coopView.update(ghosts, c.layer);
   };

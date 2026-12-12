@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:radio_core/radio_core.dart';
 
+import '../cities/city_library.dart';
 import '../audio/audio_out.dart';
 
 /// What the controller needs from an output; a fake in tests.
@@ -119,7 +120,8 @@ class SoloudRadioDevice implements RadioDevice {
     final sp = _speech = _Speech();
     try {
       for (final a in assets) {
-        sp.sources.add(await so.loadAsset(a));
+        // Through the bundle that also sees the downloaded cities (specs/cities.md v5).
+        sp.sources.add(await so.loadMem(a, Uint8List.sublistView(await cityAssets.load(a))));
       }
     } catch (e) {
       debugPrint('radio: speech asset ($e)');

@@ -199,6 +199,15 @@ export type MessageKey =
   | "app_travel"
   | "travelTitle"
   | "travelHere"
+  | "travelGet"
+  | "travelUpdate"
+  | "travelDownloading"
+  | "travelInstalling"
+  | "travelFailed"
+  | "travelNoSpace"
+  | "travelCancel"
+  | "travelRemove"
+  | "travelRemoveHint"
   | "travelPassport"
   | "app_settings"
   | "feedGo"
@@ -2222,6 +2231,15 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     app_travel: "Cesty",
     travelTitle: "Města",
     travelHere: "Tady jsi",
+    travelGet: "Stáhnout · {mb} MB",
+    travelUpdate: "Aktualizovat · {mb} MB",
+    travelDownloading: "Stahuju… {pct} %",
+    travelInstalling: "Rozbaluju…",
+    travelFailed: "Stažení se nepovedlo. Klepni a zkus to znovu.",
+    travelNoSpace: "V telefonu není dost místa.",
+    travelCancel: "Zrušit",
+    travelRemove: "Smazat z telefonu",
+    travelRemoveHint: "Postup ve městě zůstane.",
     travelPassport: "Pas {pct} %",
     app_settings: "Nastavení",
     feedGo: "Jedu",
@@ -4243,6 +4261,15 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     app_travel: "Travel",
     travelTitle: "Cities",
     travelHere: "You are here",
+    travelGet: "Download · {mb} MB",
+    travelUpdate: "Update · {mb} MB",
+    travelDownloading: "Downloading… {pct} %",
+    travelInstalling: "Unpacking…",
+    travelFailed: "Download failed. Tap to try again.",
+    travelNoSpace: "Not enough space on the phone.",
+    travelCancel: "Cancel",
+    travelRemove: "Remove from phone",
+    travelRemoveHint: "Your progress in the city stays.",
     travelPassport: "Passport {pct} %",
     app_settings: "Settings",
     feedGo: "Go",
