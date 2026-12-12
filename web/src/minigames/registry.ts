@@ -48,6 +48,9 @@ import { shogi } from './shogi/game';
 import { botao } from './botao/game';
 import { mahjong } from './mahjong/game';
 import { xiangqi } from './xiangqi/game';
+import { domino } from './domino/game';
+import { skat } from './skat/game';
+import { truco } from './truco/game';
 import { petanque } from './petanque/game';
 import { snooker } from './snooker/game';
 
@@ -101,6 +104,9 @@ export const minigames: Partial<Record<MinigameId, (env: MinigameEnv) => Minigam
   botao,
   mahjong,
   xiangqi,
+  domino,
+  skat,
+  truco,
   petanque,
   snooker,
 };
