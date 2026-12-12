@@ -230,7 +230,7 @@ async function main(): Promise<void> {
   // Heights (specs/terrain.md): trams and pedestrians stand on the terrain or their bridge.
   if (tramView) tramView.terrain = city.terrain;
   // Cockpit (specs/camera.md, plan 09 D4): collision bodies as boxes, flat cars are edge-on from the eye.
-  const cockpitBodies = new CockpitBodyView(view.scene, tuning, tramDecker(tuning, cityId));
+  const cockpitBodies = new CockpitBodyView(view.scene, tuning, tramDecker(tuning, cityId), cityId);
   const bodySources: BodySources = { traffic: drive.traffic?.cars ?? [], trams: drive.trams?.items ?? [], parked: fleet.parked, specs: fleet.specs };
   const bodyHeight = (x: number, y: number, layer: number, z: number | null): number =>
     baseHeight(city.terrain, x, y, layer, tuning.layers.deckLiftM, z);
