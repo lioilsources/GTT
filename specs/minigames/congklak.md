@@ -94,8 +94,8 @@ hráč proti úrovni 1 vyhraje 11 %. Průměrně 30 tahů obou stran.
   hráčovy důlky vpravo, jeho sklad dole, soupeřův nahoře. V obou případech se rozdává po směru hodin.
 - Rozdávání se ukazuje po jedné mušli (`sow_step_ms`, celý tah nejvýš `sow_max_ms`); klepnutí na desku ho
   dokončí hned. Po tu dobu se nehraje.
-- U každého důlku je počet. U hráčových důlků značka, kam tah dojde: `↻` další tah (jen když ho ještě smí mít),
-  `+n` zajetí. Navazující rozdávání se z hlavy na telefonu spočítat nedá a bez značek by hráč tipoval.
+- U každého důlku je počet. U hráčových důlků značka, kam tah dojde: zelená šipka dokola = další tah (jen když ho
+  ještě smí mít), `+n` zajetí. Navazující rozdávání se z hlavy na telefonu spočítat nedá a bez značek by hráč tipoval.
 - Řádek nad deskou řekne, co udělal poslední tah (`congklakAgain`, `congklakTook`).
 
 ## Hraniční případy

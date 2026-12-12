@@ -117,7 +117,8 @@ jinak 0.
 - Dům má tyrkysový okraj. Kameny, které mohou táhnout, mají žlutý kroužek; po klepnutí se ukážou cíle. Cíl
   vyvedení je odkladiště u domu. Při jediném možném kameni se vybere sám.
 - Víc než pět kamenů na klínu ukáže číslo. Kostky jsou na hrázce nebo vedle desky, zahrané zblednou.
-- Bez tahu se hráč musí dotknout tlačítka (`nardNoMove`), soupeřovo kolo bez tahu ohlásí řádek. Soupeř táhne po
+- Bez tahu se hráč musí dotknout tlačítka (`nardNoMove`), soupeřovo kolo bez tahu i nehratelný
+  zbytek vlastního hodu (`nardRestLost`) ohlásí řádek. Soupeř táhne po
   jednom kameni a poslední kroky jsou vidět.
 - Pod deskou zbývající pole obou stran (`nardPips`). Mars a konec na pole vysvětlí řádek pod výsledkem.
 
