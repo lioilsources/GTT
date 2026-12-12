@@ -18,6 +18,8 @@ dependencies:
   flame: ^1.38.2
   yaml: ^3.1.4
   path_provider: ^2.1.5
+  archive: ^4.0.0
+  crypto: ^3.0.6
   shared_gen:
     path: ../packages/shared_gen
   world_engine:
@@ -178,100 +180,23 @@ flutter:
     - assets/shared/content/cars/
     - assets/shared/content/bench/
     - assets/shared/content/quiz/
+    # Only the free cities (metro.yaml free_cities); the others are downloaded (specs/cities.md v5).
     - assets/shared/packs/nyc/
     - assets/shared/packs/nyc/chunks/
     - assets/shared/packs/nyc/lod/
     - assets/shared/packs/prague/
     - assets/shared/packs/prague/chunks/
     - assets/shared/packs/prague/lod/
-    - assets/shared/packs/tokyo/
-    - assets/shared/packs/tokyo/chunks/
-    - assets/shared/packs/tokyo/lod/
-    - assets/shared/packs/moscow/
-    - assets/shared/packs/moscow/chunks/
-    - assets/shared/packs/moscow/lod/
-    - assets/shared/packs/istanbul/
-    - assets/shared/packs/istanbul/chunks/
-    - assets/shared/packs/istanbul/lod/
-    - assets/shared/packs/rio/
-    - assets/shared/packs/rio/chunks/
-    - assets/shared/packs/rio/lod/
-    - assets/shared/packs/hongkong/
-    - assets/shared/packs/hongkong/chunks/
-    - assets/shared/packs/hongkong/lod/
-    - assets/shared/packs/havana/
-    - assets/shared/packs/havana/chunks/
-    - assets/shared/packs/havana/lod/
-    - assets/shared/packs/paris/
-    - assets/shared/packs/paris/chunks/
-    - assets/shared/packs/paris/lod/
-    - assets/shared/packs/london/
-    - assets/shared/packs/london/chunks/
-    - assets/shared/packs/london/lod/
-    - assets/shared/packs/berlin/
-    - assets/shared/packs/berlin/chunks/
-    - assets/shared/packs/berlin/lod/
-    - assets/shared/packs/rome/
-    - assets/shared/packs/rome/chunks/
-    - assets/shared/packs/rome/lod/
-    - assets/shared/packs/tehran/
-    - assets/shared/packs/tehran/chunks/
-    - assets/shared/packs/tehran/lod/
-    - assets/shared/packs/jakarta/
-    - assets/shared/packs/jakarta/chunks/
-    - assets/shared/packs/jakarta/lod/
-    - assets/shared/packs/buenosaires/
-    - assets/shared/packs/buenosaires/chunks/
-    - assets/shared/packs/buenosaires/lod/
     # Generated art (specs/art.md); asset dirs are not recursive, one line per folder.
     - assets/shared/assets/
     - assets/shared/assets/npc/
     # NPC portraits per city (specs/art.md v4); New York uses the shared folder above.
     - assets/shared/assets/npc/prague/
-    - assets/shared/assets/npc/tokyo/
-    - assets/shared/assets/npc/moscow/
-    - assets/shared/assets/npc/istanbul/
-    - assets/shared/assets/npc/rio/
-    - assets/shared/assets/npc/hongkong/
-    - assets/shared/assets/npc/havana/
-    - assets/shared/assets/npc/paris/
-    - assets/shared/assets/npc/london/
-    - assets/shared/assets/npc/berlin/
-    - assets/shared/assets/npc/rome/
-    - assets/shared/assets/npc/buenosaires/
-    - assets/shared/assets/npc/jakarta/
-    - assets/shared/assets/npc/tehran/
     - assets/shared/assets/postcards/nyc/
     - assets/shared/assets/postcards/prague/
-    - assets/shared/assets/postcards/tokyo/
-    - assets/shared/assets/postcards/moscow/
-    - assets/shared/assets/postcards/istanbul/
-    - assets/shared/assets/postcards/hongkong/
-    - assets/shared/assets/postcards/rio/
-    - assets/shared/assets/postcards/havana/
-    - assets/shared/assets/postcards/buenosaires/
-    - assets/shared/assets/postcards/jakarta/
-    - assets/shared/assets/postcards/tehran/
-    - assets/shared/assets/postcards/paris/
-    - assets/shared/assets/postcards/london/
-    - assets/shared/assets/postcards/berlin/
-    - assets/shared/assets/postcards/rome/
     # Surface detail maps (specs/style.md v3): only surface/, not the colour sources of the city.
     - assets/shared/assets/cities/nyc/surface/
     - assets/shared/assets/cities/prague/surface/
-    - assets/shared/assets/cities/tokyo/surface/
-    - assets/shared/assets/cities/moscow/surface/
-    - assets/shared/assets/cities/istanbul/surface/
-    - assets/shared/assets/cities/rio/surface/
-    - assets/shared/assets/cities/hongkong/surface/
-    - assets/shared/assets/cities/havana/surface/
-    - assets/shared/assets/cities/paris/surface/
-    - assets/shared/assets/cities/london/surface/
-    - assets/shared/assets/cities/berlin/surface/
-    - assets/shared/assets/cities/rome/surface/
-    - assets/shared/assets/cities/tehran/surface/
-    - assets/shared/assets/cities/jakarta/surface/
-    - assets/shared/assets/cities/buenosaires/surface/
     - assets/shared/assets/souvenirs/
     - assets/shared/assets/garage/decals/
     - assets/shared/assets/garage/wheels/
@@ -281,17 +206,6 @@ flutter:
     - assets/shared/assets/radio/
     - assets/shared/assets/radio/cs/
     - assets/shared/assets/radio/en/
-    - assets/shared/assets/radio/ja/
-    - assets/shared/assets/radio/ru/
-    - assets/shared/assets/radio/tr/
-    - assets/shared/assets/radio/pt/
-    - assets/shared/assets/radio/havana/
-    - assets/shared/assets/radio/paris/
-    - assets/shared/assets/radio/london/
-    - assets/shared/assets/radio/berlin/
-    - assets/shared/assets/radio/rome/
-    - assets/shared/assets/radio/jakarta/
-    - assets/shared/assets/radio/buenosaires/
     # App icon previews for the Settings picker (specs/appicon.md): the whole icons only.
     - assets/shared/assets/ui/app_icon/day.png
     - assets/shared/assets/ui/app_icon/night.png
