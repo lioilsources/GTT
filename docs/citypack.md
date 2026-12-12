@@ -688,16 +688,18 @@ vrstvy water, land_cover a division_area při souběžných buildech), build bez
     voják; příjmení jako Shahidi zůstávají), revoluce a Islámská republika (Khomeini, Enqelab,
     Jomhuri-ye Eslami, data 15 Khordad, 17 Shahrivar, 30 Tir, 16 Azar, 12 Farvardin, operace
     Valfajr), politici, duchovní-politici a velitelé (Modarres, Navvab Safavi, Hemmat, Hakim,
-    Bagheri, Soleimani aj.) a zahraniční politické kauzy (Palestina, Bobby Sands, Rachel Corrie,
-    Sinwar aj.).
+    Bagheri, Soleimani, Amir-Abdollahian, Fakouri, Jahanara, Kalhor aj.), oběti atentátu na
+    stranickou centrálu 1981 (Abbaspour, Azodi, Moayeri) a zahraniční politické kauzy (Palestina,
+    Qods, Bobby Sands, Rachel Corrie, Sinwar, Fathi Shaghaghi, Soleiman Khater aj.).
   - **Zůstávají:** místa, básníci, vědci, panovníci a starší státníci (Ferdowsi, Hafez, Karim
     Khan Zand, Amir Kabir), náboženské tituly (Valiasr), obecná slova (Azadi = svoboda) a od
     2026-12-12 znovu Haft-e Tir, Sattar Khan, Fatemi, Shariati, Mandela, Gándhí, Lumumba a Džinnáh
     (`Jenah Highway`). S titulem mučedníka by je dál skryl vzor titulu, v datech tak nejsou.
-  - **Staré jméno** se ukáže, jen když je doložené z doby před rokem 1979, platí pro celou
-    dnešní ulici a je neutrální: ne dynastie Pahlaví, její politici, generálové a výročí.
+  - **Staré jméno** se ukáže, jen když je doložené, platí pro celou dnešní ulici a je neutrální:
+    ne dynastie Pahlaví, její politici, generálové a výročí. U části jmen je doložené jen jako
+    předchozí jméno, bez dokladu z doby před rokem 1979 (druhá tabulka níže).
 
-  V balíčku je z 1 161 jmen ulic 60 bez jména a 22 nahrazených starým jménem (dřív 92 skrytých).
+  V balíčku je z 1 160 jmen ulic 64 bez jména a 33 nahrazených starším jménem.
 
 ### Teherán: stará jména ulic a jejich zdroje
 
@@ -724,6 +726,23 @@ s konci ulice), **W** = vlastní článek ulice na fa.wikipedia. Ověřeno 2026-
 | Mojahedin Eslam Street | Zhaleh Street | H, W; fararu.com/fa/news/403993 |
 | (Shahid) Chamran Expressway | Parkway Expressway | P, H, W; hamshahrionline.ir/news/659104 |
 | (Shahid) Lashgari Expressway | Makhsus-e Karaj Road | H, W; fa.wikipedia „شهاب خودرو“ (adresa z roku 1966) |
+| Qods | Anatole France Street | H, S, J; khabaronline.ir/news/1780471 (přejmenovaná 1979) |
+| Jahanara Street | Nadid Street | hamshahrionline.ir/news/840918, taadolnewspaper.ir/fa/news/318247 (jméno od konce doby Kádžárovců); W „یوسف‌آباد“ a A uvádějí jako předchozí „Druhého června“, původ nejasný, nepoužije se |
+
+Další zdroje (doplněno 2026-12-12): **S** = fa.wikipedia „گذرگاه‌ها و میدان‌های تهران“, **J** =
+seznam starých jmen jooyab.com a **A** = ariarman.org (oba v archivu web.archive.org, 2007 a 2009).
+
+**Jen předchozí jména.** Tahle jména jsou doložená jako předchozí jména ulic, ale **bez dokladu
+z doby před rokem 1979**; zdroje neříkají, odkdy platila. Ukazují se i tak (Ol1n 2026-12-12):
+
+| Dnešní jméno v datech | Ukazuje se | Zdroj |
+|---|---|---|
+| Ahmad Gasir Avenue / Street | Bokharest Street | H, S; fa.wikipedia „احمد قصیر“ |
+| Shahid Ayatollah Raeisi St. | Pasteur St. | W; mehrnews.com/news/6175720 (východní Pasteur, do 2024) |
+| Yahya Sinwar Street | Bisotoon Street | kojaro.com/news/209874, etemadonline.com news-692614 (jižní část Bisotoon, do 2024) |
+| Soleiman Khater Street | Amir Atabak Street | H, A; fa.wikipedia „سلیمان خاطر“; aftabnews.ir/fa/news/222738 |
+| Abbaspour Street / Square | Tavanir Street / Square | J, A (ulice); forum.gigablog.ir/post/…-4049 (i náměstí; ulice přejmenovaná 1981) |
+| Azodi | Aban Street | J, A; fa.wikipedia „قنادی هانس“ |
 
 Doložené staré jméno se nepoužije:
 
@@ -731,16 +750,17 @@ Doložené staré jméno se nepoužije:
   Jomhuri-ye Eslami (Shah; úseky Naderi a Shahabad jen pro část ulice) a její náměstí (Mohammad
   Reza Shah), Modarres (Shahanshahi), 17 Shahrivar (Shahbaz, v oblasti jen uličky téhož jména),
   Sarhang Sakhaee (3 Esfand, převrat Rezy Chána), 16 Azar (21 Azar, režimní výročí), Vahdat-e
-  Eslami (Shahpur, psané i jako titul prince; původ nedoložený).
+  Eslami (Shahpur, psané i jako titul prince; původ nedoložený), Sa'idi (Shahyad).
 - **Politici a generálové té doby:** 15 Khordad (Buzarjomehri je Karim Buzarjomehri,
-  starosta Teheránu za Rezy Šáha, ne starověký Bozorgmehr), 30 Tir (premiér Qavam os-Saltaneh).
+  starosta Teheránu za Rezy Šáha, ne starověký Bozorgmehr), 30 Tir (premiér Qavam os-Saltaneh),
+  Amir Abdullahian (Foroughi, premiér; mezitím Kooshk-e Mesri podle kazatele Kiška).
 - **Jen část ulice:** Neauphle-le-Château (východ Churchill, západ France), Soleimani (Daryush jen
-  od Seyyed Khandanu na východ, úsek v oblasti nedoložený).
-- **Předchozí jméno bez dokladu z doby před 1979:** Ahmad Gasir (Bokharest), Raeisi (východní
-  Pasteur, do 2024), Sinwar (Bisotoon, do 2024), Haghani (Jahan-e Kudak), Rachel Corrie (27.),
-  Yadegar-e Emam („100“).
+  od Seyyed Khandanu na východ, úsek v oblasti nedoložený), Fathi Shaghaghi (východ Pátá, západ Osmá).
+- **Předchozí jméno bez dokladu z doby před 1979, zatím nepoužité:** Haghani (Jahan-e Kudak),
+  Rachel Corrie (27.), Yadegar-e Emam („100“).
 - **Bez nalezeného starého jména:** Navvab-e Safavi, 12 Farvardin, Keshvardoust, Gomnam, Hakim,
-  Hemmat, Mena, Tarasht a uličky pojmenované po mučednících.
+  Hemmat, Mena, Tarasht, Moayeri, Dialameh, Fakouri, Kalhor, malá Jahan Ara a uličky pojmenované
+  po mučednících.
 
 ### Teherán: další čísla
 
