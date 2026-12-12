@@ -282,9 +282,7 @@ func (e *Env) LoadNaturePieces(name string) ([]NaturePiece, error) {
 		if err := json.Unmarshal(sc.Bytes(), &r); err != nil {
 			return nil, err
 		}
-		if e.C.City.NameBlocked(r.Name) {
-			r.Name = "" // city.yaml name_block
-		}
+		r.Name = e.C.City.DisplayName(r.Name) // city.yaml name_replace, name_block
 		p := NaturePiece{CX: r.CX, CY: r.CY, Class: r.Cls, Name: r.Name, Rings: rings(r.Geom.Coordinates)}
 		if len(p.Rings) > 0 {
 			out = append(out, p)
@@ -314,9 +312,11 @@ func (e *Env) LoadNatureNames() ([]NatureName, error) {
 		if err := json.Unmarshal(sc.Bytes(), &r); err != nil {
 			return nil, err
 		}
-		if e.C.City.NameBlocked(r.Name) {
-			continue // city.yaml name_block: no label, no area name for spots
+		shown := e.C.City.DisplayName(r.Name) // city.yaml name_replace, name_block
+		if shown == "" && r.Name != "" {
+			continue // hidden: no label, no area name for spots
 		}
+		r.Name = shown
 		polys, err := geoJSONPolygons(r.Geom)
 		if err != nil {
 			return nil, err

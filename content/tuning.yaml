@@ -999,6 +999,39 @@ minigames:
     fast_plies: 80              # a win within this many plies = 3 stars
     time_cap_s: 600             # UI only
     ai_think_s: 0.6             # UI only
+  # M13 Havana, M16 Berlin, M20 Buenos Aires local games (specs/minigames/domino.md, skat.md, truco.md)
+  domino:
+    hand: 10                    # tiles per player of the double-nine set (55), the rest stays face down
+    target: 100                 # a pair with this many points ends the game
+    max_deals: 8
+    ai_error_pct: [40, 25, 12, 5, 0]  # chance of a random legal move of the rivals by difficulty 1-5
+    partner_error_pct: 5        # the same for the player's partner at every difficulty
+    star_margins: [90, 45]      # pair score lead for 3 and 2 stars
+    time_cap_s: 540             # UI only
+    ai_think_s: 0.6             # UI only
+  skat:
+    deals: 6                    # everyone is forehand twice
+    base: [9, 10, 11, 12, 24]   # game value: diamonds, hearts, spades, clubs, grand
+    bid_suit: [54, 52, 50, 50, 50]    # hand strength for a suit bid of the NPC by difficulty 1-5
+    bid_grand: [80, 78, 76, 74, 74]   # hand strength for a grand bid
+    ai_error_pct: [50, 35, 22, 10, 0] # chance of a random legal card by difficulty
+    star_margins: [40, 15]      # lead over the better rival for 3 and 2 stars
+    time_cap_s: 600             # UI only
+    ai_think_s: 0.6             # UI only
+    trick_hold_s: 1.4           # UI only: a finished trick stays on the table this long
+  truco:
+    target: 15                  # the short game (the long one is 30)
+    ai_error_pct: [40, 25, 12, 5, 0]  # chance of a random card or answer by difficulty 1-5
+    ai_samples: [8, 16, 32, 48, 64]   # sampled rival hands per decision
+    ai_bluff_pct: [0, 4, 6, 8, 10]    # chance of a call without the cards for it
+    call_pct: 60                # win chance in % for calling truco
+    accept_pct: 34              # win chance in % for accepting it
+    raise_pct: 82               # win chance in % for raising it
+    envido_call: [27, 30, 32]   # envido count for calling envido, real envido, falta envido
+    envido_accept: [25, 28, 31] # envido count for accepting them
+    star_margins: [8, 4]        # score lead for 3 and 2 stars
+    time_cap_s: 540             # UI only
+    ai_think_s: 0.9             # UI only
   # M10 Rio local games (plans/M10_RIO.md bod 6)
   futevolei:
     half_width: 450                    # cm, one half of the beach court
