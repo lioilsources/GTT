@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_gen/citypack_pb.dart' as pb;
 import 'package:world_engine/world_engine.dart';
@@ -178,43 +179,44 @@ void main() {
   });
 
   // Triangles per mesh (window walls, stone walls, roofs) and the sum of all vertex heights of W
-  // modelTris on the same packs (web, cityPalette by day), per landmark.
-  const wRef = <String, Map<String, (List<int>, double)>>{
+  // modelTris on the same packs (web, cityPalette by day), per landmark: before and after the packs of
+  // specs/terrain.md v7, whose roads moved the ground under the feet.
+  const wRef = <String, Map<String, List<(List<int>, double)>>>{
     'prague': {
-      'prague_castle': ([3116, 529, 2333], 2695507.6),
-      'bridge_tower': ([0, 243, 3959], 262532.4),
-      'tyn_church': ([0, 301, 265], 126281.3),
-      'zizkov_tower': ([445, 0, 391], 569727.3),
+      'prague_castle': [([3116, 529, 2333], 2695507.6), ([3115, 529, 2333], 2692880.9)],
+      'bridge_tower': [([0, 243, 3959], 262532.4), ([0, 242, 3922], 258607.8)],
+      'tyn_church': [([0, 301, 265], 126281.3), ([0, 301, 265], 126281.3)],
+      'zizkov_tower': [([445, 0, 391], 569727.3), ([445, 0, 391], 569726.0)],
     },
     'nyc': {
-      'empire_state': ([936, 0, 811], 642260.9),
-      'st_patricks': ([0, 388, 241], 127083.0),
-      'woolworth': ([510, 0, 461], 284438.9),
-      'trinity_church': ([384, 0, 241], 88576.3),
+      'empire_state': [([936, 0, 811], 642260.9), ([936, 0, 811], 643305.4)],
+      'st_patricks': [([0, 388, 241], 127083.0), ([0, 388, 241], 126684.8)],
+      'woolworth': [([510, 0, 461], 284438.9), ([510, 0, 461], 284725.4)],
+      'trinity_church': [([384, 0, 241], 88576.3), ([384, 0, 241], 88390.8)],
     },
     'tokyo': {
-      'skytree': ([1169, 0, 874], 301196.5),
-      'kaminarimon': ([154, 0, 120], 20903.4),
-      'zojoji': ([464, 0, 309], 55701.3),
-      'kabukiza': ([309, 0, 254], 64393.3),
+      'skytree': [([1169, 0, 874], 301196.5), ([1169, 0, 874], 299989.9)],
+      'kaminarimon': [([154, 0, 120], 20903.4), ([154, 0, 120], 20936.9)],
+      'zojoji': [([464, 0, 309], 55701.3), ([464, 0, 309], 54945.7)],
+      'kabukiza': [([309, 0, 254], 64393.3), ([309, 0, 254], 65218.3)],
     },
     'moscow': {
-      'st_basils': ([370, 32, 1675], 458044.8),
-      'spasskaya_tower': ([382, 44, 201], 140647.6),
+      'st_basils': [([370, 32, 1675], 458044.8), ([370, 32, 1675], 455392.7)],
+      'spasskaya_tower': [([382, 44, 201], 140647.6), ([382, 44, 201], 140629.7)],
     },
     'istanbul': {
-      'blue_mosque': ([378, 296, 3309], 1130329.9),
-      'hagia_sophia': ([382, 80, 699], 382684.2),
-      'suleymaniye': ([50, 80, 656], 325090.3),
-      'dolmabahce_palace': ([266, 0, 243], 49124.0),
+      'blue_mosque': [([378, 296, 3309], 1130329.9), ([378, 296, 3309], 1130320.6)],
+      'hagia_sophia': [([382, 80, 699], 382684.2), ([382, 80, 699], 382684.2)],
+      'suleymaniye': [([50, 80, 656], 325090.3), ([50, 80, 656], 325087.8)],
+      'dolmabahce_palace': [([266, 0, 243], 49124.0), ([266, 0, 243], 49124.0)],
     },
     'hongkong': {
-      'space_museum': ([22, 0, 227], 25840.6),
-      'old_supreme_court': ([74, 0, 152], 35752.1),
+      'space_museum': [([22, 0, 227], 25840.6), ([22, 0, 227], 24765.9)],
+      'old_supreme_court': [([74, 0, 152], 35752.1), ([74, 0, 152], 39173.1)],
     },
     'rio': {
-      'museum_of_tomorrow': ([18, 0, 32], 3651.3),
-      'national_library': ([238, 0, 142], 84068.6),
+      'museum_of_tomorrow': [([18, 0, 32], 3651.3), ([18, 0, 32], 3651.3)],
+      'national_library': [([238, 0, 142], 84068.6), ([238, 0, 142], 83187.9)],
     },
   };
 
@@ -224,11 +226,16 @@ void main() {
       if (!File('${root}models.pb').existsSync()) return; // pack not built
       final c = await City.load(FilePackSource(root));
       final pal = Palette.forCity(city);
-      for (final MapEntry(key: id, value: (want, zSum)) in ref.entries) {
+      for (final MapEntry(key: id, value: refs) in ref.entries) {
         final m = c.models.firstWhere((m) => m.landmarkId == id);
         final g = modelTriangles(m, t, lightOf(pal));
-        expect(counts(g), want, reason: id);
-        expect(zs(g).fold(0.0, (a, b) => a + b), closeTo(zSum, 1), reason: id);
+        final z = zs(g).fold(0.0, (a, b) => a + b);
+        final got = (counts(g), z);
+        expect(
+          refs.any((r) => listEquals(r.$1, got.$1) && (r.$2 - z).abs() <= 1),
+          isTrue,
+          reason: '$id: $got is none of $refs',
+        );
         expect(counts(g).reduce((a, b) => a + b), lessThanOrEqualTo(m.tris), reason: id);
       }
     });
