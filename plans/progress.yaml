@@ -499,7 +499,8 @@ items:
      evidence: "PR #625 (CityId, bundle_cities, paleta), #626 a #627 (soak přes víc než 10 měst, test kokpitu), #628 (F: balíček, paleta), #629 (W: testy palety, balíčku a mostů); parita done v obou klientech; na Ol1novi: pohled na telefonu"}
   - {id: M14-S3, milestone: M14, name: "grafika Paříž: style check J, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M14-S4, milestone: M14, name: "místní vozidla (Paříž)", size: M, status: todo}
-  - {id: M14-S5, milestone: M14, name: "místní minihry (Paříž), výběr potvrdí Ol1n", size: L, status: todo}
+  - {id: M14-S5, milestone: M14, name: "místní minihra Paříže: pétanque", size: L, status: "čeká na Ol1na", started: 2026-12-12T13:14, done: 2026-12-12T14:54,
+     evidence: "Pétanque (F-193): specs/minigames/petanque.md v1, vectors/petanque.json (8 případů); pravidla a AI shodné v obou klientech podle vektorů; PR #670 (spec, tuning, texty, tokeny, spoty, balíčky), #676 (W), #677 (F); snímky W i F na výšku i na šířku; spot dauphine_petanque (Place Dauphine) v balíčku 3cac906b4505; simulace po 200 hrách na dvojici úrovní: vždy skončilo, žádné porušení pravidel; 421 a Závod číšníků zůstávají nápady; na Ol1novi: zahrát si na telefonu a posoudit obtížnost"}
   - {id: M14-S6, milestone: M14, name: "skity a pas (Paříž)", size: M, status: todo}
   - {id: M14-S7, milestone: M14, name: "rádio (Paříž)", size: S, status: "čeká na Ol1na", started: 2026-12-11T17:45, done: 2026-12-11T18:40,
      evidence: "jokes.paris.yaml: 3 úvody, 10 francouzských vtipů (Toto, „Monsieur et Madame“, combles) s českými překlady; Chatterbox Multilingual fr; Whisper large-v3-turbo 0,99 (j03, j05 přenamluveny); specs/radiotalk.md v2 (vtipy po městech, F-189): shared #662, klienti W #664 a F #665 (přípravné testy #660, #661); na Ol1novi: poslech klipů"}
@@ -516,7 +517,8 @@ items:
      evidence: "PR #625 (CityId, bundle_cities, paleta), #626 a #627 (soak přes víc než 10 měst, test kokpitu), #628 (F: balíček, paleta), #629 (W: testy palety, balíčku a mostů); parita done v obou klientech; na Ol1novi: pohled na telefonu"}
   - {id: M15-S3, milestone: M15, name: "grafika Londýn: style check K, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M15-S4, milestone: M15, name: "místní vozidla (Londýn)", size: M, status: todo}
-  - {id: M15-S5, milestone: M15, name: "místní minihry (Londýn), výběr potvrdí Ol1n", size: L, status: todo}
+  - {id: M15-S5, milestone: M15, name: "místní minihra Londýna: snooker", size: L, status: "čeká na Ol1na", started: 2026-12-12T13:14, done: 2026-12-12T14:54,
+     evidence: "Snooker se šesti červenými (F-194): specs/minigames/snooker.md v1 (zjednodušení vypsaná ve specifikaci), vectors/snooker.json (9 případů); pravidla a AI shodné v obou klientech podle vektorů; PR #670 (spec, tuning, texty, tokeny, spoty, balíčky), #676 (W), #677 (F); snímky W i F na výšku i na šířku; spot holborn_snooker (fiktivní klub) v balíčku 15e966f46b23; simulace po 40 hrách na dvojici úrovní: vždy skončilo do limitu 120 úderů; Kaštany a Taxikářská zkouška zůstávají nápady; na Ol1novi: zahrát si na telefonu a posoudit obtížnost"}
   - {id: M15-S6, milestone: M15, name: "skity a pas (Londýn)", size: M, status: todo}
   - {id: M15-S7, milestone: M15, name: "rádio (Londýn)", size: S, status: "čeká na Ol1na", started: 2026-12-11T17:45, done: 2026-12-11T18:40,
      evidence: "jokes.london.yaml: 3 úvody, 10 britských vtipů (Doctor, doctor, cracker jokes, počasí, fronta) s českými překlady, jiná sada než New York; Kokoro bm_george en-gb; Whisper large-v3-turbo 1,00; specs/radiotalk.md v2 (vtipy po městech, F-189): shared #662, klienti W #664 a F #665 (přípravné testy #660, #661); na Ol1novi: poslech klipů"}
