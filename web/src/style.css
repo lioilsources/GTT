@@ -2235,7 +2235,7 @@ body {
 .truco-card.won {
   outline: 3px solid var(--color-truco-highlight);
 }
-.truco-face {
+.latin-face {
   display: block;
   width: 100%;
   height: 100%;
@@ -2419,6 +2419,300 @@ body {
     padding: 8px 4px;
     font-size: 14px;
   }
+}
+
+/* Scopa (specs/minigames/scopa.md) */
+.scopa {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+}
+.scopa-side {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 34px;
+  padding: 2px var(--space-sm);
+  border: 2px solid transparent;
+  border-radius: var(--radius-button);
+  white-space: nowrap;
+}
+.scopa-side.turn {
+  border-color: var(--color-brand-accent);
+}
+.scopa-name b {
+  font-size: 20px;
+}
+.scopa-backs {
+  display: flex;
+  gap: 3px;
+}
+.scopa-backs span {
+  width: 18px;
+  height: 27px;
+  border-radius: 3px;
+  background: var(--color-scopa-back);
+  border: 1px solid var(--color-scopa-back-line);
+}
+.scopa-pile {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--color-ui-text-muted);
+}
+.scopa-pile b {
+  color: var(--color-scopa-highlight);
+}
+.scopa-table {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: var(--space-sm);
+  border-radius: var(--radius-button);
+  background: var(--color-scopa-table);
+  border: 4px solid var(--color-scopa-table-edge);
+}
+.scopa-cards {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 8px;
+}
+.scopa-cards .scopa-card {
+  width: var(--card, 60px);
+}
+.scopa-card {
+  flex: none;
+  border-radius: 12% / 8%;
+  background: var(--color-scopa-card);
+  border: 1px solid var(--color-scopa-card-edge);
+  overflow: hidden;
+  box-sizing: border-box;
+  aspect-ratio: 60 / 92;
+}
+.scopa-card.offer {
+  outline: 3px solid var(--color-scopa-highlight);
+}
+.scopa-card.last {
+  outline: 2px dashed var(--color-scopa-card);
+  outline-offset: 2px;
+}
+.scopa-note {
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--color-ui-text-muted);
+}
+.scopa-last {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.scopa-last .scopa-card {
+  width: 40px;
+}
+.scopa-choice {
+  display: flex;
+  max-width: 100%;
+  gap: var(--space-sm);
+  overflow-x: auto;
+}
+.scopa-set {
+  display: flex;
+  gap: 2px;
+  padding: 4px 8px;
+  border: 2px solid var(--color-scopa-highlight);
+  border-radius: var(--radius-button);
+  background: var(--color-scopa-table);
+  cursor: pointer;
+}
+.scopa-set .scopa-card {
+  width: 42px;
+}
+.scopa-hand {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  min-height: 160px;
+}
+.scopa-own {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ui-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.scopa-own .scopa-card {
+  width: 88px;
+}
+.scopa-own small.takes {
+  color: var(--color-scopa-highlight);
+  font-weight: 700;
+}
+.scopa-own.picked .scopa-card {
+  outline: 3px solid var(--color-scopa-highlight);
+}
+.scopa-own.dim {
+  opacity: 0.6;
+}
+.scopa-score {
+  width: min(280px, 100%);
+}
+.scopa-row {
+  display: grid;
+  grid-template-columns: 1fr 64px 64px;
+  text-align: center;
+  line-height: 1.45;
+  color: var(--color-ui-text-muted);
+}
+.scopa-row span {
+  text-align: left;
+}
+.scopa-row b.on {
+  color: var(--color-scopa-highlight);
+}
+
+/* Takhte nard (specs/minigames/nard.md) */
+.nard,
+.congklak {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+}
+.nard-wrap,
+.congklak-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.nard-board,
+.congklak-board {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  user-select: none;
+}
+.nard-board .frame { fill: var(--color-nard-frame); stroke: var(--color-nard-frame-edge); stroke-width: 0.6; }
+.nard-board .field { fill: var(--color-nard-board); }
+.nard-board .tray { fill: var(--color-nard-bar); }
+.nard-board .home { fill: var(--color-nard-inlay); }
+.nard-board .wedge.dark { fill: var(--color-nard-point-dark); }
+.nard-board .wedge.light { fill: var(--color-nard-point-light); }
+.nard-board .hit,
+.congklak-board .hit { fill: transparent; }
+.nard-point { cursor: pointer; }
+.nard-man circle { stroke-width: 0.5; }
+.nard-man.own circle { fill: var(--color-nard-man); stroke: var(--color-nard-man-edge); }
+.nard-man.rival circle { fill: var(--color-nard-rival); stroke: var(--color-nard-rival-edge); }
+.nard-man.movable circle:first-child { stroke: var(--color-nard-movable); stroke-width: 1.2; }
+.nard-man.picked circle:first-child { stroke: var(--color-nard-target); stroke-width: 1.8; }
+.nard-man.last circle:first-child { stroke: var(--color-nard-last); stroke-width: 1.2; }
+.nard-count { font-size: 5.4px; font-weight: 800; text-anchor: middle; }
+.nard-count.own { fill: var(--color-nard-count-on-man); }
+.nard-count.rival { fill: var(--color-nard-count-on-rival); }
+.nard-board .target { fill: var(--color-nard-target); stroke: var(--color-nard-man); stroke-width: 0.6; }
+.nard-board .target-tray { fill: none; stroke: var(--color-nard-target); stroke-width: 1.6; }
+.nard-board .slab.own { fill: var(--color-nard-man); }
+.nard-board .slab.rival { fill: var(--color-nard-rival); stroke: var(--color-nard-rival-edge); stroke-width: 0.3; }
+.nard-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+}
+.nard-dice {
+  width: 176px;
+  height: 38px;
+  flex: none;
+}
+.nard-die rect { fill: var(--color-nard-die); stroke: var(--color-nard-man-edge); }
+.nard-die circle { fill: var(--color-nard-pip); }
+.nard-die.rival rect { fill: var(--color-nard-rival); stroke: var(--color-nard-rival-edge); }
+.nard-die.rival circle { fill: var(--color-nard-man); }
+.nard-die.used { opacity: 0.35; }
+.nard-note {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  color: var(--color-ui-notice);
+  font-weight: 700;
+}
+.nard-note .mg-btn {
+  width: 100%;
+  padding: 10px 6px;
+}
+
+/* Congklak (specs/minigames/congklak.md) */
+.congklak-board { overflow: visible; }
+.congklak .board-info.hidden { visibility: hidden; }
+.congklak-board .plank { fill: var(--color-congklak-board); stroke: var(--color-congklak-board-edge); stroke-width: 1.2; }
+.congklak-cell .pit { fill: var(--color-congklak-hole); stroke: var(--color-congklak-carving); stroke-width: 0.7; }
+.congklak-cell.own.store .pit { stroke: var(--color-congklak-player); }
+.congklak-cell.foe.store .pit { stroke: var(--color-congklak-rival); }
+.congklak-cell.open { cursor: pointer; }
+.congklak-cell.open .pit { stroke: var(--color-congklak-player); stroke-width: 1.2; }
+.congklak-cell.last .pit { stroke: var(--color-congklak-last); stroke-width: 1.4; }
+.congklak-cell .shell ellipse { fill: var(--color-congklak-shell); stroke: var(--color-congklak-shell-edge); stroke-width: 0.25; }
+.congklak-cell .shell line { stroke: var(--color-congklak-slit); stroke-width: 0.35; stroke-linecap: round; }
+.congklak-board text { text-anchor: middle; font-weight: 800; }
+.congklak-board .count { font-size: 6px; }
+.congklak-cell.own .count { fill: var(--color-congklak-player); }
+.congklak-cell.foe .count { fill: var(--color-congklak-rival); }
+.congklak-board .mark { font-size: 5.6px; fill: var(--color-congklak-hint); }
+.congklak-board .mark-again path { fill: none; stroke: var(--color-congklak-hint); stroke-width: 0.9; }
+.congklak-board .mark-again polygon { fill: var(--color-congklak-hint); }
+.congklak-board .hand { font-size: 8px; fill: var(--color-congklak-last); }
+
+@media (orientation: portrait) and (max-height: 740px) {
+  .scopa-own .scopa-card { width: 64px; }
+  .scopa-hand { min-height: 118px; }
+  .scopa-note { height: 78px; }
+  .scopa-set .scopa-card { width: 28px; }
+  .scopa-last .scopa-card { width: 32px; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .scopa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(42%, 380px);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--space-md);
+  }
+  .scopa > .oko-info { grid-column: 2; grid-row: 1; }
+  .scopa-table { grid-column: 1; grid-row: 1 / 5; }
+  .scopa > .scopa-side:nth-of-type(2) { grid-column: 2; grid-row: 2; }
+  .scopa > .scopa-side:nth-of-type(4) { grid-column: 2; grid-row: 3; }
+  .scopa > .scopa-note { grid-column: 2; grid-row: 4; align-self: start; height: 78px; }
+  .scopa-set .scopa-card { width: 28px; }
+  .scopa-last .scopa-card { width: 32px; }
+  .scopa-hand { grid-column: 2; grid-row: 4; align-self: end; min-height: 0; }
+  .scopa-own .scopa-card { width: 70px; }
+  .nard {
+    display: grid;
+    grid-template: "board info" auto "board controls" 1fr / minmax(0, 1fr) 190px;
+    column-gap: var(--space-md);
+  }
+  .nard > .board-info { grid-area: info; }
+  .nard-wrap { grid-area: board; }
+  .nard-controls { grid-area: controls; flex-direction: column; justify-content: center; gap: var(--space-md); }
+  .nard-note { flex: none; width: 100%; min-height: 48px; }
+  .congklak { padding-top: 0; }
 }
 
 /* Čínské šachy (specs/minigames/xiangqi.md) */

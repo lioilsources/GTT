@@ -6,5 +6,6 @@ export 'src/art.dart';
 export 'src/contract.dart';
 export 'src/deals.dart';
 export 'src/dice.dart';
+export 'src/latin_cards.dart';
 export 'src/shell.dart';
 export 'src/table.dart';

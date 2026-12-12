@@ -112,6 +112,12 @@ dependencies:
     path: ../packages/mg_skat
   mg_truco:
     path: ../packages/mg_truco
+  mg_scopa:
+    path: ../packages/mg_scopa
+  mg_nard:
+    path: ../packages/mg_nard
+  mg_congklak:
+    path: ../packages/mg_congklak
   mg_xiangqi:
     path: ../packages/mg_xiangqi
   mg_petanque:
