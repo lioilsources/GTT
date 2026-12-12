@@ -1691,6 +1691,665 @@ body {
   gap: 2px;
 }
 
+/* Domino, skat, truco (specs/minigames/domino.md, skat.md, truco.md): shared sheet between deals */
+.deal-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  overflow: auto;
+  border-radius: var(--radius-button);
+  background: color-mix(in srgb, var(--color-ui-background) 90%, transparent);
+  color: var(--color-ui-text);
+  text-align: center;
+}
+.deal-title {
+  font-size: 21px;
+  font-weight: 800;
+}
+.deal-line {
+  color: var(--color-ui-text-muted);
+}
+.deal-line b {
+  font-size: 22px;
+  color: var(--color-brand-accent);
+}
+.deal-sheet .mg-btn {
+  max-width: 280px;
+  flex: none;
+}
+.deal-buttons {
+  min-height: 50px;
+}
+.deal-buttons .mg-btn {
+  margin-top: 0;
+}
+
+/* Domino */
+.domino {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+}
+.domino-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+}
+.domino-score b {
+  font-size: 20px;
+}
+.domino-score .mid {
+  font-size: 12px;
+  color: var(--color-ui-text-muted);
+}
+.domino .us {
+  color: var(--color-domino-us);
+}
+.domino .them {
+  color: var(--color-domino-them);
+}
+.domino-seats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xs);
+}
+.domino-seat {
+  position: relative;
+  padding: var(--space-xs);
+  border: 2px solid transparent;
+  border-radius: var(--radius-button);
+  text-align: center;
+  font-size: 14px;
+}
+.domino-seat.turn {
+  border-color: var(--color-brand-accent);
+}
+.domino-backs {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  height: 18px;
+  margin-top: 3px;
+}
+.domino-backs span {
+  width: 8px;
+  border-radius: 2px;
+  background: var(--color-domino-tile-back);
+  border: 1px solid var(--color-domino-tile-edge);
+}
+.domino-said {
+  min-height: 18px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-ui-text);
+}
+.domino-table {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: var(--radius-button);
+  background: var(--color-domino-table);
+  border: 4px solid var(--color-domino-table-edge);
+}
+.domino-line {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+}
+.domino-line .newest rect {
+  stroke: var(--color-domino-first);
+  stroke-width: 12;
+}
+.domino-tile {
+  display: block;
+  width: 100%;
+}
+.domino-hand {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  min-height: 78px;
+}
+.domino-own {
+  flex: 1 1 0;
+  max-width: 44px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  align-self: flex-end;
+  cursor: pointer;
+}
+.domino-own.dim {
+  opacity: 0.4;
+}
+.domino-own.sel {
+  transform: translateY(-8px);
+}
+.domino-left {
+  display: grid;
+  grid-template-columns: 76px 1fr 32px;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  max-width: 400px;
+  font-size: 14px;
+  text-align: left;
+}
+.domino-rest {
+  display: flex;
+  gap: 2px;
+  min-height: 38px;
+}
+.domino-rest .domino-tile {
+  width: 19px;
+}
+
+/* Skat */
+.skat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+}
+.skat [hidden] {
+  display: none;
+}
+.skat-table {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  padding: var(--space-sm);
+  border-radius: var(--radius-button);
+  background: var(--color-skat-felt);
+}
+.skat-seat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 3px var(--space-sm);
+  min-height: 24px;
+  padding: 2px var(--space-sm);
+  border: 2px solid transparent;
+  border-radius: var(--radius-button);
+  font-size: 14px;
+}
+.skat-seat.turn {
+  border-color: var(--color-brand-accent);
+}
+.skat-seat.w,
+.skat-seat.e {
+  min-height: 76px;
+}
+.skat-backs {
+  display: flex;
+  flex-basis: 100%;
+  justify-content: center;
+  height: 24px;
+}
+.skat-backs span {
+  width: 16px;
+  margin-right: -6px;
+  border-radius: 3px;
+  background: var(--color-skat-back);
+  border: 1px solid var(--color-skat-back-line);
+}
+.skat-solo,
+.skat-bid {
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 13px;
+  background: var(--color-skat-trump);
+  color: var(--color-skat-black);
+}
+.skat-bid {
+  background: var(--color-skat-card);
+}
+.skat-trick {
+  container-type: size;
+  grid-column: 1 / 3;
+  position: relative;
+  min-height: 0;
+}
+.skat-card {
+  position: relative;
+  width: 100%;
+  max-width: 66px;
+  aspect-ratio: 0.72;
+  border-radius: 7px;
+  background: var(--color-skat-card);
+  border: 1px solid var(--color-skat-card-edge);
+  color: var(--color-skat-black);
+  font-weight: 800;
+}
+.skat-card.red,
+.skat-suit.red {
+  color: var(--color-skat-red);
+}
+.skat-card .corner {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  font-size: 19px;
+  line-height: 1;
+  text-align: center;
+}
+.skat-card .corner i {
+  display: block;
+  font-size: 15px;
+  font-style: normal;
+}
+.skat-card .big {
+  position: absolute;
+  right: 5px;
+  bottom: 1px;
+  font-size: 32px;
+  line-height: 1;
+}
+.skat-card.trump {
+  box-shadow: inset 0 -5px 0 var(--color-skat-trump);
+}
+.skat-card.dim {
+  opacity: 0.45;
+}
+.skat-card.tap {
+  cursor: pointer;
+}
+.skat-card.sel {
+  transform: translateY(-8px);
+  outline: 3px solid var(--color-brand-accent);
+}
+.skat-hidden {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+.skat-hidden span {
+  width: clamp(56px, 24cqh, 100px);
+  aspect-ratio: 0.72;
+  border-radius: 7px;
+  background: var(--color-skat-back);
+  border: 2px solid var(--color-skat-back-line);
+}
+.skat-hint {
+  font-size: 14px;
+  color: var(--color-ui-text-muted);
+}
+.skat-card.played {
+  position: absolute;
+  width: clamp(56px, 30cqh, 100px);
+  max-width: none;
+  top: 50%;
+  left: 50%;
+}
+.skat-card.played.s {
+  transform: translate(-50%, -14%);
+}
+.skat-card.played.w {
+  transform: translate(-130%, -78%);
+}
+.skat-card.played.e {
+  transform: translate(30%, -78%);
+}
+.skat-card.won {
+  outline: 3px solid var(--color-skat-trump);
+}
+.skat-trumps {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 24px;
+  font-size: 14px;
+}
+.skat-what {
+  font-weight: 800;
+}
+.skat-what .skat-suit,
+.skat-hint .skat-suit,
+.mg-btn .skat-suit {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--color-skat-card);
+  color: var(--color-skat-black);
+}
+.skat-what .skat-suit.red,
+.skat-hint .skat-suit.red,
+.mg-btn .skat-suit.red {
+  color: var(--color-skat-red);
+}
+.mg-btn .skat-suit {
+  font-size: 24px;
+}
+.skat-note {
+  min-height: 20px;
+  text-align: center;
+  color: var(--color-ui-text);
+}
+.skat-hand {
+  display: grid;
+  grid-template-columns: repeat(var(--skat-cols), minmax(0, 66px));
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 188px;
+  align-content: end;
+}
+.skat-totals {
+  display: flex;
+  gap: var(--space-xl);
+}
+.skat-totals div {
+  display: flex;
+  flex-direction: column;
+}
+.skat-totals b {
+  font-size: 20px;
+}
+
+/* Truco */
+.truco {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+}
+.truco-side {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 34px;
+  padding: 2px var(--space-sm);
+  border: 2px solid transparent;
+  border-radius: var(--radius-button);
+}
+.truco-side.turn {
+  border-color: var(--color-brand-accent);
+}
+.truco-name,
+.truco-bubble {
+  white-space: nowrap;
+}
+.truco-name b {
+  font-size: 20px;
+}
+.truco-name small {
+  margin-left: var(--space-xs);
+  font-size: 11px;
+  color: var(--color-ui-text-muted);
+}
+.truco-backs {
+  display: flex;
+  gap: 3px;
+}
+.truco-backs span {
+  width: 18px;
+  height: 27px;
+  border-radius: 3px;
+  background: var(--color-truco-back);
+  border: 1px solid var(--color-truco-back-line);
+}
+.truco-bubble {
+  margin-left: auto;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-truco-bubble);
+  color: var(--color-truco-ink);
+  font-weight: 800;
+}
+.truco-table {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-button);
+  background: var(--color-truco-table);
+  border: 4px solid var(--color-truco-table-edge);
+}
+.truco-trick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.truco-tie {
+  height: 18px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-truco-highlight);
+}
+.truco-card {
+  border-radius: 7px;
+  background: var(--color-truco-card);
+  border: 1px solid var(--color-truco-card-edge);
+  overflow: hidden;
+  box-sizing: border-box;
+  aspect-ratio: 60 / 92;
+}
+.truco-trick .truco-card {
+  height: calc(50% - 12px);
+  max-height: 150px;
+  max-width: 100%;
+}
+.truco-card.empty {
+  background: none;
+  border: 2px dashed var(--color-truco-table-edge);
+}
+.truco-card.won {
+  outline: 3px solid var(--color-truco-highlight);
+}
+.truco-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.truco-note {
+  min-height: 22px;
+  text-align: center;
+  color: var(--color-ui-text-muted);
+}
+.truco-note.ask {
+  color: var(--color-ui-text);
+  font-weight: 700;
+}
+.truco-count {
+  font-weight: 400;
+  color: var(--color-ui-text-muted);
+}
+.truco-hand {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  min-height: 160px;
+}
+.truco-own {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ui-text-muted);
+  cursor: pointer;
+}
+.truco-own .truco-card {
+  width: 88px;
+}
+.truco-own.dim {
+  opacity: 0.6;
+}
+.truco-buttons {
+  flex-wrap: wrap;
+  min-height: 104px;
+  align-content: flex-start;
+}
+.truco-buttons .mg-btn {
+  flex: 1 1 30%;
+  padding: 12px 6px;
+  font-size: 15px;
+}
+.truco-shown {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.truco-shown .truco-card {
+  width: 42px;
+}
+@media (max-width: 400px) {
+  .truco-bubble {
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+  .truco-backs span {
+    width: 14px;
+    height: 21px;
+  }
+}
+
+/* Short portrait screens: smaller cards in the hand leave room for the table and its sheet. */
+@media (orientation: portrait) and (max-height: 740px) {
+  .truco-own .truco-card {
+    width: 64px;
+  }
+  .truco-hand {
+    min-height: 118px;
+  }
+  .truco-buttons {
+    min-height: 92px;
+  }
+  .truco-buttons .mg-btn {
+    padding: 8px 4px;
+    font-size: 14px;
+  }
+}
+
+/* On a phone held sideways: the table on the left, the hand and the buttons on the right. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .domino,
+  .skat,
+  .truco {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(46%, 420px);
+    column-gap: var(--space-md);
+    align-content: stretch;
+  }
+  .domino {
+    grid-template-rows: auto auto 1fr auto auto;
+  }
+  .domino-table {
+    grid-column: 1;
+    grid-row: 1 / 6;
+  }
+  .domino-hand {
+    min-height: 70px;
+  }
+  .domino-own {
+    max-width: 38px;
+  }
+  .skat {
+    grid-template-rows: auto auto auto 1fr auto auto;
+  }
+  .skat > .oko-info {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .skat-table {
+    grid-column: 1;
+    grid-row: 2 / 7;
+  }
+  .skat-trumps {
+    grid-row: 1;
+  }
+  .skat > .skat-seat {
+    grid-row: 2;
+  }
+  .skat-note {
+    grid-row: 3;
+  }
+  .skat .deal-buttons {
+    grid-row: 5;
+  }
+  .skat-hand {
+    grid-row: 6;
+    grid-template-columns: repeat(var(--skat-cols), minmax(0, 52px));
+    min-height: 150px;
+  }
+  .skat-card .big {
+    font-size: 24px;
+  }
+  .skat-seat.w,
+  .skat-seat.e {
+    min-height: 54px;
+  }
+  .truco {
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .truco > .oko-info,
+  .truco > .truco-side:nth-of-type(2) {
+    grid-column: 1;
+  }
+  .truco > .oko-info {
+    grid-row: 1;
+  }
+  .truco > .truco-side:nth-of-type(2) {
+    grid-row: 2;
+  }
+  .truco-table {
+    grid-column: 1;
+    grid-row: 3 / 5;
+  }
+  .truco > .truco-side:nth-of-type(4) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .truco-note {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .truco-hand {
+    grid-column: 2;
+    grid-row: 3;
+    align-items: center;
+    min-height: 0;
+  }
+  .truco-own .truco-card {
+    width: 70px;
+  }
+  .truco-buttons {
+    grid-column: 2;
+    grid-row: 4;
+    min-height: 88px;
+  }
+  .truco-buttons .mg-btn {
+    padding: 8px 4px;
+    font-size: 14px;
+  }
+}
+
 /* Čínské šachy (specs/minigames/xiangqi.md) */
 .xiangqi-board {
   touch-action: manipulation;
