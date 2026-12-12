@@ -1,0 +1,22 @@
+{
+  "id": "taxi_tevere",
+  "name": "Tevere 90 Taxi",
+  "class": "taxi",
+  "length_m": 4.5,
+  "width_m": 1.75,
+  "mass": 1300,
+  "power": 8.2,
+  "brake": 13.5,
+  "grip_front": 20.5,
+  "grip_rear": 19.5,
+  "drift_bias": 0.43,
+  "steer_speed": 5.8,
+  "top_speed": 33.0,
+  "drivetrain": "fwd",
+  "seats": 5,
+  "tags": ["rome"],
+  "price": 9000,
+  "rarity": "common",
+  "tuning_slots": ["engine", "tyres", "brakes", "weight", "drift"],
+  "paint": "tevere_white"
+}

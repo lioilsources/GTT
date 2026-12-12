@@ -32,6 +32,9 @@ mixin DealTurns<W extends StatefulWidget> on State<W> {
   /// Outcome of a finished game, else null.
   RulesOutcome? get outcome;
 
+  /// A line under the result title, or ''.
+  String get resultNote => '';
+
   /// The sheet between deals may be drawn now.
   bool get sheetDue => waiting && _due;
 
@@ -44,7 +47,7 @@ mixin DealTurns<W extends StatefulWidget> on State<W> {
     final o = outcome;
     if (o != null) {
       _turn = Timer(_hold, () {
-        if (mounted) shell.finish(o);
+        if (mounted) shell.finish(o, note: resultNote);
       });
     } else if (waiting) {
       _sheet = Timer(_hold, () {

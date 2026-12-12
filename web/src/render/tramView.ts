@@ -22,11 +22,20 @@ export function tramDecker(tuning: Tuning, cityId: string): boolean {
   return Object.prototype.hasOwnProperty.call(map, cityId) && (map as Record<string, unknown>)[cityId] === true;
 }
 
+/** Body and stripe of a city's trams: its own livery (specs/trams.md v6, color.trams.cityBody) or the common one. */
+export function tramColours(cityId: string): { body: string; stripe: string } {
+  const own = (map: Readonly<Record<string, string>>, common: string): string => (Object.hasOwn(map, cityId) ? map[cityId]! : common);
+  return {
+    body: own(tokens.colorTramsCityBody, tokens.colorTramsBody),
+    stripe: own(tokens.colorTramsCityStripe, tokens.colorTramsStripe),
+  };
+}
+
 /**
- * Tram cars (specs/trams.md "Kreslení"): rounded rectangles in color.trams.body with a stripe and
- * window bands (windowLit at night); in a double-decker city (v4) a narrower green car with a cream
- * band, a roof, two window rows per side, a windscreen at both ends and a longer shadow. Thin
- * instances over preallocated buffers, so a frame allocates nothing; three draw calls. Rails and
+ * Tram cars (specs/trams.md "Kreslení"): rounded rectangles in the city's livery (v6, else
+ * color.trams.body) with a stripe and window bands (windowLit at night); in a double-decker city
+ * (v4) a narrower green car with a cream band, a roof, two window rows per side, a windscreen at
+ * both ends and a longer shadow. Thin instances over preallocated buffers, so a frame allocates nothing; three draw calls. Rails and
  * stops are part of the road meshes (geometry.ts).
  */
 export class TramView {
@@ -81,9 +90,10 @@ export class TramView {
     } else {
       const hl = t.carLengthM / 2, hw = t.carWidthM / 2;
       const r = hw * 0.4;
-      roundedRect(body, hl, hw, r, 0.02, rgba(tokens.colorTramsBody));
+      const colours = tramColours(cityId);
+      roundedRect(body, hl, hw, r, 0.02, rgba(colours.body));
       det.rect(0, 0, 0, -hl + 0.6, -hw - 0.6, hl + 0.6, hw - 0.6, -0.02, rgba(tokens.colorCarShadow));
-      const stripe = rgba(tokens.colorTramsStripe);
+      const stripe = rgba(colours.stripe);
       det.rect(0, 0, 0, -hl + r, -hw * 0.12, hl - r, hw * 0.12, 0.04, stripe);
       win.rect(0, 0, 0, -hl + r, hw * 0.55, hl - r, hw * 0.85, 0.03, white);
       win.rect(0, 0, 0, -hl + r, -hw * 0.85, hl - r, -hw * 0.55, 0.03, white);

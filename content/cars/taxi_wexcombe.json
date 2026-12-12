@@ -1,0 +1,22 @@
+{
+  "id": "taxi_wexcombe",
+  "name": "Wexcombe Cab",
+  "class": "taxi",
+  "length_m": 4.6,
+  "width_m": 1.75,
+  "mass": 1650,
+  "power": 7.4,
+  "brake": 13.0,
+  "grip_front": 19.5,
+  "grip_rear": 19.0,
+  "drift_bias": 0.44,
+  "steer_speed": 6.4,
+  "top_speed": 31.0,
+  "drivetrain": "rwd",
+  "seats": 6,
+  "tags": ["london"],
+  "price": 11000,
+  "rarity": "common",
+  "tuning_slots": ["engine", "tyres", "brakes", "weight", "drift"],
+  "paint": "wexcombe_black"
+}

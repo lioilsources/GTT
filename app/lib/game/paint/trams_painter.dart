@@ -8,13 +8,21 @@ import 'relief.dart';
 /// Whether [cityId] draws its trams as double-deckers (`trams.double_decker`, specs/trams.md v4).
 bool tramDecker(TuningTrams t, String cityId) => t.doubleDecker.toJson()[cityId] == true;
 
+/// Body of a city's trams: its own livery (specs/trams.md v6, `color.trams.cityBody`) or the common one.
+Color tramBodyColor(String cityId) => Color(Tokens.colorTramsCityBody[cityId] ?? Tokens.colorTramsBody);
+
+/// Stripe of a city's trams (v6, `color.trams.cityStripe`).
+Color tramStripeColor(String cityId) => Color(Tokens.colorTramsCityStripe[cityId] ?? Tokens.colorTramsStripe);
+
 /// Tram tracks, stops and articulated cars (specs/trams.md "Kreslení", P2). Canvas in world
 /// metres, y north. Geometry is built once; a frame only culls, transforms and draws. With
 /// [decker] (v4) every car is a narrower double-decker: green body, cream band, roof, two window
 /// rows per side, a windscreen at both ends and a longer shadow.
 class TramsPainter {
-  TramsPainter(TrackGraph graph, TuningTrams t, {this.decker = false})
-    : _hl = t.carLengthM / 2,
+  TramsPainter(TrackGraph graph, TuningTrams t, {this.decker = false, String cityId = ''})
+    : _bodyColor = tramBodyColor(cityId),
+      _stripeColor = tramStripeColor(cityId),
+      _hl = t.carLengthM / 2,
       _hw = t.carWidthM / 2 * (decker ? t.deckerWidthFrac : 1.0) {
     final g = t.railGaugeM / 2;
     _rail
@@ -117,6 +125,10 @@ class TramsPainter {
 
   /// Double-decker look (specs/trams.md v4).
   final bool decker;
+
+  /// Livery of the city (v6); a double-decker car keeps its own colours.
+  final Color _bodyColor;
+  final Color _stripeColor;
   final double _hl;
   final double _hw;
   final _rail = Paint();
@@ -161,9 +173,9 @@ class TramsPainter {
       canvas.rotate(_stopAngles[i]);
       _p.color = const Color(Tokens.colorTramsStop);
       canvas.drawRRect(_platform, _p);
-      _p.color = const Color(Tokens.colorTramsStripe);
+      _p.color = _stripeColor;
       canvas.drawCircle(_sign, _signR * 1.3, _p);
-      _p.color = const Color(Tokens.colorTramsBody);
+      _p.color = _bodyColor;
       canvas.drawCircle(_sign, _signR, _p);
       canvas.restore();
     }
@@ -186,9 +198,9 @@ class TramsPainter {
       canvas.rotate(c.heading);
       _p.color = shadow;
       canvas.drawRRect(_shadow, _p);
-      _p.color = Color(decker ? Tokens.colorTramsDeckerBody : Tokens.colorTramsBody);
+      _p.color = decker ? const Color(Tokens.colorTramsDeckerBody) : _bodyColor;
       canvas.drawRRect(_body, _p);
-      _p.color = Color(decker ? Tokens.colorTramsDeckerStripe : Tokens.colorTramsStripe);
+      _p.color = decker ? const Color(Tokens.colorTramsDeckerStripe) : _stripeColor;
       canvas.drawRect(_stripeL, _p);
       canvas.drawRect(_stripeR, _p);
       if (decker) _p.color = const Color(Tokens.colorTramsDeckerRoof);

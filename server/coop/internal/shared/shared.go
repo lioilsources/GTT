@@ -1300,6 +1300,7 @@ var Cities = []City{
 			{ID: "porta_capena_drift", Kind: "plaza", Minigame: 29, XDm: 4966, YDm: -13899},
 			{ID: "ghetto_reversi", Kind: "cafe", Minigame: 14, XDm: -4552, YDm: -3892},
 			{ID: "termini_hockey", Kind: "cafe", Minigame: 28, XDm: 16554, YDm: 5004},
+			{ID: "cosimato_scopa", Kind: "bar", Minigame: 53, XDm: -10677, YDm: -9007},
 			{ID: "ludovisi_garage", Kind: "garage", Minigame: -1, XDm: 5794, YDm: 13343},
 			{ID: "booth_trastevere", Kind: "booth", Minigame: -1, XDm: -9518, YDm: -8340},
 			{ID: "booth_monti", Kind: "booth", Minigame: -1, XDm: 7863, YDm: 556},
@@ -1383,6 +1384,7 @@ var Cities = []City{
 			{ID: "azadi_street_sprint", Kind: "plaza", Minigame: 30, XDm: -36120, YDm: 556},
 			{ID: "ferdowsi_hockey", Kind: "cafe", Minigame: 28, XDm: 17608, YDm: -2224},
 			{ID: "abbas_abad_bowling", Kind: "cafe", Minigame: 23, XDm: 16254, YDm: 44478},
+			{ID: "park_shahr_nard", Kind: "cafe", Minigame: 54, XDm: 10836, YDm: -18903},
 			{ID: "lalehzar_garage", Kind: "garage", Minigame: -1, XDm: 15351, YDm: -3892},
 			{ID: "booth_baharestan", Kind: "booth", Minigame: -1, XDm: 26638, YDm: -8340},
 			{ID: "booth_yusef_abad", Kind: "booth", Minigame: -1, XDm: 6321, YDm: 33359},
@@ -1466,6 +1468,7 @@ var Cities = []City{
 			{ID: "banteng_mill", Kind: "park", Minigame: 13, XDm: 9728, YDm: 6005},
 			{ID: "menteng_reversi", Kind: "cafe", Minigame: 14, XDm: 7517, YDm: -21794},
 			{ID: "monas_whack", Kind: "stand", Minigame: 27, XDm: 1990, YDm: -4559},
+			{ID: "menteng_congklak", Kind: "park", Minigame: 55, XDm: 2322, YDm: -23129},
 			{ID: "harmoni_garage", Kind: "garage", Minigame: -1, XDm: -7960, YDm: 11008},
 			{ID: "booth_kota_tua", Kind: "booth", Minigame: -1, XDm: -15145, YDm: 42699},
 			{ID: "booth_menteng", Kind: "booth", Minigame: -1, XDm: 4754, YDm: -20682},
@@ -1594,7 +1597,7 @@ var Minigames = []string{"sirky", "oko", "dama", "desetitisic", "sipky", "streln
 var MinigameTargetMin = []int{5, 7, 8, 7, 6, 5, 4, 6, 5, 4, 6, 6, 4, 7, 7, 6, 4, 4, 6, 9, 8, 5, 8, 7, 7, 4, 5, 2, 5, 2, 3, 5, 3, 6, 5, 6, 3, 2, 6, 3, 3, 7, 5, 3, 6, 7, 6, 3, 6, 7, 5, 5, 8, 5, 6, 4}
 
 // Cars in CarId order (Look.car).
-var Cars = []string{"bus_city", "bus_iskra", "coupe_nova", "coupe_strada", "hatch_city", "hatch_pip", "hatch_rally", "kolo", "kolobezka", "kombi_fjord", "kombi_woody", "lidovka", "limo_grand", "limo_stretch", "m0_coupe", "micro_cruiser", "micro_scoot", "micro_suzume", "mini_bolt", "mini_dot", "mini_momiji", "mini_pebble", "mini_tatu", "muscle_brute", "muscle_bulldog", "muscle_thunder", "off_bloc", "off_ridge", "pickup_hauler", "pickup_mesa", "sedan_ceylan", "sedan_crown", "sedan_harbor", "sedan_regent", "sedan_sokol", "spec_grill", "spec_mototaxi", "spec_rickshaw", "spec_trike", "super_arrow", "super_lumen", "super_vento", "taxi_ceylan", "taxi_classic", "taxi_hk_red", "taxi_kumo", "taxi_metro", "taxi_sokol", "van_box", "van_courier", "van_dolmus", "van_hk_minibus", "van_jangada", "van_kotori", "van_wander", "vega_roadster", "vet_skyliner", "vet_tourer"}
+var Cars = []string{"bus_city", "bus_iskra", "bus_marchmont", "bus_mueggel", "coupe_nova", "coupe_salitre", "coupe_strada", "hatch_briciola", "hatch_city", "hatch_pip", "hatch_rally", "kolo", "kolobezka", "kombi_chenar", "kombi_fjord", "kombi_woody", "lidovka", "limo_grand", "limo_stretch", "m0_coupe", "micro_cruiser", "micro_moineau", "micro_ronzio", "micro_scoot", "micro_suzume", "mini_bolt", "mini_canette", "mini_dot", "mini_fips", "mini_momiji", "mini_pebble", "mini_tatu", "muscle_brute", "muscle_bulldog", "muscle_thunder", "off_bloc", "off_ridge", "pickup_hauler", "pickup_mesa", "sedan_alborz", "sedan_ceylan", "sedan_crown", "sedan_harbor", "sedan_ombu", "sedan_regent", "sedan_sokol", "spec_coco", "spec_grill", "spec_mototaxi", "spec_rickshaw", "spec_tokek", "spec_trike", "super_arrow", "super_lumen", "super_vento", "taxi_alborz", "taxi_almendra", "taxi_ceibo", "taxi_ceylan", "taxi_classic", "taxi_hk_red", "taxi_kumo", "taxi_metro", "taxi_nusa", "taxi_panke", "taxi_sokol", "taxi_tevere", "taxi_wexcombe", "van_box", "van_courier", "van_dolmus", "van_hk_minibus", "van_jacaranda", "van_jangada", "van_kotori", "van_melati", "van_wander", "vega_roadster", "vet_skyliner", "vet_tourer"}
 
 // Name word counts: i18n coopAdj_0…coopAdj_31 and coopNoun_0…coopNoun_31.
 const (

@@ -1,5 +1,5 @@
-# Curated Tehran spots (same rules as nyc/spots.yaml). Generic catalog games only (no kviz, no
-# city-only games of other cities); Tehran's own games come with their PRs.
+# Curated Tehran spots (same rules as nyc/spots.yaml). Generic catalog games (no kviz, no
+# city-only games of other cities) and Tehran's own game, takhte nard.
 # Commercial places keep a fictional name (R10); the point is a real location of that kind.
 # Iran has no alcohol bars: games sit in teahouses and cafés, the one bar is a juice bar.
 # No ferry: no passenger boat line in Tehran. Metro stations by their Latin name, no logos;
@@ -24,6 +24,8 @@ spots:
   - {id: azadi_street_sprint, kind: plaza, name: Azadi Street, lat: 35.70050, lon: 51.36000, minigame: sprint}
   - {id: ferdowsi_hockey, kind: cafe, name: Ferdowsi Game Hall, lat: 35.69800, lon: 51.41950, minigame: hokej}
   - {id: abbas_abad_bowling, kind: cafe, name: Abbas Abad Bowling Hall, lat: 35.74000, lon: 51.41800, minigame: bowling}
+  # Local game of the city (specs/minigames/nard.md, plans/M18_TEHERAN.md 6)
+  - {id: park_shahr_nard, kind: cafe, name: Teahouse Park-e Shahr, lat: 35.68300, lon: 51.41200, minigame: nard}
   # Player garage (specs/cars.md)
   - {id: lalehzar_garage, kind: garage, name: Lalehzar North Car Park, lat: 35.69650, lon: 51.41700}
   # Ringing phone booths (specs/booths.md)
