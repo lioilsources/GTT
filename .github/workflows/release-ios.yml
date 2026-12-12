@@ -81,6 +81,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           citypack pull all
+          # The app downloads exactly the bundles of the lock: never ship a stale one (specs/cities.md v5).
+          metro bundles check
           metro sync
 
       - name: Install dependencies

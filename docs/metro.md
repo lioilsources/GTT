@@ -84,6 +84,16 @@ Větve `shared/…`, `flutter/…`, `web/…`; každá smí měnit jen své cest
 Generované složky `packages/shared_gen/` a `web/src/gen/` patří SHARED. Výjimka je bootstrap větev
 `shared/d0`, která oba klienty napojila.
 
+## Balíčky měst pro aplikaci
+
+Aplikace má v sobě jen `free_cities` (`metro.yaml`), ostatní města stahuje (`specs/cities.md` v5).
+Po změně map nebo grafiky města:
+
+```
+run/bin/citypack pull all && run/bin/metro bundles publish   # jen změněná města, zapíše city_bundles.lock
+run/bin/metro bundles check                                  # totéž hlídá vydání aplikace
+```
+
 ## Ověřeno (OVĚŘ z plánu)
 
 - **CORS u Releases:** `github.com/…/releases/download/…` odpovídá 302 bez `Access-Control-Allow-Origin`,

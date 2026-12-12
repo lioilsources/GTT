@@ -1445,3 +1445,11 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-207
+  name: "Města ke stažení: v aplikaci jen New York a Praha, ostatní jako samostatné balíčky (web má všechna města ze sítě, beze změny)"
+  level: P2
+  spec: specs/cities.md@5
+  lead: flutter
+  flutter: todo
+  web: done
