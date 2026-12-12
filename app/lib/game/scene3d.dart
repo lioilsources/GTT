@@ -67,7 +67,7 @@ View3 scene3dPose(MetropoleGame game, ui.Size size, {required bool cockpit}) {
       shift: cockpitShift(c) - 2 * rig.lookShift,
     );
   }
-  final c = t.camera.chase;
+  final c = chaseView(t.camera.chase, size.width, size.height);
   final p = chasePose(
     car.x + rig.shakeX,
     car.y + rig.shakeY,
@@ -342,7 +342,16 @@ class Scene3D {
     // Not in a tunnel; the top view never comes here.
     farTriangles = inTunnel || _farScenery.isEmpty
         ? 0
-        : _farScenery.build(_far, pal, view.pose.eye, car.x, car.y, game.drive.time, horizon, game.city.terrain.terrainAt);
+        : _farScenery.build(
+            _far,
+            pal,
+            view.pose.eye,
+            car.x,
+            car.y,
+            game.drive.time,
+            horizon,
+            game.city.terrain.terrainAt,
+          );
     final zenith = ui.Color(night ? Tokens.colorWorldSkyNightZenith : Tokens.colorWorldSkyZenith);
     final zc = carZ();
     final facade = night ? _nightTex : _dayTex;
@@ -392,7 +401,12 @@ class Scene3D {
       canvas.saveLayer(Offset.zero & size, _risoPaint!);
     }
     if (inTunnel) {
-      canvas.drawRect(Offset.zero & size, _sky..shader = null..color = const ui.Color(Tokens.colorWorldTunnelShade).withValues(alpha: 1));
+      canvas.drawRect(
+        Offset.zero & size,
+        _sky
+          ..shader = null
+          ..color = const ui.Color(Tokens.colorWorldTunnelShade).withValues(alpha: 1),
+      );
     } else {
       _sky.shader = ui.Gradient.linear(Offset.zero, Offset(0, hy), [zenith, horizon]);
       canvas.drawRect(Offset.zero & size, _sky);
@@ -445,7 +459,9 @@ class Scene3D {
     final c = g.chunk;
     final nature = game.city.nature.enabled;
     g.shadows = _shadowsAllowed;
-    final shadowColor = _shadowsAllowed && castShadowOn(t.style, game.city.id, night: pal.night) ? pal.castShadow : null;
+    final shadowColor = _shadowsAllowed && castShadowOn(t.style, game.city.id, night: pal.night)
+        ? pal.castShadow
+        : null;
     final sd = shadowDirection(pal.sunX, pal.sunY);
     final gr = buildGround(
       c,
@@ -513,16 +529,21 @@ class Scene3D {
       if (l == null) {
         if (!g.loading) {
           g.loading = true;
-          unawaited(
-            game.data.source.read('lod/${r.x}_${r.y}.pb').then((b) => g.data = decodeLod(b), onError: (_) {}),
-          );
+          unawaited(game.data.source.read('lod/${r.x}_${r.y}.pb').then((b) => g.data = decodeLod(b), onError: (_) {}));
         }
         continue;
       }
       if (!built && !identical(g.pal, pal)) {
         built = true;
-        final m = buildLodTile(l, pal, t, t.camera.topdown.heightM,
-            gridM: gridM, tileM: tileM, relief: game.city.terrain.enabled);
+        final m = buildLodTile(
+          l,
+          pal,
+          t,
+          t.camera.topdown.heightM,
+          gridM: gridM,
+          tileM: tileM,
+          relief: game.city.terrain.enabled,
+        );
         g
           ..pal = pal
           ..mesh = m.isEmpty ? null : gpu.upload(m);
@@ -635,8 +656,15 @@ class Scene3D {
       final dx = tr.x - car.x, dy = tr.y - car.y;
       final ex = tr.x - e.x, ey = tr.y - e.y;
       final zg = _heightAt(tr.x, tr.y, 0);
-      addTree(m, tr, zg, pal, t, camH,
-          trunk: dx * dx + dy * dy < trunkPostM * trunkPostM && ex * ex + ey * ey >= clear * clear);
+      addTree(
+        m,
+        tr,
+        zg,
+        pal,
+        t,
+        camH,
+        trunk: dx * dx + dy * dy < trunkPostM * trunkPostM && ex * ex + ey * ey >= clear * clear,
+      );
     }
   }
 
@@ -652,7 +680,19 @@ class Scene3D {
       // Body and cabin (the cabin a bit narrower and set back), lit by the sun.
       m.box(x, y, z + 0.25, h, hl, hw, 0.75, body, sunX: ux, sunY: uy, a: a);
       final cx = x - math.cos(h) * hl * 0.08, cy = y - math.sin(h) * hl * 0.08;
-      m.box(cx, cy, z + 1.0, h, hl * 0.5, hw * 0.82, 0.5, const ui.Color(Tokens.colorCarCabin), sunX: ux, sunY: uy, a: a);
+      m.box(
+        cx,
+        cy,
+        z + 1.0,
+        h,
+        hl * 0.5,
+        hw * 0.82,
+        0.5,
+        const ui.Color(Tokens.colorCarCabin),
+        sunX: ux,
+        sunY: uy,
+        a: a,
+      );
       // Wheels as a dark slab under the body.
       m.box(x, y, z, h, hl * 0.86, hw * 0.92, 0.25, const ui.Color(Tokens.colorCarTyre), sunX: ux, sunY: uy, a: a);
     }
@@ -667,10 +707,42 @@ class Scene3D {
       final low = tm[6].abs() * hl + tm[7].abs() * hw + tm[8].abs() * hz;
       final cz = zg + r.z + math.max(hz, low);
       m.turnedBox(x, y, cz, h, r.pitch, r.roll, 0, 0, -0.125, hl, hw, 0.375, body, sunX: ux, sunY: uy, a: a);
-      m.turnedBox(x, y, cz, h, r.pitch, r.roll, -hl * 0.08, 0, 0.5, hl * 0.5, hw * 0.82, 0.25,
-          const ui.Color(Tokens.colorCarCabin), sunX: ux, sunY: uy, a: a);
-      m.turnedBox(x, y, cz, h, r.pitch, r.roll, 0, 0, -0.625, hl * 0.86, hw * 0.92, 0.125,
-          const ui.Color(Tokens.colorTrafficUnderside), sunX: ux, sunY: uy, a: a);
+      m.turnedBox(
+        x,
+        y,
+        cz,
+        h,
+        r.pitch,
+        r.roll,
+        -hl * 0.08,
+        0,
+        0.5,
+        hl * 0.5,
+        hw * 0.82,
+        0.25,
+        const ui.Color(Tokens.colorCarCabin),
+        sunX: ux,
+        sunY: uy,
+        a: a,
+      );
+      m.turnedBox(
+        x,
+        y,
+        cz,
+        h,
+        r.pitch,
+        r.roll,
+        0,
+        0,
+        -0.625,
+        hl * 0.86,
+        hw * 0.92,
+        0.125,
+        const ui.Color(Tokens.colorTrafficUnderside),
+        sunX: ux,
+        sunY: uy,
+        a: a,
+      );
     }
 
     final tr = game.drive.traffic;
@@ -715,27 +787,122 @@ class Scene3D {
         if (!pick.tram(c)) continue;
         final z = _heightAt(c.x, c.y, c.layer);
         if (decker) {
-          m.box(c.x, c.y, z + 0.3, c.heading, hl, hw, 5.2, const ui.Color(Tokens.colorTramsDeckerBody),
-              sunX: ux, sunY: uy);
-          m.box(c.x, c.y, z + 1.4, c.heading, hl * 0.97, hw * 1.01, 0.8, const ui.Color(Tokens.colorTramsWindow),
-              sunX: ux, sunY: uy, topLight: 0.8);
-          m.box(c.x, c.y, z + 2.5, c.heading, hl * 0.98, hw * 1.02, 0.35,
-              const ui.Color(Tokens.colorTramsDeckerStripe), sunX: ux, sunY: uy);
-          m.box(c.x, c.y, z + 3.4, c.heading, hl * 0.97, hw * 1.01, 0.8, const ui.Color(Tokens.colorTramsWindow),
-              sunX: ux, sunY: uy, topLight: 0.8);
-          m.box(c.x, c.y, z + 5.5, c.heading, hl * 0.9, hw * 0.8, 0.05, const ui.Color(Tokens.colorTramsDeckerRoof),
-              sunX: ux, sunY: uy, topLight: 1);
+          m.box(
+            c.x,
+            c.y,
+            z + 0.3,
+            c.heading,
+            hl,
+            hw,
+            5.2,
+            const ui.Color(Tokens.colorTramsDeckerBody),
+            sunX: ux,
+            sunY: uy,
+          );
+          m.box(
+            c.x,
+            c.y,
+            z + 1.4,
+            c.heading,
+            hl * 0.97,
+            hw * 1.01,
+            0.8,
+            const ui.Color(Tokens.colorTramsWindow),
+            sunX: ux,
+            sunY: uy,
+            topLight: 0.8,
+          );
+          m.box(
+            c.x,
+            c.y,
+            z + 2.5,
+            c.heading,
+            hl * 0.98,
+            hw * 1.02,
+            0.35,
+            const ui.Color(Tokens.colorTramsDeckerStripe),
+            sunX: ux,
+            sunY: uy,
+          );
+          m.box(
+            c.x,
+            c.y,
+            z + 3.4,
+            c.heading,
+            hl * 0.97,
+            hw * 1.01,
+            0.8,
+            const ui.Color(Tokens.colorTramsWindow),
+            sunX: ux,
+            sunY: uy,
+            topLight: 0.8,
+          );
+          m.box(
+            c.x,
+            c.y,
+            z + 5.5,
+            c.heading,
+            hl * 0.9,
+            hw * 0.8,
+            0.05,
+            const ui.Color(Tokens.colorTramsDeckerRoof),
+            sunX: ux,
+            sunY: uy,
+            topLight: 1,
+          );
         } else if (c.tram.swayAge >= 0 && c.tram.sway(t.ram.tramSwayRad, t.ram.tramSwayS) != 0) {
           // Sway after a hit (specs/ram.md 6): the body tilts about its long axis.
           final roll = c.tram.sway(t.ram.tramSwayRad, t.ram.tramSwayS);
-          m.turnedBox(c.x, c.y, z + 0.3, c.heading, 0, roll, 0, 0, 1.3, hl, hw, 1.3, const ui.Color(Tokens.colorTramsBody),
-              sunX: ux, sunY: uy);
-          m.turnedBox(c.x, c.y, z + 0.3, c.heading, 0, roll, 0, 0, 1.7, hl * 0.97, hw * 1.01, 0.4,
-              const ui.Color(Tokens.colorTramsWindow), sunX: ux, sunY: uy, topLight: 0.8);
+          m.turnedBox(
+            c.x,
+            c.y,
+            z + 0.3,
+            c.heading,
+            0,
+            roll,
+            0,
+            0,
+            1.3,
+            hl,
+            hw,
+            1.3,
+            const ui.Color(Tokens.colorTramsBody),
+            sunX: ux,
+            sunY: uy,
+          );
+          m.turnedBox(
+            c.x,
+            c.y,
+            z + 0.3,
+            c.heading,
+            0,
+            roll,
+            0,
+            0,
+            1.7,
+            hl * 0.97,
+            hw * 1.01,
+            0.4,
+            const ui.Color(Tokens.colorTramsWindow),
+            sunX: ux,
+            sunY: uy,
+            topLight: 0.8,
+          );
         } else {
           m.box(c.x, c.y, z + 0.3, c.heading, hl, hw, 2.6, const ui.Color(Tokens.colorTramsBody), sunX: ux, sunY: uy);
-          m.box(c.x, c.y, z + 1.6, c.heading, hl * 0.97, hw * 1.01, 0.8, const ui.Color(Tokens.colorTramsWindow),
-              sunX: ux, sunY: uy, topLight: 0.8);
+          m.box(
+            c.x,
+            c.y,
+            z + 1.6,
+            c.heading,
+            hl * 0.97,
+            hw * 1.01,
+            0.8,
+            const ui.Color(Tokens.colorTramsWindow),
+            sunX: ux,
+            sunY: uy,
+            topLight: 0.8,
+          );
         }
       }
     }
@@ -745,11 +912,40 @@ class Scene3D {
       final st = t.nature.ships;
       for (var k = 0; k < ships.count; k++) {
         final s = ships[k];
-        m.prism(s.x, s.y, s.z, s.heading, _hull, st.hullHeightM, const ui.Color(Tokens.colorShipHull), sunX: ux, sunY: uy);
-        m.prism(s.x, s.y, s.z + st.hullHeightM, s.heading, _deck, 0.05, const ui.Color(Tokens.colorShipDeck),
-            sunX: ux, sunY: uy);
-        m.box(s.x, s.y, s.z + st.hullHeightM, s.heading, st.cabinLengthM / 2, st.cabinBeamM / 2, st.cabinHeightM,
-            const ui.Color(Tokens.colorShipCabin), sunX: ux, sunY: uy);
+        m.prism(
+          s.x,
+          s.y,
+          s.z,
+          s.heading,
+          _hull,
+          st.hullHeightM,
+          const ui.Color(Tokens.colorShipHull),
+          sunX: ux,
+          sunY: uy,
+        );
+        m.prism(
+          s.x,
+          s.y,
+          s.z + st.hullHeightM,
+          s.heading,
+          _deck,
+          0.05,
+          const ui.Color(Tokens.colorShipDeck),
+          sunX: ux,
+          sunY: uy,
+        );
+        m.box(
+          s.x,
+          s.y,
+          s.z + st.hullHeightM,
+          s.heading,
+          st.cabinLengthM / 2,
+          st.cabinBeamM / 2,
+          st.cabinHeightM,
+          const ui.Color(Tokens.colorShipCabin),
+          sunX: ux,
+          sunY: uy,
+        );
       }
     }
     if (!inTunnel) {
@@ -759,9 +955,30 @@ class Scene3D {
         if (!near(o.x, o.y)) continue;
         final z = _heightAt(o.x, o.y, 0);
         final rr = peds.radius;
-        m.box(o.x, o.y, z, o.heading, rr * 0.35, rr * 0.75, 1.4, ui.Color(shirts[o.id % shirts.length]), sunX: ux, sunY: uy);
-        m.box(o.x, o.y, z + 1.4, o.heading, rr * 0.3, rr * 0.3, 0.45, const ui.Color(Tokens.colorPedestriansHead),
-            sunX: ux, sunY: uy);
+        m.box(
+          o.x,
+          o.y,
+          z,
+          o.heading,
+          rr * 0.35,
+          rr * 0.75,
+          1.4,
+          ui.Color(shirts[o.id % shirts.length]),
+          sunX: ux,
+          sunY: uy,
+        );
+        m.box(
+          o.x,
+          o.y,
+          z + 1.4,
+          o.heading,
+          rr * 0.3,
+          rr * 0.3,
+          0.45,
+          const ui.Color(Tokens.colorPedestriansHead),
+          sunX: ux,
+          sunY: uy,
+        );
       }
     }
     for (final b in game.boxes3d?.call() ?? const <Box3>[]) {
