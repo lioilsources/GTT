@@ -72,6 +72,15 @@ name_block:
   - 'teimoortaash'
   - 'sour esrafil'
   - '\bsarhang\b'
+  - 'abdullahian'
+  - 'jahan ?ara\b'
+  - 'abbaspour'
+  - 'azodi'
+  - 'moayeri'
+  - 'dialameh'
+  - 'fakouri'
+  - 'yadollah kalhor'
+  - 'sa''idi highway'          # Ayatollah Saidi
   # foreign political figures and causes in street names
   - 'islamboli'
   - '\b(gasir|qasir)\b'
@@ -81,9 +90,12 @@ name_block:
   - 'haniyeh'
   - 'nasr[ua]llah'
   - 'felestin|palestine'
+  - '\bqods\b'
+  - 'shaghaghi'
+  - 'khater\b'
 # Owner decision 2026-12-12 (X7): a hidden street shows its earlier name when that name is
-# documented as pre-1979, covers the whole street and is neutral (not the Pahlavi dynasty or its
-# politicians and dates). Whole-name regexps, any case, checked before name_block. Sources and the
+# documented, covers the whole street and is neutral (not the Pahlavi dynasty or its politicians
+# and dates). Entries after "previous name only" have no source from before 1979. Whole-name regexps, any case, checked before name_block. Sources and the
 # streets that stay unnamed: docs/citypack.md.
 name_replace:
   - {match: 'taleqani', name: Takht-e Jamshid Street}
@@ -103,6 +115,16 @@ name_replace:
   - {match: 'mojahedin eslam street', name: Zhaleh Street}
   - {match: '(shahid )?chamran expressway', name: Parkway Expressway}
   - {match: '(shahid )?lashgari expressway', name: Makhsus-e Karaj Road}
+  - {match: 'qods', name: Anatole France Street}
+  - {match: 'jahanara street', name: Nadid Street}
+  # previous name only
+  - {match: 'ahmad gasir (avenue|street)', name: Bokharest Street}
+  - {match: 'shahid ayatollah raeisi st\.', name: Pasteur St.}     # as its western continuation
+  - {match: 'yahya sinwar street', name: Bisotoon Street}          # as its northern continuation
+  - {match: 'soleiman khater street|soleiman khater \(amir atabak\)', name: Amir Atabak Street}
+  - {match: 'abbaspour street', name: Tavanir Street}
+  - {match: 'abbaspour square', name: Tavanir Square}
+  - {match: 'azodi', name: Aban Street}
 style: style.yaml            # style N (Persian tile and turquoise), specs/style.md
 start: {lat: 35.70000, lon: 51.34700, heading_deg: 85, street: Azadi Street}   # X2: east of Azadi Square, towards Enghelab Square
 default_height_m: 12         # X4: four-storey brick and concrete blocks

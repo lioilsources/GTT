@@ -95,14 +95,16 @@ func TestTehranNameBlock(t *testing.T) {
 	for _, n := range []string{"Emam Khomeini Street", "Enqelab-e Eslami Street", "Shahid Chamran Expressway",
 		"Motahhari Street", "Taleqani", "Navvab-e Safavi Expressway", "Panzdah-e Khordad Street",
 		"17th Shahrivar Street", "Jomhuriye Eslami Street", "Martyr Rasoul Zareh Street",
-		"Shohada Daneshjoo Square", "Hakim Expressway", "Palestine Street"} {
+		"Shohada Daneshjoo Square", "Hakim Expressway", "Palestine Street",
+		"Amir Abdullahian Street", "Fathi Shaghaghi Street", "Soleiman Khater Street", "Jahanara Street", "Jahan Ara",
+		"Moayeri", "Dialameh Street", "Fakouri Street", "Yadollah Kalhor St.", "Sa'idi Highway"} {
 		if !c.City.NameBlocked(n) {
 			t.Errorf("%q must be hidden", n)
 		}
 	}
 	for _, n := range []string{"Valiasr Street", "Azadi Street", "Ferdowsi Square", "Lalehzar", "Naser Khosro Street",
 		"Karim Khan Zand Boulevard", "Shahidi", "Hemmatian", "Hasht Behesht Street", "Amir Kabir Street",
-		"Keshavarz Boulevard", "Khordad Street", "Tir",
+		"Keshavarz Boulevard", "Khordad Street", "Tir", "Saeedi", "Kalantari", "Pasteur St.", "Bisotoon Street",
 		// back since 2026-12-12
 		"Hafte Tir Square", "Sattar Khan Street", "Dr Fatemi St.", "Shariati Street", "Nelson Mandela Boulevard",
 		"Gandhi Street", "North Gandi Street", "Patrice Lumumba Street", "Jenah Highway"} {
@@ -111,20 +113,30 @@ func TestTehranNameBlock(t *testing.T) {
 		}
 	}
 	for n, want := range map[string]string{
-		"Taleqani":                   "Takht-e Jamshid Street",
-		"Shahid Nasrullah Avenue":    "Vozara Street",
-		"Shahid Ismail Haniyeh":      "Kakh Street",
-		"Imam Khomeini Square":       "Toopkhaneh Square",
-		"Bobby Sands St.":            "Churchill Street",
-		"Shahid Chamran Expressway":  "Parkway Expressway",
-		"Martyr Fayyazbakhsh St.":    "Varzesh Street",
-		"Taleqani Alley":             "", // another street
-		"Martyr Fayyazbakhsh Alley":  "",
-		"Imam Khomeini":              "",
-		"Enqelab Street":             "", // Shah Reza
-		"Shahid Modarres Expressway": "", // Shahanshahi
-		"Neauphle-Le-Château Street": "", // Churchill and France, each for a part
-		"Shahid Fatemi Street":       "", // martyr titles stay hidden
+		"Taleqani":                      "Takht-e Jamshid Street",
+		"Shahid Nasrullah Avenue":       "Vozara Street",
+		"Shahid Ismail Haniyeh":         "Kakh Street",
+		"Imam Khomeini Square":          "Toopkhaneh Square",
+		"Bobby Sands St.":               "Churchill Street",
+		"Shahid Chamran Expressway":     "Parkway Expressway",
+		"Martyr Fayyazbakhsh St.":       "Varzesh Street",
+		"Ahmad Gasir Avenue":            "Bokharest Street",
+		"Shahid Ayatollah Raeisi St.":   "Pasteur St.",
+		"Yahya Sinwar Street":           "Bisotoon Street",
+		"soleiman khater (amir atabak)": "Amir Atabak Street",
+		"Jahanara Street":               "Nadid Street",
+		"Abbaspour Square":              "Tavanir Square",
+		"Azodi":                         "Aban Street",
+		"Qods":                          "Anatole France Street",
+		"Jahan Ara":                     "", // another street
+		"Fathi Shaghaghi Street":        "", // Fifth and Eighth, each for a part
+		"Taleqani Alley":                "", // another street
+		"Martyr Fayyazbakhsh Alley":     "",
+		"Imam Khomeini":                 "",
+		"Enqelab Street":                "", // Shah Reza
+		"Shahid Modarres Expressway":    "", // Shahanshahi
+		"Neauphle-Le-Château Street":    "", // Churchill and France, each for a part
+		"Shahid Fatemi Street":          "", // martyr titles stay hidden
 	} {
 		if got := c.City.DisplayName(n); got != want {
 			t.Errorf("DisplayName(%q) = %q, want %q", n, got, want)
