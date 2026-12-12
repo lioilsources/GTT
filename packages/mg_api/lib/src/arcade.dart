@@ -30,6 +30,93 @@ class WorldView {
   ({double x, double y}) toWorld(Offset o) => (x: x0 + (o.dx - ox) / k, y: y1 - (o.dy - oy) / k);
 }
 
+/// A long world (snooker table, pétanque lane) fitted into a box: upright in a tall box, lying on its
+/// side in a wide one (world up = screen right, world right = screen down), so it keeps its size in
+/// landscape. Same as the web client's longView.
+class LongView {
+  factory LongView.fit(Size size, num x0, num y0, num x1, num y1, {double pad = 0}) {
+    final wide = size.width > size.height;
+    final w = (wide ? y1 - y0 : x1 - x0).toDouble(), h = (wide ? x1 - x0 : y1 - y0).toDouble();
+    final k = math.max(1e-9, math.min((size.width - 2 * pad) / w, (size.height - 2 * pad) / h));
+    return LongView._(
+      k,
+      wide,
+      (size.width - w * k) / 2,
+      (size.height - h * k) / 2,
+      x0.toDouble(),
+      y0.toDouble(),
+      y1.toDouble(),
+    );
+  }
+
+  const LongView._(this.k, this.wide, this._ox, this._oy, this._x0, this._y0, this._y1);
+
+  /// Logical px per world unit.
+  final double k;
+  final bool wide;
+  final double _ox, _oy, _x0, _y0, _y1;
+
+  /// World point → screen point.
+  Offset p(num x, num y) =>
+      wide ? Offset(_ox + (y - _y0) * k, _oy + (x - _x0) * k) : Offset(_ox + (x - _x0) * k, _oy + (_y1 - y) * k);
+
+  /// Screen vector (y down) → world vector (y up).
+  Offset d(Offset o) => wide ? Offset(o.dy / k, o.dx / k) : Offset(o.dx / k, -o.dy / k);
+
+  /// Screen point → world point (not rounded).
+  Offset at(Offset o) => wide
+      ? Offset(_x0 + (o.dy - _oy) / k, _y0 + (o.dx - _ox) / k)
+      : Offset(_x0 + (o.dx - _ox) / k, _y1 - (o.dy - _oy) / k);
+
+  /// Screen rectangle of the world rectangle.
+  Rect box(num x0, num y0, num x1, num y1) => Rect.fromPoints(p(x0, y0), p(x1, y1));
+}
+
+/// Info, board and controls in a column; on a low landscape screen the board takes the full height
+/// and the rest stands beside it.
+class LongTableLayout extends StatelessWidget {
+  const LongTableLayout({super.key, required this.info, required this.board, required this.controls});
+
+  final Widget info, board;
+
+  /// Built for the column (false) or the side (true) layout.
+  final Widget Function(bool side) controls;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, c) {
+      final side = c.maxWidth > c.maxHeight && c.maxHeight < 560;
+      return Padding(
+        padding: EdgeInsets.fromLTRB(Tokens.spaceMd, side ? 0 : Tokens.spaceSm, Tokens.spaceMd, Tokens.spaceMd),
+        child: Flex(
+          direction: side ? Axis.horizontal : Axis.vertical,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: side
+              ? [
+                  Expanded(child: board),
+                  const SizedBox(width: Tokens.spaceSm),
+                  SizedBox(
+                    width: 190,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [info, controls(true)],
+                    ),
+                  ),
+                ]
+              : [
+                  info,
+                  const SizedBox(height: Tokens.spaceSm),
+                  Expanded(child: board),
+                  const SizedBox(height: Tokens.spaceSm),
+                  controls(false),
+                ],
+        ),
+      );
+    },
+  );
+}
+
 /// Drag length → power 1–100 ([full] px = 100); below [minPx] there is no shot (0).
 int dragPower(double dx, double dy, double full, {double minPx = 10}) {
   final len = math.sqrt(dx * dx + dy * dy);
