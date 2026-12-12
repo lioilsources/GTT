@@ -5,7 +5,6 @@ import 'package:mg_api/mg_api.dart';
 import 'package:rules_core/rules_core.dart';
 import 'package:shared_gen/shared_gen.dart';
 
-import 'art.dart';
 import 'rules.dart';
 
 const _accent = Color(Tokens.colorBrandAccent);
@@ -465,8 +464,7 @@ class _TrucoBodyState extends State<_TrucoBody> with DealTurns {
   }
 }
 
-const _suitNames = ['swords', 'clubs', 'coins', 'cups'];
-const _colors = {
+const _colors = LatinColors({
   'card': Tokens.colorTrucoCard,
   'cardEdge': Tokens.colorTrucoCardEdge,
   'ink': Tokens.colorTrucoInk,
@@ -474,10 +472,10 @@ const _colors = {
   'clubs': Tokens.colorTrucoClubs,
   'coins': Tokens.colorTrucoCoins,
   'cups': Tokens.colorTrucoCups,
-};
+  'highlight': Tokens.colorTrucoHighlight,
+});
 
-/// One Spanish card drawn procedurally: numbers in two corners, symbols for 1–7, a figure for
-/// 10–12; or the empty place of a card on the table.
+/// One card of the deck, or the empty place of a card on the table.
 class TrucoCard extends StatelessWidget {
   const TrucoCard(this.card, {super.key, this.ring = false});
   const TrucoCard.empty({super.key}) : card = -1, ring = false;
@@ -486,96 +484,16 @@ class TrucoCard extends StatelessWidget {
   final bool ring;
 
   @override
-  Widget build(BuildContext context) => AspectRatio(
-    aspectRatio: 60 / 92,
-    child: Container(
-      margin: card < 0 ? const EdgeInsets.all(Tokens.spaceXs) : EdgeInsets.zero,
-      decoration: BoxDecoration(
-        color: card < 0 ? null : const Color(Tokens.colorTrucoCard),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(
-          color: Color(
-            card < 0
-                ? Tokens.colorTrucoTableEdge
-                : ring
-                ? Tokens.colorTrucoHighlight
-                : Tokens.colorTrucoCardEdge,
+  Widget build(BuildContext context) => card < 0
+      ? AspectRatio(
+          aspectRatio: 60 / 92,
+          child: Container(
+            margin: const EdgeInsets.all(Tokens.spaceXs),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: const Color(Tokens.colorTrucoTableEdge), width: 1.5),
+            ),
           ),
-          width: ring ? 3 : 1.5,
-        ),
-      ),
-      child: card < 0 ? null : CustomPaint(painter: _FacePainter(card, DefaultTextStyle.of(context).style.fontFamily)),
-    ),
-  );
-}
-
-class _FacePainter extends CustomPainter {
-  const _FacePainter(this.card, this.font);
-
-  final int card;
-  final String? font;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / 60, size.height / 92);
-    final n = numberOf(card), suit = suitOf(card);
-    for (final top in const [true, false]) {
-      final p = TextPainter(
-        text: TextSpan(
-          text: '$n',
-          style: TextStyle(
-            color: Color(_colors[_suitNames[suit]]!),
-            fontFamily: font,
-            fontSize: 13,
-            height: 1,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      p.paint(canvas, top ? const Offset(4, 3) : Offset(56 - p.width, 89 - p.height));
-      p.dispose();
-    }
-    if (n >= 10) {
-      _shapes(canvas, trucoFigures[n - 10], suit);
-      _symbol(canvas, suit, 47, 15, 17);
-    } else {
-      for (final p in trucoPlaces[n - 1]) {
-        _symbol(canvas, suit, p[0], p[1], p[2]);
-      }
-    }
-  }
-
-  void _symbol(Canvas canvas, int suit, double x, double y, double size) {
-    canvas
-      ..save()
-      ..translate(x - size / 2, y - size / 2)
-      ..scale(size / 20);
-    _shapes(canvas, trucoSymbols[suit], suit);
-    canvas.restore();
-  }
-
-  void _shapes(Canvas canvas, List<TrucoShape> shapes, int suit) {
-    for (final s in shapes) {
-      final paint = Paint()..color = Color(_colors[s.fill == 'suit' ? _suitNames[suit] : s.fill]!);
-      if (s.points.isEmpty) {
-        canvas.drawCircle(Offset(s.cx, s.cy), s.r, paint);
-        continue;
-      }
-      final path = Path()
-        ..addPolygon([for (var i = 0; i < s.points.length; i += 2) Offset(s.points[i], s.points[i + 1])], true);
-      canvas
-        ..drawPath(path, paint)
-        ..drawPath(
-          path,
-          paint
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 0.6
-            ..strokeJoin = StrokeJoin.round,
-        );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_FacePainter old) => old.card != card || old.font != font;
+        )
+      : LatinCard(suit: suitOf(card), face: numberOf(card), label: numberOf(card), colors: _colors, ring: ring);
 }
