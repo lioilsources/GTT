@@ -47,6 +47,8 @@ import { ShogiRules } from '../minigames/shogi/rules';
 import { BotaoRules } from '../minigames/botao/rules';
 import { MahjongRules } from '../minigames/mahjong/rules';
 import { XiangqiRules } from '../minigames/xiangqi/rules';
+import { PetanqueRules } from '../minigames/petanque/rules';
+import { SnookerRules } from '../minigames/snooker/rules';
 import { RouteRules } from '../drive/gps';
 import { drawStyle, ramSeed } from '../drive/ramState';
 import { FeedRules } from '../phone/feed';
@@ -147,6 +149,8 @@ export const rulesModules: Record<string, () => AnyRules> = {
   botao: () => new BotaoRules() as unknown as AnyRules,
   mahjong: () => new MahjongRules() as unknown as AnyRules,
   xiangqi: () => new XiangqiRules() as unknown as AnyRules,
+  petanque: () => new PetanqueRules() as unknown as AnyRules,
+  snooker: () => new SnookerRules() as unknown as AnyRules,
   passport: () => new PassportRules() as unknown as AnyRules,
   dialogue: () => new DialogueRules() as unknown as AnyRules,
   cars: () => new CarsRules() as unknown as AnyRules,

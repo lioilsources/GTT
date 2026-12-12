@@ -48,6 +48,8 @@ import { shogi } from './shogi/game';
 import { botao } from './botao/game';
 import { mahjong } from './mahjong/game';
 import { xiangqi } from './xiangqi/game';
+import { petanque } from './petanque/game';
+import { snooker } from './snooker/game';
 
 /** Minigames this client implements; the Gallery greys out the rest. */
 export const minigames: Partial<Record<MinigameId, (env: MinigameEnv) => Minigame>> = {
@@ -99,4 +101,6 @@ export const minigames: Partial<Record<MinigameId, (env: MinigameEnv) => Minigam
   botao,
   mahjong,
   xiangqi,
+  petanque,
+  snooker,
 };
