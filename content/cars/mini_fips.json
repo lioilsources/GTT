@@ -1,0 +1,22 @@
+{
+  "id": "mini_fips",
+  "name": "Fips 26",
+  "class": "mini",
+  "length_m": 3.55,
+  "width_m": 1.5,
+  "mass": 620,
+  "power": 5.4,
+  "brake": 10.5,
+  "grip_front": 18.0,
+  "grip_rear": 17.5,
+  "drift_bias": 0.48,
+  "steer_speed": 6.8,
+  "top_speed": 25.0,
+  "drivetrain": "fwd",
+  "seats": 4,
+  "tags": ["berlin"],
+  "price": 3200,
+  "rarity": "common",
+  "tuning_slots": ["engine", "tyres", "brakes", "weight", "drift"],
+  "paint": "fips_blue"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "coupe_salitre",
+  "name": "Salitre 57 Descapotable",
+  "class": "coupe",
+  "length_m": 5.2,
+  "width_m": 1.95,
+  "mass": 1650,
+  "power": 8.6,
+  "brake": 11.5,
+  "grip_front": 18.5,
+  "grip_rear": 17.5,
+  "drift_bias": 0.5,
+  "steer_speed": 4.9,
+  "top_speed": 34.0,
+  "drivetrain": "rwd",
+  "seats": 5,
+  "tags": ["havana"],
+  "price": 21000,
+  "rarity": "epic",
+  "tuning_slots": ["engine", "tyres", "brakes", "weight", "drift"],
+  "paint": "salitre_pink"
+}

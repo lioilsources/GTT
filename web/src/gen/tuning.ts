@@ -12133,6 +12133,22 @@ export class TuningEngineAudioCars {
   readonly miniMomiji: TuningEngineAudioCarsMiniMomiji;
   readonly taxiKumo: TuningEngineAudioCarsTaxiKumo;
   readonly taxiHkRed: TuningEngineAudioCarsTaxiHkRed;
+  readonly taxiAlmendra: TuningEngineAudioCarsTaxiAlmendra;
+  readonly coupeSalitre: TuningEngineAudioCarsCoupeSalitre;
+  readonly specCoco: TuningEngineAudioCarsSpecCoco;
+  readonly miniCanette: TuningEngineAudioCarsMiniCanette;
+  readonly microMoineau: TuningEngineAudioCarsMicroMoineau;
+  readonly taxiWexcombe: TuningEngineAudioCarsTaxiWexcombe;
+  readonly taxiPanke: TuningEngineAudioCarsTaxiPanke;
+  readonly miniFips: TuningEngineAudioCarsMiniFips;
+  readonly hatchBriciola: TuningEngineAudioCarsHatchBriciola;
+  readonly microRonzio: TuningEngineAudioCarsMicroRonzio;
+  readonly sedanAlborz: TuningEngineAudioCarsSedanAlborz;
+  readonly taxiAlborz: TuningEngineAudioCarsTaxiAlborz;
+  readonly specTokek: TuningEngineAudioCarsSpecTokek;
+  readonly vanMelati: TuningEngineAudioCarsVanMelati;
+  readonly vanJacaranda: TuningEngineAudioCarsVanJacaranda;
+  readonly sedanOmbu: TuningEngineAudioCarsSedanOmbu;
 
   constructor(r: R) {
     this.kolo = new TuningEngineAudioCarsKolo(r.sub('kolo'));
@@ -12160,6 +12176,22 @@ export class TuningEngineAudioCars {
     this.miniMomiji = new TuningEngineAudioCarsMiniMomiji(r.sub('mini_momiji'));
     this.taxiKumo = new TuningEngineAudioCarsTaxiKumo(r.sub('taxi_kumo'));
     this.taxiHkRed = new TuningEngineAudioCarsTaxiHkRed(r.sub('taxi_hk_red'));
+    this.taxiAlmendra = new TuningEngineAudioCarsTaxiAlmendra(r.sub('taxi_almendra'));
+    this.coupeSalitre = new TuningEngineAudioCarsCoupeSalitre(r.sub('coupe_salitre'));
+    this.specCoco = new TuningEngineAudioCarsSpecCoco(r.sub('spec_coco'));
+    this.miniCanette = new TuningEngineAudioCarsMiniCanette(r.sub('mini_canette'));
+    this.microMoineau = new TuningEngineAudioCarsMicroMoineau(r.sub('micro_moineau'));
+    this.taxiWexcombe = new TuningEngineAudioCarsTaxiWexcombe(r.sub('taxi_wexcombe'));
+    this.taxiPanke = new TuningEngineAudioCarsTaxiPanke(r.sub('taxi_panke'));
+    this.miniFips = new TuningEngineAudioCarsMiniFips(r.sub('mini_fips'));
+    this.hatchBriciola = new TuningEngineAudioCarsHatchBriciola(r.sub('hatch_briciola'));
+    this.microRonzio = new TuningEngineAudioCarsMicroRonzio(r.sub('micro_ronzio'));
+    this.sedanAlborz = new TuningEngineAudioCarsSedanAlborz(r.sub('sedan_alborz'));
+    this.taxiAlborz = new TuningEngineAudioCarsTaxiAlborz(r.sub('taxi_alborz'));
+    this.specTokek = new TuningEngineAudioCarsSpecTokek(r.sub('spec_tokek'));
+    this.vanMelati = new TuningEngineAudioCarsVanMelati(r.sub('van_melati'));
+    this.vanJacaranda = new TuningEngineAudioCarsVanJacaranda(r.sub('van_jacaranda'));
+    this.sedanOmbu = new TuningEngineAudioCarsSedanOmbu(r.sub('sedan_ombu'));
   }
 
   toJson(): Record<string, unknown> {
@@ -12189,6 +12221,22 @@ export class TuningEngineAudioCars {
       mini_momiji: this.miniMomiji.toJson(),
       taxi_kumo: this.taxiKumo.toJson(),
       taxi_hk_red: this.taxiHkRed.toJson(),
+      taxi_almendra: this.taxiAlmendra.toJson(),
+      coupe_salitre: this.coupeSalitre.toJson(),
+      spec_coco: this.specCoco.toJson(),
+      mini_canette: this.miniCanette.toJson(),
+      micro_moineau: this.microMoineau.toJson(),
+      taxi_wexcombe: this.taxiWexcombe.toJson(),
+      taxi_panke: this.taxiPanke.toJson(),
+      mini_fips: this.miniFips.toJson(),
+      hatch_briciola: this.hatchBriciola.toJson(),
+      micro_ronzio: this.microRonzio.toJson(),
+      sedan_alborz: this.sedanAlborz.toJson(),
+      taxi_alborz: this.taxiAlborz.toJson(),
+      spec_tokek: this.specTokek.toJson(),
+      van_melati: this.vanMelati.toJson(),
+      van_jacaranda: this.vanJacaranda.toJson(),
+      sedan_ombu: this.sedanOmbu.toJson(),
     };
   }
 }
@@ -13106,6 +13154,614 @@ export class TuningEngineAudioCarsTaxiKumo {
 }
 
 export class TuningEngineAudioCarsTaxiHkRed {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsTaxiAlmendra {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsCoupeSalitre {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsSpecCoco {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsMiniCanette {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsMicroMoineau {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsTaxiWexcombe {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsTaxiPanke {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsMiniFips {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsHatchBriciola {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsMicroRonzio {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsSedanAlborz {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsTaxiAlborz {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsSpecTokek {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsVanMelati {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsVanJacaranda {
+  kind: string;
+  cyl: number;
+  idleRpm: number;
+  maxRpm: number;
+  gears: number;
+  pitch: number;
+  rough: number;
+  tone: number;
+  gain: number;
+
+  constructor(r: R) {
+    this.kind = r.s('kind');
+    this.cyl = r.i('cyl');
+    this.idleRpm = r.i('idle_rpm');
+    this.maxRpm = r.i('max_rpm');
+    this.gears = r.i('gears');
+    this.pitch = r.d('pitch');
+    this.rough = r.d('rough');
+    this.tone = r.d('tone');
+    this.gain = r.d('gain');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      kind: this.kind,
+      cyl: this.cyl,
+      idle_rpm: this.idleRpm,
+      max_rpm: this.maxRpm,
+      gears: this.gears,
+      pitch: this.pitch,
+      rough: this.rough,
+      tone: this.tone,
+      gain: this.gain,
+    };
+  }
+}
+
+export class TuningEngineAudioCarsSedanOmbu {
   kind: string;
   cyl: number;
   idleRpm: number;

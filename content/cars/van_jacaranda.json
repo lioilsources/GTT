@@ -1,0 +1,22 @@
+{
+  "id": "van_jacaranda",
+  "name": "Jacarandá 60 Colectivo",
+  "class": "van",
+  "length_m": 7.2,
+  "width_m": 2.2,
+  "mass": 4200,
+  "power": 6.2,
+  "brake": 11.0,
+  "grip_front": 17.5,
+  "grip_rear": 17.0,
+  "drift_bias": 0.42,
+  "steer_speed": 3.9,
+  "top_speed": 26.0,
+  "drivetrain": "rwd",
+  "seats": 21,
+  "tags": ["buenosaires"],
+  "price": 17000,
+  "rarity": "rare",
+  "tuning_slots": ["engine", "tyres", "brakes"],
+  "paint": "jacaranda_blue"
+}
