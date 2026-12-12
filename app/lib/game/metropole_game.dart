@@ -9,6 +9,8 @@ import 'package:flame/game.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
+
+import '../cities/city_library.dart';
 import 'package:game_loop/game_loop.dart' show CarLook;
 import 'package:meta_progress/meta_progress.dart';
 import 'package:world_engine/world_engine.dart';
@@ -80,7 +82,7 @@ class GameAssets {
   /// [wrap] decorates the pack source, e.g. to count the bytes read (specs/firstrun.md).
   static Future<GameAssets> load(CityId city, CarId car, {PackSource Function(PackSource)? wrap}) async {
     await initializeForge2D();
-    final pack = AssetPackSource('${shared}packs/${city.id}/');
+    final pack = AssetPackSource('${shared}packs/${city.id}/', bundle: cityAssets);
     final source = wrap == null ? pack : wrap(pack);
     final results = await Future.wait([
       City.load(source),
@@ -112,7 +114,7 @@ class GameAssets {
   static Future<SurfaceMaps> _loadSurface(String city, Tuning t) async {
     final maps = await SurfaceMaps.load((file) async {
       try {
-        final d = await rootBundle.load('${shared}assets/cities/$city/surface/$file');
+        final d = await cityAssets.load('${shared}assets/cities/$city/surface/$file');
         return d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes);
       } catch (_) {
         return null;

@@ -4,16 +4,18 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:mg_api/mg_api.dart' show artAssetRoot, loadArtIndex;
+import 'package:mg_api/mg_api.dart' show artAssetRoot, artAvailable, artBundle, loadArtIndex;
 import 'package:npc_dialogue/npc_dialogue.dart' show DialogueView;
 
 import 'appicon/app_icon.dart';
 import 'appicon/settings_screen.dart';
 import 'cities/cities.dart';
+import 'cities/city_library.dart';
 import 'coop/coop_links.dart';
 import 'diag/error_log.dart';
 import 'package:world_engine/world_engine.dart' show World3D;
 import 'game/camera_view.dart';
+import 'game/metropole_game.dart' show GameAssets;
 import 'game/paint/car_sprites.dart';
 import 'game/perf_probe.dart' show autoBench;
 import 'gamepad/gamepad_service.dart';
@@ -42,6 +44,14 @@ Future<void> main() async {
   await gamepad.start();
   // NPC dialogues take the controller like every overlay (specs/gamepad.md v2 "Překryvy ovladačem").
   DialogueView.padWrap = padWrapClose;
+  // Downloaded cities (specs/cities.md v5), before anything reads art or a city.
+  try {
+    await cityLibrary.load(await rootBundle.loadString('${GameAssets.shared}content/city_bundles.json'));
+  } catch (e) {
+    debugPrint('cities: no bundle list ($e)');
+  }
+  artBundle = cityAssets;
+  artAvailable = cityLibrary.hasArt;
   // Generated art (specs/art.md): what exists comes from index.json only; missing = placeholders.
   final art = await loadArtIndex(rootBundle);
   // Car sprites (specs/art.md v2 "Auta"): decoded lazily on first use, procedural until then.
@@ -68,10 +78,10 @@ Future<void> main() async {
   registerPhoneApp(PhoneAppId.radio, (context, phone) => RadioScreen(radio: radio));
   registerPhoneApp(PhoneAppId.settings, (context, phone) => SettingsScreen(icons: appIcon, camera: cameraViews));
   // Start city (specs/cities.md): no URL parameter on F, then the last city, then the first
-  // bundled one (the app bundles every CityId, metro.yaml bundle_cities).
+  // one; only cities that are on the phone.
   // Crew invitation links (specs/coop.md S6): /m/<code> or ?party=<code>, at start and while running.
   CoopLinkObserver.instance.install();
-  final city = pickStartCity(_cityDefine.isEmpty ? null : _cityDefine, await FileCityStore().read(), CityId.values);
+  final city = pickStartCity(_cityDefine.isEmpty ? null : _cityDefine, await FileCityStore().read(), cityLibrary.playableCities);
   runApp(MetropoleApp(city: city));
 }
 

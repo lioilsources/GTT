@@ -16,6 +16,7 @@ import 'package:world_engine/core.dart' show chunkPath;
 import '../booths/booths_controller.dart';
 import '../booths/booths_layer.dart';
 import '../cities/cities.dart';
+import '../cities/city_library.dart';
 import '../cities/passport_percent.dart';
 import '../appicon/settings_screen.dart' show settingsSections;
 import '../audio/engine_audio.dart' show engineAudio;
@@ -211,6 +212,7 @@ class _GameScreenState extends State<GameScreen> {
 
   Future<MetropoleGame> _load() async {
     final assets = await GameAssets.load(widget.city, widget.car, wrap: (s) => ProgressSource(s, _progress));
+    cityLibrary.configure(assets.tuning.cityBundles);
     // The last city is written on every city start, after its pack loaded (specs/cities.md).
     unawaited(_cities.write(widget.city.id));
     _hasBench = await _assetExists('${GameAssets.shared}content/bench/${widget.city.id}.json');
@@ -250,7 +252,7 @@ class _GameScreenState extends State<GameScreen> {
   /// Travel app (specs/cities.md): close the phone, save this city as on pause, then replace the
   /// screen with the chosen city; dispose releases this game. A running loop is dropped unscored.
   Future<void> _travel(CityId to) async {
-    if (_leaving || to == widget.city) return;
+    if (_leaving || to == widget.city || !cityLibrary.playable(to)) return;
     _leaving = true;
     _phone?.close();
     _booths?.clear(); // the booth offer does not travel (specs/booths.md "Bonus")
@@ -709,7 +711,7 @@ class _GameScreenState extends State<GameScreen> {
                 overlays: game.pauseOverlays,
               ),
               _BenchOverlay(game: game),
-              if (_introGate?.isOpen ?? false) IntroCard(current: widget.city, onClose: _closeIntro),
+              if (_introGate?.isOpen ?? false) IntroCard(current: widget.city, cities: cityLibrary.playableCities, onClose: _closeIntro),
             ],
           );
           // The pad scope gives the context buttons of every layer their controller letter.

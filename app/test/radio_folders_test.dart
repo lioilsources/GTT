@@ -11,7 +11,10 @@ void main() {
     final pubspec = File('pubspec.yaml').readAsLinesSync().map((l) => l.trim()).toSet();
     final talk = jsonDecode(File('../assets/radio/talk.json').readAsStringSync()) as Map<String, Object?>;
     final folders = <String>{};
-    for (final c in (talk['cities'] as Map).values.cast<Map>()) {
+    // The other cities bring their clips in their own bundle (specs/cities.md v5).
+    for (final e in (talk['cities'] as Map).entries) {
+      if (!pubspec.contains('- assets/shared/packs/${e.key}/')) continue;
+      final c = e.value as Map;
       for (final p in [...(c['intros'] as List), ...(c['jokes'] as List)].cast<String>()) {
         folders.add(p.substring(0, p.lastIndexOf('/')));
       }

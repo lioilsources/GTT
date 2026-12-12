@@ -4,26 +4,19 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Flutter asset folders are not recursive: every art folder the client reads (specs/art.md:
 /// cars, postcards, souvenirs, npc, ui, garage) has to be listed in pubspec.yaml, or the app shows
-/// the placeholder although the art exists. A city's own folders (`npc/<city>`, `postcards/<city>`,
-/// cars tagged only with that city) count once the app bundles the city's pack
-/// (`- assets/shared/packs/<city>/`): a new city's art lands in the shared layer before the
-/// Flutter branch bundles the city with all its folders (plans/M9_ISTANBUL.md).
+/// the placeholder although the art exists. A city's own folders (`npc/<city>`, `postcards/<city>`)
+/// count only for the cities inside the app (`- assets/shared/packs/<city>/`); the others come with
+/// the city's download (specs/cities.md v5).
 void main() {
   test('pubspec.yaml bundles every art folder the client reads', () {
     final pubspec = File('pubspec.yaml').readAsLinesSync().map((l) => l.trim()).toSet();
     bool bundled(String city) => pubspec.contains('- assets/shared/packs/$city/');
-    // A folder of a city the app does not bundle yet (npc/<city>, postcards/<city>, …), or of a car
-    // that parks only in such cities (cars/<id>, `tags`).
+    // A folder of a city that is not inside the app (npc/<city>, postcards/<city>, …).
     bool pending(String rel) {
       final parts = rel.split('/');
       if (parts.length < 2) return false;
-      if (parts[0] == 'cars') {
-        final f = File('../content/cars/${parts[1]}.json');
-        if (!f.existsSync()) return false;
-        final tags = RegExp(r'"tags":\s*\[([^\]]*)\]').firstMatch(f.readAsStringSync())?.group(1) ?? '';
-        final own = [for (final m in RegExp(r'"([a-z_]+)"').allMatches(tags)) m.group(1)!];
-        return own.isNotEmpty && own.every((c) => !bundled(c));
-      }
+      // Cars stay in the app, also the local ones of downloadable cities (specs/cities.md v5).
+      if (parts[0] == 'cars') return false;
       return parts[0] != 'garage' && !bundled(parts[1]);
     }
 

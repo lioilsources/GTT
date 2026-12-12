@@ -14,7 +14,29 @@ import UIKit
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     registerAppIconChannel(messenger: engineBridge.applicationRegistrar.messenger())
+    registerStorageChannel(messenger: engineBridge.applicationRegistrar.messenger())
     observeGameControllers()
+  }
+
+  /// Downloaded cities (specs/cities.md v5 "Místo") can be fetched again, so their folder stays out
+  /// of iCloud and Finder backups.
+  private func registerStorageChannel(messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: "metropole/storage", binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "excludeFromBackup", let path = call.arguments as? String else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      var url = URL(fileURLWithPath: path, isDirectory: true)
+      var values = URLResourceValues()
+      values.isExcludedFromBackup = true
+      do {
+        try url.setResourceValues(values)
+        result(nil)
+      } catch {
+        result(FlutterError(code: "failed", message: error.localizedDescription, details: nil))
+      }
+    }
   }
 
   /// Game controllers (specs/gamepad.md, plans/M12_GAMEPAD.md "Systémová gesta"): Menu and Options
