@@ -14,6 +14,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
+	"metro/internal/bundles"
 	"metro/internal/npc"
 	"metro/internal/quiz"
 	"metro/internal/repo"
@@ -122,6 +123,14 @@ func Sync(root string) error {
 		if err := writeFile(filepath.Join(d, "assets", "index.json"), idx); err != nil {
 			return err
 		}
+	}
+	// Where the app finds the cities that are not inside it (specs/cities.md v5).
+	bidx, err := bundles.AppIndex(root)
+	if err != nil {
+		return err
+	}
+	if err := writeJSON(filepath.Join(app, "content", "city_bundles.json"), bidx); err != nil {
+		return err
 	}
 	// City packs: bundled cities into the app, all built packs into the web under a version dir.
 	for _, city := range cfg.BundleCities {
