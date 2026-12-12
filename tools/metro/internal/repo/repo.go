@@ -54,5 +54,6 @@ const (
 	WebShared     = "web/public/shared"
 	Packs         = "build/packs"
 	PacksLock     = "packs.lock"
+	BundlesLock   = "city_bundles.lock"
 	GuardConfig   = "metro.yaml"
 )
