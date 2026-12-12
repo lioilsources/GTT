@@ -1,5 +1,5 @@
-# Curated Jakarta spots (same rules as nyc/spots.yaml). Only generic catalog games (no kviz);
-# Jakarta's own games come with their PRs. Commercial places keep a fictional name (R10); the point
+# Curated Jakarta spots (same rules as nyc/spots.yaml). Generic catalog games (no kviz)
+# and Jakarta's own game, congklak. Commercial places keep a fictional name (R10); the point
 # is a real location of that kind. No ferry: the island boats leave from Muara Angke and Ancol,
 # outside the area.
 spots:
@@ -22,6 +22,8 @@ spots:
   - {id: banteng_mill, kind: park, name: Lapangan Banteng Pavilion, lat: -6.17000, lon: 106.83600, minigame: mlyn}
   - {id: menteng_reversi, kind: cafe, name: Kedai Kopi Menteng, lat: -6.19500, lon: 106.83400, minigame: reversi}
   - {id: monas_whack, kind: stand, name: Monas Night Fair Stall, lat: -6.17950, lon: 106.82900, minigame: krtek}
+  # Local game of the city (specs/minigames/congklak.md, plans/M19_JAKARTA.md 6)
+  - {id: menteng_congklak, kind: park, name: Taman Menteng Pavilion, lat: -6.19620, lon: 106.82930, minigame: congklak}
   # Player garage (specs/cars.md)
   - {id: harmoni_garage, kind: garage, name: Harmoni Car Park, lat: -6.16550, lon: 106.82000}
   # Ringing phone booths (specs/booths.md)
