@@ -289,6 +289,9 @@ curl -L -o $d/13103_53393599_bldg_6697_op.gml $a/ea/d75459-6d62-4a1f-8081-317603
 curl -L -o $d/13107_53394654_bldg_6697_op.gml $a/af/d16ede-837d-458a-af51-16771bbb96d8/13107_sumida-ku_pref_2025_citygml_1_op/udx/bldg/53394654_bldg_6697_op.gml
 curl -L -o $d/13106_53394653_bldg_6697_op.gml $a/80/45b2b1-5a88-40ab-9877-70b540b8707e/13106_taito-ku_city_2025_citygml_1_op/udx/bldg/53394653_bldg_6697_op.gml
 curl -L -o $d/13101_53394611_bldg_6697_op.gml $a/5d/dc07c5-ace7-465a-9c99-53f6d78f6164/13101_chiyoda-ku_pref_2025_citygml_1_op/udx/bldg/53394611_bldg_6697_op.gml
+curl -L -o $d/13103_53393589_bldg_6697_op.gml $a/ea/d75459-6d62-4a1f-8081-317603bd5f8d/13103_minato-ku_pref_2025_citygml_1_op/udx/bldg/53393589_bldg_6697_op.gml
+curl -L -o $d/13102_53394601_bldg_6697_op.gml $a/93/1f058b-e06b-445c-ae62-2e02cdf72849/13102_chuo-ku_pref_2025_citygml_1_op/udx/bldg/53394601_bldg_6697_op.gml
+curl -L -o $d/13106_53394662_bldg_6697_op.gml $a/80/45b2b1-5a88-40ab-9877-70b540b8707e/13106_taito-ku_city_2025_citygml_1_op/udx/bldg/53394662_bldg_6697_op.gml
 run/bin/citypack -force models tokyo && run/bin/citypack pack tokyo && run/bin/citypack lod tokyo && run/bin/citypack validate tokyo
 ```
 
