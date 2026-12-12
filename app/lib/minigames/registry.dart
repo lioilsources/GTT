@@ -34,6 +34,7 @@ import 'package:mg_minigolf/mg_minigolf.dart';
 import 'package:mg_mlyn/mg_mlyn.dart';
 import 'package:mg_nohejbal/mg_nohejbal.dart';
 import 'package:mg_oko/mg_oko.dart';
+import 'package:mg_petanque/mg_petanque.dart';
 import 'package:mg_pipa/mg_pipa.dart';
 import 'package:mg_piskvorky/mg_piskvorky.dart';
 import 'package:mg_posuvne/mg_posuvne.dart';
@@ -43,6 +44,7 @@ import 'package:mg_reversi/mg_reversi.dart';
 import 'package:mg_sipky/mg_sipky.dart';
 import 'package:mg_sirky/mg_sirky.dart';
 import 'package:mg_skat/mg_skat.dart';
+import 'package:mg_snooker/mg_snooker.dart';
 import 'package:mg_srdce/mg_srdce.dart';
 import 'package:mg_stickball/mg_stickball.dart';
 import 'package:mg_strelnice/mg_strelnice.dart';
@@ -118,4 +120,7 @@ const Map<MinigameId, Minigame> minigames = {
   MinigameId.domino: DominoGame(),
   MinigameId.skat: SkatGame(),
   MinigameId.truco: TrucoGame(),
+  // Paris and London local games (specs/minigames/petanque.md, snooker.md).
+  MinigameId.petanque: PetanqueGame(),
+  MinigameId.snooker: SnookerGame(),
 };
