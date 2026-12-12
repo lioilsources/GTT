@@ -2210,6 +2210,10 @@ export class TuningMinigames {
   readonly domino: TuningMinigamesDomino;
   readonly skat: TuningMinigamesSkat;
   readonly truco: TuningMinigamesTruco;
+  /** M17 Rome, M18 Tehran, M19 Jakarta local games (specs/minigames/scopa.md, nard.md, congklak.md) */
+  readonly scopa: TuningMinigamesScopa;
+  readonly nard: TuningMinigamesNard;
+  readonly congklak: TuningMinigamesCongklak;
   /** M10 Rio local games (plans/M10_RIO.md bod 6) */
   readonly futevolei: TuningMinigamesFutevolei;
   readonly pipa: TuningMinigamesPipa;
@@ -2267,6 +2271,9 @@ export class TuningMinigames {
     this.domino = new TuningMinigamesDomino(r.sub('domino'));
     this.skat = new TuningMinigamesSkat(r.sub('skat'));
     this.truco = new TuningMinigamesTruco(r.sub('truco'));
+    this.scopa = new TuningMinigamesScopa(r.sub('scopa'));
+    this.nard = new TuningMinigamesNard(r.sub('nard'));
+    this.congklak = new TuningMinigamesCongklak(r.sub('congklak'));
     this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
     this.pipa = new TuningMinigamesPipa(r.sub('pipa'));
   }
@@ -2325,6 +2332,9 @@ export class TuningMinigames {
       domino: this.domino.toJson(),
       skat: this.skat.toJson(),
       truco: this.truco.toJson(),
+      scopa: this.scopa.toJson(),
+      nard: this.nard.toJson(),
+      congklak: this.congklak.toJson(),
       futevolei: this.futevolei.toJson(),
       pipa: this.pipa.toJson(),
     };
@@ -5063,6 +5073,146 @@ export class TuningMinigamesTruco {
       star_margins: this.starMargins,
       time_cap_s: this.timeCapS,
       ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M17 Rome, M18 Tehran, M19 Jakarta local games (specs/minigames/scopa.md, nard.md, congklak.md) */
+export class TuningMinigamesScopa {
+  /** points that end the game after a deal, unless both have the same */
+  target: number;
+  maxDeals: number;
+  /** chance of a random legal play by difficulty 1-5 */
+  aiErrorPct: number[];
+  /** sampled rival hands per decision */
+  aiSamples: number[];
+  /** plies of a sampled continuation, the own card included */
+  aiDepth: number[];
+  /** worth of a card, a coin, the settebello, a primiera step, a scopa */
+  aiWeights: number[];
+  /** score lead for 3 and 2 stars */
+  starMargins: number[];
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.target = r.i('target');
+    this.maxDeals = r.i('max_deals');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.aiSamples = r.il('ai_samples');
+    this.aiDepth = r.il('ai_depth');
+    this.aiWeights = r.il('ai_weights');
+    this.starMargins = r.il('star_margins');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      target: this.target,
+      max_deals: this.maxDeals,
+      ai_error_pct: this.aiErrorPct,
+      ai_samples: this.aiSamples,
+      ai_depth: this.aiDepth,
+      ai_weights: this.aiWeights,
+      star_margins: this.starMargins,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+export class TuningMinigamesNard {
+  /** then fewer pips to go wins */
+  maxTurns: number;
+  /** chance of a random legal step by difficulty 1-5 */
+  aiErrorPct: number[];
+  /** best ends of the turn checked against all 36 answering rolls */
+  aiReplies: number[];
+  /** pip, blot, home point, prime, anchor, stacked man, man on the bar */
+  aiWeights: number[];
+  /** rival pips left for 3 and 2 stars (a mars is always 3) */
+  starPips: number[];
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.maxTurns = r.i('max_turns');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.aiReplies = r.il('ai_replies');
+    this.aiWeights = r.il('ai_weights');
+    this.starPips = r.il('star_pips');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      max_turns: this.maxTurns,
+      ai_error_pct: this.aiErrorPct,
+      ai_replies: this.aiReplies,
+      ai_weights: this.aiWeights,
+      star_pips: this.starPips,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+export class TuningMinigamesCongklak {
+  /** in each of the 14 holes */
+  shells: number;
+  /** most moves in one turn; a last shell in the own store gives the next one */
+  turnMoves: number;
+  /** the same for the very first turn (takes away the edge of starting) */
+  firstMoves: number;
+  /** chance of a random hole by difficulty 1-5 */
+  aiErrorPct: number[];
+  aiDepth: number[];
+  /** search budget per decision */
+  aiNodes: number;
+  /** shells ahead for 3 and 2 stars */
+  starMargins: number[];
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+  /** UI only: one shell */
+  sowStepMs: number;
+  /** UI only: a long lap speeds up to fit */
+  sowMaxMs: number;
+
+  constructor(r: R) {
+    this.shells = r.i('shells');
+    this.turnMoves = r.i('turn_moves');
+    this.firstMoves = r.i('first_moves');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.aiDepth = r.il('ai_depth');
+    this.aiNodes = r.i('ai_nodes');
+    this.starMargins = r.il('star_margins');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+    this.sowStepMs = r.i('sow_step_ms');
+    this.sowMaxMs = r.i('sow_max_ms');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      shells: this.shells,
+      turn_moves: this.turnMoves,
+      first_moves: this.firstMoves,
+      ai_error_pct: this.aiErrorPct,
+      ai_depth: this.aiDepth,
+      ai_nodes: this.aiNodes,
+      star_margins: this.starMargins,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+      sow_step_ms: this.sowStepMs,
+      sow_max_ms: this.sowMaxMs,
     };
   }
 }

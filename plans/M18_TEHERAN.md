@@ -38,8 +38,10 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 5. **Místní vozidla** (`content/cars/`): fiktivní malý sedan ve stylu íránských sedmdesátek,
    žlutozelený taxík, sdílený taxík (savari) jako kulisa. Tramvaje Teherán nemá. Do té doby
    v Teheránu parkuje 12 obecných aut (`tags` obsahuje `tehran`).
-6. **Místní minihry** (jen nápady, rozhodne Ol1n): Backgammon / takhte nard (desková, jako Dáma),
-   Haft sin (paměťové skládání stolu, jako Posuvné), Rozvoz čaje bazarem (sprint uličkami).
+6. **Místní minihry** (Ol1n si je vyžádal 2026-12-12, X8): staví se **takhte nard**
+   (`specs/minigames/nard.md`, F-204): backgammon na jednu partii, mars dvojnásob, bez sázek a zdvojovací
+   kostky. Vybrán jako první nápad ze seznamu, Ol1n ho může změnit. Haft sin (paměťové skládání stolu, jako
+   Posuvné) a Rozvoz čaje bazarem (sprint uličkami) zůstávají nápady.
 7. **Teheránské skity a pas** (`content/npc/skits/*`, `city: tehran`), portréty z bodu 4; skity jen
    o každodenním životě, jídle, bazaru a dopravě, bez politiky.
 8. **Rádio:** `content/radio/jokes.fa.yaml` (lidové perské anekdoty, např. Mulla Nasreddin,
@@ -68,7 +70,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | X5 | Jména podniků | fiktivní (R10); paláce, muzea, náměstí a parky skutečným jménem v obvyklém anglickém přepisu |
 | X6 | Jména ulic | anglicky / latinkou z Overture (`name_langs: [en]`); perská jména v arabském písmu padají, klienti to písmo nemají (jako Istanbul); titulky pohlednic latinkou v obou jazycích |
 | X7 | Citlivá místa | jen architektura a kultura; žádné vládní, vojenské a nábožensko-politické objekty, nástěnné malby, svatyně spojené s politickými osobnostmi, bývalé velvyslanectví ani vlajky; mešita Sepahsalar jen jako architektura; stanice metra pojmenované po politických osobnostech nebo událostech nejsou spoty; jména ulic, parků a vody spojená s režimem, jeho osobnostmi a politickými událostmi klienti neukazují (Ol1n 2026-12-11, `city.yaml` `name_block`); od 2026-12-12 (Ol1n) jsou zpět Haft-e Tir, Sattar Khan, Fatemi, Shariati, Mandela, Gándhí, Lumumba a Džinnáh a skrytá ulice ukáže doložené neutrální starší jméno (`name_replace`: Taleqani → Takht-e Jamshid, Motahhari → Takht-e Tavus, Beheshti → Abbas Abad, Mofateh → Roosevelt, Nejatollahi → Villa, Qarani → Fisher Abad, Nasrallah / Islamboli → Vozara, Palestine / Haniyeh → Kakh, Bobby Sands → Churchill, Emam Khomeini → Sepah, náměstí Imam Khomeini → Toopkhaneh, Fayyazbakhsh → Varzesh, Mostafa Khomeini → Sirus, Mojahedin-e Eslam → Zhaleh, Chamran → Parkway, Lashgari → Makhsus-e Karaj, Qods → Anatole France, Jahanara → Nadid; jen jako předchozí jméno, bez dokladu před 1979: Ahmad Gasir → Bokharest, Raeisi → Pasteur, Sinwar → Bisotoon, Soleiman Khater → Amir Atabak, Abbaspour → Tavanir, Azodi → Aban); jména dynastie Pahlaví a nedoložená zůstávají skrytá (Enqelab, Jomhuri, Modarres…). Pravidlo, zdroje a výjimky: `docs/citypack.md` |
-| X8 | Místní minihry | nápady z bodu 6, výběr na Ol1novi |
+| X8 | Místní minihry | Ol1n si minihry vyžádal 2026-12-12; staví se první nápad ze seznamu, takhte nard (F-204), v obou klientech; změna výběru je dál na něm, Haft sin a rozvoz čaje zůstávají nápady |
 | X9 | Trajekt | ne: Teherán nemá osobní lodní linku, přesun jen metrem |
 | X10 | Tramvaje | ne: Teherán tramvaje nemá |
 
