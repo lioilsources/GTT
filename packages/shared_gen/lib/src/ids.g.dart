@@ -190,6 +190,8 @@ enum MinigameId {
   xiangqi('xiangqi'),
   futevolei('futevolei'),
   pipa('pipa'),
+  petanque('petanque'),
+  snooker('snooker'),
   ;
 
   const MinigameId(this.id);
@@ -255,4 +257,6 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.xiangqi: MinigameMeta(id: 'xiangqi', engine: 'board', targetLengthS: 420, cities: ['hongkong'], casinoLike: false),
   MinigameId.futevolei: MinigameMeta(id: 'futevolei', engine: 'sport', targetLengthS: 360, cities: ['rio'], casinoLike: false),
   MinigameId.pipa: MinigameMeta(id: 'pipa', engine: 'arcade', targetLengthS: 180, cities: ['rio'], casinoLike: false),
+  MinigameId.petanque: MinigameMeta(id: 'petanque', engine: 'flick', targetLengthS: 300, cities: ['paris'], casinoLike: false),
+  MinigameId.snooker: MinigameMeta(id: 'snooker', engine: 'flick', targetLengthS: 480, cities: ['london'], casinoLike: false),
 };

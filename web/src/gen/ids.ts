@@ -32,7 +32,7 @@ export const engineIdValues = ['cards', 'board', 'dice', 'tiles', 'flick', 'rhyt
 export type EngineId = (typeof engineIdValues)[number];
 
 /** Minigames in content/minigames/catalog.yaml. */
-export const minigameIdValues = ['sirky', 'oko', 'dama', 'desetitisic', 'sipky', 'strelnice', 'taxi', 'koulena', 'kulicky', 'cara', 'nohejbal', 'piskvorky', 'ctyri', 'mlyn', 'reversi', 'lode', 'posuvne', 'kviz', 'prsi', 'srdce', 'kostky', 'prase', 'kulecnik', 'bowling', 'minigolf', 'had', 'cihly', 'krtek', 'hokej', 'drift', 'sprint', 'stickball', 'doubledutch', 'sachy', 'gorodki', 'durak', 'balik', 'dondurma', 'okey', 'daruma', 'kendama', 'shogi', 'botao', 'dragonboat', 'mahjong', 'xiangqi', 'futevolei', 'pipa'] as const;
+export const minigameIdValues = ['sirky', 'oko', 'dama', 'desetitisic', 'sipky', 'strelnice', 'taxi', 'koulena', 'kulicky', 'cara', 'nohejbal', 'piskvorky', 'ctyri', 'mlyn', 'reversi', 'lode', 'posuvne', 'kviz', 'prsi', 'srdce', 'kostky', 'prase', 'kulecnik', 'bowling', 'minigolf', 'had', 'cihly', 'krtek', 'hokej', 'drift', 'sprint', 'stickball', 'doubledutch', 'sachy', 'gorodki', 'durak', 'balik', 'dondurma', 'okey', 'daruma', 'kendama', 'shogi', 'botao', 'dragonboat', 'mahjong', 'xiangqi', 'futevolei', 'pipa', 'petanque', 'snooker'] as const;
 export type MinigameId = (typeof minigameIdValues)[number];
 
 /** Contract metadata of every minigame in content/minigames/catalog.yaml. */
@@ -85,4 +85,6 @@ export const minigameCatalog: Record<MinigameId, MinigameMeta> = {
   xiangqi: { id: 'xiangqi', engine: 'board', targetLengthS: 420, cities: ['hongkong'], casinoLike: false },
   futevolei: { id: 'futevolei', engine: 'sport', targetLengthS: 360, cities: ['rio'], casinoLike: false },
   pipa: { id: 'pipa', engine: 'arcade', targetLengthS: 180, cities: ['rio'], casinoLike: false },
+  petanque: { id: 'petanque', engine: 'flick', targetLengthS: 300, cities: ['paris'], casinoLike: false },
+  snooker: { id: 'snooker', engine: 'flick', targetLengthS: 480, cities: ['london'], casinoLike: false },
 };

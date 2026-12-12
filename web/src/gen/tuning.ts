@@ -2179,6 +2179,10 @@ export class TuningMinigames {
   readonly shogi: TuningMinigamesShogi;
   /** M10 Rio local game (specs/minigames/botao.md); fictional team colours only (plan X12) */
   readonly botao: TuningMinigamesBotao;
+  /** M14 Paris local game (specs/minigames/petanque.md); shortened lane, enlarged boules */
+  readonly petanque: TuningMinigamesPetanque;
+  /** M15 London local game (specs/minigames/snooker.md); six-red snooker on a seven-foot club table */
+  readonly snooker: TuningMinigamesSnooker;
   /** M11 Hong Kong local games (specs/minigames/mahjong.md, xiangqi.md) */
   readonly mahjong: TuningMinigamesMahjong;
   readonly xiangqi: TuningMinigamesXiangqi;
@@ -2232,6 +2236,8 @@ export class TuningMinigames {
     this.dragonboat = new TuningMinigamesDragonboat(r.sub('dragonboat'));
     this.shogi = new TuningMinigamesShogi(r.sub('shogi'));
     this.botao = new TuningMinigamesBotao(r.sub('botao'));
+    this.petanque = new TuningMinigamesPetanque(r.sub('petanque'));
+    this.snooker = new TuningMinigamesSnooker(r.sub('snooker'));
     this.mahjong = new TuningMinigamesMahjong(r.sub('mahjong'));
     this.xiangqi = new TuningMinigamesXiangqi(r.sub('xiangqi'));
     this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
@@ -2285,6 +2291,8 @@ export class TuningMinigames {
       dragonboat: this.dragonboat.toJson(),
       shogi: this.shogi.toJson(),
       botao: this.botao.toJson(),
+      petanque: this.petanque.toJson(),
+      snooker: this.snooker.toJson(),
       mahjong: this.mahjong.toJson(),
       xiangqi: this.xiangqi.toJson(),
       futevolei: this.futevolei.toJson(),
@@ -4570,6 +4578,242 @@ export class TuningMinigamesBotao {
       ai_scatter: this.aiScatter,
       ai_power_base: this.aiPowerBase,
       ai_power_per_m: this.aiPowerPerM,
+      star_margins: this.starMargins,
+      steps_per_frame: this.stepsPerFrame,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M14 Paris local game (specs/minigames/petanque.md); shortened lane, enlarged boules */
+export class TuningMinigamesPetanque {
+  /** u = 0.001 mm (finer than the other flick games: truer straight rolls) */
+  laneW: number;
+  laneH: number;
+  /** centre of the throwing circle (x = lane_w / 2) */
+  circleY: number;
+  bouleR: number;
+  jackR: number;
+  bouleM: number;
+  jackM: number;
+  /** the jack lies within +-jack_dx of the centre line ... */
+  jackDx: number;
+  /** ... and between jack_y0 and jack_y1 */
+  jackY0: number;
+  jackY1: number;
+  /** per side and end */
+  boules: number;
+  target: number;
+  maxEnds: number;
+  /** per mille */
+  eBody: number;
+  /** u per step and step, 240 steps/s */
+  decBoule: number;
+  decJack: number;
+  /** forward speed left after a lob lands */
+  lobSpeed: number;
+  maxSteps: number;
+  /** player, by difficulty 1-5 */
+  scatterRoll: number[];
+  scatterLob: number[];
+  aiScatterRoll: number[];
+  aiScatterLob: number[];
+  /** aim points tried */
+  aiRolls: number[];
+  aiLobs: number[];
+  /** a lob must be worth this much more than a roll */
+  aiLobCost: number;
+  /** winning margin for 3 and 2 stars */
+  starMargins: number[];
+  /** UI only: lane px per finger px */
+  aimGain: number;
+  /** UI only: flight time */
+  lobFrames: number;
+  /** UI only */
+  stepsPerFrame: number;
+  /** UI only: the measured end stays on screen */
+  endShowS: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.laneW = r.i('lane_w');
+    this.laneH = r.i('lane_h');
+    this.circleY = r.i('circle_y');
+    this.bouleR = r.i('boule_r');
+    this.jackR = r.i('jack_r');
+    this.bouleM = r.i('boule_m');
+    this.jackM = r.i('jack_m');
+    this.jackDx = r.i('jack_dx');
+    this.jackY0 = r.i('jack_y0');
+    this.jackY1 = r.i('jack_y1');
+    this.boules = r.i('boules');
+    this.target = r.i('target');
+    this.maxEnds = r.i('max_ends');
+    this.eBody = r.i('e_body');
+    this.decBoule = r.i('dec_boule');
+    this.decJack = r.i('dec_jack');
+    this.lobSpeed = r.i('lob_speed');
+    this.maxSteps = r.i('max_steps');
+    this.scatterRoll = r.il('scatter_roll');
+    this.scatterLob = r.il('scatter_lob');
+    this.aiScatterRoll = r.il('ai_scatter_roll');
+    this.aiScatterLob = r.il('ai_scatter_lob');
+    this.aiRolls = r.il('ai_rolls');
+    this.aiLobs = r.il('ai_lobs');
+    this.aiLobCost = r.i('ai_lob_cost');
+    this.starMargins = r.il('star_margins');
+    this.aimGain = r.d('aim_gain');
+    this.lobFrames = r.i('lob_frames');
+    this.stepsPerFrame = r.i('steps_per_frame');
+    this.endShowS = r.d('end_show_s');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      lane_w: this.laneW,
+      lane_h: this.laneH,
+      circle_y: this.circleY,
+      boule_r: this.bouleR,
+      jack_r: this.jackR,
+      boule_m: this.bouleM,
+      jack_m: this.jackM,
+      jack_dx: this.jackDx,
+      jack_y0: this.jackY0,
+      jack_y1: this.jackY1,
+      boules: this.boules,
+      target: this.target,
+      max_ends: this.maxEnds,
+      e_body: this.eBody,
+      dec_boule: this.decBoule,
+      dec_jack: this.decJack,
+      lob_speed: this.lobSpeed,
+      max_steps: this.maxSteps,
+      scatter_roll: this.scatterRoll,
+      scatter_lob: this.scatterLob,
+      ai_scatter_roll: this.aiScatterRoll,
+      ai_scatter_lob: this.aiScatterLob,
+      ai_rolls: this.aiRolls,
+      ai_lobs: this.aiLobs,
+      ai_lob_cost: this.aiLobCost,
+      star_margins: this.starMargins,
+      aim_gain: this.aimGain,
+      lob_frames: this.lobFrames,
+      steps_per_frame: this.stepsPerFrame,
+      end_show_s: this.endShowS,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M15 London local game (specs/minigames/snooker.md); six-red snooker on a seven-foot club table */
+export class TuningMinigamesSnooker {
+  /** u = 0.001 mm, portrait table, baulk at the bottom */
+  tableW: number;
+  tableH: number;
+  ballR: number;
+  /** (x, y, capture radius) */
+  pockets: number[];
+  reds: number;
+  /** the apex red, just above the pink */
+  rackY: number;
+  rackDx: number;
+  rackDy: number;
+  baulkY: number;
+  dR: number;
+  /** yellow, green, brown, blue, pink, black */
+  spots: number[];
+  /** u per step at power 100, 240 steps/s */
+  maxSpeed: number;
+  dec: number;
+  /** per mille */
+  eBall: number;
+  eCushion: number;
+  maxSteps: number;
+  /** both sides together */
+  maxShots: number;
+  foulMin: number;
+  aiCandidates: number[];
+  aiContacts: number[];
+  aiScatter: number[];
+  aiPowerBase: number;
+  aiPowerPerM: number;
+  aiSafePower: number;
+  aiCaution: number[];
+  /** winning margin for 3 and 2 stars */
+  starMargins: number[];
+  /** UI only */
+  stepsPerFrame: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.tableW = r.i('table_w');
+    this.tableH = r.i('table_h');
+    this.ballR = r.i('ball_r');
+    this.pockets = r.il('pockets');
+    this.reds = r.i('reds');
+    this.rackY = r.i('rack_y');
+    this.rackDx = r.i('rack_dx');
+    this.rackDy = r.i('rack_dy');
+    this.baulkY = r.i('baulk_y');
+    this.dR = r.i('d_r');
+    this.spots = r.il('spots');
+    this.maxSpeed = r.i('max_speed');
+    this.dec = r.i('dec');
+    this.eBall = r.i('e_ball');
+    this.eCushion = r.i('e_cushion');
+    this.maxSteps = r.i('max_steps');
+    this.maxShots = r.i('max_shots');
+    this.foulMin = r.i('foul_min');
+    this.aiCandidates = r.il('ai_candidates');
+    this.aiContacts = r.il('ai_contacts');
+    this.aiScatter = r.il('ai_scatter');
+    this.aiPowerBase = r.i('ai_power_base');
+    this.aiPowerPerM = r.i('ai_power_per_m');
+    this.aiSafePower = r.i('ai_safe_power');
+    this.aiCaution = r.il('ai_caution');
+    this.starMargins = r.il('star_margins');
+    this.stepsPerFrame = r.i('steps_per_frame');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      table_w: this.tableW,
+      table_h: this.tableH,
+      ball_r: this.ballR,
+      pockets: this.pockets,
+      reds: this.reds,
+      rack_y: this.rackY,
+      rack_dx: this.rackDx,
+      rack_dy: this.rackDy,
+      baulk_y: this.baulkY,
+      d_r: this.dR,
+      spots: this.spots,
+      max_speed: this.maxSpeed,
+      dec: this.dec,
+      e_ball: this.eBall,
+      e_cushion: this.eCushion,
+      max_steps: this.maxSteps,
+      max_shots: this.maxShots,
+      foul_min: this.foulMin,
+      ai_candidates: this.aiCandidates,
+      ai_contacts: this.aiContacts,
+      ai_scatter: this.aiScatter,
+      ai_power_base: this.aiPowerBase,
+      ai_power_per_m: this.aiPowerPerM,
+      ai_safe_power: this.aiSafePower,
+      ai_caution: this.aiCaution,
       star_margins: this.starMargins,
       steps_per_frame: this.stepsPerFrame,
       time_cap_s: this.timeCapS,

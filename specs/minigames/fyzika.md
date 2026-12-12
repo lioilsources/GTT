@@ -1,6 +1,6 @@
 # Celočíselná fyzika miniher
 
-**version: 1** · P0 · sdílená část pro `kulecnik`, `bowling`, `minigolf`, `cihly`, `hokej` ·
+**version: 1** · P0 · sdílená část pro `kulecnik`, `bowling`, `minigolf`, `cihly`, `hokej`, `botao`, `petanque`, `snooker` ·
 kontrakt `specs/minigames/README.md` · vektory hlídají hry, které ji používají
 
 ## Účel

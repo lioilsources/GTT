@@ -40,8 +40,10 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
    Bez čitelného textu, log (ani kruhový symbol metra), vlajek a politických symbolů.
 5. **Místní vozidla** (`content/cars/`): fiktivní černý taxík a červený patrový autobus, oba bez
    značky (R10). Do té doby v Londýně parkuje 12 obecných aut (`tags` obsahuje `london`).
-6. **Místní minihry** z katalogu METROPOLE_PLAN 9.4 (č. 74–76), zatím jen jako nápady: Snooker
-   (flick), Kaštany / conkers (arcade), Taxikářská zkouška (drive, dojeď k cíli bez GPS).
+6. **Místní minihry** z katalogu METROPOLE_PLAN 9.4 (č. 74–76). Rozhodnutí Ol1na 2026-12-12: do 0.5.0
+   jde **Snooker** (flick, šest červených, `specs/minigames/snooker.md`, parita F-194, spot ve
+   fiktivním klubu v Holbornu). Kaštany / conkers (arcade) a Taxikářská zkouška (drive, dojeď k cíli
+   bez GPS) zůstávají jako nápady.
 7. **Londýnské skity a pas** (`content/npc/skits/*`, `city: london`), portréty z bodu 4; titulky
    pohlednic anglicky v obou jazycích (`specs/passport.md`).
 8. **Rádio:** `content/radio/jokes.en.yaml` (lidové britské vtipy a anekdoty, převyprávěné),
@@ -69,7 +71,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | X5 | Jména podniků | fiktivní (R10); památky, kostely, muzea, mosty, trhy a parky skutečným jménem; mrakodrapy s firemním jménem podle adresy (30 St Mary Axe), The Shard vlastním jménem stavby; bez jmen bank a dopravců |
 | X6 | Jména ulic | anglicky z Overture (`name_langs: [en]`); titulky pohlednic anglicky v obou jazycích |
 | X7 | Citlivá místa | žádné vlajky, politické symboly, vládní ani vojenské objekty: Big Ben jako hodinová věž, bez Westminsterského paláce jako parlamentu, bez Downing Street, Horse Guards, Cenotafu, Nelsonova sloupu, Wellingtonova a Admiralitního oblouku |
-| X8 | Místní minihry | Snooker, Kaštany, Taxikářská zkouška (katalog 9.4 č. 74–76) |
+| X8 | Místní minihry | rozhodnuto 2026-12-12: Snooker (F-194); Kaštany a Taxikářská zkouška zatím ne (katalog 9.4 č. 74–76) |
 | X9 | Lodě po Temži | rychlý přesun jako trajekt v Istanbulu a Hongkongu (`specs/travel.md` v2): přístaviště Westminster, Embankment, Bankside a London Bridge City jako spoty `kind: ferry`, ve hře „říční loď“ bez jména dopravce (R10); řídit loď hráč nebude |
 | X10 | Hustota a velikost | strop 40 MB, cíl pod 12 MB; při překročení se zjednoduší půdorysy (jako NYC) a zúží Bloomsbury a Bermondsey |
 | X11 | Jednotky | míle a mph (`units: imperial`) jako britské dopravní značky |

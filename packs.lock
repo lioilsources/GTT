@@ -37,10 +37,10 @@ packs:
         sha256: 1869e077d2424ac90f38dfcd84470efd51a8144363ff05350502bb47a3deada7
         overture_release: 2026-11-18.0
     london:
-        version: 02e7d51cf8b5
-        tag: pack-london-02e7d51cf8b5
-        asset: london-02e7d51cf8b5.tar.gz
-        sha256: 02e7d51cf8b5df04d5b7076e7e549b19b69bc46986c9510164e9b5d37fbba0c9
+        version: 15e966f46b23
+        tag: pack-london-15e966f46b23
+        asset: london-15e966f46b23.tar.gz
+        sha256: 15e966f46b23fc73be56e3d301e7a2c7d407c59d1c370c875298bf7a77fdd764
         overture_release: 2026-11-18.0
     moscow:
         version: b843c3f733af
@@ -55,10 +55,10 @@ packs:
         sha256: debf16aabd39e8aac5f479b91af0672bf228b48a8221f3e2fba0542bc5f5260b
         overture_release: 2026-11-18.0
     paris:
-        version: c563bc2b24c5
-        tag: pack-paris-c563bc2b24c5
-        asset: paris-c563bc2b24c5.tar.gz
-        sha256: c563bc2b24c53fde8fc52b2231704afc763997d28a59a7d40712531ce7ec5318
+        version: 3cac906b4505
+        tag: pack-paris-3cac906b4505
+        asset: paris-3cac906b4505.tar.gz
+        sha256: 3cac906b4505d82b2e550b88824e741c8527509a0d0317860c1f2516eb78508d
         overture_release: 2026-11-18.0
     prague:
         version: 8a8b3c940ff0

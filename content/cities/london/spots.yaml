@@ -1,5 +1,5 @@
 # Curated London spots (same rules as nyc/spots.yaml). Only generic catalog games (no city-only
-# games of other cities, no kviz: no London bank yet). London's own games come with their PRs.
+# games of other cities, no kviz: no London bank yet) and London's own snooker.
 # Commercial places keep a fictional name (R10); the point is a real location of that kind.
 spots:
   - {id: trafalgar_square_plaza, kind: plaza, name: Trafalgar Square, lat: 51.50790, lon: -0.12800}
@@ -22,6 +22,8 @@ spots:
   - {id: st_katharine_battleships, kind: pier, name: St Katharine Docks, lat: 51.50650, lon: -0.07150, minigame: lode}
   - {id: bloomsbury_bowling, kind: cafe, name: Russell Square Lanes, lat: 51.51950, lon: -0.12350, minigame: bowling}
   - {id: lincolns_inn_gomoku, kind: park, name: Lincoln's Inn Fields, lat: 51.51600, lon: -0.11700, minigame: piskvorky}
+  # London local game (plans/M15_LONDYN.md bod 6): an upstairs club by the Inns of Court, fictional name
+  - {id: holborn_snooker, kind: bar, name: Chancery Snooker Club, lat: 51.51780, lon: -0.11250, minigame: snooker}
   # Player garage (specs/cars.md)
   - {id: south_bank_garage, kind: garage, name: Upper Ground Car Park, lat: 51.50750, lon: -0.11100}
   # Ringing phone booths (specs/booths.md): the red kiosks

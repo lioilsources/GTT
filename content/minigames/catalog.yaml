@@ -62,3 +62,7 @@ minigames:
   # M10 Rio local games (plans/M10_RIO.md bod 6)
   - {id: futevolei, engine: sport, target_min: 6, cities: [rio], casino_like: false}
   - {id: pipa, engine: arcade, target_min: 3, cities: [rio], casino_like: false}
+  # M14 Paris local game (plans/M14_PARIZ.md bod 6)
+  - {id: petanque, engine: flick, target_min: 5, cities: [paris], casino_like: false}
+  # M15 London local game (plans/M15_LONDYN.md bod 6)
+  - {id: snooker, engine: flick, target_min: 8, cities: [london], casino_like: false}

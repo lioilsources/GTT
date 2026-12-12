@@ -534,7 +534,7 @@ Trocadéro a Champ de Mars s Eiffelovou věží, Étoile a Champs-Élysées, Con
 Île de la Cité a Île Saint-Louis, Marais po Bastilu, Latinská čtvrť, Saint-Germain a Lucemburská
 zahrada, Invalidovna, Opéra, Pigalle a Montmartre (`plans/M14_PARIZ.md` X1, ~25 km²): 13 381 uzlů,
 15 455 hran (5 290 ponechaných, z toho 22 spojek a 274 spojek kvůli jednosměrkám), 10 632 hmot
-budov, 419 chunků, 49 spotů, žádné tramvaje (v oblasti nejsou), 26 047 stromů (OSM 24 653, Poissonův
+budov, 419 chunků, 50 spotů, žádné tramvaje (v oblasti nejsou), 26 047 stromů (OSM 24 653, Poissonův
 výsev 1 676), 3 trasy lodí po Seině (jen kulisa, žádná přístaviště), balíček 3,8 MB (chunky 2,9 MB,
 LOD 0,3 MB), daleko pod cílem 12 MB (X10). Build s fetch ~23 min (stahování souběžně s dalšími
 městy), `-force` bez stahování ~35 s.
@@ -566,7 +566,7 @@ Westminster a Whitehall, St James's a Buckinghamský palác, Mayfair a východn�
 Park Corner a Marble Arch, Soho, Covent Garden, Bloomsbury, Holborn, City po Tower a Tower Bridge
 se St Katharine Docks, jižní břeh od Lambethu přes Waterloo a Southwark po Bermondsey
 (`plans/M15_LONDYN.md` X1, asi 26 km²): 17 078 uzlů, 19 304 hran (6 337 ponechaných),
-15 939 hmot budov, 442 chunků, 54 spotů, žádné tramvaje, 21 223 stromů (OSM 14 074, Poissonův
+15 939 hmot budov, 442 chunků, 55 spotů, žádné tramvaje, 21 223 stromů (OSM 14 074, Poissonův
 výsev 7 149), 21 tras lodí po Temži, balíček 3,8 MB (chunky 2,8 MB, LOD 36 dlaždic 327 kB), daleko
 pod cílem 12 MB (X10). Build ~25 min, z toho stahování Overture ~24 min (pět měst souběžně);
 kroky bez fetch ~25 s.
