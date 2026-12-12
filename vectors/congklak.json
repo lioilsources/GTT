@@ -1,0 +1,9377 @@
+{
+ "module": "congklak",
+ "specVersion": 1,
+ "$comment": "specs/minigames/congklak.md; NPC actions as {by: ai, level} decided by aiAction, player actions written out (chosen by the same heuristic or at random on a second stream); recorded by web (metro vectors record --client web --module congklak).",
+ "cases": [
+  {
+   "name": "level 1: the player wins three stars",
+   "config": {
+    "shells": 7,
+    "turnMoves": 2,
+    "firstMoves": 1,
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiNodes": 20000,
+    "starMargins": [
+     16,
+     6
+    ]
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+       ],
+       [
+        8,
+        0,
+        8,
+        8,
+        8,
+        8,
+        0
+       ]
+      ],
+      "store": [
+       10,
+       0
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 1,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 2,
+       "end": "take",
+       "taken": 9
+      },
+      "over": false,
+      "rng": 540738
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "holes": [
+       [
+        7,
+        5,
+        1,
+        2,
+        1,
+        7,
+        2
+       ],
+       [
+        16,
+        3,
+        4,
+        6,
+        16,
+        3,
+        7
+       ]
+      ],
+      "store": [
+       10,
+       8
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 2,
+      "move": {
+       "by": 1,
+       "hole": 5,
+       "laps": 13,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 540738
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 4
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        11,
+        7,
+        5,
+        1,
+        3,
+        7
+       ],
+       [
+        1,
+        8,
+        0,
+        11,
+        0,
+        8,
+        0
+       ]
+      ],
+      "store": [
+       28,
+       8
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 3,
+      "move": {
+       "by": 0,
+       "hole": 4,
+       "laps": 11,
+       "end": "take",
+       "taken": 13
+      },
+      "over": false,
+      "rng": 540738
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        1,
+        9,
+        7,
+        0,
+        5,
+        9
+       ],
+       [
+        3,
+        1,
+        1,
+        12,
+        1,
+        9,
+        1
+       ]
+      ],
+      "store": [
+       28,
+       10
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 4,
+      "move": {
+       "by": 1,
+       "hole": 1,
+       "laps": 3,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 540738
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        9,
+        7,
+        0,
+        5,
+        9
+       ],
+       [
+        3,
+        1,
+        1,
+        12,
+        1,
+        9,
+        1
+       ]
+      ],
+      "store": [
+       29,
+       10
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 5,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 540738
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        2,
+        10,
+        0,
+        1,
+        6,
+        10
+       ],
+       [
+        0,
+        2,
+        0,
+        0,
+        0,
+        10,
+        2
+       ]
+      ],
+      "store": [
+       44,
+       10
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 6,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 4,
+       "end": "take",
+       "taken": 14
+      },
+      "over": false,
+      "rng": 540738
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        2,
+        0,
+        0,
+        1,
+        6,
+        10
+       ],
+       [
+        0,
+        2,
+        0,
+        0,
+        0,
+        11,
+        0
+       ]
+      ],
+      "store": [
+       44,
+       21
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 7,
+      "move": {
+       "by": 1,
+       "hole": 6,
+       "laps": 1,
+       "end": "take",
+       "taken": 11
+      },
+      "over": false,
+      "rng": 540738
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        3,
+        1,
+        1,
+        2,
+        0,
+        10
+       ],
+       [
+        0,
+        2,
+        0,
+        0,
+        0,
+        11,
+        0
+       ]
+      ],
+      "store": [
+       45,
+       21
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 8,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 540738
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        2,
+        2,
+        0,
+        4,
+        0,
+        12
+       ],
+       [
+        0,
+        4,
+        0,
+        2,
+        0,
+        1,
+        0
+       ]
+      ],
+      "store": [
+       50,
+       21
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 9,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 9,
+       "end": "take",
+       "taken": 3
+      },
+      "over": false,
+      "rng": 540738
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        3,
+        3,
+        1,
+        0,
+        1,
+        13
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      "store": [
+       50,
+       24
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 10,
+      "move": {
+       "by": 1,
+       "hole": 3,
+       "laps": 3,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 540738
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        3,
+        3,
+        1,
+        0,
+        0,
+        13
+       ],
+       [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      "store": [
+       52,
+       24
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 11,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 540738
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        3,
+        0,
+        1,
+        0,
+        0,
+        13
+       ],
+       [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       52,
+       28
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 12,
+      "move": {
+       "by": 1,
+       "hole": 5,
+       "laps": 1,
+       "end": "take",
+       "taken": 4
+      },
+      "over": false,
+      "rng": 540738
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        13
+       ],
+       [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       52,
+       28
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 13,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 540738
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       69,
+       29
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 14,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": true,
+      "rng": 540738
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 69,
+    "stores": [
+     69,
+     29
+    ]
+   }
+  },
+  {
+   "name": "level 5: the opponent wins",
+   "config": {
+    "shells": 7,
+    "turnMoves": 2,
+    "firstMoves": 1,
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiNodes": 20000,
+    "starMargins": [
+     16,
+     6
+    ]
+   },
+   "seed": 101,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        8,
+        0,
+        8,
+        8,
+        8,
+        8,
+        0
+       ],
+       [
+        0,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+       ]
+      ],
+      "store": [
+       0,
+       10
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 1,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 2,
+       "end": "take",
+       "taken": 9
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        4,
+        3,
+        11,
+        11,
+        1,
+        3
+       ],
+       [
+        3,
+        11,
+        2,
+        0,
+        11,
+        11,
+        11
+       ]
+      ],
+      "store": [
+       4,
+       10
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 2,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 5,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        4,
+        6,
+        5,
+        0,
+        2,
+        0,
+        5
+       ],
+       [
+        1,
+        13,
+        4,
+        0,
+        13,
+        13,
+        13
+       ]
+      ],
+      "store": [
+       9,
+       10
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 3,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 5,
+       "end": "take",
+       "taken": 3
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        4,
+        6,
+        5,
+        0,
+        2,
+        0,
+        5
+       ],
+       [
+        0,
+        13,
+        4,
+        0,
+        13,
+        13,
+        13
+       ]
+      ],
+      "store": [
+       9,
+       11
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 4,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        7,
+        6,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        1,
+        14,
+        0,
+        1,
+        14,
+        14,
+        14
+       ]
+      ],
+      "store": [
+       9,
+       16
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 5,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 3,
+       "end": "take",
+       "taken": 4
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        9,
+        1,
+        2,
+        1,
+        2,
+        1
+       ],
+       [
+        2,
+        15,
+        1,
+        2,
+        1,
+        16,
+        16
+       ]
+      ],
+      "store": [
+       11,
+       16
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 6,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 2,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        9,
+        2,
+        1,
+        9,
+        0,
+        3,
+        4
+       ],
+       [
+        3,
+        23,
+        3,
+        0,
+        1,
+        4,
+        1
+       ]
+      ],
+      "store": [
+       11,
+       24
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 7,
+      "move": {
+       "by": 1,
+       "hole": 6,
+       "laps": 17,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        11,
+        0,
+        3,
+        11,
+        2,
+        5,
+        6
+       ],
+       [
+        6,
+        0,
+        5,
+        2,
+        0,
+        6,
+        3
+       ]
+      ],
+      "store": [
+       11,
+       27
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 8,
+      "move": {
+       "by": 1,
+       "hole": 1,
+       "laps": 4,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 6
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        0,
+        7,
+        0,
+        6,
+        1,
+        3
+       ],
+       [
+        9,
+        3,
+        8,
+        5,
+        3,
+        1,
+        7
+       ]
+      ],
+      "store": [
+       15,
+       27
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 9,
+      "move": {
+       "by": 0,
+       "hole": 6,
+       "laps": 7,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        0,
+        7,
+        0,
+        6,
+        1,
+        3
+       ],
+       [
+        10,
+        4,
+        9,
+        6,
+        4,
+        2,
+        0
+       ]
+      ],
+      "store": [
+       15,
+       28
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 10,
+      "move": {
+       "by": 1,
+       "hole": 6,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        5,
+        0,
+        0,
+        2,
+        1,
+        3,
+        0
+       ],
+       [
+        12,
+        6,
+        11,
+        1,
+        0,
+        2,
+        0
+       ]
+      ],
+      "store": [
+       15,
+       40
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 11,
+      "move": {
+       "by": 1,
+       "hole": 5,
+       "laps": 7,
+       "end": "take",
+       "taken": 10
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        5,
+        0,
+        1,
+        0,
+        1,
+        3,
+        0
+       ],
+       [
+        12,
+        6,
+        11,
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       18,
+       40
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 12,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 1,
+       "end": "take",
+       "taken": 3
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        2,
+        1,
+        2,
+        4,
+        1
+       ],
+       [
+        13,
+        7,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       18,
+       48
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 13,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 1,
+       "end": "take",
+       "taken": 7
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        3,
+        2,
+        3,
+        0,
+        1
+       ],
+       [
+        13,
+        7,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       19,
+       48
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 14,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 2,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 6
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        3,
+        2,
+        3,
+        0,
+        0
+       ],
+       [
+        13,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       27,
+       48
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 15,
+      "move": {
+       "by": 0,
+       "hole": 6,
+       "laps": 1,
+       "end": "take",
+       "taken": 8
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        3,
+        2,
+        0,
+        0,
+        0
+       ],
+       [
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       27,
+       52
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 16,
+      "move": {
+       "by": 1,
+       "hole": 3,
+       "laps": 1,
+       "end": "take",
+       "taken": 4
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        3,
+        2,
+        0,
+        0,
+        0
+       ],
+       [
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       28,
+       52
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 17,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+       ],
+       [
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       29,
+       52
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 18,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        2,
+        1,
+        3,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+       ]
+      ],
+      "store": [
+       29,
+       55
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 19,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 1
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        0,
+        1,
+        3,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+       ]
+      ],
+      "store": [
+       30,
+       55
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 20,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        0,
+        1,
+        3,
+        1,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+       ]
+      ],
+      "store": [
+       30,
+       55
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 21,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        0,
+        1,
+        3,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1
+       ]
+      ],
+      "store": [
+       30,
+       57
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 22,
+      "move": {
+       "by": 1,
+       "hole": 5,
+       "laps": 2,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        2
+       ]
+      ],
+      "store": [
+       31,
+       57
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 23,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0
+       ]
+      ],
+      "store": [
+       31,
+       59
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 24,
+      "move": {
+       "by": 1,
+       "hole": 6,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0
+       ]
+      ],
+      "store": [
+       31,
+       59
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 25,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       31,
+       61
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 26,
+      "move": {
+       "by": 1,
+       "hole": 5,
+       "laps": 2,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       32,
+       61
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 27,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       33,
+       61
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 28,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 2,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       33,
+       61
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 29,
+      "move": {
+       "by": 1,
+       "hole": 1,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 26782723
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       34,
+       64
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 30,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": true,
+      "rng": 26782723
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 34,
+    "stores": [
+     34,
+     64
+    ]
+   }
+  },
+  {
+   "name": "level 3: random player",
+   "config": {
+    "shells": 7,
+    "turnMoves": 2,
+    "firstMoves": 1,
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiNodes": 20000,
+    "starMargins": [
+     16,
+     6
+    ]
+   },
+   "seed": 201,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        8,
+        0,
+        8,
+        8,
+        8,
+        8,
+        0
+       ],
+       [
+        0,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+       ]
+      ],
+      "store": [
+       0,
+       10
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 1,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 2,
+       "end": "take",
+       "taken": 9
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        16,
+        3,
+        4,
+        6,
+        16,
+        3,
+        7
+       ],
+       [
+        7,
+        5,
+        1,
+        2,
+        1,
+        7,
+        2
+       ]
+      ],
+      "store": [
+       8,
+       10
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 2,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 13,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        8,
+        0,
+        11,
+        0,
+        8,
+        0
+       ],
+       [
+        0,
+        11,
+        7,
+        5,
+        1,
+        3,
+        7
+       ]
+      ],
+      "store": [
+       8,
+       28
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 3,
+      "move": {
+       "by": 1,
+       "hole": 4,
+       "laps": 11,
+       "end": "take",
+       "taken": 13
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        9,
+        1,
+        0,
+        0,
+        8,
+        0
+       ],
+       [
+        1,
+        12,
+        8,
+        6,
+        2,
+        4,
+        8
+       ]
+      ],
+      "store": [
+       9,
+       28
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 4,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        9,
+        1,
+        0,
+        0,
+        8,
+        0
+       ],
+       [
+        0,
+        12,
+        8,
+        6,
+        2,
+        4,
+        8
+       ]
+      ],
+      "store": [
+       9,
+       29
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 5,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        4,
+        0,
+        1,
+        6,
+        1,
+        2
+       ],
+       [
+        0,
+        2,
+        14,
+        4,
+        1,
+        5,
+        13
+       ]
+      ],
+      "store": [
+       9,
+       35
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 6,
+      "move": {
+       "by": 1,
+       "hole": 5,
+       "laps": 15,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        4,
+        0,
+        0,
+        6,
+        1,
+        2
+       ],
+       [
+        0,
+        2,
+        14,
+        4,
+        0,
+        5,
+        13
+       ]
+      ],
+      "store": [
+       11,
+       35
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 7,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        4,
+        0,
+        0,
+        6,
+        1,
+        2
+       ],
+       [
+        1,
+        3,
+        15,
+        0,
+        0,
+        5,
+        13
+       ]
+      ],
+      "store": [
+       11,
+       36
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 8,
+      "move": {
+       "by": 1,
+       "hole": 3,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        5,
+        1,
+        1,
+        0,
+        2,
+        3
+       ],
+       [
+        2,
+        4,
+        0,
+        1,
+        1,
+        6,
+        14
+       ]
+      ],
+      "store": [
+       11,
+       45
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 9,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 1,
+       "end": "take",
+       "taken": 8
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 6
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        0,
+        2,
+        1,
+        2,
+        4,
+        1
+       ],
+       [
+        3,
+        0,
+        1,
+        0,
+        2,
+        7,
+        15
+       ]
+      ],
+      "store": [
+       12,
+       45
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 10,
+      "move": {
+       "by": 0,
+       "hole": 6,
+       "laps": 5,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        0,
+        2,
+        1,
+        2,
+        0,
+        1
+       ],
+       [
+        3,
+        0,
+        0,
+        0,
+        2,
+        7,
+        15
+       ]
+      ],
+      "store": [
+       12,
+       50
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 11,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 1,
+       "end": "take",
+       "taken": 5
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 6
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        0,
+        2,
+        1,
+        2,
+        1,
+        0
+       ],
+       [
+        3,
+        0,
+        0,
+        0,
+        2,
+        7,
+        15
+       ]
+      ],
+      "store": [
+       12,
+       50
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 12,
+      "move": {
+       "by": 0,
+       "hole": 6,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        3,
+        0,
+        0,
+        1,
+        0,
+        7,
+        15
+       ]
+      ],
+      "store": [
+       12,
+       53
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 13,
+      "move": {
+       "by": 1,
+       "hole": 4,
+       "laps": 1,
+       "end": "take",
+       "taken": 3
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        4,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        3,
+        0,
+        0,
+        1,
+        0,
+        7,
+        15
+       ]
+      ],
+      "store": [
+       13,
+       53
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 14,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 2,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 1
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        3,
+        1,
+        1,
+        0,
+        1,
+        8,
+        16
+       ]
+      ],
+      "store": [
+       14,
+       53
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 15,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 3,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        3,
+        1,
+        1,
+        1,
+        0,
+        8,
+        16
+       ]
+      ],
+      "store": [
+       14,
+       53
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 16,
+      "move": {
+       "by": 1,
+       "hole": 4,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        1,
+        0,
+        1,
+        0,
+        8,
+        16
+       ]
+      ],
+      "store": [
+       16,
+       53
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 17,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 54343781
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       16,
+       82
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 18,
+      "move": {
+       "by": 1,
+       "hole": 3,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": true,
+      "rng": 54343781
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 16,
+    "stores": [
+     16,
+     82
+    ]
+   }
+  },
+  {
+   "name": "level 4: two stars against a strong rival",
+   "config": {
+    "shells": 7,
+    "turnMoves": 2,
+    "firstMoves": 1,
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiNodes": 20000,
+    "starMargins": [
+     16,
+     6
+    ]
+   },
+   "seed": 301,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        8,
+        0,
+        8,
+        8,
+        8,
+        8,
+        0
+       ],
+       [
+        0,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+       ]
+      ],
+      "store": [
+       0,
+       10
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 1,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 2,
+       "end": "take",
+       "taken": 9
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        4,
+        3,
+        11,
+        11,
+        1,
+        3
+       ],
+       [
+        3,
+        11,
+        2,
+        0,
+        11,
+        11,
+        11
+       ]
+      ],
+      "store": [
+       4,
+       10
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 2,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 5,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 4
+     },
+     "state": {
+      "holes": [
+       [
+        6,
+        8,
+        7,
+        15,
+        3,
+        4,
+        6
+       ],
+       [
+        6,
+        2,
+        5,
+        3,
+        1,
+        14,
+        0
+       ]
+      ],
+      "store": [
+       8,
+       10
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 3,
+      "move": {
+       "by": 0,
+       "hole": 4,
+       "laps": 4,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        7,
+        0,
+        8,
+        16,
+        4,
+        5,
+        7
+       ],
+       [
+        1,
+        4,
+        7,
+        1,
+        2,
+        15,
+        1
+       ]
+      ],
+      "store": [
+       8,
+       12
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 4,
+      "move": {
+       "by": 1,
+       "hole": 3,
+       "laps": 3,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        11,
+        4,
+        3,
+        20,
+        8,
+        2,
+        1
+       ],
+       [
+        3,
+        9,
+        0,
+        1,
+        4,
+        2,
+        5
+       ]
+      ],
+      "store": [
+       8,
+       17
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 5,
+      "move": {
+       "by": 1,
+       "hole": 4,
+       "laps": 9,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 6
+     },
+     "state": {
+      "holes": [
+       [
+        15,
+        8,
+        3,
+        2,
+        0,
+        4,
+        4
+       ],
+       [
+        0,
+        13,
+        0,
+        5,
+        1,
+        6,
+        3
+       ]
+      ],
+      "store": [
+       17,
+       17
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 6,
+      "move": {
+       "by": 0,
+       "hole": 6,
+       "laps": 9,
+       "end": "take",
+       "taken": 5
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        12,
+        7,
+        6,
+        0,
+        3,
+        0
+       ],
+       [
+        0,
+        2,
+        5,
+        4,
+        0,
+        10,
+        2
+       ]
+      ],
+      "store": [
+       17,
+       30
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 7,
+      "move": {
+       "by": 1,
+       "hole": 4,
+       "laps": 10,
+       "end": "take",
+       "taken": 9
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        2,
+        1,
+        9,
+        3,
+        2,
+        3
+       ],
+       [
+        3,
+        5,
+        8,
+        2,
+        3,
+        0,
+        5
+       ]
+      ],
+      "store": [
+       21,
+       30
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 8,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 7,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        11,
+        0,
+        5,
+        0,
+        1
+       ],
+       [
+        12,
+        0,
+        1,
+        0,
+        1,
+        2,
+        3
+       ]
+      ],
+      "store": [
+       31,
+       30
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 9,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 33,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        1,
+        12,
+        0,
+        6,
+        1,
+        2
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        2,
+        3,
+        4
+       ]
+      ],
+      "store": [
+       31,
+       33
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 10,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 6
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        2,
+        13,
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        0,
+        1,
+        2,
+        1,
+        3,
+        0,
+        5
+       ]
+      ],
+      "store": [
+       32,
+       33
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 11,
+      "move": {
+       "by": 0,
+       "hole": 6,
+       "laps": 3,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        2,
+        13,
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        1,
+        2,
+        0,
+        0,
+        3,
+        0,
+        5
+       ]
+      ],
+      "store": [
+       32,
+       34
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 12,
+      "move": {
+       "by": 1,
+       "hole": 3,
+       "laps": 2,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        2,
+        13,
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        2,
+        0,
+        0,
+        0,
+        3,
+        0,
+        5
+       ]
+      ],
+      "store": [
+       32,
+       35
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 13,
+      "move": {
+       "by": 1,
+       "hole": 1,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        5,
+        1,
+        0,
+        2,
+        1,
+        2,
+        2
+       ],
+       [
+        1,
+        2,
+        2,
+        2,
+        0,
+        2,
+        1
+       ]
+      ],
+      "store": [
+       40,
+       35
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 14,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 7,
+       "end": "take",
+       "taken": 6
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        2,
+        1,
+        3,
+        0,
+        1
+       ],
+       [
+        1,
+        1,
+        2,
+        4,
+        2,
+        0,
+        3
+       ]
+      ],
+      "store": [
+       40,
+       37
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 15,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 9,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        2,
+        1,
+        3,
+        0,
+        1
+       ],
+       [
+        1,
+        1,
+        2,
+        4,
+        2,
+        0,
+        3
+       ]
+      ],
+      "store": [
+       41,
+       37
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 16,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        0,
+        1,
+        3,
+        0,
+        1
+       ],
+       [
+        1,
+        1,
+        2,
+        4,
+        2,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       45,
+       37
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 17,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 1,
+       "end": "take",
+       "taken": 4
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        0,
+        1,
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        1,
+        2,
+        4,
+        2,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       45,
+       38
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 18,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        0,
+        1,
+        3,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        2,
+        4,
+        2,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       45,
+       40
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 19,
+      "move": {
+       "by": 1,
+       "hole": 1,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        2,
+        4,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       48,
+       40
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 20,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 1,
+       "end": "take",
+       "taken": 3
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       48,
+       41
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 21,
+      "move": {
+       "by": 1,
+       "hole": 3,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       48,
+       42
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 22,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       49,
+       42
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 23,
+      "move": {
+       "by": 0,
+       "hole": 4,
+       "laps": 2,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       49,
+       42
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 24,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       49,
+       43
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 25,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       49,
+       44
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 26,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       50,
+       44
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 27,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 1
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       50,
+       44
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 28,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       50,
+       45
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 29,
+      "move": {
+       "by": 1,
+       "hole": 1,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       50,
+       46
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 30,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       51,
+       46
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 31,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 76646111
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       52,
+       46
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 32,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": true,
+      "rng": 76646111
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 2,
+    "score": 52,
+    "stores": [
+     52,
+     46
+    ]
+   }
+  },
+  {
+   "name": "level 2: a hole of fifteen or more goes around",
+   "config": {
+    "shells": 7,
+    "turnMoves": 2,
+    "firstMoves": 1,
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiNodes": 20000,
+    "starMargins": [
+     16,
+     6
+    ]
+   },
+   "seed": 402,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "holes": [
+       [
+        8,
+        0,
+        8,
+        8,
+        8,
+        8,
+        0
+       ],
+       [
+        0,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+       ]
+      ],
+      "store": [
+       0,
+       10
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 1,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 2,
+       "end": "take",
+       "taken": 9
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        16,
+        3,
+        4,
+        6,
+        16,
+        3,
+        7
+       ],
+       [
+        7,
+        5,
+        1,
+        2,
+        1,
+        7,
+        2
+       ]
+      ],
+      "store": [
+       8,
+       10
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 2,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 13,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        8,
+        0,
+        11,
+        0,
+        8,
+        0
+       ],
+       [
+        0,
+        11,
+        7,
+        5,
+        1,
+        3,
+        7
+       ]
+      ],
+      "store": [
+       8,
+       28
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 3,
+      "move": {
+       "by": 1,
+       "hole": 4,
+       "laps": 11,
+       "end": "take",
+       "taken": 13
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        10,
+        2,
+        13,
+        2,
+        1,
+        1
+       ],
+       [
+        1,
+        1,
+        9,
+        7,
+        0,
+        1,
+        9
+       ]
+      ],
+      "store": [
+       10,
+       28
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 4,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 4,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        10,
+        2,
+        13,
+        2,
+        1,
+        1
+       ],
+       [
+        0,
+        1,
+        9,
+        7,
+        0,
+        1,
+        9
+       ]
+      ],
+      "store": [
+       10,
+       29
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 5,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        16,
+        0,
+        5,
+        2,
+        0,
+        7
+       ],
+       [
+        2,
+        0,
+        4,
+        0,
+        7,
+        3,
+        1
+       ]
+      ],
+      "store": [
+       10,
+       41
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 6,
+      "move": {
+       "by": 1,
+       "hole": 6,
+       "laps": 16,
+       "end": "take",
+       "taken": 6
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 1
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        2,
+        2,
+        7,
+        4,
+        2,
+        0
+       ],
+       [
+        0,
+        1,
+        7,
+        1,
+        10,
+        0,
+        1
+       ]
+      ],
+      "store": [
+       19,
+       41
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 7,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 7,
+       "end": "take",
+       "taken": 6
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        3,
+        3,
+        0,
+        0,
+        3,
+        1
+       ],
+       [
+        1,
+        2,
+        0,
+        2,
+        11,
+        1,
+        2
+       ]
+      ],
+      "store": [
+       19,
+       48
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 8,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 2,
+       "end": "take",
+       "taken": 6
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 1
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        0,
+        4,
+        1,
+        1,
+        0,
+        2
+       ],
+       [
+        0,
+        3,
+        1,
+        0,
+        12,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       23,
+       48
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 9,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 5,
+       "end": "take",
+       "taken": 3
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        1,
+        7,
+        4,
+        1,
+        3,
+        0
+       ],
+       [
+        3,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0
+       ]
+      ],
+      "store": [
+       23,
+       51
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 10,
+      "move": {
+       "by": 1,
+       "hole": 4,
+       "laps": 10,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        2,
+        0,
+        4,
+        1,
+        3,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        1,
+        3,
+        1
+       ]
+      ],
+      "store": [
+       29,
+       51
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 11,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 3,
+       "end": "take",
+       "taken": 5
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        2,
+        0,
+        4,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       29,
+       55
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 12,
+      "move": {
+       "by": 1,
+       "hole": 6,
+       "laps": 2,
+       "end": "take",
+       "taken": 4
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        3,
+        1,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       30,
+       55
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 13,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 4
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       32,
+       55
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 14,
+      "move": {
+       "by": 0,
+       "hole": 4,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       32,
+       56
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 15,
+      "move": {
+       "by": 1,
+       "hole": 4,
+       "laps": 2,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       32,
+       57
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 16,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+       ]
+      ],
+      "store": [
+       33,
+       57
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 17,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       33,
+       58
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 18,
+      "move": {
+       "by": 1,
+       "hole": 6,
+       "laps": 4,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       33,
+       59
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 19,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 1
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ]
+      ],
+      "store": [
+       34,
+       59
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 20,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+       ]
+      ],
+      "store": [
+       34,
+       59
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 21,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+       ]
+      ],
+      "store": [
+       35,
+       59
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 22,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+       ]
+      ],
+      "store": [
+       35,
+       59
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 23,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 108687595
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       35,
+       63
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 24,
+      "move": {
+       "by": 1,
+       "hole": 6,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": true,
+      "rng": 108687595
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 35,
+    "stores": [
+     35,
+     63
+    ]
+   }
+  },
+  {
+   "name": "level 3: a draw",
+   "config": {
+    "shells": 7,
+    "turnMoves": 2,
+    "firstMoves": 1,
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiNodes": 20000,
+    "starMargins": [
+     16,
+     6
+    ]
+   },
+   "seed": 517,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        8,
+        8,
+        8,
+        0,
+        0,
+        8,
+        8
+       ],
+       [
+        8,
+        8,
+        0,
+        8,
+        8,
+        8,
+        8
+       ]
+      ],
+      "store": [
+       0,
+       10
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 1,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 2,
+       "end": "take",
+       "taken": 9
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 1
+     },
+     "state": {
+      "holes": [
+       [
+        10,
+        1,
+        9,
+        1,
+        1,
+        9,
+        9
+       ],
+       [
+        9,
+        0,
+        1,
+        9,
+        9,
+        9,
+        9
+       ]
+      ],
+      "store": [
+       2,
+       10
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 2,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 2,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 6
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        5,
+        0,
+        5,
+        1,
+        13,
+        1
+       ],
+       [
+        12,
+        3,
+        4,
+        12,
+        12,
+        2,
+        0
+       ]
+      ],
+      "store": [
+       18,
+       10
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 3,
+      "move": {
+       "by": 0,
+       "hole": 6,
+       "laps": 7,
+       "end": "take",
+       "taken": 13
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        5,
+        1,
+        6,
+        0,
+        14,
+        0
+       ],
+       [
+        13,
+        4,
+        0,
+        12,
+        12,
+        2,
+        0
+       ]
+      ],
+      "store": [
+       18,
+       11
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 4,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 3,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        6,
+        2,
+        0,
+        0,
+        14,
+        0
+       ],
+       [
+        13,
+        4,
+        1,
+        13,
+        13,
+        0,
+        1
+       ]
+      ],
+      "store": [
+       19,
+       11
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 5,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 2,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        0,
+        3,
+        1,
+        1,
+        15,
+        1
+       ],
+       [
+        14,
+        5,
+        2,
+        0,
+        13,
+        0,
+        2
+       ]
+      ],
+      "store": [
+       19,
+       20
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 6,
+      "move": {
+       "by": 1,
+       "hole": 3,
+       "laps": 1,
+       "end": "take",
+       "taken": 8
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        1,
+        0,
+        1,
+        1,
+        15,
+        1
+       ],
+       [
+        14,
+        5,
+        2,
+        0,
+        13,
+        0,
+        2
+       ]
+      ],
+      "store": [
+       20,
+       20
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 7,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        1,
+        0,
+        0,
+        1,
+        15,
+        1
+       ],
+       [
+        14,
+        5,
+        2,
+        0,
+        0,
+        0,
+        2
+       ]
+      ],
+      "store": [
+       34,
+       20
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 8,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 1,
+       "end": "take",
+       "taken": 14
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        5,
+        0,
+        2,
+        0,
+        3,
+        0,
+        3
+       ],
+       [
+        1,
+        0,
+        4,
+        0,
+        2,
+        0,
+        4
+       ]
+      ],
+      "store": [
+       34,
+       40
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 9,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 6,
+       "end": "take",
+       "taken": 18
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        4
+       ],
+       [
+        2,
+        1,
+        0,
+        1,
+        3,
+        1,
+        0
+       ]
+      ],
+      "store": [
+       41,
+       40
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 10,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 4,
+       "end": "take",
+       "taken": 6
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        4
+       ],
+       [
+        3,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0
+       ]
+      ],
+      "store": [
+       41,
+       41
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 11,
+      "move": {
+       "by": 1,
+       "hole": 4,
+       "laps": 2,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        1
+       ]
+      ],
+      "store": [
+       41,
+       48
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 12,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 6,
+       "end": "take",
+       "taken": 6
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        1
+       ]
+      ],
+      "store": [
+       42,
+       48
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 13,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       44,
+       48
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 14,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       44,
+       48
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 15,
+      "move": {
+       "by": 1,
+       "hole": 1,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 1
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       44,
+       48
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 16,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+       ],
+       [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       44,
+       49
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 17,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 2,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 6
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       46,
+       49
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 18,
+      "move": {
+       "by": 0,
+       "hole": 6,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       46,
+       49
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 19,
+      "move": {
+       "by": 1,
+       "hole": 4,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       47,
+       49
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 20,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 139781765
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 4
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       49,
+       49
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 21,
+      "move": {
+       "by": 0,
+       "hole": 4,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": true,
+      "rng": 139781765
+     }
+    }
+   ],
+   "result": {
+    "winner": "draw",
+    "stars": 0,
+    "score": 49,
+    "stores": [
+     49,
+     49
+    ]
+   }
+  },
+  {
+   "name": "level 4: without the limit of moves",
+   "config": {
+    "shells": 7,
+    "turnMoves": 99,
+    "firstMoves": 99,
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiNodes": 20000,
+    "starMargins": [
+     16,
+     6
+    ]
+   },
+   "seed": 601,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "hole": 6
+     },
+     "state": {
+      "holes": [
+       [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        0
+       ],
+       [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+       ]
+      ],
+      "store": [
+       1,
+       0
+      ],
+      "turn": 0,
+      "left": 98,
+      "plies": 1,
+      "move": {
+       "by": 0,
+       "hole": 6,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        4,
+        0,
+        3,
+        1,
+        0,
+        2,
+        6
+       ],
+       [
+        13,
+        13,
+        4,
+        13,
+        13,
+        5,
+        13
+       ]
+      ],
+      "store": [
+       8,
+       0
+      ],
+      "turn": 0,
+      "left": 97,
+      "plies": 2,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 12,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        0,
+        5,
+        3,
+        2,
+        0,
+        8
+       ],
+       [
+        15,
+        15,
+        6,
+        15,
+        1,
+        0,
+        15
+       ]
+      ],
+      "store": [
+       11,
+       0
+      ],
+      "turn": 0,
+      "left": 96,
+      "plies": 3,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 5,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        6,
+        1,
+        0,
+        12,
+        1,
+        18
+       ],
+       [
+        1,
+        4,
+        3,
+        8,
+        11,
+        5,
+        4
+       ]
+      ],
+      "store": [
+       22,
+       0
+      ],
+      "turn": 0,
+      "left": 95,
+      "plies": 4,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 20,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 6
+     },
+     "state": {
+      "holes": [
+       [
+        6,
+        0,
+        1,
+        0,
+        16,
+        5,
+        0
+       ],
+       [
+        4,
+        1,
+        6,
+        11,
+        14,
+        8,
+        0
+       ]
+      ],
+      "store": [
+       26,
+       0
+      ],
+      "turn": 0,
+      "left": 94,
+      "plies": 5,
+      "move": {
+       "by": 0,
+       "hole": 6,
+       "laps": 9,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 4
+     },
+     "state": {
+      "holes": [
+       [
+        8,
+        0,
+        3,
+        0,
+        1,
+        6,
+        1
+       ],
+       [
+        5,
+        2,
+        7,
+        12,
+        15,
+        9,
+        1
+       ]
+      ],
+      "store": [
+       28,
+       0
+      ],
+      "turn": 0,
+      "left": 93,
+      "plies": 6,
+      "move": {
+       "by": 0,
+       "hole": 4,
+       "laps": 3,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 6
+     },
+     "state": {
+      "holes": [
+       [
+        12,
+        4,
+        7,
+        4,
+        5,
+        3,
+        3
+       ],
+       [
+        8,
+        5,
+        0,
+        1,
+        0,
+        12,
+        2
+       ]
+      ],
+      "store": [
+       32,
+       0
+      ],
+      "turn": 0,
+      "left": 92,
+      "plies": 7,
+      "move": {
+       "by": 0,
+       "hole": 6,
+       "laps": 7,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        13,
+        5,
+        8,
+        0,
+        5,
+        3,
+        3
+       ],
+       [
+        8,
+        5,
+        0,
+        1,
+        0,
+        12,
+        2
+       ]
+      ],
+      "store": [
+       33,
+       0
+      ],
+      "turn": 0,
+      "left": 91,
+      "plies": 8,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        3,
+        4,
+        5,
+        0,
+        8,
+        0
+       ],
+       [
+        0,
+        4,
+        0,
+        7,
+        1,
+        2,
+        8
+       ]
+      ],
+      "store": [
+       54,
+       0
+      ],
+      "turn": 1,
+      "left": 99,
+      "plies": 9,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 12,
+       "end": "take",
+       "taken": 15
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        4,
+        0,
+        0,
+        1,
+        9,
+        1
+       ],
+       [
+        1,
+        5,
+        1,
+        0,
+        0,
+        3,
+        9
+       ]
+      ],
+      "store": [
+       54,
+       7
+      ],
+      "turn": 0,
+      "left": 99,
+      "plies": 10,
+      "move": {
+       "by": 1,
+       "hole": 4,
+       "laps": 3,
+       "end": "take",
+       "taken": 6
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 1
+     },
+     "state": {
+      "holes": [
+       [
+        4,
+        0,
+        0,
+        1,
+        2,
+        10,
+        2
+       ],
+       [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0,
+        10
+       ]
+      ],
+      "store": [
+       57,
+       7
+      ],
+      "turn": 1,
+      "left": 99,
+      "plies": 11,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 3,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        5,
+        1,
+        1,
+        2,
+        3,
+        0,
+        3
+       ],
+       [
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        11
+       ]
+      ],
+      "store": [
+       57,
+       9
+      ],
+      "turn": 1,
+      "left": 98,
+      "plies": 12,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 4,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        5,
+        1,
+        1,
+        2,
+        3,
+        0,
+        3
+       ],
+       [
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        11
+       ]
+      ],
+      "store": [
+       57,
+       10
+      ],
+      "turn": 1,
+      "left": 97,
+      "plies": 13,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        2,
+        2,
+        0,
+        4,
+        1,
+        4
+       ],
+       [
+        2,
+        0,
+        3,
+        4,
+        3,
+        3,
+        1
+       ]
+      ],
+      "store": [
+       57,
+       12
+      ],
+      "turn": 1,
+      "left": 96,
+      "plies": 14,
+      "move": {
+       "by": 1,
+       "hole": 6,
+       "laps": 4,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        2,
+        2,
+        0,
+        4,
+        1,
+        4
+       ],
+       [
+        3,
+        1,
+        0,
+        4,
+        3,
+        3,
+        1
+       ]
+      ],
+      "store": [
+       57,
+       13
+      ],
+      "turn": 1,
+      "left": 95,
+      "plies": 15,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        2,
+        2,
+        0,
+        4,
+        1,
+        4
+       ],
+       [
+        4,
+        2,
+        1,
+        0,
+        3,
+        3,
+        1
+       ]
+      ],
+      "store": [
+       57,
+       14
+      ],
+      "turn": 1,
+      "left": 94,
+      "plies": 16,
+      "move": {
+       "by": 1,
+       "hole": 3,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        2,
+        2,
+        0,
+        4,
+        1,
+        4
+       ],
+       [
+        5,
+        0,
+        1,
+        0,
+        3,
+        3,
+        1
+       ]
+      ],
+      "store": [
+       57,
+       15
+      ],
+      "turn": 1,
+      "left": 93,
+      "plies": 17,
+      "move": {
+       "by": 1,
+       "hole": 1,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        3,
+        0,
+        1,
+        5,
+        2,
+        5
+       ],
+       [
+        1,
+        2,
+        1,
+        2,
+        0,
+        1,
+        0
+       ]
+      ],
+      "store": [
+       57,
+       17
+      ],
+      "turn": 1,
+      "left": 92,
+      "plies": 18,
+      "move": {
+       "by": 1,
+       "hole": 5,
+       "laps": 6,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        3,
+        0,
+        1,
+        5,
+        2,
+        5
+       ],
+       [
+        0,
+        2,
+        1,
+        2,
+        0,
+        1,
+        0
+       ]
+      ],
+      "store": [
+       57,
+       18
+      ],
+      "turn": 1,
+      "left": 91,
+      "plies": 19,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        4,
+        1,
+        2,
+        6,
+        3,
+        1
+       ],
+       [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+       ]
+      ],
+      "store": [
+       57,
+       20
+      ],
+      "turn": 0,
+      "left": 99,
+      "plies": 20,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 7,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        5,
+        2,
+        3,
+        0,
+        3,
+        1
+       ],
+       [
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      ],
+      "store": [
+       58,
+       20
+      ],
+      "turn": 1,
+      "left": 99,
+      "plies": 21,
+      "move": {
+       "by": 0,
+       "hole": 4,
+       "laps": 4,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        5,
+        2,
+        3,
+        0,
+        3,
+        1
+       ],
+       [
+        0,
+        2,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      ],
+      "store": [
+       58,
+       21
+      ],
+      "turn": 1,
+      "left": 98,
+      "plies": 22,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        5,
+        2,
+        3,
+        0,
+        3,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      ],
+      "store": [
+       58,
+       22
+      ],
+      "turn": 1,
+      "left": 97,
+      "plies": 23,
+      "move": {
+       "by": 1,
+       "hole": 1,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        5,
+        0,
+        3,
+        0,
+        3,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       58,
+       25
+      ],
+      "turn": 0,
+      "left": 99,
+      "plies": 24,
+      "move": {
+       "by": 1,
+       "hole": 5,
+       "laps": 1,
+       "end": "take",
+       "taken": 3
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        5,
+        0,
+        3,
+        0,
+        3,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       59,
+       25
+      ],
+      "turn": 0,
+      "left": 98,
+      "plies": 25,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        6,
+        1,
+        0,
+        0,
+        3,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       59,
+       25
+      ],
+      "turn": 1,
+      "left": 99,
+      "plies": 26,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        6,
+        1,
+        0,
+        0,
+        3,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       59,
+       26
+      ],
+      "turn": 1,
+      "left": 98,
+      "plies": 27,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        6,
+        1,
+        0,
+        0,
+        3,
+        1
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       59,
+       26
+      ],
+      "turn": 0,
+      "left": 99,
+      "plies": 28,
+      "move": {
+       "by": 1,
+       "hole": 3,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        6,
+        1,
+        0,
+        0,
+        3,
+        1
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       60,
+       26
+      ],
+      "turn": 0,
+      "left": 98,
+      "plies": 29,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        7,
+        0,
+        1,
+        1,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       60,
+       26
+      ],
+      "turn": 1,
+      "left": 99,
+      "plies": 30,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 2,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        7,
+        0,
+        1,
+        1,
+        0,
+        1
+       ],
+       [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       60,
+       26
+      ],
+      "turn": 0,
+      "left": 99,
+      "plies": 31,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        7,
+        0,
+        1,
+        1,
+        0,
+        1
+       ],
+       [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       61,
+       26
+      ],
+      "turn": 0,
+      "left": 98,
+      "plies": 32,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 154103292
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 6
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       72,
+       26
+      ],
+      "turn": 1,
+      "left": 99,
+      "plies": 33,
+      "move": {
+       "by": 0,
+       "hole": 6,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": true,
+      "rng": 154103292
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 72,
+    "stores": [
+     72,
+     26
+    ]
+   }
+  },
+  {
+   "name": "level 5: the node budget cuts the search",
+   "config": {
+    "shells": 7,
+    "turnMoves": 2,
+    "firstMoves": 1,
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiNodes": 60,
+    "starMargins": [
+     16,
+     6
+    ]
+   },
+   "seed": 701,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "hole": 4
+     },
+     "state": {
+      "holes": [
+       [
+        8,
+        8,
+        8,
+        8,
+        0,
+        8,
+        8
+       ],
+       [
+        8,
+        8,
+        0,
+        8,
+        8,
+        0,
+        8
+       ]
+      ],
+      "store": [
+       10,
+       0
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 1,
+      "move": {
+       "by": 0,
+       "hole": 4,
+       "laps": 2,
+       "end": "take",
+       "taken": 9
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        5,
+        0,
+        14,
+        14,
+        1,
+        2,
+        4
+       ],
+       [
+        2,
+        14,
+        6,
+        4,
+        14,
+        0,
+        1
+       ]
+      ],
+      "store": [
+       10,
+       7
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 2,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 11,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        5,
+        0,
+        6,
+        1,
+        10,
+        11,
+        1
+       ],
+       [
+        3,
+        1,
+        8,
+        13,
+        1,
+        9,
+        2
+       ]
+      ],
+      "store": [
+       10,
+       17
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 3,
+      "move": {
+       "by": 1,
+       "hole": 1,
+       "laps": 14,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        1,
+        4,
+        5,
+        14,
+        2,
+        5
+       ],
+       [
+        1,
+        2,
+        3,
+        17,
+        3,
+        0,
+        6
+       ]
+      ],
+      "store": [
+       15,
+       17
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 4,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 9,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        4,
+        5,
+        0,
+        6,
+        0,
+        7
+       ],
+       [
+        11,
+        0,
+        0,
+        3,
+        2,
+        10,
+        1
+       ]
+      ],
+      "store": [
+       31,
+       17
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 5,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 20,
+       "end": "take",
+       "taken": 6
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        4,
+        5,
+        0,
+        0,
+        0,
+        7
+       ],
+       [
+        11,
+        0,
+        0,
+        4,
+        0,
+        10,
+        1
+       ]
+      ],
+      "store": [
+       31,
+       24
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 6,
+      "move": {
+       "by": 1,
+       "hole": 4,
+       "laps": 1,
+       "end": "take",
+       "taken": 7
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        4,
+        5,
+        0,
+        0,
+        0,
+        7
+       ],
+       [
+        11,
+        0,
+        0,
+        4,
+        0,
+        10,
+        1
+       ]
+      ],
+      "store": [
+       32,
+       24
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 7,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 6
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        5,
+        6,
+        1,
+        1,
+        1,
+        0
+       ],
+       [
+        11,
+        0,
+        0,
+        4,
+        0,
+        10,
+        1
+       ]
+      ],
+      "store": [
+       33,
+       24
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 8,
+      "move": {
+       "by": 0,
+       "hole": 6,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        3,
+        1,
+        8,
+        1,
+        0,
+        3,
+        2
+       ],
+       [
+        0,
+        2,
+        0,
+        7,
+        3,
+        2,
+        3
+       ]
+      ],
+      "store": [
+       33,
+       30
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 9,
+      "move": {
+       "by": 1,
+       "hole": 5,
+       "laps": 5,
+       "end": "take",
+       "taken": 4
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 1
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        8,
+        1,
+        0,
+        3,
+        2
+       ],
+       [
+        1,
+        3,
+        1,
+        8,
+        0,
+        3,
+        4
+       ]
+      ],
+      "store": [
+       34,
+       30
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 10,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 3,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        8,
+        1,
+        0,
+        3,
+        2
+       ],
+       [
+        0,
+        3,
+        1,
+        8,
+        0,
+        3,
+        4
+       ]
+      ],
+      "store": [
+       34,
+       31
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 11,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        8,
+        1,
+        0,
+        3,
+        0
+       ],
+       [
+        0,
+        4,
+        0,
+        9,
+        1,
+        0,
+        4
+       ]
+      ],
+      "store": [
+       34,
+       34
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 12,
+      "move": {
+       "by": 1,
+       "hole": 5,
+       "laps": 2,
+       "end": "take",
+       "taken": 3
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        2,
+        1,
+        0,
+        3,
+        0,
+        2
+       ],
+       [
+        0,
+        1,
+        2,
+        0,
+        3,
+        2,
+        0
+       ]
+      ],
+      "store": [
+       48,
+       34
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 13,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 8,
+       "end": "take",
+       "taken": 12
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        2,
+        1,
+        0,
+        3,
+        0,
+        2
+       ],
+       [
+        1,
+        0,
+        3,
+        1,
+        0,
+        2,
+        0
+       ]
+      ],
+      "store": [
+       48,
+       35
+      ],
+      "turn": 1,
+      "left": 1,
+      "plies": 14,
+      "move": {
+       "by": 1,
+       "hole": 4,
+       "laps": 2,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        2,
+        1,
+        1,
+        4,
+        1,
+        0
+       ],
+       [
+        2,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+       ]
+      ],
+      "store": [
+       48,
+       36
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 15,
+      "move": {
+       "by": 1,
+       "hole": 3,
+       "laps": 3,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 1
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        1,
+        1,
+        4,
+        1,
+        0
+       ],
+       [
+        2,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+       ]
+      ],
+      "store": [
+       49,
+       36
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 16,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        0,
+        1,
+        4,
+        1,
+        0
+       ],
+       [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       52,
+       36
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 17,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 1,
+       "end": "take",
+       "taken": 3
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        1,
+        1,
+        0,
+        5,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       52,
+       37
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 18,
+      "move": {
+       "by": 1,
+       "hole": 1,
+       "laps": 4,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        1,
+        1,
+        0,
+        5,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       53,
+       37
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 19,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 178516054
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 1
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "store": [
+       61,
+       37
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 20,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": true,
+      "rng": 178516054
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 61,
+    "stores": [
+     61,
+     37
+    ]
+   }
+  },
+  {
+   "name": "level 3: timeout",
+   "config": {
+    "shells": 7,
+    "turnMoves": 2,
+    "firstMoves": 1,
+    "aiDepth": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "aiErrorPct": [
+     40,
+     25,
+     12,
+     5,
+     0
+    ],
+    "aiNodes": 20000,
+    "starMargins": [
+     16,
+     6
+    ]
+   },
+   "seed": 801,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        8,
+        0,
+        8,
+        8,
+        8,
+        8,
+        0
+       ],
+       [
+        0,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+       ]
+      ],
+      "store": [
+       0,
+       10
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 1,
+      "move": {
+       "by": 1,
+       "hole": 0,
+       "laps": 2,
+       "end": "take",
+       "taken": 9
+      },
+      "over": false,
+      "rng": 216023411
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 2
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        4,
+        3,
+        11,
+        11,
+        1,
+        3
+       ],
+       [
+        3,
+        11,
+        2,
+        0,
+        11,
+        11,
+        11
+       ]
+      ],
+      "store": [
+       4,
+       10
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 2,
+      "move": {
+       "by": 0,
+       "hole": 2,
+       "laps": 5,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 216023411
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        4,
+        6,
+        5,
+        0,
+        2,
+        0,
+        5
+       ],
+       [
+        1,
+        13,
+        4,
+        0,
+        13,
+        13,
+        13
+       ]
+      ],
+      "store": [
+       9,
+       10
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 3,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 5,
+       "end": "take",
+       "taken": 3
+      },
+      "over": false,
+      "rng": 216023411
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        7,
+        6,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        2,
+        14,
+        0,
+        1,
+        14,
+        14,
+        14
+       ]
+      ],
+      "store": [
+       9,
+       15
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 4,
+      "move": {
+       "by": 1,
+       "hole": 2,
+       "laps": 3,
+       "end": "take",
+       "taken": 4
+      },
+      "over": false,
+      "rng": 216023411
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 5
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        7,
+        6,
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        2,
+        14,
+        0,
+        1,
+        14,
+        14,
+        14
+       ]
+      ],
+      "store": [
+       9,
+       15
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 5,
+      "move": {
+       "by": 0,
+       "hole": 5,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 216023411
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        7,
+        6,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        14,
+        0,
+        0,
+        14,
+        14,
+        14
+       ]
+      ],
+      "store": [
+       9,
+       17
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 6,
+      "move": {
+       "by": 1,
+       "hole": 3,
+       "laps": 1,
+       "end": "take",
+       "taken": 2
+      },
+      "over": false,
+      "rng": 216023411
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        14,
+        0,
+        1,
+        15,
+        15,
+        15
+       ]
+      ],
+      "store": [
+       10,
+       17
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 7,
+      "move": {
+       "by": 0,
+       "hole": 3,
+       "laps": 2,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 216023411
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        2,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       [
+        3,
+        15,
+        1,
+        2,
+        16,
+        0,
+        16
+       ]
+      ],
+      "store": [
+       10,
+       28
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 8,
+      "move": {
+       "by": 1,
+       "hole": 5,
+       "laps": 1,
+       "end": "take",
+       "taken": 10
+      },
+      "over": false,
+      "rng": 216023411
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        5,
+        6,
+        6,
+        6,
+        1,
+        0
+       ],
+       [
+        8,
+        0,
+        6,
+        7,
+        0,
+        5,
+        0
+       ]
+      ],
+      "store": [
+       20,
+       28
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 9,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 9,
+       "end": "take",
+       "taken": 5
+      },
+      "over": false,
+      "rng": 216023411
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        6,
+        0,
+        7,
+        0,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        7,
+        0,
+        0,
+        6,
+        1
+       ]
+      ],
+      "store": [
+       20,
+       37
+      ],
+      "turn": 0,
+      "left": 2,
+      "plies": 10,
+      "move": {
+       "by": 1,
+       "hole": 3,
+       "laps": 2,
+       "end": "take",
+       "taken": 8
+      },
+      "over": false,
+      "rng": 216023411
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 0
+     },
+     "state": {
+      "holes": [
+       [
+        0,
+        6,
+        0,
+        7,
+        0,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        7,
+        0,
+        0,
+        6,
+        1
+       ]
+      ],
+      "store": [
+       21,
+       37
+      ],
+      "turn": 0,
+      "left": 1,
+      "plies": 11,
+      "move": {
+       "by": 0,
+       "hole": 0,
+       "laps": 1,
+       "end": "store",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 216023411
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "hole": 1
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        0,
+        7,
+        0,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        7,
+        1,
+        1,
+        7,
+        2
+       ]
+      ],
+      "store": [
+       22,
+       37
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 12,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": false,
+      "rng": 216023411
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "holes": [
+       [
+        1,
+        0,
+        0,
+        7,
+        0,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        7,
+        1,
+        1,
+        7,
+        2
+       ]
+      ],
+      "store": [
+       22,
+       37
+      ],
+      "turn": 1,
+      "left": 2,
+      "plies": 12,
+      "move": {
+       "by": 0,
+       "hole": 1,
+       "laps": 1,
+       "end": "empty",
+       "taken": 0
+      },
+      "over": true,
+      "rng": 216023411
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 22,
+    "stores": [
+     22,
+     37
+    ]
+   }
+  }
+ ]
+}

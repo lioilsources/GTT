@@ -631,7 +631,7 @@ Centro Storico (Pantheon, Piazza Navona, Campo de' Fiori, Trevi, Piazza di Spagn
 Popolo), Fóra a Koloseum, Palatino a Circo Massimo, Aventino, Testaccio po Piramide, Caracalla,
 Trastevere a Gianicolo, Borgo a Prati po Castel Sant'Angelo, Monti, Esquilino a Termini a jižní
 část Villa Borghese, ~25 km² (`plans/M17_RIM.md` X1): 11 664 uzlů, 14 049 hran (5 153
-ponechaných), 9 405 hmot budov, 423 chunků, 48 spotů, 411 hran tramvají a 20 zastávek, 21 242
+ponechaných), 9 405 hmot budov, 423 chunků, 49 spotů, 411 hran tramvají a 20 zastávek, 21 244
 stromů (OSM 4 817, zbytek Poissonův výsev), 1 trasa lodí, balíček 4,0 MB (archiv 3,1 MB, chunky
 3,0 MB, LOD 33 dlaždic 378 kB), daleko pod cílem 12 MB. Fetch ~21 min (pět měst souběžně),
 build bez fetch ~35 s.
@@ -668,7 +668,7 @@ build bez fetch ~35 s.
 Náměstí Azadí a pás podél Azadi Street k univerzitě, park Laleh s muzei, Valiasr a Keshavarz,
 Ferdowsi a Lalehzar, historické jádro (Toopkhaneh, palác Golestán, Velký bazar, Baharestan) a pás
 podél Valiasr na sever do Abbas Abadu k mostu Tabiat (`plans/M18_TEHERAN.md` X1, ~44 km²):
-17 508 uzlů, 20 465 hran (7 055 ponechaných), 27 310 hmot budov, 762 chunků, 48 spotů, žádné
+17 508 uzlů, 20 465 hran (7 055 ponechaných), 27 311 hmot budov, 762 chunků, 49 spotů, žádné
 tramvaje ani trajekty, 13 673 stromů (OSM 1 286, zbytek Poissonův výsev v parcích), balíček
 4,0 MB (adresář 6,2 MB, chunky 4,9 MB), daleko pod cílem 12 MB. Fetch Overture 18 min (pomalé
 vrstvy water, land_cover a division_area při souběžných buildech), build bez fetch ~40 s.
@@ -781,7 +781,7 @@ Doložené staré jméno se nepoužije:
 
 Centrální Jakarta od Monasu a Merdeka Square na sever ke Kota Tua, Sunda Kelapě a Glodoku, na jih
 po Thamrinu a Sudirmanu k Bundaran HI a Senayanu (`plans/M19_JAKARTA.md` X1): 16 669 uzlů, 21 356 hran,
-72 505 hmot budov (hustá nízká zástavba kampungů), 681 chunků, 49 spotů, 8 662 stromů, bez tramvají
+72 506 hmot budov (hustá nízká zástavba kampungů), 681 chunků, 50 spotů, 8 662 stromů, bez tramvají
 a trajektů, balíček 6,4 MB (lod 573 kB). Jízda vlevo. Build s fetch ~22 min.
 
 - **Řeky:** odhad z břehů dal Ciliwung, Krukut a Cideng 4 m nad mořem, stejně vysoko jako mostovky
