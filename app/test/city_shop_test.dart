@@ -115,12 +115,21 @@ void main() {
   });
   tearDown(() => tmp.delete(recursive: true));
 
-  Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 30));
+  CityShop? last;
+  // The store's events are delivered, and what they bought is written to the disk.
+  Future<void> settle() async {
+    await Future<void>.delayed(Duration.zero);
+    await last?.finishing;
+  }
+
   String list({bool sell = true}) => jsonEncode({'sell': sell, 'productPrefix': _prefix});
   Future<CityShop> open({bool sell = true}) async {
-    final shop = CityShop(lib, dir: () async => tmp, store: () => store);
+    final shop = last = CityShop(lib, dir: () async => tmp, store: () => store);
     await shop.load(list(sell: sell));
-    await settle();
+    // The first answer of the store.
+    for (var i = 0; i < 10; i++) {
+      await settle();
+    }
     return shop;
   }
 

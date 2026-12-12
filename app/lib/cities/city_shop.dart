@@ -235,6 +235,8 @@ class CityShop extends ChangeNotifier {
 
   /// Batches of the store are finished one after another.
   Future<void> _finishing = Future.value();
+  @visibleForTesting
+  Future<void> get finishing => _finishing;
 
   /// Written before the store hears about it: an unconfirmed purchase comes again at the next start.
   Future<void> _finish(List<PurchaseDetails> paid) async {
