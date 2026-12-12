@@ -67,7 +67,7 @@ View3 scene3dPose(MetropoleGame game, ui.Size size, {required bool cockpit}) {
       shift: cockpitShift(c) - 2 * rig.lookShift,
     );
   }
-  final c = t.camera.chase;
+  final c = chaseView(t.camera.chase, size.width, size.height);
   final p = chasePose(
     car.x + rig.shakeX,
     car.y + rig.shakeY,
