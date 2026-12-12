@@ -50,6 +50,8 @@ import { XiangqiRules } from '../minigames/xiangqi/rules';
 import { DominoRules } from '../minigames/domino/rules';
 import { SkatRules } from '../minigames/skat/rules';
 import { TrucoRules } from '../minigames/truco/rules';
+import { PetanqueRules } from '../minigames/petanque/rules';
+import { SnookerRules } from '../minigames/snooker/rules';
 import { RouteRules } from '../drive/gps';
 import { drawStyle, ramSeed } from '../drive/ramState';
 import { FeedRules } from '../phone/feed';
@@ -153,6 +155,8 @@ export const rulesModules: Record<string, () => AnyRules> = {
   domino: () => new DominoRules() as unknown as AnyRules,
   skat: () => new SkatRules() as unknown as AnyRules,
   truco: () => new TrucoRules() as unknown as AnyRules,
+  petanque: () => new PetanqueRules() as unknown as AnyRules,
+  snooker: () => new SnookerRules() as unknown as AnyRules,
   passport: () => new PassportRules() as unknown as AnyRules,
   dialogue: () => new DialogueRules() as unknown as AnyRules,
   cars: () => new CarsRules() as unknown as AnyRules,

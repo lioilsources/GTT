@@ -903,6 +903,77 @@ body {
   100% { opacity: 0; }
 }
 
+/* Long tables (snooker, pétanque): info, canvas and controls in a column; on a low landscape screen
+   the canvas takes the full height (the game draws lying down) and the controls stand beside it. */
+.mgc-side {
+  display: grid;
+  grid-template: "info" auto "canvas" 1fr "ctl" auto / 1fr;
+}
+.mgc-side > .mgc-info { grid-area: info; }
+.mgc-side > .mgc-info.strong { color: var(--color-ui-text); font-weight: 700; }
+.mgc-side > .mgc-wrap { grid-area: canvas; }
+.mgc-side > :last-child { grid-area: ctl; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .mgc-side {
+    grid-template: "canvas info" 1fr "canvas ctl" auto / 1fr 190px;
+    padding-top: 0;
+  }
+  .mgc-side > .petanque-kinds { flex-direction: column; }
+  .mgc-side > .snooker-bar { height: 96px; }
+}
+
+/* Snooker (specs/minigames/snooker.md): the power bar is pulled to the right to shoot. */
+.snooker-bar {
+  position: relative;
+  height: 48px;
+  border-radius: var(--radius-button);
+  background: var(--color-ui-control-half);
+  overflow: hidden;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.snooker-bar.off {
+  opacity: 0.35;
+}
+.snooker-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--color-brand-accent);
+}
+.snooker-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--color-ui-text);
+  text-shadow: 0 1px 2px var(--color-ui-label-shadow);
+  pointer-events: none;
+}
+
+/* Pétanque (specs/minigames/petanque.md): roll or shoot. */
+.petanque-kinds {
+  display: flex;
+  gap: var(--space-sm);
+}
+.petanque-kind {
+  flex: 1;
+  min-height: 48px;
+  border: 1px solid var(--color-ui-text-faint);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--color-ui-text);
+  font: inherit;
+  font-weight: 700;
+}
+.petanque-kind.on {
+  border-color: var(--color-brand-accent);
+  background: var(--color-brand-accent);
+  color: var(--color-ui-background);
+}
+
 /* Cars (specs/cars.md): car name above the speed, context button, garage sheet. */
 #car-name {
   position: absolute;

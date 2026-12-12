@@ -39,6 +39,49 @@ export function begin(canvas: HTMLCanvasElement): CanvasRenderingContext2D | nul
 export const sx = (v: View, x: number): number => v.ox + (x - v.x0) * v.k;
 export const sy = (v: View, y: number): number => v.oy + (v.y1 - y) * v.k;
 
+/**
+ * A long world (snooker table, pétanque lane) fitted into the canvas: upright in a tall canvas, lying
+ * on its side in a wide one (world up = screen right, world right = screen down), so it keeps its size
+ * in landscape.
+ */
+export interface LongView {
+  k: number;
+  wide: boolean;
+  /** World point → CSS px. */
+  p(x: number, y: number): { x: number; y: number };
+  /** Screen vector (CSS px, y down) → world vector (y up). */
+  d(dx: number, dy: number): { x: number; y: number };
+  /** Pointer position → world coordinates (not rounded). */
+  at(e: { clientX: number; clientY: number }): { x: number; y: number };
+  /** Screen rectangle of the world rectangle. */
+  box(x0: number, y0: number, x1: number, y1: number): { x: number; y: number; w: number; h: number };
+}
+
+export function longView(canvas: HTMLCanvasElement, x0: number, y0: number, x1: number, y1: number, pad = 0): LongView {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const wide = w > h;
+  const W = x1 - x0, H = y1 - y0;
+  const k = Math.max(1e-9, Math.min((w - 2 * pad) / (wide ? H : W), (h - 2 * pad) / (wide ? W : H)));
+  const ox = (w - (wide ? H : W) * k) / 2, oy = (h - (wide ? W : H) * k) / 2;
+  const p = (x: number, y: number): { x: number; y: number } =>
+    wide ? { x: ox + (y - y0) * k, y: oy + (x - x0) * k } : { x: ox + (x - x0) * k, y: oy + (y1 - y) * k };
+  return {
+    k,
+    wide,
+    p,
+    d: (dx, dy) => (wide ? { x: dy / k, y: dx / k } : { x: dx / k, y: -dy / k }),
+    at(e) {
+      const r = canvas.getBoundingClientRect();
+      const px = e.clientX - r.left - ox, py = e.clientY - r.top - oy;
+      return wide ? { x: x0 + py / k, y: y0 + px / k } : { x: x0 + px / k, y: y1 - py / k };
+    },
+    box(ax, ay, bx, by) {
+      const a = p(ax, ay), b = p(bx, by);
+      return { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(a.x - b.x), h: Math.abs(a.y - b.y) };
+    },
+  };
+}
+
 /** Pointer position → world coordinates (not rounded). */
 export function toWorld(canvas: HTMLCanvasElement, v: View, e: { clientX: number; clientY: number }): { x: number; y: number } {
   const r = canvas.getBoundingClientRect();
