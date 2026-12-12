@@ -80,7 +80,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 2 klienti | #626 #627 #628 #629 | čeká na Ol1na (parita done ve W i F) |
 | 3 styl J | – | čeká (paleta připravená) |
 | 4 grafika | – | čeká |
-| 5 auta | – | čeká |
+| 5 auta | #682, #692, #693 | čeká na Ol1na (Canette 4 a Moineau 50; parita F-196 done) |
 | 6 minihry | #670, #676, #677 | pétanque v obou klientech (F-193), čeká na zahrání |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |

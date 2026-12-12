@@ -83,7 +83,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 2 klienti | #626 #627 #628 #629 | čeká na Ol1na (parita done ve W i F) |
 | 3 styl L | – | – |
 | 4 grafika | – | – |
-| 5 auta | – | – |
+| 5 auta | #682, #690, #691, #692, #693 | čeká na Ol1na (Panke 82 Taxi, Fips 26 a Müggel Doppel 80; parita F-198 done) |
 | 6 minihry | #668, #671, #672 | skat v obou klientech (F-191), čeká na zahrání |
 | 7 skity | – | – |
 | 8 rádio | – | – |
