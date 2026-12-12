@@ -50,6 +50,7 @@ class GameAssets {
     required this.cars,
     required this.textures,
     this.risograph,
+    this.shapes,
     SurfaceMaps? surface,
   }) : surface = surface ?? SurfaceMaps.none(),
        tuningBaseline = tuning.flatten(),
@@ -66,6 +67,9 @@ class GameAssets {
 
   /// Risograph shader (specs/style.md), null where shader filters are unsupported (no Impeller).
   final ui.FragmentProgram? risograph;
+
+  /// 3D car shapes (specs/cars3d.md), null when the app bundles none: plain boxes then.
+  final CarShapes? shapes;
 
   /// Surface detail maps of the city (specs/style.md v3), none where the app bundles none.
   final SurfaceMaps surface;
@@ -88,6 +92,7 @@ class GameAssets {
       Future.wait([for (final c in CarId.values) rootBundle.loadString('${shared}content/cars/${c.id}.json')]),
       FacadeTextures.create(),
       _loadRisograph(),
+      _loadShapes(),
     ]);
     final cars = {
       for (final j in results[2] as List<String>)
@@ -104,6 +109,7 @@ class GameAssets {
       cars: cars,
       textures: results[3] as FacadeTextures,
       risograph: results[4] as ui.FragmentProgram?,
+      shapes: results[5] as CarShapes?,
     );
   }
 
@@ -124,6 +130,15 @@ class GameAssets {
       }
     }
     return maps;
+  }
+
+  static Future<CarShapes?> _loadShapes() async {
+    try {
+      return CarShapes.parse(await rootBundle.loadString('${shared}content/car_meshes.json', cache: false));
+    } catch (e) {
+      debugPrint('no 3D car shapes: $e');
+      return null;
+    }
   }
 
   static Future<ui.FragmentProgram?> _loadRisograph() async {
