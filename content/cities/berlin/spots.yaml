@@ -21,6 +21,8 @@ spots:
   - {id: kreuzberg_hearts, kind: bar, name: Eckkneipe Moritz, lat: 52.50330, lon: 13.41000, minigame: srdce}
   - {id: mitte_connect, kind: cafe, name: Café Linden, lat: 52.51680, lon: 13.38900, minigame: ctyri}
   - {id: alex_hockey, kind: cafe, name: Spielhalle Alex, lat: 52.52350, lon: 13.41500, minigame: hokej}
+  # Berlin's own games (plans/M16_BERLIN.md bod 6)
+  - {id: zionskirch_skat, kind: bar, name: Eckkneipe Zum Buben, lat: 52.53470, lon: 13.40450, minigame: skat}
   # Player garage (specs/cars.md)
   - {id: jannowitz_garage, kind: garage, name: Parkhaus Jannowitzbrücke, lat: 52.51400, lon: 13.41900}
   # Ringing phone booths (specs/booths.md)

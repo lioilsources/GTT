@@ -84,7 +84,7 @@ a podniky, žádné značky), DUALSTACK (sdílená vrstva, pak W a F, matice par
 | 3 styl L | – | – |
 | 4 grafika | – | – |
 | 5 auta | – | – |
-| 6 minihry | – | – |
+| 6 minihry | #668, #671, #672 | skat v obou klientech (F-191), čeká na zahrání |
 | 7 skity | – | – |
 | 8 rádio | – | – |
 | 9 Spolu | – | – |

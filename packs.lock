@@ -1,22 +1,22 @@
 # Written by `citypack publish`; read by `citypack pull` and `metro sync`. Do not edit by hand.
 packs:
     berlin:
-        version: 405939926ad4
-        tag: pack-berlin-405939926ad4
-        asset: berlin-405939926ad4.tar.gz
-        sha256: 405939926ad4ac95b03d386b7d11595e082ceca1c0242d4466f8c1caacda90bf
+        version: 6f3ecffae4fd
+        tag: pack-berlin-6f3ecffae4fd
+        asset: berlin-6f3ecffae4fd.tar.gz
+        sha256: 6f3ecffae4fd31aa3615f6fdbb0803ece2a5f4e225901335c35c01cce3000ed9
         overture_release: 2026-11-18.0
     buenosaires:
-        version: 58b53dc231ed
-        tag: pack-buenosaires-58b53dc231ed
-        asset: buenosaires-58b53dc231ed.tar.gz
-        sha256: 58b53dc231ed0fbfb4d499d97a7320f06f873d6876f97c25e9efab5ce244fd16
+        version: 5d4311c96531
+        tag: pack-buenosaires-5d4311c96531
+        asset: buenosaires-5d4311c96531.tar.gz
+        sha256: 5d4311c9653147c69652d23d33d170b9eab006af18ced15717e5a5729a9c34d2
         overture_release: 2026-11-18.0
     havana:
-        version: c17629f7fe84
-        tag: pack-havana-c17629f7fe84
-        asset: havana-c17629f7fe84.tar.gz
-        sha256: c17629f7fe84f846ba8a0b6985c5401955461127cc4b0c3c9a6b895f5c20e313
+        version: 0fe7f1e40a1d
+        tag: pack-havana-0fe7f1e40a1d
+        asset: havana-0fe7f1e40a1d.tar.gz
+        sha256: 0fe7f1e40a1de6b77289970fd8ff14bd8b5c9fd276c09e89fac1e1c67c9ee3a0
         overture_release: 2026-11-18.0
     hongkong:
         version: "9690285913e5"
