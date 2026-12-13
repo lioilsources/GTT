@@ -1467,5 +1467,5 @@
   level: P2
   spec: specs/cities.md@6
   lead: flutter
-  flutter: todo
+  flutter: done
   web: done
