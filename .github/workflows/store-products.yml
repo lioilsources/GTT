@@ -1,0 +1,32 @@
+name: Store products
+
+# City purchases in App Store Connect (docs/city-purchases.md). Manual only; the first run
+# should be a dry run. Uses the App Store Connect API key of release-ios.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only read and print what would be created
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  app-store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: City products in App Store Connect
+        env:
+          API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+          API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          export API_KEY_FILE=$RUNNER_TEMP/asc.p8
+          echo -n "$API_KEY_BASE64" | base64 --decode > "$API_KEY_FILE"
+          trap 'rm -f "$API_KEY_FILE"' EXIT
+          python3 tools/store/asc_city_products.py $([ "$DRY_RUN" = true ] && echo --dry-run)

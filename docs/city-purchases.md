@@ -27,9 +27,15 @@ Id = `city_product_prefix` z `metro.yaml` + id města; po založení se nedá zm
 ## App Store Connect
 
 1. Business → Agreements: platná smlouva **Paid Apps** (banka a daně). Bez ní obchod produkty nevrátí.
-2. Aplikace → Monetization → In-App Purchases → `+` → **Non-Consumable**, id a název z tabulky.
-3. U každého cena 0,99 USD, dostupnost, jazyková verze (název, popis) a snímek obrazovky pro
-   kontrolu (aplikace Cesty).
+2. Produkty, cenu 0,99 USD, dostupnost a jazykové verze (en-US, cs) založí workflow
+   **Store products** (`.github/workflows/store-products.yml`, skript `tools/store/asc_city_products.py`)
+   s klíčem App Store Connect z vydání. Napřed s `dry_run` (jen vypíše plán), pak bez něj.
+   Spustit znovu je bezpečné, doplní jen chybějící.
+   ```
+   gh workflow run store-products.yml -f dry_run=false
+   ```
+3. Ručně v App Store Connect: snímek obrazovky pro kontrolu u každého produktu (aplikace Cesty
+   s cenou), až budou nákupy zapnuté v sestavení.
 4. První nákupy se posílají ke kontrole spolu s verzí aplikace. V TestFlightu se platí jen
    v testovacím režimu, nic se nestrhne.
 
