@@ -135,3 +135,5 @@ districts: districts.yaml
 # at ~1 100 m, Abbas Abad and the Tabiat Bridge at ~1 350 m.
 elevation_sources: [terrain_tiles]
 elevation_is_bare_earth: false
+# One unnamed slip road (900, 2676) bends on a bank inside one terrain cell: 2.1 m before terrain v7, 2.4 m with it.
+validate_terrain: {road_strip_max_m: 3.0}

@@ -81,6 +81,7 @@ type ValidateTerrain struct {
 	RoadStripShare float64 `yaml:"road_strip_share"`
 	RoadStripMaxM  float64 `yaml:"road_strip_max_m"`
 	TrenchShare    float64 `yaml:"trench_share"`
+	ParallelShare  float64 `yaml:"parallel_share"`
 	// LowDeckSamples: bridge samples allowed under terrain.pipeline.bridge_min_clear_m over a road
 	// (Hong Kong: Overture stacks Mid-Levels flyovers and their slip roads at one level).
 	LowDeckSamples int `yaml:"low_deck_samples"`
@@ -331,7 +332,16 @@ type TerrainTuning struct {
 		BridgeOverWaterM  float64 `yaml:"bridge_over_water_m"`
 		ShadeStrength     float64 `yaml:"shade_strength"`
 		ProfileFairPasses int     `yaml:"profile_fair_passes"`
-		ElevatedFlag      struct {
+		ParallelRoads     struct {
+			Passes  int     `yaml:"passes"`
+			MarginM float64 `yaml:"margin_m"`
+			MaxM    float64 `yaml:"max_m"`
+			FootM   float64 `yaml:"foot_m"`
+			TolM    float64 `yaml:"tol_m"`
+			OverM   float64 `yaml:"over_m"`
+			Share   float64 `yaml:"share"`
+		} `yaml:"parallel_roads"`
+		ElevatedFlag struct {
 			AboveM  float64 `yaml:"above_m"`
 			RunM    float64 `yaml:"run_m"`
 			BuriedM float64 `yaml:"buried_m"`
@@ -436,6 +446,8 @@ func (t *Tuning) check() error {
 		"terrain.pipeline.road_strip.max_m":      tp.RoadStrip.MaxM,
 		"terrain.pipeline.elevated_flag.above_m": tp.ElevatedFlag.AboveM, "terrain.pipeline.elevated_flag.run_m": tp.ElevatedFlag.RunM, "terrain.pipeline.elevated_flag.buried_m": tp.ElevatedFlag.BuriedM,
 		"terrain.pipeline.trench.margin_m": tp.Trench.MarginM, "terrain.pipeline.trench.max_m": tp.Trench.MaxM, "terrain.pipeline.trench.share": tp.Trench.Share,
+		"terrain.pipeline.parallel_roads.passes": float64(tp.ParallelRoads.Passes), "terrain.pipeline.parallel_roads.margin_m": tp.ParallelRoads.MarginM, "terrain.pipeline.parallel_roads.max_m": tp.ParallelRoads.MaxM,
+		"terrain.pipeline.parallel_roads.foot_m": tp.ParallelRoads.FootM, "terrain.pipeline.parallel_roads.tol_m": tp.ParallelRoads.TolM, "terrain.pipeline.parallel_roads.over_m": tp.ParallelRoads.OverM, "terrain.pipeline.parallel_roads.share": tp.ParallelRoads.Share,
 		"terrain.pipeline.conform_fit.passes": float64(tp.ConformFit.Passes), "terrain.pipeline.sun.altitude_deg": tp.Sun.AltitudeDeg,
 		"terrain.lod.grid_m": tt.Lod.GridM, "terrain.lod.chunks": float64(tt.Lod.Chunks), "terrain.lod.block_merge_m": tt.Lod.BlockMergeM,
 		"terrain.lod.simplify_m": tt.Lod.SimplifyM, "terrain.lod.parkland_height_m": tt.Lod.ParklandHeightM,
@@ -567,6 +579,7 @@ func Load(contentDir, cityID string) (*Content, error) {
 		tp.RoadStrip.Share = math.Max(tp.RoadStrip.Share, v.RoadStripShare)
 		tp.RoadStrip.MaxM = math.Max(tp.RoadStrip.MaxM, v.RoadStripMaxM)
 		tp.Trench.Share = math.Max(tp.Trench.Share, v.TrenchShare)
+		tp.ParallelRoads.Share = math.Max(tp.ParallelRoads.Share, v.ParallelShare)
 	}
 	var lm struct {
 		Landmarks []Landmark `yaml:"landmarks"`

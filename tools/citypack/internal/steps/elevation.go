@@ -243,6 +243,7 @@ func Elevation(e *Env) error {
 		DepthWaterM: tt.Tunnel.DepthWaterM, DepthLandM: tt.Tunnel.DepthLandM, TunnelGrade: tt.Tunnel.MaxGrade,
 		StepM: tp.ProfileStepM, WindowM: window, ElevatedM: tp.ElevatedM,
 		GradeTolM: tp.GradeTolM, GradePasses: tp.GradePasses, ZTolM: tp.ZTolM, FairPasses: tp.ProfileFairPasses,
+		CouplePasses: tp.ParallelRoads.Passes, CoupleMarginM: tp.ParallelRoads.MarginM, CoupleFootM: tp.ParallelRoads.FootM, CoupleTolM: tp.ParallelRoads.TolM, CoupleMaxM: tp.ParallelRoads.MaxM,
 	}
 	decks := map[string]float64{}
 	for _, l := range e.C.Landmarks {
@@ -272,7 +273,11 @@ func Elevation(e *Env) error {
 		te.Pts[0], te.Pts[len(te.Pts)-1] = in.Nodes[ed.From], in.Nodes[ed.To]
 		in.Edges = append(in.Edges, te)
 	}
-	res := terrain.Profile(in, params)
+	// First without pulling parallel roads together: an unflagged deck is found by how far it stands
+	// over the road below, which the pull would lessen (NYC West 38th Street).
+	free := params
+	free.CouplePasses = 0
+	res := terrain.Profile(in, free)
 
 	// 7. conform (run here, before graph_z, because the deck check below reads its result).
 	gm := tt.GridM
@@ -317,8 +322,12 @@ func Elevation(e *Env) error {
 	tg := conform(res)
 	// A ground edge that leaves a deck in the air (its nodes went to another road below, NYC West
 	// 38th Street over the Lincoln Tunnel approach) becomes a bridge; profile and conform again.
-	if n := flagElevated(g, in.Edges, res, tg.Bilinear, tp.ElevatedFlag.AboveM, tp.ElevatedFlag.BuriedM, tp.ElevatedFlag.RunM); n > 0 {
-		slog.Info("elevation: unflagged deck ends flagged as bridges, profile and conform again", "edges", n)
+	for round := 0; ; round++ {
+		n := flagElevated(g, in.Edges, res, tg.Bilinear, tp.ElevatedFlag.AboveM, tp.ElevatedFlag.BuriedM, tp.ElevatedFlag.RunM)
+		if round > 0 && n == 0 || round == 2 {
+			break
+		}
+		slog.Info("elevation: profile and conform again", "unflagged_deck_ends", n)
 		res = terrain.Profile(in, params)
 		tg = conform(res)
 	}
@@ -388,7 +397,7 @@ func Elevation(e *Env) error {
 	if res.Residual > tp.GradeTolM {
 		slog.Warn("elevation: grade conflict", "worst", res.Worst)
 	}
-	slog.Info("elevation", "source", rep.Source, "z0", z0, "clamped", rep.Clamped, "passes", rep.Passes, "relaxed_pins", res.Relaxed,
+	slog.Info("elevation", "source", rep.Source, "z0", z0, "clamped", rep.Clamped, "passes", rep.Passes, "relaxed_pins", res.Relaxed, "coupled", res.Coupled,
 		"residual_m", fmt.Sprintf("%.3f", rep.ResidualM), "stairs", len(rep.Stairs),
 		"terrain_m", fmt.Sprintf("%.1f..%.1f", rep.MinZ, rep.MaxZ))
 	return writeJSON(out, rep)

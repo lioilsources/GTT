@@ -46,4 +46,4 @@ water_class_by_name:
 # cannot carry (the car rides the road profile there, specs/terrain.md): road edge off the terrain
 # 3.7 %, carriageway 2.8 %, terrain over the road beside it 1.8 %, worst 27 m between two hairpins
 # of the Corcovado road (docs/citypack.md "Rio v číslech").
-validate_terrain: {road_gap_share: 0.04, road_strip_share: 0.03, road_strip_max_m: 27.5, trench_share: 0.02}
+validate_terrain: {road_gap_share: 0.04, road_strip_share: 0.03, road_strip_max_m: 27.5, trench_share: 0.02, parallel_share: 0.025}

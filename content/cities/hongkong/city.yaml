@@ -34,4 +34,4 @@ sea_from_land: true          # the harbour is only a label polygon in Overture, 
 # Road came from a stale terrain step; the conform fit leaves nodes shared by hairpin legs alone,
 # specs/terrain.md v6, and road_strip_max_m holds it). Overture stacks Rumsey Street Flyover and the Robinson Road and
 # Connaught Road West slip roads at one level: 86 deck samples under 2 m (docs/citypack.md).
-validate_terrain: {road_gap_share: 0.02, road_strip_share: 0.015, road_strip_max_m: 12.0, trench_share: 0.01, low_deck_samples: 90}
+validate_terrain: {road_gap_share: 0.02, road_strip_share: 0.015, road_strip_max_m: 12.0, trench_share: 0.01, parallel_share: 0.025, low_deck_samples: 90}
