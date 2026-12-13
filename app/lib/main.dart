@@ -11,6 +11,7 @@ import 'appicon/app_icon.dart';
 import 'appicon/settings_screen.dart';
 import 'cities/cities.dart';
 import 'cities/city_library.dart';
+import 'cities/city_shop.dart';
 import 'coop/coop_links.dart';
 import 'diag/error_log.dart';
 import 'package:world_engine/world_engine.dart' show World3D;
@@ -46,7 +47,9 @@ Future<void> main() async {
   DialogueView.padWrap = padWrapClose;
   // Downloaded cities (specs/cities.md v5), before anything reads art or a city.
   try {
-    await cityLibrary.load(await rootBundle.loadString('${GameAssets.shared}content/city_bundles.json'));
+    final list = await rootBundle.loadString('${GameAssets.shared}content/city_bundles.json');
+    await cityLibrary.load(list);
+    await cityShop.load(list); // specs/cities.md v6: the store itself is not waited for
   } catch (e) {
     debugPrint('cities: no bundle list ($e)');
   }
@@ -81,7 +84,11 @@ Future<void> main() async {
   // one; only cities that are on the phone.
   // Crew invitation links (specs/coop.md S6): /m/<code> or ?party=<code>, at start and while running.
   CoopLinkObserver.instance.install();
-  final city = pickStartCity(_cityDefine.isEmpty ? null : _cityDefine, await FileCityStore().read(), cityLibrary.playableCities);
+  final city = pickStartCity(
+    _cityDefine.isEmpty ? null : _cityDefine,
+    await FileCityStore().read(),
+    cityLibrary.playableCities,
+  );
   runApp(MetropoleApp(city: city));
 }
 

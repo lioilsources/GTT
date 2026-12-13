@@ -4,16 +4,21 @@ import 'package:flutter/material.dart';
 import 'package:shared_gen/shared_gen.dart';
 
 import '../cities/city_library.dart';
+import '../cities/city_shop.dart';
 import 'phone_controller.dart';
 import 'phone_sheet.dart' show phoneText;
 
 /// The Travel app (specs/cities.md "Aplikace Cesty"): cities in `CityId` order with their passport
 /// completion; tapping another city switches to it. A city that is not on the phone is downloaded
 /// first (v5 "Města ke stažení"); a long press offers to delete a downloaded one.
+/// Cities may have to be bought before the download (v6 "Nákup měst").
 class TravelScreen extends StatefulWidget {
-  TravelScreen({super.key, required this.phone, CityLibrary? library}) : library = library ?? cityLibrary;
+  TravelScreen({super.key, required this.phone, CityLibrary? library, CityShop? shop})
+    : library = library ?? cityLibrary,
+      shop = shop ?? cityShop;
   final PhoneController phone;
   final CityLibrary library;
+  final CityShop shop;
 
   @override
   State<TravelScreen> createState() => _TravelScreenState();
@@ -31,9 +36,27 @@ class _TravelScreenState extends State<TravelScreen> {
     if (_removing != null) return setState(() => _removing = null);
     if (widget.library.playable(c)) {
       widget.phone.onTravel?.call(c);
+    } else if (widget.shop.state(c) != ShopState.none) {
+      unawaited(widget.shop.buy(c));
     } else {
       widget.library.download(c);
     }
+  }
+
+  /// What the last "Restore purchases" found, shown under the button.
+  String? _restored;
+  bool _restoring = false;
+
+  Future<void> _restore() async {
+    setState(() => _restoring = true);
+    final n = await widget.shop.restore();
+    if (!mounted) return;
+    setState(() {
+      _restoring = false;
+      _restored = n == null
+          ? phoneText(context, MessageKey.travelNoStore)
+          : phoneText(context, MessageKey.travelRestored, {'n': n});
+    });
   }
 
   void _remove(CityId c) {
@@ -53,7 +76,10 @@ class _TravelScreenState extends State<TravelScreen> {
   Widget build(BuildContext context) {
     final phone = widget.phone;
     final here = CityId.byId(phone.game.city.id);
-    return ListenableBuilder(listenable: widget.library, builder: (context, _) => _list(context, phone, here));
+    return ListenableBuilder(
+      listenable: Listenable.merge([widget.library, widget.shop]),
+      builder: (context, _) => _list(context, phone, here),
+    );
   }
 
   Widget _list(BuildContext context, PhoneController phone, CityId? here) {
@@ -73,7 +99,7 @@ class _TravelScreenState extends State<TravelScreen> {
               city: c,
               here: c == here,
               percent: lib.playable(c) ? _percentOf(c) : null,
-              status: _status(context, lib, c),
+              status: _status(context, lib, widget.shop, c),
               note: phone.travelNote?.call(context, c),
               onTap: c == here || phone.onTravel == null ? null : () => _tap(c),
               onLongPress: c != here && lib.state(c) == CityState.installed
@@ -86,14 +112,40 @@ class _TravelScreenState extends State<TravelScreen> {
               onRemove: _removing == c ? () => _remove(c) : null,
             ),
           ),
+        if (widget.shop.sells) ...[
+          TextButton(
+            onPressed: _restoring ? null : _restore,
+            child: Text(phoneText(context, MessageKey.travelRestore)),
+          ),
+          if (_restored != null)
+            Text(
+              _restored!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Color(Tokens.colorUiTextMuted), fontSize: Tokens.fontHudSmall),
+            ),
+        ],
       ],
     );
   }
 }
 
 /// The line of a city that is not on the phone, or null.
-String? _status(BuildContext context, CityLibrary lib, CityId c) {
+String? _status(BuildContext context, CityLibrary lib, CityShop shop, CityId c) {
   final mb = {'mb': lib.info(c)?.mb ?? 0};
+  switch (shop.state(c)) {
+    case ShopState.none:
+      break;
+    case ShopState.forSale:
+      return phoneText(context, MessageKey.travelBuy, {'price': shop.price(c) ?? '', ...mb});
+    case ShopState.busy:
+      return phoneText(context, MessageKey.travelBuying);
+    case ShopState.pending:
+      return phoneText(context, MessageKey.travelPending);
+    case ShopState.failed:
+      return phoneText(context, MessageKey.travelBuyFailed);
+    case ShopState.noStore:
+      return phoneText(context, MessageKey.travelNoStore);
+  }
   return switch (lib.state(c)) {
     CityState.available || CityState.queued => phoneText(context, MessageKey.travelGet, mb),
     CityState.outdated => phoneText(context, MessageKey.travelUpdate, mb),
