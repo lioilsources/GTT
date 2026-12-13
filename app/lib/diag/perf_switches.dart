@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -31,8 +30,13 @@ class PerfSwitches extends ChangeNotifier {
   void set(PerfSwitch s, bool value) {
     if (value ? !_off.remove(s) : !_off.add(s)) return;
     notifyListeners();
-    unawaited(_save());
+    _saving = _saving.then((_) => _save());
   }
+
+  /// Saves run one after another: they share the temporary file.
+  Future<void> _saving = Future.value();
+  @visibleForTesting
+  Future<void> get saved => _saving;
 
   Future<File> _file() async => File('${(await _dir()).path}/perf_switches.json');
 

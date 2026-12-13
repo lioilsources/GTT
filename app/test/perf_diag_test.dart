@@ -54,7 +54,7 @@ void main() {
       expect(a.on(PerfSwitch.traffic), isTrue);
       a.set(PerfSwitch.traffic, false);
       a.set(PerfSwitch.radio, false);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await a.saved;
       final b = PerfSwitches(dir: () async => dir, define: '');
       await b.load();
       expect(b.off, {PerfSwitch.traffic, PerfSwitch.radio});
