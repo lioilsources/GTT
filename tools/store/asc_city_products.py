@@ -96,11 +96,6 @@ def main():
             print(f"{pid}: exists ({p['attributes'].get('state')})")
         iid = p["id"]
 
-        # Not allowed when creating, only as an update.
-        if not p["attributes"].get("reviewNote") and not dry:
-            call("PATCH", f"/v2/inAppPurchases/{iid}", {"data": {"type": "inAppPurchases", "id": iid, "attributes": {
-                "reviewNote": f"Unlocks downloading {en} in the Travel app of the in-game phone."}}})
-
         locs = {l["attributes"]["locale"] for l in call("GET", f"/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations")["data"]}
         for locale, name, desc in (("en-US", en, f"Drive the streets of {en}."), ("cs", cs, f"Město {cs} ke stažení do hry.")):
             if locale in locs:
