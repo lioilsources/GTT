@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Creates the city products in App Store Connect (docs/city-purchases.md).
 
-Runs in the workflow store-products.yml with the App Store Connect API key of the release.
+Run locally with an App Store Connect API key of role App Manager; the release key (Developer)
+can create products but not their localizations, prices or availability (403).
 Idempotent: what exists is kept, what is missing is added. --dry-run only reads.
 Needs API_KEY_ID, API_ISSUER_ID and API_KEY_FILE (the .p8) in the environment.
 """
