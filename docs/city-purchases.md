@@ -44,7 +44,14 @@ Id = `city_product_prefix` z `metro.yaml` + id města; po založení se nedá zm
 ## Google Play
 
 1. Platební profil obchodníka a nahraný AAB se zásuvným modulem plateb v libovolné testovací stopě.
-2. Monetizace → Jednorázové produkty → vytvořit, id a název z tabulky, cena 0,99 USD, **aktivovat**.
+2. Produkty založí a aktivuje skript `tools/store/play_city_products.py` (Play Developer API,
+   jednorázové produkty, en-US a cs-CZ, cena z 0,99 USD převedená do všech regionů i nových).
+   Pouští se lokálně se servisním účtem pro publikování v Play (`docs/ucty.md` v repu
+   Distribution), napřed `--dry-run`. Spustit znovu je bezpečné.
+   ```
+   PLAY_KEY_FILE=<cesta k JSON> python3 -I tools/store/play_city_products.py --dry-run
+   ```
+   Ručně: Monetizace → Jednorázové produkty → vytvořit, id a název z tabulky, cena 0,99 USD, **aktivovat**.
 3. Testeři plateb: Nastavení → Testování licencí. Platí jen testovací kartou.
 
 APK z Firebase App Distribution není z obchodu: platby v něm fungují jen testerům licencí,
