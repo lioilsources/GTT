@@ -41,7 +41,7 @@ Vytvoří i Android upload keystore (`Android/Metropole/upload-keystore.jks`), p
 a heslo uloží do Bitwardenu.
 
 ### Nákupy
-Produkty měst v obchodech: `docs/city-purchases.md`.
+Produkty měst v obchodech: `docs/city-purchases.md`. Stránka v Google Play a dotazníky: `docs/store-listing.md`.
 
 ## Vydání
 ```bash
