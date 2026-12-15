@@ -21,6 +21,6 @@ free_cities: [nyc, prague]
 # Release assets of `metro bundles publish`: <bundle_url>/<tag>/<asset>.
 bundle_url: https://github.com/lioilsources/GTT/releases/download
 # Paid cities (specs/cities.md v6): the store product of a city is <city_product_prefix><id>.
-# Off until the products exist in App Store Connect and Google Play (docs/city-purchases.md).
+# On since 0.8.0 (docs/city-purchases.md); Android shows "store unavailable" until the Play products exist.
 city_product_prefix: com.ol1n.metropole.city.
-sell_cities: false
+sell_cities: true

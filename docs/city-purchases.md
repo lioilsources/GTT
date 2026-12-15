@@ -59,5 +59,7 @@ když má stejný balíček a podpis jako verze v Google Play.
 
 ## Zapnutí
 
-Až budou produkty v obou obchodech: `metro.yaml` `sell_cities: true` a nová verze aplikace.
-Města stažená předtím zůstanou hratelná.
+`metro.yaml` `sell_cities: true` od verze 0.8.0 (první verze do kontroly v obchodech).
+Města stažená předtím zůstanou hratelná. Dokud nejsou produkty v Google Play, ukazuje Android
+u placených měst `travelNoStore`. Stav 2026-12-15: v Google Play chybí platební profil, převod cen
+(`pricing:convertRegionPrices`) proto vrací 403.
