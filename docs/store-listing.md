@@ -2,7 +2,7 @@
 
 Podklady pro první vydání do produkce v Google Play (firemní vývojářský účet, balíček
 `com.ol1n.metropole`). Vyplňuje se v Play Console ručně; odpovědi tady odpovídají
-[zásadám soukromí](../web/public/privacy.html) a pravidlům hry. Když se změní hra nebo zásady,
+zásadám soukromí (`web/public/privacy.html`) a pravidlům hry. Když se změní hra nebo zásady,
 změní se i tenhle soubor. Nákupy měst: [city-purchases.md](city-purchases.md).
 
 ## Hlavní stránka v obchodě
