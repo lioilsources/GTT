@@ -39,7 +39,8 @@ def token():
 TOKEN = None
 
 
-def call(method, path, body=None, ok404=False):
+def call(method, path, body=None, ok404=False, retry=True):
+    global TOKEN
     url = path if path.startswith("http") else API + path
     req = urllib.request.Request(url, method=method, data=None if body is None else json.dumps(body).encode(),
                                  headers={"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json"})
@@ -50,6 +51,10 @@ def call(method, path, body=None, ok404=False):
     except urllib.error.HTTPError as e:
         if ok404 and e.code == 404:
             return None
+        if e.code == 401 and retry:  # App Store Connect now and then refuses a fresh token
+            time.sleep(2)
+            TOKEN = token()
+            return call(method, path, body, ok404, False)
         sys.exit(f"::error::{method} {path}: {e.code} {e.read().decode()[:2000]}")
 
 

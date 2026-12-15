@@ -132,3 +132,22 @@ fotky (skupinová fotka zůstává v zařízení), diagnostika, zprávy, soubory
 
 Firemní účet: rovnou produkce, bez uzavřeného testu. Země: všechny. Postup a kontrola sestavení:
 [release.md](release.md).
+
+## App Store
+
+Stránku verze (texty cs a en-US, podtitul, klíčová slova, kategorie Hry → Závodní a Ležérní,
+věkové hodnocení, copyright, práva k obsahu, poznámka pro kontrolu, build) zapisuje
+`tools/store/asc_listing.py` z `store/appstore.json`. Klíč s rolí App Manager jako u produktů
+(`docs/city-purchases.md`); napřed bez `--apply`. Kontakt pro kontrolu je soukromý a jde jen
+z prostředí (`REVIEW_FIRST_NAME`, `REVIEW_LAST_NAME`, `REVIEW_EMAIL`, `REVIEW_PHONE`).
+
+```
+API_KEY_ID=<key id> API_ISSUER_ID=<issuer id> API_KEY_FILE=<cesta k .p8> python3 -I tools/store/asc_listing.py 0.8.0
+```
+
+- Anglický název „Metropole“ má v App Store jiný vývojář, en-US proto „Metropole: City Drive“.
+- Věkové hodnocení: zmínka o alkoholu a zbraně (pouťová střelnice) „zřídka / mírně“, jinak nic.
+- Ručně v App Store Connect: snímky obrazovky (iPhone 6,9″ a iPad 13″) a App Privacy
+  (stejné odpovědi jako „Zabezpečení dat“ výše: anonymní ID a herní aktivita pro funkci Spolu,
+  nepropojené s identitou, bez sledování).
+- Stav 2026-12-15: zapsáno pro 0.8.0 (build 30); 13 produktů má snímek pro kontrolu.
