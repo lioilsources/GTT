@@ -150,4 +150,8 @@ API_KEY_ID=<key id> API_ISSUER_ID=<issuer id> API_KEY_FILE=<cesta k .p8> python3
 - Ručně v App Store Connect: snímky obrazovky (iPhone 6,9″ a iPad 13″) a App Privacy
   (stejné odpovědi jako „Zabezpečení dat“ výše: anonymní ID a herní aktivita pro funkci Spolu,
   nepropojené s identitou, bez sledování).
-- Stav 2026-12-15: zapsáno pro 0.8.0 (build 30); 13 produktů má snímek pro kontrolu.
+- Cena appky zdarma; dostupnost appky i 13 produktů: všechny země kromě pevninské Číny (hry tam
+  potřebují státní licenci). Status v EU (Digital Services Act): obchodník, nastavuje Olin v Business.
+- Snímky obrazovky jsou z webové verze na šířku (iPhone 2868 × 1320, iPad 2752 × 2064, cs a en-US).
+- Stav 2026-12-16: 0.8.0 (build 30) má vyplněnou stránku, snímky, App Privacy a kontakt pro kontrolu;
+  13 produktů má snímek pro kontrolu. Produkty se k verzi přidávají ručně na stránce verze.
