@@ -1,0 +1,25 @@
+id: mexicocity
+name: Mexico City
+origin: {lat: 19.4260, lon: -99.1580}   # Paseo de la Reforma at Glorieta de Insurgentes / Colonia Juárez, middle of the area
+drive_side: right
+units: metric
+area: area.geojson           # M22: Centro Histórico, Alameda, Juárez and Zona Rosa, Tabacalera, Reforma to Chapultepec, Cuauhtémoc, Roma, Condesa, eastern Bosque de Chapultepec (plans/M22_MEXICO_CITY.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+road_keep_names: []
+name_langs: [es]             # X6: Spanish (á, é, í, ó, ú, ñ render with the system fonts)
+style: style.yaml            # style R (tezontle and papel picado), specs/style.md
+start: {lat: 19.42850, lon: -99.16530, heading_deg: 65, street: Avenida Paseo de la Reforma}   # X2: Reforma just past the Ángel de la Independencia, north-east towards the Alameda
+default_height_m: 12         # X4: low colonial blocks; the Reforma towers come with Overture heights
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes
+# buildings). Flat basin of the former lake at about 2 240 m; only the Chapultepec hill with the
+# castle rises some 45 m (X10).
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+# Real heights (x1, not tuning's x2): the basin is flat, but the surface model leaves a ridge of a few
+# metres under the towers along the Reforma and block-shaped noise in Juárez and Cuauhtémoc; doubled,
+# the Reforma had 6 % ramps between the glorietas. The Chapultepec hill still reads at x1.
+terrain_exaggeration: 1.0
