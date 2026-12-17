@@ -1,0 +1,39 @@
+# Hand-curated Miami landmarks (same rules as nyc/landmarks.yaml). Building points moved onto the
+# matching Overture buildings and places (M23); Ol1n checks. Overture has the Pérez Art Museum and the
+# Frost Museum of Science as one footprint, so the museum building is the Pérez and the Frost a plaza point.
+# R10 / X5: parks, museums, theatres and churches by their real name; art deco hotels only as an
+# unnamed row (no hotel names), no banks, clubs, malls or sponsor names (the bayfront arena is not a
+# landmark). X7: no Coast Guard base, courts or government buildings; the Freedom Tower as
+# architecture only, without flags or political reading.
+landmarks:
+  # South Beach
+  - {id: ocean_drive_deco, name: Ocean Drive Art Deco Row, lat: 25.77900, lon: -80.13100, kind: plaza, hero: true}
+  - {id: lummus_lifeguard_towers, name: Lifeguard Towers of Lummus Park, lat: 25.78100, lon: -80.12880, kind: plaza, hero: true}
+  - {id: south_pointe_pier, name: South Pointe Park and Pier, lat: 25.76450, lon: -80.13300, kind: plaza, hero: true}
+  - {id: lincoln_road, name: Lincoln Road, lat: 25.79050, lon: -80.13600, kind: plaza, hero: true}
+  - {id: espanola_way, name: Española Way, lat: 25.78670, lon: -80.13250, kind: plaza, hero: true}
+  - {id: bass_museum, name: The Bass, lat: 25.79758, lon: -80.13009, height_m: 15, hero: true}
+  - {id: collins_park, name: Collins Park, lat: 25.79550, lon: -80.12840, kind: plaza, hero: true}
+  - {id: flamingo_park, name: Flamingo Park, lat: 25.78150, lon: -80.13850, kind: plaza, hero: true}
+  # Causeways over Biscayne Bay
+  - {id: macarthur_causeway, name: MacArthur Causeway, lat: 25.77900, lon: -80.15800, kind: plaza, hero: true}
+  - {id: venetian_causeway, name: Venetian Causeway, lat: 25.79050, lon: -80.16300, kind: plaza, hero: true}
+  - {id: watson_island, name: Watson Island, lat: 25.78450, lon: -80.17300, kind: plaza, hero: true}
+  # Downtown
+  - {id: freedom_tower, name: Freedom Tower, lat: 25.78029, lon: -80.18971, height_m: 78, hero: true}
+  - {id: bayfront_park, name: Bayfront Park, lat: 25.77500, lon: -80.18600, kind: plaza, hero: true}
+  - {id: perez_art_museum, name: Pérez Art Museum Miami, lat: 25.78600, lon: -80.18620, height_m: 20, hero: true}
+  - {id: frost_science, name: Frost Museum of Science, lat: 25.78480, lon: -80.18850, kind: plaza, hero: true}
+  - {id: olympia_theater, name: Olympia Theater, lat: 25.77385, lon: -80.19054, height_m: 25, hero: true}
+  - {id: gesu_church, name: Gesu Church, lat: 25.77594, lon: -80.19161, height_m: 30, hero: true}
+  - {id: miami_tower, name: Miami Tower, lat: 25.77228, lon: -80.19155, height_m: 190, hero: true}
+  - {id: arsht_center, name: Adrienne Arsht Center, lat: 25.78730, lon: -80.18970, height_m: 40, hero: true}
+  # Brickell and the river
+  - {id: brickell_key, name: Brickell Key, lat: 25.76850, lon: -80.18500, kind: plaza, hero: true}
+  - {id: miami_river, name: Miami River, lat: 25.77080, lon: -80.19000, kind: plaza, hero: true}
+  # Little Havana
+  - {id: domino_park, name: Domino Park, lat: 25.76550, lon: -80.21930, kind: plaza, hero: true}
+  - {id: tower_theater_miami, name: Tower Theater, lat: 25.76542, lon: -80.21967, height_m: 15, hero: true}
+  # Wynwood and the Design District
+  - {id: wynwood_murals, name: Wynwood Murals, lat: 25.80110, lon: -80.19930, kind: plaza, hero: true}
+  - {id: design_district, name: Design District, lat: 25.81300, lon: -80.19250, kind: plaza, hero: true}

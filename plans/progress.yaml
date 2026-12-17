@@ -662,7 +662,8 @@ items:
   - {id: M22-A4, milestone: M22, name: "matice parity pro rozsah M22 zelená", size: M, status: todo}
 
   # ---------- M23 – Miami (plans/M23_MIAMI.md)
-  - {id: M23-S1, milestone: M23, name: "balíček Miami: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M23-S1, milestone: M23, name: "balíček Miami: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:37, done: 2026-12-18T00:30,
+     evidence: "PR shared/miami-pack (obsah, texty pohlednic en/cs); balíček pack-miami-7196989a516b (2,3 MB), citypack validate miami projde, všechny spoty dosažitelné ze startu; Atlantik a Biscayne Bay pojmenované přes water_labels, převýšení terénu 1,0; na Ol1novi: rozsah X1 (38 km²) a volby v plánu"}
   - {id: M23-S2, milestone: M23, name: "Miami v klientech: registrace, balíček, paleta stylu S (F-212)", size: M, status: todo}
   - {id: M23-S3, milestone: M23, name: "grafika Miami: style check S, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M23-S4, milestone: M23, name: "místní vozidla (Miami)", size: M, status: todo}
@@ -670,7 +671,7 @@ items:
   - {id: M23-S6, milestone: M23, name: "skity a pas (Miami)", size: M, status: todo}
   - {id: M23-S7, milestone: M23, name: "rádio (Miami)", size: S, status: todo}
   - {id: M23-S8, milestone: M23, name: "Spolu: místnost (Miami), nasazení serveru", size: S, status: todo}
-  - {id: M23-A1, milestone: M23, name: "citypack validate miami projde", size: S, status: todo}
+  - {id: M23-A1, milestone: M23, name: "citypack validate miami projde", size: S, status: hotovo, started: 2026-12-17T23:37, done: 2026-12-18T00:30, evidence: "run/bin/citypack validate miami: validate ok (balíček 7196989a516b)"}
   - {id: M23-A2, milestone: M23, name: "60 fps (Miami) na obou telefonech", size: S, status: todo}
   - {id: M23-A3, milestone: M23, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
   - {id: M23-A4, milestone: M23, name: "matice parity pro rozsah M23 zelená", size: M, status: todo}

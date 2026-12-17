@@ -1,0 +1,50 @@
+id: miami
+name: Miami
+origin: {lat: 25.7850, lon: -80.1700}   # Watson Island on the MacArthur Causeway, middle of the area
+drive_side: right
+units: imperial              # miles and mph like New York (plans/M23_MIAMI.md)
+area: area.geojson           # M23: South Beach to 23rd Street, MacArthur and Venetian Causeways, Downtown, Brickell, Little Havana to Domino Park, Overtown, Wynwood, Design District (plans/M23_MIAMI.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+road_keep_names: [Ocean Drive, Meridian Avenue]
+name_langs: [en]             # X6: English street names from Overture
+style: style.yaml            # style S (MiMo and dusk), specs/style.md
+start: {lat: 25.77400, lon: -80.13180, heading_deg: 10, street: Ocean Drive}   # X2: Ocean Drive at 5th Street, north along the beach
+default_height_m: 12         # X4: low art deco hotels; Brickell and Downtown towers carry Overture heights
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): AWS Terrain Tiles (USGS 3DEP blend, treated as a surface model so
+# `clean` removes buildings). A flat coastal plain a metre or two above the sea.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+# Real heights (x1, not tuning's x2): the city is a flat plain and the surface model leaves tower-shaped
+# lumps in Edgewater and Brickell; doubled, the short streets down to the bay became 15 % ramps.
+terrain_exaggeration: 1.0
+# Overture has the Atlantic and Biscayne Bay as one unnamed `ocean` polygon (sea by class, no
+# sea_from_land needed); these labels name its pieces. The Miami River stays a river (X10).
+water_labels:
+  - {name: Atlantic Ocean, lat: 25.7700, lon: -80.1250}
+  - {name: Atlantic Ocean, lat: 25.7950, lon: -80.1245}
+  - {name: Atlantic Ocean, lat: 25.7820, lon: -80.1245}
+  - {name: Atlantic Ocean, lat: 25.7650, lon: -80.1260}
+  - {name: Biscayne Bay, lat: 25.7880, lon: -80.1600}
+  - {name: Biscayne Bay, lat: 25.7800, lon: -80.1500}
+  - {name: Biscayne Bay, lat: 25.7600, lon: -80.1830}
+  - {name: Biscayne Bay, lat: 25.8050, lon: -80.1850}
+  - {name: Biscayne Bay, lat: 25.7960, lon: -80.1500}
+  - {name: Biscayne Bay, lat: 25.7960, lon: -80.1650}
+  - {name: Biscayne Bay, lat: 25.7960, lon: -80.1800}
+# The dredged channels through the bay (Intracoastal Waterway, Main Channel, Government Cut, the port
+# cuts) are canal polygons in Overture over open water; they read as sea. Collins Canal stays a canal.
+water_class_by_name:
+  Atlantic Ocean: sea
+  Biscayne Bay: sea
+  Atlantic Intracoastal Waterway: sea
+  Main Channel: sea
+  Government Cut: sea
+  Dodge Island Cut: sea
+  "Fisherman's Channel": sea
+# Two short low bridges to the islands (Sunset Drive and one unnamed) sit 1.9 m over the water, a hair
+# under bridge_min_clear_m: their ends on the islands are barely above the sea (like Paris).
+validate_terrain: {low_deck_samples: 2}
