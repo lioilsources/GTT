@@ -60,6 +60,12 @@ packs:
         asset: moscow-3ea4510f15f7.tar.gz
         sha256: 3ea4510f15f7f17c963a275fb4c54bc9193e06ce3d188fb0ec4c4c5ac3a3f1cb
         overture_release: 2026-11-18.0
+    mumbai:
+        version: d7bf3cc3e2ec
+        tag: pack-mumbai-d7bf3cc3e2ec
+        asset: mumbai-d7bf3cc3e2ec.tar.gz
+        sha256: d7bf3cc3e2ec56ca2c9cc684782b1fa60b5152e9e30d8a65d39d2cab432c9f82
+        overture_release: 2026-11-18.0
     nyc:
         version: 54e8c674bf47
         tag: pack-nyc-54e8c674bf47

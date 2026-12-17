@@ -182,7 +182,6 @@ přepisu zahodí (klienti nemají písmo CJK). Jména jsou po segmentech nejedno
 - `validate` bere při kontrole „silnice v budově“ v úvahu dvory (díry v obrysu): příjezd do dvora
   Dakoty na 72nd St není kolize.
 
-
 ## Moskva v číslech (M6)
 
 Uvnitř Sadového okruhu i s okruhem + Zamoskvorečje, Gorkého park, Komsomolské náměstí a předmostí
@@ -425,7 +424,6 @@ budov, 952 chunků, 58 spotů, 159 hran tramvají (T1, nostalgická na İstiklal
 - **buildings:** uzavření štěrbin (FL0) dávalo u jedné hmoty neplatný polygon (TopologyException
   v rozdílu); neplatné uzavření se opraví `ST_MakeValid`, platná zůstávají beze změny.
 - Velký bazar nemá v Overture budovu, je bod (`kind: plaza`).
-
 
 ## Rio de Janeiro v číslech (M10)
 
@@ -861,6 +859,39 @@ zbytek Poissonův výsev), balíček 2,4 MB (log `pack` 2,2 MB, LOD 263 kB), dal
   21 vzorků ze 119 163, terén nad silnicí 51 z 379 530, nejhůř 1,0 m).
 - **Metro:** 12 vstupů (`kind: subway`, jen jméno stanice, X9); šest bodů posunutých na budovy
   „Metro …“ z Overture. Přístaviště nejsou.
+
+## Bombaj v číslech (M21)
+
+Jižní Bombaj od Colaby (po Sassoon Docks a Afghan Church) přes Fort, Kala Ghodu, Churchgate
+a Oval Maidan, Nariman Point a Marine Drive s Back Bay, Girgaum Chowpatty, Malabar Hill
+s Banganga, Kalbadevi a Crawford Market, CSMT a Byculla po Tardeo, Mahalaxmi a Haji Ali
+(`plans/M21_BOMBAJ.md` X1, 42 km² včetně Back Bay a pruhu moře): 8 366 uzlů, 10 923 hran
+(4 180 ponechaných), 20 347 hmot budov, 712 chunků, 49 spotů, bez tramvají, 7 488 stromů
+(OSM 2 358, zbytek Poissonův výsev), 3 trasy lodí z Overture (od Gateway of India ven z oblasti,
+přístaviště nejsou), balíček 3,0 MB (chunky 3,9 MB na disku, LOD 375 kB), daleko pod cílem
+12 MB (X11). Fetch ~7,5 min, build bez fetch ~20 s. Jízda vlevo.
+
+- **Jména:** `name_langs: [en]` (X6); všech 865 jmen ulic je latinkou, dévanágarí v grafu není.
+  Mezi jmény ulic jsou i jména podle úředních budov (Raj Bhavan Road); zůstávají jako data.
+- **Výšky budov (X4):** Overture má výšku jen u 25 z 34 229 budov a počet pater u 1 338;
+  GHSL pipeline zatím neumí, zbytek dostane `default_height_m` 15. Doplnit GHSL je samostatná
+  funkce pipeline. 15 hero památek spárovaných s budovou, 10 jako `kind: plaza` (Flora Fountain,
+  Marine Drive, Chowpatty, Hanging Gardens, Kamala Nehru Park, Banganga, art deco fronta Oválu,
+  Sassoon Docks, Wellington Fountain a stadion Wankhede, jehož půdorys ořízly koridory silnic).
+  Body CSMT, Crawford Market (Mahatma Phule Market, z paměti 370 m vedle), Afghan Church,
+  Mani Bhavan a Haji Ali posunuté na pojmenované budovy Overture. Rajabai Clock Tower je v Overture
+  jedna stopa 5 000 m² pro knihovnu i věž bez `building_part`, proto výška 35 m místo 85 m (věž
+  počká na model).
+- **Voda (X10):** Arabské moře i Back Bay jsou jeden nepojmenovaný oceánský polygon Overture
+  (moře bez `sea_from_land`); jména kusům dávají ručně umístěné `water_labels` (Back Bay,
+  Arabian Sea, Mumbai Harbour), Overture sám pojmenuje Haji Ali Bay. Indira Dock je kanál,
+  Banganga Tank malá nádrž.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), výchozí převýšení 2,0, terén
+  ve hře −4…119 m; Malabar Hill je jediný kopec, nejstrmější Gamadia Colony Road 14,2 % na 65 m
+  (skutečně asi 7 %). Validate projde bez `validate_terrain`; 1 vzorek mostu pod plnou
+  podjezdnou výškou (jen varování).
+- **Rychlý přesun (X9):** 12 vstupů (`kind: subway`, jen jméno stanice): linka 3 a příměstské
+  stanice Western a Central Railway; stanice Vidhan Bhavan vynechána (X7).
 
 ## Bangkok v číslech (M27)
 
