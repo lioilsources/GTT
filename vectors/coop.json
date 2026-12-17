@@ -2809,6 +2809,7 @@
      "tehran",
      "jakarta",
      "buenosaires",
+     "cairo",
      "mexicocity"
     ]
    },
@@ -2832,7 +2833,7 @@
       "t": 1795910400
      },
      "state": {
-      "city": "tokyo",
+      "city": "tehran",
       "day": 20786
      }
     },
@@ -2843,7 +2844,7 @@
       "t": 1795996799
      },
      "state": {
-      "city": "tokyo",
+      "city": "tehran",
       "day": 20786
      }
     },
@@ -2854,7 +2855,7 @@
       "t": 1795996800
      },
      "state": {
-      "city": "moscow",
+      "city": "jakarta",
       "day": 20787
      }
     },
@@ -2865,7 +2866,7 @@
       "t": 1796126400
      },
      "state": {
-      "city": "istanbul",
+      "city": "buenosaires",
       "day": 20788
      }
     },
@@ -2876,7 +2877,7 @@
       "t": 1796193000
      },
      "state": {
-      "city": "rio",
+      "city": "cairo",
       "day": 20789
      }
     },
@@ -2887,7 +2888,7 @@
       "t": 1798761600
      },
      "state": {
-      "city": "moscow",
+      "city": "rome",
       "day": 20819
      }
     }
@@ -6405,6 +6406,149 @@
      "state": {
       "hour": 498925,
       "landmark": "palacio_barolo",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in cairo (v7)",
+   "config": {
+    "city": "cairo",
+    "landmarks": [
+     "egyptian_museum",
+     "cairo_tower",
+     "cairo_opera_house",
+     "qasr_al_nil_bridge",
+     "talaat_harb_square",
+     "khan_el_khalili",
+     "al_azhar_mosque",
+     "al_muizz_street",
+     "wikala_al_ghouri",
+     "bab_zuweila",
+     "bab_al_futuh",
+     "al_hakim_mosque",
+     "islamic_art_museum",
+     "al_azhar_park",
+     "sultan_hasan_mosque",
+     "al_rifai_mosque",
+     "muhammad_ali_mosque",
+     "ibn_tulun_mosque",
+     "gayer_anderson_museum",
+     "manial_palace",
+     "nilometer",
+     "hanging_church",
+     "coptic_museum",
+     "ben_ezra_synagogue",
+     "amr_ibn_al_as_mosque"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "al_muizz_street",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "al_rifai_mosque",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "al_rifai_mosque",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "cairo_tower",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "cairo_tower",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "qasr_al_nil_bridge",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "qasr_al_nil_bridge",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "bab_al_futuh",
       "phase": "soon",
       "startS": 1796130000
      }

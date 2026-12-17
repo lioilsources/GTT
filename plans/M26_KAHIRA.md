@@ -85,7 +85,7 @@ placený balíček (`docs/city-purchases.md`).
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | – | čeká |
+| 1 balíček | shared/cairo-pack | čeká na Ol1na (pack-cairo-fb6dd06e6fc5, 5,1 MB, validate projde) |
 | 2 klienti | – | čeká |
 | 3 styl V | – | čeká |
 | 4 grafika | – | čeká |

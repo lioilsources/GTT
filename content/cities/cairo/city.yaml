@@ -1,0 +1,39 @@
+id: cairo
+name: Cairo
+origin: {lat: 30.0360, lon: 31.2420}   # between Garden City and Sayyida Zeinab, middle of the area
+drive_side: right
+units: metric
+area: area.geojson           # M26: Downtown, Bulaq, Zamalek, Garden City and the Corniche, Roda, Coptic Old Cairo, Islamic Cairo, Al-Azhar Park, the Citadel (plans/M26_KAHIRA.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+# Islamic Cairo is a mesh of residential lanes: Al-Muizz Street (Bab al-Futuh to Bab Zuweila) and
+# the Street of the Tentmakers south of Bab Zuweila carry the old core (plan goal). Suliman Pasha
+# Al Khadem Street in Bulaq runs 6 m from a parallel service lane whose bollards would cross it;
+# kept, the pack clips those bollards.
+road_keep_names: [Al Moez Ldin Allah Al Fatemi Street, Al Khaiamyh Street, Khan Al Khaiamyh Street, Suliman Pasha Al Khadem Street]
+name_langs: [en, ar-Latn]    # X6: English or Latin transliteration; Arabic-script names are dropped (no Arabic-script font, like Tehran)
+# Overture's river polygon has no name; its centre lines are "Nile" (en) and "Río Nilo" (Latin
+# primary, no en). Both branches by Zamalek and the west branch by Roda are over 1 km from them: labelled here
+# (a label is sea class, water_class_by_name keeps the Nile a river).
+name_replace:
+  - {match: 'río nilo', name: Nile}
+water_labels:
+  - {name: Nile, lat: 30.0620, lon: 31.2150}
+  - {name: Nile, lat: 30.0440, lon: 31.2290}
+  - {name: Nile, lat: 30.0560, lon: 31.2285}
+  - {name: Nile, lat: 30.0680, lon: 31.2250}
+  - {name: Nile, lat: 30.0450, lon: 31.2160}
+  - {name: Nile, lat: 30.0200, lon: 31.2190}
+  - {name: Nile, lat: 30.0050, lon: 31.2210}
+water_class_by_name:
+  Nile: river
+style: style.yaml            # style V (mashrabiya and Nile dust), specs/style.md
+start: {lat: 30.04400, lon: 31.23150, heading_deg: 10, street: Kornish Al Nil Street}   # X2: Corniche at the Qasr al-Nil Bridge, north towards Zamalek
+default_height_m: 18         # X4: dense blocks of five to ten floors; Islamic Cairo is lower
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes
+# buildings). The Nile valley is flat (~20 m); the Mokattam spur rises east of the Citadel.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false

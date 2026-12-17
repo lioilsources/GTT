@@ -1,0 +1,67 @@
+# Curated Cairo spots (same rules as nyc/spots.yaml). Generic catalog games (no kviz, no city-only
+# games of other cities); Cairo's own game waits for Ol1n's choice (plans/M26_KAHIRA.md X8).
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+# The bar is a shisha café (X5). Metro stations by their Latin name, no logos (X9); the Nile river
+# bus stops at three piers, in the game "river bus" without an operator (R10).
+spots:
+  - {id: tahrir_square_plaza, kind: plaza, name: Tahrir Square, lat: 30.04450, lon: 31.23580}
+  - {id: ataba_square_plaza, kind: plaza, name: Ataba Square, lat: 30.05230, lon: 31.24720}
+  - {id: al_azhar_park_gate, kind: park, name: Al-Azhar Park, lat: 30.04050, lon: 31.26850}
+  - {id: fish_garden_park, kind: park, name: Fish Garden, lat: 30.06040, lon: 31.21890}
+  # Minigames (9.5): each on a fitting place
+  - {id: khan_matches, kind: cafe, name: Café of the Mirrors Lane, lat: 30.04740, lon: 31.26180, minigame: sirky}
+  - {id: downtown_cards, kind: cafe, name: Café Bustan Lane, lat: 30.04950, lon: 31.24100, minigame: oko}
+  - {id: azhar_park_draughts, kind: park, name: Al-Azhar Park Benches, lat: 30.03950, lon: 31.26600, minigame: dama}
+  - {id: ataba_dice, kind: cafe, name: Café Ataba Corner, lat: 30.05150, lon: 31.24800, minigame: desetitisic}
+  - {id: zamalek_darts, kind: cafe, name: Zamalek Garden Café, lat: 30.06200, lon: 31.22100, minigame: sipky}
+  - {id: roda_shooting, kind: stand, name: Roda Shooting Stall, lat: 30.01500, lon: 31.22750, minigame: strelnice}
+  - {id: tahrir_taxi, kind: stand, name: Tahrir Taxi Rank, lat: 30.04500, lon: 31.23700, minigame: taxi}
+  - {id: garden_city_piskvorky, kind: cafe, name: Café Garden City, lat: 30.03700, lon: 31.23300, minigame: piskvorky}
+  - {id: fish_garden_mill, kind: park, name: Fish Garden Benches, lat: 30.06000, lon: 31.21900, minigame: mlyn}
+  - {id: sayyida_billiards, kind: cafe, name: Sayyida Billiard Hall, lat: 30.03200, lon: 31.24400, minigame: kulecnik}
+  - {id: bulaq_cards, kind: cafe, name: Bulaq Corner Café, lat: 30.05900, lon: 31.23700, minigame: prsi}
+  - {id: muizz_reversi, kind: cafe, name: Mashrabiya Café, lat: 30.05050, lon: 31.26150, minigame: reversi}
+  - {id: downtown_hockey, kind: cafe, name: Downtown Game Hall, lat: 30.04700, lon: 31.24400, minigame: hokej}
+  - {id: zamalek_bowling, kind: cafe, name: Zamalek Bowling Hall, lat: 30.05400, lon: 31.22150, minigame: bowling}
+  - {id: ataba_drift, kind: plaza, name: Ataba Square Ring, lat: 30.05280, lon: 31.24650, minigame: drift}
+  - {id: corniche_sprint, kind: plaza, name: Kornish Al Nil Street, lat: 30.03800, lon: 31.23000, minigame: sprint}
+  # Player garage (specs/cars.md)
+  - {id: bab_al_louq_garage, kind: garage, name: Bab al-Louq Car Park, lat: 30.04300, lon: 31.23900}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_zamalek, kind: booth, name: Phone booth Zamalek, lat: 30.06400, lon: 31.22000}
+  - {id: booth_old_cairo, kind: booth, name: Phone booth Old Cairo, lat: 30.00800, lon: 31.23200}
+  # Metro entrances (specs/travel.md): station name only, no logos
+  - {id: subway_sadat, kind: subway, name: Sadat, lat: 30.04440, lon: 31.23570}
+  - {id: subway_nasser, kind: subway, name: Nasser, lat: 30.05350, lon: 31.23890}
+  - {id: subway_orabi, kind: subway, name: Orabi, lat: 30.05670, lon: 31.24210}
+  - {id: subway_attaba, kind: subway, name: Attaba, lat: 30.05240, lon: 31.24680}
+  - {id: subway_mohamed_naguib, kind: subway, name: Mohamed Naguib, lat: 30.04540, lon: 31.24430}
+  - {id: subway_saad_zaghloul, kind: subway, name: Saad Zaghloul, lat: 30.03690, lon: 31.23820}
+  - {id: subway_sayeda_zeinab, kind: subway, name: Sayeda Zeinab, lat: 30.02930, lon: 31.23540}
+  - {id: subway_el_malek_el_saleh, kind: subway, name: El-Malek El-Saleh, lat: 30.01770, lon: 31.23120}
+  - {id: subway_mar_girgis, kind: subway, name: Mar Girgis, lat: 30.00800, lon: 31.22950}
+  - {id: subway_opera, kind: subway, name: Opera, lat: 30.04180, lon: 31.22530}
+  - {id: subway_bab_el_shaaria, kind: subway, name: Bab El Shaaria, lat: 30.05410, lon: 31.25600}
+  - {id: subway_safaa_hegazy, kind: subway, name: Safaa Hegazy, lat: 30.06260, lon: 31.22340}
+  # Nile river bus piers (specs/travel.md v2, like the London river boats)
+  - {id: ferry_maspero, kind: ferry, name: Maspero Pier, lat: 30.05250, lon: 31.23100}
+  - {id: ferry_manial, kind: ferry, name: Manial Pier, lat: 30.02400, lon: 31.22900}
+  - {id: ferry_old_cairo, kind: ferry, name: Old Cairo Pier, lat: 30.00900, lon: 31.22980}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_cairo_tower, kind: photo, name: Cairo Tower from the Qasr al-Nil Bridge, lat: 30.04360, lon: 31.22800, look: {lat: 30.04590, lon: 31.22430}, subject_m: 190}
+  - {id: photo_sultan_hasan, kind: photo, name: Sultan Hasan and Al-Rifa'i from Salah al-Din Square, lat: 30.03050, lon: 31.25800, look: {lat: 30.03260, lon: 31.25700}, subject_m: 70}
+  - {id: photo_citadel_domes, kind: photo, name: Domes of the Citadel from Al-Azhar Park, lat: 30.03900, lon: 31.26400, look: {lat: 30.02870, lon: 31.25990}, subject_m: 80}
+  - {id: photo_bab_zuweila, kind: photo, name: Bab Zuweila from the Street of the Tentmakers, lat: 30.04200, lon: 31.25800, look: {lat: 30.04290, lon: 31.25780}, subject_m: 30}
+  - {id: photo_muizz_minarets, kind: photo, name: Minarets of Al-Muizz Street, lat: 30.05000, lon: 31.26120, look: {lat: 30.05200, lon: 31.26160}, subject_m: 40}
+  - {id: photo_nile_feluccas, kind: photo, name: Feluccas on the Nile from the Corniche, lat: 30.03500, lon: 31.23000, look: {lat: 30.03500, lon: 31.22600}, subject_m: 300}
+  - {id: photo_ibn_tulun_minaret, kind: photo, name: Spiral minaret of Ibn Tulun, lat: 30.02800, lon: 31.24800, look: {lat: 30.02870, lon: 31.24940}, subject_m: 40}
+  - {id: photo_hanging_church, kind: photo, name: Facade of the Hanging Church, lat: 30.00500, lon: 31.22980, look: {lat: 30.00530, lon: 31.23020}, subject_m: 25}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_koshari_downtown, kind: food, name: Koshari House, lat: 30.04750, lon: 31.24200}
+  - {id: food_fuul_sayyida, kind: food, name: Fuul Cart, lat: 30.03100, lon: 31.24400}
+  - {id: food_taameya_hussein, kind: food, name: Fuul and Taameya Stall, lat: 30.04800, lon: 31.26400}
+  - {id: food_feteer_zamalek, kind: food, name: Feteer Bakery, lat: 30.06100, lon: 31.22300}
+  - {id: souvenir_lantern_khan, kind: souvenir, name: Brass Lantern Stall, lat: 30.04780, lon: 31.26150}
+  - {id: souvenir_papyrus_downtown, kind: souvenir, name: Papyrus Shop, lat: 30.04700, lon: 31.23900}
+  - {id: souvenir_tentmakers, kind: souvenir, name: Tentmakers' Appliqué Stall, lat: 30.04200, lon: 31.25750}
+  - {id: bar_shisha_khan, kind: bar, name: Mirror Lane Shisha Café, lat: 30.04760, lon: 31.26210}
