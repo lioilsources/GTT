@@ -1,0 +1,67 @@
+# Curated Bangkok spots (same rules as nyc/spots.yaml). Generic catalog games only (no city-only games
+# of other cities, no kviz); Bangkok's own game waits for Ol1n's choice (plans/M27_BANGKOK.md X8).
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+# X7: no royal sites (Grand Palace, Sanam Luang) and no Democracy Monument as a spot.
+spots:
+  - {id: lumphini_lawn, kind: park, name: Lumphini Park, lat: 13.73000, lon: 100.54100}
+  - {id: santichaiprakan_park, kind: park, name: Santichaiprakan Park, lat: 13.76330, lon: 100.49530}
+  - {id: rommaninat_park, kind: park, name: Rommaninat Park, lat: 13.74780, lon: 100.50450}
+  - {id: hua_lamphong_forecourt, kind: plaza, name: Hua Lamphong Forecourt, lat: 13.73900, lon: 100.51620}
+  # Minigames (9.5): each on a fitting place
+  - {id: yaowarat_matches, kind: cafe, name: Yaowarat Tea Corner, lat: 13.74000, lon: 100.50900, minigame: sirky}
+  - {id: silom_cards, kind: bar, name: Silom Card Room, lat: 13.72800, lon: 100.53100, minigame: oko}
+  - {id: lumphini_draughts, kind: park, name: Lumphini Park Pavilion, lat: 13.73250, lon: 100.54000, minigame: dama}
+  - {id: sampeng_dice, kind: cafe, name: Sampeng Coffee Shop, lat: 13.74300, lon: 100.50450, minigame: desetitisic}
+  - {id: silom_darts, kind: bar, name: Convent Road Darts Pub, lat: 13.72650, lon: 100.53350, minigame: sipky}
+  - {id: phra_sumen_shooting, kind: stand, name: Phra Athit Shooting Stall, lat: 13.76250, lon: 100.49550, minigame: strelnice}
+  - {id: hua_lamphong_taxi, kind: stand, name: Hua Lamphong Taxi Rank, lat: 13.73820, lon: 100.51650, minigame: taxi}
+  - {id: talat_noi_piskvorky, kind: cafe, name: Talat Noi Courtyard Cafe, lat: 13.73250, lon: 100.51250, minigame: piskvorky}
+  - {id: rommaninat_mill, kind: park, name: Rommaninat Park Benches, lat: 13.74700, lon: 100.50400, minigame: mlyn}
+  - {id: sam_yan_billiards, kind: bar, name: Sam Yan Billiard Hall, lat: 13.73300, lon: 100.52900, minigame: kulecnik}
+  - {id: banglamphu_cards, kind: cafe, name: Banglamphu Card Cafe, lat: 13.75900, lon: 100.49900, minigame: prsi}
+  - {id: siam_bowling, kind: cafe, name: Siam Square Bowl, lat: 13.74450, lon: 100.53300, minigame: bowling}
+  - {id: siam_whack, kind: stand, name: Siam Square Night Stall, lat: 13.74550, lon: 100.53450, minigame: krtek}
+  - {id: sathorn_drift, kind: plaza, name: Sathorn Pier Car Park, lat: 13.71950, lon: 100.51400, minigame: drift}
+  - {id: rama_iv_sprint, kind: plaza, name: Rama IV Road, lat: 13.73150, lon: 100.53000, minigame: sprint}
+  # Player garage (specs/cars.md)
+  - {id: si_phraya_garage, kind: garage, name: Si Phraya Car Park, lat: 13.73000, lon: 100.51700}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_yaowarat, kind: booth, name: Phone booth Yaowarat, lat: 13.74100, lon: 100.50700}
+  - {id: booth_silom, kind: booth, name: Phone booth Silom, lat: 13.72700, lon: 100.52700}
+  # BTS and MRT entrances (specs/travel.md): station name only, no operator, line colours or logos
+  - {id: subway_sanam_chai, kind: subway, name: Sanam Chai, lat: 13.74410, lon: 100.49420}
+  - {id: subway_sam_yot, kind: subway, name: Sam Yot, lat: 13.74660, lon: 100.50160}
+  - {id: subway_wat_mangkon, kind: subway, name: Wat Mangkon, lat: 13.74250, lon: 100.51000}
+  - {id: subway_hua_lamphong, kind: subway, name: Hua Lamphong, lat: 13.73770, lon: 100.51700}
+  - {id: subway_sam_yan, kind: subway, name: Sam Yan, lat: 13.73250, lon: 100.52940}
+  - {id: subway_si_lom, kind: subway, name: Si Lom, lat: 13.72900, lon: 100.53700}
+  - {id: subway_lumphini, kind: subway, name: Lumphini, lat: 13.72550, lon: 100.54550}
+  - {id: subway_siam, kind: subway, name: Siam, lat: 13.74560, lon: 100.53410}
+  - {id: subway_national_stadium, kind: subway, name: National Stadium, lat: 13.74650, lon: 100.52900}
+  - {id: subway_sala_daeng, kind: subway, name: Sala Daeng, lat: 13.72850, lon: 100.53430}
+  - {id: subway_chong_nonsi, kind: subway, name: Chong Nonsi, lat: 13.72360, lon: 100.52960}
+  - {id: subway_saphan_taksin, kind: subway, name: Saphan Taksin, lat: 13.71860, lon: 100.51430}
+  # River boat piers (X9, specs/travel.md v2): kind ferry, shown as "river boat", no operator or flag colours
+  - {id: ferry_tha_tien, kind: ferry, name: Tha Tien Pier, lat: 13.74630, lon: 100.49030}
+  - {id: ferry_tha_chang, kind: ferry, name: Tha Chang Pier, lat: 13.75250, lon: 100.49050}
+  - {id: ferry_ratchawong, kind: ferry, name: Ratchawong Pier, lat: 13.73830, lon: 100.50400}
+  - {id: ferry_si_phraya, kind: ferry, name: Si Phraya Pier, lat: 13.72900, lon: 100.51250}
+  - {id: ferry_sathorn, kind: ferry, name: Sathorn Pier, lat: 13.71870, lon: 100.51300}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_wat_arun_river, kind: photo, name: Wat Arun across the Chao Phraya, lat: 13.74550, lon: 100.49150, look: {lat: 13.74370, lon: 100.48890}, subject_m: 90}
+  - {id: photo_golden_mount, kind: photo, name: The Golden Mount above the rooftops, lat: 13.75250, lon: 100.50500, look: {lat: 13.75390, lon: 100.50670}, subject_m: 80}
+  - {id: photo_giant_swing, kind: photo, name: The red Giant Swing, lat: 13.75200, lon: 100.50100, look: {lat: 13.75160, lon: 100.50130}, subject_m: 30}
+  - {id: photo_yaowarat_signs, kind: photo, name: Neon canyon of Yaowarat Road, lat: 13.73950, lon: 100.51150, look: {lat: 13.74100, lon: 100.50850}, subject_m: 40}
+  - {id: photo_ong_ang_canal, kind: photo, name: Murals along Khlong Ong Ang, lat: 13.74450, lon: 100.50050, look: {lat: 13.74650, lon: 100.50050}, subject_m: 20}
+  - {id: photo_lumphini_lake, kind: photo, name: The Lumphini lake from Rama IV Road, lat: 13.72960, lon: 100.53860, look: {lat: 13.73150, lon: 100.54150}, subject_m: 60}
+  - {id: photo_silom_bts, kind: photo, name: The skytrain over Silom Road, lat: 13.72700, lon: 100.52900, look: {lat: 13.72500, lon: 100.52600}, subject_m: 30}
+  - {id: photo_taksin_river, kind: photo, name: River boats under Taksin Bridge, lat: 13.71950, lon: 100.51350, look: {lat: 13.71800, lon: 100.51200}, subject_m: 50}
+  # Shops and bars (specs/shops.md), fictional names; food = street-food stalls
+  - {id: food_yaowarat_noodles, kind: food, name: Yaowarat Noodle Cart, lat: 13.74000, lon: 100.51050}
+  - {id: food_pad_thai_banglamphu, kind: food, name: Banglamphu Pad Thai Stall, lat: 13.75850, lon: 100.49800}
+  - {id: food_silom_skewers, kind: food, name: Silom Skewer Grill, lat: 13.72750, lon: 100.53200}
+  - {id: food_mango_tha_tien, kind: food, name: Tha Tien Mango Sticky Rice, lat: 13.74550, lon: 100.49250}
+  - {id: souvenir_umbrella_sampeng, kind: souvenir, name: Sampeng Paper Umbrella Shop, lat: 13.74200, lon: 100.50350}
+  - {id: souvenir_silk_bang_rak, kind: souvenir, name: Bang Rak Silk House, lat: 13.72500, lon: 100.51700}
+  - {id: souvenir_kites_banglamphu, kind: souvenir, name: Banglamphu Kite Stall, lat: 13.76000, lon: 100.49700}
+  - {id: bar_silom, kind: bar, name: Bar Silom Soi 4, lat: 13.72900, lon: 100.53300}

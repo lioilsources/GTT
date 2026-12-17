@@ -717,7 +717,8 @@ items:
   - {id: M26-A4, milestone: M26, name: "matice parity pro rozsah M26 zelená", size: M, status: todo}
 
   # ---------- M27 – Bangkok (plans/M27_BANGKOK.md)
-  - {id: M27-S1, milestone: M27, name: "balíček Bangkok: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M27-S1, milestone: M27, name: "balíček Bangkok: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:38, done: 2026-12-18T00:05,
+     evidence: "PR shared/bangkok-pack (obsah, docs/citypack.md); balíček pack-bangkok-9e8210c55afd (4,5 MB), citypack validate bangkok projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1, Velký palác (X7) a jména ulic po králích"}
   - {id: M27-S2, milestone: M27, name: "Bangkok v klientech: registrace, balíček, paleta stylu W (F-216)", size: M, status: todo}
   - {id: M27-S3, milestone: M27, name: "grafika Bangkoku: style check W, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M27-S4, milestone: M27, name: "místní vozidla (Bangkok)", size: M, status: todo}
