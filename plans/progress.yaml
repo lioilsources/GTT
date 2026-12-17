@@ -6,7 +6,7 @@
 # reopened: list of {date, reason} when an item went back from hotovo/ověřeno (regression).
 # Dropped scope: M0 point 5 (Flutter web build) – replaced by D1, see docs/m0.md.
 
-milestones: [M0, D0, D1, D2, M1, D3, M3, M2, M4, M5, L, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20]
+milestones: [M0, D0, D1, D2, M1, D3, M3, M2, M4, M5, L, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27]
 
 items:
   # ---------- M0 – Hračka (scope)
@@ -631,6 +631,104 @@ items:
   - {id: M20-A2, milestone: M20, name: "60 fps (Buenos Aires) na obou telefonech", size: S, status: todo}
   - {id: M20-A3, milestone: M20, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
   - {id: M20-A4, milestone: M20, name: "matice parity pro rozsah M20 zelená", size: M, status: todo}
+
+  # ---------- M21 – Bombaj (plans/M21_BOMBAJ.md)
+  - {id: M21-S1, milestone: M21, name: "balíček Bombaj: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M21-S2, milestone: M21, name: "Bombaj v klientech: registrace, balíček, paleta stylu Q (F-210)", size: M, status: todo}
+  - {id: M21-S3, milestone: M21, name: "grafika Bombaje: style check Q, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
+  - {id: M21-S4, milestone: M21, name: "místní vozidla (Bombaj)", size: M, status: todo}
+  - {id: M21-S5, milestone: M21, name: "místní minihra Bombaje: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M21-S6, milestone: M21, name: "skity a pas (Bombaj)", size: M, status: todo}
+  - {id: M21-S7, milestone: M21, name: "rádio (Bombaj)", size: S, status: todo}
+  - {id: M21-S8, milestone: M21, name: "Spolu: místnost (Bombaj), nasazení serveru", size: S, status: todo}
+  - {id: M21-A1, milestone: M21, name: "citypack validate mumbai projde", size: S, status: todo}
+  - {id: M21-A2, milestone: M21, name: "60 fps (Bombaj) na obou telefonech", size: S, status: todo}
+  - {id: M21-A3, milestone: M21, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
+  - {id: M21-A4, milestone: M21, name: "matice parity pro rozsah M21 zelená", size: M, status: todo}
+
+  # ---------- M22 – Mexico City (plans/M22_MEXICO_CITY.md)
+  - {id: M22-S1, milestone: M22, name: "balíček Mexico City: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M22-S2, milestone: M22, name: "Mexico City v klientech: registrace, balíček, paleta stylu R (F-211)", size: M, status: todo}
+  - {id: M22-S3, milestone: M22, name: "grafika Mexico City: style check R, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
+  - {id: M22-S4, milestone: M22, name: "místní vozidla (Mexico City)", size: M, status: todo}
+  - {id: M22-S5, milestone: M22, name: "místní minihra Mexico City: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M22-S6, milestone: M22, name: "skity a pas (Mexico City)", size: M, status: todo}
+  - {id: M22-S7, milestone: M22, name: "rádio (Mexico City)", size: S, status: todo}
+  - {id: M22-S8, milestone: M22, name: "Spolu: místnost (Mexico City), nasazení serveru", size: S, status: todo}
+  - {id: M22-A1, milestone: M22, name: "citypack validate mexicocity projde", size: S, status: todo}
+  - {id: M22-A2, milestone: M22, name: "60 fps (Mexico City) na obou telefonech", size: S, status: todo}
+  - {id: M22-A3, milestone: M22, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
+  - {id: M22-A4, milestone: M22, name: "matice parity pro rozsah M22 zelená", size: M, status: todo}
+
+  # ---------- M23 – Miami (plans/M23_MIAMI.md)
+  - {id: M23-S1, milestone: M23, name: "balíček Miami: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M23-S2, milestone: M23, name: "Miami v klientech: registrace, balíček, paleta stylu S (F-212)", size: M, status: todo}
+  - {id: M23-S3, milestone: M23, name: "grafika Miami: style check S, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
+  - {id: M23-S4, milestone: M23, name: "místní vozidla (Miami)", size: M, status: todo}
+  - {id: M23-S5, milestone: M23, name: "místní minihra Miami: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M23-S6, milestone: M23, name: "skity a pas (Miami)", size: M, status: todo}
+  - {id: M23-S7, milestone: M23, name: "rádio (Miami)", size: S, status: todo}
+  - {id: M23-S8, milestone: M23, name: "Spolu: místnost (Miami), nasazení serveru", size: S, status: todo}
+  - {id: M23-A1, milestone: M23, name: "citypack validate miami projde", size: S, status: todo}
+  - {id: M23-A2, milestone: M23, name: "60 fps (Miami) na obou telefonech", size: S, status: todo}
+  - {id: M23-A3, milestone: M23, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
+  - {id: M23-A4, milestone: M23, name: "matice parity pro rozsah M23 zelená", size: M, status: todo}
+
+  # ---------- M24 – Sydney (plans/M24_SYDNEY.md)
+  - {id: M24-S1, milestone: M24, name: "balíček Sydney: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M24-S2, milestone: M24, name: "Sydney v klientech: registrace, balíček, paleta stylu T (F-213)", size: M, status: todo}
+  - {id: M24-S3, milestone: M24, name: "grafika Sydney: style check T, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
+  - {id: M24-S4, milestone: M24, name: "místní vozidla (Sydney)", size: M, status: todo}
+  - {id: M24-S5, milestone: M24, name: "místní minihra Sydney: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M24-S6, milestone: M24, name: "skity a pas (Sydney)", size: M, status: todo}
+  - {id: M24-S7, milestone: M24, name: "rádio (Sydney)", size: S, status: todo}
+  - {id: M24-S8, milestone: M24, name: "Spolu: místnost (Sydney), nasazení serveru", size: S, status: todo}
+  - {id: M24-A1, milestone: M24, name: "citypack validate sydney projde", size: S, status: todo}
+  - {id: M24-A2, milestone: M24, name: "60 fps (Sydney) na obou telefonech", size: S, status: todo}
+  - {id: M24-A3, milestone: M24, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
+  - {id: M24-A4, milestone: M24, name: "matice parity pro rozsah M24 zelená", size: M, status: todo}
+
+  # ---------- M25 – Soul (plans/M25_SOUL.md)
+  - {id: M25-S1, milestone: M25, name: "balíček Soul: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M25-S2, milestone: M25, name: "Soul v klientech: registrace, balíček, paleta stylu U (F-214)", size: M, status: todo}
+  - {id: M25-S3, milestone: M25, name: "grafika Soulu: style check U, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
+  - {id: M25-S4, milestone: M25, name: "místní vozidla (Soul)", size: M, status: todo}
+  - {id: M25-S5, milestone: M25, name: "místní minihra Soulu: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M25-S6, milestone: M25, name: "skity a pas (Soul)", size: M, status: todo}
+  - {id: M25-S7, milestone: M25, name: "rádio (Soul)", size: S, status: todo}
+  - {id: M25-S8, milestone: M25, name: "Spolu: místnost (Soul), nasazení serveru", size: S, status: todo}
+  - {id: M25-A1, milestone: M25, name: "citypack validate seoul projde", size: S, status: todo}
+  - {id: M25-A2, milestone: M25, name: "60 fps (Soul) na obou telefonech", size: S, status: todo}
+  - {id: M25-A3, milestone: M25, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
+  - {id: M25-A4, milestone: M25, name: "matice parity pro rozsah M25 zelená", size: M, status: todo}
+
+  # ---------- M26 – Káhira (plans/M26_KAHIRA.md)
+  - {id: M26-S1, milestone: M26, name: "balíček Káhira: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M26-S2, milestone: M26, name: "Káhira v klientech: registrace, balíček, paleta stylu V (F-215)", size: M, status: todo}
+  - {id: M26-S3, milestone: M26, name: "grafika Káhiry: style check V, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
+  - {id: M26-S4, milestone: M26, name: "místní vozidla (Káhira)", size: M, status: todo}
+  - {id: M26-S5, milestone: M26, name: "místní minihra Káhiry: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M26-S6, milestone: M26, name: "skity a pas (Káhira)", size: M, status: todo}
+  - {id: M26-S7, milestone: M26, name: "rádio (Káhira)", size: S, status: todo}
+  - {id: M26-S8, milestone: M26, name: "Spolu: místnost (Káhira), nasazení serveru", size: S, status: todo}
+  - {id: M26-A1, milestone: M26, name: "citypack validate cairo projde", size: S, status: todo}
+  - {id: M26-A2, milestone: M26, name: "60 fps (Káhira) na obou telefonech", size: S, status: todo}
+  - {id: M26-A3, milestone: M26, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
+  - {id: M26-A4, milestone: M26, name: "matice parity pro rozsah M26 zelená", size: M, status: todo}
+
+  # ---------- M27 – Bangkok (plans/M27_BANGKOK.md)
+  - {id: M27-S1, milestone: M27, name: "balíček Bangkok: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M27-S2, milestone: M27, name: "Bangkok v klientech: registrace, balíček, paleta stylu W (F-216)", size: M, status: todo}
+  - {id: M27-S3, milestone: M27, name: "grafika Bangkoku: style check W, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
+  - {id: M27-S4, milestone: M27, name: "místní vozidla (Bangkok)", size: M, status: todo}
+  - {id: M27-S5, milestone: M27, name: "místní minihra Bangkoku: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M27-S6, milestone: M27, name: "skity a pas (Bangkok)", size: M, status: todo}
+  - {id: M27-S7, milestone: M27, name: "rádio (Bangkok)", size: S, status: todo}
+  - {id: M27-S8, milestone: M27, name: "Spolu: místnost (Bangkok), nasazení serveru", size: S, status: todo}
+  - {id: M27-A1, milestone: M27, name: "citypack validate bangkok projde", size: S, status: todo}
+  - {id: M27-A2, milestone: M27, name: "60 fps (Bangkok) na obou telefonech", size: S, status: todo}
+  - {id: M27-A3, milestone: M27, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
+  - {id: M27-A4, milestone: M27, name: "matice parity pro rozsah M27 zelená", size: M, status: todo}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
   tests: {total: 3408, passing: 3408, measured: 2026-12-10T21:51}   # metro progress --tests

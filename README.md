@@ -24,7 +24,7 @@ Zadání: [Prompts/](Prompts/) (00–07), postup: [plans/PROGRESS.md](plans/PROG
 | Testy | 3408 / 3408 prochází (2026-12-10T21:51) |
 | Funkce (`parity.yaml`) | 170 v obou klientech, 0 jen web, 0 jen Flutter, 1 rozpracováno |
 
-_Stav k 2026-12-13, generuje `metro progress`._
+_Stav k 2026-12-17, generuje `metro progress`._
 <!-- /metro:status -->
 
 ## Parametry URL (web)
