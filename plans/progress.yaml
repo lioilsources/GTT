@@ -705,7 +705,7 @@ items:
 
   # ---------- M26 – Káhira (plans/M26_KAHIRA.md)
   - {id: M26-S1, milestone: M26, name: "balíček Káhira: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:36, done: 2026-12-18T00:15,
-     evidence: "PR shared/cairo-pack (obsah content/cities/cairo, docs/citypack.md); balíček pack-cairo-fb6dd06e6fc5 (5,1 MB), citypack validate cairo projde, spoty dosažitelné ze startu; na Ol1novi: rozsah X1, jména stanic metra po politicích (X7), Gíza (X1)"}
+     evidence: "PR shared/cairo-pack (obsah content/cities/cairo, texty pohlednic en/cs, docs/citypack.md); balíček pack-cairo-fb6dd06e6fc5 (5,1 MB), citypack validate cairo projde, spoty dosažitelné ze startu; na Ol1novi: rozsah X1, jména stanic metra po politicích (X7), Gíza (X1)"}
   - {id: M26-S2, milestone: M26, name: "Káhira v klientech: registrace, balíček, paleta stylu V (F-215)", size: M, status: todo}
   - {id: M26-S3, milestone: M26, name: "grafika Káhiry: style check V, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M26-S4, milestone: M26, name: "místní vozidla (Káhira)", size: M, status: todo}
