@@ -97,7 +97,7 @@ def main():
             print(f"  cs-CZ: {cs} / Město {cs} ke stažení do hry.")
             if dry:
                 continue
-            p = call("PATCH", f"/{PACKAGE}/oneTimeProducts/{pid}?allowMissing=true&updateMask=listings,purchaseOptions"
+            p = call("PATCH", f"/{PACKAGE}/onetimeproducts/{pid}?allowMissing=true&updateMask=listings,purchaseOptions"
                      f"&regionsVersion.version={urllib.parse.quote(version, safe='')}", {
                 "packageName": PACKAGE, "productId": pid,
                 "listings": [
