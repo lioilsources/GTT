@@ -1,0 +1,59 @@
+# Curated Mexico City spots (same rules as nyc/spots.yaml). City-only catalog games of other cities
+# are not used; kviz has no Mexico City bank yet. Mexico City's own games come with their PRs (X8).
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+spots:
+  - {id: zocalo_square, kind: plaza, name: Zócalo, lat: 19.43264, lon: -99.13320}
+  - {id: alameda_park, kind: park, name: Alameda Central, lat: 19.43560, lon: -99.14450}
+  - {id: parque_mexico_park, kind: park, name: Parque México, lat: 19.41150, lon: -99.16950}
+  - {id: parque_espana_park, kind: park, name: Parque España, lat: 19.41510, lon: -99.17126}
+  # Minigames (9.5): each on a fitting place
+  - {id: garibaldi_matches, kind: bar, name: Cantina El Mariachi Viejo, lat: 19.44000, lon: -99.13850, minigame: sirky}
+  - {id: regina_cards, kind: bar, name: Pulquería del Callejón, lat: 19.42750, lon: -99.13550, minigame: oko}
+  - {id: alameda_draughts, kind: park, name: Mesas de la Alameda, lat: 19.43600, lon: -99.14550, minigame: dama}
+  - {id: madero_dice, kind: cafe, name: Café de los Dados, lat: 19.43370, lon: -99.13850, minigame: desetitisic}
+  - {id: zona_rosa_darts, kind: bar, name: Pub Génova, lat: 19.42450, lon: -99.16300, minigame: sipky}
+  - {id: chapultepec_shooting, kind: stand, name: Tiro al Blanco del Bosque, lat: 19.42250, lon: -99.17900, minigame: strelnice}
+  - {id: reforma_taxi, kind: stand, name: Sitio de taxis Reforma, lat: 19.43050, lon: -99.15800, minigame: taxi}
+  - {id: condesa_piskvorky, kind: cafe, name: Café Ámsterdam, lat: 19.41250, lon: -99.17200, minigame: piskvorky}
+  - {id: rio_mill, kind: park, name: Bancas de la Plaza Río de Janeiro, lat: 19.42080, lon: -99.16080, minigame: mlyn}
+  - {id: bucareli_billiards, kind: bar, name: Billar Bucareli, lat: 19.42700, lon: -99.15300, minigame: kulecnik}
+  - {id: roma_cards, kind: cafe, name: Café Orizaba, lat: 19.41700, lon: -99.15900, minigame: prsi}
+  - {id: insurgentes_bowling, kind: cafe, name: Boliche Insurgentes, lat: 19.40700, lon: -99.16800, minigame: bowling}
+  - {id: revolucion_drift, kind: plaza, name: Explanada de la Revolución, lat: 19.43550, lon: -99.15400, minigame: drift}
+  - {id: reforma_start, kind: plaza, name: Paseo de la Reforma, lat: 19.42950, lon: -99.16150, minigame: sprint}
+  # Player garage (specs/cars.md)
+  - {id: tabacalera_garage, kind: garage, name: Garaje Tabacalera, lat: 19.43750, lon: -99.15650}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_centro, kind: booth, name: Phone booth Centro, lat: 19.43150, lon: -99.13700}
+  - {id: booth_condesa, kind: booth, name: Phone booth Condesa, lat: 19.41350, lon: -99.17500}
+  # Metro entrances (specs/travel.md): no official logos or pictograms, station name only (X9)
+  - {id: subway_zocalo, kind: subway, name: Zócalo/Tenochtitlan, lat: 19.43260, lon: -99.13240}
+  - {id: subway_allende, kind: subway, name: Allende, lat: 19.43563, lon: -99.13717}
+  - {id: subway_bellas_artes, kind: subway, name: Bellas Artes, lat: 19.43640, lon: -99.14170}
+  - {id: subway_hidalgo, kind: subway, name: Hidalgo, lat: 19.43730, lon: -99.14710}
+  - {id: subway_san_juan_de_letran, kind: subway, name: San Juan de Letrán, lat: 19.43150, lon: -99.14180}
+  - {id: subway_salto_del_agua, kind: subway, name: Salto del Agua, lat: 19.42693, lon: -99.14332}
+  - {id: subway_balderas, kind: subway, name: Balderas, lat: 19.42675, lon: -99.14928}
+  - {id: subway_cuauhtemoc, kind: subway, name: Cuauhtémoc, lat: 19.42565, lon: -99.15461}
+  - {id: subway_insurgentes, kind: subway, name: Insurgentes, lat: 19.42330, lon: -99.16300}
+  - {id: subway_sevilla, kind: subway, name: Sevilla, lat: 19.42150, lon: -99.17103}
+  - {id: subway_chapultepec, kind: subway, name: Chapultepec, lat: 19.42080, lon: -99.17620}
+  - {id: subway_revolucion, kind: subway, name: Revolución, lat: 19.43909, lon: -99.15410}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_zocalo_catedral, kind: photo, name: The cathedral across the Zócalo, lat: 19.43150, lon: -99.13330, look: {lat: 19.43440, lon: -99.13310}, subject_m: 70}
+  - {id: photo_bellas_artes_dome, kind: photo, name: The marble palace from the Alameda, lat: 19.43570, lon: -99.14300, look: {lat: 19.43547, lon: -99.14126}, subject_m: 60}
+  - {id: photo_torre_madero, kind: photo, name: The tower at the end of Madero, lat: 19.43380, lon: -99.13800, look: {lat: 19.43390, lon: -99.14060}, subject_m: 180}
+  - {id: photo_angel_reforma, kind: photo, name: The golden angel down the Reforma, lat: 19.42820, lon: -99.16450, look: {lat: 19.42697, lon: -99.16771}, subject_m: 50}
+  - {id: photo_revolucion_dome, kind: photo, name: The dome over the Plaza de la República, lat: 19.43450, lon: -99.15350, look: {lat: 19.43617, lon: -99.15462}, subject_m: 70}
+  - {id: photo_castillo_hill, kind: photo, name: The castle on the hill from the lake, lat: 19.42300, lon: -99.18350, look: {lat: 19.42049, lon: -99.18187}, subject_m: 60}
+  - {id: photo_condesa_jacarandas, kind: photo, name: Shaded walk around Parque México, lat: 19.41280, lon: -99.16820, look: {lat: 19.41220, lon: -99.16936}, subject_m: 40}
+  - {id: photo_garibaldi, kind: photo, name: Mariachi square at dusk, lat: 19.44000, lon: -99.14000, look: {lat: 19.44069, lon: -99.13906}, subject_m: 40}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_taqueria_madero, kind: food, name: Taquería El Pastorcito, lat: 19.43280, lon: -99.13950}
+  - {id: food_tamales_roma, kind: food, name: Tamales Doña Lupita, lat: 19.41650, lon: -99.16100}
+  - {id: food_taqueria_condesa, kind: food, name: Taquería La Glorieta, lat: 19.41100, lon: -99.17300}
+  - {id: food_churros_centro, kind: food, name: Churros del Centro, lat: 19.43000, lon: -99.13950}
+  - {id: souvenir_artesanias_ciudadela, kind: souvenir, name: Artesanías La Ciudadela, lat: 19.42950, lon: -99.14850}
+  - {id: souvenir_alebrijes_centro, kind: souvenir, name: Alebrijes del Centro, lat: 19.43500, lon: -99.13550}
+  - {id: souvenir_papel_picado_roma, kind: souvenir, name: Taller de Papel Picado, lat: 19.41900, lon: -99.15800}
+  - {id: bar_cantina_centro, kind: bar, name: Cantina La Tezontle, lat: 19.43450, lon: -99.13650}
