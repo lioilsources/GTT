@@ -2039,6 +2039,56 @@ export type MessageKey =
   | "lm_palacio_aguas_corrientes_text"
   | "lm_teatro_grand_splendid_title"
   | "lm_teatro_grand_splendid_text"
+  | "lm_zocalo_mx_title"
+  | "lm_zocalo_mx_text"
+  | "lm_catedral_metropolitana_mx_title"
+  | "lm_catedral_metropolitana_mx_text"
+  | "lm_templo_mayor_title"
+  | "lm_templo_mayor_text"
+  | "lm_bellas_artes_mx_title"
+  | "lm_bellas_artes_mx_text"
+  | "lm_torre_latinoamericana_title"
+  | "lm_torre_latinoamericana_text"
+  | "lm_palacio_postal_title"
+  | "lm_palacio_postal_text"
+  | "lm_casa_azulejos_title"
+  | "lm_casa_azulejos_text"
+  | "lm_alameda_central_title"
+  | "lm_alameda_central_text"
+  | "lm_angel_independencia_title"
+  | "lm_angel_independencia_text"
+  | "lm_monumento_revolucion_title"
+  | "lm_monumento_revolucion_text"
+  | "lm_castillo_chapultepec_title"
+  | "lm_castillo_chapultepec_text"
+  | "lm_museo_antropologia_title"
+  | "lm_museo_antropologia_text"
+  | "lm_lago_chapultepec_title"
+  | "lm_lago_chapultepec_text"
+  | "lm_plaza_garibaldi_title"
+  | "lm_plaza_garibaldi_text"
+  | "lm_san_ildefonso_title"
+  | "lm_san_ildefonso_text"
+  | "lm_palacio_iturbide_title"
+  | "lm_palacio_iturbide_text"
+  | "lm_museo_franz_mayer_title"
+  | "lm_museo_franz_mayer_text"
+  | "lm_la_profesa_title"
+  | "lm_la_profesa_text"
+  | "lm_mercado_san_juan_title"
+  | "lm_mercado_san_juan_text"
+  | "lm_parque_mexico_title"
+  | "lm_parque_mexico_text"
+  | "lm_plaza_rio_de_janeiro_title"
+  | "lm_plaza_rio_de_janeiro_text"
+  | "lm_fuente_cibeles_title"
+  | "lm_fuente_cibeles_text"
+  | "lm_diana_cazadora_title"
+  | "lm_diana_cazadora_text"
+  | "lm_monumento_cuauhtemoc_title"
+  | "lm_monumento_cuauhtemoc_text"
+  | "lm_glorieta_insurgentes_title"
+  | "lm_glorieta_insurgentes_text"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -4078,6 +4128,56 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_palacio_aguas_corrientes_text: "Za touto pohádkovou fasádou z glazované terakoty, dokončenou roku 1894, se skrývají obří nádrže pitné vody. Průčelí tvoří asi 170 tisíc keramických dílů dovezených z Anglie.",
     lm_teatro_grand_splendid_title: "Teatro Grand Splendid",
     lm_teatro_grand_splendid_text: "Divadlo s malovanou kupolí otevřené roku 1919 později hostilo jedno z prvních rozhlasových studií ve městě. Dnes jsou jeho hlediště, lóže i jeviště plné knihoven.",
+    lm_zocalo_mx_title: "Zócalo",
+    lm_zocalo_mx_text: "Jedno z největších městských náměstí na světě, vyměřené na obřadním srdci aztéckého Tenochtitlanu. Holou kamennou plochu zaplňují tanečníci, trhy a koncerty.",
+    lm_catedral_metropolitana_mx_title: "Catedral Metropolitana",
+    lm_catedral_metropolitana_mx_text: "Stavěla se skoro tři století od roku 1573 a mísí renesanci, baroko i klasicismus. Měkké dno bývalého jezera ji naklonilo a inženýři její sedání hlídají dodnes.",
+    lm_templo_mayor_title: "Templo Mayor",
+    lm_templo_mayor_text: "Velká dvojitá pyramida Tenochtitlanu, sedmkrát přestavěná slupka přes slupku. Ruiny vyšly najevo roku 1978, když elektrikáři narazili na obří tesaný kamenný kotouč.",
+    lm_bellas_artes_mx_title: "Palacio de Bellas Artes",
+    lm_bellas_artes_mx_text: "Bílý mramorový palác opery s oranžovou kachlovou kupolí, začatý roku 1904 a dokončený 1934. Zvenku secese, uvnitř art deco, a každý rok o kousek klesá.",
+    lm_torre_latinoamericana_title: "Torre Latinoamericana",
+    lm_torre_latinoamericana_text: "Dokončena roku 1956 jako jeden z prvních mrakodrapů na měkké, zemětřesením ohrožené půdě. Velké zemětřesení roku 1985 přečkala bez úhony a z horních pater je vidět celé Centro.",
+    lm_palacio_postal_title: "Palacio Postal",
+    lm_palacio_postal_text: "Hlavní pošta z roku 1907, kamenný palác v benátské gotice. Uvnitř se mezi bronzovými schodišti a zlacenými přepážkami dodnes prodávají známky.",
+    lm_casa_azulejos_title: "Casa de los Azulejos",
+    lm_casa_azulejos_text: "Palác z osmnáctého století, jehož celé průčelí kryjí modrobílé kachle z Puebly. Podle legendy je nechal obložit líný syn, aby otci dokázal, že se mýlil.",
+    lm_alameda_central_title: "Alameda Central",
+    lm_alameda_central_text: "Nejstarší veřejný park v Americe, založený roku 1592 na místě bývalého trhu. Fontány, topoly a bílé lavičky lemují cesty vedle mramorového paláce.",
+    lm_angel_independencia_title: "Ángel de la Independencia",
+    lm_angel_independencia_text: "Vysoký sloup z roku 1910 se zlacenou okřídlenou postavou na vrcholu, uprostřed kruhového objezdu na Reformě. Město kolem něj klesá, a tak se k jeho patě postupně přidávaly schody.",
+    lm_monumento_revolucion_title: "Monumento a la Revolución",
+    lm_monumento_revolucion_text: "Ocelová žebra kupole parlamentu, který se nikdy nedostavěl. Ve třicátých letech je obložili kamenem a vznikl oblouk s vyhlídkou pod měděnou kupolí.",
+    lm_castillo_chapultepec_title: "Castillo de Chapultepec",
+    lm_castillo_chapultepec_text: "Palác na vrcholu kopce Chapultepec, jediný královský zámek v Americe. Z jeho teras a sálů s vitrážemi vede Reforma přímo k Centru.",
+    lm_museo_antropologia_title: "Museo Nacional de Antropología",
+    lm_museo_antropologia_text: "Nádvoří kryje obří betonový deštník nesený jediným tesaným sloupem, ze kterého padá vodní clona. V sálech je velký aztécký Kámen slunce.",
+    lm_lago_chapultepec_title: "Lago de Chapultepec",
+    lm_lago_chapultepec_text: "Malé jezero v nejstarší části lesa, kde se už přes sto let půjčují loďky na vesla. O hladinu se kachny a volavky dělí s nedělními rodinami.",
+    lm_plaza_garibaldi_title: "Plaza Garibaldi",
+    lm_plaza_garibaldi_text: "Náměstí mariačů, kteří tu ve stříbrem zdobených oblecích čekají, až si je někdo najme na písničku. Večer tu hrají desítky kapel najednou.",
+    lm_san_ildefonso_title: "Antiguo Colegio de San Ildefonso",
+    lm_san_ildefonso_text: "Jezuitská kolej ze šestnáctého století se třemi nádvořími. Ve dvacátých letech pokryli mladí malíři její zdi prvními velkými nástěnnými malbami ve městě.",
+    lm_palacio_iturbide_title: "Palacio de Iturbide",
+    lm_palacio_iturbide_text: "Barokní městský palác z osmdesátých let osmnáctého století s vysokým tesaným portálem v ulici Madero. Jeho nádvoří s arkádami je dnes galerie otevřená kolemjdoucím.",
+    lm_museo_franz_mayer_title: "Museo Franz Mayer",
+    lm_museo_franz_mayer_text: "Bývalá nemocnice u Alamedy, kde je dnes celoživotní sbírka stříbra, keramiky, nábytku a látek. Tiché nádvoří s ambitem je skrytým místem k odpočinku.",
+    lm_la_profesa_title: "La Profesa",
+    lm_la_profesa_text: "Kostel z červeného kamene tezontle na rohu ulice Madero, dokončený roku 1720. Jako velká část Centra poklesl a jeho podlaha dnes leží pod úrovní ulice.",
+    lm_mercado_san_juan_title: "Mercado de San Juan",
+    lm_mercado_san_juan_text: "Trh kuchařů: vzácné sýry, exotické ovoce, zvěřina a mořské plody naskládané v úzkých uličkách. Kuchaři z celého města sem chodí nakupovat za úsvitu.",
+    lm_parque_mexico_title: "Parque México",
+    lm_parque_mexico_text: "Srdce Condesy, založené ve dvacátých letech na bývalém dostihovém závodišti, takže ulice kolem stále vedou do oválu. Každé ráno ho zaplní psi, běžci a jakarandy.",
+    lm_plaza_rio_de_janeiro_title: "Plaza Río de Janeiro",
+    lm_plaza_rio_de_janeiro_text: "Zelené náměstí v Romě s kopií Michelangelova Davida uprostřed fontány. Kolem stojí jedny z nejkrásnějších domů čtvrti z počátku dvacátého století.",
+    lm_fuente_cibeles_title: "Fuente de Cibeles",
+    lm_fuente_cibeles_text: "Kopie madridské bohyně na voze taženém lvy, dar zdejších Španělů z roku 1980. Její kruhový objezd spojuje Romu a Condesu.",
+    lm_diana_cazadora_title: "Diana Cazadora",
+    lm_diana_cazadora_text: "Bronzová lovkyně mířící do nebe z fontány na Reformě, odlitá roku 1942. Její nahota vzbudila takový rozruch, že asi dvacet let nosila bronzové kalhotky.",
+    lm_monumento_cuauhtemoc_title: "Monumento a Cuauhtémoc",
+    lm_monumento_cuauhtemoc_text: "Pomník posledního aztéckého vládce z roku 1887 na křižovatce Reformy a Insurgentes. Jeho kamenný podstavec mísí staromexické a evropské motivy.",
+    lm_glorieta_insurgentes_title: "Glorieta de Insurgentes",
+    lm_glorieta_insurgentes_text: "Zapuštěné kruhové náměstí pod obřím kruhovým objezdem, kam se chodí tunely z ulice. Nad ním vede Insurgentes, jedna z nejdelších tříd na světě.",
   },
   "en": {
     appTitle: "Metropole",
@@ -6115,6 +6215,56 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_palacio_aguas_corrientes_text: "Behind this fairy-tale palace of glazed terracotta, finished in 1894, hide giant tanks of drinking water. Its facade is made of some 170,000 ceramic pieces shipped from England.",
     lm_teatro_grand_splendid_title: "Teatro Grand Splendid",
     lm_teatro_grand_splendid_text: "Opened in 1919 as a theatre with a painted ceiling dome, it later became one of the first radio studios in the city. Today its stalls, boxes and stage are filled with bookshelves.",
+    lm_zocalo_mx_title: "Zócalo",
+    lm_zocalo_mx_text: "One of the largest city squares in the world, laid out on the ceremonial heart of Aztec Tenochtitlan. Its bare stone floor fills with dancers, markets and concerts.",
+    lm_catedral_metropolitana_mx_title: "Catedral Metropolitana",
+    lm_catedral_metropolitana_mx_text: "Built over nearly three centuries from 1573, it mixes Renaissance, Baroque and Neoclassical work. The heavy lake-bed soil has made it lean, and engineers still watch it settle.",
+    lm_templo_mayor_title: "Templo Mayor",
+    lm_templo_mayor_text: "The great twin pyramid of Tenochtitlan, rebuilt seven times one shell over another. Its ruins came to light in 1978 when electricians found a huge carved stone disc.",
+    lm_bellas_artes_mx_title: "Palacio de Bellas Artes",
+    lm_bellas_artes_mx_text: "A white marble opera palace with an orange-tiled dome, begun in 1904 and finished in 1934. Outside it is Art Nouveau, inside Art Deco, and it sinks a little every year.",
+    lm_torre_latinoamericana_title: "Torre Latinoamericana",
+    lm_torre_latinoamericana_text: "Finished in 1956 as one of the first skyscrapers built on soft, earthquake-prone ground. It rode out the great quake of 1985 unharmed, and its top floors look over the whole Centro.",
+    lm_palacio_postal_title: "Palacio Postal",
+    lm_palacio_postal_text: "The main post office of 1907, a stone palace in Venetian Gothic style. Inside, bronze stairways and gilded counters still sell stamps.",
+    lm_casa_azulejos_title: "Casa de los Azulejos",
+    lm_casa_azulejos_text: "An eighteenth-century palace whose whole facade is covered in blue and white tiles from Puebla. Legend says a lazy son had them put up to prove his father wrong.",
+    lm_alameda_central_title: "Alameda Central",
+    lm_alameda_central_text: "The oldest public park in the Americas, laid out in 1592 on a former market. Fountains, poplars and white benches line its paths beside the marble palace.",
+    lm_angel_independencia_title: "Ángel de la Independencia",
+    lm_angel_independencia_text: "A tall column of 1910 crowned by a gilded winged figure, set in a roundabout of the Reforma. Because the city sinks around it, steps had to be added to its base over the years.",
+    lm_monumento_revolucion_title: "Monumento a la Revolución",
+    lm_monumento_revolucion_text: "Steel ribs meant for a parliament dome that was never finished. In the 1930s they were clad in stone and became an arch with a lookout under the copper dome.",
+    lm_castillo_chapultepec_title: "Castillo de Chapultepec",
+    lm_castillo_chapultepec_text: "A palace on top of the Chapultepec hill, the only royal castle in the Americas. From its terraces and stained-glass halls the Reforma runs straight towards the Centro.",
+    lm_museo_antropologia_title: "Museo Nacional de Antropología",
+    lm_museo_antropologia_text: "Its courtyard is roofed by a vast concrete umbrella held up by a single carved column with a curtain of falling water. The halls hold the great Aztec Sun Stone.",
+    lm_lago_chapultepec_title: "Lago de Chapultepec",
+    lm_lago_chapultepec_text: "A small lake in the oldest part of the forest, where rowing boats have been for hire for over a century. Ducks and herons share it with Sunday families.",
+    lm_plaza_garibaldi_title: "Plaza Garibaldi",
+    lm_plaza_garibaldi_text: "The square of the mariachis, who wait here in silver-studded suits to be hired for a song. In the evening dozens of bands play at once.",
+    lm_san_ildefonso_title: "Antiguo Colegio de San Ildefonso",
+    lm_san_ildefonso_text: "A Jesuit college of the sixteenth century with three courtyards. In the 1920s young painters covered its walls with the first great murals of the city.",
+    lm_palacio_iturbide_title: "Palacio de Iturbide",
+    lm_palacio_iturbide_text: "A Baroque town palace of the 1780s with a tall carved stone portal on Madero street. Its arcaded courtyard is now a gallery open to passers-by.",
+    lm_museo_franz_mayer_title: "Museo Franz Mayer",
+    lm_museo_franz_mayer_text: "An old hospital beside the Alameda that now holds a collector's lifetime of silver, ceramics, furniture and textiles. Its quiet cloister garden is a hidden rest stop.",
+    lm_la_profesa_title: "La Profesa",
+    lm_la_profesa_text: "A church of red tezontle stone at the corner of Madero, finished in 1720. Like much of the Centro it has sunk, and its floor now lies below the street.",
+    lm_mercado_san_juan_title: "Mercado de San Juan",
+    lm_mercado_san_juan_text: "The market of cooks: rare cheeses, exotic fruit, game and seafood stacked in narrow aisles. Chefs from all over the city shop here at dawn.",
+    lm_parque_mexico_title: "Parque México",
+    lm_parque_mexico_text: "The heart of Condesa, laid out in the 1920s on a former racetrack, so the streets around it still run in an oval. Dogs, joggers and jacarandas fill it every morning.",
+    lm_plaza_rio_de_janeiro_title: "Plaza Río de Janeiro",
+    lm_plaza_rio_de_janeiro_text: "A leafy square in Roma with a copy of Michelangelo's David in the middle of its fountain. Around it stand some of the finest early twentieth-century houses of the district.",
+    lm_fuente_cibeles_title: "Fuente de Cibeles",
+    lm_fuente_cibeles_text: "A copy of Madrid's goddess on her lion-drawn chariot, given by Spanish residents in 1980. Its roundabout joins Roma and Condesa.",
+    lm_diana_cazadora_title: "Diana Cazadora",
+    lm_diana_cazadora_text: "A bronze huntress aiming at the sky from a fountain on the Reforma, cast in 1942. Her nudity caused such a stir that she wore bronze briefs for some twenty years.",
+    lm_monumento_cuauhtemoc_title: "Monumento a Cuauhtémoc",
+    lm_monumento_cuauhtemoc_text: "A monument of 1887 to the last Aztec ruler, standing where the Reforma crosses Insurgentes. Its stone base mixes ancient Mexican motifs with European ones.",
+    lm_glorieta_insurgentes_title: "Glorieta de Insurgentes",
+    lm_glorieta_insurgentes_text: "A sunken round plaza under a huge roundabout, reached through tunnels from the street. Insurgentes, one of the longest avenues in the world, passes overhead.",
   },
 };
 
