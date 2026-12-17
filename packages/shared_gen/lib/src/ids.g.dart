@@ -19,6 +19,7 @@ enum CityId {
   tehran('tehran', "Tehran"),
   jakarta('jakarta', "Jakarta"),
   buenosaires('buenosaires', "Buenos Aires"),
+  mexicocity('mexicocity', "Mexico City"),
   mumbai('mumbai', "Mumbai"),
   ;
 

@@ -1,0 +1,31 @@
+# Hand-curated Mexico City landmarks (same rules as nyc/landmarks.yaml). Building points checked against named Overture buildings (M22); Ol1n checks.
+# R10 / X5: churches, museums, monuments, markets and parks by their real name; the Casa de los Azulejos
+# only as a house (no restaurant), no hotels, department stores or banks. X7: no Palacio Nacional,
+# Senate, Los Pinos or Campo Marte; the Zócalo only as a square (no flag); the Ángel de la Independencia
+# and the Monumento a la Revolución only as architecture; the cathedral and churches only from outside.
+landmarks:
+  - {id: zocalo_mx, name: Zócalo, lat: 19.43264, lon: -99.13320, kind: plaza, hero: true}
+  - {id: catedral_metropolitana_mx, name: Catedral Metropolitana, lat: 19.43440, lon: -99.13310, height_m: 67, hero: true}
+  - {id: templo_mayor, name: Templo Mayor, lat: 19.43491, lon: -99.13146, kind: plaza, hero: true}
+  - {id: bellas_artes_mx, name: Palacio de Bellas Artes, lat: 19.43547, lon: -99.14126, height_m: 53, hero: true}
+  - {id: torre_latinoamericana, name: Torre Latinoamericana, lat: 19.43387, lon: -99.14061, height_m: 182, hero: true}
+  - {id: palacio_postal, name: Palacio Postal, lat: 19.43563, lon: -99.14029, height_m: 25, hero: true}
+  - {id: casa_azulejos, name: Casa de los Azulejos, lat: 19.43435, lon: -99.14012, height_m: 15, hero: true}
+  - {id: alameda_central, name: Alameda Central, lat: 19.43573, lon: -99.14400, kind: plaza, hero: true}
+  - {id: angel_independencia, name: Ángel de la Independencia, lat: 19.42697, lon: -99.16771, kind: plaza, hero: true}
+  - {id: monumento_revolucion, name: Monumento a la Revolución, lat: 19.43617, lon: -99.15462, height_m: 67, hero: true}
+  - {id: castillo_chapultepec, name: Castillo de Chapultepec, lat: 19.42049, lon: -99.18187, height_m: 20, hero: true}
+  - {id: museo_antropologia, name: Museo Nacional de Antropología, lat: 19.42608, lon: -99.18684, height_m: 15, hero: true}
+  - {id: lago_chapultepec, name: Lago de Chapultepec, lat: 19.42310, lon: -99.18544, kind: plaza, hero: true}
+  - {id: plaza_garibaldi, name: Plaza Garibaldi, lat: 19.44069, lon: -99.13906, kind: plaza, hero: true}
+  - {id: san_ildefonso, name: Antiguo Colegio de San Ildefonso, lat: 19.43606, lon: -99.13081, height_m: 15, hero: true}
+  - {id: palacio_iturbide, name: Palacio de Iturbide, lat: 19.43362, lon: -99.13904, height_m: 18, hero: true}
+  - {id: museo_franz_mayer, name: Museo Franz Mayer, lat: 19.43729, lon: -99.14330, height_m: 12, hero: true}
+  - {id: la_profesa, name: La Profesa, lat: 19.43384, lon: -99.13653, height_m: 30, hero: true}
+  - {id: mercado_san_juan, name: Mercado de San Juan, lat: 19.42998, lon: -99.14458, height_m: 8, hero: true}
+  - {id: parque_mexico, name: Parque México, lat: 19.41220, lon: -99.16936, kind: plaza, hero: true}
+  - {id: plaza_rio_de_janeiro, name: Plaza Río de Janeiro, lat: 19.42113, lon: -99.16045, kind: plaza, hero: true}
+  - {id: fuente_cibeles, name: Fuente de Cibeles, lat: 19.42002, lon: -99.16631, kind: plaza, hero: true}
+  - {id: diana_cazadora, name: Diana Cazadora, lat: 19.42513, lon: -99.17163, kind: plaza, hero: true}
+  - {id: monumento_cuauhtemoc, name: Monumento a Cuauhtémoc, lat: 19.43070, lon: -99.15970, kind: plaza, hero: true}
+  - {id: glorieta_insurgentes, name: Glorieta de Insurgentes, lat: 19.42366, lon: -99.16292, kind: plaza, hero: true}

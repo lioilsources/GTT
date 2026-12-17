@@ -634,7 +634,7 @@ items:
 
   # ---------- M21 – Bombaj (plans/M21_BOMBAJ.md)
   - {id: M21-S1, milestone: M21, name: "balíček Bombaj: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:37, done: 2026-12-17T23:55,
-     evidence: "PR shared/mumbai-pack (content/cities/mumbai, docs/citypack.md); balíček pack-mumbai-d7bf3cc3e2ec (3,0 MB), citypack validate mumbai projde, všechny spoty dosažitelné ze startu; výšky budov z Overture slabé (GHSL pipeline neumí, default 15 m); texty pohlednic přijdou s bodem 2; na Ol1novi: rozsah X1 a volby v plánu"}
+     evidence: "PR #726 (content/cities/mumbai, docs/citypack.md); balíček pack-mumbai-d7bf3cc3e2ec (3,0 MB), citypack validate mumbai projde, všechny spoty dosažitelné ze startu; výšky budov z Overture slabé (GHSL pipeline neumí, default 15 m); texty pohlednic přijdou s bodem 2; na Ol1novi: rozsah X1 a volby v plánu"}
   - {id: M21-S2, milestone: M21, name: "Bombaj v klientech: registrace, balíček, paleta stylu Q (F-210)", size: M, status: todo}
   - {id: M21-S3, milestone: M21, name: "grafika Bombaje: style check Q, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M21-S4, milestone: M21, name: "místní vozidla (Bombaj)", size: M, status: todo}
@@ -648,7 +648,8 @@ items:
   - {id: M21-A4, milestone: M21, name: "matice parity pro rozsah M21 zelená", size: M, status: todo}
 
   # ---------- M22 – Mexico City (plans/M22_MEXICO_CITY.md)
-  - {id: M22-S1, milestone: M22, name: "balíček Mexico City: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M22-S1, milestone: M22, name: "balíček Mexico City: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:37, done: 2026-12-17T23:58,
+     evidence: "PR shared/mexicocity-pack (obsah, texty pohlednic en/cs); balíček pack-mexicocity-4db1cab11aca (2,4 MB), citypack validate mexicocity projde, všechny spoty dosažitelné ze startu; převýšení terénu 1,0 (šum povrchového modelu pod Reformou); na Ol1novi: rozsah X1 (28 km²) a volby v plánu"}
   - {id: M22-S2, milestone: M22, name: "Mexico City v klientech: registrace, balíček, paleta stylu R (F-211)", size: M, status: todo}
   - {id: M22-S3, milestone: M22, name: "grafika Mexico City: style check R, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M22-S4, milestone: M22, name: "místní vozidla (Mexico City)", size: M, status: todo}
@@ -656,7 +657,7 @@ items:
   - {id: M22-S6, milestone: M22, name: "skity a pas (Mexico City)", size: M, status: todo}
   - {id: M22-S7, milestone: M22, name: "rádio (Mexico City)", size: S, status: todo}
   - {id: M22-S8, milestone: M22, name: "Spolu: místnost (Mexico City), nasazení serveru", size: S, status: todo}
-  - {id: M22-A1, milestone: M22, name: "citypack validate mexicocity projde", size: S, status: todo}
+  - {id: M22-A1, milestone: M22, name: "citypack validate mexicocity projde", size: S, status: hotovo, started: 2026-12-17T23:37, done: 2026-12-17T23:58, evidence: "run/bin/citypack validate mexicocity: validate ok (balíček 4db1cab11aca)"}
   - {id: M22-A2, milestone: M22, name: "60 fps (Mexico City) na obou telefonech", size: S, status: todo}
   - {id: M22-A3, milestone: M22, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
   - {id: M22-A4, milestone: M22, name: "matice parity pro rozsah M22 zelená", size: M, status: todo}

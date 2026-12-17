@@ -182,7 +182,6 @@ přepisu zahodí (klienti nemají písmo CJK). Jména jsou po segmentech nejedno
 - `validate` bere při kontrole „silnice v budově“ v úvahu dvory (díry v obrysu): příjezd do dvora
   Dakoty na 72nd St není kolize.
 
-
 ## Moskva v číslech (M6)
 
 Uvnitř Sadového okruhu i s okruhem + Zamoskvorečje, Gorkého park, Komsomolské náměstí a předmostí
@@ -425,7 +424,6 @@ budov, 952 chunků, 58 spotů, 159 hran tramvají (T1, nostalgická na İstiklal
 - **buildings:** uzavření štěrbin (FL0) dávalo u jedné hmoty neplatný polygon (TopologyException
   v rozdílu); neplatné uzavření se opraví `ST_MakeValid`, platná zůstávají beze změny.
 - Velký bazar nemá v Overture budovu, je bod (`kind: plaza`).
-
 
 ## Rio de Janeiro v číslech (M10)
 
@@ -832,6 +830,35 @@ z oblasti do Colonie a Montevidea, přístaviště nejsou), balíček 4,6 MB (lo
   Ingeniero Huergo); 16 vzorků mostů pod plnou podjezdnou výškou (jen varování).
 - **Subte:** 12 vstupů (`kind: subway`, jen jméno stanice), trajekty přes Río de la Plata vedou
   mimo oblast, proto bez `kind: ferry`.
+
+## Mexico City v číslech (M22)
+
+Centro Histórico se Zócalem, Madero a Garibaldi, Alameda Central a Bellas Artes, Juárez a Zona Rosa,
+Tabacalera s Monumento a la Revolución, Paseo de la Reforma po Chapultepec, Cuauhtémoc, Roma,
+Condesa a východní část lesa Chapultepec s hradem a Museo Nacional de Antropología
+(`plans/M22_MEXICO_CITY.md` X1, asi 28 km²): 7 702 uzlů, 10 275 hran (4 621 ponechaných),
+11 342 hmot budov, 480 chunků, 49 spotů, žádné tramvaje ani trajekty, 15 089 stromů (OSM 2 208,
+zbytek Poissonův výsev), balíček 2,4 MB (log `pack` 2,2 MB, LOD 263 kB), daleko pod cílem 12 MB
+(X11). Fetch ~7,5 min, build bez fetch ~20 s.
+
+- **Jména:** `name_langs: [es]` (X6); ulice v Overture nesou úplné tvary („Avenida Paseo de la
+  Reforma“), start proto míří na toto jméno.
+- **Výšky budov:** Overture, `default_height_m` 12 (X4); všech 13 hero budov spárovaných s hmotou.
+  Body Palacio de Iturbide, Mercado de San Juan, Museo Franz Mayer, Plaza Río de Janeiro
+  a Monumento a Cuauhtémoc posunuté na pojmenované budovy, plochy a křižovatku Reformy
+  s Insurgentes z Overture (z paměti padaly 150–270 m vedle). Antropologické muzeum nemá
+  v Overture jméno; bod je na největším křídle u nádvoří „El Paraguas“.
+- **Voda:** jen jezera Chapultepecu (Lago de Chapultepec, Lago Menor) a fontány (27 kusů jezer,
+  112 malých vod), moře ani řeky nejsou (X10).
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), surová výška 2 226–2 332 m. Pod
+  věžemi Reformy zůstává po budovách hřbet několika metrů a v Juárez a Cuauhtémoc blokový šum;
+  s výchozím převýšením 2,0 měla Reforma mezi glorietami rampy 6 %, proto
+  `terrain_exaggeration: 1.0` (jako Buenos Aires). Kopec Chapultepec s hradem je vidět i tak.
+  Nejstrmější Calle Río Sena 8,5 % na 75 m a Donato Guerra 7,8 % (šum povrchového modelu,
+  ve skutečnosti rovina). Validate projde bez `validate_terrain` (okraj silnice mimo terén
+  21 vzorků ze 119 163, terén nad silnicí 51 z 379 530, nejhůř 1,0 m).
+- **Metro:** 12 vstupů (`kind: subway`, jen jméno stanice, X9); šest bodů posunutých na budovy
+  „Metro …“ z Overture. Přístaviště nejsou.
 
 ## Bombaj v číslech (M21)
 
