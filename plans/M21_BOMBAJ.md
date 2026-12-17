@@ -86,7 +86,7 @@ placený balíček jako ostatní města mimo New York a Prahu (`docs/city-purcha
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | – | čeká |
+| 1 balíček | #726 | čeká na Ol1na (pack-mumbai-d7bf3cc3e2ec, 3,0 MB, validate projde) |
 | 2 klienti | – | čeká |
 | 3 styl Q | – | čeká |
 | 4 grafika | – | čeká |
