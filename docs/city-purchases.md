@@ -24,6 +24,11 @@ Id = `city_product_prefix` z `metro.yaml` + id města; po založení se nedá zm
 | `com.ol1n.metropole.city.jakarta` | Jakarta |
 | `com.ol1n.metropole.city.buenosaires` | Buenos Aires |
 
+Plánovaná města M21–M27 (pokyn Ol1na 2026-12-17, `plans/M21_BOMBAJ.md` až `plans/M27_BANGKOK.md`)
+budou další placené balíčky po 0,99 USD se stejným tvarem id: `com.ol1n.metropole.city.mumbai`,
+`.mexicocity`, `.miami`, `.sydney`, `.seoul`, `.cairo` a `.bangkok`. V obchodech se založí až
+s balíčkem města (bod 2 každého plánu), teď ne; skripty výše je pak doplní.
+
 ## App Store Connect
 
 1. Business → Agreements: platná smlouva **Paid Apps** (banka a daně). Bez ní obchod produkty nevrátí.
