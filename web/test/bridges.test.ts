@@ -504,7 +504,7 @@ describe.skipIf(cities.length === 0)('bridge railings keep the car on the deck',
 // Bank to bank over every bridge keeps the car on the deck; onto a deck only from its ramp (a
 // road under it passes through on layer 0); driving off the bank into water is a fall and a tow.
 
-const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
+const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
 const isGroundRoad = (e: RoadEdge): boolean => e.isGround && !e.bridge && !e.stairs;
 
 /** A shared world per city (chunks stay loaded); each run spawns the car anew. */
@@ -697,6 +697,12 @@ const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
     { label: /^bridge #19528$/, rev: false },
     { label: /^bridge #19528$/, rev: true },
   ],
+  // Mexico City (M22, plans/M22_MEXICO_CITY.md "Známé"): an unnamed deck where the gap under the car reaches
+  // 13 m (maxGap, over the bridge clearance) in both directions; open, a pipeline fix of the pack.
+  mexicocity: [
+    { label: /^bridge #2883$/, rev: false },
+    { label: /^bridge #2883$/, rev: true },
+  ],
   hongkong: [
     { label: /^Wan Chai Interchange #5726$/, rev: true },
     { label: /^Cotton Tree Drive #7545$/, rev: true },
@@ -883,8 +889,8 @@ describe.skipIf(NATURE.length === 0)('L-S11: off the bank into the water = fall 
       for (const ch of city.manifest.chunks) all.pts.push((ch.x + 0.5) * city.chunkM, (ch.y + 0.5) * city.chunkM);
       await loadAround(d, city, all, 0);
       const spots = bankSpots(city, d, 60);
-      // Tehran (M18) has only park ponds and pools, no river or sea: fewer banks to drive off.
-      expect(spots.length, `${id}: bank spots`).toBeGreaterThan(id === 'tehran' ? 4 : 10);
+      // Tehran (M18) and Mexico City (M22, lakes of Chapultepec) have only park ponds and pools, no river or sea: fewer banks to drive off.
+      expect(spots.length, `${id}: bank spots`).toBeGreaterThan(id === 'tehran' || id === 'mexicocity' ? 4 : 10);
       const bad: string[] = [];
       let reached = 0;
       for (const sp of spots) {
