@@ -87,11 +87,11 @@ placený balíček (`docs/city-purchases.md`).
 | Bod | PR | Stav |
 |---|---|---|
 | 1 balíček | shared/sydney-pack, shared/sydney-gadigal, shared/kriket-done | hotovo (pack-sydney-c1b0845af602 se spotem kriketu, dříve 1a078be8e108, 2,7 MB, validate projde; oblast 27 km², převýšení terénu 1,0; Opera jako budova bez pohlednice a stanice Gadigal podle rozhodnutí 2026-12-18; Harbour Bridge 49 m ověřen) |
-| 2 klienti | shared/sydney-clients, flutter/sydney-clients, web/sydney-clients | wip (placený balíček ke stažení city-sydney-7441b9c6ed2e) |
+| 2 klienti | #751 #753 #755 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-sydney-90430b102e2b, se spotem kriketu) |
 | 3 styl T | shared/sydney-clients | paleta V1 (`color.city.sydney`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | #767, web/kriket, flutter/kriket, shared/kriket-done | kriket na dvorku hotový v obou klientech (F-220); spot `domain_kriket` (The Domain) v balíčku c1b0845af602 |
+| 6 minihry | #767, web/kriket, flutter/kriket, shared/kriket-done | kriket na dvorku hotový v obou klientech (F-223); spot `domain_kriket` (The Domain) v balíčku c1b0845af602 |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |

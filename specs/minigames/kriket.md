@@ -1,7 +1,7 @@
 # Kriket na dvorku
 
 **version: 1** · engine `sport` · P0 · vektory `vectors/kriket.json` · kontrakt
-`specs/minigames/README.md` · plán: `plans/M24_SYDNEY.md` bod 6 (místní hry, X8) · parita F-220 ·
+`specs/minigames/README.md` · plán: `plans/M24_SYDNEY.md` bod 6 (místní hry, X8) · parita F-223 ·
 jen Sydney
 
 ## Účel
