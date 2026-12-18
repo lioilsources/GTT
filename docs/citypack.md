@@ -164,8 +164,8 @@ skutečného sklonu; strop dává `max_grade.alley` 0,33 / převýšení 2,0).
 - **Čtvrti**: Overture `divisions` pokrývá Midtown jen komunitními obvody a pár mikročtvrtěmi →
   ruční `districts.yaml` na manhattanské mřížce (obdélníky ulice × avenue, první shoda vyhrává).
 - **Výšky**: Overture má výšku u ~98 % budov Midtownu, NYC Building Footprints proto nejsou zapojené
-  (`height_sources: [overture]`). GHSL doplňuje výšky obrysům bez výšky (viz „Výšky z GHSL“, Bombaj
-  a Soul); generování hmot z GHSL tam, kde obrysy chybí, není hotové.
+  (`height_sources: [overture]`). GHSL doplňuje výšky obrysům bez výšky (viz „Výšky z GHSL“, Bombaj,
+  Soul a Mexico City); generování hmot z GHSL tam, kde obrysy chybí, není hotové.
 - **DuckDB vs go-duckdb**: zvolena CLI binárka (bez CGO). DuckDB 2.0 vyžaduje `SET geometry_always_xy = true`.
 
 ## Midtown v číslech (M0)
@@ -866,13 +866,18 @@ Centro Histórico se Zócalem, Madero a Garibaldi, Alameda Central a Bellas Arte
 Tabacalera s Monumento a la Revolución, Paseo de la Reforma po Chapultepec, Cuauhtémoc, Roma,
 Condesa a východní část lesa Chapultepec s hradem a Museo Nacional de Antropología
 (`plans/M22_MEXICO_CITY.md` X1, asi 28 km²): 7 702 uzlů, 10 275 hran (4 621 ponechaných),
-11 342 hmot budov, 480 chunků, 50 spotů (s lotería od M22 bodu 6), žádné tramvaje ani trajekty, 15 089 stromů (OSM 2 208,
-zbytek Poissonův výsev), balíček 2,4 MB (log `pack` 2,2 MB, LOD 263 kB), daleko pod cílem 12 MB
+11 828 hmot budov, 480 chunků, 50 spotů (s lotería od M22 bodu 6), žádné tramvaje ani trajekty, 15 089 stromů (OSM 2 208,
+zbytek Poissonův výsev), balíček 2,5 MB (rozbalený 3,2 MB, log `pack` 2,2 MB, LOD 269 kB), daleko pod cílem 12 MB
 (X11). Fetch ~7,5 min, build bez fetch ~20 s.
 
 - **Jména:** `name_langs: [es]` (X6); ulice v Overture nesou úplné tvary („Avenida Paseo de la
   Reforma“), start proto míří na toto jméno.
-- **Výšky budov:** Overture, `default_height_m` 12 (X4); všech 13 hero budov spárovaných s hmotou.
+- **Výšky budov (X4):** Overture má výšku jen u 3,7 % budov. Od 2026-12-18 `height_sources:
+  [overture, ghsl]`: všech 36 043 obrysů v oblasti (po ořezu koridory, z toho 29 částí) bez výšky
+  i pater dostalo výšku z GHSL (68 oříznuto na 3 m), `default_height_m` 12 nedostal žádný. Výšky
+  GHSL: medián 13,9 m, 10 % pod 10,4 m, 90 % pod 21,8 m, maximum 57,2 m, průměr 15,2 m. Hmot
+  11 828 (dřív 11 342), balíček pack-mexicocity-6f794febed30 2,5 MB, dlaždice GHSL R7_C9 v cache,
+  stažení ~4 min, validate projde beze změny mezí terénu. Všech 13 hero budov spárovaných s hmotou.
   Body Palacio de Iturbide, Mercado de San Juan, Museo Franz Mayer, Plaza Río de Janeiro
   a Monumento a Cuauhtémoc posunuté na pojmenované budovy, plochy a křižovatku Reformy
   s Insurgentes z Overture (z paměti padaly 150–270 m vedle). Antropologické muzeum nemá

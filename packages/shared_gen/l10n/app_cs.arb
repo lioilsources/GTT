@@ -258,7 +258,7 @@
   "aboutOsm": "© OpenStreetMap contributors. K dispozici pod licencí Open Database License (ODbL 1.0).",
   "aboutOverture": "Overture Maps Foundation, overturemaps.org (vydání {release}). Silnice, budovy, voda, využití území a hranice: ODbL 1.0, obsahují data OpenStreetMap.",
   "aboutOverturePlaces": "Místa z Overture: většina zdrojů CDLA Permissive 2.0, data Foursquare Apache 2.0, AllThePlaces CC0 1.0. Místa slouží jen jako poloha a kategorie, jména ve hře jsou smyšlená.",
-  "aboutCityData": "Kde Overture nemá výšku budovy, berou ji některé balíčky měst (Bombaj, Soul) z Global Human Settlement Layer: GHS-BUILT-H R2023A, © Evropská unie, 1995–2026, Společné výzkumné středisko (JRC), CC BY 4.0; výšky jsou zprůměrované po budovách. Městská open data zatím nepoužíváme.",
+  "aboutCityData": "Kde Overture nemá výšku budovy, berou ji některé balíčky měst (Bombaj, Soul, Mexico City) z Global Human Settlement Layer: GHS-BUILT-H R2023A, © Evropská unie, 1995–2026, Společné výzkumné středisko (JRC), CC BY 4.0; výšky jsou zprůměrované po budovách. Městská open data zatím nepoužíváme.",
   "aboutShareAlike": "Balíčky měst i pipeline, která je staví, jsou veřejné ve zdrojovém repozitáři, takže odvozená mapová databáze je k dispozici pod ODbL.",
   "aboutPostcards": "Texty pohlednic jsou napsané pro hru; obrázky kreslí hra sama, žádné fotografie.",
   "aboutPack": "Balíček města sestaven {built}",

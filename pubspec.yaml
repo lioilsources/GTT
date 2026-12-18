@@ -64,6 +64,7 @@ workspace:
   - packages/mg_makruk
   - packages/mg_petanque
   - packages/mg_snooker
+  - packages/mg_carrom
   - packages/mg_physics
   - packages/mg_kulecnik
   - packages/mg_bowling
