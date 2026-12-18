@@ -1724,6 +1724,7 @@ var Cities = []City{
 			{ID: "siam_whack", Kind: "stand", Minigame: 27, XDm: 21062, YDm: 3892},
 			{ID: "sathorn_drift", Kind: "plaza", Minigame: 29, XDm: -1080, YDm: -25019},
 			{ID: "rama_iv_sprint", Kind: "plaza", Minigame: 30, XDm: 16202, YDm: -11675},
+			{ID: "tha_tien_makruk", Kind: "stand", Minigame: 58, XDm: -24843, YDm: 4225},
 			{ID: "si_phraya_garage", Kind: "garage", Minigame: -1, XDm: 2160, YDm: -13343},
 			{ID: "booth_yaowarat", Kind: "booth", Minigame: -1, XDm: -8641, YDm: -1112},
 			{ID: "booth_silom", Kind: "booth", Minigame: -1, XDm: 12961, YDm: -16679},

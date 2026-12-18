@@ -1025,7 +1025,7 @@ Jižní Rattanakosin s Wat Pho, Tha Tien a Pak Khlong Talat, Phra Nakhon po Bang
 Phra Sumen, Wat Saket se Zlatou horou, Wat Suthat a Obří houpačka, protější břeh Thonburi s Wat Arun
 a Wat Kalayanamit, Yaowarat a Sampeng, Talat Noi, Hua Lamphong, Pathum Wan se Siamem, park
 Lumphini, Silom, Sathorn a Bang Rak po most Taksin (`plans/M27_BANGKOK.md` X1, asi 33 km²):
-14 629 uzlů, 16 942 hran (4 956 ponechaných), 39 734 hmot budov, 559 chunků, 55 spotů, žádné
+14 629 uzlů, 16 942 hran (4 956 ponechaných), 39 734 hmot budov, 559 chunků, 56 spotů (s mak rukem od M27 bodu 6), žádné
 tramvaje, 11 175 stromů (OSM 4 890, Poissonův výsev 6 285), 30 tras lodí po Chao Phraya a khlongech,
 balíček 4,5 MB (log `pack` 4,0 MB, LOD 46 dlaždic 512 kB), daleko pod cílem 12 MB (X11). Jízda
 vlevo. Build bez fetch ~1 min; fetch ~8 min (souběžně s dalšími městy).

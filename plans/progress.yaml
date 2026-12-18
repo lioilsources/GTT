@@ -739,7 +739,8 @@ items:
      evidence: "PR #738 (bundle_cities, placený balíček city-bangkok-13e9a6447c5e, paleta W, přepínače, 12 aut, texty 25 pohlednic), #745 (F: paleta), #746 (W: testy palety, pořadí, balíčku s jízdou vlevo a mostů); parita F-216 done v obou klientech; soak přepínání všech měst projde; produkt v obchodech chybí (samostatný krok); na Ol1novi: pohled na telefonu"}
   - {id: M27-S3, milestone: M27, name: "grafika Bangkoku: style check W, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M27-S4, milestone: M27, name: "místní vozidla (Bangkok)", size: M, status: todo}
-  - {id: M27-S5, milestone: M27, name: "místní minihra Bangkoku: mak ruk (X8)", size: L, status: wip, started: 2026-12-18T07:55}
+  - {id: M27-S5, milestone: M27, name: "místní minihra Bangkoku: mak ruk (X8)", size: L, status: "čeká na Ol1na", started: 2026-12-18T07:55, done: 2026-12-18T09:40,
+     evidence: "Mak ruk (F-220): specs/minigames/makruk.md v1 (úplné tahy, proměna bie v met, pat remíza, zjednodušené počítání 64 tichých půltahů a samotný khun 32 půltahů), vectors/makruk.json (8 případů); pravidla a AI shodné v obou klientech podle vektorů, kameny kreslené kódem bez symbolů (X7), obrazovka F na výšku i na šířku; PR #766 (spec, tuning, texty, tokeny, vektory), #773 (W), #774 (F); spot tha_tien_makruk v balíčku f114575830a3 (balíček města 21601b939636); takraw a plovoucí trh zůstávají nápady; na Ol1novi: zahrát si na telefonu a posoudit obtížnost a délku partie"}
   - {id: M27-S6, milestone: M27, name: "skity a pas (Bangkok)", size: M, status: todo}
   - {id: M27-S7, milestone: M27, name: "rádio (Bangkok)", size: S, status: todo}
   - {id: M27-S8, milestone: M27, name: "Spolu: místnost (Bangkok), nasazení serveru", size: S, status: todo}
