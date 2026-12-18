@@ -78,3 +78,5 @@ minigames:
   - {id: loteria, engine: cards, target_min: 5, cities: [mexicocity], casino_like: false}
   # M25 Seoul local game (plans/M25_SOUL.md bod 6, X8)
   - {id: yutnori, engine: board, target_min: 6, cities: [seoul], casino_like: false}
+  # M24 Sydney local game (plans/M24_SYDNEY.md bod 6, X8)
+  - {id: kriket, engine: sport, target_min: 4, cities: [sydney], casino_like: false}

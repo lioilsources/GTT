@@ -2269,6 +2269,7 @@ class TuningMinigames {
         congklak = TuningMinigamesCongklak._(r.sub('congklak')),
         loteria = TuningMinigamesLoteria._(r.sub('loteria')),
         yutnori = TuningMinigamesYutnori._(r.sub('yutnori')),
+        kriket = TuningMinigamesKriket._(r.sub('kriket')),
         futevolei = TuningMinigamesFutevolei._(r.sub('futevolei')),
         pipa = TuningMinigamesPipa._(r.sub('pipa'));
 
@@ -2402,6 +2403,9 @@ class TuningMinigames {
 
   final TuningMinigamesYutnori yutnori;
 
+  /// M24 Sydney local game (plans/M24_SYDNEY.md bod 6, X8; specs/minigames/kriket.md)
+  final TuningMinigamesKriket kriket;
+
   /// M10 Rio local games (plans/M10_RIO.md bod 6)
   final TuningMinigamesFutevolei futevolei;
 
@@ -2465,6 +2469,7 @@ class TuningMinigames {
         'congklak': congklak.toJson(),
         'loteria': loteria.toJson(),
         'yutnori': yutnori.toJson(),
+        'kriket': kriket.toJson(),
         'futevolei': futevolei.toJson(),
         'pipa': pipa.toJson(),
       };
@@ -5901,6 +5906,81 @@ class TuningMinigamesYutnori {
         'star_lead': starLead,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
+      };
+}
+
+/// M24 Sydney local game (plans/M24_SYDNEY.md bod 6, X8; specs/minigames/kriket.md)
+class TuningMinigamesKriket {
+  TuningMinigamesKriket._(_R r)
+      : maxBalls = r.i('max_balls'),
+        maxWickets = r.i('max_wickets'),
+        binPct = r.il('bin_pct'),
+        flightMin = r.il('flight_min'),
+        flightVar = r.il('flight_var'),
+        perfectMs = r.i('perfect_ms'),
+        goodMs = r.i('good_ms'),
+        okMs = r.i('ok_ms'),
+        edgeMs = r.i('edge_ms'),
+        catchPct = r.il('catch_pct'),
+        tipRun = r.b('tip_run'),
+        runoutPct = r.il('runout_pct'),
+        firstBallSafe = r.b('first_ball_safe'),
+        starRuns = r.il('star_runs'),
+        timeCapS = r.i('time_cap_s');
+
+  /// three overs
+  int maxBalls;
+
+  int maxWickets;
+
+  /// balls bowled at the bin by difficulty 1-5
+  List<int> binPct;
+
+  /// ms
+  List<int> flightMin;
+
+  List<int> flightVar;
+
+  int perfectMs;
+
+  int goodMs;
+
+  int okMs;
+
+  int edgeMs;
+
+  /// one hand, one bounce
+  List<int> catchPct;
+
+  /// an edge must run
+  bool tipRun;
+
+  List<int> runoutPct;
+
+  /// no out on a new batter's first ball
+  bool firstBallSafe;
+
+  List<int> starRuns;
+
+  /// UI only
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'max_balls': maxBalls,
+        'max_wickets': maxWickets,
+        'bin_pct': binPct,
+        'flight_min': flightMin,
+        'flight_var': flightVar,
+        'perfect_ms': perfectMs,
+        'good_ms': goodMs,
+        'ok_ms': okMs,
+        'edge_ms': edgeMs,
+        'catch_pct': catchPct,
+        'tip_run': tipRun,
+        'runout_pct': runoutPct,
+        'first_ball_safe': firstBallSafe,
+        'star_runs': starRuns,
+        'time_cap_s': timeCapS,
       };
 }
 
