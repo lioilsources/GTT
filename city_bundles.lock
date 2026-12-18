@@ -1,5 +1,12 @@
 # Written by `metro bundles publish`; `metro sync` gives it to the app. Do not edit by hand.
 cities:
+    bangkok:
+        version: 13e9a6447c5e
+        content: 13e9a6447c5e6882ed9191ed9b209fd10a3dd48495fba8a4dfa1ce3d17a54b13
+        tag: city-bangkok-13e9a6447c5e
+        asset: city-bangkok-13e9a6447c5e.tar.gz
+        sha256: 07e6904449d593007075c09aec1d84c4ab4734301539dabdc1ebc26d23f6b5fa
+        bytes: 4529022
     berlin:
         version: 98ef9dd977ba
         content: 98ef9dd977ba95d45aa70bbca380f1f4d90ea974989f42493ca1ab6bc334ec50
