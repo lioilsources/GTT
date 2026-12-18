@@ -64,12 +64,12 @@ cities:
         sha256: 24cf98edb0a4f5a2826ed5f6b29c12abee7fc1e76db36c1a74cac1c05e8ff685
         bytes: 17266659
     mexicocity:
-        version: b2b533993833
-        content: b2b533993833fc3a1557707f6a65a2ae863a2c6b9f7b4168eb4751a72a37e613
-        tag: city-mexicocity-b2b533993833
-        asset: city-mexicocity-b2b533993833.tar.gz
-        sha256: f4211521a28095cda75e5729683de63b932f3e7c15dc2b95d55b79032bba78ab
-        bytes: 2437660
+        version: 9390fed129a9
+        content: 9390fed129a97c8fd647c03432ce304c96e5b041771c04f6c7df4e0bd77d218a
+        tag: city-mexicocity-9390fed129a9
+        asset: city-mexicocity-9390fed129a9.tar.gz
+        sha256: 46d3e51ee8b3a344bb4c5e7ae78a554ee8be9c9ed8777e15a8d70cf1ec77a371
+        bytes: 2437750
     miami:
         version: c13d5d5dfacb
         content: c13d5d5dfacbbab0dc84993dc60341f212e0d48b378351b49ffa2ea32ea3cabe
@@ -113,12 +113,12 @@ cities:
         sha256: 2c7030baa1f7c2bcf70b0d26cf6862f36aebcba49dfc092ee1d39b78157974c6
         bytes: 17057964
     sydney:
-        version: 7441b9c6ed2e
-        content: 7441b9c6ed2e338021d7ba57b4744f22bdeaa110ac224c2f01688b4f5ed4d73f
-        tag: city-sydney-7441b9c6ed2e
-        asset: city-sydney-7441b9c6ed2e.tar.gz
-        sha256: 9a66ced1b33bc5cd43cb98f3898860767596d23af19854f096b05e7174d6ccf3
-        bytes: 2666928
+        version: c69437a24706
+        content: c69437a247067a308eaa38e1e366793feeb9d8e143b57133d12d5f9e9c1e1995
+        tag: city-sydney-c69437a24706
+        asset: city-sydney-c69437a24706.tar.gz
+        sha256: 0c6a0f0aa9cbce29070a8e2269c53280750f4ae956413ac2cfd996dfbc58f6f9
+        bytes: 2666966
     tehran:
         version: c77aa1218c40
         content: c77aa1218c40d0ad484d7dc0e97ada4bd4fb127af5bf2c30f003bc1c2eb7e729

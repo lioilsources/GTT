@@ -1,0 +1,32 @@
+# Hand-curated Seoul landmarks (same rules as nyc/landmarks.yaml). Building points moved onto the named Overture buildings (M25); Ol1n checks.
+# R10 / X5: palaces, gates, shrines, temples, markets, parks and the tower on Namsan by their real or a
+# descriptive name ("Namsan Tower", no operator); no department stores, cosmetics, banks or hotels.
+# X7: no Cheong Wa Dae (the area ends below Gyeongbokgung), no government or military sites, no embassies;
+# Gwanghwamun only as a square, the statues as part of it without flags; temples and shrines from outside.
+# X6: names in Latin script (Revised Romanization), no Hangul.
+landmarks:
+  - {id: gyeongbokgung, name: Gyeongbokgung, lat: 37.57854, lon: 126.97699, height_m: 22, hero: true}
+  - {id: gwanghwamun_gate, name: Gwanghwamun, lat: 37.57597, lon: 126.97689, height_m: 18, hero: true}
+  - {id: changdeokgung, name: Changdeokgung, lat: 37.57945, lon: 126.99100, height_m: 15, hero: true}
+  - {id: changgyeonggung, name: Changgyeonggung, lat: 37.57880, lon: 126.99490, height_m: 13, hero: true}
+  - {id: jongmyo, name: Jongmyo Shrine, lat: 37.57490, lon: 126.99397, height_m: 10, hero: true}
+  - {id: deoksugung, name: Deoksugung, lat: 37.56575, lon: 126.97505, height_m: 15, hero: true}
+  - {id: sungnyemun, name: Sungnyemun, lat: 37.55995, lon: 126.97531, height_m: 20, hero: true}
+  - {id: heunginjimun, name: Heunginjimun, lat: 37.57114, lon: 127.00960, height_m: 18, hero: true}
+  - {id: ddp, name: Dongdaemun Design Plaza, lat: 37.56671, lon: 127.00947, height_m: 29, hero: true}
+  - {id: gwangjang_market, name: Gwangjang Market, lat: 37.57003, lon: 126.99996, kind: plaza, hero: true}   # covered market alleys between blocks, no single building
+  - {id: namdaemun_market, name: Namdaemun Market, lat: 37.55920, lon: 126.97760, kind: plaza, hero: true}
+  - {id: bukchon, name: Bukchon Hanok Village, lat: 37.58260, lon: 126.98370, kind: plaza, hero: true}
+  - {id: insadong, name: Insadong, lat: 37.57400, lon: 126.98500, kind: plaza, hero: true}
+  - {id: ikseondong, name: Ikseon-dong, lat: 37.57390, lon: 126.98960, kind: plaza, hero: true}
+  - {id: cheonggyecheon_source, name: Cheonggyecheon Spring, lat: 37.56925, lon: 126.97810, kind: plaza, hero: true}
+  - {id: namsan_tower, name: Namsan Tower, lat: 37.55117, lon: 126.98823, height_m: 236, hero: true}
+  - {id: myeongdong_cathedral, name: Myeongdong Cathedral, lat: 37.56323, lon: 126.98722, height_m: 45, hero: true}
+  - {id: jogyesa, name: Jogyesa, lat: 37.57391, lon: 126.98186, height_m: 16, hero: true}
+  - {id: bosingak, name: Bosingak, lat: 37.56993, lon: 126.98320, kind: plaza, hero: true}   # the bell pavilion has no footprint in Overture
+  - {id: old_seoul_station, name: Old Seoul Station, lat: 37.55596, lon: 126.97156, height_m: 22, hero: true}
+  - {id: seoullo_7017, name: Seoullo 7017, lat: 37.55690, lon: 126.96960, kind: plaza, hero: true}
+  - {id: gwanghwamun_square, name: Gwanghwamun Square, lat: 37.57260, lon: 126.97690, kind: plaza, hero: true}
+  - {id: unhyeongung, name: Unhyeongung, lat: 37.57490, lon: 126.98660, height_m: 8, hero: true}
+  - {id: folk_museum_seoul, name: National Folk Museum, lat: 37.58165, lon: 126.97899, height_m: 30, hero: true}
+  - {id: naksan_wall, name: Naksan Park City Wall, lat: 37.58060, lon: 127.00750, kind: plaza, hero: true}

@@ -80,16 +80,16 @@ balíček (`docs/city-purchases.md`).
 | X11 | Hustota a velikost | strop velikosti balíčku 40 MB, cíl pod 12 MB |
 | X12 | Jazyk rádia | korejština (`ko`) |
 
-## Stav (2026-12-17)
+## Stav (2026-12-18)
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | – | čeká |
+| 1 balíček | shared/seoul-pack | balíček fb8c30e3c8ea (3,9 MB, 25 km²), validate projde; čeká na Ol1na (rozsah X1, volby) |
 | 2 klienti | – | čeká |
 | 3 styl U | – | čeká |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | #733, #741, #742 | yut nori hotová v obou klientech (F-217); spot až s balíčkem Soulu |
+| 6 minihry | #733, #741, #742 | yut nori hotová v obou klientech (F-217); spot `bukchon_yutnori` v balíčku Soulu |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
