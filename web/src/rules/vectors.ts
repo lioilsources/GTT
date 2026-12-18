@@ -57,6 +57,7 @@ import { NardRules } from '../minigames/nard/rules';
 import { CongklakRules } from '../minigames/congklak/rules';
 import { LoteriaRules } from '../minigames/loteria/rules';
 import { YutnoriRules } from '../minigames/yutnori/rules';
+import { KriketRules } from '../minigames/kriket/rules';
 import { RouteRules } from '../drive/gps';
 import { drawStyle, ramSeed } from '../drive/ramState';
 import { FeedRules } from '../phone/feed';
@@ -167,6 +168,7 @@ export const rulesModules: Record<string, () => AnyRules> = {
   congklak: () => new CongklakRules() as unknown as AnyRules,
   loteria: () => new LoteriaRules() as unknown as AnyRules,
   yutnori: () => new YutnoriRules() as unknown as AnyRules,
+  kriket: () => new KriketRules() as unknown as AnyRules,
   passport: () => new PassportRules() as unknown as AnyRules,
   dialogue: () => new DialogueRules() as unknown as AnyRules,
   cars: () => new CarsRules() as unknown as AnyRules,
