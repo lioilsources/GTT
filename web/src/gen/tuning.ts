@@ -2230,6 +2230,8 @@ export class TuningMinigames {
   readonly yutnori: TuningMinigamesYutnori;
   /** M27 Bangkok local game (plans/M27_BANGKOK.md bod 6, X8; specs/minigames/makruk.md) */
   readonly makruk: TuningMinigamesMakruk;
+  /** M26 Cairo local game (specs/minigames/tawla.md): tawla 31, one game, no stakes (R11) */
+  readonly tawla: TuningMinigamesTawla;
   /** M10 Rio local games (plans/M10_RIO.md bod 6) */
   readonly futevolei: TuningMinigamesFutevolei;
   readonly pipa: TuningMinigamesPipa;
@@ -2293,6 +2295,7 @@ export class TuningMinigames {
     this.loteria = new TuningMinigamesLoteria(r.sub('loteria'));
     this.yutnori = new TuningMinigamesYutnori(r.sub('yutnori'));
     this.makruk = new TuningMinigamesMakruk(r.sub('makruk'));
+    this.tawla = new TuningMinigamesTawla(r.sub('tawla'));
     this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
     this.pipa = new TuningMinigamesPipa(r.sub('pipa'));
   }
@@ -2357,6 +2360,7 @@ export class TuningMinigames {
       loteria: this.loteria.toJson(),
       yutnori: this.yutnori.toJson(),
       makruk: this.makruk.toJson(),
+      tawla: this.tawla.toJson(),
       futevolei: this.futevolei.toJson(),
       pipa: this.pipa.toJson(),
     };
@@ -5366,6 +5370,46 @@ export class TuningMinigamesMakruk {
       bare_plies: this.barePlies,
       max_plies: this.maxPlies,
       fast_plies: this.fastPlies,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M26 Cairo local game (specs/minigames/tawla.md): tawla 31, one game, no stakes (R11) */
+export class TuningMinigamesTawla {
+  /** turns of both sides, then fewer pips to go wins */
+  maxTurns: number;
+  /** chance of a random legal step by difficulty 1-5 */
+  aiErrorPct: number[];
+  /** best ends of the turn checked against all 36 answering rolls */
+  aiReplies: number[];
+  /** pip, point in the rival's way, block of such points, stacked man */
+  aiWeights: number[];
+  /** rival men left on the board for 3 and 2 stars */
+  starMen: number[];
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.maxTurns = r.i('max_turns');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.aiReplies = r.il('ai_replies');
+    this.aiWeights = r.il('ai_weights');
+    this.starMen = r.il('star_men');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      max_turns: this.maxTurns,
+      ai_error_pct: this.aiErrorPct,
+      ai_replies: this.aiReplies,
+      ai_weights: this.aiWeights,
+      star_men: this.starMen,
       time_cap_s: this.timeCapS,
       ai_think_s: this.aiThinkS,
     };

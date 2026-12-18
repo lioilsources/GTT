@@ -126,6 +126,8 @@ dependencies:
     path: ../packages/mg_yutnori
   mg_xiangqi:
     path: ../packages/mg_xiangqi
+  mg_makruk:
+    path: ../packages/mg_makruk
   mg_petanque:
     path: ../packages/mg_petanque
   mg_snooker:
