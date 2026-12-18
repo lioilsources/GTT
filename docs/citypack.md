@@ -165,7 +165,7 @@ skutečného sklonu; strop dává `max_grade.alley` 0,33 / převýšení 2,0).
   ruční `districts.yaml` na manhattanské mřížce (obdélníky ulice × avenue, první shoda vyhrává).
 - **Výšky**: Overture má výšku u ~98 % budov Midtownu, NYC Building Footprints proto nejsou zapojené
   (`height_sources: [overture]`). GHSL doplňuje výšky obrysům bez výšky (viz „Výšky z GHSL“, Bombaj,
-  Soul, Mexico City a Bangkok); generování hmot z GHSL tam, kde obrysy chybí, není hotové.
+  Soul, Mexico City, Bangkok a Káhira); generování hmot z GHSL tam, kde obrysy chybí, není hotové.
 - **DuckDB vs go-duckdb**: zvolena CLI binárka (bez CGO). DuckDB 2.0 vyžaduje `SET geometry_always_xy = true`.
 
 ## Midtown v číslech (M0)
@@ -901,9 +901,9 @@ a Corniche, ostrov Roda s Nilometrem, koptská Stará Káhira, islámská Káhir
 el-Khalili, Al-Muizz, Bab Zuweila, Bab al-Futuh), park Al-Azhar, citadela, mešity sultána Hasana
 a Ibn Túlúna a výlet do Gízy: koridor podél Pyramids Road (Al Ahram Street) na plošinu
 s pyramidami a Sfingou (`plans/M26_KAHIRA.md` X1, asi 48 km²): 22 607 uzlů, 28 527 hran (5 905
-ponechaných), 39 857 hmot budov, 886 chunků, 54 spotů, žádné tramvaje, 9 274 stromů (OSM 1 817,
-zbytek Poissonův výsev), 1 trasa přívozu přes Nil u Rody, 3 ruční modely pyramid, balíček 6,2 MB
-(rozbalený 7,8 MB, chunky 6,0 MB, LOD 824 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s;
+ponechaných), 39 987 hmot budov, 886 chunků, 54 spotů, žádné tramvaje, 9 274 stromů (OSM 1 817,
+zbytek Poissonův výsev), 1 trasa přívozu přes Nil u Rody, 3 ruční modely pyramid, balíček 6,3 MB
+(rozbalený 7,9 MB, chunky 6,1 MB, LOD 701 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s;
 fetch ~4 min.
 
 - **Gíza (X1, Ol1n 18. 12.):** `area.geojson` čte jen vnější prstenec prvního polygonu, takže
@@ -933,7 +933,13 @@ fetch ~4 min.
   Bab Zuweila a Suliman Pasha Al Khadem Street v Bulaqu (sloupky souběžné obslužné uličky 6 m
   vedle by ji jinak křížily). Bez prvních dvou byly spoty v islámské Káhiře 400–470 m od
   ponechané silnice.
-- **Výšky budov:** Overture (výšku má jen pár budov), `default_height_m` 18; 22 budov památek
+- **Výšky budov (X4):** Overture má výšku nebo patra jen u 1,0 % budov. Od 2026-12-18
+  `height_sources: [overture, ghsl]`: všech 49 880 obrysů v oblasti (po ořezu koridory, z toho
+  121 částí) bez výšky i pater dostalo výšku z GHSL (254 oříznuto na 3 m), `default_height_m` 18
+  nedostal žádný. Výšky GHSL: medián 16,0 m, 10 % pod 9,4 m, 90 % pod 26,3 m, maximum 54,8 m,
+  průměr 17,2 m. Hmot 39 987 (dřív 39 857), balíček pack-cairo-283d4823c82f 6,3 MB, dlaždice
+  GHSL R6_C22 v cache, stažení ~3 min, validate projde beze změny mezí terénu; tři ruční modely
+  pyramid se nemění. 22 budov památek
   spárovaných s hmotou, body posunuté na pojmenované budovy Overture. Nilometr (šachta pod malou
   kupolí) budovu v Overture nemá a Bab al-Futuh ořízne koridor ulice Al-Muizz, která branou
   prochází: obě `kind: plaza` (jako Obelisco).
