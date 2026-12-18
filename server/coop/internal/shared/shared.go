@@ -2081,6 +2081,7 @@ var Cities = []City{
 			{ID: "subway_st_james", Kind: "subway", Minigame: -1, XDm: 2955, YDm: -6449},
 			{ID: "subway_museum", Kind: "subway", Minigame: -1, XDm: 1662, YDm: -12565},
 			{ID: "subway_town_hall", Kind: "subway", Minigame: -1, XDm: -923, YDm: -9674},
+			{ID: "subway_gadigal", Kind: "subway", Minigame: -1, XDm: 600, YDm: -8962},
 			{ID: "subway_central", Kind: "subway", Minigame: -1, XDm: -1754, YDm: -20238},
 			{ID: "subway_barangaroo", Kind: "subway", Minigame: -1, XDm: -3232, YDm: 4003},
 			{ID: "subway_kings_cross", Kind: "subway", Minigame: -1, XDm: 13757, YDm: -10897},
