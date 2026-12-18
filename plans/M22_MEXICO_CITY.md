@@ -86,7 +86,7 @@ placený balíček (`docs/city-purchases.md`).
 | Bod | PR | Stav |
 |---|---|---|
 | 1 balíček | shared/mexicocity-pack | čeká na Ol1na (pack-mexicocity-4db1cab11aca, 2,4 MB, validate projde; oblast 28 km², převýšení terénu 1,0) |
-| 2 klienti | shared/mexicocity-clients, flutter/mexicocity-clients, web/mexicocity-clients | wip (placený balíček ke stažení city-mexicocity-b2b533993833, paleta R, F-211) |
+| 2 klienti | #731 #734 #735 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-mexicocity-b2b533993833, paleta R, F-211) |
 | 3 styl R | shared/mexicocity-clients | paleta V1 (`color.city.mexicocity`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
@@ -94,6 +94,12 @@ placený balíček (`docs/city-purchases.md`).
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
+
+## Známé (otevřené po bodech 1–2)
+
+- **Most #2883** (bez jména): skriptovaný řidič má na mostovce mezeru pod autem až 13 m
+  v obou směrech (`web/test/bridges.test.ts`, `KNOWN`); oprava balíčku otevřená.
+- **Voda:** jen jezera v Chapultepecu a fontány, břehů je proto málo jako v Teheránu.
 
 ## Rozhodnutí Ol1n 2026-12-18 („1 ano 2 ano 3 b 4 ano 5 c 6 ano 7 ano 8 ano 9 ano 10 ano 11 ano“)
 

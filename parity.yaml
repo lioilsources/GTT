@@ -1484,6 +1484,14 @@
   level: P2
   spec: specs/cities.md@6
   lead: web
+  flutter: done
+  web: done
+
+- id: F-216
+  name: "Bangkok v klientech (placený balíček ke stažení, paleta stylu W, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
   flutter: todo
   web: todo
 
