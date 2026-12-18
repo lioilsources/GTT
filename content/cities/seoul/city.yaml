@@ -1,5 +1,5 @@
 id: seoul
-name: Soul
+name: Seoul
 origin: {lat: 37.5665, lon: 126.9850}   # Euljiro / Cheonggyecheon between City Hall and Jongno 3-ga, middle of the area
 drive_side: right
 units: metric
