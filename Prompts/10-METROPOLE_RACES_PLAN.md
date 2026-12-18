@@ -2,7 +2,7 @@
 
 **Stav:** nový milník **M28 – Závody** a vypínač provozu. Doplňuje plány 00–09; kde se liší, platí tento.
 **Datum:** 2026-12-18
-**Pro:** kódovací model (Opus, střední effort). **OVĚŘ** = ověř v kódu nebo měřením, než na tom postavíš kód. Kapitola 15: odpovědi Ol1na a zbylé otevřené otázky (u nich platí default, dokud Ol1n nerozhodne). Uzavřená rozhodnutí starších plánů neotvírej (hlavně C4, C5, C7 a tabulku „Co do hry nejde“ z plánu 07, R7, R9, R10, R11).
+**Pro:** kódovací model (Opus, střední effort). **OVĚŘ** = ověř v kódu nebo měřením, než na tom postavíš kód. Kapitola 15: odpovědi Ol1na a zbylé otevřené otázky (u nich platí default, dokud Ol1n nerozhodne). Uzavřená rozhodnutí starších plánů neotvírej (hlavně C4, C5 mimo závod se srážkami (Z2), C7 a tabulku „Co do hry nejde“ z plánu 07, R7, R9, R10, R11).
 
 ---
 
@@ -14,6 +14,7 @@
 - Při jízdě je vidět **pořadí jezdců** a **čára na silnici ukazuje trať**.
 - Jede se na **jedno kolo nebo víc**.
 - Plán má navrhnout: s počítačem nebo jen lidé, kolik aut na startu, hodnocení, trofeje, jak často se závod vypisuje, kudy vede a co dalšího k závodu patří. Pro **všechna města**.
+- **Srážky (Ol1n 2026-12-18):** auta se srážejí jako v demoličním derby, ale volitelně: srážky jsou volba závodu.
 - **Odpovědi Ol1na (2026-12-18):** soupeři lidé i počítač; závod se zatím **vypisuje tlačítkem** (pro testy) a **nejvýš jeden závod najednou**; kdo je daleko, má střih na nájezd; vlastní auto i s tuningem; vypínač provozu vypne **i tramvaje a policii**; jede se **jen po trati**, bez zkracování.
 
 ## 2. Rozhodnutí
@@ -21,7 +22,7 @@
 | # | Rozhodnutí | Proč |
 |---|---|---|
 | Z1 | **Lidé i počítač.** Na startu je vždy **8 aut**: všichni lidé, kteří přijali, a zbytek doplní jezdci počítače. Jezdec počítače je vždy označený (`raceAiTag`), nikdy se nevydává za člověka. | Online bývá 0–10 lidí na všechna města (plán 07 kap. 1). Závod jen pro lidi by se většinou nejel. Plán 07: „boti vydávaní za lidi ne“. |
-| Z2 | **Závodníci jsou duchové**, nesrážejí se (lidé mezi sebou ani s počítačem). | C5 a plán 07 („srážky mezi lidmi ne“): zpoždění dělá z nárazů teleporty a zve ke škodění. Stejně už jede Sprint ve dvou. |
+| Z2 | **Srážky jsou volba závodu** (`raceCollisions`, výchozí vypnuto). Vypnuto: závodníci jsou duchové jako dosud. Zapnuto: **derby**, auta se srážejí, sbírají poškození a zničené auto ze závodu vypadne (kap. 6a). | Rozhodnutí Ol1na. Mění C5 a plán 07 („srážky mezi lidmi ne“) **jen uvnitř závodu se srážkami**; mimo něj jsou cizí auta dál duchové. Zpoždění sítě je přiznaná mez (kap. 6a). |
 | Z3 | **Jezdec počítače jede „po kolejích“:** jeho poloha je čistá funkce času (P0), stejná ve W, F i v Go. Nic se neposílá po síti, žádný hostitel simulace. | Fyzika W a F se shoduje jen v toleranci (plán 07). Funkce času dá všem stejný závod zadarmo a nezávisí na mostech, kde skriptovaný řidič selhává. |
 | Z4 | **Závod funguje i bez sítě.** Bez Spolu, bez serveru i s `?solo` vypíše tlačítko závod proti počítači. | C1: hra je bez sítě stejná. |
 | Z5 | **Při závodě je trať uzavřená:** závodník nemá provoz, tramvaje ani policii, bez ohledu na Nastavení. Chodci zůstávají na chodnících (R7). | Provoz si každý klient simuluje sám, takže by měl každý jiné překážky. Příběhem je „závod má povolení“. |
@@ -48,7 +49,7 @@
 | příjezd na rošt | Auto v zóně roštu pod `race.grid_stop_mps` se usadí na **další volné místo** a stojí (ruční brzda, vstup jízdy zamčený; kamera, rádio a klakson fungují). **Kdo přijede dřív, stojí vpředu.** Jezdci počítače stojí za lidmi. |
 | `T0 − 5 s` | **Semafor.** Kdo ještě není na roštu, je postaven na své místo (vzadu). Pět červených světel se rozsvítí po `race.lights_step_ms`, každé s pípnutím. |
 | `T0` | Světla zhasnou, vstup se odemkne, běží čas. Předčasný start nejde. |
-| jízda | Kontroly popořadě, kola, pořadí, čára trati (kap. 6 a 7). |
+| jízda | Kontroly popořadě, kola, pořadí, čára trati, se srážkami poškození (kap. 6, 6a a 7). |
 | cíl vítěze | Ostatní mají `race.finish_window_s` na dojetí. Pak se nedojetí seřadí podle postupu. |
 | konec | **Výsledky:** pódium (první tři auta), tabulka, nejrychlejší kolo, odměna, body licence, poháry. Tlačítka `raceRematch` (stejná trať znovu, hned) a `raceDone`. |
 
@@ -167,6 +168,29 @@ P1 (scénáře `scenarios/race/`):
 - **Během závodu nejde:** minihra, Foťák, garáž, taxi, metro, zkušební jízda. Hledanost se nepočítá a po závodě je stejná jako před ním. Skok a boost fungují.
 - **Pauza:** v závodě s lidmi čas běží dál (jako u stolu). Sám proti počítači pauza závod zastaví.
 - **Vzdání:** `raceGiveUp` v pauze. Odpojení delší než `race.away_s` = nedojel.
+
+## 6a. Srážky: derby (volitelné, fáze R7)
+
+Kdo závod vypisuje, zvolí na kartě `raceAnnounce` přepínač `raceCollisions` („Srážky“, výchozí vypnuto). Karta výzvy, pilulka a aplikace Závody ukazují ikonu srážek, takže kdo se přihlásí, ví, do čeho jde. Odveta volbu převezme. Je to volba závodu, ne Nastavení hráče: v jednom závodě se buď srážejí všichni, nebo nikdo.
+
+**Poškození (P0, modul `race`, op `damage`):**
+- Každé auto má poškození 0–`race.derby.hp` (celé číslo). Náraz přidá `max(0, dv − race.derby.dv_min) · race.derby.dmg_per_dms` podle změny rychlosti v dm/s; boční a zadní náraz od soupeře se násobí `race.derby.side_pm`, náraz do zdi a budovy `race.derby.wall_pm` (promile).
+- Při poškození `hp` je auto **zničené**: zakouří, zastaví, vypadne. V pořadí je za všemi, kdo jedou, mezi zničenými podle postupu v okamžiku zničení. Žádný oheň ani výbuch (R7), jen kouř, otlučená karoserie a kulhavý zvuk motoru.
+- Poškození od `race.derby.slow_from` zpomaluje: nejvyšší rychlost klesá lineárně až na `race.derby.slow_pm` při `hp`.
+- Návrat na trať (vyproštění, mimo trať) poškození nemaže.
+- **Sestřel:** zničí-li soupeře náraz, ve kterém auto hráče bylo útočníkem (vyšší rychlost do směru nárazu), počítá se hráči sestřel. Odměna `economy.race_takedown` za kus, do denního stropu závodů.
+
+**Fyzika (P1, scénáře `scenarios/race/derby_*`):**
+- **Lidé mezi sebou:** každý klient řeší srážky jen pro své auto, s pevnou hmotností jako dvě rovná auta (ne tank ze `specs/ram.md`; ten v závodě se srážkami neplatí). Soupeř je těleso v poloze z poslední zprávy, posunuté dopředu o jeho rychlost (nejvýš `race.derby.extrap_ms`). Když je zpráva starší než `race.derby.stale_ms`, je soupeř zase duch, aby nevznikaly nárazy od teleportu. Každý si sám spočítá a pošle své poškození; náraz tak oba vidí skoro stejně, ne přesně (přiznaná mez, jako u Sprintu ve dvou).
+- **Lidé a počítač:** jezdec počítače zůstává na kolejích (Z3), aby byl závod u všech stejný. Pro hráče je to pevné těleso jako tramvaj; náraz do něj hráče odrazí. Náraz se jezdci počítače promítne jako **zaváhání** (P0: `aiPos` dostane seznam nárazů `{k, ms, dv}` a každý přidá zpomalení a poškození). Seznam nárazů rozesílá server (`RaceHit`), takže ho mají všichni stejný; bez sítě je místní. Zničený jezdec počítače zastaví u kraje a zmizí.
+- Mezi sebou se jezdci počítače nesrážejí (posun stopy z kap. 5 je drží od sebe).
+- Na roštu a do `T0 + race.derby.grace_s` se nikdo nesráží (žádné vytlačení ze startu).
+
+**Co hráč vidí:** ukazatel poškození u pilulky (pruh v `color.race.damage`), ve věži pořadí přeškrtnutí zničení, toast `raceWrecked` a `raceTakedown`. Ve výsledcích sloupec sestřelů.
+
+**Server (protokol 6):** `RaceJoin` nese volbu srážek ze `RaceNew`; nové zprávy `RaceDmg{hp}` (K → S, vlastní poškození, jen roste, nejvýš o `hp` za `race.derby.dmg_rate_s`) a `RaceHit{k, ms, dv}` (K → S náraz do jezdce počítače, S → K všem, nejvýš `race.derby.ai_hits_max` za závod a jezdce). Mimo meze = zpráva se zahodí. Server dál nic nesimuluje (C7).
+
+**Trofeje navíc:** „Demolice“ (počítadlo sestřelů) a „Bez škrábnutí“ (výhra v závodě se srážkami s poškozením pod `race.derby.clean_max`).
 
 ## 7. Co hráč vidí
 
@@ -294,6 +318,20 @@ race:
   line_ahead_m: 600.0
   line_far_alpha: 0.25
   points: [10, 8, 6, 5, 4, 3, 2, 1]
+  derby:                        # collisions on (chapter 6a)
+    hp: 1000
+    dv_min: 30                  # dm/s; softer touches do no damage
+    dmg_per_dms: 4
+    side_pm: 1300
+    wall_pm: 700
+    slow_from: 500
+    slow_pm: 700                # top speed at hp, per mille
+    extrap_ms: 250
+    stale_ms: 400
+    grace_s: 3
+    dmg_rate_s: 1
+    ai_hits_max: 40
+    clean_max: 100
   license: [0, 40, 120, 300, 700]        # D, C, B, A, S
   ai:
     sample_m: 5.0
@@ -310,6 +348,7 @@ economy:
   race_place_pct: [100, 70, 50, 35, 25, 20, 15, 10]
   race_solo_pct: 50
   race_first_win: 200
+  race_takedown: 100
   race_day_cap: 3000
 ```
 
@@ -325,15 +364,17 @@ economy:
 | **R3 – Tratě zbylých 20 měst** | Kap. 4.5: definice, stavba, validace, náhledy, nové balíčky a `metro bundles publish`. Jde souběžně po městech; balíček stav z aktuálního main (výšky GHSL a spoty musí zůstat). | 60 tratí projde validací a autopilotem, 60 náhledů, `metro bundles check` čistý. |
 | **R4 – Závody Spolu** | Kap. 10: `coop.proto` protokol 6, server, vypsání tlačítkem pro celé město, jeden závod najednou, přihláška, plno, nájezd, sběr 30 s, pořadí lidí, rekordy tratí. | `coopvectors`, testy serveru (druhé vypsání ve městě dostane `RACE_REFUSE_BUSY`, devátý člověk `RACE_REFUSE_FULL`), `coopbots` závod 8 lidí v rozpočtu dat, dva prohlížeče dojedou stejný závod se stejným pořadím, nasazený server. |
 | **R5 – Výzvy a trofeje** | Pozvánka `INVITE_RACE` s tratí, odveta, poháry, stránka Pasu, Polička, vypínač nabídek, pódium, fotka z pódia (K9). | Testy pozvánky a pohárů, snímky. |
+| **R7 – Srážky (derby)** | Kap. 6a: op `damage` a nárazy v `aiPos` (`specs/race.md` vyšší verze, vektory), fyzika srážek v obou klientech, nejdřív sám proti počítači, pak Spolu (`RaceDmg`, `RaceHit`), HUD poškození, sestřely, trofeje. | Vektory, scénáře `derby_*`, dva prohlížeče se srazí a oba vidí náraz, video pro Ol1na. |
 | **R6 – Ladění** | Úrovně počítače, odměny, čitelnost čáry v každém stylu města a pohledu kamery, výkon (rozpočet snímku s 8 duchy a čárou), ovladač. | Měření ve `plans/M28_ZAVODY.md`, seznam pro dogfooding Ol1na. |
 
-Pořadí: R0 hned a samostatně. R1 → R2. R3 může běžet vedle R4. Pak R5 a R6. Build na TestFlight a vydání až na pokyn Ol1na. Větve podle `metro.yaml`, párové PR hned po sobě. Postup: milník `M28` a položky `M28-R0 … R6` v `plans/progress.yaml`, návody ve `plans/verify.yaml`, pod-plán `plans/M28_ZAVODY.md`, nová id parity od prvního volného (`parity.yaml`).
+Pořadí: R0 hned a samostatně. R1 → R2. R3 může běžet vedle R4. Pak R5 a R7 (R7 sám proti počítači smí hned po R2). R6 nakonec, ladí i srážky. Build na TestFlight a vydání až na pokyn Ol1na. Větve podle `metro.yaml`, párové PR hned po sobě. Postup: milník `M28` a položky `M28-R0 … R7` v `plans/progress.yaml`, návody ve `plans/verify.yaml`, pod-plán `plans/M28_ZAVODY.md`, nová id parity od prvního volného (`parity.yaml`).
 
 ## 14. Mimo tento plán
 
 - **Pevný rozpis závodů** (návrh z první verze plánu, PR #789: `:15`, `:30`, `:45`, trať z op `slot` přes `Prng`). Až po testech na pokyn Ol1na.
 - Víc závodů najednou ve městě a rozjížďky.
-- Srážky mezi závodníky a pevní soupeři s fyzikou.
+- Srážky mimo závod se srážkami (cizí auta zůstávají duchové, C5).
+- Jezdci počítače s plnou fyzikou (zůstávají na kolejích, Z3).
 - Žebříček světa, sezóny, ligy, sázky a vklady (R11).
 - Vlastní tratě od hráčů, editor tratí.
 - Diváci, komentář, záznam závodu k přehrání.
@@ -353,14 +394,15 @@ Rozhodnuto Ol1nem 2026-12-18:
 | K5 | Auta | vlastní auto i s tuningem (Z8) |
 | K6 | Co vypínač provozu vypne | auta provozu, tramvaje i policii; zaparkovaná auta a chodci zůstanou (kap. 11) |
 | K8 | Zkracování | nesmí se, jede se jen po trati (Z15) |
+| K2 | Srážky mezi závodníky | volitelné: volba závodu, derby s poškozením a sestřely; výchozí vypnuto (Z2, kap. 6a) |
 
 Otevřené (platí default, dokud Ol1n nerozhodne):
 
 | # | Otázka | Default |
 |---|---|---|
-| K2 | Srážky mezi závodníky | žádné, duchové (Z2) |
 | K7 | Provoz při závodě | vždy vypnutý (Z5) |
 | K9 | Fotka z pódia do Pasu (jako pohlednice srazu) | ano, v R5 |
 | K10 | Tratě | náměty z kap. 4.5; hotové náhledy schvaluje Ol1n po R1 a R3 |
 | K11 | Týdenní pohár města s tabulkou | ne (Z9) |
+| K13 | Výchozí stav přepínače srážek | vypnuto |
 | K12 | „Jeden závod najednou“ platí pro jedno město, ne pro celý server | ano, pro město (místnost Spolu) |
