@@ -2380,6 +2380,56 @@ export type MessageKey =
   | "lm_khlong_ong_ang_text"
   | "lm_tha_tien_title"
   | "lm_tha_tien_text"
+  | "lm_gateway_of_india_title"
+  | "lm_gateway_of_india_text"
+  | "lm_csmt_mumbai_title"
+  | "lm_csmt_mumbai_text"
+  | "lm_rajabai_clock_tower_title"
+  | "lm_rajabai_clock_tower_text"
+  | "lm_flora_fountain_title"
+  | "lm_flora_fountain_text"
+  | "lm_marine_drive_mumbai_title"
+  | "lm_marine_drive_mumbai_text"
+  | "lm_girgaum_chowpatty_title"
+  | "lm_girgaum_chowpatty_text"
+  | "lm_hanging_gardens_mumbai_title"
+  | "lm_hanging_gardens_mumbai_text"
+  | "lm_kamala_nehru_park_title"
+  | "lm_kamala_nehru_park_text"
+  | "lm_banganga_tank_title"
+  | "lm_banganga_tank_text"
+  | "lm_haji_ali_dargah_title"
+  | "lm_haji_ali_dargah_text"
+  | "lm_mahalakshmi_temple_title"
+  | "lm_mahalakshmi_temple_text"
+  | "lm_mumba_devi_temple_title"
+  | "lm_mumba_devi_temple_text"
+  | "lm_crawford_market_title"
+  | "lm_crawford_market_text"
+  | "lm_csmvs_museum_title"
+  | "lm_csmvs_museum_text"
+  | "lm_jehangir_art_gallery_title"
+  | "lm_jehangir_art_gallery_text"
+  | "lm_david_sassoon_library_title"
+  | "lm_david_sassoon_library_text"
+  | "lm_afghan_church_title"
+  | "lm_afghan_church_text"
+  | "lm_st_thomas_cathedral_mumbai_title"
+  | "lm_st_thomas_cathedral_mumbai_text"
+  | "lm_keneseth_eliyahoo_title"
+  | "lm_keneseth_eliyahoo_text"
+  | "lm_oval_maidan_art_deco_title"
+  | "lm_oval_maidan_art_deco_text"
+  | "lm_churchgate_station_title"
+  | "lm_churchgate_station_text"
+  | "lm_wankhede_stadium_title"
+  | "lm_wankhede_stadium_text"
+  | "lm_sassoon_docks_title"
+  | "lm_sassoon_docks_text"
+  | "lm_wellington_fountain_title"
+  | "lm_wellington_fountain_text"
+  | "lm_mani_bhavan_title"
+  | "lm_mani_bhavan_text"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -3215,7 +3265,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_komsomolskaya_title: "Komsomolskaya Square",
     lm_komsomolskaya_text: "Náměstí, kde stojí vedle sebe tři velká nádraží, každé v jiném stylu. Vlaky odtud jezdí na sever, na východ i na Dálný východ.",
     ogTitle: "Metropole (GTT) – volná jízda po skutečných metropolích",
-    ogDescription: "New York, Praha, Tokio, Moskva, Istanbul, Rio, Hongkong, Havana, Paříž, Londýn, Berlín, Řím, Teherán, Jakarta, Buenos Aires, Mexico City a Bangkok v prohlížeči. Minihry z feedu, žádné násilí.",
+    ogDescription: "New York, Praha, Tokio, Moskva, Istanbul, Rio, Hongkong, Havana, Paříž, Londýn, Berlín, Řím, Teherán, Jakarta, Buenos Aires, Mexico City, Bangkok a Bombaj v prohlížeči. Minihry z feedu, žádné násilí.",
     mg_sachy: "Bulvárové šachy",
     mg_gorodki: "Gorodki",
     mg_durak: "Durak",
@@ -4760,6 +4810,56 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_khlong_ong_ang_text: "Starý kanál městského příkopu, vyčištěný a v roce 2020 otevřený jako pěší ulice. Zdi podél vody pokrývají malby a některé večery se na březích rozloží noční trh.",
     lm_tha_tien_title: "Tha Tien",
     lm_tha_tien_text: "Stará čtvrť u přístaviště vedle Wat Pho s obchůdky se sušenými rybami a mořskými plody. Odsud jezdí přívoz na druhý břeh k Wat Arun.",
+    lm_gateway_of_india_title: "Gateway of India",
+    lm_gateway_of_india_text: "Čedičový oblouk na nábřeží Apollo Bunder, dokončený v roce 1924 ve směsi indického a islámského slohu. Ze schodů pod ním vyplouvají lodě na ostrov Elephanta.",
+    lm_csmt_mumbai_title: "Chhatrapati Shivaji Maharaj Terminus",
+    lm_csmt_mumbai_text: "Viktoriánsko-gotické nádraží dokončené v roce 1888, korunované velkou kamennou kupolí. Pod jeho zdobenými oblouky každý den projdou miliony dojíždějících.",
+    lm_rajabai_clock_tower_title: "Rajabai Clock Tower",
+    lm_rajabai_clock_tower_text: "Gotická univerzitní věž vysoká 85 metrů, dokončená v roce 1878 podle vzoru Big Benu. Její hodiny kdysi odbíjely melodie, které se během dne měnily.",
+    lm_flora_fountain_title: "Flora Fountain",
+    lm_flora_fountain_text: "Zdobená kašna z roku 1864 s římskou bohyní Florou na vrcholu, vytesaná z portlandského kamene. Stojí v srdci staré obchodní čtvrti, kde kdysi byla brána pevnosti.",
+    lm_marine_drive_mumbai_title: "Marine Drive",
+    lm_marine_drive_mumbai_text: "Nábřežní třída, která se tři kilometry stáčí podél zátoky Back Bay, lemovaná art deco domy. V noci kreslí její lampy oblouk, kterému se říká Královnin náhrdelník.",
+    lm_girgaum_chowpatty_title: "Girgaum Chowpatty",
+    lm_girgaum_chowpatty_text: "Městská pláž na konci Marine Drive, kam rodiny chodí večer na jídlo ze stánků a za mořským vánkem. Během svátku Ganéši sem do moře nesou obří sochy boha.",
+    lm_hanging_gardens_mumbai_title: "Hanging Gardens",
+    lm_hanging_gardens_mumbai_text: "Terasovité zahrady na vrcholu Malabar Hill, založené v roce 1881 nad vodní nádrží. Živé ploty jsou zastřižené do tvarů zvířat.",
+    lm_kamala_nehru_park_title: "Kamala Nehru Park",
+    lm_kamala_nehru_park_text: "Malý park na Malabar Hill se slavným výhledem na Back Bay a Marine Drive. Děti šplhají do obří betonové boty z dětské říkanky o stařence.",
+    lm_banganga_tank_title: "Banganga Tank",
+    lm_banganga_tank_text: "Prastará obdélná nádrž napájená pramenem, obklopená kamennými schody a malými chrámy. Podle legendy vytryskla tam, kde do země udeřil šíp.",
+    lm_haji_ali_dargah_title: "Haji Ali Dargah",
+    lm_haji_ali_dargah_text: "Bílá mešita a hrobka na ostrůvku v moři z roku 1431. Vede k ní úzká hráz, kterou při přílivu zalije voda.",
+    lm_mahalakshmi_temple_title: "Mahalakshmi Temple",
+    lm_mahalakshmi_temple_text: "Hinduistický chrám u moře zasvěcený bohyni bohatství. Uličky kolem jsou plné stánků s květinami, kokosy a sladkostmi na obětiny.",
+    lm_mumba_devi_temple_title: "Mumba Devi Temple",
+    lm_mumba_devi_temple_text: "Chrám bohyně Mumbádéví, patronky města, které po ní dostalo jméno. Stojí mezi rušnými tržními ulicemi Bhuléšvaru.",
+    lm_crawford_market_title: "Crawford Market",
+    lm_crawford_market_text: "Krytá tržnice z roku 1869 s hodinovou věží a kamennými vlysy rolníků. Pod vysokou železnou střechou se prodává ovoce, koření a potřeby do domácnosti.",
+    lm_csmvs_museum_title: "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+    lm_csmvs_museum_text: "Hlavní muzeum města, otevřené v roce 1922 pod velkou bílou kupolí v indosaracénském slohu. Jeho sály ukazují sochy, miniaturní malbu i přírodní vědy.",
+    lm_jehangir_art_gallery_title: "Jehangir Art Gallery",
+    lm_jehangir_art_gallery_text: "Galerie moderního indického umění otevřená v roce 1952 v Kala Ghodě. Umělci dodnes čekají roky, než v ní mohou vystavovat.",
+    lm_david_sassoon_library_title: "David Sassoon Library",
+    lm_david_sassoon_library_text: "Gotická knihovna ze žlutého kamene z roku 1870 s tichou zahradní čítárnou vzadu. Členové si tu uprostřed města dodnes čtou pod stromy.",
+    lm_afghan_church_title: "Afghan Church",
+    lm_afghan_church_text: "Gotický kostel v Colabě s vysokou věží, vysvěcený v roce 1858. Jeho barevná okna patří k nejkrásnějším ve městě.",
+    lm_st_thomas_cathedral_mumbai_title: "St. Thomas Cathedral",
+    lm_st_thomas_cathedral_mumbai_text: "Nejstarší anglikánský kostel Bombaje, otevřený v roce 1718 ve Fortu. Dal starému městu nulový bod, od kterého se kdysi měřily vzdálenosti.",
+    lm_keneseth_eliyahoo_title: "Keneseth Eliyahoo Synagogue",
+    lm_keneseth_eliyahoo_text: "Blankytně modrá synagoga postavená v roce 1884 v Kala Ghodě. Uvnitř má barevná okna z Anglie a dřevěnou galerii.",
+    lm_oval_maidan_art_deco_title: "Art Deco Row of the Oval Maidan",
+    lm_oval_maidan_art_deco_text: "Řada art deco činžovních domů z třicátých let, která přes zelenou pláň hledí na gotické budovy. Spolu jsou památkou světového dědictví.",
+    lm_churchgate_station_title: "Churchgate Station",
+    lm_churchgate_station_text: "Jižní konečná Západní železnice, pojmenovaná po staré kostelní bráně pevnosti. Její příměstské vlaky jsou ve špičce pověstně přeplněné.",
+    lm_wankhede_stadium_title: "Wankhede Stadium",
+    lm_wankhede_stadium_text: "Kriketový stadion u Marine Drive, otevřený v roce 1974. Ve dnech zápasů je řev diváků slyšet podél celého nábřeží.",
+    lm_sassoon_docks_title: "Sassoon Docks",
+    lm_sassoon_docks_text: "Jeden z nejstarších doků města z roku 1875, dnes ranní rybí trh. Rybářské lodě tu za úsvitu vykládají úlovek.",
+    lm_wellington_fountain_title: "Wellington Fountain",
+    lm_wellington_fountain_text: "Malá kamenná kašna z roku 1865 uprostřed rušného kruhového objezdu u Kala Ghody. Obklopují ji viktoriánské a art deco budovy.",
+    lm_mani_bhavan_title: "Mani Bhavan",
+    lm_mani_bhavan_text: "Tichý dům v zelené ulici, kde Gándhí bydlel při návštěvách města v letech 1917 až 1934. Dnes je to muzeum s jeho knihami a kolovratem.",
   },
   "en": {
     appTitle: "Metropole",
@@ -5593,7 +5693,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_komsomolskaya_title: "Komsomolskaya Square",
     lm_komsomolskaya_text: "A square where three grand railway stations stand side by side, each in its own style. Trains leave from here for the north, the east and the far east.",
     ogTitle: "Metropole (GTT) – free driving through real cities",
-    ogDescription: "New York, Prague, Tokyo, Moscow, Istanbul, Rio, Hong Kong, Havana, Paris, London, Berlin, Rome, Tehran, Jakarta, Buenos Aires, Mexico City and Bangkok in your browser. Minigames from a feed, no violence.",
+    ogDescription: "New York, Prague, Tokyo, Moscow, Istanbul, Rio, Hong Kong, Havana, Paris, London, Berlin, Rome, Tehran, Jakarta, Buenos Aires, Mexico City, Bangkok and Mumbai in your browser. Minigames from a feed, no violence.",
     mg_sachy: "Boulevard chess",
     mg_gorodki: "Gorodki",
     mg_durak: "Durak",
@@ -7138,6 +7238,56 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_khlong_ong_ang_text: "An old canal of the city moat, cleaned up and opened as a walking street in 2020. Murals cover the walls along the water, and on some evenings a night market sets up on its banks.",
     lm_tha_tien_title: "Tha Tien",
     lm_tha_tien_text: "An old pier quarter beside Wat Pho with shophouses selling dried fish and seafood. Cross-river ferries leave from here for Wat Arun on the far bank.",
+    lm_gateway_of_india_title: "Gateway of India",
+    lm_gateway_of_india_text: "A basalt arch on the waterfront of Apollo Bunder, completed in 1924 in a mix of Indian and Islamic styles. Boats to Elephanta Island leave from the steps below it.",
+    lm_csmt_mumbai_title: "Chhatrapati Shivaji Maharaj Terminus",
+    lm_csmt_mumbai_text: "A Victorian Gothic railway station finished in 1888, crowned by a great stone dome. Millions of commuters pass under its carved arches every day.",
+    lm_rajabai_clock_tower_title: "Rajabai Clock Tower",
+    lm_rajabai_clock_tower_text: "An 85-metre Gothic tower of the university, completed in 1878 and modelled on Big Ben. Its clock once chimed tunes that changed through the day.",
+    lm_flora_fountain_title: "Flora Fountain",
+    lm_flora_fountain_text: "An ornate fountain of 1864 with the Roman goddess Flora on top, carved from Portland stone. It stands at the heart of the old business district, where the Fort's gate once was.",
+    lm_marine_drive_mumbai_title: "Marine Drive",
+    lm_marine_drive_mumbai_text: "A seafront road curving for three kilometres along Back Bay, lined with Art Deco houses. At night its street lights draw a curve that people call the Queen's Necklace.",
+    lm_girgaum_chowpatty_title: "Girgaum Chowpatty",
+    lm_girgaum_chowpatty_text: "A city beach at the end of Marine Drive, where families come in the evening for snacks and the sea breeze. During the Ganesh festival huge idols are carried here into the sea.",
+    lm_hanging_gardens_mumbai_title: "Hanging Gardens",
+    lm_hanging_gardens_mumbai_text: "Terraced gardens on the top of Malabar Hill, laid out in 1881 over a water reservoir. Hedges are clipped into the shapes of animals.",
+    lm_kamala_nehru_park_title: "Kamala Nehru Park",
+    lm_kamala_nehru_park_text: "A small park on Malabar Hill with a famous view of Back Bay and Marine Drive. Children climb into a giant concrete shoe, the Old Woman's Shoe from the nursery rhyme.",
+    lm_banganga_tank_title: "Banganga Tank",
+    lm_banganga_tank_text: "An ancient rectangular water tank fed by a spring, surrounded by stone steps and small temples. According to legend it sprang up where an arrow struck the ground.",
+    lm_haji_ali_dargah_title: "Haji Ali Dargah",
+    lm_haji_ali_dargah_text: "A white mosque and tomb on an islet in the sea, built in 1431. A narrow causeway leads to it, and at high tide the water covers the path.",
+    lm_mahalakshmi_temple_title: "Mahalakshmi Temple",
+    lm_mahalakshmi_temple_text: "A Hindu temple by the sea dedicated to the goddess of wealth. Its lanes are full of stalls selling flowers, coconuts and sweets for offerings.",
+    lm_mumba_devi_temple_title: "Mumba Devi Temple",
+    lm_mumba_devi_temple_text: "The temple of the goddess Mumbadevi, the patron of the city, which took its name from her. It stands among the busy market streets of Bhuleshwar.",
+    lm_crawford_market_title: "Crawford Market",
+    lm_crawford_market_text: "A covered market from 1869 with a clock tower and stone friezes of farmers. Fruit, spices and household goods are sold under its high iron roof.",
+    lm_csmvs_museum_title: "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+    lm_csmvs_museum_text: "The main museum of the city, opened in 1922 under a large white dome in the Indo-Saracenic style. Its halls show sculpture, miniature paintings and natural history.",
+    lm_jehangir_art_gallery_title: "Jehangir Art Gallery",
+    lm_jehangir_art_gallery_text: "A gallery of modern Indian art opened in 1952 in Kala Ghoda. Artists still queue for years to show in its halls.",
+    lm_david_sassoon_library_title: "David Sassoon Library",
+    lm_david_sassoon_library_text: "A Gothic library of yellow stone from 1870 with a quiet garden reading room behind it. Members still read under its trees in the middle of the city.",
+    lm_afghan_church_title: "Afghan Church",
+    lm_afghan_church_text: "A Gothic church in Colaba with a tall spire, consecrated in 1858. Its stained glass windows are among the finest in the city.",
+    lm_st_thomas_cathedral_mumbai_title: "St. Thomas Cathedral",
+    lm_st_thomas_cathedral_mumbai_text: "The oldest Anglican church of Mumbai, opened in 1718 in the Fort. It gave the old city its zero point, from which distances were once measured.",
+    lm_keneseth_eliyahoo_title: "Keneseth Eliyahoo Synagogue",
+    lm_keneseth_eliyahoo_text: "A sky-blue synagogue built in 1884 in Kala Ghoda. Inside it has stained glass windows from England and a wooden gallery.",
+    lm_oval_maidan_art_deco_title: "Art Deco Row of the Oval Maidan",
+    lm_oval_maidan_art_deco_text: "A row of Art Deco apartment houses from the 1930s facing the Gothic buildings across a green field. Together they are a World Heritage Site.",
+    lm_churchgate_station_title: "Churchgate Station",
+    lm_churchgate_station_text: "The southern terminus of the Western Railway, named after the old church gate of the Fort. Its suburban trains are famous for being packed at rush hour.",
+    lm_wankhede_stadium_title: "Wankhede Stadium",
+    lm_wankhede_stadium_text: "A cricket ground near Marine Drive, opened in 1974. On match days the roar of the crowd can be heard along the seafront.",
+    lm_sassoon_docks_title: "Sassoon Docks",
+    lm_sassoon_docks_text: "One of the oldest docks of the city, built in 1875, now the morning fish market. Fishing boats unload their catch here at dawn.",
+    lm_wellington_fountain_title: "Wellington Fountain",
+    lm_wellington_fountain_text: "A small stone fountain of 1865 in the middle of a busy roundabout near Kala Ghoda. It is surrounded by Victorian and Art Deco buildings.",
+    lm_mani_bhavan_title: "Mani Bhavan",
+    lm_mani_bhavan_text: "A quiet house on a leafy street where Gandhi stayed on his visits to the city between 1917 and 1934. It is now a museum with his books and a spinning wheel.",
   },
 };
 
