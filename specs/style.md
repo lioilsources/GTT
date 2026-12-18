@@ -107,6 +107,13 @@ vržené stíny a zebry jako styl A). Oproti I (Havana) světlý bílý podklad 
 vybledlých koloniálních pastelů, oproti H (Hongkong) bez neonové noci. Zatím jen paleta
 a přepínače v `style`, vlastní efekt (soumrakový gradient a odlesk na vodě) až s vyšší verzí
 po style checku (`plans/M23_MIAMI.md`).
+Káhira (M26) = **V, mašrabíja a nilský prach** (šedobéžový vápenec a pískovec mamlúckých staveb,
+prašně okrové omítky Downtownu, tmavé dřevo mřížovaných oken mašrabíja jako akcent fasád, nilská
+modrozelená voda, papyrusová zeleň parků, prašný teplý asfalt, zlaté památky jako akcent minaretů,
+opar a teplé nízké světlo; plné ploché výplně, vržené stíny a zebry jako styl A). Oproti N
+(Teherán) bez tyrkysových dlaždic, prašnější a světlejší, oproti F (Istanbul) bez modré íznické
+dlaždice. Zatím jen paleta a přepínače v `style`, vlastní efekt (stíny mřížek mašrabíja na
+chodnících) až s vyšší verzí po style checku (`plans/M26_KAHIRA.md`).
 Barvy jsou v `design/tokens.json` → `color.city.<city>`, čísla efektu v `content/tuning.yaml` →
 `style`. Pole `style: style.yaml` v `city.yaml` je zatím jen odkaz na tento dokument; soubor
 nevzniká, protože barvy a čísla mají svá místa.

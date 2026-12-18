@@ -259,6 +259,19 @@ void main() {
     expect(p.inks, isEmpty);
   });
 
+  test('miami maps color.city.miami: own skin, cast shadows, no inks', () {
+    final p = Palette.forCity('miami');
+    expect(identical(p, Palette.day), isFalse);
+    expect(p.land, const Color(Tokens.colorCityMiamiLand));
+    expect(p.water, const Color(Tokens.colorCityMiamiWater));
+    expect(p.asphalt, const Color(Tokens.colorCityMiamiAsphalt));
+    expect(p.landmark, const Color(Tokens.colorCityMiamiLandmark));
+    expect(p.facades, [for (final c in Tokens.colorCityMiamiFacades) Color(c)]);
+    expect(p.roof, const Color(Tokens.colorCityMiamiRoof));
+    expect(p.castShadow, const Color(Tokens.colorCityMiamiCastShadow));
+    expect(p.inks, isEmpty);
+  });
+
   test('unknown city falls back to color.world.day', () {
     final p = Palette.forCity('atlantis');
     expect(identical(p, Palette.day), isTrue);
