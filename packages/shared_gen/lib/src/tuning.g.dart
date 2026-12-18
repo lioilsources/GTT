@@ -7460,7 +7460,8 @@ class TuningWeatherCities {
         jakarta = r.b('jakarta'),
         buenosaires = r.b('buenosaires'),
         mexicocity = r.b('mexicocity'),
-        bangkok = r.b('bangkok');
+        bangkok = r.b('bangkok'),
+        mumbai = r.b('mumbai');
 
   bool nyc;
 
@@ -7496,6 +7497,8 @@ class TuningWeatherCities {
 
   bool bangkok;
 
+  bool mumbai;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7514,6 +7517,7 @@ class TuningWeatherCities {
         'buenosaires': buenosaires,
         'mexicocity': mexicocity,
         'bangkok': bangkok,
+        'mumbai': mumbai,
       };
 }
 
@@ -7588,7 +7592,8 @@ class TuningShopsCities {
         jakarta = r.b('jakarta'),
         buenosaires = r.b('buenosaires'),
         mexicocity = r.b('mexicocity'),
-        bangkok = r.b('bangkok');
+        bangkok = r.b('bangkok'),
+        mumbai = r.b('mumbai');
 
   bool nyc;
 
@@ -7624,6 +7629,8 @@ class TuningShopsCities {
 
   bool bangkok;
 
+  bool mumbai;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7642,6 +7649,7 @@ class TuningShopsCities {
         'buenosaires': buenosaires,
         'mexicocity': mexicocity,
         'bangkok': bangkok,
+        'mumbai': mumbai,
       };
 }
 
@@ -7852,7 +7860,8 @@ class TuningStyleRisograph {
         jakarta = r.b('jakarta'),
         buenosaires = r.b('buenosaires'),
         mexicocity = r.b('mexicocity'),
-        bangkok = r.b('bangkok');
+        bangkok = r.b('bangkok'),
+        mumbai = r.b('mumbai');
 
   bool nyc;
 
@@ -7888,6 +7897,8 @@ class TuningStyleRisograph {
 
   bool bangkok;
 
+  bool mumbai;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7906,6 +7917,7 @@ class TuningStyleRisograph {
         'buenosaires': buenosaires,
         'mexicocity': mexicocity,
         'bangkok': bangkok,
+        'mumbai': mumbai,
       };
 }
 
@@ -7928,7 +7940,8 @@ class TuningStyleCastShadow {
         jakarta = r.b('jakarta'),
         buenosaires = r.b('buenosaires'),
         mexicocity = r.b('mexicocity'),
-        bangkok = r.b('bangkok');
+        bangkok = r.b('bangkok'),
+        mumbai = r.b('mumbai');
 
   bool nyc;
 
@@ -7964,6 +7977,8 @@ class TuningStyleCastShadow {
 
   bool bangkok;
 
+  bool mumbai;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -7982,6 +7997,7 @@ class TuningStyleCastShadow {
         'buenosaires': buenosaires,
         'mexicocity': mexicocity,
         'bangkok': bangkok,
+        'mumbai': mumbai,
       };
 }
 
@@ -8003,7 +8019,8 @@ class TuningStyleCrosswalks {
         jakarta = r.b('jakarta'),
         buenosaires = r.b('buenosaires'),
         mexicocity = r.b('mexicocity'),
-        bangkok = r.b('bangkok');
+        bangkok = r.b('bangkok'),
+        mumbai = r.b('mumbai');
 
   bool nyc;
 
@@ -8039,6 +8056,8 @@ class TuningStyleCrosswalks {
 
   bool bangkok;
 
+  bool mumbai;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -8057,6 +8076,7 @@ class TuningStyleCrosswalks {
         'buenosaires': buenosaires,
         'mexicocity': mexicocity,
         'bangkok': bangkok,
+        'mumbai': mumbai,
       };
 }
 
@@ -8133,7 +8153,8 @@ class TuningSurfaceCities {
         jakarta = r.b('jakarta'),
         buenosaires = r.b('buenosaires'),
         mexicocity = r.b('mexicocity'),
-        bangkok = r.b('bangkok');
+        bangkok = r.b('bangkok'),
+        mumbai = r.b('mumbai');
 
   bool nyc;
 
@@ -8167,6 +8188,8 @@ class TuningSurfaceCities {
 
   bool bangkok;
 
+  bool mumbai;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -8184,6 +8207,7 @@ class TuningSurfaceCities {
         'buenosaires': buenosaires,
         'mexicocity': mexicocity,
         'bangkok': bangkok,
+        'mumbai': mumbai,
       };
 }
 
@@ -8235,7 +8259,8 @@ class TuningSurfaceRoadTileM {
         jakarta = r.d('jakarta'),
         buenosaires = r.d('buenosaires'),
         mexicocity = r.d('mexicocity'),
-        bangkok = r.d('bangkok');
+        bangkok = r.d('bangkok'),
+        mumbai = r.d('mumbai');
 
   double nyc;
 
@@ -8269,6 +8294,8 @@ class TuningSurfaceRoadTileM {
 
   double bangkok;
 
+  double mumbai;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -8286,6 +8313,7 @@ class TuningSurfaceRoadTileM {
         'buenosaires': buenosaires,
         'mexicocity': mexicocity,
         'bangkok': bangkok,
+        'mumbai': mumbai,
       };
 
   /// Value by YAML key, null when the key is unknown.
@@ -8306,10 +8334,11 @@ class TuningSurfaceRoadTileM {
         'buenosaires' => buenosaires,
         'mexicocity' => mexicocity,
         'bangkok' => bangkok,
+        'mumbai' => mumbai,
         _ => null,
       };
 
-  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok'];
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai'];
 }
 
 class TuningSurfaceSidewalkTileM {
@@ -8329,7 +8358,8 @@ class TuningSurfaceSidewalkTileM {
         jakarta = r.d('jakarta'),
         buenosaires = r.d('buenosaires'),
         mexicocity = r.d('mexicocity'),
-        bangkok = r.d('bangkok');
+        bangkok = r.d('bangkok'),
+        mumbai = r.d('mumbai');
 
   double nyc;
 
@@ -8363,6 +8393,8 @@ class TuningSurfaceSidewalkTileM {
 
   double bangkok;
 
+  double mumbai;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -8380,6 +8412,7 @@ class TuningSurfaceSidewalkTileM {
         'buenosaires': buenosaires,
         'mexicocity': mexicocity,
         'bangkok': bangkok,
+        'mumbai': mumbai,
       };
 
   /// Value by YAML key, null when the key is unknown.
@@ -8400,10 +8433,11 @@ class TuningSurfaceSidewalkTileM {
         'buenosaires' => buenosaires,
         'mexicocity' => mexicocity,
         'bangkok' => bangkok,
+        'mumbai' => mumbai,
         _ => null,
       };
 
-  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok'];
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai'];
 }
 
 class TuningSurfaceRoofTileM {
@@ -8423,7 +8457,8 @@ class TuningSurfaceRoofTileM {
         jakarta = r.d('jakarta'),
         buenosaires = r.d('buenosaires'),
         mexicocity = r.d('mexicocity'),
-        bangkok = r.d('bangkok');
+        bangkok = r.d('bangkok'),
+        mumbai = r.d('mumbai');
 
   double nyc;
 
@@ -8457,6 +8492,8 @@ class TuningSurfaceRoofTileM {
 
   double bangkok;
 
+  double mumbai;
+
   Map<String, Object> toJson() => {
         'nyc': nyc,
         'prague': prague,
@@ -8474,6 +8511,7 @@ class TuningSurfaceRoofTileM {
         'buenosaires': buenosaires,
         'mexicocity': mexicocity,
         'bangkok': bangkok,
+        'mumbai': mumbai,
       };
 
   /// Value by YAML key, null when the key is unknown.
@@ -8494,10 +8532,11 @@ class TuningSurfaceRoofTileM {
         'buenosaires' => buenosaires,
         'mexicocity' => mexicocity,
         'bangkok' => bangkok,
+        'mumbai' => mumbai,
         _ => null,
       };
 
-  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok'];
+  static const keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai'];
 }
 
 /// Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku").
