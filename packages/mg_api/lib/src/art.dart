@@ -72,6 +72,9 @@ class ArtIndex {
   /// Souvenir on the Garage shelf (specs/shops.md): `souvenirs/<id>.png`, else null (icon).
   String? souvenir(String id) => _first(['souvenirs/$id.png']);
 
+  /// Lotería card picture (specs/minigames/loteria.md): `minigames/loteria/<id>.png`, else null (plain face).
+  String? loteriaCard(String id) => _first(['minigames/loteria/$id.png']);
+
   /// UI icon (specs/art.md v3 "Ikony UI"): `ui/<id>.png` (phone apps, `wanted_star`,
   /// `weather_<kind>`, `radio`), else null (today's drawing).
   String? uiIcon(String id) => _first(['ui/$id.png']);
@@ -118,7 +121,9 @@ class ArtCache {
   /// The provider of [path] decoded to [width] physical px; marks it as most recently used.
   ImageProvider provider(String path, int width) {
     final k = (path, width);
-    final p = _keys.remove(k) ?? ResizeImage(AssetImage('$artAssetRoot$path', bundle: artBundle), width: width, allowUpscaling: false);
+    final p =
+        _keys.remove(k) ??
+        ResizeImage(AssetImage('$artAssetRoot$path', bundle: artBundle), width: width, allowUpscaling: false);
     _keys[k] = p;
     while (_keys.length > capacity) {
       final old = _keys.remove(_keys.keys.first)!;
