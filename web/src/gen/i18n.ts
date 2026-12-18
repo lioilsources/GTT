@@ -1522,6 +1522,26 @@ export type MessageKey =
   | "congklakTook"
   | "congklakLeft"
   | "congklakPick"
+  | "mg_yutnori"
+  | "yutnoriRules1"
+  | "yutnoriRules2"
+  | "yutnoriRules3"
+  | "yutnoriThrow"
+  | "yutnoriDo"
+  | "yutnoriGae"
+  | "yutnoriGeol"
+  | "yutnoriYut"
+  | "yutnoriMo"
+  | "yutnoriBackDo"
+  | "yutnoriAgainYut"
+  | "yutnoriAgainMo"
+  | "yutnoriCaught"
+  | "yutnoriLost"
+  | "yutnoriPick"
+  | "yutnoriHome"
+  | "yutnoriDone"
+  | "yutnoriLeft"
+  | "yutnoriByRace"
   | "lm_corcovado_summit_title"
   | "lm_corcovado_summit_text"
   | "lm_sugarloaf_title"
@@ -3761,6 +3781,26 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     congklakTook: "{name}: +{n}",
     congklakLeft: "Mušlí na desce: {n}",
     congklakPick: "Vyber důlek",
+    mg_yutnori: "Yut nori",
+    yutnoriRules1: "Hoď čtyřmi hůlkami: kolik jich padne plochou stranou nahoru, o tolik stanic jde figurka (do 1, gae 2, geol 3, yut 4). Žádná plochá je mo, 5. Po yutu a mo házíš znovu.",
+    yutnoriRules2: "Klepni na figurku nebo na tácek domova a pak na cíl. Zastavíš-li na rohu, jdeš příště zkratkou po úhlopříčce; ze středu vede nejkratší cesta do cíle. Tvoje figurky na jedné stanici jdou dál spolu.",
+    yutnoriRules3: "Doskočíš-li na soupeře, jeho figurky jdou domů a ty házíš znovu. Označená hůlka sama plochou nahoru je zpětné do: o stanici zpět. Kdo první přivede všechny čtyři figurky kolem přes start, vyhrál.",
+    yutnoriThrow: "Hoď hůlkami",
+    yutnoriDo: "do 1",
+    yutnoriGae: "gae 2",
+    yutnoriGeol: "geol 3",
+    yutnoriYut: "yut 4",
+    yutnoriMo: "mo 5",
+    yutnoriBackDo: "zpětné do −1",
+    yutnoriAgainYut: "Yut! Házíš znovu",
+    yutnoriAgainMo: "Mo! Házíš znovu",
+    yutnoriCaught: "Vyhozeno! Házíš znovu",
+    yutnoriLost: "Zpětné do a nic na desce: propadá",
+    yutnoriPick: "Klepni na figurku a pak, kam má jít",
+    yutnoriHome: "Doma",
+    yutnoriDone: "V cíli",
+    yutnoriLeft: "Zbývá cesty: {you} : {rival}",
+    yutnoriByRace: "Došel čas: rozhoduje kratší zbývající cesta.",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "Žulový štít 710 metrů nad městem, na jehož vrcholu stojí socha s rozpřaženými pažemi. Z terasy na konci lesní silnice vidíš záliv, lagunu i všechny pláže najednou.",
     lm_sugarloaf_title: "Sugarloaf Mountain",
@@ -5998,6 +6038,26 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     congklakTook: "{name}: +{n}",
     congklakLeft: "Shells on the board: {n}",
     congklakPick: "Pick a hole",
+    mg_yutnori: "Yut nori",
+    yutnoriRules1: "Throw the four sticks: as many as land flat side up, that many stations your piece goes (do 1, gae 2, geol 3, yut 4). None flat is mo, 5. After yut and mo you throw again.",
+    yutnoriRules2: "Tap a piece or your home tray, then a target. Stop on a corner and next time you take the shortcut along the diagonal; from the centre the shortest way leads home. Your pieces on one station move on together.",
+    yutnoriRules3: "Land on the opponent and its pieces go back home, and you throw again. The marked stick alone flat side up is back-do: one station back. Bring all four pieces round past the start first to win.",
+    yutnoriThrow: "Throw the sticks",
+    yutnoriDo: "do 1",
+    yutnoriGae: "gae 2",
+    yutnoriGeol: "geol 3",
+    yutnoriYut: "yut 4",
+    yutnoriMo: "mo 5",
+    yutnoriBackDo: "back-do −1",
+    yutnoriAgainYut: "Yut! Throw again",
+    yutnoriAgainMo: "Mo! Throw again",
+    yutnoriCaught: "Caught! Throw again",
+    yutnoriLost: "Back-do with nothing on the board: lost",
+    yutnoriPick: "Tap a piece, then where it goes",
+    yutnoriHome: "Home",
+    yutnoriDone: "Finished",
+    yutnoriLeft: "Way left: {you} : {rival}",
+    yutnoriByRace: "Out of time: the shorter way left decides.",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "A granite peak 710 metres above the city, crowned by a statue with open arms. From the terrace at the end of the forest road you see the bay, the lagoon and every beach at once.",
     lm_sugarloaf_title: "Sugarloaf Mountain",

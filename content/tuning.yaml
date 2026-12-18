@@ -1065,6 +1065,17 @@ minigames:
     ai_think_s: 0.9             # UI only
     sow_step_ms: 110            # UI only: one shell
     sow_max_ms: 4200            # UI only: a long lap speeds up to fit
+  yutnori:
+    pieces: 4                   # mal per side
+    flat_pct: 50                # chance of a stick landing flat side up
+    max_turns: 120              # turns of both sides, then the shorter way left wins
+    ai_error_pct: [40, 25, 12, 5, 0]  # chance of a random move by difficulty 1-5
+    ai_depth: [1, 1, 1, 2, 3]   # collected throws planned ahead
+    ai_wary: [0, 0, 1, 1, 1]    # 1 = weigh the danger of being caught
+    ai_weights: [10, 10, 6, 20] # a step of the way, danger, shortcut station, extra throw
+    star_lead: [24, 12]         # rival's way left ahead for 3 and 2 stars
+    time_cap_s: 600             # UI only
+    ai_think_s: 0.7             # UI only
   # M10 Rio local games (plans/M10_RIO.md bod 6)
   futevolei:
     half_width: 450                    # cm, one half of the beach court

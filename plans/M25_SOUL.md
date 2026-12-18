@@ -89,7 +89,7 @@ balíček (`docs/city-purchases.md`).
 | 3 styl U | – | čeká |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | – | čeká (výběr na Ol1novi) |
+| 6 minihry | – | yut nori: spec `specs/minigames/yutnori.md` (F-217), klienti rozpracováni |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |

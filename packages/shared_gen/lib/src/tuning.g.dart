@@ -2258,6 +2258,7 @@ class TuningMinigames {
         scopa = TuningMinigamesScopa._(r.sub('scopa')),
         nard = TuningMinigamesNard._(r.sub('nard')),
         congklak = TuningMinigamesCongklak._(r.sub('congklak')),
+        yutnori = TuningMinigamesYutnori._(r.sub('yutnori')),
         futevolei = TuningMinigamesFutevolei._(r.sub('futevolei')),
         pipa = TuningMinigamesPipa._(r.sub('pipa'));
 
@@ -2386,6 +2387,8 @@ class TuningMinigames {
 
   final TuningMinigamesCongklak congklak;
 
+  final TuningMinigamesYutnori yutnori;
+
   /// M10 Rio local games (plans/M10_RIO.md bod 6)
   final TuningMinigamesFutevolei futevolei;
 
@@ -2447,6 +2450,7 @@ class TuningMinigames {
         'scopa': scopa.toJson(),
         'nard': nard.toJson(),
         'congklak': congklak.toJson(),
+        'yutnori': yutnori.toJson(),
         'futevolei': futevolei.toJson(),
         'pipa': pipa.toJson(),
       };
@@ -5784,6 +5788,63 @@ class TuningMinigamesCongklak {
         'ai_think_s': aiThinkS,
         'sow_step_ms': sowStepMs,
         'sow_max_ms': sowMaxMs,
+      };
+}
+
+class TuningMinigamesYutnori {
+  TuningMinigamesYutnori._(_R r)
+      : pieces = r.i('pieces'),
+        flatPct = r.i('flat_pct'),
+        maxTurns = r.i('max_turns'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiDepth = r.il('ai_depth'),
+        aiWary = r.il('ai_wary'),
+        aiWeights = r.il('ai_weights'),
+        starLead = r.il('star_lead'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// mal per side
+  int pieces;
+
+  /// chance of a stick landing flat side up
+  int flatPct;
+
+  /// turns of both sides, then the shorter way left wins
+  int maxTurns;
+
+  /// chance of a random move by difficulty 1-5
+  List<int> aiErrorPct;
+
+  /// collected throws planned ahead
+  List<int> aiDepth;
+
+  /// 1 = weigh the danger of being caught
+  List<int> aiWary;
+
+  /// a step of the way, danger, shortcut station, extra throw
+  List<int> aiWeights;
+
+  /// rival's way left ahead for 3 and 2 stars
+  List<int> starLead;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'pieces': pieces,
+        'flat_pct': flatPct,
+        'max_turns': maxTurns,
+        'ai_error_pct': aiErrorPct,
+        'ai_depth': aiDepth,
+        'ai_wary': aiWary,
+        'ai_weights': aiWeights,
+        'star_lead': starLead,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
       };
 }
 
