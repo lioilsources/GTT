@@ -2228,6 +2228,8 @@ export class TuningMinigames {
   /** M22 Mexico City local game (specs/minigames/loteria.md) */
   readonly loteria: TuningMinigamesLoteria;
   readonly yutnori: TuningMinigamesYutnori;
+  /** M27 Bangkok local game (plans/M27_BANGKOK.md bod 6, X8; specs/minigames/makruk.md) */
+  readonly makruk: TuningMinigamesMakruk;
   /** M10 Rio local games (plans/M10_RIO.md bod 6) */
   readonly futevolei: TuningMinigamesFutevolei;
   readonly pipa: TuningMinigamesPipa;
@@ -2290,6 +2292,7 @@ export class TuningMinigames {
     this.congklak = new TuningMinigamesCongklak(r.sub('congklak'));
     this.loteria = new TuningMinigamesLoteria(r.sub('loteria'));
     this.yutnori = new TuningMinigamesYutnori(r.sub('yutnori'));
+    this.makruk = new TuningMinigamesMakruk(r.sub('makruk'));
     this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
     this.pipa = new TuningMinigamesPipa(r.sub('pipa'));
   }
@@ -2353,6 +2356,7 @@ export class TuningMinigames {
       congklak: this.congklak.toJson(),
       loteria: this.loteria.toJson(),
       yutnori: this.yutnori.toJson(),
+      makruk: this.makruk.toJson(),
       futevolei: this.futevolei.toJson(),
       pipa: this.pipa.toJson(),
     };
@@ -5319,6 +5323,49 @@ export class TuningMinigamesYutnori {
       ai_wary: this.aiWary,
       ai_weights: this.aiWeights,
       star_lead: this.starLead,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M27 Bangkok local game (plans/M27_BANGKOK.md bod 6, X8; specs/minigames/makruk.md) */
+export class TuningMinigamesMakruk {
+  /** negamax plies per AI level 1..5 */
+  aiDepth: number[];
+  aiErrorPct: number[];
+  /** plies without a capture or a pawn move = draw */
+  quietLimit: number;
+  /** a bare king surviving this many plies = draw */
+  barePlies: number;
+  /** draw after this many plies */
+  maxPlies: number;
+  /** a win within this many plies = 3 stars */
+  fastPlies: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.aiDepth = r.il('ai_depth');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.quietLimit = r.i('quiet_limit');
+    this.barePlies = r.i('bare_plies');
+    this.maxPlies = r.i('max_plies');
+    this.fastPlies = r.i('fast_plies');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      ai_depth: this.aiDepth,
+      ai_error_pct: this.aiErrorPct,
+      quiet_limit: this.quietLimit,
+      bare_plies: this.barePlies,
+      max_plies: this.maxPlies,
+      fast_plies: this.fastPlies,
       time_cap_s: this.timeCapS,
       ai_think_s: this.aiThinkS,
     };

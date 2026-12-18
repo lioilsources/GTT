@@ -1091,6 +1091,16 @@ minigames:
     star_lead: [24, 12]         # rival's way left ahead for 3 and 2 stars
     time_cap_s: 600             # UI only
     ai_think_s: 0.7             # UI only
+  # M27 Bangkok local game (plans/M27_BANGKOK.md bod 6, X8; specs/minigames/makruk.md)
+  makruk:
+    ai_depth: [1, 1, 2, 2, 3]   # negamax plies per AI level 1..5
+    ai_error_pct: [40, 25, 12, 5, 0]
+    quiet_limit: 64             # plies without a capture or a pawn move = draw
+    bare_plies: 32              # a bare king surviving this many plies = draw
+    max_plies: 200              # draw after this many plies
+    fast_plies: 70              # a win within this many plies = 3 stars
+    time_cap_s: 600             # UI only
+    ai_think_s: 0.6             # UI only
   # M10 Rio local games (plans/M10_RIO.md bod 6)
   futevolei:
     half_width: 450                    # cm, one half of the beach court
