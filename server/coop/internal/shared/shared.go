@@ -1990,6 +1990,7 @@ var Cities = []City{
 			{ID: "overtown_bowling", Kind: "cafe", Minigame: 23, XDm: -28035, YDm: 0},
 			{ID: "watson_drift", Kind: "pier", Minigame: 29, XDm: -2002, YDm: -1668},
 			{ID: "ocean_drive_start", Kind: "plaza", Minigame: 30, XDm: 38548, YDm: -11120},
+			{ID: "maximo_gomez_domino", Kind: "plaza", Minigame: 48, XDm: -49161, YDm: -21794},
 			{ID: "alton_garage", Kind: "garage", Minigame: -1, XDm: 30037, YDm: -10008},
 			{ID: "booth_south_beach", Kind: "booth", Minigame: -1, XDm: 39048, YDm: -1112},
 			{ID: "booth_little_havana", Kind: "booth", Minigame: -1, XDm: -42052, YDm: -21127},
