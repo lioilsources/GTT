@@ -47,6 +47,7 @@ import { ShogiRules } from '../minigames/shogi/rules';
 import { BotaoRules } from '../minigames/botao/rules';
 import { MahjongRules } from '../minigames/mahjong/rules';
 import { XiangqiRules } from '../minigames/xiangqi/rules';
+import { MakrukRules } from '../minigames/makruk/rules';
 import { DominoRules } from '../minigames/domino/rules';
 import { SkatRules } from '../minigames/skat/rules';
 import { TrucoRules } from '../minigames/truco/rules';
@@ -168,6 +169,7 @@ export const rulesModules: Record<string, () => AnyRules> = {
   congklak: () => new CongklakRules() as unknown as AnyRules,
   loteria: () => new LoteriaRules() as unknown as AnyRules,
   yutnori: () => new YutnoriRules() as unknown as AnyRules,
+  makruk: () => new MakrukRules() as unknown as AnyRules,
   tawla: () => new TawlaRules() as unknown as AnyRules,
   passport: () => new PassportRules() as unknown as AnyRules,
   dialogue: () => new DialogueRules() as unknown as AnyRules,
