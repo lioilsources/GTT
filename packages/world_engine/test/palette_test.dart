@@ -220,6 +220,19 @@ void main() {
     expect(p.inks, isEmpty);
   });
 
+  test('bangkok maps color.city.bangkok: own skin, cast shadows, no inks', () {
+    final p = Palette.forCity('bangkok');
+    expect(identical(p, Palette.day), isFalse);
+    expect(p.land, const Color(Tokens.colorCityBangkokLand));
+    expect(p.water, const Color(Tokens.colorCityBangkokWater));
+    expect(p.asphalt, const Color(Tokens.colorCityBangkokAsphalt));
+    expect(p.landmark, const Color(Tokens.colorCityBangkokLandmark));
+    expect(p.facades, [for (final c in Tokens.colorCityBangkokFacades) Color(c)]);
+    expect(p.roof, const Color(Tokens.colorCityBangkokRoof));
+    expect(p.castShadow, const Color(Tokens.colorCityBangkokCastShadow));
+    expect(p.inks, isEmpty);
+  });
+
   test('unknown city falls back to color.world.day', () {
     final p = Palette.forCity('atlantis');
     expect(identical(p, Palette.day), isTrue);
