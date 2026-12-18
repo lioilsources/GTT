@@ -6716,7 +6716,6 @@
      "khan_el_khalili",
      "al_azhar_mosque",
      "al_muizz_street",
-     "wikala_al_ghouri",
      "bab_zuweila",
      "bab_al_futuh",
      "al_hakim_mosque",
@@ -6726,13 +6725,14 @@
      "al_rifai_mosque",
      "muhammad_ali_mosque",
      "ibn_tulun_mosque",
-     "gayer_anderson_museum",
      "manial_palace",
      "nilometer",
      "hanging_church",
      "coptic_museum",
      "ben_ezra_synagogue",
-     "amr_ibn_al_as_mosque"
+     "amr_ibn_al_as_mosque",
+     "great_pyramid",
+     "great_sphinx"
     ],
     "meetMin": 10,
     "noticeMin": 5
@@ -6760,7 +6760,7 @@
      },
      "state": {
       "hour": 498922,
-      "landmark": "al_rifai_mosque",
+      "landmark": "muhammad_ali_mosque",
       "phase": "soon",
       "startS": 1796119200
      }
@@ -6773,7 +6773,7 @@
      },
      "state": {
       "hour": 498922,
-      "landmark": "al_rifai_mosque",
+      "landmark": "muhammad_ali_mosque",
       "phase": "on",
       "startS": 1796119200
      }
@@ -6838,7 +6838,7 @@
      },
      "state": {
       "hour": 498925,
-      "landmark": "bab_al_futuh",
+      "landmark": "al_hakim_mosque",
       "phase": "soon",
       "startS": 1796130000
      }
