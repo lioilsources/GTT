@@ -230,6 +230,7 @@ enum MinigameId {
   loteria('loteria'),
   yutnori('yutnori'),
   makruk('makruk'),
+  tawla('tawla'),
   carrom('carrom'),
   ;
 
@@ -307,5 +308,6 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.loteria: MinigameMeta(id: 'loteria', engine: 'cards', targetLengthS: 300, cities: ['mexicocity'], casinoLike: false),
   MinigameId.yutnori: MinigameMeta(id: 'yutnori', engine: 'board', targetLengthS: 360, cities: ['seoul'], casinoLike: false),
   MinigameId.makruk: MinigameMeta(id: 'makruk', engine: 'board', targetLengthS: 420, cities: ['bangkok'], casinoLike: false),
+  MinigameId.tawla: MinigameMeta(id: 'tawla', engine: 'board', targetLengthS: 480, cities: ['cairo'], casinoLike: false),
   MinigameId.carrom: MinigameMeta(id: 'carrom', engine: 'flick', targetLengthS: 360, cities: ['mumbai'], casinoLike: false),
 };

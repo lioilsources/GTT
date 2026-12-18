@@ -1621,6 +1621,18 @@ export type MessageKey =
   | "makrukPromote"
   | "makrukMaterial"
   | "makrukCount"
+  | "mg_tawla"
+  | "tawlaRules1"
+  | "tawlaRules2"
+  | "tawlaRules3"
+  | "tawlaPips"
+  | "tawlaOpening"
+  | "tawlaRunner"
+  | "tawlaNoMove"
+  | "tawlaRestLost"
+  | "tawlaRivalNoMove"
+  | "tawlaMen"
+  | "tawlaByPips"
   | "lm_corcovado_summit_title"
   | "lm_corcovado_summit_text"
   | "lm_sugarloaf_title"
@@ -4124,6 +4136,18 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     makrukPromote: "Bia se mění v met",
     makrukMaterial: "Materiál {player} : {ai}",
     makrukCount: "Samotný khun: půltah {n} z {max}",
+    mg_tawla: "Tawla",
+    tawlaRules1: "Tawla 31 jako v káhirské kavárně: všech tvých 15 světlých kamenů začíná na jednom klínu. Doveď je kolem desky do svého domu (tyrkysově označený) a vyveď je ven. Klepni na kámen a pak na cíl.",
+    tawlaRules2: "Každá kostka posune jeden kámen, dvojice se hraje čtyřikrát. Nikdo se nevyhazuje: klín drží i jediný kámen a kde stojí soupeř, tam nesmíš. Druhý kámen opustí start, až když první mine soupeřův start.",
+    tawlaRules3: "Šest klínů v řadě nesmí zazdít soupeřův kámen za nimi. Obě kostky musíš zahrát, kdykoli to jde. Vítěz si počítá kameny, které poraženému zůstaly na desce.",
+    tawlaPips: "Zbývá: {you} : {rival}",
+    tawlaOpening: "Hod o začátek {you} : {rival}",
+    tawlaRunner: "Nejdřív dostaň první kámen za soupeřův start",
+    tawlaNoMove: "Nemáš tah: pokračovat",
+    tawlaRestLost: "Zbytek hodu nejde zahrát",
+    tawlaRivalNoMove: "Soupeř nemá tah",
+    tawlaMen: "Soupeři zůstalo na desce {men} kamenů.",
+    tawlaByPips: "Došel čas: rozhoduje, komu zbývá míň polí.",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "Žulový štít 710 metrů nad městem, na jehož vrcholu stojí socha s rozpřaženými pažemi. Z terasy na konci lesní silnice vidíš záliv, lagunu i všechny pláže najednou.",
     lm_sugarloaf_title: "Sugarloaf Mountain",
@@ -6625,6 +6649,18 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     makrukPromote: "The bia becomes a met",
     makrukMaterial: "Material {player} : {ai}",
     makrukCount: "Bare khun: ply {n} of {max}",
+    mg_tawla: "Tawla",
+    tawlaRules1: "Tawla 31 as in a Cairo café: all 15 of your light men start on one point. Bring them round the board into your home quarter (marked in turquoise) and bear them off. Tap a man, then where it goes.",
+    tawlaRules2: "Each die moves one man; a double is played four times. Nobody is hit: one man is enough to hold a point, and you may not land where the opponent stands. Your second man leaves the start only once the first has passed the opponent's start.",
+    tawlaRules3: "Six points in a row may not wall in an opponent man behind them. Use both dice whenever you can. The winner counts the men the loser still has on the board.",
+    tawlaPips: "To go: {you} : {rival}",
+    tawlaOpening: "Opening throw {you} : {rival}",
+    tawlaRunner: "First bring your lead man past the opponent's start",
+    tawlaNoMove: "No move: continue",
+    tawlaRestLost: "The rest of the throw cannot be played",
+    tawlaRivalNoMove: "The opponent cannot move",
+    tawlaMen: "The opponent still had {men} men on the board.",
+    tawlaByPips: "Out of time: fewer pips to go decide.",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "A granite peak 710 metres above the city, crowned by a statue with open arms. From the terrace at the end of the forest road you see the bay, the lagoon and every beach at once.",
     lm_sugarloaf_title: "Sugarloaf Mountain",

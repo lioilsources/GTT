@@ -1101,6 +1101,15 @@ minigames:
     fast_plies: 70              # a win within this many plies = 3 stars
     time_cap_s: 600             # UI only
     ai_think_s: 0.6             # UI only
+  # M26 Cairo local game (specs/minigames/tawla.md): tawla 31, one game, no stakes (R11)
+  tawla:
+    max_turns: 240              # turns of both sides, then fewer pips to go wins
+    ai_error_pct: [40, 25, 12, 5, 0]  # chance of a random legal step by difficulty 1-5
+    ai_replies: [0, 0, 0, 3, 5]       # best ends of the turn checked against all 36 answering rolls
+    ai_weights: [4, 10, 12, 3]  # pip, point in the rival's way, block of such points, stacked man
+    star_men: [10, 5]           # rival men left on the board for 3 and 2 stars
+    time_cap_s: 720             # UI only
+    ai_think_s: 0.6             # UI only
   # M21 Mumbai local game (specs/minigames/carrom.md, plans/M21_BOMBAJ.md bod 6)
   carrom:
     board: 740000               # u = 0.001 mm, square playing surface, y up, the player's baseline at the bottom
