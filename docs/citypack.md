@@ -865,11 +865,33 @@ zbytek Poissonův výsev), balíček 2,4 MB (log `pack` 2,2 MB, LOD 263 kB), dal
 Downtown (Talaat Harb, Egyptské muzeum), Bulaq, Zamalek s Káhirskou věží a operou, Garden City
 a Corniche, ostrov Roda s Nilometrem, koptská Stará Káhira, islámská Káhira (Al-Azhar, Khan
 el-Khalili, Al-Muizz, Bab Zuweila, Bab al-Futuh), park Al-Azhar, citadela, mešity sultána Hasana
-a Ibn Túlúna (`plans/M26_KAHIRA.md` X1, asi 38 km²): 18 770 uzlů, 23 798 hran (4 784
-ponechaných), 34 525 hmot budov, 643 chunků, 54 spotů, žádné tramvaje, 8 254 stromů (OSM 1 597,
-zbytek Poissonův výsev), 1 trasa přívozu přes Nil u Rody, balíček 5,1 MB (rozbalený 6,3 MB,
-chunky 4,8 MB, LOD 664 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s; fetch ~7 min.
+a Ibn Túlúna a výlet do Gízy: koridor podél Pyramids Road (Al Ahram Street) na plošinu
+s pyramidami a Sfingou (`plans/M26_KAHIRA.md` X1, asi 48 km²): 22 607 uzlů, 28 527 hran (5 905
+ponechaných), 39 857 hmot budov, 886 chunků, 54 spotů, žádné tramvaje, 9 274 stromů (OSM 1 817,
+zbytek Poissonův výsev), 1 trasa přívozu přes Nil u Rody, 3 ruční modely pyramid, balíček 6,2 MB
+(rozbalený 7,8 MB, chunky 6,0 MB, LOD 824 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s;
+fetch ~4 min.
 
+- **Gíza (X1, Ol1n 18. 12.):** `area.geojson` čte jen vnější prstenec prvního polygonu, takže
+  výlet je výběžek oblasti: koridor asi 560 m široký podél Al Ahram Street od náměstí Giza
+  (navazuje na západní břeh u mostů na Rodu) 7,5 km na západ a obdélník plošiny 2,9 × 2,5 km
+  (pyramidy, Sfinga, Nazlet el-Samman po Abou Al Houl Al Syahi Street). Přidává asi 10 km².
+  `road_keep_names` drží neklasifikovaný konec Al Ahram Street k bráně u pyramid a ulici ke
+  Sfinze (Abou Al Houl Al Syahi, i její západní část). Silnice uvnitř plošiny jsou nepojmenované
+  `service` a `unclassified`, tedy uličky. Plošina je v Overture chráněné území „Giza Pyramids“,
+  v balíčku zeleň `sand`. Rychle se tam dá i taxíkem (cíle jsou hero památky).
+- **Pyramidy:** Overture má Chufuovu, Rachefovu a Menkaureovu pyramidu (a menší pyramidy
+  královen) jako budovy s výškou 139, 136 a 66 m; bez modelu by z nich byly hranoly. `models.yaml`
+  (`source: manual`) z nich dělá jehlany na půdorysu Overture: `great_pyramid` (Chufu a tři
+  pyramidy královen jako části, 17 trojúhelníků), `pyramid_of_khafre`, `pyramid_of_menkaure`.
+  Barvy zatím ze společných rolí `color.model` (Káhira nemá `color.city.cairo.model*`, styl V
+  čeká). Sfinga je budova se dvěma částmi (tělo 11 m, hlava 20 m).
+- **Hero památky:** Velká pyramida a Sfinga nahradily mezi 25 hero Muzeum Gayer-Anderson a Wikalu
+  al-Ghouri (obě zůstávají jako obyčejné památky bez pohlednice). Rachefova a Menkaureova
+  pyramida jsou obyčejné památky kvůli modelům. Fotomísto Sfingy s Velkou pyramidou od brány
+  Sfingy nahradilo průčelí Visutého kostela (kostel má dál pohlednici); fotomíst zůstává 8.
+- **Hotel:** golfové hřiště u pyramid nese jméno hotelového řetězce, `name_block` ho nechá
+  bez jména (X5).
 - **Jména:** `name_langs: [en, ar-Latn]` (X6); Overture má anglická jména u 98 % pojmenovaných
   silnic (přepis typu „Kornish Al Nil Street“, „Al Moez Ldin Allah Al Fatemi Street“),
   `ar-Latn` v datech chybí. Jména v arabském písmu padají.
@@ -877,7 +899,7 @@ chunky 4,8 MB, LOD 664 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s; fetch
   Bab Zuweila a Suliman Pasha Al Khadem Street v Bulaqu (sloupky souběžné obslužné uličky 6 m
   vedle by ji jinak křížily). Bez prvních dvou byly spoty v islámské Káhiře 400–470 m od
   ponechané silnice.
-- **Výšky budov:** Overture (výšku má jen pár budov), `default_height_m` 18; 18 hero budov
+- **Výšky budov:** Overture (výšku má jen pár budov), `default_height_m` 18; 22 budov památek
   spárovaných s hmotou, body posunuté na pojmenované budovy Overture. Nilometr (šachta pod malou
   kupolí) budovu v Overture nemá a Bab al-Futuh ořízne koridor ulice Al-Muizz, která branou
   prochází: obě `kind: plaza` (jako Obelisco).
@@ -890,8 +912,9 @@ chunky 4,8 MB, LOD 664 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s; fetch
   výběžku Mokattamu: terén −1…318 m herních (skutečně asi 13…165 m, nejvýš lom za citadelou).
   Nejstrmější Al Gabakhanat Street 14,5 % na 41 m pod citadelou; v rovném Dokki zůstává šum
   povrchového modelu (Al Sad Al Aali Street 13,2 %). Validate projde bez `validate_terrain`
-  (terén nad silnicí 1 374 vzorků z 502 738, nejhůř 5,3 m Al Nasr Road); 173 vzorků mostů pod
-  plnou podjezdnou výškou (jen varování).
+  (terén nad silnicí 1 552 vzorků z 628 764, nejhůř 5,3 m Al Nasr Road); 248 vzorků mostů pod
+  plnou podjezdnou výškou (jen varování). Na plošinu v Gíze stoupá ulice ke Sfinze (Abou Al Houl
+  Al Syahi Street 12,4 % na 64 m).
 - **Metro:** 12 vstupů (`kind: subway`, jen jméno stanice). Stanice nesou jména politiků
   (Sadat, Nasser, Mohamed Naguib, Orabi, Saad Zaghloul); zůstávají jako běžná místní jména,
   rozhodne Ol1n (X7). Stanice El-Geish (armáda) a Maspero (budova vysílání, X7) vynechány.
