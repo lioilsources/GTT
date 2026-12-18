@@ -639,7 +639,8 @@ items:
      evidence: "PR #747 (bundle_cities, placený balíček, paleta Q, přepínače, 12 aut, texty 25 pohlednic, parita F-219 místo F-210), #749 (F: paleta), #750 (W: testy palety, pořadí, balíčku s jízdou vlevo a mostů); balíček po přestavbě z GHSL znovu publikovaný jako city-mumbai-095836be065e (#754); parita F-219 done v obou klientech; soak přepínání všech měst projde; produkt v obchodech chybí (samostatný krok); na Ol1novi: pohled na telefonu"}
   - {id: M21-S3, milestone: M21, name: "grafika Bombaje: style check Q, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M21-S4, milestone: M21, name: "místní vozidla (Bombaj)", size: M, status: todo}
-  - {id: M21-S5, milestone: M21, name: "místní minihra Bombaje: carrom (X8)", size: L, status: wip, started: 2026-12-18T04:30}
+  - {id: M21-S5, milestone: M21, name: "místní minihra Bombaje: carrom (X8)", size: L, status: "čeká na Ol1na", started: 2026-12-18T04:30, done: 2026-12-18T10:30,
+     evidence: "F-218 hotovo v obou klientech (PR #736, #781, #782): specs/minigames/carrom.md, 7 vektorů vectors/carrom.json přehraných ve W i F, testy web/test/carrom.test.ts a packages/mg_carrom; simulace: AI L5 porazí L1 30/30, L5 nad L3 27/30, partie 24–64 úderů; spot khetwadi_carrom v pack-mumbai-2672c71f6f64; grafika kreslená kódem jako kulečník. Ol1n: zahrát na telefonu a posoudit obtížnost"}
   - {id: M21-S6, milestone: M21, name: "skity a pas (Bombaj)", size: M, status: todo}
   - {id: M21-S7, milestone: M21, name: "rádio (Bombaj)", size: S, status: todo}
   - {id: M21-S8, milestone: M21, name: "Spolu: místnost (Bombaj), nasazení serveru", size: S, status: todo}
