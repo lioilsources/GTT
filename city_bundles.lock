@@ -106,12 +106,12 @@ cities:
         sha256: 2c7030baa1f7c2bcf70b0d26cf6862f36aebcba49dfc092ee1d39b78157974c6
         bytes: 17057964
     sydney:
-        version: 7441b9c6ed2e
-        content: 7441b9c6ed2e338021d7ba57b4744f22bdeaa110ac224c2f01688b4f5ed4d73f
-        tag: city-sydney-7441b9c6ed2e
-        asset: city-sydney-7441b9c6ed2e.tar.gz
-        sha256: 9a66ced1b33bc5cd43cb98f3898860767596d23af19854f096b05e7174d6ccf3
-        bytes: 2666928
+        version: c69437a24706
+        content: c69437a247067a308eaa38e1e366793feeb9d8e143b57133d12d5f9e9c1e1995
+        tag: city-sydney-c69437a24706
+        asset: city-sydney-c69437a24706.tar.gz
+        sha256: 0c6a0f0aa9cbce29070a8e2269c53280750f4ae956413ac2cfd996dfbc58f6f9
+        bytes: 2666966
     tehran:
         version: c77aa1218c40
         content: c77aa1218c40d0ad484d7dc0e97ada4bd4fb127af5bf2c30f003bc1c2eb7e729
