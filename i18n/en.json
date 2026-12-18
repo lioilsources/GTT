@@ -628,7 +628,7 @@
     }
   },
   "aboutOverturePlaces": "Overture places: CDLA Permissive 2.0 for most sources; Foursquare data Apache 2.0, AllThePlaces CC0 1.0. Places are used only as positions and categories, names in the game are fictional.",
-  "aboutCityData": "Where Overture has no building height, some city packs (Mumbai) take it from the Global Human Settlement Layer: GHS-BUILT-H R2023A, © European Union, 1995–2026, Joint Research Centre (JRC), CC BY 4.0; the heights are averaged per building. City open data are not used yet.",
+  "aboutCityData": "Where Overture has no building height, some city packs (Mumbai, Seoul) take it from the Global Human Settlement Layer: GHS-BUILT-H R2023A, © European Union, 1995–2026, Joint Research Centre (JRC), CC BY 4.0; the heights are averaged per building. City open data are not used yet.",
   "aboutShareAlike": "The city packs and the pipeline that builds them are public in the source repository, so the derived map database is available under ODbL.",
   "aboutPostcards": "Postcard texts are written for the game; postcard pictures are drawn by the game, no photos are used.",
   "aboutPack": "City pack built {built}",

@@ -5,7 +5,7 @@ drive_side: right
 units: metric
 area: area.geojson           # M25: Jongno below Gyeongbokgung, Bukchon, the palaces, Insadong, Cheonggyecheon, Euljiro, Myeongdong, Jung-gu, Seoul Station, Dongdaemun, Namsan (plans/M25_SOUL.md X1)
 overture_release: "2026-11-18.0"
-height_sources: [overture]
+height_sources: [overture, ghsl]   # X4: Overture height or floors, else GHS-BUILT-H (docs/citypack.md), else default_height_m
 road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
 road_keep_names: []
 # X6: Latin script, Hangul names are dropped (no CJK font, like Tokyo). `en` first, not ko-Latn: in
@@ -19,7 +19,7 @@ name_block:
   - 'heliport'
 style: style.yaml            # style U (dancheong and glass), specs/style.md
 start: {lat: 37.57380, lon: 126.97690, heading_deg: 180, street: Sejong-daero}   # X2: Sejong-daero at Gwanghwamun, south towards Sungnyemun
-default_height_m: 12         # X4: hanok and low houses; the towers of the centre come from Overture
+default_height_m: 12         # X4: where neither Overture nor GHSL has a height (hanok and low houses)
 max_chunk_kb: 512
 districts: districts.yaml
 # Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes
