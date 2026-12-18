@@ -88,7 +88,7 @@ placený balíček (`docs/city-purchases.md`).
 | Bod | PR | Stav |
 |---|---|---|
 | 1 balíček | shared/bangkok-pack | čeká na Ol1na (pack-bangkok-9e8210c55afd, validate projde) |
-| 2 klienti | shared/bangkok-clients, flutter/bangkok-clients, web/bangkok-clients | wip (placený balíček ke stažení city-bangkok-13e9a6447c5e) |
+| 2 klienti | #738 #745 #746 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-bangkok-13e9a6447c5e) |
 | 3 styl W | shared/bangkok-clients | paleta V1 (`color.city.bangkok`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
