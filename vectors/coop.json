@@ -2814,7 +2814,8 @@
      "mumbai",
      "sydney",
      "miami",
-     "cairo"
+     "cairo",
+     "seoul"
     ]
    },
    "seed": 0,
@@ -2837,7 +2838,7 @@
       "t": 1795910400
      },
      "state": {
-      "city": "mumbai",
+      "city": "sydney",
       "day": 20786
      }
     },
@@ -2848,7 +2849,7 @@
       "t": 1795996799
      },
      "state": {
-      "city": "mumbai",
+      "city": "sydney",
       "day": 20786
      }
     },
@@ -2859,7 +2860,7 @@
       "t": 1795996800
      },
      "state": {
-      "city": "sydney",
+      "city": "miami",
       "day": 20787
      }
     },
@@ -2870,7 +2871,7 @@
       "t": 1796126400
      },
      "state": {
-      "city": "miami",
+      "city": "cairo",
       "day": 20788
      }
     },
@@ -2881,7 +2882,7 @@
       "t": 1796193000
      },
      "state": {
-      "city": "cairo",
+      "city": "seoul",
       "day": 20789
      }
     },
@@ -2892,7 +2893,7 @@
       "t": 1798761600
      },
      "state": {
-      "city": "paris",
+      "city": "havana",
       "day": 20819
      }
     }
@@ -7268,6 +7269,149 @@
      "state": {
       "hour": 498925,
       "landmark": "al_hakim_mosque",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in seoul (v7)",
+   "config": {
+    "city": "seoul",
+    "landmarks": [
+     "gyeongbokgung",
+     "gwanghwamun_gate",
+     "changdeokgung",
+     "changgyeonggung",
+     "jongmyo",
+     "deoksugung",
+     "sungnyemun",
+     "heunginjimun",
+     "ddp",
+     "gwangjang_market",
+     "namdaemun_market",
+     "bukchon",
+     "insadong",
+     "ikseondong",
+     "cheonggyecheon_source",
+     "namsan_tower",
+     "myeongdong_cathedral",
+     "jogyesa",
+     "bosingak",
+     "old_seoul_station",
+     "seoullo_7017",
+     "gwanghwamun_square",
+     "unhyeongung",
+     "folk_museum_seoul",
+     "naksan_wall"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "gwanghwamun_square",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "folk_museum_seoul",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "folk_museum_seoul",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "myeongdong_cathedral",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "myeongdong_cathedral",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "gyeongbokgung",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "gyeongbokgung",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "gwangjang_market",
       "phase": "soon",
       "startS": 1796130000
      }

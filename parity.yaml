@@ -1517,26 +1517,26 @@
   level: P2
   spec: specs/cities.md@6
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-212
   name: "Miami v klientech (placený balíček ke stažení, paleta stylu S, přepínání měst)"
   level: P2
   spec: specs/cities.md@6
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-215
   name: "Káhira v klientech (placený balíček ke stažení, paleta stylu V, přepínání měst)"
   level: P2
   spec: specs/cities.md@6
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
-- id: F-220
+- id: F-222
   name: "Tawla (Cairo local, engine board, egyptská 31: všech 15 kamenů z jednoho klínu, bez vyhazování, klín drží jediný kámen, zákaz zdi šesti, skóre = soupeřovy kameny na desce, bez sázek)"
   level: P0
   spec: specs/minigames/tawla.md@1

@@ -683,31 +683,33 @@ items:
   - {id: M23-A4, milestone: M23, name: "matice parity pro rozsah M23 zelená", size: M, status: todo}
 
   # ---------- M24 – Sydney (plans/M24_SYDNEY.md)
-  - {id: M24-S1, milestone: M24, name: "balíček Sydney: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:36, done: 2026-12-18T00:20,
-     evidence: "PR shared/sydney-pack (obsah, texty pohlednic en/cs); balíček pack-sydney-d91734cc8cea (2,7 MB), citypack validate sydney projde, všechny spoty dosažitelné ze startu; převýšení terénu 1,0 (patrové nájezdy dálnic), přístav jako moře, 5 přístavišť trajektů; na Ol1novi: rozsah X1 (27 km²), Opera jako pohlednice (X7) a volby v plánu"}
-  - {id: M24-S2, milestone: M24, name: "Sydney v klientech: registrace, balíček, paleta stylu T (F-213)", size: M, status: wip, started: 2026-12-18T05:10}
+  - {id: M24-S1, milestone: M24, name: "balíček Sydney: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: hotovo, started: 2026-12-17T23:36, done: 2026-12-18T07:30,
+     evidence: "PR shared/sydney-gadigal: stanice Gadigal vrácena, Opera budova bez pohlednice (rozhodnutí Ol1n 2026-12-18), Harbour Bridge 49,0 m v graph_z.pb; balíček pack-sydney-1a078be8e108 (2,7 MB, 57 spotů). Dříve PR shared/sydney-pack (obsah, texty pohlednic en/cs); balíček pack-sydney-d91734cc8cea (2,7 MB), citypack validate sydney projde, všechny spoty dosažitelné ze startu; převýšení terénu 1,0 (patrové nájezdy dálnic), přístav jako moře, 5 přístavišť trajektů; na Ol1novi: rozsah X1 (27 km²), Opera jako pohlednice (X7) a volby v plánu"}
+  - {id: M24-S2, milestone: M24, name: "Sydney v klientech: registrace, balíček, paleta stylu T (F-213)", size: M, status: "čeká na Ol1na", started: 2026-12-18T05:10, done: 2026-12-18T08:13,
+     evidence: "PR #751 (bundle_cities, placený balíček, paleta T, přepínače, 12 aut), #755 (F: paleta), #753 (W: testy palety, pořadí, balíčku s jízdou vlevo a mostů); balíček ke stažení po přestavbě (Gadigal) city-sydney-c69437a24706; parita F-213 done v obou klientech; soak přepínání všech měst projde; produkt v obchodech chybí (samostatný krok); na Ol1novi: pohled na telefonu"}
   - {id: M24-S3, milestone: M24, name: "grafika Sydney: style check T, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M24-S4, milestone: M24, name: "místní vozidla (Sydney)", size: M, status: todo}
   - {id: M24-S5, milestone: M24, name: "místní minihra Sydney: výběr na Ol1novi (X8)", size: L, status: todo}
   - {id: M24-S6, milestone: M24, name: "skity a pas (Sydney)", size: M, status: todo}
   - {id: M24-S7, milestone: M24, name: "rádio (Sydney)", size: S, status: todo}
   - {id: M24-S8, milestone: M24, name: "Spolu: místnost (Sydney), nasazení serveru", size: S, status: todo}
-  - {id: M24-A1, milestone: M24, name: "citypack validate sydney projde", size: S, status: hotovo, started: 2026-12-17T23:36, done: 2026-12-18T00:20, evidence: "run/bin/citypack validate sydney: validate ok (balíček d91734cc8cea)"}
+  - {id: M24-A1, milestone: M24, name: "citypack validate sydney projde", size: S, status: hotovo, started: 2026-12-17T23:36, done: 2026-12-18T00:20, evidence: "run/bin/citypack validate sydney: validate ok (balíček 1a078be8e108, 57 spotů)"}
   - {id: M24-A2, milestone: M24, name: "60 fps (Sydney) na obou telefonech", size: S, status: todo}
   - {id: M24-A3, milestone: M24, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
   - {id: M24-A4, milestone: M24, name: "matice parity pro rozsah M24 zelená", size: M, status: todo}
 
   # ---------- M25 – Soul (plans/M25_SOUL.md)
-  - {id: M25-S1, milestone: M25, name: "balíček Soul: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M25-S1, milestone: M25, name: "balíček Soul: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:36, done: 2026-12-18T07:35,
+     evidence: "PR shared/seoul-pack (obsah content/cities/seoul, docs/citypack.md Soul v číslech); balíček pack-seoul-fb8c30e3c8ea (3,9 MB, 25 km², 52 spotů vč. yut nori), citypack validate seoul projde, všechny spoty dosažitelné ze startu; převýšení 1,0 a validate_terrain jen pro Soul; jména en před ko-Latn; výšky budov: Overture jen 4,5 %, od PR shared/seoul-ghsl height_sources [overture, ghsl], všech 23 720 obrysů bez výšky z GHSL (medián 20,3 m, max 87,1 m), balíček pack-seoul-864477fb20bc (3,1 MB), validate projde; na Ol1novi: rozsah X1 a volby v plánu"}
   - {id: M25-S2, milestone: M25, name: "Soul v klientech: registrace, balíček, paleta stylu U (F-214)", size: M, status: todo}
   - {id: M25-S3, milestone: M25, name: "grafika Soulu: style check U, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M25-S4, milestone: M25, name: "místní vozidla (Soul)", size: M, status: todo}
-  - {id: M25-S5, milestone: M25, name: "místní minihra Soulu: yut nori", size: L, status: wip, started: 2026-12-18T04:40,
-     evidence: "Yut nori (F-217): specs/minigames/yutnori.md v1, vectors/yutnori.json (7 případů); pravidla a AI shodné v obou klientech podle vektorů, celá hra přes obrazovku F v pěti velikostech a přes W na výšku i na šířku; PR #733 (spec, tuning, texty, tokeny, katalog), #741 (W), #742 (F); simulace po 1500 hrách na dvojici úrovní: vždy skončilo, 3 proti 1 66 %, 5 proti 3 55 % (hra stojí hodně na hůlkách); Ol1n vybral yut nori 2026-12-18; grafika kreslená kódem; chybí spot v content/cities/seoul (čeká na balíček Soulu, M25-S1); na Ol1novi: zahrát si na telefonu a posoudit obtížnost"}
+  - {id: M25-S5, milestone: M25, name: "místní minihra Soulu: yut nori", size: L, status: "čeká na Ol1na", started: 2026-12-18T04:40, done: 2026-12-18T07:35,
+     evidence: "Yut nori (F-217): specs/minigames/yutnori.md v1, vectors/yutnori.json (7 případů); pravidla a AI shodné v obou klientech podle vektorů, celá hra přes obrazovku F v pěti velikostech a přes W na výšku i na šířku; PR #733 (spec, tuning, texty, tokeny, katalog), #741 (W), #742 (F); simulace po 1500 hrách na dvojici úrovní: vždy skončilo, 3 proti 1 66 %, 5 proti 3 55 % (hra stojí hodně na hůlkách); Ol1n vybral yut nori 2026-12-18; grafika kreslená kódem; spot bukchon_yutnori (dvůr hanoku v Gahoe-dongu) v balíčku Soulu (M25-S1, nyní 864477fb20bc); na Ol1novi: zahrát si na telefonu a posoudit obtížnost"}
   - {id: M25-S6, milestone: M25, name: "skity a pas (Soul)", size: M, status: todo}
   - {id: M25-S7, milestone: M25, name: "rádio (Soul)", size: S, status: todo}
   - {id: M25-S8, milestone: M25, name: "Spolu: místnost (Soul), nasazení serveru", size: S, status: todo}
-  - {id: M25-A1, milestone: M25, name: "citypack validate seoul projde", size: S, status: todo}
+  - {id: M25-A1, milestone: M25, name: "citypack validate seoul projde", size: S, status: hotovo, started: 2026-12-17T23:36, done: 2026-12-18T07:35, evidence: "run/bin/citypack validate seoul: validate ok (balíček fb8c30e3c8ea)"}
   - {id: M25-A2, milestone: M25, name: "60 fps (Soul) na obou telefonech", size: S, status: todo}
   - {id: M25-A3, milestone: M25, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
   - {id: M25-A4, milestone: M25, name: "matice parity pro rozsah M25 zelená", size: M, status: todo}
