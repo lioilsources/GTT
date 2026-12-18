@@ -127,14 +127,26 @@ func Buildings(e *Env) error {
 	def := e.C.City.DefaultHeightM
 	bt := e.C.Tuning.Buildings
 	gap := e.C.Tuning.Flow.GapCloseM
+	// Height: Overture height, then floors, then (height_sources ghsl) GHSL, then the default.
+	src := fmt.Sprintf("read_parquet(%s)", duck.Quote(e.W("buildings_clipped.parquet")))
+	hSQL := fmt.Sprintf("coalesce(height, num_floors * %f, %f)", bt.FloorHeightM, def)
+	if e.C.City.UsesGHSL() {
+		csvPath, err := GHSLHeights(e)
+		if err != nil {
+			return err
+		}
+		src = fmt.Sprintf("read_parquet(%s) LEFT JOIN read_csv(%s, header=true, columns={'id': 'VARCHAR', 'part': 'BOOLEAN', 'ghsl_h': 'DOUBLE'}) USING (id, part)",
+			duck.Quote(e.W("buildings_clipped.parquet")), duck.Quote(csvPath))
+		hSQL = fmt.Sprintf("coalesce(height, num_floors * %f, ghsl_h, %f)", bt.FloorHeightM, def)
+	}
 	sql := fmt.Sprintf(`
 CREATE TABLE lm AS SELECT idx::INT AS idx, x::DOUBLE AS x, y::DOUBLE AS y, h::DOUBLE AS h, coalesce(overture_id, '') AS oid
   FROM read_csv(%[1]s, header=true, all_varchar=true);
 CREATE TABLE c AS
   SELECT id, part, parent, has_parts,
-         coalesce(height, num_floors * %[5]f, %[2]f) AS h, coalesce(min_height, 0) AS mh,
+         %[16]s AS h, coalesce(min_height, 0) AS mh,
          ST_SimplifyPreserveTopology(g, %[6]f) AS g
-  FROM read_parquet(%[3]s) WHERE NOT ST_IsEmpty(g) AND ST_Area(g) >= %[7]f;
+  FROM %[3]s WHERE NOT ST_IsEmpty(g) AND ST_Area(g) >= %[7]f;
 -- Landmark ↔ building: explicit Overture id, else the nearest building within landmark_search_m
 -- (containing buildings first, the largest of them).
 CREATE TABLE lmb AS
@@ -198,9 +210,9 @@ COPY (
   FROM (SELECT id, h, mh, lm, part, unnest(ST_Dump(ST_MakeValid(g))) AS d FROM closed)
   WHERE ST_GeometryType(d.geom) = 'POLYGON' AND ST_Area(d.geom) >= %[11]f
 ) TO %[4]s (FORMAT json);
-`, duck.Quote(lmCSV), def, duck.Quote(e.W("buildings_clipped.parquet")), duck.Quote(out+".tmp"),
+`, duck.Quote(lmCSV), def, src, duck.Quote(out+".tmp"),
 		bt.FloorHeightM, bt.SimplifyM, bt.DegenerateM2, bt.LandmarkSearchM, bandSQL(bt.HeightBandsM), bt.MergeGapM, bt.MinAreaM2,
-		duck.Quote(e.W("road_buffers.csv")), gap, gap/2, duck.Quote(e.W("gaps.csv")))
+		duck.Quote(e.W("road_buffers.csv")), gap, gap/2, duck.Quote(e.W("gaps.csv")), hSQL)
 	if _, err := duck.Exec("buildings", sql); err != nil {
 		return err
 	}

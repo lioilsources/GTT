@@ -136,8 +136,9 @@ Obrazovka s výčtem zdrojů a licencí, texty `about*` v `i18n/`. Znění Overt
 <https://docs.overturemaps.org/attribution/> (ověřeno 2026-11): témata transportation, buildings,
 base a divisions jsou pod ODbL; places převážně CDLA Permissive 2.0 (Foursquare Apache 2.0,
 AllThePlaces CC0 1.0); doporučená atribuce „© OpenStreetMap contributors, Overture Maps Foundation“.
-Městská open data ani GHSL balíček NYC zatím nepoužívá (`height_sources: [overture]`), obrazovka to
-říká. Verze Overture se bere z `Manifest.overture_release`. Odkaz na zdrojový repozitář
+Městská open data balíčky zatím nepoužívají. Výšky budov bez výšky v Overture bere Bombaj z GHSL
+(`height_sources: [overture, ghsl]`, docs/citypack.md): GHS-BUILT-H R2023A, © Evropská unie, JRC,
+CC BY 4.0; obrazovka to říká (`aboutCityData`) a balíček to nese v `Manifest.attribution`. Verze Overture se bere z `Manifest.overture_release`. Odkaz na zdrojový repozitář
 (`aboutRepoUrl`).
 
 ## Hraniční případy

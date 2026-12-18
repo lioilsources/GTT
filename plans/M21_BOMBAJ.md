@@ -95,3 +95,4 @@ placený balíček jako ostatní města mimo New York a Prahu (`docs/city-purcha
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
+| X4 výšky GHSL | shared/citypack-ghsl | hotovo (pack-mumbai-88f80d9cdf80, 3,0 MB; 28 972 obrysů s výškou GHSL) |
