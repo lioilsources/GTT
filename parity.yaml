@@ -1303,7 +1303,7 @@
   web: done
 
 - id: F-190
-  name: "Domino (Havana local, engine tiles, kubánské domino do devítky, čtyři hráči ve dvojicích, stání, zavřená hra, do 100 bodů)"
+  name: "Domino (Havana and Miami local, engine tiles, kubánské domino do devítky, čtyři hráči ve dvojicích, stání, zavřená hra, do 100 bodů)"
   level: P0
   spec: specs/minigames/domino.md@1
   vectors: vectors/domino.json
@@ -1541,14 +1541,23 @@
   level: P2
   spec: specs/cities.md@6
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-220
   name: "Mak ruk (Bangkok local, engine board, thajské šachy 8 × 8, proměna bie v met na třetí řadě, pat remíza, zjednodušené počítání: 64 tichých půltahů, samotný khun 32 půltahů)"
   level: P0
   spec: specs/minigames/makruk.md@1
   vectors: vectors/makruk.json
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-222
+  name: "Tawla (Cairo local, engine board, egyptská 31: všech 15 kamenů z jednoho klínu, bez vyhazování, klín drží jediný kámen, zákaz zdi šesti, skóre = soupeřovy kameny na desce, bez sázek)"
+  level: P0
+  spec: specs/minigames/tawla.md@1
+  vectors: vectors/tawla.json
   lead: web
   flutter: todo
   web: todo

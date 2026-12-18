@@ -45,9 +45,11 @@ balíček (`docs/city-purchases.md`).
 5. **Místní vozidla** (`content/cars/`): fiktivní pastelový kabriolet z osmdesátých let, retro
    městský trolley (minibus ve tvaru tramvaje) a pick-up plavčíků s majákem. Do té doby v Miami
    parkuje 12 obecných aut (`tags` obsahuje `miami`).
-6. **Místní minihry** (X8, **nápady, rozhodne Ol1n**): kubánské domino (tiles, dvojitá devítka
-   ve dvojicích jako v Domino Parku; výchozí kandidát), jai alai (flick, chytání a odpal míčku
-   košíkem o stěnu) a plážový volejbal (sport). Nic se nestaví, dokud Ol1n nevybere.
+6. **Místní minihra** (X8, rozhodnutí Ol1na 2026-12-18): **kubánské domino** – hotová hra Havany
+   (`specs/minigames/domino.md` v1, parita F-190: dvojitá devítka, dvojice 2 na 2, deset kamenů, bez
+   dobírání, do 100 bodů) beze změny pravidel; katalog ji vede pro Havanu i Miami, spot
+   `maximo_gomez_domino` u stolků Domino Parku (Máximo Gómez Park) na Calle Ocho. Jai alai a plážový
+   volejbal zůstávají nápady.
 7. **Miamské skity a pas** (`content/npc/skits/*`, `city: miami`), portréty z bodu 4; titulky
    pohlednic anglicky v obou jazycích.
 8. **Rádio:** `content/radio/jokes.miami.yaml` (lidové floridské vtipy a anekdoty, převyprávěné,
@@ -91,7 +93,7 @@ balíček (`docs/city-purchases.md`).
 | 3 styl S | shared/miami-clients | paleta V1 (`color.city.miami`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | – | čeká (výběr na Ol1novi) |
+| 6 minihry | shared/miami-domino | čeká na Ol1na (domino F-190 sdílené s Havanou, spot maximo_gomez_domino, balíček 440fc59f3de4; zahrát si a posoudit) |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |

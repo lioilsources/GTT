@@ -61,10 +61,10 @@ packs:
         sha256: 685e753b72da13199ecc879390f4406bbd1c5aaf6e85f1ca64fd3958afdec77e
         overture_release: 2026-11-18.0
     miami:
-        version: 7196989a516b
-        tag: pack-miami-7196989a516b
-        asset: miami-7196989a516b.tar.gz
-        sha256: 7196989a516bdfa7f1182f7da1f11059deaab5df1bbabdfa73a1f7cd820765a1
+        version: 440fc59f3de4
+        tag: pack-miami-440fc59f3de4
+        asset: miami-440fc59f3de4.tar.gz
+        sha256: 440fc59f3de4ef8ee91f84a39f044998cc1007a8546ee182d6d46213323f6442
         overture_release: 2026-11-18.0
     moscow:
         version: 3ea4510f15f7
