@@ -2496,5 +2496,20 @@
   "lm_folk_museum_seoul_title": "National Folk Museum",
   "lm_folk_museum_seoul_text": "Muzeum každodenního života staré Koreje v areálu paláce Gyeongbokgung pod vysokou střechou ve tvaru pagody. Venku ukazuje ulice starých obchodů město, jak vypadalo v sedmdesátých letech.",
   "lm_naksan_wall_title": "Naksan Park City Wall",
-  "lm_naksan_wall_text": "Úsek starých městských hradeb přes kopec Naksan. Večer se tu lidé procházejí po kamenech, zatímco se pod nimi rozsvěcuje město."
+  "lm_naksan_wall_text": "Úsek starých městských hradeb přes kopec Naksan. Večer se tu lidé procházejí po kamenech, zatímco se pod nimi rozsvěcuje město.",
+  "mg_carrom": "Carrom",
+  "carromRules1": "Posuň úderník po své čáře dole, pak tahem po desce natoč míření, nebo klepni, kam chceš střílet. Potáhni pruh síly doprava a pusť.",
+  "carromRules2": "Potápěj své bílé kameny do rohových kapes. Když potopíš svůj, hraješ znovu. Červenou královnu musíš zakrýt: potop s ní nebo hned po ní svůj kámen, jinak se vrátí na střed.",
+  "carromRules3": "Potopený úderník je faul: kameny z toho úderu a jeden tvůj se vrátí. Vyhraje, kdo první potopí všechny své kameny; soupeřovy kameny na desce a zakrytá královna (+3) jsou tvoje body.",
+  "carromScore": "{player}/9 : {ai}/9",
+  "carromQueenBoard": "Královna na desce",
+  "carromQueenPending": "Teď zakryj královnu!",
+  "carromQueenPlayer": "Královna: tvoje",
+  "carromQueenAi": "Královna: soupeřova",
+  "carromCovered": "Královna zakrytá!",
+  "carromQueenBack": "Královna se vrací",
+  "carromFoulPlayer": "Faul: kameny zpátky na desku",
+  "carromFoulAi": "Soupeřův faul: kameny zpátky na desku",
+  "carromPlace": "Posuň úderník po své čáře",
+  "carromPower": "Táhni doprava a pusť"
 }
