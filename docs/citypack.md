@@ -896,7 +896,7 @@ a Corniche, ostrov Roda s Nilometrem, koptská Stará Káhira, islámská Káhir
 el-Khalili, Al-Muizz, Bab Zuweila, Bab al-Futuh), park Al-Azhar, citadela, mešity sultána Hasana
 a Ibn Túlúna a výlet do Gízy: koridor podél Pyramids Road (Al Ahram Street) na plošinu
 s pyramidami a Sfingou (`plans/M26_KAHIRA.md` X1, asi 48 km²): 22 607 uzlů, 28 527 hran (5 905
-ponechaných), 39 857 hmot budov, 886 chunků, 54 spotů, žádné tramvaje, 9 274 stromů (OSM 1 817,
+ponechaných), 39 857 hmot budov, 886 chunků, 55 spotů (s tawlou od M26 bodu 6), žádné tramvaje, 9 274 stromů (OSM 1 817,
 zbytek Poissonův výsev), 1 trasa přívozu přes Nil u Rody, 3 ruční modely pyramid, balíček 6,2 MB
 (rozbalený 7,8 MB, chunky 6,0 MB, LOD 824 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s;
 fetch ~4 min.

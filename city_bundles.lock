@@ -22,12 +22,12 @@ cities:
         sha256: a4ea2da61cd86d4980a8288562dd771254b454ad75a5f276be6b4a3c2467cfa3
         bytes: 17412999
     cairo:
-        version: a11df20a1903
-        content: a11df20a19032c1af2bdaa9a538eb9bc453656ade3f305ad77028fdef4899342
-        tag: city-cairo-a11df20a1903
-        asset: city-cairo-a11df20a1903.tar.gz
-        sha256: f10a42c369ab4b3a9e1f67ae398faaa78d1d3f6fbfa3790ff7ceff6db70bb14d
-        bytes: 6226281
+        version: 9f16f9743060
+        content: 9f16f974306027af70aa9529821e648ed8001258614263a3a0c64c8be14c2379
+        tag: city-cairo-9f16f9743060
+        asset: city-cairo-9f16f9743060.tar.gz
+        sha256: c2e0a3fb2c0461715d3578388e3c64d85ae4a28548450b012d2baa0e3a588bb0
+        bytes: 6226333
     havana:
         version: b3f8f3b76e0b
         content: b3f8f3b76e0bf8cbee27447c036b79386e5f9cf1209dac3908f0d535cd199627

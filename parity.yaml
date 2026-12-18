@@ -1559,5 +1559,5 @@
   spec: specs/minigames/tawla.md@1
   vectors: vectors/tawla.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
