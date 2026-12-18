@@ -126,6 +126,8 @@ dependencies:
     path: ../packages/mg_yutnori
   mg_tawla:
     path: ../packages/mg_tawla
+  mg_kriket:
+    path: ../packages/mg_kriket
   mg_xiangqi:
     path: ../packages/mg_xiangqi
   mg_makruk:
