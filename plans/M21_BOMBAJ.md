@@ -91,7 +91,7 @@ placený balíček jako ostatní města mimo New York a Prahu (`docs/city-purcha
 | 3 styl Q | shared/mumbai-clients | paleta V1 (`color.city.mumbai`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | carrom (F-218) | rozpracováno: spec, texty, spot `khetwadi_carrom` (pack-mumbai-2672c71f6f64); klienti W a F následují |
+| 6 minihry | carrom (F-218) | hotovo, čeká na Ol1na: spec, vektory, klienti W (#781) a F (#782), spot `khetwadi_carrom` (pack-mumbai-2672c71f6f64, #736) |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
