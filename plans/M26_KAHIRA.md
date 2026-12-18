@@ -94,3 +94,9 @@ placený balíček (`docs/city-purchases.md`).
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
+
+## Rozhodnutí Ol1n 2026-12-18 („1 ano 2 ano 3 b 4 ano 5 c 6 ano 7 ano 8 ano 9 ano 10 ano 11 ano“)
+
+- X8: místní minihra **tawla**.
+- X1: Gíza s pyramidami jako výlet mimo město už teď (ne až v rozšíření).
+- X7: stanice metra pojmenované po politicích (Sadat, Nasser, Mohamed Naguib, Orabi, Saad Zaghloul) zůstávají; El-Geish a Maspero dál vynechané.

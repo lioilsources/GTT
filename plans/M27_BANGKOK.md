@@ -96,3 +96,8 @@ placený balíček (`docs/city-purchases.md`).
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
+
+## Rozhodnutí Ol1n 2026-12-18 („1 ano 2 ano 3 b 4 ano 5 c 6 ano 7 ano 8 ano 9 ano 10 ano 11 ano“)
+
+- X8: místní minihra **mak ruk**.
+- X7: bez Velkého paláce, Wat Phra Kaew a královské rodiny potvrzeno; ulice pojmenované po králích (Rama I–VI Road, Ratchadamnoen) zůstávají.
