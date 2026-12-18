@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 
 	"gopkg.in/yaml.v3"
@@ -19,13 +20,16 @@ type LatLon struct {
 }
 
 type City struct {
-	ID              string   `yaml:"id"`
-	Name            string   `yaml:"name"`
-	Origin          LatLon   `yaml:"origin"`
-	DriveSide       string   `yaml:"drive_side"`
-	Units           string   `yaml:"units"`
-	Area            string   `yaml:"area"`
-	OvertureRelease string   `yaml:"overture_release"`
+	ID              string `yaml:"id"`
+	Name            string `yaml:"name"`
+	Origin          LatLon `yaml:"origin"`
+	DriveSide       string `yaml:"drive_side"`
+	Units           string `yaml:"units"`
+	Area            string `yaml:"area"`
+	OvertureRelease string `yaml:"overture_release"`
+	// HeightSources: building height sources in order of preference. `overture` (height, then
+	// num_floors) is always first; `ghsl` fills buildings without either from GHS-BUILT-H
+	// (docs/citypack.md); default_height_m covers the rest.
 	HeightSources   []string `yaml:"height_sources"`
 	RoadKeepClasses []string `yaml:"road_keep_classes"`
 	RoadKeepNames   []string `yaml:"road_keep_names"`
@@ -99,6 +103,19 @@ type TreeInventory struct {
 }
 
 // BareEarth reports whether the DEM is a terrain model (default) rather than a surface model.
+// checkHeightSources allows [overture] and [overture, ghsl] (empty = [overture]).
+func (c *City) checkHeightSources() error {
+	ok := len(c.HeightSources) == 0 || slices.Equal(c.HeightSources, []string{"overture"}) ||
+		slices.Equal(c.HeightSources, []string{"overture", "ghsl"})
+	if !ok {
+		return fmt.Errorf("city.yaml: height_sources %v: want [overture] or [overture, ghsl]", c.HeightSources)
+	}
+	return nil
+}
+
+// UsesGHSL reports whether building heights fall back to GHSL.
+func (c *City) UsesGHSL() bool { return slices.Contains(c.HeightSources, "ghsl") }
+
 func (c *City) BareEarth() bool { return c.ElevationIsBareEarth == nil || *c.ElevationIsBareEarth }
 
 type Start struct {
@@ -128,6 +145,8 @@ type Tuning struct {
 		FloorHeightM    float64   `yaml:"floor_height_m"`
 		LandmarkSearchM float64   `yaml:"landmark_search_m"`
 		DegenerateM2    float64   `yaml:"degenerate_m2"`
+		GHSLMinM        float64   `yaml:"ghsl_min_m"`
+		GHSLMaxM        float64   `yaml:"ghsl_max_m"`
 	} `yaml:"buildings"`
 	Ground struct {
 		SimplifyM float64 `yaml:"simplify_m"`
@@ -419,7 +438,8 @@ func (t *Tuning) check() error {
 		"roads.alley_width_lanes": r.AlleyWidthLanes, "buildings.simplify_m": b.SimplifyM,
 		"buildings.merge_gap_m": b.MergeGapM, "buildings.min_area_m2": b.MinAreaM2,
 		"buildings.floor_height_m": b.FloorHeightM, "buildings.landmark_search_m": b.LandmarkSearchM,
-		"buildings.degenerate_m2": b.DegenerateM2, "ground.simplify_m": g.SimplifyM, "ground.min_area_m2": g.MinAreaM2,
+		"buildings.degenerate_m2": b.DegenerateM2, "buildings.ghsl_min_m": b.GHSLMinM, "buildings.ghsl_max_m": b.GHSLMaxM,
+		"ground.simplify_m": g.SimplifyM, "ground.min_area_m2": g.MinAreaM2,
 		"zones.street_width_m": t.Zones.StreetWidthM, "zones.gap_margin_m": t.Zones.GapMarginM, "zones.min_barrier_m": t.Zones.MinBarrierM,
 		"trams.min_track_m": t.Trams.MinTrackM, "trams.stop_spacing_m": t.Trams.StopSpacingM, "trams.stop_min_chain_m": t.Trams.StopMinChainM,
 	} {
@@ -559,6 +579,9 @@ func Load(contentDir, cityID string) (*Content, error) {
 		return nil, err
 	}
 	if err := c.City.compileNameReplace(); err != nil {
+		return nil, err
+	}
+	if err := c.City.checkHeightSources(); err != nil {
 		return nil, err
 	}
 	if c.City.DefaultHeightM == 0 {

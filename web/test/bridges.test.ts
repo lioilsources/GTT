@@ -504,7 +504,7 @@ describe.skipIf(cities.length === 0)('bridge railings keep the car on the deck',
 // Bank to bank over every bridge keeps the car on the deck; onto a deck only from its ramp (a
 // road under it passes through on layer 0); driving off the bank into water is a fall and a tow.
 
-const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
+const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
 const isGroundRoad = (e: RoadEdge): boolean => e.isGround && !e.bridge && !e.stairs;
 
 /** A shared world per city (chunks stay loaded); each run spawns the car anew. */
@@ -702,6 +702,11 @@ const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
   mexicocity: [
     { label: /^bridge #2883$/, rev: false },
     { label: /^bridge #2883$/, rev: true },
+  ],
+  // Mumbai (M21, plans/M21_BOMBAJ.md "Známé"): one way over A Patil Flyover the scripted driver loses the deck
+  // (deckLost 10, no fall); open until the pack is rebuilt with GHSL heights (X4).
+  mumbai: [
+    { label: /^A Patil Flyover #\d+$/, rev: false },
   ],
   hongkong: [
     { label: /^Wan Chai Interchange #5726$/, rev: true },
