@@ -114,6 +114,13 @@ opar a teplé nízké světlo; plné ploché výplně, vržené stíny a zebry j
 (Teherán) bez tyrkysových dlaždic, prašnější a světlejší, oproti F (Istanbul) bez modré íznické
 dlaždice. Zatím jen paleta a přepínače v `style`, vlastní efekt (stíny mřížek mašrabíja na
 chodnících) až s vyšší verzí po style checku (`plans/M26_KAHIRA.md`).
+Soul (M25) = **U, dančchong a sklo** (světlý čistý podklad, tmavě šedé taškové střechy hanoků,
+světlé dřevo a bílé omítky, chladné modrošedé sklo věží na fasádách, borovicová zeleň Namsanu,
+modrý potok Cheonggyecheon, čistý světlý asfalt, rumělková z malby dančchong na palácích a branách
+a její zelená na měděných prvcích modelů; plné ploché výplně, vržené stíny a zebry jako styl A).
+Oproti D (Tokio) teplejší dřevo a pestré malby trámů místo neonů. Zatím jen paleta a přepínače
+v `style`, vlastní efekt (vzor dančchong na okapech bez textu) až s vyšší verzí po style checku
+(`plans/M25_SOUL.md`).
 Barvy jsou v `design/tokens.json` → `color.city.<city>`, čísla efektu v `content/tuning.yaml` →
 `style`. Pole `style: style.yaml` v `city.yaml` je zatím jen odkaz na tento dokument; soubor
 nevzniká, protože barvy a čísla mají svá místa.
