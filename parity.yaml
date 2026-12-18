@@ -1470,6 +1470,14 @@
   flutter: done
   web: done
 
+- id: F-211
+  name: "Mexico City v klientech (placený balíček ke stažení, paleta stylu R, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: todo
+  web: todo
+
 - id: F-217
   name: "Yut nori (Seoul local, engine board, čtyři hůlky, zpětné do, čtyři figurky, zkratky přes rohy a střed, hod navíc za yut, mo a vyhození)"
   level: P0
