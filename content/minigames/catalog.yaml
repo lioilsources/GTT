@@ -74,5 +74,7 @@ minigames:
   - {id: scopa, engine: cards, target_min: 5, cities: [rome], casino_like: false}
   - {id: nard, engine: board, target_min: 6, cities: [tehran], casino_like: false}
   - {id: congklak, engine: board, target_min: 4, cities: [jakarta], casino_like: false}
+  # M22 Mexico City local game (plans/M22_MEXICO_CITY.md bod 6, X8): picture calling game, no stakes (R11)
+  - {id: loteria, engine: cards, target_min: 5, cities: [mexicocity], casino_like: false}
   # M25 Seoul local game (plans/M25_SOUL.md bod 6, X8)
   - {id: yutnori, engine: board, target_min: 6, cities: [seoul], casino_like: false}
