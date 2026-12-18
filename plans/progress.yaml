@@ -652,7 +652,7 @@ items:
   # ---------- M22 – Mexico City (plans/M22_MEXICO_CITY.md)
   - {id: M22-S1, milestone: M22, name: "balíček Mexico City: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:37, done: 2026-12-17T23:58,
      evidence: "PR shared/mexicocity-pack (obsah, texty pohlednic en/cs); balíček pack-mexicocity-4db1cab11aca (2,4 MB), citypack validate mexicocity projde, všechny spoty dosažitelné ze startu; převýšení terénu 1,0 (šum povrchového modelu pod Reformou); na Ol1novi: rozsah X1 (28 km²) a volby v plánu"}
-  - {id: M22-S2, milestone: M22, name: "Mexico City v klientech: registrace, balíček, paleta stylu R (F-211)", size: M, status: todo}
+  - {id: M22-S2, milestone: M22, name: "Mexico City v klientech: registrace, balíček, paleta stylu R (F-211)", size: M, status: wip, started: 2026-12-18T04:40}
   - {id: M22-S3, milestone: M22, name: "grafika Mexico City: style check R, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M22-S4, milestone: M22, name: "místní vozidla (Mexico City)", size: M, status: todo}
   - {id: M22-S5, milestone: M22, name: "místní minihra Mexico City: výběr na Ol1novi (X8)", size: L, status: todo}
