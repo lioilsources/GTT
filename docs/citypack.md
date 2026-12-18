@@ -1102,3 +1102,40 @@ Fetch ~7 min, build bez fetch ~8 min (z toho krok `elevation` 7 min). Jízda vle
   Milsons Point a McMahons Point jsou spoty `kind: ferry` bez dopravce (X9). 13 vstupů vlaků
   a metra (`kind: subway`, jen jméno stanice), mezi nimi Gadigal pod Pitt Street pod oficiálním
   jménem (rozhodnutí Ol1n 2026-12-18) a Victoria Cross v North Sydney.
+
+## Soul v číslech (M25)
+
+Jongno pod Gyeongbokgungem (bez Cheong Wa Dae, X7), Seochon, Bukchon a Samcheong-dong, Changdeokgung,
+Changgyeonggung a Jongmyo, Insadong a Ikseon-dong, Sejong-daero, Cheonggyecheon, Euljiro, Myeongdong,
+Jung-gu s Deoksugungem, Sungnyemun a nádraží Soul, Dongdaemun s DDP a trhem Gwangjang, Naksan a Namsan
+s věží (`plans/M25_SOUL.md` X1, 25 km²): 8 919 uzlů, 11 449 hran (3 160 ponechaných), 22 224 hmot
+budov, 426 chunků, 52 spotů, žádné tramvaje ani trajekty, 33 728 stromů (OSM 1 276, zbytek Poissonův
+výsev), balíček 3,9 MB (archiv 3,1 MB, chunky 3,1 MB, LOD 317 kB), daleko pod cílem 12 MB (X11).
+Jízda vpravo. Fetch ~9 min, build bez fetch ~15 s.
+
+- **Jména:** `name_langs: [en, ko-Latn]`, obráceně než X6: v Overture je `en` oficiální romanizace
+  uličních tabulí u 6 665 z 11 919 silnic (Jong-ro, Sejong-daero 7-gil), `ko-Latn` jen u 1 093
+  a nejednotně (Jongno, Sajingno, „Sejong-daero chil-gil“). Hangul padá, klienti nemají CJK písmo.
+  `name_block` skrývá u parků hotely (Hotel Shilla Sculpture Park, Westin Chosun Hotel), úřad
+  (Board of Audit and Inspection) a heliport (X5, X7).
+- **Výšky budov:** slabá data, Overture má výšku jen u 1 231 z 27 189 budov (4,5 %) a počet pater
+  u 2 007; zbytek dostane `default_height_m` 12 (X4: hanoky a nízké domy). Věže centra s výškou
+  v Overture jsou vysoké, ostatní kancelářské budovy zůstanou nízké. GHSL (`height_sources:
+  [overture, ghsl]`, zapojené pro Bombaj) by to zlepšilo, X4 ho zatím nechce.
+- **Památky:** 15 budov spárovaných s hmotou Overture (body posunuté na pojmenované budovy:
+  Geunjeongjeon, Jeongjeon v Jongmyu, Daeungjeon v Jogyesa, staré nádraží, Národní muzeum lidové
+  kultury), 10 jako `kind: plaza`: Bosingak (pavilon zvonu v Overture nemá půdorys), trh Gwangjang
+  a Namdaemun (uličky mezi bloky), Bukchon, Insadong, Ikseon-dong, prameny Cheonggyecheonu,
+  Seoullo 7017, náměstí Gwanghwamun a hradby na Naksanu. Věž Namsan 236 m (`height_m`).
+- **Voda:** Cheonggyecheon Stream jako řeka v korytě (X10), jezírka v palácových zahradách
+  (Gyeonghoeji, Buyongji, Chundangji, Gwaneoji, Aeryeonji); řeka Han mimo oblast.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), terén −3…233 m. S převýšením 2,0
+  neprošel validate (okraj silnice mimo terén 2,1 %, terén nad silnicí 1,2 %, nejhůř 14 m), proto
+  `terrain_exaggeration: 1.0` jako Hongkong a Buenos Aires. Úzké strmé uličky Sajik-dongu, Sopa-ro
+  na Namsanu, Huam-dongu a Cheongpa-dongu mřížka 8 m neunese: pás vozovky mimo terén 0,8 % vzorků
+  (nejhůř 2,8 m, Cheongpa-ro 71ga-gil), proto jen pro Soul `validate_terrain: {road_strip_share:
+  0.01, road_strip_max_m: 3.0}`. Nejstrmější Noksapyeong-daero 60-gil 27 % na 60 m (jižní okraj
+  u Haebangchonu), Jibong-ro 17-gil 22,8 %, Sopa-ro 2-gil 22,1 %. 21 vzorků mostů pod plnou
+  podjezdnou výškou (jen varování).
+- **Metro:** 12 vstupů (`kind: subway`, jen jméno stanice, bez čísel a barev linek, X9); spot
+  `bukchon_yutnori` (dvůr hanoku v Gahoe-dongu) pro místní minihru yut nori.

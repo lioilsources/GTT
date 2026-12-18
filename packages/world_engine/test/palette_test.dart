@@ -272,6 +272,19 @@ void main() {
     expect(p.inks, isEmpty);
   });
 
+  test('cairo maps color.city.cairo: own skin, cast shadows, no inks', () {
+    final p = Palette.forCity('cairo');
+    expect(identical(p, Palette.day), isFalse);
+    expect(p.land, const Color(Tokens.colorCityCairoLand));
+    expect(p.water, const Color(Tokens.colorCityCairoWater));
+    expect(p.asphalt, const Color(Tokens.colorCityCairoAsphalt));
+    expect(p.landmark, const Color(Tokens.colorCityCairoLandmark));
+    expect(p.facades, [for (final c in Tokens.colorCityCairoFacades) Color(c)]);
+    expect(p.roof, const Color(Tokens.colorCityCairoRoof));
+    expect(p.castShadow, const Color(Tokens.colorCityCairoCastShadow));
+    expect(p.inks, isEmpty);
+  });
+
   test('unknown city falls back to color.world.day', () {
     final p = Palette.forCity('atlantis');
     expect(identical(p, Palette.day), isTrue);
