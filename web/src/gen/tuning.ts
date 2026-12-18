@@ -6737,6 +6737,7 @@ export class TuningWeatherCities {
   sydney: boolean;
   miami: boolean;
   cairo: boolean;
+  seoul: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -6760,6 +6761,7 @@ export class TuningWeatherCities {
     this.sydney = r.b('sydney');
     this.miami = r.b('miami');
     this.cairo = r.b('cairo');
+    this.seoul = r.b('seoul');
   }
 
   toJson(): Record<string, unknown> {
@@ -6785,6 +6787,7 @@ export class TuningWeatherCities {
       sydney: this.sydney,
       miami: this.miami,
       cairo: this.cairo,
+      seoul: this.seoul,
     };
   }
 }
@@ -6858,6 +6861,7 @@ export class TuningShopsCities {
   sydney: boolean;
   miami: boolean;
   cairo: boolean;
+  seoul: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -6881,6 +6885,7 @@ export class TuningShopsCities {
     this.sydney = r.b('sydney');
     this.miami = r.b('miami');
     this.cairo = r.b('cairo');
+    this.seoul = r.b('seoul');
   }
 
   toJson(): Record<string, unknown> {
@@ -6906,6 +6911,7 @@ export class TuningShopsCities {
       sydney: this.sydney,
       miami: this.miami,
       cairo: this.cairo,
+      seoul: this.seoul,
     };
   }
 }
@@ -7100,6 +7106,7 @@ export class TuningStyleRisograph {
   sydney: boolean;
   miami: boolean;
   cairo: boolean;
+  seoul: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -7123,6 +7130,7 @@ export class TuningStyleRisograph {
     this.sydney = r.b('sydney');
     this.miami = r.b('miami');
     this.cairo = r.b('cairo');
+    this.seoul = r.b('seoul');
   }
 
   toJson(): Record<string, unknown> {
@@ -7148,6 +7156,7 @@ export class TuningStyleRisograph {
       sydney: this.sydney,
       miami: this.miami,
       cairo: this.cairo,
+      seoul: this.seoul,
     };
   }
 }
@@ -7175,6 +7184,7 @@ export class TuningStyleCastShadow {
   sydney: boolean;
   miami: boolean;
   cairo: boolean;
+  seoul: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -7198,6 +7208,7 @@ export class TuningStyleCastShadow {
     this.sydney = r.b('sydney');
     this.miami = r.b('miami');
     this.cairo = r.b('cairo');
+    this.seoul = r.b('seoul');
   }
 
   toJson(): Record<string, unknown> {
@@ -7223,6 +7234,7 @@ export class TuningStyleCastShadow {
       sydney: this.sydney,
       miami: this.miami,
       cairo: this.cairo,
+      seoul: this.seoul,
     };
   }
 }
@@ -7249,6 +7261,7 @@ export class TuningStyleCrosswalks {
   sydney: boolean;
   miami: boolean;
   cairo: boolean;
+  seoul: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -7272,6 +7285,7 @@ export class TuningStyleCrosswalks {
     this.sydney = r.b('sydney');
     this.miami = r.b('miami');
     this.cairo = r.b('cairo');
+    this.seoul = r.b('seoul');
   }
 
   toJson(): Record<string, unknown> {
@@ -7297,6 +7311,7 @@ export class TuningStyleCrosswalks {
       sydney: this.sydney,
       miami: this.miami,
       cairo: this.cairo,
+      seoul: this.seoul,
     };
   }
 }
@@ -7372,6 +7387,7 @@ export class TuningSurfaceCities {
   sydney: boolean;
   miami: boolean;
   cairo: boolean;
+  seoul: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -7394,6 +7410,7 @@ export class TuningSurfaceCities {
     this.sydney = r.b('sydney');
     this.miami = r.b('miami');
     this.cairo = r.b('cairo');
+    this.seoul = r.b('seoul');
   }
 
   toJson(): Record<string, unknown> {
@@ -7418,6 +7435,7 @@ export class TuningSurfaceCities {
       sydney: this.sydney,
       miami: this.miami,
       cairo: this.cairo,
+      seoul: this.seoul,
     };
   }
 }
@@ -7481,6 +7499,7 @@ export class TuningSurfaceRoadTileM {
   sydney: number;
   miami: number;
   cairo: number;
+  seoul: number;
 
   constructor(r: R) {
     this.nyc = r.d('nyc');
@@ -7503,6 +7522,7 @@ export class TuningSurfaceRoadTileM {
     this.sydney = r.d('sydney');
     this.miami = r.d('miami');
     this.cairo = r.d('cairo');
+    this.seoul = r.d('seoul');
   }
 
   toJson(): Record<string, unknown> {
@@ -7527,6 +7547,7 @@ export class TuningSurfaceRoadTileM {
       sydney: this.sydney,
       miami: this.miami,
       cairo: this.cairo,
+      seoul: this.seoul,
     };
   }
 
@@ -7573,12 +7594,14 @@ export class TuningSurfaceRoadTileM {
         return this.miami;
       case 'cairo':
         return this.cairo;
+      case 'seoul':
+        return this.seoul;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo'] as const;
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'] as const;
 }
 
 export class TuningSurfaceSidewalkTileM {
@@ -7602,6 +7625,7 @@ export class TuningSurfaceSidewalkTileM {
   sydney: number;
   miami: number;
   cairo: number;
+  seoul: number;
 
   constructor(r: R) {
     this.nyc = r.d('nyc');
@@ -7624,6 +7648,7 @@ export class TuningSurfaceSidewalkTileM {
     this.sydney = r.d('sydney');
     this.miami = r.d('miami');
     this.cairo = r.d('cairo');
+    this.seoul = r.d('seoul');
   }
 
   toJson(): Record<string, unknown> {
@@ -7648,6 +7673,7 @@ export class TuningSurfaceSidewalkTileM {
       sydney: this.sydney,
       miami: this.miami,
       cairo: this.cairo,
+      seoul: this.seoul,
     };
   }
 
@@ -7694,12 +7720,14 @@ export class TuningSurfaceSidewalkTileM {
         return this.miami;
       case 'cairo':
         return this.cairo;
+      case 'seoul':
+        return this.seoul;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo'] as const;
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'] as const;
 }
 
 export class TuningSurfaceRoofTileM {
@@ -7723,6 +7751,7 @@ export class TuningSurfaceRoofTileM {
   sydney: number;
   miami: number;
   cairo: number;
+  seoul: number;
 
   constructor(r: R) {
     this.nyc = r.d('nyc');
@@ -7745,6 +7774,7 @@ export class TuningSurfaceRoofTileM {
     this.sydney = r.d('sydney');
     this.miami = r.d('miami');
     this.cairo = r.d('cairo');
+    this.seoul = r.d('seoul');
   }
 
   toJson(): Record<string, unknown> {
@@ -7769,6 +7799,7 @@ export class TuningSurfaceRoofTileM {
       sydney: this.sydney,
       miami: this.miami,
       cairo: this.cairo,
+      seoul: this.seoul,
     };
   }
 
@@ -7815,12 +7846,14 @@ export class TuningSurfaceRoofTileM {
         return this.miami;
       case 'cairo':
         return this.cairo;
+      case 'seoul':
+        return this.seoul;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo'] as const;
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'] as const;
 }
 
 /** Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku"). */

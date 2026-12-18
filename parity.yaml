@@ -1535,3 +1535,11 @@
   lead: web
   flutter: todo
   web: todo
+
+- id: F-214
+  name: "Soul v klientech (placený balíček ke stažení, paleta stylu U, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: todo
+  web: todo
