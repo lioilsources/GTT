@@ -1638,6 +1638,7 @@ var Cities = []City{
 			{ID: "insurgentes_bowling", Kind: "cafe", Minigame: 23, XDm: -10486, YDm: -21127},
 			{ID: "revolucion_drift", Kind: "plaza", Minigame: 29, XDm: 4195, YDm: 10564},
 			{ID: "reforma_start", Kind: "plaza", Minigame: 30, XDm: -3670, YDm: 3892},
+			{ID: "santo_domingo_loteria", Kind: "plaza", Minigame: 56, XDm: 25482, YDm: 12676},
 			{ID: "tabacalera_garage", Kind: "garage", Minigame: -1, XDm: 1573, YDm: 12787},
 			{ID: "booth_centro", Kind: "booth", Minigame: -1, XDm: 22022, YDm: 6116},
 			{ID: "booth_condesa", Kind: "booth", Minigame: -1, XDm: -17827, YDm: -13899},

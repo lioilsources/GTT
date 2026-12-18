@@ -44,10 +44,10 @@ placený balíček (`docs/city-purchases.md`).
 5. **Místní vozidla** (`content/cars/`): fiktivní růžovobílé taxi, zelený microbús (pesero)
    a tříkolka s pojízdným stánkem jako kulisa. Do té doby v Mexico City parkuje 12 obecných aut
    (`tags` obsahuje `mexicocity`).
-6. **Místní minihry** (X8, **nápady, rozhodne Ol1n**): lotería (karty, obrázkové bingo s vlastními
-   fiktivními obrázky, ne s ochrannou známkou známé sady; výchozí kandidát), balero (arcade,
-   chytání kuličky na kolík) a trompo (arcade, roztočení káči do kruhu). Nic se nestaví, dokud
-   Ol1n nevybere.
+6. **Místní minihra** (X8, rozhodnutí Ol1na 2026-12-18): **lotería** (`specs/minigames/loteria.md`,
+   parita F-210): vlastní sada 54 obrázkových karet (vlastní náměty a jména, ne klasická chráněná sada),
+   tabulka 4 × 4 proti třem NPC, tři kola, bez sázek (R11); spot `santo_domingo_loteria` na Plaza de
+   Santo Domingo. Balero a trompo zůstávají nápady.
 7. **Skity a pas Mexico City** (`content/npc/skits/*`, `city: mexicocity`), portréty z bodu 4.
 8. **Rádio:** `content/radio/jokes.mexicocity.yaml` (lidové mexické vtipy a příběhy o Pepitovi,
    převyprávěné, bez politiky a fotbalových klubů), namluvení offline na SPARKu
@@ -90,7 +90,7 @@ placený balíček (`docs/city-purchases.md`).
 | 3 styl R | shared/mexicocity-clients | paleta V1 (`color.city.mexicocity`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | – | čeká (výběr na Ol1novi) |
+| 6 minihry | #732, #740, #743, #748, shared/loteria-done | čeká na Ol1na (lotería F-210 v obou klientech, vektory shodné; zahrát si a posoudit tempo a obtížnost) |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
