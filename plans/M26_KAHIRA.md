@@ -86,7 +86,7 @@ placený balíček (`docs/city-purchases.md`).
 | Bod | PR | Stav |
 |---|---|---|
 | 1 balíček | shared/cairo-pack, shared/cairo-giza | hotovo (pack-cairo-f50b62663f7d s Gízou, 6,2 MB, validate projde) |
-| 2 klienti | shared/cairo-clients, flutter/cairo-clients, web/cairo-clients | wip (placený balíček ke stažení city-cairo-a11df20a1903) |
+| 2 klienti | #757 #759 #761 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-cairo-a11df20a1903) |
 | 3 styl V | shared/cairo-clients | paleta V1 (`color.city.cairo`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
