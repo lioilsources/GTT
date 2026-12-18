@@ -2,6 +2,7 @@ import 'package:mg_api/mg_api.dart';
 import 'package:mg_balik/mg_balik.dart';
 import 'package:mg_bowling/mg_bowling.dart';
 import 'package:mg_cara/mg_cara.dart';
+import 'package:mg_carrom/mg_carrom.dart';
 import 'package:mg_cihly/mg_cihly.dart';
 import 'package:mg_congklak/mg_congklak.dart';
 import 'package:mg_ctyri/mg_ctyri.dart';
@@ -130,4 +131,6 @@ const Map<MinigameId, Minigame> minigames = {
   MinigameId.scopa: ScopaGame(),
   MinigameId.nard: NardGame(),
   MinigameId.congklak: CongklakGame(),
+  // Mumbai local game (specs/minigames/carrom.md).
+  MinigameId.carrom: CarromGame(),
 };
