@@ -87,7 +87,7 @@ placený balíček jako ostatní města mimo New York a Prahu (`docs/city-purcha
 | Bod | PR | Stav |
 |---|---|---|
 | 1 balíček | #726 | čeká na Ol1na (pack-mumbai-d7bf3cc3e2ec, 3,0 MB, validate projde) |
-| 2 klienti | shared/mumbai-clients, flutter/mumbai-clients, web/mumbai-clients | wip (placený balíček ke stažení city-mumbai-fb82ff20b361) |
+| 2 klienti | #747 #749 #750 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-mumbai-fb82ff20b361) |
 | 3 styl Q | shared/mumbai-clients | paleta V1 (`color.city.mumbai`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
