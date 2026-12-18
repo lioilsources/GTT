@@ -70,7 +70,7 @@ balíček (`docs/city-purchases.md`).
 | X1 | Rozsah mapy | Jongno od Gyeongbokgungu (severní hranice pod palácem) přes Bukchon, Samcheong-dong, Changdeokgung a Changgyeonggung, svatyně Jongmyo, Insadong a Ikseon-dong, Gwanghwamun a Sejong-daero, Cheonggyecheon, Euljiro, Myeongdong, Jung-gu s Deoksugungem, Sungnyemun a nádraží Soul, Dongdaemun s DDP a trhem Gwangjang, kopec Namsan s věží; asi 30 km². Řeka Han, Itaewon, Hongdae a Gangnam až v rozšíření |
 | X2 | Start | Sejong-daero u brány Gwanghwamun směr jih k Sungnyemunu |
 | X3 | Styl | U – dančchong a sklo (jiný než A–T) |
-| X4 | Výšky budov | Overture, default 12 m (hanoky a nízké domy, věže centra z Overture); terén AWS Terrain Tiles (povrchový model, krok `clean`), Namsan a úpatí Bugaksanu |
+| X4 | Výšky budov | Overture, pak GHSL (`height_sources: [overture, ghsl]`, od 2026-12-18), default 12 m jen kde chybí obojí; terén AWS Terrain Tiles (povrchový model, krok `clean`), Namsan a úpatí Bugaksanu |
 | X5 | Jména podniků | fiktivní (R10); paláce, brány, svatyně, chrámy, trhy, parky a věž na Namsanu skutečným nebo popisným jménem („věž Namsan“ bez provozovatele); bez obchodních domů, kosmetiky, bank a hotelů |
 | X6 | Jména ulic | latinkou z Overture (`name_langs: [ko-Latn, en]`, revidovaná romanizace); hangul padá, klienti nemají CJK písmo (jako Tokio); titulky pohlednic latinkou v obou jazycích |
 | X7 | Citlivá místa | bez prezidentského sídla Cheong Wa Dae (oblast končí pod Gyeongbokgungem), úřadu prezidenta a ministerstva obrany v Yongsanu, vojenských objektů a velvyslanectví; Gwanghwamun jen jako náměstí bez demonstrací, sochy krále Sejonga a admirála I Sun-sina jako součást náměstí bez vlajek; bez sochy dívky míru u velvyslanectví a bez uličky v Itaewonu (2022); chrámy a svatyně jen zvenku |
@@ -84,7 +84,7 @@ balíček (`docs/city-purchases.md`).
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | shared/seoul-pack | balíček fb8c30e3c8ea (3,9 MB, 25 km²), validate projde; čeká na Ol1na (rozsah X1, volby) |
+| 1 balíček | #762, shared/seoul-ghsl | balíček 864477fb20bc s výškami GHSL (3,1 MB archiv, 25 km²), validate projde; čeká na Ol1na (rozsah X1, volby) |
 | 2 klienti | – | čeká |
 | 3 styl U | – | čeká |
 | 4 grafika | – | čeká |

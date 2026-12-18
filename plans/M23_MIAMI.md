@@ -89,7 +89,7 @@ balíček (`docs/city-purchases.md`).
 | Bod | PR | Stav |
 |---|---|---|
 | 1 balíček | shared/miami-pack | čeká na Ol1na (pack-miami-7196989a516b, 2,3 MB, validate projde; oblast 38 km², převýšení terénu 1,0) |
-| 2 klienti | shared/miami-clients, flutter/miami-clients, web/miami-clients | wip (placený balíček ke stažení city-miami-c13d5d5dfacb) |
+| 2 klienti | #754 #756 #758 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-miami-c13d5d5dfacb) |
 | 3 styl S | shared/miami-clients | paleta V1 (`color.city.miami`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |

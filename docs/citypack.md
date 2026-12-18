@@ -164,8 +164,8 @@ skutečného sklonu; strop dává `max_grade.alley` 0,33 / převýšení 2,0).
 - **Čtvrti**: Overture `divisions` pokrývá Midtown jen komunitními obvody a pár mikročtvrtěmi →
   ruční `districts.yaml` na manhattanské mřížce (obdélníky ulice × avenue, první shoda vyhrává).
 - **Výšky**: Overture má výšku u ~98 % budov Midtownu, NYC Building Footprints proto nejsou zapojené
-  (`height_sources: [overture]`). GHSL doplňuje výšky obrysům bez výšky (viz „Výšky z GHSL“, zatím
-  jen Bombaj); generování hmot z GHSL tam, kde obrysy chybí, není hotové.
+  (`height_sources: [overture]`). GHSL doplňuje výšky obrysům bez výšky (viz „Výšky z GHSL“, Bombaj
+  a Soul); generování hmot z GHSL tam, kde obrysy chybí, není hotové.
 - **DuckDB vs go-duckdb**: zvolena CLI binárka (bez CGO). DuckDB 2.0 vyžaduje `SET geometry_always_xy = true`.
 
 ## Midtown v číslech (M0)
@@ -1108,9 +1108,9 @@ Fetch ~7 min, build bez fetch ~8 min (z toho krok `elevation` 7 min). Jízda vle
 Jongno pod Gyeongbokgungem (bez Cheong Wa Dae, X7), Seochon, Bukchon a Samcheong-dong, Changdeokgung,
 Changgyeonggung a Jongmyo, Insadong a Ikseon-dong, Sejong-daero, Cheonggyecheon, Euljiro, Myeongdong,
 Jung-gu s Deoksugungem, Sungnyemun a nádraží Soul, Dongdaemun s DDP a trhem Gwangjang, Naksan a Namsan
-s věží (`plans/M25_SOUL.md` X1, 25 km²): 8 919 uzlů, 11 449 hran (3 160 ponechaných), 22 224 hmot
+s věží (`plans/M25_SOUL.md` X1, 25 km²): 8 919 uzlů, 11 449 hran (3 160 ponechaných), 22 246 hmot
 budov, 426 chunků, 52 spotů, žádné tramvaje ani trajekty, 33 728 stromů (OSM 1 276, zbytek Poissonův
-výsev), balíček 3,9 MB (archiv 3,1 MB, chunky 3,1 MB, LOD 317 kB), daleko pod cílem 12 MB (X11).
+výsev), balíček 4,0 MB (archiv 3,1 MB, chunky 3,2 MB, LOD 404 kB), daleko pod cílem 12 MB (X11).
 Jízda vpravo. Fetch ~9 min, build bez fetch ~15 s.
 
 - **Jména:** `name_langs: [en, ko-Latn]`, obráceně než X6: v Overture je `en` oficiální romanizace
@@ -1118,10 +1118,14 @@ Jízda vpravo. Fetch ~9 min, build bez fetch ~15 s.
   a nejednotně (Jongno, Sajingno, „Sejong-daero chil-gil“). Hangul padá, klienti nemají CJK písmo.
   `name_block` skrývá u parků hotely (Hotel Shilla Sculpture Park, Westin Chosun Hotel), úřad
   (Board of Audit and Inspection) a heliport (X5, X7).
-- **Výšky budov:** slabá data, Overture má výšku jen u 1 231 z 27 189 budov (4,5 %) a počet pater
-  u 2 007; zbytek dostane `default_height_m` 12 (X4: hanoky a nízké domy). Věže centra s výškou
-  v Overture jsou vysoké, ostatní kancelářské budovy zůstanou nízké. GHSL (`height_sources:
-  [overture, ghsl]`, zapojené pro Bombaj) by to zlepšilo, X4 ho zatím nechce.
+- **Výšky budov (X4):** Overture má výšku jen u 1 231 z 27 189 budov (4,5 %) a počet pater
+  u 2 007. Od 2026-12-18 `height_sources: [overture, ghsl]`: z 23 720 obrysů v oblasti (po ořezu
+  koridory, 23 561 budov a 159 částí) bez výšky i pater dostaly výšku z GHSL všechny (34 oříznuto
+  na 3 m), `default_height_m` 12 nedostal žádný. Výšky GHSL: medián 20,3 m, 10 % pod 14,6 m, 90 %
+  pod 35,0 m, maximum 87,1 m, průměr 22,8 m. Hanoky Bukchonu tak vycházejí vyšší než dřív (průměr
+  bloku 90 m), věže centra s výškou v Overture zůstávají. Hmot 22 246 (dřív 22 224), balíček
+  pack-seoul-864477fb20bc 3,1 MB (rozbalený 4,0 MB, chunky 3,2 MB, LOD 404 kB), dlaždice GHSL
+  R6_C31 v cache, stažení ~2,5 min, validate projde se stejnými mezemi terénu.
 - **Památky:** 15 budov spárovaných s hmotou Overture (body posunuté na pojmenované budovy:
   Geunjeongjeon, Jeongjeon v Jongmyu, Daeungjeon v Jogyesa, staré nádraží, Národní muzeum lidové
   kultury), 10 jako `kind: plaza`: Bosingak (pavilon zvonu v Overture nemá půdorys), trh Gwangjang
