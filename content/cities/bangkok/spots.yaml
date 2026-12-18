@@ -1,5 +1,5 @@
 # Curated Bangkok spots (same rules as nyc/spots.yaml). Generic catalog games only (no city-only games
-# of other cities, no kviz); Bangkok's own game waits for Ol1n's choice (plans/M27_BANGKOK.md X8).
+# of other cities, no kviz); Bangkok's own game is makruk (plans/M27_BANGKOK.md X8).
 # Commercial places keep a fictional name (R10); the point is a real location of that kind.
 # X7: no royal sites (Grand Palace, Sanam Luang) and no Democracy Monument as a spot.
 spots:
@@ -23,6 +23,8 @@ spots:
   - {id: siam_whack, kind: stand, name: Siam Square Night Stall, lat: 13.74550, lon: 100.53450, minigame: krtek}
   - {id: sathorn_drift, kind: plaza, name: Sathorn Pier Car Park, lat: 13.71950, lon: 100.51400, minigame: drift}
   - {id: rama_iv_sprint, kind: plaza, name: Rama IV Road, lat: 13.73150, lon: 100.53000, minigame: sprint}
+  # Bangkok's own game (plans/M27_BANGKOK.md bod 6, X8): street-side tables in the soi by Tha Tien
+  - {id: tha_tien_makruk, kind: stand, name: Soi Tha Tien Mak Ruk Tables, lat: 13.74580, lon: 100.49200, minigame: makruk}
   # Player garage (specs/cars.md)
   - {id: si_phraya_garage, kind: garage, name: Si Phraya Car Park, lat: 13.73000, lon: 100.51700}
   # Ringing phone booths (specs/booths.md)

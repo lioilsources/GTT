@@ -92,7 +92,7 @@ placený balíček (`docs/city-purchases.md`).
 | 3 styl W | shared/bangkok-clients | paleta V1 (`color.city.bangkok`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | shared/makruk | rozpracováno: mak ruk (F-220, `specs/minigames/makruk.md`, rozhodnutí Ol1na 2026-12-18) |
+| 6 minihry | #766 #773 #774 shared/makruk-done | čeká na Ol1na: mak ruk (F-220, `specs/minigames/makruk.md`, rozhodnutí Ol1na 2026-12-18) hotový v obou klientech, spot `tha_tien_makruk` (stolky v soi u Tha Tien) v balíčku f114575830a3; takraw a plovoucí trh zůstávají nápady |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
