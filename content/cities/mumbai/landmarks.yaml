@@ -1,0 +1,31 @@
+# Hand-curated Mumbai landmarks (same rules as nyc/landmarks.yaml). Points checked against named Overture buildings (M21); Ol1n checks.
+# R10 / X5: stations, museums, churches, temples, mosques and parks by their real name; the stadium by its
+# place name (Wankhede Stadium), no teams; no hotels (not the Taj Mahal Palace), cafés, cinemas or banks.
+# X7: no government, court or military sites (Mantralaya, Vidhan Bhavan, Bombay High Court, BMC headquarters,
+# Raj Bhavan, naval dockyard, INS Angre); no 26/11 attack sites as postcards; places of worship from outside only.
+landmarks:
+  - {id: gateway_of_india, name: Gateway of India, lat: 18.92196, lon: 72.83456, height_m: 26, hero: true}
+  - {id: csmt_mumbai, name: Chhatrapati Shivaji Maharaj Terminus, lat: 18.93996, lon: 72.83653, height_m: 50, hero: true}
+  - {id: rajabai_clock_tower, name: Rajabai Clock Tower, lat: 18.92937, lon: 72.83083, height_m: 35, hero: true}   # one 5,000 m² Overture footprint for library and tower (no building_part): the 85 m tower would make it a slab, so library height
+  - {id: flora_fountain, name: Flora Fountain, lat: 18.93262, lon: 72.83174, kind: plaza, hero: true}
+  - {id: marine_drive_mumbai, name: Marine Drive, lat: 18.94200, lon: 72.82350, kind: plaza, hero: true}
+  - {id: girgaum_chowpatty, name: Girgaum Chowpatty, lat: 18.95450, lon: 72.81400, kind: plaza, hero: true}
+  - {id: hanging_gardens_mumbai, name: Hanging Gardens, lat: 18.95660, lon: 72.80510, kind: plaza, hero: true}
+  - {id: kamala_nehru_park, name: Kamala Nehru Park, lat: 18.95860, lon: 72.80550, kind: plaza, hero: true}
+  - {id: banganga_tank, name: Banganga Tank, lat: 18.94560, lon: 72.79400, kind: plaza, hero: true}
+  - {id: haji_ali_dargah, name: Haji Ali Dargah, lat: 18.98281, lon: 72.80899, height_m: 25, hero: true}
+  - {id: mahalakshmi_temple, name: Mahalakshmi Temple, lat: 18.97737, lon: 72.80604, height_m: 25, hero: true}
+  - {id: mumba_devi_temple, name: Mumba Devi Temple, lat: 18.95116, lon: 72.83034, height_m: 20, hero: true}
+  - {id: crawford_market, name: Crawford Market, lat: 18.94397, lon: 72.83453, height_m: 30, hero: true}
+  - {id: csmvs_museum, name: Chhatrapati Shivaji Maharaj Vastu Sangrahalaya, lat: 18.92689, lon: 72.83266, height_m: 40, hero: true}
+  - {id: jehangir_art_gallery, name: Jehangir Art Gallery, lat: 18.92733, lon: 72.83167, height_m: 12, hero: true}
+  - {id: david_sassoon_library, name: David Sassoon Library, lat: 18.92840, lon: 72.83179, height_m: 15, hero: true}
+  - {id: afghan_church, name: Afghan Church, lat: 18.90645, lon: 72.81620, height_m: 60, hero: true}
+  - {id: st_thomas_cathedral_mumbai, name: St. Thomas Cathedral, lat: 18.93186, lon: 72.83366, height_m: 30, hero: true}
+  - {id: keneseth_eliyahoo, name: Keneseth Eliyahoo Synagogue, lat: 18.92811, lon: 72.83260, height_m: 15, hero: true}
+  - {id: oval_maidan_art_deco, name: Art Deco Row of the Oval Maidan, lat: 18.93000, lon: 72.82550, kind: plaza, hero: true}
+  - {id: churchgate_station, name: Churchgate Station, lat: 18.93367, lon: 72.82749, height_m: 25, hero: true}
+  - {id: wankhede_stadium, name: Wankhede Stadium, lat: 18.93891, lon: 72.82578, kind: plaza, hero: true}   # the stand footprint does not survive as a building (cut by road corridors)
+  - {id: sassoon_docks, name: Sassoon Docks, lat: 18.91150, lon: 72.82750, kind: plaza, hero: true}
+  - {id: wellington_fountain, name: Wellington Fountain, lat: 18.92520, lon: 72.83210, kind: plaza, hero: true}
+  - {id: mani_bhavan, name: Mani Bhavan, lat: 18.95989, lon: 72.81150, height_m: 12, hero: true}

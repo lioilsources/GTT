@@ -1,0 +1,59 @@
+# Curated Mumbai spots (same rules as nyc/spots.yaml). City-only catalog games of other cities
+# are not used; kviz has no Mumbai bank yet. Mumbai's own games come with their PRs (X8, Ol1n picks).
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+spots:
+  - {id: oval_maidan_park, kind: park, name: Oval Maidan, lat: 18.92960, lon: 72.82680}
+  - {id: azad_maidan_park, kind: park, name: Azad Maidan, lat: 18.93900, lon: 72.83200}
+  - {id: horniman_circle_park, kind: park, name: Horniman Circle Garden, lat: 18.93250, lon: 72.83550}
+  - {id: chowpatty_beach, kind: plaza, name: Girgaum Chowpatty, lat: 18.95400, lon: 72.81350}
+  # Minigames (9.5): each on a fitting place
+  - {id: colaba_matches, kind: bar, name: Causeway Corner Bar, lat: 18.91800, lon: 72.83100, minigame: sirky}
+  - {id: fort_cards, kind: cafe, name: Café Parsi Corner, lat: 18.93400, lon: 72.83500, minigame: oko}
+  - {id: cross_maidan_draughts, kind: park, name: Benches of Cross Maidan, lat: 18.93450, lon: 72.82850, minigame: dama}
+  - {id: kalbadevi_dice, kind: cafe, name: Kalbadevi Chai House, lat: 18.94800, lon: 72.82900, minigame: desetitisic}
+  - {id: colaba_darts, kind: bar, name: Upper Colaba Darts Pub, lat: 18.91700, lon: 72.82750, minigame: sipky}
+  - {id: chowpatty_shooting, kind: stand, name: Chowpatty Balloon Shooting, lat: 18.95350, lon: 72.81500, minigame: strelnice}
+  - {id: csmt_taxi, kind: stand, name: CSMT Taxi Rank, lat: 18.93950, lon: 72.83450, minigame: taxi}
+  - {id: kala_ghoda_piskvorky, kind: cafe, name: Café Rampart, lat: 18.92950, lon: 72.83300, minigame: piskvorky}
+  - {id: banganga_mill, kind: park, name: Steps of Banganga, lat: 18.94500, lon: 72.79450, minigame: mlyn}
+  - {id: grant_road_billiards, kind: bar, name: Grant Road Billiards Hall, lat: 18.96200, lon: 72.81600, minigame: kulecnik}
+  - {id: byculla_cards, kind: cafe, name: Byculla Irani Café, lat: 18.97600, lon: 72.83300, minigame: prsi}
+  - {id: nariman_bowling, kind: cafe, name: Nariman Bowling Lanes, lat: 18.92550, lon: 72.82250, minigame: bowling}
+  - {id: sassoon_drift, kind: pier, name: Sassoon Dock Gate, lat: 18.91530, lon: 72.82580, minigame: drift}
+  - {id: marine_drive_start, kind: plaza, name: Marine Drive, lat: 18.94000, lon: 72.82400, minigame: sprint}
+  # Player garage (specs/cars.md)
+  - {id: ballard_garage, kind: garage, name: Ballard Estate Garage, lat: 18.93650, lon: 72.83950}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_fort, kind: booth, name: Phone booth Fort, lat: 18.93200, lon: 72.83400}
+  - {id: booth_malabar_hill, kind: booth, name: Phone booth Malabar Hill, lat: 18.95300, lon: 72.80500}
+  # Metro Line 3 and suburban railway stations (specs/travel.md, X9): no official logos, station name only
+  - {id: subway_cuffe_parade, kind: subway, name: Cuffe Parade, lat: 18.91500, lon: 72.81950}
+  - {id: subway_churchgate, kind: subway, name: Churchgate, lat: 18.93530, lon: 72.82730}
+  - {id: subway_hutatma_chowk, kind: subway, name: Hutatma Chowk, lat: 18.93200, lon: 72.83150}
+  - {id: subway_csmt, kind: subway, name: CSMT, lat: 18.94100, lon: 72.83350}
+  - {id: subway_kalbadevi, kind: subway, name: Kalbadevi, lat: 18.94750, lon: 72.82850}
+  - {id: subway_marine_lines, kind: subway, name: Marine Lines, lat: 18.94550, lon: 72.82350}
+  - {id: subway_charni_road, kind: subway, name: Charni Road, lat: 18.95200, lon: 72.81850}
+  - {id: subway_girgaon, kind: subway, name: Girgaon, lat: 18.95550, lon: 72.82000}
+  - {id: subway_grant_road, kind: subway, name: Grant Road, lat: 18.96300, lon: 72.81600}
+  - {id: subway_mumbai_central, kind: subway, name: Mumbai Central, lat: 18.96970, lon: 72.81950}
+  - {id: subway_mahalaxmi, kind: subway, name: Mahalaxmi, lat: 18.98400, lon: 72.82450}
+  - {id: subway_byculla, kind: subway, name: Byculla, lat: 18.97670, lon: 72.83270}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_gateway_harbour, kind: photo, name: The Gateway from Apollo Bunder, lat: 18.92300, lon: 72.83300, look: {lat: 18.92197, lon: 72.83465}, subject_m: 30}
+  - {id: photo_queens_necklace, kind: photo, name: The curve of Marine Drive from Malabar Hill, lat: 18.95800, lon: 72.80600, look: {lat: 18.95200, lon: 72.81500}, subject_m: 150}
+  - {id: photo_csmt_facade, kind: photo, name: The Gothic front of the terminus, lat: 18.93950, lon: 72.83400, look: {lat: 18.93996, lon: 72.83653}, subject_m: 60}
+  - {id: photo_rajabai_oval, kind: photo, name: The clock tower across the Oval, lat: 18.92950, lon: 72.82700, look: {lat: 18.92925, lon: 72.83093}, subject_m: 90}
+  - {id: photo_banganga_steps, kind: photo, name: Stone steps around the tank, lat: 18.94650, lon: 72.79500, look: {lat: 18.94560, lon: 72.79400}, subject_m: 40}
+  - {id: photo_haji_ali_causeway, kind: photo, name: The causeway to the shrine at low tide, lat: 18.98000, lon: 72.81000, look: {lat: 18.98270, lon: 72.80900}, subject_m: 40}
+  - {id: photo_flora_fountain, kind: photo, name: Flora at the five-way crossing, lat: 18.93300, lon: 72.83200, look: {lat: 18.93262, lon: 72.83174}, subject_m: 20}
+  - {id: photo_chowpatty_sunset, kind: photo, name: Sunset over the Arabian Sea from the beach, lat: 18.95400, lon: 72.81500, look: {lat: 18.95000, lon: 72.81000}, subject_m: 80}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_vada_pav_churchgate, kind: food, name: Churchgate Vada Pav Stall, lat: 18.93450, lon: 72.82650}
+  - {id: food_bhel_chowpatty, kind: food, name: Chowpatty Bhel Corner, lat: 18.95450, lon: 72.81450}
+  - {id: food_irani_bakery_fort, kind: food, name: Fort Irani Bakery, lat: 18.93500, lon: 72.83550}
+  - {id: food_kulfi_marine_lines, kind: food, name: Marine Lines Kulfi House, lat: 18.94600, lon: 72.82500}
+  - {id: souvenir_causeway_crafts, kind: souvenir, name: Causeway Handicrafts, lat: 18.91950, lon: 72.83150}
+  - {id: souvenir_antique_lane, kind: souvenir, name: Antique Lane Kalbadevi, lat: 18.96100, lon: 72.82750}
+  - {id: souvenir_kala_ghoda_prints, kind: souvenir, name: Kala Ghoda Print Shop, lat: 18.92850, lon: 72.83200}
+  - {id: bar_colaba_jazz, kind: bar, name: Colaba Jazz Room, lat: 18.92050, lon: 72.83050}
