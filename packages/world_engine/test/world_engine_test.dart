@@ -161,6 +161,15 @@ void main() {
     expect(vh * (1 - t.carAnchor.y), lessThan(t.chunkM * t.streaming.behind));
   });
 
+  test('Miami citypack drives in miles and mph, right-hand (M23)', () async {
+    const root = '../../build/packs/miami/';
+    if (!File('${root}manifest.pb').existsSync()) return; // pack not pulled
+    final city = await City.load(FilePackSource(root));
+    expect(city.id, 'miami');
+    expect(city.imperial, isTrue);
+    expect(city.manifest.driveSide, 'right');
+  });
+
   test('NYC citypack loads, every chunk decodes, start is on a kept road', () async {
     const root = '../../build/packs/nyc/';
     if (!File('${root}manifest.pb').existsSync()) return; // pack not built
