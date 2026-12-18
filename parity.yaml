@@ -1476,8 +1476,8 @@
   spec: specs/minigames/loteria.md@1
   vectors: vectors/loteria.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-211
   name: "Mexico City v klientech (placený balíček ke stažení, paleta stylu R, přepínání měst)"

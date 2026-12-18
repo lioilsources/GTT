@@ -35,6 +35,7 @@ spots:
   - {id: subway_st_james, kind: subway, name: St James, lat: -33.87080, lon: 151.21120}
   - {id: subway_museum, kind: subway, name: Museum, lat: -33.87630, lon: 151.20980}
   - {id: subway_town_hall, kind: subway, name: Town Hall, lat: -33.87370, lon: 151.20700}
+  - {id: subway_gadigal, kind: subway, name: Gadigal, lat: -33.87306, lon: 151.20865}   # Sydney Metro under Pitt Street (Overture place); official name (Ol1n, 2026-12-18)
   - {id: subway_central, kind: subway, name: Central, lat: -33.88320, lon: 151.20610}
   - {id: subway_barangaroo, kind: subway, name: Barangaroo, lat: -33.86140, lon: 151.20450}
   - {id: subway_kings_cross, kind: subway, name: Kings Cross, lat: -33.87480, lon: 151.22290}
