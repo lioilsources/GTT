@@ -1561,3 +1561,12 @@
   lead: web
   flutter: todo
   web: todo
+
+- id: F-218
+  name: "Carrom (Mumbai local, engine flick, jeden na jednoho, 9 bílých a 9 černých kamenů, královna se zakrývá, úderník z vlastní čáry, body desky)"
+  level: P0
+  spec: specs/minigames/carrom.md@1
+  vectors: vectors/carrom.json
+  lead: web
+  flutter: todo
+  web: todo
