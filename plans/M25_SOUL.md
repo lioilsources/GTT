@@ -85,14 +85,21 @@ balíček (`docs/city-purchases.md`).
 | Bod | PR | Stav |
 |---|---|---|
 | 1 balíček | #762, shared/seoul-ghsl | balíček 864477fb20bc s výškami GHSL (3,1 MB archiv, 25 km²), validate projde; čeká na Ol1na (rozsah X1, volby) |
-| 2 klienti | – | čeká |
-| 3 styl U | – | čeká |
+| 2 klienti | shared/seoul-clients, flutter/seoul-clients, web/seoul-clients | wip (placený balíček ke stažení city-seoul-8819a45949f1) |
+| 3 styl U | shared/seoul-clients | paleta V1 (`color.city.seoul`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
 | 6 minihry | #733, #741, #742 | yut nori hotová v obou klientech (F-217); spot `bukchon_yutnori` v balíčku Soulu |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
+
+## Známé (otevřené po bodech 1–2)
+
+- **Most #5397** (bez jména): skriptovaný řidič má v jednom směru mezeru pod autem 4,2 m (nad
+  průjezdnou výškou, bez pádu; `web/test/bridges.test.ts`, `KNOWN`); oprava balíčku otevřená.
+- **Balíček ke stažení:** každá přestavba balíčku chce `metro bundles publish seoul`, jinak vydání
+  neprojde `metro bundles check`.
 
 ## Rozhodnutí Ol1n 2026-12-18 („1 ano 2 ano 3 b 4 ano 5 c 6 ano 7 ano 8 ano 9 ano 10 ano 11 ano“)
 
