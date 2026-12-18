@@ -164,8 +164,8 @@ skutečného sklonu; strop dává `max_grade.alley` 0,33 / převýšení 2,0).
 - **Čtvrti**: Overture `divisions` pokrývá Midtown jen komunitními obvody a pár mikročtvrtěmi →
   ruční `districts.yaml` na manhattanské mřížce (obdélníky ulice × avenue, první shoda vyhrává).
 - **Výšky**: Overture má výšku u ~98 % budov Midtownu, NYC Building Footprints proto nejsou zapojené
-  (`height_sources: [overture]`). GHSL doplňuje výšky obrysům bez výšky (viz „Výšky z GHSL“, Bombaj
-  a Soul); generování hmot z GHSL tam, kde obrysy chybí, není hotové.
+  (`height_sources: [overture]`). GHSL doplňuje výšky obrysům bez výšky (viz „Výšky z GHSL“, Bombaj,
+  Soul, Mexico City, Bangkok a Káhira); generování hmot z GHSL tam, kde obrysy chybí, není hotové.
 - **DuckDB vs go-duckdb**: zvolena CLI binárka (bez CGO). DuckDB 2.0 vyžaduje `SET geometry_always_xy = true`.
 
 ## Midtown v číslech (M0)
@@ -866,13 +866,18 @@ Centro Histórico se Zócalem, Madero a Garibaldi, Alameda Central a Bellas Arte
 Tabacalera s Monumento a la Revolución, Paseo de la Reforma po Chapultepec, Cuauhtémoc, Roma,
 Condesa a východní část lesa Chapultepec s hradem a Museo Nacional de Antropología
 (`plans/M22_MEXICO_CITY.md` X1, asi 28 km²): 7 702 uzlů, 10 275 hran (4 621 ponechaných),
-11 342 hmot budov, 480 chunků, 50 spotů (s lotería od M22 bodu 6), žádné tramvaje ani trajekty, 15 089 stromů (OSM 2 208,
-zbytek Poissonův výsev), balíček 2,4 MB (log `pack` 2,2 MB, LOD 263 kB), daleko pod cílem 12 MB
+11 828 hmot budov, 480 chunků, 50 spotů (s lotería od M22 bodu 6), žádné tramvaje ani trajekty, 15 089 stromů (OSM 2 208,
+zbytek Poissonův výsev), balíček 2,5 MB (rozbalený 3,2 MB, log `pack` 2,2 MB, LOD 269 kB), daleko pod cílem 12 MB
 (X11). Fetch ~7,5 min, build bez fetch ~20 s.
 
 - **Jména:** `name_langs: [es]` (X6); ulice v Overture nesou úplné tvary („Avenida Paseo de la
   Reforma“), start proto míří na toto jméno.
-- **Výšky budov:** Overture, `default_height_m` 12 (X4); všech 13 hero budov spárovaných s hmotou.
+- **Výšky budov (X4):** Overture má výšku jen u 3,7 % budov. Od 2026-12-18 `height_sources:
+  [overture, ghsl]`: všech 36 043 obrysů v oblasti (po ořezu koridory, z toho 29 částí) bez výšky
+  i pater dostalo výšku z GHSL (68 oříznuto na 3 m), `default_height_m` 12 nedostal žádný. Výšky
+  GHSL: medián 13,9 m, 10 % pod 10,4 m, 90 % pod 21,8 m, maximum 57,2 m, průměr 15,2 m. Hmot
+  11 828 (dřív 11 342), balíček pack-mexicocity-6f794febed30 2,5 MB, dlaždice GHSL R7_C9 v cache,
+  stažení ~4 min, validate projde beze změny mezí terénu. Všech 13 hero budov spárovaných s hmotou.
   Body Palacio de Iturbide, Mercado de San Juan, Museo Franz Mayer, Plaza Río de Janeiro
   a Monumento a Cuauhtémoc posunuté na pojmenované budovy, plochy a křižovatku Reformy
   s Insurgentes z Overture (z paměti padaly 150–270 m vedle). Antropologické muzeum nemá
@@ -896,9 +901,9 @@ a Corniche, ostrov Roda s Nilometrem, koptská Stará Káhira, islámská Káhir
 el-Khalili, Al-Muizz, Bab Zuweila, Bab al-Futuh), park Al-Azhar, citadela, mešity sultána Hasana
 a Ibn Túlúna a výlet do Gízy: koridor podél Pyramids Road (Al Ahram Street) na plošinu
 s pyramidami a Sfingou (`plans/M26_KAHIRA.md` X1, asi 48 km²): 22 607 uzlů, 28 527 hran (5 905
-ponechaných), 39 857 hmot budov, 886 chunků, 54 spotů, žádné tramvaje, 9 274 stromů (OSM 1 817,
-zbytek Poissonův výsev), 1 trasa přívozu přes Nil u Rody, 3 ruční modely pyramid, balíček 6,2 MB
-(rozbalený 7,8 MB, chunky 6,0 MB, LOD 824 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s;
+ponechaných), 39 987 hmot budov, 886 chunků, 55 spotů (s tawlou od M26 bodu 6), žádné tramvaje, 9 274 stromů (OSM 1 817,
+zbytek Poissonův výsev), 1 trasa přívozu přes Nil u Rody, 3 ruční modely pyramid, balíček 6,3 MB
+(rozbalený 7,9 MB, chunky 6,1 MB, LOD 701 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s;
 fetch ~4 min.
 
 - **Gíza (X1, Ol1n 18. 12.):** `area.geojson` čte jen vnější prstenec prvního polygonu, takže
@@ -928,7 +933,13 @@ fetch ~4 min.
   Bab Zuweila a Suliman Pasha Al Khadem Street v Bulaqu (sloupky souběžné obslužné uličky 6 m
   vedle by ji jinak křížily). Bez prvních dvou byly spoty v islámské Káhiře 400–470 m od
   ponechané silnice.
-- **Výšky budov:** Overture (výšku má jen pár budov), `default_height_m` 18; 22 budov památek
+- **Výšky budov (X4):** Overture má výšku nebo patra jen u 1,0 % budov. Od 2026-12-18
+  `height_sources: [overture, ghsl]`: všech 49 880 obrysů v oblasti (po ořezu koridory, z toho
+  121 částí) bez výšky i pater dostalo výšku z GHSL (254 oříznuto na 3 m), `default_height_m` 18
+  nedostal žádný. Výšky GHSL: medián 16,0 m, 10 % pod 9,4 m, 90 % pod 26,3 m, maximum 54,8 m,
+  průměr 17,2 m. Hmot 39 987 (dřív 39 857), balíček pack-cairo-283d4823c82f 6,3 MB, dlaždice
+  GHSL R6_C22 v cache, stažení ~3 min, validate projde beze změny mezí terénu; tři ruční modely
+  pyramid se nemění. 22 budov památek
   spárovaných s hmotou, body posunuté na pojmenované budovy Overture. Nilometr (šachta pod malou
   kupolí) budovu v Overture nemá a Bab al-Futuh ořízne koridor ulice Al-Muizz, která branou
   prochází: obě `kind: plaza` (jako Obelisco).
@@ -955,7 +966,7 @@ Flamingo Park), MacArthur Causeway s Watson Island, Venetian Causeway a záliv m
 Downtown s Bayfront Parkem a Museum Parkem, Brickell a Brickell Key, Little Havana po Calle Ocho
 a Domino Park, Overtown, Edgewater, Wynwood a Design District (`plans/M23_MIAMI.md` X1, asi
 38 km² včetně zálivu): 14 291 uzlů, 16 994 hran (4 757 ponechaných), 15 850 hmot budov,
-656 chunků, 49 spotů, žádné tramvaje, 5 047 stromů (OSM 2 283, zbytek Poissonův výsev),
+656 chunků, 50 spotů (s dominem od M23 bodu 6), žádné tramvaje, 5 047 stromů (OSM 2 283, zbytek Poissonův výsev),
 5 tras vodních taxi z Overture jako kulisa (přístaviště nejsou, X9), balíček 3,9 MB (archiv 2,3 MB,
 chunky 2,9 MB, LOD 317 kB), daleko pod cílem 12 MB (X11). Fetch ~7 min, build bez fetch ~20 s.
 
@@ -1025,9 +1036,9 @@ Jižní Rattanakosin s Wat Pho, Tha Tien a Pak Khlong Talat, Phra Nakhon po Bang
 Phra Sumen, Wat Saket se Zlatou horou, Wat Suthat a Obří houpačka, protější břeh Thonburi s Wat Arun
 a Wat Kalayanamit, Yaowarat a Sampeng, Talat Noi, Hua Lamphong, Pathum Wan se Siamem, park
 Lumphini, Silom, Sathorn a Bang Rak po most Taksin (`plans/M27_BANGKOK.md` X1, asi 33 km²):
-14 629 uzlů, 16 942 hran (4 956 ponechaných), 39 734 hmot budov, 559 chunků, 55 spotů, žádné
+14 629 uzlů, 16 942 hran (4 956 ponechaných), 39 943 hmot budov, 559 chunků, 56 spotů (s mak rukem od M27 bodu 6), žádné
 tramvaje, 11 175 stromů (OSM 4 890, Poissonův výsev 6 285), 30 tras lodí po Chao Phraya a khlongech,
-balíček 4,5 MB (log `pack` 4,0 MB, LOD 46 dlaždic 512 kB), daleko pod cílem 12 MB (X11). Jízda
+balíček 4,6 MB (rozbalený 5,5 MB, log `pack` 4,0 MB, LOD 46 dlaždic 520 kB), daleko pod cílem 12 MB (X11). Jízda
 vlevo. Build bez fetch ~1 min; fetch ~8 min (souběžně s dalšími městy).
 
 - **Jména:** `name_langs: [en, th-Latn]` (X6), thajské písmo padá. X7: `name_block` skrývá popisky
@@ -1038,7 +1049,14 @@ vlevo. Build bez fetch ~1 min; fetch ~8 min (souběžně s dalšími městy).
   jméno drží; skrýt je by chtělo rozhodnutí Ol1na.
 - **Velký palác:** v oblasti zůstává jako obyčejné budovy Overture bez jména, není památkou ani
   spotem (X7, rozhodne Ol1n).
-- **Výšky budov:** Overture, `default_height_m` 12; všech 17 hero budov spárovaných. Zlatá hora:
+- **Výšky budov (X4):** Overture má výšku nebo počet pater u 15,1 % budov, většinou jen patra
+  (výšku u 845 obrysů, patra bez výšky u 8 630; patra × 3,2 m mají dál přednost). Od 2026-12-18
+  `height_sources: [overture, ghsl]`: GHSL dostávají jen obrysy bez výšky i pater, všech 46 784
+  v oblasti (po ořezu koridory, z toho 62 částí) ji dostalo (5 oříznuto na 3 m), `default_height_m`
+  12 nedostal žádný. Výšky GHSL: medián 14,5 m, 10 % pod 10,7 m, 90 % pod 25,0 m, maximum 72,9 m,
+  průměr 16,4 m. Hmot 39 943 (dřív 39 734), balíček pack-bangkok-1f1ffb8370a4 4,6 MB, dlaždice
+  GHSL R8_C29 v cache, stažení ~4,5 min, validate projde beze změny mezí terénu. Všech 17 hero
+  budov spárovaných. Zlatá hora:
   vlastní budova (pahorek, 2 255 m²) má v Overture jen jednu malou část pod `min_area_m2`, takže
   zmizí i s rodičem; památka proto drží `overture_id` záznamu Wat Saket, jehož část je chedi 80 m
   (přeškálovaná na 78 m). Pahorek pod ním v balíčku chybí; oprava (rodič bez použitelných částí

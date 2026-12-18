@@ -161,6 +161,7 @@ void main() {
       expect(castShadowOn(st, 'sydney', night: false), isTrue);
       expect(castShadowOn(st, 'miami', night: false), isTrue);
       expect(castShadowOn(st, 'cairo', night: false), isTrue);
+      expect(castShadowOn(st, 'seoul', night: false), isTrue);
       expect(castShadowOn(st, 'atlantis', night: false), isFalse);
     });
   });
@@ -329,6 +330,7 @@ void main() {
       expect(crosswalksOn(st, 'sydney'), isTrue);
       expect(crosswalksOn(st, 'miami'), isTrue);
       expect(crosswalksOn(st, 'cairo'), isTrue);
+      expect(crosswalksOn(st, 'seoul'), isTrue);
       expect(crosswalksOn(st, 'atlantis'), isFalse);
     });
   });

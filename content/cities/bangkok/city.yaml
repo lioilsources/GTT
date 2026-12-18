@@ -5,13 +5,13 @@ drive_side: left
 units: metric
 area: area.geojson           # M27: southern Rattanakosin, Phra Nakhon to Banglamphu, Thonburi bank, Yaowarat, Talat Noi, Pathum Wan, Lumphini, Silom, Sathorn and Bang Rak (plans/M27_BANGKOK.md X1)
 overture_release: "2026-11-18.0"
-height_sources: [overture]
+height_sources: [overture, ghsl]   # X4: Overture height or floors, else GHS-BUILT-H (docs/citypack.md), else default_height_m
 road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
 road_keep_names: []
 name_langs: [en, th-Latn]    # X6: English or romanised Thai; Thai script falls (clients have no Thai font)
 style: style.yaml            # style W (gold and khlong), specs/style.md
 start: {lat: 13.74320, lon: 100.50900, heading_deg: 285, street: Charoen Krung Road}   # X2: Charoen Krung by Yaowarat, west towards the river and Wat Pho
-default_height_m: 12         # X4: low shophouses; the towers of Silom and Sathorn come from Overture
+default_height_m: 12         # X4: where neither Overture nor GHSL has a height (low shophouses)
 max_chunk_kb: 512
 districts: districts.yaml
 # Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes

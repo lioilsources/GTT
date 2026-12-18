@@ -71,7 +71,7 @@ placený balíček (`docs/city-purchases.md`).
 | X1 | Rozsah mapy | Centro Histórico (Zócalo, katedrála, Templo Mayor, Madero, Garibaldi), Alameda Central a Bellas Artes, Juárez a Zona Rosa, Tabacalera s Monumento a la Revolución, Paseo de la Reforma po Chapultepec, Cuauhtémoc, Roma a Condesa, východní část lesa Chapultepec s hradem a Museo Nacional de Antropología; asi 35 km². Coyoacán, Xochimilco, Tlatelolco a bazilika Guadalupe až v rozšíření |
 | X2 | Start | Paseo de la Reforma u Andělu nezávislosti směr severovýchod k Alamedě |
 | X3 | Styl | R – tezontle a papel picado (jiný než A–Q) |
-| X4 | Výšky budov | Overture, default 12 m (nízké koloniální bloky, věže podél Reformy z Overture); terén AWS Terrain Tiles (povrchový model, krok `clean`) |
+| X4 | Výšky budov | Overture, pak GHSL (`height_sources: [overture, ghsl]`, od 2026-12-18), default 12 m jen kde chybí obojí; terén AWS Terrain Tiles (povrchový model, krok `clean`) |
 | X5 | Jména podniků | fiktivní (R10); kostely, muzea, pomníky, trhy a parky skutečným jménem; Casa de los Azulejos jen jako dům, bez restaurace v něm; bez hotelů, obchodních domů a bank |
 | X6 | Jména ulic | španělsky z Overture (`name_langs: [es]`); titulky pohlednic španělsky, v češtině „Mexico City“ |
 | X7 | Citlivá místa | bez Palacio Nacional, Senátu, Los Pinos a vojenského Campo Marte; Zócalo jen jako náměstí bez obří vlajky; Anděl nezávislosti a Monumento a la Revolución jen jako architektura; katedrála a kostely jen zvenku; Tlatelolco (1968) mimo oblast |
@@ -85,7 +85,7 @@ placený balíček (`docs/city-purchases.md`).
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | shared/mexicocity-pack | čeká na Ol1na (pack-mexicocity-4db1cab11aca, 2,4 MB, validate projde; oblast 28 km², převýšení terénu 1,0) |
+| 1 balíček | shared/mexicocity-pack, shared/mexicocity-ghsl | čeká na Ol1na (pack-mexicocity-6f794febed30 s výškami GHSL, 2,5 MB, validate projde; oblast 28 km², převýšení terénu 1,0) |
 | 2 klienti | #731 #734 #735 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-mexicocity-b2b533993833, paleta R, F-211) |
 | 3 styl R | shared/mexicocity-clients | paleta V1 (`color.city.mexicocity`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |

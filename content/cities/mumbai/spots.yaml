@@ -1,5 +1,5 @@
 # Curated Mumbai spots (same rules as nyc/spots.yaml). City-only catalog games of other cities
-# are not used; kviz has no Mumbai bank yet. Mumbai's own games come with their PRs (X8, Ol1n picks).
+# are not used; kviz has no Mumbai bank yet. Mumbai's own game is carrom (X8, Ol1n 2026-12-18).
 # Commercial places keep a fictional name (R10); the point is a real location of that kind.
 spots:
   - {id: oval_maidan_park, kind: park, name: Oval Maidan, lat: 18.92960, lon: 72.82680}
@@ -21,6 +21,8 @@ spots:
   - {id: nariman_bowling, kind: cafe, name: Nariman Bowling Lanes, lat: 18.92550, lon: 72.82250, minigame: bowling}
   - {id: sassoon_drift, kind: pier, name: Sassoon Dock Gate, lat: 18.91530, lon: 72.82580, minigame: drift}
   - {id: marine_drive_start, kind: plaza, name: Marine Drive, lat: 18.94000, lon: 72.82400, minigame: sprint}
+  # Mumbai local game (plans/M21_BOMBAJ.md bod 6, X8): a neighbourhood carrom club in Girgaum, fictional name
+  - {id: khetwadi_carrom, kind: cafe, name: Khetwadi Carrom Club, lat: 18.95850, lon: 72.81950, minigame: carrom}
   # Player garage (specs/cars.md)
   - {id: ballard_garage, kind: garage, name: Ballard Estate Garage, lat: 18.93650, lon: 72.83950}
   # Ringing phone booths (specs/booths.md)
