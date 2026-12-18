@@ -707,7 +707,8 @@ items:
   - {id: M25-A4, milestone: M25, name: "matice parity pro rozsah M25 zelená", size: M, status: todo}
 
   # ---------- M26 – Káhira (plans/M26_KAHIRA.md)
-  - {id: M26-S1, milestone: M26, name: "balíček Káhira: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M26-S1, milestone: M26, name: "balíček Káhira: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:36, done: 2026-12-18T00:15,
+     evidence: "PR shared/cairo-pack (obsah content/cities/cairo, texty pohlednic en/cs, docs/citypack.md); balíček pack-cairo-fb6dd06e6fc5 (5,1 MB), citypack validate cairo projde, spoty dosažitelné ze startu; na Ol1novi: rozsah X1, jména stanic metra po politicích (X7), Gíza (X1)"}
   - {id: M26-S2, milestone: M26, name: "Káhira v klientech: registrace, balíček, paleta stylu V (F-215)", size: M, status: todo}
   - {id: M26-S3, milestone: M26, name: "grafika Káhiry: style check V, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M26-S4, milestone: M26, name: "místní vozidla (Káhira)", size: M, status: todo}
@@ -736,7 +737,7 @@ items:
   - {id: M27-A4, milestone: M27, name: "matice parity pro rozsah M27 zelená", size: M, status: todo}
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 3408, passing: 3408, measured: 2026-12-10T21:51}   # metro progress --tests
+  tests: {total: 3905, passing: 3905, measured: 2026-12-18T00:04}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}

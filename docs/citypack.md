@@ -860,6 +860,42 @@ zbytek Poissonův výsev), balíček 2,4 MB (log `pack` 2,2 MB, LOD 263 kB), dal
 - **Metro:** 12 vstupů (`kind: subway`, jen jméno stanice, X9); šest bodů posunutých na budovy
   „Metro …“ z Overture. Přístaviště nejsou.
 
+## Káhira v číslech (M26)
+
+Downtown (Talaat Harb, Egyptské muzeum), Bulaq, Zamalek s Káhirskou věží a operou, Garden City
+a Corniche, ostrov Roda s Nilometrem, koptská Stará Káhira, islámská Káhira (Al-Azhar, Khan
+el-Khalili, Al-Muizz, Bab Zuweila, Bab al-Futuh), park Al-Azhar, citadela, mešity sultána Hasana
+a Ibn Túlúna (`plans/M26_KAHIRA.md` X1, asi 38 km²): 18 770 uzlů, 23 798 hran (4 784
+ponechaných), 34 525 hmot budov, 643 chunků, 54 spotů, žádné tramvaje, 8 254 stromů (OSM 1 597,
+zbytek Poissonův výsev), 1 trasa přívozu přes Nil u Rody, balíček 5,1 MB (rozbalený 6,3 MB,
+chunky 4,8 MB, LOD 664 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s; fetch ~7 min.
+
+- **Jména:** `name_langs: [en, ar-Latn]` (X6); Overture má anglická jména u 98 % pojmenovaných
+  silnic (přepis typu „Kornish Al Nil Street“, „Al Moez Ldin Allah Al Fatemi Street“),
+  `ar-Latn` v datech chybí. Jména v arabském písmu padají.
+- **Ponechané silnice:** `road_keep_names` drží ulici Al-Muizz, ulici stanařů (Al Khaiamyh) od
+  Bab Zuweila a Suliman Pasha Al Khadem Street v Bulaqu (sloupky souběžné obslužné uličky 6 m
+  vedle by ji jinak křížily). Bez prvních dvou byly spoty v islámské Káhiře 400–470 m od
+  ponechané silnice.
+- **Výšky budov:** Overture (výšku má jen pár budov), `default_height_m` 18; 18 hero budov
+  spárovaných s hmotou, body posunuté na pojmenované budovy Overture. Nilometr (šachta pod malou
+  kupolí) budovu v Overture nemá a Bab al-Futuh ořízne koridor ulice Al-Muizz, která branou
+  prochází: obě `kind: plaza` (jako Obelisco).
+- **Voda:** polygon Nilu v Overture jméno nemá, středové čáry jsou „Nile“ (en) a „Río Nilo“
+  (latinkou v `names.primary`, bez en). `name_replace` dělá z „Río Nilo“ Nile, sedm
+  `water_labels` pojmenuje obě ramena u Zamaleku, rameno u Tahríru a západní rameno u Rody
+  (víc než 1 km od čar); `water_class_by_name` je drží jako řeku. Jezera parku Al-Azhar
+  (Ain Al Hayat Lake) a jezero Fustat jsou jezera.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), výchozí převýšení 2,0 kvůli
+  výběžku Mokattamu: terén −1…318 m herních (skutečně asi 13…165 m, nejvýš lom za citadelou).
+  Nejstrmější Al Gabakhanat Street 14,5 % na 41 m pod citadelou; v rovném Dokki zůstává šum
+  povrchového modelu (Al Sad Al Aali Street 13,2 %). Validate projde bez `validate_terrain`
+  (terén nad silnicí 1 374 vzorků z 502 738, nejhůř 5,3 m Al Nasr Road); 173 vzorků mostů pod
+  plnou podjezdnou výškou (jen varování).
+- **Metro:** 12 vstupů (`kind: subway`, jen jméno stanice). Stanice nesou jména politiků
+  (Sadat, Nasser, Mohamed Naguib, Orabi, Saad Zaghloul); zůstávají jako běžná místní jména,
+  rozhodne Ol1n (X7). Stanice El-Geish (armáda) a Maspero (budova vysílání, X7) vynechány.
+- **Říční autobus:** přístaviště Maspero, Manial a Stará Káhira (`kind: ferry`, X9).
 ## Miami v číslech (M23)
 
 South Beach od South Pointe po 23rd Street (Ocean Drive, Collins, Washington Avenue, Lincoln Road,

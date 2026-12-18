@@ -1,0 +1,31 @@
+# Hand-curated Cairo landmarks (same rules as nyc/landmarks.yaml). Coordinates approximate; Ol1n checks (M26).
+# R10 / X5: mosques, churches, the synagogue, gates, museums, markets, parks and squares by their
+# usual English name; no hotels, banks or shops. X7: architecture and culture only; no parliament,
+# ministries, Abdeen Palace, Maspero building, embassies, police or military sites; the Citadel
+# only with the Muhammad Ali Mosque; places of worship from the outside. Giza lies outside (X1).
+landmarks:
+  - {id: egyptian_museum, name: Egyptian Museum, lat: 30.04780, lon: 31.23361, height_m: 20, hero: true}
+  - {id: cairo_tower, name: Cairo Tower, lat: 30.04603, lon: 31.22431, height_m: 187, hero: true}
+  - {id: cairo_opera_house, name: Cairo Opera House, lat: 30.04253, lon: 31.22401, height_m: 30, hero: true}
+  - {id: qasr_al_nil_bridge, name: Qasr al-Nil Bridge, lat: 30.04360, lon: 31.22950, kind: plaza, hero: true}
+  - {id: talaat_harb_square, name: Talaat Harb Square, lat: 30.04860, lon: 31.23960, kind: plaza, hero: true}
+  - {id: khan_el_khalili, name: Khan el-Khalili, lat: 30.04770, lon: 31.26230, kind: plaza, hero: true}
+  - {id: al_azhar_mosque, name: Al-Azhar Mosque, lat: 30.04572, lon: 31.26268, height_m: 30, hero: true}
+  - {id: al_muizz_street, name: Al-Muizz Street, lat: 30.05090, lon: 31.26140, kind: plaza, hero: true}
+  - {id: wikala_al_ghouri, name: Wikala al-Ghouri, lat: 30.04567, lon: 31.26086, height_m: 15, hero: true}
+  - {id: bab_zuweila, name: Bab Zuweila, lat: 30.04280, lon: 31.25778, height_m: 30, hero: true}
+  - {id: bab_al_futuh, name: Bab al-Futuh, lat: 30.05547, lon: 31.26336, kind: plaza, hero: true}   # Al-Muizz Street runs through the gate: its road corridor clips the gatehouse (like the Obelisco)
+  - {id: al_hakim_mosque, name: Mosque of al-Hakim, lat: 30.05444, lon: 31.26379, height_m: 20, hero: true}
+  - {id: islamic_art_museum, name: Museum of Islamic Art, lat: 30.04465, lon: 31.25265, height_m: 20, hero: true}
+  - {id: al_azhar_park, name: Al-Azhar Park, lat: 30.04060, lon: 31.26500, kind: plaza, hero: true}
+  - {id: sultan_hasan_mosque, name: Mosque of Sultan Hasan, lat: 30.03227, lon: 31.25631, height_m: 36, hero: true}
+  - {id: al_rifai_mosque, name: Al-Rifa'i Mosque, lat: 30.03284, lon: 31.25710, height_m: 40, hero: true}
+  - {id: muhammad_ali_mosque, name: Mosque of Muhammad Ali, lat: 30.02898, lon: 31.25973, height_m: 52, hero: true}
+  - {id: ibn_tulun_mosque, name: Mosque of Ibn Tulun, lat: 30.02861, lon: 31.24967, height_m: 20, hero: true}
+  - {id: gayer_anderson_museum, name: Gayer-Anderson Museum, lat: 30.02790, lon: 31.25060, height_m: 15, hero: true}
+  - {id: manial_palace, name: Manial Palace, lat: 30.02651, lon: 31.22949, height_m: 15, hero: true}
+  - {id: nilometer, name: Nilometer, lat: 30.00690, lon: 31.22530, kind: plaza, hero: true}   # no Overture building (a stairwell shaft under a small dome)
+  - {id: hanging_church, name: Hanging Church, lat: 30.00530, lon: 31.23020, height_m: 15, hero: true}
+  - {id: coptic_museum, name: Coptic Museum, lat: 30.00610, lon: 31.23030, height_m: 12, hero: true}
+  - {id: ben_ezra_synagogue, name: Ben Ezra Synagogue, lat: 30.00590, lon: 31.23120, height_m: 12, hero: true}
+  - {id: amr_ibn_al_as_mosque, name: Mosque of Amr ibn al-As, lat: 30.01009, lon: 31.23310, height_m: 15, hero: true}
