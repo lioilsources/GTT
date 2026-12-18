@@ -1559,8 +1559,8 @@
   spec: specs/minigames/tawla.md@1
   vectors: vectors/tawla.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-218
   name: "Carrom (Mumbai local, engine flick, jeden na jednoho, 9 bílých a 9 černých kamenů, královna se zakrývá, úderník z vlastní čáry, body desky)"

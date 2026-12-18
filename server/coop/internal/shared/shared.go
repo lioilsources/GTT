@@ -2083,6 +2083,7 @@ var Cities = []City{
 			{ID: "zamalek_bowling", Kind: "cafe", Minigame: 23, XDm: -19734, YDm: 20015},
 			{ID: "ataba_drift", Kind: "plaza", Minigame: 29, XDm: 4332, YDm: 18681},
 			{ID: "corniche_sprint", Kind: "plaza", Minigame: 30, XDm: -11552, YDm: 2224},
+			{ID: "hussein_tawla", Kind: "cafe", Minigame: 59, XDm: 20504, YDm: 13677},
 			{ID: "bab_al_louq_garage", Kind: "garage", Minigame: -1, XDm: -2888, YDm: 7784},
 			{ID: "booth_zamalek", Kind: "booth", Minigame: -1, XDm: -21178, YDm: 31135},
 			{ID: "booth_old_cairo", Kind: "booth", Minigame: -1, XDm: -9626, YDm: -31135},

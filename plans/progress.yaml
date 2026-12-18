@@ -723,7 +723,8 @@ items:
   - {id: M26-S2, milestone: M26, name: "Káhira v klientech: registrace, balíček, paleta stylu V (F-215)", size: M, status: wip, started: 2026-12-18T05:10}
   - {id: M26-S3, milestone: M26, name: "grafika Káhiry: style check V, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M26-S4, milestone: M26, name: "místní vozidla (Káhira)", size: M, status: todo}
-  - {id: M26-S5, milestone: M26, name: "místní minihra Káhiry: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M26-S5, milestone: M26, name: "místní minihra Káhiry: tawla (X8)", size: L, status: "čeká na Ol1na", started: 2026-12-18T07:55, done: 2026-12-18T09:45,
+     evidence: "Tawla (F-222): specs/minigames/tawla.md v1, egyptská varianta 31 (wahed w talateen; 'ada = takhte nard, mahbusa zamítnuta ve specu), všech 15 kamenů z jednoho klínu, bez vyhazování, klín drží jediný kámen, pravidlo prvního kamene, zákaz zdi šesti, jedna partie, skóre = soupeřovy kameny na desce, bez sázek; vectors/tawla.json (8 případů); pravidla a AI shodné v obou klientech podle vektorů, deska sdílená s nard (drawNardBoard, NardBoardPainter), celá hra přes obrazovku F v pěti velikostech a W na výšku i na šířku; AI 2:1 61 %, 3:2 61 %, 4:3 61 %, 5:4 65 %; Ol1n vybral tawlu 2026-12-18; PR #769 (spec, tuning, texty, katalog, vektory), #775 (W), #776 (F); spot hussein_tawla (ahwa u Al-Hussein) v balíčku Káhiry 979b50ead102 (s Gízou a výškami GHSL), city-cairo-8cd79c7f1d77; na Ol1novi: zahrát si na telefonu a posoudit obtížnost a délku"}
   - {id: M26-S6, milestone: M26, name: "skity a pas (Káhira)", size: M, status: todo}
   - {id: M26-S7, milestone: M26, name: "rádio (Káhira)", size: S, status: todo}
   - {id: M26-S8, milestone: M26, name: "Spolu: místnost (Káhira), nasazení serveru", size: S, status: todo}
