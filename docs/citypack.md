@@ -1066,7 +1066,7 @@ The Rocks a Circular Quay, Bennelong Point s Operou, Royal Botanic Garden a Doma
 Chair, CBD, Hyde Park, Darling Harbour, Barangaroo, Pyrmont, Ultimo s Glebe Island a Anzac Bridge,
 Haymarket, Surry Hills, Woolloomooloo a Potts Point, přes Harbour Bridge Milsons Point, Kirribilli
 a North Sydney, mezi nimi Port Jackson (`plans/M24_SYDNEY.md` X1, asi 27 km² včetně přístavu):
-10 042 uzlů, 11 753 hran (4 096 ponechaných), 13 794 hmot budov, 472 chunků, 57 spotů, žádné
+10 042 uzlů, 11 753 hran (4 096 ponechaných), 13 794 hmot budov, 472 chunků, 58 spotů (s kriketem od M24 bodu 6), žádné
 tramvaje, 15 058 stromů (OSM 6 750, zbytek Poissonův výsev), 36 tras trajektů po přístavu, balíček
 2,7 MB (log `publish`; rozbalený 3,7 MB, chunky 2,9 MB, LOD 396 kB), daleko pod cílem 12 MB (X11).
 Fetch ~7 min, build bez fetch ~8 min (z toho krok `elevation` 7 min). Jízda vlevo.
