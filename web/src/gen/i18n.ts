@@ -2239,6 +2239,21 @@ export type MessageKey =
   | "lm_design_district_text"
   | "lm_arsht_center_title"
   | "lm_arsht_center_text"
+  | "mg_carrom"
+  | "carromRules1"
+  | "carromRules2"
+  | "carromRules3"
+  | "carromScore"
+  | "carromQueenBoard"
+  | "carromQueenPending"
+  | "carromQueenPlayer"
+  | "carromQueenAi"
+  | "carromCovered"
+  | "carromQueenBack"
+  | "carromFoulPlayer"
+  | "carromFoulAi"
+  | "carromPlace"
+  | "carromPower"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -4478,6 +4493,21 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_design_district_text: "Čtvrť bývalých nábytkových salonů proměněná v místo designu, umění pod širým nebem a odvážné architektury. Na jednom z náměstí stojí geodetická kupole Buckminstera Fullera.",
     lm_arsht_center_title: "Adrienne Arsht Center",
     lm_arsht_center_text: "Centrum múzických umění otevřené v roce 2006 podle návrhu architekta Césara Pelliho, s operou a koncertní síní po obou stranách bulváru. Na jeho náměstí zůstala zachovaná stará art deco věž.",
+    mg_carrom: "Carrom",
+    carromRules1: "Posuň úderník po své čáře dole, pak tahem po desce natoč míření, nebo klepni, kam chceš střílet. Potáhni pruh síly doprava a pusť.",
+    carromRules2: "Potápěj své bílé kameny do rohových kapes. Když potopíš svůj, hraješ znovu. Červenou královnu musíš zakrýt: potop s ní nebo hned po ní svůj kámen, jinak se vrátí na střed.",
+    carromRules3: "Potopený úderník je faul: kameny z toho úderu a jeden tvůj se vrátí. Vyhraje, kdo první potopí všechny své kameny; soupeřovy kameny na desce a zakrytá královna (+3) jsou tvoje body.",
+    carromScore: "{player}/9 : {ai}/9",
+    carromQueenBoard: "Královna na desce",
+    carromQueenPending: "Teď zakryj královnu!",
+    carromQueenPlayer: "Královna: tvoje",
+    carromQueenAi: "Královna: soupeřova",
+    carromCovered: "Královna zakrytá!",
+    carromQueenBack: "Královna se vrací",
+    carromFoulPlayer: "Faul: kameny zpátky na desku",
+    carromFoulAi: "Soupeřův faul: kameny zpátky na desku",
+    carromPlace: "Posuň úderník po své čáře",
+    carromPower: "Táhni doprava a pusť",
   },
   "en": {
     appTitle: "Metropole",
@@ -6715,6 +6745,21 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_design_district_text: "A neighbourhood of former furniture showrooms turned into a quarter of design, public art and bold architecture. A geodesic dome by Buckminster Fuller stands in one of its squares.",
     lm_arsht_center_title: "Adrienne Arsht Center",
     lm_arsht_center_text: "A centre for the performing arts opened in 2006, designed by the architect César Pelli, with an opera house and a concert hall on either side of the boulevard. An old art deco tower is kept on its plaza.",
+    mg_carrom: "Carrom",
+    carromRules1: "Slide the striker along your line at the bottom, then drag over the board to turn the aim or tap where you want to shoot. Pull the power bar to the right and let go.",
+    carromRules2: "Pocket your white coins in the corner pockets. Pocketing one of your own lets you shoot again. The red queen must be covered: pocket one of your coins with her or right after her, otherwise she goes back to the centre.",
+    carromRules3: "Pocketing the striker is a foul: the coins of that shot and one of yours come back. Clear all your coins first to win; the rival's coins left and a covered queen (+3) are your points.",
+    carromScore: "{player}/9 : {ai}/9",
+    carromQueenBoard: "Queen on the board",
+    carromQueenPending: "Cover the queen now!",
+    carromQueenPlayer: "Queen: yours",
+    carromQueenAi: "Queen: rival's",
+    carromCovered: "Queen covered!",
+    carromQueenBack: "The queen goes back",
+    carromFoulPlayer: "Foul: coins back on the board",
+    carromFoulAi: "Rival's foul: coins back on the board",
+    carromPlace: "Slide the striker along your line",
+    carromPower: "Pull right and let go",
   },
 };
 

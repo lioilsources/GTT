@@ -638,7 +638,7 @@ items:
   - {id: M21-S2, milestone: M21, name: "Bombaj v klientech: registrace, balíček, paleta stylu Q (F-210)", size: M, status: todo}
   - {id: M21-S3, milestone: M21, name: "grafika Bombaje: style check Q, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M21-S4, milestone: M21, name: "místní vozidla (Bombaj)", size: M, status: todo}
-  - {id: M21-S5, milestone: M21, name: "místní minihra Bombaje: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M21-S5, milestone: M21, name: "místní minihra Bombaje: carrom (X8)", size: L, status: wip, started: 2026-12-18T04:30}
   - {id: M21-S6, milestone: M21, name: "skity a pas (Bombaj)", size: M, status: todo}
   - {id: M21-S7, milestone: M21, name: "rádio (Bombaj)", size: S, status: todo}
   - {id: M21-S8, milestone: M21, name: "Spolu: místnost (Bombaj), nasazení serveru", size: S, status: todo}

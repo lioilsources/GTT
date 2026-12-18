@@ -2235,5 +2235,20 @@
   "lm_design_district_title": "Design District",
   "lm_design_district_text": "Čtvrť bývalých nábytkových salonů proměněná v místo designu, umění pod širým nebem a odvážné architektury. Na jednom z náměstí stojí geodetická kupole Buckminstera Fullera.",
   "lm_arsht_center_title": "Adrienne Arsht Center",
-  "lm_arsht_center_text": "Centrum múzických umění otevřené v roce 2006 podle návrhu architekta Césara Pelliho, s operou a koncertní síní po obou stranách bulváru. Na jeho náměstí zůstala zachovaná stará art deco věž."
+  "lm_arsht_center_text": "Centrum múzických umění otevřené v roce 2006 podle návrhu architekta Césara Pelliho, s operou a koncertní síní po obou stranách bulváru. Na jeho náměstí zůstala zachovaná stará art deco věž.",
+  "mg_carrom": "Carrom",
+  "carromRules1": "Posuň úderník po své čáře dole, pak tahem po desce natoč míření, nebo klepni, kam chceš střílet. Potáhni pruh síly doprava a pusť.",
+  "carromRules2": "Potápěj své bílé kameny do rohových kapes. Když potopíš svůj, hraješ znovu. Červenou královnu musíš zakrýt: potop s ní nebo hned po ní svůj kámen, jinak se vrátí na střed.",
+  "carromRules3": "Potopený úderník je faul: kameny z toho úderu a jeden tvůj se vrátí. Vyhraje, kdo první potopí všechny své kameny; soupeřovy kameny na desce a zakrytá královna (+3) jsou tvoje body.",
+  "carromScore": "{player}/9 : {ai}/9",
+  "carromQueenBoard": "Královna na desce",
+  "carromQueenPending": "Teď zakryj královnu!",
+  "carromQueenPlayer": "Královna: tvoje",
+  "carromQueenAi": "Královna: soupeřova",
+  "carromCovered": "Královna zakrytá!",
+  "carromQueenBack": "Královna se vrací",
+  "carromFoulPlayer": "Faul: kameny zpátky na desku",
+  "carromFoulAi": "Soupeřův faul: kameny zpátky na desku",
+  "carromPlace": "Posuň úderník po své čáře",
+  "carromPower": "Táhni doprava a pusť"
 }

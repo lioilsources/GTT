@@ -74,3 +74,5 @@ minigames:
   - {id: scopa, engine: cards, target_min: 5, cities: [rome], casino_like: false}
   - {id: nard, engine: board, target_min: 6, cities: [tehran], casino_like: false}
   - {id: congklak, engine: board, target_min: 4, cities: [jakarta], casino_like: false}
+  # M21 Mumbai local game (plans/M21_BOMBAJ.md bod 6, X8)
+  - {id: carrom, engine: flick, target_min: 6, cities: [mumbai], casino_like: false}

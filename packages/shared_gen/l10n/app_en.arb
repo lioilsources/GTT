@@ -2548,5 +2548,21 @@
   "lm_design_district_title": "Design District",
   "lm_design_district_text": "A neighbourhood of former furniture showrooms turned into a quarter of design, public art and bold architecture. A geodesic dome by Buckminster Fuller stands in one of its squares.",
   "lm_arsht_center_title": "Adrienne Arsht Center",
-  "lm_arsht_center_text": "A centre for the performing arts opened in 2006, designed by the architect César Pelli, with an opera house and a concert hall on either side of the boulevard. An old art deco tower is kept on its plaza."
+  "lm_arsht_center_text": "A centre for the performing arts opened in 2006, designed by the architect César Pelli, with an opera house and a concert hall on either side of the boulevard. An old art deco tower is kept on its plaza.",
+  "mg_carrom": "Carrom",
+  "carromRules1": "Slide the striker along your line at the bottom, then drag over the board to turn the aim or tap where you want to shoot. Pull the power bar to the right and let go.",
+  "carromRules2": "Pocket your white coins in the corner pockets. Pocketing one of your own lets you shoot again. The red queen must be covered: pocket one of your coins with her or right after her, otherwise she goes back to the centre.",
+  "carromRules3": "Pocketing the striker is a foul: the coins of that shot and one of yours come back. Clear all your coins first to win; the rival's coins left and a covered queen (+3) are your points.",
+  "carromScore": "{player}/9 : {ai}/9",
+  "@carromScore": {"placeholders":{"ai":{"type":"int"},"player":{"type":"int"}}},
+  "carromQueenBoard": "Queen on the board",
+  "carromQueenPending": "Cover the queen now!",
+  "carromQueenPlayer": "Queen: yours",
+  "carromQueenAi": "Queen: rival's",
+  "carromCovered": "Queen covered!",
+  "carromQueenBack": "The queen goes back",
+  "carromFoulPlayer": "Foul: coins back on the board",
+  "carromFoulAi": "Rival's foul: coins back on the board",
+  "carromPlace": "Slide the striker along your line",
+  "carromPower": "Pull right and let go"
 }

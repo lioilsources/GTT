@@ -91,7 +91,7 @@ placený balíček jako ostatní města mimo New York a Prahu (`docs/city-purcha
 | 3 styl Q | – | čeká |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | – | čeká (výběr na Ol1novi) |
+| 6 minihry | carrom (F-218) | rozpracováno: spec, texty, spot `khetwadi_carrom` (pack-mumbai-ba5c59d24d02); klienti W a F následují |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
