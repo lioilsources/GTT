@@ -594,7 +594,9 @@ class TuningBuildings {
         minAreaM2 = r.d('min_area_m2'),
         floorHeightM = r.d('floor_height_m'),
         landmarkSearchM = r.d('landmark_search_m'),
-        degenerateM2 = r.d('degenerate_m2');
+        degenerateM2 = r.d('degenerate_m2'),
+        ghslMinM = r.d('ghsl_min_m'),
+        ghslMaxM = r.d('ghsl_max_m');
 
   double simplifyM;
 
@@ -612,6 +614,11 @@ class TuningBuildings {
   /// clipped leftovers smaller than this are dropped before matching
   double degenerateM2;
 
+  /// GHSL heights (height_sources: [overture, ghsl]) are clamped to this range
+  double ghslMinM;
+
+  double ghslMaxM;
+
   Map<String, Object> toJson() => {
         'simplify_m': simplifyM,
         'merge_gap_m': mergeGapM,
@@ -620,6 +627,8 @@ class TuningBuildings {
         'floor_height_m': floorHeightM,
         'landmark_search_m': landmarkSearchM,
         'degenerate_m2': degenerateM2,
+        'ghsl_min_m': ghslMinM,
+        'ghsl_max_m': ghslMaxM,
       };
 }
 

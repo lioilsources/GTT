@@ -17,6 +17,8 @@ import (
 	"strings"
 
 	"gopkg.in/yaml.v3"
+
+	"citypack/internal/ghsl"
 )
 
 // Built packs are not in git (DUALSTACK 5.1): `publish` uploads them as GitHub Release assets
@@ -145,6 +147,9 @@ func Publish(e *Env, root string) error {
 		return err
 	}
 	notes := fmt.Sprintf("Citypack %s, Overture %s. © OpenStreetMap contributors (ODbL), Overture Maps Foundation.", city, entry.OvertureRelease)
+	if e.C.City.UsesGHSL() {
+		notes += " " + ghsl.Attribution + "."
+	}
 	if err := gh("release", "create", entry.Tag, file, "--title", "Citypack "+city+" "+ver, "--notes", notes, "--latest=false"); err != nil {
 		return err
 	}

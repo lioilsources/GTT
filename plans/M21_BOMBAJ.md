@@ -95,6 +95,7 @@ placený balíček jako ostatní města mimo New York a Prahu (`docs/city-purcha
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
+| X4 výšky GHSL | shared/citypack-ghsl | hotovo (pack-mumbai-88f80d9cdf80, 3,0 MB; 28 972 obrysů s výškou GHSL) |
 
 ## Známé (otevřené po bodech 1–2)
 
@@ -106,4 +107,4 @@ placený balíček jako ostatní města mimo New York a Prahu (`docs/city-purcha
 ## Rozhodnutí Ol1n 2026-12-18 („1 ano 2 ano 3 b 4 ano 5 c 6 ano 7 ano 8 ano 9 ano 10 ano 11 ano“)
 
 - X8: místní minihra **carrom** (první kandidát).
-- X4: výšky budov doplní nový krok pipeline z GHSL (Overture má výšku jen u 25 z 34 229 budov); balíček se pak přestaví.
+- X4: výšky budov doplní nový krok pipeline z GHSL (Overture má výšku jen u 25 z 34 229 budov); balíček se pak přestaví. Hotovo: `height_sources: [overture, ghsl]`, pack-mumbai-88f80d9cdf80 (docs/citypack.md „Výšky z GHSL“).
