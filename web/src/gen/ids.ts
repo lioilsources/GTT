@@ -38,7 +38,7 @@ export const engineIdValues = ['cards', 'board', 'dice', 'tiles', 'flick', 'rhyt
 export type EngineId = (typeof engineIdValues)[number];
 
 /** Minigames in content/minigames/catalog.yaml. */
-export const minigameIdValues = ['sirky', 'oko', 'dama', 'desetitisic', 'sipky', 'strelnice', 'taxi', 'koulena', 'kulicky', 'cara', 'nohejbal', 'piskvorky', 'ctyri', 'mlyn', 'reversi', 'lode', 'posuvne', 'kviz', 'prsi', 'srdce', 'kostky', 'prase', 'kulecnik', 'bowling', 'minigolf', 'had', 'cihly', 'krtek', 'hokej', 'drift', 'sprint', 'stickball', 'doubledutch', 'sachy', 'gorodki', 'durak', 'balik', 'dondurma', 'okey', 'daruma', 'kendama', 'shogi', 'botao', 'dragonboat', 'mahjong', 'xiangqi', 'futevolei', 'pipa', 'domino', 'skat', 'truco', 'petanque', 'snooker', 'scopa', 'nard', 'congklak', 'loteria'] as const;
+export const minigameIdValues = ['sirky', 'oko', 'dama', 'desetitisic', 'sipky', 'strelnice', 'taxi', 'koulena', 'kulicky', 'cara', 'nohejbal', 'piskvorky', 'ctyri', 'mlyn', 'reversi', 'lode', 'posuvne', 'kviz', 'prsi', 'srdce', 'kostky', 'prase', 'kulecnik', 'bowling', 'minigolf', 'had', 'cihly', 'krtek', 'hokej', 'drift', 'sprint', 'stickball', 'doubledutch', 'sachy', 'gorodki', 'durak', 'balik', 'dondurma', 'okey', 'daruma', 'kendama', 'shogi', 'botao', 'dragonboat', 'mahjong', 'xiangqi', 'futevolei', 'pipa', 'domino', 'skat', 'truco', 'petanque', 'snooker', 'scopa', 'nard', 'congklak', 'loteria', 'yutnori'] as const;
 export type MinigameId = (typeof minigameIdValues)[number];
 
 /** Contract metadata of every minigame in content/minigames/catalog.yaml. */
@@ -100,4 +100,5 @@ export const minigameCatalog: Record<MinigameId, MinigameMeta> = {
   nard: { id: 'nard', engine: 'board', targetLengthS: 360, cities: ['tehran'], casinoLike: false },
   congklak: { id: 'congklak', engine: 'board', targetLengthS: 240, cities: ['jakarta'], casinoLike: false },
   loteria: { id: 'loteria', engine: 'cards', targetLengthS: 300, cities: ['mexicocity'], casinoLike: false },
+  yutnori: { id: 'yutnori', engine: 'board', targetLengthS: 360, cities: ['seoul'], casinoLike: false },
 };
