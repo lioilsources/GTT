@@ -2269,6 +2269,7 @@ class TuningMinigames {
         congklak = TuningMinigamesCongklak._(r.sub('congklak')),
         loteria = TuningMinigamesLoteria._(r.sub('loteria')),
         yutnori = TuningMinigamesYutnori._(r.sub('yutnori')),
+        tawla = TuningMinigamesTawla._(r.sub('tawla')),
         futevolei = TuningMinigamesFutevolei._(r.sub('futevolei')),
         pipa = TuningMinigamesPipa._(r.sub('pipa'));
 
@@ -2402,6 +2403,9 @@ class TuningMinigames {
 
   final TuningMinigamesYutnori yutnori;
 
+  /// M26 Cairo local game (specs/minigames/tawla.md): tawla 31, one game, no stakes (R11)
+  final TuningMinigamesTawla tawla;
+
   /// M10 Rio local games (plans/M10_RIO.md bod 6)
   final TuningMinigamesFutevolei futevolei;
 
@@ -2465,6 +2469,7 @@ class TuningMinigames {
         'congklak': congklak.toJson(),
         'loteria': loteria.toJson(),
         'yutnori': yutnori.toJson(),
+        'tawla': tawla.toJson(),
         'futevolei': futevolei.toJson(),
         'pipa': pipa.toJson(),
       };
@@ -5899,6 +5904,49 @@ class TuningMinigamesYutnori {
         'ai_wary': aiWary,
         'ai_weights': aiWeights,
         'star_lead': starLead,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+/// M26 Cairo local game (specs/minigames/tawla.md): tawla 31, one game, no stakes (R11)
+class TuningMinigamesTawla {
+  TuningMinigamesTawla._(_R r)
+      : maxTurns = r.i('max_turns'),
+        aiErrorPct = r.il('ai_error_pct'),
+        aiReplies = r.il('ai_replies'),
+        aiWeights = r.il('ai_weights'),
+        starMen = r.il('star_men'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// turns of both sides, then fewer pips to go wins
+  int maxTurns;
+
+  /// chance of a random legal step by difficulty 1-5
+  List<int> aiErrorPct;
+
+  /// best ends of the turn checked against all 36 answering rolls
+  List<int> aiReplies;
+
+  /// pip, point in the rival's way, block of such points, stacked man
+  List<int> aiWeights;
+
+  /// rival men left on the board for 3 and 2 stars
+  List<int> starMen;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'max_turns': maxTurns,
+        'ai_error_pct': aiErrorPct,
+        'ai_replies': aiReplies,
+        'ai_weights': aiWeights,
+        'star_men': starMen,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
       };

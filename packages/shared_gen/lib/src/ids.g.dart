@@ -228,6 +228,7 @@ enum MinigameId {
   congklak('congklak'),
   loteria('loteria'),
   yutnori('yutnori'),
+  tawla('tawla'),
   ;
 
   const MinigameId(this.id);
@@ -303,4 +304,5 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.congklak: MinigameMeta(id: 'congklak', engine: 'board', targetLengthS: 240, cities: ['jakarta'], casinoLike: false),
   MinigameId.loteria: MinigameMeta(id: 'loteria', engine: 'cards', targetLengthS: 300, cities: ['mexicocity'], casinoLike: false),
   MinigameId.yutnori: MinigameMeta(id: 'yutnori', engine: 'board', targetLengthS: 360, cities: ['seoul'], casinoLike: false),
+  MinigameId.tawla: MinigameMeta(id: 'tawla', engine: 'board', targetLengthS: 480, cities: ['cairo'], casinoLike: false),
 };

@@ -1535,3 +1535,12 @@
   lead: web
   flutter: todo
   web: todo
+
+- id: F-220
+  name: "Tawla (Cairo local, engine board, egyptská 31: všech 15 kamenů z jednoho klínu, bez vyhazování, klín drží jediný kámen, zákaz zdi šesti, skóre = soupeřovy kameny na desce, bez sázek)"
+  level: P0
+  spec: specs/minigames/tawla.md@1
+  vectors: vectors/tawla.json
+  lead: web
+  flutter: todo
+  web: todo
