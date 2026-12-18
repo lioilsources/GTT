@@ -2,7 +2,7 @@
 
 **Stav:** nový milník **M28 – Závody** a vypínač provozu. Doplňuje plány 00–09; kde se liší, platí tento.
 **Datum:** 2026-12-18
-**Pro:** kódovací model (Opus, střední effort). **OVĚŘ** = ověř v kódu nebo měřením, než na tom postavíš kód. Kapitola 15 jsou otevřené otázky: platí default, dokud Ol1n nerozhodne. Uzavřená rozhodnutí starších plánů neotvírej (hlavně C4, C5, C7 a tabulku „Co do hry nejde“ z plánu 07, R7, R9, R10, R11).
+**Pro:** kódovací model (Opus, střední effort). **OVĚŘ** = ověř v kódu nebo měřením, než na tom postavíš kód. Kapitola 15: odpovědi Ol1na a zbylé otevřené otázky (u nich platí default, dokud Ol1n nerozhodne). Uzavřená rozhodnutí starších plánů neotvírej (hlavně C4, C5, C7 a tabulku „Co do hry nejde“ z plánu 07, R7, R9, R10, R11).
 
 ---
 
@@ -14,6 +14,7 @@
 - Při jízdě je vidět **pořadí jezdců** a **čára na silnici ukazuje trať**.
 - Jede se na **jedno kolo nebo víc**.
 - Plán má navrhnout: s počítačem nebo jen lidé, kolik aut na startu, hodnocení, trofeje, jak často se závod vypisuje, kudy vede a co dalšího k závodu patří. Pro **všechna města**.
+- **Odpovědi Ol1na (2026-12-18):** soupeři lidé i počítač; závod se zatím **vypisuje tlačítkem** (pro testy) a **nejvýš jeden závod najednou**; kdo je daleko, má střih na nájezd; vlastní auto i s tuningem; vypínač provozu vypne **i tramvaje a policii**; jede se **jen po trati**, bez zkracování.
 
 ## 2. Rozhodnutí
 
@@ -22,7 +23,7 @@
 | Z1 | **Lidé i počítač.** Na startu je vždy **8 aut**: všichni lidé, kteří přijali, a zbytek doplní jezdci počítače. Jezdec počítače je vždy označený (`raceAiTag`), nikdy se nevydává za člověka. | Online bývá 0–10 lidí na všechna města (plán 07 kap. 1). Závod jen pro lidi by se většinou nejel. Plán 07: „boti vydávaní za lidi ne“. |
 | Z2 | **Závodníci jsou duchové**, nesrážejí se (lidé mezi sebou ani s počítačem). | C5 a plán 07 („srážky mezi lidmi ne“): zpoždění dělá z nárazů teleporty a zve ke škodění. Stejně už jede Sprint ve dvou. |
 | Z3 | **Jezdec počítače jede „po kolejích“:** jeho poloha je čistá funkce času (P0), stejná ve W, F i v Go. Nic se neposílá po síti, žádný hostitel simulace. | Fyzika W a F se shoduje jen v toleranci (plán 07). Funkce času dá všem stejný závod zadarmo a nezávisí na mostech, kde skriptovaný řidič selhává. |
-| Z4 | **Závod funguje i bez sítě.** Bez Spolu, bez serveru i s `?solo` se jede proti počítači: vypsané závody z místních hodin a „Jet hned“ kdykoli. | C1: hra je bez sítě stejná. |
+| Z4 | **Závod funguje i bez sítě.** Bez Spolu, bez serveru i s `?solo` vypíše tlačítko závod proti počítači. | C1: hra je bez sítě stejná. |
 | Z5 | **Při závodě je trať uzavřená:** závodník nemá provoz, tramvaje ani policii, bez ohledu na Nastavení. Chodci zůstávají na chodnících (R7). | Provoz si každý klient simuluje sám, takže by měl každý jiné překážky. Příběhem je „závod má povolení“. |
 | Z6 | **Server nic nerozhoduje o jízdě** (C7): dává společný start, skládá startovní pole, přepojuje průběh a z časů klientů sestaví pořadí. Hlídá jen meze (pořadí kontrol, nejkratší možný čas, shoda s časem serveru). | Drží zavedený model Spolu. |
 | Z7 | **Tratě jsou obsah města** (`content/cities/<město>/races.yaml`), do balíčku je peče `citypack`. Tři na město: krátký okruh, osmička, velký okruh. | Trať potřebuje graf silnic, ten má jen `citypack`. Stejný vzor jako spoty. |
@@ -30,7 +31,10 @@
 | Z9 | **Žádný žebříček světa.** Jen rekord dne a rekord trati se jménem (jako rekord spotu) a osobní rekordy. | Plán 07: bez rozhodčího na serveru se žebříček neuhlídá. |
 | Z10 | **Žádný text od hráče** (C4): nové zprávy mají jen čísla a id pevné délky. | Test `server/coop/internal/schema`. |
 | Z11 | Všechna čísla v `content/tuning.yaml` → `race`, texty v `i18n/` (`race*`), barvy v `design/tokens.json` → `color.race`. Kód až po specifikaci (`specs/race.md`). | Invarianty repa. |
-| Z12 | Vypínač provozu je samostatná malá věc (fáze R0) a jde ven první. | Nezávisí na závodech. |
+| Z12 | Vypínač provozu je samostatná malá věc (fáze R0) a jde ven první. Vypne auta provozu, tramvaje i policii (kap. 11). | Nezávisí na závodech. Rozhodnutí Ol1na. |
+| Z13 | **Závod se vypisuje tlačítkem** `raceAnnounce` („Vypsat závod“). Pevný rozpis (čtvrthodiny) se teď nedělá (kap. 9, 14). | Rozhodnutí Ol1na: na tlačítko, pro testy. |
+| Z14 | **Nejvýš jeden závod najednou** v místnosti města, tj. ve městě. Žádné rozjížďky: v poli je nejvýš 8 lidí, další dostane „plno“. Kdo tlačítko zmáčkne, když závod už je, vidí ho a může se přihlásit, je-li ještě otevřený. | Rozhodnutí Ol1na. |
+| Z15 | **Jede se jen po trati.** Kontrola je na každé odbočce trati a mezi nimi hustě; kdo z trati sjede, vrátí se na poslední kontrolu (kap. 6). | Rozhodnutí Ol1na: zkracovat se nesmí. |
 
 ## 3. Průběh závodu
 
@@ -38,7 +42,7 @@
 
 | Kdy | Co se děje |
 |---|---|
-| `T0 − 90 s` | **Výzva.** Karta `raceOffer` (jméno trati, počet kol, délka, „start za 1:30“) s `raceGo` a `raceNotNow`. Karta počká, dokud hráč hraje minihru nebo je v zápase; po `T0 − 30 s` už se neukáže. |
+| `T0 − 90 s` | **Vypsání a výzva.** Někdo zmáčkne `raceAnnounce` a vybere trať (cesty níže); je tím přihlášený. Ostatním v místnosti přijde karta `raceOffer` (jméno trati, počet kol, délka, „start za 1:30“) s `raceGo` a `raceNotNow`. Karta počká, dokud hráč hraje minihru nebo je v zápase; po `T0 − 30 s` už se neukáže. **Je-li vypisující v místnosti sám nebo bez sítě, výzva odpadá** a hned běží sběr: `T0 = teď + race.gather_s`. |
 | přijetí | **Navigace na start** (tichá, jako u srazu). Je-li start po silnici dál než `race.stage_far_m`, hra hráče střihem přesune na **nájezd**: `race.stage_m` před startovní čáru, čelem ke startu (střih jako `specs/travel.md`, zdarma). |
 | `T0 − 30 s` | **Sběr.** Přihlášky končí, pole je dané (lidé + počítač do 8). Všem běží odpočet `raceToGrid` „Na start: 0:30“. |
 | příjezd na rošt | Auto v zóně roštu pod `race.grid_stop_mps` se usadí na **další volné místo** a stojí (ruční brzda, vstup jízdy zamčený; kamera, rádio a klakson fungují). **Kdo přijede dřív, stojí vpředu.** Jezdci počítače stojí za lidmi. |
@@ -48,11 +52,13 @@
 | cíl vítěze | Ostatní mají `race.finish_window_s` na dojetí. Pak se nedojetí seřadí podle postupu. |
 | konec | **Výsledky:** pódium (první tři auta), tabulka, nejrychlejší kolo, odměna, body licence, poháry. Tlačítka `raceRematch` (stejná trať znovu, hned) a `raceDone`. |
 
-Tři cesty do závodu, všechny končí stejným průběhem:
+Cesty do závodu. Všechny vypisují ten jediný závod ve městě (Z14) a končí stejným průběhem:
 
-1. **Vypsaný závod** (kap. 9): celé město, každou čtvrthodinu.
-2. **Výzva od hráče:** pozvánka `INVITE_RACE` v kole signálů nese trať (nová věc `THING_RACE`). Kdo ji přijme, jede; zbytek doplní počítač. Start je `race.offer_s + race.gather_s` po pozvánce. **OVĚŘ**, co dnes `INVITE_RACE` s památkou dělá v klientech (text `coopSig_inviteRace` „Závod? Cíl: {landmark}“), a nahraď to: klient protokolu 6 posílá trať, starší klient pozvánku na trať nedostane.
-3. **Jet hned:** u startu trati (značka ve světě, kontextová akce `raceStartHere`) nebo z aplikace Závody v telefonu. Bez čekání: přesun na rošt, semafor, 7 jezdců počítače. Funguje bez sítě.
+1. **Tlačítko `raceAnnounce`** v aplikaci Závody, u startu trati (značka ve světě, kontextová akce) a v ladicím panelu. V aplikaci hráč vybere jednu ze tří tratí města, u startu je to ta trať. Funguje i bez sítě (proti počítači).
+2. **Pozvánka `INVITE_RACE`** v kole signálů (R5) udělá totéž co tlačítko; nese trať (nová věc `THING_RACE`). **OVĚŘ**, co dnes `INVITE_RACE` s památkou dělá v klientech (text `coopSig_inviteRace` „Závod? Cíl: {landmark}“), a nahraď to: klient protokolu 6 posílá trať, starší klient pozvánku na trať nedostane.
+3. **Odveta** `raceRematch` po výsledcích vypíše stejnou trať znovu.
+
+Je-li ve městě závod už vypsaný nebo jede, tlačítko ho ukáže místo výběru trati: v době přihlášek jako přihlášku, potom `raceBusy` („Ve městě jede závod, další až po něm“) s odpočtem do konce. Bez sítě a v místnosti, kde je hráč sám, platí totéž pro jeho vlastní závod.
 
 ## 4. Tratě
 
@@ -86,7 +92,7 @@ races:
 ```
 
 - `citypack` spojí body po sobě a poslední zpět se startem nejkratší cestou podle `specs/route.md` (jen ponechané hrany, jednosměrky platí). Bod-památka = nejbližší ponechaná hrana do `race.via_search_m` od kotvy památky.
-- Do balíčku zapíše `races.pb`: pro každou trať hrany v pořadí jízdy, lomenou čáru (dm), délku, počet kol, kontroly po `race.cp_every_m` (kontrola 0 = startovní čára), místa roštu, nájezd a **otisk** `fp = fnv1a32` nad pořadím hran. **OVĚŘ**, jak se do balíčku dostávají spoty (`spots.pb`), a použij stejný postup včetně `packs.lock` a `metro bundles publish`.
+- Do balíčku zapíše `races.pb`: pro každou trať hrany v pořadí jízdy, lomenou čáru (dm), délku, počet kol, kontroly (na každém uzlu, kde trať odbočí o víc než `race.cp_turn_rad`, a jinak nejvýš po `race.cp_every_m`; kontrola 0 = startovní čára), místa roštu, nájezd a **otisk** `fp = fnv1a32` nad pořadím hran. **OVĚŘ**, jak se do balíčku dostávají spoty (`spots.pb`), a použij stejný postup včetně `packs.lock` a `metro bundles publish`.
 - `metro gen` dá serveru jen seznam tratí města v pořadí souboru (`server/coop/internal/shared`); balíčky server dál nepotřebuje.
 
 ### 4.4 Validace (`citypack validate`, chyba = balíček se nevydá)
@@ -143,9 +149,9 @@ Modul `race`, operace `aiPos` ve vektorech. Vstup: lomená čára trati z `races
 
 Stav a akce ve tvaru pravidel miniher (`specs/minigames/README.md`), jen celá čísla. Kde je auto, rozhoduje svět (P1), pravidla počítají.
 
-- **Rozpis** (op `slot`, kap. 9).
+- **Fáze závodu:** `none → open → gather → lights → run → done → none`. Nový závod jde vypsat jen ve fázi `none` (Z14); `open` přeskočí, kdo vypisuje sám nebo bez sítě. Server i klient bez sítě používají stejnou funkci.
 - **Rošt:** místo podle pořadí příjezdu, pak jezdci počítače.
-- **Kontroly:** `cp` s indexem a časem, jen popořadě; kontrola 0 je startovní čára a uzavírá kolo. Projetí = do `race.cp_radius_m` + polovina šířky silnice (jako Sprint). Mezi kontrolami se smí zkracovat (K8).
+- **Kontroly:** `cp` s indexem a časem, jen popořadě; kontrola 0 je startovní čára a uzavírá kolo. Projetí = do `race.cp_radius_m` + polovina šířky silnice (jako Sprint). Kontrola je na každé odbočce trati, takže každá zkratka nějakou mine (Z15).
 - **Kolo a cíl:** po `laps` kolech `finish`. Čas kola = rozdíl časů na čáře.
 - **Pořadí za jízdy:** dokončená kola, pak projeté kontroly, pak dřívější čas na poslední kontrole. Mezi dvěma kontrolami se pro kreslení pořadí bere dráha po trati (průmět nakreslené polohy na čáru; u počítače `aiPos`).
 - **Výsledné pořadí:** dojetí podle času; nedojetí podle postupu; vzdání a odpojení poslední. Shoda času = dřívější místo na roštu.
@@ -156,6 +162,7 @@ P1 (scénáře `scenarios/race/`):
 - **Držení na roštu** a odemčení vstupu v `T0`.
 - **Návrat na trať:** vyproštění (`specs/flow.md`), voda nebo tlačítko `raceToTrack` postaví auto na poslední projetou kontrolu ve směru trati, rychlost 0. Čas běží dál.
 - **Vynechaná kontrola:** šipka a čára k ní, text `raceMissedCp`.
+- **Mimo trať** (Z15): auto je dál než `race.off_track_m` od čáry trati, nebo v jiné vrstvě než trať v nejbližším bodě. Hned šipka zpět a text `raceOffTrack`; trvá-li to déle než `race.off_track_s`, střih na poslední projetou kontrolu ve směru trati, rychlost 0. Čas běží dál.
 - **Protisměr:** natočení proti směru trati déle než `race.wrong_way_s` → `raceWrongWay`.
 - **Během závodu nejde:** minihra, Foťák, garáž, taxi, metro, zkušební jízda. Hledanost se nepočítá a po závodě je stejná jako před ním. Skok a boost fungují.
 - **Pauza:** v závodě s lidmi čas běží dál (jako u stolu). Sám proti počítači pauza závod zastaví.
@@ -171,7 +178,7 @@ P1 (scénáře `scenarios/race/`):
 - **Zvuk:** pípnutí světel a vyšší tón startu, syntéza podle `specs/audio.md` (vyšší verze), bez nahrávek. Rádio hraje dál.
 - **Výsledky:** krátká scéna pódia (první tři auta na stupních u cíle, kamera objede, konfety v barvách `color.race`), pak tabulka. Vše kreslí kód, žádná nová grafika ze SPARKu.
 - **Mapa v telefonu:** obrysy tří tratí a jejich starty. Klepnutí na trať = navigace na start.
-- **Aplikace Závody** v telefonu: tři tratě města (délka, kola, osobní rekord, pohár, rekord dne a trati), příští vypsaný závod, `raceNow` („Jet hned“), licence.
+- **Aplikace Závody** v telefonu: tři tratě města (délka, kola, osobní rekord, pohár, rekord dne a trati), tlačítko `raceAnnounce`, nebo závod, který ve městě právě je (přihláška nebo `raceBusy`), licence.
 - **Ovladač:** vše projde podle plánu 08 a 09 (fokus v kartě výzvy, výsledcích a aplikaci Závody). HUD závodu se musí vejít na výšku i na šířku na velikostech z plánu 09 (G1), s bezpečnými okraji.
 
 ## 8. Hodnocení, odměny a trofeje
@@ -202,13 +209,12 @@ Poháry kreslí kód (silueta a barvy `color.race.gold|silver|bronze`), jméno t
 
 ## 9. Vypisování
 
-- **Každou čtvrthodinu:** v `:15`, `:30` a `:45` každé hodiny. V celou hodinu je sraz (`specs/coop.md`), ten závod nemá.
-- **Která trať** (P0, op `slot`): `k = floor(t / 900)`; `k mod 4 = 0` → žádný závod. Jinak `H = floor(k / 4)` a `order = Prng((H mod 2^32) XOR fnv1a32(cityId) XOR race.slot_salt).shuffle([0 … n−1])`, trať = `order[((k mod 4) − 1) mod n]`. Se třemi tratěmi se za hodinu vystřídají všechny, každou hodinu v jiném pořadí. `T0 = 900 · k`.
-- Vypsaný závod je **pro každou místnost města zvlášť**. Přijme-li víc než 8 lidí, server je rozdělí do rozjížděk po 8 podle pořadí přihlášek (parta zůstává spolu, blokovaní nejedou spolu); každá rozjížďka má vlastní doplnění počítačem a stejný `T0`.
-- **Ukazatel:** pilulka v HUD `racePill` (trať, „za 4 min“) od `T0 − race.notice_s`; klepnutí = přijetí předem (navigace na start). Aplikace Závody ukazuje příští závod vždy.
-- **Vypnutí nabídek:** Nastavení → `raceSettingOffers` (výchozí zapnuto). Vypnuté = žádné karty ani pilulka; „Jet hned“ a pozvánky od lidí fungují dál.
-- Bez sítě se rozpis počítá z místních hodin a jede se proti počítači.
-- Ladění: `?raceshift=<s>` (jen s `?debug`) posune rozpis, `?race=<id>` spustí „Jet hned“ na trati.
+- **Tlačítkem** `raceAnnounce` (Z13, cesty v kap. 3). Pevný rozpis se teď nedělá; přijde nejdřív po testech na pokyn Ol1na (kap. 14).
+- **Jeden závod najednou** (Z14): ve městě (místnosti Spolu) je nejvýš jeden závod ve fázi `open` až `done`. Bez sítě a v místnosti, kde je hráč sám, je to jeho vlastní závod.
+- **Pole:** nejvýš 8 lidí podle pořadí přihlášek, zbytek do 8 doplní počítač. Devátý člověk dostane `raceFull` („Závod je plný“). Rozjížďky nejsou.
+- **Ukazatel:** když je ve městě závod otevřený pro přihlášky, HUD ukáže pilulku `racePill` (trať, „start za 1:12“); klepnutí = přihláška. Aplikace Závody ukazuje stav závodu vždy.
+- **Vypnutí nabídek:** Nastavení → `raceSettingOffers` (výchozí zapnuto). Vypnuté = žádné karty ani pilulka od cizích závodů; vlastní tlačítko a pozvánky od lidí fungují dál.
+- Ladění: `?race=<id>` (jen s `?debug`) vypíše závod na trati a přeskočí přesun na nájezd.
 
 ## 10. Spolu: protokol 6 (`specs/coop.md` v8)
 
@@ -216,45 +222,47 @@ Nové zprávy jsou nepovinné, `coop.protocol_min` zůstává 2. Starší klient
 
 | Zpráva | Směr | Obsah |
 |---|---|---|
-| `RaceNew{track}` | K → S | výzva od hráče (po `INVITE_RACE`), server založí závod s `T0 = teď + offer_s + gather_s` |
-| `RaceOpen{race, track, start_ms, from}` | S → K | jen závody od hráče; vypsané si klient počítá sám |
+| `RaceNew{track}` | K → S | vypsání (tlačítko, pozvánka, odveta). Server založí závod s `T0 = teď + offer_s + gather_s`, je-li hráč v místnosti sám, `T0 = teď + gather_s`. Když ve městě závod už je, odmítne `RACE_REFUSE_BUSY` a pošle jeho `RaceOpen`. |
+| `RaceOpen{race, track, start_ms, from}` | S → K | všem v místnosti, i tomu, kdo do ní přijde během přihlášek |
 | `RaceJoin{race, track, fp, tier}` | K → S | přihláška; `fp` = otisk trati z balíčku, `tier` = třída licence |
-| `RaceField{race, heat, racers, ai, level, seed, laps, start_ms}` | S → K | pole v `T0 − gather_s` |
+| `RaceField{race, racers, ai, level, seed, laps, start_ms}` | S → K | pole v `T0 − gather_s` |
 | `RaceReady` | K → S | auto stojí v zóně roštu; pořadí příchodu = pořadí na roštu |
 | `RaceGrid{order}` | S → K | místa na roštu v `T0 − lights` |
 | `RaceCp{lap, cp, ms}` | K → S | projetá kontrola |
-| `RaceState{entries}` | S → K | postup všech v rozjížďce, nejvýš `race.state_hz`× za sekundu |
+| `RaceState{entries}` | S → K | postup všech v závodě, nejvýš `race.state_hz`× za sekundu |
 | `RaceDone{ms, best_lap_ms}` / `RaceLeave` | K → S | cíl / vzdání |
 | `RaceEnd{order}` | S → K | výsledné pořadí lidí; jezdce počítače si klient zařadí sám z `aiPos` |
 
 Server:
+- **Jeden závod na místnost** (Z14): fáze podle kap. 6. Místo se uvolní po `RaceEnd`, když všichni lidé ze závodu odejdou, nebo nejpozději `race.time_cap_s + race.finish_window_s` po `T0`.
+- **Plno:** devátá přihláška dostane `RACE_REFUSE_FULL`. Stejné odmítnutí dostane přihláška, kterou by se potkali blokovaní (plán 07), aby blokování nebylo vidět.
 - **Otisk trati:** kdo má jiný `fp` než první přihlášený, dostane odmítnutí `RACE_REFUSE_PACK` (jiná verze balíčku) a klient ukáže `raceUpdateCity`.
 - **Meze:** kontroly popořadě; čas klienta se od času serveru (příchod zprávy minus `start_ms`) smí lišit nejvýš o `race.clock_tol_ms`; čas kola nesmí být kratší než délka trati / `coop.max_speed_mps`. Mimo meze = nedojel.
-- **Polohy:** lidé v jedné rozjížďce si posílají polohy plnou četností bez ohledu na `aoi_m` a `aoi_full`. **OVĚŘ** rozpočet dat (8 MB za hodinu) s `coopbots` v režimu závodu: 8 lidí, 5 minut.
+- **Polohy:** lidé v jednom závodě si posílají polohy plnou četností bez ohledu na `aoi_m` a `aoi_full`. **OVĚŘ** rozpočet dat (8 MB za hodinu) s `coopbots` v režimu závodu: 8 lidí, 5 minut.
 - Závod žije jen v paměti (restart serveru ho ukončí, klient dojede proti počítači a výsledek je místní). Do SQLite jdou jen rekordy tratí (rozšíření `records`).
-- Blokovaní se v rozjížďce nepotkají. Žádné pole `string` (Z10).
+- Žádné pole `string` (Z10).
 - `coopvectors` nahraje P0 operace závodu; W a F je přehrají.
 - Nasazení serveru před klienty podle `docs/coop.md`.
 
 ## 11. Vypínač provozu (fáze R0)
 
 - Nastavení v telefonu → oddíl Hra: `settingTraffic` („Provoz ve městě“), výchozí zapnuto. W `localStorage` `metropole:trafficOn` (≠ `0`), F soubor nastavení jako ostatní vypínače.
-- **Vypnuto:** cílový počet aut provozu je 0 (`specs/traffic.md` vyšší verze: uživatelský násobek hustoty 0), auta v dohledu dojedou a zmizí mimo záběr, nová nevznikají. Platí hned, bez přenačtení města.
-- **Zůstává** (K6): tramvaje, zaparkovaná auta, chodci, semafory jako kulisa, policie (hlídky přes `addCar`) a cizí lidé ze Spolu.
-- **OVĚŘ a popiš ve specifikaci** každou funkci, která provoz čte: přestupky policie (`traffic.onHit`, červená), spropitné v Taxi, tresty ve Sprintu, tank (`specs/ram.md`), demo a měření (`?bench`, `?demo` vypínač ignorují), profil kvality (`quality.*.traffic` se násobí s vypínačem), ladicí `?perf_off=traffic` (zůstává).
-- Vypnutý provoz nemění odměny ani rekordy (provoz dnes nic neplatí; **OVĚŘ**).
+- **Vypnuto** (K6, rozhodnutí Ol1na) vypne tři věci. Platí hned, bez přenačtení města:
+  - **Auta provozu:** cílový počet 0 (`specs/traffic.md` vyšší verze: uživatelský násobek hustoty 0), auta v dohledu dojedou a zmizí mimo záběr, nová nevznikají.
+  - **Tramvaje** (`specs/trams.md` vyšší verze): nové nevyjedou, jedoucí zmizí mimo záběr. Koleje a zastávky zůstanou jako kulisa. **OVĚŘ**, jak dnes funguje `trams.enabled`; dnes se možná čte jen při načtení města.
+  - **Policie** (`specs/police.md` a `specs/roadblock.md` vyšší verze): hlídky nevznikají, přestupky hledanost nezvedají. Rozjetá honička skončí jako útěk bez pokuty a zátaras zmizí.
+- **Zůstává:** zaparkovaná auta, chodci, semafory jako kulisa a cizí lidé ze Spolu.
+- **OVĚŘ a popiš ve specifikaci** každou funkci, která provoz, tramvaje nebo policii čte: přestupky policie (`traffic.onHit`, červená), spropitné v Taxi, tresty ve Sprintu, Drift (`specs/minigames/drift.md`), tank (`specs/ram.md`), demo a měření (`?bench`, `?demo` vypínač ignorují), profil kvality (`quality.*.traffic` se násobí s vypínačem), ladicí `?perf_off=traffic` (zůstává).
+- Vypnutý provoz nemění odměny ani rekordy (provoz dnes nic neplatí; **OVĚŘ**). Bez policie nejsou pokuty; to je v pořádku, hra o hledanost se s vypnutou policií nehraje.
 - Při závodě je provoz vypnutý vždy (Z5) a po závodě se vrátí podle vypínače.
-- Akceptace: test v obou klientech (vypnuto → po `despawn` čase 0 aut provozu, tramvaje jedou; zapnuto → cílový počet podle hustoty), snímek Nastavení.
+- Akceptace: test v obou klientech (vypnuto → po `despawn` čase 0 aut provozu, 0 tramvají, 0 hlídek a hledanost 0; zapnuto → cílový počet aut podle hustoty, tramvaje a hlídky jako dřív), snímek Nastavení.
 
 ## 12. Čísla (výchozí, k doladění)
 
 ```yaml
 race:
-  field: 8                     # cars on the grid, people + computer
-  every_min: 15                # scheduled at :15, :30, :45; the full hour belongs to the meet
-  slot_salt: 1380008815        # keeps the track shuffle apart from the meet shuffle
-  notice_s: 300                # HUD pill this long before T0
-  offer_s: 60                  # entries open T0 − 90 s … T0 − 30 s
+  field: 8                     # cars on the grid, people + computer; also the most people in a race
+  offer_s: 60                  # entries open T0 − 90 s … T0 − 30 s; skipped when alone or offline
   gather_s: 30                 # time to reach the grid once entries close
   lights_s: 5
   lights_step_ms: 1000
@@ -264,8 +272,11 @@ race:
   laps_max: 5
   len_m: {short: [2000, 3500], eight: [3500, 6000], grand: [7000, 12000]}
   via_search_m: 150.0
-  cp_every_m: 250.0
+  cp_every_m: 150.0            # most distance between checkpoints
+  cp_turn_rad: 0.5             # a node where the track turns more than this gets a checkpoint
   cp_radius_m: 15.0
+  off_track_m: 25.0            # farther from the track line than this = off track
+  off_track_s: 3.0             # off track this long = cut back to the last checkpoint
   grid_len_m: 45.0
   grid_row_m: 8.0
   grid_width_m: 6.0
@@ -308,11 +319,11 @@ economy:
 
 | Fáze | Obsah | Akceptace |
 |---|---|---|
-| **R0 – Vypínač provozu** | Kap. 11: `specs/traffic.md` vyšší verze, oba klienti, Nastavení, texty. | Testy z kap. 11 ve W i F, snímek. |
+| **R0 – Vypínač provozu** | Kap. 11: `specs/traffic.md`, `specs/trams.md`, `specs/police.md` a `specs/roadblock.md` vyšší verze, oba klienti, Nastavení, texty. | Testy z kap. 11 ve W i F, snímek. |
 | **R1 – Tratě** | Schéma `races.yaml`, stavba a validace v `citypack` (kap. 4.3, 4.4), `races.pb`, náhled trati, `specs/citypack.md` vyšší verze. Tratě **New Yorku a Prahy** (bezplatná města). | `citypack validate` projde, autopilot objede všech 6 tratí bez vyproštění, 6 náhledů pro Ol1na. |
-| **R2 – Závod sám** (W vede, F hned po něm) | `specs/race.md` a `vectors/race.json` (kap. 5, 6, 9), „Jet hned“, rošt, semafor, čára trati, věž pořadí, kola, výsledky, licence, odměna (`specs/economy.md`), uložení (`specs/save.md` vyšší verze s migrací), aplikace Závody, mapa. Bez sítě. | Vektory v obou klientech, scénáře `scenarios/race/`, testy HUD na výšku i na šířku, celý závod na obou tratích projde v prohlížeči i ve widget testu, video pro Ol1na. |
+| **R2 – Závod sám** (W vede, F hned po něm) | `specs/race.md` a `vectors/race.json` (kap. 5, 6, 9), tlačítko `raceAnnounce` bez sítě (sám proti počítači), mimo trať a návrat, rošt, semafor, čára trati, věž pořadí, kola, výsledky, licence, odměna (`specs/economy.md`), uložení (`specs/save.md` vyšší verze s migrací), aplikace Závody, mapa. Bez sítě. | Vektory v obou klientech, scénáře `scenarios/race/`, testy HUD na výšku i na šířku, celý závod na obou tratích projde v prohlížeči i ve widget testu, video pro Ol1na. |
 | **R3 – Tratě zbylých 20 měst** | Kap. 4.5: definice, stavba, validace, náhledy, nové balíčky a `metro bundles publish`. Jde souběžně po městech; balíček stav z aktuálního main (výšky GHSL a spoty musí zůstat). | 60 tratí projde validací a autopilotem, 60 náhledů, `metro bundles check` čistý. |
-| **R4 – Závody Spolu** | Kap. 10: `coop.proto` protokol 6, server, vypsané závody, přihláška, nájezd, sběr 30 s, pořadí lidí, rozjížďky, rekordy tratí. | `coopvectors`, testy serveru, `coopbots` závod 8 lidí v rozpočtu dat, dva prohlížeče dojedou stejný závod se stejným pořadím, nasazený server. |
+| **R4 – Závody Spolu** | Kap. 10: `coop.proto` protokol 6, server, vypsání tlačítkem pro celé město, jeden závod najednou, přihláška, plno, nájezd, sběr 30 s, pořadí lidí, rekordy tratí. | `coopvectors`, testy serveru (druhé vypsání ve městě dostane `RACE_REFUSE_BUSY`, devátý člověk `RACE_REFUSE_FULL`), `coopbots` závod 8 lidí v rozpočtu dat, dva prohlížeče dojedou stejný závod se stejným pořadím, nasazený server. |
 | **R5 – Výzvy a trofeje** | Pozvánka `INVITE_RACE` s tratí, odveta, poháry, stránka Pasu, Polička, vypínač nabídek, pódium, fotka z pódia (K9). | Testy pozvánky a pohárů, snímky. |
 | **R6 – Ladění** | Úrovně počítače, odměny, čitelnost čáry v každém stylu města a pohledu kamery, výkon (rozpočet snímku s 8 duchy a čárou), ovladač. | Měření ve `plans/M28_ZAVODY.md`, seznam pro dogfooding Ol1na. |
 
@@ -320,6 +331,8 @@ Pořadí: R0 hned a samostatně. R1 → R2. R3 může běžet vedle R4. Pak R5 a
 
 ## 14. Mimo tento plán
 
+- **Pevný rozpis závodů** (návrh z první verze plánu, PR #789: `:15`, `:30`, `:45`, trať z op `slot` přes `Prng`). Až po testech na pokyn Ol1na.
+- Víc závodů najednou ve městě a rozjížďky.
 - Srážky mezi závodníky a pevní soupeři s fyzikou.
 - Žebříček světa, sezóny, ligy, sázky a vklady (R11).
 - Vlastní tratě od hráčů, editor tratí.
@@ -328,18 +341,26 @@ Pořadí: R0 hned a samostatně. R1 → R2. R3 může běžet vedle R4. Pak R5 a
 - Počasí a denní doba na přání: jede se v tom, co zrovna je.
 - Nová grafika ze SPARKu: vše v tomto plánu kreslí kód.
 
-## 15. Otevřené otázky (platí default, dokud Ol1n nerozhodne)
+## 15. Odpovědi Ol1na a otevřené otázky
+
+Rozhodnuto Ol1nem 2026-12-18:
+
+| # | Otázka | Rozhodnutí |
+|---|---|---|
+| K1 | Soupeři | lidé a počítač doplní do 8 (Z1) |
+| K3 | Jak často se vypisuje | tlačítkem, pro testy; nejvýš jeden závod najednou (Z13, Z14) |
+| K4 | Kdo je od startu daleko | střih na nájezd 250 m před startem; 30 s je čas na rošt |
+| K5 | Auta | vlastní auto i s tuningem (Z8) |
+| K6 | Co vypínač provozu vypne | auta provozu, tramvaje i policii; zaparkovaná auta a chodci zůstanou (kap. 11) |
+| K8 | Zkracování | nesmí se, jede se jen po trati (Z15) |
+
+Otevřené (platí default, dokud Ol1n nerozhodne):
 
 | # | Otázka | Default |
 |---|---|---|
-| K1 | Soupeři | lidé a počítač doplní do 8 (Z1) |
 | K2 | Srážky mezi závodníky | žádné, duchové (Z2) |
-| K3 | Jak často se vypisuje | `:15`, `:30`, `:45`, v celou sraz |
-| K4 | Kdo je od startu daleko | střih na nájezd 250 m před startem; 30 s je čas na rošt |
-| K5 | Auta | vlastní auto i s tuningem (Z8) |
-| K6 | Co vypínač provozu vypne | jen auta provozu; tramvaje, policie, zaparkovaná auta a chodci zůstanou |
 | K7 | Provoz při závodě | vždy vypnutý (Z5) |
-| K8 | Zkracování mezi kontrolami | smí se, jako ve Sprintu |
 | K9 | Fotka z pódia do Pasu (jako pohlednice srazu) | ano, v R5 |
 | K10 | Tratě | náměty z kap. 4.5; hotové náhledy schvaluje Ol1n po R1 a R3 |
 | K11 | Týdenní pohár města s tabulkou | ne (Z9) |
+| K12 | „Jeden závod najednou“ platí pro jedno město, ne pro celý server | ano, pro město (místnost Spolu) |
