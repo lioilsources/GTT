@@ -28,6 +28,9 @@ Plánovaná města M21–M27 (pokyn Ol1na 2026-12-17, `plans/M21_BOMBAJ.md` až 
 budou další placené balíčky po 0,99 USD se stejným tvarem id: `com.ol1n.metropole.city.mumbai`,
 `.mexicocity`, `.miami`, `.sydney`, `.seoul`, `.cairo` a `.bangkok`. V obchodech se založí až
 s balíčkem města (bod 2 každého plánu), teď ne; skripty výše je pak doplní.
+Od bodu 2 jsou tato města v `bundle_cities` a v aplikaci Cesty jako placený balíček (cena
+z obchodu, mechanismus `specs/cities.md` v6): Mexico City. Dokud produkt v obchodě není,
+ukazuje řádek `travelNoStore`; produkty se zakládají samostatným krokem.
 
 ## App Store Connect
 

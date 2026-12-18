@@ -71,6 +71,14 @@ kupolí modelů; plné ploché výplně, vržené stíny a zebry jako styl A). O
 okrový podklad a pestré akcenty z La Boca; zatím jen paleta a přepínače v `style`, vlastní efekt
 (filetové ornamenty a linky na štítech bez textu) až s vyšší verzí po style checku
 (`plans/M20_BUENOS_AIRES.md`).
+Mexico City (M22) = **R, tezontle a papel picado** (rudohnědý sopečný tezontle na památkách a
+fasádách Centra, šedý kámen cantera na náměstích, sytá růžová rosa mexicano, žluté a okrové zdi,
+aksamitníková oranž cempasúchil na středových čarách, prašně světlý asfalt, zelená voda jezer
+v Chapultepecu a ostré vysokohorské světlo; plné ploché výplně, vržené stíny a zebry jako styl A).
+Oproti P (Buenos Aires) sytější teplé zdi a červený kámen místo krémové omítky; jakarandová
+fialová patří jen stromům. Zatím jen paleta a přepínače v `style`, vlastní efekt (stíny
+vystřihovaných praporků papel picado přes ulice, bez textu) až s vyšší verzí po style checku
+(`plans/M22_MEXICO_CITY.md`).
 Barvy jsou v `design/tokens.json` → `color.city.<city>`, čísla efektu v `content/tuning.yaml` →
 `style`. Pole `style: style.yaml` v `city.yaml` je zatím jen odkaz na tento dokument; soubor
 nevzniká, protože barvy a čísla mají svá místa.

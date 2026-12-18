@@ -2809,9 +2809,9 @@
      "tehran",
      "jakarta",
      "buenosaires",
+     "mexicocity",
      "bangkok",
      "cairo",
-     "mexicocity",
      "miami",
      "mumbai",
      "sydney"
@@ -2837,7 +2837,7 @@
       "t": 1795910400
      },
      "state": {
-      "city": "mexicocity",
+      "city": "cairo",
       "day": 20786
      }
     },
@@ -2848,7 +2848,7 @@
       "t": 1795996799
      },
      "state": {
-      "city": "mexicocity",
+      "city": "cairo",
       "day": 20786
      }
     },
@@ -6418,6 +6418,149 @@
    "result": null
   },
   {
+   "name": "meetups of 2026-12-01 in mexicocity (v7)",
+   "config": {
+    "city": "mexicocity",
+    "landmarks": [
+     "zocalo_mx",
+     "catedral_metropolitana_mx",
+     "templo_mayor",
+     "bellas_artes_mx",
+     "torre_latinoamericana",
+     "palacio_postal",
+     "casa_azulejos",
+     "alameda_central",
+     "angel_independencia",
+     "monumento_revolucion",
+     "castillo_chapultepec",
+     "museo_antropologia",
+     "lago_chapultepec",
+     "plaza_garibaldi",
+     "san_ildefonso",
+     "palacio_iturbide",
+     "museo_franz_mayer",
+     "la_profesa",
+     "mercado_san_juan",
+     "parque_mexico",
+     "plaza_rio_de_janeiro",
+     "fuente_cibeles",
+     "diana_cazadora",
+     "monumento_cuauhtemoc",
+     "glorieta_insurgentes"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "palacio_postal",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "plaza_garibaldi",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "plaza_garibaldi",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "san_ildefonso",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "san_ildefonso",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "parque_mexico",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "parque_mexico",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "torre_latinoamericana",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
    "name": "meetups of 2026-12-01 in bangkok (v7)",
    "config": {
     "city": "bangkok",
@@ -6696,149 +6839,6 @@
      "state": {
       "hour": 498925,
       "landmark": "al_hakim_mosque",
-      "phase": "soon",
-      "startS": 1796130000
-     }
-    }
-   ],
-   "result": null
-  },
-  {
-   "name": "meetups of 2026-12-01 in mexicocity (v7)",
-   "config": {
-    "city": "mexicocity",
-    "landmarks": [
-     "zocalo_mx",
-     "catedral_metropolitana_mx",
-     "templo_mayor",
-     "bellas_artes_mx",
-     "torre_latinoamericana",
-     "palacio_postal",
-     "casa_azulejos",
-     "alameda_central",
-     "angel_independencia",
-     "monumento_revolucion",
-     "castillo_chapultepec",
-     "museo_antropologia",
-     "lago_chapultepec",
-     "plaza_garibaldi",
-     "san_ildefonso",
-     "palacio_iturbide",
-     "museo_franz_mayer",
-     "la_profesa",
-     "mercado_san_juan",
-     "parque_mexico",
-     "plaza_rio_de_janeiro",
-     "fuente_cibeles",
-     "diana_cazadora",
-     "monumento_cuauhtemoc",
-     "glorieta_insurgentes"
-    ],
-    "meetMin": 10,
-    "noticeMin": 5
-   },
-   "seed": 0,
-   "steps": [
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796115630
-     },
-     "state": {
-      "hour": 498921,
-      "landmark": "palacio_postal",
-      "phase": "on",
-      "startS": 1796115600
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796119020
-     },
-     "state": {
-      "hour": 498922,
-      "landmark": "plaza_garibaldi",
-      "phase": "soon",
-      "startS": 1796119200
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796119230
-     },
-     "state": {
-      "hour": 498922,
-      "landmark": "plaza_garibaldi",
-      "phase": "on",
-      "startS": 1796119200
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796122620
-     },
-     "state": {
-      "hour": 498923,
-      "landmark": "san_ildefonso",
-      "phase": "soon",
-      "startS": 1796122800
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796122830
-     },
-     "state": {
-      "hour": 498923,
-      "landmark": "san_ildefonso",
-      "phase": "on",
-      "startS": 1796122800
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796126220
-     },
-     "state": {
-      "hour": 498924,
-      "landmark": "parque_mexico",
-      "phase": "soon",
-      "startS": 1796126400
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796126430
-     },
-     "state": {
-      "hour": 498924,
-      "landmark": "parque_mexico",
-      "phase": "on",
-      "startS": 1796126400
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796129820
-     },
-     "state": {
-      "hour": 498925,
-      "landmark": "torre_latinoamericana",
       "phase": "soon",
       "startS": 1796130000
      }
