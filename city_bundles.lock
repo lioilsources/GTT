@@ -63,6 +63,13 @@ cities:
         asset: city-mexicocity-b2b533993833.tar.gz
         sha256: f4211521a28095cda75e5729683de63b932f3e7c15dc2b95d55b79032bba78ab
         bytes: 2437660
+    miami:
+        version: c13d5d5dfacb
+        content: c13d5d5dfacbbab0dc84993dc60341f212e0d48b378351b49ffa2ea32ea3cabe
+        tag: city-miami-c13d5d5dfacb
+        asset: city-miami-c13d5d5dfacb.tar.gz
+        sha256: 0ea8d79d9c33fbade5ef6cfab1f7d41c15d4b1f18fcda89f35f3b68c6627b2af
+        bytes: 2260038
     moscow:
         version: bdcd2651215c
         content: bdcd2651215c90a9fe20124846e963cbac2c549fc25bee6101947dfb116765a5

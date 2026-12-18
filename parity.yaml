@@ -1519,3 +1519,11 @@
   lead: web
   flutter: todo
   web: todo
+
+- id: F-212
+  name: "Miami v klientech (placený balíček ke stažení, paleta stylu S, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: todo
+  web: todo
