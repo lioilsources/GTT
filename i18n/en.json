@@ -3339,5 +3339,8 @@
   "carromFoulPlayer": "Foul: coins back on the board",
   "carromFoulAi": "Rival's foul: coins back on the board",
   "carromPlace": "Slide the striker along your line",
-  "carromPower": "Pull right and let go"
+  "carromPower": "Pull right and let go",
+  "settingGameTitle": "Game",
+  "settingTraffic": "City traffic",
+  "settingTrafficHint": "Turns off cars, trams and police. Parked cars and pedestrians stay."
 }

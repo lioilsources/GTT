@@ -2532,6 +2532,9 @@ export type MessageKey =
   | "carromFoulAi"
   | "carromPlace"
   | "carromPower"
+  | "settingGameTitle"
+  | "settingTraffic"
+  | "settingTrafficHint"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -5064,6 +5067,9 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     carromFoulAi: "Soupeřův faul: kameny zpátky na desku",
     carromPlace: "Posuň úderník po své čáře",
     carromPower: "Táhni doprava a pusť",
+    settingGameTitle: "Hra",
+    settingTraffic: "Provoz ve městě",
+    settingTrafficHint: "Vypne auta, tramvaje i policii. Zaparkovaná auta a chodci zůstanou.",
   },
   "en": {
     appTitle: "Metropole",
@@ -7594,6 +7600,9 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     carromFoulAi: "Rival's foul: coins back on the board",
     carromPlace: "Slide the striker along your line",
     carromPower: "Pull right and let go",
+    settingGameTitle: "Game",
+    settingTraffic: "City traffic",
+    settingTrafficHint: "Turns off cars, trams and police. Parked cars and pedestrians stay.",
   },
 };
 

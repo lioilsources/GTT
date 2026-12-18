@@ -1,19 +1,21 @@
 # Tramvaje
 
-**version: 6** · P1 (jízda po kolejích, testy deterministických částí v obou klientech) / P2
+**version: 7** · P1 (jízda po kolejích, testy deterministických částí v obou klientech) / P2
 (kreslení) · plán: METROPOLE_PLAN 5.6 (Praha: tramvaje), `plans/M3_PRAHA.md` bod 5 · parita F-030
 · v3 pojistka skoku článku (`traffic.max_body_mps`) · v4 patrová tramvaj jako vzhled podle města
 (`plans/M11_HONGKONG.md` X13, parita F-142; jen kreslení, pravidla beze změny) · v5 tank
 (`specs/ram.md` kap. 6: hráč po článku sklouzne s `ram.keep.heavy` rychlosti, tramvaj se zhoupne;
 články se srážejí i s letícími auty `CAT_FLYING`) · v6 barva tramvají
-podle města (Berlín žlutá, Řím zelená, parita F-198 a F-199; jen kreslení)
+podle města (Berlín žlutá, Řím zelená, parita F-198 a F-199; jen kreslení) · v7 vypínač provozu
+(`specs/traffic.md` v8: tramvaje odjedou a nevyjíždějí; parita F-224)
 
 ## Účel
 
 Praha bez tramvají není Praha. Tramvaje jezdí po skutečných kolejích, staví na zastávkách, mají
 přednost a nedají se odtlačit. Hráč do nich může narazit, auta provozu za nimi čekají. Čísla jsou
 v `content/tuning.yaml` (`trams`), barvy v `design/tokens.json` (`color.trams`). Vypínač
-`trams.enabled`; město bez kolejí tramvaje nemá.
+`trams.enabled` se čte jen při načtení města (ověřeno 2026-12-19: bez něj se `Trams` vůbec
+nevytvoří); za běhu je vypíná vypínač provozu (v7, níže). Město bez kolejí tramvaje nemá.
 
 ## Data (citypack, `specs/citypack.md` v3)
 
@@ -119,6 +121,20 @@ pokrytá délka (`s` + délky předchůdců) nedosáhne `D`, hraničního uzlu, 
 plné historie; body předchůdců jdou do stopy, hrany do historie (PRNG se nečerpá). Za koncem
 stopy pokračuje přímka jako ve v1.
 
+## Vypínač provozu (v7)
+
+Tramvaje čtou `live` z vypínače provozu (`specs/traffic.md` v8, `trafficLive`; Nastavení,
+závod, měření). S `live = false`:
+
+- nové tramvaje nevyjíždějí (vznik ani `addTram`);
+- jedoucí tramvaj jede dál podle kroku tramvaje a zmizí, když je její čelo od hráče dál než
+  `trams.spawn_min_m` (mimo záběr), nebo nejpozději za `traffic.off_clear_s` od vypnutí;
+- koleje, zastávky a cedulky zůstávají jako kulisa (kreslí se z dat balíčku, ne z tramvají).
+
+Po zapnutí vznikají tramvaje jen v běžném mezikruží `spawn_min_m … spawn_max_m` (prázdné okolí
+se neplní od `initial_min_m`, aby se tramvaj neobjevila v záběru). Ladicí přepínač `trams`
+(`specs/diag.md` v2) zůstává nezávislý a okamžitý.
+
 ## Kreslení (P2)
 
 - Koleje: dvě kolejnice po každé hraně (`trams.rail_gauge_m` od sebe), barva
@@ -142,7 +158,8 @@ stopy pokračuje přímka jako ve v1.
 
 ## API
 
-`trams.items` (články: poloha, natočení, vrstva), `trams.onHit(fn)`, `trams.stops`.
+`trams.items` (články: poloha, natočení, vrstva), `trams.onHit(fn)`, `trams.stops`,
+`trams.live` (v7, vypínač provozu).
 
 ## Vědomá zjednodušení (v2)
 
