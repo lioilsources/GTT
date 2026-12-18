@@ -2227,6 +2227,7 @@ export class TuningMinigames {
   readonly congklak: TuningMinigamesCongklak;
   /** M22 Mexico City local game (specs/minigames/loteria.md) */
   readonly loteria: TuningMinigamesLoteria;
+  readonly yutnori: TuningMinigamesYutnori;
   /** M10 Rio local games (plans/M10_RIO.md bod 6) */
   readonly futevolei: TuningMinigamesFutevolei;
   readonly pipa: TuningMinigamesPipa;
@@ -2288,6 +2289,7 @@ export class TuningMinigames {
     this.nard = new TuningMinigamesNard(r.sub('nard'));
     this.congklak = new TuningMinigamesCongklak(r.sub('congklak'));
     this.loteria = new TuningMinigamesLoteria(r.sub('loteria'));
+    this.yutnori = new TuningMinigamesYutnori(r.sub('yutnori'));
     this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
     this.pipa = new TuningMinigamesPipa(r.sub('pipa'));
   }
@@ -2350,6 +2352,7 @@ export class TuningMinigames {
       nard: this.nard.toJson(),
       congklak: this.congklak.toJson(),
       loteria: this.loteria.toJson(),
+      yutnori: this.yutnori.toJson(),
       futevolei: this.futevolei.toJson(),
       pipa: this.pipa.toJson(),
     };
@@ -5267,6 +5270,57 @@ export class TuningMinigamesLoteria {
       cards: this.cards,
       call_s: this.callS,
       time_cap_s: this.timeCapS,
+    };
+  }
+}
+
+export class TuningMinigamesYutnori {
+  /** mal per side */
+  pieces: number;
+  /** chance of a stick landing flat side up */
+  flatPct: number;
+  /** turns of both sides, then the shorter way left wins */
+  maxTurns: number;
+  /** chance of a random move by difficulty 1-5 */
+  aiErrorPct: number[];
+  /** collected throws planned ahead */
+  aiDepth: number[];
+  /** 1 = weigh the danger of being caught */
+  aiWary: number[];
+  /** a step of the way, danger, shortcut station, extra throw */
+  aiWeights: number[];
+  /** rival's way left ahead for 3 and 2 stars */
+  starLead: number[];
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.pieces = r.i('pieces');
+    this.flatPct = r.i('flat_pct');
+    this.maxTurns = r.i('max_turns');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.aiDepth = r.il('ai_depth');
+    this.aiWary = r.il('ai_wary');
+    this.aiWeights = r.il('ai_weights');
+    this.starLead = r.il('star_lead');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      pieces: this.pieces,
+      flat_pct: this.flatPct,
+      max_turns: this.maxTurns,
+      ai_error_pct: this.aiErrorPct,
+      ai_depth: this.aiDepth,
+      ai_wary: this.aiWary,
+      ai_weights: this.aiWeights,
+      star_lead: this.starLead,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
     };
   }
 }
