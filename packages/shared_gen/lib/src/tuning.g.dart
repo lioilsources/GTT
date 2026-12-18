@@ -2258,6 +2258,7 @@ class TuningMinigames {
         scopa = TuningMinigamesScopa._(r.sub('scopa')),
         nard = TuningMinigamesNard._(r.sub('nard')),
         congklak = TuningMinigamesCongklak._(r.sub('congklak')),
+        loteria = TuningMinigamesLoteria._(r.sub('loteria')),
         carrom = TuningMinigamesCarrom._(r.sub('carrom')),
         futevolei = TuningMinigamesFutevolei._(r.sub('futevolei')),
         pipa = TuningMinigamesPipa._(r.sub('pipa'));
@@ -2387,6 +2388,9 @@ class TuningMinigames {
 
   final TuningMinigamesCongklak congklak;
 
+  /// M22 Mexico City local game (specs/minigames/loteria.md)
+  final TuningMinigamesLoteria loteria;
+
   /// M21 Mumbai local game (specs/minigames/carrom.md, plans/M21_BOMBAJ.md bod 6)
   final TuningMinigamesCarrom carrom;
 
@@ -2451,6 +2455,7 @@ class TuningMinigames {
         'scopa': scopa.toJson(),
         'nard': nard.toJson(),
         'congklak': congklak.toJson(),
+        'loteria': loteria.toJson(),
         'carrom': carrom.toJson(),
         'futevolei': futevolei.toJson(),
         'pipa': pipa.toJson(),
@@ -5789,6 +5794,48 @@ class TuningMinigamesCongklak {
         'ai_think_s': aiThinkS,
         'sow_step_ms': sowStepMs,
         'sow_max_ms': sowMaxMs,
+      };
+}
+
+/// M22 Mexico City local game (specs/minigames/loteria.md)
+class TuningMinigamesLoteria {
+  TuningMinigamesLoteria._(_R r)
+      : rivals = r.i('rivals'),
+        rounds = r.i('rounds'),
+        aiMissPct = r.il('ai_miss_pct'),
+        starWins = r.i('star_wins'),
+        cards = r.sl('cards'),
+        callS = r.dl('call_s'),
+        timeCapS = r.i('time_cap_s');
+
+  /// NPCs at the table
+  int rivals;
+
+  int rounds;
+
+  /// chance an NPC overlooks its card by difficulty 1-5
+  List<int> aiMissPct;
+
+  /// rounds won for 3 stars (a win with fewer gives 2)
+  int starWins;
+
+  /// card 0-53, picture and i18n id; UI only
+  List<String> cards;
+
+  /// UI only: how long a card lies with the caller, difficulty 1-5
+  List<double> callS;
+
+  /// UI only
+  int timeCapS;
+
+  Map<String, Object> toJson() => {
+        'rivals': rivals,
+        'rounds': rounds,
+        'ai_miss_pct': aiMissPct,
+        'star_wins': starWins,
+        'cards': cards,
+        'call_s': callS,
+        'time_cap_s': timeCapS,
       };
 }
 

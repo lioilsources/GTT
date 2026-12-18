@@ -2218,6 +2218,8 @@ export class TuningMinigames {
   readonly scopa: TuningMinigamesScopa;
   readonly nard: TuningMinigamesNard;
   readonly congklak: TuningMinigamesCongklak;
+  /** M22 Mexico City local game (specs/minigames/loteria.md) */
+  readonly loteria: TuningMinigamesLoteria;
   /** M21 Mumbai local game (specs/minigames/carrom.md, plans/M21_BOMBAJ.md bod 6) */
   readonly carrom: TuningMinigamesCarrom;
   /** M10 Rio local games (plans/M10_RIO.md bod 6) */
@@ -2280,6 +2282,7 @@ export class TuningMinigames {
     this.scopa = new TuningMinigamesScopa(r.sub('scopa'));
     this.nard = new TuningMinigamesNard(r.sub('nard'));
     this.congklak = new TuningMinigamesCongklak(r.sub('congklak'));
+    this.loteria = new TuningMinigamesLoteria(r.sub('loteria'));
     this.carrom = new TuningMinigamesCarrom(r.sub('carrom'));
     this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
     this.pipa = new TuningMinigamesPipa(r.sub('pipa'));
@@ -2342,6 +2345,7 @@ export class TuningMinigames {
       scopa: this.scopa.toJson(),
       nard: this.nard.toJson(),
       congklak: this.congklak.toJson(),
+      loteria: this.loteria.toJson(),
       carrom: this.carrom.toJson(),
       futevolei: this.futevolei.toJson(),
       pipa: this.pipa.toJson(),
@@ -5221,6 +5225,45 @@ export class TuningMinigamesCongklak {
       ai_think_s: this.aiThinkS,
       sow_step_ms: this.sowStepMs,
       sow_max_ms: this.sowMaxMs,
+    };
+  }
+}
+
+/** M22 Mexico City local game (specs/minigames/loteria.md) */
+export class TuningMinigamesLoteria {
+  /** NPCs at the table */
+  rivals: number;
+  rounds: number;
+  /** chance an NPC overlooks its card by difficulty 1-5 */
+  aiMissPct: number[];
+  /** rounds won for 3 stars (a win with fewer gives 2) */
+  starWins: number;
+  /** card 0-53, picture and i18n id; UI only */
+  cards: string[];
+  /** UI only: how long a card lies with the caller, difficulty 1-5 */
+  callS: number[];
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.rivals = r.i('rivals');
+    this.rounds = r.i('rounds');
+    this.aiMissPct = r.il('ai_miss_pct');
+    this.starWins = r.i('star_wins');
+    this.cards = r.sl('cards');
+    this.callS = r.dl('call_s');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      rivals: this.rivals,
+      rounds: this.rounds,
+      ai_miss_pct: this.aiMissPct,
+      star_wins: this.starWins,
+      cards: this.cards,
+      call_s: this.callS,
+      time_cap_s: this.timeCapS,
     };
   }
 }
