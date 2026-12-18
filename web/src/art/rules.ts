@@ -90,6 +90,11 @@ export class ArtIndex {
     return this.first(`souvenirs/${id}.png`);
   }
 
+  /** Lotería card picture (specs/minigames/loteria.md): `minigames/loteria/<id>.png` or null (plain face). */
+  loteriaCard(id: string): string | null {
+    return this.first(`minigames/loteria/${id}.png`);
+  }
+
   /**
    * UI icon (specs/art.md v3 "Ikony UI"): `ui/<id>.png`, a white glyph on alpha tinted by today's
    * colour, or null (today's glyph, emoji or shape).
