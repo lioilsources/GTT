@@ -1,7 +1,8 @@
 # Domino
 
 **version: 1** · engine `tiles` · P0 · vektory `vectors/domino.json` · kontrakt
-`specs/minigames/README.md` · plán: `plans/M13_HAVANA.md` bod 6 (místní hry) · parita F-190 · jen Havana
+`specs/minigames/README.md` · plán: `plans/M13_HAVANA.md` bod 6 (místní hry) · parita F-190 · Havana a Miami
+(`plans/M23_MIAMI.md` bod 6: stejná hra u stolků v Domino Parku na Calle Ocho, beze změny pravidel)
 
 ## Účel
 
