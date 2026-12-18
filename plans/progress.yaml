@@ -701,7 +701,8 @@ items:
   - {id: M25-S2, milestone: M25, name: "Soul v klientech: registrace, balíček, paleta stylu U (F-214)", size: M, status: todo}
   - {id: M25-S3, milestone: M25, name: "grafika Soulu: style check U, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M25-S4, milestone: M25, name: "místní vozidla (Soul)", size: M, status: todo}
-  - {id: M25-S5, milestone: M25, name: "místní minihra Soulu: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M25-S5, milestone: M25, name: "místní minihra Soulu: yut nori", size: L, status: wip, started: 2026-12-18T04:40,
+     evidence: "Yut nori (F-217): specs/minigames/yutnori.md v1, vectors/yutnori.json (7 případů); pravidla a AI shodné v obou klientech podle vektorů, celá hra přes obrazovku F v pěti velikostech a přes W na výšku i na šířku; PR #733 (spec, tuning, texty, tokeny, katalog), #741 (W), #742 (F); simulace po 1500 hrách na dvojici úrovní: vždy skončilo, 3 proti 1 66 %, 5 proti 3 55 % (hra stojí hodně na hůlkách); Ol1n vybral yut nori 2026-12-18; grafika kreslená kódem; chybí spot v content/cities/seoul (čeká na balíček Soulu, M25-S1); na Ol1novi: zahrát si na telefonu a posoudit obtížnost"}
   - {id: M25-S6, milestone: M25, name: "skity a pas (Soul)", size: M, status: todo}
   - {id: M25-S7, milestone: M25, name: "rádio (Soul)", size: S, status: todo}
   - {id: M25-S8, milestone: M25, name: "Spolu: místnost (Soul), nasazení serveru", size: S, status: todo}

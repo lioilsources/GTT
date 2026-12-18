@@ -504,7 +504,7 @@ describe.skipIf(cities.length === 0)('bridge railings keep the car on the deck',
 // Bank to bank over every bridge keeps the car on the deck; onto a deck only from its ramp (a
 // road under it passes through on layer 0); driving off the bank into water is a fall and a tow.
 
-const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'cairo'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
+const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
 const isGroundRoad = (e: RoadEdge): boolean => e.isGround && !e.bridge && !e.stairs;
 
 /** A shared world per city (chunks stay loaded); each run spawns the car anew. */
