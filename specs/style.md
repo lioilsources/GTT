@@ -79,6 +79,48 @@ Oproti P (Buenos Aires) sytější teplé zdi a červený kámen místo krémov�
 fialová patří jen stromům. Zatím jen paleta a přepínače v `style`, vlastní efekt (stíny
 vystřihovaných praporků papel picado přes ulice, bez textu) až s vyšší verzí po style checku
 (`plans/M22_MEXICO_CITY.md`).
+Bangkok (M27) = **W, zlato a khlong** (zlatá a rumělková z chrámových střech, zelené a oranžové
+glazované tašky a bílé štuky čedí na fasádách, hnědá řeka Čao Praja, sytá tropická zeleň parků,
+šedý beton estakád na mostovkách, růžová a zelenožlutá z taxíků jako akcenty fasád, zlaté
+památky; plné ploché výplně, vržené stíny a zebry jako styl A). Oproti O (Jakarta) zlato
+a glazované tašky místo batiky a terakoty. Zatím jen paleta a přepínače v `style`, vlastní efekt
+(třpyt zlata a skleněné mozaiky na střechách bez postav) až s vyšší verzí po style checku
+(`plans/M27_BANGKOK.md`).
+Bombaj (M21) = **Q, gotika a monzun** (buvolí a modrošedý čedič viktoriánské gotiky Fortu,
+tmavý teak, vybledlé art deco krémové a mátové omítky podél Oválu, šedozelené monzunové moře,
+mokrý tmavý asfalt, žlutá z černožlutých taxíků na středových čarách, aksamitníková oranž na
+památkách; plné ploché výplně, vržené stíny a zebry jako styl A). Oproti I (Havana) tmavší kámen
+a monzunová šeď místo slunných pastelů. Zatím jen paleta a přepínače v `style`, vlastní efekt
+(monzunový déšť a lesk vozovky) až s vyšší verzí po style checku (`plans/M21_BOMBAJ.md`).
+Sydney (M24) = **T, pískovec a přístav** (medově žlutý sydneyský pískovec The Rocks a CBD,
+terakotové střechy federačních domů, temně modrý přístav Port Jackson, šedozelená blahovičníků
+v parcích, ocelově šedý most, bílé středové čáry, zelená trajektů na památkách a zlatá jako akcent
+fasád, ostré jižní světlo; plné ploché výplně, vržené stíny a zebry jako styl A). Oproti M (Řím)
+chladnější modrá voda a žlutší kámen místo terakoty a travertinu; bez napodobování domorodého
+umění. Zatím jen paleta a přepínače v `style`, vlastní efekt (třpyt přístavu) až s vyšší verzí
+po style checku (`plans/M24_SYDNEY.md`).
+Miami (M23) = **S, MiMo a soumrak** (jasně bílý beton tropického modernismu jako podklad,
+tyrkysová laguna Biscayne Bay, plameňáková růžová na památkách, mátová, citronová, akvamarínová
+a soumrakově oranžová na fasádách, palmová zeleň parků, písek pláží na náměstích, betonové hráze
+causeways, žluté středové čáry amerických silnic, soumrakově fialové stíny; plné ploché výplně,
+vržené stíny a zebry jako styl A). Oproti I (Havana) světlý bílý podklad a tyrkys místo
+vybledlých koloniálních pastelů, oproti H (Hongkong) bez neonové noci. Zatím jen paleta
+a přepínače v `style`, vlastní efekt (soumrakový gradient a odlesk na vodě) až s vyšší verzí
+po style checku (`plans/M23_MIAMI.md`).
+Káhira (M26) = **V, mašrabíja a nilský prach** (šedobéžový vápenec a pískovec mamlúckých staveb,
+prašně okrové omítky Downtownu, tmavé dřevo mřížovaných oken mašrabíja jako akcent fasád, nilská
+modrozelená voda, papyrusová zeleň parků, prašný teplý asfalt, zlaté památky jako akcent minaretů,
+opar a teplé nízké světlo; plné ploché výplně, vržené stíny a zebry jako styl A). Oproti N
+(Teherán) bez tyrkysových dlaždic, prašnější a světlejší, oproti F (Istanbul) bez modré íznické
+dlaždice. Zatím jen paleta a přepínače v `style`, vlastní efekt (stíny mřížek mašrabíja na
+chodnících) až s vyšší verzí po style checku (`plans/M26_KAHIRA.md`).
+Soul (M25) = **U, dančchong a sklo** (světlý čistý podklad, tmavě šedé taškové střechy hanoků,
+světlé dřevo a bílé omítky, chladné modrošedé sklo věží na fasádách, borovicová zeleň Namsanu,
+modrý potok Cheonggyecheon, čistý světlý asfalt, rumělková z malby dančchong na palácích a branách
+a její zelená na měděných prvcích modelů; plné ploché výplně, vržené stíny a zebry jako styl A).
+Oproti D (Tokio) teplejší dřevo a pestré malby trámů místo neonů. Zatím jen paleta a přepínače
+v `style`, vlastní efekt (vzor dančchong na okapech bez textu) až s vyšší verzí po style checku
+(`plans/M25_SOUL.md`).
 Barvy jsou v `design/tokens.json` → `color.city.<city>`, čísla efektu v `content/tuning.yaml` →
 `style`. Pole `style: style.yaml` v `city.yaml` je zatím jen odkaz na tento dokument; soubor
 nevzniká, protože barvy a čísla mají svá místa.

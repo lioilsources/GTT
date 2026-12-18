@@ -88,11 +88,11 @@ placený balíček (`docs/city-purchases.md`).
 | Bod | PR | Stav |
 |---|---|---|
 | 1 balíček | shared/bangkok-pack | čeká na Ol1na (pack-bangkok-9e8210c55afd, validate projde) |
-| 2 klienti | – | čeká |
-| 3 styl W | – | čeká |
+| 2 klienti | #738 #745 #746 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-bangkok-13e9a6447c5e) |
+| 3 styl W | shared/bangkok-clients | paleta V1 (`color.city.bangkok`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | – | čeká (výběr na Ol1novi) |
+| 6 minihry | shared/makruk | rozpracováno: mak ruk (F-220, `specs/minigames/makruk.md`, rozhodnutí Ol1na 2026-12-18) |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |

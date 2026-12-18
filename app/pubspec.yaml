@@ -120,8 +120,14 @@ dependencies:
     path: ../packages/mg_nard
   mg_congklak:
     path: ../packages/mg_congklak
+  mg_loteria:
+    path: ../packages/mg_loteria
+  mg_yutnori:
+    path: ../packages/mg_yutnori
   mg_xiangqi:
     path: ../packages/mg_xiangqi
+  mg_makruk:
+    path: ../packages/mg_makruk
   mg_petanque:
     path: ../packages/mg_petanque
   mg_snooker:
@@ -201,6 +207,8 @@ flutter:
     - assets/shared/assets/cities/nyc/surface/
     - assets/shared/assets/cities/prague/surface/
     - assets/shared/assets/souvenirs/
+    # Lotería card pictures (specs/minigames/loteria.md)
+    - assets/shared/assets/minigames/loteria/
     - assets/shared/assets/garage/decals/
     - assets/shared/assets/garage/wheels/
     - assets/shared/assets/ui/

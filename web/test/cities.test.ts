@@ -122,21 +122,23 @@ describe('start city (specs/cities.md "Výchozí město")', () => {
   });
 
   it('M21–M27 cities follow Buenos Aires in CityId order (plans/M21_BOMBAJ.md … M27_BANGKOK.md)', () => {
-    const order = ['buenosaires', 'mexicocity'].map((id) => cityIdValues.indexOf(id as never));
+    const order = ['buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul'].map((id) => cityIdValues.indexOf(id as never));
     expect(order.every((x) => x >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    for (const id of ['mexicocity']) {
+    for (const id of ['mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo', 'seoul']) {
       expect(pickStartCity(id, 'buenosaires', cityIdValues)).toBe(id);
       expect(new URL(cityUrl('https://example.test/?city=nyc', id)).searchParams.get('city')).toBe(id);
     }
   });
 
-  for (const [id, side] of [['havana', 'right'], ['paris', 'right'], ['london', 'left'], ['berlin', 'right'], ['rome', 'right'], ['tehran', 'right'], ['jakarta', 'left'], ['buenosaires', 'right'], ['mexicocity', 'right']] as const) {
+  for (const [id, side] of [['havana', 'right'], ['paris', 'right'], ['london', 'left'], ['berlin', 'right'], ['rome', 'right'], ['tehran', 'right'], ['jakarta', 'left'], ['buenosaires', 'right'], ['mexicocity', 'right'], ['bangkok', 'left'], ['mumbai', 'left'], ['sydney', 'left'], ['miami', 'right'], ['cairo', 'right'], ['seoul', 'right']] as const) {
     it.skipIf(!existsSync(join(root, 'build', 'packs', id, 'manifest.pb')))(`${id} pack: own cityId, ${side}-hand traffic, garage and spots`, async () => {
       const dir = join(root, 'build', 'packs', id);
       const city = await City.load({ read: async (p) => new Uint8Array(readFileSync(join(dir, p))) });
       expect(city.manifest.cityId).toBe(id);
       expect(city.manifest.driveSide).toBe(side);
+      // Miami (M23) drives in miles and mph like New York, London in mph too; the others are metric.
+      expect(city.imperial).toBe(id === 'miami' || id === 'london');
       expect(city.spots.items.length).toBeGreaterThan(30);
       expect(city.spots.items.some((s) => s.kind === 'garage')).toBe(true);
     });
