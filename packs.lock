@@ -73,10 +73,10 @@ packs:
         sha256: 3ea4510f15f7f17c963a275fb4c54bc9193e06ce3d188fb0ec4c4c5ac3a3f1cb
         overture_release: 2026-11-18.0
     mumbai:
-        version: 88f80d9cdf80
-        tag: pack-mumbai-88f80d9cdf80
-        asset: mumbai-88f80d9cdf80.tar.gz
-        sha256: 88f80d9cdf802d41174102f94e5b2e9f5ad2c16c2298d57f5af185f80369c066
+        version: 2672c71f6f64
+        tag: pack-mumbai-2672c71f6f64
+        asset: mumbai-2672c71f6f64.tar.gz
+        sha256: 2672c71f6f64d53c5a2d42a2b2ea49fc64ce584156eddcfe87cbd9fc2b6f7e82
         overture_release: 2026-11-18.0
     nyc:
         version: 54e8c674bf47
