@@ -1053,6 +1053,16 @@ abstract final class Tokens {
   static const int colorYutnoriMovable = 0xFFF7C531;
   static const int colorYutnoriTarget = 0xFF1FA39B;
   static const int colorYutnoriLast = 0xFFF2994A;
+  static const int colorMakrukBoard = 0xFFD8B47C;
+  static const int colorMakrukLine = 0xFF5B3D1E;
+  static const int colorMakrukZone = 0xFFC9A167;
+  static const int colorMakrukLight = 0xFFF7EBD0;
+  static const int colorMakrukLightEdge = 0xFF7A5A2E;
+  static const int colorMakrukDark = 0xFF3A2618;
+  static const int colorMakrukDarkEdge = 0xFF14100C;
+  static const int colorMakrukHighlight = 0xFFF7C531;
+  static const int colorMakrukDot = 0xFF2F6E5A;
+  static const int colorMakrukLast = 0xFFF2994A;
   static const int colorPetanqueGround = 0xFFD9B98C;
   static const int colorPetanqueGroundShade = 0xFFC9A574;
   static const int colorPetanquePebble = 0xFFB08D5E;

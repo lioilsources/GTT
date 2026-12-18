@@ -268,6 +268,23 @@ describe('style A flat vector (specs/style.md v2)', () => {
     expect(cityFlag(st.risograph, 'buenosaires', false)).toBe(false);
   });
 
+  it('seoul (style U): own skin from color.city.seoul; shadows and zebras on, risograph off', () => {
+    const p = cityPalette('seoul');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('hongkong'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCitySeoulLand));
+    expect(p.water).toEqual(rgba(tokens.colorCitySeoulWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCitySeoulAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCitySeoulLandmark));
+    expect(p.facades).toEqual(tokens.colorCitySeoulFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCitySeoulRoof));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCitySeoulCastShadow));
+    expect(cityFlag(st.castShadow, 'seoul', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'seoul', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'seoul', false)).toBe(false);
+  });
+
   it('cairo (style V): own skin from color.city.cairo; shadows and zebras on, risograph off', () => {
     const p = cityPalette('cairo');
     expect(p).not.toBe(dayPalette);

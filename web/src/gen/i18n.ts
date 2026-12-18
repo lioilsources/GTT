@@ -1613,6 +1613,14 @@ export type MessageKey =
   | "yutnoriDone"
   | "yutnoriLeft"
   | "yutnoriByRace"
+  | "mg_makruk"
+  | "makrukRules1"
+  | "makrukRules2"
+  | "makrukRules3"
+  | "makrukCheck"
+  | "makrukPromote"
+  | "makrukMaterial"
+  | "makrukCount"
   | "mg_tawla"
   | "tawlaRules1"
   | "tawlaRules2"
@@ -4105,6 +4113,14 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     yutnoriDone: "V cíli",
     yutnoriLeft: "Zbývá cesty: {you} : {rival}",
     yutnoriByRace: "Došel čas: rozhoduje kratší zbývající cesta.",
+    mg_makruk: "Mak ruk",
+    makrukRules1: "Mak ruk na stolku u stánku v soi: hraješ světlými kameny zespodu a začínáš, klepnutím na kámen uvidíš, kam smí.",
+    makrukRules2: "Khun jde o jedno pole kamkoli, met o jedno šikmo, khon šikmo nebo rovně vpřed, ma skáče jako jezdec a rua jezdí jako věž. Bia jde vpřed, bere šikmo vpřed a na třetí řadě od soupeře se promění v met.",
+    makrukRules3: "Dej tmavému khunovi mat. Pat je remíza, stejně jako 64 půltahů bez braní a bez tahu bií; zbude-li soupeři samotný khun, máš na mat 32 půltahů.",
+    makrukCheck: "Šach!",
+    makrukPromote: "Bia se mění v met",
+    makrukMaterial: "Materiál {player} : {ai}",
+    makrukCount: "Samotný khun: půltah {n} z {max}",
     mg_tawla: "Tawla",
     tawlaRules1: "Tawla 31 jako v káhirské kavárně: všech tvých 15 světlých kamenů začíná na jednom klínu. Doveď je kolem desky do svého domu (tyrkysově označený) a vyveď je ven. Klepni na kámen a pak na cíl.",
     tawlaRules2: "Každá kostka posune jeden kámen, dvojice se hraje čtyřikrát. Nikdo se nevyhazuje: klín drží i jediný kámen a kde stojí soupeř, tam nesmíš. Druhý kámen opustí start, až když první mine soupeřův start.",
@@ -6595,6 +6611,14 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     yutnoriDone: "Finished",
     yutnoriLeft: "Way left: {you} : {rival}",
     yutnoriByRace: "Out of time: the shorter way left decides.",
+    mg_makruk: "Mak ruk",
+    makrukRules1: "Mak ruk at a street-side table: you play the light pieces from the bottom and move first; tap a piece to see where it can go.",
+    makrukRules2: "The khun steps one square any way, the met one square diagonally, the khon diagonally or straight ahead, the ma jumps like a knight and the rua slides like a rook. A bia steps forward, captures diagonally forward and becomes a met on the third row from the far side.",
+    makrukRules3: "Checkmate the dark khun. Stalemate is a draw, and so are 64 plies without a capture or a bia move; with a bare khun left, the other side has 32 plies to mate.",
+    makrukCheck: "Check!",
+    makrukPromote: "The bia becomes a met",
+    makrukMaterial: "Material {player} : {ai}",
+    makrukCount: "Bare khun: ply {n} of {max}",
     mg_tawla: "Tawla",
     tawlaRules1: "Tawla 31 as in a Cairo café: all 15 of your light men start on one point. Bring them round the board into your home quarter (marked in turquoise) and bear them off. Tap a man, then where it goes.",
     tawlaRules2: "Each die moves one man; a double is played four times. Nobody is hit: one man is enough to hold a point, and you may not land where the opponent stands. Your second man leaves the start only once the first has passed the opponent's start.",

@@ -1544,6 +1544,15 @@
   flutter: todo
   web: todo
 
+- id: F-220
+  name: "Mak ruk (Bangkok local, engine board, thajské šachy 8 × 8, proměna bie v met na třetí řadě, pat remíza, zjednodušené počítání: 64 tichých půltahů, samotný khun 32 půltahů)"
+  level: P0
+  spec: specs/minigames/makruk.md@1
+  vectors: vectors/makruk.json
+  lead: web
+  flutter: todo
+  web: todo
+
 - id: F-222
   name: "Tawla (Cairo local, engine board, egyptská 31: všech 15 kamenů z jednoho klínu, bez vyhazování, klín drží jediný kámen, zákaz zdi šesti, skóre = soupeřovy kameny na desce, bez sázek)"
   level: P0
