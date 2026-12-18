@@ -1494,3 +1494,12 @@
   lead: web
   flutter: todo
   web: todo
+
+- id: F-217
+  name: "Yut nori (Seoul local, engine board, čtyři hůlky, zpětné do, čtyři figurky, zkratky přes rohy a střed, hod navíc za yut, mo a vyhození)"
+  level: P0
+  spec: specs/minigames/yutnori.md@1
+  vectors: vectors/yutnori.json
+  lead: web
+  flutter: todo
+  web: todo

@@ -1593,6 +1593,26 @@ export type MessageKey =
   | "loteriaCard_abanico"
   | "loteriaCard_escoba"
   | "loteriaCard_organillo"
+  | "mg_yutnori"
+  | "yutnoriRules1"
+  | "yutnoriRules2"
+  | "yutnoriRules3"
+  | "yutnoriThrow"
+  | "yutnoriDo"
+  | "yutnoriGae"
+  | "yutnoriGeol"
+  | "yutnoriYut"
+  | "yutnoriMo"
+  | "yutnoriBackDo"
+  | "yutnoriAgainYut"
+  | "yutnoriAgainMo"
+  | "yutnoriCaught"
+  | "yutnoriLost"
+  | "yutnoriPick"
+  | "yutnoriHome"
+  | "yutnoriDone"
+  | "yutnoriLeft"
+  | "yutnoriByRace"
   | "lm_corcovado_summit_title"
   | "lm_corcovado_summit_text"
   | "lm_sugarloaf_title"
@@ -2176,8 +2196,6 @@ export type MessageKey =
   | "lm_al_azhar_mosque_text"
   | "lm_al_muizz_street_title"
   | "lm_al_muizz_street_text"
-  | "lm_wikala_al_ghouri_title"
-  | "lm_wikala_al_ghouri_text"
   | "lm_bab_zuweila_title"
   | "lm_bab_zuweila_text"
   | "lm_bab_al_futuh_title"
@@ -2196,8 +2214,6 @@ export type MessageKey =
   | "lm_muhammad_ali_mosque_text"
   | "lm_ibn_tulun_mosque_title"
   | "lm_ibn_tulun_mosque_text"
-  | "lm_gayer_anderson_museum_title"
-  | "lm_gayer_anderson_museum_text"
   | "lm_manial_palace_title"
   | "lm_manial_palace_text"
   | "lm_nilometer_title"
@@ -2210,6 +2226,10 @@ export type MessageKey =
   | "lm_ben_ezra_synagogue_text"
   | "lm_amr_ibn_al_as_mosque_title"
   | "lm_amr_ibn_al_as_mosque_text"
+  | "lm_great_pyramid_title"
+  | "lm_great_pyramid_text"
+  | "lm_great_sphinx_title"
+  | "lm_great_sphinx_text"
   | "lm_sydney_harbour_bridge_title"
   | "lm_sydney_harbour_bridge_text"
   | "lm_circular_quay_title"
@@ -3953,6 +3973,26 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     loteriaCard_abanico: "El abanico",
     loteriaCard_escoba: "La escoba",
     loteriaCard_organillo: "El organillo",
+    mg_yutnori: "Yut nori",
+    yutnoriRules1: "Hoď čtyřmi hůlkami: kolik jich padne plochou stranou nahoru, o tolik stanic jde figurka (do 1, gae 2, geol 3, yut 4). Žádná plochá je mo, 5. Po yutu a mo házíš znovu.",
+    yutnoriRules2: "Klepni na figurku nebo na tácek domova a pak na cíl. Zastavíš-li na rohu, jdeš příště zkratkou po úhlopříčce; ze středu vede nejkratší cesta do cíle. Tvoje figurky na jedné stanici jdou dál spolu.",
+    yutnoriRules3: "Doskočíš-li na soupeře, jeho figurky jdou domů a ty házíš znovu. Označená hůlka sama plochou nahoru je zpětné do: o stanici zpět. Kdo první přivede všechny čtyři figurky kolem přes start, vyhrál.",
+    yutnoriThrow: "Hoď hůlkami",
+    yutnoriDo: "do 1",
+    yutnoriGae: "gae 2",
+    yutnoriGeol: "geol 3",
+    yutnoriYut: "yut 4",
+    yutnoriMo: "mo 5",
+    yutnoriBackDo: "zpětné do −1",
+    yutnoriAgainYut: "Yut! Házíš znovu",
+    yutnoriAgainMo: "Mo! Házíš znovu",
+    yutnoriCaught: "Vyhozeno! Házíš znovu",
+    yutnoriLost: "Zpětné do a nic na desce: propadá",
+    yutnoriPick: "Klepni na figurku a pak, kam má jít",
+    yutnoriHome: "Doma",
+    yutnoriDone: "V cíli",
+    yutnoriLeft: "Zbývá cesty: {you} : {rival}",
+    yutnoriByRace: "Došel čas: rozhoduje kratší zbývající cesta.",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "Žulový štít 710 metrů nad městem, na jehož vrcholu stojí socha s rozpřaženými pažemi. Z terasy na konci lesní silnice vidíš záliv, lagunu i všechny pláže najednou.",
     lm_sugarloaf_title: "Sugarloaf Mountain",
@@ -4536,8 +4576,6 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_al_azhar_mosque_text: "Založena roku 970, krátce po samotném městě, a vyrostla v jednu z nejstarších dosud fungujících univerzit na světě. Nad nádvořím z bílého mramoru se zvedá pět minaretů z různých století.",
     lm_al_muizz_street_title: "Al-Muizz Street",
     lm_al_muizz_street_text: "Hlavní ulice středověké Káhiry vede kilometr od brány k bráně kolem mešit, škol, kašen a paláců. Takhle hustá řada mamlúckých a fátimovských staveb nemá v islámském světě obdoby.",
-    lm_wikala_al_ghouri_title: "Wikala al-Ghouri",
-    lm_wikala_al_ghouri_text: "Zájezdní dům pro kupce postavený roku 1505 pro sultána al-Ghúrího má sklady dole a pokoje nahoře kolem vysokého dvora. Dnes se na dvoře konají večery hudby a točících se tanečníků tanoura.",
     lm_bab_zuweila_title: "Bab Zuweila",
     lm_bab_zuweila_text: "Jižní brána fátimovských hradeb z roku 1092, na jejíž věže o tři století později přibyly dva minarety. Z jejich vrcholu je výhled na kupole a střechy starého města.",
     lm_bab_al_futuh_title: "Bab al-Futuh",
@@ -4556,8 +4594,6 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_muhammad_ali_mosque_text: "Stavěla se od roku 1830 na nejvyšším místě citadely, s tenkými minarety a kaskádou kupolí v osmanském stylu. Podle alabastrových stěn se jí říká Alabastrová mešita a z dálky určuje panorama města.",
     lm_ibn_tulun_mosque_title: "Mosque of Ibn Tulun",
     lm_ibn_tulun_mosque_text: "Dokončena roku 879 a je nejstarší mešitou Káhiry v původní podobě. Obrovské nádvoří s arkádami obklopuje kašnu a na neobvyklý minaret vede zvenku točité schodiště.",
-    lm_gayer_anderson_museum_title: "Gayer-Anderson Museum",
-    lm_gayer_anderson_museum_text: "Dva domy ze šestnáctého a sedmnáctého století spojené u zdi mešity Ibn Túlúna. Sběratel je zaplnil koberci, nábytkem a kuriozitami a jejich pokoje s mřížovanými okny se objevily ve filmu s Jamesem Bondem.",
     lm_manial_palace_title: "Manial Palace",
     lm_manial_palace_text: "Princův palác na ostrově Roda stavěný od roku 1899 mísí osmanský, perský, maurský i evropský styl. Síně s obklady a vyřezávanými stropy stojí v zahradách s banyány a palmami.",
     lm_nilometer_title: "Nilometer",
@@ -4570,6 +4606,10 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_ben_ezra_synagogue_text: "Synagoga ve Staré Káhiře, jejíž sklad Geniza téměř tisíc let uchovával na 300 000 zlomků rukopisů. Vyprávějí o každodenním životě, obchodu a dopisech napříč středověkým Středomořím.",
     lm_amr_ibn_al_as_mosque_title: "Mosque of Amr ibn al-As",
     lm_amr_ibn_al_as_mosque_text: "Založena roku 642 v srdci Fustátu, prvního arabského hlavního města Egypta, a je nejstarším místem mešity v Africe. Mnohokrát přestavěná je dnes širokou síní se zhruba dvěma sty sloupy.",
+    lm_great_pyramid_title: "Great Pyramid of Giza",
+    lm_great_pyramid_text: "Postavena pro faraona Chufua kolem roku 2560 před naším letopočtem z asi dvou milionů kamenných bloků a téměř čtyři tisíce let byla nejvyšší stavbou na Zemi. Jako jediný ze sedmi divů starověkého světa stojí dodnes.",
+    lm_great_sphinx_title: "Great Sphinx of Giza",
+    lm_great_sphinx_text: "Lev s lidskou hlavou vytesaný přímo do vápencového podloží plošiny před více než 4 500 lety. Se 73 metry délky je největší sochou z jednoho kusu skály na světě a pouštní písek ho po staletí zasypával až po ramena.",
     lm_sydney_harbour_bridge_title: "Sydney Harbour Bridge",
     lm_sydney_harbour_bridge_text: "Ocelový oblouk otevřený v roce 1932, kterému Sydneyští dodnes říkají Ramínko. Mostovka nese osm jízdních pruhů, dvě koleje, chodník a cyklostezku 49 metrů nad přístavem.",
     lm_circular_quay_title: "Circular Quay",
@@ -6311,6 +6351,26 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     loteriaCard_abanico: "El abanico",
     loteriaCard_escoba: "La escoba",
     loteriaCard_organillo: "El organillo",
+    mg_yutnori: "Yut nori",
+    yutnoriRules1: "Throw the four sticks: as many as land flat side up, that many stations your piece goes (do 1, gae 2, geol 3, yut 4). None flat is mo, 5. After yut and mo you throw again.",
+    yutnoriRules2: "Tap a piece or your home tray, then a target. Stop on a corner and next time you take the shortcut along the diagonal; from the centre the shortest way leads home. Your pieces on one station move on together.",
+    yutnoriRules3: "Land on the opponent and its pieces go back home, and you throw again. The marked stick alone flat side up is back-do: one station back. Bring all four pieces round past the start first to win.",
+    yutnoriThrow: "Throw the sticks",
+    yutnoriDo: "do 1",
+    yutnoriGae: "gae 2",
+    yutnoriGeol: "geol 3",
+    yutnoriYut: "yut 4",
+    yutnoriMo: "mo 5",
+    yutnoriBackDo: "back-do −1",
+    yutnoriAgainYut: "Yut! Throw again",
+    yutnoriAgainMo: "Mo! Throw again",
+    yutnoriCaught: "Caught! Throw again",
+    yutnoriLost: "Back-do with nothing on the board: lost",
+    yutnoriPick: "Tap a piece, then where it goes",
+    yutnoriHome: "Home",
+    yutnoriDone: "Finished",
+    yutnoriLeft: "Way left: {you} : {rival}",
+    yutnoriByRace: "Out of time: the shorter way left decides.",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "A granite peak 710 metres above the city, crowned by a statue with open arms. From the terrace at the end of the forest road you see the bay, the lagoon and every beach at once.",
     lm_sugarloaf_title: "Sugarloaf Mountain",
@@ -6894,8 +6954,6 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_al_azhar_mosque_text: "Founded in 970, soon after the city itself, it grew into one of the oldest working universities in the world. Five minarets from different centuries rise above its white marble courtyard.",
     lm_al_muizz_street_title: "Al-Muizz Street",
     lm_al_muizz_street_text: "The main street of medieval Cairo runs a kilometre from gate to gate past mosques, schools, fountains and palaces. Its stretch of Mamluk and Fatimid buildings is one of the densest in the Islamic world.",
-    lm_wikala_al_ghouri_title: "Wikala al-Ghouri",
-    lm_wikala_al_ghouri_text: "A merchants' inn built in 1505 for the sultan al-Ghouri, with storerooms below and lodgings above a tall courtyard. Today the courtyard hosts evenings of music and whirling tanoura dancers.",
     lm_bab_zuweila_title: "Bab Zuweila",
     lm_bab_zuweila_text: "The southern gate of the Fatimid walls, built in 1092, with two minarets added on its towers three centuries later. Climbing them gives a view over the domes and roofs of the old city.",
     lm_bab_al_futuh_title: "Bab al-Futuh",
@@ -6914,8 +6972,6 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_muhammad_ali_mosque_text: "Built from 1830 on the highest point of the Citadel, with pencil-thin minarets and cascading domes in Ottoman style. Its alabaster walls gave it the name Alabaster Mosque, and it marks the skyline from afar.",
     lm_ibn_tulun_mosque_title: "Mosque of Ibn Tulun",
     lm_ibn_tulun_mosque_text: "Finished in 879, it is the oldest mosque in Cairo that keeps its original form. A vast arcaded courtyard surrounds a fountain, and an outside spiral staircase winds up its unusual minaret.",
-    lm_gayer_anderson_museum_title: "Gayer-Anderson Museum",
-    lm_gayer_anderson_museum_text: "Two sixteenth- and seventeenth-century houses joined together against the wall of Ibn Tulun. A collector filled them with carpets, furniture and curios, and their latticed rooms appeared in a James Bond film.",
     lm_manial_palace_title: "Manial Palace",
     lm_manial_palace_text: "A prince's palace on Roda Island built from 1899, mixing Ottoman, Persian, Moorish and European styles. Its halls of tiles and carved ceilings stand among gardens of banyan trees and palms.",
     lm_nilometer_title: "Nilometer",
@@ -6928,6 +6984,10 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_ben_ezra_synagogue_text: "A synagogue in Old Cairo whose storeroom, the Geniza, kept some 300,000 manuscript fragments for nearly a thousand years. They tell of everyday life, trade and letters across the medieval Mediterranean.",
     lm_amr_ibn_al_as_mosque_title: "Mosque of Amr ibn al-As",
     lm_amr_ibn_al_as_mosque_text: "Founded in 642 at the heart of Fustat, the first Arab capital of Egypt, it is the oldest mosque site in Africa. Rebuilt many times, it is now a wide hall of some two hundred columns.",
+    lm_great_pyramid_title: "Great Pyramid of Giza",
+    lm_great_pyramid_text: "Built for the pharaoh Khufu around 2560 BC from some two million stone blocks, it was the tallest structure on Earth for almost four thousand years. It is the last of the Seven Wonders of the Ancient World still standing.",
+    lm_great_sphinx_title: "Great Sphinx of Giza",
+    lm_great_sphinx_text: "A lion with a human head, carved straight from the limestone bedrock of the plateau more than 4,500 years ago. At 73 metres long it is the largest monolithic statue in the world, and for centuries desert sand buried it up to the shoulders.",
     lm_sydney_harbour_bridge_title: "Sydney Harbour Bridge",
     lm_sydney_harbour_bridge_text: "The steel arch opened in 1932 and Sydneysiders still call it the Coathanger. Its deck carries eight traffic lanes, two railway tracks, a footway and a cycleway 49 metres above the harbour.",
     lm_circular_quay_title: "Circular Quay",
