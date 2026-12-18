@@ -1065,6 +1065,19 @@ minigames:
     ai_think_s: 0.9             # UI only
     sow_step_ms: 110            # UI only: one shell
     sow_max_ms: 4200            # UI only: a long lap speeds up to fit
+  # M22 Mexico City local game (specs/minigames/loteria.md)
+  loteria:
+    rivals: 3                   # NPCs at the table
+    rounds: 3
+    ai_miss_pct: [40, 25, 14, 7, 3]  # chance an NPC overlooks its card by difficulty 1-5
+    star_wins: 3                # rounds won for 3 stars (a win with fewer gives 2)
+    cards: [ajolote, colibri, mariposa, xolo, jaguar, quetzal, guajolote, chapulin, tortuga, burro, elote,
+      taco, tamal, concha, churro, aguacate, chile, tuna, molcajete, comal, olla, pinata, papel, alebrije,
+      mascara, trompo, balero, papalote, canica, matraca, guitarra, trompeta, marimba, sombrero, sarape,
+      huarache, trajinera, bicicleta, globo, farol, fuente, volcan, biznaga, maguey, cempasuchil, nube,
+      rayo, arcoiris, llave, reloj, vela, abanico, escoba, organillo]  # card 0-53, picture and i18n id; UI only
+    call_s: [5.0, 4.5, 4.0, 3.5, 3.0]  # UI only: how long a card lies with the caller, difficulty 1-5
+    time_cap_s: 600             # UI only
   # M10 Rio local games (plans/M10_RIO.md bod 6)
   futevolei:
     half_width: 450                    # cm, one half of the beach court
