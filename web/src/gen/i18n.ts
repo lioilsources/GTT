@@ -1522,6 +1522,77 @@ export type MessageKey =
   | "congklakTook"
   | "congklakLeft"
   | "congklakPick"
+  | "mg_loteria"
+  | "loteriaRules1"
+  | "loteriaRules2"
+  | "loteriaRules3"
+  | "loteriaRival1"
+  | "loteriaRival2"
+  | "loteriaRival3"
+  | "loteriaShout"
+  | "loteriaRound"
+  | "loteriaCaller"
+  | "loteriaWins"
+  | "loteriaRoundWon"
+  | "loteriaNoWinner"
+  | "loteriaNextRound"
+  | "loteriaFoul"
+  | "loteriaFalse"
+  | "loteriaStats"
+  | "loteriaCard_ajolote"
+  | "loteriaCard_colibri"
+  | "loteriaCard_mariposa"
+  | "loteriaCard_xolo"
+  | "loteriaCard_jaguar"
+  | "loteriaCard_quetzal"
+  | "loteriaCard_guajolote"
+  | "loteriaCard_chapulin"
+  | "loteriaCard_tortuga"
+  | "loteriaCard_burro"
+  | "loteriaCard_elote"
+  | "loteriaCard_taco"
+  | "loteriaCard_tamal"
+  | "loteriaCard_concha"
+  | "loteriaCard_churro"
+  | "loteriaCard_aguacate"
+  | "loteriaCard_chile"
+  | "loteriaCard_tuna"
+  | "loteriaCard_molcajete"
+  | "loteriaCard_comal"
+  | "loteriaCard_olla"
+  | "loteriaCard_pinata"
+  | "loteriaCard_papel"
+  | "loteriaCard_alebrije"
+  | "loteriaCard_mascara"
+  | "loteriaCard_trompo"
+  | "loteriaCard_balero"
+  | "loteriaCard_papalote"
+  | "loteriaCard_canica"
+  | "loteriaCard_matraca"
+  | "loteriaCard_guitarra"
+  | "loteriaCard_trompeta"
+  | "loteriaCard_marimba"
+  | "loteriaCard_sombrero"
+  | "loteriaCard_sarape"
+  | "loteriaCard_huarache"
+  | "loteriaCard_trajinera"
+  | "loteriaCard_bicicleta"
+  | "loteriaCard_globo"
+  | "loteriaCard_farol"
+  | "loteriaCard_fuente"
+  | "loteriaCard_volcan"
+  | "loteriaCard_biznaga"
+  | "loteriaCard_maguey"
+  | "loteriaCard_cempasuchil"
+  | "loteriaCard_nube"
+  | "loteriaCard_rayo"
+  | "loteriaCard_arcoiris"
+  | "loteriaCard_llave"
+  | "loteriaCard_reloj"
+  | "loteriaCard_vela"
+  | "loteriaCard_abanico"
+  | "loteriaCard_escoba"
+  | "loteriaCard_organillo"
   | "mg_yutnori"
   | "yutnoriRules1"
   | "yutnoriRules2"
@@ -3781,6 +3852,77 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     congklakTook: "{name}: +{n}",
     congklakLeft: "Mušlí na desce: {n}",
     congklakPick: "Vyber důlek",
+    mg_loteria: "Lotería",
+    loteriaRules1: "Vyvolávač otáčí jednu obrázkovou kartu za druhou. Máš-li kartu ze stolu na své tabulce, ťukni na ni a polož fazoli, než přijde další. Karta, která přejde, propadá.",
+    loteriaRules2: "Vyhrává řada čtyř, sloupec, úhlopříčka, čtyři rohy, prostřední čtveřice nebo čtverec čtyř v rohu. Pak zakřič ¡Lotería! velkým tlačítkem. Falešný výkřik je chyba.",
+    loteriaRules3: "Hrají i tři NPC a občas kartu přehlédnou. Tři kola, vyhrává, kdo vyhraje nejvíc kol. Hraje se o kola, nikdy o peníze.",
+    loteriaRival1: "Chela",
+    loteriaRival2: "Beto",
+    loteriaRival3: "Lupe",
+    loteriaShout: "¡Lotería!",
+    loteriaRound: "Kolo {n} z {total}",
+    loteriaCaller: "Karta {n} z 54",
+    loteriaWins: "Vyhraná kola: {n}",
+    loteriaRoundWon: "Kolo vyhrává {name}",
+    loteriaNoWinner: "Nikdo tabulku nedoplnil",
+    loteriaNextRound: "Další kolo",
+    loteriaFoul: "Tahle není na stole",
+    loteriaFalse: "Ještě ne, hraj dál",
+    loteriaStats: "Fazole {beans} · propadlé {misses} · chyby {fouls}",
+    loteriaCard_ajolote: "El ajolote",
+    loteriaCard_colibri: "El colibrí",
+    loteriaCard_mariposa: "La mariposa",
+    loteriaCard_xolo: "El xolo",
+    loteriaCard_jaguar: "El jaguar",
+    loteriaCard_quetzal: "El quetzal",
+    loteriaCard_guajolote: "El guajolote",
+    loteriaCard_chapulin: "El chapulín",
+    loteriaCard_tortuga: "La tortuga",
+    loteriaCard_burro: "El burro",
+    loteriaCard_elote: "El elote",
+    loteriaCard_taco: "El taco",
+    loteriaCard_tamal: "El tamal",
+    loteriaCard_concha: "La concha",
+    loteriaCard_churro: "El churro",
+    loteriaCard_aguacate: "El aguacate",
+    loteriaCard_chile: "El chile",
+    loteriaCard_tuna: "La tuna",
+    loteriaCard_molcajete: "El molcajete",
+    loteriaCard_comal: "El comal",
+    loteriaCard_olla: "La olla",
+    loteriaCard_pinata: "La piñata",
+    loteriaCard_papel: "El papel picado",
+    loteriaCard_alebrije: "El alebrije",
+    loteriaCard_mascara: "La máscara",
+    loteriaCard_trompo: "El trompo",
+    loteriaCard_balero: "El balero",
+    loteriaCard_papalote: "El papalote",
+    loteriaCard_canica: "La canica",
+    loteriaCard_matraca: "La matraca",
+    loteriaCard_guitarra: "La guitarra",
+    loteriaCard_trompeta: "La trompeta",
+    loteriaCard_marimba: "La marimba",
+    loteriaCard_sombrero: "El sombrero",
+    loteriaCard_sarape: "El sarape",
+    loteriaCard_huarache: "El huarache",
+    loteriaCard_trajinera: "La trajinera",
+    loteriaCard_bicicleta: "La bicicleta",
+    loteriaCard_globo: "El globo",
+    loteriaCard_farol: "El farol",
+    loteriaCard_fuente: "La fuente",
+    loteriaCard_volcan: "El volcán",
+    loteriaCard_biznaga: "La biznaga",
+    loteriaCard_maguey: "El maguey",
+    loteriaCard_cempasuchil: "El cempasúchil",
+    loteriaCard_nube: "La nube",
+    loteriaCard_rayo: "El rayo",
+    loteriaCard_arcoiris: "El arcoíris",
+    loteriaCard_llave: "La llave",
+    loteriaCard_reloj: "El reloj",
+    loteriaCard_vela: "La vela",
+    loteriaCard_abanico: "El abanico",
+    loteriaCard_escoba: "La escoba",
+    loteriaCard_organillo: "El organillo",
     mg_yutnori: "Yut nori",
     yutnoriRules1: "Hoď čtyřmi hůlkami: kolik jich padne plochou stranou nahoru, o tolik stanic jde figurka (do 1, gae 2, geol 3, yut 4). Žádná plochá je mo, 5. Po yutu a mo házíš znovu.",
     yutnoriRules2: "Klepni na figurku nebo na tácek domova a pak na cíl. Zastavíš-li na rohu, jdeš příště zkratkou po úhlopříčce; ze středu vede nejkratší cesta do cíle. Tvoje figurky na jedné stanici jdou dál spolu.",
@@ -6038,6 +6180,77 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     congklakTook: "{name}: +{n}",
     congklakLeft: "Shells on the board: {n}",
     congklakPick: "Pick a hole",
+    mg_loteria: "Lotería",
+    loteriaRules1: "The caller turns over one picture card after another. If the card on the table is on your board, tap it to put a bean on it, before the next card comes. A card that goes by is lost.",
+    loteriaRules2: "Four in a row, a column, a diagonal, the four corners, the middle four or a square of four in a corner wins. Then shout ¡Lotería! with the big button. A false shout counts as a mistake.",
+    loteriaRules3: "Three NPCs play too and sometimes overlook a card. Three rounds; whoever wins the most rounds wins. You play for rounds, never for money.",
+    loteriaRival1: "Chela",
+    loteriaRival2: "Beto",
+    loteriaRival3: "Lupe",
+    loteriaShout: "¡Lotería!",
+    loteriaRound: "Round {n} of {total}",
+    loteriaCaller: "Card {n} of 54",
+    loteriaWins: "Rounds won: {n}",
+    loteriaRoundWon: "{name} wins the round",
+    loteriaNoWinner: "Nobody completed a board",
+    loteriaNextRound: "Next round",
+    loteriaFoul: "Not on the table",
+    loteriaFalse: "Not yet, keep playing",
+    loteriaStats: "Beans {beans} · missed {misses} · mistakes {fouls}",
+    loteriaCard_ajolote: "El ajolote",
+    loteriaCard_colibri: "El colibrí",
+    loteriaCard_mariposa: "La mariposa",
+    loteriaCard_xolo: "El xolo",
+    loteriaCard_jaguar: "El jaguar",
+    loteriaCard_quetzal: "El quetzal",
+    loteriaCard_guajolote: "El guajolote",
+    loteriaCard_chapulin: "El chapulín",
+    loteriaCard_tortuga: "La tortuga",
+    loteriaCard_burro: "El burro",
+    loteriaCard_elote: "El elote",
+    loteriaCard_taco: "El taco",
+    loteriaCard_tamal: "El tamal",
+    loteriaCard_concha: "La concha",
+    loteriaCard_churro: "El churro",
+    loteriaCard_aguacate: "El aguacate",
+    loteriaCard_chile: "El chile",
+    loteriaCard_tuna: "La tuna",
+    loteriaCard_molcajete: "El molcajete",
+    loteriaCard_comal: "El comal",
+    loteriaCard_olla: "La olla",
+    loteriaCard_pinata: "La piñata",
+    loteriaCard_papel: "El papel picado",
+    loteriaCard_alebrije: "El alebrije",
+    loteriaCard_mascara: "La máscara",
+    loteriaCard_trompo: "El trompo",
+    loteriaCard_balero: "El balero",
+    loteriaCard_papalote: "El papalote",
+    loteriaCard_canica: "La canica",
+    loteriaCard_matraca: "La matraca",
+    loteriaCard_guitarra: "La guitarra",
+    loteriaCard_trompeta: "La trompeta",
+    loteriaCard_marimba: "La marimba",
+    loteriaCard_sombrero: "El sombrero",
+    loteriaCard_sarape: "El sarape",
+    loteriaCard_huarache: "El huarache",
+    loteriaCard_trajinera: "La trajinera",
+    loteriaCard_bicicleta: "La bicicleta",
+    loteriaCard_globo: "El globo",
+    loteriaCard_farol: "El farol",
+    loteriaCard_fuente: "La fuente",
+    loteriaCard_volcan: "El volcán",
+    loteriaCard_biznaga: "La biznaga",
+    loteriaCard_maguey: "El maguey",
+    loteriaCard_cempasuchil: "El cempasúchil",
+    loteriaCard_nube: "La nube",
+    loteriaCard_rayo: "El rayo",
+    loteriaCard_arcoiris: "El arcoíris",
+    loteriaCard_llave: "La llave",
+    loteriaCard_reloj: "El reloj",
+    loteriaCard_vela: "La vela",
+    loteriaCard_abanico: "El abanico",
+    loteriaCard_escoba: "La escoba",
+    loteriaCard_organillo: "El organillo",
     mg_yutnori: "Yut nori",
     yutnoriRules1: "Throw the four sticks: as many as land flat side up, that many stations your piece goes (do 1, gae 2, geol 3, yut 4). None flat is mo, 5. After yut and mo you throw again.",
     yutnoriRules2: "Tap a piece or your home tray, then a target. Stop on a corner and next time you take the shortcut along the diagonal; from the centre the shortest way leads home. Your pieces on one station move on together.",
