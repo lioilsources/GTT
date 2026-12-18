@@ -82,12 +82,12 @@ placený balíček (`docs/city-purchases.md`).
 | X11 | Hustota a velikost | strop velikosti balíčku 40 MB, cíl pod 12 MB |
 | X12 | Jazyk rádia | angličtina (`en`, australská) |
 
-## Stav (2026-12-17)
+## Stav (2026-12-18)
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | shared/sydney-pack | čeká na Ol1na (pack-sydney-d91734cc8cea, 2,7 MB, validate projde; oblast 27 km², převýšení terénu 1,0; Opera bez pohlednice, X7) |
-| 2 klienti | shared/sydney-clients, flutter/sydney-clients, web/sydney-clients | wip (placený balíček ke stažení city-sydney-7441b9c6ed2e) |
+| 1 balíček | shared/sydney-pack, shared/sydney-gadigal | hotovo (pack-sydney-1a078be8e108, 2,7 MB, validate projde; oblast 27 km², převýšení terénu 1,0; Opera jako budova bez pohlednice a stanice Gadigal podle rozhodnutí 2026-12-18; Harbour Bridge 49 m ověřen) |
+| 2 klienti | #751 #753 #755 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-sydney-c69437a24706) |
 | 3 styl T | shared/sydney-clients | paleta V1 (`color.city.sydney`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |

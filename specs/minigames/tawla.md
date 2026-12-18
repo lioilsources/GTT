@@ -1,7 +1,7 @@
 # Tawla
 
 **version: 1** · engine `board` · P0 · vektory `vectors/tawla.json` · kontrakt
-`specs/minigames/README.md` · plán: `plans/M26_KAHIRA.md` bod 6 (místní hry, X8) · parita F-220 · jen Káhira
+`specs/minigames/README.md` · plán: `plans/M26_KAHIRA.md` bod 6 (místní hry, X8) · parita F-222 · jen Káhira
 
 ## Účel
 
