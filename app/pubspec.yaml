@@ -120,6 +120,8 @@ dependencies:
     path: ../packages/mg_nard
   mg_congklak:
     path: ../packages/mg_congklak
+  mg_yutnori:
+    path: ../packages/mg_yutnori
   mg_xiangqi:
     path: ../packages/mg_xiangqi
   mg_petanque:
