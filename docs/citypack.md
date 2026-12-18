@@ -860,6 +860,41 @@ zbytek Poissonův výsev), balíček 2,4 MB (log `pack` 2,2 MB, LOD 263 kB), dal
 - **Metro:** 12 vstupů (`kind: subway`, jen jméno stanice, X9); šest bodů posunutých na budovy
   „Metro …“ z Overture. Přístaviště nejsou.
 
+## Miami v číslech (M23)
+
+South Beach od South Pointe po 23rd Street (Ocean Drive, Collins, Washington Avenue, Lincoln Road,
+Flamingo Park), MacArthur Causeway s Watson Island, Venetian Causeway a záliv mezi hrázemi,
+Downtown s Bayfront Parkem a Museum Parkem, Brickell a Brickell Key, Little Havana po Calle Ocho
+a Domino Park, Overtown, Edgewater, Wynwood a Design District (`plans/M23_MIAMI.md` X1, asi
+38 km² včetně zálivu): 14 291 uzlů, 16 994 hran (4 757 ponechaných), 15 850 hmot budov,
+656 chunků, 49 spotů, žádné tramvaje, 5 047 stromů (OSM 2 283, zbytek Poissonův výsev),
+5 tras vodních taxi z Overture jako kulisa (přístaviště nejsou, X9), balíček 3,9 MB (archiv 2,3 MB,
+chunky 2,9 MB, LOD 317 kB), daleko pod cílem 12 MB (X11). Fetch ~7 min, build bez fetch ~20 s.
+
+- **Jména:** `name_langs: [en]` (X6); `road_keep_names` Ocean Drive (v Overture z části
+  `residential`) a Meridian Avenue (k Flamingo Parku). Trasy vodních taxi nesou v `ferries.pb`
+  jméno provozovatele (klienti ho nezobrazují).
+- **Výšky budov:** Overture, `default_height_m` 12 (X4); všech 8 hero budov spárovaných s hmotou.
+  Body The Bass, Freedom Tower, Olympia Theater, Gesu Church a Tower Theater posunuté na
+  pojmenované budovy a místa Overture (z paměti padaly 60–150 m vedle). Pérez Art Museum a Frost
+  Museum of Science jsou v Overture jedna půdorysná plocha: budova patří Pérezu, Frost je bod
+  (`kind: plaza`).
+- **Voda:** Atlantik i Biscayne Bay jsou v Overture jeden nepojmenovaný polygon `ocean` (bez
+  `sea_from_land`); `water_labels` mu dávají jména Atlantic Ocean a Biscayne Bay. Bagrované
+  kanály v zálivu (Atlantic Intracoastal Waterway, Main Channel, Government Cut, Dodge Island Cut,
+  Fisherman's Channel) jsou v Overture `canal` přes otevřenou vodu, `water_class_by_name` je dělá
+  mořem (304 kusů moře). Řeka Miami zůstává řekou, Collins Canal a Wagner Creek kanálem (X10).
+  Venetian Way má dva úseky nad vodou bez příznaku mostu (most z `bridge_over_water_m`).
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), terén −3…19 m. Pod věžemi
+  Edgewater a Brickellu zůstávají po budovách hrboly a krátké ulice k zálivu měly s převýšením 2,0
+  rampy 15 %, proto `terrain_exaggeration: 1.0` (jako Buenos Aires); nejstrmější Southeast 15th
+  Road 7,4 % na 45 m (šum povrchového modelu, ve skutečnosti rovina). Okraj silnice mimo terén
+  5 vzorků z 97 213, terén nad silnicí 30 z 392 659 (nejhůř 0,75 m). Dva krátké nízké mosty
+  k ostrovům (Sunset Drive a jeden bez jména) mají 1,9 m nad vodou, těsně pod
+  `bridge_min_clear_m`: `validate_terrain: {low_deck_samples: 2}` (jako Paříž); 103 vzorků mostů
+  pod plnou podjezdnou výškou (jen varování).
+- **Metrorail a Metromover:** 12 vstupů (`kind: subway`, jen jméno stanice, X9), trajekty nejezdí.
+
 ## Bombaj v číslech (M21)
 
 Jižní Bombaj od Colaby (po Sassoon Docks a Afghan Church) přes Fort, Kala Ghodu, Churchgate

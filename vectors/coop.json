@@ -2811,6 +2811,7 @@
      "buenosaires",
      "bangkok",
      "mexicocity",
+     "miami",
      "mumbai",
      "sydney"
     ]
@@ -2835,7 +2836,7 @@
       "t": 1795910400
      },
      "state": {
-      "city": "nyc",
+      "city": "hongkong",
       "day": 20786
      }
     },
@@ -2846,7 +2847,7 @@
       "t": 1795996799
      },
      "state": {
-      "city": "nyc",
+      "city": "hongkong",
       "day": 20786
      }
     },
@@ -2857,7 +2858,7 @@
       "t": 1795996800
      },
      "state": {
-      "city": "prague",
+      "city": "havana",
       "day": 20787
      }
     },
@@ -2868,7 +2869,7 @@
       "t": 1796126400
      },
      "state": {
-      "city": "tokyo",
+      "city": "paris",
       "day": 20788
      }
     },
@@ -2879,7 +2880,7 @@
       "t": 1796193000
      },
      "state": {
-      "city": "moscow",
+      "city": "london",
       "day": 20789
      }
     },
@@ -2890,7 +2891,7 @@
       "t": 1798761600
      },
      "state": {
-      "city": "buenosaires",
+      "city": "sydney",
       "day": 20819
      }
     }
@@ -6694,6 +6695,149 @@
      "state": {
       "hour": 498925,
       "landmark": "torre_latinoamericana",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in miami (v7)",
+   "config": {
+    "city": "miami",
+    "landmarks": [
+     "ocean_drive_deco",
+     "lummus_lifeguard_towers",
+     "south_pointe_pier",
+     "lincoln_road",
+     "espanola_way",
+     "bass_museum",
+     "collins_park",
+     "flamingo_park",
+     "macarthur_causeway",
+     "venetian_causeway",
+     "watson_island",
+     "freedom_tower",
+     "bayfront_park",
+     "perez_art_museum",
+     "frost_science",
+     "olympia_theater",
+     "gesu_church",
+     "miami_tower",
+     "arsht_center",
+     "brickell_key",
+     "miami_river",
+     "domino_park",
+     "tower_theater_miami",
+     "wynwood_murals",
+     "design_district"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "design_district",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "arsht_center",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "arsht_center",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "ocean_drive_deco",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "ocean_drive_deco",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "collins_park",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "collins_park",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "domino_park",
       "phase": "soon",
       "startS": 1796130000
      }

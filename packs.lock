@@ -54,6 +54,12 @@ packs:
         asset: mexicocity-4db1cab11aca.tar.gz
         sha256: 4db1cab11acadc07f3651a9b0ec4dbb7c0f3bf5a3a75fd4e2298c4ece3affbdc
         overture_release: 2026-11-18.0
+    miami:
+        version: 7196989a516b
+        tag: pack-miami-7196989a516b
+        asset: miami-7196989a516b.tar.gz
+        sha256: 7196989a516bdfa7f1182f7da1f11059deaab5df1bbabdfa73a1f7cd820765a1
+        overture_release: 2026-11-18.0
     moscow:
         version: 3ea4510f15f7
         tag: pack-moscow-3ea4510f15f7

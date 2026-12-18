@@ -21,6 +21,7 @@ enum CityId {
   buenosaires('buenosaires', "Buenos Aires"),
   bangkok('bangkok', "Bangkok"),
   mexicocity('mexicocity', "Mexico City"),
+  miami('miami', "Miami"),
   mumbai('mumbai', "Mumbai"),
   sydney('sydney', "Sydney"),
   ;
