@@ -5,7 +5,7 @@ drive_side: right
 units: metric
 area: area.geojson           # M26: Downtown, Bulaq, Zamalek, Garden City and the Corniche, Roda, Coptic Old Cairo, Islamic Cairo, Al-Azhar Park, the Citadel, and Giza as a trip out of town: a corridor along Pyramids Road (Al-Haram) to the plateau with the pyramids and the Sphinx (plans/M26_KAHIRA.md X1, Ol1n 2026-12-18)
 overture_release: "2026-11-18.0"
-height_sources: [overture]
+height_sources: [overture, ghsl]   # X4: Overture height or floors, else GHS-BUILT-H (docs/citypack.md), else default_height_m
 road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
 # Islamic Cairo is a mesh of residential lanes: Al-Muizz Street (Bab al-Futuh to Bab Zuweila) and
 # the Street of the Tentmakers south of Bab Zuweila carry the old core (plan goal). Suliman Pasha
@@ -36,7 +36,7 @@ water_class_by_name:
   Nile: river
 style: style.yaml            # style V (mashrabiya and Nile dust), specs/style.md
 start: {lat: 30.04400, lon: 31.23150, heading_deg: 10, street: Kornish Al Nil Street}   # X2: Corniche at the Qasr al-Nil Bridge, north towards Zamalek
-default_height_m: 18         # X4: dense blocks of five to ten floors; Islamic Cairo is lower
+default_height_m: 18         # X4: where neither Overture nor GHSL has a height (dense blocks of five to ten floors)
 max_chunk_kb: 512
 districts: districts.yaml
 # Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes

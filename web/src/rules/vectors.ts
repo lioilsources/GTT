@@ -47,6 +47,7 @@ import { ShogiRules } from '../minigames/shogi/rules';
 import { BotaoRules } from '../minigames/botao/rules';
 import { MahjongRules } from '../minigames/mahjong/rules';
 import { XiangqiRules } from '../minigames/xiangqi/rules';
+import { MakrukRules } from '../minigames/makruk/rules';
 import { DominoRules } from '../minigames/domino/rules';
 import { SkatRules } from '../minigames/skat/rules';
 import { TrucoRules } from '../minigames/truco/rules';
@@ -54,9 +55,11 @@ import { PetanqueRules } from '../minigames/petanque/rules';
 import { SnookerRules } from '../minigames/snooker/rules';
 import { ScopaRules } from '../minigames/scopa/rules';
 import { NardRules } from '../minigames/nard/rules';
+import { TawlaRules } from '../minigames/tawla/rules';
 import { CongklakRules } from '../minigames/congklak/rules';
 import { LoteriaRules } from '../minigames/loteria/rules';
 import { YutnoriRules } from '../minigames/yutnori/rules';
+import { CarromRules } from '../minigames/carrom/rules';
 import { RouteRules } from '../drive/gps';
 import { drawStyle, ramSeed } from '../drive/ramState';
 import { FeedRules } from '../phone/feed';
@@ -167,6 +170,9 @@ export const rulesModules: Record<string, () => AnyRules> = {
   congklak: () => new CongklakRules() as unknown as AnyRules,
   loteria: () => new LoteriaRules() as unknown as AnyRules,
   yutnori: () => new YutnoriRules() as unknown as AnyRules,
+  makruk: () => new MakrukRules() as unknown as AnyRules,
+  tawla: () => new TawlaRules() as unknown as AnyRules,
+  carrom: () => new CarromRules() as unknown as AnyRules,
   passport: () => new PassportRules() as unknown as AnyRules,
   dialogue: () => new DialogueRules() as unknown as AnyRules,
   cars: () => new CarsRules() as unknown as AnyRules,

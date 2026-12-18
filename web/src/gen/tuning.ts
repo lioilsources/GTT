@@ -2228,6 +2228,12 @@ export class TuningMinigames {
   /** M22 Mexico City local game (specs/minigames/loteria.md) */
   readonly loteria: TuningMinigamesLoteria;
   readonly yutnori: TuningMinigamesYutnori;
+  /** M27 Bangkok local game (plans/M27_BANGKOK.md bod 6, X8; specs/minigames/makruk.md) */
+  readonly makruk: TuningMinigamesMakruk;
+  /** M26 Cairo local game (specs/minigames/tawla.md): tawla 31, one game, no stakes (R11) */
+  readonly tawla: TuningMinigamesTawla;
+  /** M21 Mumbai local game (specs/minigames/carrom.md, plans/M21_BOMBAJ.md bod 6) */
+  readonly carrom: TuningMinigamesCarrom;
   /** M24 Sydney local game (plans/M24_SYDNEY.md bod 6, X8; specs/minigames/kriket.md) */
   readonly kriket: TuningMinigamesKriket;
   /** M10 Rio local games (plans/M10_RIO.md bod 6) */
@@ -2292,6 +2298,9 @@ export class TuningMinigames {
     this.congklak = new TuningMinigamesCongklak(r.sub('congklak'));
     this.loteria = new TuningMinigamesLoteria(r.sub('loteria'));
     this.yutnori = new TuningMinigamesYutnori(r.sub('yutnori'));
+    this.makruk = new TuningMinigamesMakruk(r.sub('makruk'));
+    this.tawla = new TuningMinigamesTawla(r.sub('tawla'));
+    this.carrom = new TuningMinigamesCarrom(r.sub('carrom'));
     this.kriket = new TuningMinigamesKriket(r.sub('kriket'));
     this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
     this.pipa = new TuningMinigamesPipa(r.sub('pipa'));
@@ -2356,6 +2365,9 @@ export class TuningMinigames {
       congklak: this.congklak.toJson(),
       loteria: this.loteria.toJson(),
       yutnori: this.yutnori.toJson(),
+      makruk: this.makruk.toJson(),
+      tawla: this.tawla.toJson(),
+      carrom: this.carrom.toJson(),
       kriket: this.kriket.toJson(),
       futevolei: this.futevolei.toJson(),
       pipa: this.pipa.toJson(),
@@ -5323,6 +5335,192 @@ export class TuningMinigamesYutnori {
       ai_wary: this.aiWary,
       ai_weights: this.aiWeights,
       star_lead: this.starLead,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M27 Bangkok local game (plans/M27_BANGKOK.md bod 6, X8; specs/minigames/makruk.md) */
+export class TuningMinigamesMakruk {
+  /** negamax plies per AI level 1..5 */
+  aiDepth: number[];
+  aiErrorPct: number[];
+  /** plies without a capture or a pawn move = draw */
+  quietLimit: number;
+  /** a bare king surviving this many plies = draw */
+  barePlies: number;
+  /** draw after this many plies */
+  maxPlies: number;
+  /** a win within this many plies = 3 stars */
+  fastPlies: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.aiDepth = r.il('ai_depth');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.quietLimit = r.i('quiet_limit');
+    this.barePlies = r.i('bare_plies');
+    this.maxPlies = r.i('max_plies');
+    this.fastPlies = r.i('fast_plies');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      ai_depth: this.aiDepth,
+      ai_error_pct: this.aiErrorPct,
+      quiet_limit: this.quietLimit,
+      bare_plies: this.barePlies,
+      max_plies: this.maxPlies,
+      fast_plies: this.fastPlies,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M26 Cairo local game (specs/minigames/tawla.md): tawla 31, one game, no stakes (R11) */
+export class TuningMinigamesTawla {
+  /** turns of both sides, then fewer pips to go wins */
+  maxTurns: number;
+  /** chance of a random legal step by difficulty 1-5 */
+  aiErrorPct: number[];
+  /** best ends of the turn checked against all 36 answering rolls */
+  aiReplies: number[];
+  /** pip, point in the rival's way, block of such points, stacked man */
+  aiWeights: number[];
+  /** rival men left on the board for 3 and 2 stars */
+  starMen: number[];
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.maxTurns = r.i('max_turns');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.aiReplies = r.il('ai_replies');
+    this.aiWeights = r.il('ai_weights');
+    this.starMen = r.il('star_men');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      max_turns: this.maxTurns,
+      ai_error_pct: this.aiErrorPct,
+      ai_replies: this.aiReplies,
+      ai_weights: this.aiWeights,
+      star_men: this.starMen,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M21 Mumbai local game (specs/minigames/carrom.md, plans/M21_BOMBAJ.md bod 6) */
+export class TuningMinigamesCarrom {
+  /** u = 0.001 mm, square playing surface, y up, the player's baseline at the bottom */
+  board: number;
+  coinR: number;
+  strikerR: number;
+  /** coins weigh 1 */
+  strikerM: number;
+  /** (x, y, capture radius) */
+  pockets: number[];
+  /** (dx, dy) from the centre: 9 white, then 9 black */
+  rack: number[];
+  /** the player's baseline; the rival's is at board - base_y */
+  baseY: number;
+  /** the striker centre may sit this far either side of the middle */
+  baseHalf: number;
+  /** u per step at power 100 */
+  maxSpeed: number;
+  dec: number;
+  /** per mille */
+  eCoin: number;
+  eCushion: number;
+  maxSteps: number;
+  /** both sides together */
+  maxShots: number;
+  queenPts: number;
+  aiCandidates: number[];
+  aiContacts: number[];
+  aiScatter: number[];
+  aiPowerBase: number;
+  aiPowerPerM: number;
+  aiSafePower: number;
+  aiCaution: number[];
+  /** board points of a win for 3 and 2 stars */
+  starPoints: number[];
+  /** UI only */
+  stepsPerFrame: number;
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.board = r.i('board');
+    this.coinR = r.i('coin_r');
+    this.strikerR = r.i('striker_r');
+    this.strikerM = r.i('striker_m');
+    this.pockets = r.il('pockets');
+    this.rack = r.il('rack');
+    this.baseY = r.i('base_y');
+    this.baseHalf = r.i('base_half');
+    this.maxSpeed = r.i('max_speed');
+    this.dec = r.i('dec');
+    this.eCoin = r.i('e_coin');
+    this.eCushion = r.i('e_cushion');
+    this.maxSteps = r.i('max_steps');
+    this.maxShots = r.i('max_shots');
+    this.queenPts = r.i('queen_pts');
+    this.aiCandidates = r.il('ai_candidates');
+    this.aiContacts = r.il('ai_contacts');
+    this.aiScatter = r.il('ai_scatter');
+    this.aiPowerBase = r.i('ai_power_base');
+    this.aiPowerPerM = r.i('ai_power_per_m');
+    this.aiSafePower = r.i('ai_safe_power');
+    this.aiCaution = r.il('ai_caution');
+    this.starPoints = r.il('star_points');
+    this.stepsPerFrame = r.i('steps_per_frame');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      board: this.board,
+      coin_r: this.coinR,
+      striker_r: this.strikerR,
+      striker_m: this.strikerM,
+      pockets: this.pockets,
+      rack: this.rack,
+      base_y: this.baseY,
+      base_half: this.baseHalf,
+      max_speed: this.maxSpeed,
+      dec: this.dec,
+      e_coin: this.eCoin,
+      e_cushion: this.eCushion,
+      max_steps: this.maxSteps,
+      max_shots: this.maxShots,
+      queen_pts: this.queenPts,
+      ai_candidates: this.aiCandidates,
+      ai_contacts: this.aiContacts,
+      ai_scatter: this.aiScatter,
+      ai_power_base: this.aiPowerBase,
+      ai_power_per_m: this.aiPowerPerM,
+      ai_safe_power: this.aiSafePower,
+      ai_caution: this.aiCaution,
+      star_points: this.starPoints,
+      steps_per_frame: this.stepsPerFrame,
       time_cap_s: this.timeCapS,
       ai_think_s: this.aiThinkS,
     };

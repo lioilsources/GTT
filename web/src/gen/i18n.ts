@@ -1613,6 +1613,26 @@ export type MessageKey =
   | "yutnoriDone"
   | "yutnoriLeft"
   | "yutnoriByRace"
+  | "mg_makruk"
+  | "makrukRules1"
+  | "makrukRules2"
+  | "makrukRules3"
+  | "makrukCheck"
+  | "makrukPromote"
+  | "makrukMaterial"
+  | "makrukCount"
+  | "mg_tawla"
+  | "tawlaRules1"
+  | "tawlaRules2"
+  | "tawlaRules3"
+  | "tawlaPips"
+  | "tawlaOpening"
+  | "tawlaRunner"
+  | "tawlaNoMove"
+  | "tawlaRestLost"
+  | "tawlaRivalNoMove"
+  | "tawlaMen"
+  | "tawlaByPips"
   | "mg_kriket"
   | "kriketRules1"
   | "kriketRules2"
@@ -2497,6 +2517,21 @@ export type MessageKey =
   | "lm_folk_museum_seoul_text"
   | "lm_naksan_wall_title"
   | "lm_naksan_wall_text"
+  | "mg_carrom"
+  | "carromRules1"
+  | "carromRules2"
+  | "carromRules3"
+  | "carromScore"
+  | "carromQueenBoard"
+  | "carromQueenPending"
+  | "carromQueenPlayer"
+  | "carromQueenAi"
+  | "carromCovered"
+  | "carromQueenBack"
+  | "carromFoulPlayer"
+  | "carromFoulAi"
+  | "carromPlace"
+  | "carromPower"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -2758,7 +2793,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     aboutOsm: "© OpenStreetMap contributors. K dispozici pod licencí Open Database License (ODbL 1.0).",
     aboutOverture: "Overture Maps Foundation, overturemaps.org (vydání {release}). Silnice, budovy, voda, využití území a hranice: ODbL 1.0, obsahují data OpenStreetMap.",
     aboutOverturePlaces: "Místa z Overture: většina zdrojů CDLA Permissive 2.0, data Foursquare Apache 2.0, AllThePlaces CC0 1.0. Místa slouží jen jako poloha a kategorie, jména ve hře jsou smyšlená.",
-    aboutCityData: "Kde Overture nemá výšku budovy, berou ji některé balíčky měst (Bombaj, Soul) z Global Human Settlement Layer: GHS-BUILT-H R2023A, © Evropská unie, 1995–2026, Společné výzkumné středisko (JRC), CC BY 4.0; výšky jsou zprůměrované po budovách. Městská open data zatím nepoužíváme.",
+    aboutCityData: "Kde Overture nemá výšku budovy, berou ji některé balíčky měst (Bombaj, Soul, Mexico City, Bangkok, Káhira) z Global Human Settlement Layer: GHS-BUILT-H R2023A, © Evropská unie, 1995–2026, Společné výzkumné středisko (JRC), CC BY 4.0; výšky jsou zprůměrované po budovách. Městská open data zatím nepoužíváme.",
     aboutShareAlike: "Balíčky měst i pipeline, která je staví, jsou veřejné ve zdrojovém repozitáři, takže odvozená mapová databáze je k dispozici pod ODbL.",
     aboutPostcards: "Texty pohlednic jsou napsané pro hru; obrázky kreslí hra sama, žádné fotografie.",
     aboutPack: "Balíček města sestaven {built}",
@@ -4110,6 +4145,26 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     yutnoriDone: "V cíli",
     yutnoriLeft: "Zbývá cesty: {you} : {rival}",
     yutnoriByRace: "Došel čas: rozhoduje kratší zbývající cesta.",
+    mg_makruk: "Mak ruk",
+    makrukRules1: "Mak ruk na stolku u stánku v soi: hraješ světlými kameny zespodu a začínáš, klepnutím na kámen uvidíš, kam smí.",
+    makrukRules2: "Khun jde o jedno pole kamkoli, met o jedno šikmo, khon šikmo nebo rovně vpřed, ma skáče jako jezdec a rua jezdí jako věž. Bia jde vpřed, bere šikmo vpřed a na třetí řadě od soupeře se promění v met.",
+    makrukRules3: "Dej tmavému khunovi mat. Pat je remíza, stejně jako 64 půltahů bez braní a bez tahu bií; zbude-li soupeři samotný khun, máš na mat 32 půltahů.",
+    makrukCheck: "Šach!",
+    makrukPromote: "Bia se mění v met",
+    makrukMaterial: "Materiál {player} : {ai}",
+    makrukCount: "Samotný khun: půltah {n} z {max}",
+    mg_tawla: "Tawla",
+    tawlaRules1: "Tawla 31 jako v káhirské kavárně: všech tvých 15 světlých kamenů začíná na jednom klínu. Doveď je kolem desky do svého domu (tyrkysově označený) a vyveď je ven. Klepni na kámen a pak na cíl.",
+    tawlaRules2: "Každá kostka posune jeden kámen, dvojice se hraje čtyřikrát. Nikdo se nevyhazuje: klín drží i jediný kámen a kde stojí soupeř, tam nesmíš. Druhý kámen opustí start, až když první mine soupeřův start.",
+    tawlaRules3: "Šest klínů v řadě nesmí zazdít soupeřův kámen za nimi. Obě kostky musíš zahrát, kdykoli to jde. Vítěz si počítá kameny, které poraženému zůstaly na desce.",
+    tawlaPips: "Zbývá: {you} : {rival}",
+    tawlaOpening: "Hod o začátek {you} : {rival}",
+    tawlaRunner: "Nejdřív dostaň první kámen za soupeřův start",
+    tawlaNoMove: "Nemáš tah: pokračovat",
+    tawlaRestLost: "Zbytek hodu nejde zahrát",
+    tawlaRivalNoMove: "Soupeř nemá tah",
+    tawlaMen: "Soupeři zůstalo na desce {men} kamenů.",
+    tawlaByPips: "Došel čas: rozhoduje, komu zbývá míň polí.",
     mg_kriket: "Kriket na dvorku",
     kriketRules1: "Nadhazovač míří na popelnici. Klepni do levé, prostřední nebo pravé části dvorku, kudy míček letí, přesně když po jednom odskoku doletí.",
     kriketRules2: "Přesná rána ve správné třetině letí do plotu za čtyři. Slabý odpal jde chytit jednou rukou po odskoku; když míček jen škrtneš, musíš běžet.",
@@ -4994,6 +5049,21 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_folk_museum_seoul_text: "Muzeum každodenního života staré Koreje v areálu paláce Gyeongbokgung pod vysokou střechou ve tvaru pagody. Venku ukazuje ulice starých obchodů město, jak vypadalo v sedmdesátých letech.",
     lm_naksan_wall_title: "Naksan Park City Wall",
     lm_naksan_wall_text: "Úsek starých městských hradeb přes kopec Naksan. Večer se tu lidé procházejí po kamenech, zatímco se pod nimi rozsvěcuje město.",
+    mg_carrom: "Carrom",
+    carromRules1: "Posuň úderník po své čáře dole, pak tahem po desce natoč míření, nebo klepni, kam chceš střílet. Potáhni pruh síly doprava a pusť.",
+    carromRules2: "Potápěj své bílé kameny do rohových kapes. Když potopíš svůj, hraješ znovu. Červenou královnu musíš zakrýt: potop s ní nebo hned po ní svůj kámen, jinak se vrátí na střed.",
+    carromRules3: "Potopený úderník je faul: kameny z toho úderu a jeden tvůj se vrátí. Vyhraje, kdo první potopí všechny své kameny; soupeřovy kameny na desce a zakrytá královna (+3) jsou tvoje body.",
+    carromScore: "{player}/9 : {ai}/9",
+    carromQueenBoard: "Královna na desce",
+    carromQueenPending: "Teď zakryj královnu!",
+    carromQueenPlayer: "Královna: tvoje",
+    carromQueenAi: "Královna: soupeřova",
+    carromCovered: "Královna zakrytá!",
+    carromQueenBack: "Královna se vrací",
+    carromFoulPlayer: "Faul: kameny zpátky na desku",
+    carromFoulAi: "Soupeřův faul: kameny zpátky na desku",
+    carromPlace: "Posuň úderník po své čáře",
+    carromPower: "Táhni doprava a pusť",
   },
   "en": {
     appTitle: "Metropole",
@@ -5253,7 +5323,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     aboutOsm: "© OpenStreetMap contributors. Available under the Open Database License (ODbL 1.0).",
     aboutOverture: "Overture Maps Foundation, overturemaps.org (release {release}). Roads, buildings, water, land use and boundaries: ODbL 1.0, they contain OpenStreetMap data.",
     aboutOverturePlaces: "Overture places: CDLA Permissive 2.0 for most sources; Foursquare data Apache 2.0, AllThePlaces CC0 1.0. Places are used only as positions and categories, names in the game are fictional.",
-    aboutCityData: "Where Overture has no building height, some city packs (Mumbai, Seoul) take it from the Global Human Settlement Layer: GHS-BUILT-H R2023A, © European Union, 1995–2026, Joint Research Centre (JRC), CC BY 4.0; the heights are averaged per building. City open data are not used yet.",
+    aboutCityData: "Where Overture has no building height, some city packs (Mumbai, Seoul, Mexico City, Bangkok, Cairo) take it from the Global Human Settlement Layer: GHS-BUILT-H R2023A, © European Union, 1995–2026, Joint Research Centre (JRC), CC BY 4.0; the heights are averaged per building. City open data are not used yet.",
     aboutShareAlike: "The city packs and the pipeline that builds them are public in the source repository, so the derived map database is available under ODbL.",
     aboutPostcards: "Postcard texts are written for the game; postcard pictures are drawn by the game, no photos are used.",
     aboutPack: "City pack built {built}",
@@ -6605,6 +6675,26 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     yutnoriDone: "Finished",
     yutnoriLeft: "Way left: {you} : {rival}",
     yutnoriByRace: "Out of time: the shorter way left decides.",
+    mg_makruk: "Mak ruk",
+    makrukRules1: "Mak ruk at a street-side table: you play the light pieces from the bottom and move first; tap a piece to see where it can go.",
+    makrukRules2: "The khun steps one square any way, the met one square diagonally, the khon diagonally or straight ahead, the ma jumps like a knight and the rua slides like a rook. A bia steps forward, captures diagonally forward and becomes a met on the third row from the far side.",
+    makrukRules3: "Checkmate the dark khun. Stalemate is a draw, and so are 64 plies without a capture or a bia move; with a bare khun left, the other side has 32 plies to mate.",
+    makrukCheck: "Check!",
+    makrukPromote: "The bia becomes a met",
+    makrukMaterial: "Material {player} : {ai}",
+    makrukCount: "Bare khun: ply {n} of {max}",
+    mg_tawla: "Tawla",
+    tawlaRules1: "Tawla 31 as in a Cairo café: all 15 of your light men start on one point. Bring them round the board into your home quarter (marked in turquoise) and bear them off. Tap a man, then where it goes.",
+    tawlaRules2: "Each die moves one man; a double is played four times. Nobody is hit: one man is enough to hold a point, and you may not land where the opponent stands. Your second man leaves the start only once the first has passed the opponent's start.",
+    tawlaRules3: "Six points in a row may not wall in an opponent man behind them. Use both dice whenever you can. The winner counts the men the loser still has on the board.",
+    tawlaPips: "To go: {you} : {rival}",
+    tawlaOpening: "Opening throw {you} : {rival}",
+    tawlaRunner: "First bring your lead man past the opponent's start",
+    tawlaNoMove: "No move: continue",
+    tawlaRestLost: "The rest of the throw cannot be played",
+    tawlaRivalNoMove: "The opponent cannot move",
+    tawlaMen: "The opponent still had {men} men on the board.",
+    tawlaByPips: "Out of time: fewer pips to go decide.",
     mg_kriket: "Backyard cricket",
     kriketRules1: "The bowler aims at the wheelie bin. Tap the left, middle or right of the yard, where the ball comes in, right as it arrives after its one bounce.",
     kriketRules2: "Perfect timing in the right third goes into the fence for four. A weak hit can be caught one hand, one bounce; just tip it and you must run.",
@@ -7489,6 +7579,21 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_folk_museum_seoul_text: "A museum of everyday life in old Korea, on the grounds of Gyeongbokgung under a tall pagoda-shaped roof. Outside, a street of old shops shows the city as it was in the 1970s.",
     lm_naksan_wall_title: "Naksan Park City Wall",
     lm_naksan_wall_text: "A stretch of the old city wall over the Naksan hill. In the evening people walk along the stones while the lights of the city come on below.",
+    mg_carrom: "Carrom",
+    carromRules1: "Slide the striker along your line at the bottom, then drag over the board to turn the aim or tap where you want to shoot. Pull the power bar to the right and let go.",
+    carromRules2: "Pocket your white coins in the corner pockets. Pocketing one of your own lets you shoot again. The red queen must be covered: pocket one of your coins with her or right after her, otherwise she goes back to the centre.",
+    carromRules3: "Pocketing the striker is a foul: the coins of that shot and one of yours come back. Clear all your coins first to win; the rival's coins left and a covered queen (+3) are your points.",
+    carromScore: "{player}/9 : {ai}/9",
+    carromQueenBoard: "Queen on the board",
+    carromQueenPending: "Cover the queen now!",
+    carromQueenPlayer: "Queen: yours",
+    carromQueenAi: "Queen: rival's",
+    carromCovered: "Queen covered!",
+    carromQueenBack: "The queen goes back",
+    carromFoulPlayer: "Foul: coins back on the board",
+    carromFoulAi: "Rival's foul: coins back on the board",
+    carromPlace: "Slide the striker along your line",
+    carromPower: "Pull right and let go",
   },
 };
 

@@ -207,7 +207,7 @@ class _NardBodyState extends State<_NardBody> with DealTurns {
   }
 
   Widget _controls({required bool side}) {
-    final dice = _Dice(_s);
+    final dice = NardDice(dice: _s.dice, left: _s.left, rival: _s.turn == 1);
     final stuck = _mine && _moves.isEmpty;
     final note = stuck
         ? DealButton(
@@ -269,16 +269,19 @@ class _NardBodyState extends State<_NardBody> with DealTurns {
           },
           child: CustomPaint(
             size: Size.infinite,
-            painter: _BoardPainter(
-              _s,
-              _from,
-              {for (final m in _moves) m.from},
-              {
+            painter: NardBoardPainter(
+              own: _s.men[0],
+              rival: [for (var p = 0; p <= nardBar; p++) _s.men[1][p == nardBar ? nardBar : 23 - p]],
+              off: _s.off,
+              bar: true,
+              from: _from,
+              movable: {for (final m in _moves) m.from},
+              targets: {
                 for (final m in _moves)
                   if (m.from == _from) _target(m),
               },
-              _lastAi,
-              DefaultTextStyle.of(context).style.fontFamily,
+              last: _lastAi,
+              font: DefaultTextStyle.of(context).style.fontFamily,
             ),
           ),
         );
@@ -292,17 +295,20 @@ class _NardBodyState extends State<_NardBody> with DealTurns {
   }
 }
 
-/// The throw of this turn; dice already played fade.
-class _Dice extends StatelessWidget {
-  const _Dice(this.s);
+/// The throw of this turn; dice already played fade. Shared with tawla.
+class NardDice extends StatelessWidget {
+  const NardDice({super.key, required this.dice, required this.left, required this.rival});
 
-  final NardState s;
+  final List<int> dice, left;
+
+  /// The rival's throw: dark dice.
+  final bool rival;
 
   @override
   Widget build(BuildContext context) {
-    final double_ = s.dice[0] == s.dice[1];
-    final faces = double_ ? List.filled(4, s.dice[0]) : s.dice;
-    final left = [...s.left];
+    final double_ = dice[0] == dice[1];
+    final faces = double_ ? List.filled(4, dice[0]) : dice;
+    final left = [...this.left];
     return SizedBox(
       width: 176,
       height: 38,
@@ -313,7 +319,7 @@ class _Dice extends StatelessWidget {
           for (final v in faces)
             Opacity(
               opacity: left.remove(v) ? 1 : 0.35,
-              child: SizedBox.square(dimension: 36, child: CustomPaint(painter: _DiePainter(v, s.turn == 1))),
+              child: SizedBox.square(dimension: 36, child: CustomPaint(painter: _DiePainter(v, rival))),
             ),
         ],
       ),
@@ -359,12 +365,33 @@ class _DiePainter extends CustomPainter {
   bool shouldRepaint(_DiePainter old) => old.value != value || old.rival != rival;
 }
 
-class _BoardPainter extends CustomPainter {
-  const _BoardPainter(this.s, this.from, this.movable, this.targets, this.last, this.font);
+/// The board of a backgammon game (nard, tawla); every count in the player's numbering of points,
+/// index [nardBar] the bar.
+class NardBoardPainter extends CustomPainter {
+  const NardBoardPainter({
+    required this.own,
+    required this.rival,
+    required this.off,
+    required this.bar,
+    required this.from,
+    required this.movable,
+    required this.targets,
+    required this.last,
+    required this.font,
+  });
 
-  final NardState s;
+  final List<int> own, rival, off;
+
+  /// Whether the bar holds men (nard) or is only the middle of the board (tawla).
+  final bool bar;
+
+  /// The picked point, −1 none.
   final int from;
+
+  /// Movable points, and targets of the picked man (−1 = bearing off).
   final Set<int> movable, targets;
+
+  /// Points the rival's men reached in its last turn.
   final List<int> last;
   final String? font;
 
@@ -411,14 +438,14 @@ class _BoardPainter extends CustomPainter {
           : movable.contains(p)
           ? (Tokens.colorNardMovable, 1.2)
           : null;
-      _stack(canvas, b, u, start, dir, s.men[0][p], 0, NardBoard.length + 4, ring);
+      _stack(canvas, b, u, start, dir, own[p], 0, NardBoard.length + 4, ring);
       _stack(
         canvas,
         b,
         u,
         start,
         dir,
-        s.men[1][23 - p],
+        rival[p],
         1,
         NardBoard.length + 4,
         last.contains(p) ? (Tokens.colorNardLast, 1.2) : null,
@@ -430,16 +457,18 @@ class _BoardPainter extends CustomPainter {
           ..drawCircle(c, 2.6 * k, _line(Tokens.colorNardMan, 0.6 * k));
       }
     }
-    final ring = from == nardBar
-        ? (Tokens.colorNardTarget, 1.8)
-        : movable.contains(nardBar)
-        ? (Tokens.colorNardMovable, 1.2)
-        : null;
-    _stack(canvas, b, NardBoard.barU, across / 2 - 3, -1, s.men[0][nardBar], 0, 40, ring);
-    _stack(canvas, b, NardBoard.barU, across / 2 + 3, 1, s.men[1][nardBar], 1, 40, null);
+    if (bar) {
+      final ring = from == nardBar
+          ? (Tokens.colorNardTarget, 1.8)
+          : movable.contains(nardBar)
+          ? (Tokens.colorNardMovable, 1.2)
+          : null;
+      _stack(canvas, b, NardBoard.barU, across / 2 - 3, -1, own[nardBar], 0, 40, ring);
+      _stack(canvas, b, NardBoard.barU, across / 2 + 3, 1, rival[nardBar], 1, 40, null);
+    }
     // Men already borne off lie edgewise in the tray.
     for (var side = 0; side < 2; side++) {
-      for (var i = 0; i < s.off[side]; i++) {
+      for (var i = 0; i < off[side]; i++) {
         final v = side == 0 ? frame + 1 + i * 2.9 : across - frame - 1 - (i + 1) * 2.9;
         rect(3, v, tray - 5, 2.4, _fill(side == 0 ? Tokens.colorNardMan : Tokens.colorNardRival), 0.8);
         if (side == 1) rect(3, v, tray - 5, 2.4, _line(Tokens.colorNardRivalEdge, 0.3 * k), 0.8);
@@ -496,5 +525,5 @@ class _BoardPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_BoardPainter old) => true;
+  bool shouldRepaint(NardBoardPainter old) => true;
 }

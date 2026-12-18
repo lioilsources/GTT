@@ -44,6 +44,8 @@ ukazuje řádek `travelNoStore`; produkty se zakládají samostatným krokem.
    API_KEY_ID=<key id> API_ISSUER_ID=<issuer id> API_KEY_FILE=<cesta k .p8> python3 -I tools/store/asc_city_products.py --dry-run
    ```
    Stav 2026-12-14: všech 13 produktů založeno s texty, cenou a dostupností.
+   Stav 2026-12-18: dalších 7 (Mexico City, Bangkok, Bombaj, Sydney, Miami, Káhira, Soul) založeno,
+   snímek pro kontrolu převzatý z ostatních produktů (seznam měst s cenou), stav READY_TO_SUBMIT.
 3. Ručně v App Store Connect: snímek obrazovky pro kontrolu u každého produktu (aplikace Cesty
    s cenou), až budou nákupy zapnuté v sestavení.
 4. První nákupy se posílají ke kontrole spolu s verzí aplikace. V TestFlightu se platí jen
@@ -59,6 +61,7 @@ ukazuje řádek `travelNoStore`; produkty se zakládají samostatným krokem.
    ```
    PLAY_KEY_FILE=<cesta k JSON> python3 -I tools/store/play_city_products.py --dry-run
    ```
+   Stav 2026-12-18: všech 20 placených měst založeno a aktivní (0,99 USD, 174 regionů a nové).
    Ručně: Monetizace → Jednorázové produkty → vytvořit, id a název z tabulky, cena 0,99 USD, **aktivovat**.
 3. Testeři plateb: Nastavení → Testování licencí. Platí jen testovací kartou.
 
