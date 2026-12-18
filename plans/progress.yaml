@@ -701,7 +701,7 @@ items:
   # ---------- M25 – Soul (plans/M25_SOUL.md)
   - {id: M25-S1, milestone: M25, name: "balíček Soul: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:36, done: 2026-12-18T07:35,
      evidence: "PR shared/seoul-pack (obsah content/cities/seoul, docs/citypack.md Soul v číslech); balíček pack-seoul-fb8c30e3c8ea (3,9 MB, 25 km², 52 spotů vč. yut nori), citypack validate seoul projde, všechny spoty dosažitelné ze startu; převýšení 1,0 a validate_terrain jen pro Soul; jména en před ko-Latn; výšky budov: Overture jen 4,5 %, od PR shared/seoul-ghsl height_sources [overture, ghsl], všech 23 720 obrysů bez výšky z GHSL (medián 20,3 m, max 87,1 m), balíček pack-seoul-864477fb20bc (3,1 MB), validate projde; na Ol1novi: rozsah X1 a volby v plánu"}
-  - {id: M25-S2, milestone: M25, name: "Soul v klientech: registrace, balíček, paleta stylu U (F-214)", size: M, status: todo}
+  - {id: M25-S2, milestone: M25, name: "Soul v klientech: registrace, balíček, paleta stylu U (F-214)", size: M, status: wip, started: 2026-12-18T05:10}
   - {id: M25-S3, milestone: M25, name: "grafika Soulu: style check U, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M25-S4, milestone: M25, name: "místní vozidla (Soul)", size: M, status: todo}
   - {id: M25-S5, milestone: M25, name: "místní minihra Soulu: yut nori", size: L, status: "čeká na Ol1na", started: 2026-12-18T04:40, done: 2026-12-18T07:35,
