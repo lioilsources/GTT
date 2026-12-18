@@ -2715,6 +2715,78 @@ body {
   .congklak { padding-top: 0; }
 }
 
+/* Yut nori (specs/minigames/yutnori.md) */
+.yutnori {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+}
+.yutnori-wrap { position: relative; flex: 1; min-height: 0; min-width: 0; }
+.yutnori-board {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  user-select: none;
+}
+.yutnori-board .mat { fill: var(--color-yutnori-mat); stroke: var(--color-yutnori-mat-edge); stroke-width: 1.2; }
+.yutnori-board .path { fill: none; stroke: var(--color-yutnori-line); stroke-width: 0.9; }
+.yutnori-board .spot { fill: var(--color-yutnori-station); stroke: var(--color-yutnori-station-edge); stroke-width: 0.7; }
+.yutnori-board .spot.corner { fill: var(--color-yutnori-corner); }
+.yutnori-board .spot.start { fill: var(--color-yutnori-corner); stroke: var(--color-yutnori-start); stroke-width: 1.4; }
+.yutnori-board .hit { fill: transparent; }
+.yutnori-station, .yutnori-goal, .yutnori-tray.own { cursor: pointer; }
+.yutnori-piece circle { stroke-width: 0.6; }
+.yutnori-piece.own circle { fill: var(--color-yutnori-player); stroke: var(--color-yutnori-player-edge); }
+.yutnori-piece.rival circle { fill: var(--color-yutnori-rival); stroke: var(--color-yutnori-rival-edge); }
+.yutnori-piece.movable circle.top { stroke: var(--color-yutnori-movable); stroke-width: 1.3; }
+.yutnori-piece.picked circle.top { stroke: var(--color-yutnori-target); stroke-width: 1.8; }
+.yutnori-piece.last circle.top { stroke: var(--color-yutnori-last); stroke-width: 1.3; }
+.yutnori-piece.finished { opacity: 0.55; }
+.yutnori-piece .count { fill: var(--color-yutnori-count); font-size: 5px; font-weight: 800; text-anchor: middle; }
+.yutnori-board .target { fill: none; stroke: var(--color-yutnori-target); stroke-width: 1.4; }
+.yutnori-board .target-label { fill: var(--color-yutnori-target); font-size: 4.2px; font-weight: 800; text-anchor: middle; paint-order: stroke; stroke: var(--color-yutnori-station); stroke-width: 1.2px; }
+.yutnori-goal .arrow { fill: none; stroke: var(--color-yutnori-start); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.yutnori-tray .home, .yutnori-tray .done { fill: var(--color-yutnori-mat); stroke: var(--color-yutnori-mat-edge); stroke-width: 0.6; }
+.yutnori-tray .home.movable { stroke: var(--color-yutnori-movable); stroke-width: 1.3; }
+.yutnori-tray .home.picked { stroke: var(--color-yutnori-target); stroke-width: 1.8; }
+.yutnori-tray .label { fill: var(--color-ui-text-muted); font-size: 4.2px; font-weight: 700; }
+.yutnori-tray .label.end { text-anchor: end; }
+.yutnori-controls { display: flex; align-items: center; gap: var(--space-sm); min-height: 72px; }
+.yutnori-sticks { width: 96px; height: 54px; flex: none; }
+.yutnori-stick rect { stroke: var(--color-yutnori-stick-edge); stroke-width: 0.6; }
+.yutnori-stick.flat rect { fill: var(--color-yutnori-stick-flat); }
+.yutnori-stick.round rect { fill: var(--color-yutnori-stick-round); }
+.yutnori-stick .mark { stroke: var(--color-yutnori-stick-mark); stroke-width: 1.2; stroke-linecap: round; }
+.yutnori-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-xs); }
+.yutnori-throws { display: flex; flex-wrap: wrap; gap: 4px; min-height: 24px; }
+.yutnori-chip {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--color-yutnori-chip);
+  color: var(--color-yutnori-line);
+  font-weight: 800;
+}
+.yutnori-chip.back { background: var(--color-yutnori-chip-back); }
+.yutnori-chip.rival { color: var(--color-yutnori-rival); }
+.yutnori-note { text-align: center; color: var(--color-ui-notice); font-weight: 700; min-height: 40px; }
+.yutnori-note .mg-btn { width: 100%; padding: 10px 6px; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .yutnori {
+    display: grid;
+    grid-template: "board info" auto "board controls" 1fr / minmax(0, 1fr) 220px;
+    column-gap: var(--space-md);
+  }
+  .yutnori > .board-info { grid-area: info; }
+  .yutnori-wrap { grid-area: board; }
+  .yutnori-controls { grid-area: controls; flex-direction: column; justify-content: center; gap: var(--space-md); }
+  .yutnori-side { width: 100%; }
+}
+
 /* Čínské šachy (specs/minigames/xiangqi.md) */
 .xiangqi-board {
   touch-action: manipulation;
