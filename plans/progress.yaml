@@ -683,7 +683,7 @@ items:
   # ---------- M24 – Sydney (plans/M24_SYDNEY.md)
   - {id: M24-S1, milestone: M24, name: "balíček Sydney: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:36, done: 2026-12-18T00:20,
      evidence: "PR shared/sydney-pack (obsah, texty pohlednic en/cs); balíček pack-sydney-d91734cc8cea (2,7 MB), citypack validate sydney projde, všechny spoty dosažitelné ze startu; převýšení terénu 1,0 (patrové nájezdy dálnic), přístav jako moře, 5 přístavišť trajektů; na Ol1novi: rozsah X1 (27 km²), Opera jako pohlednice (X7) a volby v plánu"}
-  - {id: M24-S2, milestone: M24, name: "Sydney v klientech: registrace, balíček, paleta stylu T (F-213)", size: M, status: todo}
+  - {id: M24-S2, milestone: M24, name: "Sydney v klientech: registrace, balíček, paleta stylu T (F-213)", size: M, status: wip, started: 2026-12-18T05:10}
   - {id: M24-S3, milestone: M24, name: "grafika Sydney: style check T, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M24-S4, milestone: M24, name: "místní vozidla (Sydney)", size: M, status: todo}
   - {id: M24-S5, milestone: M24, name: "místní minihra Sydney: výběr na Ol1novi (X8)", size: L, status: todo}
@@ -727,7 +727,8 @@ items:
   # ---------- M27 – Bangkok (plans/M27_BANGKOK.md)
   - {id: M27-S1, milestone: M27, name: "balíček Bangkok: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:38, done: 2026-12-18T00:05,
      evidence: "PR shared/bangkok-pack (obsah, docs/citypack.md); balíček pack-bangkok-9e8210c55afd (4,5 MB), citypack validate bangkok projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1, Velký palác (X7) a jména ulic po králích"}
-  - {id: M27-S2, milestone: M27, name: "Bangkok v klientech: registrace, balíček, paleta stylu W (F-216)", size: M, status: wip, started: 2026-12-18T05:10}
+  - {id: M27-S2, milestone: M27, name: "Bangkok v klientech: registrace, balíček, paleta stylu W (F-216)", size: M, status: "čeká na Ol1na", started: 2026-12-18T05:10, done: 2026-12-18T06:29,
+     evidence: "PR #738 (bundle_cities, placený balíček city-bangkok-13e9a6447c5e, paleta W, přepínače, 12 aut, texty 25 pohlednic), #745 (F: paleta), #746 (W: testy palety, pořadí, balíčku s jízdou vlevo a mostů); parita F-216 done v obou klientech; soak přepínání všech měst projde; produkt v obchodech chybí (samostatný krok); na Ol1novi: pohled na telefonu"}
   - {id: M27-S3, milestone: M27, name: "grafika Bangkoku: style check W, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M27-S4, milestone: M27, name: "místní vozidla (Bangkok)", size: M, status: todo}
   - {id: M27-S5, milestone: M27, name: "místní minihra Bangkoku: výběr na Ol1novi (X8)", size: L, status: todo}

@@ -2812,9 +2812,9 @@
      "mexicocity",
      "bangkok",
      "mumbai",
+     "sydney",
      "cairo",
-     "miami",
-     "sydney"
+     "miami"
     ]
    },
    "seed": 0,
@@ -2859,7 +2859,7 @@
       "t": 1795996800
      },
      "state": {
-      "city": "cairo",
+      "city": "sydney",
       "day": 20787
      }
     },
@@ -2870,7 +2870,7 @@
       "t": 1796126400
      },
      "state": {
-      "city": "miami",
+      "city": "cairo",
       "day": 20788
      }
     },
@@ -2881,7 +2881,7 @@
       "t": 1796193000
      },
      "state": {
-      "city": "sydney",
+      "city": "miami",
       "day": 20789
      }
     },
@@ -6847,6 +6847,149 @@
    "result": null
   },
   {
+   "name": "meetups of 2026-12-01 in sydney (v7)",
+   "config": {
+    "city": "sydney",
+    "landmarks": [
+     "sydney_harbour_bridge",
+     "circular_quay",
+     "the_rocks",
+     "observatory_hill",
+     "royal_botanic_garden",
+     "mrs_macquaries_chair",
+     "art_gallery_nsw",
+     "st_marys_cathedral",
+     "archibald_fountain",
+     "queen_victoria_building",
+     "sydney_town_hall",
+     "st_andrews_cathedral",
+     "sydney_tower",
+     "central_station",
+     "darling_harbour",
+     "pyrmont_bridge",
+     "chinese_garden_of_friendship",
+     "maritime_museum",
+     "barangaroo_reserve",
+     "customs_house_sydney",
+     "museum_contemporary_art",
+     "sydney_fish_market",
+     "anzac_bridge",
+     "finger_wharf",
+     "state_library_nsw"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "st_marys_cathedral",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "darling_harbour",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "darling_harbour",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "circular_quay",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "circular_quay",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "the_rocks",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "the_rocks",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "finger_wharf",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
    "name": "meetups of 2026-12-01 in cairo (v7)",
    "config": {
     "city": "cairo",
@@ -7125,149 +7268,6 @@
      "state": {
       "hour": 498925,
       "landmark": "domino_park",
-      "phase": "soon",
-      "startS": 1796130000
-     }
-    }
-   ],
-   "result": null
-  },
-  {
-   "name": "meetups of 2026-12-01 in sydney (v7)",
-   "config": {
-    "city": "sydney",
-    "landmarks": [
-     "sydney_harbour_bridge",
-     "circular_quay",
-     "the_rocks",
-     "observatory_hill",
-     "royal_botanic_garden",
-     "mrs_macquaries_chair",
-     "art_gallery_nsw",
-     "st_marys_cathedral",
-     "archibald_fountain",
-     "queen_victoria_building",
-     "sydney_town_hall",
-     "st_andrews_cathedral",
-     "sydney_tower",
-     "central_station",
-     "darling_harbour",
-     "pyrmont_bridge",
-     "chinese_garden_of_friendship",
-     "maritime_museum",
-     "barangaroo_reserve",
-     "customs_house_sydney",
-     "museum_contemporary_art",
-     "sydney_fish_market",
-     "anzac_bridge",
-     "finger_wharf",
-     "state_library_nsw"
-    ],
-    "meetMin": 10,
-    "noticeMin": 5
-   },
-   "seed": 0,
-   "steps": [
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796115630
-     },
-     "state": {
-      "hour": 498921,
-      "landmark": "st_marys_cathedral",
-      "phase": "on",
-      "startS": 1796115600
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796119020
-     },
-     "state": {
-      "hour": 498922,
-      "landmark": "darling_harbour",
-      "phase": "soon",
-      "startS": 1796119200
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796119230
-     },
-     "state": {
-      "hour": 498922,
-      "landmark": "darling_harbour",
-      "phase": "on",
-      "startS": 1796119200
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796122620
-     },
-     "state": {
-      "hour": 498923,
-      "landmark": "circular_quay",
-      "phase": "soon",
-      "startS": 1796122800
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796122830
-     },
-     "state": {
-      "hour": 498923,
-      "landmark": "circular_quay",
-      "phase": "on",
-      "startS": 1796122800
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796126220
-     },
-     "state": {
-      "hour": 498924,
-      "landmark": "the_rocks",
-      "phase": "soon",
-      "startS": 1796126400
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796126430
-     },
-     "state": {
-      "hour": 498924,
-      "landmark": "the_rocks",
-      "phase": "on",
-      "startS": 1796126400
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796129820
-     },
-     "state": {
-      "hour": 498925,
-      "landmark": "finger_wharf",
       "phase": "soon",
       "startS": 1796130000
      }

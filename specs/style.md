@@ -92,6 +92,13 @@ mokrý tmavý asfalt, žlutá z černožlutých taxíků na středových čarác
 památkách; plné ploché výplně, vržené stíny a zebry jako styl A). Oproti I (Havana) tmavší kámen
 a monzunová šeď místo slunných pastelů. Zatím jen paleta a přepínače v `style`, vlastní efekt
 (monzunový déšť a lesk vozovky) až s vyšší verzí po style checku (`plans/M21_BOMBAJ.md`).
+Sydney (M24) = **T, pískovec a přístav** (medově žlutý sydneyský pískovec The Rocks a CBD,
+terakotové střechy federačních domů, temně modrý přístav Port Jackson, šedozelená blahovičníků
+v parcích, ocelově šedý most, bílé středové čáry, zelená trajektů na památkách a zlatá jako akcent
+fasád, ostré jižní světlo; plné ploché výplně, vržené stíny a zebry jako styl A). Oproti M (Řím)
+chladnější modrá voda a žlutší kámen místo terakoty a travertinu; bez napodobování domorodého
+umění. Zatím jen paleta a přepínače v `style`, vlastní efekt (třpyt přístavu) až s vyšší verzí
+po style checku (`plans/M24_SYDNEY.md`).
 Barvy jsou v `design/tokens.json` → `color.city.<city>`, čísla efektu v `content/tuning.yaml` →
 `style`. Pole `style: style.yaml` v `city.yaml` je zatím jen odkaz na tento dokument; soubor
 nevzniká, protože barvy a čísla mají svá místa.

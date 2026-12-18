@@ -1492,8 +1492,8 @@
   level: P2
   spec: specs/cities.md@6
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-217
   name: "Yut nori (Seoul local, engine board, čtyři hůlky, zpětné do, čtyři figurky, zkratky přes rohy a střed, hod navíc za yut, mo a vyhození)"
@@ -1506,6 +1506,14 @@
 
 - id: F-219
   name: "Bombaj v klientech (placený balíček ke stažení, paleta stylu Q, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-213
+  name: "Sydney v klientech (placený balíček ke stažení, paleta stylu T, přepínání měst)"
   level: P2
   spec: specs/cities.md@6
   lead: web
