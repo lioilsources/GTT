@@ -100,8 +100,8 @@ export function loteria(env: MinigameEnv): Minigame {
               return el;
             }));
             shout.toggleAttribute('disabled', !playing);
+            root.querySelector('.deal-sheet')?.remove();
             if (pop.ready(s.phase === 'score' && !s.over)) root.append(sheet());
-            else root.querySelector('.deal-sheet')?.remove();
             api.status(playing ? (shoutNote > now ? t('loteriaFalse') : t('loteriaWins', { n: s.wins[0]! })) : '');
             bar.style.setProperty('--left', playing ? String(Math.max(0, 1 - elapsed / callMs)) : '0');
           }
