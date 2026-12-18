@@ -2,7 +2,9 @@
 # R10 / X5: mosques, churches, the synagogue, gates, museums, markets, parks and squares by their
 # usual English name; no hotels, banks or shops. X7: architecture and culture only; no parliament,
 # ministries, Abdeen Palace, Maspero building, embassies, police or military sites; the Citadel
-# only with the Muhammad Ali Mosque; places of worship from the outside. Giza lies outside (X1).
+# only with the Muhammad Ali Mosque; places of worship from the outside. X1 (Ol1n 2026-12-18): Giza as a trip out of town, reached
+# along Pyramids Road (Al-Haram); the Great Pyramid and the Sphinx took the hero places of the
+# Gayer-Anderson Museum and Wikala al-Ghouri (next to Ibn Tulun and Al-Azhar), which stay plain landmarks.
 landmarks:
   - {id: egyptian_museum, name: Egyptian Museum, lat: 30.04780, lon: 31.23361, height_m: 20, hero: true}
   - {id: cairo_tower, name: Cairo Tower, lat: 30.04603, lon: 31.22431, height_m: 187, hero: true}
@@ -12,7 +14,7 @@ landmarks:
   - {id: khan_el_khalili, name: Khan el-Khalili, lat: 30.04770, lon: 31.26230, kind: plaza, hero: true}
   - {id: al_azhar_mosque, name: Al-Azhar Mosque, lat: 30.04572, lon: 31.26268, height_m: 30, hero: true}
   - {id: al_muizz_street, name: Al-Muizz Street, lat: 30.05090, lon: 31.26140, kind: plaza, hero: true}
-  - {id: wikala_al_ghouri, name: Wikala al-Ghouri, lat: 30.04567, lon: 31.26086, height_m: 15, hero: true}
+  - {id: wikala_al_ghouri, name: Wikala al-Ghouri, lat: 30.04567, lon: 31.26086, height_m: 15}
   - {id: bab_zuweila, name: Bab Zuweila, lat: 30.04280, lon: 31.25778, height_m: 30, hero: true}
   - {id: bab_al_futuh, name: Bab al-Futuh, lat: 30.05547, lon: 31.26336, kind: plaza, hero: true}   # Al-Muizz Street runs through the gate: its road corridor clips the gatehouse (like the Obelisco)
   - {id: al_hakim_mosque, name: Mosque of al-Hakim, lat: 30.05444, lon: 31.26379, height_m: 20, hero: true}
@@ -22,10 +24,15 @@ landmarks:
   - {id: al_rifai_mosque, name: Al-Rifa'i Mosque, lat: 30.03284, lon: 31.25710, height_m: 40, hero: true}
   - {id: muhammad_ali_mosque, name: Mosque of Muhammad Ali, lat: 30.02898, lon: 31.25973, height_m: 52, hero: true}
   - {id: ibn_tulun_mosque, name: Mosque of Ibn Tulun, lat: 30.02861, lon: 31.24967, height_m: 20, hero: true}
-  - {id: gayer_anderson_museum, name: Gayer-Anderson Museum, lat: 30.02790, lon: 31.25060, height_m: 15, hero: true}
+  - {id: gayer_anderson_museum, name: Gayer-Anderson Museum, lat: 30.02790, lon: 31.25060, height_m: 15}
   - {id: manial_palace, name: Manial Palace, lat: 30.02651, lon: 31.22949, height_m: 15, hero: true}
   - {id: nilometer, name: Nilometer, lat: 30.00690, lon: 31.22530, kind: plaza, hero: true}   # no Overture building (a stairwell shaft under a small dome)
   - {id: hanging_church, name: Hanging Church, lat: 30.00530, lon: 31.23020, height_m: 15, hero: true}
   - {id: coptic_museum, name: Coptic Museum, lat: 30.00610, lon: 31.23030, height_m: 12, hero: true}
   - {id: ben_ezra_synagogue, name: Ben Ezra Synagogue, lat: 30.00590, lon: 31.23120, height_m: 12, hero: true}
   - {id: amr_ibn_al_as_mosque, name: Mosque of Amr ibn al-As, lat: 30.01009, lon: 31.23310, height_m: 15, hero: true}
+  # Giza plateau (X1): the trip out of town at the end of Pyramids Road
+  - {id: great_pyramid, name: Great Pyramid of Giza, lat: 29.97917, lon: 31.13417, height_m: 139, hero: true}
+  - {id: great_sphinx, name: Great Sphinx of Giza, lat: 29.97528, lon: 31.13757, height_m: 20, hero: true}
+  - {id: pyramid_of_khafre, name: Pyramid of Khafre, lat: 29.97611, lon: 31.13083, height_m: 136}
+  - {id: pyramid_of_menkaure, name: Pyramid of Menkaure, lat: 29.97250, lon: 31.12806, height_m: 65}

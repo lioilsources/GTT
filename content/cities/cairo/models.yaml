@@ -1,0 +1,45 @@
+# Landmark models (specs/models.md v7 "Ruční modely", plans/M26_KAHIRA.md X1: the Giza trip).
+# No open official 3-D model of the Giza plateau, so the pyramids are hand-built from parametric
+# low-poly shapes (`source: manual`) like Moscow: a pyramid on its Overture footprint (OSM
+# building, ODbL, NOTICE), apex over the footprint's centre. Heights follow public dimensions and
+# the OSM `height` tag (Khufu 138.8 m today, Khafre 136 m, Menkaure 65 m). Without these models
+# the pack would extrude the footprints as 140 m boxes. The queens' pyramids east of Khufu go into
+# its model as further parts. No third-party 3-D models, no signs or emblems (R10).
+#
+# Colours: Cairo has no color.city.cairo.model<Role> yet (style V waits, plan item 3), so the
+# shared color.model roles apply: stone = pale limestone.
+source: manual
+models:
+  great_pyramid:
+    # Khufu (c. 2560 BC) and the three queens' pyramids (G1-a Hetepheres I, G1-b Meritites I,
+    # G1-c Henutsen) on its east side, about 200 m from its centre.
+    max_offset_m: 300
+    manual:
+      origin: [31.13417, 29.97917]
+      parts:
+        - id: khufu
+          shapes:
+            - {kind: pyramid, from: 237cb317-c51c-4c1b-bf99-f30406b3c480, simplify: 1.0, h: 138.8, roof: stone}
+        - id: hetepheres
+          shapes:
+            - {kind: pyramid, from: 9e199c24-99d1-4f74-bc51-ea6089a40f78, simplify: 0.5, h: 30.25, roof: stone}
+        - id: meritites
+          shapes:
+            - {kind: pyramid, from: d9ade08e-1c58-45b6-b9df-5f7520a2b40d, simplify: 0.5, h: 30.0, roof: stone}
+        - id: henutsen
+          shapes:
+            - {kind: pyramid, from: ccfa0899-1bb0-4674-b115-653630de8e84, simplify: 0.5, h: 29.6, roof: stone}
+  pyramid_of_khafre:
+    manual:
+      origin: [31.13083, 29.97611]
+      parts:
+        - id: khafre
+          shapes:
+            - {kind: pyramid, from: 958040b6-b75f-4103-a977-1344fac88714, simplify: 1.0, h: 136.0, roof: stone}
+  pyramid_of_menkaure:
+    manual:
+      origin: [31.12806, 29.97250]
+      parts:
+        - id: menkaure
+          shapes:
+            - {kind: pyramid, from: f6a23c9e-c5f4-4610-aac1-b5d4cb142daf, simplify: 1.0, h: 65.0, roof: stone}
