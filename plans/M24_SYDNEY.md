@@ -86,7 +86,7 @@ placený balíček (`docs/city-purchases.md`).
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | – | čeká |
+| 1 balíček | shared/sydney-pack | čeká na Ol1na (pack-sydney-d91734cc8cea, 2,7 MB, validate projde; oblast 27 km², převýšení terénu 1,0; Opera bez pohlednice, X7) |
 | 2 klienti | – | čeká |
 | 3 styl T | – | čeká |
 | 4 grafika | – | čeká |

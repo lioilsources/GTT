@@ -1,0 +1,71 @@
+id: bangkok
+name: Bangkok
+origin: {lat: 13.7420, lon: 100.5150}   # Yaowarat and Hua Lamphong, middle of the area
+drive_side: left
+units: metric
+area: area.geojson           # M27: southern Rattanakosin, Phra Nakhon to Banglamphu, Thonburi bank, Yaowarat, Talat Noi, Pathum Wan, Lumphini, Silom, Sathorn and Bang Rak (plans/M27_BANGKOK.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+road_keep_names: []
+name_langs: [en, th-Latn]    # X6: English or romanised Thai; Thai script falls (clients have no Thai font)
+style: style.yaml            # style W (gold and khlong), specs/style.md
+start: {lat: 13.74320, lon: 100.50900, heading_deg: 285, street: Charoen Krung Road}   # X2: Charoen Krung by Yaowarat, west towards the river and Wat Pho
+default_height_m: 12         # X4: low shophouses; the towers of Silom and Sathorn come from Overture
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes
+# buildings). Flat Chao Phraya delta, 0-3 m above sea level.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+# Real heights (x1, not tuning's x2) as in Buenos Aires: the delta is flat and the surface model keeps
+# several metres of block-shaped noise around the towers of Lang Suan and Silom; doubled, side sois
+# became 13 % ramps.
+terrain_exaggeration: 1.0
+# The bank estimate of the surface model put the Chao Phraya 4.6 m and the khlongs 5-8 m above sea
+# level, so canals stood metres above the river they drain into. The river is tidal here, about 1 m;
+# all named waterways share one level of 1.5 m (like the tidal rivers of Jakarta).
+water_level_m:
+  Chao Phraya River: 1.5
+  Khlong Bangkok Yai: 1.5
+  Bangkok yai canal: 1.5
+  Khlong Bangkok Noi: 1.5
+  Khlong Bang Yi Khan: 1.5
+  Khlong Kudi Chin: 1.5
+  Khlong Dusit: 1.5
+  Khlong Wat Dusidaram: 1.5
+  Khlong Wat Rakhang: 1.5
+  Khlong Ton Sai: 1.5
+  Khlong San: 1.5
+  Khlong Mon: 1.5
+  Khlong Prem Prachakon: 1.5
+  Khlong Som Khit: 1.5
+  Khlong Chong Nonsi: 1.5
+  Khlong Rop Krung: 1.5
+  Khlong Lot Wat Ratchabophit: 1.5
+  Khlong Lot Wat Ratchanatda: 1.5
+  Khlong Orachon: 1.5
+  Khlong Khu Mueang Doem: 1.5
+  Khlong Phai Singto: 1.5
+  Khlong Phadung Krung Kasem: 1.5
+  Khlong Saen Saep: 1.5
+  Khlong Maha Nak: 1.5
+  Khlong Somdet Chao Phraya: 1.5
+  Khlong Sathon: 1.5
+# X7 (lèse-majesté): park, water and street labels that name or honour the royal family, royal sites or
+# the Democracy Monument stay unnamed. Streets named after the historic kings (Rama I-VI Road) keep
+# their name; the plan itself drives along Rama IV (plans/M27_BANGKOK.md, docs/citypack.md).
+name_block:
+  - 'his majesty'
+  - '\bking\b'
+  - '\bqueen\b'
+  - '\bprincess\b'
+  - '\bprince\b'
+  - '\broyal\b'
+  - 'chaloem phrakiat'
+  - 'phra kiat'
+  - '\bpalace\b'
+  - 'sanam luang'
+  - 'democracy monument'
+  - 'rama viii park'
+  - '\bnavy\b'

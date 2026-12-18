@@ -1,5 +1,11 @@
 # Written by `citypack publish`; read by `citypack pull` and `metro sync`. Do not edit by hand.
 packs:
+    bangkok:
+        version: 9e8210c55afd
+        tag: pack-bangkok-9e8210c55afd
+        asset: bangkok-9e8210c55afd.tar.gz
+        sha256: 9e8210c55afd4816d2d6d5905a064ce87ede9643e061f501b3b438d37fc29a6f
+        overture_release: 2026-11-18.0
     berlin:
         version: 06d49c2f6da8
         tag: pack-berlin-06d49c2f6da8
@@ -54,11 +60,23 @@ packs:
         asset: mexicocity-4db1cab11aca.tar.gz
         sha256: 4db1cab11acadc07f3651a9b0ec4dbb7c0f3bf5a3a75fd4e2298c4ece3affbdc
         overture_release: 2026-11-18.0
+    miami:
+        version: 7196989a516b
+        tag: pack-miami-7196989a516b
+        asset: miami-7196989a516b.tar.gz
+        sha256: 7196989a516bdfa7f1182f7da1f11059deaab5df1bbabdfa73a1f7cd820765a1
+        overture_release: 2026-11-18.0
     moscow:
         version: 3ea4510f15f7
         tag: pack-moscow-3ea4510f15f7
         asset: moscow-3ea4510f15f7.tar.gz
         sha256: 3ea4510f15f7f17c963a275fb4c54bc9193e06ce3d188fb0ec4c4c5ac3a3f1cb
+        overture_release: 2026-11-18.0
+    mumbai:
+        version: d7bf3cc3e2ec
+        tag: pack-mumbai-d7bf3cc3e2ec
+        asset: mumbai-d7bf3cc3e2ec.tar.gz
+        sha256: d7bf3cc3e2ec56ca2c9cc684782b1fa60b5152e9e30d8a65d39d2cab432c9f82
         overture_release: 2026-11-18.0
     nyc:
         version: 54e8c674bf47
@@ -89,6 +107,12 @@ packs:
         tag: pack-rome-c641b6c8af93
         asset: rome-c641b6c8af93.tar.gz
         sha256: c641b6c8af939c83e12d6e2d3b8bc1bf725f121b797b7c27a7606ac1324a5c7b
+        overture_release: 2026-11-18.0
+    sydney:
+        version: d91734cc8cea
+        tag: pack-sydney-d91734cc8cea
+        asset: sydney-d91734cc8cea.tar.gz
+        sha256: d91734cc8ceaf57b2e99d534b1bd7126606b50ec96373d4b541b4e7227e04a69
         overture_release: 2026-11-18.0
     tehran:
         version: be76915129b9

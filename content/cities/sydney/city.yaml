@@ -1,0 +1,36 @@
+id: sydney
+name: Sydney
+origin: {lat: -33.8650, lon: 151.2080}   # George Street at Wynyard, middle of the area between the harbour and Central
+drive_side: left             # like london, tokyo and hongkong
+units: metric
+area: area.geojson           # M24: The Rocks, Circular Quay, Bennelong Point, Botanic Garden and Domain, CBD, Hyde Park, Darling Harbour, Barangaroo, Pyrmont, Ultimo, Haymarket, Surry Hills, Woolloomooloo, Potts Point, Milsons Point, Kirribilli, North Sydney (plans/M24_SYDNEY.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+# Streets that carry the CBD, the Rocks, Pyrmont and the north shore but are residential or unclassified
+# in Overture (George Street between the light rail stretches, Pitt, Castlereagh, Kent and Sussex Street).
+road_keep_names: [George Street, Pitt Street, Castlereagh Street, Sussex Street, Kent Street, Macquarie Street, Argyle Street, Upper Fort Street, Barangaroo Avenue, Pirrama Road, Bowman Street, Olympic Drive, Alfred Street South, Kirribilli Avenue, Miller Street]
+name_langs: [en]             # X6: English street names
+style: style.yaml            # style T (sandstone and the harbour), specs/style.md
+start: {lat: -33.86250, lon: 151.20830, heading_deg: 190, street: George Street}   # X2: George Street at Circular Quay, south into the CBD
+default_height_m: 15         # X4: Victorian terraces and sandstone blocks; CBD towers carry their Overture heights
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes
+# buildings). Sandstone ridges along the harbour: Observatory Hill, the Rocks, Potts Point, North Sydney.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+# Real heights (x1, not tuning's x2, like buenosaires and hongkong): doubled, the sandstone ridges of the
+# Rocks, Potts Point and North Sydney put the stacked ramps of the Cahill Expressway, the Western
+# Distributor and the Warringah Freeway against each other and on 20 % grades.
+terrain_exaggeration: 1.0
+# X10: Overture has Port Jackson and Sydney Harbour as plain `water` polygons (plus an unnamed ocean
+# polygon), no sea_from_land needed. They and the Parramatta River mouth by Glebe Island are the
+# harbour: sea (waves, colour); ponds in Hyde Park and the Botanic Garden stay water.
+water_class_by_name:
+  Port Jackson: sea
+  Sydney Harbour: sea
+  Parramatta River: sea
+# The Pier Street flyover in Ultimo crosses Harris Street and William Henry Street right after leaving
+# the ground: grade-clamped from both ends it keeps about 1 m over them (17 samples, like Paris).
+validate_terrain: {low_deck_samples: 20}

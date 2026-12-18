@@ -1,0 +1,35 @@
+# Hand-curated Sydney landmarks (same rules as nyc/landmarks.yaml). Building points checked against named Overture buildings (M24); Ol1n checks.
+# R10 / X5: churches, museums, parks, bridges, the market and the Opera House by their real name;
+# no casino, banks, department stores or the amusement park gate with a face.
+# X7: no Kirribilli House, Admiralty House, Government House, NSW Parliament or the Garden Island naval
+# base; no flags or Aboriginal motifs. The Opera House stands in the game without a postcard until
+# Ol1n decides (its image is a registered trade mark), so it is not a hero; the State Library takes
+# its place among the 25.
+landmarks:
+  - {id: sydney_harbour_bridge, name: Sydney Harbour Bridge, lat: -33.85230, lon: 151.21080, kind: plaza, hero: true, deck_height_m: 49.0, deck_name: Bradfield Highway}
+  - {id: circular_quay, name: Circular Quay, lat: -33.86120, lon: 151.21100, kind: plaza, hero: true}
+  - {id: the_rocks, name: The Rocks, lat: -33.85950, lon: 151.20850, kind: plaza, hero: true}
+  - {id: observatory_hill, name: Observatory Hill, lat: -33.85930, lon: 151.20450, kind: plaza, hero: true}
+  - {id: royal_botanic_garden, name: Royal Botanic Garden, lat: -33.86420, lon: 151.21660, kind: plaza, hero: true}
+  - {id: mrs_macquaries_chair, name: Mrs Macquarie's Chair, lat: -33.85970, lon: 151.22250, kind: plaza, hero: true}
+  - {id: art_gallery_nsw, name: Art Gallery of New South Wales, lat: -33.86880, lon: 151.21730, height_m: 20, hero: true}
+  - {id: st_marys_cathedral, name: St Mary's Cathedral, lat: -33.87119, lon: 151.21337, height_m: 75, hero: true}
+  - {id: archibald_fountain, name: Hyde Park and the Archibald Fountain, lat: -33.87080, lon: 151.21180, kind: plaza, hero: true}
+  - {id: queen_victoria_building, name: Queen Victoria Building, lat: -33.87176, lon: 151.20669, height_m: 45, hero: true}
+  - {id: sydney_town_hall, name: Sydney Town Hall, lat: -33.87321, lon: 151.20617, height_m: 45, hero: true}
+  - {id: st_andrews_cathedral, name: St Andrew's Cathedral, lat: -33.87397, lon: 151.20622, height_m: 35, hero: true}
+  - {id: sydney_tower, name: Sydney Tower, lat: -33.87050, lon: 151.20890, height_m: 309, hero: true}
+  - {id: central_station, name: Central Station, lat: -33.88265, lon: 151.20651, height_m: 40, hero: true}
+  - {id: darling_harbour, name: Darling Harbour, lat: -33.87350, lon: 151.20000, kind: plaza, hero: true}
+  - {id: pyrmont_bridge, name: Pyrmont Bridge, lat: -33.87080, lon: 151.20030, kind: plaza, hero: true}
+  - {id: chinese_garden_of_friendship, name: Chinese Garden of Friendship, lat: -33.87650, lon: 151.20270, kind: plaza, hero: true}
+  - {id: maritime_museum, name: Australian National Maritime Museum, lat: -33.86931, lon: 151.19873, height_m: 20, hero: true}
+  - {id: barangaroo_reserve, name: Barangaroo Reserve, lat: -33.85650, lon: 151.20150, kind: plaza, hero: true}
+  - {id: customs_house_sydney, name: Customs House, lat: -33.86221, lon: 151.21086, height_m: 25, hero: true}
+  - {id: museum_contemporary_art, name: Museum of Contemporary Art, lat: -33.85992, lon: 151.20903, height_m: 25, hero: true}
+  - {id: sydney_fish_market, name: Sydney Fish Market, lat: -33.87448, lon: 151.19052, height_m: 20, hero: true}
+  - {id: anzac_bridge, name: Anzac Bridge, lat: -33.86910, lon: 151.18550, kind: plaza, hero: true}
+  - {id: finger_wharf, name: Finger Wharf, lat: -33.86763, lon: 151.22105, height_m: 15, hero: true}
+  - {id: state_library_nsw, name: State Library of New South Wales, lat: -33.86688, lon: 151.21284, height_m: 25, hero: true}
+  # X7: in the game, no postcard until Ol1n decides
+  - {id: sydney_opera_house, name: Sydney Opera House, lat: -33.85711, lon: 151.21512, height_m: 65}

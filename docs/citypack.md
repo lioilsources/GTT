@@ -182,7 +182,6 @@ přepisu zahodí (klienti nemají písmo CJK). Jména jsou po segmentech nejedno
 - `validate` bere při kontrole „silnice v budově“ v úvahu dvory (díry v obrysu): příjezd do dvora
   Dakoty na 72nd St není kolize.
 
-
 ## Moskva v číslech (M6)
 
 Uvnitř Sadového okruhu i s okruhem + Zamoskvorečje, Gorkého park, Komsomolské náměstí a předmostí
@@ -425,7 +424,6 @@ budov, 952 chunků, 58 spotů, 159 hran tramvají (T1, nostalgická na İstiklal
 - **buildings:** uzavření štěrbin (FL0) dávalo u jedné hmoty neplatný polygon (TopologyException
   v rozdílu); neplatné uzavření se opraví `ST_MakeValid`, platná zůstávají beze změny.
 - Velký bazar nemá v Overture budovu, je bod (`kind: plaza`).
-
 
 ## Rio de Janeiro v číslech (M10)
 
@@ -898,3 +896,152 @@ chunky 4,8 MB, LOD 664 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s; fetch
   (Sadat, Nasser, Mohamed Naguib, Orabi, Saad Zaghloul); zůstávají jako běžná místní jména,
   rozhodne Ol1n (X7). Stanice El-Geish (armáda) a Maspero (budova vysílání, X7) vynechány.
 - **Říční autobus:** přístaviště Maspero, Manial a Stará Káhira (`kind: ferry`, X9).
+## Miami v číslech (M23)
+
+South Beach od South Pointe po 23rd Street (Ocean Drive, Collins, Washington Avenue, Lincoln Road,
+Flamingo Park), MacArthur Causeway s Watson Island, Venetian Causeway a záliv mezi hrázemi,
+Downtown s Bayfront Parkem a Museum Parkem, Brickell a Brickell Key, Little Havana po Calle Ocho
+a Domino Park, Overtown, Edgewater, Wynwood a Design District (`plans/M23_MIAMI.md` X1, asi
+38 km² včetně zálivu): 14 291 uzlů, 16 994 hran (4 757 ponechaných), 15 850 hmot budov,
+656 chunků, 49 spotů, žádné tramvaje, 5 047 stromů (OSM 2 283, zbytek Poissonův výsev),
+5 tras vodních taxi z Overture jako kulisa (přístaviště nejsou, X9), balíček 3,9 MB (archiv 2,3 MB,
+chunky 2,9 MB, LOD 317 kB), daleko pod cílem 12 MB (X11). Fetch ~7 min, build bez fetch ~20 s.
+
+- **Jména:** `name_langs: [en]` (X6); `road_keep_names` Ocean Drive (v Overture z části
+  `residential`) a Meridian Avenue (k Flamingo Parku). Trasy vodních taxi nesou v `ferries.pb`
+  jméno provozovatele (klienti ho nezobrazují).
+- **Výšky budov:** Overture, `default_height_m` 12 (X4); všech 8 hero budov spárovaných s hmotou.
+  Body The Bass, Freedom Tower, Olympia Theater, Gesu Church a Tower Theater posunuté na
+  pojmenované budovy a místa Overture (z paměti padaly 60–150 m vedle). Pérez Art Museum a Frost
+  Museum of Science jsou v Overture jedna půdorysná plocha: budova patří Pérezu, Frost je bod
+  (`kind: plaza`).
+- **Voda:** Atlantik i Biscayne Bay jsou v Overture jeden nepojmenovaný polygon `ocean` (bez
+  `sea_from_land`); `water_labels` mu dávají jména Atlantic Ocean a Biscayne Bay. Bagrované
+  kanály v zálivu (Atlantic Intracoastal Waterway, Main Channel, Government Cut, Dodge Island Cut,
+  Fisherman's Channel) jsou v Overture `canal` přes otevřenou vodu, `water_class_by_name` je dělá
+  mořem (304 kusů moře). Řeka Miami zůstává řekou, Collins Canal a Wagner Creek kanálem (X10).
+  Venetian Way má dva úseky nad vodou bez příznaku mostu (most z `bridge_over_water_m`).
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), terén −3…19 m. Pod věžemi
+  Edgewater a Brickellu zůstávají po budovách hrboly a krátké ulice k zálivu měly s převýšením 2,0
+  rampy 15 %, proto `terrain_exaggeration: 1.0` (jako Buenos Aires); nejstrmější Southeast 15th
+  Road 7,4 % na 45 m (šum povrchového modelu, ve skutečnosti rovina). Okraj silnice mimo terén
+  5 vzorků z 97 213, terén nad silnicí 30 z 392 659 (nejhůř 0,75 m). Dva krátké nízké mosty
+  k ostrovům (Sunset Drive a jeden bez jména) mají 1,9 m nad vodou, těsně pod
+  `bridge_min_clear_m`: `validate_terrain: {low_deck_samples: 2}` (jako Paříž); 103 vzorků mostů
+  pod plnou podjezdnou výškou (jen varování).
+- **Metrorail a Metromover:** 12 vstupů (`kind: subway`, jen jméno stanice, X9), trajekty nejezdí.
+
+## Bombaj v číslech (M21)
+
+Jižní Bombaj od Colaby (po Sassoon Docks a Afghan Church) přes Fort, Kala Ghodu, Churchgate
+a Oval Maidan, Nariman Point a Marine Drive s Back Bay, Girgaum Chowpatty, Malabar Hill
+s Banganga, Kalbadevi a Crawford Market, CSMT a Byculla po Tardeo, Mahalaxmi a Haji Ali
+(`plans/M21_BOMBAJ.md` X1, 42 km² včetně Back Bay a pruhu moře): 8 366 uzlů, 10 923 hran
+(4 180 ponechaných), 20 347 hmot budov, 712 chunků, 49 spotů, bez tramvají, 7 488 stromů
+(OSM 2 358, zbytek Poissonův výsev), 3 trasy lodí z Overture (od Gateway of India ven z oblasti,
+přístaviště nejsou), balíček 3,0 MB (chunky 3,9 MB na disku, LOD 375 kB), daleko pod cílem
+12 MB (X11). Fetch ~7,5 min, build bez fetch ~20 s. Jízda vlevo.
+
+- **Jména:** `name_langs: [en]` (X6); všech 865 jmen ulic je latinkou, dévanágarí v grafu není.
+  Mezi jmény ulic jsou i jména podle úředních budov (Raj Bhavan Road); zůstávají jako data.
+- **Výšky budov (X4):** Overture má výšku jen u 25 z 34 229 budov a počet pater u 1 338;
+  GHSL pipeline zatím neumí, zbytek dostane `default_height_m` 15. Doplnit GHSL je samostatná
+  funkce pipeline. 15 hero památek spárovaných s budovou, 10 jako `kind: plaza` (Flora Fountain,
+  Marine Drive, Chowpatty, Hanging Gardens, Kamala Nehru Park, Banganga, art deco fronta Oválu,
+  Sassoon Docks, Wellington Fountain a stadion Wankhede, jehož půdorys ořízly koridory silnic).
+  Body CSMT, Crawford Market (Mahatma Phule Market, z paměti 370 m vedle), Afghan Church,
+  Mani Bhavan a Haji Ali posunuté na pojmenované budovy Overture. Rajabai Clock Tower je v Overture
+  jedna stopa 5 000 m² pro knihovnu i věž bez `building_part`, proto výška 35 m místo 85 m (věž
+  počká na model).
+- **Voda (X10):** Arabské moře i Back Bay jsou jeden nepojmenovaný oceánský polygon Overture
+  (moře bez `sea_from_land`); jména kusům dávají ručně umístěné `water_labels` (Back Bay,
+  Arabian Sea, Mumbai Harbour), Overture sám pojmenuje Haji Ali Bay. Indira Dock je kanál,
+  Banganga Tank malá nádrž.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), výchozí převýšení 2,0, terén
+  ve hře −4…119 m; Malabar Hill je jediný kopec, nejstrmější Gamadia Colony Road 14,2 % na 65 m
+  (skutečně asi 7 %). Validate projde bez `validate_terrain`; 1 vzorek mostu pod plnou
+  podjezdnou výškou (jen varování).
+- **Rychlý přesun (X9):** 12 vstupů (`kind: subway`, jen jméno stanice): linka 3 a příměstské
+  stanice Western a Central Railway; stanice Vidhan Bhavan vynechána (X7).
+
+## Bangkok v číslech (M27)
+
+Jižní Rattanakosin s Wat Pho, Tha Tien a Pak Khlong Talat, Phra Nakhon po Banglamphu a pevnost
+Phra Sumen, Wat Saket se Zlatou horou, Wat Suthat a Obří houpačka, protější břeh Thonburi s Wat Arun
+a Wat Kalayanamit, Yaowarat a Sampeng, Talat Noi, Hua Lamphong, Pathum Wan se Siamem, park
+Lumphini, Silom, Sathorn a Bang Rak po most Taksin (`plans/M27_BANGKOK.md` X1, asi 33 km²):
+14 629 uzlů, 16 942 hran (4 956 ponechaných), 39 734 hmot budov, 559 chunků, 55 spotů, žádné
+tramvaje, 11 175 stromů (OSM 4 890, Poissonův výsev 6 285), 30 tras lodí po Chao Phraya a khlongech,
+balíček 4,5 MB (log `pack` 4,0 MB, LOD 46 dlaždic 512 kB), daleko pod cílem 12 MB (X11). Jízda
+vlevo. Build bez fetch ~1 min; fetch ~8 min (souběžně s dalšími městy).
+
+- **Jména:** `name_langs: [en, th-Latn]` (X6), thajské písmo padá. X7: `name_block` skrývá popisky
+  parků, vody a ulic se jménem nebo poctou královské rodiny, královská místa a Pomník demokracie
+  (His Majesty The King's 72nd Birthday Anniversary Park, Princess Mother Memorial Park, Chaloem
+  Phrakiat 80 Phansa Park, Sanam Luang, Saranrom a paláce, Democracy Monument Circle). Ulice
+  pojmenované po historických králích (Rama I, IV, V, VI Road, Rama VIII Bridge) a Ratchadamnoen
+  jméno drží; skrýt je by chtělo rozhodnutí Ol1na.
+- **Velký palác:** v oblasti zůstává jako obyčejné budovy Overture bez jména, není památkou ani
+  spotem (X7, rozhodne Ol1n).
+- **Výšky budov:** Overture, `default_height_m` 12; všech 17 hero budov spárovaných. Zlatá hora:
+  vlastní budova (pahorek, 2 255 m²) má v Overture jen jednu malou část pod `min_area_m2`, takže
+  zmizí i s rodičem; památka proto drží `overture_id` záznamu Wat Saket, jehož část je chedi 80 m
+  (přeškálovaná na 78 m). Pahorek pod ním v balíčku chybí; oprava (rodič bez použitelných částí
+  zůstane) by změnila i jiná města. Body Hua Lamphong (o 150 m), Haroon Mosque, staré celnice,
+  Santa Cruz, katedrály, Loha Prasat a Mahanakhon posunuté na budovy Overture.
+- **Voda:** Chao Phraya je v Overture nepojmenovaný polygon `river`, jméno dostane od linie řeky;
+  khlongy (Rop Krung s Ong Ang, Phadung Krung Kasem, Saen Saep, Sathon, Bangkok Yai, …) jako
+  `canal` (146 kusů), jezero Lumphini. Odhad z břehů dal řece 4,6 m a khlongům 5–8 m nad mořem,
+  kanály tak stály metry nad řekou; `water_level_m` dává všem pojmenovaným tokům 1,5 m.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), terén −2,5…40 m. Delta je rovná,
+  povrchový model ale nechává u věží Lang Suan a Silomu blokový šum; s převýšením 2 měly boční soi
+  rampy přes 13 %, proto `terrain_exaggeration: 1.0` (jako Buenos Aires). Nejstrmější Soi
+  Mahatlek Luang 2 13,5 % na 64 m (šum). Validate projde bez `validate_terrain`: okraj silnice
+  mimo terén 70 z 105 581 vzorků, terén nad silnicí 214 z 440 888 (nejvýš 0,87 m); 51 vzorků
+  mostů pod plnou podjezdnou výškou (jen varování).
+- **Lodě:** 30 tras Overture po Chao Phraya (expresní lodě, převozy Tha Chang–Wang Lang a Tha
+  Phra Chan) a po khlongech Saen Saep a Phadung Krung Kasem. Jména tras v datech nesou dopravce
+  a hotely (do balíčku jdou, klienti je neukazují). Přístaviště Tha Tien, Tha Chang, Ratchawong,
+  Si Phraya a Sathorn jako `kind: ferry` (X9).
+- **BTS a MRT:** 12 vstupů (`kind: subway`, jen jméno stanice). Místní minihra zatím není (X8).
+
+## Sydney v číslech (M24)
+
+The Rocks a Circular Quay, Bennelong Point s Operou, Royal Botanic Garden a Domain s Mrs Macquarie's
+Chair, CBD, Hyde Park, Darling Harbour, Barangaroo, Pyrmont, Ultimo s Glebe Island a Anzac Bridge,
+Haymarket, Surry Hills, Woolloomooloo a Potts Point, přes Harbour Bridge Milsons Point, Kirribilli
+a North Sydney, mezi nimi Port Jackson (`plans/M24_SYDNEY.md` X1, asi 27 km² včetně přístavu):
+10 042 uzlů, 11 753 hran (4 096 ponechaných), 13 794 hmot budov, 472 chunků, 56 spotů, žádné
+tramvaje, 15 058 stromů (OSM 6 750, zbytek Poissonův výsev), 36 tras trajektů po přístavu, balíček
+2,7 MB (log `publish`; rozbalený 3,7 MB, chunky 2,9 MB, LOD 396 kB), daleko pod cílem 12 MB (X11).
+Fetch ~7 min, build bez fetch ~8 min (z toho krok `elevation` 7 min). Jízda vlevo.
+
+- **Jména:** `name_langs: [en]` (X6). Overture vede ulice CBD jako `unclassified` či
+  `residential` (George, Pitt, Castlereagh, Kent, Sussex Street, Macquarie Street), stejně jako
+  přístupy k přístavištím na severním břehu (Olympic Drive, Alfred Street South, Kirribilli
+  Avenue) a Pyrmontu (Pirrama Road, Bowman Street); drží je `road_keep_names`, jinak se spoty
+  přichytávaly 300–490 m od bodu.
+- **Výšky budov:** Overture, `default_height_m` 15 (X4); všech 13 hero budov a Opera spárované
+  s hmotou. Body Customs House, State Library, Maritime Museum, Finger Wharf, St Andrew's
+  Cathedral a Opery posunuté na pojmenované budovy Overture; Central Station na budovu „Central“
+  (z paměti padal 50 m vedle). Sydney Fish Market je nová hala u Blackwattle Bay, ne stará budova.
+  Opera je památka bez pohlednice (X7), mezi 25 hero ji nahradila State Library of New South Wales.
+- **Voda:** Port Jackson a Sydney Harbour jsou v Overture obyčejné polygony `water` (plus
+  nepojmenovaný oceán); `water_class_by_name` je spolu s ústím Parramatta River dělá mořem
+  (445 kusů moře), jezírka v Hyde Parku a zahradě zůstávají vodou (28 jezer, 93 malých vod).
+  Bez `sea_from_land`.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), terén −3…103 m. S výchozím
+  převýšením 2,0 se patrové nájezdy Cahill Expressway, Western Distributor a Warringah Freeway
+  dostaly do sporu (37 vzorků mostů pod 2 m, 1,9 % silnic pod souběžnou silnicí, schody 18), proto
+  `terrain_exaggeration: 1.0` jako Buenos Aires a Hongkong. Nejstrmější McDougall Street
+  v Kirribilli 33 % na 47 m a Margaret Street v CBD 32 % na 45 m (krátké úseky na pískovcových
+  hřbetech, částečně šum povrchového modelu). Silnice mimo terén > 0,15 m 103 z 66 438 vzorků,
+  terén nad silnicí 425 z 247 719, pod souběžnou silnicí 0,36 %.
+- **Mosty:** Harbour Bridge nese v Overture jméno Bradfield Highway (`deck_name`,
+  `deck_height_m` 49); Anzac Bridge a Pyrmont Bridge (pěší) jako v datech. Estakáda Pier Street
+  v Ultimu přechází Harris Street hned za nájezdem a po clampu sklonu jí zbude asi 1 m (17 vzorků),
+  proto `validate_terrain: {low_deck_samples: 20}` jako Paříž; 347 vzorků mostů pod plnou podjezdnou
+  výškou (jen varování).
+- **Trajekty a vlaky:** 36 tras v `ferries.pb`; přístaviště Circular Quay, Barangaroo, Pyrmont Bay,
+  Milsons Point a McMahons Point jsou spoty `kind: ferry` bez dopravce (X9). 12 vstupů vlaků
+  a metra (`kind: subway`, jen jméno stanice), Victoria Cross místo Gadigal (domorodé jméno, X7).

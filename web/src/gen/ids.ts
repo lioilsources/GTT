@@ -3,7 +3,7 @@
 import type { MinigameMeta } from './schema';
 
 /** Cities with a content/cities/<id>/city.yaml. */
-export const cityIdValues = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'cairo', 'mexicocity'] as const;
+export const cityIdValues = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'bangkok', 'cairo', 'mexicocity', 'miami', 'mumbai', 'sydney'] as const;
 export type CityId = (typeof cityIdValues)[number];
 export const cityIdNames: Record<CityId, string> = {
   nyc: "New York",
@@ -21,8 +21,12 @@ export const cityIdNames: Record<CityId, string> = {
   tehran: "Tehran",
   jakarta: "Jakarta",
   buenosaires: "Buenos Aires",
+  bangkok: "Bangkok",
   cairo: "Cairo",
   mexicocity: "Mexico City",
+  miami: "Miami",
+  mumbai: "Mumbai",
+  sydney: "Sydney",
 };
 
 /** Cars defined in content/cars/<id>.json. */

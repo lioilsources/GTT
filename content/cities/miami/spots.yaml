@@ -1,0 +1,59 @@
+# Curated Miami spots (same rules as nyc/spots.yaml). City-only catalog games of other cities
+# are not used; kviz has no Miami bank yet. Miami's own games come with their PRs (X8, Ol1n decides).
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+spots:
+  - {id: bayfront_park_park, kind: park, name: Bayfront Park, lat: 25.77450, lon: -80.18580}
+  - {id: flamingo_park_park, kind: park, name: Flamingo Park, lat: 25.78100, lon: -80.13800}
+  - {id: lummus_park_park, kind: park, name: Lummus Park, lat: 25.78200, lon: -80.12950}
+  - {id: museum_park_park, kind: park, name: Museum Park, lat: 25.78450, lon: -80.18650}
+  # Minigames (9.5): each on a fitting place
+  - {id: washington_matches, kind: bar, name: Bar Flamingo Room, lat: 25.77800, lon: -80.13250, minigame: sirky}
+  - {id: collins_cards, kind: bar, name: Lounge Collins Twenty, lat: 25.79300, lon: -80.12950, minigame: oko}
+  - {id: flamingo_draughts, kind: park, name: Tables of Flamingo Park, lat: 25.78050, lon: -80.13700, minigame: dama}
+  - {id: calle_ocho_dice, kind: cafe, name: Café Ventana Ocho, lat: 25.76580, lon: -80.21500, minigame: desetitisic}
+  - {id: brickell_darts, kind: bar, name: Pub Brickell Bridge, lat: 25.76900, lon: -80.19250, minigame: sipky}
+  - {id: south_pointe_shooting, kind: stand, name: Shooting Gallery South Pointe, lat: 25.76600, lon: -80.13450, minigame: strelnice}
+  - {id: downtown_taxi, kind: stand, name: Taxi stand Biscayne Boulevard, lat: 25.77700, lon: -80.18850, minigame: taxi}
+  - {id: wynwood_piskvorky, kind: cafe, name: Café Mural, lat: 25.80050, lon: -80.19850, minigame: piskvorky}
+  - {id: bayfront_mill, kind: park, name: Benches of Bayfront Park, lat: 25.77350, lon: -80.18650, minigame: mlyn}
+  - {id: little_havana_billiards, kind: bar, name: Billiard Hall Calle Ocho, lat: 25.76560, lon: -80.20800, minigame: kulecnik}
+  - {id: edgewater_cards, kind: cafe, name: Café Edgewater, lat: 25.79500, lon: -80.18850, minigame: prsi}
+  - {id: overtown_bowling, kind: cafe, name: Overtown Lanes, lat: 25.78500, lon: -80.19800, minigame: bowling}
+  - {id: watson_drift, kind: pier, name: Watson Island Lot, lat: 25.78350, lon: -80.17200, minigame: drift}
+  - {id: ocean_drive_start, kind: plaza, name: Ocean Drive, lat: 25.77500, lon: -80.13150, minigame: sprint}
+  # Player garage (specs/cars.md)
+  - {id: alton_garage, kind: garage, name: Alton Road Garage, lat: 25.77600, lon: -80.14000}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_south_beach, kind: booth, name: Phone booth South Beach, lat: 25.78400, lon: -80.13100}
+  - {id: booth_little_havana, kind: booth, name: Phone booth Little Havana, lat: 25.76600, lon: -80.21200}
+  # Metrorail and Metromover stations (specs/travel.md, X9): no official logos, station name only
+  - {id: subway_government_center, kind: subway, name: Government Center, lat: 25.77450, lon: -80.19550}
+  - {id: subway_brickell, kind: subway, name: Brickell, lat: 25.77000, lon: -80.19550}
+  - {id: subway_historic_overtown, kind: subway, name: Historic Overtown / Lyric Theatre, lat: 25.78400, lon: -80.19600}
+  - {id: subway_culmer, kind: subway, name: Culmer, lat: 25.79300, lon: -80.20350}
+  - {id: subway_arsht_center, kind: subway, name: Adrienne Arsht Center, lat: 25.78970, lon: -80.18950}
+  - {id: subway_museum_park, kind: subway, name: Museum Park, lat: 25.78550, lon: -80.19000}
+  - {id: subway_freedom_tower, kind: subway, name: Freedom Tower, lat: 25.77950, lon: -80.19050}
+  - {id: subway_college_north, kind: subway, name: College North, lat: 25.77680, lon: -80.19060}
+  - {id: subway_bayfront_park, kind: subway, name: Bayfront Park, lat: 25.77370, lon: -80.18780}
+  - {id: subway_knight_center, kind: subway, name: Knight Center, lat: 25.77030, lon: -80.19190}
+  - {id: subway_riverwalk, kind: subway, name: Riverwalk, lat: 25.76900, lon: -80.19280}
+  - {id: subway_financial_district, kind: subway, name: Financial District, lat: 25.75900, lon: -80.19250}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_ocean_drive_deco, kind: photo, name: Art deco fronts along Ocean Drive, lat: 25.77700, lon: -80.13050, look: {lat: 25.77900, lon: -80.13100}, subject_m: 40}
+  - {id: photo_lifeguard_tower, kind: photo, name: A lifeguard tower on the sand, lat: 25.78100, lon: -80.12980, look: {lat: 25.78100, lon: -80.12880}, subject_m: 15}
+  - {id: photo_south_pointe, kind: photo, name: The pier at the mouth of Government Cut, lat: 25.76550, lon: -80.13400, look: {lat: 25.76450, lon: -80.13300}, subject_m: 30}
+  - {id: photo_freedom_tower, kind: photo, name: The tower over Biscayne Boulevard, lat: 25.77750, lon: -80.18850, look: {lat: 25.78029, lon: -80.18971}, subject_m: 80}
+  - {id: photo_skyline_watson, kind: photo, name: The Downtown skyline across the bay, lat: 25.78450, lon: -80.17400, look: {lat: 25.77900, lon: -80.18600}, subject_m: 200}
+  - {id: photo_brickell_river, kind: photo, name: Towers over the Miami River, lat: 25.77250, lon: -80.18900, look: {lat: 25.77080, lon: -80.19000}, subject_m: 100}
+  - {id: photo_domino_tables, kind: photo, name: Domino tables under the pergola, lat: 25.76580, lon: -80.21880, look: {lat: 25.76550, lon: -80.21930}, subject_m: 20}
+  - {id: photo_wynwood_walls, kind: photo, name: Painted walls of Wynwood, lat: 25.80080, lon: -80.19880, look: {lat: 25.80110, lon: -80.19930}, subject_m: 20}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_ventanita_ocho, kind: food, name: Ventanita Calle Ocho, lat: 25.76570, lon: -80.21300}
+  - {id: food_croquetas_brickell, kind: food, name: Croquetas del Río, lat: 25.76750, lon: -80.19350}
+  - {id: food_stone_crab_shack, kind: food, name: Crab Shack South Pointe, lat: 25.76900, lon: -80.13450}
+  - {id: food_key_lime_lincoln, kind: food, name: Key Lime Corner, lat: 25.79000, lon: -80.13300}
+  - {id: souvenir_guayabera_ocho, kind: souvenir, name: Guayaberas de la Ocho, lat: 25.76560, lon: -80.21650}
+  - {id: souvenir_deco_postcards, kind: souvenir, name: Deco Postcards and Prints, lat: 25.78300, lon: -80.13100}
+  - {id: souvenir_wynwood_prints, kind: souvenir, name: Wynwood Print Studio, lat: 25.80200, lon: -80.19950}
+  - {id: bar_south_beach, kind: bar, name: Pastel Lounge South Beach, lat: 25.78600, lon: -80.13000}

@@ -2139,6 +2139,106 @@ export type MessageKey =
   | "lm_ben_ezra_synagogue_text"
   | "lm_amr_ibn_al_as_mosque_title"
   | "lm_amr_ibn_al_as_mosque_text"
+  | "lm_sydney_harbour_bridge_title"
+  | "lm_sydney_harbour_bridge_text"
+  | "lm_circular_quay_title"
+  | "lm_circular_quay_text"
+  | "lm_the_rocks_title"
+  | "lm_the_rocks_text"
+  | "lm_observatory_hill_title"
+  | "lm_observatory_hill_text"
+  | "lm_royal_botanic_garden_title"
+  | "lm_royal_botanic_garden_text"
+  | "lm_mrs_macquaries_chair_title"
+  | "lm_mrs_macquaries_chair_text"
+  | "lm_art_gallery_nsw_title"
+  | "lm_art_gallery_nsw_text"
+  | "lm_st_marys_cathedral_title"
+  | "lm_st_marys_cathedral_text"
+  | "lm_archibald_fountain_title"
+  | "lm_archibald_fountain_text"
+  | "lm_queen_victoria_building_title"
+  | "lm_queen_victoria_building_text"
+  | "lm_sydney_town_hall_title"
+  | "lm_sydney_town_hall_text"
+  | "lm_st_andrews_cathedral_title"
+  | "lm_st_andrews_cathedral_text"
+  | "lm_sydney_tower_title"
+  | "lm_sydney_tower_text"
+  | "lm_central_station_title"
+  | "lm_central_station_text"
+  | "lm_darling_harbour_title"
+  | "lm_darling_harbour_text"
+  | "lm_pyrmont_bridge_title"
+  | "lm_pyrmont_bridge_text"
+  | "lm_chinese_garden_of_friendship_title"
+  | "lm_chinese_garden_of_friendship_text"
+  | "lm_maritime_museum_title"
+  | "lm_maritime_museum_text"
+  | "lm_barangaroo_reserve_title"
+  | "lm_barangaroo_reserve_text"
+  | "lm_customs_house_sydney_title"
+  | "lm_customs_house_sydney_text"
+  | "lm_museum_contemporary_art_title"
+  | "lm_museum_contemporary_art_text"
+  | "lm_sydney_fish_market_title"
+  | "lm_sydney_fish_market_text"
+  | "lm_anzac_bridge_title"
+  | "lm_anzac_bridge_text"
+  | "lm_finger_wharf_title"
+  | "lm_finger_wharf_text"
+  | "lm_state_library_nsw_title"
+  | "lm_state_library_nsw_text"
+  | "lm_ocean_drive_deco_title"
+  | "lm_ocean_drive_deco_text"
+  | "lm_lummus_lifeguard_towers_title"
+  | "lm_lummus_lifeguard_towers_text"
+  | "lm_south_pointe_pier_title"
+  | "lm_south_pointe_pier_text"
+  | "lm_lincoln_road_title"
+  | "lm_lincoln_road_text"
+  | "lm_espanola_way_title"
+  | "lm_espanola_way_text"
+  | "lm_bass_museum_title"
+  | "lm_bass_museum_text"
+  | "lm_collins_park_title"
+  | "lm_collins_park_text"
+  | "lm_flamingo_park_title"
+  | "lm_flamingo_park_text"
+  | "lm_macarthur_causeway_title"
+  | "lm_macarthur_causeway_text"
+  | "lm_venetian_causeway_title"
+  | "lm_venetian_causeway_text"
+  | "lm_watson_island_title"
+  | "lm_watson_island_text"
+  | "lm_freedom_tower_title"
+  | "lm_freedom_tower_text"
+  | "lm_bayfront_park_title"
+  | "lm_bayfront_park_text"
+  | "lm_perez_art_museum_title"
+  | "lm_perez_art_museum_text"
+  | "lm_frost_science_title"
+  | "lm_frost_science_text"
+  | "lm_olympia_theater_title"
+  | "lm_olympia_theater_text"
+  | "lm_gesu_church_title"
+  | "lm_gesu_church_text"
+  | "lm_miami_tower_title"
+  | "lm_miami_tower_text"
+  | "lm_brickell_key_title"
+  | "lm_brickell_key_text"
+  | "lm_miami_river_title"
+  | "lm_miami_river_text"
+  | "lm_domino_park_title"
+  | "lm_domino_park_text"
+  | "lm_tower_theater_miami_title"
+  | "lm_tower_theater_miami_text"
+  | "lm_wynwood_murals_title"
+  | "lm_wynwood_murals_text"
+  | "lm_design_district_title"
+  | "lm_design_district_text"
+  | "lm_arsht_center_title"
+  | "lm_arsht_center_text"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -4278,6 +4378,106 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_ben_ezra_synagogue_text: "Synagoga ve Staré Káhiře, jejíž sklad Geniza téměř tisíc let uchovával na 300 000 zlomků rukopisů. Vyprávějí o každodenním životě, obchodu a dopisech napříč středověkým Středomořím.",
     lm_amr_ibn_al_as_mosque_title: "Mosque of Amr ibn al-As",
     lm_amr_ibn_al_as_mosque_text: "Založena roku 642 v srdci Fustátu, prvního arabského hlavního města Egypta, a je nejstarším místem mešity v Africe. Mnohokrát přestavěná je dnes širokou síní se zhruba dvěma sty sloupy.",
+    lm_sydney_harbour_bridge_title: "Sydney Harbour Bridge",
+    lm_sydney_harbour_bridge_text: "Ocelový oblouk otevřený v roce 1932, kterému Sydneyští dodnes říkají Ramínko. Mostovka nese osm jízdních pruhů, dvě koleje, chodník a cyklostezku 49 metrů nad přístavem.",
+    lm_circular_quay_title: "Circular Quay",
+    lm_circular_quay_text: "Přístavní nábřeží města, odkud každých pár minut vyplouvají zelenozlaté trajekty. U mol mezi Operou a The Rocks se potkávají vlaky, autobusy i tramvaj.",
+    lm_the_rocks_title: "The Rocks",
+    lm_the_rocks_text: "Nejstarší čtvrť koloniálního Sydney, postavená z pískovce, na kterém stojí. Úzké uličky, schody a staré hospody stoupají od nábřeží k mostu.",
+    lm_observatory_hill_title: "Observatory Hill",
+    lm_observatory_hill_text: "Nejvyšší bod starého města s hvězdárnou z roku 1858 a hudebním altánem pod fíkovníky. Časová koule na její věži dodnes každý den padá v jednu hodinu.",
+    lm_royal_botanic_garden_title: "Royal Botanic Garden",
+    lm_royal_botanic_garden_text: "Založena roku 1816 na břehu Farm Cove, nejstarší vědecká zahrada Austrálie. Trávníky, palmy a jezírka se táhnou od Opery až k Mrs Macquarie's Point.",
+    lm_mrs_macquaries_chair_title: "Mrs Macquarie's Chair",
+    lm_mrs_macquaries_chair_text: "Lavice vytesaná roku 1810 do pískovcové skály pro guvernérovu manželku, která odsud ráda sledovala připlouvající lodě. Dnes je odsud vidět most i Opera v jednom záběru.",
+    lm_art_gallery_nsw_title: "Art Gallery of New South Wales",
+    lm_art_gallery_nsw_text: "Pískovcový chrám umění z roku 1897 na okraji parku Domain, ke kterému roku 2022 přibyl nový pavilon ze skla a světla. Vstup do sbírek je zdarma.",
+    lm_st_marys_cathedral_title: "St Mary's Cathedral",
+    lm_st_marys_cathedral_text: "Gotická katedrála ze zlatavého sydneyského pískovce, stavěná skoro sto let. Dvě jižní věže dostala až v roce 2000.",
+    lm_archibald_fountain_title: "Hyde Park and the Archibald Fountain",
+    lm_archibald_fountain_text: "Nejstarší veřejný park Austrálie, který protíná dlouhá alej fíkovníků. Na jeho severním konci stojí v tříšti fontány z roku 1932 bronzové postavy řeckých bájí.",
+    lm_queen_victoria_building_title: "Queen Victoria Building",
+    lm_queen_victoria_building_text: "Románská tržnice z roku 1898 s měděnou kopulí a vitrážemi, dlouhá přes celý blok. V padesátých letech ji málem zbourali, pak ji obnovili jako pasáž.",
+    lm_sydney_town_hall_title: "Sydney Town Hall",
+    lm_sydney_town_hall_text: "Viktoriánská radnice z pískovce s hodinovou věží, dokončená roku 1889. V jejím koncertním sále hrají jedny z největších píšťalových varhan na světě.",
+    lm_st_andrews_cathedral_title: "St Andrew's Cathedral",
+    lm_st_andrews_cathedral_text: "Nejstarší katedrála Austrálie, vysvěcená roku 1868, stojí hned vedle radnice. Její světlé pískovcové věže mají vzor v anglickém gotickém kostele.",
+    lm_sydney_tower_title: "Sydney Tower",
+    lm_sydney_tower_text: "Nejvyšší stavba města, štíhlý dřík se zlatou věžičkou vysoký 309 metrů. Když se roku 1981 otevírala, držel ji v rovnováze 56 ocelových lan.",
+    lm_central_station_title: "Central Station",
+    lm_central_station_text: "Největší nádraží Austrálie, postavené z pískovce roku 1906, s hodinovou věží, která byla léta nejvyšší ve městě. Pod jeho oblouky se potkávají dálkové i příměstské vlaky.",
+    lm_darling_harbour_title: "Darling Harbour",
+    lm_darling_harbour_text: "Kdysi rušné nákladní nádraží přístavu, roku 1988 přestavěné na nábřeží promenád a zahrad. O letních víkendech se nad Cockle Bay odpalují ohňostroje.",
+    lm_pyrmont_bridge_title: "Pyrmont Bridge",
+    lm_pyrmont_bridge_text: "Jeden z nejstarších elektricky otáčených mostů na světě, otevřený roku 1902. Jeho prostřední pole se dodnes otáčí, aby do Cockle Bay propluly vysoké lodě.",
+    lm_chinese_garden_of_friendship_title: "Chinese Garden of Friendship",
+    lm_chinese_garden_of_friendship_text: "Zahrada za zdí v jihočínském stylu, dar partnerského města Kanton z roku 1988. Vodopády, pavilony a jezírka s kapry se skrývají kousek od rušných ulic.",
+    lm_maritime_museum_title: "Australian National Maritime Museum",
+    lm_maritime_museum_text: "Muzeum moře pod střechou ve tvaru vzdutých plachet. Venku u mola kotví torpédoborec, ponorka a replika staré plachetnice.",
+    lm_barangaroo_reserve_title: "Barangaroo Reserve",
+    lm_barangaroo_reserve_text: "Park na mysu, vystavěný na místě starého kontejnerového přístaviště z tisíců pískovcových kvádrů vylomených přímo na místě. Kde stály jeřáby, rostou dnes původní stromy a keře.",
+    lm_customs_house_sydney_title: "Customs House",
+    lm_customs_house_sydney_text: "Bývalý celní úřad přístavu, který stojí na Circular Quay od roku 1845. Pod jeho skleněnou podlahou leží velký model celého centra města.",
+    lm_museum_contemporary_art_title: "Museum of Contemporary Art",
+    lm_museum_contemporary_art_text: "Budova ve stylu art deco, kde dřív sídlil přístavní úřad, na západní straně Circular Quay. Od roku 1991 vystavuje současné umění z Austrálie i ze světa.",
+    lm_sydney_fish_market_title: "Sydney Fish Market",
+    lm_sydney_fish_market_text: "Jeden z největších rybích trhů na světě, dnes v nové hale s vlnitou dřevěnou střechou u Blackwattle Bay. Brzy ráno se tu úlovek dne draží obchodníkům.",
+    lm_anzac_bridge_title: "Anzac Bridge",
+    lm_anzac_bridge_text: "Zavěšený most z roku 1995 přes Johnstons Bay, jehož dva betonové pylony se zvedají do výšky 120 metrů. V noci jeho vějíře lan září měnícími se barvami.",
+    lm_finger_wharf_title: "Finger Wharf",
+    lm_finger_wharf_text: "Dřevěné molo ve Woolloomooloo z roku 1915, přes 400 metrů dlouhé a jedno z největších svého druhu na světě. Kdysi se tu nakládala vlna, dnes tu jsou byty a restaurace.",
+    lm_state_library_nsw_title: "State Library of New South Wales",
+    lm_state_library_nsw_text: "Nejstarší knihovna Austrálie s pískovcovým portikem na Macquarie Street. Její studovnu osvětluje velká skleněná střecha.",
+    lm_ocean_drive_deco_title: "Ocean Drive Art Deco Row",
+    lm_ocean_drive_deco_text: "Řada malých hotelů ze třicátých let se zaoblenými rohy, okny jako lodní okénka a pastelovými fasádami čelem k pláži. Čtvrť zachránili v sedmdesátých letech před demolicí a v roce 1979 ji zapsali mezi historické památky.",
+    lm_lummus_lifeguard_towers_title: "Lifeguard Towers of Lummus Park",
+    lm_lummus_lifeguard_towers_text: "Po hurikánu Andrew v roce 1992 dostala pláž nové plavčické budky, každou natřenou vlastními jasnými barvami. Jejich hravé tvary se staly pohlednicovým obrázkem South Beach.",
+    lm_south_pointe_pier_title: "South Pointe Park and Pier",
+    lm_south_pointe_pier_text: "Jižní cíp Miami Beach s trávníky, dunami a dlouhým rybářským molem. Z něj se dívá, jak výletní lodě proplouvají kanálem Government Cut na otevřené moře.",
+    lm_lincoln_road_title: "Lincoln Road",
+    lm_lincoln_road_text: "Ulice, kterou v roce 1960 uzavřeli autům a architekt Morris Lapidus z ní udělal pěší promenádu. Jeho stínící pavilony, bazénky a palmové zahrádky ji lemují dodnes.",
+    lm_espanola_way_title: "Española Way",
+    lm_espanola_way_text: "Krátká ulička z roku 1925 postavená tak, aby připomínala španělskou vesnici, s omítnutými zdmi, oblouky a balkony. Když sem nesmějí auta, zaplní ji stolky kaváren.",
+    lm_bass_museum_title: "The Bass",
+    lm_bass_museum_text: "Muzeum umění v art deco budově z roku 1930, kde byla nejdřív městská knihovna. Fasádu zdobí tesané reliéfy pelikánů, vln a života u moře.",
+    lm_collins_park_title: "Collins Park",
+    lm_collins_park_text: "Otevřený trávník mezi muzeem Bass a oceánem, pojmenovaný po Johnu Collinsovi, který tu pěstoval avokáda dřív, než Miami Beach vzniklo. Velké sochy se tu střídají s uměleckými veletrhy.",
+    lm_flamingo_park_title: "Flamingo Park",
+    lm_flamingo_park_text: "Velký sousedský park South Beach s hřišti, tenisovými kurty a bazénem pod palmami. Místní sem chodí hrát si, ne se opalovat.",
+    lm_macarthur_causeway_title: "MacArthur Causeway",
+    lm_macarthur_causeway_text: "Hráz z roku 1920, která přes Biscayne Bay spojuje Downtown se South Beach přes ostrov Watson. Z jejích mostů je na jedné straně vidět přístav výletních lodí a na druhé ostrovy.",
+    lm_venetian_causeway_title: "Venetian Causeway",
+    lm_venetian_causeway_text: "Hráz otevřená v roce 1926 vede přes řetěz umělých ostrovů a záliv překonává tuctem krátkých mostů. Dva z nich se pro projíždějící lodě dodnes zvedají.",
+    lm_watson_island_title: "Watson Island",
+    lm_watson_island_text: "Ostrov navršený ve dvacátých letech z písku vybagrovaného ze zálivu, v polovině hráze MacArthur. Ze břehu kdysi startovala hydroplána a pohled na panorama města přes vodu je odtud široký.",
+    lm_freedom_tower_title: "Freedom Tower",
+    lm_freedom_tower_text: "Věž z roku 1925 podle zvonice Giralda u katedrály v Seville, s lucernou a měděnou kupolí na vrcholu. Nejdřív v ní sídlily noviny, dnes patří vysoké škole jako muzeum.",
+    lm_bayfront_park_title: "Bayfront Park",
+    lm_bayfront_park_text: "Zelený park na břehu Biscayne Bay, který sochař Isamu Noguchi přetvořil kopečky, amfiteátrem a fontánou. Podél vody vedou cesty lemované palmami.",
+    lm_perez_art_museum_title: "Pérez Art Museum Miami",
+    lm_perez_art_museum_text: "Muzeum umění otevřené v roce 2013 u zálivu, pod širokou střechou, ze které visí zahrady tropických rostlin. Ze stinné terasy s houpacími křesly je výhled na vodu.",
+    lm_frost_science_title: "Frost Museum of Science",
+    lm_frost_science_text: "Přírodovědné muzeum otevřené v roce 2017 vedle muzea umění v Museum Parku. Velké akvárium má tvar kužele a zespodu se na žraloky a rejnoky díváš kulatou čočkou.",
+    lm_olympia_theater_title: "Olympia Theater",
+    lm_olympia_theater_text: "Biografický palác z roku 1926, jehož strop je namalovaný jako noční obloha s blikajícími hvězdami a plujícími mraky. Stěny uvnitř napodobují nádvoří španělského městečka.",
+    lm_gesu_church_title: "Gesu Church",
+    lm_gesu_church_text: "Nejstarší katolická farnost v Miami, založená v roce 1896; dnešní kostel z roku 1925 je ve středomořském stylu. Za krémovou fasádou uprostřed rušného Downtownu září barevná okna.",
+    lm_miami_tower_title: "Miami Tower",
+    lm_miami_tower_text: "Stupňovitá věž z roku 1987 od architekta Ieoh Ming Peie ze tří na sebe položených půlkruhů. V noci se její vrchol halí do měnících se barev, které jsou vidět přes celý záliv.",
+    lm_brickell_key_title: "Brickell Key",
+    lm_brickell_key_text: "Umělý ostrov u ústí řeky Miami, kam vede krátký most z Brickellu. Jeho věže stojí mezi palmami a kolem celého břehu vede promenáda.",
+    lm_miami_river_title: "Miami River",
+    lm_miami_river_text: "Krátká řeka, která kdysi odváděla vodu z Everglades do Biscayne Bay. Zvedací mosty se nad ní dodnes otevírají pro malé nákladní lodě, které vozí zboží na ostrovy.",
+    lm_domino_park_title: "Domino Park",
+    lm_domino_park_text: "Malý park na Calle Ocho, kde se sousedé scházejí pod pergolou k dominu, většinou ve dvojicích. Klapání kostek tu zní od rána do večera.",
+    lm_tower_theater_miami_title: "Tower Theater",
+    lm_tower_theater_miami_text: "Kino z roku 1926 na Calle Ocho, které art deco věž dostalo v roce 1931. Jako jedno z prvních ve městě promítalo filmy se španělskými titulky a dnes je kulturním centrem.",
+    lm_wynwood_murals_title: "Wynwood Murals",
+    lm_wynwood_murals_text: "Staré zdi skladišť ve Wynwoodu pokryté obřími malbami umělců z celého světa. Obrazy se každých pár let mění, takže ulice nikdy nevypadá stejně.",
+    lm_design_district_title: "Design District",
+    lm_design_district_text: "Čtvrť bývalých nábytkových salonů proměněná v místo designu, umění pod širým nebem a odvážné architektury. Na jednom z náměstí stojí geodetická kupole Buckminstera Fullera.",
+    lm_arsht_center_title: "Adrienne Arsht Center",
+    lm_arsht_center_text: "Centrum múzických umění otevřené v roce 2006 podle návrhu architekta Césara Pelliho, s operou a koncertní síní po obou stranách bulváru. Na jeho náměstí zůstala zachovaná stará art deco věž.",
   },
   "en": {
     appTitle: "Metropole",
@@ -6415,6 +6615,106 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_ben_ezra_synagogue_text: "A synagogue in Old Cairo whose storeroom, the Geniza, kept some 300,000 manuscript fragments for nearly a thousand years. They tell of everyday life, trade and letters across the medieval Mediterranean.",
     lm_amr_ibn_al_as_mosque_title: "Mosque of Amr ibn al-As",
     lm_amr_ibn_al_as_mosque_text: "Founded in 642 at the heart of Fustat, the first Arab capital of Egypt, it is the oldest mosque site in Africa. Rebuilt many times, it is now a wide hall of some two hundred columns.",
+    lm_sydney_harbour_bridge_title: "Sydney Harbour Bridge",
+    lm_sydney_harbour_bridge_text: "The steel arch opened in 1932 and Sydneysiders still call it the Coathanger. Its deck carries eight traffic lanes, two railway tracks, a footway and a cycleway 49 metres above the harbour.",
+    lm_circular_quay_title: "Circular Quay",
+    lm_circular_quay_text: "The harbour front of the city, where green and gold ferries leave every few minutes. Trains, buses and the light rail meet at the wharves between the Opera House and the Rocks.",
+    lm_the_rocks_title: "The Rocks",
+    lm_the_rocks_text: "The oldest quarter of colonial Sydney, built from the sandstone it stands on. Narrow lanes, steps and old pubs climb from the quay towards the bridge.",
+    lm_observatory_hill_title: "Observatory Hill",
+    lm_observatory_hill_text: "The highest point of the old town, with an observatory from 1858 and a bandstand under fig trees. Its time ball still drops every day at one o'clock.",
+    lm_royal_botanic_garden_title: "Royal Botanic Garden",
+    lm_royal_botanic_garden_text: "Founded in 1816 on the shore of Farm Cove, it is the oldest scientific garden in Australia. Lawns, palms and ponds run from the Opera House to Mrs Macquarie's Point.",
+    lm_mrs_macquaries_chair_title: "Mrs Macquarie's Chair",
+    lm_mrs_macquaries_chair_text: "A bench carved into a sandstone ledge in 1810 for the governor's wife, who liked to watch the ships come in. Today it frames the bridge and the Opera House in one view.",
+    lm_art_gallery_nsw_title: "Art Gallery of New South Wales",
+    lm_art_gallery_nsw_text: "A sandstone temple of art from 1897 at the edge of the Domain, joined in 2022 by a new pavilion of glass and light. Entry to its collection is free.",
+    lm_st_marys_cathedral_title: "St Mary's Cathedral",
+    lm_st_marys_cathedral_text: "A Gothic cathedral of golden Sydney sandstone, built over almost a hundred years. Its two southern spires were only finished in the year 2000.",
+    lm_archibald_fountain_title: "Hyde Park and the Archibald Fountain",
+    lm_archibald_fountain_text: "The oldest public park in Australia, crossed by a long avenue of fig trees. At its northern end, bronze figures of Greek myth stand in the spray of a fountain from 1932.",
+    lm_queen_victoria_building_title: "Queen Victoria Building",
+    lm_queen_victoria_building_text: "A Romanesque market hall from 1898 with a copper dome and stained glass, a whole block long. It was nearly demolished in the 1950s before it was restored as an arcade.",
+    lm_sydney_town_hall_title: "Sydney Town Hall",
+    lm_sydney_town_hall_text: "A Victorian town hall of sandstone with a clock tower, finished in the 1880s. Its concert hall holds one of the largest pipe organs in the world.",
+    lm_st_andrews_cathedral_title: "St Andrew's Cathedral",
+    lm_st_andrews_cathedral_text: "The oldest cathedral in Australia, consecrated in 1868, stands right next to the Town Hall. Its pale sandstone towers were modelled on an English Gothic church.",
+    lm_sydney_tower_title: "Sydney Tower",
+    lm_sydney_tower_text: "The tallest structure in the city, a slim shaft with a golden turret 309 metres high. It held its shape thanks to 56 steel cables when it opened in 1981.",
+    lm_central_station_title: "Central Station",
+    lm_central_station_text: "The largest railway station in Australia, built of sandstone in 1906 with a clock tower that was the tallest in the city for years. Country and suburban trains meet under its arches.",
+    lm_darling_harbour_title: "Darling Harbour",
+    lm_darling_harbour_text: "Once a busy goods yard of the port, rebuilt in 1988 as a waterfront of promenades and gardens. On summer weekends fireworks go up over Cockle Bay.",
+    lm_pyrmont_bridge_title: "Pyrmont Bridge",
+    lm_pyrmont_bridge_text: "One of the oldest electrically driven swing bridges in the world, opened in 1902. Its middle span still turns to let tall ships into Cockle Bay.",
+    lm_chinese_garden_of_friendship_title: "Chinese Garden of Friendship",
+    lm_chinese_garden_of_friendship_text: "A walled garden in the southern Chinese style, a gift from the sister city of Guangzhou in 1988. Waterfalls, pavilions and koi ponds hide just behind the busy streets.",
+    lm_maritime_museum_title: "Australian National Maritime Museum",
+    lm_maritime_museum_text: "A museum of the sea under a roof shaped like billowing sails. Outside, a destroyer, a submarine and a replica of an old sailing ship are moored at the wharf.",
+    lm_barangaroo_reserve_title: "Barangaroo Reserve",
+    lm_barangaroo_reserve_text: "A headland park built on an old container wharf, rebuilt with thousands of sandstone blocks cut on the site. Native trees and shrubs grow where cranes once stood.",
+    lm_customs_house_sydney_title: "Customs House",
+    lm_customs_house_sydney_text: "The old customs office of the port, standing on Circular Quay since 1845. Under its glass floor lies a large model of the whole city centre.",
+    lm_museum_contemporary_art_title: "Museum of Contemporary Art",
+    lm_museum_contemporary_art_text: "An art deco building of the former maritime services board on the western side of Circular Quay. Since 1991 it has shown contemporary art from Australia and the world.",
+    lm_sydney_fish_market_title: "Sydney Fish Market",
+    lm_sydney_fish_market_text: "One of the largest fish markets in the world, now in a new hall with a wavy wooden roof on Blackwattle Bay. Early in the morning, the day's catch is auctioned to the trade.",
+    lm_anzac_bridge_title: "Anzac Bridge",
+    lm_anzac_bridge_text: "A cable-stayed bridge from 1995 over Johnstons Bay, whose two concrete pylons rise 120 metres. At night its fans of cables glow in changing colours.",
+    lm_finger_wharf_title: "Finger Wharf",
+    lm_finger_wharf_text: "A timber wharf in Woolloomooloo from 1915, over 400 metres long and one of the largest of its kind in the world. Ships once loaded wool here; now it holds homes and restaurants.",
+    lm_state_library_nsw_title: "State Library of New South Wales",
+    lm_state_library_nsw_text: "The oldest library in Australia, with a sandstone portico on Macquarie Street. Its reading room is lit through a great glass roof.",
+    lm_ocean_drive_deco_title: "Ocean Drive Art Deco Row",
+    lm_ocean_drive_deco_text: "A row of small hotels from the 1930s with rounded corners, porthole windows and pastel facades facing the beach. Saved from demolition in the 1970s, the district joined the national register of historic places in 1979.",
+    lm_lummus_lifeguard_towers_title: "Lifeguard Towers of Lummus Park",
+    lm_lummus_lifeguard_towers_text: "After Hurricane Andrew in 1992 the beach got new lifeguard huts, each painted in its own bright colours. Their playful shapes became the postcard picture of South Beach.",
+    lm_south_pointe_pier_title: "South Pointe Park and Pier",
+    lm_south_pointe_pier_text: "The southern tip of Miami Beach, with lawns, dunes and a long fishing pier. From it you watch cruise ships glide through Government Cut on their way out to sea.",
+    lm_lincoln_road_title: "Lincoln Road",
+    lm_lincoln_road_text: "A street closed to cars in 1960 and turned into a pedestrian mall by the architect Morris Lapidus. His shaded follies, pools and palm gardens still line the walk.",
+    lm_espanola_way_title: "Española Way",
+    lm_espanola_way_text: "A short lane built in 1925 to look like a village in Spain, with stucco walls, arches and balconies. Café tables fill the street once the cars are kept out.",
+    lm_bass_museum_title: "The Bass",
+    lm_bass_museum_text: "An art museum in an art deco building of 1930 that first served as the town library. Its facade carries carved reliefs of pelicans, waves and seaside life.",
+    lm_collins_park_title: "Collins Park",
+    lm_collins_park_text: "An open lawn between the Bass and the ocean, named after John Collins, who planted avocado groves here before Miami Beach existed. Big sculptures come and go with the art fairs.",
+    lm_flamingo_park_title: "Flamingo Park",
+    lm_flamingo_park_text: "The big neighbourhood park of South Beach, with ball fields, tennis courts and a pool under the palms. Locals come here to play rather than to sunbathe.",
+    lm_macarthur_causeway_title: "MacArthur Causeway",
+    lm_macarthur_causeway_text: "A causeway of 1920 that crosses Biscayne Bay from Downtown to South Beach by way of Watson Island. From its bridges you see the cruise port on one side and the islands on the other.",
+    lm_venetian_causeway_title: "Venetian Causeway",
+    lm_venetian_causeway_text: "Opened in 1926 over a chain of man-made islands, it hops across the bay on a dozen short bridges. Two of them still lift for passing boats.",
+    lm_watson_island_title: "Watson Island",
+    lm_watson_island_text: "An island raised from dredged bay sand in the 1920s, halfway along the MacArthur Causeway. Seaplanes once took off from its shore, and the view of the skyline across the water is wide.",
+    lm_freedom_tower_title: "Freedom Tower",
+    lm_freedom_tower_text: "A tower of 1925 modelled on the Giralda bell tower of Seville cathedral, with a copper-domed lantern on top. It was first a newspaper building and now belongs to a college as a museum.",
+    lm_bayfront_park_title: "Bayfront Park",
+    lm_bayfront_park_text: "A green park on the shore of Biscayne Bay, reshaped by the sculptor Isamu Noguchi with hills, an amphitheatre and a fountain. Palm-lined paths run along the water.",
+    lm_perez_art_museum_title: "Pérez Art Museum Miami",
+    lm_perez_art_museum_text: "An art museum opened in 2013 on the bay, under a broad roof hung with gardens of tropical plants. Its shaded terrace with swing chairs looks out over the water.",
+    lm_frost_science_title: "Frost Museum of Science",
+    lm_frost_science_text: "A science museum opened in 2017 next to the art museum in Museum Park. Its great aquarium is shaped like a cone, and from below you look up through a round lens at sharks and rays.",
+    lm_olympia_theater_title: "Olympia Theater",
+    lm_olympia_theater_text: "A movie palace of 1926 whose ceiling is painted as a night sky with twinkling stars and drifting clouds. Inside, the walls imitate a courtyard of a Spanish town.",
+    lm_gesu_church_title: "Gesu Church",
+    lm_gesu_church_text: "The oldest Catholic parish of Miami, founded in 1896; its present church of 1925 is in the Mediterranean style. Stained-glass windows glow behind its cream facade in the busy Downtown.",
+    lm_miami_tower_title: "Miami Tower",
+    lm_miami_tower_text: "A stepped tower of 1987 by the architect Ieoh Ming Pei, made of three stacked half-rings. At night its top is washed in changing colours that can be seen across the bay.",
+    lm_brickell_key_title: "Brickell Key",
+    lm_brickell_key_text: "A man-made island at the mouth of the Miami River, reached by a short bridge from Brickell. Its towers stand among palms, with a walk all around the shore.",
+    lm_miami_river_title: "Miami River",
+    lm_miami_river_text: "A short river that once drained the Everglades into Biscayne Bay. Drawbridges still open over it for small freighters carrying cargo to the islands.",
+    lm_domino_park_title: "Domino Park",
+    lm_domino_park_text: "A small park on Calle Ocho where neighbours meet under a pergola to play dominoes, usually in pairs. The click of the tiles goes on from morning until evening.",
+    lm_tower_theater_miami_title: "Tower Theater",
+    lm_tower_theater_miami_text: "A cinema of 1926 on Calle Ocho, given its art deco tower in 1931. It was among the first in the city to show films with Spanish subtitles and is now a cultural centre.",
+    lm_wynwood_murals_title: "Wynwood Murals",
+    lm_wynwood_murals_text: "Old warehouse walls of Wynwood covered with huge paintings by artists from around the world. The pictures change every few years, so the street never looks the same.",
+    lm_design_district_title: "Design District",
+    lm_design_district_text: "A neighbourhood of former furniture showrooms turned into a quarter of design, public art and bold architecture. A geodesic dome by Buckminster Fuller stands in one of its squares.",
+    lm_arsht_center_title: "Adrienne Arsht Center",
+    lm_arsht_center_text: "A centre for the performing arts opened in 2006, designed by the architect César Pelli, with an opera house and a concert hall on either side of the boulevard. An old art deco tower is kept on its plaza.",
   },
 };
 

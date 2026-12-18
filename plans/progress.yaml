@@ -633,7 +633,8 @@ items:
   - {id: M20-A4, milestone: M20, name: "matice parity pro rozsah M20 zelená", size: M, status: todo}
 
   # ---------- M21 – Bombaj (plans/M21_BOMBAJ.md)
-  - {id: M21-S1, milestone: M21, name: "balíček Bombaj: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M21-S1, milestone: M21, name: "balíček Bombaj: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:37, done: 2026-12-17T23:55,
+     evidence: "PR #726 (content/cities/mumbai, docs/citypack.md); balíček pack-mumbai-d7bf3cc3e2ec (3,0 MB), citypack validate mumbai projde, všechny spoty dosažitelné ze startu; výšky budov z Overture slabé (GHSL pipeline neumí, default 15 m); texty pohlednic přijdou s bodem 2; na Ol1novi: rozsah X1 a volby v plánu"}
   - {id: M21-S2, milestone: M21, name: "Bombaj v klientech: registrace, balíček, paleta stylu Q (F-210)", size: M, status: todo}
   - {id: M21-S3, milestone: M21, name: "grafika Bombaje: style check Q, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M21-S4, milestone: M21, name: "místní vozidla (Bombaj)", size: M, status: todo}
@@ -641,7 +642,7 @@ items:
   - {id: M21-S6, milestone: M21, name: "skity a pas (Bombaj)", size: M, status: todo}
   - {id: M21-S7, milestone: M21, name: "rádio (Bombaj)", size: S, status: todo}
   - {id: M21-S8, milestone: M21, name: "Spolu: místnost (Bombaj), nasazení serveru", size: S, status: todo}
-  - {id: M21-A1, milestone: M21, name: "citypack validate mumbai projde", size: S, status: todo}
+  - {id: M21-A1, milestone: M21, name: "citypack validate mumbai projde", size: S, status: hotovo, started: 2026-12-17T23:37, done: 2026-12-17T23:55, evidence: "run/bin/citypack validate mumbai: validate ok (balíček d7bf3cc3e2ec)"}
   - {id: M21-A2, milestone: M21, name: "60 fps (Bombaj) na obou telefonech", size: S, status: todo}
   - {id: M21-A3, milestone: M21, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
   - {id: M21-A4, milestone: M21, name: "matice parity pro rozsah M21 zelená", size: M, status: todo}
@@ -662,7 +663,8 @@ items:
   - {id: M22-A4, milestone: M22, name: "matice parity pro rozsah M22 zelená", size: M, status: todo}
 
   # ---------- M23 – Miami (plans/M23_MIAMI.md)
-  - {id: M23-S1, milestone: M23, name: "balíček Miami: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M23-S1, milestone: M23, name: "balíček Miami: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:37, done: 2026-12-18T00:30,
+     evidence: "PR shared/miami-pack (obsah, texty pohlednic en/cs); balíček pack-miami-7196989a516b (2,3 MB), citypack validate miami projde, všechny spoty dosažitelné ze startu; Atlantik a Biscayne Bay pojmenované přes water_labels, převýšení terénu 1,0; na Ol1novi: rozsah X1 (38 km²) a volby v plánu"}
   - {id: M23-S2, milestone: M23, name: "Miami v klientech: registrace, balíček, paleta stylu S (F-212)", size: M, status: todo}
   - {id: M23-S3, milestone: M23, name: "grafika Miami: style check S, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M23-S4, milestone: M23, name: "místní vozidla (Miami)", size: M, status: todo}
@@ -670,13 +672,14 @@ items:
   - {id: M23-S6, milestone: M23, name: "skity a pas (Miami)", size: M, status: todo}
   - {id: M23-S7, milestone: M23, name: "rádio (Miami)", size: S, status: todo}
   - {id: M23-S8, milestone: M23, name: "Spolu: místnost (Miami), nasazení serveru", size: S, status: todo}
-  - {id: M23-A1, milestone: M23, name: "citypack validate miami projde", size: S, status: todo}
+  - {id: M23-A1, milestone: M23, name: "citypack validate miami projde", size: S, status: hotovo, started: 2026-12-17T23:37, done: 2026-12-18T00:30, evidence: "run/bin/citypack validate miami: validate ok (balíček 7196989a516b)"}
   - {id: M23-A2, milestone: M23, name: "60 fps (Miami) na obou telefonech", size: S, status: todo}
   - {id: M23-A3, milestone: M23, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
   - {id: M23-A4, milestone: M23, name: "matice parity pro rozsah M23 zelená", size: M, status: todo}
 
   # ---------- M24 – Sydney (plans/M24_SYDNEY.md)
-  - {id: M24-S1, milestone: M24, name: "balíček Sydney: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M24-S1, milestone: M24, name: "balíček Sydney: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:36, done: 2026-12-18T00:20,
+     evidence: "PR shared/sydney-pack (obsah, texty pohlednic en/cs); balíček pack-sydney-d91734cc8cea (2,7 MB), citypack validate sydney projde, všechny spoty dosažitelné ze startu; převýšení terénu 1,0 (patrové nájezdy dálnic), přístav jako moře, 5 přístavišť trajektů; na Ol1novi: rozsah X1 (27 km²), Opera jako pohlednice (X7) a volby v plánu"}
   - {id: M24-S2, milestone: M24, name: "Sydney v klientech: registrace, balíček, paleta stylu T (F-213)", size: M, status: todo}
   - {id: M24-S3, milestone: M24, name: "grafika Sydney: style check T, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M24-S4, milestone: M24, name: "místní vozidla (Sydney)", size: M, status: todo}
@@ -684,7 +687,7 @@ items:
   - {id: M24-S6, milestone: M24, name: "skity a pas (Sydney)", size: M, status: todo}
   - {id: M24-S7, milestone: M24, name: "rádio (Sydney)", size: S, status: todo}
   - {id: M24-S8, milestone: M24, name: "Spolu: místnost (Sydney), nasazení serveru", size: S, status: todo}
-  - {id: M24-A1, milestone: M24, name: "citypack validate sydney projde", size: S, status: todo}
+  - {id: M24-A1, milestone: M24, name: "citypack validate sydney projde", size: S, status: hotovo, started: 2026-12-17T23:36, done: 2026-12-18T00:20, evidence: "run/bin/citypack validate sydney: validate ok (balíček d91734cc8cea)"}
   - {id: M24-A2, milestone: M24, name: "60 fps (Sydney) na obou telefonech", size: S, status: todo}
   - {id: M24-A3, milestone: M24, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
   - {id: M24-A4, milestone: M24, name: "matice parity pro rozsah M24 zelená", size: M, status: todo}
@@ -719,7 +722,8 @@ items:
   - {id: M26-A4, milestone: M26, name: "matice parity pro rozsah M26 zelená", size: M, status: todo}
 
   # ---------- M27 – Bangkok (plans/M27_BANGKOK.md)
-  - {id: M27-S1, milestone: M27, name: "balíček Bangkok: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: todo}
+  - {id: M27-S1, milestone: M27, name: "balíček Bangkok: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:38, done: 2026-12-18T00:05,
+     evidence: "PR shared/bangkok-pack (obsah, docs/citypack.md); balíček pack-bangkok-9e8210c55afd (4,5 MB), citypack validate bangkok projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1, Velký palác (X7) a jména ulic po králích"}
   - {id: M27-S2, milestone: M27, name: "Bangkok v klientech: registrace, balíček, paleta stylu W (F-216)", size: M, status: todo}
   - {id: M27-S3, milestone: M27, name: "grafika Bangkoku: style check W, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M27-S4, milestone: M27, name: "místní vozidla (Bangkok)", size: M, status: todo}

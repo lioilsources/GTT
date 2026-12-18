@@ -1,0 +1,40 @@
+id: mumbai
+name: Mumbai
+origin: {lat: 18.9450, lon: 72.8200}   # Back Bay between Marine Drive and the Fort, middle of the area
+drive_side: left
+units: metric
+area: area.geojson           # M21: Colaba, Fort, Kala Ghoda, Churchgate, Nariman Point, Marine Drive, Malabar Hill, Kalbadevi, CSMT, Byculla, Tardeo and Mahalaxmi to Haji Ali (plans/M21_BOMBAJ.md X1)
+overture_release: "2026-11-18.0"
+height_sources: [overture]   # X4: GHSL is not in the pipeline yet; Overture where it has heights, default elsewhere
+road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
+road_keep_names: []
+name_langs: [en]             # X6: English names; Marathi names in Devanagari are dropped (no such script in the clients)
+style: style.yaml            # style Q (Gothic and monsoon), specs/style.md
+start: {lat: 18.93042, lon: 72.82222, heading_deg: 30, street: Marine Drive}   # X2: Marine Drive at Nariman Point, north towards Chowpatty
+default_height_m: 15         # X4: Overture heights are thin in Mumbai; four- and five-floor chawls and Fort blocks
+max_chunk_kb: 512
+districts: districts.yaml
+# Terrain (specs/terrain.md): AWS Terrain Tiles (SRTM blend, a surface model, so `clean` removes
+# buildings). Flat reclaimed island; Malabar Hill (about 50 m) is the only hill.
+elevation_sources: [terrain_tiles]
+elevation_is_bare_earth: false
+# X10: the Arabian Sea and Back Bay are one unnamed Overture ocean polygon (sea already, no
+# sea_from_land); labels name its pieces. Banganga Tank stays a small reservoir (pond).
+water_labels:
+  - {name: Back Bay, lat: 18.9400, lon: 72.8150}
+  - {name: Arabian Sea, lat: 18.9600, lon: 72.7940}
+  - {name: Arabian Sea, lat: 18.9850, lon: 72.8040}
+  - {name: Arabian Sea, lat: 18.9120, lon: 72.8120}
+  - {name: Mumbai Harbour, lat: 18.9200, lon: 72.8390}
+  - {name: Back Bay, lat: 18.9330, lon: 72.8040}
+  - {name: Back Bay, lat: 18.9230, lon: 72.8170}
+  - {name: Arabian Sea, lat: 18.9380, lon: 72.7920}
+  - {name: Arabian Sea, lat: 18.9750, lon: 72.7990}
+  - {name: Mumbai Harbour, lat: 18.9330, lon: 72.8430}
+  - {name: Back Bay, lat: 18.9500, lon: 72.8100}
+  - {name: Back Bay, lat: 18.9470, lon: 72.8010}
+  - {name: Back Bay, lat: 18.9300, lon: 72.8190}
+  - {name: Arabian Sea, lat: 18.9490, lon: 72.7900}
+  - {name: Mumbai Harbour, lat: 18.9060, lon: 72.8230}
+  - {name: Mumbai Harbour, lat: 18.9090, lon: 72.8320}
+  - {name: Arabian Sea, lat: 18.9220, lon: 72.8070}

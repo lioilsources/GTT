@@ -1,0 +1,32 @@
+# Hand-curated Bangkok landmarks (same rules as nyc/landmarks.yaml). Coordinates approximate; Ol1n checks (M27).
+# R10 / X5: temples, shrines, churches, mosques, the station, markets, parks and museums by their real
+# name in Latin script (X6); towers by the building's name without a sponsor; no malls, hotels or banks.
+# X7 (lèse-majesté): no royal portraits, names or symbols; the Grand Palace, Wat Phra Kaew, Sanam Luang,
+# Dusit and Chitralada are no landmark or spot (the Grand Palace stays plain Overture buildings); no
+# Democracy Monument, Government House or military sites. Temples from outside only.
+landmarks:
+  - {id: wat_pho, name: Wat Pho, lat: 13.74654, lon: 100.49328, height_m: 42, hero: true}
+  - {id: wat_arun, name: Wat Arun, lat: 13.74370, lon: 100.48890, height_m: 79, hero: true}
+  - {id: golden_mount, name: Wat Saket and the Golden Mount, lat: 13.75385, lon: 100.50670, height_m: 78, hero: true, overture_id: b5fcddd0-3344-47d0-a970-33444d6da4b8}
+  - {id: giant_swing, name: Giant Swing and Wat Suthat, lat: 13.75106, lon: 100.50107, height_m: 30, hero: true}
+  - {id: loha_prasat, name: Loha Prasat, lat: 13.75484, lon: 100.50421, height_m: 36, hero: true}
+  - {id: pak_khlong_talat, name: Pak Khlong Talat, lat: 13.74200, lon: 100.49600, kind: plaza, hero: true}
+  - {id: phra_sumen_fort, name: Phra Sumen Fort, lat: 13.76399, lon: 100.49575, height_m: 20, hero: true}
+  - {id: yaowarat_road, name: Yaowarat Road, lat: 13.74050, lon: 100.51000, kind: plaza, hero: true}
+  - {id: wat_mangkon, name: Wat Mangkon Kamalawat, lat: 13.74345, lon: 100.50930, height_m: 18, hero: true}
+  - {id: wat_traimit, name: Wat Traimit, lat: 13.73771, lon: 100.51354, height_m: 35, hero: true}
+  - {id: hua_lamphong, name: Hua Lamphong Station, lat: 13.74037, lon: 100.51686, height_m: 25, hero: true}
+  - {id: talat_noi, name: Talat Noi, lat: 13.73200, lon: 100.51300, kind: plaza, hero: true}
+  - {id: sampeng_lane, name: Sampeng Lane, lat: 13.74250, lon: 100.50250, kind: plaza, hero: true}
+  - {id: lumphini_park, name: Lumphini Park, lat: 13.73100, lon: 100.54180, kind: plaza, hero: true}
+  - {id: mahanakhon, name: Mahanakhon, lat: 13.72346, lon: 100.52820, height_m: 314, hero: true}
+  - {id: erawan_shrine, name: Erawan Shrine, lat: 13.74430, lon: 100.54040, kind: plaza, hero: true}
+  - {id: assumption_cathedral, name: Assumption Cathedral, lat: 13.72310, lon: 100.51516, height_m: 40, hero: true}
+  - {id: haroon_mosque, name: Haroon Mosque, lat: 13.72552, lon: 100.51450, height_m: 15, hero: true}
+  - {id: sri_mariamman, name: Sri Maha Mariamman Temple, lat: 13.72468, lon: 100.52255, height_m: 18, hero: true}
+  - {id: wat_kalayanamit, name: Wat Kalayanamit, lat: 13.74024, lon: 100.49227, height_m: 30, hero: true}
+  - {id: santa_cruz_church, name: Santa Cruz Church, lat: 13.73894, lon: 100.49377, height_m: 30, hero: true}
+  - {id: old_customs_house, name: Old Customs House, lat: 13.72526, lon: 100.51394, height_m: 15, hero: true}
+  - {id: museum_siam, name: Museum Siam, lat: 13.74414, lon: 100.49415, height_m: 15, hero: true}
+  - {id: khlong_ong_ang, name: Khlong Ong Ang, lat: 13.74550, lon: 100.50050, kind: plaza, hero: true}
+  - {id: tha_tien, name: Tha Tien, lat: 13.74592, lon: 100.49090, kind: plaza, hero: true}
