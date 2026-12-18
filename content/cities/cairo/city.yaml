@@ -3,21 +3,27 @@ name: Cairo
 origin: {lat: 30.0360, lon: 31.2420}   # between Garden City and Sayyida Zeinab, middle of the area
 drive_side: right
 units: metric
-area: area.geojson           # M26: Downtown, Bulaq, Zamalek, Garden City and the Corniche, Roda, Coptic Old Cairo, Islamic Cairo, Al-Azhar Park, the Citadel (plans/M26_KAHIRA.md X1)
+area: area.geojson           # M26: Downtown, Bulaq, Zamalek, Garden City and the Corniche, Roda, Coptic Old Cairo, Islamic Cairo, Al-Azhar Park, the Citadel, and Giza as a trip out of town: a corridor along Pyramids Road (Al-Haram) to the plateau with the pyramids and the Sphinx (plans/M26_KAHIRA.md X1, Ol1n 2026-12-18)
 overture_release: "2026-11-18.0"
 height_sources: [overture]
 road_keep_classes: [motorway, trunk, primary, secondary, tertiary]
 # Islamic Cairo is a mesh of residential lanes: Al-Muizz Street (Bab al-Futuh to Bab Zuweila) and
 # the Street of the Tentmakers south of Bab Zuweila carry the old core (plan goal). Suliman Pasha
 # Al Khadem Street in Bulaq runs 6 m from a parallel service lane whose bollards would cross it;
-# kept, the pack clips those bollards.
-road_keep_names: [Al Moez Ldin Allah Al Fatemi Street, Al Khaiamyh Street, Khan Al Khaiamyh Street, Suliman Pasha Al Khadem Street]
+# kept, the pack clips those bollards. Al Ahram Street (Pyramids Road) is primary up to Mena House;
+# its last unclassified stretch climbs to the pyramids' gate and is kept by name, like the Sphinx
+# road through Nazlet el-Samman (Abou Al Houl Al Syahi, partly residential) to the Sphinx gate.
+road_keep_names: [Al Moez Ldin Allah Al Fatemi Street, Al Khaiamyh Street, Khan Al Khaiamyh Street, Suliman Pasha Al Khadem Street,
+  Al Ahram Street, Abou Al Houl Al Syahi Street, Abou Al Houl Al Syahi Western Street]
 name_langs: [en, ar-Latn]    # X6: English or Latin transliteration; Arabic-script names are dropped (no Arabic-script font, like Tehran)
 # Overture's river polygon has no name; its centre lines are "Nile" (en) and "Río Nilo" (Latin
 # primary, no en). Both branches by Zamalek and the west branch by Roda are over 1 km from them: labelled here
 # (a label is sea class, water_class_by_name keeps the Nile a river).
 name_replace:
   - {match: 'río nilo', name: Nile}
+# X5: no hotels; the golf course by the pyramids carries a hotel chain's name, it stays unnamed.
+name_block:
+  - 'marriott'
 water_labels:
   - {name: Nile, lat: 30.0620, lon: 31.2150}
   - {name: Nile, lat: 30.0440, lon: 31.2290}

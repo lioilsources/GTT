@@ -2218,6 +2218,9 @@ export class TuningMinigames {
   readonly scopa: TuningMinigamesScopa;
   readonly nard: TuningMinigamesNard;
   readonly congklak: TuningMinigamesCongklak;
+  /** M22 Mexico City local game (specs/minigames/loteria.md) */
+  readonly loteria: TuningMinigamesLoteria;
+  readonly yutnori: TuningMinigamesYutnori;
   /** M10 Rio local games (plans/M10_RIO.md bod 6) */
   readonly futevolei: TuningMinigamesFutevolei;
   readonly pipa: TuningMinigamesPipa;
@@ -2278,6 +2281,8 @@ export class TuningMinigames {
     this.scopa = new TuningMinigamesScopa(r.sub('scopa'));
     this.nard = new TuningMinigamesNard(r.sub('nard'));
     this.congklak = new TuningMinigamesCongklak(r.sub('congklak'));
+    this.loteria = new TuningMinigamesLoteria(r.sub('loteria'));
+    this.yutnori = new TuningMinigamesYutnori(r.sub('yutnori'));
     this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
     this.pipa = new TuningMinigamesPipa(r.sub('pipa'));
   }
@@ -2339,6 +2344,8 @@ export class TuningMinigames {
       scopa: this.scopa.toJson(),
       nard: this.nard.toJson(),
       congklak: this.congklak.toJson(),
+      loteria: this.loteria.toJson(),
+      yutnori: this.yutnori.toJson(),
       futevolei: this.futevolei.toJson(),
       pipa: this.pipa.toJson(),
     };
@@ -5217,6 +5224,96 @@ export class TuningMinigamesCongklak {
       ai_think_s: this.aiThinkS,
       sow_step_ms: this.sowStepMs,
       sow_max_ms: this.sowMaxMs,
+    };
+  }
+}
+
+/** M22 Mexico City local game (specs/minigames/loteria.md) */
+export class TuningMinigamesLoteria {
+  /** NPCs at the table */
+  rivals: number;
+  rounds: number;
+  /** chance an NPC overlooks its card by difficulty 1-5 */
+  aiMissPct: number[];
+  /** rounds won for 3 stars (a win with fewer gives 2) */
+  starWins: number;
+  /** card 0-53, picture and i18n id; UI only */
+  cards: string[];
+  /** UI only: how long a card lies with the caller, difficulty 1-5 */
+  callS: number[];
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.rivals = r.i('rivals');
+    this.rounds = r.i('rounds');
+    this.aiMissPct = r.il('ai_miss_pct');
+    this.starWins = r.i('star_wins');
+    this.cards = r.sl('cards');
+    this.callS = r.dl('call_s');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      rivals: this.rivals,
+      rounds: this.rounds,
+      ai_miss_pct: this.aiMissPct,
+      star_wins: this.starWins,
+      cards: this.cards,
+      call_s: this.callS,
+      time_cap_s: this.timeCapS,
+    };
+  }
+}
+
+export class TuningMinigamesYutnori {
+  /** mal per side */
+  pieces: number;
+  /** chance of a stick landing flat side up */
+  flatPct: number;
+  /** turns of both sides, then the shorter way left wins */
+  maxTurns: number;
+  /** chance of a random move by difficulty 1-5 */
+  aiErrorPct: number[];
+  /** collected throws planned ahead */
+  aiDepth: number[];
+  /** 1 = weigh the danger of being caught */
+  aiWary: number[];
+  /** a step of the way, danger, shortcut station, extra throw */
+  aiWeights: number[];
+  /** rival's way left ahead for 3 and 2 stars */
+  starLead: number[];
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.pieces = r.i('pieces');
+    this.flatPct = r.i('flat_pct');
+    this.maxTurns = r.i('max_turns');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.aiDepth = r.il('ai_depth');
+    this.aiWary = r.il('ai_wary');
+    this.aiWeights = r.il('ai_weights');
+    this.starLead = r.il('star_lead');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      pieces: this.pieces,
+      flat_pct: this.flatPct,
+      max_turns: this.maxTurns,
+      ai_error_pct: this.aiErrorPct,
+      ai_depth: this.aiDepth,
+      ai_wary: this.aiWary,
+      ai_weights: this.aiWeights,
+      star_lead: this.starLead,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
     };
   }
 }

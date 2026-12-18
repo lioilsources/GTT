@@ -1764,7 +1764,7 @@ var Cities = []City{
 	},
 	{
 		ID: "cairo", OriginLat: 30.036, OriginLon: 31.242,
-		MinXDm: -30804, MinYDm: -40030, MaxXDm: 29841, MaxYDm: 40030,
+		MinXDm: -118403, MinYDm: -79504, MaxXDm: 29841, MaxYDm: 40030,
 		Landmarks: []Place{
 			{ID: "egyptian_museum", XDm: -8076, YDm: 13121},
 			{ID: "cairo_tower", XDm: -17029, YDm: 11153},
@@ -1791,8 +1791,12 @@ var Cities = []City{
 			{ID: "coptic_museum", XDm: -11263, YDm: -33247},
 			{ID: "ben_ezra_synagogue", XDm: -10396, YDm: -33470},
 			{ID: "amr_ibn_al_as_mosque", XDm: -8567, YDm: -28811},
+			{ID: "great_pyramid", XDm: -103800, YDm: -63192},
+			{ID: "great_sphinx", XDm: -100527, YDm: -67518},
+			{ID: "pyramid_of_khafre", XDm: -107015, YDm: -66595},
+			{ID: "pyramid_of_menkaure", XDm: -109682, YDm: -70609},
 		},
-		Meet: []int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24},
+		Meet: []int{0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26},
 		Spots: []Spot{
 			{ID: "tahrir_square_plaza", Kind: "plaza", Minigame: -1, XDm: -5968, YDm: 9452},
 			{ID: "ataba_square_plaza", Kind: "plaza", Minigame: -1, XDm: 5006, YDm: 18125},
@@ -1839,7 +1843,7 @@ var Cities = []City{
 			{ID: "photo_muizz_minarets", Kind: "photo", Minigame: -1, XDm: 18482, YDm: 15567},
 			{ID: "photo_nile_feluccas", Kind: "photo", Minigame: -1, XDm: -11552, YDm: -1112},
 			{ID: "photo_ibn_tulun_minaret", Kind: "photo", Minigame: -1, XDm: 5776, YDm: -8896},
-			{ID: "photo_hanging_church", Kind: "photo", Minigame: -1, XDm: -11744, YDm: -34470},
+			{ID: "photo_giza_sphinx", Kind: "photo", Minigame: -1, XDm: -96937, YDm: -67829},
 			{ID: "food_koshari_downtown", Kind: "food", Minigame: -1, XDm: 0, YDm: 12787},
 			{ID: "food_fuul_sayyida", Kind: "food", Minigame: -1, XDm: 1925, YDm: -5560},
 			{ID: "food_taameya_hussein", Kind: "food", Minigame: -1, XDm: 21178, YDm: 13343},
@@ -1849,7 +1853,7 @@ var Cities = []City{
 			{ID: "souvenir_tentmakers", Kind: "souvenir", Minigame: -1, XDm: 14921, YDm: 6672},
 			{ID: "bar_shisha_khan", Kind: "bar", Minigame: -1, XDm: 19349, YDm: 12899},
 		},
-		Districts: []string{"Zamalek", "Bulaq", "Downtown", "Ataba", "Al-Gamaliya", "Al-Darb al-Ahmar", "Al-Azhar Park", "Abdeen", "Garden City", "Citadel", "Roda", "Old Cairo", "Sayyida Zeinab", "Dokki"},
+		Districts: []string{"Zamalek", "Bulaq", "Downtown", "Ataba", "Al-Gamaliya", "Al-Darb al-Ahmar", "Al-Azhar Park", "Abdeen", "Garden City", "Citadel", "Roda", "Old Cairo", "Sayyida Zeinab", "Dokki", "Giza Plateau", "Al-Haram"},
 	},
 	{
 		ID: "miami", OriginLat: 25.785, OriginLon: -80.17,
@@ -2114,10 +2118,10 @@ var Cities = []City{
 }
 
 // Minigames in catalog order (Pose.minigame).
-var Minigames = []string{"sirky", "oko", "dama", "desetitisic", "sipky", "strelnice", "taxi", "koulena", "kulicky", "cara", "nohejbal", "piskvorky", "ctyri", "mlyn", "reversi", "lode", "posuvne", "kviz", "prsi", "srdce", "kostky", "prase", "kulecnik", "bowling", "minigolf", "had", "cihly", "krtek", "hokej", "drift", "sprint", "stickball", "doubledutch", "sachy", "gorodki", "durak", "balik", "dondurma", "okey", "daruma", "kendama", "shogi", "botao", "dragonboat", "mahjong", "xiangqi", "futevolei", "pipa", "domino", "skat", "truco", "petanque", "snooker", "scopa", "nard", "congklak"}
+var Minigames = []string{"sirky", "oko", "dama", "desetitisic", "sipky", "strelnice", "taxi", "koulena", "kulicky", "cara", "nohejbal", "piskvorky", "ctyri", "mlyn", "reversi", "lode", "posuvne", "kviz", "prsi", "srdce", "kostky", "prase", "kulecnik", "bowling", "minigolf", "had", "cihly", "krtek", "hokej", "drift", "sprint", "stickball", "doubledutch", "sachy", "gorodki", "durak", "balik", "dondurma", "okey", "daruma", "kendama", "shogi", "botao", "dragonboat", "mahjong", "xiangqi", "futevolei", "pipa", "domino", "skat", "truco", "petanque", "snooker", "scopa", "nard", "congklak", "loteria", "yutnori"}
 
 // Catalog target_min per minigame in catalog order (Result.ms bound, specs/coop.md v5).
-var MinigameTargetMin = []int{5, 7, 8, 7, 6, 5, 4, 6, 5, 4, 6, 6, 4, 7, 7, 6, 4, 4, 6, 9, 8, 5, 8, 7, 7, 4, 5, 2, 5, 2, 3, 5, 3, 6, 5, 6, 3, 2, 6, 3, 3, 7, 5, 3, 6, 7, 6, 3, 6, 7, 5, 5, 8, 5, 6, 4}
+var MinigameTargetMin = []int{5, 7, 8, 7, 6, 5, 4, 6, 5, 4, 6, 6, 4, 7, 7, 6, 4, 4, 6, 9, 8, 5, 8, 7, 7, 4, 5, 2, 5, 2, 3, 5, 3, 6, 5, 6, 3, 2, 6, 3, 3, 7, 5, 3, 6, 7, 6, 3, 6, 7, 5, 5, 8, 5, 6, 4, 5, 6}
 
 // Cars in CarId order (Look.car).
 var Cars = []string{"bus_city", "bus_iskra", "bus_marchmont", "bus_mueggel", "coupe_nova", "coupe_salitre", "coupe_strada", "hatch_briciola", "hatch_city", "hatch_pip", "hatch_rally", "kolo", "kolobezka", "kombi_chenar", "kombi_fjord", "kombi_woody", "lidovka", "limo_grand", "limo_stretch", "m0_coupe", "micro_cruiser", "micro_moineau", "micro_ronzio", "micro_scoot", "micro_suzume", "mini_bolt", "mini_canette", "mini_dot", "mini_fips", "mini_momiji", "mini_pebble", "mini_tatu", "muscle_brute", "muscle_bulldog", "muscle_thunder", "off_bloc", "off_ridge", "pickup_hauler", "pickup_mesa", "sedan_alborz", "sedan_ceylan", "sedan_crown", "sedan_harbor", "sedan_ombu", "sedan_regent", "sedan_sokol", "spec_coco", "spec_grill", "spec_mototaxi", "spec_rickshaw", "spec_tokek", "spec_trike", "super_arrow", "super_lumen", "super_vento", "taxi_alborz", "taxi_almendra", "taxi_ceibo", "taxi_ceylan", "taxi_classic", "taxi_hk_red", "taxi_kumo", "taxi_metro", "taxi_nusa", "taxi_panke", "taxi_sokol", "taxi_tevere", "taxi_wexcombe", "van_box", "van_courier", "van_dolmus", "van_hk_minibus", "van_jacaranda", "van_jangada", "van_kotori", "van_melati", "van_wander", "vega_roadster", "vet_skyliner", "vet_tourer"}
