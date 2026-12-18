@@ -668,7 +668,7 @@ items:
   # ---------- M23 – Miami (plans/M23_MIAMI.md)
   - {id: M23-S1, milestone: M23, name: "balíček Miami: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:37, done: 2026-12-18T00:30,
      evidence: "PR shared/miami-pack (obsah, texty pohlednic en/cs); balíček pack-miami-7196989a516b (2,3 MB), citypack validate miami projde, všechny spoty dosažitelné ze startu; Atlantik a Biscayne Bay pojmenované přes water_labels, převýšení terénu 1,0; na Ol1novi: rozsah X1 (38 km²) a volby v plánu"}
-  - {id: M23-S2, milestone: M23, name: "Miami v klientech: registrace, balíček, paleta stylu S (F-212)", size: M, status: todo}
+  - {id: M23-S2, milestone: M23, name: "Miami v klientech: registrace, balíček, paleta stylu S (F-212)", size: M, status: wip, started: 2026-12-18T05:10}
   - {id: M23-S3, milestone: M23, name: "grafika Miami: style check S, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M23-S4, milestone: M23, name: "místní vozidla (Miami)", size: M, status: todo}
   - {id: M23-S5, milestone: M23, name: "místní minihra Miami: výběr na Ol1novi (X8)", size: L, status: todo}
