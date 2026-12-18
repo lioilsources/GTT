@@ -719,7 +719,7 @@ items:
 
   # ---------- M26 – Káhira (plans/M26_KAHIRA.md)
   - {id: M26-S1, milestone: M26, name: "balíček Káhira: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: hotovo, started: 2026-12-17T23:36, done: 2026-12-18T05:12,
-     evidence: "PR shared/cairo-pack a shared/cairo-giza (Gíza podle rozhodnutí Ol1na 18. 12.: koridor Pyramids Road, plošina, Velká pyramida a Sfinga jako hero, ruční modely pyramid, fotomísto u Sfingy; docs/citypack.md); balíček pack-cairo-f50b62663f7d (6,2 MB), run/bin/citypack validate cairo projde, všechny spoty dosažitelné ze startu; X7 stanice metra po politicích ponechány (Ol1n 18. 12.)"}
+     evidence: "PR shared/cairo-pack a shared/cairo-giza (Gíza podle rozhodnutí Ol1na 18. 12.: koridor Pyramids Road, plošina, Velká pyramida a Sfinga jako hero, ruční modely pyramid, fotomísto u Sfingy; docs/citypack.md); balíček pack-cairo-f50b62663f7d (6,2 MB), run/bin/citypack validate cairo projde, všechny spoty dosažitelné ze startu; výšky budov: Overture jen 1,0 %, od PR shared/cairo-ghsl height_sources [overture, ghsl], všech 49 880 obrysů bez výšky z GHSL (medián 16,0 m, max 54,8 m), balíček pack-cairo-283d4823c82f (6,3 MB), city-cairo-88ff9b13f93f, validate projde; X7 stanice metra po politicích ponechány (Ol1n 18. 12.)"}
   - {id: M26-S2, milestone: M26, name: "Káhira v klientech: registrace, balíček, paleta stylu V (F-215)", size: M, status: wip, started: 2026-12-18T05:10}
   - {id: M26-S3, milestone: M26, name: "grafika Káhiry: style check V, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M26-S4, milestone: M26, name: "místní vozidla (Káhira)", size: M, status: todo}
