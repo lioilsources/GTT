@@ -124,6 +124,8 @@ dependencies:
     path: ../packages/mg_loteria
   mg_yutnori:
     path: ../packages/mg_yutnori
+  mg_tawla:
+    path: ../packages/mg_tawla
   mg_xiangqi:
     path: ../packages/mg_xiangqi
   mg_petanque:
