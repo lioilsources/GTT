@@ -268,6 +268,23 @@ describe('style A flat vector (specs/style.md v2)', () => {
     expect(cityFlag(st.risograph, 'buenosaires', false)).toBe(false);
   });
 
+  it('bangkok (style W): own skin from color.city.bangkok; shadows and zebras on, risograph off', () => {
+    const p = cityPalette('bangkok');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('hongkong'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCityBangkokLand));
+    expect(p.water).toEqual(rgba(tokens.colorCityBangkokWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCityBangkokAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCityBangkokLandmark));
+    expect(p.facades).toEqual(tokens.colorCityBangkokFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCityBangkokRoof));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCityBangkokCastShadow));
+    expect(cityFlag(st.castShadow, 'bangkok', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'bangkok', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'bangkok', false)).toBe(false);
+  });
+
   it('mexicocity (style R): own skin from color.city.mexicocity; shadows and zebras on, risograph off', () => {
     const p = cityPalette('mexicocity');
     expect(p).not.toBe(dayPalette);
