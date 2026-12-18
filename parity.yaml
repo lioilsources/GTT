@@ -1536,6 +1536,14 @@
   flutter: done
   web: done
 
+- id: F-214
+  name: "Soul v klientech (placený balíček ke stažení, paleta stylu U, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: todo
+  web: todo
+
 - id: F-220
   name: "Mak ruk (Bangkok local, engine board, thajské šachy 8 × 8, proměna bie v met na třetí řadě, pat remíza, zjednodušené počítání: 64 tichých půltahů, samotný khun 32 půltahů)"
   level: P0
