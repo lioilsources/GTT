@@ -87,8 +87,8 @@ placený balíček (`docs/city-purchases.md`).
 | Bod | PR | Stav |
 |---|---|---|
 | 1 balíček | shared/sydney-pack | čeká na Ol1na (pack-sydney-d91734cc8cea, 2,7 MB, validate projde; oblast 27 km², převýšení terénu 1,0; Opera bez pohlednice, X7) |
-| 2 klienti | – | čeká |
-| 3 styl T | – | čeká |
+| 2 klienti | shared/sydney-clients, flutter/sydney-clients, web/sydney-clients | wip (placený balíček ke stažení city-sydney-7441b9c6ed2e) |
+| 3 styl T | shared/sydney-clients | paleta V1 (`color.city.sydney`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
 | 6 minihry | – | čeká (výběr na Ol1novi) |

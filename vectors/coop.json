@@ -2812,9 +2812,9 @@
      "mexicocity",
      "bangkok",
      "mumbai",
-     "cairo",
+     "sydney",
      "miami",
-     "sydney"
+     "cairo"
     ]
    },
    "seed": 0,
@@ -2859,7 +2859,7 @@
       "t": 1795996800
      },
      "state": {
-      "city": "cairo",
+      "city": "sydney",
       "day": 20787
      }
     },
@@ -2881,7 +2881,7 @@
       "t": 1796193000
      },
      "state": {
-      "city": "sydney",
+      "city": "cairo",
       "day": 20789
      }
     },
@@ -6847,35 +6847,35 @@
    "result": null
   },
   {
-   "name": "meetups of 2026-12-01 in cairo (v7)",
+   "name": "meetups of 2026-12-01 in sydney (v7)",
    "config": {
-    "city": "cairo",
+    "city": "sydney",
     "landmarks": [
-     "egyptian_museum",
-     "cairo_tower",
-     "cairo_opera_house",
-     "qasr_al_nil_bridge",
-     "talaat_harb_square",
-     "khan_el_khalili",
-     "al_azhar_mosque",
-     "al_muizz_street",
-     "bab_zuweila",
-     "bab_al_futuh",
-     "al_hakim_mosque",
-     "islamic_art_museum",
-     "al_azhar_park",
-     "sultan_hasan_mosque",
-     "al_rifai_mosque",
-     "muhammad_ali_mosque",
-     "ibn_tulun_mosque",
-     "manial_palace",
-     "nilometer",
-     "hanging_church",
-     "coptic_museum",
-     "ben_ezra_synagogue",
-     "amr_ibn_al_as_mosque",
-     "great_pyramid",
-     "great_sphinx"
+     "sydney_harbour_bridge",
+     "circular_quay",
+     "the_rocks",
+     "observatory_hill",
+     "royal_botanic_garden",
+     "mrs_macquaries_chair",
+     "art_gallery_nsw",
+     "st_marys_cathedral",
+     "archibald_fountain",
+     "queen_victoria_building",
+     "sydney_town_hall",
+     "st_andrews_cathedral",
+     "sydney_tower",
+     "central_station",
+     "darling_harbour",
+     "pyrmont_bridge",
+     "chinese_garden_of_friendship",
+     "maritime_museum",
+     "barangaroo_reserve",
+     "customs_house_sydney",
+     "museum_contemporary_art",
+     "sydney_fish_market",
+     "anzac_bridge",
+     "finger_wharf",
+     "state_library_nsw"
     ],
     "meetMin": 10,
     "noticeMin": 5
@@ -6890,7 +6890,7 @@
      },
      "state": {
       "hour": 498921,
-      "landmark": "al_muizz_street",
+      "landmark": "st_marys_cathedral",
       "phase": "on",
       "startS": 1796115600
      }
@@ -6903,7 +6903,7 @@
      },
      "state": {
       "hour": 498922,
-      "landmark": "muhammad_ali_mosque",
+      "landmark": "darling_harbour",
       "phase": "soon",
       "startS": 1796119200
      }
@@ -6916,7 +6916,7 @@
      },
      "state": {
       "hour": 498922,
-      "landmark": "muhammad_ali_mosque",
+      "landmark": "darling_harbour",
       "phase": "on",
       "startS": 1796119200
      }
@@ -6929,7 +6929,7 @@
      },
      "state": {
       "hour": 498923,
-      "landmark": "cairo_tower",
+      "landmark": "circular_quay",
       "phase": "soon",
       "startS": 1796122800
      }
@@ -6942,7 +6942,7 @@
      },
      "state": {
       "hour": 498923,
-      "landmark": "cairo_tower",
+      "landmark": "circular_quay",
       "phase": "on",
       "startS": 1796122800
      }
@@ -6955,7 +6955,7 @@
      },
      "state": {
       "hour": 498924,
-      "landmark": "qasr_al_nil_bridge",
+      "landmark": "the_rocks",
       "phase": "soon",
       "startS": 1796126400
      }
@@ -6968,7 +6968,7 @@
      },
      "state": {
       "hour": 498924,
-      "landmark": "qasr_al_nil_bridge",
+      "landmark": "the_rocks",
       "phase": "on",
       "startS": 1796126400
      }
@@ -6981,7 +6981,7 @@
      },
      "state": {
       "hour": 498925,
-      "landmark": "al_hakim_mosque",
+      "landmark": "finger_wharf",
       "phase": "soon",
       "startS": 1796130000
      }
@@ -7133,35 +7133,35 @@
    "result": null
   },
   {
-   "name": "meetups of 2026-12-01 in sydney (v7)",
+   "name": "meetups of 2026-12-01 in cairo (v7)",
    "config": {
-    "city": "sydney",
+    "city": "cairo",
     "landmarks": [
-     "sydney_harbour_bridge",
-     "circular_quay",
-     "the_rocks",
-     "observatory_hill",
-     "royal_botanic_garden",
-     "mrs_macquaries_chair",
-     "art_gallery_nsw",
-     "st_marys_cathedral",
-     "archibald_fountain",
-     "queen_victoria_building",
-     "sydney_town_hall",
-     "st_andrews_cathedral",
-     "sydney_tower",
-     "central_station",
-     "darling_harbour",
-     "pyrmont_bridge",
-     "chinese_garden_of_friendship",
-     "maritime_museum",
-     "barangaroo_reserve",
-     "customs_house_sydney",
-     "museum_contemporary_art",
-     "sydney_fish_market",
-     "anzac_bridge",
-     "finger_wharf",
-     "state_library_nsw"
+     "egyptian_museum",
+     "cairo_tower",
+     "cairo_opera_house",
+     "qasr_al_nil_bridge",
+     "talaat_harb_square",
+     "khan_el_khalili",
+     "al_azhar_mosque",
+     "al_muizz_street",
+     "bab_zuweila",
+     "bab_al_futuh",
+     "al_hakim_mosque",
+     "islamic_art_museum",
+     "al_azhar_park",
+     "sultan_hasan_mosque",
+     "al_rifai_mosque",
+     "muhammad_ali_mosque",
+     "ibn_tulun_mosque",
+     "manial_palace",
+     "nilometer",
+     "hanging_church",
+     "coptic_museum",
+     "ben_ezra_synagogue",
+     "amr_ibn_al_as_mosque",
+     "great_pyramid",
+     "great_sphinx"
     ],
     "meetMin": 10,
     "noticeMin": 5
@@ -7176,7 +7176,7 @@
      },
      "state": {
       "hour": 498921,
-      "landmark": "st_marys_cathedral",
+      "landmark": "al_muizz_street",
       "phase": "on",
       "startS": 1796115600
      }
@@ -7189,7 +7189,7 @@
      },
      "state": {
       "hour": 498922,
-      "landmark": "darling_harbour",
+      "landmark": "muhammad_ali_mosque",
       "phase": "soon",
       "startS": 1796119200
      }
@@ -7202,7 +7202,7 @@
      },
      "state": {
       "hour": 498922,
-      "landmark": "darling_harbour",
+      "landmark": "muhammad_ali_mosque",
       "phase": "on",
       "startS": 1796119200
      }
@@ -7215,7 +7215,7 @@
      },
      "state": {
       "hour": 498923,
-      "landmark": "circular_quay",
+      "landmark": "cairo_tower",
       "phase": "soon",
       "startS": 1796122800
      }
@@ -7228,7 +7228,7 @@
      },
      "state": {
       "hour": 498923,
-      "landmark": "circular_quay",
+      "landmark": "cairo_tower",
       "phase": "on",
       "startS": 1796122800
      }
@@ -7241,7 +7241,7 @@
      },
      "state": {
       "hour": 498924,
-      "landmark": "the_rocks",
+      "landmark": "qasr_al_nil_bridge",
       "phase": "soon",
       "startS": 1796126400
      }
@@ -7254,7 +7254,7 @@
      },
      "state": {
       "hour": 498924,
-      "landmark": "the_rocks",
+      "landmark": "qasr_al_nil_bridge",
       "phase": "on",
       "startS": 1796126400
      }
@@ -7267,7 +7267,7 @@
      },
      "state": {
       "hour": 498925,
-      "landmark": "finger_wharf",
+      "landmark": "al_hakim_mosque",
       "phase": "soon",
       "startS": 1796130000
      }

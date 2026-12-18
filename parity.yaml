@@ -1492,8 +1492,8 @@
   level: P2
   spec: specs/cities.md@6
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-217
   name: "Yut nori (Seoul local, engine board, čtyři hůlky, zpětné do, čtyři figurky, zkratky přes rohy a střed, hod navíc za yut, mo a vyhození)"
@@ -1512,11 +1512,26 @@
   flutter: todo
   web: todo
 
+<<<<<<< HEAD
 - id: F-218
   name: "Carrom (Mumbai local, engine flick, jeden na jednoho, 9 bílých a 9 černých kamenů, královna se zakrývá, úderník z vlastní čáry, body desky)"
   level: P0
   spec: specs/minigames/carrom.md@1
   vectors: vectors/carrom.json
+=======
+- id: F-213
+  name: "Sydney v klientech (placený balíček ke stažení, paleta stylu T, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-212
+  name: "Miami v klientech (placený balíček ke stažení, paleta stylu S, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+>>>>>>> origin/main
   lead: web
   flutter: todo
   web: todo

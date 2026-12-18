@@ -101,8 +101,9 @@ placený balíček jako ostatní města mimo New York a Prahu (`docs/city-purcha
 
 - **A Patil Flyover:** skriptovaný řidič v jednom směru ztratí mostovku (bez pádu,
   `web/test/bridges.test.ts`, `KNOWN`); prověřit po přestavbě balíčku s výškami z GHSL (X4).
-- **Balíček ke stažení:** po přestavbě balíčku (X4) `metro bundles publish mumbai`, jinak vydání
-  neprojde `metro bundles check`.
+- **Balíček ke stažení:** po přestavbě balíčku s výškami z GHSL (X4, balíček 88f80d9cdf80) znovu
+  publikovaný jako `city-mumbai-095836be065e`; každá další přestavba chce `metro bundles publish
+  mumbai`, jinak vydání neprojde `metro bundles check`.
 
 ## Rozhodnutí Ol1n 2026-12-18 („1 ano 2 ano 3 b 4 ano 5 c 6 ano 7 ano 8 ano 9 ano 10 ano 11 ano“)
 

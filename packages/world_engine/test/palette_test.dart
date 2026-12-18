@@ -233,6 +233,32 @@ void main() {
     expect(p.inks, isEmpty);
   });
 
+  test('mumbai maps color.city.mumbai: own skin, cast shadows, no inks', () {
+    final p = Palette.forCity('mumbai');
+    expect(identical(p, Palette.day), isFalse);
+    expect(p.land, const Color(Tokens.colorCityMumbaiLand));
+    expect(p.water, const Color(Tokens.colorCityMumbaiWater));
+    expect(p.asphalt, const Color(Tokens.colorCityMumbaiAsphalt));
+    expect(p.landmark, const Color(Tokens.colorCityMumbaiLandmark));
+    expect(p.facades, [for (final c in Tokens.colorCityMumbaiFacades) Color(c)]);
+    expect(p.roof, const Color(Tokens.colorCityMumbaiRoof));
+    expect(p.castShadow, const Color(Tokens.colorCityMumbaiCastShadow));
+    expect(p.inks, isEmpty);
+  });
+
+  test('sydney maps color.city.sydney: own skin, cast shadows, no inks', () {
+    final p = Palette.forCity('sydney');
+    expect(identical(p, Palette.day), isFalse);
+    expect(p.land, const Color(Tokens.colorCitySydneyLand));
+    expect(p.water, const Color(Tokens.colorCitySydneyWater));
+    expect(p.asphalt, const Color(Tokens.colorCitySydneyAsphalt));
+    expect(p.landmark, const Color(Tokens.colorCitySydneyLandmark));
+    expect(p.facades, [for (final c in Tokens.colorCitySydneyFacades) Color(c)]);
+    expect(p.roof, const Color(Tokens.colorCitySydneyRoof));
+    expect(p.castShadow, const Color(Tokens.colorCitySydneyCastShadow));
+    expect(p.inks, isEmpty);
+  });
+
   test('unknown city falls back to color.world.day', () {
     final p = Palette.forCity('atlantis');
     expect(identical(p, Palette.day), isTrue);
