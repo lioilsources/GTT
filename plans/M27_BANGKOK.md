@@ -87,12 +87,12 @@ placený balíček (`docs/city-purchases.md`).
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | shared/bangkok-pack, shared/bangkok-ghsl | čeká na Ol1na (pack-bangkok-1a6a90954456 s výškami GHSL, 4,6 MB, validate projde) |
+| 1 balíček | shared/bangkok-pack, shared/bangkok-ghsl | čeká na Ol1na (pack-bangkok-1f1ffb8370a4 s výškami GHSL, 4,6 MB, validate projde) |
 | 2 klienti | #738 #745 #746 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-bangkok-13e9a6447c5e) |
 | 3 styl W | shared/bangkok-clients | paleta V1 (`color.city.bangkok`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | shared/makruk | rozpracováno: mak ruk (F-220, `specs/minigames/makruk.md`, rozhodnutí Ol1na 2026-12-18) |
+| 6 minihry | #766 #773 #774 shared/makruk-done | čeká na Ol1na: mak ruk (F-220, `specs/minigames/makruk.md`, rozhodnutí Ol1na 2026-12-18) hotový v obou klientech, spot `tha_tien_makruk` (stolky v soi u Tha Tien) v balíčku f114575830a3 (s výškami GHSL nyní 1f1ffb8370a4); takraw a plovoucí trh zůstávají nápady |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |

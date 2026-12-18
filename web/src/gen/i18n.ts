@@ -2500,6 +2500,21 @@ export type MessageKey =
   | "lm_folk_museum_seoul_text"
   | "lm_naksan_wall_title"
   | "lm_naksan_wall_text"
+  | "mg_carrom"
+  | "carromRules1"
+  | "carromRules2"
+  | "carromRules3"
+  | "carromScore"
+  | "carromQueenBoard"
+  | "carromQueenPending"
+  | "carromQueenPlayer"
+  | "carromQueenAi"
+  | "carromCovered"
+  | "carromQueenBack"
+  | "carromFoulPlayer"
+  | "carromFoulAi"
+  | "carromPlace"
+  | "carromPower"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -2761,7 +2776,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     aboutOsm: "© OpenStreetMap contributors. K dispozici pod licencí Open Database License (ODbL 1.0).",
     aboutOverture: "Overture Maps Foundation, overturemaps.org (vydání {release}). Silnice, budovy, voda, využití území a hranice: ODbL 1.0, obsahují data OpenStreetMap.",
     aboutOverturePlaces: "Místa z Overture: většina zdrojů CDLA Permissive 2.0, data Foursquare Apache 2.0, AllThePlaces CC0 1.0. Místa slouží jen jako poloha a kategorie, jména ve hře jsou smyšlená.",
-    aboutCityData: "Kde Overture nemá výšku budovy, berou ji některé balíčky měst (Bombaj, Soul, Bangkok) z Global Human Settlement Layer: GHS-BUILT-H R2023A, © Evropská unie, 1995–2026, Společné výzkumné středisko (JRC), CC BY 4.0; výšky jsou zprůměrované po budovách. Městská open data zatím nepoužíváme.",
+    aboutCityData: "Kde Overture nemá výšku budovy, berou ji některé balíčky měst (Bombaj, Soul, Mexico City, Bangkok) z Global Human Settlement Layer: GHS-BUILT-H R2023A, © Evropská unie, 1995–2026, Společné výzkumné středisko (JRC), CC BY 4.0; výšky jsou zprůměrované po budovách. Městská open data zatím nepoužíváme.",
     aboutShareAlike: "Balíčky měst i pipeline, která je staví, jsou veřejné ve zdrojovém repozitáři, takže odvozená mapová databáze je k dispozici pod ODbL.",
     aboutPostcards: "Texty pohlednic jsou napsané pro hru; obrázky kreslí hra sama, žádné fotografie.",
     aboutPack: "Balíček města sestaven {built}",
@@ -5000,6 +5015,21 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_folk_museum_seoul_text: "Muzeum každodenního života staré Koreje v areálu paláce Gyeongbokgung pod vysokou střechou ve tvaru pagody. Venku ukazuje ulice starých obchodů město, jak vypadalo v sedmdesátých letech.",
     lm_naksan_wall_title: "Naksan Park City Wall",
     lm_naksan_wall_text: "Úsek starých městských hradeb přes kopec Naksan. Večer se tu lidé procházejí po kamenech, zatímco se pod nimi rozsvěcuje město.",
+    mg_carrom: "Carrom",
+    carromRules1: "Posuň úderník po své čáře dole, pak tahem po desce natoč míření, nebo klepni, kam chceš střílet. Potáhni pruh síly doprava a pusť.",
+    carromRules2: "Potápěj své bílé kameny do rohových kapes. Když potopíš svůj, hraješ znovu. Červenou královnu musíš zakrýt: potop s ní nebo hned po ní svůj kámen, jinak se vrátí na střed.",
+    carromRules3: "Potopený úderník je faul: kameny z toho úderu a jeden tvůj se vrátí. Vyhraje, kdo první potopí všechny své kameny; soupeřovy kameny na desce a zakrytá královna (+3) jsou tvoje body.",
+    carromScore: "{player}/9 : {ai}/9",
+    carromQueenBoard: "Královna na desce",
+    carromQueenPending: "Teď zakryj královnu!",
+    carromQueenPlayer: "Královna: tvoje",
+    carromQueenAi: "Královna: soupeřova",
+    carromCovered: "Královna zakrytá!",
+    carromQueenBack: "Královna se vrací",
+    carromFoulPlayer: "Faul: kameny zpátky na desku",
+    carromFoulAi: "Soupeřův faul: kameny zpátky na desku",
+    carromPlace: "Posuň úderník po své čáře",
+    carromPower: "Táhni doprava a pusť",
   },
   "en": {
     appTitle: "Metropole",
@@ -5259,7 +5289,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     aboutOsm: "© OpenStreetMap contributors. Available under the Open Database License (ODbL 1.0).",
     aboutOverture: "Overture Maps Foundation, overturemaps.org (release {release}). Roads, buildings, water, land use and boundaries: ODbL 1.0, they contain OpenStreetMap data.",
     aboutOverturePlaces: "Overture places: CDLA Permissive 2.0 for most sources; Foursquare data Apache 2.0, AllThePlaces CC0 1.0. Places are used only as positions and categories, names in the game are fictional.",
-    aboutCityData: "Where Overture has no building height, some city packs (Mumbai, Seoul, Bangkok) take it from the Global Human Settlement Layer: GHS-BUILT-H R2023A, © European Union, 1995–2026, Joint Research Centre (JRC), CC BY 4.0; the heights are averaged per building. City open data are not used yet.",
+    aboutCityData: "Where Overture has no building height, some city packs (Mumbai, Seoul, Mexico City, Bangkok) take it from the Global Human Settlement Layer: GHS-BUILT-H R2023A, © European Union, 1995–2026, Joint Research Centre (JRC), CC BY 4.0; the heights are averaged per building. City open data are not used yet.",
     aboutShareAlike: "The city packs and the pipeline that builds them are public in the source repository, so the derived map database is available under ODbL.",
     aboutPostcards: "Postcard texts are written for the game; postcard pictures are drawn by the game, no photos are used.",
     aboutPack: "City pack built {built}",
@@ -7498,6 +7528,21 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_folk_museum_seoul_text: "A museum of everyday life in old Korea, on the grounds of Gyeongbokgung under a tall pagoda-shaped roof. Outside, a street of old shops shows the city as it was in the 1970s.",
     lm_naksan_wall_title: "Naksan Park City Wall",
     lm_naksan_wall_text: "A stretch of the old city wall over the Naksan hill. In the evening people walk along the stones while the lights of the city come on below.",
+    mg_carrom: "Carrom",
+    carromRules1: "Slide the striker along your line at the bottom, then drag over the board to turn the aim or tap where you want to shoot. Pull the power bar to the right and let go.",
+    carromRules2: "Pocket your white coins in the corner pockets. Pocketing one of your own lets you shoot again. The red queen must be covered: pocket one of your coins with her or right after her, otherwise she goes back to the centre.",
+    carromRules3: "Pocketing the striker is a foul: the coins of that shot and one of yours come back. Clear all your coins first to win; the rival's coins left and a covered queen (+3) are your points.",
+    carromScore: "{player}/9 : {ai}/9",
+    carromQueenBoard: "Queen on the board",
+    carromQueenPending: "Cover the queen now!",
+    carromQueenPlayer: "Queen: yours",
+    carromQueenAi: "Queen: rival's",
+    carromCovered: "Queen covered!",
+    carromQueenBack: "The queen goes back",
+    carromFoulPlayer: "Foul: coins back on the board",
+    carromFoulAi: "Rival's foul: coins back on the board",
+    carromPlace: "Slide the striker along your line",
+    carromPower: "Pull right and let go",
   },
 };
 

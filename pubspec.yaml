@@ -59,7 +59,9 @@ workspace:
   - packages/mg_congklak
   - packages/mg_loteria
   - packages/mg_yutnori
+  - packages/mg_tawla
   - packages/mg_xiangqi
+  - packages/mg_makruk
   - packages/mg_petanque
   - packages/mg_snooker
   - packages/mg_physics

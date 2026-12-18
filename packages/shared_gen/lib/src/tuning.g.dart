@@ -2271,6 +2271,7 @@ class TuningMinigames {
         yutnori = TuningMinigamesYutnori._(r.sub('yutnori')),
         makruk = TuningMinigamesMakruk._(r.sub('makruk')),
         tawla = TuningMinigamesTawla._(r.sub('tawla')),
+        carrom = TuningMinigamesCarrom._(r.sub('carrom')),
         futevolei = TuningMinigamesFutevolei._(r.sub('futevolei')),
         pipa = TuningMinigamesPipa._(r.sub('pipa'));
 
@@ -2410,6 +2411,9 @@ class TuningMinigames {
   /// M26 Cairo local game (specs/minigames/tawla.md): tawla 31, one game, no stakes (R11)
   final TuningMinigamesTawla tawla;
 
+  /// M21 Mumbai local game (specs/minigames/carrom.md, plans/M21_BOMBAJ.md bod 6)
+  final TuningMinigamesCarrom carrom;
+
   /// M10 Rio local games (plans/M10_RIO.md bod 6)
   final TuningMinigamesFutevolei futevolei;
 
@@ -2475,6 +2479,7 @@ class TuningMinigames {
         'yutnori': yutnori.toJson(),
         'makruk': makruk.toJson(),
         'tawla': tawla.toJson(),
+        'carrom': carrom.toJson(),
         'futevolei': futevolei.toJson(),
         'pipa': pipa.toJson(),
       };
@@ -5999,6 +6004,131 @@ class TuningMinigamesTawla {
         'ai_replies': aiReplies,
         'ai_weights': aiWeights,
         'star_men': starMen,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+/// M21 Mumbai local game (specs/minigames/carrom.md, plans/M21_BOMBAJ.md bod 6)
+class TuningMinigamesCarrom {
+  TuningMinigamesCarrom._(_R r)
+      : board = r.i('board'),
+        coinR = r.i('coin_r'),
+        strikerR = r.i('striker_r'),
+        strikerM = r.i('striker_m'),
+        pockets = r.il('pockets'),
+        rack = r.il('rack'),
+        baseY = r.i('base_y'),
+        baseHalf = r.i('base_half'),
+        maxSpeed = r.i('max_speed'),
+        dec = r.i('dec'),
+        eCoin = r.i('e_coin'),
+        eCushion = r.i('e_cushion'),
+        maxSteps = r.i('max_steps'),
+        maxShots = r.i('max_shots'),
+        queenPts = r.i('queen_pts'),
+        aiCandidates = r.il('ai_candidates'),
+        aiContacts = r.il('ai_contacts'),
+        aiScatter = r.il('ai_scatter'),
+        aiPowerBase = r.i('ai_power_base'),
+        aiPowerPerM = r.i('ai_power_per_m'),
+        aiSafePower = r.i('ai_safe_power'),
+        aiCaution = r.il('ai_caution'),
+        starPoints = r.il('star_points'),
+        stepsPerFrame = r.i('steps_per_frame'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// u = 0.001 mm, square playing surface, y up, the player's baseline at the bottom
+  int board;
+
+  int coinR;
+
+  int strikerR;
+
+  /// coins weigh 1
+  int strikerM;
+
+  /// (x, y, capture radius)
+  List<int> pockets;
+
+  /// (dx, dy) from the centre: 9 white, then 9 black
+  List<int> rack;
+
+  /// the player's baseline; the rival's is at board - base_y
+  int baseY;
+
+  /// the striker centre may sit this far either side of the middle
+  int baseHalf;
+
+  /// u per step at power 100
+  int maxSpeed;
+
+  int dec;
+
+  /// per mille
+  int eCoin;
+
+  int eCushion;
+
+  int maxSteps;
+
+  /// both sides together
+  int maxShots;
+
+  int queenPts;
+
+  List<int> aiCandidates;
+
+  List<int> aiContacts;
+
+  List<int> aiScatter;
+
+  int aiPowerBase;
+
+  int aiPowerPerM;
+
+  int aiSafePower;
+
+  List<int> aiCaution;
+
+  /// board points of a win for 3 and 2 stars
+  List<int> starPoints;
+
+  /// UI only
+  int stepsPerFrame;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'board': board,
+        'coin_r': coinR,
+        'striker_r': strikerR,
+        'striker_m': strikerM,
+        'pockets': pockets,
+        'rack': rack,
+        'base_y': baseY,
+        'base_half': baseHalf,
+        'max_speed': maxSpeed,
+        'dec': dec,
+        'e_coin': eCoin,
+        'e_cushion': eCushion,
+        'max_steps': maxSteps,
+        'max_shots': maxShots,
+        'queen_pts': queenPts,
+        'ai_candidates': aiCandidates,
+        'ai_contacts': aiContacts,
+        'ai_scatter': aiScatter,
+        'ai_power_base': aiPowerBase,
+        'ai_power_per_m': aiPowerPerM,
+        'ai_safe_power': aiSafePower,
+        'ai_caution': aiCaution,
+        'star_points': starPoints,
+        'steps_per_frame': stepsPerFrame,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
       };

@@ -1,12 +1,12 @@
 # Written by `metro bundles publish`; `metro sync` gives it to the app. Do not edit by hand.
 cities:
     bangkok:
-        version: 73378ab2b35c
-        content: 73378ab2b35c9e1dfc84f4be5a471d770b77a11b6b89f70b958ab08444ef4779
-        tag: city-bangkok-73378ab2b35c
-        asset: city-bangkok-73378ab2b35c.tar.gz
-        sha256: dc58b4beb9febe4d43151dd433d2e5403749aa16585ff1200ab217421f00f8e0
-        bytes: 4565907
+        version: 7be9f3c97a74
+        content: 7be9f3c97a7455ba1f33efd300f7ec2969d69b022c8e895ec8a1c538898cc7f7
+        tag: city-bangkok-7be9f3c97a74
+        asset: city-bangkok-7be9f3c97a74.tar.gz
+        sha256: 22d50ee328a1dc51523b40906b14c7425835c0a13816ffe69e5cbc64f37b9069
+        bytes: 4566015
     berlin:
         version: 98ef9dd977ba
         content: 98ef9dd977ba95d45aa70bbca380f1f4d90ea974989f42493ca1ab6bc334ec50
@@ -64,12 +64,12 @@ cities:
         sha256: 24cf98edb0a4f5a2826ed5f6b29c12abee7fc1e76db36c1a74cac1c05e8ff685
         bytes: 17266659
     mexicocity:
-        version: 9390fed129a9
-        content: 9390fed129a97c8fd647c03432ce304c96e5b041771c04f6c7df4e0bd77d218a
-        tag: city-mexicocity-9390fed129a9
-        asset: city-mexicocity-9390fed129a9.tar.gz
-        sha256: 46d3e51ee8b3a344bb4c5e7ae78a554ee8be9c9ed8777e15a8d70cf1ec77a371
-        bytes: 2437750
+        version: f81a20fb3f0f
+        content: f81a20fb3f0fd02cb94da982d5c47c656cb8074f1dab9b1f1d54c4a5398cb8ce
+        tag: city-mexicocity-f81a20fb3f0f
+        asset: city-mexicocity-f81a20fb3f0f.tar.gz
+        sha256: 1c9ed237405d312c99435bbe6a95499763b30429c8d85dcee60c72b45e3d1668
+        bytes: 2471665
     miami:
         version: fa7183466c2e
         content: fa7183466c2eef8a947424ce8519c7fb2ce0c3476c1bb3300270a055d9cb17a0
