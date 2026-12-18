@@ -504,7 +504,7 @@ describe.skipIf(cities.length === 0)('bridge railings keep the car on the deck',
 // Bank to bank over every bridge keeps the car on the deck; onto a deck only from its ramp (a
 // road under it passes through on layer 0); driving off the bank into water is a fall and a tow.
 
-const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
+const ALL = ['prague', 'nyc', 'tokyo', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami', 'cairo'].filter((id) => existsSync(join(packDir(id), 'manifest.pb')));
 const isGroundRoad = (e: RoadEdge): boolean => e.isGround && !e.bridge && !e.stairs;
 
 /** A shared world per city (chunks stay loaded); each run spawns the car anew. */
@@ -707,6 +707,12 @@ const KNOWN: Record<string, Array<{ label: RegExp; rev: boolean }>> = {
   // (deckLost 10, no fall); open until the pack is rebuilt with GHSL heights (X4).
   mumbai: [
     { label: /^A Patil Flyover #\d+$/, rev: false },
+  ],
+  // Cairo (M26, plans/M26_KAHIRA.md "Známé"): two unnamed decks where the gap under the car passes the bridge
+  // clearance one way (2.3 m and 4.4 m, no fall); open, a pipeline fix of the pack.
+  cairo: [
+    { label: /^bridge #4859$/, rev: true },
+    { label: /^bridge #8162$/, rev: false },
   ],
   hongkong: [
     { label: /^Wan Chai Interchange #5726$/, rev: true },
