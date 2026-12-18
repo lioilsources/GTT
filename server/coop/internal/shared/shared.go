@@ -1902,7 +1902,7 @@ var Cities = []City{
 			{ID: "north_sydney_bowling", Kind: "cafe", Minigame: 23, XDm: -462, YDm: 28355},
 			{ID: "hickson_drift", Kind: "plaza", Minigame: 29, XDm: -4155, YDm: 7784},
 			{ID: "george_street_start", Kind: "plaza", Minigame: 30, XDm: -462, YDm: 1112},
-			{ID: "domain_kriket", Kind: "park", Minigame: 58, XDm: 6463, YDm: -5004},
+			{ID: "domain_kriket", Kind: "park", Minigame: 61, XDm: 6463, YDm: -5004},
 			{ID: "kent_street_garage", Kind: "garage", Minigame: -1, XDm: -3693, YDm: -3336},
 			{ID: "booth_surry_hills", Kind: "booth", Minigame: -1, XDm: 3693, YDm: -23351},
 			{ID: "booth_north_sydney", Kind: "booth", Minigame: -1, XDm: -923, YDm: 26131},
