@@ -1303,7 +1303,7 @@
   web: done
 
 - id: F-190
-  name: "Domino (Havana local, engine tiles, kubánské domino do devítky, čtyři hráči ve dvojicích, stání, zavřená hra, do 100 bodů)"
+  name: "Domino (Havana and Miami local, engine tiles, kubánské domino do devítky, čtyři hráči ve dvojicích, stání, zavřená hra, do 100 bodů)"
   level: P0
   spec: specs/minigames/domino.md@1
   vectors: vectors/domino.json
@@ -1476,13 +1476,88 @@
   spec: specs/minigames/loteria.md@1
   vectors: vectors/loteria.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-211
   name: "Mexico City v klientech (placený balíček ke stažení, paleta stylu R, přepínání měst)"
   level: P2
   spec: specs/cities.md@6
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-216
+  name: "Bangkok v klientech (placený balíček ke stažení, paleta stylu W, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-217
+  name: "Yut nori (Seoul local, engine board, čtyři hůlky, zpětné do, čtyři figurky, zkratky přes rohy a střed, hod navíc za yut, mo a vyhození)"
+  level: P0
+  spec: specs/minigames/yutnori.md@1
+  vectors: vectors/yutnori.json
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-219
+  name: "Bombaj v klientech (placený balíček ke stažení, paleta stylu Q, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-213
+  name: "Sydney v klientech (placený balíček ke stažení, paleta stylu T, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-212
+  name: "Miami v klientech (placený balíček ke stažení, paleta stylu S, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-215
+  name: "Káhira v klientech (placený balíček ke stažení, paleta stylu V, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-214
+  name: "Soul v klientech (placený balíček ke stažení, paleta stylu U, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-220
+  name: "Mak ruk (Bangkok local, engine board, thajské šachy 8 × 8, proměna bie v met na třetí řadě, pat remíza, zjednodušené počítání: 64 tichých půltahů, samotný khun 32 půltahů)"
+  level: P0
+  spec: specs/minigames/makruk.md@1
+  vectors: vectors/makruk.json
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-222
+  name: "Tawla (Cairo local, engine board, egyptská 31: všech 15 kamenů z jednoho klínu, bez vyhazování, klín drží jediný kámen, zákaz zdi šesti, skóre = soupeřovy kameny na desce, bez sázek)"
+  level: P0
+  spec: specs/minigames/tawla.md@1
+  vectors: vectors/tawla.json
   lead: web
   flutter: todo
   web: todo

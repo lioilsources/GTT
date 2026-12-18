@@ -55,7 +55,8 @@ spots:
   - {id: photo_muizz_minarets, kind: photo, name: Minarets of Al-Muizz Street, lat: 30.05000, lon: 31.26120, look: {lat: 30.05200, lon: 31.26160}, subject_m: 40}
   - {id: photo_nile_feluccas, kind: photo, name: Feluccas on the Nile from the Corniche, lat: 30.03500, lon: 31.23000, look: {lat: 30.03500, lon: 31.22600}, subject_m: 300}
   - {id: photo_ibn_tulun_minaret, kind: photo, name: Spiral minaret of Ibn Tulun, lat: 30.02800, lon: 31.24800, look: {lat: 30.02870, lon: 31.24940}, subject_m: 40}
-  - {id: photo_hanging_church, kind: photo, name: Facade of the Hanging Church, lat: 30.00500, lon: 31.22980, look: {lat: 30.00530, lon: 31.23020}, subject_m: 25}
+  # X1: the Giza trip; it took the place of the Hanging Church facade (the church keeps its postcard)
+  - {id: photo_giza_sphinx, kind: photo, name: The Sphinx and the Great Pyramid from the Sphinx Gate, lat: 29.97500, lon: 31.14130, look: {lat: 29.97700, lon: 31.13500}, subject_m: 140}
   # Shops and bars (specs/shops.md), fictional names
   - {id: food_koshari_downtown, kind: food, name: Koshari House, lat: 30.04750, lon: 31.24200}
   - {id: food_fuul_sayyida, kind: food, name: Fuul Cart, lat: 30.03100, lon: 31.24400}

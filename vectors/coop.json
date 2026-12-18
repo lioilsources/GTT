@@ -2811,10 +2811,11 @@
      "buenosaires",
      "mexicocity",
      "bangkok",
-     "cairo",
-     "miami",
      "mumbai",
-     "sydney"
+     "sydney",
+     "miami",
+     "cairo",
+     "seoul"
     ]
    },
    "seed": 0,
@@ -2837,7 +2838,7 @@
       "t": 1795910400
      },
      "state": {
-      "city": "cairo",
+      "city": "sydney",
       "day": 20786
      }
     },
@@ -2848,7 +2849,7 @@
       "t": 1795996799
      },
      "state": {
-      "city": "cairo",
+      "city": "sydney",
       "day": 20786
      }
     },
@@ -2870,7 +2871,7 @@
       "t": 1796126400
      },
      "state": {
-      "city": "mumbai",
+      "city": "cairo",
       "day": 20788
      }
     },
@@ -2881,7 +2882,7 @@
       "t": 1796193000
      },
      "state": {
-      "city": "sydney",
+      "city": "seoul",
       "day": 20789
      }
     },
@@ -2892,7 +2893,7 @@
       "t": 1798761600
      },
      "state": {
-      "city": "paris",
+      "city": "havana",
       "day": 20819
      }
     }
@@ -6704,292 +6705,6 @@
    "result": null
   },
   {
-   "name": "meetups of 2026-12-01 in cairo (v7)",
-   "config": {
-    "city": "cairo",
-    "landmarks": [
-     "egyptian_museum",
-     "cairo_tower",
-     "cairo_opera_house",
-     "qasr_al_nil_bridge",
-     "talaat_harb_square",
-     "khan_el_khalili",
-     "al_azhar_mosque",
-     "al_muizz_street",
-     "wikala_al_ghouri",
-     "bab_zuweila",
-     "bab_al_futuh",
-     "al_hakim_mosque",
-     "islamic_art_museum",
-     "al_azhar_park",
-     "sultan_hasan_mosque",
-     "al_rifai_mosque",
-     "muhammad_ali_mosque",
-     "ibn_tulun_mosque",
-     "gayer_anderson_museum",
-     "manial_palace",
-     "nilometer",
-     "hanging_church",
-     "coptic_museum",
-     "ben_ezra_synagogue",
-     "amr_ibn_al_as_mosque"
-    ],
-    "meetMin": 10,
-    "noticeMin": 5
-   },
-   "seed": 0,
-   "steps": [
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796115630
-     },
-     "state": {
-      "hour": 498921,
-      "landmark": "al_muizz_street",
-      "phase": "on",
-      "startS": 1796115600
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796119020
-     },
-     "state": {
-      "hour": 498922,
-      "landmark": "al_rifai_mosque",
-      "phase": "soon",
-      "startS": 1796119200
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796119230
-     },
-     "state": {
-      "hour": 498922,
-      "landmark": "al_rifai_mosque",
-      "phase": "on",
-      "startS": 1796119200
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796122620
-     },
-     "state": {
-      "hour": 498923,
-      "landmark": "cairo_tower",
-      "phase": "soon",
-      "startS": 1796122800
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796122830
-     },
-     "state": {
-      "hour": 498923,
-      "landmark": "cairo_tower",
-      "phase": "on",
-      "startS": 1796122800
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796126220
-     },
-     "state": {
-      "hour": 498924,
-      "landmark": "qasr_al_nil_bridge",
-      "phase": "soon",
-      "startS": 1796126400
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796126430
-     },
-     "state": {
-      "hour": 498924,
-      "landmark": "qasr_al_nil_bridge",
-      "phase": "on",
-      "startS": 1796126400
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796129820
-     },
-     "state": {
-      "hour": 498925,
-      "landmark": "bab_al_futuh",
-      "phase": "soon",
-      "startS": 1796130000
-     }
-    }
-   ],
-   "result": null
-  },
-  {
-   "name": "meetups of 2026-12-01 in miami (v7)",
-   "config": {
-    "city": "miami",
-    "landmarks": [
-     "ocean_drive_deco",
-     "lummus_lifeguard_towers",
-     "south_pointe_pier",
-     "lincoln_road",
-     "espanola_way",
-     "bass_museum",
-     "collins_park",
-     "flamingo_park",
-     "macarthur_causeway",
-     "venetian_causeway",
-     "watson_island",
-     "freedom_tower",
-     "bayfront_park",
-     "perez_art_museum",
-     "frost_science",
-     "olympia_theater",
-     "gesu_church",
-     "miami_tower",
-     "arsht_center",
-     "brickell_key",
-     "miami_river",
-     "domino_park",
-     "tower_theater_miami",
-     "wynwood_murals",
-     "design_district"
-    ],
-    "meetMin": 10,
-    "noticeMin": 5
-   },
-   "seed": 0,
-   "steps": [
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796115630
-     },
-     "state": {
-      "hour": 498921,
-      "landmark": "design_district",
-      "phase": "on",
-      "startS": 1796115600
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796119020
-     },
-     "state": {
-      "hour": 498922,
-      "landmark": "arsht_center",
-      "phase": "soon",
-      "startS": 1796119200
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796119230
-     },
-     "state": {
-      "hour": 498922,
-      "landmark": "arsht_center",
-      "phase": "on",
-      "startS": 1796119200
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796122620
-     },
-     "state": {
-      "hour": 498923,
-      "landmark": "ocean_drive_deco",
-      "phase": "soon",
-      "startS": 1796122800
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796122830
-     },
-     "state": {
-      "hour": 498923,
-      "landmark": "ocean_drive_deco",
-      "phase": "on",
-      "startS": 1796122800
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796126220
-     },
-     "state": {
-      "hour": 498924,
-      "landmark": "collins_park",
-      "phase": "soon",
-      "startS": 1796126400
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796126430
-     },
-     "state": {
-      "hour": 498924,
-      "landmark": "collins_park",
-      "phase": "on",
-      "startS": 1796126400
-     }
-    },
-    {
-     "action": {
-      "by": "player",
-      "op": "meet",
-      "t": 1796129820
-     },
-     "state": {
-      "hour": 498925,
-      "landmark": "domino_park",
-      "phase": "soon",
-      "startS": 1796130000
-     }
-    }
-   ],
-   "result": null
-  },
-  {
    "name": "meetups of 2026-12-01 in mumbai (v7)",
    "config": {
     "city": "mumbai",
@@ -7268,6 +6983,435 @@
      "state": {
       "hour": 498925,
       "landmark": "finger_wharf",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in miami (v7)",
+   "config": {
+    "city": "miami",
+    "landmarks": [
+     "ocean_drive_deco",
+     "lummus_lifeguard_towers",
+     "south_pointe_pier",
+     "lincoln_road",
+     "espanola_way",
+     "bass_museum",
+     "collins_park",
+     "flamingo_park",
+     "macarthur_causeway",
+     "venetian_causeway",
+     "watson_island",
+     "freedom_tower",
+     "bayfront_park",
+     "perez_art_museum",
+     "frost_science",
+     "olympia_theater",
+     "gesu_church",
+     "miami_tower",
+     "arsht_center",
+     "brickell_key",
+     "miami_river",
+     "domino_park",
+     "tower_theater_miami",
+     "wynwood_murals",
+     "design_district"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "design_district",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "arsht_center",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "arsht_center",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "ocean_drive_deco",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "ocean_drive_deco",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "collins_park",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "collins_park",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "domino_park",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in cairo (v7)",
+   "config": {
+    "city": "cairo",
+    "landmarks": [
+     "egyptian_museum",
+     "cairo_tower",
+     "cairo_opera_house",
+     "qasr_al_nil_bridge",
+     "talaat_harb_square",
+     "khan_el_khalili",
+     "al_azhar_mosque",
+     "al_muizz_street",
+     "bab_zuweila",
+     "bab_al_futuh",
+     "al_hakim_mosque",
+     "islamic_art_museum",
+     "al_azhar_park",
+     "sultan_hasan_mosque",
+     "al_rifai_mosque",
+     "muhammad_ali_mosque",
+     "ibn_tulun_mosque",
+     "manial_palace",
+     "nilometer",
+     "hanging_church",
+     "coptic_museum",
+     "ben_ezra_synagogue",
+     "amr_ibn_al_as_mosque",
+     "great_pyramid",
+     "great_sphinx"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "al_muizz_street",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "muhammad_ali_mosque",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "muhammad_ali_mosque",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "cairo_tower",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "cairo_tower",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "qasr_al_nil_bridge",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "qasr_al_nil_bridge",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "al_hakim_mosque",
+      "phase": "soon",
+      "startS": 1796130000
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "meetups of 2026-12-01 in seoul (v7)",
+   "config": {
+    "city": "seoul",
+    "landmarks": [
+     "gyeongbokgung",
+     "gwanghwamun_gate",
+     "changdeokgung",
+     "changgyeonggung",
+     "jongmyo",
+     "deoksugung",
+     "sungnyemun",
+     "heunginjimun",
+     "ddp",
+     "gwangjang_market",
+     "namdaemun_market",
+     "bukchon",
+     "insadong",
+     "ikseondong",
+     "cheonggyecheon_source",
+     "namsan_tower",
+     "myeongdong_cathedral",
+     "jogyesa",
+     "bosingak",
+     "old_seoul_station",
+     "seoullo_7017",
+     "gwanghwamun_square",
+     "unhyeongung",
+     "folk_museum_seoul",
+     "naksan_wall"
+    ],
+    "meetMin": 10,
+    "noticeMin": 5
+   },
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796115630
+     },
+     "state": {
+      "hour": 498921,
+      "landmark": "gwanghwamun_square",
+      "phase": "on",
+      "startS": 1796115600
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119020
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "folk_museum_seoul",
+      "phase": "soon",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796119230
+     },
+     "state": {
+      "hour": 498922,
+      "landmark": "folk_museum_seoul",
+      "phase": "on",
+      "startS": 1796119200
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122620
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "myeongdong_cathedral",
+      "phase": "soon",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796122830
+     },
+     "state": {
+      "hour": 498923,
+      "landmark": "myeongdong_cathedral",
+      "phase": "on",
+      "startS": 1796122800
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126220
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "gyeongbokgung",
+      "phase": "soon",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796126430
+     },
+     "state": {
+      "hour": 498924,
+      "landmark": "gyeongbokgung",
+      "phase": "on",
+      "startS": 1796126400
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "meet",
+      "t": 1796129820
+     },
+     "state": {
+      "hour": 498925,
+      "landmark": "gwangjang_market",
       "phase": "soon",
       "startS": 1796130000
      }

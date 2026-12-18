@@ -70,7 +70,7 @@ balíček (`docs/city-purchases.md`).
 | X1 | Rozsah mapy | Jongno od Gyeongbokgungu (severní hranice pod palácem) přes Bukchon, Samcheong-dong, Changdeokgung a Changgyeonggung, svatyně Jongmyo, Insadong a Ikseon-dong, Gwanghwamun a Sejong-daero, Cheonggyecheon, Euljiro, Myeongdong, Jung-gu s Deoksugungem, Sungnyemun a nádraží Soul, Dongdaemun s DDP a trhem Gwangjang, kopec Namsan s věží; asi 30 km². Řeka Han, Itaewon, Hongdae a Gangnam až v rozšíření |
 | X2 | Start | Sejong-daero u brány Gwanghwamun směr jih k Sungnyemunu |
 | X3 | Styl | U – dančchong a sklo (jiný než A–T) |
-| X4 | Výšky budov | Overture, default 12 m (hanoky a nízké domy, věže centra z Overture); terén AWS Terrain Tiles (povrchový model, krok `clean`), Namsan a úpatí Bugaksanu |
+| X4 | Výšky budov | Overture, pak GHSL (`height_sources: [overture, ghsl]`, od 2026-12-18), default 12 m jen kde chybí obojí; terén AWS Terrain Tiles (povrchový model, krok `clean`), Namsan a úpatí Bugaksanu |
 | X5 | Jména podniků | fiktivní (R10); paláce, brány, svatyně, chrámy, trhy, parky a věž na Namsanu skutečným nebo popisným jménem („věž Namsan“ bez provozovatele); bez obchodních domů, kosmetiky, bank a hotelů |
 | X6 | Jména ulic | latinkou z Overture (`name_langs: [ko-Latn, en]`, revidovaná romanizace); hangul padá, klienti nemají CJK písmo (jako Tokio); titulky pohlednic latinkou v obou jazycích |
 | X7 | Citlivá místa | bez prezidentského sídla Cheong Wa Dae (oblast končí pod Gyeongbokgungem), úřadu prezidenta a ministerstva obrany v Yongsanu, vojenských objektů a velvyslanectví; Gwanghwamun jen jako náměstí bez demonstrací, sochy krále Sejonga a admirála I Sun-sina jako součást náměstí bez vlajek; bez sochy dívky míru u velvyslanectví a bez uličky v Itaewonu (2022); chrámy a svatyně jen zvenku |
@@ -80,19 +80,26 @@ balíček (`docs/city-purchases.md`).
 | X11 | Hustota a velikost | strop velikosti balíčku 40 MB, cíl pod 12 MB |
 | X12 | Jazyk rádia | korejština (`ko`) |
 
-## Stav (2026-12-17)
+## Stav (2026-12-18)
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | – | čeká |
-| 2 klienti | – | čeká |
-| 3 styl U | – | čeká |
+| 1 balíček | #762, shared/seoul-ghsl | balíček 864477fb20bc s výškami GHSL (3,1 MB archiv, 25 km²), validate projde; čeká na Ol1na (rozsah X1, volby) |
+| 2 klienti | #768 #770 #771 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-seoul-8819a45949f1) |
+| 3 styl U | shared/seoul-clients | paleta V1 (`color.city.seoul`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | – | čeká (výběr na Ol1novi) |
+| 6 minihry | #733, #741, #742 | yut nori hotová v obou klientech (F-217); spot `bukchon_yutnori` v balíčku Soulu |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
+
+## Známé (otevřené po bodech 1–2)
+
+- **Most #5397** (bez jména): skriptovaný řidič má v jednom směru mezeru pod autem 4,2 m (nad
+  průjezdnou výškou, bez pádu; `web/test/bridges.test.ts`, `KNOWN`); oprava balíčku otevřená.
+- **Balíček ke stažení:** každá přestavba balíčku chce `metro bundles publish seoul`, jinak vydání
+  neprojde `metro bundles check`.
 
 ## Rozhodnutí Ol1n 2026-12-18 („1 ano 2 ano 3 b 4 ano 5 c 6 ano 7 ano 8 ano 9 ano 10 ano 11 ano“)
 

@@ -56,6 +56,9 @@ import { snooker } from './snooker/game';
 import { scopa } from './scopa/game';
 import { nard } from './nard/game';
 import { congklak } from './congklak/game';
+import { loteria } from './loteria/game';
+import { yutnori } from './yutnori/game';
+import { tawla } from './tawla/game';
 
 /** Minigames this client implements; the Gallery greys out the rest. */
 export const minigames: Partial<Record<MinigameId, (env: MinigameEnv) => Minigame>> = {
@@ -115,4 +118,7 @@ export const minigames: Partial<Record<MinigameId, (env: MinigameEnv) => Minigam
   scopa,
   nard,
   congklak,
+  loteria,
+  yutnori,
+  tawla,
 };

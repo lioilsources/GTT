@@ -21,10 +21,11 @@ enum CityId {
   buenosaires('buenosaires', "Buenos Aires"),
   mexicocity('mexicocity', "Mexico City"),
   bangkok('bangkok', "Bangkok"),
-  cairo('cairo', "Cairo"),
-  miami('miami', "Miami"),
   mumbai('mumbai', "Mumbai"),
   sydney('sydney', "Sydney"),
+  miami('miami', "Miami"),
+  cairo('cairo', "Cairo"),
+  seoul('seoul', "Seoul"),
   ;
 
   const CityId(this.id, this.name);
@@ -227,6 +228,9 @@ enum MinigameId {
   nard('nard'),
   congklak('congklak'),
   loteria('loteria'),
+  yutnori('yutnori'),
+  makruk('makruk'),
+  tawla('tawla'),
   carrom('carrom'),
   ;
 
@@ -293,7 +297,7 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.xiangqi: MinigameMeta(id: 'xiangqi', engine: 'board', targetLengthS: 420, cities: ['hongkong'], casinoLike: false),
   MinigameId.futevolei: MinigameMeta(id: 'futevolei', engine: 'sport', targetLengthS: 360, cities: ['rio'], casinoLike: false),
   MinigameId.pipa: MinigameMeta(id: 'pipa', engine: 'arcade', targetLengthS: 180, cities: ['rio'], casinoLike: false),
-  MinigameId.domino: MinigameMeta(id: 'domino', engine: 'tiles', targetLengthS: 360, cities: ['havana'], casinoLike: false),
+  MinigameId.domino: MinigameMeta(id: 'domino', engine: 'tiles', targetLengthS: 360, cities: ['havana', 'miami'], casinoLike: false),
   MinigameId.skat: MinigameMeta(id: 'skat', engine: 'cards', targetLengthS: 420, cities: ['berlin'], casinoLike: false),
   MinigameId.truco: MinigameMeta(id: 'truco', engine: 'cards', targetLengthS: 300, cities: ['buenosaires'], casinoLike: false),
   MinigameId.petanque: MinigameMeta(id: 'petanque', engine: 'flick', targetLengthS: 300, cities: ['paris'], casinoLike: false),
@@ -302,5 +306,8 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.nard: MinigameMeta(id: 'nard', engine: 'board', targetLengthS: 360, cities: ['tehran'], casinoLike: false),
   MinigameId.congklak: MinigameMeta(id: 'congklak', engine: 'board', targetLengthS: 240, cities: ['jakarta'], casinoLike: false),
   MinigameId.loteria: MinigameMeta(id: 'loteria', engine: 'cards', targetLengthS: 300, cities: ['mexicocity'], casinoLike: false),
+  MinigameId.yutnori: MinigameMeta(id: 'yutnori', engine: 'board', targetLengthS: 360, cities: ['seoul'], casinoLike: false),
+  MinigameId.makruk: MinigameMeta(id: 'makruk', engine: 'board', targetLengthS: 420, cities: ['bangkok'], casinoLike: false),
+  MinigameId.tawla: MinigameMeta(id: 'tawla', engine: 'board', targetLengthS: 480, cities: ['cairo'], casinoLike: false),
   MinigameId.carrom: MinigameMeta(id: 'carrom', engine: 'flick', targetLengthS: 360, cities: ['mumbai'], casinoLike: false),
 };

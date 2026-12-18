@@ -68,7 +68,7 @@ placený balíček (`docs/city-purchases.md`).
 
 | # | Otázka | Volba |
 |---|---|---|
-| X1 | Rozsah mapy | Downtown (Wust el-Balad, Talaat Harb, Egyptské muzeum), Bulaq, ostrov Zamalek s Káhirskou věží a operou, Garden City, Corniche, ostrov Roda s Nilometrem, koptská Stará Káhira (Visutý kostel, synagoga Ben Ezra, mešita Amra), islámská Káhira (Al-Azhar, Khan el-Khalili, Al-Muizz, Bab Zuweila, Bab al-Futuh), park Al-Azhar, citadela s mešitou Muhammada Alího, mešity sultána Hasana a Ibn Túlúna; asi 38 km². Gíza s pyramidami (asi 15 km na západ) až jako výletní zóna, **rozhodne Ol1n** |
+| X1 | Rozsah mapy | Downtown (Wust el-Balad, Talaat Harb, Egyptské muzeum), Bulaq, ostrov Zamalek s Káhirskou věží a operou, Garden City, Corniche, ostrov Roda s Nilometrem, koptská Stará Káhira (Visutý kostel, synagoga Ben Ezra, mešita Amra), islámská Káhira (Al-Azhar, Khan el-Khalili, Al-Muizz, Bab Zuweila, Bab al-Futuh), park Al-Azhar, citadela s mešitou Muhammada Alího, mešity sultána Hasana a Ibn Túlúna; asi 38 km². Gíza s pyramidami **už teď** (Ol1n 18. 12.): koridor podél Pyramids Road (Al Ahram Street) od náměstí Giza na plošinu s pyramidami a Sfingou, celkem asi 48 km²; Velká pyramida a Sfinga mezi 25 hero místo Muzea Gayer-Anderson a Wikaly al-Ghouri, pyramidy jako ruční jehlany (`models.yaml`), fotomísto u Sfingy místo průčelí Visutého kostela (`docs/citypack.md`) |
 | X2 | Start | Corniche el-Nil u mostu Qasr al-Nil směr sever k Zamaleku |
 | X3 | Styl | V – mašrabíja a nilský prach (jiný než A–U) |
 | X4 | Výšky budov | Overture, default 18 m (husté činžáky o pěti až deseti patrech, nízká islámská Káhira); terén AWS Terrain Tiles (povrchový model, krok `clean`), výběžek Mokattamu pod citadelou |
@@ -85,15 +85,23 @@ placený balíček (`docs/city-purchases.md`).
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | shared/cairo-pack | čeká na Ol1na (pack-cairo-fb6dd06e6fc5, 5,1 MB, validate projde) |
-| 2 klienti | – | čeká |
-| 3 styl V | – | čeká |
+| 1 balíček | shared/cairo-pack, shared/cairo-giza | hotovo (pack-cairo-f50b62663f7d s Gízou, 6,2 MB, validate projde) |
+| 2 klienti | #757 #759 #761 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-cairo-a11df20a1903) |
+| 3 styl V | shared/cairo-clients | paleta V1 (`color.city.cairo`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
 | 6 minihry | – | čeká (výběr na Ol1novi) |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
+
+## Známé (otevřené po bodech 1–2)
+
+- **Mosty #4859 a #8162** (bez jména): skriptovaný řidič má v jednom směru mezeru pod autem
+  2,3 m a 4,4 m (nad průjezdnou výškou, bez pádu; `web/test/bridges.test.ts`, `KNOWN`); oprava
+  balíčku otevřená.
+- **Balíček ke stažení:** každá přestavba balíčku (Gíza, další úpravy) chce `metro bundles publish
+  cairo`, jinak vydání neprojde `metro bundles check`.
 
 ## Rozhodnutí Ol1n 2026-12-18 („1 ano 2 ano 3 b 4 ano 5 c 6 ano 7 ano 8 ano 9 ano 10 ano 11 ano“)
 
