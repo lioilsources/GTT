@@ -143,3 +143,33 @@ func TestTehranNameBlock(t *testing.T) {
 		}
 	}
 }
+
+// height_sources: Overture first, GHSL only as the fallback after it.
+func TestHeightSources(t *testing.T) {
+	for _, tc := range []struct {
+		src      []string
+		ok, ghsl bool
+	}{
+		{nil, true, false},
+		{[]string{"overture"}, true, false},
+		{[]string{"overture", "ghsl"}, true, true},
+		{[]string{"ghsl"}, false, true},
+		{[]string{"ghsl", "overture"}, false, true},
+		{[]string{"overture", "nyc_footprints"}, false, false},
+	} {
+		c := &City{HeightSources: tc.src}
+		if err := c.checkHeightSources(); (err == nil) != tc.ok {
+			t.Errorf("%v: err %v, want ok %v", tc.src, err, tc.ok)
+		}
+		if c.UsesGHSL() != tc.ghsl {
+			t.Errorf("%v: UsesGHSL %v", tc.src, c.UsesGHSL())
+		}
+	}
+	c, err := Load("../../../../content", "mumbai")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !c.City.UsesGHSL() || c.Tuning.Buildings.GHSLMinM <= 0 || c.Tuning.Buildings.GHSLMaxM <= c.Tuning.Buildings.GHSLMinM {
+		t.Fatalf("mumbai: GHSL off or bad clamp %+v", c.Tuning.Buildings)
+	}
+}
