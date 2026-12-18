@@ -86,14 +86,22 @@ placený balíček (`docs/city-purchases.md`).
 | Bod | PR | Stav |
 |---|---|---|
 | 1 balíček | shared/cairo-pack, shared/cairo-giza | hotovo (pack-cairo-f50b62663f7d s Gízou, 6,2 MB, validate projde) |
-| 2 klienti | – | čeká |
-| 3 styl V | – | čeká |
+| 2 klienti | shared/cairo-clients, flutter/cairo-clients, web/cairo-clients | wip (placený balíček ke stažení city-cairo-a11df20a1903) |
+| 3 styl V | shared/cairo-clients | paleta V1 (`color.city.cairo`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
 | 6 minihry | – | čeká (výběr na Ol1novi) |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
+
+## Známé (otevřené po bodech 1–2)
+
+- **Mosty #4859 a #8162** (bez jména): skriptovaný řidič má v jednom směru mezeru pod autem
+  2,3 m a 4,4 m (nad průjezdnou výškou, bez pádu; `web/test/bridges.test.ts`, `KNOWN`); oprava
+  balíčku otevřená.
+- **Balíček ke stažení:** každá přestavba balíčku (Gíza, další úpravy) chce `metro bundles publish
+  cairo`, jinak vydání neprojde `metro bundles check`.
 
 ## Rozhodnutí Ol1n 2026-12-18 („1 ano 2 ano 3 b 4 ano 5 c 6 ano 7 ano 8 ano 9 ano 10 ano 11 ano“)
 

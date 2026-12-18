@@ -13,7 +13,7 @@ bootstrap_branches: [shared/d0]
 
 # Every playable city, in CityId order (coop rooms and saves use the index: only append). The web
 # and the tests get all of them from `metro sync`.
-bundle_cities: [nyc, prague, tokyo, moscow, istanbul, rio, hongkong, havana, paris, london, berlin, rome, tehran, jakarta, buenosaires, mexicocity, bangkok, mumbai, sydney, miami]
+bundle_cities: [nyc, prague, tokyo, moscow, istanbul, rio, hongkong, havana, paris, london, berlin, rome, tehran, jakarta, buenosaires, mexicocity, bangkok, mumbai, sydney, miami, cairo]
 
 # Cities inside the app (specs/cities.md v5); the others are downloaded one by one. The Flutter
 # asset list (app/pubspec.yaml) must name exactly these.

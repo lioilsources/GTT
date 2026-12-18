@@ -268,6 +268,23 @@ describe('style A flat vector (specs/style.md v2)', () => {
     expect(cityFlag(st.risograph, 'buenosaires', false)).toBe(false);
   });
 
+  it('cairo (style V): own skin from color.city.cairo; shadows and zebras on, risograph off', () => {
+    const p = cityPalette('cairo');
+    expect(p).not.toBe(dayPalette);
+    expect(p).not.toBe(cityPalette('hongkong'));
+    expect(p.night).toBe(false);
+    expect(p.land).toEqual(rgba(tokens.colorCityCairoLand));
+    expect(p.water).toEqual(rgba(tokens.colorCityCairoWater));
+    expect(p.asphalt).toEqual(rgba(tokens.colorCityCairoAsphalt));
+    expect(p.landmark).toEqual(rgba(tokens.colorCityCairoLandmark));
+    expect(p.facades).toEqual(tokens.colorCityCairoFacades.map((h) => rgba(h)));
+    expect(p.roof).toEqual(rgba(tokens.colorCityCairoRoof));
+    expect(p.castShadow).toEqual(rgba(tokens.colorCityCairoCastShadow));
+    expect(cityFlag(st.castShadow, 'cairo', false)).toBe(true);
+    expect(cityFlag(st.crosswalks, 'cairo', false)).toBe(true);
+    expect(cityFlag(st.risograph, 'cairo', false)).toBe(false);
+  });
+
   it('miami (style S): own skin from color.city.miami; shadows and zebras on, risograph off', () => {
     const p = cityPalette('miami');
     expect(p).not.toBe(dayPalette);

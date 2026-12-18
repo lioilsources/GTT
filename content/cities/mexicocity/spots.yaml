@@ -1,5 +1,5 @@
 # Curated Mexico City spots (same rules as nyc/spots.yaml). City-only catalog games of other cities
-# are not used; kviz has no Mexico City bank yet. Mexico City's own games come with their PRs (X8).
+# are not used; kviz has no Mexico City bank yet. Mexico City's own game is loteria (X8).
 # Commercial places keep a fictional name (R10); the point is a real location of that kind.
 spots:
   - {id: zocalo_square, kind: plaza, name: Zócalo, lat: 19.43264, lon: -99.13320}
@@ -21,6 +21,8 @@ spots:
   - {id: insurgentes_bowling, kind: cafe, name: Boliche Insurgentes, lat: 19.40700, lon: -99.16800, minigame: bowling}
   - {id: revolucion_drift, kind: plaza, name: Explanada de la Revolución, lat: 19.43550, lon: -99.15400, minigame: drift}
   - {id: reforma_start, kind: plaza, name: Paseo de la Reforma, lat: 19.42950, lon: -99.16150, minigame: sprint}
+  # Mexico City's own game (plans/M22_MEXICO_CITY.md bod 6, X8)
+  - {id: santo_domingo_loteria, kind: plaza, name: Mesas de lotería de Santo Domingo, lat: 19.43740, lon: -99.13370, minigame: loteria}
   # Player garage (specs/cars.md)
   - {id: tabacalera_garage, kind: garage, name: Garaje Tabacalera, lat: 19.43750, lon: -99.15650}
   # Ringing phone booths (specs/booths.md)
