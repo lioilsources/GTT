@@ -18,6 +18,9 @@ NAMES = {
     "paris": ("Paris", "Paříž"), "london": ("London", "Londýn"), "berlin": ("Berlin", "Berlín"),
     "rome": ("Rome", "Řím"), "tehran": ("Tehran", "Teherán"), "jakarta": ("Jakarta", "Jakarta"),
     "buenosaires": ("Buenos Aires", "Buenos Aires"),
+    "mumbai": ("Mumbai", "Bombaj"), "mexicocity": ("Mexico City", "Mexico City"), "miami": ("Miami", "Miami"),
+    "sydney": ("Sydney", "Sydney"), "seoul": ("Seoul", "Soul"), "cairo": ("Cairo", "Káhira"),
+    "bangkok": ("Bangkok", "Bangkok"),
 }
 
 

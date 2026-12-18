@@ -24,6 +24,7 @@ import 'package:mg_mahjong/mg_mahjong.dart';
 import 'package:mg_xiangqi/mg_xiangqi.dart';
 import 'package:mg_makruk/mg_makruk.dart';
 import 'package:mg_yutnori/mg_yutnori.dart';
+import 'package:mg_tawla/mg_tawla.dart';
 import 'package:mg_gorodki/mg_gorodki.dart';
 import 'package:mg_sachy/mg_sachy.dart';
 import 'package:mg_had/mg_had.dart';
@@ -140,6 +141,8 @@ const Map<MinigameId, Minigame> minigames = {
   MinigameId.yutnori: YutnoriGame(),
   // Bangkok local game (specs/minigames/makruk.md).
   MinigameId.makruk: MakrukGame(),
+  // Cairo local game (specs/minigames/tawla.md).
+  MinigameId.tawla: TawlaGame(),
   // Mumbai local game (specs/minigames/carrom.md).
   MinigameId.carrom: CarromGame(),
 };
