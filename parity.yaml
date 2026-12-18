@@ -1577,5 +1577,5 @@
   spec: specs/minigames/kriket.md@1
   vectors: vectors/kriket.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done

@@ -1,5 +1,5 @@
 # Curated Sydney spots (same rules as nyc/spots.yaml). City-only catalog games of other cities
-# are not used; kviz has no Sydney bank yet. Sydney's own games come with their PRs (X8).
+# are not used; kviz has no Sydney bank yet. Sydney's own game is kriket (X8).
 # Commercial places keep a fictional name (R10); the point is a real location of that kind.
 spots:
   - {id: martin_place_square, kind: plaza, name: Martin Place, lat: -33.86770, lon: 151.20900}
@@ -23,6 +23,8 @@ spots:
   - {id: north_sydney_bowling, kind: cafe, name: Miller Street Lanes, lat: -33.83950, lon: 151.20750, minigame: bowling}
   - {id: hickson_drift, kind: plaza, name: Hickson Road, lat: -33.85800, lon: 151.20350, minigame: drift}
   - {id: george_street_start, kind: plaza, name: George Street, lat: -33.86400, lon: 151.20750, minigame: sprint}
+  # Sydney's own game (plans/M24_SYDNEY.md bod 6, X8): the open lawn of the Domain
+  - {id: domain_kriket, kind: park, name: The Domain, lat: -33.86950, lon: 151.21500, minigame: kriket}
   # Player garage (specs/cars.md)
   - {id: kent_street_garage, kind: garage, name: Kent Street Garage, lat: -33.86800, lon: 151.20400}
   # Ringing phone booths (specs/booths.md)
