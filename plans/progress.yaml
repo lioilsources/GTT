@@ -654,7 +654,8 @@ items:
      evidence: "PR #731 (bundle_cities, placený balíček city-mexicocity-b2b533993833, paleta R, přepínače, 12 aut), #734 (F: paleta), #735 (W: testy palety, pořadí, balíčku a mostů); parita F-211 done v obou klientech; soak přepínání všech měst (web/test/citySoak.test.ts) projde; produkt v obchodech chybí (samostatný krok); na Ol1novi: pohled na telefonu"}
   - {id: M22-S3, milestone: M22, name: "grafika Mexico City: style check R, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M22-S4, milestone: M22, name: "místní vozidla (Mexico City)", size: M, status: todo}
-  - {id: M22-S5, milestone: M22, name: "místní minihra Mexico City: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M22-S5, milestone: M22, name: "místní minihra Mexico City: lotería (X8)", size: L, status: "čeká na Ol1na", started: 2026-12-18T04:35, done: 2026-12-18T06:30,
+     evidence: "Lotería (F-210): specs/minigames/loteria.md v1 (vlastní sada 54 karet, tabulka 4 × 4 proti třem NPC, tři kola, bez sázek), vectors/loteria.json (4 případy); pravidla a AI shodné v obou klientech podle vektorů, celé hry přes obrazovku F v pěti velikostech a v prohlížeči W na výšku i na šířku; 54 obrázků Qwen-Image bez textu (1,9 MB); PR #732 (spec, tuning, texty, tokeny), #740 (W), #743 (obrázky), #748 (F); spot santo_domingo_loteria v balíčku 685e753b72da; balero a trompo zůstávají nápady; na Ol1novi: zahrát si na telefonu a posoudit tempo a obtížnost"}
   - {id: M22-S6, milestone: M22, name: "skity a pas (Mexico City)", size: M, status: todo}
   - {id: M22-S7, milestone: M22, name: "rádio (Mexico City)", size: S, status: todo}
   - {id: M22-S8, milestone: M22, name: "Spolu: místnost (Mexico City), nasazení serveru", size: S, status: todo}

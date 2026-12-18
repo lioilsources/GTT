@@ -837,7 +837,7 @@ Centro Histórico se Zócalem, Madero a Garibaldi, Alameda Central a Bellas Arte
 Tabacalera s Monumento a la Revolución, Paseo de la Reforma po Chapultepec, Cuauhtémoc, Roma,
 Condesa a východní část lesa Chapultepec s hradem a Museo Nacional de Antropología
 (`plans/M22_MEXICO_CITY.md` X1, asi 28 km²): 7 702 uzlů, 10 275 hran (4 621 ponechaných),
-11 342 hmot budov, 480 chunků, 49 spotů, žádné tramvaje ani trajekty, 15 089 stromů (OSM 2 208,
+11 342 hmot budov, 480 chunků, 50 spotů (s lotería od M22 bodu 6), žádné tramvaje ani trajekty, 15 089 stromů (OSM 2 208,
 zbytek Poissonův výsev), balíček 2,4 MB (log `pack` 2,2 MB, LOD 263 kB), daleko pod cílem 12 MB
 (X11). Fetch ~7,5 min, build bez fetch ~20 s.
 

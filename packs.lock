@@ -55,10 +55,10 @@ packs:
         sha256: 4ba13a7ee329695aef30b970e3eb93a5869f5a9f37636d2c8dde60b50137c6a7
         overture_release: 2026-11-18.0
     mexicocity:
-        version: 4db1cab11aca
-        tag: pack-mexicocity-4db1cab11aca
-        asset: mexicocity-4db1cab11aca.tar.gz
-        sha256: 4db1cab11acadc07f3651a9b0ec4dbb7c0f3bf5a3a75fd4e2298c4ece3affbdc
+        version: 685e753b72da
+        tag: pack-mexicocity-685e753b72da
+        asset: mexicocity-685e753b72da.tar.gz
+        sha256: 685e753b72da13199ecc879390f4406bbd1c5aaf6e85f1ca64fd3958afdec77e
         overture_release: 2026-11-18.0
     miami:
         version: 7196989a516b
