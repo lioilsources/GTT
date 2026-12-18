@@ -2105,8 +2105,6 @@ export type MessageKey =
   | "lm_al_azhar_mosque_text"
   | "lm_al_muizz_street_title"
   | "lm_al_muizz_street_text"
-  | "lm_wikala_al_ghouri_title"
-  | "lm_wikala_al_ghouri_text"
   | "lm_bab_zuweila_title"
   | "lm_bab_zuweila_text"
   | "lm_bab_al_futuh_title"
@@ -2125,8 +2123,6 @@ export type MessageKey =
   | "lm_muhammad_ali_mosque_text"
   | "lm_ibn_tulun_mosque_title"
   | "lm_ibn_tulun_mosque_text"
-  | "lm_gayer_anderson_museum_title"
-  | "lm_gayer_anderson_museum_text"
   | "lm_manial_palace_title"
   | "lm_manial_palace_text"
   | "lm_nilometer_title"
@@ -4348,8 +4344,6 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_al_azhar_mosque_text: "Založena roku 970, krátce po samotném městě, a vyrostla v jednu z nejstarších dosud fungujících univerzit na světě. Nad nádvořím z bílého mramoru se zvedá pět minaretů z různých století.",
     lm_al_muizz_street_title: "Al-Muizz Street",
     lm_al_muizz_street_text: "Hlavní ulice středověké Káhiry vede kilometr od brány k bráně kolem mešit, škol, kašen a paláců. Takhle hustá řada mamlúckých a fátimovských staveb nemá v islámském světě obdoby.",
-    lm_wikala_al_ghouri_title: "Wikala al-Ghouri",
-    lm_wikala_al_ghouri_text: "Zájezdní dům pro kupce postavený roku 1505 pro sultána al-Ghúrího má sklady dole a pokoje nahoře kolem vysokého dvora. Dnes se na dvoře konají večery hudby a točících se tanečníků tanoura.",
     lm_bab_zuweila_title: "Bab Zuweila",
     lm_bab_zuweila_text: "Jižní brána fátimovských hradeb z roku 1092, na jejíž věže o tři století později přibyly dva minarety. Z jejich vrcholu je výhled na kupole a střechy starého města.",
     lm_bab_al_futuh_title: "Bab al-Futuh",
@@ -4368,8 +4362,6 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_muhammad_ali_mosque_text: "Stavěla se od roku 1830 na nejvyšším místě citadely, s tenkými minarety a kaskádou kupolí v osmanském stylu. Podle alabastrových stěn se jí říká Alabastrová mešita a z dálky určuje panorama města.",
     lm_ibn_tulun_mosque_title: "Mosque of Ibn Tulun",
     lm_ibn_tulun_mosque_text: "Dokončena roku 879 a je nejstarší mešitou Káhiry v původní podobě. Obrovské nádvoří s arkádami obklopuje kašnu a na neobvyklý minaret vede zvenku točité schodiště.",
-    lm_gayer_anderson_museum_title: "Gayer-Anderson Museum",
-    lm_gayer_anderson_museum_text: "Dva domy ze šestnáctého a sedmnáctého století spojené u zdi mešity Ibn Túlúna. Sběratel je zaplnil koberci, nábytkem a kuriozitami a jejich pokoje s mřížovanými okny se objevily ve filmu s Jamesem Bondem.",
     lm_manial_palace_title: "Manial Palace",
     lm_manial_palace_text: "Princův palác na ostrově Roda stavěný od roku 1899 mísí osmanský, perský, maurský i evropský styl. Síně s obklady a vyřezávanými stropy stojí v zahradách s banyány a palmami.",
     lm_nilometer_title: "Nilometer",
@@ -4383,7 +4375,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_amr_ibn_al_as_mosque_title: "Mosque of Amr ibn al-As",
     lm_amr_ibn_al_as_mosque_text: "Založena roku 642 v srdci Fustátu, prvního arabského hlavního města Egypta, a je nejstarším místem mešity v Africe. Mnohokrát přestavěná je dnes širokou síní se zhruba dvěma sty sloupy.",
     lm_great_pyramid_title: "Great Pyramid of Giza",
-    lm_great_pyramid_text: "Postavena pro faraona Chufua kolem roku 2560 př. n. l. z asi dvou milionů kamenných bloků a téměř čtyři tisíce let byla nejvyšší stavbou na Zemi. Jako jediný ze sedmi divů starověkého světa stojí dodnes.",
+    lm_great_pyramid_text: "Postavena pro faraona Chufua kolem roku 2560 před naším letopočtem z asi dvou milionů kamenných bloků a téměř čtyři tisíce let byla nejvyšší stavbou na Zemi. Jako jediný ze sedmi divů starověkého světa stojí dodnes.",
     lm_great_sphinx_title: "Great Sphinx of Giza",
     lm_great_sphinx_text: "Lev s lidskou hlavou vytesaný přímo do vápencového podloží plošiny před více než 4 500 lety. Se 73 metry délky je největší sochou z jednoho kusu skály na světě a pouštní písek ho po staletí zasypával až po ramena.",
     lm_sydney_harbour_bridge_title: "Sydney Harbour Bridge",
@@ -6589,8 +6581,6 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_al_azhar_mosque_text: "Founded in 970, soon after the city itself, it grew into one of the oldest working universities in the world. Five minarets from different centuries rise above its white marble courtyard.",
     lm_al_muizz_street_title: "Al-Muizz Street",
     lm_al_muizz_street_text: "The main street of medieval Cairo runs a kilometre from gate to gate past mosques, schools, fountains and palaces. Its stretch of Mamluk and Fatimid buildings is one of the densest in the Islamic world.",
-    lm_wikala_al_ghouri_title: "Wikala al-Ghouri",
-    lm_wikala_al_ghouri_text: "A merchants' inn built in 1505 for the sultan al-Ghouri, with storerooms below and lodgings above a tall courtyard. Today the courtyard hosts evenings of music and whirling tanoura dancers.",
     lm_bab_zuweila_title: "Bab Zuweila",
     lm_bab_zuweila_text: "The southern gate of the Fatimid walls, built in 1092, with two minarets added on its towers three centuries later. Climbing them gives a view over the domes and roofs of the old city.",
     lm_bab_al_futuh_title: "Bab al-Futuh",
@@ -6609,8 +6599,6 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_muhammad_ali_mosque_text: "Built from 1830 on the highest point of the Citadel, with pencil-thin minarets and cascading domes in Ottoman style. Its alabaster walls gave it the name Alabaster Mosque, and it marks the skyline from afar.",
     lm_ibn_tulun_mosque_title: "Mosque of Ibn Tulun",
     lm_ibn_tulun_mosque_text: "Finished in 879, it is the oldest mosque in Cairo that keeps its original form. A vast arcaded courtyard surrounds a fountain, and an outside spiral staircase winds up its unusual minaret.",
-    lm_gayer_anderson_museum_title: "Gayer-Anderson Museum",
-    lm_gayer_anderson_museum_text: "Two sixteenth- and seventeenth-century houses joined together against the wall of Ibn Tulun. A collector filled them with carpets, furniture and curios, and their latticed rooms appeared in a James Bond film.",
     lm_manial_palace_title: "Manial Palace",
     lm_manial_palace_text: "A prince's palace on Roda Island built from 1899, mixing Ottoman, Persian, Moorish and European styles. Its halls of tiles and carved ceilings stand among gardens of banyan trees and palms.",
     lm_nilometer_title: "Nilometer",
