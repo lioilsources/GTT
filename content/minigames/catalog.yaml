@@ -80,3 +80,5 @@ minigames:
   - {id: yutnori, engine: board, target_min: 6, cities: [seoul], casino_like: false}
   # M27 Bangkok local game (plans/M27_BANGKOK.md bod 6, X8)
   - {id: makruk, engine: board, target_min: 7, cities: [bangkok], casino_like: false}
+  # M26 Cairo local game (plans/M26_KAHIRA.md bod 6, X8): tawla 31, no stakes (R11)
+  - {id: tawla, engine: board, target_min: 8, cities: [cairo], casino_like: false}
