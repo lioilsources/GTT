@@ -91,7 +91,7 @@ placený balíček (`docs/city-purchases.md`).
 | 3 styl T | shared/sydney-clients | paleta V1 (`color.city.sydney`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | #767, web/kriket, flutter/kriket, shared/kriket-done | kriket na dvorku hotový v obou klientech (F-223); spot `domain_kriket` (The Domain) v balíčku c1b0845af602 |
+| 6 minihry | #767, #786, #787, shared/kriket-done | kriket na dvorku hotový v obou klientech (F-223); spot `domain_kriket` (The Domain) v balíčku c1b0845af602 |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
