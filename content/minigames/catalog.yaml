@@ -84,3 +84,5 @@ minigames:
   - {id: tawla, engine: board, target_min: 8, cities: [cairo], casino_like: false}
   # M21 Mumbai local game (plans/M21_BOMBAJ.md bod 6, X8)
   - {id: carrom, engine: flick, target_min: 6, cities: [mumbai], casino_like: false}
+  # M24 Sydney local game (plans/M24_SYDNEY.md bod 6, X8)
+  - {id: kriket, engine: sport, target_min: 4, cities: [sydney], casino_like: false}

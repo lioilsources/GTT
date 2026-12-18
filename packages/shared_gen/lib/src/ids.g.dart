@@ -232,6 +232,7 @@ enum MinigameId {
   makruk('makruk'),
   tawla('tawla'),
   carrom('carrom'),
+  kriket('kriket'),
   ;
 
   const MinigameId(this.id);
@@ -310,4 +311,5 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.makruk: MinigameMeta(id: 'makruk', engine: 'board', targetLengthS: 420, cities: ['bangkok'], casinoLike: false),
   MinigameId.tawla: MinigameMeta(id: 'tawla', engine: 'board', targetLengthS: 480, cities: ['cairo'], casinoLike: false),
   MinigameId.carrom: MinigameMeta(id: 'carrom', engine: 'flick', targetLengthS: 360, cities: ['mumbai'], casinoLike: false),
+  MinigameId.kriket: MinigameMeta(id: 'kriket', engine: 'sport', targetLengthS: 240, cities: ['sydney'], casinoLike: false),
 };

@@ -1,0 +1,4503 @@
+{
+ "module": "kriket",
+ "specVersion": 1,
+ "$comment": "specs/minigames/kriket.md; bowls as {by: ai, level} decided by aiAction (bin, side, flight from the ai stream), shots written out; recorded by web (metro vectors record --client web --module kriket).",
+ "cases": [
+  {
+   "name": "level 1: a sharp batter, fours and twos to three stars",
+   "config": {
+    "level": 1,
+    "maxBalls": 18,
+    "maxWickets": 3,
+    "binPct": [
+     50,
+     55,
+     60,
+     65,
+     70
+    ],
+    "flightMin": [
+     950,
+     850,
+     750,
+     650,
+     560
+    ],
+    "flightVar": [
+     200,
+     250,
+     300,
+     350,
+     400
+    ],
+    "perfectMs": 40,
+    "goodMs": 80,
+    "okMs": 130,
+    "edgeMs": 200,
+    "catchPct": [
+     10,
+     15,
+     20,
+     25,
+     30
+    ],
+    "tipRun": true,
+    "runoutPct": [
+     15,
+     20,
+     25,
+     30,
+     35
+    ],
+    "firstBallSafe": true,
+    "starRuns": [
+     30,
+     18,
+     8
+    ]
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 0,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 2,
+       "flightMs": 1009
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": 16
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 4,
+      "fours": 1,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1009
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 4,
+      "fours": 1,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1104
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": -4
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 2,
+      "wickets": 0,
+      "runs": 8,
+      "fours": 2,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1104
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 2,
+      "wickets": 0,
+      "runs": 8,
+      "fours": 2,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1133
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 11
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 3,
+      "wickets": 0,
+      "runs": 12,
+      "fours": 3,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1133
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 3,
+      "wickets": 0,
+      "runs": 12,
+      "fours": 3,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 1086
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": -16
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 4,
+      "wickets": 0,
+      "runs": 16,
+      "fours": 4,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 1086
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 4,
+      "wickets": 0,
+      "runs": 16,
+      "fours": 4,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 962
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 33
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 5,
+      "wickets": 0,
+      "runs": 20,
+      "fours": 5,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 962
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 5,
+      "wickets": 0,
+      "runs": 20,
+      "fours": 5,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 985
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -1
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 6,
+      "wickets": 0,
+      "runs": 24,
+      "fours": 6,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 985
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 6,
+      "wickets": 0,
+      "runs": 24,
+      "fours": 6,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 962
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 11
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 7,
+      "wickets": 0,
+      "runs": 28,
+      "fours": 7,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 962
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 7,
+      "wickets": 0,
+      "runs": 28,
+      "fours": 7,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 987
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": 22
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 8,
+      "wickets": 0,
+      "runs": 32,
+      "fours": 8,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 987
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 8,
+      "wickets": 0,
+      "runs": 32,
+      "fours": 8,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1123
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": 39
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 9,
+      "wickets": 0,
+      "runs": 36,
+      "fours": 9,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1123
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 9,
+      "wickets": 0,
+      "runs": 36,
+      "fours": 9,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 960
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -5
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 10,
+      "wickets": 0,
+      "runs": 40,
+      "fours": 10,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 960
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 10,
+      "wickets": 0,
+      "runs": 40,
+      "fours": 10,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 1079
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 10
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 11,
+      "wickets": 0,
+      "runs": 44,
+      "fours": 11,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 1079
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 11,
+      "wickets": 0,
+      "runs": 44,
+      "fours": 11,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1066
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 27
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 12,
+      "wickets": 0,
+      "runs": 48,
+      "fours": 12,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1066
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 12,
+      "wickets": 0,
+      "runs": 48,
+      "fours": 12,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1130
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 28
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 13,
+      "wickets": 0,
+      "runs": 52,
+      "fours": 13,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1130
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 13,
+      "wickets": 0,
+      "runs": 52,
+      "fours": 13,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 991
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": -8
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 14,
+      "wickets": 0,
+      "runs": 56,
+      "fours": 14,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 991
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 14,
+      "wickets": 0,
+      "runs": 56,
+      "fours": 14,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1008
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": 27
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 15,
+      "wickets": 0,
+      "runs": 60,
+      "fours": 15,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1008
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 15,
+      "wickets": 0,
+      "runs": 60,
+      "fours": 15,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1008
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": -19
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 16,
+      "wickets": 0,
+      "runs": 64,
+      "fours": 16,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1008
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 16,
+      "wickets": 0,
+      "runs": 64,
+      "fours": 16,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 975
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 0
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 17,
+      "wickets": 0,
+      "runs": 68,
+      "fours": 17,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 975
+      },
+      "last": "four",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 17,
+      "wickets": 0,
+      "runs": 68,
+      "fours": 17,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 1036
+      },
+      "last": "",
+      "rng": 1
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": -12
+     },
+     "state": {
+      "phase": "over",
+      "balls": 18,
+      "wickets": 0,
+      "runs": 72,
+      "fours": 18,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 1036
+      },
+      "last": "four",
+      "rng": 1
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 3,
+    "score": 72,
+    "fours": 18,
+    "wickets": 0
+   }
+  },
+  {
+   "name": "level 5: leaving every ball, bowled three times",
+   "config": {
+    "level": 5,
+    "maxBalls": 18,
+    "maxWickets": 3,
+    "binPct": [
+     50,
+     55,
+     60,
+     65,
+     70
+    ],
+    "flightMin": [
+     950,
+     850,
+     750,
+     650,
+     560
+    ],
+    "flightVar": [
+     200,
+     250,
+     300,
+     350,
+     400
+    ],
+    "perfectMs": 40,
+    "goodMs": 80,
+    "okMs": 130,
+    "edgeMs": 200,
+    "catchPct": [
+     10,
+     15,
+     20,
+     25,
+     30
+    ],
+    "tipRun": true,
+    "runoutPct": [
+     15,
+     20,
+     25,
+     30,
+     35
+    ],
+    "firstBallSafe": true,
+    "starRuns": [
+     30,
+     18,
+     8
+    ]
+   },
+   "seed": 7,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 0,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 2,
+       "flightMs": 657
+      },
+      "last": "",
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "leave"
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 657
+      },
+      "last": "leave",
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 875
+      },
+      "last": "",
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "leave"
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 2,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 875
+      },
+      "last": "leave",
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 2,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 628
+      },
+      "last": "",
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "leave"
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 3,
+      "wickets": 1,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 628
+      },
+      "last": "bowled",
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 3,
+      "wickets": 1,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 0,
+       "flightMs": 692
+      },
+      "last": "",
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "leave"
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 4,
+      "wickets": 1,
+      "runs": 0,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 692
+      },
+      "last": "leave",
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 4,
+      "wickets": 1,
+      "runs": 0,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 678
+      },
+      "last": "",
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "leave"
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 5,
+      "wickets": 2,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 678
+      },
+      "last": "bowled",
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 5,
+      "wickets": 2,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 2,
+       "flightMs": 789
+      },
+      "last": "",
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "leave"
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 6,
+      "wickets": 2,
+      "runs": 0,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 789
+      },
+      "last": "leave",
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 6,
+      "wickets": 2,
+      "runs": 0,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 811
+      },
+      "last": "",
+      "rng": 7
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "leave"
+     },
+     "state": {
+      "phase": "over",
+      "balls": 7,
+      "wickets": 3,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 811
+      },
+      "last": "bowled",
+      "rng": 7
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 0,
+    "fours": 0,
+    "wickets": 3
+   }
+  },
+  {
+   "name": "level 3: a random batter, misses, edges, catches and reprieves",
+   "config": {
+    "level": 3,
+    "maxBalls": 18,
+    "maxWickets": 3,
+    "binPct": [
+     50,
+     55,
+     60,
+     65,
+     70
+    ],
+    "flightMin": [
+     950,
+     850,
+     750,
+     650,
+     560
+    ],
+    "flightVar": [
+     200,
+     250,
+     300,
+     350,
+     400
+    ],
+    "perfectMs": 40,
+    "goodMs": 80,
+    "okMs": 130,
+    "edgeMs": 200,
+    "catchPct": [
+     10,
+     15,
+     20,
+     25,
+     30
+    ],
+    "tipRun": true,
+    "runoutPct": [
+     15,
+     20,
+     25,
+     30,
+     35
+    ],
+    "firstBallSafe": true,
+    "starRuns": [
+     30,
+     18,
+     8
+    ]
+   },
+   "seed": 41,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 0,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 1019
+      },
+      "last": "",
+      "rng": 41
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "leave"
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1019
+      },
+      "last": "reprieve",
+      "rng": 41
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 763
+      },
+      "last": "",
+      "rng": 41
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "leave"
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 2,
+      "wickets": 1,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 763
+      },
+      "last": "bowled",
+      "rng": 41
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 2,
+      "wickets": 1,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 778
+      },
+      "last": "",
+      "rng": 41
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": -52
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 3,
+      "wickets": 1,
+      "runs": 1,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 778
+      },
+      "last": "one",
+      "rng": 10560843
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 3,
+      "wickets": 1,
+      "runs": 1,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 868
+      },
+      "last": "",
+      "rng": 10560843
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": -100
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 4,
+      "wickets": 1,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 868
+      },
+      "last": "tip",
+      "rng": 2768420527
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 4,
+      "wickets": 1,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 871
+      },
+      "last": "",
+      "rng": 2768420527
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -182
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 5,
+      "wickets": 1,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 871
+      },
+      "last": "miss",
+      "rng": 2768420527
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 5,
+      "wickets": 1,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1000
+      },
+      "last": "",
+      "rng": 2768420527
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": -12
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 6,
+      "wickets": 1,
+      "runs": 4,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1000
+      },
+      "last": "two",
+      "rng": 2768420527
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 6,
+      "wickets": 1,
+      "runs": 4,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 984
+      },
+      "last": "",
+      "rng": 2768420527
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": -77
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 7,
+      "wickets": 1,
+      "runs": 5,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 984
+      },
+      "last": "one",
+      "rng": 2821971780
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 7,
+      "wickets": 1,
+      "runs": 5,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 792
+      },
+      "last": "",
+      "rng": 2821971780
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 41
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 8,
+      "wickets": 1,
+      "runs": 6,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 792
+      },
+      "last": "one",
+      "rng": 2831016841
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 8,
+      "wickets": 1,
+      "runs": 6,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 967
+      },
+      "last": "",
+      "rng": 2831016841
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "leave"
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 9,
+      "wickets": 1,
+      "runs": 6,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 967
+      },
+      "last": "leave",
+      "rng": 2831016841
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 9,
+      "wickets": 1,
+      "runs": 6,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 899
+      },
+      "last": "",
+      "rng": 2831016841
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 84
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 10,
+      "wickets": 1,
+      "runs": 7,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 899
+      },
+      "last": "tip",
+      "rng": 2371220495
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 10,
+      "wickets": 1,
+      "runs": 7,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 846
+      },
+      "last": "",
+      "rng": 2371220495
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 22
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 11,
+      "wickets": 2,
+      "runs": 7,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 2,
+       "flightMs": 846
+      },
+      "last": "caught",
+      "rng": 1230352709
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 11,
+      "wickets": 2,
+      "runs": 7,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 920
+      },
+      "last": "",
+      "rng": 1230352709
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 107
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 12,
+      "wickets": 2,
+      "runs": 7,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 920
+      },
+      "last": "reprieve",
+      "rng": 282112411
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 12,
+      "wickets": 2,
+      "runs": 7,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 992
+      },
+      "last": "",
+      "rng": 282112411
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 53
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 13,
+      "wickets": 2,
+      "runs": 8,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 992
+      },
+      "last": "tip",
+      "rng": 3667496874
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 13,
+      "wickets": 2,
+      "runs": 8,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 982
+      },
+      "last": "",
+      "rng": 3667496874
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "leave"
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 14,
+      "wickets": 2,
+      "runs": 8,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 982
+      },
+      "last": "leave",
+      "rng": 3667496874
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 14,
+      "wickets": 2,
+      "runs": 8,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1011
+      },
+      "last": "",
+      "rng": 3667496874
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": -92
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 15,
+      "wickets": 2,
+      "runs": 9,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1011
+      },
+      "last": "tip",
+      "rng": 2264660380
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 15,
+      "wickets": 2,
+      "runs": 9,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 966
+      },
+      "last": "",
+      "rng": 2264660380
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": -195
+     },
+     "state": {
+      "phase": "over",
+      "balls": 16,
+      "wickets": 3,
+      "runs": 9,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 966
+      },
+      "last": "bowled",
+      "rng": 2264660380
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 1,
+    "score": 9,
+    "fours": 0,
+    "wickets": 3
+   }
+  },
+  {
+   "name": "level 4: edges with tip and run, run outs",
+   "config": {
+    "level": 4,
+    "maxBalls": 18,
+    "maxWickets": 3,
+    "binPct": [
+     50,
+     55,
+     60,
+     65,
+     70
+    ],
+    "flightMin": [
+     950,
+     850,
+     750,
+     650,
+     560
+    ],
+    "flightVar": [
+     200,
+     250,
+     300,
+     350,
+     400
+    ],
+    "perfectMs": 40,
+    "goodMs": 80,
+    "okMs": 130,
+    "edgeMs": 200,
+    "catchPct": [
+     10,
+     15,
+     20,
+     25,
+     30
+    ],
+    "tipRun": true,
+    "runoutPct": [
+     15,
+     20,
+     25,
+     30,
+     35
+    ],
+    "firstBallSafe": true,
+    "starRuns": [
+     30,
+     18,
+     8
+    ]
+   },
+   "seed": 11,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 0,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 978
+      },
+      "last": "",
+      "rng": 11
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -192
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 1,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 978
+      },
+      "last": "tip",
+      "rng": 2974059
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 1,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 839
+      },
+      "last": "",
+      "rng": 2974059
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": -152
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 2,
+      "wickets": 0,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 839
+      },
+      "last": "tip",
+      "rng": 738900491
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 2,
+      "wickets": 0,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 832
+      },
+      "last": "",
+      "rng": 738900491
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -150
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 3,
+      "wickets": 0,
+      "runs": 3,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 832
+      },
+      "last": "tip",
+      "rng": 305599086
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 3,
+      "wickets": 0,
+      "runs": 3,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 657
+      },
+      "last": "",
+      "rng": 305599086
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -163
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 4,
+      "wickets": 0,
+      "runs": 4,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 657
+      },
+      "last": "tip",
+      "rng": 4281327667
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 4,
+      "wickets": 0,
+      "runs": 4,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 748
+      },
+      "last": "",
+      "rng": 4281327667
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": -193
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 5,
+      "wickets": 0,
+      "runs": 5,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 748
+      },
+      "last": "tip",
+      "rng": 1712960839
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 5,
+      "wickets": 0,
+      "runs": 5,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 863
+      },
+      "last": "",
+      "rng": 1712960839
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 156
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 6,
+      "wickets": 0,
+      "runs": 6,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 863
+      },
+      "last": "tip",
+      "rng": 1184816895
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 6,
+      "wickets": 0,
+      "runs": 6,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 839
+      },
+      "last": "",
+      "rng": 1184816895
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -174
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 7,
+      "wickets": 1,
+      "runs": 6,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 839
+      },
+      "last": "runout",
+      "rng": 896498623
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 7,
+      "wickets": 1,
+      "runs": 6,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 775
+      },
+      "last": "",
+      "rng": 896498623
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 148
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 8,
+      "wickets": 1,
+      "runs": 7,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 775
+      },
+      "last": "tip",
+      "rng": 2567315667
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 8,
+      "wickets": 1,
+      "runs": 7,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 997
+      },
+      "last": "",
+      "rng": 2567315667
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 173
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 9,
+      "wickets": 1,
+      "runs": 8,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 997
+      },
+      "last": "tip",
+      "rng": 4270958077
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 9,
+      "wickets": 1,
+      "runs": 8,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 988
+      },
+      "last": "",
+      "rng": 4270958077
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": 131
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 10,
+      "wickets": 1,
+      "runs": 9,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 988
+      },
+      "last": "tip",
+      "rng": 2413985194
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 10,
+      "wickets": 1,
+      "runs": 9,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 916
+      },
+      "last": "",
+      "rng": 2413985194
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 131
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 11,
+      "wickets": 1,
+      "runs": 10,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 916
+      },
+      "last": "tip",
+      "rng": 3401379233
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 11,
+      "wickets": 1,
+      "runs": 10,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 866
+      },
+      "last": "",
+      "rng": 3401379233
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": -189
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 12,
+      "wickets": 1,
+      "runs": 11,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 866
+      },
+      "last": "tip",
+      "rng": 3054772869
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 12,
+      "wickets": 1,
+      "runs": 11,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 665
+      },
+      "last": "",
+      "rng": 3054772869
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 158
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 13,
+      "wickets": 1,
+      "runs": 12,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 665
+      },
+      "last": "tip",
+      "rng": 2060971847
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 13,
+      "wickets": 1,
+      "runs": 12,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 822
+      },
+      "last": "",
+      "rng": 2060971847
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -152
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 14,
+      "wickets": 1,
+      "runs": 13,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 822
+      },
+      "last": "tip",
+      "rng": 1624692696
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 14,
+      "wickets": 1,
+      "runs": 13,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 757
+      },
+      "last": "",
+      "rng": 1624692696
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -189
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 15,
+      "wickets": 2,
+      "runs": 13,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 757
+      },
+      "last": "runout",
+      "rng": 4288467726
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 15,
+      "wickets": 2,
+      "runs": 13,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 776
+      },
+      "last": "",
+      "rng": 4288467726
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -168
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 16,
+      "wickets": 2,
+      "runs": 14,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 776
+      },
+      "last": "tip",
+      "rng": 3663273968
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 16,
+      "wickets": 2,
+      "runs": 14,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 982
+      },
+      "last": "",
+      "rng": 3663273968
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": -163
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 17,
+      "wickets": 2,
+      "runs": 15,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 982
+      },
+      "last": "tip",
+      "rng": 3444246339
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 4
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 17,
+      "wickets": 2,
+      "runs": 15,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 753
+      },
+      "last": "",
+      "rng": 3444246339
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 137
+     },
+     "state": {
+      "phase": "over",
+      "balls": 18,
+      "wickets": 2,
+      "runs": 16,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 753
+      },
+      "last": "tip",
+      "rng": 432341970
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 1,
+    "score": 16,
+    "fours": 0,
+    "wickets": 2
+   }
+  },
+  {
+   "name": "level 5: weak hits, one hand one bounce catches",
+   "config": {
+    "level": 5,
+    "maxBalls": 18,
+    "maxWickets": 3,
+    "binPct": [
+     50,
+     55,
+     60,
+     65,
+     70
+    ],
+    "flightMin": [
+     950,
+     850,
+     750,
+     650,
+     560
+    ],
+    "flightVar": [
+     200,
+     250,
+     300,
+     350,
+     400
+    ],
+    "perfectMs": 40,
+    "goodMs": 80,
+    "okMs": 130,
+    "edgeMs": 200,
+    "catchPct": [
+     10,
+     15,
+     20,
+     25,
+     30
+    ],
+    "tipRun": true,
+    "runoutPct": [
+     15,
+     20,
+     25,
+     30,
+     35
+    ],
+    "firstBallSafe": true,
+    "starRuns": [
+     30,
+     18,
+     8
+    ]
+   },
+   "seed": 5,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 0,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 598
+      },
+      "last": "",
+      "rng": 5
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 97
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 1,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 598
+      },
+      "last": "one",
+      "rng": 1351845
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 1,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 756
+      },
+      "last": "",
+      "rng": 1351845
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": 98
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 2,
+      "wickets": 1,
+      "runs": 1,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 2,
+       "flightMs": 756
+      },
+      "last": "caught",
+      "rng": 336141829
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 2,
+      "wickets": 1,
+      "runs": 1,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 2,
+       "flightMs": 686
+      },
+      "last": "",
+      "rng": 336141829
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": 90
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 3,
+      "wickets": 1,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 686
+      },
+      "last": "one",
+      "rng": 3472693697
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 3,
+      "wickets": 1,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 842
+      },
+      "last": "",
+      "rng": 3472693697
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -100
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 4,
+      "wickets": 1,
+      "runs": 3,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 842
+      },
+      "last": "one",
+      "rng": 3580160835
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 4,
+      "wickets": 1,
+      "runs": 3,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 763
+      },
+      "last": "",
+      "rng": 3580160835
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -120
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 5,
+      "wickets": 1,
+      "runs": 4,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 763
+      },
+      "last": "one",
+      "rng": 1234782181
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 5,
+      "wickets": 1,
+      "runs": 4,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 672
+      },
+      "last": "",
+      "rng": 1234782181
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -111
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 6,
+      "wickets": 1,
+      "runs": 5,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 672
+      },
+      "last": "one",
+      "rng": 1306475959
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 6,
+      "wickets": 1,
+      "runs": 5,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 771
+      },
+      "last": "",
+      "rng": 1306475959
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 127
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 7,
+      "wickets": 2,
+      "runs": 5,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 771
+      },
+      "last": "caught",
+      "rng": 3881343203
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 7,
+      "wickets": 2,
+      "runs": 5,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 668
+      },
+      "last": "",
+      "rng": 3881343203
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -99
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 8,
+      "wickets": 2,
+      "runs": 6,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 668
+      },
+      "last": "one",
+      "rng": 2094324449
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 8,
+      "wickets": 2,
+      "runs": 6,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 873
+      },
+      "last": "",
+      "rng": 2094324449
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -129
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 9,
+      "wickets": 2,
+      "runs": 7,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 873
+      },
+      "last": "one",
+      "rng": 379170181
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 9,
+      "wickets": 2,
+      "runs": 7,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 958
+      },
+      "last": "",
+      "rng": 379170181
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": -121
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 10,
+      "wickets": 2,
+      "runs": 8,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 958
+      },
+      "last": "one",
+      "rng": 1175100977
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 5
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 10,
+      "wickets": 2,
+      "runs": 8,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 646
+      },
+      "last": "",
+      "rng": 1175100977
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": -83
+     },
+     "state": {
+      "phase": "over",
+      "balls": 11,
+      "wickets": 3,
+      "runs": 8,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 0,
+       "flightMs": 646
+      },
+      "last": "caught",
+      "rng": 2891591223
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 1,
+    "score": 8,
+    "fours": 0,
+    "wickets": 3
+   }
+  },
+  {
+   "name": "level 2: no tip and run, no first-ball reprieve, a third off",
+   "config": {
+    "level": 2,
+    "maxBalls": 18,
+    "maxWickets": 3,
+    "binPct": [
+     50,
+     55,
+     60,
+     65,
+     70
+    ],
+    "flightMin": [
+     950,
+     850,
+     750,
+     650,
+     560
+    ],
+    "flightVar": [
+     200,
+     250,
+     300,
+     350,
+     400
+    ],
+    "perfectMs": 40,
+    "goodMs": 80,
+    "okMs": 130,
+    "edgeMs": 200,
+    "catchPct": [
+     10,
+     15,
+     20,
+     25,
+     30
+    ],
+    "tipRun": false,
+    "runoutPct": [
+     15,
+     20,
+     25,
+     30,
+     35
+    ],
+    "firstBallSafe": false,
+    "starRuns": [
+     30,
+     18,
+     8
+    ]
+   },
+   "seed": 9,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 0,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 1067
+      },
+      "last": "",
+      "rng": 9
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": -24
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1067
+      },
+      "last": "two",
+      "rng": 9
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1078
+      },
+      "last": "",
+      "rng": 9
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 14
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 2,
+      "wickets": 0,
+      "runs": 3,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1078
+      },
+      "last": "one",
+      "rng": 2433321
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 2,
+      "wickets": 0,
+      "runs": 3,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1026
+      },
+      "last": "",
+      "rng": 2433321
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": 41
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 3,
+      "wickets": 0,
+      "runs": 4,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1026
+      },
+      "last": "one",
+      "rng": 604648969
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 3,
+      "wickets": 0,
+      "runs": 4,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 856
+      },
+      "last": "",
+      "rng": 604648969
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 34
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 4,
+      "wickets": 0,
+      "runs": 6,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 856
+      },
+      "last": "two",
+      "rng": 604648969
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 4,
+      "wickets": 0,
+      "runs": 6,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 1049
+      },
+      "last": "",
+      "rng": 604648969
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 79
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 5,
+      "wickets": 0,
+      "runs": 7,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 1049
+      },
+      "last": "one",
+      "rng": 1001376492
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 5,
+      "wickets": 0,
+      "runs": 7,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 976
+      },
+      "last": "",
+      "rng": 1001376492
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": -62
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 6,
+      "wickets": 0,
+      "runs": 7,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 976
+      },
+      "last": "edge",
+      "rng": 1001376492
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 6,
+      "wickets": 0,
+      "runs": 7,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 854
+      },
+      "last": "",
+      "rng": 1001376492
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 56
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 7,
+      "wickets": 0,
+      "runs": 8,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 854
+      },
+      "last": "one",
+      "rng": 2629261621
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 7,
+      "wickets": 0,
+      "runs": 8,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 1089
+      },
+      "last": "",
+      "rng": 2629261621
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": 35
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 8,
+      "wickets": 0,
+      "runs": 9,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 1089
+      },
+      "last": "one",
+      "rng": 2242485597
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 8,
+      "wickets": 0,
+      "runs": 9,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 964
+      },
+      "last": "",
+      "rng": 2242485597
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 3
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 9,
+      "wickets": 0,
+      "runs": 11,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 964
+      },
+      "last": "two",
+      "rng": 2242485597
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 9,
+      "wickets": 0,
+      "runs": 11,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 917
+      },
+      "last": "",
+      "rng": 2242485597
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": 15
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 10,
+      "wickets": 0,
+      "runs": 13,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 917
+      },
+      "last": "two",
+      "rng": 2242485597
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 10,
+      "wickets": 0,
+      "runs": 13,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 857
+      },
+      "last": "",
+      "rng": 2242485597
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": -70
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 11,
+      "wickets": 1,
+      "runs": 13,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 857
+      },
+      "last": "caught",
+      "rng": 1984867804
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 11,
+      "wickets": 1,
+      "runs": 13,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 0,
+       "flightMs": 1085
+      },
+      "last": "",
+      "rng": 1984867804
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 2
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 12,
+      "wickets": 1,
+      "runs": 15,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 1085
+      },
+      "last": "two",
+      "rng": 1984867804
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 12,
+      "wickets": 1,
+      "runs": 15,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1020
+      },
+      "last": "",
+      "rng": 1984867804
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": -39
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 13,
+      "wickets": 1,
+      "runs": 16,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1020
+      },
+      "last": "one",
+      "rng": 3713726694
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 13,
+      "wickets": 1,
+      "runs": 16,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1089
+      },
+      "last": "",
+      "rng": 3713726694
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": -34
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 14,
+      "wickets": 1,
+      "runs": 18,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1089
+      },
+      "last": "two",
+      "rng": 3713726694
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 14,
+      "wickets": 1,
+      "runs": 18,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1092
+      },
+      "last": "",
+      "rng": 3713726694
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": -7
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 15,
+      "wickets": 2,
+      "runs": 18,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 2,
+       "flightMs": 1092
+      },
+      "last": "caught",
+      "rng": 3397992805
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 15,
+      "wickets": 2,
+      "runs": 18,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 1088
+      },
+      "last": "",
+      "rng": 3397992805
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 2
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 16,
+      "wickets": 2,
+      "runs": 20,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1088
+      },
+      "last": "two",
+      "rng": 3397992805
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 16,
+      "wickets": 2,
+      "runs": 20,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 997
+      },
+      "last": "",
+      "rng": 3397992805
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 34
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 17,
+      "wickets": 2,
+      "runs": 22,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 997
+      },
+      "last": "two",
+      "rng": 3397992805
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 2
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 17,
+      "wickets": 2,
+      "runs": 22,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 940
+      },
+      "last": "",
+      "rng": 3397992805
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 73
+     },
+     "state": {
+      "phase": "over",
+      "balls": 18,
+      "wickets": 2,
+      "runs": 23,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 940
+      },
+      "last": "one",
+      "rng": 3054999255
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 2,
+    "score": 23,
+    "fours": 0,
+    "wickets": 2
+   }
+  },
+  {
+   "name": "level 3: timeout mid-innings",
+   "config": {
+    "level": 3,
+    "maxBalls": 18,
+    "maxWickets": 3,
+    "binPct": [
+     50,
+     55,
+     60,
+     65,
+     70
+    ],
+    "flightMin": [
+     950,
+     850,
+     750,
+     650,
+     560
+    ],
+    "flightVar": [
+     200,
+     250,
+     300,
+     350,
+     400
+    ],
+    "perfectMs": 40,
+    "goodMs": 80,
+    "okMs": 130,
+    "edgeMs": 200,
+    "catchPct": [
+     10,
+     15,
+     20,
+     25,
+     30
+    ],
+    "tipRun": true,
+    "runoutPct": [
+     15,
+     20,
+     25,
+     30,
+     35
+    ],
+    "firstBallSafe": true,
+    "starRuns": [
+     30,
+     18,
+     8
+    ]
+   },
+   "seed": 4,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 0,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 1,
+       "flightMs": 1017
+      },
+      "last": "",
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -79
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1017
+      },
+      "last": "two",
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 928
+      },
+      "last": "",
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 0,
+      "errMs": 18
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 2,
+      "wickets": 0,
+      "runs": 6,
+      "fours": 1,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 928
+      },
+      "last": "four",
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 2,
+      "wickets": 0,
+      "runs": 6,
+      "fours": 1,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 962
+      },
+      "last": "",
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": 26
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 3,
+      "wickets": 0,
+      "runs": 10,
+      "fours": 2,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 962
+      },
+      "last": "four",
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 3,
+      "wickets": 0,
+      "runs": 10,
+      "fours": 2,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1045
+      },
+      "last": "",
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 2,
+      "errMs": -1
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 4,
+      "wickets": 0,
+      "runs": 14,
+      "fours": 3,
+      "fresh": false,
+      "ball": {
+       "line": 2,
+       "flightMs": 1045
+      },
+      "last": "four",
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 3
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 4,
+      "wickets": 0,
+      "runs": 14,
+      "fours": 3,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 845
+      },
+      "last": "",
+      "rng": 4
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "phase": "over",
+      "balls": 4,
+      "wickets": 0,
+      "runs": 14,
+      "fours": 3,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 845
+      },
+      "last": "",
+      "rng": 4
+     }
+    }
+   ],
+   "result": {
+    "winner": "player",
+    "stars": 1,
+    "score": 14,
+    "fours": 3,
+    "wickets": 0
+   }
+  },
+  {
+   "name": "level 1: timeout while bowling",
+   "config": {
+    "level": 1,
+    "maxBalls": 18,
+    "maxWickets": 3,
+    "binPct": [
+     50,
+     55,
+     60,
+     65,
+     70
+    ],
+    "flightMin": [
+     950,
+     850,
+     750,
+     650,
+     560
+    ],
+    "flightVar": [
+     200,
+     250,
+     300,
+     350,
+     400
+    ],
+    "perfectMs": 40,
+    "goodMs": 80,
+    "okMs": 130,
+    "edgeMs": 200,
+    "catchPct": [
+     10,
+     15,
+     20,
+     25,
+     30
+    ],
+    "tipRun": true,
+    "runoutPct": [
+     15,
+     20,
+     25,
+     30,
+     35
+    ],
+    "firstBallSafe": true,
+    "starRuns": [
+     30,
+     18,
+     8
+    ]
+   },
+   "seed": 2,
+   "steps": [
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 0,
+      "wickets": 0,
+      "runs": 0,
+      "fours": 0,
+      "fresh": true,
+      "ball": {
+       "line": 0,
+       "flightMs": 1044
+      },
+      "last": "",
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -4
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 0,
+       "flightMs": 1044
+      },
+      "last": "two",
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "ai",
+      "level": 1
+     },
+     "state": {
+      "phase": "bat",
+      "balls": 1,
+      "wickets": 0,
+      "runs": 2,
+      "fours": 0,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1082
+      },
+      "last": "",
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "shot",
+      "dir": 1,
+      "errMs": -20
+     },
+     "state": {
+      "phase": "bowl",
+      "balls": 2,
+      "wickets": 0,
+      "runs": 6,
+      "fours": 1,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1082
+      },
+      "last": "four",
+      "rng": 2
+     }
+    },
+    {
+     "action": {
+      "by": "timeout"
+     },
+     "state": {
+      "phase": "over",
+      "balls": 2,
+      "wickets": 0,
+      "runs": 6,
+      "fours": 1,
+      "fresh": false,
+      "ball": {
+       "line": 1,
+       "flightMs": 1082
+      },
+      "last": "four",
+      "rng": 2
+     }
+    }
+   ],
+   "result": {
+    "winner": "ai",
+    "stars": 0,
+    "score": 6,
+    "fours": 1,
+    "wickets": 0
+   }
+  }
+ ]
+}

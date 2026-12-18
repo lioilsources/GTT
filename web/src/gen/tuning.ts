@@ -2234,6 +2234,8 @@ export class TuningMinigames {
   readonly tawla: TuningMinigamesTawla;
   /** M21 Mumbai local game (specs/minigames/carrom.md, plans/M21_BOMBAJ.md bod 6) */
   readonly carrom: TuningMinigamesCarrom;
+  /** M24 Sydney local game (plans/M24_SYDNEY.md bod 6, X8; specs/minigames/kriket.md) */
+  readonly kriket: TuningMinigamesKriket;
   /** M10 Rio local games (plans/M10_RIO.md bod 6) */
   readonly futevolei: TuningMinigamesFutevolei;
   readonly pipa: TuningMinigamesPipa;
@@ -2299,6 +2301,7 @@ export class TuningMinigames {
     this.makruk = new TuningMinigamesMakruk(r.sub('makruk'));
     this.tawla = new TuningMinigamesTawla(r.sub('tawla'));
     this.carrom = new TuningMinigamesCarrom(r.sub('carrom'));
+    this.kriket = new TuningMinigamesKriket(r.sub('kriket'));
     this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
     this.pipa = new TuningMinigamesPipa(r.sub('pipa'));
   }
@@ -2365,6 +2368,7 @@ export class TuningMinigames {
       makruk: this.makruk.toJson(),
       tawla: this.tawla.toJson(),
       carrom: this.carrom.toJson(),
+      kriket: this.kriket.toJson(),
       futevolei: this.futevolei.toJson(),
       pipa: this.pipa.toJson(),
     };
@@ -5519,6 +5523,70 @@ export class TuningMinigamesCarrom {
       steps_per_frame: this.stepsPerFrame,
       time_cap_s: this.timeCapS,
       ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
+/** M24 Sydney local game (plans/M24_SYDNEY.md bod 6, X8; specs/minigames/kriket.md) */
+export class TuningMinigamesKriket {
+  /** three overs */
+  maxBalls: number;
+  maxWickets: number;
+  /** balls bowled at the bin by difficulty 1-5 */
+  binPct: number[];
+  /** ms */
+  flightMin: number[];
+  flightVar: number[];
+  perfectMs: number;
+  goodMs: number;
+  okMs: number;
+  edgeMs: number;
+  /** one hand, one bounce */
+  catchPct: number[];
+  /** an edge must run */
+  tipRun: boolean;
+  runoutPct: number[];
+  /** no out on a new batter's first ball */
+  firstBallSafe: boolean;
+  starRuns: number[];
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.maxBalls = r.i('max_balls');
+    this.maxWickets = r.i('max_wickets');
+    this.binPct = r.il('bin_pct');
+    this.flightMin = r.il('flight_min');
+    this.flightVar = r.il('flight_var');
+    this.perfectMs = r.i('perfect_ms');
+    this.goodMs = r.i('good_ms');
+    this.okMs = r.i('ok_ms');
+    this.edgeMs = r.i('edge_ms');
+    this.catchPct = r.il('catch_pct');
+    this.tipRun = r.b('tip_run');
+    this.runoutPct = r.il('runout_pct');
+    this.firstBallSafe = r.b('first_ball_safe');
+    this.starRuns = r.il('star_runs');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      max_balls: this.maxBalls,
+      max_wickets: this.maxWickets,
+      bin_pct: this.binPct,
+      flight_min: this.flightMin,
+      flight_var: this.flightVar,
+      perfect_ms: this.perfectMs,
+      good_ms: this.goodMs,
+      ok_ms: this.okMs,
+      edge_ms: this.edgeMs,
+      catch_pct: this.catchPct,
+      tip_run: this.tipRun,
+      runout_pct: this.runoutPct,
+      first_ball_safe: this.firstBallSafe,
+      star_runs: this.starRuns,
+      time_cap_s: this.timeCapS,
     };
   }
 }

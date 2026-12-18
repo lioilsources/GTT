@@ -1138,6 +1138,23 @@ minigames:
     steps_per_frame: 4          # UI only
     time_cap_s: 600             # UI only
     ai_think_s: 0.8             # UI only
+  # M24 Sydney local game (plans/M24_SYDNEY.md bod 6, X8; specs/minigames/kriket.md)
+  kriket:
+    max_balls: 18                      # three overs
+    max_wickets: 3
+    bin_pct: [50, 55, 60, 65, 70]      # balls bowled at the bin by difficulty 1-5
+    flight_min: [950, 850, 750, 650, 560]   # ms
+    flight_var: [200, 250, 300, 350, 400]
+    perfect_ms: 40
+    good_ms: 80
+    ok_ms: 130
+    edge_ms: 200
+    catch_pct: [10, 15, 20, 25, 30]    # one hand, one bounce
+    tip_run: true                      # an edge must run
+    runout_pct: [15, 20, 25, 30, 35]
+    first_ball_safe: true              # no out on a new batter's first ball
+    star_runs: [30, 18, 8]
+    time_cap_s: 300                    # UI only
   # M10 Rio local games (plans/M10_RIO.md bod 6)
   futevolei:
     half_width: 450                    # cm, one half of the beach court

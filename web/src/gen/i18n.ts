@@ -1633,6 +1633,23 @@ export type MessageKey =
   | "tawlaRivalNoMove"
   | "tawlaMen"
   | "tawlaByPips"
+  | "mg_kriket"
+  | "kriketRules1"
+  | "kriketRules2"
+  | "kriketRules3"
+  | "kriketRuns"
+  | "kriketCount"
+  | "kriketLast_four"
+  | "kriketLast_two"
+  | "kriketLast_one"
+  | "kriketLast_tip"
+  | "kriketLast_edge"
+  | "kriketLast_miss"
+  | "kriketLast_leave"
+  | "kriketLast_caught"
+  | "kriketLast_runout"
+  | "kriketLast_bowled"
+  | "kriketLast_reprieve"
   | "lm_corcovado_summit_title"
   | "lm_corcovado_summit_text"
   | "lm_sugarloaf_title"
@@ -4148,6 +4165,23 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     tawlaRivalNoMove: "Soupeř nemá tah",
     tawlaMen: "Soupeři zůstalo na desce {men} kamenů.",
     tawlaByPips: "Došel čas: rozhoduje, komu zbývá míň polí.",
+    mg_kriket: "Kriket na dvorku",
+    kriketRules1: "Nadhazovač míří na popelnici. Klepni do levé, prostřední nebo pravé části dvorku, kudy míček letí, přesně když po jednom odskoku doletí.",
+    kriketRules2: "Přesná rána ve správné třetině letí do plotu za čtyři. Slabý odpal jde chytit jednou rukou po odskoku; když míček jen škrtneš, musíš běžet.",
+    kriketRules3: "Míčky mimo popelnici můžeš nechat projít. Na první míček se nevypadává. Hra končí, když dojdou míčky nebo vypadnutí nahoře.",
+    kriketRuns: "Doběhy {n}",
+    kriketCount: "Míček {ball}/{balls} · Venku {out}/{outs}",
+    kriketLast_four: "Čtyřka!",
+    kriketLast_two: "Dva doběhy",
+    kriketLast_one: "Jeden doběh",
+    kriketLast_tip: "Škrtnuto a běž!",
+    kriketLast_edge: "Škrtnuto",
+    kriketLast_miss: "Minuto",
+    kriketLast_leave: "Nechaný míček",
+    kriketLast_caught: "Chyceno! Jedna ruka, jeden odskok",
+    kriketLast_runout: "Vyběhnutý!",
+    kriketLast_bowled: "Popelnice! Venku",
+    kriketLast_reprieve: "Na první míček se nevypadává!",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "Žulový štít 710 metrů nad městem, na jehož vrcholu stojí socha s rozpřaženými pažemi. Z terasy na konci lesní silnice vidíš záliv, lagunu i všechny pláže najednou.",
     lm_sugarloaf_title: "Sugarloaf Mountain",
@@ -6661,6 +6695,23 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     tawlaRivalNoMove: "The opponent cannot move",
     tawlaMen: "The opponent still had {men} men on the board.",
     tawlaByPips: "Out of time: fewer pips to go decide.",
+    mg_kriket: "Backyard cricket",
+    kriketRules1: "The bowler aims at the wheelie bin. Tap the left, middle or right of the yard, where the ball comes in, right as it arrives after its one bounce.",
+    kriketRules2: "Perfect timing in the right third goes into the fence for four. A weak hit can be caught one hand, one bounce; just tip it and you must run.",
+    kriketRules3: "Balls wide of the bin can be left alone. You can't go out first ball. The innings ends when the balls or the outs at the top run out.",
+    kriketRuns: "Runs {n}",
+    kriketCount: "Ball {ball}/{balls} · Out {out}/{outs}",
+    kriketLast_four: "Four!",
+    kriketLast_two: "Two runs",
+    kriketLast_one: "One run",
+    kriketLast_tip: "Tip and run!",
+    kriketLast_edge: "Edged",
+    kriketLast_miss: "Missed",
+    kriketLast_leave: "Left alone",
+    kriketLast_caught: "Caught! One hand, one bounce",
+    kriketLast_runout: "Run out!",
+    kriketLast_bowled: "Bowled! Hit the bin",
+    kriketLast_reprieve: "Can't go out first ball!",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "A granite peak 710 metres above the city, crowned by a statue with open arms. From the terrace at the end of the forest road you see the bay, the lagoon and every beach at once.",
     lm_sugarloaf_title: "Sugarloaf Mountain",
