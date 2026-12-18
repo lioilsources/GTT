@@ -92,7 +92,7 @@ export const minigameCatalog: Record<MinigameId, MinigameMeta> = {
   xiangqi: { id: 'xiangqi', engine: 'board', targetLengthS: 420, cities: ['hongkong'], casinoLike: false },
   futevolei: { id: 'futevolei', engine: 'sport', targetLengthS: 360, cities: ['rio'], casinoLike: false },
   pipa: { id: 'pipa', engine: 'arcade', targetLengthS: 180, cities: ['rio'], casinoLike: false },
-  domino: { id: 'domino', engine: 'tiles', targetLengthS: 360, cities: ['havana'], casinoLike: false },
+  domino: { id: 'domino', engine: 'tiles', targetLengthS: 360, cities: ['havana', 'miami'], casinoLike: false },
   skat: { id: 'skat', engine: 'cards', targetLengthS: 420, cities: ['berlin'], casinoLike: false },
   truco: { id: 'truco', engine: 'cards', targetLengthS: 300, cities: ['buenosaires'], casinoLike: false },
   petanque: { id: 'petanque', engine: 'flick', targetLengthS: 300, cities: ['paris'], casinoLike: false },

@@ -1,5 +1,5 @@
 # Curated Miami spots (same rules as nyc/spots.yaml). City-only catalog games of other cities
-# are not used; kviz has no Miami bank yet. Miami's own games come with their PRs (X8, Ol1n decides).
+# are not used; kviz has no Miami bank yet. Miami's own game is Cuban dominoes, shared with Havana (X8).
 # Commercial places keep a fictional name (R10); the point is a real location of that kind.
 spots:
   - {id: bayfront_park_park, kind: park, name: Bayfront Park, lat: 25.77450, lon: -80.18580}
@@ -21,6 +21,8 @@ spots:
   - {id: overtown_bowling, kind: cafe, name: Overtown Lanes, lat: 25.78500, lon: -80.19800, minigame: bowling}
   - {id: watson_drift, kind: pier, name: Watson Island Lot, lat: 25.78350, lon: -80.17200, minigame: drift}
   - {id: ocean_drive_start, kind: plaza, name: Ocean Drive, lat: 25.77500, lon: -80.13150, minigame: sprint}
+  # Miami's own game (plans/M23_MIAMI.md bod 6, X8): the tables of Domino Park (Máximo Gómez Park)
+  - {id: maximo_gomez_domino, kind: plaza, name: Máximo Gómez Park Tables, lat: 25.76540, lon: -80.21910, minigame: domino}
   # Player garage (specs/cars.md)
   - {id: alton_garage, kind: garage, name: Alton Road Garage, lat: 25.77600, lon: -80.14000}
   # Ringing phone booths (specs/booths.md)
