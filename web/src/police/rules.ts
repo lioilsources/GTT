@@ -65,7 +65,7 @@ const zeroCool = (v: number): OffenceMap => ({ crash: v, hitrun: v, sidewalk: v,
 
 export class PoliceRules implements Rules<PoliceState, PoliceAction, PoliceResult, PoliceConfig> {
   readonly id = 'police';
-  readonly specVersion = 1;
+  readonly specVersion = 2;
   private cfg: PoliceConfig | null = null;
 
   get config(): PoliceConfig {
