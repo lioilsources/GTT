@@ -1493,5 +1493,5 @@
   spec: specs/minigames/yutnori.md@1
   vectors: vectors/yutnori.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
