@@ -63,6 +63,13 @@ cities:
         asset: city-mexicocity-9390fed129a9.tar.gz
         sha256: 46d3e51ee8b3a344bb4c5e7ae78a554ee8be9c9ed8777e15a8d70cf1ec77a371
         bytes: 2437750
+    miami:
+        version: c13d5d5dfacb
+        content: c13d5d5dfacbbab0dc84993dc60341f212e0d48b378351b49ffa2ea32ea3cabe
+        tag: city-miami-c13d5d5dfacb
+        asset: city-miami-c13d5d5dfacb.tar.gz
+        sha256: 0ea8d79d9c33fbade5ef6cfab1f7d41c15d4b1f18fcda89f35f3b68c6627b2af
+        bytes: 2260038
     moscow:
         version: bdcd2651215c
         content: bdcd2651215c90a9fe20124846e963cbac2c549fc25bee6101947dfb116765a5
@@ -71,12 +78,12 @@ cities:
         sha256: 227e34d071c89c74c10a3e82cb42959b8575318b4aa8e31a0829df9174e3d180
         bytes: 24126270
     mumbai:
-        version: fb82ff20b361
-        content: fb82ff20b3618e7b807695984d4a765028272fafb4c89a342d73d3aa042eba97
-        tag: city-mumbai-fb82ff20b361
-        asset: city-mumbai-fb82ff20b361.tar.gz
-        sha256: 7e549e239400478b7877b2ed67b7565f27a1d12253bffcb11b2804ae3246842d
-        bytes: 3007106
+        version: 095836be065e
+        content: 095836be065eb76ae2c8eb7c07bfbd689b7880818cdb1f854331904a5e3c2f45
+        tag: city-mumbai-095836be065e
+        asset: city-mumbai-095836be065e.tar.gz
+        sha256: c6d6652d8d3803b7d7a95cc8d15f0671eab965682b2134cb2582dd5c1cc9f6f0
+        bytes: 3043094
     paris:
         version: e15be3785196
         content: e15be3785196e3c54497c8c94020bdb595ed0a03ed9437bcf914fd90e80b675c
