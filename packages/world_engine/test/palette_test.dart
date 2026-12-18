@@ -285,6 +285,19 @@ void main() {
     expect(p.inks, isEmpty);
   });
 
+  test('seoul maps color.city.seoul: own skin, cast shadows, no inks', () {
+    final p = Palette.forCity('seoul');
+    expect(identical(p, Palette.day), isFalse);
+    expect(p.land, const Color(Tokens.colorCitySeoulLand));
+    expect(p.water, const Color(Tokens.colorCitySeoulWater));
+    expect(p.asphalt, const Color(Tokens.colorCitySeoulAsphalt));
+    expect(p.landmark, const Color(Tokens.colorCitySeoulLandmark));
+    expect(p.facades, [for (final c in Tokens.colorCitySeoulFacades) Color(c)]);
+    expect(p.roof, const Color(Tokens.colorCitySeoulRoof));
+    expect(p.castShadow, const Color(Tokens.colorCitySeoulCastShadow));
+    expect(p.inks, isEmpty);
+  });
+
   test('unknown city falls back to color.world.day', () {
     final p = Palette.forCity('atlantis');
     expect(identical(p, Palette.day), isTrue);
