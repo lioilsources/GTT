@@ -575,6 +575,35 @@ class Palette {
     castShadow: const Color(Tokens.colorCityBuenosairesCastShadow),
   );
 
+  static final _mexicocity = Palette._(
+    land: const Color(Tokens.colorCityMexicocityLand),
+    water: const Color(Tokens.colorCityMexicocityWater),
+    park: const Color(Tokens.colorCityMexicocityPark),
+    plaza: const Color(Tokens.colorCityMexicocityPlaza),
+    rail: const Color(Tokens.colorCityMexicocityRail),
+    pedestrian: const Color(Tokens.colorCityMexicocityPedestrian),
+    sidewalk: const Color(Tokens.colorCityMexicocitySidewalk),
+    asphalt: const Color(Tokens.colorCityMexicocityAsphalt),
+    alley: const Color(Tokens.colorCityMexicocityAlley),
+    marking: const Color(Tokens.colorCityMexicocityMarking),
+    centerLine: const Color(Tokens.colorCityMexicocityCenterLine),
+    bridgeDeck: const Color(Tokens.colorCityMexicocityBridgeDeck),
+    bridgeEdge: const Color(Tokens.colorCityMexicocityBridgeEdge),
+    tunnel: const Color(Tokens.colorCityMexicocityTunnel),
+    landmark: const Color(Tokens.colorCityMexicocityLandmark),
+    modelRoof: const Color(Tokens.colorModelDayRoof),
+    facades: [for (final c in Tokens.colorCityMexicocityFacades) Color(c)],
+    roofLight: Tokens.lightDayRoofLight,
+    sunX: Tokens.lightDaySunX,
+    sunY: Tokens.lightDaySunY,
+    ambient: Tokens.lightDayAmbient,
+    night: false,
+    shadow: const Color(Tokens.colorCityMexicocityShadow),
+    roof: const Color(Tokens.colorCityMexicocityRoof),
+    roofEdge: const Color(Tokens.colorCityMexicocityRoofEdge),
+    castShadow: const Color(Tokens.colorCityMexicocityCastShadow),
+  );
+
   /// Day palette of the city [cityId] (manifest id, specs/style.md): `color.city.<id>` with the
   /// shared `light.day`; a city without a skin gets [day]. Night stays [nightPalette] for all.
   static Palette forCity(String cityId) => switch (cityId) {
@@ -593,6 +622,7 @@ class Palette {
     'tehran' => _tehran,
     'jakarta' => _jakarta,
     'buenosaires' => _buenosaires,
+    'mexicocity' => _mexicocity,
     _ => day,
   };
 
