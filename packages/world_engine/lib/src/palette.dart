@@ -633,6 +633,35 @@ class Palette {
     castShadow: const Color(Tokens.colorCityBangkokCastShadow),
   );
 
+  static final _sydney = Palette._(
+    land: const Color(Tokens.colorCitySydneyLand),
+    water: const Color(Tokens.colorCitySydneyWater),
+    park: const Color(Tokens.colorCitySydneyPark),
+    plaza: const Color(Tokens.colorCitySydneyPlaza),
+    rail: const Color(Tokens.colorCitySydneyRail),
+    pedestrian: const Color(Tokens.colorCitySydneyPedestrian),
+    sidewalk: const Color(Tokens.colorCitySydneySidewalk),
+    asphalt: const Color(Tokens.colorCitySydneyAsphalt),
+    alley: const Color(Tokens.colorCitySydneyAlley),
+    marking: const Color(Tokens.colorCitySydneyMarking),
+    centerLine: const Color(Tokens.colorCitySydneyCenterLine),
+    bridgeDeck: const Color(Tokens.colorCitySydneyBridgeDeck),
+    bridgeEdge: const Color(Tokens.colorCitySydneyBridgeEdge),
+    tunnel: const Color(Tokens.colorCitySydneyTunnel),
+    landmark: const Color(Tokens.colorCitySydneyLandmark),
+    modelRoof: const Color(Tokens.colorModelDayRoof),
+    facades: [for (final c in Tokens.colorCitySydneyFacades) Color(c)],
+    roofLight: Tokens.lightDayRoofLight,
+    sunX: Tokens.lightDaySunX,
+    sunY: Tokens.lightDaySunY,
+    ambient: Tokens.lightDayAmbient,
+    night: false,
+    shadow: const Color(Tokens.colorCitySydneyShadow),
+    roof: const Color(Tokens.colorCitySydneyRoof),
+    roofEdge: const Color(Tokens.colorCitySydneyRoofEdge),
+    castShadow: const Color(Tokens.colorCitySydneyCastShadow),
+  );
+
   /// Day palette of the city [cityId] (manifest id, specs/style.md): `color.city.<id>` with the
   /// shared `light.day`; a city without a skin gets [day]. Night stays [nightPalette] for all.
   static Palette forCity(String cityId) => switch (cityId) {
@@ -653,6 +682,7 @@ class Palette {
     'buenosaires' => _buenosaires,
     'mexicocity' => _mexicocity,
     'bangkok' => _bangkok,
+    'sydney' => _sydney,
     _ => day,
   };
 
