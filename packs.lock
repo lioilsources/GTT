@@ -108,6 +108,12 @@ packs:
         asset: rome-c641b6c8af93.tar.gz
         sha256: c641b6c8af939c83e12d6e2d3b8bc1bf725f121b797b7c27a7606ac1324a5c7b
         overture_release: 2026-11-18.0
+    seoul:
+        version: 8ced206d2069
+        tag: pack-seoul-8ced206d2069
+        asset: seoul-8ced206d2069.tar.gz
+        sha256: 8ced206d2069954d55fe0c371a69a0bd4a9db79407aea4caebd5ba449251a3b1
+        overture_release: 2026-11-18.0
     sydney:
         version: d91734cc8cea
         tag: pack-sydney-d91734cc8cea
