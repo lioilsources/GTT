@@ -1,10 +1,10 @@
 # Written by `citypack publish`; read by `citypack pull` and `metro sync`. Do not edit by hand.
 packs:
     bangkok:
-        version: f114575830a3
-        tag: pack-bangkok-f114575830a3
-        asset: bangkok-f114575830a3.tar.gz
-        sha256: f114575830a3b3de453aaf8ae460750dcbb6705a9a0b826db932d9723bacdd23
+        version: 1f1ffb8370a4
+        tag: pack-bangkok-1f1ffb8370a4
+        asset: bangkok-1f1ffb8370a4.tar.gz
+        sha256: 1f1ffb8370a49f309725873e7253895a3ce5955b920f536484e0a0a178e6ef50
         overture_release: 2026-11-18.0
     berlin:
         version: 06d49c2f6da8
