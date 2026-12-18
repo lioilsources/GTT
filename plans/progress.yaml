@@ -642,7 +642,9 @@ items:
   - {id: M21-S6, milestone: M21, name: "skity a pas (Bombaj)", size: M, status: todo}
   - {id: M21-S7, milestone: M21, name: "rádio (Bombaj)", size: S, status: todo}
   - {id: M21-S8, milestone: M21, name: "Spolu: místnost (Bombaj), nasazení serveru", size: S, status: todo}
-  - {id: M21-A1, milestone: M21, name: "citypack validate mumbai projde", size: S, status: hotovo, started: 2026-12-17T23:37, done: 2026-12-17T23:55, evidence: "run/bin/citypack validate mumbai: validate ok (balíček d7bf3cc3e2ec)"}
+  - {id: M21-S9, milestone: M21, name: "výšky budov z GHSL v pipeline (X4)", size: M, status: hotovo, started: 2026-12-18T04:35, done: 2026-12-18T05:10,
+     evidence: "tools/citypack/internal/ghsl (go test), height_sources: [overture, ghsl]; Bombaj: 28 972 z 28 974 obrysů bez výšky v Overture má výšku z GHS-BUILT-H R2023A (medián 16,3 m), balíček pack-mumbai-88f80d9cdf80 (3,0 MB), validate projde"}
+  - {id: M21-A1, milestone: M21, name: "citypack validate mumbai projde", size: S, status: hotovo, started: 2026-12-17T23:37, done: 2026-12-18T05:10, evidence: "run/bin/citypack validate mumbai: validate ok (balíček 88f80d9cdf80, s výškami GHSL)"}
   - {id: M21-A2, milestone: M21, name: "60 fps (Bombaj) na obou telefonech", size: S, status: todo}
   - {id: M21-A3, milestone: M21, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
   - {id: M21-A4, milestone: M21, name: "matice parity pro rozsah M21 zelená", size: M, status: todo}

@@ -592,6 +592,9 @@ export class TuningBuildings {
   landmarkSearchM: number;
   /** clipped leftovers smaller than this are dropped before matching */
   degenerateM2: number;
+  /** GHSL heights (height_sources: [overture, ghsl]) are clamped to this range */
+  ghslMinM: number;
+  ghslMaxM: number;
 
   constructor(r: R) {
     this.simplifyM = r.d('simplify_m');
@@ -601,6 +604,8 @@ export class TuningBuildings {
     this.floorHeightM = r.d('floor_height_m');
     this.landmarkSearchM = r.d('landmark_search_m');
     this.degenerateM2 = r.d('degenerate_m2');
+    this.ghslMinM = r.d('ghsl_min_m');
+    this.ghslMaxM = r.d('ghsl_max_m');
   }
 
   toJson(): Record<string, unknown> {
@@ -612,6 +617,8 @@ export class TuningBuildings {
       floor_height_m: this.floorHeightM,
       landmark_search_m: this.landmarkSearchM,
       degenerate_m2: this.degenerateM2,
+      ghsl_min_m: this.ghslMinM,
+      ghsl_max_m: this.ghslMaxM,
     };
   }
 }

@@ -28,6 +28,8 @@ buildings:
   floor_height_m: 3.2
   landmark_search_m: 40.0
   degenerate_m2: 4.0              # clipped leftovers smaller than this are dropped before matching
+  ghsl_min_m: 3.0                 # GHSL heights (height_sources: [overture, ghsl]) are clamped to this range
+  ghsl_max_m: 120.0
 ground:
   simplify_m: 1.0
   min_area_m2: 4.0
