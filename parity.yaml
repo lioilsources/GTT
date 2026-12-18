@@ -1550,8 +1550,8 @@
   spec: specs/minigames/makruk.md@1
   vectors: vectors/makruk.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-222
   name: "Tawla (Cairo local, engine board, egyptská 31: všech 15 kamenů z jednoho klínu, bez vyhazování, klín drží jediný kámen, zákaz zdi šesti, skóre = soupeřovy kameny na desce, bez sázek)"
