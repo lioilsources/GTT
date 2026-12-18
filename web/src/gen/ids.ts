@@ -39,7 +39,7 @@ export const engineIdValues = ['cards', 'board', 'dice', 'tiles', 'flick', 'rhyt
 export type EngineId = (typeof engineIdValues)[number];
 
 /** Minigames in content/minigames/catalog.yaml. */
-export const minigameIdValues = ['sirky', 'oko', 'dama', 'desetitisic', 'sipky', 'strelnice', 'taxi', 'koulena', 'kulicky', 'cara', 'nohejbal', 'piskvorky', 'ctyri', 'mlyn', 'reversi', 'lode', 'posuvne', 'kviz', 'prsi', 'srdce', 'kostky', 'prase', 'kulecnik', 'bowling', 'minigolf', 'had', 'cihly', 'krtek', 'hokej', 'drift', 'sprint', 'stickball', 'doubledutch', 'sachy', 'gorodki', 'durak', 'balik', 'dondurma', 'okey', 'daruma', 'kendama', 'shogi', 'botao', 'dragonboat', 'mahjong', 'xiangqi', 'futevolei', 'pipa', 'domino', 'skat', 'truco', 'petanque', 'snooker', 'scopa', 'nard', 'congklak', 'loteria', 'yutnori', 'carrom'] as const;
+export const minigameIdValues = ['sirky', 'oko', 'dama', 'desetitisic', 'sipky', 'strelnice', 'taxi', 'koulena', 'kulicky', 'cara', 'nohejbal', 'piskvorky', 'ctyri', 'mlyn', 'reversi', 'lode', 'posuvne', 'kviz', 'prsi', 'srdce', 'kostky', 'prase', 'kulecnik', 'bowling', 'minigolf', 'had', 'cihly', 'krtek', 'hokej', 'drift', 'sprint', 'stickball', 'doubledutch', 'sachy', 'gorodki', 'durak', 'balik', 'dondurma', 'okey', 'daruma', 'kendama', 'shogi', 'botao', 'dragonboat', 'mahjong', 'xiangqi', 'futevolei', 'pipa', 'domino', 'skat', 'truco', 'petanque', 'snooker', 'scopa', 'nard', 'congklak', 'loteria', 'yutnori', 'makruk', 'carrom'] as const;
 export type MinigameId = (typeof minigameIdValues)[number];
 
 /** Contract metadata of every minigame in content/minigames/catalog.yaml. */
@@ -92,7 +92,7 @@ export const minigameCatalog: Record<MinigameId, MinigameMeta> = {
   xiangqi: { id: 'xiangqi', engine: 'board', targetLengthS: 420, cities: ['hongkong'], casinoLike: false },
   futevolei: { id: 'futevolei', engine: 'sport', targetLengthS: 360, cities: ['rio'], casinoLike: false },
   pipa: { id: 'pipa', engine: 'arcade', targetLengthS: 180, cities: ['rio'], casinoLike: false },
-  domino: { id: 'domino', engine: 'tiles', targetLengthS: 360, cities: ['havana'], casinoLike: false },
+  domino: { id: 'domino', engine: 'tiles', targetLengthS: 360, cities: ['havana', 'miami'], casinoLike: false },
   skat: { id: 'skat', engine: 'cards', targetLengthS: 420, cities: ['berlin'], casinoLike: false },
   truco: { id: 'truco', engine: 'cards', targetLengthS: 300, cities: ['buenosaires'], casinoLike: false },
   petanque: { id: 'petanque', engine: 'flick', targetLengthS: 300, cities: ['paris'], casinoLike: false },
@@ -102,5 +102,6 @@ export const minigameCatalog: Record<MinigameId, MinigameMeta> = {
   congklak: { id: 'congklak', engine: 'board', targetLengthS: 240, cities: ['jakarta'], casinoLike: false },
   loteria: { id: 'loteria', engine: 'cards', targetLengthS: 300, cities: ['mexicocity'], casinoLike: false },
   yutnori: { id: 'yutnori', engine: 'board', targetLengthS: 360, cities: ['seoul'], casinoLike: false },
+  makruk: { id: 'makruk', engine: 'board', targetLengthS: 420, cities: ['bangkok'], casinoLike: false },
   carrom: { id: 'carrom', engine: 'flick', targetLengthS: 360, cities: ['mumbai'], casinoLike: false },
 };

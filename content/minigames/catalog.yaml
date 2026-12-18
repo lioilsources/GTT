@@ -63,7 +63,7 @@ minigames:
   - {id: futevolei, engine: sport, target_min: 6, cities: [rio], casino_like: false}
   - {id: pipa, engine: arcade, target_min: 3, cities: [rio], casino_like: false}
   # M13 Havana, M16 Berlin, M20 Buenos Aires local games (plans/M13_HAVANA.md, M16_BERLIN.md, M20_BUENOS_AIRES.md bod 6)
-  - {id: domino, engine: tiles, target_min: 6, cities: [havana], casino_like: false}
+  - {id: domino, engine: tiles, target_min: 6, cities: [havana, miami], casino_like: false}
   - {id: skat, engine: cards, target_min: 7, cities: [berlin], casino_like: false}
   - {id: truco, engine: cards, target_min: 5, cities: [buenosaires], casino_like: false}
   # M14 Paris local game (plans/M14_PARIZ.md bod 6)
@@ -78,5 +78,7 @@ minigames:
   - {id: loteria, engine: cards, target_min: 5, cities: [mexicocity], casino_like: false}
   # M25 Seoul local game (plans/M25_SOUL.md bod 6, X8)
   - {id: yutnori, engine: board, target_min: 6, cities: [seoul], casino_like: false}
+  # M27 Bangkok local game (plans/M27_BANGKOK.md bod 6, X8)
+  - {id: makruk, engine: board, target_min: 7, cities: [bangkok], casino_like: false}
   # M21 Mumbai local game (plans/M21_BOMBAJ.md bod 6, X8)
   - {id: carrom, engine: flick, target_min: 6, cities: [mumbai], casino_like: false}

@@ -1613,6 +1613,14 @@ export type MessageKey =
   | "yutnoriDone"
   | "yutnoriLeft"
   | "yutnoriByRace"
+  | "mg_makruk"
+  | "makrukRules1"
+  | "makrukRules2"
+  | "makrukRules3"
+  | "makrukCheck"
+  | "makrukPromote"
+  | "makrukMaterial"
+  | "makrukCount"
   | "lm_corcovado_summit_title"
   | "lm_corcovado_summit_text"
   | "lm_sugarloaf_title"
@@ -4108,6 +4116,14 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     yutnoriDone: "V cíli",
     yutnoriLeft: "Zbývá cesty: {you} : {rival}",
     yutnoriByRace: "Došel čas: rozhoduje kratší zbývající cesta.",
+    mg_makruk: "Mak ruk",
+    makrukRules1: "Mak ruk na stolku u stánku v soi: hraješ světlými kameny zespodu a začínáš, klepnutím na kámen uvidíš, kam smí.",
+    makrukRules2: "Khun jde o jedno pole kamkoli, met o jedno šikmo, khon šikmo nebo rovně vpřed, ma skáče jako jezdec a rua jezdí jako věž. Bia jde vpřed, bere šikmo vpřed a na třetí řadě od soupeře se promění v met.",
+    makrukRules3: "Dej tmavému khunovi mat. Pat je remíza, stejně jako 64 půltahů bez braní a bez tahu bií; zbude-li soupeři samotný khun, máš na mat 32 půltahů.",
+    makrukCheck: "Šach!",
+    makrukPromote: "Bia se mění v met",
+    makrukMaterial: "Materiál {player} : {ai}",
+    makrukCount: "Samotný khun: půltah {n} z {max}",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "Žulový štít 710 metrů nad městem, na jehož vrcholu stojí socha s rozpřaženými pažemi. Z terasy na konci lesní silnice vidíš záliv, lagunu i všechny pláže najednou.",
     lm_sugarloaf_title: "Sugarloaf Mountain",
@@ -6601,6 +6617,14 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     yutnoriDone: "Finished",
     yutnoriLeft: "Way left: {you} : {rival}",
     yutnoriByRace: "Out of time: the shorter way left decides.",
+    mg_makruk: "Mak ruk",
+    makrukRules1: "Mak ruk at a street-side table: you play the light pieces from the bottom and move first; tap a piece to see where it can go.",
+    makrukRules2: "The khun steps one square any way, the met one square diagonally, the khon diagonally or straight ahead, the ma jumps like a knight and the rua slides like a rook. A bia steps forward, captures diagonally forward and becomes a met on the third row from the far side.",
+    makrukRules3: "Checkmate the dark khun. Stalemate is a draw, and so are 64 plies without a capture or a bia move; with a bare khun left, the other side has 32 plies to mate.",
+    makrukCheck: "Check!",
+    makrukPromote: "The bia becomes a met",
+    makrukMaterial: "Material {player} : {ai}",
+    makrukCount: "Bare khun: ply {n} of {max}",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "A granite peak 710 metres above the city, crowned by a statue with open arms. From the terrace at the end of the forest road you see the bay, the lagoon and every beach at once.",
     lm_sugarloaf_title: "Sugarloaf Mountain",

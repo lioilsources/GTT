@@ -955,7 +955,7 @@ Flamingo Park), MacArthur Causeway s Watson Island, Venetian Causeway a záliv m
 Downtown s Bayfront Parkem a Museum Parkem, Brickell a Brickell Key, Little Havana po Calle Ocho
 a Domino Park, Overtown, Edgewater, Wynwood a Design District (`plans/M23_MIAMI.md` X1, asi
 38 km² včetně zálivu): 14 291 uzlů, 16 994 hran (4 757 ponechaných), 15 850 hmot budov,
-656 chunků, 49 spotů, žádné tramvaje, 5 047 stromů (OSM 2 283, zbytek Poissonův výsev),
+656 chunků, 50 spotů (s dominem od M23 bodu 6), žádné tramvaje, 5 047 stromů (OSM 2 283, zbytek Poissonův výsev),
 5 tras vodních taxi z Overture jako kulisa (přístaviště nejsou, X9), balíček 3,9 MB (archiv 2,3 MB,
 chunky 2,9 MB, LOD 317 kB), daleko pod cílem 12 MB (X11). Fetch ~7 min, build bez fetch ~20 s.
 
