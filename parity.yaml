@@ -1544,7 +1544,7 @@
   flutter: todo
   web: todo
 
-- id: F-220
+- id: F-223
   name: "Kriket na dvorku (Sydney local, engine sport, popelnice jako branka, úder do tří třetin načasováním, jedna ruka jeden odskok, tip and run, první míček se nepočítá)"
   level: P0
   spec: specs/minigames/kriket.md@1
