@@ -2792,6 +2792,11 @@ body {
   touch-action: manipulation;
 }
 
+/* Mak ruk (specs/minigames/makruk.md) */
+.makruk-board {
+  touch-action: manipulation;
+}
+
 /* Lotería (specs/minigames/loteria.md): NPC bean boards, the caller's card, your 4 x 4 board. */
 .loteria {
   position: relative;

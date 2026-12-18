@@ -639,7 +639,8 @@ items:
      evidence: "PR #747 (bundle_cities, placený balíček, paleta Q, přepínače, 12 aut, texty 25 pohlednic, parita F-219 místo F-210), #749 (F: paleta), #750 (W: testy palety, pořadí, balíčku s jízdou vlevo a mostů); balíček po přestavbě z GHSL znovu publikovaný jako city-mumbai-095836be065e (#754); parita F-219 done v obou klientech; soak přepínání všech měst projde; produkt v obchodech chybí (samostatný krok); na Ol1novi: pohled na telefonu"}
   - {id: M21-S3, milestone: M21, name: "grafika Bombaje: style check Q, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M21-S4, milestone: M21, name: "místní vozidla (Bombaj)", size: M, status: todo}
-  - {id: M21-S5, milestone: M21, name: "místní minihra Bombaje: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M21-S5, milestone: M21, name: "místní minihra Bombaje: carrom (X8)", size: L, status: "čeká na Ol1na", started: 2026-12-18T04:30, done: 2026-12-18T10:30,
+     evidence: "F-218 hotovo v obou klientech (PR #736, #781, #782): specs/minigames/carrom.md, 7 vektorů vectors/carrom.json přehraných ve W i F, testy web/test/carrom.test.ts a packages/mg_carrom; simulace: AI L5 porazí L1 30/30, L5 nad L3 27/30, partie 24–64 úderů; spot khetwadi_carrom v pack-mumbai-2672c71f6f64; grafika kreslená kódem jako kulečník. Ol1n: zahrát na telefonu a posoudit obtížnost"}
   - {id: M21-S6, milestone: M21, name: "skity a pas (Bombaj)", size: M, status: todo}
   - {id: M21-S7, milestone: M21, name: "rádio (Bombaj)", size: S, status: todo}
   - {id: M21-S8, milestone: M21, name: "Spolu: místnost (Bombaj), nasazení serveru", size: S, status: todo}
@@ -652,7 +653,7 @@ items:
 
   # ---------- M22 – Mexico City (plans/M22_MEXICO_CITY.md)
   - {id: M22-S1, milestone: M22, name: "balíček Mexico City: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:37, done: 2026-12-17T23:58,
-     evidence: "PR shared/mexicocity-pack (obsah, texty pohlednic en/cs); balíček pack-mexicocity-4db1cab11aca (2,4 MB), citypack validate mexicocity projde, všechny spoty dosažitelné ze startu; převýšení terénu 1,0 (šum povrchového modelu pod Reformou); na Ol1novi: rozsah X1 (28 km²) a volby v plánu"}
+     evidence: "PR shared/mexicocity-pack (obsah, texty pohlednic en/cs); balíček pack-mexicocity-4db1cab11aca (2,4 MB), citypack validate mexicocity projde, všechny spoty dosažitelné ze startu; převýšení terénu 1,0 (šum povrchového modelu pod Reformou); výšky budov: Overture jen 3,7 %, od PR shared/mexicocity-ghsl height_sources [overture, ghsl], všech 36 043 obrysů bez výšky z GHSL (medián 13,9 m, max 57,2 m), balíček pack-mexicocity-6f794febed30 (2,5 MB), city-mexicocity-f81a20fb3f0f, validate projde; na Ol1novi: rozsah X1 (28 km²) a volby v plánu"}
   - {id: M22-S2, milestone: M22, name: "Mexico City v klientech: registrace, balíček, paleta stylu R (F-211)", size: M, status: "čeká na Ol1na", started: 2026-12-18T04:40, done: 2026-12-18T05:25,
      evidence: "PR #731 (bundle_cities, placený balíček city-mexicocity-b2b533993833, paleta R, přepínače, 12 aut), #734 (F: paleta), #735 (W: testy palety, pořadí, balíčku a mostů); parita F-211 done v obou klientech; soak přepínání všech měst (web/test/citySoak.test.ts) projde; produkt v obchodech chybí (samostatný krok); na Ol1novi: pohled na telefonu"}
   - {id: M22-S3, milestone: M22, name: "grafika Mexico City: style check R, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
@@ -673,7 +674,8 @@ items:
   - {id: M23-S2, milestone: M23, name: "Miami v klientech: registrace, balíček, paleta stylu S (F-212)", size: M, status: wip, started: 2026-12-18T05:10}
   - {id: M23-S3, milestone: M23, name: "grafika Miami: style check S, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M23-S4, milestone: M23, name: "místní vozidla (Miami)", size: M, status: todo}
-  - {id: M23-S5, milestone: M23, name: "místní minihra Miami: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M23-S5, milestone: M23, name: "místní minihra Miami: kubánské domino (X8)", size: L, status: "čeká na Ol1na", started: 2026-12-18T07:55, done: 2026-12-18T08:10,
+     evidence: "Kubánské domino je hotová hra Havany (F-190, specs/minigames/domino.md v1: dvojitá devítka, dvojice 2 na 2, deset kamenů, bez dobírání, zavřená hra, do 100 bodů), pravidla i vektory beze změny, oba klienti už hrají; katalog domino cities [havana, miami], spot maximo_gomez_domino u stolků Domino Parku (Máximo Gómez Park) na Calle Ocho; balíček pack-miami-440fc59f3de4 (validate projde, 50 spotů), bundle city-miami-fa7183466c2e; jai alai a plážový volejbal zůstávají nápady; na Ol1novi: zahrát si v Miami a posoudit"}
   - {id: M23-S6, milestone: M23, name: "skity a pas (Miami)", size: M, status: todo}
   - {id: M23-S7, milestone: M23, name: "rádio (Miami)", size: S, status: todo}
   - {id: M23-S8, milestone: M23, name: "Spolu: místnost (Miami), nasazení serveru", size: S, status: todo}
@@ -701,7 +703,8 @@ items:
   # ---------- M25 – Soul (plans/M25_SOUL.md)
   - {id: M25-S1, milestone: M25, name: "balíček Soul: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:36, done: 2026-12-18T07:35,
      evidence: "PR shared/seoul-pack (obsah content/cities/seoul, docs/citypack.md Soul v číslech); balíček pack-seoul-fb8c30e3c8ea (3,9 MB, 25 km², 52 spotů vč. yut nori), citypack validate seoul projde, všechny spoty dosažitelné ze startu; převýšení 1,0 a validate_terrain jen pro Soul; jména en před ko-Latn; výšky budov: Overture jen 4,5 %, od PR shared/seoul-ghsl height_sources [overture, ghsl], všech 23 720 obrysů bez výšky z GHSL (medián 20,3 m, max 87,1 m), balíček pack-seoul-864477fb20bc (3,1 MB), validate projde; na Ol1novi: rozsah X1 a volby v plánu"}
-  - {id: M25-S2, milestone: M25, name: "Soul v klientech: registrace, balíček, paleta stylu U (F-214)", size: M, status: wip, started: 2026-12-18T05:10}
+  - {id: M25-S2, milestone: M25, name: "Soul v klientech: registrace, balíček, paleta stylu U (F-214)", size: M, status: "čeká na Ol1na", started: 2026-12-18T05:10, done: 2026-12-18T08:54,
+     evidence: "PR #768 (bundle_cities, placený balíček city-seoul-8819a45949f1 s výškami z GHSL, paleta U, přepínače, 12 aut, texty 25 pohlednic), #771 (F: paleta), #770 (W: testy palety, pořadí, balíčku a mostů, známý most #5397); parita F-214 done v obou klientech; soak přepínání všech měst projde; produkt v obchodech chybí (samostatný krok); na Ol1novi: pohled na telefonu"}
   - {id: M25-S3, milestone: M25, name: "grafika Soulu: style check U, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M25-S4, milestone: M25, name: "místní vozidla (Soul)", size: M, status: todo}
   - {id: M25-S5, milestone: M25, name: "místní minihra Soulu: yut nori", size: L, status: "čeká na Ol1na", started: 2026-12-18T04:40, done: 2026-12-18T07:35,
@@ -716,11 +719,12 @@ items:
 
   # ---------- M26 – Káhira (plans/M26_KAHIRA.md)
   - {id: M26-S1, milestone: M26, name: "balíček Káhira: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: hotovo, started: 2026-12-17T23:36, done: 2026-12-18T05:12,
-     evidence: "PR shared/cairo-pack a shared/cairo-giza (Gíza podle rozhodnutí Ol1na 18. 12.: koridor Pyramids Road, plošina, Velká pyramida a Sfinga jako hero, ruční modely pyramid, fotomísto u Sfingy; docs/citypack.md); balíček pack-cairo-f50b62663f7d (6,2 MB), run/bin/citypack validate cairo projde, všechny spoty dosažitelné ze startu; X7 stanice metra po politicích ponechány (Ol1n 18. 12.)"}
+     evidence: "PR shared/cairo-pack a shared/cairo-giza (Gíza podle rozhodnutí Ol1na 18. 12.: koridor Pyramids Road, plošina, Velká pyramida a Sfinga jako hero, ruční modely pyramid, fotomísto u Sfingy; docs/citypack.md); balíček pack-cairo-f50b62663f7d (6,2 MB), run/bin/citypack validate cairo projde, všechny spoty dosažitelné ze startu; výšky budov: Overture jen 1,0 %, od PR shared/cairo-ghsl height_sources [overture, ghsl], všech 49 880 obrysů bez výšky z GHSL (medián 16,0 m, max 54,8 m), balíček pack-cairo-283d4823c82f (6,3 MB), city-cairo-88ff9b13f93f, validate projde; X7 stanice metra po politicích ponechány (Ol1n 18. 12.)"}
   - {id: M26-S2, milestone: M26, name: "Káhira v klientech: registrace, balíček, paleta stylu V (F-215)", size: M, status: wip, started: 2026-12-18T05:10}
   - {id: M26-S3, milestone: M26, name: "grafika Káhiry: style check V, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M26-S4, milestone: M26, name: "místní vozidla (Káhira)", size: M, status: todo}
-  - {id: M26-S5, milestone: M26, name: "místní minihra Káhiry: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M26-S5, milestone: M26, name: "místní minihra Káhiry: tawla (X8)", size: L, status: "čeká na Ol1na", started: 2026-12-18T07:55, done: 2026-12-18T09:45,
+     evidence: "Tawla (F-222): specs/minigames/tawla.md v1, egyptská varianta 31 (wahed w talateen; 'ada = takhte nard, mahbusa zamítnuta ve specu), všech 15 kamenů z jednoho klínu, bez vyhazování, klín drží jediný kámen, pravidlo prvního kamene, zákaz zdi šesti, jedna partie, skóre = soupeřovy kameny na desce, bez sázek; vectors/tawla.json (8 případů); pravidla a AI shodné v obou klientech podle vektorů, deska sdílená s nard (drawNardBoard, NardBoardPainter), celá hra přes obrazovku F v pěti velikostech a W na výšku i na šířku; AI 2:1 61 %, 3:2 61 %, 4:3 61 %, 5:4 65 %; Ol1n vybral tawlu 2026-12-18; PR #769 (spec, tuning, texty, katalog, vektory), #775 (W), #776 (F); spot hussein_tawla (ahwa u Al-Hussein) v balíčku Káhiry 979b50ead102 (s Gízou a výškami GHSL), city-cairo-8cd79c7f1d77; na Ol1novi: zahrát si na telefonu a posoudit obtížnost a délku"}
   - {id: M26-S6, milestone: M26, name: "skity a pas (Káhira)", size: M, status: todo}
   - {id: M26-S7, milestone: M26, name: "rádio (Káhira)", size: S, status: todo}
   - {id: M26-S8, milestone: M26, name: "Spolu: místnost (Káhira), nasazení serveru", size: S, status: todo}
@@ -731,12 +735,13 @@ items:
 
   # ---------- M27 – Bangkok (plans/M27_BANGKOK.md)
   - {id: M27-S1, milestone: M27, name: "balíček Bangkok: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:38, done: 2026-12-18T00:05,
-     evidence: "PR shared/bangkok-pack (obsah, docs/citypack.md); balíček pack-bangkok-9e8210c55afd (4,5 MB), citypack validate bangkok projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1, Velký palác (X7) a jména ulic po králích"}
+     evidence: "PR shared/bangkok-pack (obsah, docs/citypack.md); balíček pack-bangkok-9e8210c55afd (4,5 MB), citypack validate bangkok projde, všechny spoty dosažitelné ze startu; výšky budov: Overture 15,1 % (většinou jen patra), od PR shared/bangkok-ghsl height_sources [overture, ghsl], všech 46 784 obrysů bez výšky i pater z GHSL (medián 14,5 m, max 72,9 m), balíček pack-bangkok-1f1ffb8370a4 (4,6 MB), city-bangkok-7be9f3c97a74, validate projde; na Ol1novi: rozsah X1, Velký palác (X7) a jména ulic po králích"}
   - {id: M27-S2, milestone: M27, name: "Bangkok v klientech: registrace, balíček, paleta stylu W (F-216)", size: M, status: "čeká na Ol1na", started: 2026-12-18T05:10, done: 2026-12-18T06:29,
      evidence: "PR #738 (bundle_cities, placený balíček city-bangkok-13e9a6447c5e, paleta W, přepínače, 12 aut, texty 25 pohlednic), #745 (F: paleta), #746 (W: testy palety, pořadí, balíčku s jízdou vlevo a mostů); parita F-216 done v obou klientech; soak přepínání všech měst projde; produkt v obchodech chybí (samostatný krok); na Ol1novi: pohled na telefonu"}
   - {id: M27-S3, milestone: M27, name: "grafika Bangkoku: style check W, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M27-S4, milestone: M27, name: "místní vozidla (Bangkok)", size: M, status: todo}
-  - {id: M27-S5, milestone: M27, name: "místní minihra Bangkoku: výběr na Ol1novi (X8)", size: L, status: todo}
+  - {id: M27-S5, milestone: M27, name: "místní minihra Bangkoku: mak ruk (X8)", size: L, status: "čeká na Ol1na", started: 2026-12-18T07:55, done: 2026-12-18T09:40,
+     evidence: "Mak ruk (F-220): specs/minigames/makruk.md v1 (úplné tahy, proměna bie v met, pat remíza, zjednodušené počítání 64 tichých půltahů a samotný khun 32 půltahů), vectors/makruk.json (8 případů); pravidla a AI shodné v obou klientech podle vektorů, kameny kreslené kódem bez symbolů (X7), obrazovka F na výšku i na šířku; PR #766 (spec, tuning, texty, tokeny, vektory), #773 (W), #774 (F); spot tha_tien_makruk v balíčku f114575830a3 (balíček města 21601b939636; s výškami GHSL nyní 1f1ffb8370a4 a 7be9f3c97a74); takraw a plovoucí trh zůstávají nápady; na Ol1novi: zahrát si na telefonu a posoudit obtížnost a délku partie"}
   - {id: M27-S6, milestone: M27, name: "skity a pas (Bangkok)", size: M, status: todo}
   - {id: M27-S7, milestone: M27, name: "rádio (Bangkok)", size: S, status: todo}
   - {id: M27-S8, milestone: M27, name: "Spolu: místnost (Bangkok), nasazení serveru", size: S, status: todo}

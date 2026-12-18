@@ -1,5 +1,5 @@
 # Curated Cairo spots (same rules as nyc/spots.yaml). Generic catalog games (no kviz, no city-only
-# games of other cities); Cairo's own game waits for Ol1n's choice (plans/M26_KAHIRA.md X8).
+# games of other cities); Cairo's own game is tawla (plans/M26_KAHIRA.md X8).
 # Commercial places keep a fictional name (R10); the point is a real location of that kind.
 # The bar is a shisha café (X5). Metro stations by their Latin name, no logos (X9); the Nile river
 # bus stops at three piers, in the game "river bus" without an operator (R10).
@@ -25,6 +25,8 @@ spots:
   - {id: zamalek_bowling, kind: cafe, name: Zamalek Bowling Hall, lat: 30.05400, lon: 31.22150, minigame: bowling}
   - {id: ataba_drift, kind: plaza, name: Ataba Square Ring, lat: 30.05280, lon: 31.24650, minigame: drift}
   - {id: corniche_sprint, kind: plaza, name: Kornish Al Nil Street, lat: 30.03800, lon: 31.23000, minigame: sprint}
+  # Cairo's own game (plans/M26_KAHIRA.md bod 6, X8): an ahwa off Al-Hussein Square, fictional name (R10)
+  - {id: hussein_tawla, kind: cafe, name: Ahwa of the Brass Tables, lat: 30.04830, lon: 31.26330, minigame: tawla}
   # Player garage (specs/cars.md)
   - {id: bab_al_louq_garage, kind: garage, name: Bab al-Louq Car Park, lat: 30.04300, lon: 31.23900}
   # Ringing phone booths (specs/booths.md)

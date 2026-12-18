@@ -124,12 +124,18 @@ dependencies:
     path: ../packages/mg_loteria
   mg_yutnori:
     path: ../packages/mg_yutnori
+  mg_tawla:
+    path: ../packages/mg_tawla
   mg_xiangqi:
     path: ../packages/mg_xiangqi
+  mg_makruk:
+    path: ../packages/mg_makruk
   mg_petanque:
     path: ../packages/mg_petanque
   mg_snooker:
     path: ../packages/mg_snooker
+  mg_carrom:
+    path: ../packages/mg_carrom
   mg_kulecnik:
     path: ../packages/mg_kulecnik
   mg_bowling:
