@@ -1335,6 +1335,16 @@
   --color-yutnori-movable: #F7C531;
   --color-yutnori-target: #1FA39B;
   --color-yutnori-last: #F2994A;
+  --color-makruk-board: #D8B47C;
+  --color-makruk-line: #5B3D1E;
+  --color-makruk-zone: #C9A167;
+  --color-makruk-light: #F7EBD0;
+  --color-makruk-light-edge: #7A5A2E;
+  --color-makruk-dark: #3A2618;
+  --color-makruk-dark-edge: #14100C;
+  --color-makruk-highlight: #F7C531;
+  --color-makruk-dot: #2F6E5A;
+  --color-makruk-last: #F2994A;
   --color-petanque-ground: #D9B98C;
   --color-petanque-ground-shade: #C9A574;
   --color-petanque-pebble: #B08D5E;
