@@ -134,6 +134,8 @@ dependencies:
     path: ../packages/mg_petanque
   mg_snooker:
     path: ../packages/mg_snooker
+  mg_carrom:
+    path: ../packages/mg_carrom
   mg_kulecnik:
     path: ../packages/mg_kulecnik
   mg_bowling:
