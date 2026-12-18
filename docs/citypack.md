@@ -165,7 +165,7 @@ skutečného sklonu; strop dává `max_grade.alley` 0,33 / převýšení 2,0).
   ruční `districts.yaml` na manhattanské mřížce (obdélníky ulice × avenue, první shoda vyhrává).
 - **Výšky**: Overture má výšku u ~98 % budov Midtownu, NYC Building Footprints proto nejsou zapojené
   (`height_sources: [overture]`). GHSL doplňuje výšky obrysům bez výšky (viz „Výšky z GHSL“, Bombaj,
-  Soul a Mexico City); generování hmot z GHSL tam, kde obrysy chybí, není hotové.
+  Soul, Mexico City a Bangkok); generování hmot z GHSL tam, kde obrysy chybí, není hotové.
 - **DuckDB vs go-duckdb**: zvolena CLI binárka (bez CGO). DuckDB 2.0 vyžaduje `SET geometry_always_xy = true`.
 
 ## Midtown v číslech (M0)
@@ -1030,9 +1030,9 @@ Jižní Rattanakosin s Wat Pho, Tha Tien a Pak Khlong Talat, Phra Nakhon po Bang
 Phra Sumen, Wat Saket se Zlatou horou, Wat Suthat a Obří houpačka, protější břeh Thonburi s Wat Arun
 a Wat Kalayanamit, Yaowarat a Sampeng, Talat Noi, Hua Lamphong, Pathum Wan se Siamem, park
 Lumphini, Silom, Sathorn a Bang Rak po most Taksin (`plans/M27_BANGKOK.md` X1, asi 33 km²):
-14 629 uzlů, 16 942 hran (4 956 ponechaných), 39 734 hmot budov, 559 chunků, 56 spotů (s mak rukem od M27 bodu 6), žádné
+14 629 uzlů, 16 942 hran (4 956 ponechaných), 39 943 hmot budov, 559 chunků, 56 spotů (s mak rukem od M27 bodu 6), žádné
 tramvaje, 11 175 stromů (OSM 4 890, Poissonův výsev 6 285), 30 tras lodí po Chao Phraya a khlongech,
-balíček 4,5 MB (log `pack` 4,0 MB, LOD 46 dlaždic 512 kB), daleko pod cílem 12 MB (X11). Jízda
+balíček 4,6 MB (rozbalený 5,5 MB, log `pack` 4,0 MB, LOD 46 dlaždic 520 kB), daleko pod cílem 12 MB (X11). Jízda
 vlevo. Build bez fetch ~1 min; fetch ~8 min (souběžně s dalšími městy).
 
 - **Jména:** `name_langs: [en, th-Latn]` (X6), thajské písmo padá. X7: `name_block` skrývá popisky
@@ -1043,7 +1043,14 @@ vlevo. Build bez fetch ~1 min; fetch ~8 min (souběžně s dalšími městy).
   jméno drží; skrýt je by chtělo rozhodnutí Ol1na.
 - **Velký palác:** v oblasti zůstává jako obyčejné budovy Overture bez jména, není památkou ani
   spotem (X7, rozhodne Ol1n).
-- **Výšky budov:** Overture, `default_height_m` 12; všech 17 hero budov spárovaných. Zlatá hora:
+- **Výšky budov (X4):** Overture má výšku nebo počet pater u 15,1 % budov, většinou jen patra
+  (výšku u 845 obrysů, patra bez výšky u 8 630; patra × 3,2 m mají dál přednost). Od 2026-12-18
+  `height_sources: [overture, ghsl]`: GHSL dostávají jen obrysy bez výšky i pater, všech 46 784
+  v oblasti (po ořezu koridory, z toho 62 částí) ji dostalo (5 oříznuto na 3 m), `default_height_m`
+  12 nedostal žádný. Výšky GHSL: medián 14,5 m, 10 % pod 10,7 m, 90 % pod 25,0 m, maximum 72,9 m,
+  průměr 16,4 m. Hmot 39 943 (dřív 39 734), balíček pack-bangkok-1f1ffb8370a4 4,6 MB, dlaždice
+  GHSL R8_C29 v cache, stažení ~4,5 min, validate projde beze změny mezí terénu. Všech 17 hero
+  budov spárovaných. Zlatá hora:
   vlastní budova (pahorek, 2 255 m²) má v Overture jen jednu malou část pod `min_area_m2`, takže
   zmizí i s rodičem; památka proto drží `overture_id` záznamu Wat Saket, jehož část je chedi 80 m
   (přeškálovaná na 78 m). Pahorek pod ním v balíčku chybí; oprava (rodič bez použitelných částí
