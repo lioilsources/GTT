@@ -635,14 +635,16 @@ items:
   # ---------- M21 – Bombaj (plans/M21_BOMBAJ.md)
   - {id: M21-S1, milestone: M21, name: "balíček Bombaj: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:37, done: 2026-12-17T23:55,
      evidence: "PR #726 (content/cities/mumbai, docs/citypack.md); balíček pack-mumbai-d7bf3cc3e2ec (3,0 MB), citypack validate mumbai projde, všechny spoty dosažitelné ze startu; výšky budov z Overture slabé (GHSL pipeline neumí, default 15 m); texty pohlednic přijdou s bodem 2; na Ol1novi: rozsah X1 a volby v plánu"}
-  - {id: M21-S2, milestone: M21, name: "Bombaj v klientech: registrace, balíček, paleta stylu Q (F-210)", size: M, status: todo}
+  - {id: M21-S2, milestone: M21, name: "Bombaj v klientech: registrace, balíček, paleta stylu Q (F-219)", size: M, status: wip, started: 2026-12-18T05:10}
   - {id: M21-S3, milestone: M21, name: "grafika Bombaje: style check Q, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M21-S4, milestone: M21, name: "místní vozidla (Bombaj)", size: M, status: todo}
   - {id: M21-S5, milestone: M21, name: "místní minihra Bombaje: carrom (X8)", size: L, status: wip, started: 2026-12-18T04:30}
   - {id: M21-S6, milestone: M21, name: "skity a pas (Bombaj)", size: M, status: todo}
   - {id: M21-S7, milestone: M21, name: "rádio (Bombaj)", size: S, status: todo}
   - {id: M21-S8, milestone: M21, name: "Spolu: místnost (Bombaj), nasazení serveru", size: S, status: todo}
-  - {id: M21-A1, milestone: M21, name: "citypack validate mumbai projde", size: S, status: hotovo, started: 2026-12-17T23:37, done: 2026-12-17T23:55, evidence: "run/bin/citypack validate mumbai: validate ok (balíček d7bf3cc3e2ec)"}
+  - {id: M21-S9, milestone: M21, name: "výšky budov z GHSL v pipeline (X4)", size: M, status: hotovo, started: 2026-12-18T04:35, done: 2026-12-18T05:10,
+     evidence: "tools/citypack/internal/ghsl (go test), height_sources: [overture, ghsl]; Bombaj: 28 972 z 28 974 obrysů bez výšky v Overture má výšku z GHS-BUILT-H R2023A (medián 16,3 m), balíček pack-mumbai-88f80d9cdf80 (3,0 MB), validate projde"}
+  - {id: M21-A1, milestone: M21, name: "citypack validate mumbai projde", size: S, status: hotovo, started: 2026-12-17T23:37, done: 2026-12-18T05:10, evidence: "run/bin/citypack validate mumbai: validate ok (balíček 88f80d9cdf80, s výškami GHSL)"}
   - {id: M21-A2, milestone: M21, name: "60 fps (Bombaj) na obou telefonech", size: S, status: todo}
   - {id: M21-A3, milestone: M21, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
   - {id: M21-A4, milestone: M21, name: "matice parity pro rozsah M21 zelená", size: M, status: todo}
@@ -650,7 +652,8 @@ items:
   # ---------- M22 – Mexico City (plans/M22_MEXICO_CITY.md)
   - {id: M22-S1, milestone: M22, name: "balíček Mexico City: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:37, done: 2026-12-17T23:58,
      evidence: "PR shared/mexicocity-pack (obsah, texty pohlednic en/cs); balíček pack-mexicocity-4db1cab11aca (2,4 MB), citypack validate mexicocity projde, všechny spoty dosažitelné ze startu; převýšení terénu 1,0 (šum povrchového modelu pod Reformou); na Ol1novi: rozsah X1 (28 km²) a volby v plánu"}
-  - {id: M22-S2, milestone: M22, name: "Mexico City v klientech: registrace, balíček, paleta stylu R (F-211)", size: M, status: wip, started: 2026-12-18T04:40}
+  - {id: M22-S2, milestone: M22, name: "Mexico City v klientech: registrace, balíček, paleta stylu R (F-211)", size: M, status: "čeká na Ol1na", started: 2026-12-18T04:40, done: 2026-12-18T05:25,
+     evidence: "PR #731 (bundle_cities, placený balíček city-mexicocity-b2b533993833, paleta R, přepínače, 12 aut), #734 (F: paleta), #735 (W: testy palety, pořadí, balíčku a mostů); parita F-211 done v obou klientech; soak přepínání všech měst (web/test/citySoak.test.ts) projde; produkt v obchodech chybí (samostatný krok); na Ol1novi: pohled na telefonu"}
   - {id: M22-S3, milestone: M22, name: "grafika Mexico City: style check R, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M22-S4, milestone: M22, name: "místní vozidla (Mexico City)", size: M, status: todo}
   - {id: M22-S5, milestone: M22, name: "místní minihra Mexico City: výběr na Ol1novi (X8)", size: L, status: todo}
@@ -707,8 +710,8 @@ items:
   - {id: M25-A4, milestone: M25, name: "matice parity pro rozsah M25 zelená", size: M, status: todo}
 
   # ---------- M26 – Káhira (plans/M26_KAHIRA.md)
-  - {id: M26-S1, milestone: M26, name: "balíček Káhira: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:36, done: 2026-12-18T00:15,
-     evidence: "PR shared/cairo-pack (obsah content/cities/cairo, texty pohlednic en/cs, docs/citypack.md); balíček pack-cairo-fb6dd06e6fc5 (5,1 MB), citypack validate cairo projde, spoty dosažitelné ze startu; na Ol1novi: rozsah X1, jména stanic metra po politicích (X7), Gíza (X1)"}
+  - {id: M26-S1, milestone: M26, name: "balíček Káhira: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: hotovo, started: 2026-12-17T23:36, done: 2026-12-18T05:12,
+     evidence: "PR shared/cairo-pack a shared/cairo-giza (Gíza podle rozhodnutí Ol1na 18. 12.: koridor Pyramids Road, plošina, Velká pyramida a Sfinga jako hero, ruční modely pyramid, fotomísto u Sfingy; docs/citypack.md); balíček pack-cairo-f50b62663f7d (6,2 MB), run/bin/citypack validate cairo projde, všechny spoty dosažitelné ze startu; X7 stanice metra po politicích ponechány (Ol1n 18. 12.)"}
   - {id: M26-S2, milestone: M26, name: "Káhira v klientech: registrace, balíček, paleta stylu V (F-215)", size: M, status: todo}
   - {id: M26-S3, milestone: M26, name: "grafika Káhiry: style check V, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M26-S4, milestone: M26, name: "místní vozidla (Káhira)", size: M, status: todo}
@@ -716,7 +719,7 @@ items:
   - {id: M26-S6, milestone: M26, name: "skity a pas (Káhira)", size: M, status: todo}
   - {id: M26-S7, milestone: M26, name: "rádio (Káhira)", size: S, status: todo}
   - {id: M26-S8, milestone: M26, name: "Spolu: místnost (Káhira), nasazení serveru", size: S, status: todo}
-  - {id: M26-A1, milestone: M26, name: "citypack validate cairo projde", size: S, status: todo}
+  - {id: M26-A1, milestone: M26, name: "citypack validate cairo projde", size: S, status: hotovo, started: 2026-12-18T04:39, done: 2026-12-18T05:12, evidence: "run/bin/citypack validate cairo: validate ok (balíček f50b62663f7d, s Gízou)"}
   - {id: M26-A2, milestone: M26, name: "60 fps (Káhira) na obou telefonech", size: S, status: todo}
   - {id: M26-A3, milestone: M26, name: "přepnutí všech měst 10× bez pádu", size: S, status: todo}
   - {id: M26-A4, milestone: M26, name: "matice parity pro rozsah M26 zelená", size: M, status: todo}
@@ -724,7 +727,7 @@ items:
   # ---------- M27 – Bangkok (plans/M27_BANGKOK.md)
   - {id: M27-S1, milestone: M27, name: "balíček Bangkok: oblast X1, 25 památek, spoty, terén a příroda, validate", size: L, status: "čeká na Ol1na", started: 2026-12-17T23:38, done: 2026-12-18T00:05,
      evidence: "PR shared/bangkok-pack (obsah, docs/citypack.md); balíček pack-bangkok-9e8210c55afd (4,5 MB), citypack validate bangkok projde, všechny spoty dosažitelné ze startu; na Ol1novi: rozsah X1, Velký palác (X7) a jména ulic po králích"}
-  - {id: M27-S2, milestone: M27, name: "Bangkok v klientech: registrace, balíček, paleta stylu W (F-216)", size: M, status: todo}
+  - {id: M27-S2, milestone: M27, name: "Bangkok v klientech: registrace, balíček, paleta stylu W (F-216)", size: M, status: wip, started: 2026-12-18T05:10}
   - {id: M27-S3, milestone: M27, name: "grafika Bangkoku: style check W, pohlednice, textury, fotomísta, suvenýry, portréty NPC", size: L, status: todo}
   - {id: M27-S4, milestone: M27, name: "místní vozidla (Bangkok)", size: M, status: todo}
   - {id: M27-S5, milestone: M27, name: "místní minihra Bangkoku: výběr na Ol1novi (X8)", size: L, status: todo}

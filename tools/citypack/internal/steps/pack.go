@@ -14,6 +14,7 @@ import (
 
 	"citypack/internal/dem"
 	"citypack/internal/geo"
+	"citypack/internal/ghsl"
 	"citypack/internal/pb"
 
 	"google.golang.org/protobuf/proto"
@@ -369,6 +370,9 @@ func Pack(e *Env) error {
 		OriginLat: e.C.City.Origin.Lat, OriginLon: e.C.City.Origin.Lon,
 		DriveSide: e.C.City.DriveSide, Units: e.C.City.Units, OvertureRelease: e.C.City.OvertureRelease,
 		ChunkM: uint32(e.C.Tuning.ChunkM), Attribution: append([]string{}, attribution...),
+	}
+	if e.C.City.UsesGHSL() {
+		man.Attribution = append(man.Attribution, ghsl.Attribution)
 	}
 	if tg != nil {
 		man.TerrainVersion = TerrainVersion

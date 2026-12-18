@@ -17,7 +17,7 @@ Cache nesleduje změny konfigurace: po úpravě `city.yaml`, `tuning.yaml` (ší
 | `fetch` | Overture release → `raw/<vrstva>.parquet` | Z STAC indexu releasu (`collections.parquet`) vybere jen soubory, které protínají bbox oblasti. Midtown: ~5 min místo ~9 min na samotné budovy. |
 | `roads` | segmenty + konektory → `graph.pb` | Rozdělí segmenty v konektorech, ořízne hranicí oblasti (konec = uzavírka), zahodí slepé mosty/tunely, nechá největší komponentu, vyznačí ponechané silnice (`road_keep_classes`, `road_keep_names`) a doplní nejkratší spojky: nejdřív bez ohledu na směr, pak po směru jízdy tam i zpět, aby se z každé ponechané silnice dalo dojet k ostatním i s jednosměrkami (silnice ven z oblasti bez cesty zpět zůstanou). Ostatní silnice jsou uličky. Jména podle `city.yaml` `name_block` do `graph.pb` nejdou, `name_replace` místo nich dá jiné jméno (Teherán). |
 | `widen` | budovy − koridory silnic | Šířka = pruhy × `lane_width_m` + 2 × `sidewalk_width_m`, uličky 1,5 × pruh. Jen silnice ve vrstvě 0 a pozemní polovina nájezdů (klient ji jede ve vrstvě 0; tunely vedou pod budovami, estakády nad nimi). |
-| `buildings` | → `buildings.jsonl` | Výška: `height` → `num_floors` × 3,2 → `default_height_m`. Zjednodušení 1,5 m, sloučení sousedů ve stejném výškovém pásmu (DBSCAN 0,5 m). Památky a části budov (`building_part`) se neslučují; části památky se přeškálují na ruční výšku. |
+| `buildings` | → `buildings.jsonl` | Výška: `height` → `num_floors` × 3,2 → (s `height_sources: [overture, ghsl]`) GHSL → `default_height_m`, viz „Výšky z GHSL“. Zjednodušení 1,5 m, sloučení sousedů ve stejném výškovém pásmu (DBSCAN 0,5 m). Památky a části budov (`building_part`) se neslučují; části památky se přeškálují na ruční výšku. |
 | `ground` | voda, parky, náměstí, kolejiště → `ground.jsonl` | Sjednocení po druhu, ořez oblastí a mřížkou chunků. |
 | `alleys` | uličky + budovy → `alleys.json`, `alley_probes.csv` | FL0 (`specs/flow.md`): ulička užší než `flow.gap_close_m` je `micro_only` (jen mikro vozidla) a dostane na oba konce sloupky (`Chunk.barriers`). |
 | `nature` | voda, `land_use`, `land_cover` → `nature_water.jsonl`, `nature_green.jsonl`, `nature_shore.jsonl`, `nature_names.jsonl` | N0 (`specs/nature.md`): třída vody a zeleně, povrch, jméno; nepojmenované kusy řeky a moře převezmou jméno nejbližší pojmenované vodní linie (`nature.pipeline.water_name_search_m`), velké parky bez vnitřních ploch se dělí podle `land_cover`; mělčina podél břehu. `city.yaml` `water_class_by_name` přebije třídu podle jména (NYC: Upper New York Bay = moře). |
@@ -106,6 +106,34 @@ jen LAZ v S-JTSK (ATOM `atom.cuzk.gov.cz/DMR4G-SJTSK`), převod na mřížku pot
 (`content/cities/prague/dem/README.md`). Po převodu stačí `elevation_sources: [local]` a
 `elevation_is_bare_earth: true`.
 
+## Výšky z GHSL (M21 X4, 2026-12-18)
+
+`city.yaml` `height_sources: [overture, ghsl]` (jen tyto dvě hodnoty, Overture vždy první): obrys
+budovy nebo části bez `height` i `num_floors` dostane výšku z **GHS-BUILT-H R2023A** (JRC Global
+Human Settlement Layer, průměrná čistá výška zástavby ANBH, epocha 2018, mřížka WGS84 3″ ≈ 90 m).
+Co nemá ani GHSL, dostane `default_height_m`. Ostatní města zůstávají na `[overture]`, jejich
+`buildings` dává stejné bajty jako dřív.
+
+- **Stažení:** jen dlaždice 10° × 10°, které pokrývají bbox oblasti (`internal/ghsl`, Bombaj jedna:
+  `…_R8_C26`, zip ~60 MB). Mřížka dlaždic není zarovnaná na celé stupně (R8_C26 začíná na 69,99208° E,
+  19,09958° N). GeoTIFF (BigTIFF, Float32, LZW, dlaždice 256²) zůstává v
+  `run/citypack/<city>/ghsl/`, zip se smaže; `-refetch` stáhne znovu. Dlaždice bez souboru (moře,
+  404) se přeskočí. Čte se jen výřez oblasti + 2 buňky, čtečka je v Go bez GDAL.
+- **Vzorkování po obrysu:** průměr zastavěných buněk (hodnota > 0), jejichž střed leží v obrysu
+  (díry se odečtou); malý obrys bez středu buňky vezme buňku pod `ST_PointOnSurface`; když je ta
+  nezastavěná (0), průměr zastavěných sousedů 3 × 3. Výsledek se ořízne na
+  `buildings.ghsl_min_m`…`ghsl_max_m` (`content/tuning.yaml`, 3–120 m) a zaokrouhlí na dm.
+  Vzorkuje se před zjednodušením a slučováním do hmot, takže se výšky dál slučují po pásmech
+  `height_bands_m` jako dřív.
+- **Výstupy:** `ghsl_heights.csv` (id, part, výška) a `ghsl_heights.json` (kandidáti, navzorkováno,
+  oříznuto, průměr) v pracovním adresáři.
+- **Licence:** © European Union, 1995–2026, JRC; CC BY 4.0 (Commission reuse policy, `copyright.txt`
+  u dat). Citace: Pesaresi M., Politis P. (2023), GHS-BUILT-H R2023A, doi:10.2905/85005901-3A49-48DD-9D19-6261354F56FE.
+  Změna proti zdroji (průměr po obrysu) je uvedená v řádku `Manifest.attribution` (`ghsl.Attribution`),
+  v poznámkách release balíčku (`citypack publish`) a na obrazovce O mapách (`aboutCityData`).
+- **Omezení:** 90m buňka je průměr bloku, ne jedné budovy: věže a nízké přístavky v téže buňce
+  dostanou stejnou výšku. Hero památky drží ruční `height_m` z `landmarks.yaml`.
+
 ## Terén a příroda v číslech (M5, 2026-11-23)
 
 | | New York | Praha |
@@ -135,8 +163,9 @@ skutečného sklonu; strop dává `max_grade.alley` 0,33 / převýšení 2,0).
 - **Vrstvy**: `level_rules` (hodnoty −3…5) se zaokrouhlí na −1/0/+1; bez nich `road_flags` `is_bridge` / `is_tunnel`.
 - **Čtvrti**: Overture `divisions` pokrývá Midtown jen komunitními obvody a pár mikročtvrtěmi →
   ruční `districts.yaml` na manhattanské mřížce (obdélníky ulice × avenue, první shoda vyhrává).
-- **Výšky**: Overture má výšku u ~98 % budov Midtownu, NYC Building Footprints a GHSL proto zatím
-  nejsou zapojené (`height_sources: [overture]`). Generování hmot z GHSL tam, kde obrysy chybí, není hotové.
+- **Výšky**: Overture má výšku u ~98 % budov Midtownu, NYC Building Footprints proto nejsou zapojené
+  (`height_sources: [overture]`). GHSL doplňuje výšky obrysům bez výšky (viz „Výšky z GHSL“, zatím
+  jen Bombaj); generování hmot z GHSL tam, kde obrysy chybí, není hotové.
 - **DuckDB vs go-duckdb**: zvolena CLI binárka (bez CGO). DuckDB 2.0 vyžaduje `SET geometry_always_xy = true`.
 
 ## Midtown v číslech (M0)
@@ -865,11 +894,33 @@ zbytek Poissonův výsev), balíček 2,4 MB (log `pack` 2,2 MB, LOD 263 kB), dal
 Downtown (Talaat Harb, Egyptské muzeum), Bulaq, Zamalek s Káhirskou věží a operou, Garden City
 a Corniche, ostrov Roda s Nilometrem, koptská Stará Káhira, islámská Káhira (Al-Azhar, Khan
 el-Khalili, Al-Muizz, Bab Zuweila, Bab al-Futuh), park Al-Azhar, citadela, mešity sultána Hasana
-a Ibn Túlúna (`plans/M26_KAHIRA.md` X1, asi 38 km²): 18 770 uzlů, 23 798 hran (4 784
-ponechaných), 34 525 hmot budov, 643 chunků, 54 spotů, žádné tramvaje, 8 254 stromů (OSM 1 597,
-zbytek Poissonův výsev), 1 trasa přívozu přes Nil u Rody, balíček 5,1 MB (rozbalený 6,3 MB,
-chunky 4,8 MB, LOD 664 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s; fetch ~7 min.
+a Ibn Túlúna a výlet do Gízy: koridor podél Pyramids Road (Al Ahram Street) na plošinu
+s pyramidami a Sfingou (`plans/M26_KAHIRA.md` X1, asi 48 km²): 22 607 uzlů, 28 527 hran (5 905
+ponechaných), 39 857 hmot budov, 886 chunků, 54 spotů, žádné tramvaje, 9 274 stromů (OSM 1 817,
+zbytek Poissonův výsev), 1 trasa přívozu přes Nil u Rody, 3 ruční modely pyramid, balíček 6,2 MB
+(rozbalený 7,8 MB, chunky 6,0 MB, LOD 824 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s;
+fetch ~4 min.
 
+- **Gíza (X1, Ol1n 18. 12.):** `area.geojson` čte jen vnější prstenec prvního polygonu, takže
+  výlet je výběžek oblasti: koridor asi 560 m široký podél Al Ahram Street od náměstí Giza
+  (navazuje na západní břeh u mostů na Rodu) 7,5 km na západ a obdélník plošiny 2,9 × 2,5 km
+  (pyramidy, Sfinga, Nazlet el-Samman po Abou Al Houl Al Syahi Street). Přidává asi 10 km².
+  `road_keep_names` drží neklasifikovaný konec Al Ahram Street k bráně u pyramid a ulici ke
+  Sfinze (Abou Al Houl Al Syahi, i její západní část). Silnice uvnitř plošiny jsou nepojmenované
+  `service` a `unclassified`, tedy uličky. Plošina je v Overture chráněné území „Giza Pyramids“,
+  v balíčku zeleň `sand`. Rychle se tam dá i taxíkem (cíle jsou hero památky).
+- **Pyramidy:** Overture má Chufuovu, Rachefovu a Menkaureovu pyramidu (a menší pyramidy
+  královen) jako budovy s výškou 139, 136 a 66 m; bez modelu by z nich byly hranoly. `models.yaml`
+  (`source: manual`) z nich dělá jehlany na půdorysu Overture: `great_pyramid` (Chufu a tři
+  pyramidy královen jako části, 17 trojúhelníků), `pyramid_of_khafre`, `pyramid_of_menkaure`.
+  Barvy zatím ze společných rolí `color.model` (Káhira nemá `color.city.cairo.model*`, styl V
+  čeká). Sfinga je budova se dvěma částmi (tělo 11 m, hlava 20 m).
+- **Hero památky:** Velká pyramida a Sfinga nahradily mezi 25 hero Muzeum Gayer-Anderson a Wikalu
+  al-Ghouri (obě zůstávají jako obyčejné památky bez pohlednice). Rachefova a Menkaureova
+  pyramida jsou obyčejné památky kvůli modelům. Fotomísto Sfingy s Velkou pyramidou od brány
+  Sfingy nahradilo průčelí Visutého kostela (kostel má dál pohlednici); fotomíst zůstává 8.
+- **Hotel:** golfové hřiště u pyramid nese jméno hotelového řetězce, `name_block` ho nechá
+  bez jména (X5).
 - **Jména:** `name_langs: [en, ar-Latn]` (X6); Overture má anglická jména u 98 % pojmenovaných
   silnic (přepis typu „Kornish Al Nil Street“, „Al Moez Ldin Allah Al Fatemi Street“),
   `ar-Latn` v datech chybí. Jména v arabském písmu padají.
@@ -877,7 +928,7 @@ chunky 4,8 MB, LOD 664 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s; fetch
   Bab Zuweila a Suliman Pasha Al Khadem Street v Bulaqu (sloupky souběžné obslužné uličky 6 m
   vedle by ji jinak křížily). Bez prvních dvou byly spoty v islámské Káhiře 400–470 m od
   ponechané silnice.
-- **Výšky budov:** Overture (výšku má jen pár budov), `default_height_m` 18; 18 hero budov
+- **Výšky budov:** Overture (výšku má jen pár budov), `default_height_m` 18; 22 budov památek
   spárovaných s hmotou, body posunuté na pojmenované budovy Overture. Nilometr (šachta pod malou
   kupolí) budovu v Overture nemá a Bab al-Futuh ořízne koridor ulice Al-Muizz, která branou
   prochází: obě `kind: plaza` (jako Obelisco).
@@ -890,8 +941,9 @@ chunky 4,8 MB, LOD 664 kB), pod cílem 12 MB (X11). Build bez fetch ~40 s; fetch
   výběžku Mokattamu: terén −1…318 m herních (skutečně asi 13…165 m, nejvýš lom za citadelou).
   Nejstrmější Al Gabakhanat Street 14,5 % na 41 m pod citadelou; v rovném Dokki zůstává šum
   povrchového modelu (Al Sad Al Aali Street 13,2 %). Validate projde bez `validate_terrain`
-  (terén nad silnicí 1 374 vzorků z 502 738, nejhůř 5,3 m Al Nasr Road); 173 vzorků mostů pod
-  plnou podjezdnou výškou (jen varování).
+  (terén nad silnicí 1 552 vzorků z 628 764, nejhůř 5,3 m Al Nasr Road); 248 vzorků mostů pod
+  plnou podjezdnou výškou (jen varování). Na plošinu v Gíze stoupá ulice ke Sfinze (Abou Al Houl
+  Al Syahi Street 12,4 % na 64 m).
 - **Metro:** 12 vstupů (`kind: subway`, jen jméno stanice). Stanice nesou jména politiků
   (Sadat, Nasser, Mohamed Naguib, Orabi, Saad Zaghloul); zůstávají jako běžná místní jména,
   rozhodne Ol1n (X7). Stanice El-Geish (armáda) a Maspero (budova vysílání, X7) vynechány.
@@ -944,9 +996,12 @@ přístaviště nejsou), balíček 3,0 MB (chunky 3,9 MB na disku, LOD 375 kB), 
 
 - **Jména:** `name_langs: [en]` (X6); všech 865 jmen ulic je latinkou, dévanágarí v grafu není.
   Mezi jmény ulic jsou i jména podle úředních budov (Raj Bhavan Road); zůstávají jako data.
-- **Výšky budov (X4):** Overture má výšku jen u 25 z 34 229 budov a počet pater u 1 338;
-  GHSL pipeline zatím neumí, zbytek dostane `default_height_m` 15. Doplnit GHSL je samostatná
-  funkce pipeline. 15 hero památek spárovaných s budovou, 10 jako `kind: plaza` (Flora Fountain,
+- **Výšky budov (X4):** Overture má výšku jen u 25 z 34 229 budov a počet pater u 1 338.
+  Od 2026-12-18 `height_sources: [overture, ghsl]`: z 28 974 obrysů v oblasti (po ořezu koridory)
+  bez výšky i pater dostalo 28 972 výšku z GHSL (91 oříznuto na 3 m), `default_height_m` 15 jen 2.
+  Výšky GHSL: medián 16,3 m, 10 % pod 10,1 m, 90 % pod 27,8 m, maximum 57,2 m. Hmot 20 528
+  (dřív 20 347, víc výškových pásem), balíček pack-mumbai-88f80d9cdf80 3,0 MB (chunky 2,6 MB,
+  LOD 385 kB), dlaždice GHSL R8_C26 ~60 MB v cache, vzorkování ~10 s. 15 hero památek spárovaných s budovou, 10 jako `kind: plaza` (Flora Fountain,
   Marine Drive, Chowpatty, Hanging Gardens, Kamala Nehru Park, Banganga, art deco fronta Oválu,
   Sassoon Docks, Wellington Fountain a stadion Wankhede, jehož půdorys ořízly koridory silnic).
   Body CSMT, Crawford Market (Mahatma Phule Market, z paměti 370 m vedle), Afghan Church,

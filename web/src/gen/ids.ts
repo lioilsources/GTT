@@ -3,7 +3,7 @@
 import type { MinigameMeta } from './schema';
 
 /** Cities with a content/cities/<id>/city.yaml. */
-export const cityIdValues = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'cairo', 'miami', 'mumbai', 'sydney'] as const;
+export const cityIdValues = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'rio', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'cairo', 'miami', 'sydney'] as const;
 export type CityId = (typeof cityIdValues)[number];
 export const cityIdNames: Record<CityId, string> = {
   nyc: "New York",
@@ -23,9 +23,9 @@ export const cityIdNames: Record<CityId, string> = {
   buenosaires: "Buenos Aires",
   mexicocity: "Mexico City",
   bangkok: "Bangkok",
+  mumbai: "Mumbai",
   cairo: "Cairo",
   miami: "Miami",
-  mumbai: "Mumbai",
   sydney: "Sydney",
 };
 
@@ -38,7 +38,7 @@ export const engineIdValues = ['cards', 'board', 'dice', 'tiles', 'flick', 'rhyt
 export type EngineId = (typeof engineIdValues)[number];
 
 /** Minigames in content/minigames/catalog.yaml. */
-export const minigameIdValues = ['sirky', 'oko', 'dama', 'desetitisic', 'sipky', 'strelnice', 'taxi', 'koulena', 'kulicky', 'cara', 'nohejbal', 'piskvorky', 'ctyri', 'mlyn', 'reversi', 'lode', 'posuvne', 'kviz', 'prsi', 'srdce', 'kostky', 'prase', 'kulecnik', 'bowling', 'minigolf', 'had', 'cihly', 'krtek', 'hokej', 'drift', 'sprint', 'stickball', 'doubledutch', 'sachy', 'gorodki', 'durak', 'balik', 'dondurma', 'okey', 'daruma', 'kendama', 'shogi', 'botao', 'dragonboat', 'mahjong', 'xiangqi', 'futevolei', 'pipa', 'domino', 'skat', 'truco', 'petanque', 'snooker', 'scopa', 'nard', 'congklak', 'loteria', 'carrom'] as const;
+export const minigameIdValues = ['sirky', 'oko', 'dama', 'desetitisic', 'sipky', 'strelnice', 'taxi', 'koulena', 'kulicky', 'cara', 'nohejbal', 'piskvorky', 'ctyri', 'mlyn', 'reversi', 'lode', 'posuvne', 'kviz', 'prsi', 'srdce', 'kostky', 'prase', 'kulecnik', 'bowling', 'minigolf', 'had', 'cihly', 'krtek', 'hokej', 'drift', 'sprint', 'stickball', 'doubledutch', 'sachy', 'gorodki', 'durak', 'balik', 'dondurma', 'okey', 'daruma', 'kendama', 'shogi', 'botao', 'dragonboat', 'mahjong', 'xiangqi', 'futevolei', 'pipa', 'domino', 'skat', 'truco', 'petanque', 'snooker', 'scopa', 'nard', 'congklak', 'loteria', 'yutnori', 'carrom'] as const;
 export type MinigameId = (typeof minigameIdValues)[number];
 
 /** Contract metadata of every minigame in content/minigames/catalog.yaml. */
@@ -100,5 +100,6 @@ export const minigameCatalog: Record<MinigameId, MinigameMeta> = {
   nard: { id: 'nard', engine: 'board', targetLengthS: 360, cities: ['tehran'], casinoLike: false },
   congklak: { id: 'congklak', engine: 'board', targetLengthS: 240, cities: ['jakarta'], casinoLike: false },
   loteria: { id: 'loteria', engine: 'cards', targetLengthS: 300, cities: ['mexicocity'], casinoLike: false },
+  yutnori: { id: 'yutnori', engine: 'board', targetLengthS: 360, cities: ['seoul'], casinoLike: false },
   carrom: { id: 'carrom', engine: 'flick', targetLengthS: 360, cities: ['mumbai'], casinoLike: false },
 };

@@ -1593,6 +1593,26 @@ export type MessageKey =
   | "loteriaCard_abanico"
   | "loteriaCard_escoba"
   | "loteriaCard_organillo"
+  | "mg_yutnori"
+  | "yutnoriRules1"
+  | "yutnoriRules2"
+  | "yutnoriRules3"
+  | "yutnoriThrow"
+  | "yutnoriDo"
+  | "yutnoriGae"
+  | "yutnoriGeol"
+  | "yutnoriYut"
+  | "yutnoriMo"
+  | "yutnoriBackDo"
+  | "yutnoriAgainYut"
+  | "yutnoriAgainMo"
+  | "yutnoriCaught"
+  | "yutnoriLost"
+  | "yutnoriPick"
+  | "yutnoriHome"
+  | "yutnoriDone"
+  | "yutnoriLeft"
+  | "yutnoriByRace"
   | "lm_corcovado_summit_title"
   | "lm_corcovado_summit_text"
   | "lm_sugarloaf_title"
@@ -2176,8 +2196,6 @@ export type MessageKey =
   | "lm_al_azhar_mosque_text"
   | "lm_al_muizz_street_title"
   | "lm_al_muizz_street_text"
-  | "lm_wikala_al_ghouri_title"
-  | "lm_wikala_al_ghouri_text"
   | "lm_bab_zuweila_title"
   | "lm_bab_zuweila_text"
   | "lm_bab_al_futuh_title"
@@ -2196,8 +2214,6 @@ export type MessageKey =
   | "lm_muhammad_ali_mosque_text"
   | "lm_ibn_tulun_mosque_title"
   | "lm_ibn_tulun_mosque_text"
-  | "lm_gayer_anderson_museum_title"
-  | "lm_gayer_anderson_museum_text"
   | "lm_manial_palace_title"
   | "lm_manial_palace_text"
   | "lm_nilometer_title"
@@ -2210,6 +2226,10 @@ export type MessageKey =
   | "lm_ben_ezra_synagogue_text"
   | "lm_amr_ibn_al_as_mosque_title"
   | "lm_amr_ibn_al_as_mosque_text"
+  | "lm_great_pyramid_title"
+  | "lm_great_pyramid_text"
+  | "lm_great_sphinx_title"
+  | "lm_great_sphinx_text"
   | "lm_sydney_harbour_bridge_title"
   | "lm_sydney_harbour_bridge_text"
   | "lm_circular_quay_title"
@@ -2310,6 +2330,106 @@ export type MessageKey =
   | "lm_design_district_text"
   | "lm_arsht_center_title"
   | "lm_arsht_center_text"
+  | "lm_wat_pho_title"
+  | "lm_wat_pho_text"
+  | "lm_wat_arun_title"
+  | "lm_wat_arun_text"
+  | "lm_golden_mount_title"
+  | "lm_golden_mount_text"
+  | "lm_giant_swing_title"
+  | "lm_giant_swing_text"
+  | "lm_loha_prasat_title"
+  | "lm_loha_prasat_text"
+  | "lm_pak_khlong_talat_title"
+  | "lm_pak_khlong_talat_text"
+  | "lm_phra_sumen_fort_title"
+  | "lm_phra_sumen_fort_text"
+  | "lm_yaowarat_road_title"
+  | "lm_yaowarat_road_text"
+  | "lm_wat_mangkon_title"
+  | "lm_wat_mangkon_text"
+  | "lm_wat_traimit_title"
+  | "lm_wat_traimit_text"
+  | "lm_hua_lamphong_title"
+  | "lm_hua_lamphong_text"
+  | "lm_talat_noi_title"
+  | "lm_talat_noi_text"
+  | "lm_sampeng_lane_title"
+  | "lm_sampeng_lane_text"
+  | "lm_lumphini_park_title"
+  | "lm_lumphini_park_text"
+  | "lm_mahanakhon_title"
+  | "lm_mahanakhon_text"
+  | "lm_erawan_shrine_title"
+  | "lm_erawan_shrine_text"
+  | "lm_assumption_cathedral_title"
+  | "lm_assumption_cathedral_text"
+  | "lm_haroon_mosque_title"
+  | "lm_haroon_mosque_text"
+  | "lm_sri_mariamman_title"
+  | "lm_sri_mariamman_text"
+  | "lm_wat_kalayanamit_title"
+  | "lm_wat_kalayanamit_text"
+  | "lm_santa_cruz_church_title"
+  | "lm_santa_cruz_church_text"
+  | "lm_old_customs_house_title"
+  | "lm_old_customs_house_text"
+  | "lm_museum_siam_title"
+  | "lm_museum_siam_text"
+  | "lm_khlong_ong_ang_title"
+  | "lm_khlong_ong_ang_text"
+  | "lm_tha_tien_title"
+  | "lm_tha_tien_text"
+  | "lm_gateway_of_india_title"
+  | "lm_gateway_of_india_text"
+  | "lm_csmt_mumbai_title"
+  | "lm_csmt_mumbai_text"
+  | "lm_rajabai_clock_tower_title"
+  | "lm_rajabai_clock_tower_text"
+  | "lm_flora_fountain_title"
+  | "lm_flora_fountain_text"
+  | "lm_marine_drive_mumbai_title"
+  | "lm_marine_drive_mumbai_text"
+  | "lm_girgaum_chowpatty_title"
+  | "lm_girgaum_chowpatty_text"
+  | "lm_hanging_gardens_mumbai_title"
+  | "lm_hanging_gardens_mumbai_text"
+  | "lm_kamala_nehru_park_title"
+  | "lm_kamala_nehru_park_text"
+  | "lm_banganga_tank_title"
+  | "lm_banganga_tank_text"
+  | "lm_haji_ali_dargah_title"
+  | "lm_haji_ali_dargah_text"
+  | "lm_mahalakshmi_temple_title"
+  | "lm_mahalakshmi_temple_text"
+  | "lm_mumba_devi_temple_title"
+  | "lm_mumba_devi_temple_text"
+  | "lm_crawford_market_title"
+  | "lm_crawford_market_text"
+  | "lm_csmvs_museum_title"
+  | "lm_csmvs_museum_text"
+  | "lm_jehangir_art_gallery_title"
+  | "lm_jehangir_art_gallery_text"
+  | "lm_david_sassoon_library_title"
+  | "lm_david_sassoon_library_text"
+  | "lm_afghan_church_title"
+  | "lm_afghan_church_text"
+  | "lm_st_thomas_cathedral_mumbai_title"
+  | "lm_st_thomas_cathedral_mumbai_text"
+  | "lm_keneseth_eliyahoo_title"
+  | "lm_keneseth_eliyahoo_text"
+  | "lm_oval_maidan_art_deco_title"
+  | "lm_oval_maidan_art_deco_text"
+  | "lm_churchgate_station_title"
+  | "lm_churchgate_station_text"
+  | "lm_wankhede_stadium_title"
+  | "lm_wankhede_stadium_text"
+  | "lm_sassoon_docks_title"
+  | "lm_sassoon_docks_text"
+  | "lm_wellington_fountain_title"
+  | "lm_wellington_fountain_text"
+  | "lm_mani_bhavan_title"
+  | "lm_mani_bhavan_text"
   | "mg_carrom"
   | "carromRules1"
   | "carromRules2"
@@ -2586,7 +2706,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     aboutOsm: "© OpenStreetMap contributors. K dispozici pod licencí Open Database License (ODbL 1.0).",
     aboutOverture: "Overture Maps Foundation, overturemaps.org (vydání {release}). Silnice, budovy, voda, využití území a hranice: ODbL 1.0, obsahují data OpenStreetMap.",
     aboutOverturePlaces: "Místa z Overture: většina zdrojů CDLA Permissive 2.0, data Foursquare Apache 2.0, AllThePlaces CC0 1.0. Místa slouží jen jako poloha a kategorie, jména ve hře jsou smyšlená.",
-    aboutCityData: "Městská open data ani výšky GHSL tento balíček města zatím nepoužívá; až je město přidá, objeví se tady.",
+    aboutCityData: "Kde Overture nemá výšku budovy, berou ji některé balíčky měst (Bombaj) z Global Human Settlement Layer: GHS-BUILT-H R2023A, © Evropská unie, 1995–2026, Společné výzkumné středisko (JRC), CC BY 4.0; výšky jsou zprůměrované po budovách. Městská open data zatím nepoužíváme.",
     aboutShareAlike: "Balíčky měst i pipeline, která je staví, jsou veřejné ve zdrojovém repozitáři, takže odvozená mapová databáze je k dispozici pod ODbL.",
     aboutPostcards: "Texty pohlednic jsou napsané pro hru; obrázky kreslí hra sama, žádné fotografie.",
     aboutPack: "Balíček města sestaven {built}",
@@ -3160,7 +3280,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_komsomolskaya_title: "Komsomolskaya Square",
     lm_komsomolskaya_text: "Náměstí, kde stojí vedle sebe tři velká nádraží, každé v jiném stylu. Vlaky odtud jezdí na sever, na východ i na Dálný východ.",
     ogTitle: "Metropole (GTT) – volná jízda po skutečných metropolích",
-    ogDescription: "New York, Praha, Tokio, Moskva, Istanbul, Rio, Hongkong, Havana, Paříž, Londýn, Berlín, Řím, Teherán, Jakarta, Buenos Aires a Mexico City v prohlížeči. Minihry z feedu, žádné násilí.",
+    ogDescription: "New York, Praha, Tokio, Moskva, Istanbul, Rio, Hongkong, Havana, Paříž, Londýn, Berlín, Řím, Teherán, Jakarta, Buenos Aires, Mexico City, Bangkok a Bombaj v prohlížeči. Minihry z feedu, žádné násilí.",
     mg_sachy: "Bulvárové šachy",
     mg_gorodki: "Gorodki",
     mg_durak: "Durak",
@@ -3918,6 +4038,26 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     loteriaCard_abanico: "El abanico",
     loteriaCard_escoba: "La escoba",
     loteriaCard_organillo: "El organillo",
+    mg_yutnori: "Yut nori",
+    yutnoriRules1: "Hoď čtyřmi hůlkami: kolik jich padne plochou stranou nahoru, o tolik stanic jde figurka (do 1, gae 2, geol 3, yut 4). Žádná plochá je mo, 5. Po yutu a mo házíš znovu.",
+    yutnoriRules2: "Klepni na figurku nebo na tácek domova a pak na cíl. Zastavíš-li na rohu, jdeš příště zkratkou po úhlopříčce; ze středu vede nejkratší cesta do cíle. Tvoje figurky na jedné stanici jdou dál spolu.",
+    yutnoriRules3: "Doskočíš-li na soupeře, jeho figurky jdou domů a ty házíš znovu. Označená hůlka sama plochou nahoru je zpětné do: o stanici zpět. Kdo první přivede všechny čtyři figurky kolem přes start, vyhrál.",
+    yutnoriThrow: "Hoď hůlkami",
+    yutnoriDo: "do 1",
+    yutnoriGae: "gae 2",
+    yutnoriGeol: "geol 3",
+    yutnoriYut: "yut 4",
+    yutnoriMo: "mo 5",
+    yutnoriBackDo: "zpětné do −1",
+    yutnoriAgainYut: "Yut! Házíš znovu",
+    yutnoriAgainMo: "Mo! Házíš znovu",
+    yutnoriCaught: "Vyhozeno! Házíš znovu",
+    yutnoriLost: "Zpětné do a nic na desce: propadá",
+    yutnoriPick: "Klepni na figurku a pak, kam má jít",
+    yutnoriHome: "Doma",
+    yutnoriDone: "V cíli",
+    yutnoriLeft: "Zbývá cesty: {you} : {rival}",
+    yutnoriByRace: "Došel čas: rozhoduje kratší zbývající cesta.",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "Žulový štít 710 metrů nad městem, na jehož vrcholu stojí socha s rozpřaženými pažemi. Z terasy na konci lesní silnice vidíš záliv, lagunu i všechny pláže najednou.",
     lm_sugarloaf_title: "Sugarloaf Mountain",
@@ -4501,8 +4641,6 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_al_azhar_mosque_text: "Založena roku 970, krátce po samotném městě, a vyrostla v jednu z nejstarších dosud fungujících univerzit na světě. Nad nádvořím z bílého mramoru se zvedá pět minaretů z různých století.",
     lm_al_muizz_street_title: "Al-Muizz Street",
     lm_al_muizz_street_text: "Hlavní ulice středověké Káhiry vede kilometr od brány k bráně kolem mešit, škol, kašen a paláců. Takhle hustá řada mamlúckých a fátimovských staveb nemá v islámském světě obdoby.",
-    lm_wikala_al_ghouri_title: "Wikala al-Ghouri",
-    lm_wikala_al_ghouri_text: "Zájezdní dům pro kupce postavený roku 1505 pro sultána al-Ghúrího má sklady dole a pokoje nahoře kolem vysokého dvora. Dnes se na dvoře konají večery hudby a točících se tanečníků tanoura.",
     lm_bab_zuweila_title: "Bab Zuweila",
     lm_bab_zuweila_text: "Jižní brána fátimovských hradeb z roku 1092, na jejíž věže o tři století později přibyly dva minarety. Z jejich vrcholu je výhled na kupole a střechy starého města.",
     lm_bab_al_futuh_title: "Bab al-Futuh",
@@ -4521,8 +4659,6 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_muhammad_ali_mosque_text: "Stavěla se od roku 1830 na nejvyšším místě citadely, s tenkými minarety a kaskádou kupolí v osmanském stylu. Podle alabastrových stěn se jí říká Alabastrová mešita a z dálky určuje panorama města.",
     lm_ibn_tulun_mosque_title: "Mosque of Ibn Tulun",
     lm_ibn_tulun_mosque_text: "Dokončena roku 879 a je nejstarší mešitou Káhiry v původní podobě. Obrovské nádvoří s arkádami obklopuje kašnu a na neobvyklý minaret vede zvenku točité schodiště.",
-    lm_gayer_anderson_museum_title: "Gayer-Anderson Museum",
-    lm_gayer_anderson_museum_text: "Dva domy ze šestnáctého a sedmnáctého století spojené u zdi mešity Ibn Túlúna. Sběratel je zaplnil koberci, nábytkem a kuriozitami a jejich pokoje s mřížovanými okny se objevily ve filmu s Jamesem Bondem.",
     lm_manial_palace_title: "Manial Palace",
     lm_manial_palace_text: "Princův palác na ostrově Roda stavěný od roku 1899 mísí osmanský, perský, maurský i evropský styl. Síně s obklady a vyřezávanými stropy stojí v zahradách s banyány a palmami.",
     lm_nilometer_title: "Nilometer",
@@ -4535,6 +4671,10 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_ben_ezra_synagogue_text: "Synagoga ve Staré Káhiře, jejíž sklad Geniza téměř tisíc let uchovával na 300 000 zlomků rukopisů. Vyprávějí o každodenním životě, obchodu a dopisech napříč středověkým Středomořím.",
     lm_amr_ibn_al_as_mosque_title: "Mosque of Amr ibn al-As",
     lm_amr_ibn_al_as_mosque_text: "Založena roku 642 v srdci Fustátu, prvního arabského hlavního města Egypta, a je nejstarším místem mešity v Africe. Mnohokrát přestavěná je dnes širokou síní se zhruba dvěma sty sloupy.",
+    lm_great_pyramid_title: "Great Pyramid of Giza",
+    lm_great_pyramid_text: "Postavena pro faraona Chufua kolem roku 2560 před naším letopočtem z asi dvou milionů kamenných bloků a téměř čtyři tisíce let byla nejvyšší stavbou na Zemi. Jako jediný ze sedmi divů starověkého světa stojí dodnes.",
+    lm_great_sphinx_title: "Great Sphinx of Giza",
+    lm_great_sphinx_text: "Lev s lidskou hlavou vytesaný přímo do vápencového podloží plošiny před více než 4 500 lety. Se 73 metry délky je největší sochou z jednoho kusu skály na světě a pouštní písek ho po staletí zasypával až po ramena.",
     lm_sydney_harbour_bridge_title: "Sydney Harbour Bridge",
     lm_sydney_harbour_bridge_text: "Ocelový oblouk otevřený v roce 1932, kterému Sydneyští dodnes říkají Ramínko. Mostovka nese osm jízdních pruhů, dvě koleje, chodník a cyklostezku 49 metrů nad přístavem.",
     lm_circular_quay_title: "Circular Quay",
@@ -4635,6 +4775,106 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_design_district_text: "Čtvrť bývalých nábytkových salonů proměněná v místo designu, umění pod širým nebem a odvážné architektury. Na jednom z náměstí stojí geodetická kupole Buckminstera Fullera.",
     lm_arsht_center_title: "Adrienne Arsht Center",
     lm_arsht_center_text: "Centrum múzických umění otevřené v roce 2006 podle návrhu architekta Césara Pelliho, s operou a koncertní síní po obou stranách bulváru. Na jeho náměstí zůstala zachovaná stará art deco věž.",
+    lm_wat_pho_title: "Wat Pho",
+    lm_wat_pho_text: "Jeden z nejstarších a největších chrámů Bangkoku s ležícím Buddhou dlouhým 46 metrů, pokrytým zlatými plátky. V jeho areálu dodnes učí tradiční škola thajské masáže.",
+    lm_wat_arun_title: "Wat Arun",
+    lm_wat_arun_text: "Chrám úsvitu na západním břehu řeky Čao Praja, jehož ústřední prang se zvedá asi 80 metrů. Věž je posázená kousky barevného porcelánu, který kdysi do Bangkoku připlul jako zátěž lodí.",
+    lm_golden_mount_title: "Wat Saket and the Golden Mount",
+    lm_golden_mount_text: "Umělý kopec se zlatou čedí na vrcholu, kam vede přes tři sta schodů kolem zvonů a malých svatyní. Z terasy je vidět na střechy starého města dokola.",
+    lm_giant_swing_title: "Giant Swing and Wat Suthat",
+    lm_giant_swing_text: "Vysoký červený rám z teaku, na kterém kdysi visela houpačka pro bráhmanskou slavnost, dávno už nekonanou. Za ním stojí Wat Suthat s velkým bronzovým Buddhou a jemně malovanými stěnami.",
+    lm_loha_prasat_title: "Loha Prasat",
+    lm_loha_prasat_text: "Kovový hrad chrámu Wat Ratchanatdaram z devatenáctého století se 37 železnými věžičkami. Úzké chodby vedou nahoru na vyhlídku nad starým městem.",
+    lm_pak_khlong_talat_title: "Pak Khlong Talat",
+    lm_pak_khlong_talat_text: "Květinový trh Bangkoku u řeky, nejrušnější přes noc. Hromady aksamitníků, jasmínu a orchidejí se tu prodávají po pytlích na girlandy a obětiny do chrámů.",
+    lm_phra_sumen_fort_title: "Phra Sumen Fort",
+    lm_phra_sumen_fort_text: "Bílá osmiboká pevnost z roku 1783, jedna ze dvou posledních zbylých z městských hradeb. Stojí v malém parku u řeky, kam lidé chodí večer za chladivým vánkem.",
+    lm_yaowarat_road_title: "Yaowarat Road",
+    lm_yaowarat_road_text: "Hlavní ulice bangkocké čínské čtvrti, lemovaná zlatnictvími a velkými štíty. Po setmění ji zaplní stánky s nudlemi, mořskými plody a sladkými dezerty.",
+    lm_wat_mangkon_title: "Wat Mangkon Kamalawat",
+    lm_wat_mangkon_text: "Největší čínský buddhistický chrám ve městě, založený v roce 1871 uprostřed čínské čtvrti. Kouř vonných tyčinek se vine kolem červených sloupů a zlacených soch, nejvíc o čínském Novém roce.",
+    lm_wat_traimit_title: "Wat Traimit",
+    lm_wat_traimit_text: "Chrám Zlatého Buddhy, sedící sochy z ryzího zlata vážící přes pět tun. Celá staletí byla schovaná pod sádrou, dokud ji v roce 1955 při stěhování neupustili a obal nepraskl.",
+    lm_hua_lamphong_title: "Hua Lamphong Station",
+    lm_hua_lamphong_text: "Staré hlavní nádraží otevřené v roce 1916 s velkou klenutou halou v italském novorenesančním slohu. Dálkové vlaky se přesunuly na nové nádraží, místní tu ale dál zastavují.",
+    lm_talat_noi_title: "Talat Noi",
+    lm_talat_noi_text: "Čtvrť úzkých uliček u řeky se starými čínskými obchodními domy a dílnami plnými použitých dílů motorů. Za rohy se dnes schovává pouliční umění a u vody stojí dům čínského klanu.",
+    lm_sampeng_lane_title: "Sampeng Lane",
+    lm_sampeng_lane_text: "Úzká velkoobchodní ulička čínskou čtvrtí, plná stánků s hračkami, látkami, korálky a sponkami do vlasů. Nosiči tu od rána protlačují davem naložené vozíky.",
+    lm_lumphini_park_title: "Lumphini Park",
+    lm_lumphini_park_text: "Velký zelený park v centru Bangkoku s jezerem, šlapadly a stinnými cestičkami. Po trávnících se procházejí velcí varani a ráno lidé u vody cvičí tai-či.",
+    lm_mahanakhon_title: "Mahanakhon",
+    lm_mahanakhon_text: "Věž vysoká 314 metrů dokončená v roce 2016, jejíž skleněný plášť vykrajuje spirála schodů jako z pixelů. Na vrcholu je terasa se skleněnou podlahou vysoko nad Silomem.",
+    lm_erawan_shrine_title: "Erawan Shrine",
+    lm_erawan_shrine_text: "Malá hinduistická svatyně Brahmy na rušné křižovatce z roku 1956. Návštěvníci tu nechávají girlandy a dřevěné sloníky a tanečnice tančí pro ty, kterým se splnilo přání.",
+    lm_assumption_cathedral_title: "Assumption Cathedral",
+    lm_assumption_cathedral_text: "Katolická katedrála Bangkoku z červených cihel z roku 1919 nedaleko řeky. Uvnitř se nad lodí klene modrý strop se zlatými hvězdami.",
+    lm_haroon_mosque_title: "Haroon Mosque",
+    lm_haroon_mosque_text: "Malá mešita u řeky ve čtvrti Bang Rak, přestavěná v roce 1934. Její bílé zdi se zelenými lemy hledí do úzkých uliček staré muslimské komunity.",
+    lm_sri_mariamman_title: "Sri Maha Mariamman Temple",
+    lm_sri_mariamman_text: "Hinduistický chrám, který na ulici Silom postavili tamilští přistěhovalci v sedmdesátých letech devatenáctého století. Věž nad branou je plná pestře malovaných bohů.",
+    lm_wat_kalayanamit_title: "Wat Kalayanamit",
+    lm_wat_kalayanamit_text: "Chrám na thonburském břehu s jednou z největších sedících soch Buddhy v zemi. Jeho vysoký sál a obří bronzový zvon jsou vidět z lodí na řece.",
+    lm_santa_cruz_church_title: "Santa Cruz Church",
+    lm_santa_cruz_church_text: "Katolický kostel s pastelovou kupolí, který v osmnáctém století založila portugalská komunita Thonburi a v roce 1916 ho přestavěla. V uličkách kolem se dodnes prodávají drobné koláčky po portugalsku.",
+    lm_old_customs_house_title: "Old Customs House",
+    lm_old_customs_house_text: "Vybledlá neoklasicistní budova z osmdesátých let devatenáctého století na břehu řeky, kde lodě kdysi platily clo. Její oprýskaná žlutá fasáda patří k nejfotografovanějším ve městě.",
+    lm_museum_siam_title: "Museum Siam",
+    lm_museum_siam_text: "Muzeum o thajské identitě v bývalé budově ministerstva z dvacátých let dvacátého století. Expozice jsou na hraní, s hrami, kostýmy a modely starého Bangkoku.",
+    lm_khlong_ong_ang_title: "Khlong Ong Ang",
+    lm_khlong_ong_ang_text: "Starý kanál městského příkopu, vyčištěný a v roce 2020 otevřený jako pěší ulice. Zdi podél vody pokrývají malby a některé večery se na březích rozloží noční trh.",
+    lm_tha_tien_title: "Tha Tien",
+    lm_tha_tien_text: "Stará čtvrť u přístaviště vedle Wat Pho s obchůdky se sušenými rybami a mořskými plody. Odsud jezdí přívoz na druhý břeh k Wat Arun.",
+    lm_gateway_of_india_title: "Gateway of India",
+    lm_gateway_of_india_text: "Čedičový oblouk na nábřeží Apollo Bunder, dokončený v roce 1924 ve směsi indického a islámského slohu. Ze schodů pod ním vyplouvají lodě na ostrov Elephanta.",
+    lm_csmt_mumbai_title: "Chhatrapati Shivaji Maharaj Terminus",
+    lm_csmt_mumbai_text: "Viktoriánsko-gotické nádraží dokončené v roce 1888, korunované velkou kamennou kupolí. Pod jeho zdobenými oblouky každý den projdou miliony dojíždějících.",
+    lm_rajabai_clock_tower_title: "Rajabai Clock Tower",
+    lm_rajabai_clock_tower_text: "Gotická univerzitní věž vysoká 85 metrů, dokončená v roce 1878 podle vzoru Big Benu. Její hodiny kdysi odbíjely melodie, které se během dne měnily.",
+    lm_flora_fountain_title: "Flora Fountain",
+    lm_flora_fountain_text: "Zdobená kašna z roku 1864 s římskou bohyní Florou na vrcholu, vytesaná z portlandského kamene. Stojí v srdci staré obchodní čtvrti, kde kdysi byla brána pevnosti.",
+    lm_marine_drive_mumbai_title: "Marine Drive",
+    lm_marine_drive_mumbai_text: "Nábřežní třída, která se tři kilometry stáčí podél zátoky Back Bay, lemovaná art deco domy. V noci kreslí její lampy oblouk, kterému se říká Královnin náhrdelník.",
+    lm_girgaum_chowpatty_title: "Girgaum Chowpatty",
+    lm_girgaum_chowpatty_text: "Městská pláž na konci Marine Drive, kam rodiny chodí večer na jídlo ze stánků a za mořským vánkem. Během svátku Ganéši sem do moře nesou obří sochy boha.",
+    lm_hanging_gardens_mumbai_title: "Hanging Gardens",
+    lm_hanging_gardens_mumbai_text: "Terasovité zahrady na vrcholu Malabar Hill, založené v roce 1881 nad vodní nádrží. Živé ploty jsou zastřižené do tvarů zvířat.",
+    lm_kamala_nehru_park_title: "Kamala Nehru Park",
+    lm_kamala_nehru_park_text: "Malý park na Malabar Hill se slavným výhledem na Back Bay a Marine Drive. Děti šplhají do obří betonové boty z dětské říkanky o stařence.",
+    lm_banganga_tank_title: "Banganga Tank",
+    lm_banganga_tank_text: "Prastará obdélná nádrž napájená pramenem, obklopená kamennými schody a malými chrámy. Podle legendy vytryskla tam, kde do země udeřil šíp.",
+    lm_haji_ali_dargah_title: "Haji Ali Dargah",
+    lm_haji_ali_dargah_text: "Bílá mešita a hrobka na ostrůvku v moři z roku 1431. Vede k ní úzká hráz, kterou při přílivu zalije voda.",
+    lm_mahalakshmi_temple_title: "Mahalakshmi Temple",
+    lm_mahalakshmi_temple_text: "Hinduistický chrám u moře zasvěcený bohyni bohatství. Uličky kolem jsou plné stánků s květinami, kokosy a sladkostmi na obětiny.",
+    lm_mumba_devi_temple_title: "Mumba Devi Temple",
+    lm_mumba_devi_temple_text: "Chrám bohyně Mumbádéví, patronky města, které po ní dostalo jméno. Stojí mezi rušnými tržními ulicemi Bhuléšvaru.",
+    lm_crawford_market_title: "Crawford Market",
+    lm_crawford_market_text: "Krytá tržnice z roku 1869 s hodinovou věží a kamennými vlysy rolníků. Pod vysokou železnou střechou se prodává ovoce, koření a potřeby do domácnosti.",
+    lm_csmvs_museum_title: "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+    lm_csmvs_museum_text: "Hlavní muzeum města, otevřené v roce 1922 pod velkou bílou kupolí v indosaracénském slohu. Jeho sály ukazují sochy, miniaturní malbu i přírodní vědy.",
+    lm_jehangir_art_gallery_title: "Jehangir Art Gallery",
+    lm_jehangir_art_gallery_text: "Galerie moderního indického umění otevřená v roce 1952 v Kala Ghodě. Umělci dodnes čekají roky, než v ní mohou vystavovat.",
+    lm_david_sassoon_library_title: "David Sassoon Library",
+    lm_david_sassoon_library_text: "Gotická knihovna ze žlutého kamene z roku 1870 s tichou zahradní čítárnou vzadu. Členové si tu uprostřed města dodnes čtou pod stromy.",
+    lm_afghan_church_title: "Afghan Church",
+    lm_afghan_church_text: "Gotický kostel v Colabě s vysokou věží, vysvěcený v roce 1858. Jeho barevná okna patří k nejkrásnějším ve městě.",
+    lm_st_thomas_cathedral_mumbai_title: "St. Thomas Cathedral",
+    lm_st_thomas_cathedral_mumbai_text: "Nejstarší anglikánský kostel Bombaje, otevřený v roce 1718 ve Fortu. Dal starému městu nulový bod, od kterého se kdysi měřily vzdálenosti.",
+    lm_keneseth_eliyahoo_title: "Keneseth Eliyahoo Synagogue",
+    lm_keneseth_eliyahoo_text: "Blankytně modrá synagoga postavená v roce 1884 v Kala Ghodě. Uvnitř má barevná okna z Anglie a dřevěnou galerii.",
+    lm_oval_maidan_art_deco_title: "Art Deco Row of the Oval Maidan",
+    lm_oval_maidan_art_deco_text: "Řada art deco činžovních domů z třicátých let, která přes zelenou pláň hledí na gotické budovy. Spolu jsou památkou světového dědictví.",
+    lm_churchgate_station_title: "Churchgate Station",
+    lm_churchgate_station_text: "Jižní konečná Západní železnice, pojmenovaná po staré kostelní bráně pevnosti. Její příměstské vlaky jsou ve špičce pověstně přeplněné.",
+    lm_wankhede_stadium_title: "Wankhede Stadium",
+    lm_wankhede_stadium_text: "Kriketový stadion u Marine Drive, otevřený v roce 1974. Ve dnech zápasů je řev diváků slyšet podél celého nábřeží.",
+    lm_sassoon_docks_title: "Sassoon Docks",
+    lm_sassoon_docks_text: "Jeden z nejstarších doků města z roku 1875, dnes ranní rybí trh. Rybářské lodě tu za úsvitu vykládají úlovek.",
+    lm_wellington_fountain_title: "Wellington Fountain",
+    lm_wellington_fountain_text: "Malá kamenná kašna z roku 1865 uprostřed rušného kruhového objezdu u Kala Ghody. Obklopují ji viktoriánské a art deco budovy.",
+    lm_mani_bhavan_title: "Mani Bhavan",
+    lm_mani_bhavan_text: "Tichý dům v zelené ulici, kde Gándhí bydlel při návštěvách města v letech 1917 až 1934. Dnes je to muzeum s jeho knihami a kolovratem.",
     mg_carrom: "Carrom",
     carromRules1: "Posuň úderník po své čáře dole, pak tahem po desce natoč míření, nebo klepni, kam chceš střílet. Potáhni pruh síly doprava a pusť.",
     carromRules2: "Potápěj své bílé kameny do rohových kapes. Když potopíš svůj, hraješ znovu. Červenou královnu musíš zakrýt: potop s ní nebo hned po ní svůj kámen, jinak se vrátí na střed.",
@@ -4909,7 +5149,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     aboutOsm: "© OpenStreetMap contributors. Available under the Open Database License (ODbL 1.0).",
     aboutOverture: "Overture Maps Foundation, overturemaps.org (release {release}). Roads, buildings, water, land use and boundaries: ODbL 1.0, they contain OpenStreetMap data.",
     aboutOverturePlaces: "Overture places: CDLA Permissive 2.0 for most sources; Foursquare data Apache 2.0, AllThePlaces CC0 1.0. Places are used only as positions and categories, names in the game are fictional.",
-    aboutCityData: "City open data and GHSL heights are not used in this city pack yet; when a city adds them, they are listed here.",
+    aboutCityData: "Where Overture has no building height, some city packs (Mumbai) take it from the Global Human Settlement Layer: GHS-BUILT-H R2023A, © European Union, 1995–2026, Joint Research Centre (JRC), CC BY 4.0; the heights are averaged per building. City open data are not used yet.",
     aboutShareAlike: "The city packs and the pipeline that builds them are public in the source repository, so the derived map database is available under ODbL.",
     aboutPostcards: "Postcard texts are written for the game; postcard pictures are drawn by the game, no photos are used.",
     aboutPack: "City pack built {built}",
@@ -5483,7 +5723,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_komsomolskaya_title: "Komsomolskaya Square",
     lm_komsomolskaya_text: "A square where three grand railway stations stand side by side, each in its own style. Trains leave from here for the north, the east and the far east.",
     ogTitle: "Metropole (GTT) – free driving through real cities",
-    ogDescription: "New York, Prague, Tokyo, Moscow, Istanbul, Rio, Hong Kong, Havana, Paris, London, Berlin, Rome, Tehran, Jakarta, Buenos Aires and Mexico City in your browser. Minigames from a feed, no violence.",
+    ogDescription: "New York, Prague, Tokyo, Moscow, Istanbul, Rio, Hong Kong, Havana, Paris, London, Berlin, Rome, Tehran, Jakarta, Buenos Aires, Mexico City, Bangkok and Mumbai in your browser. Minigames from a feed, no violence.",
     mg_sachy: "Boulevard chess",
     mg_gorodki: "Gorodki",
     mg_durak: "Durak",
@@ -6241,6 +6481,26 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     loteriaCard_abanico: "El abanico",
     loteriaCard_escoba: "La escoba",
     loteriaCard_organillo: "El organillo",
+    mg_yutnori: "Yut nori",
+    yutnoriRules1: "Throw the four sticks: as many as land flat side up, that many stations your piece goes (do 1, gae 2, geol 3, yut 4). None flat is mo, 5. After yut and mo you throw again.",
+    yutnoriRules2: "Tap a piece or your home tray, then a target. Stop on a corner and next time you take the shortcut along the diagonal; from the centre the shortest way leads home. Your pieces on one station move on together.",
+    yutnoriRules3: "Land on the opponent and its pieces go back home, and you throw again. The marked stick alone flat side up is back-do: one station back. Bring all four pieces round past the start first to win.",
+    yutnoriThrow: "Throw the sticks",
+    yutnoriDo: "do 1",
+    yutnoriGae: "gae 2",
+    yutnoriGeol: "geol 3",
+    yutnoriYut: "yut 4",
+    yutnoriMo: "mo 5",
+    yutnoriBackDo: "back-do −1",
+    yutnoriAgainYut: "Yut! Throw again",
+    yutnoriAgainMo: "Mo! Throw again",
+    yutnoriCaught: "Caught! Throw again",
+    yutnoriLost: "Back-do with nothing on the board: lost",
+    yutnoriPick: "Tap a piece, then where it goes",
+    yutnoriHome: "Home",
+    yutnoriDone: "Finished",
+    yutnoriLeft: "Way left: {you} : {rival}",
+    yutnoriByRace: "Out of time: the shorter way left decides.",
     lm_corcovado_summit_title: "Corcovado",
     lm_corcovado_summit_text: "A granite peak 710 metres above the city, crowned by a statue with open arms. From the terrace at the end of the forest road you see the bay, the lagoon and every beach at once.",
     lm_sugarloaf_title: "Sugarloaf Mountain",
@@ -6824,8 +7084,6 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_al_azhar_mosque_text: "Founded in 970, soon after the city itself, it grew into one of the oldest working universities in the world. Five minarets from different centuries rise above its white marble courtyard.",
     lm_al_muizz_street_title: "Al-Muizz Street",
     lm_al_muizz_street_text: "The main street of medieval Cairo runs a kilometre from gate to gate past mosques, schools, fountains and palaces. Its stretch of Mamluk and Fatimid buildings is one of the densest in the Islamic world.",
-    lm_wikala_al_ghouri_title: "Wikala al-Ghouri",
-    lm_wikala_al_ghouri_text: "A merchants' inn built in 1505 for the sultan al-Ghouri, with storerooms below and lodgings above a tall courtyard. Today the courtyard hosts evenings of music and whirling tanoura dancers.",
     lm_bab_zuweila_title: "Bab Zuweila",
     lm_bab_zuweila_text: "The southern gate of the Fatimid walls, built in 1092, with two minarets added on its towers three centuries later. Climbing them gives a view over the domes and roofs of the old city.",
     lm_bab_al_futuh_title: "Bab al-Futuh",
@@ -6844,8 +7102,6 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_muhammad_ali_mosque_text: "Built from 1830 on the highest point of the Citadel, with pencil-thin minarets and cascading domes in Ottoman style. Its alabaster walls gave it the name Alabaster Mosque, and it marks the skyline from afar.",
     lm_ibn_tulun_mosque_title: "Mosque of Ibn Tulun",
     lm_ibn_tulun_mosque_text: "Finished in 879, it is the oldest mosque in Cairo that keeps its original form. A vast arcaded courtyard surrounds a fountain, and an outside spiral staircase winds up its unusual minaret.",
-    lm_gayer_anderson_museum_title: "Gayer-Anderson Museum",
-    lm_gayer_anderson_museum_text: "Two sixteenth- and seventeenth-century houses joined together against the wall of Ibn Tulun. A collector filled them with carpets, furniture and curios, and their latticed rooms appeared in a James Bond film.",
     lm_manial_palace_title: "Manial Palace",
     lm_manial_palace_text: "A prince's palace on Roda Island built from 1899, mixing Ottoman, Persian, Moorish and European styles. Its halls of tiles and carved ceilings stand among gardens of banyan trees and palms.",
     lm_nilometer_title: "Nilometer",
@@ -6858,6 +7114,10 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_ben_ezra_synagogue_text: "A synagogue in Old Cairo whose storeroom, the Geniza, kept some 300,000 manuscript fragments for nearly a thousand years. They tell of everyday life, trade and letters across the medieval Mediterranean.",
     lm_amr_ibn_al_as_mosque_title: "Mosque of Amr ibn al-As",
     lm_amr_ibn_al_as_mosque_text: "Founded in 642 at the heart of Fustat, the first Arab capital of Egypt, it is the oldest mosque site in Africa. Rebuilt many times, it is now a wide hall of some two hundred columns.",
+    lm_great_pyramid_title: "Great Pyramid of Giza",
+    lm_great_pyramid_text: "Built for the pharaoh Khufu around 2560 BC from some two million stone blocks, it was the tallest structure on Earth for almost four thousand years. It is the last of the Seven Wonders of the Ancient World still standing.",
+    lm_great_sphinx_title: "Great Sphinx of Giza",
+    lm_great_sphinx_text: "A lion with a human head, carved straight from the limestone bedrock of the plateau more than 4,500 years ago. At 73 metres long it is the largest monolithic statue in the world, and for centuries desert sand buried it up to the shoulders.",
     lm_sydney_harbour_bridge_title: "Sydney Harbour Bridge",
     lm_sydney_harbour_bridge_text: "The steel arch opened in 1932 and Sydneysiders still call it the Coathanger. Its deck carries eight traffic lanes, two railway tracks, a footway and a cycleway 49 metres above the harbour.",
     lm_circular_quay_title: "Circular Quay",
@@ -6958,6 +7218,106 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_design_district_text: "A neighbourhood of former furniture showrooms turned into a quarter of design, public art and bold architecture. A geodesic dome by Buckminster Fuller stands in one of its squares.",
     lm_arsht_center_title: "Adrienne Arsht Center",
     lm_arsht_center_text: "A centre for the performing arts opened in 2006, designed by the architect César Pelli, with an opera house and a concert hall on either side of the boulevard. An old art deco tower is kept on its plaza.",
+    lm_wat_pho_title: "Wat Pho",
+    lm_wat_pho_text: "One of the oldest and largest temples of Bangkok, home to a reclining Buddha 46 metres long covered in gold leaf. Its grounds also hold a traditional school of Thai massage that still teaches today.",
+    lm_wat_arun_title: "Wat Arun",
+    lm_wat_arun_text: "The Temple of Dawn on the west bank of the Chao Phraya, its central prang rising about 80 metres. The tower is studded with pieces of coloured porcelain that once came to Bangkok as ships' ballast.",
+    lm_golden_mount_title: "Wat Saket and the Golden Mount",
+    lm_golden_mount_text: "An artificial hill with a golden chedi on top, reached by more than three hundred steps that wind past bells and small shrines. From the terrace you see the old city roofs all around.",
+    lm_giant_swing_title: "Giant Swing and Wat Suthat",
+    lm_giant_swing_text: "A tall red frame of teak that once held a swing for a Brahmin festival, long since stopped. Behind it stands Wat Suthat with its great bronze Buddha and finely painted walls.",
+    lm_loha_prasat_title: "Loha Prasat",
+    lm_loha_prasat_text: "The Metal Castle of Wat Ratchanatdaram, built in the nineteenth century with 37 iron spires. Its narrow corridors lead up to a viewpoint over the old town.",
+    lm_pak_khlong_talat_title: "Pak Khlong Talat",
+    lm_pak_khlong_talat_text: "The flower market of Bangkok by the river, busiest through the night. Heaps of marigolds, jasmine and orchids are sold here by the sack for garlands and temple offerings.",
+    lm_phra_sumen_fort_title: "Phra Sumen Fort",
+    lm_phra_sumen_fort_text: "A white octagonal fort from 1783, one of the last two left of the old city wall. It stands in a small riverside park where people come for the evening breeze.",
+    lm_yaowarat_road_title: "Yaowarat Road",
+    lm_yaowarat_road_text: "The main street of the Chinatown of Bangkok, lined with gold shops and big signs. After dark it fills with food stalls selling noodles, seafood and sweet desserts.",
+    lm_wat_mangkon_title: "Wat Mangkon Kamalawat",
+    lm_wat_mangkon_text: "The largest Chinese Buddhist temple of the city, founded in 1871 in the heart of Chinatown. Incense smoke drifts past red pillars and gilded figures, busiest at the Chinese New Year.",
+    lm_wat_traimit_title: "Wat Traimit",
+    lm_wat_traimit_text: "The temple of the Golden Buddha, a seated figure of solid gold weighing more than five tonnes. It was hidden under plaster for centuries until a fall during a move in 1955 cracked the cover.",
+    lm_hua_lamphong_title: "Hua Lamphong Station",
+    lm_hua_lamphong_text: "The old central railway station, opened in 1916 with a great arched hall in the Italian Neo-Renaissance style. Long-distance trains have moved to a new terminus, but local trains still stop here.",
+    lm_talat_noi_title: "Talat Noi",
+    lm_talat_noi_text: "A riverside quarter of narrow lanes, old Chinese shophouses and workshops full of used engine parts. Street art now hides around its corners next to a Chinese clan house by the water.",
+    lm_sampeng_lane_title: "Sampeng Lane",
+    lm_sampeng_lane_text: "A narrow wholesale lane through Chinatown, packed with stalls of toys, fabric, beads and hair clips. Porters push loaded trolleys through the crowd from morning on.",
+    lm_lumphini_park_title: "Lumphini Park",
+    lm_lumphini_park_text: "The large green park of central Bangkok, with a lake, paddle boats and shaded paths. Large monitor lizards wander its lawns, and in the morning people do tai chi by the water.",
+    lm_mahanakhon_title: "Mahanakhon",
+    lm_mahanakhon_text: "A 314-metre tower completed in 2016, its glass skin cut away in a spiral of pixel-like steps. At the top there is a glass-floored terrace high above Silom.",
+    lm_erawan_shrine_title: "Erawan Shrine",
+    lm_erawan_shrine_text: "A small Hindu shrine to Brahma at a busy crossroads, built in 1956. Visitors leave garlands and small wooden elephants, and dancers perform for those whose wishes came true.",
+    lm_assumption_cathedral_title: "Assumption Cathedral",
+    lm_assumption_cathedral_text: "The Catholic cathedral of Bangkok, built in red brick in 1919 near the river. Inside, a vaulted blue ceiling with golden stars arches over the nave.",
+    lm_haroon_mosque_title: "Haroon Mosque",
+    lm_haroon_mosque_text: "A small mosque by the river, rebuilt in 1934 in the Bang Rak quarter. Its white walls and green trim face the narrow lanes of an old Muslim community.",
+    lm_sri_mariamman_title: "Sri Maha Mariamman Temple",
+    lm_sri_mariamman_text: "A Hindu temple built by Tamil migrants in the 1870s on Silom Road. Its tower above the gate is crowded with brightly painted gods.",
+    lm_wat_kalayanamit_title: "Wat Kalayanamit",
+    lm_wat_kalayanamit_text: "A temple on the Thonburi bank with one of the largest seated Buddha images in the country. Its tall hall and huge bronze bell are visible from boats on the river.",
+    lm_santa_cruz_church_title: "Santa Cruz Church",
+    lm_santa_cruz_church_text: "A Catholic church with a pastel dome, founded by the Portuguese community of Thonburi in the eighteenth century and rebuilt in 1916. The lanes around it still sell small Portuguese-style cakes.",
+    lm_old_customs_house_title: "Old Customs House",
+    lm_old_customs_house_text: "A faded neoclassical building from the 1880s on the riverbank, where ships once paid their duties. Its peeling yellow facade is one of the most photographed in the city.",
+    lm_museum_siam_title: "Museum Siam",
+    lm_museum_siam_text: "A museum about Thai identity in a former ministry building from the 1920s. Its exhibits are hands-on, with games, costumes and models of old Bangkok.",
+    lm_khlong_ong_ang_title: "Khlong Ong Ang",
+    lm_khlong_ong_ang_text: "An old canal of the city moat, cleaned up and opened as a walking street in 2020. Murals cover the walls along the water, and on some evenings a night market sets up on its banks.",
+    lm_tha_tien_title: "Tha Tien",
+    lm_tha_tien_text: "An old pier quarter beside Wat Pho with shophouses selling dried fish and seafood. Cross-river ferries leave from here for Wat Arun on the far bank.",
+    lm_gateway_of_india_title: "Gateway of India",
+    lm_gateway_of_india_text: "A basalt arch on the waterfront of Apollo Bunder, completed in 1924 in a mix of Indian and Islamic styles. Boats to Elephanta Island leave from the steps below it.",
+    lm_csmt_mumbai_title: "Chhatrapati Shivaji Maharaj Terminus",
+    lm_csmt_mumbai_text: "A Victorian Gothic railway station finished in 1888, crowned by a great stone dome. Millions of commuters pass under its carved arches every day.",
+    lm_rajabai_clock_tower_title: "Rajabai Clock Tower",
+    lm_rajabai_clock_tower_text: "An 85-metre Gothic tower of the university, completed in 1878 and modelled on Big Ben. Its clock once chimed tunes that changed through the day.",
+    lm_flora_fountain_title: "Flora Fountain",
+    lm_flora_fountain_text: "An ornate fountain of 1864 with the Roman goddess Flora on top, carved from Portland stone. It stands at the heart of the old business district, where the Fort's gate once was.",
+    lm_marine_drive_mumbai_title: "Marine Drive",
+    lm_marine_drive_mumbai_text: "A seafront road curving for three kilometres along Back Bay, lined with Art Deco houses. At night its street lights draw a curve that people call the Queen's Necklace.",
+    lm_girgaum_chowpatty_title: "Girgaum Chowpatty",
+    lm_girgaum_chowpatty_text: "A city beach at the end of Marine Drive, where families come in the evening for snacks and the sea breeze. During the Ganesh festival huge idols are carried here into the sea.",
+    lm_hanging_gardens_mumbai_title: "Hanging Gardens",
+    lm_hanging_gardens_mumbai_text: "Terraced gardens on the top of Malabar Hill, laid out in 1881 over a water reservoir. Hedges are clipped into the shapes of animals.",
+    lm_kamala_nehru_park_title: "Kamala Nehru Park",
+    lm_kamala_nehru_park_text: "A small park on Malabar Hill with a famous view of Back Bay and Marine Drive. Children climb into a giant concrete shoe, the Old Woman's Shoe from the nursery rhyme.",
+    lm_banganga_tank_title: "Banganga Tank",
+    lm_banganga_tank_text: "An ancient rectangular water tank fed by a spring, surrounded by stone steps and small temples. According to legend it sprang up where an arrow struck the ground.",
+    lm_haji_ali_dargah_title: "Haji Ali Dargah",
+    lm_haji_ali_dargah_text: "A white mosque and tomb on an islet in the sea, built in 1431. A narrow causeway leads to it, and at high tide the water covers the path.",
+    lm_mahalakshmi_temple_title: "Mahalakshmi Temple",
+    lm_mahalakshmi_temple_text: "A Hindu temple by the sea dedicated to the goddess of wealth. Its lanes are full of stalls selling flowers, coconuts and sweets for offerings.",
+    lm_mumba_devi_temple_title: "Mumba Devi Temple",
+    lm_mumba_devi_temple_text: "The temple of the goddess Mumbadevi, the patron of the city, which took its name from her. It stands among the busy market streets of Bhuleshwar.",
+    lm_crawford_market_title: "Crawford Market",
+    lm_crawford_market_text: "A covered market from 1869 with a clock tower and stone friezes of farmers. Fruit, spices and household goods are sold under its high iron roof.",
+    lm_csmvs_museum_title: "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+    lm_csmvs_museum_text: "The main museum of the city, opened in 1922 under a large white dome in the Indo-Saracenic style. Its halls show sculpture, miniature paintings and natural history.",
+    lm_jehangir_art_gallery_title: "Jehangir Art Gallery",
+    lm_jehangir_art_gallery_text: "A gallery of modern Indian art opened in 1952 in Kala Ghoda. Artists still queue for years to show in its halls.",
+    lm_david_sassoon_library_title: "David Sassoon Library",
+    lm_david_sassoon_library_text: "A Gothic library of yellow stone from 1870 with a quiet garden reading room behind it. Members still read under its trees in the middle of the city.",
+    lm_afghan_church_title: "Afghan Church",
+    lm_afghan_church_text: "A Gothic church in Colaba with a tall spire, consecrated in 1858. Its stained glass windows are among the finest in the city.",
+    lm_st_thomas_cathedral_mumbai_title: "St. Thomas Cathedral",
+    lm_st_thomas_cathedral_mumbai_text: "The oldest Anglican church of Mumbai, opened in 1718 in the Fort. It gave the old city its zero point, from which distances were once measured.",
+    lm_keneseth_eliyahoo_title: "Keneseth Eliyahoo Synagogue",
+    lm_keneseth_eliyahoo_text: "A sky-blue synagogue built in 1884 in Kala Ghoda. Inside it has stained glass windows from England and a wooden gallery.",
+    lm_oval_maidan_art_deco_title: "Art Deco Row of the Oval Maidan",
+    lm_oval_maidan_art_deco_text: "A row of Art Deco apartment houses from the 1930s facing the Gothic buildings across a green field. Together they are a World Heritage Site.",
+    lm_churchgate_station_title: "Churchgate Station",
+    lm_churchgate_station_text: "The southern terminus of the Western Railway, named after the old church gate of the Fort. Its suburban trains are famous for being packed at rush hour.",
+    lm_wankhede_stadium_title: "Wankhede Stadium",
+    lm_wankhede_stadium_text: "A cricket ground near Marine Drive, opened in 1974. On match days the roar of the crowd can be heard along the seafront.",
+    lm_sassoon_docks_title: "Sassoon Docks",
+    lm_sassoon_docks_text: "One of the oldest docks of the city, built in 1875, now the morning fish market. Fishing boats unload their catch here at dawn.",
+    lm_wellington_fountain_title: "Wellington Fountain",
+    lm_wellington_fountain_text: "A small stone fountain of 1865 in the middle of a busy roundabout near Kala Ghoda. It is surrounded by Victorian and Art Deco buildings.",
+    lm_mani_bhavan_title: "Mani Bhavan",
+    lm_mani_bhavan_text: "A quiet house on a leafy street where Gandhi stayed on his visits to the city between 1917 and 1934. It is now a museum with his books and a spinning wheel.",
     mg_carrom: "Carrom",
     carromRules1: "Slide the striker along your line at the bottom, then drag over the board to turn the aim or tap where you want to shoot. Pull the power bar to the right and let go.",
     carromRules2: "Pocket your white coins in the corner pockets. Pocketing one of your own lets you shoot again. The red queen must be covered: pocket one of your coins with her or right after her, otherwise she goes back to the centre.",

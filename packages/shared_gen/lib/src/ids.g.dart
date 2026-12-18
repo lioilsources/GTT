@@ -21,9 +21,9 @@ enum CityId {
   buenosaires('buenosaires', "Buenos Aires"),
   mexicocity('mexicocity', "Mexico City"),
   bangkok('bangkok', "Bangkok"),
+  mumbai('mumbai', "Mumbai"),
   cairo('cairo', "Cairo"),
   miami('miami', "Miami"),
-  mumbai('mumbai', "Mumbai"),
   sydney('sydney', "Sydney"),
   ;
 
@@ -227,6 +227,7 @@ enum MinigameId {
   nard('nard'),
   congklak('congklak'),
   loteria('loteria'),
+  yutnori('yutnori'),
   carrom('carrom'),
   ;
 
@@ -302,5 +303,6 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.nard: MinigameMeta(id: 'nard', engine: 'board', targetLengthS: 360, cities: ['tehran'], casinoLike: false),
   MinigameId.congklak: MinigameMeta(id: 'congklak', engine: 'board', targetLengthS: 240, cities: ['jakarta'], casinoLike: false),
   MinigameId.loteria: MinigameMeta(id: 'loteria', engine: 'cards', targetLengthS: 300, cities: ['mexicocity'], casinoLike: false),
+  MinigameId.yutnori: MinigameMeta(id: 'yutnori', engine: 'board', targetLengthS: 360, cities: ['seoul'], casinoLike: false),
   MinigameId.carrom: MinigameMeta(id: 'carrom', engine: 'flick', targetLengthS: 360, cities: ['mumbai'], casinoLike: false),
 };
