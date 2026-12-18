@@ -71,7 +71,7 @@ placený balíček (`docs/city-purchases.md`).
 | X1 | Rozsah mapy | Downtown (Wust el-Balad, Talaat Harb, Egyptské muzeum), Bulaq, ostrov Zamalek s Káhirskou věží a operou, Garden City, Corniche, ostrov Roda s Nilometrem, koptská Stará Káhira (Visutý kostel, synagoga Ben Ezra, mešita Amra), islámská Káhira (Al-Azhar, Khan el-Khalili, Al-Muizz, Bab Zuweila, Bab al-Futuh), park Al-Azhar, citadela s mešitou Muhammada Alího, mešity sultána Hasana a Ibn Túlúna; asi 38 km². Gíza s pyramidami **už teď** (Ol1n 18. 12.): koridor podél Pyramids Road (Al Ahram Street) od náměstí Giza na plošinu s pyramidami a Sfingou, celkem asi 48 km²; Velká pyramida a Sfinga mezi 25 hero místo Muzea Gayer-Anderson a Wikaly al-Ghouri, pyramidy jako ruční jehlany (`models.yaml`), fotomísto u Sfingy místo průčelí Visutého kostela (`docs/citypack.md`) |
 | X2 | Start | Corniche el-Nil u mostu Qasr al-Nil směr sever k Zamaleku |
 | X3 | Styl | V – mašrabíja a nilský prach (jiný než A–U) |
-| X4 | Výšky budov | Overture, default 18 m (husté činžáky o pěti až deseti patrech, nízká islámská Káhira); terén AWS Terrain Tiles (povrchový model, krok `clean`), výběžek Mokattamu pod citadelou |
+| X4 | Výšky budov | Overture, pak GHSL (`height_sources: [overture, ghsl]`, od 2026-12-18), default 18 m jen kde chybí obojí; terén AWS Terrain Tiles (povrchový model, krok `clean`), výběžek Mokattamu pod citadelou |
 | X5 | Jména podniků | fiktivní (R10); mešity, kostely, synagoga, brány, muzea, trhy a parky skutečným jménem; bez hotelů na Corniche, bank a obchodních domů |
 | X6 | Jména ulic | anglicky nebo latinkou z Overture (`name_langs: [en, ar-Latn]`); jména v arabském písmu padají, klienti to písmo nemají (jako Teherán); titulky pohlednic latinkou v obou jazycích |
 | X7 | Citlivá místa | bez parlamentu, ministerstev, paláce Abdeen, budovy Maspero, velvyslanectví v Garden City, policejních a vojenských objektů; Tahrir jen jako náměstí bez demonstrací a pomníků; citadela jen s mešitou Muhammada Alího a hradbami, bez vojenského a policejního muzea; mešity, kostely a synagoga jen zvenku; žádné vlajky ani politické symboly |
@@ -85,7 +85,7 @@ placený balíček (`docs/city-purchases.md`).
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | shared/cairo-pack, shared/cairo-giza | hotovo (pack-cairo-f50b62663f7d s Gízou, 6,2 MB, validate projde) |
+| 1 balíček | shared/cairo-pack, shared/cairo-giza, shared/cairo-ghsl | hotovo (pack-cairo-283d4823c82f s Gízou a výškami GHSL, 6,3 MB, validate projde) |
 | 2 klienti | #757 #759 #761 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-cairo-a11df20a1903) |
 | 3 styl V | shared/cairo-clients | paleta V1 (`color.city.cairo`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
