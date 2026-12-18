@@ -109,10 +109,10 @@ packs:
         sha256: c641b6c8af939c83e12d6e2d3b8bc1bf725f121b797b7c27a7606ac1324a5c7b
         overture_release: 2026-11-18.0
     seoul:
-        version: fb8c30e3c8ea
-        tag: pack-seoul-fb8c30e3c8ea
-        asset: seoul-fb8c30e3c8ea.tar.gz
-        sha256: fb8c30e3c8eab54b378fb507ff56e6f84e563fb51ac1df0ee78976515e38b007
+        version: 864477fb20bc
+        tag: pack-seoul-864477fb20bc
+        asset: seoul-864477fb20bc.tar.gz
+        sha256: 864477fb20bc0680647aef3d1d1e22a8ef52cd34e27b712fe5df5ca9816741dd
         overture_release: 2026-11-18.0
     sydney:
         version: 1a078be8e108
