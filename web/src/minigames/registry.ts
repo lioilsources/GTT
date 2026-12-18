@@ -61,6 +61,7 @@ import { yutnori } from './yutnori/game';
 import { makruk } from './makruk/game';
 import { tawla } from './tawla/game';
 import { carrom } from './carrom/game';
+import { kriket } from './kriket/game';
 
 /** Minigames this client implements; the Gallery greys out the rest. */
 export const minigames: Partial<Record<MinigameId, (env: MinigameEnv) => Minigame>> = {
@@ -125,4 +126,5 @@ export const minigames: Partial<Record<MinigameId, (env: MinigameEnv) => Minigam
   makruk,
   tawla,
   carrom,
+  kriket,
 };
