@@ -207,6 +207,19 @@ void main() {
     expect(p.inks, isEmpty);
   });
 
+  test('mexicocity maps color.city.mexicocity: own skin, cast shadows, no inks', () {
+    final p = Palette.forCity('mexicocity');
+    expect(identical(p, Palette.day), isFalse);
+    expect(p.land, const Color(Tokens.colorCityMexicocityLand));
+    expect(p.water, const Color(Tokens.colorCityMexicocityWater));
+    expect(p.asphalt, const Color(Tokens.colorCityMexicocityAsphalt));
+    expect(p.landmark, const Color(Tokens.colorCityMexicocityLandmark));
+    expect(p.facades, [for (final c in Tokens.colorCityMexicocityFacades) Color(c)]);
+    expect(p.roof, const Color(Tokens.colorCityMexicocityRoof));
+    expect(p.castShadow, const Color(Tokens.colorCityMexicocityCastShadow));
+    expect(p.inks, isEmpty);
+  });
+
   test('unknown city falls back to color.world.day', () {
     final p = Palette.forCity('atlantis');
     expect(identical(p, Palette.day), isTrue);
