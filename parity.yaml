@@ -1469,3 +1469,12 @@
   lead: flutter
   flutter: done
   web: done
+
+- id: F-210
+  name: "Lotería (Mexico City local, engine cards, vlastní sada 54 obrázkových karet, tabulka 4 × 4 proti třem NPC, tři kola, bez sázek)"
+  level: P0
+  spec: specs/minigames/loteria.md@1
+  vectors: vectors/loteria.json
+  lead: web
+  flutter: todo
+  web: todo
