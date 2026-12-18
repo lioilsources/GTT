@@ -164,8 +164,8 @@ skutečného sklonu; strop dává `max_grade.alley` 0,33 / převýšení 2,0).
 - **Čtvrti**: Overture `divisions` pokrývá Midtown jen komunitními obvody a pár mikročtvrtěmi →
   ruční `districts.yaml` na manhattanské mřížce (obdélníky ulice × avenue, první shoda vyhrává).
 - **Výšky**: Overture má výšku u ~98 % budov Midtownu, NYC Building Footprints proto nejsou zapojené
-  (`height_sources: [overture]`). GHSL doplňuje výšky obrysům bez výšky (viz „Výšky z GHSL“, zatím
-  jen Bombaj); generování hmot z GHSL tam, kde obrysy chybí, není hotové.
+  (`height_sources: [overture]`). GHSL doplňuje výšky obrysům bez výšky (viz „Výšky z GHSL“, Bombaj
+  a Soul); generování hmot z GHSL tam, kde obrysy chybí, není hotové.
 - **DuckDB vs go-duckdb**: zvolena CLI binárka (bez CGO). DuckDB 2.0 vyžaduje `SET geometry_always_xy = true`.
 
 ## Midtown v číslech (M0)
@@ -1066,7 +1066,7 @@ The Rocks a Circular Quay, Bennelong Point s Operou, Royal Botanic Garden a Doma
 Chair, CBD, Hyde Park, Darling Harbour, Barangaroo, Pyrmont, Ultimo s Glebe Island a Anzac Bridge,
 Haymarket, Surry Hills, Woolloomooloo a Potts Point, přes Harbour Bridge Milsons Point, Kirribilli
 a North Sydney, mezi nimi Port Jackson (`plans/M24_SYDNEY.md` X1, asi 27 km² včetně přístavu):
-10 042 uzlů, 11 753 hran (4 096 ponechaných), 13 794 hmot budov, 472 chunků, 56 spotů, žádné
+10 042 uzlů, 11 753 hran (4 096 ponechaných), 13 794 hmot budov, 472 chunků, 57 spotů, žádné
 tramvaje, 15 058 stromů (OSM 6 750, zbytek Poissonův výsev), 36 tras trajektů po přístavu, balíček
 2,7 MB (log `publish`; rozbalený 3,7 MB, chunky 2,9 MB, LOD 396 kB), daleko pod cílem 12 MB (X11).
 Fetch ~7 min, build bez fetch ~8 min (z toho krok `elevation` 7 min). Jízda vlevo.
@@ -1093,10 +1093,53 @@ Fetch ~7 min, build bez fetch ~8 min (z toho krok `elevation` 7 min). Jízda vle
   hřbetech, částečně šum povrchového modelu). Silnice mimo terén > 0,15 m 103 z 66 438 vzorků,
   terén nad silnicí 425 z 247 719, pod souběžnou silnicí 0,36 %.
 - **Mosty:** Harbour Bridge nese v Overture jméno Bradfield Highway (`deck_name`,
-  `deck_height_m` 49); Anzac Bridge a Pyrmont Bridge (pěší) jako v datech. Estakáda Pier Street
+  `deck_height_m` 49; v `graph_z.pb` má hlavní pole mostu 49,0 m nad hladinou, ověřeno v balíčku
+  1a078be8e108); Anzac Bridge a Pyrmont Bridge (pěší) jako v datech. Estakáda Pier Street
   v Ultimu přechází Harris Street hned za nájezdem a po clampu sklonu jí zbude asi 1 m (17 vzorků),
   proto `validate_terrain: {low_deck_samples: 20}` jako Paříž; 347 vzorků mostů pod plnou podjezdnou
   výškou (jen varování).
 - **Trajekty a vlaky:** 36 tras v `ferries.pb`; přístaviště Circular Quay, Barangaroo, Pyrmont Bay,
-  Milsons Point a McMahons Point jsou spoty `kind: ferry` bez dopravce (X9). 12 vstupů vlaků
-  a metra (`kind: subway`, jen jméno stanice), Victoria Cross místo Gadigal (domorodé jméno, X7).
+  Milsons Point a McMahons Point jsou spoty `kind: ferry` bez dopravce (X9). 13 vstupů vlaků
+  a metra (`kind: subway`, jen jméno stanice), mezi nimi Gadigal pod Pitt Street pod oficiálním
+  jménem (rozhodnutí Ol1n 2026-12-18) a Victoria Cross v North Sydney.
+
+## Soul v číslech (M25)
+
+Jongno pod Gyeongbokgungem (bez Cheong Wa Dae, X7), Seochon, Bukchon a Samcheong-dong, Changdeokgung,
+Changgyeonggung a Jongmyo, Insadong a Ikseon-dong, Sejong-daero, Cheonggyecheon, Euljiro, Myeongdong,
+Jung-gu s Deoksugungem, Sungnyemun a nádraží Soul, Dongdaemun s DDP a trhem Gwangjang, Naksan a Namsan
+s věží (`plans/M25_SOUL.md` X1, 25 km²): 8 919 uzlů, 11 449 hran (3 160 ponechaných), 22 246 hmot
+budov, 426 chunků, 52 spotů, žádné tramvaje ani trajekty, 33 728 stromů (OSM 1 276, zbytek Poissonův
+výsev), balíček 4,0 MB (archiv 3,1 MB, chunky 3,2 MB, LOD 404 kB), daleko pod cílem 12 MB (X11).
+Jízda vpravo. Fetch ~9 min, build bez fetch ~15 s.
+
+- **Jména:** `name_langs: [en, ko-Latn]`, obráceně než X6: v Overture je `en` oficiální romanizace
+  uličních tabulí u 6 665 z 11 919 silnic (Jong-ro, Sejong-daero 7-gil), `ko-Latn` jen u 1 093
+  a nejednotně (Jongno, Sajingno, „Sejong-daero chil-gil“). Hangul padá, klienti nemají CJK písmo.
+  `name_block` skrývá u parků hotely (Hotel Shilla Sculpture Park, Westin Chosun Hotel), úřad
+  (Board of Audit and Inspection) a heliport (X5, X7).
+- **Výšky budov (X4):** Overture má výšku jen u 1 231 z 27 189 budov (4,5 %) a počet pater
+  u 2 007. Od 2026-12-18 `height_sources: [overture, ghsl]`: z 23 720 obrysů v oblasti (po ořezu
+  koridory, 23 561 budov a 159 částí) bez výšky i pater dostaly výšku z GHSL všechny (34 oříznuto
+  na 3 m), `default_height_m` 12 nedostal žádný. Výšky GHSL: medián 20,3 m, 10 % pod 14,6 m, 90 %
+  pod 35,0 m, maximum 87,1 m, průměr 22,8 m. Hanoky Bukchonu tak vycházejí vyšší než dřív (průměr
+  bloku 90 m), věže centra s výškou v Overture zůstávají. Hmot 22 246 (dřív 22 224), balíček
+  pack-seoul-864477fb20bc 3,1 MB (rozbalený 4,0 MB, chunky 3,2 MB, LOD 404 kB), dlaždice GHSL
+  R6_C31 v cache, stažení ~2,5 min, validate projde se stejnými mezemi terénu.
+- **Památky:** 15 budov spárovaných s hmotou Overture (body posunuté na pojmenované budovy:
+  Geunjeongjeon, Jeongjeon v Jongmyu, Daeungjeon v Jogyesa, staré nádraží, Národní muzeum lidové
+  kultury), 10 jako `kind: plaza`: Bosingak (pavilon zvonu v Overture nemá půdorys), trh Gwangjang
+  a Namdaemun (uličky mezi bloky), Bukchon, Insadong, Ikseon-dong, prameny Cheonggyecheonu,
+  Seoullo 7017, náměstí Gwanghwamun a hradby na Naksanu. Věž Namsan 236 m (`height_m`).
+- **Voda:** Cheonggyecheon Stream jako řeka v korytě (X10), jezírka v palácových zahradách
+  (Gyeonghoeji, Buyongji, Chundangji, Gwaneoji, Aeryeonji); řeka Han mimo oblast.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), terén −3…233 m. S převýšením 2,0
+  neprošel validate (okraj silnice mimo terén 2,1 %, terén nad silnicí 1,2 %, nejhůř 14 m), proto
+  `terrain_exaggeration: 1.0` jako Hongkong a Buenos Aires. Úzké strmé uličky Sajik-dongu, Sopa-ro
+  na Namsanu, Huam-dongu a Cheongpa-dongu mřížka 8 m neunese: pás vozovky mimo terén 0,8 % vzorků
+  (nejhůř 2,8 m, Cheongpa-ro 71ga-gil), proto jen pro Soul `validate_terrain: {road_strip_share:
+  0.01, road_strip_max_m: 3.0}`. Nejstrmější Noksapyeong-daero 60-gil 27 % na 60 m (jižní okraj
+  u Haebangchonu), Jibong-ro 17-gil 22,8 %, Sopa-ro 2-gil 22,1 %. 21 vzorků mostů pod plnou
+  podjezdnou výškou (jen varování).
+- **Metro:** 12 vstupů (`kind: subway`, jen jméno stanice, bez čísel a barev linek, X9); spot
+  `bukchon_yutnori` (dvůr hanoku v Gahoe-dongu) pro místní minihru yut nori.

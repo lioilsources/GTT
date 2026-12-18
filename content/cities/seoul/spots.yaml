@@ -1,0 +1,63 @@
+# Curated Seoul spots (same rules as nyc/spots.yaml). City-only catalog games of other cities are not
+# used; kviz has no Seoul bank yet. Seoul's own games come with their PRs (X8, Ol1n chooses).
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+spots:
+  - {id: gwanghwamun_plaza, kind: plaza, name: Gwanghwamun Square, lat: 37.57200, lon: 126.97700}
+  - {id: seoul_plaza, kind: plaza, name: Seoul Plaza, lat: 37.56650, lon: 126.97800}
+  - {id: tapgol_park, kind: park, name: Tapgol Park, lat: 37.57120, lon: 126.98810}
+  - {id: namsan_park, kind: park, name: Namsan Park, lat: 37.55350, lon: 126.98300}
+  - {id: naksan_park, kind: park, name: Naksan Park, lat: 37.57950, lon: 127.00350}
+  # Minigames (9.5): each on a fitting place
+  - {id: insadong_matches, kind: cafe, name: Teahouse Insa Madang, lat: 37.57350, lon: 126.98530, minigame: sirky}
+  - {id: jongno_cards, kind: bar, name: Jongno Card Room, lat: 37.57060, lon: 126.99000, minigame: oko}
+  - {id: tapgol_draughts, kind: park, name: Tables of Tapgol Park, lat: 37.57150, lon: 126.98850, minigame: dama}
+  - {id: euljiro_dice, kind: bar, name: Euljiro Dice Corner, lat: 37.56650, lon: 126.99150, minigame: desetitisic}
+  - {id: myeongdong_darts, kind: bar, name: Arrow Pub Myeongdong, lat: 37.56250, lon: 126.98450, minigame: sipky}
+  - {id: dongdaemun_shooting, kind: stand, name: Dongdaemun Shooting Stall, lat: 37.56900, lon: 127.00600, minigame: strelnice}
+  - {id: seoul_station_taxi, kind: stand, name: Seoul Station Taxi Rank, lat: 37.55500, lon: 126.97250, minigame: taxi}
+  - {id: samcheong_piskvorky, kind: cafe, name: Samcheong Garden Cafe, lat: 37.58200, lon: 126.98100, minigame: piskvorky}
+  - {id: jongmyo_mill, kind: park, name: Benches of Jongmyo Plaza, lat: 37.57200, lon: 126.99400, minigame: mlyn}
+  - {id: chungmuro_billiards, kind: bar, name: Chungmuro Billiard Hall, lat: 37.56100, lon: 126.99350, minigame: kulecnik}
+  - {id: ikseon_reversi, kind: cafe, name: Hanok Cafe Ikseon, lat: 37.57420, lon: 126.98980, minigame: reversi}
+  - {id: hoehyeon_bowling, kind: cafe, name: Hoehyeon Bowling Lanes, lat: 37.55850, lon: 126.98050, minigame: bowling}
+  - {id: ddp_hockey, kind: plaza, name: DDP Plaza, lat: 37.56580, lon: 127.00850, minigame: hokej}
+  - {id: namsan_drift, kind: plaza, name: Sowol-ro Overlook, lat: 37.55500, lon: 126.97800, minigame: drift}
+  - {id: sejong_start, kind: plaza, name: Sejong-daero, lat: 37.56950, lon: 126.97700, minigame: sprint}
+  # Seoul's own games (plans/M25_SOUL.md bod 6)
+  - {id: bukchon_yutnori, kind: park, name: Hanok Courtyard Gahoe, lat: 37.58180, lon: 126.98420, minigame: yutnori}
+  # Player garage (specs/cars.md)
+  - {id: euljiro_garage, kind: garage, name: Euljiro Garage, lat: 37.56700, lon: 126.98700}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_insadong, kind: booth, name: Phone booth Insadong, lat: 37.57250, lon: 126.98600}
+  - {id: booth_namdaemun, kind: booth, name: Phone booth Namdaemun, lat: 37.56000, lon: 126.97900}
+  # Subway entrances (specs/travel.md, X9): no official logos or line colours, station name only
+  - {id: subway_gwanghwamun, kind: subway, name: Gwanghwamun, lat: 37.57103, lon: 126.97645}
+  - {id: subway_gyeongbokgung, kind: subway, name: Gyeongbokgung, lat: 37.57583, lon: 126.97341}
+  - {id: subway_anguk, kind: subway, name: Anguk, lat: 37.57655, lon: 126.98539}
+  - {id: subway_jonggak, kind: subway, name: Jonggak, lat: 37.57017, lon: 126.98301}
+  - {id: subway_jongno_3ga, kind: subway, name: Jongno 3-ga, lat: 37.57155, lon: 126.99154}
+  - {id: subway_city_hall, kind: subway, name: City Hall, lat: 37.56572, lon: 126.97700}
+  - {id: subway_euljiro_1ga, kind: subway, name: Euljiro 1-ga, lat: 37.56601, lon: 126.98264}
+  - {id: subway_myeongdong, kind: subway, name: Myeongdong, lat: 37.56090, lon: 126.98606}
+  - {id: subway_seoul_station, kind: subway, name: Seoul Station, lat: 37.55551, lon: 126.97066}
+  - {id: subway_ddp, kind: subway, name: Dongdaemun History & Culture Park, lat: 37.56556, lon: 127.00729}
+  - {id: subway_dongdaemun, kind: subway, name: Dongdaemun, lat: 37.57107, lon: 127.01021}
+  - {id: subway_hyehwa, kind: subway, name: Hyehwa, lat: 37.58212, lon: 127.00187}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_gwanghwamun_bugaksan, kind: photo, name: Gwanghwamun under the mountain, lat: 37.57200, lon: 126.97690, look: {lat: 37.57597, lon: 126.97689}, subject_m: 60}
+  - {id: photo_bukchon_roofs, kind: photo, name: Tiled roofs down the Bukchon lane, lat: 37.58300, lon: 126.98420, look: {lat: 37.58200, lon: 126.98350}, subject_m: 40}
+  - {id: photo_cheonggyecheon, kind: photo, name: Stepping stones over the stream, lat: 37.56900, lon: 126.98200, look: {lat: 37.56925, lon: 126.97810}, subject_m: 50}
+  - {id: photo_namsan_tower, kind: photo, name: The tower on Namsan from Myeongdong, lat: 37.56100, lon: 126.98600, look: {lat: 37.55117, lon: 126.98823}, subject_m: 250}
+  - {id: photo_sungnyemun, kind: photo, name: Sungnyemun among the towers, lat: 37.55850, lon: 126.97450, look: {lat: 37.55995, lon: 126.97531}, subject_m: 50}
+  - {id: photo_heunginjimun, kind: photo, name: The east gate at dusk, lat: 37.57050, lon: 127.00800, look: {lat: 37.57114, lon: 127.00960}, subject_m: 50}
+  - {id: photo_ddp_curves, kind: photo, name: Silver curves of DDP, lat: 37.56550, lon: 127.01050, look: {lat: 37.56671, lon: 127.00947}, subject_m: 80}
+  - {id: photo_naksan_wall, kind: photo, name: City wall along Naksan, lat: 37.57350, lon: 127.00950, look: {lat: 37.57700, lon: 127.00950}, subject_m: 80}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_gwangjang_stalls, kind: food, name: Mung Bean Pancake Stall, lat: 37.56980, lon: 126.99950}
+  - {id: food_pojangmacha_jongno, kind: food, name: Jongno Tent Stall, lat: 37.57050, lon: 126.99300}
+  - {id: food_tteokbokki_myeongdong, kind: food, name: Myeongdong Street Snacks, lat: 37.56300, lon: 126.98500}
+  - {id: food_hotteok_namdaemun, kind: food, name: Namdaemun Sweet Pancakes, lat: 37.55950, lon: 126.97700}
+  - {id: souvenir_insadong_paper, kind: souvenir, name: Insadong Paper and Brush, lat: 37.57300, lon: 126.98550}
+  - {id: souvenir_bukchon_crafts, kind: souvenir, name: Bukchon Craft Workshop, lat: 37.58150, lon: 126.98500}
+  - {id: souvenir_namdaemun_goods, kind: souvenir, name: Namdaemun Market Goods, lat: 37.55900, lon: 126.97800}
+  - {id: bar_euljiro_alley, kind: bar, name: Euljiro Alley Taproom, lat: 37.56620, lon: 126.99000}
