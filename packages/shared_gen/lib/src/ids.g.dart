@@ -23,6 +23,7 @@ enum CityId {
   mexicocity('mexicocity', "Mexico City"),
   miami('miami', "Miami"),
   mumbai('mumbai', "Mumbai"),
+  sydney('sydney', "Sydney"),
   ;
 
   const CityId(this.id, this.name);

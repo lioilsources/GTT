@@ -2089,6 +2089,56 @@ export type MessageKey =
   | "lm_monumento_cuauhtemoc_text"
   | "lm_glorieta_insurgentes_title"
   | "lm_glorieta_insurgentes_text"
+  | "lm_sydney_harbour_bridge_title"
+  | "lm_sydney_harbour_bridge_text"
+  | "lm_circular_quay_title"
+  | "lm_circular_quay_text"
+  | "lm_the_rocks_title"
+  | "lm_the_rocks_text"
+  | "lm_observatory_hill_title"
+  | "lm_observatory_hill_text"
+  | "lm_royal_botanic_garden_title"
+  | "lm_royal_botanic_garden_text"
+  | "lm_mrs_macquaries_chair_title"
+  | "lm_mrs_macquaries_chair_text"
+  | "lm_art_gallery_nsw_title"
+  | "lm_art_gallery_nsw_text"
+  | "lm_st_marys_cathedral_title"
+  | "lm_st_marys_cathedral_text"
+  | "lm_archibald_fountain_title"
+  | "lm_archibald_fountain_text"
+  | "lm_queen_victoria_building_title"
+  | "lm_queen_victoria_building_text"
+  | "lm_sydney_town_hall_title"
+  | "lm_sydney_town_hall_text"
+  | "lm_st_andrews_cathedral_title"
+  | "lm_st_andrews_cathedral_text"
+  | "lm_sydney_tower_title"
+  | "lm_sydney_tower_text"
+  | "lm_central_station_title"
+  | "lm_central_station_text"
+  | "lm_darling_harbour_title"
+  | "lm_darling_harbour_text"
+  | "lm_pyrmont_bridge_title"
+  | "lm_pyrmont_bridge_text"
+  | "lm_chinese_garden_of_friendship_title"
+  | "lm_chinese_garden_of_friendship_text"
+  | "lm_maritime_museum_title"
+  | "lm_maritime_museum_text"
+  | "lm_barangaroo_reserve_title"
+  | "lm_barangaroo_reserve_text"
+  | "lm_customs_house_sydney_title"
+  | "lm_customs_house_sydney_text"
+  | "lm_museum_contemporary_art_title"
+  | "lm_museum_contemporary_art_text"
+  | "lm_sydney_fish_market_title"
+  | "lm_sydney_fish_market_text"
+  | "lm_anzac_bridge_title"
+  | "lm_anzac_bridge_text"
+  | "lm_finger_wharf_title"
+  | "lm_finger_wharf_text"
+  | "lm_state_library_nsw_title"
+  | "lm_state_library_nsw_text"
   | "lm_ocean_drive_deco_title"
   | "lm_ocean_drive_deco_text"
   | "lm_lummus_lifeguard_towers_title"
@@ -4228,6 +4278,56 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_monumento_cuauhtemoc_text: "Pomník posledního aztéckého vládce z roku 1887 na křižovatce Reformy a Insurgentes. Jeho kamenný podstavec mísí staromexické a evropské motivy.",
     lm_glorieta_insurgentes_title: "Glorieta de Insurgentes",
     lm_glorieta_insurgentes_text: "Zapuštěné kruhové náměstí pod obřím kruhovým objezdem, kam se chodí tunely z ulice. Nad ním vede Insurgentes, jedna z nejdelších tříd na světě.",
+    lm_sydney_harbour_bridge_title: "Sydney Harbour Bridge",
+    lm_sydney_harbour_bridge_text: "Ocelový oblouk otevřený v roce 1932, kterému Sydneyští dodnes říkají Ramínko. Mostovka nese osm jízdních pruhů, dvě koleje, chodník a cyklostezku 49 metrů nad přístavem.",
+    lm_circular_quay_title: "Circular Quay",
+    lm_circular_quay_text: "Přístavní nábřeží města, odkud každých pár minut vyplouvají zelenozlaté trajekty. U mol mezi Operou a The Rocks se potkávají vlaky, autobusy i tramvaj.",
+    lm_the_rocks_title: "The Rocks",
+    lm_the_rocks_text: "Nejstarší čtvrť koloniálního Sydney, postavená z pískovce, na kterém stojí. Úzké uličky, schody a staré hospody stoupají od nábřeží k mostu.",
+    lm_observatory_hill_title: "Observatory Hill",
+    lm_observatory_hill_text: "Nejvyšší bod starého města s hvězdárnou z roku 1858 a hudebním altánem pod fíkovníky. Časová koule na její věži dodnes každý den padá v jednu hodinu.",
+    lm_royal_botanic_garden_title: "Royal Botanic Garden",
+    lm_royal_botanic_garden_text: "Založena roku 1816 na břehu Farm Cove, nejstarší vědecká zahrada Austrálie. Trávníky, palmy a jezírka se táhnou od Opery až k Mrs Macquarie's Point.",
+    lm_mrs_macquaries_chair_title: "Mrs Macquarie's Chair",
+    lm_mrs_macquaries_chair_text: "Lavice vytesaná roku 1810 do pískovcové skály pro guvernérovu manželku, která odsud ráda sledovala připlouvající lodě. Dnes je odsud vidět most i Opera v jednom záběru.",
+    lm_art_gallery_nsw_title: "Art Gallery of New South Wales",
+    lm_art_gallery_nsw_text: "Pískovcový chrám umění z roku 1897 na okraji parku Domain, ke kterému roku 2022 přibyl nový pavilon ze skla a světla. Vstup do sbírek je zdarma.",
+    lm_st_marys_cathedral_title: "St Mary's Cathedral",
+    lm_st_marys_cathedral_text: "Gotická katedrála ze zlatavého sydneyského pískovce, stavěná skoro sto let. Dvě jižní věže dostala až v roce 2000.",
+    lm_archibald_fountain_title: "Hyde Park and the Archibald Fountain",
+    lm_archibald_fountain_text: "Nejstarší veřejný park Austrálie, který protíná dlouhá alej fíkovníků. Na jeho severním konci stojí v tříšti fontány z roku 1932 bronzové postavy řeckých bájí.",
+    lm_queen_victoria_building_title: "Queen Victoria Building",
+    lm_queen_victoria_building_text: "Románská tržnice z roku 1898 s měděnou kopulí a vitrážemi, dlouhá přes celý blok. V padesátých letech ji málem zbourali, pak ji obnovili jako pasáž.",
+    lm_sydney_town_hall_title: "Sydney Town Hall",
+    lm_sydney_town_hall_text: "Viktoriánská radnice z pískovce s hodinovou věží, dokončená roku 1889. V jejím koncertním sále hrají jedny z největších píšťalových varhan na světě.",
+    lm_st_andrews_cathedral_title: "St Andrew's Cathedral",
+    lm_st_andrews_cathedral_text: "Nejstarší katedrála Austrálie, vysvěcená roku 1868, stojí hned vedle radnice. Její světlé pískovcové věže mají vzor v anglickém gotickém kostele.",
+    lm_sydney_tower_title: "Sydney Tower",
+    lm_sydney_tower_text: "Nejvyšší stavba města, štíhlý dřík se zlatou věžičkou vysoký 309 metrů. Když se roku 1981 otevírala, držel ji v rovnováze 56 ocelových lan.",
+    lm_central_station_title: "Central Station",
+    lm_central_station_text: "Největší nádraží Austrálie, postavené z pískovce roku 1906, s hodinovou věží, která byla léta nejvyšší ve městě. Pod jeho oblouky se potkávají dálkové i příměstské vlaky.",
+    lm_darling_harbour_title: "Darling Harbour",
+    lm_darling_harbour_text: "Kdysi rušné nákladní nádraží přístavu, roku 1988 přestavěné na nábřeží promenád a zahrad. O letních víkendech se nad Cockle Bay odpalují ohňostroje.",
+    lm_pyrmont_bridge_title: "Pyrmont Bridge",
+    lm_pyrmont_bridge_text: "Jeden z nejstarších elektricky otáčených mostů na světě, otevřený roku 1902. Jeho prostřední pole se dodnes otáčí, aby do Cockle Bay propluly vysoké lodě.",
+    lm_chinese_garden_of_friendship_title: "Chinese Garden of Friendship",
+    lm_chinese_garden_of_friendship_text: "Zahrada za zdí v jihočínském stylu, dar partnerského města Kanton z roku 1988. Vodopády, pavilony a jezírka s kapry se skrývají kousek od rušných ulic.",
+    lm_maritime_museum_title: "Australian National Maritime Museum",
+    lm_maritime_museum_text: "Muzeum moře pod střechou ve tvaru vzdutých plachet. Venku u mola kotví torpédoborec, ponorka a replika staré plachetnice.",
+    lm_barangaroo_reserve_title: "Barangaroo Reserve",
+    lm_barangaroo_reserve_text: "Park na mysu, vystavěný na místě starého kontejnerového přístaviště z tisíců pískovcových kvádrů vylomených přímo na místě. Kde stály jeřáby, rostou dnes původní stromy a keře.",
+    lm_customs_house_sydney_title: "Customs House",
+    lm_customs_house_sydney_text: "Bývalý celní úřad přístavu, který stojí na Circular Quay od roku 1845. Pod jeho skleněnou podlahou leží velký model celého centra města.",
+    lm_museum_contemporary_art_title: "Museum of Contemporary Art",
+    lm_museum_contemporary_art_text: "Budova ve stylu art deco, kde dřív sídlil přístavní úřad, na západní straně Circular Quay. Od roku 1991 vystavuje současné umění z Austrálie i ze světa.",
+    lm_sydney_fish_market_title: "Sydney Fish Market",
+    lm_sydney_fish_market_text: "Jeden z největších rybích trhů na světě, dnes v nové hale s vlnitou dřevěnou střechou u Blackwattle Bay. Brzy ráno se tu úlovek dne draží obchodníkům.",
+    lm_anzac_bridge_title: "Anzac Bridge",
+    lm_anzac_bridge_text: "Zavěšený most z roku 1995 přes Johnstons Bay, jehož dva betonové pylony se zvedají do výšky 120 metrů. V noci jeho vějíře lan září měnícími se barvami.",
+    lm_finger_wharf_title: "Finger Wharf",
+    lm_finger_wharf_text: "Dřevěné molo ve Woolloomooloo z roku 1915, přes 400 metrů dlouhé a jedno z největších svého druhu na světě. Kdysi se tu nakládala vlna, dnes tu jsou byty a restaurace.",
+    lm_state_library_nsw_title: "State Library of New South Wales",
+    lm_state_library_nsw_text: "Nejstarší knihovna Austrálie s pískovcovým portikem na Macquarie Street. Její studovnu osvětluje velká skleněná střecha.",
     lm_ocean_drive_deco_title: "Ocean Drive Art Deco Row",
     lm_ocean_drive_deco_text: "Řada malých hotelů ze třicátých let se zaoblenými rohy, okny jako lodní okénka a pastelovými fasádami čelem k pláži. Čtvrť zachránili v sedmdesátých letech před demolicí a v roce 1979 ji zapsali mezi historické památky.",
     lm_lummus_lifeguard_towers_title: "Lifeguard Towers of Lummus Park",
@@ -6365,6 +6465,56 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     lm_monumento_cuauhtemoc_text: "A monument of 1887 to the last Aztec ruler, standing where the Reforma crosses Insurgentes. Its stone base mixes ancient Mexican motifs with European ones.",
     lm_glorieta_insurgentes_title: "Glorieta de Insurgentes",
     lm_glorieta_insurgentes_text: "A sunken round plaza under a huge roundabout, reached through tunnels from the street. Insurgentes, one of the longest avenues in the world, passes overhead.",
+    lm_sydney_harbour_bridge_title: "Sydney Harbour Bridge",
+    lm_sydney_harbour_bridge_text: "The steel arch opened in 1932 and Sydneysiders still call it the Coathanger. Its deck carries eight traffic lanes, two railway tracks, a footway and a cycleway 49 metres above the harbour.",
+    lm_circular_quay_title: "Circular Quay",
+    lm_circular_quay_text: "The harbour front of the city, where green and gold ferries leave every few minutes. Trains, buses and the light rail meet at the wharves between the Opera House and the Rocks.",
+    lm_the_rocks_title: "The Rocks",
+    lm_the_rocks_text: "The oldest quarter of colonial Sydney, built from the sandstone it stands on. Narrow lanes, steps and old pubs climb from the quay towards the bridge.",
+    lm_observatory_hill_title: "Observatory Hill",
+    lm_observatory_hill_text: "The highest point of the old town, with an observatory from 1858 and a bandstand under fig trees. Its time ball still drops every day at one o'clock.",
+    lm_royal_botanic_garden_title: "Royal Botanic Garden",
+    lm_royal_botanic_garden_text: "Founded in 1816 on the shore of Farm Cove, it is the oldest scientific garden in Australia. Lawns, palms and ponds run from the Opera House to Mrs Macquarie's Point.",
+    lm_mrs_macquaries_chair_title: "Mrs Macquarie's Chair",
+    lm_mrs_macquaries_chair_text: "A bench carved into a sandstone ledge in 1810 for the governor's wife, who liked to watch the ships come in. Today it frames the bridge and the Opera House in one view.",
+    lm_art_gallery_nsw_title: "Art Gallery of New South Wales",
+    lm_art_gallery_nsw_text: "A sandstone temple of art from 1897 at the edge of the Domain, joined in 2022 by a new pavilion of glass and light. Entry to its collection is free.",
+    lm_st_marys_cathedral_title: "St Mary's Cathedral",
+    lm_st_marys_cathedral_text: "A Gothic cathedral of golden Sydney sandstone, built over almost a hundred years. Its two southern spires were only finished in the year 2000.",
+    lm_archibald_fountain_title: "Hyde Park and the Archibald Fountain",
+    lm_archibald_fountain_text: "The oldest public park in Australia, crossed by a long avenue of fig trees. At its northern end, bronze figures of Greek myth stand in the spray of a fountain from 1932.",
+    lm_queen_victoria_building_title: "Queen Victoria Building",
+    lm_queen_victoria_building_text: "A Romanesque market hall from 1898 with a copper dome and stained glass, a whole block long. It was nearly demolished in the 1950s before it was restored as an arcade.",
+    lm_sydney_town_hall_title: "Sydney Town Hall",
+    lm_sydney_town_hall_text: "A Victorian town hall of sandstone with a clock tower, finished in the 1880s. Its concert hall holds one of the largest pipe organs in the world.",
+    lm_st_andrews_cathedral_title: "St Andrew's Cathedral",
+    lm_st_andrews_cathedral_text: "The oldest cathedral in Australia, consecrated in 1868, stands right next to the Town Hall. Its pale sandstone towers were modelled on an English Gothic church.",
+    lm_sydney_tower_title: "Sydney Tower",
+    lm_sydney_tower_text: "The tallest structure in the city, a slim shaft with a golden turret 309 metres high. It held its shape thanks to 56 steel cables when it opened in 1981.",
+    lm_central_station_title: "Central Station",
+    lm_central_station_text: "The largest railway station in Australia, built of sandstone in 1906 with a clock tower that was the tallest in the city for years. Country and suburban trains meet under its arches.",
+    lm_darling_harbour_title: "Darling Harbour",
+    lm_darling_harbour_text: "Once a busy goods yard of the port, rebuilt in 1988 as a waterfront of promenades and gardens. On summer weekends fireworks go up over Cockle Bay.",
+    lm_pyrmont_bridge_title: "Pyrmont Bridge",
+    lm_pyrmont_bridge_text: "One of the oldest electrically driven swing bridges in the world, opened in 1902. Its middle span still turns to let tall ships into Cockle Bay.",
+    lm_chinese_garden_of_friendship_title: "Chinese Garden of Friendship",
+    lm_chinese_garden_of_friendship_text: "A walled garden in the southern Chinese style, a gift from the sister city of Guangzhou in 1988. Waterfalls, pavilions and koi ponds hide just behind the busy streets.",
+    lm_maritime_museum_title: "Australian National Maritime Museum",
+    lm_maritime_museum_text: "A museum of the sea under a roof shaped like billowing sails. Outside, a destroyer, a submarine and a replica of an old sailing ship are moored at the wharf.",
+    lm_barangaroo_reserve_title: "Barangaroo Reserve",
+    lm_barangaroo_reserve_text: "A headland park built on an old container wharf, rebuilt with thousands of sandstone blocks cut on the site. Native trees and shrubs grow where cranes once stood.",
+    lm_customs_house_sydney_title: "Customs House",
+    lm_customs_house_sydney_text: "The old customs office of the port, standing on Circular Quay since 1845. Under its glass floor lies a large model of the whole city centre.",
+    lm_museum_contemporary_art_title: "Museum of Contemporary Art",
+    lm_museum_contemporary_art_text: "An art deco building of the former maritime services board on the western side of Circular Quay. Since 1991 it has shown contemporary art from Australia and the world.",
+    lm_sydney_fish_market_title: "Sydney Fish Market",
+    lm_sydney_fish_market_text: "One of the largest fish markets in the world, now in a new hall with a wavy wooden roof on Blackwattle Bay. Early in the morning, the day's catch is auctioned to the trade.",
+    lm_anzac_bridge_title: "Anzac Bridge",
+    lm_anzac_bridge_text: "A cable-stayed bridge from 1995 over Johnstons Bay, whose two concrete pylons rise 120 metres. At night its fans of cables glow in changing colours.",
+    lm_finger_wharf_title: "Finger Wharf",
+    lm_finger_wharf_text: "A timber wharf in Woolloomooloo from 1915, over 400 metres long and one of the largest of its kind in the world. Ships once loaded wool here; now it holds homes and restaurants.",
+    lm_state_library_nsw_title: "State Library of New South Wales",
+    lm_state_library_nsw_text: "The oldest library in Australia, with a sandstone portico on Macquarie Street. Its reading room is lit through a great glass roof.",
     lm_ocean_drive_deco_title: "Ocean Drive Art Deco Row",
     lm_ocean_drive_deco_text: "A row of small hotels from the 1930s with rounded corners, porthole windows and pastel facades facing the beach. Saved from demolition in the 1970s, the district joined the national register of historic places in 1979.",
     lm_lummus_lifeguard_towers_title: "Lifeguard Towers of Lummus Park",

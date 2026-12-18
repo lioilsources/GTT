@@ -968,3 +968,44 @@ vlevo. Build bez fetch ~1 min; fetch ~8 min (souběžně s dalšími městy).
   a hotely (do balíčku jdou, klienti je neukazují). Přístaviště Tha Tien, Tha Chang, Ratchawong,
   Si Phraya a Sathorn jako `kind: ferry` (X9).
 - **BTS a MRT:** 12 vstupů (`kind: subway`, jen jméno stanice). Místní minihra zatím není (X8).
+
+## Sydney v číslech (M24)
+
+The Rocks a Circular Quay, Bennelong Point s Operou, Royal Botanic Garden a Domain s Mrs Macquarie's
+Chair, CBD, Hyde Park, Darling Harbour, Barangaroo, Pyrmont, Ultimo s Glebe Island a Anzac Bridge,
+Haymarket, Surry Hills, Woolloomooloo a Potts Point, přes Harbour Bridge Milsons Point, Kirribilli
+a North Sydney, mezi nimi Port Jackson (`plans/M24_SYDNEY.md` X1, asi 27 km² včetně přístavu):
+10 042 uzlů, 11 753 hran (4 096 ponechaných), 13 794 hmot budov, 472 chunků, 56 spotů, žádné
+tramvaje, 15 058 stromů (OSM 6 750, zbytek Poissonův výsev), 36 tras trajektů po přístavu, balíček
+2,7 MB (log `publish`; rozbalený 3,7 MB, chunky 2,9 MB, LOD 396 kB), daleko pod cílem 12 MB (X11).
+Fetch ~7 min, build bez fetch ~8 min (z toho krok `elevation` 7 min). Jízda vlevo.
+
+- **Jména:** `name_langs: [en]` (X6). Overture vede ulice CBD jako `unclassified` či
+  `residential` (George, Pitt, Castlereagh, Kent, Sussex Street, Macquarie Street), stejně jako
+  přístupy k přístavištím na severním břehu (Olympic Drive, Alfred Street South, Kirribilli
+  Avenue) a Pyrmontu (Pirrama Road, Bowman Street); drží je `road_keep_names`, jinak se spoty
+  přichytávaly 300–490 m od bodu.
+- **Výšky budov:** Overture, `default_height_m` 15 (X4); všech 13 hero budov a Opera spárované
+  s hmotou. Body Customs House, State Library, Maritime Museum, Finger Wharf, St Andrew's
+  Cathedral a Opery posunuté na pojmenované budovy Overture; Central Station na budovu „Central“
+  (z paměti padal 50 m vedle). Sydney Fish Market je nová hala u Blackwattle Bay, ne stará budova.
+  Opera je památka bez pohlednice (X7), mezi 25 hero ji nahradila State Library of New South Wales.
+- **Voda:** Port Jackson a Sydney Harbour jsou v Overture obyčejné polygony `water` (plus
+  nepojmenovaný oceán); `water_class_by_name` je spolu s ústím Parramatta River dělá mořem
+  (445 kusů moře), jezírka v Hyde Parku a zahradě zůstávají vodou (28 jezer, 93 malých vod).
+  Bez `sea_from_land`.
+- **Terén:** AWS Terrain Tiles (povrchový model, krok `clean`), terén −3…103 m. S výchozím
+  převýšením 2,0 se patrové nájezdy Cahill Expressway, Western Distributor a Warringah Freeway
+  dostaly do sporu (37 vzorků mostů pod 2 m, 1,9 % silnic pod souběžnou silnicí, schody 18), proto
+  `terrain_exaggeration: 1.0` jako Buenos Aires a Hongkong. Nejstrmější McDougall Street
+  v Kirribilli 33 % na 47 m a Margaret Street v CBD 32 % na 45 m (krátké úseky na pískovcových
+  hřbetech, částečně šum povrchového modelu). Silnice mimo terén > 0,15 m 103 z 66 438 vzorků,
+  terén nad silnicí 425 z 247 719, pod souběžnou silnicí 0,36 %.
+- **Mosty:** Harbour Bridge nese v Overture jméno Bradfield Highway (`deck_name`,
+  `deck_height_m` 49); Anzac Bridge a Pyrmont Bridge (pěší) jako v datech. Estakáda Pier Street
+  v Ultimu přechází Harris Street hned za nájezdem a po clampu sklonu jí zbude asi 1 m (17 vzorků),
+  proto `validate_terrain: {low_deck_samples: 20}` jako Paříž; 347 vzorků mostů pod plnou podjezdnou
+  výškou (jen varování).
+- **Trajekty a vlaky:** 36 tras v `ferries.pb`; přístaviště Circular Quay, Barangaroo, Pyrmont Bay,
+  Milsons Point a McMahons Point jsou spoty `kind: ferry` bez dopravce (X9). 12 vstupů vlaků
+  a metra (`kind: subway`, jen jméno stanice), Victoria Cross místo Gadigal (domorodé jméno, X7).

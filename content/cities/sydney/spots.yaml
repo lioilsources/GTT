@@ -1,0 +1,67 @@
+# Curated Sydney spots (same rules as nyc/spots.yaml). City-only catalog games of other cities
+# are not used; kviz has no Sydney bank yet. Sydney's own games come with their PRs (X8).
+# Commercial places keep a fictional name (R10); the point is a real location of that kind.
+spots:
+  - {id: martin_place_square, kind: plaza, name: Martin Place, lat: -33.86770, lon: 151.20900}
+  - {id: hyde_park_park, kind: park, name: Hyde Park, lat: -33.87300, lon: 151.21100}
+  - {id: barangaroo_reserve_park, kind: park, name: Barangaroo Reserve, lat: -33.85600, lon: 151.20180}
+  - {id: bradfield_park, kind: park, name: Bradfield Park, lat: -33.84850, lon: 151.21150}
+  # Minigames (9.5): each on a fitting place
+  - {id: rocks_matches, kind: bar, name: The Quay Mariner Hotel, lat: -33.85850, lon: 151.20750, minigame: sirky}
+  - {id: ultimo_cards, kind: bar, name: Ultimo Corner Hotel, lat: -33.88000, lon: 151.19900, minigame: oko}
+  - {id: hyde_park_draughts, kind: park, name: Hyde Park Chess Tables, lat: -33.87150, lon: 151.21100, minigame: dama}
+  - {id: surry_hills_dice, kind: cafe, name: Crown Street Dice Cafe, lat: -33.88500, lon: 151.21100, minigame: desetitisic}
+  - {id: pyrmont_darts, kind: bar, name: Pyrmont Point Tavern, lat: -33.86900, lon: 151.19450, minigame: sipky}
+  - {id: darling_shooting, kind: stand, name: Cockle Bay Shooting Gallery, lat: -33.87450, lon: 151.20000, minigame: strelnice}
+  - {id: central_taxi, kind: stand, name: Central Taxi Rank, lat: -33.88250, lon: 151.20450, minigame: taxi}
+  - {id: kirribilli_piskvorky, kind: cafe, name: Kirribilli Wharf Cafe, lat: -33.84850, lon: 151.21350, minigame: piskvorky}
+  - {id: observatory_mill, kind: park, name: Observatory Hill Benches, lat: -33.85950, lon: 151.20500, minigame: mlyn}
+  - {id: potts_point_billiards, kind: bar, name: Potts Point Billiard Room, lat: -33.87450, lon: 151.22250, minigame: kulecnik}
+  - {id: barangaroo_cards, kind: cafe, name: Wharf Avenue Cafe, lat: -33.86300, lon: 151.20180, minigame: prsi}
+  - {id: prince_alfred_minigolf, kind: park, name: Prince Alfred Park Putting Green, lat: -33.88800, lon: 151.20350, minigame: minigolf}
+  - {id: woolloomooloo_battleships, kind: pier, name: Woolloomooloo Wharf Steps, lat: -33.87000, lon: 151.22150, minigame: lode}
+  - {id: north_sydney_bowling, kind: cafe, name: Miller Street Lanes, lat: -33.83950, lon: 151.20750, minigame: bowling}
+  - {id: hickson_drift, kind: plaza, name: Hickson Road, lat: -33.85800, lon: 151.20350, minigame: drift}
+  - {id: george_street_start, kind: plaza, name: George Street, lat: -33.86400, lon: 151.20750, minigame: sprint}
+  # Player garage (specs/cars.md)
+  - {id: kent_street_garage, kind: garage, name: Kent Street Garage, lat: -33.86800, lon: 151.20400}
+  # Ringing phone booths (specs/booths.md)
+  - {id: booth_surry_hills, kind: booth, name: Phone booth Surry Hills, lat: -33.88600, lon: 151.21200}
+  - {id: booth_north_sydney, kind: booth, name: Phone booth North Sydney, lat: -33.84150, lon: 151.20700}
+  # Train and metro entrances (specs/travel.md): no official logos, station name only
+  - {id: subway_circular_quay, kind: subway, name: Circular Quay, lat: -33.86140, lon: 151.21080}
+  - {id: subway_wynyard, kind: subway, name: Wynyard, lat: -33.86570, lon: 151.20590}
+  - {id: subway_martin_place, kind: subway, name: Martin Place, lat: -33.86770, lon: 151.21120}
+  - {id: subway_st_james, kind: subway, name: St James, lat: -33.87080, lon: 151.21120}
+  - {id: subway_museum, kind: subway, name: Museum, lat: -33.87630, lon: 151.20980}
+  - {id: subway_town_hall, kind: subway, name: Town Hall, lat: -33.87370, lon: 151.20700}
+  - {id: subway_central, kind: subway, name: Central, lat: -33.88320, lon: 151.20610}
+  - {id: subway_barangaroo, kind: subway, name: Barangaroo, lat: -33.86140, lon: 151.20450}
+  - {id: subway_kings_cross, kind: subway, name: Kings Cross, lat: -33.87480, lon: 151.22290}
+  - {id: subway_milsons_point, kind: subway, name: Milsons Point, lat: -33.84590, lon: 151.21150}
+  - {id: subway_north_sydney, kind: subway, name: North Sydney, lat: -33.84050, lon: 151.20730}
+  - {id: subway_victoria_cross, kind: subway, name: Victoria Cross, lat: -33.83800, lon: 151.20850}
+  # Harbour ferry wharves (X9, specs/travel.md v2): a harbour ferry, no operator
+  - {id: ferry_circular_quay, kind: ferry, name: Circular Quay Wharf, lat: -33.86050, lon: 151.21150}
+  - {id: ferry_barangaroo, kind: ferry, name: Barangaroo Wharf, lat: -33.86150, lon: 151.20100}
+  - {id: ferry_pyrmont_bay, kind: ferry, name: Pyrmont Bay Wharf, lat: -33.86900, lon: 151.19750}
+  - {id: ferry_milsons_point, kind: ferry, name: Milsons Point Wharf, lat: -33.84880, lon: 151.21040}
+  - {id: ferry_mcmahons_point, kind: ferry, name: McMahons Point Wharf, lat: -33.85000, lon: 151.20330}
+  # Photo spots (specs/photo.md): views, not landmarks
+  - {id: photo_opera_mrs_macquarie, kind: photo, name: The Opera House from Mrs Macquarie's Point, lat: -33.85950, lon: 151.22200, look: {lat: -33.85680, lon: 151.21530}, subject_m: 80}
+  - {id: photo_bridge_from_quay, kind: photo, name: The bridge from the eastern quay, lat: -33.85850, lon: 151.21400, look: {lat: -33.85230, lon: 151.21080}, subject_m: 150}
+  - {id: photo_opera_from_kirribilli, kind: photo, name: The Opera House across the water from Kirribilli, lat: -33.84950, lon: 151.21400, look: {lat: -33.85680, lon: 151.21530}, subject_m: 80}
+  - {id: photo_tower_hyde_park, kind: photo, name: Sydney Tower over Hyde Park, lat: -33.87400, lon: 151.21100, look: {lat: -33.87050, lon: 151.20890}, subject_m: 120}
+  - {id: photo_st_marys_hyde_park, kind: photo, name: St Mary's across Hyde Park, lat: -33.87000, lon: 151.21150, look: {lat: -33.87120, lon: 151.21330}, subject_m: 60}
+  - {id: photo_darling_skyline, kind: photo, name: The city skyline from Pyrmont Bridge, lat: -33.87080, lon: 151.19850, look: {lat: -33.87000, lon: 151.20400}, subject_m: 100}
+  - {id: photo_anzac_from_pyrmont, kind: photo, name: Anzac Bridge from Pyrmont, lat: -33.86800, lon: 151.18900, look: {lat: -33.86910, lon: 151.18550}, subject_m: 100}
+  - {id: photo_central_clock, kind: photo, name: The clock tower of Central, lat: -33.88400, lon: 151.20400, look: {lat: -33.88290, lon: 151.20670}, subject_m: 60}
+  # Shops and bars (specs/shops.md), fictional names
+  - {id: food_quayside_fish_chips, kind: food, name: Quayside Fish and Chips, lat: -33.86050, lon: 151.20950}
+  - {id: food_pie_cart_loo, kind: food, name: Pie Cart by the Wharf, lat: -33.86970, lon: 151.22100}
+  - {id: food_dixon_dumplings, kind: food, name: Dixon Lane Dumplings, lat: -33.87850, lon: 151.20350}
+  - {id: food_surry_hills_bakery, kind: food, name: Surry Hills Bakehouse, lat: -33.88700, lon: 151.21050}
+  - {id: souvenir_rocks_market, kind: souvenir, name: Rocks Weekend Market Stall, lat: -33.85900, lon: 151.20850}
+  - {id: souvenir_harbour_prints, kind: souvenir, name: Harbour Prints and Postcards, lat: -33.86150, lon: 151.21250}
+  - {id: souvenir_wool_shop, kind: souvenir, name: Southern Wool Jumpers, lat: -33.87050, lon: 151.20700}
+  - {id: bar_sandstone_arms, kind: bar, name: The Sandstone Arms, lat: -33.85800, lon: 151.20700}
