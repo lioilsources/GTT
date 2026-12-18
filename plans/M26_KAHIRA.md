@@ -90,7 +90,7 @@ placený balíček (`docs/city-purchases.md`).
 | 3 styl V | shared/cairo-clients | paleta V1 (`color.city.cairo`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | shared/tawla, web/tawla, flutter/tawla, shared/tawla-done | čeká na Ol1na: tawla 31 (F-222) v obou klientech, spot `hussein_tawla` (ahwa u náměstí Al-Hussein), balíček 0b2f6c458409 s Gízou; zahrát si na telefonu |
+| 6 minihry | shared/tawla, web/tawla, flutter/tawla, shared/tawla-done | čeká na Ol1na: tawla 31 (F-222) v obou klientech, spot `hussein_tawla` (ahwa u náměstí Al-Hussein), balíček 979b50ead102 (s Gízou a výškami GHSL); zahrát si na telefonu |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |

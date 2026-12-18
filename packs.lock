@@ -19,10 +19,10 @@ packs:
         sha256: 8b2cc3597bf4db94cc50f61fe546ea10c843fafdbb9bc1274f72c69c7eed7cd9
         overture_release: 2026-11-18.0
     cairo:
-        version: 283d4823c82f
-        tag: pack-cairo-283d4823c82f
-        asset: cairo-283d4823c82f.tar.gz
-        sha256: 283d4823c82fe0c21a743d9d7819fe9b5caa26a6456f907ca442cfd3decdf5a4
+        version: 979b50ead102
+        tag: pack-cairo-979b50ead102
+        asset: cairo-979b50ead102.tar.gz
+        sha256: 979b50ead102eac636e6128a515dd9f2679ef9b5c37b3ada5638718ff0b24b95
         overture_release: 2026-11-18.0
     havana:
         version: 8a3dfeb806b8
