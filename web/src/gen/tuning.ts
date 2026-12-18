@@ -6628,6 +6628,7 @@ export class TuningWeatherCities {
   jakarta: boolean;
   buenosaires: boolean;
   mexicocity: boolean;
+  bangkok: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -6646,6 +6647,7 @@ export class TuningWeatherCities {
     this.jakarta = r.b('jakarta');
     this.buenosaires = r.b('buenosaires');
     this.mexicocity = r.b('mexicocity');
+    this.bangkok = r.b('bangkok');
   }
 
   toJson(): Record<string, unknown> {
@@ -6666,6 +6668,7 @@ export class TuningWeatherCities {
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
       mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
     };
   }
 }
@@ -6734,6 +6737,7 @@ export class TuningShopsCities {
   jakarta: boolean;
   buenosaires: boolean;
   mexicocity: boolean;
+  bangkok: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -6752,6 +6756,7 @@ export class TuningShopsCities {
     this.jakarta = r.b('jakarta');
     this.buenosaires = r.b('buenosaires');
     this.mexicocity = r.b('mexicocity');
+    this.bangkok = r.b('bangkok');
   }
 
   toJson(): Record<string, unknown> {
@@ -6772,6 +6777,7 @@ export class TuningShopsCities {
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
       mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
     };
   }
 }
@@ -6961,6 +6967,7 @@ export class TuningStyleRisograph {
   jakarta: boolean;
   buenosaires: boolean;
   mexicocity: boolean;
+  bangkok: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -6979,6 +6986,7 @@ export class TuningStyleRisograph {
     this.jakarta = r.b('jakarta');
     this.buenosaires = r.b('buenosaires');
     this.mexicocity = r.b('mexicocity');
+    this.bangkok = r.b('bangkok');
   }
 
   toJson(): Record<string, unknown> {
@@ -6999,6 +7007,7 @@ export class TuningStyleRisograph {
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
       mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
     };
   }
 }
@@ -7021,6 +7030,7 @@ export class TuningStyleCastShadow {
   jakarta: boolean;
   buenosaires: boolean;
   mexicocity: boolean;
+  bangkok: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -7039,6 +7049,7 @@ export class TuningStyleCastShadow {
     this.jakarta = r.b('jakarta');
     this.buenosaires = r.b('buenosaires');
     this.mexicocity = r.b('mexicocity');
+    this.bangkok = r.b('bangkok');
   }
 
   toJson(): Record<string, unknown> {
@@ -7059,6 +7070,7 @@ export class TuningStyleCastShadow {
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
       mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
     };
   }
 }
@@ -7080,6 +7092,7 @@ export class TuningStyleCrosswalks {
   jakarta: boolean;
   buenosaires: boolean;
   mexicocity: boolean;
+  bangkok: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -7098,6 +7111,7 @@ export class TuningStyleCrosswalks {
     this.jakarta = r.b('jakarta');
     this.buenosaires = r.b('buenosaires');
     this.mexicocity = r.b('mexicocity');
+    this.bangkok = r.b('bangkok');
   }
 
   toJson(): Record<string, unknown> {
@@ -7118,6 +7132,7 @@ export class TuningStyleCrosswalks {
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
       mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
     };
   }
 }
@@ -7188,6 +7203,7 @@ export class TuningSurfaceCities {
   jakarta: boolean;
   buenosaires: boolean;
   mexicocity: boolean;
+  bangkok: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -7205,6 +7221,7 @@ export class TuningSurfaceCities {
     this.jakarta = r.b('jakarta');
     this.buenosaires = r.b('buenosaires');
     this.mexicocity = r.b('mexicocity');
+    this.bangkok = r.b('bangkok');
   }
 
   toJson(): Record<string, unknown> {
@@ -7224,6 +7241,7 @@ export class TuningSurfaceCities {
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
       mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
     };
   }
 }
@@ -7282,6 +7300,7 @@ export class TuningSurfaceRoadTileM {
   jakarta: number;
   buenosaires: number;
   mexicocity: number;
+  bangkok: number;
 
   constructor(r: R) {
     this.nyc = r.d('nyc');
@@ -7299,6 +7318,7 @@ export class TuningSurfaceRoadTileM {
     this.jakarta = r.d('jakarta');
     this.buenosaires = r.d('buenosaires');
     this.mexicocity = r.d('mexicocity');
+    this.bangkok = r.d('bangkok');
   }
 
   toJson(): Record<string, unknown> {
@@ -7318,6 +7338,7 @@ export class TuningSurfaceRoadTileM {
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
       mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
     };
   }
 
@@ -7354,12 +7375,14 @@ export class TuningSurfaceRoadTileM {
         return this.buenosaires;
       case 'mexicocity':
         return this.mexicocity;
+      case 'bangkok':
+        return this.bangkok;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity'] as const;
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok'] as const;
 }
 
 export class TuningSurfaceSidewalkTileM {
@@ -7378,6 +7401,7 @@ export class TuningSurfaceSidewalkTileM {
   jakarta: number;
   buenosaires: number;
   mexicocity: number;
+  bangkok: number;
 
   constructor(r: R) {
     this.nyc = r.d('nyc');
@@ -7395,6 +7419,7 @@ export class TuningSurfaceSidewalkTileM {
     this.jakarta = r.d('jakarta');
     this.buenosaires = r.d('buenosaires');
     this.mexicocity = r.d('mexicocity');
+    this.bangkok = r.d('bangkok');
   }
 
   toJson(): Record<string, unknown> {
@@ -7414,6 +7439,7 @@ export class TuningSurfaceSidewalkTileM {
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
       mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
     };
   }
 
@@ -7450,12 +7476,14 @@ export class TuningSurfaceSidewalkTileM {
         return this.buenosaires;
       case 'mexicocity':
         return this.mexicocity;
+      case 'bangkok':
+        return this.bangkok;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity'] as const;
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok'] as const;
 }
 
 export class TuningSurfaceRoofTileM {
@@ -7474,6 +7502,7 @@ export class TuningSurfaceRoofTileM {
   jakarta: number;
   buenosaires: number;
   mexicocity: number;
+  bangkok: number;
 
   constructor(r: R) {
     this.nyc = r.d('nyc');
@@ -7491,6 +7520,7 @@ export class TuningSurfaceRoofTileM {
     this.jakarta = r.d('jakarta');
     this.buenosaires = r.d('buenosaires');
     this.mexicocity = r.d('mexicocity');
+    this.bangkok = r.d('bangkok');
   }
 
   toJson(): Record<string, unknown> {
@@ -7510,6 +7540,7 @@ export class TuningSurfaceRoofTileM {
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
       mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
     };
   }
 
@@ -7546,12 +7577,14 @@ export class TuningSurfaceRoofTileM {
         return this.buenosaires;
       case 'mexicocity':
         return this.mexicocity;
+      case 'bangkok':
+        return this.bangkok;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity'] as const;
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok'] as const;
 }
 
 /** Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku"). */

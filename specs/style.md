@@ -79,6 +79,13 @@ Oproti P (Buenos Aires) sytější teplé zdi a červený kámen místo krémov�
 fialová patří jen stromům. Zatím jen paleta a přepínače v `style`, vlastní efekt (stíny
 vystřihovaných praporků papel picado přes ulice, bez textu) až s vyšší verzí po style checku
 (`plans/M22_MEXICO_CITY.md`).
+Bangkok (M27) = **W, zlato a khlong** (zlatá a rumělková z chrámových střech, zelené a oranžové
+glazované tašky a bílé štuky čedí na fasádách, hnědá řeka Čao Praja, sytá tropická zeleň parků,
+šedý beton estakád na mostovkách, růžová a zelenožlutá z taxíků jako akcenty fasád, zlaté
+památky; plné ploché výplně, vržené stíny a zebry jako styl A). Oproti O (Jakarta) zlato
+a glazované tašky místo batiky a terakoty. Zatím jen paleta a přepínače v `style`, vlastní efekt
+(třpyt zlata a skleněné mozaiky na střechách bez postav) až s vyšší verzí po style checku
+(`plans/M27_BANGKOK.md`).
 Barvy jsou v `design/tokens.json` → `color.city.<city>`, čísla efektu v `content/tuning.yaml` →
 `style`. Pole `style: style.yaml` v `city.yaml` je zatím jen odkaz na tento dokument; soubor
 nevzniká, protože barvy a čísla mají svá místa.
