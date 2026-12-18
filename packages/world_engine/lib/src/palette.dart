@@ -633,6 +633,35 @@ class Palette {
     castShadow: const Color(Tokens.colorCityBangkokCastShadow),
   );
 
+  static final _mumbai = Palette._(
+    land: const Color(Tokens.colorCityMumbaiLand),
+    water: const Color(Tokens.colorCityMumbaiWater),
+    park: const Color(Tokens.colorCityMumbaiPark),
+    plaza: const Color(Tokens.colorCityMumbaiPlaza),
+    rail: const Color(Tokens.colorCityMumbaiRail),
+    pedestrian: const Color(Tokens.colorCityMumbaiPedestrian),
+    sidewalk: const Color(Tokens.colorCityMumbaiSidewalk),
+    asphalt: const Color(Tokens.colorCityMumbaiAsphalt),
+    alley: const Color(Tokens.colorCityMumbaiAlley),
+    marking: const Color(Tokens.colorCityMumbaiMarking),
+    centerLine: const Color(Tokens.colorCityMumbaiCenterLine),
+    bridgeDeck: const Color(Tokens.colorCityMumbaiBridgeDeck),
+    bridgeEdge: const Color(Tokens.colorCityMumbaiBridgeEdge),
+    tunnel: const Color(Tokens.colorCityMumbaiTunnel),
+    landmark: const Color(Tokens.colorCityMumbaiLandmark),
+    modelRoof: const Color(Tokens.colorModelDayRoof),
+    facades: [for (final c in Tokens.colorCityMumbaiFacades) Color(c)],
+    roofLight: Tokens.lightDayRoofLight,
+    sunX: Tokens.lightDaySunX,
+    sunY: Tokens.lightDaySunY,
+    ambient: Tokens.lightDayAmbient,
+    night: false,
+    shadow: const Color(Tokens.colorCityMumbaiShadow),
+    roof: const Color(Tokens.colorCityMumbaiRoof),
+    roofEdge: const Color(Tokens.colorCityMumbaiRoofEdge),
+    castShadow: const Color(Tokens.colorCityMumbaiCastShadow),
+  );
+
   static final _sydney = Palette._(
     land: const Color(Tokens.colorCitySydneyLand),
     water: const Color(Tokens.colorCitySydneyWater),
@@ -682,6 +711,7 @@ class Palette {
     'buenosaires' => _buenosaires,
     'mexicocity' => _mexicocity,
     'bangkok' => _bangkok,
+    'mumbai' => _mumbai,
     'sydney' => _sydney,
     _ => day,
   };
