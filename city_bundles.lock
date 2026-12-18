@@ -112,6 +112,13 @@ cities:
         asset: city-rome-e716caecf82c.tar.gz
         sha256: 2c7030baa1f7c2bcf70b0d26cf6862f36aebcba49dfc092ee1d39b78157974c6
         bytes: 17057964
+    seoul:
+        version: 8819a45949f1
+        content: 8819a45949f194e31815c14d6d5f849ce5af270b619b6aa04de8ea7311e57034
+        tag: city-seoul-8819a45949f1
+        asset: city-seoul-8819a45949f1.tar.gz
+        sha256: fec5eb9796da9d28fb72372461689332870f7e133b037d7fe19f960b91a186d3
+        bytes: 3148655
     sydney:
         version: c69437a24706
         content: c69437a247067a308eaa38e1e366793feeb9d8e143b57133d12d5f9e9c1e1995
