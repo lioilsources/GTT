@@ -1303,7 +1303,7 @@
   web: done
 
 - id: F-190
-  name: "Domino (Havana local, engine tiles, kubánské domino do devítky, čtyři hráči ve dvojicích, stání, zavřená hra, do 100 bodů)"
+  name: "Domino (Havana and Miami local, engine tiles, kubánské domino do devítky, čtyři hráči ve dvojicích, stání, zavřená hra, do 100 bodů)"
   level: P0
   spec: specs/minigames/domino.md@1
   vectors: vectors/domino.json

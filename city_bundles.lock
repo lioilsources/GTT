@@ -71,12 +71,12 @@ cities:
         sha256: 46d3e51ee8b3a344bb4c5e7ae78a554ee8be9c9ed8777e15a8d70cf1ec77a371
         bytes: 2437750
     miami:
-        version: c13d5d5dfacb
-        content: c13d5d5dfacbbab0dc84993dc60341f212e0d48b378351b49ffa2ea32ea3cabe
-        tag: city-miami-c13d5d5dfacb
-        asset: city-miami-c13d5d5dfacb.tar.gz
-        sha256: 0ea8d79d9c33fbade5ef6cfab1f7d41c15d4b1f18fcda89f35f3b68c6627b2af
-        bytes: 2260038
+        version: fa7183466c2e
+        content: fa7183466c2eef8a947424ce8519c7fb2ce0c3476c1bb3300270a055d9cb17a0
+        tag: city-miami-fa7183466c2e
+        asset: city-miami-fa7183466c2e.tar.gz
+        sha256: 92e44c3dec92ef2e352a91958df37e46b178327ba8df258098b5a794fa58a28a
+        bytes: 2260102
     moscow:
         version: bdcd2651215c
         content: bdcd2651215c90a9fe20124846e963cbac2c549fc25bee6101947dfb116765a5
