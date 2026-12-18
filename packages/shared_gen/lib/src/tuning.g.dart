@@ -2269,6 +2269,7 @@ class TuningMinigames {
         congklak = TuningMinigamesCongklak._(r.sub('congklak')),
         loteria = TuningMinigamesLoteria._(r.sub('loteria')),
         yutnori = TuningMinigamesYutnori._(r.sub('yutnori')),
+        makruk = TuningMinigamesMakruk._(r.sub('makruk')),
         futevolei = TuningMinigamesFutevolei._(r.sub('futevolei')),
         pipa = TuningMinigamesPipa._(r.sub('pipa'));
 
@@ -2402,6 +2403,9 @@ class TuningMinigames {
 
   final TuningMinigamesYutnori yutnori;
 
+  /// M27 Bangkok local game (plans/M27_BANGKOK.md bod 6, X8; specs/minigames/makruk.md)
+  final TuningMinigamesMakruk makruk;
+
   /// M10 Rio local games (plans/M10_RIO.md bod 6)
   final TuningMinigamesFutevolei futevolei;
 
@@ -2465,6 +2469,7 @@ class TuningMinigames {
         'congklak': congklak.toJson(),
         'loteria': loteria.toJson(),
         'yutnori': yutnori.toJson(),
+        'makruk': makruk.toJson(),
         'futevolei': futevolei.toJson(),
         'pipa': pipa.toJson(),
       };
@@ -5899,6 +5904,53 @@ class TuningMinigamesYutnori {
         'ai_wary': aiWary,
         'ai_weights': aiWeights,
         'star_lead': starLead,
+        'time_cap_s': timeCapS,
+        'ai_think_s': aiThinkS,
+      };
+}
+
+/// M27 Bangkok local game (plans/M27_BANGKOK.md bod 6, X8; specs/minigames/makruk.md)
+class TuningMinigamesMakruk {
+  TuningMinigamesMakruk._(_R r)
+      : aiDepth = r.il('ai_depth'),
+        aiErrorPct = r.il('ai_error_pct'),
+        quietLimit = r.i('quiet_limit'),
+        barePlies = r.i('bare_plies'),
+        maxPlies = r.i('max_plies'),
+        fastPlies = r.i('fast_plies'),
+        timeCapS = r.i('time_cap_s'),
+        aiThinkS = r.d('ai_think_s');
+
+  /// negamax plies per AI level 1..5
+  List<int> aiDepth;
+
+  List<int> aiErrorPct;
+
+  /// plies without a capture or a pawn move = draw
+  int quietLimit;
+
+  /// a bare king surviving this many plies = draw
+  int barePlies;
+
+  /// draw after this many plies
+  int maxPlies;
+
+  /// a win within this many plies = 3 stars
+  int fastPlies;
+
+  /// UI only
+  int timeCapS;
+
+  /// UI only
+  double aiThinkS;
+
+  Map<String, Object> toJson() => {
+        'ai_depth': aiDepth,
+        'ai_error_pct': aiErrorPct,
+        'quiet_limit': quietLimit,
+        'bare_plies': barePlies,
+        'max_plies': maxPlies,
+        'fast_plies': fastPlies,
         'time_cap_s': timeCapS,
         'ai_think_s': aiThinkS,
       };
