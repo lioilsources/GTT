@@ -68,7 +68,7 @@ placený balíček (`docs/city-purchases.md`).
 
 | # | Otázka | Volba |
 |---|---|---|
-| X1 | Rozsah mapy | Downtown (Wust el-Balad, Talaat Harb, Egyptské muzeum), Bulaq, ostrov Zamalek s Káhirskou věží a operou, Garden City, Corniche, ostrov Roda s Nilometrem, koptská Stará Káhira (Visutý kostel, synagoga Ben Ezra, mešita Amra), islámská Káhira (Al-Azhar, Khan el-Khalili, Al-Muizz, Bab Zuweila, Bab al-Futuh), park Al-Azhar, citadela s mešitou Muhammada Alího, mešity sultána Hasana a Ibn Túlúna; asi 38 km². Gíza s pyramidami (asi 15 km na západ) až jako výletní zóna, **rozhodne Ol1n** |
+| X1 | Rozsah mapy | Downtown (Wust el-Balad, Talaat Harb, Egyptské muzeum), Bulaq, ostrov Zamalek s Káhirskou věží a operou, Garden City, Corniche, ostrov Roda s Nilometrem, koptská Stará Káhira (Visutý kostel, synagoga Ben Ezra, mešita Amra), islámská Káhira (Al-Azhar, Khan el-Khalili, Al-Muizz, Bab Zuweila, Bab al-Futuh), park Al-Azhar, citadela s mešitou Muhammada Alího, mešity sultána Hasana a Ibn Túlúna; asi 38 km². Gíza s pyramidami **už teď** (Ol1n 18. 12.): koridor podél Pyramids Road (Al Ahram Street) od náměstí Giza na plošinu s pyramidami a Sfingou, celkem asi 48 km²; Velká pyramida a Sfinga mezi 25 hero místo Muzea Gayer-Anderson a Wikaly al-Ghouri, pyramidy jako ruční jehlany (`models.yaml`), fotomísto u Sfingy místo průčelí Visutého kostela (`docs/citypack.md`) |
 | X2 | Start | Corniche el-Nil u mostu Qasr al-Nil směr sever k Zamaleku |
 | X3 | Styl | V – mašrabíja a nilský prach (jiný než A–U) |
 | X4 | Výšky budov | Overture, default 18 m (husté činžáky o pěti až deseti patrech, nízká islámská Káhira); terén AWS Terrain Tiles (povrchový model, krok `clean`), výběžek Mokattamu pod citadelou |
@@ -85,7 +85,7 @@ placený balíček (`docs/city-purchases.md`).
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | shared/cairo-pack | čeká na Ol1na (pack-cairo-fb6dd06e6fc5, 5,1 MB, validate projde) |
+| 1 balíček | shared/cairo-pack, shared/cairo-giza | hotovo (pack-cairo-f50b62663f7d s Gízou, 6,2 MB, validate projde) |
 | 2 klienti | – | čeká |
 | 3 styl V | – | čeká |
 | 4 grafika | – | čeká |

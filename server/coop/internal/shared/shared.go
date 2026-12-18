@@ -1764,7 +1764,7 @@ var Cities = []City{
 	},
 	{
 		ID: "cairo", OriginLat: 30.036, OriginLon: 31.242,
-		MinXDm: -30804, MinYDm: -40030, MaxXDm: 29841, MaxYDm: 40030,
+		MinXDm: -118403, MinYDm: -79504, MaxXDm: 29841, MaxYDm: 40030,
 		Landmarks: []Place{
 			{ID: "egyptian_museum", XDm: -8076, YDm: 13121},
 			{ID: "cairo_tower", XDm: -17029, YDm: 11153},
@@ -1791,8 +1791,12 @@ var Cities = []City{
 			{ID: "coptic_museum", XDm: -11263, YDm: -33247},
 			{ID: "ben_ezra_synagogue", XDm: -10396, YDm: -33470},
 			{ID: "amr_ibn_al_as_mosque", XDm: -8567, YDm: -28811},
+			{ID: "great_pyramid", XDm: -103800, YDm: -63192},
+			{ID: "great_sphinx", XDm: -100527, YDm: -67518},
+			{ID: "pyramid_of_khafre", XDm: -107015, YDm: -66595},
+			{ID: "pyramid_of_menkaure", XDm: -109682, YDm: -70609},
 		},
-		Meet: []int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24},
+		Meet: []int{0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26},
 		Spots: []Spot{
 			{ID: "tahrir_square_plaza", Kind: "plaza", Minigame: -1, XDm: -5968, YDm: 9452},
 			{ID: "ataba_square_plaza", Kind: "plaza", Minigame: -1, XDm: 5006, YDm: 18125},
@@ -1839,7 +1843,7 @@ var Cities = []City{
 			{ID: "photo_muizz_minarets", Kind: "photo", Minigame: -1, XDm: 18482, YDm: 15567},
 			{ID: "photo_nile_feluccas", Kind: "photo", Minigame: -1, XDm: -11552, YDm: -1112},
 			{ID: "photo_ibn_tulun_minaret", Kind: "photo", Minigame: -1, XDm: 5776, YDm: -8896},
-			{ID: "photo_hanging_church", Kind: "photo", Minigame: -1, XDm: -11744, YDm: -34470},
+			{ID: "photo_giza_sphinx", Kind: "photo", Minigame: -1, XDm: -96937, YDm: -67829},
 			{ID: "food_koshari_downtown", Kind: "food", Minigame: -1, XDm: 0, YDm: 12787},
 			{ID: "food_fuul_sayyida", Kind: "food", Minigame: -1, XDm: 1925, YDm: -5560},
 			{ID: "food_taameya_hussein", Kind: "food", Minigame: -1, XDm: 21178, YDm: 13343},
@@ -1849,7 +1853,7 @@ var Cities = []City{
 			{ID: "souvenir_tentmakers", Kind: "souvenir", Minigame: -1, XDm: 14921, YDm: 6672},
 			{ID: "bar_shisha_khan", Kind: "bar", Minigame: -1, XDm: 19349, YDm: 12899},
 		},
-		Districts: []string{"Zamalek", "Bulaq", "Downtown", "Ataba", "Al-Gamaliya", "Al-Darb al-Ahmar", "Al-Azhar Park", "Abdeen", "Garden City", "Citadel", "Roda", "Old Cairo", "Sayyida Zeinab", "Dokki"},
+		Districts: []string{"Zamalek", "Bulaq", "Downtown", "Ataba", "Al-Gamaliya", "Al-Darb al-Ahmar", "Al-Azhar Park", "Abdeen", "Garden City", "Citadel", "Roda", "Old Cairo", "Sayyida Zeinab", "Dokki", "Giza Plateau", "Al-Haram"},
 	},
 	{
 		ID: "miami", OriginLat: 25.785, OriginLon: -80.17,
