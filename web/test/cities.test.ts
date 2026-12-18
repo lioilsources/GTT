@@ -122,16 +122,16 @@ describe('start city (specs/cities.md "Výchozí město")', () => {
   });
 
   it('M21–M27 cities follow Buenos Aires in CityId order (plans/M21_BOMBAJ.md … M27_BANGKOK.md)', () => {
-    const order = ['buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney'].map((id) => cityIdValues.indexOf(id as never));
+    const order = ['buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'cairo'].map((id) => cityIdValues.indexOf(id as never));
     expect(order.every((x) => x >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    for (const id of ['mexicocity', 'bangkok', 'mumbai', 'sydney']) {
+    for (const id of ['mexicocity', 'bangkok', 'mumbai', 'sydney', 'cairo']) {
       expect(pickStartCity(id, 'buenosaires', cityIdValues)).toBe(id);
       expect(new URL(cityUrl('https://example.test/?city=nyc', id)).searchParams.get('city')).toBe(id);
     }
   });
 
-  for (const [id, side] of [['havana', 'right'], ['paris', 'right'], ['london', 'left'], ['berlin', 'right'], ['rome', 'right'], ['tehran', 'right'], ['jakarta', 'left'], ['buenosaires', 'right'], ['mexicocity', 'right'], ['bangkok', 'left'], ['mumbai', 'left'], ['sydney', 'left']] as const) {
+  for (const [id, side] of [['havana', 'right'], ['paris', 'right'], ['london', 'left'], ['berlin', 'right'], ['rome', 'right'], ['tehran', 'right'], ['jakarta', 'left'], ['buenosaires', 'right'], ['mexicocity', 'right'], ['bangkok', 'left'], ['mumbai', 'left'], ['sydney', 'left'], ['cairo', 'right']] as const) {
     it.skipIf(!existsSync(join(root, 'build', 'packs', id, 'manifest.pb')))(`${id} pack: own cityId, ${side}-hand traffic, garage and spots`, async () => {
       const dir = join(root, 'build', 'packs', id);
       const city = await City.load({ read: async (p) => new Uint8Array(readFileSync(join(dir, p))) });
