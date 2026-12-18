@@ -628,7 +628,7 @@
     }
   },
   "aboutOverturePlaces": "Overture places: CDLA Permissive 2.0 for most sources; Foursquare data Apache 2.0, AllThePlaces CC0 1.0. Places are used only as positions and categories, names in the game are fictional.",
-  "aboutCityData": "Where Overture has no building height, some city packs (Mumbai, Seoul, Cairo) take it from the Global Human Settlement Layer: GHS-BUILT-H R2023A, © European Union, 1995–2026, Joint Research Centre (JRC), CC BY 4.0; the heights are averaged per building. City open data are not used yet.",
+  "aboutCityData": "Where Overture has no building height, some city packs (Mumbai, Seoul, Mexico City, Bangkok, Cairo) take it from the Global Human Settlement Layer: GHS-BUILT-H R2023A, © European Union, 1995–2026, Joint Research Centre (JRC), CC BY 4.0; the heights are averaged per building. City open data are not used yet.",
   "aboutShareAlike": "The city packs and the pipeline that builds them are public in the source repository, so the derived map database is available under ODbL.",
   "aboutPostcards": "Postcard texts are written for the game; postcard pictures are drawn by the game, no photos are used.",
   "aboutPack": "City pack built {built}",
@@ -3304,5 +3304,21 @@
   "lm_folk_museum_seoul_title": "National Folk Museum",
   "lm_folk_museum_seoul_text": "A museum of everyday life in old Korea, on the grounds of Gyeongbokgung under a tall pagoda-shaped roof. Outside, a street of old shops shows the city as it was in the 1970s.",
   "lm_naksan_wall_title": "Naksan Park City Wall",
-  "lm_naksan_wall_text": "A stretch of the old city wall over the Naksan hill. In the evening people walk along the stones while the lights of the city come on below."
+  "lm_naksan_wall_text": "A stretch of the old city wall over the Naksan hill. In the evening people walk along the stones while the lights of the city come on below.",
+  "mg_carrom": "Carrom",
+  "carromRules1": "Slide the striker along your line at the bottom, then drag over the board to turn the aim or tap where you want to shoot. Pull the power bar to the right and let go.",
+  "carromRules2": "Pocket your white coins in the corner pockets. Pocketing one of your own lets you shoot again. The red queen must be covered: pocket one of your coins with her or right after her, otherwise she goes back to the centre.",
+  "carromRules3": "Pocketing the striker is a foul: the coins of that shot and one of yours come back. Clear all your coins first to win; the rival's coins left and a covered queen (+3) are your points.",
+  "carromScore": "{player}/9 : {ai}/9",
+  "@carromScore": {"placeholders": {"player": {"type": "int"}, "ai": {"type": "int"}}},
+  "carromQueenBoard": "Queen on the board",
+  "carromQueenPending": "Cover the queen now!",
+  "carromQueenPlayer": "Queen: yours",
+  "carromQueenAi": "Queen: rival's",
+  "carromCovered": "Queen covered!",
+  "carromQueenBack": "The queen goes back",
+  "carromFoulPlayer": "Foul: coins back on the board",
+  "carromFoulAi": "Rival's foul: coins back on the board",
+  "carromPlace": "Slide the striker along your line",
+  "carromPower": "Pull right and let go"
 }

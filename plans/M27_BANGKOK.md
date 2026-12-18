@@ -73,7 +73,7 @@ placený balíček (`docs/city-purchases.md`).
 | X1 | Rozsah mapy | jižní část ostrova Rattanakosin (Wat Pho, Tha Tien, Pak Khlong Talat), Wat Saket se Zlatou horou, Wat Suthat a Obří houpačka, Phra Nakhon po Banglamphu a Phra Sumen, protější břeh Thonburi s Wat Arun a Wat Kalaya, Yaowarat a Sampeng, Talat Noi, Hua Lamphong, Pathum Wan se Siamem, park Lumphini, Silom, Sathorn a Bang Rak po most Taksin; asi 36 km². Dusit, Chatuchak a Sukhumvit až v rozšíření |
 | X2 | Start | Charoen Krung u Yaowaratu směr západ k řece a Wat Pho |
 | X3 | Styl | W – zlato a khlong (jiný než A–V) |
-| X4 | Výšky budov | Overture, default 12 m (nízké obchodní domky shophouse, věže Silomu a Sathornu z Overture); terén AWS Terrain Tiles (povrchový model, krok `clean`), rovina delty |
+| X4 | Výšky budov | Overture (výška, jinak patra), pak GHSL (`height_sources: [overture, ghsl]`, od 2026-12-18), default 12 m jen kde chybí obojí; terén AWS Terrain Tiles (povrchový model, krok `clean`), rovina delty |
 | X5 | Jména podniků | fiktivní (R10); chrámy, nádraží, trhy, parky a mosty skutečným jménem; věže podle jména stavby bez sponzora; bez obchodních center, hotelů a bank |
 | X6 | Jména ulic | anglicky nebo latinkou z Overture (`name_langs: [en, th-Latn]`); thajské písmo padá, klienti ho nemají; titulky pohlednic latinkou v obou jazycích |
 | X7 | Citlivá místa | **lèse-majesté**: žádné portréty, jména ani symboly královské rodiny, ani na billboardech u silnic; Velký palác, Wat Phra Kaew, Sanam Luang, palác Dusit a Chitralada nejsou pohlednicí ani spotem (Velký palác jen jako obrys budov za zdí, **rozhodne Ol1n**); bez Pomníku demokracie, Government House a vojenských objektů; chrámy jen zvenku, bez soch Buddhy jako dekoru nebo suvenýru; svatyně Erawan jen zvenku |
@@ -87,12 +87,12 @@ placený balíček (`docs/city-purchases.md`).
 
 | Bod | PR | Stav |
 |---|---|---|
-| 1 balíček | shared/bangkok-pack | čeká na Ol1na (pack-bangkok-9e8210c55afd, validate projde) |
+| 1 balíček | shared/bangkok-pack, shared/bangkok-ghsl | čeká na Ol1na (pack-bangkok-1f1ffb8370a4 s výškami GHSL, 4,6 MB, validate projde) |
 | 2 klienti | #738 #745 #746 | čeká na Ol1na (parita done ve W i F; placený balíček ke stažení city-bangkok-13e9a6447c5e) |
 | 3 styl W | shared/bangkok-clients | paleta V1 (`color.city.bangkok`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
-| 6 minihry | shared/makruk | rozpracováno: mak ruk (F-220, `specs/minigames/makruk.md`, rozhodnutí Ol1na 2026-12-18) |
+| 6 minihry | #766 #773 #774 shared/makruk-done | čeká na Ol1na: mak ruk (F-220, `specs/minigames/makruk.md`, rozhodnutí Ol1na 2026-12-18) hotový v obou klientech, spot `tha_tien_makruk` (stolky v soi u Tha Tien) v balíčku f114575830a3 (s výškami GHSL nyní 1f1ffb8370a4); takraw a plovoucí trh zůstávají nápady |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |

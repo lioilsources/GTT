@@ -1550,14 +1550,23 @@
   spec: specs/minigames/makruk.md@1
   vectors: vectors/makruk.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 
 - id: F-222
   name: "Tawla (Cairo local, engine board, egyptská 31: všech 15 kamenů z jednoho klínu, bez vyhazování, klín drží jediný kámen, zákaz zdi šesti, skóre = soupeřovy kameny na desce, bez sázek)"
   level: P0
   spec: specs/minigames/tawla.md@1
   vectors: vectors/tawla.json
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-218
+  name: "Carrom (Mumbai local, engine flick, jeden na jednoho, 9 bílých a 9 černých kamenů, královna se zakrývá, úderník z vlastní čáry, body desky)"
+  level: P0
+  spec: specs/minigames/carrom.md@1
+  vectors: vectors/carrom.json
   lead: web
   flutter: todo
   web: todo

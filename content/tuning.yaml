@@ -1110,6 +1110,34 @@ minigames:
     star_men: [10, 5]           # rival men left on the board for 3 and 2 stars
     time_cap_s: 720             # UI only
     ai_think_s: 0.6             # UI only
+  # M21 Mumbai local game (specs/minigames/carrom.md, plans/M21_BOMBAJ.md bod 6)
+  carrom:
+    board: 740000               # u = 0.001 mm, square playing surface, y up, the player's baseline at the bottom
+    coin_r: 15100
+    striker_r: 20600
+    striker_m: 2                # coins weigh 1
+    pockets: [22250, 22250, 26000, 717750, 22250, 26000, 22250, 717750, 26000, 717750, 717750, 26000]  # (x, y, capture radius)
+    rack: [0, 30600, -26500, -15300, 26500, -15300, -53001, 30600, 0, -61200, 53001, 30600, -26500, 45900, -26500, -45900, 53001, 0, -26500, 15300, 0, -30600, 26500, 15300, 0, 61200, -53001, -30600, 53001, -30600, -53001, 0, 26500, -45900, 26500, 45900]  # (dx, dy) from the centre: 9 white, then 9 black
+    base_y: 118000              # the player's baseline; the rival's is at board - base_y
+    base_half: 219000           # the striker centre may sit this far either side of the middle
+    max_speed: 11000            # u per step at power 100
+    dec: 30
+    e_coin: 900                 # per mille
+    e_cushion: 750
+    max_steps: 2400
+    max_shots: 150              # both sides together
+    queen_pts: 3
+    ai_candidates: [4, 8, 12, 18, 24]
+    ai_contacts: [1, 1, 2, 2, 3]
+    ai_scatter: [6000, 4000, 2500, 1400, 600]
+    ai_power_base: 30
+    ai_power_per_m: 50
+    ai_safe_power: 40
+    ai_caution: [900, 800, 700, 600, 500]
+    star_points: [7, 4]         # board points of a win for 3 and 2 stars
+    steps_per_frame: 4          # UI only
+    time_cap_s: 600             # UI only
+    ai_think_s: 0.8             # UI only
   # M10 Rio local games (plans/M10_RIO.md bod 6)
   futevolei:
     half_width: 450                    # cm, one half of the beach court
