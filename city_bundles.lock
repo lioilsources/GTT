@@ -1,5 +1,12 @@
 # Written by `metro bundles publish`; `metro sync` gives it to the app. Do not edit by hand.
 cities:
+    bangkok:
+        version: 13e9a6447c5e
+        content: 13e9a6447c5e6882ed9191ed9b209fd10a3dd48495fba8a4dfa1ce3d17a54b13
+        tag: city-bangkok-13e9a6447c5e
+        asset: city-bangkok-13e9a6447c5e.tar.gz
+        sha256: 07e6904449d593007075c09aec1d84c4ab4734301539dabdc1ebc26d23f6b5fa
+        bytes: 4529022
     berlin:
         version: 98ef9dd977ba
         content: 98ef9dd977ba95d45aa70bbca380f1f4d90ea974989f42493ca1ab6bc334ec50
@@ -49,6 +56,20 @@ cities:
         asset: city-london-a19fa7186f80.tar.gz
         sha256: 24cf98edb0a4f5a2826ed5f6b29c12abee7fc1e76db36c1a74cac1c05e8ff685
         bytes: 17266659
+    mexicocity:
+        version: b2b533993833
+        content: b2b533993833fc3a1557707f6a65a2ae863a2c6b9f7b4168eb4751a72a37e613
+        tag: city-mexicocity-b2b533993833
+        asset: city-mexicocity-b2b533993833.tar.gz
+        sha256: f4211521a28095cda75e5729683de63b932f3e7c15dc2b95d55b79032bba78ab
+        bytes: 2437660
+    miami:
+        version: c13d5d5dfacb
+        content: c13d5d5dfacbbab0dc84993dc60341f212e0d48b378351b49ffa2ea32ea3cabe
+        tag: city-miami-c13d5d5dfacb
+        asset: city-miami-c13d5d5dfacb.tar.gz
+        sha256: 0ea8d79d9c33fbade5ef6cfab1f7d41c15d4b1f18fcda89f35f3b68c6627b2af
+        bytes: 2260038
     moscow:
         version: bdcd2651215c
         content: bdcd2651215c90a9fe20124846e963cbac2c549fc25bee6101947dfb116765a5
@@ -56,6 +77,13 @@ cities:
         asset: city-moscow-bdcd2651215c.tar.gz
         sha256: 227e34d071c89c74c10a3e82cb42959b8575318b4aa8e31a0829df9174e3d180
         bytes: 24126270
+    mumbai:
+        version: 095836be065e
+        content: 095836be065eb76ae2c8eb7c07bfbd689b7880818cdb1f854331904a5e3c2f45
+        tag: city-mumbai-095836be065e
+        asset: city-mumbai-095836be065e.tar.gz
+        sha256: c6d6652d8d3803b7d7a95cc8d15f0671eab965682b2134cb2582dd5c1cc9f6f0
+        bytes: 3043094
     paris:
         version: e15be3785196
         content: e15be3785196e3c54497c8c94020bdb595ed0a03ed9437bcf914fd90e80b675c
@@ -77,6 +105,13 @@ cities:
         asset: city-rome-e716caecf82c.tar.gz
         sha256: 2c7030baa1f7c2bcf70b0d26cf6862f36aebcba49dfc092ee1d39b78157974c6
         bytes: 17057964
+    sydney:
+        version: 7441b9c6ed2e
+        content: 7441b9c6ed2e338021d7ba57b4744f22bdeaa110ac224c2f01688b4f5ed4d73f
+        tag: city-sydney-7441b9c6ed2e
+        asset: city-sydney-7441b9c6ed2e.tar.gz
+        sha256: 9a66ced1b33bc5cd43cb98f3898860767596d23af19854f096b05e7174d6ccf3
+        bytes: 2666928
     tehran:
         version: c77aa1218c40
         content: c77aa1218c40d0ad484d7dc0e97ada4bd4fb127af5bf2c30f003bc1c2eb7e729

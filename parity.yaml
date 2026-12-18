@@ -1469,3 +1469,61 @@
   lead: flutter
   flutter: done
   web: done
+
+- id: F-210
+  name: "Lotería (Mexico City local, engine cards, vlastní sada 54 obrázkových karet, tabulka 4 × 4 proti třem NPC, tři kola, bez sázek)"
+  level: P0
+  spec: specs/minigames/loteria.md@1
+  vectors: vectors/loteria.json
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-211
+  name: "Mexico City v klientech (placený balíček ke stažení, paleta stylu R, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-216
+  name: "Bangkok v klientech (placený balíček ke stažení, paleta stylu W, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-217
+  name: "Yut nori (Seoul local, engine board, čtyři hůlky, zpětné do, čtyři figurky, zkratky přes rohy a střed, hod navíc za yut, mo a vyhození)"
+  level: P0
+  spec: specs/minigames/yutnori.md@1
+  vectors: vectors/yutnori.json
+  lead: web
+  flutter: done
+  web: done
+
+- id: F-219
+  name: "Bombaj v klientech (placený balíček ke stažení, paleta stylu Q, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-213
+  name: "Sydney v klientech (placený balíček ke stažení, paleta stylu T, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: todo
+  web: todo
+
+- id: F-212
+  name: "Miami v klientech (placený balíček ke stažení, paleta stylu S, přepínání měst)"
+  level: P2
+  spec: specs/cities.md@6
+  lead: web
+  flutter: todo
+  web: todo

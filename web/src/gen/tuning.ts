@@ -592,6 +592,9 @@ export class TuningBuildings {
   landmarkSearchM: number;
   /** clipped leftovers smaller than this are dropped before matching */
   degenerateM2: number;
+  /** GHSL heights (height_sources: [overture, ghsl]) are clamped to this range */
+  ghslMinM: number;
+  ghslMaxM: number;
 
   constructor(r: R) {
     this.simplifyM = r.d('simplify_m');
@@ -601,6 +604,8 @@ export class TuningBuildings {
     this.floorHeightM = r.d('floor_height_m');
     this.landmarkSearchM = r.d('landmark_search_m');
     this.degenerateM2 = r.d('degenerate_m2');
+    this.ghslMinM = r.d('ghsl_min_m');
+    this.ghslMaxM = r.d('ghsl_max_m');
   }
 
   toJson(): Record<string, unknown> {
@@ -612,6 +617,8 @@ export class TuningBuildings {
       floor_height_m: this.floorHeightM,
       landmark_search_m: this.landmarkSearchM,
       degenerate_m2: this.degenerateM2,
+      ghsl_min_m: this.ghslMinM,
+      ghsl_max_m: this.ghslMaxM,
     };
   }
 }
@@ -2218,6 +2225,9 @@ export class TuningMinigames {
   readonly scopa: TuningMinigamesScopa;
   readonly nard: TuningMinigamesNard;
   readonly congklak: TuningMinigamesCongklak;
+  /** M22 Mexico City local game (specs/minigames/loteria.md) */
+  readonly loteria: TuningMinigamesLoteria;
+  readonly yutnori: TuningMinigamesYutnori;
   /** M10 Rio local games (plans/M10_RIO.md bod 6) */
   readonly futevolei: TuningMinigamesFutevolei;
   readonly pipa: TuningMinigamesPipa;
@@ -2278,6 +2288,8 @@ export class TuningMinigames {
     this.scopa = new TuningMinigamesScopa(r.sub('scopa'));
     this.nard = new TuningMinigamesNard(r.sub('nard'));
     this.congklak = new TuningMinigamesCongklak(r.sub('congklak'));
+    this.loteria = new TuningMinigamesLoteria(r.sub('loteria'));
+    this.yutnori = new TuningMinigamesYutnori(r.sub('yutnori'));
     this.futevolei = new TuningMinigamesFutevolei(r.sub('futevolei'));
     this.pipa = new TuningMinigamesPipa(r.sub('pipa'));
   }
@@ -2339,6 +2351,8 @@ export class TuningMinigames {
       scopa: this.scopa.toJson(),
       nard: this.nard.toJson(),
       congklak: this.congklak.toJson(),
+      loteria: this.loteria.toJson(),
+      yutnori: this.yutnori.toJson(),
       futevolei: this.futevolei.toJson(),
       pipa: this.pipa.toJson(),
     };
@@ -5221,6 +5235,96 @@ export class TuningMinigamesCongklak {
   }
 }
 
+/** M22 Mexico City local game (specs/minigames/loteria.md) */
+export class TuningMinigamesLoteria {
+  /** NPCs at the table */
+  rivals: number;
+  rounds: number;
+  /** chance an NPC overlooks its card by difficulty 1-5 */
+  aiMissPct: number[];
+  /** rounds won for 3 stars (a win with fewer gives 2) */
+  starWins: number;
+  /** card 0-53, picture and i18n id; UI only */
+  cards: string[];
+  /** UI only: how long a card lies with the caller, difficulty 1-5 */
+  callS: number[];
+  /** UI only */
+  timeCapS: number;
+
+  constructor(r: R) {
+    this.rivals = r.i('rivals');
+    this.rounds = r.i('rounds');
+    this.aiMissPct = r.il('ai_miss_pct');
+    this.starWins = r.i('star_wins');
+    this.cards = r.sl('cards');
+    this.callS = r.dl('call_s');
+    this.timeCapS = r.i('time_cap_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      rivals: this.rivals,
+      rounds: this.rounds,
+      ai_miss_pct: this.aiMissPct,
+      star_wins: this.starWins,
+      cards: this.cards,
+      call_s: this.callS,
+      time_cap_s: this.timeCapS,
+    };
+  }
+}
+
+export class TuningMinigamesYutnori {
+  /** mal per side */
+  pieces: number;
+  /** chance of a stick landing flat side up */
+  flatPct: number;
+  /** turns of both sides, then the shorter way left wins */
+  maxTurns: number;
+  /** chance of a random move by difficulty 1-5 */
+  aiErrorPct: number[];
+  /** collected throws planned ahead */
+  aiDepth: number[];
+  /** 1 = weigh the danger of being caught */
+  aiWary: number[];
+  /** a step of the way, danger, shortcut station, extra throw */
+  aiWeights: number[];
+  /** rival's way left ahead for 3 and 2 stars */
+  starLead: number[];
+  /** UI only */
+  timeCapS: number;
+  /** UI only */
+  aiThinkS: number;
+
+  constructor(r: R) {
+    this.pieces = r.i('pieces');
+    this.flatPct = r.i('flat_pct');
+    this.maxTurns = r.i('max_turns');
+    this.aiErrorPct = r.il('ai_error_pct');
+    this.aiDepth = r.il('ai_depth');
+    this.aiWary = r.il('ai_wary');
+    this.aiWeights = r.il('ai_weights');
+    this.starLead = r.il('star_lead');
+    this.timeCapS = r.i('time_cap_s');
+    this.aiThinkS = r.d('ai_think_s');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      pieces: this.pieces,
+      flat_pct: this.flatPct,
+      max_turns: this.maxTurns,
+      ai_error_pct: this.aiErrorPct,
+      ai_depth: this.aiDepth,
+      ai_wary: this.aiWary,
+      ai_weights: this.aiWeights,
+      star_lead: this.starLead,
+      time_cap_s: this.timeCapS,
+      ai_think_s: this.aiThinkS,
+    };
+  }
+}
+
 /** M10 Rio local games (plans/M10_RIO.md bod 6) */
 export class TuningMinigamesFutevolei {
   /** cm, one half of the beach court */
@@ -6627,6 +6731,11 @@ export class TuningWeatherCities {
   tehran: boolean;
   jakarta: boolean;
   buenosaires: boolean;
+  mexicocity: boolean;
+  bangkok: boolean;
+  mumbai: boolean;
+  sydney: boolean;
+  miami: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -6644,6 +6753,11 @@ export class TuningWeatherCities {
     this.tehran = r.b('tehran');
     this.jakarta = r.b('jakarta');
     this.buenosaires = r.b('buenosaires');
+    this.mexicocity = r.b('mexicocity');
+    this.bangkok = r.b('bangkok');
+    this.mumbai = r.b('mumbai');
+    this.sydney = r.b('sydney');
+    this.miami = r.b('miami');
   }
 
   toJson(): Record<string, unknown> {
@@ -6663,6 +6777,11 @@ export class TuningWeatherCities {
       tehran: this.tehran,
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
     };
   }
 }
@@ -6730,6 +6849,11 @@ export class TuningShopsCities {
   tehran: boolean;
   jakarta: boolean;
   buenosaires: boolean;
+  mexicocity: boolean;
+  bangkok: boolean;
+  mumbai: boolean;
+  sydney: boolean;
+  miami: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -6747,6 +6871,11 @@ export class TuningShopsCities {
     this.tehran = r.b('tehran');
     this.jakarta = r.b('jakarta');
     this.buenosaires = r.b('buenosaires');
+    this.mexicocity = r.b('mexicocity');
+    this.bangkok = r.b('bangkok');
+    this.mumbai = r.b('mumbai');
+    this.sydney = r.b('sydney');
+    this.miami = r.b('miami');
   }
 
   toJson(): Record<string, unknown> {
@@ -6766,6 +6895,11 @@ export class TuningShopsCities {
       tehran: this.tehran,
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
     };
   }
 }
@@ -6954,6 +7088,11 @@ export class TuningStyleRisograph {
   tehran: boolean;
   jakarta: boolean;
   buenosaires: boolean;
+  mexicocity: boolean;
+  bangkok: boolean;
+  mumbai: boolean;
+  sydney: boolean;
+  miami: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -6971,6 +7110,11 @@ export class TuningStyleRisograph {
     this.tehran = r.b('tehran');
     this.jakarta = r.b('jakarta');
     this.buenosaires = r.b('buenosaires');
+    this.mexicocity = r.b('mexicocity');
+    this.bangkok = r.b('bangkok');
+    this.mumbai = r.b('mumbai');
+    this.sydney = r.b('sydney');
+    this.miami = r.b('miami');
   }
 
   toJson(): Record<string, unknown> {
@@ -6990,6 +7134,11 @@ export class TuningStyleRisograph {
       tehran: this.tehran,
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
     };
   }
 }
@@ -7011,6 +7160,11 @@ export class TuningStyleCastShadow {
   tehran: boolean;
   jakarta: boolean;
   buenosaires: boolean;
+  mexicocity: boolean;
+  bangkok: boolean;
+  mumbai: boolean;
+  sydney: boolean;
+  miami: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -7028,6 +7182,11 @@ export class TuningStyleCastShadow {
     this.tehran = r.b('tehran');
     this.jakarta = r.b('jakarta');
     this.buenosaires = r.b('buenosaires');
+    this.mexicocity = r.b('mexicocity');
+    this.bangkok = r.b('bangkok');
+    this.mumbai = r.b('mumbai');
+    this.sydney = r.b('sydney');
+    this.miami = r.b('miami');
   }
 
   toJson(): Record<string, unknown> {
@@ -7047,6 +7206,11 @@ export class TuningStyleCastShadow {
       tehran: this.tehran,
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
     };
   }
 }
@@ -7067,6 +7231,11 @@ export class TuningStyleCrosswalks {
   tehran: boolean;
   jakarta: boolean;
   buenosaires: boolean;
+  mexicocity: boolean;
+  bangkok: boolean;
+  mumbai: boolean;
+  sydney: boolean;
+  miami: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -7084,6 +7253,11 @@ export class TuningStyleCrosswalks {
     this.tehran = r.b('tehran');
     this.jakarta = r.b('jakarta');
     this.buenosaires = r.b('buenosaires');
+    this.mexicocity = r.b('mexicocity');
+    this.bangkok = r.b('bangkok');
+    this.mumbai = r.b('mumbai');
+    this.sydney = r.b('sydney');
+    this.miami = r.b('miami');
   }
 
   toJson(): Record<string, unknown> {
@@ -7103,6 +7277,11 @@ export class TuningStyleCrosswalks {
       tehran: this.tehran,
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
     };
   }
 }
@@ -7172,6 +7351,11 @@ export class TuningSurfaceCities {
   tehran: boolean;
   jakarta: boolean;
   buenosaires: boolean;
+  mexicocity: boolean;
+  bangkok: boolean;
+  mumbai: boolean;
+  sydney: boolean;
+  miami: boolean;
 
   constructor(r: R) {
     this.nyc = r.b('nyc');
@@ -7188,6 +7372,11 @@ export class TuningSurfaceCities {
     this.tehran = r.b('tehran');
     this.jakarta = r.b('jakarta');
     this.buenosaires = r.b('buenosaires');
+    this.mexicocity = r.b('mexicocity');
+    this.bangkok = r.b('bangkok');
+    this.mumbai = r.b('mumbai');
+    this.sydney = r.b('sydney');
+    this.miami = r.b('miami');
   }
 
   toJson(): Record<string, unknown> {
@@ -7206,6 +7395,11 @@ export class TuningSurfaceCities {
       tehran: this.tehran,
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
     };
   }
 }
@@ -7263,6 +7457,11 @@ export class TuningSurfaceRoadTileM {
   tehran: number;
   jakarta: number;
   buenosaires: number;
+  mexicocity: number;
+  bangkok: number;
+  mumbai: number;
+  sydney: number;
+  miami: number;
 
   constructor(r: R) {
     this.nyc = r.d('nyc');
@@ -7279,6 +7478,11 @@ export class TuningSurfaceRoadTileM {
     this.tehran = r.d('tehran');
     this.jakarta = r.d('jakarta');
     this.buenosaires = r.d('buenosaires');
+    this.mexicocity = r.d('mexicocity');
+    this.bangkok = r.d('bangkok');
+    this.mumbai = r.d('mumbai');
+    this.sydney = r.d('sydney');
+    this.miami = r.d('miami');
   }
 
   toJson(): Record<string, unknown> {
@@ -7297,6 +7501,11 @@ export class TuningSurfaceRoadTileM {
       tehran: this.tehran,
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
     };
   }
 
@@ -7331,12 +7540,22 @@ export class TuningSurfaceRoadTileM {
         return this.jakarta;
       case 'buenosaires':
         return this.buenosaires;
+      case 'mexicocity':
+        return this.mexicocity;
+      case 'bangkok':
+        return this.bangkok;
+      case 'mumbai':
+        return this.mumbai;
+      case 'sydney':
+        return this.sydney;
+      case 'miami':
+        return this.miami;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires'] as const;
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami'] as const;
 }
 
 export class TuningSurfaceSidewalkTileM {
@@ -7354,6 +7573,11 @@ export class TuningSurfaceSidewalkTileM {
   tehran: number;
   jakarta: number;
   buenosaires: number;
+  mexicocity: number;
+  bangkok: number;
+  mumbai: number;
+  sydney: number;
+  miami: number;
 
   constructor(r: R) {
     this.nyc = r.d('nyc');
@@ -7370,6 +7594,11 @@ export class TuningSurfaceSidewalkTileM {
     this.tehran = r.d('tehran');
     this.jakarta = r.d('jakarta');
     this.buenosaires = r.d('buenosaires');
+    this.mexicocity = r.d('mexicocity');
+    this.bangkok = r.d('bangkok');
+    this.mumbai = r.d('mumbai');
+    this.sydney = r.d('sydney');
+    this.miami = r.d('miami');
   }
 
   toJson(): Record<string, unknown> {
@@ -7388,6 +7617,11 @@ export class TuningSurfaceSidewalkTileM {
       tehran: this.tehran,
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
     };
   }
 
@@ -7422,12 +7656,22 @@ export class TuningSurfaceSidewalkTileM {
         return this.jakarta;
       case 'buenosaires':
         return this.buenosaires;
+      case 'mexicocity':
+        return this.mexicocity;
+      case 'bangkok':
+        return this.bangkok;
+      case 'mumbai':
+        return this.mumbai;
+      case 'sydney':
+        return this.sydney;
+      case 'miami':
+        return this.miami;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires'] as const;
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami'] as const;
 }
 
 export class TuningSurfaceRoofTileM {
@@ -7445,6 +7689,11 @@ export class TuningSurfaceRoofTileM {
   tehran: number;
   jakarta: number;
   buenosaires: number;
+  mexicocity: number;
+  bangkok: number;
+  mumbai: number;
+  sydney: number;
+  miami: number;
 
   constructor(r: R) {
     this.nyc = r.d('nyc');
@@ -7461,6 +7710,11 @@ export class TuningSurfaceRoofTileM {
     this.tehran = r.d('tehran');
     this.jakarta = r.d('jakarta');
     this.buenosaires = r.d('buenosaires');
+    this.mexicocity = r.d('mexicocity');
+    this.bangkok = r.d('bangkok');
+    this.mumbai = r.d('mumbai');
+    this.sydney = r.d('sydney');
+    this.miami = r.d('miami');
   }
 
   toJson(): Record<string, unknown> {
@@ -7479,6 +7733,11 @@ export class TuningSurfaceRoofTileM {
       tehran: this.tehran,
       jakarta: this.jakarta,
       buenosaires: this.buenosaires,
+      mexicocity: this.mexicocity,
+      bangkok: this.bangkok,
+      mumbai: this.mumbai,
+      sydney: this.sydney,
+      miami: this.miami,
     };
   }
 
@@ -7513,12 +7772,22 @@ export class TuningSurfaceRoofTileM {
         return this.jakarta;
       case 'buenosaires':
         return this.buenosaires;
+      case 'mexicocity':
+        return this.mexicocity;
+      case 'bangkok':
+        return this.bangkok;
+      case 'mumbai':
+        return this.mumbai;
+      case 'sydney':
+        return this.sydney;
+      case 'miami':
+        return this.miami;
       default:
         return undefined;
     }
   }
 
-  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires'] as const;
+  static readonly keys = ['nyc', 'prague', 'tokyo', 'moscow', 'istanbul', 'hongkong', 'havana', 'paris', 'london', 'berlin', 'rome', 'tehran', 'jakarta', 'buenosaires', 'mexicocity', 'bangkok', 'mumbai', 'sydney', 'miami'] as const;
 }
 
 /** Frame breakdown of the debug panel (specs/diag.md v2 "Rozpis snímku"). */

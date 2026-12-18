@@ -5,7 +5,7 @@ a Bangkok“). Bombaj je město č. 10 z METROPOLE_PLAN 5.6: jízda **vlevo** (j
 Londýn a Jakarta), metrické jednotky, hustý provoz, promenáda Marine Drive u Arabského moře,
 viktoriánská gotika ve Fortu, art deco podél Oválu a černožluté taxíky. Rozsah jako Buenos Aires
 a Jakarta (`plans/M20_BUENOS_AIRES.md`, `plans/M19_JAKARTA.md`); levostranný provoz řeší Tokio
-(`plans/M4_TOKIO.md`). M21 má paritu **F-210** a styl **Q**.
+(`plans/M4_TOKIO.md`). M21 má paritu **F-219** (F-210 dostala lotería) a styl **Q**.
 
 **Cíl:** jezdit po Marine Drive od Nariman Point k pláži Girgaum Chowpatty a nahoru na Malabar
 Hill k Hanging Gardens a Banganga, Fortem kolem Rajabai Clock Tower, Flora Fountain a nádraží
@@ -28,7 +28,7 @@ placený balíček jako ostatní města mimo New York a Prahu (`docs/city-purcha
    v Overture slabé (METROPOLE_PLAN 5.6), doplní je GHSL (X4). `citypack validate mumbai`
    projde, balíček je v `packs.lock`; hlídá se velikost (X11).
    Návrh 25 památek (upřesní se podle dat a X7): Gateway of India, nádraží CSMT, Rajabai Clock Tower, Flora Fountain, Marine Drive, Girgaum Chowpatty, Hanging Gardens, Kamala Nehru Park, Banganga, Haji Ali Dargah, chrám Mahalakshmi, chrám Mumba Devi, Crawford Market, muzeum CSMVS, Jehangir Art Gallery, David Sassoon Library, Afghan Church, katedrála sv. Tomáše, synagoga Keneseth Eliyahoo, art deco fronta Oval Maidanu, nádraží Churchgate, stadion Wankhede, Sassoon Docks, Wellington Fountain, Mani Bhavan.
-2. **Bombaj v klientech** (parita F-210): registrace města (`CityId`), F balíček nabízí ke stažení
+2. **Bombaj v klientech** (parita F-219): registrace města (`CityId`), F balíček nabízí ke stažení
    (`specs/cities.md`), W ho stahuje jako ostatní; paleta `color.city.mumbai`, přepínače stylu po
    městech; soak přepínání všech měst.
 3. **Styl Q – gotika a monzun** (`specs/style.md`): buvolí a modrošedý čedič viktoriánské gotiky,
@@ -87,16 +87,25 @@ placený balíček jako ostatní města mimo New York a Prahu (`docs/city-purcha
 | Bod | PR | Stav |
 |---|---|---|
 | 1 balíček | #726 | čeká na Ol1na (pack-mumbai-d7bf3cc3e2ec, 3,0 MB, validate projde) |
-| 2 klienti | – | čeká |
-| 3 styl Q | – | čeká |
+| 2 klienti | shared/mumbai-clients, flutter/mumbai-clients, web/mumbai-clients | wip (placený balíček ke stažení city-mumbai-fb82ff20b361) |
+| 3 styl Q | shared/mumbai-clients | paleta V1 (`color.city.mumbai`, `specs/style.md`); vlastní efekt čeká na style check |
 | 4 grafika | – | čeká |
 | 5 auta | – | čeká |
 | 6 minihry | – | čeká (výběr na Ol1novi) |
 | 7 skity | – | čeká |
 | 8 rádio | – | čeká |
 | 9 Spolu | – | čeká |
+| X4 výšky GHSL | shared/citypack-ghsl | hotovo (pack-mumbai-88f80d9cdf80, 3,0 MB; 28 972 obrysů s výškou GHSL) |
+
+## Známé (otevřené po bodech 1–2)
+
+- **A Patil Flyover:** skriptovaný řidič v jednom směru ztratí mostovku (bez pádu,
+  `web/test/bridges.test.ts`, `KNOWN`); prověřit po přestavbě balíčku s výškami z GHSL (X4).
+- **Balíček ke stažení:** po přestavbě balíčku s výškami z GHSL (X4, balíček 88f80d9cdf80) znovu
+  publikovaný jako `city-mumbai-095836be065e`; každá další přestavba chce `metro bundles publish
+  mumbai`, jinak vydání neprojde `metro bundles check`.
 
 ## Rozhodnutí Ol1n 2026-12-18 („1 ano 2 ano 3 b 4 ano 5 c 6 ano 7 ano 8 ano 9 ano 10 ano 11 ano“)
 
 - X8: místní minihra **carrom** (první kandidát).
-- X4: výšky budov doplní nový krok pipeline z GHSL (Overture má výšku jen u 25 z 34 229 budov); balíček se pak přestaví.
+- X4: výšky budov doplní nový krok pipeline z GHSL (Overture má výšku jen u 25 z 34 229 budov); balíček se pak přestaví. Hotovo: `height_sources: [overture, ghsl]`, pack-mumbai-88f80d9cdf80 (docs/citypack.md „Výšky z GHSL“).

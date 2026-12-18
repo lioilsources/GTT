@@ -28,6 +28,8 @@ buildings:
   floor_height_m: 3.2
   landmark_search_m: 40.0
   degenerate_m2: 4.0              # clipped leftovers smaller than this are dropped before matching
+  ghsl_min_m: 3.0                 # GHSL heights (height_sources: [overture, ghsl]) are clamped to this range
+  ghsl_max_m: 120.0
 ground:
   simplify_m: 1.0
   min_area_m2: 4.0
@@ -1065,6 +1067,30 @@ minigames:
     ai_think_s: 0.9             # UI only
     sow_step_ms: 110            # UI only: one shell
     sow_max_ms: 4200            # UI only: a long lap speeds up to fit
+  # M22 Mexico City local game (specs/minigames/loteria.md)
+  loteria:
+    rivals: 3                   # NPCs at the table
+    rounds: 3
+    ai_miss_pct: [40, 25, 14, 7, 3]  # chance an NPC overlooks its card by difficulty 1-5
+    star_wins: 3                # rounds won for 3 stars (a win with fewer gives 2)
+    cards: [ajolote, colibri, mariposa, xolo, jaguar, quetzal, guajolote, chapulin, tortuga, burro, elote,
+      taco, tamal, concha, churro, aguacate, chile, tuna, molcajete, comal, olla, pinata, papel, alebrije,
+      mascara, trompo, balero, papalote, canica, matraca, guitarra, trompeta, marimba, sombrero, sarape,
+      huarache, trajinera, bicicleta, globo, farol, fuente, volcan, biznaga, maguey, cempasuchil, nube,
+      rayo, arcoiris, llave, reloj, vela, abanico, escoba, organillo]  # card 0-53, picture and i18n id; UI only
+    call_s: [5.0, 4.5, 4.0, 3.5, 3.0]  # UI only: how long a card lies with the caller, difficulty 1-5
+    time_cap_s: 600             # UI only
+  yutnori:
+    pieces: 4                   # mal per side
+    flat_pct: 50                # chance of a stick landing flat side up
+    max_turns: 120              # turns of both sides, then the shorter way left wins
+    ai_error_pct: [40, 25, 12, 5, 0]  # chance of a random move by difficulty 1-5
+    ai_depth: [1, 1, 1, 2, 3]   # collected throws planned ahead
+    ai_wary: [0, 0, 1, 1, 1]    # 1 = weigh the danger of being caught
+    ai_weights: [10, 10, 6, 20] # a step of the way, danger, shortcut station, extra throw
+    star_lead: [24, 12]         # rival's way left ahead for 3 and 2 stars
+    time_cap_s: 600             # UI only
+    ai_think_s: 0.7             # UI only
   # M10 Rio local games (plans/M10_RIO.md bod 6)
   futevolei:
     half_width: 450                    # cm, one half of the beach court
@@ -1388,7 +1414,7 @@ travel:
 # Shops and bars (specs/shops.md).
 weather:                        # specs/weather.md; colours in design/tokens.json color.weather
   enabled: true
-  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true, havana: true, paris: true, london: true, berlin: true, rome: true, tehran: true, jakarta: true, buenosaires: true}
+  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true, havana: true, paris: true, london: true, berlin: true, rome: true, tehran: true, jakarta: true, buenosaires: true, mexicocity: true, bangkok: true, mumbai: true, sydney: true, miami: true}
   weight_clear: 6               # weighted draw of the next kind (never the current one)
   weight_rain: 3
   weight_fog: 2
@@ -1406,7 +1432,7 @@ weather:                        # specs/weather.md; colours in design/tokens.jso
   fog_inner: 0.25               # fog ramps up from this fraction of the half diagonal
 shops:                          # colours in design/tokens.json color.shops
   enabled: true
-  cities: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true, havana: true, paris: true, london: true, berlin: true, rome: true, tehran: true, jakarta: true, buenosaires: true}
+  cities: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true, havana: true, paris: true, london: true, berlin: true, rome: true, tehran: true, jakarta: true, buenosaires: true, mexicocity: true, bangkok: true, mumbai: true, sydney: true, miami: true}
   price_food: 15
   price_souvenir: 120
   price_beer: 10
@@ -1440,7 +1466,7 @@ booths:
 # Police and wanted level (specs/police.md). P0 rules run in integer ticks: s → round(s · tick_hz).
 # Distances in world metres (after car_scale); patrols are traffic cars flagged as police.
 style:                        # city skins (specs/style.md); colours in design/tokens.json color.city
-  risograph: {nyc: false, prague: true, tokyo: false, moscow: false, istanbul: false, rio: false, hongkong: false, havana: false, paris: false, london: false, berlin: false, rome: false, tehran: false, jakarta: false, buenosaires: false}
+  risograph: {nyc: false, prague: true, tokyo: false, moscow: false, istanbul: false, rio: false, hongkong: false, havana: false, paris: false, london: false, berlin: false, rome: false, tehran: false, jakarta: false, buenosaires: false, mexicocity: false, bangkok: false, mumbai: false, sydney: false, miami: false}
   misregistration_px: 1.5     # ink fringe offset at 1x, scaled by device pixel ratio
   fringe: 0.35                # ink strength of the misregistered fringe on edges
   grain_strength: 0.08        # paper grain, ± this much brightness
@@ -1449,23 +1475,23 @@ style:                        # city skins (specs/style.md); colours in design/t
   halftone_strength: 0.12     # darkening inside a halftone dot
   halftone_low: 0.25          # luminance band that gets dots (midtones only)
   halftone_high: 0.8
-  cast_shadow: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true, havana: true, paris: true, london: true, berlin: true, rome: true, tehran: true, jakarta: true, buenosaires: true}   # building shadows on the ground (style A, v2)
+  cast_shadow: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true, havana: true, paris: true, london: true, berlin: true, rome: true, tehran: true, jakarta: true, buenosaires: true, mexicocity: true, bangkok: true, mumbai: true, sydney: true, miami: true}   # building shadows on the ground (style A, v2)
   shadow_ratio: 0.6           # shadow length per metre of building height
   shadow_max_m: 30.0          # cap, so towers don't shade half the map
   roof_edge_m: 0.9            # light parapet band inside the roof outline
-  crosswalks: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true, havana: true, paris: true, london: true, berlin: true, rome: true, tehran: true, jakarta: true, buenosaires: true}
+  crosswalks: {nyc: true, prague: false, tokyo: true, moscow: true, istanbul: true, rio: true, hongkong: true, havana: true, paris: true, london: true, berlin: true, rome: true, tehran: true, jakarta: true, buenosaires: true, mexicocity: true, bangkok: true, mumbai: true, sydney: true, miami: true}
   crosswalk_gap_m: 1.5        # from the junction box to the crossing
   crosswalk_len_m: 4.0        # crossing depth along the road
   crosswalk_stripe_m: 0.6     # stripe width = gap width
 
 surface:                        # surface textures (specs/style.md v3); detail maps assets/cities/<city>/surface/
   enabled: true                 # debug switch; off = the plain colours of v2
-  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, hongkong: false, havana: true, paris: true, london: true, berlin: true, rome: true, tehran: true, jakarta: true, buenosaires: true}   # M13–M20 on with their detail maps (art cities8)
+  cities: {nyc: true, prague: true, tokyo: true, moscow: true, istanbul: true, hongkong: false, havana: true, paris: true, london: true, berlin: true, rome: true, tehran: true, jakarta: true, buenosaires: true, mexicocity: false, bangkok: false, mumbai: false, sydney: false, miami: false}   # M13–M20 on with their detail maps (art cities8)
   intensity: {road: 0.45, sidewalk: 0.5, roof: 0.4}   # colour × (1 − k × (1 − detail))
   night_scale: 0.6              # k × this at night
-  road_tile_m: {nyc: 8.0, prague: 6.0, tokyo: 8.0, moscow: 8.0, istanbul: 8.0, hongkong: 8.0, havana: 8.0, paris: 8.0, london: 8.0, berlin: 8.0, rome: 8.0, tehran: 8.0, jakarta: 8.0, buenosaires: 8.0}       # one texture tile in metres
-  sidewalk_tile_m: {nyc: 12.0, prague: 4.0, tokyo: 6.0, moscow: 8.0, istanbul: 6.0, hongkong: 6.0, havana: 6.0, paris: 6.0, london: 6.0, berlin: 6.0, rome: 6.0, tehran: 6.0, jakarta: 6.0, buenosaires: 6.0}
-  roof_tile_m: {nyc: 10.0, prague: 6.0, tokyo: 12.0, moscow: 12.0, istanbul: 6.0, hongkong: 10.0, havana: 10.0, paris: 10.0, london: 10.0, berlin: 10.0, rome: 10.0, tehran: 10.0, jakarta: 10.0, buenosaires: 10.0}
+  road_tile_m: {nyc: 8.0, prague: 6.0, tokyo: 8.0, moscow: 8.0, istanbul: 8.0, hongkong: 8.0, havana: 8.0, paris: 8.0, london: 8.0, berlin: 8.0, rome: 8.0, tehran: 8.0, jakarta: 8.0, buenosaires: 8.0, mexicocity: 8.0, bangkok: 8.0, mumbai: 8.0, sydney: 8.0, miami: 8.0}       # one texture tile in metres
+  sidewalk_tile_m: {nyc: 12.0, prague: 4.0, tokyo: 6.0, moscow: 8.0, istanbul: 6.0, hongkong: 6.0, havana: 6.0, paris: 6.0, london: 6.0, berlin: 6.0, rome: 6.0, tehran: 6.0, jakarta: 6.0, buenosaires: 6.0, mexicocity: 6.0, bangkok: 6.0, mumbai: 6.0, sydney: 6.0, miami: 6.0}
+  roof_tile_m: {nyc: 10.0, prague: 6.0, tokyo: 12.0, moscow: 12.0, istanbul: 6.0, hongkong: 10.0, havana: 10.0, paris: 10.0, london: 10.0, berlin: 10.0, rome: 10.0, tehran: 10.0, jakarta: 10.0, buenosaires: 10.0, mexicocity: 10.0, bangkok: 10.0, mumbai: 10.0, sydney: 10.0, miami: 10.0}
   fade_start_m: 60.0            # 3D views: detail fades out with the distance from the eye
   fade_end_m: 180.0
   size_px: 512                  # detail map size; 256 on weak devices

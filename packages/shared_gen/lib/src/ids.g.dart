@@ -19,12 +19,12 @@ enum CityId {
   tehran('tehran', "Tehran"),
   jakarta('jakarta', "Jakarta"),
   buenosaires('buenosaires', "Buenos Aires"),
-  bangkok('bangkok', "Bangkok"),
-  cairo('cairo', "Cairo"),
   mexicocity('mexicocity', "Mexico City"),
-  miami('miami', "Miami"),
+  bangkok('bangkok', "Bangkok"),
   mumbai('mumbai', "Mumbai"),
   sydney('sydney', "Sydney"),
+  miami('miami', "Miami"),
+  cairo('cairo', "Cairo"),
   ;
 
   const CityId(this.id, this.name);
@@ -226,6 +226,8 @@ enum MinigameId {
   scopa('scopa'),
   nard('nard'),
   congklak('congklak'),
+  loteria('loteria'),
+  yutnori('yutnori'),
   ;
 
   const MinigameId(this.id);
@@ -299,4 +301,6 @@ final Map<MinigameId, MinigameMeta> minigameCatalog = {
   MinigameId.scopa: MinigameMeta(id: 'scopa', engine: 'cards', targetLengthS: 300, cities: ['rome'], casinoLike: false),
   MinigameId.nard: MinigameMeta(id: 'nard', engine: 'board', targetLengthS: 360, cities: ['tehran'], casinoLike: false),
   MinigameId.congklak: MinigameMeta(id: 'congklak', engine: 'board', targetLengthS: 240, cities: ['jakarta'], casinoLike: false),
+  MinigameId.loteria: MinigameMeta(id: 'loteria', engine: 'cards', targetLengthS: 300, cities: ['mexicocity'], casinoLike: false),
+  MinigameId.yutnori: MinigameMeta(id: 'yutnori', engine: 'board', targetLengthS: 360, cities: ['seoul'], casinoLike: false),
 };
