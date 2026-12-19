@@ -25,8 +25,9 @@ události (kontrola, mimo trať, protisměr, usazení na rošt) a volá akce P0.
 Z `races.pb` (`specs/citypack.md` v8, zpráva `Race`) po načtení města (soubor chybí = město bez
 tratí: aplikace Závody ukáže `raceNoTracks`, nic jiného se neděje):
 
-- **P0 trať** `{pts, layers, cps, laps}` beze ztrát podle `specs/race.md` „Trať“ (`cps` =
-  `checkpoints[].s_dm`).
+- **P0 trať** `{pts, layers, cps, laps}` podle `specs/race.md` „Trať“ (`cps` =
+  `checkpoints[].s_dm`). Bod shodný s předchozím (úsek nulové délky, v balíčcích R1 jsou) se zahodí
+  i se svou vrstvou; délky a kontroly se tím nemění.
 - **Geometrie v metrech** pro svět: lomená čára `points / 10` (uzavírací bod se zahodí), kumulovaná
   délka po úsecích (float), vrstva úseku = vrstva jeho počátečního bodu.
 - **Bod kontroly** `c`: bod čáry v `cps[c] / 10` m; **poloviční šířka** `w_c` = polovina šířky

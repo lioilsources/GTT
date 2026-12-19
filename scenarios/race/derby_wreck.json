@@ -10,10 +10,10 @@
     {"t": 37, "op": "contact", "kind": "car", "dv_dms": 150, "k": 0}
   ],
   "expect": {
-    "ignored_in_grace": {"value": null, "tol": 0},
-    "hp": {"value": null, "tol": 0},
-    "wrecked": {"value": null, "tol": 0},
-    "takedowns": {"value": null, "tol": 0},
-    "place": {"value": null, "tol": 0}
+    "ignored_in_grace": {"value": 1, "tol": 0},
+    "hp": {"value": 1000, "tol": 0},
+    "wrecked": {"value": 1, "tol": 0},
+    "takedowns": {"value": 1, "tol": 0},
+    "place": {"value": 7, "tol": 0}
   }
 }
