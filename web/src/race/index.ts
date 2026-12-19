@@ -38,6 +38,7 @@ import { drawAiLabels, drawCpBar, drawEdgeArrow, drawLightsHud, drawPointer, dra
 import { LocalRaceHost, type RaceHost } from './host';
 import { gapToLeader, raceNames, RaceHud, showResults, towerRows } from './hud';
 import { applyOutcome, gapText, licencePts, raceOutcome, raceTime, utcDay } from './results';
+import { installTrophies } from './cups';
 import { raceAward, raceTier, type RaceRow } from './rules';
 import { RaceSession, type AiPose, type RaceEvent } from './session';
 import { hexId, OUTS, PHASES, SpoluRaceHost, type RaceOpenInfo, type RaceRecordInfo } from './spolu';
@@ -102,6 +103,12 @@ export interface RaceApi {
   debugEl(): HTMLElement;
   /** v9: INVITE_RACE with a track (specs/raceworld.md v3 "Pozvánka na závod"). */
   readonly invite: RaceInvite;
+  /** Passport page "Závody" (specs/racecups.md). */
+  passportPage(): HTMLElement;
+  /** Cups of this city on the garage shelf; null without cups. */
+  shelfSection(): HTMLElement | null;
+  /** Spolu hook: the player holds the record of UTC `day` (counts race.held once a day). */
+  noteDayRecord(day: number): void;
 }
 
 export async function installRace(env: RaceEnv): Promise<RaceApi> {
@@ -125,13 +132,17 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
   // ---------- save part, licence over all cities
   let racePart: SaveRace = loop.savedRace;
   let othersPts = 0;
+  // Race parts of the other cities (licence, trophies; specs/racecups.md).
+  const othersRace = new Map<string, SaveRace>();
   const loadOthers = async (store: SaveStore): Promise<void> => {
     let sum = 0;
     for (const id of cityIdValues) {
       if (id === city.id) continue;
       const raw = await store.read(id).catch(() => null);
       if (raw === null || raw === undefined) continue;
-      sum += licencePts([normalizeSave(saveConfig(tuning, id, carIdValues), raw).race]);
+      const part = normalizeSave(saveConfig(tuning, id, carIdValues), raw).race;
+      if (part) othersRace.set(id, part);
+      sum += licencePts([part]);
     }
     othersPts = sum;
   };
@@ -139,6 +150,11 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
   loop.race = () => racePart;
   const licence = (): number => othersPts + licencePts([racePart]);
   const tierName = (tier: number): string => t(`raceTier${Math.max(0, Math.min(4, tier))}` as MessageKey);
+  const trophies = installTrophies({
+    t, city: city.id, store: env.store, podiumPhotosMax: rt.podiumPhotosMax, podiumConfetti: rt.podiumConfetti,
+    current: () => racePart, others: () => othersRace,
+    licence: () => t('raceLicense', { tier: tierName(raceTier(rt.license, licence())), pts: licence() }),
+  });
 
   // ---------- names of the computer drivers (Spolu word lists, always with raceAiTag)
   const words = nameWords(tuning.coop.nameNumMax);
@@ -421,8 +437,12 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
   const recordToast = (r: RaceRecordInfo | null, h0: SpoluRaceHost): void => {
     const e = h0.race.s.entries.find((x) => x.id === h0.me && x.ai < 0);
     if (!r || !e || e.ms < 0) return;
-    if (r.all && r.all.id === h0.me && r.all.ms === e.ms) phone.toast(t('raceRecordAll'));
-    else if (r.day && r.day.id === h0.me && r.day.ms === e.ms) phone.toast(t('raceRecordDay'));
+    const all = !!r.all && r.all.id === h0.me && r.all.ms === e.ms;
+    const day = !!r.day && r.day.id === h0.me && r.day.ms === e.ms;
+    if (all) phone.toast(t('raceRecordAll'));
+    else if (day) phone.toast(t('raceRecordDay'));
+    // Record holder trophy (specs/racecups.md): a day with the record of the day counts once.
+    if (all || day) api.noteDayRecord(utcDay(Date.now()));
   };
 
   const onRaceMsg = (m: RaceIn, c: CoopClient): void => {
@@ -597,8 +617,10 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
     if (s.host instanceof SpoluRaceHost && rows.length === 0 && (s.host.refused || !s.host.end)) return teardown();
     const me = s.host.me;
     const lines: Array<{ text: string; up?: boolean }> = [];
+    const podium = rows.slice(0, 3).map((r) => (r.id === me ? tokens.colorRaceMe : tokens.colorRaceAi));
     if (rows.length > 0) {
       const o = raceOutcome(rows, me, d.id, collisions);
+      const trophiesBefore = trophies.summary();
       const before = licence();
       const aw = raceAward(s.race.c, o.place, o.finished, before);
       const r = applyOutcome(racePart, o, aw.points, rt.derby.cleanMax);
@@ -623,10 +645,15 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
       }
       if (last.amount > 0) lines.push({ text: t('raceReward', { cash: last.amount }) });
       if (r.record) lines.push({ text: t('racePersonalBest'), up: true });
+      // Trophies (specs/racecups.md): new ones and the podium photo.
+      lines.push(...trophies.newLines(trophiesBefore));
+      if (o.finished && o.place <= 3) {
+        trophies.addPhoto({ t: Math.floor(Date.now() / 1000), city: city.id, track: d.id, place: o.place, cars: podium });
+        lines.push({ text: t('racePodiumPhoto') });
+      }
       void loop.save();
     }
     lastResult = rows.map((r) => r.id);
-    const podium = rows.slice(0, 3).map((r) => (r.id === me ? tokens.colorRaceMe : tokens.colorRaceAi));
     const rematch = d.index, coll = collisions;
     teardown();
     releaseResults = overlays.open('result');
@@ -993,6 +1020,13 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
       return h('div.gp-debug', {}, ...tracks.map((d) => h('button.round', { type: 'button', onclick: () => {
         api.announce(d.index, false, { debug: true });
       } }, `${t('raceAnnounce')}: ${title(d)}`)));
+    },
+    passportPage: () => trophies.passportPage(),
+    shelfSection: () => trophies.shelfSection(),
+    noteDayRecord(day) {
+      if (!trophies.noteDayRecord(day)) return;
+      racePart = { ...racePart, held: racePart.held + 1 };
+      void loop.save();
     },
   };
 

@@ -5,17 +5,22 @@ import 'dart:ui' as ui;
 import 'package:drive_core/drive_core.dart';
 import 'package:feed_hub/feed_hub.dart' show NavTarget;
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show BuildContext, Widget;
 import 'package:game_loop/game_loop.dart';
 import 'package:shared_gen/citypack_pb.dart' as pb;
 import 'package:shared_gen/shared_gen.dart';
 import 'package:world_engine/world_engine.dart' show gunzip;
 
+import '../cities/city_library.dart' show cityLibrary;
 import '../game/game_settings.dart';
 import '../game/metropole_game.dart';
 import '../game/pause.dart';
 import '../game/scene3d.dart' show Box3;
 import '../loop/loop_controller.dart';
 import '../phone/phone_controller.dart';
+import '../ui/garage_sheet.dart' show shelfSections;
+import '../ui/passport.dart' show passportSections;
+import 'race_cups.dart';
 import 'race_paint.dart';
 import 'race_sound.dart';
 
@@ -91,8 +96,14 @@ class RaceController extends ChangeNotifier {
     phone.mapLabels.add(_mapLabels);
     phone.mapTaps.add(_mapTap);
     phone.homeActions.add(_homeAction);
+    // Race trophies (specs/racecups.md): the Passport page after the stamps, cups on the shelf.
+    passportSections.insert(0, _passportPage);
+    shelfSections.add(_shelf);
     unawaited(_loadOthers());
   }
+
+  Widget? _passportPage(BuildContext context) => racePassportSection(context, this);
+  Widget? _shelf(BuildContext context) => raceShelfSection(context, this);
 
   final MetropoleGame game;
   final PhoneController phone;
@@ -170,12 +181,85 @@ class RaceController extends ChangeNotifier {
 
   bool _busyWorld() => active;
 
-  String title(RaceTrackDef d) {
-    final key = 'race_${d.id}_title';
+  String title(RaceTrackDef d) => trackTitle(d.id);
+
+  /// `race_<id>_title`, or the id when there is no text.
+  String trackTitle(String id) {
+    final key = 'race_${id}_title';
     for (final k in MessageKey.values) {
       if (k.key == key) return t(k);
     }
-    return d.id;
+    return id;
+  }
+
+  // ---------- trophies (specs/racecups.md)
+
+  String get cityId => game.city.id;
+
+  /// Race parts of the other cities (loaded saves).
+  final Map<String, Map<String, Object?>> _othersRace = {};
+
+  /// Starts in a city (this one from the live part).
+  int startsIn(String city) =>
+      ((city == cityId ? _racePart : _othersRace[city])?['starts'] as int?) ?? 0;
+
+  String licenceLine() => t(MessageKey.raceLicense, {'tier': tierName(raceTier(rt.license, licence)), 'pts': licence});
+
+  /// The summary over every city; owned = the playable cities (app and installed, specs/cities.md).
+  CupsSummary trophySummary() => cupsSummary(
+    [for (final c in cityLibrary.playableCities) c.id],
+    [
+      for (final c in CityId.values)
+        (city: c.id, tracks: raceTrackIds[c.id] ?? const [], race: c.id == cityId ? _racePart : _othersRace[c.id]),
+    ],
+  );
+
+  List<PodiumCard>? _cards;
+
+  /// Podium photos, newest first.
+  List<PodiumCard> get podiumCards => _cards ??= readPodiumCards(settings.raceCards);
+
+  void _addPhoto(PodiumCard card) {
+    _cards = addPodiumCard(podiumCards, card, rt.podiumPhotosMax);
+    settings.raceCards = [for (final c in _cards!) c.toJson()];
+  }
+
+  String _trophyName(String k) {
+    if (k.startsWith('master:')) {
+      final c = k.substring(7);
+      return '${t(MessageKey.raceCupMaster)} · ${CityId.byId(c)?.name ?? c}';
+    }
+    return t(switch (k) {
+      'tour' => MessageKey.raceCupGrandTour,
+      'fastest' => MessageKey.raceCupFastest,
+      'holder' => MessageKey.raceCupHolder,
+      'demolition' => MessageKey.raceCupDemolition,
+      _ => MessageKey.raceCupClean,
+    });
+  }
+
+  /// Result lines of the trophies won since `before` (spec "Nové trofeje ve výsledcích").
+  List<RaceResultLine> trophyLines(CupsSummary before) => [
+    for (final k in newTrophies(before, trophySummary()))
+      if (k.startsWith('cup:'))
+        (
+          text: t(MessageKey.raceTrophyCup, {
+            'cup': t(raceCupKey(int.parse(k.split(':')[2]))),
+            'track': trackTitle(k.split(':')[1]),
+          }),
+          up: true,
+        )
+      else
+        (text: t(MessageKey.raceTrophyNew, {'name': _trophyName(k)}), up: true),
+  ];
+
+  /// Spolu hook: the player holds the record of UTC `day`; race.held grows once a day.
+  void noteDayRecord(int day) {
+    final r = raceHeldDay(settings.raceHeld ?? -1, day);
+    if (!r.count) return;
+    settings.raceHeld = r.last;
+    _racePart = {..._racePart, 'held': ((_racePart['held'] as int?) ?? 0) + 1};
+    unawaited(loop.save());
   }
 
   String kindName(RaceTrackDef d) {
@@ -232,7 +316,9 @@ class RaceController extends ChangeNotifier {
         final raw = await loop.store.read(id.id);
         if (raw == null) continue;
         final s = normalizeSave(SaveConfig.fromTuning(tuning, id.id, CarId.values.map((c) => c.id)), raw);
-        sum += raceLicencePts([(s['race'] as Map?)?.cast<String, Object?>()]);
+        final part = (s['race'] as Map?)?.cast<String, Object?>();
+        if (part != null) _othersRace[id.id] = part;
+        sum += raceLicencePts([part]);
       } catch (_) {}
     }
     _othersPts = sum;
@@ -440,8 +526,10 @@ class RaceController extends ChangeNotifier {
     }
     final me = s.host.me;
     final lines = <RaceResultLine>[];
+    final podium = [for (final r in rows.take(3)) r.id == me ? Tokens.colorRaceMe : Tokens.colorRaceAi];
     if (rows.isNotEmpty) {
       final o = raceOutcome(rows, me, d.id, collisions);
+      final trophiesBefore = trophySummary();
       final before = licence;
       final aw = raceAward(rt.points, rt.license, o.place, o.finished, before);
       final r = raceApplyOutcome(_racePart, o, aw.points, rt.derby.cleanMax);
@@ -476,9 +564,22 @@ class RaceController extends ChangeNotifier {
       settings.raceEco = b.eco.race.toJson();
       if (last.amount > 0) lines.add((text: t(MessageKey.raceReward, {'cash': last.amount}), up: false));
       if (r.record) lines.add((text: t(MessageKey.racePersonalBest), up: true));
+      // Trophies (specs/racecups.md): new ones and the podium photo.
+      lines.addAll(trophyLines(trophiesBefore));
+      if (o.finished && o.place <= 3) {
+        _addPhoto(
+          PodiumCard(
+            t: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+            city: cityId,
+            track: d.id,
+            place: o.place,
+            cars: podium,
+          ),
+        );
+        lines.add((text: t(MessageKey.racePodiumPhoto), up: false));
+      }
       unawaited(loop.save());
     }
-    final podium = [for (final r in rows.take(3)) r.id == me ? Tokens.colorRaceMe : Tokens.colorRaceAi];
     final names = {for (final r in rows) r.id: nameOf(r.id, r.ai)};
     _teardown();
     game.pauseOverlays.register(GameOverlay.result);
@@ -838,6 +939,8 @@ class RaceController extends ChangeNotifier {
 
   @override
   void dispose() {
+    passportSections.remove(_passportPage);
+    shelfSections.remove(_shelf);
     if (active) _teardown();
     closeResults();
     if (cut.value != null) game.pauseOverlays.unregister(GameOverlay.travel);
