@@ -1,6 +1,6 @@
 {
  "module": "economy",
- "specVersion": 5,
+ "specVersion": 6,
  "cases": [
   {
    "name": "three stars with a card, first time",
@@ -75,6 +75,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -106,6 +111,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     }
@@ -185,6 +195,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -216,6 +231,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -247,6 +267,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -278,6 +303,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -309,6 +339,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -340,6 +375,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     }
@@ -419,6 +459,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -450,6 +495,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -481,6 +531,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     }
@@ -554,6 +609,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -580,6 +640,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -606,6 +671,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -631,6 +701,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -662,6 +737,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -688,6 +768,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     }
@@ -766,6 +851,11 @@
         "0a0b0c0d0e0f10111213141516171819": 10
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -796,6 +886,11 @@
         "0a0b0c0d0e0f10111213141516171819": 13
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -826,6 +921,11 @@
         "0a0b0c0d0e0f10111213141516171819": 16
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -856,6 +956,11 @@
         "0a0b0c0d0e0f10111213141516171819": 19
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -886,6 +991,11 @@
         "0a0b0c0d0e0f10111213141516171819": 29
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -916,6 +1026,11 @@
         "0a0b0c0d0e0f10111213141516171819": 39
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -946,6 +1061,11 @@
         "0a0b0c0d0e0f10111213141516171819": 49
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -976,6 +1096,11 @@
         "0a0b0c0d0e0f10111213141516171819": 59
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1006,6 +1131,11 @@
         "0a0b0c0d0e0f10111213141516171819": 60
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1037,6 +1167,11 @@
         "ff00ff00ff00ff00ff00ff00ff00ff00": 10
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     }
@@ -1115,6 +1250,11 @@
         "00000000000000000000000000000001": 60
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1145,6 +1285,11 @@
         "00000000000000000000000000000001": 70
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1175,6 +1320,11 @@
         "00000000000000000000000000000001": 80
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1205,6 +1355,11 @@
         "00000000000000000000000000000001": 90
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1235,6 +1390,11 @@
         "00000000000000000000000000000001": 90
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1266,6 +1426,11 @@
         "00000000000000000000000000000002": 10
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1297,6 +1462,11 @@
         "00000000000000000000000000000002": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1328,6 +1498,11 @@
         "00000000000000000000000000000002": 30
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1359,6 +1534,11 @@
         "00000000000000000000000000000002": 30
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1391,6 +1571,11 @@
         "00000000000000000000000000000003": 10
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1423,6 +1608,11 @@
         "00000000000000000000000000000003": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1455,6 +1645,11 @@
         "00000000000000000000000000000003": 30
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1487,6 +1682,11 @@
         "00000000000000000000000000000003": 30
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1520,6 +1720,11 @@
         "00000000000000000000000000000004": 10
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1553,6 +1758,11 @@
         "00000000000000000000000000000004": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1586,6 +1796,11 @@
         "00000000000000000000000000000004": 30
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1619,6 +1834,11 @@
         "00000000000000000000000000000004": 30
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1653,6 +1873,11 @@
         "00000000000000000000000000000005": 10
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1687,6 +1912,11 @@
         "00000000000000000000000000000005": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1721,6 +1951,11 @@
         "00000000000000000000000000000005": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1755,6 +1990,11 @@
         "00000000000000000000000000000005": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1789,6 +2029,11 @@
         "00000000000000000000000000000005": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1823,6 +2068,11 @@
         "00000000000000000000000000000005": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1857,6 +2107,11 @@
         "00000000000000000000000000000005": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1891,6 +2146,11 @@
         "00000000000000000000000000000005": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1925,6 +2185,11 @@
         "00000000000000000000000000000005": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1959,6 +2224,11 @@
         "00000000000000000000000000000005": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -1993,6 +2263,11 @@
         "00000000000000000000000000000005": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     }
@@ -2083,6 +2358,11 @@
         "1234567890abcdef1234567890abcdef": 70
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2115,6 +2395,11 @@
         "1234567890abcdef1234567890abcdef": 70
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2147,6 +2432,11 @@
         "1234567890abcdef1234567890abcdef": 70
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2177,6 +2467,11 @@
         "0a0b0c0d0e0f10111213141516171819": 10
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2207,6 +2502,11 @@
         "0a0b0c0d0e0f10111213141516171819": 60
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2237,6 +2537,11 @@
         "0a0b0c0d0e0f10111213141516171819": 60
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2270,6 +2575,11 @@
         "0a0b0c0d0e0f10111213141516171819": 60
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2298,6 +2608,11 @@
         "0a0b0c0d0e0f10111213141516171819": 60
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2328,6 +2643,11 @@
         "ff00ff00ff00ff00ff00ff00ff00ff00": 3
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     }
@@ -2406,6 +2726,11 @@
         "aa01": 5
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2436,6 +2761,11 @@
         "aa01": 10
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2466,6 +2796,11 @@
         "aa01": 12
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2497,6 +2832,11 @@
         "bb02": 5
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2529,6 +2869,11 @@
         "cc03": 3
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2559,6 +2904,11 @@
         "dd04": 5
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     }
@@ -2634,6 +2984,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     }
@@ -2715,6 +3070,11 @@
         "bb01": 60
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2745,6 +3105,11 @@
         "bb01": 90
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2775,6 +3140,11 @@
         "bb01": 120
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2806,6 +3176,11 @@
         "bb02": 30
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2837,6 +3212,11 @@
         "bb02": 60
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2869,6 +3249,11 @@
         "bb03": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2901,6 +3286,11 @@
         "bb03": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2933,6 +3323,11 @@
         "bb03": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2965,6 +3360,11 @@
         "bb03": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -2997,6 +3397,11 @@
         "bb03": 20
        },
        "duo": true
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -3027,6 +3432,11 @@
         "bb06": 30
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     }
@@ -3103,6 +3513,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -3131,6 +3546,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -3159,6 +3579,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     }
@@ -3241,6 +3666,11 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -3272,6 +3702,11 @@
         "meet:498921": 10
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -3304,6 +3739,11 @@
         "meet:498922": 30
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -3337,6 +3777,11 @@
         "meet:498923": 80
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -3371,6 +3816,11 @@
         "meet:498924": 80
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -3404,6 +3854,11 @@
         "meet:498924": 80
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -3438,6 +3893,11 @@
         "meet:498924": 80
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     },
@@ -3469,6 +3929,11 @@
         "meet:498946": 20
        },
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
       }
      }
     }
@@ -3549,6 +4014,579 @@
        "total": 0,
        "pairs": {},
        "duo": false
+      },
+      "race": {
+       "day": -1,
+       "total": 0,
+       "won": false
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "race rewards: place, solo, first win of the day, takedowns (v6)",
+   "config": {
+    "cash": 100,
+    "base": 60,
+    "enginePct": {
+     "cards": 100,
+     "board": 120,
+     "dice": 100,
+     "puzzle": 90,
+     "flick": 100,
+     "drive": 110
+    },
+    "starPct": [
+     0,
+     50,
+     80,
+     100
+    ],
+    "scoreBands": [
+     300,
+     700,
+     1200
+    ],
+    "bandBonus": [
+     0,
+     10,
+     25,
+     50
+    ],
+    "firstBonus": 100,
+    "firstMinStars": 1,
+    "rewardBase": 50,
+    "rewardPerMin": 20,
+    "driveDmPerS": 110,
+    "towFee": 75,
+    "coopHighFive": 10,
+    "coopConvoy": 3,
+    "coopDuo": 60,
+    "coopPairCap": 120,
+    "coopDayCap": 200,
+    "coopThanks": 5,
+    "coopWin": 30,
+    "coopTeam": 30,
+    "coopArrive": 30,
+    "raceBase": 300,
+    "racePlacePct": [
+     100,
+     70,
+     50,
+     35,
+     25,
+     20,
+     15,
+     10
+    ],
+    "raceSoloPct": 50,
+    "raceFirstWin": 200,
+    "raceTakedown": 100,
+    "raceDayCap": 3000
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "race",
+      "place": 3,
+      "finished": true,
+      "solo": true,
+      "takedowns": 0,
+      "day": 10
+     },
+     "state": {
+      "cash": 175,
+      "earned": 75,
+      "paid": 0,
+      "last": {
+       "op": "race",
+       "amount": 75,
+       "base": 75,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": -1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      },
+      "race": {
+       "day": 10,
+       "total": 75,
+       "won": false
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "race",
+      "place": 1,
+      "finished": true,
+      "solo": true,
+      "takedowns": 0,
+      "day": 10
+     },
+     "state": {
+      "cash": 525,
+      "earned": 425,
+      "paid": 0,
+      "last": {
+       "op": "race",
+       "amount": 350,
+       "base": 150,
+       "trip": 0,
+       "band": 0,
+       "first": 200
+      },
+      "coop": {
+       "day": -1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      },
+      "race": {
+       "day": 10,
+       "total": 425,
+       "won": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "race",
+      "place": 1,
+      "finished": true,
+      "solo": false,
+      "takedowns": 0,
+      "day": 10
+     },
+     "state": {
+      "cash": 825,
+      "earned": 725,
+      "paid": 0,
+      "last": {
+       "op": "race",
+       "amount": 300,
+       "base": 300,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": -1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      },
+      "race": {
+       "day": 10,
+       "total": 725,
+       "won": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "race",
+      "place": 5,
+      "finished": false,
+      "solo": false,
+      "takedowns": 2,
+      "day": 10
+     },
+     "state": {
+      "cash": 1025,
+      "earned": 925,
+      "paid": 0,
+      "last": {
+       "op": "race",
+       "amount": 200,
+       "base": 0,
+       "trip": 0,
+       "band": 200,
+       "first": 0
+      },
+      "coop": {
+       "day": -1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      },
+      "race": {
+       "day": 10,
+       "total": 925,
+       "won": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "race",
+      "place": 8,
+      "finished": true,
+      "solo": false,
+      "takedowns": 0,
+      "day": 10
+     },
+     "state": {
+      "cash": 1055,
+      "earned": 955,
+      "paid": 0,
+      "last": {
+       "op": "race",
+       "amount": 30,
+       "base": 30,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": -1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      },
+      "race": {
+       "day": 10,
+       "total": 955,
+       "won": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "race",
+      "place": 1,
+      "finished": true,
+      "solo": false,
+      "takedowns": 1,
+      "day": 11
+     },
+     "state": {
+      "cash": 1655,
+      "earned": 1555,
+      "paid": 0,
+      "last": {
+       "op": "race",
+       "amount": 600,
+       "base": 300,
+       "trip": 0,
+       "band": 100,
+       "first": 200
+      },
+      "coop": {
+       "day": -1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      },
+      "race": {
+       "day": 11,
+       "total": 600,
+       "won": true
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "race day cap and a saved day state (v6)",
+   "config": {
+    "cash": 100,
+    "base": 60,
+    "enginePct": {
+     "cards": 100,
+     "board": 120,
+     "dice": 100,
+     "puzzle": 90,
+     "flick": 100,
+     "drive": 110
+    },
+    "starPct": [
+     0,
+     50,
+     80,
+     100
+    ],
+    "scoreBands": [
+     300,
+     700,
+     1200
+    ],
+    "bandBonus": [
+     0,
+     10,
+     25,
+     50
+    ],
+    "firstBonus": 100,
+    "firstMinStars": 1,
+    "rewardBase": 50,
+    "rewardPerMin": 20,
+    "driveDmPerS": 110,
+    "towFee": 75,
+    "coopHighFive": 10,
+    "coopConvoy": 3,
+    "coopDuo": 60,
+    "coopPairCap": 120,
+    "coopDayCap": 200,
+    "coopThanks": 5,
+    "coopWin": 30,
+    "coopTeam": 30,
+    "coopArrive": 30,
+    "raceBase": 300,
+    "racePlacePct": [
+     100,
+     70,
+     50,
+     35,
+     25,
+     20,
+     15,
+     10
+    ],
+    "raceSoloPct": 50,
+    "raceFirstWin": 200,
+    "raceTakedown": 100,
+    "raceDayCap": 700,
+    "race": {
+     "day": 20,
+     "total": 400,
+     "won": true
+    }
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "race",
+      "place": 1,
+      "finished": true,
+      "solo": false,
+      "takedowns": 0,
+      "day": 20
+     },
+     "state": {
+      "cash": 400,
+      "earned": 300,
+      "paid": 0,
+      "last": {
+       "op": "race",
+       "amount": 300,
+       "base": 300,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": -1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      },
+      "race": {
+       "day": 20,
+       "total": 700,
+       "won": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "race",
+      "place": 1,
+      "finished": true,
+      "solo": false,
+      "takedowns": 3,
+      "day": 20
+     },
+     "state": {
+      "cash": 400,
+      "earned": 300,
+      "paid": 0,
+      "last": {
+       "op": "race",
+       "amount": 0,
+       "base": 300,
+       "trip": 0,
+       "band": 300,
+       "first": 0
+      },
+      "coop": {
+       "day": -1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      },
+      "race": {
+       "day": 20,
+       "total": 700,
+       "won": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "tow"
+     },
+     "state": {
+      "cash": 325,
+      "earned": 300,
+      "paid": 75,
+      "last": {
+       "op": "tow",
+       "amount": 75,
+       "base": 0,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": -1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      },
+      "race": {
+       "day": 20,
+       "total": 700,
+       "won": true
+      }
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "op": "race",
+      "place": 2,
+      "finished": true,
+      "solo": false,
+      "takedowns": 0,
+      "day": 21
+     },
+     "state": {
+      "cash": 535,
+      "earned": 510,
+      "paid": 75,
+      "last": {
+       "op": "race",
+       "amount": 210,
+       "base": 210,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": -1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      },
+      "race": {
+       "day": 21,
+       "total": 210,
+       "won": false
+      }
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "race without its config pays 0 (v6)",
+   "config": {
+    "cash": 0,
+    "base": 60,
+    "enginePct": {
+     "cards": 100,
+     "board": 120,
+     "dice": 100,
+     "puzzle": 90,
+     "flick": 100,
+     "drive": 110
+    },
+    "starPct": [
+     0,
+     50,
+     80,
+     100
+    ],
+    "scoreBands": [
+     300,
+     700,
+     1200
+    ],
+    "bandBonus": [
+     0,
+     10,
+     25,
+     50
+    ],
+    "firstBonus": 100,
+    "firstMinStars": 1,
+    "rewardBase": 50,
+    "rewardPerMin": 20,
+    "driveDmPerS": 110,
+    "towFee": 75,
+    "coopHighFive": 10,
+    "coopConvoy": 3,
+    "coopDuo": 60,
+    "coopPairCap": 120,
+    "coopDayCap": 200,
+    "coopThanks": 5,
+    "coopWin": 30,
+    "coopTeam": 30,
+    "coopArrive": 30
+   },
+   "seed": 1,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "op": "race",
+      "place": 1,
+      "finished": true,
+      "solo": false,
+      "takedowns": 2,
+      "day": 3
+     },
+     "state": {
+      "cash": 0,
+      "earned": 0,
+      "paid": 0,
+      "last": {
+       "op": "race",
+       "amount": 0,
+       "base": 0,
+       "trip": 0,
+       "band": 0,
+       "first": 0
+      },
+      "coop": {
+       "day": -1,
+       "total": 0,
+       "pairs": {},
+       "duo": false
+      },
+      "race": {
+       "day": 3,
+       "total": 0,
+       "won": true
       }
      }
     }

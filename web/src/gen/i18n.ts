@@ -2532,6 +2532,76 @@ export type MessageKey =
   | "carromFoulAi"
   | "carromPlace"
   | "carromPower"
+  | "raceAnnounce"
+  | "raceAnnounceHint"
+  | "raceOfferTitle"
+  | "raceOfferBody"
+  | "raceGo"
+  | "raceNotNow"
+  | "raceNavStart"
+  | "raceStaging"
+  | "raceToGrid"
+  | "raceOnGrid"
+  | "raceBusy"
+  | "raceBusyIn"
+  | "raceFull"
+  | "raceUpdateCity"
+  | "raceAiTag"
+  | "raceSolo"
+  | "raceCollisions"
+  | "raceCollisionsHint"
+  | "raceMissedCp"
+  | "raceOffTrack"
+  | "raceWrongWay"
+  | "raceToTrack"
+  | "raceGiveUp"
+  | "racePos"
+  | "raceLap"
+  | "raceSplitLeader"
+  | "raceSplitBest"
+  | "raceFastestLap"
+  | "raceDamage"
+  | "raceWrecked"
+  | "raceTakedown"
+  | "raceResultsTitle"
+  | "raceColPlace"
+  | "raceColName"
+  | "raceColTime"
+  | "raceColBest"
+  | "raceColTakedowns"
+  | "raceOutDnf"
+  | "raceOutGaveUp"
+  | "raceOutAway"
+  | "raceOutWrecked"
+  | "raceRematch"
+  | "raceDone"
+  | "racePoints"
+  | "raceLicense"
+  | "raceLicenseUp"
+  | "raceLicenseUpBody"
+  | "raceRecordDay"
+  | "raceRecordAll"
+  | "racePersonalBest"
+  | "raceRecordLine"
+  | "racePill"
+  | "raceSettingOffers"
+  | "raceAppTitle"
+  | "raceKind_short"
+  | "raceKind_eight"
+  | "raceKind_grand"
+  | "raceTrackInfo"
+  | "raceMapStart"
+  | "raceCupsTitle"
+  | "raceCupGold"
+  | "raceCupSilver"
+  | "raceCupBronze"
+  | "raceCupMaster"
+  | "raceCupGrandTour"
+  | "raceCupFastest"
+  | "raceCupHolder"
+  | "raceCupDemolition"
+  | "raceCupClean"
+  | "racePassportStats"
   | "settingGameTitle"
   | "settingTraffic"
   | "settingTrafficHint"
@@ -5067,6 +5137,76 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     carromFoulAi: "Soupeřův faul: kameny zpátky na desku",
     carromPlace: "Posuň úderník po své čáře",
     carromPower: "Táhni doprava a pusť",
+    raceAnnounce: "Vypsat závod",
+    raceAnnounceHint: "Vyber trať; kdo je ve městě, dostane výzvu",
+    raceOfferTitle: "Závod: {track}",
+    raceOfferBody: "{km} km · kola: {laps} · start za {time}",
+    raceGo: "Jedu",
+    raceNotNow: "Teď ne",
+    raceNavStart: "Na start",
+    raceStaging: "Přesun na nájezd",
+    raceToGrid: "Na start: {time}",
+    raceOnGrid: "Počkej na semafor",
+    raceBusy: "Ve městě jede závod, další až po něm",
+    raceBusyIn: "Další závod za {time}",
+    raceFull: "Závod je plný",
+    raceUpdateCity: "Aktualizuj město: máš jinou verzi trati",
+    raceAiTag: "počítač",
+    raceSolo: "Sám proti počítači",
+    raceCollisions: "Srážky",
+    raceCollisionsHint: "Demoliční derby: auta se srážejí, sbírají poškození a zničené auto vypadne",
+    raceMissedCp: "Vynechal jsi kontrolu",
+    raceOffTrack: "Mimo trať, vrať se",
+    raceWrongWay: "Jedeš v protisměru",
+    raceToTrack: "Zpět na trať",
+    raceGiveUp: "Vzdát závod",
+    racePos: "{pos}/{total}",
+    raceLap: "Kolo {lap}/{laps}",
+    raceSplitLeader: "{delta} na vedoucího",
+    raceSplitBest: "{delta} na tvůj rekord",
+    raceFastestLap: "Nejrychlejší kolo: {name} {time}",
+    raceDamage: "Poškození",
+    raceWrecked: "Auto je zničené",
+    raceTakedown: "Sestřel! {name}",
+    raceResultsTitle: "Výsledky",
+    raceColPlace: "Poř.",
+    raceColName: "Jezdec",
+    raceColTime: "Čas",
+    raceColBest: "Nejlepší kolo",
+    raceColTakedowns: "Sestřely",
+    raceOutDnf: "nedojel",
+    raceOutGaveUp: "vzdal",
+    raceOutAway: "odpojen",
+    raceOutWrecked: "zničen",
+    raceRematch: "Odveta",
+    raceDone: "Hotovo",
+    racePoints: "+{points} bodů licence",
+    raceLicense: "Licence {tier} · {pts} bodů",
+    raceLicenseUp: "Nová licence: {tier}",
+    raceLicenseUpBody: "Jezdci počítače budou rychlejší",
+    raceRecordDay: "Rekord dne!",
+    raceRecordAll: "Rekord trati!",
+    racePersonalBest: "Osobní rekord",
+    raceRecordLine: "Rekord: {time} ({name})",
+    racePill: "{track} · start za {time}",
+    raceSettingOffers: "Nabídky závodů",
+    raceAppTitle: "Závody",
+    raceKind_short: "Krátký okruh",
+    raceKind_eight: "Osmička",
+    raceKind_grand: "Velký okruh",
+    raceTrackInfo: "{km} km · kola: {laps}",
+    raceMapStart: "Start závodu",
+    raceCupsTitle: "Závody",
+    raceCupGold: "Zlatý pohár",
+    raceCupSilver: "Stříbrný pohár",
+    raceCupBronze: "Bronzový pohár",
+    raceCupMaster: "Mistr města",
+    raceCupGrandTour: "Grand Tour",
+    raceCupFastest: "Nejrychlejší kolo",
+    raceCupHolder: "Držitel rekordu",
+    raceCupDemolition: "Demolice",
+    raceCupClean: "Bez škrábnutí",
+    racePassportStats: "Starty {starts} · výhry {wins} · pódia {podiums}",
     settingGameTitle: "Hra",
     settingTraffic: "Provoz ve městě",
     settingTrafficHint: "Vypne auta, tramvaje i policii. Zaparkovaná auta a chodci zůstanou.",
@@ -7600,6 +7740,76 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     carromFoulAi: "Rival's foul: coins back on the board",
     carromPlace: "Slide the striker along your line",
     carromPower: "Pull right and let go",
+    raceAnnounce: "Start a race",
+    raceAnnounceHint: "Pick a track; whoever is in the city gets the invitation",
+    raceOfferTitle: "Race: {track}",
+    raceOfferBody: "{km} km · laps: {laps} · start in {time}",
+    raceGo: "I'm in",
+    raceNotNow: "Not now",
+    raceNavStart: "To the start",
+    raceStaging: "Moving you to the approach",
+    raceToGrid: "To the grid: {time}",
+    raceOnGrid: "Wait for the lights",
+    raceBusy: "A race is on in the city, the next one after it",
+    raceBusyIn: "Next race in {time}",
+    raceFull: "The race is full",
+    raceUpdateCity: "Update the city: your track is a different version",
+    raceAiTag: "CPU",
+    raceSolo: "Against the computer",
+    raceCollisions: "Collisions",
+    raceCollisionsHint: "Demolition derby: cars crash, take damage and wrecked cars are out",
+    raceMissedCp: "You missed a checkpoint",
+    raceOffTrack: "Off the track, head back",
+    raceWrongWay: "Wrong way",
+    raceToTrack: "Back to the track",
+    raceGiveUp: "Give up the race",
+    racePos: "{pos}/{total}",
+    raceLap: "Lap {lap}/{laps}",
+    raceSplitLeader: "{delta} to the leader",
+    raceSplitBest: "{delta} to your record",
+    raceFastestLap: "Fastest lap: {name} {time}",
+    raceDamage: "Damage",
+    raceWrecked: "Your car is wrecked",
+    raceTakedown: "Takedown! {name}",
+    raceResultsTitle: "Results",
+    raceColPlace: "Pos",
+    raceColName: "Driver",
+    raceColTime: "Time",
+    raceColBest: "Best lap",
+    raceColTakedowns: "Takedowns",
+    raceOutDnf: "did not finish",
+    raceOutGaveUp: "gave up",
+    raceOutAway: "disconnected",
+    raceOutWrecked: "wrecked",
+    raceRematch: "Rematch",
+    raceDone: "Done",
+    racePoints: "+{points} licence points",
+    raceLicense: "Licence {tier} · {pts} points",
+    raceLicenseUp: "New licence: {tier}",
+    raceLicenseUpBody: "The computer drivers get faster",
+    raceRecordDay: "Record of the day!",
+    raceRecordAll: "Track record!",
+    racePersonalBest: "Personal best",
+    raceRecordLine: "Record: {time} ({name})",
+    racePill: "{track} · start in {time}",
+    raceSettingOffers: "Race invitations",
+    raceAppTitle: "Races",
+    raceKind_short: "Short circuit",
+    raceKind_eight: "Figure eight",
+    raceKind_grand: "Grand circuit",
+    raceTrackInfo: "{km} km · laps: {laps}",
+    raceMapStart: "Race start",
+    raceCupsTitle: "Races",
+    raceCupGold: "Gold cup",
+    raceCupSilver: "Silver cup",
+    raceCupBronze: "Bronze cup",
+    raceCupMaster: "City master",
+    raceCupGrandTour: "Grand Tour",
+    raceCupFastest: "Fastest lap",
+    raceCupHolder: "Record holder",
+    raceCupDemolition: "Demolition",
+    raceCupClean: "Not a scratch",
+    racePassportStats: "Starts {starts} · wins {wins} · podiums {podiums}",
     settingGameTitle: "Game",
     settingTraffic: "City traffic",
     settingTrafficHint: "Turns off cars, trams and police. Parked cars and pedestrians stay.",

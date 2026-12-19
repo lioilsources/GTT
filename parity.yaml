@@ -206,23 +206,23 @@
   web: done
   checks: {flutter: pass, web: pass}
 - id: F-025
-  name: "Loop glue (arrival → minigame → result, cash, stamp, save v2); economy v2: Spolu rewards with caps per person and day (M8-S2), v3: thanks for a sign (M8-S3), v4: games together (win, team, arrive; M8-S4), v5: group photo at the meetup (M8-S5; F in S6)"
+  name: "Loop glue (arrival → minigame → result, cash, stamp, save v2); economy v2: Spolu rewards with caps per person and day (M8-S2), v3: thanks for a sign (M8-S3), v4: games together (win, team, arrive; M8-S4), v5: group photo at the meetup (M8-S5; F in S6), v6: race rewards with a day cap (M28)"
   level: P0
-  spec: specs/economy.md@5
+  spec: specs/economy.md@6
   vectors: vectors/economy.json
   lead: web
-  flutter: done
-  web: done
-  checks: {flutter: pass, web: pass}
+  flutter: todo
+  web: todo
+  checks: {flutter: pending, web: pending}
 - id: F-026
-  name: Save format v5 and migration from v1–v4
+  name: Save format v6 (races, M28) and migration from v1–v5
   level: P0
-  spec: specs/save.md@4
+  spec: specs/save.md@5
   vectors: vectors/save.json
   lead: web
-  flutter: done
-  web: done
-  checks: {flutter: pass, web: pass}
+  flutter: todo
+  web: todo
+  checks: {flutter: pending, web: pending}
 - id: F-027
   name: Taxi (engine drive, 4-minute shift, real destinations, fare stars)
   level: P0
@@ -1587,3 +1587,12 @@
   lead: web
   flutter: done
   web: done
+
+- id: F-225
+  name: "Závody P0 (M28): fáze, přihlášky, rošt, kontroly a kola, meze serveru, pořadí, jezdci počítače na kolejích (aiPos s nárazy), derby (damage, hp, hit, sestřely), licence a hvězdy (award), jména (aiName); Go reference server/coop/internal/race"
+  level: P0
+  spec: specs/race.md@1
+  vectors: vectors/race.json
+  lead: web
+  flutter: todo
+  web: todo

@@ -1,10 +1,11 @@
 # Ekonomika: odměna, odtah, pokuta
 
-**version: 5** · P0 · vektory `vectors/economy.json` · plán: METROPOLE_PLAN 4 („Výsledek minihry“,
+**version: 6** · P0 · vektory `vectors/economy.json` · plán: METROPOLE_PLAN 4 („Výsledek minihry“,
 „Hotovost“, „Žádný fail state“), 7.4 (pokuta), M1 bod 11; v2: odměny Spolu se stropy
 (`Prompts/07-METROPOLE_COOP_PLAN.md` C10, `specs/coop.md` v4); v3: dík za cedulku (`specs/coop.md` v5); v4:
 odměny společných her (výhra, cíl týmu, dojetí konvoje, `specs/coop.md` v6); v5: skupinová fotka na srazu
-(`specs/coop.md` v7)
+(`specs/coop.md` v7); v6: závody (`op: race`, sestřely, denní strop; `specs/race.md`,
+`Prompts/10-METROPOLE_RACES_PLAN.md` kap. 8)
 · parita F-025
 
 ## Účel
@@ -26,12 +27,13 @@ zapíše zpět. Nákup auta v garáži jde dál přes `cars` (`buy`, cena = `pri
   earned: int,       // součet všech odměn za sezení
   paid: int,         // součet zaplacených poplatků a pokut
   last: {op, amount, base, trip, band, first},  // rozpis poslední akce (pro výsledkovou obrazovku)
-  coop: {day, total, pairs: {peer: int}, duo}   // v2: odměny Spolu za UTC den `day`
+  coop: {day, total, pairs: {peer: int}, duo},  // v2: odměny Spolu za UTC den `day`
+  race: {day, total, won}                       // v6: odměny závodů za UTC den `day`
 }
 ```
 
 `last` po `init` je `{op: "", amount: 0, base: 0, trip: 0, band: 0, first: 0}`. `coop` po `init`
-je kopie `config.coop` (v2). U `tow` a `fine` je
+je kopie `config.coop` (v2), `race` kopie `config.race` (v6). U `tow` a `fine` je
 `amount` zaplacená částka a ostatní části jsou 0.
 
 ## Config
@@ -40,7 +42,8 @@ je kopie `config.coop` (v2). U `tow` a `fine` je
 {cash, base, enginePct: {engine: int}, starPct: [4 int], scoreBands: [int…], bandBonus: [int…],
  firstBonus, firstMinStars, rewardBase, rewardPerMin, driveDmPerS, towFee,
  coopHighFive, coopConvoy, coopDuo, coopPairCap, coopDayCap, coopThanks, coopWin, coopTeam, coopArrive,
- coopMeetPerCar, coopMeetCap, coop}
+ coopMeetPerCar, coopMeetCap, coop,
+ raceBase, racePlacePct: [8 int], raceSoloPct, raceFirstWin, raceTakedown, raceDayCap, race}
 ```
 
 - `cash` – hotovost na začátku (ze stavu aut).
@@ -55,6 +58,11 @@ je kopie `config.coop` (v2). U `tow` a `fine` je
   `coop` je uložený stav odměn Spolu (`{day, total, pairs, duo}`); chybí-li, je
   `{day: -1, total: 0, pairs: {}, duo: false}`. Klient ho drží mimo uložení města (W
   `localStorage` `metropole:coopEco`, F v S6), aby stropy platily i po znovunačtení.
+- v6: `raceBase`, `racePlacePct`, `raceSoloPct`, `raceFirstWin`, `raceTakedown`, `raceDayCap` z
+  `economy.race_*` (chybí-li, jsou 0 a `racePlacePct` osm nul). `race` je uložený stav odměn
+  závodů (`{day, total, won}`); chybí-li, je `{day: -1, total: 0, won: false}`. Klient ho drží
+  mimo uložení města jako `coop` (W `localStorage` `metropole:raceEco`, F soubor nastavení), aby
+  denní strop platil ve všech městech a po znovunačtení.
 
 ## Akce
 
@@ -73,6 +81,10 @@ Všechny `{"by": "player", "op": …}`:
   čtvrti, platí oba), v5: `meet` (skupinová fotka na srazu, navíc `cars` = počet aut na fotce, celé
   číslo ≥ 1; `peer` = `meet:<hodina srazu>`); `peer` = id druhého hráče (hex, neprázdný
   řetězec); `day` = UTC den (`floor(t / 86400)` z času serveru, celé číslo ≥ 0).
+- `{op: "race", place, finished, solo, takedowns, day}` (v6) – výsledek závodu (`specs/race.md`):
+  `place` 1–8 z výsledného pořadí, `finished` = hráč dojel, `solo` = v poli nebyl žádný jiný
+  člověk (sám proti počítači), `takedowns` = sestřely hráče v závodě se srážkami (celé číslo ≥ 0),
+  `day` = UTC den jako u `coop` (bez sítě z místních hodin).
 
 ## Pravidla
 
@@ -120,6 +132,22 @@ celé číslo ≥ 1 (u ostatních druhů se `cars` nečte).
 Stropy jsou na hráče a den, plácnutí i konvoj s jedním člověkem dohromady (`coopPairCap`), všechno
 dohromady (`coopDayCap`); farmení ve dvou oknech tak dá nejvýš `coopDayCap` za den.
 
+### apply – race (v6)
+
+1. Když `day ≠ race.day`: `race = {day, total: 0, won: false}`.
+2. `base = finished ? raceBase × racePlacePct[place − 1] ÷ 100 : 0`; když `solo`:
+   `base = base × raceSoloPct ÷ 100`.
+3. `first = (finished a place = 1 a ne race.won) ? raceFirstWin : 0`; při `finished` a `place = 1`
+   je pak `race.won = true`.
+4. `td = takedowns × raceTakedown`.
+5. `amount = max(0, min(base + first + td, raceDayCap − race.total))`, `race.total += amount`.
+6. `cash += amount`, `earned += amount`, `last = {op: "race", amount, base, trip: 0, band: td, first}`
+   (u `race` nese `band` odměnu za sestřely). Odměny před stropem se v `last` neořezávají; ořízne
+   se jen `amount`.
+
+Nelegální: `place` mimo 1–8, `finished`/`solo` ne bool, `takedowns` nebo `day` není celé číslo ≥ 0.
+Žádné sázky ani vklady (R11); vypnutý provoz odměnu nemění.
+
 ### Ostatní
 
 - `legalActions(state)`: `[{op: "tow"}]` (odměna a pokuta závisí na světě, nevyjmenovávají se).
@@ -139,6 +167,8 @@ Vylepšení a vzhled aut (M2-S7) kupuje hráč taky v garáži, ale přes modul 
 
 ## Verze
 
+- 6 – `op: race` (umístění, sám proti počítači, první výhra dne, sestřely) s denním stropem,
+  `race` ve stavu a v configu. Akce v5 počítají stejně; stav má navíc `race`.
 - 5 – `kind: meet` (skupinová fotka na srazu, `cars`, `coopMeetPerCar`, `coopMeetCap`) pod stejnými
   stropy; `peer` = hodina srazu, takže strop na dvojici platí na jeden sraz. Akce v4 počítají stejně.
 - 4 – `kind: win`, `team`, `arrive` (společné hry, `coopWin`, `coopTeam`, `coopArrive`) pod stejnými
