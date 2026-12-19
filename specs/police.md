@@ -1,7 +1,9 @@
 # Policie a hledanost (M1-S4)
 
-**version: 1** · P0 pravidla hledanosti (`vectors/police.json`) · P1 hlídky, dohled, honička ·
-METROPOLE_PLAN 7.4, R7, M1 bod 4 · parita F-024
+**version: 2** · P0 pravidla hledanosti (`vectors/police.json`) · P1 hlídky, dohled, honička ·
+METROPOLE_PLAN 7.4, R7, M1 bod 4 · parita F-024 · v2 vypínač provozu vypne i policii (P1;
+`specs/traffic.md` v8, `Prompts/10-METROPOLE_RACES_PLAN.md` kap. 11, K6, parita F-224; P0
+pravidla a vektory beze změny)
 
 ## Účel
 Svět reaguje na přestupky: hlídka, která hráče vidí, mu zvedne hledanost a honí ho. Hráč uteče,
@@ -109,6 +111,23 @@ auta ani stromy výhled neblokují. Dohled se počítá v každém tiku a v okam
 - **Dopadení:** `near` = `level > 0`, hráč jede nejvýš `capture_mps` a některá hlídka je do
   `capture_m` (ve stejné vrstvě). Za `capture_s` v kuse → dopadení.
 
+## Vypínač provozu (v2, P1)
+Policie čte `live` z vypínače provozu (`specs/traffic.md` v8: Nastavení, uzavřená trať závodu,
+měření). Hlídky jsou auta provozu, takže s ním odjedou a nevznikají (`addCar` nic). Navíc:
+
+- **Ve chvíli, kdy `live` přejde na `false`:** rozjetá honička skončí jako **útěk bez pokuty**.
+  Klient nastaví stav pravidel `level = 0`, `unseen = 0`, `capture = 0`, `hitRun = 0`,
+  `hitRunSeen = false` (ostatní pole, i `busted`, `fined`, `offences` a `cool`, zůstávají) a pošle
+  `wantedChanged {level: 0, prev, reason: "escape"}` (jen když `prev > 0`), takže HUD ukáže
+  `policeEscaped` a hvězdy zmizí. Žádné `fined`. Zátaras zmizí (`specs/roadblock.md` v2). Hlídky
+  přestanou honit (`pursuing = false`).
+- **Dokud je `live = false`:** tiky pravidel neběží (žádný `tick`, takže ani ujetí ani dopadení),
+  přestupky se neposílají (náraz, chodník, cizí auto), hlídky se neoznačují. Hledanost zůstává 0.
+- **Po zapnutí** se tiky rozběhnou od stavu po uklidnění; okno ujetí ani chodník se nepřenáší
+  (časovač chodníku a místo nárazu se vynulují).
+- Uklidnění je úprava stavu klientem mimo akce P0 (není to tah ani pozorování hráče); vektory se
+  proto nemění, jen jejich `specVersion`.
+
 ## Kreslení a HUD (P2)
 - Hlídka shora jako auto provozu: karoserie `police.body`, dveře `police.door`, na střeše
   maják `police.bar` s dvěma světly (`police.lightRed`, `police.lightBlue`), která se při honičce
@@ -124,4 +143,6 @@ auta ani stromy výhled neblokují. Dohled se počítá v každém tiku a v okam
 - Po dopadení `cooldown_s` klidu, než se stejný přestupek znovu počítá.
 - Respawn hráče a reset provozu zahodí hlídky; hledanost zůstane a nové hlídky se označí.
 - `police.enabled = false`: žádné hlídky, žádné přestupky, HUD skrytý.
+- Vypínač provozu vypnutý (v2) na hledanosti 3 se zátarasem: hledanost 0 jako útěk, zátaras
+  zmizí hned, ostatní hlídky odjedou s provozem.
 - Hledanost na stropu 3 a další přestupek: zůstane 3, toast se ukáže.

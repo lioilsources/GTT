@@ -2598,5 +2598,8 @@
   "raceCupHolder": "Držitel rekordu",
   "raceCupDemolition": "Demolice",
   "raceCupClean": "Bez škrábnutí",
-  "racePassportStats": "Starty {starts} · výhry {wins} · pódia {podiums}"
+  "racePassportStats": "Starty {starts} · výhry {wins} · pódia {podiums}",
+  "settingGameTitle": "Hra",
+  "settingTraffic": "Provoz ve městě",
+  "settingTrafficHint": "Vypne auta, tramvaje i policii. Zaparkovaná auta a chodci zůstanou."
 }

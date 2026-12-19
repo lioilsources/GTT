@@ -6875,6 +6875,7 @@ class TuningTraffic {
         despawnM = r.d('despawn_m'),
         initialMinM = r.d('initial_min_m'),
         teleportM = r.d('teleport_m'),
+        offClearS = r.d('off_clear_s'),
         spawnIntervalS = r.d('spawn_interval_s'),
         spawnTries = r.i('spawn_tries'),
         initialTries = r.i('initial_tries'),
@@ -6945,6 +6946,9 @@ class TuningTraffic {
 
   /// a player jump longer than this refills like a start
   double teleportM;
+
+  /// traffic switch off (v8): cars and trams still in view vanish after this at the latest
+  double offClearS;
 
   double spawnIntervalS;
 
@@ -7042,6 +7046,7 @@ class TuningTraffic {
         'despawn_m': despawnM,
         'initial_min_m': initialMinM,
         'teleport_m': teleportM,
+        'off_clear_s': offClearS,
         'spawn_interval_s': spawnIntervalS,
         'spawn_tries': spawnTries,
         'initial_tries': initialTries,

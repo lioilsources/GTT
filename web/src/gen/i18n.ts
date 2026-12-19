@@ -2602,6 +2602,9 @@ export type MessageKey =
   | "raceCupDemolition"
   | "raceCupClean"
   | "racePassportStats"
+  | "settingGameTitle"
+  | "settingTraffic"
+  | "settingTrafficHint"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -5204,6 +5207,9 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     raceCupDemolition: "Demolice",
     raceCupClean: "Bez škrábnutí",
     racePassportStats: "Starty {starts} · výhry {wins} · pódia {podiums}",
+    settingGameTitle: "Hra",
+    settingTraffic: "Provoz ve městě",
+    settingTrafficHint: "Vypne auta, tramvaje i policii. Zaparkovaná auta a chodci zůstanou.",
   },
   "en": {
     appTitle: "Metropole",
@@ -7804,6 +7810,9 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     raceCupDemolition: "Demolition",
     raceCupClean: "Not a scratch",
     racePassportStats: "Starts {starts} · wins {wins} · podiums {podiums}",
+    settingGameTitle: "Game",
+    settingTraffic: "City traffic",
+    settingTrafficHint: "Turns off cars, trams and police. Parked cars and pedestrians stay.",
   },
 };
 

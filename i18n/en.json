@@ -3426,5 +3426,8 @@
   "raceCupDemolition": "Demolition",
   "raceCupClean": "Not a scratch",
   "racePassportStats": "Starts {starts} · wins {wins} · podiums {podiums}",
-  "@racePassportStats": {"placeholders": {"starts": {"type": "String"}, "wins": {"type": "String"}, "podiums": {"type": "String"}}}
+  "@racePassportStats": {"placeholders": {"starts": {"type": "String"}, "wins": {"type": "String"}, "podiums": {"type": "String"}}},
+  "settingGameTitle": "Game",
+  "settingTraffic": "City traffic",
+  "settingTrafficHint": "Turns off cars, trams and police. Parked cars and pedestrians stay."
 }

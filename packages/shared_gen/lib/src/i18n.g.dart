@@ -2603,6 +2603,9 @@ enum MessageKey {
   raceCupDemolition('raceCupDemolition'),
   raceCupClean('raceCupClean'),
   racePassportStats('racePassportStats'),
+  settingGameTitle('settingGameTitle'),
+  settingTraffic('settingTraffic'),
+  settingTrafficHint('settingTrafficHint'),
   ;
 
   const MessageKey(this.key);
@@ -5211,6 +5214,9 @@ const Map<String, Map<String, String>> _messages = {
     'raceCupDemolition': 'Demolice',
     'raceCupClean': 'Bez škrábnutí',
     'racePassportStats': 'Starty {starts} · výhry {wins} · pódia {podiums}',
+    'settingGameTitle': 'Hra',
+    'settingTraffic': 'Provoz ve městě',
+    'settingTrafficHint': 'Vypne auta, tramvaje i policii. Zaparkovaná auta a chodci zůstanou.',
   },
   'en': {
     'appTitle': 'Metropole',
@@ -7811,6 +7817,9 @@ const Map<String, Map<String, String>> _messages = {
     'raceCupDemolition': 'Demolition',
     'raceCupClean': 'Not a scratch',
     'racePassportStats': 'Starts {starts} · wins {wins} · podiums {podiums}',
+    'settingGameTitle': 'Game',
+    'settingTraffic': 'City traffic',
+    'settingTrafficHint': 'Turns off cars, trams and police. Parked cars and pedestrians stay.',
   },
 };
 
