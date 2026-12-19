@@ -1,0 +1,33 @@
+# Race tracks of Mumbai (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: mumbai_fort
+    kind: short
+    note: "Fort: around the Oval Maidan, east on Veer Nariman Road from Churchgate to Flora Fountain, down Esplanade past the Rajabai Clock Tower to Wellington Fountain, back on Madame Cama Road and Maharshi Karve Road. CSMT would make the loop longer than race.len_m.short (it is on the grand loop)."
+    start: {a: "Maharshi Karve Road", b: "Dinshaw Wachha Road"}
+    via:
+      - {a: "Veer Nariman Road", b: "Maharshi Karve Road"}
+      - {a: "Veer Nariman Road", b: "Dr Dadabhai Naoroji Road"}
+      - {a: "Madame Cama Road", b: "Wellington Circus"}
+      - {a: "Madame Cama Road", b: "Karmaveer Bhaurao Patil Road"}
+  - id: mumbai_marine_drive_eight
+    kind: eight
+    note: "Marine Drive: south down Marine Drive past Wankhede Stadium, east on Veer Nariman Road past Churchgate to Flora Fountain, a loop round the Cross Maidan (Esplanade, A D'Mello Road), north on Karmaveer Bhaurao Patil Road across Veer Nariman Road (the crossing) and Mahatma Gandhi Road along the Azad Maidan, back over the Marine Lines flyover. Girgaum Chowpatty would make the eight longer than race.len_m.eight (it is on the grand loop)."
+    start: {a: "Marine Drive", b: "G Road (MGCM Anuvrat Marg)"}
+    via:
+      - {a: "Veer Nariman Road", b: "Marine Drive"}
+      - {a: "Veer Nariman Road", b: "Dr Dadabhai Naoroji Road"}
+      - {a: "Esplanade Avenue", b: "A D'Mello Road"}
+      - {a: "Veer Nariman Road", b: "Roychand Avenue"}
+      - {a: "Mahatma Gandhi Road", b: "Jagannath Shankarsheth Marg"}
+  - id: mumbai_gateway_grand
+    kind: grand
+    note: "From Girgaum Chowpatty to the Gateway: up Marine Drive to Chowpatty, through Girgaon and Bhuleshwar past Mumba Devi, Kalbadevi Road and Dr Dadabhai Naoroji Road past CSMT to Flora Fountain, Wellington Fountain and the Gateway of India, back on Cooperage Road. The Hanging Gardens have no kept road up Malabar Hill that closes a loop, Haji Ali and Sassoon Docks would make it longer than race.len_m.grand."
+    start: {a: "Maharshi Karve Road", b: "Dinshaw Wachha Road"}
+    via:
+      - {a: "Veer Nariman Road", b: "Maharshi Karve Road"}
+      - girgaum_chowpatty
+      - mumba_devi_temple
+      - {a: "Dr Dadabhai Naoroji Road", b: "Walchand Hirachand Road (Fort Street)"}
+      - gateway_of_india
+      - {a: "Madame Cama Road", b: "Karmaveer Bhaurao Patil Road"}

@@ -22,12 +22,12 @@ cities:
         sha256: cc2545304a9e0e39c59c796b9ab7ca692a123c875b5039d52505c76a25eb3b31
         bytes: 17420193
     cairo:
-        version: 8cd79c7f1d77
-        content: 8cd79c7f1d77cf4e13f0d006a1d6e680ef95eb9d2f92a819c3c2fcbd94e66fa4
-        tag: city-cairo-8cd79c7f1d77
-        asset: city-cairo-8cd79c7f1d77.tar.gz
-        sha256: 02cfb64e8fe21ed6b80851c31023166c047a5641eda1289f0e51ab3905746ae5
-        bytes: 6287208
+        version: ff8b78fec804
+        content: ff8b78fec8046a7887003b878906f5fc63f57458946caf6c64e5c86b77ad9cc8
+        tag: city-cairo-ff8b78fec804
+        asset: city-cairo-ff8b78fec804.tar.gz
+        sha256: d5cf624f24b52db2da1769b6e2e8f8a328cbe7b12ec403cd993e9fed189b63dd
+        bytes: 6295186
     havana:
         version: b32194470a6a
         content: b32194470a6a3967a6199883e1b0a3d38ee9e759178757c5d6b60de6f5373f26
@@ -71,12 +71,12 @@ cities:
         sha256: f112fb2914132df04d3c297c42e3c807c0e307adaeb42261b28f5c0125b3c049
         bytes: 2478465
     miami:
-        version: fa7183466c2e
-        content: fa7183466c2eef8a947424ce8519c7fb2ce0c3476c1bb3300270a055d9cb17a0
-        tag: city-miami-fa7183466c2e
-        asset: city-miami-fa7183466c2e.tar.gz
-        sha256: 92e44c3dec92ef2e352a91958df37e46b178327ba8df258098b5a794fa58a28a
-        bytes: 2260102
+        version: 86460b403489
+        content: 86460b4034899dbaa1a9c8e45caef207a6b16bab76247e170528f279f4ddaa86
+        tag: city-miami-86460b403489
+        asset: city-miami-86460b403489.tar.gz
+        sha256: 01094573989f0450ba1ead498e6d20538e2aaf15d5f1ac9f725ba32e4ded657e
+        bytes: 2268982
     moscow:
         version: 8cf256952794
         content: 8cf256952794aff0bcf5b92e7eaa14248f65905fa556e1b1e5c05dd33966ebd7
@@ -85,12 +85,12 @@ cities:
         sha256: d3206c226b162d12825fdb3354304d302c33c8eba07342a5a1baedb949388313
         bytes: 24133646
     mumbai:
-        version: 561a690f8799
-        content: 561a690f8799726a9179ee94e602ff712aa0dbe43305aac1c6a2c93d62513aba
-        tag: city-mumbai-561a690f8799
-        asset: city-mumbai-561a690f8799.tar.gz
-        sha256: 1d8225edc2dabbc4dd3faeea954d0df6167d7730cd638c34f76473c1e6e50bb5
-        bytes: 3043186
+        version: 209eaa49f1fa
+        content: 209eaa49f1fae58666e1752f0a045b4f6e3a6a8696e879409e98941831c01306
+        tag: city-mumbai-209eaa49f1fa
+        asset: city-mumbai-209eaa49f1fa.tar.gz
+        sha256: 2e96f4a408b984d86273eac2f03d0d8c08b66f7af4232bc5d8e5ec9ae0fb8948
+        bytes: 3049124
     paris:
         version: c09e4946af3e
         content: c09e4946af3ef6b25388dca9d588b44c086622346ad20730ed61e16b358210e7
@@ -113,19 +113,19 @@ cities:
         sha256: 4e9a07cef2fc3275033614fa30d160ab97982de9ef3d59287c63723ed941d385
         bytes: 17066196
     seoul:
-        version: 8819a45949f1
-        content: 8819a45949f194e31815c14d6d5f849ce5af270b619b6aa04de8ea7311e57034
-        tag: city-seoul-8819a45949f1
-        asset: city-seoul-8819a45949f1.tar.gz
-        sha256: fec5eb9796da9d28fb72372461689332870f7e133b037d7fe19f960b91a186d3
-        bytes: 3148655
+        version: 92ba07104bca
+        content: 92ba07104bcaf68e506c255245b43ed3aa11805231528f9abfd533f206a8a909
+        tag: city-seoul-92ba07104bca
+        asset: city-seoul-92ba07104bca.tar.gz
+        sha256: bb5071b590166301d516f999565c1fa481253e8769c6f1f2850ee2a516650f45
+        bytes: 3154580
     sydney:
-        version: 90430b102e2b
-        content: 90430b102e2bb0596601c1de45bb9439d4f363b09cabeee8e33ca05455ddb170
-        tag: city-sydney-90430b102e2b
-        asset: city-sydney-90430b102e2b.tar.gz
-        sha256: 2eff60ae238344d57b29c0548e702a6d106e3f3f32a4b444276d605beeee4d8f
-        bytes: 2667017
+        version: d9ef21535302
+        content: d9ef215353020fb4f03db26a777d79087c9ac2933e8d1813b5577ef39822ea5e
+        tag: city-sydney-d9ef21535302
+        asset: city-sydney-d9ef21535302.tar.gz
+        sha256: fa0874e5aa5b1c9150c814921f23bf20d9358c12fc6793d9e16e67bf861b87d1
+        bytes: 2675059
     tehran:
         version: 8cad817106b5
         content: 8cad817106b5e83565815e8a9dcea3ca012283d73f1f102551e7e8ce8263e5e5

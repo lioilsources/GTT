@@ -2613,6 +2613,21 @@ export type MessageKey =
   | "race_prague_new_town_title"
   | "race_prague_vinohrady_eight_title"
   | "race_prague_grand_title"
+  | "race_cairo_gezira_title"
+  | "race_cairo_citadel_eight_title"
+  | "race_cairo_nile_grand_title"
+  | "race_mumbai_fort_title"
+  | "race_mumbai_marine_drive_eight_title"
+  | "race_mumbai_gateway_grand_title"
+  | "race_sydney_domain_title"
+  | "race_sydney_pyrmont_eight_title"
+  | "race_sydney_harbour_grand_title"
+  | "race_miami_ocean_drive_title"
+  | "race_miami_brickell_eight_title"
+  | "race_miami_calle_ocho_grand_title"
+  | "race_seoul_gwanghwamun_title"
+  | "race_seoul_jongno_eight_title"
+  | "race_seoul_walls_grand_title"
   | "race_havana_old_town_title"
   | "race_havana_vedado_eight_title"
   | "race_havana_malecon_grand_title"
@@ -5294,6 +5309,21 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     race_prague_new_town_title: "Nové Město",
     race_prague_vinohrady_eight_title: "Vinohradská osmička",
     race_prague_grand_title: "Velký pražský",
+    race_cairo_gezira_title: "Gezíra",
+    race_cairo_citadel_eight_title: "Osmička u Citadely",
+    race_cairo_nile_grand_title: "Nil a Stará Káhira",
+    race_mumbai_fort_title: "Fort",
+    race_mumbai_marine_drive_eight_title: "Marine Drive",
+    race_mumbai_gateway_grand_title: "Od Chowpatty k Bráně",
+    race_sydney_domain_title: "Domain",
+    race_sydney_pyrmont_eight_title: "Pyrmontská osmička",
+    race_sydney_harbour_grand_title: "Přes Harbour Bridge",
+    race_miami_ocean_drive_title: "Ocean Drive",
+    race_miami_brickell_eight_title: "Downtown a Brickell",
+    race_miami_calle_ocho_grand_title: "Z Downtownu na Calle Ocho",
+    race_seoul_gwanghwamun_title: "Gwanghwamun",
+    race_seoul_jongno_eight_title: "Osmička Jongno",
+    race_seoul_walls_grand_title: "Hradby a Namsan",
     race_havana_old_town_title: "Stará Havana",
     race_havana_vedado_eight_title: "Osmička Vedado",
     race_havana_malecon_grand_title: "Velký Malecón",
@@ -7973,6 +8003,21 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     race_prague_new_town_title: "New Town",
     race_prague_vinohrady_eight_title: "Vinohrady figure eight",
     race_prague_grand_title: "Grand Prague",
+    race_cairo_gezira_title: "Gezira",
+    race_cairo_citadel_eight_title: "Citadel figure eight",
+    race_cairo_nile_grand_title: "Nile and Old Cairo",
+    race_mumbai_fort_title: "Fort",
+    race_mumbai_marine_drive_eight_title: "Marine Drive",
+    race_mumbai_gateway_grand_title: "Chowpatty to the Gateway",
+    race_sydney_domain_title: "The Domain",
+    race_sydney_pyrmont_eight_title: "Pyrmont figure eight",
+    race_sydney_harbour_grand_title: "Harbour Bridge",
+    race_miami_ocean_drive_title: "Ocean Drive",
+    race_miami_brickell_eight_title: "Downtown and Brickell",
+    race_miami_calle_ocho_grand_title: "Downtown to Calle Ocho",
+    race_seoul_gwanghwamun_title: "Gwanghwamun",
+    race_seoul_jongno_eight_title: "Jongno figure eight",
+    race_seoul_walls_grand_title: "Walls and Namsan",
     race_havana_old_town_title: "Old Havana",
     race_havana_vedado_eight_title: "Vedado figure eight",
     race_havana_malecon_grand_title: "Grand Malecón",

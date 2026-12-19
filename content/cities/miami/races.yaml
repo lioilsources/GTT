@@ -1,0 +1,38 @@
+# Race tracks of Miami (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: miami_ocean_drive
+    kind: short
+    note: "Ocean Drive: south along the Art Deco Row and the Lummus Park lifeguard towers to 5th Street, north on Washington Avenue, 11th Street and Collins Avenue, back to Ocean Drive on 15th Street. Española Way is a block off the line (no kept cross street there) and Flamingo Park has no kept road around it."
+    start: {a: "Ocean Drive", b: "13th Street"}
+    via:
+      - {a: "Ocean Drive", b: "5th Street"}
+      - {a: "Washington Avenue", b: "5th Street"}
+      - {a: "Washington Avenue", b: "11th Street"}
+      - {a: "Collins Avenue", b: "11th Street"}
+      - {a: "Collins Avenue", b: "15th Street"}
+  - id: miami_brickell_eight
+    kind: eight
+    note: "Downtown and Brickell: south loop over the Miami River on SE 2nd Avenue (Brickell Avenue Bridge side), Brickell Avenue, SE 7th Street and back over the South Miami Avenue bridge past the Miami Tower; north loop up NE 1st Avenue to 11th Street and down North Miami Avenue; crossing at NE 1st Avenue × NE 5th Street, then Biscayne Boulevard past the Freedom Tower and Bayfront Park. Brickell Key has no kept roads."
+    start: {a: "Biscayne Boulevard", b: "Northeast 3rd Street"}
+    via:
+      - {a: "Southeast 2nd Avenue", b: "Southeast 2nd Street"}
+      - {a: "Brickell Avenue", b: "Southeast 7th Street"}
+      - {a: "South Miami Avenue", b: "Southeast 7th Street"}
+      - {a: "Northeast 1st Avenue", b: "Northeast 5th Street"}
+      - {a: "Northeast 1st Avenue", b: "Northeast 10th Street"}
+      - {a: "North Miami Avenue", b: "Northeast 10th Street"}
+      - {a: "North Miami Avenue", b: "Northeast 5th Street"}
+      - {a: "Biscayne Boulevard", b: "Northeast 5th Street"}
+  - id: miami_calle_ocho_grand
+    kind: grand
+    note: "Downtown to Calle Ocho, instead of the two causeways: the pack has no road on the middle of the MacArthur Causeway (Watson Island to Miami Beach), so the only link to Miami Beach is the Venetian Causeway and a loop would drive it both ways. Biscayne Boulevard past the Freedom Tower, over the Miami River to Brickell, west on SW 7th Street through Little Havana to SW 17th Avenue, back east on SW 8th Street (Calle Ocho) past Domino Park and the Tower Theater, over the Brickell Avenue Bridge and up Biscayne Boulevard past Bayfront Park to NE 11th Street, near the Arsht Center."
+    start: {a: "Biscayne Boulevard", b: "Northeast 8th Street"}
+    via:
+      - {a: "Brickell Avenue", b: "Southeast 7th Street"}
+      - {a: "Southwest 7th Street", b: "Southwest 17th Avenue"}
+      - {a: "Southwest 8th Street", b: "Southwest 17th Avenue"}
+      - miami_river
+      - {a: "Biscayne Boulevard", b: "Northeast 11th Street"}
+      - {a: "Northeast 2nd Avenue", b: "Northeast 11th Street"}
+      - {a: "Northeast 2nd Avenue", b: "Northeast 10th Street"}
