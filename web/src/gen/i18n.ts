@@ -2612,6 +2612,51 @@ export type MessageKey =
   | "race_prague_new_town_title"
   | "race_prague_vinohrady_eight_title"
   | "race_prague_grand_title"
+  | "race_havana_old_town_title"
+  | "race_havana_vedado_eight_title"
+  | "race_havana_malecon_grand_title"
+  | "race_paris_louvre_opera_title"
+  | "race_paris_seine_eight_title"
+  | "race_paris_tour_grand_title"
+  | "race_london_westminster_title"
+  | "race_london_bridges_eight_title"
+  | "race_london_grand_title"
+  | "race_berlin_tiergarten_title"
+  | "race_berlin_linden_eight_title"
+  | "race_berlin_wall_grand_title"
+  | "race_rome_colosseum_title"
+  | "race_rome_tiber_eight_title"
+  | "race_rome_seven_hills_grand_title"
+  | "race_tokyo_ginza_title"
+  | "race_tokyo_palace_eight_title"
+  | "race_tokyo_sumida_grand_title"
+  | "race_moscow_manege_title"
+  | "race_moscow_zamoskvorechye_title"
+  | "race_moscow_garden_ring_title"
+  | "race_istanbul_galata_title"
+  | "race_istanbul_sultanahmet_title"
+  | "race_istanbul_bosphorus_title"
+  | "race_rio_copacabana_title"
+  | "race_rio_arpoador_eight_title"
+  | "race_rio_centro_grand_title"
+  | "race_hongkong_central_title"
+  | "race_hongkong_kowloon_eight_title"
+  | "race_hongkong_island_grand_title"
+  | "race_tehran_laleh_park_title"
+  | "race_tehran_valiasr_eight_title"
+  | "race_tehran_grand_title"
+  | "race_jakarta_monas_title"
+  | "race_jakarta_kota_tua_eight_title"
+  | "race_jakarta_grand_title"
+  | "race_buenosaires_9_de_julio_title"
+  | "race_buenosaires_puerto_madero_eight_title"
+  | "race_buenosaires_grand_title"
+  | "race_mexicocity_condesa_title"
+  | "race_mexicocity_reforma_eight_title"
+  | "race_mexicocity_grand_title"
+  | "race_bangkok_rattanakosin_title"
+  | "race_bangkok_yaowarat_eight_title"
+  | "race_bangkok_grand_title"
   | "raceNoTracks"
   | "raceWantedBlock"
   | "raceYou"
@@ -2626,6 +2671,15 @@ export type MessageKey =
   | "raceTier4"
   | "raceLive"
   | "raceBestLine"
+  | "raceTrophyCup"
+  | "raceTrophyNew"
+  | "racePodiumPhoto"
+  | "racePodiumPhotos"
+  | "racePodiumCard"
+  | "raceTourProgress"
+  | "raceCupHolderHint"
+  | "raceCupsNone"
+  | "raceShelfCups"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -5238,6 +5292,51 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     race_prague_new_town_title: "Nové Město",
     race_prague_vinohrady_eight_title: "Vinohradská osmička",
     race_prague_grand_title: "Velký pražský",
+    race_havana_old_town_title: "Stará Havana",
+    race_havana_vedado_eight_title: "Osmička Vedado",
+    race_havana_malecon_grand_title: "Velký Malecón",
+    race_paris_louvre_opera_title: "Opera a Concorde",
+    race_paris_seine_eight_title: "Osmička na Seině",
+    race_paris_tour_grand_title: "Velký pařížský",
+    race_london_westminster_title: "Westminster",
+    race_london_bridges_eight_title: "Osmička přes mosty",
+    race_london_grand_title: "Velký londýnský",
+    race_berlin_tiergarten_title: "Braniborská brána",
+    race_berlin_linden_eight_title: "Osmička Unter den Linden",
+    race_berlin_wall_grand_title: "Okruh podél zdi",
+    race_rome_colosseum_title: "Koloseum",
+    race_rome_tiber_eight_title: "Osmička přes Tiberu",
+    race_rome_seven_hills_grand_title: "Sedm pahorků",
+    race_tokyo_ginza_title: "Ginza",
+    race_tokyo_palace_eight_title: "Palác a Kasumigaseki",
+    race_tokyo_sumida_grand_title: "Sumida",
+    race_moscow_manege_title: "Manéž",
+    race_moscow_zamoskvorechye_title: "Zamoskvorečí",
+    race_moscow_garden_ring_title: "Sadový okruh",
+    race_istanbul_galata_title: "Galata",
+    race_istanbul_sultanahmet_title: "Sultanahmet",
+    race_istanbul_bosphorus_title: "Bospor a Zlatý roh",
+    race_rio_copacabana_title: "Copacabana",
+    race_rio_arpoador_eight_title: "Arpoador",
+    race_rio_centro_grand_title: "Centro a zátoka",
+    race_hongkong_central_title: "Central",
+    race_hongkong_kowloon_eight_title: "Kowloon",
+    race_hongkong_island_grand_title: "Přístav",
+    race_tehran_laleh_park_title: "Park Laleh",
+    race_tehran_valiasr_eight_title: "Osmička Valiasr",
+    race_tehran_grand_title: "Velký teheránský",
+    race_jakarta_monas_title: "Monas",
+    race_jakarta_kota_tua_eight_title: "Osmička Kota Tua",
+    race_jakarta_grand_title: "Velký jakartský",
+    race_buenosaires_9_de_julio_title: "9 de Julio",
+    race_buenosaires_puerto_madero_eight_title: "Osmička Puerto Madero",
+    race_buenosaires_grand_title: "Velký buenosaireský",
+    race_mexicocity_condesa_title: "Condesa",
+    race_mexicocity_reforma_eight_title: "Osmička Reforma",
+    race_mexicocity_grand_title: "Z Chapultepecu na Zócalo",
+    race_bangkok_rattanakosin_title: "Rattanakosin",
+    race_bangkok_yaowarat_eight_title: "Osmička Yaowarat",
+    race_bangkok_grand_title: "Řeka a Lumphini",
     raceNoTracks: "V tomhle městě zatím nejsou tratě",
     raceWantedBlock: "Nejdřív se zbav policie",
     raceYou: "Ty",
@@ -5252,6 +5351,15 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     raceTier4: "S",
     raceLive: "Právě jede: {track}",
     raceBestLine: "Rekord {time} · kolo {lap}",
+    raceTrophyCup: "Nový pohár: {cup} · {track}",
+    raceTrophyNew: "Nová trofej: {name}",
+    racePodiumPhoto: "Fotka z pódia je v Pasu",
+    racePodiumPhotos: "Fotky z pódia",
+    racePodiumCard: "{track} · {place}. místo · {date}",
+    raceTourProgress: "{done}/{of} měst",
+    raceCupHolderHint: "jen ve Spolu",
+    raceCupsNone: "Zatím žádný závod. Vypiš ho v aplikaci Závody v telefonu.",
+    raceShelfCups: "Poháry ze závodů",
   },
   "en": {
     appTitle: "Metropole",
@@ -7862,6 +7970,51 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     race_prague_new_town_title: "New Town",
     race_prague_vinohrady_eight_title: "Vinohrady figure eight",
     race_prague_grand_title: "Grand Prague",
+    race_havana_old_town_title: "Old Havana",
+    race_havana_vedado_eight_title: "Vedado figure eight",
+    race_havana_malecon_grand_title: "Grand Malecón",
+    race_paris_louvre_opera_title: "Opéra and Concorde",
+    race_paris_seine_eight_title: "Seine figure eight",
+    race_paris_tour_grand_title: "Grand Paris",
+    race_london_westminster_title: "Westminster",
+    race_london_bridges_eight_title: "Bridges figure eight",
+    race_london_grand_title: "Grand London",
+    race_berlin_tiergarten_title: "Brandenburg Gate",
+    race_berlin_linden_eight_title: "Unter den Linden figure eight",
+    race_berlin_wall_grand_title: "Wall loop",
+    race_rome_colosseum_title: "Colosseum",
+    race_rome_tiber_eight_title: "Tiber figure eight",
+    race_rome_seven_hills_grand_title: "Seven hills",
+    race_tokyo_ginza_title: "Ginza",
+    race_tokyo_palace_eight_title: "Palace and Kasumigaseki",
+    race_tokyo_sumida_grand_title: "Sumida",
+    race_moscow_manege_title: "Manege",
+    race_moscow_zamoskvorechye_title: "Zamoskvorechye",
+    race_moscow_garden_ring_title: "Garden Ring",
+    race_istanbul_galata_title: "Galata",
+    race_istanbul_sultanahmet_title: "Sultanahmet",
+    race_istanbul_bosphorus_title: "Bosphorus and Golden Horn",
+    race_rio_copacabana_title: "Copacabana",
+    race_rio_arpoador_eight_title: "Arpoador",
+    race_rio_centro_grand_title: "Centro and the Bay",
+    race_hongkong_central_title: "Central",
+    race_hongkong_kowloon_eight_title: "Kowloon",
+    race_hongkong_island_grand_title: "Harbour",
+    race_tehran_laleh_park_title: "Laleh Park",
+    race_tehran_valiasr_eight_title: "Valiasr figure eight",
+    race_tehran_grand_title: "Grand Tehran",
+    race_jakarta_monas_title: "Monas",
+    race_jakarta_kota_tua_eight_title: "Kota Tua figure eight",
+    race_jakarta_grand_title: "Grand Jakarta",
+    race_buenosaires_9_de_julio_title: "9 de Julio",
+    race_buenosaires_puerto_madero_eight_title: "Puerto Madero figure eight",
+    race_buenosaires_grand_title: "Grand Buenos Aires",
+    race_mexicocity_condesa_title: "Condesa",
+    race_mexicocity_reforma_eight_title: "Reforma figure eight",
+    race_mexicocity_grand_title: "Chapultepec to the Zócalo",
+    race_bangkok_rattanakosin_title: "Rattanakosin",
+    race_bangkok_yaowarat_eight_title: "Yaowarat figure eight",
+    race_bangkok_grand_title: "River and Lumphini",
     raceNoTracks: "No race tracks in this city yet",
     raceWantedBlock: "Lose the police first",
     raceYou: "You",
@@ -7876,6 +8029,15 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     raceTier4: "S",
     raceLive: "Racing now: {track}",
     raceBestLine: "Best {time} · lap {lap}",
+    raceTrophyCup: "New cup: {cup} · {track}",
+    raceTrophyNew: "New trophy: {name}",
+    racePodiumPhoto: "Podium photo saved to the Passport",
+    racePodiumPhotos: "Podium photos",
+    racePodiumCard: "{track} · place {place} · {date}",
+    raceTourProgress: "{done}/{of} cities",
+    raceCupHolderHint: "Spolu only",
+    raceCupsNone: "No race yet. Start one in the Races app on your phone.",
+    raceShelfCups: "Race cups",
   },
 };
 

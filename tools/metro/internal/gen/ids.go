@@ -162,6 +162,31 @@ func Ids(o *Output, citiesDir, carsDir, catalog string) error {
 	}
 	d.WriteString("};\n")
 	ts.WriteString("};\n")
+
+	// Race track ids per city in races.yaml order (specs/racecups.md: cups, City master, Grand Tour
+	// without the city's pack). Cities without races.yaml get an empty list.
+	d.WriteString("\n/// Race track ids per city id in races.yaml order (specs/racecups.md).\nconst Map<String, List<String>> raceTrackIds = {\n")
+	ts.WriteString("\n/** Race track ids per city in races.yaml order (specs/racecups.md). */\nexport const raceTrackIds: Record<CityId, readonly string[]> = {\n")
+	for _, c := range cities.values {
+		var rf struct {
+			Races []struct {
+				ID string `yaml:"id"`
+			} `yaml:"races"`
+		}
+		if b, err := os.ReadFile(filepath.Join(o.Root, citiesDir, c, "races.yaml")); err == nil {
+			if err := yaml.Unmarshal(b, &rf); err != nil {
+				return fmt.Errorf("%s/races.yaml: %w", c, err)
+			}
+		}
+		q := make([]string, len(rf.Races))
+		for i, r := range rf.Races {
+			q[i] = "'" + r.ID + "'"
+		}
+		fmt.Fprintf(&d, "  '%s': [%s],\n", c, strings.Join(q, ", "))
+		fmt.Fprintf(&ts, "  %s: [%s],\n", c, strings.Join(q, ", "))
+	}
+	d.WriteString("};\n")
+	ts.WriteString("};\n")
 	o.Add("packages/shared_gen/lib/src/ids.g.dart", []byte(d.String()))
 	o.Add("web/src/gen/ids.ts", []byte(ts.String()))
 	return nil

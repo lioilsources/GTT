@@ -32,6 +32,8 @@ export interface RaceHost {
   advance(dtMs: number): void;
   /** Ends the race state (results closed). */
   close(): void;
+  /** Spolu: the server time of the end (RaceEnd), null before it; the local host has none. */
+  endAt?(): number | null;
 }
 
 /** The host without a network (Z4): announce `alone`, the clock is the game time. */

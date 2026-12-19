@@ -1,7 +1,7 @@
 {
  "module": "coop",
- "specVersion": 7,
- "$comment": "specs/coop.md v7. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+ "specVersion": 8,
+ "$comment": "specs/coop.md v8. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
  "cases": [
   {
    "name": "encode client hello, join, look",
@@ -1784,6 +1784,453 @@
      },
      "state": {
       "hex": "c20107089a1718e0a712"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "encode protocol 6: races",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "hello": {
+        "id": "AQgPFh0kKzI5QEdOVVxjag==",
+        "name": {
+         "adj": 3,
+         "noun": 7,
+         "num": 42
+        },
+        "protocol": 6
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "0a1c0806121001080f161d242b323940474e555c636a220608031007182a"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "raceNew": {
+        "collisions": true,
+        "fp": 4000000000,
+        "laps": 3,
+        "lenDm": 84210,
+        "ncp": 31,
+        "tier": 4,
+        "track": 2
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "fa01140802100318012080d0acf30e2804301f38f29105"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "raceNew": {
+        "fp": 1,
+        "laps": 1,
+        "lenDm": 20000,
+        "ncp": 1
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "fa010a10012001300138a09c01"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "raceJoin": {
+        "fp": 4000000000,
+        "race": 9,
+        "tier": 2
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "82020a08091080d0acf30e1802"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "raceReady": {
+        "race": 9
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "8a02020809"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "raceCp": {
+        "cp": 0,
+        "lap": 1,
+        "ms": 61234,
+        "race": 9
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "9202080809100120b2de03"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "raceCp": {
+        "cp": 5,
+        "ms": 9000,
+        "race": 9
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "9202070809180520a846"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "raceLeave": {
+        "race": 9
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "9a02020809"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "raceDmg": {
+        "hp": 1000,
+        "race": 9
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "a20205080910e807"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "raceHit": {
+        "dv": 120,
+        "k": 3,
+        "ms": 45000,
+        "race": 9
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "aa020a0809100318c8df022078"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "raceOpen": {
+        "collisions": true,
+        "fp": 4000000000,
+        "from": 4,
+        "laps": 3,
+        "people": 1,
+        "phase": "RACE_OPEN",
+        "race": 9,
+        "startMs": "1795996803000",
+        "track": 2
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "ca011b0809100218b8bf81cea2342004280330013880d0acf30e40014801"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "raceOpen": {
+        "laps": 1,
+        "phase": "RACE_DONE",
+        "race": 1,
+        "startMs": "1"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "ca01080801180128014005"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "raceRefuse": {
+        "race": 9,
+        "reason": "RACE_REFUSE_BUSY"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "d2010408091001"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "raceRefuse": {
+        "race": 9,
+        "reason": "RACE_REFUSE_PACK"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "d2010408091003"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "raceField": {
+        "ai": 6,
+        "laps": 3,
+        "level": 2,
+        "race": 9,
+        "racers": [
+         {
+          "grid": 0,
+          "id": "BQwTGiEoLzY9REtSWWBnbg==",
+          "name": {
+           "adj": 4,
+           "noun": 9,
+           "num": 13
+          },
+          "slot": 2,
+          "tier": 1
+         },
+         {
+          "grid": -1,
+          "id": "PENKUVhfZm10e4KJkJeepQ==",
+          "name": {
+           "num": 1
+          },
+          "tier": 3
+         }
+        ],
+        "seed": 4000000000,
+        "startMs": "1795996803000"
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "da01510809121e0a10050c131a21282f363d444b525960676e100218012a0608041009180d121a0a103c434a51585f666d747b828990979ea5180320012a021801180620022880d0acf30e30b8bf81cea2343803"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "raceState": {
+        "race": 9,
+        "rows": [
+         {
+          "best": 61234,
+          "cp": 4,
+          "cpMs": 70100,
+          "hp": 250,
+          "lap": 1,
+          "ms": -1,
+          "td": 1
+         },
+         {
+          "best": 60000,
+          "cpMs": 190000,
+          "i": 1,
+          "lap": 3,
+          "ms": 190000
+         },
+         {
+          "best": -1,
+          "hp": 1000,
+          "i": 2,
+          "ms": -1,
+          "out": "RACE_OUT_WRECKED",
+          "wCps": 7,
+          "wMs": 41000
+         }
+        ]
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "e2013c080912131001180420d4a304280130e4bc0740fa01480112100801100320b0cc0b28e0981730c0a9071211080228013001380440e807500758d08005"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "raceHit": {
+        "by": 2,
+        "dv": 120,
+        "k": 3,
+        "ms": 45000,
+        "race": 9
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "ea010c0809100318c8df0220782802"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "raceEnd": {
+        "endMs": "1795997003000",
+        "order": [
+         1,
+         0,
+         2
+        ],
+        "race": 9,
+        "record": {
+         "all": {
+          "id": "BQwTGiEoLzY9REtSWWBnbg==",
+          "lapMs": 59000,
+          "ms": 185000,
+          "name": {
+           "adj": 4,
+           "noun": 9,
+           "num": 13
+          }
+         },
+         "day": {
+          "id": "PENKUVhfZm10e4KJkJeepQ==",
+          "lapMs": 60000,
+          "ms": 190000,
+          "name": {
+           "num": 1
+          }
+         },
+         "track": 2
+        }
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "f20156080912030100021a460802121e0a103c434a51585f666d747b828990979ea51202180118b0cc0b20e0d4031a220a10050c131a21282f363d444b525960676e120608041009180d18a8a50b20f8cc0320f8d98dcea234"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "raceEnd": {
+        "order": [
+         0
+        ],
+        "race": 9
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "f201050809120100"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "board": {
+        "city": 1,
+        "races": [
+         {
+          "all": {
+           "id": "BQwTGiEoLzY9REtSWWBnbg==",
+           "lapMs": 99000,
+           "ms": 300000,
+           "name": {
+            "num": 2
+           }
+          },
+          "track": 0
+         }
+        ]
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "7224080122201a1e0a10050c131a21282f363d444b525960676e1202180218e0a71220b88506"
      }
     }
    ],

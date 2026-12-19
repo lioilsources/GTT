@@ -79,6 +79,90 @@ Letenskou, kde autopilot u Josefské uvízne (3 vyproštění). Proto `prague_ne
 křížení Legerova × Žitná × Anglická) a `prague_grand` 8,8 km (nábřeží, Vyšehrad, Nusle,
 náměstí Míru, Vítkov, magistrála kolem Hlavního nádraží a Národního muzea; bez Petřína a Letné).
 
+**Havana, Paříž, Londýn, Berlín, Řím (R3, 2026-12-19).** Havana: `havana_old_town` 3,2 km × 2
+(Misiones, Prado, Capitolio), `havana_vedado_eight` 4,3 km × 2 (Univerzita, Malecón), `havana_malecon_grand`
+11,6 km (Plaza de la Revolución, Calle G, Malecón; bez Torreónu). Paříž: `paris_louvre_opera` 2,1 km × 3
+(Madeleine, Opéra, Vendôme, Concorde; Avenue de l'Opéra je jednosměrka, Louvre mimo),
+`paris_seine_eight` 4,8 km (Invalidovna, křížení na Pont Alexandre III), `paris_tour_grand` 11,9 km
+(Champs-Élysées, Pont Neuf, Alma, Trocadéro, Vítězný oblouk); Pont d'Iéna není ponechaný, Eiffelovka
+je mimo všechny tři. Londýn: `london_westminster` 3,3 km × 2, `london_bridges_eight` 5,0 km (Bank,
+Tower Bridge, London Bridge), `london_grand` 10,4 km (bez Marble Arch: Park Lane by vedla dvakrát přes
+Hyde Park Corner). Berlín: `berlin_tiergarten` 3,2 km × 2 (Braniborská brána, Potsdamer Platz; smyčka
+se Siegessäule je delší než 3,5 km), `berlin_linden_eight` 5,3 km (křížení Friedrichstraße × Unter den
+Linden), `berlin_wall_grand` 11,8 km (East Side Gallery, Oberbaumbrücke). Řím: Via dei Fori Imperiali
+není ponechaná, proto `rome_colosseum` 3,0 km × 2 bez Piazza Venezia (San Gregorio, Circo Massimo),
+`rome_tiber_eight` 3,8 km × 2 (dva mosty, Navona; křížení na Ponte Vittorio Emanuele II; Svatopetrské
+náměstí by přidalo křížení), `rome_seven_hills_grand` 9,5 km. Start na dvouproudé silnici: uzel, kterým
+trať projede rovně; zatáčka v uzlu startu = chyba „grid“.
+
+**Tokio (R3, 2026-12-19).** `tokyo_ginza` 2,8 km × 2 (Harumi-dōri kolem Kabuki-za k trhu Tsukiji,
+Shin-ōhashi-dōri u Hama-rikyū, zpět Chūō-dōri kolem hodinové věže), `tokyo_palace_eight` 4,4 km × 2
+(smyčka kolem Parlamentu a Sakuradamonu po palácovém příkopu a smyčka Hibiya-dōri, Sotobori-dōri;
+křížení Sakurada-dōri × Kokkai-dōri; Tokyo Tower a Roppongi jsou o 2 km jižněji a osmičku by
+protáhly přes 6 km), `tokyo_sumida_grand` 9,3 km (Ueno, Asakusa-dōri k Asakuse, přes Sumidu ke
+Skytree, zpět Kasuga-dōri a mostem Kuramae; bez nádraží, Nihonbashi, Kokugikanu a Kachidoki, jinak
+přes 12 km nebo s křížením).
+
+**Moskva (R3, 2026-12-19).** `moscow_manege` 2,9 km × 2 (Borovická věž, Mochovaja kolem Manéže,
+Vozdviženka, Nikitský bulvár, Znamenka; celý okruh kolem Kremlu má kvůli jednosměrnému Kremelskému
+nábřeží a okruhu Kitaj-gorodu nejméně 4,1 km), `moscow_zamoskvorechye` 4,9 km × 1 (Jakimanka,
+Kadaševské nábřeží, Ordynka, Žitnaja; křížení Ordynka × Kadaševskaja; přes řeku by osmička měla
+6,5 km, Bolšoj Kamennyj most z Kremelského nábřeží nenajede) a `moscow_garden_ring` 11,6 km
+(Sadový okruh od Kudrinské k Rudé bráně, Mjasnickaja, Lubjanka, nábřeží pod Kremlem a Zarjadjem,
+Mochovaja; bez MID, Gorkého parku a Kotělnické, celý Sadový okruh má 15 km).
+
+**Istanbul (R3, 2026-12-19).** `istanbul_galata` 2,1 km × 3 (Tersane podél Zlatého rohu, Şişhane,
+dolů Okçu Musa a Bankalar kolem Galatské věže), `istanbul_sultanahmet` 3,7 km × 2 (mořské hradby na
+Kennedy Caddesi, Hippodrom, Modrá mešita; křížení Aksakal × Küçük Ayasofya). Osmička a krátký okruh
+si vyměnily téma: smyčka přes oba mosty nemá křížení ani rovinku pro rošt a jednosměrky Sultanahmetu
+se samy kříží; Hagia Sophia, Topkapı a Sirkeci nemají ponechanou silnici do 150 m.
+`istanbul_bosphorus` 9,8 km (Bosporem z Tophane do Kabataş, Taksim, Atatürkův most, Eminönü
+s otočkou u Sirkeci, Galatský most); okruh přes oba kontinenty (most 15 Temmuz a tunel Avrasya) má
+asi 21 km a Ortaköy je slepý. Vlásenku z Ragıp Gümüşpala rovnou na Galatský most autopilot neprojede.
+
+**Rio de Janeiro (R3, 2026-12-19).** `rio_copacabana` 3,1 km × 2 (Avenida Atlântica, Figueiredo de
+Magalhães, Nossa Senhora de Copacabana do Leme, Princesa Isabel); `rio_arpoador_eight` 4,9 km × 1
+místo osmičky Lagoa a Ipanema (okruh kolem Lagoy má sám asi 6,5 km a Ipanema má ponechané příčné
+ulice jen na koncích): Joaquim Nabuco, Vieira Souto, Francisco Otaviano pod Arpoadorem a Copacabana,
+křížení Nossa Senhora de Copacabana × Joaquim Nabuco; `rio_centro_grand` 11,5 km (Lapa, Mem de Sá
+kolem Sambadromu, tunel Santa Bárbara na jih, Botafogo, Senador Vergueiro, Catete, Glória,
+Beira-Mar; tunelem na sever autopilot u severního portálu uvízne, Městské divadlo, Muzeum zítřka
+a nábřeží Flamenga by trať prodloužily přes 12 km).
+
+**Hongkong (R3, 2026-12-19).** `hongkong_central` 2,8 km × 3 (Hollywood Road kolem Man Mo a Tai Kwun,
+Wyndham, Ice House Street, Queen's Road Central; Garden Road vede jen dolů a smyčka přes ni nebo přes
+přístaviště je delší než 3,5 km), `hongkong_kowloon_eight` 5,3 km × 1 (osa Nathan Road, jižní smyčka
+ke Clock Tower a Cultural Centre, severní k Temple Street; křížení Nathan × Austin Road) a
+`hongkong_island_grand` 10,1 km (Gloucester Road kolem Noonday Gun k Victoria Parku, Queen's Road
+East, serpentina Cotton Tree Drive a Garden Road; balíček má jen jeden tubus Cross-Harbour Tunnel
+a Peak Road na vrcholu končí, takže chybí okruh přes přístav i přes Peak).
+**Teherán (R3, 2026-12-19).** `tehran_laleh_park` 2,7 km × 3 (Kargar, Keshavarz, Hejab a Fatemi
+kolem parku Laleh; brána univerzity je o dva bloky jižněji), `tehran_valiasr_eight` 5,2 km × 1
+(Ferdosi, Valiasr, Takht-e Jamshid, křížení Hafez × Enghelab), `tehran_grand` 10,1 km (Ferdosi,
+Azadi, Karegar, Moniriyeh; věž Azadi je 5 km na západ, Golestán a bazar v uličkách bez silnic).
+**Jakarta (R3).** `jakarta_monas` 3,2 km × 2 (Lapangan Banteng a Medan Merdeka Timur; celý okruh
+kolem náměstí Merdeka má 3,6 km), `jakarta_kota_tua_eight` 3,9 km × 2 (Kopi, Gedong Panjang, Pintu
+Kecil, Malaka; nádraží Kota a Kota Intan za kanálem bez průjezdu), `jakarta_grand` 11,4 km
+(Thamrin, Sudirman, Taman Suropati, Monas, Lapangan Banteng; GBK je 5 km stranou).
+**Buenos Aires (R3).** `buenosaires_9_de_julio` 3,0 km × 2 (Avenida de Mayo, Callao, Corrientes;
+Colón dva bloky severně), `buenosaires_puerto_madero_eight` 4,7 km × 2 (Plaza de Mayo, doky,
+křížení Moreau de Justo × Belgrano u mostu přes dok; Puente de la Mujer je jen pro pěší),
+`buenosaires_grand` 11,1 km (Paseo Colón, Libertador, Alvear, 9 de Julio; La Boca a Floralis
+Genérica by trať prodloužily).
+**Mexiko (R3).** `mexicocity_condesa` 2,5 km × 4 (kolem Parque México a Parque España; ovál
+Amsterdam nemá ponechané silnice), `mexicocity_reforma_eight` 5,1 km × 1 (Revolución, Cuauhtémoc,
+Glorieta, Ángel, křížení Insurgentes × Reforma; Diana je až na velké trati), `mexicocity_grand`
+10,8 km (Eje Central, Bellas Artes, Zócalo, Alameda, Reforma s Ángelem a Dianou; rovně po
+Chapultepecu pod Glorietou autopilot uvízne, trať jede po Insurgentes; Chapultepec s hradem
+a muzeem by ji prodloužily přes 12 km). Most #2883 trať nepoužívá.
+**Bangkok (R3).** `bangkok_rattanakosin` 2,5 km × 3 (Bamrung Mueang u Obří houpačky, Maha Chai
+u Loha Prasat, Ratchadamnoen kolem Pomníku demokracie, Tanao; Zlatá hora o blok východně, pevnost
+Phra Sumen 1 km severně), `bangkok_yaowarat_eight` 3,5 km × 2 (Yaowarat, Charoen Krung u Wat
+Mangkon, křížení Ratchawong × Yaowarat; Wat Traimit a Hua Lamphong za jednosměrkami opačným
+směrem), `bangkok_grand` 11,7 km (Rama IV od Hua Lamphong k Lumphini, Surawong, Charoen Krung,
+Yaowarat, Memorial Bridge, Pak Khlong Talat; druhý břeh s Wat Arun, Wat Pho a MahaNakhon by trať
+prodloužily na 18 km).
+
 ## Terén (M5, `specs/terrain.md`)
 
 `city.yaml`: `elevation_sources` (pořadí = priorita): `local` čte první `content/cities/<id>/dem/*.asc`

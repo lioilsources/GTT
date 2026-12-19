@@ -43,7 +43,7 @@ type Step struct {
 }
 
 // SpecVersion of specs/coop.md.
-const SpecVersion = 7
+const SpecVersion = 8
 
 // Answer computes the state of one step.
 func Answer(config, action map[string]any) (any, error) {

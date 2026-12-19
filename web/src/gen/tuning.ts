@@ -10388,9 +10388,9 @@ export class TuningModelsCableway {
 export class TuningCoop {
   /** a build without a server address has Spolu off anyway */
   enabled: boolean;
-  /** Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5 */
+  /** Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5, 6 = races (M28-R4) */
   protocol: number;
-  /** the server refuses older clients (REFUSE_UPDATE); S3–S5 messages are optional, so 2 still works */
+  /** the server refuses older clients (REFUSE_UPDATE); S3–S5 and race messages are optional, so 2 still works */
   protocolMin: number;
   /** own pose per second while moving */
   sendHz: number;
@@ -14998,6 +14998,10 @@ export class TuningRace {
   markerM: number;
   towerRowsPortrait: number;
   podiumS: number;
+  /** podium photos kept in the device (specs/racecups.md) */
+  podiumPhotosMax: number;
+  /** confetti pieces on a podium photo */
+  podiumConfetti: number;
   /** light beep (synthesised) */
   beepHz: number;
   beepMs: number;
@@ -15057,6 +15061,8 @@ export class TuningRace {
     this.markerM = r.d('marker_m');
     this.towerRowsPortrait = r.i('tower_rows_portrait');
     this.podiumS = r.d('podium_s');
+    this.podiumPhotosMax = r.i('podium_photos_max');
+    this.podiumConfetti = r.i('podium_confetti');
     this.beepHz = r.d('beep_hz');
     this.beepMs = r.i('beep_ms');
     this.goHz = r.d('go_hz');
@@ -15112,6 +15118,8 @@ export class TuningRace {
       marker_m: this.markerM,
       tower_rows_portrait: this.towerRowsPortrait,
       podium_s: this.podiumS,
+      podium_photos_max: this.podiumPhotosMax,
+      podium_confetti: this.podiumConfetti,
       beep_hz: this.beepHz,
       beep_ms: this.beepMs,
       go_hz: this.goHz,
@@ -15168,6 +15176,8 @@ export class TuningRaceDerby {
   cleanMax: number;
   /** client: two hits of one computer driver closer than this count once */
   hitGapMs: number;
+  /** Spolu client: an own hit without the server's echo by then was refused (dropped) */
+  hitEchoMs: number;
   /** client: a wrecked computer driver disappears after this */
   wreckHideS: number;
 
@@ -15188,6 +15198,7 @@ export class TuningRaceDerby {
     this.aiHitMaxMs = r.i('ai_hit_max_ms');
     this.cleanMax = r.i('clean_max');
     this.hitGapMs = r.i('hit_gap_ms');
+    this.hitEchoMs = r.i('hit_echo_ms');
     this.wreckHideS = r.d('wreck_hide_s');
   }
 
@@ -15209,6 +15220,7 @@ export class TuningRaceDerby {
       ai_hit_max_ms: this.aiHitMaxMs,
       clean_max: this.cleanMax,
       hit_gap_ms: this.hitGapMs,
+      hit_echo_ms: this.hitEchoMs,
       wreck_hide_s: this.wreckHideS,
     };
   }

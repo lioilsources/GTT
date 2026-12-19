@@ -151,7 +151,7 @@ describe('Spolu client S5 messages', () => {
     c.start(0);
     expect(c.meetShot(3)).toBe(false);
     sock.onopen?.();
-    expect((sock.sent[0]!.body.value as { protocol: number }).protocol).toBe(5);
+    expect((sock.sent[0]!.body.value as { protocol: number }).protocol).toBe(ct.protocol);
     sock.serve({ body: { case: 'welcome', value: { protocol: 5, serverMs: 0n } } });
     sock.serve({ body: { case: 'room', value: { city: 1, slot: 2, party: new Uint8Array(6).fill(1) } } });
     expect(c.meetShot(3)).toBe(true);

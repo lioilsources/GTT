@@ -9,6 +9,8 @@ export 'src/garage.dart';
 export 'src/logic.dart';
 export 'src/photo.dart';
 export 'src/race.dart';
+export 'src/race_world.dart';
+export 'src/race_cups.dart';
 export 'src/save.dart';
 export 'src/shops.dart';
 export 'src/travel.dart';

@@ -1,6 +1,6 @@
 # Spolu – hraní s dalšími lidmi
 
-**version: 7** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
+**version: 8** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
 otisk stavu, kód party, odznaky Lidí, pořadí rekordů, vzorky stopy, tah jako čísla, výsledek u stolu (`vectors/coop.json`) · P1 prokládání poloh cizích aut
 (`scenarios/coop/`) · P2 duch, kroužek, jmenovka, šipky, tečky na mapě, kolo signálů, pozvánky,
 parta, kontakty, plácnutí, konvoj, stránka Lidé, výzvy ve feedu, cedulky, stopy · plán `Prompts/07-METROPOLE_COOP_PLAN.md`
@@ -16,7 +16,9 @@ kapitola „Společné minihry (S4)“, kontrakt miniher v2 (`specs/minigames/RE
 odměny přes `specs/economy.md` v4, ops `move`, `unmove` a `table`, `Signal.mode`; v7 (S5): protokol 5
 (skupinová fotka na srazu `MeetShot` → `MeetShotGo`, cíl party na týden `PartyWeek`), `coop.protocol_min`
 dál 2, kapitola „Srazy (S5)“ (skupinová fotka jako Foťák, `specs/photo.md` v1 se nemění), odměna přes `specs/economy.md` v5, op `week`,
-úvodní karta `specs/firstrun.md` v3, Cesty `specs/cities.md` v4
+úvodní karta `specs/firstrun.md` v3, Cesty `specs/cities.md` v4; v8 (M28-R4): protokol 6 (závody Spolu:
+`RaceNew` … `RaceEnd`, rekordy tratí v `Board.races`), `coop.protocol_min` dál 2, kapitola „Závody (v8)“,
+pravidla P0 `specs/race.md` v1 (modul `race`) beze změny, klient `specs/raceworld.md` (hostitel Spolu)
 
 ## Účel
 Ve městě jezdí další lidé. Hráč je vidí, dá jim signál bez psaní, pozve je na minihru a potká je
@@ -33,11 +35,12 @@ build bez adresy má Spolu vypnuté.
   (`packages/shared_gen/lib/coop_pb.dart`) a TypeScript (`web/src/gen/pb/coop_pb.ts`).
 - Klient se připojí až po prvním vykresleném snímku, nikdy dřív. Při výpadku zkouší znovu po
   `reconnect_min_s`, prodleva se zdvojuje do `reconnect_max_s`; hra mezitím jede dál.
-- První zpráva je `Hello` do `hello_timeout_s`. `Hello.protocol` = `coop.protocol` (v7: 5). Protokol
-  starší než `coop.protocol_min` (v7: 2) dostane `Refused{REFUSE_UPDATE}` a spojení se zavře: klient
+- První zpráva je `Hello` do `hello_timeout_s`. `Hello.protocol` = `coop.protocol` (v8: 6). Protokol
+  starší než `coop.protocol_min` (v8: 2) dostane `Refused{REFUSE_UPDATE}` a spojení se zavře: klient
   vypne Spolu do dalšího spuštění a ukáže `coopUpdate`. Zprávy protokolů 3 až 5 jsou nepovinné, takže
   klient protokolu 2 až 4 se serverem v7 hraje dál (společnou hru server otevře jen dvěma klientům
-  protokolu 4 a novějším, `MeetShotGo` a `PartyWeek` posílá jen klientům protokolu 5 a novějším) (server a web se tak dají nasadit v libovolném pořadí). Server odpoví `Welcome` s časem serveru (`server_ms`) a jménem.
+  protokolu 4 a novějším, `MeetShotGo` a `PartyWeek` posílá jen klientům protokolu 5 a novějším, zprávy
+závodů jen klientům protokolu 6) (server a web se tak dají nasadit v libovolném pořadí). Server odpoví `Welcome` s časem serveru (`server_ms`) a jménem.
 - Klient posílá `Ping` každých `ping_s`; bez jakékoli zprávy po `idle_timeout_s` server spojení
   zavře.
 - Pomocné koncové body (bez WebSocketu): `GET /v1/cities` (JSON s počty lidí po městech, město
@@ -75,7 +78,7 @@ Přidat položku na konec seznamu je zpětně slučitelné; změnit pořadí zna
 V `coop.proto` není žádné pole `string`, žádná mapa ani `Any`. Pole `bytes` jsou jen id a klíče
 pevné délky (`Hello.id` 16, `Hello.key` 32, `Join.party` 6, `Block.id` 16, `PeerJoin.id` 16,
 `PartyCode.code` 6, v4: `Room.party` 6, `Contact.id` 16, `ContactOffer.id` 16, `ContactInfo.id` 16, v5: `Best.id`,
-`Note.id`, `Thank.id`, `Trace.id` 16, v6: `Match.peer` 16); server jiné délky zahodí. Cedulka je číslo šablony a věc ze
+`Note.id`, `Thank.id`, `Trace.id` 16, v6: `Match.peer` 16, v8: `RaceRacer.id`, `RaceBest.id` 16); server jiné délky zahodí. Cedulka je číslo šablony a věc ze
 hry, stopa jsou čísla (`repeated sint32`), žádný text. Hlídá test `server/coop/internal/schema`.
 
 ## Místnosti
@@ -247,6 +250,7 @@ v6: `move` (`game`, `action`) → `{a}` (čísla tahu, `null` pro akci, která t
 `winner`, `loser`) → `{outcome, stars}` („Výsledek u stolu“).
 v7: `week` (`t`) → `{week, startS, endS}` (týden party: `week = floor((floor(t / 86400) + 3) / 7)`,
 `startS = (7 · week − 3) · 86400` je pondělí 00:00 UTC, `endS = startS + 7 · 86400`).
+v8: `encode` zpráv závodů (protokol 6); P0 závodu má vlastní vektory `vectors/race.json` (`specs/race.md`).
 v4: `partyCode` (`hex` = 6 bajtů kódu) → `{code}` (base32 RFC 4648 bez doplňků, velká písmena,
 10 znaků) a zpět `partyBytes` (`code`, config `bytes` = `party_code_bytes`; malá písmena a chybějící doplněk se tolerují) → `{hex}`
 nebo `{hex: ""}` pro neplatný kód; `badges` (`met`, config `badges`) → `{badges, next}`. V S0 nahrává
@@ -656,7 +660,60 @@ bez pohlednic `coopCardsNone`.
 `party_week_push_s` jen během konvoje party. Plná místnost na srazu (24 lidí na jednom místě) je
 nejhorší případ rozpočtu dat; od v7 `aoi_full` 4 (dřív 6), měření v `plans/M8_SPOLU.md`.
 
-## Mimo verzi 7
+## Závody (v8, M28-R4)
+
+Plán `Prompts/10-METROPOLE_RACES_PLAN.md` kap. 10 a serverová část kap. 6a, pod-plán `plans/M28_ZAVODY.md`.
+Čísla `race.*` (server je bere z `metro gen`: skaláry `race` a `race.derby`, pásma `race.len_m`), texty
+`race*`, barvy `color.race`. Server nic nerozhoduje o jízdě (C7, Z6): drží **jeden závod na místnost**
+(instanci města, Z14, K12) jen v paměti a pouští na něm P0 modul `race` (`specs/race.md`, Go
+`server/coop/internal/race`) **bez trati**: fáze, přihlášky, doplnění pole počítačem, rošt, meze
+kontrol, poškození a nárazy derby a pořadí lidí. Jezdce počítače server nepočítá; každý klient je má
+z `aiPos` (Z3). Čas P0 (`now`) je čas serveru v ms, závodní čas `ms = now − T0`.
+
+**Zprávy** (`coop.proto`, jen protokol 6; zprávu od staršího klienta nebo mimo místnost server zahodí):
+
+| Zpráva | Směr | Obsah a pravidla |
+|---|---|---|
+| `RaceNew{track, laps, collisions, fp, tier, ncp, len_dm}` | K → S | vypsání (tlačítko, pozvánka, odveta). Server balíčky nemá, proto klient pošle z `races.pb` počet kontrol `ncp` a celočíselnou délku kola `len_dm` (P0 „Trať“). Zahodí se: trať mimo `races.yaml` města, `laps` mimo 1…`race.laps_max`, `tier` > 4, `ncp` 0 nebo víc než `len_dm ÷ 10`, `len_dm` mimo pásmo `race.len_m.<druh trati>` × 10. Jinak P0 `announce` s `seed` z kryptografického zdroje (32 bitů); `alone` = v místnosti není jiný klient protokolu 6, se kterým se vypisující neblokuje (pak `T0 = teď + gather_s`, jinak `teď + offer_s + gather_s`). Všem v místnosti s protokolem 6 jde `RaceOpen`, vypisujícímu i `RaceField`. Je-li v místnosti závod ve fázi `open` až `run`, odpověď je `RaceRefuse{RACE_REFUSE_BUSY}` a `RaceOpen` běžícího. Ve fázi `done` (výsledky jsou rozeslané) nový `RaceNew` starý závod nahradí (odveta hned, kap. 3). |
+| `RaceOpen{race, track, start_ms, from, laps, collisions, fp, phase, people}` | S → K | závod místnosti: při vypsání všem, při každé změně fáze a počtu přihlášených těm, kdo nejsou v poli, a každému, kdo do místnosti vstoupí, dokud závod trvá. `race` = id závodu na serveru (1…), `start_ms` = `T0`, `from` = slot vypisujícího. Konec závodu (místo je volné) = `RaceOpen{race, phase: RACE_NONE}` všem v místnosti. |
+| `RaceJoin{race, fp, tier}` | K → S | přihláška (P0 `join`). Odmítnutí `RaceRefuse`: `RACE_REFUSE_CLOSED` (jiné `race`, fáze není `open`), `RACE_REFUSE_FULL` (lidí je `race.field`; **stejně** i když by se potkal s kýmkoli v poli, koho blokuje nebo kdo blokuje jeho, plán 07), `RACE_REFUSE_PACK` (jiný `fp` než vypisující: jiná verze balíčku, klient ukáže `raceUpdateCity`). Přijatá přihláška pošle všem v poli `RaceField`. |
+| `RaceField{race, racers, ai, level, seed, start_ms, laps}` | S → K | pole všem v poli: po vypsání, každé přihlášce, odchodu ve fázi `open`/`gather`, změně roštu, při vstupu do `gather` (doplnění počítačem: `ai` = počet jezdců počítače `k = 0…ai−1`, `level` 1–5) a `lights` (rošt je úplný), a po návratu závodníka do místnosti. `racers` = lidé v pořadí přihlášek: `RaceRacer{id, slot, tier, grid, name}` (`slot` 0 = teď mimo místnost, `grid` −1 dokud nestojí). Index v `racers` je **index závodníka** zpráv `RaceState`, `RaceHit` a `RaceEnd`. P0 id člověka je `id` v hex (32 malých znaků). |
+| `RaceReady{race}` | K → S | auto stojí v zóně roštu (P0 `ready`, kdo přijede dřív, stojí vpředu); změna místa pošle `RaceField`. |
+| `RaceCp{race, lap, cp, ms}` | K → S | projetá kontrola (P0 `cp` s `now` = čas příchodu). Meze P0 (pořadí kontrol, čas klienta proti serveru do `race.clock_tol_ms`, kolo nejméně `len_dm · 1000 ÷ maxDms`) → `out = dnf`. Cíl = uzavření posledního kola (žádná zvláštní zpráva `RaceDone`). |
+| `RaceLeave{race}` | K → S | vzdání (`raceGiveUp`, P0 `leave {why: gaveup}`); ve fázi `done` = hráč zavřel výsledky. |
+| `RaceDmg{race, hp}` | K → S | derby: vlastní poškození (P0 `hp`: jen roste, nejvýš jedno zvýšení za `race.derby.dmg_rate_s`, nejvýš `race.derby.hp`); mimo meze se zahodí. |
+| `RaceHit{race, k, ms, dv, by}` | obojí | derby: náraz do jezdce počítače `k` (P0 `hit`, nejvýš `race.derby.ai_hits_max` na jezdce). K → S s `by` = 1, když odesílatel do jezdce najel (útočník, počítá se sestřel), jinak 0; S → K všem v poli včetně odesílatele, v pořadí serveru, s `by` = index útočníka + 1 (0 = nikdo). Náraz, který P0 odmítne (pozdě, nad limit), server zahodí bez odpovědi. Klient drží seznam `hits` podle serveru (vlastní náraz jen do ozvěny), takže `aiPos` je u všech stejný. |
+| `RaceState{race, rows}` | S → K | postup všech lidí (`RaceRow{i, lap, cp, cp_ms, ms, best, out, hp, td, w_cps, w_ms}` podle P0 `Entry`, `ms`/`best` −1 = zatím ne; `w_cps`, `w_ms` u zničeného, P0 `standings` podle nich řadí vraky), všem v poli nejvýš `race.state_hz`× za sekundu, když se něco změnilo, a hned před `RaceEnd`. |
+| `RaceEnd{race, order, record, end_ms}` | S → K | fáze `done`: výsledné pořadí **lidí** jako indexy závodníků (P0 `standings` bez trati); jezdce počítače si klient zařadí sám z `aiPos` v čase `end_ms` (čas serveru při `done`, u všech stejný; `specs/raceworld.md` „Hostitel Spolu“). `record` = rekord trati po tomto závodě (tvar `Board.races`). |
+
+**Průběh na serveru.** Každý krok `Tick` posune závod (P0 `tick`): přechody `open → gather → lights → run →
+done` pošlou `RaceField` (gather, lights) a `RaceEnd` (done). Závodník, který z místnosti odejde (jiné město,
+výpadek), má `race.away_s` na návrat (nové spojení se stejným `id` a `Join` téhož města jde do instance
+závodu); po návratu dostane `RaceOpen`, `RaceField`, `RaceState` a všechny `RaceHit`. Kdo se nevrátí, je
+P0 `leave {why: away}` (ve fázi `open` a `gather` vypadne z přihlášek). **Místo se uvolní**, když po
+`RaceEnd` všichni lidé ze závodu zavřeli výsledky (`RaceLeave`) nebo odešli z místnosti, nejpozději P0
+`tick` po `T0 + (time_cap_s + finish_window_s)·1000`, a s prázdnou místností. Restart serveru závod
+ukončí (klient dojede proti počítači a výsledek je místní).
+
+**Polohy v závodě.** Lidé v poli téhož závodu si od fáze `gather` do konce posílají polohy plnou
+četností (`send_hz`) bez ohledu na `aoi_m` a `aoi_full`; jdou v `Poses` před ostatními. Rozpočet dat
+(8 MB/h) měří `coopbots -race` (8 lidí, 5 minut, `plans/M28_ZAVODY.md`).
+
+**Rekordy tratí** (Z9, plán kap. 8): kdo dojel (`ms ≥ 0`, bez `out`), zapíše P0 čas závodu a nejlepší kolo:
+SQLite `race_records` (město, trať, `day` = UTC den nebo −1 pro celkový, `fp`, `id`, `ms`, `lap_ms`) drží
+nejkratší čas dne a celkově; shoda = starší zůstává; záznam s jiným `fp` (jiná verze balíčku) přepíše
+jakýkoli čas. Rekordy dne zmizí po `keep_challenge_days`, celkový se smazáním profilu. `Board` (na
+`BoardGet`) má pro protokol 6 navíc `races`: `RaceRecord{track, day, all}` s `RaceBest{id, name, ms,
+lap_ms}` u tratí města, které rekord mají. Klient ukáže `raceRecordDay` / `raceRecordAll`, když je v
+`RaceEnd.record` jeho `id` s jeho časem.
+
+**Data:** `RaceOpen` ~30 B, `RaceField` ~40 B na člověka při změně, `RaceState` ~12 B na člověka nejvýš
+`state_hz`× za sekundu, `RaceHit` ~12 B; převažují polohy plnou četností (7 cizích aut × `send_hz`).
+
+**Přiznané meze.** Délku kola a počet kontrol zná server jen od vypisujícího (balíčky nemá); pásmo
+`race.len_m` a shoda `fp` přihlášených brání zjevnému podvodu. Žebříček světa není (Z9).
+
+## Mimo verzi 8
 Vzkazy výsledků („překonal tvůj rekord“), propojení zařízení a oznámení přijdou s
 fází S6 jako nová pole a zprávy (zpětně slučitelné) a vyšší `version` této specifikace. Hry
 v reálném čase a karty a kostky proti sobě u jednoho stolu tento plán nemá (K9).

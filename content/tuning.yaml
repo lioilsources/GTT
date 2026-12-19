@@ -1866,8 +1866,8 @@ models:
 # never here (C12). server/coop reads this block through metro gen (internal/shared).
 coop:
   enabled: true                 # a build without a server address has Spolu off anyway
-  protocol: 5                   # Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5
-  protocol_min: 2               # the server refuses older clients (REFUSE_UPDATE); S3–S5 messages are optional, so 2 still works
+  protocol: 6                   # Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5, 6 = races (M28-R4)
+  protocol_min: 2               # the server refuses older clients (REFUSE_UPDATE); S3–S5 and race messages are optional, so 2 still works
   send_hz: 8                    # own pose per second while moving
   idle_send_hz: 1               # … while standing still or paused
   interp_ms: 250                # peers are drawn this far in the past and interpolated
@@ -2503,6 +2503,8 @@ race:
   marker_m: 25.0               # the start-line context action within this
   tower_rows_portrait: 5
   podium_s: 5.0
+  podium_photos_max: 12         # podium photos kept in the device (specs/racecups.md)
+  podium_confetti: 40          # confetti pieces on a podium photo
   beep_hz: 660.0               # light beep (synthesised)
   beep_ms: 160
   go_hz: 1320.0                # start tone
@@ -2527,6 +2529,7 @@ race:
     ai_hit_max_ms: 3000         # … at most
     clean_max: 100
     hit_gap_ms: 300             # client: two hits of one computer driver closer than this count once
+    hit_echo_ms: 3000           # Spolu client: an own hit without the server's echo by then was refused (dropped)
     wreck_hide_s: 3.0           # client: a wrecked computer driver disappears after this
   ai:
     sample_m: 5.0

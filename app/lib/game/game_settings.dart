@@ -8,7 +8,9 @@ import 'package:shared_gen/shared_gen.dart';
 import '../phone/phone_sheet.dart' show phoneText;
 
 /// The "Hra" settings of the device (specs/traffic.md v8 "Vypínač provozu"), not the save:
-/// `game_settings.json` in the documents dir, `{"traffic": true}`.
+/// `game_settings.json` in the documents dir, `{"traffic": true, "raceOffers": true, "raceEco": {…}}`
+/// (race offers and the race money day state of specs/raceworld.md, specs/economy.md v6; podium
+/// photos and the record-holder day of specs/racecups.md).
 class GameSettings extends ChangeNotifier {
   GameSettings({Future<Directory> Function()? dir}) : _dir = dir ?? getApplicationDocumentsDirectory;
 
@@ -24,6 +26,44 @@ class GameSettings extends ChangeNotifier {
     _saving = _saving.then((_) => _save());
   }
 
+  bool _raceOffers = true;
+
+  /// Offers of other people's races (specs/raceworld.md "Nastavení", R4). On by default.
+  bool get raceOffers => _raceOffers;
+  set raceOffers(bool v) {
+    if (v == _raceOffers) return;
+    _raceOffers = v;
+    notifyListeners();
+    _saving = _saving.then((_) => _save());
+  }
+
+  Map<String, Object?>? _raceEco;
+
+  /// The race money of the day (economy v6 `EconomyRace` JSON), kept outside the city save.
+  Map<String, Object?>? get raceEco => _raceEco;
+  set raceEco(Map<String, Object?>? v) {
+    _raceEco = v;
+    _saving = _saving.then((_) => _save());
+  }
+
+  List<Object?>? _raceCards;
+
+  /// Podium photos (specs/racecups.md "Fotka z pódia"), newest first, as stored JSON.
+  List<Object?>? get raceCards => _raceCards;
+  set raceCards(List<Object?>? v) {
+    _raceCards = v;
+    _saving = _saving.then((_) => _save());
+  }
+
+  int? _raceHeld;
+
+  /// The last UTC day counted for the record holder (specs/racecups.md), null = none.
+  int? get raceHeld => _raceHeld;
+  set raceHeld(int? v) {
+    _raceHeld = v;
+    _saving = _saving.then((_) => _save());
+  }
+
   /// Saves run one after another: they share the temporary file.
   Future<void> _saving = Future.value();
   @visibleForTesting
@@ -36,8 +76,13 @@ class GameSettings extends ChangeNotifier {
     try {
       final f = await _file();
       if (!await f.exists()) return;
-      final on = parseTrafficOn(await f.readAsString());
-      if (on == _traffic) return;
+      final text = await f.readAsString();
+      final on = parseTrafficOn(text);
+      final j = _json(text);
+      _raceOffers = j?['raceOffers'] is bool ? j!['raceOffers'] as bool : true;
+      _raceEco = j?['raceEco'] is Map ? (j!['raceEco'] as Map).cast<String, Object?>() : null;
+      _raceCards = j?['raceCards'] is List ? (j!['raceCards'] as List).cast<Object?>() : null;
+      _raceHeld = j?['raceHeld'] is int ? j!['raceHeld'] as int : null;
       _traffic = on;
       notifyListeners();
     } catch (_) {}
@@ -47,9 +92,27 @@ class GameSettings extends ChangeNotifier {
     try {
       final f = await _file();
       final tmp = File('${f.path}.tmp');
-      await tmp.writeAsString(jsonEncode({'traffic': _traffic}), flush: true);
+      await tmp.writeAsString(
+        jsonEncode({
+          'traffic': _traffic,
+          'raceOffers': _raceOffers,
+          'raceEco': ?_raceEco,
+          'raceCards': ?_raceCards,
+          'raceHeld': ?_raceHeld,
+        }),
+        flush: true,
+      );
       await tmp.rename(f.path);
     } catch (_) {}
+  }
+}
+
+Map<String, Object?>? _json(String text) {
+  try {
+    final j = jsonDecode(text);
+    return j is Map ? j.cast<String, Object?>() : null;
+  } catch (_) {
+    return null;
   }
 }
 
@@ -105,6 +168,24 @@ class GameSettingsSection extends StatelessWidget {
           Text(
             phoneText(context, MessageKey.settingTrafficHint),
             style: const TextStyle(color: Color(Tokens.colorUiTextFaint), fontSize: Tokens.fontFaint),
+          ),
+          // Offers of other people's races (specs/raceworld.md "Nastavení"); the own button works.
+          Row(
+            children: [
+              Switch(
+                key: const ValueKey('setting_raceOffers'),
+                value: settings.raceOffers,
+                activeThumbColor: const Color(Tokens.colorRadioAccent),
+                onChanged: (v) => settings.raceOffers = v,
+              ),
+              const SizedBox(width: Tokens.spaceSm),
+              Expanded(
+                child: Text(
+                  phoneText(context, MessageKey.raceSettingOffers),
+                  style: const TextStyle(color: Color(Tokens.colorUiText), fontSize: Tokens.fontHudSmall),
+                ),
+              ),
+            ],
           ),
         ],
       ),

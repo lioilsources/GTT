@@ -272,6 +272,7 @@ class DriveWorld {
     final other = mine ? b : a;
     if (other.filter.categoryBits == catTram) {
       _tramN.addAll(mine ? [-normal.x, -normal.y] : [normal.x, normal.y]);
+      onTramTouch?.call(other, mine ? -normal.x : normal.x, mine ? -normal.y : normal.y);
       return true;
     }
     if (other.filter.categoryBits & (catBuildings | catZone) == 0) return true;
@@ -282,6 +283,14 @@ class DriveWorld {
 
   /// Called before every fixed step (the benchmark autopilot sets the input here).
   void Function(double step)? beforeStep;
+
+  /// A contact of the player's car with a body in the tram category (race drivers of
+  /// specs/raceworld.md "Derby sám" use it too), from the pre-solve: the other shape and the normal
+  /// from it to the car. Record only; bodies must not change inside the physics step.
+  void Function(Shape other, double nx, double ny)? onTramTouch;
+
+  /// The car's velocity before the current fixed step (the "v before contact" of specs/flow.md).
+  (double, double) get preVelocity => (_preVx, _preVy);
 
   /// Called when the car starts touching a building wall, with its speed along the contact normal
   /// before the step (m/s); world minigames count crashes from it (specs/minigames/drift.md).

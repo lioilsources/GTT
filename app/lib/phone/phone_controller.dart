@@ -12,7 +12,7 @@ import '../game/metropole_game.dart';
 import '../game/pause.dart';
 
 /// Phone apps in home-screen order (specs/phone.md "Telefon").
-enum PhoneAppId { feed, map, taxi, garage, passport, camera, contacts, wallet, travel, radio, settings }
+enum PhoneAppId { feed, map, taxi, garage, passport, camera, contacts, wallet, travel, races, radio, settings }
 
 /// What the navigation pill shows; refreshed ~10× a second.
 class NavHudState {
@@ -76,6 +76,17 @@ class PhoneController extends ChangeNotifier {
 
   /// Called when the Travel app opens (Spolu asks GET /v1/cities).
   Future<void> Function()? travelRefresh;
+
+  /// Extra lines on the Map app (metres, ARGB colour, width in px), e.g. race tracks
+  /// (specs/raceworld.md "Mapa").
+  final List<List<({List<double> pts, int color, double widthPx})> Function()> mapLines = [];
+
+  /// Taps on the Map app at a world point (metres) with the tap radius in metres and the map scale
+  /// (px per metre); true = handled (a race start, specs/raceworld.md "Mapa").
+  final List<bool Function(double x, double y, double radiusM, double pxPerM)> mapTaps = [];
+
+  /// Extra actions on the home screen (the pause menu), e.g. "Vzdát závod"; null = hidden now.
+  final List<({MessageKey label, VoidCallback onTap})? Function()> homeActions = [];
 
   /// Text labels next to Map app points (metres), e.g. Spolu names (specs/coop.md "Mapa").
   final List<List<({double x, double y, String label})> Function()> mapLabels = [];

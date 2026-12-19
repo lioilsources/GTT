@@ -202,8 +202,8 @@
   spec: specs/police.md@2
   vectors: vectors/police.json
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
   checks: {flutter: pass, web: pass}
 - id: F-025
   name: "Loop glue (arrival → minigame → result, cash, stamp, save v2); economy v2: Spolu rewards with caps per person and day (M8-S2), v3: thanks for a sign (M8-S3), v4: games together (win, team, arrive; M8-S4), v5: group photo at the meetup (M8-S5; F in S6), v6: race rewards with a day cap (M28)"
@@ -770,12 +770,12 @@
   web: done
 
 - id: F-086
-  name: "Spolu: protokol v1 a v2 (coop.proto: kontakty, opuštění party, čtvrť, Room.party), kódování zpráv, rozbalení hodin odesílatele (v2), město dne, sraz v celou hodinu, výsledek dua, otisk stavu, kód party v odkazu, odznaky Lidí (v4), protokol 3 (rekordy, cedulky, stopy), pořadí rekordů a vzorky stopy (v5), protokol 4 (společné hry), tah jako čísla a výsledek u stolu (v6), protokol 5 (sraz s fotkou, týden party) a týden UTC (v7) (M8-S0, S2–S5; klienti v S1–S5 a S6)"
+  name: "Spolu: protokol v1 a v2 (coop.proto: kontakty, opuštění party, čtvrť, Room.party), kódování zpráv, rozbalení hodin odesílatele (v2), město dne, sraz v celou hodinu, výsledek dua, otisk stavu, kód party v odkazu, odznaky Lidí (v4), protokol 3 (rekordy, cedulky, stopy), pořadí rekordů a vzorky stopy (v5), protokol 4 (společné hry), tah jako čísla a výsledek u stolu (v6), protokol 5 (sraz s fotkou, týden party) a týden UTC (v7), protokol 6 (závody Spolu, v8, M28-R4) (M8-S0, S2–S5; klienti v S1–S5 a S6)"
   level: P0
-  spec: specs/coop.md@7
+  spec: specs/coop.md@8
   vectors: vectors/coop.json
   lead: web
-  flutter: done
+  flutter: todo
   web: done
 
 - id: F-087
@@ -1585,8 +1585,9 @@
   level: P1
   spec: specs/traffic.md@8
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
+
 - id: F-225
   name: "Závody P0 (M28): fáze, přihlášky, rošt, kontroly a kola, meze serveru, pořadí, jezdci počítače na kolejích (aiPos s nárazy), derby (damage, hp, hit, sestřely), licence a hvězdy (award), jména (aiName); Go reference server/coop/internal/race"
   level: P0
@@ -1601,27 +1602,49 @@
   spec: specs/raceworld.md@1
   scenarios: scenarios/race
   lead: web
-  flutter: todo
-  web: wip
+  flutter: done
+  web: done
 - id: F-227
   name: "Závod: čára trati se šipkami a vrstvami, kontrola, start a rošt, brána a semafor, jezdci počítače, věž pořadí, pilulka, šipky k soupeřům, zvuk semaforu, pódium a tabulka výsledků (M28-R2)"
   level: P2
   spec: specs/raceworld.md@1
   lead: web
-  flutter: todo
-  web: wip
+  flutter: done
+  web: done
 - id: F-228
   name: "Aplikace Závody (tratě, rekordy, poháry, licence, vypsání, vzdání), obrysy tratí a starty v Mapě, kontextová akce u startu, Nastavení nabídek závodů, ?race=<id> (M28-R2)"
   level: P2
   spec: specs/raceworld.md@1
   lead: web
-  flutter: todo
-  web: wip
+  flutter: done
+  web: done
 - id: F-229
   name: "Derby sám proti počítači (M28-R2/R7): jezdci počítače jako pevná tělesa, nárazy (damage, hit), zeď, zpomalení, zničení, sestřely, pruh poškození"
   level: P1
   spec: specs/raceworld.md@1
   scenarios: scenarios/race
   lead: web
+  flutter: done
+  web: done
+- id: F-230
+  name: "Závod Spolu (M28-R4): hostitel Spolu (zrcadlo P0 ze zpráv protokolu 6, done z RaceEnd), vypsání přes server, nabídka a pilulka cizího závodu, přihláška a odmítnutí, polohy závodníků, derby mezi lidmi (těleso z poslední polohy, stale = duch), výsledky ve stejném pořadí, rekordy tratí (RaceEnd.record, Board.races), výpadek spojení"
+  level: P1
+  spec: specs/raceworld.md@2
+  lead: web
   flutter: todo
-  web: wip
+  web: done
+- id: F-231
+  name: "Trofeje závodů P0 (M28-R5): souhrn summary přes uložení všech měst – poháry tratí, Mistr města, Grand Tour, počítadla nejrychlejšího kola, rekordu dne, Demolice a Bez škrábnutí, seznam got"
+  level: P0
+  spec: specs/racecups.md@1
+  vectors: vectors/racecups.json
+  lead: web
+  flutter: todo
+  web: todo
+- id: F-232
+  name: "Trofeje závodů ve hře (M28-R5): nové trofeje ve výsledcích, fotka z pódia do Pasu (K9), stránka Pasu Závody (starty, výhry, pódia, licence, trofeje, poháry po městech, fotky), poháry na Poličce, poháry kreslené kódem, háček počítadla rekordu dne"
+  level: P2
+  spec: specs/racecups.md@1
+  lead: web
+  flutter: todo
+  web: todo

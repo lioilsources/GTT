@@ -1,0 +1,34 @@
+# Race tracks of Hong Kong (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: hongkong_central
+    kind: short
+    note: "Central: east on Hollywood Road past Tai Kwun, down Wyndham Street, Lower Albert Road and Ice House Street, west along Queen's Road Central, up Possession Street and back along Hollywood Road past Man Mo Temple. The Old Supreme Court, St John's Cathedral, Hong Kong Park and the Central Ferry Pier are off the loop: Garden Road runs downhill only, and a loop by Garden Road or the ferry pier is longer than race.len_m.short."
+    start: {a: "Hollywood Road", b: "Old Bailey Street"}
+    via:
+      - {a: "Lower Albert Road", b: "Wyndham Street"}
+      - {a: "Ice House Street", b: "Queen's Road Central"}
+      - man_mo_temple
+  - id: hongkong_kowloon_eight
+    kind: eight
+    note: "Kowloon: Nathan Road as the axis. South loop down Nathan Road to Salisbury Road past the Clock Tower and the Cultural Centre, up Kowloon Park Drive and Canton Road by Kowloon Park, east on Austin Road; north loop up Cox's Road and Gascoigne Road, Nathan Road to Public Square Street, down Shanghai Street by Temple Street, Jordan Road and back down Nathan Road; crossing at Nathan Road × Austin Road. Ladies' Market is farther north than race.len_m.eight allows."
+    start: {a: "Nathan Road", b: "Mody Road"}
+    via:
+      - {a: "Salisbury Road", b: "Canton Road"}
+      - {a: "Canton Road", b: "Austin Road"}
+      - {a: "Austin Road", b: "Cox's Road"}
+      - {a: "Cox's Road", b: "Jordan Road"}
+      - {a: "Nathan Road", b: "Public Square Street"}
+      - {a: "Shanghai Street", b: "Public Square Street"}
+      - {a: "Shanghai Street", b: "Jordan Road"}
+  - id: hongkong_island_grand
+    kind: grand
+    note: "Harbour, island loop: east along Harcourt and Gloucester Road past the Convention Centre and the Noonday Gun to Victoria Park, back on Causeway Road, Leighton Road and Queen's Road East past the Blue House, the hill hairpin up Cotton Tree Drive and down Garden Road by Hong Kong Park and St John's Cathedral, Queen's Road Central and Connaught Road Central. The pack has only the northbound tube of the Cross-Harbour Tunnel (no second crossing in the area), so no harbour loop; Victoria Peak is a dead end of Peak Road (Stubbs Road ends at Wong Nai Chung Gap), so no loop over the Peak either."
+    start: {a: "Harcourt Road", b: "Fenwick Pier Street"}
+    via:
+      - {a: "Gloucester Road", b: "Fleming Road"}
+      - noonday_gun
+      - {a: "Causeway Road", b: "Hing Fat Street"}
+      - {a: "Kennedy Road", b: "Queen's Road East"}
+      - {a: "Kennedy Road", b: "Cotton Tree Drive"}
+      - {a: "Connaught Road Central", b: "Pedder Street"}

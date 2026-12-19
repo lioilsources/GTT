@@ -541,6 +541,7 @@ class Race {
     slots = 0;
     first = -1;
     hits = [];
+    _drivers.clear();
     entries = [];
     last = 'ok';
   }
@@ -571,8 +572,19 @@ class Race {
     if (ln == null) return null;
     final i = entries.indexWhere((e) => e.ai == k);
     if (i < 0) return null;
-    return RaceDriver(RaceLine(c.track!, laps), c.ai, c.derby, c.gridRowDm, level, seed, k, entries[i].grid, hits);
+    // Cached per driver: the profile only changes with the grid slot, level, seed, laps and hits
+    // (hits are only appended), so a frame of the client builds no driver twice (as W).
+    final key = '${entries[i].grid}|$level|$seed|$laps|${hits.length}';
+    final hit = _drivers[k];
+    if (hit != null && hit.key == key) return hit.d;
+    final lapLine = _lapLine != null && _lapLine!.laps == laps ? _lapLine! : (_lapLine = RaceLine(c.track!, laps));
+    final d = RaceDriver(lapLine, c.ai, c.derby, c.gridRowDm, level, seed, k, entries[i].grid, hits);
+    _drivers[k] = (key: key, d: d);
+    return d;
   }
+
+  final Map<int, ({String key, RaceDriver d})> _drivers = {};
+  RaceLine? _lapLine;
 
   void _fill() {
     final tiers = [for (final e in entries) e.tier]..sort();

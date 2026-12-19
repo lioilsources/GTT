@@ -679,13 +679,19 @@ async function main(): Promise<void> {
   // race goes back to the track without the tow fee.
   race = auto ? null : await installRace({
     city, tuning, t, drive, fleet, phone, loop, view, trafficSwitch, police: police.police, source, hud: $('hud'), specs: cars,
-    coopGhosts: () => coop.ghosts, params, debug: import.meta.env.DEV || params.has('debug'), store,
+    coopGhosts: () => coop.ghosts, coop: () => coop.client, coopCard: (el, sec) => coop.social?.card(el, sec) ?? null, params, debug: import.meta.env.DEV || params.has('debug'), store,
     onMoved: () => {
       view.carChanged();
       view.rig.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
     },
   });
   passport.quiet = () => race?.active ?? false;
+  // Race trophies (specs/racecups.md): the Passport page after the stamps, cups on the shelf.
+  if (race) {
+    const r = race;
+    passport.extra.unshift(() => r.passportPage());
+    shops.shelfExtra.push(() => r.shelfSection());
+  }
   {
     const sunk = drive.onSunk, rescued = drive.onRescue;
     drive.onSunk = (node) => {

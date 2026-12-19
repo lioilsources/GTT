@@ -22,6 +22,7 @@ class MapScreen extends StatefulWidget {
 class _MapScreenState extends State<MapScreen> {
   late final Timer _timer;
   final _tick = ValueNotifier<int>(0);
+  late final _painter = _MapPainter(widget.phone, _tick);
 
   @override
   void initState() {
@@ -38,8 +39,22 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(painter: _MapPainter(widget.phone, _tick), child: const SizedBox.expand());
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onTapUp: (d) => _tap(d.localPosition),
+    child: CustomPaint(painter: _painter, child: const SizedBox.expand()),
+  );
+
+  /// A tap goes to the modules' map taps (a race start, specs/raceworld.md "Mapa") at its world point.
+  void _tap(Offset o) {
+    final f = _painter._fit;
+    if (f.s <= 0) return;
+    final x = (o.dx - f.ox) / f.s, y = -(o.dy - f.oy) / f.s;
+    final r = widget.phone.tuning.phone.mapSpotPx * 2 / f.s;
+    for (final h in widget.phone.mapTaps) {
+      if (h(x, y, r, f.s)) return;
+    }
+  }
 }
 
 class _MapPainter extends CustomPainter {
@@ -105,6 +120,24 @@ class _MapPainter extends CustomPainter {
           ..strokeJoin = StrokeJoin.round
           ..color = const Color(Tokens.colorUiRouteArrow),
       );
+    }
+    // Extra lines of the modules (race tracks, specs/raceworld.md "Mapa").
+    for (final f in phone.mapLines) {
+      for (final l in f()) {
+        final path = Path();
+        for (var i = 0; i + 1 < l.pts.length; i += 2) {
+          final p = _p(l.pts[i], l.pts[i + 1]);
+          i == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
+        }
+        canvas.drawPath(
+          path,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = l.widthPx
+            ..strokeJoin = StrokeJoin.round
+            ..color = Color(l.color),
+        );
+      }
     }
     _natureLabels(canvas, size, nature);
     final target = phone.nav.target?.id;

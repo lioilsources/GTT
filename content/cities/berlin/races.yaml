@@ -1,0 +1,38 @@
+# Race tracks of Berlin (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: berlin_tiergarten
+    kind: short
+    note: "Brandenburg Gate and Potsdamer Platz: Ebertstraße past the Holocaust Memorial, Leipziger Straße, Unter den Linden, Wilhelmstraße and Dorotheenstraße past the Reichstag back to the gate. The Siegessäule is off: any loop with both Großer Stern and the gate is longer than race.len_m.short."
+    start: {a: "Ebertstraße", b: "Lennéstraße"}
+    via:
+      - {a: "Ebertstraße", b: "Potsdamer Platz"}
+      - {a: "Leipziger Straße", b: "Mauerstraße"}
+      - {a: "Wilhelmstraße", b: "Dorotheenstraße"}
+      - {a: "Ebertstraße", b: "Dorotheenstraße"}
+      - {a: "Ebertstraße", b: "Straße des 17. Juni"}
+  - id: berlin_linden_eight
+    kind: eight
+    note: "Mitte: west loop by the Spree (Friedrichstraße, Reichstagufer), east loop down Unter den Linden past the Dom to the Rotes Rathaus and back by Spittelmarkt and Leipziger Straße; crossing at Friedrichstraße × Unter den Linden. Hackescher Markt and Checkpoint Charlie are off: the Friedrichstraße Spree bridge is not a kept road."
+    start: {a: "Unter den Linden", b: "Friedrichstraße"}
+    via:
+      - {a: "Friedrichstraße", b: "Reichstagufer"}
+      - {a: "Neustädtische Kirchstraße", b: "Reichstagufer"}
+      - {a: "Unter den Linden", b: "Schloßplatz"}
+      - {a: "Karl-Liebknecht-Straße", b: "Spandauer Straße"}
+      - {a: "Leipziger Straße", b: "Spittelmarkt"}
+      - {a: "Friedrichstraße", b: "Leipziger Straße"}
+  - id: berlin_wall_grand
+    kind: grand
+    note: "Big Berlin loop: from the Brandenburg Gate down Unter den Linden to the Schloßplatz, out to the East Side Gallery (Mühlenstraße), over the Oberbaumbrücke, back along Köpenicker Straße to Potsdamer Platz. Checkpoint Charlie, Alexanderplatz and the Wall Memorial are left out: the loop would be longer than race.len_m.grand."
+    start: {a: "Ebertstraße", b: "Hannah-Arendt-Straße"}
+    via:
+      - {a: "Ebertstraße", b: "Behrenstraße"}
+      - {a: "Glinkastraße", b: "Behrenstraße"}
+      - {a: "Unter den Linden", b: "Schloßplatz"}
+      - {a: "Holzmarktstraße", b: "Alexanderstraße"}
+      - {a: "Mühlenstraße", b: "Stralauer Platz"}
+      - {a: "Mühlenstraße", b: "Oberbaumbrücke"}
+      - {a: "Köpenicker Straße", b: "Oberbaumstraße"}
+      - {a: "Köpenicker Straße", b: "Inselstraße"}
+      - {a: "Ebertstraße", b: "Potsdamer Platz"}
