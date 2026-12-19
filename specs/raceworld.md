@@ -66,7 +66,8 @@ Id hráče v závodě je `"me"` u místního hostitele (Spolu: id spojení).
 3. **Nájezd:** cesta po silnici od auta ke startovní čáře (`specs/route.md`, jako navigace) delší
    než `race.stage_far_m`, nebo žádná → **střih** jako `specs/travel.md` „Přesun“ (karta s ikonou
    závodu a textem `raceStaging` po `travel.cut_s`, zdarma) na `staging`. Pak tichá navigace na start
-   (`raceNavStart`). `?race=<id>` místo toho postaví auto rovnou na místo roštu 0 (bez nájezdu).
+   (`raceNavStart`). `?race=<id>` (F `--dart-define=RACE=<id>`) místo toho postaví auto rovnou
+   na místo roštu 0 (bez nájezdu).
 4. **Sběr** (`gather`): pilulka `raceToGrid` s odpočtem do `T0 − race.lights_s`.
 5. **Usazení na rošt:** auto ve vrstvě trati do `race.grid_zone_m` od kteréhokoli místa roštu a
    pomaleji než `race.grid_stop_mps` → akce `ready`; P0 přidělí místo `grid`. Auto se **postaví** na
@@ -134,7 +135,7 @@ Každý snímek světa (po kroku fyziky) s polohou auta `{x, y, heading, speed, 
 3. **Odměny** (jednou za závod, při zobrazení výsledků): `award {place, finished, pts}`
    (`pts` = součet `race.pts` všech uložení měst, `specs/save.md` v5) → `racePoints`, při `up` karta
    `raceLicenseUp`; hotovost `economy op race {place, finished, solo: true, takedowns, day}`
-   (den UTC, stav dne v `localStorage` `metropole:raceEco`) → `raceReward`.
+   (den UTC, stav dne ve W v `localStorage` `metropole:raceEco`, v F v `game_settings.json` klíč `raceEco`) → `raceReward`.
 4. **Uložení** (`save.race` města, hned): `pts`; `starts + 1`; dojel → `finishes + 1`; 1. místo
    `wins + 1`; 1.–3. `podiums + 1`; nejrychlejší kolo závodu je hráčovo → `fastest + 1`;
    `takedowns + td`; vítězství se srážkami a poškozením pod `race.derby.clean_max` → `clean + 1`;
@@ -203,7 +204,8 @@ Jen se srážkami (`collisions`):
 - **Mapa:** obrysy tratí (`color.race.lineFar`, další závod `color.race.line`) a body startů
   (`raceMapStart`); klepnutí do `race.map_tap_px` od startu = tichá navigace na start.
 - **Nastavení:** `raceSettingOffers` (výchozí zapnuto), W `localStorage` `metropole:raceOffers`
-  (≠ `0`); vypnuto = žádné karty ani pilulka cizích závodů (R4), vlastní tlačítko funguje.
+  (≠ `0`), F `game_settings.json` klíč `raceOffers`; vypnuto = žádné karty ani pilulka cizích
+  závodů (R4), vlastní tlačítko funguje.
 - **Ovladač:** tlačítka výsledků a aplikace jsou fokusovatelná (`specs/gamepad.md`); kontextové
   akce `race-announce` a `race-track` jsou v pořadí X / Y před `loop-play`.
 
