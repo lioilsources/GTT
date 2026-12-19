@@ -119,6 +119,9 @@ func Preview(e *Env) error {
 		}
 		slog.Info("preview", "png", rp)
 	}
+	if err := previewRaces(p, dir); err != nil {
+		return err
+	}
 	if err := previewCrop(p, dir); err != nil {
 		return err
 	}

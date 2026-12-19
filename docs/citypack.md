@@ -30,8 +30,54 @@ Cache nesleduje změny konfigurace: po úpravě `city.yaml`, `tuning.yaml` (ší
 | `models` | `models.yaml` + CityGML v `raw/models/` → `models.pb` | M7 (`specs/models.md`): budovy zdroje ve výběru památky, převod souřadnic polynomem proloženým PROJ, čištění, rozpočet trojúhelníků, části s patou na terénu, střešní plán, náhled `preview/models/<id>.png`. `pack` doplní `replaces` a atribuci, `validate` hlídá rozpočty a patu. Mosty (v3) z IPR „Mosty 3D“ (`raw/models/mosty_shp/`, `models.yaml` `bridges`); `pack` ořízne most o silnice pod ním. Tokio (v5) z PLATEAU, souřadnice JGD2011 zeměpisné bez PROJ, jen LOD2. New York (v6) z NYC OTI 3-D Building Model, EPSG:2263, výšky ze stop na metry, `drop`. Moskva (v7) ručně: `source: manual`, parametrické tvary z `models.yaml`, půdorysy `from` ze surových vrstev Overture, bez souborů v `raw/models/`. Bez `models.yaml` krok nic nedělá. |
 | `pack` | → `app/assets/cities/<city>/` | `manifest.pb`, `graph.pb`, `chunks/{x}_{y}.pb`, `landmarks.pb`, `spots.pb`; vše gzip protobuf, souřadnice v decimetrech. Střechy a země předtriangulované (earcut). Deterministický: kanonické prstence, úplné řazení, bez času buildu – stejný vstup dá stejné bajty. |
 | `validate` | hotový balíček | Souvislý graf, mosty a tunely napojené na obou koncích, trasa ze startu ke každému spotu (po ponechaných silnicích, s jednosměrkami), žádná budova na ose silnice, žádné sloupky přes osu silnice, limit velikosti chunku, každá hero památka má budovu. S terénem navíc: výšky uzlů a konců hran souhlasí, žádná hrana (mimo `stairs`) nad `terrain.max_grade` (tolerance clampu se počítá na každý úsek profilu), int16 bez saturace, mosty nad vodou a silnicí aspoň `terrain.pipeline.bridge_min_clear_m` (pod plnou světlostí `terrain.bridge.clear_*` jen varování; u nájezdu mostu, blíž než `clear_road_m / bridge.max_grade` od místa, kde most dosedá, jen varování), okraj silnice na terénu do `road_gap_max_m` u aspoň 1 − `road_gap_share` vzorků (vzorek, kde je do úhlopříčky mřížky jiná silnice v jiné výšce, se nepočítá: conform dá bod mřížky nejbližší silnici). S přírodou: stromy mimo vozovku, budovy a vodu, limit stromů na chunk, velká voda má jméno. |
+| `races` | `races.yaml` + hotový `graph.pb` → `races.pb`, `preview/race_<id>.png` | Tratě závodů (`specs/citypack.md` v8 „Tratě“), běží i samostatně nad staženým balíčkem. Viz „Tratě závodů“ níže. |
 | `lod` | `terrain.bin` + budovy + zeleň → `lod/{x}_{y}.pb` | Vzdálený prstenec: terén po `terrain.lod.grid_m`, budovy sloučené po blocích, les a park jako hmoty, voda jedním povrchem; dlaždice = `terrain.lod.chunks`² chunků. |
 | `preview` | → `preview/{city.png,index.html}`, s terénem `<city>_relief.png` a `steepest.json`, s přírodou `<city>_nature.png` | Přehledka a porovnání s OSM. Reliéf: stínování (pole `shade`) přes barvu výšky, ponechané silnice, 10 nejprudších pojmenovaných ulic (skutečný sklon = herní / `exaggeration`, na úseku aspoň 60 m). Příroda: třídy vody a zeleně, mělčina, stromy, popisky. |
+
+## Tratě závodů (M28 R1, Prompts/10 kap. 4)
+
+Tři tratě na město v `content/cities/<město>/races.yaml`: `short` (2–3,5 km), `eight` (3,5–6 km,
+právě jedno křížení), `grand` (7–12 km); pásma a ostatní čísla jsou `race` v `content/tuning.yaml`.
+Pravidla stavby a validace: `specs/citypack.md` v8 „Tratě“. Náměty tratí: Prompts/10 kap. 4.5.
+
+**Postup pro nové město** (balíček se nestaví celý, stačí stažený):
+1. `run/bin/citypack pull <město>` (balíček podle `packs.lock` do `build/packs/<město>`), postav
+   `run/bin/racemap` (`cd tools/citypack && go build -o ../../run/bin/racemap ./cmd/racemap`).
+2. Mapa ponechaných silnic: `run/bin/racemap <město> map:x0,y0,x1,y1 0.5 <soubor>.png` (metry
+   od počátku města; modrá obousměrná, oranžová jednosměrka se šipkou, fialová most či tunel,
+   zelené památky). Šedé uličky trať nesmí. `racemap <město> <památka> 200` vypíše ulice u památky,
+   `racemap <město> nodes:<ulice> 0` křižovatky ulice s jinými ponechanými ulicemi (jména přesně
+   jako v grafu, i s diakritikou).
+3. Zapiš trať: `start` = křižovatka na rovince (rošt potřebuje 45 m rovně před čárou, ideálně
+   uprostřed delší ulice, ne v zatáčce), `via` = body v pořadí jízdy. Křižovatky `{a, b}` jsou
+   spolehlivější než památky: památka se přichytí na nejbližší silnici, a ta může vést špatným
+   směrem (nábřeží v Praze). Na dvouproudé silnici s oddělenými pásy se průjezdní bod sám vybere
+   na pásu, kam vede nejlevnější cesta; start ber na obyčejné ulici.
+4. `CITYPACK_RACE_STREETS=1 run/bin/citypack races <město>` vypíše délku, kola, ulice trati
+   a porušená pravidla; náhledy jsou v `run/citypack/<město>/preview/race_<id>.png` (i u trati, která
+   pravidla porušuje). Typické opravy: smyčka kolem bloku nebo otočka = chybí průjezdní bod nebo
+   jednosměrka vede opačně (obrať směr celé trati); „crossings“ = trasa se vrací přes vlastní uzel,
+   přidej bod, který ji vede jinudy; „grid“ = posuň start na rovný úsek.
+5. Průjezd autopilotem: `(cd web && npx vitest run test/raceTracks.test.ts)` jede každé město
+   s `races.yaml` a balíčkem v `build/packs`; `RACES_REPORT=<soubor>` zapíše časy a místa vyproštění
+   (`rescueAtM` = metry kola).
+   Místo, kde autopilot uvízne, trať obejde.
+6. `run/bin/citypack validate <město>`, `run/bin/citypack publish <město>` (zapíše `packs.lock`),
+   placené město i `run/bin/metro bundles publish <město>` (`city_bundles.lock`), `run/bin/metro gen`
+   (seznam tratí serveru). Náhledy pošli Ol1novi ke schválení (K10).
+
+Do `note` napiš téma trati a proč chybí nebo se vyměnila památka z kap. 4.5.
+
+**New York a Praha (R1, 2026-12-19).** NYC: `nyc_midtown` 2,8 km × 2 (6th Avenue, 50th, Lexington,
+42nd; Times Square je o blok dál, 7th a 8th Avenue vedou opačně), `nyc_broadway_eight` 4,2 km × 2
+(křížení Herald Square), `nyc_manhattan_grand` 9,6 km (West Street, Houston, FDR Drive a South
+Street, City Hall; Hudson Yards, Carnegie Hall a OSN by trať prodloužily přes 12 km). Praha:
+centrum Starého Města nemá ponechané silnice (pěší zóny) a Malá Strana má jedinou cestu na sever,
+Letenskou, kde autopilot u Josefské uvízne (3 vyproštění). Proto `prague_new_town` 3,4 km × 2
+(Resslova, Ječná, Legerova, Žitná), `prague_vinohrady_eight` 3,9 km × 2 místo hradní osmičky
+(z hradu vede dolů jen Chotkova, Letenská a Nerudova jsou jednosměrné, Mánesův most končí;
+křížení Legerova × Žitná × Anglická) a `prague_grand` 8,8 km (nábřeží, Vyšehrad, Nusle,
+náměstí Míru, Vítkov, magistrála kolem Hlavního nádraží a Národního muzea; bez Petřína a Letné).
 
 ## Terén (M5, `specs/terrain.md`)
 

@@ -31,6 +31,7 @@ var Targets = []Target{
 	{"bench.schema.json", repo.Bench + "/*.json"},
 	{"npc.schema.json#/$defs/NpcCharacters", repo.NpcCharacters},
 	{"npc.schema.json#/$defs/NpcSkit", repo.NpcSkits + "/*.yaml"},
+	{"races.schema.json", repo.Cities + "/*/races.yaml"},
 }
 
 // Load reads JSON or YAML into the generic form jsonschema expects.
@@ -80,6 +81,7 @@ func Run(root string, only ...string) []error {
 	if len(only) == 0 {
 		errs = append(errs, npc.Check(root)...)
 		errs = append(errs, carmesh.Check(root)...)
+		errs = append(errs, Races(root)...)
 	}
 	if len(only) == 0 || contains(only, "car.schema.json") {
 		errs = append(errs, CarPaints(root)...)
@@ -119,6 +121,58 @@ func CarPaints(root string) []error {
 		}
 		if _, ok := tok.Color.CarPaint[car.Paint]; !ok || strings.HasPrefix(car.Paint, "$") {
 			errs = append(errs, fmt.Errorf("%s: paint %q is not a key of color.carPaint in %s", rel, car.Paint, repo.Tokens))
+		}
+	}
+	return errs
+}
+
+// Races checks races.yaml beyond the schema: race ids are unique in the game and every landmark
+// point names a landmark of the same city (specs/citypack.md v8 "Tratě").
+func Races(root string) []error {
+	files, _ := filepath.Glob(filepath.Join(root, repo.Cities, "*", "races.yaml"))
+	var errs []error
+	seen := map[string]string{}
+	for _, f := range files {
+		rel, _ := filepath.Rel(root, f)
+		var rf struct {
+			Races []struct {
+				ID  string `yaml:"id"`
+				Via []any  `yaml:"via"`
+			} `yaml:"races"`
+		}
+		var lf struct {
+			Landmarks []struct {
+				ID string `yaml:"id"`
+			} `yaml:"landmarks"`
+		}
+		b, err := os.ReadFile(f)
+		if err == nil {
+			err = yaml.Unmarshal(b, &rf)
+		}
+		if err == nil {
+			b, err = os.ReadFile(filepath.Join(filepath.Dir(f), "landmarks.yaml"))
+		}
+		if err == nil {
+			err = yaml.Unmarshal(b, &lf)
+		}
+		if err != nil {
+			errs = append(errs, fmt.Errorf("%s: %w", rel, err))
+			continue
+		}
+		lm := map[string]bool{}
+		for _, l := range lf.Landmarks {
+			lm[l.ID] = true
+		}
+		for _, r := range rf.Races {
+			if other, ok := seen[r.ID]; ok {
+				errs = append(errs, fmt.Errorf("%s: race %s is also in %s", rel, r.ID, other))
+			}
+			seen[r.ID] = rel
+			for _, v := range r.Via {
+				if id, ok := v.(string); ok && !lm[id] {
+					errs = append(errs, fmt.Errorf("%s: race %s: unknown landmark %s", rel, r.ID, id))
+				}
+			}
 		}
 	}
 	return errs

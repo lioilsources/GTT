@@ -2457,9 +2457,22 @@ gamepad:
     minigame: {a: pointer, b: pause, x: none, y: none, l1: none, r1: none, l2: none, r2: none,
                options: none, menu: pause, l3: none, r3: none, up: nav, down: nav, left: nav, right: nav}
 
-# Races (Prompts/10 M28, specs/race.md v1): the race itself; track building keys (len_m, via_search_m,
-# cp_*, grid_len_m/row/width/turn, turn_max_rad, laps_max, target_m, stage_m) come with citypack (R1).
+# Races (Prompts/10 M28): the race itself (specs/race.md v1) and track building in citypack
+# (specs/citypack.md v8 "Tratě": stage_m … turn_max_rad).
 race:
+  stage_m: 250.0               # staging point this far before the start line
+  target_m: 7000.0             # laps = clamp(round(target_m / length), 1, laps_max)
+  laps_max: 5
+  len_m: {short: [2000, 3500], eight: [3500, 6000], grand: [7000, 12000]}
+  via_search_m: 150.0          # a landmark point = the nearest kept edge within this
+  cp_every_m: 150.0            # most distance between checkpoints
+  cp_turn_rad: 0.5             # a node where the track turns more than this gets a checkpoint
+  cp_radius_m: 15.0
+  grid_len_m: 45.0             # straight before the start line
+  grid_row_m: 8.0
+  grid_width_m: 6.0
+  grid_turn_rad: 0.15
+  turn_max_rad: 2.4            # sharpest turn on a single node
   field: 8                     # cars on the grid, people + computer; also the most people in a race
   offer_s: 60                  # entries open T0 − 90 s … T0 − 30 s; skipped when alone or offline
   gather_s: 30                 # time to reach the grid once entries close

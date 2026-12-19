@@ -314,8 +314,8 @@ class Tuning {
   /// per mille in the P0 module; defaults to be tuned on the device (gate K1).
   final TuningGamepad gamepad;
 
-  /// Races (Prompts/10 M28, specs/race.md v1): the race itself; track building keys (len_m, via_search_m,
-  /// cp_*, grid_len_m/row/width/turn, turn_max_rad, laps_max, target_m, stage_m) come with citypack (R1).
+  /// Races (Prompts/10 M28): the race itself (specs/race.md v1) and track building in citypack
+  /// (specs/citypack.md v8 "Tratě": stage_m … turn_max_rad).
   final TuningRace race;
 
   /// Downloadable cities of the app (specs/cities.md v5), client F only.
@@ -16597,11 +16597,24 @@ class TuningGamepadMapMinigame {
       };
 }
 
-/// Races (Prompts/10 M28, specs/race.md v1): the race itself; track building keys (len_m, via_search_m,
-/// cp_*, grid_len_m/row/width/turn, turn_max_rad, laps_max, target_m, stage_m) come with citypack (R1).
+/// Races (Prompts/10 M28): the race itself (specs/race.md v1) and track building in citypack
+/// (specs/citypack.md v8 "Tratě": stage_m … turn_max_rad).
 class TuningRace {
   TuningRace._(_R r)
-      : field = r.i('field'),
+      : stageM = r.d('stage_m'),
+        targetM = r.d('target_m'),
+        lapsMax = r.i('laps_max'),
+        lenM = TuningRaceLenM._(r.sub('len_m')),
+        viaSearchM = r.d('via_search_m'),
+        cpEveryM = r.d('cp_every_m'),
+        cpTurnRad = r.d('cp_turn_rad'),
+        cpRadiusM = r.d('cp_radius_m'),
+        gridLenM = r.d('grid_len_m'),
+        gridRowM = r.d('grid_row_m'),
+        gridWidthM = r.d('grid_width_m'),
+        gridTurnRad = r.d('grid_turn_rad'),
+        turnMaxRad = r.d('turn_max_rad'),
+        field = r.i('field'),
         offerS = r.i('offer_s'),
         gatherS = r.i('gather_s'),
         lightsS = r.i('lights_s'),
@@ -16624,6 +16637,39 @@ class TuningRace {
         license = r.il('license'),
         derby = TuningRaceDerby._(r.sub('derby')),
         ai = TuningRaceAi._(r.sub('ai'));
+
+  /// staging point this far before the start line
+  double stageM;
+
+  /// laps = clamp(round(target_m / length), 1, laps_max)
+  double targetM;
+
+  int lapsMax;
+
+  final TuningRaceLenM lenM;
+
+  /// a landmark point = the nearest kept edge within this
+  double viaSearchM;
+
+  /// most distance between checkpoints
+  double cpEveryM;
+
+  /// a node where the track turns more than this gets a checkpoint
+  double cpTurnRad;
+
+  double cpRadiusM;
+
+  /// straight before the start line
+  double gridLenM;
+
+  double gridRowM;
+
+  double gridWidthM;
+
+  double gridTurnRad;
+
+  /// sharpest turn on a single node
+  double turnMaxRad;
 
   /// cars on the grid, people + computer; also the most people in a race
   int field;
@@ -16681,6 +16727,19 @@ class TuningRace {
   final TuningRaceAi ai;
 
   Map<String, Object> toJson() => {
+        'stage_m': stageM,
+        'target_m': targetM,
+        'laps_max': lapsMax,
+        'len_m': lenM.toJson(),
+        'via_search_m': viaSearchM,
+        'cp_every_m': cpEveryM,
+        'cp_turn_rad': cpTurnRad,
+        'cp_radius_m': cpRadiusM,
+        'grid_len_m': gridLenM,
+        'grid_row_m': gridRowM,
+        'grid_width_m': gridWidthM,
+        'grid_turn_rad': gridTurnRad,
+        'turn_max_rad': turnMaxRad,
         'field': field,
         'offer_s': offerS,
         'gather_s': gatherS,
@@ -16704,6 +16763,25 @@ class TuningRace {
         'license': license,
         'derby': derby.toJson(),
         'ai': ai.toJson(),
+      };
+}
+
+class TuningRaceLenM {
+  TuningRaceLenM._(_R r)
+      : short = r.il('short'),
+        eight = r.il('eight'),
+        grand = r.il('grand');
+
+  List<int> short;
+
+  List<int> eight;
+
+  List<int> grand;
+
+  Map<String, Object> toJson() => {
+        'short': short,
+        'eight': eight,
+        'grand': grand,
       };
 }
 

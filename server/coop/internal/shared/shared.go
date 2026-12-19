@@ -386,6 +386,7 @@ var Cities = []City{
 			{ID: "bar_third_ave", Kind: "bar", Minigame: -1, XDm: 13055, YDm: -2224},
 		},
 		Districts: []string{"Hudson Yards", "Hell's Kitchen", "Garment District", "Theater District", "Central Park South", "Midtown", "Murray Hill", "Kips Bay", "Tudor City", "Midtown East", "Turtle Bay", "Sutton Place", "Chelsea", "Flatiron", "Gramercy", "Stuyvesant Town", "Kips Bay", "Central Park", "Lincoln Square", "Upper West Side", "Upper East Side", "Carnegie Hill", "East Harlem", "Yorkville", "Battery Park City", "Financial District", "Civic Center", "Tribeca", "Chinatown", "Little Italy", "SoHo", "Lower East Side", "West Village", "Greenwich Village", "East Village", "Meatpacking District", "DUMBO", "Williamsburg", "Long Island City", "Roosevelt Island"},
+		Races:     []string{"nyc_midtown", "nyc_broadway_eight", "nyc_manhattan_grand"},
 	},
 	{
 		ID: "prague", OriginLat: 50.0875, OriginLon: 14.4213,
@@ -477,6 +478,7 @@ var Cities = []City{
 			{ID: "metro_vltavska", Kind: "subway", Minigame: -1, XDm: 12200, YDm: 13010},
 		},
 		Districts: []string{"Josefov", "Staré Město", "Hradčany", "Malá Strana", "Vyšehrad", "Nové Město", "Vinohrady", "Žižkov", "Karlín", "Letná", "Holešovice", "Smíchov"},
+		Races:     []string{"prague_new_town", "prague_vinohrady_eight", "prague_grand"},
 	},
 	{
 		ID: "tokyo", OriginLat: 35.6812, OriginLon: 139.7671,
@@ -2235,6 +2237,7 @@ type City struct {
 	Meet                           []int    // indices into Landmarks of the hero landmarks (meetup candidates)
 	Spots                          []Spot   // spots.yaml order (THING_SPOT)
 	Districts                      []string // districts.yaml order (THING_DISTRICT)
+	Races                          []string // races.yaml ids in file order (Prompts/10 4.3); nil without races
 }
 
 // Place is an id with a position.
