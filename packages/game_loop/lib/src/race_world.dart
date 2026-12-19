@@ -320,6 +320,7 @@ RaceConfig raceConfigOf(Tuning t, RaceTrack? track) {
     'gatherS': r.gatherS,
     'lightsS': r.lightsS,
     'finishWindowS': r.finishWindowS,
+    'finishWindowPm': r.finishWindowPm,
     'timeCapS': r.timeCapS,
     'clockTolMs': r.clockTolMs,
     'maxDms': (t.coop.maxSpeedMps * 10).round(),
@@ -844,7 +845,10 @@ class RaceSession {
   int windowLeft() {
     final st = race;
     if (st.phase != 'run' || st.first < 0) return -1;
-    return math.max(0, st.t0 + st.first + t.finishWindowS * 1000 - host.now());
+    // Alone against the computer there is no window (specs/race.md v2).
+    if (st.entries.where((x) => x.ai < 0).length < 2) return -1;
+    final w = math.max(t.finishWindowS * 1000, st.first * t.finishWindowPm ~/ 1000);
+    return math.max(0, st.t0 + st.first + w - host.now());
   }
 
   void _drive(double dtMs, RaceCar car) {
@@ -930,8 +934,8 @@ class RaceSession {
     }
     if (host.shared || e == null || st.phase != 'run') return;
     if (e.ms < 0 && e.out == '') return;
-    // Alone against the computer: the end is known now (the drivers are on rails).
-    var first = e.ms;
+    // Alone against the computer: the end is known now (the drivers are on rails). No window
+    // after the winner alone (specs/raceworld.md v4).
     var lastAi = 0;
     var all = true;
     for (final x in st.entries) {
@@ -940,14 +944,12 @@ class RaceSession {
       if (d == null) continue;
       final f = d.finish();
       if (f >= 0) {
-        if (first < 0 || f < first) first = f;
         lastAi = math.max(lastAi, f);
       } else if (!d.wrecked) {
         all = false;
       }
     }
     var end = t.timeCapS * 1000;
-    if (first >= 0) end = math.min(end, first + t.finishWindowS * 1000);
     if (all) end = math.min(end, math.max(math.max(lastAi, e.ms >= 0 ? e.ms : 0), ms));
     end = math.max(end, ms);
     _end(end);
