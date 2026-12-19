@@ -1,0 +1,43 @@
+# Race tracks of London (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: london_westminster
+    kind: short
+    note: "Westminster: The Mall past Buckingham Palace, Buckingham Gate and Victoria Street to Westminster Abbey and Parliament Square, up Whitehall to Trafalgar Square and back through Admiralty Arch."
+    start: {a: "The Mall", b: "Horse Guards Road"}
+    via:
+      - {a: "The Mall", b: "Stable Yard Road"}
+      - {a: "Spur Road", b: "Queens Gardens"}
+      - {a: "Birdcage Walk", b: "Spur Road"}
+      - {a: "Whitehall", b: "Parliament Street"}
+      - {a: "Whitehall", b: "Charing Cross"}
+  - id: london_bridges_eight
+    kind: eight
+    note: "The City and the bridges: north loop around Bank (Poultry, Cheapside, Gresham Street, Lothbury), south loop past the Tower over Tower Bridge, along Tooley Street and back over London Bridge; crossing at Bank. Borough Market stays about 200 m off the line."
+    start: {a: "King William Street", b: "Lombard Street"}
+    via:
+      - {a: "Mansion House Street", b: "Poultry"}
+      - {a: "Cheapside", b: "King Street"}
+      - {a: "King Street", b: "Gresham Street"}
+      - {a: "Princes Street", b: "Lothbury"}
+      - {a: "Gracechurch Street", b: "Eastcheap"}
+      - {a: "Byward Street", b: "Tower Hill"}
+      - {a: "Tower Bridge", b: "Tower Bridge Approach"}
+      - {a: "Tower Bridge Road", b: "Tooley Street"}
+      - {a: "Tooley Street", b: "Bermondsey Street"}
+      - {a: "London Bridge", b: "Duke Street Hill"}
+  - id: london_grand
+    kind: grand
+    note: "Big London loop: Piccadilly to Piccadilly Circus, Trafalgar Square, the Strand and Fleet Street to St Paul's, over Blackfriars Bridge, along the South Bank to Westminster Bridge, past Parliament and Birdcage Walk to Hyde Park Corner. Marble Arch is off (Park Lane would pass Hyde Park Corner twice); Tower Bridge and Tate Modern would make the loop longer than race.len_m.grand."
+    start: {a: "Piccadilly", b: "Bolton Street"}
+    via:
+      - {a: "Regent Street", b: "Piccadilly Circus"}
+      - {a: "Strand", b: "Trafalgar Square"}
+      - {a: "Fleet Street", b: "Chancery Lane"}
+      - {a: "Ludgate Hill", b: "St Paul's Churchyard"}
+      - {a: "Blackfriars Bridge", b: "Blackfriars Road"}
+      - {a: "Stamford Street", b: "Blackfriars Road"}
+      - {a: "Westminster Bridge", b: "Westminster Bridge Road"}
+      - {a: "Westminster Bridge", b: "Bridge Street"}
+      - {a: "Birdcage Walk", b: "Spur Road"}
+      - {a: "Constitution Hill", b: "Duke of Wellington Place"}

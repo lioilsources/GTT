@@ -1,0 +1,41 @@
+# Race tracks of Paris (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: paris_louvre_opera
+    kind: short
+    note: "Madeleine, Opéra, Place Vendôme and the Tuileries side of Rue de Rivoli to Concorde. The Louvre and Palais Royal are off: Avenue de l'Opéra runs one way north and Rivoli east of Castiglione is not a kept road."
+    start: {a: "Rue Royale", b: "Rue du Faubourg Saint-Honoré"}
+    via:
+      - {a: "Rue Royale", b: "Place de la Madeleine"}
+      - {a: "Rue de la Paix", b: "Place de l'Opéra"}
+      - {a: "Rue de la Paix", b: "Place Vendôme"}
+      - {a: "Rue de Castiglione", b: "Rue de Rivoli"}
+      - {a: "Rue de Rivoli", b: "Place de la Concorde"}
+  - id: paris_seine_eight
+    kind: eight
+    note: "Invalides and the Seine: south loop around the Invalides (Boulevard des Invalides, Tourville, Tour Maubourg), north loop over Pont des Invalides, along Cours la Reine and past the Grand Palais (Churchill, Champs-Élysées); crossing on Pont Alexandre III. The Eiffel Tower, Trocadéro and Orsay are off: Pont d'Iéna is not a kept road."
+    start: {a: "Avenue du Maréchal Gallieni", b: "Rond-Point du Bleuet de France"}
+    via:
+      - {a: "Rue de Grenelle", b: "Boulevard des Invalides"}
+      - {a: "Boulevard des Invalides", b: "Avenue de Tourville"}
+      - {a: "Boulevard de la Tour Maubourg", b: "Avenue de Tourville"}
+      - {a: "Pont des Invalides", b: "Cours la Reine"}
+      - {a: "Cours la Reine", b: "Pont Alexandre III"}
+      - {a: "Pont de la Concorde", b: "Cours la Reine"}
+      - {a: "Avenue Winston Churchill", b: "Avenue des Champs-Élysées"}
+      - {a: "Avenue du Maréchal Gallieni", b: "Pont Alexandre III"}
+  - id: paris_tour_grand
+    kind: grand
+    note: "Big Paris loop: down the Champs-Élysées to Concorde, along the Louvre quays to Pont Neuf, back over Pont Alexandre III to the Invalides, Motte-Picquet, Pont de l'Alma, Trocadéro and Avenue Kléber to the Arc de Triomphe. Hôtel de Ville, Bastille and the Panthéon are left out (longer than race.len_m.grand, no westbound right-bank road); the Eiffel Tower would make Alma a crossing and has no kept Iéna bridge."
+    start: {a: "Avenue des Champs-Élysées", b: "Rue La Boétie"}
+    via:
+      - {a: "Pont de la Concorde", b: "Quai des Tuileries"}
+      - {a: "Pont Neuf", b: "Quai du Louvre"}
+      - {a: "Pont Neuf", b: "Quai de Conti"}
+      - {a: "Avenue du Maréchal Gallieni", b: "Pont Alexandre III"}
+      - {a: "Rue de Grenelle", b: "Boulevard des Invalides"}
+      - {a: "Boulevard des Invalides", b: "Avenue de Tourville"}
+      - {a: "Avenue Bosquet", b: "Avenue de la Motte-Picquet"}
+      - {a: "Pont de l'Alma", b: "Place de l'Alma"}
+      - {a: "Avenue du Président Wilson", b: "Place du Trocadéro et du 11 Novembre 1918"}
+      - {a: "Avenue Kléber", b: "Place Charles de Gaulle"}
