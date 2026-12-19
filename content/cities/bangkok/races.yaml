@@ -1,0 +1,31 @@
+# Race tracks of Bangkok (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: bangkok_rattanakosin
+    kind: short
+    note: "Rattanakosin: east on Bamrung Mueang past the Giant Swing, north on Maha Chai past Loha Prasat, west on Ratchadamnoen Klang round the Democracy Monument, south on Tanao back to the Giant Swing; the Golden Mount is a block east of Maha Chai. Phra Sumen Fort is 1 km north at the river: a loop to it is longer than race.len_m.short. Not round the Grand Palace (M27)."
+    start: {a: "Bamrung Mueang Road", b: "Siriphong Road"}
+    via:
+      - {a: "Maha Chai Road", b: "Bamrung Mueang Road"}
+      - {a: "Maha Chai Road", b: "Ratchadamnoen Klang Avenue"}
+      - {a: "Ratchadamnoen Klang Avenue", b: "Tanao Road"}
+  - id: bangkok_yaowarat_eight
+    kind: eight
+    note: "Yaowarat: west along Yaowarat Road through Chinatown, Maha Chai, east on Charoen Krung past Wat Mangkon, south on Ratchawong across Yaowarat (the crossing), Song Wat along the river, north on Song Sawat back to Yaowarat. Khlong Ong Ang is 250 m west of Maha Chai. Wat Traimit and Hua Lamphong lie past the east end of Yaowarat, where the kept roads are one-way the wrong way (Charoen Krung south, Yaowarat west); they are on the grand loop."
+    start: {a: "Yaowarat Road", b: "Plaeng Nam Road"}
+    via:
+      - {a: "Yaowarat Road", b: "Chakkrawat Road"}
+      - {a: "Charoen Krung Road", b: "Chakkrawat Road"}
+      - {a: "Ratchawong Road", b: "Song Wat Road"}
+      - {a: "Song Wat Road", b: "Song Sawat Road"}
+  - id: bangkok_grand
+    kind: grand
+    note: "River and Lumphini: east on Rama IV from Hua Lamphong towards Lumphini Park, Henri Dunant, west on Surawong, north on Charoen Krung along the river, Song Wat, Song Sawat, west on Yaowarat, Chakkrawat to the Memorial Bridge, Pak Khlong Talat, Atsadang and Ban Mo, east on Charoen Krung past Wat Mangkon, Maitri Chit back to Hua Lamphong. The turn is 300 m short of the park corner and MahaNakhon is 550 m south of Surawong: going to either, or over the river to Wat Arun and Santa Cruz and Wat Pho, makes the loop longer than race.len_m.grand (with all of them 18 km)."
+    start: {a: "Rama IV Road", b: "Banthat Thong Road"}
+    via:
+      - {a: "Rama IV Road", b: "Henri Dunant Road"}
+      - {a: "Surawong Road", b: "Naradhiwas Rajanagarindra Road"}
+      - {a: "Charoen Krung Road", b: "Soi Charoen Krung 30"}
+      - {a: "Chakkrawat Road", b: "Saphan Phut Road"}
+      - pak_khlong_talat
+      - {a: "Charoen Krung Road", b: "Ban Mo Road"}

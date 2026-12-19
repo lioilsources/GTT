@@ -1,0 +1,28 @@
+# Race tracks of Tehran (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: tehran_laleh_park
+    kind: short
+    note: "Laleh Park: east on Keshavarz Boulevard, up Hejab Street, west on Fatemi past the Carpet Museum, down North Kargar past the Museum of Contemporary Art. The University of Tehran Gate is two blocks south on Enghelab: with it the loop is longer than race.len_m.short."
+    start: {a: "North Kargar Street", b: "Fatemi"}
+    via:
+      - {a: "North Kargar Street", b: "Keshavarz Boulevard"}
+      - {a: "Hejab Street", b: "Keshavarz Boulevard"}
+      - {a: "Hejab Street", b: "Fatemi"}
+  - id: tehran_valiasr_eight
+    kind: eight
+    note: "Valiasr: north loop up Valiasr Street from the City Theater and Daneshjoo Park, east on Takht-e Jamshid, down Hafez; south loop east on Jomhouri, up Ferdowsi Street to Ferdowsi Square, west on Enghelab; crossing at Hafez × Enghelab. Hasan Abad Square is a kilometre further south: with it the eight is longer than race.len_m.eight."
+    start: {a: "Ferdosi Street", b: "Manouchehri Street"}
+    via:
+      - {a: "Ferdosi Street", b: "Ferdowsi Square"}
+      - {a: "Valiasr Street", b: "Takht-e Jamshid Street"}
+      - {a: "Hafez Street", b: "Takht-e Jamshid Street"}
+  - id: tehran_grand
+    kind: grand
+    note: "From Enghelab to the bazaar quarter: up Ferdowsi Street from Toopkhaneh Square to Ferdowsi Square, west on Enghelab past the City Theater and the University of Tehran Gate, down Kargar, east on Abu Sa'id, up Khayyam past Golestan Palace. The Azadi Tower is 5 km further west (a loop with it is longer than race.len_m.grand); Golestan Palace and the Grand Bazaar sit in lanes without kept roads, Khayyam passes them a block away."
+    start: {a: "Khayyam Street", b: "Varzesh Street"}
+    via:
+      - {a: "Ferdosi Street", b: "Ferdowsi Square"}
+      - {a: "South Kargar", b: "Azadi Street"}
+      - {a: "South Karegar Street", b: "East Azarbaijan"}
+      - {a: "Abu Sa'id Boulevard", b: "Moniriyeh Square"}

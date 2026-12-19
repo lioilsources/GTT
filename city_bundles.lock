@@ -1,12 +1,12 @@
 # Written by `metro bundles publish`; `metro sync` gives it to the app. Do not edit by hand.
 cities:
     bangkok:
-        version: 7be9f3c97a74
-        content: 7be9f3c97a7455ba1f33efd300f7ec2969d69b022c8e895ec8a1c538898cc7f7
-        tag: city-bangkok-7be9f3c97a74
-        asset: city-bangkok-7be9f3c97a74.tar.gz
-        sha256: 22d50ee328a1dc51523b40906b14c7425835c0a13816ffe69e5cbc64f37b9069
-        bytes: 4566015
+        version: 31f90abe1540
+        content: 31f90abe154038f1530f1c3a64ae56e71ea4dc2a7fd72ef826ad86ef86830486
+        tag: city-bangkok-31f90abe1540
+        asset: city-bangkok-31f90abe1540.tar.gz
+        sha256: 3d32393ae73a9a499919c152a47d2d2bcbad1741cf80d9a914849d902eab61f3
+        bytes: 4572813
     berlin:
         version: f75c80ddd056
         content: f75c80ddd056750abd9fe7eb6edb530437544577abc60ba06aebe9cf953b1ace
@@ -15,12 +15,12 @@ cities:
         sha256: 389043251bd69ebb13087c70f210d1c0f6aed1889c7da77e9f3d76fa0ebb48b9
         bytes: 19104915
     buenosaires:
-        version: 75384cd394a0
-        content: 75384cd394a0c5f54a8984a16502edfb748ac1cb44e9482bf5614fa3b49b94bd
-        tag: city-buenosaires-75384cd394a0
-        asset: city-buenosaires-75384cd394a0.tar.gz
-        sha256: a4ea2da61cd86d4980a8288562dd771254b454ad75a5f276be6b4a3c2467cfa3
-        bytes: 17412999
+        version: 8107125e8e29
+        content: 8107125e8e290d48d468c2e94f13a9c07cf2db47dc6040901a0ceedbb20a815a
+        tag: city-buenosaires-8107125e8e29
+        asset: city-buenosaires-8107125e8e29.tar.gz
+        sha256: cc2545304a9e0e39c59c796b9ab7ca692a123c875b5039d52505c76a25eb3b31
+        bytes: 17420193
     cairo:
         version: 8cd79c7f1d77
         content: 8cd79c7f1d77cf4e13f0d006a1d6e680ef95eb9d2f92a819c3c2fcbd94e66fa4
@@ -50,12 +50,12 @@ cities:
         sha256: 045d6243036844e82bdcf3a453f01b8c31fb3b11018ab74abe17b1fc18fa9539
         bytes: 20217279
     jakarta:
-        version: 6b4bcc7db1e0
-        content: 6b4bcc7db1e0b629ac8578cc0c3607c742210dc4489720e3386bf0f6aaa98ae9
-        tag: city-jakarta-6b4bcc7db1e0
-        asset: city-jakarta-6b4bcc7db1e0.tar.gz
-        sha256: ebbb7dc8304f9848860585617fd009fa95c12fc3f1ddc722590560bd905fc0da
-        bytes: 23087473
+        version: 9c8cbbda1592
+        content: 9c8cbbda159227c76d4c4149ba3e120dbe04a6be042fa6b0ecf6b1508da462e6
+        tag: city-jakarta-9c8cbbda1592
+        asset: city-jakarta-9c8cbbda1592.tar.gz
+        sha256: c89a7ecf9b5a527b71532cb4df066a4dc19297f41a730f29f611ff6f4a02e7ff
+        bytes: 23094841
     london:
         version: 1fade97cafcc
         content: 1fade97cafcc353760f7634ca70ee41b175ec52d2e2a6d316306b38d4d3a1e8a
@@ -64,12 +64,12 @@ cities:
         sha256: e5f5a4df21bcffb0c34d7cba8e39ac7e096746b1ff63317fd3f4d2886a5743c2
         bytes: 17277686
     mexicocity:
-        version: f81a20fb3f0f
-        content: f81a20fb3f0fd02cb94da982d5c47c656cb8074f1dab9b1f1d54c4a5398cb8ce
-        tag: city-mexicocity-f81a20fb3f0f
-        asset: city-mexicocity-f81a20fb3f0f.tar.gz
-        sha256: 1c9ed237405d312c99435bbe6a95499763b30429c8d85dcee60c72b45e3d1668
-        bytes: 2471665
+        version: 7ffdca91617b
+        content: 7ffdca91617bfcd966ddd7a67f5aa844708b56c5134e8cddf3742defd427a2a9
+        tag: city-mexicocity-7ffdca91617b
+        asset: city-mexicocity-7ffdca91617b.tar.gz
+        sha256: f112fb2914132df04d3c297c42e3c807c0e307adaeb42261b28f5c0125b3c049
+        bytes: 2478465
     miami:
         version: fa7183466c2e
         content: fa7183466c2eef8a947424ce8519c7fb2ce0c3476c1bb3300270a055d9cb17a0
@@ -127,12 +127,12 @@ cities:
         sha256: 2eff60ae238344d57b29c0548e702a6d106e3f3f32a4b444276d605beeee4d8f
         bytes: 2667017
     tehran:
-        version: c77aa1218c40
-        content: c77aa1218c40d0ad484d7dc0e97ada4bd4fb127af5bf2c30f003bc1c2eb7e729
-        tag: city-tehran-c77aa1218c40
-        asset: city-tehran-c77aa1218c40.tar.gz
-        sha256: 4c9a7e122712173c7b564c33c3b4a151368ffbe78ff16d834e73365b57ab5451
-        bytes: 18366158
+        version: 8cad817106b5
+        content: 8cad817106b5e83565815e8a9dcea3ca012283d73f1f102551e7e8ce8263e5e5
+        tag: city-tehran-8cad817106b5
+        asset: city-tehran-8cad817106b5.tar.gz
+        sha256: 26a2a79a016e4bd43ab0e79be1057969ef1d2a1c63b5e784c2cd4357b68e30c2
+        bytes: 18372288
     tokyo:
         version: 5ee44fa3eeb3
         content: 5ee44fa3eeb311326f8670f2685d25baa4d8dbcaabdd198a4bfe356083a4817f

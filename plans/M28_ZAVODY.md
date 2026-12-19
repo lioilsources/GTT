@@ -45,7 +45,7 @@ počítači smí hned po R2); R6 nakonec.
 | R0 | #793, #794, #795 | hotovo |
 | R1 | shared/races-tracks, web/races-tracks-test | čeká na Ol1na (náhledy, K10) |
 | R2 | shared/race-p0, shared/race-world-spec (#803), web/race-solo (#804) | P0 hotov; W hotov: `specs/raceworld.md` v1, scénáře `scenarios/race/`, parita F-226–F-229 (web done). F zbývá, viz poznámka níže |
-| R3 | shared/races-tracks-europe, shared/races-tracks-r3-asia | wip: Havana, Paříž, Londýn, Berlín, Řím a Tokio, Moskva, Istanbul, Rio, Hongkong hotové (30 tratí, autopilot 0 respawnů a 0 vyproštění, nové balíčky a city bundly); čeká na Ol1na (náhledy, K10) |
+| R3 | shared/races-tracks-europe, shared/races-tracks-r3-asia, shared/races-r3-tehran-bangkok | hotovo, čeká na Ol1na (náhledy, K10): všech 20 měst, 60 tratí (Havana, Paříž, Londýn, Berlín, Řím; Tokio, Moskva, Istanbul, Rio, Hongkong; Teherán, Jakarta, Buenos Aires, Mexiko, Bangkok), autopilot 0 respawnů a 0 vyproštění, nové balíčky a city bundly |
 | R4 | shared/races-coop | server a protokol 6 hotové (`specs/coop.md` v8, `specs/raceworld.md` v2 „Závod Spolu“, parita F-230); W klient po něm, F zbývá. Měření níž |
 | R5 | – | todo |
 | R6 | – | todo |
@@ -117,8 +117,10 @@ pravidla jsou v `specs/raceworld.md` v2 „Závod Spolu“ (parita F-230), zprá
    `done` jen z `RaceEnd` a výsledky v čase `end_ms` (jinak se pořadí jezdců počítače rozejde).
    `RaceHost.endAt` (volitelné) čte session při konci.
 3. Id hráče v závodě = `id` zařízení v hex (32 malých znaků), stejně jako `RaceRacer.id`.
-4. `damage` posílat jako `RaceDmg{hp}` nejvýš jednou za `race.derby.dmg_rate_s`; vlastní náraz
-   z `RaceHit` nezdvojit (shoda `k, ms, dv, by`).
+4. `damage` posílat jako `RaceDmg{hp}` nejvýš jednou za `race.derby.dmg_rate_s`. `hits` zrcadla =
+   seznam serveru v pořadí příchodu + vlastní nárazy bez ozvěny (`RaceHit{by: 1}` jako útočník);
+   bez ozvěny do `race.derby.hit_echo_ms` vlastní náraz zahodit. `RaceRow.w_cps/w_ms` přepsat i
+   u vlastního řádku (pořadí vraků). Bez toho se pořadí jezdců počítače v derby rozejde.
 5. Derby lidí: těleso soupeře z poslední přijaté polohy (`PeerTrack.latest`, čas příchodu) posunuté
    nejvýš o `extrap_ms`; starší než `stale_ms` = duch bez masky.
 6. Kontrola: dvě instance proti místnímu serveru (`go run ./cmd/coop`), stejné pořadí ve výsledcích;

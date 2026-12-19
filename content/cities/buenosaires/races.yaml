@@ -1,0 +1,30 @@
+# Race tracks of Buenos Aires (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order
+# is part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: buenosaires_9_de_julio
+    kind: short
+    note: "9 de Julio: west on Avenida de Mayo past the Palacio Barolo to the Plaza del Congreso, up Callao, east on Corrientes to the Obelisco, down 9 de Julio (Cerrito). The Teatro Colón is two blocks north of Corrientes: Córdoba runs west and a loop with it crosses itself."
+    start: {a: "Avenida de Mayo", b: "Presidente Luis Sáenz Peña"}
+    via:
+      - {a: "Avenida Callao", b: "Avenida Rivadavia"}
+      - {a: "Avenida Callao", b: "Avenida Corrientes"}
+      - {a: "Cerrito", b: "Lima"}
+  - id: buenosaires_puerto_madero_eight
+    kind: eight
+    note: "Puerto Madero: west loop up Alicia Moreau de Justo along the docks, west to the Plaza de Mayo, down Paseo Colón; east loop over the Belgrano dock bridge, down Juana Manso, back over the Rosario Vera Peñaloza bridge; crossing at Alicia Moreau de Justo × Belgrano by the dock bridge. The Puente de la Mujer is a footbridge."
+    start: {a: "Avenida Alicia Moreau de Justo", b: "Encarnación Ezcurra"}
+    via:
+      - {a: "Avenida Alicia Moreau de Justo", b: "Gabriela González Gass"}
+      - plaza_de_mayo
+      - {a: "Avenida Belgrano", b: "Avenida Paseo Colón"}
+      - {a: "Azucena Villaflor", b: "Juana Manso"}
+      - {a: "Juana Manso", b: "Boulevard Rosario Vera Peñaloza"}
+      - {a: "Rosario Vera Peñaloza", b: "Avenida Alicia Moreau de Justo"}
+  - id: buenosaires_grand
+    kind: grand
+    note: "Recoleta to San Telmo: up Paseo Colón and Alem past the Plaza de Mayo, Retiro past the Torre Monumental and Plaza San Martín, Libertador to the Museo Nacional de Bellas Artes, down Alvear past the Recoleta Cemetery and the Basílica del Pilar, down 9 de Julio past the Teatro Colón and the Obelisco, east on San Juan by San Telmo (Plaza Dorrego a block south). La Boca (Caminito, La Bombonera) is 2 km further south with few kept roads, and the Floralis Genérica a block past Figueroa Alcorta: with them the loop is longer than race.len_m.grand."
+    start: {a: "Avenida Paseo Colón", b: "Avenida Independencia"}
+    via:
+      - {a: "Avenida Del Libertador", b: "Avenida Pueyrredón"}
+      - {a: "Avenida Alvear", b: "Avenida Callao"}
+      - {a: "Avenida 9 de Julio", b: "Avenida Independencia"}

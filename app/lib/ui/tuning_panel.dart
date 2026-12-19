@@ -28,6 +28,7 @@ void showTuningPanel(
   Future<void> Function()? onResetSave,
   void Function()? onDebugCash,
   WeatherController? weather,
+  List<({String label, VoidCallback onTap})> extra = const [],
 }) {
   // What held the pause before the panel itself (specs/diag.md "Ladicí panel").
   final pausedBy = [for (final o in game.pauseOverlays.open) o.name];
@@ -47,6 +48,7 @@ void showTuningPanel(
         onResetSave: onResetSave,
         onDebugCash: onDebugCash,
         weather: weather,
+        extra: extra,
         pausedBy: pausedBy,
       ),
     ),
@@ -62,6 +64,7 @@ class _TuningPanel extends StatefulWidget {
     this.onResetSave,
     this.onDebugCash,
     this.weather,
+    this.extra = const [],
     this.pausedBy = const [],
   });
   final MetropoleGame game;
@@ -84,6 +87,10 @@ class _TuningPanel extends StatefulWidget {
 
   /// Weather of the city (specs/weather.md "Ladění"): the button cycles the kinds (`set`).
   final WeatherController? weather;
+
+  /// More debug buttons of modules (a race on its grid, specs/raceworld.md "Průběh"); each closes
+  /// the panel first.
+  final List<({String label, VoidCallback onTap})> extra;
 
   @override
   State<_TuningPanel> createState() => _TuningPanelState();
@@ -322,6 +329,14 @@ class _TuningPanelState extends State<_TuningPanel> {
                   icon: const Icon(Icons.payments, size: 16),
                   label: Text(l.debugCash(widget.game.tuning.economy.debugGrant)),
                   onPressed: () => setState(grant),
+                ),
+              for (final e in widget.extra)
+                OutlinedButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    e.onTap();
+                  },
+                  child: Text(e.label),
                 ),
             ],
           ),
