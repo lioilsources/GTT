@@ -9,7 +9,7 @@ pokyn Ol1na.
 
 | Fáze | Obsah | Stav |
 |---|---|---|
-| R0 | vypínač provozu (auta, tramvaje, policie), Nastavení, oba klienti (kap. 11) | todo |
+| R0 | vypínač provozu (auta, tramvaje, policie), Nastavení, oba klienti (kap. 11) | hotovo |
 | R1 | tratě NYC a Prahy: `races.yaml`, schéma, stavba a validace v `citypack`, `races.pb`, náhledy (kap. 4) | todo |
 | R2 | závod sám proti počítači (W, pak F): P0 `race` a vektory, rošt, semafor, čára, věž pořadí, výsledky, licence, odměna, uložení, aplikace Závody, mapa (kap. 3, 5–9) | wip: P0 hotov; W hotov (`specs/raceworld.md`); F zbývá |
 | R3 | tratě zbylých 20 měst, nové balíčky (kap. 4.5) | todo |
@@ -42,7 +42,7 @@ počítači smí hned po R2); R6 nakonec.
 
 | Fáze | PR | Stav |
 |---|---|---|
-| R0 | – | todo |
+| R0 | #793, #794, #795 | hotovo |
 | R1 | shared/races-tracks, web/races-tracks-test | čeká na Ol1na (náhledy, K10) |
 | R2 | shared/race-p0, shared/race-world-spec (#803), web/race-solo (#804) | P0 hotov; W hotov: `specs/raceworld.md` v1, scénáře `scenarios/race/`, parita F-226–F-229 (web done). F zbývá, viz poznámka níže |
 | R3 | – | todo |
