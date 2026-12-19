@@ -33,6 +33,7 @@ export 'src/ram.dart';
 export 'src/slope.dart';
 export 'src/traffic/road_rules.dart';
 export 'src/traffic/traffic.dart';
+export 'src/traffic/traffic_switch.dart';
 export 'src/trams/tram_rules.dart';
 export 'src/trams/trams.dart';
 export 'src/uturn.dart';
