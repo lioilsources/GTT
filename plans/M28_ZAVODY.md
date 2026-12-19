@@ -11,7 +11,7 @@ pokyn Ol1na.
 |---|---|---|
 | R0 | vypínač provozu (auta, tramvaje, policie), Nastavení, oba klienti (kap. 11) | hotovo |
 | R1 | tratě NYC a Prahy: `races.yaml`, schéma, stavba a validace v `citypack`, `races.pb`, náhledy (kap. 4) | todo |
-| R2 | závod sám proti počítači (W, pak F): P0 `race` a vektory, rošt, semafor, čára, věž pořadí, výsledky, licence, odměna, uložení, aplikace Závody, mapa (kap. 3, 5–9) | wip: P0 základ (spec, vektory, W, F, Go); UI klientů zbývá |
+| R2 | závod sám proti počítači (W, pak F): P0 `race` a vektory, rošt, semafor, čára, věž pořadí, výsledky, licence, odměna, uložení, aplikace Závody, mapa (kap. 3, 5–9) | wip: P0 hotov; W hotov (`specs/raceworld.md`); F zbývá |
 | R3 | tratě zbylých 20 měst, nové balíčky (kap. 4.5) | todo |
 | R4 | závody Spolu: protokol 6, server (jeden závod na město, plno, meze, rekordy tratí) (kap. 10) | todo |
 | R5 | výzvy a trofeje: `INVITE_RACE` s tratí, odveta, poháry, Pas, Polička, vypínač nabídek, pódium (kap. 8) | todo |
@@ -44,9 +44,36 @@ počítači smí hned po R2); R6 nakonec.
 |---|---|---|
 | R0 | #793, #794, #795 | hotovo |
 | R1 | shared/races-tracks, web/races-tracks-test | čeká na Ol1na (náhledy, K10) |
-| R2 | shared/race-p0 | P0 základ: `specs/race.md` v1, `vectors/race.json` (Go reference `server/coop/internal/race`), economy v6 (`op: race`), save v5 (uložení 6, `race`), tuning `race`, texty `race*`, barvy `color.race`; P0 ve W (`web/src/race/rules.ts`) a F (`packages/game_loop` `race.dart`) v párových PR. Klientské UI zbývá |
+| R2 | shared/race-p0, shared/race-world-spec (#803), web/race-solo (#804) | P0 hotov; W hotov: `specs/raceworld.md` v1, scénáře `scenarios/race/`, parita F-226–F-229 (web done). F zbývá, viz poznámka níže |
 | R3 | shared/races-tracks-europe | wip: Havana, Paříž, Londýn, Berlín, Řím hotovo (15 tratí, autopilot 0 respawnů, balíčky a city bundly vydané); náhledy čekají na Ol1na (K10) |
 | R4 | – | todo |
 | R5 | – | todo |
 | R6 | – | todo |
 | R7 | – | todo |
+
+## R2 ve W – poznámka pro port do F
+
+W hotov (`web/src/race/`, spec `specs/raceworld.md` v1, parita F-226–F-229). Rozdělení, které se
+vyplatí převzít:
+
+- `track.ts` – trať z `races.pb` (zahodit opakované body), `TrackGeom.project` v okně
+  `race.project_window_m`, poloviční šířka kontroly z nejbližší hrany grafu. Čisté, do
+  `packages/game_loop` vedle `race.dart`.
+- `host.ts` – `RaceHost` (announce, ready, cp, leave, damage, hit, advance, now). Sám = herní
+  hodiny (pauza stojí); Spolu (R4) dodá druhou implementaci se serverovými časy.
+- `session.ts` – celý průběh hráče (rošt, světla, kontroly, mimo trať / špatný směr / minutá
+  kontrola, návrat, konec sám = min(strop, první + okno, poslední počítač), derby nárazy, sestřely,
+  zpomalení). Čisté, události přes `drain()`. Scénáře `scenarios/race/*` jsou zapsané hodnotami W;
+  F je musí přehrát stejně (běžec ve `web/test/raceWorld.test.ts`).
+- `results.ts` – výsledek, licence přes všechna města, rekordy, poháry, `raceTime`/`gapText`.
+- `index.ts` (shell) – vypsání (aplikace, kontextové tlačítko u startu, ladění, `?race=`), střih na
+  nájezd, potlačení provozu, jezdci jako duchové Spolu (auto `(3k+1) mod N`, lak `k mod 6 + 1`),
+  derby jako kinematická tělesa (kategorie tramvaje, maska až po `derby.grace_s`), Mapa, Nastavení.
+- `hud.ts`, `draw.ts`, `race.css` – pilulka, věž (na výšku `tower_rows_portrait`), výsledky s
+  pódiem kresleným kódem, čára s šipkami, pruh kontroly, startovní pruh se světly.
+- Pasti z W: mimo trať se porovnává **skupina** vrstvy (nájezd na most); jména jezdců bez opakování
+  přídavného jména (spec „Jméno jezdce“); záporný odstup ve věži se neukazuje; během závodu Pas
+  ukazuje razítko jen toastem (pohlednice by zakryla trať); záchrana a pád do vody v závodě =
+  poslední kontrola bez odtahu.
+- Ladění: `?debug&race=<id>[&derby]&racepilot&racex=N` – závod rovnou na roštu, autopilot
+  a N× rychlejší čas; tak se ve W projely všechny tratě NYC a Prahy.
