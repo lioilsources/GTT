@@ -83,6 +83,7 @@ import { AudioRules } from '../audio/rules';
 import { GamepadRules } from '../gamepad/rules';
 import { Prng } from './prng';
 import { coopReplayer } from '../coop/rules';
+import { raceReplay } from '../race/rules';
 
 /** One step of a P0 vector: an action and the state after it (DUALSTACK 5.4). */
 export interface VectorStep {
@@ -207,6 +208,8 @@ export const replayers: Record<string, Replayer> = {
   ...Object.fromEntries(Object.entries(rulesModules).map(([k, make]) => [k, rulesReplayer(make)])),
   // Spolu (specs/coop.md): queries, not a rules module.
   coop: (c) => coopReplayer(c),
+  // Races (specs/race.md): actions answer with the state, queries with their answer.
+  race: (c) => raceReplay(c),
   // Tank style draw (specs/ram.md): one draw per action {id, tick}.
   ram: (c) => {
     const w = (c.config as { weights: [number, number, number] }).weights;
