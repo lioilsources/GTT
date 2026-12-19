@@ -19,10 +19,10 @@ packs:
         sha256: 3aa6c0e885b924fdbca19f34e96b6c4fb05daff1902dcf3cc6bf98f7978c0e31
         overture_release: 2026-11-18.0
     cairo:
-        version: 979b50ead102
-        tag: pack-cairo-979b50ead102
-        asset: cairo-979b50ead102.tar.gz
-        sha256: 979b50ead102eac636e6128a515dd9f2679ef9b5c37b3ada5638718ff0b24b95
+        version: 2d522089e9aa
+        tag: pack-cairo-2d522089e9aa
+        asset: cairo-2d522089e9aa.tar.gz
+        sha256: 2d522089e9aae5272f36794d44888813999cc7b19ea8413cb22865e6b3251b2f
         overture_release: 2026-11-18.0
     havana:
         version: 52eed426ddfb
@@ -61,10 +61,10 @@ packs:
         sha256: 94948ba4ff117955da0bbcce05a6977d473dadff7d8e570ae00992b9149ebffb
         overture_release: 2026-11-18.0
     miami:
-        version: 440fc59f3de4
-        tag: pack-miami-440fc59f3de4
-        asset: miami-440fc59f3de4.tar.gz
-        sha256: 440fc59f3de4ef8ee91f84a39f044998cc1007a8546ee182d6d46213323f6442
+        version: e0ed9eace15e
+        tag: pack-miami-e0ed9eace15e
+        asset: miami-e0ed9eace15e.tar.gz
+        sha256: e0ed9eace15e24e4ccb81d58511d63837b440cde7d4f88ba0e47c774a67b63e0
         overture_release: 2026-11-18.0
     moscow:
         version: d6ea2154ef31
@@ -73,10 +73,10 @@ packs:
         sha256: d6ea2154ef312840ca611177319fde280b3a4adbacebffa1809856f1e9a26636
         overture_release: 2026-11-18.0
     mumbai:
-        version: 2672c71f6f64
-        tag: pack-mumbai-2672c71f6f64
-        asset: mumbai-2672c71f6f64.tar.gz
-        sha256: 2672c71f6f64d53c5a2d42a2b2ea49fc64ce584156eddcfe87cbd9fc2b6f7e82
+        version: 4b0d2f4c3681
+        tag: pack-mumbai-4b0d2f4c3681
+        asset: mumbai-4b0d2f4c3681.tar.gz
+        sha256: 4b0d2f4c3681ded473e032b8c782570cb389dbbd4e372ef0232c3f2f5c9ccef3
         overture_release: 2026-11-18.0
     nyc:
         version: 5f0aa95599eb
@@ -109,16 +109,16 @@ packs:
         sha256: e9a561061c6d9440e67214f097eb6b368ad5c42d348618e902811c48fed40689
         overture_release: 2026-11-18.0
     seoul:
-        version: 864477fb20bc
-        tag: pack-seoul-864477fb20bc
-        asset: seoul-864477fb20bc.tar.gz
-        sha256: 864477fb20bc0680647aef3d1d1e22a8ef52cd34e27b712fe5df5ca9816741dd
+        version: 7a6897ab3f93
+        tag: pack-seoul-7a6897ab3f93
+        asset: seoul-7a6897ab3f93.tar.gz
+        sha256: 7a6897ab3f93d083eac04292f41283eb9360a8312d079f2b9dab02d2804b3bba
         overture_release: 2026-11-18.0
     sydney:
-        version: c1b0845af602
-        tag: pack-sydney-c1b0845af602
-        asset: sydney-c1b0845af602.tar.gz
-        sha256: c1b0845af60202f903de67edc6e9a9239188927c00cfc2b1275c760abab80971
+        version: cf55926bbc6f
+        tag: pack-sydney-cf55926bbc6f
+        asset: sydney-cf55926bbc6f.tar.gz
+        sha256: cf55926bbc6fba748dc1837b81fac02626e6640afe5d65b8d3b9be57a6671026
         overture_release: 2026-11-18.0
     tehran:
         version: 94b82f0dd685
