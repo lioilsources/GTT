@@ -30,9 +30,10 @@ class RaceHud extends StatelessWidget {
     final loc = race.locale = worldLocale(context);
     String t(MessageKey k, [Map<String, Object> a = const {}]) => tr(loc, k, a);
     return ListenableBuilder(
-      listenable: Listenable.merge([race, race.flash, race.cut, race.results]),
+      listenable: Listenable.merge([race, race.flash, race.cut, race.results, race.offer]),
       builder: (context, _) {
         final s = race.session;
+        final offer = race.offer.value;
         final size = MediaQuery.sizeOf(context);
         final portrait = size.height >= size.width;
         final res = race.results.value;
@@ -56,6 +57,30 @@ class RaceHud extends StatelessWidget {
                       alignment: const Alignment(0, 0.25),
                       child: IgnorePointer(
                         child: _Pill(key: const Key('race-status'), text: st, color: Tokens.colorRaceLightOn),
+                      ),
+                    ),
+                  // Spolu (R4): the pill of the room's open race; a tap enters it.
+                  if (race.pill case final p? when s == null && res == null)
+                    Align(
+                      alignment: Alignment.topCenter,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 160),
+                        child: GestureDetector(
+                          key: const Key('race-room-pill'),
+                          onTap: race.joinRoom,
+                          child: _Pill(text: p),
+                        ),
+                      ),
+                    ),
+                  if (offer != null && s == null && res == null)
+                    Align(
+                      alignment: const Alignment(0, -0.45),
+                      child: _OfferCard(
+                        offer: offer,
+                        go: t(MessageKey.raceGo),
+                        notNow: t(MessageKey.raceNotNow),
+                        onGo: race.offerGo,
+                        onNotNow: race.offerNotNow,
                       ),
                     ),
                   if (race.markerTrack >= 0 && s == null && res == null)
@@ -240,6 +265,74 @@ class RaceHud extends StatelessWidget {
 }
 
 /// The staging cut card and the results, above the other HUD layers of the game screen.
+/// The offer card of another person's race (spec v2 "Cizí závod"): title, body, Jedu and Teď ne.
+class _OfferCard extends StatelessWidget {
+  const _OfferCard({
+    required this.offer,
+    required this.go,
+    required this.notNow,
+    required this.onGo,
+    required this.onNotNow,
+  });
+  final RaceOfferCard offer;
+  final String go, notNow;
+  final VoidCallback onGo, onNotNow;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    key: const Key('race-offer'),
+    constraints: const BoxConstraints(maxWidth: 420),
+    margin: const EdgeInsets.all(Tokens.spaceMd),
+    padding: const EdgeInsets.all(Tokens.spaceSm),
+    decoration: BoxDecoration(
+      color: const Color(Tokens.colorCoopWheel),
+      borderRadius: BorderRadius.circular(Tokens.radiusButton),
+      border: Border.all(color: const Color(Tokens.colorRacePill)),
+    ),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          offer.title,
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: Color(Tokens.colorUiText), fontWeight: FontWeight.w700),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(
+            offer.body,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Color(Tokens.colorUiTextMuted)),
+          ),
+        ),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: Tokens.spaceSm,
+          children: [
+            PadCtxBadge(
+              kind: CtxKind.raceAnnounce,
+              child: FilledButton(
+                key: const Key('race-go'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(Tokens.colorRacePill),
+                  foregroundColor: const Color(Tokens.colorRaceTowerInk),
+                ),
+                onPressed: onGo,
+                child: Text(go),
+              ),
+            ),
+            TextButton(
+              key: const Key('race-notnow'),
+              onPressed: onNotNow,
+              child: Text(notNow, style: const TextStyle(color: Color(Tokens.colorUiText))),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+}
+
 class RaceOverlayLayer extends StatelessWidget {
   const RaceOverlayLayer({super.key, required this.race});
   final RaceController race;
@@ -705,6 +798,8 @@ class RacesAppScreen extends StatelessWidget {
         final records = (race.racePart['records'] as Map?) ?? const {};
         final cups = (race.racePart['cups'] as Map?) ?? const {};
         final d = race.def;
+        final room = race.active ? null : race.roomRace();
+        final roomDef = room != null && room.track < race.tracks.length ? race.tracks[room.track] : null;
         return ListView(
           padding: const EdgeInsets.all(Tokens.spaceMd),
           children: [
@@ -728,6 +823,26 @@ class RacesAppScreen extends StatelessWidget {
                   },
                   child: Text(t(MessageKey.raceGiveUp)),
                 ),
+              ])
+            else if (room != null)
+              // One race per room: join the open one, or see it running (no announce).
+              card(key: const Key('race-room'), [
+                Text(
+                  t(MessageKey.raceLive, {'track': roomDef != null ? race.title(roomDef) : '${room.track}'}),
+                  style: title,
+                ),
+                if (room.phase == 'open') ...[
+                  const SizedBox(height: Tokens.spaceSm),
+                  FilledButton(
+                    key: const Key('race-room-go'),
+                    onPressed: () {
+                      race.phone.close();
+                      race.join(room);
+                    },
+                    child: Text(t(MessageKey.raceGo)),
+                  ),
+                ] else
+                  Text(t(MessageKey.raceBusy), style: muted),
               ])
             else if (race.tracks.isNotEmpty) ...[
               card([
@@ -777,6 +892,7 @@ class RacesAppScreen extends StatelessWidget {
                       }),
                       style: muted,
                     ),
+                  if (race.trackRecord(tr0.index) case final line?) Text(line, style: muted),
                   const SizedBox(height: Tokens.spaceSm),
                   FilledButton(
                     key: Key('race-announce-${tr0.id}'),

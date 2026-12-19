@@ -2,16 +2,20 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:coop_core/coop_core.dart' show CoopClient, Name;
 import 'package:drive_core/drive_core.dart';
 import 'package:feed_hub/feed_hub.dart' show NavTarget;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show BuildContext, Widget;
 import 'package:game_loop/game_loop.dart';
 import 'package:shared_gen/citypack_pb.dart' as pb;
+import 'package:shared_gen/coop_pb.dart' as cpb;
 import 'package:shared_gen/shared_gen.dart';
 import 'package:world_engine/world_engine.dart' show gunzip;
 
 import '../cities/city_library.dart' show cityLibrary;
+import '../coop/coop_controller.dart' show coopNameText;
+import '../coop/coop_social.dart' show RaceInvite;
 import '../game/game_settings.dart';
 import '../game/metropole_game.dart';
 import '../game/pause.dart';
@@ -29,6 +33,13 @@ import 'race_sound.dart';
 const raceDefine = String.fromEnvironment('RACE');
 const raceDerbyDefine = bool.fromEnvironment('RACE_DERBY');
 const racePilotDefine = bool.fromEnvironment('RACE_PILOT');
+
+/// Debug (two-client checks against a local server): join the room's open race at once, stand on
+/// grid slot 1 and print the result order (`RACE_RESULT [...]`).
+const raceJoinDefine = bool.fromEnvironment('RACE_JOIN');
+
+/// The offer card of another person's race (specs/raceworld.md v2 "Cizí závod").
+typedef RaceOfferCard = ({int race, String title, String body});
 
 /// One row of the results screen.
 typedef RaceResultLine = ({String text, bool up});
@@ -63,11 +74,18 @@ class RaceResults {
 /// Races in client F (specs/raceworld.md v1, M28-R2): tracks from races.pb, announce (Races app,
 /// start marker, debug panel, `--dart-define=RACE=<id>`), staging cut, grid, lights, the run with
 /// [RaceSession], the computer drivers as ghosts (or derby bodies), HUD state, results, rewards and
-/// the save. Alone against the computer through [LocalRaceHost]. Port of web/src/race/index.ts;
-/// [RaceHud] draws its state.
+/// the save. Alone against the computer through [LocalRaceHost]; with Spolu on protocol 6 through
+/// [SpoluRaceHost] (specs/raceworld.md v2 "Závod Spolu"): offers, the pill, joining, derby between
+/// people and the end from RaceEnd. Port of web/src/race/index.ts; [RaceHud] draws its state.
 class RaceController extends ChangeNotifier {
-  RaceController(this.game, this.phone, this.loop, {GameSettings? settings, List<RaceTrackDef>? tracks})
-    : settings = settings ?? gameSettings {
+  RaceController(
+    this.game,
+    this.phone,
+    this.loop, {
+    GameSettings? settings,
+    List<RaceTrackDef>? tracks,
+    this.coop,
+  }) : settings = settings ?? gameSettings {
     if (tracks != null) this.tracks = tracks;
     _racePart = loop.savedRace;
     loop.race = () => _racePart;
@@ -109,6 +127,13 @@ class RaceController extends ChangeNotifier {
   final PhoneController phone;
   final LoopController loop;
   final GameSettings settings;
+
+  /// Spolu (R4): the client when there is one (switched on); races go through it on protocol 6.
+  final CoopClient? Function()? coop;
+
+  /// Debug and two-client checks ([raceJoinDefine]): join the room's open race at once, stand on
+  /// grid slot 1 (no staging) and log the result order.
+  bool autoJoin = raceJoinDefine;
 
   /// Tracks of the city (races.pb; empty in an older pack or a city without races).
   List<RaceTrackDef> tracks = const [];
@@ -270,8 +295,21 @@ class RaceController extends ChangeNotifier {
     return d.kind;
   }
 
-  String nameOf(String id, int ai) =>
-      ai < 0 ? (id == _meId ? t(MessageKey.raceYou) : id) : (ai < aiNames.length ? aiNames[ai] : id);
+  String nameOf(String id, int ai) => ai < 0
+      ? (id == _meId ? t(MessageKey.raceYou) : _humanNames[id] ?? id)
+      : (ai < aiNames.length ? aiNames[ai] : id);
+
+  /// Names of the people in a Spolu race (RaceField), by P0 id.
+  final Map<String, String> _humanNames = {};
+
+  void _setAiNames(int seed, List<int> ks) {
+    final names = raceNames(seed, ks, _count('coopAdj_'), _count('coopNoun_'));
+    aiNames = [
+      for (final n in names)
+        '${t(MessageKey.values.firstWhere((k) => k.key == 'coopAdj_${n.adj}'))} '
+            '${t(MessageKey.values.firstWhere((k) => k.key == 'coopNoun_${n.noun}'))}',
+    ];
+  }
 
   /// Loads the tracks of the city (races.pb); a missing file = no tracks.
   static Future<List<RaceTrackDef>> loadTracks(MetropoleGame game) async {
@@ -324,6 +362,12 @@ class RaceController extends ChangeNotifier {
     _othersPts = sum;
   }
 
+  /// A short line from a key (toast length), shown at once.
+  void toast(MessageKey k) {
+    say(t(k), tuning.nav.toastS);
+    notifyListeners();
+  }
+
   void say(String text, double s) {
     flash.value = text;
     _flashS = s;
@@ -372,7 +416,7 @@ class RaceController extends ChangeNotifier {
   // ---------- announce
 
   MessageKey? busyReason() {
-    if (_host != null) return MessageKey.raceBusy;
+    if (_host != null || _pending != null) return MessageKey.raceBusy;
     if (game.police.wantedLevel > 0) return MessageKey.raceWantedBlock;
     if (loop.busy || loop.inWorldGame) return MessageKey.raceBusy;
     return null;
@@ -389,32 +433,40 @@ class RaceController extends ChangeNotifier {
       notifyListeners();
       return false;
     }
+    final room = roomRace();
+    if (room != null) {
+      // One race per room (spec v2): join the open one instead, or wait for it to end.
+      if (room.phase == 'open') return join(room);
+      say(t(MessageKey.raceBusy), tuning.nav.toastS);
+      notifyListeners();
+      return false;
+    }
     raceSound.wake();
     closeResults();
-    def = d;
-    collisions = coll;
     lastCollisions = coll;
-    final h = LocalRaceHost(raceConfigOf(tuning, d.p0));
     final seed = math.Random().nextInt(0x7FFFFFFF);
     final tier = raceTier(rt.license, licence);
+    final c = _spoluClient();
+    final RaceHost h = c != null ? _newSpolu(c, d) : LocalRaceHost(raceConfigOf(tuning, d.p0));
     h.announce(track: d.index, laps: d.laps, collisions: coll, fp: d.fp, tier: tier, seed: seed);
     if (h.race.last != 'ok') return false;
+    _setAiNames(seed, [
+      for (final e in h.race.entries)
+        if (e.ai >= 0) e.ai,
+    ]);
+    _begin(d, h, coll, debug: debug);
+    return true;
+  }
+
+  /// The race state starts (own announce, or the field of a joined Spolu race names the player).
+  /// [slot]: the debug grid slot (no staging) or −1 for the staging and navigation.
+  void _begin(RaceTrackDef d, RaceHost h, bool coll, {bool debug = false, int slot = 0}) {
+    closeResults();
+    offer.value = null;
+    def = d;
+    collisions = coll;
     _host = h;
     _meId = h.me;
-    final names = raceNames(
-      seed,
-      [
-        for (final e in h.race.entries)
-          if (e.ai >= 0) e.ai,
-      ],
-      _count('coopAdj_'),
-      _count('coopNoun_'),
-    );
-    aiNames = [
-      for (final n in names)
-        '${t(MessageKey.values.firstWhere((k) => k.key == 'coopAdj_${n.adj}'))} '
-            '${t(MessageKey.values.firstWhere((k) => k.key == 'coopNoun_${n.noun}'))}',
-    ];
     final rec = (_racePart['records'] as Map?)?[d.id];
     session = RaceSession(d, rt, h, record: rec is Map ? rec['ms'] as int? : null);
     clock = 0;
@@ -440,10 +492,10 @@ class RaceController extends ChangeNotifier {
       tuning.nav.toastS,
     );
     if (debug) {
-      _place(d.grid.first);
+      _place(d.grid[math.min(slot, d.grid.length - 1)]);
       if (racePilotDefine) _startPilot();
       notifyListeners();
-      return true;
+      return;
     }
     final ok = phone.navigateTo(_startTarget(d), silent: true);
     final far = !ok || phone.nav.remaining > rt.stageFarM;
@@ -457,12 +509,381 @@ class RaceController extends ChangeNotifier {
       _navOn = true;
     }
     notifyListeners();
-    return true;
   }
 
   static final Map<String, int> _counts = {};
   static int _count(String prefix) =>
       _counts[prefix] ??= MessageKey.values.where((k) => k.key.startsWith(prefix)).length;
+
+  // ---------- Spolu (R4, spec v2 "Závod Spolu")
+
+  /// Keys of the other people's derby bodies (racer index + this).
+  static const _peerKey = 1000;
+  double _lostAt = -1;
+  final Set<int> _ownRaces = {};
+  final Map<int, String> _peerIds = {};
+
+  /// Ids of the last results in order (two-client checks: both clients of a Spolu race agree).
+  List<String>? lastResult;
+  Object? _lastBoard;
+  double _boardAskedAt = double.negativeInfinity;
+
+  /// A joined race waiting for the field that names the player.
+  ({SpoluRaceHost h, RaceTrackDef d, bool coll})? _pending;
+  final Set<int> _offered = {};
+
+  /// The offer card of another person's race, or null; [offerLeft] = seconds it stays.
+  final offer = ValueNotifier<RaceOfferCard?>(null);
+  double _offerUntil = 0;
+
+  /// The pill of the room's open race (`racePill`), or null.
+  String? pill;
+
+  double get _wallMs => DateTime.now().millisecondsSinceEpoch.toDouble();
+
+  CoopClient? _spoluClient() {
+    final c = coop?.call();
+    return c != null && c.racesOn ? c : null;
+  }
+
+  SpoluRaceHost _newSpolu(CoopClient c, RaceTrackDef d) => SpoluRaceHost(
+    raceConfigOf(tuning, d.p0),
+    _CoopRaceLink(c),
+    raceHexId(c.identityId()),
+    rt.derby.dmgRateS * 1000,
+    rt.derby.hitEchoMs,
+  );
+
+  static RaceOpenInfo _openInfo(cpb.RaceOpen v) => RaceOpenInfo(
+    race: v.race,
+    track: v.track,
+    startMs: v.startMs.toInt(),
+    from: v.from,
+    laps: v.laps,
+    collisions: v.collisions,
+    fp: v.fp,
+    phase: v.phase.value < racePhases.length ? racePhases[v.phase.value] : 'none',
+    people: v.people,
+  );
+
+  /// The race of the room the player is not in (RaceOpen), or null.
+  RaceOpenInfo? roomRace() {
+    final c = _spoluClient();
+    final v = c?.raceOpen;
+    if (c == null || v == null) return null;
+    final o = _openInfo(v);
+    // Racers get no RaceOpen updates of their own race: a race the player was in is never offered,
+    // and an open one past its entry time counts as running.
+    if (o.phase == 'none' || o.phase == 'done' || _ownRaces.contains(o.race)) return null;
+    if (o.phase == 'open' && c.serverNowMs() >= o.startMs - rt.gatherS * 1000) o.phase = 'gather';
+    final h = _host;
+    if (h is SpoluRaceHost && h.id == o.race) return null;
+    if (_pending?.h.id == o.race) return null;
+    return o;
+  }
+
+  static String _refuseKey(cpb.RaceRefuseReason r) => switch (r) {
+    cpb.RaceRefuseReason.RACE_REFUSE_FULL => 'full',
+    cpb.RaceRefuseReason.RACE_REFUSE_PACK => 'pack',
+    cpb.RaceRefuseReason.RACE_REFUSE_CLOSED => 'closed',
+    _ => 'busy',
+  };
+
+  void _refuseToast(String why) => say(
+    t(switch (why) {
+      'full' => MessageKey.raceFull,
+      'pack' => MessageKey.raceUpdateCity,
+      _ => MessageKey.raceBusy,
+    }),
+    tuning.nav.toastS,
+  );
+
+  /// Joins the open race of the room (raceGo, the pill, the Races app).
+  bool join(RaceOpenInfo o) {
+    final c = _spoluClient();
+    if (c == null || o.phase != 'open') return false;
+    final d = o.track < tracks.length ? tracks[o.track] : null;
+    if (d == null || d.fp != o.fp) {
+      say(t(MessageKey.raceUpdateCity), tuning.nav.toastS);
+      notifyListeners();
+      return false;
+    }
+    final why = busyReason();
+    if (why != null) {
+      say(t(why), tuning.nav.toastS);
+      notifyListeners();
+      return false;
+    }
+    raceSound.wake();
+    offer.value = null;
+    final h = _newSpolu(c, d);
+    h.join(o, raceTier(rt.license, licence));
+    _pending = (h: h, d: d, coll: o.collisions);
+    notifyListeners();
+    return true;
+  }
+
+  /// Joins the room's race from the pill or the offer card.
+  bool joinRoom() {
+    final o = roomRace();
+    return o != null && join(o);
+  }
+
+  void _recordToast(RaceRecordInfo? r, SpoluRaceHost h) {
+    RaceEntry? e;
+    for (final x in h.race.entries) {
+      if (x.id == h.me && x.ai < 0) e = x;
+    }
+    if (r == null || e == null || e.ms < 0) return;
+    if (r.all case final a? when a.id == h.me && a.ms == e.ms) {
+      say(t(MessageKey.raceRecordAll), tuning.nav.toastS * 2);
+    } else if (r.day case final dd? when dd.id == h.me && dd.ms == e.ms) {
+      say(t(MessageKey.raceRecordDay), tuning.nav.toastS * 2);
+    }
+  }
+
+  static RaceName? _name(cpb.Name n) => (adj: n.adj, noun: n.noun, num: n.num);
+  static RaceBestInfo? _best(cpb.RaceBest b) =>
+      RaceBestInfo(id: raceHexId(b.id), name: b.hasName() ? _name(b.name) : null, ms: b.ms, lapMs: b.lapMs);
+
+  void _onRaceMsg(cpb.ServerMsg m, CoopClient c) {
+    final h0 = _host;
+    final own = h0 is SpoluRaceHost ? h0 : null;
+    final targets = [?own, ?_pending?.h];
+    SpoluRaceHost? fit(int race) => targets.where((x) => x.id == race || x.id == 0).firstOrNull;
+    switch (m.whichBody()) {
+      case cpb.ServerMsg_Body.raceOpen:
+        final o = _openInfo(m.raceOpen);
+        final h = targets.where((x) => x.id == o.race).firstOrNull ?? (own != null && own.id == 0 && o.from == c.slot ? own : null);
+        h?.onOpen(o);
+        if (h == null && o.phase == 'none' && offer.value?.race == o.race) offer.value = null;
+      case cpb.ServerMsg_Body.raceRefuse:
+        final h = fit(m.raceRefuse.race);
+        if (h == null) break;
+        final why = _refuseKey(m.raceRefuse.reason);
+        h.onRefuse(m.raceRefuse.race, why);
+        _refuseToast(why);
+        if (identical(_pending?.h, h)) _pending = null;
+      case cpb.ServerMsg_Body.raceField:
+        final v = m.raceField;
+        final h = fit(v.race);
+        if (h == null) break;
+        h.onField(
+          RaceFieldInfo(
+            race: v.race,
+            ai: v.ai,
+            level: v.level,
+            seed: v.seed,
+            startMs: v.startMs.toInt(),
+            laps: v.laps,
+            racers: [
+              for (final r in v.racers)
+                RaceRacerInfo(
+                  id: raceHexId(r.id),
+                  slot: r.slot,
+                  tier: r.tier,
+                  grid: r.grid,
+                  name: r.hasName() ? _name(r.name) : null,
+                ),
+            ],
+          ),
+        );
+        for (final r in h.racers) {
+          if (r.name case final n?) _humanNames[r.id] = coopNameText(locale, Name(n.adj, n.noun, n.num));
+        }
+        if (v.ai > 0) _setAiNames(v.seed, [for (var k = 0; k < v.ai; k++) k]);
+        final p = _pending;
+        if (p != null && identical(p.h, h) && h.racers.any((r) => r.id == h.me)) {
+          _pending = null;
+          _begin(p.d, p.h, p.coll, debug: autoJoin, slot: 1);
+        }
+      case cpb.ServerMsg_Body.raceState:
+        if (own != null && own.id != 0 && own.id == m.raceState.race) {
+          own.onState([
+            for (final r in m.raceState.rows)
+              RaceRowInfo(
+                i: r.i,
+                lap: r.lap,
+                cp: r.cp,
+                cpMs: r.cpMs,
+                ms: r.ms,
+                best: r.best,
+                out: r.out.value < raceOuts.length ? raceOuts[r.out.value] : '',
+                hp: r.hp,
+                td: r.td,
+                wCps: r.wCps,
+                wMs: r.wMs,
+              ),
+          ]);
+        }
+      case cpb.ServerMsg_Body.raceHit:
+        final x = m.raceHit;
+        if (own != null && own.id == x.race) own.onHit(x.k, x.ms, x.dv, x.by);
+      case cpb.ServerMsg_Body.raceEnd:
+        final x = m.raceEnd;
+        if (own == null || own.id != x.race) break;
+        final rec = x.hasRecord() ? x.record : null;
+        final info = rec == null
+            ? null
+            : RaceRecordInfo(
+                track: rec.track,
+                day: rec.hasDay() ? _best(rec.day) : null,
+                all: rec.hasAll() ? _best(rec.all) : null,
+              );
+        own.onEnd(RaceEndInfo(race: x.race, order: [...x.order], record: info, endMs: x.endMs.toInt()));
+        _recordToast(info, own);
+      default:
+        break;
+    }
+  }
+
+  /// Spolu each frame: messages, lost link, the offer card and the pill.
+  void _spoluFrame() {
+    final c = coop?.call();
+    if (c == null) {
+      if (pill != null || offer.value != null) {
+        pill = null;
+        offer.value = null;
+        notifyListeners();
+      }
+      return;
+    }
+    if (c.raceIn.isNotEmpty) {
+      final ms = List.of(c.raceIn);
+      c.raceIn.clear();
+      for (final m in ms) {
+        _onRaceMsg(m, c);
+      }
+    }
+    final h = _host;
+    if (h is SpoluRaceHost && !h.lost) {
+      // Link gone for longer than the server's away limit: finish locally (spec "Výpadek spojení").
+      if (c.racesOn) {
+        _lostAt = -1;
+      } else if (_lostAt < 0) {
+        _lostAt = _wallMs;
+      } else if (_wallMs - _lostAt > rt.awayS * 1000) {
+        h.lost = true;
+      }
+    }
+    if (!identical(c.board, _lastBoard)) {
+      _lastBoard = c.board;
+      notifyListeners();
+    }
+    final o = session != null || _pending != null ? null : roomRace();
+    final left = o == null ? 0 : o.startMs - c.serverNowMs();
+    final d = o != null && o.track < tracks.length ? tracks[o.track] : null;
+    final p = o != null && o.phase == 'open'
+        ? t(MessageKey.racePill, {
+            'track': d != null ? title(d) : '${o.track}',
+            'time': raceTime(math.max(0, left)).replaceAll(RegExp(r'\.\d$'), ''),
+          })
+        : null;
+    if (p != pill) {
+      pill = p;
+      notifyListeners();
+    }
+    if (o != null && o.phase == 'open') {
+      final calm = !loop.busy && !loop.inWorldGame && !phone.isOpen && !game.worldPaused;
+      if (autoJoin && d != null && !_offered.contains(o.race) && busyReason() == null) {
+        _offered.add(o.race);
+        join(o);
+        return;
+      }
+      // An invitation card to this track is up (v3): no offer card over it.
+      final inv = _invitedTo;
+      if (inv != null && inv.track == o.track && _wallMs - inv.at < tuning.coop.inviteShowS * 1000) _offered.add(o.race);
+      if (settings.raceOffers && calm && d != null && !_offered.contains(o.race) && left > rt.gatherS * 1000) {
+        _offered.add(o.race);
+        _offerUntil = _wallMs + math.max(1000, left - rt.gatherS * 1000);
+        offer.value = (
+          race: o.race,
+          title: '${t(MessageKey.raceOfferTitle, {'track': title(d)})}${o.collisions ? ' · ${t(MessageKey.raceCollisions)}' : ''}',
+          body: t(MessageKey.raceOfferBody, {
+            'km': (d.lengthM / 1000).toStringAsFixed(1),
+            'laps': o.laps,
+            'time': raceTime(left).replaceAll(RegExp(r'\.\d$'), ''),
+          }),
+        );
+      }
+      if (offer.value != null && _wallMs > _offerUntil) offer.value = null;
+    } else if (offer.value != null) {
+      offer.value = null;
+    }
+  }
+
+  // ---------- invitations (v3, M28-R5)
+
+  /// INVITE_RACE with a track for the signal wheel (specs/raceworld.md v3 "Pozvánka na závod").
+  late final RaceInvite invite = _RaceInvite(this);
+  ({int track, double at})? _invitedTo;
+
+  /// The own race of the room while entries are open (announced or joined), its track; else −1.
+  int _ownOpenTrack() {
+    final p = _pending;
+    if (p != null) return p.d.index;
+    final h = _host, d = def;
+    return h is SpoluRaceHost && h.race.phase == 'open' && d != null ? d.index : -1;
+  }
+
+  /// "Jedu" on the offer card.
+  void offerGo() {
+    offer.value = null;
+    joinRoom();
+  }
+
+  /// "Teď ne" on the offer card.
+  void offerNotNow() => offer.value = null;
+
+  /// The Races app opened: ask for the track records (Board.races), at most every few seconds.
+  void appOpened() {
+    final c = coop?.call();
+    if (c == null || _wallMs - _boardAskedAt < 5000) return;
+    _boardAskedAt = _wallMs;
+    c.boardGet();
+  }
+
+  /// The track record of all time from Board.races (Spolu), as a line, or null.
+  String? trackRecord(int track) {
+    final races = coop?.call()?.board?.races;
+    if (races == null) return null;
+    for (final r in races) {
+      if (r.track != track || !r.hasAll()) continue;
+      final a = r.all;
+      return t(MessageKey.raceRecordLine, {
+        'time': raceTime(a.ms),
+        'name': a.hasName() ? coopNameText(locale, Name(a.name.adj, a.name.noun, a.name.num)) : '',
+      });
+    }
+    return null;
+  }
+
+  /// The other racers of a derby as bodies at their last pose, extrapolated a little; a stale pose
+  /// is a ghost (no teleport hits). Their own client counts their damage.
+  void _peerBodies(RaceBodies b, SpoluRaceHost h, bool solid) {
+    final cl = coop?.call();
+    if (cl == null) return;
+    final car = game.drive.car;
+    final ids = {for (final (i, r) in h.racers.indexed) r.id: i};
+    for (final p in cl.peers.values) {
+      final id = p.idHex, i = ids[id], pose = p.track.latest;
+      if (i == null || id == h.me || pose == null) continue;
+      final key = _peerKey + i;
+      _peerIds[key] = id;
+      final age = cl.localMs - p.track.latestAt;
+      final ex = age.clamp(0, rt.derby.extrapMs) / 1000;
+      final cx = math.cos(pose.heading), cy = math.sin(pose.heading);
+      b.set(
+        key,
+        pose.x + cx * pose.speed * ex,
+        pose.y + cy * pose.speed * ex,
+        pose.heading,
+        cx * pose.speed,
+        cy * pose.speed,
+        solid: solid && age <= rt.derby.staleMs && pose.layer == car.layer,
+      );
+    }
+  }
 
   void closeResults() {
     if (results.value == null) return;
@@ -496,6 +917,8 @@ class RaceController extends ChangeNotifier {
   /// Ends the race state: the track opens, bodies go, the HUD hides.
   void _teardown() {
     if (racePilotDefine) game.drive.beforeStep = null;
+    final h = _host;
+    if (h is SpoluRaceHost && h.id > 0) _ownRaces.add(h.id);
     _host?.close();
     _host = null;
     session = null;
@@ -509,6 +932,7 @@ class RaceController extends ChangeNotifier {
     game.drive.car.topScale = 1;
     _bodies?.dispose();
     _bodies = null;
+    _peerIds.clear();
     ais.clear();
     status = null;
     if (_navOn) phone.cancelNav();
@@ -520,6 +944,13 @@ class RaceController extends ChangeNotifier {
   void _finish(List<RaceRow> rows) {
     final s = session, d = def;
     if (s == null || d == null) {
+      _teardown();
+      notifyListeners();
+      return;
+    }
+    // Refused or gone before the field (the toast said why): no results.
+    final sh = s.host;
+    if (sh is SpoluRaceHost && rows.isEmpty && (sh.refused != null || sh.end == null)) {
       _teardown();
       notifyListeners();
       return;
@@ -581,6 +1012,8 @@ class RaceController extends ChangeNotifier {
       unawaited(loop.save());
     }
     final names = {for (final r in rows) r.id: nameOf(r.id, r.ai)};
+    lastResult = [for (final r in rows) r.id];
+    if (autoJoin || racePilotDefine) debugPrint('RACE_RESULT ${lastResult!.join(',')}');
     _teardown();
     game.pauseOverlays.register(GameOverlay.result);
     results.value = RaceResults(
@@ -667,6 +1100,7 @@ class RaceController extends ChangeNotifier {
   /// One frame: [stepDt] = world dt (0 paused), [dt] = real dt; public for tests.
   void update(double stepDt, double dt) {
     if (_flashS > 0 && (_flashS -= dt) <= 0) flash.value = null;
+    _spoluFrame();
     final c0 = cut.value;
     if (c0 != null) {
       final left = c0 - dt;
@@ -702,7 +1136,12 @@ class RaceController extends ChangeNotifier {
     if (cut.value == null) {
       // Contacts of the last drive steps (derby bodies).
       for (final h in _bodies?.drain() ?? const <RaceTouch>[]) {
-        s.contactAi(h.k, h.dv, h.attacker);
+        if (h.k >= _peerKey) {
+          final id = _peerIds[h.k];
+          if (id != null) s.contactPeer(id, h.dv, h.attacker);
+        } else {
+          s.contactAi(h.k, h.dv, h.attacker);
+        }
       }
       s.step(stepDt * 1000, (x: car.x, y: car.y, heading: car.heading, speed: car.speed, layer: car.layer));
       clock += stepDt;
@@ -724,6 +1163,8 @@ class RaceController extends ChangeNotifier {
         final on = solid && !a.hidden && a.layer == car.layer;
         b.set(a.k, a.x, a.y, a.heading, math.cos(a.heading) * a.speed, math.sin(a.heading) * a.speed, solid: on);
       }
+      final sh = s.host;
+      if (sh is SpoluRaceHost) _peerBodies(b, sh, solid);
     }
     status = s.wrongWay
         ? t(MessageKey.raceWrongWay)
@@ -959,8 +1400,88 @@ class RaceController extends ChangeNotifier {
     phone.homeActions.remove(_homeAction);
     loop.worldBusy.remove(_busyWorld);
     cut.dispose();
+    offer.dispose();
     results.dispose();
     flash.dispose();
     super.dispose();
+  }
+}
+
+class _RaceInvite implements RaceInvite {
+  _RaceInvite(this.r);
+  final RaceController r;
+
+  @override
+  bool on() => r._spoluClient() != null && r.tracks.isNotEmpty;
+
+  @override
+  int? pick() {
+    final own = r._ownOpenTrack();
+    if (own >= 0) return own;
+    final o = r.roomRace();
+    if (o != null && o.phase == 'open' && o.track < r.tracks.length) return o.track;
+    final c = r.game.drive.car;
+    RaceTrackDef? best;
+    var bd = double.infinity;
+    for (final d in r.tracks) {
+      final s0 = d.cps.first;
+      final dd = math.sqrt(math.pow(s0.x - c.x, 2) + math.pow(s0.y - c.y, 2));
+      if (dd < bd) {
+        bd = dd;
+        best = d;
+      }
+    }
+    return best?.index;
+  }
+
+  @override
+  String? name(int track) => track >= 0 && track < r.tracks.length ? r.title(r.tracks[track]) : null;
+
+  @override
+  bool send(int track) => r._ownOpenTrack() == track || r.announce(track, r.lastCollisions);
+
+  @override
+  bool go(int track) {
+    final o = r.roomRace();
+    if (o != null && o.phase == 'open' && o.track == track) return r.join(o);
+    if (r._ownOpenTrack() == track) return true;
+    r.toast(MessageKey.raceBusy);
+    if (r._host != null || r._pending != null || track < 0 || track >= r.tracks.length) return false;
+    return r.phone.navigateTo(r._startTarget(r.tracks[track]), silent: true);
+  }
+
+  @override
+  void shown(int track) => r._invitedTo = (track: track, at: r._wallMs);
+}
+
+/// The race messages of the Spolu host as coop.proto ClientMsg.
+class _CoopRaceLink implements RaceLink {
+  _CoopRaceLink(this.c);
+  final CoopClient c;
+
+  @override
+  int serverNowMs() => c.serverNowMs();
+
+  @override
+  void send(RaceSend m) {
+    c.sendRace(switch (m) {
+      RaceSendNew() => cpb.ClientMsg(
+        raceNew: cpb.RaceNew(
+          track: m.track,
+          laps: m.laps,
+          collisions: m.collisions,
+          fp: m.fp,
+          tier: m.tier,
+          ncp: m.ncp,
+          lenDm: m.lenDm,
+        ),
+      ),
+      RaceSendJoin() => cpb.ClientMsg(raceJoin: cpb.RaceJoin(race: m.race, fp: m.fp, tier: m.tier)),
+      RaceSendReady() => cpb.ClientMsg(raceReady: cpb.RaceReady(race: m.race)),
+      RaceSendCp() => cpb.ClientMsg(raceCp: cpb.RaceCp(race: m.race, lap: m.lap, cp: m.cp, ms: m.ms)),
+      RaceSendLeave() => cpb.ClientMsg(raceLeave: cpb.RaceLeave(race: m.race)),
+      RaceSendDmg() => cpb.ClientMsg(raceDmg: cpb.RaceDmg(race: m.race, hp: m.hp)),
+      RaceSendHit() => cpb.ClientMsg(raceHit: cpb.RaceHit(race: m.race, k: m.k, ms: m.ms, dv: m.dv, by: m.by)),
+    });
   }
 }

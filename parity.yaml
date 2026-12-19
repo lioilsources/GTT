@@ -1639,15 +1639,15 @@
   spec: specs/racecups.md@1
   vectors: vectors/racecups.json
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 - id: F-232
   name: "Trofeje závodů ve hře (M28-R5): nové trofeje ve výsledcích, fotka z pódia do Pasu (K9), stránka Pasu Závody (starty, výhry, pódia, licence, trofeje, poháry po městech, fotky), poháry na Poličce, poháry kreslené kódem, háček počítadla rekordu dne"
   level: P2
   spec: specs/racecups.md@1
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
 - id: F-233
   name: "Pozvánka na závod (M28-R5): INVITE_RACE v kole signálů nese trať (THING_RACE, coop v9) a vypíše nebo přihlásí jako tlačítko Vypsat závod, karta pozvánky přihlásí do závodu místnosti, starší server = pozvánka na památku, odveta přes server"
   level: P2

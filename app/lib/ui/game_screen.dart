@@ -24,6 +24,7 @@ import '../audio/sound_settings.dart' show soundSettings;
 import '../coop/coop_controller.dart';
 import '../coop/coop_env.dart';
 import '../coop/coop_install.dart';
+import '../coop/coop_social.dart' show coopRaceInvite;
 import '../coop/coop_layer.dart';
 import '../game/boost_hint_store.dart';
 import '../gamepad/gamepad_service.dart';
@@ -197,6 +198,7 @@ class _GameScreenState extends State<GameScreen> {
     gamepad.onDisconnected.remove(_padDisconnected);
     _race?.dispose();
     _coopUninstall?.call();
+    if (identical(coopRaceInvite, _race?.invite)) coopRaceInvite = null;
     _coop?.dispose();
     _weather?.dispose();
     _garage?.dispose();
@@ -240,7 +242,7 @@ class _GameScreenState extends State<GameScreen> {
     _progress.stop();
     // The intro card pauses the game from its first frame like the overlays of specs/pause.md.
     installPerfProbe(game);
-    if (!autoBench && shouldShowIntro(skip: widget.noIntro, seen: introSeen)) {
+    if (!autoBench && !raceJoinDefine && shouldShowIntro(skip: widget.noIntro, seen: introSeen)) {
       _introGate = IntroGate(_intro, game.pauseOverlays)..open();
     }
     return game;
@@ -303,8 +305,22 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   RaceController _installRace(MetropoleGame game, PhoneController phone, LoopController loop) {
-    final r = RaceController(game, phone, loop);
-    registerPhoneApp(PhoneAppId.races, (context, phone) => RacesAppScreen(race: r));
+    // Spolu races (specs/raceworld.md v2): through the coop client while it is switched on.
+    final r = RaceController(
+      game,
+      phone,
+      loop,
+      coop: () {
+        final c = _coop;
+        return c != null && c.on ? c.client : null;
+      },
+    );
+    // v9 (M28-R5): INVITE_RACE in the signal wheel carries a track and announces like the button.
+    coopRaceInvite = r.invite;
+    registerPhoneApp(PhoneAppId.races, (context, phone) {
+      r.appOpened();
+      return RacesAppScreen(race: r);
+    });
     RaceController.loadTracks(game).then((ts) {
       if (_race != r) return;
       r.tracks = ts;

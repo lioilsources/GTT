@@ -71,7 +71,29 @@ export interface SocialEnv {
   paused: () => boolean;
 }
 
+/**
+ * v9 (M28-R5, specs/raceworld.md v3 "Pozvánka na závod"): the race module behind INVITE_RACE with a
+ * track (THING_RACE). Without it, or while races do not go through the server, the wheel invites
+ * to a landmark as before.
+ */
+export interface RaceInvite {
+  /** Races go through the server (protocol 6): the invitation carries a track. */
+  on(): boolean;
+  /** The track to invite to: the room's open race, else the nearest start; null = none. */
+  pick(): number | null;
+  /** The track's name, or null when the city has no such track. */
+  name(track: number): string | null;
+  /** Sending: announce or join like the announce button; false = not sent (the reason was shown). */
+  send(track: number): boolean;
+  /** Invited and Jedu: join the room's open race on the track, else a quiet navigation to its start. */
+  go(track: number): boolean;
+  /** An invitation card to the track is up: the race offer of that race stays away (one card). */
+  shown(track: number): void;
+}
+
 export interface SocialApi {
+  /** v9: INVITE_RACE with a track (set by the race module), or null. */
+  race: RaceInvite | null;
   /** Own POSE_FLAG_HORN now. */
   horn(nowMs: number): boolean;
   /** Every frame after the client update. */
@@ -173,15 +195,18 @@ export function installSocial(env: SocialEnv): SocialApi {
     if (th.kind === ThingKind.THING_SPOT) return th.index < city.spots.items.length;
     if (th.kind === ThingKind.THING_LANDMARK) return th.index < city.landmarks.items.length;
     if (th.kind === ThingKind.THING_DISTRICT) return th.index < city.districts.length;
+    if (th.kind === ThingKind.THING_RACE) return !!api.race && api.race.name(th.index) !== null;
     return false;
   };
   const thingName = (th: Thing): string => {
     if (th.kind === ThingKind.THING_SPOT) return city.spots.items[th.index]?.name ?? '';
     if (th.kind === ThingKind.THING_LANDMARK) return city.landmarks.items[th.index]?.name ?? '';
+    if (th.kind === ThingKind.THING_RACE) return api.race?.name(th.index) ?? '';
     return city.districts[th.index]?.name ?? '';
   };
   const sigText = (k: SignalKind, th: Thing | null): string => {
     const spot = th && th.kind === ThingKind.THING_SPOT ? city.spots.items[th.index] : undefined;
+    if (th && th.kind === ThingKind.THING_RACE) return t('coopSig_inviteRaceTrack', { track: thingName(th) });
     const place = th ? thingName(th) : '…';
     const game = spot?.minigame ? t(`mg_${spot.minigame}` as MessageKey) : '…';
     return t(signalKey(k), { game, place, landmark: place, district: place });
@@ -197,6 +222,7 @@ export function installSocial(env: SocialEnv): SocialApi {
     return phone.navigateTo({ id, name, edge: hit.edge.index, parkX: Math.round(hit.x * 10), parkY: Math.round(hit.y * 10) }, true);
   };
   const goThing = (th: Thing): boolean => {
+    if (th.kind === ThingKind.THING_RACE) return api.race?.go(th.index) ?? false;
     if (th.kind === ThingKind.THING_SPOT) {
       const s = city.spots.items[th.index];
       if (!s) return false;
@@ -269,6 +295,15 @@ export function installSocial(env: SocialEnv): SocialApi {
       return;
     }
     const mode = k === SignalKind.SIGNAL_INVITE_GAME && (inviteMode !== MatchMode.MATCH_TABLE || tableAt(th)) ? inviteMode : MatchMode.MATCH_VERSUS;
+    if (client.signalWaitMs > 0 && client.state === 'joined') {
+      phone.toast(t('coopSignalWait'));
+      return;
+    }
+    // v9: a track invitation announces (or joins) the race first, like the announce button.
+    if (th && th.kind === ThingKind.THING_RACE && !(api.race?.send(th.index) ?? false)) {
+      closeSheet();
+      return;
+    }
     if (!client.signal(k, to, th, mode)) {
       phone.toast(client.state === 'joined' ? t('coopSignalWait') : t('coopOffline'));
       return;
@@ -281,12 +316,21 @@ export function installSocial(env: SocialEnv): SocialApi {
     closeSheet();
   };
 
+  /** The thing of a wheel invitation: v9 a track for INVITE_RACE when races go through the server. */
+  const thingFor = (k: SignalKind, w: ThingWorld, x: number, y: number): Thing | null => {
+    if (k === SignalKind.SIGNAL_INVITE_RACE && api.race?.on()) {
+      const i = api.race.pick();
+      return i === null ? null : { kind: ThingKind.THING_RACE, index: i };
+    }
+    return pickThing(k, w, x, y, ct.inviteRangeM);
+  };
+
   const openWheel = (to: number): void => {
     const peer = to ? client.peers.get(to) : undefined;
     const w = world(), car = drive.car;
     const button = (k: SignalKind): HTMLElement => {
       const inv = isInvite(k);
-      const th = inv ? pickThing(k, w, car.x, car.y, ct.inviteRangeM) : null;
+      const th = inv ? thingFor(k, w, car.x, car.y) : null;
       const b = h('button.coop-btn', { type: 'button', disabled: inv && !th, onclick: () => send(k, to, th) }, sigText(k, th));
       b.dataset['kind'] = String(k);
       return b;
@@ -352,7 +396,8 @@ export function installSocial(env: SocialEnv): SocialApi {
       if (s.kind === SIGNAL_ACCEPT) {
         playedWith.add(key);
         if (lastInvite && now - lastInvite.at < ct.inviteShowS * 3000) {
-          goThing(lastInvite.thing);
+          // A track invitation: the inviter is in the race already (no navigation).
+          if (lastInvite.thing.kind !== ThingKind.THING_RACE) goThing(lastInvite.thing);
           phone.toast(t('coopInviteGoing', { name, place: thingName(lastInvite.thing) }));
           for (const f of api.onAccept) f({ peer: p, kind: lastInvite.kind, thing: lastInvite.thing, mode: lastInvite.mode, inviter: true });
         } else phone.toast(t('coopSignalFrom', { name, text: t('coopSig_accept') }));
@@ -365,6 +410,7 @@ export function installSocial(env: SocialEnv): SocialApi {
       const th = validThing(s.thing) ? s.thing : null;
       const text = sigText(s.kind, th);
       if (isInvite(s.kind)) {
+        if (th && th.kind === ThingKind.THING_RACE) api.race?.shown(th.index);
         if (th) showInvite(p, s.kind, th, text, s.mode);
         continue;
       }
@@ -764,6 +810,7 @@ export function installSocial(env: SocialEnv): SocialApi {
   };
 
   const api: SocialApi = {
+    race: null,
     horn: (nowMs) => nowMs < hornUntil,
     honk,
     update,

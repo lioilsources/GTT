@@ -12,6 +12,7 @@ import { CAT_BUILDINGS, CAT_CAR, CAT_TRAM } from '../drive/car';
 import { RoutePath } from '../drive/route';
 import type { DriveWorld } from '../drive/driveWorld';
 import type { CoopClient, RaceIn } from '../coop/client';
+import type { RaceInvite } from '../coop/socialUi';
 import { nameText, nameWords } from '../coop/names';
 import type { MessageKey } from '../gen/i18n';
 import { carIdValues, cityIdValues } from '../gen/ids';
@@ -100,6 +101,8 @@ export interface RaceApi {
   settings(): HTMLElement;
   /** Debug panel rows: one announce button per track. */
   debugEl(): HTMLElement;
+  /** v9: INVITE_RACE with a track (specs/raceworld.md v3 "Pozvánka na závod"). */
+  readonly invite: RaceInvite;
   /** Passport page "Závody" (specs/racecups.md). */
   passportPage(): HTMLElement;
   /** Cups of this city on the garage shelf; null without cups. */
@@ -524,6 +527,9 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
       pill.textContent = t('racePill', { track: d ? title(d) : String(o.track), time: raceTime(Math.max(0, left)).replace(/\.\d$/, '') });
       const offersOn = (env.store?.getItem(RACE_OFFERS_KEY) ?? '1') !== '0';
       const calm = !loop.busy && !loop.inWorldGame && !phone.phone.isOpen && !overlays.paused;
+      // An invitation card to this track is up (v3): no offer card over it.
+      const invited = invitedTo !== null && invitedTo.track === o.track && performance.now() - invitedTo.at < tuning.coop.inviteShowS * 1000;
+      if (invited) offered.add(o.race);
       if (offersOn && calm && d && !offered.has(o.race) && left > rt.gatherS * 1000) {
         offered.add(o.race);
         const card = h('div.coop-card.race-offer', {},
@@ -922,7 +928,48 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
     return true;
   });
 
+  /** The own race of the room while entries are open (announced or joined), its track; else -1. */
+  let invitedTo: { track: number; at: number } | null = null;
+  const ownOpenTrack = (): number => {
+    if (pending) return pending.d.index;
+    const h0 = host;
+    return h0 instanceof SpoluRaceHost && h0.race.s.phase === 'open' && def ? def.index : -1;
+  };
+  const invite: RaceInvite = {
+    on: () => spoluClient() !== null && tracks.length > 0,
+    pick: () => {
+      const own = ownOpenTrack();
+      if (own >= 0) return own;
+      const o = roomRace();
+      if (o && o.phase === 'open' && tracks[o.track]) return o.track;
+      const c = drive.car;
+      let best: TrackDef | null = null, bd = Infinity;
+      for (const d of tracks) {
+        const s0 = d.cps[0]!, dd = Math.hypot(s0.x - c.x, s0.y - c.y);
+        if (dd < bd) {
+          bd = dd;
+          best = d;
+        }
+      }
+      return best ? best.index : null;
+    },
+    name: (i) => (tracks[i] ? title(tracks[i]) : null),
+    shown: (i) => {
+      invitedTo = { track: i, at: performance.now() };
+    },
+    send: (i) => ownOpenTrack() === i || announce(i, lastCollisions),
+    go: (i) => {
+      const o = roomRace();
+      if (o && o.phase === 'open' && o.track === i) return join(o);
+      if (ownOpenTrack() === i) return true;
+      phone.toast(t('raceBusy'));
+      const d = tracks[i];
+      return !host && !pending && !!d && phone.navigateTo(startTarget(d), true);
+    },
+  };
+
   const api: RaceApi = {
+    invite,
     tracks,
     get active() {
       return host !== null;
