@@ -324,6 +324,9 @@ String carClassName(AppLocalizations l, String cls) => switch (cls) {
 /// Size of one souvenir on the shelf (logical px).
 const _souvenirPx = 72.0;
 
+/// More shelf sections under the souvenirs (race cups, specs/racecups.md "Polička"); null = hidden.
+final List<Widget? Function(BuildContext context)> shelfSections = [];
+
 /// The Garage shelf (specs/shops.md "Polička"): the picture `assets/souvenirs/<id>.png` when it is
 /// in assets/index.json, else an icon in `shops.souvenir`, the name below; `shopShelfEmpty` empty.
 class SouvenirShelf extends StatelessWidget {
@@ -379,6 +382,7 @@ class SouvenirShelf extends StatelessWidget {
                 ),
             ],
           ),
+        for (final f in shelfSections) ?f(context),
       ],
     );
   }
