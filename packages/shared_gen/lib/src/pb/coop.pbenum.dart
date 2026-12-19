@@ -75,16 +75,19 @@ class ThingKind extends $pb.ProtobufEnum {
       ThingKind._(2, _omitEnumNames ? '' : 'THING_LANDMARK');
   static const ThingKind THING_DISTRICT =
       ThingKind._(3, _omitEnumNames ? '' : 'THING_DISTRICT');
+  static const ThingKind THING_RACE =
+      ThingKind._(4, _omitEnumNames ? '' : 'THING_RACE');
 
   static const $core.List<ThingKind> values = <ThingKind>[
     THING_NONE,
     THING_SPOT,
     THING_LANDMARK,
     THING_DISTRICT,
+    THING_RACE,
   ];
 
   static final $core.List<ThingKind?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 3);
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
   static ThingKind? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

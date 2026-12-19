@@ -142,6 +142,7 @@ const (
 	ThingKind_THING_SPOT     ThingKind = 1 // spots.yaml order (a minigame spot implies its game)
 	ThingKind_THING_LANDMARK ThingKind = 2 // landmarks.yaml order
 	ThingKind_THING_DISTRICT ThingKind = 3 // districts.yaml order
+	ThingKind_THING_RACE     ThingKind = 4 // races.yaml order of the room's city (protocol 6, v9: INVITE_RACE)
 )
 
 // Enum value maps for ThingKind.
@@ -151,12 +152,14 @@ var (
 		1: "THING_SPOT",
 		2: "THING_LANDMARK",
 		3: "THING_DISTRICT",
+		4: "THING_RACE",
 	}
 	ThingKind_value = map[string]int32{
 		"THING_NONE":     0,
 		"THING_SPOT":     1,
 		"THING_LANDMARK": 2,
 		"THING_DISTRICT": 3,
+		"THING_RACE":     4,
 	}
 )
 
@@ -202,7 +205,7 @@ const (
 	SignalKind_SIGNAL_MUST_GO   SignalKind = 8
 	// invitations (Jedu / Teď ne), thing required
 	SignalKind_SIGNAL_INVITE_GAME   SignalKind = 20 // THING_SPOT with a minigame
-	SignalKind_SIGNAL_INVITE_RACE   SignalKind = 21 // THING_LANDMARK
+	SignalKind_SIGNAL_INVITE_RACE   SignalKind = 21 // THING_RACE (protocol 6, v9); THING_LANDMARK from older clients
 	SignalKind_SIGNAL_INVITE_MEET   SignalKind = 22 // THING_LANDMARK
 	SignalKind_SIGNAL_INVITE_PHOTO  SignalKind = 23 // THING_SPOT of kind photo
 	SignalKind_SIGNAL_INVITE_CONVOY SignalKind = 24 // THING_DISTRICT
@@ -7558,14 +7561,16 @@ const file_coop_proto_rawDesc = "" +
 	"\x0eSTATUS_DRIVING\x10\x00\x12\x12\n" +
 	"\x0eSTATUS_STOPPED\x10\x01\x12\x10\n" +
 	"\fSTATUS_PHONE\x10\x02\x12\x13\n" +
-	"\x0fSTATUS_MINIGAME\x10\x03*S\n" +
+	"\x0fSTATUS_MINIGAME\x10\x03*c\n" +
 	"\tThingKind\x12\x0e\n" +
 	"\n" +
 	"THING_NONE\x10\x00\x12\x0e\n" +
 	"\n" +
 	"THING_SPOT\x10\x01\x12\x12\n" +
 	"\x0eTHING_LANDMARK\x10\x02\x12\x12\n" +
-	"\x0eTHING_DISTRICT\x10\x03*\x94\x03\n" +
+	"\x0eTHING_DISTRICT\x10\x03\x12\x0e\n" +
+	"\n" +
+	"THING_RACE\x10\x04*\x94\x03\n" +
 	"\n" +
 	"SignalKind\x12\x0f\n" +
 	"\vSIGNAL_NONE\x10\x00\x12\x10\n" +

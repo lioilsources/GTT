@@ -1,6 +1,6 @@
 # Spolu – hraní s dalšími lidmi
 
-**version: 8** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
+**version: 9** · P0 kódování zpráv, rozbalení hodin odesílatele, město dne, sraz, výsledek dua,
 otisk stavu, kód party, odznaky Lidí, pořadí rekordů, vzorky stopy, tah jako čísla, výsledek u stolu (`vectors/coop.json`) · P1 prokládání poloh cizích aut
 (`scenarios/coop/`) · P2 duch, kroužek, jmenovka, šipky, tečky na mapě, kolo signálů, pozvánky,
 parta, kontakty, plácnutí, konvoj, stránka Lidé, výzvy ve feedu, cedulky, stopy · plán `Prompts/07-METROPOLE_COOP_PLAN.md`
@@ -18,7 +18,8 @@ odměny přes `specs/economy.md` v4, ops `move`, `unmove` a `table`, `Signal.mod
 dál 2, kapitola „Srazy (S5)“ (skupinová fotka jako Foťák, `specs/photo.md` v1 se nemění), odměna přes `specs/economy.md` v5, op `week`,
 úvodní karta `specs/firstrun.md` v3, Cesty `specs/cities.md` v4; v8 (M28-R4): protokol 6 (závody Spolu:
 `RaceNew` … `RaceEnd`, rekordy tratí v `Board.races`), `coop.protocol_min` dál 2, kapitola „Závody (v8)“,
-pravidla P0 `specs/race.md` v1 (modul `race`) beze změny, klient `specs/raceworld.md` (hostitel Spolu)
+pravidla P0 `specs/race.md` v1 (modul `race`) beze změny, klient `specs/raceworld.md` (hostitel Spolu);
+v9 (M28-R5): pozvánka `INVITE_RACE` nese trať (`THING_RACE`, odstavec „Pozvánka na závod“), protokol dál 6
 
 ## Účel
 Ve městě jezdí další lidé. Hráč je vidí, dá jim signál bez psaní, pozve je na minihru a potká je
@@ -167,13 +168,16 @@ text `coopSig_<druh>` ve svém jazyce; věc (`thing`) dosadí jménem ze svých 
 |---|---|
 | `HELLO` `THANKS` `SORRY` `NICE` `FOLLOW_ME` `WAIT` `COMING` `MUST_GO` | žádná |
 | `INVITE_GAME` | `THING_SPOT` s minihrou |
-| `INVITE_RACE`, `INVITE_MEET` | `THING_LANDMARK` |
+| `INVITE_RACE` | `THING_RACE` (v9, klient protokolu 6); `THING_LANDMARK` od staršího klienta |
+| `INVITE_MEET` | `THING_LANDMARK` |
 | `INVITE_PHOTO` | `THING_SPOT` druhu `photo` |
 | `INVITE_CONVOY` | `THING_DISTRICT` |
 | `ACCEPT`, `DECLINE` (odpověď na pozvánku, `to` = kdo zval) | žádná |
 | `GOOD_GAME` `REMATCH` `ONE_MORE` | žádná |
 
-Pozvánka s jinou věcí nebo indexem mimo seznam se zahodí.
+Pozvánka s jinou věcí nebo indexem mimo seznam se zahodí (`THING_RACE`: index mimo `races.yaml`
+města, `City.RaceKinds` z `metro gen`). Pozvánku s `THING_RACE` dostanou jen klienti protokolu 6 (v9):
+starší by trať neznali, takže ji server příjemci protokolu 5 a staršímu nepošle.
 
 ## Meze serveru
 Zpráva nad `max_msg_bytes` nebo nečitelná se zahodí; víc než `max_msgs_per_s` zpráv za sekundu
@@ -250,7 +254,7 @@ v6: `move` (`game`, `action`) → `{a}` (čísla tahu, `null` pro akci, která t
 `winner`, `loser`) → `{outcome, stars}` („Výsledek u stolu“).
 v7: `week` (`t`) → `{week, startS, endS}` (týden party: `week = floor((floor(t / 86400) + 3) / 7)`,
 `startS = (7 · week − 3) · 86400` je pondělí 00:00 UTC, `endS = startS + 7 · 86400`).
-v8: `encode` zpráv závodů (protokol 6); P0 závodu má vlastní vektory `vectors/race.json` (`specs/race.md`).
+v8: `encode` zpráv závodů (protokol 6); P0 závodu má vlastní vektory `vectors/race.json` (`specs/race.md`). v9: `encode` pozvánky `INVITE_RACE` s `THING_RACE`.
 v4: `partyCode` (`hex` = 6 bajtů kódu) → `{code}` (base32 RFC 4648 bez doplňků, velká písmena,
 10 znaků) a zpět `partyBytes` (`code`, config `bytes` = `party_code_bytes`; malá písmena a chybějící doplněk se tolerují) → `{hex}`
 nebo `{hex: ""}` pro neplatný kód; `badges` (`met`, config `badges`) → `{badges, next}`. V S0 nahrává
@@ -707,13 +711,19 @@ jakýkoli čas. Rekordy dne zmizí po `keep_challenge_days`, celkový se smazán
 lap_ms}` u tratí města, které rekord mají. Klient ukáže `raceRecordDay` / `raceRecordAll`, když je v
 `RaceEnd.record` jeho `id` s jeho časem.
 
+**Pozvánka na závod** (v9, plán kap. 3 cesta 2): klient protokolu 6 posílá `Signal{INVITE_RACE,
+thing: THING_RACE}` s tratí, kterou zároveň vypsal (`RaceNew`) nebo na kterou je v místnosti otevřený
+závod; server pozvánku jen přepojí (pravidla výš, příjemci protokolu 6). Co klient s pozvánkou dělá,
+popisuje `specs/raceworld.md` v3 „Pozvánka na závod“. Starší klient dál posílá `THING_LANDMARK` a
+dostává jen takové pozvánky.
+
 **Data:** `RaceOpen` ~30 B, `RaceField` ~40 B na člověka při změně, `RaceState` ~12 B na člověka nejvýš
 `state_hz`× za sekundu, `RaceHit` ~12 B; převažují polohy plnou četností (7 cizích aut × `send_hz`).
 
 **Přiznané meze.** Délku kola a počet kontrol zná server jen od vypisujícího (balíčky nemá); pásmo
 `race.len_m` a shoda `fp` přihlášených brání zjevnému podvodu. Žebříček světa není (Z9).
 
-## Mimo verzi 8
+## Mimo verzi 9
 Vzkazy výsledků („překonal tvůj rekord“), propojení zařízení a oznámení přijdou s
 fází S6 jako nová pole a zprávy (zpětně slučitelné) a vyšší `version` této specifikace. Hry
 v reálném čase a karty a kostky proti sobě u jednoho stolu tento plán nemá (K9).

@@ -57,13 +57,14 @@ const ThingKind$json = {
     {'1': 'THING_SPOT', '2': 1},
     {'1': 'THING_LANDMARK', '2': 2},
     {'1': 'THING_DISTRICT', '2': 3},
+    {'1': 'THING_RACE', '2': 4},
   ],
 };
 
 /// Descriptor for `ThingKind`. Decode as a `google.protobuf.EnumDescriptorProto`.
 final $typed_data.Uint8List thingKindDescriptor = $convert.base64Decode(
     'CglUaGluZ0tpbmQSDgoKVEhJTkdfTk9ORRAAEg4KClRISU5HX1NQT1QQARISCg5USElOR19MQU'
-    '5ETUFSSxACEhIKDlRISU5HX0RJU1RSSUNUEAM=');
+    '5ETUFSSxACEhIKDlRISU5HX0RJU1RSSUNUEAMSDgoKVEhJTkdfUkFDRRAE');
 
 @$core.Deprecated('Use signalKindDescriptor instead')
 const SignalKind$json = {

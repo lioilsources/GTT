@@ -898,6 +898,7 @@
   "coopSig_mustGo": "Musím jet",
   "coopSig_inviteGame": "Dáme {game}? Místo: {place}",
   "coopSig_inviteRace": "Závod? Cíl: {landmark}",
+  "coopSig_inviteRaceTrack": "Závod na trati {track}?",
   "coopSig_inviteMeet": "Sraz: {landmark}",
   "coopSig_invitePhoto": "Fotka? Místo: {place}",
   "coopSig_inviteConvoy": "Konvoj? Čtvrť: {district}",
