@@ -686,6 +686,12 @@ async function main(): Promise<void> {
     },
   });
   passport.quiet = () => race?.active ?? false;
+  // Race trophies (specs/racecups.md): the Passport page after the stamps, cups on the shelf.
+  if (race) {
+    const r = race;
+    passport.extra.unshift(() => r.passportPage());
+    shops.shelfExtra.push(() => r.shelfSection());
+  }
   {
     const sunk = drive.onSunk, rescued = drive.onRescue;
     drive.onSunk = (node) => {
