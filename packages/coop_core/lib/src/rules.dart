@@ -13,7 +13,7 @@ import 'package:shared_gen/coop_pb.dart';
 /// replayed by vectors/coop.json (reference: server/coop/internal/rules, port of
 /// web/src/coop/rules.ts and social.ts). No Flutter, no network.
 
-const coopSpecVersion = 7;
+const coopSpecVersion = 9;
 
 /// Non-negative a mod m.
 int _mod(int a, int m) => ((a % m) + m) % m;

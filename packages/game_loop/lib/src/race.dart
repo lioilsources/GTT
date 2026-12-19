@@ -584,6 +584,9 @@ class Race {
   }
 
   final Map<int, ({String key, RaceDriver d})> _drivers = {};
+
+  /// Drops the cached drivers (a Spolu mirror reordered its hits to the server's order).
+  void forgetDrivers() => _drivers.clear();
   RaceLine? _lapLine;
 
   void _fill() {

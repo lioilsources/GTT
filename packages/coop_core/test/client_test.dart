@@ -213,6 +213,37 @@ void main() {
     expect(ticks, 1);
   });
 
+  test('v8: queues race messages and keeps the room race', () {
+    final r = Rig();
+    r.join();
+    expect(r.client.serverProtocol, ct.protocol);
+    expect(r.client.racesOn, isTrue);
+    expect(r.client.sendRace(pb.ClientMsg(raceReady: pb.RaceReady(race: 3))), isTrue);
+    expect(r.ws.sent.last.hasRaceReady(), isTrue);
+    r.ws.server(
+      pb.ServerMsg(
+        raceOpen: pb.RaceOpen(race: 3, track: 1, startMs: Int64(5000), from: 4, laps: 2, phase: pb.RacePhase.RACE_OPEN, people: 1),
+      ),
+    );
+    r.ws.server(pb.ServerMsg(raceState: pb.RaceState(race: 3, rows: [pb.RaceRow(i: 0, lap: 1, ms: -1, best: -1)])));
+    expect(r.client.raceOpen?.race, 3);
+    expect([for (final m in r.client.raceIn) m.whichBody()], [pb.ServerMsg_Body.raceOpen, pb.ServerMsg_Body.raceState]);
+    r.ws.server(pb.ServerMsg(raceOpen: pb.RaceOpen(race: 3, phase: pb.RacePhase.RACE_NONE)));
+    expect(r.client.raceOpen, isNull);
+  });
+
+  test('v8: races stay local on an older server', () {
+    final r = Rig();
+    r.client.start(0);
+    r.ws.onOpen();
+    r.ws.server(pb.ServerMsg(welcome: pb.Welcome(protocol: 5, serverMs: Int64(r.wall))));
+    r.ws.server(pb.ServerMsg(room: pb.Room(city: 1, slot: 3)));
+    expect(r.client.racesOn, isFalse);
+    final n = r.ws.sent.length;
+    expect(r.client.sendRace(pb.ClientMsg(raceReady: pb.RaceReady(race: 3))), isFalse);
+    expect(r.ws.sent, hasLength(n));
+  });
+
   test('signal and note keys exist', () {
     expect(signalKey(pb.SignalKind.SIGNAL_FOLLOW_ME).key, 'coopSig_followMe');
     expect(noteKey(pb.NoteKind.NOTE_SHORTCUT).key, 'coopNote_shortcut');
