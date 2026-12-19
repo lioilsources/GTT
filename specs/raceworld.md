@@ -292,7 +292,8 @@ zve jako dosud na památku (`coopSig_inviteRace`, `THING_LANDMARK`).
   ukáže se důvod. Pak `Signal{INVITE_RACE, to, thing: THING_RACE}` (komu i komu kolem jako ostatní
   pozvánky).
 - **Příjem:** karta pozvánky (`coopGo`, `coopNotNow`) jako u ostatních pozvánek; trať mimo seznam města
-  = pozvánka se zahodí. `coopGo` → `ACCEPT` a přihláška do otevřeného závodu místnosti na té trati
+  = pozvánka se zahodí. Karta nabídky (`raceOfferTitle`) téhož závodu se po ní už neukáže (jedna karta;
+  pozvánka přijde po `RaceOpen` téhož vypsání). `coopGo` → `ACCEPT` a přihláška do otevřeného závodu místnosti na té trati
   (jako `raceGo`); když už otevřený není, toast `raceBusy` a tichá navigace na start té trati. Pozvánka
   bez závodu nedává žádnou výhodu: pole, rošt i odměny jsou stejné jako z nabídky.
 - **Zvoucí po `ACCEPT`:** jen toast `coopInviteGoing` (do závodu už je přihlášený, navigace se nemění).
