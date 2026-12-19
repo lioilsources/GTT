@@ -1,6 +1,6 @@
 # Závod ve světě (klient)
 
-**version: 2** · P1 (průběh, rošt, kontroly, mimo trať, protisměr, návrat, derby sám; scénáře
+**version: 3** · P1 (průběh, rošt, kontroly, mimo trať, protisměr, návrat, derby sám; scénáře
 `scenarios/race/`) + P2 (kreslení, HUD, aplikace Závody, mapa, zvuk) · pravidla P0 `specs/race.md`
 (modul `race`) · plán `Prompts/10-METROPOLE_RACES_PLAN.md` kap. 3, 6, 6a, 7, 8, 9 · pod-plán
 `plans/M28_ZAVODY.md` · navazuje na `specs/citypack.md` v8 (`races.pb`), `specs/economy.md` v6
@@ -8,7 +8,8 @@
 (střih), `specs/flow.md` (vyproštění) · parita F-226 (průběh), F-227 (HUD a výsledky), F-228
 (aplikace Závody, mapa, Nastavení), F-229 (derby sám) · v2 (M28-R4): hostitel Spolu nad
 `specs/coop.md` v8 (protokol 6), nabídka a pilulka cizího závodu, přihláška, derby mezi lidmi, konec
-z `RaceEnd`, rekordy tratí · parita F-230
+z `RaceEnd`, rekordy tratí · parita F-230 · v3 (M28-R5): pozvánka `INVITE_RACE` s tratí
+(`specs/coop.md` v9, `THING_RACE`), odveta přes server · parita F-233
 
 ## Účel
 
@@ -275,6 +276,30 @@ trati `raceRecordLine` (`time`, `name`) rekordu trati z `Board.races` (ptá se `
 **Výpadek spojení** během závodu: hostitel přepne na místní dojetí (`shared = false`): konec se spočítá
 jako sám proti počítači a výsledek je místní (server mezitím hráče po `race.away_s` vyřadí).
 
+## Pozvánka na závod (v3, M28-R5)
+
+Plán kap. 3 cesta 2: pozvánka v kole signálů dělá totéž co tlačítko `raceAnnounce` a nese trať.
+Platí, jen když závody jdou přes server (Spolu připojené, server protokolu 6); jinak kolo signálů
+zve jako dosud na památku (`coopSig_inviteRace`, `THING_LANDMARK`).
+
+- **Věc pozvánky** = trať `THING_RACE` (index v `races.yaml` města): je-li v místnosti závod ve fázi
+  `open` (cizí nebo vlastní), jeho trať; jinak trať, jejíž start je autu nejblíž (vzdušně). Město bez
+  tratí: tlačítko je neaktivní. Text tlačítka, toastu i karty `coopSig_inviteRaceTrack` (`track` = jméno
+  trati), na kartě jako u ostatních pozvánek `coopInviteFrom`.
+- **Odeslání:** nejdřív akce jako `raceAnnounce` na té trati (se srážkami podle posledního přepínače
+  aplikace Závody): bez závodu v místnosti vypsání (`RaceNew`), s otevřeným cizím přihláška, s vlastním
+  nic. Když to nejde (`raceBusy`, `raceWantedBlock`, závod místnosti už jede), pozvánka se nepošle a
+  ukáže se důvod. Pak `Signal{INVITE_RACE, to, thing: THING_RACE}` (komu i komu kolem jako ostatní
+  pozvánky).
+- **Příjem:** karta pozvánky (`coopGo`, `coopNotNow`) jako u ostatních pozvánek; trať mimo seznam města
+  = pozvánka se zahodí. `coopGo` → `ACCEPT` a přihláška do otevřeného závodu místnosti na té trati
+  (jako `raceGo`); když už otevřený není, toast `raceBusy` a tichá navigace na start té trati. Pozvánka
+  bez závodu nedává žádnou výhodu: pole, rošt i odměny jsou stejné jako z nabídky.
+- **Zvoucí po `ACCEPT`:** jen toast `coopInviteGoing` (do závodu už je přihlášený, navigace se nemění).
+- **Odveta** `raceRematch` (výsledky) je `raceAnnounce` téže trati se stejnou volbou srážek: se Spolu
+  tedy `RaceNew`, který ve fázi `done` závod místnosti nahradí (`specs/coop.md` v8); ostatním přijde
+  nabídka jako u každého vypsání.
+
 ## Čísla (`race`, P1 a P2)
 
 | klíč | význam | default |
@@ -318,3 +343,5 @@ Hodnoty nahrává W (vedoucí klient), F je přehraje.
   protisměr, návrat, konec a výsledky, odměny a uložení, derby sám, kreslení, aplikace, mapa.
 - 2 – závod Spolu (M28-R4, W vede): hostitel Spolu (zrcadlo, `done` z `RaceEnd`), nabídka a pilulka
   cizího závodu, přihláška, odmítnutí, derby mezi lidmi, rekordy tratí, výpadek spojení.
+- 3 – pozvánka na závod (M28-R5): `INVITE_RACE` s tratí (`THING_RACE`, `specs/coop.md` v9) vypíše
+  nebo přihlásí jako `raceAnnounce`, karta pozvánky přihlásí do závodu místnosti; odveta přes server.

@@ -219,6 +219,11 @@ func Cases() *File {
 				server(obj{"raceEnd": obj{"race": 9, "order": arr{0}}}),
 				server(obj{"board": obj{"city": 1, "races": arr{obj{"track": 0, "all": obj{"id": b64(16, 5), "name": obj{"num": 2}, "ms": 300000, "lapMs": 99000}}}}}),
 			)},
+			{Name: "encode v9: race invitation with the track", Config: obj{}, Steps: steps(
+				client(obj{"signal": obj{"kind": "SIGNAL_INVITE_RACE", "thing": obj{"kind": "THING_RACE", "index": 2}}}),
+				client(obj{"signal": obj{"kind": "SIGNAL_INVITE_RACE", "to": 5, "thing": obj{"kind": "THING_RACE"}}}),
+				server(obj{"signal": obj{"from": 4, "signal": obj{"kind": "SIGNAL_INVITE_RACE", "thing": obj{"kind": "THING_RACE", "index": 1}}}}),
+			)},
 			{Name: "table move as numbers", Config: obj{}, Steps: steps(
 				act("move", "game", "piskvorky", "action", obj{"by": "player", "cell": 112}),
 				act("move", "game", "ctyri", "action", obj{"by": "ai", "col": 6}),
