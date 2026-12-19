@@ -92,7 +92,8 @@ Každý snímek světa (po kroku fyziky) s polohou auta `{x, y, heading, speed, 
 - **Vynechaná kontrola:** auto na trati (ne mimo) má průmět `s` dál než `race.missed_cp_m` za bodem
   očekávané kontroly (ve směru jízdy, v témže kole) → stav **vynechal**: text `raceMissedCp`, šipka a
   čára k bodu kontroly. Skončí projetím té kontroly nebo návratem.
-- **Mimo trať** (Z15): `dist > race.off_track_m`, nebo vrstva auta ≠ vrstva úseku průmětu → hned
+- **Mimo trať** (Z15): `dist > race.off_track_m`, nebo skupina vrstvy auta ≠ skupina úseku průmětu
+  (nájezd na most se s vrstvou čáry nemusí krýt metr po metru) → hned
   text `raceOffTrack` a šipka zpět k průmětu. Trvá-li to déle než `race.off_track_s` (herní čas),
   **návrat**.
 - **Protisměr:** úhel mezi natočením auta a směrem úseku průmětu větší než `race.wrong_way_rad` při
