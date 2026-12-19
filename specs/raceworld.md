@@ -178,10 +178,14 @@ Jen se srážkami (`collisions`):
   obdélníky, brána: příčka nad startem s pěti světly (`lightOn|lightOff`); stejných pět světel velce
   v HUD nahoře během `lights`.
 - **Jezdci počítače** jako cizí auta Spolu (`specs/coop.md` „Kreslení“) bez kroužku, auto
-  `cars.start_car` v barvě `color.race.ai`, bez srážek průsvitně `race.ai_alpha`; jméno se štítkem
-  nad autem do `race.label_m`.
+  `carIds[(3k + 1) mod N]` (pořadí `content/cars/`), lak `k mod 6 + 1`, bez srážek průsvitně
+  `race.ai_alpha`; jméno se štítkem `raceAiTag` nad autem do `race.label_m`.
+- **Jméno jezdce** `k`: `raceAiName` (`specs/race.md`), přídavné jméno `coopAdj_i` a podstatné
+  `coopNoun_j`. Když už `i` má jezdec s menším `k`, bere se první volné `(i + 1) mod A`, … (A =
+  počet přídavných jmen) – jména v jednom závodě se neopakují.
 - **Věž pořadí** u levého okraje: pozice, barevná tečka (hráč `color.race.me`, počítač
-  `color.race.ai`), jméno, odstup na poslední společné kontrole (`+1.2 s`, kolo navíc `+1 kolo`). Na
+  `color.race.ai`), jméno, odstup na poslední společné kontrole (`+1.2 s`, kolo navíc `+1 kolo`; záporný se
+  nezobrazuje). Na
   výšku první tři a hráč se sousedy, nejvýš `race.tower_rows_portrait` řádků; na šířku všech 8.
 - **Pilulka závodu:** pozice `racePos`, kolo `raceLap`, čas; mezičas a poškození pod ní.
 - **Šipky na okraji** k nejbližšímu jezdci před hráčem a za ním (jako šipky k lidem Spolu).
