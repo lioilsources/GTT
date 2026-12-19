@@ -14,7 +14,7 @@ pokyn Ol1na.
 | R2 | závod sám proti počítači (W, pak F): P0 `race` a vektory, rošt, semafor, čára, věž pořadí, výsledky, licence, odměna, uložení, aplikace Závody, mapa (kap. 3, 5–9) | hotovo (P0, W, F) |
 | R3 | tratě zbylých 20 měst, nové balíčky (kap. 4.5) | todo |
 | R4 | závody Spolu: protokol 6, server (jeden závod na město, plno, meze, rekordy tratí) (kap. 10) | server a W hotové; F zbývá (poznámka níže) |
-| R5 | výzvy a trofeje: `INVITE_RACE` s tratí, odveta, poháry, Pas, Polička, vypínač nabídek, pódium (kap. 8) | trofeje hotové (W, F); pozvánka zbývá |
+| R5 | výzvy a trofeje: `INVITE_RACE` s tratí, odveta, poháry, Pas, Polička, vypínač nabídek, pódium (kap. 8) | trofeje hotové (W, F); pozvánka: `specs/raceworld.md` v3, F-233 (#817) |
 | R6 | ladění: úrovně počítače, odměny, čitelnost čáry, výkon, ovladač | todo |
 | R7 | srážky (derby): op `damage`, nárazy v `aiPos`, fyzika, HUD poškození, sestřely (kap. 6a) | todo |
 
@@ -47,7 +47,7 @@ počítači smí hned po R2); R6 nakonec.
 | R2 | shared/race-p0, shared/race-world-spec (#803), web/race-solo (#804), flutter/race-solo (#810) | hotovo: P0, W i F (`specs/raceworld.md` v1, scénáře `scenarios/race/` přehrané v obou klientech, parita F-226–F-229 done) |
 | R3 | shared/races-tracks-europe, shared/races-tracks-r3-asia, shared/races-r3-tehran-bangkok | hotovo, čeká na Ol1na (náhledy, K10): všech 20 měst, 60 tratí (Havana, Paříž, Londýn, Berlín, Řím; Tokio, Moskva, Istanbul, Rio, Hongkong; Teherán, Jakarta, Buenos Aires, Mexiko, Bangkok), autopilot 0 respawnů a 0 vyproštění, nové balíčky a city bundly |
 | R4 | #809, #811, shared/races-coop (#812), web/races-coop (#815) | server a W hotové (`specs/coop.md` v8, `specs/raceworld.md` v2 „Závod Spolu“, parita F-086 a F-230 web done); F zbývá, viz poznámka k portu. Nasazení serveru dělá Ol1n (`docs/coop.md`) |
-| R5 | shared/races-r5-trophies (#814), web/races-r5-trophies (#818), flutter/races-r5-trophies (#819) | trofeje hotové v W i F (`specs/racecups.md` v1, parita F-231, F-232): poháry, Mistr města, Grand Tour, počítadla, Pas, Polička, fotka z pódia; zbývá pozvánka `INVITE_RACE` s tratí |
+| R5 | shared/races-r5-trophies (#814), web/races-r5-trophies (#818), flutter/races-r5-trophies (#819) | trofeje hotové v W i F (`specs/racecups.md` v1, parita F-231, F-232): poháry, Mistr města, Grand Tour, počítadla, Pas, Polička, fotka z pódia; pozvánka `INVITE_RACE` zvlášť (#817, F-233) |
 | R6 | – | todo |
 | R7 | – | todo |
 
@@ -149,5 +149,5 @@ pravidla jsou v `specs/raceworld.md` v2 „Závod Spolu“ (parita F-230), zprá
 do uložení měst. Fotka z pódia se kreslí znovu z dat (barvy aut, konfety z PRNG se seedem času), proto
 v zařízení zabere pár bajtů. Polička je jen zobrazení (`shops` beze změny). Počítadlo „Držitel
 rekordu“ ve W přičítá toast rekordu dne/trati Spolu (`noteDayRecord`); F má háček
-`RaceController.noteDayRecord` a zapojí ho port R4. Pozvánka `INVITE_RACE` s tratí zbývá
-(kap. 3, cesta 2; mění `specs/coop.md`).
+`RaceController.noteDayRecord` a zapojí ho port R4. Pozvánka `INVITE_RACE` s tratí běží zvlášť
+(`specs/raceworld.md` v3, parita F-233, #817).
