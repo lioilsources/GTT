@@ -3019,5 +3019,18 @@
   "raceLive": "Racing now: {track}",
   "@raceLive": {"placeholders":{"track":{"type":"String"}}},
   "raceBestLine": "Best {time} · lap {lap}",
-  "@raceBestLine": {"placeholders":{"lap":{"type":"String"},"time":{"type":"String"}}}
+  "@raceBestLine": {"placeholders":{"lap":{"type":"String"},"time":{"type":"String"}}},
+  "raceTrophyCup": "New cup: {cup} · {track}",
+  "@raceTrophyCup": {"placeholders":{"cup":{"type":"String"},"track":{"type":"String"}}},
+  "raceTrophyNew": "New trophy: {name}",
+  "@raceTrophyNew": {"placeholders":{"name":{"type":"String"}}},
+  "racePodiumPhoto": "Podium photo saved to the Passport",
+  "racePodiumPhotos": "Podium photos",
+  "racePodiumCard": "{track} · place {place} · {date}",
+  "@racePodiumCard": {"placeholders":{"date":{"type":"String"},"place":{"type":"String"},"track":{"type":"String"}}},
+  "raceTourProgress": "{done}/{of} cities",
+  "@raceTourProgress": {"placeholders":{"done":{"type":"String"},"of":{"type":"String"}}},
+  "raceCupHolderHint": "Spolu only",
+  "raceCupsNone": "No race yet. Start one in the Races app on your phone.",
+  "raceShelfCups": "Race cups"
 }

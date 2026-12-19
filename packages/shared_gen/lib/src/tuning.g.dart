@@ -16643,6 +16643,8 @@ class TuningRace {
         markerM = r.d('marker_m'),
         towerRowsPortrait = r.i('tower_rows_portrait'),
         podiumS = r.d('podium_s'),
+        podiumPhotosMax = r.i('podium_photos_max'),
+        podiumConfetti = r.i('podium_confetti'),
         beepHz = r.d('beep_hz'),
         beepMs = r.i('beep_ms'),
         goHz = r.d('go_hz'),
@@ -16759,6 +16761,12 @@ class TuningRace {
 
   double podiumS;
 
+  /// podium photos kept in the device (specs/racecups.md)
+  int podiumPhotosMax;
+
+  /// confetti pieces on a podium photo
+  int podiumConfetti;
+
   /// light beep (synthesised)
   double beepHz;
 
@@ -16826,6 +16834,8 @@ class TuningRace {
         'marker_m': markerM,
         'tower_rows_portrait': towerRowsPortrait,
         'podium_s': podiumS,
+        'podium_photos_max': podiumPhotosMax,
+        'podium_confetti': podiumConfetti,
         'beep_hz': beepHz,
         'beep_ms': beepMs,
         'go_hz': goHz,

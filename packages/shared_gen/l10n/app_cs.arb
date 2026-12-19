@@ -2668,5 +2668,14 @@
   "raceTier3": "A",
   "raceTier4": "S",
   "raceLive": "Právě jede: {track}",
-  "raceBestLine": "Rekord {time} · kolo {lap}"
+  "raceBestLine": "Rekord {time} · kolo {lap}",
+  "raceTrophyCup": "Nový pohár: {cup} · {track}",
+  "raceTrophyNew": "Nová trofej: {name}",
+  "racePodiumPhoto": "Fotka z pódia je v Pasu",
+  "racePodiumPhotos": "Fotky z pódia",
+  "racePodiumCard": "{track} · {place}. místo · {date}",
+  "raceTourProgress": "{done}/{of} měst",
+  "raceCupHolderHint": "jen ve Spolu",
+  "raceCupsNone": "Zatím žádný závod. Vypiš ho v aplikaci Závody v telefonu.",
+  "raceShelfCups": "Poháry ze závodů"
 }
