@@ -480,6 +480,11 @@ export class Race {
   }
 
   private readonly drivers = new Map<number, { key: string; d: RaceDriver }>();
+
+  /** Drops the cached drivers (a Spolu mirror reordered its hits to the server's order). */
+  forgetDrivers(): void {
+    this.drivers.clear();
+  }
   private lapLine: RaceLine | null = null;
 
   private reset(): void {

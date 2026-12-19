@@ -13,7 +13,7 @@ pokyn Ol1na.
 | R1 | tratě NYC a Prahy: `races.yaml`, schéma, stavba a validace v `citypack`, `races.pb`, náhledy (kap. 4) | todo |
 | R2 | závod sám proti počítači (W, pak F): P0 `race` a vektory, rošt, semafor, čára, věž pořadí, výsledky, licence, odměna, uložení, aplikace Závody, mapa (kap. 3, 5–9) | hotovo (P0, W, F) |
 | R3 | tratě zbylých 20 měst, nové balíčky (kap. 4.5) | todo |
-| R4 | závody Spolu: protokol 6, server (jeden závod na město, plno, meze, rekordy tratí) (kap. 10) | todo |
+| R4 | závody Spolu: protokol 6, server (jeden závod na město, plno, meze, rekordy tratí) (kap. 10) | wip: server hotov (`specs/coop.md` v8); W klient a F zbývá |
 | R5 | výzvy a trofeje: `INVITE_RACE` s tratí, odveta, poháry, Pas, Polička, vypínač nabídek, pódium (kap. 8) | todo |
 | R6 | ladění: úrovně počítače, odměny, čitelnost čáry, výkon, ovladač | todo |
 | R7 | srážky (derby): op `damage`, nárazy v `aiPos`, fyzika, HUD poškození, sestřely (kap. 6a) | todo |
@@ -46,7 +46,7 @@ počítači smí hned po R2); R6 nakonec.
 | R1 | shared/races-tracks, web/races-tracks-test | čeká na Ol1na (náhledy, K10) |
 | R2 | shared/race-p0, shared/race-world-spec (#803), web/race-solo (#804), flutter/race-solo (#810) | hotovo: P0, W i F (`specs/raceworld.md` v1, scénáře `scenarios/race/` přehrané v obou klientech, parita F-226–F-229 done) |
 | R3 | shared/races-tracks-europe, shared/races-tracks-r3-asia, shared/races-r3-tehran-bangkok | hotovo, čeká na Ol1na (náhledy, K10): všech 20 měst, 60 tratí (Havana, Paříž, Londýn, Berlín, Řím; Tokio, Moskva, Istanbul, Rio, Hongkong; Teherán, Jakarta, Buenos Aires, Mexiko, Bangkok), autopilot 0 respawnů a 0 vyproštění, nové balíčky a city bundly |
-| R4 | – | todo |
+| R4 | shared/races-coop | server a protokol 6 hotové (`specs/coop.md` v8, `specs/raceworld.md` v2 „Závod Spolu“, parita F-230); W klient po něm, F zbývá. Měření níž |
 | R5 | shared/races-r5-trophies | rozpracováno: `specs/racecups.md` v1 (souhrn trofejí P0, Pas, Polička, fotka z pódia), bez pozvánky Spolu (po R4) |
 | R6 | – | todo |
 | R7 | – | todo |
@@ -87,3 +87,51 @@ Port podle poznámky výše: čistá část v `packages/game_loop/lib/src/race_w
 Ladění: `--dart-define=RACE=<id|index>`, `RACE_DERBY=true`, `RACE_PILOT=true` (autopilot) a
 tlačítka tratí v ladicím panelu. Test `app/test/race_test.dart` projede všech 6 tratí NYC a Prahy
 (bez `races.pb` v balíčku se přeskočí).
+
+## R4 – závody Spolu (server)
+
+Protokol 6 (`specs/coop.md` v8 „Závody“), server `server/coop/internal/hub/race.go` nad Go P0
+`internal/race` bez trati, rekordy `race_records` (`internal/store/s6.go`), vektory `encode` v
+`vectors/coop.json`. Rozhodnutí v rámci specifikace:
+
+- Jeden závod na **místnost** (instanci města). Instance má až `room_max` lidí, takže v praxi na město.
+- Server nemá balíčky: `RaceNew` nese `ncp` a `len_dm` z `races.pb` vypisujícího; server je hlídá
+  pásmem `race.len_m.<druh>` (druh z `races.yaml` přes `metro gen` → `City.RaceKinds`) a shodou `fp`
+  přihlášených.
+- `RaceGrid` z plánu je součástí `RaceField` (pole se pošle znovu při každé změně roštu);
+  `RaceDone` není, cíl je uzavření posledního kola v `RaceCp`.
+- `RaceEnd.end_ms` = čas serveru při `done`: všichni klienti řadí jezdce počítače ke stejnému času.
+- Ve fázi `done` nový `RaceNew` starý závod nahradí (odveta hned); `RaceLeave` v `done` = zavřené výsledky.
+- Sestřely mezi lidmi se ve verzi 8 nepočítají (server dostává jen `hp`).
+
+**Měření `coopbots -race`** (místní server, 8 botů, trať 0 NYC, 2 kola, 2026-12-19):
+
+| běh | MB/h na bota (bez TLS) | pole | `RaceEnd` | stejné pořadí | dojeli |
+|---|---|---|---|---|---|
+| `-d 330s` (5 min + rampa) | 5,86 | 8 | – (konec po běhu) | – | 4 |
+| `-d 400s` | 5,75 | 8 | 8 | ano | 4 (zbytek podle postupu) |
+
+Polohy plnou četností: 52,7 přijatých poloh za sekundu na bota (7 soupeřů × 8 Hz). S TLS (~+10 %)
+zhruba 6,3 MB/h, pod rozpočtem 8 MB/h. Test `internal/bots` `TestRaceBotsEightPeople` totéž hlídá
+v procesu (stejné pořadí u všech, rozpočet, žádné zahozené zprávy).
+
+### Poznámka k portu do F (adaptér Spolu)
+
+Vzor je W (`web/src/race/spolu.ts` hostitel, `web/src/race/index.ts` nabídka, pilulka, derby lidí);
+pravidla jsou v `specs/raceworld.md` v2 „Závod Spolu“ (parita F-230), zprávy v `specs/coop.md` v8.
+
+1. `coop_core`: zprávy `raceOpen/Refuse/Field/State/Hit/End` do fronty a událost (dnes je ignoruje
+   `default` ve switchi), `serverProtocol` z `Welcome`, `raceOpen` (poslední, `RACE_NONE` = žádný,
+   po `Room` smazat), odeslání závodních zpráv jen při `joined` a protokolu ≥ 6.
+2. Hostitel Spolu nad Dart `Race` s tratí: zrcadlo podle specifikace, `now()` = čas serveru,
+   `done` jen z `RaceEnd` a výsledky v čase `end_ms` (jinak se pořadí jezdců počítače rozejde).
+   `RaceHost.endAt` (volitelné) čte session při konci.
+3. Id hráče v závodě = `id` zařízení v hex (32 malých znaků), stejně jako `RaceRacer.id`.
+4. `damage` posílat jako `RaceDmg{hp}` nejvýš jednou za `race.derby.dmg_rate_s`. `hits` zrcadla =
+   seznam serveru v pořadí příchodu + vlastní nárazy bez ozvěny (`RaceHit{by: 1}` jako útočník);
+   bez ozvěny do `race.derby.hit_echo_ms` vlastní náraz zahodit. `RaceRow.w_cps/w_ms` přepsat i
+   u vlastního řádku (pořadí vraků). Bez toho se pořadí jezdců počítače v derby rozejde.
+5. Derby lidí: těleso soupeře z poslední přijaté polohy (`PeerTrack.latest`, čas příchodu) posunuté
+   nejvýš o `extrap_ms`; starší než `stale_ms` = duch bez masky.
+6. Kontrola: dvě instance proti místnímu serveru (`go run ./cmd/coop`), stejné pořadí ve výsledcích;
+   W smoke `web/scripts/raceSmoke.ts` ukazuje, co porovnat.

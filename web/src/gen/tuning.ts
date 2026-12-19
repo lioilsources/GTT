@@ -10388,9 +10388,9 @@ export class TuningModelsCableway {
 export class TuningCoop {
   /** a build without a server address has Spolu off anyway */
   enabled: boolean;
-  /** Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5 */
+  /** Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5, 6 = races (M28-R4) */
   protocol: number;
-  /** the server refuses older clients (REFUSE_UPDATE); S3–S5 messages are optional, so 2 still works */
+  /** the server refuses older clients (REFUSE_UPDATE); S3–S5 and race messages are optional, so 2 still works */
   protocolMin: number;
   /** own pose per second while moving */
   sendHz: number;
@@ -15176,6 +15176,8 @@ export class TuningRaceDerby {
   cleanMax: number;
   /** client: two hits of one computer driver closer than this count once */
   hitGapMs: number;
+  /** Spolu client: an own hit without the server's echo by then was refused (dropped) */
+  hitEchoMs: number;
   /** client: a wrecked computer driver disappears after this */
   wreckHideS: number;
 
@@ -15196,6 +15198,7 @@ export class TuningRaceDerby {
     this.aiHitMaxMs = r.i('ai_hit_max_ms');
     this.cleanMax = r.i('clean_max');
     this.hitGapMs = r.i('hit_gap_ms');
+    this.hitEchoMs = r.i('hit_echo_ms');
     this.wreckHideS = r.d('wreck_hide_s');
   }
 
@@ -15217,6 +15220,7 @@ export class TuningRaceDerby {
       ai_hit_max_ms: this.aiHitMaxMs,
       clean_max: this.cleanMax,
       hit_gap_ms: this.hitGapMs,
+      hit_echo_ms: this.hitEchoMs,
       wreck_hide_s: this.wreckHideS,
     };
   }

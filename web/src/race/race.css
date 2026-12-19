@@ -284,3 +284,22 @@
     height: 34vh;
   }
 }
+/* Spolu (R4): the pill of the room's open race, below the meetup pill. */
+.race-room-pill {
+  position: absolute;
+  left: 50%;
+  top: calc(env(safe-area-inset-top) + 160px);
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  border: 0;
+  background: var(--color-race-pill);
+  color: var(--color-race-tower-ink);
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: auto;
+}
+.race-room-pill[hidden] {
+  display: none;
+}

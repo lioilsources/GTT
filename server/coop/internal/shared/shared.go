@@ -7,9 +7,9 @@ package shared
 const (
 	// a build without a server address has Spolu off anyway
 	Enabled = true
-	// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5
-	Protocol = 5
-	// the server refuses older clients (REFUSE_UPDATE); S3–S5 messages are optional, so 2 still works
+	// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5, 6 = races (M28-R4)
+	Protocol = 6
+	// the server refuses older clients (REFUSE_UPDATE); S3–S5 and race messages are optional, so 2 still works
 	ProtocolMin = 2
 	// own pose per second while moving
 	SendHz = 8
@@ -248,6 +248,118 @@ const (
 // TableGames: coop.table_games.
 var TableGames = []string{"piskvorky", "ctyri", "reversi", "dama", "mlyn", "sachy"}
 
+// Tuning block race of content/tuning.yaml (the server part, specs/coop.md v8).
+const (
+	// staging point this far before the start line
+	RaceStageM = 250.0
+	// laps = clamp(round(target_m / length), 1, laps_max)
+	RaceTargetM = 7000.0
+	RaceLapsMax = 5
+	// a landmark point = the nearest kept edge within this
+	RaceViaSearchM = 150.0
+	// most distance between checkpoints
+	RaceCpEveryM = 150.0
+	// a node where the track turns more than this gets a checkpoint
+	RaceCpTurnRad = 0.5
+	RaceCpRadiusM = 15.0
+	// straight before the start line
+	RaceGridLenM    = 45.0
+	RaceGridRowM    = 8.0
+	RaceGridWidthM  = 6.0
+	RaceGridTurnRad = 0.15
+	// sharpest turn on a single node
+	RaceTurnMaxRad = 2.4
+	// cars on the grid, people + computer; also the most people in a race
+	RaceField = 8
+	// entries open T0 − 90 s … T0 − 30 s; skipped when alone or offline
+	RaceOfferS = 60
+	// time to reach the grid once entries close
+	RaceGatherS      = 30
+	RaceLightsS      = 5
+	RaceLightsStepMs = 1000
+	// farther by road than this: cut to the staging point
+	RaceStageFarM = 500.0
+	// farther from the track line than this = off track
+	RaceOffTrackM = 25.0
+	// off track this long = cut back to the last checkpoint
+	RaceOffTrackS = 3.0
+	// a car in the grid zone slower than this takes the next free slot
+	RaceGridStopMps   = 2.0
+	RaceFinishWindowS = 45
+	RaceTimeCapS      = 600
+	RaceWrongWayS     = 2.0
+	RaceAwayS         = 20
+	RaceClockTolMs    = 2000
+	RaceStateHz       = 2
+	RaceLineWidthM    = 2.0
+	RaceChevronM      = 20.0
+	RaceLineAheadM    = 600.0
+	RaceLineFarAlpha  = 0.25
+	// Client in the world (specs/raceworld.md, P1 and P2).
+	// a slow car this close to a grid slot takes the next free slot
+	RaceGridZoneM = 10.0
+	// the car is projected on the line within this of its last projection
+	RaceProjectWindowM = 150.0
+	// projected this far past the expected checkpoint = missed
+	RaceMissedCpM = 40.0
+	// heading against the track direction by more than this …
+	RaceWrongWayRad = 1.9
+	// … while moving at least this fast
+	RaceWrongWayMinMps = 1.0
+	// the start-line context action within this
+	RaceMarkerM           = 25.0
+	RaceTowerRowsPortrait = 5
+	RacePodiumS           = 5.0
+	// podium photos kept in the device (specs/racecups.md)
+	RacePodiumPhotosMax = 12
+	// confetti pieces on a podium photo
+	RacePodiumConfetti = 40
+	// light beep (synthesised)
+	RaceBeepHz = 660.0
+	RaceBeepMs = 160
+	// start tone
+	RaceGoHz = 1320.0
+	RaceGoMs = 450
+	// computer driver without collisions (a ghost)
+	RaceAiAlpha = 0.7
+	// name tag over a computer driver up to this distance
+	RaceLabelM = 120.0
+	// a tap this close to a start on the phone map navigates there
+	RaceMapTapPx = 24.0
+	RaceDerbyHp  = 1000
+	// dm/s; softer touches do no damage
+	RaceDerbyDvMin     = 30
+	RaceDerbyDmgPerDms = 4
+	RaceDerbySidePm    = 1300
+	RaceDerbyWallPm    = 700
+	RaceDerbySlowFrom  = 500
+	// top speed at hp, per mille
+	RaceDerbySlowPm    = 700
+	RaceDerbyExtrapMs  = 250
+	RaceDerbyStaleMs   = 400
+	RaceDerbyGraceS    = 3
+	RaceDerbyDmgRateS  = 1
+	RaceDerbyAiHitsMax = 40
+	// a hit slows a computer driver to half speed for 2 × dv × this ms …
+	RaceDerbyAiHitMsPerDms = 20
+	// … at most
+	RaceDerbyAiHitMaxMs = 3000
+	RaceDerbyCleanMax   = 100
+	// client: two hits of one computer driver closer than this count once
+	RaceDerbyHitGapMs = 300
+	// Spolu client: an own hit without the server's echo by then was refused (dropped)
+	RaceDerbyHitEchoMs = 3000
+	// client: a wrecked computer driver disappears after this
+	RaceDerbyWreckHideS = 3.0
+)
+
+// RaceLenM: race.len_m, the lap length band of each track kind in metres.
+var RaceLenM = map[string][2]float64{
+	"short": {2000, 3500},
+	"eight": {3500, 6000},
+	"grand": {7000, 12000},
+}
+
 // Cities in CityId order; Join.city and the vectors index this list.
 var Cities = []City{
 	{
@@ -387,6 +499,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Hudson Yards", "Hell's Kitchen", "Garment District", "Theater District", "Central Park South", "Midtown", "Murray Hill", "Kips Bay", "Tudor City", "Midtown East", "Turtle Bay", "Sutton Place", "Chelsea", "Flatiron", "Gramercy", "Stuyvesant Town", "Kips Bay", "Central Park", "Lincoln Square", "Upper West Side", "Upper East Side", "Carnegie Hill", "East Harlem", "Yorkville", "Battery Park City", "Financial District", "Civic Center", "Tribeca", "Chinatown", "Little Italy", "SoHo", "Lower East Side", "West Village", "Greenwich Village", "East Village", "Meatpacking District", "DUMBO", "Williamsburg", "Long Island City", "Roosevelt Island"},
 		Races:     []string{"nyc_midtown", "nyc_broadway_eight", "nyc_manhattan_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "prague", OriginLat: 50.0875, OriginLon: 14.4213,
@@ -479,6 +592,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Josefov", "Staré Město", "Hradčany", "Malá Strana", "Vyšehrad", "Nové Město", "Vinohrady", "Žižkov", "Karlín", "Letná", "Holešovice", "Smíchov"},
 		Races:     []string{"prague_new_town", "prague_vinohrady_eight", "prague_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "tokyo", OriginLat: 35.6812, OriginLon: 139.7671,
@@ -561,6 +675,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Marunouchi", "Kōkyo", "Ginza", "Nihonbashi", "Tsukiji", "Shimbashi", "Kasumigaseki", "Akasaka", "Roppongi", "Kudan", "Kanda", "Akihabara", "Ueno", "Asakusa", "Oshiage", "Ryōgoku"},
 		Races:     []string{"tokyo_ginza", "tokyo_palace_eight", "tokyo_sumida_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "moscow", OriginLat: 55.7539, OriginLon: 37.6208,
@@ -648,6 +763,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Kremlin", "Kitay-gorod", "Tverskoy", "Meshchansky", "Basmanny", "Taganka", "Zamoskvorechye", "Yakimanka", "Khamovniki", "Arbat", "Presnensky"},
 		Races:     []string{"moscow_manege", "moscow_zamoskvorechye", "moscow_garden_ring"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "istanbul", OriginLat: 41.0175, OriginLon: 28.974,
@@ -742,6 +858,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Sultanahmet", "Eminönü", "Beyazıt", "Kumkapı", "Aksaray", "Fatih", "Karaköy", "Galata", "Cihangir", "Beyoğlu", "Taksim", "Kabataş", "Beşiktaş", "Ortaköy", "Beylerbeyi", "Kuzguncuk", "Üsküdar", "Harem", "Kadıköy"},
 		Races:     []string{"istanbul_galata", "istanbul_sultanahmet", "istanbul_bosphorus"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "rio", OriginLat: -22.94, OriginLon: -43.19,
@@ -830,6 +947,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Saúde", "Lapa", "Centro", "Cidade Nova", "Glória", "Catete", "Cosme Velho", "Laranjeiras", "Santa Teresa", "Flamengo", "Humaitá", "Urca", "Leme", "Ipanema", "Copacabana", "Botafogo", "Lagoa", "Jardim Botânico", "Corcovado"},
 		Races:     []string{"rio_copacabana", "rio_arpoador_eight", "rio_centro_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "hongkong", OriginLat: 22.286, OriginLon: 114.161,
@@ -921,6 +1039,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Sheung Wan", "Central", "Mid-Levels", "The Peak", "Admiralty", "Wan Chai", "Happy Valley", "Causeway Bay", "Tin Hau", "Tsim Sha Tsui", "Hung Hom", "Jordan", "Yau Ma Tei", "Mong Kok", "Prince Edward"},
 		Races:     []string{"hongkong_central", "hongkong_kowloon_eight", "hongkong_island_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "havana", OriginLat: 23.138, OriginLon: -82.37,
@@ -997,6 +1116,7 @@ var Cities = []City{
 		},
 		Districts: []string{"El Morro", "La Cabaña", "Casablanca", "San Isidro", "Habana Vieja", "Prado", "Barrio Chino", "Cayo Hueso", "Centro Habana", "La Rampa", "Plaza de la Revolución", "El Carmelo", "Almendares", "Vedado"},
 		Races:     []string{"havana_old_town", "havana_vedado_eight", "havana_malecon_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "paris", OriginLat: 48.8656, OriginLon: 2.3212,
@@ -1083,6 +1203,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Île de la Cité", "Île Saint-Louis", "Montmartre", "Pigalle", "Saint-Lazare", "Opéra", "Grands Boulevards", "République", "Étoile", "Champs-Élysées", "Trocadéro", "Gros-Caillou", "Invalides", "Louvre", "Bastille", "Le Marais", "Saint-Germain-des-Prés", "Quartier latin", "Luxembourg"},
 		Races:     []string{"paris_louvre_opera", "paris_seine_eight", "paris_tour_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "london", OriginLat: 51.5073, OriginLon: -0.1277,
@@ -1174,6 +1295,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Charing Cross", "Tower Hill", "Hyde Park", "Belgravia", "Mayfair", "St James's", "Westminster", "Soho", "Covent Garden", "Bloomsbury", "Holborn", "City of London", "South Bank", "Lambeth", "London Bridge", "Southwark", "Bermondsey"},
 		Races:     []string{"london_westminster", "london_bridges_eight", "london_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "berlin", OriginLat: 52.518, OriginLon: 13.4,
@@ -1260,6 +1382,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Regierungsviertel", "Tiergarten", "Potsdamer Platz", "Museumsinsel", "Friedrichstadt", "Spandauer Vorstadt", "Alexanderplatz", "Rosenthaler Vorstadt", "Prenzlauer Berg", "Fischerinsel", "Kreuzberg", "Luisenstadt", "Friedrichshain", "Wrangelkiez"},
 		Races:     []string{"berlin_tiergarten", "berlin_linden_eight", "berlin_wall_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "rome", OriginLat: 41.896, OriginLon: 12.483,
@@ -1345,6 +1468,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Borgo", "Prati", "Gianicolo", "Trastevere", "Testaccio", "Villa Borghese", "Tridente", "Esquilino", "Ludovisi", "Trevi", "Centro Storico", "Ghetto", "Fori Imperiali", "Monti", "Colosseo", "Palatino", "Aventino", "Caracalla"},
 		Races:     []string{"rome_colosseum", "rome_tiber_eight", "rome_seven_hills_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "tehran", OriginLat: 35.7, OriginLon: 51.4,
@@ -1430,6 +1554,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Azadi", "Tarasht", "Tohid", "University", "Laleh Park", "Keshavarz", "Valiasr", "Haft-e Tir", "Ferdowsi", "Baharestan", "Amirieh", "Hasan Abad", "Arg", "Bazaar", "Yusef Abad", "Abbas Abad", "Vanak"},
 		Races:     []string{"tehran_laleh_park", "tehran_valiasr_eight", "tehran_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "jakarta", OriginLat: -6.1754, OriginLon: 106.8272,
@@ -1516,6 +1641,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Sunda Kelapa", "Kota Tua", "Glodok", "Mangga Besar", "Tamansari", "Pasar Baru", "Harmoni", "Medan Merdeka", "Senen", "Tanah Abang", "Thamrin", "Cikini", "Menteng", "Setiabudi", "Semanggi", "Senayan"},
 		Races:     []string{"jakarta_monas", "jakarta_kota_tua_eight", "jakarta_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "buenosaires", OriginLat: -34.608, OriginLon: -58.378,
@@ -1602,6 +1728,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Reserva Ecológica", "La Boca", "Barracas", "Puerto Madero", "Constitución", "San Telmo", "Balvanera", "Monserrat", "Microcentro", "San Nicolás", "Palermo", "Retiro", "Recoleta"},
 		Races:     []string{"buenosaires_9_de_julio", "buenosaires_puerto_madero_eight", "buenosaires_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "mexicocity", OriginLat: 19.426, OriginLon: -99.158,
@@ -1688,6 +1815,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Bosque de Chapultepec", "Condesa", "Roma", "Doctores", "Zona Rosa", "Cuauhtémoc", "Juárez", "Tabacalera", "San Rafael", "Guerrero", "Alameda", "Centro Histórico"},
 		Races:     []string{"mexicocity_condesa", "mexicocity_reforma_eight", "mexicocity_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "bangkok", OriginLat: 13.742, OriginLon: 100.515,
@@ -1780,6 +1908,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Thonburi", "Banglamphu", "Rattanakosin", "Wat Saket", "Pak Khlong Talat", "Sampeng", "Yaowarat", "Talat Noi", "Hua Lamphong", "Siam", "Ratchaprasong", "Sam Yan", "Lumphini", "Bang Rak", "Silom", "Sathorn"},
 		Races:     []string{"bangkok_rattanakosin", "bangkok_yaowarat_eight", "bangkok_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "mumbai", OriginLat: 18.945, OriginLon: 72.82,
@@ -2253,6 +2382,7 @@ type City struct {
 	Spots                          []Spot   // spots.yaml order (THING_SPOT)
 	Districts                      []string // districts.yaml order (THING_DISTRICT)
 	Races                          []string // races.yaml ids in file order (Prompts/10 4.3); nil without races
+	RaceKinds                      []string // races.yaml kind per race (short, eight, grand): the RaceLenM band
 }
 
 // Place is an id with a position.

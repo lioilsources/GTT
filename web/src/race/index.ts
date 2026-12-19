@@ -1,7 +1,9 @@
 // Races in client W (specs/raceworld.md, M28-R2): tracks from races.pb, announce (Races app,
 // start marker, debug panel, ?race=<id>), staging cut, grid, lights, the run with the session of
 // session.ts, the computer drivers as ghosts (or derby bodies), the HUD, results, rewards and the
-// save. Alone against the computer through LocalRaceHost; the Spolu host (R4) plugs in at `host`.
+// save. Alone against the computer through LocalRaceHost; with Spolu on protocol 6 through the
+// Spolu host (spolu.ts, specs/raceworld.md v2 "Závod Spolu"): offers, the pill, joining, derby
+// between people and the end from RaceEnd.
 import { Box, type Body, type Contact, type Fixture } from 'planck';
 
 import type { CarFleet } from '../cars/fleet';
@@ -9,7 +11,8 @@ import { Autopilot } from '../drive/autopilot';
 import { CAT_BUILDINGS, CAT_CAR, CAT_TRAM } from '../drive/car';
 import { RoutePath } from '../drive/route';
 import type { DriveWorld } from '../drive/driveWorld';
-import { nameWords } from '../coop/names';
+import type { CoopClient, RaceIn } from '../coop/client';
+import { nameText, nameWords } from '../coop/names';
 import type { MessageKey } from '../gen/i18n';
 import { carIdValues, cityIdValues } from '../gen/ids';
 import type { CarSpec, SaveRace } from '../gen/schema';
@@ -36,6 +39,7 @@ import { gapToLeader, raceNames, RaceHud, showResults, towerRows } from './hud';
 import { applyOutcome, gapText, licencePts, raceOutcome, raceTime, utcDay } from './results';
 import { raceAward, raceTier, type RaceRow } from './rules';
 import { RaceSession, type AiPose, type RaceEvent } from './session';
+import { hexId, OUTS, PHASES, SpoluRaceHost, type RaceOpenInfo, type RaceRecordInfo } from './spolu';
 import { raceAudioWake, raceTone } from './sound';
 import { layerGroup, raceConfig, trackDef, type Pose, type TrackDef } from './track';
 
@@ -66,6 +70,10 @@ export interface RaceEnv {
   store: { getItem(k: string): string | null; setItem(k: string, v: string): void } | null;
   /** After the car was moved (spawned): the view rebuilds the car mesh and snaps the camera. */
   onMoved(): void;
+  /** Spolu (R4): the client when there is one; races go through the server on protocol 6. */
+  coop?: () => CoopClient | null;
+  /** Spolu card slot (one card at a time); returns its close, or null without Spolu. */
+  coopCard?: (el: HTMLElement, seconds: number) => (() => void) | null;
 }
 
 export interface RaceApi {
@@ -73,6 +81,8 @@ export interface RaceApi {
   /** A race is announced and not yet closed (the loop sees a world game). */
   readonly active: boolean;
   readonly session: RaceSession | null;
+  /** Ids of the last results in order (smoke tests: both browsers of a Spolu race agree). */
+  readonly lastResult: readonly string[] | null;
   /** Announces a race on a track (by index); false when it cannot start now. */
   announce(track: number, collisions: boolean, opts?: { debug?: boolean }): boolean;
   /** Once per frame after the drive step: stepDt = world dt (0 paused), dt = real dt. */
@@ -132,7 +142,13 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
   let aiNames: string[] = [];
   // The local player id stays after the host closes (results); Spolu players keep their own ids.
   let meId = 'me';
-  const nameOf = (r: { id: string; ai: number }): string => (r.ai < 0 ? (r.id === meId ? t('raceYou') : r.id) : aiNames[r.ai] ?? r.id);
+  // Names of the people in a Spolu race (RaceField), by P0 id.
+  const humanNames = new Map<string, string>();
+  const nameOf = (r: { id: string; ai: number }): string => (r.ai < 0 ? (r.id === meId ? t('raceYou') : humanNames.get(r.id) ?? r.id) : aiNames[r.ai] ?? r.id);
+  const setAiNames = (seed: number, ks: number[]): void => {
+    aiNames = raceNames(seed, ks, words.adjectives, words.nouns)
+      .map((n) => `${t(`coopAdj_${n.adj}` as MessageKey)} ${t(`coopNoun_${n.noun}` as MessageKey)}`);
+  };
 
   // ---------- state
   let host: RaceHost | null = null;
@@ -176,7 +192,8 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
   }, start: () => {} };
   (loop.worldGames as Record<string, WorldMinigame>)['race'] = worldGame;
 
-  // ---------- derby bodies of the computer drivers
+  // ---------- derby bodies of the computer drivers (and of the other people, from PEER_KEY on)
+  const PEER_KEY = 1000;
   const bodies = new Map<number, { body: Body; fixture: Fixture }>();
   const t2 = tuning.traffic, hlAi = (t2.carLengthM * tuning.carScale) / 2, hwAi = (t2.carWidthM * tuning.carScale) / 2;
   const bodyOf = (k: number): { body: Body; fixture: Fixture } => {
@@ -184,7 +201,7 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
     if (!b) {
       const body = drive.world.createBody({ type: 'kinematic', position: { x: 0, y: 0 }, angle: 0 });
       const fixture = body.createFixture({ shape: new Box(hlAi, hwAi), friction: tuning.drive.carFriction, restitution: tuning.drive.carRestitution, filterCategoryBits: CAT_TRAM, filterMaskBits: 0 });
-      body.setUserData({ raceAi: k });
+      body.setUserData(k >= PEER_KEY ? { racePeer: '' } : { raceAi: k });
       bodies.set(k, (b = { body, fixture }));
     }
     return b;
@@ -209,8 +226,8 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
       if (dv >= rt.derby.dvMin) s.contactWall(dv);
       return;
     }
-    const ud = other.getBody().getUserData() as { raceAi?: number } | null;
-    if (!ud || ud.raceAi === undefined) return;
+    const ud = other.getBody().getUserData() as { raceAi?: number; racePeer?: string } | null;
+    if (!ud || (ud.raceAi === undefined && ud.racePeer === undefined)) return;
     const va = other.getBody().getLinearVelocity();
     // Normal from the player towards the driver.
     let nx = n0?.x ?? 0, ny = n0?.y ?? 0;
@@ -227,7 +244,8 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
     const intoP = vp.x * nx + vp.y * ny, intoA = -(va.x * nx + va.y * ny);
     const dv = Math.round(Math.max(0, intoP + intoA) * 10);
     if (dv <= 0) return;
-    s.contactAi(ud.raceAi, dv, intoP >= intoA);
+    if (ud.racePeer !== undefined) s.contactPeer(ud.racePeer, dv, intoP >= intoA);
+    else s.contactAi(ud.raceAi!, dv, intoP >= intoA);
   };
   drive.world.on('begin-contact', onContact);
 
@@ -273,20 +291,35 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
       phone.toast(t(why));
       return false;
     }
+    const room = roomRace();
+    if (room) {
+      // One race per room (spec v2): join the open one instead, or wait for it to end.
+      if (room.phase === 'open') return join(room);
+      phone.toast(t('raceBusy'));
+      return false;
+    }
     raceAudioWake();
     closeResults();
-    def = d;
-    collisions = coll;
     lastCollisions = coll;
-    const h0 = new LocalRaceHost(raceConfig(tuning, d.p0));
     const seed = (Math.random() * 0x100000000) >>> 0;
     const tier = raceTier(rt.license, licence());
+    const c = spoluClient();
+    const h0 = c ? newSpolu(c, d) : new LocalRaceHost(raceConfig(tuning, d.p0));
     h0.announce({ track: d.index, laps: d.laps, collisions: coll, fp: d.fp, tier, seed });
     if (h0.race.s.last !== 'ok') return false;
+    setAiNames(seed, h0.race.s.entries.filter((e) => e.ai >= 0).map((e) => e.ai));
+    begin(d, h0, coll, opts);
+    return true;
+  };
+
+  /** The race state starts (own announce, or the field of a joined Spolu race names the player). */
+  const begin = (d: TrackDef, h0: RaceHost, coll: boolean, opts: { debug?: boolean } = {}): void => {
+    closeResults();
+    closeOffer();
+    def = d;
+    collisions = coll;
     host = h0;
     meId = h0.me;
-    aiNames = raceNames(seed, h0.race.s.entries.filter((e) => e.ai >= 0).map((e) => e.ai), words.adjectives, words.nouns)
-      .map((n) => `${t(`coopAdj_${n.adj}` as MessageKey)} ${t(`coopNoun_${n.noun}` as MessageKey)}`);
     const rec = racePart.records[d.id];
     session = new RaceSession(d, rt, h0, rec ? { ms: rec.ms } : null);
     clock = 0;
@@ -301,7 +334,7 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
     if (opts.debug) {
       // ?race / debug panel: straight onto the front grid slot (no staging).
       place(d.grid[0]!);
-      return true;
+      return;
     }
     const ok = phone.navigateTo(startTarget(d), true);
     const far = !ok || phone.nav.remaining > rt.stageFarM;
@@ -311,8 +344,187 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
         if (session && !session.over) navOn = phone.navigateTo(startTarget(d), true);
       });
     } else navOn = true;
+  };
+
+  // ---------- Spolu (R4, spec v2 "Závod Spolu")
+  let lostAt = -1;
+  const ownRaces = new Set<number>();
+  let lastResult: string[] | null = null;
+  let lastBoard: CoopClient['board'] = null;
+  /** A joined race waiting for the field that names the player. */
+  let pending: { h: SpoluRaceHost; d: TrackDef; coll: boolean } | null = null;
+  const offered = new Set<number>();
+  let offerClose: (() => void) | null = null;
+  let offerRace = 0;
+  const closeOffer = (): void => {
+    offerClose?.();
+    offerClose = null;
+    offerRace = 0;
+  };
+  const spoluClient = (): CoopClient | null => {
+    const c = env.coop?.() ?? null;
+    return c && c.racesOn ? c : null;
+  };
+  const newSpolu = (c: CoopClient, d: TrackDef): SpoluRaceHost => new SpoluRaceHost(
+    raceConfig(tuning, d.p0),
+    { serverNowMs: () => c.serverNowMs(), send: (m) => void c.sendRace(m) },
+    hexId(c.identityId()),
+    rt.derby.dmgRateS * 1000,
+    rt.derby.hitEchoMs,
+  );
+  const openInfo = (v: NonNullable<CoopClient['raceOpen']>): RaceOpenInfo => ({
+    race: v.race, track: v.track, startMs: Number(v.startMs), from: v.from, laps: v.laps, collisions: v.collisions, fp: v.fp,
+    phase: PHASES[v.phase] ?? 'none', people: v.people,
+  });
+  /** The race of the room the player is not in (RaceOpen), or null. */
+  const roomRace = (): RaceOpenInfo | null => {
+    const c = spoluClient();
+    if (!c || !c.raceOpen) return null;
+    const o = openInfo(c.raceOpen);
+    // Racers get no RaceOpen updates of their own race: a race the player was in is never offered,
+    // and an open one past its entry time counts as running.
+    if (o.phase === 'none' || o.phase === 'done' || ownRaces.has(o.race)) return null;
+    if (o.phase === 'open' && c.serverNowMs() >= o.startMs - rt.gatherS * 1000) o.phase = 'gather';
+    if (host instanceof SpoluRaceHost && host.id === o.race) return null;
+    if (pending && pending.h.id === o.race) return null;
+    return o;
+  };
+  const refuseKey = (r: number): 'busy' | 'full' | 'pack' | 'closed' => (r === 2 ? 'full' : r === 3 ? 'pack' : r === 4 ? 'closed' : 'busy');
+  const refuseToast = (why: 'busy' | 'full' | 'pack' | 'closed'): void =>
+    phone.toast(t(why === 'full' ? 'raceFull' : why === 'pack' ? 'raceUpdateCity' : 'raceBusy'));
+
+  /** Joins the open race of the room (raceGo, the pill, the Races app). */
+  const join = (o: RaceOpenInfo): boolean => {
+    const c = spoluClient();
+    const d = tracks[o.track];
+    if (!c || o.phase !== 'open') return false;
+    if (!d || d.fp !== o.fp) {
+      phone.toast(t('raceUpdateCity'));
+      return false;
+    }
+    const why = busyReason();
+    if (why || pending) {
+      phone.toast(t(why ?? 'raceBusy'));
+      return false;
+    }
+    raceAudioWake();
+    closeOffer();
+    const h0 = newSpolu(c, d);
+    h0.join(o, raceTier(rt.license, licence()));
+    pending = { h: h0, d, coll: o.collisions };
     return true;
   };
+
+  const recordToast = (r: RaceRecordInfo | null, h0: SpoluRaceHost): void => {
+    const e = h0.race.s.entries.find((x) => x.id === h0.me && x.ai < 0);
+    if (!r || !e || e.ms < 0) return;
+    if (r.all && r.all.id === h0.me && r.all.ms === e.ms) phone.toast(t('raceRecordAll'));
+    else if (r.day && r.day.id === h0.me && r.day.ms === e.ms) phone.toast(t('raceRecordDay'));
+  };
+
+  const onRaceMsg = (m: RaceIn, c: CoopClient): void => {
+    const own = host instanceof SpoluRaceHost ? host : null;
+    const targets = [own, pending?.h ?? null].filter((x): x is SpoluRaceHost => x !== null);
+    const fit = (race: number): SpoluRaceHost | null => targets.find((x) => x.id === race || x.id === 0) ?? null;
+    switch (m.case) {
+      case 'raceOpen': {
+        const o = openInfo(m.value);
+        const h0 = targets.find((x) => x.id === o.race) ?? (own && own.id === 0 && o.from === c.slot ? own : null);
+        h0?.onOpen(o);
+        if (!h0 && o.phase === 'none' && offerRace === o.race) closeOffer();
+        break;
+      }
+      case 'raceRefuse': {
+        const h0 = fit(m.value.race);
+        if (!h0) break;
+        const why = refuseKey(m.value.reason);
+        h0.onRefuse(m.value.race, why);
+        refuseToast(why);
+        if (pending?.h === h0) pending = null;
+        break;
+      }
+      case 'raceField': {
+        const v = m.value;
+        const h0 = fit(v.race);
+        if (!h0) break;
+        h0.onField({
+          race: v.race, ai: v.ai, level: v.level, seed: v.seed, startMs: Number(v.startMs), laps: v.laps,
+          racers: v.racers.map((r) => ({ id: hexId(r.id), slot: r.slot, tier: r.tier, grid: r.grid, name: r.name ? { adj: r.name.adj, noun: r.name.noun, num: r.name.num } : null })),
+        });
+        for (const r of h0.racers) if (r.name) humanNames.set(r.id, nameText(t, r.name));
+        if (v.ai > 0) setAiNames(v.seed, Array.from({ length: v.ai }, (_, k) => k));
+        if (pending?.h === h0 && h0.racers.some((r) => r.id === h0.me)) {
+          const p = pending;
+          pending = null;
+          begin(p.d, p.h, p.coll);
+        }
+        break;
+      }
+      case 'raceState':
+        if (own && own.id !== 0) own.onState(m.value.rows.map((r) => ({ i: r.i, lap: r.lap, cp: r.cp, cpMs: r.cpMs, ms: r.ms, best: r.best, out: OUTS[r.out] ?? '', hp: r.hp, td: r.td, wCps: r.wCps, wMs: r.wMs })));
+        break;
+      case 'raceHit':
+        if (own && own.id === m.value.race) own.onHit(m.value.k, m.value.ms, m.value.dv, m.value.by);
+        break;
+      case 'raceEnd': {
+        if (!own || own.id !== m.value.race) break;
+        const rec = m.value.record;
+        const info: RaceRecordInfo | null = rec ? {
+          track: rec.track,
+          day: rec.day ? { id: hexId(rec.day.id), name: rec.day.name ?? null, ms: rec.day.ms, lapMs: rec.day.lapMs } : null,
+          all: rec.all ? { id: hexId(rec.all.id), name: rec.all.name ?? null, ms: rec.all.ms, lapMs: rec.all.lapMs } : null,
+        } : null;
+        own.onEnd({ race: m.value.race, order: m.value.order, record: info, endMs: Number(m.value.endMs) });
+        recordToast(info, own);
+        break;
+      }
+    }
+  };
+
+  /** Spolu each frame: messages, lost link, the offer card and the pill. */
+  const spoluFrame = (): void => {
+    const c = env.coop?.() ?? null;
+    if (!c) return;
+    for (const m of c.raceIn.splice(0)) onRaceMsg(m, c);
+    if (host instanceof SpoluRaceHost && !host.lost) {
+      // Link gone for longer than the server's away limit: finish locally (spec "Výpadek spojení").
+      if (c.racesOn) lostAt = -1;
+      else if (lostAt < 0) lostAt = performance.now();
+      else if (performance.now() - lostAt > rt.awayS * 1000) host.lost = true;
+    }
+    if (c.board !== lastBoard) {
+      lastBoard = c.board;
+      appRefresh?.();
+    }
+    const o = session || pending ? null : roomRace();
+    const left = o ? o.startMs - c.serverNowMs() : 0;
+    pill.hidden = !o || o.phase !== 'open';
+    if (o && o.phase === 'open') {
+      const d = tracks[o.track];
+      pill.textContent = t('racePill', { track: d ? title(d) : String(o.track), time: raceTime(Math.max(0, left)).replace(/\.\d$/, '') });
+      const offersOn = (env.store?.getItem(RACE_OFFERS_KEY) ?? '1') !== '0';
+      const calm = !loop.busy && !loop.inWorldGame && !phone.phone.isOpen && !overlays.paused;
+      if (offersOn && calm && d && !offered.has(o.race) && left > rt.gatherS * 1000) {
+        offered.add(o.race);
+        const card = h('div.coop-card.race-offer', {},
+          h('div.coop-card-title', {}, t('raceOfferTitle', { track: title(d) }), o.collisions ? ` · ${t('raceCollisions')}` : ''),
+          h('div', {}, t('raceOfferBody', { km: (d.lengthM / 1000).toFixed(1), laps: o.laps, time: raceTime(left).replace(/\.\d$/, '') })),
+          h('div.coop-row', {},
+            h('button.coop-btn.primary.race-go', { type: 'button', onclick: () => {
+              closeOffer();
+              join(o);
+            } }, t('raceGo')),
+            h('button.coop-btn.race-notnow', { type: 'button', onclick: () => closeOffer() }, t('raceNotNow'))));
+        offerRace = o.race;
+        offerClose = env.coopCard?.(card, Math.max(1, Math.floor((left - rt.gatherS * 1000) / 1000))) ?? null;
+      }
+    } else if (offerClose) closeOffer();
+  };
+  const pill = h('button.pill.race-room-pill', { type: 'button', hidden: true, onclick: () => {
+    const o = roomRace();
+    if (o) join(o);
+  } });
+  env.hud.append(pill);
 
   const closeResults = (): void => {
     results?.close();
@@ -353,6 +565,7 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
   /** Ends the race state: the track opens, bodies go, the HUD hides. */
   const teardown = (): void => {
     if (env.params.has('racepilot')) drive.beforeStep = null;
+    if (host instanceof SpoluRaceHost && host.id > 0) ownRaces.add(host.id);
     host?.close();
     host = null;
     session = null;
@@ -374,6 +587,8 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
   const finish = (rows: RaceRow[]): void => {
     const s = session, d = def;
     if (!s || !d) return teardown();
+    // Refused or gone before the field (the toast said why): no results.
+    if (s.host instanceof SpoluRaceHost && rows.length === 0 && (s.host.refused || !s.host.end)) return teardown();
     const me = s.host.me;
     const lines: Array<{ text: string; up?: boolean }> = [];
     if (rows.length > 0) {
@@ -404,6 +619,7 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
       if (r.record) lines.push({ text: t('racePersonalBest'), up: true });
       void loop.save();
     }
+    lastResult = rows.map((r) => r.id);
     const podium = rows.slice(0, 3).map((r) => (r.id === me ? tokens.colorRaceMe : tokens.colorRaceAi));
     const rematch = d.index, coll = collisions;
     teardown();
@@ -469,6 +685,7 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
   // ---------- per frame
   const update = (stepDt: number, dt: number): void => {
     hud.tick(dt);
+    spoluFrame();
     const s = session;
     if (!s) {
       // Start marker: the context action near a start line.
@@ -511,6 +728,26 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
       b.body.setLinearVelocity({ x: Math.cos(a.heading) * a.speed, y: Math.sin(a.heading) * a.speed });
       const on = solid && !a.hidden && a.layer === c.layer;
       b.fixture.setFilterData({ groupIndex: 0, categoryBits: CAT_TRAM, maskBits: on ? CAT_CAR : 0 });
+    }
+    // Derby between people: the other racers as bodies at their last pose, extrapolated a little;
+    // a stale pose is a ghost (no teleport hits). Their own client counts their damage.
+    const cl = env.coop?.() ?? null;
+    if (collisions && cl && s.host instanceof SpoluRaceHost) {
+      const ids = new Map(s.host.racers.map((r, i) => [r.id, i]));
+      for (const p of cl.peers.values()) {
+        const id = hexId(p.id), i = ids.get(id);
+        const pose = p.track.latest;
+        if (i === undefined || id === s.host.me || !pose) continue;
+        const b = bodyOf(PEER_KEY + i);
+        (b.body.getUserData() as { raceAi?: number; racePeer?: string }).racePeer = id;
+        const age = cl.localMs - p.track.latestAt;
+        const ex = Math.max(0, Math.min(age, rt.derby.extrapMs)) / 1000;
+        const cx = Math.cos(pose.heading), cy = Math.sin(pose.heading);
+        b.body.setTransform({ x: pose.x + cx * pose.speed * ex, y: pose.y + cy * pose.speed * ex }, pose.heading);
+        b.body.setLinearVelocity({ x: cx * pose.speed, y: cy * pose.speed });
+        const on = solid && age <= rt.derby.staleMs && pose.layer === c.layer;
+        b.fixture.setFilterData({ groupIndex: 0, categoryBits: CAT_TRAM, maskBits: on ? CAT_CAR : 0 });
+      }
     }
     // Ghosts: the computer drivers as cars of Spolu without a ring.
     ghosts.length = 0;
@@ -586,7 +823,13 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
 
   // ---------- phone: the Races app, map outlines and starts, settings
   let appRefresh: (() => void) | null = null;
+  /** The track record of all time from Board.races (Spolu), as a line. */
+  const trackRecord = (track: number): HTMLElement | null => {
+    const r = env.coop?.()?.board?.races.find((x) => x.track === track)?.all;
+    return r ? h('div.race-muted', {}, t('raceRecordLine', { time: raceTime(r.ms), name: r.name ? nameText(t, r.name) : '' })) : null;
+  };
   registerPhoneApp('races', (host0) => {
+    env.coop?.()?.boardGet();
     const render = (): void => {
       const box = h('div.race-app', {});
       box.append(h('div.race-card', {}, h('div.race-title', {}, t('raceLicense', { tier: tierName(raceTier(rt.license, licence())), pts: licence() }))));
@@ -599,6 +842,18 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
             phone.phone.close();
             api.giveUp();
           } }, t('raceGiveUp'))));
+      } else if (roomRace()) {
+        // One race per room: join the open one, or see it running (no announce).
+        const o = roomRace()!;
+        const d = tracks[o.track];
+        box.append(h('div.race-card', {},
+          h('div.race-title', {}, t('raceLive', { track: d ? title(d) : String(o.track) })),
+          o.phase === 'open'
+            ? h('button.round', { type: 'button', onclick: () => {
+              phone.phone.close();
+              join(o);
+            } }, t('raceGo'))
+            : h('div.race-muted', {}, t('raceBusy'))));
       } else if (tracks.length > 0) {
         const coll = h('input', { type: 'checkbox' });
         coll.checked = lastCollisions;
@@ -611,6 +866,7 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
             h('div.race-title', {}, title(d), cup ? h(`span.race-cup.c${cup}`, { title: t(cup === 1 ? 'raceCupGold' : cup === 2 ? 'raceCupSilver' : 'raceCupBronze') }) : null),
             h('div.race-muted', {}, `${t(`raceKind_${d.kind}` as MessageKey)} · ${t('raceTrackInfo', { km: (d.lengthM / 1000).toFixed(1), laps: d.laps })}`),
             rec ? h('div.race-muted', {}, t('raceBestLine', { time: raceTime(rec.ms), lap: raceTime(rec.lap) })) : null,
+            trackRecord(d.index),
             h('button.round', { type: 'button', onclick: () => {
               api.announce(d.index, lastCollisions);
             } }, t('raceAnnounce'))));
@@ -646,6 +902,9 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
     },
     get session() {
       return session;
+    },
+    get lastResult() {
+      return lastResult;
     },
     announce,
     update,

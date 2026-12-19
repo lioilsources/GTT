@@ -81,6 +81,7 @@ type City struct {
 	Spots                      []Spot  // spots.yaml order (THING_SPOT)
 	Districts                  []string // districts.yaml order (THING_DISTRICT)
 	Races                      []string // races.yaml ids in file order (Prompts/10 4.3); nil without races
+	RaceKinds                  []string // races.yaml kind per race (short, eight, grand): the RaceLenM band
 }
 
 // Place is an id with a position.
@@ -111,19 +112,69 @@ func coopTuning(o *Output, b *strings.Builder) error {
 	if err != nil {
 		return err
 	}
-	var block *yaml.Node
-	for i := 0; i+1 < len(root.Content); i += 2 {
-		if root.Content[i].Value == "coop" {
-			block = root.Content[i+1]
+	block := func(name string) *yaml.Node {
+		for i := 0; i+1 < len(root.Content); i += 2 {
+			if root.Content[i].Value == name && root.Content[i+1].Kind == yaml.MappingNode {
+				return root.Content[i+1]
+			}
 		}
+		return nil
 	}
-	if block == nil || block.Kind != yaml.MappingNode {
+	cb := block("coop")
+	if cb == nil {
 		return fmt.Errorf("%s: no coop block", repo.Tuning)
 	}
 	b.WriteString("\n// Tuning block coop of content/tuning.yaml.\nconst (\n")
 	var lists strings.Builder
+	if err := tuningConsts(cb, "coop", "", true, b, &lists); err != nil {
+		return err
+	}
+	b.WriteString(")\n")
+	b.WriteString(lists.String())
+	// The race block (specs/coop.md v8 "Závody"): scalars as Race<Key>, race.derby as RaceDerby<Key>,
+	// race.len_m as RaceLenM; the computer drivers (race.ai) and number lists stay client-side.
+	rb := block("race")
+	if rb == nil {
+		return nil
+	}
+	b.WriteString("\n// Tuning block race of content/tuning.yaml (the server part, specs/coop.md v8).\nconst (\n")
+	lists.Reset()
+	if err := tuningConsts(rb, "race", "Race", false, b, &lists); err != nil {
+		return err
+	}
+	for i := 0; i+1 < len(rb.Content); i += 2 {
+		if k, v := rb.Content[i], rb.Content[i+1]; k.Value == "derby" && v.Kind == yaml.MappingNode {
+			if err := tuningConsts(v, "race.derby", "RaceDerby", false, b, &lists); err != nil {
+				return err
+			}
+		}
+	}
+	b.WriteString(")\n")
+	b.WriteString(lists.String())
+	for i := 0; i+1 < len(rb.Content); i += 2 {
+		k, v := rb.Content[i], rb.Content[i+1]
+		if k.Value != "len_m" || v.Kind != yaml.MappingNode {
+			continue
+		}
+		b.WriteString("\n// RaceLenM: race.len_m, the lap length band of each track kind in metres.\nvar RaceLenM = map[string][2]float64{\n")
+		for j := 0; j+1 < len(v.Content); j += 2 {
+			band := v.Content[j+1]
+			if band.Kind != yaml.SequenceNode || len(band.Content) != 2 {
+				return fmt.Errorf("%s: race.len_m.%s: two numbers", repo.Tuning, v.Content[j].Value)
+			}
+			fmt.Fprintf(b, "\t%q: {%s, %s},\n", v.Content[j].Value, band.Content[0].Value, band.Content[1].Value)
+		}
+		b.WriteString("}\n")
+	}
+	return nil
+}
+
+// tuningConsts writes the scalars of a tuning block as Go constants named prefix+Pascal(key) and
+// lists of words as []string variables. strict: anything else is an error, else it is skipped.
+func tuningConsts(block *yaml.Node, path, prefix string, strict bool, b, lists *strings.Builder) error {
 	for i := 0; i+1 < len(block.Content); i += 2 {
 		k, v := block.Content[i], block.Content[i+1]
+		name := prefix + Pascal(k.Value)
 		if v.Kind == yaml.SequenceNode {
 			// Lists of numbers (people_badges) are client-side only; lists of words (table_games,
 			// specs/coop.md v6) go to the server as []string.
@@ -136,12 +187,15 @@ func coopTuning(o *Output, b *strings.Builder) error {
 				words = append(words, x.Value)
 			}
 			if words != nil {
-				fmt.Fprintf(&lists, "\n// %s: coop.%s.\nvar %s = %s\n", Pascal(k.Value), k.Value, Pascal(k.Value), goStrings(words))
+				fmt.Fprintf(lists, "\n// %s: %s.%s.\nvar %s = %s\n", name, path, k.Value, name, goStrings(words))
 			}
 			continue
 		}
 		if v.Kind != yaml.ScalarNode {
-			return fmt.Errorf("%s: coop.%s: server/coop takes scalars and lists only", repo.Tuning, k.Value)
+			if strict {
+				return fmt.Errorf("%s: %s.%s: server/coop takes scalars and lists only", repo.Tuning, path, k.Value)
+			}
+			continue
 		}
 		var lit string
 		switch v.Tag {
@@ -159,17 +213,15 @@ func coopTuning(o *Output, b *strings.Builder) error {
 		case "!!str":
 			lit = strconv.Quote(v.Value)
 		default:
-			return fmt.Errorf("%s: coop.%s: unsupported %s", repo.Tuning, k.Value, v.Tag)
+			return fmt.Errorf("%s: %s.%s: unsupported %s", repo.Tuning, path, k.Value, v.Tag)
 		}
 		if doc := comment(k, v); doc != "" {
 			for _, l := range strings.Split(doc, "\n") {
 				b.WriteString("\t// " + l + "\n")
 			}
 		}
-		fmt.Fprintf(b, "\t%s = %s\n", Pascal(k.Value), lit)
+		fmt.Fprintf(b, "\t%s = %s\n", name, lit)
 	}
-	b.WriteString(")\n")
-	b.WriteString(lists.String())
 	return nil
 }
 
@@ -312,7 +364,8 @@ func coopCity(root, id string, b *strings.Builder) error {
 	fmt.Fprintf(b, "\t\tDistricts: %s,\n", goStrings(names))
 	var rf struct {
 		Races []struct {
-			ID string `yaml:"id"`
+			ID   string `yaml:"id"`
+			Kind string `yaml:"kind"`
 		} `yaml:"races"`
 	}
 	if _, err := os.Stat(filepath.Join(dir, "races.yaml")); err == nil {
@@ -322,10 +375,11 @@ func coopCity(root, id string, b *strings.Builder) error {
 	}
 	if len(rf.Races) > 0 {
 		ids := make([]string, len(rf.Races))
+		kinds := make([]string, len(rf.Races))
 		for i, r := range rf.Races {
-			ids[i] = r.ID
+			ids[i], kinds[i] = r.ID, r.Kind
 		}
-		fmt.Fprintf(b, "\t\tRaces: %s,\n", goStrings(ids))
+		fmt.Fprintf(b, "\t\tRaces: %s,\n\t\tRaceKinds: %s,\n", goStrings(ids), goStrings(kinds))
 	}
 	b.WriteString("\t},\n")
 	return nil

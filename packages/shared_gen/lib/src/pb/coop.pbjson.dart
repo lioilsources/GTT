@@ -200,6 +200,59 @@ final $typed_data.Uint8List endReasonDescriptor = $convert.base64Decode(
     'oLRU5EX0VYUElSRUQQAxIQCgxFTkRfTUlTTUFUQ0gQBBIPCgtFTkRfVElNRU9VVBAFEg8KC0VO'
     'RF9GT1JGRUlUEAYSEAoMRU5EX1JFUExBQ0VEEAc=');
 
+@$core.Deprecated('Use racePhaseDescriptor instead')
+const RacePhase$json = {
+  '1': 'RacePhase',
+  '2': [
+    {'1': 'RACE_NONE', '2': 0},
+    {'1': 'RACE_OPEN', '2': 1},
+    {'1': 'RACE_GATHER', '2': 2},
+    {'1': 'RACE_LIGHTS', '2': 3},
+    {'1': 'RACE_RUN', '2': 4},
+    {'1': 'RACE_DONE', '2': 5},
+  ],
+};
+
+/// Descriptor for `RacePhase`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List racePhaseDescriptor = $convert.base64Decode(
+    'CglSYWNlUGhhc2USDQoJUkFDRV9OT05FEAASDQoJUkFDRV9PUEVOEAESDwoLUkFDRV9HQVRIRV'
+    'IQAhIPCgtSQUNFX0xJR0hUUxADEgwKCFJBQ0VfUlVOEAQSDQoJUkFDRV9ET05FEAU=');
+
+@$core.Deprecated('Use raceRefuseReasonDescriptor instead')
+const RaceRefuseReason$json = {
+  '1': 'RaceRefuseReason',
+  '2': [
+    {'1': 'RACE_REFUSE_NONE', '2': 0},
+    {'1': 'RACE_REFUSE_BUSY', '2': 1},
+    {'1': 'RACE_REFUSE_FULL', '2': 2},
+    {'1': 'RACE_REFUSE_PACK', '2': 3},
+    {'1': 'RACE_REFUSE_CLOSED', '2': 4},
+  ],
+};
+
+/// Descriptor for `RaceRefuseReason`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List raceRefuseReasonDescriptor = $convert.base64Decode(
+    'ChBSYWNlUmVmdXNlUmVhc29uEhQKEFJBQ0VfUkVGVVNFX05PTkUQABIUChBSQUNFX1JFRlVTRV'
+    '9CVVNZEAESFAoQUkFDRV9SRUZVU0VfRlVMTBACEhQKEFJBQ0VfUkVGVVNFX1BBQ0sQAxIWChJS'
+    'QUNFX1JFRlVTRV9DTE9TRUQQBA==');
+
+@$core.Deprecated('Use raceOutDescriptor instead')
+const RaceOut$json = {
+  '1': 'RaceOut',
+  '2': [
+    {'1': 'RACE_OUT_NONE', '2': 0},
+    {'1': 'RACE_OUT_GAVEUP', '2': 1},
+    {'1': 'RACE_OUT_AWAY', '2': 2},
+    {'1': 'RACE_OUT_DNF', '2': 3},
+    {'1': 'RACE_OUT_WRECKED', '2': 4},
+  ],
+};
+
+/// Descriptor for `RaceOut`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List raceOutDescriptor = $convert.base64Decode(
+    'CgdSYWNlT3V0EhEKDVJBQ0VfT1VUX05PTkUQABITCg9SQUNFX09VVF9HQVZFVVAQARIRCg1SQU'
+    'NFX09VVF9BV0FZEAISEAoMUkFDRV9PVVRfRE5GEAMSFAoQUkFDRV9PVVRfV1JFQ0tFRBAE');
+
 @$core.Deprecated('Use clientMsgDescriptor instead')
 const ClientMsg$json = {
   '1': 'ClientMsg',
@@ -474,6 +527,69 @@ const ClientMsg$json = {
       '9': 0,
       '10': 'meetShot'
     },
+    {
+      '1': 'race_new',
+      '3': 31,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceNew',
+      '9': 0,
+      '10': 'raceNew'
+    },
+    {
+      '1': 'race_join',
+      '3': 32,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceJoin',
+      '9': 0,
+      '10': 'raceJoin'
+    },
+    {
+      '1': 'race_ready',
+      '3': 33,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceReady',
+      '9': 0,
+      '10': 'raceReady'
+    },
+    {
+      '1': 'race_cp',
+      '3': 34,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceCp',
+      '9': 0,
+      '10': 'raceCp'
+    },
+    {
+      '1': 'race_leave',
+      '3': 35,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceLeave',
+      '9': 0,
+      '10': 'raceLeave'
+    },
+    {
+      '1': 'race_dmg',
+      '3': 36,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceDmg',
+      '9': 0,
+      '10': 'raceDmg'
+    },
+    {
+      '1': 'race_hit',
+      '3': 37,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceHit',
+      '9': 0,
+      '10': 'raceHit'
+    },
   ],
   '8': [
     {'1': 'body'},
@@ -506,7 +622,13 @@ final $typed_data.Uint8List clientMsgDescriptor = $convert.base64Decode(
     '1hdGNoRG9uZRIzCgttYXRjaF9sZWF2ZRgbIAEoCzIQLmNvb3AuTWF0Y2hMZWF2ZUgAUgptYXRj'
     'aExlYXZlEiAKBG1vdmUYHCABKAsyCi5jb29wLk1vdmVIAFIEbW92ZRIqCghtb3ZlX2FjaxgdIA'
     'EoCzINLmNvb3AuTW92ZUFja0gAUgdtb3ZlQWNrEi0KCW1lZXRfc2hvdBgeIAEoCzIOLmNvb3Au'
-    'TWVldFNob3RIAFIIbWVldFNob3RCBgoEYm9keQ==');
+    'TWVldFNob3RIAFIIbWVldFNob3QSKgoIcmFjZV9uZXcYHyABKAsyDS5jb29wLlJhY2VOZXdIAF'
+    'IHcmFjZU5ldxItCglyYWNlX2pvaW4YICABKAsyDi5jb29wLlJhY2VKb2luSABSCHJhY2VKb2lu'
+    'EjAKCnJhY2VfcmVhZHkYISABKAsyDy5jb29wLlJhY2VSZWFkeUgAUglyYWNlUmVhZHkSJwoHcm'
+    'FjZV9jcBgiIAEoCzIMLmNvb3AuUmFjZUNwSABSBnJhY2VDcBIwCgpyYWNlX2xlYXZlGCMgASgL'
+    'Mg8uY29vcC5SYWNlTGVhdmVIAFIJcmFjZUxlYXZlEioKCHJhY2VfZG1nGCQgASgLMg0uY29vcC'
+    '5SYWNlRG1nSABSB3JhY2VEbWcSKgoIcmFjZV9oaXQYJSABKAsyDS5jb29wLlJhY2VIaXRIAFIH'
+    'cmFjZUhpdEIGCgRib2R5');
 
 @$core.Deprecated('Use helloDescriptor instead')
 const Hello$json = {
@@ -1190,6 +1312,60 @@ const ServerMsg$json = {
       '9': 0,
       '10': 'partyWeek'
     },
+    {
+      '1': 'race_open',
+      '3': 25,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceOpen',
+      '9': 0,
+      '10': 'raceOpen'
+    },
+    {
+      '1': 'race_refuse',
+      '3': 26,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceRefuse',
+      '9': 0,
+      '10': 'raceRefuse'
+    },
+    {
+      '1': 'race_field',
+      '3': 27,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceField',
+      '9': 0,
+      '10': 'raceField'
+    },
+    {
+      '1': 'race_state',
+      '3': 28,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceState',
+      '9': 0,
+      '10': 'raceState'
+    },
+    {
+      '1': 'race_hit',
+      '3': 29,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceHit',
+      '9': 0,
+      '10': 'raceHit'
+    },
+    {
+      '1': 'race_end',
+      '3': 30,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceEnd',
+      '9': 0,
+      '10': 'raceEnd'
+    },
   ],
   '8': [
     {'1': 'body'},
@@ -1216,8 +1392,13 @@ final $typed_data.Uint8List serverMsgDescriptor = $convert.base64Decode(
     'syDS5jb29wLk1hdGNoR29IAFIHbWF0Y2hHbxInCgdtb3ZlX2luGBUgASgLMgwuY29vcC5Nb3Zl'
     'SW5IAFIGbW92ZUluEi0KCW1hdGNoX2VuZBgWIAEoCzIOLmNvb3AuTWF0Y2hFbmRIAFIIbWF0Y2'
     'hFbmQSNAoMbWVldF9zaG90X2dvGBcgASgLMhAuY29vcC5NZWV0U2hvdEdvSABSCm1lZXRTaG90'
-    'R28SMAoKcGFydHlfd2VlaxgYIAEoCzIPLmNvb3AuUGFydHlXZWVrSABSCXBhcnR5V2Vla0IGCg'
-    'Rib2R5');
+    'R28SMAoKcGFydHlfd2VlaxgYIAEoCzIPLmNvb3AuUGFydHlXZWVrSABSCXBhcnR5V2VlaxItCg'
+    'lyYWNlX29wZW4YGSABKAsyDi5jb29wLlJhY2VPcGVuSABSCHJhY2VPcGVuEjMKC3JhY2VfcmVm'
+    'dXNlGBogASgLMhAuY29vcC5SYWNlUmVmdXNlSABSCnJhY2VSZWZ1c2USMAoKcmFjZV9maWVsZB'
+    'gbIAEoCzIPLmNvb3AuUmFjZUZpZWxkSABSCXJhY2VGaWVsZBIwCgpyYWNlX3N0YXRlGBwgASgL'
+    'Mg8uY29vcC5SYWNlU3RhdGVIAFIJcmFjZVN0YXRlEioKCHJhY2VfaGl0GB0gASgLMg0uY29vcC'
+    '5SYWNlSGl0SABSB3JhY2VIaXQSKgoIcmFjZV9lbmQYHiABKAsyDS5jb29wLlJhY2VFbmRIAFIH'
+    'cmFjZUVuZEIGCgRib2R5');
 
 @$core.Deprecated('Use welcomeDescriptor instead')
 const Welcome$json = {
@@ -1553,6 +1734,14 @@ const Board$json = {
       '6': '.coop.Challenge',
       '10': 'challenges'
     },
+    {
+      '1': 'races',
+      '3': 4,
+      '4': 3,
+      '5': 11,
+      '6': '.coop.RaceRecord',
+      '10': 'races'
+    },
   ],
 };
 
@@ -1560,7 +1749,7 @@ const Board$json = {
 final $typed_data.Uint8List boardDescriptor = $convert.base64Decode(
     'CgVCb2FyZBISCgRjaXR5GAEgASgNUgRjaXR5EioKB3JlY29yZHMYAiADKAsyEC5jb29wLlNwb3'
     'RSZWNvcmRSB3JlY29yZHMSLwoKY2hhbGxlbmdlcxgDIAMoCzIPLmNvb3AuQ2hhbGxlbmdlUgpj'
-    'aGFsbGVuZ2Vz');
+    'aGFsbGVuZ2VzEiYKBXJhY2VzGAQgAygLMhAuY29vcC5SYWNlUmVjb3JkUgVyYWNlcw==');
 
 @$core.Deprecated('Use noteDescriptor instead')
 const Note$json = {
@@ -1826,3 +2015,300 @@ const PartyWeek$json = {
 final $typed_data.Uint8List partyWeekDescriptor = $convert.base64Decode(
     'CglQYXJ0eVdlZWsSEgoEd2VlaxgBIAEoDVIEd2VlaxIOCgJkbRgCIAEoBFICZG0SFwoHZ29hbF'
     '9kbRgDIAEoBFIGZ29hbERt');
+
+@$core.Deprecated('Use raceNewDescriptor instead')
+const RaceNew$json = {
+  '1': 'RaceNew',
+  '2': [
+    {'1': 'track', '3': 1, '4': 1, '5': 13, '10': 'track'},
+    {'1': 'laps', '3': 2, '4': 1, '5': 13, '10': 'laps'},
+    {'1': 'collisions', '3': 3, '4': 1, '5': 8, '10': 'collisions'},
+    {'1': 'fp', '3': 4, '4': 1, '5': 13, '10': 'fp'},
+    {'1': 'tier', '3': 5, '4': 1, '5': 13, '10': 'tier'},
+    {'1': 'ncp', '3': 6, '4': 1, '5': 13, '10': 'ncp'},
+    {'1': 'len_dm', '3': 7, '4': 1, '5': 13, '10': 'lenDm'},
+  ],
+};
+
+/// Descriptor for `RaceNew`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceNewDescriptor = $convert.base64Decode(
+    'CgdSYWNlTmV3EhQKBXRyYWNrGAEgASgNUgV0cmFjaxISCgRsYXBzGAIgASgNUgRsYXBzEh4KCm'
+    'NvbGxpc2lvbnMYAyABKAhSCmNvbGxpc2lvbnMSDgoCZnAYBCABKA1SAmZwEhIKBHRpZXIYBSAB'
+    'KA1SBHRpZXISEAoDbmNwGAYgASgNUgNuY3ASFQoGbGVuX2RtGAcgASgNUgVsZW5EbQ==');
+
+@$core.Deprecated('Use raceJoinDescriptor instead')
+const RaceJoin$json = {
+  '1': 'RaceJoin',
+  '2': [
+    {'1': 'race', '3': 1, '4': 1, '5': 13, '10': 'race'},
+    {'1': 'fp', '3': 2, '4': 1, '5': 13, '10': 'fp'},
+    {'1': 'tier', '3': 3, '4': 1, '5': 13, '10': 'tier'},
+  ],
+};
+
+/// Descriptor for `RaceJoin`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceJoinDescriptor = $convert.base64Decode(
+    'CghSYWNlSm9pbhISCgRyYWNlGAEgASgNUgRyYWNlEg4KAmZwGAIgASgNUgJmcBISCgR0aWVyGA'
+    'MgASgNUgR0aWVy');
+
+@$core.Deprecated('Use raceReadyDescriptor instead')
+const RaceReady$json = {
+  '1': 'RaceReady',
+  '2': [
+    {'1': 'race', '3': 1, '4': 1, '5': 13, '10': 'race'},
+  ],
+};
+
+/// Descriptor for `RaceReady`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceReadyDescriptor =
+    $convert.base64Decode('CglSYWNlUmVhZHkSEgoEcmFjZRgBIAEoDVIEcmFjZQ==');
+
+@$core.Deprecated('Use raceCpDescriptor instead')
+const RaceCp$json = {
+  '1': 'RaceCp',
+  '2': [
+    {'1': 'race', '3': 1, '4': 1, '5': 13, '10': 'race'},
+    {'1': 'lap', '3': 2, '4': 1, '5': 13, '10': 'lap'},
+    {'1': 'cp', '3': 3, '4': 1, '5': 13, '10': 'cp'},
+    {'1': 'ms', '3': 4, '4': 1, '5': 13, '10': 'ms'},
+  ],
+};
+
+/// Descriptor for `RaceCp`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceCpDescriptor = $convert.base64Decode(
+    'CgZSYWNlQ3ASEgoEcmFjZRgBIAEoDVIEcmFjZRIQCgNsYXAYAiABKA1SA2xhcBIOCgJjcBgDIA'
+    'EoDVICY3ASDgoCbXMYBCABKA1SAm1z');
+
+@$core.Deprecated('Use raceLeaveDescriptor instead')
+const RaceLeave$json = {
+  '1': 'RaceLeave',
+  '2': [
+    {'1': 'race', '3': 1, '4': 1, '5': 13, '10': 'race'},
+  ],
+};
+
+/// Descriptor for `RaceLeave`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceLeaveDescriptor =
+    $convert.base64Decode('CglSYWNlTGVhdmUSEgoEcmFjZRgBIAEoDVIEcmFjZQ==');
+
+@$core.Deprecated('Use raceDmgDescriptor instead')
+const RaceDmg$json = {
+  '1': 'RaceDmg',
+  '2': [
+    {'1': 'race', '3': 1, '4': 1, '5': 13, '10': 'race'},
+    {'1': 'hp', '3': 2, '4': 1, '5': 13, '10': 'hp'},
+  ],
+};
+
+/// Descriptor for `RaceDmg`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceDmgDescriptor = $convert.base64Decode(
+    'CgdSYWNlRG1nEhIKBHJhY2UYASABKA1SBHJhY2USDgoCaHAYAiABKA1SAmhw');
+
+@$core.Deprecated('Use raceHitDescriptor instead')
+const RaceHit$json = {
+  '1': 'RaceHit',
+  '2': [
+    {'1': 'race', '3': 1, '4': 1, '5': 13, '10': 'race'},
+    {'1': 'k', '3': 2, '4': 1, '5': 13, '10': 'k'},
+    {'1': 'ms', '3': 3, '4': 1, '5': 13, '10': 'ms'},
+    {'1': 'dv', '3': 4, '4': 1, '5': 13, '10': 'dv'},
+    {'1': 'by', '3': 5, '4': 1, '5': 13, '10': 'by'},
+  ],
+};
+
+/// Descriptor for `RaceHit`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceHitDescriptor = $convert.base64Decode(
+    'CgdSYWNlSGl0EhIKBHJhY2UYASABKA1SBHJhY2USDAoBaxgCIAEoDVIBaxIOCgJtcxgDIAEoDV'
+    'ICbXMSDgoCZHYYBCABKA1SAmR2Eg4KAmJ5GAUgASgNUgJieQ==');
+
+@$core.Deprecated('Use raceOpenDescriptor instead')
+const RaceOpen$json = {
+  '1': 'RaceOpen',
+  '2': [
+    {'1': 'race', '3': 1, '4': 1, '5': 13, '10': 'race'},
+    {'1': 'track', '3': 2, '4': 1, '5': 13, '10': 'track'},
+    {'1': 'start_ms', '3': 3, '4': 1, '5': 4, '10': 'startMs'},
+    {'1': 'from', '3': 4, '4': 1, '5': 13, '10': 'from'},
+    {'1': 'laps', '3': 5, '4': 1, '5': 13, '10': 'laps'},
+    {'1': 'collisions', '3': 6, '4': 1, '5': 8, '10': 'collisions'},
+    {'1': 'fp', '3': 7, '4': 1, '5': 13, '10': 'fp'},
+    {
+      '1': 'phase',
+      '3': 8,
+      '4': 1,
+      '5': 14,
+      '6': '.coop.RacePhase',
+      '10': 'phase'
+    },
+    {'1': 'people', '3': 9, '4': 1, '5': 13, '10': 'people'},
+  ],
+};
+
+/// Descriptor for `RaceOpen`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceOpenDescriptor = $convert.base64Decode(
+    'CghSYWNlT3BlbhISCgRyYWNlGAEgASgNUgRyYWNlEhQKBXRyYWNrGAIgASgNUgV0cmFjaxIZCg'
+    'hzdGFydF9tcxgDIAEoBFIHc3RhcnRNcxISCgRmcm9tGAQgASgNUgRmcm9tEhIKBGxhcHMYBSAB'
+    'KA1SBGxhcHMSHgoKY29sbGlzaW9ucxgGIAEoCFIKY29sbGlzaW9ucxIOCgJmcBgHIAEoDVICZn'
+    'ASJQoFcGhhc2UYCCABKA4yDy5jb29wLlJhY2VQaGFzZVIFcGhhc2USFgoGcGVvcGxlGAkgASgN'
+    'UgZwZW9wbGU=');
+
+@$core.Deprecated('Use raceRefuseDescriptor instead')
+const RaceRefuse$json = {
+  '1': 'RaceRefuse',
+  '2': [
+    {'1': 'race', '3': 1, '4': 1, '5': 13, '10': 'race'},
+    {
+      '1': 'reason',
+      '3': 2,
+      '4': 1,
+      '5': 14,
+      '6': '.coop.RaceRefuseReason',
+      '10': 'reason'
+    },
+  ],
+};
+
+/// Descriptor for `RaceRefuse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceRefuseDescriptor = $convert.base64Decode(
+    'CgpSYWNlUmVmdXNlEhIKBHJhY2UYASABKA1SBHJhY2USLgoGcmVhc29uGAIgASgOMhYuY29vcC'
+    '5SYWNlUmVmdXNlUmVhc29uUgZyZWFzb24=');
+
+@$core.Deprecated('Use raceRacerDescriptor instead')
+const RaceRacer$json = {
+  '1': 'RaceRacer',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 12, '10': 'id'},
+    {'1': 'slot', '3': 2, '4': 1, '5': 13, '10': 'slot'},
+    {'1': 'tier', '3': 3, '4': 1, '5': 13, '10': 'tier'},
+    {'1': 'grid', '3': 4, '4': 1, '5': 17, '10': 'grid'},
+    {'1': 'name', '3': 5, '4': 1, '5': 11, '6': '.coop.Name', '10': 'name'},
+  ],
+};
+
+/// Descriptor for `RaceRacer`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceRacerDescriptor = $convert.base64Decode(
+    'CglSYWNlUmFjZXISDgoCaWQYASABKAxSAmlkEhIKBHNsb3QYAiABKA1SBHNsb3QSEgoEdGllch'
+    'gDIAEoDVIEdGllchISCgRncmlkGAQgASgRUgRncmlkEh4KBG5hbWUYBSABKAsyCi5jb29wLk5h'
+    'bWVSBG5hbWU=');
+
+@$core.Deprecated('Use raceFieldDescriptor instead')
+const RaceField$json = {
+  '1': 'RaceField',
+  '2': [
+    {'1': 'race', '3': 1, '4': 1, '5': 13, '10': 'race'},
+    {
+      '1': 'racers',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.coop.RaceRacer',
+      '10': 'racers'
+    },
+    {'1': 'ai', '3': 3, '4': 1, '5': 13, '10': 'ai'},
+    {'1': 'level', '3': 4, '4': 1, '5': 13, '10': 'level'},
+    {'1': 'seed', '3': 5, '4': 1, '5': 13, '10': 'seed'},
+    {'1': 'start_ms', '3': 6, '4': 1, '5': 4, '10': 'startMs'},
+    {'1': 'laps', '3': 7, '4': 1, '5': 13, '10': 'laps'},
+  ],
+};
+
+/// Descriptor for `RaceField`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceFieldDescriptor = $convert.base64Decode(
+    'CglSYWNlRmllbGQSEgoEcmFjZRgBIAEoDVIEcmFjZRInCgZyYWNlcnMYAiADKAsyDy5jb29wLl'
+    'JhY2VSYWNlclIGcmFjZXJzEg4KAmFpGAMgASgNUgJhaRIUCgVsZXZlbBgEIAEoDVIFbGV2ZWwS'
+    'EgoEc2VlZBgFIAEoDVIEc2VlZBIZCghzdGFydF9tcxgGIAEoBFIHc3RhcnRNcxISCgRsYXBzGA'
+    'cgASgNUgRsYXBz');
+
+@$core.Deprecated('Use raceRowDescriptor instead')
+const RaceRow$json = {
+  '1': 'RaceRow',
+  '2': [
+    {'1': 'i', '3': 1, '4': 1, '5': 13, '10': 'i'},
+    {'1': 'lap', '3': 2, '4': 1, '5': 13, '10': 'lap'},
+    {'1': 'cp', '3': 3, '4': 1, '5': 13, '10': 'cp'},
+    {'1': 'cp_ms', '3': 4, '4': 1, '5': 13, '10': 'cpMs'},
+    {'1': 'ms', '3': 5, '4': 1, '5': 17, '10': 'ms'},
+    {'1': 'best', '3': 6, '4': 1, '5': 17, '10': 'best'},
+    {'1': 'out', '3': 7, '4': 1, '5': 14, '6': '.coop.RaceOut', '10': 'out'},
+    {'1': 'hp', '3': 8, '4': 1, '5': 13, '10': 'hp'},
+    {'1': 'td', '3': 9, '4': 1, '5': 13, '10': 'td'},
+    {'1': 'w_cps', '3': 10, '4': 1, '5': 13, '10': 'wCps'},
+    {'1': 'w_ms', '3': 11, '4': 1, '5': 17, '10': 'wMs'},
+  ],
+};
+
+/// Descriptor for `RaceRow`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceRowDescriptor = $convert.base64Decode(
+    'CgdSYWNlUm93EgwKAWkYASABKA1SAWkSEAoDbGFwGAIgASgNUgNsYXASDgoCY3AYAyABKA1SAm'
+    'NwEhMKBWNwX21zGAQgASgNUgRjcE1zEg4KAm1zGAUgASgRUgJtcxISCgRiZXN0GAYgASgRUgRi'
+    'ZXN0Eh8KA291dBgHIAEoDjINLmNvb3AuUmFjZU91dFIDb3V0Eg4KAmhwGAggASgNUgJocBIOCg'
+    'J0ZBgJIAEoDVICdGQSEwoFd19jcHMYCiABKA1SBHdDcHMSEQoEd19tcxgLIAEoEVIDd01z');
+
+@$core.Deprecated('Use raceStateDescriptor instead')
+const RaceState$json = {
+  '1': 'RaceState',
+  '2': [
+    {'1': 'race', '3': 1, '4': 1, '5': 13, '10': 'race'},
+    {'1': 'rows', '3': 2, '4': 3, '5': 11, '6': '.coop.RaceRow', '10': 'rows'},
+  ],
+};
+
+/// Descriptor for `RaceState`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceStateDescriptor = $convert.base64Decode(
+    'CglSYWNlU3RhdGUSEgoEcmFjZRgBIAEoDVIEcmFjZRIhCgRyb3dzGAIgAygLMg0uY29vcC5SYW'
+    'NlUm93UgRyb3dz');
+
+@$core.Deprecated('Use raceBestDescriptor instead')
+const RaceBest$json = {
+  '1': 'RaceBest',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 12, '10': 'id'},
+    {'1': 'name', '3': 2, '4': 1, '5': 11, '6': '.coop.Name', '10': 'name'},
+    {'1': 'ms', '3': 3, '4': 1, '5': 13, '10': 'ms'},
+    {'1': 'lap_ms', '3': 4, '4': 1, '5': 13, '10': 'lapMs'},
+  ],
+};
+
+/// Descriptor for `RaceBest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceBestDescriptor = $convert.base64Decode(
+    'CghSYWNlQmVzdBIOCgJpZBgBIAEoDFICaWQSHgoEbmFtZRgCIAEoCzIKLmNvb3AuTmFtZVIEbm'
+    'FtZRIOCgJtcxgDIAEoDVICbXMSFQoGbGFwX21zGAQgASgNUgVsYXBNcw==');
+
+@$core.Deprecated('Use raceRecordDescriptor instead')
+const RaceRecord$json = {
+  '1': 'RaceRecord',
+  '2': [
+    {'1': 'track', '3': 1, '4': 1, '5': 13, '10': 'track'},
+    {'1': 'day', '3': 2, '4': 1, '5': 11, '6': '.coop.RaceBest', '10': 'day'},
+    {'1': 'all', '3': 3, '4': 1, '5': 11, '6': '.coop.RaceBest', '10': 'all'},
+  ],
+};
+
+/// Descriptor for `RaceRecord`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceRecordDescriptor = $convert.base64Decode(
+    'CgpSYWNlUmVjb3JkEhQKBXRyYWNrGAEgASgNUgV0cmFjaxIgCgNkYXkYAiABKAsyDi5jb29wLl'
+    'JhY2VCZXN0UgNkYXkSIAoDYWxsGAMgASgLMg4uY29vcC5SYWNlQmVzdFIDYWxs');
+
+@$core.Deprecated('Use raceEndDescriptor instead')
+const RaceEnd$json = {
+  '1': 'RaceEnd',
+  '2': [
+    {'1': 'race', '3': 1, '4': 1, '5': 13, '10': 'race'},
+    {'1': 'order', '3': 2, '4': 3, '5': 13, '10': 'order'},
+    {
+      '1': 'record',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.coop.RaceRecord',
+      '10': 'record'
+    },
+    {'1': 'end_ms', '3': 4, '4': 1, '5': 4, '10': 'endMs'},
+  ],
+};
+
+/// Descriptor for `RaceEnd`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceEndDescriptor = $convert.base64Decode(
+    'CgdSYWNlRW5kEhIKBHJhY2UYASABKA1SBHJhY2USFAoFb3JkZXIYAiADKA1SBW9yZGVyEigKBn'
+    'JlY29yZBgDIAEoCzIQLmNvb3AuUmFjZVJlY29yZFIGcmVjb3JkEhUKBmVuZF9tcxgEIAEoBFIF'
+    'ZW5kTXM=');

@@ -183,6 +183,22 @@ export class RaceSession {
     this.checkWrecks();
   }
 
+  /**
+   * Derby between people (spec v2 "Derby mezi lidmi"): the player's car touched the car of racer
+   * `id`. Only the own damage; the other client counts its own side.
+   */
+  contactPeer(id: string, dv: number, attacker: boolean): void {
+    const st = this.state;
+    if (!st.collisions || st.phase !== 'run' || this.over) return;
+    const ms = this.ms;
+    const last = this.peerHit.get(id);
+    if (last !== undefined && ms - last < this.t.derby.hitGapMs) return;
+    this.peerHit.set(id, ms);
+    const e = this.me;
+    if (e && e.ms < 0 && e.out === '') this.host.damage(dv, attacker ? 'car' : 'side', '');
+  }
+  private peerHit = new Map<string, number>();
+
   /** Derby: a wall, building or rail hit at dv dm/s into it. */
   contactWall(dv: number): void {
     const st = this.state;
@@ -388,7 +404,8 @@ export class RaceSession {
     const st = this.state;
     const e = this.me;
     if (st.phase === 'done') {
-      this.end(this.host.now() - st.t0);
+      // Spolu: the server's end time (RaceEnd.end_ms), the same rows for every client.
+      this.end((this.host.endAt?.() ?? this.host.now()) - st.t0);
       return;
     }
     if (this.host.shared || !e || st.phase !== 'run') return;

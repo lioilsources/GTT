@@ -11420,10 +11420,10 @@ class TuningCoop {
   /// a build without a server address has Spolu off anyway
   bool enabled;
 
-  /// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5
+  /// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5, 6 = races (M28-R4)
   int protocol;
 
-  /// the server refuses older clients (REFUSE_UPDATE); S3–S5 messages are optional, so 2 still works
+  /// the server refuses older clients (REFUSE_UPDATE); S3–S5 and race messages are optional, so 2 still works
   int protocolMin;
 
   /// own pose per second while moving
@@ -16886,6 +16886,7 @@ class TuningRaceDerby {
         aiHitMaxMs = r.i('ai_hit_max_ms'),
         cleanMax = r.i('clean_max'),
         hitGapMs = r.i('hit_gap_ms'),
+        hitEchoMs = r.i('hit_echo_ms'),
         wreckHideS = r.d('wreck_hide_s');
 
   int hp;
@@ -16925,6 +16926,9 @@ class TuningRaceDerby {
   /// client: two hits of one computer driver closer than this count once
   int hitGapMs;
 
+  /// Spolu client: an own hit without the server's echo by then was refused (dropped)
+  int hitEchoMs;
+
   /// client: a wrecked computer driver disappears after this
   double wreckHideS;
 
@@ -16945,6 +16949,7 @@ class TuningRaceDerby {
         'ai_hit_max_ms': aiHitMaxMs,
         'clean_max': cleanMax,
         'hit_gap_ms': hitGapMs,
+        'hit_echo_ms': hitEchoMs,
         'wreck_hide_s': wreckHideS,
       };
 }

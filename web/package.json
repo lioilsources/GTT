@@ -16,6 +16,7 @@
     "demo": "tsx scripts/demo.ts",
     "showcase": "tsx scripts/showcase.ts",
     "smoke:coop": "tsx scripts/coopSmoke.ts",
+    "smoke:race": "tsx scripts/raceSmoke.ts",
     "icons": "python3 scripts/icons.py"
   },
   "dependencies": {
