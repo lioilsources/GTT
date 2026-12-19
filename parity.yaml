@@ -202,8 +202,8 @@
   spec: specs/police.md@2
   vectors: vectors/police.json
   lead: web
-  flutter: wip
-  web: wip
+  flutter: done
+  web: done
   checks: {flutter: pass, web: pass}
 - id: F-025
   name: "Loop glue (arrival → minigame → result, cash, stamp, save v2); economy v2: Spolu rewards with caps per person and day (M8-S2), v3: thanks for a sign (M8-S3), v4: games together (win, team, arrive; M8-S4), v5: group photo at the meetup (M8-S5; F in S6)"
@@ -1585,5 +1585,5 @@
   level: P1
   spec: specs/traffic.md@8
   lead: web
-  flutter: todo
-  web: todo
+  flutter: done
+  web: done
