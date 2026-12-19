@@ -224,11 +224,11 @@ void main() {
 
   group('save souvenirs (specs/save.md v3, format 5 since v4)', () {
     final sc = SaveConfig.fromTuning(tuning, 'nyc', CarId.values.map((c) => c.id));
-    test('fresh save is version 5 with no souvenirs; spec version 4', () {
+    test('fresh save is the current version with no souvenirs; spec version 5', () {
       final s = freshSave(sc);
-      expect(s['version'], 5);
+      expect(s['version'], saveVersion);
       expect(s['souvenirs'], isEmpty);
-      expect(SaveRules().specVersion, 4);
+      expect(SaveRules().specVersion, 5);
     });
 
     test('round trip of souvenirs through JSON is exact', () {

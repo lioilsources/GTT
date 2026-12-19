@@ -129,6 +129,13 @@ class LoopController extends ChangeNotifier {
   /// Live upgrades and looks for the save (set by the garage; null = keep the loaded ones).
   ({CarLevels upgrades, CarLevels looks}) Function()? garage;
 
+  /// Races of the loaded save (specs/save.md v5, JSON of `race`); the race module reads them.
+  Map<String, Object?> get savedRace => _savedRace;
+  Map<String, Object?> _savedRace = emptySaveRace();
+
+  /// Live race part for the save (set by the race module; null = keep the loaded one).
+  Map<String, Object?> Function()? race;
+
   /// Called by [restore] with the upgrades and looks of the save (the garage reloads them).
   void Function(CarLevels upgrades, CarLevels looks)? onGarageRestored;
 
@@ -187,6 +194,7 @@ class LoopController extends ChangeNotifier {
         souvenirs: souvenirs?.call() ?? _savedSouvenirs,
         upgrades: garage?.call().upgrades ?? _savedUpgrades,
         looks: garage?.call().looks ?? _savedLooks,
+        race: race?.call() ?? _savedRace,
       ),
     );
   }
@@ -205,6 +213,7 @@ class LoopController extends ChangeNotifier {
     _savedUpgrades = {...?s.upgrades};
     _savedLooks = {...?s.looks};
     onGarageRestored?.call(_savedUpgrades, _savedLooks);
+    _savedRace = s.race?.toJson() ?? emptySaveRace();
     final n = npc;
     if (n != null) {
       final known = {for (final c in n.pack.characters) c.id};

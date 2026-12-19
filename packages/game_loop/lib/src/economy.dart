@@ -32,11 +32,18 @@ class EconomyConfig {
     this.coopMeetPerCar = 0,
     this.coopMeetCap = 0,
     this.coop,
+    this.raceBase = 0,
+    this.racePlacePct = const [0, 0, 0, 0, 0, 0, 0, 0],
+    this.raceSoloPct = 0,
+    this.raceFirstWin = 0,
+    this.raceTakedown = 0,
+    this.raceDayCap = 0,
+    this.race,
   });
 
   /// Config from tuning (economy.* and the feed's trip money) with the current cash.
   /// [coop] is the saved Spolu caps state (missing = empty).
-  factory EconomyConfig.fromTuning(Tuning t, int cash, {EconomyCoop? coop}) {
+  factory EconomyConfig.fromTuning(Tuning t, int cash, {EconomyCoop? coop, EconomyRace? race}) {
     final e = t.economy, f = t.feed;
     return EconomyConfig(
       cash: cash,
@@ -63,6 +70,13 @@ class EconomyConfig {
       coopMeetPerCar: e.coopMeetPerCar,
       coopMeetCap: e.coopMeetCap,
       coop: coop,
+      raceBase: e.raceBase,
+      racePlacePct: List.unmodifiable(e.racePlacePct),
+      raceSoloPct: e.raceSoloPct,
+      raceFirstWin: e.raceFirstWin,
+      raceTakedown: e.raceTakedown,
+      raceDayCap: e.raceDayCap,
+      race: race,
     );
   }
 
@@ -91,6 +105,13 @@ class EconomyConfig {
     coopMeetPerCar: j['coopMeetPerCar'] as int? ?? 0,
     coopMeetCap: j['coopMeetCap'] as int? ?? 0,
     coop: EconomyCoop.read(j['coop']),
+    raceBase: j['raceBase'] as int? ?? 0,
+    racePlacePct: (j['racePlacePct'] as List?)?.cast<int>() ?? const [0, 0, 0, 0, 0, 0, 0, 0],
+    raceSoloPct: j['raceSoloPct'] as int? ?? 0,
+    raceFirstWin: j['raceFirstWin'] as int? ?? 0,
+    raceTakedown: j['raceTakedown'] as int? ?? 0,
+    raceDayCap: j['raceDayCap'] as int? ?? 0,
+    race: EconomyRace.read(j['race']),
   );
 
   final int cash, base, firstBonus, firstMinStars, rewardBase, rewardPerMin, driveDmPerS, towFee;
@@ -101,6 +122,11 @@ class EconomyConfig {
 
   /// The saved Spolu caps state; null = empty.
   final EconomyCoop? coop;
+
+  /// v6: races (economy.race_*, missing = 0) and the saved day state (null = empty).
+  final int raceBase, raceSoloPct, raceFirstWin, raceTakedown, raceDayCap;
+  final List<int> racePlacePct;
+  final EconomyRace? race;
   final Map<String, int> enginePct;
   final List<int> starPct, scoreBands, bandBonus;
 }
@@ -140,6 +166,28 @@ class EconomyCoop {
   };
 }
 
+/// Race money of one UTC day (specs/economy.md v6), kept outside the city save
+/// (F settings file, W `localStorage` `metropole:raceEco`).
+class EconomyRace {
+  EconomyRace({this.day = -1, this.total = 0, this.won = false});
+
+  /// A saved day state read back: anything malformed is an empty one.
+  factory EconomyRace.read(Object? v) {
+    if (v is! Map) return EconomyRace();
+    final day = v['day'], total = v['total'], won = v['won'];
+    if (day is! int || total is! int || won is! bool) return EconomyRace();
+    return EconomyRace(day: day, total: total < 0 ? 0 : total, won: won);
+  }
+
+  final int day;
+  int total;
+  bool won;
+
+  EconomyRace copy() => EconomyRace(day: day, total: total, won: won);
+
+  Map<String, Object?> toJson() => {'day': day, 'total': total, 'won': won};
+}
+
 /// The parts of the last economy action (for the result screen).
 class EconomyLast {
   const EconomyLast(this.op, {this.amount = 0, this.base = 0, this.trip = 0, this.band = 0, this.first = 0});
@@ -157,20 +205,24 @@ class EconomyLast {
 }
 
 class EconomyState {
-  const EconomyState({
+  EconomyState({
     required this.cash,
     required this.earned,
     required this.paid,
     required this.last,
     required this.coop,
-  });
+    EconomyRace? race,
+  }) : race = race ?? EconomyRace();
   final int cash, earned, paid;
   final EconomyLast last;
 
   /// v2: Spolu money of the day `coop.day` (treat as read-only; apply copies it).
   final EconomyCoop coop;
 
-  EconomyState withCash(int c) => EconomyState(cash: c, earned: earned, paid: paid, last: last, coop: coop);
+  /// v6: race money of the day `race.day`.
+  final EconomyRace race;
+
+  EconomyState withCash(int c) => EconomyState(cash: c, earned: earned, paid: paid, last: last, coop: coop, race: race);
 
   Map<String, Object?> toJson() => {
     'cash': cash,
@@ -178,6 +230,7 @@ class EconomyState {
     'paid': paid,
     'last': last.toJson(),
     'coop': coop.toJson(),
+    'race': race.toJson(),
   };
 }
 
@@ -195,7 +248,11 @@ class EconomyAction {
        kind = null,
        peer = null,
        day = null,
-       cars = null;
+       cars = null,
+       place = null,
+       finished = null,
+       solo = null,
+       takedowns = null;
   const EconomyAction.tow()
     : op = 'tow',
       engine = null,
@@ -208,7 +265,11 @@ class EconomyAction {
       kind = null,
       peer = null,
       day = null,
-      cars = null;
+      cars = null,
+      place = null,
+      finished = null,
+      solo = null,
+      takedowns = null;
   const EconomyAction.fine(int this.amount)
     : op = 'fine',
       engine = null,
@@ -220,7 +281,11 @@ class EconomyAction {
       kind = null,
       peer = null,
       day = null,
-      cars = null;
+      cars = null,
+      place = null,
+      finished = null,
+      solo = null,
+      takedowns = null;
 
   /// v2: a Spolu reward. [kind] is highfive, convoy, duo, thanks (v3), win, team, arrive (v4) or meet
   /// (v5, with [cars] ≥ 1 and [peer] `meet:<hour>`); [day] is the UTC day of the server time.
@@ -232,7 +297,30 @@ class EconomyAction {
       first = null,
       driveDm = null,
       aborted = null,
-      amount = null;
+      amount = null,
+      place = null,
+      finished = null,
+      solo = null,
+      takedowns = null;
+
+  /// v6: a race result (specs/economy.md "apply – race").
+  const EconomyAction.race({
+    required int this.place,
+    required bool this.finished,
+    required bool this.solo,
+    required int this.takedowns,
+    required int this.day,
+  }) : op = 'race',
+       engine = null,
+       stars = null,
+       score = null,
+       first = null,
+       driveDm = null,
+       aborted = null,
+       amount = null,
+       kind = null,
+       peer = null,
+       cars = null;
 
   final String op;
   final String? kind, peer;
@@ -240,6 +328,8 @@ class EconomyAction {
   final String? engine;
   final int? stars, score, driveDm, amount;
   final bool? first, aborted;
+  final int? place, takedowns;
+  final bool? finished, solo;
 
   @override
   String toString() => 'economy $op';
@@ -249,7 +339,7 @@ class EconomyRules extends MgRules<EconomyState, EconomyAction, Map<String, Obje
   @override
   String get id => 'economy';
   @override
-  int get specVersion => 5;
+  int get specVersion => 6;
 
   EconomyConfig? _cfg;
   EconomyConfig get _c => _cfg ?? (throw StateError('economy: init first'));
@@ -262,6 +352,7 @@ class EconomyRules extends MgRules<EconomyState, EconomyAction, Map<String, Obje
       paid: 0,
       last: const EconomyLast(''),
       coop: c.coop?.copy() ?? EconomyCoop(),
+      race: c.race?.copy() ?? EconomyRace(),
     );
   }
 
@@ -312,9 +403,12 @@ class EconomyRules extends MgRules<EconomyState, EconomyAction, Map<String, Obje
           paid: s.paid,
           last: last,
           coop: s.coop.copy(),
+          race: s.race.copy(),
         );
       case 'coop':
         return _coop(s, a);
+      case 'race':
+        return _race(s, a);
       case 'tow':
         return _pay(s, 'tow', _c.towFee);
       case 'fine':
@@ -332,6 +426,7 @@ class EconomyRules extends MgRules<EconomyState, EconomyAction, Map<String, Obje
       paid: s.paid + fee,
       last: EconomyLast(op, amount: fee),
       coop: s.coop.copy(),
+      race: s.race.copy(),
     );
   }
 
@@ -374,6 +469,31 @@ class EconomyRules extends MgRules<EconomyState, EconomyAction, Map<String, Obje
       paid: s.paid,
       last: EconomyLast('coop', amount: amount, base: base),
       coop: coop,
+      race: s.race.copy(),
+    );
+  }
+
+  /// specs/economy.md v6 "apply – race": place, solo, first win of the day, takedowns, day cap.
+  EconomyState _race(EconomyState s, EconomyAction a) {
+    final c = _c;
+    final place = a.place!, finished = a.finished!, day = a.day!, td0 = a.takedowns!;
+    if (place < 1 || place > 8 || td0 < 0 || day < 0) throw IllegalAction(id, a);
+    final race = day == s.race.day ? s.race.copy() : EconomyRace(day: day);
+    var base = finished && place - 1 < c.racePlacePct.length ? c.raceBase * c.racePlacePct[place - 1] ~/ 100 : 0;
+    if (a.solo!) base = base * c.raceSoloPct ~/ 100;
+    final win = finished && place == 1;
+    final first = win && !race.won ? c.raceFirstWin : 0;
+    if (win) race.won = true;
+    final td = td0 * c.raceTakedown;
+    final amount = math.max(0, math.min(base + first + td, c.raceDayCap - race.total));
+    race.total += amount;
+    return EconomyState(
+      cash: s.cash + amount,
+      earned: s.earned + amount,
+      paid: s.paid,
+      last: EconomyLast('race', amount: amount, base: base, band: td, first: first),
+      coop: s.coop.copy(),
+      race: race,
     );
   }
 
@@ -419,6 +539,12 @@ class EconomyRules extends MgRules<EconomyState, EconomyAction, Map<String, Obje
         // cars is read only for meet (spec: other kinds ignore it).
         if (kind == 'meet' && cars is! int) throw IllegalAction(id, j);
         return EconomyAction.coop(kind: kind, peer: peer, day: day, cars: kind == 'meet' ? cars as int : null);
+      case 'race':
+        final place = j['place'], finished = j['finished'], solo = j['solo'], td = j['takedowns'], day = j['day'];
+        if (place is! int || finished is! bool || solo is! bool || td is! int || day is! int) {
+          throw IllegalAction(id, j);
+        }
+        return EconomyAction.race(place: place, finished: finished, solo: solo, takedowns: td, day: day);
     }
     throw IllegalAction(id, j);
   }
