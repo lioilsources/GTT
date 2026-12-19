@@ -343,6 +343,8 @@ const (
 	RaceDerbyCleanMax   = 100
 	// client: two hits of one computer driver closer than this count once
 	RaceDerbyHitGapMs = 300
+	// Spolu client: an own hit without the server's echo by then was refused (dropped)
+	RaceDerbyHitEchoMs = 3000
 	// client: a wrecked computer driver disappears after this
 	RaceDerbyWreckHideS = 3.0
 )

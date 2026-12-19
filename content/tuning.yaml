@@ -2527,6 +2527,7 @@ race:
     ai_hit_max_ms: 3000         # … at most
     clean_max: 100
     hit_gap_ms: 300             # client: two hits of one computer driver closer than this count once
+    hit_echo_ms: 3000           # Spolu client: an own hit without the server's echo by then was refused (dropped)
     wreck_hide_s: 3.0           # client: a wrecked computer driver disappears after this
   ai:
     sample_m: 5.0
