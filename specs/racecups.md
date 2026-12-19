@@ -124,7 +124,7 @@ neukáže.
 
 Silueta v rámečku `w × h` (poměr 4 : 5): miska (lichoběžník se zaobleným dnem, horní hrana
 0,15 h, šířka 0,7 w nahoře, 0,4 w dole, do 0,55 h), dvě ucha (oblouky po stranách misky, tloušťka
-0,07 w), noha (obdélník 0,12 w do 0,78 h), podstavec (obdélník 0,56 w × 0,12 h dole). Výplň
+0,07 w), noha (obdélník šířky 0,12 w ode dna misky k podstavci), podstavec (obdélník 0,56 w × 0,12 h dole). Výplň
 `color.race.gold|silver|bronze`, obrys `color.race.cupInk`; prázdný pohár jen obrys
 `color.race.cupEmpty` bez výplně.
 
