@@ -1595,3 +1595,33 @@
   lead: web
   flutter: done
   web: done
+- id: F-226
+  name: "Závod sám ve světě (M28-R2): místní hostitel, vypsání, nájezd a střih, sběr, rošt (usazení, držení), semafor, kontroly a kola, vynechaná kontrola, mimo trať a návrat, protisměr, uzavřená trať, pauza, vzdání, konec a výsledky, odměny (award, economy race), uložení"
+  level: P1
+  spec: specs/raceworld.md@1
+  scenarios: scenarios/race
+  lead: web
+  flutter: todo
+  web: wip
+- id: F-227
+  name: "Závod: čára trati se šipkami a vrstvami, kontrola, start a rošt, brána a semafor, jezdci počítače, věž pořadí, pilulka, šipky k soupeřům, zvuk semaforu, pódium a tabulka výsledků (M28-R2)"
+  level: P2
+  spec: specs/raceworld.md@1
+  lead: web
+  flutter: todo
+  web: wip
+- id: F-228
+  name: "Aplikace Závody (tratě, rekordy, poháry, licence, vypsání, vzdání), obrysy tratí a starty v Mapě, kontextová akce u startu, Nastavení nabídek závodů, ?race=<id> (M28-R2)"
+  level: P2
+  spec: specs/raceworld.md@1
+  lead: web
+  flutter: todo
+  web: wip
+- id: F-229
+  name: "Derby sám proti počítači (M28-R2/R7): jezdci počítače jako pevná tělesa, nárazy (damage, hit), zeď, zpomalení, zničení, sestřely, pruh poškození"
+  level: P1
+  spec: specs/raceworld.md@1
+  scenarios: scenarios/race
+  lead: web
+  flutter: todo
+  web: wip

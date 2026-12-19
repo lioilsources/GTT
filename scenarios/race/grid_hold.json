@@ -1,0 +1,14 @@
+{
+  "module": "race",
+  "name": "grid_hold",
+  "inputs": [
+    {"t": 0, "track_m": [0, 0, 150, 0, 150, 100, -150, 100, -150, 0], "cps_m": [0, 150, 250, 400, 550, 650], "grid_m": [[-8, 2, 0], [-8, -2, 0], [-16, 2, 0], [-16, -2, 0], [-24, 2, 0], [-24, -2, 0], [-32, 2, 0], [-32, -2, 0]], "staging_m": [-60, 0, 0], "half_width_m": 5, "laps": 2, "seed": 7, "tier": 0, "collisions": false, "start": "staging", "op": "along", "speed_mps": 1.5}
+  ],
+  "expect": {
+    "grid_slot": {"value": null, "tol": 0},
+    "ready_s": {"value": null, "tol": 0.02},
+    "first_light_before_go_s": {"value": null, "tol": 0.01},
+    "unlock_after_go_ms": {"value": null, "tol": 0},
+    "moved_while_held_m": {"value": null, "tol": 0}
+  }
+}

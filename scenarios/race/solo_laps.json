@@ -1,0 +1,14 @@
+{
+  "module": "race",
+  "name": "solo_laps",
+  "inputs": [
+    {"t": 0, "track_m": [0, 0, 150, 0, 150, 100, -150, 100, -150, 0], "cps_m": [0, 150, 250, 400, 550, 650], "grid_m": [[-8, 2, 0], [-8, -2, 0], [-16, 2, 0], [-16, -2, 0], [-24, 2, 0], [-24, -2, 0], [-32, 2, 0], [-32, -2, 0]], "staging_m": [-60, 0, 0], "half_width_m": 5, "laps": 2, "seed": 7, "tier": 0, "collisions": false, "start": "grid", "op": "stop"},
+    {"t": 30, "op": "along", "speed_mps": 25}
+  ],
+  "expect": {
+    "finish_ms": {"value": null, "tol": 0.001},
+    "best_lap_ms": {"value": null, "tol": 0.001},
+    "place": {"value": null, "tol": 0},
+    "laps": {"value": null, "tol": 0}
+  }
+}

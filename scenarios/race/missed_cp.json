@@ -1,0 +1,19 @@
+{
+  "module": "race",
+  "name": "missed_cp",
+  "inputs": [
+    {"t": 0, "track_m": [0, 0, 150, 0, 150, 100, -150, 100, -150, 0], "cps_m": [0, 150, 250, 400, 550, 650], "grid_m": [[-8, 2, 0], [-8, -2, 0], [-16, 2, 0], [-16, -2, 0], [-24, 2, 0], [-24, -2, 0], [-32, 2, 0], [-32, -2, 0]], "staging_m": [-60, 0, 0], "half_width_m": 5, "laps": 2, "seed": 7, "tier": 0, "collisions": false, "start": "grid", "op": "stop"},
+    {"t": 30, "op": "along", "speed_mps": 15},
+    {"t": 35, "op": "jump", "s_m": 300},
+    {"t": 37, "op": "to_track"},
+    {"t": 37.5, "op": "along", "speed_mps": 15},
+    {"t": 60, "op": "stop"}
+  ],
+  "expect": {
+    "missed": {"value": null, "tol": 0},
+    "cps_before_return": {"value": null, "tol": 0},
+    "to_track_x_m": {"value": null, "tol": 0},
+    "to_track_y_m": {"value": null, "tol": 0},
+    "cps_at_end": {"value": null, "tol": 0}
+  }
+}

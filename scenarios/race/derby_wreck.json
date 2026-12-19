@@ -1,0 +1,19 @@
+{
+  "module": "race",
+  "name": "derby_wreck",
+  "inputs": [
+    {"t": 0, "track_m": [0, 0, 150, 0, 150, 100, -150, 100, -150, 0], "cps_m": [0, 150, 250, 400, 550, 650], "grid_m": [[-8, 2, 0], [-8, -2, 0], [-16, 2, 0], [-16, -2, 0], [-24, 2, 0], [-24, -2, 0], [-32, 2, 0], [-32, -2, 0]], "staging_m": [-60, 0, 0], "half_width_m": 5, "laps": 2, "seed": 7, "tier": 0, "collisions": true, "start": "grid", "op": "stop"},
+    {"t": 30, "op": "along", "speed_mps": 20},
+    {"t": 31, "op": "contact", "kind": "car", "dv_dms": 150, "k": 0},
+    {"t": 35, "op": "contact", "kind": "car", "dv_dms": 150, "k": 0},
+    {"t": 36, "op": "contact", "kind": "car", "dv_dms": 150, "k": 0},
+    {"t": 37, "op": "contact", "kind": "car", "dv_dms": 150, "k": 0}
+  ],
+  "expect": {
+    "ignored_in_grace": {"value": null, "tol": 0},
+    "hp": {"value": null, "tol": 0},
+    "wrecked": {"value": null, "tol": 0},
+    "takedowns": {"value": null, "tol": 0},
+    "place": {"value": null, "tol": 0}
+  }
+}
