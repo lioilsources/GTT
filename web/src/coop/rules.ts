@@ -12,7 +12,7 @@ import { badges, hex as hexOf, partyBytes, partyCode, unhex } from './social';
  * (reference: server/coop/internal/rules). No DOM, no network.
  */
 
-export const COOP_SPEC_VERSION = 8;
+export const COOP_SPEC_VERSION = 9;
 
 /** Non-negative a mod m. */
 const mod = (a: number, m: number): number => ((a % m) + m) % m;

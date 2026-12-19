@@ -686,6 +686,8 @@ async function main(): Promise<void> {
     },
   });
   passport.quiet = () => race?.active ?? false;
+  // v9 (M28-R5): INVITE_RACE in the signal wheel carries a track and announces like the button.
+  if (race && coop.social) coop.social.race = race.invite;
   {
     const sunk = drive.onSunk, rescued = drive.onRescue;
     drive.onSunk = (node) => {
