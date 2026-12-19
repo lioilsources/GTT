@@ -11,7 +11,7 @@ pokyn Ol1na.
 |---|---|---|
 | R0 | vypínač provozu (auta, tramvaje, policie), Nastavení, oba klienti (kap. 11) | hotovo |
 | R1 | tratě NYC a Prahy: `races.yaml`, schéma, stavba a validace v `citypack`, `races.pb`, náhledy (kap. 4) | todo |
-| R2 | závod sám proti počítači (W, pak F): P0 `race` a vektory, rošt, semafor, čára, věž pořadí, výsledky, licence, odměna, uložení, aplikace Závody, mapa (kap. 3, 5–9) | wip: P0 hotov; W hotov (`specs/raceworld.md`); F zbývá |
+| R2 | závod sám proti počítači (W, pak F): P0 `race` a vektory, rošt, semafor, čára, věž pořadí, výsledky, licence, odměna, uložení, aplikace Závody, mapa (kap. 3, 5–9) | hotovo (P0, W, F) |
 | R3 | tratě zbylých 20 měst, nové balíčky (kap. 4.5) | todo |
 | R4 | závody Spolu: protokol 6, server (jeden závod na město, plno, meze, rekordy tratí) (kap. 10) | wip: server hotov (`specs/coop.md` v8); W klient a F zbývá |
 | R5 | výzvy a trofeje: `INVITE_RACE` s tratí, odveta, poháry, Pas, Polička, vypínač nabídek, pódium (kap. 8) | todo |
@@ -44,7 +44,7 @@ počítači smí hned po R2); R6 nakonec.
 |---|---|---|
 | R0 | #793, #794, #795 | hotovo |
 | R1 | shared/races-tracks, web/races-tracks-test | čeká na Ol1na (náhledy, K10) |
-| R2 | shared/race-p0, shared/race-world-spec (#803), web/race-solo (#804) | P0 hotov; W hotov: `specs/raceworld.md` v1, scénáře `scenarios/race/`, parita F-226–F-229 (web done). F zbývá, viz poznámka níže |
+| R2 | shared/race-p0, shared/race-world-spec (#803), web/race-solo (#804), flutter/race-solo (#810) | hotovo: P0, W i F (`specs/raceworld.md` v1, scénáře `scenarios/race/` přehrané v obou klientech, parita F-226–F-229 done) |
 | R3 | shared/races-tracks-europe, shared/races-tracks-r3-asia, shared/races-r3-tehran-bangkok | hotovo, čeká na Ol1na (náhledy, K10): všech 20 měst, 60 tratí (Havana, Paříž, Londýn, Berlín, Řím; Tokio, Moskva, Istanbul, Rio, Hongkong; Teherán, Jakarta, Buenos Aires, Mexiko, Bangkok), autopilot 0 respawnů a 0 vyproštění, nové balíčky a city bundly |
 | R4 | shared/races-coop | server a protokol 6 hotové (`specs/coop.md` v8, `specs/raceworld.md` v2 „Závod Spolu“, parita F-230); W klient po něm, F zbývá. Měření níž |
 | R5 | – | todo |
@@ -77,6 +77,16 @@ vyplatí převzít:
   poslední kontrola bez odtahu.
 - Ladění: `?debug&race=<id>[&derby]&racepilot&racex=N` – závod rovnou na roštu, autopilot
   a N× rychlejší čas; tak se ve W projely všechny tratě NYC a Prahy.
+
+## R2 v F – hotovo
+
+Port podle poznámky výše: čistá část v `packages/game_loop/lib/src/race_world.dart` (geometrie,
+`LocalRaceHost`, `RaceSession`, výsledky, texty HUD), těla jezdců derby v
+`packages/drive_core/lib/src/race_bodies.dart` (kategorie tramvaje, háček `onTramTouch`),
+`Car.topScale` pro zpomalení, shell `app/lib/race/` (controller, HUD, kreslení, tón semaforu).
+Ladění: `--dart-define=RACE=<id|index>`, `RACE_DERBY=true`, `RACE_PILOT=true` (autopilot) a
+tlačítka tratí v ladicím panelu. Test `app/test/race_test.dart` projede všech 6 tratí NYC a Prahy
+(bez `races.pb` v balíčku se přeskočí).
 
 ## R4 – závody Spolu (server)
 
