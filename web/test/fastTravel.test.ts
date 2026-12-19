@@ -125,7 +125,7 @@ describe('travel rules (specs/travel.md)', () => {
   it('registered for vectors with specVersion 2; save rules at specVersion 4', () => {
     expect(rulesModules['travel']!().specVersion).toBe(2);
     expect(rulesModules['travel']!().id).toBe('travel');
-    expect(new SaveRules().specVersion).toBe(4);
+    expect(new SaveRules().specVersion).toBe(5);
   });
 });
 
@@ -336,12 +336,12 @@ describe('save v3 (specs/save.md v2)', () => {
   };
 
   it('fresh save is version 5 with no stations', () => {
-    expect(freshSave(sc)).toMatchObject({ version: 5, stations: [] });
+    expect(freshSave(sc)).toMatchObject({ version: 6, stations: [] });
   });
 
   it('migration 2 → 3: everything kept, stations = [] (even when a v2 save carries some)', () => {
     const s = normalizeSave(sc, v2);
-    expect(s.version).toBe(5);
+    expect(s.version).toBe(6);
     expect([s.cash, s.settings.scheme, s.stations]).toEqual([300, 'b', []]);
     expect(normalizeSave(sc, { ...v2, stations: ['subway_times_sq'] }).stations).toEqual([]);
   });
@@ -350,7 +350,7 @@ describe('save v3 (specs/save.md v2)', () => {
     expect(normalizeSave(sc, { ...v2, version: 3, stations: ['b', 'a', 'b'] }).stations).toEqual(['b', 'a']);
     expect(normalizeSave(sc, { ...v2, version: 3 }).stations).toEqual([]);
     expect(normalizeSave(sc, { ...v2, version: 3, stations: [1] })).toEqual(freshSave(sc));
-    expect(normalizeSave(sc, { ...v2, version: 6 })).toEqual(freshSave(sc));
+    expect(normalizeSave(sc, { ...v2, version: 7 })).toEqual(freshSave(sc));
   });
 
   it('round trip of a v3 save through JSON is exact', () => {

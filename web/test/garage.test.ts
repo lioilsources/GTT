@@ -186,7 +186,7 @@ describe('save format 5 (specs/save.md v4)', () => {
       upgrades: { m0_coupe: { tyres: 2, engine: 1 } }, looks: { m0_coupe: { paint: 3 } },
     });
     expect(s.version).toBe(SAVE_VERSION);
-    expect(SAVE_VERSION).toBe(5);
+    expect(SAVE_VERSION).toBe(6);
     expect(JSON.stringify(s.upgrades)).toBe('{"m0_coupe":{"engine":1,"tyres":2}}');
     expect(normalizeSave(cfg, JSON.parse(JSON.stringify(s)))).toEqual(s);
   });
