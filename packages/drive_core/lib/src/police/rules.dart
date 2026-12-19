@@ -141,7 +141,7 @@ class PoliceRules extends MgRules<PoliceState, PoliceAction, Map<String, Object?
   @override
   String get id => 'police';
   @override
-  int get specVersion => 1;
+  int get specVersion => 2;
 
   PoliceConfig? _cfg;
   PoliceConfig get config => _cfg ?? (throw StateError('police: init first'));
