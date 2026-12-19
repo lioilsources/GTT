@@ -55,6 +55,9 @@ enum CoopEvent {
   matchLost,
   meetShot,
   partyWeek,
+
+  /// v8: a race message came (drain [CoopClient.raceIn]).
+  race,
 }
 
 class LookIdx {
@@ -165,6 +168,15 @@ class CoopClient {
   final List<pb.MatchEnd> matchEnds = [];
   final List<({int from, int landmark, int atMs})> meetShots = [];
   ({int week, int dm, int goalDm})? partyWeek;
+
+  /// v8: protocol of the server (Welcome), 0 until known.
+  int serverProtocol = 0;
+
+  /// v8: the race of the room (last RaceOpen; null = none or RACE_NONE).
+  pb.RaceOpen? raceOpen;
+
+  /// v8: race messages not yet taken by the race UI (drained on [CoopEvent.race]).
+  final List<pb.ServerMsg> raceIn = [];
 
   double _matchCheck = -1;
   double _lastSignal = double.negativeInfinity;
@@ -390,6 +402,7 @@ class CoopClient {
       case pb.ServerMsg_Body.welcome:
         final w = m.welcome;
         serverOffset = w.serverMs.toInt() - env.wall();
+        serverProtocol = w.protocol;
         if (w.hasName()) {
           env.identity.setName(_name(w.name));
           _emit(CoopEvent.name);
@@ -401,6 +414,7 @@ class CoopClient {
         final r = m.room;
         peers.clear();
         notes = null;
+        raceOpen = null; // a race of this room comes again as RaceOpen
         traces = [];
         slot = r.slot;
         for (final p in r.peers) {
@@ -525,7 +539,19 @@ class CoopClient {
         final w = m.partyWeek;
         partyWeek = (week: w.week, dm: w.dm.toInt(), goalDm: w.goalDm.toInt());
         _emit(CoopEvent.partyWeek);
-      // notSet and messages of newer protocols this client does not handle yet (races, protocol 6).
+      case pb.ServerMsg_Body.raceOpen:
+      case pb.ServerMsg_Body.raceRefuse:
+      case pb.ServerMsg_Body.raceField:
+      case pb.ServerMsg_Body.raceState:
+      case pb.ServerMsg_Body.raceHit:
+      case pb.ServerMsg_Body.raceEnd:
+        if (m.whichBody() == pb.ServerMsg_Body.raceOpen) {
+          raceOpen = m.raceOpen.phase == pb.RacePhase.RACE_NONE ? null : m.raceOpen;
+        }
+        raceIn.add(m);
+        if (raceIn.length > 64) raceIn.removeAt(0);
+        _emit(CoopEvent.race);
+      // notSet and messages of newer protocols this client does not handle yet.
       default:
         break;
     }
@@ -654,6 +680,21 @@ class CoopClient {
   // ---------- S5
 
   bool meetShot(int landmark) => _joined(() => pb.ClientMsg(meetShot: pb.MeetShot(landmark: landmark)));
+
+  // ---------- races (protocol 6, specs/coop.md v8 "Závody")
+
+  /// True when races go through the server: joined and the server speaks protocol 6.
+  bool get racesOn => state == CoopState.joined && serverProtocol >= 6 && env.tuning.protocol >= 6;
+
+  /// Sends one race message (dropped when races are off).
+  bool sendRace(pb.ClientMsg m) {
+    if (!racesOn) return false;
+    _send(m);
+    return true;
+  }
+
+  /// Local ms of the last update (the clock of [PeerTrack.latestAt]).
+  double get localMs => _now;
 
   /// Debug and tests: drops the socket as an outage would (reconnect follows).
   void dropForTest() {

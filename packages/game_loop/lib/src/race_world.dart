@@ -390,6 +390,9 @@ abstract class RaceHost {
 
   /// Ends the race state (results closed).
   void close();
+
+  /// Spolu: the server time of the end (RaceEnd), null before it; the local host has none.
+  int? endAt();
 }
 
 /// The host without a network (Z4): announce `alone`, the clock is the game time.
@@ -454,6 +457,9 @@ class LocalRaceHost implements RaceHost {
 
   @override
   void close() => race.apply({'op': 'close'});
+
+  @override
+  int? endAt() => null;
 }
 
 // ---------------------------------------------------------------- session
@@ -687,6 +693,20 @@ class RaceSession {
     _checkWrecks();
   }
 
+  /// Derby between people (spec v2 "Derby mezi lidmi"): the player's car touched the car of racer
+  /// [id]. Only the own damage; the other client counts its own side.
+  void contactPeer(String id, int dv, bool attacker) {
+    if (!race.collisions || race.phase != 'run' || over) return;
+    final m = ms;
+    final last = _peerHit[id];
+    if (last != null && m - last < t.derby.hitGapMs) return;
+    _peerHit[id] = m;
+    final e = me;
+    if (e != null && e.ms < 0 && e.out == '') host.damage(dv, attacker ? 'car' : 'side', '');
+  }
+
+  final Map<String, int> _peerHit = {};
+
   /// Derby: a wall, building or rail hit at [dv] dm/s into it.
   void contactWall(int dv) {
     if (!race.collisions || race.phase != 'run' || over) return;
@@ -904,7 +924,8 @@ class RaceSession {
     final st = race;
     final e = me;
     if (st.phase == 'done') {
-      _end(host.now() - st.t0);
+      // Spolu: the server's end time (RaceEnd.end_ms), the same rows for every client.
+      _end((host.endAt() ?? host.now()) - st.t0);
       return;
     }
     if (host.shared || e == null || st.phase != 'run') return;

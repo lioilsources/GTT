@@ -88,8 +88,14 @@ class PeerTrack {
   /// Poses received (tests, debug).
   int received = 0;
 
+  /// v8 (derby between people): the last pose as it came and its local arrival time (ms).
+  PoseIn? latest;
+  double latestAt = double.negativeInfinity;
+
   /// A pose arrived at local time nowMs.
   void push(PoseIn p, double nowMs) {
+    latest = p;
+    latestAt = nowMs;
     if (_lastU != null && nowMs - _arrivedAt > halfClockMs) {
       _q.clear();
       _lastU = null;
