@@ -188,6 +188,26 @@ export class Traffic {
     return lightState(this.signals.offsets[ap.signal]!, ap.group, this.clockMs, this.tuning.traffic);
   }
 
+  /**
+   * Traffic switch (specs/traffic.md v8): false = target 0, addCar gives nothing, cars still driving
+   * leave out of shot (farther than spawn_min_m) or vanish after off_clear_s. Back to true refills
+   * only in the spawn ring, never all at once near the player.
+   */
+  get live(): boolean {
+    return this.live_;
+  }
+
+  set live(v: boolean) {
+    if (v === this.live_) return;
+    this.live_ = v;
+    this.offT = 0;
+    if (v) this.fresh = false;
+  }
+
+  private live_ = true;
+  /** Seconds since the switch went off. */
+  private offT = 0;
+
   /** Removes all cars and refills around the player on the next step. */
   reset(): void {
     for (const c of this.cars) this.world.destroyBody(c.body);
@@ -211,14 +231,17 @@ export class Traffic {
     this.lastPX = px;
     this.lastPY = py;
 
-    // Despawn far cars (swap-remove, no allocation).
-    const d2 = t.despawnM * t.despawnM;
+    // Despawn far cars (swap-remove, no allocation). Switched off: out of shot or off_clear_s.
+    const off = !this.live_;
+    if (off) this.offT += dt;
+    const gone = off && this.offT >= t.offClearS;
+    const d2 = off ? t.spawnMinM * t.spawnMinM : t.despawnM * t.despawnM;
     for (let i = this.cars.length - 1; i >= 0; i--) {
       const c = this.cars[i]!;
       const dx = c.x - px, dy = c.y - py;
-      if (!c.blocking && dx * dx + dy * dy > d2) this.remove(i);
+      if (gone || (!c.blocking && dx * dx + dy * dy > d2)) this.remove(i);
     }
-    this.spawn(dt, px, py);
+    if (!off) this.spawn(dt, px, py);
 
     const k = 1 - Math.exp(-t.followRate * dt);
     for (let i = this.cars.length - 1; i >= 0; i--) {
@@ -338,6 +361,7 @@ export class Traffic {
   /** Cars the spawner fills to (specs/traffic.md v5 "Hustota a vznik"); addCar may go up to max_cars. */
   target(): number {
     const t = this.tuning.traffic;
+    if (!this.live_) return 0;
     return Math.min(t.maxCars, Math.round(t.maxCars * t.density * (this.night ? t.nightFactor : 1) * Math.min(1, this.densityScale)));
   }
 
@@ -381,7 +405,7 @@ export class Traffic {
    */
   addCar(edge: number, dir: number, s: number, lane: number): TrafficCar | null {
     const e = this.graph.edges[edge];
-    if (!e || !e.kept || this.cars.length >= this.tuning.traffic.maxCars) return null;
+    if (!this.live_ || !e || !e.kept || this.cars.length >= this.tuning.traffic.maxCars) return null;
     if (!canLeave(e, dir > 0 ? e.from : e.to)) return null;
     const colour = this.rng.nextInt(tokens.colorTrafficBodies.length);
     const carRng = new Prng(this.rng.nextU32());
