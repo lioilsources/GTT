@@ -9,7 +9,7 @@ pokyn Ol1na.
 
 | Fáze | Obsah | Stav |
 |---|---|---|
-| R0 | vypínač provozu (auta, tramvaje, policie), Nastavení, oba klienti (kap. 11) | todo |
+| R0 | vypínač provozu (auta, tramvaje, policie), Nastavení, oba klienti (kap. 11) | hotovo |
 | R1 | tratě NYC a Prahy: `races.yaml`, schéma, stavba a validace v `citypack`, `races.pb`, náhledy (kap. 4) | todo |
 | R2 | závod sám proti počítači (W, pak F): P0 `race` a vektory, rošt, semafor, čára, věž pořadí, výsledky, licence, odměna, uložení, aplikace Závody, mapa (kap. 3, 5–9) | wip: P0 základ (spec, vektory, W, F, Go); UI klientů zbývá |
 | R3 | tratě zbylých 20 měst, nové balíčky (kap. 4.5) | todo |
@@ -42,7 +42,7 @@ počítači smí hned po R2); R6 nakonec.
 
 | Fáze | PR | Stav |
 |---|---|---|
-| R0 | – | todo |
+| R0 | #793, #794, #795 | hotovo |
 | R1 | shared/races-tracks, web/races-tracks-test | čeká na Ol1na (náhledy, K10) |
 | R2 | shared/race-p0 | P0 základ: `specs/race.md` v1, `vectors/race.json` (Go reference `server/coop/internal/race`), economy v6 (`op: race`), save v5 (uložení 6, `race`), tuning `race`, texty `race*`, barvy `color.race`; P0 ve W (`web/src/race/rules.ts`) a F (`packages/game_loop` `race.dart`) v párových PR. Klientské UI zbývá |
 | R3 | – | todo |
