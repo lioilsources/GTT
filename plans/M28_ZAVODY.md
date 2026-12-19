@@ -13,7 +13,7 @@ pokyn Ol1na.
 | R1 | tratě NYC a Prahy: `races.yaml`, schéma, stavba a validace v `citypack`, `races.pb`, náhledy (kap. 4) | todo |
 | R2 | závod sám proti počítači (W, pak F): P0 `race` a vektory, rošt, semafor, čára, věž pořadí, výsledky, licence, odměna, uložení, aplikace Závody, mapa (kap. 3, 5–9) | hotovo (P0, W, F) |
 | R3 | tratě zbylých 20 měst, nové balíčky (kap. 4.5) | todo |
-| R4 | závody Spolu: protokol 6, server (jeden závod na město, plno, meze, rekordy tratí) (kap. 10) | wip: server hotov (`specs/coop.md` v8); W klient a F zbývá |
+| R4 | závody Spolu: protokol 6, server (jeden závod na město, plno, meze, rekordy tratí) (kap. 10) | server a W hotové; F zbývá (poznámka níže) |
 | R5 | výzvy a trofeje: `INVITE_RACE` s tratí, odveta, poháry, Pas, Polička, vypínač nabídek, pódium (kap. 8) | todo |
 | R6 | ladění: úrovně počítače, odměny, čitelnost čáry, výkon, ovladač | todo |
 | R7 | srážky (derby): op `damage`, nárazy v `aiPos`, fyzika, HUD poškození, sestřely (kap. 6a) | todo |
@@ -46,7 +46,7 @@ počítači smí hned po R2); R6 nakonec.
 | R1 | shared/races-tracks, web/races-tracks-test | čeká na Ol1na (náhledy, K10) |
 | R2 | shared/race-p0, shared/race-world-spec (#803), web/race-solo (#804), flutter/race-solo (#810) | hotovo: P0, W i F (`specs/raceworld.md` v1, scénáře `scenarios/race/` přehrané v obou klientech, parita F-226–F-229 done) |
 | R3 | shared/races-tracks-europe, shared/races-tracks-r3-asia, shared/races-r3-tehran-bangkok | hotovo, čeká na Ol1na (náhledy, K10): všech 20 měst, 60 tratí (Havana, Paříž, Londýn, Berlín, Řím; Tokio, Moskva, Istanbul, Rio, Hongkong; Teherán, Jakarta, Buenos Aires, Mexiko, Bangkok), autopilot 0 respawnů a 0 vyproštění, nové balíčky a city bundly |
-| R4 | shared/races-coop | server a protokol 6 hotové (`specs/coop.md` v8, `specs/raceworld.md` v2 „Závod Spolu“, parita F-230); W klient po něm, F zbývá. Měření níž |
+| R4 | #809, #811, shared/races-coop (#812), web/races-coop (#815) | server a W hotové (`specs/coop.md` v8, `specs/raceworld.md` v2 „Závod Spolu“, parita F-086 a F-230 web done); F zbývá, viz poznámka k portu. Nasazení serveru dělá Ol1n (`docs/coop.md`) |
 | R5 | – | todo |
 | R6 | – | todo |
 | R7 | – | todo |
@@ -114,6 +114,12 @@ Protokol 6 (`specs/coop.md` v8 „Závody“), server `server/coop/internal/hub/
 Polohy plnou četností: 52,7 přijatých poloh za sekundu na bota (7 soupeřů × 8 Hz). S TLS (~+10 %)
 zhruba 6,3 MB/h, pod rozpočtem 8 MB/h. Test `internal/bots` `TestRaceBotsEightPeople` totéž hlídá
 v procesu (stejné pořadí u všech, rozpočet, žádné zahozené zprávy).
+
+**Dva prohlížeče** (`npm run smoke:race`, místní server, NYC Midtown, 2 kola, autopilot
+`?racepilot`): karta nabídky 13–15 s po vypsání, rošt, semafor po 101 s, konec z `RaceEnd`. Bez srážek
+i s derby skončily oba prohlížeče se stejným pořadím všech 8 aut (6 počítač, 2 lidé), bez chyb v konzoli.
+Derby smoke našel dvě rozcházení (pořadí vraků, pořadí nárazů) a opravilo je `RaceRow.w_cps/w_ms` a
+seznam nárazů podle serveru (`race.derby.hit_echo_ms`).
 
 ### Poznámka k portu do F (adaptér Spolu)
 
