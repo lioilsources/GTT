@@ -1,0 +1,33 @@
+# Race tracks of Tokyo (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: tokyo_ginza
+    kind: short
+    note: "Ginza: from the Ginza 4-chōme crossing by the clock tower down Harumi-dōri past the Kabuki-za to the Tsukiji Outer Market, Shin-ōhashi-dōri along Hama-rikyū, back up Chūō-dōri through Shimbashi."
+    start: {a: "Chūō-dōri", b: "Harumi-dori Avenue"}
+    via:
+      - {a: "Harumi-dōri", b: "Shin-ōhashi-dōri"}
+      - {a: "Shin-ōhashi-dōri", b: "Kaigan-dōri"}
+      - {a: "Chūō-dōri", b: "Showa-dori"}
+  - id: tokyo_palace_eight
+    kind: eight
+    note: "Palace and Kasumigaseki: west loop past Sakuradamon on the palace moat (Uchibori-dōri) round the National Diet, east loop down Hibiya-dōri and Sotobori-dōri back up Sakurada-dōri; crossing at Sakurada-dōri × Kokkai-dōri. The south loop to Zōjō-ji, Tokyo Tower and Roppongi Hills is 2 km further south and makes the eight longer than race.len_m.eight, so the tower is left out; Nijūbashi is seen from Sakuradamon."
+    start: {a: "Kokkai-dōri", b: "Iwaida-dōri"}
+    via:
+      - {a: "Hibiya-dōri", b: "Kokkai-dōri"}
+      - {a: "Hibiya-dori", b: "Sotobori Dōri"}
+      - {a: "Sakurada-dōri", b: "Sotobori-dori"}
+      - {a: "Uchibori-dōri", b: "Sakurada-dōri"}
+      - national_diet
+      - {a: "Kokkai-dōri", b: "Metropolitan Road 247"}
+      - {a: "Kokkai-dōri", b: "Sakurada-dōri"}
+  - id: tokyo_sumida_grand
+    kind: grand
+    note: "Sumida: up Chūō-dōri to Ueno, east along Asakusa-dōri to Asakusa (Kaminarimon is a block north), over the Sumida, past the Tokyo Skytree to Yotsume-dōri, back west on Kasuga-dōri, Edo-dōri and over the Kuramae Bridge on Kuramaebashi-dōri. Tokyo Station, Nihonbashi, the Kokugikan and the Kachidoki Bridge would make the loop longer than race.len_m.grand (a Ryōgoku detour adds a crossing)."
+    start: {a: "Chūō Dōri", b: "Kasuga-dori Avenue"}
+    via:
+      - {a: "Chūō-dōri", b: "Dōbutsuen-dōri"}
+      - {a: "Asakusa-dōri", b: "Edo-dōri"}
+      - {a: "Asakusa-dori", b: "Bokutei Dori"}
+      - {a: "Yotsume-dori Avenue", b: "Kasuga-dori Avenue"}
+      - {a: "Chūō Dōri", b: "Kuramaebashi-dori"}

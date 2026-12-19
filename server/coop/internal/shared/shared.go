@@ -560,6 +560,7 @@ var Cities = []City{
 			{ID: "bar_yurakucho", Kind: "bar", Minigame: -1, XDm: -3703, YDm: -6338},
 		},
 		Districts: []string{"Marunouchi", "Kōkyo", "Ginza", "Nihonbashi", "Tsukiji", "Shimbashi", "Kasumigaseki", "Akasaka", "Roppongi", "Kudan", "Kanda", "Akihabara", "Ueno", "Asakusa", "Oshiage", "Ryōgoku"},
+		Races:     []string{"tokyo_ginza", "tokyo_palace_eight", "tokyo_sumida_grand"},
 	},
 	{
 		ID: "moscow", OriginLat: 55.7539, OriginLon: 37.6208,
@@ -646,6 +647,7 @@ var Cities = []City{
 			{ID: "bar_chistye_prudy", Kind: "bar", Minigame: -1, XDm: 13266, YDm: 10675},
 		},
 		Districts: []string{"Kremlin", "Kitay-gorod", "Tverskoy", "Meshchansky", "Basmanny", "Taganka", "Zamoskvorechye", "Yakimanka", "Khamovniki", "Arbat", "Presnensky"},
+		Races:     []string{"moscow_manege", "moscow_zamoskvorechye", "moscow_garden_ring"},
 	},
 	{
 		ID: "istanbul", OriginLat: 41.0175, OriginLon: 28.974,
@@ -739,6 +741,7 @@ var Cities = []City{
 			{ID: "ferry_kadikoy", Kind: "ferry", Minigame: -1, XDm: 40690, YDm: -28355},
 		},
 		Districts: []string{"Sultanahmet", "Eminönü", "Beyazıt", "Kumkapı", "Aksaray", "Fatih", "Karaköy", "Galata", "Cihangir", "Beyoğlu", "Taksim", "Kabataş", "Beşiktaş", "Ortaköy", "Beylerbeyi", "Kuzguncuk", "Üsküdar", "Harem", "Kadıköy"},
+		Races:     []string{"istanbul_galata", "istanbul_sultanahmet", "istanbul_bosphorus"},
 	},
 	{
 		ID: "rio", OriginLat: -22.94, OriginLon: -43.19,
@@ -826,6 +829,7 @@ var Cities = []City{
 			{ID: "bar_lapa", Kind: "bar", Minigame: -1, XDm: 11264, YDm: 28355},
 		},
 		Districts: []string{"Saúde", "Lapa", "Centro", "Cidade Nova", "Glória", "Catete", "Cosme Velho", "Laranjeiras", "Santa Teresa", "Flamengo", "Humaitá", "Urca", "Leme", "Ipanema", "Copacabana", "Botafogo", "Lagoa", "Jardim Botânico", "Corcovado"},
+		Races:     []string{"rio_copacabana", "rio_arpoador_eight", "rio_centro_grand"},
 	},
 	{
 		ID: "hongkong", OriginLat: 22.286, OriginLon: 114.161,
@@ -916,6 +920,7 @@ var Cities = []City{
 			{ID: "ferry_tsim_sha_tsui", Kind: "ferry", Minigame: -1, XDm: 7511, YDm: 8896},
 		},
 		Districts: []string{"Sheung Wan", "Central", "Mid-Levels", "The Peak", "Admiralty", "Wan Chai", "Happy Valley", "Causeway Bay", "Tin Hau", "Tsim Sha Tsui", "Hung Hom", "Jordan", "Yau Ma Tei", "Mong Kok", "Prince Edward"},
+		Races:     []string{"hongkong_central", "hongkong_kowloon_eight", "hongkong_island_grand"},
 	},
 	{
 		ID: "havana", OriginLat: 23.138, OriginLon: -82.37,
