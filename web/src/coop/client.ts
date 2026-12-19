@@ -96,7 +96,10 @@ export type CoopEvent =
   | 'update' | 'renameLimit' | 'name' | 'peers' | 'signal' | 'offer' | 'contacts' | 'partyCode' | 'room' | 'partyBad'
   | 'board' | 'notes' | 'thanks' | 'traces'
   | 'match' | 'matchPeer' | 'matchGo' | 'moveIn' | 'matchEnd' | 'matchLost'
-  | 'meetShot' | 'partyWeek';
+  | 'meetShot' | 'partyWeek' | 'race';
+
+/** Race messages of protocol 6 (specs/coop.md v8 "Závody"), queued for the race UI. */
+export type RaceIn = Extract<ServerMsg['body'], { case: 'raceOpen' | 'raceRefuse' | 'raceField' | 'raceState' | 'raceHit' | 'raceEnd' }>;
 
 export class CoopClient {
   state: CoopState = 'idle';
@@ -136,6 +139,12 @@ export class CoopClient {
   readonly meetShots: Array<{ from: number; landmark: number; atMs: number }> = [];
   /** S5: the own crew's week (PartyWeek), null = none yet or no crew. */
   partyWeek: { week: number; dm: number; goalDm: number } | null = null;
+  /** v8: protocol of the server (Welcome), 0 until known. */
+  serverProtocol = 0;
+  /** v8: the race of the room (last RaceOpen; null = none or RACE_NONE). */
+  raceOpen: Extract<ServerMsg['body'], { case: 'raceOpen' }>['value'] | null = null;
+  /** v8: race messages not yet taken by the race UI (drained on 'race'). */
+  readonly raceIn: RaceIn[] = [];
   /** Local ms until which the match must come again after Room (else it ended: server restart). */
   private matchCheck = -1;
   private lastSignal = -Infinity;
@@ -157,6 +166,11 @@ export class CoopClient {
 
   private emit(e: CoopEvent): void {
     for (const l of this.listeners) l(e);
+  }
+
+  /** Local ms of the last update (the clock of peer arrivals, PeerTrack.latestAt). */
+  get localMs(): number {
+    return this.now;
   }
 
   /** Allowed to connect from now on (after the first frame). */
@@ -356,6 +370,7 @@ export class CoopClient {
     switch (body.case) {
       case 'welcome': {
         this.serverOffset = Number(body.value.serverMs) - this.env.wall();
+        this.serverProtocol = body.value.protocol;
         if (body.value.name) {
           this.env.identity.setName(body.value.name);
           this.emit('name');
@@ -368,6 +383,7 @@ export class CoopClient {
       case 'room': {
         this.peers.clear();
         this.notes = null;
+        this.raceOpen = null; // a race of this room comes again as RaceOpen
         this.traces = [];
         this.slot = body.value.slot;
         for (const p of body.value.peers) this.upsert(p);
@@ -496,6 +512,17 @@ export class CoopClient {
       case 'partyWeek':
         this.partyWeek = { week: body.value.week, dm: Number(body.value.dm), goalDm: Number(body.value.goalDm) };
         this.emit('partyWeek');
+        break;
+      case 'raceOpen':
+      case 'raceRefuse':
+      case 'raceField':
+      case 'raceState':
+      case 'raceHit':
+      case 'raceEnd':
+        if (body.case === 'raceOpen') this.raceOpen = body.value.phase === 0 ? null : body.value;
+        this.raceIn.push(body);
+        if (this.raceIn.length > 64) this.raceIn.shift();
+        this.emit('race');
         break;
       default:
         break;
@@ -721,6 +748,20 @@ export class CoopClient {
   traceClear(): boolean {
     if (this.state !== 'joined') return false;
     this.send({ body: { case: 'traceClear', value: {} } });
+    return true;
+  }
+
+  // ---------- races (protocol 6, specs/coop.md v8 "Závody")
+
+  /** True when races go through the server: joined and the server speaks protocol 6. */
+  get racesOn(): boolean {
+    return this.state === 'joined' && this.serverProtocol >= 6 && this.env.tuning.protocol >= 6;
+  }
+
+  /** Sends one race message (dropped when races are off). */
+  sendRace(m: MessageInitShape<typeof ClientMsgSchema>['body']): boolean {
+    if (!this.racesOn || !m) return false;
+    this.send({ body: m });
     return true;
   }
 

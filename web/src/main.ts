@@ -679,7 +679,7 @@ async function main(): Promise<void> {
   // race goes back to the track without the tow fee.
   race = auto ? null : await installRace({
     city, tuning, t, drive, fleet, phone, loop, view, trafficSwitch, police: police.police, source, hud: $('hud'), specs: cars,
-    coopGhosts: () => coop.ghosts, params, debug: import.meta.env.DEV || params.has('debug'), store,
+    coopGhosts: () => coop.ghosts, coop: () => coop.client, coopCard: (el, sec) => coop.social?.card(el, sec) ?? null, params, debug: import.meta.env.DEV || params.has('debug'), store,
     onMoved: () => {
       view.carChanged();
       view.rig.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
