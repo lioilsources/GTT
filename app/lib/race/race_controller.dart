@@ -13,6 +13,7 @@ import 'package:shared_gen/shared_gen.dart';
 import 'package:world_engine/world_engine.dart' show gunzip;
 
 import '../coop/coop_controller.dart' show coopNameText;
+import '../coop/coop_social.dart' show RaceInvite;
 import '../game/game_settings.dart';
 import '../game/metropole_game.dart';
 import '../game/pause.dart';
@@ -273,6 +274,12 @@ class RaceController extends ChangeNotifier {
       } catch (_) {}
     }
     _othersPts = sum;
+  }
+
+  /// A short line from a key (toast length), shown at once.
+  void toast(MessageKey k) {
+    say(t(k), tuning.nav.toastS);
+    notifyListeners();
   }
 
   void say(String text, double s) {
@@ -697,6 +704,9 @@ class RaceController extends ChangeNotifier {
         join(o);
         return;
       }
+      // An invitation card to this track is up (v3): no offer card over it.
+      final inv = _invitedTo;
+      if (inv != null && inv.track == o.track && _wallMs - inv.at < tuning.coop.inviteShowS * 1000) _offered.add(o.race);
       if (settings.raceOffers && calm && d != null && !_offered.contains(o.race) && left > rt.gatherS * 1000) {
         _offered.add(o.race);
         _offerUntil = _wallMs + math.max(1000, left - rt.gatherS * 1000);
@@ -714,6 +724,20 @@ class RaceController extends ChangeNotifier {
     } else if (offer.value != null) {
       offer.value = null;
     }
+  }
+
+  // ---------- invitations (v3, M28-R5)
+
+  /// INVITE_RACE with a track for the signal wheel (specs/raceworld.md v3 "Pozvánka na závod").
+  late final RaceInvite invite = _RaceInvite(this);
+  ({int track, double at})? _invitedTo;
+
+  /// The own race of the room while entries are open (announced or joined), its track; else −1.
+  int _ownOpenTrack() {
+    final p = _pending;
+    if (p != null) return p.d.index;
+    final h = _host, d = def;
+    return h is SpoluRaceHost && h.race.phase == 'open' && d != null ? d.index : -1;
   }
 
   /// "Jedu" on the offer card.
@@ -1278,6 +1302,53 @@ class RaceController extends ChangeNotifier {
     flash.dispose();
     super.dispose();
   }
+}
+
+class _RaceInvite implements RaceInvite {
+  _RaceInvite(this.r);
+  final RaceController r;
+
+  @override
+  bool on() => r._spoluClient() != null && r.tracks.isNotEmpty;
+
+  @override
+  int? pick() {
+    final own = r._ownOpenTrack();
+    if (own >= 0) return own;
+    final o = r.roomRace();
+    if (o != null && o.phase == 'open' && o.track < r.tracks.length) return o.track;
+    final c = r.game.drive.car;
+    RaceTrackDef? best;
+    var bd = double.infinity;
+    for (final d in r.tracks) {
+      final s0 = d.cps.first;
+      final dd = math.sqrt(math.pow(s0.x - c.x, 2) + math.pow(s0.y - c.y, 2));
+      if (dd < bd) {
+        bd = dd;
+        best = d;
+      }
+    }
+    return best?.index;
+  }
+
+  @override
+  String? name(int track) => track >= 0 && track < r.tracks.length ? r.title(r.tracks[track]) : null;
+
+  @override
+  bool send(int track) => r._ownOpenTrack() == track || r.announce(track, r.lastCollisions);
+
+  @override
+  bool go(int track) {
+    final o = r.roomRace();
+    if (o != null && o.phase == 'open' && o.track == track) return r.join(o);
+    if (r._ownOpenTrack() == track) return true;
+    r.toast(MessageKey.raceBusy);
+    if (r._host != null || r._pending != null || track < 0 || track >= r.tracks.length) return false;
+    return r.phone.navigateTo(r._startTarget(r.tracks[track]), silent: true);
+  }
+
+  @override
+  void shown(int track) => r._invitedTo = (track: track, at: r._wallMs);
 }
 
 /// The race messages of the Spolu host as coop.proto ClientMsg.

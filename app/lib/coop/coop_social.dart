@@ -21,6 +21,32 @@ class CoopCard {
   final List<({String label, bool primary, VoidCallback onTap})> actions;
 }
 
+/// v9 (M28-R5, specs/raceworld.md v3 "Pozvánka na závod"): the race module behind INVITE_RACE with a
+/// track (THING_RACE). Without it, or while races do not go through the server, the wheel invites to
+/// a landmark as before.
+abstract interface class RaceInvite {
+  /// Races go through the server (protocol 6): the invitation carries a track.
+  bool on();
+
+  /// The track to invite to: the room's open race, else the nearest start; null = none.
+  int? pick();
+
+  /// The track's name, or null when the city has no such track.
+  String? name(int track);
+
+  /// Sending: announce or join like the announce button; false = not sent (the reason was shown).
+  bool send(int track);
+
+  /// Invited and Jedu: join the room's open race on the track, else a quiet navigation to its start.
+  bool go(int track);
+
+  /// An invitation card to the track is up: the race offer of that race stays away (one card).
+  void shown(int track);
+}
+
+/// The race module of this game (set by the game screen next to the races), or null.
+RaceInvite? coopRaceInvite;
+
 /// An accepted invitation (the inviter on ACCEPT, the invited on Jedu), S4 builds on it.
 class Accepted {
   Accepted(this.peer, this.kind, this.thing, this.mode, {required this.inviter});
@@ -124,6 +150,7 @@ class CoopSocial extends CoopModule with ChangeNotifier {
       pb.ThingKind.THING_SPOT => th.index < city.spots.items.length,
       pb.ThingKind.THING_LANDMARK => th.index < city.landmarks.items.length,
       pb.ThingKind.THING_DISTRICT => th.index < city.districts.length,
+      pb.ThingKind.THING_RACE => coopRaceInvite?.name(th.index) != null,
       _ => false,
     };
   }
@@ -133,6 +160,7 @@ class CoopSocial extends CoopModule with ChangeNotifier {
     return switch (th.kind) {
       pb.ThingKind.THING_SPOT => th.index < city.spots.items.length ? city.spots.items[th.index].name : '',
       pb.ThingKind.THING_LANDMARK => th.index < city.landmarks.items.length ? city.landmarks.items[th.index].name : '',
+      pb.ThingKind.THING_RACE => coopRaceInvite?.name(th.index) ?? '',
       _ => th.index < city.districts.length ? city.districts[th.index].name : '',
     };
   }
@@ -142,6 +170,9 @@ class CoopSocial extends CoopModule with ChangeNotifier {
     final spot = th != null && th.kind == pb.ThingKind.THING_SPOT && th.index < city.spots.items.length
         ? city.spots.items[th.index]
         : null;
+    if (th != null && th.kind == pb.ThingKind.THING_RACE) {
+      return t(MessageKey.coopSigInviteRaceTrack, {'track': thingName(th)});
+    }
     final place = th == null ? '…' : thingName(th);
     final mg = spot == null || spot.minigame.isEmpty ? null : messageKey('mg_${spot.minigame}');
     final game = mg == null ? '…' : t(mg);
@@ -176,6 +207,8 @@ class CoopSocial extends CoopModule with ChangeNotifier {
   bool goThing(ThingRef th) {
     final city = coop.game.city;
     switch (th.kind) {
+      case pb.ThingKind.THING_RACE:
+        return coopRaceInvite?.go(th.index) ?? false;
       case pb.ThingKind.THING_SPOT:
         if (th.index >= city.spots.items.length) return false;
         final s = city.spots.items[th.index];
@@ -228,6 +261,12 @@ class CoopSocial extends CoopModule with ChangeNotifier {
   /// The thing of a wheel button (invitations), null = none in range.
   ThingRef? thingFor(pb.SignalKind k) {
     if (!isInvite(k)) return null;
+    // v9: a track for INVITE_RACE when races go through the server
+    final ri = coopRaceInvite;
+    if (k == pb.SignalKind.SIGNAL_INVITE_RACE && ri != null && ri.on()) {
+      final i = ri.pick();
+      return i == null ? null : ThingRef(pb.ThingKind.THING_RACE, i);
+    }
     final car = coop.game.drive.car;
     return pickThing(k, world(), car.x, car.y, ct.inviteRangeM);
   }
@@ -252,6 +291,15 @@ class CoopSocial extends CoopModule with ChangeNotifier {
         ? inviteMode
         : pb.MatchMode.MATCH_VERSUS;
     final thing = th == null ? null : pb.Thing(kind: th.kind, index: th.index);
+    if (client.state == CoopState.joined && client.signalWaitMs > 0) {
+      coop.showToast(t(MessageKey.coopSignalWait));
+      return;
+    }
+    // v9: a track invitation announces (or joins) the race first, like the announce button.
+    if (th != null && th.kind == pb.ThingKind.THING_RACE && !(coopRaceInvite?.send(th.index) ?? false)) {
+      wheel.value = null;
+      return;
+    }
     if (!client.signal(k, to, thing, mode)) {
       coop.showToast(t(client.state == CoopState.joined ? MessageKey.coopSignalWait : MessageKey.coopOffline));
       return;
@@ -323,7 +371,8 @@ class CoopSocial extends CoopModule with ChangeNotifier {
         _played.add(key);
         final li = _lastInvite;
         if (li != null && _now - li.at < ct.inviteShowS * 3000) {
-          goThing(li.thing);
+          // A track invitation: the inviter is in the race already (no navigation).
+          if (li.thing.kind != pb.ThingKind.THING_RACE) goThing(li.thing);
           coop.showToast(t(MessageKey.coopInviteGoing, {'name': name, 'place': thingName(li.thing)}));
           for (final f in [...onAccept]) {
             f(Accepted(p, li.kind, li.thing, li.mode, inviter: true));
@@ -341,6 +390,7 @@ class CoopSocial extends CoopModule with ChangeNotifier {
       final th = validThing(th0) ? th0 : null;
       final text = sigText(s.kind, th);
       if (isInvite(s.kind)) {
+        if (th != null && th.kind == pb.ThingKind.THING_RACE) coopRaceInvite?.shown(th.index);
         if (th != null) _showInvite(p, s.kind, th, text, s.mode);
         continue;
       }
