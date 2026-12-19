@@ -10,9 +10,9 @@ pokyn Ol1na.
 | Fáze | Obsah | Stav |
 |---|---|---|
 | R0 | vypínač provozu (auta, tramvaje, policie), Nastavení, oba klienti (kap. 11) | hotovo |
-| R1 | tratě NYC a Prahy: `races.yaml`, schéma, stavba a validace v `citypack`, `races.pb`, náhledy (kap. 4) | todo |
+| R1 | tratě NYC a Prahy: `races.yaml`, schéma, stavba a validace v `citypack`, `races.pb`, náhledy (kap. 4) | hotovo (náhledy schválené, K10) |
 | R2 | závod sám proti počítači (W, pak F): P0 `race` a vektory, rošt, semafor, čára, věž pořadí, výsledky, licence, odměna, uložení, aplikace Závody, mapa (kap. 3, 5–9) | hotovo (P0, W, F) |
-| R3 | tratě zbylých 20 měst, nové balíčky (kap. 4.5) | todo |
+| R3 | tratě zbylých 20 měst, nové balíčky (kap. 4.5) | hotovo (náhledy schválené, K10) |
 | R4 | závody Spolu: protokol 6, server (jeden závod na město, plno, meze, rekordy tratí) (kap. 10) | hotovo (server, W, F); nasazení serveru Ol1n |
 | R5 | výzvy a trofeje: `INVITE_RACE` s tratí, odveta, poháry, Pas, Polička, vypínač nabídek, pódium (kap. 8) | hotovo: trofeje, pozvánka na trať a odveta (W, F); server v9 nasazuje Ol1n |
 | R6 | ladění: úrovně počítače, odměny, čitelnost čáry, výkon, ovladač | hotovo, čeká na Ol1na (dogfooding; měření níže) |
@@ -43,9 +43,9 @@ počítači smí hned po R2); R6 nakonec.
 | Fáze | PR | Stav |
 |---|---|---|
 | R0 | #793, #794, #795 | hotovo |
-| R1 | shared/races-tracks, web/races-tracks-test | čeká na Ol1na (náhledy, K10) |
+| R1 | shared/races-tracks, web/races-tracks-test | hotovo: náhledy schválil Ol1n 2026-12-19 (K10, tratě všech 22 měst) |
 | R2 | shared/race-p0, shared/race-world-spec (#803), web/race-solo (#804), flutter/race-solo (#810) | hotovo: P0, W i F (`specs/raceworld.md` v1, scénáře `scenarios/race/` přehrané v obou klientech, parita F-226–F-229 done) |
-| R3 | shared/races-tracks-europe, shared/races-tracks-r3-asia, shared/races-r3-tehran-bangkok, shared/races-r3-mumbai-sydney-miami-cairo-seoul | hotovo, čeká na Ol1na (náhledy, K10): všech 20 měst, 60 tratí (Havana, Paříž, Londýn, Berlín, Řím; Tokio, Moskva, Istanbul, Rio, Hongkong; Teherán, Jakarta, Buenos Aires, Mexiko, Bangkok; Bombaj, Sydney, Miami, Káhira, Soul), autopilot 0 respawnů a 0 vyproštění, nové balíčky a city bundly |
+| R3 | shared/races-tracks-europe, shared/races-tracks-r3-asia, shared/races-r3-tehran-bangkok, shared/races-r3-mumbai-sydney-miami-cairo-seoul | hotovo, náhledy schválil Ol1n 2026-12-19 (K10): všech 20 měst, 60 tratí (Havana, Paříž, Londýn, Berlín, Řím; Tokio, Moskva, Istanbul, Rio, Hongkong; Teherán, Jakarta, Buenos Aires, Mexiko, Bangkok; Bombaj, Sydney, Miami, Káhira, Soul), autopilot 0 respawnů a 0 vyproštění, nové balíčky a city bundly |
 | R4 | #809, #811, shared/races-coop (#812), web/races-coop (#815) | hotovo: server, W i F (`specs/coop.md` v8, `specs/raceworld.md` v2 „Závod Spolu“, flutter/races-coop #820, parita F-230 done). Místní server + živý test F (`app/test/race_spolu_live_test.dart`) + prohlížeč W (`smoke:race --external`): stejné pořadí. Nasazení serveru dělá Ol1n (`docs/coop.md`) |
 | R5 | shared/races-r5-trophies (#814), shared/races-invite (#817), flutter/races-coop (#820), web/races-invite (#823), web/races-r5-trophies (#818), flutter/races-r5-trophies (#819) | trofeje hotové v W i F (`specs/racecups.md` v1, parita F-231, F-232): poháry, Mistr města, Grand Tour, počítadla, Pas, Polička, fotka z pódia; pozvánka na trať hotová (`specs/coop.md` v9 `THING_RACE`, `specs/raceworld.md` v3, parita F-086 a F-233 done, `smoke:race --invite` stejné pořadí), odveta vypisuje přes server v obou klientech. Server v9 nasazuje Ol1n |
 | R6 | shared/races-r6-tuning, web/races-r6-tuning, flutter/races-r6-tuning | hotovo: `specs/race.md` v2, `specs/raceworld.md` v4, ladění tuningu (níž „R6 – měření“); dogfooding Ol1n (`plans/verify.yaml` M28-R6) |
