@@ -15168,6 +15168,8 @@ export class TuningRaceDerby {
   cleanMax: number;
   /** client: two hits of one computer driver closer than this count once */
   hitGapMs: number;
+  /** Spolu client: an own hit without the server's echo by then was refused (dropped) */
+  hitEchoMs: number;
   /** client: a wrecked computer driver disappears after this */
   wreckHideS: number;
 
@@ -15188,6 +15190,7 @@ export class TuningRaceDerby {
     this.aiHitMaxMs = r.i('ai_hit_max_ms');
     this.cleanMax = r.i('clean_max');
     this.hitGapMs = r.i('hit_gap_ms');
+    this.hitEchoMs = r.i('hit_echo_ms');
     this.wreckHideS = r.d('wreck_hide_s');
   }
 
@@ -15209,6 +15212,7 @@ export class TuningRaceDerby {
       ai_hit_max_ms: this.aiHitMaxMs,
       clean_max: this.cleanMax,
       hit_gap_ms: this.hitGapMs,
+      hit_echo_ms: this.hitEchoMs,
       wreck_hide_s: this.wreckHideS,
     };
   }

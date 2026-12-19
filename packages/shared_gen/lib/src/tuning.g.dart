@@ -16876,6 +16876,7 @@ class TuningRaceDerby {
         aiHitMaxMs = r.i('ai_hit_max_ms'),
         cleanMax = r.i('clean_max'),
         hitGapMs = r.i('hit_gap_ms'),
+        hitEchoMs = r.i('hit_echo_ms'),
         wreckHideS = r.d('wreck_hide_s');
 
   int hp;
@@ -16915,6 +16916,9 @@ class TuningRaceDerby {
   /// client: two hits of one computer driver closer than this count once
   int hitGapMs;
 
+  /// Spolu client: an own hit without the server's echo by then was refused (dropped)
+  int hitEchoMs;
+
   /// client: a wrecked computer driver disappears after this
   double wreckHideS;
 
@@ -16935,6 +16939,7 @@ class TuningRaceDerby {
         'ai_hit_max_ms': aiHitMaxMs,
         'clean_max': cleanMax,
         'hit_gap_ms': hitGapMs,
+        'hit_echo_ms': hitEchoMs,
         'wreck_hide_s': wreckHideS,
       };
 }
