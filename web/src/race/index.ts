@@ -370,6 +370,7 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
     { serverNowMs: () => c.serverNowMs(), send: (m) => void c.sendRace(m) },
     hexId(c.identityId()),
     rt.derby.dmgRateS * 1000,
+    rt.derby.hitEchoMs,
   );
   const openInfo = (v: NonNullable<CoopClient['raceOpen']>): RaceOpenInfo => ({
     race: v.race, track: v.track, startMs: Number(v.startMs), from: v.from, laps: v.laps, collisions: v.collisions, fp: v.fp,
@@ -460,7 +461,7 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
         break;
       }
       case 'raceState':
-        if (own && own.id !== 0) own.onState(m.value.rows.map((r) => ({ i: r.i, lap: r.lap, cp: r.cp, cpMs: r.cpMs, ms: r.ms, best: r.best, out: OUTS[r.out] ?? '', hp: r.hp, td: r.td })));
+        if (own && own.id !== 0) own.onState(m.value.rows.map((r) => ({ i: r.i, lap: r.lap, cp: r.cp, cpMs: r.cpMs, ms: r.ms, best: r.best, out: OUTS[r.out] ?? '', hp: r.hp, td: r.td, wCps: r.wCps, wMs: r.wMs })));
         break;
       case 'raceHit':
         if (own && own.id === m.value.race) own.onHit(m.value.k, m.value.ms, m.value.dv, m.value.by);

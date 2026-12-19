@@ -16,7 +16,7 @@ export type RaceSend =
   | { case: 'raceCp'; value: { race: number; lap: number; cp: number; ms: number } }
   | { case: 'raceLeave'; value: { race: number } }
   | { case: 'raceDmg'; value: { race: number; hp: number } }
-  | { case: 'raceHit'; value: { race: number; k: number; ms: number; dv: number } };
+  | { case: 'raceHit'; value: { race: number; k: number; ms: number; dv: number; by: number } };
 
 /** The server's view of the room race (RaceOpen), plain numbers. */
 export interface RaceOpenInfo {
@@ -59,6 +59,9 @@ export interface RaceRowInfo {
   out: RaceOut;
   hp: number;
   td: number;
+  /** Wrecked: progress and race ms of the wreck (the standings order wrecks by them). */
+  wCps: number;
+  wMs: number;
 }
 
 export interface RaceBestInfo {
@@ -122,6 +125,8 @@ export class SpoluRaceHost implements RaceHost {
     private readonly link: RaceLink,
     readonly me: string,
     private readonly dmgRateMs: number,
+    /** race.derby.hit_echo_ms: an own hit without an echo by then was refused. */
+    private readonly hitEchoMs: number,
   ) {
     this.race = new Race(config);
   }
@@ -146,6 +151,10 @@ export class SpoluRaceHost implements RaceHost {
     // done only from RaceEnd (or when the link is lost: then the local end, spec "Výpadek spojení")
     if (this.end) s.phase = 'done';
     else if (s.phase === 'done' && !this.lost) s.phase = 'run';
+    // An own hit without an echo was refused by the server (late, over the cap): drop it.
+    const n = this.pendingHits.length;
+    if (!this.lost) for (let i = n - 1; i >= 0; i--) if (this.now() - this.pendingHits[i]!.at > this.hitEchoMs) this.pendingHits.splice(i, 1);
+    if (this.pendingHits.length !== n) this.syncHits();
     this.flushDmg();
   }
 
@@ -190,9 +199,13 @@ export class SpoluRaceHost implements RaceHost {
     return st;
   }
 
+  /** Own hit: into the mirror until its echo (the server's order decides the cap for everyone). */
   hit(k: number, ms: number, dv: number, by: string): RaceState {
     const st = this.race.apply({ op: 'hit', k, ms, dv, by, now: this.now() });
-    if (st.last === 'ok' && this.id !== 0) this.link.send({ case: 'raceHit', value: { race: this.id, k, ms, dv } });
+    if (st.last === 'ok' && this.id !== 0) {
+      this.pendingHits.push({ k, ms, dv, by, at: this.now() });
+      this.link.send({ case: 'raceHit', value: { race: this.id, k, ms, dv, by: by === this.me ? 1 : 0 } });
+    }
     return st;
   }
 
@@ -284,17 +297,28 @@ export class SpoluRaceHost implements RaceHost {
       e.best = r.best;
       e.out = r.out;
       e.td = r.td;
+      e.wCps = r.wCps;
+      e.wMs = r.wMs;
       if (e.id !== this.me || r.hp > e.hp) e.hp = r.hp;
     }
   }
 
-  /** RaceHit from the server (by = racer index + 1); my own hit is in the mirror already. */
+  /** RaceHit from the server (by = racer index + 1): the server's list, then own hits not yet echoed. */
   onHit(k: number, ms: number, dv: number, by: number): void {
     const id = by > 0 ? this.racers[by - 1]?.id ?? '' : '';
-    const s = this.race.s;
-    if (s.hits.some((h) => h.k === k && h.ms === ms && h.dv === dv && h.by === id)) return;
-    s.hits = [...s.hits, { k, ms, dv, by: id }];
+    if (this.serverHits.some((h) => h.k === k && h.ms === ms && h.dv === dv && h.by === id)) return; // resent after a reconnect
+    this.serverHits.push({ k, ms, dv, by: id });
+    const i = this.pendingHits.findIndex((h) => h.k === k && h.ms === ms && h.dv === dv);
+    if (i >= 0) this.pendingHits.splice(i, 1);
+    this.syncHits();
   }
+
+  private syncHits(): void {
+    this.race.s.hits = [...this.serverHits, ...this.pendingHits.map(({ k, ms, dv, by }) => ({ k, ms, dv, by }))];
+    this.race.forgetDrivers();
+  }
+  private readonly serverHits: Array<{ k: number; ms: number; dv: number; by: string }> = [];
+  private readonly pendingHits: Array<{ k: number; ms: number; dv: number; by: string; at: number }> = [];
 
   onEnd(e: RaceEndInfo): void {
     if (e.race !== this.id) return;

@@ -24,7 +24,7 @@ const rt = tuning.race;
 
 function host(me: string): { h: SpoluRaceHost; sent: RaceSend[]; clock: { now: number } } {
   const sent: RaceSend[] = [], clock = { now: 1_000_000 };
-  const h = new SpoluRaceHost(raceConfig(tuning, track.p0), { serverNowMs: () => clock.now, send: (m) => sent.push(m) }, me, rt.derby.dmgRateS * 1000);
+  const h = new SpoluRaceHost(raceConfig(tuning, track.p0), { serverNowMs: () => clock.now, send: (m) => sent.push(m) }, me, rt.derby.dmgRateS * 1000, rt.derby.hitEchoMs);
   return { h, sent, clock };
 }
 
@@ -34,7 +34,7 @@ const field = (ai: number): RaceFieldInfo => ({
   race: 5, ai, level: 2, seed: 99, startMs: T0, laps: 2,
   racers: [{ id: A, slot: 1, tier: 1, grid: 0, name: null }, { id: B, slot: 2, tier: 1, grid: 1, name: null }],
 });
-const row = (i: number, lap: number, cp: number, cpMs: number, ms = -1): RaceRowInfo => ({ i, lap, cp, cpMs, ms, best: -1, out: '', hp: 0, td: 0 });
+const row = (i: number, lap: number, cp: number, cpMs: number, ms = -1): RaceRowInfo => ({ i, lap, cp, cpMs, ms, best: -1, out: '', hp: 0, td: 0, wCps: 0, wMs: 0 });
 
 describe('Spolu race host (specs/raceworld.md v2)', () => {
   it('announces through the server with the P0 track size', () => {
@@ -97,6 +97,29 @@ describe('Spolu race host (specs/raceworld.md v2)', () => {
     expect(ra.indexOf(A)).toBeLessThan(ra.indexOf(B));
   });
 
+  it('ranks wrecked people by the server\'s wreck progress in every mirror', () => {
+    const a = host(A), b = host(B);
+    const end = T0 + 60_000;
+    for (const x of [a, b]) {
+      x.h.join(open, 1);
+      x.h.onField(field(4));
+      x.clock.now = T0 + 30_000;
+      x.h.advance();
+    }
+    // A wrecks itself locally (its own clock), the server saw it later and B earlier.
+    a.h.damage(rt.derby.hp, 'wall', '');
+    const wrecked = (i: number, wMs: number): RaceRowInfo => ({ ...row(i, 0, 1, 15000), out: 'wrecked', hp: rt.derby.hp, wCps: 1, wMs });
+    for (const x of [a, b]) {
+      x.clock.now = end;
+      x.h.onState([wrecked(0, 31000), wrecked(1, 30500)]);
+      x.h.onEnd({ race: 5, order: [0, 1], record: null, endMs: end });
+      x.h.advance();
+    }
+    const ids = (x: typeof a): string[] => x.h.race.standings(end).filter((r) => r.ai < 0).map((r) => r.id);
+    expect(ids(a)).toEqual(ids(b));
+    expect(ids(a)).toEqual([A, B]);
+  });
+
   it('sends damage at most once per dmg_rate_s and does not double its own hit', () => {
     const { h, sent, clock } = host(A);
     h.join(open, 1);
@@ -114,11 +137,19 @@ describe('Spolu race host (specs/raceworld.md v2)', () => {
     expect(dm[1]!.value).toEqual({ race: 5, hp });
     const ms = clock.now - T0;
     h.hit(0, ms, 50, A);
-    const n = h.race.s.hits.length;
-    h.onHit(0, ms, 50, 1);
-    expect(h.race.s.hits).toHaveLength(n);
+    expect(sent.at(-1)).toEqual({ case: 'raceHit', value: { race: 5, k: 0, ms, dv: 50, by: 1 } });
+    h.hit(2, ms, 30, '');
+    expect(sent.at(-1)!.value).toMatchObject({ k: 2, by: 0 });
+    // B's hit came to the server first, then the echo of A's: the server's order, own pending last.
     h.onHit(1, ms, 40, 2);
-    expect(h.race.s.hits.at(-1)).toEqual({ k: 1, ms, dv: 40, by: B });
+    expect(h.race.s.hits).toEqual([{ k: 1, ms, dv: 40, by: B }, { k: 0, ms, dv: 50, by: A }, { k: 2, ms, dv: 30, by: '' }]);
+    h.onHit(0, ms, 50, 1);
+    h.onHit(0, ms, 50, 1); // resent after a reconnect
+    expect(h.race.s.hits).toEqual([{ k: 1, ms, dv: 40, by: B }, { k: 0, ms, dv: 50, by: A }, { k: 2, ms, dv: 30, by: '' }]);
+    // No echo for k 2 within hit_echo_ms: the server refused it.
+    clock.now += rt.derby.hitEchoMs + 1;
+    h.advance();
+    expect(h.race.s.hits).toEqual([{ k: 1, ms, dv: 40, by: B }, { k: 0, ms, dv: 50, by: A }]);
   });
 
   it('a refusal or a vanished race ends the mirror', () => {
