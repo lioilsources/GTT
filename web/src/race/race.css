@@ -1,0 +1,284 @@
+/* Race HUD, results and the Races app (specs/raceworld.md "Kreslení a HUD"); colours from design/tokens.json. */
+#race-hud {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 52px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+#race-hud[hidden],
+#race-tower[hidden],
+.race-results[hidden],
+#race-flash[hidden],
+#race-status[hidden] {
+  display: none;
+}
+.race-pill {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-race-pill);
+  color: var(--color-race-tower-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.race-pos {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--color-race-me);
+}
+.race-lap,
+.race-time {
+  font-size: var(--font-hud);
+  font-weight: 800;
+}
+.race-sub {
+  font-size: var(--font-hud);
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-race-pill);
+  color: var(--color-race-tower-ink);
+  font-variant-numeric: tabular-nums;
+}
+.race-sub[hidden] {
+  display: none;
+}
+.race-sub.ahead {
+  color: var(--color-sprint-ahead);
+}
+.race-sub.behind {
+  color: var(--color-sprint-behind);
+}
+.race-damage {
+  width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-race-damage-bg);
+  overflow: hidden;
+}
+.race-damage[hidden] {
+  display: none;
+}
+.race-damage > div {
+  height: 100%;
+  background: var(--color-race-damage);
+}
+#race-tower {
+  position: absolute;
+  left: calc(env(safe-area-inset-left) + 8px);
+  top: calc(env(safe-area-inset-top) + 96px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-button);
+  background: var(--color-race-tower-bg);
+  color: var(--color-race-tower-ink);
+  font-size: var(--font-hud-small);
+  font-variant-numeric: tabular-nums;
+  max-width: 44vw;
+  pointer-events: none;
+}
+.race-row {
+  display: grid;
+  grid-template-columns: 1.6em 0.8em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.race-row.me {
+  background: var(--color-race-me);
+  color: var(--color-race-ai-ink);
+  font-weight: 800;
+}
+.race-row.out {
+  color: var(--color-race-tower-muted);
+  text-decoration: line-through;
+}
+.race-row .dot {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: var(--color-race-ai);
+}
+.race-row.me .dot {
+  background: var(--color-race-ai-ink);
+}
+.race-row .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.race-row .tag {
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--color-race-ai);
+  color: var(--color-race-ai-ink);
+  font-size: 9px;
+  font-weight: 700;
+}
+.race-row .gap {
+  color: inherit;
+  opacity: 0.85;
+}
+#race-flash {
+  position: fixed;
+  left: 50%;
+  top: 34%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  white-space: normal;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  z-index: 25;
+  pointer-events: none;
+}
+#race-status {
+  position: fixed;
+  left: 50%;
+  top: 42%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  white-space: normal;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--color-race-light-on);
+  z-index: 25;
+  pointer-events: none;
+}
+.race-results {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 12px);
+  background: var(--color-race-pill);
+  color: var(--color-race-tower-ink);
+  pointer-events: auto;
+  overflow-y: auto;
+}
+.race-results h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.race-podium {
+  width: min(420px, 100%);
+  height: min(46vh, 240px);
+  flex: none;
+}
+.race-table {
+  width: min(520px, 100%);
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.race-table th,
+.race-table td {
+  padding: 3px 6px;
+  text-align: left;
+  white-space: nowrap;
+}
+.race-table td.name {
+  white-space: normal;
+}
+.race-table tr.me td {
+  background: var(--color-race-me);
+  color: var(--color-race-ai-ink);
+  font-weight: 800;
+}
+.race-reward {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-weight: 700;
+}
+.race-reward .up {
+  color: var(--color-race-gold);
+  font-size: 18px;
+  font-weight: 900;
+}
+.race-buttons {
+  display: flex;
+  gap: var(--space-md);
+}
+.race-buttons button {
+  min-width: 120px;
+  padding: 10px 16px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.race-app {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+.race-app .race-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-button);
+  background: var(--color-race-tower-bg);
+  color: var(--color-race-tower-ink);
+}
+.race-app .race-title {
+  font-weight: 800;
+  font-size: 16px;
+}
+.race-app .race-muted {
+  color: var(--color-race-tower-muted);
+  font-size: 13px;
+}
+.race-app button {
+  align-self: flex-start;
+  padding: 8px 14px;
+  font-weight: 800;
+}
+.race-cup {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 6px;
+  border-radius: 0 0 50% 50%;
+  vertical-align: -0.1em;
+}
+.race-cup.c1 {
+  background: var(--color-race-gold);
+}
+.race-cup.c2 {
+  background: var(--color-race-silver);
+}
+.race-cup.c3 {
+  background: var(--color-race-bronze);
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #race-hud {
+    top: calc(env(safe-area-inset-top) + 46px);
+  }
+  #race-tower {
+    top: calc(env(safe-area-inset-top) + 48px);
+    max-width: 30vw;
+  }
+  .race-podium {
+    height: 34vh;
+  }
+}

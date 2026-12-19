@@ -7,11 +7,11 @@ import { overlays } from '../pause';
 
 /** In-game phone shell (specs/phone.md "Telefon"): bottom sheet, home grid, app slots. */
 
-export const phoneAppIds = ['feed', 'map', 'taxi', 'garage', 'passport', 'camera', 'contacts', 'wallet', 'travel', 'radio', 'settings'] as const;
+export const phoneAppIds = ['feed', 'map', 'taxi', 'garage', 'passport', 'camera', 'contacts', 'wallet', 'travel', 'races', 'radio', 'settings'] as const;
 export type PhoneAppId = (typeof phoneAppIds)[number];
 
 const icons: Record<PhoneAppId, string> = {
-  feed: '▤', map: '⌖', taxi: '⇢', garage: '⌂', passport: '✪', camera: '◉', contacts: '☺', wallet: '¤', travel: '✈', radio: '♪', settings: '⚙',
+  feed: '▤', map: '⌖', taxi: '⇢', garage: '⌂', passport: '✪', camera: '◉', contacts: '☺', wallet: '¤', travel: '✈', races: '⚑', radio: '♪', settings: '⚙',
 };
 
 /** Mounts an app screen into host; returns unmount. */

@@ -76,6 +76,10 @@ export interface PhoneApi {
   onAccept: Array<(spotId: string) => void>;
   /** Extra points on the Map app (metres, colour, optional name), e.g. a ringing booth or a peer (Spolu). */
   mapPoints: Array<() => Array<{ x: number; y: number; color: string; label?: string }>>;
+  /** Extra lines on the Map app (metres), e.g. race tracks (specs/raceworld.md). */
+  mapLines: Array<() => Array<{ pts: ArrayLike<number>; color: string; widthPx: number }>>;
+  /** Map taps (world metres, tap radius in metres); the first that returns true wins. */
+  mapTaps: Array<(x: number, y: number, radiusM: number) => boolean>;
   /** The Spolu card over the feed (specs/phone.md v6), or null; set by Spolu. */
   feedCard: (() => HTMLElement | null) | null;
   /** NPC character id hosting feed cards of a spot (bust, specs/art.md); set once NPCs load. */
@@ -184,6 +188,8 @@ export function installPhone(env: PhoneEnv): PhoneApi {
       route: () => nav.ahead(),
       target: () => nav.target?.id ?? null,
       extra: () => api.mapPoints.flatMap((f) => f()),
+      lines: () => api.mapLines.flatMap((f) => f()),
+      tap: (x, y, r) => api.mapTaps.some((f) => f(x, y, r)),
       nature: env.mapNature ?? null,
     }),
   );
@@ -241,6 +247,8 @@ export function installPhone(env: PhoneEnv): PhoneApi {
     accepted: null,
     onAccept: [],
     mapPoints: [],
+    mapLines: [],
+    mapTaps: [],
     feedCard: null,
     feedHost: null,
     acceptSpot(id, difficulty) {

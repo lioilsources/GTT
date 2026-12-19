@@ -81,6 +81,7 @@ import { registerPhoneApp } from './phone';
 import { h } from './minigames/dom';
 import { AppIconChoice, appIconLinks, appIconSection } from './appicon';
 import { installCoop } from './coop';
+import { installRace, type RaceApi } from './race';
 import type { CarPose } from './peds/pedestrians';
 import './appicon/appicon.css';
 
@@ -417,7 +418,7 @@ async function main(): Promise<void> {
       modes.forEach((k, j) => (names[j]!.textContent = label(k)));
     } }, names[i]!));
     // App icon mode under the camera rows (specs/appicon.md "Výběr ve hře").
-    host.append(h('div.taxi-app', {}, ...rows), appIconSection(appIcon, t), trafficSettings(trafficSwitch, t), engineAudio.settings(), gamepad.settings());
+    host.append(h('div.taxi-app', {}, ...rows), appIconSection(appIcon, t), trafficSettings(trafficSwitch, t), ...(race ? [race.settings()] : []), engineAudio.settings(), gamepad.settings());
     // Spolu switch, name and state (specs/coop.md v2 "Klient"); nothing without Spolu.
     return coop.settings(host);
   });
@@ -566,6 +567,8 @@ async function main(): Promise<void> {
   // Spolu (specs/coop.md v2, M8-S1): other people's cars as ghosts; off without a server address,
   // with ?solo, ?bench, ?demo… The socket opens only after the first frame.
   let pausedNow = false;
+  let race: RaceApi | null = null;
+  const raceX = import.meta.env.DEV || params.has('debug') ? Math.max(1, Math.min(8, Number.parseInt(params.get('racex') ?? '1', 10) || 1)) : 1;
   const coop = installCoop({
     params, tuning, t, cityId, drive, view, phone, specs: cars, store,
     paused: () => pausedNow, playing: () => loop.playing, night: () => night, look: () => view.looks?.driven() ?? null,
@@ -672,6 +675,27 @@ async function main(): Promise<void> {
     view.rig.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
   };
   view.nature.onHit = (size) => treeHitSound(size);
+  // Races (specs/raceworld.md, M28-R2): alone against the computer; a rescue or a water fall in a
+  // race goes back to the track without the tow fee.
+  race = auto ? null : await installRace({
+    city, tuning, t, drive, fleet, phone, loop, view, trafficSwitch, police: police.police, source, hud: $('hud'), specs: cars,
+    coopGhosts: () => coop.ghosts, params, debug: import.meta.env.DEV || params.has('debug'), store,
+    onMoved: () => {
+      view.carChanged();
+      view.rig.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
+    },
+  });
+  {
+    const sunk = drive.onSunk, rescued = drive.onRescue;
+    drive.onSunk = (node) => {
+      if (race?.rescue()) return;
+      sunk?.(node);
+    };
+    drive.onRescue = (kind) => {
+      rescued?.(kind);
+      race?.rescue();
+    };
+  }
   // Police fines take cash through the economy (specs/economy.md).
   police.police.onFined((e) => loop.fine(e.amount));
 
@@ -793,12 +817,16 @@ async function main(): Promise<void> {
       shops.brake();
       // Sprint countdown: the car stands on the start line.
       sprint.brake();
+      // Race: the car stands on the grid until the lights go out.
+      race?.brake();
     }
     pt0 = profile.lap('input', pt0);
     // Ticks with the game clock; the grip multiplier goes into this frame's drive step.
     weather.update(stepDt, dt);
     pt0 = profile.lap('hooks', pt0);
     drive.update(stepDt);
+    // Debug `?racex=N`: a race runs N times faster (whole races checked in the browser).
+    for (let i = 1; i < raceX && race?.active && stepDt > 0; i++) drive.update(stepDt);
     fleet.syncPoses();
     engineAudio.update(drive.stats.steps, gate.paused);
     {
@@ -830,6 +858,7 @@ async function main(): Promise<void> {
     taxi.update(stepDt);
     drift.update(stepDt);
     sprint.update(stepDt);
+    race?.update(race.active ? stepDt * raceX : stepDt, dt);
     booths.update(stepDt, dt);
     shops.update(stepDt, dt);
     pt0 = profile.lap('hooks', pt0);
@@ -1036,6 +1065,7 @@ async function main(): Promise<void> {
       }
       ctx.shadowBlur = 0;
     }
+    race?.draw(ctx, size.w, size.h);
     booths.draw(ctx, size.w, size.h);
     shops.draw(ctx, size.w, size.h);
     fastTravel.draw(ctx, size.w, size.h);
@@ -1153,7 +1183,7 @@ async function main(): Promise<void> {
       padRow.textContent = gamepad.debugLines();
     });
     const hp = hillPanel(tuning, { title: t('debugPanel'), copy: t('copyYaml'), copied: t('copied') }, {
-      extra: [pp.el, padRow],
+      extra: [pp.el, padRow, ...(race ? [race.debugEl()] : [])],
       onToggle: (open) => {
         releaseDebug?.();
         releaseDebug = open ? overlays.open('debug') : null;
@@ -1181,7 +1211,7 @@ async function main(): Promise<void> {
   }
   if (import.meta.env.DEV || params.has('debug')) {
     (window as unknown as Record<string, unknown>)['metro'] = {
-      engine, view, drive, fleet, city, tuning, frameTimes, pilot, quality, gamepad, switches, profile, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, trafficSwitch, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView, engineAudio, farScenery,
+      engine, view, drive, fleet, city, tuning, frameTimes, pilot, quality, gamepad, switches, profile, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, trafficSwitch, race, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView, engineAudio, farScenery,
       timing: () => ({ firstFrameMs, loadMs }),
       setCamera,
       appIcon,

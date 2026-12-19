@@ -18,6 +18,10 @@ export interface MapViewEnv {
   extra?: () => Array<{ x: number; y: number; color: string; label?: string }>;
   /** Water, parks and their names (specs/nature.md "mapa v telefonu"); absent without nature. */
   nature?: MapNatureSource | null;
+  /** Extra lines under the spots (metres, interleaved), e.g. race track outlines (specs/raceworld.md). */
+  lines?: () => Array<{ pts: ArrayLike<number>; color: string; widthPx: number }>;
+  /** A tap on the map (world metres, and the tap radius in metres); true = handled. */
+  tap?: (x: number, y: number, radiusM: number) => boolean;
 }
 
 /** Label sizes on the map by area (presentation): big bodies get the bigger font. */
@@ -166,6 +170,17 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
       }
       ctx.stroke();
     }
+    for (const l of env.lines?.() ?? []) {
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = l.widthPx;
+      ctx.lineJoin = ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let i = 0; i + 1 < l.pts.length; i += 2) {
+        if (i === 0) ctx.moveTo(sx(l.pts[i]!), sy(l.pts[i + 1]!));
+        else ctx.lineTo(sx(l.pts[i]!), sy(l.pts[i + 1]!));
+      }
+      ctx.stroke();
+    }
     natureLabels();
     const target = env.target();
     for (const s of env.spots.items) {
@@ -207,6 +222,12 @@ export function mountMap(host: HTMLElement, env: MapViewEnv): () => void {
     ctx.restore();
   };
 
+  canvas.addEventListener('click', (e) => {
+    if (!env.tap) return;
+    const r = canvas.getBoundingClientRect();
+    const px = e.clientX - r.left, py = e.clientY - r.top;
+    env.tap((px - fit.ox) / fit.s, -(py - fit.oy) / fit.s, env.phone.mapSpotPx * 4 / Math.max(fit.s, 1e-6));
+  });
   let raf = 0;
   let lastDraw = 0;
   const loop = (now: number): void => {
