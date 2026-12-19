@@ -31,6 +31,8 @@ import { carPose, PedestrianWorld } from './peds/pedestrians';
 import { drawPedBubbles, PedView } from './render/pedView';
 import { Tuning } from './gen/tuning';
 import { TrafficView } from './render/trafficView';
+import { trafficSettings } from './traffic/trafficSettings';
+import { parseTrafficOn, TRAFFIC_ON_KEY, TrafficSwitch } from './traffic/trafficSwitch';
 import { baseHeight } from './render/geometry';
 import { ShipView } from './render/shipView';
 import { FarSceneryView } from './render/farScenery';
@@ -300,6 +302,16 @@ async function main(): Promise<void> {
   const demoPilot = demoRoute ? new DemoPilot(demoRoute, tuning) : null;
   /** The world drives itself (benchmark or demo): no player input, hints or passport. */
   const auto = pilot !== null || demoPilot !== null;
+  // Traffic switch (specs/traffic.md v8): the Settings choice; benchmark, ?route and demo ignore
+  // it, a race closes the track (trafficSwitch.suppressed, Z5). Applies at once, no city reload.
+  const trafficSwitch = new TrafficSwitch(parseTrafficOn(introStore()?.getItem(TRAFFIC_ON_KEY) ?? null), auto || routeId !== null);
+  const applyTrafficLive = (live: boolean): void => {
+    if (drive.traffic) drive.traffic.live = live;
+    if (drive.trams) drive.trams.live = live;
+    police.police.live = live;
+  };
+  trafficSwitch.onChange(applyTrafficLive);
+  applyTrafficLive(trafficSwitch.live);
   if (demoPilot) {
     demoPilot.start(drive, city.graph, city.trams);
     view.carChanged();
@@ -405,7 +417,7 @@ async function main(): Promise<void> {
       modes.forEach((k, j) => (names[j]!.textContent = label(k)));
     } }, names[i]!));
     // App icon mode under the camera rows (specs/appicon.md "Výběr ve hře").
-    host.append(h('div.taxi-app', {}, ...rows), appIconSection(appIcon, t), engineAudio.settings(), gamepad.settings());
+    host.append(h('div.taxi-app', {}, ...rows), appIconSection(appIcon, t), trafficSettings(trafficSwitch, t), engineAudio.settings(), gamepad.settings());
     // Spolu switch, name and state (specs/coop.md v2 "Klient"); nothing without Spolu.
     return coop.settings(host);
   });
@@ -1169,7 +1181,7 @@ async function main(): Promise<void> {
   }
   if (import.meta.env.DEV || params.has('debug')) {
     (window as unknown as Record<string, unknown>)['metro'] = {
-      engine, view, drive, fleet, city, tuning, frameTimes, pilot, quality, gamepad, switches, profile, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView, engineAudio, farScenery,
+      engine, view, drive, fleet, city, tuning, frameTimes, pilot, quality, gamepad, switches, profile, bench, peds, phone, passport, loop, taxi, drift, sprint, police: police.police, trafficSwitch, booths, fastTravel, photo, shops, weather, garage, carsHud, flow, coop, ships: shipView, engineAudio, farScenery,
       timing: () => ({ firstFrameMs, loadMs }),
       setCamera,
       appIcon,

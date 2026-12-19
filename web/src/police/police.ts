@@ -153,6 +153,40 @@ export class Police {
     return this.tuning.police.enabled;
   }
 
+  /**
+   * Traffic switch (specs/police.md v2): false ends a chase as an escape without a fine (level 0,
+   * reason "escape"), clears the roadblock and stops the pursuit; while false no tick runs, no
+   * offence counts and no patrol is picked. The patrols leave with the traffic.
+   */
+  get live(): boolean {
+    return this.live_;
+  }
+
+  set live(v: boolean) {
+    if (v === this.live_) return;
+    this.live_ = v;
+    if (v) {
+      this.sidewalkT = 0;
+      this.sidewalkArmed = true;
+      this.crashX = this.drive.car.x;
+      this.crashY = this.drive.car.y;
+      return;
+    }
+    this.calm();
+    this.clearRoadblock();
+    const tr = this.drive.traffic;
+    if (tr) for (const p of tr.cars) p.pursuing = false;
+  }
+
+  private live_ = true;
+
+  /** Ends the wanted level as an escape without a fine; counters and cooldowns stay. */
+  private calm(): void {
+    const prev = this.state;
+    this.state = { ...prev, level: 0, unseen: 0, capture: 0, hitRun: 0, hitRunSeen: false };
+    if (prev.level > 0) this.emit('wantedChanged', { level: 0, prev: prev.level, reason: 'escape' });
+  }
+
   on<K extends PoliceEvent>(event: K, fn: (e: PoliceEventMap[K]) => void): () => void {
     const list = this.listeners[event] as Array<(e: PoliceEventMap[K]) => void>;
     list.push(fn);
@@ -228,13 +262,13 @@ export class Police {
 
   /** An offence happened now; a patrol has to see it to count. */
   offence(kind: OffenceKind): void {
-    if (!this.enabled) return;
+    if (!this.enabled || !this.live_) return;
     this.act({ by: 'player', op: 'offence', kind, seen: this.anySees() });
   }
 
   /** Per frame with the (scaled) driving dt; runs whole ticks at police.tick_hz. */
   update(dt: number): void {
-    if (!this.enabled || !this.drive.traffic) return;
+    if (!this.enabled || !this.live_ || !this.drive.traffic) return;
     const step = 1 / this.tuning.police.tickHz;
     this.acc = Math.min(this.acc + dt, step * 10);
     while (this.acc >= step) {
