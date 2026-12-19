@@ -93,7 +93,11 @@ class LoopController extends ChangeNotifier {
 
   /// World minigames by id (engine `drive`, e.g. Taxi); without one the spot shows "coming soon".
   final Map<MinigameId, WorldMinigame> worldGames = {};
-  bool get _inWorldGame => worldGames.values.any((g) => g.active);
+
+  /// Other world games that are not minigames of a spot (a race, specs/raceworld.md "Během
+  /// závodu"): each reports whether it runs now.
+  final List<bool Function()> worldBusy = [];
+  bool get _inWorldGame => worldGames.values.any((g) => g.active) || worldBusy.any((f) => f());
 
   /// True while a world minigame (Taxi) runs.
   bool get inWorldGame => _inWorldGame;
