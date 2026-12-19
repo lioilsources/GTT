@@ -11420,10 +11420,10 @@ class TuningCoop {
   /// a build without a server address has Spolu off anyway
   bool enabled;
 
-  /// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5
+  /// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5, 6 = races (M28-R4)
   int protocol;
 
-  /// the server refuses older clients (REFUSE_UPDATE); S3–S5 messages are optional, so 2 still works
+  /// the server refuses older clients (REFUSE_UPDATE); S3–S5 and race messages are optional, so 2 still works
   int protocolMin;
 
   /// own pose per second while moving

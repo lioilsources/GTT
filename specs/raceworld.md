@@ -1,12 +1,14 @@
 # Závod ve světě (klient)
 
-**version: 1** · P1 (průběh, rošt, kontroly, mimo trať, protisměr, návrat, derby sám; scénáře
+**version: 2** · P1 (průběh, rošt, kontroly, mimo trať, protisměr, návrat, derby sám; scénáře
 `scenarios/race/`) + P2 (kreslení, HUD, aplikace Závody, mapa, zvuk) · pravidla P0 `specs/race.md`
 (modul `race`) · plán `Prompts/10-METROPOLE_RACES_PLAN.md` kap. 3, 6, 6a, 7, 8, 9 · pod-plán
 `plans/M28_ZAVODY.md` · navazuje na `specs/citypack.md` v8 (`races.pb`), `specs/economy.md` v6
 (`op: race`), `specs/save.md` v5 (`race`), `specs/traffic.md` v8 (vypínač, Z5), `specs/travel.md`
 (střih), `specs/flow.md` (vyproštění) · parita F-226 (průběh), F-227 (HUD a výsledky), F-228
-(aplikace Závody, mapa, Nastavení), F-229 (derby sám)
+(aplikace Závody, mapa, Nastavení), F-229 (derby sám) · v2 (M28-R4): hostitel Spolu nad
+`specs/coop.md` v8 (protokol 6), nabídka a pilulka cizího závodu, přihláška, derby mezi lidmi, konec
+z `RaceEnd`, rekordy tratí · parita F-230
 
 ## Účel
 
@@ -47,10 +49,10 @@ Závod drží **hostitel**: stav P0 (`Race`), hodiny `now` (ms) a akce `announce
   kroků světa od vypsání), akce se hned použijí na místní `Race`; `announce` s `alone = true`,
   `seed` náhodný, `tier` = třída licence hráče, `fp` z `races.pb`. **Pauza** (otevřený překryv,
   `specs/pause.md`) herní čas nezvětšuje, takže sám proti počítači pauza závod zastaví (kap. 6).
-- **Hostitel Spolu** (R4, `specs/coop.md` v8): hodiny = čas serveru, akce = zprávy, stav ze
-  zpráv serveru; pauza čas nezastaví. Tato verze ho jen předpokládá.
+- **Hostitel Spolu** (v2, níž „Závod Spolu“): hodiny = čas serveru, akce = zprávy, stav ze
+  zpráv serveru; pauza čas nezastaví.
 
-Id hráče v závodě je `"me"` u místního hostitele (Spolu: id spojení).
+Id hráče v závodě je `"me"` u místního hostitele (Spolu: `id` zařízení v hex, 32 malých znaků).
 
 ## Průběh (P1)
 
@@ -207,6 +209,69 @@ Jen se srážkami (`collisions`):
 - **Ovladač:** tlačítka výsledků a aplikace jsou fokusovatelná (`specs/gamepad.md`); kontextové
   akce `race-announce` a `race-track` jsou v pořadí X / Y před `loop-play`.
 
+## Závod Spolu (v2, M28-R4)
+
+Spolu je připojené (`specs/coop.md` „Klient“) a server hlásí protokol 6 a víc (`Welcome.protocol`):
+vypsání jde přes server (`RaceNew`), jinak místní hostitel jako dosud (bez sítě, `?solo`, starší
+server). Je-li hráč v místnosti sám, server nabídku přeskočí (`alone`) a průběh je stejný jako sám,
+jen s časem serveru.
+
+**Zrcadlo stavu.** Hostitel Spolu drží P0 `Race` **s tratí** (jezdci počítače z `aiPos`, Z3) a plní ho
+ze zpráv:
+- `RaceOpen` (vlastní závod): `t0 = start_ms`, trať, kola, srážky, `fp`; fáze jen dopředu (ne `done`).
+  `phase RACE_NONE` (závod skončil bez `RaceEnd`, restart serveru) = konec bez výsledků.
+- `RaceField`: `entries` znovu = lidé v pořadí `racers` (P0 id = `id` v hex, `tier`, `grid`; postup se
+  zachová) a za nimi `ai` jezdců počítače `k = 0…ai−1` s `tier = level − 1`, `grid = lidí + k`; `seed`,
+  `level`, `t0`, `laps`. S `ai > 0` je fáze aspoň `gather` (vlastní `tick` už pole nedoplní).
+- `RaceState`: řádky lidí (`lap`, `cp`, `cpMs`, `ms`, `best`, `out`, `hp`, `td`). Vlastní řádek jen když
+  není pozadu za zrcadlem (vlastní kontroly se do zrcadla zapíšou hned) nebo má `out` (meze serveru).
+- `RaceHit`: náraz do `hits` (`by` = id závodníka `by − 1`); vlastní náraz už v zrcadle je (shoda
+  `k, ms, dv, by` se nepřidá znovu).
+- Hodiny: `now()` = čas serveru (`Welcome`/`Pong`). Vlastní `tick` zrcadla posouvá fáze časem, ale
+  **`done` jen z `RaceEnd`**: pak `end_ms` je čas výsledků a `standings(end_ms)` dává u všech klientů
+  stejné řádky (lidé z posledního `RaceState`, počítač z `aiPos`), takže stejné pořadí.
+
+**Akce:** `announce` → `RaceNew{track, laps, collisions, fp, tier, ncp, len_dm}` (`ncp`, `len_dm` z P0
+trati) a zrcadlo `announce` s `alone = false`, `seed 0` do příchodu `RaceOpen`/`RaceField`;
+`ready` → `RaceReady` nejvýš jednou za sekundu, dokud `RaceField` nedá místo; `cp` → do zrcadla a
+`RaceCp` (jen přijatá); `leave` → `RaceLeave`; `damage` → do zrcadla a `RaceDmg{hp}` nejvýš jednou za
+`race.derby.dmg_rate_s` (zbytek v dalším kroku); `hit` → do zrcadla a `RaceHit`; `close` po
+`RaceEnd` → `RaceLeave` (hráč zavřel výsledky). `RaceRefuse` během vypsání: `BUSY` → toast `raceBusy`
+a ukáže se běžící závod (nabídka nebo pilulka), `FULL` → `raceFull`, `PACK` → `raceUpdateCity`,
+`CLOSED` → `raceBusy`; vlastní závod pak končí bez výsledků.
+
+**Cizí závod** (`RaceOpen` od jiného hráče, fáze `open`, hráč není v poli, nabídky zapnuté
+`raceSettingOffers`, hráč nejede vlastní závod):
+- **Karta** `raceOfferTitle` (`track`) a `raceOfferBody` (`km`, `laps`, `time` do `T0`), ikona srážek
+  (`raceCollisions`), tlačítka `raceGo` a `raceNotNow`; jednou za závod. Počká, dokud hráč hraje
+  minihru, je v zápase nebo má otevřený překryv; po `T0 − gather_s` (fáze už není `open`) se neukáže.
+- **Pilulka** `racePill` (`track`, `time` do `T0`) v HUD, dokud je fáze `open`; klepnutí = přihláška.
+- **Přihláška** (`raceGo`, pilulka): hostitel Spolu pošle `RaceJoin{race, fp, tier}`; jakmile přijde
+  `RaceField` s vlastním `id`, běží průběh od kroku 2 (uzavřená trať, nájezd, střih). Odmítnutí jako
+  u vypsání.
+- Aplikace Závody ukazuje závod místnosti: ve fázi `open` přihlášku (`raceGo`), jinak `raceLive` a
+  `raceBusy`; tlačítko `raceAnnounce` je pak skryté.
+
+**Během závodu Spolu:** pauza čas nezastaví (`shared`); konec čeká na `RaceEnd` (žádný předpočet).
+Ostatní lidé v poli jsou cizí auta Spolu (kroužek, jmenovka); server je posílá plnou četností.
+Ve věži a výsledcích mají jméno z `RaceField` (`coopName`, barva `color.race.me` jen hráč, ostatní
+lidé barvou svého kroužku `color.coop.rings`), počítač dál se štítkem `raceAiTag`.
+
+**Derby mezi lidmi** (kap. 6a, se srážkami): každý klient řeší srážky jen svého auta. Soupeř z pole je
+kinematické těleso (obdélník auta, kategorie tramvaje jako jezdec počítače) v poloze **poslední přijaté
+polohy** posunuté o `rychlost · min(stáří, race.derby.extrap_ms)` ve směru jízdy, srážkové jen ve
+vrstvě hráče a od `T0 + race.derby.grace_s`; poloha starší než `race.derby.stale_ms` = bez masky (duch,
+žádný náraz od teleportu). Náraz do soupeře = vlastní `damage {kind: car | side, by: ""}` jako u
+jezdce počítače (útočník podle rychlosti do normály); soupeř si svůj náraz spočítá sám. Sestřely mezi
+lidmi se ve verzi 2 nepočítají (server dostává jen `hp`; přiznaná mez, sestřely počítače platí).
+
+**Výsledky Spolu:** odměny jako sám (`solo: false`). `RaceEnd.record` s vlastním `id` a vlastním časem
+→ toast `raceRecordAll` (rekord trati), jinak u rekordu dne `raceRecordDay`. Aplikace Závody ukazuje u
+trati `raceRecordLine` (`time`, `name`) rekordu trati z `Board.races` (ptá se `BoardGet` při otevření).
+
+**Výpadek spojení** během závodu: hostitel přepne na místní dojetí (`shared = false`): konec se spočítá
+jako sám proti počítači a výsledek je místní (server mezitím hráče po `race.away_s` vyřadí).
+
 ## Čísla (`race`, P1 a P2)
 
 | klíč | význam | default |
@@ -248,3 +313,5 @@ Hodnoty nahrává W (vedoucí klient), F je přehraje.
 
 - 1 – závod sám proti počítači (W vede): hostitel, průběh, rošt, semafor, kontroly, mimo trať,
   protisměr, návrat, konec a výsledky, odměny a uložení, derby sám, kreslení, aplikace, mapa.
+- 2 – závod Spolu (M28-R4, W vede): hostitel Spolu (zrcadlo, `done` z `RaceEnd`), nabídka a pilulka
+  cizího závodu, přihláška, odmítnutí, derby mezi lidmi, rekordy tratí, výpadek spojení.

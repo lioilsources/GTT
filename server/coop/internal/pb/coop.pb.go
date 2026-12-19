@@ -1,4 +1,4 @@
-// Spolu (specs/coop.md v7, protocol 5): the messages of one WebSocket between a client and server/coop.
+// Spolu (specs/coop.md v8, protocol 6): the messages of one WebSocket between a client and server/coop.
 //
 // Every WebSocket frame is one binary ClientMsg (client → server) or ServerMsg (server → client).
 // Coordinates are local metres from the city origin (y north) stored as decimetres, like citypack.
@@ -592,6 +592,174 @@ func (EndReason) EnumDescriptor() ([]byte, []int) {
 	return file_coop_proto_rawDescGZIP(), []int{8}
 }
 
+type RacePhase int32
+
+const (
+	RacePhase_RACE_NONE   RacePhase = 0
+	RacePhase_RACE_OPEN   RacePhase = 1 // entries open
+	RacePhase_RACE_GATHER RacePhase = 2 // to the grid
+	RacePhase_RACE_LIGHTS RacePhase = 3
+	RacePhase_RACE_RUN    RacePhase = 4
+	RacePhase_RACE_DONE   RacePhase = 5
+)
+
+// Enum value maps for RacePhase.
+var (
+	RacePhase_name = map[int32]string{
+		0: "RACE_NONE",
+		1: "RACE_OPEN",
+		2: "RACE_GATHER",
+		3: "RACE_LIGHTS",
+		4: "RACE_RUN",
+		5: "RACE_DONE",
+	}
+	RacePhase_value = map[string]int32{
+		"RACE_NONE":   0,
+		"RACE_OPEN":   1,
+		"RACE_GATHER": 2,
+		"RACE_LIGHTS": 3,
+		"RACE_RUN":    4,
+		"RACE_DONE":   5,
+	}
+)
+
+func (x RacePhase) Enum() *RacePhase {
+	p := new(RacePhase)
+	*p = x
+	return p
+}
+
+func (x RacePhase) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RacePhase) Descriptor() protoreflect.EnumDescriptor {
+	return file_coop_proto_enumTypes[9].Descriptor()
+}
+
+func (RacePhase) Type() protoreflect.EnumType {
+	return &file_coop_proto_enumTypes[9]
+}
+
+func (x RacePhase) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RacePhase.Descriptor instead.
+func (RacePhase) EnumDescriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{9}
+}
+
+type RaceRefuseReason int32
+
+const (
+	RaceRefuseReason_RACE_REFUSE_NONE   RaceRefuseReason = 0
+	RaceRefuseReason_RACE_REFUSE_BUSY   RaceRefuseReason = 1 // a race is on in this room already (RaceOpen follows)
+	RaceRefuseReason_RACE_REFUSE_FULL   RaceRefuseReason = 2 // race.field people in it already (also when it would meet a block)
+	RaceRefuseReason_RACE_REFUSE_PACK   RaceRefuseReason = 3 // other track fingerprint: another version of the city pack
+	RaceRefuseReason_RACE_REFUSE_CLOSED RaceRefuseReason = 4 // entries closed or no such race
+)
+
+// Enum value maps for RaceRefuseReason.
+var (
+	RaceRefuseReason_name = map[int32]string{
+		0: "RACE_REFUSE_NONE",
+		1: "RACE_REFUSE_BUSY",
+		2: "RACE_REFUSE_FULL",
+		3: "RACE_REFUSE_PACK",
+		4: "RACE_REFUSE_CLOSED",
+	}
+	RaceRefuseReason_value = map[string]int32{
+		"RACE_REFUSE_NONE":   0,
+		"RACE_REFUSE_BUSY":   1,
+		"RACE_REFUSE_FULL":   2,
+		"RACE_REFUSE_PACK":   3,
+		"RACE_REFUSE_CLOSED": 4,
+	}
+)
+
+func (x RaceRefuseReason) Enum() *RaceRefuseReason {
+	p := new(RaceRefuseReason)
+	*p = x
+	return p
+}
+
+func (x RaceRefuseReason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RaceRefuseReason) Descriptor() protoreflect.EnumDescriptor {
+	return file_coop_proto_enumTypes[10].Descriptor()
+}
+
+func (RaceRefuseReason) Type() protoreflect.EnumType {
+	return &file_coop_proto_enumTypes[10]
+}
+
+func (x RaceRefuseReason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RaceRefuseReason.Descriptor instead.
+func (RaceRefuseReason) EnumDescriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{10}
+}
+
+type RaceOut int32
+
+const (
+	RaceOut_RACE_OUT_NONE    RaceOut = 0
+	RaceOut_RACE_OUT_GAVEUP  RaceOut = 1
+	RaceOut_RACE_OUT_AWAY    RaceOut = 2
+	RaceOut_RACE_OUT_DNF     RaceOut = 3 // out of bounds
+	RaceOut_RACE_OUT_WRECKED RaceOut = 4
+)
+
+// Enum value maps for RaceOut.
+var (
+	RaceOut_name = map[int32]string{
+		0: "RACE_OUT_NONE",
+		1: "RACE_OUT_GAVEUP",
+		2: "RACE_OUT_AWAY",
+		3: "RACE_OUT_DNF",
+		4: "RACE_OUT_WRECKED",
+	}
+	RaceOut_value = map[string]int32{
+		"RACE_OUT_NONE":    0,
+		"RACE_OUT_GAVEUP":  1,
+		"RACE_OUT_AWAY":    2,
+		"RACE_OUT_DNF":     3,
+		"RACE_OUT_WRECKED": 4,
+	}
+)
+
+func (x RaceOut) Enum() *RaceOut {
+	p := new(RaceOut)
+	*p = x
+	return p
+}
+
+func (x RaceOut) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RaceOut) Descriptor() protoreflect.EnumDescriptor {
+	return file_coop_proto_enumTypes[11].Descriptor()
+}
+
+func (RaceOut) Type() protoreflect.EnumType {
+	return &file_coop_proto_enumTypes[11]
+}
+
+func (x RaceOut) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RaceOut.Descriptor instead.
+func (RaceOut) EnumDescriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{11}
+}
+
 type ClientMsg struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Body:
@@ -626,6 +794,13 @@ type ClientMsg struct {
 	//	*ClientMsg_Move
 	//	*ClientMsg_MoveAck
 	//	*ClientMsg_MeetShot
+	//	*ClientMsg_RaceNew
+	//	*ClientMsg_RaceJoin
+	//	*ClientMsg_RaceReady
+	//	*ClientMsg_RaceCp
+	//	*ClientMsg_RaceLeave
+	//	*ClientMsg_RaceDmg
+	//	*ClientMsg_RaceHit
 	Body          isClientMsg_Body `protobuf_oneof:"body"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -938,6 +1113,69 @@ func (x *ClientMsg) GetMeetShot() *MeetShot {
 	return nil
 }
 
+func (x *ClientMsg) GetRaceNew() *RaceNew {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_RaceNew); ok {
+			return x.RaceNew
+		}
+	}
+	return nil
+}
+
+func (x *ClientMsg) GetRaceJoin() *RaceJoin {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_RaceJoin); ok {
+			return x.RaceJoin
+		}
+	}
+	return nil
+}
+
+func (x *ClientMsg) GetRaceReady() *RaceReady {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_RaceReady); ok {
+			return x.RaceReady
+		}
+	}
+	return nil
+}
+
+func (x *ClientMsg) GetRaceCp() *RaceCp {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_RaceCp); ok {
+			return x.RaceCp
+		}
+	}
+	return nil
+}
+
+func (x *ClientMsg) GetRaceLeave() *RaceLeave {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_RaceLeave); ok {
+			return x.RaceLeave
+		}
+	}
+	return nil
+}
+
+func (x *ClientMsg) GetRaceDmg() *RaceDmg {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_RaceDmg); ok {
+			return x.RaceDmg
+		}
+	}
+	return nil
+}
+
+func (x *ClientMsg) GetRaceHit() *RaceHit {
+	if x != nil {
+		if x, ok := x.Body.(*ClientMsg_RaceHit); ok {
+			return x.RaceHit
+		}
+	}
+	return nil
+}
+
 type isClientMsg_Body interface {
 	isClientMsg_Body()
 }
@@ -1062,6 +1300,34 @@ type ClientMsg_MeetShot struct {
 	MeetShot *MeetShot `protobuf:"bytes,30,opt,name=meet_shot,json=meetShot,proto3,oneof"` // protocol 5 (S5)
 }
 
+type ClientMsg_RaceNew struct {
+	RaceNew *RaceNew `protobuf:"bytes,31,opt,name=race_new,json=raceNew,proto3,oneof"` // protocol 6 (M28-R4, races)
+}
+
+type ClientMsg_RaceJoin struct {
+	RaceJoin *RaceJoin `protobuf:"bytes,32,opt,name=race_join,json=raceJoin,proto3,oneof"`
+}
+
+type ClientMsg_RaceReady struct {
+	RaceReady *RaceReady `protobuf:"bytes,33,opt,name=race_ready,json=raceReady,proto3,oneof"`
+}
+
+type ClientMsg_RaceCp struct {
+	RaceCp *RaceCp `protobuf:"bytes,34,opt,name=race_cp,json=raceCp,proto3,oneof"`
+}
+
+type ClientMsg_RaceLeave struct {
+	RaceLeave *RaceLeave `protobuf:"bytes,35,opt,name=race_leave,json=raceLeave,proto3,oneof"`
+}
+
+type ClientMsg_RaceDmg struct {
+	RaceDmg *RaceDmg `protobuf:"bytes,36,opt,name=race_dmg,json=raceDmg,proto3,oneof"`
+}
+
+type ClientMsg_RaceHit struct {
+	RaceHit *RaceHit `protobuf:"bytes,37,opt,name=race_hit,json=raceHit,proto3,oneof"`
+}
+
 func (*ClientMsg_Hello) isClientMsg_Body() {}
 
 func (*ClientMsg_Join) isClientMsg_Body() {}
@@ -1121,6 +1387,20 @@ func (*ClientMsg_Move) isClientMsg_Body() {}
 func (*ClientMsg_MoveAck) isClientMsg_Body() {}
 
 func (*ClientMsg_MeetShot) isClientMsg_Body() {}
+
+func (*ClientMsg_RaceNew) isClientMsg_Body() {}
+
+func (*ClientMsg_RaceJoin) isClientMsg_Body() {}
+
+func (*ClientMsg_RaceReady) isClientMsg_Body() {}
+
+func (*ClientMsg_RaceCp) isClientMsg_Body() {}
+
+func (*ClientMsg_RaceLeave) isClientMsg_Body() {}
+
+func (*ClientMsg_RaceDmg) isClientMsg_Body() {}
+
+func (*ClientMsg_RaceHit) isClientMsg_Body() {}
 
 // First message after the socket opens. protocol = tuning coop.protocol.
 type Hello struct {
@@ -2925,6 +3205,12 @@ type ServerMsg struct {
 	//	*ServerMsg_MatchEnd
 	//	*ServerMsg_MeetShotGo
 	//	*ServerMsg_PartyWeek
+	//	*ServerMsg_RaceOpen
+	//	*ServerMsg_RaceRefuse
+	//	*ServerMsg_RaceField
+	//	*ServerMsg_RaceState
+	//	*ServerMsg_RaceHit
+	//	*ServerMsg_RaceEnd
 	Body          isServerMsg_Body `protobuf_oneof:"body"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3183,6 +3469,60 @@ func (x *ServerMsg) GetPartyWeek() *PartyWeek {
 	return nil
 }
 
+func (x *ServerMsg) GetRaceOpen() *RaceOpen {
+	if x != nil {
+		if x, ok := x.Body.(*ServerMsg_RaceOpen); ok {
+			return x.RaceOpen
+		}
+	}
+	return nil
+}
+
+func (x *ServerMsg) GetRaceRefuse() *RaceRefuse {
+	if x != nil {
+		if x, ok := x.Body.(*ServerMsg_RaceRefuse); ok {
+			return x.RaceRefuse
+		}
+	}
+	return nil
+}
+
+func (x *ServerMsg) GetRaceField() *RaceField {
+	if x != nil {
+		if x, ok := x.Body.(*ServerMsg_RaceField); ok {
+			return x.RaceField
+		}
+	}
+	return nil
+}
+
+func (x *ServerMsg) GetRaceState() *RaceState {
+	if x != nil {
+		if x, ok := x.Body.(*ServerMsg_RaceState); ok {
+			return x.RaceState
+		}
+	}
+	return nil
+}
+
+func (x *ServerMsg) GetRaceHit() *RaceHit {
+	if x != nil {
+		if x, ok := x.Body.(*ServerMsg_RaceHit); ok {
+			return x.RaceHit
+		}
+	}
+	return nil
+}
+
+func (x *ServerMsg) GetRaceEnd() *RaceEnd {
+	if x != nil {
+		if x, ok := x.Body.(*ServerMsg_RaceEnd); ok {
+			return x.RaceEnd
+		}
+	}
+	return nil
+}
+
 type isServerMsg_Body interface {
 	isServerMsg_Body()
 }
@@ -3283,6 +3623,30 @@ type ServerMsg_PartyWeek struct {
 	PartyWeek *PartyWeek `protobuf:"bytes,24,opt,name=party_week,json=partyWeek,proto3,oneof"`
 }
 
+type ServerMsg_RaceOpen struct {
+	RaceOpen *RaceOpen `protobuf:"bytes,25,opt,name=race_open,json=raceOpen,proto3,oneof"` // protocol 6 (M28-R4, races)
+}
+
+type ServerMsg_RaceRefuse struct {
+	RaceRefuse *RaceRefuse `protobuf:"bytes,26,opt,name=race_refuse,json=raceRefuse,proto3,oneof"`
+}
+
+type ServerMsg_RaceField struct {
+	RaceField *RaceField `protobuf:"bytes,27,opt,name=race_field,json=raceField,proto3,oneof"`
+}
+
+type ServerMsg_RaceState struct {
+	RaceState *RaceState `protobuf:"bytes,28,opt,name=race_state,json=raceState,proto3,oneof"`
+}
+
+type ServerMsg_RaceHit struct {
+	RaceHit *RaceHit `protobuf:"bytes,29,opt,name=race_hit,json=raceHit,proto3,oneof"`
+}
+
+type ServerMsg_RaceEnd struct {
+	RaceEnd *RaceEnd `protobuf:"bytes,30,opt,name=race_end,json=raceEnd,proto3,oneof"`
+}
+
 func (*ServerMsg_Welcome) isServerMsg_Body() {}
 
 func (*ServerMsg_Room) isServerMsg_Body() {}
@@ -3330,6 +3694,18 @@ func (*ServerMsg_MatchEnd) isServerMsg_Body() {}
 func (*ServerMsg_MeetShotGo) isServerMsg_Body() {}
 
 func (*ServerMsg_PartyWeek) isServerMsg_Body() {}
+
+func (*ServerMsg_RaceOpen) isServerMsg_Body() {}
+
+func (*ServerMsg_RaceRefuse) isServerMsg_Body() {}
+
+func (*ServerMsg_RaceField) isServerMsg_Body() {}
+
+func (*ServerMsg_RaceState) isServerMsg_Body() {}
+
+func (*ServerMsg_RaceHit) isServerMsg_Body() {}
+
+func (*ServerMsg_RaceEnd) isServerMsg_Body() {}
 
 type Welcome struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -4452,6 +4828,7 @@ type Board struct {
 	City          uint32                 `protobuf:"varint,1,opt,name=city,proto3" json:"city,omitempty"`
 	Records       []*SpotRecord          `protobuf:"bytes,2,rep,name=records,proto3" json:"records,omitempty"`
 	Challenges    []*Challenge           `protobuf:"bytes,3,rep,name=challenges,proto3" json:"challenges,omitempty"` // the best coop.challenges_per_spot per spot
+	Races         []*RaceRecord          `protobuf:"bytes,4,rep,name=races,proto3" json:"races,omitempty"`           // protocol 6: track records of the city (tracks with a record)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4503,6 +4880,13 @@ func (x *Board) GetRecords() []*SpotRecord {
 func (x *Board) GetChallenges() []*Challenge {
 	if x != nil {
 		return x.Challenges
+	}
+	return nil
+}
+
+func (x *Board) GetRaces() []*RaceRecord {
+	if x != nil {
+		return x.Races
 	}
 	return nil
 }
@@ -5511,13 +5895,1152 @@ func (x *PartyWeek) GetGoalDm() uint64 {
 	return 0
 }
 
+// Announce a race (button, invitation, rematch). The pack values let the server check the bounds
+// without city packs: ncp and len_dm of the track in the sender's pack (len_dm must lie in the
+// race.len_m band of the track kind), fp = the track fingerprint of races.pb.
+type RaceNew struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Track         uint32                 `protobuf:"varint,1,opt,name=track,proto3" json:"track,omitempty"`           // races.yaml order of the room's city
+	Laps          uint32                 `protobuf:"varint,2,opt,name=laps,proto3" json:"laps,omitempty"`             // 1..race.laps_max
+	Collisions    bool                   `protobuf:"varint,3,opt,name=collisions,proto3" json:"collisions,omitempty"` // derby (chapter 6a)
+	Fp            uint32                 `protobuf:"varint,4,opt,name=fp,proto3" json:"fp,omitempty"`
+	Tier          uint32                 `protobuf:"varint,5,opt,name=tier,proto3" json:"tier,omitempty"`                // licence class 0..4 (D..S)
+	Ncp           uint32                 `protobuf:"varint,6,opt,name=ncp,proto3" json:"ncp,omitempty"`                  // checkpoints of one lap (with the start line)
+	LenDm         uint32                 `protobuf:"varint,7,opt,name=len_dm,json=lenDm,proto3" json:"len_dm,omitempty"` // lap length (P0 integer length)
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceNew) Reset() {
+	*x = RaceNew{}
+	mi := &file_coop_proto_msgTypes[67]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceNew) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceNew) ProtoMessage() {}
+
+func (x *RaceNew) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[67]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceNew.ProtoReflect.Descriptor instead.
+func (*RaceNew) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{67}
+}
+
+func (x *RaceNew) GetTrack() uint32 {
+	if x != nil {
+		return x.Track
+	}
+	return 0
+}
+
+func (x *RaceNew) GetLaps() uint32 {
+	if x != nil {
+		return x.Laps
+	}
+	return 0
+}
+
+func (x *RaceNew) GetCollisions() bool {
+	if x != nil {
+		return x.Collisions
+	}
+	return false
+}
+
+func (x *RaceNew) GetFp() uint32 {
+	if x != nil {
+		return x.Fp
+	}
+	return 0
+}
+
+func (x *RaceNew) GetTier() uint32 {
+	if x != nil {
+		return x.Tier
+	}
+	return 0
+}
+
+func (x *RaceNew) GetNcp() uint32 {
+	if x != nil {
+		return x.Ncp
+	}
+	return 0
+}
+
+func (x *RaceNew) GetLenDm() uint32 {
+	if x != nil {
+		return x.LenDm
+	}
+	return 0
+}
+
+// Enter the open race (only in phase open). fp must equal the announcer's.
+type RaceJoin struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Race          uint32                 `protobuf:"varint,1,opt,name=race,proto3" json:"race,omitempty"`
+	Fp            uint32                 `protobuf:"varint,2,opt,name=fp,proto3" json:"fp,omitempty"`
+	Tier          uint32                 `protobuf:"varint,3,opt,name=tier,proto3" json:"tier,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceJoin) Reset() {
+	*x = RaceJoin{}
+	mi := &file_coop_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceJoin) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceJoin) ProtoMessage() {}
+
+func (x *RaceJoin) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceJoin.ProtoReflect.Descriptor instead.
+func (*RaceJoin) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{68}
+}
+
+func (x *RaceJoin) GetRace() uint32 {
+	if x != nil {
+		return x.Race
+	}
+	return 0
+}
+
+func (x *RaceJoin) GetFp() uint32 {
+	if x != nil {
+		return x.Fp
+	}
+	return 0
+}
+
+func (x *RaceJoin) GetTier() uint32 {
+	if x != nil {
+		return x.Tier
+	}
+	return 0
+}
+
+// The own car stands in the grid zone: the next free grid slot (who comes first stands in front).
+type RaceReady struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Race          uint32                 `protobuf:"varint,1,opt,name=race,proto3" json:"race,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceReady) Reset() {
+	*x = RaceReady{}
+	mi := &file_coop_proto_msgTypes[69]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceReady) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceReady) ProtoMessage() {}
+
+func (x *RaceReady) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[69]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceReady.ProtoReflect.Descriptor instead.
+func (*RaceReady) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{69}
+}
+
+func (x *RaceReady) GetRace() uint32 {
+	if x != nil {
+		return x.Race
+	}
+	return 0
+}
+
+// A checkpoint passed: lap, checkpoint index (0 = the line, closes a lap), race time in ms.
+type RaceCp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Race          uint32                 `protobuf:"varint,1,opt,name=race,proto3" json:"race,omitempty"`
+	Lap           uint32                 `protobuf:"varint,2,opt,name=lap,proto3" json:"lap,omitempty"`
+	Cp            uint32                 `protobuf:"varint,3,opt,name=cp,proto3" json:"cp,omitempty"`
+	Ms            uint32                 `protobuf:"varint,4,opt,name=ms,proto3" json:"ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceCp) Reset() {
+	*x = RaceCp{}
+	mi := &file_coop_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceCp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceCp) ProtoMessage() {}
+
+func (x *RaceCp) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceCp.ProtoReflect.Descriptor instead.
+func (*RaceCp) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{70}
+}
+
+func (x *RaceCp) GetRace() uint32 {
+	if x != nil {
+		return x.Race
+	}
+	return 0
+}
+
+func (x *RaceCp) GetLap() uint32 {
+	if x != nil {
+		return x.Lap
+	}
+	return 0
+}
+
+func (x *RaceCp) GetCp() uint32 {
+	if x != nil {
+		return x.Cp
+	}
+	return 0
+}
+
+func (x *RaceCp) GetMs() uint32 {
+	if x != nil {
+		return x.Ms
+	}
+	return 0
+}
+
+// Give up (raceGiveUp). Before the lights it leaves the entries.
+type RaceLeave struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Race          uint32                 `protobuf:"varint,1,opt,name=race,proto3" json:"race,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceLeave) Reset() {
+	*x = RaceLeave{}
+	mi := &file_coop_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceLeave) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceLeave) ProtoMessage() {}
+
+func (x *RaceLeave) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceLeave.ProtoReflect.Descriptor instead.
+func (*RaceLeave) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *RaceLeave) GetRace() uint32 {
+	if x != nil {
+		return x.Race
+	}
+	return 0
+}
+
+// Derby: the own damage, only grows, at most once per race.derby.dmg_rate_s.
+type RaceDmg struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Race          uint32                 `protobuf:"varint,1,opt,name=race,proto3" json:"race,omitempty"`
+	Hp            uint32                 `protobuf:"varint,2,opt,name=hp,proto3" json:"hp,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceDmg) Reset() {
+	*x = RaceDmg{}
+	mi := &file_coop_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceDmg) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceDmg) ProtoMessage() {}
+
+func (x *RaceDmg) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceDmg.ProtoReflect.Descriptor instead.
+func (*RaceDmg) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *RaceDmg) GetRace() uint32 {
+	if x != nil {
+		return x.Race
+	}
+	return 0
+}
+
+func (x *RaceDmg) GetHp() uint32 {
+	if x != nil {
+		return x.Hp
+	}
+	return 0
+}
+
+// Derby: a hit on computer driver k at race time ms with closing speed dv (dm/s). Client → server
+// without by; server → every racer with by = racer index + 1 of who hit (0 = nobody).
+type RaceHit struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Race          uint32                 `protobuf:"varint,1,opt,name=race,proto3" json:"race,omitempty"`
+	K             uint32                 `protobuf:"varint,2,opt,name=k,proto3" json:"k,omitempty"`
+	Ms            uint32                 `protobuf:"varint,3,opt,name=ms,proto3" json:"ms,omitempty"`
+	Dv            uint32                 `protobuf:"varint,4,opt,name=dv,proto3" json:"dv,omitempty"`
+	By            uint32                 `protobuf:"varint,5,opt,name=by,proto3" json:"by,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceHit) Reset() {
+	*x = RaceHit{}
+	mi := &file_coop_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceHit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceHit) ProtoMessage() {}
+
+func (x *RaceHit) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceHit.ProtoReflect.Descriptor instead.
+func (*RaceHit) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *RaceHit) GetRace() uint32 {
+	if x != nil {
+		return x.Race
+	}
+	return 0
+}
+
+func (x *RaceHit) GetK() uint32 {
+	if x != nil {
+		return x.K
+	}
+	return 0
+}
+
+func (x *RaceHit) GetMs() uint32 {
+	if x != nil {
+		return x.Ms
+	}
+	return 0
+}
+
+func (x *RaceHit) GetDv() uint32 {
+	if x != nil {
+		return x.Dv
+	}
+	return 0
+}
+
+func (x *RaceHit) GetBy() uint32 {
+	if x != nil {
+		return x.By
+	}
+	return 0
+}
+
+// The race of the room: to everyone of protocol 6 in the room when it is announced, to whoever
+// enters the room while it lasts, and with RACE_REFUSE_BUSY to a second RaceNew.
+type RaceOpen struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Race          uint32                 `protobuf:"varint,1,opt,name=race,proto3" json:"race,omitempty"` // server id of the race, 1..
+	Track         uint32                 `protobuf:"varint,2,opt,name=track,proto3" json:"track,omitempty"`
+	StartMs       uint64                 `protobuf:"varint,3,opt,name=start_ms,json=startMs,proto3" json:"start_ms,omitempty"` // T0 (server time): the lights go out
+	From          uint32                 `protobuf:"varint,4,opt,name=from,proto3" json:"from,omitempty"`                      // slot of who announced it
+	Laps          uint32                 `protobuf:"varint,5,opt,name=laps,proto3" json:"laps,omitempty"`
+	Collisions    bool                   `protobuf:"varint,6,opt,name=collisions,proto3" json:"collisions,omitempty"`
+	Fp            uint32                 `protobuf:"varint,7,opt,name=fp,proto3" json:"fp,omitempty"`
+	Phase         RacePhase              `protobuf:"varint,8,opt,name=phase,proto3,enum=coop.RacePhase" json:"phase,omitempty"`
+	People        uint32                 `protobuf:"varint,9,opt,name=people,proto3" json:"people,omitempty"` // people entered so far
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceOpen) Reset() {
+	*x = RaceOpen{}
+	mi := &file_coop_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceOpen) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceOpen) ProtoMessage() {}
+
+func (x *RaceOpen) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceOpen.ProtoReflect.Descriptor instead.
+func (*RaceOpen) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *RaceOpen) GetRace() uint32 {
+	if x != nil {
+		return x.Race
+	}
+	return 0
+}
+
+func (x *RaceOpen) GetTrack() uint32 {
+	if x != nil {
+		return x.Track
+	}
+	return 0
+}
+
+func (x *RaceOpen) GetStartMs() uint64 {
+	if x != nil {
+		return x.StartMs
+	}
+	return 0
+}
+
+func (x *RaceOpen) GetFrom() uint32 {
+	if x != nil {
+		return x.From
+	}
+	return 0
+}
+
+func (x *RaceOpen) GetLaps() uint32 {
+	if x != nil {
+		return x.Laps
+	}
+	return 0
+}
+
+func (x *RaceOpen) GetCollisions() bool {
+	if x != nil {
+		return x.Collisions
+	}
+	return false
+}
+
+func (x *RaceOpen) GetFp() uint32 {
+	if x != nil {
+		return x.Fp
+	}
+	return 0
+}
+
+func (x *RaceOpen) GetPhase() RacePhase {
+	if x != nil {
+		return x.Phase
+	}
+	return RacePhase_RACE_NONE
+}
+
+func (x *RaceOpen) GetPeople() uint32 {
+	if x != nil {
+		return x.People
+	}
+	return 0
+}
+
+type RaceRefuse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Race          uint32                 `protobuf:"varint,1,opt,name=race,proto3" json:"race,omitempty"`
+	Reason        RaceRefuseReason       `protobuf:"varint,2,opt,name=reason,proto3,enum=coop.RaceRefuseReason" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceRefuse) Reset() {
+	*x = RaceRefuse{}
+	mi := &file_coop_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceRefuse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceRefuse) ProtoMessage() {}
+
+func (x *RaceRefuse) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceRefuse.ProtoReflect.Descriptor instead.
+func (*RaceRefuse) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *RaceRefuse) GetRace() uint32 {
+	if x != nil {
+		return x.Race
+	}
+	return 0
+}
+
+func (x *RaceRefuse) GetReason() RaceRefuseReason {
+	if x != nil {
+		return x.Reason
+	}
+	return RaceRefuseReason_RACE_REFUSE_NONE
+}
+
+// One person in the race; the index in RaceField.racers is the racer index of RaceState and RaceEnd.
+type RaceRacer struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            []byte                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`      // 16 bytes
+	Slot          uint32                 `protobuf:"varint,2,opt,name=slot,proto3" json:"slot,omitempty"` // slot in the room (0 = not in the room right now)
+	Tier          uint32                 `protobuf:"varint,3,opt,name=tier,proto3" json:"tier,omitempty"`
+	Grid          int32                  `protobuf:"zigzag32,4,opt,name=grid,proto3" json:"grid,omitempty"` // grid slot, -1 until standing
+	Name          *Name                  `protobuf:"bytes,5,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceRacer) Reset() {
+	*x = RaceRacer{}
+	mi := &file_coop_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceRacer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceRacer) ProtoMessage() {}
+
+func (x *RaceRacer) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceRacer.ProtoReflect.Descriptor instead.
+func (*RaceRacer) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *RaceRacer) GetId() []byte {
+	if x != nil {
+		return x.Id
+	}
+	return nil
+}
+
+func (x *RaceRacer) GetSlot() uint32 {
+	if x != nil {
+		return x.Slot
+	}
+	return 0
+}
+
+func (x *RaceRacer) GetTier() uint32 {
+	if x != nil {
+		return x.Tier
+	}
+	return 0
+}
+
+func (x *RaceRacer) GetGrid() int32 {
+	if x != nil {
+		return x.Grid
+	}
+	return 0
+}
+
+func (x *RaceRacer) GetName() *Name {
+	if x != nil {
+		return x.Name
+	}
+	return nil
+}
+
+// The field: to every racer when the people or the grid change. From the gather on, ai computer
+// drivers k = 0.. fill the grid behind the people at level (1..5); seed drives them (specs/race.md).
+type RaceField struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Race          uint32                 `protobuf:"varint,1,opt,name=race,proto3" json:"race,omitempty"`
+	Racers        []*RaceRacer           `protobuf:"bytes,2,rep,name=racers,proto3" json:"racers,omitempty"`
+	Ai            uint32                 `protobuf:"varint,3,opt,name=ai,proto3" json:"ai,omitempty"`
+	Level         uint32                 `protobuf:"varint,4,opt,name=level,proto3" json:"level,omitempty"`
+	Seed          uint32                 `protobuf:"varint,5,opt,name=seed,proto3" json:"seed,omitempty"`
+	StartMs       uint64                 `protobuf:"varint,6,opt,name=start_ms,json=startMs,proto3" json:"start_ms,omitempty"`
+	Laps          uint32                 `protobuf:"varint,7,opt,name=laps,proto3" json:"laps,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceField) Reset() {
+	*x = RaceField{}
+	mi := &file_coop_proto_msgTypes[77]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceField) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceField) ProtoMessage() {}
+
+func (x *RaceField) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[77]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceField.ProtoReflect.Descriptor instead.
+func (*RaceField) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{77}
+}
+
+func (x *RaceField) GetRace() uint32 {
+	if x != nil {
+		return x.Race
+	}
+	return 0
+}
+
+func (x *RaceField) GetRacers() []*RaceRacer {
+	if x != nil {
+		return x.Racers
+	}
+	return nil
+}
+
+func (x *RaceField) GetAi() uint32 {
+	if x != nil {
+		return x.Ai
+	}
+	return 0
+}
+
+func (x *RaceField) GetLevel() uint32 {
+	if x != nil {
+		return x.Level
+	}
+	return 0
+}
+
+func (x *RaceField) GetSeed() uint32 {
+	if x != nil {
+		return x.Seed
+	}
+	return 0
+}
+
+func (x *RaceField) GetStartMs() uint64 {
+	if x != nil {
+		return x.StartMs
+	}
+	return 0
+}
+
+func (x *RaceField) GetLaps() uint32 {
+	if x != nil {
+		return x.Laps
+	}
+	return 0
+}
+
+// The progress of one person (P0 Entry); ms and best are -1 while none.
+type RaceRow struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	I             uint32                 `protobuf:"varint,1,opt,name=i,proto3" json:"i,omitempty"` // racer index in RaceField.racers
+	Lap           uint32                 `protobuf:"varint,2,opt,name=lap,proto3" json:"lap,omitempty"`
+	Cp            uint32                 `protobuf:"varint,3,opt,name=cp,proto3" json:"cp,omitempty"`
+	CpMs          uint32                 `protobuf:"varint,4,opt,name=cp_ms,json=cpMs,proto3" json:"cp_ms,omitempty"`
+	Ms            int32                  `protobuf:"zigzag32,5,opt,name=ms,proto3" json:"ms,omitempty"`
+	Best          int32                  `protobuf:"zigzag32,6,opt,name=best,proto3" json:"best,omitempty"`
+	Out           RaceOut                `protobuf:"varint,7,opt,name=out,proto3,enum=coop.RaceOut" json:"out,omitempty"`
+	Hp            uint32                 `protobuf:"varint,8,opt,name=hp,proto3" json:"hp,omitempty"`
+	Td            uint32                 `protobuf:"varint,9,opt,name=td,proto3" json:"td,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceRow) Reset() {
+	*x = RaceRow{}
+	mi := &file_coop_proto_msgTypes[78]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceRow) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceRow) ProtoMessage() {}
+
+func (x *RaceRow) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[78]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceRow.ProtoReflect.Descriptor instead.
+func (*RaceRow) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{78}
+}
+
+func (x *RaceRow) GetI() uint32 {
+	if x != nil {
+		return x.I
+	}
+	return 0
+}
+
+func (x *RaceRow) GetLap() uint32 {
+	if x != nil {
+		return x.Lap
+	}
+	return 0
+}
+
+func (x *RaceRow) GetCp() uint32 {
+	if x != nil {
+		return x.Cp
+	}
+	return 0
+}
+
+func (x *RaceRow) GetCpMs() uint32 {
+	if x != nil {
+		return x.CpMs
+	}
+	return 0
+}
+
+func (x *RaceRow) GetMs() int32 {
+	if x != nil {
+		return x.Ms
+	}
+	return 0
+}
+
+func (x *RaceRow) GetBest() int32 {
+	if x != nil {
+		return x.Best
+	}
+	return 0
+}
+
+func (x *RaceRow) GetOut() RaceOut {
+	if x != nil {
+		return x.Out
+	}
+	return RaceOut_RACE_OUT_NONE
+}
+
+func (x *RaceRow) GetHp() uint32 {
+	if x != nil {
+		return x.Hp
+	}
+	return 0
+}
+
+func (x *RaceRow) GetTd() uint32 {
+	if x != nil {
+		return x.Td
+	}
+	return 0
+}
+
+// The progress of every person, at most race.state_hz times a second while it changes.
+type RaceState struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Race          uint32                 `protobuf:"varint,1,opt,name=race,proto3" json:"race,omitempty"`
+	Rows          []*RaceRow             `protobuf:"bytes,2,rep,name=rows,proto3" json:"rows,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceState) Reset() {
+	*x = RaceState{}
+	mi := &file_coop_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceState) ProtoMessage() {}
+
+func (x *RaceState) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceState.ProtoReflect.Descriptor instead.
+func (*RaceState) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{79}
+}
+
+func (x *RaceState) GetRace() uint32 {
+	if x != nil {
+		return x.Race
+	}
+	return 0
+}
+
+func (x *RaceState) GetRows() []*RaceRow {
+	if x != nil {
+		return x.Rows
+	}
+	return nil
+}
+
+// A track record: the best race time of the UTC day and of all time with its best lap.
+type RaceBest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            []byte                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"` // 16 bytes
+	Name          *Name                  `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Ms            uint32                 `protobuf:"varint,3,opt,name=ms,proto3" json:"ms,omitempty"`
+	LapMs         uint32                 `protobuf:"varint,4,opt,name=lap_ms,json=lapMs,proto3" json:"lap_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceBest) Reset() {
+	*x = RaceBest{}
+	mi := &file_coop_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceBest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceBest) ProtoMessage() {}
+
+func (x *RaceBest) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceBest.ProtoReflect.Descriptor instead.
+func (*RaceBest) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{80}
+}
+
+func (x *RaceBest) GetId() []byte {
+	if x != nil {
+		return x.Id
+	}
+	return nil
+}
+
+func (x *RaceBest) GetName() *Name {
+	if x != nil {
+		return x.Name
+	}
+	return nil
+}
+
+func (x *RaceBest) GetMs() uint32 {
+	if x != nil {
+		return x.Ms
+	}
+	return 0
+}
+
+func (x *RaceBest) GetLapMs() uint32 {
+	if x != nil {
+		return x.LapMs
+	}
+	return 0
+}
+
+type RaceRecord struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Track         uint32                 `protobuf:"varint,1,opt,name=track,proto3" json:"track,omitempty"`
+	Day           *RaceBest              `protobuf:"bytes,2,opt,name=day,proto3" json:"day,omitempty"`
+	All           *RaceBest              `protobuf:"bytes,3,opt,name=all,proto3" json:"all,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceRecord) Reset() {
+	*x = RaceRecord{}
+	mi := &file_coop_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceRecord) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceRecord) ProtoMessage() {}
+
+func (x *RaceRecord) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceRecord.ProtoReflect.Descriptor instead.
+func (*RaceRecord) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{81}
+}
+
+func (x *RaceRecord) GetTrack() uint32 {
+	if x != nil {
+		return x.Track
+	}
+	return 0
+}
+
+func (x *RaceRecord) GetDay() *RaceBest {
+	if x != nil {
+		return x.Day
+	}
+	return nil
+}
+
+func (x *RaceRecord) GetAll() *RaceBest {
+	if x != nil {
+		return x.All
+	}
+	return nil
+}
+
+// The end (phase done): the final order of the people as racer indices; the computer drivers each
+// client places itself from aiPos. record = the track record after this race (Board.races shape).
+type RaceEnd struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Race          uint32                 `protobuf:"varint,1,opt,name=race,proto3" json:"race,omitempty"`
+	Order         []uint32               `protobuf:"varint,2,rep,packed,name=order,proto3" json:"order,omitempty"`
+	Record        *RaceRecord            `protobuf:"bytes,3,opt,name=record,proto3" json:"record,omitempty"`
+	EndMs         uint64                 `protobuf:"varint,4,opt,name=end_ms,json=endMs,proto3" json:"end_ms,omitempty"` // server time of the end: every client places the computer drivers at it
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RaceEnd) Reset() {
+	*x = RaceEnd{}
+	mi := &file_coop_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RaceEnd) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RaceEnd) ProtoMessage() {}
+
+func (x *RaceEnd) ProtoReflect() protoreflect.Message {
+	mi := &file_coop_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RaceEnd.ProtoReflect.Descriptor instead.
+func (*RaceEnd) Descriptor() ([]byte, []int) {
+	return file_coop_proto_rawDescGZIP(), []int{82}
+}
+
+func (x *RaceEnd) GetRace() uint32 {
+	if x != nil {
+		return x.Race
+	}
+	return 0
+}
+
+func (x *RaceEnd) GetOrder() []uint32 {
+	if x != nil {
+		return x.Order
+	}
+	return nil
+}
+
+func (x *RaceEnd) GetRecord() *RaceRecord {
+	if x != nil {
+		return x.Record
+	}
+	return nil
+}
+
+func (x *RaceEnd) GetEndMs() uint64 {
+	if x != nil {
+		return x.EndMs
+	}
+	return 0
+}
+
 var File_coop_proto protoreflect.FileDescriptor
 
 const file_coop_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
-	"coop.proto\x12\x04coop\"\xd0\n" +
-	"\n" +
+	"coop.proto\x12\x04coop\"\x90\r\n" +
 	"\tClientMsg\x12#\n" +
 	"\x05hello\x18\x01 \x01(\v2\v.coop.HelloH\x00R\x05hello\x12 \n" +
 	"\x04join\x18\x02 \x01(\v2\n" +
@@ -5562,7 +7085,16 @@ const file_coop_proto_rawDesc = "" +
 	"\x04move\x18\x1c \x01(\v2\n" +
 	".coop.MoveH\x00R\x04move\x12*\n" +
 	"\bmove_ack\x18\x1d \x01(\v2\r.coop.MoveAckH\x00R\amoveAck\x12-\n" +
-	"\tmeet_shot\x18\x1e \x01(\v2\x0e.coop.MeetShotH\x00R\bmeetShotB\x06\n" +
+	"\tmeet_shot\x18\x1e \x01(\v2\x0e.coop.MeetShotH\x00R\bmeetShot\x12*\n" +
+	"\brace_new\x18\x1f \x01(\v2\r.coop.RaceNewH\x00R\araceNew\x12-\n" +
+	"\trace_join\x18  \x01(\v2\x0e.coop.RaceJoinH\x00R\braceJoin\x120\n" +
+	"\n" +
+	"race_ready\x18! \x01(\v2\x0f.coop.RaceReadyH\x00R\traceReady\x12'\n" +
+	"\arace_cp\x18\" \x01(\v2\f.coop.RaceCpH\x00R\x06raceCp\x120\n" +
+	"\n" +
+	"race_leave\x18# \x01(\v2\x0f.coop.RaceLeaveH\x00R\traceLeave\x12*\n" +
+	"\brace_dmg\x18$ \x01(\v2\r.coop.RaceDmgH\x00R\araceDmg\x12*\n" +
+	"\brace_hit\x18% \x01(\v2\r.coop.RaceHitH\x00R\araceHitB\x06\n" +
 	"\x04body\"\x85\x01\n" +
 	"\x05Hello\x12\x1a\n" +
 	"\bprotocol\x18\x01 \x01(\rR\bprotocol\x12\x0e\n" +
@@ -5683,7 +7215,8 @@ const file_coop_proto_rawDesc = "" +
 	"\x05match\x18\x01 \x01(\rR\x05match\x12\x10\n" +
 	"\x03ply\x18\x02 \x01(\rR\x03ply\x12\x0e\n" +
 	"\x02fp\x18\x03 \x01(\rR\x02fp\x12\x12\n" +
-	"\x04next\x18\x04 \x01(\rR\x04next\"\xa3\b\n" +
+	"\x04next\x18\x04 \x01(\rR\x04next\"\xc3\n" +
+	"\n" +
 	"\tServerMsg\x12)\n" +
 	"\awelcome\x18\x01 \x01(\v2\r.coop.WelcomeH\x00R\awelcome\x12 \n" +
 	"\x04room\x18\x02 \x01(\v2\n" +
@@ -5717,7 +7250,16 @@ const file_coop_proto_rawDesc = "" +
 	"\fmeet_shot_go\x18\x17 \x01(\v2\x10.coop.MeetShotGoH\x00R\n" +
 	"meetShotGo\x120\n" +
 	"\n" +
-	"party_week\x18\x18 \x01(\v2\x0f.coop.PartyWeekH\x00R\tpartyWeekB\x06\n" +
+	"party_week\x18\x18 \x01(\v2\x0f.coop.PartyWeekH\x00R\tpartyWeek\x12-\n" +
+	"\trace_open\x18\x19 \x01(\v2\x0e.coop.RaceOpenH\x00R\braceOpen\x123\n" +
+	"\vrace_refuse\x18\x1a \x01(\v2\x10.coop.RaceRefuseH\x00R\n" +
+	"raceRefuse\x120\n" +
+	"\n" +
+	"race_field\x18\x1b \x01(\v2\x0f.coop.RaceFieldH\x00R\traceField\x120\n" +
+	"\n" +
+	"race_state\x18\x1c \x01(\v2\x0f.coop.RaceStateH\x00R\traceState\x12*\n" +
+	"\brace_hit\x18\x1d \x01(\v2\r.coop.RaceHitH\x00R\araceHit\x12*\n" +
+	"\brace_end\x18\x1e \x01(\v2\r.coop.RaceEndH\x00R\araceEndB\x06\n" +
 	"\x04body\"b\n" +
 	"\aWelcome\x12\x1a\n" +
 	"\bprotocol\x18\x01 \x01(\rR\bprotocol\x12\x1b\n" +
@@ -5801,13 +7343,14 @@ const file_coop_proto_rawDesc = "" +
 	"\x04best\x18\x02 \x01(\v2\n" +
 	".coop.BestR\x04best\x12\x12\n" +
 	"\x04seed\x18\x03 \x01(\rR\x04seed\x12\x13\n" +
-	"\x05age_s\x18\x04 \x01(\rR\x04ageS\"x\n" +
+	"\x05age_s\x18\x04 \x01(\rR\x04ageS\"\xa0\x01\n" +
 	"\x05Board\x12\x12\n" +
 	"\x04city\x18\x01 \x01(\rR\x04city\x12*\n" +
 	"\arecords\x18\x02 \x03(\v2\x10.coop.SpotRecordR\arecords\x12/\n" +
 	"\n" +
 	"challenges\x18\x03 \x03(\v2\x0f.coop.ChallengeR\n" +
-	"challenges\"\xfe\x01\n" +
+	"challenges\x12&\n" +
+	"\x05races\x18\x04 \x03(\v2\x10.coop.RaceRecordR\x05races\"\xfe\x01\n" +
 	"\x04Note\x12\x12\n" +
 	"\x04note\x18\x01 \x01(\rR\x04note\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\fR\x02id\x12\x1e\n" +
@@ -5892,7 +7435,99 @@ const file_coop_proto_rawDesc = "" +
 	"\tPartyWeek\x12\x12\n" +
 	"\x04week\x18\x01 \x01(\rR\x04week\x12\x0e\n" +
 	"\x02dm\x18\x02 \x01(\x04R\x02dm\x12\x17\n" +
-	"\agoal_dm\x18\x03 \x01(\x04R\x06goalDm*q\n" +
+	"\agoal_dm\x18\x03 \x01(\x04R\x06goalDm\"\xa0\x01\n" +
+	"\aRaceNew\x12\x14\n" +
+	"\x05track\x18\x01 \x01(\rR\x05track\x12\x12\n" +
+	"\x04laps\x18\x02 \x01(\rR\x04laps\x12\x1e\n" +
+	"\n" +
+	"collisions\x18\x03 \x01(\bR\n" +
+	"collisions\x12\x0e\n" +
+	"\x02fp\x18\x04 \x01(\rR\x02fp\x12\x12\n" +
+	"\x04tier\x18\x05 \x01(\rR\x04tier\x12\x10\n" +
+	"\x03ncp\x18\x06 \x01(\rR\x03ncp\x12\x15\n" +
+	"\x06len_dm\x18\a \x01(\rR\x05lenDm\"B\n" +
+	"\bRaceJoin\x12\x12\n" +
+	"\x04race\x18\x01 \x01(\rR\x04race\x12\x0e\n" +
+	"\x02fp\x18\x02 \x01(\rR\x02fp\x12\x12\n" +
+	"\x04tier\x18\x03 \x01(\rR\x04tier\"\x1f\n" +
+	"\tRaceReady\x12\x12\n" +
+	"\x04race\x18\x01 \x01(\rR\x04race\"N\n" +
+	"\x06RaceCp\x12\x12\n" +
+	"\x04race\x18\x01 \x01(\rR\x04race\x12\x10\n" +
+	"\x03lap\x18\x02 \x01(\rR\x03lap\x12\x0e\n" +
+	"\x02cp\x18\x03 \x01(\rR\x02cp\x12\x0e\n" +
+	"\x02ms\x18\x04 \x01(\rR\x02ms\"\x1f\n" +
+	"\tRaceLeave\x12\x12\n" +
+	"\x04race\x18\x01 \x01(\rR\x04race\"-\n" +
+	"\aRaceDmg\x12\x12\n" +
+	"\x04race\x18\x01 \x01(\rR\x04race\x12\x0e\n" +
+	"\x02hp\x18\x02 \x01(\rR\x02hp\"[\n" +
+	"\aRaceHit\x12\x12\n" +
+	"\x04race\x18\x01 \x01(\rR\x04race\x12\f\n" +
+	"\x01k\x18\x02 \x01(\rR\x01k\x12\x0e\n" +
+	"\x02ms\x18\x03 \x01(\rR\x02ms\x12\x0e\n" +
+	"\x02dv\x18\x04 \x01(\rR\x02dv\x12\x0e\n" +
+	"\x02by\x18\x05 \x01(\rR\x02by\"\xe6\x01\n" +
+	"\bRaceOpen\x12\x12\n" +
+	"\x04race\x18\x01 \x01(\rR\x04race\x12\x14\n" +
+	"\x05track\x18\x02 \x01(\rR\x05track\x12\x19\n" +
+	"\bstart_ms\x18\x03 \x01(\x04R\astartMs\x12\x12\n" +
+	"\x04from\x18\x04 \x01(\rR\x04from\x12\x12\n" +
+	"\x04laps\x18\x05 \x01(\rR\x04laps\x12\x1e\n" +
+	"\n" +
+	"collisions\x18\x06 \x01(\bR\n" +
+	"collisions\x12\x0e\n" +
+	"\x02fp\x18\a \x01(\rR\x02fp\x12%\n" +
+	"\x05phase\x18\b \x01(\x0e2\x0f.coop.RacePhaseR\x05phase\x12\x16\n" +
+	"\x06people\x18\t \x01(\rR\x06people\"P\n" +
+	"\n" +
+	"RaceRefuse\x12\x12\n" +
+	"\x04race\x18\x01 \x01(\rR\x04race\x12.\n" +
+	"\x06reason\x18\x02 \x01(\x0e2\x16.coop.RaceRefuseReasonR\x06reason\"w\n" +
+	"\tRaceRacer\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\fR\x02id\x12\x12\n" +
+	"\x04slot\x18\x02 \x01(\rR\x04slot\x12\x12\n" +
+	"\x04tier\x18\x03 \x01(\rR\x04tier\x12\x12\n" +
+	"\x04grid\x18\x04 \x01(\x11R\x04grid\x12\x1e\n" +
+	"\x04name\x18\x05 \x01(\v2\n" +
+	".coop.NameR\x04name\"\xb1\x01\n" +
+	"\tRaceField\x12\x12\n" +
+	"\x04race\x18\x01 \x01(\rR\x04race\x12'\n" +
+	"\x06racers\x18\x02 \x03(\v2\x0f.coop.RaceRacerR\x06racers\x12\x0e\n" +
+	"\x02ai\x18\x03 \x01(\rR\x02ai\x12\x14\n" +
+	"\x05level\x18\x04 \x01(\rR\x05level\x12\x12\n" +
+	"\x04seed\x18\x05 \x01(\rR\x04seed\x12\x19\n" +
+	"\bstart_ms\x18\x06 \x01(\x04R\astartMs\x12\x12\n" +
+	"\x04laps\x18\a \x01(\rR\x04laps\"\xb3\x01\n" +
+	"\aRaceRow\x12\f\n" +
+	"\x01i\x18\x01 \x01(\rR\x01i\x12\x10\n" +
+	"\x03lap\x18\x02 \x01(\rR\x03lap\x12\x0e\n" +
+	"\x02cp\x18\x03 \x01(\rR\x02cp\x12\x13\n" +
+	"\x05cp_ms\x18\x04 \x01(\rR\x04cpMs\x12\x0e\n" +
+	"\x02ms\x18\x05 \x01(\x11R\x02ms\x12\x12\n" +
+	"\x04best\x18\x06 \x01(\x11R\x04best\x12\x1f\n" +
+	"\x03out\x18\a \x01(\x0e2\r.coop.RaceOutR\x03out\x12\x0e\n" +
+	"\x02hp\x18\b \x01(\rR\x02hp\x12\x0e\n" +
+	"\x02td\x18\t \x01(\rR\x02td\"B\n" +
+	"\tRaceState\x12\x12\n" +
+	"\x04race\x18\x01 \x01(\rR\x04race\x12!\n" +
+	"\x04rows\x18\x02 \x03(\v2\r.coop.RaceRowR\x04rows\"a\n" +
+	"\bRaceBest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\fR\x02id\x12\x1e\n" +
+	"\x04name\x18\x02 \x01(\v2\n" +
+	".coop.NameR\x04name\x12\x0e\n" +
+	"\x02ms\x18\x03 \x01(\rR\x02ms\x12\x15\n" +
+	"\x06lap_ms\x18\x04 \x01(\rR\x05lapMs\"f\n" +
+	"\n" +
+	"RaceRecord\x12\x14\n" +
+	"\x05track\x18\x01 \x01(\rR\x05track\x12 \n" +
+	"\x03day\x18\x02 \x01(\v2\x0e.coop.RaceBestR\x03day\x12 \n" +
+	"\x03all\x18\x03 \x01(\v2\x0e.coop.RaceBestR\x03all\"t\n" +
+	"\aRaceEnd\x12\x12\n" +
+	"\x04race\x18\x01 \x01(\rR\x04race\x12\x14\n" +
+	"\x05order\x18\x02 \x03(\rR\x05order\x12(\n" +
+	"\x06record\x18\x03 \x01(\v2\x10.coop.RaceRecordR\x06record\x12\x15\n" +
+	"\x06end_ms\x18\x04 \x01(\x04R\x05endMs*q\n" +
 	"\bPoseFlag\x12\x12\n" +
 	"\x0ePOSE_FLAG_NONE\x10\x00\x12\x12\n" +
 	"\x0ePOSE_FLAG_JUMP\x10\x01\x12\x12\n" +
@@ -5974,7 +7609,26 @@ const file_coop_proto_rawDesc = "" +
 	"\fEND_MISMATCH\x10\x04\x12\x0f\n" +
 	"\vEND_TIMEOUT\x10\x05\x12\x0f\n" +
 	"\vEND_FORFEIT\x10\x06\x12\x10\n" +
-	"\fEND_REPLACED\x10\aB\x12Z\x10coop/internal/pbb\x06proto3"
+	"\fEND_REPLACED\x10\a*h\n" +
+	"\tRacePhase\x12\r\n" +
+	"\tRACE_NONE\x10\x00\x12\r\n" +
+	"\tRACE_OPEN\x10\x01\x12\x0f\n" +
+	"\vRACE_GATHER\x10\x02\x12\x0f\n" +
+	"\vRACE_LIGHTS\x10\x03\x12\f\n" +
+	"\bRACE_RUN\x10\x04\x12\r\n" +
+	"\tRACE_DONE\x10\x05*\x82\x01\n" +
+	"\x10RaceRefuseReason\x12\x14\n" +
+	"\x10RACE_REFUSE_NONE\x10\x00\x12\x14\n" +
+	"\x10RACE_REFUSE_BUSY\x10\x01\x12\x14\n" +
+	"\x10RACE_REFUSE_FULL\x10\x02\x12\x14\n" +
+	"\x10RACE_REFUSE_PACK\x10\x03\x12\x16\n" +
+	"\x12RACE_REFUSE_CLOSED\x10\x04*l\n" +
+	"\aRaceOut\x12\x11\n" +
+	"\rRACE_OUT_NONE\x10\x00\x12\x13\n" +
+	"\x0fRACE_OUT_GAVEUP\x10\x01\x12\x11\n" +
+	"\rRACE_OUT_AWAY\x10\x02\x12\x10\n" +
+	"\fRACE_OUT_DNF\x10\x03\x12\x14\n" +
+	"\x10RACE_OUT_WRECKED\x10\x04B\x12Z\x10coop/internal/pbb\x06proto3"
 
 var (
 	file_coop_proto_rawDescOnce sync.Once
@@ -5988,8 +7642,8 @@ func file_coop_proto_rawDescGZIP() []byte {
 	return file_coop_proto_rawDescData
 }
 
-var file_coop_proto_enumTypes = make([]protoimpl.EnumInfo, 9)
-var file_coop_proto_msgTypes = make([]protoimpl.MessageInfo, 67)
+var file_coop_proto_enumTypes = make([]protoimpl.EnumInfo, 12)
+var file_coop_proto_msgTypes = make([]protoimpl.MessageInfo, 83)
 var file_coop_proto_goTypes = []any{
 	(PoseFlag)(0),         // 0: coop.PoseFlag
 	(Status)(0),           // 1: coop.Status
@@ -6000,177 +7654,220 @@ var file_coop_proto_goTypes = []any{
 	(RefuseReason)(0),     // 6: coop.RefuseReason
 	(PeerState)(0),        // 7: coop.PeerState
 	(EndReason)(0),        // 8: coop.EndReason
-	(*ClientMsg)(nil),     // 9: coop.ClientMsg
-	(*Hello)(nil),         // 10: coop.Hello
-	(*Join)(nil),          // 11: coop.Join
-	(*Pose)(nil),          // 12: coop.Pose
-	(*Look)(nil),          // 13: coop.Look
-	(*Signal)(nil),        // 14: coop.Signal
-	(*Thing)(nil),         // 15: coop.Thing
-	(*Ping)(nil),          // 16: coop.Ping
-	(*Block)(nil),         // 17: coop.Block
-	(*PartyNew)(nil),      // 18: coop.PartyNew
-	(*Rename)(nil),        // 19: coop.Rename
-	(*Name)(nil),          // 20: coop.Name
-	(*Contact)(nil),       // 21: coop.Contact
-	(*ContactsGet)(nil),   // 22: coop.ContactsGet
-	(*PartyLeave)(nil),    // 23: coop.PartyLeave
-	(*Where)(nil),         // 24: coop.Where
-	(*Result)(nil),        // 25: coop.Result
-	(*BoardGet)(nil),      // 26: coop.BoardGet
-	(*NotePut)(nil),       // 27: coop.NotePut
-	(*NotesGet)(nil),      // 28: coop.NotesGet
-	(*NoteThank)(nil),     // 29: coop.NoteThank
-	(*NoteDel)(nil),       // 30: coop.NoteDel
-	(*TracePart)(nil),     // 31: coop.TracePart
-	(*TracesGet)(nil),     // 32: coop.TracesGet
-	(*TraceClear)(nil),    // 33: coop.TraceClear
-	(*MatchNew)(nil),      // 34: coop.MatchNew
-	(*MatchReady)(nil),    // 35: coop.MatchReady
-	(*MatchProgress)(nil), // 36: coop.MatchProgress
-	(*MatchDone)(nil),     // 37: coop.MatchDone
-	(*MatchLeave)(nil),    // 38: coop.MatchLeave
-	(*Move)(nil),          // 39: coop.Move
-	(*MoveAck)(nil),       // 40: coop.MoveAck
-	(*ServerMsg)(nil),     // 41: coop.ServerMsg
-	(*Welcome)(nil),       // 42: coop.Welcome
-	(*Room)(nil),          // 43: coop.Room
-	(*PeerJoin)(nil),      // 44: coop.PeerJoin
-	(*PeerLeave)(nil),     // 45: coop.PeerLeave
-	(*Poses)(nil),         // 46: coop.Poses
-	(*PeerPose)(nil),      // 47: coop.PeerPose
-	(*Dots)(nil),          // 48: coop.Dots
-	(*Dot)(nil),           // 49: coop.Dot
-	(*SignalIn)(nil),      // 50: coop.SignalIn
-	(*Pong)(nil),          // 51: coop.Pong
-	(*Refused)(nil),       // 52: coop.Refused
-	(*PartyCode)(nil),     // 53: coop.PartyCode
-	(*NameSet)(nil),       // 54: coop.NameSet
-	(*ContactOffer)(nil),  // 55: coop.ContactOffer
-	(*Contacts)(nil),      // 56: coop.Contacts
-	(*ContactInfo)(nil),   // 57: coop.ContactInfo
-	(*Best)(nil),          // 58: coop.Best
-	(*SpotRecord)(nil),    // 59: coop.SpotRecord
-	(*Challenge)(nil),     // 60: coop.Challenge
-	(*Board)(nil),         // 61: coop.Board
-	(*Note)(nil),          // 62: coop.Note
-	(*Notes)(nil),         // 63: coop.Notes
-	(*Thank)(nil),         // 64: coop.Thank
-	(*Thanks)(nil),        // 65: coop.Thanks
-	(*Trace)(nil),         // 66: coop.Trace
-	(*Traces)(nil),        // 67: coop.Traces
-	(*Match)(nil),         // 68: coop.Match
-	(*MatchPeer)(nil),     // 69: coop.MatchPeer
-	(*MatchGo)(nil),       // 70: coop.MatchGo
-	(*MoveIn)(nil),        // 71: coop.MoveIn
-	(*MatchEnd)(nil),      // 72: coop.MatchEnd
-	(*MeetShot)(nil),      // 73: coop.MeetShot
-	(*MeetShotGo)(nil),    // 74: coop.MeetShotGo
-	(*PartyWeek)(nil),     // 75: coop.PartyWeek
+	(RacePhase)(0),        // 9: coop.RacePhase
+	(RaceRefuseReason)(0), // 10: coop.RaceRefuseReason
+	(RaceOut)(0),          // 11: coop.RaceOut
+	(*ClientMsg)(nil),     // 12: coop.ClientMsg
+	(*Hello)(nil),         // 13: coop.Hello
+	(*Join)(nil),          // 14: coop.Join
+	(*Pose)(nil),          // 15: coop.Pose
+	(*Look)(nil),          // 16: coop.Look
+	(*Signal)(nil),        // 17: coop.Signal
+	(*Thing)(nil),         // 18: coop.Thing
+	(*Ping)(nil),          // 19: coop.Ping
+	(*Block)(nil),         // 20: coop.Block
+	(*PartyNew)(nil),      // 21: coop.PartyNew
+	(*Rename)(nil),        // 22: coop.Rename
+	(*Name)(nil),          // 23: coop.Name
+	(*Contact)(nil),       // 24: coop.Contact
+	(*ContactsGet)(nil),   // 25: coop.ContactsGet
+	(*PartyLeave)(nil),    // 26: coop.PartyLeave
+	(*Where)(nil),         // 27: coop.Where
+	(*Result)(nil),        // 28: coop.Result
+	(*BoardGet)(nil),      // 29: coop.BoardGet
+	(*NotePut)(nil),       // 30: coop.NotePut
+	(*NotesGet)(nil),      // 31: coop.NotesGet
+	(*NoteThank)(nil),     // 32: coop.NoteThank
+	(*NoteDel)(nil),       // 33: coop.NoteDel
+	(*TracePart)(nil),     // 34: coop.TracePart
+	(*TracesGet)(nil),     // 35: coop.TracesGet
+	(*TraceClear)(nil),    // 36: coop.TraceClear
+	(*MatchNew)(nil),      // 37: coop.MatchNew
+	(*MatchReady)(nil),    // 38: coop.MatchReady
+	(*MatchProgress)(nil), // 39: coop.MatchProgress
+	(*MatchDone)(nil),     // 40: coop.MatchDone
+	(*MatchLeave)(nil),    // 41: coop.MatchLeave
+	(*Move)(nil),          // 42: coop.Move
+	(*MoveAck)(nil),       // 43: coop.MoveAck
+	(*ServerMsg)(nil),     // 44: coop.ServerMsg
+	(*Welcome)(nil),       // 45: coop.Welcome
+	(*Room)(nil),          // 46: coop.Room
+	(*PeerJoin)(nil),      // 47: coop.PeerJoin
+	(*PeerLeave)(nil),     // 48: coop.PeerLeave
+	(*Poses)(nil),         // 49: coop.Poses
+	(*PeerPose)(nil),      // 50: coop.PeerPose
+	(*Dots)(nil),          // 51: coop.Dots
+	(*Dot)(nil),           // 52: coop.Dot
+	(*SignalIn)(nil),      // 53: coop.SignalIn
+	(*Pong)(nil),          // 54: coop.Pong
+	(*Refused)(nil),       // 55: coop.Refused
+	(*PartyCode)(nil),     // 56: coop.PartyCode
+	(*NameSet)(nil),       // 57: coop.NameSet
+	(*ContactOffer)(nil),  // 58: coop.ContactOffer
+	(*Contacts)(nil),      // 59: coop.Contacts
+	(*ContactInfo)(nil),   // 60: coop.ContactInfo
+	(*Best)(nil),          // 61: coop.Best
+	(*SpotRecord)(nil),    // 62: coop.SpotRecord
+	(*Challenge)(nil),     // 63: coop.Challenge
+	(*Board)(nil),         // 64: coop.Board
+	(*Note)(nil),          // 65: coop.Note
+	(*Notes)(nil),         // 66: coop.Notes
+	(*Thank)(nil),         // 67: coop.Thank
+	(*Thanks)(nil),        // 68: coop.Thanks
+	(*Trace)(nil),         // 69: coop.Trace
+	(*Traces)(nil),        // 70: coop.Traces
+	(*Match)(nil),         // 71: coop.Match
+	(*MatchPeer)(nil),     // 72: coop.MatchPeer
+	(*MatchGo)(nil),       // 73: coop.MatchGo
+	(*MoveIn)(nil),        // 74: coop.MoveIn
+	(*MatchEnd)(nil),      // 75: coop.MatchEnd
+	(*MeetShot)(nil),      // 76: coop.MeetShot
+	(*MeetShotGo)(nil),    // 77: coop.MeetShotGo
+	(*PartyWeek)(nil),     // 78: coop.PartyWeek
+	(*RaceNew)(nil),       // 79: coop.RaceNew
+	(*RaceJoin)(nil),      // 80: coop.RaceJoin
+	(*RaceReady)(nil),     // 81: coop.RaceReady
+	(*RaceCp)(nil),        // 82: coop.RaceCp
+	(*RaceLeave)(nil),     // 83: coop.RaceLeave
+	(*RaceDmg)(nil),       // 84: coop.RaceDmg
+	(*RaceHit)(nil),       // 85: coop.RaceHit
+	(*RaceOpen)(nil),      // 86: coop.RaceOpen
+	(*RaceRefuse)(nil),    // 87: coop.RaceRefuse
+	(*RaceRacer)(nil),     // 88: coop.RaceRacer
+	(*RaceField)(nil),     // 89: coop.RaceField
+	(*RaceRow)(nil),       // 90: coop.RaceRow
+	(*RaceState)(nil),     // 91: coop.RaceState
+	(*RaceBest)(nil),      // 92: coop.RaceBest
+	(*RaceRecord)(nil),    // 93: coop.RaceRecord
+	(*RaceEnd)(nil),       // 94: coop.RaceEnd
 }
 var file_coop_proto_depIdxs = []int32{
-	10, // 0: coop.ClientMsg.hello:type_name -> coop.Hello
-	11, // 1: coop.ClientMsg.join:type_name -> coop.Join
-	12, // 2: coop.ClientMsg.pose:type_name -> coop.Pose
-	13, // 3: coop.ClientMsg.look:type_name -> coop.Look
-	14, // 4: coop.ClientMsg.signal:type_name -> coop.Signal
-	16, // 5: coop.ClientMsg.ping:type_name -> coop.Ping
-	17, // 6: coop.ClientMsg.block:type_name -> coop.Block
-	18, // 7: coop.ClientMsg.party_new:type_name -> coop.PartyNew
-	19, // 8: coop.ClientMsg.rename:type_name -> coop.Rename
-	21, // 9: coop.ClientMsg.contact:type_name -> coop.Contact
-	22, // 10: coop.ClientMsg.contacts_get:type_name -> coop.ContactsGet
-	23, // 11: coop.ClientMsg.party_leave:type_name -> coop.PartyLeave
-	24, // 12: coop.ClientMsg.where:type_name -> coop.Where
-	25, // 13: coop.ClientMsg.result:type_name -> coop.Result
-	26, // 14: coop.ClientMsg.board_get:type_name -> coop.BoardGet
-	27, // 15: coop.ClientMsg.note_put:type_name -> coop.NotePut
-	28, // 16: coop.ClientMsg.notes_get:type_name -> coop.NotesGet
-	29, // 17: coop.ClientMsg.note_thank:type_name -> coop.NoteThank
-	30, // 18: coop.ClientMsg.note_del:type_name -> coop.NoteDel
-	31, // 19: coop.ClientMsg.trace_part:type_name -> coop.TracePart
-	32, // 20: coop.ClientMsg.traces_get:type_name -> coop.TracesGet
-	33, // 21: coop.ClientMsg.trace_clear:type_name -> coop.TraceClear
-	34, // 22: coop.ClientMsg.match_new:type_name -> coop.MatchNew
-	35, // 23: coop.ClientMsg.match_ready:type_name -> coop.MatchReady
-	36, // 24: coop.ClientMsg.match_progress:type_name -> coop.MatchProgress
-	37, // 25: coop.ClientMsg.match_done:type_name -> coop.MatchDone
-	38, // 26: coop.ClientMsg.match_leave:type_name -> coop.MatchLeave
-	39, // 27: coop.ClientMsg.move:type_name -> coop.Move
-	40, // 28: coop.ClientMsg.move_ack:type_name -> coop.MoveAck
-	73, // 29: coop.ClientMsg.meet_shot:type_name -> coop.MeetShot
-	20, // 30: coop.Hello.name:type_name -> coop.Name
-	13, // 31: coop.Hello.look:type_name -> coop.Look
-	1,  // 32: coop.Pose.status:type_name -> coop.Status
-	3,  // 33: coop.Signal.kind:type_name -> coop.SignalKind
-	15, // 34: coop.Signal.thing:type_name -> coop.Thing
-	5,  // 35: coop.Signal.mode:type_name -> coop.MatchMode
-	2,  // 36: coop.Thing.kind:type_name -> coop.ThingKind
-	20, // 37: coop.Rename.name:type_name -> coop.Name
-	4,  // 38: coop.NotePut.kind:type_name -> coop.NoteKind
-	15, // 39: coop.NotePut.thing:type_name -> coop.Thing
-	5,  // 40: coop.MatchNew.mode:type_name -> coop.MatchMode
-	42, // 41: coop.ServerMsg.welcome:type_name -> coop.Welcome
-	43, // 42: coop.ServerMsg.room:type_name -> coop.Room
-	44, // 43: coop.ServerMsg.peer_join:type_name -> coop.PeerJoin
-	45, // 44: coop.ServerMsg.peer_leave:type_name -> coop.PeerLeave
-	46, // 45: coop.ServerMsg.poses:type_name -> coop.Poses
-	48, // 46: coop.ServerMsg.dots:type_name -> coop.Dots
-	50, // 47: coop.ServerMsg.signal:type_name -> coop.SignalIn
-	51, // 48: coop.ServerMsg.pong:type_name -> coop.Pong
-	52, // 49: coop.ServerMsg.refused:type_name -> coop.Refused
-	53, // 50: coop.ServerMsg.party_code:type_name -> coop.PartyCode
-	54, // 51: coop.ServerMsg.name_set:type_name -> coop.NameSet
-	55, // 52: coop.ServerMsg.contact_offer:type_name -> coop.ContactOffer
-	56, // 53: coop.ServerMsg.contacts:type_name -> coop.Contacts
-	61, // 54: coop.ServerMsg.board:type_name -> coop.Board
-	63, // 55: coop.ServerMsg.notes:type_name -> coop.Notes
-	65, // 56: coop.ServerMsg.thanks:type_name -> coop.Thanks
-	67, // 57: coop.ServerMsg.traces:type_name -> coop.Traces
-	68, // 58: coop.ServerMsg.match:type_name -> coop.Match
-	69, // 59: coop.ServerMsg.match_peer:type_name -> coop.MatchPeer
-	70, // 60: coop.ServerMsg.match_go:type_name -> coop.MatchGo
-	71, // 61: coop.ServerMsg.move_in:type_name -> coop.MoveIn
-	72, // 62: coop.ServerMsg.match_end:type_name -> coop.MatchEnd
-	74, // 63: coop.ServerMsg.meet_shot_go:type_name -> coop.MeetShotGo
-	75, // 64: coop.ServerMsg.party_week:type_name -> coop.PartyWeek
-	20, // 65: coop.Welcome.name:type_name -> coop.Name
-	44, // 66: coop.Room.peers:type_name -> coop.PeerJoin
-	20, // 67: coop.PeerJoin.name:type_name -> coop.Name
-	13, // 68: coop.PeerJoin.look:type_name -> coop.Look
-	47, // 69: coop.Poses.poses:type_name -> coop.PeerPose
-	12, // 70: coop.PeerPose.pose:type_name -> coop.Pose
-	49, // 71: coop.Dots.dots:type_name -> coop.Dot
-	14, // 72: coop.SignalIn.signal:type_name -> coop.Signal
-	6,  // 73: coop.Refused.reason:type_name -> coop.RefuseReason
-	20, // 74: coop.NameSet.name:type_name -> coop.Name
-	57, // 75: coop.Contacts.list:type_name -> coop.ContactInfo
-	20, // 76: coop.ContactInfo.name:type_name -> coop.Name
-	20, // 77: coop.Best.name:type_name -> coop.Name
-	58, // 78: coop.SpotRecord.day:type_name -> coop.Best
-	58, // 79: coop.SpotRecord.all:type_name -> coop.Best
-	58, // 80: coop.Challenge.best:type_name -> coop.Best
-	59, // 81: coop.Board.records:type_name -> coop.SpotRecord
-	60, // 82: coop.Board.challenges:type_name -> coop.Challenge
-	20, // 83: coop.Note.name:type_name -> coop.Name
-	4,  // 84: coop.Note.kind:type_name -> coop.NoteKind
-	15, // 85: coop.Note.thing:type_name -> coop.Thing
-	62, // 86: coop.Notes.list:type_name -> coop.Note
-	20, // 87: coop.Thank.name:type_name -> coop.Name
-	4,  // 88: coop.Thank.kind:type_name -> coop.NoteKind
-	64, // 89: coop.Thanks.list:type_name -> coop.Thank
-	20, // 90: coop.Trace.name:type_name -> coop.Name
-	13, // 91: coop.Trace.look:type_name -> coop.Look
-	66, // 92: coop.Traces.list:type_name -> coop.Trace
-	5,  // 93: coop.Match.mode:type_name -> coop.MatchMode
-	20, // 94: coop.Match.peer_name:type_name -> coop.Name
-	7,  // 95: coop.MatchPeer.state:type_name -> coop.PeerState
-	8,  // 96: coop.MatchEnd.reason:type_name -> coop.EndReason
-	97, // [97:97] is the sub-list for method output_type
-	97, // [97:97] is the sub-list for method input_type
-	97, // [97:97] is the sub-list for extension type_name
-	97, // [97:97] is the sub-list for extension extendee
-	0,  // [0:97] is the sub-list for field type_name
+	13,  // 0: coop.ClientMsg.hello:type_name -> coop.Hello
+	14,  // 1: coop.ClientMsg.join:type_name -> coop.Join
+	15,  // 2: coop.ClientMsg.pose:type_name -> coop.Pose
+	16,  // 3: coop.ClientMsg.look:type_name -> coop.Look
+	17,  // 4: coop.ClientMsg.signal:type_name -> coop.Signal
+	19,  // 5: coop.ClientMsg.ping:type_name -> coop.Ping
+	20,  // 6: coop.ClientMsg.block:type_name -> coop.Block
+	21,  // 7: coop.ClientMsg.party_new:type_name -> coop.PartyNew
+	22,  // 8: coop.ClientMsg.rename:type_name -> coop.Rename
+	24,  // 9: coop.ClientMsg.contact:type_name -> coop.Contact
+	25,  // 10: coop.ClientMsg.contacts_get:type_name -> coop.ContactsGet
+	26,  // 11: coop.ClientMsg.party_leave:type_name -> coop.PartyLeave
+	27,  // 12: coop.ClientMsg.where:type_name -> coop.Where
+	28,  // 13: coop.ClientMsg.result:type_name -> coop.Result
+	29,  // 14: coop.ClientMsg.board_get:type_name -> coop.BoardGet
+	30,  // 15: coop.ClientMsg.note_put:type_name -> coop.NotePut
+	31,  // 16: coop.ClientMsg.notes_get:type_name -> coop.NotesGet
+	32,  // 17: coop.ClientMsg.note_thank:type_name -> coop.NoteThank
+	33,  // 18: coop.ClientMsg.note_del:type_name -> coop.NoteDel
+	34,  // 19: coop.ClientMsg.trace_part:type_name -> coop.TracePart
+	35,  // 20: coop.ClientMsg.traces_get:type_name -> coop.TracesGet
+	36,  // 21: coop.ClientMsg.trace_clear:type_name -> coop.TraceClear
+	37,  // 22: coop.ClientMsg.match_new:type_name -> coop.MatchNew
+	38,  // 23: coop.ClientMsg.match_ready:type_name -> coop.MatchReady
+	39,  // 24: coop.ClientMsg.match_progress:type_name -> coop.MatchProgress
+	40,  // 25: coop.ClientMsg.match_done:type_name -> coop.MatchDone
+	41,  // 26: coop.ClientMsg.match_leave:type_name -> coop.MatchLeave
+	42,  // 27: coop.ClientMsg.move:type_name -> coop.Move
+	43,  // 28: coop.ClientMsg.move_ack:type_name -> coop.MoveAck
+	76,  // 29: coop.ClientMsg.meet_shot:type_name -> coop.MeetShot
+	79,  // 30: coop.ClientMsg.race_new:type_name -> coop.RaceNew
+	80,  // 31: coop.ClientMsg.race_join:type_name -> coop.RaceJoin
+	81,  // 32: coop.ClientMsg.race_ready:type_name -> coop.RaceReady
+	82,  // 33: coop.ClientMsg.race_cp:type_name -> coop.RaceCp
+	83,  // 34: coop.ClientMsg.race_leave:type_name -> coop.RaceLeave
+	84,  // 35: coop.ClientMsg.race_dmg:type_name -> coop.RaceDmg
+	85,  // 36: coop.ClientMsg.race_hit:type_name -> coop.RaceHit
+	23,  // 37: coop.Hello.name:type_name -> coop.Name
+	16,  // 38: coop.Hello.look:type_name -> coop.Look
+	1,   // 39: coop.Pose.status:type_name -> coop.Status
+	3,   // 40: coop.Signal.kind:type_name -> coop.SignalKind
+	18,  // 41: coop.Signal.thing:type_name -> coop.Thing
+	5,   // 42: coop.Signal.mode:type_name -> coop.MatchMode
+	2,   // 43: coop.Thing.kind:type_name -> coop.ThingKind
+	23,  // 44: coop.Rename.name:type_name -> coop.Name
+	4,   // 45: coop.NotePut.kind:type_name -> coop.NoteKind
+	18,  // 46: coop.NotePut.thing:type_name -> coop.Thing
+	5,   // 47: coop.MatchNew.mode:type_name -> coop.MatchMode
+	45,  // 48: coop.ServerMsg.welcome:type_name -> coop.Welcome
+	46,  // 49: coop.ServerMsg.room:type_name -> coop.Room
+	47,  // 50: coop.ServerMsg.peer_join:type_name -> coop.PeerJoin
+	48,  // 51: coop.ServerMsg.peer_leave:type_name -> coop.PeerLeave
+	49,  // 52: coop.ServerMsg.poses:type_name -> coop.Poses
+	51,  // 53: coop.ServerMsg.dots:type_name -> coop.Dots
+	53,  // 54: coop.ServerMsg.signal:type_name -> coop.SignalIn
+	54,  // 55: coop.ServerMsg.pong:type_name -> coop.Pong
+	55,  // 56: coop.ServerMsg.refused:type_name -> coop.Refused
+	56,  // 57: coop.ServerMsg.party_code:type_name -> coop.PartyCode
+	57,  // 58: coop.ServerMsg.name_set:type_name -> coop.NameSet
+	58,  // 59: coop.ServerMsg.contact_offer:type_name -> coop.ContactOffer
+	59,  // 60: coop.ServerMsg.contacts:type_name -> coop.Contacts
+	64,  // 61: coop.ServerMsg.board:type_name -> coop.Board
+	66,  // 62: coop.ServerMsg.notes:type_name -> coop.Notes
+	68,  // 63: coop.ServerMsg.thanks:type_name -> coop.Thanks
+	70,  // 64: coop.ServerMsg.traces:type_name -> coop.Traces
+	71,  // 65: coop.ServerMsg.match:type_name -> coop.Match
+	72,  // 66: coop.ServerMsg.match_peer:type_name -> coop.MatchPeer
+	73,  // 67: coop.ServerMsg.match_go:type_name -> coop.MatchGo
+	74,  // 68: coop.ServerMsg.move_in:type_name -> coop.MoveIn
+	75,  // 69: coop.ServerMsg.match_end:type_name -> coop.MatchEnd
+	77,  // 70: coop.ServerMsg.meet_shot_go:type_name -> coop.MeetShotGo
+	78,  // 71: coop.ServerMsg.party_week:type_name -> coop.PartyWeek
+	86,  // 72: coop.ServerMsg.race_open:type_name -> coop.RaceOpen
+	87,  // 73: coop.ServerMsg.race_refuse:type_name -> coop.RaceRefuse
+	89,  // 74: coop.ServerMsg.race_field:type_name -> coop.RaceField
+	91,  // 75: coop.ServerMsg.race_state:type_name -> coop.RaceState
+	85,  // 76: coop.ServerMsg.race_hit:type_name -> coop.RaceHit
+	94,  // 77: coop.ServerMsg.race_end:type_name -> coop.RaceEnd
+	23,  // 78: coop.Welcome.name:type_name -> coop.Name
+	47,  // 79: coop.Room.peers:type_name -> coop.PeerJoin
+	23,  // 80: coop.PeerJoin.name:type_name -> coop.Name
+	16,  // 81: coop.PeerJoin.look:type_name -> coop.Look
+	50,  // 82: coop.Poses.poses:type_name -> coop.PeerPose
+	15,  // 83: coop.PeerPose.pose:type_name -> coop.Pose
+	52,  // 84: coop.Dots.dots:type_name -> coop.Dot
+	17,  // 85: coop.SignalIn.signal:type_name -> coop.Signal
+	6,   // 86: coop.Refused.reason:type_name -> coop.RefuseReason
+	23,  // 87: coop.NameSet.name:type_name -> coop.Name
+	60,  // 88: coop.Contacts.list:type_name -> coop.ContactInfo
+	23,  // 89: coop.ContactInfo.name:type_name -> coop.Name
+	23,  // 90: coop.Best.name:type_name -> coop.Name
+	61,  // 91: coop.SpotRecord.day:type_name -> coop.Best
+	61,  // 92: coop.SpotRecord.all:type_name -> coop.Best
+	61,  // 93: coop.Challenge.best:type_name -> coop.Best
+	62,  // 94: coop.Board.records:type_name -> coop.SpotRecord
+	63,  // 95: coop.Board.challenges:type_name -> coop.Challenge
+	93,  // 96: coop.Board.races:type_name -> coop.RaceRecord
+	23,  // 97: coop.Note.name:type_name -> coop.Name
+	4,   // 98: coop.Note.kind:type_name -> coop.NoteKind
+	18,  // 99: coop.Note.thing:type_name -> coop.Thing
+	65,  // 100: coop.Notes.list:type_name -> coop.Note
+	23,  // 101: coop.Thank.name:type_name -> coop.Name
+	4,   // 102: coop.Thank.kind:type_name -> coop.NoteKind
+	67,  // 103: coop.Thanks.list:type_name -> coop.Thank
+	23,  // 104: coop.Trace.name:type_name -> coop.Name
+	16,  // 105: coop.Trace.look:type_name -> coop.Look
+	69,  // 106: coop.Traces.list:type_name -> coop.Trace
+	5,   // 107: coop.Match.mode:type_name -> coop.MatchMode
+	23,  // 108: coop.Match.peer_name:type_name -> coop.Name
+	7,   // 109: coop.MatchPeer.state:type_name -> coop.PeerState
+	8,   // 110: coop.MatchEnd.reason:type_name -> coop.EndReason
+	9,   // 111: coop.RaceOpen.phase:type_name -> coop.RacePhase
+	10,  // 112: coop.RaceRefuse.reason:type_name -> coop.RaceRefuseReason
+	23,  // 113: coop.RaceRacer.name:type_name -> coop.Name
+	88,  // 114: coop.RaceField.racers:type_name -> coop.RaceRacer
+	11,  // 115: coop.RaceRow.out:type_name -> coop.RaceOut
+	90,  // 116: coop.RaceState.rows:type_name -> coop.RaceRow
+	23,  // 117: coop.RaceBest.name:type_name -> coop.Name
+	92,  // 118: coop.RaceRecord.day:type_name -> coop.RaceBest
+	92,  // 119: coop.RaceRecord.all:type_name -> coop.RaceBest
+	93,  // 120: coop.RaceEnd.record:type_name -> coop.RaceRecord
+	121, // [121:121] is the sub-list for method output_type
+	121, // [121:121] is the sub-list for method input_type
+	121, // [121:121] is the sub-list for extension type_name
+	121, // [121:121] is the sub-list for extension extendee
+	0,   // [0:121] is the sub-list for field type_name
 }
 
 func init() { file_coop_proto_init() }
@@ -6209,6 +7906,13 @@ func file_coop_proto_init() {
 		(*ClientMsg_Move)(nil),
 		(*ClientMsg_MoveAck)(nil),
 		(*ClientMsg_MeetShot)(nil),
+		(*ClientMsg_RaceNew)(nil),
+		(*ClientMsg_RaceJoin)(nil),
+		(*ClientMsg_RaceReady)(nil),
+		(*ClientMsg_RaceCp)(nil),
+		(*ClientMsg_RaceLeave)(nil),
+		(*ClientMsg_RaceDmg)(nil),
+		(*ClientMsg_RaceHit)(nil),
 	}
 	file_coop_proto_msgTypes[32].OneofWrappers = []any{
 		(*ServerMsg_Welcome)(nil),
@@ -6235,14 +7939,20 @@ func file_coop_proto_init() {
 		(*ServerMsg_MatchEnd)(nil),
 		(*ServerMsg_MeetShotGo)(nil),
 		(*ServerMsg_PartyWeek)(nil),
+		(*ServerMsg_RaceOpen)(nil),
+		(*ServerMsg_RaceRefuse)(nil),
+		(*ServerMsg_RaceField)(nil),
+		(*ServerMsg_RaceState)(nil),
+		(*ServerMsg_RaceHit)(nil),
+		(*ServerMsg_RaceEnd)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_coop_proto_rawDesc), len(file_coop_proto_rawDesc)),
-			NumEnums:      9,
-			NumMessages:   67,
+			NumEnums:      12,
+			NumMessages:   83,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

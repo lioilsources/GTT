@@ -58,7 +58,7 @@ func Cases() *File {
 	f := &File{
 		Module:      "coop",
 		SpecVersion: SpecVersion,
-		Comment:     "specs/coop.md v7. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
+		Comment:     "specs/coop.md v8. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
 		Cases: []Case{
 			{Name: "encode client hello, join, look", Config: obj{}, Steps: steps(
 				client(obj{"hello": obj{"protocol": 1, "id": b64(16, 1), "key": b64(32, 3), "name": obj{"adj": 3, "noun": 7, "num": 42}, "look": obj{"car": 2, "paint": 1, "wheels": 0, "decal": 5}}}),
@@ -186,6 +186,38 @@ func Cases() *File {
 				server(obj{"meetShotGo": obj{"from": 1, "atMs": "1"}}),
 				server(obj{"partyWeek": obj{"week": 2970, "dm": "123456", "goalDm": "300000"}}),
 				server(obj{"partyWeek": obj{"week": 2970, "goalDm": "300000"}}),
+			)},
+			{Name: "encode protocol 6: races", Config: obj{}, Steps: steps(
+				client(obj{"hello": obj{"protocol": 6, "id": b64(16, 1), "name": obj{"adj": 3, "noun": 7, "num": 42}}}),
+				client(obj{"raceNew": obj{"track": 2, "laps": 3, "collisions": true, "fp": 4000000000, "tier": 4, "ncp": 31, "lenDm": 84210}}),
+				client(obj{"raceNew": obj{"laps": 1, "fp": 1, "ncp": 1, "lenDm": 20000}}),
+				client(obj{"raceJoin": obj{"race": 9, "fp": 4000000000, "tier": 2}}),
+				client(obj{"raceReady": obj{"race": 9}}),
+				client(obj{"raceCp": obj{"race": 9, "lap": 1, "cp": 0, "ms": 61234}}),
+				client(obj{"raceCp": obj{"race": 9, "cp": 5, "ms": 9000}}),
+				client(obj{"raceLeave": obj{"race": 9}}),
+				client(obj{"raceDmg": obj{"race": 9, "hp": 1000}}),
+				client(obj{"raceHit": obj{"race": 9, "k": 3, "ms": 45000, "dv": 120}}),
+				server(obj{"raceOpen": obj{"race": 9, "track": 2, "startMs": "1795996803000", "from": 4, "laps": 3, "collisions": true,
+					"fp": 4000000000, "phase": "RACE_OPEN", "people": 1}}),
+				server(obj{"raceOpen": obj{"race": 1, "startMs": "1", "laps": 1, "phase": "RACE_DONE"}}),
+				server(obj{"raceRefuse": obj{"race": 9, "reason": "RACE_REFUSE_BUSY"}}),
+				server(obj{"raceRefuse": obj{"race": 9, "reason": "RACE_REFUSE_PACK"}}),
+				server(obj{"raceField": obj{"race": 9, "racers": arr{
+					obj{"id": b64(16, 5), "slot": 2, "tier": 1, "grid": 0, "name": obj{"adj": 4, "noun": 9, "num": 13}},
+					obj{"id": b64(16, 60), "tier": 3, "grid": -1, "name": obj{"num": 1}},
+				}, "ai": 6, "level": 2, "seed": 4000000000, "startMs": "1795996803000", "laps": 3}}),
+				server(obj{"raceState": obj{"race": 9, "rows": arr{
+					obj{"lap": 1, "cp": 4, "cpMs": 70100, "ms": -1, "best": 61234, "hp": 250, "td": 1},
+					obj{"i": 1, "lap": 3, "cpMs": 190000, "ms": 190000, "best": 60000},
+					obj{"i": 2, "ms": -1, "best": -1, "out": "RACE_OUT_WRECKED", "hp": 1000},
+				}}}),
+				server(obj{"raceHit": obj{"race": 9, "k": 3, "ms": 45000, "dv": 120, "by": 2}}),
+				server(obj{"raceEnd": obj{"race": 9, "order": arr{1, 0, 2}, "endMs": "1795997003000", "record": obj{"track": 2,
+					"day": obj{"id": b64(16, 60), "name": obj{"num": 1}, "ms": 190000, "lapMs": 60000},
+					"all": obj{"id": b64(16, 5), "name": obj{"adj": 4, "noun": 9, "num": 13}, "ms": 185000, "lapMs": 59000}}}}),
+				server(obj{"raceEnd": obj{"race": 9, "order": arr{0}}}),
+				server(obj{"board": obj{"city": 1, "races": arr{obj{"track": 0, "all": obj{"id": b64(16, 5), "name": obj{"num": 2}, "ms": 300000, "lapMs": 99000}}}}}),
 			)},
 			{Name: "table move as numbers", Config: obj{}, Steps: steps(
 				act("move", "game", "piskvorky", "action", obj{"by": "player", "cell": 112}),

@@ -5,12 +5,15 @@
 // (specs/coop.md v5); -at x,y makes them circle that point of the city (metres). S5 (v7): -park makes
 // them stand around the meetup landmark (or -at), -shot makes bot 0 take the group photo once parked,
 // -party <code> puts every bot in that crew and drives them in a line (a convoy for the crew week).
+// Races (v8): -race makes bot 0 announce a race on track 0 of -city, the others enter it, stand on
+// the grid and drive a circle as long as the lap, sending the checkpoints (8 people, 5 minutes).
 // Use it only against a server you run yourself.
 //
 //	coopbots -url ws://127.0.0.1:8080/v1/ws -n 200 -d 10m -cluster 0.5
 //	coopbots -url ws://127.0.0.1:8080/v1/ws -n 2 -d 50s -city 0 -s3 -at 120,-40
 //	coopbots -url ws://127.0.0.1:8080/v1/ws -n 3 -d 90s -city 1 -park -shot -at 120,-40
 //	coopbots -url ws://127.0.0.1:8080/v1/ws -n 2 -d 60s -city 1 -party ABCDEFGHIJ -at 120,-40
+//	coopbots -url ws://127.0.0.1:8080/v1/ws -n 8 -d 5m -ramp 2s -city 0 -race
 package main
 
 import (
@@ -46,27 +49,33 @@ func wsOverhead(n int, masked bool) int64 {
 }
 
 type result struct {
-	Bots          int     `json:"bots"`
-	Seconds       float64 `json:"seconds"`
-	Connected     int     `json:"connected"`
-	Refused       int     `json:"refused"`
-	Errors        int     `json:"errors"`
-	TxMsgs        int64   `json:"txMsgs"`
-	RxMsgs        int64   `json:"rxMsgs"`
-	TxBytes       int64   `json:"txBytes"`
-	RxBytes       int64   `json:"rxBytes"`
-	WireBytes     int64   `json:"wireBytes"`
-	MBPerHourAvg  float64 `json:"mbPerHourAvg"`
-	MBPerHourMax  float64 `json:"mbPerHourMax"`
-	MBPerHourClus float64 `json:"mbPerHourClustered"`
-	PeersSeenAvg  float64 `json:"peersSeenAvg"`
-	PosesInPerS   float64 `json:"posesInPerBotPerS"`
-	S3Results     int     `json:"s3Results,omitempty"`
-	S3Notes       int     `json:"s3Notes,omitempty"`
-	S3TraceParts  int     `json:"s3TraceParts,omitempty"`
-	S5Shots       int     `json:"s5ShotsSent,omitempty"`
-	S5ShotsIn     int     `json:"s5ShotsIn,omitempty"`
-	S5PartyWeekDm uint64  `json:"s5PartyWeekDm,omitempty"`
+	Bots          int      `json:"bots"`
+	Seconds       float64  `json:"seconds"`
+	Connected     int      `json:"connected"`
+	Refused       int      `json:"refused"`
+	Errors        int      `json:"errors"`
+	TxMsgs        int64    `json:"txMsgs"`
+	RxMsgs        int64    `json:"rxMsgs"`
+	TxBytes       int64    `json:"txBytes"`
+	RxBytes       int64    `json:"rxBytes"`
+	WireBytes     int64    `json:"wireBytes"`
+	MBPerHourAvg  float64  `json:"mbPerHourAvg"`
+	MBPerHourMax  float64  `json:"mbPerHourMax"`
+	MBPerHourClus float64  `json:"mbPerHourClustered"`
+	PeersSeenAvg  float64  `json:"peersSeenAvg"`
+	PosesInPerS   float64  `json:"posesInPerBotPerS"`
+	S3Results     int      `json:"s3Results,omitempty"`
+	S3Notes       int      `json:"s3Notes,omitempty"`
+	S3TraceParts  int      `json:"s3TraceParts,omitempty"`
+	S5Shots       int      `json:"s5ShotsSent,omitempty"`
+	S5ShotsIn     int      `json:"s5ShotsIn,omitempty"`
+	S5PartyWeekDm uint64   `json:"s5PartyWeekDm,omitempty"`
+	RaceField     int      `json:"raceField,omitempty"`
+	RaceEnds      int      `json:"raceEnds,omitempty"`
+	RaceFinished  int      `json:"raceFinished,omitempty"`
+	RaceRefusals  int      `json:"raceRefusals,omitempty"`
+	RaceSameOrder bool     `json:"raceSameOrder,omitempty"`
+	RaceOrder     []uint32 `json:"raceOrder,omitempty"`
 }
 
 func main() {
@@ -84,6 +93,8 @@ func main() {
 	shot := flag.Bool("shot", false, "S5: with -park, bot 0 takes the group photo (MeetShot) once parked")
 	party := flag.String("party", "", "S5: crew code (base32 from the invite link): every bot joins it and drives in a line")
 	speed := flag.Float64("speed", 12, "S5: with -party, the common speed of the crew bots (m/s, below coop.max_speed_mps)")
+	raceMode := flag.Bool("race", false, "v8: race mode, bot 0 announces a race and everyone drives it")
+	laps := flag.Uint("laps", 2, "v8: with -race, laps of the race")
 	flag.Parse()
 	var partyBytes []byte
 	if *party != "" {
@@ -128,6 +139,9 @@ func main() {
 		b := bots.New(*seed, i, c, int(float64(i+1)**cluster) > int(float64(i)**cluster)) // spread evenly
 		b.S3, b.At = *s3, atXY
 		b.Park, b.Shoot, b.Party, b.CrewSpeed = *park, *shot && i == 0, partyBytes, *speed
+		if *raceMode {
+			b.Race = &bots.RaceBot{Announce: i == 0, Laps: uint32(*laps)}
+		}
 		all[i] = b
 		wg.Add(1)
 		go func(i int, b *bots.Bot) {
@@ -178,6 +192,19 @@ func main() {
 		r.S5ShotsIn += b.ShotsIn
 		r.S5PartyWeekDm = max(r.S5PartyWeekDm, b.PartyWeekDm)
 		r.PosesInPerS += float64(b.PosesIn)
+		if rb := b.Race; rb != nil {
+			r.RaceField = max(r.RaceField, rb.FieldSize)
+			r.RaceEnds += rb.Ends
+			r.RaceRefusals += rb.Refusals
+			if rb.FinishMs > 0 {
+				r.RaceFinished++
+			}
+			if i == 0 {
+				r.RaceOrder, r.RaceSameOrder = rb.Order, rb.Ends == 1
+			} else if fmt.Sprint(rb.Order) != fmt.Sprint(r.RaceOrder) {
+				r.RaceSameOrder = false
+			}
+		}
 	}
 	r.MBPerHourAvg = float64(r.WireBytes) / float64(*n) / secs * 3600 / 1e6
 	if clusN > 0 {

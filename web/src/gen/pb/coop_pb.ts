@@ -1,4 +1,4 @@
-// Spolu (specs/coop.md v7, protocol 5): the messages of one WebSocket between a client and server/coop.
+// Spolu (specs/coop.md v8, protocol 6): the messages of one WebSocket between a client and server/coop.
 //
 // Every WebSocket frame is one binary ClientMsg (client → server) or ServerMsg (server → client).
 // Coordinates are local metres from the city origin (y north) stored as decimetres, like citypack.
@@ -18,7 +18,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file coop.proto.
  */
 export const file_coop: GenFile = /*@__PURE__*/
-  fileDesc("Cgpjb29wLnByb3RvEgRjb29wIrcICglDbGllbnRNc2cSHAoFaGVsbG8YASABKAsyCy5jb29wLkhlbGxvSAASGgoEam9pbhgCIAEoCzIKLmNvb3AuSm9pbkgAEhoKBHBvc2UYAyABKAsyCi5jb29wLlBvc2VIABIaCgRsb29rGAQgASgLMgouY29vcC5Mb29rSAASHgoGc2lnbmFsGAUgASgLMgwuY29vcC5TaWduYWxIABIaCgRwaW5nGAYgASgLMgouY29vcC5QaW5nSAASHAoFYmxvY2sYByABKAsyCy5jb29wLkJsb2NrSAASIwoJcGFydHlfbmV3GAggASgLMg4uY29vcC5QYXJ0eU5ld0gAEh4KBnJlbmFtZRgJIAEoCzIMLmNvb3AuUmVuYW1lSAASIAoHY29udGFjdBgKIAEoCzINLmNvb3AuQ29udGFjdEgAEikKDGNvbnRhY3RzX2dldBgLIAEoCzIRLmNvb3AuQ29udGFjdHNHZXRIABInCgtwYXJ0eV9sZWF2ZRgMIAEoCzIQLmNvb3AuUGFydHlMZWF2ZUgAEhwKBXdoZXJlGA0gASgLMgsuY29vcC5XaGVyZUgAEh4KBnJlc3VsdBgOIAEoCzIMLmNvb3AuUmVzdWx0SAASIwoJYm9hcmRfZ2V0GA8gASgLMg4uY29vcC5Cb2FyZEdldEgAEiEKCG5vdGVfcHV0GBAgASgLMg0uY29vcC5Ob3RlUHV0SAASIwoJbm90ZXNfZ2V0GBEgASgLMg4uY29vcC5Ob3Rlc0dldEgAEiUKCm5vdGVfdGhhbmsYEiABKAsyDy5jb29wLk5vdGVUaGFua0gAEiEKCG5vdGVfZGVsGBMgASgLMg0uY29vcC5Ob3RlRGVsSAASJQoKdHJhY2VfcGFydBgUIAEoCzIPLmNvb3AuVHJhY2VQYXJ0SAASJQoKdHJhY2VzX2dldBgVIAEoCzIPLmNvb3AuVHJhY2VzR2V0SAASJwoLdHJhY2VfY2xlYXIYFiABKAsyEC5jb29wLlRyYWNlQ2xlYXJIABIjCgltYXRjaF9uZXcYFyABKAsyDi5jb29wLk1hdGNoTmV3SAASJwoLbWF0Y2hfcmVhZHkYGCABKAsyEC5jb29wLk1hdGNoUmVhZHlIABItCg5tYXRjaF9wcm9ncmVzcxgZIAEoCzITLmNvb3AuTWF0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KA0SDAoEbmV4dBgEIAEoDSLNBgoJU2VydmVyTXNnEiAKB3dlbGNvbWUYASABKAsyDS5jb29wLldlbGNvbWVIABIaCgRyb29tGAIgASgLMgouY29vcC5Sb29tSAASIwoJcGVlcl9qb2luGAMgASgLMg4uY29vcC5QZWVySm9pbkgAEiUKCnBlZXJfbGVhdmUYBCABKAsyDy5jb29wLlBlZXJMZWF2ZUgAEhwKBXBvc2VzGAUgASgLMgsuY29vcC5Qb3Nlc0gAEhoKBGRvdHMYBiABKAsyCi5jb29wLkRvdHNIABIgCgZzaWduYWwYByABKAsyDi5jb29wLlNpZ25hbEluSAASGgoEcG9uZxgIIAEoCzIKLmNvb3AuUG9uZ0gAEiAKB3JlZnVzZWQYCSABKAsyDS5jb29wLlJlZnVzZWRIABIlCgpwYXJ0eV9jb2RlGAogASgLMg8uY29vcC5QYXJ0eUNvZGVIABIhCghuYW1lX3NldBgLIAEoCzINLmNvb3AuTmFtZVNldEgAEisKDWNvbnRhY3Rfb2ZmZXIYDCABKAsyEi5jb29wLkNvbnRhY3RPZmZlckgAEiIKCGNvbnRhY3RzGA0gASgLMg4uY29vcC5Db250YWN0c0gAEhwKBWJvYXJkGA4gASgLMgsuY29vcC5Cb2FyZEgAEhwKBW5vdGVzGA8gASgLMgsuY29vcC5Ob3Rlc0gAEh4KBnRoYW5rcxgQIAEoCzIMLmNvb3AuVGhhbmtzSAASHgoGdHJhY2VzGBEgASgLMgwuY29vcC5UcmFjZXNIABIcCgVtYXRjaBgSIAEoCzILLmNvb3AuTWF0Y2hIABIlCgptYXRjaF9wZWVyGBMgASgLMg8uY29vcC5NYXRjaFBlZXJIABIhCghtYXRjaF9nbxgUIAEoCzINLmNvb3AuTWF0Y2hHb0gAEh8KB21vdmVfaW4YFSABKAsyDC5jb29wLk1vdmVJbkgAEiMKCW1hdGNoX2VuZBgWIAEoCzIOLmNvb3AuTWF0Y2hFbmRIABIoCgxtZWV0X3Nob3RfZ28YFyABKAsyEC5jb29wLk1lZXRTaG90R29IABIlCgpwYXJ0eV93ZWVrGBggASgLMg8uY29vcC5QYXJ0eVdlZWtIAEIGCgRib2R5IkgKB1dlbGNvbWUSEAoIcHJvdG9jb2wYASABKA0SEQoJc2Vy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X01JTklHQU1FEAMqUwoJVGhpbmdLaW5kEg4KClRISU5HX05PTkUQABIOCgpUSElOR19TUE9UEAESEgoOVEhJTkdfTEFORE1BUksQAhISCg5USElOR19ESVNUUklDVBADKpQDCgpTaWduYWxLaW5kEg8KC1NJR05BTF9OT05FEAASEAoMU0lHTkFMX0hFTExPEAESEQoNU0lHTkFMX1RIQU5LUxACEhAKDFNJR05BTF9TT1JSWRADEg8KC1NJR05BTF9OSUNFEAQSFAoQU0lHTkFMX0ZPTExPV19NRRAFEg8KC1NJR05BTF9XQUlUEAYSEQoNU0lHTkFMX0NPTUlORxAHEhIKDlNJR05BTF9NVVNUX0dPEAgSFgoSU0lHTkFMX0lOVklURV9HQU1FEBQSFgoSU0lHTkFMX0lOVklURV9SQUNFEBUSFgoSU0lHTkFMX0lOVklURV9NRUVUEBYSFwoTU0lHTkFMX0lOVklURV9QSE9UTxAXEhgKFFNJR05BTF9JTlZJVEVfQ09OVk9ZEBgSEQoNU0lHTkFMX0FDQ0VQVBAeEhIKDlNJR05BTF9ERUNMSU5FEB8SFAoQU0lHTkFMX0dPT0RfR0FNRRAoEhIKDlNJR05BTF9SRU1BVENIECkSEwoPU0lHTkFMX09ORV9NT1JFECoqqgEKCE5vdGVLaW5kEg0KCU5PVEVfTk9ORRAAEg0KCU5PVEVfVklFVxABEg4KCk5PVEVfQlVNUFkQAhINCglOT1RFX1RSQU0QAxINCglOT1RFX01FRVQQBBINCglOT1RFX1NMT1cQBRIRCg1OT1RFX1NIT1JUQ1VUEAYSDQoJTk9URV9HQU1FEBQSEQoNTk9URV9MQU5ETUFSSxAVEg4KCk5PVEVfUEhPVE8QFio+CglNYXRjaE1vZGUSEAoMTUFUQ0hfVkVSU1VTEAASDgoKTUFUQ0hfVEVBTRABEg8KC01BVENIX1RBQkxFEAIqkQEKDFJlZnVzZVJlYXNvbhIPCgtSRUZVU0VfTk9ORRAAEhEKDVJFRlVTRV9VUERBVEUQARISCg5SRUZVU0VfQkFEX0tFWRACEhQKEFJFRlVTRV9CQURfSEVMTE8QAxIPCgtSRUZVU0VfRlVMTBAEEg8KC1JFRlVTRV9SQVRFEAUSEQoNUkVGVVNFX1JFTkFNRRAGKmoKCVBlZXJTdGF0ZRINCglQRUVSX05PTkUQABIOCgpQRUVSX1JFQURZEAESEQoNUEVFUl9QUk9HUkVTUxACEg0KCVBFRVJfRE9ORRADEg0KCVBFRVJfQVdBWRAEEg0KCVBFRVJfQkFDSxAFKowBCglFbmRSZWFzb24SDAoIRU5EX05PTkUQABIMCghFTkRfRE9ORRABEgwKCEVORF9MRUZUEAISDwoLRU5EX0VYUElSRUQQAxIQCgxFTkRfTUlTTUFUQ0gQBBIPCgtFTkRfVElNRU9VVBAFEg8KC0VORF9GT1JGRUlUEAYSEAoMRU5EX1JFUExBQ0VEEAdCEloQY29vcC9pbnRlcm5hbC9wYmIGcHJvdG8z");
+  fileDesc("Cgpjb29wLnByb3RvEgRjb29wIrQKCglDbGllbnRNc2cSHAoFaGVsbG8YASABKAsyCy5jb29wLkhlbGxvSAASGgoEam9pbhgCIAEoCzIKLmNvb3AuSm9pbkgAEhoKBHBvc2UYAyABKAsyCi5jb29wLlBvc2VIABIaCgRsb29rGAQgASgLMgouY29vcC5Mb29rSAASHgoGc2lnbmFsGAUgASgLMgwuY29vcC5TaWduYWxIABIaCgRwaW5nGAYgASgLMgouY29vcC5QaW5nSAASHAoFYmxvY2sYByABKAsyCy5jb29wLkJsb2NrSAASIwoJcGFydHlfbmV3GAggASgLMg4uY29vcC5QYXJ0eU5ld0gAEh4KBnJlbmFtZRgJIAEoCzIMLmNvb3AuUmVuYW1lSAASIAoHY29udGFjdBgKIAEoCzINLmNvb3AuQ29udGFjdEgAEikKDGNvbnRhY3RzX2dldBgLIAEoCzIRLmNvb3AuQ29udGFjdHNHZXRIABInCgtwYXJ0eV9sZWF2ZRgMIAEoCzIQLmNvb3AuUGFydHlMZWF2ZUgAEhwKBXdoZXJlGA0gASgLMgsuY29vcC5XaGVyZUgAEh4KBnJlc3VsdBgOIAEoCzIMLmNvb3AuUmVzdWx0SAASIwoJYm9hcmRfZ2V0GA8gASgLMg4uY29vcC5Cb2FyZEdldEgAEiEKCG5vdGVfcHV0GBAgASgLMg0uY29vcC5Ob3RlUHV0SAASIwoJbm90ZXNfZ2V0GBEgASgLMg4uY29vcC5Ob3Rlc0dldEgAEiUKCm5vdGVfdGhhbmsYEiABKAsyDy5jb29wLk5vdGVUaGFua0gAEiEKCG5vdGVfZGVsGBMgASgLMg0uY29vcC5Ob3RlRGVsSAASJQoKdHJhY2VfcGFydBgUIAEoCzIPLmNvb3AuVHJhY2VQYXJ0SAASJQoKdHJhY2VzX2dldBgVIAEoCzIPLmNvb3AuVHJhY2VzR2V0SAASJwoLdHJhY2VfY2xlYXIYFiABKAsyEC5jb29wLlRyYWNlQ2xlYXJIABIjCgltYXRjaF9uZXcYFyABKAsyDi5jb29wLk1hdGNoTmV3SAASJwoLbWF0Y2hfcmVhZHkYGCABKAsyEC5jb29wLk1hdGNoUmVhZHlIABItCg5tYXRjaF9wcm9ncmVzcxgZIAEoCzITLmNvb3AuTWF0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IAEoCzIPLmNvb3AuTWF0Y2hQZWVySAASIQoIbWF0Y2hfZ28YFCABKAsyDS5jb29wLk1hdGNoR29IABIfCgdtb3ZlX2luGBUgASgLMgwuY29vcC5Nb3ZlSW5IABIjCgltYXRjaF9lbmQYFiABKAsyDi5jb29wLk1hdGNoRW5kSAASKAoMbWVldF9zaG90X2dvGBcgASgLMhAuY29vcC5NZWV0U2hvdEdvSAASJQoKcGFydHlfd2VlaxgYIAEoCzIPLmNvb3AuUGFydHlXZWVrSAASIwoJcmFjZV9vcGVuGBkgASgLMg4uY29vcC5SYWNlT3BlbkgAEicKC3JhY2VfcmVmdXNlGBogASgLMhAuY29vcC5SYWNlUmVmdXNlSAASJQoKcmFjZV9maWVsZBgbIAEoCzIPLmNvb3AuUmFjZUZpZWxkSAASJQoKcmFjZV9zdGF0ZRgcIAEoCzIPLmNvb3AuUmFjZVN0YXRlSAASIQoIcmFjZV9oaXQYHSABKAsyDS5jb29wLlJhY2VIaXRIABIhCghyYWNlX2VuZBgeIAEoCzINLmNvb3AuUmFjZUVuZEgAQgYKBGJvZHkiSAoHV2VsY29tZRIQCghwcm90b2NvbBgBIAEoDRIRCglzZXJ2ZXJfbXMYAiABKAQSGAoEbmFtZRgDIAEoCzIKLmNvb3AuTmFtZSJiCgRSb29tEgwKBGNpdHkYASABKA0SEAoIaW5zdGFuY2UYAiABKA0SDAoEc2xvdBgDIAEoDRIdCgVwZWVycxgEIAMoCzIOLmNvb3AuUGVlckpvaW4SDQoFcGFydHkYBSABKAwidgoIUGVlckpvaW4SDAoEc2xvdBgBIAEoDRIKCgJpZBgCIAEoDBIYCgRuYW1lGAMgASgLMgouY29vcC5OYW1lEhgKBGxvb2sYBCABKAsyCi5jb29wLkxvb2sSDQoFY29sb3IYBSABKA0SDQoFcGFydHkYBiABKAgiGQoJUGVlckxlYXZlEgwKBHNsb3QYASABKA0iOQoFUG9zZXMSEQoJc2VydmVyX21zGAEgASgEEh0KBXBvc2VzGAIgAygLMg4uY29vcC5QZWVyUG9zZSIyCghQZWVyUG9zZRIMCgRzbG90GAEgASgNEhgKBHBvc2UYAiABKAsyCi5jb29wLlBvc2UiHwoERG90cxIXCgRkb3RzGAEgAygLMgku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X1BIT05FEAISEwoPU1RBVFVTX01JTklHQU1FEAMqUwoJVGhpbmdLaW5kEg4KClRISU5HX05PTkUQABIOCgpUSElOR19TUE9UEAESEgoOVEhJTkdfTEFORE1BUksQAhISCg5USElOR19ESVNUUklDVBADKpQDCgpTaWduYWxLaW5kEg8KC1NJR05BTF9OT05FEAASEAoMU0lHTkFMX0hFTExPEAESEQoNU0lHTkFMX1RIQU5LUxACEhAKDFNJR05BTF9TT1JSWRADEg8KC1NJR05BTF9OSUNFEAQSFAoQU0lHTkFMX0ZPTExPV19NRRAFEg8KC1NJR05BTF9XQUlUEAYSEQoNU0lHTkFMX0NPTUlORxAHEhIKDlNJR05BTF9NVVNUX0dPEAgSFgoSU0lHTkFMX0lOVklURV9HQU1FEBQSFgoSU0lHTkFMX0lOVklURV9SQUNFEBUSFgoSU0lHTkFMX0lOVklURV9NRUVUEBYSFwoTU0lHTkFMX0lOVklURV9QSE9UTxAXEhgKFFNJR05BTF9JTlZJVEVfQ09OVk9ZEBgSEQoNU0lHTkFMX0FDQ0VQVBAeEhIKDlNJR05BTF9ERUNMSU5FEB8SFAoQU0lHTkFMX0dPT0RfR0FNRRAoEhIKDlNJR05BTF9SRU1BVENIECkSEwoPU0lHTkFMX09ORV9NT1JFECoqqgEKCE5vdGVLaW5kEg0KCU5PVEVfTk9ORRAAEg0KCU5PVEVfVklFVxABEg4KCk5PVEVfQlVNUFkQAhINCglOT1RFX1RSQU0QAxINCglOT1RFX01FRVQQBBINCglOT1RFX1NMT1cQBRIRCg1OT1RFX1NIT1JUQ1VUEAYSDQoJTk9URV9HQU1FEBQSEQoNTk9URV9MQU5ETUFSSxAVEg4KCk5PVEVfUEhPVE8QFio+CglNYXRjaE1vZGUSEAoMTUFUQ0hfVkVSU1VTEAASDgoKTUFUQ0hfVEVBTRABEg8KC01BVENIX1RBQkxFEAIqkQEKDFJlZnVzZVJlYXNvbhIPCgtSRUZVU0VfTk9ORRAAEhEKDVJFRlVTRV9VUERBVEUQARISCg5SRUZVU0VfQkFEX0tFWRACEhQKEFJFRlVTRV9CQURfSEVMTE8QAxIPCgtSRUZVU0VfRlVMTBAEEg8KC1JFRlVTRV9SQVRFEAUSEQoNUkVGVVNFX1JFTkFNRRAGKmoKCVBlZXJTdGF0ZRINCglQRUVSX05PTkUQABIOCgpQRUVSX1JFQURZEAESEQoNUEVFUl9QUk9HUkVTUxACEg0KCVBFRVJfRE9ORRADEg0KCVBFRVJfQVdBWRAEEg0KCVBFRVJfQkFDSxAFKowBCglFbmRSZWFzb24SDAoIRU5EX05PTkUQABIMCghFTkRfRE9ORRABEgwKCEVORF9MRUZUEAISDwoLRU5EX0VYUElSRUQQAxIQCgxFTkRfTUlTTUFUQ0gQBBIPCgtFTkRfVElNRU9VVBAFEg8KC0VORF9GT1JGRUlUEAYSEAoMRU5EX1JFUExBQ0VEEAcqaAoJUmFjZVBoYXNlEg0KCVJBQ0VfTk9ORRAAEg0KCVJBQ0VfT1BFThABEg8KC1JBQ0VfR0FUSEVSEAISDwoLUkFDRV9MSUdIVFMQAxIMCghSQUNFX1JVThAEEg0KCVJBQ0VfRE9ORRAFKoIBChBSYWNlUmVmdXNlUmVhc29uEhQKEFJBQ0VfUkVGVVNFX05PTkUQABIUChBSQUNFX1JFRlVTRV9CVVNZEAESFAoQUkFDRV9SRUZVU0VfRlVMTBACEhQKEFJBQ0VfUkVGVVNFX1BBQ0sQAxIWChJSQUNFX1JFRlVTRV9DTE9TRUQQBCpsCgdSYWNlT3V0EhEKDVJBQ0VfT1VUX05PTkUQABITCg9SQUNFX09VVF9HQVZFVVAQARIRCg1SQUNFX09VVF9BV0FZEAISEAoMUkFDRV9PVVRfRE5GEAMSFAoQUkFDRV9PVVRfV1JFQ0tFRBAEQhJaEGNvb3AvaW50ZXJuYWwvcGJiBnByb3RvMw");
 
 /**
  * @generated from message coop.ClientMsg
@@ -215,6 +215,50 @@ export type ClientMsg = Message<"coop.ClientMsg"> & {
      */
     value: MeetShot;
     case: "meetShot";
+  } | {
+    /**
+     * protocol 6 (M28-R4, races)
+     *
+     * @generated from field: coop.RaceNew race_new = 31;
+     */
+    value: RaceNew;
+    case: "raceNew";
+  } | {
+    /**
+     * @generated from field: coop.RaceJoin race_join = 32;
+     */
+    value: RaceJoin;
+    case: "raceJoin";
+  } | {
+    /**
+     * @generated from field: coop.RaceReady race_ready = 33;
+     */
+    value: RaceReady;
+    case: "raceReady";
+  } | {
+    /**
+     * @generated from field: coop.RaceCp race_cp = 34;
+     */
+    value: RaceCp;
+    case: "raceCp";
+  } | {
+    /**
+     * @generated from field: coop.RaceLeave race_leave = 35;
+     */
+    value: RaceLeave;
+    case: "raceLeave";
+  } | {
+    /**
+     * @generated from field: coop.RaceDmg race_dmg = 36;
+     */
+    value: RaceDmg;
+    case: "raceDmg";
+  } | {
+    /**
+     * @generated from field: coop.RaceHit race_hit = 37;
+     */
+    value: RaceHit;
+    case: "raceHit";
   } | { case: undefined; value?: undefined };
 };
 
@@ -1276,6 +1320,44 @@ export type ServerMsg = Message<"coop.ServerMsg"> & {
      */
     value: PartyWeek;
     case: "partyWeek";
+  } | {
+    /**
+     * protocol 6 (M28-R4, races)
+     *
+     * @generated from field: coop.RaceOpen race_open = 25;
+     */
+    value: RaceOpen;
+    case: "raceOpen";
+  } | {
+    /**
+     * @generated from field: coop.RaceRefuse race_refuse = 26;
+     */
+    value: RaceRefuse;
+    case: "raceRefuse";
+  } | {
+    /**
+     * @generated from field: coop.RaceField race_field = 27;
+     */
+    value: RaceField;
+    case: "raceField";
+  } | {
+    /**
+     * @generated from field: coop.RaceState race_state = 28;
+     */
+    value: RaceState;
+    case: "raceState";
+  } | {
+    /**
+     * @generated from field: coop.RaceHit race_hit = 29;
+     */
+    value: RaceHit;
+    case: "raceHit";
+  } | {
+    /**
+     * @generated from field: coop.RaceEnd race_end = 30;
+     */
+    value: RaceEnd;
+    case: "raceEnd";
   } | { case: undefined; value?: undefined };
 };
 
@@ -1845,6 +1927,13 @@ export type Board = Message<"coop.Board"> & {
    * @generated from field: repeated coop.Challenge challenges = 3;
    */
   challenges: Challenge[];
+
+  /**
+   * protocol 6: track records of the city (tracks with a record)
+   *
+   * @generated from field: repeated coop.RaceRecord races = 4;
+   */
+  races: RaceRecord[];
 };
 
 /**
@@ -2388,6 +2477,604 @@ export const PartyWeekSchema: GenMessage<PartyWeek> = /*@__PURE__*/
   messageDesc(file_coop, 66);
 
 /**
+ * Announce a race (button, invitation, rematch). The pack values let the server check the bounds
+ * without city packs: ncp and len_dm of the track in the sender's pack (len_dm must lie in the
+ * race.len_m band of the track kind), fp = the track fingerprint of races.pb.
+ *
+ * @generated from message coop.RaceNew
+ */
+export type RaceNew = Message<"coop.RaceNew"> & {
+  /**
+   * races.yaml order of the room's city
+   *
+   * @generated from field: uint32 track = 1;
+   */
+  track: number;
+
+  /**
+   * 1..race.laps_max
+   *
+   * @generated from field: uint32 laps = 2;
+   */
+  laps: number;
+
+  /**
+   * derby (chapter 6a)
+   *
+   * @generated from field: bool collisions = 3;
+   */
+  collisions: boolean;
+
+  /**
+   * @generated from field: uint32 fp = 4;
+   */
+  fp: number;
+
+  /**
+   * licence class 0..4 (D..S)
+   *
+   * @generated from field: uint32 tier = 5;
+   */
+  tier: number;
+
+  /**
+   * checkpoints of one lap (with the start line)
+   *
+   * @generated from field: uint32 ncp = 6;
+   */
+  ncp: number;
+
+  /**
+   * lap length (P0 integer length)
+   *
+   * @generated from field: uint32 len_dm = 7;
+   */
+  lenDm: number;
+};
+
+/**
+ * Describes the message coop.RaceNew.
+ * Use `create(RaceNewSchema)` to create a new message.
+ */
+export const RaceNewSchema: GenMessage<RaceNew> = /*@__PURE__*/
+  messageDesc(file_coop, 67);
+
+/**
+ * Enter the open race (only in phase open). fp must equal the announcer's.
+ *
+ * @generated from message coop.RaceJoin
+ */
+export type RaceJoin = Message<"coop.RaceJoin"> & {
+  /**
+   * @generated from field: uint32 race = 1;
+   */
+  race: number;
+
+  /**
+   * @generated from field: uint32 fp = 2;
+   */
+  fp: number;
+
+  /**
+   * @generated from field: uint32 tier = 3;
+   */
+  tier: number;
+};
+
+/**
+ * Describes the message coop.RaceJoin.
+ * Use `create(RaceJoinSchema)` to create a new message.
+ */
+export const RaceJoinSchema: GenMessage<RaceJoin> = /*@__PURE__*/
+  messageDesc(file_coop, 68);
+
+/**
+ * The own car stands in the grid zone: the next free grid slot (who comes first stands in front).
+ *
+ * @generated from message coop.RaceReady
+ */
+export type RaceReady = Message<"coop.RaceReady"> & {
+  /**
+   * @generated from field: uint32 race = 1;
+   */
+  race: number;
+};
+
+/**
+ * Describes the message coop.RaceReady.
+ * Use `create(RaceReadySchema)` to create a new message.
+ */
+export const RaceReadySchema: GenMessage<RaceReady> = /*@__PURE__*/
+  messageDesc(file_coop, 69);
+
+/**
+ * A checkpoint passed: lap, checkpoint index (0 = the line, closes a lap), race time in ms.
+ *
+ * @generated from message coop.RaceCp
+ */
+export type RaceCp = Message<"coop.RaceCp"> & {
+  /**
+   * @generated from field: uint32 race = 1;
+   */
+  race: number;
+
+  /**
+   * @generated from field: uint32 lap = 2;
+   */
+  lap: number;
+
+  /**
+   * @generated from field: uint32 cp = 3;
+   */
+  cp: number;
+
+  /**
+   * @generated from field: uint32 ms = 4;
+   */
+  ms: number;
+};
+
+/**
+ * Describes the message coop.RaceCp.
+ * Use `create(RaceCpSchema)` to create a new message.
+ */
+export const RaceCpSchema: GenMessage<RaceCp> = /*@__PURE__*/
+  messageDesc(file_coop, 70);
+
+/**
+ * Give up (raceGiveUp). Before the lights it leaves the entries.
+ *
+ * @generated from message coop.RaceLeave
+ */
+export type RaceLeave = Message<"coop.RaceLeave"> & {
+  /**
+   * @generated from field: uint32 race = 1;
+   */
+  race: number;
+};
+
+/**
+ * Describes the message coop.RaceLeave.
+ * Use `create(RaceLeaveSchema)` to create a new message.
+ */
+export const RaceLeaveSchema: GenMessage<RaceLeave> = /*@__PURE__*/
+  messageDesc(file_coop, 71);
+
+/**
+ * Derby: the own damage, only grows, at most once per race.derby.dmg_rate_s.
+ *
+ * @generated from message coop.RaceDmg
+ */
+export type RaceDmg = Message<"coop.RaceDmg"> & {
+  /**
+   * @generated from field: uint32 race = 1;
+   */
+  race: number;
+
+  /**
+   * @generated from field: uint32 hp = 2;
+   */
+  hp: number;
+};
+
+/**
+ * Describes the message coop.RaceDmg.
+ * Use `create(RaceDmgSchema)` to create a new message.
+ */
+export const RaceDmgSchema: GenMessage<RaceDmg> = /*@__PURE__*/
+  messageDesc(file_coop, 72);
+
+/**
+ * Derby: a hit on computer driver k at race time ms with closing speed dv (dm/s). Client → server
+ * without by; server → every racer with by = racer index + 1 of who hit (0 = nobody).
+ *
+ * @generated from message coop.RaceHit
+ */
+export type RaceHit = Message<"coop.RaceHit"> & {
+  /**
+   * @generated from field: uint32 race = 1;
+   */
+  race: number;
+
+  /**
+   * @generated from field: uint32 k = 2;
+   */
+  k: number;
+
+  /**
+   * @generated from field: uint32 ms = 3;
+   */
+  ms: number;
+
+  /**
+   * @generated from field: uint32 dv = 4;
+   */
+  dv: number;
+
+  /**
+   * @generated from field: uint32 by = 5;
+   */
+  by: number;
+};
+
+/**
+ * Describes the message coop.RaceHit.
+ * Use `create(RaceHitSchema)` to create a new message.
+ */
+export const RaceHitSchema: GenMessage<RaceHit> = /*@__PURE__*/
+  messageDesc(file_coop, 73);
+
+/**
+ * The race of the room: to everyone of protocol 6 in the room when it is announced, to whoever
+ * enters the room while it lasts, and with RACE_REFUSE_BUSY to a second RaceNew.
+ *
+ * @generated from message coop.RaceOpen
+ */
+export type RaceOpen = Message<"coop.RaceOpen"> & {
+  /**
+   * server id of the race, 1..
+   *
+   * @generated from field: uint32 race = 1;
+   */
+  race: number;
+
+  /**
+   * @generated from field: uint32 track = 2;
+   */
+  track: number;
+
+  /**
+   * T0 (server time): the lights go out
+   *
+   * @generated from field: uint64 start_ms = 3;
+   */
+  startMs: bigint;
+
+  /**
+   * slot of who announced it
+   *
+   * @generated from field: uint32 from = 4;
+   */
+  from: number;
+
+  /**
+   * @generated from field: uint32 laps = 5;
+   */
+  laps: number;
+
+  /**
+   * @generated from field: bool collisions = 6;
+   */
+  collisions: boolean;
+
+  /**
+   * @generated from field: uint32 fp = 7;
+   */
+  fp: number;
+
+  /**
+   * @generated from field: coop.RacePhase phase = 8;
+   */
+  phase: RacePhase;
+
+  /**
+   * people entered so far
+   *
+   * @generated from field: uint32 people = 9;
+   */
+  people: number;
+};
+
+/**
+ * Describes the message coop.RaceOpen.
+ * Use `create(RaceOpenSchema)` to create a new message.
+ */
+export const RaceOpenSchema: GenMessage<RaceOpen> = /*@__PURE__*/
+  messageDesc(file_coop, 74);
+
+/**
+ * @generated from message coop.RaceRefuse
+ */
+export type RaceRefuse = Message<"coop.RaceRefuse"> & {
+  /**
+   * @generated from field: uint32 race = 1;
+   */
+  race: number;
+
+  /**
+   * @generated from field: coop.RaceRefuseReason reason = 2;
+   */
+  reason: RaceRefuseReason;
+};
+
+/**
+ * Describes the message coop.RaceRefuse.
+ * Use `create(RaceRefuseSchema)` to create a new message.
+ */
+export const RaceRefuseSchema: GenMessage<RaceRefuse> = /*@__PURE__*/
+  messageDesc(file_coop, 75);
+
+/**
+ * One person in the race; the index in RaceField.racers is the racer index of RaceState and RaceEnd.
+ *
+ * @generated from message coop.RaceRacer
+ */
+export type RaceRacer = Message<"coop.RaceRacer"> & {
+  /**
+   * 16 bytes
+   *
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * slot in the room (0 = not in the room right now)
+   *
+   * @generated from field: uint32 slot = 2;
+   */
+  slot: number;
+
+  /**
+   * @generated from field: uint32 tier = 3;
+   */
+  tier: number;
+
+  /**
+   * grid slot, -1 until standing
+   *
+   * @generated from field: sint32 grid = 4;
+   */
+  grid: number;
+
+  /**
+   * @generated from field: coop.Name name = 5;
+   */
+  name?: Name | undefined;
+};
+
+/**
+ * Describes the message coop.RaceRacer.
+ * Use `create(RaceRacerSchema)` to create a new message.
+ */
+export const RaceRacerSchema: GenMessage<RaceRacer> = /*@__PURE__*/
+  messageDesc(file_coop, 76);
+
+/**
+ * The field: to every racer when the people or the grid change. From the gather on, ai computer
+ * drivers k = 0.. fill the grid behind the people at level (1..5); seed drives them (specs/race.md).
+ *
+ * @generated from message coop.RaceField
+ */
+export type RaceField = Message<"coop.RaceField"> & {
+  /**
+   * @generated from field: uint32 race = 1;
+   */
+  race: number;
+
+  /**
+   * @generated from field: repeated coop.RaceRacer racers = 2;
+   */
+  racers: RaceRacer[];
+
+  /**
+   * @generated from field: uint32 ai = 3;
+   */
+  ai: number;
+
+  /**
+   * @generated from field: uint32 level = 4;
+   */
+  level: number;
+
+  /**
+   * @generated from field: uint32 seed = 5;
+   */
+  seed: number;
+
+  /**
+   * @generated from field: uint64 start_ms = 6;
+   */
+  startMs: bigint;
+
+  /**
+   * @generated from field: uint32 laps = 7;
+   */
+  laps: number;
+};
+
+/**
+ * Describes the message coop.RaceField.
+ * Use `create(RaceFieldSchema)` to create a new message.
+ */
+export const RaceFieldSchema: GenMessage<RaceField> = /*@__PURE__*/
+  messageDesc(file_coop, 77);
+
+/**
+ * The progress of one person (P0 Entry); ms and best are -1 while none.
+ *
+ * @generated from message coop.RaceRow
+ */
+export type RaceRow = Message<"coop.RaceRow"> & {
+  /**
+   * racer index in RaceField.racers
+   *
+   * @generated from field: uint32 i = 1;
+   */
+  i: number;
+
+  /**
+   * @generated from field: uint32 lap = 2;
+   */
+  lap: number;
+
+  /**
+   * @generated from field: uint32 cp = 3;
+   */
+  cp: number;
+
+  /**
+   * @generated from field: uint32 cp_ms = 4;
+   */
+  cpMs: number;
+
+  /**
+   * @generated from field: sint32 ms = 5;
+   */
+  ms: number;
+
+  /**
+   * @generated from field: sint32 best = 6;
+   */
+  best: number;
+
+  /**
+   * @generated from field: coop.RaceOut out = 7;
+   */
+  out: RaceOut;
+
+  /**
+   * @generated from field: uint32 hp = 8;
+   */
+  hp: number;
+
+  /**
+   * @generated from field: uint32 td = 9;
+   */
+  td: number;
+};
+
+/**
+ * Describes the message coop.RaceRow.
+ * Use `create(RaceRowSchema)` to create a new message.
+ */
+export const RaceRowSchema: GenMessage<RaceRow> = /*@__PURE__*/
+  messageDesc(file_coop, 78);
+
+/**
+ * The progress of every person, at most race.state_hz times a second while it changes.
+ *
+ * @generated from message coop.RaceState
+ */
+export type RaceState = Message<"coop.RaceState"> & {
+  /**
+   * @generated from field: uint32 race = 1;
+   */
+  race: number;
+
+  /**
+   * @generated from field: repeated coop.RaceRow rows = 2;
+   */
+  rows: RaceRow[];
+};
+
+/**
+ * Describes the message coop.RaceState.
+ * Use `create(RaceStateSchema)` to create a new message.
+ */
+export const RaceStateSchema: GenMessage<RaceState> = /*@__PURE__*/
+  messageDesc(file_coop, 79);
+
+/**
+ * A track record: the best race time of the UTC day and of all time with its best lap.
+ *
+ * @generated from message coop.RaceBest
+ */
+export type RaceBest = Message<"coop.RaceBest"> & {
+  /**
+   * 16 bytes
+   *
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * @generated from field: coop.Name name = 2;
+   */
+  name?: Name | undefined;
+
+  /**
+   * @generated from field: uint32 ms = 3;
+   */
+  ms: number;
+
+  /**
+   * @generated from field: uint32 lap_ms = 4;
+   */
+  lapMs: number;
+};
+
+/**
+ * Describes the message coop.RaceBest.
+ * Use `create(RaceBestSchema)` to create a new message.
+ */
+export const RaceBestSchema: GenMessage<RaceBest> = /*@__PURE__*/
+  messageDesc(file_coop, 80);
+
+/**
+ * @generated from message coop.RaceRecord
+ */
+export type RaceRecord = Message<"coop.RaceRecord"> & {
+  /**
+   * @generated from field: uint32 track = 1;
+   */
+  track: number;
+
+  /**
+   * @generated from field: coop.RaceBest day = 2;
+   */
+  day?: RaceBest | undefined;
+
+  /**
+   * @generated from field: coop.RaceBest all = 3;
+   */
+  all?: RaceBest | undefined;
+};
+
+/**
+ * Describes the message coop.RaceRecord.
+ * Use `create(RaceRecordSchema)` to create a new message.
+ */
+export const RaceRecordSchema: GenMessage<RaceRecord> = /*@__PURE__*/
+  messageDesc(file_coop, 81);
+
+/**
+ * The end (phase done): the final order of the people as racer indices; the computer drivers each
+ * client places itself from aiPos. record = the track record after this race (Board.races shape).
+ *
+ * @generated from message coop.RaceEnd
+ */
+export type RaceEnd = Message<"coop.RaceEnd"> & {
+  /**
+   * @generated from field: uint32 race = 1;
+   */
+  race: number;
+
+  /**
+   * @generated from field: repeated uint32 order = 2;
+   */
+  order: number[];
+
+  /**
+   * @generated from field: coop.RaceRecord record = 3;
+   */
+  record?: RaceRecord | undefined;
+
+  /**
+   * server time of the end: every client places the computer drivers at it
+   *
+   * @generated from field: uint64 end_ms = 4;
+   */
+  endMs: bigint;
+};
+
+/**
+ * Describes the message coop.RaceEnd.
+ * Use `create(RaceEndSchema)` to create a new message.
+ */
+export const RaceEndSchema: GenMessage<RaceEnd> = /*@__PURE__*/
+  messageDesc(file_coop, 82);
+
+/**
  * @generated from enum coop.PoseFlag
  */
 export enum PoseFlag {
@@ -2907,4 +3594,131 @@ export enum EndReason {
  */
 export const EndReasonSchema: GenEnum<EndReason> = /*@__PURE__*/
   enumDesc(file_coop, 8);
+
+/**
+ * @generated from enum coop.RacePhase
+ */
+export enum RacePhase {
+  /**
+   * @generated from enum value: RACE_NONE = 0;
+   */
+  RACE_NONE = 0,
+
+  /**
+   * entries open
+   *
+   * @generated from enum value: RACE_OPEN = 1;
+   */
+  RACE_OPEN = 1,
+
+  /**
+   * to the grid
+   *
+   * @generated from enum value: RACE_GATHER = 2;
+   */
+  RACE_GATHER = 2,
+
+  /**
+   * @generated from enum value: RACE_LIGHTS = 3;
+   */
+  RACE_LIGHTS = 3,
+
+  /**
+   * @generated from enum value: RACE_RUN = 4;
+   */
+  RACE_RUN = 4,
+
+  /**
+   * @generated from enum value: RACE_DONE = 5;
+   */
+  RACE_DONE = 5,
+}
+
+/**
+ * Describes the enum coop.RacePhase.
+ */
+export const RacePhaseSchema: GenEnum<RacePhase> = /*@__PURE__*/
+  enumDesc(file_coop, 9);
+
+/**
+ * @generated from enum coop.RaceRefuseReason
+ */
+export enum RaceRefuseReason {
+  /**
+   * @generated from enum value: RACE_REFUSE_NONE = 0;
+   */
+  RACE_REFUSE_NONE = 0,
+
+  /**
+   * a race is on in this room already (RaceOpen follows)
+   *
+   * @generated from enum value: RACE_REFUSE_BUSY = 1;
+   */
+  RACE_REFUSE_BUSY = 1,
+
+  /**
+   * race.field people in it already (also when it would meet a block)
+   *
+   * @generated from enum value: RACE_REFUSE_FULL = 2;
+   */
+  RACE_REFUSE_FULL = 2,
+
+  /**
+   * other track fingerprint: another version of the city pack
+   *
+   * @generated from enum value: RACE_REFUSE_PACK = 3;
+   */
+  RACE_REFUSE_PACK = 3,
+
+  /**
+   * entries closed or no such race
+   *
+   * @generated from enum value: RACE_REFUSE_CLOSED = 4;
+   */
+  RACE_REFUSE_CLOSED = 4,
+}
+
+/**
+ * Describes the enum coop.RaceRefuseReason.
+ */
+export const RaceRefuseReasonSchema: GenEnum<RaceRefuseReason> = /*@__PURE__*/
+  enumDesc(file_coop, 10);
+
+/**
+ * @generated from enum coop.RaceOut
+ */
+export enum RaceOut {
+  /**
+   * @generated from enum value: RACE_OUT_NONE = 0;
+   */
+  NONE = 0,
+
+  /**
+   * @generated from enum value: RACE_OUT_GAVEUP = 1;
+   */
+  GAVEUP = 1,
+
+  /**
+   * @generated from enum value: RACE_OUT_AWAY = 2;
+   */
+  AWAY = 2,
+
+  /**
+   * out of bounds
+   *
+   * @generated from enum value: RACE_OUT_DNF = 3;
+   */
+  DNF = 3,
+
+  /**
+   * @generated from enum value: RACE_OUT_WRECKED = 4;
+   */
+  WRECKED = 4,
+}
+
+/**
+ * Describes the enum coop.RaceOut.
+ */
+export const RaceOutSchema: GenEnum<RaceOut> = /*@__PURE__*/
+  enumDesc(file_coop, 11);
 

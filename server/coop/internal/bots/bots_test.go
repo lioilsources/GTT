@@ -1,6 +1,7 @@
 package bots
 
 import (
+	"fmt"
 	"io"
 	"log/slog"
 	"path/filepath"
@@ -183,4 +184,63 @@ func TestS5BotsMeetAndConvoy(t *testing.T) {
 			t.Errorf("%d drops for %s", n, hub.DropName(d))
 		}
 	}
+}
+
+// Race bots (specs/coop.md v8 "Závody"): eight people in one race, all in the same field, every
+// checkpoint accepted, the same order for everyone at the end; the data budget of the race holds.
+func TestRaceBotsEightPeople(t *testing.T) {
+	st, err := store.Open(filepath.Join(t.TempDir(), "coop.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	clk := clock.NewFake(time.Date(2026, 11, 29, 20, 1, 0, 0, time.UTC))
+	h := hub.New(st, strings.NewReader("0123456789abcdef"), slog.New(slog.NewTextHandler(io.Discard, nil)))
+	var bots []*Bot
+	var sess []*hub.Session
+	for i := 0; i < 8; i++ {
+		b := New(1, i, 0, false)
+		b.Race = &RaceBot{Announce: i == 0, Laps: 2}
+		s, err := h.Open("10.0.1."+string(rune('a'+i)), sink{b}, clk.Now())
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, f := range b.Start() {
+			s.Handle(f, clk.Now())
+		}
+		bots, sess = append(bots, b), append(sess, s)
+	}
+	dt := time.Second / shared.SendHz
+	secs := 6 * 60
+	for k := 0; k < secs*shared.SendHz; k++ {
+		now := clk.Add(dt)
+		for i, b := range bots {
+			for _, f := range b.Step(now.UnixMilli(), dt.Seconds()) {
+				sess[i].Handle(f, now)
+			}
+		}
+		h.Tick(now)
+	}
+	var order string
+	for i, b := range bots {
+		r := b.Race
+		if r.Ends != 1 || r.FieldSize != 8 || r.Refusals != 0 || (i == 7 && !r.finished) {
+			t.Fatalf("bot %d: ends %d field %d refusals %d finished %v", i, r.Ends, r.FieldSize, r.Refusals, r.finished)
+		}
+		o := fmt.Sprint(r.Order)
+		if i > 0 && o != order {
+			t.Errorf("bot %d order %s, bot 0 %s", i, o, order)
+		}
+		order = o
+		mbh := float64(b.TxBytes+b.RxBytes) / float64(secs) * 3600 / 1e6
+		if mbh > 8 {
+			t.Errorf("bot %d: %.2f MB/h over the data budget", i, mbh)
+		}
+	}
+	for d := range h.Stats.Drops {
+		if n := h.Stats.Drops[d].Load(); n != 0 {
+			t.Errorf("%d drops for %s", n, hub.DropName(d))
+		}
+	}
+	t.Logf("order %s", order)
 }

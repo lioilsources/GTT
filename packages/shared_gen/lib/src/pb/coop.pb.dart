@@ -52,6 +52,13 @@ enum ClientMsg_Body {
   move,
   moveAck,
   meetShot,
+  raceNew,
+  raceJoin,
+  raceReady,
+  raceCp,
+  raceLeave,
+  raceDmg,
+  raceHit,
   notSet
 }
 
@@ -87,6 +94,13 @@ class ClientMsg extends $pb.GeneratedMessage {
     Move? move,
     MoveAck? moveAck,
     MeetShot? meetShot,
+    RaceNew? raceNew,
+    RaceJoin? raceJoin,
+    RaceReady? raceReady,
+    RaceCp? raceCp,
+    RaceLeave? raceLeave,
+    RaceDmg? raceDmg,
+    RaceHit? raceHit,
   }) {
     final result$ = ClientMsg._();
     if (hello != null) result$.hello = hello;
@@ -119,6 +133,13 @@ class ClientMsg extends $pb.GeneratedMessage {
     if (move != null) result$.move = move;
     if (moveAck != null) result$.moveAck = moveAck;
     if (meetShot != null) result$.meetShot = meetShot;
+    if (raceNew != null) result$.raceNew = raceNew;
+    if (raceJoin != null) result$.raceJoin = raceJoin;
+    if (raceReady != null) result$.raceReady = raceReady;
+    if (raceCp != null) result$.raceCp = raceCp;
+    if (raceLeave != null) result$.raceLeave = raceLeave;
+    if (raceDmg != null) result$.raceDmg = raceDmg;
+    if (raceHit != null) result$.raceHit = raceHit;
     return result$;
   }
 
@@ -162,6 +183,13 @@ class ClientMsg extends $pb.GeneratedMessage {
     28: ClientMsg_Body.move,
     29: ClientMsg_Body.moveAck,
     30: ClientMsg_Body.meetShot,
+    31: ClientMsg_Body.raceNew,
+    32: ClientMsg_Body.raceJoin,
+    33: ClientMsg_Body.raceReady,
+    34: ClientMsg_Body.raceCp,
+    35: ClientMsg_Body.raceLeave,
+    36: ClientMsg_Body.raceDmg,
+    37: ClientMsg_Body.raceHit,
     0: ClientMsg_Body.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -198,7 +226,14 @@ class ClientMsg extends $pb.GeneratedMessage {
       27,
       28,
       29,
-      30
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
     ])
     ..aOM<Hello>(1, _omitFieldNames ? '' : 'hello',
         subBuilder: Hello.$_createMessage)
@@ -260,6 +295,20 @@ class ClientMsg extends $pb.GeneratedMessage {
         subBuilder: MoveAck.$_createMessage)
     ..aOM<MeetShot>(30, _omitFieldNames ? '' : 'meetShot',
         subBuilder: MeetShot.$_createMessage)
+    ..aOM<RaceNew>(31, _omitFieldNames ? '' : 'raceNew',
+        subBuilder: RaceNew.$_createMessage)
+    ..aOM<RaceJoin>(32, _omitFieldNames ? '' : 'raceJoin',
+        subBuilder: RaceJoin.$_createMessage)
+    ..aOM<RaceReady>(33, _omitFieldNames ? '' : 'raceReady',
+        subBuilder: RaceReady.$_createMessage)
+    ..aOM<RaceCp>(34, _omitFieldNames ? '' : 'raceCp',
+        subBuilder: RaceCp.$_createMessage)
+    ..aOM<RaceLeave>(35, _omitFieldNames ? '' : 'raceLeave',
+        subBuilder: RaceLeave.$_createMessage)
+    ..aOM<RaceDmg>(36, _omitFieldNames ? '' : 'raceDmg',
+        subBuilder: RaceDmg.$_createMessage)
+    ..aOM<RaceHit>(37, _omitFieldNames ? '' : 'raceHit',
+        subBuilder: RaceHit.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -312,6 +361,13 @@ class ClientMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(28)
   @$pb.TagNumber(29)
   @$pb.TagNumber(30)
+  @$pb.TagNumber(31)
+  @$pb.TagNumber(32)
+  @$pb.TagNumber(33)
+  @$pb.TagNumber(34)
+  @$pb.TagNumber(35)
+  @$pb.TagNumber(36)
+  @$pb.TagNumber(37)
   ClientMsg_Body whichBody() => _ClientMsg_BodyByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
@@ -343,6 +399,13 @@ class ClientMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(28)
   @$pb.TagNumber(29)
   @$pb.TagNumber(30)
+  @$pb.TagNumber(31)
+  @$pb.TagNumber(32)
+  @$pb.TagNumber(33)
+  @$pb.TagNumber(34)
+  @$pb.TagNumber(35)
+  @$pb.TagNumber(36)
+  @$pb.TagNumber(37)
   void clearBody() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -674,6 +737,83 @@ class ClientMsg extends $pb.GeneratedMessage {
   void clearMeetShot() => $_clearField(30);
   @$pb.TagNumber(30)
   MeetShot ensureMeetShot() => $_ensure(29);
+
+  @$pb.TagNumber(31)
+  RaceNew get raceNew => $_getN(30);
+  @$pb.TagNumber(31)
+  set raceNew(RaceNew value) => $_setField(31, value);
+  @$pb.TagNumber(31)
+  $core.bool hasRaceNew() => $_has(30);
+  @$pb.TagNumber(31)
+  void clearRaceNew() => $_clearField(31);
+  @$pb.TagNumber(31)
+  RaceNew ensureRaceNew() => $_ensure(30);
+
+  @$pb.TagNumber(32)
+  RaceJoin get raceJoin => $_getN(31);
+  @$pb.TagNumber(32)
+  set raceJoin(RaceJoin value) => $_setField(32, value);
+  @$pb.TagNumber(32)
+  $core.bool hasRaceJoin() => $_has(31);
+  @$pb.TagNumber(32)
+  void clearRaceJoin() => $_clearField(32);
+  @$pb.TagNumber(32)
+  RaceJoin ensureRaceJoin() => $_ensure(31);
+
+  @$pb.TagNumber(33)
+  RaceReady get raceReady => $_getN(32);
+  @$pb.TagNumber(33)
+  set raceReady(RaceReady value) => $_setField(33, value);
+  @$pb.TagNumber(33)
+  $core.bool hasRaceReady() => $_has(32);
+  @$pb.TagNumber(33)
+  void clearRaceReady() => $_clearField(33);
+  @$pb.TagNumber(33)
+  RaceReady ensureRaceReady() => $_ensure(32);
+
+  @$pb.TagNumber(34)
+  RaceCp get raceCp => $_getN(33);
+  @$pb.TagNumber(34)
+  set raceCp(RaceCp value) => $_setField(34, value);
+  @$pb.TagNumber(34)
+  $core.bool hasRaceCp() => $_has(33);
+  @$pb.TagNumber(34)
+  void clearRaceCp() => $_clearField(34);
+  @$pb.TagNumber(34)
+  RaceCp ensureRaceCp() => $_ensure(33);
+
+  @$pb.TagNumber(35)
+  RaceLeave get raceLeave => $_getN(34);
+  @$pb.TagNumber(35)
+  set raceLeave(RaceLeave value) => $_setField(35, value);
+  @$pb.TagNumber(35)
+  $core.bool hasRaceLeave() => $_has(34);
+  @$pb.TagNumber(35)
+  void clearRaceLeave() => $_clearField(35);
+  @$pb.TagNumber(35)
+  RaceLeave ensureRaceLeave() => $_ensure(34);
+
+  @$pb.TagNumber(36)
+  RaceDmg get raceDmg => $_getN(35);
+  @$pb.TagNumber(36)
+  set raceDmg(RaceDmg value) => $_setField(36, value);
+  @$pb.TagNumber(36)
+  $core.bool hasRaceDmg() => $_has(35);
+  @$pb.TagNumber(36)
+  void clearRaceDmg() => $_clearField(36);
+  @$pb.TagNumber(36)
+  RaceDmg ensureRaceDmg() => $_ensure(35);
+
+  @$pb.TagNumber(37)
+  RaceHit get raceHit => $_getN(36);
+  @$pb.TagNumber(37)
+  set raceHit(RaceHit value) => $_setField(37, value);
+  @$pb.TagNumber(37)
+  $core.bool hasRaceHit() => $_has(36);
+  @$pb.TagNumber(37)
+  void clearRaceHit() => $_clearField(37);
+  @$pb.TagNumber(37)
+  RaceHit ensureRaceHit() => $_ensure(36);
 }
 
 /// First message after the socket opens. protocol = tuning coop.protocol.
@@ -2994,6 +3134,12 @@ enum ServerMsg_Body {
   matchEnd,
   meetShotGo,
   partyWeek,
+  raceOpen,
+  raceRefuse,
+  raceField,
+  raceState,
+  raceHit,
+  raceEnd,
   notSet
 }
 
@@ -3023,6 +3169,12 @@ class ServerMsg extends $pb.GeneratedMessage {
     MatchEnd? matchEnd,
     MeetShotGo? meetShotGo,
     PartyWeek? partyWeek,
+    RaceOpen? raceOpen,
+    RaceRefuse? raceRefuse,
+    RaceField? raceField,
+    RaceState? raceState,
+    RaceHit? raceHit,
+    RaceEnd? raceEnd,
   }) {
     final result = ServerMsg._();
     if (welcome != null) result.welcome = welcome;
@@ -3049,6 +3201,12 @@ class ServerMsg extends $pb.GeneratedMessage {
     if (matchEnd != null) result.matchEnd = matchEnd;
     if (meetShotGo != null) result.meetShotGo = meetShotGo;
     if (partyWeek != null) result.partyWeek = partyWeek;
+    if (raceOpen != null) result.raceOpen = raceOpen;
+    if (raceRefuse != null) result.raceRefuse = raceRefuse;
+    if (raceField != null) result.raceField = raceField;
+    if (raceState != null) result.raceState = raceState;
+    if (raceHit != null) result.raceHit = raceHit;
+    if (raceEnd != null) result.raceEnd = raceEnd;
     return result;
   }
 
@@ -3086,6 +3244,12 @@ class ServerMsg extends $pb.GeneratedMessage {
     22: ServerMsg_Body.matchEnd,
     23: ServerMsg_Body.meetShotGo,
     24: ServerMsg_Body.partyWeek,
+    25: ServerMsg_Body.raceOpen,
+    26: ServerMsg_Body.raceRefuse,
+    27: ServerMsg_Body.raceField,
+    28: ServerMsg_Body.raceState,
+    29: ServerMsg_Body.raceHit,
+    30: ServerMsg_Body.raceEnd,
     0: ServerMsg_Body.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -3116,7 +3280,13 @@ class ServerMsg extends $pb.GeneratedMessage {
       21,
       22,
       23,
-      24
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
     ])
     ..aOM<Welcome>(1, _omitFieldNames ? '' : 'welcome',
         subBuilder: Welcome.$_createMessage)
@@ -3166,6 +3336,18 @@ class ServerMsg extends $pb.GeneratedMessage {
         subBuilder: MeetShotGo.$_createMessage)
     ..aOM<PartyWeek>(24, _omitFieldNames ? '' : 'partyWeek',
         subBuilder: PartyWeek.$_createMessage)
+    ..aOM<RaceOpen>(25, _omitFieldNames ? '' : 'raceOpen',
+        subBuilder: RaceOpen.$_createMessage)
+    ..aOM<RaceRefuse>(26, _omitFieldNames ? '' : 'raceRefuse',
+        subBuilder: RaceRefuse.$_createMessage)
+    ..aOM<RaceField>(27, _omitFieldNames ? '' : 'raceField',
+        subBuilder: RaceField.$_createMessage)
+    ..aOM<RaceState>(28, _omitFieldNames ? '' : 'raceState',
+        subBuilder: RaceState.$_createMessage)
+    ..aOM<RaceHit>(29, _omitFieldNames ? '' : 'raceHit',
+        subBuilder: RaceHit.$_createMessage)
+    ..aOM<RaceEnd>(30, _omitFieldNames ? '' : 'raceEnd',
+        subBuilder: RaceEnd.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3212,6 +3394,12 @@ class ServerMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(22)
   @$pb.TagNumber(23)
   @$pb.TagNumber(24)
+  @$pb.TagNumber(25)
+  @$pb.TagNumber(26)
+  @$pb.TagNumber(27)
+  @$pb.TagNumber(28)
+  @$pb.TagNumber(29)
+  @$pb.TagNumber(30)
   ServerMsg_Body whichBody() => _ServerMsg_BodyByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
   @$pb.TagNumber(2)
@@ -3237,6 +3425,12 @@ class ServerMsg extends $pb.GeneratedMessage {
   @$pb.TagNumber(22)
   @$pb.TagNumber(23)
   @$pb.TagNumber(24)
+  @$pb.TagNumber(25)
+  @$pb.TagNumber(26)
+  @$pb.TagNumber(27)
+  @$pb.TagNumber(28)
+  @$pb.TagNumber(29)
+  @$pb.TagNumber(30)
   void clearBody() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -3502,6 +3696,72 @@ class ServerMsg extends $pb.GeneratedMessage {
   void clearPartyWeek() => $_clearField(24);
   @$pb.TagNumber(24)
   PartyWeek ensurePartyWeek() => $_ensure(23);
+
+  @$pb.TagNumber(25)
+  RaceOpen get raceOpen => $_getN(24);
+  @$pb.TagNumber(25)
+  set raceOpen(RaceOpen value) => $_setField(25, value);
+  @$pb.TagNumber(25)
+  $core.bool hasRaceOpen() => $_has(24);
+  @$pb.TagNumber(25)
+  void clearRaceOpen() => $_clearField(25);
+  @$pb.TagNumber(25)
+  RaceOpen ensureRaceOpen() => $_ensure(24);
+
+  @$pb.TagNumber(26)
+  RaceRefuse get raceRefuse => $_getN(25);
+  @$pb.TagNumber(26)
+  set raceRefuse(RaceRefuse value) => $_setField(26, value);
+  @$pb.TagNumber(26)
+  $core.bool hasRaceRefuse() => $_has(25);
+  @$pb.TagNumber(26)
+  void clearRaceRefuse() => $_clearField(26);
+  @$pb.TagNumber(26)
+  RaceRefuse ensureRaceRefuse() => $_ensure(25);
+
+  @$pb.TagNumber(27)
+  RaceField get raceField => $_getN(26);
+  @$pb.TagNumber(27)
+  set raceField(RaceField value) => $_setField(27, value);
+  @$pb.TagNumber(27)
+  $core.bool hasRaceField() => $_has(26);
+  @$pb.TagNumber(27)
+  void clearRaceField() => $_clearField(27);
+  @$pb.TagNumber(27)
+  RaceField ensureRaceField() => $_ensure(26);
+
+  @$pb.TagNumber(28)
+  RaceState get raceState => $_getN(27);
+  @$pb.TagNumber(28)
+  set raceState(RaceState value) => $_setField(28, value);
+  @$pb.TagNumber(28)
+  $core.bool hasRaceState() => $_has(27);
+  @$pb.TagNumber(28)
+  void clearRaceState() => $_clearField(28);
+  @$pb.TagNumber(28)
+  RaceState ensureRaceState() => $_ensure(27);
+
+  @$pb.TagNumber(29)
+  RaceHit get raceHit => $_getN(28);
+  @$pb.TagNumber(29)
+  set raceHit(RaceHit value) => $_setField(29, value);
+  @$pb.TagNumber(29)
+  $core.bool hasRaceHit() => $_has(28);
+  @$pb.TagNumber(29)
+  void clearRaceHit() => $_clearField(29);
+  @$pb.TagNumber(29)
+  RaceHit ensureRaceHit() => $_ensure(28);
+
+  @$pb.TagNumber(30)
+  RaceEnd get raceEnd => $_getN(29);
+  @$pb.TagNumber(30)
+  set raceEnd(RaceEnd value) => $_setField(30, value);
+  @$pb.TagNumber(30)
+  $core.bool hasRaceEnd() => $_has(29);
+  @$pb.TagNumber(30)
+  void clearRaceEnd() => $_clearField(30);
+  @$pb.TagNumber(30)
+  RaceEnd ensureRaceEnd() => $_ensure(29);
 }
 
 class Welcome extends $pb.GeneratedMessage {
@@ -5000,11 +5260,13 @@ class Board extends $pb.GeneratedMessage {
     $core.int? city,
     $core.Iterable<SpotRecord>? records,
     $core.Iterable<Challenge>? challenges,
+    $core.Iterable<RaceRecord>? races,
   }) {
     final result = Board._();
     if (city != null) result.city = city;
     if (records != null) result.records.addAll(records);
     if (challenges != null) result.challenges.addAll(challenges);
+    if (races != null) result.races.addAll(races);
     return result;
   }
 
@@ -5026,6 +5288,8 @@ class Board extends $pb.GeneratedMessage {
         subBuilder: SpotRecord.$_createMessage)
     ..pPM<Challenge>(3, _omitFieldNames ? '' : 'challenges',
         subBuilder: Challenge.$_createMessage)
+    ..pPM<RaceRecord>(4, _omitFieldNames ? '' : 'races',
+        subBuilder: RaceRecord.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5062,6 +5326,9 @@ class Board extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(3)
   $pb.PbList<Challenge> get challenges => $_getList(2);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<RaceRecord> get races => $_getList(3);
 }
 
 class Note extends $pb.GeneratedMessage {
@@ -6408,6 +6675,1536 @@ class PartyWeek extends $pb.GeneratedMessage {
   $core.bool hasGoalDm() => $_has(2);
   @$pb.TagNumber(3)
   void clearGoalDm() => $_clearField(3);
+}
+
+/// Announce a race (button, invitation, rematch). The pack values let the server check the bounds
+/// without city packs: ncp and len_dm of the track in the sender's pack (len_dm must lie in the
+/// race.len_m band of the track kind), fp = the track fingerprint of races.pb.
+class RaceNew extends $pb.GeneratedMessage {
+  factory RaceNew({
+    $core.int? track,
+    $core.int? laps,
+    $core.bool? collisions,
+    $core.int? fp,
+    $core.int? tier,
+    $core.int? ncp,
+    $core.int? lenDm,
+  }) {
+    final result = RaceNew._();
+    if (track != null) result.track = track;
+    if (laps != null) result.laps = laps;
+    if (collisions != null) result.collisions = collisions;
+    if (fp != null) result.fp = fp;
+    if (tier != null) result.tier = tier;
+    if (ncp != null) result.ncp = ncp;
+    if (lenDm != null) result.lenDm = lenDm;
+    return result;
+  }
+
+  RaceNew._();
+
+  factory RaceNew.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceNew()..mergeFromBuffer(data, registry);
+  factory RaceNew.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceNew()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceNew',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceNew.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'track', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'laps', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(3, _omitFieldNames ? '' : 'collisions')
+    ..aI(4, _omitFieldNames ? '' : 'fp', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'tier', fieldType: $pb.PbFieldType.OU3)
+    ..aI(6, _omitFieldNames ? '' : 'ncp', fieldType: $pb.PbFieldType.OU3)
+    ..aI(7, _omitFieldNames ? '' : 'lenDm', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceNew clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceNew copyWith(void Function(RaceNew) updates) =>
+      super.copyWith((message) => updates(message as RaceNew)) as RaceNew;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceNew() / RaceNew.new instead')
+  static RaceNew create() => RaceNew._();
+  static $pb.GeneratedMessage $_createMessage() => RaceNew._();
+  @$core.override
+  RaceNew createEmptyInstance() => RaceNew._();
+  @$core.pragma('dart2js:noInline')
+  static RaceNew getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceNew>(RaceNew.$_createMessage);
+  static RaceNew? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get track => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set track($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTrack() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTrack() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get laps => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set laps($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLaps() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLaps() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get collisions => $_getBF(2);
+  @$pb.TagNumber(3)
+  set collisions($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCollisions() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCollisions() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get fp => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set fp($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasFp() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearFp() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get tier => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set tier($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTier() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTier() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get ncp => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set ncp($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasNcp() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearNcp() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get lenDm => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set lenDm($core.int value) => $_setUnsignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasLenDm() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearLenDm() => $_clearField(7);
+}
+
+/// Enter the open race (only in phase open). fp must equal the announcer's.
+class RaceJoin extends $pb.GeneratedMessage {
+  factory RaceJoin({
+    $core.int? race,
+    $core.int? fp,
+    $core.int? tier,
+  }) {
+    final result = RaceJoin._();
+    if (race != null) result.race = race;
+    if (fp != null) result.fp = fp;
+    if (tier != null) result.tier = tier;
+    return result;
+  }
+
+  RaceJoin._();
+
+  factory RaceJoin.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceJoin()..mergeFromBuffer(data, registry);
+  factory RaceJoin.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceJoin()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceJoin',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceJoin.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'race', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'fp', fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'tier', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceJoin clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceJoin copyWith(void Function(RaceJoin) updates) =>
+      super.copyWith((message) => updates(message as RaceJoin)) as RaceJoin;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceJoin() / RaceJoin.new instead')
+  static RaceJoin create() => RaceJoin._();
+  static $pb.GeneratedMessage $_createMessage() => RaceJoin._();
+  @$core.override
+  RaceJoin createEmptyInstance() => RaceJoin._();
+  @$core.pragma('dart2js:noInline')
+  static RaceJoin getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceJoin>(RaceJoin.$_createMessage);
+  static RaceJoin? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get race => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set race($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRace() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRace() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get fp => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set fp($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFp() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFp() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get tier => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set tier($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTier() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTier() => $_clearField(3);
+}
+
+/// The own car stands in the grid zone: the next free grid slot (who comes first stands in front).
+class RaceReady extends $pb.GeneratedMessage {
+  factory RaceReady({
+    $core.int? race,
+  }) {
+    final result = RaceReady._();
+    if (race != null) result.race = race;
+    return result;
+  }
+
+  RaceReady._();
+
+  factory RaceReady.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceReady()..mergeFromBuffer(data, registry);
+  factory RaceReady.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceReady()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceReady',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceReady.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'race', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceReady clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceReady copyWith(void Function(RaceReady) updates) =>
+      super.copyWith((message) => updates(message as RaceReady)) as RaceReady;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceReady() / RaceReady.new instead')
+  static RaceReady create() => RaceReady._();
+  static $pb.GeneratedMessage $_createMessage() => RaceReady._();
+  @$core.override
+  RaceReady createEmptyInstance() => RaceReady._();
+  @$core.pragma('dart2js:noInline')
+  static RaceReady getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceReady>(RaceReady.$_createMessage);
+  static RaceReady? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get race => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set race($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRace() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRace() => $_clearField(1);
+}
+
+/// A checkpoint passed: lap, checkpoint index (0 = the line, closes a lap), race time in ms.
+class RaceCp extends $pb.GeneratedMessage {
+  factory RaceCp({
+    $core.int? race,
+    $core.int? lap,
+    $core.int? cp,
+    $core.int? ms,
+  }) {
+    final result = RaceCp._();
+    if (race != null) result.race = race;
+    if (lap != null) result.lap = lap;
+    if (cp != null) result.cp = cp;
+    if (ms != null) result.ms = ms;
+    return result;
+  }
+
+  RaceCp._();
+
+  factory RaceCp.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceCp()..mergeFromBuffer(data, registry);
+  factory RaceCp.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceCp()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceCp',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceCp.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'race', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'lap', fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'cp', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'ms', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceCp clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceCp copyWith(void Function(RaceCp) updates) =>
+      super.copyWith((message) => updates(message as RaceCp)) as RaceCp;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceCp() / RaceCp.new instead')
+  static RaceCp create() => RaceCp._();
+  static $pb.GeneratedMessage $_createMessage() => RaceCp._();
+  @$core.override
+  RaceCp createEmptyInstance() => RaceCp._();
+  @$core.pragma('dart2js:noInline')
+  static RaceCp getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceCp>(RaceCp.$_createMessage);
+  static RaceCp? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get race => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set race($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRace() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRace() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get lap => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set lap($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLap() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLap() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get cp => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set cp($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCp() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCp() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get ms => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set ms($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMs() => $_clearField(4);
+}
+
+/// Give up (raceGiveUp). Before the lights it leaves the entries.
+class RaceLeave extends $pb.GeneratedMessage {
+  factory RaceLeave({
+    $core.int? race,
+  }) {
+    final result = RaceLeave._();
+    if (race != null) result.race = race;
+    return result;
+  }
+
+  RaceLeave._();
+
+  factory RaceLeave.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceLeave()..mergeFromBuffer(data, registry);
+  factory RaceLeave.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceLeave()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceLeave',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceLeave.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'race', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceLeave clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceLeave copyWith(void Function(RaceLeave) updates) =>
+      super.copyWith((message) => updates(message as RaceLeave)) as RaceLeave;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceLeave() / RaceLeave.new instead')
+  static RaceLeave create() => RaceLeave._();
+  static $pb.GeneratedMessage $_createMessage() => RaceLeave._();
+  @$core.override
+  RaceLeave createEmptyInstance() => RaceLeave._();
+  @$core.pragma('dart2js:noInline')
+  static RaceLeave getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceLeave>(RaceLeave.$_createMessage);
+  static RaceLeave? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get race => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set race($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRace() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRace() => $_clearField(1);
+}
+
+/// Derby: the own damage, only grows, at most once per race.derby.dmg_rate_s.
+class RaceDmg extends $pb.GeneratedMessage {
+  factory RaceDmg({
+    $core.int? race,
+    $core.int? hp,
+  }) {
+    final result = RaceDmg._();
+    if (race != null) result.race = race;
+    if (hp != null) result.hp = hp;
+    return result;
+  }
+
+  RaceDmg._();
+
+  factory RaceDmg.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceDmg()..mergeFromBuffer(data, registry);
+  factory RaceDmg.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceDmg()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceDmg',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceDmg.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'race', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'hp', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceDmg clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceDmg copyWith(void Function(RaceDmg) updates) =>
+      super.copyWith((message) => updates(message as RaceDmg)) as RaceDmg;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceDmg() / RaceDmg.new instead')
+  static RaceDmg create() => RaceDmg._();
+  static $pb.GeneratedMessage $_createMessage() => RaceDmg._();
+  @$core.override
+  RaceDmg createEmptyInstance() => RaceDmg._();
+  @$core.pragma('dart2js:noInline')
+  static RaceDmg getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceDmg>(RaceDmg.$_createMessage);
+  static RaceDmg? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get race => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set race($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRace() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRace() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get hp => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set hp($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasHp() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearHp() => $_clearField(2);
+}
+
+/// Derby: a hit on computer driver k at race time ms with closing speed dv (dm/s). Client → server
+/// without by; server → every racer with by = racer index + 1 of who hit (0 = nobody).
+class RaceHit extends $pb.GeneratedMessage {
+  factory RaceHit({
+    $core.int? race,
+    $core.int? k,
+    $core.int? ms,
+    $core.int? dv,
+    $core.int? by,
+  }) {
+    final result = RaceHit._();
+    if (race != null) result.race = race;
+    if (k != null) result.k = k;
+    if (ms != null) result.ms = ms;
+    if (dv != null) result.dv = dv;
+    if (by != null) result.by = by;
+    return result;
+  }
+
+  RaceHit._();
+
+  factory RaceHit.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceHit()..mergeFromBuffer(data, registry);
+  factory RaceHit.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceHit()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceHit',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceHit.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'race', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'k', fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'ms', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'dv', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'by', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceHit clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceHit copyWith(void Function(RaceHit) updates) =>
+      super.copyWith((message) => updates(message as RaceHit)) as RaceHit;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceHit() / RaceHit.new instead')
+  static RaceHit create() => RaceHit._();
+  static $pb.GeneratedMessage $_createMessage() => RaceHit._();
+  @$core.override
+  RaceHit createEmptyInstance() => RaceHit._();
+  @$core.pragma('dart2js:noInline')
+  static RaceHit getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceHit>(RaceHit.$_createMessage);
+  static RaceHit? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get race => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set race($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRace() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRace() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get k => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set k($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasK() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearK() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get ms => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set ms($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMs() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMs() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get dv => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set dv($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasDv() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearDv() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get by => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set by($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasBy() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearBy() => $_clearField(5);
+}
+
+/// The race of the room: to everyone of protocol 6 in the room when it is announced, to whoever
+/// enters the room while it lasts, and with RACE_REFUSE_BUSY to a second RaceNew.
+class RaceOpen extends $pb.GeneratedMessage {
+  factory RaceOpen({
+    $core.int? race,
+    $core.int? track,
+    $fixnum.Int64? startMs,
+    $core.int? from,
+    $core.int? laps,
+    $core.bool? collisions,
+    $core.int? fp,
+    RacePhase? phase,
+    $core.int? people,
+  }) {
+    final result = RaceOpen._();
+    if (race != null) result.race = race;
+    if (track != null) result.track = track;
+    if (startMs != null) result.startMs = startMs;
+    if (from != null) result.from = from;
+    if (laps != null) result.laps = laps;
+    if (collisions != null) result.collisions = collisions;
+    if (fp != null) result.fp = fp;
+    if (phase != null) result.phase = phase;
+    if (people != null) result.people = people;
+    return result;
+  }
+
+  RaceOpen._();
+
+  factory RaceOpen.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceOpen()..mergeFromBuffer(data, registry);
+  factory RaceOpen.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceOpen()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceOpen',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceOpen.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'race', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'track', fieldType: $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(3, _omitFieldNames ? '' : 'startMs', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aI(4, _omitFieldNames ? '' : 'from', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'laps', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(6, _omitFieldNames ? '' : 'collisions')
+    ..aI(7, _omitFieldNames ? '' : 'fp', fieldType: $pb.PbFieldType.OU3)
+    ..aE<RacePhase>(8, _omitFieldNames ? '' : 'phase',
+        enumValues: RacePhase.values)
+    ..aI(9, _omitFieldNames ? '' : 'people', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceOpen clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceOpen copyWith(void Function(RaceOpen) updates) =>
+      super.copyWith((message) => updates(message as RaceOpen)) as RaceOpen;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceOpen() / RaceOpen.new instead')
+  static RaceOpen create() => RaceOpen._();
+  static $pb.GeneratedMessage $_createMessage() => RaceOpen._();
+  @$core.override
+  RaceOpen createEmptyInstance() => RaceOpen._();
+  @$core.pragma('dart2js:noInline')
+  static RaceOpen getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceOpen>(RaceOpen.$_createMessage);
+  static RaceOpen? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get race => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set race($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRace() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRace() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get track => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set track($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTrack() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTrack() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get startMs => $_getI64(2);
+  @$pb.TagNumber(3)
+  set startMs($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasStartMs() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearStartMs() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get from => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set from($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasFrom() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearFrom() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get laps => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set laps($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasLaps() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearLaps() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get collisions => $_getBF(5);
+  @$pb.TagNumber(6)
+  set collisions($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasCollisions() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearCollisions() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get fp => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set fp($core.int value) => $_setUnsignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasFp() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearFp() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  RacePhase get phase => $_getN(7);
+  @$pb.TagNumber(8)
+  set phase(RacePhase value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasPhase() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearPhase() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.int get people => $_getIZ(8);
+  @$pb.TagNumber(9)
+  set people($core.int value) => $_setUnsignedInt32(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasPeople() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearPeople() => $_clearField(9);
+}
+
+class RaceRefuse extends $pb.GeneratedMessage {
+  factory RaceRefuse({
+    $core.int? race,
+    RaceRefuseReason? reason,
+  }) {
+    final result = RaceRefuse._();
+    if (race != null) result.race = race;
+    if (reason != null) result.reason = reason;
+    return result;
+  }
+
+  RaceRefuse._();
+
+  factory RaceRefuse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceRefuse()..mergeFromBuffer(data, registry);
+  factory RaceRefuse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceRefuse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceRefuse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceRefuse.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'race', fieldType: $pb.PbFieldType.OU3)
+    ..aE<RaceRefuseReason>(2, _omitFieldNames ? '' : 'reason',
+        enumValues: RaceRefuseReason.values)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceRefuse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceRefuse copyWith(void Function(RaceRefuse) updates) =>
+      super.copyWith((message) => updates(message as RaceRefuse)) as RaceRefuse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceRefuse() / RaceRefuse.new instead')
+  static RaceRefuse create() => RaceRefuse._();
+  static $pb.GeneratedMessage $_createMessage() => RaceRefuse._();
+  @$core.override
+  RaceRefuse createEmptyInstance() => RaceRefuse._();
+  @$core.pragma('dart2js:noInline')
+  static RaceRefuse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceRefuse>(RaceRefuse.$_createMessage);
+  static RaceRefuse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get race => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set race($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRace() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRace() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  RaceRefuseReason get reason => $_getN(1);
+  @$pb.TagNumber(2)
+  set reason(RaceRefuseReason value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasReason() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearReason() => $_clearField(2);
+}
+
+/// One person in the race; the index in RaceField.racers is the racer index of RaceState and RaceEnd.
+class RaceRacer extends $pb.GeneratedMessage {
+  factory RaceRacer({
+    $core.List<$core.int>? id,
+    $core.int? slot,
+    $core.int? tier,
+    $core.int? grid,
+    Name? name,
+  }) {
+    final result = RaceRacer._();
+    if (id != null) result.id = id;
+    if (slot != null) result.slot = slot;
+    if (tier != null) result.tier = tier;
+    if (grid != null) result.grid = grid;
+    if (name != null) result.name = name;
+    return result;
+  }
+
+  RaceRacer._();
+
+  factory RaceRacer.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceRacer()..mergeFromBuffer(data, registry);
+  factory RaceRacer.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceRacer()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceRacer',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceRacer.$_createMessage)
+    ..a<$core.List<$core.int>>(
+        1, _omitFieldNames ? '' : 'id', $pb.PbFieldType.OY)
+    ..aI(2, _omitFieldNames ? '' : 'slot', fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'tier', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'grid', fieldType: $pb.PbFieldType.OS3)
+    ..aOM<Name>(5, _omitFieldNames ? '' : 'name',
+        subBuilder: Name.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceRacer clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceRacer copyWith(void Function(RaceRacer) updates) =>
+      super.copyWith((message) => updates(message as RaceRacer)) as RaceRacer;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceRacer() / RaceRacer.new instead')
+  static RaceRacer create() => RaceRacer._();
+  static $pb.GeneratedMessage $_createMessage() => RaceRacer._();
+  @$core.override
+  RaceRacer createEmptyInstance() => RaceRacer._();
+  @$core.pragma('dart2js:noInline')
+  static RaceRacer getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceRacer>(RaceRacer.$_createMessage);
+  static RaceRacer? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.List<$core.int> get id => $_getN(0);
+  @$pb.TagNumber(1)
+  set id($core.List<$core.int> value) => $_setBytes(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get slot => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set slot($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSlot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSlot() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get tier => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set tier($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTier() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTier() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get grid => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set grid($core.int value) => $_setSignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasGrid() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearGrid() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  Name get name => $_getN(4);
+  @$pb.TagNumber(5)
+  set name(Name value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasName() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearName() => $_clearField(5);
+  @$pb.TagNumber(5)
+  Name ensureName() => $_ensure(4);
+}
+
+/// The field: to every racer when the people or the grid change. From the gather on, ai computer
+/// drivers k = 0.. fill the grid behind the people at level (1..5); seed drives them (specs/race.md).
+class RaceField extends $pb.GeneratedMessage {
+  factory RaceField({
+    $core.int? race,
+    $core.Iterable<RaceRacer>? racers,
+    $core.int? ai,
+    $core.int? level,
+    $core.int? seed,
+    $fixnum.Int64? startMs,
+    $core.int? laps,
+  }) {
+    final result = RaceField._();
+    if (race != null) result.race = race;
+    if (racers != null) result.racers.addAll(racers);
+    if (ai != null) result.ai = ai;
+    if (level != null) result.level = level;
+    if (seed != null) result.seed = seed;
+    if (startMs != null) result.startMs = startMs;
+    if (laps != null) result.laps = laps;
+    return result;
+  }
+
+  RaceField._();
+
+  factory RaceField.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceField()..mergeFromBuffer(data, registry);
+  factory RaceField.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceField()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceField',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceField.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'race', fieldType: $pb.PbFieldType.OU3)
+    ..pPM<RaceRacer>(2, _omitFieldNames ? '' : 'racers',
+        subBuilder: RaceRacer.$_createMessage)
+    ..aI(3, _omitFieldNames ? '' : 'ai', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'level', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'seed', fieldType: $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(6, _omitFieldNames ? '' : 'startMs', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aI(7, _omitFieldNames ? '' : 'laps', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceField clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceField copyWith(void Function(RaceField) updates) =>
+      super.copyWith((message) => updates(message as RaceField)) as RaceField;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceField() / RaceField.new instead')
+  static RaceField create() => RaceField._();
+  static $pb.GeneratedMessage $_createMessage() => RaceField._();
+  @$core.override
+  RaceField createEmptyInstance() => RaceField._();
+  @$core.pragma('dart2js:noInline')
+  static RaceField getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceField>(RaceField.$_createMessage);
+  static RaceField? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get race => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set race($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRace() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRace() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<RaceRacer> get racers => $_getList(1);
+
+  @$pb.TagNumber(3)
+  $core.int get ai => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set ai($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasAi() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearAi() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get level => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set level($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasLevel() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearLevel() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get seed => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set seed($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSeed() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSeed() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get startMs => $_getI64(5);
+  @$pb.TagNumber(6)
+  set startMs($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasStartMs() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearStartMs() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get laps => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set laps($core.int value) => $_setUnsignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasLaps() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearLaps() => $_clearField(7);
+}
+
+/// The progress of one person (P0 Entry); ms and best are -1 while none.
+class RaceRow extends $pb.GeneratedMessage {
+  factory RaceRow({
+    $core.int? i,
+    $core.int? lap,
+    $core.int? cp,
+    $core.int? cpMs,
+    $core.int? ms,
+    $core.int? best,
+    RaceOut? out,
+    $core.int? hp,
+    $core.int? td,
+  }) {
+    final result = RaceRow._();
+    if (i != null) result.i = i;
+    if (lap != null) result.lap = lap;
+    if (cp != null) result.cp = cp;
+    if (cpMs != null) result.cpMs = cpMs;
+    if (ms != null) result.ms = ms;
+    if (best != null) result.best = best;
+    if (out != null) result.out = out;
+    if (hp != null) result.hp = hp;
+    if (td != null) result.td = td;
+    return result;
+  }
+
+  RaceRow._();
+
+  factory RaceRow.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceRow()..mergeFromBuffer(data, registry);
+  factory RaceRow.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceRow()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceRow',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceRow.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'i', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'lap', fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'cp', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'cpMs', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'ms', fieldType: $pb.PbFieldType.OS3)
+    ..aI(6, _omitFieldNames ? '' : 'best', fieldType: $pb.PbFieldType.OS3)
+    ..aE<RaceOut>(7, _omitFieldNames ? '' : 'out', enumValues: RaceOut.values)
+    ..aI(8, _omitFieldNames ? '' : 'hp', fieldType: $pb.PbFieldType.OU3)
+    ..aI(9, _omitFieldNames ? '' : 'td', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceRow clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceRow copyWith(void Function(RaceRow) updates) =>
+      super.copyWith((message) => updates(message as RaceRow)) as RaceRow;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceRow() / RaceRow.new instead')
+  static RaceRow create() => RaceRow._();
+  static $pb.GeneratedMessage $_createMessage() => RaceRow._();
+  @$core.override
+  RaceRow createEmptyInstance() => RaceRow._();
+  @$core.pragma('dart2js:noInline')
+  static RaceRow getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceRow>(RaceRow.$_createMessage);
+  static RaceRow? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get i => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set i($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasI() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearI() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get lap => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set lap($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLap() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLap() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get cp => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set cp($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCp() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCp() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get cpMs => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set cpMs($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasCpMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearCpMs() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get ms => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set ms($core.int value) => $_setSignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMs() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMs() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get best => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set best($core.int value) => $_setSignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasBest() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearBest() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  RaceOut get out => $_getN(6);
+  @$pb.TagNumber(7)
+  set out(RaceOut value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasOut() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearOut() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.int get hp => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set hp($core.int value) => $_setUnsignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasHp() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearHp() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.int get td => $_getIZ(8);
+  @$pb.TagNumber(9)
+  set td($core.int value) => $_setUnsignedInt32(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasTd() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearTd() => $_clearField(9);
+}
+
+/// The progress of every person, at most race.state_hz times a second while it changes.
+class RaceState extends $pb.GeneratedMessage {
+  factory RaceState({
+    $core.int? race,
+    $core.Iterable<RaceRow>? rows,
+  }) {
+    final result = RaceState._();
+    if (race != null) result.race = race;
+    if (rows != null) result.rows.addAll(rows);
+    return result;
+  }
+
+  RaceState._();
+
+  factory RaceState.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceState()..mergeFromBuffer(data, registry);
+  factory RaceState.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceState()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceState',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceState.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'race', fieldType: $pb.PbFieldType.OU3)
+    ..pPM<RaceRow>(2, _omitFieldNames ? '' : 'rows',
+        subBuilder: RaceRow.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceState clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceState copyWith(void Function(RaceState) updates) =>
+      super.copyWith((message) => updates(message as RaceState)) as RaceState;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceState() / RaceState.new instead')
+  static RaceState create() => RaceState._();
+  static $pb.GeneratedMessage $_createMessage() => RaceState._();
+  @$core.override
+  RaceState createEmptyInstance() => RaceState._();
+  @$core.pragma('dart2js:noInline')
+  static RaceState getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceState>(RaceState.$_createMessage);
+  static RaceState? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get race => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set race($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRace() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRace() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<RaceRow> get rows => $_getList(1);
+}
+
+/// A track record: the best race time of the UTC day and of all time with its best lap.
+class RaceBest extends $pb.GeneratedMessage {
+  factory RaceBest({
+    $core.List<$core.int>? id,
+    Name? name,
+    $core.int? ms,
+    $core.int? lapMs,
+  }) {
+    final result = RaceBest._();
+    if (id != null) result.id = id;
+    if (name != null) result.name = name;
+    if (ms != null) result.ms = ms;
+    if (lapMs != null) result.lapMs = lapMs;
+    return result;
+  }
+
+  RaceBest._();
+
+  factory RaceBest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceBest()..mergeFromBuffer(data, registry);
+  factory RaceBest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceBest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceBest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceBest.$_createMessage)
+    ..a<$core.List<$core.int>>(
+        1, _omitFieldNames ? '' : 'id', $pb.PbFieldType.OY)
+    ..aOM<Name>(2, _omitFieldNames ? '' : 'name',
+        subBuilder: Name.$_createMessage)
+    ..aI(3, _omitFieldNames ? '' : 'ms', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'lapMs', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceBest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceBest copyWith(void Function(RaceBest) updates) =>
+      super.copyWith((message) => updates(message as RaceBest)) as RaceBest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceBest() / RaceBest.new instead')
+  static RaceBest create() => RaceBest._();
+  static $pb.GeneratedMessage $_createMessage() => RaceBest._();
+  @$core.override
+  RaceBest createEmptyInstance() => RaceBest._();
+  @$core.pragma('dart2js:noInline')
+  static RaceBest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceBest>(RaceBest.$_createMessage);
+  static RaceBest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.List<$core.int> get id => $_getN(0);
+  @$pb.TagNumber(1)
+  set id($core.List<$core.int> value) => $_setBytes(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  Name get name => $_getN(1);
+  @$pb.TagNumber(2)
+  set name(Name value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+  @$pb.TagNumber(2)
+  Name ensureName() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $core.int get ms => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set ms($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMs() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMs() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get lapMs => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set lapMs($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasLapMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearLapMs() => $_clearField(4);
+}
+
+class RaceRecord extends $pb.GeneratedMessage {
+  factory RaceRecord({
+    $core.int? track,
+    RaceBest? day,
+    RaceBest? all,
+  }) {
+    final result = RaceRecord._();
+    if (track != null) result.track = track;
+    if (day != null) result.day = day;
+    if (all != null) result.all = all;
+    return result;
+  }
+
+  RaceRecord._();
+
+  factory RaceRecord.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceRecord()..mergeFromBuffer(data, registry);
+  factory RaceRecord.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceRecord()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceRecord',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceRecord.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'track', fieldType: $pb.PbFieldType.OU3)
+    ..aOM<RaceBest>(2, _omitFieldNames ? '' : 'day',
+        subBuilder: RaceBest.$_createMessage)
+    ..aOM<RaceBest>(3, _omitFieldNames ? '' : 'all',
+        subBuilder: RaceBest.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceRecord clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceRecord copyWith(void Function(RaceRecord) updates) =>
+      super.copyWith((message) => updates(message as RaceRecord)) as RaceRecord;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceRecord() / RaceRecord.new instead')
+  static RaceRecord create() => RaceRecord._();
+  static $pb.GeneratedMessage $_createMessage() => RaceRecord._();
+  @$core.override
+  RaceRecord createEmptyInstance() => RaceRecord._();
+  @$core.pragma('dart2js:noInline')
+  static RaceRecord getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceRecord>(RaceRecord.$_createMessage);
+  static RaceRecord? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get track => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set track($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTrack() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTrack() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  RaceBest get day => $_getN(1);
+  @$pb.TagNumber(2)
+  set day(RaceBest value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDay() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDay() => $_clearField(2);
+  @$pb.TagNumber(2)
+  RaceBest ensureDay() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  RaceBest get all => $_getN(2);
+  @$pb.TagNumber(3)
+  set all(RaceBest value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasAll() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearAll() => $_clearField(3);
+  @$pb.TagNumber(3)
+  RaceBest ensureAll() => $_ensure(2);
+}
+
+/// The end (phase done): the final order of the people as racer indices; the computer drivers each
+/// client places itself from aiPos. record = the track record after this race (Board.races shape).
+class RaceEnd extends $pb.GeneratedMessage {
+  factory RaceEnd({
+    $core.int? race,
+    $core.Iterable<$core.int>? order,
+    RaceRecord? record,
+    $fixnum.Int64? endMs,
+  }) {
+    final result = RaceEnd._();
+    if (race != null) result.race = race;
+    if (order != null) result.order.addAll(order);
+    if (record != null) result.record = record;
+    if (endMs != null) result.endMs = endMs;
+    return result;
+  }
+
+  RaceEnd._();
+
+  factory RaceEnd.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceEnd()..mergeFromBuffer(data, registry);
+  factory RaceEnd.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RaceEnd()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RaceEnd',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'coop'),
+      createEmptyInstance: RaceEnd.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'race', fieldType: $pb.PbFieldType.OU3)
+    ..p<$core.int>(2, _omitFieldNames ? '' : 'order', $pb.PbFieldType.KU3)
+    ..aOM<RaceRecord>(3, _omitFieldNames ? '' : 'record',
+        subBuilder: RaceRecord.$_createMessage)
+    ..a<$fixnum.Int64>(4, _omitFieldNames ? '' : 'endMs', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceEnd clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RaceEnd copyWith(void Function(RaceEnd) updates) =>
+      super.copyWith((message) => updates(message as RaceEnd)) as RaceEnd;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RaceEnd() / RaceEnd.new instead')
+  static RaceEnd create() => RaceEnd._();
+  static $pb.GeneratedMessage $_createMessage() => RaceEnd._();
+  @$core.override
+  RaceEnd createEmptyInstance() => RaceEnd._();
+  @$core.pragma('dart2js:noInline')
+  static RaceEnd getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RaceEnd>(RaceEnd.$_createMessage);
+  static RaceEnd? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get race => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set race($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRace() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRace() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<$core.int> get order => $_getList(1);
+
+  @$pb.TagNumber(3)
+  RaceRecord get record => $_getN(2);
+  @$pb.TagNumber(3)
+  set record(RaceRecord value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasRecord() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearRecord() => $_clearField(3);
+  @$pb.TagNumber(3)
+  RaceRecord ensureRecord() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get endMs => $_getI64(3);
+  @$pb.TagNumber(4)
+  set endMs($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasEndMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearEndMs() => $_clearField(4);
 }
 
 const $core.bool _omitFieldNames =

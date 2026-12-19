@@ -31,6 +31,15 @@ Schéma SQLite jen přibylo (`party_weeks`: kód party, týden, decimetry, zač�
 po `keep_party_week_days`), test otevírá databázi S4 a data zůstávají. Server bere protokoly 2–5
 (`coop.protocol_min` 2), zprávy S5 posílá jen klientům protokolu 5: server se nasazuje první, web po něm.
 
+**Protokol 6 (M28-R4, `specs/coop.md` v8):** závody Spolu. Jeden závod na místnost jen v paměti
+(`internal/hub/race.go` nad P0 modulem `internal/race` bez trati): `RaceNew` → `RaceOpen` (nebo
+`RaceRefuse{RACE_REFUSE_BUSY}`), `RaceJoin` (`RACE_REFUSE_FULL`, `RACE_REFUSE_PACK`, `RACE_REFUSE_CLOSED`),
+`RaceReady`, `RaceCp`, `RaceLeave`, `RaceDmg`, `RaceHit` → `RaceField`, `RaceState`, `RaceHit`, `RaceEnd`;
+závodníci si posílají polohy plnou četností. Schéma SQLite jen přibylo (`race_records`: rekord trati dne
+a celkově, `Board.races`), test otevírá starou databázi a data zůstávají. Server bere protokoly 2–6
+(`coop.protocol_min` 2), zprávy závodů posílá jen klientům protokolu 6: server se nasazuje první, web po
+něm (starší web závody Spolu nevidí, závodníky vidí jako obyčejná auta).
+
 ## Co v něm je
 
 | Cesta | Co |
@@ -44,7 +53,7 @@ po `keep_party_week_days`), test otevírá databázi S4 a data zůstávají. Ser
 | `internal/store` | SQLite (`modernc.org/sqlite`, bez cgo), lhůty a mazání; schéma jen dopředu (`CREATE TABLE IF NOT EXISTS`) |
 | `internal/web` | HTTP a WebSocket (`github.com/coder/websocket`), `/metrics` |
 | `internal/clock` | jediné místo se skutečnými hodinami; testy mají `Fake` |
-| `internal/bots`, `cmd/coopbots` | testovací hráči a měření kapacity; `-s3` nechá rekord, cedulku a stopu, `-at x,y` krouží kolem bodu, `-park` stojí kolem památky srazu, `-shot` pořídí skupinovou fotku, `-party <kód>` jezdí v konvoji party (`-speed`) |
+| `internal/bots`, `cmd/coopbots` | testovací hráči a měření kapacity; `-s3` nechá rekord, cedulku a stopu, `-at x,y` krouží kolem bodu, `-park` stojí kolem památky srazu, `-shot` pořídí skupinovou fotku, `-party <kód>` jezdí v konvoji party (`-speed`), `-race` jede závod (bot 0 vypíše, ostatní se přihlásí, `-laps`) |
 | `cmd/coop` | server |
 | `Dockerfile`, `deploy/` | obraz (distroless, static) a `compose.yaml`, `.env.example` |
 
@@ -159,7 +168,9 @@ profilu), cedulky a díky za ně (týden) a stopy (posledních `trace_s` jízdy,
 vzorku; vypínač v Nastavení je smaže hned), od S4 zápasy společných her (seed, výsledky, tahy
 u stolu) jen v paměti po dobu zápasu, nic z nich se neukládá; od S5 povel ke skupinové fotce na srazu
 (jen přepojí, fotky zůstávají v zařízení) a kilometry party v konvoji za týden (`party_weeks`: kód party,
-týden, součet; bez id hráče, dva týdny). Blokování server neukládá (drží ho klient a posílá po
+týden, součet; bez id hráče, dva týdny); od protokolu 6 závody jen v paměti po dobu závodu (pole, rošt,
+kontroly, poškození) a do databáze jen rekordy tratí (`race_records`: nejlepší čas dne a celkově se
+jménem; rekord dne týden, celkový do smazání profilu). Blokování server neukládá (drží ho klient a posílá po
 připojení). IP adresu vidí Cloudflare a server (počítá spojení z jedné adresy), do databáze
 se neukládá. Lhůty z `content/tuning.yaml` → `coop.keep_*`: stopy 72 h, cedulky a výzvy týden,
 profil rok od posledního spojení; dotazy berou jen živé řádky a server prošlé maže sám každou
@@ -186,6 +197,11 @@ S5: `coopbots -n 3 -d 90s -city 1 -park -shot -at <x>,<y>` postaví tři boty ko
 bodu a bot 0 pořídí skupinovou fotku; `-party <kód z odkazu>` dá boty do party a pošle je v konvoji
 (roste týden party). Proti ostrému serveru jen krátce a málo: party a jejich týden zůstávají (týden
 zmizí po dvou týdnech, členství s profilem bota za rok).
+
+Závody (v8): `coopbots -n 8 -d 330s -ramp 2s -city 0 -race` – bot 0 vypíše závod na trati 0 města, ostatní
+se přihlásí z `RaceOpen`, stojí na roštu a od `T0` jedou kruh dlouhý jako kolo (bez balíčků) a posílají
+kontroly; výstup má navíc `raceField`, `raceEnds`, `raceSameOrder`, `raceOrder`. Měření v
+`plans/M28_ZAVODY.md`. Jen proti vlastnímu serveru (rekordy tratí by zůstaly).
 
 ## Appky
 

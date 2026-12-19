@@ -7,9 +7,9 @@ package shared
 const (
 	// a build without a server address has Spolu off anyway
 	Enabled = true
-	// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5
-	Protocol = 5
-	// the server refuses older clients (REFUSE_UPDATE); S3–S5 messages are optional, so 2 still works
+	// Hello.protocol of this client; 2 = S2, 3 = S3, 4 = S4, 5 = S5, 6 = races (M28-R4)
+	Protocol = 6
+	// the server refuses older clients (REFUSE_UPDATE); S3–S5 and race messages are optional, so 2 still works
 	ProtocolMin = 2
 	// own pose per second while moving
 	SendHz = 8
@@ -248,6 +248,112 @@ const (
 // TableGames: coop.table_games.
 var TableGames = []string{"piskvorky", "ctyri", "reversi", "dama", "mlyn", "sachy"}
 
+// Tuning block race of content/tuning.yaml (the server part, specs/coop.md v8).
+const (
+	// staging point this far before the start line
+	RaceStageM = 250.0
+	// laps = clamp(round(target_m / length), 1, laps_max)
+	RaceTargetM = 7000.0
+	RaceLapsMax = 5
+	// a landmark point = the nearest kept edge within this
+	RaceViaSearchM = 150.0
+	// most distance between checkpoints
+	RaceCpEveryM = 150.0
+	// a node where the track turns more than this gets a checkpoint
+	RaceCpTurnRad = 0.5
+	RaceCpRadiusM = 15.0
+	// straight before the start line
+	RaceGridLenM    = 45.0
+	RaceGridRowM    = 8.0
+	RaceGridWidthM  = 6.0
+	RaceGridTurnRad = 0.15
+	// sharpest turn on a single node
+	RaceTurnMaxRad = 2.4
+	// cars on the grid, people + computer; also the most people in a race
+	RaceField = 8
+	// entries open T0 − 90 s … T0 − 30 s; skipped when alone or offline
+	RaceOfferS = 60
+	// time to reach the grid once entries close
+	RaceGatherS      = 30
+	RaceLightsS      = 5
+	RaceLightsStepMs = 1000
+	// farther by road than this: cut to the staging point
+	RaceStageFarM = 500.0
+	// farther from the track line than this = off track
+	RaceOffTrackM = 25.0
+	// off track this long = cut back to the last checkpoint
+	RaceOffTrackS = 3.0
+	// a car in the grid zone slower than this takes the next free slot
+	RaceGridStopMps   = 2.0
+	RaceFinishWindowS = 45
+	RaceTimeCapS      = 600
+	RaceWrongWayS     = 2.0
+	RaceAwayS         = 20
+	RaceClockTolMs    = 2000
+	RaceStateHz       = 2
+	RaceLineWidthM    = 2.0
+	RaceChevronM      = 20.0
+	RaceLineAheadM    = 600.0
+	RaceLineFarAlpha  = 0.25
+	// Client in the world (specs/raceworld.md, P1 and P2).
+	// a slow car this close to a grid slot takes the next free slot
+	RaceGridZoneM = 10.0
+	// the car is projected on the line within this of its last projection
+	RaceProjectWindowM = 150.0
+	// projected this far past the expected checkpoint = missed
+	RaceMissedCpM = 40.0
+	// heading against the track direction by more than this …
+	RaceWrongWayRad = 1.9
+	// … while moving at least this fast
+	RaceWrongWayMinMps = 1.0
+	// the start-line context action within this
+	RaceMarkerM           = 25.0
+	RaceTowerRowsPortrait = 5
+	RacePodiumS           = 5.0
+	// light beep (synthesised)
+	RaceBeepHz = 660.0
+	RaceBeepMs = 160
+	// start tone
+	RaceGoHz = 1320.0
+	RaceGoMs = 450
+	// computer driver without collisions (a ghost)
+	RaceAiAlpha = 0.7
+	// name tag over a computer driver up to this distance
+	RaceLabelM = 120.0
+	// a tap this close to a start on the phone map navigates there
+	RaceMapTapPx = 24.0
+	RaceDerbyHp  = 1000
+	// dm/s; softer touches do no damage
+	RaceDerbyDvMin     = 30
+	RaceDerbyDmgPerDms = 4
+	RaceDerbySidePm    = 1300
+	RaceDerbyWallPm    = 700
+	RaceDerbySlowFrom  = 500
+	// top speed at hp, per mille
+	RaceDerbySlowPm    = 700
+	RaceDerbyExtrapMs  = 250
+	RaceDerbyStaleMs   = 400
+	RaceDerbyGraceS    = 3
+	RaceDerbyDmgRateS  = 1
+	RaceDerbyAiHitsMax = 40
+	// a hit slows a computer driver to half speed for 2 × dv × this ms …
+	RaceDerbyAiHitMsPerDms = 20
+	// … at most
+	RaceDerbyAiHitMaxMs = 3000
+	RaceDerbyCleanMax   = 100
+	// client: two hits of one computer driver closer than this count once
+	RaceDerbyHitGapMs = 300
+	// client: a wrecked computer driver disappears after this
+	RaceDerbyWreckHideS = 3.0
+)
+
+// RaceLenM: race.len_m, the lap length band of each track kind in metres.
+var RaceLenM = map[string][2]float64{
+	"short": {2000, 3500},
+	"eight": {3500, 6000},
+	"grand": {7000, 12000},
+}
+
 // Cities in CityId order; Join.city and the vectors index this list.
 var Cities = []City{
 	{
@@ -387,6 +493,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Hudson Yards", "Hell's Kitchen", "Garment District", "Theater District", "Central Park South", "Midtown", "Murray Hill", "Kips Bay", "Tudor City", "Midtown East", "Turtle Bay", "Sutton Place", "Chelsea", "Flatiron", "Gramercy", "Stuyvesant Town", "Kips Bay", "Central Park", "Lincoln Square", "Upper West Side", "Upper East Side", "Carnegie Hill", "East Harlem", "Yorkville", "Battery Park City", "Financial District", "Civic Center", "Tribeca", "Chinatown", "Little Italy", "SoHo", "Lower East Side", "West Village", "Greenwich Village", "East Village", "Meatpacking District", "DUMBO", "Williamsburg", "Long Island City", "Roosevelt Island"},
 		Races:     []string{"nyc_midtown", "nyc_broadway_eight", "nyc_manhattan_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "prague", OriginLat: 50.0875, OriginLon: 14.4213,
@@ -479,6 +586,7 @@ var Cities = []City{
 		},
 		Districts: []string{"Josefov", "Staré Město", "Hradčany", "Malá Strana", "Vyšehrad", "Nové Město", "Vinohrady", "Žižkov", "Karlín", "Letná", "Holešovice", "Smíchov"},
 		Races:     []string{"prague_new_town", "prague_vinohrady_eight", "prague_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "tokyo", OriginLat: 35.6812, OriginLon: 139.7671,
@@ -2238,6 +2346,7 @@ type City struct {
 	Spots                          []Spot   // spots.yaml order (THING_SPOT)
 	Districts                      []string // districts.yaml order (THING_DISTRICT)
 	Races                          []string // races.yaml ids in file order (Prompts/10 4.3); nil without races
+	RaceKinds                      []string // races.yaml kind per race (short, eight, grand): the RaceLenM band
 }
 
 // Place is an id with a position.
