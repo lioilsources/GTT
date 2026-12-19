@@ -360,14 +360,18 @@ func (s *Session) raceHit(m *pb.RaceHit, now time.Time) {
 	if rr == nil {
 		return
 	}
-	p := pid(s.id)
-	_ = rr.r.Apply(map[string]any{"op": "hit", "k": int64(m.K), "ms": int64(m.Ms), "dv": int64(m.Dv), "by": p, "now": nowMs(now)})
+	// by from the client: 1 = it drove into the driver (attacker, a takedown counts), 0 = it was hit.
+	by, idx := "", uint32(0)
+	if m.By != 0 {
+		by = pid(s.id)
+		idx = uint32(rr.index(by) + 1)
+	}
+	_ = rr.r.Apply(map[string]any{"op": "hit", "k": int64(m.K), "ms": int64(m.Ms), "dv": int64(m.Dv), "by": by, "now": nowMs(now)})
 	if rr.r.S.Last != "ok" {
-		h.drop(DropMatch)
+		// Late or over the cap (bounds): ignored, every mirror follows the server's list.
 		return
 	}
-	h.toRacers(s.room, &pb.ServerMsg{Body: &pb.ServerMsg_RaceHit{RaceHit: &pb.RaceHit{Race: rr.id, K: m.K, Ms: m.Ms, Dv: m.Dv,
-		By: uint32(rr.index(p) + 1)}}})
+	h.toRacers(s.room, &pb.ServerMsg{Body: &pb.ServerMsg_RaceHit{RaceHit: &pb.RaceHit{Race: rr.id, K: m.K, Ms: m.Ms, Dv: m.Dv, By: idx}}})
 	h.raceAfter(s.room, now)
 }
 

@@ -225,8 +225,9 @@ ze zpráv:
   `level`, `t0`, `laps`. S `ai > 0` je fáze aspoň `gather` (vlastní `tick` už pole nedoplní).
 - `RaceState`: řádky lidí (`lap`, `cp`, `cpMs`, `ms`, `best`, `out`, `hp`, `td`, `wCps`, `wMs`). Vlastní řádek jen když
   není pozadu za zrcadlem (vlastní kontroly se do zrcadla zapíšou hned) nebo má `out` (meze serveru).
-- `RaceHit`: náraz do `hits` (`by` = id závodníka `by − 1`); vlastní náraz už v zrcadle je (shoda
-  `k, ms, dv, by` se nepřidá znovu).
+- `RaceHit`: `hits` zrcadla = nárazy serveru v pořadí příchodu (`by` = id závodníka `by − 1`, 0 = `""`)
+  a za nimi vlastní nárazy, které ještě nepřišly zpátky (ozvěna se shodou `k, ms, dv` je nahradí).
+  Limit `ai_hits_max` tak u všech rozhoduje stejné pořadí.
 - Hodiny: `now()` = čas serveru (`Welcome`/`Pong`). Vlastní `tick` zrcadla posouvá fáze časem, ale
   **`done` jen z `RaceEnd`**: pak `end_ms` je čas výsledků a `standings(end_ms)` dává u všech klientů
   stejné řádky (lidé z posledního `RaceState`, počítač z `aiPos`), takže stejné pořadí.
@@ -235,7 +236,7 @@ ze zpráv:
 trati) a zrcadlo `announce` s `alone = false`, `seed 0` do příchodu `RaceOpen`/`RaceField`;
 `ready` → `RaceReady` nejvýš jednou za sekundu, dokud `RaceField` nedá místo; `cp` → do zrcadla a
 `RaceCp` (jen přijatá); `leave` → `RaceLeave`; `damage` → do zrcadla a `RaceDmg{hp}` nejvýš jednou za
-`race.derby.dmg_rate_s` (zbytek v dalším kroku); `hit` → do zrcadla a `RaceHit`; `close` po
+`race.derby.dmg_rate_s` (zbytek v dalším kroku); `hit` → do zrcadla (čeká na ozvěnu) a `RaceHit{by: 1}` jako útočník, jinak `by: 0`; `close` po
 `RaceEnd` → `RaceLeave` (hráč zavřel výsledky). `RaceRefuse` během vypsání: `BUSY` → toast `raceBusy`
 a ukáže se běžící závod (nabídka nebo pilulka), `FULL` → `raceFull`, `PACK` → `raceUpdateCity`,
 `CLOSED` → `raceBusy`; vlastní závod pak končí bez výsledků.

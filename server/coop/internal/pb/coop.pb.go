@@ -6264,7 +6264,8 @@ func (x *RaceDmg) GetHp() uint32 {
 }
 
 // Derby: a hit on computer driver k at race time ms with closing speed dv (dm/s). Client → server
-// without by; server → every racer with by = racer index + 1 of who hit (0 = nobody).
+// with by = 1 when the sender drove into the driver (attacker), else 0; server → every racer (the
+// sender too, in the server's order) with by = racer index + 1 of the attacker (0 = nobody).
 type RaceHit struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Race          uint32                 `protobuf:"varint,1,opt,name=race,proto3" json:"race,omitempty"`

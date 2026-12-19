@@ -379,7 +379,8 @@ func TestRaceDerbyAndRange(t *testing.T) {
 	e.advance(time.Duration(t0-e.clk.Now().UnixMilli())*time.Millisecond + shared.RaceDerbyGraceS*time.Second)
 	drain(ps...)
 	ms := uint32(e.clk.Now().UnixMilli() - t0)
-	ps[1].msg(&pb.ClientMsg{Body: &pb.ClientMsg_RaceHit{RaceHit: &pb.RaceHit{Race: id, K: 0, Ms: ms, Dv: 80}}})
+	ps[1].msg(&pb.ClientMsg{Body: &pb.ClientMsg_RaceHit{RaceHit: &pb.RaceHit{Race: id, K: 0, Ms: ms, Dv: 80, By: 1}}})
+	ps[0].msg(&pb.ClientMsg{Body: &pb.ClientMsg_RaceHit{RaceHit: &pb.RaceHit{Race: id, K: 1, Ms: ms, Dv: 60}}}) // was hit
 	for _, c := range ps {
 		var hs []*pb.RaceHit
 		for _, m := range c.sink.take() {
@@ -387,7 +388,7 @@ func TestRaceDerbyAndRange(t *testing.T) {
 				hs = append(hs, h)
 			}
 		}
-		if len(hs) != 1 || hs[0].By != 2 || hs[0].Dv != 80 {
+		if len(hs) != 2 || hs[0].By != 2 || hs[0].Dv != 80 || hs[1].By != 0 || hs[1].K != 1 {
 			t.Fatalf("hit relay: %+v", hs)
 		}
 	}
