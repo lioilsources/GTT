@@ -21,6 +21,7 @@ type PackData struct {
 	Landmarks *pb.Landmarks
 	Spots     *pb.Spots
 	Trams     *pb.TramGraph // empty when the pack predates trams.pb
+	Races     *pb.Races     // nil when the pack has no races.pb (citypack v8)
 }
 
 func ReadPack(dir string) (*PackData, error) {
@@ -40,6 +41,12 @@ func ReadPack(dir string) (*PackData, error) {
 	p.Trams = &pb.TramGraph{}
 	if _, err := os.Stat(filepath.Join(dir, "trams.pb")); err == nil {
 		if err := ReadPB(filepath.Join(dir, "trams.pb"), p.Trams); err != nil {
+			return nil, err
+		}
+	}
+	if _, err := os.Stat(filepath.Join(dir, "races.pb")); err == nil {
+		p.Races = &pb.Races{}
+		if err := ReadPB(filepath.Join(dir, "races.pb"), p.Races); err != nil {
 			return nil, err
 		}
 	}
@@ -170,6 +177,21 @@ func Validate(e *Env) error {
 		}
 		if l := geo.PolylineLength(pts); float64(st.SM) < 0 || float64(st.SM) > l+0.1 {
 			fail("tram stop %d at %.1f m is outside its edge (%.1f m)", i, st.SM, l)
+		}
+	}
+
+	// 4d. Race tracks (Prompts/10 4.4): every track of races.yaml is in races.pb and keeps the rules.
+	if len(e.C.Races) > 0 && (p.Races == nil || len(p.Races.Items) != len(e.C.Races)) {
+		fail("races.pb is missing or stale: run the races step")
+	}
+	if p.Races != nil {
+		for i, r := range p.Races.Items {
+			if i < len(e.C.Races) && e.C.Races[i].ID != r.Id {
+				fail("race %d is %s in races.pb, %s in races.yaml", i, r.Id, e.C.Races[i].ID)
+			}
+			for _, b := range CheckRace(g, r, e.C.Tuning.Race) {
+				fail("race %s: %s", r.Id, b)
+			}
 		}
 	}
 

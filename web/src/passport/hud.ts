@@ -13,6 +13,8 @@ export interface PassportHud {
   openAbout(): void;
   /** Extra sections at the end of the Passport (Spolu People page, specs/coop.md v4). */
   extra: Array<() => HTMLElement | null>;
+  /** True while a race runs: a new landmark shows as a stamp toast, the postcard stays in the Passport. */
+  quiet: () => boolean;
 }
 
 export function installPassport(
@@ -56,7 +58,8 @@ export function installPassport(
   };
 
   tracker.onStamp((e) => {
-    if (e.kind === 'landmark') showPostcard(e.landmark, tuning.postcardS);
+    if (e.kind === 'landmark' && api.quiet()) showStampToast(host, env, e.landmark.name, tuning.postcardS);
+    else if (e.kind === 'landmark') showPostcard(e.landmark, tuning.postcardS);
     else if (e.kind === 'district') showStampToast(host, env, e.name, tuning.postcardS);
   });
 
@@ -73,11 +76,13 @@ export function installPassport(
   hud.about.title = env.t('aboutTitle');
   hud.about.addEventListener('click', openAbout);
 
-  return {
+  const api: PassportHud = {
     tracker,
+    quiet: () => false,
     update: (x, y) => void tracker.update(x, y, city.districtAt(x, y)),
     openPassport,
     openAbout,
     extra,
   };
+  return api;
 }

@@ -270,6 +270,36 @@ message Spot {
   bool area_water = 15;
 }
 
+// races.pb (specs/citypack.md v8 "Tratě", Prompts/10 4.3): race tracks of races.yaml in file order.
+// A city without races.yaml has an empty list; an older pack has no file (= no races).
+message Races {
+  repeated Race items = 1;
+}
+
+message Race {
+  string id = 1;                 // races.yaml id; i18n race_<id>_title
+  string kind = 2;               // short | eight | grand
+  // graph.pb edges in driving order from the start line: index i driven from→to is i,
+  // driven to→from is −i−1.
+  repeated sint32 edges = 3;
+  repeated sint32 points = 4;    // closed polyline of one lap (last = first = start line), dm
+  repeated sint32 layers = 5;    // layer per point of `points` (−1 tunnel, 0 ground, +1 bridge)
+  uint32 length_dm = 6;          // one lap
+  uint32 laps = 7;
+  repeated Checkpoint checkpoints = 8;  // in driving order; 0 = the start line
+  repeated Spawn grid = 9;       // 8 slots: row = i / 2 (0 at the front), column = i % 2 (0 left)
+  Spawn staging = 10;            // race.stage_m before the start line, on the track
+  fixed32 fp = 11;               // fnv1a32 over `edges` (4 bytes little-endian each)
+}
+
+message Checkpoint {
+  uint32 s_dm = 1;               // distance from the start line along the lap
+  sint32 x = 2;                  // point on the track, dm
+  sint32 y = 3;
+  float heading_rad = 4;         // track direction there
+  sint32 layer = 5;
+}
+
 // trams.pb (specs/trams.md): tram tracks as their own graph, always two-way, plus generated stops.
 // A city without trams has an empty TramGraph (the file always exists from citypack v2 on).
 message TramGraph {

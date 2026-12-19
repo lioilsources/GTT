@@ -2457,9 +2457,22 @@ gamepad:
     minigame: {a: pointer, b: pause, x: none, y: none, l1: none, r1: none, l2: none, r2: none,
                options: none, menu: pause, l3: none, r3: none, up: nav, down: nav, left: nav, right: nav}
 
-# Races (Prompts/10 M28, specs/race.md v1): the race itself; track building keys (len_m, via_search_m,
-# cp_*, grid_len_m/row/width/turn, turn_max_rad, laps_max, target_m, stage_m) come with citypack (R1).
+# Races (Prompts/10 M28): the race itself (specs/race.md v1) and track building in citypack
+# (specs/citypack.md v8 "Tratě": stage_m … turn_max_rad).
 race:
+  stage_m: 250.0               # staging point this far before the start line
+  target_m: 7000.0             # laps = clamp(round(target_m / length), 1, laps_max)
+  laps_max: 5
+  len_m: {short: [2000, 3500], eight: [3500, 6000], grand: [7000, 12000]}
+  via_search_m: 150.0          # a landmark point = the nearest kept edge within this
+  cp_every_m: 150.0            # most distance between checkpoints
+  cp_turn_rad: 0.5             # a node where the track turns more than this gets a checkpoint
+  cp_radius_m: 15.0
+  grid_len_m: 45.0             # straight before the start line
+  grid_row_m: 8.0
+  grid_width_m: 6.0
+  grid_turn_rad: 0.15
+  turn_max_rad: 2.4            # sharpest turn on a single node
   field: 8                     # cars on the grid, people + computer; also the most people in a race
   offer_s: 60                  # entries open T0 − 90 s … T0 − 30 s; skipped when alone or offline
   gather_s: 30                 # time to reach the grid once entries close
@@ -2481,6 +2494,22 @@ race:
   line_far_alpha: 0.25
   points: [10, 8, 6, 5, 4, 3, 2, 1]
   license: [0, 40, 120, 300, 700]        # D, C, B, A, S
+  # Client in the world (specs/raceworld.md, P1 and P2).
+  grid_zone_m: 10.0            # a slow car this close to a grid slot takes the next free slot
+  project_window_m: 150.0      # the car is projected on the line within this of its last projection
+  missed_cp_m: 40.0            # projected this far past the expected checkpoint = missed
+  wrong_way_rad: 1.9           # heading against the track direction by more than this …
+  wrong_way_min_mps: 1.0       # … while moving at least this fast
+  marker_m: 25.0               # the start-line context action within this
+  tower_rows_portrait: 5
+  podium_s: 5.0
+  beep_hz: 660.0               # light beep (synthesised)
+  beep_ms: 160
+  go_hz: 1320.0                # start tone
+  go_ms: 450
+  ai_alpha: 0.7                # computer driver without collisions (a ghost)
+  label_m: 120.0               # name tag over a computer driver up to this distance
+  map_tap_px: 24.0             # a tap this close to a start on the phone map navigates there
   derby:                        # collisions on (chapter 6a)
     hp: 1000
     dv_min: 30                  # dm/s; softer touches do no damage
@@ -2497,6 +2526,8 @@ race:
     ai_hit_ms_per_dms: 20       # a hit slows a computer driver to half speed for 2 × dv × this ms …
     ai_hit_max_ms: 3000         # … at most
     clean_max: 100
+    hit_gap_ms: 300             # client: two hits of one computer driver closer than this count once
+    wreck_hide_s: 3.0           # client: a wrecked computer driver disappears after this
   ai:
     sample_m: 5.0
     lane_m: 2.5

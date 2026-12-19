@@ -2249,6 +2249,313 @@ class Spot extends $pb.GeneratedMessage {
   void clearAreaWater() => $_clearField(15);
 }
 
+/// races.pb (specs/citypack.md v8 "Tratě", Prompts/10 4.3): race tracks of races.yaml in file order.
+/// A city without races.yaml has an empty list; an older pack has no file (= no races).
+class Races extends $pb.GeneratedMessage {
+  factory Races({
+    $core.Iterable<Race>? items,
+  }) {
+    final result = Races._();
+    if (items != null) result.items.addAll(items);
+    return result;
+  }
+
+  Races._();
+
+  factory Races.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Races()..mergeFromBuffer(data, registry);
+  factory Races.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Races()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Races',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'citypack'),
+      createEmptyInstance: Races.$_createMessage)
+    ..pPM<Race>(1, _omitFieldNames ? '' : 'items',
+        subBuilder: Race.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Races clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Races copyWith(void Function(Races) updates) =>
+      super.copyWith((message) => updates(message as Races)) as Races;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Races() / Races.new instead')
+  static Races create() => Races._();
+  static $pb.GeneratedMessage $_createMessage() => Races._();
+  @$core.override
+  Races createEmptyInstance() => Races._();
+  @$core.pragma('dart2js:noInline')
+  static Races getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Races>(Races.$_createMessage);
+  static Races? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<Race> get items => $_getList(0);
+}
+
+class Race extends $pb.GeneratedMessage {
+  factory Race({
+    $core.String? id,
+    $core.String? kind,
+    $core.Iterable<$core.int>? edges,
+    $core.Iterable<$core.int>? points,
+    $core.Iterable<$core.int>? layers,
+    $core.int? lengthDm,
+    $core.int? laps,
+    $core.Iterable<Checkpoint>? checkpoints,
+    $core.Iterable<Spawn>? grid,
+    Spawn? staging,
+    $core.int? fp,
+  }) {
+    final result = Race._();
+    if (id != null) result.id = id;
+    if (kind != null) result.kind = kind;
+    if (edges != null) result.edges.addAll(edges);
+    if (points != null) result.points.addAll(points);
+    if (layers != null) result.layers.addAll(layers);
+    if (lengthDm != null) result.lengthDm = lengthDm;
+    if (laps != null) result.laps = laps;
+    if (checkpoints != null) result.checkpoints.addAll(checkpoints);
+    if (grid != null) result.grid.addAll(grid);
+    if (staging != null) result.staging = staging;
+    if (fp != null) result.fp = fp;
+    return result;
+  }
+
+  Race._();
+
+  factory Race.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Race()..mergeFromBuffer(data, registry);
+  factory Race.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Race()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Race',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'citypack'),
+      createEmptyInstance: Race.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOS(2, _omitFieldNames ? '' : 'kind')
+    ..p<$core.int>(3, _omitFieldNames ? '' : 'edges', $pb.PbFieldType.KS3)
+    ..p<$core.int>(4, _omitFieldNames ? '' : 'points', $pb.PbFieldType.KS3)
+    ..p<$core.int>(5, _omitFieldNames ? '' : 'layers', $pb.PbFieldType.KS3)
+    ..aI(6, _omitFieldNames ? '' : 'lengthDm', fieldType: $pb.PbFieldType.OU3)
+    ..aI(7, _omitFieldNames ? '' : 'laps', fieldType: $pb.PbFieldType.OU3)
+    ..pPM<Checkpoint>(8, _omitFieldNames ? '' : 'checkpoints',
+        subBuilder: Checkpoint.$_createMessage)
+    ..pPM<Spawn>(9, _omitFieldNames ? '' : 'grid',
+        subBuilder: Spawn.$_createMessage)
+    ..aOM<Spawn>(10, _omitFieldNames ? '' : 'staging',
+        subBuilder: Spawn.$_createMessage)
+    ..aI(11, _omitFieldNames ? '' : 'fp', fieldType: $pb.PbFieldType.OF3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Race clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Race copyWith(void Function(Race) updates) =>
+      super.copyWith((message) => updates(message as Race)) as Race;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Race() / Race.new instead')
+  static Race create() => Race._();
+  static $pb.GeneratedMessage $_createMessage() => Race._();
+  @$core.override
+  Race createEmptyInstance() => Race._();
+  @$core.pragma('dart2js:noInline')
+  static Race getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Race>(Race.$_createMessage);
+  static Race? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get kind => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set kind($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasKind() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearKind() => $_clearField(2);
+
+  /// graph.pb edges in driving order from the start line: index i driven from→to is i,
+  /// driven to→from is −i−1.
+  @$pb.TagNumber(3)
+  $pb.PbList<$core.int> get edges => $_getList(2);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<$core.int> get points => $_getList(3);
+
+  @$pb.TagNumber(5)
+  $pb.PbList<$core.int> get layers => $_getList(4);
+
+  @$pb.TagNumber(6)
+  $core.int get lengthDm => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set lengthDm($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasLengthDm() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearLengthDm() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get laps => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set laps($core.int value) => $_setUnsignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasLaps() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearLaps() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $pb.PbList<Checkpoint> get checkpoints => $_getList(7);
+
+  @$pb.TagNumber(9)
+  $pb.PbList<Spawn> get grid => $_getList(8);
+
+  @$pb.TagNumber(10)
+  Spawn get staging => $_getN(9);
+  @$pb.TagNumber(10)
+  set staging(Spawn value) => $_setField(10, value);
+  @$pb.TagNumber(10)
+  $core.bool hasStaging() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearStaging() => $_clearField(10);
+  @$pb.TagNumber(10)
+  Spawn ensureStaging() => $_ensure(9);
+
+  @$pb.TagNumber(11)
+  $core.int get fp => $_getIZ(10);
+  @$pb.TagNumber(11)
+  set fp($core.int value) => $_setUnsignedInt32(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasFp() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearFp() => $_clearField(11);
+}
+
+class Checkpoint extends $pb.GeneratedMessage {
+  factory Checkpoint({
+    $core.int? sDm,
+    $core.int? x,
+    $core.int? y,
+    $core.double? headingRad,
+    $core.int? layer,
+  }) {
+    final result = Checkpoint._();
+    if (sDm != null) result.sDm = sDm;
+    if (x != null) result.x = x;
+    if (y != null) result.y = y;
+    if (headingRad != null) result.headingRad = headingRad;
+    if (layer != null) result.layer = layer;
+    return result;
+  }
+
+  Checkpoint._();
+
+  factory Checkpoint.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Checkpoint()..mergeFromBuffer(data, registry);
+  factory Checkpoint.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      Checkpoint()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Checkpoint',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'citypack'),
+      createEmptyInstance: Checkpoint.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'sDm', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'x', fieldType: $pb.PbFieldType.OS3)
+    ..aI(3, _omitFieldNames ? '' : 'y', fieldType: $pb.PbFieldType.OS3)
+    ..aD(4, _omitFieldNames ? '' : 'headingRad', fieldType: $pb.PbFieldType.OF)
+    ..aI(5, _omitFieldNames ? '' : 'layer', fieldType: $pb.PbFieldType.OS3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Checkpoint clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Checkpoint copyWith(void Function(Checkpoint) updates) =>
+      super.copyWith((message) => updates(message as Checkpoint)) as Checkpoint;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Checkpoint() / Checkpoint.new instead')
+  static Checkpoint create() => Checkpoint._();
+  static $pb.GeneratedMessage $_createMessage() => Checkpoint._();
+  @$core.override
+  Checkpoint createEmptyInstance() => Checkpoint._();
+  @$core.pragma('dart2js:noInline')
+  static Checkpoint getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Checkpoint>(Checkpoint.$_createMessage);
+  static Checkpoint? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get sDm => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set sDm($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSDm() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSDm() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get x => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set x($core.int value) => $_setSignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasX() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearX() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get y => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set y($core.int value) => $_setSignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasY() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearY() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.double get headingRad => $_getN(3);
+  @$pb.TagNumber(4)
+  set headingRad($core.double value) => $_setFloat(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasHeadingRad() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearHeadingRad() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get layer => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set layer($core.int value) => $_setSignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasLayer() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearLayer() => $_clearField(5);
+}
+
 /// trams.pb (specs/trams.md): tram tracks as their own graph, always two-way, plus generated stops.
 /// A city without trams has an empty TramGraph (the file always exists from citypack v2 on).
 class TramGraph extends $pb.GeneratedMessage {

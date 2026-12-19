@@ -35,6 +35,7 @@ var pipeline = []step{
 	{"models", steps.Models},
 	{"spots", steps.Spots},
 	{"pack", steps.Pack},
+	{"races", steps.Races},
 	{"lod", steps.Lod},
 	{"validate", steps.Validate},
 	{"preview", steps.Preview},

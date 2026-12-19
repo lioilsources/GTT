@@ -3,7 +3,7 @@ import 'package:shared_gen/shared_gen.dart';
 
 /// specs/save.md, version 4: save format 5, migration from 1, 2, 3 and 4, normalisation (P0, module `save`).
 /// Port of web/src/loop/save.ts. States are the JSON maps of the save.
-const saveVersion = 5;
+const saveVersion = 6;
 
 class SaveConfig {
   const SaveConfig({
@@ -55,6 +55,7 @@ class SaveParts {
     this.souvenirs,
     this.upgrades,
     this.looks,
+    this.race,
   });
 
   final int cash;
@@ -78,6 +79,9 @@ class SaveParts {
 
   /// Looks per car and part (specs/garage.md).
   final Map<String, Map<String, int>>? looks;
+
+  /// Races in this city (specs/race.md, save.md v5) as read by [readSaveRace]; null = empty.
+  final Map<String, Object?>? race;
 }
 
 // JSON number → int like TS Number.isInteger (5.0 counts, 1.5 does not).
@@ -140,6 +144,59 @@ Map<String, T> _sorted<T>(Map<String, T> m, [T Function(T)? f]) => {
 
 int _max0(int n) => n < 0 ? 0 : n;
 
+const _raceCounters = ['pts', 'starts', 'finishes', 'wins', 'podiums', 'fastest', 'held', 'takedowns', 'clean'];
+
+/// The empty race part of a save (specs/save.md v5).
+Map<String, Object?> emptySaveRace() => {
+  for (final k in _raceCounters) k: 0,
+  'records': <String, Object?>{},
+  'cups': <String, Object?>{},
+};
+
+/// A saved `race` checked for types; null = malformed. Missing counters are 0, missing maps {}.
+Map<String, Object?>? readSaveRace(Object? v) {
+  if (v is! Map) return null;
+  final out = emptySaveRace();
+  for (final k in _raceCounters) {
+    if (!v.containsKey(k)) continue;
+    final n = _asInt(v[k]);
+    if (n == null) return null;
+    out[k] = n;
+  }
+  final rec = v.containsKey('records') ? v['records'] : const {};
+  final cups = v.containsKey('cups') ? _intMap(v['cups']) : const <String, int>{};
+  if (rec is! Map || cups == null) return null;
+  final records = <String, Object?>{};
+  for (final e in rec.entries) {
+    final x = e.value;
+    if (e.key is! String || x is! Map) return null;
+    final ms = _asInt(x['ms']), lap = _asInt(x['lap']);
+    if (ms == null || lap == null) return null;
+    records[e.key as String] = {'ms': ms, 'lap': lap};
+  }
+  out['records'] = records;
+  out['cups'] = cups;
+  return out;
+}
+
+/// Normalised race part: negatives → 0, records with ms or lap ≤ 0 and cups outside 1–3 dropped, keys sorted.
+Map<String, Object?> _normRace(Map<String, Object?> r) {
+  final records = (r['records'] as Map).cast<String, Object?>();
+  final cups = (r['cups'] as Map).cast<String, Object?>();
+  return {
+    for (final k in _raceCounters) k: _max0(r[k] as int),
+    'records': {
+      for (final k in records.keys.toList()..sort())
+        if (((records[k] as Map)['ms'] as int) > 0 && ((records[k] as Map)['lap'] as int) > 0)
+          k: {'ms': (records[k] as Map)['ms'], 'lap': (records[k] as Map)['lap']},
+    },
+    'cups': {
+      for (final k in cups.keys.toList()..sort())
+        if ((cups[k] as int) >= 1 && (cups[k] as int) <= 3) k: cups[k],
+    },
+  };
+}
+
 /// Composes a save from the live parts (same normalisation as load, so a round trip is exact).
 Map<String, Object?> composeSave(SaveConfig c, SaveParts p) {
   final known = c.cars.toSet();
@@ -179,6 +236,7 @@ Map<String, Object?> composeSave(SaveConfig c, SaveParts p) {
     'souvenirs': _unique(p.souvenirs ?? const []),
     'upgrades': _sorted(p.upgrades ?? const {}, (m) => _sorted(m, _max0)),
     'looks': _sorted(p.looks ?? const {}, (m) => _sorted(m, _max0)),
+    'race': _normRace(p.race ?? emptySaveRace()),
   };
 }
 
@@ -192,7 +250,7 @@ Map<String, Object?> normalizeSave(SaveConfig c, Object? raw) {
   if (raw is! Map) return freshSave(c);
   final s = raw;
   final version = s['version'];
-  if ((version != 1 && version != 2 && version != 3 && version != 4 && version != 5) || s['cityId'] != c.cityId) return freshSave(c);
+  if (!const [1, 2, 3, 4, 5, 6].contains(version) || s['cityId'] != c.cityId) return freshSave(c);
   final cash = _asInt(s['cash']);
   final stamps = _strList(s['stamps']);
   final cars = _strList(s['cars']);
@@ -224,11 +282,15 @@ Map<String, Object?> normalizeSave(SaveConfig c, Object? raw) {
   // Version 4: `souvenirs` is optional (missing = []); migration 3 → 4 sets it to [].
   final souvenirs = version >= 4 && s.containsKey('souvenirs') ? _strList(s['souvenirs']) : const <String>[];
   // Version 5: `upgrades` and `looks` are optional (missing = {}); migration 4 → 5 sets them to {}.
-  final upgrades = version == 5 && s.containsKey('upgrades')
+  final upgrades = (version == 5 || version == 6) && s.containsKey('upgrades')
       ? _nestedIntMap(s['upgrades'])
       : const <String, Map<String, int>>{};
-  final looks = version == 5 && s.containsKey('looks') ? _nestedIntMap(s['looks']) : const <String, Map<String, int>>{};
-  if (stations == null || souvenirs == null || upgrades == null || looks == null) return freshSave(c);
+  final looks = (version == 5 || version == 6) && s.containsKey('looks')
+      ? _nestedIntMap(s['looks'])
+      : const <String, Map<String, int>>{};
+  // Version 6: `race` is optional (missing = empty); migration 5 → 6 sets it to empty.
+  final race = version == 6 && s.containsKey('race') ? readSaveRace(s['race']) : emptySaveRace();
+  if (stations == null || souvenirs == null || upgrades == null || looks == null || race == null) return freshSave(c);
   return composeSave(
     c,
     SaveParts(
@@ -245,6 +307,7 @@ Map<String, Object?> normalizeSave(SaveConfig c, Object? raw) {
       souvenirs: souvenirs,
       upgrades: upgrades,
       looks: looks,
+      race: race,
     ),
   );
 }
@@ -263,7 +326,7 @@ class SaveRules extends MgRules<Map<String, Object?>, SaveAction, Map<String, Ob
   @override
   String get id => 'save';
   @override
-  int get specVersion => 4;
+  int get specVersion => 5;
 
   SaveConfig? _cfg;
 

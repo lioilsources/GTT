@@ -2605,6 +2605,27 @@ export type MessageKey =
   | "settingGameTitle"
   | "settingTraffic"
   | "settingTrafficHint"
+  | "app_races"
+  | "race_nyc_midtown_title"
+  | "race_nyc_broadway_eight_title"
+  | "race_nyc_manhattan_grand_title"
+  | "race_prague_new_town_title"
+  | "race_prague_vinohrady_eight_title"
+  | "race_prague_grand_title"
+  | "raceNoTracks"
+  | "raceWantedBlock"
+  | "raceYou"
+  | "raceFinish"
+  | "raceFinishWindow"
+  | "raceReward"
+  | "raceGapLap"
+  | "raceTier0"
+  | "raceTier1"
+  | "raceTier2"
+  | "raceTier3"
+  | "raceTier4"
+  | "raceLive"
+  | "raceBestLine"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -5210,6 +5231,27 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     settingGameTitle: "Hra",
     settingTraffic: "Provoz ve městě",
     settingTrafficHint: "Vypne auta, tramvaje i policii. Zaparkovaná auta a chodci zůstanou.",
+    app_races: "Závody",
+    race_nyc_midtown_title: "Midtown",
+    race_nyc_broadway_eight_title: "Broadway",
+    race_nyc_manhattan_grand_title: "Kolem Manhattanu",
+    race_prague_new_town_title: "Nové Město",
+    race_prague_vinohrady_eight_title: "Vinohradská osmička",
+    race_prague_grand_title: "Velký pražský",
+    raceNoTracks: "V tomhle městě zatím nejsou tratě",
+    raceWantedBlock: "Nejdřív se zbav policie",
+    raceYou: "Ty",
+    raceFinish: "Cíl! {place}. místo",
+    raceFinishWindow: "Do konce: {time}",
+    raceReward: "Odměna {cash}",
+    raceGapLap: "+{laps} kolo",
+    raceTier0: "D",
+    raceTier1: "C",
+    raceTier2: "B",
+    raceTier3: "A",
+    raceTier4: "S",
+    raceLive: "Právě jede: {track}",
+    raceBestLine: "Rekord {time} · kolo {lap}",
   },
   "en": {
     appTitle: "Metropole",
@@ -7813,6 +7855,27 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     settingGameTitle: "Game",
     settingTraffic: "City traffic",
     settingTrafficHint: "Turns off cars, trams and police. Parked cars and pedestrians stay.",
+    app_races: "Races",
+    race_nyc_midtown_title: "Midtown",
+    race_nyc_broadway_eight_title: "Broadway",
+    race_nyc_manhattan_grand_title: "Around Manhattan",
+    race_prague_new_town_title: "New Town",
+    race_prague_vinohrady_eight_title: "Vinohrady figure eight",
+    race_prague_grand_title: "Grand Prague",
+    raceNoTracks: "No race tracks in this city yet",
+    raceWantedBlock: "Lose the police first",
+    raceYou: "You",
+    raceFinish: "Finish! Place {place}",
+    raceFinishWindow: "Race ends in {time}",
+    raceReward: "Reward {cash}",
+    raceGapLap: "+{laps} lap",
+    raceTier0: "D",
+    raceTier1: "C",
+    raceTier2: "B",
+    raceTier3: "A",
+    raceTier4: "S",
+    raceLive: "Racing now: {track}",
+    raceBestLine: "Best {time} · lap {lap}",
   },
 };
 

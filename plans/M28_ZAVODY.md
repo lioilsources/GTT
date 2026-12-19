@@ -43,7 +43,7 @@ počítači smí hned po R2); R6 nakonec.
 | Fáze | PR | Stav |
 |---|---|---|
 | R0 | #793, #794, #795 | hotovo |
-| R1 | – | todo |
+| R1 | shared/races-tracks, web/races-tracks-test | čeká na Ol1na (náhledy, K10) |
 | R2 | shared/race-p0 | P0 základ: `specs/race.md` v1, `vectors/race.json` (Go reference `server/coop/internal/race`), economy v6 (`op: race`), save v5 (uložení 6, `race`), tuning `race`, texty `race*`, barvy `color.race`; P0 ve W (`web/src/race/rules.ts`) a F (`packages/game_loop` `race.dart`) v párových PR. Klientské UI zbývá |
 | R3 | – | todo |
 | R4 | – | todo |

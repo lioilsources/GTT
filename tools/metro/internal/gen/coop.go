@@ -80,6 +80,7 @@ type City struct {
 	Meet                       []int   // indices into Landmarks of the hero landmarks (meetup candidates)
 	Spots                      []Spot  // spots.yaml order (THING_SPOT)
 	Districts                  []string // districts.yaml order (THING_DISTRICT)
+	Races                      []string // races.yaml ids in file order (Prompts/10 4.3); nil without races
 }
 
 // Place is an id with a position.
@@ -308,7 +309,25 @@ func coopCity(root, id string, b *strings.Builder) error {
 	for i, d := range ds.Districts {
 		names[i] = d.Name
 	}
-	fmt.Fprintf(b, "\t\tDistricts: %s,\n\t},\n", goStrings(names))
+	fmt.Fprintf(b, "\t\tDistricts: %s,\n", goStrings(names))
+	var rf struct {
+		Races []struct {
+			ID string `yaml:"id"`
+		} `yaml:"races"`
+	}
+	if _, err := os.Stat(filepath.Join(dir, "races.yaml")); err == nil {
+		if err := readYAML(filepath.Join(dir, "races.yaml"), &rf); err != nil {
+			return err
+		}
+	}
+	if len(rf.Races) > 0 {
+		ids := make([]string, len(rf.Races))
+		for i, r := range rf.Races {
+			ids[i] = r.ID
+		}
+		fmt.Fprintf(b, "\t\tRaces: %s,\n", goStrings(ids))
+	}
+	b.WriteString("\t},\n")
 	return nil
 }
 

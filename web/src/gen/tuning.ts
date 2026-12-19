@@ -215,8 +215,8 @@ export class Tuning {
    */
   readonly gamepad: TuningGamepad;
   /**
-   * Races (Prompts/10 M28, specs/race.md v1): the race itself; track building keys (len_m, via_search_m,
-   * cp_*, grid_len_m/row/width/turn, turn_max_rad, laps_max, target_m, stage_m) come with citypack (R1).
+   * Races (Prompts/10 M28): the race itself (specs/race.md v1) and track building in citypack
+   * (specs/citypack.md v8 "Tratě": stage_m … turn_max_rad).
    */
   readonly race: TuningRace;
   /** Downloadable cities of the app (specs/cities.md v5), client F only. */
@@ -14928,10 +14928,30 @@ export class TuningGamepadMapMinigame {
 }
 
 /**
- * Races (Prompts/10 M28, specs/race.md v1): the race itself; track building keys (len_m, via_search_m,
- * cp_*, grid_len_m/row/width/turn, turn_max_rad, laps_max, target_m, stage_m) come with citypack (R1).
+ * Races (Prompts/10 M28): the race itself (specs/race.md v1) and track building in citypack
+ * (specs/citypack.md v8 "Tratě": stage_m … turn_max_rad).
  */
 export class TuningRace {
+  /** staging point this far before the start line */
+  stageM: number;
+  /** laps = clamp(round(target_m / length), 1, laps_max) */
+  targetM: number;
+  lapsMax: number;
+  readonly lenM: TuningRaceLenM;
+  /** a landmark point = the nearest kept edge within this */
+  viaSearchM: number;
+  /** most distance between checkpoints */
+  cpEveryM: number;
+  /** a node where the track turns more than this gets a checkpoint */
+  cpTurnRad: number;
+  cpRadiusM: number;
+  /** straight before the start line */
+  gridLenM: number;
+  gridRowM: number;
+  gridWidthM: number;
+  gridTurnRad: number;
+  /** sharpest turn on a single node */
+  turnMaxRad: number;
   /** cars on the grid, people + computer; also the most people in a race */
   field: number;
   /** entries open T0 − 90 s … T0 − 30 s; skipped when alone or offline */
@@ -14961,11 +14981,53 @@ export class TuningRace {
   points: number[];
   /** D, C, B, A, S */
   license: number[];
+  /**
+   * Client in the world (specs/raceworld.md, P1 and P2).
+   * a slow car this close to a grid slot takes the next free slot
+   */
+  gridZoneM: number;
+  /** the car is projected on the line within this of its last projection */
+  projectWindowM: number;
+  /** projected this far past the expected checkpoint = missed */
+  missedCpM: number;
+  /** heading against the track direction by more than this … */
+  wrongWayRad: number;
+  /** … while moving at least this fast */
+  wrongWayMinMps: number;
+  /** the start-line context action within this */
+  markerM: number;
+  towerRowsPortrait: number;
+  podiumS: number;
+  /** light beep (synthesised) */
+  beepHz: number;
+  beepMs: number;
+  /** start tone */
+  goHz: number;
+  goMs: number;
+  /** computer driver without collisions (a ghost) */
+  aiAlpha: number;
+  /** name tag over a computer driver up to this distance */
+  labelM: number;
+  /** a tap this close to a start on the phone map navigates there */
+  mapTapPx: number;
   /** collisions on (chapter 6a) */
   readonly derby: TuningRaceDerby;
   readonly ai: TuningRaceAi;
 
   constructor(r: R) {
+    this.stageM = r.d('stage_m');
+    this.targetM = r.d('target_m');
+    this.lapsMax = r.i('laps_max');
+    this.lenM = new TuningRaceLenM(r.sub('len_m'));
+    this.viaSearchM = r.d('via_search_m');
+    this.cpEveryM = r.d('cp_every_m');
+    this.cpTurnRad = r.d('cp_turn_rad');
+    this.cpRadiusM = r.d('cp_radius_m');
+    this.gridLenM = r.d('grid_len_m');
+    this.gridRowM = r.d('grid_row_m');
+    this.gridWidthM = r.d('grid_width_m');
+    this.gridTurnRad = r.d('grid_turn_rad');
+    this.turnMaxRad = r.d('turn_max_rad');
     this.field = r.i('field');
     this.offerS = r.i('offer_s');
     this.gatherS = r.i('gather_s');
@@ -14987,12 +15049,40 @@ export class TuningRace {
     this.lineFarAlpha = r.d('line_far_alpha');
     this.points = r.il('points');
     this.license = r.il('license');
+    this.gridZoneM = r.d('grid_zone_m');
+    this.projectWindowM = r.d('project_window_m');
+    this.missedCpM = r.d('missed_cp_m');
+    this.wrongWayRad = r.d('wrong_way_rad');
+    this.wrongWayMinMps = r.d('wrong_way_min_mps');
+    this.markerM = r.d('marker_m');
+    this.towerRowsPortrait = r.i('tower_rows_portrait');
+    this.podiumS = r.d('podium_s');
+    this.beepHz = r.d('beep_hz');
+    this.beepMs = r.i('beep_ms');
+    this.goHz = r.d('go_hz');
+    this.goMs = r.i('go_ms');
+    this.aiAlpha = r.d('ai_alpha');
+    this.labelM = r.d('label_m');
+    this.mapTapPx = r.d('map_tap_px');
     this.derby = new TuningRaceDerby(r.sub('derby'));
     this.ai = new TuningRaceAi(r.sub('ai'));
   }
 
   toJson(): Record<string, unknown> {
     return {
+      stage_m: this.stageM,
+      target_m: this.targetM,
+      laps_max: this.lapsMax,
+      len_m: this.lenM.toJson(),
+      via_search_m: this.viaSearchM,
+      cp_every_m: this.cpEveryM,
+      cp_turn_rad: this.cpTurnRad,
+      cp_radius_m: this.cpRadiusM,
+      grid_len_m: this.gridLenM,
+      grid_row_m: this.gridRowM,
+      grid_width_m: this.gridWidthM,
+      grid_turn_rad: this.gridTurnRad,
+      turn_max_rad: this.turnMaxRad,
       field: this.field,
       offer_s: this.offerS,
       gather_s: this.gatherS,
@@ -15014,8 +15104,43 @@ export class TuningRace {
       line_far_alpha: this.lineFarAlpha,
       points: this.points,
       license: this.license,
+      grid_zone_m: this.gridZoneM,
+      project_window_m: this.projectWindowM,
+      missed_cp_m: this.missedCpM,
+      wrong_way_rad: this.wrongWayRad,
+      wrong_way_min_mps: this.wrongWayMinMps,
+      marker_m: this.markerM,
+      tower_rows_portrait: this.towerRowsPortrait,
+      podium_s: this.podiumS,
+      beep_hz: this.beepHz,
+      beep_ms: this.beepMs,
+      go_hz: this.goHz,
+      go_ms: this.goMs,
+      ai_alpha: this.aiAlpha,
+      label_m: this.labelM,
+      map_tap_px: this.mapTapPx,
       derby: this.derby.toJson(),
       ai: this.ai.toJson(),
+    };
+  }
+}
+
+export class TuningRaceLenM {
+  short: number[];
+  eight: number[];
+  grand: number[];
+
+  constructor(r: R) {
+    this.short = r.il('short');
+    this.eight = r.il('eight');
+    this.grand = r.il('grand');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      short: this.short,
+      eight: this.eight,
+      grand: this.grand,
     };
   }
 }
@@ -15041,6 +15166,10 @@ export class TuningRaceDerby {
   /** … at most */
   aiHitMaxMs: number;
   cleanMax: number;
+  /** client: two hits of one computer driver closer than this count once */
+  hitGapMs: number;
+  /** client: a wrecked computer driver disappears after this */
+  wreckHideS: number;
 
   constructor(r: R) {
     this.hp = r.i('hp');
@@ -15058,6 +15187,8 @@ export class TuningRaceDerby {
     this.aiHitMsPerDms = r.i('ai_hit_ms_per_dms');
     this.aiHitMaxMs = r.i('ai_hit_max_ms');
     this.cleanMax = r.i('clean_max');
+    this.hitGapMs = r.i('hit_gap_ms');
+    this.wreckHideS = r.d('wreck_hide_s');
   }
 
   toJson(): Record<string, unknown> {
@@ -15077,48 +15208,10 @@ export class TuningRaceDerby {
       ai_hit_ms_per_dms: this.aiHitMsPerDms,
       ai_hit_max_ms: this.aiHitMaxMs,
       clean_max: this.cleanMax,
+      hit_gap_ms: this.hitGapMs,
+      wreck_hide_s: this.wreckHideS,
     };
   }
-
-  /** Value by YAML key, undefined when the key is unknown. */
-  get(key: string): number | undefined {
-    switch (key) {
-      case 'hp':
-        return this.hp;
-      case 'dv_min':
-        return this.dvMin;
-      case 'dmg_per_dms':
-        return this.dmgPerDms;
-      case 'side_pm':
-        return this.sidePm;
-      case 'wall_pm':
-        return this.wallPm;
-      case 'slow_from':
-        return this.slowFrom;
-      case 'slow_pm':
-        return this.slowPm;
-      case 'extrap_ms':
-        return this.extrapMs;
-      case 'stale_ms':
-        return this.staleMs;
-      case 'grace_s':
-        return this.graceS;
-      case 'dmg_rate_s':
-        return this.dmgRateS;
-      case 'ai_hits_max':
-        return this.aiHitsMax;
-      case 'ai_hit_ms_per_dms':
-        return this.aiHitMsPerDms;
-      case 'ai_hit_max_ms':
-        return this.aiHitMaxMs;
-      case 'clean_max':
-        return this.cleanMax;
-      default:
-        return undefined;
-    }
-  }
-
-  static readonly keys = ['hp', 'dv_min', 'dmg_per_dms', 'side_pm', 'wall_pm', 'slow_from', 'slow_pm', 'extrap_ms', 'stale_ms', 'grace_s', 'dmg_rate_s', 'ai_hits_max', 'ai_hit_ms_per_dms', 'ai_hit_max_ms', 'clean_max'] as const;
 }
 
 export class TuningRaceAi {

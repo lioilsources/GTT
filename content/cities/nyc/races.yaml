@@ -1,0 +1,31 @@
+# Race tracks of New York (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: nyc_midtown
+    kind: short
+    note: "Midtown: up 6th Avenue past Bryant Park, east on 50th past Rockefeller Center and St. Patrick's, down Lexington to the Chrysler Building, west on 42nd past Grand Central. Times Square is a block off the line (6th to 8th Avenue run the wrong way)."
+    start: {a: "6th Avenue", b: "West 42nd Street"}
+    via:
+      - {a: "6th Avenue", b: "West 50th Street"}
+      - {a: "Lexington Avenue", b: "East 50th Street"}
+      - {a: "Lexington Avenue", b: "East 42nd Street"}
+  - id: nyc_broadway_eight
+    kind: eight
+    note: "Broadway: north loop around Times Square and Madison Square Garden, south loop past the Empire State and Flatiron buildings; crossing at Herald Square (6th Avenue × 34th Street)."
+    start: {a: "6th Avenue", b: "West 40th Street"}
+    via:
+      - {a: "6th Avenue", b: "West 42nd Street"}
+      - {a: "7th Avenue", b: "West 42nd Street"}
+      - {a: "7th Avenue", b: "West 34th Street"}
+      - {a: "5th Avenue", b: "West 34th Street"}
+      - {a: "5th Avenue", b: "West 23rd Street"}
+      - {a: "6th Avenue", b: "West 23rd Street"}
+  - id: nyc_manhattan_grand
+    kind: grand
+    note: "Around Lower Manhattan: past City Hall to the Brooklyn Bridge, up the East River on South Street and FDR Drive, across Houston Street, down the Hudson on West Street past One World Trade Center. Hudson Yards, Carnegie Hall and the UN would make the loop longer than race.len_m.grand."
+    start: {a: "Chambers Street", b: "West Broadway"}
+    via:
+      - {a: "Chambers Street", b: "Centre Street"}
+      - {a: "South Street", b: "Dover Street"}
+      - {a: "FDR Drive", b: "East Houston Street"}
+      - {a: "West Street", b: "West Houston Street"}

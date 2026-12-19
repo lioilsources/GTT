@@ -1,0 +1,38 @@
+# Race tracks of Prague (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: prague_new_town
+    kind: short
+    note: "New Town: Resslova past the Dancing House to Karlovo náměstí, Ječná, up Legerova past the National Museum, back down Žitná. The Old Town core has no kept roads (pedestrian zones), so the National Theatre, Rudolfinum, Municipal House and Main Station are off this loop."
+    start: {a: "Myslíkova", b: "Masarykovo nábřeží"}
+    via:
+      - {a: "Resslova", b: "Jiráskovo náměstí"}
+      - {a: "Resslova", b: "Karlovo náměstí"}
+      - {a: "Ječná", b: "Sokolská"}
+      - {a: "Legerova", b: "Vinohradská"}
+      - {a: "Žitná", b: "Mezibranská"}
+      - {a: "Žitná", b: "Karlovo náměstí"}
+  - id: prague_vinohrady_eight
+    kind: eight
+    note: "New Town and Vinohrady: west loop by the river (Myslíkova, Masarykovo nábřeží, Resslova, Ječná), east loop past the National Museum and náměstí Míru (Vinohradská, Italská, Anglická); crossing at Legerova × Žitná × Anglická. Replaces the castle eight: the castle hill has one way down (Chotkova), Letenská and Nerudova run one way and Mánesův most ends at kept roads, so no castle eight fits race.len_m.eight."
+    start: {a: "Žitná", b: "Štěpánská"}
+    via:
+      - {a: "Myslíkova", b: "Masarykovo nábřeží"}
+      - {a: "Resslova", b: "Karlovo náměstí"}
+      - {a: "Ječná", b: "Sokolská"}
+      - {a: "Legerova", b: "Vinohradská"}
+      - {a: "Vinohradská", b: "Italská"}
+      - {a: "Italská", b: "Anglická"}
+      - {a: "Anglická", b: "Legerova"}
+  - id: prague_grand
+    kind: grand
+    note: "Big Prague loop: from Karlovo náměstí past the Dancing House down the embankment to Vyšehrad, through Nusle up Bělehradská to náměstí Míru, Italská to Vítkov (Seifertova), down the Wilsonova main road past the Main Station and the National Museum, back along Žitná. The west bank (Újezd under Petřín, Malá Strana, Letná) is left out: the only way north through Malá Strana is Letenská, where the autopilot gets stuck at Josefská (rescues), and a loop with Letná is longer than race.len_m.grand."
+    start: {a: "Žitná", b: "Karlovo náměstí"}
+    via:
+      - {a: "Myslíkova", b: "Masarykovo nábřeží"}
+      - {a: "Rašínovo nábřeží", b: "Palackého most"}
+      - {a: "Jaromírova", b: "Na Slupi"}
+      - {a: "Bělehradská", b: "Rumunská"}
+      - {a: "náměstí Míru", b: "Rumunská"}
+      - {a: "Italská", b: "Seifertova"}
+      - {a: "Wilsonova", b: "Vinohradská"}

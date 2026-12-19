@@ -1,0 +1,13 @@
+{
+  "module": "race",
+  "name": "wrong_way",
+  "inputs": [
+    {"t": 0, "track_m": [0, 0, 150, 0, 150, 100, -150, 100, -150, 0], "cps_m": [0, 150, 250, 400, 550, 650], "grid_m": [[-8, 2, 0], [-8, -2, 0], [-16, 2, 0], [-16, -2, 0], [-24, 2, 0], [-24, -2, 0], [-32, 2, 0], [-32, -2, 0]], "staging_m": [-60, 0, 0], "half_width_m": 5, "laps": 2, "seed": 7, "tier": 0, "collisions": false, "start": "grid", "op": "stop"},
+    {"t": 30, "op": "along", "speed_mps": 15},
+    {"t": 36, "op": "reverse", "speed_mps": 10}
+  ],
+  "expect": {
+    "wrong_way_after_s": {"value": 1.98, "tol": 0.02},
+    "off_track": {"value": 0, "tol": 0}
+  }
+}

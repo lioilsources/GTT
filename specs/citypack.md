@@ -1,6 +1,6 @@
 # Citypack – formát balíčku města
 
-**version: 7** · P0 · schéma `tools/citypack/proto/citypack.proto` (`format_version` 1)
+**version: 8** · P0 · schéma `tools/citypack/proto/citypack.proto` (`format_version` 1)
 
 ## Účel
 Jeden balíček města, který čtou oba klienti. Staví ho `citypack` (Go), čte F (`world_engine`) i W.
@@ -39,6 +39,50 @@ R = 6 371 008,8 m), v souborech decimetry `sint32`. Ploché seznamy `x0, y0, x1,
 - Trajekty (v7): `ferries.pb` (`FerryRoutes`: jméno, lomená čára v dm, hladina `z_dm`), trasy
   lodí jako kulisy (`specs/nature.md` v2 „Lodě“). Balíček bez souboru = žádné lodě; klient bez
   podpory soubor ignoruje.
+
+- Tratě závodů (v8): `races.pb` (`Races`), viz „Tratě“. Balíček bez souboru = město bez závodů;
+  klient bez podpory soubor ignoruje.
+
+## Tratě (v8, Prompts/10 kap. 4)
+Zdroj `content/cities/<město>/races.yaml` (`schema/races.schema.json`), pořadí v souboru je součást
+protokolu (jen přidávat na konec; `metro gen` dá serveru seznam id v tomto pořadí, `City.Races`).
+Krok `races` běží po `pack` nad hotovým `graph.pb` a `landmarks.pb` balíčku a zapíše `races.pb`.
+
+**Stavba.** Bod `{a, b}` = uzly, kde se potkají ponechané hrany pojmenované `a` i `b` (start: uzel
+s nejmenším indexem; průjezdní bod: kterýkoli z nich, platí ten, ke kterému vede nejlevnější cesta).
+Bod-památka = nejbližší ponechaná hrana do `race.via_search_m` od kotvy památky (`landmarks.pb`),
+trasa ji musí projet celou v povoleném směru. Úsek = Dijkstra po orientovaných hranách (hrana `i`
+ve směru from→to je `2i`, opačně `2i+1`), cena podle `specs/route.md` (`floor` délky segmentů v dm ×
+`route.class_cost`), fronta podle (cena, orientovaná hrana), zlepšení jen ostře menší cenou. Jen
+ponechané hrany bez `stairs` a `micro_only`, jednosměrky platí, žádná orientovaná hrana použitá dřív
+na téže trati, žádná zatáčka na uzlu ostřejší než `race.turn_max_rad` (směr posledního a prvního
+nenulového segmentu); poslední úsek zpět na start musí navázat na první hranu kola stejně.
+
+**`Race`.** `edges` = orientované hrany od startovní čáry (`i`, nebo `−i−1` proti směru `points`
+hrany), `points` = uzavřená lomená čára kola v dm (poslední bod = první = start), `layers` = vrstva
+v každém bodě (`layer_from`, od poloviny délky hrany `layer_to`), `length_dm`, `laps` =
+`clamp(round(race.target_m / délka), 1, race.laps_max)`, pokud definice nedá `laps`.
+Kontroly (`Checkpoint`: `s_dm`, bod, směr, vrstva): 0 = startovní čára; pak každý uzel trati, kde se
+směr od bodu `race.cp_radius_m` před uzlem k uzlu a od uzlu k bodu `race.cp_radius_m` za ním změní
+o víc než `race.cp_turn_rad` (ne blíž než `cp_radius_m` k předchozí kontrole ani ke konci kola);
+mezera mezi kontrolami (i poslední ke konci kola) delší než `race.cp_every_m` se rovnoměrně doplní.
+Rošt `grid`: místo `i` = řada `i / 2` ve vzdálenosti `(řada + 1) · race.grid_row_m` před čárou na
+trati, sloupec `i % 2` posunutý o `lane_width_m / 2` vlevo (0) nebo vpravo (1), směr trati. Nájezd
+`staging` = bod trati `race.stage_m` před čárou. Otisk `fp` = fnv1a32 nad `edges` (každá hodnota
+4 bajty little-endian, dvojkový doplněk).
+
+**Validace** (krok `races` i `validate`; chyba = balíček se nevydá): kolo je uzavřené a navazuje,
+délka v pásmu `race.len_m.<druh>`, žádná orientovaná hrana dvakrát, jen ponechané hrany v povoleném
+směru, žádná zatáčka nad `race.turn_max_rad` (ani přes start), křížení = uzly projeté víc než jednou
+spojené společnými hranami trati: `short` a `grand` 0, `eight` právě 1. Posledních `race.grid_len_m`
+před čárou se směr neodchýlí o `race.grid_turn_rad` a hrany tam mají 2 pruhy v jednom směru (u
+obousměrné 4) nebo šířku aspoň `race.grid_width_m`. Průjezd autopilotem (`specs/bench.md`, kolo
+a 200 m za čárou, 0 `respawns`, 0 vyproštění, 0 pádů do vody) hlídá test W
+`web/test/raceTracks.test.ts` nad sestavenými balíčky.
+
+**Náhled.** `races` i `preview` kreslí `run/citypack/<město>/preview/race_<id>.png`: okolí trati,
+čára kola (mosty tmavě, tunely oranžově), šipky směru, startovní čára, rošt, nájezd, kontroly
+a jména památek. `CITYPACK_RACE_STREETS=1` vypíše ulice trati za sebou.
 
 ## Hraniční případy
 - Uzel s `border` = silnice opouští oblast, kreslí se uzavírka.

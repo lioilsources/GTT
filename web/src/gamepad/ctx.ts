@@ -1,12 +1,14 @@
 /**
  * Context buttons for X / Y (specs/gamepad.md "Akce jízdy"): the visible ones in the order Zvednout >
- * Foťák > Bar / Koupit > Hrát > Přesednout / Garáž > Metro / Trajekt > Na silnici. `ctx1` presses the
+ * Foťák > Bar / Koupit > Zpět na trať > Vypsat závod > Hrát > Přesednout / Garáž > Metro / Trajekt > Na silnici. `ctx1` presses the
  * first, `ctx2` the second (without one the phone opens in the Map app).
  */
 export const CTX_ORDER = [
   'booth-answer', // booths: Zvednout
   'photo-open', // photo: Foťák
   'shop-open', // shops: Bar / Koupit
+  'race-track', // race: Zpět na trať (specs/raceworld.md)
+  'race-announce', // race: Vypsat závod at a start line
   'loop-play', // loop: Hrát
   'car-action', // cars: Přesednout / Garáž
   'travel-metro', // travel: Metro / Trajekt

@@ -5,7 +5,7 @@ import { DialogueSession, setDialogueSession } from '../dialogue/session';
 import type { DriveWorld } from '../drive/driveWorld';
 import type { Locale, MessageKey } from '../gen/i18n';
 import { carIdValues, minigameCatalog, type MinigameId } from '../gen/ids';
-import type { MinigameResult, NpcPack, Save } from '../gen/schema';
+import type { MinigameResult, NpcPack, Save, SaveRace } from '../gen/schema';
 import type { Tuning } from '../gen/tuning';
 import type { TableSeat, WorldMinigame, WorldStartOpts } from '../minigames/api';
 import { h } from '../minigames/dom';
@@ -15,7 +15,7 @@ import type { PassportHud } from '../passport/hud';
 import type { PhoneApi } from '../phone';
 import type { City } from '../world/model';
 import { loopDifficulty, LoopBook, opponentIndex, spotInReach, type LoopOutcome, type LoopSpot } from './logic';
-import { composeSave, freshSave, normalizeSave, saveConfig } from './save';
+import { composeSave, emptyRace, freshSave, normalizeSave, saveConfig } from './save';
 import { BrowserSaveStore, type SaveStore } from './store';
 import { mountLoopResult } from './ui';
 
@@ -82,6 +82,10 @@ export interface LoopApi {
   readonly savedGarage: GarageSave;
   /** Live upgrades and looks for the save (set by the garage; null = keep the loaded ones). */
   garage: (() => GarageSave) | null;
+  /** Races of the loaded save (specs/save.md v5, specs/race.md); the race module reads them. */
+  readonly savedRace: SaveRace;
+  /** Live race part for the save (set by the race module; null = keep the loaded one). */
+  race: (() => SaveRace) | null;
   /** Spots where "Hrát" never shows (bars with a minigame: the game is in the bar card, specs/shops.md). */
   noPlay: Set<string>;
   /** The seed of the next game at a spot, or null for a random one (a Spolu challenge, specs/coop.md v5). */
@@ -124,6 +128,7 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
   let savedStations: string[] = [];
   let savedSouvenirs: string[] = [];
   let savedGarage: GarageSave = { upgrades: {}, looks: {} };
+  let savedRace: SaveRace = emptyRace();
 
   // ---------- save
   const snapshot = (): Save => {
@@ -141,6 +146,7 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
       stations: api.stations ? api.stations() : savedStations,
       souvenirs: api.souvenirs ? api.souvenirs() : savedSouvenirs,
       ...(api.garage ? api.garage() : savedGarage),
+      race: api.race ? api.race() : savedRace,
     });
   };
   const restore = (s: Save): void => {
@@ -153,6 +159,7 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
     savedStations = [...(s.stations ?? [])];
     savedSouvenirs = [...(s.souvenirs ?? [])];
     savedGarage = { upgrades: s.upgrades ?? {}, looks: s.looks ?? {} };
+    savedRace = s.race ?? emptyRace();
     if (npc) {
       const known = new Set(npc.pack.characters.map((c) => c.id));
       const skits = new Set(npc.pack.skits.map((k) => k.id));
@@ -366,6 +373,10 @@ export async function installLoop(env: LoopEnv): Promise<LoopApi> {
       return savedGarage;
     },
     garage: null,
+    get savedRace() {
+      return savedRace;
+    },
+    race: null,
     noPlay: new Set(),
     seedFor: null,
     gate: null,
