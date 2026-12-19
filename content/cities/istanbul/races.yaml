@@ -1,0 +1,29 @@
+# Race tracks of Istanbul (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: istanbul_galata
+    kind: short
+    note: "Golden Horn at Galata: east on Tersane Caddesi along the Golden Horn, up Refik Saydam to Şişhane, Bedrettin and Meşrutiyet, down Okçu Musa and Bankalar past the Galata Tower to Karaköy. Swapped with the eight: the two-bridge loop (Galata Bridge, Atatürk Bridge) has no crossing and no straight for the grid, and both bridges are on the grand loop; Sultanahmet's one-way streets cross themselves at Aksakal, so Sultanahmet is the eight."
+    start: {a: "Evliya Çelebi Caddesi", b: "Refik Saydam Caddesi"}
+    via:
+      - {a: "Bedrettin Sokağı", b: "Kıblelizade Sokağı"}
+      - {a: "Okçu Musa Caddesi", b: "Bankalar Caddesi"}
+  - id: istanbul_sultanahmet
+    kind: eight
+    note: "Sultanahmet: the sea walls on Kennedy Caddesi, up Kadırga Limanı and Piyer Loti, down Peykhane past the Hippodrome, Küçük Ayasofya and Torun past the Blue Mosque, Akbıyık and Ishakpaşa back to the coast; crossing at Aksakal × Küçük Ayasofya. Hagia Sophia, Topkapı and Sirkeci have no kept road within race.via_search_m, and a loop round Seraglio Point is longer than race.len_m.eight."
+    start: {a: "Torun Sokağı", b: "Akbıyık Caddesi"}
+    via:
+      - {a: "Kennedy Caddesi", b: "Ahırkapı İskele Sokağı"}
+      - {a: "Kadırga Limanı Caddesi", b: "Piyer Loti Caddesi"}
+      - hippodrome
+      - blue_mosque
+  - id: istanbul_bosphorus
+    kind: grand
+    note: "Bosphorus and Golden Horn: along the Bosphorus on Meclis-i Mebusan from Tophane to Kabataş, up Kadırgalar behind Dolmabahçe Palace, Asker Ocağı and Cumhuriyet to Taksim Square, Tarlabaşı and Refik Saydam down to the Atatürk Bridge, Ragıp Gümüşpala to Eminönü and round Sirkeci, back over the Galata Bridge to Karaköy. Ortaköy is a dead end (the coast road ends at the area edge, back only the same way); Beşiktaş forces a U-turn and made the loop longer than race.len_m.grand; the turn from Ragıp Gümüşpala straight onto the Galata Bridge is a hairpin where the autopilot gets stuck, so the loop turns round at Sirkeci. A loop over both continents (15 Temmuz bridge and the Eurasia Tunnel, the only second crossing in the graph) is about 21 km."
+    start: {a: "Kemeraltı Caddesi", b: "Meclis-i Mebusan Caddesi"}
+    via:
+      - {a: "Bayıldım Caddesi", b: "Kadırgalar Caddesi"}
+      - {a: "Tarlabaşı Bulvarı", b: "Cumhuriyet Caddesi"}
+      - {a: "Tarlabaşı Bulvarı", b: "Refik Saydam Caddesi"}
+      - {a: "Ragıp Gümüşpala Caddesi", b: "Ordinaryüs Prof. Cemil Bilsel Caddesi"}
+      - {a: "Ankara Caddesi", b: "Reşadiye Caddesi"}

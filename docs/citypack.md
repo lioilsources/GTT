@@ -79,6 +79,48 @@ Letenskou, kde autopilot u Josefské uvízne (3 vyproštění). Proto `prague_ne
 křížení Legerova × Žitná × Anglická) a `prague_grand` 8,8 km (nábřeží, Vyšehrad, Nusle,
 náměstí Míru, Vítkov, magistrála kolem Hlavního nádraží a Národního muzea; bez Petřína a Letné).
 
+**Tokio (R3, 2026-12-19).** `tokyo_ginza` 2,8 km × 2 (Harumi-dōri kolem Kabuki-za k trhu Tsukiji,
+Shin-ōhashi-dōri u Hama-rikyū, zpět Chūō-dōri kolem hodinové věže), `tokyo_palace_eight` 4,4 km × 2
+(smyčka kolem Parlamentu a Sakuradamonu po palácovém příkopu a smyčka Hibiya-dōri, Sotobori-dōri;
+křížení Sakurada-dōri × Kokkai-dōri; Tokyo Tower a Roppongi jsou o 2 km jižněji a osmičku by
+protáhly přes 6 km), `tokyo_sumida_grand` 9,3 km (Ueno, Asakusa-dōri k Asakuse, přes Sumidu ke
+Skytree, zpět Kasuga-dōri a mostem Kuramae; bez nádraží, Nihonbashi, Kokugikanu a Kachidoki, jinak
+přes 12 km nebo s křížením).
+
+**Moskva (R3, 2026-12-19).** `moscow_manege` 2,9 km × 2 (Borovická věž, Mochovaja kolem Manéže,
+Vozdviženka, Nikitský bulvár, Znamenka; celý okruh kolem Kremlu má kvůli jednosměrnému Kremelskému
+nábřeží a okruhu Kitaj-gorodu nejméně 4,1 km), `moscow_zamoskvorechye` 4,9 km × 1 (Jakimanka,
+Kadaševské nábřeží, Ordynka, Žitnaja; křížení Ordynka × Kadaševskaja; přes řeku by osmička měla
+6,5 km, Bolšoj Kamennyj most z Kremelského nábřeží nenajede) a `moscow_garden_ring` 11,6 km
+(Sadový okruh od Kudrinské k Rudé bráně, Mjasnickaja, Lubjanka, nábřeží pod Kremlem a Zarjadjem,
+Mochovaja; bez MID, Gorkého parku a Kotělnické, celý Sadový okruh má 15 km).
+
+**Istanbul (R3, 2026-12-19).** `istanbul_galata` 2,1 km × 3 (Tersane podél Zlatého rohu, Şişhane,
+dolů Okçu Musa a Bankalar kolem Galatské věže), `istanbul_sultanahmet` 3,7 km × 2 (mořské hradby na
+Kennedy Caddesi, Hippodrom, Modrá mešita; křížení Aksakal × Küçük Ayasofya). Osmička a krátký okruh
+si vyměnily téma: smyčka přes oba mosty nemá křížení ani rovinku pro rošt a jednosměrky Sultanahmetu
+se samy kříží; Hagia Sophia, Topkapı a Sirkeci nemají ponechanou silnici do 150 m.
+`istanbul_bosphorus` 9,8 km (Bosporem z Tophane do Kabataş, Taksim, Atatürkův most, Eminönü
+s otočkou u Sirkeci, Galatský most); okruh přes oba kontinenty (most 15 Temmuz a tunel Avrasya) má
+asi 21 km a Ortaköy je slepý. Vlásenku z Ragıp Gümüşpala rovnou na Galatský most autopilot neprojede.
+
+**Rio de Janeiro (R3, 2026-12-19).** `rio_copacabana` 3,1 km × 2 (Avenida Atlântica, Figueiredo de
+Magalhães, Nossa Senhora de Copacabana do Leme, Princesa Isabel); `rio_arpoador_eight` 4,9 km × 1
+místo osmičky Lagoa a Ipanema (okruh kolem Lagoy má sám asi 6,5 km a Ipanema má ponechané příčné
+ulice jen na koncích): Joaquim Nabuco, Vieira Souto, Francisco Otaviano pod Arpoadorem a Copacabana,
+křížení Nossa Senhora de Copacabana × Joaquim Nabuco; `rio_centro_grand` 11,5 km (Lapa, Mem de Sá
+kolem Sambadromu, tunel Santa Bárbara na jih, Botafogo, Senador Vergueiro, Catete, Glória,
+Beira-Mar; tunelem na sever autopilot u severního portálu uvízne, Městské divadlo, Muzeum zítřka
+a nábřeží Flamenga by trať prodloužily přes 12 km).
+
+**Hongkong (R3, 2026-12-19).** `hongkong_central` 2,8 km × 3 (Hollywood Road kolem Man Mo a Tai Kwun,
+Wyndham, Ice House Street, Queen's Road Central; Garden Road vede jen dolů a smyčka přes ni nebo přes
+přístaviště je delší než 3,5 km), `hongkong_kowloon_eight` 5,3 km × 1 (osa Nathan Road, jižní smyčka
+ke Clock Tower a Cultural Centre, severní k Temple Street; křížení Nathan × Austin Road) a
+`hongkong_island_grand` 10,1 km (Gloucester Road kolem Noonday Gun k Victoria Parku, Queen's Road
+East, serpentina Cotton Tree Drive a Garden Road; balíček má jen jeden tubus Cross-Harbour Tunnel
+a Peak Road na vrcholu končí, takže chybí okruh přes přístav i přes Peak).
+
 ## Terén (M5, `specs/terrain.md`)
 
 `city.yaml`: `elevation_sources` (pořadí = priorita): `local` čte první `content/cities/<id>/dem/*.asc`
