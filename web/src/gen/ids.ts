@@ -107,3 +107,29 @@ export const minigameCatalog: Record<MinigameId, MinigameMeta> = {
   carrom: { id: 'carrom', engine: 'flick', targetLengthS: 360, cities: ['mumbai'], casinoLike: false },
   kriket: { id: 'kriket', engine: 'sport', targetLengthS: 240, cities: ['sydney'], casinoLike: false },
 };
+
+/** Race track ids per city in races.yaml order (specs/racecups.md). */
+export const raceTrackIds: Record<CityId, readonly string[]> = {
+  nyc: ['nyc_midtown', 'nyc_broadway_eight', 'nyc_manhattan_grand'],
+  prague: ['prague_new_town', 'prague_vinohrady_eight', 'prague_grand'],
+  tokyo: ['tokyo_ginza', 'tokyo_palace_eight', 'tokyo_sumida_grand'],
+  moscow: ['moscow_manege', 'moscow_zamoskvorechye', 'moscow_garden_ring'],
+  istanbul: ['istanbul_galata', 'istanbul_sultanahmet', 'istanbul_bosphorus'],
+  rio: ['rio_copacabana', 'rio_arpoador_eight', 'rio_centro_grand'],
+  hongkong: ['hongkong_central', 'hongkong_kowloon_eight', 'hongkong_island_grand'],
+  havana: ['havana_old_town', 'havana_vedado_eight', 'havana_malecon_grand'],
+  paris: ['paris_louvre_opera', 'paris_seine_eight', 'paris_tour_grand'],
+  london: ['london_westminster', 'london_bridges_eight', 'london_grand'],
+  berlin: ['berlin_tiergarten', 'berlin_linden_eight', 'berlin_wall_grand'],
+  rome: ['rome_colosseum', 'rome_tiber_eight', 'rome_seven_hills_grand'],
+  tehran: ['tehran_laleh_park', 'tehran_valiasr_eight', 'tehran_grand'],
+  jakarta: ['jakarta_monas', 'jakarta_kota_tua_eight', 'jakarta_grand'],
+  buenosaires: ['buenosaires_9_de_julio', 'buenosaires_puerto_madero_eight', 'buenosaires_grand'],
+  mexicocity: ['mexicocity_condesa', 'mexicocity_reforma_eight', 'mexicocity_grand'],
+  bangkok: ['bangkok_rattanakosin', 'bangkok_yaowarat_eight', 'bangkok_grand'],
+  mumbai: [],
+  sydney: [],
+  miami: [],
+  cairo: [],
+  seoul: [],
+};

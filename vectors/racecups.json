@@ -1,0 +1,1186 @@
+{
+ "module": "racecups",
+ "specVersion": 1,
+ "$comment": "specs/racecups.md v1, recorded by client W (web/src/race/trophies.ts).",
+ "cases": [
+  {
+   "name": "empty saves and a city without tracks",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "op": "summary",
+      "owned": [
+       "nyc",
+       "prague"
+      ],
+      "cities": [
+       {
+        "city": "nyc",
+        "tracks": [
+         "nyc_midtown",
+         "nyc_broadway_eight",
+         "nyc_manhattan_grand"
+        ],
+        "race": null
+       },
+       {
+        "city": "prague",
+        "tracks": [
+         "prague_new_town",
+         "prague_vinohrady_eight",
+         "prague_grand"
+        ]
+       },
+       {
+        "city": "mumbai",
+        "tracks": [],
+        "race": {
+         "pts": 0,
+         "starts": 0,
+         "finishes": 0,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {}
+        }
+       }
+      ]
+     },
+     "state": {
+      "starts": 0,
+      "finishes": 0,
+      "wins": 0,
+      "podiums": 0,
+      "fastest": 0,
+      "held": 0,
+      "takedowns": 0,
+      "clean": 0,
+      "pts": 0,
+      "gold": 0,
+      "silver": 0,
+      "bronze": 0,
+      "tracks": 6,
+      "masters": 0,
+      "tour": {
+       "done": 0,
+       "of": 2,
+       "got": false
+      },
+      "cities": [
+       {
+        "city": "nyc",
+        "cups": [
+         0,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 0
+       },
+       {
+        "city": "prague",
+        "cups": [
+         0,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 0
+       }
+      ],
+      "got": []
+     }
+    },
+    {
+     "action": {
+      "op": "summary",
+      "owned": [],
+      "cities": []
+     },
+     "state": {
+      "starts": 0,
+      "finishes": 0,
+      "wins": 0,
+      "podiums": 0,
+      "fastest": 0,
+      "held": 0,
+      "takedowns": 0,
+      "clean": 0,
+      "pts": 0,
+      "gold": 0,
+      "silver": 0,
+      "bronze": 0,
+      "tracks": 0,
+      "masters": 0,
+      "tour": {
+       "done": 0,
+       "of": 0,
+       "got": false
+      },
+      "cities": [],
+      "got": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "cups, invalid cup values and a foreign track",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "op": "summary",
+      "owned": [
+       "nyc"
+      ],
+      "cities": [
+       {
+        "city": "nyc",
+        "tracks": [
+         "nyc_midtown",
+         "nyc_broadway_eight",
+         "nyc_manhattan_grand"
+        ],
+        "race": {
+         "pts": 18,
+         "starts": 4,
+         "finishes": 3,
+         "wins": 1,
+         "podiums": 2,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {
+          "nyc_midtown": 1,
+          "nyc_broadway_eight": 3,
+          "nyc_manhattan_grand": 0,
+          "prague_grand": 1,
+          "nyc_gone": 2
+         }
+        }
+       }
+      ]
+     },
+     "state": {
+      "starts": 4,
+      "finishes": 3,
+      "wins": 1,
+      "podiums": 2,
+      "fastest": 0,
+      "held": 0,
+      "takedowns": 0,
+      "clean": 0,
+      "pts": 18,
+      "gold": 1,
+      "silver": 0,
+      "bronze": 1,
+      "tracks": 3,
+      "masters": 0,
+      "tour": {
+       "done": 1,
+       "of": 1,
+       "got": true
+      },
+      "cities": [
+       {
+        "city": "nyc",
+        "cups": [
+         1,
+         3,
+         0
+        ],
+        "master": false,
+        "finishes": 3
+       }
+      ],
+      "got": [
+       "cup:nyc_midtown:1",
+       "cup:nyc_broadway_eight:3",
+       "tour"
+      ]
+     }
+    },
+    {
+     "action": {
+      "op": "summary",
+      "owned": [
+       "nyc"
+      ],
+      "cities": [
+       {
+        "city": "nyc",
+        "tracks": [
+         "nyc_midtown",
+         "nyc_broadway_eight",
+         "nyc_manhattan_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 1,
+         "finishes": 0,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {
+          "nyc_midtown": 4,
+          "nyc_broadway_eight": -1,
+          "nyc_manhattan_grand": 2.5
+         }
+        }
+       }
+      ]
+     },
+     "state": {
+      "starts": 1,
+      "finishes": 0,
+      "wins": 0,
+      "podiums": 0,
+      "fastest": 0,
+      "held": 0,
+      "takedowns": 0,
+      "clean": 0,
+      "pts": 0,
+      "gold": 0,
+      "silver": 0,
+      "bronze": 0,
+      "tracks": 3,
+      "masters": 0,
+      "tour": {
+       "done": 0,
+       "of": 1,
+       "got": false
+      },
+      "cities": [
+       {
+        "city": "nyc",
+        "cups": [
+         0,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 0
+       }
+      ],
+      "got": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "city master",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "op": "summary",
+      "owned": [
+       "nyc",
+       "prague"
+      ],
+      "cities": [
+       {
+        "city": "nyc",
+        "tracks": [
+         "nyc_midtown",
+         "nyc_broadway_eight",
+         "nyc_manhattan_grand"
+        ],
+        "race": {
+         "pts": 30,
+         "starts": 3,
+         "finishes": 3,
+         "wins": 3,
+         "podiums": 3,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {
+          "nyc_midtown": 1,
+          "nyc_broadway_eight": 1,
+          "nyc_manhattan_grand": 1
+         }
+        }
+       },
+       {
+        "city": "prague",
+        "tracks": [
+         "prague_new_town",
+         "prague_vinohrady_eight",
+         "prague_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 3,
+         "finishes": 3,
+         "wins": 2,
+         "podiums": 3,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {
+          "prague_new_town": 1,
+          "prague_vinohrady_eight": 1,
+          "prague_grand": 2
+         }
+        }
+       }
+      ]
+     },
+     "state": {
+      "starts": 6,
+      "finishes": 6,
+      "wins": 5,
+      "podiums": 6,
+      "fastest": 0,
+      "held": 0,
+      "takedowns": 0,
+      "clean": 0,
+      "pts": 30,
+      "gold": 5,
+      "silver": 1,
+      "bronze": 0,
+      "tracks": 6,
+      "masters": 1,
+      "tour": {
+       "done": 2,
+       "of": 2,
+       "got": true
+      },
+      "cities": [
+       {
+        "city": "nyc",
+        "cups": [
+         1,
+         1,
+         1
+        ],
+        "master": true,
+        "finishes": 3
+       },
+       {
+        "city": "prague",
+        "cups": [
+         1,
+         1,
+         2
+        ],
+        "master": false,
+        "finishes": 3
+       }
+      ],
+      "got": [
+       "cup:nyc_midtown:1",
+       "cup:nyc_broadway_eight:1",
+       "cup:nyc_manhattan_grand:1",
+       "cup:prague_new_town:1",
+       "cup:prague_vinohrady_eight:1",
+       "cup:prague_grand:2",
+       "master:nyc",
+       "tour"
+      ]
+     }
+    },
+    {
+     "action": {
+      "op": "summary",
+      "owned": [
+       "nyc",
+       "prague"
+      ],
+      "cities": [
+       {
+        "city": "nyc",
+        "tracks": [
+         "nyc_midtown",
+         "nyc_broadway_eight",
+         "nyc_manhattan_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 0,
+         "finishes": 0,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {
+          "nyc_midtown": 1,
+          "nyc_broadway_eight": 1,
+          "nyc_manhattan_grand": 1
+         }
+        }
+       },
+       {
+        "city": "prague",
+        "tracks": [
+         "prague_new_town",
+         "prague_vinohrady_eight",
+         "prague_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 0,
+         "finishes": 0,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {
+          "prague_new_town": 1,
+          "prague_vinohrady_eight": 1,
+          "prague_grand": 1
+         }
+        }
+       }
+      ]
+     },
+     "state": {
+      "starts": 0,
+      "finishes": 0,
+      "wins": 0,
+      "podiums": 0,
+      "fastest": 0,
+      "held": 0,
+      "takedowns": 0,
+      "clean": 0,
+      "pts": 0,
+      "gold": 6,
+      "silver": 0,
+      "bronze": 0,
+      "tracks": 6,
+      "masters": 2,
+      "tour": {
+       "done": 0,
+       "of": 2,
+       "got": false
+      },
+      "cities": [
+       {
+        "city": "nyc",
+        "cups": [
+         1,
+         1,
+         1
+        ],
+        "master": true,
+        "finishes": 0
+       },
+       {
+        "city": "prague",
+        "cups": [
+         1,
+         1,
+         1
+        ],
+        "master": true,
+        "finishes": 0
+       }
+      ],
+      "got": [
+       "cup:nyc_midtown:1",
+       "cup:nyc_broadway_eight:1",
+       "cup:nyc_manhattan_grand:1",
+       "cup:prague_new_town:1",
+       "cup:prague_vinohrady_eight:1",
+       "cup:prague_grand:1",
+       "master:nyc",
+       "master:prague"
+      ]
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "grand tour",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "op": "summary",
+      "owned": [
+       "nyc",
+       "prague"
+      ],
+      "cities": [
+       {
+        "city": "nyc",
+        "tracks": [
+         "nyc_midtown",
+         "nyc_broadway_eight",
+         "nyc_manhattan_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 1,
+         "finishes": 1,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {}
+        }
+       },
+       {
+        "city": "prague",
+        "tracks": [
+         "prague_new_town",
+         "prague_vinohrady_eight",
+         "prague_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 2,
+         "finishes": 0,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {}
+        }
+       }
+      ]
+     },
+     "state": {
+      "starts": 3,
+      "finishes": 1,
+      "wins": 0,
+      "podiums": 0,
+      "fastest": 0,
+      "held": 0,
+      "takedowns": 0,
+      "clean": 0,
+      "pts": 0,
+      "gold": 0,
+      "silver": 0,
+      "bronze": 0,
+      "tracks": 6,
+      "masters": 0,
+      "tour": {
+       "done": 1,
+       "of": 2,
+       "got": false
+      },
+      "cities": [
+       {
+        "city": "nyc",
+        "cups": [
+         0,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 1
+       },
+       {
+        "city": "prague",
+        "cups": [
+         0,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 0
+       }
+      ],
+      "got": []
+     }
+    },
+    {
+     "action": {
+      "op": "summary",
+      "owned": [
+       "nyc",
+       "prague"
+      ],
+      "cities": [
+       {
+        "city": "nyc",
+        "tracks": [
+         "nyc_midtown",
+         "nyc_broadway_eight",
+         "nyc_manhattan_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 1,
+         "finishes": 1,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {}
+        }
+       },
+       {
+        "city": "prague",
+        "tracks": [
+         "prague_new_town",
+         "prague_vinohrady_eight",
+         "prague_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 2,
+         "finishes": 1,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {}
+        }
+       }
+      ]
+     },
+     "state": {
+      "starts": 3,
+      "finishes": 2,
+      "wins": 0,
+      "podiums": 0,
+      "fastest": 0,
+      "held": 0,
+      "takedowns": 0,
+      "clean": 0,
+      "pts": 0,
+      "gold": 0,
+      "silver": 0,
+      "bronze": 0,
+      "tracks": 6,
+      "masters": 0,
+      "tour": {
+       "done": 2,
+       "of": 2,
+       "got": true
+      },
+      "cities": [
+       {
+        "city": "nyc",
+        "cups": [
+         0,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 1
+       },
+       {
+        "city": "prague",
+        "cups": [
+         0,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 1
+       }
+      ],
+      "got": [
+       "tour"
+      ]
+     }
+    },
+    {
+     "action": {
+      "op": "summary",
+      "owned": [
+       "nyc",
+       "prague",
+       "mumbai",
+       "seoul"
+      ],
+      "cities": [
+       {
+        "city": "nyc",
+        "tracks": [
+         "nyc_midtown",
+         "nyc_broadway_eight",
+         "nyc_manhattan_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 0,
+         "finishes": 1,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {}
+        }
+       },
+       {
+        "city": "prague",
+        "tracks": [
+         "prague_new_town",
+         "prague_vinohrady_eight",
+         "prague_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 0,
+         "finishes": 2,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {}
+        }
+       },
+       {
+        "city": "mumbai",
+        "tracks": [],
+        "race": null
+       },
+       {
+        "city": "tokyo",
+        "tracks": [
+         "tokyo_ginza",
+         "tokyo_palace_eight",
+         "tokyo_sumida_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 1,
+         "finishes": 0,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {}
+        }
+       }
+      ]
+     },
+     "state": {
+      "starts": 1,
+      "finishes": 3,
+      "wins": 0,
+      "podiums": 0,
+      "fastest": 0,
+      "held": 0,
+      "takedowns": 0,
+      "clean": 0,
+      "pts": 0,
+      "gold": 0,
+      "silver": 0,
+      "bronze": 0,
+      "tracks": 9,
+      "masters": 0,
+      "tour": {
+       "done": 2,
+       "of": 2,
+       "got": true
+      },
+      "cities": [
+       {
+        "city": "nyc",
+        "cups": [
+         0,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 1
+       },
+       {
+        "city": "prague",
+        "cups": [
+         0,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 2
+       },
+       {
+        "city": "tokyo",
+        "cups": [
+         0,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 0
+       }
+      ],
+      "got": [
+       "tour"
+      ]
+     }
+    },
+    {
+     "action": {
+      "op": "summary",
+      "owned": [
+       "mumbai"
+      ],
+      "cities": [
+       {
+        "city": "mumbai",
+        "tracks": [],
+        "race": {
+         "pts": 0,
+         "starts": 0,
+         "finishes": 0,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {}
+        }
+       }
+      ]
+     },
+     "state": {
+      "starts": 0,
+      "finishes": 0,
+      "wins": 0,
+      "podiums": 0,
+      "fastest": 0,
+      "held": 0,
+      "takedowns": 0,
+      "clean": 0,
+      "pts": 0,
+      "gold": 0,
+      "silver": 0,
+      "bronze": 0,
+      "tracks": 0,
+      "masters": 0,
+      "tour": {
+       "done": 0,
+       "of": 0,
+       "got": false
+      },
+      "cities": [],
+      "got": []
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "repeated city counts once",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "op": "summary",
+      "owned": [
+       "nyc"
+      ],
+      "cities": [
+       {
+        "city": "nyc",
+        "tracks": [
+         "nyc_midtown",
+         "nyc_broadway_eight",
+         "nyc_manhattan_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 2,
+         "finishes": 1,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {
+          "nyc_midtown": 2
+         }
+        }
+       },
+       {
+        "city": "nyc",
+        "tracks": [
+         "nyc_midtown",
+         "nyc_broadway_eight",
+         "nyc_manhattan_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 9,
+         "finishes": 9,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 0,
+         "clean": 0,
+         "records": {},
+         "cups": {
+          "nyc_midtown": 1
+         }
+        }
+       }
+      ]
+     },
+     "state": {
+      "starts": 2,
+      "finishes": 1,
+      "wins": 0,
+      "podiums": 0,
+      "fastest": 0,
+      "held": 0,
+      "takedowns": 0,
+      "clean": 0,
+      "pts": 0,
+      "gold": 0,
+      "silver": 1,
+      "bronze": 0,
+      "tracks": 3,
+      "masters": 0,
+      "tour": {
+       "done": 1,
+       "of": 1,
+       "got": true
+      },
+      "cities": [
+       {
+        "city": "nyc",
+        "cups": [
+         2,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 1
+       }
+      ],
+      "got": [
+       "cup:nyc_midtown:2",
+       "tour"
+      ]
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "derby and record counters, negative counters",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "op": "summary",
+      "owned": [
+       "nyc"
+      ],
+      "cities": [
+       {
+        "city": "nyc",
+        "tracks": [
+         "nyc_midtown",
+         "nyc_broadway_eight",
+         "nyc_manhattan_grand"
+        ],
+        "race": {
+         "pts": 40,
+         "starts": 5,
+         "finishes": 5,
+         "wins": 2,
+         "podiums": 0,
+         "fastest": 2,
+         "held": 1,
+         "takedowns": 7,
+         "clean": 1,
+         "records": {},
+         "cups": {}
+        }
+       },
+       {
+        "city": "prague",
+        "tracks": [
+         "prague_new_town",
+         "prague_vinohrady_eight",
+         "prague_grand"
+        ],
+        "race": {
+         "pts": 0,
+         "starts": 1,
+         "finishes": 0,
+         "wins": 0,
+         "podiums": 0,
+         "fastest": 0,
+         "held": 0,
+         "takedowns": 2,
+         "clean": 0,
+         "records": {},
+         "cups": {}
+        }
+       }
+      ]
+     },
+     "state": {
+      "starts": 6,
+      "finishes": 5,
+      "wins": 2,
+      "podiums": 0,
+      "fastest": 2,
+      "held": 1,
+      "takedowns": 9,
+      "clean": 1,
+      "pts": 40,
+      "gold": 0,
+      "silver": 0,
+      "bronze": 0,
+      "tracks": 6,
+      "masters": 0,
+      "tour": {
+       "done": 1,
+       "of": 1,
+       "got": true
+      },
+      "cities": [
+       {
+        "city": "nyc",
+        "cups": [
+         0,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 5
+       },
+       {
+        "city": "prague",
+        "cups": [
+         0,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 0
+       }
+      ],
+      "got": [
+       "tour",
+       "fastest",
+       "holder",
+       "demolition",
+       "clean"
+      ]
+     }
+    },
+    {
+     "action": {
+      "op": "summary",
+      "owned": [
+       "nyc"
+      ],
+      "cities": [
+       {
+        "city": "nyc",
+        "tracks": [
+         "nyc_midtown",
+         "nyc_broadway_eight",
+         "nyc_manhattan_grand"
+        ],
+        "race": {
+         "starts": -3,
+         "finishes": 2,
+         "wins": -1,
+         "takedowns": -5,
+         "held": 0,
+         "cups": {}
+        }
+       }
+      ]
+     },
+     "state": {
+      "starts": 0,
+      "finishes": 2,
+      "wins": 0,
+      "podiums": 0,
+      "fastest": 0,
+      "held": 0,
+      "takedowns": 0,
+      "clean": 0,
+      "pts": 0,
+      "gold": 0,
+      "silver": 0,
+      "bronze": 0,
+      "tracks": 3,
+      "masters": 0,
+      "tour": {
+       "done": 1,
+       "of": 1,
+       "got": true
+      },
+      "cities": [
+       {
+        "city": "nyc",
+        "cups": [
+         0,
+         0,
+         0
+        ],
+        "master": false,
+        "finishes": 2
+       }
+      ],
+      "got": [
+       "tour"
+      ]
+     }
+    }
+   ],
+   "result": null
+  }
+ ]
+}

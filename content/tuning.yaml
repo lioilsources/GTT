@@ -2503,6 +2503,8 @@ race:
   marker_m: 25.0               # the start-line context action within this
   tower_rows_portrait: 5
   podium_s: 5.0
+  podium_photos_max: 12         # podium photos kept in the device (specs/racecups.md)
+  podium_confetti: 40          # confetti pieces on a podium photo
   beep_hz: 660.0               # light beep (synthesised)
   beep_ms: 160
   go_hz: 1320.0                # start tone

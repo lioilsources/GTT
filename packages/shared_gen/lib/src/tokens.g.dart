@@ -742,6 +742,8 @@ abstract final class Tokens {
   static const int colorRaceGold = 0xFFF4C430;
   static const int colorRaceSilver = 0xFFC0C7D0;
   static const int colorRaceBronze = 0xFFCD7F32;
+  static const int colorRaceCupInk = 0xFF5A4300;
+  static const int colorRaceCupEmpty = 0x998A8A8A;
   static const List<int> colorRaceConfetti = [0xFFF4C430, 0xFFFF3B30, 0xFF3FE0C5, 0xFF4FC3F7, 0xFFFFFFFF];
   static const int colorBoothBody = 0xFFB8202A;
   static const int colorBoothRoof = 0xFF7A1218;

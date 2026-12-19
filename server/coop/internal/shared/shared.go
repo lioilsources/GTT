@@ -310,6 +310,10 @@ const (
 	RaceMarkerM           = 25.0
 	RaceTowerRowsPortrait = 5
 	RacePodiumS           = 5.0
+	// podium photos kept in the device (specs/racecups.md)
+	RacePodiumPhotosMax = 12
+	// confetti pieces on a podium photo
+	RacePodiumConfetti = 40
 	// light beep (synthesised)
 	RaceBeepHz = 660.0
 	RaceBeepMs = 160
