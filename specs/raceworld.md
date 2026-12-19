@@ -223,7 +223,7 @@ ze zpráv:
 - `RaceField`: `entries` znovu = lidé v pořadí `racers` (P0 id = `id` v hex, `tier`, `grid`; postup se
   zachová) a za nimi `ai` jezdců počítače `k = 0…ai−1` s `tier = level − 1`, `grid = lidí + k`; `seed`,
   `level`, `t0`, `laps`. S `ai > 0` je fáze aspoň `gather` (vlastní `tick` už pole nedoplní).
-- `RaceState`: řádky lidí (`lap`, `cp`, `cpMs`, `ms`, `best`, `out`, `hp`, `td`). Vlastní řádek jen když
+- `RaceState`: řádky lidí (`lap`, `cp`, `cpMs`, `ms`, `best`, `out`, `hp`, `td`, `wCps`, `wMs`). Vlastní řádek jen když
   není pozadu za zrcadlem (vlastní kontroly se do zrcadla zapíšou hned) nebo má `out` (meze serveru).
 - `RaceHit`: náraz do `hits` (`by` = id závodníka `by − 1`); vlastní náraz už v zrcadle je (shoda
   `k, ms, dv, by` se nepřidá znovu).
