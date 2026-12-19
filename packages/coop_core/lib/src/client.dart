@@ -525,7 +525,8 @@ class CoopClient {
         final w = m.partyWeek;
         partyWeek = (week: w.week, dm: w.dm.toInt(), goalDm: w.goalDm.toInt());
         _emit(CoopEvent.partyWeek);
-      case pb.ServerMsg_Body.notSet:
+      // notSet and messages of newer protocols this client does not handle yet (races, protocol 6).
+      default:
         break;
     }
   }
