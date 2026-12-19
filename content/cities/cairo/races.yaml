@@ -1,0 +1,29 @@
+# Race tracks of Cairo (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: cairo_gezira
+    kind: short
+    note: "Gezira: up Al Gezira Street past the Opera House and Cairo Tower, east over the Nile on the 6th October Bridge, down past Abdul Moneim Riad and the Egyptian Museum on Merit Pasha to Tahrir Square, back west over the Qasr al-Nil Bridge. Talaat Harb Square is off the loop: from Talaat Harb Street the only way back to the Nile runs north past Ramsis and makes the loop longer than race.len_m.short. The 6th October ramps meet the Corniche southbound, so the loop turns back north on the Corniche before Abdul Moneim Riad."
+    start: {a: "Al Gezira Street", b: "Al Moseqare Mohamed Abd Al Wahab Street"}
+    via:
+      - {a: "Merit Pasha Street", b: "Abdul Moneim Riad Square"}
+      - {a: "Merit Pasha Street", b: "El Tahrir Square"}
+      - {a: "Al Gezira Street", b: "Al Gezira Square"}
+  - id: cairo_citadel_eight
+    kind: eight
+    note: "Citadel: north loop around the mosques of Sultan Hasan and al-Rifa'i (Al Refaei and Al Sultan Hassan streets), south loop down Salah Al Din Eastern Street under the Citadel and Muhammad Ali's mosque, along Salah Salem to Sayyeda Nefissah Square and back up Al Khalifa Street past Ibn Tulun and the Gayer-Anderson Museum; crossing at Salah Al Din Square. No kept road climbs to the Citadel itself."
+    start: {a: "Al Khalifa Street", b: "Al Ashraf Street"}
+    via:
+      - {a: "Al Khalifa Street", b: "Al Raqiba Street"}
+      - {a: "Al Raqiba Street", b: "Shikhon Street"}
+      - {a: "Al Sultan Hassan Street", b: "Al Refaei Street"}
+      - {a: "Salah Al Din Eastern Street", b: "Salah Salem Street"}
+  - id: cairo_nile_grand
+    kind: grand
+    note: "Nile embankment (the Giza variant is out: the only kept road on the pyramid plateau, Abou Al Houl Al Syahi Street, is a dead end with no loop): from Ibn Tulun along Salah Salem, down past the Mosque of Amr ibn al-As into Coptic Cairo (Hanging Church, Coptic Museum), up the Corniche past the Nilometer and Manial Palace, Qasr Al Eini, Sayeda Zainab and back to Al Khalifa Street. The Corniche southbound has no turn into the Al Malek Al Saleh Tunnel except a U-turn over bridge edge #8162, so the loop runs the other way round and stays off #8162 and #4859."
+    start: {a: "Al Khalifa Street", b: "Al Ashraf Street"}
+    via:
+      - {a: "Al Imam Street", b: "Qasr Al Shama' Street"}
+      - {a: "Al Qasr Al Eini Street", b: "Ali Pasha Ibrahim Street"}
+      - {a: "Abd Al Mageid Al Laban Street", b: "Al Khodeiry Street"}
+      - {a: "Al Khalifa Street", b: "Al Raqiba Street"}

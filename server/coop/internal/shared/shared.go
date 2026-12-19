@@ -1994,6 +1994,8 @@ var Cities = []City{
 			{ID: "bar_colaba_jazz", Kind: "bar", Minigame: -1, XDm: 11043, YDm: -27243},
 		},
 		Districts: []string{"Colaba", "Nariman Point", "Kala Ghoda", "Ballard Estate", "Fort", "Churchgate", "Marine Lines", "Kalbadevi", "Girgaon", "Walkeshwar", "Malabar Hill", "Grant Road", "Byculla", "Tardeo", "Breach Candy", "Mahalaxmi"},
+		Races:     []string{"mumbai_fort", "mumbai_marine_drive_eight", "mumbai_gateway_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "sydney", OriginLat: -33.865, OriginLon: 151.208,
@@ -2088,6 +2090,8 @@ var Cities = []City{
 			{ID: "bar_sandstone_arms", Kind: "bar", Minigame: -1, XDm: -923, YDm: 7784},
 		},
 		Districts: []string{"Milsons Point", "Kirribilli", "McMahons Point", "North Sydney", "The Rocks", "Barangaroo", "Circular Quay", "Bennelong Point", "Woolloomooloo", "Royal Botanic Garden and the Domain", "Potts Point", "Darlinghurst", "Surry Hills", "Haymarket", "Darling Harbour", "Pyrmont", "Ultimo", "Glebe Island", "Sydney CBD"},
+		Races:     []string{"sydney_domain", "sydney_pyrmont_eight", "sydney_harbour_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "miami", OriginLat: 25.785, OriginLon: -80.17,
@@ -2173,6 +2177,8 @@ var Cities = []City{
 			{ID: "bar_south_beach", Kind: "bar", Minigame: -1, XDm: 40049, YDm: 1112},
 		},
 		Districts: []string{"South of Fifth", "Flamingo / Lummus", "City Center", "Venetian Islands", "Watson Island", "Little Havana", "Brickell", "Overtown", "Downtown", "Design District", "Wynwood", "Edgewater"},
+		Races:     []string{"miami_ocean_drive", "miami_brickell_eight", "miami_calle_ocho_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "cairo", OriginLat: 30.036, OriginLon: 31.242,
@@ -2267,6 +2273,8 @@ var Cities = []City{
 			{ID: "bar_shisha_khan", Kind: "bar", Minigame: -1, XDm: 19349, YDm: 12899},
 		},
 		Districts: []string{"Zamalek", "Bulaq", "Downtown", "Ataba", "Al-Gamaliya", "Al-Darb al-Ahmar", "Al-Azhar Park", "Abdeen", "Garden City", "Citadel", "Roda", "Old Cairo", "Sayyida Zeinab", "Dokki", "Giza Plateau", "Al-Haram"},
+		Races:     []string{"cairo_gezira", "cairo_citadel_eight", "cairo_nile_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 	{
 		ID: "seoul", OriginLat: 37.5665, OriginLon: 126.985,
@@ -2354,6 +2362,8 @@ var Cities = []City{
 			{ID: "bar_euljiro_alley", Kind: "bar", Minigame: -1, XDm: 4407, YDm: -334},
 		},
 		Districts: []string{"Seochon", "Sejongno", "Bukchon", "Waryong-dong", "Ihwa-dong", "Insadong", "Ikseon-dong", "Dongdaemun", "Myeongdong", "Euljiro", "Jeong-dong", "Namdaemun", "Chungmuro", "Jangchung-dong", "Seoul Station", "Namsan"},
+		Races:     []string{"seoul_gwanghwamun", "seoul_jongno_eight", "seoul_walls_grand"},
+		RaceKinds: []string{"short", "eight", "grand"},
 	},
 }
 

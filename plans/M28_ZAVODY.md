@@ -45,7 +45,7 @@ počítači smí hned po R2); R6 nakonec.
 | R0 | #793, #794, #795 | hotovo |
 | R1 | shared/races-tracks, web/races-tracks-test | čeká na Ol1na (náhledy, K10) |
 | R2 | shared/race-p0, shared/race-world-spec (#803), web/race-solo (#804), flutter/race-solo (#810) | hotovo: P0, W i F (`specs/raceworld.md` v1, scénáře `scenarios/race/` přehrané v obou klientech, parita F-226–F-229 done) |
-| R3 | shared/races-tracks-europe, shared/races-tracks-r3-asia, shared/races-r3-tehran-bangkok | hotovo, čeká na Ol1na (náhledy, K10): všech 20 měst, 60 tratí (Havana, Paříž, Londýn, Berlín, Řím; Tokio, Moskva, Istanbul, Rio, Hongkong; Teherán, Jakarta, Buenos Aires, Mexiko, Bangkok), autopilot 0 respawnů a 0 vyproštění, nové balíčky a city bundly |
+| R3 | shared/races-tracks-europe, shared/races-tracks-r3-asia, shared/races-r3-tehran-bangkok, shared/races-r3-mumbai-sydney-miami-cairo-seoul | hotovo, čeká na Ol1na (náhledy, K10): všech 20 měst, 60 tratí (Havana, Paříž, Londýn, Berlín, Řím; Tokio, Moskva, Istanbul, Rio, Hongkong; Teherán, Jakarta, Buenos Aires, Mexiko, Bangkok; Bombaj, Sydney, Miami, Káhira, Soul), autopilot 0 respawnů a 0 vyproštění, nové balíčky a city bundly |
 | R4 | #809, #811, shared/races-coop (#812), web/races-coop (#815) | server a W hotové (`specs/coop.md` v8, `specs/raceworld.md` v2 „Závod Spolu“, parita F-086 a F-230 web done); F zbývá, viz poznámka k portu. Nasazení serveru dělá Ol1n (`docs/coop.md`) |
 | R5 | shared/races-r5-trophies (#814), web/races-r5-trophies (#818), flutter/races-r5-trophies (#819) | trofeje hotové v W i F (`specs/racecups.md` v1, parita F-231, F-232): poháry, Mistr města, Grand Tour, počítadla, Pas, Polička, fotka z pódia; pozvánka `INVITE_RACE` zvlášť (#817, F-233) |
 | R6 | – | todo |
