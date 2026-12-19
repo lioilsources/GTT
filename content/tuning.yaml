@@ -1327,6 +1327,7 @@ traffic:
   despawn_m: 280.0
   initial_min_m: 30.0           # inner radius of the first fill (start, respawn)
   teleport_m: 60.0              # a player jump longer than this refills like a start
+  off_clear_s: 12.0             # traffic switch off (v8): cars and trams still in view vanish after this at the latest
   spawn_interval_s: 0.25
   spawn_tries: 4
   initial_tries: 400

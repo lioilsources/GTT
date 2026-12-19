@@ -1,6 +1,6 @@
 {
  "module": "police",
- "specVersion": 1,
+ "specVersion": 2,
  "cases": [
   {
    "name": "unseen offences change nothing",

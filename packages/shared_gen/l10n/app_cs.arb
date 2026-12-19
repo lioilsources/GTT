@@ -2528,5 +2528,8 @@
   "carromFoulPlayer": "Faul: kameny zpátky na desku",
   "carromFoulAi": "Soupeřův faul: kameny zpátky na desku",
   "carromPlace": "Posuň úderník po své čáře",
-  "carromPower": "Táhni doprava a pusť"
+  "carromPower": "Táhni doprava a pusť",
+  "settingGameTitle": "Hra",
+  "settingTraffic": "Provoz ve městě",
+  "settingTrafficHint": "Vypne auta, tramvaje i policii. Zaparkovaná auta a chodci zůstanou."
 }

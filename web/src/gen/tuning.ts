@@ -6152,6 +6152,8 @@ export class TuningTraffic {
   initialMinM: number;
   /** a player jump longer than this refills like a start */
   teleportM: number;
+  /** traffic switch off (v8): cars and trams still in view vanish after this at the latest */
+  offClearS: number;
   spawnIntervalS: number;
   spawnTries: number;
   initialTries: number;
@@ -6213,6 +6215,7 @@ export class TuningTraffic {
     this.despawnM = r.d('despawn_m');
     this.initialMinM = r.d('initial_min_m');
     this.teleportM = r.d('teleport_m');
+    this.offClearS = r.d('off_clear_s');
     this.spawnIntervalS = r.d('spawn_interval_s');
     this.spawnTries = r.i('spawn_tries');
     this.initialTries = r.i('initial_tries');
@@ -6266,6 +6269,7 @@ export class TuningTraffic {
       despawn_m: this.despawnM,
       initial_min_m: this.initialMinM,
       teleport_m: this.teleportM,
+      off_clear_s: this.offClearS,
       spawn_interval_s: this.spawnIntervalS,
       spawn_tries: this.spawnTries,
       initial_tries: this.initialTries,

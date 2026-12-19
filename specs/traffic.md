@@ -1,16 +1,19 @@
 # Provoz a semafory
 
-**version: 7** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
+**version: 8** · P1 (jízda aut v reálném čase) · deterministické části testované v obou klientech
 · plán: METROPOLE_PLAN 7.3, M1 bod 2 · parita F-016 (v3), v4 cizí auta Spolu F-087
 (`specs/coop.md` v2, C5), v5 hustota `density` (dogfooding 2026-12), v6 pojistka skoku těla,
-v7 tank (`specs/ram.md`: probuzení před dotykem, odpal, let, řetěz, mizení; parita F-168)
+v7 tank (`specs/ram.md`: probuzení před dotykem, odpal, let, řetěz, mizení; parita F-168),
+v8 vypínač provozu v Nastavení a uzavřená trať závodu (`Prompts/10-METROPOLE_RACES_PLAN.md`
+kap. 11, Z5, Z12, K6; parita F-224)
 
 ## Účel
 
 Město nemá být prázdné: AI auta jezdí po pruzích ponechaných silnic, drží odstup, stojí na
 semaforech. Hráč do nich může narazit. Pozdější funkce (policie, chodci) čtou seznam aut a událost
 „auto trefené hráčem“. Všechna čísla jsou v `content/tuning.yaml` (`traffic`), barvy v
-`design/tokens.json` (`color.traffic`). Vypíná se `traffic.enabled`.
+`design/tokens.json` (`color.traffic`). Vypíná se `traffic.enabled` (při načtení města), za běhu
+vypínačem provozu (v8, níže).
 
 ## Stav
 
@@ -118,7 +121,8 @@ Bez kandidátů: otočka zpět po `e`, když z `n` po ní lze vyjet, jinak −1 
 
 ## Hustota a vznik
 
-- Cílový počet `round(max_cars · density · (noc ? night_factor : 1))`, nikdy víc než `max_cars`
+- Cílový počet `round(max_cars · density · (noc ? night_factor : 1))` (v8 navíc profil kvality
+  a vypínač, kap. Vypínač provozu), nikdy víc než `max_cars`
   (strop dynamických těles provozu, METROPOLE_PLAN 7.3). `density` (v5) ubírá aut jen ve vzniku;
   `addCar` (policie, zátaras) dál smí až do `max_cars`, takže pod hustotou zbývá místo pro hlídky.
 - Každých `spawn_interval_s` nejvýš `spawn_tries` pokusů: náhodný bod v mezikruží
@@ -128,6 +132,60 @@ Bez kandidátů: otočka zpět po `e`, když z `n` po ní lze vyjet, jinak −1 
   `initial_min_m` a plní se najednou.
 - Auto dál než `despawn_m` od hráče zmizí. Náhoda pro vznik i pro volbu hran je ze sdíleného PRNG
   (`seed`); fyzika a čas rámců dělají z celku P1, ne P0.
+
+## Vypínač provozu (v8)
+
+Hráč si v Nastavení (oddíl `settingGameTitle`, přepínač `settingTraffic`, výchozí zapnuto) vypne
+**auta provozu, tramvaje i policii** najednou (K6). Platí hned, bez přenačtení města. Zůstávají
+zaparkovaná auta, chodci, semafory (kulisa, auta na ně nečekají, žádná nejsou) a cizí lidé ze
+Spolu.
+
+- **Uložení:** W `localStorage` klíč `metropole:trafficOn`, hodnota `1` / `0`; zapnuto je vše
+  kromě `0` (chybějící klíč = zapnuto). F soubor `game_settings.json` v dokumentech aplikace
+  (`{"traffic": true}`, jako `gamepad.json`), nečitelný soubor nebo pole = zapnuto.
+- **Čistý vypínač** (oba klienti, testovaný): `trafficLive(userOn, suppressed, ignoreUser) =
+  !suppressed && (userOn || ignoreUser)`.
+  - `userOn` – volba hráče.
+  - `suppressed` – závod uzavřel trať (Z5): provoz, tramvaje i policie jsou pryč bez ohledu na
+    volbu; po závodě se vrátí podle `userOn`. Nastavuje ho jen závod (fáze R2), dnes vždy `false`.
+  - `ignoreUser` – měření a demo (W `?bench`, `?route`, `?demo`; F `--dart-define=BENCH=true`) volbu
+    hráče nečtou: snímky a časy musí mít provoz vždy stejný. Uzavřenou trať ale respektují.
+  - Klient drží jeden objekt `TrafficSwitch` (`userOn`, `suppressed`, `ignoreUser`, `live`,
+    posluchač změny `live`) a jeho `live` předává provozu, tramvajím (`specs/trams.md` v7)
+    a policii (`specs/police.md` v2, `specs/roadblock.md` v2).
+- **Provoz s `live = false`:**
+  - Uživatelský násobek hustoty je 0: cílový počet je
+    `round(max_cars · density · (noc ? night_factor : 1) · min(1, quality) · (live ? 1 : 0))`,
+    kde `quality` je podíl profilu kvality (`specs/quality.md`, `quality.<úroveň>.traffic`). Nová
+    auta nevznikají a `addCar` vrací „nic“ (žádné hlídky ani zátaras).
+  - Auta, která už jedou, jezdí dál podle kroku auta a **zmizí mimo záběr**: v kroku, kdy je auto
+    od hráče dál než `spawn_min_m` (mezikruží vzniku je mimo záběr), nebo nejpozději za
+    `off_clear_s` od vypnutí (auto stojící v záběru, např. na červené vedle hráče). Platí to pro
+    všechna auta provozu včetně hlídek a letících aut tanku (`specs/ram.md`).
+  - Po zapnutí (`live` zpět `true`) se auta doplňují jen běžným vznikem v mezikruží
+    `spawn_min_m … spawn_max_m` (ne naráz od `initial_min_m`), takže se neobjeví v záběru.
+- **Ladicí přepínač** `traffic` (`specs/diag.md` v2, `?perf_off=traffic`) zůstává beze změny a je
+  na vypínači nezávislý: vypne provoz okamžitě (`reset`), i během měření. Obojí se násobí:
+  auta jsou, jen když je zapnutý ladicí přepínač i `live`.
+- **Co čte provoz, tramvaje nebo policii** (ověřeno v obou klientech, 2026-12-19):
+  - Přestupky policie: náraz (`onHit` provozu, i do hlídky), ujetí, chodník, cizí auto. Přestupek
+    na červenou ve hře není. S `live = false` se nepočítá žádný (`specs/police.md` v2).
+  - Taxi (`specs/minigames/taxi.md`): `onHit` s cestujícím ubírá spropitné. Sprint a Drift
+    (`specs/minigames/sprint.md`, `drift.md`): náraz do auta provozu je `hit` (trest, konec
+    smyku). Bez provozu se do auta narazit nedá; budovy a zábradlí dál ano.
+  - Tank (`specs/ram.md`): probouzí a odpaluje auta provozu a hlídky, sklouzne po tramvaji. Bez
+    provozu odpaluje jen zaparkovaná auta.
+  - Spolu (`specs/coop.md`): cizí auta jsou překážkou provozu (`peers`); bez provozu se nic
+    nemění, cizí lidé jezdí dál.
+  - Hledanost blokuje rychlý přesun, budky a foťák (`wanted > 0`); s vypnutou policií je 0.
+  - Měření a demo (`specs/bench.md`, `?bench`, `?demo`): volbu hráče ignorují (`ignoreUser`).
+  - Profil kvality: `quality.<úroveň>.traffic` se násobí s vypínačem (vzorec výše).
+  - Odměny a rekordy: provoz sám nic neplatí ani nebere (pokuty jen přes policii). Bez provozu se
+    v Taxi, Sprintu a Driftu nedá narazit do auta, rekordy se ale nerozlišují (vědomé
+    zjednodušení; provoz tam byl překážkou navíc, ne pravidlem minihry).
+- **Akceptace (oba klienti, test):** `live = false` → po `off_clear_s` (a kroku navíc) 0 aut
+  provozu, 0 tramvají, 0 hlídek a hledanost 0; `live = true` → po doplnění tolik aut, kolik
+  dává cílový počet, tramvaje a hlídky jako dřív.
 
 ## Kreslení (P2)
 
@@ -142,6 +200,7 @@ nejvýš `light_draw_max`. Auta v tunelu jsou vidět jen v tunelu. Bez alokací 
 `traffic.peers` (v4): cizí auta Spolu (`x`, `y`, `heading`, `layer`, `halfLength`, `halfWidth`),
 plní je klient Spolu každý snímek; nejsou to tělesa, nenarážejí, neodstrkují a provoz je neobjíždí
 (jen za nimi čeká). Bez Spolu je seznam prázdný a provoz jede jako ve v3.
+`traffic.live` (v8): `false` = cíl 0, `addCar` nic, jedoucí auta odjedou (Vypínač provozu).
 `traffic.solid = false` udělá z hráče ducha (žádné srážky, nárazy ani čekání za ním); nastavuje ho
 autopilot měření D1 (`specs/bench.md`), který auta neobjíždí.
 
