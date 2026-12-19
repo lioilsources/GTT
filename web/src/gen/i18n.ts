@@ -903,6 +903,7 @@ export type MessageKey =
   | "coopSig_mustGo"
   | "coopSig_inviteGame"
   | "coopSig_inviteRace"
+  | "coopSig_inviteRaceTrack"
   | "coopSig_inviteMeet"
   | "coopSig_invitePhoto"
   | "coopSig_inviteConvoy"
@@ -3583,6 +3584,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     coopSig_mustGo: "Musím jet",
     coopSig_inviteGame: "Dáme {game}? Místo: {place}",
     coopSig_inviteRace: "Závod? Cíl: {landmark}",
+    coopSig_inviteRaceTrack: "Závod na trati {track}?",
     coopSig_inviteMeet: "Sraz: {landmark}",
     coopSig_invitePhoto: "Fotka? Místo: {place}",
     coopSig_inviteConvoy: "Konvoj? Čtvrť: {district}",
@@ -6261,6 +6263,7 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     coopSig_mustGo: "Got to go",
     coopSig_inviteGame: "{game} at {place}?",
     coopSig_inviteRace: "Race to {landmark}?",
+    coopSig_inviteRaceTrack: "Race on {track}?",
     coopSig_inviteMeet: "Meet at {landmark}",
     coopSig_invitePhoto: "Photo at {place}?",
     coopSig_inviteConvoy: "Convoy to {district}?",

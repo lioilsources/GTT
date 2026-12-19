@@ -1,6 +1,6 @@
 {
  "module": "coop",
- "specVersion": 8,
+ "specVersion": 9,
  "$comment": "specs/coop.md v8. Each step is a query: action = operation and input, state = answer. Recorded by server/coop (go run ./cmd/coopvectors).",
  "cases": [
   {
@@ -2231,6 +2231,74 @@
      },
      "state": {
       "hex": "7224080122201a1e0a10050c131a21282f363d444b525960676e1202180218e0a71220b88506"
+     }
+    }
+   ],
+   "result": null
+  },
+  {
+   "name": "encode v9: race invitation with the track",
+   "config": {},
+   "seed": 0,
+   "steps": [
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "signal": {
+        "kind": "SIGNAL_INVITE_RACE",
+        "thing": {
+         "index": 2,
+         "kind": "THING_RACE"
+        }
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "2a0808151a0408041002"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "client",
+      "msg": {
+       "signal": {
+        "kind": "SIGNAL_INVITE_RACE",
+        "thing": {
+         "kind": "THING_RACE"
+        },
+        "to": 5
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "2a08081510051a020804"
+     }
+    },
+    {
+     "action": {
+      "by": "player",
+      "dir": "server",
+      "msg": {
+       "signal": {
+        "from": 4,
+        "signal": {
+         "kind": "SIGNAL_INVITE_RACE",
+         "thing": {
+          "index": 1,
+          "kind": "THING_RACE"
+         }
+        }
+       }
+      },
+      "op": "encode"
+     },
+     "state": {
+      "hex": "3a0c0804120808151a0408041001"
      }
     }
    ],

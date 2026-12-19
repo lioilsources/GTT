@@ -126,6 +126,7 @@ enum ThingKind {
   THING_SPOT = 1;       // spots.yaml order (a minigame spot implies its game)
   THING_LANDMARK = 2;   // landmarks.yaml order
   THING_DISTRICT = 3;   // districts.yaml order
+  THING_RACE = 4;       // races.yaml order of the room's city (protocol 6, v9: INVITE_RACE)
 }
 
 enum SignalKind {
@@ -141,7 +142,7 @@ enum SignalKind {
   SIGNAL_MUST_GO = 8;
   // invitations (Jedu / Teď ne), thing required
   SIGNAL_INVITE_GAME = 20;    // THING_SPOT with a minigame
-  SIGNAL_INVITE_RACE = 21;    // THING_LANDMARK
+  SIGNAL_INVITE_RACE = 21;    // THING_RACE (protocol 6, v9); THING_LANDMARK from older clients
   SIGNAL_INVITE_MEET = 22;    // THING_LANDMARK
   SIGNAL_INVITE_PHOTO = 23;   // THING_SPOT of kind photo
   SIGNAL_INVITE_CONVOY = 24;  // THING_DISTRICT

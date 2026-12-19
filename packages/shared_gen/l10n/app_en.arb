@@ -1064,6 +1064,8 @@
   "@coopSig_inviteGame": {"placeholders":{"game":{"type":"String"},"place":{"type":"String"}}},
   "coopSig_inviteRace": "Race to {landmark}?",
   "@coopSig_inviteRace": {"placeholders":{"landmark":{"type":"String"}}},
+  "coopSig_inviteRaceTrack": "Race on {track}?",
+  "@coopSig_inviteRaceTrack": {"placeholders":{"track":{"type":"String"}}},
   "coopSig_inviteMeet": "Meet at {landmark}",
   "@coopSig_inviteMeet": {"placeholders":{"landmark":{"type":"String"}}},
   "coopSig_invitePhoto": "Photo at {place}?",
