@@ -1644,6 +1644,13 @@ economy:
   coop_arrive: 30               # S4: a convoy reached its district together, to both
   coop_meet_per_car: 10         # S5 (economy.md v5): group photo at the meetup, per other car in the shot …
   coop_meet_cap: 80             # … at most this (within the day cap)
+  # Races (economy.md v6, op race; Prompts/10 chapter 8): no bets, no stakes (R11)
+  race_base: 300
+  race_place_pct: [100, 70, 50, 35, 25, 20, 15, 10]   # by place 1..8
+  race_solo_pct: 50             # against the computer only
+  race_first_win: 200           # the first win of the UTC day
+  race_takedown: 100            # derby: per takedown
+  race_day_cap: 3000            # race money per UTC day in all
 # Loop glue (specs/loop.md): the "Play" context button at a spot without a route.
 loop:
   spot_radius_m: 22.0           # around the spot's parking point
@@ -2449,6 +2456,59 @@ gamepad:
               options: none, menu: close, l3: none, r3: none, up: nav, down: nav, left: nav, right: nav}
     minigame: {a: pointer, b: pause, x: none, y: none, l1: none, r1: none, l2: none, r2: none,
                options: none, menu: pause, l3: none, r3: none, up: nav, down: nav, left: nav, right: nav}
+
+# Races (Prompts/10 M28, specs/race.md v1): the race itself; track building keys (len_m, via_search_m,
+# cp_*, grid_len_m/row/width/turn, turn_max_rad, laps_max, target_m, stage_m) come with citypack (R1).
+race:
+  field: 8                     # cars on the grid, people + computer; also the most people in a race
+  offer_s: 60                  # entries open T0 − 90 s … T0 − 30 s; skipped when alone or offline
+  gather_s: 30                 # time to reach the grid once entries close
+  lights_s: 5
+  lights_step_ms: 1000
+  stage_far_m: 500.0           # farther by road than this: cut to the staging point
+  off_track_m: 25.0            # farther from the track line than this = off track
+  off_track_s: 3.0             # off track this long = cut back to the last checkpoint
+  grid_stop_mps: 2.0           # a car in the grid zone slower than this takes the next free slot
+  finish_window_s: 45
+  time_cap_s: 600
+  wrong_way_s: 2.0
+  away_s: 20
+  clock_tol_ms: 2000
+  state_hz: 2
+  line_width_m: 2.0
+  chevron_m: 20.0
+  line_ahead_m: 600.0
+  line_far_alpha: 0.25
+  points: [10, 8, 6, 5, 4, 3, 2, 1]
+  license: [0, 40, 120, 300, 700]        # D, C, B, A, S
+  derby:                        # collisions on (chapter 6a)
+    hp: 1000
+    dv_min: 30                  # dm/s; softer touches do no damage
+    dmg_per_dms: 4
+    side_pm: 1300
+    wall_pm: 700
+    slow_from: 500
+    slow_pm: 700                # top speed at hp, per mille
+    extrap_ms: 250
+    stale_ms: 400
+    grace_s: 3
+    dmg_rate_s: 1
+    ai_hits_max: 40
+    ai_hit_ms_per_dms: 20       # a hit slows a computer driver to half speed for 2 × dv × this ms …
+    ai_hit_max_ms: 3000         # … at most
+    clean_max: 100
+  ai:
+    sample_m: 5.0
+    lane_m: 2.5
+    top_dms: [260, 300, 340, 380, 420]   # dm/s by level 1–5
+    lat_dms2: [50, 60, 70, 85, 100]
+    acc_dms2: [30, 35, 40, 50, 60]
+    brake_dms2: [60, 70, 80, 95, 110]
+    pace_spread_pm: 60
+    react_ms: [150, 600]
+    slips: 2                    # per lap
+    slip_ms: [300, 900]         # time lost in one slip …
+    slip_m: 30.0                # … spread over this distance
 
 # Downloadable cities of the app (specs/cities.md v5), client F only.
 city_bundles:

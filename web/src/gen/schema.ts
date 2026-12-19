@@ -66,6 +66,11 @@ export interface BestResult {
   score: number;
 }
 
+export interface RaceRecord {
+  ms: number;
+  lap: number;
+}
+
 export interface Save {
   version: number;
   cityId: string;
@@ -91,6 +96,7 @@ export interface Save {
   upgrades?: Record<string, Record<string, number>>;
   /** Cosmetic choice per car and part (specs/garage.md); missing = {}. */
   looks?: Record<string, Record<string, number>>;
+  race?: SaveRace;
 }
 
 export interface SaveFeed {
@@ -106,6 +112,23 @@ export interface SaveNpc {
   vibe: Record<string, number>;
   contacts: string[];
   recent: string[];
+}
+
+/** Races in this city (specs/race.md, save.md v5); missing = empty. The licence is the sum of pts over all city saves. */
+export interface SaveRace {
+  pts: number;
+  starts: number;
+  finishes: number;
+  wins: number;
+  podiums: number;
+  fastest: number;
+  held: number;
+  takedowns: number;
+  clean: number;
+  /** Personal best race and lap per track id. */
+  records: Record<string, RaceRecord>;
+  /** Best place per track id: 1 gold, 2 silver, 3 bronze. */
+  cups: Record<string, number>;
 }
 
 export interface SaveSettings {
