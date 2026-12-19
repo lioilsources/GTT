@@ -47,7 +47,7 @@ počítači smí hned po R2); R6 nakonec.
 | R2 | shared/race-p0, shared/race-world-spec (#803), web/race-solo (#804), flutter/race-solo (#810) | hotovo: P0, W i F (`specs/raceworld.md` v1, scénáře `scenarios/race/` přehrané v obou klientech, parita F-226–F-229 done) |
 | R3 | shared/races-tracks-europe, shared/races-tracks-r3-asia, shared/races-r3-tehran-bangkok | hotovo, čeká na Ol1na (náhledy, K10): všech 20 měst, 60 tratí (Havana, Paříž, Londýn, Berlín, Řím; Tokio, Moskva, Istanbul, Rio, Hongkong; Teherán, Jakarta, Buenos Aires, Mexiko, Bangkok), autopilot 0 respawnů a 0 vyproštění, nové balíčky a city bundly |
 | R4 | – | todo |
-| R5 | – | todo |
+| R5 | shared/races-r5-trophies | rozpracováno: `specs/racecups.md` v1 (souhrn trofejí P0, Pas, Polička, fotka z pódia), bez pozvánky Spolu (po R4) |
 | R6 | – | todo |
 | R7 | – | todo |
 

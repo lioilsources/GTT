@@ -741,6 +741,8 @@ export const tokens = {
   colorRaceGold: "#F4C430",
   colorRaceSilver: "#C0C7D0",
   colorRaceBronze: "#CD7F32",
+  colorRaceCupInk: "#5A4300",
+  colorRaceCupEmpty: "#8A8A8A99",
   colorRaceConfetti: ["#F4C430", "#FF3B30", "#3FE0C5", "#4FC3F7", "#FFFFFF"],
   colorBoothBody: "#B8202A",
   colorBoothRoof: "#7A1218",

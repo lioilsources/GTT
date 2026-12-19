@@ -2671,6 +2671,15 @@ export type MessageKey =
   | "raceTier4"
   | "raceLive"
   | "raceBestLine"
+  | "raceTrophyCup"
+  | "raceTrophyNew"
+  | "racePodiumPhoto"
+  | "racePodiumPhotos"
+  | "racePodiumCard"
+  | "raceTourProgress"
+  | "raceCupHolderHint"
+  | "raceCupsNone"
+  | "raceShelfCups"
 ;
 
 export const messages: Record<Locale, Record<MessageKey, string>> = {
@@ -5342,6 +5351,15 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     raceTier4: "S",
     raceLive: "Právě jede: {track}",
     raceBestLine: "Rekord {time} · kolo {lap}",
+    raceTrophyCup: "Nový pohár: {cup} · {track}",
+    raceTrophyNew: "Nová trofej: {name}",
+    racePodiumPhoto: "Fotka z pódia je v Pasu",
+    racePodiumPhotos: "Fotky z pódia",
+    racePodiumCard: "{track} · {place}. místo · {date}",
+    raceTourProgress: "{done}/{of} měst",
+    raceCupHolderHint: "jen ve Spolu",
+    raceCupsNone: "Zatím žádný závod. Vypiš ho v aplikaci Závody v telefonu.",
+    raceShelfCups: "Poháry ze závodů",
   },
   "en": {
     appTitle: "Metropole",
@@ -8011,6 +8029,15 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     raceTier4: "S",
     raceLive: "Racing now: {track}",
     raceBestLine: "Best {time} · lap {lap}",
+    raceTrophyCup: "New cup: {cup} · {track}",
+    raceTrophyNew: "New trophy: {name}",
+    racePodiumPhoto: "Podium photo saved to the Passport",
+    racePodiumPhotos: "Podium photos",
+    racePodiumCard: "{track} · place {place} · {date}",
+    raceTourProgress: "{done}/{of} cities",
+    raceCupHolderHint: "Spolu only",
+    raceCupsNone: "No race yet. Start one in the Races app on your phone.",
+    raceShelfCups: "Race cups",
   },
 };
 
