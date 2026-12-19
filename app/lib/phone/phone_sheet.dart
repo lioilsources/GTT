@@ -38,6 +38,7 @@ const _icons = {
   PhoneAppId.contacts: Icons.contacts,
   PhoneAppId.wallet: Icons.account_balance_wallet,
   PhoneAppId.travel: Icons.flight_takeoff,
+  PhoneAppId.races: Icons.sports_score,
   PhoneAppId.radio: Icons.radio,
   PhoneAppId.settings: Icons.settings,
 };
@@ -263,12 +264,13 @@ class _Home extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final label = MediaQuery.textScalerOf(context).scale(Tokens.fontFaint) * 1.5;
+      final extra = [for (final f in phone.homeActions) ?f()];
       final g = phoneHomeLayout(
         box.maxWidth,
         box.maxHeight,
         PhoneAppId.values.length,
         labelH: label,
-        extraH: phone.onToRoad == null ? 0 : kMinInteractiveDimension,
+        extraH: (phone.onToRoad == null ? 0 : kMinInteractiveDimension) + extra.length * kMinInteractiveDimension,
       );
       // The scroll view is only a safety net (large text): the layout above fits the icons.
       return SingleChildScrollView(
@@ -285,6 +287,22 @@ class _Home extends StatelessWidget {
                   size: g.cell * 0.7,
                   label: phoneText(context, messageKey('app_${id.name}')),
                   onTap: phoneApps.containsKey(id) ? () => phone.launch(id) : null,
+                ),
+              ),
+            for (final a in extra)
+              SizedBox(
+                width: box.maxWidth - 2 * Tokens.spaceSm,
+                child: Center(
+                  child: FilledButton.icon(
+                    key: ValueKey('phoneAction_${a.label.key}'),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(Tokens.colorPhoneApp),
+                      foregroundColor: const Color(Tokens.colorPhoneAppText),
+                    ),
+                    icon: const Icon(Icons.flag),
+                    label: Text(phoneText(context, a.label)),
+                    onPressed: a.onTap,
+                  ),
                 ),
               ),
             if (phone.onToRoad case final toRoad?)
