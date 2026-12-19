@@ -1,6 +1,6 @@
 # Závod ve světě (klient)
 
-**version: 3** · P1 (průběh, rošt, kontroly, mimo trať, protisměr, návrat, derby sám; scénáře
+**version: 4** · P1 (průběh, rošt, kontroly, mimo trať, protisměr, návrat, derby sám; scénáře
 `scenarios/race/`) + P2 (kreslení, HUD, aplikace Závody, mapa, zvuk) · pravidla P0 `specs/race.md`
 (modul `race`) · plán `Prompts/10-METROPOLE_RACES_PLAN.md` kap. 3, 6, 6a, 7, 8, 9 · pod-plán
 `plans/M28_ZAVODY.md` · navazuje na `specs/citypack.md` v8 (`races.pb`), `specs/economy.md` v6
@@ -118,12 +118,13 @@ Každý snímek světa (po kroku fyziky) s polohou auta `{x, y, heading, speed, 
 ### Konec
 
 - Fáze P0 `done` → výsledky. **Sám proti počítači** se na `done` nečeká: když hráč dojede, vzdá nebo
-  je zničený, klient spočítá konec předem: `end = min(T0 + time_cap_s·1000, T0 + first +
-  finish_window_s·1000, T0 + poslední dojetí jezdců počítače)` (časy dojetí z `aiPos.finish`,
+  je zničený, klient spočítá konec předem: `end = min(T0 + time_cap_s·1000, T0 + poslední dojetí jezdců
+  počítače)`, nejméně dojetí hráče (v4: okno po vítězi sám neplatí, `specs/race.md` v2) (časy dojetí z `aiPos.finish`,
   zničení se nemění), stav posune `tick(end)` a výsledek je `standings(end)`. Jezdci počítače, kteří
   do `end` nedojeli, se řadí podle postupu v `end`.
-- Jinak (hráč jede, vedoucí dojel): pilulka ukazuje odpočet `raceFinishWindow` do
-  `T0 + first + finish_window_s·1000`.
+- Jinak (hráč jede, vedoucí dojel) a v poli jsou aspoň dva lidé: pilulka ukazuje odpočet
+  `raceFinishWindow` do `T0 + first + okno(first)` (`specs/race.md` „tick“). Sám proti počítači
+  odpočet není, hráč dojede vždy (do stropu).
 - **Vzdání** `raceGiveUp` (v telefonu, který je pauza: akce na domovské obrazovce a v aplikaci
   Závody) → akce `leave {why: gaveup}` a konec jako výš.
 - Po výsledcích (`raceDone` i `raceRematch`) se stav hostitele zavře (`close`), trať se otevře.
@@ -346,3 +347,5 @@ Hodnoty nahrává W (vedoucí klient), F je přehraje.
   cizího závodu, přihláška, odmítnutí, derby mezi lidmi, rekordy tratí, výpadek spojení.
 - 3 – pozvánka na závod (M28-R5): `INVITE_RACE` s tratí (`THING_RACE`, `specs/coop.md` v9) vypíše
   nebo přihlásí jako `raceAnnounce`, karta pozvánky přihlásí do závodu místnosti; odveta přes server.
+- 4 – ladění (M28-R6): sám proti počítači bez okna po vítězi (hráč vždy dojede do stropu), Spolu
+  okno úměrné času vítěze (`specs/race.md` v2).

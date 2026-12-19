@@ -284,17 +284,21 @@ const (
 	// off track this long = cut back to the last checkpoint
 	RaceOffTrackS = 3.0
 	// a car in the grid zone slower than this takes the next free slot
-	RaceGridStopMps   = 2.0
+	RaceGridStopMps = 2.0
+	// least time the others get after the winner (two or more people; alone none, race.md v2)
 	RaceFinishWindowS = 45
-	RaceTimeCapS      = 600
-	RaceWrongWayS     = 2.0
-	RaceAwayS         = 20
-	RaceClockTolMs    = 2000
-	RaceStateHz       = 2
-	RaceLineWidthM    = 2.0
-	RaceChevronM      = 20.0
-	RaceLineAheadM    = 600.0
-	RaceLineFarAlpha  = 0.25
+	// … or this share of the winner's time when longer (M28-R6)
+	RaceFinishWindowPm = 250
+	// M28-R6: 600 → 900, level 1 on a 12 km grand track needs ~700 s
+	RaceTimeCapS     = 900
+	RaceWrongWayS    = 2.0
+	RaceAwayS        = 20
+	RaceClockTolMs   = 2000
+	RaceStateHz      = 2
+	RaceLineWidthM   = 2.0
+	RaceChevronM     = 20.0
+	RaceLineAheadM   = 600.0
+	RaceLineFarAlpha = 0.25
 	// Client in the world (specs/raceworld.md, P1 and P2).
 	// a slow car this close to a grid slot takes the next free slot
 	RaceGridZoneM = 10.0
@@ -328,8 +332,9 @@ const (
 	RaceMapTapPx = 24.0
 	RaceDerbyHp  = 1000
 	// dm/s; softer touches do no damage
-	RaceDerbyDvMin     = 30
-	RaceDerbyDmgPerDms = 4
+	RaceDerbyDvMin = 30
+	// M28-R6: 4 → 3, one wall crash at top speed is no longer a wreck
+	RaceDerbyDmgPerDms = 3
 	RaceDerbySidePm    = 1300
 	RaceDerbyWallPm    = 700
 	RaceDerbySlowFrom  = 500
