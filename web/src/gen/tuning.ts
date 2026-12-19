@@ -8631,7 +8631,7 @@ export class TuningEconomy {
   raceBase: number;
   /** by place 1..8 */
   racePlacePct: number[];
-  /** against the computer only */
+  /** against the computer only (M28-R6: 50 → 70, a solo win ≈ a minigame loop per hour) */
   raceSoloPct: number;
   /** the first win of the UTC day */
   raceFirstWin: number;
@@ -14968,7 +14968,11 @@ export class TuningRace {
   offTrackS: number;
   /** a car in the grid zone slower than this takes the next free slot */
   gridStopMps: number;
+  /** least time the others get after the winner (two or more people; alone none, race.md v2) */
   finishWindowS: number;
+  /** … or this share of the winner's time when longer (M28-R6) */
+  finishWindowPm: number;
+  /** M28-R6: 600 → 900, level 1 on a 12 km grand track needs ~700 s */
   timeCapS: number;
   wrongWayS: number;
   awayS: number;
@@ -15042,6 +15046,7 @@ export class TuningRace {
     this.offTrackS = r.d('off_track_s');
     this.gridStopMps = r.d('grid_stop_mps');
     this.finishWindowS = r.i('finish_window_s');
+    this.finishWindowPm = r.i('finish_window_pm');
     this.timeCapS = r.i('time_cap_s');
     this.wrongWayS = r.d('wrong_way_s');
     this.awayS = r.i('away_s');
@@ -15099,6 +15104,7 @@ export class TuningRace {
       off_track_s: this.offTrackS,
       grid_stop_mps: this.gridStopMps,
       finish_window_s: this.finishWindowS,
+      finish_window_pm: this.finishWindowPm,
       time_cap_s: this.timeCapS,
       wrong_way_s: this.wrongWayS,
       away_s: this.awayS,
@@ -15158,6 +15164,7 @@ export class TuningRaceDerby {
   hp: number;
   /** dm/s; softer touches do no damage */
   dvMin: number;
+  /** M28-R6: 4 → 3, one wall crash at top speed is no longer a wreck */
   dmgPerDms: number;
   sidePm: number;
   wallPm: number;
@@ -15229,7 +15236,7 @@ export class TuningRaceDerby {
 export class TuningRaceAi {
   sampleM: number;
   laneM: number;
-  /** dm/s by level 1–5 */
+  /** dm/s by level 1–5 (M28-R6: L1 260 → 230, L2 300 → 285) */
   topDms: number[];
   latDms2: number[];
   accDms2: number[];

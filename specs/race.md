@@ -1,6 +1,6 @@
 # Závody: pravidla, pořadí, jezdci počítače, derby
 
-**version: 1** · P0 · vektory `vectors/race.json` (zapisuje Go reference `server/coop/internal/race`
+**version: 2** · P0 · vektory `vectors/race.json` (zapisuje Go reference `server/coop/internal/race`
 přes `coopvectors`) · plán: `Prompts/10-METROPOLE_RACES_PLAN.md` kap. 3, 5, 6, 6a, 8, 9
 (Z1–Z15) · pod-plán `plans/M28_ZAVODY.md` · parita F-225
 
@@ -47,7 +47,7 @@ Server balíčky nemá (Z6, kap. 4.3): bez `track` dostane jen `ncp` a `lenDm` z
 ## Config
 
 ```
-{field, offerS, gatherS, lightsS, finishWindowS, timeCapS, clockTolMs, maxDms, graceS,
+{field, offerS, gatherS, lightsS, finishWindowS, finishWindowPm, timeCapS, clockTolMs, maxDms, graceS,
  points: [8 int], license: [5 int], gridRowDm,
  ai: {sampleDm, laneDm, topDms: [5], latDms2: [5], accDms2: [5], brakeDms2: [5], paceSpreadPm,
       reactMs: [lo, hi], slips, slipMs: [lo, hi], slipDm},
@@ -56,7 +56,7 @@ Server balíčky nemá (Z6, kap. 4.3): bez `track` dostane jen `ncp` a `lenDm` z
 ```
 
 Z `content/tuning.yaml` → `race` (camelCase, metry × 10 na dm a zaokrouhlit): `field`, `offer_s`,
-`gather_s`, `lights_s`, `finish_window_s`, `time_cap_s`, `clock_tol_ms`, `points`, `license`,
+`gather_s`, `lights_s`, `finish_window_s`, `finish_window_pm` (v2; chybí-li, je 0), `time_cap_s`, `clock_tol_ms`, `points`, `license`,
 `grid_row_m`, `ai.*`, `derby.*`, `graceS = derby.grace_s`; `maxDms = round(coop.max_speed_mps × 10)`.
 `ncp`, `lenDm` z trati (s `track` se `lenDm` a `ncp` berou z ní).
 
@@ -104,9 +104,14 @@ Opakuj, dokud se fáze mění:
 - `gather` a `now ≥ t0 − lightsS·1000` → `lights`: lidé s `grid = −1` v pořadí přihlášek dostanou
   další volná místa (`grid = slots++`).
 - `lights` a `now ≥ t0` → `run`; všem lidem `lapMs = 0`, `cpMs = 0`.
-- `run` → `done`, když `now ≥ t0 + timeCapS·1000`, nebo `first ≥ 0` a `now ≥ t0 + first +
-  finishWindowS·1000`, nebo jsou **všichni usazení**: každý člověk dojel (`ms ≥ 0`) nebo má `out`,
-  a s `track` každý jezdec počítače v čase `now − t0` dojel nebo je zničený.
+- `run` → `done`, když `now ≥ t0 + timeCapS·1000`, nebo jsou v poli **aspoň dva lidé** (Entry
+  s `ai = −1`, i ti, kdo už mají `out`), `first ≥ 0` a `now ≥ t0 + first + okno(first)`, nebo jsou
+  **všichni usazení**: každý člověk dojel (`ms ≥ 0`) nebo má `out`, a s `track` každý jezdec
+  počítače v čase `now − t0` dojel nebo je zničený.
+- **Okno po vítězi** (v2) `okno(first) = max(finishWindowS·1000, first · finishWindowPm ÷ 1000)`:
+  roste s délkou závodu. Sám proti počítači (jeden člověk) okno neplatí: na nikoho se nečeká,
+  závod skončí dojetím, vzdáním nebo stropem (M28-R6: pomalejší hráč dojel jen zřídka do 45 s
+  a dostal nedojel).
 - `done` a `now ≥ t0 + (timeCapS + finishWindowS)·1000` → stav po `init` (místo ve městě je volné).
 
 V `run` se před testem přepočte `first` = nejmenší `ms` lidí, s `track` i jezdců počítače, kteří
@@ -301,3 +306,5 @@ zaoblenými rohy a osmička), ne z balíčku. Zapisuje `go run ./cmd/coopvectors
 
 - 1 – fáze, přihlášky, rošt, kontroly a kola, meze, pořadí, jezdci počítače (`aiPos`, nárazy),
   derby (`damage`, `hp`, `hit`, sestřely), licence a hvězdy (`award`), jména (`aiName`).
+- 2 – okno po vítězi jen s aspoň dvěma lidmi a úměrné času vítěze (`finishWindowPm`, M28-R6);
+  ostatní akce počítají stejně.

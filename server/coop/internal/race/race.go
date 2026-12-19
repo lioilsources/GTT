@@ -7,27 +7,39 @@ import (
 )
 
 // SpecVersion of specs/race.md.
-const SpecVersion = 1
+const SpecVersion = 2
 
 // Config is the module config of specs/race.md "Config".
 type Config struct {
-	Field         int64       `json:"field"`
-	OfferS        int64       `json:"offerS"`
-	GatherS       int64       `json:"gatherS"`
-	LightsS       int64       `json:"lightsS"`
-	FinishWindowS int64       `json:"finishWindowS"`
-	TimeCapS      int64       `json:"timeCapS"`
-	ClockTolMs    int64       `json:"clockTolMs"`
-	MaxDms        int64       `json:"maxDms"`
-	GraceS        int64       `json:"graceS"`
-	Points        []int64     `json:"points"`
-	License       []int64     `json:"license"`
-	GridRowDm     int64       `json:"gridRowDm"`
-	Ai            AiConfig    `json:"ai"`
-	Derby         DerbyConfig `json:"derby"`
-	Ncp           int64       `json:"ncp"`
-	LenDm         int64       `json:"lenDm"`
-	Track         *Track      `json:"track,omitempty"`
+	Field         int64 `json:"field"`
+	OfferS        int64 `json:"offerS"`
+	GatherS       int64 `json:"gatherS"`
+	LightsS       int64 `json:"lightsS"`
+	FinishWindowS int64 `json:"finishWindowS"`
+	// FinishWindowPm (v2): the window after the winner grows with the winner's time.
+	FinishWindowPm int64       `json:"finishWindowPm"`
+	TimeCapS       int64       `json:"timeCapS"`
+	ClockTolMs     int64       `json:"clockTolMs"`
+	MaxDms         int64       `json:"maxDms"`
+	GraceS         int64       `json:"graceS"`
+	Points         []int64     `json:"points"`
+	License        []int64     `json:"license"`
+	GridRowDm      int64       `json:"gridRowDm"`
+	Ai             AiConfig    `json:"ai"`
+	Derby          DerbyConfig `json:"derby"`
+	Ncp            int64       `json:"ncp"`
+	LenDm          int64       `json:"lenDm"`
+	Track          *Track      `json:"track,omitempty"`
+}
+
+// Window is the time after the first finish (ms) the others have to finish (spec "tick", v2);
+// it applies only with at least two people in the field.
+func (r *Race) Window(first int64) int64 {
+	w := r.C.FinishWindowS * 1000
+	if v := first * r.C.FinishWindowPm / 1000; v > w {
+		w = v
+	}
+	return w
 }
 
 // Entry is one racer (specs/race.md "Stav").
@@ -182,9 +194,13 @@ func (r *Race) Tick(now int64) {
 			ms := now - s.T0
 			first := int64(-1)
 			settled := true
+			humans := 0
 			for i := range s.Entries {
 				e := &s.Entries[i]
 				f := e.Ms
+				if e.Ai < 0 {
+					humans++
+				}
 				if e.Ai >= 0 {
 					d := r.driver(e.Ai)
 					if d == nil {
@@ -203,7 +219,7 @@ func (r *Race) Tick(now int64) {
 				}
 			}
 			s.First = first
-			if now >= s.T0+r.C.TimeCapS*1000 || (first >= 0 && now >= s.T0+first+r.C.FinishWindowS*1000) || settled {
+			if now >= s.T0+r.C.TimeCapS*1000 || (humans >= 2 && first >= 0 && now >= s.T0+first+r.Window(first)) || settled {
 				s.Phase = "done"
 			}
 		case "done":

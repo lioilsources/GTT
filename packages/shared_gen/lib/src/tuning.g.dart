@@ -9620,7 +9620,7 @@ class TuningEconomy {
   /// by place 1..8
   List<int> racePlacePct;
 
-  /// against the computer only
+  /// against the computer only (M28-R6: 50 → 70, a solo win ≈ a minigame loop per hour)
   int raceSoloPct;
 
   /// the first win of the UTC day
@@ -16624,6 +16624,7 @@ class TuningRace {
         offTrackS = r.d('off_track_s'),
         gridStopMps = r.d('grid_stop_mps'),
         finishWindowS = r.i('finish_window_s'),
+        finishWindowPm = r.i('finish_window_pm'),
         timeCapS = r.i('time_cap_s'),
         wrongWayS = r.d('wrong_way_s'),
         awayS = r.i('away_s'),
@@ -16713,8 +16714,13 @@ class TuningRace {
   /// a car in the grid zone slower than this takes the next free slot
   double gridStopMps;
 
+  /// least time the others get after the winner (two or more people; alone none, race.md v2)
   int finishWindowS;
 
+  /// … or this share of the winner's time when longer (M28-R6)
+  int finishWindowPm;
+
+  /// M28-R6: 600 → 900, level 1 on a 12 km grand track needs ~700 s
   int timeCapS;
 
   double wrongWayS;
@@ -16815,6 +16821,7 @@ class TuningRace {
         'off_track_s': offTrackS,
         'grid_stop_mps': gridStopMps,
         'finish_window_s': finishWindowS,
+        'finish_window_pm': finishWindowPm,
         'time_cap_s': timeCapS,
         'wrong_way_s': wrongWayS,
         'away_s': awayS,
@@ -16894,6 +16901,7 @@ class TuningRaceDerby {
   /// dm/s; softer touches do no damage
   int dvMin;
 
+  /// M28-R6: 4 → 3, one wall crash at top speed is no longer a wreck
   int dmgPerDms;
 
   int sidePm;
@@ -16972,7 +16980,7 @@ class TuningRaceAi {
 
   double laneM;
 
-  /// dm/s by level 1–5
+  /// dm/s by level 1–5 (M28-R6: L1 260 → 230, L2 300 → 285)
   List<int> topDms;
 
   List<int> latDms2;

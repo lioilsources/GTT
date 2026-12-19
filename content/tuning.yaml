@@ -1647,7 +1647,7 @@ economy:
   # Races (economy.md v6, op race; Prompts/10 chapter 8): no bets, no stakes (R11)
   race_base: 300
   race_place_pct: [100, 70, 50, 35, 25, 20, 15, 10]   # by place 1..8
-  race_solo_pct: 50             # against the computer only
+  race_solo_pct: 70             # against the computer only (M28-R6: 50 → 70, a solo win ≈ a minigame loop per hour)
   race_first_win: 200           # the first win of the UTC day
   race_takedown: 100            # derby: per takedown
   race_day_cap: 3000            # race money per UTC day in all
@@ -2482,8 +2482,9 @@ race:
   off_track_m: 25.0            # farther from the track line than this = off track
   off_track_s: 3.0             # off track this long = cut back to the last checkpoint
   grid_stop_mps: 2.0           # a car in the grid zone slower than this takes the next free slot
-  finish_window_s: 45
-  time_cap_s: 600
+  finish_window_s: 45          # least time the others get after the winner (two or more people; alone none, race.md v2)
+  finish_window_pm: 250        # … or this share of the winner's time when longer (M28-R6)
+  time_cap_s: 900              # M28-R6: 600 → 900, level 1 on a 12 km grand track needs ~700 s
   wrong_way_s: 2.0
   away_s: 20
   clock_tol_ms: 2000
@@ -2515,7 +2516,7 @@ race:
   derby:                        # collisions on (chapter 6a)
     hp: 1000
     dv_min: 30                  # dm/s; softer touches do no damage
-    dmg_per_dms: 4
+    dmg_per_dms: 3              # M28-R6: 4 → 3, one wall crash at top speed is no longer a wreck
     side_pm: 1300
     wall_pm: 700
     slow_from: 500
@@ -2534,7 +2535,7 @@ race:
   ai:
     sample_m: 5.0
     lane_m: 2.5
-    top_dms: [260, 300, 340, 380, 420]   # dm/s by level 1–5
+    top_dms: [230, 285, 340, 380, 420]   # dm/s by level 1–5 (M28-R6: L1 260 → 230, L2 300 → 285)
     lat_dms2: [50, 60, 70, 85, 100]
     acc_dms2: [30, 35, 40, 50, 60]
     brake_dms2: [60, 70, 80, 95, 110]

@@ -100,7 +100,7 @@ func withCps(t *Track, every int64) *Track {
 // BaseConfig is the default tuning of Prompts/10 chapter 12 as module config.
 func BaseConfig() obj {
 	return obj{
-		"field": 8, "offerS": 60, "gatherS": 30, "lightsS": 5, "finishWindowS": 45, "timeCapS": 600,
+		"field": 8, "offerS": 60, "gatherS": 30, "lightsS": 5, "finishWindowS": 45, "finishWindowPm": 250, "timeCapS": 600,
 		"clockTolMs": 2000, "maxDms": 800, "graceS": 3, "gridRowDm": 80,
 		"points":  []int64{10, 8, 6, 5, 4, 3, 2, 1},
 		"license": []int64{0, 40, 120, 300, 700},
@@ -320,6 +320,36 @@ func Cases() *File {
 					act("aiPos", "k", 3, "ms", 7000),
 					act("aiPos", "k", 3, "ms", 20_000),
 					act("aiPos", "k", 4, "ms", 20_000),
+				)),
+			},
+			{
+				Name: "finish window (v2): alone there is none, the race waits for the person", Config: cfg(oval, nil), Seed: 1,
+				Steps: steps(one(
+					act("announce", "id", "me", "track", 0, "laps", 1, "collisions", false, "fp", 77, "tier", 0, "seed", 5, "now", now0, "alone", true),
+					act("ready", "id", "me", "now", now0+10_000),
+					act("tick", "now", t0Solo),
+					act("aiPos", "k", 0, "ms", 500_000),
+					act("tick", "now", t0Solo+500_000),
+				), lapCps("me", ncpOval, 1, 510_000, t0Solo), one(
+					act("standings", "now", t0Solo+510_200),
+				)),
+			},
+			{
+				Name: "finish window (v2): two people, the window grows with the winner's time", Config: cfg(nil, obj{"ncp": 2, "lenDm": 30000}), Seed: 1,
+				Steps: steps(one(
+					act("announce", "id", "a", "track", 0, "laps", 1, "collisions", false, "fp", 5, "tier", 0, "seed", 3, "now", 0, "alone", false),
+					act("join", "id", "b", "fp", 5, "tier", 0, "now", 1000),
+					act("tick", "now", 60_000),
+					act("ready", "id", "a", "now", 70_000),
+					act("ready", "id", "b", "now", 71_000),
+					act("tick", "now", 90_000),
+					act("cp", "id", "a", "lap", 0, "cp", 1, "ms", 150_000, "now", 240_100),
+					act("cp", "id", "b", "lap", 0, "cp", 1, "ms", 200_000, "now", 290_100),
+					act("cp", "id", "a", "lap", 0, "cp", 0, "ms", 300_000, "now", 390_100),
+					act("tick", "now", 450_000),
+					act("tick", "now", 464_999),
+					act("tick", "now", 465_000),
+					act("standings", "now", 465_000),
 				)),
 			},
 			{

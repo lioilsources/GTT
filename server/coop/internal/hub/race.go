@@ -45,7 +45,7 @@ func raceConfig(ncp, lenDm uint32) race.Config {
 	maxSpeed, gridRow := shared.MaxSpeedMps, shared.RaceGridRowM
 	return race.Config{
 		Field: shared.RaceField, OfferS: shared.RaceOfferS, GatherS: shared.RaceGatherS, LightsS: shared.RaceLightsS,
-		FinishWindowS: shared.RaceFinishWindowS, TimeCapS: shared.RaceTimeCapS, ClockTolMs: shared.RaceClockTolMs,
+		FinishWindowS: shared.RaceFinishWindowS, FinishWindowPm: shared.RaceFinishWindowPm, TimeCapS: shared.RaceTimeCapS, ClockTolMs: shared.RaceClockTolMs,
 		MaxDms: int64(math.Round(maxSpeed * 10)), GraceS: shared.RaceDerbyGraceS,
 		GridRowDm: int64(math.Round(gridRow * 10)),
 		Derby: race.DerbyConfig{Hp: shared.RaceDerbyHp, DvMin: shared.RaceDerbyDvMin, DmgPerDms: shared.RaceDerbyDmgPerDms,
