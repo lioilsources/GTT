@@ -1,0 +1,34 @@
+# Race tracks of Rio de Janeiro (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order
+# is part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: rio_copacabana
+    kind: short
+    note: "Copacabana: down Avenida Atlântica along the beach, west on Figueiredo de Magalhães, up the inner Avenida Nossa Senhora de Copacabana to Leme, back to the beach on Princesa Isabel. The Copacabana Fort end is on rio_arpoador_eight (the whole beach makes the loop longer than race.len_m.short)."
+    start: {a: "Avenida Atlântica", b: "Rua Siqueira Campos"}
+    via:
+      - {a: "Avenida Atlântica", b: "Rua Figueiredo de Magalhães"}
+      - {a: "Avenida Nossa Senhora de Copacabana", b: "Rua Figueiredo de Magalhães"}
+      - {a: "Avenida Nossa Senhora de Copacabana", b: "Avenida Princesa Isabel"}
+      - {a: "Avenida Atlântica", b: "Avenida Princesa Isabel"}
+  - id: rio_arpoador_eight
+    kind: eight
+    note: "Copacabana and Arpoador: south loop on Joaquim Nabuco to Ipanema beach (Vieira Souto) and back along Francisco Otaviano under Arpoador, north loop up Nossa Senhora de Copacabana and down Avenida Atlântica past the fort end of the beach; crossing at Nossa Senhora de Copacabana × Joaquim Nabuco. Replaces the Lagoa and Ipanema eight: the Lagoa ring alone is about 6.5 km and Ipanema has kept cross streets only at its ends (Henrique Dumont, the Jardim de Alah canal), so any eight with them is longer than race.len_m.eight."
+    start: {a: "Avenida Atlântica", b: "Rua Miguel Lemos"}
+    via:
+      - {a: "Avenida Atlântica", b: "Rua Joaquim Nabuco"}
+      - {a: "Rua Joaquim Nabuco", b: "Avenida Vieira Souto"}
+      - {a: "Rua Francisco Otaviano", b: "Avenida Vieira Souto"}
+      - {a: "Avenida Nossa Senhora de Copacabana", b: "Avenida Rainha Elizabeth"}
+      - {a: "Avenida Nossa Senhora de Copacabana", b: "Rua Santa Clara"}
+      - {a: "Avenida Atlântica", b: "Rua Santa Clara"}
+  - id: rio_centro_grand
+    kind: grand
+    note: "Centro and the bay: west on Mem de Sá from the Lapa Arches past the Sambadrome, through the Santa Bárbara tunnel to Laranjeiras, down Pinheiro Machado to Botafogo Cove, up Senador Vergueiro and Rua do Catete past the Catete Palace and Glória, back along Avenida Beira-Mar at the north end of Flamengo Park. The tunnel is driven southbound: northbound the autopilot stops at the north portal (3 rescues). The Municipal Theatre and the Museum of Tomorrow are off the loop (Rio Branco runs south only and Praça Mauá adds ~2 km), the Flamengo beach road and Rui Barbosa make it longer than race.len_m.grand."
+    start: {a: "Avenida Mem de Sá", b: "Rua do Rezende"}
+    via:
+      - {a: "Avenida Salvador de Sá", b: "Rua Frei Caneca"}
+      - {a: "Avenida Trinta e Um de Março", b: "Túnel Santa Bárbara"}
+      - {a: "Rua Pinheiro Machado", b: "Viaduto Engenheiro Noronha"}
+      - {a: "Rua Senador Vergueiro", b: "Praia de Botafogo"}
+      - {a: "Rua do Catete", b: "Rua Antônio Mendes Campos"}
+      - {a: "Rua do Russel", b: "Avenida Beira-Mar"}

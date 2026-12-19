@@ -1,0 +1,27 @@
+# Race tracks of Moscow (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: moscow_manege
+    kind: short
+    note: "West of the Kremlin: from Znamenka past the Borovitskaya Tower, up Mokhovaya past the Russian State Library and the Manege, west on Vozdvizhenka, round the Nikitsky Boulevard strip, back past Arbat Square down Znamenka. The full loop round the Kremlin (Kremlin Embankment, Mokhovaya, Lubyanka, Staraya Square) is 4.1 km at the least because Kremlin Embankment and the Kitay-gorod ring run one way, too long for race.len_m.short; St Basil's, Zaryadye and the Historical Museum are on moscow_garden_ring."
+    start: {a: "Znamenka Street", b: "Borovitskaya Square"}
+    via:
+      - {a: "Borovitskaya Square", b: "Mokhovaya Street"}
+      - {a: "Arbat Square", b: "Znamenka Street"}
+  - id: moscow_zamoskvorechye
+    kind: eight
+    note: "Zamoskvorechye past the Tretyakov Gallery: north on Bolshaya Yakimanka, east along the Vodootvodny canal (Kadashyovskaya Embankment), a short loop up Pyatnitskaya and Bolotnaya ulitsa, south on Bolshaya Ordynka, west on the Garden Ring (Zhitnaya); crossing at Bolshaya Ordynka × Kadashyovskaya Embankment. Not across the Moskva: from the Kremlin bank the only way back south is a hairpin round Vasilyevsky Spusk (Bolshoy Kamenny Bridge cannot be reached from Kremlin Embankment) and with it the eight is 6.5 km, over race.len_m.eight."
+    start: {a: "Zhitnaya St", b: "Zhitnaya Street"}
+    via:
+      - {a: "Kadashyovskaya Embankment", b: "Bolshaya Ordynka Street"}
+      - {a: "Kadashyovskaya Embankment", b: "Pyatnitskaya Street"}
+  - id: moscow_garden_ring
+    kind: grand
+    note: "Garden Ring and the centre: clockwise on the Garden Ring from Kudrinskaya past Triumfalnaya and Sukharevskaya to the Red Gates, down Myasnitskaya to Lubyanka, Staraya Square, along the river past Zaryadye and the Kremlin, Mokhovaya, Vozdvizhenka, Nikitsky Boulevard and Malaya Nikitskaya back to the ring. The Foreign Ministry, Gorky Park and Kotelnicheskaya are left out: the whole ring is about 15 km, over race.len_m.grand."
+    start: {a: "Malaya Sukharevskaya Sq", b: "Bolshaya Sukharevskaya Sq"}
+    via:
+      - {a: "Myasnitskaya Street", b: "Sadovaya-Spasskaya St"}
+      - {a: "Myasnitskaya Street", b: "Lubyanskaya Square"}
+      - {a: "Staraya Square", b: "Kitaygorodskiy Passage"}
+      - {a: "Borovitskaya Square", b: "Mokhovaya Street"}
+      - {a: "Malaya Nikitskaya Street", b: "Sadovaya-Kudrinskaya Street"}

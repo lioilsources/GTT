@@ -2612,6 +2612,21 @@ export type MessageKey =
   | "race_prague_new_town_title"
   | "race_prague_vinohrady_eight_title"
   | "race_prague_grand_title"
+  | "race_tokyo_ginza_title"
+  | "race_tokyo_palace_eight_title"
+  | "race_tokyo_sumida_grand_title"
+  | "race_moscow_manege_title"
+  | "race_moscow_zamoskvorechye_title"
+  | "race_moscow_garden_ring_title"
+  | "race_istanbul_galata_title"
+  | "race_istanbul_sultanahmet_title"
+  | "race_istanbul_bosphorus_title"
+  | "race_rio_copacabana_title"
+  | "race_rio_arpoador_eight_title"
+  | "race_rio_centro_grand_title"
+  | "race_hongkong_central_title"
+  | "race_hongkong_kowloon_eight_title"
+  | "race_hongkong_island_grand_title"
   | "raceNoTracks"
   | "raceWantedBlock"
   | "raceYou"
@@ -5238,6 +5253,21 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     race_prague_new_town_title: "Nové Město",
     race_prague_vinohrady_eight_title: "Vinohradská osmička",
     race_prague_grand_title: "Velký pražský",
+    race_tokyo_ginza_title: "Ginza",
+    race_tokyo_palace_eight_title: "Palác a Kasumigaseki",
+    race_tokyo_sumida_grand_title: "Sumida",
+    race_moscow_manege_title: "Manéž",
+    race_moscow_zamoskvorechye_title: "Zamoskvorečí",
+    race_moscow_garden_ring_title: "Sadový okruh",
+    race_istanbul_galata_title: "Galata",
+    race_istanbul_sultanahmet_title: "Sultanahmet",
+    race_istanbul_bosphorus_title: "Bospor a Zlatý roh",
+    race_rio_copacabana_title: "Copacabana",
+    race_rio_arpoador_eight_title: "Arpoador",
+    race_rio_centro_grand_title: "Centro a zátoka",
+    race_hongkong_central_title: "Central",
+    race_hongkong_kowloon_eight_title: "Kowloon",
+    race_hongkong_island_grand_title: "Přístav",
     raceNoTracks: "V tomhle městě zatím nejsou tratě",
     raceWantedBlock: "Nejdřív se zbav policie",
     raceYou: "Ty",
@@ -7862,6 +7892,21 @@ export const messages: Record<Locale, Record<MessageKey, string>> = {
     race_prague_new_town_title: "New Town",
     race_prague_vinohrady_eight_title: "Vinohrady figure eight",
     race_prague_grand_title: "Grand Prague",
+    race_tokyo_ginza_title: "Ginza",
+    race_tokyo_palace_eight_title: "Palace and Kasumigaseki",
+    race_tokyo_sumida_grand_title: "Sumida",
+    race_moscow_manege_title: "Manege",
+    race_moscow_zamoskvorechye_title: "Zamoskvorechye",
+    race_moscow_garden_ring_title: "Garden Ring",
+    race_istanbul_galata_title: "Galata",
+    race_istanbul_sultanahmet_title: "Sultanahmet",
+    race_istanbul_bosphorus_title: "Bosphorus and Golden Horn",
+    race_rio_copacabana_title: "Copacabana",
+    race_rio_arpoador_eight_title: "Arpoador",
+    race_rio_centro_grand_title: "Centro and the Bay",
+    race_hongkong_central_title: "Central",
+    race_hongkong_kowloon_eight_title: "Kowloon",
+    race_hongkong_island_grand_title: "Harbour",
     raceNoTracks: "No race tracks in this city yet",
     raceWantedBlock: "Lose the police first",
     raceYou: "You",
