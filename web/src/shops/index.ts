@@ -49,6 +49,8 @@ export interface ShopsFeature {
   readonly drunk: boolean;
   /** The souvenir shelf (Polička) as a fresh element: garage tab and the phone's Garage app. */
   shelf(): HTMLElement;
+  /** More shelf sections under the souvenirs (race cups); each returns null when empty. */
+  readonly shelfExtra: Array<() => HTMLElement | null>;
   /** Per frame with the game dt (0 while paused): the 1 s tick. */
   update(stepDt: number, dt: number): void;
   /** HUD tick (~10×/s): the "Koupit" / "Bar" button, beers and the drunk bar. Call after the photo HUD. */
@@ -79,6 +81,8 @@ export function installShops(env: ShopsEnv): ShopsFeature {
   }
 
   // ---------- the shelf (Garage app and the garage list); stays even with the module off
+  // More sections under the souvenirs (race cups, specs/racecups.md "Polička").
+  const shelfExtra: Array<() => HTMLElement | null> = [];
   const shelf = (): HTMLElement => {
     const owned = world ? world.owned : loop.savedSouvenirs;
     const items = owned.map((id) => {
@@ -88,9 +92,11 @@ export function installShops(env: ShopsEnv): ShopsFeature {
       if (path) icon.classList.add('has-art');
       return h('div.shop-shelf-item', {}, icon, h('div.shop-shelf-name', {}, nameOf.get(id) ?? id));
     });
+    const more = shelfExtra.map((f) => f()).filter((x): x is HTMLElement => !!x);
     return h('div.shop-shelf', {},
       h('h2', {}, t('shopShelf')),
-      items.length ? h('div.shop-shelf-grid', {}, ...items) : h('p.shop-muted', {}, t('shopShelfEmpty')));
+      items.length ? h('div.shop-shelf-grid', {}, ...items) : h('p.shop-muted', {}, t('shopShelfEmpty')),
+      ...more);
   };
   registerPhoneApp('garage', (host) => {
     host.append(h('div.shop-app', {}, shelf()));
@@ -98,7 +104,7 @@ export function installShops(env: ShopsEnv): ShopsFeature {
   });
   env.carsHud.tabs.push({ id: 'shelf', label: 'garageTabShelf', order: 3, render: shelf });
   if (!world) {
-    return { world: null, drunk: false, shelf, update() {}, hud() {}, brake() {}, draw() {}, open: () => false, close() {} };
+    return { world: null, drunk: false, shelf, shelfExtra, update() {}, hud() {}, brake() {}, draw() {}, open: () => false, close() {} };
   }
 
   // Bars with their own minigame play it from the bar card, not from "Hrát".
@@ -217,6 +223,7 @@ export function installShops(env: ShopsEnv): ShopsFeature {
   return {
     world,
     shelf,
+    shelfExtra,
     get drunk() {
       return world.drunk;
     },
