@@ -739,6 +739,7 @@ class _GameScreenState extends State<GameScreen> {
               PhotoLayer(photo: photo),
               ShopsLayer(shops: shops),
               WeatherLayer(weather: weather),
+              RaceOverlayLayer(race: race),
               Positioned(top: 120, left: 0, right: 0, child: RadioToast(radio: radio)),
               PassportOverlay(
                 events: game.passportEvent,

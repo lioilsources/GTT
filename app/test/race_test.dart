@@ -53,6 +53,14 @@ Widget _app(Widget body, {String locale = 'cs'}) => MaterialApp(
   home: Scaffold(body: body),
 );
 
+Widget _hud(RaceController r) => Stack(
+  fit: StackFit.expand,
+  children: [
+    RaceHud(race: r),
+    RaceOverlayLayer(race: r),
+  ],
+);
+
 final tuning = Tuning.fromYaml(File('../content/tuning.yaml').readAsStringSync());
 
 /// A running game of a city with the phone, the loop and the race module.
@@ -364,7 +372,7 @@ void main() {
                   }
                 }
 
-                await tester.pumpWidget(_app(RaceHud(race: r)));
+                await tester.pumpWidget(_app(_hud(r)));
                 // The start marker at a start line.
                 final d = r.tracks.first;
                 w.g.drive.spawn(d.cps.first.x, d.cps.first.y, 0);
@@ -424,7 +432,7 @@ void main() {
           late _World w;
           await tester.runAsync(() async => w = await _world(assets));
           final r = w.race;
-          await tester.pumpWidget(_app(RaceHud(race: r), locale: 'en'));
+          await tester.pumpWidget(_app(_hud(r), locale: 'en'));
           final d = r.tracks.first;
           r.announce(d.index, false, debug: true);
           _drive(w, stop: () => (r.session?.me?.cp ?? 0) >= 1);

@@ -36,7 +36,6 @@ class RaceHud extends StatelessWidget {
         final size = MediaQuery.sizeOf(context);
         final portrait = size.height >= size.width;
         final res = race.results.value;
-        final cut = race.cut.value;
         final flash = race.flash.value;
         return Stack(
           fit: StackFit.expand,
@@ -80,8 +79,6 @@ class RaceHud extends StatelessWidget {
                 ],
               ),
             ),
-            if (cut != null) _CutCard(text: t(MessageKey.raceStaging)),
-            if (res != null) RaceResultsView(race: race, results: res, t: t),
           ],
         );
       },
@@ -187,7 +184,7 @@ class RaceHud extends StatelessWidget {
     if (pill != null) {
       out.add(
         Positioned(
-          top: portrait ? 96 : 8,
+          top: portrait ? 96 : 52,
           left: 0,
           right: 0,
           child: IgnorePointer(
@@ -239,6 +236,31 @@ class RaceHud extends StatelessWidget {
       );
     }
     return out;
+  }
+}
+
+/// The staging cut card and the results, above the other HUD layers of the game screen.
+class RaceOverlayLayer extends StatelessWidget {
+  const RaceOverlayLayer({super.key, required this.race});
+  final RaceController race;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = worldLocale(context);
+    String t(MessageKey k, [Map<String, Object> a = const {}]) => tr(loc, k, a);
+    return ListenableBuilder(
+      listenable: Listenable.merge([race.cut, race.results]),
+      builder: (context, _) {
+        final res = race.results.value;
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            if (race.cut.value != null) _CutCard(text: t(MessageKey.raceStaging)),
+            if (res != null) RaceResultsView(race: race, results: res, t: t),
+          ],
+        );
+      },
+    );
   }
 }
 
@@ -452,7 +474,7 @@ class _RaceResultsViewState extends State<RaceResultsView> with SingleTickerProv
       focusKey: _table,
       child: ColoredBox(
         key: const Key('race-results'),
-        color: const Color(Tokens.colorUiSheet),
+        color: const Color(Tokens.colorUiBackground),
         child: SafeArea(
           child: LayoutBuilder(
             builder: (context, box) {
@@ -497,7 +519,10 @@ class _RaceResultsViewState extends State<RaceResultsView> with SingleTickerProv
                         children: [
                           TableRow(
                             children: [
-                              Text(t(MessageKey.raceColPlace), style: head),
+                              Padding(
+                                padding: const EdgeInsets.only(right: 8),
+                                child: Text(t(MessageKey.raceColPlace), style: head),
+                              ),
                               Text(t(MessageKey.raceColName), style: head),
                               Text(t(MessageKey.raceColTime), style: head),
                               Text(t(MessageKey.raceColBest), style: head),
