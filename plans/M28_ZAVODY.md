@@ -11,7 +11,7 @@ pokyn Ol1na.
 |---|---|---|
 | R0 | vypínač provozu (auta, tramvaje, policie), Nastavení, oba klienti (kap. 11) | todo |
 | R1 | tratě NYC a Prahy: `races.yaml`, schéma, stavba a validace v `citypack`, `races.pb`, náhledy (kap. 4) | todo |
-| R2 | závod sám proti počítači (W, pak F): P0 `race` a vektory, rošt, semafor, čára, věž pořadí, výsledky, licence, odměna, uložení, aplikace Závody, mapa (kap. 3, 5–9) | todo |
+| R2 | závod sám proti počítači (W, pak F): P0 `race` a vektory, rošt, semafor, čára, věž pořadí, výsledky, licence, odměna, uložení, aplikace Závody, mapa (kap. 3, 5–9) | wip: P0 základ (spec, vektory, W, F, Go); UI klientů zbývá |
 | R3 | tratě zbylých 20 měst, nové balíčky (kap. 4.5) | todo |
 | R4 | závody Spolu: protokol 6, server (jeden závod na město, plno, meze, rekordy tratí) (kap. 10) | todo |
 | R5 | výzvy a trofeje: `INVITE_RACE` s tratí, odveta, poháry, Pas, Polička, vypínač nabídek, pódium (kap. 8) | todo |
@@ -27,7 +27,16 @@ počítači smí hned po R2); R6 nakonec.
   každého bodu, kontroly jako indexy bodů čáry a kumulovaná délka v dm, počet kol. Kontrola 0 =
   startovní čára (bod 0). Přesný tvar vstupu P0 popisuje `specs/race.md`; `races.pb` (R1) ho
   musí dát beze ztrát.
-- **Server** (R4) používá Go implementaci P0 (`server/coop/internal/race`): fáze, pořadí, meze.
+- **Tvar trati v P0** (dohodnuto s R1): `track = {pts, layers, cps, laps}` přímo ze zprávy `Race`
+  v `races.pb`: `pts` = `points` (uzavírací bod se zahodí), `layers`, `cps` = `checkpoints[].s_dm`.
+  P0 si délku kola počítá sám celočíselně (`specs/race.md` „Trať“), `length_dm` je jen pro UI.
+- **Server** (R4) používá Go implementaci P0 (`server/coop/internal/race`): fáze, pořadí, meze; bez
+  trati mu stačí `ncp` a `lenDm` (seznam tratí z `metro gen`).
+- **P0 API pro klienty** (R2, R4, R7): W `web/src/race/rules.ts`, F `package:game_loop` (`race.dart`):
+  `Race(config)` + `apply({op, …})` (announce, join, ready, tick, cp, leave, close, damage, hp, hit),
+  `standings(now, s?)`, `driver(k).at(ms)` (= `aiPos`), `raceAward`, `raceAiName`, `RaceLine.pointAt`.
+  Config se skládá z tuningu `race` (+ `coop.max_speed_mps`, `race.grid_row_m` z R1) podle
+  `specs/race.md` „Config“.
 
 ## Stav (2026-12-19)
 
@@ -35,7 +44,7 @@ počítači smí hned po R2); R6 nakonec.
 |---|---|---|
 | R0 | – | todo |
 | R1 | shared/races-tracks, web/races-tracks-test | čeká na Ol1na (náhledy, K10) |
-| R2 | – | todo |
+| R2 | shared/race-p0 | P0 základ: `specs/race.md` v1, `vectors/race.json` (Go reference `server/coop/internal/race`), economy v6 (`op: race`), save v5 (uložení 6, `race`), tuning `race`, texty `race*`, barvy `color.race`; P0 ve W (`web/src/race/rules.ts`) a F (`packages/game_loop` `race.dart`) v párových PR. Klientské UI zbývá |
 | R3 | – | todo |
 | R4 | – | todo |
 | R5 | – | todo |

@@ -314,7 +314,8 @@ class Tuning {
   /// per mille in the P0 module; defaults to be tuned on the device (gate K1).
   final TuningGamepad gamepad;
 
-  /// Races (Prompts/10 M28, specs/citypack.md v8 "Tratě"): track building in citypack (R1).
+  /// Races (Prompts/10 M28): the race itself (specs/race.md v1) and track building in citypack
+  /// (specs/citypack.md v8 "Tratě": stage_m … turn_max_rad).
   final TuningRace race;
 
   /// Downloadable cities of the app (specs/cities.md v5), client F only.
@@ -9546,7 +9547,13 @@ class TuningEconomy {
         coopTeam = r.i('coop_team'),
         coopArrive = r.i('coop_arrive'),
         coopMeetPerCar = r.i('coop_meet_per_car'),
-        coopMeetCap = r.i('coop_meet_cap');
+        coopMeetCap = r.i('coop_meet_cap'),
+        raceBase = r.i('race_base'),
+        racePlacePct = r.il('race_place_pct'),
+        raceSoloPct = r.i('race_solo_pct'),
+        raceFirstWin = r.i('race_first_win'),
+        raceTakedown = r.i('race_takedown'),
+        raceDayCap = r.i('race_day_cap');
 
   /// game money before engine and star percentages
   int base;
@@ -9607,6 +9614,24 @@ class TuningEconomy {
   /// … at most this (within the day cap)
   int coopMeetCap;
 
+  /// Races (economy.md v6, op race; Prompts/10 chapter 8): no bets, no stakes (R11)
+  int raceBase;
+
+  /// by place 1..8
+  List<int> racePlacePct;
+
+  /// against the computer only
+  int raceSoloPct;
+
+  /// the first win of the UTC day
+  int raceFirstWin;
+
+  /// derby: per takedown
+  int raceTakedown;
+
+  /// race money per UTC day in all
+  int raceDayCap;
+
   Map<String, Object> toJson() => {
         'base': base,
         'engine_pct': enginePct.toJson(),
@@ -9628,6 +9653,12 @@ class TuningEconomy {
         'coop_arrive': coopArrive,
         'coop_meet_per_car': coopMeetPerCar,
         'coop_meet_cap': coopMeetCap,
+        'race_base': raceBase,
+        'race_place_pct': racePlacePct,
+        'race_solo_pct': raceSoloPct,
+        'race_first_win': raceFirstWin,
+        'race_takedown': raceTakedown,
+        'race_day_cap': raceDayCap,
       };
 }
 
@@ -16566,7 +16597,8 @@ class TuningGamepadMapMinigame {
       };
 }
 
-/// Races (Prompts/10 M28, specs/citypack.md v8 "Tratě"): track building in citypack (R1).
+/// Races (Prompts/10 M28): the race itself (specs/race.md v1) and track building in citypack
+/// (specs/citypack.md v8 "Tratě": stage_m … turn_max_rad).
 class TuningRace {
   TuningRace._(_R r)
       : stageM = r.d('stage_m'),
@@ -16581,7 +16613,30 @@ class TuningRace {
         gridRowM = r.d('grid_row_m'),
         gridWidthM = r.d('grid_width_m'),
         gridTurnRad = r.d('grid_turn_rad'),
-        turnMaxRad = r.d('turn_max_rad');
+        turnMaxRad = r.d('turn_max_rad'),
+        field = r.i('field'),
+        offerS = r.i('offer_s'),
+        gatherS = r.i('gather_s'),
+        lightsS = r.i('lights_s'),
+        lightsStepMs = r.i('lights_step_ms'),
+        stageFarM = r.d('stage_far_m'),
+        offTrackM = r.d('off_track_m'),
+        offTrackS = r.d('off_track_s'),
+        gridStopMps = r.d('grid_stop_mps'),
+        finishWindowS = r.i('finish_window_s'),
+        timeCapS = r.i('time_cap_s'),
+        wrongWayS = r.d('wrong_way_s'),
+        awayS = r.i('away_s'),
+        clockTolMs = r.i('clock_tol_ms'),
+        stateHz = r.i('state_hz'),
+        lineWidthM = r.d('line_width_m'),
+        chevronM = r.d('chevron_m'),
+        lineAheadM = r.d('line_ahead_m'),
+        lineFarAlpha = r.d('line_far_alpha'),
+        points = r.il('points'),
+        license = r.il('license'),
+        derby = TuningRaceDerby._(r.sub('derby')),
+        ai = TuningRaceAi._(r.sub('ai'));
 
   /// staging point this far before the start line
   double stageM;
@@ -16616,6 +16671,61 @@ class TuningRace {
   /// sharpest turn on a single node
   double turnMaxRad;
 
+  /// cars on the grid, people + computer; also the most people in a race
+  int field;
+
+  /// entries open T0 − 90 s … T0 − 30 s; skipped when alone or offline
+  int offerS;
+
+  /// time to reach the grid once entries close
+  int gatherS;
+
+  int lightsS;
+
+  int lightsStepMs;
+
+  /// farther by road than this: cut to the staging point
+  double stageFarM;
+
+  /// farther from the track line than this = off track
+  double offTrackM;
+
+  /// off track this long = cut back to the last checkpoint
+  double offTrackS;
+
+  /// a car in the grid zone slower than this takes the next free slot
+  double gridStopMps;
+
+  int finishWindowS;
+
+  int timeCapS;
+
+  double wrongWayS;
+
+  int awayS;
+
+  int clockTolMs;
+
+  int stateHz;
+
+  double lineWidthM;
+
+  double chevronM;
+
+  double lineAheadM;
+
+  double lineFarAlpha;
+
+  List<int> points;
+
+  /// D, C, B, A, S
+  List<int> license;
+
+  /// collisions on (chapter 6a)
+  final TuningRaceDerby derby;
+
+  final TuningRaceAi ai;
+
   Map<String, Object> toJson() => {
         'stage_m': stageM,
         'target_m': targetM,
@@ -16630,6 +16740,29 @@ class TuningRace {
         'grid_width_m': gridWidthM,
         'grid_turn_rad': gridTurnRad,
         'turn_max_rad': turnMaxRad,
+        'field': field,
+        'offer_s': offerS,
+        'gather_s': gatherS,
+        'lights_s': lightsS,
+        'lights_step_ms': lightsStepMs,
+        'stage_far_m': stageFarM,
+        'off_track_m': offTrackM,
+        'off_track_s': offTrackS,
+        'grid_stop_mps': gridStopMps,
+        'finish_window_s': finishWindowS,
+        'time_cap_s': timeCapS,
+        'wrong_way_s': wrongWayS,
+        'away_s': awayS,
+        'clock_tol_ms': clockTolMs,
+        'state_hz': stateHz,
+        'line_width_m': lineWidthM,
+        'chevron_m': chevronM,
+        'line_ahead_m': lineAheadM,
+        'line_far_alpha': lineFarAlpha,
+        'points': points,
+        'license': license,
+        'derby': derby.toJson(),
+        'ai': ai.toJson(),
       };
 }
 
@@ -16649,6 +16782,155 @@ class TuningRaceLenM {
         'short': short,
         'eight': eight,
         'grand': grand,
+      };
+}
+
+/// collisions on (chapter 6a)
+class TuningRaceDerby {
+  TuningRaceDerby._(_R r)
+      : hp = r.i('hp'),
+        dvMin = r.i('dv_min'),
+        dmgPerDms = r.i('dmg_per_dms'),
+        sidePm = r.i('side_pm'),
+        wallPm = r.i('wall_pm'),
+        slowFrom = r.i('slow_from'),
+        slowPm = r.i('slow_pm'),
+        extrapMs = r.i('extrap_ms'),
+        staleMs = r.i('stale_ms'),
+        graceS = r.i('grace_s'),
+        dmgRateS = r.i('dmg_rate_s'),
+        aiHitsMax = r.i('ai_hits_max'),
+        aiHitMsPerDms = r.i('ai_hit_ms_per_dms'),
+        aiHitMaxMs = r.i('ai_hit_max_ms'),
+        cleanMax = r.i('clean_max');
+
+  int hp;
+
+  /// dm/s; softer touches do no damage
+  int dvMin;
+
+  int dmgPerDms;
+
+  int sidePm;
+
+  int wallPm;
+
+  int slowFrom;
+
+  /// top speed at hp, per mille
+  int slowPm;
+
+  int extrapMs;
+
+  int staleMs;
+
+  int graceS;
+
+  int dmgRateS;
+
+  int aiHitsMax;
+
+  /// a hit slows a computer driver to half speed for 2 × dv × this ms …
+  int aiHitMsPerDms;
+
+  /// … at most
+  int aiHitMaxMs;
+
+  int cleanMax;
+
+  Map<String, Object> toJson() => {
+        'hp': hp,
+        'dv_min': dvMin,
+        'dmg_per_dms': dmgPerDms,
+        'side_pm': sidePm,
+        'wall_pm': wallPm,
+        'slow_from': slowFrom,
+        'slow_pm': slowPm,
+        'extrap_ms': extrapMs,
+        'stale_ms': staleMs,
+        'grace_s': graceS,
+        'dmg_rate_s': dmgRateS,
+        'ai_hits_max': aiHitsMax,
+        'ai_hit_ms_per_dms': aiHitMsPerDms,
+        'ai_hit_max_ms': aiHitMaxMs,
+        'clean_max': cleanMax,
+      };
+
+  /// Value by YAML key, null when the key is unknown.
+  int? operator [](String key) => switch (key) {
+        'hp' => hp,
+        'dv_min' => dvMin,
+        'dmg_per_dms' => dmgPerDms,
+        'side_pm' => sidePm,
+        'wall_pm' => wallPm,
+        'slow_from' => slowFrom,
+        'slow_pm' => slowPm,
+        'extrap_ms' => extrapMs,
+        'stale_ms' => staleMs,
+        'grace_s' => graceS,
+        'dmg_rate_s' => dmgRateS,
+        'ai_hits_max' => aiHitsMax,
+        'ai_hit_ms_per_dms' => aiHitMsPerDms,
+        'ai_hit_max_ms' => aiHitMaxMs,
+        'clean_max' => cleanMax,
+        _ => null,
+      };
+
+  static const keys = ['hp', 'dv_min', 'dmg_per_dms', 'side_pm', 'wall_pm', 'slow_from', 'slow_pm', 'extrap_ms', 'stale_ms', 'grace_s', 'dmg_rate_s', 'ai_hits_max', 'ai_hit_ms_per_dms', 'ai_hit_max_ms', 'clean_max'];
+}
+
+class TuningRaceAi {
+  TuningRaceAi._(_R r)
+      : sampleM = r.d('sample_m'),
+        laneM = r.d('lane_m'),
+        topDms = r.il('top_dms'),
+        latDms2 = r.il('lat_dms2'),
+        accDms2 = r.il('acc_dms2'),
+        brakeDms2 = r.il('brake_dms2'),
+        paceSpreadPm = r.i('pace_spread_pm'),
+        reactMs = r.il('react_ms'),
+        slips = r.i('slips'),
+        slipMs = r.il('slip_ms'),
+        slipM = r.d('slip_m');
+
+  double sampleM;
+
+  double laneM;
+
+  /// dm/s by level 1–5
+  List<int> topDms;
+
+  List<int> latDms2;
+
+  List<int> accDms2;
+
+  List<int> brakeDms2;
+
+  int paceSpreadPm;
+
+  List<int> reactMs;
+
+  /// per lap
+  int slips;
+
+  /// time lost in one slip …
+  List<int> slipMs;
+
+  /// … spread over this distance
+  double slipM;
+
+  Map<String, Object> toJson() => {
+        'sample_m': sampleM,
+        'lane_m': laneM,
+        'top_dms': topDms,
+        'lat_dms2': latDms2,
+        'acc_dms2': accDms2,
+        'brake_dms2': brakeDms2,
+        'pace_spread_pm': paceSpreadPm,
+        'react_ms': reactMs,
+        'slips': slips,
+        'slip_ms': slipMs,
+        'slip_m': slipM,
       };
 }
 

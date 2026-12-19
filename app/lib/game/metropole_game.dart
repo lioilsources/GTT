@@ -38,7 +38,9 @@ import '../gamepad/input_mix.dart';
 import '../gamepad/pad_drive.dart';
 import '../gamepad/throttle_hint.dart';
 import 'camera_view.dart';
+import 'game_settings.dart';
 import 'pause.dart';
+import 'perf_probe.dart' show autoBench;
 import 'quality.dart';
 import 'scene3d.dart';
 
@@ -306,6 +308,14 @@ class MetropoleGame extends Game {
     passport = PassportTracker(passportCityOf(city), tuning.passport)..onStamp((e) => passportEvent.value = e);
     // Police and wanted level (specs/police.md); the HUD listens to its hooks.
     police = Police(drive, tuning, fleet);
+    // Traffic switch (specs/traffic.md v8): the player's setting, the benchmark ignores it, a
+    // race suppresses it (M28 R2). Applies at once, without reloading the city.
+    trafficSwitch = TrafficSwitch()
+      ..userOn = settings.traffic
+      ..ignoreUser = autoBench
+      ..listeners.add(_applyLive);
+    settings.addListener(_applySettings);
+    _applyLive(trafficSwitch.live);
     quality.addListener(_applyQuality);
     perf.addListener(_applyQuality);
     _applyQuality();
@@ -328,6 +338,21 @@ class MetropoleGame extends Game {
   late final CarFleet fleet;
   late final Police police;
   double _policeClock = 0;
+
+  /// The game settings of the device (Settings → Hra).
+  final GameSettings settings = gameSettings;
+
+  /// Traffic, trams and police on or off (specs/traffic.md v8); a race sets `suppressed`.
+  late final TrafficSwitch trafficSwitch;
+
+  void _applySettings() => trafficSwitch.userOn = settings.traffic;
+
+  void _applyLive(bool live) {
+    drive.traffic?.live = live;
+    drive.trams?.live = live;
+    police.live = live;
+  }
+
   late final ChunkStreamer streamer;
   late final WorldRenderer renderer;
   late final TramsPainter? _tramsPainter;
@@ -563,6 +588,8 @@ class MetropoleGame extends Game {
     _benchRoute = ram ? 'ram' : def.id;
     _ramBench = ram;
     _ramFirst = -1;
+    // Measuring ignores the player's traffic switch (specs/traffic.md v8): the same traffic always.
+    trafficSwitch.ignoreUser = true;
     final route = resolveRoute(city.graph, def);
     final p = pilot = Autopilot(route, tuning)..start(drive);
     if (ram) {
@@ -651,6 +678,7 @@ class MetropoleGame extends Game {
     benchProgress.value = null;
     drive.beforeStep = null;
     pilot = null;
+    trafficSwitch.ignoreUser = autoBench;
     if (_ramBench) {
       _ramBench = false;
       drive.traffic?.solid = true;
@@ -1275,6 +1303,7 @@ class MetropoleGame extends Game {
 
   @override
   void onRemove() {
+    settings.removeListener(_applySettings);
     quality.removeListener(_applyQuality);
     perf.removeListener(_applyQuality);
     scene3d?.dispose();

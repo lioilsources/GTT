@@ -82,6 +82,42 @@ class Police {
   int get wantedLevel => state.level;
   bool get enabled => tuning.police.enabled;
 
+  /// Traffic switch (specs/police.md v2): going off ends a chase as an escape without a fine
+  /// (level 0, no `fined`), clears the roadblock and stops the pursuit; while off nothing ticks,
+  /// no offence counts and no patrol is picked. Patrols leave with the traffic.
+  bool get live => _live;
+  set live(bool v) {
+    if (v == _live) return;
+    _live = v;
+    if (v) {
+      _sidewalkT = 0;
+      _sidewalkArmed = true;
+      _crashX = drive.car.x;
+      _crashY = drive.car.y;
+      return;
+    }
+    _acc = 0;
+    clearRoadblock();
+    for (final p in drive.traffic?.cars ?? const <TrafficCar>[]) {
+      p.pursuing = false;
+    }
+    final prev = state.level;
+    // Calming down is a client edit outside the P0 actions; counters and cooldowns stay.
+    state = state.copy()
+      ..level = 0
+      ..unseen = 0
+      ..capture = 0
+      ..hitRun = 0
+      ..hitRunSeen = false;
+    if (prev > 0) {
+      for (final f in onWantedChanged) {
+        f((level: 0, prev: prev, reason: 'escape'));
+      }
+    }
+  }
+
+  bool _live = true;
+
   void dispose() {
     for (final u in _unsub) {
       u();
@@ -152,13 +188,13 @@ class Police {
 
   /// An offence happened now; a patrol has to see it to count.
   void offence(String kind) {
-    if (!enabled) return;
+    if (!enabled || !_live) return;
     _act(PoliceAction.offence(kind, seen: _anySees()));
   }
 
   /// Per frame with the (scaled) driving dt; runs whole ticks at `police.tick_hz`.
   void update(double dt) {
-    if (!enabled || drive.traffic == null) return;
+    if (!enabled || !_live || drive.traffic == null) return;
     final step = 1 / tuning.police.tickHz;
     _acc = math.min(_acc + dt, step * 10);
     while (_acc >= step) {

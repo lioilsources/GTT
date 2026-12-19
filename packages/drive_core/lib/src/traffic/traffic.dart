@@ -193,6 +193,22 @@ class Traffic {
     return lightState(signals.offsets[ap.signal], ap.group, clockMs, _t);
   }
 
+  /// Traffic switch (specs/traffic.md v8): false = target 0, [addCar] gives null and the cars
+  /// still driving vanish out of shot (farther than `spawn_min_m`) or after `off_clear_s`.
+  /// Back on: the ring spawn refills, never the initial fill next to the player.
+  bool get live => _live;
+  set live(bool v) {
+    if (v == _live) return;
+    _live = v;
+    _offT = 0;
+    if (v) _fresh = false;
+  }
+
+  bool _live = true;
+
+  /// Seconds since the switch went off.
+  double _offT = 0;
+
   /// Removes all cars and refills around the player on the next step.
   void reset() {
     for (final c in cars) {
@@ -223,6 +239,17 @@ class Traffic {
       final c = cars[i];
       final dx = c.x - px, dy = c.y - py;
       if (!c.blocking && dx * dx + dy * dy > d2) _remove(i);
+    }
+    if (!_live) {
+      // Switch off: every car leaves out of shot, all of them after off_clear_s.
+      _offT += dt;
+      final all = _offT >= t.offClearS;
+      final h2 = t.spawnMinM * t.spawnMinM;
+      for (var i = cars.length - 1; i >= 0; i--) {
+        final c = cars[i];
+        final dx = c.x - px, dy = c.y - py;
+        if (all || dx * dx + dy * dy > h2) _remove(i);
+      }
     }
     _spawn(dt, px, py);
 
@@ -352,7 +379,7 @@ class Traffic {
   /// Cars the spawner fills to (specs/traffic.md v5 "Hustota a vznik"); addCar may go up to max_cars.
   int get target => math.min(
     _t.maxCars,
-    (_t.maxCars * _t.density * (night ? _t.nightFactor : 1.0) * math.min(1.0, densityScale)).round(),
+    (_t.maxCars * _t.density * (night ? _t.nightFactor : 1.0) * math.min(1.0, densityScale) * (_live ? 1 : 0)).round(),
   );
 
   /// Picture quality factor of the target (specs/quality.md `traffic`), 1 = as tuned.
@@ -360,6 +387,7 @@ class Traffic {
 
   void _spawn(double dt, double px, double py) {
     final t = _t;
+    if (!_live) return;
     if (_fresh) {
       _fresh = false;
       _spawnTimer = 0;
@@ -405,7 +433,7 @@ class Traffic {
   /// Puts a car on [edge] going [dir] (+1 from → to, −1 to → from), [s] metres along the travel
   /// direction, in [lane]. Null for an alley, a forbidden direction or at the `max_cars` cap.
   TrafficCar? addCar(int edge, int dir, double s, int lane) {
-    if (edge < 0 || edge >= graph.edges.length) return null;
+    if (!_live || edge < 0 || edge >= graph.edges.length) return null;
     final e = graph.edges[edge];
     if (!e.kept || cars.length >= _t.maxCars) return null;
     if (!canLeave(e, dir > 0 ? e.from : e.to)) return null;

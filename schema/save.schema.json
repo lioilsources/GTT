@@ -2,14 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "save.schema.json",
   "title": "Save",
-  "description": "Local save, the same JSON in both clients (specs/save.md): a JSON file in F, IndexedDB in W. Version 5; versions 1 (M1 skeleton), 2 (before metro stations), 3 (before souvenirs) and 4 (before tuning and looks) are migrated on load.",
+  "description": "Local save, the same JSON in both clients (specs/save.md): a JSON file in F, IndexedDB in W. Version 6; versions 1 (M1 skeleton), 2 (before metro stations), 3 (before souvenirs), 4 (before tuning and looks) and 5 (before races) are migrated on load.",
   "$defs": {
     "Save": {
       "type": "object",
       "additionalProperties": false,
       "required": ["version", "cityId", "cash", "cars", "car", "stamps", "best", "plays", "feed", "npc", "settings"],
       "properties": {
-        "version": {"type": "integer", "const": 5},
+        "version": {"type": "integer", "const": 6},
         "cityId": {"type": "string"},
         "cash": {"type": "integer", "minimum": 0},
         "cars": {"type": "array", "items": {"type": "string"}, "description": "Owned cars in the order acquired."},
@@ -23,7 +23,36 @@
         "stations": {"type": "array", "items": {"type": "string"}, "description": "Unlocked metro stations (spot ids) in unlock order (specs/travel.md); missing = []."},
         "souvenirs": {"type": "array", "items": {"type": "string"}, "description": "Bought souvenirs (spot ids) in purchase order (specs/shops.md); missing = []."},
         "upgrades": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}, "description": "Tuning levels per owned car and slot (specs/garage.md); missing = {}."},
-        "looks": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}, "description": "Cosmetic choice per car and part (specs/garage.md); missing = {}."}
+        "looks": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}, "description": "Cosmetic choice per car and part (specs/garage.md); missing = {}."},
+        "race": {"$ref": "#/$defs/SaveRace"}
+      }
+    },
+    "SaveRace": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Races in this city (specs/race.md, save.md v5); missing = empty. The licence is the sum of pts over all city saves.",
+      "required": ["pts", "starts", "finishes", "wins", "podiums", "fastest", "held", "takedowns", "clean", "records", "cups"],
+      "properties": {
+        "pts": {"type": "integer", "minimum": 0},
+        "starts": {"type": "integer", "minimum": 0},
+        "finishes": {"type": "integer", "minimum": 0},
+        "wins": {"type": "integer", "minimum": 0},
+        "podiums": {"type": "integer", "minimum": 0},
+        "fastest": {"type": "integer", "minimum": 0},
+        "held": {"type": "integer", "minimum": 0},
+        "takedowns": {"type": "integer", "minimum": 0},
+        "clean": {"type": "integer", "minimum": 0},
+        "records": {"type": "object", "additionalProperties": {"$ref": "#/$defs/RaceRecord"}, "description": "Personal best race and lap per track id."},
+        "cups": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 1, "maximum": 3}, "description": "Best place per track id: 1 gold, 2 silver, 3 bronze."}
+      }
+    },
+    "RaceRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ms", "lap"],
+      "properties": {
+        "ms": {"type": "integer", "minimum": 1},
+        "lap": {"type": "integer", "minimum": 1}
       }
     },
     "BestResult": {

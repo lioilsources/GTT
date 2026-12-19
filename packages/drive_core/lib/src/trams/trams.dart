@@ -142,8 +142,7 @@ class Trams {
       _halfWidth = tuning.trams.carWidthM / 2,
       _cosMin = math.cos(tuning.trams.maxSwitchDeg * math.pi / 180),
       tramLength =
-          tuning.trams.carsPerTram * tuning.trams.carLengthM +
-          (tuning.trams.carsPerTram - 1) * tuning.trams.jointGapM,
+          tuning.trams.carsPerTram * tuning.trams.carLengthM + (tuning.trams.carsPerTram - 1) * tuning.trams.jointGapM,
       _deadEnd = Uint8List(graph.edges.length * 2) {
     for (final e in graph.edges) {
       if (e.from == e.to) continue;
@@ -211,6 +210,20 @@ class Trams {
     return () => _listeners.remove(fn);
   }
 
+  /// Traffic switch (specs/trams.md v7): false = no spawn, [addTram] gives null and the trams
+  /// still running vanish out of shot (head farther than `spawn_min_m`) or after
+  /// `traffic.off_clear_s`. Back on: the ring spawn refills, never the initial fill.
+  bool get live => _live;
+  set live(bool v) {
+    if (v == _live) return;
+    _live = v;
+    _offT = 0;
+    if (v) _fresh = false;
+  }
+
+  bool _live = true;
+  double _offT = 0;
+
   /// Removes all trams and refills around the player on the next step.
   void reset() {
     for (final tr in trams) {
@@ -248,6 +261,16 @@ class Trams {
       final tr = trams[i];
       final dx = tr.x - px, dy = tr.y - py;
       if (dx * dx + dy * dy > d2) _remove(i);
+    }
+    if (!_live) {
+      _offT += dt;
+      final all = _offT >= tuning.traffic.offClearS;
+      final h2 = t.spawnMinM * t.spawnMinM;
+      for (var i = trams.length - 1; i >= 0; i--) {
+        final tr = trams[i];
+        final dx = tr.x - px, dy = tr.y - py;
+        if (all || dx * dx + dy * dy > h2) _remove(i);
+      }
     }
     _spawn(dt, px, py);
     for (var i = trams.length - 1; i >= 0; i--) {
@@ -307,6 +330,7 @@ class Trams {
 
   void _spawn(double dt, double px, double py) {
     final t = _t;
+    if (!_live) return;
     if (_fresh) {
       _fresh = false;
       _spawnTimer = 0;
@@ -347,7 +371,7 @@ class Trams {
   /// Puts a tram with its nose on track [edge] going [dir] (+1 from → to, −1 to → from), [s]
   /// metres along the travel direction. Null at the `max_trams` cap or for a bad edge.
   Tram? addTram(int edge, int dir, double s) {
-    if (edge < 0 || edge >= graph.edges.length || trams.length >= _t.maxTrams) return null;
+    if (!_live || edge < 0 || edge >= graph.edges.length || trams.length >= _t.maxTrams) return null;
     final t = _t;
     final e = graph.edges[edge];
     final tr = Tram(
