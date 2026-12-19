@@ -68,6 +68,9 @@ export class PeerTrack {
   }
   /** Poses received (for tests and the debug line). */
   received = 0;
+  /** v8 (derby between people): the last pose as it came and its local arrival time (ms). */
+  latest: PoseIn | null = null;
+  latestAt = -Infinity;
 
   constructor(private readonly t: InterpTuning) {}
 
@@ -82,6 +85,8 @@ export class PeerTrack {
       this.fresh = true;
     }
     this.arrivedAt = nowMs;
+    this.latest = p;
+    this.latestAt = nowMs;
     const u = this.lastU === null ? p.t : unwrap16(this.lastU, p.t);
     const first = this.lastU === null;
     // Spacing in arrival order (v3): a far peer comes at far_hz, its gaps must not fade it.
