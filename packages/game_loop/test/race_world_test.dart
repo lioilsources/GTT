@@ -144,6 +144,12 @@ Map<String, num> run(Map<String, Object?> sc) {
       m['best_lap_ms'] = me.best;
       m['place'] = me.place;
       m['laps'] = events.where((x) => x.e is RaceLapEvent).length;
+    case 'solo_slow':
+      // specs/raceworld.md v4: alone there is no window after the winner, the slow player finishes.
+      final me = meRow();
+      m['finish_ms'] = me.ms;
+      m['place'] = me.place;
+      m['behind_winner_s'] = ((me.ms - ses.rows.first.ms) / 10).round() / 100;
     case 'derby_wreck':
       final me = meRow();
       m['ignored_in_grace'] = m['ignored_in_grace'] ?? 0;
@@ -176,6 +182,23 @@ void main() {
         }
       });
     }
+
+    test('alone a slow player still finishes long after the window (specs/raceworld.md v4, M28-R6)', () {
+      final base = scenario('solo_laps');
+      final inputs = base['inputs'] as List;
+      final m = run({
+        ...base,
+        'name': 'solo_slow',
+        'inputs': [
+          inputs.first,
+          {'t': 30, 'op': 'along', 'speed_mps': 9},
+          {'t': 200, 'op': 'along', 'speed_mps': 9},
+        ],
+      });
+      expect(m['finish_ms'], greaterThan(0));
+      expect(m['place'], 8);
+      expect(m['behind_winner_s'], greaterThan(tuning.race.finishWindowS));
+    });
 
     test('the acceptance of the plan holds whatever the recorded values', () {
       final grid = run(scenario('grid_hold'));

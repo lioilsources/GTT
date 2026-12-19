@@ -6,7 +6,7 @@ import 'package:rules_core/rules_core.dart';
 /// checkpoints, laps, server bounds, standings), computer drivers on rails (`aiPos`) and the derby.
 /// Integers only (`~/` truncates toward zero like Go). Replays vectors/race.json, recorded by the
 /// Go reference (server/coop/internal/race).
-const raceSpecVersion = 1;
+const raceSpecVersion = 2;
 
 int _isqrt(int n) => n <= 0 ? 0 : math.sqrt(n.toDouble()).floor();
 int _mod(int a, int n) => ((a % n) + n) % n;
@@ -73,6 +73,7 @@ class RaceConfig {
       gatherS = _i(j['gatherS']),
       lightsS = _i(j['lightsS']),
       finishWindowS = _i(j['finishWindowS']),
+      finishWindowPm = j['finishWindowPm'] == null ? 0 : _i(j['finishWindowPm']),
       timeCapS = _i(j['timeCapS']),
       clockTolMs = _i(j['clockTolMs']),
       maxDms = _i(j['maxDms']),
@@ -87,6 +88,13 @@ class RaceConfig {
       track = j['track'] is Map ? RaceTrack.fromJson((j['track'] as Map).cast()) : null;
 
   final int field, offerS, gatherS, lightsS, finishWindowS, timeCapS, clockTolMs, maxDms, graceS, gridRowDm;
+
+  /// v2: the window after the winner grows with the winner's time (0 = finishWindowS only).
+  final int finishWindowPm;
+
+  /// Time after the first finish (ms) the others have to finish (spec "tick", v2); it applies
+  /// only with at least two people in the field.
+  int window(int first) => math.max(finishWindowS * 1000, first * finishWindowPm ~/ 1000);
   final List<int> points, license;
   final RaceAiConfig ai;
   final RaceDerbyConfig derby;
@@ -627,8 +635,10 @@ class Race {
           final ms = now - t0;
           var f0 = -1;
           var settled = true;
+          var humans = 0;
           for (final e in entries) {
             var f = e.ms;
+            if (e.ai < 0) humans++;
             if (e.ai >= 0) {
               final d = driver(e.ai);
               if (d == null) continue;
@@ -641,7 +651,7 @@ class Race {
             if (f >= 0 && (f0 < 0 || f < f0)) f0 = f;
           }
           first = f0;
-          if (now >= t0 + c.timeCapS * 1000 || (f0 >= 0 && now >= t0 + f0 + c.finishWindowS * 1000) || settled) {
+          if (now >= t0 + c.timeCapS * 1000 || (humans >= 2 && f0 >= 0 && now >= t0 + f0 + c.window(f0)) || settled) {
             phase = 'done';
           }
         case 'done':
