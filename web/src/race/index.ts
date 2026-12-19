@@ -155,7 +155,7 @@ export async function installRace(env: RaceEnv): Promise<RaceApi> {
   // ---------- context buttons: announce at a start, back to the track
   const announceBtn = h('button.round', { id: 'race-announce', type: 'button', hidden: true }, t('raceAnnounce'));
   const trackBtn = h('button.round', { id: 'race-track', type: 'button', hidden: true }, t('raceToTrack'));
-  const ctxBox = h('div', { style: { position: 'absolute', left: '50%', transform: 'translateX(-50%)', bottom: 'calc(env(safe-area-inset-bottom) + 96px)', display: 'flex', gap: '8px', pointerEvents: 'auto' } }, announceBtn, trackBtn);
+  const ctxBox = h('div', { style: { position: 'absolute', left: '50%', transform: 'translateX(-50%)', bottom: 'calc(env(safe-area-inset-bottom) + 20px)', display: 'flex', gap: '8px', pointerEvents: 'auto' } }, announceBtn, trackBtn);
   env.hud.append(ctxBox);
   let markerTrack = -1;
   announceBtn.addEventListener('click', () => {

@@ -131,7 +131,7 @@ export class RaceHud {
       const ai = r.ai >= 0;
       return h(`div.race-row${r.id === me ? '.me' : ''}${r.out !== '' && r.ms < 0 ? '.out' : ''}`, {},
         h('span', {}, String(r.place)), h('span.dot', {}),
-        h('span.name', {}, name(r), ai ? h('span.tag', {}, this.t('raceAiTag')) : null),
+        h('span.name', {}, name(r)), ai ? h('span.tag', {}, this.t('raceAiTag')) : h('span', {}),
         h('span.gap', {}, gap(r)));
     }));
   }

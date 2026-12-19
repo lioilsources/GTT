@@ -88,7 +88,7 @@
 }
 .race-row {
   display: grid;
-  grid-template-columns: 1.6em 0.8em minmax(0, 1fr) auto;
+  grid-template-columns: 1.6em 0.8em minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 4px;
   padding: 2px 4px;
@@ -120,7 +120,6 @@
   white-space: nowrap;
 }
 .race-row .tag {
-  margin-left: 4px;
   padding: 0 4px;
   border-radius: 4px;
   background: var(--color-race-ai);
@@ -275,8 +274,11 @@
     top: calc(env(safe-area-inset-top) + 46px);
   }
   #race-tower {
-    top: calc(env(safe-area-inset-top) + 48px);
     max-width: 30vw;
+  }
+  .race-row {
+    padding: 0 4px;
+    font-size: 11px;
   }
   .race-podium {
     height: 34vh;

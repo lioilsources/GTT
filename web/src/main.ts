@@ -685,6 +685,7 @@ async function main(): Promise<void> {
       view.rig.snap(drive.car.x, drive.car.y, drive.car.heading, tuning);
     },
   });
+  passport.quiet = () => race?.active ?? false;
   {
     const sunk = drive.onSunk, rescued = drive.onRescue;
     drive.onSunk = (node) => {
