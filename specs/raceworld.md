@@ -1,0 +1,250 @@
+# Závod ve světě (klient)
+
+**version: 1** · P1 (průběh, rošt, kontroly, mimo trať, protisměr, návrat, derby sám; scénáře
+`scenarios/race/`) + P2 (kreslení, HUD, aplikace Závody, mapa, zvuk) · pravidla P0 `specs/race.md`
+(modul `race`) · plán `Prompts/10-METROPOLE_RACES_PLAN.md` kap. 3, 6, 6a, 7, 8, 9 · pod-plán
+`plans/M28_ZAVODY.md` · navazuje na `specs/citypack.md` v8 (`races.pb`), `specs/economy.md` v6
+(`op: race`), `specs/save.md` v5 (`race`), `specs/traffic.md` v8 (vypínač, Z5), `specs/travel.md`
+(střih), `specs/flow.md` (vyproštění) · parita F-226 (průběh), F-227 (HUD a výsledky), F-228
+(aplikace Závody, mapa, Nastavení), F-229 (derby sám)
+
+## Účel
+
+Jak klient s pravidly P0 jede jeden závod ve městě: vypsání, nájezd, rošt, semafor, kontroly,
+kola, pořadí, mimo trať, výsledky, odměny a uložení. Tato verze popisuje závod **bez sítě** (Z4):
+sám proti počítači, i se srážkami (derby, kap. 6a). Závod Spolu (R4) dodá jen jiného
+**hostitele** (níž), zbytek klienta zůstává.
+
+Kde je auto, rozhoduje svět (fyzika `specs/drive.md`); P1 část níž počítá z polohy auta jen
+události (kontrola, mimo trať, protisměr, usazení na rošt) a volá akce P0. Čísla jsou v
+`content/tuning.yaml` → `race` (P1 a P2 klíče tabulka níž), texty `race*` v `i18n/`, barvy
+`design/tokens.json` → `color.race`.
+
+## Trať v klientu
+
+Z `races.pb` (`specs/citypack.md` v8, zpráva `Race`) po načtení města (soubor chybí = město bez
+tratí: aplikace Závody ukáže `raceNoTracks`, nic jiného se neděje):
+
+- **P0 trať** `{pts, layers, cps, laps}` podle `specs/race.md` „Trať“ (`cps` =
+  `checkpoints[].s_dm`). Bod shodný s předchozím (úsek nulové délky, v balíčcích R1 jsou) se zahodí
+  i se svou vrstvou; délky a kontroly se tím nemění.
+- **Geometrie v metrech** pro svět: lomená čára `points / 10` (uzavírací bod se zahodí), kumulovaná
+  délka po úsecích (float), vrstva úseku = vrstva jeho počátečního bodu.
+- **Bod kontroly** `c`: bod čáry v `cps[c] / 10` m; **poloviční šířka** `w_c` = polovina šířky
+  nejbližší ponechané hrany grafu do `race.via_search_m` (žádná → `race.grid_width_m / 2`).
+- **Průmět** polohy auta na čáru: nejbližší bod úseků se stejnou vrstvou skupiny (tunel −1 / ostatní,
+  jako kreslení) v okně `±race.project_window_m` kolem posledního průmětu; po přesunu (střih, návrat)
+  a na začátku se hledá po celé čáře. Výsledek: dráha v kole `s` (m), vzdálenost `dist`, vrstva a směr
+  úseku. Okno drží průmět na správné větvi u křížení osmičky.
+- **Rošt** = `grid[0..7]` (řada `i ÷ 2`, 0 vpředu; sloupec `i mod 2`), **nájezd** = `staging`.
+
+## Hostitel
+
+Závod drží **hostitel**: stav P0 (`Race`), hodiny `now` (ms) a akce `announce`, `ready`, `cp`,
+`leave`, `damage`, `hit`. Klient volá akce jen přes hostitele a stav čte z něj.
+
+- **Místní hostitel** (bez sítě, sám v místnosti, `?solo`): hodiny = herní čas závodu v ms (součet
+  kroků světa od vypsání), akce se hned použijí na místní `Race`; `announce` s `alone = true`,
+  `seed` náhodný, `tier` = třída licence hráče, `fp` z `races.pb`. **Pauza** (otevřený překryv,
+  `specs/pause.md`) herní čas nezvětšuje, takže sám proti počítači pauza závod zastaví (kap. 6).
+- **Hostitel Spolu** (R4, `specs/coop.md` v8): hodiny = čas serveru, akce = zprávy, stav ze
+  zpráv serveru; pauza čas nezastaví. Tato verze ho jen předpokládá.
+
+Id hráče v závodě je `"me"` u místního hostitele (Spolu: id spojení).
+
+## Průběh (P1)
+
+1. **Vypsání** (`raceAnnounce`, cesty z kap. 3): aplikace Závody (výběr trati a přepínač
+   `raceCollisions`, výchozí vypnuto, K13), kontextová akce u startu trati (`race-announce`, auto do
+   `race.marker_m` od startovní čáry ve vrstvě trati),
+   ladicí panel a `?race=<id>` (jen s `?debug`). Vypsat nejde ve fázi P0 jiné než `none`
+   (`raceBusy`), při hledanosti > 0 (`raceWantedBlock`), během minihry ani světové minihry.
+   Kolo `laps` = `Race.laps` z balíčku. Odveta `raceRematch` vypíše stejnou trať se stejnou volbou
+   srážek.
+2. **Uzavřená trať** od vypsání do konce závodu: `TrafficSwitch.suppressed = true` (Z5); po konci
+   (`done` nebo vzdání) zpět `false`. Telefon se zavře, běžící navigace se zruší.
+3. **Nájezd:** cesta po silnici od auta ke startovní čáře (`specs/route.md`, jako navigace) delší
+   než `race.stage_far_m`, nebo žádná → **střih** jako `specs/travel.md` „Přesun“ (karta s ikonou
+   závodu a textem `raceStaging` po `travel.cut_s`, zdarma) na `staging`. Pak tichá navigace na start
+   (`raceNavStart`). `?race=<id>` místo toho postaví auto rovnou na místo roštu 0 (bez nájezdu).
+4. **Sběr** (`gather`): pilulka `raceToGrid` s odpočtem do `T0 − race.lights_s`.
+5. **Usazení na rošt:** auto ve vrstvě trati do `race.grid_zone_m` od kteréhokoli místa roštu a
+   pomaleji než `race.grid_stop_mps` → akce `ready`; P0 přidělí místo `grid`. Auto se **postaví** na
+   to místo (nové tělo, rychlost 0, natočení místa) a **stojí**: vstup jízdy = plná brzda a ruční
+   brzda, bez plynu a řízení (`hold`), kamera, rádio a klakson fungují. Text `raceOnGrid`.
+6. **Semafor** (`lights`, od `T0 − lights_s·1000`): kdo nestojí, je postaven na své místo (P0 mu
+   místo dá v `tick`). Světlo `i = 0…4` svítí od `T0 − lights_s·1000 + i·race.lights_step_ms`, každé
+   s pípnutím (`race.beep_hz`, `race.beep_ms`).
+7. **Start** v `T0`: světla zhasnou, tón `race.go_hz` po `race.go_ms`, `hold` skončí, běží čas.
+   Předčasný start nejde (do `T0` drží `hold`).
+8. **Jízda** (níž), **konec**, **výsledky**.
+
+Navigace z kroku 3 končí příjezdem na rošt; během jízdy se navigace nepoužívá (čára trati).
+
+## Jízda (P1)
+
+Každý snímek světa (po kroku fyziky) s polohou auta `{x, y, heading, speed, layer}` a závodním
+časem `ms = now − T0` (celé ms):
+
+- **Kontrola:** očekávaná `next` (`cp + 1`, po poslední `0`). Projetí = auto ve vrstvě kontroly a
+  vzdušně do `race.cp_radius_m + w_next` od bodu kontroly → akce `cp {lap, cp: next, ms}` (P0
+  kontrolu posoudí). U `next = 0` je to konec kola (`lap + 1`); po `laps` kolech **cíl**.
+- **Vynechaná kontrola:** auto na trati (ne mimo) má průmět `s` dál než `race.missed_cp_m` za bodem
+  očekávané kontroly (ve směru jízdy, v témže kole) → stav **vynechal**: text `raceMissedCp`, šipka a
+  čára k bodu kontroly. Skončí projetím té kontroly nebo návratem.
+- **Mimo trať** (Z15): `dist > race.off_track_m`, nebo skupina vrstvy auta ≠ skupina úseku průmětu
+  (nájezd na most se s vrstvou čáry nemusí krýt metr po metru) → hned
+  text `raceOffTrack` a šipka zpět k průmětu. Trvá-li to déle než `race.off_track_s` (herní čas),
+  **návrat**.
+- **Protisměr:** úhel mezi natočením auta a směrem úseku průmětu větší než `race.wrong_way_rad` při
+  rychlosti aspoň `race.wrong_way_min_mps`, déle než `race.wrong_way_s` → text `raceWrongWay`
+  (dokud trvá).
+- **Návrat na trať:** tlačítko `raceToTrack` (kontextová akce `race-track`, jen v `run`), vyproštění
+  (`specs/flow.md`: místo „Na silnici“ a automatického vyproštění) a pád do vody (místo odtahu,
+  bez poplatku) postaví auto na **poslední projetou kontrolu** `cp` v jejím bodě, natočené po
+  trati, rychlost 0. Před první kontrolou je to startovní čára. Čas běží dál, poškození zůstává.
+- **Pořadí za jízdy:** `standings(now, s)`, kde `s = {me: průmět · 10}` jen když je hráč na trati
+  (jinak bez `s`). Jezdci počítače z `aiPos`.
+- **Mezičas** na kontrole (pilulka): vedoucí jiný než hráč → rozdíl `ms` hráče a `cpMs` vedoucího
+  na téže kontrole (`raceSplitLeader`); hráč vede a má osobní rekord trati `r` → rozdíl proti
+  `r.ms · d ÷ (laps · len)`, kde `d` je ujetá dráha závodu k té kontrole (`raceSplitBest`).
+- **Nejrychlejší kolo** závodu: nové minimum `best` v řádcích → toast `raceFastestLap`.
+- **Cíl hráče:** toast `raceFinish` s místem. Pak jede auto volně (bez `hold`), závod běží do `done`.
+
+### Konec
+
+- Fáze P0 `done` → výsledky. **Sám proti počítači** se na `done` nečeká: když hráč dojede, vzdá nebo
+  je zničený, klient spočítá konec předem: `end = min(T0 + time_cap_s·1000, T0 + first +
+  finish_window_s·1000, T0 + poslední dojetí jezdců počítače)` (časy dojetí z `aiPos.finish`,
+  zničení se nemění), stav posune `tick(end)` a výsledek je `standings(end)`. Jezdci počítače, kteří
+  do `end` nedojeli, se řadí podle postupu v `end`.
+- Jinak (hráč jede, vedoucí dojel): pilulka ukazuje odpočet `raceFinishWindow` do
+  `T0 + first + finish_window_s·1000`.
+- **Vzdání** `raceGiveUp` (v telefonu, který je pauza: akce na domovské obrazovce a v aplikaci
+  Závody) → akce `leave {why: gaveup}` a konec jako výš.
+- Po výsledcích (`raceDone` i `raceRematch`) se stav hostitele zavře (`close`), trať se otevře.
+
+### Výsledky a odměny
+
+1. **Pódium** (P2): na `race.podium_s` scéna kreslená kódem: tři auta (barva auta, u počítače
+   `color.race.ai`) na stupních 2-1-3 v barvách `color.race.silver|gold|bronze`, konfety
+   `color.race.confetti`. Klepnutí přeskočí.
+2. **Tabulka:** místo, jméno (hráč `raceYou`, počítač jméno `aiName` + štítek `raceAiTag`), čas
+   nebo `raceOut*`, nejlepší kolo, se srážkami sestřely. Tlačítka `raceRematch` a `raceDone`.
+3. **Odměny** (jednou za závod, při zobrazení výsledků): `award {place, finished, pts}`
+   (`pts` = součet `race.pts` všech uložení měst, `specs/save.md` v5) → `racePoints`, při `up` karta
+   `raceLicenseUp`; hotovost `economy op race {place, finished, solo: true, takedowns, day}`
+   (den UTC, stav dne v `localStorage` `metropole:raceEco`) → `raceReward`.
+4. **Uložení** (`save.race` města, hned): `pts`; `starts + 1`; dojel → `finishes + 1`; 1. místo
+   `wins + 1`; 1.–3. `podiums + 1`; nejrychlejší kolo závodu je hráčovo → `fastest + 1`;
+   `takedowns + td`; vítězství se srážkami a poškozením pod `race.derby.clean_max` → `clean + 1`;
+   `records[track id]` = menší `ms` a menší `lap` (jen po dojetí; nový rekord → toast
+   `racePersonalBest`); `cups[track id]` = lepší (menší) z dosavadního a místa 1–3.
+
+## Během závodu (P1)
+
+Od vypsání do výsledků je závod světová minihra smyčky (`loop.inWorldGame`): minihra, Foťák,
+garáž, obchod a bar, budka, taxi, metro a zkušební jízda nejdou (`specs/loop.md`). Skok a boost
+fungují. Policie stojí s provozem (Z5; vypsat jde jen bez hledanosti, takže po závodě je hledanost
+stejná jako před ním). Nabídky (`raceSettingOffers`) se týkají jen cizích závodů (R4).
+
+## Derby sám (P1, kap. 6a)
+
+Jen se srážkami (`collisions`):
+
+- **Jezdec počítače** je ve fázích `run` a `done` kinematické těleso (obdélník `traffic.car_length_m`
+  × `traffic.car_width_m` × `car_scale`) v poloze `aiPos`, srážkové jen ve vrstvě hráče (jinak
+  bez masky), jako tramvaj: hráče odrazí, nic ho neposune. Do `T0 + race.derby.grace_s` nemá masku.
+- **Náraz hráče do jezdce** (začátek kontaktu): `dv` = rychlost sbližování podél normály
+  kontaktu v dm/s (zaokrouhleno). Útočník = ten, kdo se do normály pohybuje rychleji. Hráč útočník →
+  `damage {kind: car, by: ""}` a `hit {k, ms, dv, by: me}`; jinak `damage {kind: side}` a `hit {k, ms,
+  dv, by: ""}`. Dva nárazy téhož jezdce blíž než `race.derby.hit_gap_ms` se počítají jednou.
+- **Náraz do zdi a budovy** (kontakt s budovou, zábradlí mostu nebo tunelu) rychlostí do zdi aspoň
+  `dv_min` → `damage {kind: wall}`.
+- **Zpomalení:** nejvyšší rychlost auta × `1 − (1 − slow_pm/1000) · clamp((hp − slow_from) / (derby.hp −
+  slow_from), 0, 1)` (`slow_from`, `slow_pm` z `race.derby`).
+- **Zničení hráče** (`out = wrecked`): auto stojí (`hold`), toast `raceWrecked`, konec jako výš.
+  **Zničený jezdec počítače** stojí na místě a zmizí po `race.derby.wreck_hide_s`; jeho zničení
+  hráčem (`by = me`) → toast `raceTakedown`.
+- HUD: pruh poškození u pilulky (`color.race.damage` na `damageBg`), ve věži přeškrtnutí zničených.
+
+## Kreslení a HUD (P2)
+
+- **Čára trati** na overlay (jako čára navigace, `specs/phone.md`) jen úseky ve skupině vrstvy hráče
+  (tunel / ostatní): pás `race.line_width_m` v `color.race.line`, šipky `color.race.chevron` po
+  `race.chevron_m` ve směru jízdy. Plně dalších `race.line_ahead_m` od průmětu hráče, zbytek kola
+  `color.race.lineFar`. Před `run` celá čára slabě, od startu.
+- **Kontrola:** příčný pruh přes silnici (`2 · w_c`) v `color.race.checkpoint` u další kontroly.
+- **Start a cíl:** šachovnicový pruh přes silnici (`color.race.start|startDark`), místa roštu jako
+  obdélníky, brána: příčka nad startem s pěti světly (`lightOn|lightOff`); stejných pět světel velce
+  v HUD nahoře během `lights`.
+- **Jezdci počítače** jako cizí auta Spolu (`specs/coop.md` „Kreslení“) bez kroužku, auto
+  `carIds[(3k + 1) mod N]` (pořadí `content/cars/`), lak `k mod 6 + 1`, bez srážek průsvitně
+  `race.ai_alpha`; jméno se štítkem `raceAiTag` nad autem do `race.label_m`.
+- **Jméno jezdce** `k`: `raceAiName` (`specs/race.md`), přídavné jméno `coopAdj_i` a podstatné
+  `coopNoun_j`. Když už `i` má jezdec s menším `k`, bere se první volné `(i + 1) mod A`, … (A =
+  počet přídavných jmen) – jména v jednom závodě se neopakují.
+- **Věž pořadí** u levého okraje: pozice, barevná tečka (hráč `color.race.me`, počítač
+  `color.race.ai`), jméno, odstup na poslední společné kontrole (`+1.2 s`, kolo navíc `+1 kolo`; záporný se
+  nezobrazuje). Na
+  výšku první tři a hráč se sousedy, nejvýš `race.tower_rows_portrait` řádků; na šířku všech 8.
+- **Pilulka závodu:** pozice `racePos`, kolo `raceLap`, čas; mezičas a poškození pod ní.
+- **Šipky na okraji** k nejbližšímu jezdci před hráčem a za ním (jako šipky k lidem Spolu).
+- **Zvuk** (P2): pípnutí a tón startu syntézou (sinus s krátkým náběhem a doběhem), bez nahrávek;
+  rádio hraje dál.
+- Bezpečné okraje (`env(safe-area-inset-*)`), na výšku i na šířku; vše se vejde od 320 × 568 px.
+
+## Aplikace Závody, mapa, Nastavení (P2)
+
+- **Závody** (`app_races`): licence `raceLicense` (třída `raceTier0…4`, body), tři tratě města
+  (`race_<id>_title`, druh `raceKind_<kind>`, `raceTrackInfo`, osobní rekord, pohár), u každé
+  `raceAnnounce` a přepínač `raceCollisions`. Když závod běží: jeho trať, `raceBusy` a
+  `raceGiveUp`. Bez tratí `raceNoTracks`.
+- **Mapa:** obrysy tratí (`color.race.lineFar`, další závod `color.race.line`) a body startů
+  (`raceMapStart`); klepnutí do `race.map_tap_px` od startu = tichá navigace na start.
+- **Nastavení:** `raceSettingOffers` (výchozí zapnuto), W `localStorage` `metropole:raceOffers`
+  (≠ `0`); vypnuto = žádné karty ani pilulka cizích závodů (R4), vlastní tlačítko funguje.
+- **Ovladač:** tlačítka výsledků a aplikace jsou fokusovatelná (`specs/gamepad.md`); kontextové
+  akce `race-announce` a `race-track` jsou v pořadí X / Y před `loop-play`.
+
+## Čísla (`race`, P1 a P2)
+
+| klíč | význam | default |
+|---|---|---|
+| `grid_zone_m` | dosah místa roštu pro usazení | 10.0 |
+| `project_window_m` | okno průmětu kolem posledního | 150.0 |
+| `missed_cp_m` | průmět za očekávanou kontrolou = vynechaná | 40.0 |
+| `wrong_way_rad` | úhel proti trati | 1.9 |
+| `wrong_way_min_mps` | protisměr jen v pohybu | 1.0 |
+| `marker_m` | kontextová akce u startu | 25.0 |
+| `tower_rows_portrait` | řádky věže na výšku | 5 |
+| `podium_s` | scéna pódia | 5.0 |
+| `beep_hz`, `beep_ms`, `go_hz`, `go_ms` | zvuk semaforu | 660.0, 160, 1320.0, 450 |
+| `ai_alpha` | jezdec počítače bez srážek | 0.7 |
+| `label_m` | jméno nad jezdcem do | 120.0 |
+| `map_tap_px` | klepnutí na start v mapě | 24.0 |
+| `derby.hit_gap_ms` | nejkratší odstup nárazů téhož jezdce | 300 |
+| `derby.wreck_hide_s` | zničený jezdec počítače zmizí po | 3.0 |
+
+## Scénáře (`scenarios/race/`)
+
+Syntetická trať v prvním vstupu scénáře (`track_m` uzavřená čára v m, `cps_m`, `grid_m`,
+`half_width_m`, `laps`, `seed`, `level`) bez světa a fyziky: auto je bod, který plní příkazy
+`op` (`along` jede po čáře rychlostí `speed_mps` s bočním posunem `lane_m`; `reverse` jede po čáře
+proti směru; `stop`; `jump` přeskočí na dráhu `s_m`; `to_track` stiskne `raceToTrack`; `contact`
+náraz `{kind, dv_dms, k}`) po krocích `1/60 s`; `hold` klientu zastaví bod. Měří se události klientu.
+Hodnoty nahrává W (vedoucí klient), F je přehraje.
+
+| scénář | co ověřuje |
+|---|---|
+| `grid_hold` | usazení na místo 0, světla od `T0 − 5 s`, uvolnění v `T0` |
+| `off_track_cut` | mimo trať hned, návrat po `off_track_s` na poslední kontrolu, rychlost 0 |
+| `wrong_way` | protisměr po `wrong_way_s` |
+| `missed_cp` | vynechaná kontrola se nezapočítá, návrat na start |
+| `solo_laps` | dvě kola, cíl, čas a místo proti počítači |
+| `derby_wreck` | nárazy do zničení, místo za jedoucími |
+
+## Verze
+
+- 1 – závod sám proti počítači (W vede): hostitel, průběh, rošt, semafor, kontroly, mimo trať,
+  protisměr, návrat, konec a výsledky, odměny a uložení, derby sám, kreslení, aplikace, mapa.
