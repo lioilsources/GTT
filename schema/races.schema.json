@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "races.schema.json",
+  "title": "RaceTracks",
+  "description": "content/cities/<city>/races.yaml: the race tracks of a city (Prompts/10 4.3, specs/citypack.md v8 \"Tratě\"). citypack joins the points in order and back to the start into races.pb. File order is part of the protocol: only append.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["races"],
+  "$defs": {
+    "Crossing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["a", "b"],
+      "properties": {
+        "a": {"type": "string", "minLength": 1},
+        "b": {"type": "string", "minLength": 1}
+      },
+      "description": "A node of the graph where kept edges named a and b meet (the smallest node index wins)."
+    },
+    "Race": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "start", "via"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "Unique in the game; i18n race_<id>_title."},
+        "kind": {"enum": ["short", "eight", "grand"]},
+        "start": {"$ref": "#/$defs/Crossing", "description": "Start and finish line."},
+        "via": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "oneOf": [
+              {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "Landmark id: the nearest kept edge within race.via_search_m of its anchor."},
+              {"$ref": "#/$defs/Crossing"}
+            ]
+          },
+          "description": "Points in driving order."
+        },
+        "laps": {"type": "integer", "minimum": 1, "maximum": 9, "description": "Overrides clamp(round(race.target_m / length), 1, race.laps_max)."},
+        "note": {"type": "string", "description": "Free text for authors: theme, swapped points."}
+      }
+    }
+  },
+  "properties": {
+    "races": {"type": "array", "items": {"$ref": "#/$defs/Race"}}
+  }
+}

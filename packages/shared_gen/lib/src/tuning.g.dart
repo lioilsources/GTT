@@ -126,6 +126,7 @@ class Tuning {
         radio = TuningRadio._(r.sub('radio')),
         engineAudio = TuningEngineAudio._(r.sub('engine_audio')),
         gamepad = TuningGamepad._(r.sub('gamepad')),
+        race = TuningRace._(r.sub('race')),
         cityBundles = TuningCityBundles._(r.sub('city_bundles'));
 
   factory Tuning.fromYaml(String src) {
@@ -313,6 +314,9 @@ class Tuning {
   /// per mille in the P0 module; defaults to be tuned on the device (gate K1).
   final TuningGamepad gamepad;
 
+  /// Races (Prompts/10 M28, specs/citypack.md v8 "Tratě"): track building in citypack (R1).
+  final TuningRace race;
+
   /// Downloadable cities of the app (specs/cities.md v5), client F only.
   final TuningCityBundles cityBundles;
 
@@ -375,6 +379,7 @@ class Tuning {
         'radio': radio.toJson(),
         'engine_audio': engineAudio.toJson(),
         'gamepad': gamepad.toJson(),
+        'race': race.toJson(),
         'city_bundles': cityBundles.toJson(),
       };
 
@@ -16553,6 +16558,92 @@ class TuningGamepadMapMinigame {
         'down': down,
         'left': left,
         'right': right,
+      };
+}
+
+/// Races (Prompts/10 M28, specs/citypack.md v8 "Tratě"): track building in citypack (R1).
+class TuningRace {
+  TuningRace._(_R r)
+      : stageM = r.d('stage_m'),
+        targetM = r.d('target_m'),
+        lapsMax = r.i('laps_max'),
+        lenM = TuningRaceLenM._(r.sub('len_m')),
+        viaSearchM = r.d('via_search_m'),
+        cpEveryM = r.d('cp_every_m'),
+        cpTurnRad = r.d('cp_turn_rad'),
+        cpRadiusM = r.d('cp_radius_m'),
+        gridLenM = r.d('grid_len_m'),
+        gridRowM = r.d('grid_row_m'),
+        gridWidthM = r.d('grid_width_m'),
+        gridTurnRad = r.d('grid_turn_rad'),
+        turnMaxRad = r.d('turn_max_rad');
+
+  /// staging point this far before the start line
+  double stageM;
+
+  /// laps = clamp(round(target_m / length), 1, laps_max)
+  double targetM;
+
+  int lapsMax;
+
+  final TuningRaceLenM lenM;
+
+  /// a landmark point = the nearest kept edge within this
+  double viaSearchM;
+
+  /// most distance between checkpoints
+  double cpEveryM;
+
+  /// a node where the track turns more than this gets a checkpoint
+  double cpTurnRad;
+
+  double cpRadiusM;
+
+  /// straight before the start line
+  double gridLenM;
+
+  double gridRowM;
+
+  double gridWidthM;
+
+  double gridTurnRad;
+
+  /// sharpest turn on a single node
+  double turnMaxRad;
+
+  Map<String, Object> toJson() => {
+        'stage_m': stageM,
+        'target_m': targetM,
+        'laps_max': lapsMax,
+        'len_m': lenM.toJson(),
+        'via_search_m': viaSearchM,
+        'cp_every_m': cpEveryM,
+        'cp_turn_rad': cpTurnRad,
+        'cp_radius_m': cpRadiusM,
+        'grid_len_m': gridLenM,
+        'grid_row_m': gridRowM,
+        'grid_width_m': gridWidthM,
+        'grid_turn_rad': gridTurnRad,
+        'turn_max_rad': turnMaxRad,
+      };
+}
+
+class TuningRaceLenM {
+  TuningRaceLenM._(_R r)
+      : short = r.il('short'),
+        eight = r.il('eight'),
+        grand = r.il('grand');
+
+  List<int> short;
+
+  List<int> eight;
+
+  List<int> grand;
+
+  Map<String, Object> toJson() => {
+        'short': short,
+        'eight': eight,
+        'grand': grand,
       };
 }
 

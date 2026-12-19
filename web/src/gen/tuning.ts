@@ -214,6 +214,8 @@ export class Tuning {
    * per mille in the P0 module; defaults to be tuned on the device (gate K1).
    */
   readonly gamepad: TuningGamepad;
+  /** Races (Prompts/10 M28, specs/citypack.md v8 "Tratě"): track building in citypack (R1). */
+  readonly race: TuningRace;
   /** Downloadable cities of the app (specs/cities.md v5), client F only. */
   readonly cityBundles: TuningCityBundles;
 
@@ -276,6 +278,7 @@ export class Tuning {
     this.radio = new TuningRadio(r.sub('radio'));
     this.engineAudio = new TuningEngineAudio(r.sub('engine_audio'));
     this.gamepad = new TuningGamepad(r.sub('gamepad'));
+    this.race = new TuningRace(r.sub('race'));
     this.cityBundles = new TuningCityBundles(r.sub('city_bundles'));
   }
 
@@ -339,6 +342,7 @@ export class Tuning {
       radio: this.radio.toJson(),
       engine_audio: this.engineAudio.toJson(),
       gamepad: this.gamepad.toJson(),
+      race: this.race.toJson(),
       city_bundles: this.cityBundles.toJson(),
     };
   }
@@ -14888,6 +14892,84 @@ export class TuningGamepadMapMinigame {
       down: this.down,
       left: this.left,
       right: this.right,
+    };
+  }
+}
+
+/** Races (Prompts/10 M28, specs/citypack.md v8 "Tratě"): track building in citypack (R1). */
+export class TuningRace {
+  /** staging point this far before the start line */
+  stageM: number;
+  /** laps = clamp(round(target_m / length), 1, laps_max) */
+  targetM: number;
+  lapsMax: number;
+  readonly lenM: TuningRaceLenM;
+  /** a landmark point = the nearest kept edge within this */
+  viaSearchM: number;
+  /** most distance between checkpoints */
+  cpEveryM: number;
+  /** a node where the track turns more than this gets a checkpoint */
+  cpTurnRad: number;
+  cpRadiusM: number;
+  /** straight before the start line */
+  gridLenM: number;
+  gridRowM: number;
+  gridWidthM: number;
+  gridTurnRad: number;
+  /** sharpest turn on a single node */
+  turnMaxRad: number;
+
+  constructor(r: R) {
+    this.stageM = r.d('stage_m');
+    this.targetM = r.d('target_m');
+    this.lapsMax = r.i('laps_max');
+    this.lenM = new TuningRaceLenM(r.sub('len_m'));
+    this.viaSearchM = r.d('via_search_m');
+    this.cpEveryM = r.d('cp_every_m');
+    this.cpTurnRad = r.d('cp_turn_rad');
+    this.cpRadiusM = r.d('cp_radius_m');
+    this.gridLenM = r.d('grid_len_m');
+    this.gridRowM = r.d('grid_row_m');
+    this.gridWidthM = r.d('grid_width_m');
+    this.gridTurnRad = r.d('grid_turn_rad');
+    this.turnMaxRad = r.d('turn_max_rad');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      stage_m: this.stageM,
+      target_m: this.targetM,
+      laps_max: this.lapsMax,
+      len_m: this.lenM.toJson(),
+      via_search_m: this.viaSearchM,
+      cp_every_m: this.cpEveryM,
+      cp_turn_rad: this.cpTurnRad,
+      cp_radius_m: this.cpRadiusM,
+      grid_len_m: this.gridLenM,
+      grid_row_m: this.gridRowM,
+      grid_width_m: this.gridWidthM,
+      grid_turn_rad: this.gridTurnRad,
+      turn_max_rad: this.turnMaxRad,
+    };
+  }
+}
+
+export class TuningRaceLenM {
+  short: number[];
+  eight: number[];
+  grand: number[];
+
+  constructor(r: R) {
+    this.short = r.il('short');
+    this.eight = r.il('eight');
+    this.grand = r.il('grand');
+  }
+
+  toJson(): Record<string, unknown> {
+    return {
+      short: this.short,
+      eight: this.eight,
+      grand: this.grand,
     };
   }
 }

@@ -17,7 +17,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file citypack.proto.
  */
 export const file_citypack: GenFile = /*@__PURE__*/
-  fileDesc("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ASgIInAKCVRyYW1HcmFwaBIdCgVub2RlcxgBIAMoCzIOLmNpdHlwYWNrLk5vZGUSIQoFZWRnZXMYAiADKAsyEi5jaXR5cGFjay5UcmFtRWRnZRIhCgVzdG9wcxgDIAMoCzISLmNpdHlwYWNrLlRyYW1TdG9wInoKCFRyYW1FZGdlEgwKBGZyb20YASABKA0SCgoCdG8YAiABKA0SDgoGcG9pbnRzGAMgAygREhIKCmxheWVyX2Zyb20YBCABKBESEAoIbGF5ZXJfdG8YBSABKBESDgoGYnJpZGdlGAYgASgIEg4KBnR1bm5lbBgHIAEoCCIlCghUcmFtU3RvcBIMCgRlZGdlGAEgASgNEgsKA3NfbRgCIAEoAiIzCgtGZXJyeVJvdXRlcxIkCgZyb3V0ZXMYASADKAsyFC5jaXR5cGFjay5GZXJyeVJvdXRlIjgKCkZlcnJ5Um91dGUSDAoEbmFtZRgBIAEoCRIOCgZwb2ludHMYAiADKBESDAoEel9kbRgDIAEoESJ7CgZNb2RlbHMSHwoGbW9kZWxzGAEgAygLMg8uY2l0eXBhY2suTW9kZWwSKQoLc2lsaG91ZXR0ZXMYAiADKAsyFC5jaXR5cGFjay5TaWxob3VldHRlEiUKCWNhYmxld2F5cxgDIAMoCzISLmNpdHlwYWNrLkNhYmxld2F5In4KClNpbGhvdWV0dGUSEwoLbGFuZG1hcmtfaWQYASABKAkSIQoEcGFydBgCIAEoCzITLmNpdHlwYWNrLk1vZGVsUGFydBIOCgZtYXNzaWYYAyADKBESEAoIbWFzc2lmX24YBCABKA0SFgoObWFzc2lmX3N0ZXBfZG0YBSABKBEiKAoIQ2FibGV3YXkSCgoCaWQYASABKAkSEAoIc3RhdGlvbnMYAiADKBEixQEKBU1vZGVsEhMKC2xhbmRtYXJrX2lkGAEgASgJEiUKBnNvdXJjZRgCIAEoDjIVLmNpdHlwYWNrLk1vZGVsU291cmNlEiIKBXBhcnRzGAMgAygLMhMuY2l0eXBhY2suTW9kZWxQYXJ0EicKCHJlcGxhY2VzGAQgAygLMhUuY2l0eXBhY2suQnVpbGRpbmdSZWYSJQoJcm9vZl9wbGFuGAUgAygLMhIuY2l0eXBhY2suUGxhblBvbHkSDAoEdHJpcxgGIAEoDSKqAQoJTW9kZWxQYXJ0EhAKCGFuY2hvcl94GAEgASgREhAKCGFuY2hvcl95GAIgASgREhEKCWJhc2Vfel9kbRgDIAEoERIRCglwb3NpdGlvbnMYBCADKBESEQoJdHJpYW5nbGVzGAUgAygNEg0KBXJvbGVzGAYgASgMEhEKCXNvdXJjZV9pZBgHIAEoCRIMCgRmb290GAggAygNEhAKCHN1cmZhY2VzGAkgASgMIj4KC0J1aWxkaW5nUmVmEg8KB2NodW5rX3gYASABKBESDwoHY2h1bmtfeRgCIAEoERINCgVpbmRleBgDIAEoDSJ0CghQbGFuUG9seRIOCgZwb2ludHMYASADKBESEQoJcmluZ19lbmRzGAIgAygNEhEKCXRyaWFuZ2xlcxgDIAMoDRIQCghoZWlnaHRfbRgEIAEoAhINCgVzaGFkZRgFIAEoDRIRCgliYXNlX3pfZG0YBiABKBEqfgoJUm9hZENsYXNzEhAKDFJPQURfVU5LTk9XThAAEgwKCE1PVE9SV0FZEAESCQoFVFJVTksQAhILCgdQUklNQVJZEAMSDQoJU0VDT05EQVJZEAQSDAoIVEVSVElBUlkQBRIPCgtSRVNJREVOVElBTBAGEgsKB1NFUlZJQ0UQBypuCgpXYXRlckNsYXNzEg4KCldBVEVSX05PTkUQABINCglXQVRFUl9TRUEQARIPCgtXQVRFUl9SSVZFUhACEg8KC1dBVEVSX0NBTkFMEAMSDgoKV0FURVJfTEFLRRAEEg8KC1dBVEVSX1NNQUxMEAUqhwEKCkdyZWVuQ2xhc3MSDgoKR1JFRU5fTk9ORRAAEg4KCkdSRUVOX1dPT0QQARISCg5HUkVFTl9QQVJLTEFORBACEhAKDEdSRUVOX0dBUkRFThADEhIKDkdSRUVOX0NFTUVURVJZEAQSDwoLR1JFRU5fR1JBU1MQBRIOCgpHUkVFTl9TQU5EEAYqaQoHU3VyZmFjZRITCg9TVVJGQUNFX0FTUEhBTFQQABIRCg1TVVJGQUNFX0dSQVNTEAESEAoMU1VSRkFDRV9TQU5EEAISEAoMU1VSRkFDRV9ESVJUEAMSEgoOU1VSRkFDRV9GT1JFU1QQBCpkCgpHcm91bmRLaW5kEhIKDkdST1VORF9VTktOT1dOEAASCAoETEFORBABEgkKBVdBVEVSEAISCAoEUEFSSxADEggKBFJBSUwQBBIJCgVQTEFaQRAFEg4KClBFREVTVFJJQU4QBio4CgdMb2RLaW5kEg0KCUxPRF9CTE9DSxAAEgwKCExPRF9XT09EEAESEAoMTE9EX1BBUktMQU5EEAIqswEKC01vZGVsU291cmNlEhgKFE1PREVMX1NPVVJDRV9VTktOT1dOEAASHQoZTU9ERUxfU09VUkNFX0lQUl9QUkFIQV8zRBABEhcKE01PREVMX1NPVVJDRV9OWUNfM0QQAhIYChRNT0RFTF9TT1VSQ0VfUExBVEVBVRADEh8KG01PREVMX1NPVVJDRV9PVkVSVFVSRV9QQVJUUxAEEhcKE01PREVMX1NPVVJDRV9NQU5VQUwQBSp5CglNb2RlbFJvbGUSDQoJUk9MRV9XQUxMEAASDQoJUk9MRV9ST09GEAESDwoLUk9MRV9DT1BQRVIQAhIOCgpST0xFX1NUT05FEAMSDgoKUk9MRV9HTEFTUxAEEg0KCVJPTEVfR09MRBAFEg4KClJPTEVfU0xBVEUQBioyCgxNb2RlbFN1cmZhY2USEAoMU1VSRkFDRV9XQUxMEAASEAoMU1VSRkFDRV9ST09GEAFCFloUY2l0eXBhY2svaW50ZXJuYWwvcGJiBnByb3RvMw");
+  fileDesc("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YXJrX2lkGAEgASgJEiEKBHBhcnQYAiABKAsyEy5jaXR5cGFjay5Nb2RlbFBhcnQSDgoGbWFzc2lmGAMgAygREhAKCG1hc3NpZl9uGAQgASgNEhYKDm1hc3NpZl9zdGVwX2RtGAUgASgRIigKCENhYmxld2F5EgoKAmlkGAEgASgJEhAKCHN0YXRpb25zGAIgAygRIsUBCgVNb2RlbBITCgtsYW5kbWFya19pZBgBIAEoCRIlCgZzb3VyY2UYAiABKA4yFS5jaXR5cGFjay5Nb2RlbFNvdXJjZRIiCgVwYXJ0cxgDIAMoCzITLmNpdHlwYWNrLk1vZGVsUGFydBInCghyZXBsYWNlcxgEIAMoCzIVLmNpdHlwYWNrLkJ1aWxkaW5nUmVmEiUKCXJvb2ZfcGxhbhgFIAMoCzISLmNpdHlwYWNrLlBsYW5Qb2x5EgwKBHRyaXMYBiABKA0iqgEKCU1vZGVsUGFydBIQCghhbmNob3JfeBgBIAEoERIQCghhbmNob3JfeRgCIAEoERIRCgliYXNlX3pfZG0YAyABKBESEQoJcG9zaXRpb25zGAQgAygREhEKCXRyaWFuZ2xlcxgFIAMoDRINCgVyb2xlcxgGIAEoDBIRCglzb3VyY2VfaWQYByABKAkSDAoEZm9vdBgIIAMoDRIQCghzdXJmYWNlcxgJIAEoDCI+CgtCdWlsZGluZ1JlZhIPCgdjaHVua194GAEgASgREg8KB2NodW5rX3kYAiABKBESDQoFaW5kZXgYAyABKA0idAoIUGxhblBvbHkSDgoGcG9pbnRzGAEgAygREhEKCXJpbmdfZW5kcxgCIAMoDRIRCgl0cmlhbmdsZXMYAyADKA0SEAoIaGVpZ2h0X20YBCABKAISDQoFc2hhZGUYBSABKA0SEQoJYmFzZV96X2RtGAYgASgRKn4KCVJvYWRDbGFzcxIQCgxST0FEX1VOS05PV04QABIMCghNT1RPUldBWRABEgkKBVRSVU5LEAISCwoHUFJJTUFSWRADEg0KCVNFQ09OREFSWRAEEgwKCFRFUlRJQVJZEAUSDwoLUkVTSURFTlRJQUwQBhILCgdTRVJWSUNFEAcqbgoKV2F0ZXJDbGFzcxIOCgpXQVRFUl9OT05FEAASDQoJV0FURVJfU0VBEAESDwoLV0FURVJfUklWRVIQAhIPCgtXQVRFUl9DQU5BTBADEg4KCldBVEVSX0xBS0UQBBIPCgtXQVRFUl9TTUFMTBAFKocBCgpHcmVlbkNsYXNzEg4KCkdSRUVOX05PTkUQABIOCgpHUkVFTl9XT09EEAESEgoOR1JFRU5fUEFSS0xBTkQQAhIQCgxHUkVFTl9HQVJERU4QAxISCg5HUkVFTl9DRU1FVEVSWRAEEg8KC0dSRUVOX0dSQVNTEAUSDgoKR1JFRU5fU0FORBAGKmkKB1N1cmZhY2USEwoPU1VSRkFDRV9BU1BIQUxUEAASEQoNU1VSRkFDRV9HUkFTUxABEhAKDFNVUkZBQ0VfU0FORBACEhAKDFNVUkZBQ0VfRElSVBADEhIKDlNVUkZBQ0VfRk9SRVNUEAQqZAoKR3JvdW5kS2luZBISCg5HUk9VTkRfVU5LTk9XThAAEggKBExBTkQQARIJCgVXQVRFUhACEggKBFBBUksQAxIICgRSQUlMEAQSCQoFUExBWkEQBRIOCgpQRURFU1RSSUFOEAYqOAoHTG9kS2luZBINCglMT0RfQkxPQ0sQABIMCghMT0RfV09PRBABEhAKDExPRF9QQVJLTEFORBACKrMBCgtNb2RlbFNvdXJjZRIYChRNT0RFTF9TT1VSQ0VfVU5LTk9XThAAEh0KGU1PREVMX1NPVVJDRV9JUFJfUFJBSEFfM0QQARIXChNNT0RFTF9TT1VSQ0VfTllDXzNEEAISGAoUTU9ERUxfU09VUkNFX1BMQVRFQVUQAxIfChtNT0RFTF9TT1VSQ0VfT1ZFUlRVUkVfUEFSVFMQBBIXChNNT0RFTF9TT1VSQ0VfTUFOVUFMEAUqeQoJTW9kZWxSb2xlEg0KCVJPTEVfV0FMTBAAEg0KCVJPTEVfUk9PRhABEg8KC1JPTEVfQ09QUEVSEAISDgoKUk9MRV9TVE9ORRADEg4KClJPTEVfR0xBU1MQBBINCglST0xFX0dPTEQQBRIOCgpST0xFX1NMQVRFEAYqMgoMTW9kZWxTdXJmYWNlEhAKDFNVUkZBQ0VfV0FMTBAAEhAKDFNVUkZBQ0VfUk9PRhABQhZaFGNpdHlwYWNrL2ludGVybmFsL3BiYgZwcm90bzM");
 
 /**
  * manifest.pb
@@ -1030,6 +1030,157 @@ export const SpotSchema: GenMessage<Spot> = /*@__PURE__*/
   messageDesc(file_citypack, 18);
 
 /**
+ * races.pb (specs/citypack.md v8 "Tratě", Prompts/10 4.3): race tracks of races.yaml in file order.
+ * A city without races.yaml has an empty list; an older pack has no file (= no races).
+ *
+ * @generated from message citypack.Races
+ */
+export type Races = Message<"citypack.Races"> & {
+  /**
+   * @generated from field: repeated citypack.Race items = 1;
+   */
+  items: Race[];
+};
+
+/**
+ * Describes the message citypack.Races.
+ * Use `create(RacesSchema)` to create a new message.
+ */
+export const RacesSchema: GenMessage<Races> = /*@__PURE__*/
+  messageDesc(file_citypack, 19);
+
+/**
+ * @generated from message citypack.Race
+ */
+export type Race = Message<"citypack.Race"> & {
+  /**
+   * races.yaml id; i18n race_<id>_title
+   *
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * short | eight | grand
+   *
+   * @generated from field: string kind = 2;
+   */
+  kind: string;
+
+  /**
+   * graph.pb edges in driving order from the start line: index i driven from→to is i,
+   * driven to→from is −i−1.
+   *
+   * @generated from field: repeated sint32 edges = 3;
+   */
+  edges: number[];
+
+  /**
+   * closed polyline of one lap (last = first = start line), dm
+   *
+   * @generated from field: repeated sint32 points = 4;
+   */
+  points: number[];
+
+  /**
+   * layer per point of `points` (−1 tunnel, 0 ground, +1 bridge)
+   *
+   * @generated from field: repeated sint32 layers = 5;
+   */
+  layers: number[];
+
+  /**
+   * one lap
+   *
+   * @generated from field: uint32 length_dm = 6;
+   */
+  lengthDm: number;
+
+  /**
+   * @generated from field: uint32 laps = 7;
+   */
+  laps: number;
+
+  /**
+   * in driving order; 0 = the start line
+   *
+   * @generated from field: repeated citypack.Checkpoint checkpoints = 8;
+   */
+  checkpoints: Checkpoint[];
+
+  /**
+   * 8 slots: row = i / 2 (0 at the front), column = i % 2 (0 left)
+   *
+   * @generated from field: repeated citypack.Spawn grid = 9;
+   */
+  grid: Spawn[];
+
+  /**
+   * race.stage_m before the start line, on the track
+   *
+   * @generated from field: citypack.Spawn staging = 10;
+   */
+  staging?: Spawn | undefined;
+
+  /**
+   * fnv1a32 over `edges` (4 bytes little-endian each)
+   *
+   * @generated from field: fixed32 fp = 11;
+   */
+  fp: number;
+};
+
+/**
+ * Describes the message citypack.Race.
+ * Use `create(RaceSchema)` to create a new message.
+ */
+export const RaceSchema: GenMessage<Race> = /*@__PURE__*/
+  messageDesc(file_citypack, 20);
+
+/**
+ * @generated from message citypack.Checkpoint
+ */
+export type Checkpoint = Message<"citypack.Checkpoint"> & {
+  /**
+   * distance from the start line along the lap
+   *
+   * @generated from field: uint32 s_dm = 1;
+   */
+  sDm: number;
+
+  /**
+   * point on the track, dm
+   *
+   * @generated from field: sint32 x = 2;
+   */
+  x: number;
+
+  /**
+   * @generated from field: sint32 y = 3;
+   */
+  y: number;
+
+  /**
+   * track direction there
+   *
+   * @generated from field: float heading_rad = 4;
+   */
+  headingRad: number;
+
+  /**
+   * @generated from field: sint32 layer = 5;
+   */
+  layer: number;
+};
+
+/**
+ * Describes the message citypack.Checkpoint.
+ * Use `create(CheckpointSchema)` to create a new message.
+ */
+export const CheckpointSchema: GenMessage<Checkpoint> = /*@__PURE__*/
+  messageDesc(file_citypack, 21);
+
+/**
  * trams.pb (specs/trams.md): tram tracks as their own graph, always two-way, plus generated stops.
  * A city without trams has an empty TramGraph (the file always exists from citypack v2 on).
  *
@@ -1059,7 +1210,7 @@ export type TramGraph = Message<"citypack.TramGraph"> & {
  * Use `create(TramGraphSchema)` to create a new message.
  */
 export const TramGraphSchema: GenMessage<TramGraph> = /*@__PURE__*/
-  messageDesc(file_citypack, 19);
+  messageDesc(file_citypack, 22);
 
 /**
  * @generated from message citypack.TramEdge
@@ -1110,7 +1261,7 @@ export type TramEdge = Message<"citypack.TramEdge"> & {
  * Use `create(TramEdgeSchema)` to create a new message.
  */
 export const TramEdgeSchema: GenMessage<TramEdge> = /*@__PURE__*/
-  messageDesc(file_citypack, 20);
+  messageDesc(file_citypack, 23);
 
 /**
  * @generated from message citypack.TramStop
@@ -1134,7 +1285,7 @@ export type TramStop = Message<"citypack.TramStop"> & {
  * Use `create(TramStopSchema)` to create a new message.
  */
 export const TramStopSchema: GenMessage<TramStop> = /*@__PURE__*/
-  messageDesc(file_citypack, 21);
+  messageDesc(file_citypack, 24);
 
 /**
  * ferries.pb (specs/nature.md v2 "Lodě", citypack v7): ferry routes from Overture water segments
@@ -1155,7 +1306,7 @@ export type FerryRoutes = Message<"citypack.FerryRoutes"> & {
  * Use `create(FerryRoutesSchema)` to create a new message.
  */
 export const FerryRoutesSchema: GenMessage<FerryRoutes> = /*@__PURE__*/
-  messageDesc(file_citypack, 22);
+  messageDesc(file_citypack, 25);
 
 /**
  * @generated from message citypack.FerryRoute
@@ -1188,7 +1339,7 @@ export type FerryRoute = Message<"citypack.FerryRoute"> & {
  * Use `create(FerryRouteSchema)` to create a new message.
  */
 export const FerryRouteSchema: GenMessage<FerryRoute> = /*@__PURE__*/
-  messageDesc(file_citypack, 23);
+  messageDesc(file_citypack, 26);
 
 /**
  * models.pb (specs/models.md): shapes of hero landmarks. Additive: a pack without it still works,
@@ -1223,7 +1374,7 @@ export type Models = Message<"citypack.Models"> & {
  * Use `create(ModelsSchema)` to create a new message.
  */
 export const ModelsSchema: GenMessage<Models> = /*@__PURE__*/
-  messageDesc(file_citypack, 24);
+  messageDesc(file_citypack, 27);
 
 /**
  * v10: a landmark seen from afar (specs/models.md "Vzdálená silueta"): one hand-built part drawn
@@ -1269,7 +1420,7 @@ export type Silhouette = Message<"citypack.Silhouette"> & {
  * Use `create(SilhouetteSchema)` to create a new message.
  */
 export const SilhouetteSchema: GenMessage<Silhouette> = /*@__PURE__*/
-  messageDesc(file_citypack, 25);
+  messageDesc(file_citypack, 28);
 
 /**
  * v10: a cable car as scenery (specs/models.md "Lanovka"): one span between consecutive stations.
@@ -1295,7 +1446,7 @@ export type Cableway = Message<"citypack.Cableway"> & {
  * Use `create(CablewaySchema)` to create a new message.
  */
 export const CablewaySchema: GenMessage<Cableway> = /*@__PURE__*/
-  messageDesc(file_citypack, 26);
+  messageDesc(file_citypack, 29);
 
 /**
  * @generated from message citypack.Model
@@ -1345,7 +1496,7 @@ export type Model = Message<"citypack.Model"> & {
  * Use `create(ModelSchema)` to create a new message.
  */
 export const ModelSchema: GenMessage<Model> = /*@__PURE__*/
-  messageDesc(file_citypack, 27);
+  messageDesc(file_citypack, 30);
 
 /**
  * One source building standing on the terrain on its own (specs/models.md: parts).
@@ -1420,7 +1571,7 @@ export type ModelPart = Message<"citypack.ModelPart"> & {
  * Use `create(ModelPartSchema)` to create a new message.
  */
 export const ModelPartSchema: GenMessage<ModelPart> = /*@__PURE__*/
-  messageDesc(file_citypack, 28);
+  messageDesc(file_citypack, 31);
 
 /**
  * @generated from message citypack.BuildingRef
@@ -1449,7 +1600,7 @@ export type BuildingRef = Message<"citypack.BuildingRef"> & {
  * Use `create(BuildingRefSchema)` to create a new message.
  */
 export const BuildingRefSchema: GenMessage<BuildingRef> = /*@__PURE__*/
-  messageDesc(file_citypack, 29);
+  messageDesc(file_citypack, 32);
 
 /**
  * A roof-plan polygon: rings like Building, pretriangulated, drawn as a prism from base_z to height_m.
@@ -1503,7 +1654,7 @@ export type PlanPoly = Message<"citypack.PlanPoly"> & {
  * Use `create(PlanPolySchema)` to create a new message.
  */
 export const PlanPolySchema: GenMessage<PlanPoly> = /*@__PURE__*/
-  messageDesc(file_citypack, 30);
+  messageDesc(file_citypack, 33);
 
 /**
  * @generated from enum citypack.RoadClass

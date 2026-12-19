@@ -168,6 +168,27 @@ type Tuning struct {
 		GapCloseM float64 `yaml:"gap_close_m"`
 	} `yaml:"flow"`
 	Models ModelsTuning `yaml:"models"`
+	Route  struct {
+		ClassCost []int `yaml:"class_cost"`
+	} `yaml:"route"`
+	Race RaceTuning `yaml:"race"`
+}
+
+// RaceTuning is tuning.yaml `race`, the keys of track building (specs/citypack.md v8 "Tratě").
+type RaceTuning struct {
+	StageM      float64              `yaml:"stage_m"`
+	TargetM     float64              `yaml:"target_m"`
+	LapsMax     int                  `yaml:"laps_max"`
+	LenM        map[string][]float64 `yaml:"len_m"`
+	ViaSearchM  float64              `yaml:"via_search_m"`
+	CpEveryM    float64              `yaml:"cp_every_m"`
+	CpTurnRad   float64              `yaml:"cp_turn_rad"`
+	CpRadiusM   float64              `yaml:"cp_radius_m"`
+	GridLenM    float64              `yaml:"grid_len_m"`
+	GridRowM    float64              `yaml:"grid_row_m"`
+	GridWidthM  float64              `yaml:"grid_width_m"`
+	GridTurnRad float64              `yaml:"grid_turn_rad"`
+	TurnMaxRad  float64              `yaml:"turn_max_rad"`
 }
 
 // ModelsTuning is tuning.yaml `models` (specs/models.md).
@@ -514,6 +535,25 @@ func (t *Tuning) check() error {
 	if len(np.TreeSizeMix) != 3 {
 		return fmt.Errorf("tuning.yaml: nature.pipeline.tree_size_mix needs S, M, L")
 	}
+	rc := t.Race
+	for name, v := range map[string]float64{
+		"race.stage_m": rc.StageM, "race.target_m": rc.TargetM, "race.laps_max": float64(rc.LapsMax),
+		"race.via_search_m": rc.ViaSearchM, "race.cp_every_m": rc.CpEveryM, "race.cp_turn_rad": rc.CpTurnRad,
+		"race.cp_radius_m": rc.CpRadiusM, "race.grid_len_m": rc.GridLenM, "race.grid_row_m": rc.GridRowM,
+		"race.grid_width_m": rc.GridWidthM, "race.grid_turn_rad": rc.GridTurnRad, "race.turn_max_rad": rc.TurnMaxRad,
+	} {
+		if v <= 0 {
+			return fmt.Errorf("tuning.yaml: %s missing or not positive", name)
+		}
+	}
+	for _, k := range []string{"short", "eight", "grand"} {
+		if l := rc.LenM[k]; len(l) != 2 || l[0] <= 0 || l[1] < l[0] {
+			return fmt.Errorf("tuning.yaml: race.len_m.%s needs [min, max]", k)
+		}
+	}
+	if len(t.Route.ClassCost) != 8 {
+		return fmt.Errorf("tuning.yaml: route.class_cost needs one cost per RoadClass (8)")
+	}
 	if len(r.LanesByClass) == 0 || len(b.HeightBandsM) == 0 {
 		return fmt.Errorf("tuning.yaml: roads.lanes_by_class and buildings.height_bands_m are required")
 	}
@@ -540,6 +580,36 @@ type Landmark struct {
 	DeckName string `yaml:"deck_name"`
 }
 
+// Crossing is a node where kept edges named A and B meet (as in content/bench).
+type Crossing struct {
+	A string `yaml:"a"`
+	B string `yaml:"b"`
+}
+
+// RacePoint is a landmark id or a crossing.
+type RacePoint struct {
+	Landmark string
+	Crossing *Crossing
+}
+
+func (p *RacePoint) UnmarshalYAML(n *yaml.Node) error {
+	if n.Kind == yaml.ScalarNode {
+		p.Landmark = n.Value
+		return nil
+	}
+	p.Crossing = &Crossing{}
+	return n.Decode(p.Crossing)
+}
+
+// Race is one track of races.yaml (Prompts/10 4.3).
+type Race struct {
+	ID    string      `yaml:"id"`
+	Kind  string      `yaml:"kind"`
+	Start Crossing    `yaml:"start"`
+	Via   []RacePoint `yaml:"via"`
+	Laps  int         `yaml:"laps"`
+}
+
 type Spot struct {
 	ID       string  `yaml:"id"`
 	Kind     string  `yaml:"kind"`
@@ -558,6 +628,7 @@ type Content struct {
 	Tuning    Tuning
 	Landmarks []Landmark
 	Spots     []Spot
+	Races     []Race      // races.yaml in file order; nil without the file
 	Models    *ModelsFile // nil without models.yaml
 }
 
@@ -618,6 +689,13 @@ func Load(contentDir, cityID string) (*Content, error) {
 		return nil, err
 	}
 	c.Spots = sp.Spots
+	var rf struct {
+		Races []Race `yaml:"races"`
+	}
+	if err := readYAMLOptional(filepath.Join(dir, "races.yaml"), &rf); err != nil {
+		return nil, err
+	}
+	c.Races = rf.Races
 	if p := filepath.Join(dir, "models.yaml"); fileExists(p) {
 		c.Models = &ModelsFile{}
 		if err := readYAML(p, c.Models); err != nil {

@@ -724,6 +724,91 @@ final $typed_data.Uint8List spotDescriptor = $convert.base64Decode(
     'RtGA0gASgNUglzdWJqZWN0RG0SGwoJYXJlYV9uYW1lGA4gASgJUghhcmVhTmFtZRIdCgphcmVh'
     'X3dhdGVyGA8gASgIUglhcmVhV2F0ZXI=');
 
+@$core.Deprecated('Use racesDescriptor instead')
+const Races$json = {
+  '1': 'Races',
+  '2': [
+    {
+      '1': 'items',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.citypack.Race',
+      '10': 'items'
+    },
+  ],
+};
+
+/// Descriptor for `Races`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List racesDescriptor = $convert.base64Decode(
+    'CgVSYWNlcxIkCgVpdGVtcxgBIAMoCzIOLmNpdHlwYWNrLlJhY2VSBWl0ZW1z');
+
+@$core.Deprecated('Use raceDescriptor instead')
+const Race$json = {
+  '1': 'Race',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'kind', '3': 2, '4': 1, '5': 9, '10': 'kind'},
+    {'1': 'edges', '3': 3, '4': 3, '5': 17, '10': 'edges'},
+    {'1': 'points', '3': 4, '4': 3, '5': 17, '10': 'points'},
+    {'1': 'layers', '3': 5, '4': 3, '5': 17, '10': 'layers'},
+    {'1': 'length_dm', '3': 6, '4': 1, '5': 13, '10': 'lengthDm'},
+    {'1': 'laps', '3': 7, '4': 1, '5': 13, '10': 'laps'},
+    {
+      '1': 'checkpoints',
+      '3': 8,
+      '4': 3,
+      '5': 11,
+      '6': '.citypack.Checkpoint',
+      '10': 'checkpoints'
+    },
+    {
+      '1': 'grid',
+      '3': 9,
+      '4': 3,
+      '5': 11,
+      '6': '.citypack.Spawn',
+      '10': 'grid'
+    },
+    {
+      '1': 'staging',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.citypack.Spawn',
+      '10': 'staging'
+    },
+    {'1': 'fp', '3': 11, '4': 1, '5': 7, '10': 'fp'},
+  ],
+};
+
+/// Descriptor for `Race`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List raceDescriptor = $convert.base64Decode(
+    'CgRSYWNlEg4KAmlkGAEgASgJUgJpZBISCgRraW5kGAIgASgJUgRraW5kEhQKBWVkZ2VzGAMgAy'
+    'gRUgVlZGdlcxIWCgZwb2ludHMYBCADKBFSBnBvaW50cxIWCgZsYXllcnMYBSADKBFSBmxheWVy'
+    'cxIbCglsZW5ndGhfZG0YBiABKA1SCGxlbmd0aERtEhIKBGxhcHMYByABKA1SBGxhcHMSNgoLY2'
+    'hlY2twb2ludHMYCCADKAsyFC5jaXR5cGFjay5DaGVja3BvaW50UgtjaGVja3BvaW50cxIjCgRn'
+    'cmlkGAkgAygLMg8uY2l0eXBhY2suU3Bhd25SBGdyaWQSKQoHc3RhZ2luZxgKIAEoCzIPLmNpdH'
+    'lwYWNrLlNwYXduUgdzdGFnaW5nEg4KAmZwGAsgASgHUgJmcA==');
+
+@$core.Deprecated('Use checkpointDescriptor instead')
+const Checkpoint$json = {
+  '1': 'Checkpoint',
+  '2': [
+    {'1': 's_dm', '3': 1, '4': 1, '5': 13, '10': 'sDm'},
+    {'1': 'x', '3': 2, '4': 1, '5': 17, '10': 'x'},
+    {'1': 'y', '3': 3, '4': 1, '5': 17, '10': 'y'},
+    {'1': 'heading_rad', '3': 4, '4': 1, '5': 2, '10': 'headingRad'},
+    {'1': 'layer', '3': 5, '4': 1, '5': 17, '10': 'layer'},
+  ],
+};
+
+/// Descriptor for `Checkpoint`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List checkpointDescriptor = $convert.base64Decode(
+    'CgpDaGVja3BvaW50EhEKBHNfZG0YASABKA1SA3NEbRIMCgF4GAIgASgRUgF4EgwKAXkYAyABKB'
+    'FSAXkSHwoLaGVhZGluZ19yYWQYBCABKAJSCmhlYWRpbmdSYWQSFAoFbGF5ZXIYBSABKBFSBWxh'
+    'eWVy');
+
 @$core.Deprecated('Use tramGraphDescriptor instead')
 const TramGraph$json = {
   '1': 'TramGraph',
