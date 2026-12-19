@@ -759,15 +759,16 @@ items:
      evidence: "P0 (specs/race.md v1, vectors/race.json, Go, W, F); W: specs/raceworld.md v1, scenarios/race, web/src/race (#803, #804); F: flutter/race-solo (#810) – game_loop race_world (6 scénářů scenarios/race), drive_core RaceBodies, app/lib/race, testy app/test/race_test.dart (celý závod na 6 tratích NYC a Prahy, derby, HUD G1, ovladač); parita F-226..F-229 done v obou klientech"}
   - {id: M28-R3, milestone: M28, name: "tratě zbylých 20 měst: definice, validace, autopilot, náhledy, balíčky", size: L, status: "čeká na Ol1na", started: 2026-12-19T03:00, done: 2026-12-19T05:00,
      evidence: "tokyo, moscow, istanbul, rio, hongkong: races.yaml, citypack races + validate, raceTracks autopilot 0 vyproštění, balíčky a city bundles (shared/races-tracks-r3-asia); havana, paris, london, berlin, rome: 15 tratí, raceTracks 0 respawnů a 0 vyproštění, balíčky a city bundly (shared/races-tracks-europe); na Ol1novi: náhledy (K10); tehran, jakarta, buenosaires, mexicocity, bangkok: 15 tratí, raceTracks 0 respawnů a 0 vyproštění, balíčky a city bundles (shared/races-r3-tehran-bangkok); na Ol1novi: náhledy (K10)"}
-  - {id: M28-R4, milestone: M28, name: "závody Spolu: protokol 6, server (jeden závod na město, plno, meze, rekordy tratí)", size: L, status: wip, started: 2026-12-19T04:30,
-     evidence: "server: specs/coop.md v8 (protokol 6), internal/hub/race.go + testy, race_records, coopbots -race 8 lidí 5,75 MB/h, stejné pořadí (#812); W: specs/raceworld.md v2, web/src/race/spolu.ts, smoke:race dva prohlížeče stejné pořadí i v derby (#815), parita F-086/F-230 web done; F zbývá, nasazení serveru Ol1n"}
-  - {id: M28-R5, milestone: M28, name: "výzvy a trofeje: INVITE_RACE s tratí, odveta, poháry, Pas, Polička, pódium", size: M, status: wip, started: 2026-12-19T06:10}
+  - {id: M28-R4, milestone: M28, name: "závody Spolu: protokol 6, server (jeden závod na město, plno, meze, rekordy tratí)", size: L, status: hotovo, started: 2026-12-19T04:30, done: 2026-12-19T08:20,
+     evidence: "server: specs/coop.md v8 (protokol 6), internal/hub/race.go + testy, race_records, coopbots -race 8 lidí 5,75 MB/h, stejné pořadí (#812); W: specs/raceworld.md v2, web/src/race/spolu.ts, smoke:race dva prohlížeče stejné pořadí i v derby (#815), parita F-086/F-230 web done; F: game_loop SpoluRaceHost, app race_controller, živý test proti místnímu serveru + W smoke:race --external stejné pořadí (#820), F-230 done; nasazení serveru Ol1n"}
+  - {id: M28-R5, milestone: M28, name: "výzvy a trofeje: INVITE_RACE s tratí, odveta, poháry, Pas, Polička, pódium", size: M, status: wip, started: 2026-12-19T06:10,
+     evidence: "pozvánka: specs/coop.md v9 THING_RACE + raceworld.md v3 (#817), W (#823), F (#820), smoke:race --invite stejné pořadí, F-233 done; trofeje rozpracované"}
   - {id: M28-R6, milestone: M28, name: "ladění: úrovně počítače, odměny, čitelnost čáry, výkon, ovladač", size: M, status: todo}
   - {id: M28-R7, milestone: M28, name: "srážky (derby): op damage, nárazy v aiPos, fyzika, HUD poškození, sestřely", size: L, status: todo}
 
 # Content counters with targets. tests and fps are measured; the rest metro progress counts itself.
 counters:
-  tests: {total: 4172, passing: 4172, measured: 2026-12-19T03:46}   # metro progress --tests
+  tests: {total: 4339, passing: 4338, measured: 2026-12-19T08:40}   # metro progress --tests
   fps:                                            # filled from phone measurements (D1-2, M0-A1)
     pixel_8a: {app: null, web: null, measured: null}
     iphone_12_mini: {app: null, web: null, measured: null}
