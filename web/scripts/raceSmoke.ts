@@ -86,67 +86,66 @@ async function main(): Promise<void> {
   let ok = true;
   const t0 = Date.now();
   try {
-    if (external) {
-      await runExternal(browser, out);
-      return;
+    if (external) await runExternal(browser, out);
+    else {
+      const a = await open(browser, 'a'), b = await open(browser, 'b');
+      out['protocol'] = await a.page.evaluate(() => ((window as unknown as M).metro as M).coop.client.serverProtocol);
+      check(out['protocol'] as number >= 6, `server protocol ${String(out['protocol'])} < 6`);
+      if (invite) {
+        // 1. A invites B from the signal wheel: the invitation names a track and announces it
+        const bSlot = await b.page.evaluate(() => ((window as unknown as M).metro as M).coop.client.slot as number);
+        await a.page.evaluate((s) => ((window as unknown as M).metro as M).coop.social.openWheel(s), bSlot);
+        out['invite_button'] = await a.page.evaluate(() => document.querySelector('.coop-wheel button[data-kind="21"]')?.textContent ?? '');
+        await a.page.click('.coop-wheel button[data-kind="21"]');
+        await until(a, () => (((window as unknown as M).metro as M).race.session?.host.id ?? 0) > 0, 'RaceOpen for the invited race');
+        // 2. B: the invitation card with the track, Jedu, the field names B
+        await until(b, () => !!document.querySelector('.coop-invite .coop-go'), 'invitation card');
+        out['invite_card'] = await b.page.evaluate(() => document.querySelector('.coop-invite')?.textContent ?? '');
+        await shot(b, 'invite');
+        await b.page.click('.coop-invite .coop-go');
+      } else {
+        // 1. A announces through the server (debug: straight onto the grid)
+        const announced = await a.page.evaluate(([k, d]) => ((window as unknown as M).metro as M).race.announce(k, d, { debug: true }) as boolean, [track, derby] as const);
+        check(announced, 'A cannot announce');
+        await until(a, () => (((window as unknown as M).metro as M).race.session?.host.id ?? 0) > 0, 'RaceOpen for the own race');
+        // 2. B: the offer card, Jedu, the field names B
+        await until(b, () => !!document.querySelector('.race-offer .race-go'), 'offer card');
+        await shot(b, 'offer');
+        out['offer_after_s'] = Math.round((Date.now() - t0) / 1000);
+        await b.page.click('.race-offer .race-go');
+      }
+      await until(b, () => !!((window as unknown as M).metro as M).race.session, 'B joined (field with B)');
+      // Put B next to the grid (debug teleport), then it settles and asks for a slot.
+      await sleep(tuningCut(await b.page.evaluate(() => ((window as unknown as M).metro as M).tuning.travel.cutS as number)));
+      // (--invite: A announced from the wheel, not on the grid either: slot 0.)
+      for (const [w, slot] of invite ? [[a, 0], [b, 1]] as const : [[b, 1]] as const) {
+        await w.page.evaluate(async (k) => {
+          const m = (window as unknown as M).metro as M;
+          const g = (m.race.session.track.grid as M[])[k]!;
+          await m.teleport(g.x, g.y, g.heading);
+        }, slot);
+      }
+      for (const w of [a, b]) await until(w, () => ((window as unknown as M).metro as M).race.session?.me?.grid >= 0, 'grid slot', 60_000);
+      out['grid'] = { a: await raceState(a), b: await raceState(b) };
+      await shot(a, 'grid');
+      // 3. the lights, the run with the autopilot (T0 = announce + offer_s + gather_s)
+      for (const w of [a, b]) await until(w, () => ((window as unknown as M).metro as M).race.session?.state.phase === 'run', 'run', 150_000);
+      out['run_after_s'] = Math.round((Date.now() - t0) / 1000);
+      await sleep(8000);
+      await shot(a, 'run');
+      await shot(b, 'run');
+      // 4. the end (RaceEnd) in both, the same order
+      for (const w of [a, b]) await until(w, () => ((window as unknown as M).metro as M).race.lastResult !== null, 'results', 900_000);
+      const ra = (await raceState(a))['result'] as string[], rb = (await raceState(b))['result'] as string[];
+      out['order_a'] = ra;
+      out['order_b'] = rb;
+      out['end_after_s'] = Math.round((Date.now() - t0) / 1000);
+      await shot(a, 'results');
+      await shot(b, 'results');
+      check(ra.length >= 2 && JSON.stringify(ra) === JSON.stringify(rb), 'different order in A and B');
+      out['errors'] = [...a.errors, ...b.errors];
+      check(a.errors.length + b.errors.length === 0, [...a.errors, ...b.errors].join('\n'));
     }
-    const a = await open(browser, 'a'), b = await open(browser, 'b');
-    out['protocol'] = await a.page.evaluate(() => ((window as unknown as M).metro as M).coop.client.serverProtocol);
-    check(out['protocol'] as number >= 6, `server protocol ${String(out['protocol'])} < 6`);
-    if (invite) {
-      // 1. A invites B from the signal wheel: the invitation names a track and announces it
-      const bSlot = await b.page.evaluate(() => ((window as unknown as M).metro as M).coop.client.slot as number);
-      await a.page.evaluate((s) => ((window as unknown as M).metro as M).coop.social.openWheel(s), bSlot);
-      out['invite_button'] = await a.page.evaluate(() => document.querySelector('.coop-wheel button[data-kind="21"]')?.textContent ?? '');
-      await a.page.click('.coop-wheel button[data-kind="21"]');
-      await until(a, () => (((window as unknown as M).metro as M).race.session?.host.id ?? 0) > 0, 'RaceOpen for the invited race');
-      // 2. B: the invitation card with the track, Jedu, the field names B
-      await until(b, () => !!document.querySelector('.coop-invite .coop-go'), 'invitation card');
-      out['invite_card'] = await b.page.evaluate(() => document.querySelector('.coop-invite')?.textContent ?? '');
-      await shot(b, 'invite');
-      await b.page.click('.coop-invite .coop-go');
-    } else {
-      // 1. A announces through the server (debug: straight onto the grid)
-      const announced = await a.page.evaluate(([k, d]) => ((window as unknown as M).metro as M).race.announce(k, d, { debug: true }) as boolean, [track, derby] as const);
-      check(announced, 'A cannot announce');
-      await until(a, () => (((window as unknown as M).metro as M).race.session?.host.id ?? 0) > 0, 'RaceOpen for the own race');
-      // 2. B: the offer card, Jedu, the field names B
-      await until(b, () => !!document.querySelector('.race-offer .race-go'), 'offer card');
-      await shot(b, 'offer');
-      out['offer_after_s'] = Math.round((Date.now() - t0) / 1000);
-      await b.page.click('.race-offer .race-go');
-    }
-    await until(b, () => !!((window as unknown as M).metro as M).race.session, 'B joined (field with B)');
-    // Put B next to the grid (debug teleport), then it settles and asks for a slot.
-    await sleep(tuningCut(await b.page.evaluate(() => ((window as unknown as M).metro as M).tuning.travel.cutS as number)));
-    // (--invite: A announced from the wheel, not on the grid either: slot 0.)
-    for (const [w, slot] of invite ? [[a, 0], [b, 1]] as const : [[b, 1]] as const) {
-      await w.page.evaluate(async (k) => {
-        const m = (window as unknown as M).metro as M;
-        const g = (m.race.session.track.grid as M[])[k]!;
-        await m.teleport(g.x, g.y, g.heading);
-      }, slot);
-    }
-    for (const w of [a, b]) await until(w, () => ((window as unknown as M).metro as M).race.session?.me?.grid >= 0, 'grid slot', 60_000);
-    out['grid'] = { a: await raceState(a), b: await raceState(b) };
-    await shot(a, 'grid');
-    // 3. the lights, the run with the autopilot (T0 = announce + offer_s + gather_s)
-    for (const w of [a, b]) await until(w, () => ((window as unknown as M).metro as M).race.session?.state.phase === 'run', 'run', 150_000);
-    out['run_after_s'] = Math.round((Date.now() - t0) / 1000);
-    await sleep(8000);
-    await shot(a, 'run');
-    await shot(b, 'run');
-    // 4. the end (RaceEnd) in both, the same order
-    for (const w of [a, b]) await until(w, () => ((window as unknown as M).metro as M).race.lastResult !== null, 'results', 900_000);
-    const ra = (await raceState(a))['result'] as string[], rb = (await raceState(b))['result'] as string[];
-    out['order_a'] = ra;
-    out['order_b'] = rb;
-    out['end_after_s'] = Math.round((Date.now() - t0) / 1000);
-    await shot(a, 'results');
-    await shot(b, 'results');
-    check(ra.length >= 2 && JSON.stringify(ra) === JSON.stringify(rb), 'different order in A and B');
-    out['errors'] = [...a.errors, ...b.errors];
-    check(a.errors.length + b.errors.length === 0, [...a.errors, ...b.errors].join('\n'));
   } catch (e) {
     ok = false;
     out['failed'] = String(e instanceof StepError ? e.message : e);
