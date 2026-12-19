@@ -1,0 +1,39 @@
+# Race tracks of Seoul (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: seoul_gwanghwamun
+    kind: short
+    note: "Gwanghwamun: up Sejong-daero past City Hall and Gwanghwamun Square to the Gwanghwamun gate, east on Yulgok-ro, down Ujeongguk-ro past Bosingak, Namdaemun-ro and Eulji-ro back to City Hall by Deoksugung. The National Folk Museum sits inside the palace grounds behind Gyeongbokgung with no kept road around it, so it is off the loop."
+    start: {a: "Sejong-daero", b: "Sejong-daero 22-gil"}
+    via:
+      - {a: "Sejong-daero", b: "Sajik-ro"}
+      - {a: "Yulgok-ro", b: "Ujeongguk-ro"}
+      - {a: "Ujeongguk-ro", b: "Jong-ro"}
+      - {a: "Eulji-ro", b: "Namdaemun-ro"}
+      - {a: "Eulji-ro", b: "Sogong-ro"}
+  - id: seoul_jongno_eight
+    kind: eight
+    note: "Jongno: east loop down Jangchungdan-ro past Dongdaemun Design Plaza, Heunginjimun and west on Jong-ro past Gwangjang Market; north loop around Jongmyo Shrine (Donhwamun-ro by Changdeokgung, Yulgok-ro, Changgyeonggung-ro) and back south to Eulji-ro; crossing at Jong-ro × Changgyeonggung-ro. Changgyeonggung-ro runs one way south of Jong-ro, which sets the direction. The Cheonggyecheon Spring is left out: with it the eight is longer than race.len_m.eight."
+    start: {a: "Eulji-ro", b: "Dongho-ro"}
+    via:
+      - {a: "Jangchungdan-ro", b: "Eulji-ro"}
+      - {a: "Jong-ro", b: "Yulgok-ro"}
+      - {a: "Jong-ro", b: "Changgyeonggung-ro"}
+      - {a: "Jong-ro", b: "Donhwamun-ro"}
+      - {a: "Yulgok-ro", b: "Donhwamun-ro"}
+      - {a: "Changgyeonggung-ro", b: "Yulgok-ro"}
+      - {a: "Jong-ro", b: "Changgyeonggung-ro"}
+      - {a: "Eulji-ro", b: "Changgyeonggung-ro"}
+  - id: seoul_walls_grand
+    kind: grand
+    note: "Walls and Namsan: up Sejong-daero past Deoksugung and Gwanghwamun Square to Gwanghwamun under Gyeongbokgung, along Yulgok-ro past Changdeokgung and Jongmyo to Heunginjimun, down Jangchungdan-ro past Dongdaemun Design Plaza, west on Toegye-ro along the foot of Namsan to Seoul Station (Old Seoul Station) and up past Sungnyemun. Namsan Tower has no kept road to the summit (park road), so Toegye-ro passes under it; Naksan Park City Wall is a detour off Yulgok-ro that would break race.len_m.grand."
+    start: {a: "Sejong-daero", b: "Sejong-daero 20-gil"}
+    via:
+      - {a: "Sejong-daero", b: "Sajik-ro"}
+      - {a: "Yulgok-ro", b: "Ujeongguk-ro"}
+      - {a: "Changgyeonggung-ro", b: "Yulgok-ro"}
+      - {a: "Jong-ro", b: "Yulgok-ro"}
+      - {a: "Jangchungdan-ro", b: "Eulji-ro"}
+      - {a: "Toegye-ro", b: "Jangchungdan-ro"}
+      - {a: "Toegye-ro", b: "Samil-daero"}
+      - {a: "Toegye-ro", b: "Hangang-daero"}

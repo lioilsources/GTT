@@ -1,0 +1,36 @@
+# Race tracks of Sydney (Prompts/10 4.5, specs/citypack.md v8 "Tratě"). Only append: the order is
+# part of the protocol. How to add tracks: docs/citypack.md "Tratě závodů".
+races:
+  - id: sydney_domain
+    kind: short
+    note: "Domain: down Macquarie Street past the State Library, College Street past St Mary's Cathedral, William Street, up Palmer Street to Woolloomooloo and back along Sir John Young Crescent under the Art Gallery of NSW. Mrs Macquaries Chair is a 1.9 km cul-de-sac loop off Art Gallery Road (the track would exceed race.len_m.short and cross itself); the Finger Wharf is a block off the line (out and back on Cowper Wharf Roadway)."
+    start: {a: "Macquarie Street", b: "St. James Road"}
+    via:
+      - {a: "College Street", b: "Park Street"}
+      - {a: "Palmer Street", b: "William Street"}
+      - {a: "Sir John Young Crescent", b: "Palmer Street"}
+      - {a: "Macquarie Street", b: "Shakespeare Place"}
+  - id: sydney_pyrmont_eight
+    kind: eight
+    note: "Pyrmont and Haymarket: west loop past the Sydney Fish Market (Pyrmont Bridge Road, Bridge Road, Wentworth Park Road), east loop over the Pier Street bridges at the south end of Darling Harbour to the Chinese Garden of Friendship (Goulburn, Sussex, Little Hay Street); crossing at Harris Street × Pier Street. The Anzac Bridge is a motorway with no way back short of Rozelle, and north Pyrmont (Maritime Museum) is a dead-end network off Pirrama Road (Harris Street north of Pyrmont Bridge Road is not a kept road)."
+    start: {a: "Harris Street", b: "Allen Street"}
+    via:
+      - {a: "Harris Street", b: "Pyrmont Bridge Road"}
+      - {a: "Bridge Road", b: "Pyrmont Bridge Road"}
+      - {a: "Bridge Road", b: "Wentworth Park Road"}
+      - {a: "Wentworth Park Road", b: "Wattle Street"}
+      - {a: "Harris Street", b: "Pier Street"}
+      - {a: "Harbour Street", b: "Pier Street"}
+      - {a: "Sussex Street", b: "Goulburn Street"}
+      - {a: "Harris Street", b: "Pier Street"}
+  - id: sydney_harbour_grand
+    kind: grand
+    note: "Harbour Bridge: from Central Station up Pitt Street past the Town Hall, Clarence Street to The Rocks, north over the Sydney Harbour Bridge (Bradfield Highway), round North Sydney (Pacific Highway, Arthur Street, Mount Street) and back south over the bridge on the Cahill Expressway past Circular Quay, down Macquarie Street by the State Library and Elizabeth Street. The Harbour Tunnel is not used: its southbound tube starts on the Warringah Freeway far north of the bridge, which makes the loop longer than race.len_m.grand, so the bridge is crossed both ways."
+    start: {a: "Elizabeth Street", b: "Liverpool Street"}
+    via:
+      - {a: "Elizabeth Street", b: "Eddy Avenue"}
+      - {a: "Eddy Avenue", b: "Pitt Street"}
+      - {a: "Pitt Street", b: "Park Street"}
+      - {a: "Lavender Street Off Ramp", b: "Warringah Freeway"}
+      - {a: "Macquarie Street", b: "Shakespeare Place"}
+      - {a: "Elizabeth Street", b: "St. James Road"}
